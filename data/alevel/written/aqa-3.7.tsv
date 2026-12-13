@@ -122,10 +122,10 @@ aqa-3.7.1-6.k04	3.7.1-6	.rel #part @labelled_genetic_diagram @gd_offspring_genot
 aqa-3.7.1-6.k05	3.7.1-6	.rel #part @labelled_genetic_diagram @gd_offspring_phenotypes	It shows the offspring phenotypes
 aqa-3.7.1-6.k06	3.7.1-6	.rel #part @labelled_genetic_diagram @gd_allele_key	It gives a key to the allele letters
 aqa-3.7.1-6.k07	3.7.1-6	.rel #char @mono_het_cross @ratio_3_1	Crossing two heterozygotes at a fully dominant locus is expected to give 3 dominant to 1 recessive
-aqa-3.7.1-6.k08	3.7.1-6	.measure @mono_het_cross @pct_recessive_offspring 25 25 "%"	A quarter of such offspring are expected to show the recessive trait
+aqa-3.7.1-6.k08	3.7.1-6	".measure @mono_het_cross @pct_recessive_offspring 25 25 ""%"""	A quarter of such offspring are expected to show the recessive trait
 aqa-3.7.1-6.k09	3.7.1-6	.rel #char @codom_heterozygote @distinct_het_phenotype	With codominance the heterozygote looks unlike either homozygote
 aqa-3.7.1-6.k10	3.7.1-6	.rel #char @codom_het_cross @ratio_1_2_1	Crossing two heterozygotes for codominant alleles is expected to give 1:2:1
-aqa-3.7.1-6.k11	3.7.1-6	.measure @codom_het_cross @pct_heterozygous_offspring 50 50 "%"	Half the offspring of that cross are expected to be heterozygous
+aqa-3.7.1-6.k11	3.7.1-6	".measure @codom_het_cross @pct_heterozygous_offspring 50 50 ""%"""	Half the offspring of that cross are expected to be heterozygous
 aqa-3.7.1-6.k12	3.7.1-6	.rel #char @dihybrid_het_cross @ratio_9_3_3_1	A dihybrid cross of double heterozygotes for unlinked genes is expected to give 9:3:3:1
 aqa-3.7.1-6.k13	3.7.1-6	.rel #formed @ratio_9_3_3_1 @independent_inheritance	The 9:3:3:1 comes from the two genes being inherited independently
 aqa-3.7.1-6.k14	3.7.1-6	.rel #formed @independent_inheritance @independent_segregation	Independent inheritance comes from independent segregation in meiosis
@@ -161,7 +161,7 @@ aqa-3.7.1-6.k43	3.7.1-6	.effect @genetic_linkage .pos (.process @joint_inheritan
 aqa-3.7.1-6.k44	3.7.1-6	.quant .most (.rel #char @linked_cross_offspring @parental_combination)	Most offspring of a linked cross carry the parents' allele combinations
 aqa-3.7.1-6.k45	3.7.1-6	.quant .some (.rel #char @linked_cross_offspring @recombinant_combination)	A few offspring carry new combinations
 aqa-3.7.1-6.k46	3.7.1-6	.rel #formed @recombinant_combination @crossing_over	New combinations of linked alleles come from crossing over
-aqa-3.7.1-6.k47	3.7.1-6	.measure @linked_cross @pct_recombinant_offspring 0 50 "%"	Recombinants are expected to make up under half the offspring of a linked cross
+aqa-3.7.1-6.k47	3.7.1-6	".measure @linked_cross @pct_recombinant_offspring 0 50 ""%"""	Recombinants are expected to make up under half the offspring of a linked cross
 aqa-3.7.1-6.k48	3.7.1-6	.count @euploid_diploid_organism @allele_at_autosomal_locus 2	A normal diploid individual holds just two alleles at any one autosomal locus
 aqa-3.7.1-6.k49	3.7.1-6	.rel #char (@ia_allele.refine #partof @ia_io_genotype) @expressed_het	In IA IO, IA shows in the phenotype
 aqa-3.7.1-6.k50	3.7.1-6	.rel #char (@io_allele.refine #partof @ia_io_genotype) @masked_het	In IA IO, IO is hidden by IA
@@ -181,15 +181,15 @@ aqa-3.7.1-8.k12	3.7.1-8	.effect @obs_exp_difference .pos (.phenotype @chi_square
 aqa-3.7.1-8.k13	3.7.1-8	.rel #char @chi_squared_test @degrees_of_freedom	The test has degrees of freedom
 aqa-3.7.1-8.k14	3.7.1-8	.rel #isa @degrees_of_freedom @classes_minus_one	Degrees of freedom are the number of classes less one
 aqa-3.7.1-8.k15	3.7.1-8	.effect @phenotype_class_number .pos (.phenotype @degrees_of_freedom)	More classes, more degrees of freedom
-aqa-3.7.1-8.k16	3.7.1-8	.measure @chi_test_two_classes @degrees_of_freedom 1 1 ""	Two classes give one degree of freedom
-aqa-3.7.1-8.k17	3.7.1-8	.measure @chi_test_four_classes @degrees_of_freedom 3 3 ""	Four classes give three degrees of freedom
+aqa-3.7.1-8.k16	3.7.1-8	".measure @chi_test_two_classes @degrees_of_freedom 1 1 """""	Two classes give one degree of freedom
+aqa-3.7.1-8.k17	3.7.1-8	".measure @chi_test_four_classes @degrees_of_freedom 3 3 """""	Four classes give three degrees of freedom
 aqa-3.7.1-8.k18	3.7.1-8	.rel #part @chi_squared_test @critical_comparison	The test compares the calculated value with a critical value
 aqa-3.7.1-8.k19	3.7.1-8	.rel #in @critical_comparison @chi_squared_value	The comparison uses the calculated value
 aqa-3.7.1-8.k20	3.7.1-8	.rel #in @critical_comparison @critical_value	The comparison uses the critical value at p = 0.05
 aqa-3.7.1-8.k21	3.7.1-8	.rel #in @critical_comparison @critical_value_table	The critical value is read from a table
 aqa-3.7.1-8.k22	3.7.1-8	.rel #detby @critical_value @degrees_of_freedom	The critical value depends on the degrees of freedom
-aqa-3.7.1-8.k23	3.7.1-8	.measure @chi_test_two_classes @critical_value (3841/1000) (3841/1000) ""	With one degree of freedom the critical value is 3.841
-aqa-3.7.1-8.k24	3.7.1-8	.measure @chi_test_four_classes @critical_value (1563/200) (1563/200) ""	With three degrees of freedom it is 7.815
+aqa-3.7.1-8.k23	3.7.1-8	".measure @chi_test_two_classes @critical_value (3841/1000) (3841/1000) """""	With one degree of freedom the critical value is 3.841
+aqa-3.7.1-8.k24	3.7.1-8	".measure @chi_test_four_classes @critical_value (1563/200) (1563/200) """""	With three degrees of freedom it is 7.815
 aqa-3.7.1-8.k25	3.7.1-8	.rel #char (@chi_squared_test.refine #char @chi_below_critical) @not_significant	Below the critical value the difference is not significant
 aqa-3.7.1-8.k26	3.7.1-8	.rel #part (@chi_squared_test.refine #char @chi_below_critical) @null_acceptance	Below the critical value the null hypothesis is accepted
 aqa-3.7.1-8.k27	3.7.1-8	.rel #char @not_significant @chance_alone	A non-significant difference can be put down to chance
@@ -205,10 +205,10 @@ aqa-3.7.2-3.k06	3.7.2-3	.rel #detby @allele_frequency @allele_copy_number	Allele
 aqa-3.7.2-3.k07	3.7.2-3	.rel #detby @allele_frequency @gene_copy_total	Allele frequency depends on the total count of copies of the gene in the population
 aqa-3.7.2-3.k08	3.7.2-3	.effect @allele_copy_number .pos (.phenotype @allele_frequency)	More copies of an allele means a higher allele frequency
 aqa-3.7.2-3.k09	3.7.2-3	.effect @gene_copy_total .neg (.phenotype @allele_frequency)	More copies of the gene in all means a lower frequency for each allele
-aqa-3.7.2-3.k10	3.7.2-3	.measure @population @allele_freq_sum 1 1 ""	In any population the frequencies of the alleles of one gene total one
-aqa-3.7.2-3.k11	3.7.2-3	.measure @population @allele_freq_sum 100 100 "%"	Written as percentages, those frequencies total one hundred
-aqa-3.7.2-3.k12	3.7.2-3	.measure (@allele.refine #partof @gene_pool) @allele_frequency 0 1 ""	An allele frequency given as a decimal lies from zero to one
-aqa-3.7.2-3.k13	3.7.2-3	.measure (@allele.refine #partof @gene_pool) @allele_frequency 0 100 "%"	An allele frequency given as a percentage lies from zero to one hundred
+aqa-3.7.2-3.k10	3.7.2-3	".measure @population @allele_freq_sum 1 1 """""	In any population the frequencies of the alleles of one gene total one
+aqa-3.7.2-3.k11	3.7.2-3	".measure @population @allele_freq_sum 100 100 ""%"""	Written as percentages, those frequencies total one hundred
+aqa-3.7.2-3.k12	3.7.2-3	".measure (@allele.refine #partof @gene_pool) @allele_frequency 0 1 """""	An allele frequency given as a decimal lies from zero to one
+aqa-3.7.2-3.k13	3.7.2-3	".measure (@allele.refine #partof @gene_pool) @allele_frequency 0 100 ""%"""	An allele frequency given as a percentage lies from zero to one hundred
 aqa-3.7.2-3.k14	3.7.2-3	.quant .some (.rel #occurs @intergen_freq_change @population)	In some populations allele frequencies shift between generations
 aqa-3.7.2-3.k15	3.7.2-3	.rel #isa @intergen_freq_change @allele_freq_change	A shift in allele frequencies between generations is a change in allele frequencies
 aqa-3.7.2-3.k16	3.7.2-3	.rel #isa @intergen_freq_change @evolution	A shift in allele frequencies between generations is evolution

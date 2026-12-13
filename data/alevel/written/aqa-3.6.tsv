@@ -11,9 +11,9 @@ aqa-3.6.1.1-2.e	3.6.1.1-2	.quant .most (.rel #occurs @gf_synthesis @growing_regi
 aqa-3.6.1.1-2.f	3.6.1.1-2	.rel #in @gf_transport @plant_growth_factor	What moves is a plant growth factor
 aqa-3.6.1.1-2.g	3.6.1.1-2	.rel #particip @plant_growth_factor (@regulation_of_growth.inCtx { anatomy := @other_plant_tissue })	In the other tissues the growth factor regulates growth
 aqa-3.6.1.1-2.h	3.6.1.1-2	.rel #part @tropism @regulation_of_growth	A tropism includes regulating growth
-aqa-3.6.1.1-2.i	3.6.1.1-2	.rel #isa @iaa @plant_growth_factor	IAA is a plant growth factor
-aqa-3.6.1.1-2.j	3.6.1.1-2	.rel #isa @phototropism @tropism	Phototropism is a tropism
-aqa-3.6.1.1-2.k	3.6.1.1-2	.rel #isa @gravitropism @tropism	Gravitropism is a tropism
+aqa-3.6.1.1-2.i	3.6.1.1-2;3.6.1.1-3	.rel #isa @iaa @plant_growth_factor	IAA is a plant growth factor
+aqa-3.6.1.1-2.j	3.6.1.1-2;3.6.1.1-3	.rel #isa @phototropism @tropism	Phototropism is a tropism
+aqa-3.6.1.1-2.k	3.6.1.1-2;3.6.1.1-3	.rel #isa @gravitropism @tropism	Gravitropism is a tropism
 aqa-3.6.1.1-4.a	3.6.1.1-4	.rel #isa @taxis @simple_response	A taxis is a simple response
 aqa-3.6.1.1-4.b	3.6.1.1-4	.rel #isa @kinesis @simple_response	A kinesis is a simple response
 aqa-3.6.1.1-4.c	3.6.1.1-4	.rel #isa @simple_response @response_to_stimulus	A simple response is a response to a stimulus
@@ -30,7 +30,7 @@ aqa-3.6.1.2-1.b	3.6.1.2-1	.notRel #cap @pacinian @light_detection	A Pacinian cor
 aqa-3.6.1.2-1.c	3.6.1.2-1	.notRel #cap @pacinian @chemical_detection	A Pacinian corpuscle does not detect chemicals
 aqa-3.6.1.2-1.d	3.6.1.2-1	.notRel #cap @pacinian @temperature_detection	A Pacinian corpuscle does not detect temperature
 aqa-3.6.1.2-1.e	3.6.1.2-1	.quant .most (.rel #char @sensory_receptor @stimulus_specific)	Most sensory receptors respond to one kind of stimulus only
-aqa-3.6.1.2-3.a	3.6.1.2-3	.rel #part (@plasma_membrane.inCtx { anatomy := @pacinian, cellType := @sensory_neuron }) @stretch_channel	The membrane of the sensory neurone in a Pacinian corpuscle has stretch-mediated sodium ion channels
+aqa-3.6.1.2-3.a	3.6.1.2-3;3.6.1.2-1;3.6.1.2-2	.rel #part (@plasma_membrane.inCtx { anatomy := @pacinian, cellType := @sensory_neuron }) @stretch_channel	The membrane of the sensory neurone in a Pacinian corpuscle has stretch-mediated sodium ion channels
 aqa-3.6.1.2-3.b	3.6.1.2-3	.rel #isa @stretch_channel @channel_protein	A stretch-mediated sodium ion channel is a channel protein
 aqa-3.6.1.2-3.c	3.6.1.2-3;3.6.1.2-1	.rel #cap @pacinian @mech_detection	A Pacinian corpuscle detects mechanical stimuli
 aqa-3.6.1.2-3.d	3.6.1.2-3	.effect @pressure .pos (.process (@channel_deformation.inCtx { anatomy := @pacinian }))	Pressure on the corpuscle deforms its stretch-mediated sodium ion channels
@@ -58,7 +58,7 @@ aqa-3.6.2.1-1.i	3.6.2.1-1	.quant .most (.rel #surrounded (@axon.inCtx { cellType
 aqa-3.6.2.1-1.j	3.6.2.1-1	.rel #partof @myelin_sheath @schwann_cell	The myelin sheath is made by Schwann cells wrapped round the axon
 aqa-3.6.2.1-1.k	3.6.2.1-1	.rel #partof @node_of_ranvier @axon	Nodes of Ranvier are gaps in the sheath along the axon
 aqa-3.6.2.1-6.a	3.6.2.1-6	.effect @myelin_sheath .pos (.phenotype @conduction_speed)	A myelin sheath speeds conduction of a nerve impulse
-aqa-3.6.2.1-6.b	3.6.2.1-6	.mediatedBy @myelin_sheath .pos (.phenotype @conduction_speed) (.process @saltatory)	It does so by saltatory conduction
+aqa-3.6.2.1-6.b	3.6.2.1-6;3.6.2.1-4	.mediatedBy @myelin_sheath .pos (.phenotype @conduction_speed) (.process @saltatory)	It does so by saltatory conduction
 aqa-3.6.2.1-6.c	3.6.2.1-6	.rel #occurs @saltatory @myelinated_axon	Saltatory conduction happens in a myelinated axon
 aqa-3.6.2.1-6.d	3.6.2.1-6	.rel #surrounded @myelinated_axon @myelin_sheath	A myelinated axon is wrapped in a myelin sheath
 aqa-3.6.2.1-6.e	3.6.2.1-6	.rel #part @myelinated_axon @node_of_ranvier	A myelinated axon has nodes of Ranvier
@@ -106,17 +106,17 @@ aqa-3.6.4.1-5.h	3.6.4.1-5	.effect @fb_fall .neg (.phenotype @fall_below)	That me
 aqa-3.6.4.1-5.i	3.6.4.1-5	.effect @separate_mechanisms .pos (.phenotype @degree_of_control)	Separate mechanisms for departures in each direction give tighter control
 aqa-3.6.4.2-1.a	3.6.4.2-1	.effect @carbohydrate_digestion .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Digesting carbohydrate in the diet raises blood glucose
 aqa-3.6.4.2-1.b	3.6.4.2-1	.effect @glucose_absorption .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Absorbing glucose from the gut raises blood glucose
-aqa-3.6.4.2-1.c	3.6.4.2-1	.effect (@glycogenolysis.inCtx { cellType := @hepatocyte }) .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Glycogen breakdown in the liver raises blood glucose
-aqa-3.6.4.2-1.d	3.6.4.2-1	.effect (@gluconeogenesis.inCtx { cellType := @hepatocyte }) .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Gluconeogenesis in the liver raises blood glucose
+aqa-3.6.4.2-1.c	3.6.4.2-1;3.6.4.2-2;3.6.4.2-6	.effect (@glycogenolysis.inCtx { cellType := @hepatocyte }) .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Glycogen breakdown in the liver raises blood glucose
+aqa-3.6.4.2-1.d	3.6.4.2-1;3.6.4.2-2	.effect (@gluconeogenesis.inCtx { cellType := @hepatocyte }) .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Gluconeogenesis in the liver raises blood glucose
 aqa-3.6.4.2-1.e	3.6.4.2-1	.effect @glucose_import .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Glucose taken into cells lowers blood glucose
 aqa-3.6.4.2-1.f	3.6.4.2-1	.effect @glycogenesis .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Making glycogen from glucose lowers blood glucose
 aqa-3.6.4.2-1.g	3.6.4.2-1	.effect @respiration .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Respiration uses glucose and lowers blood glucose
 aqa-3.6.4.2-1.h	3.6.4.2-1	.effect @insulin .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Insulin lowers blood glucose
-aqa-3.6.4.2-2.a	3.6.4.2-2	.rel #in (@glycogenesis.inCtx { cellType := @hepatocyte }) @glucose	In liver cells glycogenesis starts from glucose
-aqa-3.6.4.2-2.b	3.6.4.2-2	.rel #out (@glycogenesis.inCtx { cellType := @hepatocyte }) @glycogen	In liver cells glycogenesis gives glycogen
-aqa-3.6.4.2-2.c	3.6.4.2-2	.rel #out (@gluconeogenesis.inCtx { cellType := @hepatocyte }) @glucose	In liver cells gluconeogenesis gives glucose
-aqa-3.6.4.2-2.d	3.6.4.2-2	.rel #in @gluconeogenesis @glycerol	Gluconeogenesis can start from glycerol
-aqa-3.6.4.2-2.e	3.6.4.2-2	.rel #in @gluconeogenesis @proteinogenic_aa	Gluconeogenesis can start from amino acids
+aqa-3.6.4.2-2.a	3.6.4.2-2;3.6.4.2-1	.rel #in (@glycogenesis.inCtx { cellType := @hepatocyte }) @glucose	In liver cells glycogenesis starts from glucose
+aqa-3.6.4.2-2.b	3.6.4.2-2;3.6.4.2-1	.rel #out (@glycogenesis.inCtx { cellType := @hepatocyte }) @glycogen	In liver cells glycogenesis gives glycogen
+aqa-3.6.4.2-2.c	3.6.4.2-2;3.6.4.2-1	.rel #out (@gluconeogenesis.inCtx { cellType := @hepatocyte }) @glucose	In liver cells gluconeogenesis gives glucose
+aqa-3.6.4.2-2.d	3.6.4.2-2;3.6.4.2-1	.rel #in @gluconeogenesis @glycerol	Gluconeogenesis can start from glycerol
+aqa-3.6.4.2-2.e	3.6.4.2-2;3.6.4.2-1	.rel #in @gluconeogenesis @proteinogenic_aa	Gluconeogenesis can start from amino acids
 aqa-3.6.4.2-2.f	3.6.4.2-2	.effect @insulin .pos (.process (@glycogenesis.inCtx { cellType := @hepatocyte }))	Insulin speeds glycogenesis in liver cells
 aqa-3.6.4.2-3.a	3.6.4.2-3	.rel #molint @insulin @insulin_receptor	Insulin binds the insulin receptor
 aqa-3.6.4.2-3.b	3.6.4.2-3	.rel #isa @insulin_receptor @receptor_protein	The insulin receptor is a receptor protein
@@ -125,22 +125,22 @@ aqa-3.6.4.2-3.d	3.6.4.2-3	.rel #isa @glucose_channel @transport_protein	A glucos
 aqa-3.6.4.2-3.e	3.6.4.2-3	.effect @insulin .pos (.amount (@glucose_channel.inCtx { cellType := @insulin_target, component := @plasma_membrane }))	Insulin raises the number of glucose channel proteins in the target cells' surface membrane
 aqa-3.6.4.2-3.f	3.6.4.2-3	.mediatedBy @insulin .pos (.amount (@glucose_channel.inCtx { cellType := @insulin_target, component := @plasma_membrane })) (.activity @insulin_receptor)	It does so through its receptor
 aqa-3.6.4.2-3.g	3.6.4.2-3	.effect (@glucose_channel.inCtx { component := @plasma_membrane }) .pos (.process @glucose_import)	Glucose channel proteins in the surface membrane let glucose into the cell
-aqa-3.6.4.2-3.h	3.6.4.2-3	.mediatedBy @insulin .pos (.process (@glucose_import.inCtx { cellType := @insulin_target })) (.amount (@glucose_channel.inCtx { cellType := @insulin_target, component := @plasma_membrane }))	So insulin controls how much glucose target cells take up
+aqa-3.6.4.2-3.h	3.6.4.2-3;3.6.4.2-1	.mediatedBy @insulin .pos (.process (@glucose_import.inCtx { cellType := @insulin_target })) (.amount (@glucose_channel.inCtx { cellType := @insulin_target, component := @plasma_membrane }))	So insulin controls how much glucose target cells take up
 aqa-3.6.4.2-3.i	3.6.4.2-3	.rel #isa @glycogen_synthase @enzyme	Glycogen synthase is an enzyme
 aqa-3.6.4.2-3.j	3.6.4.2-3	.rel #cap @glycogen_synthase @glycogenesis	Glycogen synthase makes glycogen
 aqa-3.6.4.2-3.k	3.6.4.2-3	.quant .most (.rel #in @glycogenesis @glucose)	Glycogenesis usually starts from glucose
 aqa-3.6.4.2-3.l	3.6.4.2-3	.rel #out @glycogenesis @glycogen	Glycogenesis gives glycogen
 aqa-3.6.4.2-3.m	3.6.4.2-3	.effect @insulin .pos (.activity @glycogen_synthase)	Insulin activates glycogen synthase
-aqa-3.6.4.2-3.n	3.6.4.2-3	.mediatedBy @insulin .pos (.process @glycogenesis) (.activity @glycogen_synthase)	So insulin speeds the conversion of glucose to glycogen
-aqa-3.6.4.2-4.a	3.6.4.2-4	.rel #molint @glucagon @glucagon_receptor	Glucagon binds the glucagon receptor
+aqa-3.6.4.2-3.n	3.6.4.2-3;3.6.4.2-1	.mediatedBy @insulin .pos (.process @glycogenesis) (.activity @glycogen_synthase)	So insulin speeds the conversion of glucose to glycogen
+aqa-3.6.4.2-4.a	3.6.4.2-4;3.6.4.2-6	.rel #molint @glucagon @glucagon_receptor	Glucagon binds the glucagon receptor
 aqa-3.6.4.2-4.b	3.6.4.2-4	.rel #isa @glucagon_receptor @receptor_protein	The glucagon receptor is a receptor protein
 aqa-3.6.4.2-4.c	3.6.4.2-4	.rel #part (@plasma_membrane.inCtx { cellType := @glucagon_target }) @glucagon_receptor	Target cells of glucagon have glucagon receptors in their cell-surface membrane
-aqa-3.6.4.2-4.d	3.6.4.2-4;3.6.4.2-5	.rel #isa @glycogen_phosphorylase @enzyme	Glycogen phosphorylase is an enzyme
-aqa-3.6.4.2-4.e	3.6.4.2-4;3.6.4.2-5	.rel #cap @glycogen_phosphorylase @glycogenolysis	Glycogen phosphorylase breaks down glycogen
-aqa-3.6.4.2-4.f	3.6.4.2-4;3.6.4.2-5	.rel #in @glycogenolysis @glycogen	Glycogenolysis starts from glycogen
-aqa-3.6.4.2-4.g	3.6.4.2-4;3.6.4.2-5;3.6.4.2-2	.rel #out (@glycogenolysis.inCtx { cellType := @hepatocyte }) @glucose	In liver cells glycogenolysis gives glucose
-aqa-3.6.4.2-4.h	3.6.4.2-4	.effect @glucagon .pos (.activity (@glycogen_phosphorylase.inCtx { cellType := @hepatocyte }))	Glucagon activates glycogen phosphorylase in liver cells
-aqa-3.6.4.2-4.i	3.6.4.2-4	.mediatedBy @glucagon .pos (.process (@glycogenolysis.inCtx { cellType := @hepatocyte })) (.activity (@glycogen_phosphorylase.inCtx { cellType := @hepatocyte }))	So glucagon speeds the breakdown of glycogen in liver cells
+aqa-3.6.4.2-4.d	3.6.4.2-4;3.6.4.2-5;3.6.4.2-6	.rel #isa @glycogen_phosphorylase @enzyme	Glycogen phosphorylase is an enzyme
+aqa-3.6.4.2-4.e	3.6.4.2-4;3.6.4.2-5;3.6.4.2-6	.rel #cap @glycogen_phosphorylase @glycogenolysis	Glycogen phosphorylase breaks down glycogen
+aqa-3.6.4.2-4.f	3.6.4.2-4;3.6.4.2-5;3.6.4.2-1;3.6.4.2-6	.rel #in @glycogenolysis @glycogen	Glycogenolysis starts from glycogen
+aqa-3.6.4.2-4.g	3.6.4.2-4;3.6.4.2-5;3.6.4.2-2;3.6.4.2-1;3.6.4.2-6	.rel #out (@glycogenolysis.inCtx { cellType := @hepatocyte }) @glucose	In liver cells glycogenolysis gives glucose
+aqa-3.6.4.2-4.h	3.6.4.2-4;3.6.4.2-2	.effect @glucagon .pos (.activity (@glycogen_phosphorylase.inCtx { cellType := @hepatocyte }))	Glucagon activates glycogen phosphorylase in liver cells
+aqa-3.6.4.2-4.i	3.6.4.2-4;3.6.4.2-1;3.6.4.2-2	.mediatedBy @glucagon .pos (.process (@glycogenolysis.inCtx { cellType := @hepatocyte })) (.activity (@glycogen_phosphorylase.inCtx { cellType := @hepatocyte }))	So glucagon speeds the breakdown of glycogen in liver cells
 aqa-3.6.4.2-4.j	3.6.4.2-4	.rel #isa @gng_enzyme @enzyme	An enzyme of gluconeogenesis is an enzyme
 aqa-3.6.4.2-4.k	3.6.4.2-4	.rel #particip @gng_enzyme @gluconeogenesis	It takes part in gluconeogenesis
 aqa-3.6.4.2-4.l	3.6.4.2-4	.rel #isa @gng_glycerol @gluconeogenesis	Making glucose from glycerol is gluconeogenesis
@@ -150,14 +150,14 @@ aqa-3.6.4.2-4.o	3.6.4.2-4	.rel #isa @gng_aa @gluconeogenesis	Making glucose from
 aqa-3.6.4.2-4.p	3.6.4.2-4	.rel #in @gng_aa @proteinogenic_aa	It starts from amino acids
 aqa-3.6.4.2-4.q	3.6.4.2-4;3.6.4.2-2	.rel #out @gng_aa @glucose	It gives glucose
 aqa-3.6.4.2-4.r	3.6.4.2-4	.effect @glucagon .pos (.activity (@gng_enzyme.inCtx { cellType := @hepatocyte }))	Glucagon activates the enzymes specific to gluconeogenesis in liver cells
-aqa-3.6.4.2-4.s	3.6.4.2-4	.mediatedBy @glucagon .pos (.process (@gluconeogenesis.inCtx { cellType := @hepatocyte })) (.activity (@gng_enzyme.inCtx { cellType := @hepatocyte }))	So glucagon speeds gluconeogenesis in liver cells
+aqa-3.6.4.2-4.s	3.6.4.2-4;3.6.4.2-2	.mediatedBy @glucagon .pos (.process (@gluconeogenesis.inCtx { cellType := @hepatocyte })) (.activity (@gng_enzyme.inCtx { cellType := @hepatocyte }))	So glucagon speeds gluconeogenesis in liver cells
 aqa-3.6.4.2-4.t	3.6.4.2-4	.effect @glucagon .pos (.process (@gng_glycerol.inCtx { cellType := @hepatocyte }))	Glucagon speeds glucose formation from glycerol
 aqa-3.6.4.2-4.u	3.6.4.2-4	.effect @glucagon .pos (.process (@gng_aa.inCtx { cellType := @hepatocyte }))	Glucagon speeds glucose formation from amino acids
-aqa-3.6.4.2-5.a	3.6.4.2-5	.rel #molint @adrenaline @adrenergic_receptor	Adrenaline binds adrenergic receptors
+aqa-3.6.4.2-5.a	3.6.4.2-5;3.6.4.2-6	.rel #molint @adrenaline @adrenergic_receptor	Adrenaline binds adrenergic receptors
 aqa-3.6.4.2-5.b	3.6.4.2-5	.rel #isa @adrenergic_receptor @receptor_protein	An adrenergic receptor is a receptor protein
 aqa-3.6.4.2-5.c	3.6.4.2-5	.rel #part (@plasma_membrane.inCtx { cellType := @adrenaline_target }) @adrenergic_receptor	Target cells of adrenaline have adrenergic receptors in their cell-surface membrane
 aqa-3.6.4.2-5.d	3.6.4.2-5	.effect @adrenaline .pos (.activity @glycogen_phosphorylase)	Adrenaline activates glycogen phosphorylase
-aqa-3.6.4.2-5.e	3.6.4.2-5	.mediatedBy @adrenaline .pos (.process @glycogenolysis) (.activity @glycogen_phosphorylase)	So adrenaline speeds the breakdown of glycogen
+aqa-3.6.4.2-5.e	3.6.4.2-5;3.6.4.2-1	.mediatedBy @adrenaline .pos (.process @glycogenolysis) (.activity @glycogen_phosphorylase)	So adrenaline speeds the breakdown of glycogen
 aqa-3.6.4.2-7.a	3.6.4.2-7	.rel #isa @t1d @autoimmune_disease	Type I diabetes is an autoimmune disease
 aqa-3.6.4.2-7.b	3.6.4.2-7	.effect @t1d .neg (.amount @beta_cell)	In type I diabetes the immune system destroys the beta cells of the pancreas
 aqa-3.6.4.2-7.c	3.6.4.2-7	.rel #cap @beta_cell @insulin_secretion	Beta cells secrete insulin
@@ -181,3 +181,977 @@ aqa-3.6.4.2-7.t	3.6.4.2-7	.quant .some (.effect @insulin_therapy .neg (.disease 
 aqa-3.6.4.3-1.a	3.6.4.3-1	.rel #isa (@osmoregulation.inCtx { taxon := @mammalia }) @homeostatic_process	Osmoregulation is a homeostatic process
 aqa-3.6.4.3-1.b	3.6.4.3-1	.homeostasis (@osmoregulation.inCtx { taxon := @mammalia }) (.phenotype @blood_wp)	Osmoregulation keeps the water potential of the blood near a set point
 aqa-3.6.4.3-1.c	3.6.4.3-1	.rel #part (@osmoregulation.inCtx { taxon := @mammalia }) @negative_feedback	Osmoregulation works by negative feedback
+aqa-3.6.1.1-3.f1	3.6.1.1-3	.rel #out @iaa_synthesis @iaa	IAA synthesis makes IAA
+aqa-3.6.1.1-3.f2	3.6.1.1-3	.quant .some (.rel #occurs @iaa_synthesis @shoot_tip)	IAA is made in shoot tips
+aqa-3.6.1.1-3.f3	3.6.1.1-3	.quant .some (.rel #occurs @iaa_synthesis @root_tip)	IAA is made in root tips
+aqa-3.6.1.1-3.f4	3.6.1.1-3	.rel #transports @iaa_transport @iaa	IAA moves within the plant
+aqa-3.6.1.1-3.f5	3.6.1.1-3	.quant .some (.rel #tostart @iaa_transport @shoot_tip)	Some IAA movement starts at a shoot tip
+aqa-3.6.1.1-3.f6	3.6.1.1-3	.quant .some (.rel #tostart @iaa_transport @root_tip)	Some IAA movement starts at a root tip
+aqa-3.6.1.1-3.f7	3.6.1.1-3	.quant .most (.rel #toend @iaa_transport @region_behind_tip)	IAA usually moves to the region behind the tip
+aqa-3.6.1.1-3.f8	3.6.1.1-3	.rel #particip @iaa @reg_cell_elongation	IAA takes part in regulating cell elongation
+aqa-3.6.1.1-3.f9	3.6.1.1-3	.rel #regulates @reg_cell_elongation @cell_elongation	Regulating cell elongation regulates cell elongation
+aqa-3.6.1.1-3.f10	3.6.1.1-3	.quant .most (.effect @high_iaa_conc .pos (.process (@cell_elongation.inCtx { anatomy := @shoot_system })))	In shoots a high IAA concentration usually stimulates cell elongation
+aqa-3.6.1.1-3.f11	3.6.1.1-3	.effect @high_iaa_conc .neg (.process (@cell_elongation.inCtx { anatomy := @plant_root }))	In roots a high IAA concentration inhibits cell elongation
+aqa-3.6.1.1-3.f12	3.6.1.1-3	.quant .most (.effect @unilateral_light .pos (.process @iaa_to_shaded_side))	Light from one side moves IAA to the shaded side
+aqa-3.6.1.1-3.f13	3.6.1.1-3	.rel #transports @iaa_to_shaded_side @iaa	What moves is IAA
+aqa-3.6.1.1-3.f14	3.6.1.1-3	.quant .some (.rel #toend @iaa_to_shaded_side @shoot_shaded_side)	It moves to the shaded side of a shoot
+aqa-3.6.1.1-3.f15	3.6.1.1-3	.quant .some (.rel #toend @iaa_to_shaded_side @root_shaded_side)	It moves to the shaded side of a root
+aqa-3.6.1.1-3.f16	3.6.1.1-3	.less @shoot_lit_side @shoot_shaded_side @iaa_concentration	IAA concentration is higher on the shaded side of a shoot
+aqa-3.6.1.1-3.f17	3.6.1.1-3	.less @root_lit_side @root_shaded_side @iaa_concentration	IAA concentration is higher on the shaded side of a root
+aqa-3.6.1.1-3.f18	3.6.1.1-3	.less @shoot_lit_side @shoot_shaded_side @elongation_rate	Shaded-side shoot cells elongate more than lit-side cells
+aqa-3.6.1.1-3.f19	3.6.1.1-3	.effect @shoot_shaded_faster .pos (.process @shoot_bend_to_light)	Faster elongation on the shaded side bends the shoot towards the light
+aqa-3.6.1.1-3.f20	3.6.1.1-3	.rel #isa @shoot_bend_to_light @phototropism	A shoot bending towards light is phototropism
+aqa-3.6.1.1-3.f21	3.6.1.1-3	.effect @high_iaa_conc .neg (.process (@cell_elongation.inCtx { anatomy := @root_shaded_side }))	IAA on the shaded side of a root inhibits elongation there
+aqa-3.6.1.1-3.f22	3.6.1.1-3	.less @root_shaded_side @root_lit_side @elongation_rate	Shaded-side root cells elongate less than lit-side cells
+aqa-3.6.1.1-3.f23	3.6.1.1-3	.effect @root_shaded_slower .pos (.process @root_bend_from_light)	Slower elongation on the shaded side bends the root away from light
+aqa-3.6.1.1-3.f24	3.6.1.1-3	.rel #isa @root_bend_from_light @phototropism	A root bending away from light is phototropism
+aqa-3.6.1.1-3.f25	3.6.1.1-3	.quant .most (.effect @horizontal_position .pos (.process @iaa_to_lower_side))	In a horizontal shoot or root gravity moves IAA to the lower side
+aqa-3.6.1.1-3.f26	3.6.1.1-3	.rel #transports @iaa_to_lower_side @iaa	What moves is IAA
+aqa-3.6.1.1-3.f27	3.6.1.1-3	.quant .some (.rel #toend @iaa_to_lower_side @shoot_lower_side)	It collects on the lower side of a horizontal shoot
+aqa-3.6.1.1-3.f28	3.6.1.1-3	.quant .some (.rel #toend @iaa_to_lower_side @root_lower_side)	It collects on the lower side of a horizontal root
+aqa-3.6.1.1-3.f29	3.6.1.1-3	.less @shoot_upper_side @shoot_lower_side @iaa_concentration	IAA concentration is higher on the lower side of a horizontal shoot
+aqa-3.6.1.1-3.f30	3.6.1.1-3	.less @root_upper_side @root_lower_side @iaa_concentration	IAA concentration is higher on the lower side of a horizontal root
+aqa-3.6.1.1-3.f31	3.6.1.1-3	.rel #part @gravitropism @iaa_to_lower_side	Gravitropism includes IAA moving to the lower side
+aqa-3.6.1.1-3.f32	3.6.1.1-3	.less @shoot_upper_side @shoot_lower_side @elongation_rate	The lower side of a horizontal shoot elongates more
+aqa-3.6.1.1-3.f33	3.6.1.1-3	.effect @shoot_lower_faster .pos (.process @shoot_upward_growth)	So the shoot grows upwards
+aqa-3.6.1.1-3.f34	3.6.1.1-3	.rel #isa @shoot_upward_growth @gravitropism	Upward shoot growth is gravitropism
+aqa-3.6.1.1-3.f35	3.6.1.1-3	.less @root_lower_side @root_upper_side @elongation_rate	The lower side of a horizontal root elongates less
+aqa-3.6.1.1-3.f36	3.6.1.1-3	.effect @root_lower_slower .pos (.process @root_downward_growth)	So the root grows downwards
+aqa-3.6.1.1-3.f37	3.6.1.1-3	.rel #isa @root_downward_growth @gravitropism	Downward root growth is gravitropism
+aqa-3.6.1.1-5.f1	3.6.1.1-5	.rel #isa @simple_reflex @reflex	A simple reflex is a reflex
+aqa-3.6.1.1-5.f2	3.6.1.1-5	.rel #isa @reflex @response_to_stimulus	A reflex is a response to a stimulus
+aqa-3.6.1.1-5.f3	3.6.1.1-5	.rel #char @simple_reflex @rapid	A simple reflex is rapid
+aqa-3.6.1.1-5.f4	3.6.1.1-5	.rel #char @simple_reflex @involuntary	A simple reflex is automatic
+aqa-3.6.1.1-5.f5	3.6.1.1-5	.notRel #part @simple_reflex @conscious_decision	A simple reflex involves no conscious thought by the brain
+aqa-3.6.1.1-5.f6	3.6.1.1-5	.quant .some (.rel #occurs @simple_reflex @three_neurone_arc)	Some simple reflexes run through a three-neurone reflex arc
+aqa-3.6.1.1-5.f7	3.6.1.1-5	.rel #isa @three_neurone_arc @reflex_arc	A three-neurone reflex arc is a reflex arc
+aqa-3.6.1.1-5.f8	3.6.1.1-5	.count @three_neurone_arc @neuron 3	It has three neurones
+aqa-3.6.1.1-5.f9	3.6.1.1-5	.rel #part @three_neurone_arc @sensory_neuron	One is a sensory neurone
+aqa-3.6.1.1-5.f10	3.6.1.1-5	.rel #part @three_neurone_arc @relay_neuron	One is a relay neurone
+aqa-3.6.1.1-5.f11	3.6.1.1-5	.rel #part @three_neurone_arc @motor_neuron	One is a motor neurone
+aqa-3.6.1.1-5.f12	3.6.1.1-5	.rel #part @three_neurone_arc @sensory_receptor	The arc starts at a receptor
+aqa-3.6.1.1-5.f13	3.6.1.1-5	.rel #cap @sensory_receptor @detection_of_stimulus	A receptor detects the stimulus
+aqa-3.6.1.1-5.f14	3.6.1.1-5	.rel #part @three_neurone_arc @effector	The arc ends at an effector
+aqa-3.6.1.1-5.f15	3.6.1.1-5	.rel #loc (@relay_neuron.inCtx { anatomy := @three_neurone_arc }) @cns	The relay neurone is in the central nervous system
+aqa-3.6.1.1-5.f16	3.6.1.1-5	.rel #occurs @sensory_conduction @sensory_neuron	The sensory neurone carries the impulses
+aqa-3.6.1.1-5.f17	3.6.1.1-5	.rel #tostart @sensory_conduction @sensory_receptor	Impulses start at the receptor
+aqa-3.6.1.1-5.f18	3.6.1.1-5	.rel #toend @sensory_conduction @relay_neuron	They go to the relay neurone
+aqa-3.6.1.1-5.f19	3.6.1.1-5	.rel #occurs @relay_conduction @relay_neuron	The relay neurone carries the impulses on
+aqa-3.6.1.1-5.f20	3.6.1.1-5	.rel #toend @relay_conduction @motor_neuron	It passes them to the motor neurone
+aqa-3.6.1.1-5.f21	3.6.1.1-5	.rel #occurs @motor_conduction @motor_neuron	The motor neurone carries the impulses
+aqa-3.6.1.1-5.f22	3.6.1.1-5	.rel #toend @motor_conduction @effector	It carries them to an effector
+aqa-3.6.1.1-5.f23	3.6.1.1-5	.rel #precedes @sensory_conduction @relay_conduction	Sensory conduction comes before relay conduction
+aqa-3.6.1.1-5.f24	3.6.1.1-5	.rel #precedes @relay_conduction @motor_conduction	Relay conduction comes before motor conduction
+aqa-3.6.1.1-5.f25	3.6.1.1-5	.quant .some (.rel #isa @effector @skeletal_muscle)	Some effectors are muscles
+aqa-3.6.1.1-5.f26	3.6.1.1-5	.count @three_neurone_arc @neurone_synapse 2	The arc has only two synapses between neurones
+aqa-3.6.1.1-5.f27	3.6.1.1-5	.quant .most (.notRel #part @three_neurone_arc @brain)	The arc usually does not pass through the brain
+aqa-3.6.1.1-5.f28	3.6.1.1-5	.quant .most (.less @simple_reflex @voluntary_response @response_time)	A simple reflex is usually faster than a voluntary response
+aqa-3.6.1.1-5.f29	3.6.1.1-5	.quant .some (.rel #isa @withdrawal_reflex @simple_reflex)	Some withdrawal reflexes are simple reflexes
+aqa-3.6.1.1-5.f30	3.6.1.1-5	.effect @harmful_stimulus .pos (.process @withdrawal_reflex)	A harmful stimulus such as heat or a sharp object triggers a withdrawal reflex
+aqa-3.6.1.1-5.f31	3.6.1.1-5	.rel #part @withdrawal_reflex @withdrawal_movement	A withdrawal reflex moves the body part away from the harmful stimulus
+aqa-3.6.1.1-5.f32	3.6.1.1-5	.quant .most (.effect @withdrawal_reflex .neg (.phenotype @tissue_damage))	It usually limits tissue damage
+aqa-3.6.1.1-5.f33	3.6.1.1-5	.rel #isa @neurone_synapse @synapse	A synapse between two neurones is a synapse
+aqa-3.6.1.1-5.f34	3.6.1.1-5	.quant .most (.effect @few_synapses .neg (.phenotype @response_time))	Few synapses on the path shorten the time to respond
+aqa-3.6.1.1-5.f35	3.6.1.1-5	.rel #char @three_neurone_arc @few_synapses	A three-neurone arc has few synapses
+aqa-3.6.1.1-5.f36	3.6.1.1-5	.quant .some (.effect @reflex .neg (.phenotype @tissue_damage))	Some reflexes protect the body from damage
+aqa-3.6.1.1-5.f37	3.6.1.1-5	.quant .most (.effect @conscious_decision .pos (.phenotype @response_time))	A decision made consciously by the brain adds to the time before a response
+aqa-3.6.1.2-1.f1	3.6.1.2-1	.rel #isa @pacinian @sensory_receptor	A Pacinian corpuscle is a sensory receptor
+aqa-3.6.1.2-1.f2	3.6.1.2-1;3.6.1.2-2	.rel #cap @pacinian @pressure_detection	A Pacinian corpuscle detects pressure
+aqa-3.6.1.2-1.f3	3.6.1.2-1	.effect @pressure .pos (.process (@pc_lamella_deformation.inCtx { anatomy := @pacinian }))	Pressure on a Pacinian corpuscle deforms its lamellae
+aqa-3.6.1.2-1.f4	3.6.1.2-1	.effect @pc_lamella_deformation .pos (.process @pc_membrane_stretch)	Deforming the lamellae stretches the neurone membrane
+aqa-3.6.1.2-1.f5	3.6.1.2-1	.mediatedBy @pressure .pos (.process @pc_membrane_stretch) (.process @pc_lamella_deformation)	Pressure stretches the neurone membrane by deforming the lamellae
+aqa-3.6.1.2-1.f6	3.6.1.2-1	.effect @pc_membrane_stretch .pos (.process (@stretch_channel_widening.inCtx { anatomy := @pacinian }))	Stretching the membrane widens its stretch-mediated sodium ion channels
+aqa-3.6.1.2-1.f7	3.6.1.2-1	.effect @stretch_channel_widening .pos (.process @pc_na_influx)	Wider channels let sodium ions diffuse into the neurone ending
+aqa-3.6.1.2-1.f8	3.6.1.2-1	.rel #isa @pc_na_influx @facilitated_diffusion	The sodium ions enter by diffusion through channels
+aqa-3.6.1.2-1.f9	3.6.1.2-1	.effect @pc_na_influx .pos (.process (@depolarization.inCtx { anatomy := @pacinian, cellType := @sensory_neuron }))	Sodium ions entering depolarise the membrane of the neurone ending
+aqa-3.6.1.2-1.f10	3.6.1.2-1	.mediatedBy @pc_na_influx .pos (.process (@generator_potential.inCtx { anatomy := @pacinian })) (.process @depolarization)	The sodium entry produces a generator potential by depolarising the membrane
+aqa-3.6.1.2-1.f11	3.6.1.2-1	.rel #isa @generator_potential @membrane_potential_change	A generator potential is a change in membrane potential
+aqa-3.6.1.2-1.f12	3.6.1.2-1	.rel #occurs @generator_potential @receptor_cell	A generator potential happens in a sensory receptor cell
+aqa-3.6.1.2-1.f13	3.6.1.2-1	.effect @receptor_stimulus .pos (.process @generator_potential)	A stimulus acting on a receptor sets up a generator potential
+aqa-3.6.1.2-1.f14	3.6.1.2-1	.effect @pressure .pos (.phenotype (@gp_size.inCtx { anatomy := @pacinian }))	More pressure on a Pacinian corpuscle gives a larger generator potential
+aqa-3.6.1.2-1.f15	3.6.1.2-1	.effect @gp_at_threshold .pos (.process (@action_potential.inCtx { cellType := @sensory_neuron }))	A generator potential that reaches the threshold triggers an action potential in the sensory neurone
+aqa-3.6.1.2-1.f16	3.6.1.2-1	.rel #isa @gp_at_threshold @threshold_depol	A generator potential reaching threshold is depolarisation to the threshold
+aqa-3.6.1.2-2.f1	3.6.1.2-2	.rel #isa @pacinian @mechanoreceptor	A Pacinian corpuscle is a pressure receptor
+aqa-3.6.1.2-2.f2	3.6.1.2-2	.quant .most (.rel #loc @pacinian @deep_skin)	Most Pacinian corpuscles lie deep in the skin
+aqa-3.6.1.2-2.f3	3.6.1.2-2	.quant .some (.rel #loc @pacinian @finger_skin)	Some Pacinian corpuscles lie in the skin of the fingers
+aqa-3.6.1.2-2.f4	3.6.1.2-2	.quant .some (.rel #loc @pacinian @sole_skin)	Some Pacinian corpuscles lie in the skin of the soles of the feet
+aqa-3.6.1.2-2.f5	3.6.1.2-2	.rel #char @finger_skin @high_pc_density	The skin of the fingers is rich in Pacinian corpuscles
+aqa-3.6.1.2-2.f6	3.6.1.2-2	.rel #char @sole_skin @high_pc_density	The skin of the soles is rich in Pacinian corpuscles
+aqa-3.6.1.2-2.f7	3.6.1.2-2	.quant .most (.count @pacinian @pc_ending 1)	A Pacinian corpuscle usually holds one sensory neurone ending
+aqa-3.6.1.2-2.f8	3.6.1.2-2	.rel #partof @pc_ending @sensory_neuron	The ending belongs to a sensory neurone
+aqa-3.6.1.2-2.f9	3.6.1.2-2	.rel #loc @pc_ending @pc_centre	The ending lies at the centre of the corpuscle
+aqa-3.6.1.2-2.f10	3.6.1.2-2	.notRel #surrounded @pc_ending @myelin_sheath	The ending has no myelin sheath
+aqa-3.6.1.2-2.f11	3.6.1.2-2	.rel #surrounded @pc_ending @pc_lamella	The ending is surrounded by lamellae
+aqa-3.6.1.2-2.f12	3.6.1.2-2	.atLeast @pacinian @pc_lamella 10	A Pacinian corpuscle has many lamellae
+aqa-3.6.1.2-2.f13	3.6.1.2-2	.rel #char @pc_lamella @concentric_layers	The lamellae are concentric layers
+aqa-3.6.1.2-2.f14	3.6.1.2-2	.rel #isa @pc_outer_lamella @connective_tissue	A lamella of the outer capsule is connective tissue
+aqa-3.6.1.2-2.f15	3.6.1.2-2	.rel #adj @pc_gel @pc_lamella	Gel lies between the lamellae
+aqa-3.6.1.2-2.f16	3.6.1.2-2	.rel #char @pc_gel @viscous	The gel is viscous
+aqa-3.6.1.2-2.f17	3.6.1.2-2	.rel #partof @pc_ending @pacinian	The ending is part of the corpuscle
+aqa-3.6.1.2-4.f1	3.6.1.2-4	.rel #part @rod_cell @rhodopsin	A rod cell contains rhodopsin
+aqa-3.6.1.2-4.f2	3.6.1.2-4	.rel #part @cone_cell @iodopsin	A cone cell contains iodopsin
+aqa-3.6.1.2-4.f3	3.6.1.2-4	.rel #isa @red_iodopsin @iodopsin	Red-sensitive iodopsin is an iodopsin
+aqa-3.6.1.2-4.f4	3.6.1.2-4	.rel #isa @green_iodopsin @iodopsin	Green-sensitive iodopsin is an iodopsin
+aqa-3.6.1.2-4.f5	3.6.1.2-4	.rel #isa @blue_iodopsin @iodopsin	Blue-sensitive iodopsin is an iodopsin
+aqa-3.6.1.2-4.f6	3.6.1.2-4	.quant .most (.count (@cone_cell.inCtx { taxon := @humans }) @iodopsin_type 1)	A human cone cell usually holds one type of iodopsin
+aqa-3.6.1.2-4.f7	3.6.1.2-4	.quant .most (.count @human_retina @cone_type 3)	A human retina usually has three types of cone cell
+aqa-3.6.1.2-4.f8	3.6.1.2-4	.rel #part @red_cone @red_iodopsin	A red-sensitive cone holds red-sensitive iodopsin
+aqa-3.6.1.2-4.f9	3.6.1.2-4	.rel #part @green_cone @green_iodopsin	A green-sensitive cone holds green-sensitive iodopsin
+aqa-3.6.1.2-4.f10	3.6.1.2-4	.rel #part @blue_cone @blue_iodopsin	A blue-sensitive cone holds blue-sensitive iodopsin
+aqa-3.6.1.2-4.f11	3.6.1.2-4	.rel #cap @red_iodopsin @red_light_absorption	Red-sensitive iodopsin absorbs red light
+aqa-3.6.1.2-4.f12	3.6.1.2-4	.rel #cap @green_iodopsin @green_light_absorption	Green-sensitive iodopsin absorbs green light
+aqa-3.6.1.2-4.f13	3.6.1.2-4	.rel #cap @blue_iodopsin @blue_light_absorption	Blue-sensitive iodopsin absorbs blue light
+aqa-3.6.1.2-4.f14	3.6.1.2-4	.rel #isa @red_cone @cone_cell	A red-sensitive cone is a cone cell
+aqa-3.6.1.2-4.f15	3.6.1.2-4	.rel #isa @green_cone @cone_cell	A green-sensitive cone is a cone cell
+aqa-3.6.1.2-4.f16	3.6.1.2-4	.rel #isa @blue_cone @cone_cell	A blue-sensitive cone is a cone cell
+aqa-3.6.1.2-4.f17	3.6.1.2-4	.rel #break @rhodopsin_breakdown @rhodopsin	The breakdown of rhodopsin by light breaks down rhodopsin
+aqa-3.6.1.2-4.f18	3.6.1.2-4	.quant .some (.rel #in @rhodopsin_breakdown @low_intensity_light)	Some breakdown of rhodopsin is by low-intensity light
+aqa-3.6.1.2-4.f19	3.6.1.2-4	.rel #break @iodopsin_breakdown @iodopsin	The breakdown of iodopsin by light breaks down iodopsin
+aqa-3.6.1.2-4.f20	3.6.1.2-4	.rel #dependson @iodopsin_breakdown @high_intensity_light	Breaking down iodopsin needs high-intensity light
+aqa-3.6.1.2-4.f21	3.6.1.2-4	.rel #cap @rod_cell @dim_light_vision	Rod cells work in dim light
+aqa-3.6.1.2-4.f22	3.6.1.2-4	.notRel #cap @cone_cell @dim_light_vision	Cone cells do not work in dim light
+aqa-3.6.1.2-4.f23	3.6.1.2-4	.rel #cap @cone_cell @bright_light_vision	Cone cells work in bright light
+aqa-3.6.1.2-4.f24	3.6.1.2-4	.quant .most (.atLeast @rod_bipolar @rod_cell 10)	Many rod cells usually connect to one bipolar neurone
+aqa-3.6.1.2-4.f25	3.6.1.2-4	.rel #char @rod_cell @rod_convergence	Many rod cells converge on one bipolar neurone
+aqa-3.6.1.2-4.f26	3.6.1.2-4	.rel #occurs @spatial_summation @rod_bipolar	Generator potentials from several rods add up in their bipolar neurone
+aqa-3.6.1.2-4.f27	3.6.1.2-4	.effect @spatial_summation .pos (.process @threshold_depol)	The summed generator potentials reach the threshold
+aqa-3.6.1.2-4.f28	3.6.1.2-4	.mediatedBy @rod_convergence .pos (.phenotype (@light_sensitivity.inCtx { cellType := @rod_cell })) (.process @spatial_summation)	Convergence makes rods sensitive to light by summation
+aqa-3.6.1.2-4.f29	3.6.1.2-4	.less @cone_cell @rod_cell @light_sensitivity	Rods are more sensitive to light than cones
+aqa-3.6.1.2-4.f30	3.6.1.2-4	.mediatedBy @rod_convergence .neg (.phenotype (@visual_acuity.inCtx { cellType := @rod_cell })) (.phenotype @receptor_resolution)	Convergence lowers rod acuity because the brain cannot tell which rod was stimulated
+aqa-3.6.1.2-4.f31	3.6.1.2-4	.effect @rod_convergence .neg (.phenotype @receptor_resolution)	Convergence stops the brain telling which rod was stimulated
+aqa-3.6.1.2-4.f32	3.6.1.2-4	.effect @receptor_resolution .pos (.phenotype @visual_acuity)	Telling which receptor was stimulated gives visual acuity
+aqa-3.6.1.2-4.f33	3.6.1.2-4	.less @rod_cell @cone_cell @visual_acuity	Cones give higher visual acuity than rods
+aqa-3.6.1.2-4.f34	3.6.1.2-4	.quant .most (.count (@cone_bipolar.inCtx { anatomy := @fovea }) @cone_cell 1)	In the fovea a bipolar neurone usually serves one cone cell
+aqa-3.6.1.2-4.f35	3.6.1.2-4	.quant .most (.rel #char (@cone_cell.inCtx { anatomy := @fovea }) @separate_cone_pathway)	Most cone cells in the fovea have their own pathway to the optic nerve
+aqa-3.6.1.2-4.f36	3.6.1.2-4	.mediatedBy @separate_cone_pathway .pos (.phenotype (@visual_acuity.inCtx { cellType := @cone_cell })) (.phenotype @receptor_resolution)	A separate pathway per cone gives high acuity because the brain can tell which cone was stimulated
+aqa-3.6.1.2-4.f37	3.6.1.2-4	.effect @separate_cone_pathway .neg (.phenotype (@light_sensitivity.inCtx { cellType := @cone_cell }))	A separate pathway per cone lowers sensitivity to light
+aqa-3.6.1.2-4.f38	3.6.1.2-4	.rel #dependson (@threshold_depol.inCtx { cellType := @cone_bipolar }) @high_intensity_light	A cone's bipolar neurone needs bright light to reach threshold
+aqa-3.6.1.2-4.f39	3.6.1.2-4	.count @rod_cell @visual_pigment_type 1	A rod cell has one type of pigment
+aqa-3.6.1.2-4.f40	3.6.1.2-4	.notRel #cap @rod_cell @colour_vision	Rods do not give colour vision
+aqa-3.6.1.2-4.f41	3.6.1.2-4	.rel #cap @rod_cell @monochrome_vision	Rods give vision in black and white
+aqa-3.6.1.2-4.f42	3.6.1.2-4	.rel #occurs @cone_comparison @brain	The brain compares how strongly each cone type is stimulated
+aqa-3.6.1.2-4.f43	3.6.1.2-4	.rel #part @colour_vision @cone_comparison	Colour vision comes from that comparison
+aqa-3.6.1.2-4.f44	3.6.1.2-4	.rel #particip @cone_cell @colour_vision	Cone cells take part in colour vision
+aqa-3.6.1.2-4.f45	3.6.1.2-4	.notRel #dependson @rhodopsin_breakdown @high_intensity_light	Breaking down rhodopsin does not need high-intensity light
+aqa-3.6.1.2-4.f46	3.6.1.2-4	.quant .most (.rel #char (@generator_potential.inCtx { cellType := @rod_cell }) @below_threshold_size)	A single rod's generator potential is usually too small to reach threshold alone
+aqa-3.6.1.2-4.f47	3.6.1.2-4	.effect @separate_cone_pathway .pos (.phenotype @receptor_resolution)	Each cone having its own bipolar neurone lets the brain tell which cone was stimulated
+aqa-3.6.1.2-4.f48	3.6.1.2-4	.effect @separate_cone_pathway .neg (.process @spatial_summation)	Each cone having its own bipolar neurone prevents summation
+aqa-3.6.1.2-4.f49	3.6.1.2-4	.rel #isa @rhodopsin @visual_pigment_type	Rhodopsin is a type of visual pigment
+aqa-3.6.1.2-2.f18	3.6.1.2-2	.rel #isa @pc_outer_lamella @pc_lamella	An outer-capsule lamella is a lamella of the corpuscle
+aqa-3.6.1.2-2.f19	3.6.1.2-2	.rel #surrounded @pc_ending @pc_outer_lamella	The ending is surrounded by the outer-capsule lamellae
+aqa-3.6.1.2-2.f20	3.6.1.2-2	.atLeast @pacinian @pc_outer_lamella 10	A Pacinian corpuscle has many outer-capsule lamellae
+aqa-3.6.1.2-2.f21	3.6.1.2-2	.rel #char @pc_outer_lamella @concentric_layers	The outer-capsule lamellae are concentric layers
+aqa-3.6.1.2-4.f50	3.6.1.2-4	.effect @low_intensity_light .pos (.process @rhodopsin_breakdown)	Dim light breaks down rhodopsin
+aqa-3.6.1.3-1.f1	3.6.1.3-1	.rel #char @cardiac_muscle @myogenic	Heart muscle is myogenic
+aqa-3.6.1.3-1.f2	3.6.1.3-1	.rel #cap @cardiac_muscle @heartbeat_initiation	Heart muscle can start its own beat
+aqa-3.6.1.3-1.f3	3.6.1.3-1	.notRel #dependson @heartbeat_initiation @nerve_impulse	Starting a heartbeat does not depend on nerve impulses
+aqa-3.6.1.3-1.f4	3.6.1.3-1	.rel #cap @cardiac_muscle @cardiac_muscle_contraction	Heart muscle contracts
+aqa-3.6.1.3-1.f5	3.6.1.3-1	.rel #cap @cardiac_muscle @cardiac_relaxation	Heart muscle relaxes
+aqa-3.6.1.3-1.f6	3.6.1.3-1	.rel #partof @san @ra_wall	The sinoatrial node is part of the wall of the right atrium
+aqa-3.6.1.3-1.f7	3.6.1.3-1	.rel #partof @ra_wall @right_atrium	That wall belongs to the right atrium
+aqa-3.6.1.3-1.f8	3.6.1.3-1	.rel #composed @san @cardiomyocyte	The sinoatrial node is a group of specialised heart muscle cells
+aqa-3.6.1.3-1.f9	3.6.1.3-1	.rel #isa @san @cardiac_pacemaker	The sinoatrial node is the heart's pacemaker
+aqa-3.6.1.3-1.f10	3.6.1.3-1	.rel #cap @san @excitation_initiation	The sinoatrial node sends out waves of electrical excitation
+aqa-3.6.1.3-1.f12	3.6.1.3-1	.rel #char (@excitation_initiation.inCtx { anatomy := @san }) @regular_rhythm	The sinoatrial node sends out these waves at a regular rhythm
+aqa-3.6.1.3-1.f13	3.6.1.3-1	.rel #precedes @excitation_initiation @atrial_spread	Each wave then spreads across the atria
+aqa-3.6.1.3-1.f15	3.6.1.3-1	.rel #occurs @atrial_spread @right_atrium	The wave spreads over the right atrium
+aqa-3.6.1.3-1.f16	3.6.1.3-1	.rel #occurs @atrial_spread @left_atrium	The wave spreads over the left atrium
+aqa-3.6.1.3-1.f17	3.6.1.3-1	.effect @atrial_spread .pos (.process @atrial_systole)	Excitation spreading across the atria makes both atria contract
+aqa-3.6.1.3-1.f18	3.6.1.3-1	.rel #adj @av_insulating_layer @atrium	The non-conducting layer borders the atria
+aqa-3.6.1.3-1.f19	3.6.1.3-1	.rel #adj @av_insulating_layer @ventricle	The non-conducting layer borders the ventricles
+aqa-3.6.1.3-1.f20	3.6.1.3-1	.notRel #cap @av_insulating_layer @excitation_conduction	The layer does not conduct excitation
+aqa-3.6.1.3-1.f21	3.6.1.3-1	.effect @av_insulating_layer .neg (.process @direct_av_spread)	The layer stops excitation passing straight from the atria to the ventricles
+aqa-3.6.1.3-1.f22	3.6.1.3-1	.rel #occurs @avn_relay @avn	The relay happens in the atrioventricular node
+aqa-3.6.1.3-1.f23	3.6.1.3-1	.rel #cap @avn @avn_relay	The atrioventricular node picks up excitation and passes it on
+aqa-3.6.1.3-1.f24	3.6.1.3-1	.rel #tostart @avn_relay @atrium	The relay takes excitation from the atria
+aqa-3.6.1.3-1.f25	3.6.1.3-1	.rel #toend @avn_relay @bundle_of_his	The relay passes excitation to the bundle of His
+aqa-3.6.1.3-1.f26	3.6.1.3-1	.rel #part @avn_relay @av_delay	The relay includes a short delay
+aqa-3.6.1.3-1.f27	3.6.1.3-1	.rel #precedes @av_delay @his_conduction	After the delay excitation goes on down the bundle of His
+aqa-3.6.1.3-1.f28	3.6.1.3-1	.effect @av_delay .pos (.process @atrial_emptying_complete)	The delay lets the atria empty fully into the ventricles
+aqa-3.6.1.3-1.f29	3.6.1.3-1	.rel #isa @atrial_emptying_complete @atria_to_ventricle_flow	Emptying of the atria is blood flowing from atria to ventricles
+aqa-3.6.1.3-1.f30	3.6.1.3-1	.rel #precedes @atrial_emptying_complete @vent_systole	The atria finish emptying before the ventricles contract
+aqa-3.6.1.3-1.f31	3.6.1.3-1	.rel #precedes @atrial_systole @vent_systole	Atrial contraction comes before ventricular contraction
+aqa-3.6.1.3-1.f32	3.6.1.3-1	.rel #loc @bundle_of_his @ivs	The bundle of His runs in the septum between the ventricles
+aqa-3.6.1.3-1.f33	3.6.1.3-1	.rel #occurs @his_conduction @bundle_of_his	Conduction along the bundle of His
+aqa-3.6.1.3-1.f34	3.6.1.3-1	.rel #tostart @his_conduction @avn	The bundle carries excitation from the atrioventricular node
+aqa-3.6.1.3-1.f35	3.6.1.3-1	.rel #toend @his_conduction @heart_apex	The bundle carries excitation down to the apex
+aqa-3.6.1.3-1.f36	3.6.1.3-1	.rel #adj (@bundle_of_his.inCtx { anatomy := @heart_apex }) @purkyne_tissue	At the apex the bundle of His joins and branches into Purkyne tissue
+aqa-3.6.1.3-1.f37	3.6.1.3-1	.rel #precedes @his_conduction @purkyne_conduction	Excitation passes from the bundle of His into Purkyne tissue
+aqa-3.6.1.3-1.f38	3.6.1.3-1	.rel #loc @purkyne_tissue @ventricle_wall	Purkyne tissue lies in the walls of the ventricles
+aqa-3.6.1.3-1.f39	3.6.1.3-1	.rel #occurs @purkyne_conduction @purkyne_tissue	Conduction along Purkyne tissue
+aqa-3.6.1.3-1.f40	3.6.1.3-1	.rel #tostart @purkyne_conduction @heart_apex	Purkyne conduction starts at the apex
+aqa-3.6.1.3-1.f41	3.6.1.3-1	.rel #toend @purkyne_conduction @ventricle_base	Purkyne tissue carries excitation up the ventricle walls towards the base
+aqa-3.6.1.3-1.f42	3.6.1.3-1	.effect @purkyne_conduction .pos (.process @apex_up_contraction)	Purkyne conduction makes the ventricles contract from the apex upwards
+aqa-3.6.1.3-1.f43	3.6.1.3-1	.rel #isa @apex_up_contraction @vent_systole	That contraction is ventricular systole
+aqa-3.6.1.3-1.f44	3.6.1.3-1	.effect @apex_up_contraction .pos (.process @vent_ejection)	Contraction from the apex up pushes blood out of the ventricles into the arteries
+aqa-3.6.1.3-1.f45	3.6.1.3-1	.rel #toend @vent_ejection @artery	Ejected blood goes into the arteries
+aqa-3.6.1.3-2.f1	3.6.1.3-2	.rel #loc @cv_centre @medulla_oblongata	The cardiovascular centre is in the medulla oblongata
+aqa-3.6.1.3-2.f2	3.6.1.3-2	.rel #partof @medulla_oblongata @brain	The medulla oblongata is part of the brain
+aqa-3.6.1.3-2.f3	3.6.1.3-2	.rel #particip @cv_centre @hr_regulation	The cardiovascular centre controls heart rate
+aqa-3.6.1.3-2.f4	3.6.1.3-2	.rel #isa @mechanoreceptor @sensory_receptor	A pressure receptor is a sensory receptor
+aqa-3.6.1.3-2.f5	3.6.1.3-2	.quant .some (.rel #loc @mechanoreceptor @aortic_wall)	Some pressure receptors are in the wall of the aorta
+aqa-3.6.1.3-2.f6	3.6.1.3-2	.quant .some (.rel #loc @mechanoreceptor @carotid_wall)	Some pressure receptors are in the walls of the carotid arteries
+aqa-3.6.1.3-2.f7	3.6.1.3-2	.rel #partof @aortic_wall @aorta	The aortic wall belongs to the aorta
+aqa-3.6.1.3-2.f8	3.6.1.3-2	.rel #partof @carotid_wall @carotid_artery	The carotid wall belongs to a carotid artery
+aqa-3.6.1.3-2.f9	3.6.1.3-2	.rel #isa @carotid_artery @artery	A carotid artery is an artery
+aqa-3.6.1.3-2.f10	3.6.1.3-2	.rel #cap @mechanoreceptor @bp_change_detection	Pressure receptors detect changes in blood pressure
+aqa-3.6.1.3-2.f11	3.6.1.3-2	.rel #isa @cv_chemoreceptor @sensory_receptor	A chemoreceptor is a sensory receptor
+aqa-3.6.1.3-2.f12	3.6.1.3-2	.quant .some (.rel #loc @cv_chemoreceptor @aorta)	Some of these chemoreceptors are in the aorta
+aqa-3.6.1.3-2.f13	3.6.1.3-2	.quant .some (.rel #loc @cv_chemoreceptor @carotid_artery)	Some are in the carotid arteries
+aqa-3.6.1.3-2.f14	3.6.1.3-2	.quant .some (.rel #loc @cv_chemoreceptor @medulla_oblongata)	Some are in the medulla
+aqa-3.6.1.3-2.f15	3.6.1.3-2	.rel #cap @cv_chemoreceptor @blood_co2_change_detection	These chemoreceptors detect changes in blood carbon dioxide
+aqa-3.6.1.3-2.f16	3.6.1.3-2	.rel #cap @cv_chemoreceptor @blood_ph_change_detection	They detect a change in blood pH
+aqa-3.6.1.3-2.f17	3.6.1.3-2	.rel #dependson @blood_co2_change_detection @blood_ph_change_detection	They detect carbon dioxide through the change it makes in blood pH
+aqa-3.6.1.3-2.f18	3.6.1.3-2	.effect @blood_co2_rise .neg (.phenotype @blood_ph)	More carbon dioxide in the blood lowers blood pH
+aqa-3.6.1.3-2.f19	3.6.1.3-2	.rel #part @ans @sns	The autonomic nervous system includes the sympathetic system
+aqa-3.6.1.3-2.f20	3.6.1.3-2	.rel #part @ans @psns	The autonomic nervous system includes the parasympathetic system
+aqa-3.6.1.3-2.f21	3.6.1.3-2	.rel #particip @ans @hr_regulation	The autonomic nervous system controls heart rate
+aqa-3.6.1.3-2.f22	3.6.1.3-2	.rel #partof @symp_nerve @sns	A sympathetic nerve to the heart is part of the sympathetic system
+aqa-3.6.1.3-2.f23	3.6.1.3-2	.rel #partof @parasymp_nerve @psns	A parasympathetic nerve to the heart is part of the parasympathetic system
+aqa-3.6.1.3-2.f24	3.6.1.3-2	.effect @symp_nerve .pos (.phenotype @heart_rate)	Sympathetic nerves raise heart rate
+aqa-3.6.1.3-2.f25	3.6.1.3-2	.effect @parasymp_nerve .neg (.phenotype @heart_rate)	Parasympathetic nerves lower heart rate
+aqa-3.6.1.3-2.f26	3.6.1.3-2	.rel #isa @san @effector	The sinoatrial node is the effector
+aqa-3.6.1.3-2.f27	3.6.1.3-2	.effect @symp_nerve .pos (.phenotype @san_wave_frequency)	Sympathetic nerves make the sinoatrial node send waves more often
+aqa-3.6.1.3-2.f28	3.6.1.3-2	.effect @parasymp_nerve .neg (.phenotype @san_wave_frequency)	Parasympathetic nerves make the sinoatrial node send waves less often
+aqa-3.6.1.3-2.f29	3.6.1.3-2	.quant .most (.effect @san_wave_frequency .pos (.phenotype @heart_rate))	More frequent waves from the sinoatrial node raise heart rate
+aqa-3.6.1.3-2.f30	3.6.1.3-2	.effect @bp_rise .pos (.phenotype @baro_impulse_freq)	A rise in blood pressure makes pressure receptors send more impulses to the medulla
+aqa-3.6.1.3-2.f31	3.6.1.3-2	.effect @baro_impulse_freq .pos (.phenotype @psns_impulse_freq)	More impulses from pressure receptors make the medulla send more parasympathetic impulses
+aqa-3.6.1.3-2.f32	3.6.1.3-2	.effect @psns_impulse_freq .neg (.phenotype @heart_rate)	More parasympathetic impulses slow the heart
+aqa-3.6.1.3-2.f33	3.6.1.3-2	.mediatedBy @bp_rise .neg (.phenotype @heart_rate) (.phenotype @psns_impulse_freq)	A rise in blood pressure slows the heart through more parasympathetic impulses
+aqa-3.6.1.3-2.f34	3.6.1.3-2	.effect @bp_fall .pos (.phenotype @sns_impulse_freq)	A fall in blood pressure makes the medulla send more sympathetic impulses
+aqa-3.6.1.3-2.f35	3.6.1.3-2	.effect @sns_impulse_freq .pos (.phenotype @heart_rate)	More sympathetic impulses speed the heart
+aqa-3.6.1.3-2.f36	3.6.1.3-2	.mediatedBy @bp_fall .pos (.phenotype @heart_rate) (.phenotype @sns_impulse_freq)	A fall in blood pressure speeds the heart through more sympathetic impulses
+aqa-3.6.1.3-2.f37	3.6.1.3-2	.effect @bp_fall .neg (.phenotype @baro_impulse_freq)	A fall in blood pressure changes the impulses pressure receptors send to the medulla (fewer)
+aqa-3.6.1.3-2.f38	3.6.1.3-2	.effect @blood_ph_fall .pos (.phenotype @chemo_impulse_freq)	A fall in blood pH makes chemoreceptors send more impulses to the medulla
+aqa-3.6.1.3-2.f39	3.6.1.3-2	.quant .most (.effect @chemo_impulse_freq .pos (.phenotype @sns_impulse_freq))	More chemoreceptor impulses usually make the medulla send more sympathetic impulses
+aqa-3.6.1.3-2.f40	3.6.1.3-2	.quant .most (.mediatedBy @blood_co2_rise .pos (.phenotype @heart_rate) (.phenotype @sns_impulse_freq))	A rise in blood carbon dioxide usually raises heart rate through more sympathetic impulses
+aqa-3.6.1.3-2.f50	3.6.1.3-2	.rel #cap @mechanoreceptor @baro_signalling	Pressure receptors send impulses
+aqa-3.6.1.3-2.f51	3.6.1.3-2	.rel #toend @baro_signalling @medulla_oblongata	Those impulses go to the medulla
+aqa-3.6.1.3-2.f52	3.6.1.3-2	.rel #cap @cv_chemoreceptor @chemo_signalling	Chemoreceptors send impulses
+aqa-3.6.1.3-2.f53	3.6.1.3-2	.rel #toend @chemo_signalling @medulla_oblongata	Those impulses go to the medulla
+aqa-3.6.1.3-2.f54	3.6.1.3-2	.effect @blood_ph_fall .pos (.process @blood_ph_change_detection)	Chemoreceptors detect a fall in blood pH
+aqa-3.6.1.3-2.f55	3.6.1.3-2	.rel #tostart @psns_output @medulla_oblongata	Parasympathetic impulses to the heart start in the medulla
+aqa-3.6.1.3-2.f56	3.6.1.3-2	.rel #toend @psns_output @san	Parasympathetic impulses reach the sinoatrial node
+aqa-3.6.1.3-2.f57	3.6.1.3-2	.rel #occurs @psns_output @parasymp_nerve	They travel along parasympathetic nerves
+aqa-3.6.1.3-2.f58	3.6.1.3-2	.rel #cap @cv_centre @psns_output	The cardiovascular centre sends parasympathetic impulses to the heart
+aqa-3.6.1.3-2.f59	3.6.1.3-2	.rel #tostart @sns_output @medulla_oblongata	Sympathetic impulses to the heart start in the medulla
+aqa-3.6.1.3-2.f60	3.6.1.3-2	.rel #toend @sns_output @san	Sympathetic impulses reach the sinoatrial node
+aqa-3.6.1.3-2.f61	3.6.1.3-2	.rel #occurs @sns_output @symp_nerve	They travel along sympathetic nerves
+aqa-3.6.1.3-2.f62	3.6.1.3-2	.rel #cap @cv_centre @sns_output	The cardiovascular centre sends sympathetic impulses to the heart
+aqa-3.6.1.3-2.f63	3.6.1.3-2	.effect @baro_impulse_freq .neg (.phenotype @sns_impulse_freq)	Fewer impulses from pressure receptors lead the medulla to send more sympathetic impulses
+aqa-3.6.2.1-1.f1	3.6.2.1-1	.rel #cap @motor_neuron @nerve_impulse_transmission	A motor neurone conducts nerve impulses
+aqa-3.6.2.1-1.f2	3.6.2.1-1	.quant .most (.rel #tostart (@nerve_impulse_transmission.inCtx { cellType := @motor_neuron }) @cns)	Impulses in a motor neurone usually start from the central nervous system (autonomic ones can start in a ganglion)
+aqa-3.6.2.1-1.f3	3.6.2.1-1	.rel #toend (@nerve_impulse_transmission.inCtx { cellType := @motor_neuron }) @effector	Impulses in a motor neurone go to an effector
+aqa-3.6.2.1-1.f4	3.6.2.1-1	.rel #isa @skeletal_muscle @effector	A muscle is an effector
+aqa-3.6.2.1-1.f5	3.6.2.1-1	.rel #isa @gland @effector	A gland is an effector
+aqa-3.6.2.1-1.f6	3.6.2.1-1	.quant .some (.rel #isa @effector @skeletal_muscle)	Some effectors are muscles
+aqa-3.6.2.1-1.f7	3.6.2.1-1	.quant .some (.rel #isa @effector @gland)	Some effectors are glands
+aqa-3.6.2.1-1.f8	3.6.2.1-1	.rel #part (@neuronal_cell_body.inCtx { cellType := @motor_neuron }) @rough_er	The cell body of a motor neurone has rough ER
+aqa-3.6.2.1-1.f9	3.6.2.1-1	.rel #part (@neuronal_cell_body.inCtx { cellType := @motor_neuron }) @mitochondrion	The cell body of a motor neurone has mitochondria
+aqa-3.6.2.1-1.f10	3.6.2.1-1	.rel #part (@neuronal_cell_body.inCtx { cellType := @motor_neuron }) @golgi_apparatus	The cell body of a motor neurone has a Golgi apparatus
+aqa-3.6.2.1-1.f11	3.6.2.1-1	.atLeast (@neuronal_cell_body.inCtx { cellType := @motor_neuron }) @membrane_bounded_organelle 100	The cell body of a motor neurone holds many organelles
+aqa-3.6.2.1-1.f12	3.6.2.1-1	.rel #isa @dendrite @neuron_projection	A dendrite is an extension of a neurone
+aqa-3.6.2.1-1.f13	3.6.2.1-1	.rel #adj (@dendrite.inCtx { cellType := @motor_neuron }) (@neuronal_cell_body.inCtx { cellType := @motor_neuron })	A motor neurone's dendrites extend from its cell body
+aqa-3.6.2.1-1.f14	3.6.2.1-1	.rel #char (@dendrite.inCtx { cellType := @motor_neuron }) @branched	A motor neurone's dendrites are branched
+aqa-3.6.2.1-1.f15	3.6.2.1-1	.rel #char (@dendrite.inCtx { cellType := @motor_neuron }) @short	A motor neurone's dendrites are short
+aqa-3.6.2.1-1.f16	3.6.2.1-1	.less (@dendrite.inCtx { cellType := @motor_neuron }) (@axon.inCtx { cellType := @motor_neuron }) @length	A motor neurone's dendrites are shorter than its axon
+aqa-3.6.2.1-1.f17	3.6.2.1-1	.rel #cap (@dendrite.inCtx { cellType := @motor_neuron }) @impulse_reception	A motor neurone's dendrites receive impulses from other neurones
+aqa-3.6.2.1-1.f18	3.6.2.1-1	.count @motor_neuron @axon 1	A motor neurone has a single axon
+aqa-3.6.2.1-1.f19	3.6.2.1-1	.rel #isa @axon @neuron_projection	An axon is an extension of a neurone
+aqa-3.6.2.1-1.f20	3.6.2.1-1	.rel #char (@axon.inCtx { cellType := @motor_neuron }) @long_thin_fibre	A motor neurone's axon is a long thin fibre
+aqa-3.6.2.1-1.f21	3.6.2.1-1	.rel #cap (@axon.inCtx { cellType := @motor_neuron }) @axonal_conduction	A motor neurone's axon conducts impulses
+aqa-3.6.2.1-1.f22	3.6.2.1-1	.rel #tostart (@axonal_conduction.inCtx { cellType := @motor_neuron }) @neuronal_cell_body	Conduction along a motor axon runs away from the cell body
+aqa-3.6.2.1-1.f23	3.6.2.1-1	.rel #toend (@axonal_conduction.inCtx { cellType := @motor_neuron }) @effector	Conduction along a motor axon runs towards an effector
+aqa-3.6.2.1-1.f24	3.6.2.1-1	.rel #cap @myelinating_schwann_cell @schwann_wrapping	A myelinating Schwann cell can wrap round an axon many times
+aqa-3.6.2.1-1.f25	3.6.2.1-1	.rel #formed (@myelin_sheath.inCtx { anatomy := @pns }) @schwann_wrapping	Outside the brain and spinal cord, a myelin sheath forms by a Schwann cell wrapping round the axon
+aqa-3.6.2.1-1.f26	3.6.2.1-1	.quant .most (.rel #surrounded (@myelinated_axon.inCtx { cellType := @motor_neuron }) @schwann_cell)	Most of a myelinated motor axon is wrapped by Schwann cells
+aqa-3.6.2.1-1.f27	3.6.2.1-1	.rel #surrounded @myelinated_axon @myelin_sheath	A myelinated axon is wrapped in a myelin sheath
+aqa-3.6.2.1-1.f28	3.6.2.1-1	.atLeast @myelin_sheath @myelin_layer 2	A myelin sheath has several membrane layers
+aqa-3.6.2.1-1.f29	3.6.2.1-1	.quant .most (.atLeast @myelin_sheath @myelin_layer 10)	Most myelin sheaths have many membrane layers
+aqa-3.6.2.1-1.f30	3.6.2.1-1	.rel #composed @myelin_sheath @lipid	A myelin sheath is mostly lipid
+aqa-3.6.2.1-1.f31	3.6.2.1-1	.rel #char @myelin_sheath @electrical_insulation	A myelin sheath insulates electrically
+aqa-3.6.2.1-1.f32	3.6.2.1-1	.rel #isa @node_of_ranvier @myelin_gap	A node of Ranvier is a small gap in the myelin sheath
+aqa-3.6.2.1-1.f33	3.6.2.1-1	.less @node_of_ranvier @internode @length	A node is much shorter than the myelinated stretch beside it
+aqa-3.6.2.1-1.f34	3.6.2.1-1	.rel #adj @node_of_ranvier @internode	A node lies between myelinated stretches
+aqa-3.6.2.1-1.f35	3.6.2.1-1	.quant .most (.rel #adj (@node_of_ranvier.inCtx { cellType := @motor_neuron }) @schwann_cell)	Most nodes of a motor neurone lie between neighbouring Schwann cells
+aqa-3.6.2.1-1.f36	3.6.2.1-1	.rel #part @node_of_ranvier @axolemma	At a node the axon membrane is present
+aqa-3.6.2.1-1.f37	3.6.2.1-1	.notRel #surrounded (@axolemma.refine #partof @node_of_ranvier) @myelin_sheath	At a node the axon membrane is not covered by myelin
+aqa-3.6.2.1-1.f38	3.6.2.1-1	.rel #adj (@axolemma.refine #partof @node_of_ranvier) @tissue_fluid	At a node the axon membrane is exposed to the tissue fluid
+aqa-3.6.2.1-1.f39	3.6.2.1-1	.rel #partof @axon_terminus @axon	Axon terminals are at the end of the axon
+aqa-3.6.2.1-1.f40	3.6.2.1-1	.rel #partof (@axon_terminus.inCtx { cellType := @motor_neuron }) @synapse	A motor neurone's axon terminals form synapses
+aqa-3.6.2.1-1.f41	3.6.2.1-1	.rel #adj (@axon_terminus.inCtx { cellType := @motor_neuron }) @effector	A motor neurone's axon terminals meet an effector
+aqa-3.6.2.1-1.f42	3.6.2.1-1	.rel #isa @nmj @synapse	A neuromuscular junction is a synapse
+aqa-3.6.2.1-1.f43	3.6.2.1-1	.rel #part @nmj @axon_terminus	A neuromuscular junction includes an axon terminal
+aqa-3.6.2.1-1.f44	3.6.2.1-1	.quant .most (.rel #partof (@axon_terminus.inCtx { cellType := @motor_neuron }) @nmj)	Most motor axon terminals form neuromuscular junctions
+aqa-3.6.2.1-1.f45	3.6.2.1-1	.rel #adj (@axon_terminus.refine #partof @nmj) @muscle_fibre	At a neuromuscular junction the terminal meets a muscle fibre
+aqa-3.6.2.1-2.f1	3.6.2.1-2	.less (@axon_cytoplasm.refine #partof @resting_axon) @tissue_fluid @electric_potential	At rest the inside of an axon is negative relative to the outside
+aqa-3.6.2.1-2.f2	3.6.2.1-2	".quant .most (.measure (@axolemma.refine #partof @resting_axon) @membrane_potential (-80) (-60) ""mV"")"	A resting axon membrane sits at about minus 70 mV
+aqa-3.6.2.1-2.f3	3.6.2.1-2	.rel #char (@axolemma.refine #partof @resting_axon) @polarised	A resting axon membrane is polarised
+aqa-3.6.2.1-2.f4	3.6.2.1-2	.rel #part @axolemma @nak_pump	The axon membrane has sodium-potassium pumps
+aqa-3.6.2.1-2.f5	3.6.2.1-2	.rel #hasp @nak_pump_cycle @nak_pump	A pump cycle uses the pump
+aqa-3.6.2.1-2.f6	3.6.2.1-2	.rel #isa @nak_pump_cycle @active_transport	The sodium-potassium pump does active transport
+aqa-3.6.2.1-2.f7	3.6.2.1-2	.rel #in @nak_pump_cycle @atp	The pump uses ATP
+aqa-3.6.2.1-2.f8	3.6.2.1-2	.consumes @nak_pump_cycle @atp 1	Each pump cycle uses one ATP
+aqa-3.6.2.1-2.f9	3.6.2.1-2	.count @nak_pump_cycle @na_out_step 3	Each pump cycle moves three sodium ions out
+aqa-3.6.2.1-2.f10	3.6.2.1-2	.count @nak_pump_cycle @k_in_step 2	Each pump cycle moves two potassium ions in
+aqa-3.6.2.1-2.f11	3.6.2.1-2	.effect @nak_pump_cycle .pos (.phenotype @na_gradient)	The pump builds the sodium gradient
+aqa-3.6.2.1-2.f12	3.6.2.1-2	.effect @nak_pump_cycle .pos (.phenotype @k_gradient)	The pump builds the potassium gradient
+aqa-3.6.2.1-2.f13	3.6.2.1-2	.effect @nak_pump_cycle .pos (.amount (@sodium.inCtx { anatomy := @tissue_fluid }))	The pump raises sodium outside
+aqa-3.6.2.1-2.f14	3.6.2.1-2	.effect @nak_pump_cycle .pos (.amount (@potassium.inCtx { component := @axon_cytoplasm }))	The pump raises potassium inside the axon
+aqa-3.6.2.1-2.f15	3.6.2.1-2	.less (@sodium.inCtx { component := @axon_cytoplasm }) (@sodium.inCtx { anatomy := @tissue_fluid }) @concentration	Sodium is more concentrated outside the axon
+aqa-3.6.2.1-2.f16	3.6.2.1-2	.less (@potassium.inCtx { anatomy := @tissue_fluid }) (@potassium.inCtx { component := @axon_cytoplasm }) @concentration	Potassium is more concentrated inside the axon
+aqa-3.6.2.1-2.f17	3.6.2.1-2	.less @rest_na_permeability @rest_k_permeability @magnitude	At rest the axon membrane lets potassium through more readily than sodium
+aqa-3.6.2.1-2.f18	3.6.2.1-2	.less @rest_open_na_channels @rest_open_k_channels @magnitude	At rest more potassium channels are open than sodium channels
+aqa-3.6.2.1-2.f19	3.6.2.1-2	.effect @rest_open_k_channels .pos (.phenotype @rest_k_permeability)	More open potassium channels make the membrane more permeable to potassium
+aqa-3.6.2.1-2.f20	3.6.2.1-2	.effect @rest_open_na_channels .pos (.phenotype @rest_na_permeability)	More open sodium channels make the membrane more permeable to sodium
+aqa-3.6.2.1-2.f21	3.6.2.1-2	.rel #isa @k_diffusion_out @ion_diffusion	Potassium leaving is diffusion
+aqa-3.6.2.1-2.f22	3.6.2.1-2	.rel #isa @na_downhill_entry @ion_diffusion	Sodium entering is diffusion
+aqa-3.6.2.1-2.f23	3.6.2.1-2	.rel #tostart (@k_diffusion_out.inCtx { component := @resting_axon }) @axon_cytoplasm	In a resting axon potassium diffuses from inside
+aqa-3.6.2.1-2.f24	3.6.2.1-2	.rel #toend (@k_diffusion_out.inCtx { component := @resting_axon }) @tissue_fluid	to outside
+aqa-3.6.2.1-2.f25	3.6.2.1-2	.effect @k_gradient .pos (.process @k_diffusion_out)	The potassium gradient drives potassium out
+aqa-3.6.2.1-2.f26	3.6.2.1-2	.less (@na_downhill_entry.inCtx { stage := @rp_setup }) (@k_diffusion_out.inCtx { stage := @rp_setup }) @ion_flow_rate	While the resting potential is set up, sodium diffuses in more slowly than potassium diffuses out
+aqa-3.6.2.1-2.f27	3.6.2.1-2	.less (@cation_influx.inCtx { stage := @rp_setup }) (@cation_efflux.inCtx { stage := @rp_setup }) @ion_flow_rate	While the resting potential is set up, more positive ions leave than enter
+aqa-3.6.2.1-2.f28	3.6.2.1-2	.rel #partof @net_cation_loss @rp_setup	Net loss of positive ions is part of setting up the resting potential
+aqa-3.6.2.1-2.f29	3.6.2.1-2	.effect @nak_pump_cycle .pos (.process @net_cation_loss)	The pump adds to the net loss of positive ions
+aqa-3.6.2.1-2.f30	3.6.2.1-2	.effect @k_diffusion_out .pos (.process @net_cation_loss)	Potassium diffusing out adds to the net loss of positive ions
+aqa-3.6.2.1-2.f31	3.6.2.1-2	.effect @net_cation_loss .pos (.phenotype @polarised)	The net loss of positive ions polarises the membrane, negative inside
+aqa-3.6.2.1-2.f32	3.6.2.1-2	.effect @polarised .pos (.process @k_inward_attraction)	The negative inside attracts potassium ions back
+aqa-3.6.2.1-2.f33	3.6.2.1-2	.effect @k_inward_attraction .neg (.process @k_diffusion_out)	That attraction holds back potassium diffusing out
+aqa-3.6.2.1-2.f34	3.6.2.1-2	.rel #detby @k_electrochemical_gradient @k_gradient	The potassium electrochemical gradient depends on the concentration gradient
+aqa-3.6.2.1-2.f35	3.6.2.1-2	.rel #detby @k_electrochemical_gradient @polarised	and on the charge across the membrane
+aqa-3.6.2.1-2.f36	3.6.2.1-2	.effect @k_electrochemical_gradient .pos (.process @rp_maintenance)	The electrochemical gradient keeps the resting potential steady
+aqa-3.6.2.1-2.f37	3.6.2.1-2	.effect @nak_pump_cycle .pos (.process @rp_maintenance)	The pump keeps the resting potential steady
+aqa-3.6.2.1-4.f1	3.6.2.1-4	.quant .most (.effect @detection_of_stimulus .pos (.process @na_channel_opening))	A stimulus at a neurone usually opens sodium ion channels
+aqa-3.6.2.1-4.f2	3.6.2.1-4	.effect @na_channel_opening .pos (.process @na_downhill_entry)	Open sodium channels let sodium ions diffuse into the cell
+aqa-3.6.2.1-4.f3	3.6.2.1-4	.effect @na_downhill_entry .pos (.process @depolarization)	Sodium ions diffusing in depolarise the membrane
+aqa-3.6.2.1-4.f4	3.6.2.1-4	.effect @threshold_depol .pos (.process @vg_na_opening)	Depolarisation to threshold opens more voltage-gated sodium channels
+aqa-3.6.2.1-4.f5	3.6.2.1-4	.rel #isa @vg_na_opening @na_channel_opening	Opening voltage-gated sodium channels is opening sodium channels
+aqa-3.6.2.1-4.f6	3.6.2.1-4	.quant .most (.rel #after @na_channel_closing @ap_peak)	Voltage-gated sodium channels mostly close after the peak
+aqa-3.6.2.1-4.f7	3.6.2.1-4	.quant .most (.rel #after @k_channel_opening @ap_peak)	Most voltage-gated potassium channel opening comes after the peak
+aqa-3.6.2.1-4.f8	3.6.2.1-4	.effect @na_channel_closing .neg (.process @na_downhill_entry)	Closing sodium channels stops sodium entry
+aqa-3.6.2.1-4.f9	3.6.2.1-4	.effect @k_channel_opening .pos (.process @k_efflux)	Open potassium channels let potassium ions diffuse out
+aqa-3.6.2.1-4.f10	3.6.2.1-4	.effect @k_efflux .pos (.process @repolarization)	Potassium ions diffusing out repolarise the membrane
+aqa-3.6.2.1-4.f11	3.6.2.1-4	.rel #part @action_potential @repolarization	An action potential includes a repolarisation
+aqa-3.6.2.1-4.f12	3.6.2.1-4	.rel #formed @local_current @na_downhill_entry	Local currents arise from sodium ions that have entered
+aqa-3.6.2.1-4.f13	3.6.2.1-4	.effect @local_current .pos (.process @next_region_depol)	Local currents depolarise the next region of membrane to threshold
+aqa-3.6.2.1-4.f14	3.6.2.1-4	.rel #isa @next_region_depol @threshold_depol	That is a depolarisation to threshold
+aqa-3.6.2.1-4.f15	3.6.2.1-4	.effect @next_region_depol .pos (.process @next_region_ap)	Reaching threshold there gives an action potential there
+aqa-3.6.2.1-4.f16	3.6.2.1-4	.rel #isa @next_region_ap @action_potential	That is an action potential
+aqa-3.6.2.1-4.f17	3.6.2.1-4	.mediatedBy @local_current .pos (.process @ap_propagation) (.process @next_region_depol)	Local currents propagate the action potential by depolarising the next region
+aqa-3.6.2.1-4.f18	3.6.2.1-4	.rel #occurs @continuous_conduction @nonmyelinated_axon	Continuous conduction happens in a non-myelinated axon
+aqa-3.6.2.1-4.f19	3.6.2.1-4	.rel #part @continuous_conduction @depol_wave	It consists of a wave of depolarisation along the whole membrane
+aqa-3.6.2.1-4.f20	3.6.2.1-4	.rel #occurs @depol_wave @nonmyelinated_axon	The wave runs along a non-myelinated axon
+aqa-3.6.2.1-4.f21	3.6.2.1-4	.notRel #occurs @saltatory @nonmyelinated_axon	No saltatory conduction in a non-myelinated axon
+aqa-3.6.2.1-4.f22	3.6.2.1-4;3.6.2.1-5	.rel #occurs @refractory_period @trailing_membrane	The membrane behind an action potential is in its refractory period
+aqa-3.6.2.1-4.f23	3.6.2.1-4;3.6.2.1-5	.notRel #cap @trailing_membrane @action_potential	The membrane just behind an action potential cannot fire another
+aqa-3.6.2.1-4.f24	3.6.2.1-4;3.6.2.1-5	.rel #char @ap_propagation @one_way_travel	An action potential travels one way along the axon
+aqa-3.6.2.1-4.f25	3.6.2.1-4;3.6.2.1-5	.rel #dependson @one_way_travel @refractory_period	One-way travel is due to the refractory period
+aqa-3.6.2.1-4.f26	3.6.2.1-4;3.6.2.1-5	.rel #dependson @ap_separation @refractory_period	The refractory period keeps action potentials separate
+aqa-3.6.2.1-4.f27	3.6.2.1-4;3.6.2.1-5	.rel #char @successive_aps @non_overlapping	Successive action potentials do not overlap
+aqa-3.6.2.1-4.f28	3.6.2.1-4	.rel #isa @pns_myelin_sheath @myelin_sheath	A peripheral myelin sheath is a myelin sheath
+aqa-3.6.2.1-4.f29	3.6.2.1-4	.rel #partof @pns_myelin_sheath @schwann_cell	A peripheral myelin sheath is formed by Schwann cells
+aqa-3.6.2.1-4.f30	3.6.2.1-4	.rel #char @myelin_sheath @electrical_insulation	A myelin sheath insulates the axon electrically
+aqa-3.6.2.1-4.f31	3.6.2.1-4	.rel #occurs (@ap_depolarisation.inCtx { component := @myelinated_axon }) @node_of_ranvier	In a myelinated axon depolarisation happens at the nodes
+aqa-3.6.2.1-4.f32	3.6.2.1-4	.notRel #occurs (@ap_depolarisation.inCtx { component := @myelinated_axon }) @internode	It does not happen in the myelinated stretches
+aqa-3.6.2.1-4.f33	3.6.2.1-4	.rel #loc (@node_of_ranvier.inCtx { anatomy := @pns }) @schwann_cell_gap	A peripheral node lies in the gap between Schwann cells
+aqa-3.6.2.1-4.f34	3.6.2.1-4	.rel #isa @saltatory @node_to_node_jump	Saltatory conduction is the action potential jumping node to node
+aqa-3.6.2.1-4.f35	3.6.2.1-4	.rel #isa @node_to_node_jump @saltatory	Jumping node to node is called saltatory conduction
+aqa-3.6.2.1-4.f36	3.6.2.1-4	.rel #occurs @node_to_node_jump @myelinated_axon	The jumping happens in a myelinated axon
+aqa-3.6.2.1-4.f37	3.6.2.1-4	.less @continuous_conduction @saltatory @speed_equal_diameter	At matched axon diameter, saltatory conduction is faster than non-myelinated conduction
+aqa-3.6.2.1-4.f38	3.6.2.1-4	.rel #isa @continuous_conduction @ap_propagation	Conduction along a non-myelinated axon is propagation of action potentials
+aqa-3.6.2.1-4.f39	3.6.2.1-4	.rel #isa @saltatory @ap_propagation	Saltatory conduction is propagation of action potentials
+aqa-3.6.2.1-5.f1	3.6.2.1-5	.rel #after @refractory_period @action_potential	The refractory period follows an action potential
+aqa-3.6.2.1-5.f2	3.6.2.1-5	.quant .most (.rel #char @refractory_period @short_duration)	The refractory period usually lasts a few milliseconds
+aqa-3.6.2.1-5.f3	3.6.2.1-5	.rel #part @refractory_period @abs_refractory	The refractory period includes an absolute refractory period
+aqa-3.6.2.1-5.f4	3.6.2.1-5	.notRel #cap (@axolemma.inCtx { stage := @abs_refractory }) @action_potential	In the absolute refractory period the axon membrane cannot make another action potential
+aqa-3.6.2.1-5.f5	3.6.2.1-5	.effect @refractory_period .neg (.process @action_potential)	The refractory period hinders a new action potential
+aqa-3.6.2.1-5.f6	3.6.2.1-5	.notRel #cap (@vgsc_complex.inCtx { stage := @abs_refractory }) @vg_na_opening	In the absolute refractory period the voltage-gated sodium channels cannot open
+aqa-3.6.2.1-5.f7	3.6.2.1-5	.mediatedBy @abs_refractory .neg (.process @action_potential) (.process @vg_na_opening)	It blocks a new action potential by keeping sodium channels from opening
+aqa-3.6.2.1-5.f8	3.6.2.1-5	.rel #dependson @min_ap_interval @refractory_period	The refractory period sets a minimum time between action potentials
+aqa-3.6.2.1-5.f9	3.6.2.1-5	.effect @refractory_duration .pos (.phenotype @min_ap_interval)	A longer refractory period lengthens that minimum time
+aqa-3.6.2.1-5.f10	3.6.2.1-5	.effect @min_ap_interval .neg (.phenotype @max_ap_frequency)	A longer minimum interval lowers the highest impulse frequency
+aqa-3.6.2.1-5.f11	3.6.2.1-5	.rel #dependson @max_ap_frequency @refractory_period	The refractory period limits how many impulses per second
+aqa-3.6.2.1-4.f40	3.6.2.1-4	.effect @myelin_sheath .neg (.process (@ap_depolarisation.inCtx { component := @internode }))	The insulating sheath keeps depolarisation out of the myelinated stretches
+aqa-3.6.2.1-5.f12	3.6.2.1-5	.rel #char (@vgsc_complex.inCtx { stage := @abs_refractory }) @inactivated_channel	In the absolute refractory period the voltage-gated sodium channels are shut by inactivation
+aqa-3.6.2.2-1.f1	3.6.2.2-1	.rel #isa @synapse @cell_junction	A synapse is a junction between cells
+aqa-3.6.2.2-1.f2	3.6.2.2-1	.quant .most (.rel #isa @synapse @neurone_synapse)	Most synapses join two neurones
+aqa-3.6.2.2-1.f3	3.6.2.2-1	.rel #isa @neurone_synapse @synapse	A synapse between two neurones is a synapse
+aqa-3.6.2.2-1.f4	3.6.2.2-1	.quant .most (.rel #isa @synapse @chemical_synapse)	Most synapses are chemical
+aqa-3.6.2.2-1.f5	3.6.2.2-1;3.6.2.2-2	.quant .most (.rel #part @chemical_synapse @presynaptic_knob)	Most chemical synapses have a presynaptic knob
+aqa-3.6.2.2-1.f6	3.6.2.2-1	.rel #part @chemical_synapse @synaptic_cleft	A chemical synapse has a synaptic cleft
+aqa-3.6.2.2-1.f7	3.6.2.2-1;3.6.2.2-2	.rel #part @chemical_synapse @postsynaptic_membrane	A chemical synapse has a postsynaptic membrane
+aqa-3.6.2.2-1.f8	3.6.2.2-1	.rel #part @chemical_synapse @presynaptic_membrane	A chemical synapse has a presynaptic membrane
+aqa-3.6.2.2-1.f9	3.6.2.2-1	".quant .most (.measure (@synaptic_cleft.inCtx { component := @neurone_synapse }) @width 15 25 ""nm"")"	The cleft of most synapses between neurones is about 20 nm wide
+aqa-3.6.2.2-1.f10	3.6.2.2-1	.quant .some (.rel #char @presynaptic_knob @many_mitochondria)	Some presynaptic knobs hold many mitochondria
+aqa-3.6.2.2-1.f11	3.6.2.2-1	.rel #char (@presynaptic_knob.inCtx { cellType := @motor_neuron }) @many_mitochondria	A motor neurone's presynaptic knob holds many mitochondria
+aqa-3.6.2.2-1.f12	3.6.2.2-1	.rel #cap (@mitochondrion.inCtx { component := @presynaptic_knob }) @mito_atp_synthesis	Mitochondria in the knob make ATP
+aqa-3.6.2.2-1.f13	3.6.2.2-1;3.6.2.2-2	.rel #part (@presynaptic_knob.inCtx { component := @chemical_synapse }) @synaptic_vesicle	The presynaptic knob of a chemical synapse holds synaptic vesicles
+aqa-3.6.2.2-1.f14	3.6.2.2-1	.rel #char (@presynaptic_knob.inCtx { component := @chemical_synapse }) @many_vesicles	It holds many of them
+aqa-3.6.2.2-1.f15	3.6.2.2-1;3.6.2.2-2	.rel #part (@synaptic_vesicle.inCtx { component := @presynaptic_knob }) @neurotransmitter	A synaptic vesicle in the knob holds neurotransmitter
+aqa-3.6.2.2-1.f16	3.6.2.2-1;3.6.2.2-2	.rel #part (@presynaptic_membrane.inCtx { component := @chemical_synapse }) @presyn_ca_channel	The presynaptic membrane has voltage-gated calcium ion channels
+aqa-3.6.2.2-1.f17	3.6.2.2-1;3.6.2.2-2	.rel #cap @presyn_ca_channel @ca_channel_opening	Those channels can open
+aqa-3.6.2.2-1.f18	3.6.2.2-1;3.6.2.2-2	.effect (@action_potential.inCtx { component := @presynaptic_knob }) .pos (.process @ca_channel_opening)	An action potential arriving at the knob opens the calcium channels
+aqa-3.6.2.2-1.f19	3.6.2.2-1	.effect @depolarization .pos (.process @ca_channel_opening)	Depolarisation opens voltage-gated calcium channels
+aqa-3.6.2.2-1.f20	3.6.2.2-1;3.6.2.2-2	.rel #part @postsynaptic_membrane @nt_receptor	A postsynaptic membrane has neurotransmitter receptors
+aqa-3.6.2.2-1.f21	3.6.2.2-1;3.6.2.2-2	.rel #molint @nt_receptor @neurotransmitter	A neurotransmitter receptor binds neurotransmitter
+aqa-3.6.2.2-1.f22	3.6.2.2-1;3.6.2.2-2	.quant .some (.rel #cap @nt_receptor @na_channel_opening_w06)	Some neurotransmitter receptors open sodium ion channels
+aqa-3.6.2.2-1.f23	3.6.2.2-1;3.6.2.2-2	.rel #isa @nicotinic_receptor @nt_receptor	A nicotinic acetylcholine receptor is a neurotransmitter receptor
+aqa-3.6.2.2-1.f24	3.6.2.2-1;3.6.2.2-2	.rel #cap @nicotinic_receptor @na_channel_opening_w06	A nicotinic receptor opens a sodium ion channel
+aqa-3.6.2.2-1.f25	3.6.2.2-1;3.6.2.2-2	.rel #molint @nicotinic_receptor @acetylcholine	A nicotinic receptor binds acetylcholine
+aqa-3.6.2.2-1.f26	3.6.2.2-1;3.6.2.2-2	.rel #isa @cholinergic_synapse @chemical_synapse	A cholinergic synapse is a chemical synapse
+aqa-3.6.2.2-1.f27	3.6.2.2-1;3.6.2.2-2	.rel #role @acetylcholine @neurotransmitter	Acetylcholine is a neurotransmitter
+aqa-3.6.2.2-1.f28	3.6.2.2-1;3.6.2.2-2	.rel #occurs @cholinergic_transmission @cholinergic_synapse	Cholinergic transmission happens at a cholinergic synapse
+aqa-3.6.2.2-1.f29	3.6.2.2-1;3.6.2.2-2	.rel #hasp @cholinergic_transmission @acetylcholine	Its neurotransmitter is acetylcholine
+aqa-3.6.2.2-1.f30	3.6.2.2-1;3.6.2.2-2	.rel #part (@synaptic_vesicle.inCtx { component := @cholinergic_synapse }) @acetylcholine	Vesicles at a cholinergic synapse hold acetylcholine
+aqa-3.6.2.2-1.f31	3.6.2.2-1;3.6.2.2-2	.rel #part (@synaptic_cleft.inCtx { component := @cholinergic_synapse }) @ache	The cleft of a cholinergic synapse holds acetylcholinesterase
+aqa-3.6.2.2-1.f32	3.6.2.2-1;3.6.2.2-2	.rel #isa @ache @enzyme	Acetylcholinesterase is an enzyme
+aqa-3.6.2.2-1.f33	3.6.2.2-1;3.6.2.2-2	.rel #cap @ache @ach_hydrolysis	Acetylcholinesterase hydrolyses acetylcholine
+aqa-3.6.2.2-1.f34	3.6.2.2-1;3.6.2.2-2	.rel #in @ach_hydrolysis @acetylcholine	The hydrolysis breaks down acetylcholine
+aqa-3.6.2.2-1.f35	3.6.2.2-1;3.6.2.2-2	.rel #isa @ach_hydrolysis @hydrolysis	It is a hydrolysis
+aqa-3.6.2.2-1.f36	3.6.2.2-1;3.6.2.2-2	.rel #out @ach_hydrolysis @choline	It gives choline
+aqa-3.6.2.2-1.f37	3.6.2.2-1;3.6.2.2-2	.rel #out @ach_hydrolysis @ethanoic_acid	It gives ethanoic acid
+aqa-3.6.2.2-1.f38	3.6.2.2-1	.rel #isa @nmj @synapse	A neuromuscular junction is a synapse
+aqa-3.6.2.2-1.f39	3.6.2.2-1	.rel #isa (@nmj.inCtx { taxon := @mammalia }) @cholinergic_synapse	A mammalian neuromuscular junction is cholinergic
+aqa-3.6.2.2-1.f40	3.6.2.2-1	.rel #part @nmj (@presynaptic_knob.inCtx { cellType := @motor_neuron })	It has a motor neurone's presynaptic knob
+aqa-3.6.2.2-1.f41	3.6.2.2-1	.rel #part @nmj (@sarcolemma.inCtx { cellType := @muscle_fibre })	It has part of a muscle fibre's membrane
+aqa-3.6.2.2-1.f42	3.6.2.2-1	.rel #partof (@postsynaptic_membrane.inCtx { component := @nmj }) @sarcolemma	Its postsynaptic membrane is the muscle fibre membrane
+aqa-3.6.2.2-1.f43	3.6.2.2-1	.rel #char (@postsynaptic_membrane.inCtx { component := @nmj, taxon := @mammalia }) @membrane_folding	In a mammal its postsynaptic membrane is folded
+aqa-3.6.2.2-1.f44	3.6.2.2-1	.effect (@membrane_folding.inCtx { component := @nmj }) .pos (.phenotype @surface_area)	The folding raises its surface area
+aqa-3.6.2.2-1.f45	3.6.2.2-1	.mediatedBy (@membrane_folding.inCtx { component := @nmj }) .pos (.phenotype @ach_receptor_number) (.phenotype @surface_area)	Through more area, folding gives room for more acetylcholine receptors
+aqa-3.6.2.2-1.f46	3.6.2.2-1	.rel #part (@postsynaptic_membrane.inCtx { component := @nmj, taxon := @mammalia }) @nicotinic_receptor	In a mammal the NMJ postsynaptic membrane has acetylcholine receptors
+aqa-3.6.2.2-1.f47	3.6.2.2-1	.rel #isa (@nmj.inCtx { taxon := @mammalia }) @excitatory_synapse	A mammalian neuromuscular junction is excitatory
+aqa-3.6.2.2-1.f48	3.6.2.2-1	.notRel #isa (@nmj.inCtx { taxon := @mammalia }) @inhibitory_synapse	A mammalian neuromuscular junction is never inhibitory
+aqa-3.6.2.2-1.f49	3.6.2.2-1	.quant .some (.rel #isa @neurone_synapse @excitatory_synapse)	Some synapses between neurones are excitatory
+aqa-3.6.2.2-1.f50	3.6.2.2-1	.quant .some (.rel #isa @neurone_synapse @inhibitory_synapse)	Some synapses between neurones are inhibitory
+aqa-3.6.2.2-2.f1	3.6.2.2-2	.rel #hasp @ca_entry @calcium_ion	The influx carries calcium ions
+aqa-3.6.2.2-2.f2	3.6.2.2-2	.effect (@ca_channel_opening.inCtx { component := @presynaptic_knob }) .pos (.process @ca_entry)	Open calcium channels let calcium ions diffuse into the knob
+aqa-3.6.2.2-2.f3	3.6.2.2-2	.mediatedBy (@action_potential.inCtx { component := @presynaptic_knob }) .pos (.process @ca_entry) (.process @ca_channel_opening)	An action potential lets calcium in by opening the channels
+aqa-3.6.2.2-2.f4	3.6.2.2-2	.effect @ca_entry .pos (.process @vesicle_fusion)	Calcium entry makes vesicles fuse with the presynaptic membrane
+aqa-3.6.2.2-2.f5	3.6.2.2-2	.effect (@ca_entry.inCtx { component := @cholinergic_synapse }) .pos (.process @ach_exocytosis)	At a cholinergic synapse calcium entry releases acetylcholine
+aqa-3.6.2.2-2.f6	3.6.2.2-2	.rel #isa @ach_exocytosis @sv_exocytosis	The release is exocytosis of synaptic vesicles
+aqa-3.6.2.2-2.f7	3.6.2.2-2	.rel #part @ach_exocytosis @vesicle_fusion	Release includes vesicle fusion
+aqa-3.6.2.2-2.f8	3.6.2.2-2	.rel #hasp @ach_exocytosis @acetylcholine	The release moves acetylcholine
+aqa-3.6.2.2-2.f9	3.6.2.2-2	.rel #toend @ach_exocytosis @synaptic_cleft	Acetylcholine is released into the cleft
+aqa-3.6.2.2-2.f10	3.6.2.2-2	.rel #precedes @ach_exocytosis @ach_cleft_diffusion	Release is followed by diffusion across the cleft
+aqa-3.6.2.2-2.f11	3.6.2.2-2	.rel #precedes @ach_cleft_diffusion @ach_binding	Diffusion is followed by binding to postsynaptic receptors
+aqa-3.6.2.2-2.f12	3.6.2.2-2	.effect (@ach_binding.inCtx { component := @nmj }) .pos (.process @na_channel_opening_w06)	At a neuromuscular junction acetylcholine binding opens sodium ion channels
+aqa-3.6.2.2-2.f13	3.6.2.2-2	.effect @na_channel_opening_w06 .pos (.process (@na_import.inCtx { component := @postsynaptic_membrane }))	Open channels let sodium ions into the postsynaptic cell
+aqa-3.6.2.2-2.f14	3.6.2.2-2	.effect (@na_import.inCtx { component := @postsynaptic_membrane }) .pos (.process (@depolarization.inCtx { component := @postsynaptic_membrane }))	Sodium entry depolarises the postsynaptic membrane
+aqa-3.6.2.2-2.f15	3.6.2.2-2	.effect (@threshold_depol.inCtx { component := @postsynaptic_membrane }) .pos (.process @postsyn_ap)	Depolarisation to threshold starts an action potential in the postsynaptic neurone
+aqa-3.6.2.2-2.f16	3.6.2.2-2	.rel #after @postsyn_ap (@threshold_depol.inCtx { component := @postsynaptic_membrane })	A postsynaptic action potential follows depolarisation to threshold
+aqa-3.6.2.2-2.f17	3.6.2.2-2	.rel #isa @postsyn_ap @action_potential	It is an action potential
+aqa-3.6.2.2-2.f18	3.6.2.2-2	.rel #cap (@ache.inCtx { component := @synaptic_cleft }) @ach_hydrolysis	Acetylcholinesterase in the cleft hydrolyses acetylcholine
+aqa-3.6.2.2-2.f19	3.6.2.2-2	.quant .most (.rel #provides @ach_hydrolysis @choline_uptake)	Choline from it is mostly taken back into the knob
+aqa-3.6.2.2-2.f20	3.6.2.2-2	.rel #hasp @choline_uptake @choline	The uptake moves choline
+aqa-3.6.2.2-2.f21	3.6.2.2-2	.rel #toend @choline_uptake @presynaptic_knob	Choline goes back into the presynaptic knob
+aqa-3.6.2.2-2.f22	3.6.2.2-2	.quant .some (.rel #provides @ach_hydrolysis @ethanoate_uptake)	Some ethanoic acid goes back into the knob
+aqa-3.6.2.2-2.f23	3.6.2.2-2	.rel #hasp @ethanoate_uptake @ethanoic_acid	That uptake moves ethanoic acid
+aqa-3.6.2.2-2.f24	3.6.2.2-2	.rel #toend @ethanoate_uptake @presynaptic_knob	Ethanoic acid goes back into the presynaptic knob
+aqa-3.6.2.2-2.f25	3.6.2.2-2	.rel #isa @ach_resynthesis @ach_synthesis	Remaking acetylcholine is acetylcholine synthesis
+aqa-3.6.2.2-2.f26	3.6.2.2-2	.rel #in @ach_resynthesis @choline	It uses choline
+aqa-3.6.2.2-2.f27	3.6.2.2-2	.quant .some (.rel #in @ach_resynthesis @ethanoic_acid)	Some of it uses ethanoic acid
+aqa-3.6.2.2-2.f28	3.6.2.2-2	.quant .some (.rel #in @ach_resynthesis @atp)	Some of it uses ATP
+aqa-3.6.2.2-2.f29	3.6.2.2-2	.rel #out @ach_resynthesis @acetylcholine	It makes acetylcholine
+aqa-3.6.2.2-2.f30	3.6.2.2-2	.rel #occurs @ach_resynthesis @presynaptic_knob	It happens in the presynaptic knob
+aqa-3.6.2.2-2.f31	3.6.2.2-2	.rel #char @chem_syn_transmission @one_way	Transmission at a chemical synapse goes one way
+aqa-3.6.2.2-2.f32	3.6.2.2-2	.rel #occurs @chem_syn_transmission @chemical_synapse	It happens at a chemical synapse
+aqa-3.6.2.2-2.f33	3.6.2.2-2	.notRel #part (@postsynapse.inCtx { component := @nmj }) @synaptic_vesicle	The muscle side of a neuromuscular junction has no synaptic vesicles
+aqa-3.6.2.2-2.f36	3.6.2.2-2	.rel #isa @spatial_summation_w06 @summation	Spatial summation is a summation
+aqa-3.6.2.2-2.f37	3.6.2.2-2	.rel #isa @temporal_summation @summation	Temporal summation is a summation
+aqa-3.6.2.2-2.f38	3.6.2.2-2	.rel #in @spatial_summation_w06 @nt_several	Spatial summation combines neurotransmitter from several presynaptic neurones
+aqa-3.6.2.2-2.f39	3.6.2.2-2	.rel #in @temporal_summation @nt_repeated	Temporal summation combines neurotransmitter from one neurone firing repeatedly
+aqa-3.6.2.2-2.f40	3.6.2.2-2	.effect @spatial_summation_w06 .pos (.process @threshold_depol)	Spatial summation helps reach the threshold
+aqa-3.6.2.2-2.f41	3.6.2.2-2	.effect @temporal_summation .pos (.process @threshold_depol)	Temporal summation helps reach the threshold
+aqa-3.6.2.2-2.f42	3.6.2.2-2	.quant .most (.effect (@nt_binding.inCtx { component := @inhibitory_synapse }) .pos (.process @cl_channel_opening))	At most inhibitory synapses neurotransmitter opens chloride channels
+aqa-3.6.2.2-2.f43	3.6.2.2-2	.quant .some (.effect (@nt_binding.inCtx { component := @inhibitory_synapse }) .pos (.process @k_channel_opening_w06))	At some inhibitory synapses it opens potassium channels
+aqa-3.6.2.2-2.f44	3.6.2.2-2	.rel #hasp @cl_channel_opening @chloride	Chloride ions pass
+aqa-3.6.2.2-2.f45	3.6.2.2-2	.rel #hasp @k_channel_opening_w06 @potassium	Potassium ions pass
+aqa-3.6.2.2-2.f46	3.6.2.2-2	.quant .most (.effect @cl_channel_opening .pos (.process @hyperpolarization))	Opening chloride channels usually hyperpolarises the membrane
+aqa-3.6.2.2-2.f47	3.6.2.2-2	.effect @k_channel_opening_w06 .pos (.process @hyperpolarization)	Opening potassium channels hyperpolarises the membrane
+aqa-3.6.2.2-2.f48	3.6.2.2-2	.effect (@hyperpolarization.inCtx { component := @postsynaptic_membrane }) .neg (.process @postsyn_ap)	Hyperpolarisation makes a postsynaptic action potential less likely
+aqa-3.6.2.2-2.f49	3.6.2.2-2	.effect (@nt_binding.inCtx { component := @inhibitory_synapse }) .neg (.process @postsyn_ap)	Inhibitory transmission suppresses postsynaptic action potentials
+aqa-3.6.2.2-2.f60	3.6.2.2-2	.rel #char @chemical_synapse @vesicle_restriction	At a chemical synapse the neurotransmitter vesicles are only on the presynaptic side
+aqa-3.6.2.2-2.f61	3.6.2.2-2	.rel #char @chemical_synapse @receptor_restriction	At a chemical synapse the receptors that start the response are only on the postsynaptic side
+aqa-3.6.2.2-2.f62	3.6.2.2-2	.rel #detby @one_way @vesicle_restriction	Transmission is one way because the vesicles are only presynaptic
+aqa-3.6.2.2-2.f63	3.6.2.2-2	.rel #detby @one_way @receptor_restriction	and the receptors only postsynaptic
+aqa-3.6.2.2-1.f52	3.6.2.2-1	.quant .most (.rel #isa @neurone_synapse @chemical_synapse)	Most synapses between neurones are chemical
+aqa-3.6.2.2-1.f53	3.6.2.2-1	.mediatedBy (@membrane_folding.inCtx { component := @nmj }) .pos (.phenotype @ache_amount) (.phenotype @surface_area)	Through more area, folding gives room for more acetylcholinesterase
+aqa-3.6.2.2-2.f64	3.6.2.2-2	.quant .some (.effect @ach_binding .pos (.process @na_channel_opening_w06))	At some synapses acetylcholine binding opens sodium ion channels
+aqa-3.6.2.2-2.f65	3.6.2.2-2	.rel #isa @ca_entry @facilitated_diffusion	Calcium ions enter by facilitated diffusion through channels
+aqa-3.6.2.2-3.f1	3.6.2.2-3	.rel #out (@ach_exocytosis.inCtx { component := @chol_synapse }) @acetylcholine	A cholinergic synapse releases acetylcholine by exocytosis
+aqa-3.6.2.2-3.f2	3.6.2.2-3	.rel #out (@ach_exocytosis.inCtx { component := @nmj, taxon := @mammalia }) @acetylcholine	A neuromuscular junction releases acetylcholine by exocytosis
+aqa-3.6.2.2-3.f3	3.6.2.2-3	.rel #isa @ach_exocytosis @exocytosis	Acetylcholine release is exocytosis
+aqa-3.6.2.2-3.f4	3.6.2.2-3	.rel #occurs @ach_exocytosis @presynaptic_membrane	The release happens at the presynaptic membrane
+aqa-3.6.2.2-3.f5	3.6.2.2-3	.effect (@ca_entry.inCtx { component := @chol_synapse }) .pos (.process (@ach_exocytosis.inCtx { component := @chol_synapse }))	At a cholinergic synapse calcium ion entry triggers acetylcholine exocytosis
+aqa-3.6.2.2-3.f6	3.6.2.2-3	.effect (@ca_entry.inCtx { component := @nmj, taxon := @mammalia }) .pos (.process (@ach_exocytosis.inCtx { component := @nmj, taxon := @mammalia }))	At a neuromuscular junction calcium ion entry triggers acetylcholine exocytosis
+aqa-3.6.2.2-3.f7	3.6.2.2-3	.rel #loc (@ache.inCtx { component := @chol_synapse }) @synaptic_cleft	A cholinergic synapse has acetylcholinesterase in its cleft
+aqa-3.6.2.2-3.f8	3.6.2.2-3	.rel #loc (@ache.inCtx { component := @nmj, taxon := @mammalia }) @synaptic_cleft	A neuromuscular junction has acetylcholinesterase in its cleft
+aqa-3.6.2.2-3.f9	3.6.2.2-3	.rel #cap @ache @ach_hydrolysis	Acetylcholinesterase breaks down acetylcholine
+aqa-3.6.2.2-3.f10	3.6.2.2-3	.rel #partof @ach_hydrolysis @synaptic_signal_end	Breaking down acetylcholine is part of ending the signal
+aqa-3.6.2.2-3.f11	3.6.2.2-3	.rel #cap (@ache.inCtx { component := @chol_synapse }) @synaptic_signal_end	At a cholinergic synapse acetylcholinesterase ends the signal
+aqa-3.6.2.2-3.f12	3.6.2.2-3	.rel #cap (@ache.inCtx { component := @nmj, taxon := @mammalia }) @synaptic_signal_end	At a neuromuscular junction acetylcholinesterase ends the signal
+aqa-3.6.2.2-3.f13	3.6.2.2-3	.rel #partof (@presynaptic_membrane.inCtx { component := @chol_synapse }) @neuron	The presynaptic membrane of a cholinergic synapse belongs to a neurone
+aqa-3.6.2.2-3.f14	3.6.2.2-3	.rel #partof (@postsynaptic_membrane.inCtx { component := @chol_synapse }) @neuron	The postsynaptic membrane of a cholinergic synapse belongs to a neurone
+aqa-3.6.2.2-3.f15	3.6.2.2-3	.rel #partof (@presynaptic_membrane.inCtx { component := @nmj, taxon := @mammalia }) @motor_neuron	The presynaptic membrane of a neuromuscular junction belongs to a motor neurone
+aqa-3.6.2.2-3.f16	3.6.2.2-3	.rel #partof (@postsynaptic_membrane.inCtx { component := @nmj, taxon := @mammalia }) @muscle_fibre	The postsynaptic membrane of a neuromuscular junction belongs to a muscle fibre
+aqa-3.6.2.2-3.f17	3.6.2.2-3	.quant .some (.rel #isa @chol_synapse @excitatory_synapse)	Some cholinergic synapses are excitatory
+aqa-3.6.2.2-3.f18	3.6.2.2-3	.quant .some (.rel #isa @chol_synapse @inhibitory_synapse)	Some cholinergic synapses are inhibitory
+aqa-3.6.2.2-3.f19	3.6.2.2-3	.rel #isa (@nmj.inCtx { taxon := @mammalia }) @excitatory_synapse	A mammalian neuromuscular junction is excitatory
+aqa-3.6.2.2-3.f20	3.6.2.2-3	.notRel #isa (@nmj.inCtx { taxon := @mammalia }) @inhibitory_synapse	A mammalian neuromuscular junction is never inhibitory
+aqa-3.6.2.2-3.f21	3.6.2.2-3	.effect (@chol_synapse.refine #isa @excitatory_synapse) .pos (.process (@action_potential.inCtx { cellType := @postsynaptic_neurone }))	An excitatory cholinergic synapse starts an action potential in the postsynaptic neurone
+aqa-3.6.2.2-3.f22	3.6.2.2-3	.effect (@nmj.inCtx { taxon := @mammalia }) .pos (.process (@muscle_contraction.inCtx { cellType := @muscle_fibre }))	A neuromuscular junction makes its muscle fibre contract
+aqa-3.6.2.2-3.f23	3.6.2.2-3	.effect (@single_presyn_impulse.inCtx { component := @nmj, taxon := @mammalia }) .pos (.process (@action_potential.inCtx { cellType := @muscle_fibre }))	One impulse at a neuromuscular junction gives an action potential in the muscle fibre
+aqa-3.6.2.2-3.f24	3.6.2.2-3	.quant .most (.notRel #dependson (@action_potential.inCtx { cellType := @muscle_fibre }) @synaptic_summation)	A muscle fibre action potential usually needs no summation
+aqa-3.6.2.2-3.f25	3.6.2.2-3	.quant .some (.rel #dependson (@action_potential.inCtx { cellType := @postsynaptic_neurone }) (@synaptic_summation.inCtx { component := @chol_synapse }))	At a cholinergic synapse between neurones summation is sometimes needed to reach the threshold
+aqa-3.6.2.2-3.f26	3.6.2.2-3	.rel #char (@postsynaptic_membrane.inCtx { component := @nmj, taxon := @mammalia }) @postsyn_folding	The postsynaptic membrane of a neuromuscular junction is folded
+aqa-3.6.2.2-3.f27	3.6.2.2-3	.quant .most (.less (@postsynaptic_membrane.inCtx { component := @chol_synapse }) (@postsynaptic_membrane.inCtx { component := @nmj, taxon := @mammalia }) @ach_receptor_number)	A neuromuscular junction's postsynaptic membrane has more acetylcholine receptors
+aqa-3.6.2.2-3.f28	3.6.2.2-3	.quant .most (.less (@postsynaptic_membrane.inCtx { component := @chol_synapse }) (@postsynaptic_membrane.inCtx { component := @nmj, taxon := @mammalia }) @ache_amount)	A neuromuscular junction's postsynaptic membrane has more acetylcholinesterase
+aqa-3.6.2.2-4.f1	3.6.2.2-4	.rel #char @agonist_drug @nt_like_shape	A drug that mimics a neurotransmitter has a similar shape
+aqa-3.6.2.2-4.f2	3.6.2.2-4	.rel #molint @agonist_drug @nt_receptor	It binds the neurotransmitter's receptors
+aqa-3.6.2.2-4.f3	3.6.2.2-4	.quant .most (.effect @agonist_drug .pos (.process (@action_potential.inCtx { cellType := @postsynaptic_neurone })))	It triggers action potentials in the postsynaptic neurone
+aqa-3.6.2.2-4.f4	3.6.2.2-4	.quant .most (.effect @agonist_drug .pos (.process @chem_syn_transmission))	It increases transmission across the synapse
+aqa-3.6.2.2-4.f5	3.6.2.2-4	.rel #molint @blocker_drug @nt_receptor	A receptor-blocking drug binds neurotransmitter receptors
+aqa-3.6.2.2-4.f6	3.6.2.2-4	.notRel #cap @blocker_drug @receptor_activation	It does not activate the receptors it binds
+aqa-3.6.2.2-4.f7	3.6.2.2-4	.effect @blocker_drug .neg (.process @nt_binding)	It stops the neurotransmitter binding
+aqa-3.6.2.2-4.f8	3.6.2.2-4	.mediatedBy @blocker_drug .neg (.phenotype @postsyn_ap_number) (.process @nt_binding)	So fewer action potentials form in the postsynaptic neurone
+aqa-3.6.2.2-4.f9	3.6.2.2-4	.effect @enzyme_inhib_drug .neg (.activity @nt_degrading_enzyme)	It inhibits the enzyme that breaks down neurotransmitter
+aqa-3.6.2.2-4.f10	3.6.2.2-4	.effect @enzyme_inhib_drug .pos (.phenotype @nt_cleft_time)	Neurotransmitter stays in the cleft longer
+aqa-3.6.2.2-4.f11	3.6.2.2-4	.mediatedBy @enzyme_inhib_drug .pos (.phenotype @postsyn_stim_duration) (.phenotype @nt_cleft_time)	So the postsynaptic membrane is stimulated for longer
+aqa-3.6.2.2-4.f12	3.6.2.2-4	.effect @release_enh_drug .pos (.process @nt_release)	It increases neurotransmitter release from the presynaptic knob
+aqa-3.6.2.2-4.f13	3.6.2.2-4	.mediatedBy @release_enh_drug .pos (.phenotype @postsyn_stimulation) (.process @nt_release)	So it increases stimulation of the postsynaptic membrane
+aqa-3.6.2.2-4.f14	3.6.2.2-4	.effect @release_block_drug .neg (.process @nt_release)	It stops neurotransmitter release
+aqa-3.6.2.2-4.f15	3.6.2.2-4	.mediatedBy @release_block_drug .neg (.process @chem_syn_transmission) (.process @nt_release)	So it reduces or stops transmission across the synapse
+aqa-3.6.2.2-4.f16	3.6.2.2-4	.rel #isa @ca_channel_blocker @release_block_drug	A presynaptic calcium channel blocker is one such drug
+aqa-3.6.2.2-4.f17	3.6.2.2-4	.effect @ca_channel_blocker .neg (.activity @presyn_ca_channel)	It blocks calcium ion channels in the presynaptic membrane
+aqa-3.6.2.2-4.f18	3.6.2.2-4	.rel #loc @presyn_ca_channel @presynaptic_membrane	These channels lie in the presynaptic membrane
+aqa-3.6.2.2-4.f19	3.6.2.2-4	.effect @reuptake_inhib_drug .neg (.process @nt_reuptake)	It blocks reuptake into the presynaptic knob
+aqa-3.6.2.2-4.f20	3.6.2.2-4	.mediatedBy @reuptake_inhib_drug .pos (.phenotype @nt_cleft_time) (.process @nt_reuptake)	So neurotransmitter stays in the cleft longer
+aqa-3.6.2.2-4.f21	3.6.2.2-4	.mediatedBy @reuptake_inhib_drug .pos (.phenotype @postsyn_stimulation) (.phenotype @nt_cleft_time)	So stimulation of the postsynaptic membrane increases
+aqa-3.6.3-2.f1	3.6.3-2	.rel #part @skeletal_muscle @muscle_fascicle	A skeletal muscle has bundles of muscle fibres
+aqa-3.6.3-2.f2	3.6.3-2	.quant .most (.atLeast @skeletal_muscle @muscle_fascicle 2)	Most skeletal muscles have many bundles of fibres
+aqa-3.6.3-2.f3	3.6.3-2	.rel #part @muscle_fascicle @muscle_fibre	A bundle is made of muscle fibres
+aqa-3.6.3-2.f4	3.6.3-2	.quant .most (.atLeast @muscle_fascicle @muscle_fibre 2)	A bundle usually holds many fibres
+aqa-3.6.3-2.f5	3.6.3-2	.rel #part @skeletal_muscle @connective_tissue	A skeletal muscle includes connective tissue
+aqa-3.6.3-2.f6	3.6.3-2	.rel #surrounded @muscle_fascicle @connective_tissue	Each bundle is wrapped in connective tissue
+aqa-3.6.3-2.f7	3.6.3-2	.rel #cap (@connective_tissue.inCtx { anatomy := @skeletal_muscle }) @fascicle_binding	Connective tissue in a muscle holds the bundles together
+aqa-3.6.3-2.f8	3.6.3-2	.rel #isa @muscle_fibre @muscle_cell	A skeletal muscle fibre is a muscle cell
+aqa-3.6.3-2.f9	3.6.3-2	.rel #char @muscle_fibre @long	A muscle fibre is long
+aqa-3.6.3-2.f10	3.6.3-2	.rel #char @muscle_fibre @multinucleate	A muscle fibre has many nuclei
+aqa-3.6.3-2.f11	3.6.3-2	.atLeast @muscle_fibre @nucleus 2	A muscle fibre has at least two nuclei
+aqa-3.6.3-2.f12	3.6.3-2	.rel #formed @muscle_fibre @myoblast_fusion	A muscle fibre forms by fusion of cells
+aqa-3.6.3-2.f13	3.6.3-2	.rel #surrounded @muscle_fibre @sarcolemma	The fibre is bounded by the sarcolemma
+aqa-3.6.3-2.f14	3.6.3-2	.rel #isa @sarcolemma @plasma_membrane	The sarcolemma is the fibre's plasma membrane
+aqa-3.6.3-2.f15	3.6.3-2	.rel #part @muscle_fibre @sarcoplasm	The fibre is filled with sarcoplasm
+aqa-3.6.3-2.f16	3.6.3-2	.rel #isa @sarcoplasm @cytoplasm	Sarcoplasm is the cytoplasm of a muscle fibre
+aqa-3.6.3-2.f17	3.6.3-2	.rel #part @muscle_fibre @mitochondrion	A muscle fibre has mitochondria
+aqa-3.6.3-2.f18	3.6.3-2	.quant .most (.rel #char @muscle_fibre @many_mitochondria)	Most muscle fibres have many mitochondria (fast glycolytic fibres have few)
+aqa-3.6.3-2.f19	3.6.3-2	.rel #part @muscle_fibre @sarcoplasmic_reticulum	A muscle fibre has a sarcoplasmic reticulum
+aqa-3.6.3-2.f20	3.6.3-2;3.6.3-3;3.6.3-4	.rel #cap @sarcoplasmic_reticulum @ca_storage	The sarcoplasmic reticulum stores calcium ions
+aqa-3.6.3-2.f22	3.6.3-2	.rel #part @muscle_fibre @t_tubule	A muscle fibre has T-tubules
+aqa-3.6.3-2.f23	3.6.3-2	.rel #isa @t_tubule @sarcolemma_infolding	A T-tubule is an inward fold of the sarcolemma
+aqa-3.6.3-2.f24	3.6.3-2	.rel #partof @t_tubule @sarcolemma	A T-tubule is part of the sarcolemma
+aqa-3.6.3-2.f25	3.6.3-2	.rel #cap @t_tubule @t_tubule_conduction	T-tubules carry impulses into the fibre
+aqa-3.6.3-2.f27	3.6.3-2	.rel #part @muscle_fibre @myofibril	A muscle fibre contains myofibrils
+aqa-3.6.3-2.f28	3.6.3-2	.atLeast @muscle_fibre @myofibril 2	A fibre has many myofibrils
+aqa-3.6.3-2.f29	3.6.3-2	.rel #char (@myofibril.inCtx { cellType := @muscle_fibre }) @parallel_myofibrils	The myofibrils lie parallel
+aqa-3.6.3-2.f30	3.6.3-2	.rel #part @myofibril @sarcomere	A myofibril is made of sarcomeres
+aqa-3.6.3-2.f31	3.6.3-2	.atLeast @myofibril @sarcomere 2	A myofibril has many sarcomeres
+aqa-3.6.3-2.f32	3.6.3-2	.rel #char @myofibril @repeating_units	The sarcomeres repeat along the myofibril
+aqa-3.6.3-2.f33	3.6.3-2	.count @sarcomere @z_line 2	A sarcomere is bounded by two Z-lines
+aqa-3.6.3-2.f34	3.6.3-2	.rel #char @sarcomere @z_to_z_span	A sarcomere runs from one Z-line to the next
+aqa-3.6.3-2.f35	3.6.3-2	.rel #part @myofibril @thin_filament	A myofibril has thin filaments
+aqa-3.6.3-2.f36	3.6.3-2	.rel #part @myofibril @thick_filament	A myofibril has thick filaments
+aqa-3.6.3-2.f37	3.6.3-2;3.6.3-3	.rel #composed @thin_filament @actin	A thin filament is mostly actin
+aqa-3.6.3-2.f38	3.6.3-2;3.6.3-3	.rel #composed @thick_filament @myosin	A thick filament is mostly myosin
+aqa-3.6.3-2.f39	3.6.3-2	.less @thin_filament @thick_filament @filament_diameter	Actin filaments are thinner than myosin filaments
+aqa-3.6.3-2.f40	3.6.3-2	.rel #noncov @thin_filament @z_line	Thin filaments are attached to the Z-lines
+aqa-3.6.3-2.f41	3.6.3-2	.rel #loc @thick_filament @sarcomere_middle	Thick filaments lie in the middle of the sarcomere
+aqa-3.6.3-2.f42	3.6.3-2	.rel #char @thick_filament @thin_overlap	Thick filaments overlap the actin filaments
+aqa-3.6.3-2.f43	3.6.3-2	.rel #partof @a_band @sarcomere	The A-band is part of the sarcomere
+aqa-3.6.3-2.f44	3.6.3-2	.rel #part @a_band @thick_filament	The A-band contains the myosin filaments
+aqa-3.6.3-2.f45	3.6.3-2	.rel #char @a_band @thick_length_span	The A-band is as long as the myosin filaments
+aqa-3.6.3-2.f46	3.6.3-2	.rel #part @i_band @thin_filament	The I-band holds actin filaments
+aqa-3.6.3-2.f47	3.6.3-2	.notRel #part @i_band @thick_filament	The I-band holds no myosin filaments
+aqa-3.6.3-2.f48	3.6.3-2	.rel #partof @h_zone @a_band	The H-zone is the middle of the A-band
+aqa-3.6.3-2.f49	3.6.3-2	.rel #part @h_zone @thick_filament	The H-zone holds myosin filaments
+aqa-3.6.3-2.f50	3.6.3-2	.notRel #part @h_zone @thin_filament	The H-zone holds no actin filaments
+aqa-3.6.3-2.f51	3.6.3-2	.rel #char @i_band @light_band	The I-band looks light
+aqa-3.6.3-2.f52	3.6.3-2	.rel #char @a_band @dark_band	The A-band looks dark
+aqa-3.6.3-2.f53	3.6.3-2	.rel #adj @i_band @a_band	I-bands and A-bands alternate
+aqa-3.6.3-2.f54	3.6.3-2	.rel #char @skeletal_muscle @striated	Skeletal muscle looks striped
+aqa-3.6.3-2.f55	3.6.3-2	.rel #formed @striated @band_alternation	The stripes come from alternating light and dark bands
+aqa-3.6.3-3.f1	3.6.3-3	.rel #part @striated_contraction @filament_sliding	Skeletal muscle contraction works by filament sliding
+aqa-3.6.3-3.f2	3.6.3-3	.rel #part @filament_sliding @actin_sliding	Filament sliding is actin sliding past myosin
+aqa-3.6.3-3.f3	3.6.3-3	.rel #hasp @actin_sliding @thin_filament	Actin filaments take part
+aqa-3.6.3-3.f4	3.6.3-3	.rel #hasp @actin_sliding @thick_filament	Myosin filaments take part
+aqa-3.6.3-3.f5	3.6.3-3	.effect @actin_sliding .neg (.phenotype @sarcomere_length)	Actin sliding towards the centre shortens the sarcomere
+aqa-3.6.3-3.f6	3.6.3-3;3.6.3-4	.rel #partof @myosin_binding_site @thin_filament	Myosin-binding sites lie on the actin filament
+aqa-3.6.3-3.f7	3.6.3-3;3.6.3-4	.rel #hasp @site_blocking @tropomyosin	Tropomyosin blocks the sites
+aqa-3.6.3-3.f8	3.6.3-3;3.6.3-4	.rel #hasp @site_blocking @myosin_binding_site	What is blocked are the myosin-binding sites
+aqa-3.6.3-3.f9	3.6.3-3;3.6.3-4	.rel #during @site_blocking @muscle_relaxation	The sites are blocked while muscle is relaxed
+aqa-3.6.3-3.f10	3.6.3-3;3.6.3-4	.effect @site_blocking .neg (.process @cross_bridge_formation)	Blocked sites stop cross-bridges forming
+aqa-3.6.3-3.f11	3.6.3-3;3.6.3-4	.effect (@action_potential.inCtx { cellType := @muscle_fibre }) .pos (.process @sr_ca_release)	An action potential in a fibre releases calcium from the SR
+aqa-3.6.3-3.f12	3.6.3-3;3.6.3-4	.rel #tostart @sr_ca_release @sarcoplasmic_reticulum	Release starts from the SR
+aqa-3.6.3-3.f13	3.6.3-3;3.6.3-4	.rel #toend @sr_ca_release @sarcoplasm	Release ends in the sarcoplasm
+aqa-3.6.3-3.f14	3.6.3-3;3.6.3-4	.rel #transports @sr_ca_release @calcium_ion	Release moves calcium ions
+aqa-3.6.3-3.f15	3.6.3-3;3.6.3-4	.effect @calcium_ion .pos (.process @tropomyosin_shift)	Calcium ions move tropomyosin
+aqa-3.6.3-3.f16	3.6.3-3;3.6.3-4	.rel #hasp @tropomyosin_shift @tropomyosin	Tropomyosin is what moves
+aqa-3.6.3-3.f17	3.6.3-3;3.6.3-4	.effect @tropomyosin_shift .pos (.process @site_exposure)	The move exposes the binding sites
+aqa-3.6.3-3.f18	3.6.3-3;3.6.3-4	.mediatedBy @calcium_ion .pos (.process @site_exposure) (.process @tropomyosin_shift)	Calcium exposes the sites by moving tropomyosin
+aqa-3.6.3-3.f19	3.6.3-3;3.6.3-4	.rel #hasp @cross_bridge_formation @myosin_head	Myosin heads bind
+aqa-3.6.3-3.f20	3.6.3-3;3.6.3-4	.rel #hasp @cross_bridge_formation @myosin_binding_site	They bind to the binding sites on actin
+aqa-3.6.3-3.f21	3.6.3-3;3.6.3-4	.rel #after @cross_bridge_formation @site_exposure	Binding follows exposure of the sites
+aqa-3.6.3-3.f22	3.6.3-3;3.6.3-4	.rel #out @cross_bridge_formation @cross_bridge	Binding forms an actinomyosin cross-bridge
+aqa-3.6.3-3.f23	3.6.3-3;3.6.3-4	.rel #part @cross_bridge @myosin_head	A cross-bridge includes a myosin head
+aqa-3.6.3-3.f24	3.6.3-3;3.6.3-4	.rel #part @cross_bridge @actin	A cross-bridge includes actin
+aqa-3.6.3-3.f25	3.6.3-3;3.6.3-4	.rel #cap @myosin_head @power_stroke	A myosin head makes a power stroke
+aqa-3.6.3-3.f26	3.6.3-3;3.6.3-4	.rel #part @power_stroke @head_angle_change	In a power stroke the head changes angle
+aqa-3.6.3-3.f27	3.6.3-3;3.6.3-4	.rel #part @power_stroke @actin_sliding	The power stroke pulls actin towards the sarcomere centre
+aqa-3.6.3-3.f28	3.6.3-3;3.6.3-4	.rel #out @power_stroke @adp	The power stroke releases ADP
+aqa-3.6.3-3.f29	3.6.3-3;3.6.3-4	.rel #out @power_stroke @inorganic_phosphate	The power stroke releases phosphate
+aqa-3.6.3-3.f30	3.6.3-3;3.6.3-4	.rel #after @power_stroke @cross_bridge_formation	The stroke follows cross-bridge formation
+aqa-3.6.3-3.f31	3.6.3-3;3.6.3-4	.effect @atp_myosin_binding .pos (.process @myosin_detachment)	ATP binding to the head detaches it from actin
+aqa-3.6.3-3.f32	3.6.3-3;3.6.3-4	.rel #precedes @atp_myosin_binding @myosin_detachment	ATP binds before the head detaches
+aqa-3.6.3-3.f33	3.6.3-3;3.6.3-4	.rel #in @atp_myosin_binding @atp	The binding uses ATP
+aqa-3.6.3-3.f34	3.6.3-3;3.6.3-4	.rel #cap @myosin_head @atp_hydrolysis	A myosin head hydrolyses ATP
+aqa-3.6.3-3.f35	3.6.3-3;3.6.3-4	.rel #part @myosin_head @atp_hydrolase	A myosin head includes ATP hydrolase
+aqa-3.6.3-3.f36	3.6.3-3;3.6.3-4	.effect @calcium_ion .pos (.activity (@atp_hydrolase.inCtx { component := @myosin_head }))	Calcium ions activate the myosin head's ATP hydrolase
+aqa-3.6.3-3.f37	3.6.3-3;3.6.3-4	.effect (@atp_hydrolysis.inCtx { component := @myosin_head }) .pos (.process @myosin_head_recovery)	ATP hydrolysis returns the head to its original position
+aqa-3.6.3-3.f38	3.6.3-3;3.6.3-4	.rel #after @myosin_head_recovery @myosin_detachment	The head returns after it detaches
+aqa-3.6.3-3.f39	3.6.3-3;3.6.3-4	.effect @myosin_head_recovery .pos (.process @cross_bridge_formation)	The returned head is ready to bind actin again
+aqa-3.6.3-4.f1	3.6.3-4	.rel #partof @tropomyosin @thin_filament	Tropomyosin lies along the actin filament
+aqa-3.6.3-4.f2	3.6.3-4	.rel #adj @tropomyosin @actin	Tropomyosin lies against actin
+aqa-3.6.3-4.f3	3.6.3-4	.rel #hasp @cross_bridge_formation (@myosin_head.refine #noncov @adp)	The binding head carries ADP
+aqa-3.6.3-4.f4	3.6.3-4	.rel #hasp @cross_bridge_formation (@myosin_head.refine #noncov @inorganic_phosphate)	The binding head carries phosphate
+aqa-3.6.3-4.f5	3.6.3-4	.rel #part @cross_bridge_cycle @cross_bridge_formation	The cycle includes attachment
+aqa-3.6.3-4.f6	3.6.3-4	.rel #part @cross_bridge_cycle @power_stroke	The cycle includes the power stroke
+aqa-3.6.3-4.f7	3.6.3-4	.rel #part @cross_bridge_cycle @myosin_detachment	The cycle includes detachment
+aqa-3.6.3-4.f8	3.6.3-4	.rel #part @cross_bridge_cycle @head_reattachment	The cycle includes reattachment further along actin
+aqa-3.6.3-4.f9	3.6.3-4	.rel #char @cross_bridge_cycle @repeated	The cycle repeats
+aqa-3.6.3-4.f10	3.6.3-4	.effect @calcium_ion .pos (.process @cross_bridge_cycle)	Calcium ions keep the cycle going
+aqa-3.6.3-4.f11	3.6.3-4	.rel #isa @head_reattachment @cross_bridge_formation	Reattachment forms a new cross-bridge
+aqa-3.6.3-4.f12	3.6.3-4	.mediatedBy @stimulation_end .neg (.amount (@calcium_ion.inCtx { component := @sarcoplasm })) (.process @sr_calcium_uptake)	When stimulation stops, uptake lowers sarcoplasmic calcium
+aqa-3.6.3-4.f13	3.6.3-4	.rel #isa @sr_calcium_uptake @active_transport	Uptake into the SR is active transport
+aqa-3.6.3-4.f14	3.6.3-4	.rel #transports @sr_calcium_uptake @calcium_ion	Uptake moves calcium ions
+aqa-3.6.3-4.f15	3.6.3-4	.rel #toend @sr_calcium_uptake @sarcoplasmic_reticulum	Uptake ends in the SR
+aqa-3.6.3-4.f16	3.6.3-4	.effect @sr_calcium_uptake .pos (.process @site_reblocking)	Removing calcium lets tropomyosin block the sites again
+aqa-3.6.3-4.f17	3.6.3-4	.rel #hasp @site_reblocking @tropomyosin	Tropomyosin does the reblocking
+aqa-3.6.3-4.f18	3.6.3-4	.mediatedBy @sr_calcium_uptake .pos (.process @muscle_relaxation) (.process @site_reblocking)	The muscle relaxes because the sites are blocked again
+aqa-3.6.3-3.f40	3.6.3-3;3.6.3-4	.rel #dependson (@atp_hydrolysis.inCtx { component := @myosin_head }) @atp_hydrolase	ATP hydrolysis in the head needs its ATP hydrolase
+aqa-3.6.3-5.f1	3.6.3-5	.rel #part @muscle_contraction @atp_hydrolysis	Muscle contraction includes ATP hydrolysis
+aqa-3.6.3-5.f2	3.6.3-5	.rel #after @myosin_head_recovery @power_stroke	A myosin head returns to its start position after its power stroke
+aqa-3.6.3-5.f3	3.6.3-5	.rel #hasp @myosin_head_recovery @myosin_head	The return involves the myosin head
+aqa-3.6.3-5.f4	3.6.3-5	.rel #provides @atp_hydrolysis @myosin_head_recovery	ATP hydrolysis supplies the return of the myosin head
+aqa-3.6.3-5.f5	3.6.3-5	.effect @atp_hydrolysis .pos (.process @myosin_head_recovery)	ATP hydrolysis drives the return of the myosin head
+aqa-3.6.3-5.f6	3.6.3-5	.rel #dependson @myosin_head_recovery @atp_hydrolysis	The return of the myosin head depends on ATP hydrolysis
+aqa-3.6.3-5.f7	3.6.3-5	.rel #molint @atp @myosin_head	ATP binds a myosin head
+aqa-3.6.3-5.f8	3.6.3-5	.rel #in @atp_myosin_binding @atp	The binding involves ATP
+aqa-3.6.3-5.f9	3.6.3-5	.effect @atp_myosin_binding .pos (.process @myosin_detachment)	ATP binding to a myosin head makes it let go of actin
+aqa-3.6.3-5.f10	3.6.3-5	.rel #hasp @myosin_detachment @actin_filament	Detachment is from an actin filament
+aqa-3.6.3-5.f11	3.6.3-5	.rel #isa @sr_calcium_uptake @active_transport	Calcium uptake into the sarcoplasmic reticulum is active transport
+aqa-3.6.3-5.f12	3.6.3-5	.rel #hasp @sr_calcium_uptake @calcium_ion	It moves calcium ions
+aqa-3.6.3-5.f13	3.6.3-5	.rel #toend @sr_calcium_uptake @sarcoplasmic_reticulum	It ends in the sarcoplasmic reticulum
+aqa-3.6.3-5.f14	3.6.3-5	.rel #in @sr_calcium_uptake @atp	It uses ATP
+aqa-3.6.3-5.f15	3.6.3-5	.effect @atp_hydrolysis .pos (.process @sr_calcium_uptake)	ATP hydrolysis drives calcium uptake into the sarcoplasmic reticulum
+aqa-3.6.3-5.f16	3.6.3-5	.rel #part @muscle_relaxation @sr_calcium_uptake	Muscle relaxation includes calcium uptake into the sarcoplasmic reticulum
+aqa-3.6.3-5.f17	3.6.3-5	.quant .most (.rel #loc @phosphocreatine @muscle_fibre)	Most phosphocreatine in the body is stored in muscle fibres
+aqa-3.6.3-5.f18	3.6.3-5	.rel #isa @phosphocreatine @energy_store	Phosphocreatine is an energy store
+aqa-3.6.3-5.f19	3.6.3-5	.rel #in @pcr_atp_regeneration @phosphocreatine	ATP regeneration from phosphocreatine uses phosphocreatine
+aqa-3.6.3-5.f20	3.6.3-5	.rel #in @pcr_atp_regeneration @adp	It uses ADP
+aqa-3.6.3-5.f21	3.6.3-5	.rel #out @pcr_atp_regeneration @atp	It makes ATP
+aqa-3.6.3-5.f22	3.6.3-5	.rel #out @pcr_atp_regeneration @creatine	It leaves creatine
+aqa-3.6.3-5.f23	3.6.3-5	.rel #char @pcr_atp_regeneration @rapid_process	It is fast
+aqa-3.6.3-5.f24	3.6.3-5	.notRel #in @pcr_atp_regeneration @dioxygen	It does not use oxygen
+aqa-3.6.3-5.f25	3.6.3-5	.rel #provides @pcr_atp_regeneration @short_intense_exercise	It supplies ATP for short bursts of intense exercise
+aqa-3.6.3-5.f26	3.6.3-5	.effect @short_intense_exercise .neg (.amount (@phosphocreatine.inCtx { cellType := @muscle_fibre }))	Intense exercise uses up phosphocreatine in muscle
+aqa-3.6.3-5.f27	3.6.3-5	".quant .most (.measure (@phosphocreatine.inCtx { cellType := @muscle_fibre }) @pcr_depletion_time 2 30 ""s"")"	Muscle phosphocreatine usually runs out within a few seconds of maximal exercise
+aqa-3.6.3-5.f28	3.6.3-5	.rel #in @pcr_resynthesis @atp	Remaking phosphocreatine uses ATP
+aqa-3.6.3-5.f29	3.6.3-5	.rel #in @pcr_resynthesis @creatine	It uses creatine
+aqa-3.6.3-5.f30	3.6.3-5	.rel #out @pcr_resynthesis @phosphocreatine	It makes phosphocreatine
+aqa-3.6.3-5.f31	3.6.3-5	.quant .most (.rel #during @pcr_resynthesis @muscle_rest)	It mostly happens while the muscle rests
+aqa-3.6.3-6.f1	3.6.3-6	.rel #isa @slow_twitch_fibre @muscle_fibre	A slow-twitch fibre is a skeletal muscle fibre
+aqa-3.6.3-6.f2	3.6.3-6	.rel #isa @fast_twitch_fibre @muscle_fibre	A fast-twitch fibre is a skeletal muscle fibre
+aqa-3.6.3-6.f3	3.6.3-6	.rel #char @slow_twitch_fibre @slow_contraction	Slow-twitch fibres contract slowly
+aqa-3.6.3-6.f4	3.6.3-6	.less @slow_twitch_fibre @fast_twitch_fibre @contraction_speed	Slow-twitch fibres contract more slowly than fast-twitch
+aqa-3.6.3-6.f5	3.6.3-6	.rel #char @slow_twitch_fibre @fatigue_resistance	Slow-twitch fibres resist fatigue
+aqa-3.6.3-6.f6	3.6.3-6	.rel #cap @slow_twitch_fibre @sustained_contraction	Slow-twitch fibres can keep contracting for a long time
+aqa-3.6.3-6.f7	3.6.3-6	.rel #particip @slow_twitch_fibre @sustained_low_activity	Slow-twitch fibres serve sustained low-intensity activity
+aqa-3.6.3-6.f8	3.6.3-6	.rel #char @slow_twitch_fibre @aerobic_adaptation	Slow-twitch fibres are adapted for aerobic respiration
+aqa-3.6.3-6.f9	3.6.3-6	.rel #cap @slow_twitch_fibre @aerobic_respiration	Slow-twitch fibres respire aerobically
+aqa-3.6.3-6.f10	3.6.3-6	.rel #char @slow_twitch_fibre @many_mitochondria	Slow-twitch fibres have many mitochondria
+aqa-3.6.3-6.f11	3.6.3-6	.rel #char @slow_twitch_fibre @rich_blood_supply	Slow-twitch fibres have a rich blood supply
+aqa-3.6.3-6.f12	3.6.3-6	.rel #char @slow_twitch_fibre @high_myoglobin	Slow-twitch fibres have much myoglobin
+aqa-3.6.3-6.f13	3.6.3-6	.rel #cap @myoglobin @oxygen_storage	Myoglobin stores oxygen
+aqa-3.6.3-6.f14	3.6.3-6	.rel #molint @myoglobin @dioxygen	Myoglobin binds oxygen
+aqa-3.6.3-6.f15	3.6.3-6	.rel #char @slow_twitch_fibre @red_colour	Slow-twitch fibres are red
+aqa-3.6.3-6.f16	3.6.3-6	.effect @high_myoglobin .pos (.phenotype @red_colour)	Much myoglobin makes a fibre red
+aqa-3.6.3-6.f17	3.6.3-6	.rel #char @postural_muscle @high_slow_proportion	Postural muscles have a high proportion of slow-twitch fibres
+aqa-3.6.3-6.f18	3.6.3-6	.quant .some (.rel #char @back_muscle @high_slow_proportion)	Some back muscles have many slow-twitch fibres
+aqa-3.6.3-6.f19	3.6.3-6	.quant .some (.rel #isa @back_muscle @postural_muscle)	Some back muscles are postural muscles
+aqa-3.6.3-6.f20	3.6.3-6	.rel #char @endurance_muscle @high_slow_proportion	Endurance muscles have many slow-twitch fibres
+aqa-3.6.3-6.f21	3.6.3-6	.quant .some (.rel #isa @calf_muscle @endurance_muscle)	Some calf muscles are used for endurance
+aqa-3.6.3-6.f22	3.6.3-6	.quant .some (.rel #char @calf_muscle @high_slow_proportion)	Some calf muscles have many slow-twitch fibres
+aqa-3.6.3-6.f23	3.6.3-6	.rel #char @fast_twitch_fibre @fast_contraction	Fast-twitch fibres contract quickly
+aqa-3.6.3-6.f24	3.6.3-6	.rel #char @fast_twitch_fibre @powerful_contraction	Fast-twitch fibres contract powerfully
+aqa-3.6.3-6.f25	3.6.3-6	.quant .most (.rel #char @fast_twitch_fibre @rapid_fatigue)	Most fast-twitch fibres tire quickly
+aqa-3.6.3-6.f26	3.6.3-6	.quant .most (.rel #char @fast_twitch_fibre @brief_contraction)	Most fast-twitch fibres contract for only a short time
+aqa-3.6.3-6.f27	3.6.3-6	.effect @rapid_fatigue .neg (.phenotype @contraction_duration)	Tiring quickly shortens how long the fibre can keep contracting
+aqa-3.6.3-6.f28	3.6.3-6	.quant .most (.rel #char @fast_twitch_fibre @many_myosin)	Most fast-twitch fibres hold many myosin filaments
+aqa-3.6.3-6.f29	3.6.3-6	.quant .most (.rel #char @fast_twitch_fibre @large_glycogen_store)	Most fast-twitch fibres store much glycogen
+aqa-3.6.3-6.f30	3.6.3-6	.quant .most (.rel #char @fast_twitch_fibre @large_pcr_store)	Most fast-twitch fibres store much phosphocreatine
+aqa-3.6.3-6.f31	3.6.3-6	.quant .most (.rel #char @fast_twitch_fibre @many_anaerobic_enzymes)	Most fast-twitch fibres have many enzymes for anaerobic respiration
+aqa-3.6.3-6.f32	3.6.3-6	.rel #cap @fast_twitch_fibre @anaerobic_respiration_muscle	Fast-twitch fibres respire anaerobically
+aqa-3.6.3-6.f33	3.6.3-6	.quant .some (.rel #char @fast_twitch_fibre @few_mitochondria)	Some fast-twitch fibres have few mitochondria
+aqa-3.6.3-6.f34	3.6.3-6	.quant .some (.rel #char @fast_twitch_fibre @low_myoglobin)	Some fast-twitch fibres have little myoglobin
+aqa-3.6.3-6.f35	3.6.3-6	.quant .some (.rel #char @fast_twitch_fibre @poor_blood_supply)	Some fast-twitch fibres have a poor blood supply
+aqa-3.6.3-6.f36	3.6.3-6	.quant .some (.rel #char @fast_twitch_fibre @pale_colour)	Some fast-twitch fibres are pale
+aqa-3.6.3-6.f37	3.6.3-6	.effect @low_myoglobin .pos (.phenotype @pale_colour)	Little myoglobin makes a fibre pale
+aqa-3.6.3-6.f38	3.6.3-6	.rel #char @burst_muscle @high_fast_proportion	Muscles for short bursts of intense activity have many fast-twitch fibres
+aqa-3.6.3-6.f39	3.6.3-6	.quant .most (.rel #char @sprinter_leg_muscle @high_fast_proportion)	Most leg muscles of sprinters have many fast-twitch fibres
+aqa-3.6.3-6.f40	3.6.3-6	.quant .most (.rel #isa @sprinter_leg_muscle @burst_muscle)	Most sprinter leg muscles are used for short bursts
+aqa-3.6.3-6.f41	3.6.3-6	.rel #part @back_muscle @slow_twitch_fibre	Back muscles contain slow-twitch fibres
+aqa-3.6.3-6.f42	3.6.3-6	.rel #part @calf_muscle @slow_twitch_fibre	Calf muscles contain slow-twitch fibres
+aqa-3.6.3-6.f43	3.6.3-6	.rel #isa @postural_back_muscle @postural_muscle	A postural back muscle is a postural muscle
+aqa-3.6.3-6.f44	3.6.3-6	.rel #char @postural_back_muscle @high_slow_proportion	Postural back muscles have a high proportion of slow-twitch fibres
+aqa-3.6.3-6.f45	3.6.3-6	.rel #part @postural_muscle @slow_twitch_fibre	Postural muscles contain slow-twitch fibres
+aqa-3.6.3-6.f46	3.6.3-6	.rel #part @endurance_muscle @slow_twitch_fibre	Endurance muscles contain slow-twitch fibres
+aqa-3.6.3-6.f47	3.6.3-6	.rel #part @burst_muscle @fast_twitch_fibre	Muscles for short bursts contain fast-twitch fibres
+aqa-3.6.3-6.f48	3.6.3-6	.rel #part @sprinter_leg_muscle @fast_twitch_fibre	Sprinters' leg muscles contain fast-twitch fibres
+aqa-3.6.3-5.f34	3.6.3-5	.rel #part @muscle_fibre @phosphocreatine	Every skeletal muscle fibre contains phosphocreatine
+aqa-3.6.3-5.f35	3.6.3-5	.rel #char @muscle_fibre @phosphocreatine_store	A skeletal muscle fibre keeps a store of phosphocreatine
+aqa-3.6.3-6.f49	3.6.3-6	.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @mitochondrion_number)	Fast-twitch fibres have fewer mitochondria than slow-twitch fibres
+aqa-3.6.3-6.f50	3.6.3-6	.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @myoglobin_content)	Fast-twitch fibres have less myoglobin than slow-twitch fibres
+aqa-3.6.3-6.f51	3.6.3-6	.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @fibre_blood_supply)	Fast-twitch fibres have a poorer blood supply than slow-twitch fibres
+aqa-3.6.3-6.f52	3.6.3-6	.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @fatigue_resistance)	Fast-twitch fibres tire sooner than slow-twitch fibres
+aqa-3.6.3-6.f53	3.6.3-6	.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @fibre_redness)	Fast-twitch fibres are paler than slow-twitch fibres
+aqa-3.6.4.1-2.f1	3.6.4.1-2	.rel #char @enzyme @enzyme_tertiary	Every enzyme has its own tertiary structure
+aqa-3.6.4.1-2.f2	3.6.4.1-2	.rel #char @enzyme @optimum_temp	Every enzyme has an optimum temperature, where its rate is highest
+aqa-3.6.4.1-2.f3	3.6.4.1-2	.rel #char @enzyme @optimum_ph	Every enzyme has an optimum pH, where its rate is highest
+aqa-3.6.4.1-2.f4	3.6.4.1-2	.effect @high_body_temp .neg (.amount @hbond_r)	A body temperature well above normal breaks hydrogen bonds in enzymes
+aqa-3.6.4.1-2.f5	3.6.4.1-2	.effect @high_body_temp .neg (.amount @ionic_r)	A body temperature well above normal breaks ionic bonds in enzymes
+aqa-3.6.4.1-2.f6	3.6.4.1-2	.effect @high_body_temp .pos (.phenotype @site_shape_loss)	A body temperature well above normal changes the shape of the active site
+aqa-3.6.4.1-2.f7	3.6.4.1-2	.effect @high_body_temp .pos (.process @denaturation)	A body temperature well above normal denatures enzymes
+aqa-3.6.4.1-2.f8	3.6.4.1-2	.effect @low_body_temp .neg (.phenotype @kinetic_energy)	A low body temperature lowers the kinetic energy of molecules
+aqa-3.6.4.1-2.f9	3.6.4.1-2	.effect @low_body_temp .neg (.phenotype @collisions)	A low body temperature means fewer collisions of enzyme and substrate
+aqa-3.6.4.1-2.f10	3.6.4.1-2	.mediatedBy @low_body_temp .neg (.amount @es_complex) (.phenotype @kinetic_energy)	So fewer enzyme-substrate complexes form
+aqa-3.6.4.1-2.f11	3.6.4.1-2	.effect @low_body_temp .neg (.process @metabolism)	A low body temperature slows metabolic reactions
+aqa-3.6.4.1-2.f12	3.6.4.1-2	.effect @blood_ph_shift .pos (.phenotype @r_charge)	A blood pH away from normal changes the charges on R groups
+aqa-3.6.4.1-2.f13	3.6.4.1-2	.effect @blood_ph_shift .neg (.amount @ionic_r)	A blood pH away from normal breaks ionic bonds in enzymes
+aqa-3.6.4.1-2.f14	3.6.4.1-2	.effect @blood_ph_shift .neg (.amount @hbond_r)	A blood pH away from normal breaks hydrogen bonds in enzymes
+aqa-3.6.4.1-2.f15	3.6.4.1-2	.effect @blood_ph_shift .pos (.phenotype @site_shape_loss)	A blood pH away from normal changes the shape of the active site
+aqa-3.6.4.1-2.f16	3.6.4.1-2	.effect @site_shape_loss .neg (.process @substrate_binding)	When the active site loses its shape fewer substrate molecules fit it
+aqa-3.6.4.1-2.f17	3.6.4.1-2	.effect @site_shape_loss .neg (.amount @es_complex)	So fewer enzyme-substrate complexes form
+aqa-3.6.4.1-2.f18	3.6.4.1-2	.effect @site_shape_loss .neg (.phenotype @rate)	So the rate of reaction falls
+aqa-3.6.4.1-2.f19	3.6.4.1-2	.homeostasis @temperature_homeostasis (.phenotype @body_temp)	Temperature homeostasis keeps body temperature near a set point
+aqa-3.6.4.1-2.f20	3.6.4.1-2	.homeostasis @blood_ph_homeostasis (.phenotype @blood_ph)	pH homeostasis keeps blood pH near a set point
+aqa-3.6.4.1-2.f21	3.6.4.1-2	.effect @temperature_homeostasis .pos (.phenotype @near_optimum)	Steady body temperature keeps enzymes near their optimum
+aqa-3.6.4.1-2.f22	3.6.4.1-2	.effect @blood_ph_homeostasis .pos (.phenotype @near_optimum)	Steady blood pH keeps enzymes near their optimum
+aqa-3.6.4.1-2.f23	3.6.4.1-2	.effect @near_optimum .pos (.phenotype @steady_metabolic_rate)	Enzymes near their optimum keep metabolic reactions at a steady, suitable rate
+aqa-3.6.4.1-3.f1	3.6.4.1-3	.rel #role @glucose @main_resp_substrate	Glucose is the main respiratory substrate
+aqa-3.6.4.1-3.f2	3.6.4.1-3	.rel #out @respiration @atp	Respiration makes ATP
+aqa-3.6.4.1-3.f3	3.6.4.1-3	.effect @blood_glucose_supply .pos (.process @respiration)	Glucose supplied from the blood feeds respiration in body cells
+aqa-3.6.4.1-3.f4	3.6.4.1-3	.effect @hypoglycemia .neg (.process @blood_glucose_supply)	Too little blood glucose cuts the supply of glucose to cells
+aqa-3.6.4.1-3.f5	3.6.4.1-3	.effect @hypoglycemia .neg (.amount (@glucose.inCtx { cellType := @neuron }))	Too little blood glucose leaves brain cells short of glucose
+aqa-3.6.4.1-3.f6	3.6.4.1-3	.effect @hypoglycemia .neg (.process (@respiration.inCtx { cellType := @neuron }))	So brain cells respire less
+aqa-3.6.4.1-3.f7	3.6.4.1-3	.effect @hypoglycemia .neg (.amount (@atp.inCtx { cellType := @neuron }))	So brain cells make too little ATP
+aqa-3.6.4.1-3.f8	3.6.4.1-3	.mediatedBy @hyperglycemia .pos (.process @cell_water_loss) (.phenotype @blood_wp)	High blood glucose draws water from cells by lowering the blood's water potential
+aqa-3.6.4.1-3.f9	3.6.4.1-3	.effect @cell_water_loss .pos (.phenotype @cell_shrinkage)	Cells that lose water shrink
+aqa-3.6.4.1-3.f10	3.6.4.1-3	.effect @hyperglycemia .pos (.phenotype @cell_shrinkage)	High blood glucose makes body cells shrink
+aqa-3.6.4.1-3.f11	3.6.4.1-3	.effect @cell_shrinkage .neg (.process @metabolism)	Shrunken cells work less well
+aqa-3.6.4.2-1.f1	3.6.4.2-1	.rel #provides @carbohydrate_digestion @glucose_absorption	Digesting carbohydrate supplies the glucose absorbed from the gut
+aqa-3.6.4.2-1.f2	3.6.4.2-1	.rel #toend @glucose_absorption @blood	Glucose absorbed from the gut enters the blood
+aqa-3.6.4.2-1.f3	3.6.4.2-1	.effect @physical_exertion .pos (.process (@respiration.inCtx { cellType := @muscle_cell }))	Exercise speeds respiration in muscle cells
+aqa-3.6.4.2-1.f4	3.6.4.2-1	.effect @physical_exertion .pos (.process (@glucose_import.inCtx { cellType := @muscle_cell }))	Exercise speeds glucose uptake by muscle cells
+aqa-3.6.4.2-1.f5	3.6.4.2-1	.rel #provides @glucose_import @respiration	Glucose taken into cells is used in respiration
+aqa-3.6.4.2-1.f6	3.6.4.2-1	.rel #provides (@glycogenolysis.inCtx { cellType := @hepatocyte }) @hepatic_glucose_release	Glucose from glycogen breakdown in the liver is released
+aqa-3.6.4.2-1.f7	3.6.4.2-1	.effect @hepatic_glucose_release .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Release of glucose from the liver raises blood glucose
+aqa-3.6.4.2-1.f8	3.6.4.2-1	.effect (@glucose_import.inCtx { cellType := @hepatocyte }) .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Glucose uptake by liver cells lowers blood glucose
+aqa-3.6.4.2-1.f9	3.6.4.2-1	.effect (@glucose_import.inCtx { cellType := @muscle_cell }) .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Glucose uptake by muscle cells lowers blood glucose
+aqa-3.6.4.2-1.f10	3.6.4.2-1	.effect (@glycogenesis.inCtx { cellType := @hepatocyte }) .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Making glycogen in liver cells lowers blood glucose
+aqa-3.6.4.2-1.f11	3.6.4.2-1	.effect (@glycogenesis.inCtx { cellType := @muscle_cell }) .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Making glycogen in muscle cells lowers blood glucose
+aqa-3.6.4.2-1.f12	3.6.4.2-1	.rel #in (@glycogenesis.inCtx { cellType := @muscle_cell }) @glucose	Muscle cells make glycogen from glucose
+aqa-3.6.4.2-1.f13	3.6.4.2-1	.rel #in @glucose_to_fat @glucose	Fat can be made from glucose
+aqa-3.6.4.2-1.f14	3.6.4.2-1	.rel #out @glucose_to_fat @triglyceride	That process makes fat
+aqa-3.6.4.2-1.f15	3.6.4.2-1	.effect (@glucose_to_fat.inCtx { cellType := @hepatocyte }) .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Liver cells turning glucose into fat lowers blood glucose
+aqa-3.6.4.2-1.f16	3.6.4.2-1	.effect @glucagon .pos (.process @hepatic_glucose_release)	Glucagon increases glucose release from the liver
+aqa-3.6.4.2-1.f17	3.6.4.2-1	.effect @adrenaline .pos (.process @hepatic_glucose_release)	Adrenaline increases glucose release from the liver
+aqa-3.6.4.2-1.f18	3.6.4.2-1	.effect @insulin .pos (.process (@glucose_import.inCtx { cellType := @insulin_target }))	Insulin increases glucose uptake by its muscle and fat target cells
+aqa-3.6.4.2-2.f1	3.6.4.2-2	.effect (@glycogenesis.inCtx { cellType := @hepatocyte }) .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Glycogenesis in liver cells lowers blood glucose
+aqa-3.6.4.2-2.f2	3.6.4.2-2	.quant .most (.effect @hyperglycemia .pos (.process @insulin_secretion))	High blood glucose usually raises insulin secretion
+aqa-3.6.4.2-2.f3	3.6.4.2-2	.quant .most (.mediatedBy @hyperglycemia .pos (.process (@glycogenesis.inCtx { cellType := @hepatocyte })) (.amount @insulin))	High blood glucose usually speeds glycogenesis in liver cells through insulin
+aqa-3.6.4.2-2.f4	3.6.4.2-2	.rel #in (@glycogenolysis.inCtx { cellType := @hepatocyte }) @glycogen	In liver cells glycogenolysis starts from glycogen
+aqa-3.6.4.2-2.f5	3.6.4.2-2;3.6.4.2-6	.rel #break (@glycogenolysis.inCtx { cellType := @hepatocyte }) @glycogen	In liver cells glycogenolysis breaks glycogen down
+aqa-3.6.4.2-2.f6	3.6.4.2-2	.effect @adrenaline .pos (.activity (@glycogen_phosphorylase.inCtx { cellType := @hepatocyte }))	Adrenaline activates glycogen phosphorylase in liver cells
+aqa-3.6.4.2-2.f7	3.6.4.2-2	.mediatedBy @adrenaline .pos (.process (@glycogenolysis.inCtx { cellType := @hepatocyte })) (.activity (@glycogen_phosphorylase.inCtx { cellType := @hepatocyte }))	So adrenaline speeds glycogen breakdown in liver cells
+aqa-3.6.4.2-2.f8	3.6.4.2-2	.rel #in @gluconeogenesis @non_carb_source	Gluconeogenesis starts from non-carbohydrate molecules
+aqa-3.6.4.2-2.f9	3.6.4.2-2	.rel #isa @glycerol @non_carb_source	Glycerol is not a carbohydrate
+aqa-3.6.4.2-2.f10	3.6.4.2-2	.rel #isa @proteinogenic_aa @non_carb_source	Amino acids are not carbohydrates
+aqa-3.6.4.2-2.f11	3.6.4.2-2	.rel #in (@gluconeogenesis.inCtx { cellType := @hepatocyte }) @non_carb_source	In liver cells gluconeogenesis starts from non-carbohydrate molecules
+aqa-3.6.4.2-2.f12	3.6.4.2-2	.quant .most (.effect @hypoglycemia .pos (.process @glucagon_secretion))	Low blood glucose usually raises glucagon secretion
+aqa-3.6.4.2-2.f13	3.6.4.2-2	.quant .most (.mediatedBy @hypoglycemia .pos (.process (@gluconeogenesis.inCtx { cellType := @hepatocyte })) (.amount @glucagon))	Low blood glucose usually speeds gluconeogenesis in liver cells through glucagon
+aqa-3.6.4.2-2.f14	3.6.4.2-2	.quant .most (.effect @liver_glycogen_depletion .pos (.process (@gluconeogenesis.inCtx { cellType := @hepatocyte })))	Once liver glycogen runs out, liver cells usually make more glucose by gluconeogenesis
+aqa-3.6.4.2-2.f15	3.6.4.2-2	.effect @glucagon .pos (.process (@gluconeogenesis.inCtx { cellType := @hepatocyte }))	Glucagon speeds gluconeogenesis in liver cells
+aqa-3.6.4.2-6.f1	3.6.4.2-6	.rel #isa @glucagon @first_messenger	Glucagon is a first messenger
+aqa-3.6.4.2-6.f2	3.6.4.2-6	.rel #isa @adrenaline @first_messenger	Adrenaline is a first messenger
+aqa-3.6.4.2-6.f3	3.6.4.2-6	.rel #part (@plasma_membrane.inCtx { cellType := @hepatocyte }) @glucagon_receptor	Liver cells have glucagon receptors in their cell-surface membrane
+aqa-3.6.4.2-6.f4	3.6.4.2-6	.rel #part (@plasma_membrane.inCtx { cellType := @hepatocyte }) @adrenergic_receptor	Liver cells have adrenergic receptors in their cell-surface membrane
+aqa-3.6.4.2-6.f5	3.6.4.2-6	.rel #char @glucagon_receptor @comp_glucagon	The glucagon receptor has a shape complementary to glucagon
+aqa-3.6.4.2-6.f6	3.6.4.2-6	.rel #char @adrenergic_receptor @comp_adrenaline	An adrenergic receptor has a shape complementary to adrenaline
+aqa-3.6.4.2-6.f7	3.6.4.2-6	.quant .most (.rel #loc (@glucagon.refine #molint @glucagon_receptor) @extracellular)	Usually glucagon binds its receptor from outside the cell
+aqa-3.6.4.2-6.f8	3.6.4.2-6	.quant .most (.rel #loc (@adrenaline.refine #molint @adrenergic_receptor) @extracellular)	Usually adrenaline binds its receptor from outside the cell
+aqa-3.6.4.2-6.f9	3.6.4.2-6	.notRel #loc @glucagon @cytosol	Glucagon does not enter the cytosol
+aqa-3.6.4.2-6.f10	3.6.4.2-6	.effect @glucagon .pos (.process @gr_shape_change)	Glucagon binding changes the receptor's shape
+aqa-3.6.4.2-6.f12	3.6.4.2-6	.effect @gr_shape_change .pos (.activity @ac_activity)	The change of shape activates adenylate cyclase
+aqa-3.6.4.2-6.f13	3.6.4.2-6	.mediatedBy @glucagon .pos (.activity @ac_activity) (.activity @glucagon_receptor)	Glucagon activates adenylate cyclase through its receptor
+aqa-3.6.4.2-6.f14	3.6.4.2-6	.mediatedBy @adrenaline .pos (.activity (@ac_activity.inCtx { cellType := @hepatocyte })) (.activity (@adrenergic_receptor.inCtx { cellType := @hepatocyte }))	In liver cells adrenaline activates adenylate cyclase through its receptor
+aqa-3.6.4.2-6.f15	3.6.4.2-6	.rel #isa @adenylate_cyclase @enzyme	Adenylate cyclase is an enzyme
+aqa-3.6.4.2-6.f16	3.6.4.2-6	.rel #cap @adenylate_cyclase @ac_activity	Adenylate cyclase catalyses the adenylate cyclase reaction
+aqa-3.6.4.2-6.f17	3.6.4.2-6	.rel #occurs (@ac_activity.inCtx { cellType := @hepatocyte }) @plasma_membrane_inner	In liver cells the reaction runs at the inner face of the cell-surface membrane
+aqa-3.6.4.2-6.f18	3.6.4.2-6	.rel #in @ac_activity @atp	Adenylate cyclase uses ATP
+aqa-3.6.4.2-6.f19	3.6.4.2-6	.rel #out @ac_activity @camp	Adenylate cyclase makes cyclic AMP
+aqa-3.6.4.2-6.f20	3.6.4.2-6	.rel #role @camp @second_messenger	Cyclic AMP acts as a second messenger
+aqa-3.6.4.2-6.f21	3.6.4.2-6	.effect @glucagon .pos (.amount (@camp.inCtx { cellType := @hepatocyte }))	Glucagon raises cyclic AMP in liver cells
+aqa-3.6.4.2-6.f22	3.6.4.2-6	.effect @adrenaline .pos (.amount (@camp.inCtx { cellType := @hepatocyte }))	Adrenaline raises cyclic AMP in liver cells
+aqa-3.6.4.2-6.f23	3.6.4.2-6	.mediatedBy @glucagon .pos (.activity @pka_activity) (.amount (@camp.inCtx { component := @cytosol }))	Glucagon's signal is carried inside the cell by cyclic AMP
+aqa-3.6.4.2-6.f24	3.6.4.2-6	.effect @camp .pos (.activity @pka_activity)	Cyclic AMP activates protein kinase A
+aqa-3.6.4.2-6.f25	3.6.4.2-6	.effect @pka_activity .pos (.process @phosphorylase_cascade)	Protein kinase A starts a cascade of enzyme activations
+aqa-3.6.4.2-6.f26	3.6.4.2-6	.effect @pka_activity .pos (.activity @phk_activity)	Protein kinase A activates phosphorylase kinase
+aqa-3.6.4.2-6.f27	3.6.4.2-6	.effect @phk_activity .pos (.activity @glycogen_phosphorylase)	Phosphorylase kinase activates glycogen phosphorylase
+aqa-3.6.4.2-6.f28	3.6.4.2-6	.effect @phosphorylase_cascade .pos (.process (@glycogenolysis.inCtx { cellType := @hepatocyte }))	The cascade speeds glycogenolysis in liver cells
+aqa-3.6.4.2-6.f29	3.6.4.2-6	.mediatedBy @pka_activity .pos (.process (@glycogenolysis.inCtx { cellType := @hepatocyte })) (.activity @glycogen_phosphorylase)	Protein kinase A speeds glycogenolysis through glycogen phosphorylase
+aqa-3.6.4.2-6.f31	3.6.4.2-6	.quant .most (.rel #isa @hepatic_glucose_release @facilitated_diffusion)	Glucose usually leaves liver cells by facilitated diffusion
+aqa-3.6.4.2-6.f32	3.6.4.2-6	.rel #toend @hepatic_glucose_release @blood	It moves into the blood
+aqa-3.6.4.2-6.f33	3.6.4.2-6	.rel #provides (@glycogenolysis.inCtx { cellType := @hepatocyte }) @hepatic_glucose_release	Glycogenolysis supplies the glucose that leaves the liver cell
+aqa-3.6.4.2-6.f34	3.6.4.2-6	.effect @hepatic_glucose_release .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Glucose released from liver cells raises blood glucose
+aqa-3.6.4.2-7.f1	3.6.4.2-7	.rel #loc @beta_cell @islet	Beta cells are in the islets of Langerhans
+aqa-3.6.4.2-7.f2	3.6.4.2-7	.effect @t1d .pos (.process @beta_cell_destruction)	In type I diabetes the immune system destroys beta cells
+aqa-3.6.4.2-7.f3	3.6.4.2-7	.rel #hasp @beta_cell_destruction @immune_system	That destruction is done by the immune system
+aqa-3.6.4.2-7.f4	3.6.4.2-7	.effect @beta_cell_destruction .neg (.amount @beta_cell)	It reduces the number of beta cells
+aqa-3.6.4.2-7.f5	3.6.4.2-7	.effect @t1d .neg (.amount @insulin)	In type I diabetes the body has little insulin
+aqa-3.6.4.2-7.f6	3.6.4.2-7	.effect @carb_intake .pos (.phenotype @insulin_dose)	More carbohydrate eaten needs more insulin injected
+aqa-3.6.4.2-7.f7	3.6.4.2-7	.effect (@glucose.inCtx { anatomy := @blood }) .pos (.phenotype @insulin_dose)	Higher blood glucose needs more insulin injected
+aqa-3.6.4.2-7.f8	3.6.4.2-7	.quant .most (.rel #part @insulin_therapy @blood_glucose_test)	Insulin treatment usually includes testing blood glucose
+aqa-3.6.4.2-7.f9	3.6.4.2-7	.quant .most (.rel #char @t2d @insulin_resistance)	Type II diabetes usually involves insulin resistance
+aqa-3.6.4.2-7.f10	3.6.4.2-7	.quant .most (.effect @t2d .neg (.phenotype @insulin_responsiveness))	In type II diabetes body cells usually respond less to insulin
+aqa-3.6.4.2-7.f11	3.6.4.2-7	.quant .some (.effect @t2d .neg (.activity (@insulin_receptor.inCtx { cellType := @insulin_target })))	In some type II diabetes the insulin receptors work less well
+aqa-3.6.4.2-7.f12	3.6.4.2-7	.effect @lack_of_exercise .pos (.disease @t2d)	Lack of exercise raises the risk of type II diabetes
+aqa-3.6.4.2-7.f13	3.6.4.2-7	.effect @high_sugar_diet .pos (.disease @t2d)	A diet high in sugar raises the risk of type II diabetes
+aqa-3.6.4.2-7.f14	3.6.4.2-7	.effect @age .pos (.disease @t2d)	Older age raises the risk of type II diabetes
+aqa-3.6.4.2-7.f15	3.6.4.2-7	.effect @low_sugar_diet .neg (.disease @t2d)	A diet low in sugar helps manage type II diabetes
+aqa-3.6.4.2-7.f16	3.6.4.2-7	.rel #isa @low_sugar_diet @carb_diet	A low-sugar diet controls carbohydrate intake
+aqa-3.6.4.2-7.f17	3.6.4.2-7	.rel #isa @insulin_sensitiser @drug	An insulin sensitiser is a drug
+aqa-3.6.4.2-7.f18	3.6.4.2-7	.effect @insulin_sensitiser .pos (.phenotype @insulin_responsiveness)	It improves the response of cells to insulin
+aqa-3.6.4.2-7.f19	3.6.4.2-7	.rel #isa @t2d_uncontrolled @t2d	Uncontrolled type II diabetes is type II diabetes
+aqa-3.6.4.2-7.f20	3.6.4.2-7	.effect @insulin_sensitiser .neg (.disease @t2d_uncontrolled)	Such drugs help when diet and exercise fail
+aqa-3.6.4.2-7.f21	3.6.4.2-7	.effect @insulin_therapy .neg (.disease @t2d_uncontrolled)	Or insulin injections help when diet and exercise fail
+aqa-3.6.4.2-2.f16	3.6.4.2-2	.rel #isa @glycogen_hydrolysis @hydrolysis	Breaking glycogen bonds with water is hydrolysis
+aqa-3.6.4.2-2.f17	3.6.4.2-2	.quant .most (.rel #part (@glycogenolysis.inCtx { cellType := @hepatocyte }) @glycogen_hydrolysis)	Glycogen breakdown in liver cells usually includes hydrolysis of glycogen
+aqa-3.6.4.2-6.f35	3.6.4.2-6	.effect @adrenaline .pos (.process @ar_shape_change)	Adrenaline binding changes the shape of its receptor
+aqa-3.6.4.2-6.f36	3.6.4.2-6	.quant .some (.effect @ar_shape_change .pos (.activity @ac_activity))	For some adrenaline receptor types the change of shape activates adenylate cyclase
+aqa-3.6.4.2-6.f37	3.6.4.2-6	.rel #part @phosphorylase_cascade @phk_activity	The phosphorylase cascade includes phosphorylase kinase
+aqa-3.6.4.3-2.f1	3.6.4.3-2	.rel #part @hypothalamus @hypo_osmoreceptor	The hypothalamus contains osmoreceptor cells
+aqa-3.6.4.3-2.f2	3.6.4.3-2	.rel #loc @hypo_osmoreceptor @hypothalamus	These osmoreceptors sit in the hypothalamus
+aqa-3.6.4.3-2.f3	3.6.4.3-2	.rel #cap @hypo_osmoreceptor @blood_wp_detection	They detect the water potential of the blood
+aqa-3.6.4.3-2.f4	3.6.4.3-2	.rel #in @blood_wp_detection @blood_wp	The thing detected is blood water potential
+aqa-3.6.4.3-2.f5	3.6.4.3-2	.effect @low_blood_wp .pos (.process @osmoreceptor_water_loss)	Low blood water potential draws water out of the osmoreceptor cells
+aqa-3.6.4.3-2.f6	3.6.4.3-2	.rel #isa @osmoreceptor_water_loss @osmosis	That water leaves by osmosis
+aqa-3.6.4.3-2.f7	3.6.4.3-2	.effect @osmoreceptor_water_loss .pos (.process @osmoreceptor_shrinking)	Losing water makes the osmoreceptor cells shrink
+aqa-3.6.4.3-2.f8	3.6.4.3-2	.effect @osmoreceptor_shrinking .pos (.process @nsc_stimulation)	Their shrinking stimulates neurosecretory cells of the hypothalamus
+aqa-3.6.4.3-2.f9	3.6.4.3-2	.rel #loc @hypo_nsc @hypothalamus	The neurosecretory cells lie in the hypothalamus
+aqa-3.6.4.3-2.f10	3.6.4.3-2	.rel #hasp @nsc_stimulation @hypo_nsc	The stimulation acts on those neurosecretory cells
+aqa-3.6.4.3-2.f11	3.6.4.3-2	.quant .some (.rel #cap @hypo_nsc @adh_synthesis)	Some hypothalamic neurosecretory cells make ADH (others make oxytocin or releasing hormones)
+aqa-3.6.4.3-2.f12	3.6.4.3-2	.rel #out @adh_synthesis @adh	ADH synthesis makes ADH
+aqa-3.6.4.3-2.f13	3.6.4.3-2	.rel #occurs @adh_synthesis @hypothalamus	ADH is made in the hypothalamus
+aqa-3.6.4.3-2.f14	3.6.4.3-2	.rel #in @adh_axon_transport @adh	ADH is carried along the neurosecretory axons
+aqa-3.6.4.3-2.f15	3.6.4.3-2	.rel #occurs @adh_axon_transport @nsc_axon	That transport runs inside the axons of the neurosecretory cells
+aqa-3.6.4.3-2.f16	3.6.4.3-2	.rel #tostart @adh_axon_transport @hypothalamus	It starts in the hypothalamus
+aqa-3.6.4.3-2.f17	3.6.4.3-2	.rel #toend @adh_axon_transport @neurohypophysis	It ends in the posterior pituitary
+aqa-3.6.4.3-2.f18	3.6.4.3-2	.rel #part @neurohypophysis @nsc_axon	The posterior pituitary contains the ends of these axons
+aqa-3.6.4.3-2.f19	3.6.4.3-2	.rel #occurs @adh_storage @neurohypophysis	ADH is stored in the posterior pituitary
+aqa-3.6.4.3-2.f20	3.6.4.3-2	.rel #hasp @adh_storage @adh	The thing stored is ADH
+aqa-3.6.4.3-2.f21	3.6.4.3-2	.rel #occurs @adh_release @neurohypophysis	The posterior pituitary releases ADH into the blood
+aqa-3.6.4.3-2.f22	3.6.4.3-2	.rel #out @adh_release @adh	The thing released is ADH
+aqa-3.6.4.3-2.f23	3.6.4.3-2	.rel #toend @adh_release @blood	ADH is released into the blood
+aqa-3.6.4.3-2.f24	3.6.4.3-2	.effect @low_blood_wp .pos (.process @adh_release)	Low blood water potential raises ADH release from the posterior pituitary
+aqa-3.6.4.3-2.f25	3.6.4.3-2	.effect @low_blood_wp .pos (.amount (@adh.inCtx { anatomy := @blood }))	Low blood water potential raises the ADH level in the blood
+aqa-3.6.4.3-2.f26	3.6.4.3-2;3.6.4.3-3	.quant .some (.effect @adh .pos (.phenotype (@tubule_water_permeability.inCtx { anatomy := @dct })))	ADH can raise the water permeability of the distal convoluted tubule wall (its late part)
+aqa-3.6.4.3-2.f27	3.6.4.3-2;3.6.4.3-3	.effect @adh .pos (.phenotype (@tubule_water_permeability.inCtx { anatomy := @collecting_duct }))	ADH makes the collecting duct wall more permeable to water
+aqa-3.6.4.3-2.f28	3.6.4.3-2	.rel #isa @aquaporin @channel_protein	An aquaporin is a channel protein
+aqa-3.6.4.3-2.f29	3.6.4.3-2	.rel #cap @aquaporin @water_transport	Aquaporins let water through a membrane
+aqa-3.6.4.3-2.f30	3.6.4.3-2	.quant .some (.effect @adh .pos (.amount (@aquaporin.inCtx { anatomy := @dct, component := @plasma_membrane })))	ADH can add aquaporins to distal convoluted tubule cell membranes (its late part)
+aqa-3.6.4.3-2.f31	3.6.4.3-2	.effect @adh .pos (.amount (@aquaporin.inCtx { anatomy := @collecting_duct, component := @plasma_membrane }))	ADH adds aquaporins to the cell membranes of the collecting duct
+aqa-3.6.4.3-2.f32	3.6.4.3-2	.mediatedBy @adh .pos (.phenotype (@tubule_water_permeability.inCtx { anatomy := @collecting_duct })) (.amount (@aquaporin.inCtx { anatomy := @collecting_duct, component := @plasma_membrane }))	ADH raises collecting duct water permeability by adding aquaporins
+aqa-3.6.4.3-2.f33	3.6.4.3-2	.quant .some (.mediatedBy @adh .pos (.phenotype (@tubule_water_permeability.inCtx { anatomy := @dct })) (.amount (@aquaporin.inCtx { anatomy := @dct, component := @plasma_membrane })))	In the late distal tubule ADH raises water permeability by adding aquaporins
+aqa-3.6.4.3-2.f34	3.6.4.3-2;3.6.4.3-3	.rel #isa @dct_cd_water_reabsorption @osmosis	Water is reabsorbed from the distal tubule and collecting duct by osmosis
+aqa-3.6.4.3-2.f35	3.6.4.3-2;3.6.4.3-3	.quant .some (.rel #tostart @dct_cd_water_reabsorption @dct)	Some of that water comes from the distal convoluted tubule (its late part)
+aqa-3.6.4.3-2.f36	3.6.4.3-2;3.6.4.3-3	.rel #tostart @dct_cd_water_reabsorption @collecting_duct	That water comes from the collecting duct
+aqa-3.6.4.3-2.f37	3.6.4.3-2;3.6.4.3-3	.rel #toend @dct_cd_water_reabsorption @blood	That water goes into the blood
+aqa-3.6.4.3-2.f38	3.6.4.3-2;3.6.4.3-3	.effect @adh .pos (.process @dct_cd_water_reabsorption)	More ADH means more water reabsorbed from the distal tubule and collecting duct
+aqa-3.6.4.3-2.f39	3.6.4.3-2	.effect @adh .neg (.phenotype @urine_volume)	More ADH means a smaller volume of urine
+aqa-3.6.4.3-2.f40	3.6.4.3-2	.effect @adh .pos (.phenotype @urine_concentration)	More ADH means more concentrated urine
+aqa-3.6.4.3-2.f41	3.6.4.3-2	.mediatedBy @adh .neg (.phenotype @urine_volume) (.process @dct_cd_water_reabsorption)	ADH shrinks urine volume through more water reabsorption
+aqa-3.6.4.3-2.f42	3.6.4.3-2	.effect @dct_cd_water_reabsorption .pos (.phenotype @urine_concentration)	More water reabsorption leaves the urine more concentrated
+aqa-3.6.4.3-2.f43	3.6.4.3-2	.effect @high_blood_wp .neg (.process @adh_release)	High blood water potential cuts ADH release
+aqa-3.6.4.3-2.f44	3.6.4.3-2	.effect @high_blood_wp .neg (.amount (@adh.inCtx { anatomy := @blood }))	High blood water potential lowers ADH in the blood
+aqa-3.6.4.3-2.f45	3.6.4.3-2	.mediatedBy @high_blood_wp .neg (.process @dct_cd_water_reabsorption) (.amount (@adh.inCtx { anatomy := @blood }))	Through less ADH, high blood water potential cuts water reabsorption
+aqa-3.6.4.3-2.f46	3.6.4.3-2	.effect @high_blood_wp .pos (.phenotype @urine_volume)	High blood water potential gives a larger volume of urine
+aqa-3.6.4.3-2.f47	3.6.4.3-2	.effect @high_blood_wp .neg (.phenotype @urine_concentration)	High blood water potential gives more dilute urine
+aqa-3.6.4.3-3.f1	3.6.4.3-3	.rel #part @nephron @bowmans_capsule	A nephron has a Bowman's capsule
+aqa-3.6.4.3-3.f2	3.6.4.3-3	.rel #surrounded @glomerulus @bowmans_capsule	The Bowman's capsule surrounds the glomerulus
+aqa-3.6.4.3-3.f3	3.6.4.3-3	.rel #part @nephron @pct	A nephron has a proximal convoluted tubule
+aqa-3.6.4.3-3.f4	3.6.4.3-3	.rel #part @nephron @loop_of_henle	A nephron has a loop of Henle
+aqa-3.6.4.3-3.f5	3.6.4.3-3	.rel #part @nephron @dct	A nephron has a distal convoluted tubule
+aqa-3.6.4.3-3.f6	3.6.4.3-3	.rel #provides @dct @collecting_duct	The distal tubule drains into a collecting duct
+aqa-3.6.4.3-3.f7	3.6.4.3-3	.rel #adj @nephron @collecting_duct	Each nephron joins a collecting duct
+aqa-3.6.4.3-3.f8	3.6.4.3-3	.quant .most (.rel #char @glomerulus @vessel_diameter_difference)	Most glomeruli have an afferent arteriole wider than their efferent arteriole
+aqa-3.6.4.3-3.f9	3.6.4.3-3	.effect @vessel_diameter_difference .pos (.phenotype (@hydrostatic_pressure.inCtx { anatomy := @glomerulus }))	The width difference raises pressure in the glomerulus
+aqa-3.6.4.3-3.f10	3.6.4.3-3	.effect (@hydrostatic_pressure.inCtx { anatomy := @glomerulus }) .pos (.process @glomerular_filtration)	High glomerular pressure drives filtration
+aqa-3.6.4.3-3.f11	3.6.4.3-3	.rel #in @glomerular_filtration @water	Water is filtered
+aqa-3.6.4.3-3.f12	3.6.4.3-3	.rel #in @glomerular_filtration @glucose	Glucose is filtered
+aqa-3.6.4.3-3.f13	3.6.4.3-3	.rel #in @glomerular_filtration @inorganic_ion	Ions are filtered
+aqa-3.6.4.3-3.f14	3.6.4.3-3	.rel #in @glomerular_filtration @urea	Urea is filtered
+aqa-3.6.4.3-3.f15	3.6.4.3-3	.rel #tostart @glomerular_filtration @glomerulus	Filtration starts from the glomerulus blood
+aqa-3.6.4.3-3.f16	3.6.4.3-3	.rel #toend @glomerular_filtration @bowmans_capsule	Filtration ends in the Bowman's capsule
+aqa-3.6.4.3-3.f17	3.6.4.3-3	.rel #out @glomerular_filtration @glomerular_filtrate	It forms glomerular filtrate
+aqa-3.6.4.3-3.f18	3.6.4.3-3	.rel #across @glomerular_filtration @gbm	Filtration crosses the glomerular basement membrane
+aqa-3.6.4.3-3.f19	3.6.4.3-3	.less @gbm_gap @blood_cell @size	Blood cells are bigger than the gaps in the basement membrane
+aqa-3.6.4.3-3.f20	3.6.4.3-3	.less @gbm_gap @plasma_protein @size	Large plasma proteins are bigger than those gaps
+aqa-3.6.4.3-3.f21	3.6.4.3-3	.notRel #in @glomerular_filtration @blood_cell	Blood cells are not filtered and stay in the blood
+aqa-3.6.4.3-3.f22	3.6.4.3-3	.notRel #in @glomerular_filtration @plasma_protein	Large proteins are not filtered and stay in the blood
+aqa-3.6.4.3-3.f23	3.6.4.3-3	.rel #part @pct_cell @microvillus	PCT cells have microvilli
+aqa-3.6.4.3-3.f24	3.6.4.3-3	.rel #char @pct_cell @many_mitochondria	PCT cells have many mitochondria
+aqa-3.6.4.3-3.f25	3.6.4.3-3	.rel #cap @pct_cell @pct_glucose_reabsorption	PCT cells reabsorb glucose
+aqa-3.6.4.3-3.f26	3.6.4.3-3	.rel #part @pct_glucose_reabsorption @na_glucose_cotransport	Glucose reabsorption includes co-transport with sodium ions into the cell
+aqa-3.6.4.3-3.f27	3.6.4.3-3	.quant .most (.rel #char @pct_glucose_reabsorption @all_filtered_reabsorbed)	Usually all the filtered glucose is reabsorbed there
+aqa-3.6.4.3-3.f28	3.6.4.3-3	.rel #cap @pct_cell @pct_water_reabsorption	PCT cells reabsorb water
+aqa-3.6.4.3-3.f29	3.6.4.3-3	.rel #isa @pct_water_reabsorption @osmosis	That water moves by osmosis
+aqa-3.6.4.3-3.f30	3.6.4.3-3	.rel #char @pct_water_reabsorption @most_filtered_reabsorbed	Most of the filtered water is reabsorbed there
+aqa-3.6.4.3-3.f31	3.6.4.3-3	.rel #part @asc_limb @asc_limb_cell	The ascending limb is lined by its cells
+aqa-3.6.4.3-3.f32	3.6.4.3-3	.quant .most (.rel #cap @asc_limb_cell @asc_limb_na_export)	Most ascending limb cells pump sodium ions out into the medulla
+aqa-3.6.4.3-3.f33	3.6.4.3-3	.quant .most (.rel #isa @asc_limb_na_export @active_transport)	Mostly this is active transport (the thin limb and paracellular route are passive)
+aqa-3.6.4.3-3.f34	3.6.4.3-3	.rel #in @asc_limb_na_export @sodium	It moves sodium ions
+aqa-3.6.4.3-3.f35	3.6.4.3-3	.rel #toend @asc_limb_na_export @renal_medulla	The ions go into the medulla
+aqa-3.6.4.3-3.f36	3.6.4.3-3	.rel #char @asc_limb_cell @water_impermeable	Ascending limb cells are impermeable to water
+aqa-3.6.4.3-3.f37	3.6.4.3-3	.effect @asc_limb_na_export .neg (.phenotype @medulla_wp)	Pumping sodium out lowers the medulla water potential
+aqa-3.6.4.3-3.f38	3.6.4.3-3	.rel #isa @desc_limb_water_loss @osmosis	Water leaves the descending limb by osmosis
+aqa-3.6.4.3-3.f39	3.6.4.3-3	.rel #tostart @desc_limb_water_loss @desc_limb	It leaves the descending limb
+aqa-3.6.4.3-3.f40	3.6.4.3-3	.rel #toend @desc_limb_water_loss @renal_medulla	It goes into the medulla
+aqa-3.6.4.3-3.f41	3.6.4.3-3	.effect @low_medulla_wp .pos (.process @desc_limb_water_loss)	The low medulla water potential draws water out of the descending limb
+aqa-3.6.4.3-3.f42	3.6.4.3-3	.mediatedBy @asc_limb_na_export .pos (.process @desc_limb_water_loss) (.phenotype @low_medulla_wp)	So pumping sodium out of the ascending limb makes water leave the descending limb
+aqa-3.6.4.3-3.f43	3.6.4.3-3	.rel #occurs @countercurrent_multiplier @loop_of_henle	The loop of Henle carries out countercurrent multiplication
+aqa-3.6.4.3-3.f44	3.6.4.3-3	.effect @countercurrent_multiplier .pos (.phenotype @medulla_na_gradient)	It builds a sodium ion gradient in the medulla
+aqa-3.6.4.3-3.f45	3.6.4.3-3	.less @outer_medulla @medulla_at_loop_tip @medulla_na_conc	Sodium ion concentration is higher at the loop tip than near the cortex
+aqa-3.6.4.3-3.f47	3.6.4.3-3	.rel #surrounded @medullary_cd @renal_medulla	Where the collecting duct runs through the medulla, medulla tissue surrounds it
+aqa-3.6.4.3-2.f48	3.6.4.3-2	.quant .most (.rel #isa @adh @argipressin)	In most mammals ADH is argipressin (vasopressin)
+aqa-3.6.4.3-2.f49	3.6.4.3-2	.rel #isa @adh @hormone	ADH is a hormone
+aqa-3.6.4.3-2.f50	3.6.4.3-2	.rel #partof @neurohypophysis @pituitary	The posterior pituitary is part of the pituitary gland
+aqa-3.6.4.3-3.f48	3.6.4.3-3	.rel #partof @medullary_cd @collecting_duct	That stretch is part of the collecting duct
+aqa-3.6.4.3-3.f49	3.6.4.3-3	.effect @low_medulla_wp .pos (.process (@dct_cd_water_reabsorption.inCtx { anatomy := @medullary_cd }))	The low medulla water potential draws water out of the collecting duct in the medulla
+aqa-3.6.4.3-3.f50	3.6.4.3-3	.notRel #part @glomerular_filtrate @blood_cell	Filtrate holds no blood cells; they stay in the blood
+aqa-3.6.4.3-3.f51	3.6.4.3-3	.notRel #part @glomerular_filtrate @plasma_protein	Filtrate holds no large plasma proteins; they stay in the blood
+aqa-3.6.4.3-3.f52	3.6.4.3-3	.rel #partof @loop_of_henle @nephron	The loop of Henle is part of the nephron
+aqa-3.6.4.3-3.f53	3.6.4.3-3	.rel #part @loop_of_henle @asc_limb	The loop of Henle has an ascending limb
+aqa-3.6.4.3-3.f54	3.6.4.3-3	.rel #part @loop_of_henle @desc_limb	The loop of Henle has a descending limb
+aqa-3.6.4.3-3.f55	3.6.4.3-3	.rel #loc @medulla_na_gradient @renal_medulla	The sodium ion gradient lies in the medulla
+aqa-3.6.4.3-3.f56	3.6.4.3-3	.rel #adj @afferent_arteriole @glomerulus	An afferent arteriole feeds the glomerulus
+aqa-3.6.4.3-3.f57	3.6.4.3-3	.rel #adj @efferent_arteriole @glomerulus	An efferent arteriole drains the glomerulus

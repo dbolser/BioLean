@@ -212,8 +212,8 @@ aqa-3.1.4.1-7.r	3.1.4.1-7	.rel #isa @binding_site @protein_binding_site	A recept
 aqa-3.1.4.1-7.s	3.1.4.1-7	.rel #det @specific_3d (@shape.inCtx { component := @protein_binding_site })	The folded shape of a protein decides the shape of its binding site
 aqa-3.1.4.1-7.t	3.1.4.1-7	.rel #det (@shape.inCtx { component := @protein_binding_site }) @binding_specificity	The shape of any binding site decides which molecule it binds
 aqa-3.1.4.1-9.a	3.1.4.1-9	.rel #isa @enzyme @globular_protein	An enzyme is a globular protein
-aqa-3.1.4.1-9.b	3.1.4.1-9	.rel #part @enzyme @active_site	An enzyme has an active site
-aqa-3.1.4.1-9.c	3.1.4.1-9;3.1.4.2-3;3.1.4.2-4	.rel #char @active_site @comp_substrate	The active site has a shape complementary to the substrate
+aqa-3.1.4.1-9.b	3.1.4.1-9;3.6.4.1-2	.rel #part @enzyme @active_site	An enzyme has an active site
+aqa-3.1.4.1-9.c	3.1.4.1-9;3.1.4.2-3;3.1.4.2-4;3.6.4.1-2	.rel #char @active_site @comp_substrate	The active site has a shape complementary to the substrate
 aqa-3.1.4.1-9.d	3.1.4.1-9;3.2.4-9	.rel #part @antibody @variable_region	An antibody has variable regions
 aqa-3.1.4.1-9.e	3.1.4.1-9;3.2.4-9	.rel #part @variable_region @antigen_binding_site	Variable regions form the antigen-binding sites
 aqa-3.1.4.1-9.f	3.1.4.1-9;3.2.4-8	.rel #char @antigen_binding_site @comp_antigen	Each antigen-binding site fits one antigen
@@ -250,19 +250,19 @@ aqa-3.1.4.2-2.h	3.1.4.2-2	.rel Rel.precedes @product_release @site_return	After 
 aqa-3.1.4.2-2.i	3.1.4.2-2	.effect @site_return .pos (.process @catalysis)	Once it has returned the enzyme can act again
 aqa-3.1.4.2-3.a	3.1.4.2-3	.rel #detby @enzyme_properties @site_tertiary	An enzyme's properties depend on the tertiary structure of its active site
 aqa-3.1.4.2-3.b	3.1.4.2-3	.rel #molint @active_site @substrate	The active site binds the complementary substrate
-aqa-3.1.4.2-4.a	3.1.4.2-4	.rel #detby @site_shape @enzyme_tertiary	The shape of the active site comes from the tertiary structure of the enzyme
+aqa-3.1.4.2-4.a	3.1.4.2-4;3.6.4.1-2	.rel #detby @site_shape @enzyme_tertiary	The shape of the active site comes from the tertiary structure of the enzyme
 aqa-3.1.4.2-4.b	3.1.4.2-4	.rel #detby @enzyme_tertiary @aa_order	The tertiary structure is set by the sequence of amino acids
 aqa-3.1.4.2-4.c	3.1.4.2-4	.notRel #molint @active_site @other_molecule	A molecule that is not complementary cannot bind the active site
 aqa-3.1.4.2-4.d	3.1.4.2-4	.rel #molint @active_site @substrate	The complementary substrate binds the active site
-aqa-3.1.4.2-4.f	3.1.4.2-4	.rel #char @active_site @site_shape	The active site has a specific shape
-aqa-3.1.4.2-5.a	3.1.4.2-5	.effect @temp_below .pos (.phenotype @rate)	Below the optimum a rise in temperature raises the rate
+aqa-3.1.4.2-4.f	3.1.4.2-4;3.6.4.1-2	.rel #char @active_site @site_shape	The active site has a specific shape
+aqa-3.1.4.2-5.a	3.1.4.2-5;3.6.4.1-2	.effect @temp_below .pos (.phenotype @rate)	Below the optimum a rise in temperature raises the rate
 aqa-3.1.4.2-5.b	3.1.4.2-5	.effect @temp_rise .pos (.phenotype @kinetic_energy)	A rise in temperature gives molecules more kinetic energy
 aqa-3.1.4.2-5.c	3.1.4.2-5	.mediatedBy @temp_rise .pos (.amount @es_complex) (.phenotype @collisions)	More collisions between enzyme and substrate form more complexes
 aqa-3.1.4.2-5.d	3.1.4.2-5	.effect @temp_above .neg (.amount @r_group_bond)	Above the optimum bonds holding the tertiary structure break
 aqa-3.1.4.2-5.e	3.1.4.2-5	.effect @temp_above .pos (.process @site_change)	Above the optimum the active site changes shape
-aqa-3.1.4.2-5.f	3.1.4.2-5	.effect @temp_above .neg (.phenotype @rate)	Above the optimum the rate falls
+aqa-3.1.4.2-5.f	3.1.4.2-5;3.6.4.1-2	.effect @temp_above .neg (.phenotype @rate)	Above the optimum the rate falls
 aqa-3.1.4.2-5.g	3.1.4.2-5	.effect @temp_above .pos (.process @denaturation)	Above the optimum the enzyme is denatured
-aqa-3.1.4.2-5.h	3.1.4.2-5	.effect @ph_off .neg (.phenotype @rate)	The rate falls at a pH above or below the optimum
+aqa-3.1.4.2-5.h	3.1.4.2-5;3.6.4.1-2	.effect @ph_off .neg (.phenotype @rate)	The rate falls at a pH above or below the optimum
 aqa-3.1.4.2-5.i	3.1.4.2-5	.effect @ph_off .pos (.phenotype @r_charge)	A pH away from the optimum changes the charges on R groups
 aqa-3.1.4.2-5.j	3.1.4.2-5	.effect @ph_off .neg (.amount @ionic_r)	A pH away from the optimum breaks ionic bonds
 aqa-3.1.4.2-5.k	3.1.4.2-5	.effect @ph_off .neg (.amount @hbond_r)	A pH away from the optimum breaks hydrogen bonds
@@ -330,7 +330,7 @@ aqa-3.1.5.1-4.f	3.1.5.1-4	.rel #noncov (@dna_strand.refine Rel.partOf @dna) @dna
 aqa-3.1.5.1-4.g	3.1.5.1-4	.rel #isa @dna_strand @polynucleotide	Each strand is a polynucleotide
 aqa-3.1.5.1-5.a	3.1.5.1-5	.rel #isa @rna @polynucleotide	RNA is a polynucleotide
 aqa-3.1.5.1-5.b	3.1.5.1-5	.less @rna @dna @length	RNA is shorter than DNA
-aqa-3.1.5.1-5.c	3.1.5.1-5	.quant .most (.measure @rna @length 20 10000 "nucleotides")	Most RNA molecules are 20 to 10,000 nucleotides long
+aqa-3.1.5.1-5.c	3.1.5.1-5	".quant .most (.measure @rna @length 20 10000 ""nucleotides"")"	Most RNA molecules are 20 to 10,000 nucleotides long
 aqa-3.1.5.1-6.a	3.1.5.1-6	.cardinality @deoxyribonucleotide 4	DNA has only four kinds of nucleotide
 aqa-3.1.5.1-6.b	3.1.5.1-6	.less @dna_strand @polypeptide @sequences	A polypeptide has far more possible sequences than a DNA strand of the same length
 aqa-3.1.5.1-6.c	3.1.5.1-6;3.2.1.1-1	.rel #part @chromosome @dna	Chromosomes contain DNA

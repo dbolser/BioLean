@@ -1099,5 +1099,5849 @@ def aqa_3_6_4_3_1_c : Statement where
   text := "Osmoregulation works by negative feedback"
   claim := .rel Rel.hasPart (e_BLN_osmoregulation.inCtx { taxon := e_NCBITaxon_40674 }) e_BLN_negative_feedback
   evidence := []
+/-- IAA synthesis makes IAA -/
+def aqa_3_6_1_1_3_f1 : Statement where
+  id := "aqa-3.6.1.1-3.f1"
+  text := "IAA synthesis makes IAA"
+  claim := .rel Rel.hasOutput e_GO_0009684 e_CHEBI_16411
+  evidence := []
+/-- IAA is made in shoot tips -/
+def aqa_3_6_1_1_3_f2 : Statement where
+  id := "aqa-3.6.1.1-3.f2"
+  text := "IAA is made in shoot tips"
+  claim := .quant .some (.rel Rel.occursIn e_GO_0009684 e_BLN_tip_of_a_shoot)
+  evidence := []
+/-- IAA is made in root tips -/
+def aqa_3_6_1_1_3_f3 : Statement where
+  id := "aqa-3.6.1.1-3.f3"
+  text := "IAA is made in root tips"
+  claim := .quant .some (.rel Rel.occursIn e_GO_0009684 e_BLN_tip_of_a_root)
+  evidence := []
+/-- IAA moves within the plant -/
+def aqa_3_6_1_1_3_f4 : Statement where
+  id := "aqa-3.6.1.1-3.f4"
+  text := "IAA moves within the plant"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_movement_of_indole_3_acetic_acid_within_a_plant e_CHEBI_16411
+  evidence := []
+/-- Some IAA movement starts at a shoot tip -/
+def aqa_3_6_1_1_3_f5 : Statement where
+  id := "aqa-3.6.1.1-3.f5"
+  text := "Some IAA movement starts at a shoot tip"
+  claim := .quant .some (.rel ⟨.ro, 2338, false⟩ e_BLN_movement_of_indole_3_acetic_acid_within_a_plant e_BLN_tip_of_a_shoot)
+  evidence := []
+/-- Some IAA movement starts at a root tip -/
+def aqa_3_6_1_1_3_f6 : Statement where
+  id := "aqa-3.6.1.1-3.f6"
+  text := "Some IAA movement starts at a root tip"
+  claim := .quant .some (.rel ⟨.ro, 2338, false⟩ e_BLN_movement_of_indole_3_acetic_acid_within_a_plant e_BLN_tip_of_a_root)
+  evidence := []
+/-- IAA usually moves to the region behind the tip -/
+def aqa_3_6_1_1_3_f7 : Statement where
+  id := "aqa-3.6.1.1-3.f7"
+  text := "IAA usually moves to the region behind the tip"
+  claim := .quant .most (.rel ⟨.ro, 2339, false⟩ e_BLN_movement_of_indole_3_acetic_acid_within_a_plant e_BLN_region_behind_a_shoot_or_root_tip)
+  evidence := []
+/-- IAA takes part in regulating cell elongation -/
+def aqa_3_6_1_1_3_f8 : Statement where
+  id := "aqa-3.6.1.1-3.f8"
+  text := "IAA takes part in regulating cell elongation"
+  claim := .rel ⟨.ro, 56, false⟩ e_CHEBI_16411 e_BLN_regulation_of_cell_elongation
+  evidence := []
+/-- Regulating cell elongation regulates cell elongation -/
+def aqa_3_6_1_1_3_f9 : Statement where
+  id := "aqa-3.6.1.1-3.f9"
+  text := "Regulating cell elongation regulates cell elongation"
+  claim := .rel ⟨.ro, 2211, false⟩ e_BLN_regulation_of_cell_elongation e_BLN_cell_elongation
+  evidence := []
+/-- In shoots a high IAA concentration usually stimulates cell elongation -/
+def aqa_3_6_1_1_3_f10 : Statement where
+  id := "aqa-3.6.1.1-3.f10"
+  text := "In shoots a high IAA concentration usually stimulates cell elongation"
+  claim := .quant .most (.effect e_BLN_high_concentration_of_indole_3_acetic_acid .pos (.process (e_BLN_cell_elongation.inCtx { anatomy := e_PO_0009006 })))
+  evidence := []
+/-- In roots a high IAA concentration inhibits cell elongation -/
+def aqa_3_6_1_1_3_f11 : Statement where
+  id := "aqa-3.6.1.1-3.f11"
+  text := "In roots a high IAA concentration inhibits cell elongation"
+  claim := .effect e_BLN_high_concentration_of_indole_3_acetic_acid .neg (.process (e_BLN_cell_elongation.inCtx { anatomy := e_PO_0009005 }))
+  evidence := []
+/-- Light from one side moves IAA to the shaded side -/
+def aqa_3_6_1_1_3_f12 : Statement where
+  id := "aqa-3.6.1.1-3.f12"
+  text := "Light from one side moves IAA to the shaded side"
+  claim := .quant .most (.effect e_BLN_light_from_one_side .pos (.process e_BLN_movement_of_iaa_to_the_shaded_side))
+  evidence := []
+/-- What moves is IAA -/
+def aqa_3_6_1_1_3_f13 : Statement where
+  id := "aqa-3.6.1.1-3.f13"
+  text := "What moves is IAA"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_movement_of_iaa_to_the_shaded_side e_CHEBI_16411
+  evidence := []
+/-- It moves to the shaded side of a shoot -/
+def aqa_3_6_1_1_3_f14 : Statement where
+  id := "aqa-3.6.1.1-3.f14"
+  text := "It moves to the shaded side of a shoot"
+  claim := .quant .some (.rel ⟨.ro, 2339, false⟩ e_BLN_movement_of_iaa_to_the_shaded_side e_BLN_shaded_side_of_a_shoot)
+  evidence := []
+/-- It moves to the shaded side of a root -/
+def aqa_3_6_1_1_3_f15 : Statement where
+  id := "aqa-3.6.1.1-3.f15"
+  text := "It moves to the shaded side of a root"
+  claim := .quant .some (.rel ⟨.ro, 2339, false⟩ e_BLN_movement_of_iaa_to_the_shaded_side e_BLN_shaded_side_of_a_root)
+  evidence := []
+/-- IAA concentration is higher on the shaded side of a shoot -/
+def aqa_3_6_1_1_3_f16 : Statement where
+  id := "aqa-3.6.1.1-3.f16"
+  text := "IAA concentration is higher on the shaded side of a shoot"
+  claim := .less e_BLN_lit_side_of_a_shoot e_BLN_shaded_side_of_a_shoot e_BLN_concentration_of_indole_3_acetic_acid
+  evidence := []
+/-- IAA concentration is higher on the shaded side of a root -/
+def aqa_3_6_1_1_3_f17 : Statement where
+  id := "aqa-3.6.1.1-3.f17"
+  text := "IAA concentration is higher on the shaded side of a root"
+  claim := .less e_BLN_lit_side_of_a_root e_BLN_shaded_side_of_a_root e_BLN_concentration_of_indole_3_acetic_acid
+  evidence := []
+/-- Shaded-side shoot cells elongate more than lit-side cells -/
+def aqa_3_6_1_1_3_f18 : Statement where
+  id := "aqa-3.6.1.1-3.f18"
+  text := "Shaded-side shoot cells elongate more than lit-side cells"
+  claim := .less e_BLN_lit_side_of_a_shoot e_BLN_shaded_side_of_a_shoot e_BLN_rate_of_cell_elongation
+  evidence := []
+/-- Faster elongation on the shaded side bends the shoot towards the light -/
+def aqa_3_6_1_1_3_f19 : Statement where
+  id := "aqa-3.6.1.1-3.f19"
+  text := "Faster elongation on the shaded side bends the shoot towards the light"
+  claim := .effect e_BLN_faster_cell_elongation_on_the_shaded_side_of_a_shoot .pos (.process e_BLN_bending_of_a_shoot_towards_light)
+  evidence := []
+/-- A shoot bending towards light is phototropism -/
+def aqa_3_6_1_1_3_f20 : Statement where
+  id := "aqa-3.6.1.1-3.f20"
+  text := "A shoot bending towards light is phototropism"
+  claim := .rel Rel.isA e_BLN_bending_of_a_shoot_towards_light e_GO_0009638
+  evidence := []
+/-- IAA on the shaded side of a root inhibits elongation there -/
+def aqa_3_6_1_1_3_f21 : Statement where
+  id := "aqa-3.6.1.1-3.f21"
+  text := "IAA on the shaded side of a root inhibits elongation there"
+  claim := .effect e_BLN_high_concentration_of_indole_3_acetic_acid .neg (.process (e_BLN_cell_elongation.inCtx { anatomy := e_BLN_shaded_side_of_a_root }))
+  evidence := []
+/-- Shaded-side root cells elongate less than lit-side cells -/
+def aqa_3_6_1_1_3_f22 : Statement where
+  id := "aqa-3.6.1.1-3.f22"
+  text := "Shaded-side root cells elongate less than lit-side cells"
+  claim := .less e_BLN_shaded_side_of_a_root e_BLN_lit_side_of_a_root e_BLN_rate_of_cell_elongation
+  evidence := []
+/-- Slower elongation on the shaded side bends the root away from light -/
+def aqa_3_6_1_1_3_f23 : Statement where
+  id := "aqa-3.6.1.1-3.f23"
+  text := "Slower elongation on the shaded side bends the root away from light"
+  claim := .effect e_BLN_slower_cell_elongation_on_the_shaded_side_of_a_root .pos (.process e_BLN_bending_of_a_root_away_from_light)
+  evidence := []
+/-- A root bending away from light is phototropism -/
+def aqa_3_6_1_1_3_f24 : Statement where
+  id := "aqa-3.6.1.1-3.f24"
+  text := "A root bending away from light is phototropism"
+  claim := .rel Rel.isA e_BLN_bending_of_a_root_away_from_light e_GO_0009638
+  evidence := []
+/-- In a horizontal shoot or root gravity moves IAA to the lower side -/
+def aqa_3_6_1_1_3_f25 : Statement where
+  id := "aqa-3.6.1.1-3.f25"
+  text := "In a horizontal shoot or root gravity moves IAA to the lower side"
+  claim := .quant .most (.effect e_BLN_horizontal_position_of_a_shoot_or_root .pos (.process e_BLN_movement_of_iaa_to_the_lower_side_under_gravity))
+  evidence := []
+/-- What moves is IAA -/
+def aqa_3_6_1_1_3_f26 : Statement where
+  id := "aqa-3.6.1.1-3.f26"
+  text := "What moves is IAA"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_movement_of_iaa_to_the_lower_side_under_gravity e_CHEBI_16411
+  evidence := []
+/-- It collects on the lower side of a horizontal shoot -/
+def aqa_3_6_1_1_3_f27 : Statement where
+  id := "aqa-3.6.1.1-3.f27"
+  text := "It collects on the lower side of a horizontal shoot"
+  claim := .quant .some (.rel ⟨.ro, 2339, false⟩ e_BLN_movement_of_iaa_to_the_lower_side_under_gravity e_BLN_lower_side_of_a_horizontal_shoot)
+  evidence := []
+/-- It collects on the lower side of a horizontal root -/
+def aqa_3_6_1_1_3_f28 : Statement where
+  id := "aqa-3.6.1.1-3.f28"
+  text := "It collects on the lower side of a horizontal root"
+  claim := .quant .some (.rel ⟨.ro, 2339, false⟩ e_BLN_movement_of_iaa_to_the_lower_side_under_gravity e_BLN_lower_side_of_a_horizontal_root)
+  evidence := []
+/-- IAA concentration is higher on the lower side of a horizontal shoot -/
+def aqa_3_6_1_1_3_f29 : Statement where
+  id := "aqa-3.6.1.1-3.f29"
+  text := "IAA concentration is higher on the lower side of a horizontal shoot"
+  claim := .less e_BLN_upper_side_of_a_horizontal_shoot e_BLN_lower_side_of_a_horizontal_shoot e_BLN_concentration_of_indole_3_acetic_acid
+  evidence := []
+/-- IAA concentration is higher on the lower side of a horizontal root -/
+def aqa_3_6_1_1_3_f30 : Statement where
+  id := "aqa-3.6.1.1-3.f30"
+  text := "IAA concentration is higher on the lower side of a horizontal root"
+  claim := .less e_BLN_upper_side_of_a_horizontal_root e_BLN_lower_side_of_a_horizontal_root e_BLN_concentration_of_indole_3_acetic_acid
+  evidence := []
+/-- Gravitropism includes IAA moving to the lower side -/
+def aqa_3_6_1_1_3_f31 : Statement where
+  id := "aqa-3.6.1.1-3.f31"
+  text := "Gravitropism includes IAA moving to the lower side"
+  claim := .rel Rel.hasPart e_GO_0009630 e_BLN_movement_of_iaa_to_the_lower_side_under_gravity
+  evidence := []
+/-- The lower side of a horizontal shoot elongates more -/
+def aqa_3_6_1_1_3_f32 : Statement where
+  id := "aqa-3.6.1.1-3.f32"
+  text := "The lower side of a horizontal shoot elongates more"
+  claim := .less e_BLN_upper_side_of_a_horizontal_shoot e_BLN_lower_side_of_a_horizontal_shoot e_BLN_rate_of_cell_elongation
+  evidence := []
+/-- So the shoot grows upwards -/
+def aqa_3_6_1_1_3_f33 : Statement where
+  id := "aqa-3.6.1.1-3.f33"
+  text := "So the shoot grows upwards"
+  claim := .effect e_BLN_faster_cell_elongation_on_the_lower_side_of_a_shoot .pos (.process e_BLN_upward_bending_of_a_horizontal_shoot)
+  evidence := []
+/-- Upward shoot growth is gravitropism -/
+def aqa_3_6_1_1_3_f34 : Statement where
+  id := "aqa-3.6.1.1-3.f34"
+  text := "Upward shoot growth is gravitropism"
+  claim := .rel Rel.isA e_BLN_upward_bending_of_a_horizontal_shoot e_GO_0009630
+  evidence := []
+/-- The lower side of a horizontal root elongates less -/
+def aqa_3_6_1_1_3_f35 : Statement where
+  id := "aqa-3.6.1.1-3.f35"
+  text := "The lower side of a horizontal root elongates less"
+  claim := .less e_BLN_lower_side_of_a_horizontal_root e_BLN_upper_side_of_a_horizontal_root e_BLN_rate_of_cell_elongation
+  evidence := []
+/-- So the root grows downwards -/
+def aqa_3_6_1_1_3_f36 : Statement where
+  id := "aqa-3.6.1.1-3.f36"
+  text := "So the root grows downwards"
+  claim := .effect e_BLN_slower_cell_elongation_on_the_lower_side_of_a_root .pos (.process e_BLN_downward_bending_of_a_horizontal_root)
+  evidence := []
+/-- Downward root growth is gravitropism -/
+def aqa_3_6_1_1_3_f37 : Statement where
+  id := "aqa-3.6.1.1-3.f37"
+  text := "Downward root growth is gravitropism"
+  claim := .rel Rel.isA e_BLN_downward_bending_of_a_horizontal_root e_GO_0009630
+  evidence := []
+/-- A simple reflex is a reflex -/
+def aqa_3_6_1_1_5_f1 : Statement where
+  id := "aqa-3.6.1.1-5.f1"
+  text := "A simple reflex is a reflex"
+  claim := .rel Rel.isA e_BLN_simple_reflex e_GO_0060004
+  evidence := []
+/-- A reflex is a response to a stimulus -/
+def aqa_3_6_1_1_5_f2 : Statement where
+  id := "aqa-3.6.1.1-5.f2"
+  text := "A reflex is a response to a stimulus"
+  claim := .rel Rel.isA e_GO_0060004 e_GO_0050896
+  evidence := []
+/-- A simple reflex is rapid -/
+def aqa_3_6_1_1_5_f3 : Statement where
+  id := "aqa-3.6.1.1-5.f3"
+  text := "A simple reflex is rapid"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_simple_reflex e_BLN_rapid
+  evidence := []
+/-- A simple reflex is automatic -/
+def aqa_3_6_1_1_5_f4 : Statement where
+  id := "aqa-3.6.1.1-5.f4"
+  text := "A simple reflex is automatic"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_simple_reflex e_BLN_automatic_without_conscious_control
+  evidence := []
+/-- A simple reflex involves no conscious thought by the brain -/
+def aqa_3_6_1_1_5_f5 : Statement where
+  id := "aqa-3.6.1.1-5.f5"
+  text := "A simple reflex involves no conscious thought by the brain"
+  claim := .notRel Rel.hasPart e_BLN_simple_reflex e_BLN_conscious_decision_making_by_the_brain
+  evidence := []
+/-- Some simple reflexes run through a three-neurone reflex arc -/
+def aqa_3_6_1_1_5_f6 : Statement where
+  id := "aqa-3.6.1.1-5.f6"
+  text := "Some simple reflexes run through a three-neurone reflex arc"
+  claim := .quant .some (.rel Rel.occursIn e_BLN_simple_reflex e_BLN_three_neurone_reflex_arc)
+  evidence := []
+/-- A three-neurone reflex arc is a reflex arc -/
+def aqa_3_6_1_1_5_f7 : Statement where
+  id := "aqa-3.6.1.1-5.f7"
+  text := "A three-neurone reflex arc is a reflex arc"
+  claim := .rel Rel.isA e_BLN_three_neurone_reflex_arc e_BLN_reflex_arc
+  evidence := []
+/-- It has three neurones -/
+def aqa_3_6_1_1_5_f8 : Statement where
+  id := "aqa-3.6.1.1-5.f8"
+  text := "It has three neurones"
+  claim := .count e_BLN_three_neurone_reflex_arc e_CL_0000540 3
+  evidence := []
+/-- One is a sensory neurone -/
+def aqa_3_6_1_1_5_f9 : Statement where
+  id := "aqa-3.6.1.1-5.f9"
+  text := "One is a sensory neurone"
+  claim := .rel Rel.hasPart e_BLN_three_neurone_reflex_arc e_CL_0000101
+  evidence := []
+/-- One is a relay neurone -/
+def aqa_3_6_1_1_5_f10 : Statement where
+  id := "aqa-3.6.1.1-5.f10"
+  text := "One is a relay neurone"
+  claim := .rel Rel.hasPart e_BLN_three_neurone_reflex_arc e_CL_0000099
+  evidence := []
+/-- One is a motor neurone -/
+def aqa_3_6_1_1_5_f11 : Statement where
+  id := "aqa-3.6.1.1-5.f11"
+  text := "One is a motor neurone"
+  claim := .rel Rel.hasPart e_BLN_three_neurone_reflex_arc e_CL_0000100
+  evidence := []
+/-- The arc starts at a receptor -/
+def aqa_3_6_1_1_5_f12 : Statement where
+  id := "aqa-3.6.1.1-5.f12"
+  text := "The arc starts at a receptor"
+  claim := .rel Rel.hasPart e_BLN_three_neurone_reflex_arc e_UBERON_0012451
+  evidence := []
+/-- A receptor detects the stimulus -/
+def aqa_3_6_1_1_5_f13 : Statement where
+  id := "aqa-3.6.1.1-5.f13"
+  text := "A receptor detects the stimulus"
+  claim := .rel Rel.capableOf e_UBERON_0012451 e_GO_0051606
+  evidence := []
+/-- The arc ends at an effector -/
+def aqa_3_6_1_1_5_f14 : Statement where
+  id := "aqa-3.6.1.1-5.f14"
+  text := "The arc ends at an effector"
+  claim := .rel Rel.hasPart e_BLN_three_neurone_reflex_arc e_BLN_effector
+  evidence := []
+/-- The relay neurone is in the central nervous system -/
+def aqa_3_6_1_1_5_f15 : Statement where
+  id := "aqa-3.6.1.1-5.f15"
+  text := "The relay neurone is in the central nervous system"
+  claim := .rel Rel.locatedIn (e_CL_0000099.inCtx { anatomy := e_BLN_three_neurone_reflex_arc }) e_UBERON_0001017
+  evidence := []
+/-- The sensory neurone carries the impulses -/
+def aqa_3_6_1_1_5_f16 : Statement where
+  id := "aqa-3.6.1.1-5.f16"
+  text := "The sensory neurone carries the impulses"
+  claim := .rel Rel.occursIn e_BLN_conduction_of_impulses_along_the_sensory_neurone e_CL_0000101
+  evidence := []
+/-- Impulses start at the receptor -/
+def aqa_3_6_1_1_5_f17 : Statement where
+  id := "aqa-3.6.1.1-5.f17"
+  text := "Impulses start at the receptor"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_conduction_of_impulses_along_the_sensory_neurone e_UBERON_0012451
+  evidence := []
+/-- They go to the relay neurone -/
+def aqa_3_6_1_1_5_f18 : Statement where
+  id := "aqa-3.6.1.1-5.f18"
+  text := "They go to the relay neurone"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_conduction_of_impulses_along_the_sensory_neurone e_CL_0000099
+  evidence := []
+/-- The relay neurone carries the impulses on -/
+def aqa_3_6_1_1_5_f19 : Statement where
+  id := "aqa-3.6.1.1-5.f19"
+  text := "The relay neurone carries the impulses on"
+  claim := .rel Rel.occursIn e_BLN_conduction_of_impulses_along_the_relay_neurone e_CL_0000099
+  evidence := []
+/-- It passes them to the motor neurone -/
+def aqa_3_6_1_1_5_f20 : Statement where
+  id := "aqa-3.6.1.1-5.f20"
+  text := "It passes them to the motor neurone"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_conduction_of_impulses_along_the_relay_neurone e_CL_0000100
+  evidence := []
+/-- The motor neurone carries the impulses -/
+def aqa_3_6_1_1_5_f21 : Statement where
+  id := "aqa-3.6.1.1-5.f21"
+  text := "The motor neurone carries the impulses"
+  claim := .rel Rel.occursIn e_BLN_conduction_of_impulses_along_the_motor_neurone e_CL_0000100
+  evidence := []
+/-- It carries them to an effector -/
+def aqa_3_6_1_1_5_f22 : Statement where
+  id := "aqa-3.6.1.1-5.f22"
+  text := "It carries them to an effector"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_conduction_of_impulses_along_the_motor_neurone e_BLN_effector
+  evidence := []
+/-- Sensory conduction comes before relay conduction -/
+def aqa_3_6_1_1_5_f23 : Statement where
+  id := "aqa-3.6.1.1-5.f23"
+  text := "Sensory conduction comes before relay conduction"
+  claim := .rel Rel.precedes e_BLN_conduction_of_impulses_along_the_sensory_neurone e_BLN_conduction_of_impulses_along_the_relay_neurone
+  evidence := []
+/-- Relay conduction comes before motor conduction -/
+def aqa_3_6_1_1_5_f24 : Statement where
+  id := "aqa-3.6.1.1-5.f24"
+  text := "Relay conduction comes before motor conduction"
+  claim := .rel Rel.precedes e_BLN_conduction_of_impulses_along_the_relay_neurone e_BLN_conduction_of_impulses_along_the_motor_neurone
+  evidence := []
+/-- Some effectors are muscles -/
+def aqa_3_6_1_1_5_f25 : Statement where
+  id := "aqa-3.6.1.1-5.f25"
+  text := "Some effectors are muscles"
+  claim := .quant .some (.rel Rel.isA e_BLN_effector e_UBERON_0014892)
+  evidence := []
+/-- The arc has only two synapses between neurones -/
+def aqa_3_6_1_1_5_f26 : Statement where
+  id := "aqa-3.6.1.1-5.f26"
+  text := "The arc has only two synapses between neurones"
+  claim := .count e_BLN_three_neurone_reflex_arc e_BLN_synapse_between_two_neurones 2
+  evidence := []
+/-- The arc usually does not pass through the brain -/
+def aqa_3_6_1_1_5_f27 : Statement where
+  id := "aqa-3.6.1.1-5.f27"
+  text := "The arc usually does not pass through the brain"
+  claim := .quant .most (.notRel Rel.hasPart e_BLN_three_neurone_reflex_arc e_UBERON_0000955)
+  evidence := []
+/-- A simple reflex is usually faster than a voluntary response -/
+def aqa_3_6_1_1_5_f28 : Statement where
+  id := "aqa-3.6.1.1-5.f28"
+  text := "A simple reflex is usually faster than a voluntary response"
+  claim := .quant .most (.less e_BLN_simple_reflex e_BLN_voluntary_response e_BLN_time_from_stimulus_to_response)
+  evidence := []
+/-- Some withdrawal reflexes are simple reflexes -/
+def aqa_3_6_1_1_5_f29 : Statement where
+  id := "aqa-3.6.1.1-5.f29"
+  text := "Some withdrawal reflexes are simple reflexes"
+  claim := .quant .some (.rel Rel.isA e_BLN_withdrawal_reflex e_BLN_simple_reflex)
+  evidence := []
+/-- A harmful stimulus such as heat or a sharp object triggers a withdrawal reflex -/
+def aqa_3_6_1_1_5_f30 : Statement where
+  id := "aqa-3.6.1.1-5.f30"
+  text := "A harmful stimulus such as heat or a sharp object triggers a withdrawal reflex"
+  claim := .effect e_BLN_harmful_stimulus_such_as_heat_or_a_sharp_object .pos (.process e_BLN_withdrawal_reflex)
+  evidence := []
+/-- A withdrawal reflex moves the body part away from the harmful stimulus -/
+def aqa_3_6_1_1_5_f31 : Statement where
+  id := "aqa-3.6.1.1-5.f31"
+  text := "A withdrawal reflex moves the body part away from the harmful stimulus"
+  claim := .rel Rel.hasPart e_BLN_withdrawal_reflex e_BLN_movement_of_a_body_part_away_from_a_harmful_stimulus
+  evidence := []
+/-- It usually limits tissue damage -/
+def aqa_3_6_1_1_5_f32 : Statement where
+  id := "aqa-3.6.1.1-5.f32"
+  text := "It usually limits tissue damage"
+  claim := .quant .most (.effect e_BLN_withdrawal_reflex .neg (.phenotype e_BLN_damage_to_body_tissue))
+  evidence := []
+/-- A synapse between two neurones is a synapse -/
+def aqa_3_6_1_1_5_f33 : Statement where
+  id := "aqa-3.6.1.1-5.f33"
+  text := "A synapse between two neurones is a synapse"
+  claim := .rel Rel.isA e_BLN_synapse_between_two_neurones e_GO_0045202
+  evidence := []
+/-- Few synapses on the path shorten the time to respond -/
+def aqa_3_6_1_1_5_f34 : Statement where
+  id := "aqa-3.6.1.1-5.f34"
+  text := "Few synapses on the path shorten the time to respond"
+  claim := .quant .most (.effect e_BLN_small_number_of_synapses_on_a_nerve_pathway .neg (.phenotype e_BLN_time_from_stimulus_to_response))
+  evidence := []
+/-- A three-neurone arc has few synapses -/
+def aqa_3_6_1_1_5_f35 : Statement where
+  id := "aqa-3.6.1.1-5.f35"
+  text := "A three-neurone arc has few synapses"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_three_neurone_reflex_arc e_BLN_small_number_of_synapses_on_a_nerve_pathway
+  evidence := []
+/-- Some reflexes protect the body from damage -/
+def aqa_3_6_1_1_5_f36 : Statement where
+  id := "aqa-3.6.1.1-5.f36"
+  text := "Some reflexes protect the body from damage"
+  claim := .quant .some (.effect e_GO_0060004 .neg (.phenotype e_BLN_damage_to_body_tissue))
+  evidence := []
+/-- A decision made consciously by the brain adds to the time before a response -/
+def aqa_3_6_1_1_5_f37 : Statement where
+  id := "aqa-3.6.1.1-5.f37"
+  text := "A decision made consciously by the brain adds to the time before a response"
+  claim := .quant .most (.effect e_BLN_conscious_decision_making_by_the_brain .pos (.phenotype e_BLN_time_from_stimulus_to_response))
+  evidence := []
+/-- A Pacinian corpuscle is a sensory receptor -/
+def aqa_3_6_1_2_1_f1 : Statement where
+  id := "aqa-3.6.1.2-1.f1"
+  text := "A Pacinian corpuscle is a sensory receptor"
+  claim := .rel Rel.isA e_UBERON_0003719 e_UBERON_0012451
+  evidence := []
+/-- A Pacinian corpuscle detects pressure -/
+def aqa_3_6_1_2_1_f2 : Statement where
+  id := "aqa-3.6.1.2-1.f2"
+  text := "A Pacinian corpuscle detects pressure"
+  claim := .rel Rel.capableOf e_UBERON_0003719 e_BLN_detection_of_pressure
+  evidence := []
+/-- Pressure on a Pacinian corpuscle deforms its lamellae -/
+def aqa_3_6_1_2_1_f3 : Statement where
+  id := "aqa-3.6.1.2-1.f3"
+  text := "Pressure on a Pacinian corpuscle deforms its lamellae"
+  claim := .effect e_BLN_pressure .pos (.process (e_BLN_deformation_of_the_lamellae_of_a_pacinian_corpuscle.inCtx { anatomy := e_UBERON_0003719 }))
+  evidence := []
+/-- Deforming the lamellae stretches the neurone membrane -/
+def aqa_3_6_1_2_1_f4 : Statement where
+  id := "aqa-3.6.1.2-1.f4"
+  text := "Deforming the lamellae stretches the neurone membrane"
+  claim := .effect e_BLN_deformation_of_the_lamellae_of_a_pacinian_corpuscle .pos (.process e_BLN_stretching_of_the_neurone_membrane_in_a_pacinian_corpuscle)
+  evidence := []
+/-- Pressure stretches the neurone membrane by deforming the lamellae -/
+def aqa_3_6_1_2_1_f5 : Statement where
+  id := "aqa-3.6.1.2-1.f5"
+  text := "Pressure stretches the neurone membrane by deforming the lamellae"
+  claim := .mediatedBy e_BLN_pressure .pos (.process e_BLN_stretching_of_the_neurone_membrane_in_a_pacinian_corpuscle) (.process e_BLN_deformation_of_the_lamellae_of_a_pacinian_corpuscle)
+  evidence := []
+/-- Stretching the membrane widens its stretch-mediated sodium ion channels -/
+def aqa_3_6_1_2_1_f6 : Statement where
+  id := "aqa-3.6.1.2-1.f6"
+  text := "Stretching the membrane widens its stretch-mediated sodium ion channels"
+  claim := .effect e_BLN_stretching_of_the_neurone_membrane_in_a_pacinian_corpuscle .pos (.process (e_BLN_widening_of_a_stretch_mediated_sodium_ion_channel.inCtx { anatomy := e_UBERON_0003719 }))
+  evidence := []
+/-- Wider channels let sodium ions diffuse into the neurone ending -/
+def aqa_3_6_1_2_1_f7 : Statement where
+  id := "aqa-3.6.1.2-1.f7"
+  text := "Wider channels let sodium ions diffuse into the neurone ending"
+  claim := .effect e_BLN_widening_of_a_stretch_mediated_sodium_ion_channel .pos (.process e_BLN_diffusion_of_sodium_ions_into_a_pacinian_neurone_ending)
+  evidence := []
+/-- The sodium ions enter by diffusion through channels -/
+def aqa_3_6_1_2_1_f8 : Statement where
+  id := "aqa-3.6.1.2-1.f8"
+  text := "The sodium ions enter by diffusion through channels"
+  claim := .rel Rel.isA e_BLN_diffusion_of_sodium_ions_into_a_pacinian_neurone_ending e_BLN_facilitated_diffusion
+  evidence := []
+/-- Sodium ions entering depolarise the membrane of the neurone ending -/
+def aqa_3_6_1_2_1_f9 : Statement where
+  id := "aqa-3.6.1.2-1.f9"
+  text := "Sodium ions entering depolarise the membrane of the neurone ending"
+  claim := .effect e_BLN_diffusion_of_sodium_ions_into_a_pacinian_neurone_ending .pos (.process (e_GO_0051899.inCtx { anatomy := e_UBERON_0003719, cellType := e_CL_0000101 }))
+  evidence := []
+/-- The sodium entry produces a generator potential by depolarising the membrane -/
+def aqa_3_6_1_2_1_f10 : Statement where
+  id := "aqa-3.6.1.2-1.f10"
+  text := "The sodium entry produces a generator potential by depolarising the membrane"
+  claim := .mediatedBy e_BLN_diffusion_of_sodium_ions_into_a_pacinian_neurone_ending .pos (.process (e_BLN_generator_potential.inCtx { anatomy := e_UBERON_0003719 })) (.process e_GO_0051899)
+  evidence := []
+/-- A generator potential is a change in membrane potential -/
+def aqa_3_6_1_2_1_f11 : Statement where
+  id := "aqa-3.6.1.2-1.f11"
+  text := "A generator potential is a change in membrane potential"
+  claim := .rel Rel.isA e_BLN_generator_potential e_BLN_change_in_membrane_potential
+  evidence := []
+/-- A generator potential happens in a sensory receptor cell -/
+def aqa_3_6_1_2_1_f12 : Statement where
+  id := "aqa-3.6.1.2-1.f12"
+  text := "A generator potential happens in a sensory receptor cell"
+  claim := .rel Rel.occursIn e_BLN_generator_potential e_BLN_sensory_receptor_cell
+  evidence := []
+/-- A stimulus acting on a receptor sets up a generator potential -/
+def aqa_3_6_1_2_1_f13 : Statement where
+  id := "aqa-3.6.1.2-1.f13"
+  text := "A stimulus acting on a receptor sets up a generator potential"
+  claim := .effect e_BLN_stimulus_acting_on_a_sensory_receptor .pos (.process e_BLN_generator_potential)
+  evidence := []
+/-- More pressure on a Pacinian corpuscle gives a larger generator potential -/
+def aqa_3_6_1_2_1_f14 : Statement where
+  id := "aqa-3.6.1.2-1.f14"
+  text := "More pressure on a Pacinian corpuscle gives a larger generator potential"
+  claim := .effect e_BLN_pressure .pos (.phenotype (e_BLN_size_of_a_generator_potential.inCtx { anatomy := e_UBERON_0003719 }))
+  evidence := []
+/-- A generator potential that reaches the threshold triggers an action potential in the sensory neurone -/
+def aqa_3_6_1_2_1_f15 : Statement where
+  id := "aqa-3.6.1.2-1.f15"
+  text := "A generator potential that reaches the threshold triggers an action potential in the sensory neurone"
+  claim := .effect e_BLN_generator_potential_reaching_the_threshold .pos (.process (e_GO_0001508.inCtx { cellType := e_CL_0000101 }))
+  evidence := []
+/-- A generator potential reaching threshold is depolarisation to the threshold -/
+def aqa_3_6_1_2_1_f16 : Statement where
+  id := "aqa-3.6.1.2-1.f16"
+  text := "A generator potential reaching threshold is depolarisation to the threshold"
+  claim := .rel Rel.isA e_BLN_generator_potential_reaching_the_threshold e_BLN_threshold_depol
+  evidence := []
+/-- A Pacinian corpuscle is a pressure receptor -/
+def aqa_3_6_1_2_2_f1 : Statement where
+  id := "aqa-3.6.1.2-2.f1"
+  text := "A Pacinian corpuscle is a pressure receptor"
+  claim := .rel Rel.isA e_UBERON_0003719 e_BLN_pressure_receptor
+  evidence := []
+/-- Most Pacinian corpuscles lie deep in the skin -/
+def aqa_3_6_1_2_2_f2 : Statement where
+  id := "aqa-3.6.1.2-2.f2"
+  text := "Most Pacinian corpuscles lie deep in the skin"
+  claim := .quant .most (.rel Rel.locatedIn e_UBERON_0003719 e_BLN_deep_layer_of_the_skin)
+  evidence := []
+/-- Some Pacinian corpuscles lie in the skin of the fingers -/
+def aqa_3_6_1_2_2_f3 : Statement where
+  id := "aqa-3.6.1.2-2.f3"
+  text := "Some Pacinian corpuscles lie in the skin of the fingers"
+  claim := .quant .some (.rel Rel.locatedIn e_UBERON_0003719 e_BLN_skin_of_the_fingers)
+  evidence := []
+/-- Some Pacinian corpuscles lie in the skin of the soles of the feet -/
+def aqa_3_6_1_2_2_f4 : Statement where
+  id := "aqa-3.6.1.2-2.f4"
+  text := "Some Pacinian corpuscles lie in the skin of the soles of the feet"
+  claim := .quant .some (.rel Rel.locatedIn e_UBERON_0003719 e_BLN_skin_of_the_sole_of_the_foot)
+  evidence := []
+/-- The skin of the fingers is rich in Pacinian corpuscles -/
+def aqa_3_6_1_2_2_f5 : Statement where
+  id := "aqa-3.6.1.2-2.f5"
+  text := "The skin of the fingers is rich in Pacinian corpuscles"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_skin_of_the_fingers e_BLN_high_density_of_pacinian_corpuscles
+  evidence := []
+/-- The skin of the soles is rich in Pacinian corpuscles -/
+def aqa_3_6_1_2_2_f6 : Statement where
+  id := "aqa-3.6.1.2-2.f6"
+  text := "The skin of the soles is rich in Pacinian corpuscles"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_skin_of_the_sole_of_the_foot e_BLN_high_density_of_pacinian_corpuscles
+  evidence := []
+/-- A Pacinian corpuscle usually holds one sensory neurone ending -/
+def aqa_3_6_1_2_2_f7 : Statement where
+  id := "aqa-3.6.1.2-2.f7"
+  text := "A Pacinian corpuscle usually holds one sensory neurone ending"
+  claim := .quant .most (.count e_UBERON_0003719 e_BLN_sensory_neurone_ending_in_a_pacinian_corpuscle 1)
+  evidence := []
+/-- The ending belongs to a sensory neurone -/
+def aqa_3_6_1_2_2_f8 : Statement where
+  id := "aqa-3.6.1.2-2.f8"
+  text := "The ending belongs to a sensory neurone"
+  claim := .rel Rel.partOf e_BLN_sensory_neurone_ending_in_a_pacinian_corpuscle e_CL_0000101
+  evidence := []
+/-- The ending lies at the centre of the corpuscle -/
+def aqa_3_6_1_2_2_f9 : Statement where
+  id := "aqa-3.6.1.2-2.f9"
+  text := "The ending lies at the centre of the corpuscle"
+  claim := .rel Rel.locatedIn e_BLN_sensory_neurone_ending_in_a_pacinian_corpuscle e_BLN_centre_of_a_pacinian_corpuscle
+  evidence := []
+/-- The ending has no myelin sheath -/
+def aqa_3_6_1_2_2_f10 : Statement where
+  id := "aqa-3.6.1.2-2.f10"
+  text := "The ending has no myelin sheath"
+  claim := .notRel Rel.surroundedBy e_BLN_sensory_neurone_ending_in_a_pacinian_corpuscle e_GO_0043209
+  evidence := []
+/-- The ending is surrounded by lamellae -/
+def aqa_3_6_1_2_2_f11 : Statement where
+  id := "aqa-3.6.1.2-2.f11"
+  text := "The ending is surrounded by lamellae"
+  claim := .rel Rel.surroundedBy e_BLN_sensory_neurone_ending_in_a_pacinian_corpuscle e_BLN_lamella_of_a_pacinian_corpuscle
+  evidence := []
+/-- A Pacinian corpuscle has many lamellae -/
+def aqa_3_6_1_2_2_f12 : Statement where
+  id := "aqa-3.6.1.2-2.f12"
+  text := "A Pacinian corpuscle has many lamellae"
+  claim := .atLeast e_UBERON_0003719 e_BLN_lamella_of_a_pacinian_corpuscle 10
+  evidence := []
+/-- The lamellae are concentric layers -/
+def aqa_3_6_1_2_2_f13 : Statement where
+  id := "aqa-3.6.1.2-2.f13"
+  text := "The lamellae are concentric layers"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_lamella_of_a_pacinian_corpuscle e_BLN_arrangement_in_concentric_layers
+  evidence := []
+/-- A lamella of the outer capsule is connective tissue -/
+def aqa_3_6_1_2_2_f14 : Statement where
+  id := "aqa-3.6.1.2-2.f14"
+  text := "A lamella of the outer capsule is connective tissue"
+  claim := .rel Rel.isA e_BLN_lamella_of_the_outer_capsule_of_a_pacinian_corpuscle e_UBERON_0002384
+  evidence := []
+/-- Gel lies between the lamellae -/
+def aqa_3_6_1_2_2_f15 : Statement where
+  id := "aqa-3.6.1.2-2.f15"
+  text := "Gel lies between the lamellae"
+  claim := .rel ⟨.ro, 2220, false⟩ e_BLN_gel_between_pacinian_lamellae e_BLN_lamella_of_a_pacinian_corpuscle
+  evidence := []
+/-- The gel is viscous -/
+def aqa_3_6_1_2_2_f16 : Statement where
+  id := "aqa-3.6.1.2-2.f16"
+  text := "The gel is viscous"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_gel_between_pacinian_lamellae e_BLN_viscous
+  evidence := []
+/-- The ending is part of the corpuscle -/
+def aqa_3_6_1_2_2_f17 : Statement where
+  id := "aqa-3.6.1.2-2.f17"
+  text := "The ending is part of the corpuscle"
+  claim := .rel Rel.partOf e_BLN_sensory_neurone_ending_in_a_pacinian_corpuscle e_UBERON_0003719
+  evidence := []
+/-- A rod cell contains rhodopsin -/
+def aqa_3_6_1_2_4_f1 : Statement where
+  id := "aqa-3.6.1.2-4.f1"
+  text := "A rod cell contains rhodopsin"
+  claim := .rel Rel.hasPart e_BLN_retinal_rod_cell e_BLN_rhodopsin
+  evidence := []
+/-- A cone cell contains iodopsin -/
+def aqa_3_6_1_2_4_f2 : Statement where
+  id := "aqa-3.6.1.2-4.f2"
+  text := "A cone cell contains iodopsin"
+  claim := .rel Rel.hasPart e_BLN_retinal_cone_cell e_BLN_iodopsin
+  evidence := []
+/-- Red-sensitive iodopsin is an iodopsin -/
+def aqa_3_6_1_2_4_f3 : Statement where
+  id := "aqa-3.6.1.2-4.f3"
+  text := "Red-sensitive iodopsin is an iodopsin"
+  claim := .rel Rel.isA e_BLN_red_sensitive_iodopsin e_BLN_iodopsin
+  evidence := []
+/-- Green-sensitive iodopsin is an iodopsin -/
+def aqa_3_6_1_2_4_f4 : Statement where
+  id := "aqa-3.6.1.2-4.f4"
+  text := "Green-sensitive iodopsin is an iodopsin"
+  claim := .rel Rel.isA e_BLN_green_sensitive_iodopsin e_BLN_iodopsin
+  evidence := []
+/-- Blue-sensitive iodopsin is an iodopsin -/
+def aqa_3_6_1_2_4_f5 : Statement where
+  id := "aqa-3.6.1.2-4.f5"
+  text := "Blue-sensitive iodopsin is an iodopsin"
+  claim := .rel Rel.isA e_BLN_blue_sensitive_iodopsin e_BLN_iodopsin
+  evidence := []
+/-- A human cone cell usually holds one type of iodopsin -/
+def aqa_3_6_1_2_4_f6 : Statement where
+  id := "aqa-3.6.1.2-4.f6"
+  text := "A human cone cell usually holds one type of iodopsin"
+  claim := .quant .most (.count (e_BLN_retinal_cone_cell.inCtx { taxon := e_NCBITaxon_9606 }) e_BLN_type_of_iodopsin 1)
+  evidence := []
+/-- A human retina usually has three types of cone cell -/
+def aqa_3_6_1_2_4_f7 : Statement where
+  id := "aqa-3.6.1.2-4.f7"
+  text := "A human retina usually has three types of cone cell"
+  claim := .quant .most (.count e_BLN_human_retina e_BLN_type_of_cone_cell 3)
+  evidence := []
+/-- A red-sensitive cone holds red-sensitive iodopsin -/
+def aqa_3_6_1_2_4_f8 : Statement where
+  id := "aqa-3.6.1.2-4.f8"
+  text := "A red-sensitive cone holds red-sensitive iodopsin"
+  claim := .rel Rel.hasPart e_BLN_red_sensitive_cone_cell e_BLN_red_sensitive_iodopsin
+  evidence := []
+/-- A green-sensitive cone holds green-sensitive iodopsin -/
+def aqa_3_6_1_2_4_f9 : Statement where
+  id := "aqa-3.6.1.2-4.f9"
+  text := "A green-sensitive cone holds green-sensitive iodopsin"
+  claim := .rel Rel.hasPart e_BLN_green_sensitive_cone_cell e_BLN_green_sensitive_iodopsin
+  evidence := []
+/-- A blue-sensitive cone holds blue-sensitive iodopsin -/
+def aqa_3_6_1_2_4_f10 : Statement where
+  id := "aqa-3.6.1.2-4.f10"
+  text := "A blue-sensitive cone holds blue-sensitive iodopsin"
+  claim := .rel Rel.hasPart e_BLN_blue_sensitive_cone_cell e_BLN_blue_sensitive_iodopsin
+  evidence := []
+/-- Red-sensitive iodopsin absorbs red light -/
+def aqa_3_6_1_2_4_f11 : Statement where
+  id := "aqa-3.6.1.2-4.f11"
+  text := "Red-sensitive iodopsin absorbs red light"
+  claim := .rel Rel.capableOf e_BLN_red_sensitive_iodopsin e_BLN_absorption_of_red_light
+  evidence := []
+/-- Green-sensitive iodopsin absorbs green light -/
+def aqa_3_6_1_2_4_f12 : Statement where
+  id := "aqa-3.6.1.2-4.f12"
+  text := "Green-sensitive iodopsin absorbs green light"
+  claim := .rel Rel.capableOf e_BLN_green_sensitive_iodopsin e_BLN_absorption_of_green_light
+  evidence := []
+/-- Blue-sensitive iodopsin absorbs blue light -/
+def aqa_3_6_1_2_4_f13 : Statement where
+  id := "aqa-3.6.1.2-4.f13"
+  text := "Blue-sensitive iodopsin absorbs blue light"
+  claim := .rel Rel.capableOf e_BLN_blue_sensitive_iodopsin e_BLN_absorption_of_blue_light
+  evidence := []
+/-- A red-sensitive cone is a cone cell -/
+def aqa_3_6_1_2_4_f14 : Statement where
+  id := "aqa-3.6.1.2-4.f14"
+  text := "A red-sensitive cone is a cone cell"
+  claim := .rel Rel.isA e_BLN_red_sensitive_cone_cell e_BLN_retinal_cone_cell
+  evidence := []
+/-- A green-sensitive cone is a cone cell -/
+def aqa_3_6_1_2_4_f15 : Statement where
+  id := "aqa-3.6.1.2-4.f15"
+  text := "A green-sensitive cone is a cone cell"
+  claim := .rel Rel.isA e_BLN_green_sensitive_cone_cell e_BLN_retinal_cone_cell
+  evidence := []
+/-- A blue-sensitive cone is a cone cell -/
+def aqa_3_6_1_2_4_f16 : Statement where
+  id := "aqa-3.6.1.2-4.f16"
+  text := "A blue-sensitive cone is a cone cell"
+  claim := .rel Rel.isA e_BLN_blue_sensitive_cone_cell e_BLN_retinal_cone_cell
+  evidence := []
+/-- The breakdown of rhodopsin by light breaks down rhodopsin -/
+def aqa_3_6_1_2_4_f17 : Statement where
+  id := "aqa-3.6.1.2-4.f17"
+  text := "The breakdown of rhodopsin by light breaks down rhodopsin"
+  claim := .rel ⟨.ro, 2586, false⟩ e_BLN_breakdown_of_rhodopsin_by_light e_BLN_rhodopsin
+  evidence := []
+/-- Some breakdown of rhodopsin is by low-intensity light -/
+def aqa_3_6_1_2_4_f18 : Statement where
+  id := "aqa-3.6.1.2-4.f18"
+  text := "Some breakdown of rhodopsin is by low-intensity light"
+  claim := .quant .some (.rel Rel.hasInput e_BLN_breakdown_of_rhodopsin_by_light e_BLN_low_intensity_light)
+  evidence := []
+/-- The breakdown of iodopsin by light breaks down iodopsin -/
+def aqa_3_6_1_2_4_f19 : Statement where
+  id := "aqa-3.6.1.2-4.f19"
+  text := "The breakdown of iodopsin by light breaks down iodopsin"
+  claim := .rel ⟨.ro, 2586, false⟩ e_BLN_breakdown_of_iodopsin_by_light e_BLN_iodopsin
+  evidence := []
+/-- Breaking down iodopsin needs high-intensity light -/
+def aqa_3_6_1_2_4_f20 : Statement where
+  id := "aqa-3.6.1.2-4.f20"
+  text := "Breaking down iodopsin needs high-intensity light"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_breakdown_of_iodopsin_by_light e_BLN_high_intensity_light
+  evidence := []
+/-- Rod cells work in dim light -/
+def aqa_3_6_1_2_4_f21 : Statement where
+  id := "aqa-3.6.1.2-4.f21"
+  text := "Rod cells work in dim light"
+  claim := .rel Rel.capableOf e_BLN_retinal_rod_cell e_BLN_vision_in_dim_light
+  evidence := []
+/-- Cone cells do not work in dim light -/
+def aqa_3_6_1_2_4_f22 : Statement where
+  id := "aqa-3.6.1.2-4.f22"
+  text := "Cone cells do not work in dim light"
+  claim := .notRel Rel.capableOf e_BLN_retinal_cone_cell e_BLN_vision_in_dim_light
+  evidence := []
+/-- Cone cells work in bright light -/
+def aqa_3_6_1_2_4_f23 : Statement where
+  id := "aqa-3.6.1.2-4.f23"
+  text := "Cone cells work in bright light"
+  claim := .rel Rel.capableOf e_BLN_retinal_cone_cell e_BLN_vision_in_bright_light
+  evidence := []
+/-- Many rod cells usually connect to one bipolar neurone -/
+def aqa_3_6_1_2_4_f24 : Statement where
+  id := "aqa-3.6.1.2-4.f24"
+  text := "Many rod cells usually connect to one bipolar neurone"
+  claim := .quant .most (.atLeast e_BLN_bipolar_neurone_serving_rod_cells e_BLN_retinal_rod_cell 10)
+  evidence := []
+/-- Many rod cells converge on one bipolar neurone -/
+def aqa_3_6_1_2_4_f25 : Statement where
+  id := "aqa-3.6.1.2-4.f25"
+  text := "Many rod cells converge on one bipolar neurone"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_retinal_rod_cell e_BLN_convergence_of_many_rod_cells_onto_one_bipolar_neurone
+  evidence := []
+/-- Generator potentials from several rods add up in their bipolar neurone -/
+def aqa_3_6_1_2_4_f26 : Statement where
+  id := "aqa-3.6.1.2-4.f26"
+  text := "Generator potentials from several rods add up in their bipolar neurone"
+  claim := .rel Rel.occursIn e_BLN_summation_of_generator_potentials_from_several_receptor_cells e_BLN_bipolar_neurone_serving_rod_cells
+  evidence := []
+/-- The summed generator potentials reach the threshold -/
+def aqa_3_6_1_2_4_f27 : Statement where
+  id := "aqa-3.6.1.2-4.f27"
+  text := "The summed generator potentials reach the threshold"
+  claim := .effect e_BLN_summation_of_generator_potentials_from_several_receptor_cells .pos (.process e_BLN_threshold_depol)
+  evidence := []
+/-- Convergence makes rods sensitive to light by summation -/
+def aqa_3_6_1_2_4_f28 : Statement where
+  id := "aqa-3.6.1.2-4.f28"
+  text := "Convergence makes rods sensitive to light by summation"
+  claim := .mediatedBy e_BLN_convergence_of_many_rod_cells_onto_one_bipolar_neurone .pos (.phenotype (e_BLN_sensitivity_to_light.inCtx { cellType := e_BLN_retinal_rod_cell })) (.process e_BLN_summation_of_generator_potentials_from_several_receptor_cells)
+  evidence := []
+/-- Rods are more sensitive to light than cones -/
+def aqa_3_6_1_2_4_f29 : Statement where
+  id := "aqa-3.6.1.2-4.f29"
+  text := "Rods are more sensitive to light than cones"
+  claim := .less e_BLN_retinal_cone_cell e_BLN_retinal_rod_cell e_BLN_sensitivity_to_light
+  evidence := []
+/-- Convergence lowers rod acuity because the brain cannot tell which rod was stimulated -/
+def aqa_3_6_1_2_4_f30 : Statement where
+  id := "aqa-3.6.1.2-4.f30"
+  text := "Convergence lowers rod acuity because the brain cannot tell which rod was stimulated"
+  claim := .mediatedBy e_BLN_convergence_of_many_rod_cells_onto_one_bipolar_neurone .neg (.phenotype (e_BLN_visual_acuity.inCtx { cellType := e_BLN_retinal_rod_cell })) (.phenotype e_BLN_brain_discrimination_of_the_stimulated_receptor_cell)
+  evidence := []
+/-- Convergence stops the brain telling which rod was stimulated -/
+def aqa_3_6_1_2_4_f31 : Statement where
+  id := "aqa-3.6.1.2-4.f31"
+  text := "Convergence stops the brain telling which rod was stimulated"
+  claim := .effect e_BLN_convergence_of_many_rod_cells_onto_one_bipolar_neurone .neg (.phenotype e_BLN_brain_discrimination_of_the_stimulated_receptor_cell)
+  evidence := []
+/-- Telling which receptor was stimulated gives visual acuity -/
+def aqa_3_6_1_2_4_f32 : Statement where
+  id := "aqa-3.6.1.2-4.f32"
+  text := "Telling which receptor was stimulated gives visual acuity"
+  claim := .effect e_BLN_brain_discrimination_of_the_stimulated_receptor_cell .pos (.phenotype e_BLN_visual_acuity)
+  evidence := []
+/-- Cones give higher visual acuity than rods -/
+def aqa_3_6_1_2_4_f33 : Statement where
+  id := "aqa-3.6.1.2-4.f33"
+  text := "Cones give higher visual acuity than rods"
+  claim := .less e_BLN_retinal_rod_cell e_BLN_retinal_cone_cell e_BLN_visual_acuity
+  evidence := []
+/-- In the fovea a bipolar neurone usually serves one cone cell -/
+def aqa_3_6_1_2_4_f34 : Statement where
+  id := "aqa-3.6.1.2-4.f34"
+  text := "In the fovea a bipolar neurone usually serves one cone cell"
+  claim := .quant .most (.count (e_BLN_bipolar_neurone_linked_to_cone_cells.inCtx { anatomy := e_BLN_fovea_centralis }) e_BLN_retinal_cone_cell 1)
+  evidence := []
+/-- Most cone cells in the fovea have their own pathway to the optic nerve -/
+def aqa_3_6_1_2_4_f35 : Statement where
+  id := "aqa-3.6.1.2-4.f35"
+  text := "Most cone cells in the fovea have their own pathway to the optic nerve"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ (e_BLN_retinal_cone_cell.inCtx { anatomy := e_BLN_fovea_centralis }) e_BLN_connection_of_each_cone_cell_to_its_own_bipolar_neurone)
+  evidence := []
+/-- A separate pathway per cone gives high acuity because the brain can tell which cone was stimulated -/
+def aqa_3_6_1_2_4_f36 : Statement where
+  id := "aqa-3.6.1.2-4.f36"
+  text := "A separate pathway per cone gives high acuity because the brain can tell which cone was stimulated"
+  claim := .mediatedBy e_BLN_connection_of_each_cone_cell_to_its_own_bipolar_neurone .pos (.phenotype (e_BLN_visual_acuity.inCtx { cellType := e_BLN_retinal_cone_cell })) (.phenotype e_BLN_brain_discrimination_of_the_stimulated_receptor_cell)
+  evidence := []
+/-- A separate pathway per cone lowers sensitivity to light -/
+def aqa_3_6_1_2_4_f37 : Statement where
+  id := "aqa-3.6.1.2-4.f37"
+  text := "A separate pathway per cone lowers sensitivity to light"
+  claim := .effect e_BLN_connection_of_each_cone_cell_to_its_own_bipolar_neurone .neg (.phenotype (e_BLN_sensitivity_to_light.inCtx { cellType := e_BLN_retinal_cone_cell }))
+  evidence := []
+/-- A cone's bipolar neurone needs bright light to reach threshold -/
+def aqa_3_6_1_2_4_f38 : Statement where
+  id := "aqa-3.6.1.2-4.f38"
+  text := "A cone's bipolar neurone needs bright light to reach threshold"
+  claim := .rel ⟨.ro, 2502, false⟩ (e_BLN_threshold_depol.inCtx { cellType := e_BLN_bipolar_neurone_linked_to_cone_cells }) e_BLN_high_intensity_light
+  evidence := []
+/-- A rod cell has one type of pigment -/
+def aqa_3_6_1_2_4_f39 : Statement where
+  id := "aqa-3.6.1.2-4.f39"
+  text := "A rod cell has one type of pigment"
+  claim := .count e_BLN_retinal_rod_cell e_BLN_type_of_visual_pigment 1
+  evidence := []
+/-- Rods do not give colour vision -/
+def aqa_3_6_1_2_4_f40 : Statement where
+  id := "aqa-3.6.1.2-4.f40"
+  text := "Rods do not give colour vision"
+  claim := .notRel Rel.capableOf e_BLN_retinal_rod_cell e_BLN_colour_vision
+  evidence := []
+/-- Rods give vision in black and white -/
+def aqa_3_6_1_2_4_f41 : Statement where
+  id := "aqa-3.6.1.2-4.f41"
+  text := "Rods give vision in black and white"
+  claim := .rel Rel.capableOf e_BLN_retinal_rod_cell e_BLN_vision_in_black_white_and_grey
+  evidence := []
+/-- The brain compares how strongly each cone type is stimulated -/
+def aqa_3_6_1_2_4_f42 : Statement where
+  id := "aqa-3.6.1.2-4.f42"
+  text := "The brain compares how strongly each cone type is stimulated"
+  claim := .rel Rel.occursIn e_BLN_brain_comparison_of_stimulation_across_cone_types e_UBERON_0000955
+  evidence := []
+/-- Colour vision comes from that comparison -/
+def aqa_3_6_1_2_4_f43 : Statement where
+  id := "aqa-3.6.1.2-4.f43"
+  text := "Colour vision comes from that comparison"
+  claim := .rel Rel.hasPart e_BLN_colour_vision e_BLN_brain_comparison_of_stimulation_across_cone_types
+  evidence := []
+/-- Cone cells take part in colour vision -/
+def aqa_3_6_1_2_4_f44 : Statement where
+  id := "aqa-3.6.1.2-4.f44"
+  text := "Cone cells take part in colour vision"
+  claim := .rel ⟨.ro, 56, false⟩ e_BLN_retinal_cone_cell e_BLN_colour_vision
+  evidence := []
+/-- Breaking down rhodopsin does not need high-intensity light -/
+def aqa_3_6_1_2_4_f45 : Statement where
+  id := "aqa-3.6.1.2-4.f45"
+  text := "Breaking down rhodopsin does not need high-intensity light"
+  claim := .notRel ⟨.ro, 2502, false⟩ e_BLN_breakdown_of_rhodopsin_by_light e_BLN_high_intensity_light
+  evidence := []
+/-- A single rod's generator potential is usually too small to reach threshold alone -/
+def aqa_3_6_1_2_4_f46 : Statement where
+  id := "aqa-3.6.1.2-4.f46"
+  text := "A single rod's generator potential is usually too small to reach threshold alone"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ (e_BLN_generator_potential.inCtx { cellType := e_BLN_retinal_rod_cell }) e_BLN_size_below_the_threshold)
+  evidence := []
+/-- Each cone having its own bipolar neurone lets the brain tell which cone was stimulated -/
+def aqa_3_6_1_2_4_f47 : Statement where
+  id := "aqa-3.6.1.2-4.f47"
+  text := "Each cone having its own bipolar neurone lets the brain tell which cone was stimulated"
+  claim := .effect e_BLN_connection_of_each_cone_cell_to_its_own_bipolar_neurone .pos (.phenotype e_BLN_brain_discrimination_of_the_stimulated_receptor_cell)
+  evidence := []
+/-- Each cone having its own bipolar neurone prevents summation -/
+def aqa_3_6_1_2_4_f48 : Statement where
+  id := "aqa-3.6.1.2-4.f48"
+  text := "Each cone having its own bipolar neurone prevents summation"
+  claim := .effect e_BLN_connection_of_each_cone_cell_to_its_own_bipolar_neurone .neg (.process e_BLN_summation_of_generator_potentials_from_several_receptor_cells)
+  evidence := []
+/-- Rhodopsin is a type of visual pigment -/
+def aqa_3_6_1_2_4_f49 : Statement where
+  id := "aqa-3.6.1.2-4.f49"
+  text := "Rhodopsin is a type of visual pigment"
+  claim := .rel Rel.isA e_BLN_rhodopsin e_BLN_type_of_visual_pigment
+  evidence := []
+/-- An outer-capsule lamella is a lamella of the corpuscle -/
+def aqa_3_6_1_2_2_f18 : Statement where
+  id := "aqa-3.6.1.2-2.f18"
+  text := "An outer-capsule lamella is a lamella of the corpuscle"
+  claim := .rel Rel.isA e_BLN_lamella_of_the_outer_capsule_of_a_pacinian_corpuscle e_BLN_lamella_of_a_pacinian_corpuscle
+  evidence := []
+/-- The ending is surrounded by the outer-capsule lamellae -/
+def aqa_3_6_1_2_2_f19 : Statement where
+  id := "aqa-3.6.1.2-2.f19"
+  text := "The ending is surrounded by the outer-capsule lamellae"
+  claim := .rel Rel.surroundedBy e_BLN_sensory_neurone_ending_in_a_pacinian_corpuscle e_BLN_lamella_of_the_outer_capsule_of_a_pacinian_corpuscle
+  evidence := []
+/-- A Pacinian corpuscle has many outer-capsule lamellae -/
+def aqa_3_6_1_2_2_f20 : Statement where
+  id := "aqa-3.6.1.2-2.f20"
+  text := "A Pacinian corpuscle has many outer-capsule lamellae"
+  claim := .atLeast e_UBERON_0003719 e_BLN_lamella_of_the_outer_capsule_of_a_pacinian_corpuscle 10
+  evidence := []
+/-- The outer-capsule lamellae are concentric layers -/
+def aqa_3_6_1_2_2_f21 : Statement where
+  id := "aqa-3.6.1.2-2.f21"
+  text := "The outer-capsule lamellae are concentric layers"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_lamella_of_the_outer_capsule_of_a_pacinian_corpuscle e_BLN_arrangement_in_concentric_layers
+  evidence := []
+/-- Dim light breaks down rhodopsin -/
+def aqa_3_6_1_2_4_f50 : Statement where
+  id := "aqa-3.6.1.2-4.f50"
+  text := "Dim light breaks down rhodopsin"
+  claim := .effect e_BLN_low_intensity_light .pos (.process e_BLN_breakdown_of_rhodopsin_by_light)
+  evidence := []
+/-- Heart muscle is myogenic -/
+def aqa_3_6_1_3_1_f1 : Statement where
+  id := "aqa-3.6.1.3-1.f1"
+  text := "Heart muscle is myogenic"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0001133 e_BLN_myogenic
+  evidence := []
+/-- Heart muscle can start its own beat -/
+def aqa_3_6_1_3_1_f2 : Statement where
+  id := "aqa-3.6.1.3-1.f2"
+  text := "Heart muscle can start its own beat"
+  claim := .rel Rel.capableOf e_UBERON_0001133 e_BLN_initiation_of_a_heartbeat
+  evidence := []
+/-- Starting a heartbeat does not depend on nerve impulses -/
+def aqa_3_6_1_3_1_f3 : Statement where
+  id := "aqa-3.6.1.3-1.f3"
+  text := "Starting a heartbeat does not depend on nerve impulses"
+  claim := .notRel ⟨.ro, 2502, false⟩ e_BLN_initiation_of_a_heartbeat e_BLN_nerve_impulse
+  evidence := []
+/-- Heart muscle contracts -/
+def aqa_3_6_1_3_1_f4 : Statement where
+  id := "aqa-3.6.1.3-1.f4"
+  text := "Heart muscle contracts"
+  claim := .rel Rel.capableOf e_UBERON_0001133 e_GO_0060048
+  evidence := []
+/-- Heart muscle relaxes -/
+def aqa_3_6_1_3_1_f5 : Statement where
+  id := "aqa-3.6.1.3-1.f5"
+  text := "Heart muscle relaxes"
+  claim := .rel Rel.capableOf e_UBERON_0001133 e_BLN_cardiac_relaxation
+  evidence := []
+/-- The sinoatrial node is part of the wall of the right atrium -/
+def aqa_3_6_1_3_1_f6 : Statement where
+  id := "aqa-3.6.1.3-1.f6"
+  text := "The sinoatrial node is part of the wall of the right atrium"
+  claim := .rel Rel.partOf e_UBERON_0002351 e_BLN_wall_of_the_right_atrium
+  evidence := []
+/-- That wall belongs to the right atrium -/
+def aqa_3_6_1_3_1_f7 : Statement where
+  id := "aqa-3.6.1.3-1.f7"
+  text := "That wall belongs to the right atrium"
+  claim := .rel Rel.partOf e_BLN_wall_of_the_right_atrium e_UBERON_0002078
+  evidence := []
+/-- The sinoatrial node is a group of specialised heart muscle cells -/
+def aqa_3_6_1_3_1_f8 : Statement where
+  id := "aqa-3.6.1.3-1.f8"
+  text := "The sinoatrial node is a group of specialised heart muscle cells"
+  claim := .rel ⟨.ro, 2473, false⟩ e_UBERON_0002351 e_CL_0000746
+  evidence := []
+/-- The sinoatrial node is the heart's pacemaker -/
+def aqa_3_6_1_3_1_f9 : Statement where
+  id := "aqa-3.6.1.3-1.f9"
+  text := "The sinoatrial node is the heart's pacemaker"
+  claim := .rel Rel.isA e_UBERON_0002351 e_BLN_pacemaker_of_the_heart
+  evidence := []
+/-- The sinoatrial node sends out waves of electrical excitation -/
+def aqa_3_6_1_3_1_f10 : Statement where
+  id := "aqa-3.6.1.3-1.f10"
+  text := "The sinoatrial node sends out waves of electrical excitation"
+  claim := .rel Rel.capableOf e_UBERON_0002351 e_BLN_initiation_of_a_wave_of_electrical_excitation
+  evidence := []
+/-- The sinoatrial node sends out these waves at a regular rhythm -/
+def aqa_3_6_1_3_1_f12 : Statement where
+  id := "aqa-3.6.1.3-1.f12"
+  text := "The sinoatrial node sends out these waves at a regular rhythm"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_initiation_of_a_wave_of_electrical_excitation.inCtx { anatomy := e_UBERON_0002351 }) e_BLN_regular_rhythm
+  evidence := []
+/-- Each wave then spreads across the atria -/
+def aqa_3_6_1_3_1_f13 : Statement where
+  id := "aqa-3.6.1.3-1.f13"
+  text := "Each wave then spreads across the atria"
+  claim := .rel Rel.precedes e_BLN_initiation_of_a_wave_of_electrical_excitation e_BLN_spread_of_excitation_across_the_atria
+  evidence := []
+/-- The wave spreads over the right atrium -/
+def aqa_3_6_1_3_1_f15 : Statement where
+  id := "aqa-3.6.1.3-1.f15"
+  text := "The wave spreads over the right atrium"
+  claim := .rel Rel.occursIn e_BLN_spread_of_excitation_across_the_atria e_UBERON_0002078
+  evidence := []
+/-- The wave spreads over the left atrium -/
+def aqa_3_6_1_3_1_f16 : Statement where
+  id := "aqa-3.6.1.3-1.f16"
+  text := "The wave spreads over the left atrium"
+  claim := .rel Rel.occursIn e_BLN_spread_of_excitation_across_the_atria e_UBERON_0002079
+  evidence := []
+/-- Excitation spreading across the atria makes both atria contract -/
+def aqa_3_6_1_3_1_f17 : Statement where
+  id := "aqa-3.6.1.3-1.f17"
+  text := "Excitation spreading across the atria makes both atria contract"
+  claim := .effect e_BLN_spread_of_excitation_across_the_atria .pos (.process e_BLN_atrial_systole)
+  evidence := []
+/-- The non-conducting layer borders the atria -/
+def aqa_3_6_1_3_1_f18 : Statement where
+  id := "aqa-3.6.1.3-1.f18"
+  text := "The non-conducting layer borders the atria"
+  claim := .rel ⟨.ro, 2220, false⟩ e_BLN_non_conducting_tissue_between_atria_and_ventricles e_UBERON_0002081
+  evidence := []
+/-- The non-conducting layer borders the ventricles -/
+def aqa_3_6_1_3_1_f19 : Statement where
+  id := "aqa-3.6.1.3-1.f19"
+  text := "The non-conducting layer borders the ventricles"
+  claim := .rel ⟨.ro, 2220, false⟩ e_BLN_non_conducting_tissue_between_atria_and_ventricles e_UBERON_0002082
+  evidence := []
+/-- The layer does not conduct excitation -/
+def aqa_3_6_1_3_1_f20 : Statement where
+  id := "aqa-3.6.1.3-1.f20"
+  text := "The layer does not conduct excitation"
+  claim := .notRel Rel.capableOf e_BLN_non_conducting_tissue_between_atria_and_ventricles e_BLN_conduction_of_electrical_excitation
+  evidence := []
+/-- The layer stops excitation passing straight from the atria to the ventricles -/
+def aqa_3_6_1_3_1_f21 : Statement where
+  id := "aqa-3.6.1.3-1.f21"
+  text := "The layer stops excitation passing straight from the atria to the ventricles"
+  claim := .effect e_BLN_non_conducting_tissue_between_atria_and_ventricles .neg (.process e_BLN_direct_spread_of_excitation_from_atria_to_ventricles)
+  evidence := []
+/-- The relay happens in the atrioventricular node -/
+def aqa_3_6_1_3_1_f22 : Statement where
+  id := "aqa-3.6.1.3-1.f22"
+  text := "The relay happens in the atrioventricular node"
+  claim := .rel Rel.occursIn e_BLN_relay_of_excitation_through_the_atrioventricular_node e_UBERON_0002352
+  evidence := []
+/-- The atrioventricular node picks up excitation and passes it on -/
+def aqa_3_6_1_3_1_f23 : Statement where
+  id := "aqa-3.6.1.3-1.f23"
+  text := "The atrioventricular node picks up excitation and passes it on"
+  claim := .rel Rel.capableOf e_UBERON_0002352 e_BLN_relay_of_excitation_through_the_atrioventricular_node
+  evidence := []
+/-- The relay takes excitation from the atria -/
+def aqa_3_6_1_3_1_f24 : Statement where
+  id := "aqa-3.6.1.3-1.f24"
+  text := "The relay takes excitation from the atria"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_relay_of_excitation_through_the_atrioventricular_node e_UBERON_0002081
+  evidence := []
+/-- The relay passes excitation to the bundle of His -/
+def aqa_3_6_1_3_1_f25 : Statement where
+  id := "aqa-3.6.1.3-1.f25"
+  text := "The relay passes excitation to the bundle of His"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_relay_of_excitation_through_the_atrioventricular_node e_BLN_bundle_of_his
+  evidence := []
+/-- The relay includes a short delay -/
+def aqa_3_6_1_3_1_f26 : Statement where
+  id := "aqa-3.6.1.3-1.f26"
+  text := "The relay includes a short delay"
+  claim := .rel Rel.hasPart e_BLN_relay_of_excitation_through_the_atrioventricular_node e_BLN_delay_at_the_atrioventricular_node
+  evidence := []
+/-- After the delay excitation goes on down the bundle of His -/
+def aqa_3_6_1_3_1_f27 : Statement where
+  id := "aqa-3.6.1.3-1.f27"
+  text := "After the delay excitation goes on down the bundle of His"
+  claim := .rel Rel.precedes e_BLN_delay_at_the_atrioventricular_node e_BLN_conduction_along_the_bundle_of_his
+  evidence := []
+/-- The delay lets the atria empty fully into the ventricles -/
+def aqa_3_6_1_3_1_f28 : Statement where
+  id := "aqa-3.6.1.3-1.f28"
+  text := "The delay lets the atria empty fully into the ventricles"
+  claim := .effect e_BLN_delay_at_the_atrioventricular_node .pos (.process e_BLN_complete_emptying_of_the_atria)
+  evidence := []
+/-- Emptying of the atria is blood flowing from atria to ventricles -/
+def aqa_3_6_1_3_1_f29 : Statement where
+  id := "aqa-3.6.1.3-1.f29"
+  text := "Emptying of the atria is blood flowing from atria to ventricles"
+  claim := .rel Rel.isA e_BLN_complete_emptying_of_the_atria e_BLN_atria_to_ventricle_flow
+  evidence := []
+/-- The atria finish emptying before the ventricles contract -/
+def aqa_3_6_1_3_1_f30 : Statement where
+  id := "aqa-3.6.1.3-1.f30"
+  text := "The atria finish emptying before the ventricles contract"
+  claim := .rel Rel.precedes e_BLN_complete_emptying_of_the_atria e_BLN_vent_systole
+  evidence := []
+/-- Atrial contraction comes before ventricular contraction -/
+def aqa_3_6_1_3_1_f31 : Statement where
+  id := "aqa-3.6.1.3-1.f31"
+  text := "Atrial contraction comes before ventricular contraction"
+  claim := .rel Rel.precedes e_BLN_atrial_systole e_BLN_vent_systole
+  evidence := []
+/-- The bundle of His runs in the septum between the ventricles -/
+def aqa_3_6_1_3_1_f32 : Statement where
+  id := "aqa-3.6.1.3-1.f32"
+  text := "The bundle of His runs in the septum between the ventricles"
+  claim := .rel Rel.locatedIn e_BLN_bundle_of_his e_BLN_interventricular_septum
+  evidence := []
+/-- Conduction along the bundle of His -/
+def aqa_3_6_1_3_1_f33 : Statement where
+  id := "aqa-3.6.1.3-1.f33"
+  text := "Conduction along the bundle of His"
+  claim := .rel Rel.occursIn e_BLN_conduction_along_the_bundle_of_his e_BLN_bundle_of_his
+  evidence := []
+/-- The bundle carries excitation from the atrioventricular node -/
+def aqa_3_6_1_3_1_f34 : Statement where
+  id := "aqa-3.6.1.3-1.f34"
+  text := "The bundle carries excitation from the atrioventricular node"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_conduction_along_the_bundle_of_his e_UBERON_0002352
+  evidence := []
+/-- The bundle carries excitation down to the apex -/
+def aqa_3_6_1_3_1_f35 : Statement where
+  id := "aqa-3.6.1.3-1.f35"
+  text := "The bundle carries excitation down to the apex"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_conduction_along_the_bundle_of_his e_BLN_apex_of_the_heart
+  evidence := []
+/-- At the apex the bundle of His joins and branches into Purkyne tissue -/
+def aqa_3_6_1_3_1_f36 : Statement where
+  id := "aqa-3.6.1.3-1.f36"
+  text := "At the apex the bundle of His joins and branches into Purkyne tissue"
+  claim := .rel ⟨.ro, 2220, false⟩ (e_BLN_bundle_of_his.inCtx { anatomy := e_BLN_apex_of_the_heart }) e_BLN_purkyne_tissue
+  evidence := []
+/-- Excitation passes from the bundle of His into Purkyne tissue -/
+def aqa_3_6_1_3_1_f37 : Statement where
+  id := "aqa-3.6.1.3-1.f37"
+  text := "Excitation passes from the bundle of His into Purkyne tissue"
+  claim := .rel Rel.precedes e_BLN_conduction_along_the_bundle_of_his e_BLN_conduction_along_purkyne_tissue
+  evidence := []
+/-- Purkyne tissue lies in the walls of the ventricles -/
+def aqa_3_6_1_3_1_f38 : Statement where
+  id := "aqa-3.6.1.3-1.f38"
+  text := "Purkyne tissue lies in the walls of the ventricles"
+  claim := .rel Rel.locatedIn e_BLN_purkyne_tissue e_BLN_wall_of_a_ventricle
+  evidence := []
+/-- Conduction along Purkyne tissue -/
+def aqa_3_6_1_3_1_f39 : Statement where
+  id := "aqa-3.6.1.3-1.f39"
+  text := "Conduction along Purkyne tissue"
+  claim := .rel Rel.occursIn e_BLN_conduction_along_purkyne_tissue e_BLN_purkyne_tissue
+  evidence := []
+/-- Purkyne conduction starts at the apex -/
+def aqa_3_6_1_3_1_f40 : Statement where
+  id := "aqa-3.6.1.3-1.f40"
+  text := "Purkyne conduction starts at the apex"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_conduction_along_purkyne_tissue e_BLN_apex_of_the_heart
+  evidence := []
+/-- Purkyne tissue carries excitation up the ventricle walls towards the base -/
+def aqa_3_6_1_3_1_f41 : Statement where
+  id := "aqa-3.6.1.3-1.f41"
+  text := "Purkyne tissue carries excitation up the ventricle walls towards the base"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_conduction_along_purkyne_tissue e_BLN_base_of_the_ventricles
+  evidence := []
+/-- Purkyne conduction makes the ventricles contract from the apex upwards -/
+def aqa_3_6_1_3_1_f42 : Statement where
+  id := "aqa-3.6.1.3-1.f42"
+  text := "Purkyne conduction makes the ventricles contract from the apex upwards"
+  claim := .effect e_BLN_conduction_along_purkyne_tissue .pos (.process e_BLN_ventricular_contraction_from_the_apex_upwards)
+  evidence := []
+/-- That contraction is ventricular systole -/
+def aqa_3_6_1_3_1_f43 : Statement where
+  id := "aqa-3.6.1.3-1.f43"
+  text := "That contraction is ventricular systole"
+  claim := .rel Rel.isA e_BLN_ventricular_contraction_from_the_apex_upwards e_BLN_vent_systole
+  evidence := []
+/-- Contraction from the apex up pushes blood out of the ventricles into the arteries -/
+def aqa_3_6_1_3_1_f44 : Statement where
+  id := "aqa-3.6.1.3-1.f44"
+  text := "Contraction from the apex up pushes blood out of the ventricles into the arteries"
+  claim := .effect e_BLN_ventricular_contraction_from_the_apex_upwards .pos (.process e_BLN_vent_ejection)
+  evidence := []
+/-- Ejected blood goes into the arteries -/
+def aqa_3_6_1_3_1_f45 : Statement where
+  id := "aqa-3.6.1.3-1.f45"
+  text := "Ejected blood goes into the arteries"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_vent_ejection e_UBERON_0001637
+  evidence := []
+/-- The cardiovascular centre is in the medulla oblongata -/
+def aqa_3_6_1_3_2_f1 : Statement where
+  id := "aqa-3.6.1.3-2.f1"
+  text := "The cardiovascular centre is in the medulla oblongata"
+  claim := .rel Rel.locatedIn e_BLN_cardiovascular_centre e_UBERON_0001896
+  evidence := []
+/-- The medulla oblongata is part of the brain -/
+def aqa_3_6_1_3_2_f2 : Statement where
+  id := "aqa-3.6.1.3-2.f2"
+  text := "The medulla oblongata is part of the brain"
+  claim := .rel Rel.partOf e_UBERON_0001896 e_UBERON_0000955
+  evidence := []
+/-- The cardiovascular centre controls heart rate -/
+def aqa_3_6_1_3_2_f3 : Statement where
+  id := "aqa-3.6.1.3-2.f3"
+  text := "The cardiovascular centre controls heart rate"
+  claim := .rel ⟨.ro, 56, false⟩ e_BLN_cardiovascular_centre e_GO_0002027
+  evidence := []
+/-- A pressure receptor is a sensory receptor -/
+def aqa_3_6_1_3_2_f4 : Statement where
+  id := "aqa-3.6.1.3-2.f4"
+  text := "A pressure receptor is a sensory receptor"
+  claim := .rel Rel.isA e_BLN_pressure_receptor e_UBERON_0012451
+  evidence := []
+/-- Some pressure receptors are in the wall of the aorta -/
+def aqa_3_6_1_3_2_f5 : Statement where
+  id := "aqa-3.6.1.3-2.f5"
+  text := "Some pressure receptors are in the wall of the aorta"
+  claim := .quant .some (.rel Rel.locatedIn e_BLN_pressure_receptor e_BLN_wall_of_the_aorta)
+  evidence := []
+/-- Some pressure receptors are in the walls of the carotid arteries -/
+def aqa_3_6_1_3_2_f6 : Statement where
+  id := "aqa-3.6.1.3-2.f6"
+  text := "Some pressure receptors are in the walls of the carotid arteries"
+  claim := .quant .some (.rel Rel.locatedIn e_BLN_pressure_receptor e_BLN_wall_of_a_carotid_artery)
+  evidence := []
+/-- The aortic wall belongs to the aorta -/
+def aqa_3_6_1_3_2_f7 : Statement where
+  id := "aqa-3.6.1.3-2.f7"
+  text := "The aortic wall belongs to the aorta"
+  claim := .rel Rel.partOf e_BLN_wall_of_the_aorta e_UBERON_0000947
+  evidence := []
+/-- The carotid wall belongs to a carotid artery -/
+def aqa_3_6_1_3_2_f8 : Statement where
+  id := "aqa-3.6.1.3-2.f8"
+  text := "The carotid wall belongs to a carotid artery"
+  claim := .rel Rel.partOf e_BLN_wall_of_a_carotid_artery e_BLN_carotid_artery
+  evidence := []
+/-- A carotid artery is an artery -/
+def aqa_3_6_1_3_2_f9 : Statement where
+  id := "aqa-3.6.1.3-2.f9"
+  text := "A carotid artery is an artery"
+  claim := .rel Rel.isA e_BLN_carotid_artery e_UBERON_0001637
+  evidence := []
+/-- Pressure receptors detect changes in blood pressure -/
+def aqa_3_6_1_3_2_f10 : Statement where
+  id := "aqa-3.6.1.3-2.f10"
+  text := "Pressure receptors detect changes in blood pressure"
+  claim := .rel Rel.capableOf e_BLN_pressure_receptor e_BLN_detection_of_a_change_in_blood_pressure
+  evidence := []
+/-- A chemoreceptor is a sensory receptor -/
+def aqa_3_6_1_3_2_f11 : Statement where
+  id := "aqa-3.6.1.3-2.f11"
+  text := "A chemoreceptor is a sensory receptor"
+  claim := .rel Rel.isA e_BLN_chemoreceptor_for_blood_carbon_dioxide e_UBERON_0012451
+  evidence := []
+/-- Some of these chemoreceptors are in the aorta -/
+def aqa_3_6_1_3_2_f12 : Statement where
+  id := "aqa-3.6.1.3-2.f12"
+  text := "Some of these chemoreceptors are in the aorta"
+  claim := .quant .some (.rel Rel.locatedIn e_BLN_chemoreceptor_for_blood_carbon_dioxide e_UBERON_0000947)
+  evidence := []
+/-- Some are in the carotid arteries -/
+def aqa_3_6_1_3_2_f13 : Statement where
+  id := "aqa-3.6.1.3-2.f13"
+  text := "Some are in the carotid arteries"
+  claim := .quant .some (.rel Rel.locatedIn e_BLN_chemoreceptor_for_blood_carbon_dioxide e_BLN_carotid_artery)
+  evidence := []
+/-- Some are in the medulla -/
+def aqa_3_6_1_3_2_f14 : Statement where
+  id := "aqa-3.6.1.3-2.f14"
+  text := "Some are in the medulla"
+  claim := .quant .some (.rel Rel.locatedIn e_BLN_chemoreceptor_for_blood_carbon_dioxide e_UBERON_0001896)
+  evidence := []
+/-- These chemoreceptors detect changes in blood carbon dioxide -/
+def aqa_3_6_1_3_2_f15 : Statement where
+  id := "aqa-3.6.1.3-2.f15"
+  text := "These chemoreceptors detect changes in blood carbon dioxide"
+  claim := .rel Rel.capableOf e_BLN_chemoreceptor_for_blood_carbon_dioxide e_BLN_detection_of_a_change_in_blood_carbon_dioxide
+  evidence := []
+/-- They detect a change in blood pH -/
+def aqa_3_6_1_3_2_f16 : Statement where
+  id := "aqa-3.6.1.3-2.f16"
+  text := "They detect a change in blood pH"
+  claim := .rel Rel.capableOf e_BLN_chemoreceptor_for_blood_carbon_dioxide e_BLN_detection_of_a_change_in_ph
+  evidence := []
+/-- They detect carbon dioxide through the change it makes in blood pH -/
+def aqa_3_6_1_3_2_f17 : Statement where
+  id := "aqa-3.6.1.3-2.f17"
+  text := "They detect carbon dioxide through the change it makes in blood pH"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_detection_of_a_change_in_blood_carbon_dioxide e_BLN_detection_of_a_change_in_ph
+  evidence := []
+/-- More carbon dioxide in the blood lowers blood pH -/
+def aqa_3_6_1_3_2_f18 : Statement where
+  id := "aqa-3.6.1.3-2.f18"
+  text := "More carbon dioxide in the blood lowers blood pH"
+  claim := .effect e_BLN_rise_in_blood_carbon_dioxide_concentration .neg (.phenotype e_BLN_blood_ph)
+  evidence := []
+/-- The autonomic nervous system includes the sympathetic system -/
+def aqa_3_6_1_3_2_f19 : Statement where
+  id := "aqa-3.6.1.3-2.f19"
+  text := "The autonomic nervous system includes the sympathetic system"
+  claim := .rel Rel.hasPart e_UBERON_0002410 e_UBERON_0000013
+  evidence := []
+/-- The autonomic nervous system includes the parasympathetic system -/
+def aqa_3_6_1_3_2_f20 : Statement where
+  id := "aqa-3.6.1.3-2.f20"
+  text := "The autonomic nervous system includes the parasympathetic system"
+  claim := .rel Rel.hasPart e_UBERON_0002410 e_UBERON_0000011
+  evidence := []
+/-- The autonomic nervous system controls heart rate -/
+def aqa_3_6_1_3_2_f21 : Statement where
+  id := "aqa-3.6.1.3-2.f21"
+  text := "The autonomic nervous system controls heart rate"
+  claim := .rel ⟨.ro, 56, false⟩ e_UBERON_0002410 e_GO_0002027
+  evidence := []
+/-- A sympathetic nerve to the heart is part of the sympathetic system -/
+def aqa_3_6_1_3_2_f22 : Statement where
+  id := "aqa-3.6.1.3-2.f22"
+  text := "A sympathetic nerve to the heart is part of the sympathetic system"
+  claim := .rel Rel.partOf e_BLN_sympathetic_nerve_to_the_heart e_UBERON_0000013
+  evidence := []
+/-- A parasympathetic nerve to the heart is part of the parasympathetic system -/
+def aqa_3_6_1_3_2_f23 : Statement where
+  id := "aqa-3.6.1.3-2.f23"
+  text := "A parasympathetic nerve to the heart is part of the parasympathetic system"
+  claim := .rel Rel.partOf e_BLN_parasympathetic_nerve_to_the_heart e_UBERON_0000011
+  evidence := []
+/-- Sympathetic nerves raise heart rate -/
+def aqa_3_6_1_3_2_f24 : Statement where
+  id := "aqa-3.6.1.3-2.f24"
+  text := "Sympathetic nerves raise heart rate"
+  claim := .effect e_BLN_sympathetic_nerve_to_the_heart .pos (.phenotype e_OBA_1001087)
+  evidence := []
+/-- Parasympathetic nerves lower heart rate -/
+def aqa_3_6_1_3_2_f25 : Statement where
+  id := "aqa-3.6.1.3-2.f25"
+  text := "Parasympathetic nerves lower heart rate"
+  claim := .effect e_BLN_parasympathetic_nerve_to_the_heart .neg (.phenotype e_OBA_1001087)
+  evidence := []
+/-- The sinoatrial node is the effector -/
+def aqa_3_6_1_3_2_f26 : Statement where
+  id := "aqa-3.6.1.3-2.f26"
+  text := "The sinoatrial node is the effector"
+  claim := .rel Rel.isA e_UBERON_0002351 e_BLN_effector
+  evidence := []
+/-- Sympathetic nerves make the sinoatrial node send waves more often -/
+def aqa_3_6_1_3_2_f27 : Statement where
+  id := "aqa-3.6.1.3-2.f27"
+  text := "Sympathetic nerves make the sinoatrial node send waves more often"
+  claim := .effect e_BLN_sympathetic_nerve_to_the_heart .pos (.phenotype e_BLN_frequency_of_excitation_waves_from_the_sinoatrial_node)
+  evidence := []
+/-- Parasympathetic nerves make the sinoatrial node send waves less often -/
+def aqa_3_6_1_3_2_f28 : Statement where
+  id := "aqa-3.6.1.3-2.f28"
+  text := "Parasympathetic nerves make the sinoatrial node send waves less often"
+  claim := .effect e_BLN_parasympathetic_nerve_to_the_heart .neg (.phenotype e_BLN_frequency_of_excitation_waves_from_the_sinoatrial_node)
+  evidence := []
+/-- More frequent waves from the sinoatrial node raise heart rate -/
+def aqa_3_6_1_3_2_f29 : Statement where
+  id := "aqa-3.6.1.3-2.f29"
+  text := "More frequent waves from the sinoatrial node raise heart rate"
+  claim := .quant .most (.effect e_BLN_frequency_of_excitation_waves_from_the_sinoatrial_node .pos (.phenotype e_OBA_1001087))
+  evidence := []
+/-- A rise in blood pressure makes pressure receptors send more impulses to the medulla -/
+def aqa_3_6_1_3_2_f30 : Statement where
+  id := "aqa-3.6.1.3-2.f30"
+  text := "A rise in blood pressure makes pressure receptors send more impulses to the medulla"
+  claim := .effect e_BLN_rise_in_blood_pressure .pos (.phenotype e_BLN_frequency_of_impulses_from_pressure_receptors_to_the_medulla)
+  evidence := []
+/-- More impulses from pressure receptors make the medulla send more parasympathetic impulses -/
+def aqa_3_6_1_3_2_f31 : Statement where
+  id := "aqa-3.6.1.3-2.f31"
+  text := "More impulses from pressure receptors make the medulla send more parasympathetic impulses"
+  claim := .effect e_BLN_frequency_of_impulses_from_pressure_receptors_to_the_medulla .pos (.phenotype e_BLN_frequency_of_parasympathetic_impulses_from_the_medulla_to_the_heart)
+  evidence := []
+/-- More parasympathetic impulses slow the heart -/
+def aqa_3_6_1_3_2_f32 : Statement where
+  id := "aqa-3.6.1.3-2.f32"
+  text := "More parasympathetic impulses slow the heart"
+  claim := .effect e_BLN_frequency_of_parasympathetic_impulses_from_the_medulla_to_the_heart .neg (.phenotype e_OBA_1001087)
+  evidence := []
+/-- A rise in blood pressure slows the heart through more parasympathetic impulses -/
+def aqa_3_6_1_3_2_f33 : Statement where
+  id := "aqa-3.6.1.3-2.f33"
+  text := "A rise in blood pressure slows the heart through more parasympathetic impulses"
+  claim := .mediatedBy e_BLN_rise_in_blood_pressure .neg (.phenotype e_OBA_1001087) (.phenotype e_BLN_frequency_of_parasympathetic_impulses_from_the_medulla_to_the_heart)
+  evidence := []
+/-- A fall in blood pressure makes the medulla send more sympathetic impulses -/
+def aqa_3_6_1_3_2_f34 : Statement where
+  id := "aqa-3.6.1.3-2.f34"
+  text := "A fall in blood pressure makes the medulla send more sympathetic impulses"
+  claim := .effect e_BLN_fall_in_blood_pressure .pos (.phenotype e_BLN_frequency_of_sympathetic_impulses_from_the_medulla_to_the_heart)
+  evidence := []
+/-- More sympathetic impulses speed the heart -/
+def aqa_3_6_1_3_2_f35 : Statement where
+  id := "aqa-3.6.1.3-2.f35"
+  text := "More sympathetic impulses speed the heart"
+  claim := .effect e_BLN_frequency_of_sympathetic_impulses_from_the_medulla_to_the_heart .pos (.phenotype e_OBA_1001087)
+  evidence := []
+/-- A fall in blood pressure speeds the heart through more sympathetic impulses -/
+def aqa_3_6_1_3_2_f36 : Statement where
+  id := "aqa-3.6.1.3-2.f36"
+  text := "A fall in blood pressure speeds the heart through more sympathetic impulses"
+  claim := .mediatedBy e_BLN_fall_in_blood_pressure .pos (.phenotype e_OBA_1001087) (.phenotype e_BLN_frequency_of_sympathetic_impulses_from_the_medulla_to_the_heart)
+  evidence := []
+/-- A fall in blood pressure changes the impulses pressure receptors send to the medulla (fewer) -/
+def aqa_3_6_1_3_2_f37 : Statement where
+  id := "aqa-3.6.1.3-2.f37"
+  text := "A fall in blood pressure changes the impulses pressure receptors send to the medulla (fewer)"
+  claim := .effect e_BLN_fall_in_blood_pressure .neg (.phenotype e_BLN_frequency_of_impulses_from_pressure_receptors_to_the_medulla)
+  evidence := []
+/-- A fall in blood pH makes chemoreceptors send more impulses to the medulla -/
+def aqa_3_6_1_3_2_f38 : Statement where
+  id := "aqa-3.6.1.3-2.f38"
+  text := "A fall in blood pH makes chemoreceptors send more impulses to the medulla"
+  claim := .effect e_BLN_fall_in_blood_ph .pos (.phenotype e_BLN_frequency_of_impulses_from_chemoreceptors_to_the_medulla)
+  evidence := []
+/-- More chemoreceptor impulses usually make the medulla send more sympathetic impulses -/
+def aqa_3_6_1_3_2_f39 : Statement where
+  id := "aqa-3.6.1.3-2.f39"
+  text := "More chemoreceptor impulses usually make the medulla send more sympathetic impulses"
+  claim := .quant .most (.effect e_BLN_frequency_of_impulses_from_chemoreceptors_to_the_medulla .pos (.phenotype e_BLN_frequency_of_sympathetic_impulses_from_the_medulla_to_the_heart))
+  evidence := []
+/-- A rise in blood carbon dioxide usually raises heart rate through more sympathetic impulses -/
+def aqa_3_6_1_3_2_f40 : Statement where
+  id := "aqa-3.6.1.3-2.f40"
+  text := "A rise in blood carbon dioxide usually raises heart rate through more sympathetic impulses"
+  claim := .quant .most (.mediatedBy e_BLN_rise_in_blood_carbon_dioxide_concentration .pos (.phenotype e_OBA_1001087) (.phenotype e_BLN_frequency_of_sympathetic_impulses_from_the_medulla_to_the_heart))
+  evidence := []
+/-- Pressure receptors send impulses -/
+def aqa_3_6_1_3_2_f50 : Statement where
+  id := "aqa-3.6.1.3-2.f50"
+  text := "Pressure receptors send impulses"
+  claim := .rel Rel.capableOf e_BLN_pressure_receptor e_BLN_impulses_from_pressure_receptors_to_the_medulla
+  evidence := []
+/-- Those impulses go to the medulla -/
+def aqa_3_6_1_3_2_f51 : Statement where
+  id := "aqa-3.6.1.3-2.f51"
+  text := "Those impulses go to the medulla"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_impulses_from_pressure_receptors_to_the_medulla e_UBERON_0001896
+  evidence := []
+/-- Chemoreceptors send impulses -/
+def aqa_3_6_1_3_2_f52 : Statement where
+  id := "aqa-3.6.1.3-2.f52"
+  text := "Chemoreceptors send impulses"
+  claim := .rel Rel.capableOf e_BLN_chemoreceptor_for_blood_carbon_dioxide e_BLN_impulses_from_chemoreceptors_to_the_medulla
+  evidence := []
+/-- Those impulses go to the medulla -/
+def aqa_3_6_1_3_2_f53 : Statement where
+  id := "aqa-3.6.1.3-2.f53"
+  text := "Those impulses go to the medulla"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_impulses_from_chemoreceptors_to_the_medulla e_UBERON_0001896
+  evidence := []
+/-- Chemoreceptors detect a fall in blood pH -/
+def aqa_3_6_1_3_2_f54 : Statement where
+  id := "aqa-3.6.1.3-2.f54"
+  text := "Chemoreceptors detect a fall in blood pH"
+  claim := .effect e_BLN_fall_in_blood_ph .pos (.process e_BLN_detection_of_a_change_in_ph)
+  evidence := []
+/-- Parasympathetic impulses to the heart start in the medulla -/
+def aqa_3_6_1_3_2_f55 : Statement where
+  id := "aqa-3.6.1.3-2.f55"
+  text := "Parasympathetic impulses to the heart start in the medulla"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_conduction_of_impulses_from_the_medulla_along_parasympathetic_nerves e_UBERON_0001896
+  evidence := []
+/-- Parasympathetic impulses reach the sinoatrial node -/
+def aqa_3_6_1_3_2_f56 : Statement where
+  id := "aqa-3.6.1.3-2.f56"
+  text := "Parasympathetic impulses reach the sinoatrial node"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_conduction_of_impulses_from_the_medulla_along_parasympathetic_nerves e_UBERON_0002351
+  evidence := []
+/-- They travel along parasympathetic nerves -/
+def aqa_3_6_1_3_2_f57 : Statement where
+  id := "aqa-3.6.1.3-2.f57"
+  text := "They travel along parasympathetic nerves"
+  claim := .rel Rel.occursIn e_BLN_conduction_of_impulses_from_the_medulla_along_parasympathetic_nerves e_BLN_parasympathetic_nerve_to_the_heart
+  evidence := []
+/-- The cardiovascular centre sends parasympathetic impulses to the heart -/
+def aqa_3_6_1_3_2_f58 : Statement where
+  id := "aqa-3.6.1.3-2.f58"
+  text := "The cardiovascular centre sends parasympathetic impulses to the heart"
+  claim := .rel Rel.capableOf e_BLN_cardiovascular_centre e_BLN_conduction_of_impulses_from_the_medulla_along_parasympathetic_nerves
+  evidence := []
+/-- Sympathetic impulses to the heart start in the medulla -/
+def aqa_3_6_1_3_2_f59 : Statement where
+  id := "aqa-3.6.1.3-2.f59"
+  text := "Sympathetic impulses to the heart start in the medulla"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_conduction_of_impulses_from_the_medulla_along_sympathetic_nerves e_UBERON_0001896
+  evidence := []
+/-- Sympathetic impulses reach the sinoatrial node -/
+def aqa_3_6_1_3_2_f60 : Statement where
+  id := "aqa-3.6.1.3-2.f60"
+  text := "Sympathetic impulses reach the sinoatrial node"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_conduction_of_impulses_from_the_medulla_along_sympathetic_nerves e_UBERON_0002351
+  evidence := []
+/-- They travel along sympathetic nerves -/
+def aqa_3_6_1_3_2_f61 : Statement where
+  id := "aqa-3.6.1.3-2.f61"
+  text := "They travel along sympathetic nerves"
+  claim := .rel Rel.occursIn e_BLN_conduction_of_impulses_from_the_medulla_along_sympathetic_nerves e_BLN_sympathetic_nerve_to_the_heart
+  evidence := []
+/-- The cardiovascular centre sends sympathetic impulses to the heart -/
+def aqa_3_6_1_3_2_f62 : Statement where
+  id := "aqa-3.6.1.3-2.f62"
+  text := "The cardiovascular centre sends sympathetic impulses to the heart"
+  claim := .rel Rel.capableOf e_BLN_cardiovascular_centre e_BLN_conduction_of_impulses_from_the_medulla_along_sympathetic_nerves
+  evidence := []
+/-- Fewer impulses from pressure receptors lead the medulla to send more sympathetic impulses -/
+def aqa_3_6_1_3_2_f63 : Statement where
+  id := "aqa-3.6.1.3-2.f63"
+  text := "Fewer impulses from pressure receptors lead the medulla to send more sympathetic impulses"
+  claim := .effect e_BLN_frequency_of_impulses_from_pressure_receptors_to_the_medulla .neg (.phenotype e_BLN_frequency_of_sympathetic_impulses_from_the_medulla_to_the_heart)
+  evidence := []
+/-- A motor neurone conducts nerve impulses -/
+def aqa_3_6_2_1_1_f1 : Statement where
+  id := "aqa-3.6.2.1-1.f1"
+  text := "A motor neurone conducts nerve impulses"
+  claim := .rel Rel.capableOf e_CL_0000100 e_GO_0019226
+  evidence := []
+/-- Impulses in a motor neurone usually start from the central nervous system (autonomic ones can start in a ganglion) -/
+def aqa_3_6_2_1_1_f2 : Statement where
+  id := "aqa-3.6.2.1-1.f2"
+  text := "Impulses in a motor neurone usually start from the central nervous system (autonomic ones can start in a ganglion)"
+  claim := .quant .most (.rel ⟨.ro, 2338, false⟩ (e_GO_0019226.inCtx { cellType := e_CL_0000100 }) e_UBERON_0001017)
+  evidence := []
+/-- Impulses in a motor neurone go to an effector -/
+def aqa_3_6_2_1_1_f3 : Statement where
+  id := "aqa-3.6.2.1-1.f3"
+  text := "Impulses in a motor neurone go to an effector"
+  claim := .rel ⟨.ro, 2339, false⟩ (e_GO_0019226.inCtx { cellType := e_CL_0000100 }) e_BLN_effector
+  evidence := []
+/-- A muscle is an effector -/
+def aqa_3_6_2_1_1_f4 : Statement where
+  id := "aqa-3.6.2.1-1.f4"
+  text := "A muscle is an effector"
+  claim := .rel Rel.isA e_UBERON_0014892 e_BLN_effector
+  evidence := []
+/-- A gland is an effector -/
+def aqa_3_6_2_1_1_f5 : Statement where
+  id := "aqa-3.6.2.1-1.f5"
+  text := "A gland is an effector"
+  claim := .rel Rel.isA e_UBERON_0002530 e_BLN_effector
+  evidence := []
+/-- Some effectors are muscles -/
+def aqa_3_6_2_1_1_f6 : Statement where
+  id := "aqa-3.6.2.1-1.f6"
+  text := "Some effectors are muscles"
+  claim := .quant .some (.rel Rel.isA e_BLN_effector e_UBERON_0014892)
+  evidence := []
+/-- Some effectors are glands -/
+def aqa_3_6_2_1_1_f7 : Statement where
+  id := "aqa-3.6.2.1-1.f7"
+  text := "Some effectors are glands"
+  claim := .quant .some (.rel Rel.isA e_BLN_effector e_UBERON_0002530)
+  evidence := []
+/-- The cell body of a motor neurone has rough ER -/
+def aqa_3_6_2_1_1_f8 : Statement where
+  id := "aqa-3.6.2.1-1.f8"
+  text := "The cell body of a motor neurone has rough ER"
+  claim := .rel Rel.hasPart (e_GO_0043025.inCtx { cellType := e_CL_0000100 }) e_GO_0005791
+  evidence := []
+/-- The cell body of a motor neurone has mitochondria -/
+def aqa_3_6_2_1_1_f9 : Statement where
+  id := "aqa-3.6.2.1-1.f9"
+  text := "The cell body of a motor neurone has mitochondria"
+  claim := .rel Rel.hasPart (e_GO_0043025.inCtx { cellType := e_CL_0000100 }) e_GO_0005739
+  evidence := []
+/-- The cell body of a motor neurone has a Golgi apparatus -/
+def aqa_3_6_2_1_1_f10 : Statement where
+  id := "aqa-3.6.2.1-1.f10"
+  text := "The cell body of a motor neurone has a Golgi apparatus"
+  claim := .rel Rel.hasPart (e_GO_0043025.inCtx { cellType := e_CL_0000100 }) e_GO_0005794
+  evidence := []
+/-- The cell body of a motor neurone holds many organelles -/
+def aqa_3_6_2_1_1_f11 : Statement where
+  id := "aqa-3.6.2.1-1.f11"
+  text := "The cell body of a motor neurone holds many organelles"
+  claim := .atLeast (e_GO_0043025.inCtx { cellType := e_CL_0000100 }) e_GO_0043227 100
+  evidence := []
+/-- A dendrite is an extension of a neurone -/
+def aqa_3_6_2_1_1_f12 : Statement where
+  id := "aqa-3.6.2.1-1.f12"
+  text := "A dendrite is an extension of a neurone"
+  claim := .rel Rel.isA e_GO_0030425 e_GO_0043005
+  evidence := []
+/-- A motor neurone's dendrites extend from its cell body -/
+def aqa_3_6_2_1_1_f13 : Statement where
+  id := "aqa-3.6.2.1-1.f13"
+  text := "A motor neurone's dendrites extend from its cell body"
+  claim := .rel ⟨.ro, 2220, false⟩ (e_GO_0030425.inCtx { cellType := e_CL_0000100 }) (e_GO_0043025.inCtx { cellType := e_CL_0000100 })
+  evidence := []
+/-- A motor neurone's dendrites are branched -/
+def aqa_3_6_2_1_1_f14 : Statement where
+  id := "aqa-3.6.2.1-1.f14"
+  text := "A motor neurone's dendrites are branched"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0030425.inCtx { cellType := e_CL_0000100 }) e_PATO_0000402
+  evidence := []
+/-- A motor neurone's dendrites are short -/
+def aqa_3_6_2_1_1_f15 : Statement where
+  id := "aqa-3.6.2.1-1.f15"
+  text := "A motor neurone's dendrites are short"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0030425.inCtx { cellType := e_CL_0000100 }) e_PATO_0000574
+  evidence := []
+/-- A motor neurone's dendrites are shorter than its axon -/
+def aqa_3_6_2_1_1_f16 : Statement where
+  id := "aqa-3.6.2.1-1.f16"
+  text := "A motor neurone's dendrites are shorter than its axon"
+  claim := .less (e_GO_0030425.inCtx { cellType := e_CL_0000100 }) (e_GO_0030424.inCtx { cellType := e_CL_0000100 }) e_PATO_0000122
+  evidence := []
+/-- A motor neurone's dendrites receive impulses from other neurones -/
+def aqa_3_6_2_1_1_f17 : Statement where
+  id := "aqa-3.6.2.1-1.f17"
+  text := "A motor neurone's dendrites receive impulses from other neurones"
+  claim := .rel Rel.capableOf (e_GO_0030425.inCtx { cellType := e_CL_0000100 }) e_BLN_reception_of_nerve_impulses_from_other_neurones
+  evidence := []
+/-- A motor neurone has a single axon -/
+def aqa_3_6_2_1_1_f18 : Statement where
+  id := "aqa-3.6.2.1-1.f18"
+  text := "A motor neurone has a single axon"
+  claim := .count e_CL_0000100 e_GO_0030424 1
+  evidence := []
+/-- An axon is an extension of a neurone -/
+def aqa_3_6_2_1_1_f19 : Statement where
+  id := "aqa-3.6.2.1-1.f19"
+  text := "An axon is an extension of a neurone"
+  claim := .rel Rel.isA e_GO_0030424 e_GO_0043005
+  evidence := []
+/-- A motor neurone's axon is a long thin fibre -/
+def aqa_3_6_2_1_1_f20 : Statement where
+  id := "aqa-3.6.2.1-1.f20"
+  text := "A motor neurone's axon is a long thin fibre"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0030424.inCtx { cellType := e_CL_0000100 }) e_BLN_shape_of_a_long_thin_fibre
+  evidence := []
+/-- A motor neurone's axon conducts impulses -/
+def aqa_3_6_2_1_1_f21 : Statement where
+  id := "aqa-3.6.2.1-1.f21"
+  text := "A motor neurone's axon conducts impulses"
+  claim := .rel Rel.capableOf (e_GO_0030424.inCtx { cellType := e_CL_0000100 }) e_BLN_conduction_of_a_nerve_impulse_along_an_axon
+  evidence := []
+/-- Conduction along a motor axon runs away from the cell body -/
+def aqa_3_6_2_1_1_f22 : Statement where
+  id := "aqa-3.6.2.1-1.f22"
+  text := "Conduction along a motor axon runs away from the cell body"
+  claim := .rel ⟨.ro, 2338, false⟩ (e_BLN_conduction_of_a_nerve_impulse_along_an_axon.inCtx { cellType := e_CL_0000100 }) e_GO_0043025
+  evidence := []
+/-- Conduction along a motor axon runs towards an effector -/
+def aqa_3_6_2_1_1_f23 : Statement where
+  id := "aqa-3.6.2.1-1.f23"
+  text := "Conduction along a motor axon runs towards an effector"
+  claim := .rel ⟨.ro, 2339, false⟩ (e_BLN_conduction_of_a_nerve_impulse_along_an_axon.inCtx { cellType := e_CL_0000100 }) e_BLN_effector
+  evidence := []
+/-- A myelinating Schwann cell can wrap round an axon many times -/
+def aqa_3_6_2_1_1_f24 : Statement where
+  id := "aqa-3.6.2.1-1.f24"
+  text := "A myelinating Schwann cell can wrap round an axon many times"
+  claim := .rel Rel.capableOf e_CL_0000218 e_BLN_wrapping_of_a_schwann_cell_around_an_axon
+  evidence := []
+/-- Outside the brain and spinal cord, a myelin sheath forms by a Schwann cell wrapping round the axon -/
+def aqa_3_6_2_1_1_f25 : Statement where
+  id := "aqa-3.6.2.1-1.f25"
+  text := "Outside the brain and spinal cord, a myelin sheath forms by a Schwann cell wrapping round the axon"
+  claim := .rel ⟨.ro, 2354, false⟩ (e_GO_0043209.inCtx { anatomy := e_UBERON_0000010 }) e_BLN_wrapping_of_a_schwann_cell_around_an_axon
+  evidence := []
+/-- Most of a myelinated motor axon is wrapped by Schwann cells -/
+def aqa_3_6_2_1_1_f26 : Statement where
+  id := "aqa-3.6.2.1-1.f26"
+  text := "Most of a myelinated motor axon is wrapped by Schwann cells"
+  claim := .quant .most (.rel Rel.surroundedBy (e_BLN_myelinated_axon.inCtx { cellType := e_CL_0000100 }) e_CL_0002573)
+  evidence := []
+/-- A myelinated axon is wrapped in a myelin sheath -/
+def aqa_3_6_2_1_1_f27 : Statement where
+  id := "aqa-3.6.2.1-1.f27"
+  text := "A myelinated axon is wrapped in a myelin sheath"
+  claim := .rel Rel.surroundedBy e_BLN_myelinated_axon e_GO_0043209
+  evidence := []
+/-- A myelin sheath has several membrane layers -/
+def aqa_3_6_2_1_1_f28 : Statement where
+  id := "aqa-3.6.2.1-1.f28"
+  text := "A myelin sheath has several membrane layers"
+  claim := .atLeast e_GO_0043209 e_BLN_layer_of_schwann_cell_membrane_in_a_myelin_sheath 2
+  evidence := []
+/-- Most myelin sheaths have many membrane layers -/
+def aqa_3_6_2_1_1_f29 : Statement where
+  id := "aqa-3.6.2.1-1.f29"
+  text := "Most myelin sheaths have many membrane layers"
+  claim := .quant .most (.atLeast e_GO_0043209 e_BLN_layer_of_schwann_cell_membrane_in_a_myelin_sheath 10)
+  evidence := []
+/-- A myelin sheath is mostly lipid -/
+def aqa_3_6_2_1_1_f30 : Statement where
+  id := "aqa-3.6.2.1-1.f30"
+  text := "A myelin sheath is mostly lipid"
+  claim := .rel ⟨.ro, 2473, false⟩ e_GO_0043209 e_CHEBI_18059
+  evidence := []
+/-- A myelin sheath insulates electrically -/
+def aqa_3_6_2_1_1_f31 : Statement where
+  id := "aqa-3.6.2.1-1.f31"
+  text := "A myelin sheath insulates electrically"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0043209 e_BLN_electrical_insulation
+  evidence := []
+/-- A node of Ranvier is a small gap in the myelin sheath -/
+def aqa_3_6_2_1_1_f32 : Statement where
+  id := "aqa-3.6.2.1-1.f32"
+  text := "A node of Ranvier is a small gap in the myelin sheath"
+  claim := .rel Rel.isA e_GO_0033268 e_BLN_gap_in_a_myelin_sheath
+  evidence := []
+/-- A node is much shorter than the myelinated stretch beside it -/
+def aqa_3_6_2_1_1_f33 : Statement where
+  id := "aqa-3.6.2.1-1.f33"
+  text := "A node is much shorter than the myelinated stretch beside it"
+  claim := .less e_GO_0033268 e_GO_0033269 e_PATO_0000122
+  evidence := []
+/-- A node lies between myelinated stretches -/
+def aqa_3_6_2_1_1_f34 : Statement where
+  id := "aqa-3.6.2.1-1.f34"
+  text := "A node lies between myelinated stretches"
+  claim := .rel ⟨.ro, 2220, false⟩ e_GO_0033268 e_GO_0033269
+  evidence := []
+/-- Most nodes of a motor neurone lie between neighbouring Schwann cells -/
+def aqa_3_6_2_1_1_f35 : Statement where
+  id := "aqa-3.6.2.1-1.f35"
+  text := "Most nodes of a motor neurone lie between neighbouring Schwann cells"
+  claim := .quant .most (.rel ⟨.ro, 2220, false⟩ (e_GO_0033268.inCtx { cellType := e_CL_0000100 }) e_CL_0002573)
+  evidence := []
+/-- At a node the axon membrane is present -/
+def aqa_3_6_2_1_1_f36 : Statement where
+  id := "aqa-3.6.2.1-1.f36"
+  text := "At a node the axon membrane is present"
+  claim := .rel Rel.hasPart e_GO_0033268 e_GO_0030673
+  evidence := []
+/-- At a node the axon membrane is not covered by myelin -/
+def aqa_3_6_2_1_1_f37 : Statement where
+  id := "aqa-3.6.2.1-1.f37"
+  text := "At a node the axon membrane is not covered by myelin"
+  claim := .notRel Rel.surroundedBy (e_GO_0030673.refine Rel.partOf e_GO_0033268) e_GO_0043209
+  evidence := []
+/-- At a node the axon membrane is exposed to the tissue fluid -/
+def aqa_3_6_2_1_1_f38 : Statement where
+  id := "aqa-3.6.2.1-1.f38"
+  text := "At a node the axon membrane is exposed to the tissue fluid"
+  claim := .rel ⟨.ro, 2220, false⟩ (e_GO_0030673.refine Rel.partOf e_GO_0033268) e_UBERON_0000913
+  evidence := []
+/-- Axon terminals are at the end of the axon -/
+def aqa_3_6_2_1_1_f39 : Statement where
+  id := "aqa-3.6.2.1-1.f39"
+  text := "Axon terminals are at the end of the axon"
+  claim := .rel Rel.partOf e_GO_0043679 e_GO_0030424
+  evidence := []
+/-- A motor neurone's axon terminals form synapses -/
+def aqa_3_6_2_1_1_f40 : Statement where
+  id := "aqa-3.6.2.1-1.f40"
+  text := "A motor neurone's axon terminals form synapses"
+  claim := .rel Rel.partOf (e_GO_0043679.inCtx { cellType := e_CL_0000100 }) e_GO_0045202
+  evidence := []
+/-- A motor neurone's axon terminals meet an effector -/
+def aqa_3_6_2_1_1_f41 : Statement where
+  id := "aqa-3.6.2.1-1.f41"
+  text := "A motor neurone's axon terminals meet an effector"
+  claim := .rel ⟨.ro, 2220, false⟩ (e_GO_0043679.inCtx { cellType := e_CL_0000100 }) e_BLN_effector
+  evidence := []
+/-- A neuromuscular junction is a synapse -/
+def aqa_3_6_2_1_1_f42 : Statement where
+  id := "aqa-3.6.2.1-1.f42"
+  text := "A neuromuscular junction is a synapse"
+  claim := .rel Rel.isA e_GO_0031594 e_GO_0045202
+  evidence := []
+/-- A neuromuscular junction includes an axon terminal -/
+def aqa_3_6_2_1_1_f43 : Statement where
+  id := "aqa-3.6.2.1-1.f43"
+  text := "A neuromuscular junction includes an axon terminal"
+  claim := .rel Rel.hasPart e_GO_0031594 e_GO_0043679
+  evidence := []
+/-- Most motor axon terminals form neuromuscular junctions -/
+def aqa_3_6_2_1_1_f44 : Statement where
+  id := "aqa-3.6.2.1-1.f44"
+  text := "Most motor axon terminals form neuromuscular junctions"
+  claim := .quant .most (.rel Rel.partOf (e_GO_0043679.inCtx { cellType := e_CL_0000100 }) e_GO_0031594)
+  evidence := []
+/-- At a neuromuscular junction the terminal meets a muscle fibre -/
+def aqa_3_6_2_1_1_f45 : Statement where
+  id := "aqa-3.6.2.1-1.f45"
+  text := "At a neuromuscular junction the terminal meets a muscle fibre"
+  claim := .rel ⟨.ro, 2220, false⟩ (e_GO_0043679.refine Rel.partOf e_GO_0031594) e_CL_0008002
+  evidence := []
+/-- At rest the inside of an axon is negative relative to the outside -/
+def aqa_3_6_2_1_2_f1 : Statement where
+  id := "aqa-3.6.2.1-2.f1"
+  text := "At rest the inside of an axon is negative relative to the outside"
+  claim := .less (e_GO_1904115.refine Rel.partOf e_BLN_axon_at_rest) e_UBERON_0000913 e_BLN_electric_potential
+  evidence := []
+/-- A resting axon membrane sits at about minus 70 mV -/
+def aqa_3_6_2_1_2_f2 : Statement where
+  id := "aqa-3.6.2.1-2.f2"
+  text := "A resting axon membrane sits at about minus 70 mV"
+  claim := .quant .most (.measure (e_GO_0030673.refine Rel.partOf e_BLN_axon_at_rest) e_PATO_0001462 (-80) (-60) "mV")
+  evidence := []
+/-- A resting axon membrane is polarised -/
+def aqa_3_6_2_1_2_f3 : Statement where
+  id := "aqa-3.6.2.1-2.f3"
+  text := "A resting axon membrane is polarised"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0030673.refine Rel.partOf e_BLN_axon_at_rest) e_BLN_polarisation_of_a_membrane_with_negative_inside
+  evidence := []
+/-- The axon membrane has sodium-potassium pumps -/
+def aqa_3_6_2_1_2_f4 : Statement where
+  id := "aqa-3.6.2.1-2.f4"
+  text := "The axon membrane has sodium-potassium pumps"
+  claim := .rel Rel.hasPart e_GO_0030673 e_GO_0005890
+  evidence := []
+/-- A pump cycle uses the pump -/
+def aqa_3_6_2_1_2_f5 : Statement where
+  id := "aqa-3.6.2.1-2.f5"
+  text := "A pump cycle uses the pump"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_one_cycle_of_the_sodium_potassium_pump e_GO_0005890
+  evidence := []
+/-- The sodium-potassium pump does active transport -/
+def aqa_3_6_2_1_2_f6 : Statement where
+  id := "aqa-3.6.2.1-2.f6"
+  text := "The sodium-potassium pump does active transport"
+  claim := .rel Rel.isA e_BLN_one_cycle_of_the_sodium_potassium_pump e_BLN_active_transport
+  evidence := []
+/-- The pump uses ATP -/
+def aqa_3_6_2_1_2_f7 : Statement where
+  id := "aqa-3.6.2.1-2.f7"
+  text := "The pump uses ATP"
+  claim := .rel Rel.hasInput e_BLN_one_cycle_of_the_sodium_potassium_pump e_CHEBI_15422
+  evidence := []
+/-- Each pump cycle uses one ATP -/
+def aqa_3_6_2_1_2_f8 : Statement where
+  id := "aqa-3.6.2.1-2.f8"
+  text := "Each pump cycle uses one ATP"
+  claim := .consumes e_BLN_one_cycle_of_the_sodium_potassium_pump e_CHEBI_15422 1
+  evidence := []
+/-- Each pump cycle moves three sodium ions out -/
+def aqa_3_6_2_1_2_f9 : Statement where
+  id := "aqa-3.6.2.1-2.f9"
+  text := "Each pump cycle moves three sodium ions out"
+  claim := .count e_BLN_one_cycle_of_the_sodium_potassium_pump e_BLN_transfer_of_one_sodium_ion_out_of_a_cell 3
+  evidence := []
+/-- Each pump cycle moves two potassium ions in -/
+def aqa_3_6_2_1_2_f10 : Statement where
+  id := "aqa-3.6.2.1-2.f10"
+  text := "Each pump cycle moves two potassium ions in"
+  claim := .count e_BLN_one_cycle_of_the_sodium_potassium_pump e_BLN_transfer_of_one_potassium_ion_into_a_cell 2
+  evidence := []
+/-- The pump builds the sodium gradient -/
+def aqa_3_6_2_1_2_f11 : Statement where
+  id := "aqa-3.6.2.1-2.f11"
+  text := "The pump builds the sodium gradient"
+  claim := .effect e_BLN_one_cycle_of_the_sodium_potassium_pump .pos (.phenotype e_BLN_na_gradient)
+  evidence := []
+/-- The pump builds the potassium gradient -/
+def aqa_3_6_2_1_2_f12 : Statement where
+  id := "aqa-3.6.2.1-2.f12"
+  text := "The pump builds the potassium gradient"
+  claim := .effect e_BLN_one_cycle_of_the_sodium_potassium_pump .pos (.phenotype e_BLN_concentration_gradient_of_potassium_ions)
+  evidence := []
+/-- The pump raises sodium outside -/
+def aqa_3_6_2_1_2_f13 : Statement where
+  id := "aqa-3.6.2.1-2.f13"
+  text := "The pump raises sodium outside"
+  claim := .effect e_BLN_one_cycle_of_the_sodium_potassium_pump .pos (.amount (e_CHEBI_29101.inCtx { anatomy := e_UBERON_0000913 }))
+  evidence := []
+/-- The pump raises potassium inside the axon -/
+def aqa_3_6_2_1_2_f14 : Statement where
+  id := "aqa-3.6.2.1-2.f14"
+  text := "The pump raises potassium inside the axon"
+  claim := .effect e_BLN_one_cycle_of_the_sodium_potassium_pump .pos (.amount (e_CHEBI_29103.inCtx { component := e_GO_1904115 }))
+  evidence := []
+/-- Sodium is more concentrated outside the axon -/
+def aqa_3_6_2_1_2_f15 : Statement where
+  id := "aqa-3.6.2.1-2.f15"
+  text := "Sodium is more concentrated outside the axon"
+  claim := .less (e_CHEBI_29101.inCtx { component := e_GO_1904115 }) (e_CHEBI_29101.inCtx { anatomy := e_UBERON_0000913 }) e_PATO_0000033
+  evidence := []
+/-- Potassium is more concentrated inside the axon -/
+def aqa_3_6_2_1_2_f16 : Statement where
+  id := "aqa-3.6.2.1-2.f16"
+  text := "Potassium is more concentrated inside the axon"
+  claim := .less (e_CHEBI_29103.inCtx { anatomy := e_UBERON_0000913 }) (e_CHEBI_29103.inCtx { component := e_GO_1904115 }) e_PATO_0000033
+  evidence := []
+/-- At rest the axon membrane lets potassium through more readily than sodium -/
+def aqa_3_6_2_1_2_f17 : Statement where
+  id := "aqa-3.6.2.1-2.f17"
+  text := "At rest the axon membrane lets potassium through more readily than sodium"
+  claim := .less e_BLN_permeability_of_a_resting_axon_membrane_to_sodium_ions e_BLN_permeability_of_a_resting_axon_membrane_to_potassium_ions e_BLN_magnitude
+  evidence := []
+/-- At rest more potassium channels are open than sodium channels -/
+def aqa_3_6_2_1_2_f18 : Statement where
+  id := "aqa-3.6.2.1-2.f18"
+  text := "At rest more potassium channels are open than sodium channels"
+  claim := .less e_BLN_number_of_open_sodium_ion_channels_in_a_resting_axon_membrane e_BLN_number_of_open_potassium_ion_channels_in_a_resting_axon_membrane e_BLN_magnitude
+  evidence := []
+/-- More open potassium channels make the membrane more permeable to potassium -/
+def aqa_3_6_2_1_2_f19 : Statement where
+  id := "aqa-3.6.2.1-2.f19"
+  text := "More open potassium channels make the membrane more permeable to potassium"
+  claim := .effect e_BLN_number_of_open_potassium_ion_channels_in_a_resting_axon_membrane .pos (.phenotype e_BLN_permeability_of_a_resting_axon_membrane_to_potassium_ions)
+  evidence := []
+/-- More open sodium channels make the membrane more permeable to sodium -/
+def aqa_3_6_2_1_2_f20 : Statement where
+  id := "aqa-3.6.2.1-2.f20"
+  text := "More open sodium channels make the membrane more permeable to sodium"
+  claim := .effect e_BLN_number_of_open_sodium_ion_channels_in_a_resting_axon_membrane .pos (.phenotype e_BLN_permeability_of_a_resting_axon_membrane_to_sodium_ions)
+  evidence := []
+/-- Potassium leaving is diffusion -/
+def aqa_3_6_2_1_2_f21 : Statement where
+  id := "aqa-3.6.2.1-2.f21"
+  text := "Potassium leaving is diffusion"
+  claim := .rel Rel.isA e_BLN_diffusion_of_potassium_ions_out_of_a_cell_down_their_gradient e_BLN_ion_diffusion
+  evidence := []
+/-- Sodium entering is diffusion -/
+def aqa_3_6_2_1_2_f22 : Statement where
+  id := "aqa-3.6.2.1-2.f22"
+  text := "Sodium entering is diffusion"
+  claim := .rel Rel.isA e_BLN_na_downhill_entry e_BLN_ion_diffusion
+  evidence := []
+/-- In a resting axon potassium diffuses from inside -/
+def aqa_3_6_2_1_2_f23 : Statement where
+  id := "aqa-3.6.2.1-2.f23"
+  text := "In a resting axon potassium diffuses from inside"
+  claim := .rel ⟨.ro, 2338, false⟩ (e_BLN_diffusion_of_potassium_ions_out_of_a_cell_down_their_gradient.inCtx { component := e_BLN_axon_at_rest }) e_GO_1904115
+  evidence := []
+/-- to outside -/
+def aqa_3_6_2_1_2_f24 : Statement where
+  id := "aqa-3.6.2.1-2.f24"
+  text := "to outside"
+  claim := .rel ⟨.ro, 2339, false⟩ (e_BLN_diffusion_of_potassium_ions_out_of_a_cell_down_their_gradient.inCtx { component := e_BLN_axon_at_rest }) e_UBERON_0000913
+  evidence := []
+/-- The potassium gradient drives potassium out -/
+def aqa_3_6_2_1_2_f25 : Statement where
+  id := "aqa-3.6.2.1-2.f25"
+  text := "The potassium gradient drives potassium out"
+  claim := .effect e_BLN_concentration_gradient_of_potassium_ions .pos (.process e_BLN_diffusion_of_potassium_ions_out_of_a_cell_down_their_gradient)
+  evidence := []
+/-- While the resting potential is set up, sodium diffuses in more slowly than potassium diffuses out -/
+def aqa_3_6_2_1_2_f26 : Statement where
+  id := "aqa-3.6.2.1-2.f26"
+  text := "While the resting potential is set up, sodium diffuses in more slowly than potassium diffuses out"
+  claim := .less (e_BLN_na_downhill_entry.inCtx { stage := e_BLN_establishment_of_a_resting_membrane_potential }) (e_BLN_diffusion_of_potassium_ions_out_of_a_cell_down_their_gradient.inCtx { stage := e_BLN_establishment_of_a_resting_membrane_potential }) e_BLN_rate_of_ion_movement_across_a_membrane
+  evidence := []
+/-- While the resting potential is set up, more positive ions leave than enter -/
+def aqa_3_6_2_1_2_f27 : Statement where
+  id := "aqa-3.6.2.1-2.f27"
+  text := "While the resting potential is set up, more positive ions leave than enter"
+  claim := .less (e_BLN_entry_of_positive_ions_into_a_cell.inCtx { stage := e_BLN_establishment_of_a_resting_membrane_potential }) (e_BLN_exit_of_positive_ions_from_a_cell.inCtx { stage := e_BLN_establishment_of_a_resting_membrane_potential }) e_BLN_rate_of_ion_movement_across_a_membrane
+  evidence := []
+/-- Net loss of positive ions is part of setting up the resting potential -/
+def aqa_3_6_2_1_2_f28 : Statement where
+  id := "aqa-3.6.2.1-2.f28"
+  text := "Net loss of positive ions is part of setting up the resting potential"
+  claim := .rel Rel.partOf e_BLN_net_loss_of_positive_ions_from_a_cell e_BLN_establishment_of_a_resting_membrane_potential
+  evidence := []
+/-- The pump adds to the net loss of positive ions -/
+def aqa_3_6_2_1_2_f29 : Statement where
+  id := "aqa-3.6.2.1-2.f29"
+  text := "The pump adds to the net loss of positive ions"
+  claim := .effect e_BLN_one_cycle_of_the_sodium_potassium_pump .pos (.process e_BLN_net_loss_of_positive_ions_from_a_cell)
+  evidence := []
+/-- Potassium diffusing out adds to the net loss of positive ions -/
+def aqa_3_6_2_1_2_f30 : Statement where
+  id := "aqa-3.6.2.1-2.f30"
+  text := "Potassium diffusing out adds to the net loss of positive ions"
+  claim := .effect e_BLN_diffusion_of_potassium_ions_out_of_a_cell_down_their_gradient .pos (.process e_BLN_net_loss_of_positive_ions_from_a_cell)
+  evidence := []
+/-- The net loss of positive ions polarises the membrane, negative inside -/
+def aqa_3_6_2_1_2_f31 : Statement where
+  id := "aqa-3.6.2.1-2.f31"
+  text := "The net loss of positive ions polarises the membrane, negative inside"
+  claim := .effect e_BLN_net_loss_of_positive_ions_from_a_cell .pos (.phenotype e_BLN_polarisation_of_a_membrane_with_negative_inside)
+  evidence := []
+/-- The negative inside attracts potassium ions back -/
+def aqa_3_6_2_1_2_f32 : Statement where
+  id := "aqa-3.6.2.1-2.f32"
+  text := "The negative inside attracts potassium ions back"
+  claim := .effect e_BLN_polarisation_of_a_membrane_with_negative_inside .pos (.process e_BLN_electrical_attraction_of_potassium_ions_back_into_an_axon)
+  evidence := []
+/-- That attraction holds back potassium diffusing out -/
+def aqa_3_6_2_1_2_f33 : Statement where
+  id := "aqa-3.6.2.1-2.f33"
+  text := "That attraction holds back potassium diffusing out"
+  claim := .effect e_BLN_electrical_attraction_of_potassium_ions_back_into_an_axon .neg (.process e_BLN_diffusion_of_potassium_ions_out_of_a_cell_down_their_gradient)
+  evidence := []
+/-- The potassium electrochemical gradient depends on the concentration gradient -/
+def aqa_3_6_2_1_2_f34 : Statement where
+  id := "aqa-3.6.2.1-2.f34"
+  text := "The potassium electrochemical gradient depends on the concentration gradient"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_electrochemical_gradient_of_potassium_ions_across_a_membrane e_BLN_concentration_gradient_of_potassium_ions
+  evidence := []
+/-- and on the charge across the membrane -/
+def aqa_3_6_2_1_2_f35 : Statement where
+  id := "aqa-3.6.2.1-2.f35"
+  text := "and on the charge across the membrane"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_electrochemical_gradient_of_potassium_ions_across_a_membrane e_BLN_polarisation_of_a_membrane_with_negative_inside
+  evidence := []
+/-- The electrochemical gradient keeps the resting potential steady -/
+def aqa_3_6_2_1_2_f36 : Statement where
+  id := "aqa-3.6.2.1-2.f36"
+  text := "The electrochemical gradient keeps the resting potential steady"
+  claim := .effect e_BLN_electrochemical_gradient_of_potassium_ions_across_a_membrane .pos (.process e_BLN_maintenance_of_a_steady_resting_membrane_potential)
+  evidence := []
+/-- The pump keeps the resting potential steady -/
+def aqa_3_6_2_1_2_f37 : Statement where
+  id := "aqa-3.6.2.1-2.f37"
+  text := "The pump keeps the resting potential steady"
+  claim := .effect e_BLN_one_cycle_of_the_sodium_potassium_pump .pos (.process e_BLN_maintenance_of_a_steady_resting_membrane_potential)
+  evidence := []
+/-- A stimulus at a neurone usually opens sodium ion channels -/
+def aqa_3_6_2_1_4_f1 : Statement where
+  id := "aqa-3.6.2.1-4.f1"
+  text := "A stimulus at a neurone usually opens sodium ion channels"
+  claim := .quant .most (.effect e_GO_0051606 .pos (.process e_BLN_na_channel_opening))
+  evidence := []
+/-- Open sodium channels let sodium ions diffuse into the cell -/
+def aqa_3_6_2_1_4_f2 : Statement where
+  id := "aqa-3.6.2.1-4.f2"
+  text := "Open sodium channels let sodium ions diffuse into the cell"
+  claim := .effect e_BLN_na_channel_opening .pos (.process e_BLN_na_downhill_entry)
+  evidence := []
+/-- Sodium ions diffusing in depolarise the membrane -/
+def aqa_3_6_2_1_4_f3 : Statement where
+  id := "aqa-3.6.2.1-4.f3"
+  text := "Sodium ions diffusing in depolarise the membrane"
+  claim := .effect e_BLN_na_downhill_entry .pos (.process e_GO_0051899)
+  evidence := []
+/-- Depolarisation to threshold opens more voltage-gated sodium channels -/
+def aqa_3_6_2_1_4_f4 : Statement where
+  id := "aqa-3.6.2.1-4.f4"
+  text := "Depolarisation to threshold opens more voltage-gated sodium channels"
+  claim := .effect e_BLN_threshold_depol .pos (.process e_BLN_vg_na_opening)
+  evidence := []
+/-- Opening voltage-gated sodium channels is opening sodium channels -/
+def aqa_3_6_2_1_4_f5 : Statement where
+  id := "aqa-3.6.2.1-4.f5"
+  text := "Opening voltage-gated sodium channels is opening sodium channels"
+  claim := .rel Rel.isA e_BLN_vg_na_opening e_BLN_na_channel_opening
+  evidence := []
+/-- Voltage-gated sodium channels mostly close after the peak -/
+def aqa_3_6_2_1_4_f6 : Statement where
+  id := "aqa-3.6.2.1-4.f6"
+  text := "Voltage-gated sodium channels mostly close after the peak"
+  claim := .quant .most (.rel Rel.precededBy e_BLN_na_channel_closing e_BLN_ap_peak)
+  evidence := []
+/-- Most voltage-gated potassium channel opening comes after the peak -/
+def aqa_3_6_2_1_4_f7 : Statement where
+  id := "aqa-3.6.2.1-4.f7"
+  text := "Most voltage-gated potassium channel opening comes after the peak"
+  claim := .quant .most (.rel Rel.precededBy e_BLN_k_channel_opening e_BLN_ap_peak)
+  evidence := []
+/-- Closing sodium channels stops sodium entry -/
+def aqa_3_6_2_1_4_f8 : Statement where
+  id := "aqa-3.6.2.1-4.f8"
+  text := "Closing sodium channels stops sodium entry"
+  claim := .effect e_BLN_na_channel_closing .neg (.process e_BLN_na_downhill_entry)
+  evidence := []
+/-- Open potassium channels let potassium ions diffuse out -/
+def aqa_3_6_2_1_4_f9 : Statement where
+  id := "aqa-3.6.2.1-4.f9"
+  text := "Open potassium channels let potassium ions diffuse out"
+  claim := .effect e_BLN_k_channel_opening .pos (.process e_BLN_k_efflux)
+  evidence := []
+/-- Potassium ions diffusing out repolarise the membrane -/
+def aqa_3_6_2_1_4_f10 : Statement where
+  id := "aqa-3.6.2.1-4.f10"
+  text := "Potassium ions diffusing out repolarise the membrane"
+  claim := .effect e_BLN_k_efflux .pos (.process e_GO_0086009)
+  evidence := []
+/-- An action potential includes a repolarisation -/
+def aqa_3_6_2_1_4_f11 : Statement where
+  id := "aqa-3.6.2.1-4.f11"
+  text := "An action potential includes a repolarisation"
+  claim := .rel Rel.hasPart e_GO_0001508 e_GO_0086009
+  evidence := []
+/-- Local currents arise from sodium ions that have entered -/
+def aqa_3_6_2_1_4_f12 : Statement where
+  id := "aqa-3.6.2.1-4.f12"
+  text := "Local currents arise from sodium ions that have entered"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_local_current e_BLN_na_downhill_entry
+  evidence := []
+/-- Local currents depolarise the next region of membrane to threshold -/
+def aqa_3_6_2_1_4_f13 : Statement where
+  id := "aqa-3.6.2.1-4.f13"
+  text := "Local currents depolarise the next region of membrane to threshold"
+  claim := .effect e_BLN_local_current .pos (.process e_BLN_next_region_depol)
+  evidence := []
+/-- That is a depolarisation to threshold -/
+def aqa_3_6_2_1_4_f14 : Statement where
+  id := "aqa-3.6.2.1-4.f14"
+  text := "That is a depolarisation to threshold"
+  claim := .rel Rel.isA e_BLN_next_region_depol e_BLN_threshold_depol
+  evidence := []
+/-- Reaching threshold there gives an action potential there -/
+def aqa_3_6_2_1_4_f15 : Statement where
+  id := "aqa-3.6.2.1-4.f15"
+  text := "Reaching threshold there gives an action potential there"
+  claim := .effect e_BLN_next_region_depol .pos (.process e_BLN_next_region_ap)
+  evidence := []
+/-- That is an action potential -/
+def aqa_3_6_2_1_4_f16 : Statement where
+  id := "aqa-3.6.2.1-4.f16"
+  text := "That is an action potential"
+  claim := .rel Rel.isA e_BLN_next_region_ap e_GO_0001508
+  evidence := []
+/-- Local currents propagate the action potential by depolarising the next region -/
+def aqa_3_6_2_1_4_f17 : Statement where
+  id := "aqa-3.6.2.1-4.f17"
+  text := "Local currents propagate the action potential by depolarising the next region"
+  claim := .mediatedBy e_BLN_local_current .pos (.process e_BLN_ap_propagation) (.process e_BLN_next_region_depol)
+  evidence := []
+/-- Continuous conduction happens in a non-myelinated axon -/
+def aqa_3_6_2_1_4_f18 : Statement where
+  id := "aqa-3.6.2.1-4.f18"
+  text := "Continuous conduction happens in a non-myelinated axon"
+  claim := .rel Rel.occursIn e_BLN_continuous_conduction e_BLN_nonmyelinated_axon
+  evidence := []
+/-- It consists of a wave of depolarisation along the whole membrane -/
+def aqa_3_6_2_1_4_f19 : Statement where
+  id := "aqa-3.6.2.1-4.f19"
+  text := "It consists of a wave of depolarisation along the whole membrane"
+  claim := .rel Rel.hasPart e_BLN_continuous_conduction e_BLN_depol_wave
+  evidence := []
+/-- The wave runs along a non-myelinated axon -/
+def aqa_3_6_2_1_4_f20 : Statement where
+  id := "aqa-3.6.2.1-4.f20"
+  text := "The wave runs along a non-myelinated axon"
+  claim := .rel Rel.occursIn e_BLN_depol_wave e_BLN_nonmyelinated_axon
+  evidence := []
+/-- No saltatory conduction in a non-myelinated axon -/
+def aqa_3_6_2_1_4_f21 : Statement where
+  id := "aqa-3.6.2.1-4.f21"
+  text := "No saltatory conduction in a non-myelinated axon"
+  claim := .notRel Rel.occursIn e_BLN_saltatory e_BLN_nonmyelinated_axon
+  evidence := []
+/-- The membrane behind an action potential is in its refractory period -/
+def aqa_3_6_2_1_4_f22 : Statement where
+  id := "aqa-3.6.2.1-4.f22"
+  text := "The membrane behind an action potential is in its refractory period"
+  claim := .rel Rel.occursIn e_BLN_refractory_period e_BLN_trailing_membrane
+  evidence := []
+/-- The membrane just behind an action potential cannot fire another -/
+def aqa_3_6_2_1_4_f23 : Statement where
+  id := "aqa-3.6.2.1-4.f23"
+  text := "The membrane just behind an action potential cannot fire another"
+  claim := .notRel Rel.capableOf e_BLN_trailing_membrane e_GO_0001508
+  evidence := []
+/-- An action potential travels one way along the axon -/
+def aqa_3_6_2_1_4_f24 : Statement where
+  id := "aqa-3.6.2.1-4.f24"
+  text := "An action potential travels one way along the axon"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_ap_propagation e_BLN_one_way_travel
+  evidence := []
+/-- One-way travel is due to the refractory period -/
+def aqa_3_6_2_1_4_f25 : Statement where
+  id := "aqa-3.6.2.1-4.f25"
+  text := "One-way travel is due to the refractory period"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_one_way_travel e_BLN_refractory_period
+  evidence := []
+/-- The refractory period keeps action potentials separate -/
+def aqa_3_6_2_1_4_f26 : Statement where
+  id := "aqa-3.6.2.1-4.f26"
+  text := "The refractory period keeps action potentials separate"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_ap_separation e_BLN_refractory_period
+  evidence := []
+/-- Successive action potentials do not overlap -/
+def aqa_3_6_2_1_4_f27 : Statement where
+  id := "aqa-3.6.2.1-4.f27"
+  text := "Successive action potentials do not overlap"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_successive_aps e_BLN_non_overlapping
+  evidence := []
+/-- A peripheral myelin sheath is a myelin sheath -/
+def aqa_3_6_2_1_4_f28 : Statement where
+  id := "aqa-3.6.2.1-4.f28"
+  text := "A peripheral myelin sheath is a myelin sheath"
+  claim := .rel Rel.isA e_BLN_pns_myelin_sheath e_GO_0043209
+  evidence := []
+/-- A peripheral myelin sheath is formed by Schwann cells -/
+def aqa_3_6_2_1_4_f29 : Statement where
+  id := "aqa-3.6.2.1-4.f29"
+  text := "A peripheral myelin sheath is formed by Schwann cells"
+  claim := .rel Rel.partOf e_BLN_pns_myelin_sheath e_CL_0002573
+  evidence := []
+/-- A myelin sheath insulates the axon electrically -/
+def aqa_3_6_2_1_4_f30 : Statement where
+  id := "aqa-3.6.2.1-4.f30"
+  text := "A myelin sheath insulates the axon electrically"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0043209 e_BLN_electrical_insulation
+  evidence := []
+/-- In a myelinated axon depolarisation happens at the nodes -/
+def aqa_3_6_2_1_4_f31 : Statement where
+  id := "aqa-3.6.2.1-4.f31"
+  text := "In a myelinated axon depolarisation happens at the nodes"
+  claim := .rel Rel.occursIn (e_BLN_ap_depolarisation.inCtx { component := e_BLN_myelinated_axon }) e_GO_0033268
+  evidence := []
+/-- It does not happen in the myelinated stretches -/
+def aqa_3_6_2_1_4_f32 : Statement where
+  id := "aqa-3.6.2.1-4.f32"
+  text := "It does not happen in the myelinated stretches"
+  claim := .notRel Rel.occursIn (e_BLN_ap_depolarisation.inCtx { component := e_BLN_myelinated_axon }) e_GO_0033269
+  evidence := []
+/-- A peripheral node lies in the gap between Schwann cells -/
+def aqa_3_6_2_1_4_f33 : Statement where
+  id := "aqa-3.6.2.1-4.f33"
+  text := "A peripheral node lies in the gap between Schwann cells"
+  claim := .rel Rel.locatedIn (e_GO_0033268.inCtx { anatomy := e_UBERON_0000010 }) e_BLN_schwann_cell_gap
+  evidence := []
+/-- Saltatory conduction is the action potential jumping node to node -/
+def aqa_3_6_2_1_4_f34 : Statement where
+  id := "aqa-3.6.2.1-4.f34"
+  text := "Saltatory conduction is the action potential jumping node to node"
+  claim := .rel Rel.isA e_BLN_saltatory e_BLN_node_to_node_jump
+  evidence := []
+/-- Jumping node to node is called saltatory conduction -/
+def aqa_3_6_2_1_4_f35 : Statement where
+  id := "aqa-3.6.2.1-4.f35"
+  text := "Jumping node to node is called saltatory conduction"
+  claim := .rel Rel.isA e_BLN_node_to_node_jump e_BLN_saltatory
+  evidence := []
+/-- The jumping happens in a myelinated axon -/
+def aqa_3_6_2_1_4_f36 : Statement where
+  id := "aqa-3.6.2.1-4.f36"
+  text := "The jumping happens in a myelinated axon"
+  claim := .rel Rel.occursIn e_BLN_node_to_node_jump e_BLN_myelinated_axon
+  evidence := []
+/-- At matched axon diameter, saltatory conduction is faster than non-myelinated conduction -/
+def aqa_3_6_2_1_4_f37 : Statement where
+  id := "aqa-3.6.2.1-4.f37"
+  text := "At matched axon diameter, saltatory conduction is faster than non-myelinated conduction"
+  claim := .less e_BLN_continuous_conduction e_BLN_saltatory e_BLN_speed_equal_diameter
+  evidence := []
+/-- Conduction along a non-myelinated axon is propagation of action potentials -/
+def aqa_3_6_2_1_4_f38 : Statement where
+  id := "aqa-3.6.2.1-4.f38"
+  text := "Conduction along a non-myelinated axon is propagation of action potentials"
+  claim := .rel Rel.isA e_BLN_continuous_conduction e_BLN_ap_propagation
+  evidence := []
+/-- Saltatory conduction is propagation of action potentials -/
+def aqa_3_6_2_1_4_f39 : Statement where
+  id := "aqa-3.6.2.1-4.f39"
+  text := "Saltatory conduction is propagation of action potentials"
+  claim := .rel Rel.isA e_BLN_saltatory e_BLN_ap_propagation
+  evidence := []
+/-- The refractory period follows an action potential -/
+def aqa_3_6_2_1_5_f1 : Statement where
+  id := "aqa-3.6.2.1-5.f1"
+  text := "The refractory period follows an action potential"
+  claim := .rel Rel.precededBy e_BLN_refractory_period e_GO_0001508
+  evidence := []
+/-- The refractory period usually lasts a few milliseconds -/
+def aqa_3_6_2_1_5_f2 : Statement where
+  id := "aqa-3.6.2.1-5.f2"
+  text := "The refractory period usually lasts a few milliseconds"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_refractory_period e_BLN_short_duration)
+  evidence := []
+/-- The refractory period includes an absolute refractory period -/
+def aqa_3_6_2_1_5_f3 : Statement where
+  id := "aqa-3.6.2.1-5.f3"
+  text := "The refractory period includes an absolute refractory period"
+  claim := .rel Rel.hasPart e_BLN_refractory_period e_BLN_abs_refractory
+  evidence := []
+/-- In the absolute refractory period the axon membrane cannot make another action potential -/
+def aqa_3_6_2_1_5_f4 : Statement where
+  id := "aqa-3.6.2.1-5.f4"
+  text := "In the absolute refractory period the axon membrane cannot make another action potential"
+  claim := .notRel Rel.capableOf (e_GO_0030673.inCtx { stage := e_BLN_abs_refractory }) e_GO_0001508
+  evidence := []
+/-- The refractory period hinders a new action potential -/
+def aqa_3_6_2_1_5_f5 : Statement where
+  id := "aqa-3.6.2.1-5.f5"
+  text := "The refractory period hinders a new action potential"
+  claim := .effect e_BLN_refractory_period .neg (.process e_GO_0001508)
+  evidence := []
+/-- In the absolute refractory period the voltage-gated sodium channels cannot open -/
+def aqa_3_6_2_1_5_f6 : Statement where
+  id := "aqa-3.6.2.1-5.f6"
+  text := "In the absolute refractory period the voltage-gated sodium channels cannot open"
+  claim := .notRel Rel.capableOf (e_GO_0001518.inCtx { stage := e_BLN_abs_refractory }) e_BLN_vg_na_opening
+  evidence := []
+/-- It blocks a new action potential by keeping sodium channels from opening -/
+def aqa_3_6_2_1_5_f7 : Statement where
+  id := "aqa-3.6.2.1-5.f7"
+  text := "It blocks a new action potential by keeping sodium channels from opening"
+  claim := .mediatedBy e_BLN_abs_refractory .neg (.process e_GO_0001508) (.process e_BLN_vg_na_opening)
+  evidence := []
+/-- The refractory period sets a minimum time between action potentials -/
+def aqa_3_6_2_1_5_f8 : Statement where
+  id := "aqa-3.6.2.1-5.f8"
+  text := "The refractory period sets a minimum time between action potentials"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_min_ap_interval e_BLN_refractory_period
+  evidence := []
+/-- A longer refractory period lengthens that minimum time -/
+def aqa_3_6_2_1_5_f9 : Statement where
+  id := "aqa-3.6.2.1-5.f9"
+  text := "A longer refractory period lengthens that minimum time"
+  claim := .effect e_BLN_refractory_duration .pos (.phenotype e_BLN_min_ap_interval)
+  evidence := []
+/-- A longer minimum interval lowers the highest impulse frequency -/
+def aqa_3_6_2_1_5_f10 : Statement where
+  id := "aqa-3.6.2.1-5.f10"
+  text := "A longer minimum interval lowers the highest impulse frequency"
+  claim := .effect e_BLN_min_ap_interval .neg (.phenotype e_BLN_max_ap_frequency)
+  evidence := []
+/-- The refractory period limits how many impulses per second -/
+def aqa_3_6_2_1_5_f11 : Statement where
+  id := "aqa-3.6.2.1-5.f11"
+  text := "The refractory period limits how many impulses per second"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_max_ap_frequency e_BLN_refractory_period
+  evidence := []
+/-- The insulating sheath keeps depolarisation out of the myelinated stretches -/
+def aqa_3_6_2_1_4_f40 : Statement where
+  id := "aqa-3.6.2.1-4.f40"
+  text := "The insulating sheath keeps depolarisation out of the myelinated stretches"
+  claim := .effect e_GO_0043209 .neg (.process (e_BLN_ap_depolarisation.inCtx { component := e_GO_0033269 }))
+  evidence := []
+/-- In the absolute refractory period the voltage-gated sodium channels are shut by inactivation -/
+def aqa_3_6_2_1_5_f12 : Statement where
+  id := "aqa-3.6.2.1-5.f12"
+  text := "In the absolute refractory period the voltage-gated sodium channels are shut by inactivation"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0001518.inCtx { stage := e_BLN_abs_refractory }) e_BLN_inactivated_channel
+  evidence := []
+/-- A synapse is a junction between cells -/
+def aqa_3_6_2_2_1_f1 : Statement where
+  id := "aqa-3.6.2.2-1.f1"
+  text := "A synapse is a junction between cells"
+  claim := .rel Rel.isA e_GO_0045202 e_GO_0030054
+  evidence := []
+/-- Most synapses join two neurones -/
+def aqa_3_6_2_2_1_f2 : Statement where
+  id := "aqa-3.6.2.2-1.f2"
+  text := "Most synapses join two neurones"
+  claim := .quant .most (.rel Rel.isA e_GO_0045202 e_BLN_synapse_between_two_neurones)
+  evidence := []
+/-- A synapse between two neurones is a synapse -/
+def aqa_3_6_2_2_1_f3 : Statement where
+  id := "aqa-3.6.2.2-1.f3"
+  text := "A synapse between two neurones is a synapse"
+  claim := .rel Rel.isA e_BLN_synapse_between_two_neurones e_GO_0045202
+  evidence := []
+/-- Most synapses are chemical -/
+def aqa_3_6_2_2_1_f4 : Statement where
+  id := "aqa-3.6.2.2-1.f4"
+  text := "Most synapses are chemical"
+  claim := .quant .most (.rel Rel.isA e_GO_0045202 e_BLN_chemical_synapse)
+  evidence := []
+/-- Most chemical synapses have a presynaptic knob -/
+def aqa_3_6_2_2_1_f5 : Statement where
+  id := "aqa-3.6.2.2-1.f5"
+  text := "Most chemical synapses have a presynaptic knob"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_chemical_synapse e_BLN_presynaptic_knob)
+  evidence := []
+/-- A chemical synapse has a synaptic cleft -/
+def aqa_3_6_2_2_1_f6 : Statement where
+  id := "aqa-3.6.2.2-1.f6"
+  text := "A chemical synapse has a synaptic cleft"
+  claim := .rel Rel.hasPart e_BLN_chemical_synapse e_GO_0043083
+  evidence := []
+/-- A chemical synapse has a postsynaptic membrane -/
+def aqa_3_6_2_2_1_f7 : Statement where
+  id := "aqa-3.6.2.2-1.f7"
+  text := "A chemical synapse has a postsynaptic membrane"
+  claim := .rel Rel.hasPart e_BLN_chemical_synapse e_GO_0045211
+  evidence := []
+/-- A chemical synapse has a presynaptic membrane -/
+def aqa_3_6_2_2_1_f8 : Statement where
+  id := "aqa-3.6.2.2-1.f8"
+  text := "A chemical synapse has a presynaptic membrane"
+  claim := .rel Rel.hasPart e_BLN_chemical_synapse e_GO_0042734
+  evidence := []
+/-- The cleft of most synapses between neurones is about 20 nm wide -/
+def aqa_3_6_2_2_1_f9 : Statement where
+  id := "aqa-3.6.2.2-1.f9"
+  text := "The cleft of most synapses between neurones is about 20 nm wide"
+  claim := .quant .most (.measure (e_GO_0043083.inCtx { component := e_BLN_synapse_between_two_neurones }) e_PATO_0000921 15 25 "nm")
+  evidence := []
+/-- Some presynaptic knobs hold many mitochondria -/
+def aqa_3_6_2_2_1_f10 : Statement where
+  id := "aqa-3.6.2.2-1.f10"
+  text := "Some presynaptic knobs hold many mitochondria"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_BLN_presynaptic_knob e_BLN_many_mitochondria)
+  evidence := []
+/-- A motor neurone's presynaptic knob holds many mitochondria -/
+def aqa_3_6_2_2_1_f11 : Statement where
+  id := "aqa-3.6.2.2-1.f11"
+  text := "A motor neurone's presynaptic knob holds many mitochondria"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_presynaptic_knob.inCtx { cellType := e_CL_0000100 }) e_BLN_many_mitochondria
+  evidence := []
+/-- Mitochondria in the knob make ATP -/
+def aqa_3_6_2_2_1_f12 : Statement where
+  id := "aqa-3.6.2.2-1.f12"
+  text := "Mitochondria in the knob make ATP"
+  claim := .rel Rel.capableOf (e_GO_0005739.inCtx { component := e_BLN_presynaptic_knob }) e_GO_0042776
+  evidence := []
+/-- The presynaptic knob of a chemical synapse holds synaptic vesicles -/
+def aqa_3_6_2_2_1_f13 : Statement where
+  id := "aqa-3.6.2.2-1.f13"
+  text := "The presynaptic knob of a chemical synapse holds synaptic vesicles"
+  claim := .rel Rel.hasPart (e_BLN_presynaptic_knob.inCtx { component := e_BLN_chemical_synapse }) e_GO_0008021
+  evidence := []
+/-- It holds many of them -/
+def aqa_3_6_2_2_1_f14 : Statement where
+  id := "aqa-3.6.2.2-1.f14"
+  text := "It holds many of them"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_presynaptic_knob.inCtx { component := e_BLN_chemical_synapse }) e_BLN_having_many_synaptic_vesicles
+  evidence := []
+/-- A synaptic vesicle in the knob holds neurotransmitter -/
+def aqa_3_6_2_2_1_f15 : Statement where
+  id := "aqa-3.6.2.2-1.f15"
+  text := "A synaptic vesicle in the knob holds neurotransmitter"
+  claim := .rel Rel.hasPart (e_GO_0008021.inCtx { component := e_BLN_presynaptic_knob }) e_CHEBI_25512
+  evidence := []
+/-- The presynaptic membrane has voltage-gated calcium ion channels -/
+def aqa_3_6_2_2_1_f16 : Statement where
+  id := "aqa-3.6.2.2-1.f16"
+  text := "The presynaptic membrane has voltage-gated calcium ion channels"
+  claim := .rel Rel.hasPart (e_GO_0042734.inCtx { component := e_BLN_chemical_synapse }) e_BLN_presynaptic_voltage_gated_calcium_ion_channel
+  evidence := []
+/-- Those channels can open -/
+def aqa_3_6_2_2_1_f17 : Statement where
+  id := "aqa-3.6.2.2-1.f17"
+  text := "Those channels can open"
+  claim := .rel Rel.capableOf e_BLN_presynaptic_voltage_gated_calcium_ion_channel e_BLN_opening_of_voltage_gated_calcium_ion_channels
+  evidence := []
+/-- An action potential arriving at the knob opens the calcium channels -/
+def aqa_3_6_2_2_1_f18 : Statement where
+  id := "aqa-3.6.2.2-1.f18"
+  text := "An action potential arriving at the knob opens the calcium channels"
+  claim := .effect (e_GO_0001508.inCtx { component := e_BLN_presynaptic_knob }) .pos (.process e_BLN_opening_of_voltage_gated_calcium_ion_channels)
+  evidence := []
+/-- Depolarisation opens voltage-gated calcium channels -/
+def aqa_3_6_2_2_1_f19 : Statement where
+  id := "aqa-3.6.2.2-1.f19"
+  text := "Depolarisation opens voltage-gated calcium channels"
+  claim := .effect e_GO_0051899 .pos (.process e_BLN_opening_of_voltage_gated_calcium_ion_channels)
+  evidence := []
+/-- A postsynaptic membrane has neurotransmitter receptors -/
+def aqa_3_6_2_2_1_f20 : Statement where
+  id := "aqa-3.6.2.2-1.f20"
+  text := "A postsynaptic membrane has neurotransmitter receptors"
+  claim := .rel Rel.hasPart e_GO_0045211 e_BLN_postsynaptic_neurotransmitter_receptor
+  evidence := []
+/-- A neurotransmitter receptor binds neurotransmitter -/
+def aqa_3_6_2_2_1_f21 : Statement where
+  id := "aqa-3.6.2.2-1.f21"
+  text := "A neurotransmitter receptor binds neurotransmitter"
+  claim := .rel ⟨.ro, 2436, false⟩ e_BLN_postsynaptic_neurotransmitter_receptor e_CHEBI_25512
+  evidence := []
+/-- Some neurotransmitter receptors open sodium ion channels -/
+def aqa_3_6_2_2_1_f22 : Statement where
+  id := "aqa-3.6.2.2-1.f22"
+  text := "Some neurotransmitter receptors open sodium ion channels"
+  claim := .quant .some (.rel Rel.capableOf e_BLN_postsynaptic_neurotransmitter_receptor e_BLN_opening_of_sodium_ion_channels_in_the_postsynaptic_membrane)
+  evidence := []
+/-- A nicotinic acetylcholine receptor is a neurotransmitter receptor -/
+def aqa_3_6_2_2_1_f23 : Statement where
+  id := "aqa-3.6.2.2-1.f23"
+  text := "A nicotinic acetylcholine receptor is a neurotransmitter receptor"
+  claim := .rel Rel.isA e_BLN_nicotinic_acetylcholine_receptor e_BLN_postsynaptic_neurotransmitter_receptor
+  evidence := []
+/-- A nicotinic receptor opens a sodium ion channel -/
+def aqa_3_6_2_2_1_f24 : Statement where
+  id := "aqa-3.6.2.2-1.f24"
+  text := "A nicotinic receptor opens a sodium ion channel"
+  claim := .rel Rel.capableOf e_BLN_nicotinic_acetylcholine_receptor e_BLN_opening_of_sodium_ion_channels_in_the_postsynaptic_membrane
+  evidence := []
+/-- A nicotinic receptor binds acetylcholine -/
+def aqa_3_6_2_2_1_f25 : Statement where
+  id := "aqa-3.6.2.2-1.f25"
+  text := "A nicotinic receptor binds acetylcholine"
+  claim := .rel ⟨.ro, 2436, false⟩ e_BLN_nicotinic_acetylcholine_receptor e_CHEBI_15355
+  evidence := []
+/-- A cholinergic synapse is a chemical synapse -/
+def aqa_3_6_2_2_1_f26 : Statement where
+  id := "aqa-3.6.2.2-1.f26"
+  text := "A cholinergic synapse is a chemical synapse"
+  claim := .rel Rel.isA e_GO_0098981 e_BLN_chemical_synapse
+  evidence := []
+/-- Acetylcholine is a neurotransmitter -/
+def aqa_3_6_2_2_1_f27 : Statement where
+  id := "aqa-3.6.2.2-1.f27"
+  text := "Acetylcholine is a neurotransmitter"
+  claim := .rel ⟨.ro, 87, false⟩ e_CHEBI_15355 e_CHEBI_25512
+  evidence := []
+/-- Cholinergic transmission happens at a cholinergic synapse -/
+def aqa_3_6_2_2_1_f28 : Statement where
+  id := "aqa-3.6.2.2-1.f28"
+  text := "Cholinergic transmission happens at a cholinergic synapse"
+  claim := .rel Rel.occursIn e_GO_0007271 e_GO_0098981
+  evidence := []
+/-- Its neurotransmitter is acetylcholine -/
+def aqa_3_6_2_2_1_f29 : Statement where
+  id := "aqa-3.6.2.2-1.f29"
+  text := "Its neurotransmitter is acetylcholine"
+  claim := .rel ⟨.ro, 57, false⟩ e_GO_0007271 e_CHEBI_15355
+  evidence := []
+/-- Vesicles at a cholinergic synapse hold acetylcholine -/
+def aqa_3_6_2_2_1_f30 : Statement where
+  id := "aqa-3.6.2.2-1.f30"
+  text := "Vesicles at a cholinergic synapse hold acetylcholine"
+  claim := .rel Rel.hasPart (e_GO_0008021.inCtx { component := e_GO_0098981 }) e_CHEBI_15355
+  evidence := []
+/-- The cleft of a cholinergic synapse holds acetylcholinesterase -/
+def aqa_3_6_2_2_1_f31 : Statement where
+  id := "aqa-3.6.2.2-1.f31"
+  text := "The cleft of a cholinergic synapse holds acetylcholinesterase"
+  claim := .rel Rel.hasPart (e_GO_0043083.inCtx { component := e_GO_0098981 }) e_PR_000003626
+  evidence := []
+/-- Acetylcholinesterase is an enzyme -/
+def aqa_3_6_2_2_1_f32 : Statement where
+  id := "aqa-3.6.2.2-1.f32"
+  text := "Acetylcholinesterase is an enzyme"
+  claim := .rel Rel.isA e_PR_000003626 e_BLN_enzyme
+  evidence := []
+/-- Acetylcholinesterase hydrolyses acetylcholine -/
+def aqa_3_6_2_2_1_f33 : Statement where
+  id := "aqa-3.6.2.2-1.f33"
+  text := "Acetylcholinesterase hydrolyses acetylcholine"
+  claim := .rel Rel.capableOf e_PR_000003626 e_BLN_hydrolysis_of_acetylcholine_in_a_synaptic_cleft
+  evidence := []
+/-- The hydrolysis breaks down acetylcholine -/
+def aqa_3_6_2_2_1_f34 : Statement where
+  id := "aqa-3.6.2.2-1.f34"
+  text := "The hydrolysis breaks down acetylcholine"
+  claim := .rel Rel.hasInput e_BLN_hydrolysis_of_acetylcholine_in_a_synaptic_cleft e_CHEBI_15355
+  evidence := []
+/-- It is a hydrolysis -/
+def aqa_3_6_2_2_1_f35 : Statement where
+  id := "aqa-3.6.2.2-1.f35"
+  text := "It is a hydrolysis"
+  claim := .rel Rel.isA e_BLN_hydrolysis_of_acetylcholine_in_a_synaptic_cleft e_BLN_hydrolysis
+  evidence := []
+/-- It gives choline -/
+def aqa_3_6_2_2_1_f36 : Statement where
+  id := "aqa-3.6.2.2-1.f36"
+  text := "It gives choline"
+  claim := .rel Rel.hasOutput e_BLN_hydrolysis_of_acetylcholine_in_a_synaptic_cleft e_CHEBI_15354
+  evidence := []
+/-- It gives ethanoic acid -/
+def aqa_3_6_2_2_1_f37 : Statement where
+  id := "aqa-3.6.2.2-1.f37"
+  text := "It gives ethanoic acid"
+  claim := .rel Rel.hasOutput e_BLN_hydrolysis_of_acetylcholine_in_a_synaptic_cleft e_CHEBI_15366
+  evidence := []
+/-- A neuromuscular junction is a synapse -/
+def aqa_3_6_2_2_1_f38 : Statement where
+  id := "aqa-3.6.2.2-1.f38"
+  text := "A neuromuscular junction is a synapse"
+  claim := .rel Rel.isA e_GO_0031594 e_GO_0045202
+  evidence := []
+/-- A mammalian neuromuscular junction is cholinergic -/
+def aqa_3_6_2_2_1_f39 : Statement where
+  id := "aqa-3.6.2.2-1.f39"
+  text := "A mammalian neuromuscular junction is cholinergic"
+  claim := .rel Rel.isA (e_GO_0031594.inCtx { taxon := e_NCBITaxon_40674 }) e_GO_0098981
+  evidence := []
+/-- It has a motor neurone's presynaptic knob -/
+def aqa_3_6_2_2_1_f40 : Statement where
+  id := "aqa-3.6.2.2-1.f40"
+  text := "It has a motor neurone's presynaptic knob"
+  claim := .rel Rel.hasPart e_GO_0031594 (e_BLN_presynaptic_knob.inCtx { cellType := e_CL_0000100 })
+  evidence := []
+/-- It has part of a muscle fibre's membrane -/
+def aqa_3_6_2_2_1_f41 : Statement where
+  id := "aqa-3.6.2.2-1.f41"
+  text := "It has part of a muscle fibre's membrane"
+  claim := .rel Rel.hasPart e_GO_0031594 (e_GO_0042383.inCtx { cellType := e_CL_0008002 })
+  evidence := []
+/-- Its postsynaptic membrane is the muscle fibre membrane -/
+def aqa_3_6_2_2_1_f42 : Statement where
+  id := "aqa-3.6.2.2-1.f42"
+  text := "Its postsynaptic membrane is the muscle fibre membrane"
+  claim := .rel Rel.partOf (e_GO_0045211.inCtx { component := e_GO_0031594 }) e_GO_0042383
+  evidence := []
+/-- In a mammal its postsynaptic membrane is folded -/
+def aqa_3_6_2_2_1_f43 : Statement where
+  id := "aqa-3.6.2.2-1.f43"
+  text := "In a mammal its postsynaptic membrane is folded"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0045211.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) e_BLN_membrane_folding
+  evidence := []
+/-- The folding raises its surface area -/
+def aqa_3_6_2_2_1_f44 : Statement where
+  id := "aqa-3.6.2.2-1.f44"
+  text := "The folding raises its surface area"
+  claim := .effect (e_BLN_membrane_folding.inCtx { component := e_GO_0031594 }) .pos (.phenotype e_PATO_0001323)
+  evidence := []
+/-- Through more area, folding gives room for more acetylcholine receptors -/
+def aqa_3_6_2_2_1_f45 : Statement where
+  id := "aqa-3.6.2.2-1.f45"
+  text := "Through more area, folding gives room for more acetylcholine receptors"
+  claim := .mediatedBy (e_BLN_membrane_folding.inCtx { component := e_GO_0031594 }) .pos (.phenotype e_BLN_number_of_acetylcholine_receptors_on_a_postsynaptic_membrane) (.phenotype e_PATO_0001323)
+  evidence := []
+/-- In a mammal the NMJ postsynaptic membrane has acetylcholine receptors -/
+def aqa_3_6_2_2_1_f46 : Statement where
+  id := "aqa-3.6.2.2-1.f46"
+  text := "In a mammal the NMJ postsynaptic membrane has acetylcholine receptors"
+  claim := .rel Rel.hasPart (e_GO_0045211.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) e_BLN_nicotinic_acetylcholine_receptor
+  evidence := []
+/-- A mammalian neuromuscular junction is excitatory -/
+def aqa_3_6_2_2_1_f47 : Statement where
+  id := "aqa-3.6.2.2-1.f47"
+  text := "A mammalian neuromuscular junction is excitatory"
+  claim := .rel Rel.isA (e_GO_0031594.inCtx { taxon := e_NCBITaxon_40674 }) e_GO_0060076
+  evidence := []
+/-- A mammalian neuromuscular junction is never inhibitory -/
+def aqa_3_6_2_2_1_f48 : Statement where
+  id := "aqa-3.6.2.2-1.f48"
+  text := "A mammalian neuromuscular junction is never inhibitory"
+  claim := .notRel Rel.isA (e_GO_0031594.inCtx { taxon := e_NCBITaxon_40674 }) e_GO_0060077
+  evidence := []
+/-- Some synapses between neurones are excitatory -/
+def aqa_3_6_2_2_1_f49 : Statement where
+  id := "aqa-3.6.2.2-1.f49"
+  text := "Some synapses between neurones are excitatory"
+  claim := .quant .some (.rel Rel.isA e_BLN_synapse_between_two_neurones e_GO_0060076)
+  evidence := []
+/-- Some synapses between neurones are inhibitory -/
+def aqa_3_6_2_2_1_f50 : Statement where
+  id := "aqa-3.6.2.2-1.f50"
+  text := "Some synapses between neurones are inhibitory"
+  claim := .quant .some (.rel Rel.isA e_BLN_synapse_between_two_neurones e_GO_0060077)
+  evidence := []
+/-- The influx carries calcium ions -/
+def aqa_3_6_2_2_2_f1 : Statement where
+  id := "aqa-3.6.2.2-2.f1"
+  text := "The influx carries calcium ions"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_entry_of_calcium_ions_into_a_presynaptic_knob e_CHEBI_29108
+  evidence := []
+/-- Open calcium channels let calcium ions diffuse into the knob -/
+def aqa_3_6_2_2_2_f2 : Statement where
+  id := "aqa-3.6.2.2-2.f2"
+  text := "Open calcium channels let calcium ions diffuse into the knob"
+  claim := .effect (e_BLN_opening_of_voltage_gated_calcium_ion_channels.inCtx { component := e_BLN_presynaptic_knob }) .pos (.process e_BLN_entry_of_calcium_ions_into_a_presynaptic_knob)
+  evidence := []
+/-- An action potential lets calcium in by opening the channels -/
+def aqa_3_6_2_2_2_f3 : Statement where
+  id := "aqa-3.6.2.2-2.f3"
+  text := "An action potential lets calcium in by opening the channels"
+  claim := .mediatedBy (e_GO_0001508.inCtx { component := e_BLN_presynaptic_knob }) .pos (.process e_BLN_entry_of_calcium_ions_into_a_presynaptic_knob) (.process e_BLN_opening_of_voltage_gated_calcium_ion_channels)
+  evidence := []
+/-- Calcium entry makes vesicles fuse with the presynaptic membrane -/
+def aqa_3_6_2_2_2_f4 : Statement where
+  id := "aqa-3.6.2.2-2.f4"
+  text := "Calcium entry makes vesicles fuse with the presynaptic membrane"
+  claim := .effect e_BLN_entry_of_calcium_ions_into_a_presynaptic_knob .pos (.process e_BLN_fusion_of_synaptic_vesicles_with_the_presynaptic_membrane)
+  evidence := []
+/-- At a cholinergic synapse calcium entry releases acetylcholine -/
+def aqa_3_6_2_2_2_f5 : Statement where
+  id := "aqa-3.6.2.2-2.f5"
+  text := "At a cholinergic synapse calcium entry releases acetylcholine"
+  claim := .effect (e_BLN_entry_of_calcium_ions_into_a_presynaptic_knob.inCtx { component := e_GO_0098981 }) .pos (.process e_BLN_exocytosis_of_acetylcholine_from_a_presynaptic_membrane)
+  evidence := []
+/-- The release is exocytosis of synaptic vesicles -/
+def aqa_3_6_2_2_2_f6 : Statement where
+  id := "aqa-3.6.2.2-2.f6"
+  text := "The release is exocytosis of synaptic vesicles"
+  claim := .rel Rel.isA e_BLN_exocytosis_of_acetylcholine_from_a_presynaptic_membrane e_GO_0016079
+  evidence := []
+/-- Release includes vesicle fusion -/
+def aqa_3_6_2_2_2_f7 : Statement where
+  id := "aqa-3.6.2.2-2.f7"
+  text := "Release includes vesicle fusion"
+  claim := .rel Rel.hasPart e_BLN_exocytosis_of_acetylcholine_from_a_presynaptic_membrane e_BLN_fusion_of_synaptic_vesicles_with_the_presynaptic_membrane
+  evidence := []
+/-- The release moves acetylcholine -/
+def aqa_3_6_2_2_2_f8 : Statement where
+  id := "aqa-3.6.2.2-2.f8"
+  text := "The release moves acetylcholine"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_exocytosis_of_acetylcholine_from_a_presynaptic_membrane e_CHEBI_15355
+  evidence := []
+/-- Acetylcholine is released into the cleft -/
+def aqa_3_6_2_2_2_f9 : Statement where
+  id := "aqa-3.6.2.2-2.f9"
+  text := "Acetylcholine is released into the cleft"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_exocytosis_of_acetylcholine_from_a_presynaptic_membrane e_GO_0043083
+  evidence := []
+/-- Release is followed by diffusion across the cleft -/
+def aqa_3_6_2_2_2_f10 : Statement where
+  id := "aqa-3.6.2.2-2.f10"
+  text := "Release is followed by diffusion across the cleft"
+  claim := .rel Rel.precedes e_BLN_exocytosis_of_acetylcholine_from_a_presynaptic_membrane e_BLN_diffusion_of_acetylcholine_across_the_synaptic_cleft
+  evidence := []
+/-- Diffusion is followed by binding to postsynaptic receptors -/
+def aqa_3_6_2_2_2_f11 : Statement where
+  id := "aqa-3.6.2.2-2.f11"
+  text := "Diffusion is followed by binding to postsynaptic receptors"
+  claim := .rel Rel.precedes e_BLN_diffusion_of_acetylcholine_across_the_synaptic_cleft e_BLN_binding_of_acetylcholine_to_receptors_on_the_postsynaptic_membrane
+  evidence := []
+/-- At a neuromuscular junction acetylcholine binding opens sodium ion channels -/
+def aqa_3_6_2_2_2_f12 : Statement where
+  id := "aqa-3.6.2.2-2.f12"
+  text := "At a neuromuscular junction acetylcholine binding opens sodium ion channels"
+  claim := .effect (e_BLN_binding_of_acetylcholine_to_receptors_on_the_postsynaptic_membrane.inCtx { component := e_GO_0031594 }) .pos (.process e_BLN_opening_of_sodium_ion_channels_in_the_postsynaptic_membrane)
+  evidence := []
+/-- Open channels let sodium ions into the postsynaptic cell -/
+def aqa_3_6_2_2_2_f13 : Statement where
+  id := "aqa-3.6.2.2-2.f13"
+  text := "Open channels let sodium ions into the postsynaptic cell"
+  claim := .effect e_BLN_opening_of_sodium_ion_channels_in_the_postsynaptic_membrane .pos (.process (e_GO_0098719.inCtx { component := e_GO_0045211 }))
+  evidence := []
+/-- Sodium entry depolarises the postsynaptic membrane -/
+def aqa_3_6_2_2_2_f14 : Statement where
+  id := "aqa-3.6.2.2-2.f14"
+  text := "Sodium entry depolarises the postsynaptic membrane"
+  claim := .effect (e_GO_0098719.inCtx { component := e_GO_0045211 }) .pos (.process (e_GO_0051899.inCtx { component := e_GO_0045211 }))
+  evidence := []
+/-- Depolarisation to threshold starts an action potential in the postsynaptic neurone -/
+def aqa_3_6_2_2_2_f15 : Statement where
+  id := "aqa-3.6.2.2-2.f15"
+  text := "Depolarisation to threshold starts an action potential in the postsynaptic neurone"
+  claim := .effect (e_BLN_threshold_depol.inCtx { component := e_GO_0045211 }) .pos (.process e_BLN_action_potential_in_the_postsynaptic_neurone)
+  evidence := []
+/-- A postsynaptic action potential follows depolarisation to threshold -/
+def aqa_3_6_2_2_2_f16 : Statement where
+  id := "aqa-3.6.2.2-2.f16"
+  text := "A postsynaptic action potential follows depolarisation to threshold"
+  claim := .rel Rel.precededBy e_BLN_action_potential_in_the_postsynaptic_neurone (e_BLN_threshold_depol.inCtx { component := e_GO_0045211 })
+  evidence := []
+/-- It is an action potential -/
+def aqa_3_6_2_2_2_f17 : Statement where
+  id := "aqa-3.6.2.2-2.f17"
+  text := "It is an action potential"
+  claim := .rel Rel.isA e_BLN_action_potential_in_the_postsynaptic_neurone e_GO_0001508
+  evidence := []
+/-- Acetylcholinesterase in the cleft hydrolyses acetylcholine -/
+def aqa_3_6_2_2_2_f18 : Statement where
+  id := "aqa-3.6.2.2-2.f18"
+  text := "Acetylcholinesterase in the cleft hydrolyses acetylcholine"
+  claim := .rel Rel.capableOf (e_PR_000003626.inCtx { component := e_GO_0043083 }) e_BLN_hydrolysis_of_acetylcholine_in_a_synaptic_cleft
+  evidence := []
+/-- Choline from it is mostly taken back into the knob -/
+def aqa_3_6_2_2_2_f19 : Statement where
+  id := "aqa-3.6.2.2-2.f19"
+  text := "Choline from it is mostly taken back into the knob"
+  claim := .quant .most (.rel ⟨.ro, 2413, false⟩ e_BLN_hydrolysis_of_acetylcholine_in_a_synaptic_cleft e_BLN_uptake_of_choline_into_the_presynaptic_knob)
+  evidence := []
+/-- The uptake moves choline -/
+def aqa_3_6_2_2_2_f20 : Statement where
+  id := "aqa-3.6.2.2-2.f20"
+  text := "The uptake moves choline"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_uptake_of_choline_into_the_presynaptic_knob e_CHEBI_15354
+  evidence := []
+/-- Choline goes back into the presynaptic knob -/
+def aqa_3_6_2_2_2_f21 : Statement where
+  id := "aqa-3.6.2.2-2.f21"
+  text := "Choline goes back into the presynaptic knob"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_uptake_of_choline_into_the_presynaptic_knob e_BLN_presynaptic_knob
+  evidence := []
+/-- Some ethanoic acid goes back into the knob -/
+def aqa_3_6_2_2_2_f22 : Statement where
+  id := "aqa-3.6.2.2-2.f22"
+  text := "Some ethanoic acid goes back into the knob"
+  claim := .quant .some (.rel ⟨.ro, 2413, false⟩ e_BLN_hydrolysis_of_acetylcholine_in_a_synaptic_cleft e_BLN_uptake_of_ethanoic_acid_into_the_presynaptic_knob)
+  evidence := []
+/-- That uptake moves ethanoic acid -/
+def aqa_3_6_2_2_2_f23 : Statement where
+  id := "aqa-3.6.2.2-2.f23"
+  text := "That uptake moves ethanoic acid"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_uptake_of_ethanoic_acid_into_the_presynaptic_knob e_CHEBI_15366
+  evidence := []
+/-- Ethanoic acid goes back into the presynaptic knob -/
+def aqa_3_6_2_2_2_f24 : Statement where
+  id := "aqa-3.6.2.2-2.f24"
+  text := "Ethanoic acid goes back into the presynaptic knob"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_uptake_of_ethanoic_acid_into_the_presynaptic_knob e_BLN_presynaptic_knob
+  evidence := []
+/-- Remaking acetylcholine is acetylcholine synthesis -/
+def aqa_3_6_2_2_2_f25 : Statement where
+  id := "aqa-3.6.2.2-2.f25"
+  text := "Remaking acetylcholine is acetylcholine synthesis"
+  claim := .rel Rel.isA e_BLN_remaking_of_acetylcholine_in_a_presynaptic_knob e_GO_0008292
+  evidence := []
+/-- It uses choline -/
+def aqa_3_6_2_2_2_f26 : Statement where
+  id := "aqa-3.6.2.2-2.f26"
+  text := "It uses choline"
+  claim := .rel Rel.hasInput e_BLN_remaking_of_acetylcholine_in_a_presynaptic_knob e_CHEBI_15354
+  evidence := []
+/-- Some of it uses ethanoic acid -/
+def aqa_3_6_2_2_2_f27 : Statement where
+  id := "aqa-3.6.2.2-2.f27"
+  text := "Some of it uses ethanoic acid"
+  claim := .quant .some (.rel Rel.hasInput e_BLN_remaking_of_acetylcholine_in_a_presynaptic_knob e_CHEBI_15366)
+  evidence := []
+/-- Some of it uses ATP -/
+def aqa_3_6_2_2_2_f28 : Statement where
+  id := "aqa-3.6.2.2-2.f28"
+  text := "Some of it uses ATP"
+  claim := .quant .some (.rel Rel.hasInput e_BLN_remaking_of_acetylcholine_in_a_presynaptic_knob e_CHEBI_15422)
+  evidence := []
+/-- It makes acetylcholine -/
+def aqa_3_6_2_2_2_f29 : Statement where
+  id := "aqa-3.6.2.2-2.f29"
+  text := "It makes acetylcholine"
+  claim := .rel Rel.hasOutput e_BLN_remaking_of_acetylcholine_in_a_presynaptic_knob e_CHEBI_15355
+  evidence := []
+/-- It happens in the presynaptic knob -/
+def aqa_3_6_2_2_2_f30 : Statement where
+  id := "aqa-3.6.2.2-2.f30"
+  text := "It happens in the presynaptic knob"
+  claim := .rel Rel.occursIn e_BLN_remaking_of_acetylcholine_in_a_presynaptic_knob e_BLN_presynaptic_knob
+  evidence := []
+/-- Transmission at a chemical synapse goes one way -/
+def aqa_3_6_2_2_2_f31 : Statement where
+  id := "aqa-3.6.2.2-2.f31"
+  text := "Transmission at a chemical synapse goes one way"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0007268 e_BLN_one_way_direction_from_presynaptic_to_postsynaptic_cell
+  evidence := []
+/-- It happens at a chemical synapse -/
+def aqa_3_6_2_2_2_f32 : Statement where
+  id := "aqa-3.6.2.2-2.f32"
+  text := "It happens at a chemical synapse"
+  claim := .rel Rel.occursIn e_GO_0007268 e_BLN_chemical_synapse
+  evidence := []
+/-- The muscle side of a neuromuscular junction has no synaptic vesicles -/
+def aqa_3_6_2_2_2_f33 : Statement where
+  id := "aqa-3.6.2.2-2.f33"
+  text := "The muscle side of a neuromuscular junction has no synaptic vesicles"
+  claim := .notRel Rel.hasPart (e_GO_0098794.inCtx { component := e_GO_0031594 }) e_GO_0008021
+  evidence := []
+/-- Spatial summation is a summation -/
+def aqa_3_6_2_2_2_f36 : Statement where
+  id := "aqa-3.6.2.2-2.f36"
+  text := "Spatial summation is a summation"
+  claim := .rel Rel.isA e_BLN_spatial_summation e_BLN_summation_of_postsynaptic_potentials
+  evidence := []
+/-- Temporal summation is a summation -/
+def aqa_3_6_2_2_2_f37 : Statement where
+  id := "aqa-3.6.2.2-2.f37"
+  text := "Temporal summation is a summation"
+  claim := .rel Rel.isA e_BLN_temporal_summation e_BLN_summation_of_postsynaptic_potentials
+  evidence := []
+/-- Spatial summation combines neurotransmitter from several presynaptic neurones -/
+def aqa_3_6_2_2_2_f38 : Statement where
+  id := "aqa-3.6.2.2-2.f38"
+  text := "Spatial summation combines neurotransmitter from several presynaptic neurones"
+  claim := .rel Rel.hasInput e_BLN_spatial_summation e_BLN_neurotransmitter_released_by_several_presynaptic_neurones_together
+  evidence := []
+/-- Temporal summation combines neurotransmitter from one neurone firing repeatedly -/
+def aqa_3_6_2_2_2_f39 : Statement where
+  id := "aqa-3.6.2.2-2.f39"
+  text := "Temporal summation combines neurotransmitter from one neurone firing repeatedly"
+  claim := .rel Rel.hasInput e_BLN_temporal_summation e_BLN_neurotransmitter_from_one_presynaptic_neurone_firing_in_quick_succession
+  evidence := []
+/-- Spatial summation helps reach the threshold -/
+def aqa_3_6_2_2_2_f40 : Statement where
+  id := "aqa-3.6.2.2-2.f40"
+  text := "Spatial summation helps reach the threshold"
+  claim := .effect e_BLN_spatial_summation .pos (.process e_BLN_threshold_depol)
+  evidence := []
+/-- Temporal summation helps reach the threshold -/
+def aqa_3_6_2_2_2_f41 : Statement where
+  id := "aqa-3.6.2.2-2.f41"
+  text := "Temporal summation helps reach the threshold"
+  claim := .effect e_BLN_temporal_summation .pos (.process e_BLN_threshold_depol)
+  evidence := []
+/-- At most inhibitory synapses neurotransmitter opens chloride channels -/
+def aqa_3_6_2_2_2_f42 : Statement where
+  id := "aqa-3.6.2.2-2.f42"
+  text := "At most inhibitory synapses neurotransmitter opens chloride channels"
+  claim := .quant .most (.effect (e_BLN_binding_of_neurotransmitter_to_its_postsynaptic_receptor.inCtx { component := e_GO_0060077 }) .pos (.process e_BLN_opening_of_chloride_ion_channels_in_the_postsynaptic_membrane))
+  evidence := []
+/-- At some inhibitory synapses it opens potassium channels -/
+def aqa_3_6_2_2_2_f43 : Statement where
+  id := "aqa-3.6.2.2-2.f43"
+  text := "At some inhibitory synapses it opens potassium channels"
+  claim := .quant .some (.effect (e_BLN_binding_of_neurotransmitter_to_its_postsynaptic_receptor.inCtx { component := e_GO_0060077 }) .pos (.process e_BLN_opening_of_potassium_ion_channels_in_the_postsynaptic_membrane))
+  evidence := []
+/-- Chloride ions pass -/
+def aqa_3_6_2_2_2_f44 : Statement where
+  id := "aqa-3.6.2.2-2.f44"
+  text := "Chloride ions pass"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_opening_of_chloride_ion_channels_in_the_postsynaptic_membrane e_CHEBI_17996
+  evidence := []
+/-- Potassium ions pass -/
+def aqa_3_6_2_2_2_f45 : Statement where
+  id := "aqa-3.6.2.2-2.f45"
+  text := "Potassium ions pass"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_opening_of_potassium_ion_channels_in_the_postsynaptic_membrane e_CHEBI_29103
+  evidence := []
+/-- Opening chloride channels usually hyperpolarises the membrane -/
+def aqa_3_6_2_2_2_f46 : Statement where
+  id := "aqa-3.6.2.2-2.f46"
+  text := "Opening chloride channels usually hyperpolarises the membrane"
+  claim := .quant .most (.effect e_BLN_opening_of_chloride_ion_channels_in_the_postsynaptic_membrane .pos (.process e_GO_0060081))
+  evidence := []
+/-- Opening potassium channels hyperpolarises the membrane -/
+def aqa_3_6_2_2_2_f47 : Statement where
+  id := "aqa-3.6.2.2-2.f47"
+  text := "Opening potassium channels hyperpolarises the membrane"
+  claim := .effect e_BLN_opening_of_potassium_ion_channels_in_the_postsynaptic_membrane .pos (.process e_GO_0060081)
+  evidence := []
+/-- Hyperpolarisation makes a postsynaptic action potential less likely -/
+def aqa_3_6_2_2_2_f48 : Statement where
+  id := "aqa-3.6.2.2-2.f48"
+  text := "Hyperpolarisation makes a postsynaptic action potential less likely"
+  claim := .effect (e_GO_0060081.inCtx { component := e_GO_0045211 }) .neg (.process e_BLN_action_potential_in_the_postsynaptic_neurone)
+  evidence := []
+/-- Inhibitory transmission suppresses postsynaptic action potentials -/
+def aqa_3_6_2_2_2_f49 : Statement where
+  id := "aqa-3.6.2.2-2.f49"
+  text := "Inhibitory transmission suppresses postsynaptic action potentials"
+  claim := .effect (e_BLN_binding_of_neurotransmitter_to_its_postsynaptic_receptor.inCtx { component := e_GO_0060077 }) .neg (.process e_BLN_action_potential_in_the_postsynaptic_neurone)
+  evidence := []
+/-- At a chemical synapse the neurotransmitter vesicles are only on the presynaptic side -/
+def aqa_3_6_2_2_2_f60 : Statement where
+  id := "aqa-3.6.2.2-2.f60"
+  text := "At a chemical synapse the neurotransmitter vesicles are only on the presynaptic side"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_chemical_synapse e_BLN_restriction_of_neurotransmitter_vesicles_to_the_presynaptic_side
+  evidence := []
+/-- At a chemical synapse the receptors that start the response are only on the postsynaptic side -/
+def aqa_3_6_2_2_2_f61 : Statement where
+  id := "aqa-3.6.2.2-2.f61"
+  text := "At a chemical synapse the receptors that start the response are only on the postsynaptic side"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_chemical_synapse e_BLN_restriction_of_response_triggering_receptors_to_the_postsynaptic_side
+  evidence := []
+/-- Transmission is one way because the vesicles are only presynaptic -/
+def aqa_3_6_2_2_2_f62 : Statement where
+  id := "aqa-3.6.2.2-2.f62"
+  text := "Transmission is one way because the vesicles are only presynaptic"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_one_way_direction_from_presynaptic_to_postsynaptic_cell e_BLN_restriction_of_neurotransmitter_vesicles_to_the_presynaptic_side
+  evidence := []
+/-- and the receptors only postsynaptic -/
+def aqa_3_6_2_2_2_f63 : Statement where
+  id := "aqa-3.6.2.2-2.f63"
+  text := "and the receptors only postsynaptic"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_one_way_direction_from_presynaptic_to_postsynaptic_cell e_BLN_restriction_of_response_triggering_receptors_to_the_postsynaptic_side
+  evidence := []
+/-- Most synapses between neurones are chemical -/
+def aqa_3_6_2_2_1_f52 : Statement where
+  id := "aqa-3.6.2.2-1.f52"
+  text := "Most synapses between neurones are chemical"
+  claim := .quant .most (.rel Rel.isA e_BLN_synapse_between_two_neurones e_BLN_chemical_synapse)
+  evidence := []
+/-- Through more area, folding gives room for more acetylcholinesterase -/
+def aqa_3_6_2_2_1_f53 : Statement where
+  id := "aqa-3.6.2.2-1.f53"
+  text := "Through more area, folding gives room for more acetylcholinesterase"
+  claim := .mediatedBy (e_BLN_membrane_folding.inCtx { component := e_GO_0031594 }) .pos (.phenotype e_BLN_amount_of_acetylcholinesterase_at_a_postsynaptic_membrane) (.phenotype e_PATO_0001323)
+  evidence := []
+/-- At some synapses acetylcholine binding opens sodium ion channels -/
+def aqa_3_6_2_2_2_f64 : Statement where
+  id := "aqa-3.6.2.2-2.f64"
+  text := "At some synapses acetylcholine binding opens sodium ion channels"
+  claim := .quant .some (.effect e_BLN_binding_of_acetylcholine_to_receptors_on_the_postsynaptic_membrane .pos (.process e_BLN_opening_of_sodium_ion_channels_in_the_postsynaptic_membrane))
+  evidence := []
+/-- Calcium ions enter by facilitated diffusion through channels -/
+def aqa_3_6_2_2_2_f65 : Statement where
+  id := "aqa-3.6.2.2-2.f65"
+  text := "Calcium ions enter by facilitated diffusion through channels"
+  claim := .rel Rel.isA e_BLN_entry_of_calcium_ions_into_a_presynaptic_knob e_BLN_facilitated_diffusion
+  evidence := []
+/-- A cholinergic synapse releases acetylcholine by exocytosis -/
+def aqa_3_6_2_2_3_f1 : Statement where
+  id := "aqa-3.6.2.2-3.f1"
+  text := "A cholinergic synapse releases acetylcholine by exocytosis"
+  claim := .rel Rel.hasOutput (e_BLN_exocytosis_of_acetylcholine_from_a_presynaptic_membrane.inCtx { component := e_BLN_cholinergic_synapse_between_two_neurones }) e_CHEBI_15355
+  evidence := []
+/-- A neuromuscular junction releases acetylcholine by exocytosis -/
+def aqa_3_6_2_2_3_f2 : Statement where
+  id := "aqa-3.6.2.2-3.f2"
+  text := "A neuromuscular junction releases acetylcholine by exocytosis"
+  claim := .rel Rel.hasOutput (e_BLN_exocytosis_of_acetylcholine_from_a_presynaptic_membrane.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) e_CHEBI_15355
+  evidence := []
+/-- Acetylcholine release is exocytosis -/
+def aqa_3_6_2_2_3_f3 : Statement where
+  id := "aqa-3.6.2.2-3.f3"
+  text := "Acetylcholine release is exocytosis"
+  claim := .rel Rel.isA e_BLN_exocytosis_of_acetylcholine_from_a_presynaptic_membrane e_GO_0006887
+  evidence := []
+/-- The release happens at the presynaptic membrane -/
+def aqa_3_6_2_2_3_f4 : Statement where
+  id := "aqa-3.6.2.2-3.f4"
+  text := "The release happens at the presynaptic membrane"
+  claim := .rel Rel.occursIn e_BLN_exocytosis_of_acetylcholine_from_a_presynaptic_membrane e_GO_0042734
+  evidence := []
+/-- At a cholinergic synapse calcium ion entry triggers acetylcholine exocytosis -/
+def aqa_3_6_2_2_3_f5 : Statement where
+  id := "aqa-3.6.2.2-3.f5"
+  text := "At a cholinergic synapse calcium ion entry triggers acetylcholine exocytosis"
+  claim := .effect (e_BLN_entry_of_calcium_ions_into_a_presynaptic_knob.inCtx { component := e_BLN_cholinergic_synapse_between_two_neurones }) .pos (.process (e_BLN_exocytosis_of_acetylcholine_from_a_presynaptic_membrane.inCtx { component := e_BLN_cholinergic_synapse_between_two_neurones }))
+  evidence := []
+/-- At a neuromuscular junction calcium ion entry triggers acetylcholine exocytosis -/
+def aqa_3_6_2_2_3_f6 : Statement where
+  id := "aqa-3.6.2.2-3.f6"
+  text := "At a neuromuscular junction calcium ion entry triggers acetylcholine exocytosis"
+  claim := .effect (e_BLN_entry_of_calcium_ions_into_a_presynaptic_knob.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) .pos (.process (e_BLN_exocytosis_of_acetylcholine_from_a_presynaptic_membrane.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }))
+  evidence := []
+/-- A cholinergic synapse has acetylcholinesterase in its cleft -/
+def aqa_3_6_2_2_3_f7 : Statement where
+  id := "aqa-3.6.2.2-3.f7"
+  text := "A cholinergic synapse has acetylcholinesterase in its cleft"
+  claim := .rel Rel.locatedIn (e_PR_000003626.inCtx { component := e_BLN_cholinergic_synapse_between_two_neurones }) e_GO_0043083
+  evidence := []
+/-- A neuromuscular junction has acetylcholinesterase in its cleft -/
+def aqa_3_6_2_2_3_f8 : Statement where
+  id := "aqa-3.6.2.2-3.f8"
+  text := "A neuromuscular junction has acetylcholinesterase in its cleft"
+  claim := .rel Rel.locatedIn (e_PR_000003626.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) e_GO_0043083
+  evidence := []
+/-- Acetylcholinesterase breaks down acetylcholine -/
+def aqa_3_6_2_2_3_f9 : Statement where
+  id := "aqa-3.6.2.2-3.f9"
+  text := "Acetylcholinesterase breaks down acetylcholine"
+  claim := .rel Rel.capableOf e_PR_000003626 e_BLN_hydrolysis_of_acetylcholine_in_a_synaptic_cleft
+  evidence := []
+/-- Breaking down acetylcholine is part of ending the signal -/
+def aqa_3_6_2_2_3_f10 : Statement where
+  id := "aqa-3.6.2.2-3.f10"
+  text := "Breaking down acetylcholine is part of ending the signal"
+  claim := .rel Rel.partOf e_BLN_hydrolysis_of_acetylcholine_in_a_synaptic_cleft e_BLN_termination_of_a_synaptic_signal
+  evidence := []
+/-- At a cholinergic synapse acetylcholinesterase ends the signal -/
+def aqa_3_6_2_2_3_f11 : Statement where
+  id := "aqa-3.6.2.2-3.f11"
+  text := "At a cholinergic synapse acetylcholinesterase ends the signal"
+  claim := .rel Rel.capableOf (e_PR_000003626.inCtx { component := e_BLN_cholinergic_synapse_between_two_neurones }) e_BLN_termination_of_a_synaptic_signal
+  evidence := []
+/-- At a neuromuscular junction acetylcholinesterase ends the signal -/
+def aqa_3_6_2_2_3_f12 : Statement where
+  id := "aqa-3.6.2.2-3.f12"
+  text := "At a neuromuscular junction acetylcholinesterase ends the signal"
+  claim := .rel Rel.capableOf (e_PR_000003626.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) e_BLN_termination_of_a_synaptic_signal
+  evidence := []
+/-- The presynaptic membrane of a cholinergic synapse belongs to a neurone -/
+def aqa_3_6_2_2_3_f13 : Statement where
+  id := "aqa-3.6.2.2-3.f13"
+  text := "The presynaptic membrane of a cholinergic synapse belongs to a neurone"
+  claim := .rel Rel.partOf (e_GO_0042734.inCtx { component := e_BLN_cholinergic_synapse_between_two_neurones }) e_CL_0000540
+  evidence := []
+/-- The postsynaptic membrane of a cholinergic synapse belongs to a neurone -/
+def aqa_3_6_2_2_3_f14 : Statement where
+  id := "aqa-3.6.2.2-3.f14"
+  text := "The postsynaptic membrane of a cholinergic synapse belongs to a neurone"
+  claim := .rel Rel.partOf (e_GO_0045211.inCtx { component := e_BLN_cholinergic_synapse_between_two_neurones }) e_CL_0000540
+  evidence := []
+/-- The presynaptic membrane of a neuromuscular junction belongs to a motor neurone -/
+def aqa_3_6_2_2_3_f15 : Statement where
+  id := "aqa-3.6.2.2-3.f15"
+  text := "The presynaptic membrane of a neuromuscular junction belongs to a motor neurone"
+  claim := .rel Rel.partOf (e_GO_0042734.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) e_CL_0000100
+  evidence := []
+/-- The postsynaptic membrane of a neuromuscular junction belongs to a muscle fibre -/
+def aqa_3_6_2_2_3_f16 : Statement where
+  id := "aqa-3.6.2.2-3.f16"
+  text := "The postsynaptic membrane of a neuromuscular junction belongs to a muscle fibre"
+  claim := .rel Rel.partOf (e_GO_0045211.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) e_CL_0008002
+  evidence := []
+/-- Some cholinergic synapses are excitatory -/
+def aqa_3_6_2_2_3_f17 : Statement where
+  id := "aqa-3.6.2.2-3.f17"
+  text := "Some cholinergic synapses are excitatory"
+  claim := .quant .some (.rel Rel.isA e_BLN_cholinergic_synapse_between_two_neurones e_GO_0060076)
+  evidence := []
+/-- Some cholinergic synapses are inhibitory -/
+def aqa_3_6_2_2_3_f18 : Statement where
+  id := "aqa-3.6.2.2-3.f18"
+  text := "Some cholinergic synapses are inhibitory"
+  claim := .quant .some (.rel Rel.isA e_BLN_cholinergic_synapse_between_two_neurones e_GO_0060077)
+  evidence := []
+/-- A mammalian neuromuscular junction is excitatory -/
+def aqa_3_6_2_2_3_f19 : Statement where
+  id := "aqa-3.6.2.2-3.f19"
+  text := "A mammalian neuromuscular junction is excitatory"
+  claim := .rel Rel.isA (e_GO_0031594.inCtx { taxon := e_NCBITaxon_40674 }) e_GO_0060076
+  evidence := []
+/-- A mammalian neuromuscular junction is never inhibitory -/
+def aqa_3_6_2_2_3_f20 : Statement where
+  id := "aqa-3.6.2.2-3.f20"
+  text := "A mammalian neuromuscular junction is never inhibitory"
+  claim := .notRel Rel.isA (e_GO_0031594.inCtx { taxon := e_NCBITaxon_40674 }) e_GO_0060077
+  evidence := []
+/-- An excitatory cholinergic synapse starts an action potential in the postsynaptic neurone -/
+def aqa_3_6_2_2_3_f21 : Statement where
+  id := "aqa-3.6.2.2-3.f21"
+  text := "An excitatory cholinergic synapse starts an action potential in the postsynaptic neurone"
+  claim := .effect (e_BLN_cholinergic_synapse_between_two_neurones.refine Rel.isA e_GO_0060076) .pos (.process (e_GO_0001508.inCtx { cellType := e_BLN_postsynaptic_neurone }))
+  evidence := []
+/-- A neuromuscular junction makes its muscle fibre contract -/
+def aqa_3_6_2_2_3_f22 : Statement where
+  id := "aqa-3.6.2.2-3.f22"
+  text := "A neuromuscular junction makes its muscle fibre contract"
+  claim := .effect (e_GO_0031594.inCtx { taxon := e_NCBITaxon_40674 }) .pos (.process (e_GO_0006936.inCtx { cellType := e_CL_0008002 }))
+  evidence := []
+/-- One impulse at a neuromuscular junction gives an action potential in the muscle fibre -/
+def aqa_3_6_2_2_3_f23 : Statement where
+  id := "aqa-3.6.2.2-3.f23"
+  text := "One impulse at a neuromuscular junction gives an action potential in the muscle fibre"
+  claim := .effect (e_BLN_single_nerve_impulse_arriving_at_a_presynaptic_knob.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) .pos (.process (e_GO_0001508.inCtx { cellType := e_CL_0008002 }))
+  evidence := []
+/-- A muscle fibre action potential usually needs no summation -/
+def aqa_3_6_2_2_3_f24 : Statement where
+  id := "aqa-3.6.2.2-3.f24"
+  text := "A muscle fibre action potential usually needs no summation"
+  claim := .quant .most (.notRel ⟨.ro, 2502, false⟩ (e_GO_0001508.inCtx { cellType := e_CL_0008002 }) e_BLN_summation_of_postsynaptic_depolarisations)
+  evidence := []
+/-- At a cholinergic synapse between neurones summation is sometimes needed to reach the threshold -/
+def aqa_3_6_2_2_3_f25 : Statement where
+  id := "aqa-3.6.2.2-3.f25"
+  text := "At a cholinergic synapse between neurones summation is sometimes needed to reach the threshold"
+  claim := .quant .some (.rel ⟨.ro, 2502, false⟩ (e_GO_0001508.inCtx { cellType := e_BLN_postsynaptic_neurone }) (e_BLN_summation_of_postsynaptic_depolarisations.inCtx { component := e_BLN_cholinergic_synapse_between_two_neurones }))
+  evidence := []
+/-- The postsynaptic membrane of a neuromuscular junction is folded -/
+def aqa_3_6_2_2_3_f26 : Statement where
+  id := "aqa-3.6.2.2-3.f26"
+  text := "The postsynaptic membrane of a neuromuscular junction is folded"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0045211.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) e_BLN_folding_of_a_postsynaptic_membrane
+  evidence := []
+/-- A neuromuscular junction's postsynaptic membrane has more acetylcholine receptors -/
+def aqa_3_6_2_2_3_f27 : Statement where
+  id := "aqa-3.6.2.2-3.f27"
+  text := "A neuromuscular junction's postsynaptic membrane has more acetylcholine receptors"
+  claim := .quant .most (.less (e_GO_0045211.inCtx { component := e_BLN_cholinergic_synapse_between_two_neurones }) (e_GO_0045211.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) e_BLN_number_of_acetylcholine_receptors_on_a_postsynaptic_membrane)
+  evidence := []
+/-- A neuromuscular junction's postsynaptic membrane has more acetylcholinesterase -/
+def aqa_3_6_2_2_3_f28 : Statement where
+  id := "aqa-3.6.2.2-3.f28"
+  text := "A neuromuscular junction's postsynaptic membrane has more acetylcholinesterase"
+  claim := .quant .most (.less (e_GO_0045211.inCtx { component := e_BLN_cholinergic_synapse_between_two_neurones }) (e_GO_0045211.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) e_BLN_amount_of_acetylcholinesterase_at_a_postsynaptic_membrane)
+  evidence := []
+/-- A drug that mimics a neurotransmitter has a similar shape -/
+def aqa_3_6_2_2_4_f1 : Statement where
+  id := "aqa-3.6.2.2-4.f1"
+  text := "A drug that mimics a neurotransmitter has a similar shape"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_drug_mimicking_an_excitatory_neurotransmitter e_BLN_shape_similar_to_a_neurotransmitter_molecule
+  evidence := []
+/-- It binds the neurotransmitter's receptors -/
+def aqa_3_6_2_2_4_f2 : Statement where
+  id := "aqa-3.6.2.2-4.f2"
+  text := "It binds the neurotransmitter's receptors"
+  claim := .rel ⟨.ro, 2436, false⟩ e_BLN_drug_mimicking_an_excitatory_neurotransmitter e_BLN_postsynaptic_neurotransmitter_receptor
+  evidence := []
+/-- It triggers action potentials in the postsynaptic neurone -/
+def aqa_3_6_2_2_4_f3 : Statement where
+  id := "aqa-3.6.2.2-4.f3"
+  text := "It triggers action potentials in the postsynaptic neurone"
+  claim := .quant .most (.effect e_BLN_drug_mimicking_an_excitatory_neurotransmitter .pos (.process (e_GO_0001508.inCtx { cellType := e_BLN_postsynaptic_neurone })))
+  evidence := []
+/-- It increases transmission across the synapse -/
+def aqa_3_6_2_2_4_f4 : Statement where
+  id := "aqa-3.6.2.2-4.f4"
+  text := "It increases transmission across the synapse"
+  claim := .quant .most (.effect e_BLN_drug_mimicking_an_excitatory_neurotransmitter .pos (.process e_GO_0007268))
+  evidence := []
+/-- A receptor-blocking drug binds neurotransmitter receptors -/
+def aqa_3_6_2_2_4_f5 : Statement where
+  id := "aqa-3.6.2.2-4.f5"
+  text := "A receptor-blocking drug binds neurotransmitter receptors"
+  claim := .rel ⟨.ro, 2436, false⟩ e_BLN_competitive_antagonist_drug_at_an_excitatory_neurotransmitter_receptor e_BLN_postsynaptic_neurotransmitter_receptor
+  evidence := []
+/-- It does not activate the receptors it binds -/
+def aqa_3_6_2_2_4_f6 : Statement where
+  id := "aqa-3.6.2.2-4.f6"
+  text := "It does not activate the receptors it binds"
+  claim := .notRel Rel.capableOf e_BLN_competitive_antagonist_drug_at_an_excitatory_neurotransmitter_receptor e_BLN_activation_of_a_postsynaptic_neurotransmitter_receptor
+  evidence := []
+/-- It stops the neurotransmitter binding -/
+def aqa_3_6_2_2_4_f7 : Statement where
+  id := "aqa-3.6.2.2-4.f7"
+  text := "It stops the neurotransmitter binding"
+  claim := .effect e_BLN_competitive_antagonist_drug_at_an_excitatory_neurotransmitter_receptor .neg (.process e_BLN_binding_of_neurotransmitter_to_its_postsynaptic_receptor)
+  evidence := []
+/-- So fewer action potentials form in the postsynaptic neurone -/
+def aqa_3_6_2_2_4_f8 : Statement where
+  id := "aqa-3.6.2.2-4.f8"
+  text := "So fewer action potentials form in the postsynaptic neurone"
+  claim := .mediatedBy e_BLN_competitive_antagonist_drug_at_an_excitatory_neurotransmitter_receptor .neg (.phenotype e_BLN_number_of_action_potentials_in_a_postsynaptic_neurone) (.process e_BLN_binding_of_neurotransmitter_to_its_postsynaptic_receptor)
+  evidence := []
+/-- It inhibits the enzyme that breaks down neurotransmitter -/
+def aqa_3_6_2_2_4_f9 : Statement where
+  id := "aqa-3.6.2.2-4.f9"
+  text := "It inhibits the enzyme that breaks down neurotransmitter"
+  claim := .effect e_BLN_drug_inhibiting_a_neurotransmitter_degrading_enzyme .neg (.activity e_BLN_neurotransmitter_degrading_enzyme_of_a_synaptic_cleft)
+  evidence := []
+/-- Neurotransmitter stays in the cleft longer -/
+def aqa_3_6_2_2_4_f10 : Statement where
+  id := "aqa-3.6.2.2-4.f10"
+  text := "Neurotransmitter stays in the cleft longer"
+  claim := .effect e_BLN_drug_inhibiting_a_neurotransmitter_degrading_enzyme .pos (.phenotype e_BLN_time_neurotransmitter_stays_in_a_synaptic_cleft)
+  evidence := []
+/-- So the postsynaptic membrane is stimulated for longer -/
+def aqa_3_6_2_2_4_f11 : Statement where
+  id := "aqa-3.6.2.2-4.f11"
+  text := "So the postsynaptic membrane is stimulated for longer"
+  claim := .mediatedBy e_BLN_drug_inhibiting_a_neurotransmitter_degrading_enzyme .pos (.phenotype e_BLN_duration_of_stimulation_of_a_postsynaptic_membrane) (.phenotype e_BLN_time_neurotransmitter_stays_in_a_synaptic_cleft)
+  evidence := []
+/-- It increases neurotransmitter release from the presynaptic knob -/
+def aqa_3_6_2_2_4_f12 : Statement where
+  id := "aqa-3.6.2.2-4.f12"
+  text := "It increases neurotransmitter release from the presynaptic knob"
+  claim := .effect e_BLN_drug_increasing_neurotransmitter_release .pos (.process e_BLN_release_of_neurotransmitter_from_a_presynaptic_knob)
+  evidence := []
+/-- So it increases stimulation of the postsynaptic membrane -/
+def aqa_3_6_2_2_4_f13 : Statement where
+  id := "aqa-3.6.2.2-4.f13"
+  text := "So it increases stimulation of the postsynaptic membrane"
+  claim := .mediatedBy e_BLN_drug_increasing_neurotransmitter_release .pos (.phenotype e_BLN_stimulation_of_a_postsynaptic_membrane) (.process e_BLN_release_of_neurotransmitter_from_a_presynaptic_knob)
+  evidence := []
+/-- It stops neurotransmitter release -/
+def aqa_3_6_2_2_4_f14 : Statement where
+  id := "aqa-3.6.2.2-4.f14"
+  text := "It stops neurotransmitter release"
+  claim := .effect e_BLN_drug_preventing_neurotransmitter_release .neg (.process e_BLN_release_of_neurotransmitter_from_a_presynaptic_knob)
+  evidence := []
+/-- So it reduces or stops transmission across the synapse -/
+def aqa_3_6_2_2_4_f15 : Statement where
+  id := "aqa-3.6.2.2-4.f15"
+  text := "So it reduces or stops transmission across the synapse"
+  claim := .mediatedBy e_BLN_drug_preventing_neurotransmitter_release .neg (.process e_GO_0007268) (.process e_BLN_release_of_neurotransmitter_from_a_presynaptic_knob)
+  evidence := []
+/-- A presynaptic calcium channel blocker is one such drug -/
+def aqa_3_6_2_2_4_f16 : Statement where
+  id := "aqa-3.6.2.2-4.f16"
+  text := "A presynaptic calcium channel blocker is one such drug"
+  claim := .rel Rel.isA e_BLN_presynaptic_calcium_ion_channel_blocking_drug e_BLN_drug_preventing_neurotransmitter_release
+  evidence := []
+/-- It blocks calcium ion channels in the presynaptic membrane -/
+def aqa_3_6_2_2_4_f17 : Statement where
+  id := "aqa-3.6.2.2-4.f17"
+  text := "It blocks calcium ion channels in the presynaptic membrane"
+  claim := .effect e_BLN_presynaptic_calcium_ion_channel_blocking_drug .neg (.activity e_BLN_presynaptic_voltage_gated_calcium_ion_channel)
+  evidence := []
+/-- These channels lie in the presynaptic membrane -/
+def aqa_3_6_2_2_4_f18 : Statement where
+  id := "aqa-3.6.2.2-4.f18"
+  text := "These channels lie in the presynaptic membrane"
+  claim := .rel Rel.locatedIn e_BLN_presynaptic_voltage_gated_calcium_ion_channel e_GO_0042734
+  evidence := []
+/-- It blocks reuptake into the presynaptic knob -/
+def aqa_3_6_2_2_4_f19 : Statement where
+  id := "aqa-3.6.2.2-4.f19"
+  text := "It blocks reuptake into the presynaptic knob"
+  claim := .effect e_BLN_drug_blocking_neurotransmitter_reuptake .neg (.process e_BLN_reuptake_of_neurotransmitter_into_a_presynaptic_knob)
+  evidence := []
+/-- So neurotransmitter stays in the cleft longer -/
+def aqa_3_6_2_2_4_f20 : Statement where
+  id := "aqa-3.6.2.2-4.f20"
+  text := "So neurotransmitter stays in the cleft longer"
+  claim := .mediatedBy e_BLN_drug_blocking_neurotransmitter_reuptake .pos (.phenotype e_BLN_time_neurotransmitter_stays_in_a_synaptic_cleft) (.process e_BLN_reuptake_of_neurotransmitter_into_a_presynaptic_knob)
+  evidence := []
+/-- So stimulation of the postsynaptic membrane increases -/
+def aqa_3_6_2_2_4_f21 : Statement where
+  id := "aqa-3.6.2.2-4.f21"
+  text := "So stimulation of the postsynaptic membrane increases"
+  claim := .mediatedBy e_BLN_drug_blocking_neurotransmitter_reuptake .pos (.phenotype e_BLN_stimulation_of_a_postsynaptic_membrane) (.phenotype e_BLN_time_neurotransmitter_stays_in_a_synaptic_cleft)
+  evidence := []
+/-- A skeletal muscle has bundles of muscle fibres -/
+def aqa_3_6_3_2_f1 : Statement where
+  id := "aqa-3.6.3-2.f1"
+  text := "A skeletal muscle has bundles of muscle fibres"
+  claim := .rel Rel.hasPart e_UBERON_0014892 e_BLN_muscle_fascicle
+  evidence := []
+/-- Most skeletal muscles have many bundles of fibres -/
+def aqa_3_6_3_2_f2 : Statement where
+  id := "aqa-3.6.3-2.f2"
+  text := "Most skeletal muscles have many bundles of fibres"
+  claim := .quant .most (.atLeast e_UBERON_0014892 e_BLN_muscle_fascicle 2)
+  evidence := []
+/-- A bundle is made of muscle fibres -/
+def aqa_3_6_3_2_f3 : Statement where
+  id := "aqa-3.6.3-2.f3"
+  text := "A bundle is made of muscle fibres"
+  claim := .rel Rel.hasPart e_BLN_muscle_fascicle e_CL_0008002
+  evidence := []
+/-- A bundle usually holds many fibres -/
+def aqa_3_6_3_2_f4 : Statement where
+  id := "aqa-3.6.3-2.f4"
+  text := "A bundle usually holds many fibres"
+  claim := .quant .most (.atLeast e_BLN_muscle_fascicle e_CL_0008002 2)
+  evidence := []
+/-- A skeletal muscle includes connective tissue -/
+def aqa_3_6_3_2_f5 : Statement where
+  id := "aqa-3.6.3-2.f5"
+  text := "A skeletal muscle includes connective tissue"
+  claim := .rel Rel.hasPart e_UBERON_0014892 e_UBERON_0002384
+  evidence := []
+/-- Each bundle is wrapped in connective tissue -/
+def aqa_3_6_3_2_f6 : Statement where
+  id := "aqa-3.6.3-2.f6"
+  text := "Each bundle is wrapped in connective tissue"
+  claim := .rel Rel.surroundedBy e_BLN_muscle_fascicle e_UBERON_0002384
+  evidence := []
+/-- Connective tissue in a muscle holds the bundles together -/
+def aqa_3_6_3_2_f7 : Statement where
+  id := "aqa-3.6.3-2.f7"
+  text := "Connective tissue in a muscle holds the bundles together"
+  claim := .rel Rel.capableOf (e_UBERON_0002384.inCtx { anatomy := e_UBERON_0014892 }) e_BLN_fascicle_binding
+  evidence := []
+/-- A skeletal muscle fibre is a muscle cell -/
+def aqa_3_6_3_2_f8 : Statement where
+  id := "aqa-3.6.3-2.f8"
+  text := "A skeletal muscle fibre is a muscle cell"
+  claim := .rel Rel.isA e_CL_0008002 e_CL_0000187
+  evidence := []
+/-- A muscle fibre is long -/
+def aqa_3_6_3_2_f9 : Statement where
+  id := "aqa-3.6.3-2.f9"
+  text := "A muscle fibre is long"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0008002 e_PATO_0000573
+  evidence := []
+/-- A muscle fibre has many nuclei -/
+def aqa_3_6_3_2_f10 : Statement where
+  id := "aqa-3.6.3-2.f10"
+  text := "A muscle fibre has many nuclei"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0008002 e_BLN_multinucleate
+  evidence := []
+/-- A muscle fibre has at least two nuclei -/
+def aqa_3_6_3_2_f11 : Statement where
+  id := "aqa-3.6.3-2.f11"
+  text := "A muscle fibre has at least two nuclei"
+  claim := .atLeast e_CL_0008002 e_GO_0005634 2
+  evidence := []
+/-- A muscle fibre forms by fusion of cells -/
+def aqa_3_6_3_2_f12 : Statement where
+  id := "aqa-3.6.3-2.f12"
+  text := "A muscle fibre forms by fusion of cells"
+  claim := .rel ⟨.ro, 2354, false⟩ e_CL_0008002 e_GO_0007520
+  evidence := []
+/-- The fibre is bounded by the sarcolemma -/
+def aqa_3_6_3_2_f13 : Statement where
+  id := "aqa-3.6.3-2.f13"
+  text := "The fibre is bounded by the sarcolemma"
+  claim := .rel Rel.surroundedBy e_CL_0008002 e_GO_0042383
+  evidence := []
+/-- The sarcolemma is the fibre's plasma membrane -/
+def aqa_3_6_3_2_f14 : Statement where
+  id := "aqa-3.6.3-2.f14"
+  text := "The sarcolemma is the fibre's plasma membrane"
+  claim := .rel Rel.isA e_GO_0042383 e_GO_0005886
+  evidence := []
+/-- The fibre is filled with sarcoplasm -/
+def aqa_3_6_3_2_f15 : Statement where
+  id := "aqa-3.6.3-2.f15"
+  text := "The fibre is filled with sarcoplasm"
+  claim := .rel Rel.hasPart e_CL_0008002 e_GO_0016528
+  evidence := []
+/-- Sarcoplasm is the cytoplasm of a muscle fibre -/
+def aqa_3_6_3_2_f16 : Statement where
+  id := "aqa-3.6.3-2.f16"
+  text := "Sarcoplasm is the cytoplasm of a muscle fibre"
+  claim := .rel Rel.isA e_GO_0016528 e_GO_0005737
+  evidence := []
+/-- A muscle fibre has mitochondria -/
+def aqa_3_6_3_2_f17 : Statement where
+  id := "aqa-3.6.3-2.f17"
+  text := "A muscle fibre has mitochondria"
+  claim := .rel Rel.hasPart e_CL_0008002 e_GO_0005739
+  evidence := []
+/-- Most muscle fibres have many mitochondria (fast glycolytic fibres have few) -/
+def aqa_3_6_3_2_f18 : Statement where
+  id := "aqa-3.6.3-2.f18"
+  text := "Most muscle fibres have many mitochondria (fast glycolytic fibres have few)"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_CL_0008002 e_BLN_many_mitochondria)
+  evidence := []
+/-- A muscle fibre has a sarcoplasmic reticulum -/
+def aqa_3_6_3_2_f19 : Statement where
+  id := "aqa-3.6.3-2.f19"
+  text := "A muscle fibre has a sarcoplasmic reticulum"
+  claim := .rel Rel.hasPart e_CL_0008002 e_GO_0016529
+  evidence := []
+/-- The sarcoplasmic reticulum stores calcium ions -/
+def aqa_3_6_3_2_f20 : Statement where
+  id := "aqa-3.6.3-2.f20"
+  text := "The sarcoplasmic reticulum stores calcium ions"
+  claim := .rel Rel.capableOf e_GO_0016529 e_BLN_ca_storage
+  evidence := []
+/-- A muscle fibre has T-tubules -/
+def aqa_3_6_3_2_f22 : Statement where
+  id := "aqa-3.6.3-2.f22"
+  text := "A muscle fibre has T-tubules"
+  claim := .rel Rel.hasPart e_CL_0008002 e_GO_0030315
+  evidence := []
+/-- A T-tubule is an inward fold of the sarcolemma -/
+def aqa_3_6_3_2_f23 : Statement where
+  id := "aqa-3.6.3-2.f23"
+  text := "A T-tubule is an inward fold of the sarcolemma"
+  claim := .rel Rel.isA e_GO_0030315 e_BLN_sarcolemma_infolding
+  evidence := []
+/-- A T-tubule is part of the sarcolemma -/
+def aqa_3_6_3_2_f24 : Statement where
+  id := "aqa-3.6.3-2.f24"
+  text := "A T-tubule is part of the sarcolemma"
+  claim := .rel Rel.partOf e_GO_0030315 e_GO_0042383
+  evidence := []
+/-- T-tubules carry impulses into the fibre -/
+def aqa_3_6_3_2_f25 : Statement where
+  id := "aqa-3.6.3-2.f25"
+  text := "T-tubules carry impulses into the fibre"
+  claim := .rel Rel.capableOf e_GO_0030315 e_BLN_t_tubule_conduction
+  evidence := []
+/-- A muscle fibre contains myofibrils -/
+def aqa_3_6_3_2_f27 : Statement where
+  id := "aqa-3.6.3-2.f27"
+  text := "A muscle fibre contains myofibrils"
+  claim := .rel Rel.hasPart e_CL_0008002 e_GO_0030016
+  evidence := []
+/-- A fibre has many myofibrils -/
+def aqa_3_6_3_2_f28 : Statement where
+  id := "aqa-3.6.3-2.f28"
+  text := "A fibre has many myofibrils"
+  claim := .atLeast e_CL_0008002 e_GO_0030016 2
+  evidence := []
+/-- The myofibrils lie parallel -/
+def aqa_3_6_3_2_f29 : Statement where
+  id := "aqa-3.6.3-2.f29"
+  text := "The myofibrils lie parallel"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0030016.inCtx { cellType := e_CL_0008002 }) e_BLN_parallel_myofibrils
+  evidence := []
+/-- A myofibril is made of sarcomeres -/
+def aqa_3_6_3_2_f30 : Statement where
+  id := "aqa-3.6.3-2.f30"
+  text := "A myofibril is made of sarcomeres"
+  claim := .rel Rel.hasPart e_GO_0030016 e_GO_0030017
+  evidence := []
+/-- A myofibril has many sarcomeres -/
+def aqa_3_6_3_2_f31 : Statement where
+  id := "aqa-3.6.3-2.f31"
+  text := "A myofibril has many sarcomeres"
+  claim := .atLeast e_GO_0030016 e_GO_0030017 2
+  evidence := []
+/-- The sarcomeres repeat along the myofibril -/
+def aqa_3_6_3_2_f32 : Statement where
+  id := "aqa-3.6.3-2.f32"
+  text := "The sarcomeres repeat along the myofibril"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0030016 e_BLN_repeating_units
+  evidence := []
+/-- A sarcomere is bounded by two Z-lines -/
+def aqa_3_6_3_2_f33 : Statement where
+  id := "aqa-3.6.3-2.f33"
+  text := "A sarcomere is bounded by two Z-lines"
+  claim := .count e_GO_0030017 e_GO_0030018 2
+  evidence := []
+/-- A sarcomere runs from one Z-line to the next -/
+def aqa_3_6_3_2_f34 : Statement where
+  id := "aqa-3.6.3-2.f34"
+  text := "A sarcomere runs from one Z-line to the next"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0030017 e_BLN_z_to_z_span
+  evidence := []
+/-- A myofibril has thin filaments -/
+def aqa_3_6_3_2_f35 : Statement where
+  id := "aqa-3.6.3-2.f35"
+  text := "A myofibril has thin filaments"
+  claim := .rel Rel.hasPart e_GO_0030016 e_GO_0005865
+  evidence := []
+/-- A myofibril has thick filaments -/
+def aqa_3_6_3_2_f36 : Statement where
+  id := "aqa-3.6.3-2.f36"
+  text := "A myofibril has thick filaments"
+  claim := .rel Rel.hasPart e_GO_0030016 e_GO_0032982
+  evidence := []
+/-- A thin filament is mostly actin -/
+def aqa_3_6_3_2_f37 : Statement where
+  id := "aqa-3.6.3-2.f37"
+  text := "A thin filament is mostly actin"
+  claim := .rel ⟨.ro, 2473, false⟩ e_GO_0005865 e_BLN_actin
+  evidence := []
+/-- A thick filament is mostly myosin -/
+def aqa_3_6_3_2_f38 : Statement where
+  id := "aqa-3.6.3-2.f38"
+  text := "A thick filament is mostly myosin"
+  claim := .rel ⟨.ro, 2473, false⟩ e_GO_0032982 e_GO_0016459
+  evidence := []
+/-- Actin filaments are thinner than myosin filaments -/
+def aqa_3_6_3_2_f39 : Statement where
+  id := "aqa-3.6.3-2.f39"
+  text := "Actin filaments are thinner than myosin filaments"
+  claim := .less e_GO_0005865 e_GO_0032982 e_BLN_filament_diameter
+  evidence := []
+/-- Thin filaments are attached to the Z-lines -/
+def aqa_3_6_3_2_f40 : Statement where
+  id := "aqa-3.6.3-2.f40"
+  text := "Thin filaments are attached to the Z-lines"
+  claim := .rel ⟨.ro, 20339, false⟩ e_GO_0005865 e_GO_0030018
+  evidence := []
+/-- Thick filaments lie in the middle of the sarcomere -/
+def aqa_3_6_3_2_f41 : Statement where
+  id := "aqa-3.6.3-2.f41"
+  text := "Thick filaments lie in the middle of the sarcomere"
+  claim := .rel Rel.locatedIn e_GO_0032982 e_BLN_sarcomere_middle
+  evidence := []
+/-- Thick filaments overlap the actin filaments -/
+def aqa_3_6_3_2_f42 : Statement where
+  id := "aqa-3.6.3-2.f42"
+  text := "Thick filaments overlap the actin filaments"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0032982 e_BLN_thin_overlap
+  evidence := []
+/-- The A-band is part of the sarcomere -/
+def aqa_3_6_3_2_f43 : Statement where
+  id := "aqa-3.6.3-2.f43"
+  text := "The A-band is part of the sarcomere"
+  claim := .rel Rel.partOf e_GO_0031672 e_GO_0030017
+  evidence := []
+/-- The A-band contains the myosin filaments -/
+def aqa_3_6_3_2_f44 : Statement where
+  id := "aqa-3.6.3-2.f44"
+  text := "The A-band contains the myosin filaments"
+  claim := .rel Rel.hasPart e_GO_0031672 e_GO_0032982
+  evidence := []
+/-- The A-band is as long as the myosin filaments -/
+def aqa_3_6_3_2_f45 : Statement where
+  id := "aqa-3.6.3-2.f45"
+  text := "The A-band is as long as the myosin filaments"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0031672 e_BLN_thick_length_span
+  evidence := []
+/-- The I-band holds actin filaments -/
+def aqa_3_6_3_2_f46 : Statement where
+  id := "aqa-3.6.3-2.f46"
+  text := "The I-band holds actin filaments"
+  claim := .rel Rel.hasPart e_GO_0031674 e_GO_0005865
+  evidence := []
+/-- The I-band holds no myosin filaments -/
+def aqa_3_6_3_2_f47 : Statement where
+  id := "aqa-3.6.3-2.f47"
+  text := "The I-band holds no myosin filaments"
+  claim := .notRel Rel.hasPart e_GO_0031674 e_GO_0032982
+  evidence := []
+/-- The H-zone is the middle of the A-band -/
+def aqa_3_6_3_2_f48 : Statement where
+  id := "aqa-3.6.3-2.f48"
+  text := "The H-zone is the middle of the A-band"
+  claim := .rel Rel.partOf e_GO_0031673 e_GO_0031672
+  evidence := []
+/-- The H-zone holds myosin filaments -/
+def aqa_3_6_3_2_f49 : Statement where
+  id := "aqa-3.6.3-2.f49"
+  text := "The H-zone holds myosin filaments"
+  claim := .rel Rel.hasPart e_GO_0031673 e_GO_0032982
+  evidence := []
+/-- The H-zone holds no actin filaments -/
+def aqa_3_6_3_2_f50 : Statement where
+  id := "aqa-3.6.3-2.f50"
+  text := "The H-zone holds no actin filaments"
+  claim := .notRel Rel.hasPart e_GO_0031673 e_GO_0005865
+  evidence := []
+/-- The I-band looks light -/
+def aqa_3_6_3_2_f51 : Statement where
+  id := "aqa-3.6.3-2.f51"
+  text := "The I-band looks light"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0031674 e_BLN_light_band
+  evidence := []
+/-- The A-band looks dark -/
+def aqa_3_6_3_2_f52 : Statement where
+  id := "aqa-3.6.3-2.f52"
+  text := "The A-band looks dark"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0031672 e_BLN_dark_band
+  evidence := []
+/-- I-bands and A-bands alternate -/
+def aqa_3_6_3_2_f53 : Statement where
+  id := "aqa-3.6.3-2.f53"
+  text := "I-bands and A-bands alternate"
+  claim := .rel ⟨.ro, 2220, false⟩ e_GO_0031674 e_GO_0031672
+  evidence := []
+/-- Skeletal muscle looks striped -/
+def aqa_3_6_3_2_f54 : Statement where
+  id := "aqa-3.6.3-2.f54"
+  text := "Skeletal muscle looks striped"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0014892 e_BLN_striated
+  evidence := []
+/-- The stripes come from alternating light and dark bands -/
+def aqa_3_6_3_2_f55 : Statement where
+  id := "aqa-3.6.3-2.f55"
+  text := "The stripes come from alternating light and dark bands"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_striated e_BLN_band_alternation
+  evidence := []
+/-- Skeletal muscle contraction works by filament sliding -/
+def aqa_3_6_3_3_f1 : Statement where
+  id := "aqa-3.6.3-3.f1"
+  text := "Skeletal muscle contraction works by filament sliding"
+  claim := .rel Rel.hasPart e_GO_0006941 e_GO_0030049
+  evidence := []
+/-- Filament sliding is actin sliding past myosin -/
+def aqa_3_6_3_3_f2 : Statement where
+  id := "aqa-3.6.3-3.f2"
+  text := "Filament sliding is actin sliding past myosin"
+  claim := .rel Rel.hasPart e_GO_0030049 e_BLN_actin_sliding
+  evidence := []
+/-- Actin filaments take part -/
+def aqa_3_6_3_3_f3 : Statement where
+  id := "aqa-3.6.3-3.f3"
+  text := "Actin filaments take part"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_actin_sliding e_GO_0005865
+  evidence := []
+/-- Myosin filaments take part -/
+def aqa_3_6_3_3_f4 : Statement where
+  id := "aqa-3.6.3-3.f4"
+  text := "Myosin filaments take part"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_actin_sliding e_GO_0032982
+  evidence := []
+/-- Actin sliding towards the centre shortens the sarcomere -/
+def aqa_3_6_3_3_f5 : Statement where
+  id := "aqa-3.6.3-3.f5"
+  text := "Actin sliding towards the centre shortens the sarcomere"
+  claim := .effect e_BLN_actin_sliding .neg (.phenotype e_BLN_sarcomere_length)
+  evidence := []
+/-- Myosin-binding sites lie on the actin filament -/
+def aqa_3_6_3_3_f6 : Statement where
+  id := "aqa-3.6.3-3.f6"
+  text := "Myosin-binding sites lie on the actin filament"
+  claim := .rel Rel.partOf e_BLN_myosin_binding_site e_GO_0005865
+  evidence := []
+/-- Tropomyosin blocks the sites -/
+def aqa_3_6_3_3_f7 : Statement where
+  id := "aqa-3.6.3-3.f7"
+  text := "Tropomyosin blocks the sites"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_site_blocking e_BLN_tropomyosin
+  evidence := []
+/-- What is blocked are the myosin-binding sites -/
+def aqa_3_6_3_3_f8 : Statement where
+  id := "aqa-3.6.3-3.f8"
+  text := "What is blocked are the myosin-binding sites"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_site_blocking e_BLN_myosin_binding_site
+  evidence := []
+/-- The sites are blocked while muscle is relaxed -/
+def aqa_3_6_3_3_f9 : Statement where
+  id := "aqa-3.6.3-3.f9"
+  text := "The sites are blocked while muscle is relaxed"
+  claim := .rel Rel.happensDuring e_BLN_site_blocking e_GO_0090075
+  evidence := []
+/-- Blocked sites stop cross-bridges forming -/
+def aqa_3_6_3_3_f10 : Statement where
+  id := "aqa-3.6.3-3.f10"
+  text := "Blocked sites stop cross-bridges forming"
+  claim := .effect e_BLN_site_blocking .neg (.process e_BLN_cross_bridge_formation)
+  evidence := []
+/-- An action potential in a fibre releases calcium from the SR -/
+def aqa_3_6_3_3_f11 : Statement where
+  id := "aqa-3.6.3-3.f11"
+  text := "An action potential in a fibre releases calcium from the SR"
+  claim := .effect (e_GO_0001508.inCtx { cellType := e_CL_0008002 }) .pos (.process e_BLN_sr_ca_release)
+  evidence := []
+/-- Release starts from the SR -/
+def aqa_3_6_3_3_f12 : Statement where
+  id := "aqa-3.6.3-3.f12"
+  text := "Release starts from the SR"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_sr_ca_release e_GO_0016529
+  evidence := []
+/-- Release ends in the sarcoplasm -/
+def aqa_3_6_3_3_f13 : Statement where
+  id := "aqa-3.6.3-3.f13"
+  text := "Release ends in the sarcoplasm"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_sr_ca_release e_GO_0016528
+  evidence := []
+/-- Release moves calcium ions -/
+def aqa_3_6_3_3_f14 : Statement where
+  id := "aqa-3.6.3-3.f14"
+  text := "Release moves calcium ions"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_sr_ca_release e_CHEBI_29108
+  evidence := []
+/-- Calcium ions move tropomyosin -/
+def aqa_3_6_3_3_f15 : Statement where
+  id := "aqa-3.6.3-3.f15"
+  text := "Calcium ions move tropomyosin"
+  claim := .effect e_CHEBI_29108 .pos (.process e_BLN_tropomyosin_shift)
+  evidence := []
+/-- Tropomyosin is what moves -/
+def aqa_3_6_3_3_f16 : Statement where
+  id := "aqa-3.6.3-3.f16"
+  text := "Tropomyosin is what moves"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_tropomyosin_shift e_BLN_tropomyosin
+  evidence := []
+/-- The move exposes the binding sites -/
+def aqa_3_6_3_3_f17 : Statement where
+  id := "aqa-3.6.3-3.f17"
+  text := "The move exposes the binding sites"
+  claim := .effect e_BLN_tropomyosin_shift .pos (.process e_BLN_site_exposure)
+  evidence := []
+/-- Calcium exposes the sites by moving tropomyosin -/
+def aqa_3_6_3_3_f18 : Statement where
+  id := "aqa-3.6.3-3.f18"
+  text := "Calcium exposes the sites by moving tropomyosin"
+  claim := .mediatedBy e_CHEBI_29108 .pos (.process e_BLN_site_exposure) (.process e_BLN_tropomyosin_shift)
+  evidence := []
+/-- Myosin heads bind -/
+def aqa_3_6_3_3_f19 : Statement where
+  id := "aqa-3.6.3-3.f19"
+  text := "Myosin heads bind"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_cross_bridge_formation e_BLN_myosin_head
+  evidence := []
+/-- They bind to the binding sites on actin -/
+def aqa_3_6_3_3_f20 : Statement where
+  id := "aqa-3.6.3-3.f20"
+  text := "They bind to the binding sites on actin"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_cross_bridge_formation e_BLN_myosin_binding_site
+  evidence := []
+/-- Binding follows exposure of the sites -/
+def aqa_3_6_3_3_f21 : Statement where
+  id := "aqa-3.6.3-3.f21"
+  text := "Binding follows exposure of the sites"
+  claim := .rel Rel.precededBy e_BLN_cross_bridge_formation e_BLN_site_exposure
+  evidence := []
+/-- Binding forms an actinomyosin cross-bridge -/
+def aqa_3_6_3_3_f22 : Statement where
+  id := "aqa-3.6.3-3.f22"
+  text := "Binding forms an actinomyosin cross-bridge"
+  claim := .rel Rel.hasOutput e_BLN_cross_bridge_formation e_BLN_cross_bridge
+  evidence := []
+/-- A cross-bridge includes a myosin head -/
+def aqa_3_6_3_3_f23 : Statement where
+  id := "aqa-3.6.3-3.f23"
+  text := "A cross-bridge includes a myosin head"
+  claim := .rel Rel.hasPart e_BLN_cross_bridge e_BLN_myosin_head
+  evidence := []
+/-- A cross-bridge includes actin -/
+def aqa_3_6_3_3_f24 : Statement where
+  id := "aqa-3.6.3-3.f24"
+  text := "A cross-bridge includes actin"
+  claim := .rel Rel.hasPart e_BLN_cross_bridge e_BLN_actin
+  evidence := []
+/-- A myosin head makes a power stroke -/
+def aqa_3_6_3_3_f25 : Statement where
+  id := "aqa-3.6.3-3.f25"
+  text := "A myosin head makes a power stroke"
+  claim := .rel Rel.capableOf e_BLN_myosin_head e_BLN_power_stroke
+  evidence := []
+/-- In a power stroke the head changes angle -/
+def aqa_3_6_3_3_f26 : Statement where
+  id := "aqa-3.6.3-3.f26"
+  text := "In a power stroke the head changes angle"
+  claim := .rel Rel.hasPart e_BLN_power_stroke e_BLN_head_angle_change
+  evidence := []
+/-- The power stroke pulls actin towards the sarcomere centre -/
+def aqa_3_6_3_3_f27 : Statement where
+  id := "aqa-3.6.3-3.f27"
+  text := "The power stroke pulls actin towards the sarcomere centre"
+  claim := .rel Rel.hasPart e_BLN_power_stroke e_BLN_actin_sliding
+  evidence := []
+/-- The power stroke releases ADP -/
+def aqa_3_6_3_3_f28 : Statement where
+  id := "aqa-3.6.3-3.f28"
+  text := "The power stroke releases ADP"
+  claim := .rel Rel.hasOutput e_BLN_power_stroke e_CHEBI_16761
+  evidence := []
+/-- The power stroke releases phosphate -/
+def aqa_3_6_3_3_f29 : Statement where
+  id := "aqa-3.6.3-3.f29"
+  text := "The power stroke releases phosphate"
+  claim := .rel Rel.hasOutput e_BLN_power_stroke e_BLN_inorganic_phosphate
+  evidence := []
+/-- The stroke follows cross-bridge formation -/
+def aqa_3_6_3_3_f30 : Statement where
+  id := "aqa-3.6.3-3.f30"
+  text := "The stroke follows cross-bridge formation"
+  claim := .rel Rel.precededBy e_BLN_power_stroke e_BLN_cross_bridge_formation
+  evidence := []
+/-- ATP binding to the head detaches it from actin -/
+def aqa_3_6_3_3_f31 : Statement where
+  id := "aqa-3.6.3-3.f31"
+  text := "ATP binding to the head detaches it from actin"
+  claim := .effect e_BLN_atp_myosin_binding .pos (.process e_BLN_myosin_detachment)
+  evidence := []
+/-- ATP binds before the head detaches -/
+def aqa_3_6_3_3_f32 : Statement where
+  id := "aqa-3.6.3-3.f32"
+  text := "ATP binds before the head detaches"
+  claim := .rel Rel.precedes e_BLN_atp_myosin_binding e_BLN_myosin_detachment
+  evidence := []
+/-- The binding uses ATP -/
+def aqa_3_6_3_3_f33 : Statement where
+  id := "aqa-3.6.3-3.f33"
+  text := "The binding uses ATP"
+  claim := .rel Rel.hasInput e_BLN_atp_myosin_binding e_CHEBI_15422
+  evidence := []
+/-- A myosin head hydrolyses ATP -/
+def aqa_3_6_3_3_f34 : Statement where
+  id := "aqa-3.6.3-3.f34"
+  text := "A myosin head hydrolyses ATP"
+  claim := .rel Rel.capableOf e_BLN_myosin_head e_BLN_atp_hydrolysis
+  evidence := []
+/-- A myosin head includes ATP hydrolase -/
+def aqa_3_6_3_3_f35 : Statement where
+  id := "aqa-3.6.3-3.f35"
+  text := "A myosin head includes ATP hydrolase"
+  claim := .rel Rel.hasPart e_BLN_myosin_head e_BLN_atp_hydrolase
+  evidence := []
+/-- Calcium ions activate the myosin head's ATP hydrolase -/
+def aqa_3_6_3_3_f36 : Statement where
+  id := "aqa-3.6.3-3.f36"
+  text := "Calcium ions activate the myosin head's ATP hydrolase"
+  claim := .effect e_CHEBI_29108 .pos (.activity (e_BLN_atp_hydrolase.inCtx { component := e_BLN_myosin_head }))
+  evidence := []
+/-- ATP hydrolysis returns the head to its original position -/
+def aqa_3_6_3_3_f37 : Statement where
+  id := "aqa-3.6.3-3.f37"
+  text := "ATP hydrolysis returns the head to its original position"
+  claim := .effect (e_BLN_atp_hydrolysis.inCtx { component := e_BLN_myosin_head }) .pos (.process e_BLN_myosin_head_recovery)
+  evidence := []
+/-- The head returns after it detaches -/
+def aqa_3_6_3_3_f38 : Statement where
+  id := "aqa-3.6.3-3.f38"
+  text := "The head returns after it detaches"
+  claim := .rel Rel.precededBy e_BLN_myosin_head_recovery e_BLN_myosin_detachment
+  evidence := []
+/-- The returned head is ready to bind actin again -/
+def aqa_3_6_3_3_f39 : Statement where
+  id := "aqa-3.6.3-3.f39"
+  text := "The returned head is ready to bind actin again"
+  claim := .effect e_BLN_myosin_head_recovery .pos (.process e_BLN_cross_bridge_formation)
+  evidence := []
+/-- Tropomyosin lies along the actin filament -/
+def aqa_3_6_3_4_f1 : Statement where
+  id := "aqa-3.6.3-4.f1"
+  text := "Tropomyosin lies along the actin filament"
+  claim := .rel Rel.partOf e_BLN_tropomyosin e_GO_0005865
+  evidence := []
+/-- Tropomyosin lies against actin -/
+def aqa_3_6_3_4_f2 : Statement where
+  id := "aqa-3.6.3-4.f2"
+  text := "Tropomyosin lies against actin"
+  claim := .rel ⟨.ro, 2220, false⟩ e_BLN_tropomyosin e_BLN_actin
+  evidence := []
+/-- The binding head carries ADP -/
+def aqa_3_6_3_4_f3 : Statement where
+  id := "aqa-3.6.3-4.f3"
+  text := "The binding head carries ADP"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_cross_bridge_formation (e_BLN_myosin_head.refine ⟨.ro, 20339, false⟩ e_CHEBI_16761)
+  evidence := []
+/-- The binding head carries phosphate -/
+def aqa_3_6_3_4_f4 : Statement where
+  id := "aqa-3.6.3-4.f4"
+  text := "The binding head carries phosphate"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_cross_bridge_formation (e_BLN_myosin_head.refine ⟨.ro, 20339, false⟩ e_BLN_inorganic_phosphate)
+  evidence := []
+/-- The cycle includes attachment -/
+def aqa_3_6_3_4_f5 : Statement where
+  id := "aqa-3.6.3-4.f5"
+  text := "The cycle includes attachment"
+  claim := .rel Rel.hasPart e_BLN_cross_bridge_cycle e_BLN_cross_bridge_formation
+  evidence := []
+/-- The cycle includes the power stroke -/
+def aqa_3_6_3_4_f6 : Statement where
+  id := "aqa-3.6.3-4.f6"
+  text := "The cycle includes the power stroke"
+  claim := .rel Rel.hasPart e_BLN_cross_bridge_cycle e_BLN_power_stroke
+  evidence := []
+/-- The cycle includes detachment -/
+def aqa_3_6_3_4_f7 : Statement where
+  id := "aqa-3.6.3-4.f7"
+  text := "The cycle includes detachment"
+  claim := .rel Rel.hasPart e_BLN_cross_bridge_cycle e_BLN_myosin_detachment
+  evidence := []
+/-- The cycle includes reattachment further along actin -/
+def aqa_3_6_3_4_f8 : Statement where
+  id := "aqa-3.6.3-4.f8"
+  text := "The cycle includes reattachment further along actin"
+  claim := .rel Rel.hasPart e_BLN_cross_bridge_cycle e_BLN_head_reattachment
+  evidence := []
+/-- The cycle repeats -/
+def aqa_3_6_3_4_f9 : Statement where
+  id := "aqa-3.6.3-4.f9"
+  text := "The cycle repeats"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_cross_bridge_cycle e_BLN_repeated
+  evidence := []
+/-- Calcium ions keep the cycle going -/
+def aqa_3_6_3_4_f10 : Statement where
+  id := "aqa-3.6.3-4.f10"
+  text := "Calcium ions keep the cycle going"
+  claim := .effect e_CHEBI_29108 .pos (.process e_BLN_cross_bridge_cycle)
+  evidence := []
+/-- Reattachment forms a new cross-bridge -/
+def aqa_3_6_3_4_f11 : Statement where
+  id := "aqa-3.6.3-4.f11"
+  text := "Reattachment forms a new cross-bridge"
+  claim := .rel Rel.isA e_BLN_head_reattachment e_BLN_cross_bridge_formation
+  evidence := []
+/-- When stimulation stops, uptake lowers sarcoplasmic calcium -/
+def aqa_3_6_3_4_f12 : Statement where
+  id := "aqa-3.6.3-4.f12"
+  text := "When stimulation stops, uptake lowers sarcoplasmic calcium"
+  claim := .mediatedBy e_BLN_stimulation_end .neg (.amount (e_CHEBI_29108.inCtx { component := e_GO_0016528 })) (.process e_BLN_sr_calcium_uptake)
+  evidence := []
+/-- Uptake into the SR is active transport -/
+def aqa_3_6_3_4_f13 : Statement where
+  id := "aqa-3.6.3-4.f13"
+  text := "Uptake into the SR is active transport"
+  claim := .rel Rel.isA e_BLN_sr_calcium_uptake e_BLN_active_transport
+  evidence := []
+/-- Uptake moves calcium ions -/
+def aqa_3_6_3_4_f14 : Statement where
+  id := "aqa-3.6.3-4.f14"
+  text := "Uptake moves calcium ions"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_sr_calcium_uptake e_CHEBI_29108
+  evidence := []
+/-- Uptake ends in the SR -/
+def aqa_3_6_3_4_f15 : Statement where
+  id := "aqa-3.6.3-4.f15"
+  text := "Uptake ends in the SR"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_sr_calcium_uptake e_GO_0016529
+  evidence := []
+/-- Removing calcium lets tropomyosin block the sites again -/
+def aqa_3_6_3_4_f16 : Statement where
+  id := "aqa-3.6.3-4.f16"
+  text := "Removing calcium lets tropomyosin block the sites again"
+  claim := .effect e_BLN_sr_calcium_uptake .pos (.process e_BLN_site_reblocking)
+  evidence := []
+/-- Tropomyosin does the reblocking -/
+def aqa_3_6_3_4_f17 : Statement where
+  id := "aqa-3.6.3-4.f17"
+  text := "Tropomyosin does the reblocking"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_site_reblocking e_BLN_tropomyosin
+  evidence := []
+/-- The muscle relaxes because the sites are blocked again -/
+def aqa_3_6_3_4_f18 : Statement where
+  id := "aqa-3.6.3-4.f18"
+  text := "The muscle relaxes because the sites are blocked again"
+  claim := .mediatedBy e_BLN_sr_calcium_uptake .pos (.process e_GO_0090075) (.process e_BLN_site_reblocking)
+  evidence := []
+/-- ATP hydrolysis in the head needs its ATP hydrolase -/
+def aqa_3_6_3_3_f40 : Statement where
+  id := "aqa-3.6.3-3.f40"
+  text := "ATP hydrolysis in the head needs its ATP hydrolase"
+  claim := .rel ⟨.ro, 2502, false⟩ (e_BLN_atp_hydrolysis.inCtx { component := e_BLN_myosin_head }) e_BLN_atp_hydrolase
+  evidence := []
+/-- Muscle contraction includes ATP hydrolysis -/
+def aqa_3_6_3_5_f1 : Statement where
+  id := "aqa-3.6.3-5.f1"
+  text := "Muscle contraction includes ATP hydrolysis"
+  claim := .rel Rel.hasPart e_GO_0006936 e_BLN_atp_hydrolysis
+  evidence := []
+/-- A myosin head returns to its start position after its power stroke -/
+def aqa_3_6_3_5_f2 : Statement where
+  id := "aqa-3.6.3-5.f2"
+  text := "A myosin head returns to its start position after its power stroke"
+  claim := .rel Rel.precededBy e_BLN_myosin_head_recovery e_BLN_power_stroke
+  evidence := []
+/-- The return involves the myosin head -/
+def aqa_3_6_3_5_f3 : Statement where
+  id := "aqa-3.6.3-5.f3"
+  text := "The return involves the myosin head"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_myosin_head_recovery e_BLN_myosin_head
+  evidence := []
+/-- ATP hydrolysis supplies the return of the myosin head -/
+def aqa_3_6_3_5_f4 : Statement where
+  id := "aqa-3.6.3-5.f4"
+  text := "ATP hydrolysis supplies the return of the myosin head"
+  claim := .rel ⟨.ro, 2413, false⟩ e_BLN_atp_hydrolysis e_BLN_myosin_head_recovery
+  evidence := []
+/-- ATP hydrolysis drives the return of the myosin head -/
+def aqa_3_6_3_5_f5 : Statement where
+  id := "aqa-3.6.3-5.f5"
+  text := "ATP hydrolysis drives the return of the myosin head"
+  claim := .effect e_BLN_atp_hydrolysis .pos (.process e_BLN_myosin_head_recovery)
+  evidence := []
+/-- The return of the myosin head depends on ATP hydrolysis -/
+def aqa_3_6_3_5_f6 : Statement where
+  id := "aqa-3.6.3-5.f6"
+  text := "The return of the myosin head depends on ATP hydrolysis"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_myosin_head_recovery e_BLN_atp_hydrolysis
+  evidence := []
+/-- ATP binds a myosin head -/
+def aqa_3_6_3_5_f7 : Statement where
+  id := "aqa-3.6.3-5.f7"
+  text := "ATP binds a myosin head"
+  claim := .rel ⟨.ro, 2436, false⟩ e_CHEBI_15422 e_BLN_myosin_head
+  evidence := []
+/-- The binding involves ATP -/
+def aqa_3_6_3_5_f8 : Statement where
+  id := "aqa-3.6.3-5.f8"
+  text := "The binding involves ATP"
+  claim := .rel Rel.hasInput e_BLN_atp_myosin_binding e_CHEBI_15422
+  evidence := []
+/-- ATP binding to a myosin head makes it let go of actin -/
+def aqa_3_6_3_5_f9 : Statement where
+  id := "aqa-3.6.3-5.f9"
+  text := "ATP binding to a myosin head makes it let go of actin"
+  claim := .effect e_BLN_atp_myosin_binding .pos (.process e_BLN_myosin_detachment)
+  evidence := []
+/-- Detachment is from an actin filament -/
+def aqa_3_6_3_5_f10 : Statement where
+  id := "aqa-3.6.3-5.f10"
+  text := "Detachment is from an actin filament"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_myosin_detachment e_GO_0005884
+  evidence := []
+/-- Calcium uptake into the sarcoplasmic reticulum is active transport -/
+def aqa_3_6_3_5_f11 : Statement where
+  id := "aqa-3.6.3-5.f11"
+  text := "Calcium uptake into the sarcoplasmic reticulum is active transport"
+  claim := .rel Rel.isA e_BLN_sr_calcium_uptake e_BLN_active_transport
+  evidence := []
+/-- It moves calcium ions -/
+def aqa_3_6_3_5_f12 : Statement where
+  id := "aqa-3.6.3-5.f12"
+  text := "It moves calcium ions"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_sr_calcium_uptake e_CHEBI_29108
+  evidence := []
+/-- It ends in the sarcoplasmic reticulum -/
+def aqa_3_6_3_5_f13 : Statement where
+  id := "aqa-3.6.3-5.f13"
+  text := "It ends in the sarcoplasmic reticulum"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_sr_calcium_uptake e_GO_0016529
+  evidence := []
+/-- It uses ATP -/
+def aqa_3_6_3_5_f14 : Statement where
+  id := "aqa-3.6.3-5.f14"
+  text := "It uses ATP"
+  claim := .rel Rel.hasInput e_BLN_sr_calcium_uptake e_CHEBI_15422
+  evidence := []
+/-- ATP hydrolysis drives calcium uptake into the sarcoplasmic reticulum -/
+def aqa_3_6_3_5_f15 : Statement where
+  id := "aqa-3.6.3-5.f15"
+  text := "ATP hydrolysis drives calcium uptake into the sarcoplasmic reticulum"
+  claim := .effect e_BLN_atp_hydrolysis .pos (.process e_BLN_sr_calcium_uptake)
+  evidence := []
+/-- Muscle relaxation includes calcium uptake into the sarcoplasmic reticulum -/
+def aqa_3_6_3_5_f16 : Statement where
+  id := "aqa-3.6.3-5.f16"
+  text := "Muscle relaxation includes calcium uptake into the sarcoplasmic reticulum"
+  claim := .rel Rel.hasPart e_GO_0090075 e_BLN_sr_calcium_uptake
+  evidence := []
+/-- Most phosphocreatine in the body is stored in muscle fibres -/
+def aqa_3_6_3_5_f17 : Statement where
+  id := "aqa-3.6.3-5.f17"
+  text := "Most phosphocreatine in the body is stored in muscle fibres"
+  claim := .quant .most (.rel Rel.locatedIn e_CHEBI_17287 e_CL_0008002)
+  evidence := []
+/-- Phosphocreatine is an energy store -/
+def aqa_3_6_3_5_f18 : Statement where
+  id := "aqa-3.6.3-5.f18"
+  text := "Phosphocreatine is an energy store"
+  claim := .rel Rel.isA e_CHEBI_17287 e_BLN_energy_store
+  evidence := []
+/-- ATP regeneration from phosphocreatine uses phosphocreatine -/
+def aqa_3_6_3_5_f19 : Statement where
+  id := "aqa-3.6.3-5.f19"
+  text := "ATP regeneration from phosphocreatine uses phosphocreatine"
+  claim := .rel Rel.hasInput e_BLN_pcr_atp_regeneration e_CHEBI_17287
+  evidence := []
+/-- It uses ADP -/
+def aqa_3_6_3_5_f20 : Statement where
+  id := "aqa-3.6.3-5.f20"
+  text := "It uses ADP"
+  claim := .rel Rel.hasInput e_BLN_pcr_atp_regeneration e_CHEBI_16761
+  evidence := []
+/-- It makes ATP -/
+def aqa_3_6_3_5_f21 : Statement where
+  id := "aqa-3.6.3-5.f21"
+  text := "It makes ATP"
+  claim := .rel Rel.hasOutput e_BLN_pcr_atp_regeneration e_CHEBI_15422
+  evidence := []
+/-- It leaves creatine -/
+def aqa_3_6_3_5_f22 : Statement where
+  id := "aqa-3.6.3-5.f22"
+  text := "It leaves creatine"
+  claim := .rel Rel.hasOutput e_BLN_pcr_atp_regeneration e_CHEBI_16919
+  evidence := []
+/-- It is fast -/
+def aqa_3_6_3_5_f23 : Statement where
+  id := "aqa-3.6.3-5.f23"
+  text := "It is fast"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_pcr_atp_regeneration e_BLN_rapid_process
+  evidence := []
+/-- It does not use oxygen -/
+def aqa_3_6_3_5_f24 : Statement where
+  id := "aqa-3.6.3-5.f24"
+  text := "It does not use oxygen"
+  claim := .notRel Rel.hasInput e_BLN_pcr_atp_regeneration e_CHEBI_15379
+  evidence := []
+/-- It supplies ATP for short bursts of intense exercise -/
+def aqa_3_6_3_5_f25 : Statement where
+  id := "aqa-3.6.3-5.f25"
+  text := "It supplies ATP for short bursts of intense exercise"
+  claim := .rel ⟨.ro, 2413, false⟩ e_BLN_pcr_atp_regeneration e_BLN_short_intense_exercise
+  evidence := []
+/-- Intense exercise uses up phosphocreatine in muscle -/
+def aqa_3_6_3_5_f26 : Statement where
+  id := "aqa-3.6.3-5.f26"
+  text := "Intense exercise uses up phosphocreatine in muscle"
+  claim := .effect e_BLN_short_intense_exercise .neg (.amount (e_CHEBI_17287.inCtx { cellType := e_CL_0008002 }))
+  evidence := []
+/-- Muscle phosphocreatine usually runs out within a few seconds of maximal exercise -/
+def aqa_3_6_3_5_f27 : Statement where
+  id := "aqa-3.6.3-5.f27"
+  text := "Muscle phosphocreatine usually runs out within a few seconds of maximal exercise"
+  claim := .quant .most (.measure (e_CHEBI_17287.inCtx { cellType := e_CL_0008002 }) e_BLN_pcr_depletion_time 2 30 "s")
+  evidence := []
+/-- Remaking phosphocreatine uses ATP -/
+def aqa_3_6_3_5_f28 : Statement where
+  id := "aqa-3.6.3-5.f28"
+  text := "Remaking phosphocreatine uses ATP"
+  claim := .rel Rel.hasInput e_BLN_pcr_resynthesis e_CHEBI_15422
+  evidence := []
+/-- It uses creatine -/
+def aqa_3_6_3_5_f29 : Statement where
+  id := "aqa-3.6.3-5.f29"
+  text := "It uses creatine"
+  claim := .rel Rel.hasInput e_BLN_pcr_resynthesis e_CHEBI_16919
+  evidence := []
+/-- It makes phosphocreatine -/
+def aqa_3_6_3_5_f30 : Statement where
+  id := "aqa-3.6.3-5.f30"
+  text := "It makes phosphocreatine"
+  claim := .rel Rel.hasOutput e_BLN_pcr_resynthesis e_CHEBI_17287
+  evidence := []
+/-- It mostly happens while the muscle rests -/
+def aqa_3_6_3_5_f31 : Statement where
+  id := "aqa-3.6.3-5.f31"
+  text := "It mostly happens while the muscle rests"
+  claim := .quant .most (.rel Rel.happensDuring e_BLN_pcr_resynthesis e_BLN_muscle_rest)
+  evidence := []
+/-- A slow-twitch fibre is a skeletal muscle fibre -/
+def aqa_3_6_3_6_f1 : Statement where
+  id := "aqa-3.6.3-6.f1"
+  text := "A slow-twitch fibre is a skeletal muscle fibre"
+  claim := .rel Rel.isA e_CL_0000189 e_CL_0008002
+  evidence := []
+/-- A fast-twitch fibre is a skeletal muscle fibre -/
+def aqa_3_6_3_6_f2 : Statement where
+  id := "aqa-3.6.3-6.f2"
+  text := "A fast-twitch fibre is a skeletal muscle fibre"
+  claim := .rel Rel.isA e_CL_0000190 e_CL_0008002
+  evidence := []
+/-- Slow-twitch fibres contract slowly -/
+def aqa_3_6_3_6_f3 : Statement where
+  id := "aqa-3.6.3-6.f3"
+  text := "Slow-twitch fibres contract slowly"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000189 e_BLN_slow_contraction
+  evidence := []
+/-- Slow-twitch fibres contract more slowly than fast-twitch -/
+def aqa_3_6_3_6_f4 : Statement where
+  id := "aqa-3.6.3-6.f4"
+  text := "Slow-twitch fibres contract more slowly than fast-twitch"
+  claim := .less e_CL_0000189 e_CL_0000190 e_BLN_contraction_speed
+  evidence := []
+/-- Slow-twitch fibres resist fatigue -/
+def aqa_3_6_3_6_f5 : Statement where
+  id := "aqa-3.6.3-6.f5"
+  text := "Slow-twitch fibres resist fatigue"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000189 e_BLN_fatigue_resistance
+  evidence := []
+/-- Slow-twitch fibres can keep contracting for a long time -/
+def aqa_3_6_3_6_f6 : Statement where
+  id := "aqa-3.6.3-6.f6"
+  text := "Slow-twitch fibres can keep contracting for a long time"
+  claim := .rel Rel.capableOf e_CL_0000189 e_BLN_sustained_contraction
+  evidence := []
+/-- Slow-twitch fibres serve sustained low-intensity activity -/
+def aqa_3_6_3_6_f7 : Statement where
+  id := "aqa-3.6.3-6.f7"
+  text := "Slow-twitch fibres serve sustained low-intensity activity"
+  claim := .rel ⟨.ro, 56, false⟩ e_CL_0000189 e_BLN_sustained_low_activity
+  evidence := []
+/-- Slow-twitch fibres are adapted for aerobic respiration -/
+def aqa_3_6_3_6_f8 : Statement where
+  id := "aqa-3.6.3-6.f8"
+  text := "Slow-twitch fibres are adapted for aerobic respiration"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000189 e_BLN_aerobic_adaptation
+  evidence := []
+/-- Slow-twitch fibres respire aerobically -/
+def aqa_3_6_3_6_f9 : Statement where
+  id := "aqa-3.6.3-6.f9"
+  text := "Slow-twitch fibres respire aerobically"
+  claim := .rel Rel.capableOf e_CL_0000189 e_GO_0009060
+  evidence := []
+/-- Slow-twitch fibres have many mitochondria -/
+def aqa_3_6_3_6_f10 : Statement where
+  id := "aqa-3.6.3-6.f10"
+  text := "Slow-twitch fibres have many mitochondria"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000189 e_BLN_many_mitochondria
+  evidence := []
+/-- Slow-twitch fibres have a rich blood supply -/
+def aqa_3_6_3_6_f11 : Statement where
+  id := "aqa-3.6.3-6.f11"
+  text := "Slow-twitch fibres have a rich blood supply"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000189 e_BLN_rich_blood_supply
+  evidence := []
+/-- Slow-twitch fibres have much myoglobin -/
+def aqa_3_6_3_6_f12 : Statement where
+  id := "aqa-3.6.3-6.f12"
+  text := "Slow-twitch fibres have much myoglobin"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000189 e_BLN_high_myoglobin
+  evidence := []
+/-- Myoglobin stores oxygen -/
+def aqa_3_6_3_6_f13 : Statement where
+  id := "aqa-3.6.3-6.f13"
+  text := "Myoglobin stores oxygen"
+  claim := .rel Rel.capableOf e_BLN_myoglobin e_BLN_oxygen_storage
+  evidence := []
+/-- Myoglobin binds oxygen -/
+def aqa_3_6_3_6_f14 : Statement where
+  id := "aqa-3.6.3-6.f14"
+  text := "Myoglobin binds oxygen"
+  claim := .rel ⟨.ro, 2436, false⟩ e_BLN_myoglobin e_CHEBI_15379
+  evidence := []
+/-- Slow-twitch fibres are red -/
+def aqa_3_6_3_6_f15 : Statement where
+  id := "aqa-3.6.3-6.f15"
+  text := "Slow-twitch fibres are red"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000189 e_PATO_0000322
+  evidence := []
+/-- Much myoglobin makes a fibre red -/
+def aqa_3_6_3_6_f16 : Statement where
+  id := "aqa-3.6.3-6.f16"
+  text := "Much myoglobin makes a fibre red"
+  claim := .effect e_BLN_high_myoglobin .pos (.phenotype e_PATO_0000322)
+  evidence := []
+/-- Postural muscles have a high proportion of slow-twitch fibres -/
+def aqa_3_6_3_6_f17 : Statement where
+  id := "aqa-3.6.3-6.f17"
+  text := "Postural muscles have a high proportion of slow-twitch fibres"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_postural_muscle e_BLN_high_slow_proportion
+  evidence := []
+/-- Some back muscles have many slow-twitch fibres -/
+def aqa_3_6_3_6_f18 : Statement where
+  id := "aqa-3.6.3-6.f18"
+  text := "Some back muscles have many slow-twitch fibres"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_BLN_back_muscle e_BLN_high_slow_proportion)
+  evidence := []
+/-- Some back muscles are postural muscles -/
+def aqa_3_6_3_6_f19 : Statement where
+  id := "aqa-3.6.3-6.f19"
+  text := "Some back muscles are postural muscles"
+  claim := .quant .some (.rel Rel.isA e_BLN_back_muscle e_BLN_postural_muscle)
+  evidence := []
+/-- Endurance muscles have many slow-twitch fibres -/
+def aqa_3_6_3_6_f20 : Statement where
+  id := "aqa-3.6.3-6.f20"
+  text := "Endurance muscles have many slow-twitch fibres"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_endurance_muscle e_BLN_high_slow_proportion
+  evidence := []
+/-- Some calf muscles are used for endurance -/
+def aqa_3_6_3_6_f21 : Statement where
+  id := "aqa-3.6.3-6.f21"
+  text := "Some calf muscles are used for endurance"
+  claim := .quant .some (.rel Rel.isA e_BLN_calf_muscle e_BLN_endurance_muscle)
+  evidence := []
+/-- Some calf muscles have many slow-twitch fibres -/
+def aqa_3_6_3_6_f22 : Statement where
+  id := "aqa-3.6.3-6.f22"
+  text := "Some calf muscles have many slow-twitch fibres"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_BLN_calf_muscle e_BLN_high_slow_proportion)
+  evidence := []
+/-- Fast-twitch fibres contract quickly -/
+def aqa_3_6_3_6_f23 : Statement where
+  id := "aqa-3.6.3-6.f23"
+  text := "Fast-twitch fibres contract quickly"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000190 e_BLN_fast_contraction
+  evidence := []
+/-- Fast-twitch fibres contract powerfully -/
+def aqa_3_6_3_6_f24 : Statement where
+  id := "aqa-3.6.3-6.f24"
+  text := "Fast-twitch fibres contract powerfully"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000190 e_BLN_powerful_contraction
+  evidence := []
+/-- Most fast-twitch fibres tire quickly -/
+def aqa_3_6_3_6_f25 : Statement where
+  id := "aqa-3.6.3-6.f25"
+  text := "Most fast-twitch fibres tire quickly"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_CL_0000190 e_BLN_rapid_fatigue)
+  evidence := []
+/-- Most fast-twitch fibres contract for only a short time -/
+def aqa_3_6_3_6_f26 : Statement where
+  id := "aqa-3.6.3-6.f26"
+  text := "Most fast-twitch fibres contract for only a short time"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_CL_0000190 e_BLN_brief_contraction)
+  evidence := []
+/-- Tiring quickly shortens how long the fibre can keep contracting -/
+def aqa_3_6_3_6_f27 : Statement where
+  id := "aqa-3.6.3-6.f27"
+  text := "Tiring quickly shortens how long the fibre can keep contracting"
+  claim := .effect e_BLN_rapid_fatigue .neg (.phenotype e_BLN_contraction_duration)
+  evidence := []
+/-- Most fast-twitch fibres hold many myosin filaments -/
+def aqa_3_6_3_6_f28 : Statement where
+  id := "aqa-3.6.3-6.f28"
+  text := "Most fast-twitch fibres hold many myosin filaments"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_CL_0000190 e_BLN_many_myosin)
+  evidence := []
+/-- Most fast-twitch fibres store much glycogen -/
+def aqa_3_6_3_6_f29 : Statement where
+  id := "aqa-3.6.3-6.f29"
+  text := "Most fast-twitch fibres store much glycogen"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_CL_0000190 e_BLN_large_glycogen_store)
+  evidence := []
+/-- Most fast-twitch fibres store much phosphocreatine -/
+def aqa_3_6_3_6_f30 : Statement where
+  id := "aqa-3.6.3-6.f30"
+  text := "Most fast-twitch fibres store much phosphocreatine"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_CL_0000190 e_BLN_large_pcr_store)
+  evidence := []
+/-- Most fast-twitch fibres have many enzymes for anaerobic respiration -/
+def aqa_3_6_3_6_f31 : Statement where
+  id := "aqa-3.6.3-6.f31"
+  text := "Most fast-twitch fibres have many enzymes for anaerobic respiration"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_CL_0000190 e_BLN_many_anaerobic_enzymes)
+  evidence := []
+/-- Fast-twitch fibres respire anaerobically -/
+def aqa_3_6_3_6_f32 : Statement where
+  id := "aqa-3.6.3-6.f32"
+  text := "Fast-twitch fibres respire anaerobically"
+  claim := .rel Rel.capableOf e_CL_0000190 e_BLN_anaerobic_respiration_muscle
+  evidence := []
+/-- Some fast-twitch fibres have few mitochondria -/
+def aqa_3_6_3_6_f33 : Statement where
+  id := "aqa-3.6.3-6.f33"
+  text := "Some fast-twitch fibres have few mitochondria"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_CL_0000190 e_BLN_few_mitochondria)
+  evidence := []
+/-- Some fast-twitch fibres have little myoglobin -/
+def aqa_3_6_3_6_f34 : Statement where
+  id := "aqa-3.6.3-6.f34"
+  text := "Some fast-twitch fibres have little myoglobin"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_CL_0000190 e_BLN_low_myoglobin)
+  evidence := []
+/-- Some fast-twitch fibres have a poor blood supply -/
+def aqa_3_6_3_6_f35 : Statement where
+  id := "aqa-3.6.3-6.f35"
+  text := "Some fast-twitch fibres have a poor blood supply"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_CL_0000190 e_BLN_poor_blood_supply)
+  evidence := []
+/-- Some fast-twitch fibres are pale -/
+def aqa_3_6_3_6_f36 : Statement where
+  id := "aqa-3.6.3-6.f36"
+  text := "Some fast-twitch fibres are pale"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_CL_0000190 e_BLN_pale_colour)
+  evidence := []
+/-- Little myoglobin makes a fibre pale -/
+def aqa_3_6_3_6_f37 : Statement where
+  id := "aqa-3.6.3-6.f37"
+  text := "Little myoglobin makes a fibre pale"
+  claim := .effect e_BLN_low_myoglobin .pos (.phenotype e_BLN_pale_colour)
+  evidence := []
+/-- Muscles for short bursts of intense activity have many fast-twitch fibres -/
+def aqa_3_6_3_6_f38 : Statement where
+  id := "aqa-3.6.3-6.f38"
+  text := "Muscles for short bursts of intense activity have many fast-twitch fibres"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_burst_muscle e_BLN_high_fast_proportion
+  evidence := []
+/-- Most leg muscles of sprinters have many fast-twitch fibres -/
+def aqa_3_6_3_6_f39 : Statement where
+  id := "aqa-3.6.3-6.f39"
+  text := "Most leg muscles of sprinters have many fast-twitch fibres"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_sprinter_leg_muscle e_BLN_high_fast_proportion)
+  evidence := []
+/-- Most sprinter leg muscles are used for short bursts -/
+def aqa_3_6_3_6_f40 : Statement where
+  id := "aqa-3.6.3-6.f40"
+  text := "Most sprinter leg muscles are used for short bursts"
+  claim := .quant .most (.rel Rel.isA e_BLN_sprinter_leg_muscle e_BLN_burst_muscle)
+  evidence := []
+/-- Back muscles contain slow-twitch fibres -/
+def aqa_3_6_3_6_f41 : Statement where
+  id := "aqa-3.6.3-6.f41"
+  text := "Back muscles contain slow-twitch fibres"
+  claim := .rel Rel.hasPart e_BLN_back_muscle e_CL_0000189
+  evidence := []
+/-- Calf muscles contain slow-twitch fibres -/
+def aqa_3_6_3_6_f42 : Statement where
+  id := "aqa-3.6.3-6.f42"
+  text := "Calf muscles contain slow-twitch fibres"
+  claim := .rel Rel.hasPart e_BLN_calf_muscle e_CL_0000189
+  evidence := []
+/-- A postural back muscle is a postural muscle -/
+def aqa_3_6_3_6_f43 : Statement where
+  id := "aqa-3.6.3-6.f43"
+  text := "A postural back muscle is a postural muscle"
+  claim := .rel Rel.isA e_BLN_postural_back_muscle e_BLN_postural_muscle
+  evidence := []
+/-- Postural back muscles have a high proportion of slow-twitch fibres -/
+def aqa_3_6_3_6_f44 : Statement where
+  id := "aqa-3.6.3-6.f44"
+  text := "Postural back muscles have a high proportion of slow-twitch fibres"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_postural_back_muscle e_BLN_high_slow_proportion
+  evidence := []
+/-- Postural muscles contain slow-twitch fibres -/
+def aqa_3_6_3_6_f45 : Statement where
+  id := "aqa-3.6.3-6.f45"
+  text := "Postural muscles contain slow-twitch fibres"
+  claim := .rel Rel.hasPart e_BLN_postural_muscle e_CL_0000189
+  evidence := []
+/-- Endurance muscles contain slow-twitch fibres -/
+def aqa_3_6_3_6_f46 : Statement where
+  id := "aqa-3.6.3-6.f46"
+  text := "Endurance muscles contain slow-twitch fibres"
+  claim := .rel Rel.hasPart e_BLN_endurance_muscle e_CL_0000189
+  evidence := []
+/-- Muscles for short bursts contain fast-twitch fibres -/
+def aqa_3_6_3_6_f47 : Statement where
+  id := "aqa-3.6.3-6.f47"
+  text := "Muscles for short bursts contain fast-twitch fibres"
+  claim := .rel Rel.hasPart e_BLN_burst_muscle e_CL_0000190
+  evidence := []
+/-- Sprinters' leg muscles contain fast-twitch fibres -/
+def aqa_3_6_3_6_f48 : Statement where
+  id := "aqa-3.6.3-6.f48"
+  text := "Sprinters' leg muscles contain fast-twitch fibres"
+  claim := .rel Rel.hasPart e_BLN_sprinter_leg_muscle e_CL_0000190
+  evidence := []
+/-- Every skeletal muscle fibre contains phosphocreatine -/
+def aqa_3_6_3_5_f34 : Statement where
+  id := "aqa-3.6.3-5.f34"
+  text := "Every skeletal muscle fibre contains phosphocreatine"
+  claim := .rel Rel.hasPart e_CL_0008002 e_CHEBI_17287
+  evidence := []
+/-- A skeletal muscle fibre keeps a store of phosphocreatine -/
+def aqa_3_6_3_5_f35 : Statement where
+  id := "aqa-3.6.3-5.f35"
+  text := "A skeletal muscle fibre keeps a store of phosphocreatine"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0008002 e_BLN_phosphocreatine_store
+  evidence := []
+/-- Fast-twitch fibres have fewer mitochondria than slow-twitch fibres -/
+def aqa_3_6_3_6_f49 : Statement where
+  id := "aqa-3.6.3-6.f49"
+  text := "Fast-twitch fibres have fewer mitochondria than slow-twitch fibres"
+  claim := .quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_mitochondrion_number)
+  evidence := []
+/-- Fast-twitch fibres have less myoglobin than slow-twitch fibres -/
+def aqa_3_6_3_6_f50 : Statement where
+  id := "aqa-3.6.3-6.f50"
+  text := "Fast-twitch fibres have less myoglobin than slow-twitch fibres"
+  claim := .quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_myoglobin_content)
+  evidence := []
+/-- Fast-twitch fibres have a poorer blood supply than slow-twitch fibres -/
+def aqa_3_6_3_6_f51 : Statement where
+  id := "aqa-3.6.3-6.f51"
+  text := "Fast-twitch fibres have a poorer blood supply than slow-twitch fibres"
+  claim := .quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_fibre_blood_supply)
+  evidence := []
+/-- Fast-twitch fibres tire sooner than slow-twitch fibres -/
+def aqa_3_6_3_6_f52 : Statement where
+  id := "aqa-3.6.3-6.f52"
+  text := "Fast-twitch fibres tire sooner than slow-twitch fibres"
+  claim := .quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_fatigue_resistance)
+  evidence := []
+/-- Fast-twitch fibres are paler than slow-twitch fibres -/
+def aqa_3_6_3_6_f53 : Statement where
+  id := "aqa-3.6.3-6.f53"
+  text := "Fast-twitch fibres are paler than slow-twitch fibres"
+  claim := .quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_fibre_redness)
+  evidence := []
+/-- Every enzyme has its own tertiary structure -/
+def aqa_3_6_4_1_2_f1 : Statement where
+  id := "aqa-3.6.4.1-2.f1"
+  text := "Every enzyme has its own tertiary structure"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_enzyme e_BLN_enzyme_tertiary
+  evidence := []
+/-- Every enzyme has an optimum temperature, where its rate is highest -/
+def aqa_3_6_4_1_2_f2 : Statement where
+  id := "aqa-3.6.4.1-2.f2"
+  text := "Every enzyme has an optimum temperature, where its rate is highest"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_enzyme e_BLN_optimum_temp
+  evidence := []
+/-- Every enzyme has an optimum pH, where its rate is highest -/
+def aqa_3_6_4_1_2_f3 : Statement where
+  id := "aqa-3.6.4.1-2.f3"
+  text := "Every enzyme has an optimum pH, where its rate is highest"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_enzyme e_BLN_optimum_ph
+  evidence := []
+/-- A body temperature well above normal breaks hydrogen bonds in enzymes -/
+def aqa_3_6_4_1_2_f4 : Statement where
+  id := "aqa-3.6.4.1-2.f4"
+  text := "A body temperature well above normal breaks hydrogen bonds in enzymes"
+  claim := .effect e_BLN_high_body_temp .neg (.amount e_BLN_hbond_r)
+  evidence := []
+/-- A body temperature well above normal breaks ionic bonds in enzymes -/
+def aqa_3_6_4_1_2_f5 : Statement where
+  id := "aqa-3.6.4.1-2.f5"
+  text := "A body temperature well above normal breaks ionic bonds in enzymes"
+  claim := .effect e_BLN_high_body_temp .neg (.amount e_BLN_ionic_r)
+  evidence := []
+/-- A body temperature well above normal changes the shape of the active site -/
+def aqa_3_6_4_1_2_f6 : Statement where
+  id := "aqa-3.6.4.1-2.f6"
+  text := "A body temperature well above normal changes the shape of the active site"
+  claim := .effect e_BLN_high_body_temp .pos (.phenotype e_BLN_site_shape_loss)
+  evidence := []
+/-- A body temperature well above normal denatures enzymes -/
+def aqa_3_6_4_1_2_f7 : Statement where
+  id := "aqa-3.6.4.1-2.f7"
+  text := "A body temperature well above normal denatures enzymes"
+  claim := .effect e_BLN_high_body_temp .pos (.process e_GO_0030164)
+  evidence := []
+/-- A low body temperature lowers the kinetic energy of molecules -/
+def aqa_3_6_4_1_2_f8 : Statement where
+  id := "aqa-3.6.4.1-2.f8"
+  text := "A low body temperature lowers the kinetic energy of molecules"
+  claim := .effect e_BLN_low_body_temp .neg (.phenotype e_BLN_kinetic_energy)
+  evidence := []
+/-- A low body temperature means fewer collisions of enzyme and substrate -/
+def aqa_3_6_4_1_2_f9 : Statement where
+  id := "aqa-3.6.4.1-2.f9"
+  text := "A low body temperature means fewer collisions of enzyme and substrate"
+  claim := .effect e_BLN_low_body_temp .neg (.phenotype e_BLN_collisions)
+  evidence := []
+/-- So fewer enzyme-substrate complexes form -/
+def aqa_3_6_4_1_2_f10 : Statement where
+  id := "aqa-3.6.4.1-2.f10"
+  text := "So fewer enzyme-substrate complexes form"
+  claim := .mediatedBy e_BLN_low_body_temp .neg (.amount e_BLN_es_complex) (.phenotype e_BLN_kinetic_energy)
+  evidence := []
+/-- A low body temperature slows metabolic reactions -/
+def aqa_3_6_4_1_2_f11 : Statement where
+  id := "aqa-3.6.4.1-2.f11"
+  text := "A low body temperature slows metabolic reactions"
+  claim := .effect e_BLN_low_body_temp .neg (.process e_GO_0008152)
+  evidence := []
+/-- A blood pH away from normal changes the charges on R groups -/
+def aqa_3_6_4_1_2_f12 : Statement where
+  id := "aqa-3.6.4.1-2.f12"
+  text := "A blood pH away from normal changes the charges on R groups"
+  claim := .effect e_BLN_blood_ph_shift .pos (.phenotype e_BLN_r_charge)
+  evidence := []
+/-- A blood pH away from normal breaks ionic bonds in enzymes -/
+def aqa_3_6_4_1_2_f13 : Statement where
+  id := "aqa-3.6.4.1-2.f13"
+  text := "A blood pH away from normal breaks ionic bonds in enzymes"
+  claim := .effect e_BLN_blood_ph_shift .neg (.amount e_BLN_ionic_r)
+  evidence := []
+/-- A blood pH away from normal breaks hydrogen bonds in enzymes -/
+def aqa_3_6_4_1_2_f14 : Statement where
+  id := "aqa-3.6.4.1-2.f14"
+  text := "A blood pH away from normal breaks hydrogen bonds in enzymes"
+  claim := .effect e_BLN_blood_ph_shift .neg (.amount e_BLN_hbond_r)
+  evidence := []
+/-- A blood pH away from normal changes the shape of the active site -/
+def aqa_3_6_4_1_2_f15 : Statement where
+  id := "aqa-3.6.4.1-2.f15"
+  text := "A blood pH away from normal changes the shape of the active site"
+  claim := .effect e_BLN_blood_ph_shift .pos (.phenotype e_BLN_site_shape_loss)
+  evidence := []
+/-- When the active site loses its shape fewer substrate molecules fit it -/
+def aqa_3_6_4_1_2_f16 : Statement where
+  id := "aqa-3.6.4.1-2.f16"
+  text := "When the active site loses its shape fewer substrate molecules fit it"
+  claim := .effect e_BLN_site_shape_loss .neg (.process e_BLN_substrate_binding)
+  evidence := []
+/-- So fewer enzyme-substrate complexes form -/
+def aqa_3_6_4_1_2_f17 : Statement where
+  id := "aqa-3.6.4.1-2.f17"
+  text := "So fewer enzyme-substrate complexes form"
+  claim := .effect e_BLN_site_shape_loss .neg (.amount e_BLN_es_complex)
+  evidence := []
+/-- So the rate of reaction falls -/
+def aqa_3_6_4_1_2_f18 : Statement where
+  id := "aqa-3.6.4.1-2.f18"
+  text := "So the rate of reaction falls"
+  claim := .effect e_BLN_site_shape_loss .neg (.phenotype e_BLN_rate)
+  evidence := []
+/-- Temperature homeostasis keeps body temperature near a set point -/
+def aqa_3_6_4_1_2_f19 : Statement where
+  id := "aqa-3.6.4.1-2.f19"
+  text := "Temperature homeostasis keeps body temperature near a set point"
+  claim := .homeostasis e_GO_0001659 (.phenotype e_BLN_body_temp)
+  evidence := []
+/-- pH homeostasis keeps blood pH near a set point -/
+def aqa_3_6_4_1_2_f20 : Statement where
+  id := "aqa-3.6.4.1-2.f20"
+  text := "pH homeostasis keeps blood pH near a set point"
+  claim := .homeostasis e_BLN_blood_ph_homeostasis (.phenotype e_BLN_blood_ph)
+  evidence := []
+/-- Steady body temperature keeps enzymes near their optimum -/
+def aqa_3_6_4_1_2_f21 : Statement where
+  id := "aqa-3.6.4.1-2.f21"
+  text := "Steady body temperature keeps enzymes near their optimum"
+  claim := .effect e_GO_0001659 .pos (.phenotype e_BLN_near_optimum)
+  evidence := []
+/-- Steady blood pH keeps enzymes near their optimum -/
+def aqa_3_6_4_1_2_f22 : Statement where
+  id := "aqa-3.6.4.1-2.f22"
+  text := "Steady blood pH keeps enzymes near their optimum"
+  claim := .effect e_BLN_blood_ph_homeostasis .pos (.phenotype e_BLN_near_optimum)
+  evidence := []
+/-- Enzymes near their optimum keep metabolic reactions at a steady, suitable rate -/
+def aqa_3_6_4_1_2_f23 : Statement where
+  id := "aqa-3.6.4.1-2.f23"
+  text := "Enzymes near their optimum keep metabolic reactions at a steady, suitable rate"
+  claim := .effect e_BLN_near_optimum .pos (.phenotype e_BLN_steady_metabolic_rate)
+  evidence := []
+/-- Glucose is the main respiratory substrate -/
+def aqa_3_6_4_1_3_f1 : Statement where
+  id := "aqa-3.6.4.1-3.f1"
+  text := "Glucose is the main respiratory substrate"
+  claim := .rel ⟨.ro, 87, false⟩ e_CHEBI_17234 e_BLN_main_resp_substrate
+  evidence := []
+/-- Respiration makes ATP -/
+def aqa_3_6_4_1_3_f2 : Statement where
+  id := "aqa-3.6.4.1-3.f2"
+  text := "Respiration makes ATP"
+  claim := .rel Rel.hasOutput e_GO_0045333 e_CHEBI_15422
+  evidence := []
+/-- Glucose supplied from the blood feeds respiration in body cells -/
+def aqa_3_6_4_1_3_f3 : Statement where
+  id := "aqa-3.6.4.1-3.f3"
+  text := "Glucose supplied from the blood feeds respiration in body cells"
+  claim := .effect e_BLN_blood_glucose_supply .pos (.process e_GO_0045333)
+  evidence := []
+/-- Too little blood glucose cuts the supply of glucose to cells -/
+def aqa_3_6_4_1_3_f4 : Statement where
+  id := "aqa-3.6.4.1-3.f4"
+  text := "Too little blood glucose cuts the supply of glucose to cells"
+  claim := .effect e_HP_0001943 .neg (.process e_BLN_blood_glucose_supply)
+  evidence := []
+/-- Too little blood glucose leaves brain cells short of glucose -/
+def aqa_3_6_4_1_3_f5 : Statement where
+  id := "aqa-3.6.4.1-3.f5"
+  text := "Too little blood glucose leaves brain cells short of glucose"
+  claim := .effect e_HP_0001943 .neg (.amount (e_CHEBI_17234.inCtx { cellType := e_CL_0000540 }))
+  evidence := []
+/-- So brain cells respire less -/
+def aqa_3_6_4_1_3_f6 : Statement where
+  id := "aqa-3.6.4.1-3.f6"
+  text := "So brain cells respire less"
+  claim := .effect e_HP_0001943 .neg (.process (e_GO_0045333.inCtx { cellType := e_CL_0000540 }))
+  evidence := []
+/-- So brain cells make too little ATP -/
+def aqa_3_6_4_1_3_f7 : Statement where
+  id := "aqa-3.6.4.1-3.f7"
+  text := "So brain cells make too little ATP"
+  claim := .effect e_HP_0001943 .neg (.amount (e_CHEBI_15422.inCtx { cellType := e_CL_0000540 }))
+  evidence := []
+/-- High blood glucose draws water from cells by lowering the blood's water potential -/
+def aqa_3_6_4_1_3_f8 : Statement where
+  id := "aqa-3.6.4.1-3.f8"
+  text := "High blood glucose draws water from cells by lowering the blood's water potential"
+  claim := .mediatedBy e_HP_0003074 .pos (.process e_BLN_cell_water_loss) (.phenotype e_BLN_blood_wp)
+  evidence := []
+/-- Cells that lose water shrink -/
+def aqa_3_6_4_1_3_f9 : Statement where
+  id := "aqa-3.6.4.1-3.f9"
+  text := "Cells that lose water shrink"
+  claim := .effect e_BLN_cell_water_loss .pos (.phenotype e_BLN_cell_shrinkage)
+  evidence := []
+/-- High blood glucose makes body cells shrink -/
+def aqa_3_6_4_1_3_f10 : Statement where
+  id := "aqa-3.6.4.1-3.f10"
+  text := "High blood glucose makes body cells shrink"
+  claim := .effect e_HP_0003074 .pos (.phenotype e_BLN_cell_shrinkage)
+  evidence := []
+/-- Shrunken cells work less well -/
+def aqa_3_6_4_1_3_f11 : Statement where
+  id := "aqa-3.6.4.1-3.f11"
+  text := "Shrunken cells work less well"
+  claim := .effect e_BLN_cell_shrinkage .neg (.process e_GO_0008152)
+  evidence := []
+/-- Digesting carbohydrate supplies the glucose absorbed from the gut -/
+def aqa_3_6_4_2_1_f1 : Statement where
+  id := "aqa-3.6.4.2-1.f1"
+  text := "Digesting carbohydrate supplies the glucose absorbed from the gut"
+  claim := .rel ⟨.ro, 2413, false⟩ e_BLN_carbohydrate_digestion e_GO_0001951
+  evidence := []
+/-- Glucose absorbed from the gut enters the blood -/
+def aqa_3_6_4_2_1_f2 : Statement where
+  id := "aqa-3.6.4.2-1.f2"
+  text := "Glucose absorbed from the gut enters the blood"
+  claim := .rel ⟨.ro, 2339, false⟩ e_GO_0001951 e_UBERON_0000178
+  evidence := []
+/-- Exercise speeds respiration in muscle cells -/
+def aqa_3_6_4_2_1_f3 : Statement where
+  id := "aqa-3.6.4.2-1.f3"
+  text := "Exercise speeds respiration in muscle cells"
+  claim := .effect e_BLN_physical_exertion .pos (.process (e_GO_0045333.inCtx { cellType := e_CL_0000187 }))
+  evidence := []
+/-- Exercise speeds glucose uptake by muscle cells -/
+def aqa_3_6_4_2_1_f4 : Statement where
+  id := "aqa-3.6.4.2-1.f4"
+  text := "Exercise speeds glucose uptake by muscle cells"
+  claim := .effect e_BLN_physical_exertion .pos (.process (e_GO_0098708.inCtx { cellType := e_CL_0000187 }))
+  evidence := []
+/-- Glucose taken into cells is used in respiration -/
+def aqa_3_6_4_2_1_f5 : Statement where
+  id := "aqa-3.6.4.2-1.f5"
+  text := "Glucose taken into cells is used in respiration"
+  claim := .rel ⟨.ro, 2413, false⟩ e_GO_0098708 e_GO_0045333
+  evidence := []
+/-- Glucose from glycogen breakdown in the liver is released -/
+def aqa_3_6_4_2_1_f6 : Statement where
+  id := "aqa-3.6.4.2-1.f6"
+  text := "Glucose from glycogen breakdown in the liver is released"
+  claim := .rel ⟨.ro, 2413, false⟩ (e_GO_0005980.inCtx { cellType := e_CL_0000182 }) e_BLN_hepatic_glucose_release
+  evidence := []
+/-- Release of glucose from the liver raises blood glucose -/
+def aqa_3_6_4_2_1_f7 : Statement where
+  id := "aqa-3.6.4.2-1.f7"
+  text := "Release of glucose from the liver raises blood glucose"
+  claim := .effect e_BLN_hepatic_glucose_release .pos (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Glucose uptake by liver cells lowers blood glucose -/
+def aqa_3_6_4_2_1_f8 : Statement where
+  id := "aqa-3.6.4.2-1.f8"
+  text := "Glucose uptake by liver cells lowers blood glucose"
+  claim := .effect (e_GO_0098708.inCtx { cellType := e_CL_0000182 }) .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Glucose uptake by muscle cells lowers blood glucose -/
+def aqa_3_6_4_2_1_f9 : Statement where
+  id := "aqa-3.6.4.2-1.f9"
+  text := "Glucose uptake by muscle cells lowers blood glucose"
+  claim := .effect (e_GO_0098708.inCtx { cellType := e_CL_0000187 }) .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Making glycogen in liver cells lowers blood glucose -/
+def aqa_3_6_4_2_1_f10 : Statement where
+  id := "aqa-3.6.4.2-1.f10"
+  text := "Making glycogen in liver cells lowers blood glucose"
+  claim := .effect (e_GO_0005978.inCtx { cellType := e_CL_0000182 }) .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Making glycogen in muscle cells lowers blood glucose -/
+def aqa_3_6_4_2_1_f11 : Statement where
+  id := "aqa-3.6.4.2-1.f11"
+  text := "Making glycogen in muscle cells lowers blood glucose"
+  claim := .effect (e_GO_0005978.inCtx { cellType := e_CL_0000187 }) .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Muscle cells make glycogen from glucose -/
+def aqa_3_6_4_2_1_f12 : Statement where
+  id := "aqa-3.6.4.2-1.f12"
+  text := "Muscle cells make glycogen from glucose"
+  claim := .rel Rel.hasInput (e_GO_0005978.inCtx { cellType := e_CL_0000187 }) e_CHEBI_17234
+  evidence := []
+/-- Fat can be made from glucose -/
+def aqa_3_6_4_2_1_f13 : Statement where
+  id := "aqa-3.6.4.2-1.f13"
+  text := "Fat can be made from glucose"
+  claim := .rel Rel.hasInput e_BLN_glucose_to_fat e_CHEBI_17234
+  evidence := []
+/-- That process makes fat -/
+def aqa_3_6_4_2_1_f14 : Statement where
+  id := "aqa-3.6.4.2-1.f14"
+  text := "That process makes fat"
+  claim := .rel Rel.hasOutput e_BLN_glucose_to_fat e_CHEBI_17855
+  evidence := []
+/-- Liver cells turning glucose into fat lowers blood glucose -/
+def aqa_3_6_4_2_1_f15 : Statement where
+  id := "aqa-3.6.4.2-1.f15"
+  text := "Liver cells turning glucose into fat lowers blood glucose"
+  claim := .effect (e_BLN_glucose_to_fat.inCtx { cellType := e_CL_0000182 }) .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Glucagon increases glucose release from the liver -/
+def aqa_3_6_4_2_1_f16 : Statement where
+  id := "aqa-3.6.4.2-1.f16"
+  text := "Glucagon increases glucose release from the liver"
+  claim := .effect e_PR_P01275 .pos (.process e_BLN_hepatic_glucose_release)
+  evidence := []
+/-- Adrenaline increases glucose release from the liver -/
+def aqa_3_6_4_2_1_f17 : Statement where
+  id := "aqa-3.6.4.2-1.f17"
+  text := "Adrenaline increases glucose release from the liver"
+  claim := .effect e_CHEBI_33568 .pos (.process e_BLN_hepatic_glucose_release)
+  evidence := []
+/-- Insulin increases glucose uptake by its muscle and fat target cells -/
+def aqa_3_6_4_2_1_f18 : Statement where
+  id := "aqa-3.6.4.2-1.f18"
+  text := "Insulin increases glucose uptake by its muscle and fat target cells"
+  claim := .effect e_CHEBI_145810 .pos (.process (e_GO_0098708.inCtx { cellType := e_BLN_insulin_target }))
+  evidence := []
+/-- Glycogenesis in liver cells lowers blood glucose -/
+def aqa_3_6_4_2_2_f1 : Statement where
+  id := "aqa-3.6.4.2-2.f1"
+  text := "Glycogenesis in liver cells lowers blood glucose"
+  claim := .effect (e_GO_0005978.inCtx { cellType := e_CL_0000182 }) .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- High blood glucose usually raises insulin secretion -/
+def aqa_3_6_4_2_2_f2 : Statement where
+  id := "aqa-3.6.4.2-2.f2"
+  text := "High blood glucose usually raises insulin secretion"
+  claim := .quant .most (.effect e_HP_0003074 .pos (.process e_GO_0030073))
+  evidence := []
+/-- High blood glucose usually speeds glycogenesis in liver cells through insulin -/
+def aqa_3_6_4_2_2_f3 : Statement where
+  id := "aqa-3.6.4.2-2.f3"
+  text := "High blood glucose usually speeds glycogenesis in liver cells through insulin"
+  claim := .quant .most (.mediatedBy e_HP_0003074 .pos (.process (e_GO_0005978.inCtx { cellType := e_CL_0000182 })) (.amount e_CHEBI_145810))
+  evidence := []
+/-- In liver cells glycogenolysis starts from glycogen -/
+def aqa_3_6_4_2_2_f4 : Statement where
+  id := "aqa-3.6.4.2-2.f4"
+  text := "In liver cells glycogenolysis starts from glycogen"
+  claim := .rel Rel.hasInput (e_GO_0005980.inCtx { cellType := e_CL_0000182 }) e_CHEBI_28087
+  evidence := []
+/-- In liver cells glycogenolysis breaks glycogen down -/
+def aqa_3_6_4_2_2_f5 : Statement where
+  id := "aqa-3.6.4.2-2.f5"
+  text := "In liver cells glycogenolysis breaks glycogen down"
+  claim := .rel ⟨.ro, 2586, false⟩ (e_GO_0005980.inCtx { cellType := e_CL_0000182 }) e_CHEBI_28087
+  evidence := []
+/-- Adrenaline activates glycogen phosphorylase in liver cells -/
+def aqa_3_6_4_2_2_f6 : Statement where
+  id := "aqa-3.6.4.2-2.f6"
+  text := "Adrenaline activates glycogen phosphorylase in liver cells"
+  claim := .effect e_CHEBI_33568 .pos (.activity (e_PR_000022778.inCtx { cellType := e_CL_0000182 }))
+  evidence := []
+/-- So adrenaline speeds glycogen breakdown in liver cells -/
+def aqa_3_6_4_2_2_f7 : Statement where
+  id := "aqa-3.6.4.2-2.f7"
+  text := "So adrenaline speeds glycogen breakdown in liver cells"
+  claim := .mediatedBy e_CHEBI_33568 .pos (.process (e_GO_0005980.inCtx { cellType := e_CL_0000182 })) (.activity (e_PR_000022778.inCtx { cellType := e_CL_0000182 }))
+  evidence := []
+/-- Gluconeogenesis starts from non-carbohydrate molecules -/
+def aqa_3_6_4_2_2_f8 : Statement where
+  id := "aqa-3.6.4.2-2.f8"
+  text := "Gluconeogenesis starts from non-carbohydrate molecules"
+  claim := .rel Rel.hasInput e_GO_0006094 e_BLN_non_carb_source
+  evidence := []
+/-- Glycerol is not a carbohydrate -/
+def aqa_3_6_4_2_2_f9 : Statement where
+  id := "aqa-3.6.4.2-2.f9"
+  text := "Glycerol is not a carbohydrate"
+  claim := .rel Rel.isA e_CHEBI_17754 e_BLN_non_carb_source
+  evidence := []
+/-- Amino acids are not carbohydrates -/
+def aqa_3_6_4_2_2_f10 : Statement where
+  id := "aqa-3.6.4.2-2.f10"
+  text := "Amino acids are not carbohydrates"
+  claim := .rel Rel.isA e_BLN_proteinogenic_aa e_BLN_non_carb_source
+  evidence := []
+/-- In liver cells gluconeogenesis starts from non-carbohydrate molecules -/
+def aqa_3_6_4_2_2_f11 : Statement where
+  id := "aqa-3.6.4.2-2.f11"
+  text := "In liver cells gluconeogenesis starts from non-carbohydrate molecules"
+  claim := .rel Rel.hasInput (e_GO_0006094.inCtx { cellType := e_CL_0000182 }) e_BLN_non_carb_source
+  evidence := []
+/-- Low blood glucose usually raises glucagon secretion -/
+def aqa_3_6_4_2_2_f12 : Statement where
+  id := "aqa-3.6.4.2-2.f12"
+  text := "Low blood glucose usually raises glucagon secretion"
+  claim := .quant .most (.effect e_HP_0001943 .pos (.process e_GO_0070091))
+  evidence := []
+/-- Low blood glucose usually speeds gluconeogenesis in liver cells through glucagon -/
+def aqa_3_6_4_2_2_f13 : Statement where
+  id := "aqa-3.6.4.2-2.f13"
+  text := "Low blood glucose usually speeds gluconeogenesis in liver cells through glucagon"
+  claim := .quant .most (.mediatedBy e_HP_0001943 .pos (.process (e_GO_0006094.inCtx { cellType := e_CL_0000182 })) (.amount e_PR_P01275))
+  evidence := []
+/-- Once liver glycogen runs out, liver cells usually make more glucose by gluconeogenesis -/
+def aqa_3_6_4_2_2_f14 : Statement where
+  id := "aqa-3.6.4.2-2.f14"
+  text := "Once liver glycogen runs out, liver cells usually make more glucose by gluconeogenesis"
+  claim := .quant .most (.effect e_BLN_liver_glycogen_depletion .pos (.process (e_GO_0006094.inCtx { cellType := e_CL_0000182 })))
+  evidence := []
+/-- Glucagon speeds gluconeogenesis in liver cells -/
+def aqa_3_6_4_2_2_f15 : Statement where
+  id := "aqa-3.6.4.2-2.f15"
+  text := "Glucagon speeds gluconeogenesis in liver cells"
+  claim := .effect e_PR_P01275 .pos (.process (e_GO_0006094.inCtx { cellType := e_CL_0000182 }))
+  evidence := []
+/-- Glucagon is a first messenger -/
+def aqa_3_6_4_2_6_f1 : Statement where
+  id := "aqa-3.6.4.2-6.f1"
+  text := "Glucagon is a first messenger"
+  claim := .rel Rel.isA e_PR_P01275 e_BLN_first_messenger
+  evidence := []
+/-- Adrenaline is a first messenger -/
+def aqa_3_6_4_2_6_f2 : Statement where
+  id := "aqa-3.6.4.2-6.f2"
+  text := "Adrenaline is a first messenger"
+  claim := .rel Rel.isA e_CHEBI_33568 e_BLN_first_messenger
+  evidence := []
+/-- Liver cells have glucagon receptors in their cell-surface membrane -/
+def aqa_3_6_4_2_6_f3 : Statement where
+  id := "aqa-3.6.4.2-6.f3"
+  text := "Liver cells have glucagon receptors in their cell-surface membrane"
+  claim := .rel Rel.hasPart (e_GO_0005886.inCtx { cellType := e_CL_0000182 }) e_PR_000007892
+  evidence := []
+/-- Liver cells have adrenergic receptors in their cell-surface membrane -/
+def aqa_3_6_4_2_6_f4 : Statement where
+  id := "aqa-3.6.4.2-6.f4"
+  text := "Liver cells have adrenergic receptors in their cell-surface membrane"
+  claim := .rel Rel.hasPart (e_GO_0005886.inCtx { cellType := e_CL_0000182 }) e_BLN_adrenergic_receptor
+  evidence := []
+/-- The glucagon receptor has a shape complementary to glucagon -/
+def aqa_3_6_4_2_6_f5 : Statement where
+  id := "aqa-3.6.4.2-6.f5"
+  text := "The glucagon receptor has a shape complementary to glucagon"
+  claim := .rel ⟨.ro, 53, false⟩ e_PR_000007892 e_BLN_comp_glucagon
+  evidence := []
+/-- An adrenergic receptor has a shape complementary to adrenaline -/
+def aqa_3_6_4_2_6_f6 : Statement where
+  id := "aqa-3.6.4.2-6.f6"
+  text := "An adrenergic receptor has a shape complementary to adrenaline"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_adrenergic_receptor e_BLN_comp_adrenaline
+  evidence := []
+/-- Usually glucagon binds its receptor from outside the cell -/
+def aqa_3_6_4_2_6_f7 : Statement where
+  id := "aqa-3.6.4.2-6.f7"
+  text := "Usually glucagon binds its receptor from outside the cell"
+  claim := .quant .most (.rel Rel.locatedIn (e_PR_P01275.refine ⟨.ro, 2436, false⟩ e_PR_000007892) e_GO_0005576)
+  evidence := []
+/-- Usually adrenaline binds its receptor from outside the cell -/
+def aqa_3_6_4_2_6_f8 : Statement where
+  id := "aqa-3.6.4.2-6.f8"
+  text := "Usually adrenaline binds its receptor from outside the cell"
+  claim := .quant .most (.rel Rel.locatedIn (e_CHEBI_33568.refine ⟨.ro, 2436, false⟩ e_BLN_adrenergic_receptor) e_GO_0005576)
+  evidence := []
+/-- Glucagon does not enter the cytosol -/
+def aqa_3_6_4_2_6_f9 : Statement where
+  id := "aqa-3.6.4.2-6.f9"
+  text := "Glucagon does not enter the cytosol"
+  claim := .notRel Rel.locatedIn e_PR_P01275 e_GO_0005829
+  evidence := []
+/-- Glucagon binding changes the receptor's shape -/
+def aqa_3_6_4_2_6_f10 : Statement where
+  id := "aqa-3.6.4.2-6.f10"
+  text := "Glucagon binding changes the receptor's shape"
+  claim := .effect e_PR_P01275 .pos (.process e_BLN_gr_shape_change)
+  evidence := []
+/-- The change of shape activates adenylate cyclase -/
+def aqa_3_6_4_2_6_f12 : Statement where
+  id := "aqa-3.6.4.2-6.f12"
+  text := "The change of shape activates adenylate cyclase"
+  claim := .effect e_BLN_gr_shape_change .pos (.activity e_GO_0004016)
+  evidence := []
+/-- Glucagon activates adenylate cyclase through its receptor -/
+def aqa_3_6_4_2_6_f13 : Statement where
+  id := "aqa-3.6.4.2-6.f13"
+  text := "Glucagon activates adenylate cyclase through its receptor"
+  claim := .mediatedBy e_PR_P01275 .pos (.activity e_GO_0004016) (.activity e_PR_000007892)
+  evidence := []
+/-- In liver cells adrenaline activates adenylate cyclase through its receptor -/
+def aqa_3_6_4_2_6_f14 : Statement where
+  id := "aqa-3.6.4.2-6.f14"
+  text := "In liver cells adrenaline activates adenylate cyclase through its receptor"
+  claim := .mediatedBy e_CHEBI_33568 .pos (.activity (e_GO_0004016.inCtx { cellType := e_CL_0000182 })) (.activity (e_BLN_adrenergic_receptor.inCtx { cellType := e_CL_0000182 }))
+  evidence := []
+/-- Adenylate cyclase is an enzyme -/
+def aqa_3_6_4_2_6_f15 : Statement where
+  id := "aqa-3.6.4.2-6.f15"
+  text := "Adenylate cyclase is an enzyme"
+  claim := .rel Rel.isA e_BLN_adenylate_cyclase e_BLN_enzyme
+  evidence := []
+/-- Adenylate cyclase catalyses the adenylate cyclase reaction -/
+def aqa_3_6_4_2_6_f16 : Statement where
+  id := "aqa-3.6.4.2-6.f16"
+  text := "Adenylate cyclase catalyses the adenylate cyclase reaction"
+  claim := .rel Rel.capableOf e_BLN_adenylate_cyclase e_GO_0004016
+  evidence := []
+/-- In liver cells the reaction runs at the inner face of the cell-surface membrane -/
+def aqa_3_6_4_2_6_f17 : Statement where
+  id := "aqa-3.6.4.2-6.f17"
+  text := "In liver cells the reaction runs at the inner face of the cell-surface membrane"
+  claim := .rel Rel.occursIn (e_GO_0004016.inCtx { cellType := e_CL_0000182 }) e_GO_0009898
+  evidence := []
+/-- Adenylate cyclase uses ATP -/
+def aqa_3_6_4_2_6_f18 : Statement where
+  id := "aqa-3.6.4.2-6.f18"
+  text := "Adenylate cyclase uses ATP"
+  claim := .rel Rel.hasInput e_GO_0004016 e_CHEBI_15422
+  evidence := []
+/-- Adenylate cyclase makes cyclic AMP -/
+def aqa_3_6_4_2_6_f19 : Statement where
+  id := "aqa-3.6.4.2-6.f19"
+  text := "Adenylate cyclase makes cyclic AMP"
+  claim := .rel Rel.hasOutput e_GO_0004016 e_CHEBI_17489
+  evidence := []
+/-- Cyclic AMP acts as a second messenger -/
+def aqa_3_6_4_2_6_f20 : Statement where
+  id := "aqa-3.6.4.2-6.f20"
+  text := "Cyclic AMP acts as a second messenger"
+  claim := .rel ⟨.ro, 87, false⟩ e_CHEBI_17489 e_BLN_second_messenger
+  evidence := []
+/-- Glucagon raises cyclic AMP in liver cells -/
+def aqa_3_6_4_2_6_f21 : Statement where
+  id := "aqa-3.6.4.2-6.f21"
+  text := "Glucagon raises cyclic AMP in liver cells"
+  claim := .effect e_PR_P01275 .pos (.amount (e_CHEBI_17489.inCtx { cellType := e_CL_0000182 }))
+  evidence := []
+/-- Adrenaline raises cyclic AMP in liver cells -/
+def aqa_3_6_4_2_6_f22 : Statement where
+  id := "aqa-3.6.4.2-6.f22"
+  text := "Adrenaline raises cyclic AMP in liver cells"
+  claim := .effect e_CHEBI_33568 .pos (.amount (e_CHEBI_17489.inCtx { cellType := e_CL_0000182 }))
+  evidence := []
+/-- Glucagon's signal is carried inside the cell by cyclic AMP -/
+def aqa_3_6_4_2_6_f23 : Statement where
+  id := "aqa-3.6.4.2-6.f23"
+  text := "Glucagon's signal is carried inside the cell by cyclic AMP"
+  claim := .mediatedBy e_PR_P01275 .pos (.activity e_GO_0004691) (.amount (e_CHEBI_17489.inCtx { component := e_GO_0005829 }))
+  evidence := []
+/-- Cyclic AMP activates protein kinase A -/
+def aqa_3_6_4_2_6_f24 : Statement where
+  id := "aqa-3.6.4.2-6.f24"
+  text := "Cyclic AMP activates protein kinase A"
+  claim := .effect e_CHEBI_17489 .pos (.activity e_GO_0004691)
+  evidence := []
+/-- Protein kinase A starts a cascade of enzyme activations -/
+def aqa_3_6_4_2_6_f25 : Statement where
+  id := "aqa-3.6.4.2-6.f25"
+  text := "Protein kinase A starts a cascade of enzyme activations"
+  claim := .effect e_GO_0004691 .pos (.process e_BLN_phosphorylase_cascade)
+  evidence := []
+/-- Protein kinase A activates phosphorylase kinase -/
+def aqa_3_6_4_2_6_f26 : Statement where
+  id := "aqa-3.6.4.2-6.f26"
+  text := "Protein kinase A activates phosphorylase kinase"
+  claim := .effect e_GO_0004691 .pos (.activity e_GO_0004689)
+  evidence := []
+/-- Phosphorylase kinase activates glycogen phosphorylase -/
+def aqa_3_6_4_2_6_f27 : Statement where
+  id := "aqa-3.6.4.2-6.f27"
+  text := "Phosphorylase kinase activates glycogen phosphorylase"
+  claim := .effect e_GO_0004689 .pos (.activity e_PR_000022778)
+  evidence := []
+/-- The cascade speeds glycogenolysis in liver cells -/
+def aqa_3_6_4_2_6_f28 : Statement where
+  id := "aqa-3.6.4.2-6.f28"
+  text := "The cascade speeds glycogenolysis in liver cells"
+  claim := .effect e_BLN_phosphorylase_cascade .pos (.process (e_GO_0005980.inCtx { cellType := e_CL_0000182 }))
+  evidence := []
+/-- Protein kinase A speeds glycogenolysis through glycogen phosphorylase -/
+def aqa_3_6_4_2_6_f29 : Statement where
+  id := "aqa-3.6.4.2-6.f29"
+  text := "Protein kinase A speeds glycogenolysis through glycogen phosphorylase"
+  claim := .mediatedBy e_GO_0004691 .pos (.process (e_GO_0005980.inCtx { cellType := e_CL_0000182 })) (.activity e_PR_000022778)
+  evidence := []
+/-- Glucose usually leaves liver cells by facilitated diffusion -/
+def aqa_3_6_4_2_6_f31 : Statement where
+  id := "aqa-3.6.4.2-6.f31"
+  text := "Glucose usually leaves liver cells by facilitated diffusion"
+  claim := .quant .most (.rel Rel.isA e_BLN_hepatic_glucose_release e_BLN_facilitated_diffusion)
+  evidence := []
+/-- It moves into the blood -/
+def aqa_3_6_4_2_6_f32 : Statement where
+  id := "aqa-3.6.4.2-6.f32"
+  text := "It moves into the blood"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_hepatic_glucose_release e_UBERON_0000178
+  evidence := []
+/-- Glycogenolysis supplies the glucose that leaves the liver cell -/
+def aqa_3_6_4_2_6_f33 : Statement where
+  id := "aqa-3.6.4.2-6.f33"
+  text := "Glycogenolysis supplies the glucose that leaves the liver cell"
+  claim := .rel ⟨.ro, 2413, false⟩ (e_GO_0005980.inCtx { cellType := e_CL_0000182 }) e_BLN_hepatic_glucose_release
+  evidence := []
+/-- Glucose released from liver cells raises blood glucose -/
+def aqa_3_6_4_2_6_f34 : Statement where
+  id := "aqa-3.6.4.2-6.f34"
+  text := "Glucose released from liver cells raises blood glucose"
+  claim := .effect e_BLN_hepatic_glucose_release .pos (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Beta cells are in the islets of Langerhans -/
+def aqa_3_6_4_2_7_f1 : Statement where
+  id := "aqa-3.6.4.2-7.f1"
+  text := "Beta cells are in the islets of Langerhans"
+  claim := .rel Rel.locatedIn e_CL_0000169 e_UBERON_0000006
+  evidence := []
+/-- In type I diabetes the immune system destroys beta cells -/
+def aqa_3_6_4_2_7_f2 : Statement where
+  id := "aqa-3.6.4.2-7.f2"
+  text := "In type I diabetes the immune system destroys beta cells"
+  claim := .effect e_MONDO_0005147 .pos (.process e_BLN_beta_cell_destruction)
+  evidence := []
+/-- That destruction is done by the immune system -/
+def aqa_3_6_4_2_7_f3 : Statement where
+  id := "aqa-3.6.4.2-7.f3"
+  text := "That destruction is done by the immune system"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_beta_cell_destruction e_UBERON_0002405
+  evidence := []
+/-- It reduces the number of beta cells -/
+def aqa_3_6_4_2_7_f4 : Statement where
+  id := "aqa-3.6.4.2-7.f4"
+  text := "It reduces the number of beta cells"
+  claim := .effect e_BLN_beta_cell_destruction .neg (.amount e_CL_0000169)
+  evidence := []
+/-- In type I diabetes the body has little insulin -/
+def aqa_3_6_4_2_7_f5 : Statement where
+  id := "aqa-3.6.4.2-7.f5"
+  text := "In type I diabetes the body has little insulin"
+  claim := .effect e_MONDO_0005147 .neg (.amount e_CHEBI_145810)
+  evidence := []
+/-- More carbohydrate eaten needs more insulin injected -/
+def aqa_3_6_4_2_7_f6 : Statement where
+  id := "aqa-3.6.4.2-7.f6"
+  text := "More carbohydrate eaten needs more insulin injected"
+  claim := .effect e_BLN_carb_intake .pos (.phenotype e_BLN_insulin_dose)
+  evidence := []
+/-- Higher blood glucose needs more insulin injected -/
+def aqa_3_6_4_2_7_f7 : Statement where
+  id := "aqa-3.6.4.2-7.f7"
+  text := "Higher blood glucose needs more insulin injected"
+  claim := .effect (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }) .pos (.phenotype e_BLN_insulin_dose)
+  evidence := []
+/-- Insulin treatment usually includes testing blood glucose -/
+def aqa_3_6_4_2_7_f8 : Statement where
+  id := "aqa-3.6.4.2-7.f8"
+  text := "Insulin treatment usually includes testing blood glucose"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_insulin_therapy e_BLN_blood_glucose_test)
+  evidence := []
+/-- Type II diabetes usually involves insulin resistance -/
+def aqa_3_6_4_2_7_f9 : Statement where
+  id := "aqa-3.6.4.2-7.f9"
+  text := "Type II diabetes usually involves insulin resistance"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_MONDO_0005148 e_HP_0000855)
+  evidence := []
+/-- In type II diabetes body cells usually respond less to insulin -/
+def aqa_3_6_4_2_7_f10 : Statement where
+  id := "aqa-3.6.4.2-7.f10"
+  text := "In type II diabetes body cells usually respond less to insulin"
+  claim := .quant .most (.effect e_MONDO_0005148 .neg (.phenotype e_BLN_insulin_responsiveness))
+  evidence := []
+/-- In some type II diabetes the insulin receptors work less well -/
+def aqa_3_6_4_2_7_f11 : Statement where
+  id := "aqa-3.6.4.2-7.f11"
+  text := "In some type II diabetes the insulin receptors work less well"
+  claim := .quant .some (.effect e_MONDO_0005148 .neg (.activity (e_PR_000009064.inCtx { cellType := e_BLN_insulin_target })))
+  evidence := []
+/-- Lack of exercise raises the risk of type II diabetes -/
+def aqa_3_6_4_2_7_f12 : Statement where
+  id := "aqa-3.6.4.2-7.f12"
+  text := "Lack of exercise raises the risk of type II diabetes"
+  claim := .effect e_BLN_lack_of_exercise .pos (.disease e_MONDO_0005148)
+  evidence := []
+/-- A diet high in sugar raises the risk of type II diabetes -/
+def aqa_3_6_4_2_7_f13 : Statement where
+  id := "aqa-3.6.4.2-7.f13"
+  text := "A diet high in sugar raises the risk of type II diabetes"
+  claim := .effect e_BLN_high_sugar_diet .pos (.disease e_MONDO_0005148)
+  evidence := []
+/-- Older age raises the risk of type II diabetes -/
+def aqa_3_6_4_2_7_f14 : Statement where
+  id := "aqa-3.6.4.2-7.f14"
+  text := "Older age raises the risk of type II diabetes"
+  claim := .effect e_PATO_0000011 .pos (.disease e_MONDO_0005148)
+  evidence := []
+/-- A diet low in sugar helps manage type II diabetes -/
+def aqa_3_6_4_2_7_f15 : Statement where
+  id := "aqa-3.6.4.2-7.f15"
+  text := "A diet low in sugar helps manage type II diabetes"
+  claim := .effect e_BLN_low_sugar_diet .neg (.disease e_MONDO_0005148)
+  evidence := []
+/-- A low-sugar diet controls carbohydrate intake -/
+def aqa_3_6_4_2_7_f16 : Statement where
+  id := "aqa-3.6.4.2-7.f16"
+  text := "A low-sugar diet controls carbohydrate intake"
+  claim := .rel Rel.isA e_BLN_low_sugar_diet e_BLN_carb_diet
+  evidence := []
+/-- An insulin sensitiser is a drug -/
+def aqa_3_6_4_2_7_f17 : Statement where
+  id := "aqa-3.6.4.2-7.f17"
+  text := "An insulin sensitiser is a drug"
+  claim := .rel Rel.isA e_BLN_insulin_sensitiser e_CHEBI_23888
+  evidence := []
+/-- It improves the response of cells to insulin -/
+def aqa_3_6_4_2_7_f18 : Statement where
+  id := "aqa-3.6.4.2-7.f18"
+  text := "It improves the response of cells to insulin"
+  claim := .effect e_BLN_insulin_sensitiser .pos (.phenotype e_BLN_insulin_responsiveness)
+  evidence := []
+/-- Uncontrolled type II diabetes is type II diabetes -/
+def aqa_3_6_4_2_7_f19 : Statement where
+  id := "aqa-3.6.4.2-7.f19"
+  text := "Uncontrolled type II diabetes is type II diabetes"
+  claim := .rel Rel.isA e_BLN_t2d_uncontrolled e_MONDO_0005148
+  evidence := []
+/-- Such drugs help when diet and exercise fail -/
+def aqa_3_6_4_2_7_f20 : Statement where
+  id := "aqa-3.6.4.2-7.f20"
+  text := "Such drugs help when diet and exercise fail"
+  claim := .effect e_BLN_insulin_sensitiser .neg (.disease e_BLN_t2d_uncontrolled)
+  evidence := []
+/-- Or insulin injections help when diet and exercise fail -/
+def aqa_3_6_4_2_7_f21 : Statement where
+  id := "aqa-3.6.4.2-7.f21"
+  text := "Or insulin injections help when diet and exercise fail"
+  claim := .effect e_BLN_insulin_therapy .neg (.disease e_BLN_t2d_uncontrolled)
+  evidence := []
+/-- Breaking glycogen bonds with water is hydrolysis -/
+def aqa_3_6_4_2_2_f16 : Statement where
+  id := "aqa-3.6.4.2-2.f16"
+  text := "Breaking glycogen bonds with water is hydrolysis"
+  claim := .rel Rel.isA e_BLN_glycogen_hydrolysis e_BLN_hydrolysis
+  evidence := []
+/-- Glycogen breakdown in liver cells usually includes hydrolysis of glycogen -/
+def aqa_3_6_4_2_2_f17 : Statement where
+  id := "aqa-3.6.4.2-2.f17"
+  text := "Glycogen breakdown in liver cells usually includes hydrolysis of glycogen"
+  claim := .quant .most (.rel Rel.hasPart (e_GO_0005980.inCtx { cellType := e_CL_0000182 }) e_BLN_glycogen_hydrolysis)
+  evidence := []
+/-- Adrenaline binding changes the shape of its receptor -/
+def aqa_3_6_4_2_6_f35 : Statement where
+  id := "aqa-3.6.4.2-6.f35"
+  text := "Adrenaline binding changes the shape of its receptor"
+  claim := .effect e_CHEBI_33568 .pos (.process e_BLN_ar_shape_change)
+  evidence := []
+/-- For some adrenaline receptor types the change of shape activates adenylate cyclase -/
+def aqa_3_6_4_2_6_f36 : Statement where
+  id := "aqa-3.6.4.2-6.f36"
+  text := "For some adrenaline receptor types the change of shape activates adenylate cyclase"
+  claim := .quant .some (.effect e_BLN_ar_shape_change .pos (.activity e_GO_0004016))
+  evidence := []
+/-- The phosphorylase cascade includes phosphorylase kinase -/
+def aqa_3_6_4_2_6_f37 : Statement where
+  id := "aqa-3.6.4.2-6.f37"
+  text := "The phosphorylase cascade includes phosphorylase kinase"
+  claim := .rel Rel.hasPart e_BLN_phosphorylase_cascade e_GO_0004689
+  evidence := []
+/-- The hypothalamus contains osmoreceptor cells -/
+def aqa_3_6_4_3_2_f1 : Statement where
+  id := "aqa-3.6.4.3-2.f1"
+  text := "The hypothalamus contains osmoreceptor cells"
+  claim := .rel Rel.hasPart e_UBERON_0001898 e_BLN_hypo_osmoreceptor
+  evidence := []
+/-- These osmoreceptors sit in the hypothalamus -/
+def aqa_3_6_4_3_2_f2 : Statement where
+  id := "aqa-3.6.4.3-2.f2"
+  text := "These osmoreceptors sit in the hypothalamus"
+  claim := .rel Rel.locatedIn e_BLN_hypo_osmoreceptor e_UBERON_0001898
+  evidence := []
+/-- They detect the water potential of the blood -/
+def aqa_3_6_4_3_2_f3 : Statement where
+  id := "aqa-3.6.4.3-2.f3"
+  text := "They detect the water potential of the blood"
+  claim := .rel Rel.capableOf e_BLN_hypo_osmoreceptor e_BLN_blood_wp_detection
+  evidence := []
+/-- The thing detected is blood water potential -/
+def aqa_3_6_4_3_2_f4 : Statement where
+  id := "aqa-3.6.4.3-2.f4"
+  text := "The thing detected is blood water potential"
+  claim := .rel Rel.hasInput e_BLN_blood_wp_detection e_BLN_blood_wp
+  evidence := []
+/-- Low blood water potential draws water out of the osmoreceptor cells -/
+def aqa_3_6_4_3_2_f5 : Statement where
+  id := "aqa-3.6.4.3-2.f5"
+  text := "Low blood water potential draws water out of the osmoreceptor cells"
+  claim := .effect e_BLN_low_blood_wp .pos (.process e_BLN_osmoreceptor_water_loss)
+  evidence := []
+/-- That water leaves by osmosis -/
+def aqa_3_6_4_3_2_f6 : Statement where
+  id := "aqa-3.6.4.3-2.f6"
+  text := "That water leaves by osmosis"
+  claim := .rel Rel.isA e_BLN_osmoreceptor_water_loss e_BLN_osmosis
+  evidence := []
+/-- Losing water makes the osmoreceptor cells shrink -/
+def aqa_3_6_4_3_2_f7 : Statement where
+  id := "aqa-3.6.4.3-2.f7"
+  text := "Losing water makes the osmoreceptor cells shrink"
+  claim := .effect e_BLN_osmoreceptor_water_loss .pos (.process e_BLN_osmoreceptor_shrinking)
+  evidence := []
+/-- Their shrinking stimulates neurosecretory cells of the hypothalamus -/
+def aqa_3_6_4_3_2_f8 : Statement where
+  id := "aqa-3.6.4.3-2.f8"
+  text := "Their shrinking stimulates neurosecretory cells of the hypothalamus"
+  claim := .effect e_BLN_osmoreceptor_shrinking .pos (.process e_BLN_nsc_stimulation)
+  evidence := []
+/-- The neurosecretory cells lie in the hypothalamus -/
+def aqa_3_6_4_3_2_f9 : Statement where
+  id := "aqa-3.6.4.3-2.f9"
+  text := "The neurosecretory cells lie in the hypothalamus"
+  claim := .rel Rel.locatedIn e_BLN_hypo_nsc e_UBERON_0001898
+  evidence := []
+/-- The stimulation acts on those neurosecretory cells -/
+def aqa_3_6_4_3_2_f10 : Statement where
+  id := "aqa-3.6.4.3-2.f10"
+  text := "The stimulation acts on those neurosecretory cells"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_nsc_stimulation e_BLN_hypo_nsc
+  evidence := []
+/-- Some hypothalamic neurosecretory cells make ADH (others make oxytocin or releasing hormones) -/
+def aqa_3_6_4_3_2_f11 : Statement where
+  id := "aqa-3.6.4.3-2.f11"
+  text := "Some hypothalamic neurosecretory cells make ADH (others make oxytocin or releasing hormones)"
+  claim := .quant .some (.rel Rel.capableOf e_BLN_hypo_nsc e_BLN_adh_synthesis)
+  evidence := []
+/-- ADH synthesis makes ADH -/
+def aqa_3_6_4_3_2_f12 : Statement where
+  id := "aqa-3.6.4.3-2.f12"
+  text := "ADH synthesis makes ADH"
+  claim := .rel Rel.hasOutput e_BLN_adh_synthesis e_BLN_antidiuretic_hormone
+  evidence := []
+/-- ADH is made in the hypothalamus -/
+def aqa_3_6_4_3_2_f13 : Statement where
+  id := "aqa-3.6.4.3-2.f13"
+  text := "ADH is made in the hypothalamus"
+  claim := .rel Rel.occursIn e_BLN_adh_synthesis e_UBERON_0001898
+  evidence := []
+/-- ADH is carried along the neurosecretory axons -/
+def aqa_3_6_4_3_2_f14 : Statement where
+  id := "aqa-3.6.4.3-2.f14"
+  text := "ADH is carried along the neurosecretory axons"
+  claim := .rel Rel.hasInput e_BLN_adh_axon_transport e_BLN_antidiuretic_hormone
+  evidence := []
+/-- That transport runs inside the axons of the neurosecretory cells -/
+def aqa_3_6_4_3_2_f15 : Statement where
+  id := "aqa-3.6.4.3-2.f15"
+  text := "That transport runs inside the axons of the neurosecretory cells"
+  claim := .rel Rel.occursIn e_BLN_adh_axon_transport e_BLN_nsc_axon
+  evidence := []
+/-- It starts in the hypothalamus -/
+def aqa_3_6_4_3_2_f16 : Statement where
+  id := "aqa-3.6.4.3-2.f16"
+  text := "It starts in the hypothalamus"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_adh_axon_transport e_UBERON_0001898
+  evidence := []
+/-- It ends in the posterior pituitary -/
+def aqa_3_6_4_3_2_f17 : Statement where
+  id := "aqa-3.6.4.3-2.f17"
+  text := "It ends in the posterior pituitary"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_adh_axon_transport e_UBERON_0002198
+  evidence := []
+/-- The posterior pituitary contains the ends of these axons -/
+def aqa_3_6_4_3_2_f18 : Statement where
+  id := "aqa-3.6.4.3-2.f18"
+  text := "The posterior pituitary contains the ends of these axons"
+  claim := .rel Rel.hasPart e_UBERON_0002198 e_BLN_nsc_axon
+  evidence := []
+/-- ADH is stored in the posterior pituitary -/
+def aqa_3_6_4_3_2_f19 : Statement where
+  id := "aqa-3.6.4.3-2.f19"
+  text := "ADH is stored in the posterior pituitary"
+  claim := .rel Rel.occursIn e_BLN_adh_storage e_UBERON_0002198
+  evidence := []
+/-- The thing stored is ADH -/
+def aqa_3_6_4_3_2_f20 : Statement where
+  id := "aqa-3.6.4.3-2.f20"
+  text := "The thing stored is ADH"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_adh_storage e_BLN_antidiuretic_hormone
+  evidence := []
+/-- The posterior pituitary releases ADH into the blood -/
+def aqa_3_6_4_3_2_f21 : Statement where
+  id := "aqa-3.6.4.3-2.f21"
+  text := "The posterior pituitary releases ADH into the blood"
+  claim := .rel Rel.occursIn e_BLN_adh_release e_UBERON_0002198
+  evidence := []
+/-- The thing released is ADH -/
+def aqa_3_6_4_3_2_f22 : Statement where
+  id := "aqa-3.6.4.3-2.f22"
+  text := "The thing released is ADH"
+  claim := .rel Rel.hasOutput e_BLN_adh_release e_BLN_antidiuretic_hormone
+  evidence := []
+/-- ADH is released into the blood -/
+def aqa_3_6_4_3_2_f23 : Statement where
+  id := "aqa-3.6.4.3-2.f23"
+  text := "ADH is released into the blood"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_adh_release e_UBERON_0000178
+  evidence := []
+/-- Low blood water potential raises ADH release from the posterior pituitary -/
+def aqa_3_6_4_3_2_f24 : Statement where
+  id := "aqa-3.6.4.3-2.f24"
+  text := "Low blood water potential raises ADH release from the posterior pituitary"
+  claim := .effect e_BLN_low_blood_wp .pos (.process e_BLN_adh_release)
+  evidence := []
+/-- Low blood water potential raises the ADH level in the blood -/
+def aqa_3_6_4_3_2_f25 : Statement where
+  id := "aqa-3.6.4.3-2.f25"
+  text := "Low blood water potential raises the ADH level in the blood"
+  claim := .effect e_BLN_low_blood_wp .pos (.amount (e_BLN_antidiuretic_hormone.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- ADH can raise the water permeability of the distal convoluted tubule wall (its late part) -/
+def aqa_3_6_4_3_2_f26 : Statement where
+  id := "aqa-3.6.4.3-2.f26"
+  text := "ADH can raise the water permeability of the distal convoluted tubule wall (its late part)"
+  claim := .quant .some (.effect e_BLN_antidiuretic_hormone .pos (.phenotype (e_BLN_tubule_water_permeability.inCtx { anatomy := e_UBERON_0001292 })))
+  evidence := []
+/-- ADH makes the collecting duct wall more permeable to water -/
+def aqa_3_6_4_3_2_f27 : Statement where
+  id := "aqa-3.6.4.3-2.f27"
+  text := "ADH makes the collecting duct wall more permeable to water"
+  claim := .effect e_BLN_antidiuretic_hormone .pos (.phenotype (e_BLN_tubule_water_permeability.inCtx { anatomy := e_UBERON_0001232 }))
+  evidence := []
+/-- An aquaporin is a channel protein -/
+def aqa_3_6_4_3_2_f28 : Statement where
+  id := "aqa-3.6.4.3-2.f28"
+  text := "An aquaporin is a channel protein"
+  claim := .rel Rel.isA e_BLN_aquaporin e_BLN_channel_protein
+  evidence := []
+/-- Aquaporins let water through a membrane -/
+def aqa_3_6_4_3_2_f29 : Statement where
+  id := "aqa-3.6.4.3-2.f29"
+  text := "Aquaporins let water through a membrane"
+  claim := .rel Rel.capableOf e_BLN_aquaporin e_GO_0006833
+  evidence := []
+/-- ADH can add aquaporins to distal convoluted tubule cell membranes (its late part) -/
+def aqa_3_6_4_3_2_f30 : Statement where
+  id := "aqa-3.6.4.3-2.f30"
+  text := "ADH can add aquaporins to distal convoluted tubule cell membranes (its late part)"
+  claim := .quant .some (.effect e_BLN_antidiuretic_hormone .pos (.amount (e_BLN_aquaporin.inCtx { anatomy := e_UBERON_0001292, component := e_GO_0005886 })))
+  evidence := []
+/-- ADH adds aquaporins to the cell membranes of the collecting duct -/
+def aqa_3_6_4_3_2_f31 : Statement where
+  id := "aqa-3.6.4.3-2.f31"
+  text := "ADH adds aquaporins to the cell membranes of the collecting duct"
+  claim := .effect e_BLN_antidiuretic_hormone .pos (.amount (e_BLN_aquaporin.inCtx { anatomy := e_UBERON_0001232, component := e_GO_0005886 }))
+  evidence := []
+/-- ADH raises collecting duct water permeability by adding aquaporins -/
+def aqa_3_6_4_3_2_f32 : Statement where
+  id := "aqa-3.6.4.3-2.f32"
+  text := "ADH raises collecting duct water permeability by adding aquaporins"
+  claim := .mediatedBy e_BLN_antidiuretic_hormone .pos (.phenotype (e_BLN_tubule_water_permeability.inCtx { anatomy := e_UBERON_0001232 })) (.amount (e_BLN_aquaporin.inCtx { anatomy := e_UBERON_0001232, component := e_GO_0005886 }))
+  evidence := []
+/-- In the late distal tubule ADH raises water permeability by adding aquaporins -/
+def aqa_3_6_4_3_2_f33 : Statement where
+  id := "aqa-3.6.4.3-2.f33"
+  text := "In the late distal tubule ADH raises water permeability by adding aquaporins"
+  claim := .quant .some (.mediatedBy e_BLN_antidiuretic_hormone .pos (.phenotype (e_BLN_tubule_water_permeability.inCtx { anatomy := e_UBERON_0001292 })) (.amount (e_BLN_aquaporin.inCtx { anatomy := e_UBERON_0001292, component := e_GO_0005886 })))
+  evidence := []
+/-- Water is reabsorbed from the distal tubule and collecting duct by osmosis -/
+def aqa_3_6_4_3_2_f34 : Statement where
+  id := "aqa-3.6.4.3-2.f34"
+  text := "Water is reabsorbed from the distal tubule and collecting duct by osmosis"
+  claim := .rel Rel.isA e_BLN_dct_cd_water_reabsorption e_BLN_osmosis
+  evidence := []
+/-- Some of that water comes from the distal convoluted tubule (its late part) -/
+def aqa_3_6_4_3_2_f35 : Statement where
+  id := "aqa-3.6.4.3-2.f35"
+  text := "Some of that water comes from the distal convoluted tubule (its late part)"
+  claim := .quant .some (.rel ⟨.ro, 2338, false⟩ e_BLN_dct_cd_water_reabsorption e_UBERON_0001292)
+  evidence := []
+/-- That water comes from the collecting duct -/
+def aqa_3_6_4_3_2_f36 : Statement where
+  id := "aqa-3.6.4.3-2.f36"
+  text := "That water comes from the collecting duct"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_dct_cd_water_reabsorption e_UBERON_0001232
+  evidence := []
+/-- That water goes into the blood -/
+def aqa_3_6_4_3_2_f37 : Statement where
+  id := "aqa-3.6.4.3-2.f37"
+  text := "That water goes into the blood"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_dct_cd_water_reabsorption e_UBERON_0000178
+  evidence := []
+/-- More ADH means more water reabsorbed from the distal tubule and collecting duct -/
+def aqa_3_6_4_3_2_f38 : Statement where
+  id := "aqa-3.6.4.3-2.f38"
+  text := "More ADH means more water reabsorbed from the distal tubule and collecting duct"
+  claim := .effect e_BLN_antidiuretic_hormone .pos (.process e_BLN_dct_cd_water_reabsorption)
+  evidence := []
+/-- More ADH means a smaller volume of urine -/
+def aqa_3_6_4_3_2_f39 : Statement where
+  id := "aqa-3.6.4.3-2.f39"
+  text := "More ADH means a smaller volume of urine"
+  claim := .effect e_BLN_antidiuretic_hormone .neg (.phenotype e_BLN_urine_volume)
+  evidence := []
+/-- More ADH means more concentrated urine -/
+def aqa_3_6_4_3_2_f40 : Statement where
+  id := "aqa-3.6.4.3-2.f40"
+  text := "More ADH means more concentrated urine"
+  claim := .effect e_BLN_antidiuretic_hormone .pos (.phenotype e_BLN_urine_concentration)
+  evidence := []
+/-- ADH shrinks urine volume through more water reabsorption -/
+def aqa_3_6_4_3_2_f41 : Statement where
+  id := "aqa-3.6.4.3-2.f41"
+  text := "ADH shrinks urine volume through more water reabsorption"
+  claim := .mediatedBy e_BLN_antidiuretic_hormone .neg (.phenotype e_BLN_urine_volume) (.process e_BLN_dct_cd_water_reabsorption)
+  evidence := []
+/-- More water reabsorption leaves the urine more concentrated -/
+def aqa_3_6_4_3_2_f42 : Statement where
+  id := "aqa-3.6.4.3-2.f42"
+  text := "More water reabsorption leaves the urine more concentrated"
+  claim := .effect e_BLN_dct_cd_water_reabsorption .pos (.phenotype e_BLN_urine_concentration)
+  evidence := []
+/-- High blood water potential cuts ADH release -/
+def aqa_3_6_4_3_2_f43 : Statement where
+  id := "aqa-3.6.4.3-2.f43"
+  text := "High blood water potential cuts ADH release"
+  claim := .effect e_BLN_high_blood_wp .neg (.process e_BLN_adh_release)
+  evidence := []
+/-- High blood water potential lowers ADH in the blood -/
+def aqa_3_6_4_3_2_f44 : Statement where
+  id := "aqa-3.6.4.3-2.f44"
+  text := "High blood water potential lowers ADH in the blood"
+  claim := .effect e_BLN_high_blood_wp .neg (.amount (e_BLN_antidiuretic_hormone.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Through less ADH, high blood water potential cuts water reabsorption -/
+def aqa_3_6_4_3_2_f45 : Statement where
+  id := "aqa-3.6.4.3-2.f45"
+  text := "Through less ADH, high blood water potential cuts water reabsorption"
+  claim := .mediatedBy e_BLN_high_blood_wp .neg (.process e_BLN_dct_cd_water_reabsorption) (.amount (e_BLN_antidiuretic_hormone.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- High blood water potential gives a larger volume of urine -/
+def aqa_3_6_4_3_2_f46 : Statement where
+  id := "aqa-3.6.4.3-2.f46"
+  text := "High blood water potential gives a larger volume of urine"
+  claim := .effect e_BLN_high_blood_wp .pos (.phenotype e_BLN_urine_volume)
+  evidence := []
+/-- High blood water potential gives more dilute urine -/
+def aqa_3_6_4_3_2_f47 : Statement where
+  id := "aqa-3.6.4.3-2.f47"
+  text := "High blood water potential gives more dilute urine"
+  claim := .effect e_BLN_high_blood_wp .neg (.phenotype e_BLN_urine_concentration)
+  evidence := []
+/-- A nephron has a Bowman's capsule -/
+def aqa_3_6_4_3_3_f1 : Statement where
+  id := "aqa-3.6.4.3-3.f1"
+  text := "A nephron has a Bowman's capsule"
+  claim := .rel Rel.hasPart e_UBERON_0001285 e_UBERON_0001230
+  evidence := []
+/-- The Bowman's capsule surrounds the glomerulus -/
+def aqa_3_6_4_3_3_f2 : Statement where
+  id := "aqa-3.6.4.3-3.f2"
+  text := "The Bowman's capsule surrounds the glomerulus"
+  claim := .rel Rel.surroundedBy e_UBERON_0000074 e_UBERON_0001230
+  evidence := []
+/-- A nephron has a proximal convoluted tubule -/
+def aqa_3_6_4_3_3_f3 : Statement where
+  id := "aqa-3.6.4.3-3.f3"
+  text := "A nephron has a proximal convoluted tubule"
+  claim := .rel Rel.hasPart e_UBERON_0001285 e_UBERON_0001287
+  evidence := []
+/-- A nephron has a loop of Henle -/
+def aqa_3_6_4_3_3_f4 : Statement where
+  id := "aqa-3.6.4.3-3.f4"
+  text := "A nephron has a loop of Henle"
+  claim := .rel Rel.hasPart e_UBERON_0001285 e_UBERON_0001288
+  evidence := []
+/-- A nephron has a distal convoluted tubule -/
+def aqa_3_6_4_3_3_f5 : Statement where
+  id := "aqa-3.6.4.3-3.f5"
+  text := "A nephron has a distal convoluted tubule"
+  claim := .rel Rel.hasPart e_UBERON_0001285 e_UBERON_0001292
+  evidence := []
+/-- The distal tubule drains into a collecting duct -/
+def aqa_3_6_4_3_3_f6 : Statement where
+  id := "aqa-3.6.4.3-3.f6"
+  text := "The distal tubule drains into a collecting duct"
+  claim := .rel ⟨.ro, 2413, false⟩ e_UBERON_0001292 e_UBERON_0001232
+  evidence := []
+/-- Each nephron joins a collecting duct -/
+def aqa_3_6_4_3_3_f7 : Statement where
+  id := "aqa-3.6.4.3-3.f7"
+  text := "Each nephron joins a collecting duct"
+  claim := .rel ⟨.ro, 2220, false⟩ e_UBERON_0001285 e_UBERON_0001232
+  evidence := []
+/-- Most glomeruli have an afferent arteriole wider than their efferent arteriole -/
+def aqa_3_6_4_3_3_f8 : Statement where
+  id := "aqa-3.6.4.3-3.f8"
+  text := "Most glomeruli have an afferent arteriole wider than their efferent arteriole"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_UBERON_0000074 e_BLN_vessel_diameter_difference)
+  evidence := []
+/-- The width difference raises pressure in the glomerulus -/
+def aqa_3_6_4_3_3_f9 : Statement where
+  id := "aqa-3.6.4.3-3.f9"
+  text := "The width difference raises pressure in the glomerulus"
+  claim := .effect e_BLN_vessel_diameter_difference .pos (.phenotype (e_BLN_hydrostatic_pressure.inCtx { anatomy := e_UBERON_0000074 }))
+  evidence := []
+/-- High glomerular pressure drives filtration -/
+def aqa_3_6_4_3_3_f10 : Statement where
+  id := "aqa-3.6.4.3-3.f10"
+  text := "High glomerular pressure drives filtration"
+  claim := .effect (e_BLN_hydrostatic_pressure.inCtx { anatomy := e_UBERON_0000074 }) .pos (.process e_GO_0003094)
+  evidence := []
+/-- Water is filtered -/
+def aqa_3_6_4_3_3_f11 : Statement where
+  id := "aqa-3.6.4.3-3.f11"
+  text := "Water is filtered"
+  claim := .rel Rel.hasInput e_GO_0003094 e_CHEBI_15377
+  evidence := []
+/-- Glucose is filtered -/
+def aqa_3_6_4_3_3_f12 : Statement where
+  id := "aqa-3.6.4.3-3.f12"
+  text := "Glucose is filtered"
+  claim := .rel Rel.hasInput e_GO_0003094 e_CHEBI_17234
+  evidence := []
+/-- Ions are filtered -/
+def aqa_3_6_4_3_3_f13 : Statement where
+  id := "aqa-3.6.4.3-3.f13"
+  text := "Ions are filtered"
+  claim := .rel Rel.hasInput e_GO_0003094 e_CHEBI_36914
+  evidence := []
+/-- Urea is filtered -/
+def aqa_3_6_4_3_3_f14 : Statement where
+  id := "aqa-3.6.4.3-3.f14"
+  text := "Urea is filtered"
+  claim := .rel Rel.hasInput e_GO_0003094 e_CHEBI_16199
+  evidence := []
+/-- Filtration starts from the glomerulus blood -/
+def aqa_3_6_4_3_3_f15 : Statement where
+  id := "aqa-3.6.4.3-3.f15"
+  text := "Filtration starts from the glomerulus blood"
+  claim := .rel ⟨.ro, 2338, false⟩ e_GO_0003094 e_UBERON_0000074
+  evidence := []
+/-- Filtration ends in the Bowman's capsule -/
+def aqa_3_6_4_3_3_f16 : Statement where
+  id := "aqa-3.6.4.3-3.f16"
+  text := "Filtration ends in the Bowman's capsule"
+  claim := .rel ⟨.ro, 2339, false⟩ e_GO_0003094 e_UBERON_0001230
+  evidence := []
+/-- It forms glomerular filtrate -/
+def aqa_3_6_4_3_3_f17 : Statement where
+  id := "aqa-3.6.4.3-3.f17"
+  text := "It forms glomerular filtrate"
+  claim := .rel Rel.hasOutput e_GO_0003094 e_BLN_glomerular_filtrate
+  evidence := []
+/-- Filtration crosses the glomerular basement membrane -/
+def aqa_3_6_4_3_3_f18 : Statement where
+  id := "aqa-3.6.4.3-3.f18"
+  text := "Filtration crosses the glomerular basement membrane"
+  claim := .rel ⟨.ro, 2342, false⟩ e_GO_0003094 e_BLN_gbm
+  evidence := []
+/-- Blood cells are bigger than the gaps in the basement membrane -/
+def aqa_3_6_4_3_3_f19 : Statement where
+  id := "aqa-3.6.4.3-3.f19"
+  text := "Blood cells are bigger than the gaps in the basement membrane"
+  claim := .less e_BLN_gbm_gap e_CL_0000081 e_PATO_0000117
+  evidence := []
+/-- Large plasma proteins are bigger than those gaps -/
+def aqa_3_6_4_3_3_f20 : Statement where
+  id := "aqa-3.6.4.3-3.f20"
+  text := "Large plasma proteins are bigger than those gaps"
+  claim := .less e_BLN_gbm_gap e_BLN_plasma_protein e_PATO_0000117
+  evidence := []
+/-- Blood cells are not filtered and stay in the blood -/
+def aqa_3_6_4_3_3_f21 : Statement where
+  id := "aqa-3.6.4.3-3.f21"
+  text := "Blood cells are not filtered and stay in the blood"
+  claim := .notRel Rel.hasInput e_GO_0003094 e_CL_0000081
+  evidence := []
+/-- Large proteins are not filtered and stay in the blood -/
+def aqa_3_6_4_3_3_f22 : Statement where
+  id := "aqa-3.6.4.3-3.f22"
+  text := "Large proteins are not filtered and stay in the blood"
+  claim := .notRel Rel.hasInput e_GO_0003094 e_BLN_plasma_protein
+  evidence := []
+/-- PCT cells have microvilli -/
+def aqa_3_6_4_3_3_f23 : Statement where
+  id := "aqa-3.6.4.3-3.f23"
+  text := "PCT cells have microvilli"
+  claim := .rel Rel.hasPart e_BLN_pct_cell e_GO_0005902
+  evidence := []
+/-- PCT cells have many mitochondria -/
+def aqa_3_6_4_3_3_f24 : Statement where
+  id := "aqa-3.6.4.3-3.f24"
+  text := "PCT cells have many mitochondria"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_pct_cell e_BLN_many_mitochondria
+  evidence := []
+/-- PCT cells reabsorb glucose -/
+def aqa_3_6_4_3_3_f25 : Statement where
+  id := "aqa-3.6.4.3-3.f25"
+  text := "PCT cells reabsorb glucose"
+  claim := .rel Rel.capableOf e_BLN_pct_cell e_BLN_pct_glucose_reabsorption
+  evidence := []
+/-- Glucose reabsorption includes co-transport with sodium ions into the cell -/
+def aqa_3_6_4_3_3_f26 : Statement where
+  id := "aqa-3.6.4.3-3.f26"
+  text := "Glucose reabsorption includes co-transport with sodium ions into the cell"
+  claim := .rel Rel.hasPart e_BLN_pct_glucose_reabsorption e_BLN_na_glucose_cotransport
+  evidence := []
+/-- Usually all the filtered glucose is reabsorbed there -/
+def aqa_3_6_4_3_3_f27 : Statement where
+  id := "aqa-3.6.4.3-3.f27"
+  text := "Usually all the filtered glucose is reabsorbed there"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_pct_glucose_reabsorption e_BLN_all_filtered_reabsorbed)
+  evidence := []
+/-- PCT cells reabsorb water -/
+def aqa_3_6_4_3_3_f28 : Statement where
+  id := "aqa-3.6.4.3-3.f28"
+  text := "PCT cells reabsorb water"
+  claim := .rel Rel.capableOf e_BLN_pct_cell e_BLN_pct_water_reabsorption
+  evidence := []
+/-- That water moves by osmosis -/
+def aqa_3_6_4_3_3_f29 : Statement where
+  id := "aqa-3.6.4.3-3.f29"
+  text := "That water moves by osmosis"
+  claim := .rel Rel.isA e_BLN_pct_water_reabsorption e_BLN_osmosis
+  evidence := []
+/-- Most of the filtered water is reabsorbed there -/
+def aqa_3_6_4_3_3_f30 : Statement where
+  id := "aqa-3.6.4.3-3.f30"
+  text := "Most of the filtered water is reabsorbed there"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_pct_water_reabsorption e_BLN_most_filtered_reabsorbed
+  evidence := []
+/-- The ascending limb is lined by its cells -/
+def aqa_3_6_4_3_3_f31 : Statement where
+  id := "aqa-3.6.4.3-3.f31"
+  text := "The ascending limb is lined by its cells"
+  claim := .rel Rel.hasPart e_UBERON_0005164 e_BLN_asc_limb_cell
+  evidence := []
+/-- Most ascending limb cells pump sodium ions out into the medulla -/
+def aqa_3_6_4_3_3_f32 : Statement where
+  id := "aqa-3.6.4.3-3.f32"
+  text := "Most ascending limb cells pump sodium ions out into the medulla"
+  claim := .quant .most (.rel Rel.capableOf e_BLN_asc_limb_cell e_BLN_asc_limb_na_export)
+  evidence := []
+/-- Mostly this is active transport (the thin limb and paracellular route are passive) -/
+def aqa_3_6_4_3_3_f33 : Statement where
+  id := "aqa-3.6.4.3-3.f33"
+  text := "Mostly this is active transport (the thin limb and paracellular route are passive)"
+  claim := .quant .most (.rel Rel.isA e_BLN_asc_limb_na_export e_BLN_active_transport)
+  evidence := []
+/-- It moves sodium ions -/
+def aqa_3_6_4_3_3_f34 : Statement where
+  id := "aqa-3.6.4.3-3.f34"
+  text := "It moves sodium ions"
+  claim := .rel Rel.hasInput e_BLN_asc_limb_na_export e_CHEBI_29101
+  evidence := []
+/-- The ions go into the medulla -/
+def aqa_3_6_4_3_3_f35 : Statement where
+  id := "aqa-3.6.4.3-3.f35"
+  text := "The ions go into the medulla"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_asc_limb_na_export e_UBERON_0000362
+  evidence := []
+/-- Ascending limb cells are impermeable to water -/
+def aqa_3_6_4_3_3_f36 : Statement where
+  id := "aqa-3.6.4.3-3.f36"
+  text := "Ascending limb cells are impermeable to water"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_asc_limb_cell e_BLN_water_impermeable
+  evidence := []
+/-- Pumping sodium out lowers the medulla water potential -/
+def aqa_3_6_4_3_3_f37 : Statement where
+  id := "aqa-3.6.4.3-3.f37"
+  text := "Pumping sodium out lowers the medulla water potential"
+  claim := .effect e_BLN_asc_limb_na_export .neg (.phenotype e_BLN_medulla_wp)
+  evidence := []
+/-- Water leaves the descending limb by osmosis -/
+def aqa_3_6_4_3_3_f38 : Statement where
+  id := "aqa-3.6.4.3-3.f38"
+  text := "Water leaves the descending limb by osmosis"
+  claim := .rel Rel.isA e_BLN_desc_limb_water_loss e_BLN_osmosis
+  evidence := []
+/-- It leaves the descending limb -/
+def aqa_3_6_4_3_3_f39 : Statement where
+  id := "aqa-3.6.4.3-3.f39"
+  text := "It leaves the descending limb"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_desc_limb_water_loss e_UBERON_0001289
+  evidence := []
+/-- It goes into the medulla -/
+def aqa_3_6_4_3_3_f40 : Statement where
+  id := "aqa-3.6.4.3-3.f40"
+  text := "It goes into the medulla"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_desc_limb_water_loss e_UBERON_0000362
+  evidence := []
+/-- The low medulla water potential draws water out of the descending limb -/
+def aqa_3_6_4_3_3_f41 : Statement where
+  id := "aqa-3.6.4.3-3.f41"
+  text := "The low medulla water potential draws water out of the descending limb"
+  claim := .effect e_BLN_low_medulla_wp .pos (.process e_BLN_desc_limb_water_loss)
+  evidence := []
+/-- So pumping sodium out of the ascending limb makes water leave the descending limb -/
+def aqa_3_6_4_3_3_f42 : Statement where
+  id := "aqa-3.6.4.3-3.f42"
+  text := "So pumping sodium out of the ascending limb makes water leave the descending limb"
+  claim := .mediatedBy e_BLN_asc_limb_na_export .pos (.process e_BLN_desc_limb_water_loss) (.phenotype e_BLN_low_medulla_wp)
+  evidence := []
+/-- The loop of Henle carries out countercurrent multiplication -/
+def aqa_3_6_4_3_3_f43 : Statement where
+  id := "aqa-3.6.4.3-3.f43"
+  text := "The loop of Henle carries out countercurrent multiplication"
+  claim := .rel Rel.occursIn e_BLN_countercurrent_multiplier e_UBERON_0001288
+  evidence := []
+/-- It builds a sodium ion gradient in the medulla -/
+def aqa_3_6_4_3_3_f44 : Statement where
+  id := "aqa-3.6.4.3-3.f44"
+  text := "It builds a sodium ion gradient in the medulla"
+  claim := .effect e_BLN_countercurrent_multiplier .pos (.phenotype e_BLN_medulla_na_gradient)
+  evidence := []
+/-- Sodium ion concentration is higher at the loop tip than near the cortex -/
+def aqa_3_6_4_3_3_f45 : Statement where
+  id := "aqa-3.6.4.3-3.f45"
+  text := "Sodium ion concentration is higher at the loop tip than near the cortex"
+  claim := .less e_BLN_outer_medulla e_BLN_medulla_at_loop_tip e_BLN_medulla_na_conc
+  evidence := []
+/-- Where the collecting duct runs through the medulla, medulla tissue surrounds it -/
+def aqa_3_6_4_3_3_f47 : Statement where
+  id := "aqa-3.6.4.3-3.f47"
+  text := "Where the collecting duct runs through the medulla, medulla tissue surrounds it"
+  claim := .rel Rel.surroundedBy e_BLN_medullary_cd e_UBERON_0000362
+  evidence := []
+/-- In most mammals ADH is argipressin (vasopressin) -/
+def aqa_3_6_4_3_2_f48 : Statement where
+  id := "aqa-3.6.4.3-2.f48"
+  text := "In most mammals ADH is argipressin (vasopressin)"
+  claim := .quant .most (.rel Rel.isA e_BLN_antidiuretic_hormone e_CHEBI_34543)
+  evidence := []
+/-- ADH is a hormone -/
+def aqa_3_6_4_3_2_f49 : Statement where
+  id := "aqa-3.6.4.3-2.f49"
+  text := "ADH is a hormone"
+  claim := .rel Rel.isA e_BLN_antidiuretic_hormone e_CHEBI_24621
+  evidence := []
+/-- The posterior pituitary is part of the pituitary gland -/
+def aqa_3_6_4_3_2_f50 : Statement where
+  id := "aqa-3.6.4.3-2.f50"
+  text := "The posterior pituitary is part of the pituitary gland"
+  claim := .rel Rel.partOf e_UBERON_0002198 e_UBERON_0000007
+  evidence := []
+/-- That stretch is part of the collecting duct -/
+def aqa_3_6_4_3_3_f48 : Statement where
+  id := "aqa-3.6.4.3-3.f48"
+  text := "That stretch is part of the collecting duct"
+  claim := .rel Rel.partOf e_BLN_medullary_cd e_UBERON_0001232
+  evidence := []
+/-- The low medulla water potential draws water out of the collecting duct in the medulla -/
+def aqa_3_6_4_3_3_f49 : Statement where
+  id := "aqa-3.6.4.3-3.f49"
+  text := "The low medulla water potential draws water out of the collecting duct in the medulla"
+  claim := .effect e_BLN_low_medulla_wp .pos (.process (e_BLN_dct_cd_water_reabsorption.inCtx { anatomy := e_BLN_medullary_cd }))
+  evidence := []
+/-- Filtrate holds no blood cells; they stay in the blood -/
+def aqa_3_6_4_3_3_f50 : Statement where
+  id := "aqa-3.6.4.3-3.f50"
+  text := "Filtrate holds no blood cells; they stay in the blood"
+  claim := .notRel Rel.hasPart e_BLN_glomerular_filtrate e_CL_0000081
+  evidence := []
+/-- Filtrate holds no large plasma proteins; they stay in the blood -/
+def aqa_3_6_4_3_3_f51 : Statement where
+  id := "aqa-3.6.4.3-3.f51"
+  text := "Filtrate holds no large plasma proteins; they stay in the blood"
+  claim := .notRel Rel.hasPart e_BLN_glomerular_filtrate e_BLN_plasma_protein
+  evidence := []
+/-- The loop of Henle is part of the nephron -/
+def aqa_3_6_4_3_3_f52 : Statement where
+  id := "aqa-3.6.4.3-3.f52"
+  text := "The loop of Henle is part of the nephron"
+  claim := .rel Rel.partOf e_UBERON_0001288 e_UBERON_0001285
+  evidence := []
+/-- The loop of Henle has an ascending limb -/
+def aqa_3_6_4_3_3_f53 : Statement where
+  id := "aqa-3.6.4.3-3.f53"
+  text := "The loop of Henle has an ascending limb"
+  claim := .rel Rel.hasPart e_UBERON_0001288 e_UBERON_0005164
+  evidence := []
+/-- The loop of Henle has a descending limb -/
+def aqa_3_6_4_3_3_f54 : Statement where
+  id := "aqa-3.6.4.3-3.f54"
+  text := "The loop of Henle has a descending limb"
+  claim := .rel Rel.hasPart e_UBERON_0001288 e_UBERON_0001289
+  evidence := []
+/-- The sodium ion gradient lies in the medulla -/
+def aqa_3_6_4_3_3_f55 : Statement where
+  id := "aqa-3.6.4.3-3.f55"
+  text := "The sodium ion gradient lies in the medulla"
+  claim := .rel Rel.locatedIn e_BLN_medulla_na_gradient e_UBERON_0000362
+  evidence := []
+/-- An afferent arteriole feeds the glomerulus -/
+def aqa_3_6_4_3_3_f56 : Statement where
+  id := "aqa-3.6.4.3-3.f56"
+  text := "An afferent arteriole feeds the glomerulus"
+  claim := .rel ⟨.ro, 2220, false⟩ e_UBERON_0004639 e_UBERON_0000074
+  evidence := []
+/-- An efferent arteriole drains the glomerulus -/
+def aqa_3_6_4_3_3_f57 : Statement where
+  id := "aqa-3.6.4.3-3.f57"
+  text := "An efferent arteriole drains the glomerulus"
+  claim := .rel ⟨.ro, 2220, false⟩ e_UBERON_0004640 e_UBERON_0000074
+  evidence := []
 
 end BioLean.ALevel.AQA36

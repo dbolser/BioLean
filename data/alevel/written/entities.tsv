@@ -2058,3 +2058,770 @@ offspring_parent_difference	phenotype	BLN:genetic_differences_between_offspring_
 unchanged_population_mean	phenotype	BLN:unchanged_mean_phenotype_of_a_population	unchanged mean phenotype of a population
 codom_het_genotype	gene	BLN:heterozygous_genotype_with_two_codominant_alleles	heterozygous genotype with two codominant alleles
 wp_gradient_membrane	phenotype	BLN:wp_gradient_membrane	steepness of the water potential gradient across a membrane
+shoot_system	anatomy	PO:0009006	shoot system
+cell_elongation	process	BLN:cell_elongation	cell elongation
+reg_cell_elongation	process	BLN:regulation_of_cell_elongation	regulation of cell elongation
+high_iaa_conc	phenotype	BLN:high_concentration_of_indole_3_acetic_acid	high concentration of indole-3-acetic acid
+iaa_concentration	phenotype	BLN:concentration_of_indole_3_acetic_acid	concentration of indole-3-acetic acid
+elongation_rate	phenotype	BLN:rate_of_cell_elongation	rate of cell elongation
+iaa_synthesis	process	GO:0009684	indoleacetic acid biosynthetic process
+shoot_tip	anatomy	BLN:tip_of_a_shoot	tip of a shoot
+root_tip	anatomy	BLN:tip_of_a_root	tip of a root
+iaa_transport	process	BLN:movement_of_indole_3_acetic_acid_within_a_plant	movement of indole-3-acetic acid within a plant
+region_behind_tip	anatomy	BLN:region_behind_a_shoot_or_root_tip	region of a shoot or root behind its tip
+unilateral_light	phenotype	BLN:light_from_one_side	light from one side
+shoot_shaded_side	anatomy	BLN:shaded_side_of_a_shoot	shaded side of a shoot under light from one side
+shoot_lit_side	anatomy	BLN:lit_side_of_a_shoot	lit side of a shoot under light from one side
+root_shaded_side	anatomy	BLN:shaded_side_of_a_root	shaded side of a root under light from one side
+root_lit_side	anatomy	BLN:lit_side_of_a_root	lit side of a root under light from one side
+iaa_to_shaded_side	process	BLN:movement_of_iaa_to_the_shaded_side	movement of indole-3-acetic acid to the shaded side
+shoot_shaded_faster	phenotype	BLN:faster_cell_elongation_on_the_shaded_side_of_a_shoot	faster cell elongation on the shaded side of a shoot
+shoot_bend_to_light	process	BLN:bending_of_a_shoot_towards_light	bending of a shoot towards light
+root_shaded_slower	phenotype	BLN:slower_cell_elongation_on_the_shaded_side_of_a_root	slower cell elongation on the shaded side of a root
+root_bend_from_light	process	BLN:bending_of_a_root_away_from_light	bending of a root away from light
+horizontal_position	phenotype	BLN:horizontal_position_of_a_shoot_or_root	horizontal position of a shoot or root
+iaa_to_lower_side	process	BLN:movement_of_iaa_to_the_lower_side_under_gravity	movement of indole-3-acetic acid to the lower side under gravity
+shoot_lower_side	anatomy	BLN:lower_side_of_a_horizontal_shoot	lower side of a horizontal shoot
+shoot_upper_side	anatomy	BLN:upper_side_of_a_horizontal_shoot	upper side of a horizontal shoot
+root_lower_side	anatomy	BLN:lower_side_of_a_horizontal_root	lower side of a horizontal root
+root_upper_side	anatomy	BLN:upper_side_of_a_horizontal_root	upper side of a horizontal root
+shoot_lower_faster	phenotype	BLN:faster_cell_elongation_on_the_lower_side_of_a_shoot	faster cell elongation on the lower side of a horizontal shoot
+shoot_upward_growth	process	BLN:upward_bending_of_a_horizontal_shoot	upward bending of a horizontal shoot
+root_lower_slower	phenotype	BLN:slower_cell_elongation_on_the_lower_side_of_a_root	slower cell elongation on the lower side of a horizontal root
+root_downward_growth	process	BLN:downward_bending_of_a_horizontal_root	downward bending of a horizontal root
+reflex	process	GO:0060004	reflex
+synapse	component	GO:0045202	synapse
+simple_reflex	process	BLN:simple_reflex	simple reflex
+rapid	phenotype	BLN:rapid	rapid
+involuntary	phenotype	BLN:automatic_without_conscious_control	automatic, without conscious control
+conscious_decision	process	BLN:conscious_decision_making_by_the_brain	conscious decision-making by the brain
+voluntary_response	process	BLN:voluntary_response	voluntary response to a stimulus
+response_time	phenotype	BLN:time_from_stimulus_to_response	time from stimulus to response
+reflex_arc	anatomy	BLN:reflex_arc	reflex arc
+three_neurone_arc	anatomy	BLN:three_neurone_reflex_arc	three-neurone reflex arc
+relay_neuron	cellType	CL:0000099	interneuron
+effector	anatomy	BLN:effector	effector
+neurone_synapse	component	BLN:synapse_between_two_neurones	synapse between two neurones
+sensory_conduction	process	BLN:conduction_of_impulses_along_the_sensory_neurone	conduction of nerve impulses along the sensory neurone
+relay_conduction	process	BLN:conduction_of_impulses_along_the_relay_neurone	conduction of nerve impulses along the relay neurone
+motor_conduction	process	BLN:conduction_of_impulses_along_the_motor_neurone	conduction of nerve impulses along the motor neurone
+harmful_stimulus	phenotype	BLN:harmful_stimulus_such_as_heat_or_a_sharp_object	harmful stimulus, such as heat or a sharp object
+withdrawal_reflex	process	BLN:withdrawal_reflex	withdrawal reflex
+withdrawal_movement	process	BLN:movement_of_a_body_part_away_from_a_harmful_stimulus	movement of a body part away from a harmful stimulus
+tissue_damage	phenotype	BLN:damage_to_body_tissue	damage to body tissue
+brain	anatomy	UBERON:0000955	brain
+few_synapses	phenotype	BLN:small_number_of_synapses_on_a_nerve_pathway	small number of synapses on a nerve pathway
+pressure_detection	process	BLN:detection_of_pressure	detection of pressure
+pc_lamella	anatomy	BLN:lamella_of_a_pacinian_corpuscle	lamella of a Pacinian corpuscle
+pc_lamella_deformation	process	BLN:deformation_of_the_lamellae_of_a_pacinian_corpuscle	deformation of the lamellae of a Pacinian corpuscle
+pc_membrane_stretch	process	BLN:stretching_of_the_neurone_membrane_in_a_pacinian_corpuscle	stretching of the neurone membrane in a Pacinian corpuscle
+stretch_channel_widening	process	BLN:widening_of_a_stretch_mediated_sodium_ion_channel	widening of a stretch-mediated sodium ion channel
+pc_na_influx	process	BLN:diffusion_of_sodium_ions_into_a_pacinian_neurone_ending	diffusion of sodium ions into the neurone ending of a Pacinian corpuscle
+membrane_potential_change	process	BLN:change_in_membrane_potential	change in membrane potential
+receptor_cell	cellType	BLN:sensory_receptor_cell	sensory receptor cell
+receptor_stimulus	phenotype	BLN:stimulus_acting_on_a_sensory_receptor	stimulus acting on a sensory receptor
+gp_size	phenotype	BLN:size_of_a_generator_potential	size of a generator potential
+gp_at_threshold	process	BLN:generator_potential_reaching_the_threshold	generator potential reaching the threshold
+mechanoreceptor	anatomy	BLN:pressure_receptor	pressure receptor
+deep_skin	anatomy	BLN:deep_layer_of_the_skin	deep layer of the skin
+finger_skin	anatomy	BLN:skin_of_the_fingers	skin of the fingers
+sole_skin	anatomy	BLN:skin_of_the_sole_of_the_foot	skin of the sole of the foot
+high_pc_density	phenotype	BLN:high_density_of_pacinian_corpuscles	high density of Pacinian corpuscles
+pc_ending	component	BLN:sensory_neurone_ending_in_a_pacinian_corpuscle	sensory neurone ending in a Pacinian corpuscle
+pc_centre	anatomy	BLN:centre_of_a_pacinian_corpuscle	centre of a Pacinian corpuscle
+connective_tissue	anatomy	UBERON:0002384	connective tissue
+concentric_layers	phenotype	BLN:arrangement_in_concentric_layers	arrangement in concentric layers
+pc_gel	anatomy	BLN:gel_between_pacinian_lamellae	gel between the lamellae of a Pacinian corpuscle
+viscous	phenotype	BLN:viscous	viscous
+rod_cell	cellType	BLN:retinal_rod_cell	retinal rod cell
+cone_cell	cellType	BLN:retinal_cone_cell	retinal cone cell
+rhodopsin	protein	BLN:rhodopsin	rhodopsin
+iodopsin	protein	BLN:iodopsin	iodopsin
+red_iodopsin	protein	BLN:red_sensitive_iodopsin	red-sensitive iodopsin
+green_iodopsin	protein	BLN:green_sensitive_iodopsin	green-sensitive iodopsin
+blue_iodopsin	protein	BLN:blue_sensitive_iodopsin	blue-sensitive iodopsin
+iodopsin_type	protein	BLN:type_of_iodopsin	type of iodopsin
+red_light_absorption	process	BLN:absorption_of_red_light	absorption of red light
+green_light_absorption	process	BLN:absorption_of_green_light	absorption of green light
+blue_light_absorption	process	BLN:absorption_of_blue_light	absorption of blue light
+low_intensity_light	chemical	BLN:low_intensity_light	low-intensity light
+high_intensity_light	chemical	BLN:high_intensity_light	high-intensity light
+rhodopsin_breakdown	process	BLN:breakdown_of_rhodopsin_by_light	breakdown of rhodopsin by light
+iodopsin_breakdown	process	BLN:breakdown_of_iodopsin_by_light	breakdown of iodopsin by light
+dim_light_vision	process	BLN:vision_in_dim_light	vision in dim light
+bright_light_vision	process	BLN:vision_in_bright_light	vision in bright light
+rod_bipolar	cellType	BLN:bipolar_neurone_serving_rod_cells	bipolar neurone serving rod cells
+cone_bipolar	cellType	BLN:bipolar_neurone_linked_to_cone_cells	bipolar neurone linked to cone cells
+rod_convergence	phenotype	BLN:convergence_of_many_rod_cells_onto_one_bipolar_neurone	convergence of many rod cells onto one bipolar neurone
+spatial_summation	process	BLN:summation_of_generator_potentials_from_several_receptor_cells	summation of generator potentials from several receptor cells
+light_sensitivity	phenotype	BLN:sensitivity_to_light	sensitivity to light
+visual_acuity	phenotype	BLN:visual_acuity	visual acuity
+receptor_resolution	phenotype	BLN:brain_discrimination_of_the_stimulated_receptor_cell	brain's discrimination of the stimulated receptor cell
+separate_cone_pathway	phenotype	BLN:connection_of_each_cone_cell_to_its_own_bipolar_neurone	connection of each cone cell to its own bipolar neurone
+fovea	anatomy	BLN:fovea_centralis	fovea centralis
+visual_pigment_type	protein	BLN:type_of_visual_pigment	type of visual pigment
+colour_vision	process	BLN:colour_vision	colour vision
+monochrome_vision	process	BLN:vision_in_black_white_and_grey	vision in black, white and grey
+red_cone	cellType	BLN:red_sensitive_cone_cell	red-sensitive cone cell
+green_cone	cellType	BLN:green_sensitive_cone_cell	green-sensitive cone cell
+blue_cone	cellType	BLN:blue_sensitive_cone_cell	blue-sensitive cone cell
+cone_type	cellType	BLN:type_of_cone_cell	type of cone cell
+human_retina	anatomy	BLN:human_retina	human retina
+cone_comparison	process	BLN:brain_comparison_of_stimulation_across_cone_types	brain's comparison of stimulation across the cone types
+below_threshold_size	phenotype	BLN:size_below_the_threshold	size below the threshold
+pc_outer_lamella	anatomy	BLN:lamella_of_the_outer_capsule_of_a_pacinian_corpuscle	lamella of the outer capsule of a Pacinian corpuscle
+san	anatomy	UBERON:0002351	sinoatrial node
+avn	anatomy	UBERON:0002352	atrioventricular node
+bundle_of_his	anatomy	BLN:bundle_of_his	bundle of His
+purkyne_tissue	anatomy	BLN:purkyne_tissue	Purkyne tissue
+ivs	anatomy	BLN:interventricular_septum	septum between the ventricles
+heart_apex	anatomy	BLN:apex_of_the_heart	apex of the heart
+ventricle_wall	anatomy	BLN:wall_of_a_ventricle	wall of a ventricle
+ventricle_base	anatomy	BLN:base_of_the_ventricles	base of the ventricles, next to the arteries
+ra_wall	anatomy	BLN:wall_of_the_right_atrium	wall of the right atrium
+av_insulating_layer	anatomy	BLN:non_conducting_tissue_between_atria_and_ventricles	non-conducting tissue between the atria and the ventricles
+myogenic	phenotype	BLN:myogenic	myogenic
+nerve_impulse	process	BLN:nerve_impulse	nerve impulse
+heartbeat_initiation	process	BLN:initiation_of_a_heartbeat	initiation of a heartbeat
+excitation_initiation	process	BLN:initiation_of_a_wave_of_electrical_excitation	initiation of a wave of electrical excitation in the heart
+regular_rhythm	phenotype	BLN:regular_rhythm	regular rhythm
+cardiac_pacemaker	anatomy	BLN:pacemaker_of_the_heart	pacemaker of the heart
+atrial_spread	process	BLN:spread_of_excitation_across_the_atria	spread of electrical excitation across the walls of the atria
+direct_av_spread	process	BLN:direct_spread_of_excitation_from_atria_to_ventricles	direct spread of excitation from the atrial walls to the ventricle walls
+excitation_conduction	process	BLN:conduction_of_electrical_excitation	conduction of electrical excitation
+avn_relay	process	BLN:relay_of_excitation_through_the_atrioventricular_node	relay of excitation through the atrioventricular node
+av_delay	process	BLN:delay_at_the_atrioventricular_node	short delay in conduction at the atrioventricular node
+atrial_emptying_complete	process	BLN:complete_emptying_of_the_atria	complete emptying of the atria into the ventricles
+his_conduction	process	BLN:conduction_along_the_bundle_of_his	conduction of excitation along the bundle of His
+purkyne_conduction	process	BLN:conduction_along_purkyne_tissue	conduction of excitation along Purkyne tissue
+apex_up_contraction	process	BLN:ventricular_contraction_from_the_apex_upwards	contraction of the ventricles from the apex upwards
+medulla_oblongata	anatomy	UBERON:0001896	medulla oblongata
+cv_centre	anatomy	BLN:cardiovascular_centre	cardiovascular centre
+hr_regulation	process	GO:0002027	regulation of heart rate
+heart_rate	phenotype	OBA:1001087	heart rate
+ans	anatomy	UBERON:0002410	autonomic nervous system
+sns	anatomy	UBERON:0000013	sympathetic nervous system
+psns	anatomy	UBERON:0000011	parasympathetic nervous system
+symp_nerve	anatomy	BLN:sympathetic_nerve_to_the_heart	sympathetic nerve to the heart
+parasymp_nerve	anatomy	BLN:parasympathetic_nerve_to_the_heart	parasympathetic nerve to the heart
+san_wave_frequency	phenotype	BLN:frequency_of_excitation_waves_from_the_sinoatrial_node	frequency of excitation waves from the sinoatrial node
+cv_chemoreceptor	anatomy	BLN:chemoreceptor_for_blood_carbon_dioxide	chemoreceptor for blood carbon dioxide and pH
+aortic_wall	anatomy	BLN:wall_of_the_aorta	wall of the aorta
+carotid_artery	anatomy	BLN:carotid_artery	carotid artery
+carotid_wall	anatomy	BLN:wall_of_a_carotid_artery	wall of a carotid artery
+bp_change_detection	process	BLN:detection_of_a_change_in_blood_pressure	detection of a change in blood pressure
+blood_co2_change_detection	process	BLN:detection_of_a_change_in_blood_carbon_dioxide	detection of a change in blood carbon dioxide concentration
+blood_ph_change_detection	process	BLN:detection_of_a_change_in_ph	detection of a change in pH
+bp_rise	phenotype	BLN:rise_in_blood_pressure	rise in blood pressure
+bp_fall	phenotype	BLN:fall_in_blood_pressure	fall in blood pressure
+blood_co2_rise	phenotype	BLN:rise_in_blood_carbon_dioxide_concentration	rise in blood carbon dioxide concentration
+blood_ph_fall	phenotype	BLN:fall_in_blood_ph	fall in blood pH
+baro_impulse_freq	phenotype	BLN:frequency_of_impulses_from_pressure_receptors_to_the_medulla	frequency of impulses from pressure receptors to the medulla
+chemo_impulse_freq	phenotype	BLN:frequency_of_impulses_from_chemoreceptors_to_the_medulla	frequency of impulses from chemoreceptors to the medulla
+psns_impulse_freq	phenotype	BLN:frequency_of_parasympathetic_impulses_from_the_medulla_to_the_heart	frequency of impulses from the medulla along parasympathetic nerves to the heart
+sns_impulse_freq	phenotype	BLN:frequency_of_sympathetic_impulses_from_the_medulla_to_the_heart	frequency of impulses from the medulla along sympathetic nerves to the heart
+blood_ph	phenotype	BLN:blood_ph	blood pH
+baro_signalling	process	BLN:impulses_from_pressure_receptors_to_the_medulla	conduction of impulses from pressure receptors to the medulla
+chemo_signalling	process	BLN:impulses_from_chemoreceptors_to_the_medulla	conduction of impulses from chemoreceptors to the medulla
+psns_output	process	BLN:conduction_of_impulses_from_the_medulla_along_parasympathetic_nerves	conduction of impulses from the medulla along parasympathetic nerves
+sns_output	process	BLN:conduction_of_impulses_from_the_medulla_along_sympathetic_nerves	conduction of impulses from the medulla along sympathetic nerves
+nerve_impulse_transmission	process	GO:0019226	transmission of nerve impulse
+gland	anatomy	UBERON:0002530	gland
+neuron_projection	component	GO:0043005	neuron projection
+impulse_reception	process	BLN:reception_of_nerve_impulses_from_other_neurones	reception of nerve impulses from other neurones
+axonal_conduction	process	BLN:conduction_of_a_nerve_impulse_along_an_axon	conduction of a nerve impulse along an axon
+long_thin_fibre	phenotype	BLN:shape_of_a_long_thin_fibre	shape of a long thin fibre
+schwann_wrapping	process	BLN:wrapping_of_a_schwann_cell_around_an_axon	repeated wrapping of a Schwann cell around an axon
+myelin_layer	component	BLN:layer_of_schwann_cell_membrane_in_a_myelin_sheath	layer of Schwann cell membrane in a myelin sheath
+electrical_insulation	phenotype	BLN:electrical_insulation	electrical insulation
+axolemma	component	GO:0030673	axolemma
+myelin_gap	component	BLN:gap_in_a_myelin_sheath	small gap in a myelin sheath
+nmj	component	GO:0031594	neuromuscular junction
+potassium	chemical	CHEBI:29103	potassium(1+)
+nak_pump	component	GO:0005890	sodium:potassium-exchanging ATPase
+nak_pump_cycle	process	BLN:one_cycle_of_the_sodium_potassium_pump	one cycle of the sodium-potassium pump
+na_out_step	process	BLN:transfer_of_one_sodium_ion_out_of_a_cell	transfer of one sodium ion out of a cell
+k_in_step	process	BLN:transfer_of_one_potassium_ion_into_a_cell	transfer of one potassium ion into a cell
+axon_cytoplasm	component	GO:1904115	axon cytoplasm
+resting_axon	component	BLN:axon_at_rest	axon at rest, not conducting an impulse
+electric_potential	phenotype	BLN:electric_potential	electric potential
+membrane_potential	phenotype	PATO:0001462	membrane potential
+polarised	phenotype	BLN:polarisation_of_a_membrane_with_negative_inside	polarisation of a membrane, negative inside relative to outside
+k_gradient	phenotype	BLN:concentration_gradient_of_potassium_ions	concentration gradient of potassium ions
+magnitude	phenotype	BLN:magnitude	magnitude
+rest_na_permeability	phenotype	BLN:permeability_of_a_resting_axon_membrane_to_sodium_ions	permeability of a resting axon membrane to sodium ions
+rest_k_permeability	phenotype	BLN:permeability_of_a_resting_axon_membrane_to_potassium_ions	permeability of a resting axon membrane to potassium ions
+rest_open_na_channels	phenotype	BLN:number_of_open_sodium_ion_channels_in_a_resting_axon_membrane	number of open sodium ion channels in a resting axon membrane
+rest_open_k_channels	phenotype	BLN:number_of_open_potassium_ion_channels_in_a_resting_axon_membrane	number of open potassium ion channels in a resting axon membrane
+k_diffusion_out	process	BLN:diffusion_of_potassium_ions_out_of_a_cell_down_their_gradient	diffusion of potassium ions out of a cell down their concentration gradient
+ion_flow_rate	phenotype	BLN:rate_of_ion_movement_across_a_membrane	rate of ion movement across a membrane
+rp_setup	process	BLN:establishment_of_a_resting_membrane_potential	establishment of a resting membrane potential
+cation_influx	process	BLN:entry_of_positive_ions_into_a_cell	entry of positive ions into a cell
+cation_efflux	process	BLN:exit_of_positive_ions_from_a_cell	exit of positive ions from a cell
+net_cation_loss	process	BLN:net_loss_of_positive_ions_from_a_cell	net loss of positive ions from a cell
+k_inward_attraction	process	BLN:electrical_attraction_of_potassium_ions_back_into_an_axon	electrical attraction of potassium ions back into an axon
+k_electrochemical_gradient	phenotype	BLN:electrochemical_gradient_of_potassium_ions_across_a_membrane	electrochemical gradient of potassium ions across a membrane
+rp_maintenance	process	BLN:maintenance_of_a_steady_resting_membrane_potential	maintenance of a steady resting membrane potential
+myelinating_schwann_cell	cellType	CL:0000218	myelinating Schwann cell
+pns	anatomy	UBERON:0000010	peripheral nervous system
+na_channel_opening	process	BLN:na_channel_opening	opening of sodium ion channels in a neurone membrane
+vg_na_opening	process	BLN:vg_na_opening	opening of voltage-gated sodium ion channels
+ap_peak	process	BLN:ap_peak	reaching the peak of an action potential
+na_channel_closing	process	BLN:na_channel_closing	closing of voltage-gated sodium ion channels
+k_channel_opening	process	BLN:k_channel_opening	opening of voltage-gated potassium ion channels
+k_efflux	process	BLN:k_efflux	diffusion of potassium ions out of a neurone
+repolarization	process	GO:0086009	membrane repolarization
+local_current	process	BLN:local_current	local current of sodium ions along the inside of an axon
+next_region_depol	process	BLN:next_region_depol	depolarisation of the next region of axon membrane to the threshold
+next_region_ap	process	BLN:next_region_ap	action potential in the next region of axon membrane
+ap_propagation	process	BLN:ap_propagation	propagation of an action potential along an axon
+nonmyelinated_axon	component	BLN:nonmyelinated_axon	non-myelinated axon
+continuous_conduction	process	BLN:continuous_conduction	conduction of an impulse along a non-myelinated axon
+depol_wave	process	BLN:depol_wave	wave of depolarisation along the whole length of an axon membrane
+trailing_membrane	component	BLN:trailing_membrane	axon membrane just behind an action potential
+refractory_period	process	BLN:refractory_period	refractory period of an axon membrane
+abs_refractory	process	BLN:abs_refractory	absolute refractory period of an axon membrane
+one_way_travel	phenotype	BLN:one_way_travel	travel in one direction only
+ap_separation	phenotype	BLN:ap_separation	separation of successive action potentials into discrete impulses
+successive_aps	process	BLN:successive_aps	successive action potentials along one axon
+pns_myelin_sheath	component	BLN:pns_myelin_sheath	myelin sheath of an axon in the peripheral nervous system
+ap_depolarisation	process	BLN:ap_depolarisation	depolarisation of axon membrane during an action potential
+schwann_cell_gap	component	BLN:schwann_cell_gap	gap between neighbouring Schwann cells along an axon
+node_to_node_jump	process	BLN:node_to_node_jump	jump of an action potential between successive nodes of Ranvier
+speed_equal_diameter	phenotype	BLN:speed_equal_diameter	speed of a nerve impulse at a matched axon diameter
+vgsc_complex	component	GO:0001518	voltage-gated sodium channel complex
+short_duration	phenotype	BLN:short_duration	duration of a few milliseconds
+refractory_duration	phenotype	BLN:refractory_duration	duration of the refractory period
+min_ap_interval	phenotype	BLN:min_ap_interval	minimum time between successive action potentials
+max_ap_frequency	phenotype	BLN:max_ap_frequency	highest frequency of action potentials an axon can carry
+inactivated_channel	phenotype	BLN:inactivated_channel	inactivated closed state of an ion channel
+chemical_synapse	component	BLN:chemical_synapse	chemical synapse
+cell_junction	component	GO:0030054	cell junction
+presynaptic_knob	component	BLN:presynaptic_knob	presynaptic knob
+presynaptic_membrane	component	GO:0042734	presynaptic membrane
+synaptic_cleft	component	GO:0043083	synaptic cleft
+postsynaptic_membrane	component	GO:0045211	postsynaptic membrane
+postsynapse	component	GO:0098794	postsynapse
+synaptic_vesicle	component	GO:0008021	synaptic vesicle
+cholinergic_synapse	component	GO:0098981	cholinergic synapse
+excitatory_synapse	component	GO:0060076	excitatory synapse
+inhibitory_synapse	component	GO:0060077	inhibitory synapse
+sarcolemma	component	GO:0042383	sarcolemma
+width	phenotype	PATO:0000921	width
+many_vesicles	phenotype	BLN:having_many_synaptic_vesicles	having many synaptic vesicles
+one_way	phenotype	BLN:one_way_direction_from_presynaptic_to_postsynaptic_cell	one-way direction from presynaptic to postsynaptic cell
+ach_receptor_number	phenotype	BLN:number_of_acetylcholine_receptors_on_a_postsynaptic_membrane	number of acetylcholine receptors on a postsynaptic membrane
+ache_amount	phenotype	BLN:amount_of_acetylcholinesterase_at_a_postsynaptic_membrane	amount of acetylcholinesterase at a postsynaptic membrane
+neurotransmitter	chemical	CHEBI:25512	neurotransmitter
+acetylcholine	chemical	CHEBI:15355	acetylcholine
+choline	chemical	CHEBI:15354	choline
+ethanoic_acid	chemical	CHEBI:15366	acetic acid
+calcium_ion	chemical	CHEBI:29108	calcium(2+)
+chloride	chemical	CHEBI:17996	chloride
+nt_several	chemical	BLN:neurotransmitter_released_by_several_presynaptic_neurones_together	neurotransmitter released by several presynaptic neurones together
+nt_repeated	chemical	BLN:neurotransmitter_from_one_presynaptic_neurone_firing_in_quick_succession	neurotransmitter from one presynaptic neurone firing in quick succession
+presyn_ca_channel	protein	BLN:presynaptic_voltage_gated_calcium_ion_channel	presynaptic voltage-gated calcium ion channel
+nt_receptor	protein	BLN:postsynaptic_neurotransmitter_receptor	postsynaptic neurotransmitter receptor
+nicotinic_receptor	protein	BLN:nicotinic_acetylcholine_receptor	nicotinic acetylcholine receptor
+ache	protein	PR:000003626	acetylcholinesterase
+chem_syn_transmission	process	GO:0007268	chemical synaptic transmission
+cholinergic_transmission	process	GO:0007271	synaptic transmission, cholinergic
+ca_channel_opening	process	BLN:opening_of_voltage_gated_calcium_ion_channels	opening of voltage-gated calcium ion channels
+ca_entry	process	BLN:entry_of_calcium_ions_into_a_presynaptic_knob	entry of calcium ions into a presynaptic knob
+vesicle_fusion	process	BLN:fusion_of_synaptic_vesicles_with_the_presynaptic_membrane	fusion of synaptic vesicles with the presynaptic membrane
+sv_exocytosis	process	GO:0016079	synaptic vesicle exocytosis
+ach_exocytosis	process	BLN:exocytosis_of_acetylcholine_from_a_presynaptic_membrane	exocytosis of acetylcholine from a presynaptic membrane
+ach_cleft_diffusion	process	BLN:diffusion_of_acetylcholine_across_the_synaptic_cleft	diffusion of acetylcholine across the synaptic cleft
+ach_binding	process	BLN:binding_of_acetylcholine_to_receptors_on_the_postsynaptic_membrane	binding of acetylcholine to receptors on the postsynaptic membrane
+na_channel_opening_w06	process	BLN:opening_of_sodium_ion_channels_in_the_postsynaptic_membrane	opening of sodium ion channels in the postsynaptic membrane
+postsyn_ap	process	BLN:action_potential_in_the_postsynaptic_neurone	action potential in the postsynaptic neurone
+ach_hydrolysis	process	BLN:hydrolysis_of_acetylcholine_in_a_synaptic_cleft	hydrolysis of acetylcholine in a synaptic cleft
+choline_uptake	process	BLN:uptake_of_choline_into_the_presynaptic_knob	uptake of choline into the presynaptic knob
+ethanoate_uptake	process	BLN:uptake_of_ethanoic_acid_into_the_presynaptic_knob	uptake of ethanoic acid into the presynaptic knob
+ach_synthesis	process	GO:0008292	acetylcholine biosynthetic process
+ach_resynthesis	process	BLN:remaking_of_acetylcholine_in_a_presynaptic_knob	remaking of acetylcholine in a presynaptic knob
+spatial_summation_w06	process	BLN:spatial_summation	spatial summation
+temporal_summation	process	BLN:temporal_summation	temporal summation
+summation	process	BLN:summation_of_postsynaptic_potentials	summation of postsynaptic potentials
+nt_binding	process	BLN:binding_of_neurotransmitter_to_its_postsynaptic_receptor	binding of neurotransmitter to its postsynaptic receptor
+cl_channel_opening	process	BLN:opening_of_chloride_ion_channels_in_the_postsynaptic_membrane	opening of chloride ion channels in the postsynaptic membrane
+k_channel_opening_w06	process	BLN:opening_of_potassium_ion_channels_in_the_postsynaptic_membrane	opening of potassium ion channels in the postsynaptic membrane
+hyperpolarization	process	GO:0060081	membrane hyperpolarization
+vesicle_restriction	phenotype	BLN:restriction_of_neurotransmitter_vesicles_to_the_presynaptic_side	restriction of neurotransmitter vesicles to the presynaptic side
+receptor_restriction	phenotype	BLN:restriction_of_response_triggering_receptors_to_the_postsynaptic_side	restriction of response-triggering receptors to the postsynaptic side
+chol_synapse	component	BLN:cholinergic_synapse_between_two_neurones	cholinergic synapse between two neurones
+synaptic_signal_end	process	BLN:termination_of_a_synaptic_signal	termination of a synaptic signal
+postsynaptic_neurone	cellType	BLN:postsynaptic_neurone	postsynaptic neurone
+synaptic_summation	process	BLN:summation_of_postsynaptic_depolarisations	summation of postsynaptic depolarisations
+single_presyn_impulse	process	BLN:single_nerve_impulse_arriving_at_a_presynaptic_knob	single nerve impulse arriving at a presynaptic knob
+postsyn_folding	phenotype	BLN:folding_of_a_postsynaptic_membrane	folding of a postsynaptic membrane
+nt_degrading_enzyme	protein	BLN:neurotransmitter_degrading_enzyme_of_a_synaptic_cleft	neurotransmitter-degrading enzyme of a synaptic cleft
+nt_release	process	BLN:release_of_neurotransmitter_from_a_presynaptic_knob	release of neurotransmitter from a presynaptic knob
+nt_reuptake	process	BLN:reuptake_of_neurotransmitter_into_a_presynaptic_knob	reuptake of neurotransmitter into a presynaptic knob
+nt_cleft_time	phenotype	BLN:time_neurotransmitter_stays_in_a_synaptic_cleft	time neurotransmitter stays in a synaptic cleft
+postsyn_stimulation	phenotype	BLN:stimulation_of_a_postsynaptic_membrane	stimulation of a postsynaptic membrane
+postsyn_stim_duration	phenotype	BLN:duration_of_stimulation_of_a_postsynaptic_membrane	duration of stimulation of a postsynaptic membrane
+postsyn_ap_number	phenotype	BLN:number_of_action_potentials_in_a_postsynaptic_neurone	number of action potentials in a postsynaptic neurone
+nt_like_shape	phenotype	BLN:shape_similar_to_a_neurotransmitter_molecule	shape similar to a neurotransmitter molecule
+agonist_drug	chemical	BLN:drug_mimicking_an_excitatory_neurotransmitter	drug mimicking an excitatory neurotransmitter
+blocker_drug	chemical	BLN:competitive_antagonist_drug_at_an_excitatory_neurotransmitter_receptor	competitive antagonist drug at an excitatory neurotransmitter receptor
+enzyme_inhib_drug	chemical	BLN:drug_inhibiting_a_neurotransmitter_degrading_enzyme	drug inhibiting a neurotransmitter-degrading enzyme
+release_enh_drug	chemical	BLN:drug_increasing_neurotransmitter_release	drug increasing neurotransmitter release
+release_block_drug	chemical	BLN:drug_preventing_neurotransmitter_release	drug preventing neurotransmitter release
+ca_channel_blocker	chemical	BLN:presynaptic_calcium_ion_channel_blocking_drug	presynaptic calcium ion channel blocking drug
+reuptake_inhib_drug	chemical	BLN:drug_blocking_neurotransmitter_reuptake	drug blocking neurotransmitter reuptake
+receptor_activation	process	BLN:activation_of_a_postsynaptic_neurotransmitter_receptor	activation of a postsynaptic neurotransmitter receptor
+muscle_fascicle	anatomy	BLN:muscle_fascicle	bundle of skeletal muscle fibres
+fascicle_binding	function	BLN:fascicle_binding	holding bundles of muscle fibres together
+multinucleate	phenotype	BLN:multinucleate	having many nuclei in one cell
+myoblast_fusion	process	GO:0007520	myoblast fusion
+sarcoplasm	component	GO:0016528	sarcoplasm
+sarcoplasmic_reticulum	component	GO:0016529	sarcoplasmic reticulum
+ca_storage	function	BLN:ca_storage	storage of calcium ions
+t_tubule	component	GO:0030315	T-tubule
+sarcolemma_infolding	component	BLN:sarcolemma_infolding	inward fold of the sarcolemma
+t_tubule_conduction	process	BLN:t_tubule_conduction	conduction of electrical impulses along T-tubules into the muscle fibre
+myofibril	component	GO:0030016	myofibril
+parallel_myofibrils	phenotype	BLN:parallel_myofibrils	arrangement parallel to the other myofibrils of the fibre
+sarcomere	component	GO:0030017	sarcomere
+z_line	component	GO:0030018	Z disc
+z_to_z_span	phenotype	BLN:z_to_z_span	extent from one Z-line to the next Z-line
+repeating_units	phenotype	BLN:repeating_units	repeating series of sarcomeres
+actin	protein	BLN:actin	actin
+myosin	component	GO:0016459	myosin complex
+thin_filament	component	GO:0005865	striated muscle thin filament
+thick_filament	component	GO:0032982	myosin filament
+filament_diameter	phenotype	BLN:filament_diameter	diameter of a myofilament
+sarcomere_middle	component	BLN:sarcomere_middle	middle region of a sarcomere
+thin_overlap	phenotype	BLN:thin_overlap	overlap with the thin actin filaments
+a_band	component	GO:0031672	A band
+i_band	component	GO:0031674	I band
+h_zone	component	GO:0031673	H zone
+thick_length_span	phenotype	BLN:thick_length_span	length equal to the length of the thick myosin filaments
+light_band	phenotype	BLN:light_band	light appearance under a microscope
+dark_band	phenotype	BLN:dark_band	dark appearance under a microscope
+striated	phenotype	BLN:striated	striped appearance under a microscope
+band_alternation	process	BLN:band_alternation	alternation of light I-bands and dark A-bands along myofibrils
+striated_contraction	process	GO:0006941	striated muscle contraction
+filament_sliding	process	GO:0030049	muscle filament sliding
+actin_sliding	process	BLN:actin_sliding	sliding of actin filaments past myosin filaments towards the sarcomere centre
+sarcomere_length	phenotype	BLN:sarcomere_length	length of a sarcomere
+tropomyosin	protein	BLN:tropomyosin	tropomyosin
+myosin_binding_site	component	BLN:myosin_binding_site	myosin-binding site on an actin filament
+site_blocking	process	BLN:site_blocking	blocking of the myosin-binding sites on actin by tropomyosin
+sr_ca_release	process	BLN:sr_ca_release	release of calcium ions from the sarcoplasmic reticulum into the sarcoplasm
+tropomyosin_shift	process	BLN:tropomyosin_shift	movement of tropomyosin away from the myosin-binding sites on actin
+site_exposure	process	BLN:site_exposure	exposure of the myosin-binding sites on actin
+myosin_head	component	BLN:myosin_head	head of a myosin molecule
+cross_bridge	component	BLN:cross_bridge	actinomyosin cross-bridge
+cross_bridge_formation	process	BLN:cross_bridge_formation	binding of a myosin head to a myosin-binding site on actin
+power_stroke	process	BLN:power_stroke	power stroke of a myosin head
+head_angle_change	process	BLN:head_angle_change	change in the angle of a myosin head
+inorganic_phosphate	chemical	BLN:inorganic_phosphate	inorganic phosphate
+atp_myosin_binding	process	BLN:atp_myosin_binding	binding of ATP to a myosin head
+myosin_detachment	process	BLN:myosin_detachment	detachment of a myosin head from actin
+myosin_head_recovery	process	BLN:myosin_head_recovery	return of a myosin head to its original position
+cross_bridge_cycle	process	BLN:cross_bridge_cycle	cycle of cross-bridge attachment, power stroke and detachment
+repeated	phenotype	BLN:repeated	repetition many times in succession
+head_reattachment	process	BLN:head_reattachment	attachment of a myosin head to a binding site further along actin
+sr_calcium_uptake	process	BLN:sr_calcium_uptake	active transport of calcium ions into the sarcoplasmic reticulum
+stimulation_end	process	BLN:stimulation_end	end of nervous stimulation of a muscle fibre
+site_reblocking	process	BLN:site_reblocking	return of tropomyosin to block the myosin-binding sites on actin
+actin_filament	component	GO:0005884	actin filament
+phosphocreatine	chemical	CHEBI:17287	N-phosphocreatine
+creatine	chemical	CHEBI:16919	creatine
+pcr_atp_regeneration	process	BLN:pcr_atp_regeneration	transfer of phosphate from phosphocreatine to ADP
+pcr_resynthesis	process	BLN:pcr_resynthesis	remaking of phosphocreatine from creatine and ATP
+muscle_rest	process	BLN:muscle_rest	rest of a skeletal muscle after exercise
+short_intense_exercise	process	BLN:short_intense_exercise	short burst of intense exercise
+rapid_process	phenotype	BLN:rapid_process	rapid occurrence
+pcr_depletion_time	phenotype	BLN:pcr_depletion_time	time for muscle phosphocreatine to run out in maximal exercise
+slow_twitch_fibre	cellType	CL:0000189	slow muscle cell
+fast_twitch_fibre	cellType	CL:0000190	fast muscle cell
+myoglobin	protein	BLN:myoglobin	myoglobin
+oxygen_storage	process	BLN:oxygen_storage	storage of oxygen
+contraction_speed	phenotype	BLN:contraction_speed	speed of contraction of a muscle fibre
+slow_contraction	phenotype	BLN:slow_contraction	slow contraction
+fast_contraction	phenotype	BLN:fast_contraction	fast contraction
+powerful_contraction	phenotype	BLN:powerful_contraction	powerful contraction
+fatigue_resistance	phenotype	BLN:fatigue_resistance	resistance to fatigue
+rapid_fatigue	phenotype	BLN:rapid_fatigue	rapid fatigue
+sustained_contraction	process	BLN:sustained_contraction	contraction kept up over a long period
+brief_contraction	phenotype	BLN:brief_contraction	ability to contract for only a short time
+sustained_low_activity	process	BLN:sustained_low_activity	sustained low-intensity physical activity
+anaerobic_respiration_muscle	process	BLN:anaerobic_respiration_muscle	anaerobic respiration by glycolysis with lactate production
+aerobic_adaptation	phenotype	BLN:aerobic_adaptation	adaptation for aerobic respiration
+rich_blood_supply	phenotype	BLN:rich_blood_supply	rich blood supply
+poor_blood_supply	phenotype	BLN:poor_blood_supply	poor blood supply
+high_myoglobin	phenotype	BLN:high_myoglobin	high myoglobin content
+low_myoglobin	phenotype	BLN:low_myoglobin	low myoglobin content
+few_mitochondria	phenotype	BLN:few_mitochondria	having few mitochondria
+red_colour	phenotype	PATO:0000322	red
+pale_colour	phenotype	BLN:pale_colour	pale colour
+many_myosin	phenotype	BLN:many_myosin	large number of myosin filaments
+large_glycogen_store	phenotype	BLN:large_glycogen_store	large glycogen store
+large_pcr_store	phenotype	BLN:large_pcr_store	large phosphocreatine store
+many_anaerobic_enzymes	phenotype	BLN:many_anaerobic_enzymes	many enzymes for anaerobic respiration
+postural_muscle	anatomy	BLN:postural_muscle	skeletal muscle used to maintain posture
+back_muscle	anatomy	BLN:back_muscle	muscle of the back
+endurance_muscle	anatomy	BLN:endurance_muscle	skeletal muscle used for endurance activity
+calf_muscle	anatomy	BLN:calf_muscle	calf muscle
+burst_muscle	anatomy	BLN:burst_muscle	skeletal muscle used for short bursts of intense activity
+sprinter_leg_muscle	anatomy	BLN:sprinter_leg_muscle	leg muscle of a sprinter
+high_slow_proportion	phenotype	BLN:high_slow_proportion	high proportion of slow-twitch fibres
+high_fast_proportion	phenotype	BLN:high_fast_proportion	high proportion of fast-twitch fibres
+postural_back_muscle	anatomy	BLN:postural_back_muscle	back muscle used to maintain posture
+contraction_duration	phenotype	BLN:contraction_duration	duration a muscle fibre can keep contracting
+phosphocreatine_store	phenotype	BLN:phosphocreatine_store	store of phosphocreatine
+myoglobin_content	phenotype	BLN:myoglobin_content	myoglobin content of a muscle fibre
+fibre_blood_supply	phenotype	BLN:fibre_blood_supply	blood supply to a muscle fibre
+fibre_redness	phenotype	BLN:fibre_redness	redness of a muscle fibre
+temperature_homeostasis	process	GO:0001659	temperature homeostasis
+blood_ph_homeostasis	process	BLN:blood_ph_homeostasis	homeostasis of blood pH
+optimum_temp	phenotype	BLN:optimum_temp	temperature of highest rate of an enzyme-catalysed reaction
+optimum_ph	phenotype	BLN:optimum_ph	pH of highest rate of an enzyme-catalysed reaction
+high_body_temp	phenotype	BLN:high_body_temp	core body temperature far above normal
+low_body_temp	phenotype	BLN:low_body_temp	core body temperature far below normal
+blood_ph_shift	phenotype	BLN:blood_ph_shift	blood pH far outside its normal range
+site_shape_loss	phenotype	BLN:site_shape_loss	loss of the complementary shape of the active site
+near_optimum	phenotype	BLN:near_optimum	closeness of enzyme working conditions to the optimum
+steady_metabolic_rate	phenotype	BLN:steady_metabolic_rate	steady, suitable rate of metabolic reactions
+main_resp_substrate	chemical	BLN:main_resp_substrate	main respiratory substrate of body cells
+blood_glucose_supply	process	BLN:blood_glucose_supply	supply of glucose from the blood to body cells
+cell_shrinkage	phenotype	BLN:cell_shrinkage	shrinkage of body cells
+physical_exertion	process	BLN:physical_exertion	bout of physical exercise
+hepatic_glucose_release	process	BLN:hepatic_glucose_release	release of glucose from liver cells into the blood
+glucose_to_fat	process	BLN:glucose_to_fat	conversion of glucose into fat
+glucagon_secretion	process	GO:0070091	glucagon secretion
+liver_glycogen_depletion	phenotype	BLN:liver_glycogen_depletion	depletion of the glycogen stores of the liver
+non_carb_source	chemical	BLN:non_carb_source	non-carbohydrate molecule
+first_messenger	chemical	BLN:first_messenger	first messenger
+second_messenger	chemical	BLN:second_messenger	second messenger
+comp_glucagon	phenotype	BLN:comp_glucagon	shape complementary to glucagon
+comp_adrenaline	phenotype	BLN:comp_adrenaline	shape complementary to adrenaline
+gr_shape_change	process	BLN:gr_shape_change	change of shape of the glucagon receptor on glucagon binding
+ac_activity	function	GO:0004016	adenylate cyclase activity
+adenylate_cyclase	protein	BLN:adenylate_cyclase	adenylate cyclase
+camp	chemical	CHEBI:17489	3',5'-cyclic AMP
+pka_activity	function	GO:0004691	cAMP-dependent protein kinase activity
+phk_activity	function	GO:0004689	phosphorylase kinase activity
+phosphorylase_cascade	process	BLN:phosphorylase_cascade	glycogen phosphorylase activation cascade
+islet	anatomy	UBERON:0000006	islet of Langerhans
+beta_cell_destruction	process	BLN:beta_cell_destruction	destruction of pancreatic beta cells by the immune system
+carb_intake	phenotype	BLN:carb_intake	carbohydrate intake in the diet
+insulin_dose	phenotype	BLN:insulin_dose	dose of injected insulin needed by a person with diabetes
+blood_glucose_test	process	BLN:blood_glucose_test	measurement of blood glucose concentration
+insulin_responsiveness	phenotype	BLN:insulin_responsiveness	responsiveness of body cells to insulin
+lack_of_exercise	phenotype	BLN:lack_of_exercise	lack of physical exercise
+high_sugar_diet	phenotype	BLN:high_sugar_diet	diet high in sugar and refined carbohydrate
+age	phenotype	PATO:0000011	age
+low_sugar_diet	process	BLN:low_sugar_diet	diet low in sugar and refined carbohydrate
+insulin_sensitiser	chemical	BLN:insulin_sensitiser	insulin-sensitising drug
+t2d_uncontrolled	disease	BLN:t2d_uncontrolled	type 2 diabetes not controlled by diet and exercise
+glycogen_hydrolysis	process	BLN:glycogen_hydrolysis	hydrolysis of glycogen
+ar_shape_change	process	BLN:ar_shape_change	change of shape of an adrenergic receptor on adrenaline binding
+plasma_membrane_inner	component	GO:0009898	cytoplasmic side of plasma membrane
+adh	chemical	BLN:antidiuretic_hormone	antidiuretic hormone (ADH)
+argipressin	chemical	CHEBI:34543	argipressin
+pituitary	anatomy	UBERON:0000007	pituitary gland
+medullary_cd	anatomy	BLN:medullary_cd	part of a collecting duct within the kidney medulla
+hypothalamus	anatomy	UBERON:0001898	hypothalamus
+neurohypophysis	anatomy	UBERON:0002198	posterior pituitary (neurohypophysis)
+hypo_osmoreceptor	cellType	BLN:hypo_osmoreceptor	osmoreceptor cell of the hypothalamus
+blood_wp_detection	process	BLN:blood_wp_detection	detection of the water potential of the blood
+low_blood_wp	phenotype	BLN:low_blood_wp	low water potential of the blood
+high_blood_wp	phenotype	BLN:high_blood_wp	high water potential of the blood
+osmoreceptor_water_loss	process	BLN:osmoreceptor_water_loss	loss of water from a hypothalamic osmoreceptor cell
+osmoreceptor_shrinking	process	BLN:osmoreceptor_shrinking	shrinking of a hypothalamic osmoreceptor cell
+hypo_nsc	cellType	BLN:hypo_nsc	neurosecretory cell of the hypothalamus
+nsc_stimulation	process	BLN:nsc_stimulation	stimulation of hypothalamic neurosecretory cells
+adh_synthesis	process	BLN:adh_synthesis	synthesis of antidiuretic hormone
+nsc_axon	component	BLN:nsc_axon	axon of a hypothalamic neurosecretory cell
+adh_axon_transport	process	BLN:adh_axon_transport	transport of antidiuretic hormone along neurosecretory axons
+adh_storage	process	BLN:adh_storage	storage of antidiuretic hormone
+adh_release	process	BLN:adh_release	release of antidiuretic hormone into the blood
+dct	anatomy	UBERON:0001292	distal convoluted tubule
+collecting_duct	anatomy	UBERON:0001232	collecting duct
+tubule_water_permeability	phenotype	BLN:tubule_water_permeability	permeability of a kidney tubule wall to water
+aquaporin	protein	BLN:aquaporin	aquaporin (water channel protein)
+dct_cd_water_reabsorption	process	BLN:dct_cd_water_reabsorption	reabsorption of water from distal tubule and collecting duct into blood
+urine_volume	phenotype	BLN:urine_volume	volume of urine produced
+urine_concentration	phenotype	BLN:urine_concentration	solute concentration of urine
+nephron	anatomy	UBERON:0001285	nephron
+glomerulus	anatomy	UBERON:0000074	glomerulus
+bowmans_capsule	anatomy	UBERON:0001230	Bowman's capsule
+pct	anatomy	UBERON:0001287	proximal convoluted tubule
+loop_of_henle	anatomy	UBERON:0001288	loop of Henle
+afferent_arteriole	anatomy	UBERON:0004639	afferent arteriole of a glomerulus
+efferent_arteriole	anatomy	UBERON:0004640	efferent arteriole of a glomerulus
+glomerular_filtration	process	GO:0003094	glomerular filtration (ultrafiltration)
+glomerular_filtrate	anatomy	BLN:glomerular_filtrate	glomerular filtrate
+gbm	component	BLN:gbm	basement membrane of the glomerulus
+gbm_gap	component	BLN:gbm_gap	gap in the basement membrane of the glomerulus
+pct_cell	cellType	BLN:pct_cell	epithelial cell of the proximal convoluted tubule
+pct_glucose_reabsorption	process	BLN:pct_glucose_reabsorption	reabsorption of glucose from the proximal convoluted tubule
+pct_water_reabsorption	process	BLN:pct_water_reabsorption	reabsorption of water from the proximal convoluted tubule
+all_filtered_reabsorbed	phenotype	BLN:all_filtered_reabsorbed	reabsorption of all of the filtered amount
+most_filtered_reabsorbed	phenotype	BLN:most_filtered_reabsorbed	reabsorption of most of the filtered amount
+renal_medulla	anatomy	UBERON:0000362	medulla of the kidney
+asc_limb	anatomy	UBERON:0005164	ascending limb of the loop of Henle
+desc_limb	anatomy	UBERON:0001289	descending limb of the loop of Henle
+asc_limb_cell	cellType	BLN:asc_limb_cell	epithelial cell of the ascending limb of the loop of Henle
+asc_limb_na_export	process	BLN:asc_limb_na_export	sodium ion transport out of the ascending limb into the medulla
+water_impermeable	phenotype	BLN:water_impermeable	impermeability to water
+medulla_wp	phenotype	BLN:medulla_wp	water potential of the tissue fluid of the kidney medulla
+low_medulla_wp	phenotype	BLN:low_medulla_wp	low water potential of the kidney medulla
+desc_limb_water_loss	process	BLN:desc_limb_water_loss	water loss from the descending limb of the loop of Henle
+medulla_na_gradient	phenotype	BLN:medulla_na_gradient	gradient of sodium ion concentration in the kidney medulla
+countercurrent_multiplier	process	BLN:countercurrent_multiplier	countercurrent multiplication by the loop of Henle
+outer_medulla	anatomy	BLN:outer_medulla	part of the kidney medulla next to the cortex
+medulla_at_loop_tip	anatomy	BLN:medulla_at_loop_tip	kidney medulla around the tip of a loop of Henle
+vessel_diameter_difference	phenotype	BLN:vessel_diameter_difference	greater diameter of the afferent than the efferent arteriole
+medulla_na_conc	phenotype	BLN:medulla_na_conc	sodium ion concentration of kidney medulla tissue fluid
+dna_sequence_change	process	BLN:dna_sequence_change	change in the base sequence of DNA
+aa_sequence_change	process	BLN:aa_sequence_change	change in the amino acid sequence of the encoded polypeptide
+coding_substitution	process	BLN:coding_substitution	substitution of one base within a protein-coding sequence
+single_codon_change	phenotype	BLN:single_codon_change	change confined to a single codon
+missense_substitution	process	BLN:missense_substitution	base substitution giving a codon for a different amino acid
+nonsense_substitution	process	BLN:nonsense_substitution	base substitution giving a stop codon in place of a sense codon
+tertiary_change	phenotype	BLN:tertiary_change	change in the tertiary structure of a polypeptide
+polypeptide_function_change	phenotype	BLN:polypeptide_function_change	change in the function of a polypeptide
+early_termination	process	BLN:early_termination	premature termination of translation
+truncated_polypeptide	protein	BLN:truncated_polypeptide	shortened polypeptide from premature termination of translation
+non_triplet_indel	process	BLN:addition_or_deletion_in_coding_dna_length_not_divisible_by_three	addition or deletion in coding DNA, length not divisible by three
+downstream_codon_change	phenotype	BLN:downstream_codon_change	change of all codons after the mutation point
+downstream_aa_change	phenotype	BLN:downstream_aa_change	change of many amino acids after the mutation point
+frameshift_polypeptide	protein	BLN:frameshift_polypeptide	polypeptide encoded by a gene with a frame shift
+same_tissue_renewal	process	BLN:same_tissue_renewal	replacement of cells of a stem cell's own tissue
+cardiac_unipotent_cell	cellType	BLN:cardiac_unipotent_cell	single fate stem cell of the heart
+cardiomyocyte_renewal	process	BLN:cardiomyocyte_renewal	replacement of old cardiomyocytes during adult life
+slow_rate	phenotype	BLN:slow_rate	slow rate
+selective_protein_synthesis	process	BLN:selective_protein_synthesis	synthesis of only some of the proteins a genome encodes
+epigenome	gene	BLN:epigenome	epigenome
+epigenetic_tag	chemical	BLN:epigenetic_tag	chemical tag on DNA or on a histone
+methyl_group	chemical	BLN:methyl_group	methyl group
+dietary_change	process	BLN:dietary_change	change in diet
+stress_exposure	process	BLN:stress_exposure	exposure to stress
+promoter_methylation	process	BLN:promoter_methylation	methylation of cytosine bases in a gene's promoter
+tf_promoter_binding	process	BLN:tf_promoter_binding	binding of transcription factors to a promoter
+chromatin	component	GO:0000785	chromatin
+positively_charged	phenotype	BLN:positively_charged	positively charged
+histone_positive_charge	phenotype	BLN:histone_positive_charge	positive charge of a histone
+chromatin_condensation	phenotype	BLN:chromatin_condensation	degree of condensation of chromatin
+histone_wrapping	phenotype	BLN:histone_wrapping	wrapping around histone proteins
+tf_dna_access	process	BLN:tf_dna_access	access of transcription factors and RNA polymerase to DNA
+tag_cell_inheritance	process	BLN:tag_cell_inheritance	passing of epigenetic tags to daughter cells at cell division
+tag_transgenerational	process	BLN:tag_transgenerational	passing of epigenetic tags from parents to offspring
+tumour_suppressor_gene	gene	BLN:tumour_suppressor_gene	tumour suppressor gene
+proto_oncogene	gene	BLN:proto_oncogene	proto-oncogene
+oncogene	gene	BLN:oncogene	oncogene
+cell_division_control_gene	gene	BLN:cell_division_control_gene	gene controlling cell division
+tsg_hypermethylation	process	BLN:tsg_hypermethylation	increased methylation of a tumour suppressor gene promoter
+po_hypomethylation	process	BLN:po_hypomethylation	decreased methylation of a proto-oncogene promoter
+tsg_transcription	process	BLN:tsg_transcription	transcription of a tumour suppressor gene
+po_transcription	process	BLN:po_transcription	transcription of a proto-oncogene
+tsg_expression	process	BLN:tsg_expression	expression of a tumour suppressor gene
+po_expression	process	BLN:po_expression	expression of a proto-oncogene
+oncogene_expression	process	BLN:oncogene_expression	expression of an oncogene
+untimely_po_expression	process	BLN:untimely_po_expression	expression of a proto-oncogene at the wrong time
+cell_division_slowing	process	BLN:cell_division_slowing	slowing of cell division
+cell_division_rate	phenotype	BLN:cell_division_rate	rate of cell division
+continuous_division	process	BLN:continuous_division	continuous cell division
+abnormal_epigenetic_change	process	BLN:abnormal_epigenetic_change	abnormal epigenetic change
+epigenetic_change	process	BLN:epigenetic_change	change in the epigenetic marks of DNA or histones
+dietary_intake	process	BLN:dietary_intake	eating a particular diet
+pollutant_exposure	process	BLN:pollutant_exposure	exposure to environmental pollutants
+drug_reversible	phenotype	BLN:drug_reversible	reversibility by drug treatment
+epigenetic_drug	chemical	BLN:epigenetic_drug	drug acting on epigenetic marks
+dnmt_inhibitor	chemical	BLN:dnmt_inhibitor	DNA methyltransferase inhibitor
+hdac_inhibitor	chemical	BLN:hdac_inhibitor	histone deacetylase inhibitor
+dna_methyltransferase	protein	BLN:dna_methyltransferase	DNA methyltransferase
+histone_deacetylase	protein	BLN:histone_deacetylase	histone deacetylase
+tsg_reactivation	process	BLN:tsg_reactivation	reactivation of a silenced tumour suppressor gene
+off_target_expression_change	process	BLN:off_target_expression_change	change in gene expression in non-cancerous cells
+targeted_drug_delivery	process	BLN:targeted_drug_delivery	delivery of a drug to cancer cells alone
+abnormal_dna_methylation	phenotype	BLN:abnormal_dna_methylation	abnormal pattern of DNA methylation
+methylation_test	process	BLN:methylation_test	test for abnormal DNA methylation
+early_cancer_diagnosis	process	BLN:early_cancer_diagnosis	early diagnosis of cancer
+cancer_risk_assessment	process	BLN:cancer_risk_assessment	assessment of a person's risk of developing cancer
+benign_tumour	disease	BLN:benign_tumour	benign tumour
+malignant_tumour	disease	BLN:malignant_tumour	malignant tumour
+secondary_tumour	disease	BLN:secondary_tumour	secondary tumour
+slow_growth	phenotype	BLN:slow_growth	slow growth
+rapid_growth	phenotype	BLN:rapid_growth	rapid growth
+well_differentiated_cell	cellType	BLN:well_differentiated_cell	well-differentiated tumour cell
+poorly_differentiated_cell	cellType	BLN:poorly_differentiated_cell	poorly differentiated tumour cell
+normal_nucleus	phenotype	BLN:normal_nucleus	nucleus of normal size and shape
+large_irregular_nucleus	phenotype	BLN:large_irregular_nucleus	large, irregularly shaped nucleus
+normal_tissue_resemblance	phenotype	BLN:normal_tissue_resemblance	resemblance to the normal cells of the tissue
+tumour_capsule	anatomy	BLN:tumour_capsule	fibrous capsule around a tumour
+localised	phenotype	BLN:localised	confinement to one site in the body
+tissue_invasion	process	BLN:tissue_invasion	invasion of neighbouring tissues
+metastasis	process	BLN:metastasis	metastasis
+tumour_cell_detachment	process	BLN:tumour_cell_detachment	breaking off of cells from a tumour
+tumour_cell_transport	process	BLN:tumour_cell_transport	carriage of tumour cells to other parts of the body
+surgical_removability	phenotype	BLN:surgical_removability	ease of removal by surgery
+tissue_compression	process	BLN:tissue_compression	pressing on nearby tissues
+malignant_tumour_treatment	process	BLN:malignant_tumour_treatment	treatment of a malignant tumour
+chemotherapy	process	BLN:chemotherapy	chemotherapy
+radiotherapy	process	BLN:radiotherapy	radiotherapy
+tumour_surgery	process	BLN:tumour_surgery	surgical removal of a tumour
+gene_mutation_cdc	process	BLN:gene_mutation_cdc	mutation in a gene controlling cell division
+oncogenic_mutation	process	BLN:oncogenic_mutation	mutation turning a proto-oncogene into an oncogene
+permanently_active	phenotype	BLN:permanently_active	permanently switched-on state
+tsg_inactivating_mutation	process	BLN:tsg_inactivating_mutation	mutation inactivating a tumour suppressor gene
+apoptosis	process	GO:0006915	apoptotic process
+damaged_dna_cell	cellType	BLN:damaged_dna_cell	cell with damaged DNA
+breast_cancer	disease	BLN:breast_cancer	breast cancer
+raised_oestrogen	phenotype	BLN:raised_oestrogen	raised oestrogen concentration
+breast_adipose	anatomy	BLN:breast_adipose	fat tissue of the breast
+postmenopausal_stage	anatomy	BLN:postmenopausal_stage	postmenopausal stage
+oestrogen_production	process	BLN:oestrogen_production	production of oestrogen
+breast_cell	cellType	BLN:breast_cell	breast cell
+mutated_breast_cell	cellType	BLN:mutated_breast_cell	breast cell carrying mutations
+breast_tumour_cell	cellType	BLN:breast_tumour_cell	breast tumour cell
+er_complex	protein	BLN:er_complex	oestrogen-receptor complex
+division_gene_transcription	process	BLN:division_gene_transcription	transcription of a gene that stimulates cell division
+low_recurrence	phenotype	BLN:low_recurrence	low likelihood of return after removal
+high_recurrence	phenotype	BLN:high_recurrence	greater chance of return than a benign tumour
+menopause	process	BLN:menopause	menopause
+pcr_copies	chemical	BLN:many_copies_of_a_dna_fragment	many copies of a DNA fragment
+pcr_mixture	chemical	BLN:pcr_reaction_mixture	PCR reaction mixture
+thermal_cycler	component	BLN:thermal_cycler	thermal cycler
+primer_pair	gene	BLN:pair_of_pcr_primers	pair of PCR primers
+nucleotide_unit	chemical	BLN:nucleotide_residue	nucleotide residue
+comp_fragment_end	phenotype	BLN:base_sequence_complementary_to_one_end_of_the_target_fragment	base sequence complementary to one end of the target fragment
+template_strand_end	chemical	BLN:end_of_a_template_strand_of_dna	end of a template strand of DNA
+starts_at_primer	phenotype	BLN:starting_from_the_end_of_a_bound_primer	starting from the end of a bound primer
+hot_spring_bacterium	taxon	BLN:bacterium_of_hot_springs	bacterium of hot springs
+thermus_aquaticus	taxon	NCBITaxon:271	Thermus aquaticus
+stable_at_95	phenotype	BLN:resistant_to_denaturation_at_95_c	resistant to denaturation at 95 °C
+cycle_doubling	phenotype	BLN:doubling_of_the_amount_of_dna_fragment	doubling of the amount of the DNA fragment
+exponential_copies	phenotype	BLN:exponential_rise_in_copy_number_with_cycle_number	exponential rise in copy number with cycle number
+gene_therapy	process	BLN:gene_therapy	gene therapy
+somatic_gene_therapy	process	BLN:somatic_gene_therapy	somatic gene therapy
+genetic_disorder	disease	MONDO:0003847	genetic disease
+functional_allele	gene	BLN:functional_allele	functional allele
+faulty_allele	gene	BLN:faulty_allele	faulty allele
+patient_cell	cellType	BLN:cell_of_a_patient	cell of a patient
+treated_cell	cellType	BLN:patient_cell_carrying_an_inserted_functional_allele	patient cell carrying an inserted functional allele
+allele_insertion	process	BLN:insertion_of_a_functional_allele_into_patient_cells	insertion of a functional allele into a patient's cells
+allele_replacement	process	BLN:replacement_of_a_faulty_allele_by_a_functional_allele	replacement of a faulty allele by a functional allele
+allele_supplementation	process	BLN:addition_of_a_functional_allele_alongside_a_faulty_allele	addition of a functional allele alongside a faulty allele
+allele_isolation	process	BLN:isolation_of_a_functional_allele	isolation of a functional allele
+allele_vector_insertion	process	BLN:insertion_of_a_functional_allele_into_a_vector	insertion of a functional allele into a vector
+gt_vector	component	BLN:gene_therapy_vector	gene therapy vector
+harmless_viral_vector	component	BLN:harmless_viral_vector	harmless viral vector
+gt_plasmid	component	BLN:plasmid_vector_for_gene_therapy	plasmid vector for gene therapy
+liposome	component	BLN:liposome	liposome
+allele_delivery	process	BLN:delivery_of_a_functional_allele_into_patient_cells	delivery of a functional allele into a patient's cells
+inserted_allele_expression	process	BLN:expression_of_an_inserted_functional_allele	expression of an inserted functional allele
+non_heritable	phenotype	BLN:non_heritable_to_offspring	non-heritable to offspring
+offspring_disorder_risk	phenotype	BLN:chance_of_the_disorder_in_a_patient_s_offspring	chance of the disorder in a patient's offspring
+repeat_need	phenotype	BLN:need_for_repeated_treatment	need for repeated treatment
+treated_cell_turnover	process	BLN:death_and_replacement_of_treated_body_cells	death and replacement of treated body cells
+dna_probe	chemical	BLN:dna_probe	DNA probe
+probe_screening	process	BLN:genetic_screening_with_dna_probes	genetic screening with DNA probes
+screening_result	phenotype	BLN:result_of_genetic_screening	result of genetic screening
+disorder_allele	gene	BLN:allele_for_an_inherited_disorder	allele for an inherited disorder
+cancer_susceptibility_allele	gene	BLN:cancer_susceptibility_allele	cancer susceptibility allele
+cancer_risk	phenotype	BLN:chance_of_developing_cancer	chance of developing cancer
+allele_presence	phenotype	BLN:presence_or_absence_of_a_given_allele_in_a_person	presence or absence of a given allele in a person
+genetic_counselling	process	BLN:genetic_counselling	genetic counselling
+genetic_counsellor	taxon	BLN:genetic_counsellor	genetic counsellor
+risk_explanation	process	BLN:explanation_of_the_chance_of_passing_on_or_developing_a_disorder	explanation of the chance of passing on or developing a disorder
+options_explanation	process	BLN:explanation_of_the_options_open_to_a_person	explanation of the options open to a person
+informed_decision	process	BLN:informed_decision_making	informed decision making
+children_decision	process	BLN:decision_about_having_children	decision about having children
+prenatal_test_decision	process	BLN:decision_about_prenatal_testing	decision about prenatal testing
+prevention_decision	process	BLN:decision_on_preventive_steps_against_a_disease	decision on preventive steps against a disease
+personalised_medicine	process	BLN:personalised_medicine	personalised medicine
+drug_choice	process	BLN:choice_of_a_drug_for_a_person	choice of a drug for a person
+dose_choice	process	BLN:choice_of_a_drug_dose_for_a_person	choice of a drug dose for a person
+drug_efficacy	phenotype	BLN:chance_that_a_drug_works_for_a_person	chance that a drug works for a person
+side_effect_risk	phenotype	BLN:chance_of_harmful_side_effects_of_a_drug	chance of harmful side effects of a drug
+drug_response	phenotype	BLN:response_of_a_person_to_a_drug	response of a person to a drug
+ineffective_drug_avoidance	process	BLN:avoidance_of_a_drug_unlikely_to_work	avoidance of a drug unlikely to work
+harmful_drug_avoidance	process	BLN:avoidance_of_a_drug_with_harmful_side_effects	avoidance of a drug with harmful side effects
+body_cell	cellType	BLN:body_cell_outside_the_germ_line	body cell outside the germ line
+eukaryotes	taxon	NCBITaxon:2759	Eukaryota
+hair	anatomy	UBERON:0001037	strand of hair
+skin	anatomy	UBERON:0002097	skin of body
+semen	anatomy	UBERON:0001968	semen
+genetic_fingerprinting	process	BLN:genetic_fingerprinting	genetic fingerprinting
+genetic_fingerprint	phenotype	BLN:genetic_fingerprint	genetic fingerprint
+vntr_pattern	phenotype	BLN:vntr_pattern	pattern of VNTR lengths in the DNA of one individual
+vntr_repeat_unit	gene	BLN:vntr_repeat_unit	short base sequence repeated within a VNTR
+many_tandem_copies	phenotype	BLN:many_tandem_copies	many copies of a base sequence one after another
+unique_to_individual	phenotype	BLN:unique_to_individual	unique to one individual
+identical_twins	taxon	BLN:identical_twins	identical (monozygotic) twins
+same_vntr_pattern	phenotype	BLN:same_vntr_pattern	identical VNTR patterns in two individuals
+kinship	phenotype	BLN:kinship	closeness of the family relationship between two individuals
+vntr_similarity	phenotype	BLN:vntr_similarity	similarity of the VNTR patterns of two individuals
+shared_vntr_fraction	phenotype	BLN:shared_vntr_fraction	proportion of VNTR alleles two individuals share by descent
+vntr_allele	gene	BLN:vntr_allele	allele of a VNTR locus
+vntr_inheritance	process	BLN:vntr_inheritance	inheritance of VNTR alleles from both parents
+maternal_vntr_share	phenotype	BLN:maternal_vntr_share	percentage of a person's VNTR alleles inherited from the mother
+paternal_vntr_share	phenotype	BLN:paternal_vntr_share	percentage of a person's VNTR alleles inherited from the father
+dna_sample	chemical	BLN:dna_sample	DNA sample
+vntr_amplification	process	BLN:vntr_amplification	PCR amplification of VNTR regions
+vntr_region	gene	BLN:vntr_region	DNA region containing a VNTR
+vntr_flank	gene	BLN:vntr_flank	base sequence flanking a VNTR
+flanking_primer	gene	BLN:flanking_primer	primer complementary to a sequence flanking a VNTR
+min_sample_size	phenotype	BLN:min_sample_size	smallest DNA sample usable for genetic fingerprinting
+tiny_sample_sufficiency	phenotype	BLN:tiny_sample_sufficiency	sufficiency of a tiny DNA sample
+hair_dna	chemical	BLN:hair_dna	DNA from a single hair
+blood_stain_dna	chemical	BLN:blood_stain_dna	DNA from a small blood stain
+vntr_excision	process	BLN:vntr_excision	cutting of DNA on both sides of VNTRs by restriction endonucleases
+recognition_sequence	gene	BLN:recognition_sequence	recognition sequence of a restriction endonuclease
+vntr_fragment	chemical	BLN:vntr_fragment	DNA fragment containing a VNTR
+gel_electrophoresis	process	BLN:gel_electrophoresis	gel electrophoresis of DNA fragments
+length_separation	process	BLN:length_separation	separation of DNA fragments by length
+negative_charge	phenotype	BLN:negative_charge	negative electric charge
+fragment_migration	process	BLN:fragment_migration	movement of DNA fragments through an electrophoresis gel
+positive_electrode	component	BLN:positive_electrode	positive electrode of an electrophoresis tank
+fragment_length	phenotype	BLN:fragment_length	length of a DNA fragment
+migration_distance	phenotype	BLN:migration_distance	distance a DNA fragment travels through the gel
+southern_transfer	process	BLN:southern_transfer	transfer of separated DNA fragments from a gel to a membrane
+blot_membrane	component	BLN:blot_membrane	membrane for DNA blotting
+probe_hybridisation	process	BLN:probe_hybridisation	binding of labelled DNA probes to DNA fragments
+vntr_probe	chemical	BLN:vntr_probe	DNA probe for a VNTR
+complementary_to_vntr	phenotype	BLN:complementary_to_vntr	base sequence complementary to a VNTR
+radioactive_label	chemical	BLN:radioactive_label	radioactive label
+fluorescent_label	chemical	BLN:fluorescent_label	fluorescent label
+band_visualisation	process	BLN:band_visualisation	making DNA fragment bands visible
+band_pattern	phenotype	BLN:band_pattern	pattern of DNA bands
+chance_match	phenotype	BLN:chance_match	probability of a matching genetic fingerprint from an unrelated person
+same_source_probability	phenotype	BLN:same_source_probability	probability that two samples with matching fingerprints share one source
+very_high	phenotype	BLN:very_high	very high
+fingerprint_comparison	process	BLN:fingerprint_comparison	comparison of genetic fingerprints
+forensic_fingerprinting	process	BLN:forensic_fingerprinting	genetic fingerprinting in forensic science
+crime_scene_dna	chemical	BLN:crime_scene_dna	DNA recovered at a crime scene
+crime_scene_fingerprint	phenotype	BLN:crime_scene_fingerprint	genetic fingerprint of crime-scene DNA
+suspect_fingerprint	phenotype	BLN:suspect_fingerprint	genetic fingerprint of a suspect
+fingerprint_match	phenotype	BLN:fingerprint_match	match between crime-scene and suspect fingerprints
+fingerprint_mismatch	phenotype	BLN:fingerprint_mismatch	mismatch between crime-scene and suspect fingerprints
+suspect_link	phenotype	BLN:suspect_link	strength of evidence linking a suspect to a crime scene
+suspect_identification	process	BLN:suspect_identification	identification of the source of crime-scene DNA
+suspect_exclusion	process	BLN:suspect_exclusion	exclusion of a suspect as the source of crime-scene DNA
+paternity_testing	process	BLN:paternity_testing	paternity testing
+child_band	chemical	BLN:child_band	band in a child's genetic fingerprint
+parent_band_match	phenotype	BLN:parent_band_match	match to a band in the mother's or father's fingerprint
+family_relationship_testing	process	BLN:family_relationship_testing	testing of family relationships between people
+medical_fingerprinting	process	BLN:medical_fingerprinting	genetic fingerprinting in medical diagnosis
+disorder_risk	phenotype	BLN:disorder_risk	risk of a genetic disorder
+disorder_allele_presence	phenotype	BLN:disorder_allele_presence	presence of an allele linked to a genetic disorder or cancer
+cancer_type	phenotype	BLN:cancer_type	type of a cancer
+pathogen_identity	phenotype	BLN:pathogen_identity	identity of an infecting pathogen
+treatment_choice	process	BLN:treatment_choice	choice of treatment for a patient
+breeding_fingerprinting	process	BLN:breeding_fingerprinting	genetic fingerprinting in animal and plant breeding
+inbreeding	process	BLN:inbreeding	mating between close relatives
+inbreeding_avoidance	process	BLN:inbreeding_avoidance	avoidance of mating between close relatives
+recessive_disorder_risk	phenotype	BLN:recessive_disorder_risk	risk of offspring with a recessive disorder
+animal_pedigree	phenotype	BLN:animal_pedigree	pedigree of an animal
+plant_variety_identity	phenotype	BLN:plant_variety_identity	identity of a plant variety
+claim_verification	process	BLN:claim_verification	verification of the claimed pedigree or variety of a sold organism
+desired_allele_carriage	phenotype	BLN:desired_allele_carriage	carriage of alleles for desired characteristics
+parent_selection	process	BLN:parent_selection	choice of animals or plants for breeding
+population_fingerprinting	process	BLN:population_fingerprinting	genetic fingerprinting of many individuals of a population
+band_pattern_variety	phenotype	BLN:band_pattern_variety	number of different band patterns in a population sample
