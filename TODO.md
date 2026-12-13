@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.15b adrenoleukodystrophy only: Opus (personal), delegated thread, started 2026-12-13 15:0x UTC.
 - G3.16c Parkinson's step links reread with an Opus extractor: Opus (personal), delegated thread, started 2026-12-13 15:3x UTC.
 - G2.17e batch 3 (next 25-30 CL-marker cells): Neon, delegated thread, started 2026-12-13 16:3x UTC.
+- Unswap 3 mis-filed Haiku answers and recheck with Opus: Opus (personal), delegated thread, started 2026-12-13 16:4x UTC.
 
 ## Ready
 
