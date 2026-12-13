@@ -119,9 +119,11 @@
    "agent": "DGKE",
    "effect": "raises",
    "target": "Diacylglycerol kinase activity in endothelium and platelets (step 3, DGKE Loss and Prothrombotic Endothelial Signaling)",
-   "meaning": "DGKE encodes diacylglycerol kinase epsilon, which phosphorylates arachidonoyl-diacylglycerol and so ends DAG and protein kinase C signalling in endothelium, platelets and podocytes; recessive aHUS DGKE mutations remove this activity. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (mutation, knockout, deficiency, autoantibody) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that the gene's product does the step or that changing the gene changes it. Genetic association with aHUS alone is not the link.",
+   "meaning": "DGKE encodes diacylglycerol kinase epsilon, which phosphorylates arachidonoyl-diacylglycerol and so ends DAG and protein kinase C signalling in endothelium, platelets and podocytes; recessive aHUS DGKE mutations remove this activity. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (mutation, knockout, deficiency, autoantibody) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The step is DGKE's own kinase activity in endothelium, platelets or podocytes: phosphorylating diacylglycerol to phosphatidic acid, which ends DAG and PKC signalling and feeds the phosphatidylinositol cycle. A quote that DGKE inactivates DAG signalling, or that losing DGKE raises DAG or PKC signalling or lowers phosphatidic acid or PIP2, names the step if it places this in endothelium, platelets or podocytes; the same in another cell type (macrophages) does not. The quote itself must name the gene or its protein and the step, and say that the gene's product does the step or that changing the gene changes it. Genetic association with aHUS alone is not the link.",
    "seed_pmids": [
-    "23542698"
+    "23542698",
+    "33986189",
+    "25498910"
    ],
    "need": 1,
    "lean": {

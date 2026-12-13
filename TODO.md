@@ -42,14 +42,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 64.8 percent: 195 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 40 in part, 41 not at all, 25 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 5 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Required facts pinned for the heading rows of 3.1 to 3.5 and 3.7 (80 rows, 497 facts; all but 3.1 by the merge route, G1.13b to e, g): the claims state 106 of 426 facts on the 68 pinned rows with claims. Of the 106 rows not whole, 105 are topic headings: 41 in 3.2 and 3.3 wait for claims written to their facts (G1.13j), 26 in 3.4, 3.5 and 3.7 likewise (G1.13k), 32 in 3.6 and 3.8 for facts (G1.13f, h), 6 are 3.1's pinned rows. 67.1 percent before G1.13d, e, g and 69.8 before G1.13b, c; the 15 rows lost are headings the judge had passed on content it chose itself. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 20.1 percent, set by cells: cells 116 of 576 (20.1; 97 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97 and 105 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 22.2 percent (genes 16 of 72); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 3 have a model. Atypical HUS lowest 57.1 percent (symptoms 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 3, steps 0 of 13); treatments 22 of 41 (53.7), genes 1 of 243 (0.4) after G3.8c (PR 106) |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 22.2 percent (genes 16 of 72); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 3 have a model. Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 3, steps 0 of 13); treatments 22 of 41 (53.7), genes 1 of 243 (0.4) after G3.8c (PR 106) |
 
 ## In progress
 
-- G3.8c Type 2 diabetes: done in PR 106 (treatments 0 to 22 of 41, genes 1 of 243), waiting to merge.
-- G1.13d, e, g Required facts for 3.4, 3.5, 3.7: done in PR 107 (G1 67.1 to 64.8), waiting to merge.
 - G3.8c Asthma genes and treatments: Opus, delegated thread, 2026-12-13 09:3x UTC.
-- G3.12h aHUS last 9 symptoms and DGKE: Opus, delegated thread, 2026-12-13 07:4x UTC, resumed from `t3/ahus-symptom-coverage`.
 - G3.8f RA's other GO-placed genes: Opus, delegated thread, 2026-12-13 08:0x UTC, resumed from `g3.8f-ra-genes`.
 - G1.13j Claims for the 3.2 and 3.3 heading facts: done in PR 109 (G1 67.1 to 79.4 before PR 107); an Opus child is
   rebasing it on main and rejudging, 2026-12-13 09:1x UTC.
@@ -282,16 +279,13 @@ Days 6 to 10:
   serotonergic route (DisMech's raphe table); (3) stooped posture, glabellar reflex. Do not search the narrow signs
   again until Dan rules on the is_a question (Blocked): papers name the syndrome or the mechanism, not HPO's term.
   Hyposmia, hypometric saccades and neurogenic bladder are one paper short (`docs/g3-joins.md`, "G3.13d").
-- **G3.12h aHUS: the last 9 symptoms and DGKE** (bulk, small; from G3.12e, PR 99). Next step: resume from branch
-  `t3/ahus-symptom-coverage` (a child's unbuilt WIP, stopped by a usage limit 2026-12-13 00:35 UTC). Short at 48 papers: proteinuria,
-  haematuria, low C3, reduced complement, low factor B, raised LDH, raised urea, anuria, abnormality of metabolism.
-  Papers list them as features of aHUS; the checker wants the cause in the quote's words. Try seed papers that measure
-  the effect (C3 consumption in CFB/C3 gain-of-function studies, PMID 21902819 is close), or narrower meanings
-  (proteinuria from glomerular endothelial injury in TMA in general). 7 more reach 90 percent (19 of 21). DGKE needs a
-  quote in endothelium, platelets or podocytes (seed: PMID 23542698). Anuria's meaning also accepts oliguria: make it
-  anuria only before its rerun (PR 99 review). The platelet-to-renal link stays unsound (48 papers; quotes name
-  thrombi, not platelets): drop it from the chain or ask whether DisMech's "platelet aggregation" step should be the
-  TMA itself. `docs/g3-joins.md`, "G3.12e".
+- **G3.12k aHUS: the last 4 symptoms and a D5 audit** (bulk, small; from G3.12h, PR 108). 81.0 percent; 90 needs 19
+  of 21. Haematuria (46 papers, no quote), anuria (48, none sound), abnormality of metabolism/homeostasis (48; under D5
+  the quote must name metabolic or homeostatic disturbance in general words, HP:0001939 is a top-level HPO branch) and
+  reduced complement (53; holds one sound quote against: no systemic consumption in many patients). First apply D5 to
+  G3.12e's joins: abnormality of blood (quotes name thrombocytopenia, schistocytes; one is about TTP) and anaemia
+  (quote names MAHA) fail a strict reading (aHUS would be 15 of 21). Try haematuria from glomerular injury in any
+  glomerular disease; anuria from cortical necrosis. `docs/g3-joins.md`, "G3.12h".
 - **G3.12h Genes and treatments for sickle cell and hemophilia A** (bulk, small; from G3.12f). Both lowest shares are 0
   only because genes (HBB, F8) and treatments (7, 19) have no join link; their steps are 7 of 7 and 3 of 6. Use G3.12e's
   recipe (`<slug>_join_links.json`, gene to its first step: HBB raises haemoglobin polymerisation, F8 lowers factor VIII
@@ -479,6 +473,11 @@ Any time:
   3.3.2-9 (evidence and law on lung disease), 3.3.3-3 (absorption in the ileum), 3.3.4.1-5 (heart and cardiac cycle),
   3.3.4.1-7 (capillaries, tissue fluid), 3.3.4.2-1 (cohesion-tension), 3.3.4.2-2 (mass flow), 3.3.4.2-4 (ringing and
   tracer evidence). Six of these had a fact dropped or reworded by the checks (Opus reader, copy test).
+- **aHUS: two small calls from G3.12h (PR 108).** (1) D5 and direction: may a quote saying "raised LDH" join HPO's
+  "abnormal circulating LDH concentration" (raised is HPO's child term)? G3.12h assumed yes; no means 16 of 21.
+  (2) DisMech's step 6 "platelet aggregation and microthrombus formation" links to renal and extrarenal thrombosis,
+  but papers treat microthrombi as part of the TMA, not its cause (91 papers, no sound quote); G3.12h closed both
+  links. Keep them closed, or make step 6 the TMA itself? No share moves either way.
 
 - **A person checks the agents' marks:** 50 marks, about an hour, once per line before a bulk run.
   Dan or a specialist. No person has checked a mark yet.
@@ -547,6 +546,12 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-13 pull request 108 (G3.12h, Opus 5.5): **aHUS lowest share 57.1 to 81.0 percent: symptoms 12 to 17 of 21,
+  genes 6 to 7 of 7 (DGKE, 2 papers).** Resumed a child's WIP (kept after review, 3 fixes). Joined proteinuria, raised
+  urea, abnormal LDH, low C3, low factor B, each from the mechanism that makes it (glomerular injury, AKI, haemolysis,
+  complement consumption) with a mechanism context. D5 written into every meaning; anuria only. Opus kept 8 of 9
+  Haiku-sound symptom quotes and 2 of 2 DGKE. Platelet-to-TMA links closed. `docs/g3-joins.md`, "G3.12h".
 
 - 2026-12-13 pull request 106 (G3.8c, Opus 5.5): **type 2 diabetes genes and treatments.** Treatments 0 to 22 of 41
   (53.7 percent; ceiling 34), genes 0 to 1 of 243 (GCK; 243 after D12). Lowest share stays 0 (symptoms, steps: the

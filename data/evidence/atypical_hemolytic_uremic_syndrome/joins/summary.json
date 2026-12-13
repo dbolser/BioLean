@@ -92,20 +92,20 @@
   {
    "link": "G-DGKE",
    "statement": "DGKE raises Diacylglycerol kinase activity in endothelium and platelets (step 3, DGKE Loss and Prothrombotic Endothelial Signaling)",
-   "papers_read": 24,
-   "quotes_proposed": 6,
-   "quotes_found_in_paper": 6,
-   "sound_supports": 0,
+   "papers_read": 3,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null,
-   "seed_pmids": 1,
-   "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "cost_per_sound_quote_usd": 0.0,
+   "seed_pmids": 3,
+   "seed_papers_read": 3,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "T-eculizumab",
@@ -124,11 +124,12 @@
  ],
  "cost_searcher_usd": 0.0,
  "cost_checker_usd": 0.0,
+ "links_not_run": 7,
  "links_waiting": 0,
  "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-924f423e-ecb170411c7d58b4/78a5f4c7-17f8-4a0e-bd78-0f39c7887caa/scratchpad/P-9-c.json",
- "sound_quotes": 42,
+ "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-1e2f08e0-0125dbb1d603927a/8462c742-1690-404a-9d18-cb89576a944d/scratchpad/p-joins.json",
+ "sound_quotes": 44,
  "cost_total_usd": 0.0,
- "cost_per_sound_quote_usd": 0.0,
- "checker_cost_per_sound_quote_usd": 0.0
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

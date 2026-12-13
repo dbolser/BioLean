@@ -1223,3 +1223,63 @@ empagliflozin, dapagliflozin, sotagliflozin, acarbose, miglitol, insulin glargin
 `T-` ids, insulins `T-insulinGlargine` etc.). OTHER_IDS: the other 15 links. The Opus `check` reads
 `joins-opus/haiku-sound.tsv` (the Haiku-sound rows of `joins/marks.tsv`); its turn-downs go to `joins/rejected.tsv`, one
 row per quote, and the two `run` commands then drop them.
+
+## G3.12h: atypical HUS, the last 9 symptoms and DGKE
+
+**aHUS lowest share 57.1 to 81.0 percent (symptoms 12 to 17 of 21); genes 6 to 7 of 7; treatment 1 of 1 and steps 8
+of 8 unchanged.** Same route as G3.12e (pending route, subagents): Opus wrote queries and read papers (batches of 2),
+Haiku checked (batches of 8), Opus rechecked every Haiku-sound quote. Started from a child's unbuilt WIP (branch
+`t3/ahus-symptom-coverage`); its links-file changes were kept after review, with the fixes below.
+
+| symptom (HPO) | link now | papers read | result |
+|---|---|---|---|
+| proteinuria | renal TMA (any cause) raises it; seed PMID 18337603 (VEGF inhibition) | 48 | **joined**: glomerular endothelial barrier injury causes nephrotic proteinuria (PMID 43018434) |
+| raised blood urea | acute kidney injury raises it (new agent) | 48 | **joined**: lost filtration leads to azotaemia; urea accumulates due to AKI (PMID 42632888, 2 quotes) |
+| abnormal LDH | microangiopathic haemolysis raises it (new agent) | 48 | **joined**: red cell destruction releases LDH (PNH review 43036371; ECMO haemolysis 26606144) |
+| low C3 | complement dysregulation raises it; 8 seeds | 7 | **joined from a seed**: factor H deficiency causes severe depletion of plasma C3 (PMID 12091909) |
+| low factor B | complement dysregulation (was C3 gain of function) | 51 | **joined**: FH loss leads to complete consumption of C3 and FB from serum (PMID 42325578) |
+| haematuria | renal TMA (any cause) | 46 | no quote |
+| anuria | acute kidney injury (new agent); oliguria no longer counts | 48 | 9 quotes, none sound |
+| abnormality of metabolism/homeostasis | acute kidney injury (new agent) | 48 | 8 quotes, none sound |
+| reduced complement | complement dysregulation; 8 seeds | 53 | **1 sound quote against**: FH defects limit local regulation "while in many of these patients, there are no detectable systemic signs of complement consumption" (PMID 36217774) |
+
+- **DGKE joins** (2 papers): "DGKE is found in endothelium, platelets and podocytes ... DGKE normally inactivates DAG
+  signaling" (the seed, PMID 23542698, abstract) and "loss-of-function mutations in DGKE result in sustained
+  activation of the DAG-PKC pathway, leading to thrombosis, endothelial activation, and podocyte dysfunction" (case
+  report 42077707, citing it). Seeds added: 33986189 (endothelial Dgke knockout mouse) and 25498910 (DGKE loss in endothelial cells); neither gave a sound quote for. Caution: 33986189
+  argues against the PKC route ("speak against a potential role of increased PKC activity"; loss of Dgke acts through
+  PIP2 shortage and Akt). Haiku marked its two quotes as against but not sound, so they are not in Lean; both join
+  quotes rest on the 2013 PKC hypothesis.
+- **D5 (Dan, 2026-12-13): the quote names the symptom itself.** Meanings now say so. Reduced complement no longer
+  takes a quote about C3 or factor B alone; the metabolic abnormality no longer takes one disturbance (uraemia,
+  acidosis, hyperkalaemia). Both stay unjoined, and for HP:0001939 (a top-level HPO branch) no paper may ever use the
+  general words. **Line taken for LDH:** "raised LDH" was read as naming the checklist's "abnormal circulating LDH
+  concentration" (the same analyte, with its direction), although HPO files raised LDH as a child term. Under the
+  strictest reading of D5 LDH would not join; Dan to confirm.
+- **Two G3.12e joins break a strict D5 reading** and are left for D-task (ii): abnormality of blood (its 3 quotes name
+  thrombocytopenia, schistocytes and red cell shearing, not the blood abnormality as such; one is about TTP) and
+  anaemia (its quote names microangiopathic haemolytic anaemia, a narrower term). Without them aHUS would be 15 of 21
+  (71.4 percent).
+- **Anuria:** the meaning no longer accepts oliguria (the PR 99 review). Note that anuria is itself a grade of acute
+  kidney injury, so "AKI raises anuria" is close to definitional; no quote passed anyway.
+- **The platelet-to-TMA links are closed, not searched again.** "Platelet aggregation and microthrombus formation
+  raises renal microvascular thrombosis" (and its extrarenal twin) found no sound quote in 44 and 47 papers. Papers
+  describe platelet-fibrin microthrombi as the thrombotic part of the TMA, not its cause: the DisMech link is closer to
+  has part than to causes. So no chain runs from a cause through step 6 to a kidney symptom; the kidney and extrarenal
+  symptoms join from steps 7 and 8 by `lit` links, as in G3.12e. Re-shaping DisMech's step 6 as the TMA itself is
+  left as a question for Dan (no share moves with it).
+- **Context changes:** the moved links take a mechanism context ("acute kidney injury of any cause"; "intravascular
+  haemolysis, in TMA or of another cause"; "the same complement defects in patients, animal models or plasma"), so
+  papers about the mechanism outside aHUS count. LDH's context was widened after Opus had kept a PNH quote under a
+  TMA-only context; all LDH quotes were checked again under the new one.
+- **Opus recheck:** kept 8 of 9 Haiku-sound symptom quotes (turned down an LDH assay statement, PMID 42561704, now in
+  `rejected.tsv`) and 2 of 2 new DGKE quotes; it again turned down the two macrophage DGKE quotes.
+- **Not joined (4):** haematuria, anuria, abnormality of metabolism/homeostasis, reduced complement. 90 percent needs
+  19 of 21, so 2 more.
+- **Cost:** about 87 Opus extraction and query calls, 115 Haiku checks and 15 Opus rechecks, by subagents (about 3
+  million subagent tokens).
+
+Rerun (cached): G3.12e's commands with `--ids` set to the 9 links above
+(`renalMicrovascularThrombosis__proteinuria,renalMicrovascularThrombosis__hematuria,complementDysregulation_decreasedC3,complementDysregulation_reducedComplement,complementDysregulation_decreasedFactorB,maha_abnormalLDH,aki_increasedBUN,aki_anuria,aki_metabolismAbnormality`,
+`--max-papers 48 --keep-earlier`) and `--ids G-DGKE --max-papers 48 --keep-earlier` on the join links; then the Opus
+check, `skeleton_chains.py`, `render_joins.py` and `g3.py` as there.

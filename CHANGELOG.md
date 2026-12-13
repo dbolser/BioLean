@@ -67,6 +67,17 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   says "this secretion" without naming IL-4. Lesson: a function the ontologies lack is cheap to state when reviews
   name it; the strict checker keeps the cell name exact.
 
+## 2026-12-13 (G3.12h: atypical HUS, the last 9 symptoms and DGKE)
+
+- **aHUS lowest share 57.1 to 81.0 percent: symptoms 12 to 17 of 21, genes 6 to 7 of 7 (DGKE).** Joined: proteinuria
+  (glomerular endothelial injury), raised urea (acute kidney injury), abnormal LDH (red cell destruction), low C3 and
+  low factor B (factor H loss consumes them). Lesson: a symptom joins when its link names the mechanism that makes it
+  (lost filtration, haemolysis, complement consumption) with a mechanism context, not aHUS as a whole; papers state
+  mechanisms causally and diseases only as feature lists. Dan's D5 now in the meanings: reduced complement and the
+  metabolic abnormality stay unjoined because quotes name only C3 or one disturbance. One sound quote against reduced
+  complement: many aHUS patients show no systemic complement consumption. The platelet-to-TMA links are closed
+  (microthrombi are part of the TMA, not its cause). Two G3.12e joins (abnormality of blood, anaemia) break a strict D5
+  reading. `docs/g3-joins.md`, "G3.12h".
 ## 2026-12-13 (G3.12f: hemophilia A and sickle cell disease, signed and searched)
 
 - **Hemophilia A symptoms 0 to 2 of 24, steps 0 to 3 of 6; sickle cell symptoms 0 to 10 of 28, steps 0 to 7 of 7.

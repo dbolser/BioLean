@@ -92,7 +92,13 @@ def st_renalMicrovascularThrombosis_endStageRenalDisease : Statement where
     { pmid := 26082779, year := 2015, kind := .review, polarity := .supports, note := "The aHUS is a rare thrombotic microangiopathy that predominates in the kidney. Without appropriate treatment, it leads to end stage renal disease in approximately 60% of patients (313, 314)." }
   ]
 
--- st_renalMicrovascularThrombosis_proteinuria: no sound quote, no statement.
+def st_renalMicrovascularThrombosis_proteinuria : Statement where
+  id := "st_renalMicrovascularThrombosis_proteinuria"
+  text := "renal microvascular thrombosis raises proteinuria"
+  claim := .effect s_renalMicrovascularThrombosis .pos (.phenotype p_proteinuria)
+  evidence := [
+    { pmid := 43018434, year := 2026, kind := .observational, polarity := .supports, note := "Significant proteinuria in GMA is associated with concurrent podocyte and glomerular endothelial cell injury. Ultrastructural findings, subendothelial lipoprotein accumulation, and reduced GBM proteoglycan staining indicate that endothelial barrier dysfunction, alongside podocyte injury, contributes critically to nephrotic-range proteinuria in GMA." }
+  ]
 
 -- st_renalMicrovascularThrombosis_hematuria: no sound quote, no statement.
 
@@ -132,7 +138,7 @@ def st_systemicTMA_bloodAbnormality : Statement where
     { pmid := 42942177, year := 2026, kind := .review, polarity := .supports, note := "In the setting of this deficiency, ultra-large multimers of von Willebrand factor persist and accumulate in the bloodstream, promoting spontaneous platelet aggregation, which contributes to the formation of disseminated microthrombi that occlude microcirculation [1,2,3]. The immediate clinical consequences are massive platelet consumption and mechanical shearing of red blood cells, culminating in acute organ ischemia [4]." }
   ]
 
--- st_renalTMA_metabolismAbnormality: no sound quote, no statement.
+-- st_aki_metabolismAbnormality: no sound quote, no statement.
 
 def st_renalTMA_anemia : Statement where
   id := "st_renalTMA_anemia"
@@ -142,7 +148,13 @@ def st_renalTMA_anemia : Statement where
     { pmid := 42908048, year := 2026, kind := .observational, polarity := .supports, note := "Class IV lupus nephritis is the most severe form and sometimes complicated by thrombotic microangiopathy (TMA), leading to microangiopathic hemolytic anemia, thrombocytopenia and acute kidney injury (AKI)." }
   ]
 
--- st_renalTMA_increasedBUN: no sound quote, no statement.
+def st_aki_increasedBUN : Statement where
+  id := "st_aki_increasedBUN"
+  text := "acute kidney injury raises blood urea nitrogen"
+  claim := .effect p_acuteKidneyInjury .pos (.phenotype p_increasedBUN)
+  evidence := [
+    { pmid := 42632888, year := 2026, kind := .review, polarity := .supports, note := "Many symptoms can be explained by an acute loss of glomerular filtration capability, which leads to azotemia and accumulation of protons, electrolytes, toxins, and drugs." }
+  ]
 
 def st_renalTMA_elevatedCreatinine : Statement where
   id := "st_renalTMA_elevatedCreatinine"
@@ -153,9 +165,16 @@ def st_renalTMA_elevatedCreatinine : Statement where
     { pmid := 43047983, year := 2026, kind := .review, polarity := .supports, note := "Characteristic laboratory features of TMA include thrombocytopenia and microangiopathic hemolytic anemia, demonstrated by the presence of schistocytes on peripheral smear, and elevated serum creatinine due to its renal involvement." }
   ]
 
--- st_renalTMA_anuria: no sound quote, no statement.
+-- st_aki_anuria: no sound quote, no statement.
 
--- st_renalTMA_abnormalLDH: no sound quote, no statement.
+def st_maha_abnormalLDH : Statement where
+  id := "st_maha_abnormalLDH"
+  text := "microangiopathic hemolytic anemia raises abnormal lactate dehydrogenase"
+  claim := .effect p_microangiopathicHemolyticAnemia .pos (.phenotype p_abnormalLDH)
+  evidence := [
+    { pmid := 26606144, year := 2015, kind := .observational, polarity := .supports, note := "As a result of red blood cell [RBC] destruction, the levels of free plasma hemoglobin [fHb] and lactate dehydrogenase [LDH] can rise significantly during ECMO therapy [15,16]." },
+    { pmid := 43036371, year := 2026, kind := .review, polarity := .supports, note := "Erythrocyte destruction releases lactate dehydrogenase (LDH), toxic free hemoglobin, and arginase into the circulation, driving nitric oxide depletion and a cascade of hemolytic events." }
+  ]
 
 def st_complementDysregulation_hus : Statement where
   id := "st_complementDysregulation_hus"
@@ -170,11 +189,29 @@ def st_complementDysregulation_hus : Statement where
     { pmid := 43169744, year := 2026, kind := .observational, polarity := .supports, note := "TTP is driven by severe deficiency of ADAMTS13, the enzyme that cleaves von Willebrand factor multimers, whereas HUS includes Shiga toxin-associated HUS and complement-mediated HUS (CM-HUS), the latter driven by dysregulation of the alternative complement pathway [4]." }
   ]
 
--- st_complementDysregulation_reducedComplement: no sound quote, no statement.
+def st_complementDysregulation_reducedComplement : Statement where
+  id := "st_complementDysregulation_reducedComplement"
+  text := "alternative complement pathway dysregulation raises reduced circulating complement"
+  claim := .effect s_alternativeComplementPathwayDysregulation .pos (.phenotype p_reducedComplement)
+  evidence := [
+    { pmid := 36217774, year := 2023, kind := .review, polarity := .refutes, note := "Most of these mutations and autoantibodies lead to reduced binding of factor H to cell surfaces, thereby limiting local complement regulation, while in many of these patients, there are no detectable systemic signs of complement consumption." }
+  ]
 
--- st_complementDysregulation_decreasedC3: no sound quote, no statement.
+def st_complementDysregulation_decreasedC3 : Statement where
+  id := "st_complementDysregulation_decreasedC3"
+  text := "alternative complement pathway dysregulation raises decreased circulating C3"
+  claim := .effect s_alternativeComplementPathwayDysregulation .pos (.phenotype p_decreasedC3)
+  evidence := [
+    { pmid := 12091909, year := 2002, kind := .mechanistic, polarity := .supports, note := "Factor H deficiency, described in 29 individuals from 12 families and in pigs, allows unhindered activation of fluid-phase C3 and severe depletion of plasma C3 (ref. 11)." }
+  ]
 
--- st_c3GainOfFunction_decreasedFactorB: no sound quote, no statement.
+def st_complementDysregulation_decreasedFactorB : Statement where
+  id := "st_complementDysregulation_decreasedFactorB"
+  text := "alternative complement pathway dysregulation raises decreased circulating factor B"
+  claim := .effect s_alternativeComplementPathwayDysregulation .pos (.phenotype p_decreasedFactorB)
+  evidence := [
+    { pmid := 42325578, year := 2026, kind := .review, polarity := .supports, note := "The main inhibitor of this spontaneous self-amplifying activation of the AP is FH, the loss of which in deficient patients or rodent models leads to uncontrolled complement AP activation, complete consumption of C3 and FB from serum, and severe inflammatory pathology as a consequence, which especially targets kidney glomeruli and is thought to be due to a relative absence of other complement inhibitors at this anatomical site." }
+  ]
 
 def st_lossOfRegulation_complementAbnormality : Statement where
   id := "st_lossOfRegulation_complementAbnormality"

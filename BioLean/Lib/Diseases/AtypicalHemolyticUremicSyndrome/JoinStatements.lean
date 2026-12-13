@@ -75,7 +75,14 @@ def gene_C3_gainOfFunctionC3ConvertaseActivity : Statement where
     { pmid := 43163781, year := 2026, kind := .review, polarity := .supports, note := "Hydrolysed C3 (C3(H20)) binds factor B, which is subsequently cleaved by factor D—activated from its inactive precursor pro-factor D by mannose-binding lectin associated serine protease 3 (MASP-3)—to generate Bb, leading to the formation of the AP C3 convertase (C3bBb)." }
   ]
 
--- gene_DGKE_dgkeLossAndProthromboticEndothelialSignaling: no sound quote, no statement.
+def gene_DGKE_dgkeLossAndProthromboticEndothelialSignaling : Statement where
+  id := "gene_DGKE_dgkeLossAndProthromboticEndothelialSignaling"
+  text := "DGKE raises diacylglycerol kinase activity"
+  claim := .effect g_dgke .pos (.activity s_dgkeLossAndProthromboticEndothelialSignaling)
+  evidence := [
+    { pmid := 23542698, year := 2013, kind := .observational, polarity := .supports, note := "DGKE is found in endothelium, platelets and podocytes. Arachidonic acid-containing diacylglycerols (DAG) activate protein kinase C (PKC), which promotes thrombosis, and DGKE normally inactivates DAG signaling." },
+    { pmid := 42077707, year := 2026, kind := .observational, polarity := .supports, note := "Loss-of-function mutations in DGKE result in sustained activation of the DAG-protein kinase C (PKC) pathway, leading to thrombosis, endothelial activation, and podocyte dysfunction [13]." }
+  ]
 
 def drug_eculizumab_macMediatedEndothelialActivation : Statement where
   id := "drug_eculizumab_macMediatedEndothelialActivation"
