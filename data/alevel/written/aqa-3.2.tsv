@@ -18,7 +18,7 @@ aqa-3.2.1.2-1.g	3.2.1.2-1	.rel #char (@chromosome.inCtx { cellType := @prokaryot
 aqa-3.2.1.2-1.h	3.2.1.2-1	.rel #composed (@chromosome.inCtx { cellType := @prokaryotic_cell }) @dna	The prokaryotic chromosome is a DNA molecule
 aqa-3.2.1.2-1.i	3.2.1.2-1	.rel #loc (@chromosome.inCtx { cellType := @prokaryotic_cell }) @cytoplasm	The prokaryotic DNA lies free in the cytoplasm
 aqa-3.2.1.2-1.j	3.2.1.2-1	.notRel #noncov (@chromosome.inCtx { cellType := @prokaryotic_cell }) @protein	The prokaryotic DNA has no proteins bound to it
-aqa-3.2.1.2-1.k	3.2.1.2-1	.rel #part @prokaryotic_cell @cell_wall	A prokaryotic cell has a cell wall
+aqa-3.2.1.2-1.k	3.2.1.2-1;3.2.4-15	.rel #part @prokaryotic_cell @cell_wall	A prokaryotic cell has a cell wall
 aqa-3.2.1.2-1.l	3.2.1.2-1	.rel #composed (@cell_wall.inCtx { cellType := @prokaryotic_cell }) @peptidoglycan	The prokaryotic cell wall is murein
 aqa-3.2.1.2-2.a	3.2.1.2-2	.quant .some (.atLeast @prokaryotic_cell @plasmid 1)	Some prokaryotic cells have plasmids
 aqa-3.2.1.2-2.b	3.2.1.2-2	.quant .some (.atLeast @prokaryotic_cell @plasmid 2)	Some prokaryotic cells have several plasmids
@@ -32,7 +32,7 @@ aqa-3.2.1.2-3.c	3.2.1.2-3;3.2.2-11	.notRel #char @virus_particle @alive	A virus 
 aqa-3.2.1.2-3.d	3.2.1.2-3	.rel #part @virus_particle @nucleic_acid	A virus particle has genetic material
 aqa-3.2.1.2-3.e	3.2.1.2-3	.rel #part @virus_particle @capsid	A virus particle has a capsid
 aqa-3.2.1.2-3.f	3.2.1.2-3	.rel #part @virus_particle @attachment_protein	A virus particle has attachment proteins
-aqa-3.2.1.2-3.g	3.2.1.2-3	.rel #part @capsid @protein	A capsid is made of protein
+aqa-3.2.1.2-3.g	3.2.1.2-3;3.2.4-14	.rel #part @capsid @protein	A capsid is made of protein
 aqa-3.2.1.3-5.a	3.2.1.3-5	.quant .some (.notRel #isa @micrograph_structure @organelle)	Some structures seen in micrographs are not organelles
 aqa-3.2.1.3-5.b	3.2.1.3-5	.quant .some (.rel #isa @micrograph_structure @preparation_artefact)	Some are artefacts of how the specimen was prepared
 aqa-3.2.1.3-5.c	3.2.1.3-5	.rel #out @specimen_preparation @preparation_artefact	Preparing a specimen can make artefacts
@@ -82,26 +82,26 @@ aqa-3.2.2-11.d	3.2.2-11	.rel #out @virion_assembly @virus_particle	Virion assemb
 aqa-3.2.2-11.e	3.2.2-11	.rel #after @virion_assembly @viral_entry	Virus particles are made after the nucleic acid enters
 aqa-3.2.3-1.a	3.2.3-1	.rel #isa @plasma_membrane @membrane	The cell-surface membrane is a membrane
 aqa-3.2.3-1.b	3.2.3-1	.rel #isa @organelle_membrane @membrane	Organelle membranes are membranes
-aqa-3.2.3-1.c	3.2.3-1	.rel #part @plasma_membrane @lipid_bilayer	The cell-surface membrane is a phospholipid bilayer
+aqa-3.2.3-1.c	3.2.3-1;3.3.3-3	.rel #part @plasma_membrane @lipid_bilayer	The cell-surface membrane is a phospholipid bilayer
 aqa-3.2.3-1.d	3.2.3-1	.rel #part @organelle_membrane @lipid_bilayer	Organelle membranes are phospholipid bilayers
 aqa-3.2.3-1.e	3.2.3-1	.rel #part @membrane @lipid_bilayer	Every membrane is a phospholipid bilayer
-aqa-3.2.3-1.f	3.2.3-1	.rel #part @membrane @phospholipid	Every membrane has phospholipids
-aqa-3.2.3-1.g	3.2.3-1	.rel #part @membrane @protein	Every membrane has proteins
+aqa-3.2.3-1.f	3.2.3-1;3.3.3-3	.rel #part @membrane @phospholipid	Every membrane has phospholipids
+aqa-3.2.3-1.g	3.2.3-1;3.2.3-2	.rel #part @membrane @protein	Every membrane has proteins
 aqa-3.2.3-3.a	3.2.3-3	.rel #isa @simple_diffusion @membrane_transport	Simple diffusion is a way across a membrane
 aqa-3.2.3-3.b	3.2.3-3	.notRel #in @simple_diffusion @atp	Simple diffusion uses no ATP
 aqa-3.2.3-3.c	3.2.3-3	.quant .some (.effect @bilayer_core .neg (.process @simple_diffusion))	The bilayer's hydrophobic interior limits what can diffuse through
 aqa-3.2.3-3.d	3.2.3-3	.rel #isa @facilitated_diffusion @membrane_transport	Facilitated diffusion is a way across a membrane
-aqa-3.2.3-3.e	3.2.3-3	.quant .some (.rel #hasp @facilitated_diffusion @channel_protein)	Facilitated diffusion can use channel proteins
-aqa-3.2.3-3.f	3.2.3-3	.quant .some (.rel #hasp @facilitated_diffusion @carrier_protein)	Facilitated diffusion can use carrier proteins
+aqa-3.2.3-3.e	3.2.3-3;3.2.3-6	.quant .some (.rel #hasp @facilitated_diffusion @channel_protein)	Facilitated diffusion can use channel proteins
+aqa-3.2.3-3.f	3.2.3-3;3.2.3-6	.quant .some (.rel #hasp @facilitated_diffusion @carrier_protein)	Facilitated diffusion can use carrier proteins
 aqa-3.2.3-3.g	3.2.3-3	.notRel #in @facilitated_diffusion @atp	Facilitated diffusion uses no ATP
 aqa-3.2.3-3.h	3.2.3-3	.rel #isa @osmosis @membrane_transport	Osmosis is a way across a membrane
 aqa-3.2.3-3.i	3.2.3-3	.rel #in @osmosis @water	Osmosis moves water
-aqa-3.2.3-3.j	3.2.3-3	.effect @wp_difference .pos (.process @osmosis)	A water potential difference drives osmosis
+aqa-3.2.3-3.j	3.2.3-3;3.3.4.1-7;3.3.4.2-1	.effect @wp_difference .pos (.process @osmosis)	A water potential difference drives osmosis
 aqa-3.2.3-3.k	3.2.3-3	.rel #isa @active_transport @membrane_transport	Active transport is a way across a membrane
-aqa-3.2.3-3.l	3.2.3-3	.rel #hasp @active_transport @carrier_protein	Active transport uses carrier proteins
-aqa-3.2.3-3.m	3.2.3-3	.rel #part @active_transport @atp_hydrolysis	Active transport uses ATP hydrolysis
+aqa-3.2.3-3.l	3.2.3-3;3.2.3-6	.rel #hasp @active_transport @carrier_protein	Active transport uses carrier proteins
+aqa-3.2.3-3.m	3.2.3-3;3.2.3-5	.rel #part @active_transport @atp_hydrolysis	Active transport uses ATP hydrolysis
 aqa-3.2.3-3.n	3.2.3-3	.rel #isa @na_glucose_cotransport @membrane_transport	Co-transport is a way across a membrane
-aqa-3.2.3-3.o	3.2.3-3	.rel #occurs @na_glucose_cotransport (@intestinal_epithelial_cell.inCtx { anatomy := @ileum, taxon := @mammalia })	Ileum epithelial cells of mammals take up glucose by co-transport
+aqa-3.2.3-3.o	3.2.3-3;3.2.3-5	.rel #occurs @na_glucose_cotransport (@intestinal_epithelial_cell.inCtx { anatomy := @ileum, taxon := @mammalia })	Ileum epithelial cells of mammals take up glucose by co-transport
 aqa-3.2.3-3.p	3.2.3-3	.rel #in @na_glucose_cotransport @glucose	Co-transport here moves glucose
 aqa-3.2.3-3.q	3.2.3-3	.rel #in @na_glucose_cotransport @sodium	Co-transport here moves sodium ions
 aqa-3.2.3-3.r	3.2.3-3	.rel #isa @osmosis @water_transport	Osmosis is a kind of water transport
@@ -111,23 +111,23 @@ aqa-3.2.3-4.c	3.2.3-4	.effect @carrier_protein .pos (.phenotype @transport_rate)
 aqa-3.2.3-4.d	3.2.3-4	.effect @microvillus .pos (.phenotype (@surface_area.inCtx { component := @plasma_membrane }))	Microvilli add membrane surface area
 aqa-3.2.3-4.e	3.2.3-4	.quant .some (.rel #part @plasma_membrane @microvillus)	Some cells are adapted with microvilli
 aqa-3.2.4-1.a	3.2.4-1	.rel #part @cell @antigen	Every cell has its own surface molecules
-aqa-3.2.4-1.b	3.2.4-1	.rel #loc (@antigen.refine #partof @cell) @cell_surface	They sit on the cell surface
+aqa-3.2.4-1.b	3.2.4-1;3.2.4-2	.rel #loc (@antigen.refine #partof @cell) @cell_surface	They sit on the cell surface
 aqa-3.2.4-1.c	3.2.4-1	.quant .some (.rel #isa @antigen @protein)	Some of them are proteins
-aqa-3.2.4-1.d	3.2.4-1	.effect @antigen .pos (.process @immune_response)	The immune system responds to them
-aqa-3.2.4-1.e	3.2.4-1	.rel #part @pathogen @antigen	Pathogens carry antigens
-aqa-3.2.4-1.f	3.2.4-1	.quant .some (.rel #isa @toxin @antigen)	Toxins can be antigens
-aqa-3.2.4-1.g	3.2.4-1	.rel #part @malignant_cell @antigen	Abnormal body cells carry antigens
-aqa-3.2.4-1.h	3.2.4-1	.rel #part @foreign_cell @antigen	Cells from other people carry antigens
-aqa-3.2.4-1.i	3.2.4-1	.effect @pathogen .pos (.process @immune_response)	The immune system detects pathogens
-aqa-3.2.4-1.j	3.2.4-1	.effect @toxin .pos (.process @immune_response)	The immune system detects toxins
-aqa-3.2.4-1.k	3.2.4-1	.effect @malignant_cell .pos (.process @immune_response)	The immune system detects abnormal body cells
-aqa-3.2.4-1.l	3.2.4-1	.effect @foreign_cell .pos (.process @immune_response)	The immune system detects cells from other people
+aqa-3.2.4-1.d	3.2.4-1;3.2.4-2	.effect @antigen .pos (.process @immune_response)	The immune system responds to them
+aqa-3.2.4-1.e	3.2.4-1;3.2.4-2	.rel #part @pathogen @antigen	Pathogens carry antigens
+aqa-3.2.4-1.f	3.2.4-1;3.2.4-2	.quant .some (.rel #isa @toxin @antigen)	Toxins can be antigens
+aqa-3.2.4-1.g	3.2.4-1;3.2.4-2	.rel #part @malignant_cell @antigen	Abnormal body cells carry antigens
+aqa-3.2.4-1.h	3.2.4-1;3.2.4-2	.rel #part @foreign_cell @antigen	Cells from other people carry antigens
+aqa-3.2.4-1.i	3.2.4-1;3.2.4-2	.effect @pathogen .pos (.process @immune_response)	The immune system detects pathogens
+aqa-3.2.4-1.j	3.2.4-1;3.2.4-2	.effect @toxin .pos (.process @immune_response)	The immune system detects toxins
+aqa-3.2.4-1.k	3.2.4-1;3.2.4-2	.effect @malignant_cell .pos (.process @immune_response)	The immune system detects abnormal body cells
+aqa-3.2.4-1.l	3.2.4-1;3.2.4-2	.effect @foreign_cell .pos (.process @immune_response)	The immune system detects cells from other people
 aqa-3.2.4-1.m	3.2.4-1	.rel #part @immune_system @phagocyte	The immune system includes phagocytes
 aqa-3.2.4-1.n	3.2.4-1	.rel #char (@antigen.refine #partof @cell) @cell_type_specific	The surface molecules of a cell are specific to its cell type
 aqa-3.2.4-1.o	3.2.4-1	.rel #det (@antigen.refine #partof @cell) @cell_identity	The surface molecules identify the cell to the immune system
-aqa-3.2.4-3.a	3.2.4-3	.rel #cap @phagocyte @phagocytosis	Phagocytes engulf things
+aqa-3.2.4-3.a	3.2.4-3;3.2.1.1-3	.rel #cap @phagocyte @phagocytosis	Phagocytes engulf things
 aqa-3.2.4-3.b	3.2.4-3	.rel #in @phagocytosis @pathogen	Phagocytes engulf pathogens
-aqa-3.2.4-3.c	3.2.4-3	.rel #precedes @phagocytosis @phagolysosome_fusion	Lysosomes then join the engulfed pathogen
+aqa-3.2.4-3.c	3.2.4-3;3.2.1.1-3	.rel #precedes @phagocytosis @phagolysosome_fusion	Lysosomes then join the engulfed pathogen
 aqa-3.2.4-3.d	3.2.4-3	.effect @lysozyme .neg (.amount (@pathogen.inCtx { cellType := @phagocyte }))	Lysozymes destroy the ingested pathogen
 aqa-3.2.4-3.e	3.2.4-3	.rel #part @phagocyte @lysozyme	Phagocytes have lysozymes
 aqa-3.2.4-4.a	3.2.4-4	.rel #isa @helper_t @t_cell	Helper T cells are T cells
@@ -143,10 +143,10 @@ aqa-3.2.4-4.j	3.2.4-4;3.2.4-5	.effect @apc .pos (.process (@t_cell_activation.in
 aqa-3.2.4-4.k	3.2.4-4;3.2.4-7	.effect @antigen .pos (.process @clonal_selection)	An antigen sets off clonal selection
 aqa-3.2.4-4.l	3.2.4-4	.rel #hasp @clonal_selection @t_cell	T cells take part in clonal selection
 aqa-3.2.4-4.m	3.2.4-4	.rel #precedes @clonal_selection @t_cell_proliferation	Clonal selection comes before the selected T cells divide
-aqa-3.2.4-4.n	3.2.4-4	.effect @t_cell_activation .pos (.process @t_cell_proliferation)	Activated T cells divide
-aqa-3.2.4-4.o	3.2.4-4	.rel #part @t_cell_proliferation (@mitosis.inCtx { cellType := @t_cell })	T cells divide by mitosis
-aqa-3.2.4-4.p	3.2.4-4	.rel #out @t_cell_proliferation @t_cell_clone	Their division gives a clone of T cells
-aqa-3.2.4-4.q	3.2.4-4	.rel #char @t_cell_clone @genetically_identical	The cells of a T cell clone are genetically identical
+aqa-3.2.4-4.n	3.2.4-4;3.2.4-5	.effect @t_cell_activation .pos (.process @t_cell_proliferation)	Activated T cells divide
+aqa-3.2.4-4.o	3.2.4-4;3.2.4-5	.rel #part @t_cell_proliferation (@mitosis.inCtx { cellType := @t_cell })	T cells divide by mitosis
+aqa-3.2.4-4.p	3.2.4-4;3.2.4-5	.rel #out @t_cell_proliferation @t_cell_clone	Their division gives a clone of T cells
+aqa-3.2.4-4.q	3.2.4-4;3.2.4-5	.rel #char @t_cell_clone @genetically_identical	The cells of a T cell clone are genetically identical
 aqa-3.2.4-4.r	3.2.4-4	.rel #char @t_cell_clone @antigen_specific	The cells of a T cell clone fit the same antigen
 aqa-3.2.4-4.s	3.2.4-4;3.2.4-7	.rel #cap @helper_t @cytokine_production	Helper T cells release cytokines
 aqa-3.2.4-4.t	3.2.4-4;3.2.4-7	.effect @cytokine .pos (.process @b_cell_proliferation)	Cytokines stimulate B cells to divide
@@ -163,7 +163,7 @@ aqa-3.2.4-4.zd	3.2.4-4	.rel #hasp @t_cell_immunity @t_cell	T cells carry out the
 aqa-3.2.4-4.ze	3.2.4-4	.rel #part @t_cell_immunity @t_cell_activation	The cell-mediated response includes T cell activation
 aqa-3.2.4-4.zf	3.2.4-4	.rel #part @t_cell_immunity @t_cell_cytotoxicity	The cell-mediated response includes killing infected cells
 aqa-3.2.4-6.a	3.2.4-6;3.2.4-4	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @cytotoxic_t }))	Helper T cells activate cytotoxic T cells
-aqa-3.2.4-6.b	3.2.4-6;3.2.4-4;3.2.4-7	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @b_cell }))	Helper T cells activate B cells
+aqa-3.2.4-6.b	3.2.4-6;3.2.4-4;3.2.4-7;3.2.4-15	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @b_cell }))	Helper T cells activate B cells
 aqa-3.2.4-6.c	3.2.4-6;3.2.4-4	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @phagocyte }))	Helper T cells activate phagocytes
 aqa-3.2.4-7.a	3.2.4-7	.rel #isa @b_cell_immunity @adaptive_response	The humoral response is an adaptive immune response
 aqa-3.2.4-7.b	3.2.4-7	.rel #hasp @b_cell_immunity @b_cell	B cells carry out the humoral response
@@ -184,12 +184,12 @@ aqa-3.2.4-7.p	3.2.4-7	.rel #derives @plasma_cell_clone @b_cell_clone	A plasma ce
 aqa-3.2.4-7.q	3.2.4-7	.rel #out (@ig_production.inCtx { cellType := @plasma_cell_clone }) @monoclonal_antibody	A plasma cell clone releases monoclonal antibodies
 aqa-3.2.4-7.r	3.2.4-7	.rel #char @monoclonal_antibody @identical_structure	Monoclonal antibodies are identical
 aqa-3.2.4-7.s	3.2.4-7	.rel #char @monoclonal_antibody @antigen_specific	Monoclonal antibodies fit one antigen
-aqa-3.2.4-7.t	3.2.4-7	.rel #loc @antibody @blood	Antibodies are carried in the blood
-aqa-3.2.4-8.a	3.2.4-8;3.2.4-7	.rel #derives @plasma_cell @b_cell	Plasma cells come from B cells
-aqa-3.2.4-8.b	3.2.4-8;3.2.4-7	.rel #cap @plasma_cell @ig_production	Plasma cells make antibodies
+aqa-3.2.4-7.t	3.2.4-7;3.2.4-11	.rel #loc @antibody @blood	Antibodies are carried in the blood
+aqa-3.2.4-8.a	3.2.4-8;3.2.4-7;3.2.4-11	.rel #derives @plasma_cell @b_cell	Plasma cells come from B cells
+aqa-3.2.4-8.b	3.2.4-8;3.2.4-7;3.2.4-11	.rel #cap @plasma_cell @ig_production	Plasma cells make antibodies
 aqa-3.2.4-8.c	3.2.4-8	.rel #out @ig_production @antibody	Making immunoglobulin gives antibodies
 aqa-3.2.4-8.d	3.2.4-8	.effect @antigen .pos (.process @ig_production)	An antigen sets off the making of antibodies
-aqa-3.2.4-8.e	3.2.4-8	.rel #char @antibody @antigen_specific	An antibody is specific to one antigen
+aqa-3.2.4-8.e	3.2.4-8;3.2.4-11	.rel #char @antibody @antigen_specific	An antibody is specific to one antigen
 aqa-3.2.4-9.a	3.2.4-9	.quant .most (.count @antibody @polypeptide 4)	An antibody is usually four polypeptide chains
 aqa-3.2.4-9.b	3.2.4-9	.quant .most (.count @antibody @heavy_chain 2)	Two of them are heavy chains
 aqa-3.2.4-9.c	3.2.4-9	.quant .most (.count @antibody @light_chain 2)	Two of them are light chains
@@ -222,17 +222,17 @@ aqa-3.2.4-11.f	3.2.4-11	.rel #hasp @primary_response @plasma_cell	Plasma cells t
 aqa-3.2.4-11.g	3.2.4-11	.rel #part @primary_response @ig_production	The primary response includes making antibodies
 aqa-3.2.4-11.h	3.2.4-11	.rel #formed @memory_b_cell @primary_response	Memory B cells are formed in the primary response
 aqa-3.2.4-11.i	3.2.4-11;3.2.4-4	.rel #formed @memory_t_cell @primary_response	Memory T cells are formed in the primary response
-aqa-3.2.4-11.j	3.2.4-11	.rel #char @memory_b_cell @long_lived	Memory B cells live a long time
+aqa-3.2.4-11.j	3.2.4-11;3.2.4-7	.rel #char @memory_b_cell @long_lived	Memory B cells live a long time
 aqa-3.2.4-11.k	3.2.4-11	.rel #char @memory_t_cell @long_lived	Memory T cells live a long time
 aqa-3.2.4-11.l	3.2.4-11	.rel #hasp @secondary_response @memory_b_cell	Memory B cells take part in the secondary response
-aqa-3.2.4-11.m	3.2.4-11	.rel #hasp @secondary_response @memory_t_cell	Memory T cells take part in the secondary response
+aqa-3.2.4-11.m	3.2.4-11;3.2.4-4;3.2.4-12	.rel #hasp @secondary_response @memory_t_cell	Memory T cells take part in the secondary response
 aqa-3.2.4-11.n	3.2.4-11	.rel #part @secondary_response (@mitosis.inCtx { cellType := @memory_b_cell })	The secondary response includes memory B cells dividing by mitosis
 aqa-3.2.4-11.o	3.2.4-11	.rel #potential @memory_b_cell @plasma_cell	Memory B cells can become plasma cells
 aqa-3.2.4-11.p	3.2.4-11	.rel #hasp @secondary_response @plasma_cell	Plasma cells take part in the secondary response
 aqa-3.2.4-11.q	3.2.4-11	.rel #part @secondary_response @ig_production	The secondary response includes making antibodies
-aqa-3.2.4-11.r	3.2.4-11	.less @secondary_response @primary_response @response_lag	The secondary response starts sooner after exposure than the primary
+aqa-3.2.4-11.r	3.2.4-11;3.2.4-4;3.2.4-12	.less @secondary_response @primary_response @response_lag	The secondary response starts sooner after exposure than the primary
 aqa-3.2.4-11.s	3.2.4-11	.less @primary_response @secondary_response @antibody_peak	The secondary response makes more antibody than the primary
-aqa-3.2.4-11.t	3.2.4-11	.effect @memory_b_cell .pos (.phenotype @immunity)	Memory cells give immunity to the antigen
+aqa-3.2.4-11.t	3.2.4-11;3.2.4-7	.effect @memory_b_cell .pos (.phenotype @immunity)	Memory cells give immunity to the antigen
 aqa-3.2.4-16.a	3.2.4-16	.rel #isa @monoclonal_antibody @antibody	A monoclonal antibody is an antibody
 aqa-3.2.4-16.b	3.2.4-16	.rel #role @monoclonal_antibody @diagnostic_agent	Monoclonal antibodies are used in medical diagnosis
 aqa-3.2.4-16.c	3.2.4-16	.rel #part @antibody_drug_conjugate @monoclonal_antibody	A drug can be joined to a monoclonal antibody
@@ -240,3 +240,417 @@ aqa-3.2.4-16.d	3.2.4-16	.rel #part @antibody_drug_conjugate @drug	The joined mol
 aqa-3.2.4-16.e	3.2.4-16	.rel #cov (@drug.refine #partof @antibody_drug_conjugate) @monoclonal_antibody	The drug is bonded to the antibody
 aqa-3.2.4-16.f	3.2.4-16	.rel #molint @monoclonal_antibody (@antigen.refine #partof @target_cell)	The antibody binds an antigen on the chosen cell type
 aqa-3.2.4-16.g	3.2.4-16	.effect @antibody_drug_conjugate .pos (.amount (@drug.inCtx { cellType := @target_cell }))	The antibody carries the drug to the chosen cells
+aqa-3.2.4-4.zg	3.2.4-4;3.2.4-5;3.2.1.1-3	.rel #in (@phagocytosis.inCtx { cellType := @phagocyte }) @pathogen	A phagocyte engulfs a pathogen
+aqa-3.2.4-4.zh	3.2.4-4;3.2.4-5	.rel #derives (@antigen.refine #partof @apc) @pathogen	The antigens an antigen-presenting cell presents come from the pathogen
+aqa-3.2.4-4.zi	3.2.4-4;3.2.4-5	.rel #loc (@antigen.refine #partof @apc) @plasma_membrane	The presented antigens sit in the cell-surface membrane
+aqa-3.2.4-4.zj	3.2.4-4;3.2.4-5	.rel #potential @phagocyte @apc	A phagocyte can become an antigen-presenting cell
+aqa-3.2.4-4.zk	3.2.4-4;3.2.4-5	.rel #isa (@phagocyte.refine #cap @antigen_presentation) @apc	A phagocyte that presents antigens is an antigen-presenting cell
+aqa-3.2.4-5.a	3.2.4-5	.rel #precedes (@phagolysosome_fusion.inCtx { cellType := @phagocyte }) (@antigen_presentation.inCtx { cellType := @phagocyte })	The phagocyte digests the pathogen in a phagolysosome before presenting its antigens
+aqa-3.2.4-4.zl	3.2.4-4;3.2.4-5	.rel #isa @virus_infected_cell @infected_cell	A body cell infected by a virus is an infected body cell
+aqa-3.2.4-4.zm	3.2.4-4;3.2.4-5	.rel #isa @transplanted_cell @foreign_cell	A transplanted cell is a cell from another individual
+aqa-3.2.4-4.zn	3.2.4-4;3.2.4-5	.rel #cap @virus_infected_cell @antigen_presentation	Virus-infected body cells present antigens
+aqa-3.2.4-4.zo	3.2.4-4;3.2.4-5	.rel #cap @malignant_cell @antigen_presentation	Cancer cells present antigens
+aqa-3.2.4-4.zp	3.2.4-4;3.2.4-5	.rel #cap @transplanted_cell @antigen_presentation	Transplanted cells present antigens
+aqa-3.2.4-4.zq	3.2.4-4;3.2.4-5	.rel #loc (@antigen.refine #partof @virus_infected_cell) @cell_surface	Virus-infected cells have foreign antigens on their surface
+aqa-3.2.4-4.zr	3.2.4-4;3.2.4-5	.rel #loc (@antigen.refine #partof @malignant_cell) @cell_surface	Cancer cells have foreign antigens on their surface
+aqa-3.2.4-4.zs	3.2.4-4;3.2.4-5	.rel #loc (@antigen.refine #partof @transplanted_cell) @cell_surface	Transplanted cells have foreign antigens on their surface
+aqa-3.2.4-4.zt	3.2.4-4;3.2.4-5	.rel #char (@tcr.refine #partof @helper_t) @comp_antigen	A helper T cell's receptor has a shape complementary to one antigen
+aqa-3.2.4-4.zu	3.2.4-4;3.2.4-5	.rel #molint (@tcr.refine #partof @helper_t) (@antigen.refine #partof @apc)	A helper T cell's receptor binds the antigen on a presenting cell
+aqa-3.2.4-4.zv	3.2.4-4;3.2.4-5	.rel #part (@t_cell_proliferation.inCtx { cellType := @helper_t }) (@mitosis.inCtx { cellType := @helper_t })	Activated helper T cells divide by mitosis
+aqa-3.2.4-4.zw	3.2.4-4;3.2.4-5	.effect (@t_cell_activation.inCtx { cellType := @helper_t }) .pos (.process (@t_cell_proliferation.inCtx { cellType := @helper_t }))	An activated helper T cell divides
+aqa-3.2.4-4.zx	3.2.4-4;3.2.4-5	.rel #out (@t_cell_proliferation.inCtx { cellType := @helper_t }) @t_cell_clone	Its division gives a clone of T cells
+aqa-3.2.4-4.zy	3.2.4-4;3.2.4-7	.effect (@t_cell_activation.inCtx { cellType := @helper_t }) .pos (.process (@cytokine_production.inCtx { cellType := @helper_t }))	Activated helper T cells release cytokines
+aqa-3.2.4-4.zz	3.2.4-4	.effect @cytokine .pos (.process (@t_cell_activation.inCtx { cellType := @cytotoxic_t }))	Cytokines activate cytotoxic T cells
+aqa-3.2.4-4.zza	3.2.4-4	.effect @cytokine .pos (.process (@cell_activation.inCtx { cellType := @phagocyte }))	Cytokines stimulate phagocytes
+aqa-3.2.4-4.zzb	3.2.4-4	.rel #cap @cytotoxic_t @protein_secretion	Cytotoxic T cells secrete proteins
+aqa-3.2.4-4.zzc	3.2.4-4	.rel #transports (@protein_secretion.inCtx { cellType := @cytotoxic_t }) @perforin	Cytotoxic T cells release perforin
+aqa-3.2.4-4.zzd	3.2.4-4	.rel #occurs (@pore_formation.inCtx { cellType := @infected_cell }) @plasma_membrane	Perforin's pores are in the target cell's cell-surface membrane
+aqa-3.2.4-4.zze	3.2.4-4	.rel #potential @t_cell_clone @memory_t_cell	Some cells of a T cell clone become memory T cells
+aqa-3.2.4-4.zzf	3.2.4-4;3.2.4-11	.rel #potential @memory_t_cell @helper_t	Memory T cells divide into helper T cells
+aqa-3.2.4-4.zzg	3.2.4-4;3.2.4-11	.rel #potential @memory_t_cell @cytotoxic_t	Memory T cells divide into cytotoxic T cells
+aqa-3.2.4-4.zzh	3.2.4-4;3.2.4-11	.rel #part @secondary_response (@mitosis.inCtx { cellType := @memory_t_cell })	In the secondary response memory T cells divide by mitosis
+aqa-3.2.4-4.zzi	3.2.4-4;3.2.4-11;3.2.4-12	.rel #after @secondary_response @second_exposure	The secondary response follows a later exposure to the same antigen
+aqa-3.2.4-11.u	3.2.4-11	.rel #after @primary_response @first_exposure	The primary response follows the first exposure to an antigen
+aqa-3.2.4-7.u	3.2.4-7	.rel #isa @bcr @antibody	A B cell receptor is an antibody
+aqa-3.2.4-7.v	3.2.4-7	.rel #loc (@bcr.refine #partof @b_cell) @plasma_membrane	A B cell's receptors sit in its cell-surface membrane
+aqa-3.2.4-7.w	3.2.4-7	.rel #char (@bcr.refine #partof @b_cell) @comp_antigen	A B cell's surface antibody has a shape complementary to one antigen
+aqa-3.2.4-7.x	3.2.4-7	.rel #in @clonal_selection @antigen	Clonal selection is set off by an antigen binding
+aqa-3.2.4-7.y	3.2.4-7	.effect @cytokine .pos (.process @b_cell_activation)	Cytokines activate B cells
+aqa-3.2.4-7.za	3.2.4-7	.quant .most (.rel #potential @b_cell_clone @plasma_cell)	Most cells of a B cell clone become plasma cells
+aqa-3.2.4-7.zb	3.2.4-7;3.2.4-11	.less @b_cell @plasma_cell @antibody_secretion_rate	A plasma cell secretes far more antibody than a B cell
+aqa-3.2.4-7.zc	3.2.4-7;3.2.4-8	.rel #char @antibody @comp_antigen	An antibody has a shape complementary to one antigen
+aqa-3.2.4-7.zd	3.2.4-7	.rel #char @monoclonal_antibody @comp_antigen	Monoclonal antibodies have a shape complementary to the same antigen
+aqa-3.2.4-7.ze	3.2.4-7;3.2.4-11	.rel #loc @antibody @tissue_fluid	Antibodies are carried in tissue fluid
+aqa-3.2.4-7.zf	3.2.4-7	.rel #hasp @b_cell_immunity @antibody	The humoral response works through antibodies
+aqa-3.2.4-8.f	3.2.4-8;3.2.4-9	.rel #isa @antibody @quaternary_protein	An antibody is a protein with a quaternary structure
+aqa-3.2.4-8.g	3.2.4-8	.rel #isa @antibody @protein	An antibody is a protein
+aqa-3.2.4-8.h	3.2.4-8	.rel #out (@ig_production.inCtx { cellType := @plasma_cell }) @antibody	Plasma cells make antibodies
+aqa-3.2.4-9.p	3.2.4-9	.atLeast @antibody @antibody_monomer 1	An antibody is made of one or more antibody monomers
+aqa-3.2.4-9.q	3.2.4-9	.count @antibody_monomer @polypeptide 4	An antibody monomer has four polypeptide chains
+aqa-3.2.4-9.r	3.2.4-9	.count @antibody_monomer @heavy_chain 2	Two of them are heavy chains
+aqa-3.2.4-9.s	3.2.4-9	.count @antibody_monomer @light_chain 2	Two of them are light chains
+aqa-3.2.4-9.t	3.2.4-9	.rel #char (@heavy_chain.refine #partof @antibody_monomer) @identical_structure	The two heavy chains are identical
+aqa-3.2.4-9.u	3.2.4-9	.rel #char (@light_chain.refine #partof @antibody_monomer) @identical_structure	The two light chains are identical
+aqa-3.2.4-9.v	3.2.4-9	.rel #char @antibody_monomer @quaternary_structure	An antibody monomer has a quaternary structure
+aqa-3.2.4-9.w	3.2.4-9	.rel #char @antibody_monomer @y_shape	An antibody monomer is Y-shaped
+aqa-3.2.4-9.x	3.2.4-9	.rel #part @antibody_monomer @disulfide	An antibody monomer has disulfide bridges
+aqa-3.2.4-9.y	3.2.4-9	.rel #detby @y_shape @disulfide	Disulfide bridges hold the chains together in the Y shape
+aqa-3.2.4-9.za	3.2.4-9	.count @antibody_monomer @arm_tip 2	An antibody monomer has two arm tips
+aqa-3.2.4-9.zb	3.2.4-9	.rel #loc @variable_region @arm_tip	The variable regions are at the tips of the arms
+aqa-3.2.4-9.zc	3.2.4-9	.count @antibody_monomer @antigen_binding_site 2	An antibody monomer has two antigen-binding sites
+aqa-3.2.4-9.zd	3.2.4-9	.rel #char (@antigen_binding_site.refine #partof @antibody_monomer) @identical_structure	The two binding sites are identical
+aqa-3.2.4-9.ze	3.2.4-9	.rel #detby @comp_antigen @aa_order	The amino acid order of the variable region gives the binding site its complementary shape
+aqa-3.2.4-9.zf	3.2.4-9	.notRel #diff @class_constant_region @aa_order	The constant region's amino acid order does not differ between antibodies of a class
+aqa-3.2.4-9.zg	3.2.4-9	.rel #det @constant_region @antibody_class	The constant region sets an antibody's class
+aqa-3.2.4-9.zh	3.2.4-9	.rel #part @antibody_monomer @hinge_region	An antibody monomer has a hinge region
+aqa-3.2.4-9.zi	3.2.4-9	.rel #char @hinge_region @flexible	The hinge region is flexible
+aqa-3.2.4-9.zj	3.2.4-9	.effect @hinge_region .pos (.phenotype @binding_span)	The hinge lets the two binding sites bind antigens different distances apart
+aqa-3.2.4-11.v	3.2.4-11	.rel #out (@cell_differentiation.inCtx { cellType := @b_cell }) @plasma_cell	Plasma cells are differentiated B cells
+aqa-3.2.4-11.w	3.2.4-11	.less @primary_response @secondary_response @specific_cell_number	At first exposure there are fewer B and T cells specific to the antigen
+aqa-3.2.4-11.x	3.2.4-11	.effect @specific_cell_number .neg (.phenotype @response_lag)	Fewer specific cells make the response slower
+aqa-3.2.4-11.y	3.2.4-11	.less @primary_response @secondary_response @antibody_rate	In the primary response antibody is made more slowly
+aqa-3.2.4-11.za	3.2.4-11	.effect @response_lag .pos (.phenotype @disease_symptoms)	A slow antibody response lets disease symptoms develop
+aqa-3.2.4-11.zb	3.2.4-11	.quant .most (.rel #char @primary_response @disease_symptoms)	Symptoms of disease usually develop during a primary response
+aqa-3.2.4-11.zc	3.2.4-11;3.2.4-12	.less @secondary_response @primary_response @disease_symptoms	The secondary response gives fewer symptoms than the primary
+aqa-3.2.4-11.zd	3.2.4-11;3.2.4-12	.effect @secondary_response .neg (.amount @pathogen)	The secondary response destroys the pathogen
+aqa-3.2.4-11.ze	3.2.4-11	.effect @antibody_peak .neg (.phenotype @disease_symptoms)	More antibody sooner prevents symptoms
+aqa-3.2.4-11.zf	3.2.4-11	.less (@ig_production.refine #partof @primary_response) (@ig_production.refine #partof @secondary_response) @antibody_rate	In the primary response plasma cells make antibody more slowly than in the secondary
+aqa-3.2.4-11.zg	3.2.4-11	.less (@ig_production.refine #partof @primary_response) (@ig_production.refine #partof @secondary_response) @antibody_peak	In the primary response plasma cells make less antibody than in the secondary
+aqa-3.2.4-7.zg	3.2.4-7;3.2.4-11	.rel #char @plasma_cell @high_antibody_output	A plasma cell secretes large amounts of antibody
+aqa-3.2.4-7.zh	3.2.4-7	.rel #out (@cell_differentiation.inCtx { cellType := @b_cell_clone }) @plasma_cell	Cells of the B cell clone differentiate into plasma cells
+aqa-3.2.4-11.zh	3.2.4-11	.quant .most (.rel #precedes (@pathogen_killing.refine #partof @secondary_response) @symptom_onset)	In a secondary response the pathogen is usually killed before symptoms begin
+aqa-3.2.1.1-1.a	3.2.1.1-1	.rel #part @plasma_membrane @phospholipid	The cell-surface membrane contains phospholipids
+aqa-3.2.1.1-1.b	3.2.1.1-1	.rel #part @plasma_membrane @protein	The cell-surface membrane contains proteins
+aqa-3.2.1.1-1.c	3.2.1.1-1	.rel #composed (@lipid_bilayer.inCtx { component := @plasma_membrane }) @phospholipid	The bilayer of the cell-surface membrane is mainly phospholipid
+aqa-3.2.1.1-1.d	3.2.1.1-1	.rel #char @plasma_membrane @selective_permeability	The cell-surface membrane lets only some substances in or out
+aqa-3.2.1.1-1.e	3.2.1.1-1	.rel #part @nucleus @nuclear_envelope	A nucleus is bounded by a nuclear envelope
+aqa-3.2.1.1-1.f	3.2.1.1-1	.count @nuclear_envelope @membrane 2	The nuclear envelope is two membranes
+aqa-3.2.1.1-1.g	3.2.1.1-1	.rel #part @nuclear_envelope @nuclear_pore	The nuclear envelope has pores
+aqa-3.2.1.1-1.h	3.2.1.1-1	.rel #partof @nucleolus @nucleus	A nucleolus lies inside a nucleus
+aqa-3.2.1.1-1.i	3.2.1.1-1	.rel #cap @nucleolus @rrna_transcription	The nucleolus makes ribosomal RNA
+aqa-3.2.1.1-1.j	3.2.1.1-1	.rel #cap @nucleolus @ribosome_biogenesis	The nucleolus assembles ribosomes
+aqa-3.2.1.1-1.k	3.2.1.1-1	.rel #part @mitochondrion @mito_envelope	A mitochondrion has an envelope
+aqa-3.2.1.1-1.l	3.2.1.1-1	.count @mito_envelope @membrane 2	The mitochondrial envelope is two membranes
+aqa-3.2.1.1-1.m	3.2.1.1-1	.rel #isa @mito_crista @membrane_fold	Cristae are folds of membrane
+aqa-3.2.1.1-1.n	3.2.1.1-1	.rel #surrounded @mito_matrix @inner_mito_membrane	The inner membrane encloses the matrix
+aqa-3.2.1.1-1.o	3.2.1.1-1;3.2.1.1-3	.rel #cap @mitochondrion @aerobic_respiration	Mitochondria carry out aerobic respiration
+aqa-3.2.1.1-1.p	3.2.1.1-1;3.2.1.1-3	.rel #out @aerobic_respiration @atp	Aerobic respiration yields ATP
+aqa-3.2.1.1-1.q	3.2.1.1-1	.rel #part @chloroplast @chloroplast_envelope	A chloroplast has an envelope
+aqa-3.2.1.1-1.r	3.2.1.1-1	.count @chloroplast_envelope @membrane 2	The chloroplast envelope is two membranes
+aqa-3.2.1.1-1.s	3.2.1.1-1	.quant .most (.rel #part @chloroplast @granum)	Chloroplasts usually contain grana (some C4 bundle-sheath and algal ones lack them)
+aqa-3.2.1.1-1.t	3.2.1.1-1	.rel #char @granum @stacked_form	A granum is a stack
+aqa-3.2.1.1-1.u	3.2.1.1-1	.atLeast @granum @chloroplast_thylakoid 2	Each granum holds several thylakoids
+aqa-3.2.1.1-1.v	3.2.1.1-1	.rel #char @chloroplast_stroma @fluid_state	The stroma is a fluid
+aqa-3.2.1.1-1.w	3.2.1.1-1	.rel #cap @chloroplast @photosynthesis	Chloroplasts carry out photosynthesis
+aqa-3.2.1.1-1.x	3.2.1.1-1	.quant .some (.rel #part @plant_cell @chloroplast)	Some plant cells have chloroplasts
+aqa-3.2.1.1-1.y	3.2.1.1-1	.quant .some (.rel #part (@eukaryotic_cell.inCtx { taxon := @algae }) @chloroplast)	Some algal cells have chloroplasts
+aqa-3.2.1.1-1.za	3.2.1.1-1	.rel #part @golgi_apparatus @golgi_cisterna	The Golgi is built of cisternae
+aqa-3.2.1.1-1.zb	3.2.1.1-1	.rel #char @golgi_cisterna @flattened	Each cisterna is a flat sac
+aqa-3.2.1.1-1.zc	3.2.1.1-1	.rel #char (@golgi_apparatus.inCtx { cellType := @animal_cell }) @stacked_form	In animal cells the Golgi cisternae are piled in a stack
+aqa-3.2.1.1-1.zd	3.2.1.1-1	.rel #char (@golgi_apparatus.inCtx { cellType := @plant_cell }) @stacked_form	In plant cells the Golgi cisternae are piled in a stack
+aqa-3.2.1.1-1.ze	3.2.1.1-1;3.2.1.1-3	.rel #cap @golgi_apparatus @protein_modification	The Golgi modifies proteins
+aqa-3.2.1.1-1.zf	3.2.1.1-1	.rel #cap @golgi_apparatus @lipid_modification	The Golgi modifies lipids
+aqa-3.2.1.1-1.zg	3.2.1.1-1;3.2.1.1-3	.rel #cap @golgi_apparatus @vesicle_packaging	The Golgi packs its products into vesicles
+aqa-3.2.1.1-1.zh	3.2.1.1-1	.quant .most (.rel #derives @golgi_vesicle @golgi_apparatus)	Most Golgi vesicles bud off the Golgi
+aqa-3.2.1.1-1.zi	3.2.1.1-1	.rel #derives @lysosome @golgi_apparatus	Lysosomes come from the Golgi
+aqa-3.2.1.1-1.zj	3.2.1.1-1;3.2.1.1-3	.quant .some (.rel #particip @golgi_vesicle @exocytosis)	Some Golgi vesicles release their contents from the cell
+aqa-3.2.1.1-1.zk	3.2.1.1-1	.rel #isa @lysosome @membrane_bounded_organelle	A lysosome is enclosed by a membrane
+aqa-3.2.1.1-1.zl	3.2.1.1-1;3.2.1.1-3	.rel #part @lysosome (@enzyme.refine #cap @hydrolysis)	Lysosomes hold hydrolytic enzymes
+aqa-3.2.1.1-1.zm	3.2.1.1-1;3.2.1.1-3	.rel #cap @lysosome @intracellular_digestion	Lysosomes digest material within the cell
+aqa-3.2.1.1-1.zn	3.2.1.1-1	.rel #part @intracellular_digestion @lysosomal_enzyme_release	That digestion involves the lysosome releasing its enzymes
+aqa-3.2.1.1-1.zo	3.2.1.1-1;3.2.1.1-3	.quant .some (.rel #in @intracellular_digestion @pathogen)	What is digested can be a pathogen
+aqa-3.2.1.1-1.zp	3.2.1.1-1	.quant .some (.rel #in @intracellular_digestion @worn_organelle)	What is digested can be an old organelle
+aqa-3.2.1.1-1.zq	3.2.1.1-1	.quant .some (.rel #in @intracellular_digestion @engulfed_material)	What is digested can be material the cell took in
+aqa-3.2.1.1-1.zr	3.2.1.1-1	.quant .some (.rel #loc @ribosome @cytosol)	Some ribosomes lie free in the cytosol
+aqa-3.2.1.1-1.zs	3.2.1.1-1;3.2.1.1-3	.rel #cap @ribosome @translation	Ribosomes make proteins
+aqa-3.2.1.1-1.zt	3.2.1.1-1;3.2.1.1-3	.rel #synth @translation @protein	Translation produces protein
+aqa-3.2.1.1-1.zu	3.2.1.1-1;3.2.1.1-3	.rel #cap @rough_er @protein_folding	Rough ER folds proteins
+aqa-3.2.1.1-1.zv	3.2.1.1-1;3.2.1.1-3	.rel #cap @rough_er @protein_transport	Rough ER moves proteins on
+aqa-3.2.1.1-1.zw	3.2.1.1-1;3.2.1.1-3	.quant .some (.rel #occurs @translation @rough_er)	Some protein synthesis happens on rough ER
+aqa-3.2.1.1-1.zx	3.2.1.1-1	.rel #part @plant_cell_wall @cellulose	Plant cell walls contain cellulose
+aqa-3.2.1.1-1.zy	3.2.1.1-1	.quant .most (.rel #part (@cell.inCtx { taxon := @fungi }) @fungal_cell_wall)	Fungal cells usually have a fungal-type wall (chytrid zoospores lack one)
+aqa-3.2.1.1-1.zz	3.2.1.1-1	.rel #part @fungal_cell_wall @chitin	Fungal walls contain chitin
+aqa-3.2.1.1-1.zza	3.2.1.1-1	.quant .most (.rel #part (@cell.inCtx { taxon := @algae }) @cell_wall)	Most algal cells have a wall
+aqa-3.2.1.1-1.zzb	3.2.1.1-1	.quant .most (.rel #part (@cell_wall.inCtx { taxon := @algae }) @cellulose)	Most algal walls contain cellulose
+aqa-3.2.1.1-1.zzc	3.2.1.1-1	.effect @cell_wall .pos (.phenotype @cell_support)	A cell wall gives the cell support
+aqa-3.2.1.1-1.zzd	3.2.1.1-1	.rel #partof @plant_vacuole @plant_cell	The plant-type vacuole is found in plant cells
+aqa-3.2.1.1-1.zze	3.2.1.1-1	.rel #part @plant_vacuole @cell_sap	The vacuole is filled with sap
+aqa-3.2.1.1-1.zzf	3.2.1.1-1	.effect @plant_vacuole .pos (.phenotype (@turgor.inCtx { cellType := @plant_cell }))	The vacuole keeps the plant cell turgid
+aqa-3.2.1.1-3.a	3.2.1.1-3	.effect @cell_differentiation .pos (.amount @function_organelle)	As a cell specialises it gains more of the organelles its job needs
+aqa-3.2.1.1-3.b	3.2.1.1-3	.rel #char @muscle_cell @high_energy_demand	Muscle cells need a lot of energy
+aqa-3.2.1.1-3.c	3.2.1.1-3	.rel #char @sperm @high_energy_demand	Sperm need a lot of energy
+aqa-3.2.1.1-3.d	3.2.1.1-3	.rel #char @muscle_cell @many_mitochondria	Muscle cells are packed with mitochondria
+aqa-3.2.1.1-3.e	3.2.1.1-3	.rel #char @sperm @many_mitochondria	Sperm are packed with mitochondria
+aqa-3.2.1.1-3.f	3.2.1.1-3	.rel #char (@cell.refine #char @high_energy_demand) @many_mitochondria	Energy-hungry cells have plenty of mitochondria
+aqa-3.2.1.1-3.g	3.2.1.1-3	.rel #cap @acinar_cell @protein_secretion	Pancreatic acinar cells secrete protein
+aqa-3.2.1.1-3.h	3.2.1.1-3	.rel #transports (@protein_secretion.inCtx { cellType := @acinar_cell }) @enzyme	What acinar cells secrete is enzyme
+aqa-3.2.1.1-3.i	3.2.1.1-3	.rel #char (@rough_er.inCtx { cellType := @acinar_cell }) @extensive_amount	Acinar cells have a lot of rough ER
+aqa-3.2.1.1-3.j	3.2.1.1-3	.rel #char (@golgi_apparatus.inCtx { cellType := @acinar_cell }) @extensive_amount	Acinar cells have a lot of Golgi
+aqa-3.2.1.1-3.k	3.2.1.1-3	.rel #isa @enterocyte @intestinal_epithelial_cell	Enterocytes are gut-lining epithelial cells
+aqa-3.2.1.1-3.l	3.2.1.1-3	.rel #part (@enterocyte.inCtx { anatomy := @small_intestine }) @microvillus	Enterocytes of the small intestine bear microvilli
+aqa-3.2.1.1-3.m	3.2.1.1-3	.rel #isa @microvillus @membrane_fold	A microvillus is a fold of membrane
+aqa-3.2.1.1-3.n	3.2.1.1-3	.rel #part @microvillus @plasma_membrane	Microvilli are made of cell-surface membrane
+aqa-3.2.1.1-3.o	3.2.1.1-3	.mediatedBy @microvillus .pos (.process @intestinal_absorption) (.phenotype (@surface_area.inCtx { component := @plasma_membrane }))	Microvilli speed absorption by enlarging membrane area
+aqa-3.2.1.1-3.p	3.2.1.1-3	.rel #char @palisade_cell @many_chloroplasts	Palisade cells are packed with chloroplasts
+aqa-3.2.1.1-3.q	3.2.1.1-3	.rel #cap @chloroplast @light_absorption	Chloroplasts absorb light
+aqa-3.2.1.1-3.r	3.2.1.1-3	.rel #part @photosynthesis @light_absorption	Light absorption is a step of photosynthesis
+aqa-3.2.1.1-3.s	3.2.1.1-3	.rel #char @phagocyte @many_lysosomes	Phagocytes are packed with lysosomes
+aqa-3.2.1.1-3.t	3.2.1.1-3	.rel #part @phagocyte @lysosome	Phagocytes have lysosomes
+aqa-3.2.1.1-3.u	3.2.1.1-3	.rel #precedes (@phagocytosis.inCtx { cellType := @phagocyte }) (@intracellular_digestion.inCtx { cellType := @phagocyte })	A phagocyte digests what it has engulfed
+aqa-3.2.1.3-1.a	3.2.1.3-1	.rel #part @optical_microscope @glass_lens	A light microscope contains glass lenses
+aqa-3.2.1.3-1.b	3.2.1.3-1	.rel #cap @glass_lens @light_focusing	Glass lenses bring light to a focus
+aqa-3.2.1.3-1.c	3.2.1.3-1	.less @electron_beam @visible_light @wavelength	Electrons have a far shorter wavelength than visible light
+aqa-3.2.1.3-1.d	3.2.1.3-1	.effect @imaging_wavelength .neg (.phenotype @resolving_power)	The longer the wavelength a microscope uses, the poorer its resolving power
+aqa-3.2.1.3-1.e	3.2.1.3-1	.rel #detby @optical_resolving_power @light_wavelength	How finely a light microscope resolves is set by the wavelength of light
+aqa-3.2.1.3-1.f	3.2.1.3-1;3.2.1.3-2	.effect @min_separable_distance .neg (.phenotype @resolving_power)	The closer two points can be and still look separate, the greater the resolving power
+aqa-3.2.1.3-1.g	3.2.1.3-1	.measure @optical_microscope @min_separable_distance (1/5) (1/5) "µm"	A light microscope can separate points about 0.2 micrometres apart, no closer
+aqa-3.2.1.3-1.h	3.2.1.3-1	.rel #cap @optical_microscope @live_imaging	A light microscope can be used on living specimens
+aqa-3.2.1.3-1.i	3.2.1.3-1	.rel #cap @optical_microscope @colour_imaging	A light microscope gives a coloured image
+aqa-3.2.1.3-1.j	3.2.1.3-1	.notRel #cap @optical_microscope @ribosome_resolving	A light microscope cannot pick out ribosomes
+aqa-3.2.1.3-1.k	3.2.1.3-1	.rel #cap @transmission_em @ribosome_resolving	A transmission electron microscope can pick out ribosomes
+aqa-3.2.1.3-1.l	3.2.1.3-1	.rel #isa @transmission_em @electron_microscope	A TEM is one kind of electron microscope
+aqa-3.2.1.3-1.m	3.2.1.3-1	.rel #isa @scanning_em @electron_microscope	An SEM is one kind of electron microscope
+aqa-3.2.1.3-1.n	3.2.1.3-1	.rel #part @electron_microscope @electromagnet	An electron microscope contains electromagnets
+aqa-3.2.1.3-1.o	3.2.1.3-1	.rel #cap (@electromagnet.refine #partof @electron_microscope) @electron_focusing	The electromagnets in an electron microscope bring the electron beam to a focus
+aqa-3.2.1.3-1.p	3.2.1.3-1	.less @optical_microscope @electron_microscope @resolving_power	Electron microscopes resolve finer detail than light microscopes
+aqa-3.2.1.3-1.q	3.2.1.3-1	.rel #cap @transmission_em @electron_transmission	A TEM sends its electron beam through the specimen
+aqa-3.2.1.3-1.r	3.2.1.3-1	.rel #in @electron_transmission @tem_specimen	The beam passes through the TEM specimen
+aqa-3.2.1.3-1.s	3.2.1.3-1	.rel #char @tem_specimen @very_thin	A TEM specimen has to be cut very thin
+aqa-3.2.1.3-1.t	3.2.1.3-1	.effect @specimen_density .pos (.process @electron_absorption)	Denser regions of a specimen soak up more electrons
+aqa-3.2.1.3-1.u	3.2.1.3-1	.effect @electron_absorption .pos (.phenotype @image_darkness)	Regions that soak up more electrons show up darker in the micrograph
+aqa-3.2.1.3-1.v	3.2.1.3-1	.rel #out @electron_transmission @flat_internal_image	Sending electrons through the specimen yields a 2D picture of what lies inside it
+aqa-3.2.1.3-1.w	3.2.1.3-1	.rel #dependson @tem_practical_resolution @specimen_preparation	How much detail a TEM shows in practice hinges on how the specimen was prepared
+aqa-3.2.1.3-1.x	3.2.1.3-1	.rel #cap @scanning_em @beam_scanning	An SEM sweeps its electron beam over the specimen surface
+aqa-3.2.1.3-1.y	3.2.1.3-1	.rel #cap @scanning_em @scattered_electron_collection	An SEM gathers the electrons bounced off the surface
+aqa-3.2.1.3-1.za	3.2.1.3-1	.rel #out @scattered_electron_collection @surface_3d_image	Gathering those electrons builds a 3D picture of the surface
+aqa-3.2.1.3-1.zb	3.2.1.3-1	.less @scanning_em @transmission_em @resolving_power	An SEM resolves less fine detail than a TEM
+aqa-3.2.1.3-1.zc	3.2.1.3-1	.rel #surrounded @em_specimen @vacuum	In an electron microscope the specimen sits in a vacuum
+aqa-3.2.1.3-1.zd	3.2.1.3-1	.rel #char @em_specimen @dead	Electron microscope specimens are dead
+aqa-3.2.1.3-1.ze	3.2.1.3-1	.notRel #char @em_specimen @alive	No electron microscope specimen is alive
+aqa-3.2.1.3-2.a	3.2.1.3-2	.rel #isa @stage_micrometer @microscope_slide	A stage micrometer is a slide
+aqa-3.2.1.3-2.b	3.2.1.3-2	.rel #part @stage_micrometer @known_scale	A stage micrometer carries a scale whose divisions have a known length
+aqa-3.2.1.3-2.c	3.2.1.3-2	.rel #in @graticule_calibration @eyepiece_graticule	Calibration uses the eyepiece graticule
+aqa-3.2.1.3-2.d	3.2.1.3-2	.rel #in @graticule_calibration @stage_micrometer	Calibration lines the graticule up against a stage micrometer
+aqa-3.2.1.3-2.e	3.2.1.3-2	.rel #out @graticule_calibration @graticule_division_length	Calibration gives the true length that one graticule division stands for
+aqa-3.2.1.3-2.f	3.2.1.3-2	.rel #detby @graticule_division_length @objective_lens	Which objective lens is in place sets what one division is worth
+aqa-3.2.1.3-2.g	3.2.1.3-2	.effect @magnification .neg (.phenotype @graticule_division_length)	At higher magnification one division stands for a shorter real length
+aqa-3.2.1.3-2.h	3.2.1.3-2	.rel #precedes @objective_change @graticule_calibration	Swapping to another objective lens is followed by calibrating the graticule again
+aqa-3.2.1.3-2.i	3.2.1.3-2	.rel #isa @graticule_measured_size @divisions_times_length	An object's true size is the divisions it covers times what one division is worth
+aqa-3.2.1.3-2.j	3.2.1.3-2	.rel #isa @magnification @image_actual_ratio	Magnification is image size over real size
+aqa-3.2.1.3-2.k	3.2.1.3-2	.rel #isa @microscope_resolution @min_separable_distance	Resolution is the least gap between two points that still look like two
+aqa-3.2.1.3-2.l	3.2.1.3-2	.effect @empty_magnification .pos (.phenotype @image_size)	Magnifying past the resolution limit still makes the image bigger
+aqa-3.2.1.3-2.m	3.2.1.3-2	.noEffect @empty_magnification (.phenotype @visible_detail)	Magnifying past the resolution limit reveals no extra detail
+aqa-3.2.2-5.a	3.2.2-5;3.2.2-8	.rel #char (@chromosome.inCtx { stage := @interphase }) @uncoiled_state	In interphase the chromosomes are uncoiled
+aqa-3.2.2-8.a	3.2.2-8	.notRel #char (@chromosome.inCtx { stage := @interphase }) @distinct_threads	Interphase chromosomes cannot be seen as separate threads
+aqa-3.2.2-8.b	3.2.2-8	.rel #part (@nucleus.inCtx { stage := @interphase }) @nuclear_envelope	An interphase nucleus keeps its envelope
+aqa-3.2.2-8.c	3.2.2-8	.rel #part (@nucleus.inCtx { stage := @interphase }) @nucleolus	An interphase nucleus contains a nucleolus
+aqa-3.2.2-8.d	3.2.2-8	.rel #char (@nucleolus.inCtx { stage := @interphase }) @visible_lm	The nucleolus can be seen in interphase
+aqa-3.2.2-5.b	3.2.2-5	.rel #partof @g2_phase @interphase	G2 is a stage of interphase
+aqa-3.2.2-5.c	3.2.2-5	.rel #after @g2_phase @dna_replication	G2 comes after the DNA has been copied
+aqa-3.2.2-5.d	3.2.2-5	.count (@chromosome.inCtx { stage := @g2_phase }) @sister_chromatid 2	Once its DNA is copied, a chromosome is made of two sister chromatids
+aqa-3.2.2-5.e	3.2.2-5	.rel #char (@sister_chromatid.inCtx { stage := @g2_phase }) @sister_chromatid_identity	Freshly copied sister chromatids are genetically identical to each other
+aqa-3.2.2-5.f	3.2.2-5;3.2.2-8	.rel #hasp @mitotic_cohesion @sister_chromatid	Sister chromatids are held together
+aqa-3.2.2-5.g	3.2.2-5;3.2.2-8	.rel #hasp @mitotic_cohesion @centromere	The centromere takes part in holding sister chromatids together
+aqa-3.2.2-5.h	3.2.2-5;3.2.2-8	.count (@chromosome.inCtx { stage := @mitotic_prophase }) @sister_chromatid 2	In prophase each chromosome shows two sister chromatids
+aqa-3.2.2-8.e	3.2.2-8	.rel #char (@chromosome.inCtx { stage := @mitotic_prophase }) @distinct_threads	Chromosomes become visible as threads in prophase
+aqa-3.2.2-8.f	3.2.2-8	.rel #exends (@nucleolus.refine #partof (@nucleus.refine #particip @mitosis)) @mitotic_prophase	The nucleolus of a dividing nucleus disappears in prophase
+aqa-3.2.2-5.i	3.2.2-5;3.2.2-8	.effect @mitotic_condensation .neg (.phenotype @length)	Condensing makes chromosomes shorter
+aqa-3.2.2-5.j	3.2.2-5	.rel #during @mitotic_spindle_assembly @mitotic_prophase	The spindle forms in prophase
+aqa-3.2.2-5.k	3.2.2-5;3.2.2-8	.rel #part @mitotic_spindle @spindle_microtubule	The spindle is made of spindle fibres
+aqa-3.2.2-5.l	3.2.2-5	.count @mitotic_spindle @spindle_pole 2	A spindle has two poles
+aqa-3.2.2-5.m	3.2.2-5	.rel #char (@spindle_pole.refine #partof @mitotic_spindle) @opposite_ends	The two spindle poles sit at opposite ends of the cell
+aqa-3.2.2-5.n	3.2.2-5;3.2.2-8	.rel #loc (@chromosome.inCtx { stage := @mitotic_metaphase }) @cell_equator	In metaphase the chromosomes lie at the equator
+aqa-3.2.2-5.o	3.2.2-5;3.2.2-8	.rel #during @metaphase_alignment @mitotic_metaphase	Chromosomes line up in metaphase
+aqa-3.2.2-5.p	3.2.2-5;3.2.2-8	.rel #noncov (@centromere.inCtx { stage := @mitotic_metaphase }) @spindle_microtubule	In metaphase each centromere is attached to spindle fibres
+aqa-3.2.2-5.q	3.2.2-5	.rel #during @centromere_division @mitotic_anaphase	Centromeres split in anaphase
+aqa-3.2.2-5.r	3.2.2-5;3.2.2-8	.rel #during @spindle_fibre_shortening @mitotic_anaphase	Spindle fibres shorten in anaphase
+aqa-3.2.2-5.s	3.2.2-5;3.2.2-8	.effect @spindle_fibre_shortening .pos (.process @chromatid_poleward_movement)	Shortening fibres pull the chromatids apart to the poles
+aqa-3.2.2-5.t	3.2.2-5;3.2.2-8	.rel #during @chromatid_poleward_movement @mitotic_anaphase	Sister chromatids move to opposite poles in anaphase
+aqa-3.2.2-8.g	3.2.2-8	.rel #char (@chromatid.inCtx { stage := @mitotic_anaphase }) @centromere_leading	In anaphase chromatids travel centromere first
+aqa-3.2.2-8.h	3.2.2-8	.quant .most (.rel #char (@chromatid.inCtx { stage := @mitotic_anaphase }) @v_shaped)	Most anaphase chromatids look like a V
+aqa-3.2.2-5.u	3.2.2-5;3.2.2-8	.rel #loc (@chromatid.inCtx { stage := @mitotic_telophase }) @spindle_pole	In telophase the chromatids are at the poles
+aqa-3.2.2-5.v	3.2.2-5;3.2.2-8	.rel #during @mitotic_decondensation @mitotic_telophase	Chromosomes decondense in telophase
+aqa-3.2.2-5.w	3.2.2-5;3.2.2-8	.effect @mitotic_decondensation .pos (.phenotype @uncoiled_state)	Decondensing leaves the chromatids uncoiled
+aqa-3.2.2-5.x	3.2.2-5;3.2.2-8	.rel #surrounded (@chromatid.refine #partof (@nucleus.refine #formed @mitosis)) @nuclear_envelope	Each set of chromatids is enclosed by a nuclear envelope
+aqa-3.2.2-5.y	3.2.2-5;3.2.2-8	.produces @mitotic_telophase @nucleus 2	Telophase leaves the cell with two nuclei
+aqa-3.2.2-5.za	3.2.2-5	.rel #char (@nucleus.refine #formed @mitosis) @parent_nucleus_identity	The nuclei from mitosis carry the same genes as the parent nucleus
+aqa-3.2.2-5.zb	3.2.2-5	.rel #char (@nucleus.refine #formed @mitosis) @sister_nucleus_identity	The two nuclei from mitosis are genetically identical to each other
+aqa-3.2.3-2.a	3.2.3-2	.rel #char (@protein.refine #partof @plasma_membrane) @mosaic_arrangement	Proteins of the cell-surface membrane are dotted about the bilayer like a mosaic
+aqa-3.2.3-2.b	3.2.3-2	.quant .some (.rel #char (@protein.refine #partof @plasma_membrane) @transmembrane)	Some membrane proteins cross the whole bilayer
+aqa-3.2.3-2.c	3.2.3-2	.quant .some (.rel #char (@protein.refine #partof @plasma_membrane) @one_side_of_bilayer)	Other membrane proteins stay in one layer or on one face
+aqa-3.2.3-2.d	3.2.3-2	.rel #cap (@phospholipid.refine #partof @plasma_membrane) @lateral_membrane_movement	Membrane phospholipids can drift sideways in their own layer
+aqa-3.2.3-2.e	3.2.3-2	.quant .most (.rel #cap (@protein.refine #partof @plasma_membrane) @lateral_membrane_movement)	Most membrane proteins can also drift sideways in their layer
+aqa-3.2.3-2.f	3.2.3-2	.effect @lateral_membrane_movement .pos (.phenotype @membrane_fluidity)	This sideways drifting is what makes the membrane fluid
+aqa-3.2.3-2.g	3.2.3-2	.rel #part (@plasma_membrane.inCtx { taxon := @metazoa }) @glycoprotein	Animal cell-surface membranes contain glycoproteins
+aqa-3.2.3-2.h	3.2.3-2	.rel #isa @glycoprotein @protein	A glycoprotein is a protein
+aqa-3.2.3-2.i	3.2.3-2	.rel #cov (@carbohydrate.refine #partof @glycoprotein) @protein	In a glycoprotein a carbohydrate chain is attached to a protein
+aqa-3.2.3-2.j	3.2.3-2	.rel #part (@plasma_membrane.inCtx { taxon := @metazoa }) @glycolipid	Animal cell-surface membranes contain glycolipids
+aqa-3.2.3-2.k	3.2.3-2	.rel #isa @glycolipid @lipid	A glycolipid is a lipid
+aqa-3.2.3-2.l	3.2.3-2	.rel #cov (@carbohydrate.refine #partof @glycolipid) @lipid	In a glycolipid a carbohydrate chain is attached to a lipid
+aqa-3.2.3-2.m	3.2.3-2	.rel #loc (@carbohydrate.refine #partof (@glycoprotein.refine #partof @plasma_membrane)) @extracellular	Sugar chains of surface-membrane glycoproteins point out of the cell
+aqa-3.2.3-2.n	3.2.3-2	.rel #loc (@carbohydrate.refine #partof (@glycolipid.refine #partof @plasma_membrane)) @extracellular	Sugar chains of surface-membrane glycolipids point out of the cell
+aqa-3.2.3-2.o	3.2.3-2	.rel #adj (@cholesterol.refine #partof @plasma_membrane) @phospholipid	Membrane cholesterol sits next to, between, phospholipids
+aqa-3.2.3-2.p	3.2.3-2	.rel #loc (@cholesterol.refine #partof @plasma_membrane) @lipid_bilayer	Membrane cholesterol sits within the bilayer
+aqa-3.2.3-2.q	3.2.3-2	.effect (@cholesterol.refine #partof @plasma_membrane) .neg (.process (@lateral_membrane_movement.refine #hasp @phospholipid))	Cholesterol holds back sideways drifting of phospholipids
+aqa-3.2.3-2.r	3.2.3-2	.effect (@cholesterol.refine #partof @plasma_membrane) .neg (.process (@lateral_membrane_movement.refine #hasp @protein))	Cholesterol holds back sideways drifting of proteins
+aqa-3.2.3-2.s	3.2.3-2	.effect (@cholesterol.refine #partof @plasma_membrane) .neg (.phenotype @membrane_fluidity)	Cholesterol makes the membrane less fluid
+aqa-3.2.3-5.a	3.2.3-5	.rel #part (@plasma_membrane.inCtx { cellType := @intestinal_epithelial_cell, anatomy := @small_intestine }) @microvillus	Gut lining cells of the small intestine carry microvilli on their surface membrane
+aqa-3.2.3-5.b	3.2.3-5	.effect (@microvillus.inCtx { cellType := @intestinal_epithelial_cell, anatomy := @small_intestine }) .pos (.phenotype (@surface_area.inCtx { component := @plasma_membrane }))	Those microvilli enlarge the membrane area
+aqa-3.2.3-5.c	3.2.3-5	.effect (@surface_area.inCtx { cellType := @intestinal_epithelial_cell, component := @plasma_membrane }) .pos (.process @intestinal_absorption)	More membrane area on gut lining cells means more absorption
+aqa-3.2.3-5.d	3.2.3-5	.effect @membrane_folding .pos (.phenotype (@surface_area.inCtx { component := @membrane }))	Folding a membrane gives it more area
+aqa-3.2.3-5.e	3.2.3-5	.rel #char @mito_crista @membrane_folding	Cristae are folds of membrane
+aqa-3.2.3-5.f	3.2.3-5	.rel #part @inner_mito_membrane @mito_crista	The inner mitochondrial membrane is folded into cristae
+aqa-3.2.3-5.g	3.2.3-5	.effect (@surface_area.inCtx { component := @inner_mito_membrane }) .pos (.process @resp_etc)	More inner membrane area allows more of the electron transfer reactions
+aqa-3.2.3-5.h	3.2.3-5	.effect (@surface_area.inCtx { component := @inner_mito_membrane }) .pos (.process @etc_proton_transport)	More inner membrane area allows more proton transport
+aqa-3.2.3-5.i	3.2.3-5	.rel #char (@plasma_membrane.inCtx { cellType := @intestinal_epithelial_cell, anatomy := @small_intestine }) @many_transporters	The surface membrane of absorptive gut cells has lots of carrier and channel proteins
+aqa-3.2.3-5.j	3.2.3-5	.rel #part (@plasma_membrane.inCtx { cellType := @intestinal_epithelial_cell, anatomy := @small_intestine }) @cotransport_protein	That membrane has co-transport proteins
+aqa-3.2.3-5.k	3.2.3-5;3.2.3-6	.effect @transporter_number .pos (.phenotype @crossing_rate)	More channel or carrier proteins let more molecules through each second
+aqa-3.2.3-5.l	3.2.3-5	.rel #char (@intestinal_epithelial_cell.inCtx { anatomy := @small_intestine }) @many_mitochondria	Absorptive gut cells hold lots of mitochondria
+aqa-3.2.3-5.m	3.2.3-5	.mediatedBy @mitochondrion_number .pos (.process @active_transport) (.amount @atp)	More mitochondria support more active transport, through more ATP
+aqa-3.2.3-5.n	3.2.3-5	.rel #provides @mito_atp_synthesis @active_transport	ATP made in mitochondria feeds active transport
+aqa-3.2.3-6.a	3.2.3-6	.rel #dependson @facilitated_diffusion @transport_protein	Facilitated diffusion can only happen through transport proteins
+aqa-3.2.3-6.b	3.2.3-6	.rel #dependson @active_transport @carrier_protein	Active transport can only happen through carrier proteins
+aqa-3.2.3-6.c	3.2.3-6	.effect @transporter_number .pos (.process @facilitated_diffusion)	More channel or carrier proteins speed facilitated diffusion
+aqa-3.2.3-6.d	3.2.3-6	.effect @carrier_protein .pos (.process @active_transport)	More carrier proteins speed active transport
+aqa-3.2.3-6.e	3.2.3-6	.noEffect @gradient_at_sat (.process @facilitated_diffusion)	Once all the transport proteins are busy, a steeper gradient does not speed facilitated diffusion
+aqa-3.2.3-6.f	3.2.3-6	.effect @conc_gradient .pos (.process @simple_diffusion)	A steeper gradient speeds simple diffusion
+aqa-3.2.3-6.g	3.2.3-6	.effect @gradient_below_sat .pos (.process @facilitated_diffusion)	While transport proteins are free, a steeper gradient speeds facilitated diffusion
+aqa-3.2.3-6.h	3.2.3-6	.less @passive_up_crossing @passive_down_crossing @crossing_rate	Fewer molecules go up a gradient than come down it
+aqa-3.2.3-6.i	3.2.3-6	.effect @conc_gradient .pos (.process @passive_down_crossing)	A steeper gradient sends more molecules down it
+aqa-3.2.3-6.j	3.2.3-6	.less @water_to_higher_wp @water_to_lower_wp @crossing_rate	Fewer water molecules go towards higher water potential than towards lower
+aqa-3.2.3-6.k	3.2.3-6	.effect @wp_difference .pos (.process @water_to_lower_wp)	A bigger water potential difference sends more water towards the lower water potential
+aqa-3.2.4-2.a	3.2.4-2	.rel #isa @antigen @molecule	An antigen is a molecule
+aqa-3.2.4-2.b	3.2.4-2	.quant .most (.rel #isa @antigen @protein)	Antigens are usually proteins
+aqa-3.2.4-2.c	3.2.4-2	.rel #part @virus_particle @antigen	Virus particles carry antigens
+aqa-3.2.4-2.d	3.2.4-2	.quant .most (.rel #loc (@antigen.refine #partof @virus_particle) @virion_surface)	A virus's antigens mostly sit on its outer surface
+aqa-3.2.4-2.e	3.2.4-2	.rel #det (@antigen.refine #partof @cell) @self_status	The antigens on a cell mark it as self or non-self
+aqa-3.2.4-2.f	3.2.4-2	.rel #isa @antigenic_variability @antigen_shape_change	Antigenic variability is a change in the shape of a pathogen's antigens
+aqa-3.2.4-2.g	3.2.4-2	.rel #isa @antigen_gene_mutation @gene_mutation	A mutation in an antigen's gene is a gene mutation
+aqa-3.2.4-2.h	3.2.4-2	.effect @antigen_gene_mutation .pos (.process @antigenic_variability)	Mutations in the genes for antigens cause antigenic variability
+aqa-3.2.4-2.i	3.2.4-2	.notRel #molint (@memory_b_cell.refine #formed @primary_response) @varied_antigen	Memory cells from an earlier infection do not bind the changed antigen
+aqa-3.2.4-2.j	3.2.4-2	.notRel #molint (@antibody.refine #formed @primary_response) @varied_antigen	Antibodies from an earlier infection do not bind the changed antigen
+aqa-3.2.4-2.k	3.2.4-2	.effect @antigenic_variability .pos (.process @reinfection)	Antigenic variability lets a person catch the same disease again
+aqa-3.2.4-2.l	3.2.4-2;3.2.4-12	.notRel #molint (@antibody.refine #formed @vaccination) @varied_antigen	Antibodies made after vaccination do not bind a changed antigen of a new strain
+aqa-3.2.4-2.m	3.2.4-2	.effect @antigenic_variability .neg (.phenotype @vaccine_protection)	Antigenic variability lowers the protection a vaccine gives against a new strain
+aqa-3.2.4-2.n	3.2.4-2;3.2.4-12	.rel #isa @influenza_vaccine @vaccine	The flu vaccine is a vaccine
+aqa-3.2.4-2.o	3.2.4-2	.effect @antigenic_variability .pos (.phenotype @reformulation_frequency)	Antigenic variability means vaccines must be changed more often
+aqa-3.2.4-2.p	3.2.4-2	.rel #char @influenza_vaccine @frequent_reformulation	The flu vaccine's make-up is changed often
+aqa-3.2.4-12.a	3.2.4-12	.quant .most (.rel #part @vaccine @antigen)	Vaccines usually contain antigen
+aqa-3.2.4-12.b	3.2.4-12	.quant .some (.rel #part @vaccine @dead_pathogen)	Some vaccines contain killed pathogens
+aqa-3.2.4-12.c	3.2.4-12	.quant .some (.rel #part @vaccine @attenuated_pathogen)	Some vaccines contain weakened pathogens
+aqa-3.2.4-12.d	3.2.4-12	.quant .some (.rel #part @vaccine @purified_antigen)	Some vaccines contain antigen purified from the pathogen
+aqa-3.2.4-12.e	3.2.4-12	.rel #isa @purified_antigen @antigen	A purified antigen is an antigen
+aqa-3.2.4-12.f	3.2.4-12	.effect @vaccine .pos (.process @immune_response)	A vaccine sets off an immune response
+aqa-3.2.4-12.g	3.2.4-12	.notRel #char @vaccine @disease_causing	A vaccine does not cause the disease
+aqa-3.2.4-12.h	3.2.4-12	.rel #in @vaccination @vaccine	Vaccination uses a vaccine
+aqa-3.2.4-12.i	3.2.4-12	.effect @vaccination .pos (.amount @memory_b_cell)	Vaccination gives memory B cells
+aqa-3.2.4-12.j	3.2.4-12	.rel #char (@memory_b_cell.refine #formed @vaccination) @antigen_specific	Memory cells made after vaccination are specific to one antigen
+aqa-3.2.4-12.k	3.2.4-12	.rel #molint (@memory_b_cell.refine #formed @vaccination) (@antigen.refine #partof @vaccine)	Those memory cells bind the antigen that was in the vaccine
+aqa-3.2.4-12.l	3.2.4-12	.mediatedBy @vaccination .neg (.phenotype @disease_symptoms) (.process @secondary_response)	Vaccination prevents symptoms through a secondary response on later infection
+aqa-3.2.4-12.m	3.2.4-12	.quant .most (.rel #precedes @secondary_response @symptom_onset)	The secondary response usually finishes before symptoms appear
+aqa-3.2.4-12.n	3.2.4-12	.effect @vaccination .neg (.process @pathogen_transmission)	Vaccinated people pass the pathogen on less
+aqa-3.2.4-12.o	3.2.4-12	.effect @vaccination_coverage .pos (.phenotype @herd_immunity)	Vaccinating more of a population builds herd immunity
+aqa-3.2.4-12.p	3.2.4-12	.rel #char (@population.refine #char @coverage_above_threshold) @herd_immunity	A population vaccinated above the threshold has herd immunity
+aqa-3.2.4-12.q	3.2.4-12	.effect @herd_immunity .neg (.process @pathogen_transmission)	Herd immunity stops a pathogen spreading easily
+aqa-3.2.4-12.r	3.2.4-12	.mediatedBy @herd_immunity .neg (.phenotype (@infection_risk.inCtx { taxon := @unvaccinated_person })) (.phenotype @infected_contact)	Herd immunity protects unvaccinated people because they rarely meet an infected person
+aqa-3.2.4-12.s	3.2.4-12	.effect @herd_immunity .neg (.phenotype (@infection_risk.inCtx { taxon := @young_baby }))	Herd immunity protects young babies
+aqa-3.2.4-12.t	3.2.4-12	.effect @herd_immunity .neg (.phenotype (@infection_risk.inCtx { taxon := @immunocompromised_person }))	Herd immunity protects people with weak immune systems
+aqa-3.2.4-12.u	3.2.4-12	.quant .some (.rel #isa @young_baby @unvaccinated_person)	Some young babies are unvaccinated
+aqa-3.2.4-12.v	3.2.4-12	.quant .some (.rel #isa @immunocompromised_person @unvaccinated_person)	Some people with weak immune systems are unvaccinated
+aqa-3.2.4-12.w	3.2.4-12	.notRel #char (@population.refine #char @coverage_below_threshold) @herd_immunity	A population vaccinated below the threshold lacks herd immunity
+aqa-3.2.4-12.x	3.2.4-12	.effect @coverage_below_threshold .pos (.process @pathogen_transmission)	Below the threshold, the pathogen spreads again
+aqa-3.2.4-13.a	3.2.4-13	.rel #isa @active_immunity @immunity	Active immunity is a form of immunity
+aqa-3.2.4-13.b	3.2.4-13	.rel #formed @active_immunity @self_antibody_making	Active immunity comes from the body making its own antibodies
+aqa-3.2.4-13.c	3.2.4-13	.effect @antigen .pos (.process @self_antibody_making)	Meeting an antigen sets off the body's own antibody production
+aqa-3.2.4-13.d	3.2.4-13	.rel #isa @natural_active_immunity @active_immunity	Natural active immunity is one kind of active immunity
+aqa-3.2.4-13.e	3.2.4-13	.rel #formed @natural_active_immunity @pathogen_infection	Natural active immunity follows an infection
+aqa-3.2.4-13.f	3.2.4-13	.rel #isa @artificial_active_immunity @active_immunity	Artificial active immunity is one kind of active immunity
+aqa-3.2.4-13.g	3.2.4-13	.rel #formed @artificial_active_immunity @vaccination	Artificial active immunity follows vaccination
+aqa-3.2.4-13.h	3.2.4-13	.rel #isa @passive_immunity @immunity	Passive immunity is a form of immunity
+aqa-3.2.4-13.i	3.2.4-13	.rel #formed @passive_immunity @antibody_receipt	Passive immunity comes from being given antibodies from elsewhere
+aqa-3.2.4-13.j	3.2.4-13	.rel #dependson @passive_immunity @received_antibody	Passive immunity relies on antibodies received from outside
+aqa-3.2.4-13.k	3.2.4-13	.notRel #formed @passive_immunity @self_antibody_making	Passive immunity does not come from the body making antibodies itself
+aqa-3.2.4-13.l	3.2.4-13	.rel #isa @natural_passive_immunity @passive_immunity	Natural passive immunity is one kind of passive immunity
+aqa-3.2.4-13.m	3.2.4-13	.rel #formed @natural_passive_immunity @maternal_ab_transfer	Natural passive immunity comes from a mother passing antibodies to her baby
+aqa-3.2.4-13.n	3.2.4-13	.rel #isa @placental_ab_transfer @maternal_ab_transfer	Antibodies crossing the placenta is one route from mother to baby
+aqa-3.2.4-13.o	3.2.4-13	.rel #isa @milk_ab_transfer @maternal_ab_transfer	Antibodies in breast milk is another route from mother to baby
+aqa-3.2.4-13.p	3.2.4-13	.rel #isa @maternal_ab_transfer @antibody_receipt	Getting antibodies from the mother is receiving them from another source
+aqa-3.2.4-13.q	3.2.4-13	.rel #isa @artificial_passive_immunity @passive_immunity	Artificial passive immunity is one kind of passive immunity
+aqa-3.2.4-13.r	3.2.4-13	.rel #formed @artificial_passive_immunity @antibody_injection	Artificial passive immunity comes from an antibody injection
+aqa-3.2.4-13.s	3.2.4-13	.rel #isa @antibody_injection @antibody_receipt	An antibody injection supplies antibodies from another source
+aqa-3.2.4-13.t	3.2.4-13	.rel #dependson @active_immunity @memory_b_cell	Active immunity relies on memory B cells
+aqa-3.2.4-13.u	3.2.4-13	.rel #char @active_immunity @long_lasting	Active immunity lasts a long time
+aqa-3.2.4-13.v	3.2.4-13	.less @passive_immunity @active_immunity @immunity_duration	Active immunity lasts longer than passive immunity
+aqa-3.2.4-13.w	3.2.4-13	.notRel #formed @memory_b_cell @antibody_receipt	Receiving antibodies makes no memory B cells
+aqa-3.2.4-13.x	3.2.4-13	.notRel #dependson @passive_immunity @memory_b_cell	Passive immunity does not involve memory B cells
+aqa-3.2.4-13.y	3.2.4-13	.rel #char @passive_immunity @short_lasting	Passive immunity does not last long
+aqa-3.2.4-13.za	3.2.4-13	.effect @antibody_breakdown .neg (.amount @received_antibody)	Received antibodies are broken down, so their amount falls
+aqa-3.2.4-13.zb	3.2.4-13	.rel #char @passive_immunity @immediate_onset	Passive immunity works straight away
+aqa-3.2.4-13.zc	3.2.4-13	.less @passive_immunity @active_immunity @immunity_onset_time	Passive immunity is in place at once; active immunity needs a while to build
+aqa-3.2.4-14.a	3.2.4-14	.rel #isa @hiv @retroviridae	HIV is a retrovirus
+aqa-3.2.4-14.b	3.2.4-14	.rel #composed (@genome.inCtx { taxon := @hiv }) @rna	The genetic material of HIV is RNA
+aqa-3.2.4-14.c	3.2.4-14	.rel #part (@capsid.inCtx { taxon := @hiv }) @hiv_rna	The HIV capsid holds the viral RNA
+aqa-3.2.4-14.d	3.2.4-14	.rel #part (@capsid.inCtx { taxon := @hiv }) @reverse_transcriptase	The HIV capsid holds reverse transcriptase
+aqa-3.2.4-14.e	3.2.4-14	.rel #part (@virus_particle.inCtx { taxon := @hiv }) @viral_envelope	An HIV particle has an envelope
+aqa-3.2.4-14.f	3.2.4-14	.rel #surrounded (@capsid.inCtx { taxon := @hiv }) (@viral_envelope.inCtx { taxon := @hiv })	The envelope is outside the capsid
+aqa-3.2.4-14.g	3.2.4-14	.rel #part (@viral_envelope.inCtx { taxon := @hiv }) @lipid_bilayer	The HIV envelope is a lipid bilayer
+aqa-3.2.4-14.h	3.2.4-14	.rel #derives (@viral_envelope.inCtx { taxon := @hiv }) (@plasma_membrane.inCtx { component := @host_cell })	The envelope comes from the host cell's surface membrane
+aqa-3.2.4-14.i	3.2.4-14	.rel #part (@viral_envelope.inCtx { taxon := @hiv }) @attachment_protein	The envelope carries attachment proteins
+aqa-3.2.4-14.j	3.2.4-14	.rel #isa @cd4_receptor @receptor_protein	CD4 is a receptor protein
+aqa-3.2.4-14.k	3.2.4-14	.rel #part (@plasma_membrane.inCtx { cellType := @helper_t }) @cd4_receptor	CD4 sits in the surface membrane of helper T cells
+aqa-3.2.4-14.l	3.2.4-14	.rel #molint (@attachment_protein.inCtx { taxon := @hiv }) @cd4_receptor	The HIV attachment protein binds CD4
+aqa-3.2.4-14.m	3.2.4-14	.rel #precedes (@viral_attachment.inCtx { cellType := @helper_t, taxon := @hiv }) (@viral_entry.inCtx { cellType := @helper_t, taxon := @hiv })	HIV attaches to a helper T cell before it enters
+aqa-3.2.4-14.n	3.2.4-14	.rel #in (@viral_entry.inCtx { cellType := @helper_t, taxon := @hiv }) (@capsid.inCtx { taxon := @hiv })	The HIV capsid is what goes into the helper T cell
+aqa-3.2.4-14.o	3.2.4-14	.rel #precedes (@viral_entry.inCtx { cellType := @helper_t, taxon := @hiv }) (@viral_uncoating.inCtx { cellType := @helper_t, taxon := @hiv })	The capsid opens after entry
+aqa-3.2.4-14.p	3.2.4-14	.rel #occurs (@viral_uncoating.inCtx { cellType := @helper_t, taxon := @hiv }) @cytoplasm	The capsid opens in the cytoplasm
+aqa-3.2.4-14.q	3.2.4-14	.rel #out (@viral_uncoating.inCtx { cellType := @helper_t, taxon := @hiv }) @hiv_rna	Opening the capsid lets out the viral RNA
+aqa-3.2.4-14.r	3.2.4-14	.rel #out (@viral_uncoating.inCtx { cellType := @helper_t, taxon := @hiv }) @reverse_transcriptase	Opening the capsid lets out reverse transcriptase
+aqa-3.2.4-14.s	3.2.4-14	.rel #hasp (@reverse_transcription.inCtx { cellType := @helper_t, taxon := @hiv }) @reverse_transcriptase	Reverse transcriptase carries out HIV reverse transcription
+aqa-3.2.4-14.t	3.2.4-14	.rel #in (@reverse_transcription.inCtx { cellType := @helper_t, taxon := @hiv }) @hiv_rna	HIV RNA is the template for reverse transcription
+aqa-3.2.4-14.u	3.2.4-14	.rel #out (@reverse_transcription.inCtx { cellType := @helper_t, taxon := @hiv }) @hiv_dna	Reverse transcription gives HIV DNA
+aqa-3.2.4-14.v	3.2.4-14	.rel #isa @hiv_dna @cdna	HIV DNA is complementary DNA
+aqa-3.2.4-14.w	3.2.4-14	.rel #char @hiv_dna @double_helix	HIV DNA is double-stranded
+aqa-3.2.4-14.x	3.2.4-14	.rel #precedes (@reverse_transcription.inCtx { cellType := @helper_t, taxon := @hiv }) (@viral_integration.inCtx { cellType := @helper_t, taxon := @hiv })	Integration follows reverse transcription
+aqa-3.2.4-14.y	3.2.4-14	.rel #in (@viral_integration.inCtx { cellType := @helper_t, taxon := @hiv }) @hiv_dna	HIV DNA is inserted into the helper T cell's DNA
+aqa-3.2.4-14.za	3.2.4-14	.rel #in (@transcription.inCtx { cellType := @helper_t, taxon := @hiv }) @hiv_dna	The helper T cell transcribes HIV DNA
+aqa-3.2.4-14.zb	3.2.4-14	.rel #out (@transcription.inCtx { cellType := @helper_t, taxon := @hiv }) (@mrna.inCtx { taxon := @hiv })	Transcription of HIV DNA gives viral mRNA
+aqa-3.2.4-14.zc	3.2.4-14	.rel #out (@transcription.inCtx { cellType := @helper_t, taxon := @hiv }) @hiv_rna	Transcription of HIV DNA gives new viral RNA
+aqa-3.2.4-14.zd	3.2.4-14	.rel #in (@translation.inCtx { cellType := @helper_t, taxon := @hiv }) (@mrna.inCtx { taxon := @hiv })	The helper T cell translates viral mRNA
+aqa-3.2.4-14.ze	3.2.4-14	.rel #out (@translation.inCtx { cellType := @helper_t, taxon := @hiv }) @hiv_protein	Translating viral mRNA gives new HIV proteins
+aqa-3.2.4-14.zf	3.2.4-14	.rel #in (@virion_assembly.inCtx { cellType := @helper_t, taxon := @hiv }) @hiv_protein	New HIV particles are built in the helper T cell from viral proteins
+aqa-3.2.4-14.zg	3.2.4-14	.rel #in (@virion_assembly.inCtx { cellType := @helper_t, taxon := @hiv }) @hiv_rna	New HIV particles are built from viral RNA
+aqa-3.2.4-14.zh	3.2.4-14	.rel #precedes (@virion_assembly.inCtx { cellType := @helper_t, taxon := @hiv }) (@viral_budding.inCtx { cellType := @helper_t, taxon := @hiv })	Assembled particles then bud off
+aqa-3.2.4-14.zi	3.2.4-14	.rel #in (@viral_budding.inCtx { cellType := @helper_t, taxon := @hiv }) (@plasma_membrane.inCtx { cellType := @helper_t })	Budding takes part of the helper T cell's surface membrane
+aqa-3.2.4-14.zj	3.2.4-14	.rel #out (@viral_budding.inCtx { cellType := @helper_t, taxon := @hiv }) (@virus_particle.inCtx { taxon := @hiv })	Budding releases new HIV particles
+aqa-3.2.4-14.zk	3.2.4-14	.rel #formed (@viral_envelope.inCtx { taxon := @hiv }) (@viral_budding.inCtx { taxon := @hiv })	The HIV envelope is formed during budding
+aqa-3.2.4-15.a	3.2.4-15	.effect (@virus_replication.inCtx { cellType := @helper_t, taxon := @hiv }) .pos (.process (@cell_death.inCtx { cellType := @helper_t }))	HIV replicating in a helper T cell kills it
+aqa-3.2.4-15.b	3.2.4-15	.effect (@virus_replication.inCtx { cellType := @helper_t, taxon := @hiv }) .neg (.phenotype @helper_t_count)	HIV replication lowers the helper T cell count in the blood
+aqa-3.2.4-15.c	3.2.4-15	.effect @helper_t_count .pos (.process (@cell_activation.inCtx { cellType := @b_cell }))	Fewer helper T cells means fewer B cells are activated
+aqa-3.2.4-15.d	3.2.4-15	.effect @helper_t_count .pos (.process (@cell_activation.inCtx { cellType := @cytotoxic_t }))	Fewer helper T cells means fewer cytotoxic T cells are activated
+aqa-3.2.4-15.e	3.2.4-15	.effect @helper_t_count .pos (.process @immune_response)	Fewer helper T cells means a weaker immune response
+aqa-3.2.4-15.f	3.2.4-15	.effect @helper_t_count .neg (.amount @pathogen)	Fewer helper T cells lets pathogens build up
+aqa-3.2.4-15.g	3.2.4-15	.rel #char @aids_disease @low_helper_t_count	AIDS is marked by a very low helper T cell count
+aqa-3.2.4-15.h	3.2.4-15	.rel #char @aids_disease @immunodeficiency	In AIDS the immune system has failed
+aqa-3.2.4-15.i	3.2.4-15	.effect @low_helper_t_count .pos (.phenotype @immunodeficiency)	A very low helper T cell count causes immune failure
+aqa-3.2.4-15.j	3.2.4-15	.effect @aids_disease .pos (.disease @opportunistic_infection)	AIDS raises the risk of opportunistic infections
+aqa-3.2.4-15.k	3.2.4-15	.effect @aids_disease .pos (.disease @cancer)	AIDS raises the risk of cancer
+aqa-3.2.4-15.l	3.2.4-15	.effect @opportunistic_infection .pos (.phenotype @aids_symptoms)	Opportunistic infections cause the symptoms of AIDS
+aqa-3.2.4-15.m	3.2.4-15	.quant .some (.effect @cancer .pos (.phenotype @aids_symptoms))	Cancers cause some symptoms of AIDS
+aqa-3.2.4-15.n	3.2.4-15	.effect @immune_system .neg (.disease @opportunistic_infection)	A working immune system keeps opportunistic infections down
+aqa-3.2.4-15.o	3.2.4-15	.effect @immune_system .neg (.disease @cancer)	A working immune system keeps cancers down
+aqa-3.2.4-15.p	3.2.4-15	.effect @antibiotic .neg (.amount @bacteria)	Antibiotics reduce the number of bacteria
+aqa-3.2.4-15.q	3.2.4-15	.quant .most (.effect @antibiotic .pos (.process (@cell_death.inCtx { taxon := @bacteria })))	Most antibiotics kill bacteria
+aqa-3.2.4-15.r	3.2.4-15	.rel #hasp (@cell_wall_biogenesis.inCtx { taxon := @bacteria }) @bact_wall_enzyme	Bacteria build their cell wall with specific enzymes
+aqa-3.2.4-15.s	3.2.4-15	.quant .some (.effect @antibiotic .neg (.activity @bact_wall_enzyme))	Some antibiotics block the enzymes that build the bacterial wall
+aqa-3.2.4-15.t	3.2.4-15	.quant .some (.effect @antibiotic .neg (.process (@cell_wall_biogenesis.inCtx { taxon := @bacteria })))	Some antibiotics stop bacteria making their cell wall
+aqa-3.2.4-15.u	3.2.4-15	.quant .some (.effect @antibiotic .neg (.process (@translation.inCtx { taxon := @bacteria })))	Some antibiotics stop protein synthesis on bacterial ribosomes
+aqa-3.2.4-15.v	3.2.4-15	.notRel #part @virus_particle @cell_wall	A virus has no cell wall
+aqa-3.2.4-15.w	3.2.4-15	.notRel #part @virus_particle (@ribosome.inCtx { taxon := @bacteria })	A virus has no bacterial ribosomes
+aqa-3.2.4-15.x	3.2.4-15	.notRel #cap @virus_particle @metabolism	A virus has no metabolism of its own
+aqa-3.2.4-15.y	3.2.4-15	.noEffect @antibiotic (.process @virus_replication)	Antibiotics do not affect virus replication
+aqa-3.2.1.1-1.zzg	3.2.1.1-1	.notRel #part @smooth_er @ribosome	Smooth endoplasmic reticulum has no ribosomes on it
+aqa-3.2.2-5.zc	3.2.2-5;3.2.2-8	.rel #during @nuclear_envelope_breakdown @mitotic_prophase	The nuclear envelope breaks down in prophase
+aqa-3.2.2-5.zd	3.2.2-5;3.2.2-8	.rel #in @nuclear_envelope_breakdown @nuclear_envelope	What breaks down is the nuclear envelope
+aqa-3.2.2-8.i	3.2.2-8	.rel #during @mitotic_condensation @mitotic_prophase	Chromosomes condense in prophase
+aqa-3.2.2-8.j	3.2.2-8	.rel #exoverlap @nuclear_envelope @interphase	The nuclear envelope is present through interphase
+aqa-3.2.4-2.q	3.2.4-2	.rel #char @adaptive_response @antigen_specific	The adaptive response is specific to one antigen

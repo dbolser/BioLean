@@ -1453,5 +1453,2489 @@ def aqa_3_2_4_16_g : Statement where
   text := "The antibody carries the drug to the chosen cells"
   claim := .effect e_BLN_antibody_drug_conjugate .pos (.amount (e_CHEBI_23888.inCtx { cellType := e_BLN_target_cell }))
   evidence := []
+/-- A phagocyte engulfs a pathogen -/
+def aqa_3_2_4_4_zg : Statement where
+  id := "aqa-3.2.4-4.zg"
+  text := "A phagocyte engulfs a pathogen"
+  claim := .rel Rel.hasInput (e_GO_0006909.inCtx { cellType := e_CL_0000234 }) e_BLN_pathogen
+  evidence := []
+/-- The antigens an antigen-presenting cell presents come from the pathogen -/
+def aqa_3_2_4_4_zh : Statement where
+  id := "aqa-3.2.4-4.zh"
+  text := "The antigens an antigen-presenting cell presents come from the pathogen"
+  claim := .rel ⟨.ro, 1000, false⟩ (e_CHEBI_59132.refine Rel.partOf e_CL_0000145) e_BLN_pathogen
+  evidence := []
+/-- The presented antigens sit in the cell-surface membrane -/
+def aqa_3_2_4_4_zi : Statement where
+  id := "aqa-3.2.4-4.zi"
+  text := "The presented antigens sit in the cell-surface membrane"
+  claim := .rel Rel.locatedIn (e_CHEBI_59132.refine Rel.partOf e_CL_0000145) e_GO_0005886
+  evidence := []
+/-- A phagocyte can become an antigen-presenting cell -/
+def aqa_3_2_4_4_zj : Statement where
+  id := "aqa-3.2.4-4.zj"
+  text := "A phagocyte can become an antigen-presenting cell"
+  claim := .rel ⟨.ro, 2387, false⟩ e_CL_0000234 e_CL_0000145
+  evidence := []
+/-- A phagocyte that presents antigens is an antigen-presenting cell -/
+def aqa_3_2_4_4_zk : Statement where
+  id := "aqa-3.2.4-4.zk"
+  text := "A phagocyte that presents antigens is an antigen-presenting cell"
+  claim := .rel Rel.isA (e_CL_0000234.refine Rel.capableOf e_GO_0019882) e_CL_0000145
+  evidence := []
+/-- The phagocyte digests the pathogen in a phagolysosome before presenting its antigens -/
+def aqa_3_2_4_5_a : Statement where
+  id := "aqa-3.2.4-5.a"
+  text := "The phagocyte digests the pathogen in a phagolysosome before presenting its antigens"
+  claim := .rel Rel.precedes (e_GO_0090385.inCtx { cellType := e_CL_0000234 }) (e_GO_0019882.inCtx { cellType := e_CL_0000234 })
+  evidence := []
+/-- A body cell infected by a virus is an infected body cell -/
+def aqa_3_2_4_4_zl : Statement where
+  id := "aqa-3.2.4-4.zl"
+  text := "A body cell infected by a virus is an infected body cell"
+  claim := .rel Rel.isA e_BLN_virus_infected_cell e_BLN_infected_cell
+  evidence := []
+/-- A transplanted cell is a cell from another individual -/
+def aqa_3_2_4_4_zm : Statement where
+  id := "aqa-3.2.4-4.zm"
+  text := "A transplanted cell is a cell from another individual"
+  claim := .rel Rel.isA e_BLN_transplanted_cell e_BLN_foreign_cell
+  evidence := []
+/-- Virus-infected body cells present antigens -/
+def aqa_3_2_4_4_zn : Statement where
+  id := "aqa-3.2.4-4.zn"
+  text := "Virus-infected body cells present antigens"
+  claim := .rel Rel.capableOf e_BLN_virus_infected_cell e_GO_0019882
+  evidence := []
+/-- Cancer cells present antigens -/
+def aqa_3_2_4_4_zo : Statement where
+  id := "aqa-3.2.4-4.zo"
+  text := "Cancer cells present antigens"
+  claim := .rel Rel.capableOf e_CL_0001064 e_GO_0019882
+  evidence := []
+/-- Transplanted cells present antigens -/
+def aqa_3_2_4_4_zp : Statement where
+  id := "aqa-3.2.4-4.zp"
+  text := "Transplanted cells present antigens"
+  claim := .rel Rel.capableOf e_BLN_transplanted_cell e_GO_0019882
+  evidence := []
+/-- Virus-infected cells have foreign antigens on their surface -/
+def aqa_3_2_4_4_zq : Statement where
+  id := "aqa-3.2.4-4.zq"
+  text := "Virus-infected cells have foreign antigens on their surface"
+  claim := .rel Rel.locatedIn (e_CHEBI_59132.refine Rel.partOf e_BLN_virus_infected_cell) e_GO_0009986
+  evidence := []
+/-- Cancer cells have foreign antigens on their surface -/
+def aqa_3_2_4_4_zr : Statement where
+  id := "aqa-3.2.4-4.zr"
+  text := "Cancer cells have foreign antigens on their surface"
+  claim := .rel Rel.locatedIn (e_CHEBI_59132.refine Rel.partOf e_CL_0001064) e_GO_0009986
+  evidence := []
+/-- Transplanted cells have foreign antigens on their surface -/
+def aqa_3_2_4_4_zs : Statement where
+  id := "aqa-3.2.4-4.zs"
+  text := "Transplanted cells have foreign antigens on their surface"
+  claim := .rel Rel.locatedIn (e_CHEBI_59132.refine Rel.partOf e_BLN_transplanted_cell) e_GO_0009986
+  evidence := []
+/-- A helper T cell's receptor has a shape complementary to one antigen -/
+def aqa_3_2_4_4_zt : Statement where
+  id := "aqa-3.2.4-4.zt"
+  text := "A helper T cell's receptor has a shape complementary to one antigen"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0042101.refine Rel.partOf e_CL_0000912) e_BLN_comp_antigen
+  evidence := []
+/-- A helper T cell's receptor binds the antigen on a presenting cell -/
+def aqa_3_2_4_4_zu : Statement where
+  id := "aqa-3.2.4-4.zu"
+  text := "A helper T cell's receptor binds the antigen on a presenting cell"
+  claim := .rel ⟨.ro, 2436, false⟩ (e_GO_0042101.refine Rel.partOf e_CL_0000912) (e_CHEBI_59132.refine Rel.partOf e_CL_0000145)
+  evidence := []
+/-- Activated helper T cells divide by mitosis -/
+def aqa_3_2_4_4_zv : Statement where
+  id := "aqa-3.2.4-4.zv"
+  text := "Activated helper T cells divide by mitosis"
+  claim := .rel Rel.hasPart (e_GO_0042098.inCtx { cellType := e_CL_0000912 }) (e_GO_0140014.inCtx { cellType := e_CL_0000912 })
+  evidence := []
+/-- An activated helper T cell divides -/
+def aqa_3_2_4_4_zw : Statement where
+  id := "aqa-3.2.4-4.zw"
+  text := "An activated helper T cell divides"
+  claim := .effect (e_GO_0042110.inCtx { cellType := e_CL_0000912 }) .pos (.process (e_GO_0042098.inCtx { cellType := e_CL_0000912 }))
+  evidence := []
+/-- Its division gives a clone of T cells -/
+def aqa_3_2_4_4_zx : Statement where
+  id := "aqa-3.2.4-4.zx"
+  text := "Its division gives a clone of T cells"
+  claim := .rel Rel.hasOutput (e_GO_0042098.inCtx { cellType := e_CL_0000912 }) e_BLN_t_cell_clone
+  evidence := []
+/-- Activated helper T cells release cytokines -/
+def aqa_3_2_4_4_zy : Statement where
+  id := "aqa-3.2.4-4.zy"
+  text := "Activated helper T cells release cytokines"
+  claim := .effect (e_GO_0042110.inCtx { cellType := e_CL_0000912 }) .pos (.process (e_GO_0001816.inCtx { cellType := e_CL_0000912 }))
+  evidence := []
+/-- Cytokines activate cytotoxic T cells -/
+def aqa_3_2_4_4_zz : Statement where
+  id := "aqa-3.2.4-4.zz"
+  text := "Cytokines activate cytotoxic T cells"
+  claim := .effect e_BLN_cytokine .pos (.process (e_GO_0042110.inCtx { cellType := e_CL_0000910 }))
+  evidence := []
+/-- Cytokines stimulate phagocytes -/
+def aqa_3_2_4_4_zza : Statement where
+  id := "aqa-3.2.4-4.zza"
+  text := "Cytokines stimulate phagocytes"
+  claim := .effect e_BLN_cytokine .pos (.process (e_GO_0001775.inCtx { cellType := e_CL_0000234 }))
+  evidence := []
+/-- Cytotoxic T cells secrete proteins -/
+def aqa_3_2_4_4_zzb : Statement where
+  id := "aqa-3.2.4-4.zzb"
+  text := "Cytotoxic T cells secrete proteins"
+  claim := .rel Rel.capableOf e_CL_0000910 e_GO_0009306
+  evidence := []
+/-- Cytotoxic T cells release perforin -/
+def aqa_3_2_4_4_zzc : Statement where
+  id := "aqa-3.2.4-4.zzc"
+  text := "Cytotoxic T cells release perforin"
+  claim := .rel ⟨.ro, 2020, false⟩ (e_GO_0009306.inCtx { cellType := e_CL_0000910 }) e_PR_000003466
+  evidence := []
+/-- Perforin's pores are in the target cell's cell-surface membrane -/
+def aqa_3_2_4_4_zzd : Statement where
+  id := "aqa-3.2.4-4.zzd"
+  text := "Perforin's pores are in the target cell's cell-surface membrane"
+  claim := .rel Rel.occursIn (e_BLN_pore_formation.inCtx { cellType := e_BLN_infected_cell }) e_GO_0005886
+  evidence := []
+/-- Some cells of a T cell clone become memory T cells -/
+def aqa_3_2_4_4_zze : Statement where
+  id := "aqa-3.2.4-4.zze"
+  text := "Some cells of a T cell clone become memory T cells"
+  claim := .rel ⟨.ro, 2387, false⟩ e_BLN_t_cell_clone e_CL_0000813
+  evidence := []
+/-- Memory T cells divide into helper T cells -/
+def aqa_3_2_4_4_zzf : Statement where
+  id := "aqa-3.2.4-4.zzf"
+  text := "Memory T cells divide into helper T cells"
+  claim := .rel ⟨.ro, 2387, false⟩ e_CL_0000813 e_CL_0000912
+  evidence := []
+/-- Memory T cells divide into cytotoxic T cells -/
+def aqa_3_2_4_4_zzg : Statement where
+  id := "aqa-3.2.4-4.zzg"
+  text := "Memory T cells divide into cytotoxic T cells"
+  claim := .rel ⟨.ro, 2387, false⟩ e_CL_0000813 e_CL_0000910
+  evidence := []
+/-- In the secondary response memory T cells divide by mitosis -/
+def aqa_3_2_4_4_zzh : Statement where
+  id := "aqa-3.2.4-4.zzh"
+  text := "In the secondary response memory T cells divide by mitosis"
+  claim := .rel Rel.hasPart e_BLN_secondary_response (e_GO_0140014.inCtx { cellType := e_CL_0000813 })
+  evidence := []
+/-- The secondary response follows a later exposure to the same antigen -/
+def aqa_3_2_4_4_zzi : Statement where
+  id := "aqa-3.2.4-4.zzi"
+  text := "The secondary response follows a later exposure to the same antigen"
+  claim := .rel Rel.precededBy e_BLN_secondary_response e_BLN_second_exposure
+  evidence := []
+/-- The primary response follows the first exposure to an antigen -/
+def aqa_3_2_4_11_u : Statement where
+  id := "aqa-3.2.4-11.u"
+  text := "The primary response follows the first exposure to an antigen"
+  claim := .rel Rel.precededBy e_GO_0090720 e_BLN_first_exposure
+  evidence := []
+/-- A B cell receptor is an antibody -/
+def aqa_3_2_4_7_u : Statement where
+  id := "aqa-3.2.4-7.u"
+  text := "A B cell receptor is an antibody"
+  claim := .rel Rel.isA e_GO_0019815 e_BLN_antibody
+  evidence := []
+/-- A B cell's receptors sit in its cell-surface membrane -/
+def aqa_3_2_4_7_v : Statement where
+  id := "aqa-3.2.4-7.v"
+  text := "A B cell's receptors sit in its cell-surface membrane"
+  claim := .rel Rel.locatedIn (e_GO_0019815.refine Rel.partOf e_CL_0000236) e_GO_0005886
+  evidence := []
+/-- A B cell's surface antibody has a shape complementary to one antigen -/
+def aqa_3_2_4_7_w : Statement where
+  id := "aqa-3.2.4-7.w"
+  text := "A B cell's surface antibody has a shape complementary to one antigen"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0019815.refine Rel.partOf e_CL_0000236) e_BLN_comp_antigen
+  evidence := []
+/-- Clonal selection is set off by an antigen binding -/
+def aqa_3_2_4_7_x : Statement where
+  id := "aqa-3.2.4-7.x"
+  text := "Clonal selection is set off by an antigen binding"
+  claim := .rel Rel.hasInput e_BLN_clonal_selection e_CHEBI_59132
+  evidence := []
+/-- Cytokines activate B cells -/
+def aqa_3_2_4_7_y : Statement where
+  id := "aqa-3.2.4-7.y"
+  text := "Cytokines activate B cells"
+  claim := .effect e_BLN_cytokine .pos (.process e_GO_0042113)
+  evidence := []
+/-- Most cells of a B cell clone become plasma cells -/
+def aqa_3_2_4_7_za : Statement where
+  id := "aqa-3.2.4-7.za"
+  text := "Most cells of a B cell clone become plasma cells"
+  claim := .quant .most (.rel ⟨.ro, 2387, false⟩ e_BLN_b_cell_clone e_CL_0000786)
+  evidence := []
+/-- A plasma cell secretes far more antibody than a B cell -/
+def aqa_3_2_4_7_zb : Statement where
+  id := "aqa-3.2.4-7.zb"
+  text := "A plasma cell secretes far more antibody than a B cell"
+  claim := .less e_CL_0000236 e_CL_0000786 e_BLN_antibody_secretion_rate
+  evidence := []
+/-- An antibody has a shape complementary to one antigen -/
+def aqa_3_2_4_7_zc : Statement where
+  id := "aqa-3.2.4-7.zc"
+  text := "An antibody has a shape complementary to one antigen"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_antibody e_BLN_comp_antigen
+  evidence := []
+/-- Monoclonal antibodies have a shape complementary to the same antigen -/
+def aqa_3_2_4_7_zd : Statement where
+  id := "aqa-3.2.4-7.zd"
+  text := "Monoclonal antibodies have a shape complementary to the same antigen"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_monoclonal_antibody e_BLN_comp_antigen
+  evidence := []
+/-- Antibodies are carried in tissue fluid -/
+def aqa_3_2_4_7_ze : Statement where
+  id := "aqa-3.2.4-7.ze"
+  text := "Antibodies are carried in tissue fluid"
+  claim := .rel Rel.locatedIn e_BLN_antibody e_UBERON_0000913
+  evidence := []
+/-- The humoral response works through antibodies -/
+def aqa_3_2_4_7_zf : Statement where
+  id := "aqa-3.2.4-7.zf"
+  text := "The humoral response works through antibodies"
+  claim := .rel ⟨.ro, 57, false⟩ e_GO_0019724 e_BLN_antibody
+  evidence := []
+/-- An antibody is a protein with a quaternary structure -/
+def aqa_3_2_4_8_f : Statement where
+  id := "aqa-3.2.4-8.f"
+  text := "An antibody is a protein with a quaternary structure"
+  claim := .rel Rel.isA e_BLN_antibody e_BLN_quaternary_protein
+  evidence := []
+/-- An antibody is a protein -/
+def aqa_3_2_4_8_g : Statement where
+  id := "aqa-3.2.4-8.g"
+  text := "An antibody is a protein"
+  claim := .rel Rel.isA e_BLN_antibody e_CHEBI_36080
+  evidence := []
+/-- Plasma cells make antibodies -/
+def aqa_3_2_4_8_h : Statement where
+  id := "aqa-3.2.4-8.h"
+  text := "Plasma cells make antibodies"
+  claim := .rel Rel.hasOutput (e_GO_0002377.inCtx { cellType := e_CL_0000786 }) e_BLN_antibody
+  evidence := []
+/-- An antibody is made of one or more antibody monomers -/
+def aqa_3_2_4_9_p : Statement where
+  id := "aqa-3.2.4-9.p"
+  text := "An antibody is made of one or more antibody monomers"
+  claim := .atLeast e_BLN_antibody e_BLN_antibody_monomer 1
+  evidence := []
+/-- An antibody monomer has four polypeptide chains -/
+def aqa_3_2_4_9_q : Statement where
+  id := "aqa-3.2.4-9.q"
+  text := "An antibody monomer has four polypeptide chains"
+  claim := .count e_BLN_antibody_monomer e_CHEBI_15841 4
+  evidence := []
+/-- Two of them are heavy chains -/
+def aqa_3_2_4_9_r : Statement where
+  id := "aqa-3.2.4-9.r"
+  text := "Two of them are heavy chains"
+  claim := .count e_BLN_antibody_monomer e_BLN_heavy_chain 2
+  evidence := []
+/-- Two of them are light chains -/
+def aqa_3_2_4_9_s : Statement where
+  id := "aqa-3.2.4-9.s"
+  text := "Two of them are light chains"
+  claim := .count e_BLN_antibody_monomer e_BLN_light_chain 2
+  evidence := []
+/-- The two heavy chains are identical -/
+def aqa_3_2_4_9_t : Statement where
+  id := "aqa-3.2.4-9.t"
+  text := "The two heavy chains are identical"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_heavy_chain.refine Rel.partOf e_BLN_antibody_monomer) e_BLN_identical_structure
+  evidence := []
+/-- The two light chains are identical -/
+def aqa_3_2_4_9_u : Statement where
+  id := "aqa-3.2.4-9.u"
+  text := "The two light chains are identical"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_light_chain.refine Rel.partOf e_BLN_antibody_monomer) e_BLN_identical_structure
+  evidence := []
+/-- An antibody monomer has a quaternary structure -/
+def aqa_3_2_4_9_v : Statement where
+  id := "aqa-3.2.4-9.v"
+  text := "An antibody monomer has a quaternary structure"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_antibody_monomer e_BLN_quaternary_structure
+  evidence := []
+/-- An antibody monomer is Y-shaped -/
+def aqa_3_2_4_9_w : Statement where
+  id := "aqa-3.2.4-9.w"
+  text := "An antibody monomer is Y-shaped"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_antibody_monomer e_BLN_y_shape
+  evidence := []
+/-- An antibody monomer has disulfide bridges -/
+def aqa_3_2_4_9_x : Statement where
+  id := "aqa-3.2.4-9.x"
+  text := "An antibody monomer has disulfide bridges"
+  claim := .rel Rel.hasPart e_BLN_antibody_monomer e_BLN_disulfide
+  evidence := []
+/-- Disulfide bridges hold the chains together in the Y shape -/
+def aqa_3_2_4_9_y : Statement where
+  id := "aqa-3.2.4-9.y"
+  text := "Disulfide bridges hold the chains together in the Y shape"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_y_shape e_BLN_disulfide
+  evidence := []
+/-- An antibody monomer has two arm tips -/
+def aqa_3_2_4_9_za : Statement where
+  id := "aqa-3.2.4-9.za"
+  text := "An antibody monomer has two arm tips"
+  claim := .count e_BLN_antibody_monomer e_BLN_arm_tip 2
+  evidence := []
+/-- The variable regions are at the tips of the arms -/
+def aqa_3_2_4_9_zb : Statement where
+  id := "aqa-3.2.4-9.zb"
+  text := "The variable regions are at the tips of the arms"
+  claim := .rel Rel.locatedIn e_BLN_variable_region e_BLN_arm_tip
+  evidence := []
+/-- An antibody monomer has two antigen-binding sites -/
+def aqa_3_2_4_9_zc : Statement where
+  id := "aqa-3.2.4-9.zc"
+  text := "An antibody monomer has two antigen-binding sites"
+  claim := .count e_BLN_antibody_monomer e_BLN_antigen_binding_site 2
+  evidence := []
+/-- The two binding sites are identical -/
+def aqa_3_2_4_9_zd : Statement where
+  id := "aqa-3.2.4-9.zd"
+  text := "The two binding sites are identical"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_antigen_binding_site.refine Rel.partOf e_BLN_antibody_monomer) e_BLN_identical_structure
+  evidence := []
+/-- The amino acid order of the variable region gives the binding site its complementary shape -/
+def aqa_3_2_4_9_ze : Statement where
+  id := "aqa-3.2.4-9.ze"
+  text := "The amino acid order of the variable region gives the binding site its complementary shape"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_comp_antigen e_BLN_aa_order
+  evidence := []
+/-- The constant region's amino acid order does not differ between antibodies of a class -/
+def aqa_3_2_4_9_zf : Statement where
+  id := "aqa-3.2.4-9.zf"
+  text := "The constant region's amino acid order does not differ between antibodies of a class"
+  claim := .notRel ⟨.ro, 2426, false⟩ e_BLN_class_constant_region e_BLN_aa_order
+  evidence := []
+/-- The constant region sets an antibody's class -/
+def aqa_3_2_4_9_zg : Statement where
+  id := "aqa-3.2.4-9.zg"
+  text := "The constant region sets an antibody's class"
+  claim := .rel ⟨.ro, 2508, false⟩ e_BLN_constant_region e_BLN_antibody_class
+  evidence := []
+/-- An antibody monomer has a hinge region -/
+def aqa_3_2_4_9_zh : Statement where
+  id := "aqa-3.2.4-9.zh"
+  text := "An antibody monomer has a hinge region"
+  claim := .rel Rel.hasPart e_BLN_antibody_monomer e_BLN_hinge_region
+  evidence := []
+/-- The hinge region is flexible -/
+def aqa_3_2_4_9_zi : Statement where
+  id := "aqa-3.2.4-9.zi"
+  text := "The hinge region is flexible"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_hinge_region e_BLN_flexible
+  evidence := []
+/-- The hinge lets the two binding sites bind antigens different distances apart -/
+def aqa_3_2_4_9_zj : Statement where
+  id := "aqa-3.2.4-9.zj"
+  text := "The hinge lets the two binding sites bind antigens different distances apart"
+  claim := .effect e_BLN_hinge_region .pos (.phenotype e_BLN_binding_span)
+  evidence := []
+/-- Plasma cells are differentiated B cells -/
+def aqa_3_2_4_11_v : Statement where
+  id := "aqa-3.2.4-11.v"
+  text := "Plasma cells are differentiated B cells"
+  claim := .rel Rel.hasOutput (e_GO_0030154.inCtx { cellType := e_CL_0000236 }) e_CL_0000786
+  evidence := []
+/-- At first exposure there are fewer B and T cells specific to the antigen -/
+def aqa_3_2_4_11_w : Statement where
+  id := "aqa-3.2.4-11.w"
+  text := "At first exposure there are fewer B and T cells specific to the antigen"
+  claim := .less e_GO_0090720 e_BLN_secondary_response e_BLN_specific_cell_number
+  evidence := []
+/-- Fewer specific cells make the response slower -/
+def aqa_3_2_4_11_x : Statement where
+  id := "aqa-3.2.4-11.x"
+  text := "Fewer specific cells make the response slower"
+  claim := .effect e_BLN_specific_cell_number .neg (.phenotype e_BLN_response_lag)
+  evidence := []
+/-- In the primary response antibody is made more slowly -/
+def aqa_3_2_4_11_y : Statement where
+  id := "aqa-3.2.4-11.y"
+  text := "In the primary response antibody is made more slowly"
+  claim := .less e_GO_0090720 e_BLN_secondary_response e_BLN_antibody_rate
+  evidence := []
+/-- A slow antibody response lets disease symptoms develop -/
+def aqa_3_2_4_11_za : Statement where
+  id := "aqa-3.2.4-11.za"
+  text := "A slow antibody response lets disease symptoms develop"
+  claim := .effect e_BLN_response_lag .pos (.phenotype e_BLN_disease_symptoms)
+  evidence := []
+/-- Symptoms of disease usually develop during a primary response -/
+def aqa_3_2_4_11_zb : Statement where
+  id := "aqa-3.2.4-11.zb"
+  text := "Symptoms of disease usually develop during a primary response"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_GO_0090720 e_BLN_disease_symptoms)
+  evidence := []
+/-- The secondary response gives fewer symptoms than the primary -/
+def aqa_3_2_4_11_zc : Statement where
+  id := "aqa-3.2.4-11.zc"
+  text := "The secondary response gives fewer symptoms than the primary"
+  claim := .less e_BLN_secondary_response e_GO_0090720 e_BLN_disease_symptoms
+  evidence := []
+/-- The secondary response destroys the pathogen -/
+def aqa_3_2_4_11_zd : Statement where
+  id := "aqa-3.2.4-11.zd"
+  text := "The secondary response destroys the pathogen"
+  claim := .effect e_BLN_secondary_response .neg (.amount e_BLN_pathogen)
+  evidence := []
+/-- More antibody sooner prevents symptoms -/
+def aqa_3_2_4_11_ze : Statement where
+  id := "aqa-3.2.4-11.ze"
+  text := "More antibody sooner prevents symptoms"
+  claim := .effect e_BLN_antibody_peak .neg (.phenotype e_BLN_disease_symptoms)
+  evidence := []
+/-- In the primary response plasma cells make antibody more slowly than in the secondary -/
+def aqa_3_2_4_11_zf : Statement where
+  id := "aqa-3.2.4-11.zf"
+  text := "In the primary response plasma cells make antibody more slowly than in the secondary"
+  claim := .less (e_GO_0002377.refine Rel.partOf e_GO_0090720) (e_GO_0002377.refine Rel.partOf e_BLN_secondary_response) e_BLN_antibody_rate
+  evidence := []
+/-- In the primary response plasma cells make less antibody than in the secondary -/
+def aqa_3_2_4_11_zg : Statement where
+  id := "aqa-3.2.4-11.zg"
+  text := "In the primary response plasma cells make less antibody than in the secondary"
+  claim := .less (e_GO_0002377.refine Rel.partOf e_GO_0090720) (e_GO_0002377.refine Rel.partOf e_BLN_secondary_response) e_BLN_antibody_peak
+  evidence := []
+/-- A plasma cell secretes large amounts of antibody -/
+def aqa_3_2_4_7_zg : Statement where
+  id := "aqa-3.2.4-7.zg"
+  text := "A plasma cell secretes large amounts of antibody"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000786 e_BLN_high_antibody_output
+  evidence := []
+/-- Cells of the B cell clone differentiate into plasma cells -/
+def aqa_3_2_4_7_zh : Statement where
+  id := "aqa-3.2.4-7.zh"
+  text := "Cells of the B cell clone differentiate into plasma cells"
+  claim := .rel Rel.hasOutput (e_GO_0030154.inCtx { cellType := e_BLN_b_cell_clone }) e_CL_0000786
+  evidence := []
+/-- In a secondary response the pathogen is usually killed before symptoms begin -/
+def aqa_3_2_4_11_zh : Statement where
+  id := "aqa-3.2.4-11.zh"
+  text := "In a secondary response the pathogen is usually killed before symptoms begin"
+  claim := .quant .most (.rel Rel.precedes (e_GO_0031640.refine Rel.partOf e_BLN_secondary_response) e_BLN_symptom_onset)
+  evidence := []
+/-- The cell-surface membrane contains phospholipids -/
+def aqa_3_2_1_1_1_a : Statement where
+  id := "aqa-3.2.1.1-1.a"
+  text := "The cell-surface membrane contains phospholipids"
+  claim := .rel Rel.hasPart e_GO_0005886 e_CHEBI_16247
+  evidence := []
+/-- The cell-surface membrane contains proteins -/
+def aqa_3_2_1_1_1_b : Statement where
+  id := "aqa-3.2.1.1-1.b"
+  text := "The cell-surface membrane contains proteins"
+  claim := .rel Rel.hasPart e_GO_0005886 e_CHEBI_36080
+  evidence := []
+/-- The bilayer of the cell-surface membrane is mainly phospholipid -/
+def aqa_3_2_1_1_1_c : Statement where
+  id := "aqa-3.2.1.1-1.c"
+  text := "The bilayer of the cell-surface membrane is mainly phospholipid"
+  claim := .rel ⟨.ro, 2473, false⟩ (e_BLN_lipid_bilayer.inCtx { component := e_GO_0005886 }) e_CHEBI_16247
+  evidence := []
+/-- The cell-surface membrane lets only some substances in or out -/
+def aqa_3_2_1_1_1_d : Statement where
+  id := "aqa-3.2.1.1-1.d"
+  text := "The cell-surface membrane lets only some substances in or out"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0005886 e_BLN_selective_permeability
+  evidence := []
+/-- A nucleus is bounded by a nuclear envelope -/
+def aqa_3_2_1_1_1_e : Statement where
+  id := "aqa-3.2.1.1-1.e"
+  text := "A nucleus is bounded by a nuclear envelope"
+  claim := .rel Rel.hasPart e_GO_0005634 e_GO_0005635
+  evidence := []
+/-- The nuclear envelope is two membranes -/
+def aqa_3_2_1_1_1_f : Statement where
+  id := "aqa-3.2.1.1-1.f"
+  text := "The nuclear envelope is two membranes"
+  claim := .count e_GO_0005635 e_GO_0016020 2
+  evidence := []
+/-- The nuclear envelope has pores -/
+def aqa_3_2_1_1_1_g : Statement where
+  id := "aqa-3.2.1.1-1.g"
+  text := "The nuclear envelope has pores"
+  claim := .rel Rel.hasPart e_GO_0005635 e_GO_0005643
+  evidence := []
+/-- A nucleolus lies inside a nucleus -/
+def aqa_3_2_1_1_1_h : Statement where
+  id := "aqa-3.2.1.1-1.h"
+  text := "A nucleolus lies inside a nucleus"
+  claim := .rel Rel.partOf e_GO_0005730 e_GO_0005634
+  evidence := []
+/-- The nucleolus makes ribosomal RNA -/
+def aqa_3_2_1_1_1_i : Statement where
+  id := "aqa-3.2.1.1-1.i"
+  text := "The nucleolus makes ribosomal RNA"
+  claim := .rel Rel.capableOf e_GO_0005730 e_GO_0009303
+  evidence := []
+/-- The nucleolus assembles ribosomes -/
+def aqa_3_2_1_1_1_j : Statement where
+  id := "aqa-3.2.1.1-1.j"
+  text := "The nucleolus assembles ribosomes"
+  claim := .rel Rel.capableOf e_GO_0005730 e_GO_0042254
+  evidence := []
+/-- A mitochondrion has an envelope -/
+def aqa_3_2_1_1_1_k : Statement where
+  id := "aqa-3.2.1.1-1.k"
+  text := "A mitochondrion has an envelope"
+  claim := .rel Rel.hasPart e_GO_0005739 e_GO_0005740
+  evidence := []
+/-- The mitochondrial envelope is two membranes -/
+def aqa_3_2_1_1_1_l : Statement where
+  id := "aqa-3.2.1.1-1.l"
+  text := "The mitochondrial envelope is two membranes"
+  claim := .count e_GO_0005740 e_GO_0016020 2
+  evidence := []
+/-- Cristae are folds of membrane -/
+def aqa_3_2_1_1_1_m : Statement where
+  id := "aqa-3.2.1.1-1.m"
+  text := "Cristae are folds of membrane"
+  claim := .rel Rel.isA e_GO_0030061 e_BLN_membrane_fold
+  evidence := []
+/-- The inner membrane encloses the matrix -/
+def aqa_3_2_1_1_1_n : Statement where
+  id := "aqa-3.2.1.1-1.n"
+  text := "The inner membrane encloses the matrix"
+  claim := .rel Rel.surroundedBy e_GO_0005759 e_GO_0005743
+  evidence := []
+/-- Mitochondria carry out aerobic respiration -/
+def aqa_3_2_1_1_1_o : Statement where
+  id := "aqa-3.2.1.1-1.o"
+  text := "Mitochondria carry out aerobic respiration"
+  claim := .rel Rel.capableOf e_GO_0005739 e_GO_0009060
+  evidence := []
+/-- Aerobic respiration yields ATP -/
+def aqa_3_2_1_1_1_p : Statement where
+  id := "aqa-3.2.1.1-1.p"
+  text := "Aerobic respiration yields ATP"
+  claim := .rel Rel.hasOutput e_GO_0009060 e_CHEBI_15422
+  evidence := []
+/-- A chloroplast has an envelope -/
+def aqa_3_2_1_1_1_q : Statement where
+  id := "aqa-3.2.1.1-1.q"
+  text := "A chloroplast has an envelope"
+  claim := .rel Rel.hasPart e_GO_0009507 e_GO_0009941
+  evidence := []
+/-- The chloroplast envelope is two membranes -/
+def aqa_3_2_1_1_1_r : Statement where
+  id := "aqa-3.2.1.1-1.r"
+  text := "The chloroplast envelope is two membranes"
+  claim := .count e_GO_0009941 e_GO_0016020 2
+  evidence := []
+/-- Chloroplasts usually contain grana (some C4 bundle-sheath and algal ones lack them) -/
+def aqa_3_2_1_1_1_s : Statement where
+  id := "aqa-3.2.1.1-1.s"
+  text := "Chloroplasts usually contain grana (some C4 bundle-sheath and algal ones lack them)"
+  claim := .quant .most (.rel Rel.hasPart e_GO_0009507 e_GO_0009542)
+  evidence := []
+/-- A granum is a stack -/
+def aqa_3_2_1_1_1_t : Statement where
+  id := "aqa-3.2.1.1-1.t"
+  text := "A granum is a stack"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0009542 e_BLN_stacked_form
+  evidence := []
+/-- Each granum holds several thylakoids -/
+def aqa_3_2_1_1_1_u : Statement where
+  id := "aqa-3.2.1.1-1.u"
+  text := "Each granum holds several thylakoids"
+  claim := .atLeast e_GO_0009542 e_GO_0009534 2
+  evidence := []
+/-- The stroma is a fluid -/
+def aqa_3_2_1_1_1_v : Statement where
+  id := "aqa-3.2.1.1-1.v"
+  text := "The stroma is a fluid"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0009570 e_BLN_fluid_state
+  evidence := []
+/-- Chloroplasts carry out photosynthesis -/
+def aqa_3_2_1_1_1_w : Statement where
+  id := "aqa-3.2.1.1-1.w"
+  text := "Chloroplasts carry out photosynthesis"
+  claim := .rel Rel.capableOf e_GO_0009507 e_GO_0015979
+  evidence := []
+/-- Some plant cells have chloroplasts -/
+def aqa_3_2_1_1_1_x : Statement where
+  id := "aqa-3.2.1.1-1.x"
+  text := "Some plant cells have chloroplasts"
+  claim := .quant .some (.rel Rel.hasPart e_PO_0009002 e_GO_0009507)
+  evidence := []
+/-- Some algal cells have chloroplasts -/
+def aqa_3_2_1_1_1_y : Statement where
+  id := "aqa-3.2.1.1-1.y"
+  text := "Some algal cells have chloroplasts"
+  claim := .quant .some (.rel Rel.hasPart (e_CL_0000255.inCtx { taxon := e_BLN_algae }) e_GO_0009507)
+  evidence := []
+/-- The Golgi is built of cisternae -/
+def aqa_3_2_1_1_1_za : Statement where
+  id := "aqa-3.2.1.1-1.za"
+  text := "The Golgi is built of cisternae"
+  claim := .rel Rel.hasPart e_GO_0005794 e_GO_0031985
+  evidence := []
+/-- Each cisterna is a flat sac -/
+def aqa_3_2_1_1_1_zb : Statement where
+  id := "aqa-3.2.1.1-1.zb"
+  text := "Each cisterna is a flat sac"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0031985 e_PATO_0002254
+  evidence := []
+/-- In animal cells the Golgi cisternae are piled in a stack -/
+def aqa_3_2_1_1_1_zc : Statement where
+  id := "aqa-3.2.1.1-1.zc"
+  text := "In animal cells the Golgi cisternae are piled in a stack"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0005794.inCtx { cellType := e_CL_0000548 }) e_BLN_stacked_form
+  evidence := []
+/-- In plant cells the Golgi cisternae are piled in a stack -/
+def aqa_3_2_1_1_1_zd : Statement where
+  id := "aqa-3.2.1.1-1.zd"
+  text := "In plant cells the Golgi cisternae are piled in a stack"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0005794.inCtx { cellType := e_PO_0009002 }) e_BLN_stacked_form
+  evidence := []
+/-- The Golgi modifies proteins -/
+def aqa_3_2_1_1_1_ze : Statement where
+  id := "aqa-3.2.1.1-1.ze"
+  text := "The Golgi modifies proteins"
+  claim := .rel Rel.capableOf e_GO_0005794 e_GO_0036211
+  evidence := []
+/-- The Golgi modifies lipids -/
+def aqa_3_2_1_1_1_zf : Statement where
+  id := "aqa-3.2.1.1-1.zf"
+  text := "The Golgi modifies lipids"
+  claim := .rel Rel.capableOf e_GO_0005794 e_GO_0030258
+  evidence := []
+/-- The Golgi packs its products into vesicles -/
+def aqa_3_2_1_1_1_zg : Statement where
+  id := "aqa-3.2.1.1-1.zg"
+  text := "The Golgi packs its products into vesicles"
+  claim := .rel Rel.capableOf e_GO_0005794 e_BLN_vesicle_packaging
+  evidence := []
+/-- Most Golgi vesicles bud off the Golgi -/
+def aqa_3_2_1_1_1_zh : Statement where
+  id := "aqa-3.2.1.1-1.zh"
+  text := "Most Golgi vesicles bud off the Golgi"
+  claim := .quant .most (.rel ⟨.ro, 1000, false⟩ e_GO_0005798 e_GO_0005794)
+  evidence := []
+/-- Lysosomes come from the Golgi -/
+def aqa_3_2_1_1_1_zi : Statement where
+  id := "aqa-3.2.1.1-1.zi"
+  text := "Lysosomes come from the Golgi"
+  claim := .rel ⟨.ro, 1000, false⟩ e_GO_0005764 e_GO_0005794
+  evidence := []
+/-- Some Golgi vesicles release their contents from the cell -/
+def aqa_3_2_1_1_1_zj : Statement where
+  id := "aqa-3.2.1.1-1.zj"
+  text := "Some Golgi vesicles release their contents from the cell"
+  claim := .quant .some (.rel ⟨.ro, 56, false⟩ e_GO_0005798 e_GO_0006887)
+  evidence := []
+/-- A lysosome is enclosed by a membrane -/
+def aqa_3_2_1_1_1_zk : Statement where
+  id := "aqa-3.2.1.1-1.zk"
+  text := "A lysosome is enclosed by a membrane"
+  claim := .rel Rel.isA e_GO_0005764 e_GO_0043227
+  evidence := []
+/-- Lysosomes hold hydrolytic enzymes -/
+def aqa_3_2_1_1_1_zl : Statement where
+  id := "aqa-3.2.1.1-1.zl"
+  text := "Lysosomes hold hydrolytic enzymes"
+  claim := .rel Rel.hasPart e_GO_0005764 (e_BLN_enzyme.refine Rel.capableOf e_BLN_hydrolysis)
+  evidence := []
+/-- Lysosomes digest material within the cell -/
+def aqa_3_2_1_1_1_zm : Statement where
+  id := "aqa-3.2.1.1-1.zm"
+  text := "Lysosomes digest material within the cell"
+  claim := .rel Rel.capableOf e_GO_0005764 e_BLN_intracellular_digestion
+  evidence := []
+/-- That digestion involves the lysosome releasing its enzymes -/
+def aqa_3_2_1_1_1_zn : Statement where
+  id := "aqa-3.2.1.1-1.zn"
+  text := "That digestion involves the lysosome releasing its enzymes"
+  claim := .rel Rel.hasPart e_BLN_intracellular_digestion e_BLN_lysosomal_enzyme_release
+  evidence := []
+/-- What is digested can be a pathogen -/
+def aqa_3_2_1_1_1_zo : Statement where
+  id := "aqa-3.2.1.1-1.zo"
+  text := "What is digested can be a pathogen"
+  claim := .quant .some (.rel Rel.hasInput e_BLN_intracellular_digestion e_BLN_pathogen)
+  evidence := []
+/-- What is digested can be an old organelle -/
+def aqa_3_2_1_1_1_zp : Statement where
+  id := "aqa-3.2.1.1-1.zp"
+  text := "What is digested can be an old organelle"
+  claim := .quant .some (.rel Rel.hasInput e_BLN_intracellular_digestion e_BLN_worn_organelle)
+  evidence := []
+/-- What is digested can be material the cell took in -/
+def aqa_3_2_1_1_1_zq : Statement where
+  id := "aqa-3.2.1.1-1.zq"
+  text := "What is digested can be material the cell took in"
+  claim := .quant .some (.rel Rel.hasInput e_BLN_intracellular_digestion e_BLN_engulfed_material)
+  evidence := []
+/-- Some ribosomes lie free in the cytosol -/
+def aqa_3_2_1_1_1_zr : Statement where
+  id := "aqa-3.2.1.1-1.zr"
+  text := "Some ribosomes lie free in the cytosol"
+  claim := .quant .some (.rel Rel.locatedIn e_GO_0005840 e_GO_0005829)
+  evidence := []
+/-- Ribosomes make proteins -/
+def aqa_3_2_1_1_1_zs : Statement where
+  id := "aqa-3.2.1.1-1.zs"
+  text := "Ribosomes make proteins"
+  claim := .rel Rel.capableOf e_GO_0005840 e_GO_0006412
+  evidence := []
+/-- Translation produces protein -/
+def aqa_3_2_1_1_1_zt : Statement where
+  id := "aqa-3.2.1.1-1.zt"
+  text := "Translation produces protein"
+  claim := .rel ⟨.ro, 2587, false⟩ e_GO_0006412 e_CHEBI_36080
+  evidence := []
+/-- Rough ER folds proteins -/
+def aqa_3_2_1_1_1_zu : Statement where
+  id := "aqa-3.2.1.1-1.zu"
+  text := "Rough ER folds proteins"
+  claim := .rel Rel.capableOf e_GO_0005791 e_GO_0006457
+  evidence := []
+/-- Rough ER moves proteins on -/
+def aqa_3_2_1_1_1_zv : Statement where
+  id := "aqa-3.2.1.1-1.zv"
+  text := "Rough ER moves proteins on"
+  claim := .rel Rel.capableOf e_GO_0005791 e_GO_0015031
+  evidence := []
+/-- Some protein synthesis happens on rough ER -/
+def aqa_3_2_1_1_1_zw : Statement where
+  id := "aqa-3.2.1.1-1.zw"
+  text := "Some protein synthesis happens on rough ER"
+  claim := .quant .some (.rel Rel.occursIn e_GO_0006412 e_GO_0005791)
+  evidence := []
+/-- Plant cell walls contain cellulose -/
+def aqa_3_2_1_1_1_zx : Statement where
+  id := "aqa-3.2.1.1-1.zx"
+  text := "Plant cell walls contain cellulose"
+  claim := .rel Rel.hasPart e_GO_0009505 e_CHEBI_18246
+  evidence := []
+/-- Fungal cells usually have a fungal-type wall (chytrid zoospores lack one) -/
+def aqa_3_2_1_1_1_zy : Statement where
+  id := "aqa-3.2.1.1-1.zy"
+  text := "Fungal cells usually have a fungal-type wall (chytrid zoospores lack one)"
+  claim := .quant .most (.rel Rel.hasPart (e_CL_0000000.inCtx { taxon := e_NCBITaxon_4751 }) e_GO_0009277)
+  evidence := []
+/-- Fungal walls contain chitin -/
+def aqa_3_2_1_1_1_zz : Statement where
+  id := "aqa-3.2.1.1-1.zz"
+  text := "Fungal walls contain chitin"
+  claim := .rel Rel.hasPart e_GO_0009277 e_CHEBI_17029
+  evidence := []
+/-- Most algal cells have a wall -/
+def aqa_3_2_1_1_1_zza : Statement where
+  id := "aqa-3.2.1.1-1.zza"
+  text := "Most algal cells have a wall"
+  claim := .quant .most (.rel Rel.hasPart (e_CL_0000000.inCtx { taxon := e_BLN_algae }) e_GO_0005618)
+  evidence := []
+/-- Most algal walls contain cellulose -/
+def aqa_3_2_1_1_1_zzb : Statement where
+  id := "aqa-3.2.1.1-1.zzb"
+  text := "Most algal walls contain cellulose"
+  claim := .quant .most (.rel Rel.hasPart (e_GO_0005618.inCtx { taxon := e_BLN_algae }) e_CHEBI_18246)
+  evidence := []
+/-- A cell wall gives the cell support -/
+def aqa_3_2_1_1_1_zzc : Statement where
+  id := "aqa-3.2.1.1-1.zzc"
+  text := "A cell wall gives the cell support"
+  claim := .effect e_GO_0005618 .pos (.phenotype e_BLN_cell_support)
+  evidence := []
+/-- The plant-type vacuole is found in plant cells -/
+def aqa_3_2_1_1_1_zzd : Statement where
+  id := "aqa-3.2.1.1-1.zzd"
+  text := "The plant-type vacuole is found in plant cells"
+  claim := .rel Rel.partOf e_GO_0000325 e_PO_0009002
+  evidence := []
+/-- The vacuole is filled with sap -/
+def aqa_3_2_1_1_1_zze : Statement where
+  id := "aqa-3.2.1.1-1.zze"
+  text := "The vacuole is filled with sap"
+  claim := .rel Rel.hasPart e_GO_0000325 e_BLN_cell_sap
+  evidence := []
+/-- The vacuole keeps the plant cell turgid -/
+def aqa_3_2_1_1_1_zzf : Statement where
+  id := "aqa-3.2.1.1-1.zzf"
+  text := "The vacuole keeps the plant cell turgid"
+  claim := .effect e_GO_0000325 .pos (.phenotype (e_PATO_0001620.inCtx { cellType := e_PO_0009002 }))
+  evidence := []
+/-- As a cell specialises it gains more of the organelles its job needs -/
+def aqa_3_2_1_1_3_a : Statement where
+  id := "aqa-3.2.1.1-3.a"
+  text := "As a cell specialises it gains more of the organelles its job needs"
+  claim := .effect e_GO_0030154 .pos (.amount e_BLN_function_organelle)
+  evidence := []
+/-- Muscle cells need a lot of energy -/
+def aqa_3_2_1_1_3_b : Statement where
+  id := "aqa-3.2.1.1-3.b"
+  text := "Muscle cells need a lot of energy"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000187 e_BLN_high_energy_demand
+  evidence := []
+/-- Sperm need a lot of energy -/
+def aqa_3_2_1_1_3_c : Statement where
+  id := "aqa-3.2.1.1-3.c"
+  text := "Sperm need a lot of energy"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000019 e_BLN_high_energy_demand
+  evidence := []
+/-- Muscle cells are packed with mitochondria -/
+def aqa_3_2_1_1_3_d : Statement where
+  id := "aqa-3.2.1.1-3.d"
+  text := "Muscle cells are packed with mitochondria"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000187 e_BLN_many_mitochondria
+  evidence := []
+/-- Sperm are packed with mitochondria -/
+def aqa_3_2_1_1_3_e : Statement where
+  id := "aqa-3.2.1.1-3.e"
+  text := "Sperm are packed with mitochondria"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000019 e_BLN_many_mitochondria
+  evidence := []
+/-- Energy-hungry cells have plenty of mitochondria -/
+def aqa_3_2_1_1_3_f : Statement where
+  id := "aqa-3.2.1.1-3.f"
+  text := "Energy-hungry cells have plenty of mitochondria"
+  claim := .rel ⟨.ro, 53, false⟩ (e_CL_0000000.refine ⟨.ro, 53, false⟩ e_BLN_high_energy_demand) e_BLN_many_mitochondria
+  evidence := []
+/-- Pancreatic acinar cells secrete protein -/
+def aqa_3_2_1_1_3_g : Statement where
+  id := "aqa-3.2.1.1-3.g"
+  text := "Pancreatic acinar cells secrete protein"
+  claim := .rel Rel.capableOf e_CL_0002064 e_GO_0009306
+  evidence := []
+/-- What acinar cells secrete is enzyme -/
+def aqa_3_2_1_1_3_h : Statement where
+  id := "aqa-3.2.1.1-3.h"
+  text := "What acinar cells secrete is enzyme"
+  claim := .rel ⟨.ro, 2020, false⟩ (e_GO_0009306.inCtx { cellType := e_CL_0002064 }) e_BLN_enzyme
+  evidence := []
+/-- Acinar cells have a lot of rough ER -/
+def aqa_3_2_1_1_3_i : Statement where
+  id := "aqa-3.2.1.1-3.i"
+  text := "Acinar cells have a lot of rough ER"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0005791.inCtx { cellType := e_CL_0002064 }) e_BLN_extensive_amount
+  evidence := []
+/-- Acinar cells have a lot of Golgi -/
+def aqa_3_2_1_1_3_j : Statement where
+  id := "aqa-3.2.1.1-3.j"
+  text := "Acinar cells have a lot of Golgi"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0005794.inCtx { cellType := e_CL_0002064 }) e_BLN_extensive_amount
+  evidence := []
+/-- Enterocytes are gut-lining epithelial cells -/
+def aqa_3_2_1_1_3_k : Statement where
+  id := "aqa-3.2.1.1-3.k"
+  text := "Enterocytes are gut-lining epithelial cells"
+  claim := .rel Rel.isA e_CL_0000584 e_CL_0002563
+  evidence := []
+/-- Enterocytes of the small intestine bear microvilli -/
+def aqa_3_2_1_1_3_l : Statement where
+  id := "aqa-3.2.1.1-3.l"
+  text := "Enterocytes of the small intestine bear microvilli"
+  claim := .rel Rel.hasPart (e_CL_0000584.inCtx { anatomy := e_UBERON_0002108 }) e_GO_0005902
+  evidence := []
+/-- A microvillus is a fold of membrane -/
+def aqa_3_2_1_1_3_m : Statement where
+  id := "aqa-3.2.1.1-3.m"
+  text := "A microvillus is a fold of membrane"
+  claim := .rel Rel.isA e_GO_0005902 e_BLN_membrane_fold
+  evidence := []
+/-- Microvilli are made of cell-surface membrane -/
+def aqa_3_2_1_1_3_n : Statement where
+  id := "aqa-3.2.1.1-3.n"
+  text := "Microvilli are made of cell-surface membrane"
+  claim := .rel Rel.hasPart e_GO_0005902 e_GO_0005886
+  evidence := []
+/-- Microvilli speed absorption by enlarging membrane area -/
+def aqa_3_2_1_1_3_o : Statement where
+  id := "aqa-3.2.1.1-3.o"
+  text := "Microvilli speed absorption by enlarging membrane area"
+  claim := .mediatedBy e_GO_0005902 .pos (.process e_GO_0050892) (.phenotype (e_PATO_0001323.inCtx { component := e_GO_0005886 }))
+  evidence := []
+/-- Palisade cells are packed with chloroplasts -/
+def aqa_3_2_1_1_3_p : Statement where
+  id := "aqa-3.2.1.1-3.p"
+  text := "Palisade cells are packed with chloroplasts"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_palisade_cell e_BLN_many_chloroplasts
+  evidence := []
+/-- Chloroplasts absorb light -/
+def aqa_3_2_1_1_3_q : Statement where
+  id := "aqa-3.2.1.1-3.q"
+  text := "Chloroplasts absorb light"
+  claim := .rel Rel.capableOf e_GO_0009507 e_GO_0016037
+  evidence := []
+/-- Light absorption is a step of photosynthesis -/
+def aqa_3_2_1_1_3_r : Statement where
+  id := "aqa-3.2.1.1-3.r"
+  text := "Light absorption is a step of photosynthesis"
+  claim := .rel Rel.hasPart e_GO_0015979 e_GO_0016037
+  evidence := []
+/-- Phagocytes are packed with lysosomes -/
+def aqa_3_2_1_1_3_s : Statement where
+  id := "aqa-3.2.1.1-3.s"
+  text := "Phagocytes are packed with lysosomes"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000234 e_BLN_many_lysosomes
+  evidence := []
+/-- Phagocytes have lysosomes -/
+def aqa_3_2_1_1_3_t : Statement where
+  id := "aqa-3.2.1.1-3.t"
+  text := "Phagocytes have lysosomes"
+  claim := .rel Rel.hasPart e_CL_0000234 e_GO_0005764
+  evidence := []
+/-- A phagocyte digests what it has engulfed -/
+def aqa_3_2_1_1_3_u : Statement where
+  id := "aqa-3.2.1.1-3.u"
+  text := "A phagocyte digests what it has engulfed"
+  claim := .rel Rel.precedes (e_GO_0006909.inCtx { cellType := e_CL_0000234 }) (e_BLN_intracellular_digestion.inCtx { cellType := e_CL_0000234 })
+  evidence := []
+/-- A light microscope contains glass lenses -/
+def aqa_3_2_1_3_1_a : Statement where
+  id := "aqa-3.2.1.3-1.a"
+  text := "A light microscope contains glass lenses"
+  claim := .rel Rel.hasPart e_BLN_optical_microscope e_BLN_glass_lens
+  evidence := []
+/-- Glass lenses bring light to a focus -/
+def aqa_3_2_1_3_1_b : Statement where
+  id := "aqa-3.2.1.3-1.b"
+  text := "Glass lenses bring light to a focus"
+  claim := .rel Rel.capableOf e_BLN_glass_lens e_BLN_light_focusing
+  evidence := []
+/-- Electrons have a far shorter wavelength than visible light -/
+def aqa_3_2_1_3_1_c : Statement where
+  id := "aqa-3.2.1.3-1.c"
+  text := "Electrons have a far shorter wavelength than visible light"
+  claim := .less e_BLN_electron_beam e_BLN_visible_light e_PATO_0001242
+  evidence := []
+/-- The longer the wavelength a microscope uses, the poorer its resolving power -/
+def aqa_3_2_1_3_1_d : Statement where
+  id := "aqa-3.2.1.3-1.d"
+  text := "The longer the wavelength a microscope uses, the poorer its resolving power"
+  claim := .effect e_BLN_imaging_wavelength .neg (.phenotype e_BLN_resolving_power)
+  evidence := []
+/-- How finely a light microscope resolves is set by the wavelength of light -/
+def aqa_3_2_1_3_1_e : Statement where
+  id := "aqa-3.2.1.3-1.e"
+  text := "How finely a light microscope resolves is set by the wavelength of light"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_optical_resolving_power e_BLN_light_wavelength
+  evidence := []
+/-- The closer two points can be and still look separate, the greater the resolving power -/
+def aqa_3_2_1_3_1_f : Statement where
+  id := "aqa-3.2.1.3-1.f"
+  text := "The closer two points can be and still look separate, the greater the resolving power"
+  claim := .effect e_BLN_min_separable_distance .neg (.phenotype e_BLN_resolving_power)
+  evidence := []
+/-- A light microscope can separate points about 0.2 micrometres apart, no closer -/
+def aqa_3_2_1_3_1_g : Statement where
+  id := "aqa-3.2.1.3-1.g"
+  text := "A light microscope can separate points about 0.2 micrometres apart, no closer"
+  claim := .measure e_BLN_optical_microscope e_BLN_min_separable_distance (1/5) (1/5) "µm"
+  evidence := []
+/-- A light microscope can be used on living specimens -/
+def aqa_3_2_1_3_1_h : Statement where
+  id := "aqa-3.2.1.3-1.h"
+  text := "A light microscope can be used on living specimens"
+  claim := .rel Rel.capableOf e_BLN_optical_microscope e_BLN_live_imaging
+  evidence := []
+/-- A light microscope gives a coloured image -/
+def aqa_3_2_1_3_1_i : Statement where
+  id := "aqa-3.2.1.3-1.i"
+  text := "A light microscope gives a coloured image"
+  claim := .rel Rel.capableOf e_BLN_optical_microscope e_BLN_colour_imaging
+  evidence := []
+/-- A light microscope cannot pick out ribosomes -/
+def aqa_3_2_1_3_1_j : Statement where
+  id := "aqa-3.2.1.3-1.j"
+  text := "A light microscope cannot pick out ribosomes"
+  claim := .notRel Rel.capableOf e_BLN_optical_microscope e_BLN_ribosome_resolving
+  evidence := []
+/-- A transmission electron microscope can pick out ribosomes -/
+def aqa_3_2_1_3_1_k : Statement where
+  id := "aqa-3.2.1.3-1.k"
+  text := "A transmission electron microscope can pick out ribosomes"
+  claim := .rel Rel.capableOf e_BLN_transmission_em e_BLN_ribosome_resolving
+  evidence := []
+/-- A TEM is one kind of electron microscope -/
+def aqa_3_2_1_3_1_l : Statement where
+  id := "aqa-3.2.1.3-1.l"
+  text := "A TEM is one kind of electron microscope"
+  claim := .rel Rel.isA e_BLN_transmission_em e_BLN_electron_microscope
+  evidence := []
+/-- An SEM is one kind of electron microscope -/
+def aqa_3_2_1_3_1_m : Statement where
+  id := "aqa-3.2.1.3-1.m"
+  text := "An SEM is one kind of electron microscope"
+  claim := .rel Rel.isA e_BLN_scanning_em e_BLN_electron_microscope
+  evidence := []
+/-- An electron microscope contains electromagnets -/
+def aqa_3_2_1_3_1_n : Statement where
+  id := "aqa-3.2.1.3-1.n"
+  text := "An electron microscope contains electromagnets"
+  claim := .rel Rel.hasPart e_BLN_electron_microscope e_BLN_electromagnet
+  evidence := []
+/-- The electromagnets in an electron microscope bring the electron beam to a focus -/
+def aqa_3_2_1_3_1_o : Statement where
+  id := "aqa-3.2.1.3-1.o"
+  text := "The electromagnets in an electron microscope bring the electron beam to a focus"
+  claim := .rel Rel.capableOf (e_BLN_electromagnet.refine Rel.partOf e_BLN_electron_microscope) e_BLN_electron_focusing
+  evidence := []
+/-- Electron microscopes resolve finer detail than light microscopes -/
+def aqa_3_2_1_3_1_p : Statement where
+  id := "aqa-3.2.1.3-1.p"
+  text := "Electron microscopes resolve finer detail than light microscopes"
+  claim := .less e_BLN_optical_microscope e_BLN_electron_microscope e_BLN_resolving_power
+  evidence := []
+/-- A TEM sends its electron beam through the specimen -/
+def aqa_3_2_1_3_1_q : Statement where
+  id := "aqa-3.2.1.3-1.q"
+  text := "A TEM sends its electron beam through the specimen"
+  claim := .rel Rel.capableOf e_BLN_transmission_em e_BLN_electron_transmission
+  evidence := []
+/-- The beam passes through the TEM specimen -/
+def aqa_3_2_1_3_1_r : Statement where
+  id := "aqa-3.2.1.3-1.r"
+  text := "The beam passes through the TEM specimen"
+  claim := .rel Rel.hasInput e_BLN_electron_transmission e_BLN_tem_specimen
+  evidence := []
+/-- A TEM specimen has to be cut very thin -/
+def aqa_3_2_1_3_1_s : Statement where
+  id := "aqa-3.2.1.3-1.s"
+  text := "A TEM specimen has to be cut very thin"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_tem_specimen e_BLN_very_thin
+  evidence := []
+/-- Denser regions of a specimen soak up more electrons -/
+def aqa_3_2_1_3_1_t : Statement where
+  id := "aqa-3.2.1.3-1.t"
+  text := "Denser regions of a specimen soak up more electrons"
+  claim := .effect e_BLN_specimen_density .pos (.process e_BLN_electron_absorption)
+  evidence := []
+/-- Regions that soak up more electrons show up darker in the micrograph -/
+def aqa_3_2_1_3_1_u : Statement where
+  id := "aqa-3.2.1.3-1.u"
+  text := "Regions that soak up more electrons show up darker in the micrograph"
+  claim := .effect e_BLN_electron_absorption .pos (.phenotype e_BLN_image_darkness)
+  evidence := []
+/-- Sending electrons through the specimen yields a 2D picture of what lies inside it -/
+def aqa_3_2_1_3_1_v : Statement where
+  id := "aqa-3.2.1.3-1.v"
+  text := "Sending electrons through the specimen yields a 2D picture of what lies inside it"
+  claim := .rel Rel.hasOutput e_BLN_electron_transmission e_BLN_flat_internal_image
+  evidence := []
+/-- How much detail a TEM shows in practice hinges on how the specimen was prepared -/
+def aqa_3_2_1_3_1_w : Statement where
+  id := "aqa-3.2.1.3-1.w"
+  text := "How much detail a TEM shows in practice hinges on how the specimen was prepared"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_tem_practical_resolution e_BLN_specimen_preparation
+  evidence := []
+/-- An SEM sweeps its electron beam over the specimen surface -/
+def aqa_3_2_1_3_1_x : Statement where
+  id := "aqa-3.2.1.3-1.x"
+  text := "An SEM sweeps its electron beam over the specimen surface"
+  claim := .rel Rel.capableOf e_BLN_scanning_em e_BLN_beam_scanning
+  evidence := []
+/-- An SEM gathers the electrons bounced off the surface -/
+def aqa_3_2_1_3_1_y : Statement where
+  id := "aqa-3.2.1.3-1.y"
+  text := "An SEM gathers the electrons bounced off the surface"
+  claim := .rel Rel.capableOf e_BLN_scanning_em e_BLN_scattered_electron_collection
+  evidence := []
+/-- Gathering those electrons builds a 3D picture of the surface -/
+def aqa_3_2_1_3_1_za : Statement where
+  id := "aqa-3.2.1.3-1.za"
+  text := "Gathering those electrons builds a 3D picture of the surface"
+  claim := .rel Rel.hasOutput e_BLN_scattered_electron_collection e_BLN_surface_3d_image
+  evidence := []
+/-- An SEM resolves less fine detail than a TEM -/
+def aqa_3_2_1_3_1_zb : Statement where
+  id := "aqa-3.2.1.3-1.zb"
+  text := "An SEM resolves less fine detail than a TEM"
+  claim := .less e_BLN_scanning_em e_BLN_transmission_em e_BLN_resolving_power
+  evidence := []
+/-- In an electron microscope the specimen sits in a vacuum -/
+def aqa_3_2_1_3_1_zc : Statement where
+  id := "aqa-3.2.1.3-1.zc"
+  text := "In an electron microscope the specimen sits in a vacuum"
+  claim := .rel Rel.surroundedBy e_BLN_em_specimen e_BLN_vacuum
+  evidence := []
+/-- Electron microscope specimens are dead -/
+def aqa_3_2_1_3_1_zd : Statement where
+  id := "aqa-3.2.1.3-1.zd"
+  text := "Electron microscope specimens are dead"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_em_specimen e_PATO_0001422
+  evidence := []
+/-- No electron microscope specimen is alive -/
+def aqa_3_2_1_3_1_ze : Statement where
+  id := "aqa-3.2.1.3-1.ze"
+  text := "No electron microscope specimen is alive"
+  claim := .notRel ⟨.ro, 53, false⟩ e_BLN_em_specimen e_PATO_0001421
+  evidence := []
+/-- A stage micrometer is a slide -/
+def aqa_3_2_1_3_2_a : Statement where
+  id := "aqa-3.2.1.3-2.a"
+  text := "A stage micrometer is a slide"
+  claim := .rel Rel.isA e_BLN_stage_micrometer e_BLN_microscope_slide
+  evidence := []
+/-- A stage micrometer carries a scale whose divisions have a known length -/
+def aqa_3_2_1_3_2_b : Statement where
+  id := "aqa-3.2.1.3-2.b"
+  text := "A stage micrometer carries a scale whose divisions have a known length"
+  claim := .rel Rel.hasPart e_BLN_stage_micrometer e_BLN_known_scale
+  evidence := []
+/-- Calibration uses the eyepiece graticule -/
+def aqa_3_2_1_3_2_c : Statement where
+  id := "aqa-3.2.1.3-2.c"
+  text := "Calibration uses the eyepiece graticule"
+  claim := .rel Rel.hasInput e_BLN_graticule_calibration e_BLN_eyepiece_graticule
+  evidence := []
+/-- Calibration lines the graticule up against a stage micrometer -/
+def aqa_3_2_1_3_2_d : Statement where
+  id := "aqa-3.2.1.3-2.d"
+  text := "Calibration lines the graticule up against a stage micrometer"
+  claim := .rel Rel.hasInput e_BLN_graticule_calibration e_BLN_stage_micrometer
+  evidence := []
+/-- Calibration gives the true length that one graticule division stands for -/
+def aqa_3_2_1_3_2_e : Statement where
+  id := "aqa-3.2.1.3-2.e"
+  text := "Calibration gives the true length that one graticule division stands for"
+  claim := .rel Rel.hasOutput e_BLN_graticule_calibration e_BLN_graticule_division_length
+  evidence := []
+/-- Which objective lens is in place sets what one division is worth -/
+def aqa_3_2_1_3_2_f : Statement where
+  id := "aqa-3.2.1.3-2.f"
+  text := "Which objective lens is in place sets what one division is worth"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_graticule_division_length e_BLN_objective_lens
+  evidence := []
+/-- At higher magnification one division stands for a shorter real length -/
+def aqa_3_2_1_3_2_g : Statement where
+  id := "aqa-3.2.1.3-2.g"
+  text := "At higher magnification one division stands for a shorter real length"
+  claim := .effect e_BLN_magnification .neg (.phenotype e_BLN_graticule_division_length)
+  evidence := []
+/-- Swapping to another objective lens is followed by calibrating the graticule again -/
+def aqa_3_2_1_3_2_h : Statement where
+  id := "aqa-3.2.1.3-2.h"
+  text := "Swapping to another objective lens is followed by calibrating the graticule again"
+  claim := .rel Rel.precedes e_BLN_objective_change e_BLN_graticule_calibration
+  evidence := []
+/-- An object's true size is the divisions it covers times what one division is worth -/
+def aqa_3_2_1_3_2_i : Statement where
+  id := "aqa-3.2.1.3-2.i"
+  text := "An object's true size is the divisions it covers times what one division is worth"
+  claim := .rel Rel.isA e_BLN_graticule_measured_size e_BLN_divisions_times_length
+  evidence := []
+/-- Magnification is image size over real size -/
+def aqa_3_2_1_3_2_j : Statement where
+  id := "aqa-3.2.1.3-2.j"
+  text := "Magnification is image size over real size"
+  claim := .rel Rel.isA e_BLN_magnification e_BLN_image_actual_ratio
+  evidence := []
+/-- Resolution is the least gap between two points that still look like two -/
+def aqa_3_2_1_3_2_k : Statement where
+  id := "aqa-3.2.1.3-2.k"
+  text := "Resolution is the least gap between two points that still look like two"
+  claim := .rel Rel.isA e_BLN_microscope_resolution e_BLN_min_separable_distance
+  evidence := []
+/-- Magnifying past the resolution limit still makes the image bigger -/
+def aqa_3_2_1_3_2_l : Statement where
+  id := "aqa-3.2.1.3-2.l"
+  text := "Magnifying past the resolution limit still makes the image bigger"
+  claim := .effect e_BLN_empty_magnification .pos (.phenotype e_BLN_image_size)
+  evidence := []
+/-- Magnifying past the resolution limit reveals no extra detail -/
+def aqa_3_2_1_3_2_m : Statement where
+  id := "aqa-3.2.1.3-2.m"
+  text := "Magnifying past the resolution limit reveals no extra detail"
+  claim := .noEffect e_BLN_empty_magnification (.phenotype e_BLN_visible_detail)
+  evidence := []
+/-- In interphase the chromosomes are uncoiled -/
+def aqa_3_2_2_5_a : Statement where
+  id := "aqa-3.2.2-5.a"
+  text := "In interphase the chromosomes are uncoiled"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0005694.inCtx { stage := e_GO_0051325 }) e_BLN_uncoiled_state
+  evidence := []
+/-- Interphase chromosomes cannot be seen as separate threads -/
+def aqa_3_2_2_8_a : Statement where
+  id := "aqa-3.2.2-8.a"
+  text := "Interphase chromosomes cannot be seen as separate threads"
+  claim := .notRel ⟨.ro, 53, false⟩ (e_GO_0005694.inCtx { stage := e_GO_0051325 }) e_BLN_distinct_threads
+  evidence := []
+/-- An interphase nucleus keeps its envelope -/
+def aqa_3_2_2_8_b : Statement where
+  id := "aqa-3.2.2-8.b"
+  text := "An interphase nucleus keeps its envelope"
+  claim := .rel Rel.hasPart (e_GO_0005634.inCtx { stage := e_GO_0051325 }) e_GO_0005635
+  evidence := []
+/-- An interphase nucleus contains a nucleolus -/
+def aqa_3_2_2_8_c : Statement where
+  id := "aqa-3.2.2-8.c"
+  text := "An interphase nucleus contains a nucleolus"
+  claim := .rel Rel.hasPart (e_GO_0005634.inCtx { stage := e_GO_0051325 }) e_GO_0005730
+  evidence := []
+/-- The nucleolus can be seen in interphase -/
+def aqa_3_2_2_8_d : Statement where
+  id := "aqa-3.2.2-8.d"
+  text := "The nucleolus can be seen in interphase"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0005730.inCtx { stage := e_GO_0051325 }) e_BLN_visible_lm
+  evidence := []
+/-- G2 is a stage of interphase -/
+def aqa_3_2_2_5_b : Statement where
+  id := "aqa-3.2.2-5.b"
+  text := "G2 is a stage of interphase"
+  claim := .rel Rel.partOf e_GO_0051319 e_GO_0051325
+  evidence := []
+/-- G2 comes after the DNA has been copied -/
+def aqa_3_2_2_5_c : Statement where
+  id := "aqa-3.2.2-5.c"
+  text := "G2 comes after the DNA has been copied"
+  claim := .rel Rel.precededBy e_GO_0051319 e_GO_0006260
+  evidence := []
+/-- Once its DNA is copied, a chromosome is made of two sister chromatids -/
+def aqa_3_2_2_5_d : Statement where
+  id := "aqa-3.2.2-5.d"
+  text := "Once its DNA is copied, a chromosome is made of two sister chromatids"
+  claim := .count (e_GO_0005694.inCtx { stage := e_GO_0051319 }) e_BLN_sister_chromatid 2
+  evidence := []
+/-- Freshly copied sister chromatids are genetically identical to each other -/
+def aqa_3_2_2_5_e : Statement where
+  id := "aqa-3.2.2-5.e"
+  text := "Freshly copied sister chromatids are genetically identical to each other"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_sister_chromatid.inCtx { stage := e_GO_0051319 }) e_BLN_sister_chromatid_identity
+  evidence := []
+/-- Sister chromatids are held together -/
+def aqa_3_2_2_5_f : Statement where
+  id := "aqa-3.2.2-5.f"
+  text := "Sister chromatids are held together"
+  claim := .rel ⟨.ro, 57, false⟩ e_GO_0007064 e_BLN_sister_chromatid
+  evidence := []
+/-- The centromere takes part in holding sister chromatids together -/
+def aqa_3_2_2_5_g : Statement where
+  id := "aqa-3.2.2-5.g"
+  text := "The centromere takes part in holding sister chromatids together"
+  claim := .rel ⟨.ro, 57, false⟩ e_GO_0007064 e_GO_0000775
+  evidence := []
+/-- In prophase each chromosome shows two sister chromatids -/
+def aqa_3_2_2_5_h : Statement where
+  id := "aqa-3.2.2-5.h"
+  text := "In prophase each chromosome shows two sister chromatids"
+  claim := .count (e_GO_0005694.inCtx { stage := e_GO_0000088 }) e_BLN_sister_chromatid 2
+  evidence := []
+/-- Chromosomes become visible as threads in prophase -/
+def aqa_3_2_2_8_e : Statement where
+  id := "aqa-3.2.2-8.e"
+  text := "Chromosomes become visible as threads in prophase"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0005694.inCtx { stage := e_GO_0000088 }) e_BLN_distinct_threads
+  evidence := []
+/-- The nucleolus of a dividing nucleus disappears in prophase -/
+def aqa_3_2_2_8_f : Statement where
+  id := "aqa-3.2.2-8.f"
+  text := "The nucleolus of a dividing nucleus disappears in prophase"
+  claim := .rel ⟨.ro, 2492, false⟩ (e_GO_0005730.refine Rel.partOf (e_GO_0005634.refine ⟨.ro, 56, false⟩ e_GO_0140014)) e_GO_0000088
+  evidence := []
+/-- Condensing makes chromosomes shorter -/
+def aqa_3_2_2_5_i : Statement where
+  id := "aqa-3.2.2-5.i"
+  text := "Condensing makes chromosomes shorter"
+  claim := .effect e_GO_0007076 .neg (.phenotype e_PATO_0000122)
+  evidence := []
+/-- The spindle forms in prophase -/
+def aqa_3_2_2_5_j : Statement where
+  id := "aqa-3.2.2-5.j"
+  text := "The spindle forms in prophase"
+  claim := .rel Rel.happensDuring e_GO_0090307 e_GO_0000088
+  evidence := []
+/-- The spindle is made of spindle fibres -/
+def aqa_3_2_2_5_k : Statement where
+  id := "aqa-3.2.2-5.k"
+  text := "The spindle is made of spindle fibres"
+  claim := .rel Rel.hasPart e_GO_0072686 e_GO_0005876
+  evidence := []
+/-- A spindle has two poles -/
+def aqa_3_2_2_5_l : Statement where
+  id := "aqa-3.2.2-5.l"
+  text := "A spindle has two poles"
+  claim := .count e_GO_0072686 e_GO_0000922 2
+  evidence := []
+/-- The two spindle poles sit at opposite ends of the cell -/
+def aqa_3_2_2_5_m : Statement where
+  id := "aqa-3.2.2-5.m"
+  text := "The two spindle poles sit at opposite ends of the cell"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0000922.refine Rel.partOf e_GO_0072686) e_BLN_opposite_ends
+  evidence := []
+/-- In metaphase the chromosomes lie at the equator -/
+def aqa_3_2_2_5_n : Statement where
+  id := "aqa-3.2.2-5.n"
+  text := "In metaphase the chromosomes lie at the equator"
+  claim := .rel Rel.locatedIn (e_GO_0005694.inCtx { stage := e_GO_0000089 }) e_BLN_cell_equator
+  evidence := []
+/-- Chromosomes line up in metaphase -/
+def aqa_3_2_2_5_o : Statement where
+  id := "aqa-3.2.2-5.o"
+  text := "Chromosomes line up in metaphase"
+  claim := .rel Rel.happensDuring e_GO_0051310 e_GO_0000089
+  evidence := []
+/-- In metaphase each centromere is attached to spindle fibres -/
+def aqa_3_2_2_5_p : Statement where
+  id := "aqa-3.2.2-5.p"
+  text := "In metaphase each centromere is attached to spindle fibres"
+  claim := .rel ⟨.ro, 20339, false⟩ (e_GO_0000775.inCtx { stage := e_GO_0000089 }) e_GO_0005876
+  evidence := []
+/-- Centromeres split in anaphase -/
+def aqa_3_2_2_5_q : Statement where
+  id := "aqa-3.2.2-5.q"
+  text := "Centromeres split in anaphase"
+  claim := .rel Rel.happensDuring e_BLN_centromere_division e_GO_0000090
+  evidence := []
+/-- Spindle fibres shorten in anaphase -/
+def aqa_3_2_2_5_r : Statement where
+  id := "aqa-3.2.2-5.r"
+  text := "Spindle fibres shorten in anaphase"
+  claim := .rel Rel.happensDuring e_BLN_spindle_fibre_shortening e_GO_0000090
+  evidence := []
+/-- Shortening fibres pull the chromatids apart to the poles -/
+def aqa_3_2_2_5_s : Statement where
+  id := "aqa-3.2.2-5.s"
+  text := "Shortening fibres pull the chromatids apart to the poles"
+  claim := .effect e_BLN_spindle_fibre_shortening .pos (.process e_BLN_chromatid_poleward_movement)
+  evidence := []
+/-- Sister chromatids move to opposite poles in anaphase -/
+def aqa_3_2_2_5_t : Statement where
+  id := "aqa-3.2.2-5.t"
+  text := "Sister chromatids move to opposite poles in anaphase"
+  claim := .rel Rel.happensDuring e_BLN_chromatid_poleward_movement e_GO_0000090
+  evidence := []
+/-- In anaphase chromatids travel centromere first -/
+def aqa_3_2_2_8_g : Statement where
+  id := "aqa-3.2.2-8.g"
+  text := "In anaphase chromatids travel centromere first"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_chromatid.inCtx { stage := e_GO_0000090 }) e_BLN_centromere_leading
+  evidence := []
+/-- Most anaphase chromatids look like a V -/
+def aqa_3_2_2_8_h : Statement where
+  id := "aqa-3.2.2-8.h"
+  text := "Most anaphase chromatids look like a V"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ (e_BLN_chromatid.inCtx { stage := e_GO_0000090 }) e_BLN_v_shaped)
+  evidence := []
+/-- In telophase the chromatids are at the poles -/
+def aqa_3_2_2_5_u : Statement where
+  id := "aqa-3.2.2-5.u"
+  text := "In telophase the chromatids are at the poles"
+  claim := .rel Rel.locatedIn (e_BLN_chromatid.inCtx { stage := e_GO_0000093 }) e_GO_0000922
+  evidence := []
+/-- Chromosomes decondense in telophase -/
+def aqa_3_2_2_5_v : Statement where
+  id := "aqa-3.2.2-5.v"
+  text := "Chromosomes decondense in telophase"
+  claim := .rel Rel.happensDuring e_GO_0007083 e_GO_0000093
+  evidence := []
+/-- Decondensing leaves the chromatids uncoiled -/
+def aqa_3_2_2_5_w : Statement where
+  id := "aqa-3.2.2-5.w"
+  text := "Decondensing leaves the chromatids uncoiled"
+  claim := .effect e_GO_0007083 .pos (.phenotype e_BLN_uncoiled_state)
+  evidence := []
+/-- Each set of chromatids is enclosed by a nuclear envelope -/
+def aqa_3_2_2_5_x : Statement where
+  id := "aqa-3.2.2-5.x"
+  text := "Each set of chromatids is enclosed by a nuclear envelope"
+  claim := .rel Rel.surroundedBy (e_BLN_chromatid.refine Rel.partOf (e_GO_0005634.refine ⟨.ro, 2354, false⟩ e_GO_0140014)) e_GO_0005635
+  evidence := []
+/-- Telophase leaves the cell with two nuclei -/
+def aqa_3_2_2_5_y : Statement where
+  id := "aqa-3.2.2-5.y"
+  text := "Telophase leaves the cell with two nuclei"
+  claim := .produces e_GO_0000093 e_GO_0005634 2
+  evidence := []
+/-- The nuclei from mitosis carry the same genes as the parent nucleus -/
+def aqa_3_2_2_5_za : Statement where
+  id := "aqa-3.2.2-5.za"
+  text := "The nuclei from mitosis carry the same genes as the parent nucleus"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0005634.refine ⟨.ro, 2354, false⟩ e_GO_0140014) e_BLN_parent_nucleus_identity
+  evidence := []
+/-- The two nuclei from mitosis are genetically identical to each other -/
+def aqa_3_2_2_5_zb : Statement where
+  id := "aqa-3.2.2-5.zb"
+  text := "The two nuclei from mitosis are genetically identical to each other"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0005634.refine ⟨.ro, 2354, false⟩ e_GO_0140014) e_BLN_sister_nucleus_identity
+  evidence := []
+/-- Proteins of the cell-surface membrane are dotted about the bilayer like a mosaic -/
+def aqa_3_2_3_2_a : Statement where
+  id := "aqa-3.2.3-2.a"
+  text := "Proteins of the cell-surface membrane are dotted about the bilayer like a mosaic"
+  claim := .rel ⟨.ro, 53, false⟩ (e_CHEBI_36080.refine Rel.partOf e_GO_0005886) e_BLN_mosaic_arrangement
+  evidence := []
+/-- Some membrane proteins cross the whole bilayer -/
+def aqa_3_2_3_2_b : Statement where
+  id := "aqa-3.2.3-2.b"
+  text := "Some membrane proteins cross the whole bilayer"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ (e_CHEBI_36080.refine Rel.partOf e_GO_0005886) e_BLN_transmembrane)
+  evidence := []
+/-- Other membrane proteins stay in one layer or on one face -/
+def aqa_3_2_3_2_c : Statement where
+  id := "aqa-3.2.3-2.c"
+  text := "Other membrane proteins stay in one layer or on one face"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ (e_CHEBI_36080.refine Rel.partOf e_GO_0005886) e_BLN_one_side_of_bilayer)
+  evidence := []
+/-- Membrane phospholipids can drift sideways in their own layer -/
+def aqa_3_2_3_2_d : Statement where
+  id := "aqa-3.2.3-2.d"
+  text := "Membrane phospholipids can drift sideways in their own layer"
+  claim := .rel Rel.capableOf (e_CHEBI_16247.refine Rel.partOf e_GO_0005886) e_BLN_lateral_membrane_movement
+  evidence := []
+/-- Most membrane proteins can also drift sideways in their layer -/
+def aqa_3_2_3_2_e : Statement where
+  id := "aqa-3.2.3-2.e"
+  text := "Most membrane proteins can also drift sideways in their layer"
+  claim := .quant .most (.rel Rel.capableOf (e_CHEBI_36080.refine Rel.partOf e_GO_0005886) e_BLN_lateral_membrane_movement)
+  evidence := []
+/-- This sideways drifting is what makes the membrane fluid -/
+def aqa_3_2_3_2_f : Statement where
+  id := "aqa-3.2.3-2.f"
+  text := "This sideways drifting is what makes the membrane fluid"
+  claim := .effect e_BLN_lateral_membrane_movement .pos (.phenotype e_BLN_membrane_fluidity)
+  evidence := []
+/-- Animal cell-surface membranes contain glycoproteins -/
+def aqa_3_2_3_2_g : Statement where
+  id := "aqa-3.2.3-2.g"
+  text := "Animal cell-surface membranes contain glycoproteins"
+  claim := .rel Rel.hasPart (e_GO_0005886.inCtx { taxon := e_NCBITaxon_33208 }) e_CHEBI_17089
+  evidence := []
+/-- A glycoprotein is a protein -/
+def aqa_3_2_3_2_h : Statement where
+  id := "aqa-3.2.3-2.h"
+  text := "A glycoprotein is a protein"
+  claim := .rel Rel.isA e_CHEBI_17089 e_CHEBI_36080
+  evidence := []
+/-- In a glycoprotein a carbohydrate chain is attached to a protein -/
+def aqa_3_2_3_2_i : Statement where
+  id := "aqa-3.2.3-2.i"
+  text := "In a glycoprotein a carbohydrate chain is attached to a protein"
+  claim := .rel ⟨.ro, 20338, false⟩ (e_CHEBI_16646.refine Rel.partOf e_CHEBI_17089) e_CHEBI_36080
+  evidence := []
+/-- Animal cell-surface membranes contain glycolipids -/
+def aqa_3_2_3_2_j : Statement where
+  id := "aqa-3.2.3-2.j"
+  text := "Animal cell-surface membranes contain glycolipids"
+  claim := .rel Rel.hasPart (e_GO_0005886.inCtx { taxon := e_NCBITaxon_33208 }) e_CHEBI_33563
+  evidence := []
+/-- A glycolipid is a lipid -/
+def aqa_3_2_3_2_k : Statement where
+  id := "aqa-3.2.3-2.k"
+  text := "A glycolipid is a lipid"
+  claim := .rel Rel.isA e_CHEBI_33563 e_CHEBI_18059
+  evidence := []
+/-- In a glycolipid a carbohydrate chain is attached to a lipid -/
+def aqa_3_2_3_2_l : Statement where
+  id := "aqa-3.2.3-2.l"
+  text := "In a glycolipid a carbohydrate chain is attached to a lipid"
+  claim := .rel ⟨.ro, 20338, false⟩ (e_CHEBI_16646.refine Rel.partOf e_CHEBI_33563) e_CHEBI_18059
+  evidence := []
+/-- Sugar chains of surface-membrane glycoproteins point out of the cell -/
+def aqa_3_2_3_2_m : Statement where
+  id := "aqa-3.2.3-2.m"
+  text := "Sugar chains of surface-membrane glycoproteins point out of the cell"
+  claim := .rel Rel.locatedIn (e_CHEBI_16646.refine Rel.partOf (e_CHEBI_17089.refine Rel.partOf e_GO_0005886)) e_GO_0005576
+  evidence := []
+/-- Sugar chains of surface-membrane glycolipids point out of the cell -/
+def aqa_3_2_3_2_n : Statement where
+  id := "aqa-3.2.3-2.n"
+  text := "Sugar chains of surface-membrane glycolipids point out of the cell"
+  claim := .rel Rel.locatedIn (e_CHEBI_16646.refine Rel.partOf (e_CHEBI_33563.refine Rel.partOf e_GO_0005886)) e_GO_0005576
+  evidence := []
+/-- Membrane cholesterol sits next to, between, phospholipids -/
+def aqa_3_2_3_2_o : Statement where
+  id := "aqa-3.2.3-2.o"
+  text := "Membrane cholesterol sits next to, between, phospholipids"
+  claim := .rel ⟨.ro, 2220, false⟩ (e_CHEBI_16113.refine Rel.partOf e_GO_0005886) e_CHEBI_16247
+  evidence := []
+/-- Membrane cholesterol sits within the bilayer -/
+def aqa_3_2_3_2_p : Statement where
+  id := "aqa-3.2.3-2.p"
+  text := "Membrane cholesterol sits within the bilayer"
+  claim := .rel Rel.locatedIn (e_CHEBI_16113.refine Rel.partOf e_GO_0005886) e_BLN_lipid_bilayer
+  evidence := []
+/-- Cholesterol holds back sideways drifting of phospholipids -/
+def aqa_3_2_3_2_q : Statement where
+  id := "aqa-3.2.3-2.q"
+  text := "Cholesterol holds back sideways drifting of phospholipids"
+  claim := .effect (e_CHEBI_16113.refine Rel.partOf e_GO_0005886) .neg (.process (e_BLN_lateral_membrane_movement.refine ⟨.ro, 57, false⟩ e_CHEBI_16247))
+  evidence := []
+/-- Cholesterol holds back sideways drifting of proteins -/
+def aqa_3_2_3_2_r : Statement where
+  id := "aqa-3.2.3-2.r"
+  text := "Cholesterol holds back sideways drifting of proteins"
+  claim := .effect (e_CHEBI_16113.refine Rel.partOf e_GO_0005886) .neg (.process (e_BLN_lateral_membrane_movement.refine ⟨.ro, 57, false⟩ e_CHEBI_36080))
+  evidence := []
+/-- Cholesterol makes the membrane less fluid -/
+def aqa_3_2_3_2_s : Statement where
+  id := "aqa-3.2.3-2.s"
+  text := "Cholesterol makes the membrane less fluid"
+  claim := .effect (e_CHEBI_16113.refine Rel.partOf e_GO_0005886) .neg (.phenotype e_BLN_membrane_fluidity)
+  evidence := []
+/-- Gut lining cells of the small intestine carry microvilli on their surface membrane -/
+def aqa_3_2_3_5_a : Statement where
+  id := "aqa-3.2.3-5.a"
+  text := "Gut lining cells of the small intestine carry microvilli on their surface membrane"
+  claim := .rel Rel.hasPart (e_GO_0005886.inCtx { cellType := e_CL_0002563, anatomy := e_UBERON_0002108 }) e_GO_0005902
+  evidence := []
+/-- Those microvilli enlarge the membrane area -/
+def aqa_3_2_3_5_b : Statement where
+  id := "aqa-3.2.3-5.b"
+  text := "Those microvilli enlarge the membrane area"
+  claim := .effect (e_GO_0005902.inCtx { cellType := e_CL_0002563, anatomy := e_UBERON_0002108 }) .pos (.phenotype (e_PATO_0001323.inCtx { component := e_GO_0005886 }))
+  evidence := []
+/-- More membrane area on gut lining cells means more absorption -/
+def aqa_3_2_3_5_c : Statement where
+  id := "aqa-3.2.3-5.c"
+  text := "More membrane area on gut lining cells means more absorption"
+  claim := .effect (e_PATO_0001323.inCtx { cellType := e_CL_0002563, component := e_GO_0005886 }) .pos (.process e_GO_0050892)
+  evidence := []
+/-- Folding a membrane gives it more area -/
+def aqa_3_2_3_5_d : Statement where
+  id := "aqa-3.2.3-5.d"
+  text := "Folding a membrane gives it more area"
+  claim := .effect e_BLN_membrane_folding .pos (.phenotype (e_PATO_0001323.inCtx { component := e_GO_0016020 }))
+  evidence := []
+/-- Cristae are folds of membrane -/
+def aqa_3_2_3_5_e : Statement where
+  id := "aqa-3.2.3-5.e"
+  text := "Cristae are folds of membrane"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0030061 e_BLN_membrane_folding
+  evidence := []
+/-- The inner mitochondrial membrane is folded into cristae -/
+def aqa_3_2_3_5_f : Statement where
+  id := "aqa-3.2.3-5.f"
+  text := "The inner mitochondrial membrane is folded into cristae"
+  claim := .rel Rel.hasPart e_GO_0005743 e_GO_0030061
+  evidence := []
+/-- More inner membrane area allows more of the electron transfer reactions -/
+def aqa_3_2_3_5_g : Statement where
+  id := "aqa-3.2.3-5.g"
+  text := "More inner membrane area allows more of the electron transfer reactions"
+  claim := .effect (e_PATO_0001323.inCtx { component := e_GO_0005743 }) .pos (.process e_GO_0022904)
+  evidence := []
+/-- More inner membrane area allows more proton transport -/
+def aqa_3_2_3_5_h : Statement where
+  id := "aqa-3.2.3-5.h"
+  text := "More inner membrane area allows more proton transport"
+  claim := .effect (e_PATO_0001323.inCtx { component := e_GO_0005743 }) .pos (.process e_GO_0015990)
+  evidence := []
+/-- The surface membrane of absorptive gut cells has lots of carrier and channel proteins -/
+def aqa_3_2_3_5_i : Statement where
+  id := "aqa-3.2.3-5.i"
+  text := "The surface membrane of absorptive gut cells has lots of carrier and channel proteins"
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0005886.inCtx { cellType := e_CL_0002563, anatomy := e_UBERON_0002108 }) e_BLN_many_transporters
+  evidence := []
+/-- That membrane has co-transport proteins -/
+def aqa_3_2_3_5_j : Statement where
+  id := "aqa-3.2.3-5.j"
+  text := "That membrane has co-transport proteins"
+  claim := .rel Rel.hasPart (e_GO_0005886.inCtx { cellType := e_CL_0002563, anatomy := e_UBERON_0002108 }) e_BLN_cotransport_protein
+  evidence := []
+/-- More channel or carrier proteins let more molecules through each second -/
+def aqa_3_2_3_5_k : Statement where
+  id := "aqa-3.2.3-5.k"
+  text := "More channel or carrier proteins let more molecules through each second"
+  claim := .effect e_BLN_transporter_number .pos (.phenotype e_BLN_crossing_rate)
+  evidence := []
+/-- Absorptive gut cells hold lots of mitochondria -/
+def aqa_3_2_3_5_l : Statement where
+  id := "aqa-3.2.3-5.l"
+  text := "Absorptive gut cells hold lots of mitochondria"
+  claim := .rel ⟨.ro, 53, false⟩ (e_CL_0002563.inCtx { anatomy := e_UBERON_0002108 }) e_BLN_many_mitochondria
+  evidence := []
+/-- More mitochondria support more active transport, through more ATP -/
+def aqa_3_2_3_5_m : Statement where
+  id := "aqa-3.2.3-5.m"
+  text := "More mitochondria support more active transport, through more ATP"
+  claim := .mediatedBy e_BLN_mitochondrion_number .pos (.process e_BLN_active_transport) (.amount e_CHEBI_15422)
+  evidence := []
+/-- ATP made in mitochondria feeds active transport -/
+def aqa_3_2_3_5_n : Statement where
+  id := "aqa-3.2.3-5.n"
+  text := "ATP made in mitochondria feeds active transport"
+  claim := .rel ⟨.ro, 2413, false⟩ e_GO_0042776 e_BLN_active_transport
+  evidence := []
+/-- Facilitated diffusion can only happen through transport proteins -/
+def aqa_3_2_3_6_a : Statement where
+  id := "aqa-3.2.3-6.a"
+  text := "Facilitated diffusion can only happen through transport proteins"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_facilitated_diffusion e_BLN_transport_protein
+  evidence := []
+/-- Active transport can only happen through carrier proteins -/
+def aqa_3_2_3_6_b : Statement where
+  id := "aqa-3.2.3-6.b"
+  text := "Active transport can only happen through carrier proteins"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_active_transport e_BLN_carrier_protein
+  evidence := []
+/-- More channel or carrier proteins speed facilitated diffusion -/
+def aqa_3_2_3_6_c : Statement where
+  id := "aqa-3.2.3-6.c"
+  text := "More channel or carrier proteins speed facilitated diffusion"
+  claim := .effect e_BLN_transporter_number .pos (.process e_BLN_facilitated_diffusion)
+  evidence := []
+/-- More carrier proteins speed active transport -/
+def aqa_3_2_3_6_d : Statement where
+  id := "aqa-3.2.3-6.d"
+  text := "More carrier proteins speed active transport"
+  claim := .effect e_BLN_carrier_protein .pos (.process e_BLN_active_transport)
+  evidence := []
+/-- Once all the transport proteins are busy, a steeper gradient does not speed facilitated diffusion -/
+def aqa_3_2_3_6_e : Statement where
+  id := "aqa-3.2.3-6.e"
+  text := "Once all the transport proteins are busy, a steeper gradient does not speed facilitated diffusion"
+  claim := .noEffect e_BLN_gradient_at_sat (.process e_BLN_facilitated_diffusion)
+  evidence := []
+/-- A steeper gradient speeds simple diffusion -/
+def aqa_3_2_3_6_f : Statement where
+  id := "aqa-3.2.3-6.f"
+  text := "A steeper gradient speeds simple diffusion"
+  claim := .effect e_BLN_conc_gradient .pos (.process e_BLN_simple_diffusion)
+  evidence := []
+/-- While transport proteins are free, a steeper gradient speeds facilitated diffusion -/
+def aqa_3_2_3_6_g : Statement where
+  id := "aqa-3.2.3-6.g"
+  text := "While transport proteins are free, a steeper gradient speeds facilitated diffusion"
+  claim := .effect e_BLN_gradient_below_sat .pos (.process e_BLN_facilitated_diffusion)
+  evidence := []
+/-- Fewer molecules go up a gradient than come down it -/
+def aqa_3_2_3_6_h : Statement where
+  id := "aqa-3.2.3-6.h"
+  text := "Fewer molecules go up a gradient than come down it"
+  claim := .less e_BLN_passive_up_crossing e_BLN_passive_down_crossing e_BLN_crossing_rate
+  evidence := []
+/-- A steeper gradient sends more molecules down it -/
+def aqa_3_2_3_6_i : Statement where
+  id := "aqa-3.2.3-6.i"
+  text := "A steeper gradient sends more molecules down it"
+  claim := .effect e_BLN_conc_gradient .pos (.process e_BLN_passive_down_crossing)
+  evidence := []
+/-- Fewer water molecules go towards higher water potential than towards lower -/
+def aqa_3_2_3_6_j : Statement where
+  id := "aqa-3.2.3-6.j"
+  text := "Fewer water molecules go towards higher water potential than towards lower"
+  claim := .less e_BLN_water_to_higher_wp e_BLN_water_to_lower_wp e_BLN_crossing_rate
+  evidence := []
+/-- A bigger water potential difference sends more water towards the lower water potential -/
+def aqa_3_2_3_6_k : Statement where
+  id := "aqa-3.2.3-6.k"
+  text := "A bigger water potential difference sends more water towards the lower water potential"
+  claim := .effect e_BLN_wp_difference .pos (.process e_BLN_water_to_lower_wp)
+  evidence := []
+/-- An antigen is a molecule -/
+def aqa_3_2_4_2_a : Statement where
+  id := "aqa-3.2.4-2.a"
+  text := "An antigen is a molecule"
+  claim := .rel Rel.isA e_CHEBI_59132 e_CHEBI_25367
+  evidence := []
+/-- Antigens are usually proteins -/
+def aqa_3_2_4_2_b : Statement where
+  id := "aqa-3.2.4-2.b"
+  text := "Antigens are usually proteins"
+  claim := .quant .most (.rel Rel.isA e_CHEBI_59132 e_CHEBI_36080)
+  evidence := []
+/-- Virus particles carry antigens -/
+def aqa_3_2_4_2_c : Statement where
+  id := "aqa-3.2.4-2.c"
+  text := "Virus particles carry antigens"
+  claim := .rel Rel.hasPart e_BLN_virus_particle e_CHEBI_59132
+  evidence := []
+/-- A virus's antigens mostly sit on its outer surface -/
+def aqa_3_2_4_2_d : Statement where
+  id := "aqa-3.2.4-2.d"
+  text := "A virus's antigens mostly sit on its outer surface"
+  claim := .quant .most (.rel Rel.locatedIn (e_CHEBI_59132.refine Rel.partOf e_BLN_virus_particle) e_BLN_virion_surface)
+  evidence := []
+/-- The antigens on a cell mark it as self or non-self -/
+def aqa_3_2_4_2_e : Statement where
+  id := "aqa-3.2.4-2.e"
+  text := "The antigens on a cell mark it as self or non-self"
+  claim := .rel ⟨.ro, 2508, false⟩ (e_CHEBI_59132.refine Rel.partOf e_CL_0000000) e_BLN_self_status
+  evidence := []
+/-- Antigenic variability is a change in the shape of a pathogen's antigens -/
+def aqa_3_2_4_2_f : Statement where
+  id := "aqa-3.2.4-2.f"
+  text := "Antigenic variability is a change in the shape of a pathogen's antigens"
+  claim := .rel Rel.isA e_BLN_antigenic_variability e_BLN_antigen_shape_change
+  evidence := []
+/-- A mutation in an antigen's gene is a gene mutation -/
+def aqa_3_2_4_2_g : Statement where
+  id := "aqa-3.2.4-2.g"
+  text := "A mutation in an antigen's gene is a gene mutation"
+  claim := .rel Rel.isA e_BLN_antigen_gene_mutation e_BLN_gene_mutation
+  evidence := []
+/-- Mutations in the genes for antigens cause antigenic variability -/
+def aqa_3_2_4_2_h : Statement where
+  id := "aqa-3.2.4-2.h"
+  text := "Mutations in the genes for antigens cause antigenic variability"
+  claim := .effect e_BLN_antigen_gene_mutation .pos (.process e_BLN_antigenic_variability)
+  evidence := []
+/-- Memory cells from an earlier infection do not bind the changed antigen -/
+def aqa_3_2_4_2_i : Statement where
+  id := "aqa-3.2.4-2.i"
+  text := "Memory cells from an earlier infection do not bind the changed antigen"
+  claim := .notRel ⟨.ro, 2436, false⟩ (e_CL_0000787.refine ⟨.ro, 2354, false⟩ e_GO_0090720) e_BLN_varied_antigen
+  evidence := []
+/-- Antibodies from an earlier infection do not bind the changed antigen -/
+def aqa_3_2_4_2_j : Statement where
+  id := "aqa-3.2.4-2.j"
+  text := "Antibodies from an earlier infection do not bind the changed antigen"
+  claim := .notRel ⟨.ro, 2436, false⟩ (e_BLN_antibody.refine ⟨.ro, 2354, false⟩ e_GO_0090720) e_BLN_varied_antigen
+  evidence := []
+/-- Antigenic variability lets a person catch the same disease again -/
+def aqa_3_2_4_2_k : Statement where
+  id := "aqa-3.2.4-2.k"
+  text := "Antigenic variability lets a person catch the same disease again"
+  claim := .effect e_BLN_antigenic_variability .pos (.process e_BLN_reinfection)
+  evidence := []
+/-- Antibodies made after vaccination do not bind a changed antigen of a new strain -/
+def aqa_3_2_4_2_l : Statement where
+  id := "aqa-3.2.4-2.l"
+  text := "Antibodies made after vaccination do not bind a changed antigen of a new strain"
+  claim := .notRel ⟨.ro, 2436, false⟩ (e_BLN_antibody.refine ⟨.ro, 2354, false⟩ e_BLN_vaccination) e_BLN_varied_antigen
+  evidence := []
+/-- Antigenic variability lowers the protection a vaccine gives against a new strain -/
+def aqa_3_2_4_2_m : Statement where
+  id := "aqa-3.2.4-2.m"
+  text := "Antigenic variability lowers the protection a vaccine gives against a new strain"
+  claim := .effect e_BLN_antigenic_variability .neg (.phenotype e_BLN_vaccine_protection)
+  evidence := []
+/-- The flu vaccine is a vaccine -/
+def aqa_3_2_4_2_n : Statement where
+  id := "aqa-3.2.4-2.n"
+  text := "The flu vaccine is a vaccine"
+  claim := .rel Rel.isA e_BLN_influenza_vaccine e_BLN_vaccine
+  evidence := []
+/-- Antigenic variability means vaccines must be changed more often -/
+def aqa_3_2_4_2_o : Statement where
+  id := "aqa-3.2.4-2.o"
+  text := "Antigenic variability means vaccines must be changed more often"
+  claim := .effect e_BLN_antigenic_variability .pos (.phenotype e_BLN_reformulation_frequency)
+  evidence := []
+/-- The flu vaccine's make-up is changed often -/
+def aqa_3_2_4_2_p : Statement where
+  id := "aqa-3.2.4-2.p"
+  text := "The flu vaccine's make-up is changed often"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_influenza_vaccine e_BLN_frequent_reformulation
+  evidence := []
+/-- Vaccines usually contain antigen -/
+def aqa_3_2_4_12_a : Statement where
+  id := "aqa-3.2.4-12.a"
+  text := "Vaccines usually contain antigen"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_vaccine e_CHEBI_59132)
+  evidence := []
+/-- Some vaccines contain killed pathogens -/
+def aqa_3_2_4_12_b : Statement where
+  id := "aqa-3.2.4-12.b"
+  text := "Some vaccines contain killed pathogens"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_vaccine e_BLN_dead_pathogen)
+  evidence := []
+/-- Some vaccines contain weakened pathogens -/
+def aqa_3_2_4_12_c : Statement where
+  id := "aqa-3.2.4-12.c"
+  text := "Some vaccines contain weakened pathogens"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_vaccine e_BLN_attenuated_pathogen)
+  evidence := []
+/-- Some vaccines contain antigen purified from the pathogen -/
+def aqa_3_2_4_12_d : Statement where
+  id := "aqa-3.2.4-12.d"
+  text := "Some vaccines contain antigen purified from the pathogen"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_vaccine e_BLN_purified_antigen)
+  evidence := []
+/-- A purified antigen is an antigen -/
+def aqa_3_2_4_12_e : Statement where
+  id := "aqa-3.2.4-12.e"
+  text := "A purified antigen is an antigen"
+  claim := .rel Rel.isA e_BLN_purified_antigen e_CHEBI_59132
+  evidence := []
+/-- A vaccine sets off an immune response -/
+def aqa_3_2_4_12_f : Statement where
+  id := "aqa-3.2.4-12.f"
+  text := "A vaccine sets off an immune response"
+  claim := .effect e_BLN_vaccine .pos (.process e_GO_0006955)
+  evidence := []
+/-- A vaccine does not cause the disease -/
+def aqa_3_2_4_12_g : Statement where
+  id := "aqa-3.2.4-12.g"
+  text := "A vaccine does not cause the disease"
+  claim := .notRel ⟨.ro, 53, false⟩ e_BLN_vaccine e_BLN_disease_causing
+  evidence := []
+/-- Vaccination uses a vaccine -/
+def aqa_3_2_4_12_h : Statement where
+  id := "aqa-3.2.4-12.h"
+  text := "Vaccination uses a vaccine"
+  claim := .rel Rel.hasInput e_BLN_vaccination e_BLN_vaccine
+  evidence := []
+/-- Vaccination gives memory B cells -/
+def aqa_3_2_4_12_i : Statement where
+  id := "aqa-3.2.4-12.i"
+  text := "Vaccination gives memory B cells"
+  claim := .effect e_BLN_vaccination .pos (.amount e_CL_0000787)
+  evidence := []
+/-- Memory cells made after vaccination are specific to one antigen -/
+def aqa_3_2_4_12_j : Statement where
+  id := "aqa-3.2.4-12.j"
+  text := "Memory cells made after vaccination are specific to one antigen"
+  claim := .rel ⟨.ro, 53, false⟩ (e_CL_0000787.refine ⟨.ro, 2354, false⟩ e_BLN_vaccination) e_BLN_antigen_specific
+  evidence := []
+/-- Those memory cells bind the antigen that was in the vaccine -/
+def aqa_3_2_4_12_k : Statement where
+  id := "aqa-3.2.4-12.k"
+  text := "Those memory cells bind the antigen that was in the vaccine"
+  claim := .rel ⟨.ro, 2436, false⟩ (e_CL_0000787.refine ⟨.ro, 2354, false⟩ e_BLN_vaccination) (e_CHEBI_59132.refine Rel.partOf e_BLN_vaccine)
+  evidence := []
+/-- Vaccination prevents symptoms through a secondary response on later infection -/
+def aqa_3_2_4_12_l : Statement where
+  id := "aqa-3.2.4-12.l"
+  text := "Vaccination prevents symptoms through a secondary response on later infection"
+  claim := .mediatedBy e_BLN_vaccination .neg (.phenotype e_BLN_disease_symptoms) (.process e_BLN_secondary_response)
+  evidence := []
+/-- The secondary response usually finishes before symptoms appear -/
+def aqa_3_2_4_12_m : Statement where
+  id := "aqa-3.2.4-12.m"
+  text := "The secondary response usually finishes before symptoms appear"
+  claim := .quant .most (.rel Rel.precedes e_BLN_secondary_response e_BLN_symptom_onset)
+  evidence := []
+/-- Vaccinated people pass the pathogen on less -/
+def aqa_3_2_4_12_n : Statement where
+  id := "aqa-3.2.4-12.n"
+  text := "Vaccinated people pass the pathogen on less"
+  claim := .effect e_BLN_vaccination .neg (.process e_BLN_pathogen_transmission)
+  evidence := []
+/-- Vaccinating more of a population builds herd immunity -/
+def aqa_3_2_4_12_o : Statement where
+  id := "aqa-3.2.4-12.o"
+  text := "Vaccinating more of a population builds herd immunity"
+  claim := .effect e_BLN_vaccination_coverage .pos (.phenotype e_BLN_herd_immunity)
+  evidence := []
+/-- A population vaccinated above the threshold has herd immunity -/
+def aqa_3_2_4_12_p : Statement where
+  id := "aqa-3.2.4-12.p"
+  text := "A population vaccinated above the threshold has herd immunity"
+  claim := .rel ⟨.ro, 53, false⟩ (e_PCO_0000001.refine ⟨.ro, 53, false⟩ e_BLN_coverage_above_threshold) e_BLN_herd_immunity
+  evidence := []
+/-- Herd immunity stops a pathogen spreading easily -/
+def aqa_3_2_4_12_q : Statement where
+  id := "aqa-3.2.4-12.q"
+  text := "Herd immunity stops a pathogen spreading easily"
+  claim := .effect e_BLN_herd_immunity .neg (.process e_BLN_pathogen_transmission)
+  evidence := []
+/-- Herd immunity protects unvaccinated people because they rarely meet an infected person -/
+def aqa_3_2_4_12_r : Statement where
+  id := "aqa-3.2.4-12.r"
+  text := "Herd immunity protects unvaccinated people because they rarely meet an infected person"
+  claim := .mediatedBy e_BLN_herd_immunity .neg (.phenotype (e_BLN_infection_risk.inCtx { taxon := e_BLN_unvaccinated_person })) (.phenotype e_BLN_infected_contact)
+  evidence := []
+/-- Herd immunity protects young babies -/
+def aqa_3_2_4_12_s : Statement where
+  id := "aqa-3.2.4-12.s"
+  text := "Herd immunity protects young babies"
+  claim := .effect e_BLN_herd_immunity .neg (.phenotype (e_BLN_infection_risk.inCtx { taxon := e_BLN_young_baby }))
+  evidence := []
+/-- Herd immunity protects people with weak immune systems -/
+def aqa_3_2_4_12_t : Statement where
+  id := "aqa-3.2.4-12.t"
+  text := "Herd immunity protects people with weak immune systems"
+  claim := .effect e_BLN_herd_immunity .neg (.phenotype (e_BLN_infection_risk.inCtx { taxon := e_BLN_immunocompromised_person }))
+  evidence := []
+/-- Some young babies are unvaccinated -/
+def aqa_3_2_4_12_u : Statement where
+  id := "aqa-3.2.4-12.u"
+  text := "Some young babies are unvaccinated"
+  claim := .quant .some (.rel Rel.isA e_BLN_young_baby e_BLN_unvaccinated_person)
+  evidence := []
+/-- Some people with weak immune systems are unvaccinated -/
+def aqa_3_2_4_12_v : Statement where
+  id := "aqa-3.2.4-12.v"
+  text := "Some people with weak immune systems are unvaccinated"
+  claim := .quant .some (.rel Rel.isA e_BLN_immunocompromised_person e_BLN_unvaccinated_person)
+  evidence := []
+/-- A population vaccinated below the threshold lacks herd immunity -/
+def aqa_3_2_4_12_w : Statement where
+  id := "aqa-3.2.4-12.w"
+  text := "A population vaccinated below the threshold lacks herd immunity"
+  claim := .notRel ⟨.ro, 53, false⟩ (e_PCO_0000001.refine ⟨.ro, 53, false⟩ e_BLN_coverage_below_threshold) e_BLN_herd_immunity
+  evidence := []
+/-- Below the threshold, the pathogen spreads again -/
+def aqa_3_2_4_12_x : Statement where
+  id := "aqa-3.2.4-12.x"
+  text := "Below the threshold, the pathogen spreads again"
+  claim := .effect e_BLN_coverage_below_threshold .pos (.process e_BLN_pathogen_transmission)
+  evidence := []
+/-- Active immunity is a form of immunity -/
+def aqa_3_2_4_13_a : Statement where
+  id := "aqa-3.2.4-13.a"
+  text := "Active immunity is a form of immunity"
+  claim := .rel Rel.isA e_BLN_active_immunity e_BLN_immunity
+  evidence := []
+/-- Active immunity comes from the body making its own antibodies -/
+def aqa_3_2_4_13_b : Statement where
+  id := "aqa-3.2.4-13.b"
+  text := "Active immunity comes from the body making its own antibodies"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_active_immunity e_BLN_self_antibody_making
+  evidence := []
+/-- Meeting an antigen sets off the body's own antibody production -/
+def aqa_3_2_4_13_c : Statement where
+  id := "aqa-3.2.4-13.c"
+  text := "Meeting an antigen sets off the body's own antibody production"
+  claim := .effect e_CHEBI_59132 .pos (.process e_BLN_self_antibody_making)
+  evidence := []
+/-- Natural active immunity is one kind of active immunity -/
+def aqa_3_2_4_13_d : Statement where
+  id := "aqa-3.2.4-13.d"
+  text := "Natural active immunity is one kind of active immunity"
+  claim := .rel Rel.isA e_BLN_natural_active_immunity e_BLN_active_immunity
+  evidence := []
+/-- Natural active immunity follows an infection -/
+def aqa_3_2_4_13_e : Statement where
+  id := "aqa-3.2.4-13.e"
+  text := "Natural active immunity follows an infection"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_natural_active_immunity e_BLN_pathogen_infection
+  evidence := []
+/-- Artificial active immunity is one kind of active immunity -/
+def aqa_3_2_4_13_f : Statement where
+  id := "aqa-3.2.4-13.f"
+  text := "Artificial active immunity is one kind of active immunity"
+  claim := .rel Rel.isA e_BLN_artificial_active_immunity e_BLN_active_immunity
+  evidence := []
+/-- Artificial active immunity follows vaccination -/
+def aqa_3_2_4_13_g : Statement where
+  id := "aqa-3.2.4-13.g"
+  text := "Artificial active immunity follows vaccination"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_artificial_active_immunity e_BLN_vaccination
+  evidence := []
+/-- Passive immunity is a form of immunity -/
+def aqa_3_2_4_13_h : Statement where
+  id := "aqa-3.2.4-13.h"
+  text := "Passive immunity is a form of immunity"
+  claim := .rel Rel.isA e_BLN_passive_immunity e_BLN_immunity
+  evidence := []
+/-- Passive immunity comes from being given antibodies from elsewhere -/
+def aqa_3_2_4_13_i : Statement where
+  id := "aqa-3.2.4-13.i"
+  text := "Passive immunity comes from being given antibodies from elsewhere"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_passive_immunity e_BLN_antibody_receipt
+  evidence := []
+/-- Passive immunity relies on antibodies received from outside -/
+def aqa_3_2_4_13_j : Statement where
+  id := "aqa-3.2.4-13.j"
+  text := "Passive immunity relies on antibodies received from outside"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_passive_immunity e_BLN_received_antibody
+  evidence := []
+/-- Passive immunity does not come from the body making antibodies itself -/
+def aqa_3_2_4_13_k : Statement where
+  id := "aqa-3.2.4-13.k"
+  text := "Passive immunity does not come from the body making antibodies itself"
+  claim := .notRel ⟨.ro, 2354, false⟩ e_BLN_passive_immunity e_BLN_self_antibody_making
+  evidence := []
+/-- Natural passive immunity is one kind of passive immunity -/
+def aqa_3_2_4_13_l : Statement where
+  id := "aqa-3.2.4-13.l"
+  text := "Natural passive immunity is one kind of passive immunity"
+  claim := .rel Rel.isA e_BLN_natural_passive_immunity e_BLN_passive_immunity
+  evidence := []
+/-- Natural passive immunity comes from a mother passing antibodies to her baby -/
+def aqa_3_2_4_13_m : Statement where
+  id := "aqa-3.2.4-13.m"
+  text := "Natural passive immunity comes from a mother passing antibodies to her baby"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_natural_passive_immunity e_BLN_maternal_ab_transfer
+  evidence := []
+/-- Antibodies crossing the placenta is one route from mother to baby -/
+def aqa_3_2_4_13_n : Statement where
+  id := "aqa-3.2.4-13.n"
+  text := "Antibodies crossing the placenta is one route from mother to baby"
+  claim := .rel Rel.isA e_BLN_placental_ab_transfer e_BLN_maternal_ab_transfer
+  evidence := []
+/-- Antibodies in breast milk is another route from mother to baby -/
+def aqa_3_2_4_13_o : Statement where
+  id := "aqa-3.2.4-13.o"
+  text := "Antibodies in breast milk is another route from mother to baby"
+  claim := .rel Rel.isA e_BLN_milk_ab_transfer e_BLN_maternal_ab_transfer
+  evidence := []
+/-- Getting antibodies from the mother is receiving them from another source -/
+def aqa_3_2_4_13_p : Statement where
+  id := "aqa-3.2.4-13.p"
+  text := "Getting antibodies from the mother is receiving them from another source"
+  claim := .rel Rel.isA e_BLN_maternal_ab_transfer e_BLN_antibody_receipt
+  evidence := []
+/-- Artificial passive immunity is one kind of passive immunity -/
+def aqa_3_2_4_13_q : Statement where
+  id := "aqa-3.2.4-13.q"
+  text := "Artificial passive immunity is one kind of passive immunity"
+  claim := .rel Rel.isA e_BLN_artificial_passive_immunity e_BLN_passive_immunity
+  evidence := []
+/-- Artificial passive immunity comes from an antibody injection -/
+def aqa_3_2_4_13_r : Statement where
+  id := "aqa-3.2.4-13.r"
+  text := "Artificial passive immunity comes from an antibody injection"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_artificial_passive_immunity e_BLN_antibody_injection
+  evidence := []
+/-- An antibody injection supplies antibodies from another source -/
+def aqa_3_2_4_13_s : Statement where
+  id := "aqa-3.2.4-13.s"
+  text := "An antibody injection supplies antibodies from another source"
+  claim := .rel Rel.isA e_BLN_antibody_injection e_BLN_antibody_receipt
+  evidence := []
+/-- Active immunity relies on memory B cells -/
+def aqa_3_2_4_13_t : Statement where
+  id := "aqa-3.2.4-13.t"
+  text := "Active immunity relies on memory B cells"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_active_immunity e_CL_0000787
+  evidence := []
+/-- Active immunity lasts a long time -/
+def aqa_3_2_4_13_u : Statement where
+  id := "aqa-3.2.4-13.u"
+  text := "Active immunity lasts a long time"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_active_immunity e_BLN_long_lasting
+  evidence := []
+/-- Active immunity lasts longer than passive immunity -/
+def aqa_3_2_4_13_v : Statement where
+  id := "aqa-3.2.4-13.v"
+  text := "Active immunity lasts longer than passive immunity"
+  claim := .less e_BLN_passive_immunity e_BLN_active_immunity e_BLN_immunity_duration
+  evidence := []
+/-- Receiving antibodies makes no memory B cells -/
+def aqa_3_2_4_13_w : Statement where
+  id := "aqa-3.2.4-13.w"
+  text := "Receiving antibodies makes no memory B cells"
+  claim := .notRel ⟨.ro, 2354, false⟩ e_CL_0000787 e_BLN_antibody_receipt
+  evidence := []
+/-- Passive immunity does not involve memory B cells -/
+def aqa_3_2_4_13_x : Statement where
+  id := "aqa-3.2.4-13.x"
+  text := "Passive immunity does not involve memory B cells"
+  claim := .notRel ⟨.ro, 2502, false⟩ e_BLN_passive_immunity e_CL_0000787
+  evidence := []
+/-- Passive immunity does not last long -/
+def aqa_3_2_4_13_y : Statement where
+  id := "aqa-3.2.4-13.y"
+  text := "Passive immunity does not last long"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_passive_immunity e_BLN_short_lasting
+  evidence := []
+/-- Received antibodies are broken down, so their amount falls -/
+def aqa_3_2_4_13_za : Statement where
+  id := "aqa-3.2.4-13.za"
+  text := "Received antibodies are broken down, so their amount falls"
+  claim := .effect e_BLN_antibody_breakdown .neg (.amount e_BLN_received_antibody)
+  evidence := []
+/-- Passive immunity works straight away -/
+def aqa_3_2_4_13_zb : Statement where
+  id := "aqa-3.2.4-13.zb"
+  text := "Passive immunity works straight away"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_passive_immunity e_BLN_immediate_onset
+  evidence := []
+/-- Passive immunity is in place at once; active immunity needs a while to build -/
+def aqa_3_2_4_13_zc : Statement where
+  id := "aqa-3.2.4-13.zc"
+  text := "Passive immunity is in place at once; active immunity needs a while to build"
+  claim := .less e_BLN_passive_immunity e_BLN_active_immunity e_BLN_immunity_onset_time
+  evidence := []
+/-- HIV is a retrovirus -/
+def aqa_3_2_4_14_a : Statement where
+  id := "aqa-3.2.4-14.a"
+  text := "HIV is a retrovirus"
+  claim := .rel Rel.isA e_NCBITaxon_12721 e_NCBITaxon_11632
+  evidence := []
+/-- The genetic material of HIV is RNA -/
+def aqa_3_2_4_14_b : Statement where
+  id := "aqa-3.2.4-14.b"
+  text := "The genetic material of HIV is RNA"
+  claim := .rel ⟨.ro, 2473, false⟩ (e_SO_0001026.inCtx { taxon := e_NCBITaxon_12721 }) e_CHEBI_33697
+  evidence := []
+/-- The HIV capsid holds the viral RNA -/
+def aqa_3_2_4_14_c : Statement where
+  id := "aqa-3.2.4-14.c"
+  text := "The HIV capsid holds the viral RNA"
+  claim := .rel Rel.hasPart (e_GO_0019028.inCtx { taxon := e_NCBITaxon_12721 }) e_BLN_hiv_rna
+  evidence := []
+/-- The HIV capsid holds reverse transcriptase -/
+def aqa_3_2_4_14_d : Statement where
+  id := "aqa-3.2.4-14.d"
+  text := "The HIV capsid holds reverse transcriptase"
+  claim := .rel Rel.hasPart (e_GO_0019028.inCtx { taxon := e_NCBITaxon_12721 }) e_BLN_reverse_transcriptase
+  evidence := []
+/-- An HIV particle has an envelope -/
+def aqa_3_2_4_14_e : Statement where
+  id := "aqa-3.2.4-14.e"
+  text := "An HIV particle has an envelope"
+  claim := .rel Rel.hasPart (e_BLN_virus_particle.inCtx { taxon := e_NCBITaxon_12721 }) e_GO_0019031
+  evidence := []
+/-- The envelope is outside the capsid -/
+def aqa_3_2_4_14_f : Statement where
+  id := "aqa-3.2.4-14.f"
+  text := "The envelope is outside the capsid"
+  claim := .rel Rel.surroundedBy (e_GO_0019028.inCtx { taxon := e_NCBITaxon_12721 }) (e_GO_0019031.inCtx { taxon := e_NCBITaxon_12721 })
+  evidence := []
+/-- The HIV envelope is a lipid bilayer -/
+def aqa_3_2_4_14_g : Statement where
+  id := "aqa-3.2.4-14.g"
+  text := "The HIV envelope is a lipid bilayer"
+  claim := .rel Rel.hasPart (e_GO_0019031.inCtx { taxon := e_NCBITaxon_12721 }) e_BLN_lipid_bilayer
+  evidence := []
+/-- The envelope comes from the host cell's surface membrane -/
+def aqa_3_2_4_14_h : Statement where
+  id := "aqa-3.2.4-14.h"
+  text := "The envelope comes from the host cell's surface membrane"
+  claim := .rel ⟨.ro, 1000, false⟩ (e_GO_0019031.inCtx { taxon := e_NCBITaxon_12721 }) (e_GO_0005886.inCtx { component := e_GO_0043657 })
+  evidence := []
+/-- The envelope carries attachment proteins -/
+def aqa_3_2_4_14_i : Statement where
+  id := "aqa-3.2.4-14.i"
+  text := "The envelope carries attachment proteins"
+  claim := .rel Rel.hasPart (e_GO_0019031.inCtx { taxon := e_NCBITaxon_12721 }) e_BLN_attachment_protein
+  evidence := []
+/-- CD4 is a receptor protein -/
+def aqa_3_2_4_14_j : Statement where
+  id := "aqa-3.2.4-14.j"
+  text := "CD4 is a receptor protein"
+  claim := .rel Rel.isA e_PR_000001004 e_BLN_receptor_protein
+  evidence := []
+/-- CD4 sits in the surface membrane of helper T cells -/
+def aqa_3_2_4_14_k : Statement where
+  id := "aqa-3.2.4-14.k"
+  text := "CD4 sits in the surface membrane of helper T cells"
+  claim := .rel Rel.hasPart (e_GO_0005886.inCtx { cellType := e_CL_0000912 }) e_PR_000001004
+  evidence := []
+/-- The HIV attachment protein binds CD4 -/
+def aqa_3_2_4_14_l : Statement where
+  id := "aqa-3.2.4-14.l"
+  text := "The HIV attachment protein binds CD4"
+  claim := .rel ⟨.ro, 2436, false⟩ (e_BLN_attachment_protein.inCtx { taxon := e_NCBITaxon_12721 }) e_PR_000001004
+  evidence := []
+/-- HIV attaches to a helper T cell before it enters -/
+def aqa_3_2_4_14_m : Statement where
+  id := "aqa-3.2.4-14.m"
+  text := "HIV attaches to a helper T cell before it enters"
+  claim := .rel Rel.precedes (e_GO_0019062.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) (e_GO_0046718.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 })
+  evidence := []
+/-- The HIV capsid is what goes into the helper T cell -/
+def aqa_3_2_4_14_n : Statement where
+  id := "aqa-3.2.4-14.n"
+  text := "The HIV capsid is what goes into the helper T cell"
+  claim := .rel Rel.hasInput (e_GO_0046718.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) (e_GO_0019028.inCtx { taxon := e_NCBITaxon_12721 })
+  evidence := []
+/-- The capsid opens after entry -/
+def aqa_3_2_4_14_o : Statement where
+  id := "aqa-3.2.4-14.o"
+  text := "The capsid opens after entry"
+  claim := .rel Rel.precedes (e_GO_0046718.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) (e_GO_0019061.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 })
+  evidence := []
+/-- The capsid opens in the cytoplasm -/
+def aqa_3_2_4_14_p : Statement where
+  id := "aqa-3.2.4-14.p"
+  text := "The capsid opens in the cytoplasm"
+  claim := .rel Rel.occursIn (e_GO_0019061.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) e_GO_0005737
+  evidence := []
+/-- Opening the capsid lets out the viral RNA -/
+def aqa_3_2_4_14_q : Statement where
+  id := "aqa-3.2.4-14.q"
+  text := "Opening the capsid lets out the viral RNA"
+  claim := .rel Rel.hasOutput (e_GO_0019061.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) e_BLN_hiv_rna
+  evidence := []
+/-- Opening the capsid lets out reverse transcriptase -/
+def aqa_3_2_4_14_r : Statement where
+  id := "aqa-3.2.4-14.r"
+  text := "Opening the capsid lets out reverse transcriptase"
+  claim := .rel Rel.hasOutput (e_GO_0019061.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) e_BLN_reverse_transcriptase
+  evidence := []
+/-- Reverse transcriptase carries out HIV reverse transcription -/
+def aqa_3_2_4_14_s : Statement where
+  id := "aqa-3.2.4-14.s"
+  text := "Reverse transcriptase carries out HIV reverse transcription"
+  claim := .rel ⟨.ro, 57, false⟩ (e_GO_0001171.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) e_BLN_reverse_transcriptase
+  evidence := []
+/-- HIV RNA is the template for reverse transcription -/
+def aqa_3_2_4_14_t : Statement where
+  id := "aqa-3.2.4-14.t"
+  text := "HIV RNA is the template for reverse transcription"
+  claim := .rel Rel.hasInput (e_GO_0001171.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) e_BLN_hiv_rna
+  evidence := []
+/-- Reverse transcription gives HIV DNA -/
+def aqa_3_2_4_14_u : Statement where
+  id := "aqa-3.2.4-14.u"
+  text := "Reverse transcription gives HIV DNA"
+  claim := .rel Rel.hasOutput (e_GO_0001171.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) e_BLN_hiv_dna
+  evidence := []
+/-- HIV DNA is complementary DNA -/
+def aqa_3_2_4_14_v : Statement where
+  id := "aqa-3.2.4-14.v"
+  text := "HIV DNA is complementary DNA"
+  claim := .rel Rel.isA e_BLN_hiv_dna e_SO_0000756
+  evidence := []
+/-- HIV DNA is double-stranded -/
+def aqa_3_2_4_14_w : Statement where
+  id := "aqa-3.2.4-14.w"
+  text := "HIV DNA is double-stranded"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_hiv_dna e_BLN_double_helix
+  evidence := []
+/-- Integration follows reverse transcription -/
+def aqa_3_2_4_14_x : Statement where
+  id := "aqa-3.2.4-14.x"
+  text := "Integration follows reverse transcription"
+  claim := .rel Rel.precedes (e_GO_0001171.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) (e_GO_0044826.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 })
+  evidence := []
+/-- HIV DNA is inserted into the helper T cell's DNA -/
+def aqa_3_2_4_14_y : Statement where
+  id := "aqa-3.2.4-14.y"
+  text := "HIV DNA is inserted into the helper T cell's DNA"
+  claim := .rel Rel.hasInput (e_GO_0044826.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) e_BLN_hiv_dna
+  evidence := []
+/-- The helper T cell transcribes HIV DNA -/
+def aqa_3_2_4_14_za : Statement where
+  id := "aqa-3.2.4-14.za"
+  text := "The helper T cell transcribes HIV DNA"
+  claim := .rel Rel.hasInput (e_GO_0006351.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) e_BLN_hiv_dna
+  evidence := []
+/-- Transcription of HIV DNA gives viral mRNA -/
+def aqa_3_2_4_14_zb : Statement where
+  id := "aqa-3.2.4-14.zb"
+  text := "Transcription of HIV DNA gives viral mRNA"
+  claim := .rel Rel.hasOutput (e_GO_0006351.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) (e_CHEBI_33699.inCtx { taxon := e_NCBITaxon_12721 })
+  evidence := []
+/-- Transcription of HIV DNA gives new viral RNA -/
+def aqa_3_2_4_14_zc : Statement where
+  id := "aqa-3.2.4-14.zc"
+  text := "Transcription of HIV DNA gives new viral RNA"
+  claim := .rel Rel.hasOutput (e_GO_0006351.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) e_BLN_hiv_rna
+  evidence := []
+/-- The helper T cell translates viral mRNA -/
+def aqa_3_2_4_14_zd : Statement where
+  id := "aqa-3.2.4-14.zd"
+  text := "The helper T cell translates viral mRNA"
+  claim := .rel Rel.hasInput (e_GO_0006412.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) (e_CHEBI_33699.inCtx { taxon := e_NCBITaxon_12721 })
+  evidence := []
+/-- Translating viral mRNA gives new HIV proteins -/
+def aqa_3_2_4_14_ze : Statement where
+  id := "aqa-3.2.4-14.ze"
+  text := "Translating viral mRNA gives new HIV proteins"
+  claim := .rel Rel.hasOutput (e_GO_0006412.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) e_BLN_hiv_protein
+  evidence := []
+/-- New HIV particles are built in the helper T cell from viral proteins -/
+def aqa_3_2_4_14_zf : Statement where
+  id := "aqa-3.2.4-14.zf"
+  text := "New HIV particles are built in the helper T cell from viral proteins"
+  claim := .rel Rel.hasInput (e_GO_0019068.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) e_BLN_hiv_protein
+  evidence := []
+/-- New HIV particles are built from viral RNA -/
+def aqa_3_2_4_14_zg : Statement where
+  id := "aqa-3.2.4-14.zg"
+  text := "New HIV particles are built from viral RNA"
+  claim := .rel Rel.hasInput (e_GO_0019068.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) e_BLN_hiv_rna
+  evidence := []
+/-- Assembled particles then bud off -/
+def aqa_3_2_4_14_zh : Statement where
+  id := "aqa-3.2.4-14.zh"
+  text := "Assembled particles then bud off"
+  claim := .rel Rel.precedes (e_GO_0019068.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) (e_GO_0046755.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 })
+  evidence := []
+/-- Budding takes part of the helper T cell's surface membrane -/
+def aqa_3_2_4_14_zi : Statement where
+  id := "aqa-3.2.4-14.zi"
+  text := "Budding takes part of the helper T cell's surface membrane"
+  claim := .rel Rel.hasInput (e_GO_0046755.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) (e_GO_0005886.inCtx { cellType := e_CL_0000912 })
+  evidence := []
+/-- Budding releases new HIV particles -/
+def aqa_3_2_4_14_zj : Statement where
+  id := "aqa-3.2.4-14.zj"
+  text := "Budding releases new HIV particles"
+  claim := .rel Rel.hasOutput (e_GO_0046755.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) (e_BLN_virus_particle.inCtx { taxon := e_NCBITaxon_12721 })
+  evidence := []
+/-- The HIV envelope is formed during budding -/
+def aqa_3_2_4_14_zk : Statement where
+  id := "aqa-3.2.4-14.zk"
+  text := "The HIV envelope is formed during budding"
+  claim := .rel ⟨.ro, 2354, false⟩ (e_GO_0019031.inCtx { taxon := e_NCBITaxon_12721 }) (e_GO_0046755.inCtx { taxon := e_NCBITaxon_12721 })
+  evidence := []
+/-- HIV replicating in a helper T cell kills it -/
+def aqa_3_2_4_15_a : Statement where
+  id := "aqa-3.2.4-15.a"
+  text := "HIV replicating in a helper T cell kills it"
+  claim := .effect (e_BLN_virus_replication.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) .pos (.process (e_GO_0008219.inCtx { cellType := e_CL_0000912 }))
+  evidence := []
+/-- HIV replication lowers the helper T cell count in the blood -/
+def aqa_3_2_4_15_b : Statement where
+  id := "aqa-3.2.4-15.b"
+  text := "HIV replication lowers the helper T cell count in the blood"
+  claim := .effect (e_BLN_virus_replication.inCtx { cellType := e_CL_0000912, taxon := e_NCBITaxon_12721 }) .neg (.phenotype e_BLN_helper_t_count)
+  evidence := []
+/-- Fewer helper T cells means fewer B cells are activated -/
+def aqa_3_2_4_15_c : Statement where
+  id := "aqa-3.2.4-15.c"
+  text := "Fewer helper T cells means fewer B cells are activated"
+  claim := .effect e_BLN_helper_t_count .pos (.process (e_GO_0001775.inCtx { cellType := e_CL_0000236 }))
+  evidence := []
+/-- Fewer helper T cells means fewer cytotoxic T cells are activated -/
+def aqa_3_2_4_15_d : Statement where
+  id := "aqa-3.2.4-15.d"
+  text := "Fewer helper T cells means fewer cytotoxic T cells are activated"
+  claim := .effect e_BLN_helper_t_count .pos (.process (e_GO_0001775.inCtx { cellType := e_CL_0000910 }))
+  evidence := []
+/-- Fewer helper T cells means a weaker immune response -/
+def aqa_3_2_4_15_e : Statement where
+  id := "aqa-3.2.4-15.e"
+  text := "Fewer helper T cells means a weaker immune response"
+  claim := .effect e_BLN_helper_t_count .pos (.process e_GO_0006955)
+  evidence := []
+/-- Fewer helper T cells lets pathogens build up -/
+def aqa_3_2_4_15_f : Statement where
+  id := "aqa-3.2.4-15.f"
+  text := "Fewer helper T cells lets pathogens build up"
+  claim := .effect e_BLN_helper_t_count .neg (.amount e_BLN_pathogen)
+  evidence := []
+/-- AIDS is marked by a very low helper T cell count -/
+def aqa_3_2_4_15_g : Statement where
+  id := "aqa-3.2.4-15.g"
+  text := "AIDS is marked by a very low helper T cell count"
+  claim := .rel ⟨.ro, 53, false⟩ e_MONDO_0012268 e_BLN_low_helper_t_count
+  evidence := []
+/-- In AIDS the immune system has failed -/
+def aqa_3_2_4_15_h : Statement where
+  id := "aqa-3.2.4-15.h"
+  text := "In AIDS the immune system has failed"
+  claim := .rel ⟨.ro, 53, false⟩ e_MONDO_0012268 e_HP_0002721
+  evidence := []
+/-- A very low helper T cell count causes immune failure -/
+def aqa_3_2_4_15_i : Statement where
+  id := "aqa-3.2.4-15.i"
+  text := "A very low helper T cell count causes immune failure"
+  claim := .effect e_BLN_low_helper_t_count .pos (.phenotype e_HP_0002721)
+  evidence := []
+/-- AIDS raises the risk of opportunistic infections -/
+def aqa_3_2_4_15_j : Statement where
+  id := "aqa-3.2.4-15.j"
+  text := "AIDS raises the risk of opportunistic infections"
+  claim := .effect e_MONDO_0012268 .pos (.disease e_BLN_opportunistic_infection)
+  evidence := []
+/-- AIDS raises the risk of cancer -/
+def aqa_3_2_4_15_k : Statement where
+  id := "aqa-3.2.4-15.k"
+  text := "AIDS raises the risk of cancer"
+  claim := .effect e_MONDO_0012268 .pos (.disease e_MONDO_0004992)
+  evidence := []
+/-- Opportunistic infections cause the symptoms of AIDS -/
+def aqa_3_2_4_15_l : Statement where
+  id := "aqa-3.2.4-15.l"
+  text := "Opportunistic infections cause the symptoms of AIDS"
+  claim := .effect e_BLN_opportunistic_infection .pos (.phenotype e_BLN_aids_symptoms)
+  evidence := []
+/-- Cancers cause some symptoms of AIDS -/
+def aqa_3_2_4_15_m : Statement where
+  id := "aqa-3.2.4-15.m"
+  text := "Cancers cause some symptoms of AIDS"
+  claim := .quant .some (.effect e_MONDO_0004992 .pos (.phenotype e_BLN_aids_symptoms))
+  evidence := []
+/-- A working immune system keeps opportunistic infections down -/
+def aqa_3_2_4_15_n : Statement where
+  id := "aqa-3.2.4-15.n"
+  text := "A working immune system keeps opportunistic infections down"
+  claim := .effect e_UBERON_0002405 .neg (.disease e_BLN_opportunistic_infection)
+  evidence := []
+/-- A working immune system keeps cancers down -/
+def aqa_3_2_4_15_o : Statement where
+  id := "aqa-3.2.4-15.o"
+  text := "A working immune system keeps cancers down"
+  claim := .effect e_UBERON_0002405 .neg (.disease e_MONDO_0004992)
+  evidence := []
+/-- Antibiotics reduce the number of bacteria -/
+def aqa_3_2_4_15_p : Statement where
+  id := "aqa-3.2.4-15.p"
+  text := "Antibiotics reduce the number of bacteria"
+  claim := .effect e_BLN_antibiotic .neg (.amount e_NCBITaxon_2)
+  evidence := []
+/-- Most antibiotics kill bacteria -/
+def aqa_3_2_4_15_q : Statement where
+  id := "aqa-3.2.4-15.q"
+  text := "Most antibiotics kill bacteria"
+  claim := .quant .most (.effect e_BLN_antibiotic .pos (.process (e_GO_0008219.inCtx { taxon := e_NCBITaxon_2 })))
+  evidence := []
+/-- Bacteria build their cell wall with specific enzymes -/
+def aqa_3_2_4_15_r : Statement where
+  id := "aqa-3.2.4-15.r"
+  text := "Bacteria build their cell wall with specific enzymes"
+  claim := .rel ⟨.ro, 57, false⟩ (e_GO_0042546.inCtx { taxon := e_NCBITaxon_2 }) e_BLN_bact_wall_enzyme
+  evidence := []
+/-- Some antibiotics block the enzymes that build the bacterial wall -/
+def aqa_3_2_4_15_s : Statement where
+  id := "aqa-3.2.4-15.s"
+  text := "Some antibiotics block the enzymes that build the bacterial wall"
+  claim := .quant .some (.effect e_BLN_antibiotic .neg (.activity e_BLN_bact_wall_enzyme))
+  evidence := []
+/-- Some antibiotics stop bacteria making their cell wall -/
+def aqa_3_2_4_15_t : Statement where
+  id := "aqa-3.2.4-15.t"
+  text := "Some antibiotics stop bacteria making their cell wall"
+  claim := .quant .some (.effect e_BLN_antibiotic .neg (.process (e_GO_0042546.inCtx { taxon := e_NCBITaxon_2 })))
+  evidence := []
+/-- Some antibiotics stop protein synthesis on bacterial ribosomes -/
+def aqa_3_2_4_15_u : Statement where
+  id := "aqa-3.2.4-15.u"
+  text := "Some antibiotics stop protein synthesis on bacterial ribosomes"
+  claim := .quant .some (.effect e_BLN_antibiotic .neg (.process (e_GO_0006412.inCtx { taxon := e_NCBITaxon_2 })))
+  evidence := []
+/-- A virus has no cell wall -/
+def aqa_3_2_4_15_v : Statement where
+  id := "aqa-3.2.4-15.v"
+  text := "A virus has no cell wall"
+  claim := .notRel Rel.hasPart e_BLN_virus_particle e_GO_0005618
+  evidence := []
+/-- A virus has no bacterial ribosomes -/
+def aqa_3_2_4_15_w : Statement where
+  id := "aqa-3.2.4-15.w"
+  text := "A virus has no bacterial ribosomes"
+  claim := .notRel Rel.hasPart e_BLN_virus_particle (e_GO_0005840.inCtx { taxon := e_NCBITaxon_2 })
+  evidence := []
+/-- A virus has no metabolism of its own -/
+def aqa_3_2_4_15_x : Statement where
+  id := "aqa-3.2.4-15.x"
+  text := "A virus has no metabolism of its own"
+  claim := .notRel Rel.capableOf e_BLN_virus_particle e_GO_0008152
+  evidence := []
+/-- Antibiotics do not affect virus replication -/
+def aqa_3_2_4_15_y : Statement where
+  id := "aqa-3.2.4-15.y"
+  text := "Antibiotics do not affect virus replication"
+  claim := .noEffect e_BLN_antibiotic (.process e_BLN_virus_replication)
+  evidence := []
+/-- Smooth endoplasmic reticulum has no ribosomes on it -/
+def aqa_3_2_1_1_1_zzg : Statement where
+  id := "aqa-3.2.1.1-1.zzg"
+  text := "Smooth endoplasmic reticulum has no ribosomes on it"
+  claim := .notRel Rel.hasPart e_GO_0005790 e_GO_0005840
+  evidence := []
+/-- The nuclear envelope breaks down in prophase -/
+def aqa_3_2_2_5_zc : Statement where
+  id := "aqa-3.2.2-5.zc"
+  text := "The nuclear envelope breaks down in prophase"
+  claim := .rel Rel.happensDuring e_GO_0051081 e_GO_0000088
+  evidence := []
+/-- What breaks down is the nuclear envelope -/
+def aqa_3_2_2_5_zd : Statement where
+  id := "aqa-3.2.2-5.zd"
+  text := "What breaks down is the nuclear envelope"
+  claim := .rel Rel.hasInput e_GO_0051081 e_GO_0005635
+  evidence := []
+/-- Chromosomes condense in prophase -/
+def aqa_3_2_2_8_i : Statement where
+  id := "aqa-3.2.2-8.i"
+  text := "Chromosomes condense in prophase"
+  claim := .rel Rel.happensDuring e_GO_0007076 e_GO_0000088
+  evidence := []
+/-- The nuclear envelope is present through interphase -/
+def aqa_3_2_2_8_j : Statement where
+  id := "aqa-3.2.2-8.j"
+  text := "The nuclear envelope is present through interphase"
+  claim := .rel ⟨.ro, 2490, false⟩ e_GO_0005635 e_GO_0051325
+  evidence := []
+/-- The adaptive response is specific to one antigen -/
+def aqa_3_2_4_2_q : Statement where
+  id := "aqa-3.2.4-2.q"
+  text := "The adaptive response is specific to one antigen"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0002250 e_BLN_antigen_specific
+  evidence := []
 
 end BioLean.ALevel.AQA32

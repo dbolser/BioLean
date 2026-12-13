@@ -953,6 +953,7 @@ antigen_specific	phenotype	BLN:antigen_specific	specific to one antigen
 heavy_chain	chemical	BLN:heavy_chain	heavy polypeptide chain of an antibody
 light_chain	chemical	BLN:light_chain	light polypeptide chain of an antibody
 constant_region	component	BLN:constant_region	constant region of an antibody
+class_constant_region	component	BLN:class_constant_region	constant region shared by the antibodies of one class
 mass	phenotype	PATO:0000125	mass
 specific_metabolic_rate	phenotype	BLN:specific_metabolic_rate	metabolic rate per unit of body mass
 heat_loss_per_volume	phenotype	BLN:heat_loss_per_volume	rate of heat loss per unit of body volume
@@ -1031,3 +1032,598 @@ genetically_identical	phenotype	BLN:genetically_identical	genetically identical 
 identical_structure	phenotype	BLN:identical_structure	identical structure of molecules
 infected_cell	cellType	BLN:infected_cell	body cell infected by a pathogen
 pore_formation	process	BLN:pore_formation	formation of pores in a cell surface membrane
+virus_infected_cell	cellType	BLN:virus_infected_cell	body cell infected by a virus
+transplanted_cell	cellType	BLN:transplanted_cell	cell of transplanted tissue
+protein_secretion	process	GO:0009306	protein secretion
+tissue_fluid	anatomy	UBERON:0000913	interstitial fluid
+antibody_monomer	protein	BLN:antibody_monomer	antibody monomer
+y_shape	phenotype	BLN:y_shape	Y shape
+arm_tip	component	BLN:arm_tip	tip of an arm of an antibody monomer
+hinge_region	component	BLN:hinge_region	hinge region of an antibody
+flexible	phenotype	BLN:flexible	flexibility
+binding_span	phenotype	BLN:binding_span	span between antigens that an antibody's two binding sites can both reach
+antibody_class	phenotype	BLN:antibody_class	class of an antibody
+antibody_rate	phenotype	BLN:antibody_rate	rate of antibody production
+antibody_secretion_rate	phenotype	BLN:antibody_secretion_rate	amount of antibody a cell secretes per unit time
+specific_cell_number	phenotype	BLN:specific_cell_number	number of B and T cells specific to the antigen
+first_exposure	process	BLN:first_exposure	first exposure to an antigen
+second_exposure	process	BLN:second_exposure	later exposure to the same antigen
+disease_symptoms	phenotype	BLN:disease_symptoms	symptoms of disease
+volume	phenotype	PATO:0000918	volume
+growth_with_size	phenotype	BLN:growth_with_size	rate of increase as an object gets larger
+cube_1cm	anatomy	BLN:cube_1cm	cube of side 1 cm
+cube_2cm	anatomy	BLN:cube_2cm	cube of side 2 cm
+cube_3cm	anatomy	BLN:cube_3cm	cube of side 3 cm
+heat	chemical	BLN:heat	heat
+heat_production	phenotype	BLN:heat_production	rate of heat production by an organism
+heat_loss	phenotype	BLN:heat_loss	rate of heat loss to the surroundings
+heat_loss_per_mass	phenotype	BLN:heat_loss_per_mass	rate of heat loss per unit of body mass
+substrate_use_per_mass	phenotype	BLN:substrate_use_per_mass	respiratory substrate use per unit of body mass
+high_antibody_output	phenotype	BLN:high_antibody_output	secretion of large amounts of antibody
+pathogen_killing	process	GO:0031640	killing of cells of another organism
+symptom_onset	process	BLN:symptom_onset	onset of symptoms of disease
+nuclear_envelope	component	GO:0005635	nuclear envelope
+nuclear_pore	component	GO:0005643	nuclear pore
+nucleolus	component	GO:0005730	nucleolus
+rrna_transcription	process	GO:0009303	rRNA transcription
+ribosome_biogenesis	process	GO:0042254	ribosome biogenesis
+mito_envelope	component	GO:0005740	mitochondrial envelope
+chloroplast_envelope	component	GO:0009941	chloroplast envelope
+mito_crista	component	GO:0030061	mitochondrial crista
+membrane_fold	component	BLN:membrane_fold	fold of a membrane
+chloroplast_thylakoid	component	GO:0009534	chloroplast thylakoid
+granum	component	GO:0009542	granum
+stacked_form	phenotype	BLN:stacked_form	stacked arrangement
+fluid_state	phenotype	BLN:fluid_state	fluid
+golgi_apparatus	component	GO:0005794	Golgi apparatus
+golgi_cisterna	component	GO:0031985	Golgi cisterna
+golgi_vesicle	component	GO:0005798	Golgi-associated vesicle
+protein_modification	process	GO:0036211	protein modification process
+lipid_modification	process	GO:0030258	lipid modification
+vesicle_packaging	process	BLN:vesicle_packaging	packaging of proteins and lipids into vesicles
+exocytosis	process	GO:0006887	exocytosis
+lysosome	component	GO:0005764	lysosome
+intracellular_digestion	process	BLN:intracellular_digestion	digestion of material inside a cell
+lysosomal_enzyme_release	process	BLN:lysosomal_enzyme_release	release of enzymes from a lysosome
+worn_organelle	component	BLN:worn_organelle	worn-out organelle
+engulfed_material	chemical	BLN:engulfed_material	material taken into a cell by endocytosis
+cytosol	component	GO:0005829	cytosol
+protein_folding	process	GO:0006457	protein folding
+protein_transport	process	GO:0015031	protein transport
+rough_er	component	GO:0005791	rough endoplasmic reticulum
+fungal_cell_wall	component	GO:0009277	fungal-type cell wall
+chitin	chemical	CHEBI:17029	chitin
+fungi	taxon	NCBITaxon:4751	Fungi
+algae	taxon	BLN:algae	algae
+cell_support	phenotype	BLN:cell_support	mechanical support of a cell
+plant_vacuole	component	GO:0000325	plant-type vacuole
+cell_sap	chemical	BLN:cell_sap	cell sap
+turgor	phenotype	PATO:0001620	turgor
+selective_permeability	phenotype	BLN:selective_permeability	selective permeability (control over what enters or leaves the cell)
+function_organelle	component	BLN:function_organelle	organelle that carries out a cell's particular function
+muscle_cell	cellType	CL:0000187	muscle cell
+sperm	cellType	CL:0000019	sperm
+high_energy_demand	phenotype	BLN:high_energy_demand	high energy demand
+many_mitochondria	phenotype	BLN:many_mitochondria	having many mitochondria
+many_chloroplasts	phenotype	BLN:many_chloroplasts	having many chloroplasts
+many_lysosomes	phenotype	BLN:many_lysosomes	having many lysosomes
+acinar_cell	cellType	CL:0002064	pancreatic acinar cell
+extensive_amount	phenotype	BLN:extensive_amount	extensive (present in large amount)
+palisade_cell	cellType	BLN:palisade_cell	palisade mesophyll cell of a leaf
+enterocyte	cellType	CL:0000584	enterocyte
+small_intestine	anatomy	UBERON:0002108	small intestine
+optical_microscope	anatomy	BLN:optical_microscope	optical (light) microscope
+electron_microscope	anatomy	BLN:electron_microscope	electron microscope
+transmission_em	anatomy	BLN:transmission_em	transmission electron microscope
+scanning_em	anatomy	BLN:scanning_em	scanning electron microscope
+glass_lens	anatomy	BLN:glass_lens	glass lens
+light_focusing	process	BLN:light_focusing	focusing of a beam of light
+electromagnet	anatomy	BLN:electromagnet	electromagnet
+electron_focusing	process	BLN:electron_focusing	focusing of a beam of electrons
+visible_light	chemical	BLN:visible_light	visible light
+electron_beam	chemical	BLN:electron_beam	beam of electrons
+wavelength	phenotype	PATO:0001242	wavelength
+imaging_wavelength	phenotype	BLN:imaging_wavelength	wavelength of the radiation a microscope uses
+light_wavelength	phenotype	BLN:light_wavelength	wavelength of visible light
+resolving_power	phenotype	BLN:resolving_power	resolving power
+optical_resolving_power	phenotype	BLN:optical_resolving_power	resolving power of an optical microscope
+min_separable_distance	phenotype	BLN:min_separable_distance	smallest distance between two points still seen as separate
+microscope_resolution	phenotype	BLN:microscope_resolution	resolution of a microscope
+live_imaging	process	BLN:live_imaging	viewing of living specimens
+colour_imaging	process	BLN:colour_imaging	forming an image in colour
+ribosome_resolving	process	BLN:ribosome_resolving	resolving ribosomes as separate structures
+tem_specimen	anatomy	BLN:tem_specimen	specimen viewed in a transmission electron microscope
+very_thin	phenotype	BLN:very_thin	very thin
+electron_transmission	process	BLN:electron_transmission	passing of an electron beam through a specimen
+specimen_density	phenotype	BLN:specimen_density	density of a part of a specimen
+electron_absorption	process	BLN:electron_absorption	absorption of electrons by a part of a specimen
+image_darkness	phenotype	BLN:image_darkness	darkness of the matching part of the electron micrograph
+flat_internal_image	anatomy	BLN:flat_internal_image	flat (two-dimensional) image of the internal structures of a specimen
+tem_practical_resolution	phenotype	BLN:tem_practical_resolution	resolving power a transmission electron microscope reaches in practice
+beam_scanning	process	BLN:beam_scanning	sweeping of an electron beam over the specimen surface
+scattered_electron_collection	process	BLN:scattered_electron_collection	collection of electrons scattered from a specimen surface
+surface_3d_image	anatomy	BLN:surface_3d_image	three-dimensional image of the surface of a specimen
+em_specimen	anatomy	BLN:em_specimen	specimen viewed in an electron microscope
+vacuum	anatomy	BLN:vacuum	vacuum
+dead	phenotype	PATO:0001422	dead
+eyepiece_graticule	anatomy	BLN:eyepiece_graticule	eyepiece graticule
+stage_micrometer	anatomy	BLN:stage_micrometer	stage micrometer
+microscope_slide	anatomy	BLN:microscope_slide	microscope slide
+known_scale	anatomy	BLN:known_scale	scale of divisions of known length
+graticule_calibration	process	BLN:graticule_calibration	calibration of an eyepiece graticule
+graticule_division_length	phenotype	BLN:graticule_division_length	real length of one eyepiece graticule division
+objective_lens	anatomy	BLN:objective_lens	objective lens in use
+objective_change	process	BLN:objective_change	change to a different objective lens
+graticule_measured_size	phenotype	BLN:graticule_measured_size	actual size of an object measured with an eyepiece graticule
+divisions_times_length	phenotype	BLN:divisions_times_length	graticule divisions spanned times the real length of one division
+magnification	phenotype	BLN:magnification	magnification
+image_actual_ratio	phenotype	BLN:image_actual_ratio	ratio of image size to the actual size of the object
+empty_magnification	phenotype	BLN:empty_magnification	magnification raised past the resolution limit of a microscope
+image_size	phenotype	BLN:image_size	size of the image
+visible_detail	phenotype	BLN:visible_detail	amount of detail seen in the image
+mitotic_prophase	process	GO:0000088	mitotic prophase
+mitotic_metaphase	process	GO:0000089	mitotic metaphase
+mitotic_anaphase	process	GO:0000090	mitotic anaphase
+mitotic_telophase	process	GO:0000093	mitotic telophase
+g2_phase	process	GO:0051319	G2 phase
+centromere	component	GO:0000775	chromosome, centromeric region
+mitotic_spindle	component	GO:0072686	mitotic spindle
+spindle_pole	component	GO:0000922	spindle pole
+spindle_microtubule	component	GO:0005876	spindle microtubule
+mitotic_spindle_assembly	process	GO:0090307	mitotic spindle assembly
+mitotic_condensation	process	GO:0007076	mitotic chromosome condensation
+mitotic_cohesion	process	GO:0007064	mitotic sister chromatid cohesion
+metaphase_alignment	process	GO:0051310	metaphase chromosome alignment
+mitotic_decondensation	process	GO:0007083	mitotic chromosome decondensation
+sister_chromatid	component	BLN:sister_chromatid	sister chromatid
+sister_chromatid_identity	phenotype	BLN:sister_chromatid_identity	genetic identity with its sister chromatid
+cell_equator	component	BLN:cell_equator	equator of the cell
+uncoiled_state	phenotype	BLN:uncoiled_state	uncoiled
+distinct_threads	phenotype	BLN:distinct_threads	visible as distinct threads
+visible_lm	phenotype	BLN:visible_lm	visible under a light microscope
+opposite_ends	phenotype	BLN:opposite_ends	at opposite ends of the cell
+centromere_division	process	BLN:centromere_division	division of the centromere
+spindle_fibre_shortening	process	BLN:spindle_fibre_shortening	shortening of spindle fibres
+chromatid_poleward_movement	process	BLN:chromatid_poleward_movement	movement of sister chromatids to opposite poles
+centromere_leading	phenotype	BLN:centromere_leading	moving centromere first
+v_shaped	phenotype	BLN:v_shaped	V-shaped
+parent_nucleus_identity	phenotype	BLN:parent_nucleus_identity	genetic identity with the parent nucleus
+sister_nucleus_identity	phenotype	BLN:sister_nucleus_identity	genetic identity with the other nucleus from the same division
+glycoprotein	chemical	CHEBI:17089	glycoprotein
+glycolipid	chemical	CHEBI:33563	glycolipid
+cholesterol	chemical	CHEBI:16113	cholesterol
+membrane_fluidity	phenotype	BLN:membrane_fluidity	fluidity of a membrane
+lateral_membrane_movement	process	BLN:lateral_membrane_movement	sideways movement within one layer of a membrane bilayer
+mosaic_arrangement	phenotype	BLN:mosaic_arrangement	mosaic-like scattered arrangement within a bilayer
+one_side_of_bilayer	phenotype	BLN:one_side_of_bilayer	position confined to one layer or one face of a bilayer
+membrane_folding	phenotype	BLN:membrane_folding	folding of a membrane
+many_transporters	phenotype	BLN:many_transporters	large number of carrier and channel proteins
+transporter_number	phenotype	BLN:transporter_number	number of channel or carrier proteins in a membrane
+mitochondrion_number	phenotype	BLN:mitochondrion_number	number of mitochondria in a cell
+crossing_rate	phenotype	BLN:crossing_rate	number of molecules crossing a membrane per unit time
+conc_gradient	phenotype	BLN:conc_gradient	steepness of the concentration gradient across a membrane
+gradient_below_sat	phenotype	BLN:gradient_below_sat	concentration gradient while some channel or carrier proteins stay free
+gradient_at_sat	phenotype	BLN:gradient_at_sat	concentration gradient while every channel or carrier protein stays occupied
+passive_up_crossing	process	BLN:passive_up_crossing	random crossing of a membrane by molecules towards the higher concentration
+passive_down_crossing	process	BLN:passive_down_crossing	random crossing of a membrane by molecules towards the lower concentration
+water_to_higher_wp	process	BLN:water_to_higher_wp	movement of water molecules across a membrane towards the higher water potential
+water_to_lower_wp	process	BLN:water_to_lower_wp	movement of water molecules across a membrane towards the lower water potential
+virion_surface	component	BLN:virion_surface	outer surface of a virus particle
+self_status	phenotype	BLN:self_status	status of a cell as self or non-self
+antigenic_variability	process	BLN:antigenic_variability	antigenic variability
+antigen_shape_change	process	BLN:antigen_shape_change	change in the shape of a pathogen antigen
+antigen_gene_mutation	process	BLN:antigen_gene_mutation	mutation in a gene coding for a pathogen antigen
+varied_antigen	chemical	BLN:varied_antigen	pathogen antigen changed in shape since the immune system last met it
+reinfection	process	BLN:reinfection	infection of a person again by the same pathogen
+vaccine	chemical	BLN:vaccine	vaccine
+vaccination	process	BLN:vaccination	vaccination
+influenza_vaccine	chemical	BLN:influenza_vaccine	influenza vaccine
+vaccine_protection	phenotype	BLN:vaccine_protection	protection a vaccine gives against a new strain of the pathogen
+reformulation_frequency	phenotype	BLN:reformulation_frequency	frequency of changes to a vaccine's composition
+frequent_reformulation	phenotype	BLN:frequent_reformulation	frequent change of vaccine composition
+dead_pathogen	taxon	BLN:dead_pathogen	killed pathogen
+attenuated_pathogen	taxon	BLN:attenuated_pathogen	weakened (attenuated) pathogen
+purified_antigen	chemical	BLN:purified_antigen	antigen purified from a pathogen
+disease_causing	phenotype	BLN:disease_causing	ability to cause disease
+pathogen_transmission	process	BLN:pathogen_transmission	transmission of a pathogen from one person to another
+herd_immunity	phenotype	BLN:herd_immunity	herd immunity
+vaccination_coverage	phenotype	BLN:vaccination_coverage	vaccinated proportion of a population
+coverage_above_threshold	phenotype	BLN:coverage_above_threshold	vaccination coverage above the herd immunity threshold
+coverage_below_threshold	phenotype	BLN:coverage_below_threshold	vaccination coverage below the herd immunity threshold
+unvaccinated_person	taxon	BLN:unvaccinated_person	unvaccinated person
+young_baby	taxon	BLN:young_baby	young baby
+immunocompromised_person	taxon	BLN:immunocompromised_person	person with a weakened immune system
+infection_risk	phenotype	BLN:infection_risk	chance of becoming infected
+infected_contact	phenotype	BLN:infected_contact	chance of meeting an infected person
+active_immunity	phenotype	BLN:active_immunity	active immunity
+passive_immunity	phenotype	BLN:passive_immunity	passive immunity
+natural_active_immunity	phenotype	BLN:natural_active_immunity	natural active immunity
+artificial_active_immunity	phenotype	BLN:artificial_active_immunity	artificial active immunity
+natural_passive_immunity	phenotype	BLN:natural_passive_immunity	natural passive immunity
+artificial_passive_immunity	phenotype	BLN:artificial_passive_immunity	artificial passive immunity
+self_antibody_making	process	BLN:self_antibody_making	production of antibodies by the body's own immune system
+pathogen_infection	process	BLN:pathogen_infection	infection by a pathogen
+antibody_receipt	process	BLN:antibody_receipt	receipt of antibodies from another source
+received_antibody	protein	BLN:received_antibody	antibody received from another source
+maternal_ab_transfer	process	BLN:maternal_ab_transfer	transfer of antibodies from a mother to her baby
+placental_ab_transfer	process	BLN:placental_ab_transfer	transfer of antibodies across the placenta
+milk_ab_transfer	process	BLN:milk_ab_transfer	transfer of antibodies in breast milk
+antibody_injection	process	BLN:antibody_injection	injection of antibodies
+antibody_breakdown	process	BLN:antibody_breakdown	breakdown of antibodies
+immunity_duration	phenotype	BLN:immunity_duration	length of time the immunity lasts
+immunity_onset_time	phenotype	BLN:immunity_onset_time	time taken for immunity to develop
+long_lasting	phenotype	BLN:long_lasting	long-lasting
+short_lasting	phenotype	BLN:short_lasting	short-lived
+immediate_onset	phenotype	BLN:immediate_onset	immediate onset
+hiv	taxon	NCBITaxon:12721	Human immunodeficiency virus
+retroviridae	taxon	NCBITaxon:11632	Retroviridae
+hiv_rna	chemical	BLN:hiv_rna	HIV RNA
+hiv_dna	chemical	BLN:hiv_dna	HIV DNA
+hiv_protein	protein	BLN:hiv_protein	HIV protein
+viral_envelope	component	GO:0019031	viral envelope
+cd4_receptor	protein	PR:000001004	CD4 molecule
+viral_attachment	process	GO:0019062	virion attachment to host cell
+viral_uncoating	process	GO:0019061	uncoating of virus
+viral_integration	process	GO:0044826	viral genome integration into host DNA
+viral_budding	process	GO:0046755	viral budding
+virus_replication	process	BLN:virus_replication	replication of a virus
+helper_t_count	phenotype	BLN:helper_t_count	number of helper T cells in the blood
+low_helper_t_count	phenotype	BLN:low_helper_t_count	very low number of helper T cells in the blood
+aids_disease	disease	MONDO:0012268	AIDS
+immunodeficiency	phenotype	HP:0002721	immunodeficiency
+opportunistic_infection	disease	BLN:opportunistic_infection	opportunistic infection
+aids_symptoms	phenotype	BLN:aids_symptoms	symptoms of AIDS
+antibiotic	chemical	BLN:antibiotic	antibiotic
+bact_wall_enzyme	protein	BLN:bact_wall_enzyme	enzyme of bacterial cell wall synthesis
+cell_wall_biogenesis	process	GO:0042546	cell wall biogenesis
+metabolism	process	GO:0008152	metabolic process
+unicellular_organism	taxon	BLN:unicellular_organism	single-celled organism
+high_sa_v	phenotype	BLN:high_sa_v	large ratio of surface area to volume
+short_diffusion	phenotype	BLN:short_diffusion	short diffusion distance
+gas_diffusion	process	BLN:gas_diffusion	diffusion of oxygen and carbon dioxide
+insecta	taxon	NCBITaxon:50557	Insecta
+actinopterygii	taxon	NCBITaxon:7898	Actinopterygii
+tracheal_system	anatomy	BLN:tracheal_system	insect tracheal system
+spiracle	anatomy	BLN:spiracle	spiracle
+insect_trachea	anatomy	BLN:insect_trachea	insect trachea
+tracheole	anatomy	BLN:tracheole	tracheole
+respiring_tissue	anatomy	BLN:respiring_tissue	respiring tissue
+insect_air_flow	process	BLN:insect_air_flow	movement of air through an insect tracheal system
+gas_exchange	process	GO:0007585	gas exchange
+gas_gradient	phenotype	BLN:gas_gradient	concentration gradient of oxygen or carbon dioxide
+abdominal_pumping	process	BLN:abdominal_pumping	ventilation movements of an insect abdomen
+gill	anatomy	UBERON:0002535	gill
+gill_filament	anatomy	BLN:gill_filament	gill filament
+gill_lamella	anatomy	BLN:gill_lamella	gill lamella
+numerous	phenotype	BLN:numerous	present in large numbers
+gas_exchange_area	phenotype	BLN:gas_exchange_area	surface area available for gas exchange
+lamellar_epithelium	anatomy	BLN:lamellar_epithelium	epithelium of a gill lamella
+thin	phenotype	BLN:thin	thin
+capillary_network	anatomy	BLN:capillary_network	capillary network
+dense	phenotype	BLN:dense	dense
+water_blood_distance	phenotype	BLN:water_blood_distance	diffusion distance between the water and the blood
+lamellar_blood_flow	process	BLN:lamellar_blood_flow	flow of blood through a gill lamella
+opposite_to_water	phenotype	BLN:opposite_to_water	direction opposite to the flow of water over the gill
+o2_gradient_lamella	phenotype	BLN:o2_gradient_lamella	oxygen concentration gradient from water to blood along the whole lamella
+blood_o2_uptake	phenotype	BLN:blood_o2_uptake	amount of oxygen entering the blood
+dicot_leaf	anatomy	BLN:dicot_leaf	leaf of a dicotyledonous plant
+mesophyll_cell	anatomy	PO:0004006	mesophyll cell
+leaf_air_space	anatomy	BLN:leaf_air_space	air space in the leaf mesophyll
+mesophyll_gas_diffusion	process	BLN:mesophyll_gas_diffusion	diffusion of gases between the air spaces and the mesophyll cells
+stoma	anatomy	BLN:stoma	stoma
+anatomical_pore	anatomy	BLN:anatomical_pore	pore
+leaf_gas_diffusion	process	BLN:leaf_gas_diffusion	diffusion of carbon dioxide and oxygen into and out of the leaf
+guard_cell	cellType	BLN:guard_cell	guard cell
+stomatal_opening	process	BLN:stomatal_opening	stomatal opening
+stomatal_closure	process	GO:0090332	stomatal closure
+moist	phenotype	BLN:moist	moist
+large_area	phenotype	BLN:large_area	large surface area
+organism_water_loss	phenotype	BLN:organism_water_loss	rate of water loss from the organism
+insect_cuticle	anatomy	BLN:insect_cuticle	insect cuticle
+waxy	phenotype	BLN:waxy	waxy
+spiracle_valve	anatomy	BLN:spiracle_valve	spiracle valve
+spiracle_closure	process	BLN:spiracle_closure	closure of the spiracles
+spiracle_hair	anatomy	BLN:spiracle_hair	hair around a spiracle
+local_humidity	phenotype	BLN:local_humidity	humidity of the air trapped next to the surface
+wp_gradient_air	phenotype	BLN:wp_gradient_air	water potential gradient from the organism to the surrounding air
+xerophyte	taxon	BLN:xerophyte	xerophytic plant
+leaf_cuticle	anatomy	BLN:leaf_cuticle	leaf cuticle
+thick	phenotype	BLN:thick	thick
+sunken_stoma	anatomy	BLN:sunken_stoma	sunken stoma
+leaf_hair	anatomy	BLN:leaf_hair	leaf hair
+rolled_leaf	anatomy	BLN:rolled_leaf	rolled leaf
+few_stomata	phenotype	BLN:few_stomata	few stomata
+small_leaf_area	phenotype	BLN:small_leaf_area	small leaf surface area
+stomata_number	phenotype	BLN:stomata_number	number of stomata on a leaf
+leaf_area	phenotype	BLN:leaf_area	leaf surface area
+co2_uptake	process	BLN:co2_uptake	uptake of carbon dioxide by the leaf
+water_shortage	phenotype	BLN:water_shortage	shortage of water
+trachea	anatomy	UBERON:0003126	trachea
+main_bronchus	anatomy	UBERON:0002182	main bronchus
+bronchus	anatomy	UBERON:0002185	bronchus
+bronchiole	anatomy	UBERON:0002186	bronchiole
+alveolus	anatomy	UBERON:0002299	alveolus of lung
+alveolar_sac	anatomy	UBERON:0002169	alveolar sac
+lung	anatomy	UBERON:0002048	lung
+thoracic_cavity	anatomy	UBERON:0002224	thoracic cavity
+capillary	anatomy	UBERON:0001982	capillary
+capillary_bed	anatomy	UBERON:0013141	capillary bed
+diaphragm	anatomy	UBERON:0001103	diaphragm
+tube	anatomy	UBERON:0000025	tube
+diameter	phenotype	PATO:0001334	diameter
+thickness	phenotype	PATO:0000915	thickness
+gas_pressure	phenotype	PATO:0001025	pressure
+muscle_contraction	process	GO:0006936	muscle contraction
+muscle_relaxation	process	GO:0090075	relaxation of muscle
+trachea_ring	anatomy	BLN:trachea_ring	cartilage ring of the trachea
+trachea_collapse	process	BLN:trachea_collapse	collapse of the trachea
+trachea_branch	anatomy	BLN:trachea_branch	branch of the trachea
+bronchus_branch	anatomy	BLN:bronchus_branch	airway branch arising from a bronchus
+repeat_branched	phenotype	BLN:repeat_branched	repeatedly branched
+bronchiole_end	anatomy	BLN:bronchiole_end	far end of a bronchiole
+air_inflow	process	BLN:air_inflow	flow of air into the lungs
+air_outflow	process	BLN:air_outflow	flow of air out of the lungs
+alveolus_number	phenotype	BLN:alveolus_number	number of alveoli in the lungs
+alveolar_surface_area	phenotype	BLN:alveolar_surface_area	total alveolar surface area of the lungs
+alveolar_epithelium	anatomy	BLN:alveolar_epithelium	alveolar epithelium
+one_cell_thick	phenotype	BLN:one_cell_thick	one cell thick
+short_gas_path	phenotype	BLN:short_gas_path	short diffusion distance for gases
+capillary_wall	anatomy	BLN:capillary_wall	capillary wall
+dense_network	phenotype	BLN:dense_network	densely networked
+alv_diffusion_distance	phenotype	BLN:alv_diffusion_distance	diffusion distance between alveolar air and capillary blood
+lung_ventilation	process	BLN:lung_ventilation	ventilation of the lungs
+alv_blood_flow	process	BLN:alv_blood_flow	blood flow through the capillaries around the alveoli
+alv_o2_gradient	phenotype	BLN:alv_o2_gradient	steepness of the oxygen concentration gradient across the alveolar epithelium
+alv_co2_gradient	phenotype	BLN:alv_co2_gradient	steepness of the carbon dioxide concentration gradient across the alveolar epithelium
+alv_o2_diffusion	process	BLN:alv_o2_diffusion	diffusion of oxygen across the alveolar epithelium
+alv_co2_diffusion	process	BLN:alv_co2_diffusion	diffusion of carbon dioxide across the alveolar epithelium
+inspiration	process	BLN:inspiration	inspiration (breathing in)
+expiration	process	BLN:expiration	expiration (breathing out)
+forced_expiration	process	BLN:forced_expiration	forced expiration
+quiet_expiration	process	BLN:quiet_expiration	normal expiration at rest
+ext_intercostal	anatomy	BLN:ext_intercostal	external intercostal muscle
+int_intercostal	anatomy	BLN:int_intercostal	internal intercostal muscle
+intercostal_pair	anatomy	BLN:intercostal_pair	external and internal intercostal muscles
+ribcage_up_out	process	BLN:ribcage_up_out	upward and outward movement of the ribcage
+ribcage_down_in	process	BLN:ribcage_down_in	downward and inward movement of the ribcage
+diaphragm_flattening	process	BLN:diaphragm_flattening	flattening of the diaphragm
+diaphragm_doming	process	BLN:diaphragm_doming	upward doming of the diaphragm
+thoracic_volume	phenotype	BLN:thoracic_volume	volume of the thoracic cavity
+lung_air_pressure	phenotype	BLN:lung_air_pressure	air pressure inside the lungs
+outside_air	anatomy	BLN:outside_air	atmospheric air outside the body
+lung_recoil	process	BLN:lung_recoil	elastic recoil of the lungs
+concentration	phenotype	PATO:0000033	concentration
+ileum_lumen	anatomy	BLN:ileum_lumen	lumen of the ileum
+na_downhill_entry	process	BLN:na_downhill_entry	movement of sodium ions into a cell down their concentration gradient
+glucose_uphill_entry	process	BLN:glucose_uphill_entry	movement of glucose into a cell against its concentration gradient
+aa_uphill_entry	process	BLN:aa_uphill_entry	movement of amino acids into a cell against their concentration gradient
+glucose_exit_enterocyte	process	BLN:glucose_exit_enterocyte	movement of glucose out of an intestinal epithelial cell
+aa_exit_enterocyte	process	BLN:aa_exit_enterocyte	movement of amino acids out of an intestinal epithelial cell
+mixed_micelle	chemical	BLN:mixed_micelle	micelle
+micelle_lipid_delivery	process	BLN:micelle_lipid_delivery	delivery of lipid digestion products by micelles
+surface_lipid_conc	phenotype	BLN:surface_lipid_conc	concentration of monoglycerides and fatty acids at the epithelial cell surface
+lipid_soluble	phenotype	BLN:lipid_soluble	lipid-soluble
+mg_fa_uptake	process	BLN:mg_fa_uptake	uptake of monoglycerides and fatty acids into an intestinal epithelial cell
+tobacco_smoke	chemical	BLN:tobacco_smoke	tobacco smoke
+secondhand_smoke	chemical	BLN:secondhand_smoke	second-hand tobacco smoke breathed in by non-smokers
+carcinogen	chemical	CHEBI:50903	carcinogenic agent
+lung_cancer	disease	MONDO:0008903	lung cancer
+lung_disease	disease	MONDO:0005275	lung disorder
+heart	anatomy	UBERON:0000948	heart
+erythrocyte	cellType	CL:0000232	red blood cell
+aorta	anatomy	UBERON:0000947	aorta
+right_atrium	anatomy	UBERON:0002078	right atrium
+left_atrium	anatomy	UBERON:0002079	left atrium
+atrium	anatomy	UBERON:0002081	atrium
+ventricle	anatomy	UBERON:0002082	ventricle
+right_ventricle	anatomy	UBERON:0002080	right ventricle
+left_ventricle	anatomy	UBERON:0002084	left ventricle
+pulmonary_artery	anatomy	UBERON:0002012	pulmonary artery
+pulmonary_vein	anatomy	UBERON:0002016	pulmonary vein
+vena_cava	anatomy	UBERON:0004087	vena cava
+coronary_artery	anatomy	UBERON:0001621	coronary artery
+renal_artery	anatomy	UBERON:0001184	renal artery
+renal_vein	anatomy	UBERON:0001140	renal vein
+kidney	anatomy	UBERON:0002113	kidney
+aortic_branch	anatomy	BLN:aortic_branch	branch of the aorta
+av_valve	anatomy	UBERON:0002133	atrioventricular valve
+semilunar_valve	anatomy	UBERON:0005623	semilunar valve
+aortic_valve	anatomy	UBERON:0002137	aortic valve
+pulmonary_valve	anatomy	UBERON:0002146	pulmonary valve
+cardiac_muscle	anatomy	UBERON:0001133	heart muscle
+blood_circulation	process	GO:0008015	blood flow
+cardiac_muscle_contraction	process	GO:0060048	cardiac muscle contraction
+circulatory_system	anatomy	UBERON:0001009	circulatory system
+left_heart	anatomy	UBERON:0035553	left side of the heart
+right_heart	anatomy	UBERON:0035554	right side of the heart
+po2	phenotype	BLN:po2	partial pressure of oxygen
+hb_saturation	phenotype	BLN:hb_saturation	percentage saturation of haemoglobin with oxygen
+hb_dissoc_curve	phenotype	BLN:hb_dissoc_curve	oxyhaemoglobin dissociation curve (haemoglobin saturation against oxygen partial pressure)
+sigmoid_shape	phenotype	BLN:sigmoid_shape	S shape (sigmoid)
+first_o2_binding	process	BLN:first_o2_binding	binding of the first oxygen molecule to a haemoglobin molecule
+further_o2_binding	process	BLN:further_o2_binding	binding of further oxygen molecules to a haemoglobin molecule
+coop_o2_binding	process	BLN:coop_o2_binding	cooperative binding of oxygen by haemoglobin
+mid_curve_steepness	phenotype	BLN:mid_curve_steepness	steepness of the oxyhaemoglobin dissociation curve at middle partial pressures of oxygen
+o2_unloaded_per_po2_fall	phenotype	BLN:o2_unloaded_per_po2_fall	oxygen released by haemoglobin per small drop in oxygen partial pressure
+co2_conc	phenotype	BLN:co2_conc	carbon dioxide concentration
+curve_right_shift	process	BLN:curve_right_shift	shift of the oxyhaemoglobin dissociation curve to the right
+bohr_effect	process	BLN:bohr_effect	Bohr effect
+double_circulation	phenotype	BLN:double_circulation	double circulation
+mammal_circuit	process	BLN:mammal_circuit	one complete circuit of the blood round a mammal's body
+heart_passage	process	BLN:heart_passage	passage of blood through the heart
+pulmonary_circ	process	BLN:pulmonary_circ	pulmonary circulation
+systemic_circ	process	BLN:systemic_circ	systemic circulation
+oxy_blood	anatomy	BLN:oxy_blood	oxygenated blood
+deoxy_blood	anatomy	BLN:deoxy_blood	deoxygenated blood
+height_in_heart	phenotype	BLN:height_in_heart	height in the heart (distance above its apex)
+vwall_thickness	phenotype	BLN:vwall_thickness	thickness of the muscular wall of a ventricle
+ejection_pressure	phenotype	BLN:ejection_pressure	pressure of a ventricle as it pumps out blood
+p_behind_valve	phenotype	BLN:p_behind_valve	blood pressure behind a heart valve
+p_front_valve	phenotype	BLN:p_front_valve	blood pressure in front of a heart valve
+valve_opening	process	BLN:valve_opening	opening of a heart valve
+valve_closing	process	BLN:valve_closing	closing of a heart valve
+backflow	process	BLN:backflow	backflow of blood through the heart
+atrial_systole	process	BLN:atrial_systole	atrial systole
+vent_systole	process	BLN:vent_systole	ventricular systole
+vent_ejection	process	BLN:vent_ejection	ejection of blood from the ventricles into the arteries
+diastole	process	BLN:diastole	diastole
+cardiac_relaxation	process	BLN:cardiac_relaxation	relaxation of heart muscle
+atria_to_ventricle_flow	process	BLN:atria_to_ventricle_flow	blood flow from the atria through atrioventricular valves into the ventricles
+heart_filling	process	BLN:heart_filling	filling of the atria and ventricles with blood
+artery	anatomy	UBERON:0001637	artery
+vein	anatomy	UBERON:0001638	vein
+arteriole	anatomy	UBERON:0001980	arteriole
+venous_valve	anatomy	UBERON:0006675	venous valve
+smooth_muscle_tissue	anatomy	UBERON:0001135	smooth muscle tissue
+elastic_tissue	anatomy	UBERON:0002521	elastic tissue
+vessel_endothelium	anatomy	UBERON:0004638	blood vessel endothelium
+blood_cell	cellType	CL:0000081	blood cell
+capillary_endothelial_cell	cellType	CL:0002144	capillary endothelial cell
+lymph	anatomy	UBERON:0002391	lymph
+lymphatic_vessel	anatomy	UBERON:0001473	lymphatic vessel
+blood_pressure	phenotype	OBA:VT0000183	blood pressure
+smooth_muscle_contraction	process	GO:0006939	smooth muscle contraction
+smooth_muscle_relaxation	process	GO:0044557	relaxation of smooth muscle
+smooth	phenotype	PATO:0000701	smooth
+thin_cell	phenotype	PATO:0000592	thin (decreased thickness)
+cvd	disease	MONDO:0004995	cardiovascular disorder
+hypertension	phenotype	HP:0000822	high blood pressure (hypertension)
+hypercholesterolemia	phenotype	HP:0003124	high blood cholesterol (hypercholesterolaemia)
+arterial_blood_movement	process	BLN:arterial_blood_movement	carriage of blood away from the heart
+venous_blood_movement	process	BLN:venous_blood_movement	carriage of blood back to the heart
+high_vessel_pressure	phenotype	BLN:high_vessel_pressure	high blood pressure inside the vessel
+low_vessel_pressure	phenotype	BLN:low_vessel_pressure	low blood pressure inside the vessel
+wall_thickness	phenotype	BLN:wall_thickness	thickness of a blood vessel wall
+thick_vessel_wall	phenotype	BLN:thick_vessel_wall	thick vessel wall
+thin_vessel_wall	phenotype	BLN:thin_vessel_wall	thin vessel wall
+vessel_rupture	process	BLN:vessel_rupture	bursting of a blood vessel wall
+ventricular_systole	process	BLN:ventricular_systole	contraction of the ventricles (ventricular systole)
+ventricular_diastole	process	BLN:ventricular_diastole	relaxation of the ventricles between beats (ventricular diastole)
+arterial_elastic_stretch	process	BLN:arterial_elastic_stretch	stretching of the elastic tissue in an artery wall
+arterial_elastic_recoil	process	BLN:arterial_elastic_recoil	recoil of the elastic tissue in an artery wall
+flow_smoothness	phenotype	BLN:flow_smoothness	smoothness of blood flow
+thick_muscle_layer	phenotype	BLN:thick_muscle_layer	relatively thick layer of smooth muscle
+lumen_width	phenotype	BLN:lumen_width	width of a vessel lumen
+capillary_inflow	process	BLN:capillary_inflow	flow of blood into capillaries
+wide_lumen	phenotype	BLN:wide_lumen	wide lumen
+narrow_lumen	phenotype	BLN:narrow_lumen	narrow lumen
+sparse_wall_muscle	phenotype	BLN:sparse_wall_muscle	little smooth muscle in the vessel wall
+sparse_wall_elastic	phenotype	BLN:sparse_wall_elastic	little elastic tissue in the vessel wall
+flow_resistance	phenotype	BLN:flow_resistance	resistance to blood flow
+valve_closure	process	BLN:valve_closure	closing of a venous valve
+venous_backflow	process	BLN:venous_backflow	backward flow of blood in a vein
+vessel_friction	phenotype	BLN:vessel_friction	friction between flowing blood and the vessel wall
+cell_layer	anatomy	BLN:cell_layer	layer of cells
+short_exchange_distance	phenotype	BLN:short_exchange_distance	short distance for diffusion from blood to tissue cells
+large_exchange_area	phenotype	BLN:large_exchange_area	large total surface area for exchange
+rbc_wall_contact	phenotype	BLN:rbc_wall_contact	pressing of red blood cells against the capillary wall
+endothelial_gap	anatomy	BLN:endothelial_gap	gap between capillary endothelial cells
+capillary_filtration	process	BLN:capillary_filtration	filtration of fluid out of the blood through a capillary wall
+small_solute	chemical	BLN:small_solute	small solute molecule
+plasma_protein	protein	BLN:plasma_protein	large plasma protein
+capillary_arterial_end	anatomy	BLN:capillary_arterial_end	arteriole end of a capillary
+capillary_venous_end	anatomy	BLN:capillary_venous_end	venule end of a capillary
+hydrostatic_pressure	phenotype	BLN:hydrostatic_pressure	hydrostatic pressure
+fluid_wp	phenotype	BLN:fluid_wp	water potential
+capillary_reabsorption	process	BLN:capillary_reabsorption	movement of water from tissue fluid back into capillary blood
+lymph_drainage	process	BLN:lymph_drainage	drainage of tissue fluid into lymphatic vessels
+lymph_return	process	BLN:lymph_return	flow of lymph into the blood
+tobacco_smoking	process	BLN:tobacco_smoking	tobacco smoking
+physical_inactivity	phenotype	BLN:physical_inactivity	physical inactivity
+sat_fat_diet	process	BLN:sat_fat_diet	diet high in saturated fat
+high_salt_diet	process	BLN:high_salt_diet	diet high in salt
+cvd_risk_study	process	BLN:cvd_risk_study	study of a cardiovascular disease risk factor
+study_disagreement	phenotype	BLN:study_disagreement	contradiction of other studies of the same risk factor
+sample_size_gap	phenotype	BLN:sample_size_gap	difference in sample size between studies
+representativeness_gap	phenotype	BLN:representativeness_gap	difference between studies in sample representativeness
+duration_gap	phenotype	BLN:duration_gap	difference in duration between studies
+measurement_gap	phenotype	BLN:measurement_gap	difference between studies in how variables were measured
+sample_size	phenotype	BLN:sample_size	sample size of a study
+sample_representativeness	phenotype	BLN:sample_representativeness	representativeness of a study's sample
+conclusion_reliability	phenotype	BLN:conclusion_reliability	reliability of a study's conclusion
+risk_factor_cooccurrence	phenotype	BLN:risk_factor_cooccurrence	co-occurrence of several cardiovascular risk factors in the same people
+confounder_control	process	BLN:confounder_control	control of, or allowance for, other risk factors in a study
+single_factor_validity	phenotype	BLN:single_factor_validity	validity of a conclusion about the effect of one risk factor
+agreeing_replication	phenotype	BLN:agreeing_replication	number of repeated, independent, peer-reviewed studies in agreement
+evidence_strength	phenotype	BLN:evidence_strength	strength of evidence
+interested_funding	process	BLN:interested_funding	sponsorship of a study by a body with a stake in it
+study_bias	phenotype	BLN:study_bias	bias in the design or reporting of a study
+rf_cvd_correlation	phenotype	BLN:rf_cvd_correlation	correlation of a risk factor with cardiovascular disease
+causal_evidence	phenotype	BLN:causal_evidence	demonstration that a risk factor causes cardiovascular disease
+stat_correlation	phenotype	BLN:stat_correlation	correlation between two variables
+positive_correlation	phenotype	BLN:positive_correlation	positive correlation
+negative_correlation	phenotype	BLN:negative_correlation	negative correlation
+covariation	phenotype	BLN:covariation	change in one variable accompanying a change in another
+joint_rise	phenotype	BLN:joint_rise	rise of both variables together
+opposite_change	phenotype	BLN:opposite_change	rise of one variable as the other falls
+correlation_analysis	process	BLN:correlation_analysis	finding a correlation between two variables
+noncausal_correlation	phenotype	BLN:noncausal_correlation	correlation with no causal link between the variables
+confounding_variable	phenotype	BLN:confounding_variable	confounding variable (a third variable affecting both correlated variables)
+chance_coincidence	phenotype	BLN:chance_coincidence	chance coincidence
+controlled_experiment	process	BLN:controlled_experiment	controlled experiment
+independent_variable	phenotype	BLN:independent_variable	independent variable
+control_variable	phenotype	BLN:control_variable	control variable (any variable other than the independent variable)
+held_constant	phenotype	BLN:held_constant	held constant
+deliberately_changed	phenotype	BLN:deliberately_changed	deliberately changed by the experimenter
+plausible_mechanism	process	BLN:plausible_mechanism	plausible mechanism linking one variable to the other
+xylem_vessel	anatomy	BLN:xylem_vessel	xylem vessel
+vessel_element	cellType	BLN:vessel_element	xylem vessel element
+hollow_tube_shape	phenotype	BLN:hollow_tube_shape	long hollow tube shape
+vessel_end_wall	component	BLN:vessel_end_wall	end wall between cells of a vessel
+lignin_chebi	chemical	CHEBI:6457	lignin
+vessel_wall_strength	phenotype	BLN:vessel_wall_strength	strength of the xylem vessel wall
+xylem_ascent	process	BLN:xylem_ascent	movement of water up the xylem
+transpiration_go	process	GO:0010148	transpiration
+leaf_vapour_diffusion	process	BLN:leaf_vapour_diffusion	diffusion of water vapour out of the leaf
+leaf_stoma	anatomy	BLN:leaf_stoma	stoma
+xylem_leaf_osmosis	process	BLN:xylem_leaf_osmosis	osmosis of water from the top of the xylem into mesophyll cells
+xylem_adhesion	phenotype	BLN:xylem_adhesion	adhesion of water molecules to the xylem walls
+column_support	phenotype	BLN:column_support	support of the water column in the xylem
+xylem_tension	phenotype	BLN:xylem_tension	tension (a pulling force) on the water column in the xylem
+passive_transport	process	BLN:passive_transport	passive transport
+phloem	anatomy	PO:0005417	phloem
+sieve_tube	anatomy	BLN:sieve_tube	sieve tube
+companion_cell	cellType	BLN:companion_cell	companion cell
+plant_translocation	process	BLN:plant_translocation	translocation of organic substances in a plant
+plant_source	anatomy	BLN:plant_source	source of sugars in a plant
+plant_sink	anatomy	BLN:plant_sink	sink for sugars in a plant
+sucrose_loading	process	BLN:sucrose_loading	loading of sucrose into a sieve tube
+sucrose_unloading	process	BLN:sucrose_unloading	removal of sucrose from a sieve tube
+sieve_tube_wp	phenotype	BLN:sieve_tube_wp	water potential of sieve tube sap
+sieve_tube_pressure	phenotype	BLN:sieve_tube_pressure	hydrostatic pressure in a sieve tube
+sieve_water_entry	process	BLN:sieve_water_entry	entry of water into a sieve tube
+sieve_water_exit	process	BLN:sieve_water_exit	exit of water from a sieve tube
+starch_synthesis	process	GO:0019252	starch biosynthetic process
+phloem_mass_flow	process	BLN:phloem_mass_flow	mass flow of phloem sap
+phloem_sap	chemical	BLN:phloem_sap	phloem sap
+plant_stem	anatomy	PO:0009047	stem
+plant_leaf	anatomy	PO:0025034	leaves
+plant_bark	anatomy	BLN:plant_bark	bark
+ring_removal	process	BLN:ring_removal	removal of a ring of bark from a stem
+above_ring	anatomy	BLN:above_ring	stem tissue above a removed ring of bark
+below_ring	anatomy	BLN:below_ring	stem tissue below a removed ring of bark
+sugar_concentration	phenotype	BLN:sugar_concentration	sugar concentration
+stem_swelling	phenotype	BLN:stem_swelling	swelling of the stem
+c14_co2	chemical	BLN:c14_co2	carbon dioxide containing radioactive carbon-14
+labelled_sugar	chemical	BLN:labelled_sugar	sugar labelled with radioactive carbon-14
+labelled_sugar_movement	process	BLN:labelled_sugar_movement	movement of labelled sugar out of a leaf
+autoradiography	process	BLN:autoradiography	autoradiography
+radioactivity_position	phenotype	BLN:radioactivity_position	position of radioactivity in plant tissue over time
+sucrose_concentration	phenotype	BLN:sucrose_concentration	sucrose concentration
+phloem_solute	chemical	BLN:phloem_solute	solute in phloem sap at one time
+solute_speed	phenotype	BLN:solute_speed	speed of movement along the phloem
+solute_direction	phenotype	BLN:solute_direction	direction of movement along the phloem
+uniform_flow	phenotype	BLN:uniform_flow	a single speed and direction shared by every solute carried
+solute_movement_differences	phenotype	BLN:solute_movement_differences	differences in speed and direction between phloem solutes
+correlation	phenotype	BLN:correlation	correlation between two variables
+measured_variable	phenotype	BLN:measured_variable	variable
+both_rise	phenotype	BLN:both_rise	both variables increasing together
+proof_of_cause	phenotype	BLN:proof_of_cause	proof that a change in one variable causes a change in another
+causal_relationship	phenotype	BLN:causal_relationship	cause-and-effect relationship
+third_variable	phenotype	BLN:third_variable	third variable affecting both correlated variables
+other_vars_constant	phenotype	BLN:other_vars_constant	all other variables kept constant
+known_mechanism	phenotype	BLN:known_mechanism	known mechanism linking a change in one variable to another
+causal_support	phenotype	BLN:causal_support	support for a cause-and-effect relationship
+smooth_er	component	GO:0005790	smooth endoplasmic reticulum
+nuclear_envelope_breakdown	process	GO:0051081	nuclear membrane disassembly
+o2_supply_per_mass	phenotype	BLN:o2_supply_per_mass	supply rate of oxygen and respiratory substrate per unit of body mass

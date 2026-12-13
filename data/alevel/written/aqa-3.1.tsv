@@ -220,7 +220,7 @@ aqa-3.1.4.1-9.f	3.1.4.1-9;3.2.4-8	.rel #char @antigen_binding_site @comp_antigen
 aqa-3.1.4.1-9.g	3.1.4.1-9	.count @hemoglobin @polypeptide 4	Haemoglobin has four polypeptide chains
 aqa-3.1.4.1-9.h	3.1.4.1-9;3.1.8-3	.count @hemoglobin @heme 4	Haemoglobin has four haem groups
 aqa-3.1.4.1-9.i	3.1.4.1-9;3.1.8-3	.count @heme @iron2 1	Each haem group holds one iron ion
-aqa-3.1.4.1-9.j	3.1.4.1-9;3.1.8-3	.rel #molint (@iron2.refine Rel.partOf @heme) @dioxygen	The iron ion of a haem group binds one oxygen molecule
+aqa-3.1.4.1-9.j	3.1.4.1-9;3.1.8-3;3.3.4.1-2	.rel #molint (@iron2.refine Rel.partOf @heme) @dioxygen	The iron ion of a haem group binds one oxygen molecule
 aqa-3.1.4.1-9.k	3.1.4.1-9	.rel #loc @channel_protein @membrane	A channel protein sits in a membrane
 aqa-3.1.4.1-9.l	3.1.4.1-9	.rel #part @channel_protein @pore	A channel protein has a water-filled pore
 aqa-3.1.4.1-9.m	3.1.4.1-9	.rel #cap @channel_protein @ion_diffusion	A channel protein lets ions cross the membrane
@@ -231,11 +231,11 @@ aqa-3.1.4.1-9.q	3.1.4.1-9	.rel #part @receptor_protein @binding_site	A receptor 
 aqa-3.1.4.1-9.r	3.1.4.1-9	.rel #char @binding_site @comp_signal	The binding site fits one signalling molecule
 aqa-3.1.4.1-9.s	3.1.4.1-9	.rel #isa @hormone @signalling_molecule	A hormone is a signalling molecule
 aqa-3.1.4.1-9.t	3.1.4.1-9	.rel #molint @active_site @substrate	The active site binds the substrate
-aqa-3.1.4.1-9.u	3.1.4.1-9	.count (@polypeptide.refine #partof @hemoglobin) @heme 1	Each polypeptide chain of haemoglobin carries one haem group
+aqa-3.1.4.1-9.u	3.1.4.1-9;3.3.4.1-2	.count (@polypeptide.refine #partof @hemoglobin) @heme 1	Each polypeptide chain of haemoglobin carries one haem group
 aqa-3.1.4.1-9.v	3.1.4.1-9	.rel #isa @oxyhemoglobin @hemoglobin	Oxyhaemoglobin is haemoglobin
-aqa-3.1.4.1-9.w	3.1.4.1-9	.count @oxyhemoglobin @dioxygen 4	Fully loaded haemoglobin carries four oxygen molecules
+aqa-3.1.4.1-9.w	3.1.4.1-9;3.3.4.1-2	.count @oxyhemoglobin @dioxygen 4	Fully loaded haemoglobin carries four oxygen molecules
 aqa-3.1.4.1-9.x	3.1.4.1-9	.count (@heme.refine #partof @oxyhemoglobin) @dioxygen 1	Each haem group carries one oxygen molecule
-aqa-3.1.4.1-9.y	3.1.4.1-9	.rel #char @channel_protein @transmembrane	A channel protein spans the membrane
+aqa-3.1.4.1-9.y	3.1.4.1-9;3.2.3-2	.rel #char @channel_protein @transmembrane	A channel protein spans the membrane
 aqa-3.1.4.1-9.z	3.1.4.1-9	.rel #char @channel_protein @transport_selectivity	A channel protein lets only particular ions or molecules through
 aqa-3.1.4.2-1.a	3.1.4.2-1	.effect @enzyme .neg (.phenotype @activation_energy)	An enzyme reduces how much activation energy its reaction needs
 aqa-3.1.4.2-1.b	3.1.4.2-1	.rel #cap @enzyme @catalysis	An enzyme catalyses a reaction
@@ -333,7 +333,7 @@ aqa-3.1.5.1-5.b	3.1.5.1-5	.less @rna @dna @length	RNA is shorter than DNA
 aqa-3.1.5.1-5.c	3.1.5.1-5	.quant .most (.measure @rna @length 20 10000 "nucleotides")	Most RNA molecules are 20 to 10,000 nucleotides long
 aqa-3.1.5.1-6.a	3.1.5.1-6	.cardinality @deoxyribonucleotide 4	DNA has only four kinds of nucleotide
 aqa-3.1.5.1-6.b	3.1.5.1-6	.less @dna_strand @polypeptide @sequences	A polypeptide has far more possible sequences than a DNA strand of the same length
-aqa-3.1.5.1-6.c	3.1.5.1-6	.rel #part @chromosome @dna	Chromosomes contain DNA
+aqa-3.1.5.1-6.c	3.1.5.1-6;3.2.1.1-1	.rel #part @chromosome @dna	Chromosomes contain DNA
 aqa-3.1.5.1-6.d	3.1.5.1-6	.rel #part @chromosome @protein	Chromosomes contain protein
 aqa-3.1.5.2-1.a	3.1.5.2-1	.effect @semicons .pos (.phenotype @continuity)	Semi-conservative replication keeps genetic continuity between generations of cells
 aqa-3.1.5.2-2.a	3.1.5.2-2	.rel Rel.hasPart @semicons @duplex_unwinding	Replication includes unwinding of the double helix
@@ -383,7 +383,7 @@ aqa-3.1.7-1.f	3.1.7-1	.mediatedBy @water .neg (.phenotype @temp_change) (.phenot
 aqa-3.1.7-1.g	3.1.7-1	.rel #char @water @latent_heat	Water has a high latent heat of vaporisation
 aqa-3.1.7-1.h	3.1.7-1	.effect @evaporation .neg (.phenotype @body_temp)	Evaporation of water cools
 aqa-3.1.7-1.i	3.1.7-1	.effect @latent_heat .neg (.phenotype @water_loss)	A high latent heat means little water is lost for the cooling
-aqa-3.1.7-1.j	3.1.7-1	.rel #char @water @cohesion	Water molecules cohere strongly
+aqa-3.1.7-1.j	3.1.7-1;3.3.4.2-1	.rel #char @water @cohesion	Water molecules cohere strongly
 aqa-3.1.7-1.k	3.1.7-1	.effect @cohesion .pos (.amount (@water_column.inCtx { anatomy := @xylem }))	Cohesion supports columns of water in xylem
 aqa-3.1.7-1.l	3.1.7-1	.effect @cohesion .pos (.phenotype @surface_tension)	Cohesion gives surface tension where water meets air
 aqa-3.1.7-1.m	3.1.7-1	.rel #part @cell @water	Every cell contains water
@@ -397,13 +397,13 @@ aqa-3.1.8-3.a	3.1.8-3	.rel #det @h_conc @ph	Hydrogen ion concentration sets the 
 aqa-3.1.8-3.b	3.1.8-3	.effect @h_conc .neg (.phenotype @ph)	The more hydrogen ions the lower the pH
 aqa-3.1.8-3.c	3.1.8-3	.rel #det @ph @protein_shape	pH affects the shape of proteins
 aqa-3.1.8-3.d	3.1.8-3	.mediatedBy @ph_change .neg (.activity @enzyme) (.phenotype @protein_shape)	pH affects enzyme activity through protein shape
-aqa-3.1.8-3.e	3.1.8-3	.rel #cap @cotransport_protein @na_glucose_cotransport	Co-transport proteins carry sodium ions and glucose into cells together
-aqa-3.1.8-3.f	3.1.8-3	.rel #in @na_glucose_cotransport @sodium	Co-transport with glucose carries sodium ions
-aqa-3.1.8-3.g	3.1.8-3	.rel #in @na_glucose_cotransport @glucose	Co-transport with sodium carries glucose
-aqa-3.1.8-3.h	3.1.8-3	.rel #cap @cotransport_protein @na_aa_cotransport	Co-transport proteins carry sodium ions and amino acids into cells together
-aqa-3.1.8-3.i	3.1.8-3	.rel #in @na_aa_cotransport @sodium	Co-transport with amino acids carries sodium ions
-aqa-3.1.8-3.j	3.1.8-3	.rel #in @na_aa_cotransport @amino_acid	Co-transport with sodium carries amino acids
-aqa-3.1.8-3.k	3.1.8-3	.effect @na_export .pos (.phenotype @na_gradient)	Active transport of sodium out of the cell keeps up the sodium gradient
+aqa-3.1.8-3.e	3.1.8-3;3.3.3-3	.rel #cap @cotransport_protein @na_glucose_cotransport	Co-transport proteins carry sodium ions and glucose into cells together
+aqa-3.1.8-3.f	3.1.8-3;3.3.3-3	.rel #in @na_glucose_cotransport @sodium	Co-transport with glucose carries sodium ions
+aqa-3.1.8-3.g	3.1.8-3;3.3.3-3	.rel #in @na_glucose_cotransport @glucose	Co-transport with sodium carries glucose
+aqa-3.1.8-3.h	3.1.8-3;3.3.3-3	.rel #cap @cotransport_protein @na_aa_cotransport	Co-transport proteins carry sodium ions and amino acids into cells together
+aqa-3.1.8-3.i	3.1.8-3;3.3.3-3	.rel #in @na_aa_cotransport @sodium	Co-transport with amino acids carries sodium ions
+aqa-3.1.8-3.j	3.1.8-3;3.3.3-3	.rel #in @na_aa_cotransport @amino_acid	Co-transport with sodium carries amino acids
+aqa-3.1.8-3.k	3.1.8-3;3.3.3-3	.effect @na_export .pos (.phenotype @na_gradient)	Active transport of sodium out of the cell keeps up the sodium gradient
 aqa-3.1.8-3.l	3.1.8-3	.mediatedBy @na_export .pos (.process @na_glucose_cotransport) (.phenotype @na_gradient)	The sodium gradient drives entry of glucose
 aqa-3.1.8-3.m	3.1.8-3	.mediatedBy @na_export .pos (.process @na_aa_cotransport) (.phenotype @na_gradient)	The sodium gradient drives entry of amino acids
 aqa-3.1.8-3.n	3.1.8-3	.rel #part @backbone @phosphate_group	The backbone of a DNA strand has phosphate groups
