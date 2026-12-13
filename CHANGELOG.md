@@ -2,6 +2,20 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.17p: Parkinson's GO-placed genes searched to 48 papers)
+
+- **Parkinson's genes 14 to 16 of 39 (35.9 to 41.0 percent): RIT2 (3 papers) and APOE (6 for, 2 against) join.**
+  Parkinson's lowest share 35.9 to 36.2 percent: symptoms (21 of 58 since G3.13e, PR 141) are lowest again. GPNMB has 2 papers against and none for (it lowers p38,
+  JNK and ERK activation); HIP1R 1; GAK and RAB29 none.
+- **Opus checked all 25 quotes, not only Haiku's 6 sound ones, and found 8 more sound** (14: 11 for, 3 against).
+  Haiku marked allele comparisons, citing sentences and refutations unsound; Opus accepted them under the link's
+  meaning. No link rests on a hedged quote (APOE keeps 4 papers without its 2 hedged reviews).
+- **APOE goes from contested to unsupported**, not established: 6 supports from reviews and in-vitro or allele work
+  against 2 sound refutations (apoE inhibits fibril formation; recombinant ApoE leaves aggregation unchanged).
+- **The 3 retargeted links still short (GAK, HIP1R, RAB29) searched again with their corrected target** found nothing new for GAK and RAB29: GAK's
+  papers state a role in synaptic endocytosis, not that changing GAK changes it; RAB29's one quote is mitochondrial
+  position and fission. Details in `docs/g3-joins.md`, "G3.17p".
+
 ## 2026-12-13 (PR 144, G2.17e batch 4: candidate-reviews on 31 queued statements + 25 CL-marker cells)
 
 - **Cells share 162 to 175 of 576 (28.1 to 30.4 percent; 140 to 147 without mouse evidence); G2 moves with it.**

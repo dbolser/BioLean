@@ -408,6 +408,12 @@ def gene_APOE_alphaSynucleinAggregation : Statement where
   claim := .effect g_apoe .pos (.process inclusionAssembly)
   evidence := [
     { pmid := 26921451, year := 2016, kind := .review, polarity := .supports, note := "At low concentrations of apoE (<15nM), all of the isoforms were able to increase the aggregation of α-synuclein (50μM), with apoE4 showing the greatest stimulatory effect." },
+    { pmid := 31270237, year := 2019, kind := .review, polarity := .refutes, note := "To investigate whether the interaction between αSN and ApoE is direct or indirect, we analyzed kinetics of αSN fibril formation after addition of recombinant ApoE. We did not observe any significant changes in the aggregation profile of the recombinant αSN, suggesting indirect contact between these proteins (Fig. 1D)." },
+    { pmid := 32024799, year := 2020, kind := .mechanistic, polarity := .supports, note := "Our results demonstrate that APOE genotype directly regulates αSyn pathology independent of its established effects on Aβ and tau, corroborate the finding that APOE ε4 exacerbates pathology, and suggest that APOE ε2 may protect against αSyn aggregation and neurodegeneration in synucleinopathies." },
+    { pmid := 35955451, year := 2022, kind := .inVitro, polarity := .supports, note := "In ApoE KD SH-SY5Y cells, fewer aggregation puncta were observed (Figure 4B), which supports the results of the co-culture assay." },
+    { pmid := 42118167, year := 2026, kind := .review, polarity := .supports, note := "Emerging evidence indicates that APOE genotype has an impact on aSyn pathology, with APOE4 exacerbating aggregation, enhancing seeding activity, and promoting neurotoxicity [10, 62]." },
+    { pmid := 42421081, year := 2026, kind := .review, polarity := .supports, note := "While some effects may be mediated indirectly through AD co-pathology, converging evidence from animal models, human postmortem tissue, and stem cell systems support a direct role for APOE ε4 in promoting α-synuclein aggregation, spread, and neurotoxicity (Fig. 4)." },
+    { pmid := 43007869, year := 2026, kind := .mechanistic, polarity := .supports, note := "Interestingly, APOE CC reduces formation and spread of α-syn aggregation in the brain, peripheral-to-spinal cord spread, and directly increases binding affinity to α-syn compared to APOE WT." },
     { pmid := 43023002, year := 2026, kind := .review, polarity := .refutes, note := "A thioflavin T fluorescence assay showed that apoE strongly inhibits αS fibril formation with decreased fibril production in an isoform-dependent manner in the order of apoE4 > apoE3 > apoE2." }
   ]
 
@@ -427,7 +433,8 @@ def gene_GPNMB_mapkDysregulation : Statement where
   text := "GPNMB raises MAPK cascade activation"
   claim := .effect g_gpnmb .pos (.phenotype mapkDysregulation)
   evidence := [
-    { pmid := 39643105, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Mechanistically, GPNMB positively modulated the PI3K/Akt/GSK3β pathway while negatively regulating p38 MAPK, JNK, and ERK activation." }
+    { pmid := 39643105, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Mechanistically, GPNMB positively modulated the PI3K/Akt/GSK3β pathway while negatively regulating p38 MAPK, JNK, and ERK activation." },
+    { pmid := 41492208, year := 2026, kind := .inVitro, polarity := .refutes, note := "In siGPNMB cells, basal phosphorylation levels of ERK and JNK were already elevated, suggesting that these pathways were in a ‘pre-activated state’ even before stimulation." }
   ]
 
 def gene_HIP1R_mitochondrialDysfunction : Statement where
@@ -445,7 +452,9 @@ def gene_RIT2_mapkDysregulation : Statement where
   text := "RIT2 raises MAPK cascade activation"
   claim := .effect g_rit2 .pos (.phenotype mapkDysregulation)
   evidence := [
-    { pmid := 30137437, year := 2018, kind := .inVitro, polarity := .supports, note := "In RIT2-knockout cells, the phosphorylation of ERK was reduced, and dabrafenib treatment improved the ERK phosphorylation." }
+    { pmid := 30071902, year := 2018, kind := .review, polarity := .supports, note := "Both Rit-like GTPases (Rit and Rin) were shown to regulate p38 MAPK signaling in cells in response to oxidative stress [153] and Rin specifically activates neurotrophin-mediated p38α MAPK signaling [150]." },
+    { pmid := 30137437, year := 2018, kind := .inVitro, polarity := .supports, note := "In RIT2-knockout cells, the phosphorylation of ERK was reduced, and dabrafenib treatment improved the ERK phosphorylation." },
+    { pmid := 38395968, year := 2024, kind := .inVitro, polarity := .supports, note := "Rit2 is required for EGF- and NGF-mediated neurite outgrowth in cell culture models46, and is required for NGF-mediated ERK phosphorylation and cell viability13,14." }
   ]
 
 def gene_SH3GL2_synapticDysfunction : Statement where

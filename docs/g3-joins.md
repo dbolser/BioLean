@@ -2431,6 +2431,58 @@ Rerun (cached, so free):
         BioLean/Stress/Parkinsons/Joins.lean
     # then render_step_chains.py as in "G3.16a, b"
 
+## G3.17p: Parkinson's, the 6 GO-placed genes short of the bar, searched to 48 papers
+
+**Genes 14 to 16 of 39 (35.9 to 41.0 percent): RIT2 and APOE join.** Parkinson's lowest share moves 35.9 to 36.2
+percent: symptoms (21 of 58 since G3.13e, PR 141) are lowest again. Steps (21 of 38) and treatments (18 of 27) are
+unchanged.
+
+**Search (2026-12-13), pending route as G3.17f:** Haiku 5.5 subagents wrote the queries, read up to 48 papers a link
+and checked the quotes (4 rounds, 40 Haiku calls). The 4 links whose target text PR 136's review corrected (GAK,
+HIP1R, RAB29; SH3GL2 is already joined) got new queries, since the query prompt reads the target. Europe PMC gave 27
+to 47 papers a link, so no link reached 48. 25 quotes, all found in their papers; Haiku called 6 sound.
+**Opus 5.5 checked all 25, not only Haiku's 6**, because Haiku marks a sound refutation unsound for opposing the link
+(GPNMB, PR 136 review). Opus kept all 6 and found 8 more: 14 sound (11 for, 3 against).
+
+| gene | papers for | against | verdict | the quotes |
+|---|---|---|---|---|
+| **RIT2** | 3 | 0 | unsupported (joins; review: 38395968 is cell culture) | ERK phosphorylation falls in RIT2-knockout cells (30137437); Rit2 "is required for NGF-mediated ERK phosphorylation" (38395968); "Rin specifically activates neurotrophin-mediated p38α MAPK signaling" (30071902; Rin is RIT2's other name) |
+| **APOE** | 6 | 2 | unsupported (contested before) | low apoE raises aggregation in vitro (26921451); APOE genotype "directly regulates αSyn pathology", ε4 exacerbates it (32024799); fewer aggregation puncta in ApoE-knockdown SH-SY5Y cells (35955451); Christchurch APOE reduces aggregation compared with wild type (43007869); two reviews (42118167, 42421081). Against: apoE inhibits fibril formation (43023002); recombinant ApoE leaves the aggregation profile unchanged (31270237, a null result) |
+| GPNMB | 0 | 2 | unsupported | GPNMB negatively regulates p38, JNK and ERK activation after stroke (39643105); basal ERK and JNK phosphorylation already raised in siGPNMB endothelial cells (41492208) |
+| HIP1R | 1 | 0 | unsupported | overexpression dissipates mitochondrial membrane potential in 293T cells (19255499), as before |
+| GAK | 0 | 0 | | 6 quotes: expression association with synaptic genes, "a role in synaptic endocytosis", participation in uncoating; one loss-of-function sentence names clathrin-mediated endocytosis in general, not at the synapse (22563501) |
+| RAB29 | 0 | 0 | | 1 quote: dominant-negative Rab29 doubles collapsed mitochondria (25767741), which is mitochondrial position and fission, not function |
+
+- **Hedged quotes.** No link rests on one. APOE's two reviews are hedged ("Emerging evidence indicates", "converging
+  evidence ... support a direct role"); without them it still has 4 papers. RIT2's quotes state their finding; two of
+  the three are citing sentences (38395968, 30071902), as SH3GL2's are.
+- **Cautions.** APOE's papers compare alleles (ε4, ε2, Christchurch) or knock APOE down; the link reads them as
+  changes in the normal product's activity, as G3.17f's decision on APOE did. Its verdict is unsupported because two
+  sound refutations weigh against six supports from reviews and in-vitro work. GPNMB's two papers say the
+  opposite of its GO placement (IEA and TAS, positive regulation of ERK1/2). No gene is dropped: each paper speaks to
+  its step, even if only against it or only weakly. No person has checked the marks.
+- **Chains:** unchanged (180 gene chains, 128 step chains; a chain is rendered whatever its evidence).
+
+Rerun (cached, so free):
+
+    L=data/evidence/parkinsons_join_links.json; D=data/evidence/parkinsons/joins
+    IDS=G-RIT2,G-APOE,G-GAK,G-GPNMB,G-HIP1R,G-RAB29
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model haiku --checker-model haiku \
+        --rejected $D/rejected.tsv --pending FILE --lean BioLean/Stress/Parkinsons/JoinStatements.lean \
+        --max-papers 48 --ids $IDS --link-workers 3                                   # rounds until 0 pending
+    awk -F'\t' 'NR==1 || $2 ~ /^G-(APOE|GAK|GPNMB|HIP1R|RAB29|RIT2)$/' $D/marks.tsv > $D-opus/g3-17p-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/g3-17p-quotes.tsv --ids $IDS \
+        --out OUT --checker-model opus --pending FILE
+    # OUT/marks.tsv's rows replace the 6 links' rows in $D-opus/marks.tsv (the other links' rechecks stay)
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.17f"
+
+**Review fix (PR 145, Codex).** PMID 38395968's quote cites cell-culture work ("in cell culture models"), but the
+recheck marked it `animal`, weighting it as mechanistic evidence (0.7) instead of in vitro (0.5). Now `cell` in both
+marks files. RIT2 still joins (3 papers for) but its verdict falls from established to unsupported (belief about 0.78,
+under the 0.8 bar). Parkinson's links: 53 established, 43 unsupported.
+
 ## G3.15b: Gaucher disease, signed and searched
 
 **Steps 0 to 13 of 21 (61.9 percent), symptoms 0 to 7 of 147 (4.8 percent). Gene (GBA1, 0 of 1) and treatments (0 of
