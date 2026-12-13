@@ -179,26 +179,31 @@ def steps_for(
     entity_src: str = "",
 ) -> dict[str, Step]:
     """Each step's Lean target (gene_link_steps.tsv's `lean`, else the file's other links on that step, else the
-    skeleton), reading and wording (gene_link_steps.tsv). `entity_src` holds the Lean entities' definitions."""
+    skeleton), reading and wording (gene_link_steps.tsv). `entity_src` holds the Lean entities' definitions.
+
+    The link's `target` text is always the phrase, never another link's target: search and check prompts read
+    agent + effect + target, and other links on the step are often worded for loss of the gene ("Loss of PINK1 raises
+    Mitochondrial Dysfunction"), so their target is the step's failure while a gene link's effect is on its normal
+    process (PR 136: RAB29 and HIP1R asked about mitochondrial dysfunction while claiming mitochondrial function)."""
     on_step: dict[str, Counter] = {}
     for k in links:
         idx = k.get("dismech_step") or k.get("go_step")
         m = CLAIM_TARGET.search(k.get("lean", {}).get("claim", ""))
         if idx and m:
-            on_step.setdefault(idx, Counter())[(m.group(1), k["target"])] += 1
+            on_step.setdefault(idx, Counter())[m.group(1)] += 1
     skel = {str(i): t for i, (_, t) in enumerate(skeleton_steps(skeleton_src), 1)} if skeleton_src else {}
     rows = [r for r in reads_rows if r["slug"] == slug]
     out = {}
     for idx, name in names.items():
         mine = sorted((r for r in rows if r["step_index"] == idx), key=lambda r: bool(r.get("step_go")))
-        claim_target, target = on_step[idx].most_common(1)[0][0] if idx in on_step else (skel.get(idx, ""), "")
+        claim_target = on_step[idx].most_common(1)[0][0] if idx in on_step else skel.get(idx, "")
         claim_target = next((r["lean"] for r in mine if r.get("lean")), claim_target)
         curie, label = entity_def(entity_src or skeleton_src or "", claim_target.split()[-1]) if claim_target else ("", "")
         kind = claim_target.split()[0] if claim_target else ""
         phrase = next((r["phrase"] for r in mine if r.get("phrase")), "") or (
             label if label and kind != ".phenotype" else name[:1].lower() + name[1:])
         reads = {r.get("step_go", ""): r["reads"] for r in mine if r.get("reads")}
-        out[idx] = Step(idx, name, claim_target, target or f"{phrase[:1].upper() + phrase[1:]} (the step {name})",
+        out[idx] = Step(idx, name, claim_target, f"{phrase[:1].upper() + phrase[1:]} (the step {name})",
                         phrase, curie, reads)  # fmt: skip
     return out
 

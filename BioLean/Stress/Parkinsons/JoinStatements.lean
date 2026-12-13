@@ -1,5 +1,6 @@
 import BioLean
 import BioLean.Stress.Parkinsons.JoinEntities
+import BioLean.Stress.Parkinsons.StepEntities
 
 /-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/parkinsons/joins/marks.tsv`. Do not edit by hand.
 Only quotes the checker marked sound are used; each note is the quote, found word for word in
@@ -399,6 +400,71 @@ def drug_rivastigmine_dementia : Statement where
     { pmid := 30653247, year := 2019, kind := .review, polarity := .supports, note := "Although rivastigmine is “clinically useful” for the treatment of PDD, the other ChEIs are “possibly useful.”" },
     { pmid := 42195382, year := 2026, kind := .review, polarity := .supports, note := "Rivastigmine is the only cholinesterase inhibitor with consistent positive outcomes in randomized controlled trials for PDD (FDA/EMA-approved), demonstrating 2.80-point improvement on ADAS-Cog and 2.50-point improvement on ADCS-ADL compared to placebo [6,9,10]." },
     { pmid := 42813094, year := 2026, kind := .review, polarity := .supports, note := "According to the 2019 MDS non-motor guidelines, rivastigmine is rated ‘clinically useful’ for Parkinson’s disease dementia, while donepezil and galantamine are considered ‘possibly useful’." }
+  ]
+
+def gene_APOE_alphaSynucleinAggregation : Statement where
+  id := "gene_APOE_alphaSynucleinAggregation"
+  text := "APOE raises inclusion body assembly"
+  claim := .effect g_apoe .pos (.process inclusionAssembly)
+  evidence := [
+    { pmid := 26921451, year := 2016, kind := .review, polarity := .supports, note := "At low concentrations of apoE (<15nM), all of the isoforms were able to increase the aggregation of α-synuclein (50μM), with apoE4 showing the greatest stimulatory effect." },
+    { pmid := 43023002, year := 2026, kind := .review, polarity := .refutes, note := "A thioflavin T fluorescence assay showed that apoE strongly inhibits αS fibril formation with decreased fibril production in an isoform-dependent manner in the order of apoE4 > apoE3 > apoE2." }
+  ]
+
+def gene_FYN_oxidativeStress : Statement where
+  id := "gene_FYN_oxidativeStress"
+  text := "FYN raises oxidative stress"
+  claim := .effect g_fyn .pos (.phenotype oxidativeStress)
+  evidence := [
+    { pmid := 36538986, year := 2023, kind := .mechanistic, polarity := .supports, note := "Additionally, Fyn knockdown reduced the level of OS in HG-induced GMCs and kidneys of diabetic mice, thereby ameliorating diabetic renal fibrosis." },
+    { pmid := 40864777, year := 2025, kind := .review, polarity := .supports, note := "Additionally, in macrophages, SFAs promote Fyn nuclear translocation, where it inhibits Nrf2 signaling, further aggravating oxidative stress in high-fat metabolic environments [95]." }
+  ]
+
+-- gene_GAK_synapticDysfunction: no sound quote, no statement.
+
+def gene_GPNMB_mapkDysregulation : Statement where
+  id := "gene_GPNMB_mapkDysregulation"
+  text := "GPNMB raises MAPK cascade activation"
+  claim := .effect g_gpnmb .pos (.phenotype mapkDysregulation)
+  evidence := [
+    { pmid := 39643105, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Mechanistically, GPNMB positively modulated the PI3K/Akt/GSK3β pathway while negatively regulating p38 MAPK, JNK, and ERK activation." }
+  ]
+
+def gene_HIP1R_mitochondrialDysfunction : Statement where
+  id := "gene_HIP1R_mitochondrialDysfunction"
+  text := "HIP1R lowers mitochondrial function"
+  claim := .effect g_hip1r .neg (.process oxPhos)
+  evidence := [
+    { pmid := 19255499, year := 2009, kind := .inVitro, polarity := .supports, note := "Ectopic expression of HIP1R resulted in moderate cell death of 293T cells in conjunction with the dissipation of mitochondrial membrane potential and caspase 9 activation." }
+  ]
+
+-- gene_RAB29_mitochondrialDysfunction: no sound quote, no statement.
+
+def gene_RIT2_mapkDysregulation : Statement where
+  id := "gene_RIT2_mapkDysregulation"
+  text := "RIT2 raises MAPK cascade activation"
+  claim := .effect g_rit2 .pos (.phenotype mapkDysregulation)
+  evidence := [
+    { pmid := 30137437, year := 2018, kind := .inVitro, polarity := .supports, note := "In RIT2-knockout cells, the phosphorylation of ERK was reduced, and dabrafenib treatment improved the ERK phosphorylation." }
+  ]
+
+def gene_SH3GL2_synapticDysfunction : Statement where
+  id := "gene_SH3GL2_synapticDysfunction"
+  text := "SH3GL2 raises synaptic vesicle cycle"
+  claim := .effect g_sh3gl2 .pos (.process synapticVesicleCycle)
+  evidence := [
+    { pmid := 10677033, year := 1999, kind := .review, polarity := .supports, note := "We show here that antibody-mediated disruption of endophilin function in a tonically stimulated synapse leads to a block in the invagination of clathrin-coated pits adjacent to the active zone and therefore to a block of synaptic vesicle recycling." },
+    { pmid := 26682072, year := 2015, kind := .inVitro, polarity := .supports, note := "Taken together, our results indicate that SV endocytosis is sustained by endophilin1 and endophilin2 isoforms, but not by endophilin3, in primary cultured hippocampal neurons." },
+    { pmid := 41823255, year := 2026, kind := .review, polarity := .supports, note := "Membrane recruitment of dynamin-1 and synaptojanin-1 by endophilin A1 is crucial for ultrafast SV endocytosis, and for removing clathrin from SVs that bud off from endosomes to regenerate SVs.113,114" }
+  ]
+
+def gene_STK39_mapkDysregulation : Statement where
+  id := "gene_STK39_mapkDysregulation"
+  text := "STK39 raises MAPK cascade activation"
+  claim := .effect g_stk39 .pos (.phenotype mapkDysregulation)
+  evidence := [
+    { pmid := 10980603, year := 2000, kind := .inVitro, polarity := .supports, note := "SPAK specifically activates the p38 pathway in cotransfection assays." },
+    { pmid := 42600550, year := 2026, kind := .inVitro, polarity := .supports, note := "Mechanistically, STK39 interacted with MAPK14 to activate p38 MAPK signaling, promoting ELK1-mediated transcriptional upregulation of NLRP3 and subsequent pyroptotic cell death." }
   ]
 
 end BioLean.Stress.Parkinsons

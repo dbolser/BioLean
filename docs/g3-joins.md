@@ -2074,3 +2074,74 @@ place 216 locus genes, and a mechanism model should not be scored on mechanisms 
     uv run python scripts/diseases/gene_routes.py                             # offline after the first run
     uv run python scripts/diseases/gene_routes.py type_2_diabetes --terms 40  # processes of the unplaced genes
     uv run python scripts/diseases/gene_sources.py                            # Open Targets, needs the network
+
+## G3.17f: Parkinson's, the 10 new curated GO-placed genes
+
+**Genes 11 to 14 of 39 (28.2 to 35.9 percent).** Genes were Parkinson's lowest share; symptoms (17 of 58, 29.3
+percent) now are. Steps (13 of 38) and treatments (18 of 27) are unchanged.
+
+**The links** (9 new, `data/evidence/parkinsons_join_links.json`, written by `gene_steps.py links parkinsons`; 9 gene
+entities in `JoinEntities.lean`). Each `basis` was read; 4 step rows (`gene_link_steps.tsv`) and 5 decision rows
+(`gene_link_decisions.tsv`) say how:
+
+| gene | step (Lean entity) | sign | how it reads |
+|---|---|---|---|
+| APOE | 4, alpha-synuclein aggregation (`inclusionAssembly`) | raises | GO places it by tau tangle assembly (seed PMID is about A-beta); kept there by decision: APOE4 raises alpha-synuclein pathology, and its other steps fit worse |
+| FYN | 25, oxidative stress (`oxidativeStress`), not step 5 | raises | decision. GO reaches step 5 only by ROS metabolism, which is not oxidative phosphorylation. Its GO term (negative regulation of H2O2 biosynthesis) is ISS from cardiomyocyte NOX4 (PMID 27525436); in Parkinson's models Fyn drives PKC-delta and microglial oxidative damage |
+| RAB29 | 5 (`oxPhos`) | raises | step row: mitochondrion organization reads `normal` on oxidative phosphorylation (phrase "mitochondrial function"). Its IMP is Rab32-family binding of Drp1 (PMID 25767741) |
+| HIP1R | 5 (`oxPhos`) | lowers | decision: its term is positive regulation of mitochondrial outer membrane permeabilization in apoptosis (BAK-dependent death, PMID 19255499), which damages mitochondria; the GO rule would have said raises |
+| GAK | 28 (`synapticVesicleCycle`) | raises | step row: synaptic vesicle endocytosis reads `normal` (part of the cycle); GAK uncoats vesicles, as DNAJC6 (auxilin) |
+| SH3GL2 | 28 (`synapticVesicleCycle`), not step 30 | raises | decision: endophilin A1 is a core vesicle endocytosis protein; its MAPK and blood-brain barrier placements (PMID 24854121) are from brain endothelial cells |
+| GPNMB, RIT2, STK39 | 7, MAPK dysregulation (`mapkDysregulation`, the G3.16 step entity) | raises | step row: DisMech annotates the step as MAPK, JNK and p38 cascades INCREASED, so it reads `normal`; GO says positive regulation of ERK1/2, MAPK and p38 cascades |
+| BST1 | not linked | | decision (`other`): its only placement is a TAS from a CD38/CD157 enzymology review (PMID 23576305), bare regulation of superoxide metabolism, no direction, no neural evidence |
+
+So the GO rule, unaided, would have put FYN and HIP1R the wrong way round and BST1, FYN, HIP1R and RAB29 on
+oxidative phosphorylation through terms that do not name it. The links file now imports `StepEntities` (for
+`mapkDysregulation`); step 30 needs no Lean entity.
+
+**Search (2026-12-13), pending route as G3.17a:** Haiku 5.5 subagents wrote the queries, read up to 24 papers a
+link and checked the quotes (5 rounds; Europe PMC was slow, so `--link-workers 3`). 35 quotes, 11 Haiku-sound.
+**Opus 5.5 rechecked all 11 and kept 10**; it turned down a FYN review sentence on "oxidative/nitrosative stress
+responses" (a neighbouring target), now in `joins/rejected.tsv`.
+
+| | genes |
+|---|---|
+| **Joined, 2 papers for (3 new):** | FYN (knockdown and overexpression in mesangial cells, PMID 36538986; Nrf2 inhibition in macrophages, 40864777), SH3GL2 (endophilin A1 in ultrafast endocytosis, 41823255; antibody block stops vesicle recycling at the lamprey synapse, 10677033; vesicle endocytosis sustained by endophilin 1 in cultured hippocampal neurons, 26682072), STK39 (SPAK activates p38, 10980603; STK39 activates p38 via MAPK14, 42600550) |
+| **One paper:** | RIT2 (ERK phosphorylation falls in RIT2-knockout cells, 30137437); HIP1R (overexpression dissipates mitochondrial membrane potential in 293T cells, 19255499); GPNMB 1 against (it lowers p38, JNK and ERK activation after stroke, 39643105); APOE 1 for (low apoE raises alpha-synuclein aggregation in vitro, 26921451) and 1 against (apoE inhibits fibril formation, 43023002) |
+| **No sound quote:** | GAK, RAB29 |
+
+- **Chains:** `Chains.lean` now has 180 gene chains (126 before) and 121 step chains, all through a DisMech step link.
+- **Cautions.** None of the 5 kept quotes for FYN and STK39 is from neurons: kidney, macrophages, cotransfected cells
+  and septic cardiomyocytes. RIT2's one paper is a Parkinson's drug-repurposing study.
+  SH3GL2's quotes are general synapse biology. APOE's two papers disagree in vitro, by concentration. No person has
+  checked the marks.
+
+**Review fixes (PR 136).** (1) `gene_links.py` copied another link's `target` on the same step, worded for loss of
+a gene ("Loss of PINK1 raises Mitochondrial Dysfunction"), so RAB29 and HIP1R named "Mitochondrial Dysfunction" while
+claiming mitochondrial function, and GAK and SH3GL2 named "Synaptic Dysfunction" while claiming the vesicle cycle. The
+search and checker prompts read agent + effect + target, so they asked about the opposite signed relation. The writer
+now always words the target from the step's phrase ("Mitochondrial function (the step Mitochondrial Dysfunction)").
+APOE and FYN keep their copied targets, which name the same signed relation. The 13 cached quotes of the 4 links were
+checked again with no new search (Haiku: 7 sound; Opus kept 4): HIP1R gains 19255499, SH3GL2 gains 26682072, and
+SH3GL2's Alzheimer quote (01) and two others Opus turned down. (2) GPNMB's quote that it negatively regulates p38, JNK
+and ERK activation was marked unsound by Haiku only for opposing the link; Opus marks it a sound refutation, which
+`check_quote` allows, so GPNMB now has a statement with 1 paper against. Genes stay 14 of 39.
+
+Rerun (cached, so free):
+
+    L=data/evidence/parkinsons_join_links.json; D=data/evidence/parkinsons/joins
+    IDS=G-APOE,G-FYN,G-GAK,G-GPNMB,G-HIP1R,G-RAB29,G-RIT2,G-SH3GL2,G-STK39
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model haiku --checker-model haiku \
+        --rejected $D/rejected.tsv --pending FILE --lean BioLean/Stress/Parkinsons/JoinStatements.lean \
+        --max-papers 24 --ids $IDS --link-workers 3
+    awk -F'\t' 'NR==1 || ($14=="yes" && $2 ~ /^G-(APOE|FYN|GAK|GPNMB|HIP1R|RAB29|RIT2|SH3GL2|STK39)$/)' \
+        $D/marks.tsv > $D-opus/haiku-sound.tsv
+    # PR 136 review: also G-GPNMB-01 (a refutation Haiku marked unsound); the 4 retargeted links' Haiku marks came from
+    # `check --quotes $D/marks.tsv --ids G-GAK,G-HIP1R,G-RAB29,G-SH3GL2`, copied into $D/marks.tsv by row id
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L BioLean/Stress/Parkinsons/JoinStatements.lean \
+        BioLean/Stress/Parkinsons/Joins.lean
+    # then render_step_chains.py as in "G3.16a, b"

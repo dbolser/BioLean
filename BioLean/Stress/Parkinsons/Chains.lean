@@ -26,14 +26,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_parkinsonism))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_parkinsonism :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_parkinsonism))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_parkinsonism :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_parkinsonism))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_parkinsonism :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_parkinsonism))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_parkinsonism :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_parkinsonism)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_parkinsonism :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_parkinsonism)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_parkinsonism :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_parkinsonism)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_parkinsonism :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_parkinsonism))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_parkinsonism :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_parkinsonism))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_parkinsonism :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_parkinsonism)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dystonia :=
@@ -52,14 +58,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dystonia))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dystonia :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dystonia))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dystonia :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dystonia))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dystonia :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dystonia))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dystonia :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dystonia)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dystonia :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dystonia)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dystonia :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dystonia)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dystonia :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dystonia))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dystonia :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dystonia))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dystonia :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dystonia)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_anyTremor :=
@@ -78,14 +90,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_anyTremor))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_anyTremor :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_anyTremor))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_anyTremor :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_anyTremor))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_anyTremor :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_anyTremor))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_anyTremor :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_anyTremor)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_anyTremor :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_anyTremor)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_anyTremor :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_anyTremor)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_anyTremor :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_anyTremor))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_anyTremor :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_anyTremor))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_anyTremor :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_anyTremor)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dysarthria :=
@@ -104,14 +122,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dysarthria))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dysarthria :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dysarthria))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dysarthria :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dysarthria))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dysarthria :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dysarthria))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dysarthria :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dysarthria)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dysarthria :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dysarthria)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dysarthria :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dysarthria)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dysarthria :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dysarthria))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dysarthria :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dysarthria))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_dysarthria :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_dysarthria)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_gaitDisturbance :=
@@ -130,14 +154,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_gaitDisturbance))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_gaitDisturbance :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_gaitDisturbance))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_gaitDisturbance :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_gaitDisturbance))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_gaitDisturbance :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_gaitDisturbance))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_gaitDisturbance :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_gaitDisturbance)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_gaitDisturbance :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_gaitDisturbance)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_gaitDisturbance :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_gaitDisturbance)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_gaitDisturbance :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_gaitDisturbance))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_gaitDisturbance :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_gaitDisturbance))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_gaitDisturbance :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_gaitDisturbance)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypomimicFace :=
@@ -156,14 +186,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypomimicFace))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypomimicFace :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypomimicFace))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypomimicFace :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypomimicFace))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypomimicFace :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypomimicFace))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypomimicFace :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypomimicFace)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypomimicFace :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypomimicFace)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypomimicFace :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypomimicFace)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypomimicFace :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypomimicFace))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypomimicFace :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypomimicFace))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypomimicFace :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypomimicFace)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_shufflingGait :=
@@ -182,14 +218,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_shufflingGait))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_shufflingGait :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_shufflingGait))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_shufflingGait :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_shufflingGait))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_shufflingGait :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_shufflingGait))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_shufflingGait :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_shufflingGait)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_shufflingGait :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_shufflingGait)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_shufflingGait :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_shufflingGait)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_shufflingGait :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_shufflingGait))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_shufflingGait :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_shufflingGait))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_shufflingGait :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_shufflingGait)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_akinesia :=
@@ -208,14 +250,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_akinesia))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_akinesia :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_akinesia))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_akinesia :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_akinesia))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_akinesia :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_akinesia))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_akinesia :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_akinesia)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_akinesia :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_akinesia)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_akinesia :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_akinesia)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_akinesia :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_akinesia))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_akinesia :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_akinesia))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_akinesia :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_akinesia)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypokinesia :=
@@ -234,14 +282,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypokinesia))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypokinesia :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypokinesia))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypokinesia :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypokinesia))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypokinesia :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypokinesia))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypokinesia :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypokinesia)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypokinesia :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypokinesia)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypokinesia :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypokinesia)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypokinesia :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypokinesia))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypokinesia :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypokinesia))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypokinesia :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypokinesia)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
@@ -260,14 +314,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_monotonicSpeech :=
@@ -286,14 +346,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_monotonicSpeech))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_monotonicSpeech :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_monotonicSpeech))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_monotonicSpeech :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_monotonicSpeech))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_monotonicSpeech :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_monotonicSpeech))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_monotonicSpeech :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_monotonicSpeech)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_monotonicSpeech :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_monotonicSpeech)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_monotonicSpeech :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_monotonicSpeech)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_monotonicSpeech :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_monotonicSpeech))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_monotonicSpeech :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_monotonicSpeech))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_monotonicSpeech :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_monotonicSpeech)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_micrographia :=
@@ -312,14 +378,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_micrographia))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_micrographia :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_micrographia))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_micrographia :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_micrographia))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_micrographia :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_micrographia))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_micrographia :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_micrographia)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_micrographia :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_micrographia)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_micrographia :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_micrographia)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_micrographia :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_micrographia))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_micrographia :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_micrographia))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_micrographia :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_micrographia)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_freezingOfGait :=
@@ -338,14 +410,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_freezingOfGait))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_freezingOfGait :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_freezingOfGait))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_freezingOfGait :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_freezingOfGait))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_freezingOfGait :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_freezingOfGait))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_freezingOfGait :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_freezingOfGait)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_freezingOfGait :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_freezingOfGait)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_freezingOfGait :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_freezingOfGait)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_freezingOfGait :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_freezingOfGait))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_freezingOfGait :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_freezingOfGait))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_freezingOfGait :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_freezingOfGait)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_weakVoice :=
@@ -364,14 +442,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_weakVoice))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_weakVoice :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_weakVoice))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_weakVoice :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_weakVoice))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_weakVoice :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_weakVoice))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_weakVoice :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_weakVoice)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_weakVoice :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_weakVoice)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_weakVoice :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_weakVoice)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_weakVoice :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_weakVoice))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_weakVoice :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_weakVoice))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_weakVoice :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_weakVoice)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_apathy :=
@@ -390,14 +474,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_apathy)))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_apathy :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_apathy)))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_apathy :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_apathy)))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_apathy :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_apathy)))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_apathy :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_apathy))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_apathy :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_apathy))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_apathy :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_apathy))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_apathy :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_apathy)))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_apathy :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_apathy)))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_apathy :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_apathy))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_urinaryUrgency :=
@@ -416,14 +506,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_urinaryUrgency)))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_urinaryUrgency :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_urinaryUrgency)))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_urinaryUrgency :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_urinaryUrgency)))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_urinaryUrgency :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_urinaryUrgency)))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_urinaryUrgency :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_urinaryUrgency))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_urinaryUrgency :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_urinaryUrgency))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_urinaryUrgency :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_urinaryUrgency))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_urinaryUrgency :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_urinaryUrgency)))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_urinaryUrgency :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_urinaryUrgency)))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_urinaryUrgency :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_urinaryUrgency))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_lewyBodies :=
@@ -458,14 +554,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypometricSaccades))))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypometricSaccades :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypometricSaccades))))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypometricSaccades :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypometricSaccades))))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypometricSaccades :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypometricSaccades))))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypometricSaccades :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypometricSaccades)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypometricSaccades :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypometricSaccades)))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypometricSaccades :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypometricSaccades)))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypometricSaccades :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypometricSaccades))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypometricSaccades :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypometricSaccades))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypometricSaccades :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypometricSaccades)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_neurogenicBladder :=
@@ -484,14 +586,20 @@ def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_n
   viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_neurogenicBladder)))
 def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_neurogenicBladder :=
   viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_neurogenicBladder)))
+def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_neurogenicBladder :=
+  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_neurogenicBladder)))
 def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_neurogenicBladder :=
   viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_neurogenicBladder)))
 def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_neurogenicBladder :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_neurogenicBladder))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_neurogenicBladder :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_neurogenicBladder))))
 def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_neurogenicBladder :=
   viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_neurogenicBladder))
 def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_neurogenicBladder :=
   viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_neurogenicBladder)))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_neurogenicBladder :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_neurogenicBladder)))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_neurogenicBladder :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_neurogenicBladder))
 def chain_st_remSleepMuscleAtoniaLoss_sleepDisturbance :=

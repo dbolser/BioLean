@@ -4,7 +4,8 @@
  "lean": {
   "imports": [
    "BioLean",
-   "BioLean.Stress.Parkinsons.JoinEntities"
+   "BioLean.Stress.Parkinsons.JoinEntities",
+   "BioLean.Stress.Parkinsons.StepEntities"
   ],
   "namespace": "BioLean.Stress.Parkinsons"
  },
@@ -639,6 +640,171 @@
     "text": "rivastigmine lowers dementia",
     "claim": ".effect rivastigmine .neg (.phenotype dementia)"
    }
+  },
+  {
+   "id": "G-APOE",
+   "checklist": "genes",
+   "item_id": "HGNC:613",
+   "item_label": "APOE",
+   "dismech_step": "4",
+   "agent": "APOE (Apolipoprotein E)",
+   "effect": "raises",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "APOE (Apolipoprotein E): its normal product raises inclusion body assembly (the step Alpha-Synuclein Aggregation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "GO places it on step 4 by positive regulation of neurofibrillary tangle assembly (GO:1902998) (IDA); sign from decision: G3.17f: kept on alpha-synuclein aggregation although GO places it by tau tangle assembly (GO:1902998, PMID 24154541 is about A-beta); in mice and humans APOE4 raises alpha-synuclein pathology, and its other steps fit worse (MAPK: both directions; BBB: lipid transport)",
+   "lean": {
+    "name": "gene_APOE_alphaSynucleinAggregation",
+    "text": "APOE raises inclusion body assembly",
+    "claim": ".effect g_apoe .pos (.process inclusionAssembly)"
+   },
+   "seed_pmids": [
+    "24154541"
+   ]
+  },
+  {
+   "id": "G-FYN",
+   "checklist": "genes",
+   "item_id": "HGNC:4037",
+   "item_label": "FYN",
+   "dismech_step": "25",
+   "agent": "FYN (Tyrosine-protein kinase Fyn)",
+   "effect": "raises",
+   "target": "Oxidative Stress",
+   "meaning": "FYN (Tyrosine-protein kinase Fyn): its normal product raises oxidative stress (the step Oxidative Stress). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "GO places it on step 25 by negative regulation of hydrogen peroxide biosynthetic process (GO:0010730) (IEA; ISS); sign from decision: G3.17f: on oxidative stress, not oxidative phosphorylation (it reaches step 5 only by ROS metabolism); GO's negative regulation of H2O2 biosynthesis is ISS from cardiomyocyte NOX4 (PMID 27525436, off-tissue), while in Parkinson's models Fyn drives PKC-delta and microglial oxidative and inflammatory damage (Fyn knockout protects against MPTP)",
+   "lean": {
+    "name": "gene_FYN_oxidativeStress",
+    "text": "FYN raises oxidative stress",
+    "claim": ".effect g_fyn .pos (.phenotype oxidativeStress)"
+   }
+  },
+  {
+   "id": "G-GAK",
+   "checklist": "genes",
+   "item_id": "HGNC:4113",
+   "item_label": "GAK",
+   "dismech_step": "28",
+   "agent": "GAK (Cyclin-G-associated kinase)",
+   "effect": "raises",
+   "target": "Synaptic vesicle cycle (the step Synaptic Dysfunction)",
+   "meaning": "GAK (Cyclin-G-associated kinase): its normal product raises synaptic vesicle cycle (the step Synaptic Dysfunction). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "GO places it on step 28 by synaptic vesicle uncoating (GO:0016191) (ISS); sign from GO",
+   "lean": {
+    "name": "gene_GAK_synapticDysfunction",
+    "text": "GAK raises synaptic vesicle cycle",
+    "claim": ".effect g_gak .pos (.process synapticVesicleCycle)"
+   }
+  },
+  {
+   "id": "G-GPNMB",
+   "checklist": "genes",
+   "item_id": "HGNC:4462",
+   "item_label": "GPNMB",
+   "dismech_step": "7",
+   "agent": "GPNMB (Transmembrane glycoprotein NMB)",
+   "effect": "raises",
+   "target": "MAPK cascade activation (the step MAPK Dysregulation)",
+   "meaning": "GPNMB (Transmembrane glycoprotein NMB): its normal product raises MAPK cascade activation (the step MAPK Dysregulation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "GO places it on step 7 by positive regulation of ERK1 and ERK2 cascade (GO:0070374) (IEA; TAS); sign from GO",
+   "lean": {
+    "name": "gene_GPNMB_mapkDysregulation",
+    "text": "GPNMB raises MAPK cascade activation",
+    "claim": ".effect g_gpnmb .pos (.phenotype mapkDysregulation)"
+   }
+  },
+  {
+   "id": "G-HIP1R",
+   "checklist": "genes",
+   "item_id": "HGNC:18415",
+   "item_label": "HIP1R",
+   "dismech_step": "5",
+   "agent": "HIP1R (Huntingtin-interacting protein 1-related protein)",
+   "effect": "lowers",
+   "target": "Mitochondrial function (the step Mitochondrial Dysfunction)",
+   "meaning": "HIP1R (Huntingtin-interacting protein 1-related protein): its normal product lowers mitochondrial function (the step Mitochondrial Dysfunction). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "GO places it on step 5 by positive regulation of mitochondrial outer membrane permeabilization involved in apoptotic signaling pathway (GO:1901030) (IGI); sign from decision: G3.17f: GO's positive regulation of mitochondrial outer membrane permeabilization (IGI, PMID 19255499: HIP1R binds BCL2L10 and induces BAK-dependent death) damages mitochondria, so it lowers mitochondrial function; the GO rule would read positive as raises",
+   "lean": {
+    "name": "gene_HIP1R_mitochondrialDysfunction",
+    "text": "HIP1R lowers mitochondrial function",
+    "claim": ".effect g_hip1r .neg (.process oxPhos)"
+   },
+   "seed_pmids": [
+    "19255499"
+   ]
+  },
+  {
+   "id": "G-RAB29",
+   "checklist": "genes",
+   "item_id": "HGNC:9789",
+   "item_label": "RAB29",
+   "dismech_step": "5",
+   "agent": "RAB29 (Ras-related protein Rab-29)",
+   "effect": "raises",
+   "target": "Mitochondrial function (the step Mitochondrial Dysfunction)",
+   "meaning": "RAB29 (Ras-related protein Rab-29): its normal product raises mitochondrial function (the step Mitochondrial Dysfunction). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "GO places it on step 5 by mitochondrion organization (GO:0007005) (IEA; IMP); sign from GO",
+   "lean": {
+    "name": "gene_RAB29_mitochondrialDysfunction",
+    "text": "RAB29 raises mitochondrial function",
+    "claim": ".effect g_rab29 .pos (.process oxPhos)"
+   },
+   "seed_pmids": [
+    "25767741"
+   ]
+  },
+  {
+   "id": "G-RIT2",
+   "checklist": "genes",
+   "item_id": "HGNC:10017",
+   "item_label": "RIT2",
+   "dismech_step": "7",
+   "agent": "RIT2 (GTP-binding protein Rit2)",
+   "effect": "raises",
+   "target": "MAPK cascade activation (the step MAPK Dysregulation)",
+   "meaning": "RIT2 (GTP-binding protein Rit2): its normal product raises MAPK cascade activation (the step MAPK Dysregulation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "GO places it on step 7 by positive regulation of MAPK cascade (GO:0043410) (IEA; ISS); sign from GO",
+   "lean": {
+    "name": "gene_RIT2_mapkDysregulation",
+    "text": "RIT2 raises MAPK cascade activation",
+    "claim": ".effect g_rit2 .pos (.phenotype mapkDysregulation)"
+   }
+  },
+  {
+   "id": "G-SH3GL2",
+   "checklist": "genes",
+   "item_id": "HGNC:10831",
+   "item_label": "SH3GL2",
+   "dismech_step": "28",
+   "agent": "SH3GL2 (Endophilin-A1)",
+   "effect": "raises",
+   "target": "Synaptic vesicle cycle (the step Synaptic Dysfunction)",
+   "meaning": "SH3GL2 (Endophilin-A1): its normal product raises synaptic vesicle cycle (the step Synaptic Dysfunction). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "GO places it on step 28 by synaptic vesicle endocytosis (GO:0048488) (IBA); sign from GO",
+   "lean": {
+    "name": "gene_SH3GL2_synapticDysfunction",
+    "text": "SH3GL2 raises synaptic vesicle cycle",
+    "claim": ".effect g_sh3gl2 .pos (.process synapticVesicleCycle)"
+   }
+  },
+  {
+   "id": "G-STK39",
+   "checklist": "genes",
+   "item_id": "HGNC:17717",
+   "item_label": "STK39",
+   "dismech_step": "7",
+   "agent": "STK39 (STE20/SPS1-related proline-alanine-rich protein kinase)",
+   "effect": "raises",
+   "target": "MAPK cascade activation (the step MAPK Dysregulation)",
+   "meaning": "STK39 (STE20/SPS1-related proline-alanine-rich protein kinase): its normal product raises MAPK cascade activation (the step MAPK Dysregulation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "GO places it on step 7 by positive regulation of p38MAPK cascade (GO:1900745) (IEA; IMP); sign from GO",
+   "lean": {
+    "name": "gene_STK39_mapkDysregulation",
+    "text": "STK39 raises MAPK cascade activation",
+    "claim": ".effect g_stk39 .pos (.phenotype mapkDysregulation)"
+   },
+   "seed_pmids": [
+    "10980603"
+   ]
   }
  ]
 }
