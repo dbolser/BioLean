@@ -1,0 +1,54 @@
+{
+ "_about": "G3.15b: one link per achondroplasia checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (as G3.15e, f). Vosoritide (ChEMBL: atrial natriuretic peptide receptor B (NPR2) binding agent) is a C-type natriuretic peptide analogue, so it raises step 11, CNP-NPR2 counter-regulation of FGFR3-MAPK signalling, the step that names its own mechanism. FGFR3 from curated GO (gene_steps.py links). Small disease: 1 sound paper a link.",
+ "context": "achondroplasia",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Achondroplasia.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.Achondroplasia"
+ },
+ "links": [
+  {
+   "id": "T-vosoritide",
+   "checklist": "treatments",
+   "item_id": "CHEMBL3707276",
+   "item_label": "VOSORITIDE",
+   "dismech_step": "11",
+   "drug_class": "C-type natriuretic peptide (CNP) analogue",
+   "chembl_mechanism": "Atrial natriuretic peptide receptor B binding agent",
+   "agent": "Vosoritide",
+   "effect": "raises",
+   "target": "CNP-NPR2 counter-regulation of FGFR3-MAPK signalling (step 11)",
+   "meaning": "Vosoritide is a C-type natriuretic peptide (CNP) analogue that binds natriuretic peptide receptor B (NPR-B, NPR2) on growth-plate chondrocytes, raising cGMP and inhibiting the FGFR3-driven MAPK (RAF1, MEK, ERK1/2) pathway, so it counteracts FGFR3 signalling. The quote itself must name vosoritide (or BMN 111, Voxzogo) and say that it binds or activates NPR2 (NPR-B) or raises cGMP, or that it inhibits or counteracts FGFR3 downstream signalling (MAPK, ERK, RAF1), or that it acts as a CNP analogue to do so. A quote that only gives annualised growth velocity, height, dosing or adverse events is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_vosoritide_cnpNPR2CounterRegulationOfFGFR3MAPKSignaling",
+    "text": "vosoritide raises CNP-NPR2 counter-regulation of FGFR3-MAPK signaling",
+    "claim": ".effect vosoritide .pos (.phenotype s_cnpNPR2CounterRegulationOfFGFR3MAPKSignaling)"
+   }
+  },
+  {
+   "id": "G-FGFR3",
+   "checklist": "genes",
+   "item_id": "HGNC:3690",
+   "item_label": "FGFR3",
+   "dismech_step": "2",
+   "agent": "FGFR3 (Fibroblast growth factor receptor 3)",
+   "effect": "raises",
+   "target": "FGFR3 signaling (MAPK, ERK, STAT) in growth-plate chondrocytes (the step Prolonged FGFR3 signaling in growth-plate chondrocytes)",
+   "meaning": "FGFR3 (fibroblast growth factor receptor 3): a receptor tyrosine kinase that, when bound by FGF, signals in growth-plate chondrocytes through the MAPK (RAS, RAF, MEK, ERK1/2) and STAT1 pathways. Its normal product raises the step 'prolonged FGFR3 signaling in growth-plate chondrocytes', read as FGFR3 signalling (MAPK, ERK or STAT) in chondrocytes. The quote itself must name FGFR3 and say that FGFR3 activates, or is needed for, MAPK/ERK1/2 or STAT1 signalling (in chondrocytes or in general), or that an activating FGFR3 mutation (such as G380R) raises or prolongs that signalling, or that FGFR3 loss or inhibition lowers it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. Genetic association with achondroplasia alone, or a variant named with no effect on signalling, is not the link.",
+   "basis": "GO places it on step 2 by MAPK cascade (GO:0000165); cell surface receptor signaling pathway via JAK-STAT (GO:0007259); positive regulation of ERK1 and ERK2 cascade (GO:0070374) (IMP; TAS); sign from GO",
+   "lean": {
+    "name": "gene_FGFR3_prolongedFGFR3SignalingInGrowthPlateChondrocytes",
+    "text": "FGFR3 raises FGFR3 signaling (MAPK, ERK, STAT) in growth-plate chondrocytes",
+    "claim": ".effect g_fgfr3 .pos (.phenotype s_prolongedFGFR3SignalingInGrowthPlateChondrocytes)"
+   },
+   "seed_pmids": [
+    "11294897"
+   ],
+   "need": 1
+  }
+ ]
+}
