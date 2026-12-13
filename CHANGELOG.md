@@ -2,6 +2,26 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (PR 144, G2.17e batch 4: candidate-reviews on 31 queued statements + 25 CL-marker cells)
+
+- **Cells share 162 to 177 of 576 (28.1 to 30.7 percent; 140 to 149 without mouse evidence); G2 moves with it.**
+- **`candidate-reviews` round (31 queued unconfirmed statements, `PUB_TYPE:review --max-papers 48 --per-query 12`).**
+  5 earlier batch-1 review statements hit cache; 26 newly searched (`--pending` route, Gemini 4 Neon, $0 API, 0 swapped
+  answers held back). **8 newly confirmed cells** (12 quotes kept of 15 checked; 3 rejected under strict D9/scope on
+  `CL:0000876`, `CL:0001014`, `CL:0001055`): `class switched memory B cell`, `CD8-positive exhausted alpha-beta T cell`,
+  `interstitial dendritic cell`, `CD1a-positive Langerhans cell`, `TCR-positive macrophage`, `CD14-positive, CD16-low
+  monocyte`, `CD8-alpha-positive thymic conventional dendritic cell` [mouse], and `CD27-low, CD11b-high natural killer
+  cell, mouse` [mouse].
+- **Batch 4 (25 new CL-marker cells, 50 GO processes pinned in `cell_function_candidates.tsv`).** Ran `cell_quotes.py
+  candidates` + `link_evidence.py` (`--pending` route, 0 swapped answers held back) + strict D9/scope audit. **7 of 25
+  cells (28%)** gained a confirmed sound quote (7 quotes): `band form neutrophil`, `CD34-negative, CD56-positive,
+  CD117-positive innate lymphoid cell, human`, `CD56-positive, CD161-positive immature natural killer cell, human`,
+  `CD11c-low plasmacytoid dendritic cell` [mouse], `CD115-positive monocyte` [mouse], `immature NK T cell stage II,
+  mouse` [mouse], and `gamma-delta thymocyte` [mouse]. 18 missed batch-4 cells are queued in
+  `cell_candidate_review_links.json` (49 total unconfirmed).
+- **Total gain:** +15 cells (+9 without mouse evidence, +6 mouse); 102 CL-marker cells with no function remain (35
+  pinned, 67 unpinned).
+
 ## 2026-12-13 (PR 142, G3.4b and G3.15d: a step's one term names it only when a person says so)
 
 - **29 skeleton steps no longer take a term that is not the step; no G3 measure moves.** Each of the 39 steps whose one
