@@ -50,8 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `t3/type-2-diabetes-joins` (first child hit the usage limit at 00:47 UTC after writing 38 links; WIP pushed).
 - D-tasks (i) checklist rules D4, D6, D12, D13, D3 in `build_disease_data.py`: Opus, delegated thread, 2026-12-13 07:1x UTC.
 - G3.12h aHUS last 9 symptoms and DGKE: Opus, delegated thread, 2026-12-13 07:4x UTC, resumed from `t3/ahus-symptom-coverage`.
+- G3.8f RA's other GO-placed genes: Opus, delegated thread, 2026-12-13 08:0x UTC, resumed from `g3.8f-ra-genes`.
 - D-tasks (iv) D11 protein form in the core: Opus, delegated thread, 2026-12-13 07:1x UTC.
-- D-tasks (v) D16 = G1.13b to h, required facts for the heading rows: Opus, delegated thread, 2026-12-13 07:1x UTC.
 
 ## Ready
 
