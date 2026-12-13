@@ -10,6 +10,12 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **Reading each basis changed 5 of 10 genes.** FYN's GO sign (lowers H2O2 biosynthesis) is from cardiomyocytes and
   HIP1R's (raises apoptotic outer-membrane permeabilization) means mitochondrial damage, so both are signed against
   the GO rule; FYN and SH3GL2 move to a better-fitting step; BST1 is left out (a review TAS with no direction).
+- **Review fixes (PR 136): the target text now matches the signed claim; genes stay 14 of 39.** The writer copied
+  another link's target on the same step ("Mitochondrial Dysfunction", worded for loss of PINK1), so RAB29, HIP1R, GAK
+  and SH3GL2 asked the search and the checker about the step's failure while claiming its normal process. Their 13
+  cached quotes, checked again (Haiku, then Opus on 7 Haiku-sound): HIP1R gains 1 paper (overexpression dissipates
+  mitochondrial membrane potential), SH3GL2 has 3. GPNMB's quote that it lowers p38, JNK and ERK activation is now kept
+  as a sound refutation (Opus), as `check_quote` allows; it was marked unsound only for opposing the link.
 - **The kept quotes are rarely from neurons.** FYN's and STK39's papers are kidney, macrophage and heart work.
   Details in `docs/g3-joins.md`, "G3.17f".
 ## 2026-12-13 (PR 135, bug: a disordered GO term no longer names its step)

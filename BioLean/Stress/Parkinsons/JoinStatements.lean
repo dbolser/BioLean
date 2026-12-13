@@ -422,9 +422,21 @@ def gene_FYN_oxidativeStress : Statement where
 
 -- gene_GAK_synapticDysfunction: no sound quote, no statement.
 
--- gene_GPNMB_mapkDysregulation: no sound quote, no statement.
+def gene_GPNMB_mapkDysregulation : Statement where
+  id := "gene_GPNMB_mapkDysregulation"
+  text := "GPNMB raises MAPK cascade activation"
+  claim := .effect g_gpnmb .pos (.phenotype mapkDysregulation)
+  evidence := [
+    { pmid := 39643105, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Mechanistically, GPNMB positively modulated the PI3K/Akt/GSK3β pathway while negatively regulating p38 MAPK, JNK, and ERK activation." }
+  ]
 
--- gene_HIP1R_mitochondrialDysfunction: no sound quote, no statement.
+def gene_HIP1R_mitochondrialDysfunction : Statement where
+  id := "gene_HIP1R_mitochondrialDysfunction"
+  text := "HIP1R lowers mitochondrial function"
+  claim := .effect g_hip1r .neg (.process oxPhos)
+  evidence := [
+    { pmid := 19255499, year := 2009, kind := .inVitro, polarity := .supports, note := "Ectopic expression of HIP1R resulted in moderate cell death of 293T cells in conjunction with the dissipation of mitochondrial membrane potential and caspase 9 activation." }
+  ]
 
 -- gene_RAB29_mitochondrialDysfunction: no sound quote, no statement.
 
@@ -442,6 +454,7 @@ def gene_SH3GL2_synapticDysfunction : Statement where
   claim := .effect g_sh3gl2 .pos (.process synapticVesicleCycle)
   evidence := [
     { pmid := 10677033, year := 1999, kind := .review, polarity := .supports, note := "We show here that antibody-mediated disruption of endophilin function in a tonically stimulated synapse leads to a block in the invagination of clathrin-coated pits adjacent to the active zone and therefore to a block of synaptic vesicle recycling." },
+    { pmid := 26682072, year := 2015, kind := .inVitro, polarity := .supports, note := "Taken together, our results indicate that SV endocytosis is sustained by endophilin1 and endophilin2 isoforms, but not by endophilin3, in primary cultured hippocampal neurons." },
     { pmid := 41823255, year := 2026, kind := .review, polarity := .supports, note := "Membrane recruitment of dynamin-1 and synaptojanin-1 by endophilin A1 is crucial for ultrafast SV endocytosis, and for removing clathrin from SVs that bud off from endosomes to regenerate SVs.113,114" }
   ]
 

@@ -102,6 +102,17 @@ def test_decisions_override_step_sign_and_exclude_and_linked_genes_are_skipped()
     assert "decision: r3" in got["G-C"]["basis"]
 
 
+def test_target_is_the_phrase_not_another_links_failure_wording() -> None:
+    """PR 136: a loss-worded link on the step ("Loss of PINK1 raises Mitochondrial Dysfunction") gives the Lean entity,
+    not the target text; a gene link's target names the normal process its effect is on."""
+    pink1 = {"id": "G-PINK1", "checklist": "genes", "dismech_step": "5", "target": "Mitochondrial Dysfunction",
+             "lean": {"claim": ".effect g_pink1 .pos (.process oxPhos)"}}  # fmt: skip
+    reads = [{"slug": "d", "step_index": "5", "step_go": "GO:0007005", "reads": "normal", "phrase": "mitochondrial function",
+              "lean": ""}]  # fmt: skip
+    s = gl.steps_for("d", {"5": "Mitochondrial Dysfunction"}, [pink1], None, reads)["5"]
+    assert (s.claim_target, s.target) == (".process oxPhos", "Mitochondrial function (the step Mitochondrial Dysfunction)")
+
+
 def test_add_entities_goes_before_the_namespace_end() -> None:
     src = "namespace N\n\ndef a : Entity .gene := ⟨\"HGNC:1\", \"A\"⟩\n\nend N\n"
     out = gl.add_entities(src, "N", [("g_b", "HGNC:2", "B")])

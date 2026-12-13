@@ -2106,15 +2106,26 @@ responses" (a neighbouring target), now in `joins/rejected.tsv`.
 
 | | genes |
 |---|---|
-| **Joined, 2 papers for (3 new):** | FYN (knockdown and overexpression in mesangial cells, PMID 36538986; Nrf2 inhibition in macrophages, 40864777), SH3GL2 (endophilin A1 in ultrafast endocytosis, 41823255; antibody block stops vesicle recycling at the lamprey synapse, 10677033), STK39 (SPAK activates p38, 10980603; STK39 activates p38 via MAPK14, 42600550) |
-| **One paper:** | RIT2 (ERK phosphorylation falls in RIT2-knockout cells, 30137437); APOE 1 for (low apoE raises alpha-synuclein aggregation in vitro, 26921451) and 1 against (apoE inhibits fibril formation, 43023002) |
-| **No sound quote:** | GAK, GPNMB, HIP1R, RAB29 |
+| **Joined, 2 papers for (3 new):** | FYN (knockdown and overexpression in mesangial cells, PMID 36538986; Nrf2 inhibition in macrophages, 40864777), SH3GL2 (endophilin A1 in ultrafast endocytosis, 41823255; antibody block stops vesicle recycling at the lamprey synapse, 10677033; vesicle endocytosis sustained by endophilin 1 in cultured hippocampal neurons, 26682072), STK39 (SPAK activates p38, 10980603; STK39 activates p38 via MAPK14, 42600550) |
+| **One paper:** | RIT2 (ERK phosphorylation falls in RIT2-knockout cells, 30137437); HIP1R (overexpression dissipates mitochondrial membrane potential in 293T cells, 19255499); GPNMB 1 against (it lowers p38, JNK and ERK activation after stroke, 39643105); APOE 1 for (low apoE raises alpha-synuclein aggregation in vitro, 26921451) and 1 against (apoE inhibits fibril formation, 43023002) |
+| **No sound quote:** | GAK, RAB29 |
 
-- **Chains:** `Chains.lean` now has 162 gene chains (126 before) and 121 step chains, all through a DisMech step link.
+- **Chains:** `Chains.lean` now has 180 gene chains (126 before) and 121 step chains, all through a DisMech step link.
 - **Cautions.** None of the 5 kept quotes for FYN and STK39 is from neurons: kidney, macrophages, cotransfected cells
   and septic cardiomyocytes. RIT2's one paper is a Parkinson's drug-repurposing study.
   SH3GL2's quotes are general synapse biology. APOE's two papers disagree in vitro, by concentration. No person has
   checked the marks.
+
+**Review fixes (PR 136).** (1) `gene_links.py` copied another link's `target` on the same step, worded for loss of
+a gene ("Loss of PINK1 raises Mitochondrial Dysfunction"), so RAB29 and HIP1R named "Mitochondrial Dysfunction" while
+claiming mitochondrial function, and GAK and SH3GL2 named "Synaptic Dysfunction" while claiming the vesicle cycle. The
+search and checker prompts read agent + effect + target, so they asked about the opposite signed relation. The writer
+now always words the target from the step's phrase ("Mitochondrial function (the step Mitochondrial Dysfunction)").
+APOE and FYN keep their copied targets, which name the same signed relation. The 13 cached quotes of the 4 links were
+checked again with no new search (Haiku: 7 sound; Opus kept 4): HIP1R gains 19255499, SH3GL2 gains 26682072, and
+SH3GL2's Alzheimer quote (01) and two others Opus turned down. (2) GPNMB's quote that it negatively regulates p38, JNK
+and ERK activation was marked unsound by Haiku only for opposing the link; Opus marks it a sound refutation, which
+`check_quote` allows, so GPNMB now has a statement with 1 paper against. Genes stay 14 of 39.
 
 Rerun (cached, so free):
 
@@ -2125,6 +2136,8 @@ Rerun (cached, so free):
         --max-papers 24 --ids $IDS --link-workers 3
     awk -F'\t' 'NR==1 || ($14=="yes" && $2 ~ /^G-(APOE|FYN|GAK|GPNMB|HIP1R|RAB29|RIT2|SH3GL2|STK39)$/)' \
         $D/marks.tsv > $D-opus/haiku-sound.tsv
+    # PR 136 review: also G-GPNMB-01 (a refutation Haiku marked unsound); the 4 retargeted links' Haiku marks came from
+    # `check --quotes $D/marks.tsv --ids G-GAK,G-HIP1R,G-RAB29,G-SH3GL2`, copied into $D/marks.tsv by row id
     uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus \
         --checker-model opus --pending FILE
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \

@@ -155,13 +155,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Wnt signalling). Register the join links file first (as G3.8c), then `uv run python scripts/diseases/gene_steps.py links colorectal_cancer --dry-run`, add the decision and step rows it asks for
   (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
   `--dry-run` (`docs/g3-joins.md`, "G3.17l").
-- **G3.17p Parkinson's: the 6 GO-placed genes short of the bar** (bulk, small; from G3.17f, PR 136). RIT2 (1 paper),
-  APOE (1 for, 1 against: apoE raises or inhibits alpha-synuclein aggregation in vitro, by concentration), and GAK,
-  GPNMB, HIP1R, RAB29 (no sound quote in 24 papers). GAK is strong biology (vesicle uncoating, as DNAJC6) that the
-  search missed; HIP1R (apoptotic outer-membrane permeabilization) and RAB29 (Drp1 binding) are weak fits for
-  mitochondrial dysfunction, so consider dropping them with a decision row. The gene ceiling by curated GO is 23 of 39.
-  **Next step:** `link_evidence.py run ... --max-papers 48 --ids G-RIT2,G-APOE,G-GAK,G-GPNMB` (commands in
-  `docs/g3-joins.md`, "G3.17f"), Haiku pending route, Opus recheck of new Haiku-sound rows.
+- **G3.17p Parkinson's: the 6 GO-placed genes short of the bar** (bulk, small; from G3.17f, PR 136). RIT2 and HIP1R
+  (1 paper each), APOE (1 for, 1 against: apoE raises or inhibits alpha-synuclein aggregation in vitro, by
+  concentration), GPNMB (1 against: it lowers p38, JNK and ERK activation after stroke), and GAK, RAB29 (no sound quote
+  in 24 papers). GAK is strong biology (vesicle uncoating, as DNAJC6) that the search missed; HIP1R (apoptotic
+  outer-membrane permeabilization) and RAB29 (Drp1 binding) are weak fits for mitochondrial function, so consider
+  dropping them with a decision row. The gene ceiling by curated GO is 23 of 39. The 4 links whose target text was
+  fixed in PR 136's review (GAK, HIP1R, RAB29, SH3GL2) were only rechecked, not searched again: their queries were
+  written for the old, opposite-signed target. **Next step:** `link_evidence.py run ... --max-papers 48 --ids
+  G-RIT2,G-APOE,G-GAK,G-GPNMB,G-HIP1R,G-RAB29` (commands in `docs/g3-joins.md`, "G3.17f"), Haiku pending route, Opus
+  recheck of new Haiku-sound rows.
 - **G3.17g Multiple sclerosis: search the 9 curated GO-placed genes** (bulk, small; from G3.17, PR 114). 9 of 15
   checklist genes reach a step by curated GO (4 with experimental PMID seeds, 2 of 10 specific-GO steps reached).
   Register the MS join links file first (as G3.8c), then `uv run python scripts/diseases/gene_steps.py links multiple_sclerosis --dry-run`, add the decision and step rows it asks for
@@ -721,7 +724,9 @@ file (commit before this one) and the docs named there.
   papers); its lowest share moves 28.2 to 29.3 percent (now symptoms, 17 of 58). 9 links by `gene_steps.py links`,
   after reading every basis: 4 step rows, 5 decisions (FYN to oxidative stress and HIP1R lowers, both against the
   GO rule; SH3GL2 to vesicle endocytosis; APOE kept; BST1 left out). Haiku search at 24 papers, Opus kept 10 of 11
-  sound quotes. `docs/g3-joins.md`, "G3.17f".
+  sound quotes. Review fixes: 4 gene links named the step's failure as target while claiming its normal process (the
+  writer now always words the target from the phrase); rechecked, HIP1R gains 1 paper, SH3GL2 3; GPNMB keeps 1
+  paper against (counterevidence, not unsound). Genes stay 14 of 39. `docs/g3-joins.md`, "G3.17f".
 - 2026-12-13 pull request 135 (bug from PR 132 review, Opus 5.5): **a GO term DisMech marks only DYSREGULATED or ABNORMAL
   no longer names its step; no G3 measure moves.** 21 steps in 15 skeletons (11 DYSREGULATED, 10 ABNORMAL; ABNORMAL was
   read as "lowered", wrong for CF mucus plugging, airway remodelling and Alzheimer's mesenchymal drift) are now local

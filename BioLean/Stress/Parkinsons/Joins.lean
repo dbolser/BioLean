@@ -51,8 +51,8 @@ def join_drug_carbidopa_levodopa : Derivation (.effect carbidopa .pos (.process 
 def join_gene_APOE_alphaSynucleinAggregation : Derivation (.effect g_apoe .pos (.process inclusionAssembly)) := lit gene_APOE_alphaSynucleinAggregation
 def join_gene_FYN_oxidativeStress : Derivation (.effect g_fyn .pos (.phenotype oxidativeStress)) := lit gene_FYN_oxidativeStress
 -- gene_GAK_synapticDysfunction: no statement, no join.
--- gene_GPNMB_mapkDysregulation: no statement, no join.
--- gene_HIP1R_mitochondrialDysfunction: no statement, no join.
+def join_gene_GPNMB_mapkDysregulation : Derivation (.effect g_gpnmb .pos (.phenotype mapkDysregulation)) := lit gene_GPNMB_mapkDysregulation
+def join_gene_HIP1R_mitochondrialDysfunction : Derivation (.effect g_hip1r .neg (.process oxPhos)) := lit gene_HIP1R_mitochondrialDysfunction
 -- gene_RAB29_mitochondrialDysfunction: no statement, no join.
 def join_gene_RIT2_mapkDysregulation : Derivation (.effect g_rit2 .pos (.phenotype mapkDysregulation)) := lit gene_RIT2_mapkDysregulation
 def join_gene_SH3GL2_synapticDysfunction : Derivation (.effect g_sh3gl2 .pos (.process synapticVesicleCycle)) := lit gene_SH3GL2_synapticDysfunction
