@@ -706,7 +706,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request PRNUM (G3.17k, Fable 5.2): **no import places type 2 diabetes's unlinked genes: Reactome,
+- 2026-12-13 pull request 131 (G3.17k, Fable 5.2): **no import places type 2 diabetes's unlinked genes: Reactome,
   GO-CAM and IEA GO together add 3 of 207** (SLC2A2, HNF1B, GLP1R; curated GO 43 of 243, all strict routes 46). Across
   the 9 large diseases with a gene list they add 27 of 784, 17 of them weak (CAD, Reactome top-level pathways). Broad
   step processes would add 16, all spurious. Cause: 216 of the 243 genes are on D12's list by a GWAS locus alone (27
