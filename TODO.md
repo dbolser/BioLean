@@ -47,8 +47,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G3.17p Parkinson's 6 GO-placed genes short of the bar: Opus (personal), delegated thread, started 2026-12-13 19:5x UTC.
-- G3.13e (PR 141, replaces closed PR 138): review fix (depression counterevidence) by Opus (personal), delegated thread, started 2026-12-13 19:5x UTC.
-- G2.17e batch 4 (31 queued review searches, then next 25 cells): Neon, delegated thread, started 2026-12-13 18:1x UTC.
+- G3.15f Gaucher gene and treatment joins: Opus (personal), delegated thread, started 2026-12-13 20:3x UTC.
+- G3.15b Fabry disease only: Opus (personal), delegated thread, started 2026-12-13 20:3x UTC.
+- G2.17e batch 4 (PR 144): review fix and rebase by Opus (personal), delegated thread, started 2026-12-13 20:4x UTC.
 
 ## Ready
 
