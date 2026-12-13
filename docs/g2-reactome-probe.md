@@ -144,6 +144,11 @@ protein from a UniProt accession, an optional residue range, and a list of (PSI-
 optional position), with a canonical curie. It is a new entity former: no new relation, no new claim
 constructor, no change to derivation rules. Effect on the sample:
 
+*Carried out (D11, 2026-12-13): `BioLean/ProteinForm.lean`; curie `UniProtKB:P29466[120-297]`,
+`UniProtKB:P42226+MOD:00046@407`. Worked example `BioLean/Examples/ReactomeForms.lean`; the import
+does not use it yet (TODO.md, G2.8f). BioPAX gives most full-length proteins the range (1, length),
+so the import needs UniProt's sequence lengths to drop it.*
+
 | fixed | in full, of 100 |
 |---|---:|
 | nothing (today) | 27 |

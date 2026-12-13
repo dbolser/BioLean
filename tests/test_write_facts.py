@@ -13,6 +13,11 @@ import facts as facts_mod  # noqa: E402
 import write_facts as wf  # noqa: E402
 
 TRIALS = ROOT / "data/alevel/trials"
+def pinned_31() -> dict:
+    """The hand-written facts of section 3.1, which the G1.13a and G1.13a2 trials were scored against."""
+    return {k: v for k, v in facts_mod.load_facts().items() if facts_mod.section(k[1]) == "3.1"}
+
+
 ROW = {"board": "AQA", "spec_id": "3.1.4.2-4", "topic": "3.1.4 Protein structure and enzymes",
        "paraphrase": "Why enzymes are specific."}  # fmt: skip
 
@@ -84,7 +89,7 @@ def test_recorded_trial_results(draft: str, judge: str, n_facts: int, most: int,
 
 
 def test_trial_files_are_well_formed() -> None:
-    pinned = facts_mod.load_facts()
+    pinned = pinned_31()
     for p in sorted(TRIALS.glob("3.1-*.tsv")):
         if p.stem.endswith(("-notes", "-offrow", "-misses")) or "-score-" in p.stem or "-reverse-" in p.stem:
             continue
@@ -121,6 +126,31 @@ def test_atomic_runs_read_by_hand(run: int, off_row: tuple[int, int, int], verdi
     misses = wf.read_tsv(TRIALS / f"3.1-atomic-r{run}-merged-opus-misses.tsv")
     score = wf.read_tsv(TRIALS / f"3.1-atomic-r{run}-merged-opus-score-haiku.tsv")
     stated = {(r["spec_id"], f) for r in score for f in r["facts_stated"].split(";") if f}
-    pinned = {(spec_id, fid) for (_, spec_id), facts in facts_mod.load_facts().items() for fid, _ in facts}
+    pinned = {(spec_id, fid) for (_, spec_id), facts in pinned_31().items() for fid, _ in facts}
     assert {(r["spec_id"], r["fact_id"]) for r in misses} == pinned - stated  # every miss checked, no more
     assert collections.Counter(r["verdict"] for r in misses) == verdicts
+
+
+def test_write_with_pending_records_calls_then_reads_answers(tmp_path, monkeypatch) -> None:
+    """With `--pending` no model runs: the calls are written for subagents, no list is written until every row is
+    answered, and a rerun after `fill` reads the cached answers (G1.13b, when the CLI could not log in)."""
+    from biolean.model_calls import ModelCalls, fill
+
+    def no_cli(*_):
+        raise AssertionError("no model may run in pending mode")
+
+    monkeypatch.setattr(wf, "MODEL", ModelCalls(tmp_path / "cache", "test", run=no_cli))
+    monkeypatch.setattr(wf.judge, "board_wording", lambda: (set(), set()))  # the git-ignored source is optional
+    out, pend = tmp_path / "out.tsv", tmp_path / "pending.json"
+    argv = ["write", "--section", "3.2", "--model", "claude-sonnet-5-5", "--out", str(out), "--pending", str(pend)]
+    wf.main(argv)
+    calls = wf.json.loads(pend.read_text())
+    assert len(calls) == 20 and not out.exists()
+    answers = tmp_path / "answers.json"
+    answers.write_text(wf.json.dumps([{"key": c["key"], "answer": {"facts": [f"Fact {c['key']} one.", "Fact two."]}}
+                                      for c in calls]))  # fmt: skip
+    assert fill(pend, answers, "claude-sonnet-5-5") == 20
+    wf.MODEL.calls = None
+    wf.main(argv)
+    rows = wf.read_tsv(out)
+    assert len(rows) == 40 and {r["model"] for r in rows} == {"claude-sonnet-5-5 (agent)"}

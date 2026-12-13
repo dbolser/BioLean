@@ -72,3 +72,261 @@ AQA	3.1.8-3	F4	Sodium ions are carried into cells together with glucose or amino
 AQA	3.1.8-3	F5	The concentration gradient of sodium ions, kept up by active transport of sodium ions out of the cell, drives the entry of glucose and amino acids alongside sodium ions.
 AQA	3.1.8-3	F6	A phosphate group is part of every DNA nucleotide and joins the sugars along the backbone of the strand.
 AQA	3.1.8-3	F7	ATP has three phosphate groups; hydrolysis of the bond to the last phosphate releases energy.
+AQA	3.2.1.1-1	F1	The cell-surface membrane is a phospholipid bilayer containing proteins, and it controls which substances enter and leave the cell.
+AQA	3.2.1.1-1	F2	The nucleus has a double membrane with pores and holds linear DNA bound to histone proteins as chromosomes; its nucleolus makes ribosomal RNA and ribosomes.
+AQA	3.2.1.1-1	F3	Mitochondria have a double membrane, with the inner membrane folded into cristae around a matrix, and are the site of aerobic respiration, which produces ATP.
+AQA	3.2.1.1-1	F4	Chloroplasts of plants and algae have a double membrane, stacks of thylakoid membranes called grana and a fluid stroma, and are the site of photosynthesis.
+AQA	3.2.1.1-1	F5	The Golgi apparatus is a stack of flattened sacs that modifies and packages proteins and lipids into vesicles, including those that form lysosomes or leave the cell.
+AQA	3.2.1.1-1	F6	A lysosome is a membrane-bound sac of hydrolytic enzymes, which it releases to digest pathogens, worn-out organelles and material taken in by the cell.
+AQA	3.2.1.1-1	F7	Ribosomes, free in the cytoplasm or on rough endoplasmic reticulum, make proteins; rough endoplasmic reticulum folds and transports proteins, while smooth endoplasmic reticulum lacks ribosomes and makes lipids.
+AQA	3.2.1.1-1	F8	Plants, algae and fungi have a cell wall (cellulose in plants and algae, chitin in fungi) that supports the cell; plant cells have a sap-filled vacuole that keeps them turgid.
+AQA	3.2.1.1-3	F1	A specialised eukaryotic cell contains more of the organelles that carry out its particular function.
+AQA	3.2.1.1-3	F2	Cells with a high energy demand, such as muscle cells and sperm cells, contain many mitochondria, which supply ATP by aerobic respiration.
+AQA	3.2.1.1-3	F3	A cell that secretes protein, such as an enzyme-secreting pancreatic cell, has extensive rough endoplasmic reticulum and Golgi apparatus, which make, modify and package the protein for release.
+AQA	3.2.1.1-3	F4	Epithelial cells of the small intestine have microvilli, folds of the cell-surface membrane that increase the surface area for absorption.
+AQA	3.2.1.1-3	F5	Palisade mesophyll cells of a leaf contain many chloroplasts, which absorb light for photosynthesis.
+AQA	3.2.1.1-3	F6	Phagocytic white blood cells contain many lysosomes, whose hydrolytic enzymes digest engulfed pathogens.
+AQA	3.2.1.3-1	F1	An optical microscope focuses light through glass lenses, and its resolution is limited by the long wavelength of light to about 0.2 micrometres.
+AQA	3.2.1.3-1	F2	An optical microscope can show living specimens in colour but cannot resolve small organelles such as ribosomes.
+AQA	3.2.1.3-1	F3	Electron microscopes focus a beam of electrons with electromagnets, and the short wavelength of electrons gives a much higher resolution than light.
+AQA	3.2.1.3-1	F4	A transmission electron microscope passes electrons through a thin specimen; denser parts absorb more electrons and look darker, giving a flat image of internal structures.
+AQA	3.2.1.3-1	F5	A transmission electron microscope needs very thin specimens, and its resolution in practice is limited by specimen preparation, which can also create artefacts.
+AQA	3.2.1.3-1	F6	A scanning electron microscope scans an electron beam across the surface of a specimen and collects scattered electrons, giving a three-dimensional image of the surface.
+AQA	3.2.1.3-1	F7	A scanning electron microscope has a lower resolution than a transmission electron microscope.
+AQA	3.2.1.3-1	F8	Electron microscopes work in a vacuum, so the specimens must be dead and cannot be living cells.
+AQA	3.2.1.3-2	F1	An eyepiece graticule is calibrated against a stage micrometer, a slide with a scale of known divisions, to find the real length of one graticule division.
+AQA	3.2.1.3-2	F2	An eyepiece graticule must be calibrated again for each objective lens, because the real length of one graticule division changes with magnification.
+AQA	3.2.1.3-2	F3	The real size of an object equals the number of graticule divisions it spans multiplied by the calibrated length of one division.
+AQA	3.2.1.3-2	F4	Magnification is how many times larger the image is than the real object: magnification equals image size divided by actual size.
+AQA	3.2.1.3-2	F5	Resolution is the smallest distance between two points at which a microscope still shows them as separate points.
+AQA	3.2.1.3-2	F6	Raising magnification beyond the resolution limit of a microscope makes the image larger but shows no more detail.
+AQA	3.2.2-5	F1	During interphase the chromosomes are uncoiled, and each DNA molecule replicates so that every chromosome then consists of two identical sister chromatids joined at a centromere.
+AQA	3.2.2-5	F2	In prophase the chromosomes condense and shorten, the nuclear envelope breaks down, and spindle fibres form between opposite poles of the cell.
+AQA	3.2.2-5	F3	In metaphase the chromosomes line up at the equator of the cell, with spindle fibres attached to the centromere of each chromosome.
+AQA	3.2.2-5	F4	In anaphase the centromeres divide, and the spindle fibres shorten and pull the sister chromatids of each chromosome to opposite poles.
+AQA	3.2.2-5	F5	In telophase the chromatids reach the poles and uncoil, and a nuclear envelope forms around each set, giving two nuclei.
+AQA	3.2.2-5	F6	Mitosis produces two nuclei that are genetically identical to each other and to the parent nucleus.
+AQA	3.2.2-8	F1	In interphase the chromosomes are uncoiled and not visible as separate threads, and the nucleus has an intact envelope and a visible nucleolus.
+AQA	3.2.2-8	F2	In prophase the chromosomes condense and become visible, each as two sister chromatids joined at a centromere, the nucleolus disappears and the nuclear envelope breaks down.
+AQA	3.2.2-8	F3	In metaphase the chromosomes are lined up across the equator of the cell, attached by their centromeres to spindle fibres.
+AQA	3.2.2-8	F4	In anaphase the sister chromatids move to opposite poles, centromere first, so the chromatids look V-shaped as spindle fibres pull them.
+AQA	3.2.2-8	F5	In telophase the chromatids reach the poles and uncoil, and a nuclear envelope forms around each set, so the cell shows two nuclei.
+AQA	3.2.3-2	F1	A cell membrane is a bilayer of phospholipids, with hydrophilic phosphate heads facing outwards and hydrophobic fatty acid tails facing inwards.
+AQA	3.2.3-2	F2	Membrane proteins are scattered through the phospholipid bilayer like tiles in a mosaic; some span the whole bilayer and others sit in one layer or on one surface.
+AQA	3.2.3-2	F3	Phospholipids and many proteins can move sideways within their own layer, which makes the membrane fluid.
+AQA	3.2.3-2	F4	Glycoproteins are membrane proteins with carbohydrate chains attached, and glycolipids are membrane lipids with carbohydrate chains attached; their carbohydrate chains face the outside of the cell.
+AQA	3.2.3-2	F5	Cholesterol lies between phospholipids, where it restricts the movement of the phospholipids and proteins and so makes the membrane less fluid.
+AQA	3.2.3-5	F1	The rate of transport across a membrane rises with the surface area of the membrane.
+AQA	3.2.3-5	F2	Epithelial cells of the small intestine have microvilli on their outer membrane, which greatly increase the surface area for absorption.
+AQA	3.2.3-5	F3	Folding of a cell membrane, such as the inner mitochondrial membrane into cristae, increases the surface area over which transport and reactions occur.
+AQA	3.2.3-5	F4	Cells specialised for absorption have many carrier and channel proteins, including co-transport proteins, in their membranes, so more molecules cross in a given time.
+AQA	3.2.3-5	F5	Cells that carry out active transport contain many mitochondria, which supply the ATP that active transport needs.
+AQA	3.2.3-6	F1	A larger membrane surface area lets more molecules cross at once, so the rate of diffusion, facilitated diffusion, osmosis and active transport rises.
+AQA	3.2.3-6	F2	Facilitated diffusion and active transport move molecules only through channel or carrier proteins, so more of these proteins in a membrane give a faster rate of transfer.
+AQA	3.2.3-6	F3	When every channel or carrier protein is in use, a steeper concentration gradient no longer raises the rate of facilitated diffusion.
+AQA	3.2.3-6	F4	The steeper the concentration gradient across a membrane, the faster the rate of diffusion and facilitated diffusion, because more molecules move down the gradient than up it.
+AQA	3.2.3-6	F5	A steeper water potential gradient across a membrane gives faster osmosis, because more water molecules move from high to low water potential.
+AQA	3.2.4-2	F1	An antigen is a molecule, usually a protein on the surface of a cell or virus, that triggers an immune response.
+AQA	3.2.4-2	F2	Antigens let the immune system tell self cells apart from pathogens, non-self cells, toxins and abnormal body cells.
+AQA	3.2.4-2	F3	Each antibody or lymphocyte receptor binds only an antigen with a complementary shape, so an immune response is specific to one antigen.
+AQA	3.2.4-2	F4	Antigenic variability is a change in the shape of a pathogen's antigens, caused by mutations in the genes that code for the antigens.
+AQA	3.2.4-2	F5	When a pathogen's antigens change, memory cells and antibodies from an earlier infection no longer bind, so a person can catch the disease again.
+AQA	3.2.4-2	F6	Antigenic variability means a vaccine against one strain may not protect against a new strain, so vaccines such as the influenza vaccine must be changed often.
+AQA	3.2.4-4	F1	A phagocyte that engulfs a pathogen presents the pathogen's antigens on its cell-surface membrane and so becomes an antigen-presenting cell.
+AQA	3.2.4-4	F2	Body cells infected by a virus, cancer cells and cells of transplanted tissue also present foreign antigens on their surface.
+AQA	3.2.4-4	F3	Each helper T cell has receptors of one specific shape that bind only the complementary antigen on an antigen-presenting cell.
+AQA	3.2.4-4	F4	A helper T cell whose receptor binds its antigen is activated and divides by mitosis into a clone of identical T cells.
+AQA	3.2.4-4	F5	Activated helper T cells release cytokines that stimulate phagocytes, stimulate B cells to divide, and activate cytotoxic T cells.
+AQA	3.2.4-4	F6	Cytotoxic T cells kill infected body cells by releasing perforin, a protein that makes holes in the cell-surface membrane of the target cell.
+AQA	3.2.4-4	F7	Some cloned T cells become memory cells that give a faster response if the same antigen enters the body again.
+AQA	3.2.4-5	F1	A phagocyte that engulfs and digests a pathogen becomes an antigen-presenting cell by placing antigens from the pathogen on its cell-surface membrane.
+AQA	3.2.4-5	F2	Body cells infected by a virus, cancer cells and transplanted cells also present foreign antigens on their surface.
+AQA	3.2.4-5	F3	A helper T cell with a receptor complementary to the presented antigen binds to the antigen-presenting cell.
+AQA	3.2.4-5	F4	Binding of a helper T cell to its antigen on an antigen-presenting cell activates the helper T cell, which then divides by mitosis to form a clone.
+AQA	3.2.4-7	F1	Each B lymphocyte has antibodies of one specific shape on its cell-surface membrane, acting as receptors for one antigen.
+AQA	3.2.4-7	F2	A B lymphocyte whose surface antibody is complementary to a foreign antigen binds that antigen and is selected; this is clonal selection.
+AQA	3.2.4-7	F3	Activated helper T cells release cytokines that stimulate the selected B lymphocyte to divide.
+AQA	3.2.4-7	F4	The selected B lymphocyte divides repeatedly by mitosis to form a clone of identical cells, which is clonal expansion.
+AQA	3.2.4-7	F5	Most cells of the clone differentiate into plasma cells, which secrete large amounts of one antibody complementary to the antigen.
+AQA	3.2.4-7	F6	Antibodies made by one clone of B cells are monoclonal: all are identical and bind the same antigen.
+AQA	3.2.4-7	F7	Some cells of the clone become memory B cells, which stay in the body and give long-term immunity to the same antigen.
+AQA	3.2.4-7	F8	The humoral response is the immune response based on antibodies carried in the blood and tissue fluid.
+AQA	3.2.4-8	F1	An antibody is a protein produced by plasma cells (from B lymphocytes) in response to an antigen.
+AQA	3.2.4-8	F2	An antibody binds to one specific antigen because its binding site has a shape complementary to that antigen.
+AQA	3.2.4-9	F1	An antibody is a protein with quaternary structure made of four polypeptide chains: two identical heavy chains and two identical light chains.
+AQA	3.2.4-9	F2	Disulfide bridges hold the four polypeptide chains of an antibody together in a Y shape.
+AQA	3.2.4-9	F3	Each antibody has two variable regions at the tips of the Y, which form two identical antigen-binding sites.
+AQA	3.2.4-9	F4	The amino acid sequence of the variable region differs between antibodies, giving each binding site a shape complementary to one antigen.
+AQA	3.2.4-9	F5	The constant region of an antibody has the same amino acid sequence in all antibodies of one class.
+AQA	3.2.4-9	F6	The hinge region of an antibody gives flexibility, so the two binding sites can bind antigens at different distances apart.
+AQA	3.2.4-11	F1	Plasma cells are differentiated B lymphocytes that secrete large quantities of one specific antibody into the blood and tissue fluid.
+AQA	3.2.4-11	F2	The primary immune response occurs at the first exposure to an antigen and is slow because few B and T cells specific to the antigen exist.
+AQA	3.2.4-11	F3	In the primary response, plasma cells produce antibody slowly and in small amounts, so symptoms of disease often develop.
+AQA	3.2.4-11	F4	Memory cells made during the primary response survive in the body for a long time.
+AQA	3.2.4-11	F5	In the secondary response, memory B cells divide rapidly into plasma cells, which produce antibody faster and in larger amounts than in the primary response.
+AQA	3.2.4-11	F6	In a secondary response antibody concentration rises sooner and reaches a higher level, so the pathogen is destroyed before symptoms develop.
+AQA	3.2.4-11	F7	Memory T cells divide rapidly into helper and cytotoxic T cells on a second exposure to the same antigen.
+AQA	3.2.4-12	F1	A vaccine contains a harmless form of an antigen, such as a dead or weakened pathogen or purified antigen, which triggers an immune response without causing disease.
+AQA	3.2.4-12	F2	Vaccination leads to the production of memory cells specific to the antigens in the vaccine.
+AQA	3.2.4-12	F3	On later infection, memory cells give a rapid secondary response that destroys the pathogen before symptoms develop.
+AQA	3.2.4-12	F4	A vaccinated person is less likely to pass the pathogen on to others.
+AQA	3.2.4-12	F5	Herd immunity occurs when enough of a population is vaccinated that a pathogen cannot spread easily.
+AQA	3.2.4-12	F6	Herd immunity protects people who are not vaccinated, such as babies or people with weak immune systems, because they are unlikely to meet an infected person.
+AQA	3.2.4-12	F7	If vaccination rates fall below the level needed for herd immunity, a pathogen can spread through the population again.
+AQA	3.2.4-13	F1	Active immunity is produced when the body's own immune system makes antibodies after exposure to an antigen.
+AQA	3.2.4-13	F2	Active immunity can be natural, after infection, or artificial, after vaccination.
+AQA	3.2.4-13	F3	Passive immunity is produced when antibodies are introduced from another source, so the body makes none itself.
+AQA	3.2.4-13	F4	Passive immunity can be natural, such as antibodies crossing the placenta or in breast milk, or artificial, such as an injection of antibodies.
+AQA	3.2.4-13	F5	Active immunity involves memory cells and so is long-lasting.
+AQA	3.2.4-13	F6	Passive immunity gives no memory cells, so it is short-lived because the received antibodies are broken down.
+AQA	3.2.4-13	F7	Passive immunity acts immediately, whereas active immunity takes time to develop.
+AQA	3.2.4-14	F1	HIV is a retrovirus whose genetic material is RNA, enclosed with the enzyme reverse transcriptase in a protein capsid.
+AQA	3.2.4-14	F2	An HIV particle has an outer lipid envelope taken from the membrane of its host cell, carrying attachment proteins.
+AQA	3.2.4-14	F3	An attachment protein of HIV binds to a receptor protein on the cell-surface membrane of a helper T cell.
+AQA	3.2.4-14	F4	After attachment, the capsid of HIV enters the helper T cell and releases the viral RNA and reverse transcriptase into the cytoplasm.
+AQA	3.2.4-14	F5	Reverse transcriptase uses HIV RNA as a template to make complementary DNA, which is made into double-stranded DNA.
+AQA	3.2.4-14	F6	Viral DNA made by reverse transcriptase is inserted into the DNA of the helper T cell.
+AQA	3.2.4-14	F7	The host cell transcribes the viral DNA into mRNA and uses it to make new viral proteins and new viral RNA.
+AQA	3.2.4-14	F8	New HIV particles are assembled in the helper T cell and bud from it, taking part of the cell membrane as their envelope.
+AQA	3.2.4-15	F1	HIV destroys helper T cells as it replicates in them, so the number of helper T cells in the blood falls.
+AQA	3.2.4-15	F2	With few helper T cells, B cells and cytotoxic T cells are not stimulated, so the immune system cannot respond effectively to pathogens.
+AQA	3.2.4-15	F3	AIDS is the condition in which the number of helper T cells has fallen so low that the immune system fails.
+AQA	3.2.4-15	F4	The symptoms of AIDS are caused by opportunistic infections and cancers that a healthy immune system would control.
+AQA	3.2.4-15	F5	Antibiotics kill bacteria by acting on structures or processes that bacteria have, such as enzymes that build the bacterial cell wall.
+AQA	3.2.4-15	F6	Viruses have no cell wall, no bacterial ribosomes and no metabolism of their own, so antibiotics have no target in a virus.
+AQA	3.3.1-1	F1	Surface area to volume ratio is the surface area of an organism or structure divided by its volume.
+AQA	3.3.1-1	F2	As an object gets larger, its volume increases faster than its surface area, so its surface area to volume ratio falls.
+AQA	3.3.1-1	F3	For a cube of side length L, the surface area is 6L squared and the volume is L cubed, so the ratio is 6 divided by L.
+AQA	3.3.1-1	F4	Small organisms and small cells have a large surface area to volume ratio, and large organisms have a small surface area to volume ratio.
+AQA	3.3.1-3	F1	Heat is produced by respiration throughout an organism's volume but is lost to the surroundings across its body surface.
+AQA	3.3.1-3	F2	A small animal with a large surface area to volume ratio loses heat quickly to its surroundings for its mass.
+AQA	3.3.1-3	F3	To replace heat lost across its surface, a small endotherm has a higher metabolic rate per gram of body mass than a large one.
+AQA	3.3.1-3	F4	Large organisms have a small surface area to volume ratio, so they lose heat more slowly and have a lower metabolic rate per gram of body mass.
+AQA	3.3.1-3	F5	A higher metabolic rate needs a faster supply of oxygen and respiratory substrate per gram of tissue.
+AQA	3.3.2-1	F1	A single-celled organism has a large surface area to volume ratio and a short diffusion distance, so gases diffuse directly across its cell-surface membrane.
+AQA	3.3.2-1	F2	In insects, air enters through spiracles and passes along tracheae that branch into tracheoles, which reach into respiring tissues so the diffusion distance to cells is short.
+AQA	3.3.2-1	F3	Gases move through the insect tracheal system by diffusion along concentration gradients, helped by ventilation movements of the abdomen.
+AQA	3.3.2-1	F4	Fish gills have many gill filaments covered in flat lamellae, which give a large surface area for gas exchange.
+AQA	3.3.2-1	F5	Each lamella has a thin epithelium and a dense capillary network, so the diffusion distance between water and blood is short.
+AQA	3.3.2-1	F6	In fish gills, blood in the lamellae flows opposite to the water, which keeps an oxygen concentration gradient along the whole lamella so more oxygen enters the blood.
+AQA	3.3.2-1	F7	A dicotyledonous leaf has air spaces between mesophyll cells, which give a large surface area for gas exchange and let gases diffuse to and from the cells.
+AQA	3.3.2-1	F8	Stomata are pores in a dicotyledonous leaf through which carbon dioxide and oxygen diffuse in and out, and guard cells open and close them.
+AQA	3.3.2-2	F1	Gas exchange surfaces are thin, moist and have a large area, which also makes them sites of water loss by evaporation.
+AQA	3.3.2-2	F2	Terrestrial insects have a waxy cuticle over the body that reduces water loss by evaporation.
+AQA	3.3.2-2	F3	Insects can close their spiracles with valves, which reduces water loss but also reduces gas exchange.
+AQA	3.3.2-2	F4	Hairs around insect spiracles trap moist air, which reduces the water potential gradient and so reduces water loss.
+AQA	3.3.2-2	F5	Xerophytic plants have a thick waxy cuticle on their leaves, which reduces water loss by evaporation.
+AQA	3.3.2-2	F6	Xerophytes often have sunken stomata, hairs on the leaf or rolled leaves, which trap moist air and reduce the water potential gradient.
+AQA	3.3.2-2	F7	Xerophytes often have fewer stomata or a small leaf surface area, which reduces water loss but also reduces uptake of carbon dioxide.
+AQA	3.3.2-2	F8	Stomata close when water is scarce, which saves water but limits carbon dioxide uptake for photosynthesis.
+AQA	3.3.2-3	F1	Air enters the human gas exchange system through the trachea, a tube supported by rings of cartilage that keep it open.
+AQA	3.3.2-3	F2	The trachea divides into two bronchi, one leading into each lung.
+AQA	3.3.2-3	F3	Each bronchus divides repeatedly into smaller tubes called bronchioles.
+AQA	3.3.2-3	F4	Bronchioles end in clusters of tiny air sacs called alveoli, where gas exchange takes place.
+AQA	3.3.2-3	F5	The lungs are a pair of organs in the thoracic cavity that hold the bronchi, bronchioles and alveoli.
+AQA	3.3.2-4	F1	The many alveoli in the lungs give a very large surface area for gas exchange.
+AQA	3.3.2-4	F2	The alveolar epithelium is one cell thick and flattened, so the diffusion distance between alveolar air and blood is short.
+AQA	3.3.2-4	F3	Each alveolus is surrounded by a dense network of capillaries whose walls are one cell thick, which shortens the diffusion distance further.
+AQA	3.3.2-4	F4	Ventilation and the flow of blood through the capillaries keep a steep concentration gradient of oxygen and carbon dioxide across the alveolar epithelium.
+AQA	3.3.2-5	F1	During inspiration, the external intercostal muscles contract and the internal intercostal muscles relax, which moves the ribcage up and out.
+AQA	3.3.2-5	F2	During inspiration, the diaphragm contracts and flattens.
+AQA	3.3.2-5	F3	Raising the ribcage and flattening the diaphragm increase the volume of the thoracic cavity, which lowers the pressure in the lungs below atmospheric pressure, so air flows in.
+AQA	3.3.2-5	F4	During forced expiration, the internal intercostal muscles contract and the external intercostal muscles relax, which moves the ribcage down and in.
+AQA	3.3.2-5	F5	During normal expiration, the external intercostal muscles and the diaphragm relax, the diaphragm domes upwards, and elastic recoil of the lungs helps push air out.
+AQA	3.3.2-5	F6	A fall in the volume of the thoracic cavity raises the pressure in the lungs above atmospheric pressure, so air flows out.
+AQA	3.3.2-5	F7	The external and internal intercostal muscles are antagonistic: when one set contracts, the other relaxes.
+AQA	3.3.2-5	F8	Ventilation keeps a high oxygen and low carbon dioxide concentration in the alveoli, so both gases diffuse down concentration gradients between alveolar air and capillary blood.
+AQA	3.3.2-9	F1	Epidemiological studies, such as those linking smoking to lung cancer, found a statistical association between a risk factor and a disease.
+AQA	3.3.2-9	F2	Experiments in which animals or cultured cells were exposed to tobacco smoke showed that chemicals in the smoke cause cancer, which supported a causal link.
+AQA	3.3.2-9	F3	Data showing that breathing other people's smoke raises the risk of lung disease led to laws banning smoking in enclosed public places.
+AQA	3.3.2-9	F4	Evidence of harm from tobacco smoke led to laws restricting tobacco advertising and sales, and evidence on air pollutants led to limits on pollutant emissions.
+AQA	3.3.2-9	F5	Judging such data needs attention to sample size, control of other variables, whether results were repeated and whether a correlation shows cause.
+AQA	3.3.2-9	F6	Decisions on laws limiting risk factors weigh the benefit to public health against economic costs and individual freedom.
+AQA	3.3.2-10	F1	A correlation is a link in which a change in one variable is accompanied by a change in another variable.
+AQA	3.3.2-10	F2	A correlation between two variables does not show that a change in one variable causes the change in the other.
+AQA	3.3.2-10	F3	A correlation can arise by chance or because a third variable affects both variables.
+AQA	3.3.2-10	F4	A causal link is shown by a controlled experiment in which only the independent variable is changed and all other variables are kept constant.
+AQA	3.3.2-10	F5	A known mechanism by which one variable changes another supports a causal link between them.
+AQA	3.3.3-3	F1	Sodium ions are actively transported out of ileum epithelial cells into the blood, which keeps the sodium ion concentration inside the cells low.
+AQA	3.3.3-3	F2	The low sodium ion concentration inside the epithelial cell creates a concentration gradient for sodium ions from the gut lumen into the cell.
+AQA	3.3.3-3	F3	A co-transport protein carries sodium ions down their gradient into the ileum epithelial cell together with glucose or amino acids, which move against their concentration gradient.
+AQA	3.3.3-3	F4	Glucose and amino acids leave the epithelial cells and enter the blood by facilitated diffusion.
+AQA	3.3.3-3	F5	Bile salts and the products of lipid digestion, monoglycerides and fatty acids, form small droplets called micelles.
+AQA	3.3.3-3	F6	Micelles carry monoglycerides and fatty acids to the ileum epithelial cell surface, keeping their concentration high there.
+AQA	3.3.3-3	F7	Monoglycerides and fatty acids are lipid-soluble, so they diffuse across the phospholipid cell-surface membrane of ileum epithelial cells.
+AQA	3.3.4.1-2	F1	Haemoglobin is a protein in red blood cells with four polypeptide chains, each with a haem group that binds one oxygen molecule.
+AQA	3.3.4.1-2	F2	Haemoglobin loads oxygen in the lungs, where the partial pressure of oxygen is high, and unloads it in respiring tissues, where the partial pressure of oxygen is low.
+AQA	3.3.4.1-2	F3	The oxyhaemoglobin dissociation curve plots the percentage saturation of haemoglobin with oxygen against the partial pressure of oxygen and is S-shaped.
+AQA	3.3.4.1-2	F4	Binding of the first oxygen molecule changes the shape of haemoglobin, which makes it easier for further oxygen molecules to bind: this is cooperative binding.
+AQA	3.3.4.1-2	F5	Cooperative binding makes the curve steep at middle partial pressures, so a small fall in partial pressure of oxygen unloads much oxygen.
+AQA	3.3.4.1-2	F6	A higher carbon dioxide concentration lowers the affinity of haemoglobin for oxygen and shifts the dissociation curve to the right: this is the Bohr effect.
+AQA	3.3.4.1-2	F7	The Bohr effect means more oxygen is unloaded in actively respiring tissues, where carbon dioxide concentration is high.
+AQA	3.3.4.1-2	F8	In the lungs carbon dioxide concentration is low, so haemoglobin has a higher affinity for oxygen and loads it more readily.
+AQA	3.3.4.1-4	F1	Mammals have a double circulation: blood passes through the heart twice in each complete circuit of the body.
+AQA	3.3.4.1-4	F2	In the pulmonary circulation, the right ventricle pumps deoxygenated blood through the pulmonary artery to the lungs, and the pulmonary vein returns oxygenated blood to the left atrium.
+AQA	3.3.4.1-4	F3	In the systemic circulation, the left ventricle pumps oxygenated blood through the aorta to the body tissues, and the vena cava returns deoxygenated blood to the right atrium.
+AQA	3.3.4.1-4	F4	The coronary arteries branch from the aorta and supply the heart muscle with oxygenated blood.
+AQA	3.3.4.1-4	F5	The renal artery carries blood from the aorta to each kidney, and the renal vein returns blood from each kidney to the vena cava.
+AQA	3.3.4.1-5	F1	The human heart has four chambers: a right and a left atrium above a right and a left ventricle.
+AQA	3.3.4.1-5	F2	The right side of the heart pumps deoxygenated blood to the lungs; the left side pumps oxygenated blood to the body.
+AQA	3.3.4.1-5	F3	The wall of the left ventricle is thicker and more muscular than that of the right ventricle, so it pumps blood at higher pressure.
+AQA	3.3.4.1-5	F4	Atrioventricular valves lie between each atrium and its ventricle; semilunar valves lie at the bases of the aorta and pulmonary artery.
+AQA	3.3.4.1-5	F5	Heart valves open when pressure behind them is higher than pressure in front, and close when pressure in front is higher, so blood flows one way.
+AQA	3.3.4.1-5	F6	In atrial systole the atria contract, their volume falls and pressure rises, pushing blood through the open atrioventricular valves into the ventricles.
+AQA	3.3.4.1-5	F7	In ventricular systole the ventricles contract; their pressure rises above atrial pressure, closing the atrioventricular valves, then above arterial pressure, opening the semilunar valves.
+AQA	3.3.4.1-5	F8	In diastole the heart muscle relaxes; ventricular pressure falls below arterial pressure, the semilunar valves close, and blood fills the atria and ventricles.
+AQA	3.3.4.1-6	F1	Arteries carry blood away from the heart at high pressure.
+AQA	3.3.4.1-6	F2	An artery has a thick wall of smooth muscle and elastic tissue, so the wall withstands high blood pressure without bursting.
+AQA	3.3.4.1-6	F3	The elastic tissue of an artery wall stretches as the ventricles contract and recoils between beats, which smooths blood flow and maintains pressure.
+AQA	3.3.4.1-6	F4	Arterioles have a relatively thick layer of smooth muscle that contracts to narrow them or relaxes to widen them, controlling blood flow to capillaries.
+AQA	3.3.4.1-6	F5	Veins carry blood back to the heart at low pressure.
+AQA	3.3.4.1-6	F6	Veins have a thin wall with little muscle and elastic tissue and a wide lumen, which offers little resistance to blood flow.
+AQA	3.3.4.1-6	F7	Veins contain valves that close to prevent blood flowing backwards.
+AQA	3.3.4.1-6	F8	Arteries, arterioles and veins are lined with a smooth endothelium, which reduces friction with flowing blood.
+AQA	3.3.4.1-7	F1	A capillary wall is a single layer of thin, flat endothelial cells, which gives a short diffusion distance between blood and tissue cells.
+AQA	3.3.4.1-7	F2	Capillaries form dense, branching capillary beds with a very large total surface area for exchange close to every cell.
+AQA	3.3.4.1-7	F3	Capillaries have a narrow lumen, so red blood cells are pressed against the capillary wall, which shortens the diffusion distance to the tissue cells.
+AQA	3.3.4.1-7	F4	Gaps between capillary endothelial cells let water and small molecules leave the blood but keep blood cells and large plasma proteins in.
+AQA	3.3.4.1-7	F5	At the arteriole end of a capillary, the hydrostatic pressure of the blood is higher than in the tissue, forcing water and small solutes out as tissue fluid.
+AQA	3.3.4.1-7	F6	Along a capillary, loss of fluid lowers the hydrostatic pressure of the blood, while plasma proteins left in the blood keep its water potential low.
+AQA	3.3.4.1-7	F7	At the venule end of a capillary, water moves back into the blood by osmosis, down the water potential gradient.
+AQA	3.3.4.1-7	F8	Tissue fluid that does not return to the capillaries drains into the lymphatic system and is returned to the blood.
+AQA	3.3.4.1-10	F1	Risk factors for cardiovascular disease include smoking, high blood pressure, high blood cholesterol, obesity, physical inactivity and a diet high in saturated fat or salt.
+AQA	3.3.4.1-10	F2	Different studies of the same risk factor for cardiovascular disease can give contradictory results.
+AQA	3.3.4.1-10	F3	Studies of a cardiovascular disease risk factor may disagree because they differ in sample size, how representative the sample is, study duration or how variables were measured.
+AQA	3.3.4.1-10	F4	A larger and more representative sample makes a study's conclusion more reliable.
+AQA	3.3.4.1-10	F5	Risk factors for cardiovascular disease often occur together, so a study must control or allow for other risk factors to show the effect of one.
+AQA	3.3.4.1-10	F6	Repeated, independent and peer-reviewed studies that agree give stronger evidence than a single study.
+AQA	3.3.4.1-10	F7	Funding or sponsorship of a study by an interested party can bias how the study is designed or reported.
+AQA	3.3.4.1-10	F8	A correlation between a risk factor and cardiovascular disease does not show that the risk factor causes the disease.
+AQA	3.3.4.1-11	F1	A correlation is a link in which a change in one variable goes with a change in another variable.
+AQA	3.3.4.1-11	F2	A positive correlation means both variables rise together; a negative correlation means one variable rises as the other falls.
+AQA	3.3.4.1-11	F3	A correlation does not show that a change in one variable causes the change in the other.
+AQA	3.3.4.1-11	F4	Two variables may be correlated because a third variable affects both, or by chance, with no causal link between them.
+AQA	3.3.4.1-11	F5	A causal link is shown by a controlled experiment in which only the independent variable is changed and all other variables are kept constant.
+AQA	3.3.4.1-11	F6	A plausible mechanism explaining how one variable affects another supports a causal link between the two variables.
+AQA	3.3.4.2-1	F1	Xylem vessels are long, hollow tubes of dead cells with no end walls, strengthened by lignin, which carry water and mineral ions up the plant.
+AQA	3.3.4.2-1	F2	Water evaporates from the leaf mesophyll cells and diffuses out through the stomata in transpiration.
+AQA	3.3.4.2-1	F3	Loss of water from leaf cells lowers their water potential, so water moves into them from the xylem by osmosis.
+AQA	3.3.4.2-1	F4	Water molecules are attracted to one another by hydrogen bonds, called cohesion, so water moves up the xylem as a continuous column.
+AQA	3.3.4.2-1	F5	Water molecules are attracted to the walls of the xylem by adhesion, which helps hold up the water column.
+AQA	3.3.4.2-1	F6	Water drawn out of the top of the xylem pulls the water column upwards, which puts the water in the xylem under tension.
+AQA	3.3.4.2-1	F7	Movement of water up the xylem by cohesion-tension is passive and needs no energy from the plant.
+AQA	3.3.4.2-2	F1	Phloem carries organic substances, such as sucrose and amino acids, from sources to sinks; this movement is called translocation.
+AQA	3.3.4.2-2	F2	At a source, sucrose is actively loaded into the sieve tubes, using energy from companion cells, which lowers the water potential in the sieve tubes.
+AQA	3.3.4.2-2	F3	Water enters the sieve tubes at the source by osmosis from the xylem, which raises the hydrostatic pressure there.
+AQA	3.3.4.2-2	F4	At a sink, sucrose is removed from the sieve tubes and used or stored, so water leaves by osmosis and the hydrostatic pressure falls.
+AQA	3.3.4.2-2	F5	By mass flow, the solution moves along the phloem from the source, where hydrostatic pressure is high, to the sink, where it is low.
+AQA	3.3.4.2-2	F6	In a ringing experiment, a ring of bark including the phloem is removed from a stem; sugars collect above the ring and the tissue below is deprived of them.
+AQA	3.3.4.2-2	F7	In a tracer experiment, a leaf supplied with radioactive carbon dioxide makes labelled sugars, and autoradiography shows the radioactivity moving through the phloem.
+AQA	3.3.4.2-3	F1	A correlation is a relationship in which a change in one variable is linked to a change in another variable.
+AQA	3.3.4.2-3	F2	A positive correlation means both variables increase together; a negative correlation means one increases as the other decreases.
+AQA	3.3.4.2-3	F3	A correlation between two variables does not prove that a change in one variable causes the change in the other.
+AQA	3.3.4.2-3	F4	A correlation may arise because a third variable affects both variables, or by chance, with no causal link between them.
+AQA	3.3.4.2-3	F5	A causal relationship is shown by an experiment in which only one variable is changed while all other variables are controlled.
+AQA	3.3.4.2-3	F6	A known mechanism by which one variable changes the other supports a cause-and-effect relationship.
+AQA	3.3.4.2-4	F1	After a ring of bark and phloem is removed from a stem, the stem swells above the ring and sugar concentration rises there, supporting phloem translocation of sugars.
+AQA	3.3.4.2-4	F2	Ringing experiments leave the xylem intact, so they show that sugars move in the phloem, not the xylem.
+AQA	3.3.4.2-4	F3	Radioactive tracer studies show labelled sugars moving from leaves to sinks through the phloem, consistent with mass flow from source to sink.
+AQA	3.3.4.2-4	F4	The concentration of sucrose is higher in the phloem near a source than near a sink, which supports the mass flow hypothesis.
+AQA	3.3.4.2-4	F5	Different solutes in the phloem can move at different speeds and in different directions at the same time, which mass flow alone does not explain.

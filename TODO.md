@@ -40,7 +40,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 69.8 percent: 210 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 50 in part, 10 not at all, 31 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 6 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Of the 91 rows not whole, 90 are topic headings: 84 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 6 are 3.1's pinned rows (66 of 73 facts stated). Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 69.8 percent: 210 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 50 in part, 10 not at all, 31 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 6 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Of the 91 rows not whole, 90 are topic headings: 84 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 6 are 3.1's pinned rows (66 of 73 facts stated). Before G1.4: 0.3 percent | | 67.1 percent: 202 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 38 in part, 33 not at all, 28 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 5 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Required facts pinned for the heading rows of 3.1 to 3.3 (53 rows, 331 facts; 3.2 and 3.3 by the merge route, G1.13b and c): the claims state 81 of 290 facts on the 46 pinned rows with claims. Of the 99 rows not whole, 98 are topic headings: 41 in 3.2 and 3.3 wait for claims written to their facts (G1.13j), 51 in 3.4 to 3.8 for facts (G1.13d to h), 6 are 3.1's pinned rows. 69.8 percent before G1.13b and c; the 8 rows lost are headings the judge had passed on content it chose itself. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 19.4 percent, set by cells: cells 112 of 576 (19.4; 93 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95 and 97 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 22.2 percent (genes 16 of 72); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 3 have a model. Atypical HUS lowest 57.1 percent (symptoms 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6 |
 
@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.8c Type 2 diabetes genes and treatments: Opus, delegated thread, restarted 2026-12-13 07:1x UTC from branch
   `t3/type-2-diabetes-joins` (first child hit the usage limit at 00:47 UTC after writing 38 links; WIP pushed).
-- D-tasks (i) checklist rules D4, D6, D12, D13, D3 in `build_disease_data.py`: Opus, delegated thread, 2026-12-13 07:1x UTC.
 - G3.12h aHUS last 9 symptoms and DGKE: Opus, delegated thread, 2026-12-13 07:4x UTC, resumed from `t3/ahus-symptom-coverage`.
 - G3.8f RA's other GO-placed genes: Opus, delegated thread, 2026-12-13 08:0x UTC, resumed from `g3.8f-ra-genes`.
 - G2.17h Functions for 7 HuBMAP-marked cells (D9: no stand-in): Opus, delegated thread, 2026-12-13 08:2x UTC.
@@ -58,7 +57,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **D-tasks: carry out Dan's 2026-12-13 decisions** (see "Decided (Dan, 2026-12-13)"). Suggested grouping, one PR
   each: (i) done, PR 102; (ii) D1 + D5 + D14
   "beside the share" columns in g3.py; (iii) D7 + D15 + D8 + D10 in the G2 scripts; (iv) D11 protein form in the core
-  (Opus, with tests); (v) D16 = G1.13b to h (bulk, merge route); (vi) D17 Kimball import and re-basing.
+  (done, PR 104); (v) D16 = G1.13b to h (bulk, merge route); (vi) D17 Kimball import and re-basing.
 
 - **G3.14 Check the own-syndrome list beyond Parkinson's and RA** (tiny; from PR 102). D6's rule needs a hand list
   (`OWN_SYNDROME_SUBTYPES`); PR 102 added Muir-Torre (colorectal cancer), coronary arterial fistula (CAD), CF-gastritis-
@@ -70,6 +69,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   achondroplasia, Rett, adrenoleukodystrophy, cystinosis, Friedreich ataxia have all four checklists but no model; run
   `dismech_skeleton.py` and `skeleton_links.py` as G3.12d did. Each has 1 gene; Gaucher 147 symptoms, others 46 to 92.
 - **G3.16 Parkinson's steps are now the lowest share** (from PR 102): 6 of 38 (15.8 percent). Symptoms are 17 of 58.
+- **G2.8f Convert the Reactome import to protein forms** (code, small; from D11, PR 104). Pin UniProt sequence lengths
+  for the import's accessions (one TSV from rest.uniprot.org, `fields=accession,length`), so the range (1, length)
+  BioPAX gives most full-length proteins is dropped; then emit every grounded protein leaf with `protein_form()` in
+  `import_reactome.py` (replaces `modified` and the Reactome-id fragment names; keep `fragmentOf` as is_a), stop
+  counting "residue position" and "fragment" as lost, rerun and report "in full" (probe predicts 27 to 72 of 100).
+  Polymer units stay lost: the form does not cover them.
 - **G1.12g Retire stale selector choices** (tiny; from G1.12d). A kept choice never leaves while the row's text is
   unchanged, so a weak early pick stays. Before a big rewrite of a section's claims, run
   `select_claims.py run --fresh --rows ...` on that section only and rejudge, rather than all 301 rows.
@@ -192,11 +197,17 @@ Days 1 to 3:
 - **G1.12b Deeper retrieval, if worth $0.30** (code, small; from G1.12). Of the 181 claims the selector added, 17
   came from candidates ranked 16 to 20; rerun `select_claims.py` with 40 candidates and see if any row moves. Not
   likely to add "yes" rows: for 175 rows the selector chose nothing from 20 (`docs/g1-judge.md`).
-- **G1.13b to h Required facts for the other heading rows** (bulk; not ready: waits on Dan's call on the v1 merge route, under Blocked; **now the main block on G1**: with every plain row of 3.2 to 3.8 whole (G1.9g) and 40 of 41 of 3.1 (G1.4b), 95 of the 104 rows not whole are these headings, 8 are 3.1's pinned rows and 1 is 3.1's history row 3.1.4.2-6). One task per
-  section, 109 rows: b 3.2 cells (20 heading rows), c 3.3 exchange (21), d 3.4 genetic information
-  (10), e 3.5 energy transfers (5), f 3.6 response (28), g 3.7 genetics and populations (12), h 3.8
-  gene expression (13). Write the whole section, run both Haiku controls and the copy test, rerun
-  the judge. About 12 of these rows are skills filed as knowledge (see "G1 denominator").
+- **G1.13d to h Required facts for the other heading rows** (bulk; ready: Dan decided D16 on 2026-12-13, the v1 merge
+  route; no longer waits on Dan). One task per section: ~~b 3.2 cells (20 rows)~~ and ~~c 3.3 exchange (21)~~ done
+  (PR 103); d 3.4 genetic information (10), e 3.5 energy transfers (5), f 3.6 response (28), g 3.7 genetics and
+  populations (12), h 3.8 gene expression (13). Recipe in `docs/g1-judge.md`, "Sections 3.2 and 3.3 by the merge
+  route": Sonnet and Opus write with `--examples`, Opus merges, an Opus reader per section, copy test, both Haiku
+  controls, then the selector and both judges. All of it runs through `--pending` while the CLI cannot log in. Two
+  sections fit an hour. About 12 of these rows are skills filed as knowledge (see "G1 denominator").
+- **G1.13j Claims written to the pinned facts of 3.2 and 3.3** (bulk; from G1.13b, c). 34 heading rows have claims
+  that state 15 of their 217 facts; 7 have no claim. The claims were picked for the old judging, not written to these
+  facts. Same recipe as G1.12j to l, but against the fixed list: write claims per fact, emit, `lake build ALevel`,
+  selector, judges. The 6 immune rows of 3.2.4 lost by G1.13b (3.2.4-4, -5, -7, -8, -9, -11) are the closest.
 - **G1.3 Blockers ranked** (bulk; after G1.2). Tag each uncovered AQA row with one of the 12
   fixed blockers.
 - **G1.17 A source for each written claim** (bulk; ready: Kimball claims are in `data/textbook/kimball/claims/`, PR 37). The 399 statements of
@@ -430,6 +441,16 @@ Any time:
 - **Tuberculosis has no gene checklist under D12** (PR 102): Open Targets has no gene at 0.7 (5 at 0.5) and no
   Mendelian gene, so TB can never count. Options: a lower cut for TB alone, or host susceptibility genes from GenCC's
   Moderate class, or accept it.
+- **Person check of 20 rows of required facts (D16).** Read each row's paraphrase (`data/alevel/spec.tsv`) and its
+  facts (`data/alevel/required_facts.tsv`); mark any fact wrong, off the row or missing. About 30 minutes. Chosen to
+  span 3.2 and 3.3, the merge route's first output; 3.1 was hand-written and reviewed. 3.2: 3.2.1.1-1 (organelles),
+  3.2.1.3-1 (microscopes), 3.2.2-8 (mitotic stages), 3.2.3-2 (fluid mosaic), 3.2.3-6 (transfer rate), 3.2.4-2
+  (antigens), 3.2.4-5 (antigen-presenting cells), 3.2.4-9 (antibody structure), 3.2.4-14 (HIV), 3.2.4-15 (AIDS,
+  antibiotics). 3.3: 3.3.1-3 (size and metabolic rate), 3.3.2-2 (limiting water loss), 3.3.2-5 (ventilation),
+  3.3.2-9 (evidence and law on lung disease), 3.3.3-3 (absorption in the ileum), 3.3.4.1-5 (heart and cardiac cycle),
+  3.3.4.1-7 (capillaries, tissue fluid), 3.3.4.2-1 (cohesion-tension), 3.3.4.2-2 (mass flow), 3.3.4.2-4 (ringing and
+  tracer evidence). Six of these had a fact dropped or reworded by the checks (Opus reader, copy test).
+
 - **A person checks the agents' marks:** 50 marks, about an hour, once per line before a bulk run.
   Dan or a specialist. No person has checked a mark yet.
 - **Copied exam text on GitHub:** Dan is emailing GitHub Support (2026-12-12) to purge commits
@@ -459,9 +480,9 @@ file (commit before this one) and the docs named there.
 - D9 No stand-in definition papers from a parent or child cell; checked quotes first (G2.16f).
 - D10 Functions inherited down is_a: not in the cells headline; reported beside.
 - D11 Protein form in the core: yes (UniProt accession, optional residue range, PSI-MOD modified residues; one
-  canonical curie; no new relation, claim or rule). `docs/g2-reactome-probe.md`, "Core changes".
-- D12 (carried out, PR 102) Gene checklists: Open Targets genetic association at 0.7 or more for all 10 large diseases; Mendelian genes
-  kept as a marked subset.
+  canonical curie; no new relation, claim or rule). `docs/g2-reactome-probe.md`, "Core changes". Carried out: PR 104.
+- D12 (carried out, PR 102) Gene checklists: Open Targets genetic association at 0.7 or more for all 10 large diseases;
+  Mendelian genes kept as a marked subset.
 - D13 (carried out, PR 102) Drop drugs whose only ChEMBL mechanism is "Diagnostic agent" from every treatments checklist.
 - D14 Drugs joined only to a symptom count, reported apart.
 - D15 IUIS per-table HPO terms do not count for the inborn-errors symptoms headline.
@@ -504,6 +525,18 @@ file (commit before this one) and the docs named there.
   genes are Open Targets at 0.7 (T2D 1 to 243, PD 15 to 39), Mendelian marked. D13 drops 9 imaging agents. D6's
   DailyMed rule drops 68 drugs, not 5 (statins off CAD, NSAIDs off RA): back to Dan. D3 swapped 8 small diseases for 8
   with all four checklists (Gaucher, Fabry, ...). CHANGELOG 2026-12-13.
+- 2026-12-13 pull request 103 (G1.13b and G1.13c, Opus 5.5; D16): **required facts for 3.2 and 3.3 by the merge
+  route; G1 69.8 to 67.1 percent (210 to 202 of 301).** 41 heading rows, 258 facts (122 and 136; 6.3 a row, at most
+  8). Sonnet and Opus wrote, Opus merged, an Opus reader flagged 9 of 266 (8 off the row, 1 misleading), all fixed;
+  1 copied phrase reworded. Haiku controls 41 of 41 both ways. Every plain row stays whole; the 8 rows lost are
+  headings the judge had passed on content it chose itself (6 immune rows of 3.2.4, 3.3.1-1 and -3). Claims state 15
+  of 217 facts on 3.2 and 3.3's rows with claims: next is G1.13j. CLI login expired, so all calls ran through the
+  subagent route (`write_facts.py --pending`, new): $0 API, about 2.5 million subagent tokens. `docs/g1-judge.md`.
+
+- 2026-12-13 pull request 104 (D11, Opus 5.5): **protein form in the core.** `BioLean/ProteinForm.lean`: accession,
+  optional range, PSI-MOD residues with positions, one canonical curie (`UniProtKB:P42226+MOD:00046@407`); no new
+  relation, claim or rule. Found: BioPAX gives 17 of 30 thousand proteins the range (1, length), so the import needs
+  UniProt lengths (G2.8f). Worked example restates the probe's STAT6 and caspase-1 reactions without loss.
 - 2026-12-13 pull request 101 (G3.12f, Opus 5.5): **hemophilia A and sickle cell signed and searched.** Hemophilia A:
   symptoms 0 to 2 of 24, genes 0 of 1, treatments 0 of 19, steps 0 to 3 of 6. Sickle cell: symptoms 0 to 10 of 28,
   genes 0 of 1, treatments 0 of 7, steps 0 to 7 of 7. Both lowest shares stay 0 (genes, treatments). New

@@ -23,6 +23,28 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   Fabry, alpha-mannosidosis, achondroplasia, Rett, adrenoleukodystrophy, cystinosis, Friedreich ataxia. Still 21 small
   diseases have checklists; now all 21 are complete. Cholera's G3.3 skeleton stays built.
 
+## 2026-12-13 (G1.13b and G1.13c: required facts for sections 3.2 and 3.3)
+
+- **G1 69.8 to 67.1 percent (210 to 202 of 301): pinning the content of 41 heading rows makes the measure honest.**
+  The merge route Dan chose (D16) wrote 258 facts for 3.2 and 3.3 (6.3 a row; the hand-written 3.1 has 6.1). An
+  independent Opus reader found 9 of 266 facts to fix, 8 of them off the row (cytokinesis under "mitotic stages",
+  antibody function under "antibody structure", phloem evidence that is not from ringing or tracers); none past
+  A-level. Haiku's controls pass on all 41 rows. Every plain row stays whole; 8 heading rows the judge had passed on
+  content it chose itself now fall short. The claims on these rows state 15 of 217 facts: they were picked for the
+  old judging, so the next step is claims written to the facts (G1.13j). `docs/g1-judge.md`, "Sections 3.2 and 3.3".
+
+## 2026-12-13 (D11: protein form in the core)
+
+- **A protein entity can now name a form: UniProt accession, optional residue range, PSI-MOD residues with
+  positions, one canonical curie** (`BioLean/ProteinForm.lean`). `UniProtKB:P29466[120-297]` is a caspase-1 chain;
+  `UniProtKB:P42226+MOD:00046@407` is STAT6 phosphorylated at Ser407. Residue order does not change the curie;
+  a form with no range and no residue is the bare protein. No new relation, claim or rule. Lean tests pin the curies,
+  `decide` checks them; the curie parser runs only as `#guard` (`String.splitOn` does not reduce in the kernel), and
+  two computed curies compare slowly in the kernel, so tests pin each side to a literal. Found on the way: BioPAX gives
+  17 of 30 thousand proteins the range (1, length), so the import needs UniProt's lengths to tell the full chain from
+  a fragment. Worked example: the probe's STAT6 and caspase-1 reactions stated without loss
+  (`BioLean/Examples/ReactomeForms.lean`), from terms `import_reactome.py` emits.
+
 ## 2026-12-13 (G3.12f: hemophilia A and sickle cell disease, signed and searched)
 
 - **Hemophilia A symptoms 0 to 2 of 24, steps 0 to 3 of 6; sickle cell symptoms 0 to 10 of 28, steps 0 to 7 of 7.
