@@ -1761,3 +1761,45 @@ Rerun (cached, so free): as G3.8c's commands, with the 35 `G-` ids in OTHER_IDS 
         --out $D --recheck $D-opus --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py ...      # as G3.8c
     uv run python scripts/diseases/render_step_chains.py ... # as G3.8i, --treatments
+
+## G3.17l: one writer for gene join links
+
+**`scripts/diseases/gene_steps.py links <slug>`** writes a disease's gene join links from `gene_steps.tsv` into
+`data/evidence/<slug>_join_links.json` and adds the gene entities they need to its `JoinEntities.lean`. It is
+G3.17a's hand-run writer as one command (code in `scripts/diseases/gene_links.py`, rules in its docstring). Run it
+with `--dry-run` first: it prints each link's step, sign, seeds and `basis` (the GO terms and evidence that place
+the gene, and where the sign came from), and the genes left out with the reason.
+
+Rules (code): curated rows only, a gene not yet linked; a row is dropped when its evidence is IEP only or every GO
+term placing it is the protein's own homo-oligomerisation; the step is a process before a phenotype, then one with
+experimental PMIDs, then the most specific GO, then the first; seeds are that step's experimental PMIDs; the sign
+is the gene's normal product on the step's normal process, read from the GO terms ("negative regulation of"
+lowers, "positive regulation of" or taking part raises, bare "regulation of" says nothing), flipped on a step that
+reads as a dysfunction.
+
+Decisions (data, each row with a reason): `data/diseases/joins/gene_link_decisions.tsv` overrides a step or sign,
+or leaves a gene out for a reason the rules cannot see (`off-tissue`, `association only`, ...);
+`data/diseases/joins/gene_link_steps.tsv` says how a step GO term reads on a step's Lean entity (`normal` or
+`dysfunction`), the phrase for the Lean text, and the Lean entity of a step no link or skeleton names. The GO sign
+is used as is only when the step GO term the gene reaches is the Lean entity's own GO term; any other term needs a
+step row. The command writes nothing while a gene or step lacks what it needs, and lists the rows to add.
+
+**Check: it reproduces G3.17a.** From the type 2 diabetes links file without G3.17a's 35 gene links, it gives the
+same 35 ids, steps, signs, seed PMIDs and Lean claims, and leaves out the same 7 genes
+(`tests/test_gene_links.py`). The text fields differ: `agent` is the symbol with GAF's protein name, `meaning` is a
+template (the sign convention, no gene-specific mechanism), the Lean name uses the step name
+(`gene_ABCC8_betaCellDysfunction`, was `gene_ABCC8_insulinSecretion`), and each link has a `basis`. G3.17a's hand
+calls are 13 decision rows: 8 signs, 2 steps, 3 exclusions. Of the 8 signs, 4 are where GO gives none (ABCC8 has
+both directions; ADCY5, FBXW7, HNF4A only "regulation of") and 4 where the GO rule would be wrong (GCKR, GRB10,
+GRB14 are parts of a process they inhibit; VPS13C negatively regulates mitophagy but protects mitochondria). So the
+GO sign was wrong for 4 of the 31 genes it would have signed alone: read every `basis` before the search. The 2
+steps put IRS1 and IRS2 on insulin receptor signalling, not insulin secretion (the rule's most specific step).
+
+**Dry runs now (2026-12-13).** Type 2 diabetes: nothing to add. Asthma (G3.17c): G3.8c already linked 29 of its 31
+GO-placed genes; TNFRSF11A is ready and RUNX1 needs a sign (bare "regulation of connective tissue replacement").
+Parkinson's (G3.17f): APOE is ready (on step 4 by tau tangle assembly, a weak fit for alpha-synuclein aggregation);
+the other 9 need step rows: step 5's Lean entity is oxidative phosphorylation (`oxPhos`) but BST1 and FYN reach it
+by reactive oxygen species metabolism, HIP1R and RAB29 by mitochondrion organization; GAK reaches step 28 by synaptic
+vesicle endocytosis (`synapticVesicleCycle`); GPNMB, RIT2 and STK39 (step 7) and SH3GL2 (step 30) are on steps with
+no Lean entity. Coronary artery disease, Alzheimer's, colorectal cancer, MS and type 1 diabetes have no join
+links file yet: register one first (as G3.8c).

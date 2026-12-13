@@ -99,10 +99,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `--max-papers 48` for links still short; Haiku check, Opus recheck; commands in `docs/g3-joins.md`, "G3.16a, b".
   The REM chain's upstream links (pontine pathology, loss of descending drive) and the baroreflex chain found nothing:
   rewrite their `meaning` (name the nuclei: sublaterodorsal nucleus, magnocellular reticular formation) before rereading.
-- **G3.17l One writer for gene join links** (code, small; step-out 2026-12-13 15:0x). G3.17a to h each say "write
-  gene join links from `gene_steps.tsv`" by hand. G3.17a landed (PR 125); lift its writer into
-  `scripts/diseases/gene_steps.py links <disease>` (links plus GO experimental PMID seeds), so G3.17b to h become
-  one command each before the search.
 - **G3.17i Type 2 diabetes: the 8 genes one paper short** (bulk, small; from G3.17a, PR 125). AKT2, INHBB, IRS1, IRS2,
   KCNJ11, PIM3, PPARG, WIPI1 have 1 paper each at 12 papers (INHBB: 0 for, 1 against after the PR 125 review fix; its kept quote is a null result). Rerun those 8 `G-` ids at `--max-papers 24` (Haiku
   pending route, then Opus recheck of new Haiku-sound rows), as G3.8c did for its short treatments. KCNJ11 and
@@ -120,25 +116,42 @@ Each goal needs a measure that a script can compute. The measures below are prop
   at 0.7, D12) too wide for a mechanism model? Possibly a question for Dan.
 - **G3.17b Coronary artery disease: search the 36 curated GO-placed genes** (bulk; from G3.17, PR 114). 36 of 154
   checklist genes reach a step by curated GO (27 with experimental PMID seeds, 6 of 6 specific-GO steps reached). Needs
-  the CAD skeleton registered first (G3.8c); write gene join links from `gene_steps.tsv`.
-- **G3.17c Asthma: search the 31 curated GO-placed genes** (bulk; from G3.17, PR 114). 31 of 124 checklist genes reach
-  a step by curated GO (19 with experimental PMID seeds, 8 of 9 specific-GO steps reached); write gene join links from
-  `gene_steps.tsv` after/with G3.8c asthma.
+  the CAD join links file registered first (G3.8c). Then write the gene links: `uv run python scripts/diseases/gene_steps.py links coronary_artery_disease --dry-run`, add the decision and step rows it asks for
+  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
+  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
+- **G3.17c Asthma: the 2 curated GO-placed genes not yet linked** (tiny; from G3.17, PR 114). G3.8c (PR 121) already
+  linked 29 of the 31; left: TNFRSF11A (ready, but GO puts it on step 5 by bone resorption: check the fit) and RUNX1
+  (needs a sign: bare "regulation of connective tissue replacement"). `uv run python scripts/diseases/gene_steps.py links asthma --dry-run`, add the decision and step rows it asks for
+  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
+  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
 - **G3.17d Alzheimer's disease: search the 28 curated GO-placed genes** (bulk; from G3.17, PR 114). D12 raised genes 5
-  to 51; 28 reach a step by curated GO (26 with experimental PMID seeds, 19 of 27 specific-GO steps reached). Write gene
-  join links from `gene_steps.tsv` once the Alzheimer's skeleton is registered.
+  to 51; 28 reach a step by curated GO (26 with experimental PMID seeds, 19 of 27 specific-GO steps reached). Register
+  the Alzheimer's join links file first (as G3.8c), then `uv run python scripts/diseases/gene_steps.py links alzheimers --dry-run`, add the decision and step rows it asks for
+  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
+  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
 - **G3.17e Colorectal cancer: search the 22 curated GO-placed genes** (bulk; from G3.17, PR 114). D12 raised genes 7 to
   55; 22 reach a step by curated GO (18 with experimental PMID seeds, 6 of 8 specific-GO steps reached, including APC on
-  Wnt signalling). Write gene join links from `gene_steps.tsv` once the skeleton is registered.
+  Wnt signalling). Register the join links file first (as G3.8c), then `uv run python scripts/diseases/gene_steps.py links colorectal_cancer --dry-run`, add the decision and step rows it asks for
+  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
+  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
 - **G3.17f Parkinson's disease: search the 10 new curated GO-placed genes** (bulk, small; from G3.17, PR 114). D12
   raised genes 15 to 39; 24 reach a step by curated GO (18 with experimental PMID seeds), of which 14 were already
-  linked in G3.8 and 10 are new (`APOE, BST1, FYN, GAK, GPNMB, HIP1R, RAB29, RIT2, SH3GL2, STK39`).
+  linked in G3.8 and 10 are new (`APOE, BST1, FYN, GAK, GPNMB, HIP1R, RAB29, RIT2, SH3GL2, STK39`). The dry run
+  (G3.17l) has APOE ready and asks for step rows for the other 9: step 5's Lean entity is `oxPhos`, reached by ROS
+  metabolism (BST1, FYN) and mitochondrion organization (HIP1R, RAB29); step 28 by synaptic vesicle endocytosis (GAK);
+  steps 7 (GPNMB, RIT2, STK39) and 30 (SH3GL2) have no Lean entity in `Stress/Parkinsons`. `uv run python scripts/diseases/gene_steps.py links parkinsons --dry-run`, add the decision and step rows it asks for
+  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
+  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
 - **G3.17g Multiple sclerosis: search the 9 curated GO-placed genes** (bulk, small; from G3.17, PR 114). 9 of 15
-  checklist genes reach a step by curated GO (4 with experimental PMID seeds, 2 of 10 specific-GO steps reached); write
-  gene join links from `gene_steps.tsv` once the MS skeleton is registered.
+  checklist genes reach a step by curated GO (4 with experimental PMID seeds, 2 of 10 specific-GO steps reached).
+  Register the MS join links file first (as G3.8c), then `uv run python scripts/diseases/gene_steps.py links multiple_sclerosis --dry-run`, add the decision and step rows it asks for
+  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
+  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
 - **G3.17h Type 1 diabetes: search the 5 curated GO-placed genes** (bulk, tiny; from G3.17, PR 114). 5 of 31 checklist
-  genes reach a step by curated GO (4 with experimental PMID seeds, 3 of 5 specific-GO steps reached); write gene join
-  links from `gene_steps.tsv` once the T1D skeleton is registered.
+  genes reach a step by curated GO (4 with experimental PMID seeds, 3 of 5 specific-GO steps reached). Register the
+  T1D join links file first (as G3.8c), then `uv run python scripts/diseases/gene_steps.py links type_1_diabetes --dry-run`, add the decision and step rows it asks for
+  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
+  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
 - **G2.8g Reactome range ends it does not know** (decision, tiny; from G2.8f, PR 116). Reactome writes -1 for an
   unknown range end on 66 proteins (77 reactions; the only loss in 19). They keep their Reactome id and `is_a` their
   accession. Options: accept as lost, or give `ProteinForm` an open end (`Option Nat` per end; a core change, Dan's call).
@@ -651,6 +664,13 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 127 (G3.17l, Opus 5.5): **one writer for gene join links,
+  `scripts/diseases/gene_steps.py links <slug>`.** Rules in code (curated only; IEP-only and self-oligomerisation
+  rows dropped; step and sign from GO), judgement calls as data with reasons (`gene_link_decisions.tsv`,
+  `gene_link_steps.tsv`); writes nothing while data is missing. Reproduces G3.17a's 35 type 2 diabetes links
+  exactly (ids, steps, signs, seeds, Lean claims) and its 7 exclusions from 13 decision rows. The GO sign rule
+  alone was wrong for 4 of 31 genes (GCKR, GRB10, GRB14, VPS13C), so every `basis` needs a read. Asthma has only 2
+  genes left (G3.8c linked 29); Parkinson's needs step rows for 9 of 10. `docs/g3-joins.md`, "G3.17l".
 - 2026-12-13 pull request 126 (bug from the PR 125 review, Opus 5.5): **the Opus recheck's mark now reaches Lean; no
   Lean file or G3 measure changed.** `link_evidence.py run --recheck DIR` takes the recheck's mark, sound flag and
   reason before rejections; new `review` re-applies a recheck and rejections to written marks with no model call. Ran

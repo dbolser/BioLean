@@ -2,6 +2,19 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.17l: one writer for gene join links)
+
+- **`scripts/diseases/gene_steps.py links <slug>` writes a disease's gene join links from curated GO placement.**
+  It reproduces G3.17a's 35 type 2 diabetes links (same ids, steps, signs, seed PMIDs and Lean claims) and its 7
+  exclusions, from explicit rules plus 13 decision rows with reasons. Details in `docs/g3-joins.md`, "G3.17l".
+- **The GO term that places a gene does not give its sign reliably.** "Negative regulation of" lowers and "positive
+  regulation of" or taking part raises: right for 27 of the 31 type 2 diabetes genes GO alone would sign, wrong for
+  4 (GCKR, GRB10 and GRB14 are parts of a process they inhibit; VPS13C negatively regulates mitophagy yet protects
+  mitochondria). 4 more get no sign from GO. So the writer prints each sign's basis, and a reader checks it.
+- **A step's GO term is not always its Lean entity.** In Parkinson's, step 5's entity is oxidative phosphorylation,
+  but genes reach the step by reactive oxygen species metabolism or mitochondrion organization; a GO sign on those
+  says nothing about oxidative phosphorylation. The writer uses the GO sign as is only when the two terms match, and
+  asks for a step row otherwise.
 ## 2026-12-13 (PR 126: the Opus recheck's mark did not reach Lean)
 
 - **No Lean file and no G3 measure changed.** Across the 12 evidence folders that feed Lean and have an Opus recheck,

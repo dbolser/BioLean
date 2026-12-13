@@ -18,6 +18,7 @@ Usage:
     uv run python scripts/diseases/gene_steps.py                  # all diseases with imported steps and genes
     uv run python scripts/diseases/gene_steps.py SLUG [SLUG ...]  # one command per disease (updates in place)
     uv run python scripts/diseases/gene_steps.py --large          # all 10 large diseases (updates in place)
+    uv run python scripts/diseases/gene_steps.py links SLUG       # G3.17l: write the gene join links (gene_links.py)
 """
 from __future__ import annotations
 
@@ -154,6 +155,10 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 
 
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["links"]:
+        import gene_links
+
+        return gene_links.main(argv[1:])
     args = parse_args(argv)
     checklists = json.loads((ts.DATA / "manifest.json").read_text(encoding="utf-8"))["checklists"]
     partial = bool(args.slugs or args.large)

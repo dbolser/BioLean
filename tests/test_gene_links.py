@@ -1,0 +1,139 @@
+"""G3.17l: one writer for gene join links (`scripts/diseases/gene_steps.py links <slug>`)."""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "scripts" / "diseases"))
+
+import gene_links as gl  # noqa: E402
+
+GO = gl.Go(
+    names={"GO:1": "insulin secretion", "GO:2": "negative regulation of insulin secretion",
+           "GO:3": "regulation of insulin secretion", "GO:0051260": "protein homooligomerization",
+           "GO:5": "protein homotetramerization", "GO:6": "glucose homeostasis", "GO:7": "mitophagy",
+           "GO:8": "insulin receptor signaling pathway"},
+    parents={"GO:5": {"GO:0051260"}, "GO:0051260": set(), "GO:1": set(), "GO:2": set(), "GO:3": set(),
+             "GO:6": set(), "GO:7": set(), "GO:8": set()},
+)  # fmt: skip
+STEPS = {
+    "1": gl.Step("1", "Beta Cell Dysfunction", ".process s_beta", "Insulin secretion", "insulin secretion", "GO:1", {}),
+    "2": gl.Step("2", "Mito Dysfunction", ".phenotype s_mito", "Mito", "mito dysfunction", "BIOLEAN:x", {"": "dysfunction"}),
+    "3": gl.Step("3", "Hyperglycemia", ".process s_glc", "Glucose", "glucose homeostasis", "GO:6", {}),
+    "4": gl.Step("4", "Amyloid", ".process s_amy", "Amyloid", "oligomers", "GO:0051260", {}),
+    "5": gl.Step("5", "Insulin Resistance", ".phenotype s_ir", "IR", "insulin signalling", "BIOLEAN:y", {}),
+}  # fmt: skip
+
+
+def row(gene: str, step: str, step_go: str, via: str, evidence: str = "IMP", pmids: str = "", breadth: str = "10",
+        curated: str = "yes") -> dict[str, str]:  # fmt: skip
+    return {"slug": "d", "gene": gene, "hgnc_id": f"HGNC:{gene}", "accession": f"P{gene}", "step_index": step,
+            "step_go": step_go, "step_go_proteins": breadth, "via": via, "evidence": evidence, "curated": curated,
+            "pmids": pmids}  # fmt: skip
+
+
+def run(rows, decisions=(), links=(), defs=None):
+    return gl.plan("d", "d disease", list(rows), list(links), STEPS, list(decisions), dict(defs or {}), GO)
+
+
+def by_id(p: gl.Plan) -> dict[str, dict]:
+    return {k["id"]: k for k in p.links}
+
+
+def test_rules_cut_iea_iep_and_self_oligomerisation() -> None:
+    p = run([row("A", "4", "GO:0051260", "GO:5", "IDA", "7"), row("B", "3", "GO:6", "GO:6", "IEP", "8"),
+             row("C", "1", "GO:1", "GO:1", "IEA", curated="no")])  # fmt: skip
+    assert p.links == [] and p.missing == []
+    assert dict(p.excluded) == {"A": "self-oligomerisation", "B": "IEP only"}  # C: IEA only is no candidate
+
+
+def test_step_prefers_process_then_seeds_then_specific_go() -> None:
+    p = run([row("A", "5", "GO:8", "GO:8", pmids="1", breadth="1"),  # phenotype step: last
+             row("A", "3", "GO:6", "GO:6", breadth="5"),  # process, no seeds
+             row("A", "1", "GO:1", "GO:1", pmids="2; 3", breadth="50")])  # process with seeds: picked
+    k = by_id(p)["G-A"]
+    assert (k["dismech_step"], k["effect"], k["seed_pmids"]) == ("1", "raises", ["2", "3"])
+    assert k["lean"]["claim"] == ".effect g_a .pos (.process s_beta)"
+    assert p.entities == [("g_a", "HGNC:A", "A")]
+
+
+def test_sign_from_go_flips_on_a_dysfunction_step_and_needs_data_when_open() -> None:
+    p = run([row("N", "1", "GO:1", "GO:2"), row("M", "2", "GO:7", "GO:7"), row("R", "1", "GO:1", "GO:3"),
+             row("X", "1", "GO:1", "GO:1; GO:2")])  # fmt: skip
+    got = by_id(p)
+    assert got["G-N"]["effect"] == "lowers"  # negative regulation
+    assert got["G-M"]["effect"] == "lowers" and "flipped" in got["G-M"]["basis"]  # takes part in mitophagy
+    assert {m.split(":")[0] for m in p.missing} == {"R", "X"}  # bare regulation; both directions
+    # PR 127 review: a bare-regulation row beside a directed one does not block its sign; opposite rows still do.
+    p = run([row("P", "1", "GO:1", "GO:1"), row("P", "1", "GO:1", "GO:3"),
+             row("Q", "1", "GO:1", "GO:1"), row("Q", "1", "GO:1", "GO:2")])  # fmt: skip
+    assert by_id(p)["G-P"]["effect"] == "raises"
+    assert {m.split(":")[0] for m in p.missing} == {"Q"}
+
+
+def test_a_step_go_term_that_is_not_the_lean_entity_needs_a_reading() -> None:
+    p = run([row("A", "5", "GO:8", "GO:8")])  # phenotype entity, no row saying how GO:8 reads on it
+    assert p.links == [] and "GO:8 reads on it" in p.missing[0]
+    steps = dict(STEPS)
+    steps["5"] = gl.Step("5", "Insulin Resistance", ".phenotype s_ir", "IR", "insulin signalling", "BIOLEAN:y",
+                         {"GO:8": "normal"})  # fmt: skip
+    p = gl.plan("d", "d", [row("A", "5", "GO:8", "GO:8")], [], steps, [], {}, GO)
+    assert by_id(p)["G-A"]["effect"] == "raises"
+
+
+def test_decisions_override_step_sign_and_exclude_and_linked_genes_are_skipped() -> None:
+    rows = [row("A", "1", "GO:1", "GO:1", pmids="1"), row("A", "3", "GO:6", "GO:6"), row("B", "3", "GO:6", "GO:6"),
+            row("C", "1", "GO:1", "GO:3"), row("L", "1", "GO:1", "GO:1")]  # fmt: skip
+    decisions = [{"slug": "d", "gene": "A", "step_index": "3", "effect": "lowers", "exclude": "", "reason": "r1"},
+                 {"slug": "d", "gene": "B", "step_index": "", "effect": "", "exclude": "off-tissue", "reason": "r2"},
+                 {"slug": "d", "gene": "C", "step_index": "", "effect": "raises", "exclude": "", "reason": "r3"},
+                 {"slug": "other", "gene": "L", "step_index": "", "effect": "", "exclude": "other", "reason": "x"}]
+    links = [{"id": "G-L", "checklist": "genes", "item_id": "HGNC:L"}]
+    p = run(rows, decisions, links, defs={"g_c_old": "HGNC:C"})
+    got = by_id(p)
+    assert set(got) == {"G-A", "G-C"} and dict(p.excluded) == {"B": "off-tissue: r2"}
+    assert (got["G-A"]["dismech_step"], got["G-A"]["effect"]) == ("3", "lowers") and "seed_pmids" not in got["G-A"]
+    assert got["G-C"]["lean"]["claim"] == ".effect g_c_old .pos (.process s_beta)"  # an existing entity is reused
+    assert "decision: r3" in got["G-C"]["basis"]
+
+
+def test_add_entities_goes_before_the_namespace_end() -> None:
+    src = "namespace N\n\ndef a : Entity .gene := ⟨\"HGNC:1\", \"A\"⟩\n\nend N\n"
+    out = gl.add_entities(src, "N", [("g_b", "HGNC:2", "B")])
+    assert out.endswith('"A"⟩\n\n-- Checklist genes placed on a step by curated GO (scripts/diseases/gene_steps.py links).\n'
+                        'def g_b : Entity .gene := ⟨"HGNC:2", "B"⟩\n\nend N\n')
+    assert gl.add_entities(src, "N", []) == src
+
+
+def test_skeleton_steps_and_entity_def() -> None:
+    src = (REPO_ROOT / "BioLean/Lib/Diseases/Type2Diabetes.lean").read_text(encoding="utf-8")
+    steps = gl.skeleton_steps(src)
+    assert steps[4] == ("Beta Cell Dysfunction", ".process s_betaCellDysfunction")
+    assert gl.entity_def(src, "s_betaCellDysfunction") == ("GO:0030073", "insulin secretion")
+
+
+def go_cached() -> bool:
+    url = gl.ts.bl.URL["go"]
+    return (gl.ts.bl.CACHE / hashlib.sha256(url.encode()).hexdigest()[:12] / url.rsplit("/", 1)[-1]).exists()
+
+
+@pytest.mark.skipif(not go_cached(), reason="GO not downloaded (scripts/immunology/build_lists.py fetch)")
+def test_reproduces_the_g3_17a_type_2_diabetes_gene_links() -> None:
+    """From the links file without G3.17a's 35 gene links, the writer gives back the same ids, steps, signs, seeds
+    and Lean claims; its 7 genes left out are G3.17a's."""
+    data = json.loads((REPO_ROOT / "data/evidence/type_2_diabetes_join_links.json").read_text(encoding="utf-8"))
+    done = {k["id"]: k for k in data["links"] if k["checklist"] == "genes" and k["id"] != "G-GCK"}
+    data["links"] = [k for k in data["links"] if k["id"] not in done]
+    p, _ = gl.plan_from_repo("type_2_diabetes", data, gl.Go.load())
+    assert p.missing == [] and p.entities == []  # G3.17a's entities are already in JoinEntities.lean
+
+    def key(k: dict) -> tuple:
+        return k["item_id"], k["dismech_step"], k["effect"], k.get("seed_pmids", []), k["lean"]["claim"]
+
+    assert {i: key(k) for i, k in by_id(p).items()} == {i: key(k) for i, k in done.items()}
+    assert {g for g, _ in p.excluded} == {"AKAP6", "BEND3", "HCN1", "SLC1A2", "TFAP2B", "TTN", "ZNF236"}
