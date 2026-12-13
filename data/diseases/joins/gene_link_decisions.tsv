@@ -1,0 +1,14 @@
+slug	gene	step_index	effect	exclude	reason
+type_2_diabetes	ABCC8		lowers		G3.17a: SUR1 with Kir6.2 forms the beta-cell KATP channel; while open it holds the cell hyperpolarised and restrains insulin secretion (GO names both positive and negative regulation)
+type_2_diabetes	ADCY5		raises		G3.17a: adenylate cyclase 5 makes cAMP in beta cells and couples glucose to insulin secretion; knockdown in human islets impairs it (GO says regulation only)
+type_2_diabetes	FBXW7		lowers		G3.17a: FBXW7 regulates PINK1/Parkin mitophagy and so protects mitochondrial function (GO says regulation only)
+type_2_diabetes	GCKR		lowers		G3.17a: GCKR inhibits hepatic glucokinase; its loss-of-function P446L lowers fasting glucose (GO places it as part of glucose homeostasis)
+type_2_diabetes	GRB10		lowers		G3.17a: GRB10 binds the insulin receptor and inhibits its kinase; knockout raises insulin signalling (GO places it as part of the pathway)
+type_2_diabetes	GRB14		lowers		G3.17a: GRB14 binds the insulin receptor kinase and inhibits it; knockout raises insulin signalling (GO places it as part of the pathway)
+type_2_diabetes	HNF4A		raises		G3.17a: loss-of-function HNF4A variants (MODY1) and beta-cell knockout lower glucose-stimulated insulin secretion (GO says regulation only)
+type_2_diabetes	VPS13C		lowers		G3.17a: VPS13C keeps mitochondrial membrane potential; its loss causes mitochondrial dysfunction (GO's negative regulation of mitophagy would flip to raises)
+type_2_diabetes	IRS1	4			G3.17a: IRS1 carries the insulin receptor signal to PI3K and AKT; its insulin secretion annotation (step 5) is secondary
+type_2_diabetes	IRS2	4			G3.17a: IRS2 carries the insulin receptor signal to PI3K and AKT; its insulin secretion annotation (step 5) is secondary
+type_2_diabetes	TTN			off-tissue	G3.17a: titin's positive regulation of cAMP/PKA signalling is in heart muscle, not the incretin axis (step 11)
+type_2_diabetes	AKAP6			off-tissue	G3.17a: mAKAP anchors PKA in heart and muscle; its cAMP/PKA annotation is by sequence similarity only, no beta-cell or incretin role (step 11)
+type_2_diabetes	TFAP2B			association only	G3.17a: its IMP for regulation of insulin secretion rests on genetic association with type 2 diabetes and insulin resistance (PMIDs 15940393, 19325541), no direction for any step
