@@ -229,7 +229,7 @@
    "agent": "Renal Microvascular Thrombosis",
    "effect": "raises",
    "target": "Hematuria",
-   "meaning": "Glomerular endothelial injury and thrombosis in renal thrombotic microangiopathy damage the filtration barrier and cause haematuria (blood or red cells in the urine). The quote must name renal TMA, glomerular endothelial injury or glomerular thrombosis (in aHUS, or in renal TMA of another cause such as VEGF inhibition) as what causes, leads to or results in haematuria. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
+   "meaning": "Injury to glomerular capillaries (endothelial damage, thrombosis or necrosis in renal TMA, or the capillary wall damage of another glomerular disease) lets red cells leak into the urine. The quote must say that renal TMA, glomerular thrombosis, glomerular endothelial or capillary wall injury, or glomerular basement membrane damage causes, leads to or results in haematuria (blood or red cells in the urine). A quote that names only microscopic, macroscopic or dysmorphic haematuria names a narrower HPO term and does not count. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [],
    "lean": {
     "name": "st_renalMicrovascularThrombosis_hematuria",
@@ -237,7 +237,7 @@
     "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_hematuria)"
    },
    "need": 1,
-   "context": "thrombotic microangiopathy of the kidney (atypical HUS, or renal TMA of another cause)"
+   "context": "glomerular capillary injury: renal thrombotic microangiopathy of any cause (atypical HUS, VEGF inhibition, other TMA), or the glomerular capillary wall damage of another glomerular disease"
   },
   {
    "id": "renalMicrovascularThrombosis__hypertension",
@@ -305,14 +305,56 @@
    "agent": "Systemic TMA and Extrarenal Organ Involvement",
    "effect": "raises",
    "target": "Abnormality of blood (haemolytic anaemia, thrombocytopenia)",
-   "meaning": "Thrombotic microangiopathy (microvascular thrombosis in small vessels throughout the body) consumes platelets and fragments red cells, giving the blood abnormalities of aHUS. The quote must say that TMA, microthrombi or damaged microvessels cause haemolysis, red cell fragmentation, anaemia or platelet consumption (thrombocytopenia). A list of aHUS features alone is not the link.",
+   "meaning": "Thrombotic microangiopathy (microvascular thrombosis in small vessels) consumes platelets and fragments red cells, so the blood itself becomes abnormal. The quote must say that TMA, microvascular thrombosis or damaged microvessels cause haematological (blood) abnormalities, changes or derangements, named in those general words (for example 'haematological abnormalities', 'haematological manifestations', 'blood abnormalities'). A quote that names only haemolysis, anaemia, schistocytes, red cell fragmentation or thrombocytopenia names a narrower sign and does not count (G3.12k D5 audit). A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [],
    "lean": {
     "name": "st_systemicTMA_bloodAbnormality",
     "text": "systemic thrombotic microangiopathy raises abnormality of blood",
     "claim": ".effect s_systemicTMAAndExtrarenalOrganInvolvement .pos (.phenotype p_bloodAbnormality)"
    },
-   "need": 1
+   "need": 1,
+   "context": "thrombotic microangiopathy of any cause (atypical HUS, TTP, Shiga toxin HUS, or drug-, infection-, pregnancy- or malignancy-associated TMA)"
+  },
+  {
+   "id": "systemicTMA_maha",
+   "checklist": "symptoms",
+   "item_id": "HP:0001937",
+   "item_label": "Microangiopathic hemolytic anemia",
+   "agent": "Systemic TMA and Extrarenal Organ Involvement",
+   "effect": "raises",
+   "target": "Microangiopathic hemolytic anemia",
+   "meaning": "Red cells sheared on microthrombi in small vessels throughout the body give microangiopathic haemolytic anaemia. The quote must say that microvascular thrombosis, microthrombi or occluded small vessels fragment or shear red cells and so cause microangiopathic haemolytic anaemia (MAHA) or microangiopathic haemolysis. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
+   "seed_pmids": [
+    "41988548",
+    "42819333"
+   ],
+   "lean": {
+    "name": "st_systemicTMA_maha",
+    "text": "systemic thrombotic microangiopathy raises microangiopathic hemolytic anemia",
+    "claim": ".effect s_systemicTMAAndExtrarenalOrganInvolvement .pos (.phenotype p_microangiopathicHemolyticAnemia)"
+   },
+   "need": 1,
+   "context": "thrombotic microangiopathy of any cause (atypical HUS, TTP, Shiga toxin HUS, or drug-, infection-, pregnancy- or malignancy-associated TMA)"
+  },
+  {
+   "id": "systemicTMA_thrombocytopenia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001873",
+   "item_label": "Thrombocytopenia",
+   "agent": "Systemic TMA and Extrarenal Organ Involvement",
+   "effect": "raises",
+   "target": "Thrombocytopenia",
+   "meaning": "Platelets used up in disseminated microthrombi give a low platelet count. The quote must say that systemic microvascular thrombosis or microthrombi consume platelets and so cause thrombocytopenia (a low platelet count). A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
+   "seed_pmids": [
+    "42942177"
+   ],
+   "lean": {
+    "name": "st_systemicTMA_thrombocytopenia",
+    "text": "systemic thrombotic microangiopathy raises thrombocytopenia",
+    "claim": ".effect s_systemicTMAAndExtrarenalOrganInvolvement .pos (.phenotype p_thrombocytopenia)"
+   },
+   "need": 1,
+   "context": "thrombotic microangiopathy of any cause (atypical HUS, TTP, Shiga toxin HUS, or drug-, infection-, pregnancy- or malignancy-associated TMA)"
   },
   {
    "id": "aki_metabolismAbnormality",
@@ -322,7 +364,7 @@
    "agent": "Acute kidney injury",
    "effect": "raises",
    "target": "Abnormality of metabolism or homeostasis (uraemia, acidosis, electrolyte or fluid disturbance)",
-   "meaning": "Acute kidney injury disturbs metabolic homeostasis. The quote must say that acute kidney injury or acute renal failure causes metabolic disturbance or derangement, or disturbed (fluid, electrolyte and acid-base) homeostasis, in those general words. A quote that names only one disturbance (uraemia, metabolic acidosis, hyperkalaemia, fluid overload) names a narrower sign and does not count. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
+   "meaning": "Acute kidney injury takes away the kidney's part in keeping the internal milieu constant, so metabolism and homeostasis are disturbed. The quote must say that acute kidney injury, acute renal failure or a loss of glomerular filtration causes metabolic disturbance or derangement, or disturbed (fluid, electrolyte and acid-base) homeostasis, in those general words. A quote that calls the disturbance a complication or consequence of acute kidney injury states the cause. A quote that names only one disturbance (uraemia, metabolic acidosis, hyperkalaemia, fluid overload) names a narrower sign and does not count. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [],
    "lean": {
     "name": "st_aki_metabolismAbnormality",
@@ -340,14 +382,15 @@
    "agent": "Renal Microvascular Thrombosis",
    "effect": "raises",
    "target": "Anaemia",
-   "meaning": "Red cells sheared on microthrombi in small vessels are destroyed, so aHUS patients are anaemic. The quote must say that haemolysis, red cell fragmentation or destruction in TMA or aHUS causes anaemia (a fall in haemoglobin).",
+   "meaning": "Red cells sheared on microthrombi are destroyed faster than they are made, so haemoglobin falls. The quote must say that thrombotic microangiopathy, microvascular thrombosis, or the red cell fragmentation or haemolysis of TMA causes, leads to or results in anaemia (named as anaemia, or as a fall in haemoglobin or haematocrit). A quote that names only microangiopathic haemolytic anaemia or haemolytic anaemia names a narrower HPO term and does not count (G3.12k D5 audit). A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [],
    "lean": {
     "name": "st_renalTMA_anemia",
     "text": "renal microvascular thrombosis raises anemia",
     "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_anemia)"
    },
-   "need": 1
+   "need": 1,
+   "context": "thrombotic microangiopathy of any cause (atypical HUS, TTP, Shiga toxin HUS, or drug-, infection-, pregnancy- or malignancy-associated TMA)"
   },
   {
    "id": "aki_increasedBUN",
@@ -392,15 +435,19 @@
    "agent": "Acute kidney injury",
    "effect": "raises",
    "target": "Anuria or oliguria",
-   "meaning": "Severe acute kidney injury can stop urine output altogether. The quote must say that acute kidney injury or acute renal failure causes anuria (no urine output, or under about 100 mL a day). Oliguria (reduced urine output) alone is not anuria. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
-   "seed_pmids": [],
+   "meaning": "Severe acute kidney injury, above all bilateral renal cortical necrosis (which complicates severe renal TMA and HUS), can stop urine output altogether. The quote must say that acute kidney injury, acute renal failure, acute tubular necrosis or renal cortical necrosis causes, leads to or results in anuria (no urine output, or under about 100 mL a day). Oliguria (reduced urine output) alone is not anuria; 'oligoanuria' or 'oliguria or anuria' names anuria and counts. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
+   "seed_pmids": [
+    "36381786",
+    "37904359",
+    "26133740"
+   ],
    "lean": {
     "name": "st_aki_anuria",
     "text": "acute kidney injury raises anuria",
     "claim": ".effect p_acuteKidneyInjury .pos (.phenotype p_anuria)"
    },
    "need": 1,
-   "context": "acute kidney injury (of any cause, including the acute kidney injury of atypical HUS)"
+   "context": "acute kidney injury of any cause, including bilateral renal cortical necrosis and the acute kidney injury of atypical HUS"
   },
   {
    "id": "maha_abnormalLDH",
@@ -445,16 +492,19 @@
    "agent": "Alternative Complement Pathway Dysregulation",
    "effect": "raises",
    "target": "Low plasma complement",
-   "meaning": "Uncontrolled alternative pathway activation consumes complement proteins, so the circulating level of complement as a whole falls. The quote must say that uncontrolled or excessive alternative pathway activation, a regulator's loss (factor H, factor I, MCP) or a gain-of-function C3 or factor B consumes or depletes complement, or lowers total complement (hypocomplementaemia, low complement levels, low CH50 or AP50 haemolytic activity). A quote about C3 alone or factor B alone names a narrower sign and does not count. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
+   "meaning": "Uncontrolled alternative pathway activation consumes complement proteins, so the circulating level of complement as a whole falls. The quote must say that uncontrolled or excessive alternative pathway activation, a regulator's loss (factor H, factor I, MCP) or a gain-of-function C3 or factor B consumes or depletes complement (several components, or complement as a whole), causes secondary complement deficiency, or lowers total complement (hypocomplementaemia, low complement levels, low CH50 or AP50 haemolytic activity). A quote about C3 alone or factor B alone names a narrower sign and does not count. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [
     "12091909",
-    "18796626",
-    "17182750",
-    "19584399",
     "14615110",
     "15173250",
+    "16138437",
+    "17182750",
+    "18796626",
+    "19584399",
     "19625716",
-    "21902819"
+    "2091785",
+    "21902819",
+    "30443255"
    ],
    "lean": {
     "name": "st_complementDysregulation_reducedComplement",
