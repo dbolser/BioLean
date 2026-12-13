@@ -1408,3 +1408,55 @@ mitochondrial dysfunction and GLP-1 receptor engagement (no DisMech link touches
     uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
         --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+
+## G3.17: GO placement of D12's gene checklists across all 10 large diseases
+
+**Step out before bulk search (rule 4).** D12 (PR 102) moved every disease without a full Mendelian set to Open Targets
+genetic association (0.7 cut), raising type 2 diabetes from 1 to 243 genes, colorectal cancer from 7 to 55, Alzheimer's
+from 5 to 51, and Parkinson's from 15 to 39 (784 checklist genes across the 10 large diseases). Searching all 784 genes
+would be the largest bulk job on the board. Running `scripts/diseases/gene_steps.py` first places only the genes whose
+curated (non-IEA) human GO biological process annotation reaches a disease step's specific GO process (by `is_a`/`part_of`
+or one `regulates` step; broad processes above 1 percent of annotated human proteins excluded, as in G3.8d and G3.12).
+
+**Script generalisation (`scripts/diseases/gene_steps.py`).**
+- Passing one or more slugs (`uv run python scripts/diseases/gene_steps.py <slug>`) now updates only those slugs in
+  `data/diseases/joins/gene_steps.tsv` and `data/diseases/joins/gene_steps_summary.tsv` in place (`merge_by_slug`),
+  instead of overwriting the other diseases' rows. `--large` updates all 10 large diseases; no arguments rebuilds all 31
+  diseases with imported steps (including 0-gene `tuberculosis`).
+- Per `(gene, accession, step, step_go)`, curated annotations now take precedence over IEA-only annotations before `part`
+  over `regulates`. Previously an IEA-only `part` annotation shadowed a curated `regulates` annotation on 3 rows,
+  including `APC` (`IGI`/`IMP`) on colorectal cancer's Wnt signalling step.
+
+**Per-disease placement across all 10 large diseases** (`data/diseases/joins/gene_steps.tsv`,
+`data/diseases/joins/gene_steps_summary.tsv`; GO release 2026-08-05, no paper searches run):
+
+| disease | genes (before D12) | genes now | with protein | joined (any GO) | curated GO | curated + exp. PMID | specific-GO steps / total | steps reached |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Type 2 diabetes | 1 | 243 | 241 | 45 | **43** | 28 | 11 / 13 | 10 |
+| Coronary artery disease | 154 | 154 | 154 | 37 | **36** | 27 | 6 / 7 | 6 |
+| Asthma | 124 | 124 | 121 | 32 | **31** | 19 | 9 / 10 | 8 |
+| Alzheimer's disease | 5 | 51 | 50 | 28 | **28** | 26 | 27 / 31 | 19 |
+| Rheumatoid arthritis | 72 | 72 | 71 | 29 | **26** | 18 | 9 / 16 | 6 |
+| Parkinson's disease | 15 | 39 | 38 | 24 | **24** | 18 | 27 / 38 | 20 |
+| Colorectal cancer | 7 | 55 | 54 | 22 | **22** | 18 | 8 / 13 | 6 |
+| Multiple sclerosis | 15 | 15 | 15 | 9 | **9** | 4 | 10 / 13 | 2 |
+| Type 1 diabetes | 31 | 31 | 31 | 5 | **5** | 4 | 5 / 13 | 3 |
+| Tuberculosis | 0 | 0 | 0 | 0 | **0** | 0 | 7 / 13 | 0 |
+| **All 10 large** | **424** | **784** | **775** | **231** | **224** | **162** | | |
+
+- **Search scope cut by 71 percent:** 224 of 784 checklist genes reach a step by curated GO (162 with an experimental
+  PMID as seed). The other 560 have no curated GO annotation under any specific step process (7 are IEA-only; 9 have no
+  UniProt symbol match in human GAF).
+- **Remaining unlinked curated genes in existing models:** type 2 diabetes has **42** unlinked curated genes (GCK is
+  already joined; all 4 skeleton genes KCNJ11, PPARG, SLC30A8, TCF7L2 are placed); Parkinson's has **10** new unlinked
+  curated genes (14 of the 24 are from the original 15 Mendelian genes already linked in G3.8); rheumatoid arthritis is
+  already searched (G3.8d/G3.8f, 25 of 72 joined). Tuberculosis has no gene checklist (`no_good_import`).
+- The 8 new small diseases brought in by D3 (Gaucher, Fabry, alpha-mannosidosis, achondroplasia, Rett,
+  adrenoleukodystrophy, cystinosis, Friedreich ataxia) were also placed in the same full run: 7 of 8 reach a step by
+  curated GO (all except `MECP2` in Rett syndrome).
+
+Rerun (one command per disease, or all diseases):
+
+    uv run python scripts/diseases/gene_steps.py type_2_diabetes
+    uv run python scripts/diseases/gene_steps.py --large
+    uv run python scripts/diseases/gene_steps.py
