@@ -2,6 +2,21 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (PR NNN, G3.13e: Parkinson's raphe link, depression by serotonin, hyposmia)
+
+- **Parkinson's symptoms 19 to 21 of 58 (depression, hyposmia); steps 20 to 21 of 38 (serotonergic raphe neuron
+  loss); lowest share 32.8 to 35.9 percent, now genes (14 of 39).**
+- **A hand link joins DisMech's raphe step to the model**: raphe neuron loss lowers serotonergic transmission (2
+  papers: median raphe loss denervates the neuraxis; raphe lesions deplete 5-HT in rats), so the anxiety, fatigue and
+  new depression links chain back to step 11.
+- **Depression by the serotonergic route settles at 6 papers**, 5 of them hedged ("may contribute"), which the
+  meaning ("underlies or correlates with") allows.
+- **Opus on Haiku's turn-downs again found papers** (hyposmia: 9 papers called sound of 22 turned-down quotes), but Opus
+  also accepted "olfactory dysfunction" for hyposmia, a broader target it had turned down as "olfactory deficits" in
+  G3.13d; 5 papers were rejected by hand for that. 3 kept, 2 hedged (correlation, "biological rationale").
+- **Stooped posture, glabellar reflex, hypometric saccades and neurogenic bladder are off the 58** (D4, D6: atypical
+  syndromes only), so they were not searched. `docs/g3-joins.md`, "G3.13e".
+
 ## 2026-12-13 (PR 137, G3.16e: Parkinson's REM, baroreflex and gut chains finished)
 
 - **Parkinson's steps 13 to 20 of 38 (34.2 to 52.6 percent); symptoms 17 to 19 of 58 (constipation, abnormal
