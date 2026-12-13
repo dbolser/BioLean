@@ -6,3 +6,4 @@ CL_0000738-isa	42642614	"mobile leukocytes of shared hematopoietic lineages" is 
 CL_0001201-isa	42653236	says B cells are identified by CD19 (the marker as a gate), not that CD19-positive B cells are a kind of B cell	Opus 5.5 (G2.16d review subagent)
 CL_0000815-isa	15032588	about CD25+CD4+ regulatory T cells (CL:0000792), a subset, not regulatory T cells in general	Codex review on PR 95
 CL_0001201-marker	30031396	its only expression claim is about malignant B cells; "a B cell marker" is a passing label	Opus 5.5 (G2.16e refuter, 13 new marker quotes)
+CL_0009112-function	8006591	about human tonsil centroblasts (Bm3), which CL states as tonsil centroblast, not the lymph node centroblast; a child stand-in (D9)	Opus 5.5 (G2.17h orchestrator, read of the 21)

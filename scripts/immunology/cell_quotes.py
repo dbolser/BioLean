@@ -42,6 +42,20 @@ and `pin` reads both rounds:
   uv run python scripts/evidence/link_evidence.py check --links data/immunology/cell_quote_review_links.json \\
       --quotes data/evidence/immune_cells-reviews/sound.tsv --out data/evidence/immune_cells-reviews-opus \\
       --checker-model opus --pending P
+
+Candidate functions (task G2.17h). Some cells have lineage, a paper and a marker but no function anywhere: not in CL,
+GO, GO-CAM or MGI (G2.17, G2.17g). data/immunology/cell_function_candidates.tsv pins, by hand, candidate GO processes
+for them from review text, never a parent's or child's function (Dan's D9). `candidates` writes one `function`
+statement per cell whose objects are those processes (`capable_of`), seeded with the candidate's own papers, then the
+cell's definition, comment and HuBMAP papers; they run as the first round, into data/evidence/immune_cells-functions,
+and `pin` reads that round too. import_cl.py accepts a quoted function that is a pinned candidate, not only a CL axiom:
+  uv run python scripts/immunology/cell_quotes.py candidates     # write data/immunology/cell_candidate_links.json
+  uv run python scripts/evidence/link_evidence.py run --links data/immunology/cell_candidate_links.json \\
+      --out data/evidence/immune_cells-functions --searcher-model haiku --checker-model haiku --link-workers 6 --pending P
+  uv run python scripts/immunology/cell_quotes.py sound --round g2.17h
+  uv run python scripts/evidence/link_evidence.py check --links data/immunology/cell_candidate_links.json \\
+      --quotes data/evidence/immune_cells-functions/sound.tsv --out data/evidence/immune_cells-functions-opus \\
+      --checker-model opus --pending P
 """
 import argparse, collections, csv, json, pathlib, re, sys
 
@@ -56,7 +70,10 @@ SOUND = ROOT / 'data' / 'evidence' / 'immune_cells' / 'sound.tsv'
 OPUS = ROOT / 'data' / 'evidence' / 'immune_cells-opus' / 'marks.tsv'
 REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_quote_review_links.json'
 EVIDENCE = ROOT / 'data' / 'evidence'
-ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cells-reviews'}  # Opus: the dir + '-opus'
+ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cells-reviews',
+          'g2.17h': EVIDENCE / 'immune_cells-functions'}  # Opus: the dir + '-opus'
+CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
+CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
 REVIEW_FILTER = 'PUB_TYPE:review'
 REJECTED = ROOT / 'data' / 'immunology' / 'cell_quotes_rejected.tsv'  # (link, pmid, reason, by): a reviewer's rejections
 SEEDS = 12  # seed papers per statement: two extraction calls of six papers
@@ -152,6 +169,46 @@ def statements(built):
     return links
 
 
+def candidate_rows():
+    """The pinned candidate functions (G2.17h), in file order."""
+    with open(CANDIDATES, newline='', encoding='utf-8') as f:
+        return list(csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'))
+
+
+def candidate_statements(terms, hub):
+    """One `function` statement per cell of CANDIDATES: its objects the cell's candidate GO processes (capable_of),
+    its seeds the candidates' papers, then the cell's definition, comment and HuBMAP papers, at most SEEDS."""
+    by = collections.defaultdict(list)
+    for r in candidate_rows():
+        if terms[r['cell']]['name'] != r['label']: sys.exit(f'{r["cell"]}: CL names it {terms[r["cell"]]["name"]!r}')
+        by[r['cell']].append(r)
+    links = []
+    for c, rows in by.items():
+        syn = synonyms(terms[c])
+        meaning = definition(terms[c]) + (f' Also called: {"; ".join(syn)}.' if syn else '')
+        own = [p for r in rows for p in (r['seed_pmids'] or '').split('|') if p]
+        hubp = [str(p) for _, (_, ev) in sorted(hub.get(c, {}).items()) for p, *_ in ev]
+        kin = [str(p) for p in ic.def_refs(terms[c]) if isinstance(p, int)] + [str(p) for p in comment_pmids(terms[c])]
+        links.append({'id': f'{c.replace(":", "_")}-function', 'kind': 'cell', 'agent': terms[c]['name'],
+                      'effect': 'function', 'targets': [r['go_label'] for r in rows], 'need': 1, 'meaning': meaning,
+                      'seed_pmids': list(dict.fromkeys(own + kin + hubp))[:SEEDS], 'cell': c,
+                      'objects': {r['go_label']: {'rel': 'RO:0002215', 'curie': r['go_id']} for r in rows}})
+    return links
+
+
+def cmd_candidates(check):
+    built = ic.build(ic.fetch(check=check), check)
+    links = candidate_statements(built[0], built[17])
+    text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'links': links}, indent=1, ensure_ascii=False) + '\n'
+    if check:
+        if not CANDIDATE_LINKS.exists() or CANDIDATE_LINKS.read_text(encoding='utf-8') != text:
+            sys.exit(f'stale: {CANDIDATE_LINKS}; rerun `candidates`')
+    else:
+        CANDIDATE_LINKS.write_text(text, encoding='utf-8')
+    print(f'{len(links)} function statements on candidate GO processes, {sum(len(k["targets"]) for k in links)} objects, '
+          f'{sum(len(k["seed_pmids"]) for k in links)} seed papers')
+
+
 def cmd_links(check):
     built = ic.build(ic.fetch(check=check), check)
     links = statements(built)
@@ -237,7 +294,7 @@ def confirmed(links, haiku, opus, rejected=()):
 
 
 def cmd_pin():
-    links = json.loads(LINKS.read_text(encoding='utf-8'))['links']
+    links = [k for f in (LINKS, CANDIDATE_LINKS) if f.exists() for k in json.loads(f.read_text(encoding='utf-8'))['links']]
     rejected = rejected_pairs()
     rows, seen = [], set()
     for d in ROUNDS.values():  # a review round's statements are first-round statements under the same ids
@@ -249,7 +306,7 @@ def cmd_pin():
     order = {k['id']: i for i, k in enumerate(links)}
     rows.sort(key=lambda x: (order[f'{x["cell"].replace(":", "_")}-{x["statement"].replace("_", "")}'], x['object'], int(x['pmid'])))
     with open(QUOTES, 'w', newline='', encoding='utf-8') as f:
-        f.write('# G2.16b and G2.16d quotes Haiku and Opus both marked sound (scripts/immunology/cell_quotes.py pin); '
+        f.write('# G2.16b, G2.16d and G2.17h quotes Haiku and Opus both marked sound (scripts/immunology/cell_quotes.py pin); '
                 'species is that of the cells the quote is about\n')
         w = csv.DictWriter(f, fieldnames=QUOTE_COLUMNS, delimiter='\t', lineterminator='\n')
         w.writeheader()
@@ -261,11 +318,12 @@ def cmd_pin():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('cmd', choices=['links', 'reviews', 'sound', 'pin'])
-    ap.add_argument('--check', action='store_true', help='links, reviews: fail if the committed links file is stale (offline)')
+    ap.add_argument('cmd', choices=['links', 'reviews', 'candidates', 'sound', 'pin'])
+    ap.add_argument('--check', action='store_true', help='links, reviews, candidates: fail if the committed links file is stale (offline)')
     ap.add_argument('--round', choices=list(ROUNDS), default='g2.16b', help='sound: which round\'s Haiku marks')
     a = ap.parse_args()
-    {'links': lambda: cmd_links(a.check), 'reviews': lambda: cmd_reviews(a.check), 'sound': lambda: cmd_sound(a.round),
+    {'links': lambda: cmd_links(a.check), 'reviews': lambda: cmd_reviews(a.check),
+     'candidates': lambda: cmd_candidates(a.check), 'sound': lambda: cmd_sound(a.round),
      'pin': cmd_pin}[a.cmd]()
 
 

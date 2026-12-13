@@ -44,6 +44,18 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   17 of 30 thousand proteins the range (1, length), so the import needs UniProt's lengths to tell the full chain from
   a fragment. Worked example: the probe's STAT6 and caspase-1 reactions stated without loss
   (`BioLean/Examples/ReactomeForms.lean`), from terms `import_reactome.py` emits.
+## 2026-12-13 (G2.17h: candidate functions for the cells HuBMAP gave their first marker)
+
+- **Cells share 112 to 116 of 576 (19.4 to 20.1 percent; 93 to 97 without mouse evidence).** CL, GO, GO-CAM and MGI
+  state no function for these cells, so the candidates are GO processes pinned by hand from review text
+  (`data/immunology/cell_function_candidates.tsv`), never a parent's or child's (D9), searched as G2.16b's cell-mode
+  `function` statements (`cell_quotes.py candidates`). Joined: centroblast (somatic hypermutation), centrocyte (B cell
+  selection, MHC class II presentation), T follicular regulatory cell (suppresses humoral immunity, from its own
+  definition papers) and thymic cortical macrophage (clears apoptotic thymocytes). Haiku 23 sound of 28; Opus kept 21;
+  the orchestrator rejected a tonsil centroblast quote (CL has tonsil centroblast as its own cell, D9). Thymic
+  medullary macrophage found no quote (papers say "thymic" or "cortical" macrophages); immature NK T cell's one quote
+  says "this secretion" without naming IL-4. Lesson: a function the ontologies lack is cheap to state when reviews
+  name it; the strict checker keeps the cell name exact.
 
 ## 2026-12-13 (G3.12f: hemophilia A and sickle cell disease, signed and searched)
 

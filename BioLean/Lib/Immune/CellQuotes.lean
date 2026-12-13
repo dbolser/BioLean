@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-31 statements on 21 cells. No person has checked these marks. -/
+40 statements on 25 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -166,6 +166,15 @@ def quoted_CL_0000814 : List Statement × List Statement × List Statement :=
     [quote 30875134 2019 "The NK cell markers CD56 and CD161 were found at much higher frequencies on NKT cells compared with conventional T cells." "human"]],
    [])
 
+/-- thymic cortical macrophage: lineage, markers, functions -/
+def quoted_CL_0000883 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0000883 GO_0043277
+    [quote 40666538 2025 "Macrophages are also present in the cortex, where their primary role is to remove apoptotic thymocytes (17,18)." "not stated"],
+   qMouseCapableOfProcess CL_0000883 GO_0043277
+    [quote 17973243 2008 "In the murine thymus it has been shown that most thymocytes that fail selection undergo apoptosis in the thymic cortex and are removed by cortical macrophages." "mouse" (some Taxa.mouse)]])
+
 /-- activated CD4-positive, alpha-beta T cell: lineage, markers, functions -/
 def quoted_CL_0000896 : List Statement × List Statement × List Statement :=
   ([],
@@ -223,6 +232,45 @@ def quoted_CL_0002476 : List Statement × List Statement × List Statement :=
    [],
    [])
 
-#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000442.1 ++ quoted_CL_0000442.2.1 ++ quoted_CL_0000442.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000576.1 ++ quoted_CL_0000576.2.1 ++ quoted_CL_0000576.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000624.1 ++ quoted_CL_0000624.2.1 ++ quoted_CL_0000624.2.2) ++ (quoted_CL_0000775.1 ++ quoted_CL_0000775.2.1 ++ quoted_CL_0000775.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000794.1 ++ quoted_CL_0000794.2.1 ++ quoted_CL_0000794.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0001201.1 ++ quoted_CL_0001201.2.1 ++ quoted_CL_0001201.2.2) ++ (quoted_CL_0002419.1 ++ quoted_CL_0002419.2.1 ++ quoted_CL_0002419.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2)).all Statement.taxonConsistent
+/-- centrocyte: lineage, markers, functions -/
+def quoted_CL_0009111 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0009111 GO_0002339
+    [quote 42614320 2026 "These cells then cease proliferation and transit into light zone B cells (centrocytes), where they are selected by antigen retained on follicular dendritic cells (FDCs), and compete for help from T-follicular helper cells (Tfh) (5)." "not stated",
+     quote 42693308 2026 "Some centroblasts then exit the cell cycle, migrate to the light zone, and differentiate into centrocytes with reduced CXCR4 expression; there they undergo antigen-dependent selection on FDCs and, with Tfh help, complete affinity maturation and class switching before differentiating into plasma cells or memory B cells." "not stated"],
+   qMouseCapableOfProcess CL_0009111 GO_0002339
+    [quote 27162138 2016 "GC B cell selection is thought to occur at the centrocyte state in the light zone where the majority of antigen is located, whereas somatic hypermutation and mitosis occur in centroblasts (Allen et al., 2007; Victora et al., 2010; Calado et al., 2012; Dominguez-Sola et al., 2012)." "mouse" (some Taxa.mouse),
+     quote 38261619 2024 "We suggest that GC CCs undergoing positive selection in GCs transiently up-regulate expression of CCL3, which promotes their direct interactions with CCR5-expressing Tfr." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0009111 GO_0019886
+    [quote 42669881 2026 "LZ B cells presenting greater amounts of peptide–MHCII receive stronger refueling." "not stated",
+     quote 42875430 2026 "Centrocytes capture FDC-displayed antigens and present peptide–MHC II complexes, competing for TFH cell help to obtain survival and differentiation signals." "not stated"]])
+
+/-- centroblast: lineage, markers, functions -/
+def quoted_CL_0009112 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0009112 GO_0016446
+    [quote 11823785 2002 "SHM is characterized by a high frequency of point mutations that occur only during the centroblast stage of B-cell differentiation." "not stated",
+     quote 17723214 2007 "In the classical model, the GC dark zone contains large centroblasts that are rapidly proliferating and undergoing somatic hypermutation of their antibody variable-region genes." "not stated",
+     quote 42211521 2026 "Proliferating GC B-cells (centroblasts) undergo to somatic hypermutation due to the action of the activation induced cytidine deaminase (AICDA)." "not stated",
+     quote 42293725 2026 "In the dark zone, centroblasts proliferate extensively and experience somatic hypermutation (SHM), a tightly regulated process that generates point changes in immunoglobulin genes to enhance antibody affinity [11,12,13]." "not stated",
+     quote 42614320 2026 "Dark zone B cells (centroblasts) are highly proliferative and exhibit a high rate of somatic hypermutation to modify immunoglobulin variable regions." "not stated",
+     quote 42693308 2026 "Activated B cells that enter the GC program differentiate into centroblasts, upregulate CXCR4, localize to the dark zone, and undergo rapid proliferation and somatic hypermutation." "not stated",
+     quote 42740903 2026 "In the canonical mammalian GC reaction, B cells transition between two main states: aicdahicxcr4hicd83locd86lo centroblasts in the dark zone undergo clonal expansion and somatic hypermutation, while cxcr5hicxcr4locd83hicd86himhcIIhi centrocytes in the light zone undergo affinity selection (11, 97, 98)." "not stated"],
+   qCapableOfProcess CL_0009112 GO_0042100
+    [quote 42693308 2026 "The dark zone is mainly composed of rapidly proliferating centroblasts, whereas the light zone is enriched for centrocytes and FDCs." "not stated",
+     quote 42882397 2026 "The DZ consists of rapidly proliferating centroblasts, characterised by low surface immunoglobulin expression, absence of B-cell lymphoma 2 (BCL2), and intrinsic apoptotic susceptibility." "not stated"]])
+
+/-- T follicular regulatory cell: lineage, markers, functions -/
+def quoted_CL_0009113 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0009113 GO_0002638
+    [quote 29769249 2018 "Although PD-1 + Tfr cells expressed higher levels of CD38, CTLA-4, and GARP than PD-1 Neg Tfr cells, both potently suppressed antibody production in vitro." "human"],
+   qCapableOfProcess CL_0009113 GO_0002921
+    [quote 29769249 2018 "T follicular regulatory (Tfr) cells are a population of CD4 + T cells that express regulatory T cell markers and have been shown to suppress humoral immunity." "human"]])
+
+#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000442.1 ++ quoted_CL_0000442.2.1 ++ quoted_CL_0000442.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000576.1 ++ quoted_CL_0000576.2.1 ++ quoted_CL_0000576.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000624.1 ++ quoted_CL_0000624.2.1 ++ quoted_CL_0000624.2.2) ++ (quoted_CL_0000775.1 ++ quoted_CL_0000775.2.1 ++ quoted_CL_0000775.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000794.1 ++ quoted_CL_0000794.2.1 ++ quoted_CL_0000794.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000883.1 ++ quoted_CL_0000883.2.1 ++ quoted_CL_0000883.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0001201.1 ++ quoted_CL_0001201.2.1 ++ quoted_CL_0001201.2.2) ++ (quoted_CL_0002419.1 ++ quoted_CL_0002419.2.1 ++ quoted_CL_0002419.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2) ++ (quoted_CL_0009111.1 ++ quoted_CL_0009111.2.1 ++ quoted_CL_0009111.2.2) ++ (quoted_CL_0009112.1 ++ quoted_CL_0009112.2.1 ++ quoted_CL_0009112.2.2) ++ (quoted_CL_0009113.1 ++ quoted_CL_0009113.2.1 ++ quoted_CL_0009113.2.2)).all Statement.taxonConsistent
 
 end BioLean.Immune.CL

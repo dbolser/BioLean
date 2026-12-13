@@ -120,7 +120,7 @@ CL:0000879	meningeal macrophage	1	0	1	0	0	0	0	0	0	0	0	0	0	11591794|24078900|3723
 CL:0000880	choroid plexus macrophage	1	0	1	0	0	0	0	0	0	0	0	0	0	37232741|9550136
 CL:0000881	perivascular macrophage	2	3	0	0	0	0	0	0	0	0	0	0	0	16507898|37232741
 CL:0000882	thymic medullary macrophage	1	0	0	0	0	0	0	0	0	17	0	0	0	9048205
-CL:0000883	thymic cortical macrophage	1	0	0	0	0	0	0	0	0	11	0	0	0	9048205
+CL:0000883	thymic cortical macrophage	1	0	0	0	0	0	0	0	0	11	0	0	2	9048205
 CL:0000884	mucosa-associated lymphoid tissue macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	19906191
 CL:0000885	gut-associated lymphoid tissue macrophage	1	0	1	0	0	0	0	0	0	0	0	0	0	19906191
 CL:0000886	nasal and broncial associated lymphoid tissue macrophage	1	0	1	0	0	0	0	0	0	0	0	0	0	16048540
@@ -486,9 +486,9 @@ CL:0009069	CD8aa(II) thymocyte	1	0	0	0	0	0	0	0	0	10	0	0	0	32079746
 CL:0009081	specified double negative thymocyte (Homo sapiens)	1	0	0	0	0	0	0	0	0	10	0	0	0	32304633
 CL:0009082	committed double negative thymocyte (Homo sapiens)	1	0	0	0	0	0	0	0	0	9	0	0	0	32304633
 CL:0009083	rearranging double negative thymocyte (Homo sapiens)	1	0	0	0	0	0	0	0	0	10	0	0	0	32304633
-CL:0009111	centrocyte	1	0	0	0	0	0	0	0	0	12	0	0	0	17067937
-CL:0009112	centroblast	1	0	0	0	0	0	0	0	0	13	0	0	0	17067937
-CL:0009113	T follicular regulatory cell	1	0	0	0	0	0	0	0	0	8	0	0	0	15578096|26501424|29769249
+CL:0009111	centrocyte	1	0	0	0	0	0	0	0	0	12	0	0	3	17067937
+CL:0009112	centroblast	1	0	0	0	0	0	0	0	0	13	0	0	2	17067937
+CL:0009113	T follicular regulatory cell	1	0	0	0	0	0	0	0	0	8	0	0	2	15578096|26501424|29769249
 CL:0009114	monocytoid B cell	1	0	0	0	0	0	0	0	0	5	0	0	0	33324003
 CL:0010004	mononuclear cell of bone marrow	2	0	0	8	0	1	0	0	0	0	0	0	0	
 CL:0011018	lymphoid tissue–inducer cell	1	1	0	0	0	0	1	0	0	0	0	0	0	19029905|21601793|27935637|29454785|9354470

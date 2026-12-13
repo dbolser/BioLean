@@ -41,7 +41,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 67.1 percent: 202 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 38 in part, 33 not at all, 28 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 5 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Required facts pinned for the heading rows of 3.1 to 3.3 (53 rows, 331 facts; 3.2 and 3.3 by the merge route, G1.13b and c): the claims state 81 of 290 facts on the 46 pinned rows with claims. Of the 99 rows not whole, 98 are topic headings: 41 in 3.2 and 3.3 wait for claims written to their facts (G1.13j), 51 in 3.4 to 3.8 for facts (G1.13d to h), 6 are 3.1's pinned rows. 69.8 percent before G1.13b and c; the 8 rows lost are headings the judge had passed on content it chose itself. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 19.4 percent, set by cells: cells 112 of 576 (19.4; 93 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95 and 97 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 20.1 percent, set by cells: cells 116 of 576 (20.1; 97 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97 and 105 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 22.2 percent (genes 16 of 72); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 3 have a model. Atypical HUS lowest 57.1 percent (symptoms 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6 |
 
 ## In progress
@@ -50,7 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G1.13d, e Required facts for 3.4 and 3.5 headings (D16): Opus, delegated thread, 2026-12-13 09:0x UTC.
 - G3.12h aHUS last 9 symptoms and DGKE: Opus, delegated thread, 2026-12-13 07:4x UTC, resumed from `t3/ahus-symptom-coverage`.
 - G3.8f RA's other GO-placed genes: Opus, delegated thread, 2026-12-13 08:0x UTC, resumed from `g3.8f-ra-genes`.
-- G2.17h Functions for 7 HuBMAP-marked cells: done in PR 105 (cells 112 to 116 of 576), waiting to merge (conflicts with main).
 - G1.13j Claims for the 3.2 and 3.3 heading facts (immune rows first): Opus, delegated thread, 2026-12-13 08:4x UTC.
 
 ## Ready
@@ -159,25 +158,30 @@ Days 1 to 3:
   kind of the parent? If Dan says yes, recheck the cached Haiku-sound is_a quotes (`immune_cells-reviews/marks.tsv`)
   with that reading, for the listed child only (not the parent's is_a, Codex's PR 95 catch). Up to 11 cells. The other
   10 also lack a marker or function: DN4 thymocyte (pre-TCR, 3 reviews), the 3 CD69 double-positive subsets and
-  Gr1-high myeloid suppressor cell wait on Dan's stand-in question (Blocked).
+  Gr1-high myeloid suppressor cell waited on Dan's stand-in question: **D9 (Dan, 2026-12-13) answered it, no stand-in;
+  they need their own quotes.**
 - **G2.7 note from G2.16b and G2.16d:** sample the 49 stated quotes in `data/immunology/cell_quotes.tsv` (51 less 2
   other species). 19 are about mouse cells, 20 name no species; several state the cell's lineage only through a list of
   subsets ("divided into DN1 to DN4", "T cells are divided into alpha-beta or gamma-delta"). G2.16d's
   cytotoxic T cell quote (PMID 42953139) says "CD8 T cells", not alpha-beta, and names no species though marked human.
-- **G2.17h Papers for the functions of the 12 cells HuBMAP gave their first marker** (step out first; from G2.17g).
-  Centroblast, centrocyte, T follicular regulatory cell, monocytoid B cell, thymic medullary and cortical macrophages,
-  immature NK T cell, 5 thymocyte stages: none of their CL definitions states a function, and GO, GO-CAM and MGI give
-  none (G2.17). Known candidates: somatic hypermutation (centroblast), germinal centre selection (centrocyte),
-  suppression of the germinal centre response (T follicular regulatory cell), phagocytosis of apoptotic thymocytes
-  (thymic macrophages). The 5 thymocyte stages have only development (beta selection), so they wait on G2.17f. Ask
-  Dan first about the parent stand-in (G2.17e): T follicular regulatory cell would take regulatory T cell's function.
-  Otherwise use `link_evidence.py`'s cell mode (G2.16b): one `function` statement per cell, built as
-  `scripts/immunology/cell_quotes.py` does. Up to 7 cells.
+- **G2.17k Thymic medullary macrophage and immature NK T cell, reviews round** (small; from G2.17h). Their candidate
+  functions (`cell_function_candidates.tsv`) found no confirmed quote: medullary macrophage none at all (papers say
+  "thymic macrophages" or "cortical macrophages"), immature NK T cell one, failed because "this secretion was by
+  immature NKT cells" (PMID 22941735) does not itself name IL-4. Rerun their 2 statements with `query_filter`
+  PUB_TYPE:review and `--max-papers 48`, as G2.16d did. Up to 2 cells.
+- **G2.17l Monocytoid B cell has no candidate function** (step out; from G2.17h). Reviews call it a likely (atypical)
+  memory B cell (PMID 37080839) and state no function; D9 rules out marginal zone B cell's. Leave it unless a review
+  names one.
+- **G2.7 note from G2.17h:** 19 candidate-function quotes count (a rat one is left out); 14 name no species, mostly review sentences (many 2026 PMIDs
+  42xxxxxx). Centrocyte's PMID 42669881 says "LZ B cells", not centrocytes by name; thymic cortical macrophage's PMID
+  40666538 says "macrophages ... in the cortex" with the thymus only from context. Centroblast quotes are about
+  centroblasts in general, while CL defines centroblast in the lymph node (tonsil centroblast is its own term; PMID
+  8006591, on tonsil Bm3 cells, was rejected under D9).
 - **G2.17j T1 B cell and tonsil centroblast** (decision; from G2.17d). T1 B cell's papers call the cells "recent bone
   marrow emigrants", which Haiku and Opus read as origin, not migration as a function: no sound quote in 24 papers.
   Tonsil centroblast's 3 Haiku-sound quotes are about centroblasts or dark-zone B cells in general; Opus rejected all
   as a broader population. Both fall to the parent stand-in question (G2.17e): centroblast's somatic hypermutation
-  would cover tonsil centroblast at once.
+  would cover tonsil centroblast at once. **D9 (Dan, 2026-12-13): no stand-in; tonsil centroblast needs its own quote.**
 - **G2.7 note from G2.17d:** CD8 CD25 Treg rests on one human paper about FOXP3-edited CD8 T cells (CD8 EngTreg,
   PMID 43105717): are engineered cells the CL cell? Mature cDC's human quote says "mature CD208+ DCs" (PMID 41410751),
   not conventional DCs by name. Splenic marginal zone macrophage's PMID 3888828 is mouse by its antibody (ER-TR9), not
@@ -185,7 +189,8 @@ Days 1 to 3:
 - **G2.17e The other 160 cells have no function in their definition** (step out first; from G2.17b). Rule 4 is spent
   for them (G2.17, G2.17b). Most are marker-defined subsets (CD38-positive naive B cell, DN2b thymocyte). Before any
   search, ask Dan whether a marker-defined subset may take its parent's function (the is_a question under Blocked): it
-  would cover most of the 160 at once.
+  would cover most of the 160 at once. **D9 (Dan, 2026-12-13) answered it: no stand-in from a parent or child; each
+  cell needs its own quote.** G2.17h's candidate route (hand-pinned GO process, cell-mode search) is the way in.
 - **G2.17f Is "X cell differentiation" a function of X?** (tiny decision; from G2.17c). It would add immature B
   cell and mature conventional dendritic cell (share 83 to 85, human papers). go-plus says differentiation results in
   the features of X, so X is the product; G2.17c leaves these out. Only worth it with a precursor-to-cell link instead.
@@ -523,6 +528,16 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-13 pull request 105 (G2.17h, Opus 5.5): papers for candidate functions of the cells HuBMAP gave their
+  first marker. **Cells share 112 to 116 of 576 (19.4 to 20.1 percent; 93 to 97 without mouse evidence); G2 moves
+  with it.** Centroblast (somatic hypermutation, B cell proliferation), centrocyte (B cell selection, MHC class II
+  presentation), T follicular regulatory cell (suppresses humoral immunity and antibody production; its own quotes,
+  no regulatory T cell stand-in, D9) and thymic cortical macrophage (apoptotic cell clearance). New hand-pinned
+  `cell_function_candidates.tsv` (GO processes from review text) and `cell_quotes.py candidates`; `import_cl.py`
+  accepts a quoted function that is a pinned candidate. 6 statements: Haiku 23 sound of 28, Opus kept 21, 1 rejected
+  on reading (tonsil centroblasts, D9), 1 rat left out: 19 count. Medullary macrophage and immature NK T cell got none (G2.17k);
+  monocytoid B cell has no candidate (G2.17l); 5 thymocyte stages wait on G2.17f.
 
 - 2026-12-13 pull request 102 (D-tasks i, Opus 5.5): **Dan's checklist rules D3, D4, D6, D12, D13 as named filters in
   `build_disease_data.py`; the manifest lists every drop.** Parkinson's symptoms 124 to 58 (by term: dropping rows would
