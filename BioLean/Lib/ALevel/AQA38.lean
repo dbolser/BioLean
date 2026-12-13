@@ -1447,5 +1447,2261 @@ def aqa_3_8_4_3_1_e : Statement where
   text := "The probability that two individuals have the same VNTRs is very low"
   claim := .rel ⟨.ro, 53, false⟩ e_BLN_vntr_match_probability e_BLN_very_low
   evidence := []
+/-- A gene mutation is a change in the base sequence of DNA -/
+def aqa_3_8_1_5_f1 : Statement where
+  id := "aqa-3.8.1-5.f1"
+  text := "A gene mutation is a change in the base sequence of DNA"
+  claim := .quant .most (.rel Rel.isA e_BLN_gene_mutation e_BLN_dna_sequence_change)
+  evidence := []
+/-- Some gene mutations change the amino acid sequence of the polypeptide the gene codes for -/
+def aqa_3_8_1_5_f2 : Statement where
+  id := "aqa-3.8.1-5.f2"
+  text := "Some gene mutations change the amino acid sequence of the polypeptide the gene codes for"
+  claim := .quant .some (.effect e_BLN_gene_mutation .pos (.process e_BLN_aa_sequence_change))
+  evidence := []
+/-- A substitution in a coding sequence is a base substitution -/
+def aqa_3_8_1_5_f3 : Statement where
+  id := "aqa-3.8.1-5.f3"
+  text := "A substitution in a coding sequence is a base substitution"
+  claim := .rel Rel.isA e_BLN_coding_substitution e_BLN_base_substitution
+  evidence := []
+/-- A substitution of one base in a coding sequence changes only one codon -/
+def aqa_3_8_1_5_f4 : Statement where
+  id := "aqa-3.8.1-5.f4"
+  text := "A substitution of one base in a coding sequence changes only one codon"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_coding_substitution e_BLN_single_codon_change
+  evidence := []
+/-- Some coding substitutions leave the amino acid unchanged -/
+def aqa_3_8_1_5_f5 : Statement where
+  id := "aqa-3.8.1-5.f5"
+  text := "Some coding substitutions leave the amino acid unchanged"
+  claim := .quant .some (.rel Rel.isA e_BLN_coding_substitution e_BLN_silent_mutation)
+  evidence := []
+/-- A substitution giving a different amino acid is a coding substitution -/
+def aqa_3_8_1_5_f8 : Statement where
+  id := "aqa-3.8.1-5.f8"
+  text := "A substitution giving a different amino acid is a coding substitution"
+  claim := .rel Rel.isA e_BLN_missense_substitution e_BLN_coding_substitution
+  evidence := []
+/-- Some coding substitutions give a codon for a different amino acid -/
+def aqa_3_8_1_5_f9 : Statement where
+  id := "aqa-3.8.1-5.f9"
+  text := "Some coding substitutions give a codon for a different amino acid"
+  claim := .quant .some (.rel Rel.isA e_BLN_coding_substitution e_BLN_missense_substitution)
+  evidence := []
+/-- Such a substitution changes the amino acid sequence -/
+def aqa_3_8_1_5_f10 : Statement where
+  id := "aqa-3.8.1-5.f10"
+  text := "Such a substitution changes the amino acid sequence"
+  claim := .effect e_BLN_missense_substitution .pos (.process e_BLN_aa_sequence_change)
+  evidence := []
+/-- Such a substitution can change the tertiary structure -/
+def aqa_3_8_1_5_f11 : Statement where
+  id := "aqa-3.8.1-5.f11"
+  text := "Such a substitution can change the tertiary structure"
+  claim := .quant .some (.effect e_BLN_missense_substitution .pos (.phenotype e_BLN_tertiary_change))
+  evidence := []
+/-- Such a substitution can change the function of the polypeptide -/
+def aqa_3_8_1_5_f12 : Statement where
+  id := "aqa-3.8.1-5.f12"
+  text := "Such a substitution can change the function of the polypeptide"
+  claim := .quant .some (.effect e_BLN_missense_substitution .pos (.phenotype e_BLN_polypeptide_function_change))
+  evidence := []
+/-- A substitution giving a stop codon is a coding substitution -/
+def aqa_3_8_1_5_f13 : Statement where
+  id := "aqa-3.8.1-5.f13"
+  text := "A substitution giving a stop codon is a coding substitution"
+  claim := .rel Rel.isA e_BLN_nonsense_substitution e_BLN_coding_substitution
+  evidence := []
+/-- Some coding substitutions give a stop codon -/
+def aqa_3_8_1_5_f14 : Statement where
+  id := "aqa-3.8.1-5.f14"
+  text := "Some coding substitutions give a stop codon"
+  claim := .quant .some (.rel Rel.isA e_BLN_coding_substitution e_BLN_nonsense_substitution)
+  evidence := []
+/-- Such a substitution produces a stop codon -/
+def aqa_3_8_1_5_f15 : Statement where
+  id := "aqa-3.8.1-5.f15"
+  text := "Such a substitution produces a stop codon"
+  claim := .rel Rel.hasOutput e_BLN_nonsense_substitution e_SO_0000319
+  evidence := []
+/-- Such a substitution makes translation end early -/
+def aqa_3_8_1_5_f16 : Statement where
+  id := "aqa-3.8.1-5.f16"
+  text := "Such a substitution makes translation end early"
+  claim := .effect e_BLN_nonsense_substitution .pos (.process e_BLN_early_termination)
+  evidence := []
+/-- Early termination is termination of translation -/
+def aqa_3_8_1_5_f17 : Statement where
+  id := "aqa-3.8.1-5.f17"
+  text := "Early termination is termination of translation"
+  claim := .rel Rel.isA e_BLN_early_termination e_GO_0006415
+  evidence := []
+/-- Early termination gives a shortened polypeptide -/
+def aqa_3_8_1_5_f18 : Statement where
+  id := "aqa-3.8.1-5.f18"
+  text := "Early termination gives a shortened polypeptide"
+  claim := .rel Rel.hasOutput e_BLN_early_termination e_BLN_truncated_polypeptide
+  evidence := []
+/-- Most shortened polypeptides do not function -/
+def aqa_3_8_1_5_f19 : Statement where
+  id := "aqa-3.8.1-5.f19"
+  text := "Most shortened polypeptides do not function"
+  claim := .quant .most (.notRel Rel.isA e_BLN_truncated_polypeptide e_BLN_functional_protein)
+  evidence := []
+/-- Adding or deleting a number of bases not a multiple of three is a gene mutation -/
+def aqa_3_8_1_5_f20 : Statement where
+  id := "aqa-3.8.1-5.f20"
+  text := "Adding or deleting a number of bases not a multiple of three is a gene mutation"
+  claim := .rel Rel.isA e_BLN_addition_or_deletion_in_coding_dna_length_not_divisible_by_three e_BLN_gene_mutation
+  evidence := []
+/-- Such an addition or deletion causes a frame shift -/
+def aqa_3_8_1_5_f21 : Statement where
+  id := "aqa-3.8.1-5.f21"
+  text := "Such an addition or deletion causes a frame shift"
+  claim := .effect e_BLN_addition_or_deletion_in_coding_dna_length_not_divisible_by_three .pos (.process e_BLN_frame_shift)
+  evidence := []
+/-- A frame shift changes every codon after the mutation -/
+def aqa_3_8_1_5_f22 : Statement where
+  id := "aqa-3.8.1-5.f22"
+  text := "A frame shift changes every codon after the mutation"
+  claim := .quant .most (.effect e_BLN_frame_shift .pos (.phenotype e_BLN_downstream_codon_change))
+  evidence := []
+/-- A frame shift changes many amino acids after the mutation -/
+def aqa_3_8_1_5_f23 : Statement where
+  id := "aqa-3.8.1-5.f23"
+  text := "A frame shift changes many amino acids after the mutation"
+  claim := .quant .most (.effect e_BLN_frame_shift .pos (.phenotype e_BLN_downstream_aa_change))
+  evidence := []
+/-- A frame shift usually changes the tertiary structure -/
+def aqa_3_8_1_5_f24 : Statement where
+  id := "aqa-3.8.1-5.f24"
+  text := "A frame shift usually changes the tertiary structure"
+  claim := .quant .most (.effect e_BLN_frame_shift .pos (.phenotype e_BLN_tertiary_change))
+  evidence := []
+/-- Most polypeptides from a frame-shifted gene do not function -/
+def aqa_3_8_1_5_f25 : Statement where
+  id := "aqa-3.8.1-5.f25"
+  text := "Most polypeptides from a frame-shifted gene do not function"
+  claim := .quant .most (.notRel Rel.isA e_BLN_frameshift_polypeptide e_BLN_functional_protein)
+  evidence := []
+/-- base_duplication changes the base sequence -/
+def aqa_3_8_1_5_f26 : Statement where
+  id := "aqa-3.8.1-5.f26"
+  text := "base_duplication changes the base sequence"
+  claim := .quant .most (.rel Rel.isA e_BLN_base_duplication e_BLN_dna_sequence_change)
+  evidence := []
+/-- base_duplication can change the amino acid sequence -/
+def aqa_3_8_1_5_f27 : Statement where
+  id := "aqa-3.8.1-5.f27"
+  text := "base_duplication can change the amino acid sequence"
+  claim := .quant .some (.effect e_BLN_base_duplication .pos (.process e_BLN_aa_sequence_change))
+  evidence := []
+/-- base_inversion changes the base sequence -/
+def aqa_3_8_1_5_f28 : Statement where
+  id := "aqa-3.8.1-5.f28"
+  text := "base_inversion changes the base sequence"
+  claim := .quant .most (.rel Rel.isA e_BLN_base_inversion e_BLN_dna_sequence_change)
+  evidence := []
+/-- base_inversion can change the amino acid sequence -/
+def aqa_3_8_1_5_f29 : Statement where
+  id := "aqa-3.8.1-5.f29"
+  text := "base_inversion can change the amino acid sequence"
+  claim := .quant .some (.effect e_BLN_base_inversion .pos (.process e_BLN_aa_sequence_change))
+  evidence := []
+/-- base_translocation changes the base sequence -/
+def aqa_3_8_1_5_f30 : Statement where
+  id := "aqa-3.8.1-5.f30"
+  text := "base_translocation changes the base sequence"
+  claim := .quant .most (.rel Rel.isA e_BLN_base_translocation e_BLN_dna_sequence_change)
+  evidence := []
+/-- base_translocation can change the amino acid sequence -/
+def aqa_3_8_1_5_f31 : Statement where
+  id := "aqa-3.8.1-5.f31"
+  text := "base_translocation can change the amino acid sequence"
+  claim := .quant .some (.effect e_BLN_base_translocation .pos (.process e_BLN_aa_sequence_change))
+  evidence := []
+/-- A unipotent stem cell can differentiate -/
+def aqa_3_8_2_1_6_f1 : Statement where
+  id := "aqa-3.8.2.1-6.f1"
+  text := "A unipotent stem cell can differentiate"
+  claim := .rel Rel.capableOf e_CL_0000035 e_GO_0030154
+  evidence := []
+/-- Most unipotent stem cells sit in a tissue -/
+def aqa_3_8_2_1_6_f2 : Statement where
+  id := "aqa-3.8.2.1-6.f2"
+  text := "Most unipotent stem cells sit in a tissue"
+  claim := .quant .most (.rel Rel.locatedIn e_CL_0000035 e_UBERON_0000479)
+  evidence := []
+/-- Most unipotent stem cells replace cells of their own tissue -/
+def aqa_3_8_2_1_6_f3 : Statement where
+  id := "aqa-3.8.2.1-6.f3"
+  text := "Most unipotent stem cells replace cells of their own tissue"
+  claim := .quant .most (.rel Rel.capableOf e_CL_0000035 e_BLN_same_tissue_renewal)
+  evidence := []
+/-- A cardiomyocyte is a muscle cell -/
+def aqa_3_8_2_1_6_f4 : Statement where
+  id := "aqa-3.8.2.1-6.f4"
+  text := "A cardiomyocyte is a muscle cell"
+  claim := .rel Rel.isA e_CL_0000746 e_CL_0000187
+  evidence := []
+/-- A cardiomyocyte is part of the heart -/
+def aqa_3_8_2_1_6_f5 : Statement where
+  id := "aqa-3.8.2.1-6.f5"
+  text := "A cardiomyocyte is part of the heart"
+  claim := .rel Rel.partOf e_CL_0000746 e_UBERON_0000948
+  evidence := []
+/-- A unipotent stem cell of the heart is a unipotent stem cell -/
+def aqa_3_8_2_1_6_f6 : Statement where
+  id := "aqa-3.8.2.1-6.f6"
+  text := "A unipotent stem cell of the heart is a unipotent stem cell"
+  claim := .rel Rel.isA e_BLN_cardiac_unipotent_cell e_CL_0000035
+  evidence := []
+/-- It is in the heart -/
+def aqa_3_8_2_1_6_f7 : Statement where
+  id := "aqa-3.8.2.1-6.f7"
+  text := "It is in the heart"
+  claim := .rel Rel.locatedIn e_BLN_cardiac_unipotent_cell e_UBERON_0000948
+  evidence := []
+/-- Some heart unipotent cells can become cardiomyocytes -/
+def aqa_3_8_2_1_6_f8 : Statement where
+  id := "aqa-3.8.2.1-6.f8"
+  text := "Some heart unipotent cells can become cardiomyocytes"
+  claim := .quant .some (.rel ⟨.ro, 2387, false⟩ e_BLN_cardiac_unipotent_cell e_CL_0000746)
+  evidence := []
+/-- Some can replace old cardiomyocytes in adult life -/
+def aqa_3_8_2_1_6_f9 : Statement where
+  id := "aqa-3.8.2.1-6.f9"
+  text := "Some can replace old cardiomyocytes in adult life"
+  claim := .quant .some (.rel Rel.capableOf e_BLN_cardiac_unipotent_cell e_BLN_cardiomyocyte_renewal)
+  evidence := []
+/-- Cardiomyocyte replacement is slow -/
+def aqa_3_8_2_1_6_f10 : Statement where
+  id := "aqa-3.8.2.1-6.f10"
+  text := "Cardiomyocyte replacement is slow"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_cardiomyocyte_renewal e_BLN_slow_rate
+  evidence := []
+/-- Expressing only some genes makes only some proteins -/
+def aqa_3_8_2_1_6_f11 : Statement where
+  id := "aqa-3.8.2.1-6.f11"
+  text := "Expressing only some genes makes only some proteins"
+  claim := .effect e_BLN_selective_expression .pos (.process e_BLN_selective_protein_synthesis)
+  evidence := []
+/-- Some epigenetic regulation acts by histone acetylation -/
+def aqa_3_8_2_2_2_f1 : Statement where
+  id := "aqa-3.8.2.2-2.f1"
+  text := "Some epigenetic regulation acts by histone acetylation"
+  claim := .quant .some (.rel Rel.hasPart e_GO_0040029 e_BLN_histone_acetylation)
+  evidence := []
+/-- The epigenome is made of chemical tags -/
+def aqa_3_8_2_2_2_f2 : Statement where
+  id := "aqa-3.8.2.2-2.f2"
+  text := "The epigenome is made of chemical tags"
+  claim := .rel ⟨.ro, 2473, false⟩ e_BLN_epigenome e_BLN_epigenetic_tag
+  evidence := []
+/-- Some methyl groups are epigenetic tags -/
+def aqa_3_8_2_2_2_f3 : Statement where
+  id := "aqa-3.8.2.2-2.f3"
+  text := "Some methyl groups are epigenetic tags"
+  claim := .quant .some (.rel Rel.isA e_BLN_methyl_group e_BLN_epigenetic_tag)
+  evidence := []
+/-- Some acetyl groups are epigenetic tags -/
+def aqa_3_8_2_2_2_f4 : Statement where
+  id := "aqa-3.8.2.2-2.f4"
+  text := "Some acetyl groups are epigenetic tags"
+  claim := .quant .some (.rel Rel.isA e_CHEBI_40574 e_BLN_epigenetic_tag)
+  evidence := []
+/-- Some tags are bonded to DNA -/
+def aqa_3_8_2_2_2_f5 : Statement where
+  id := "aqa-3.8.2.2-2.f5"
+  text := "Some tags are bonded to DNA"
+  claim := .quant .some (.rel ⟨.ro, 20338, false⟩ e_BLN_epigenetic_tag e_CHEBI_16991)
+  evidence := []
+/-- Some tags are bonded to histones -/
+def aqa_3_8_2_2_2_f6 : Statement where
+  id := "aqa-3.8.2.2-2.f6"
+  text := "Some tags are bonded to histones"
+  claim := .quant .some (.rel ⟨.ro, 20338, false⟩ e_BLN_epigenetic_tag e_PR_000041244)
+  evidence := []
+/-- dietary_change can change DNA methylation -/
+def aqa_3_8_2_2_2_f7 : Statement where
+  id := "aqa-3.8.2.2-2.f7"
+  text := "dietary_change can change DNA methylation"
+  claim := .quant .some (.effect e_BLN_dietary_change .pos (.process e_BLN_dna_methylation))
+  evidence := []
+/-- dietary_change can change histone acetylation -/
+def aqa_3_8_2_2_2_f8 : Statement where
+  id := "aqa-3.8.2.2-2.f8"
+  text := "dietary_change can change histone acetylation"
+  claim := .quant .some (.effect e_BLN_dietary_change .pos (.process e_BLN_histone_deacetylation))
+  evidence := []
+/-- dietary_change can drive epigenetic regulation -/
+def aqa_3_8_2_2_2_f9 : Statement where
+  id := "aqa-3.8.2.2-2.f9"
+  text := "dietary_change can drive epigenetic regulation"
+  claim := .quant .some (.effect e_BLN_dietary_change .pos (.process e_GO_0040029))
+  evidence := []
+/-- dietary_change can lower gene expression through DNA methylation -/
+def aqa_3_8_2_2_2_f10 : Statement where
+  id := "aqa-3.8.2.2-2.f10"
+  text := "dietary_change can lower gene expression through DNA methylation"
+  claim := .quant .some (.mediatedBy e_BLN_dietary_change .neg (.process e_GO_0010467) (.process e_BLN_dna_methylation))
+  evidence := []
+/-- stress_exposure can change DNA methylation -/
+def aqa_3_8_2_2_2_f11 : Statement where
+  id := "aqa-3.8.2.2-2.f11"
+  text := "stress_exposure can change DNA methylation"
+  claim := .quant .some (.effect e_BLN_stress_exposure .pos (.process e_BLN_dna_methylation))
+  evidence := []
+/-- stress_exposure can change histone acetylation -/
+def aqa_3_8_2_2_2_f12 : Statement where
+  id := "aqa-3.8.2.2-2.f12"
+  text := "stress_exposure can change histone acetylation"
+  claim := .quant .some (.effect e_BLN_stress_exposure .pos (.process e_BLN_histone_deacetylation))
+  evidence := []
+/-- stress_exposure can drive epigenetic regulation -/
+def aqa_3_8_2_2_2_f13 : Statement where
+  id := "aqa-3.8.2.2-2.f13"
+  text := "stress_exposure can drive epigenetic regulation"
+  claim := .quant .some (.effect e_BLN_stress_exposure .pos (.process e_GO_0040029))
+  evidence := []
+/-- stress_exposure can lower gene expression through DNA methylation -/
+def aqa_3_8_2_2_2_f14 : Statement where
+  id := "aqa-3.8.2.2-2.f14"
+  text := "stress_exposure can lower gene expression through DNA methylation"
+  claim := .quant .some (.mediatedBy e_BLN_stress_exposure .neg (.process e_GO_0010467) (.process e_BLN_dna_methylation))
+  evidence := []
+/-- Promoter methylation is DNA methylation -/
+def aqa_3_8_2_2_2_f15 : Statement where
+  id := "aqa-3.8.2.2-2.f15"
+  text := "Promoter methylation is DNA methylation"
+  claim := .rel Rel.isA e_BLN_promoter_methylation e_BLN_dna_methylation
+  evidence := []
+/-- Promoter methylation acts on cytosine bases -/
+def aqa_3_8_2_2_2_f16 : Statement where
+  id := "aqa-3.8.2.2-2.f16"
+  text := "Promoter methylation acts on cytosine bases"
+  claim := .rel Rel.hasInput e_BLN_promoter_methylation e_CHEBI_16040
+  evidence := []
+/-- Promoter methylation acts on a promoter -/
+def aqa_3_8_2_2_2_f17 : Statement where
+  id := "aqa-3.8.2.2-2.f17"
+  text := "Promoter methylation acts on a promoter"
+  claim := .rel Rel.hasInput e_BLN_promoter_methylation e_SO_0000167
+  evidence := []
+/-- Promoter methylation usually stops transcription factors binding -/
+def aqa_3_8_2_2_2_f18 : Statement where
+  id := "aqa-3.8.2.2-2.f18"
+  text := "Promoter methylation usually stops transcription factors binding"
+  claim := .quant .most (.effect e_BLN_promoter_methylation .neg (.process e_BLN_tf_promoter_binding))
+  evidence := []
+/-- so the gene is not transcribed -/
+def aqa_3_8_2_2_2_f19 : Statement where
+  id := "aqa-3.8.2.2-2.f19"
+  text := "so the gene is not transcribed"
+  claim := .quant .most (.mediatedBy e_BLN_promoter_methylation .neg (.process e_GO_0006351) (.process e_BLN_tf_promoter_binding))
+  evidence := []
+/-- Histones are positively charged -/
+def aqa_3_8_2_2_2_f20 : Statement where
+  id := "aqa-3.8.2.2-2.f20"
+  text := "Histones are positively charged"
+  claim := .rel ⟨.ro, 53, false⟩ e_PR_000041244 e_BLN_positively_charged
+  evidence := []
+/-- DNA in a eukaryotic cell is mostly wound around histones -/
+def aqa_3_8_2_2_2_f21 : Statement where
+  id := "aqa-3.8.2.2-2.f21"
+  text := "DNA in a eukaryotic cell is mostly wound around histones"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ (e_CHEBI_16991.inCtx { cellType := e_CL_0000255 }) e_BLN_histone_wrapping)
+  evidence := []
+/-- Chromatin contains histones -/
+def aqa_3_8_2_2_2_f22 : Statement where
+  id := "aqa-3.8.2.2-2.f22"
+  text := "Chromatin contains histones"
+  claim := .rel Rel.hasPart e_GO_0000785 e_PR_000041244
+  evidence := []
+/-- Chromatin contains DNA -/
+def aqa_3_8_2_2_2_f23 : Statement where
+  id := "aqa-3.8.2.2-2.f23"
+  text := "Chromatin contains DNA"
+  claim := .rel Rel.hasPart e_GO_0000785 e_CHEBI_16991
+  evidence := []
+/-- Acetylation lowers the histone's positive charge -/
+def aqa_3_8_2_2_2_f24 : Statement where
+  id := "aqa-3.8.2.2-2.f24"
+  text := "Acetylation lowers the histone's positive charge"
+  claim := .effect e_BLN_histone_acetylation .neg (.phenotype e_BLN_histone_positive_charge)
+  evidence := []
+/-- Acetylation makes chromatin less condensed -/
+def aqa_3_8_2_2_2_f25 : Statement where
+  id := "aqa-3.8.2.2-2.f25"
+  text := "Acetylation makes chromatin less condensed"
+  claim := .quant .most (.effect e_BLN_histone_acetylation .neg (.phenotype e_BLN_chromatin_condensation))
+  evidence := []
+/-- Removing acetyl groups packs chromatin more tightly -/
+def aqa_3_8_2_2_2_f26 : Statement where
+  id := "aqa-3.8.2.2-2.f26"
+  text := "Removing acetyl groups packs chromatin more tightly"
+  claim := .quant .most (.effect e_BLN_histone_deacetylation .pos (.phenotype e_BLN_chromatin_condensation))
+  evidence := []
+/-- so transcription factors and RNA polymerase cannot reach the DNA -/
+def aqa_3_8_2_2_2_f27 : Statement where
+  id := "aqa-3.8.2.2-2.f27"
+  text := "so transcription factors and RNA polymerase cannot reach the DNA"
+  claim := .quant .most (.effect e_BLN_histone_deacetylation .neg (.process e_BLN_tf_dna_access))
+  evidence := []
+/-- so the gene is not transcribed -/
+def aqa_3_8_2_2_2_f28 : Statement where
+  id := "aqa-3.8.2.2-2.f28"
+  text := "so the gene is not transcribed"
+  claim := .quant .most (.mediatedBy e_BLN_histone_deacetylation .neg (.process e_GO_0006351) (.process e_BLN_tf_dna_access))
+  evidence := []
+/-- Some tags pass to daughter cells -/
+def aqa_3_8_2_2_2_f29 : Statement where
+  id := "aqa-3.8.2.2-2.f29"
+  text := "Some tags pass to daughter cells"
+  claim := .quant .some (.rel ⟨.ro, 56, false⟩ e_BLN_epigenetic_tag e_BLN_tag_cell_inheritance)
+  evidence := []
+/-- This happens during cell division -/
+def aqa_3_8_2_2_2_f30 : Statement where
+  id := "aqa-3.8.2.2-2.f30"
+  text := "This happens during cell division"
+  claim := .rel Rel.happensDuring e_BLN_tag_cell_inheritance e_GO_0051301
+  evidence := []
+/-- Some tags pass from parents to offspring -/
+def aqa_3_8_2_2_2_f31 : Statement where
+  id := "aqa-3.8.2.2-2.f31"
+  text := "Some tags pass from parents to offspring"
+  claim := .quant .some (.rel ⟨.ro, 56, false⟩ e_BLN_epigenetic_tag e_BLN_tag_transgenerational)
+  evidence := []
+/-- An epigenetic change alters gene expression -/
+def aqa_3_8_2_2_4_f1 : Statement where
+  id := "aqa-3.8.2.2-4.f1"
+  text := "An epigenetic change alters gene expression"
+  claim := .rel ⟨.ro, 2211, false⟩ e_BLN_epigenetic_change e_GO_0010467
+  evidence := []
+/-- An epigenetic change leaves the DNA base sequence unchanged -/
+def aqa_3_8_2_2_4_f2 : Statement where
+  id := "aqa-3.8.2.2-4.f2"
+  text := "An epigenetic change leaves the DNA base sequence unchanged"
+  claim := .noEffect e_BLN_epigenetic_change (.phenotype e_BLN_base_sequence)
+  evidence := []
+/-- An abnormal epigenetic change is an epigenetic change -/
+def aqa_3_8_2_2_4_f3 : Statement where
+  id := "aqa-3.8.2.2-4.f3"
+  text := "An abnormal epigenetic change is an epigenetic change"
+  claim := .rel Rel.isA e_BLN_abnormal_epigenetic_change e_BLN_epigenetic_change
+  evidence := []
+/-- Some abnormal epigenetic changes cause disease -/
+def aqa_3_8_2_2_4_f4 : Statement where
+  id := "aqa-3.8.2.2-4.f4"
+  text := "Some abnormal epigenetic changes cause disease"
+  claim := .quant .some (.effect e_BLN_abnormal_epigenetic_change .pos (.disease e_MONDO_0000001))
+  evidence := []
+/-- Some abnormal epigenetic changes cause cancer -/
+def aqa_3_8_2_2_4_f5 : Statement where
+  id := "aqa-3.8.2.2-4.f5"
+  text := "Some abnormal epigenetic changes cause cancer"
+  claim := .quant .some (.effect e_BLN_abnormal_epigenetic_change .pos (.disease e_MONDO_0004992))
+  evidence := []
+/-- The added methylation acts on a tumour suppressor gene -/
+def aqa_3_8_2_2_4_f6 : Statement where
+  id := "aqa-3.8.2.2-4.f6"
+  text := "The added methylation acts on a tumour suppressor gene"
+  claim := .rel Rel.hasInput e_BLN_tsg_hypermethylation e_BLN_tumour_suppressor_gene
+  evidence := []
+/-- Raised methylation of a tumour suppressor gene is an abnormal epigenetic change -/
+def aqa_3_8_2_2_4_f7 : Statement where
+  id := "aqa-3.8.2.2-4.f7"
+  text := "Raised methylation of a tumour suppressor gene is an abnormal epigenetic change"
+  claim := .rel Rel.isA e_BLN_tsg_hypermethylation e_BLN_abnormal_epigenetic_change
+  evidence := []
+/-- Raised methylation of a tumour suppressor gene switches off its transcription -/
+def aqa_3_8_2_2_4_f8 : Statement where
+  id := "aqa-3.8.2.2-4.f8"
+  text := "Raised methylation of a tumour suppressor gene switches off its transcription"
+  claim := .effect e_BLN_tsg_hypermethylation .neg (.process e_BLN_tsg_transcription)
+  evidence := []
+/-- Raised methylation of a tumour suppressor gene switches the gene off -/
+def aqa_3_8_2_2_4_f9 : Statement where
+  id := "aqa-3.8.2.2-4.f9"
+  text := "Raised methylation of a tumour suppressor gene switches the gene off"
+  claim := .effect e_BLN_tsg_hypermethylation .neg (.process e_BLN_tsg_expression)
+  evidence := []
+/-- Raised methylation of a tumour suppressor gene stops it slowing cell division -/
+def aqa_3_8_2_2_4_f10 : Statement where
+  id := "aqa-3.8.2.2-4.f10"
+  text := "Raised methylation of a tumour suppressor gene stops it slowing cell division"
+  claim := .quant .most (.effect e_BLN_tsg_hypermethylation .neg (.process e_BLN_cell_division_slowing))
+  evidence := []
+/-- Raised methylation of a tumour suppressor gene can let cells divide without control -/
+def aqa_3_8_2_2_4_f11 : Statement where
+  id := "aqa-3.8.2.2-4.f11"
+  text := "Raised methylation of a tumour suppressor gene can let cells divide without control"
+  claim := .quant .some (.effect e_BLN_tsg_hypermethylation .pos (.process e_BLN_uncontrolled_division))
+  evidence := []
+/-- Raised methylation of a tumour suppressor gene can lead to a tumour -/
+def aqa_3_8_2_2_4_f12 : Statement where
+  id := "aqa-3.8.2.2-4.f12"
+  text := "Raised methylation of a tumour suppressor gene can lead to a tumour"
+  claim := .quant .some (.effect e_BLN_tsg_hypermethylation .pos (.disease e_MONDO_0005070))
+  evidence := []
+/-- Expression of a tumour suppressor gene slows cell division -/
+def aqa_3_8_2_2_4_f13 : Statement where
+  id := "aqa-3.8.2.2-4.f13"
+  text := "Expression of a tumour suppressor gene slows cell division"
+  claim := .quant .most (.effect e_BLN_tsg_expression .pos (.process e_BLN_cell_division_slowing))
+  evidence := []
+/-- The lowered methylation acts on a proto-oncogene -/
+def aqa_3_8_2_2_4_f14 : Statement where
+  id := "aqa-3.8.2.2-4.f14"
+  text := "The lowered methylation acts on a proto-oncogene"
+  claim := .rel Rel.hasInput e_BLN_po_hypomethylation e_BLN_proto_oncogene
+  evidence := []
+/-- Lowered methylation of a proto-oncogene is an abnormal epigenetic change -/
+def aqa_3_8_2_2_4_f15 : Statement where
+  id := "aqa-3.8.2.2-4.f15"
+  text := "Lowered methylation of a proto-oncogene is an abnormal epigenetic change"
+  claim := .rel Rel.isA e_BLN_po_hypomethylation e_BLN_abnormal_epigenetic_change
+  evidence := []
+/-- Lowered methylation of a proto-oncogene raises its transcription -/
+def aqa_3_8_2_2_4_f16 : Statement where
+  id := "aqa-3.8.2.2-4.f16"
+  text := "Lowered methylation of a proto-oncogene raises its transcription"
+  claim := .quant .most (.effect e_BLN_po_hypomethylation .pos (.process e_BLN_po_transcription))
+  evidence := []
+/-- Lowered methylation can switch a proto-oncogene on at the wrong time -/
+def aqa_3_8_2_2_4_f17 : Statement where
+  id := "aqa-3.8.2.2-4.f17"
+  text := "Lowered methylation can switch a proto-oncogene on at the wrong time"
+  claim := .quant .some (.effect e_BLN_po_hypomethylation .pos (.process e_BLN_untimely_po_expression))
+  evidence := []
+/-- Lowered methylation of a proto-oncogene can make cells divide too fast -/
+def aqa_3_8_2_2_4_f18 : Statement where
+  id := "aqa-3.8.2.2-4.f18"
+  text := "Lowered methylation of a proto-oncogene can make cells divide too fast"
+  claim := .quant .some (.effect e_BLN_po_hypomethylation .pos (.phenotype e_BLN_cell_division_rate))
+  evidence := []
+/-- Lowered methylation of a proto-oncogene can cause uncontrolled cell division -/
+def aqa_3_8_2_2_4_f19 : Statement where
+  id := "aqa-3.8.2.2-4.f19"
+  text := "Lowered methylation of a proto-oncogene can cause uncontrolled cell division"
+  claim := .quant .some (.effect e_BLN_po_hypomethylation .pos (.process e_BLN_uncontrolled_division))
+  evidence := []
+/-- Lowered methylation of a proto-oncogene can lead to a tumour -/
+def aqa_3_8_2_2_4_f20 : Statement where
+  id := "aqa-3.8.2.2-4.f20"
+  text := "Lowered methylation of a proto-oncogene can lead to a tumour"
+  claim := .quant .some (.effect e_BLN_po_hypomethylation .pos (.disease e_MONDO_0005070))
+  evidence := []
+/-- Some environmental factors trigger abnormal epigenetic changes -/
+def aqa_3_8_2_2_4_f21 : Statement where
+  id := "aqa-3.8.2.2-4.f21"
+  text := "Some environmental factors trigger abnormal epigenetic changes"
+  claim := .quant .some (.effect e_BLN_environmental_change .pos (.process e_BLN_abnormal_epigenetic_change))
+  evidence := []
+/-- Diet can trigger epigenetic changes -/
+def aqa_3_8_2_2_4_f22 : Statement where
+  id := "aqa-3.8.2.2-4.f22"
+  text := "Diet can trigger epigenetic changes"
+  claim := .quant .some (.effect e_BLN_dietary_intake .pos (.process e_BLN_epigenetic_change))
+  evidence := []
+/-- Smoking can trigger epigenetic changes -/
+def aqa_3_8_2_2_4_f23 : Statement where
+  id := "aqa-3.8.2.2-4.f23"
+  text := "Smoking can trigger epigenetic changes"
+  claim := .quant .some (.effect e_BLN_tobacco_smoking .pos (.process e_BLN_epigenetic_change))
+  evidence := []
+/-- Pollutants can trigger epigenetic changes -/
+def aqa_3_8_2_2_4_f24 : Statement where
+  id := "aqa-3.8.2.2-4.f24"
+  text := "Pollutants can trigger epigenetic changes"
+  claim := .quant .some (.effect e_BLN_pollutant_exposure .pos (.process e_BLN_epigenetic_change))
+  evidence := []
+/-- Diet can raise disease risk through abnormal epigenetic changes -/
+def aqa_3_8_2_2_4_f25 : Statement where
+  id := "aqa-3.8.2.2-4.f25"
+  text := "Diet can raise disease risk through abnormal epigenetic changes"
+  claim := .quant .some (.mediatedBy e_BLN_dietary_intake .pos (.disease e_MONDO_0000001) (.process e_BLN_abnormal_epigenetic_change))
+  evidence := []
+/-- Smoking can raise disease risk through abnormal epigenetic changes -/
+def aqa_3_8_2_2_4_f26 : Statement where
+  id := "aqa-3.8.2.2-4.f26"
+  text := "Smoking can raise disease risk through abnormal epigenetic changes"
+  claim := .quant .some (.mediatedBy e_BLN_tobacco_smoking .pos (.disease e_MONDO_0000001) (.process e_BLN_abnormal_epigenetic_change))
+  evidence := []
+/-- Pollutants can raise disease risk through abnormal epigenetic changes -/
+def aqa_3_8_2_2_4_f27 : Statement where
+  id := "aqa-3.8.2.2-4.f27"
+  text := "Pollutants can raise disease risk through abnormal epigenetic changes"
+  claim := .quant .some (.mediatedBy e_BLN_pollutant_exposure .pos (.disease e_MONDO_0000001) (.process e_BLN_abnormal_epigenetic_change))
+  evidence := []
+/-- Most epigenetic changes can be reversed by drugs -/
+def aqa_3_8_2_2_4_f28 : Statement where
+  id := "aqa-3.8.2.2-4.f28"
+  text := "Most epigenetic changes can be reversed by drugs"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_epigenetic_change e_BLN_drug_reversible)
+  evidence := []
+/-- A change to the base sequence cannot be reversed by drugs -/
+def aqa_3_8_2_2_4_f29 : Statement where
+  id := "aqa-3.8.2.2-4.f29"
+  text := "A change to the base sequence cannot be reversed by drugs"
+  claim := .quant .most (.notRel ⟨.ro, 53, false⟩ e_BLN_gene_mutation e_BLN_drug_reversible)
+  evidence := []
+/-- An epigenetic drug is a drug -/
+def aqa_3_8_2_2_4_f30 : Statement where
+  id := "aqa-3.8.2.2-4.f30"
+  text := "An epigenetic drug is a drug"
+  claim := .rel Rel.isA e_BLN_epigenetic_drug e_CHEBI_23888
+  evidence := []
+/-- Some epigenetic drugs reverse abnormal epigenetic changes -/
+def aqa_3_8_2_2_4_f31 : Statement where
+  id := "aqa-3.8.2.2-4.f31"
+  text := "Some epigenetic drugs reverse abnormal epigenetic changes"
+  claim := .quant .some (.effect e_BLN_epigenetic_drug .neg (.process e_BLN_abnormal_epigenetic_change))
+  evidence := []
+/-- Some epigenetic drugs treat cancer -/
+def aqa_3_8_2_2_4_f32 : Statement where
+  id := "aqa-3.8.2.2-4.f32"
+  text := "Some epigenetic drugs treat cancer"
+  claim := .quant .some (.effect e_BLN_epigenetic_drug .neg (.disease e_MONDO_0004992))
+  evidence := []
+/-- A DNA methyltransferase inhibitor is an epigenetic drug -/
+def aqa_3_8_2_2_4_f33 : Statement where
+  id := "aqa-3.8.2.2-4.f33"
+  text := "A DNA methyltransferase inhibitor is an epigenetic drug"
+  claim := .rel Rel.isA e_BLN_dnmt_inhibitor e_BLN_epigenetic_drug
+  evidence := []
+/-- A histone deacetylase inhibitor is an epigenetic drug -/
+def aqa_3_8_2_2_4_f34 : Statement where
+  id := "aqa-3.8.2.2-4.f34"
+  text := "A histone deacetylase inhibitor is an epigenetic drug"
+  claim := .rel Rel.isA e_BLN_hdac_inhibitor e_BLN_epigenetic_drug
+  evidence := []
+/-- DNA methyltransferase adds methyl groups to DNA -/
+def aqa_3_8_2_2_4_f35 : Statement where
+  id := "aqa-3.8.2.2-4.f35"
+  text := "DNA methyltransferase adds methyl groups to DNA"
+  claim := .rel Rel.capableOf e_BLN_dna_methyltransferase e_BLN_dna_methylation
+  evidence := []
+/-- Histone deacetylase removes acetyl groups from histones -/
+def aqa_3_8_2_2_4_f36 : Statement where
+  id := "aqa-3.8.2.2-4.f36"
+  text := "Histone deacetylase removes acetyl groups from histones"
+  claim := .rel Rel.capableOf e_BLN_histone_deacetylase e_BLN_histone_deacetylation
+  evidence := []
+/-- The drug inhibits DNA methyltransferase -/
+def aqa_3_8_2_2_4_f37 : Statement where
+  id := "aqa-3.8.2.2-4.f37"
+  text := "The drug inhibits DNA methyltransferase"
+  claim := .effect e_BLN_dnmt_inhibitor .neg (.activity e_BLN_dna_methyltransferase)
+  evidence := []
+/-- The drug inhibits histone deacetylase -/
+def aqa_3_8_2_2_4_f38 : Statement where
+  id := "aqa-3.8.2.2-4.f38"
+  text := "The drug inhibits histone deacetylase"
+  claim := .effect e_BLN_hdac_inhibitor .neg (.activity e_BLN_histone_deacetylase)
+  evidence := []
+/-- DNA methyltransferase inhibitors can reactivate silenced tumour suppressor genes in cancer cells -/
+def aqa_3_8_2_2_4_f39 : Statement where
+  id := "aqa-3.8.2.2-4.f39"
+  text := "DNA methyltransferase inhibitors can reactivate silenced tumour suppressor genes in cancer cells"
+  claim := .quant .some (.effect e_BLN_dnmt_inhibitor .pos (.process (e_BLN_tsg_reactivation.inCtx { cellType := e_CL_0001064 })))
+  evidence := []
+/-- Histone deacetylase inhibitors can reactivate silenced tumour suppressor genes in cancer cells -/
+def aqa_3_8_2_2_4_f40 : Statement where
+  id := "aqa-3.8.2.2-4.f40"
+  text := "Histone deacetylase inhibitors can reactivate silenced tumour suppressor genes in cancer cells"
+  claim := .quant .some (.effect e_BLN_hdac_inhibitor .pos (.process (e_BLN_tsg_reactivation.inCtx { cellType := e_CL_0001064 })))
+  evidence := []
+/-- Untargeted epigenetic drugs also change gene expression in normal cells -/
+def aqa_3_8_2_2_4_f41 : Statement where
+  id := "aqa-3.8.2.2-4.f41"
+  text := "Untargeted epigenetic drugs also change gene expression in normal cells"
+  claim := .quant .most (.effect e_BLN_epigenetic_drug .pos (.process e_BLN_off_target_expression_change))
+  evidence := []
+/-- Targeted delivery takes the drug to cancer cells -/
+def aqa_3_8_2_2_4_f42 : Statement where
+  id := "aqa-3.8.2.2-4.f42"
+  text := "Targeted delivery takes the drug to cancer cells"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_targeted_drug_delivery e_CL_0001064
+  evidence := []
+/-- Targeting the drug at cancer cells limits changes in normal cells -/
+def aqa_3_8_2_2_4_f43 : Statement where
+  id := "aqa-3.8.2.2-4.f43"
+  text := "Targeting the drug at cancer cells limits changes in normal cells"
+  claim := .effect e_BLN_targeted_drug_delivery .neg (.process e_BLN_off_target_expression_change)
+  evidence := []
+/-- Most cancer cells have abnormal DNA methylation -/
+def aqa_3_8_2_2_4_f44 : Statement where
+  id := "aqa-3.8.2.2-4.f44"
+  text := "Most cancer cells have abnormal DNA methylation"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_CL_0001064 e_BLN_abnormal_dna_methylation)
+  evidence := []
+/-- A methylation test detects abnormal DNA methylation -/
+def aqa_3_8_2_2_4_f45 : Statement where
+  id := "aqa-3.8.2.2-4.f45"
+  text := "A methylation test detects abnormal DNA methylation"
+  claim := .rel ⟨.ro, 9006, false⟩ e_BLN_methylation_test e_BLN_abnormal_dna_methylation
+  evidence := []
+/-- Methylation tests can be used to diagnose cancer early -/
+def aqa_3_8_2_2_4_f46 : Statement where
+  id := "aqa-3.8.2.2-4.f46"
+  text := "Methylation tests can be used to diagnose cancer early"
+  claim := .quant .some (.rel Rel.partOf e_BLN_methylation_test e_BLN_early_cancer_diagnosis)
+  evidence := []
+/-- Methylation tests can be used to assess a person's cancer risk -/
+def aqa_3_8_2_2_4_f47 : Statement where
+  id := "aqa-3.8.2.2-4.f47"
+  text := "Methylation tests can be used to assess a person's cancer risk"
+  claim := .quant .some (.rel Rel.partOf e_BLN_methylation_test e_BLN_cancer_risk_assessment)
+  evidence := []
+/-- A benign tumour usually grows slowly -/
+def aqa_3_8_2_3_1_f1 : Statement where
+  id := "aqa-3.8.2.3-1.f1"
+  text := "A benign tumour usually grows slowly"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_benign_tumour e_BLN_slow_growth)
+  evidence := []
+/-- A benign tumour is made of well-differentiated cells -/
+def aqa_3_8_2_3_1_f2 : Statement where
+  id := "aqa-3.8.2.3-1.f2"
+  text := "A benign tumour is made of well-differentiated cells"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_benign_tumour e_BLN_well_differentiated_cell)
+  evidence := []
+/-- A well-differentiated tumour cell has a normal nucleus -/
+def aqa_3_8_2_3_1_f3 : Statement where
+  id := "aqa-3.8.2.3-1.f3"
+  text := "A well-differentiated tumour cell has a normal nucleus"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_well_differentiated_cell e_BLN_normal_nucleus)
+  evidence := []
+/-- A well-differentiated tumour cell looks like the tissue's normal cells -/
+def aqa_3_8_2_3_1_f4 : Statement where
+  id := "aqa-3.8.2.3-1.f4"
+  text := "A well-differentiated tumour cell looks like the tissue's normal cells"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_well_differentiated_cell e_BLN_normal_tissue_resemblance)
+  evidence := []
+/-- A benign tumour is usually enclosed in a capsule -/
+def aqa_3_8_2_3_1_f5 : Statement where
+  id := "aqa-3.8.2.3-1.f5"
+  text := "A benign tumour is usually enclosed in a capsule"
+  claim := .quant .most (.rel Rel.surroundedBy e_BLN_benign_tumour e_BLN_tumour_capsule)
+  evidence := []
+/-- A benign tumour stays in one place -/
+def aqa_3_8_2_3_1_f6 : Statement where
+  id := "aqa-3.8.2.3-1.f6"
+  text := "A benign tumour stays in one place"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_benign_tumour e_BLN_localised
+  evidence := []
+/-- A benign tumour does not spread to other parts of the body -/
+def aqa_3_8_2_3_1_f7 : Statement where
+  id := "aqa-3.8.2.3-1.f7"
+  text := "A benign tumour does not spread to other parts of the body"
+  claim := .notRel Rel.capableOf e_BLN_benign_tumour e_BLN_metastasis
+  evidence := []
+/-- A benign tumour does not invade neighbouring tissues -/
+def aqa_3_8_2_3_1_f8 : Statement where
+  id := "aqa-3.8.2.3-1.f8"
+  text := "A benign tumour does not invade neighbouring tissues"
+  claim := .notRel Rel.capableOf e_BLN_benign_tumour e_BLN_tissue_invasion
+  evidence := []
+/-- A benign tumour is usually easy to remove by surgery -/
+def aqa_3_8_2_3_1_f9 : Statement where
+  id := "aqa-3.8.2.3-1.f9"
+  text := "A benign tumour is usually easy to remove by surgery"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_benign_tumour e_BLN_surgical_removability)
+  evidence := []
+/-- A benign tumour rarely comes back after removal -/
+def aqa_3_8_2_3_1_f10 : Statement where
+  id := "aqa-3.8.2.3-1.f10"
+  text := "A benign tumour rarely comes back after removal"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_benign_tumour e_BLN_low_recurrence)
+  evidence := []
+/-- A malignant tumour is quite likely to come back after treatment -/
+def aqa_3_8_2_3_1_f31 : Statement where
+  id := "aqa-3.8.2.3-1.f31"
+  text := "A malignant tumour is quite likely to come back after treatment"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_malignant_tumour e_BLN_high_recurrence)
+  evidence := []
+/-- A benign tumour can press on nearby tissues -/
+def aqa_3_8_2_3_1_f11 : Statement where
+  id := "aqa-3.8.2.3-1.f11"
+  text := "A benign tumour can press on nearby tissues"
+  claim := .quant .some (.rel Rel.capableOf e_BLN_benign_tumour e_BLN_tissue_compression)
+  evidence := []
+/-- A malignant tumour usually grows rapidly -/
+def aqa_3_8_2_3_1_f12 : Statement where
+  id := "aqa-3.8.2.3-1.f12"
+  text := "A malignant tumour usually grows rapidly"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_malignant_tumour e_BLN_rapid_growth)
+  evidence := []
+/-- A malignant tumour has no capsule -/
+def aqa_3_8_2_3_1_f14 : Statement where
+  id := "aqa-3.8.2.3-1.f14"
+  text := "A malignant tumour has no capsule"
+  claim := .quant .most (.notRel Rel.surroundedBy e_BLN_malignant_tumour e_BLN_tumour_capsule)
+  evidence := []
+/-- A malignant tumour can invade neighbouring tissues -/
+def aqa_3_8_2_3_1_f15 : Statement where
+  id := "aqa-3.8.2.3-1.f15"
+  text := "A malignant tumour can invade neighbouring tissues"
+  claim := .rel Rel.capableOf e_BLN_malignant_tumour e_BLN_tissue_invasion
+  evidence := []
+/-- A malignant tumour is made of poorly differentiated cells -/
+def aqa_3_8_2_3_1_f16 : Statement where
+  id := "aqa-3.8.2.3-1.f16"
+  text := "A malignant tumour is made of poorly differentiated cells"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_malignant_tumour e_BLN_poorly_differentiated_cell)
+  evidence := []
+/-- Poorly differentiated tumour cells often have large irregular nuclei -/
+def aqa_3_8_2_3_1_f17 : Statement where
+  id := "aqa-3.8.2.3-1.f17"
+  text := "Poorly differentiated tumour cells often have large irregular nuclei"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_BLN_poorly_differentiated_cell e_BLN_large_irregular_nucleus)
+  evidence := []
+/-- Cancer cells often have large irregular nuclei -/
+def aqa_3_8_2_3_1_f18 : Statement where
+  id := "aqa-3.8.2.3-1.f18"
+  text := "Cancer cells often have large irregular nuclei"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_CL_0001064 e_BLN_large_irregular_nucleus)
+  evidence := []
+/-- A malignant tumour can spread to other parts of the body -/
+def aqa_3_8_2_3_1_f19 : Statement where
+  id := "aqa-3.8.2.3-1.f19"
+  text := "A malignant tumour can spread to other parts of the body"
+  claim := .quant .most (.rel Rel.capableOf e_BLN_malignant_tumour e_BLN_metastasis)
+  evidence := []
+/-- In metastasis cells break off the tumour -/
+def aqa_3_8_2_3_1_f20 : Statement where
+  id := "aqa-3.8.2.3-1.f20"
+  text := "In metastasis cells break off the tumour"
+  claim := .rel Rel.hasPart e_BLN_metastasis e_BLN_tumour_cell_detachment
+  evidence := []
+/-- In metastasis tumour cells are carried elsewhere in the body -/
+def aqa_3_8_2_3_1_f21 : Statement where
+  id := "aqa-3.8.2.3-1.f21"
+  text := "In metastasis tumour cells are carried elsewhere in the body"
+  claim := .rel Rel.hasPart e_BLN_metastasis e_BLN_tumour_cell_transport
+  evidence := []
+/-- Tumour cells can be carried in the blood -/
+def aqa_3_8_2_3_1_f22 : Statement where
+  id := "aqa-3.8.2.3-1.f22"
+  text := "Tumour cells can be carried in the blood"
+  claim := .quant .some (.rel Rel.occursIn e_BLN_tumour_cell_transport e_UBERON_0000178)
+  evidence := []
+/-- Tumour cells can be carried in the lymph -/
+def aqa_3_8_2_3_1_f23 : Statement where
+  id := "aqa-3.8.2.3-1.f23"
+  text := "Tumour cells can be carried in the lymph"
+  claim := .quant .some (.rel Rel.occursIn e_BLN_tumour_cell_transport e_UBERON_0002391)
+  evidence := []
+/-- Metastasis forms secondary tumours -/
+def aqa_3_8_2_3_1_f24 : Statement where
+  id := "aqa-3.8.2.3-1.f24"
+  text := "Metastasis forms secondary tumours"
+  claim := .rel Rel.hasOutput e_BLN_metastasis e_BLN_secondary_tumour
+  evidence := []
+/-- A secondary tumour is a malignant tumour -/
+def aqa_3_8_2_3_1_f25 : Statement where
+  id := "aqa-3.8.2.3-1.f25"
+  text := "A secondary tumour is a malignant tumour"
+  claim := .rel Rel.isA e_BLN_secondary_tumour e_BLN_malignant_tumour
+  evidence := []
+/-- A malignant tumour is a cancer -/
+def aqa_3_8_2_3_1_f26 : Statement where
+  id := "aqa-3.8.2.3-1.f26"
+  text := "A malignant tumour is a cancer"
+  claim := .rel Rel.isA e_BLN_malignant_tumour e_MONDO_0004992
+  evidence := []
+/-- Malignant tumours are often treated by surgery -/
+def aqa_3_8_2_3_1_f27 : Statement where
+  id := "aqa-3.8.2.3-1.f27"
+  text := "Malignant tumours are often treated by surgery"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_malignant_tumour_treatment e_BLN_tumour_surgery)
+  evidence := []
+/-- Malignant tumours often need chemotherapy as well -/
+def aqa_3_8_2_3_1_f28 : Statement where
+  id := "aqa-3.8.2.3-1.f28"
+  text := "Malignant tumours often need chemotherapy as well"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_malignant_tumour_treatment e_BLN_chemotherapy)
+  evidence := []
+/-- Malignant tumours often need radiotherapy as well -/
+def aqa_3_8_2_3_1_f29 : Statement where
+  id := "aqa-3.8.2.3-1.f29"
+  text := "Malignant tumours often need radiotherapy as well"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_malignant_tumour_treatment e_BLN_radiotherapy)
+  evidence := []
+/-- The treatment acts on a malignant tumour -/
+def aqa_3_8_2_3_1_f30 : Statement where
+  id := "aqa-3.8.2.3-1.f30"
+  text := "The treatment acts on a malignant tumour"
+  claim := .rel Rel.hasInput e_BLN_malignant_tumour_treatment e_BLN_malignant_tumour
+  evidence := []
+/-- A tumour suppressor gene controls cell division -/
+def aqa_3_8_2_3_2_f1 : Statement where
+  id := "aqa-3.8.2.3-2.f1"
+  text := "A tumour suppressor gene controls cell division"
+  claim := .quant .most (.rel Rel.isA e_BLN_tumour_suppressor_gene e_BLN_cell_division_control_gene)
+  evidence := []
+/-- A proto-oncogene controls cell division -/
+def aqa_3_8_2_3_2_f2 : Statement where
+  id := "aqa-3.8.2.3-2.f2"
+  text := "A proto-oncogene controls cell division"
+  claim := .quant .most (.rel Rel.isA e_BLN_proto_oncogene e_BLN_cell_division_control_gene)
+  evidence := []
+/-- A mutation in such a gene is a gene mutation -/
+def aqa_3_8_2_3_2_f3 : Statement where
+  id := "aqa-3.8.2.3-2.f3"
+  text := "A mutation in such a gene is a gene mutation"
+  claim := .rel Rel.isA e_BLN_gene_mutation_cdc e_BLN_gene_mutation
+  evidence := []
+/-- Mutations in genes controlling cell division can cause uncontrolled division -/
+def aqa_3_8_2_3_2_f4 : Statement where
+  id := "aqa-3.8.2.3-2.f4"
+  text := "Mutations in genes controlling cell division can cause uncontrolled division"
+  claim := .quant .some (.effect e_BLN_gene_mutation_cdc .pos (.process e_BLN_uncontrolled_division))
+  evidence := []
+/-- Epigenetic changes can cause uncontrolled division -/
+def aqa_3_8_2_3_2_f5 : Statement where
+  id := "aqa-3.8.2.3-2.f5"
+  text := "Epigenetic changes can cause uncontrolled division"
+  claim := .quant .some (.effect e_BLN_abnormal_epigenetic_change .pos (.process e_BLN_uncontrolled_division))
+  evidence := []
+/-- Uncontrolled cell division is by mitosis -/
+def aqa_3_8_2_3_2_f6 : Statement where
+  id := "aqa-3.8.2.3-2.f6"
+  text := "Uncontrolled cell division is by mitosis"
+  claim := .rel Rel.hasPart e_BLN_uncontrolled_division e_GO_0140014
+  evidence := []
+/-- Expression of a proto-oncogene stimulates cell division -/
+def aqa_3_8_2_3_2_f7 : Statement where
+  id := "aqa-3.8.2.3-2.f7"
+  text := "Expression of a proto-oncogene stimulates cell division"
+  claim := .quant .most (.effect e_BLN_po_expression .pos (.process e_GO_0051301))
+  evidence := []
+/-- An oncogene comes from a proto-oncogene -/
+def aqa_3_8_2_3_2_f8 : Statement where
+  id := "aqa-3.8.2.3-2.f8"
+  text := "An oncogene comes from a proto-oncogene"
+  claim := .rel ⟨.ro, 1000, false⟩ e_BLN_oncogene e_BLN_proto_oncogene
+  evidence := []
+/-- An oncogenic mutation is a gene mutation -/
+def aqa_3_8_2_3_2_f9 : Statement where
+  id := "aqa-3.8.2.3-2.f9"
+  text := "An oncogenic mutation is a gene mutation"
+  claim := .rel Rel.isA e_BLN_oncogenic_mutation e_BLN_gene_mutation
+  evidence := []
+/-- An oncogene is formed by a mutation of a proto-oncogene -/
+def aqa_3_8_2_3_2_f10 : Statement where
+  id := "aqa-3.8.2.3-2.f10"
+  text := "An oncogene is formed by a mutation of a proto-oncogene"
+  claim := .quant .most (.rel ⟨.ro, 2354, false⟩ e_BLN_oncogene e_BLN_oncogenic_mutation)
+  evidence := []
+/-- An oncogene is permanently switched on -/
+def aqa_3_8_2_3_2_f11 : Statement where
+  id := "aqa-3.8.2.3-2.f11"
+  text := "An oncogene is permanently switched on"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_oncogene e_BLN_permanently_active)
+  evidence := []
+/-- Expression of an oncogene makes cells divide continuously -/
+def aqa_3_8_2_3_2_f12 : Statement where
+  id := "aqa-3.8.2.3-2.f12"
+  text := "Expression of an oncogene makes cells divide continuously"
+  claim := .quant .most (.effect e_BLN_oncogene_expression .pos (.process e_BLN_continuous_division))
+  evidence := []
+/-- Tumour suppressor genes cause cells with damaged DNA to die -/
+def aqa_3_8_2_3_2_f13 : Statement where
+  id := "aqa-3.8.2.3-2.f13"
+  text := "Tumour suppressor genes cause cells with damaged DNA to die"
+  claim := .quant .some (.effect e_BLN_tsg_expression .pos (.process (e_GO_0006915.inCtx { cellType := e_BLN_damaged_dna_cell })))
+  evidence := []
+/-- Inactivating a tumour suppressor gene is a gene mutation -/
+def aqa_3_8_2_3_2_f14 : Statement where
+  id := "aqa-3.8.2.3-2.f14"
+  text := "Inactivating a tumour suppressor gene is a gene mutation"
+  claim := .rel Rel.isA e_BLN_tsg_inactivating_mutation e_BLN_gene_mutation
+  evidence := []
+/-- Such a mutation switches the tumour suppressor gene off -/
+def aqa_3_8_2_3_2_f15 : Statement where
+  id := "aqa-3.8.2.3-2.f15"
+  text := "Such a mutation switches the tumour suppressor gene off"
+  claim := .quant .some (.effect e_BLN_tsg_inactivating_mutation .neg (.process e_BLN_tsg_expression))
+  evidence := []
+/-- Inactivating a tumour suppressor gene lets cells divide uncontrollably -/
+def aqa_3_8_2_3_2_f16 : Statement where
+  id := "aqa-3.8.2.3-2.f16"
+  text := "Inactivating a tumour suppressor gene lets cells divide uncontrollably"
+  claim := .quant .some (.effect e_BLN_tsg_inactivating_mutation .pos (.process e_BLN_uncontrolled_division))
+  evidence := []
+/-- A hypomethylated proto-oncogene can act like an oncogene, permanently on -/
+def aqa_3_8_2_3_2_f17 : Statement where
+  id := "aqa-3.8.2.3-2.f17"
+  text := "A hypomethylated proto-oncogene can act like an oncogene, permanently on"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ (e_BLN_proto_oncogene.refine ⟨.ro, 56, false⟩ e_BLN_po_hypomethylation) e_BLN_permanently_active)
+  evidence := []
+/-- Raised oestrogen is linked to some breast cancers -/
+def aqa_3_8_2_3_2_f18 : Statement where
+  id := "aqa-3.8.2.3-2.f18"
+  text := "Raised oestrogen is linked to some breast cancers"
+  claim := .quant .some (.effect e_BLN_raised_oestrogen .pos (.disease e_BLN_breast_cancer))
+  evidence := []
+/-- After the menopause, some oestrogen is made in breast fat -/
+def aqa_3_8_2_3_2_f19 : Statement where
+  id := "aqa-3.8.2.3-2.f19"
+  text := "After the menopause, some oestrogen is made in breast fat"
+  claim := .quant .some (.rel Rel.occursIn (e_BLN_oestrogen_production.inCtx { lifeStage := e_BLN_postmenopausal_stage }) e_BLN_breast_adipose)
+  evidence := []
+/-- Oestrogen made by breast fat can raise the oestrogen concentration -/
+def aqa_3_8_2_3_2_f20 : Statement where
+  id := "aqa-3.8.2.3-2.f20"
+  text := "Oestrogen made by breast fat can raise the oestrogen concentration"
+  claim := .quant .some (.effect (e_BLN_oestrogen_production.inCtx { anatomy := e_BLN_breast_adipose }) .pos (.phenotype e_BLN_raised_oestrogen))
+  evidence := []
+/-- Oestrogen production makes oestrogen -/
+def aqa_3_8_2_3_2_f21 : Statement where
+  id := "aqa-3.8.2.3-2.f21"
+  text := "Oestrogen production makes oestrogen"
+  claim := .rel Rel.hasOutput e_BLN_oestrogen_production e_CHEBI_50114
+  evidence := []
+/-- Breast cells have oestrogen receptors -/
+def aqa_3_8_2_3_2_f22 : Statement where
+  id := "aqa-3.8.2.3-2.f22"
+  text := "Breast cells have oestrogen receptors"
+  claim := .quant .some (.rel Rel.locatedIn e_PR_000007204 e_BLN_breast_cell)
+  evidence := []
+/-- The complex contains oestrogen -/
+def aqa_3_8_2_3_2_f23 : Statement where
+  id := "aqa-3.8.2.3-2.f23"
+  text := "The complex contains oestrogen"
+  claim := .rel Rel.hasPart e_BLN_er_complex e_CHEBI_50114
+  evidence := []
+/-- The complex contains the oestrogen receptor -/
+def aqa_3_8_2_3_2_f24 : Statement where
+  id := "aqa-3.8.2.3-2.f24"
+  text := "The complex contains the oestrogen receptor"
+  claim := .rel Rel.hasPart e_BLN_er_complex e_PR_000007204
+  evidence := []
+/-- The oestrogen-receptor complex is a transcription factor -/
+def aqa_3_8_2_3_2_f25 : Statement where
+  id := "aqa-3.8.2.3-2.f25"
+  text := "The oestrogen-receptor complex is a transcription factor"
+  claim := .rel Rel.isA e_BLN_er_complex e_BLN_transcription_factor
+  evidence := []
+/-- The complex can switch on genes that stimulate cell division -/
+def aqa_3_8_2_3_2_f26 : Statement where
+  id := "aqa-3.8.2.3-2.f26"
+  text := "The complex can switch on genes that stimulate cell division"
+  claim := .quant .some (.effect e_BLN_er_complex .pos (.process e_BLN_division_gene_transcription))
+  evidence := []
+/-- Oestrogen can stimulate division of breast cells with mutations -/
+def aqa_3_8_2_3_2_f27 : Statement where
+  id := "aqa-3.8.2.3-2.f27"
+  text := "Oestrogen can stimulate division of breast cells with mutations"
+  claim := .quant .some (.effect e_CHEBI_16469 .pos (.process (e_GO_0051301.inCtx { cellType := e_BLN_mutated_breast_cell })))
+  evidence := []
+/-- Division of mutated breast cells can give a tumour -/
+def aqa_3_8_2_3_2_f28 : Statement where
+  id := "aqa-3.8.2.3-2.f28"
+  text := "Division of mutated breast cells can give a tumour"
+  claim := .quant .some (.effect (e_GO_0051301.inCtx { cellType := e_BLN_mutated_breast_cell }) .pos (.disease e_MONDO_0005070))
+  evidence := []
+/-- Some breast tumour cells produce oestrogen themselves -/
+def aqa_3_8_2_3_2_f29 : Statement where
+  id := "aqa-3.8.2.3-2.f29"
+  text := "Some breast tumour cells produce oestrogen themselves"
+  claim := .quant .some (.rel Rel.capableOf e_BLN_breast_tumour_cell e_BLN_oestrogen_production)
+  evidence := []
+/-- After the menopause breast fat can make more oestrogen -/
+def aqa_3_8_2_3_2_f30 : Statement where
+  id := "aqa-3.8.2.3-2.f30"
+  text := "After the menopause breast fat can make more oestrogen"
+  claim := .quant .some (.effect e_BLN_menopause .pos (.process (e_BLN_oestrogen_production.inCtx { anatomy := e_BLN_breast_adipose })))
+  evidence := []
+/-- Oestrogen made by the tumour cells can raise the oestrogen concentration -/
+def aqa_3_8_2_3_2_f31 : Statement where
+  id := "aqa-3.8.2.3-2.f31"
+  text := "Oestrogen made by the tumour cells can raise the oestrogen concentration"
+  claim := .quant .some (.effect (e_BLN_oestrogen_production.inCtx { cellType := e_BLN_breast_tumour_cell }) .pos (.phenotype e_BLN_raised_oestrogen))
+  evidence := []
+/-- PCR gives many copies of a DNA fragment -/
+def aqa_3_8_4_1_4_f1 : Statement where
+  id := "aqa-3.8.4.1-4.f1"
+  text := "PCR gives many copies of a DNA fragment"
+  claim := .rel Rel.hasOutput e_OBI_0000415 e_BLN_many_copies_of_a_dna_fragment
+  evidence := []
+/-- PCR runs on a reaction mixture -/
+def aqa_3_8_4_1_4_f2 : Statement where
+  id := "aqa-3.8.4.1-4.f2"
+  text := "PCR runs on a reaction mixture"
+  claim := .rel Rel.hasInput e_OBI_0000415 e_BLN_pcr_reaction_mixture
+  evidence := []
+/-- The mixture holds the DNA fragment to copy -/
+def aqa_3_8_4_1_4_f3 : Statement where
+  id := "aqa-3.8.4.1-4.f3"
+  text := "The mixture holds the DNA fragment to copy"
+  claim := .rel Rel.hasPart e_BLN_pcr_reaction_mixture e_BLN_dna_fragment
+  evidence := []
+/-- The mixture holds free DNA nucleotides -/
+def aqa_3_8_4_1_4_f4 : Statement where
+  id := "aqa-3.8.4.1-4.f4"
+  text := "The mixture holds free DNA nucleotides"
+  claim := .rel Rel.hasPart e_BLN_pcr_reaction_mixture e_BLN_free_dna_nucleotide
+  evidence := []
+/-- The mixture holds a pair of primers -/
+def aqa_3_8_4_1_4_f5 : Statement where
+  id := "aqa-3.8.4.1-4.f5"
+  text := "The mixture holds a pair of primers"
+  claim := .rel Rel.hasPart e_BLN_pcr_reaction_mixture e_BLN_pair_of_pcr_primers
+  evidence := []
+/-- A primer pair is two primers -/
+def aqa_3_8_4_1_4_f6 : Statement where
+  id := "aqa-3.8.4.1-4.f6"
+  text := "A primer pair is two primers"
+  claim := .count e_BLN_pair_of_pcr_primers e_SO_0000112 2
+  evidence := []
+/-- The mixture holds a heat-stable DNA polymerase -/
+def aqa_3_8_4_1_4_f7 : Statement where
+  id := "aqa-3.8.4.1-4.f7"
+  text := "The mixture holds a heat-stable DNA polymerase"
+  claim := .rel Rel.hasPart e_BLN_pcr_reaction_mixture e_BLN_thermostable_dna_pol
+  evidence := []
+/-- The mixture sits in a thermal cycler -/
+def aqa_3_8_4_1_4_f8 : Statement where
+  id := "aqa-3.8.4.1-4.f8"
+  text := "The mixture sits in a thermal cycler"
+  claim := .quant .most (.rel Rel.locatedIn e_BLN_pcr_reaction_mixture e_BLN_thermal_cycler)
+  evidence := []
+/-- PCR is run in a thermal cycler -/
+def aqa_3_8_4_1_4_f9 : Statement where
+  id := "aqa-3.8.4.1-4.f9"
+  text := "PCR is run in a thermal cycler"
+  claim := .quant .most (.rel Rel.occursIn e_OBI_0000415 e_BLN_thermal_cycler)
+  evidence := []
+/-- A PCR primer is single-stranded -/
+def aqa_3_8_4_1_4_f10 : Statement where
+  id := "aqa-3.8.4.1-4.f10"
+  text := "A PCR primer is single-stranded"
+  claim := .rel ⟨.ro, 53, false⟩ (e_SO_0000112.refine ⟨.ro, 56, false⟩ e_BLN_primer_annealing) e_BLN_single_stranded
+  evidence := []
+/-- PCR primers are made of DNA -/
+def aqa_3_8_4_1_4_f11 : Statement where
+  id := "aqa-3.8.4.1-4.f11"
+  text := "PCR primers are made of DNA"
+  claim := .rel ⟨.ro, 2473, false⟩ (e_SO_0000112.refine ⟨.ro, 56, false⟩ e_BLN_primer_annealing) e_CHEBI_16991
+  evidence := []
+/-- A PCR primer is short: 15 to 35 nucleotides -/
+def aqa_3_8_4_1_4_f12 : Statement where
+  id := "aqa-3.8.4.1-4.f12"
+  text := "A PCR primer is short: 15 to 35 nucleotides"
+  claim := .quant .most (.countBetween (e_SO_0000112.refine ⟨.ro, 56, false⟩ e_BLN_primer_annealing) e_BLN_nucleotide_residue 15 35)
+  evidence := []
+/-- A PCR primer matches one end of the fragment to copy -/
+def aqa_3_8_4_1_4_f13 : Statement where
+  id := "aqa-3.8.4.1-4.f13"
+  text := "A PCR primer matches one end of the fragment to copy"
+  claim := .rel ⟨.ro, 53, false⟩ (e_SO_0000112.refine ⟨.ro, 56, false⟩ e_BLN_primer_annealing) e_BLN_base_sequence_complementary_to_one_end_of_the_target_fragment
+  evidence := []
+/-- An annealed primer binds at the end of a template strand -/
+def aqa_3_8_4_1_4_f14 : Statement where
+  id := "aqa-3.8.4.1-4.f14"
+  text := "An annealed primer binds at the end of a template strand"
+  claim := .rel ⟨.ro, 20339, false⟩ (e_SO_0000112.refine ⟨.ro, 56, false⟩ e_BLN_primer_annealing) e_BLN_end_of_a_template_strand_of_dna
+  evidence := []
+/-- The polymerase needs a primer to start -/
+def aqa_3_8_4_1_4_f15 : Statement where
+  id := "aqa-3.8.4.1-4.f15"
+  text := "The polymerase needs a primer to start"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_pcr_extension e_SO_0000112
+  evidence := []
+/-- Extension starts from the primer -/
+def aqa_3_8_4_1_4_f16 : Statement where
+  id := "aqa-3.8.4.1-4.f16"
+  text := "Extension starts from the primer"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_pcr_extension e_BLN_starting_from_the_end_of_a_bound_primer
+  evidence := []
+/-- Strand separation leaves single strands -/
+def aqa_3_8_4_1_4_f17 : Statement where
+  id := "aqa-3.8.4.1-4.f17"
+  text := "Strand separation leaves single strands"
+  claim := .rel Rel.hasOutput e_BLN_pcr_denaturation (e_BLN_dna_strand.refine ⟨.ro, 53, false⟩ e_BLN_single_stranded)
+  evidence := []
+/-- PCR mostly uses a DNA polymerase from hot-spring bacteria -/
+def aqa_3_8_4_1_4_f18 : Statement where
+  id := "aqa-3.8.4.1-4.f18"
+  text := "PCR mostly uses a DNA polymerase from hot-spring bacteria"
+  claim := .quant .most (.rel ⟨.ro, 57, false⟩ e_OBI_0000415 (e_BLN_dna_polymerase.inCtx { taxon := e_BLN_bacterium_of_hot_springs }))
+  evidence := []
+/-- DNA polymerase of hot-spring bacteria is heat-stable -/
+def aqa_3_8_4_1_4_f18b : Statement where
+  id := "aqa-3.8.4.1-4.f18b"
+  text := "DNA polymerase of hot-spring bacteria is heat-stable"
+  claim := .quant .most (.rel Rel.isA (e_BLN_dna_polymerase.inCtx { taxon := e_BLN_bacterium_of_hot_springs }) e_BLN_thermostable_dna_pol)
+  evidence := []
+/-- Thermus aquaticus lives in hot springs -/
+def aqa_3_8_4_1_4_f19 : Statement where
+  id := "aqa-3.8.4.1-4.f19"
+  text := "Thermus aquaticus lives in hot springs"
+  claim := .rel Rel.isA e_NCBITaxon_271 e_BLN_bacterium_of_hot_springs
+  evidence := []
+/-- Some PCR uses Thermus aquaticus polymerase -/
+def aqa_3_8_4_1_4_f20 : Statement where
+  id := "aqa-3.8.4.1-4.f20"
+  text := "Some PCR uses Thermus aquaticus polymerase"
+  claim := .quant .some (.rel ⟨.ro, 57, false⟩ e_OBI_0000415 (e_BLN_dna_polymerase.inCtx { taxon := e_NCBITaxon_271 }))
+  evidence := []
+/-- Some Thermus aquaticus DNA polymerase is heat-stable -/
+def aqa_3_8_4_1_4_f20b : Statement where
+  id := "aqa-3.8.4.1-4.f20b"
+  text := "Some Thermus aquaticus DNA polymerase is heat-stable"
+  claim := .quant .some (.rel Rel.isA (e_BLN_dna_polymerase.inCtx { taxon := e_NCBITaxon_271 }) e_BLN_thermostable_dna_pol)
+  evidence := []
+/-- The polymerase is not denatured at 95 C -/
+def aqa_3_8_4_1_4_f21 : Statement where
+  id := "aqa-3.8.4.1-4.f21"
+  text := "The polymerase is not denatured at 95 C"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_thermostable_dna_pol e_BLN_resistant_to_denaturation_at_95_c
+  evidence := []
+/-- Each cycle doubles the DNA -/
+def aqa_3_8_4_1_4_f22 : Statement where
+  id := "aqa-3.8.4.1-4.f22"
+  text := "Each cycle doubles the DNA"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_pcr_cycle e_BLN_doubling_of_the_amount_of_dna_fragment)
+  evidence := []
+/-- Copies rise exponentially with cycles -/
+def aqa_3_8_4_1_4_f23 : Statement where
+  id := "aqa-3.8.4.1-4.f23"
+  text := "Copies rise exponentially with cycles"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_OBI_0000415 e_BLN_exponential_rise_in_copy_number_with_cycle_number)
+  evidence := []
+/-- Gene therapy treats a genetic disorder -/
+def aqa_3_8_4_1_12_f1 : Statement where
+  id := "aqa-3.8.4.1-12.f1"
+  text := "Gene therapy treats a genetic disorder"
+  claim := .quant .most (.effect e_BLN_gene_therapy .neg (.disease e_MONDO_0003847))
+  evidence := []
+/-- Gene therapy inserts a functional allele into patient cells -/
+def aqa_3_8_4_1_12_f2 : Statement where
+  id := "aqa-3.8.4.1-12.f2"
+  text := "Gene therapy inserts a functional allele into patient cells"
+  claim := .rel Rel.hasPart e_BLN_gene_therapy e_BLN_insertion_of_a_functional_allele_into_patient_cells
+  evidence := []
+/-- The insertion takes a functional allele -/
+def aqa_3_8_4_1_12_f3 : Statement where
+  id := "aqa-3.8.4.1-12.f3"
+  text := "The insertion takes a functional allele"
+  claim := .rel Rel.hasInput e_BLN_insertion_of_a_functional_allele_into_patient_cells e_BLN_functional_allele
+  evidence := []
+/-- Insertion leaves patient cells carrying the allele -/
+def aqa_3_8_4_1_12_f4 : Statement where
+  id := "aqa-3.8.4.1-12.f4"
+  text := "Insertion leaves patient cells carrying the allele"
+  claim := .rel Rel.hasOutput e_BLN_insertion_of_a_functional_allele_into_patient_cells e_BLN_patient_cell_carrying_an_inserted_functional_allele
+  evidence := []
+/-- The patient cells carry a faulty allele -/
+def aqa_3_8_4_1_12_f5 : Statement where
+  id := "aqa-3.8.4.1-12.f5"
+  text := "The patient cells carry a faulty allele"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_cell_of_a_patient e_BLN_faulty_allele)
+  evidence := []
+/-- The disorder is caused by a faulty allele -/
+def aqa_3_8_4_1_12_f6 : Statement where
+  id := "aqa-3.8.4.1-12.f6"
+  text := "The disorder is caused by a faulty allele"
+  claim := .quant .most (.rel ⟨.ro, 2507, false⟩ e_MONDO_0003847 e_BLN_faulty_allele)
+  evidence := []
+/-- Some insertions replace the faulty allele -/
+def aqa_3_8_4_1_12_f7 : Statement where
+  id := "aqa-3.8.4.1-12.f7"
+  text := "Some insertions replace the faulty allele"
+  claim := .quant .some (.rel Rel.isA e_BLN_insertion_of_a_functional_allele_into_patient_cells e_BLN_replacement_of_a_faulty_allele_by_a_functional_allele)
+  evidence := []
+/-- Some insertions add the allele alongside the faulty one -/
+def aqa_3_8_4_1_12_f8 : Statement where
+  id := "aqa-3.8.4.1-12.f8"
+  text := "Some insertions add the allele alongside the faulty one"
+  claim := .quant .some (.rel Rel.isA e_BLN_insertion_of_a_functional_allele_into_patient_cells e_BLN_addition_of_a_functional_allele_alongside_a_faulty_allele)
+  evidence := []
+/-- Gene therapy uses recombinant DNA technology -/
+def aqa_3_8_4_1_12_f9 : Statement where
+  id := "aqa-3.8.4.1-12.f9"
+  text := "Gene therapy uses recombinant DNA technology"
+  claim := .rel Rel.hasPart e_BLN_gene_therapy e_BLN_recombinant_dna_tech
+  evidence := []
+/-- Recombinant DNA technology isolates the functional allele -/
+def aqa_3_8_4_1_12_f10 : Statement where
+  id := "aqa-3.8.4.1-12.f10"
+  text := "Recombinant DNA technology isolates the functional allele"
+  claim := .rel Rel.hasPart e_BLN_recombinant_dna_tech e_BLN_isolation_of_a_functional_allele
+  evidence := []
+/-- Isolation gives the functional allele -/
+def aqa_3_8_4_1_12_f11 : Statement where
+  id := "aqa-3.8.4.1-12.f11"
+  text := "Isolation gives the functional allele"
+  claim := .rel Rel.hasOutput e_BLN_isolation_of_a_functional_allele e_BLN_functional_allele
+  evidence := []
+/-- Recombinant DNA technology inserts the allele into a vector -/
+def aqa_3_8_4_1_12_f12 : Statement where
+  id := "aqa-3.8.4.1-12.f12"
+  text := "Recombinant DNA technology inserts the allele into a vector"
+  claim := .rel Rel.hasPart e_BLN_recombinant_dna_tech e_BLN_insertion_of_a_functional_allele_into_a_vector
+  evidence := []
+/-- The insertion takes the functional allele -/
+def aqa_3_8_4_1_12_f13 : Statement where
+  id := "aqa-3.8.4.1-12.f13"
+  text := "The insertion takes the functional allele"
+  claim := .rel Rel.hasInput e_BLN_insertion_of_a_functional_allele_into_a_vector e_BLN_functional_allele
+  evidence := []
+/-- It gives a gene therapy vector -/
+def aqa_3_8_4_1_12_f14 : Statement where
+  id := "aqa-3.8.4.1-12.f14"
+  text := "It gives a gene therapy vector"
+  claim := .rel Rel.hasOutput e_BLN_insertion_of_a_functional_allele_into_a_vector e_BLN_gene_therapy_vector
+  evidence := []
+/-- The vector carries the functional allele -/
+def aqa_3_8_4_1_12_f15 : Statement where
+  id := "aqa-3.8.4.1-12.f15"
+  text := "The vector carries the functional allele"
+  claim := .rel Rel.hasPart e_BLN_gene_therapy_vector e_BLN_functional_allele
+  evidence := []
+/-- Some vectors are harmless viruses -/
+def aqa_3_8_4_1_12_f16 : Statement where
+  id := "aqa-3.8.4.1-12.f16"
+  text := "Some vectors are harmless viruses"
+  claim := .quant .some (.rel Rel.isA e_BLN_harmless_viral_vector e_BLN_gene_therapy_vector)
+  evidence := []
+/-- Some vectors are plasmids -/
+def aqa_3_8_4_1_12_f17 : Statement where
+  id := "aqa-3.8.4.1-12.f17"
+  text := "Some vectors are plasmids"
+  claim := .quant .some (.rel Rel.isA e_BLN_plasmid_vector_for_gene_therapy e_BLN_gene_therapy_vector)
+  evidence := []
+/-- Some vectors are liposomes -/
+def aqa_3_8_4_1_12_f18 : Statement where
+  id := "aqa-3.8.4.1-12.f18"
+  text := "Some vectors are liposomes"
+  claim := .quant .some (.rel Rel.isA e_BLN_liposome e_BLN_gene_therapy_vector)
+  evidence := []
+/-- Gene therapy delivers the allele -/
+def aqa_3_8_4_1_12_f19 : Statement where
+  id := "aqa-3.8.4.1-12.f19"
+  text := "Gene therapy delivers the allele"
+  claim := .rel Rel.hasPart e_BLN_gene_therapy e_BLN_delivery_of_a_functional_allele_into_patient_cells
+  evidence := []
+/-- The vector delivers the allele -/
+def aqa_3_8_4_1_12_f20 : Statement where
+  id := "aqa-3.8.4.1-12.f20"
+  text := "The vector delivers the allele"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_delivery_of_a_functional_allele_into_patient_cells e_BLN_gene_therapy_vector
+  evidence := []
+/-- Delivery carries the functional allele -/
+def aqa_3_8_4_1_12_f21 : Statement where
+  id := "aqa-3.8.4.1-12.f21"
+  text := "Delivery carries the functional allele"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_delivery_of_a_functional_allele_into_patient_cells e_BLN_functional_allele
+  evidence := []
+/-- Delivery leaves patient cells carrying the allele -/
+def aqa_3_8_4_1_12_f22 : Statement where
+  id := "aqa-3.8.4.1-12.f22"
+  text := "Delivery leaves patient cells carrying the allele"
+  claim := .rel Rel.hasOutput e_BLN_delivery_of_a_functional_allele_into_patient_cells e_BLN_patient_cell_carrying_an_inserted_functional_allele
+  evidence := []
+/-- A treated cell has the functional allele -/
+def aqa_3_8_4_1_12_f23 : Statement where
+  id := "aqa-3.8.4.1-12.f23"
+  text := "A treated cell has the functional allele"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_patient_cell_carrying_an_inserted_functional_allele e_BLN_functional_allele)
+  evidence := []
+/-- A treated cell expresses the inserted allele -/
+def aqa_3_8_4_1_12_f24 : Statement where
+  id := "aqa-3.8.4.1-12.f24"
+  text := "A treated cell expresses the inserted allele"
+  claim := .quant .most (.rel Rel.capableOf e_BLN_patient_cell_carrying_an_inserted_functional_allele e_BLN_expression_of_an_inserted_functional_allele)
+  evidence := []
+/-- That is gene expression -/
+def aqa_3_8_4_1_12_f25 : Statement where
+  id := "aqa-3.8.4.1-12.f25"
+  text := "That is gene expression"
+  claim := .rel Rel.isA e_BLN_expression_of_an_inserted_functional_allele e_GO_0010467
+  evidence := []
+/-- Expression makes the missing functional protein -/
+def aqa_3_8_4_1_12_f26 : Statement where
+  id := "aqa-3.8.4.1-12.f26"
+  text := "Expression makes the missing functional protein"
+  claim := .rel Rel.hasOutput e_BLN_expression_of_an_inserted_functional_allele e_BLN_functional_protein
+  evidence := []
+/-- Somatic gene therapy is gene therapy -/
+def aqa_3_8_4_1_12_f27 : Statement where
+  id := "aqa-3.8.4.1-12.f27"
+  text := "Somatic gene therapy is gene therapy"
+  claim := .rel Rel.isA e_BLN_somatic_gene_therapy e_BLN_gene_therapy
+  evidence := []
+/-- In somatic gene therapy the allele ends up in body cells -/
+def aqa_3_8_4_1_12_f28 : Statement where
+  id := "aqa-3.8.4.1-12.f28"
+  text := "In somatic gene therapy the allele ends up in body cells"
+  claim := .rel Rel.hasOutput (e_BLN_delivery_of_a_functional_allele_into_patient_cells.refine Rel.partOf e_BLN_somatic_gene_therapy) (e_BLN_body_cell_outside_the_germ_line.refine Rel.hasPart e_BLN_functional_allele)
+  evidence := []
+/-- Not in gametes -/
+def aqa_3_8_4_1_12_f29 : Statement where
+  id := "aqa-3.8.4.1-12.f29"
+  text := "Not in gametes"
+  claim := .notRel Rel.hasOutput (e_BLN_delivery_of_a_functional_allele_into_patient_cells.refine Rel.partOf e_BLN_somatic_gene_therapy) (e_CL_0000300.refine Rel.hasPart e_BLN_functional_allele)
+  evidence := []
+/-- Somatic gene therapy is not passed to offspring -/
+def aqa_3_8_4_1_12_f30 : Statement where
+  id := "aqa-3.8.4.1-12.f30"
+  text := "Somatic gene therapy is not passed to offspring"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_somatic_gene_therapy e_BLN_non_heritable_to_offspring
+  evidence := []
+/-- It does not change the chance of the disorder in offspring: it affects only the patient -/
+def aqa_3_8_4_1_12_f31 : Statement where
+  id := "aqa-3.8.4.1-12.f31"
+  text := "It does not change the chance of the disorder in offspring: it affects only the patient"
+  claim := .noEffect e_BLN_somatic_gene_therapy (.phenotype e_BLN_chance_of_the_disorder_in_a_patient_s_offspring)
+  evidence := []
+/-- Some somatic gene therapy must be repeated -/
+def aqa_3_8_4_1_12_f32 : Statement where
+  id := "aqa-3.8.4.1-12.f32"
+  text := "Some somatic gene therapy must be repeated"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_BLN_somatic_gene_therapy e_BLN_need_for_repeated_treatment)
+  evidence := []
+/-- Treated body cells die -/
+def aqa_3_8_4_1_12_f33 : Statement where
+  id := "aqa-3.8.4.1-12.f33"
+  text := "Treated body cells die"
+  claim := .rel Rel.hasPart e_BLN_death_and_replacement_of_treated_body_cells e_GO_0008219
+  evidence := []
+/-- Their death and replacement lowers the number of treated cells -/
+def aqa_3_8_4_1_12_f34 : Statement where
+  id := "aqa-3.8.4.1-12.f34"
+  text := "Their death and replacement lowers the number of treated cells"
+  claim := .effect e_BLN_death_and_replacement_of_treated_body_cells .neg (.amount e_BLN_patient_cell_carrying_an_inserted_functional_allele)
+  evidence := []
+/-- Repeats are needed because treated cells die and are replaced -/
+def aqa_3_8_4_1_12_f35 : Statement where
+  id := "aqa-3.8.4.1-12.f35"
+  text := "Repeats are needed because treated cells die and are replaced"
+  claim := .quant .most (.rel ⟨.ro, 2502, false⟩ e_BLN_need_for_repeated_treatment e_BLN_death_and_replacement_of_treated_body_cells)
+  evidence := []
+/-- Screening uses DNA probes -/
+def aqa_3_8_4_2_3_f1 : Statement where
+  id := "aqa-3.8.4.2-3.f1"
+  text := "Screening uses DNA probes"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_genetic_screening_with_dna_probes e_BLN_dna_probe
+  evidence := []
+/-- Screening shows whether a person carries a given allele -/
+def aqa_3_8_4_2_3_f2 : Statement where
+  id := "aqa-3.8.4.2-3.f2"
+  text := "Screening shows whether a person carries a given allele"
+  claim := .rel Rel.hasOutput e_BLN_genetic_screening_with_dna_probes e_BLN_presence_or_absence_of_a_given_allele_in_a_person
+  evidence := []
+/-- Some screens detect an allele for an inherited disorder -/
+def aqa_3_8_4_2_3_f3 : Statement where
+  id := "aqa-3.8.4.2-3.f3"
+  text := "Some screens detect an allele for an inherited disorder"
+  claim := .quant .some (.rel ⟨.ro, 57, false⟩ e_BLN_genetic_screening_with_dna_probes e_BLN_allele_for_an_inherited_disorder)
+  evidence := []
+/-- Some screens detect an allele that raises cancer risk -/
+def aqa_3_8_4_2_3_f4 : Statement where
+  id := "aqa-3.8.4.2-3.f4"
+  text := "Some screens detect an allele that raises cancer risk"
+  claim := .quant .some (.rel ⟨.ro, 57, false⟩ e_BLN_genetic_screening_with_dna_probes e_BLN_cancer_susceptibility_allele)
+  evidence := []
+/-- Such an allele raises the risk of cancer -/
+def aqa_3_8_4_2_3_f5 : Statement where
+  id := "aqa-3.8.4.2-3.f5"
+  text := "Such an allele raises the risk of cancer"
+  claim := .effect e_BLN_cancer_susceptibility_allele .pos (.phenotype e_BLN_chance_of_developing_cancer)
+  evidence := []
+/-- The allele for an inherited disorder causes it -/
+def aqa_3_8_4_2_3_f6 : Statement where
+  id := "aqa-3.8.4.2-3.f6"
+  text := "The allele for an inherited disorder causes it"
+  claim := .quant .some (.rel ⟨.ro, 2508, false⟩ e_BLN_allele_for_an_inherited_disorder e_MONDO_0003847)
+  evidence := []
+/-- Screening gives a result -/
+def aqa_3_8_4_2_3_f7 : Statement where
+  id := "aqa-3.8.4.2-3.f7"
+  text := "Screening gives a result"
+  claim := .rel Rel.hasOutput e_BLN_genetic_screening_with_dna_probes e_BLN_result_of_genetic_screening
+  evidence := []
+/-- Counselling uses screening results -/
+def aqa_3_8_4_2_3_f8 : Statement where
+  id := "aqa-3.8.4.2-3.f8"
+  text := "Counselling uses screening results"
+  claim := .rel Rel.hasInput e_BLN_genetic_counselling e_BLN_result_of_genetic_screening
+  evidence := []
+/-- A counsellor gives the counselling -/
+def aqa_3_8_4_2_3_f9 : Statement where
+  id := "aqa-3.8.4.2-3.f9"
+  text := "A counsellor gives the counselling"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_genetic_counselling e_BLN_genetic_counsellor
+  evidence := []
+/-- Counselling explains the chance of passing on or developing a disorder -/
+def aqa_3_8_4_2_3_f10 : Statement where
+  id := "aqa-3.8.4.2-3.f10"
+  text := "Counselling explains the chance of passing on or developing a disorder"
+  claim := .rel Rel.hasPart e_BLN_genetic_counselling e_BLN_explanation_of_the_chance_of_passing_on_or_developing_a_disorder
+  evidence := []
+/-- Counselling explains the options -/
+def aqa_3_8_4_2_3_f11 : Statement where
+  id := "aqa-3.8.4.2-3.f11"
+  text := "Counselling explains the options"
+  claim := .rel Rel.hasPart e_BLN_genetic_counselling e_BLN_explanation_of_the_options_open_to_a_person
+  evidence := []
+/-- The explanation draws on the screening result -/
+def aqa_3_8_4_2_3_f12 : Statement where
+  id := "aqa-3.8.4.2-3.f12"
+  text := "The explanation draws on the screening result"
+  claim := .rel Rel.hasInput e_BLN_explanation_of_the_chance_of_passing_on_or_developing_a_disorder e_BLN_result_of_genetic_screening
+  evidence := []
+/-- Counselling helps people make informed decisions -/
+def aqa_3_8_4_2_3_f13 : Statement where
+  id := "aqa-3.8.4.2-3.f13"
+  text := "Counselling helps people make informed decisions"
+  claim := .quant .most (.effect e_BLN_genetic_counselling .pos (.process e_BLN_informed_decision_making))
+  evidence := []
+/-- Such as whether to have children -/
+def aqa_3_8_4_2_3_f14 : Statement where
+  id := "aqa-3.8.4.2-3.f14"
+  text := "Such as whether to have children"
+  claim := .quant .some (.rel Rel.isA e_BLN_decision_about_having_children e_BLN_informed_decision_making)
+  evidence := []
+/-- Such as whether to have prenatal testing -/
+def aqa_3_8_4_2_3_f15 : Statement where
+  id := "aqa-3.8.4.2-3.f15"
+  text := "Such as whether to have prenatal testing"
+  claim := .quant .some (.rel Rel.isA e_BLN_decision_about_prenatal_testing e_BLN_informed_decision_making)
+  evidence := []
+/-- Such as preventive steps against a disease -/
+def aqa_3_8_4_2_3_f16 : Statement where
+  id := "aqa-3.8.4.2-3.f16"
+  text := "Such as preventive steps against a disease"
+  claim := .quant .some (.rel Rel.isA e_BLN_decision_on_preventive_steps_against_a_disease e_BLN_informed_decision_making)
+  evidence := []
+/-- Personalised medicine uses the persons alleles -/
+def aqa_3_8_4_2_3_f17 : Statement where
+  id := "aqa-3.8.4.2-3.f17"
+  text := "Personalised medicine uses the persons alleles"
+  claim := .rel Rel.hasInput e_BLN_personalised_medicine e_GENO_0000536
+  evidence := []
+/-- It chooses the drug -/
+def aqa_3_8_4_2_3_f18 : Statement where
+  id := "aqa-3.8.4.2-3.f18"
+  text := "It chooses the drug"
+  claim := .rel Rel.hasPart e_BLN_personalised_medicine e_BLN_choice_of_a_drug_for_a_person
+  evidence := []
+/-- It chooses the dose -/
+def aqa_3_8_4_2_3_f19 : Statement where
+  id := "aqa-3.8.4.2-3.f19"
+  text := "It chooses the dose"
+  claim := .rel Rel.hasPart e_BLN_personalised_medicine e_BLN_choice_of_a_drug_dose_for_a_person
+  evidence := []
+/-- The drug choice depends on the persons alleles -/
+def aqa_3_8_4_2_3_f20 : Statement where
+  id := "aqa-3.8.4.2-3.f20"
+  text := "The drug choice depends on the persons alleles"
+  claim := .rel ⟨.ro, 2502, false⟩ (e_BLN_choice_of_a_drug_for_a_person.refine Rel.partOf e_BLN_personalised_medicine) e_GENO_0000536
+  evidence := []
+/-- The dose choice depends on the persons alleles -/
+def aqa_3_8_4_2_3_f21 : Statement where
+  id := "aqa-3.8.4.2-3.f21"
+  text := "The dose choice depends on the persons alleles"
+  claim := .rel ⟨.ro, 2502, false⟩ (e_BLN_choice_of_a_drug_dose_for_a_person.refine Rel.partOf e_BLN_personalised_medicine) e_GENO_0000536
+  evidence := []
+/-- It raises the chance the drug works -/
+def aqa_3_8_4_2_3_f22 : Statement where
+  id := "aqa-3.8.4.2-3.f22"
+  text := "It raises the chance the drug works"
+  claim := .quant .most (.effect e_BLN_personalised_medicine .pos (.phenotype e_BLN_chance_that_a_drug_works_for_a_person))
+  evidence := []
+/-- Some alleles affect a persons drug response -/
+def aqa_3_8_4_2_3_f23 : Statement where
+  id := "aqa-3.8.4.2-3.f23"
+  text := "Some alleles affect a persons drug response"
+  claim := .quant .some (.rel ⟨.ro, 2508, false⟩ e_SO_0001023 e_BLN_response_of_a_person_to_a_drug)
+  evidence := []
+/-- Some alleles stop a drug working -/
+def aqa_3_8_4_2_3_f24 : Statement where
+  id := "aqa-3.8.4.2-3.f24"
+  text := "Some alleles stop a drug working"
+  claim := .quant .some (.effect e_SO_0001023 .neg (.phenotype e_BLN_chance_that_a_drug_works_for_a_person))
+  evidence := []
+/-- Some alleles make harmful side effects likely -/
+def aqa_3_8_4_2_3_f25 : Statement where
+  id := "aqa-3.8.4.2-3.f25"
+  text := "Some alleles make harmful side effects likely"
+  claim := .quant .some (.effect e_SO_0001023 .pos (.phenotype e_BLN_chance_of_harmful_side_effects_of_a_drug))
+  evidence := []
+/-- Screening can avoid drugs that would not work -/
+def aqa_3_8_4_2_3_f26 : Statement where
+  id := "aqa-3.8.4.2-3.f26"
+  text := "Screening can avoid drugs that would not work"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_personalised_medicine e_BLN_avoidance_of_a_drug_unlikely_to_work)
+  evidence := []
+/-- Screening can avoid drugs with harmful side effects -/
+def aqa_3_8_4_2_3_f27 : Statement where
+  id := "aqa-3.8.4.2-3.f27"
+  text := "Screening can avoid drugs with harmful side effects"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_personalised_medicine e_BLN_avoidance_of_a_drug_with_harmful_side_effects)
+  evidence := []
+/-- Avoiding ineffective drugs uses screening results -/
+def aqa_3_8_4_2_3_f28 : Statement where
+  id := "aqa-3.8.4.2-3.f28"
+  text := "Avoiding ineffective drugs uses screening results"
+  claim := .rel Rel.hasInput e_BLN_avoidance_of_a_drug_unlikely_to_work e_BLN_result_of_genetic_screening
+  evidence := []
+/-- Avoiding harmful drugs uses screening results -/
+def aqa_3_8_4_2_3_f29 : Statement where
+  id := "aqa-3.8.4.2-3.f29"
+  text := "Avoiding harmful drugs uses screening results"
+  claim := .rel Rel.hasInput e_BLN_avoidance_of_a_drug_with_harmful_side_effects e_BLN_result_of_genetic_screening
+  evidence := []
+/-- Most eukaryotic genomes contain VNTRs -/
+def aqa_3_8_4_3_4_f1 : Statement where
+  id := "aqa-3.8.4.3-4.f1"
+  text := "Most eukaryotic genomes contain VNTRs"
+  claim := .quant .most (.rel Rel.hasPart (e_SO_0001026.inCtx { taxon := e_NCBITaxon_2759 }) e_SO_0000643)
+  evidence := []
+/-- Many eukaryotic genomes contain at least a hundred VNTRs -/
+def aqa_3_8_4_3_4_f2 : Statement where
+  id := "aqa-3.8.4.3-4.f2"
+  text := "Many eukaryotic genomes contain at least a hundred VNTRs"
+  claim := .quant .some (.atLeast (e_SO_0001026.inCtx { taxon := e_NCBITaxon_2759 }) e_SO_0000643 100)
+  evidence := []
+/-- The human genome contains over a thousand VNTRs -/
+def aqa_3_8_4_3_4_f65 : Statement where
+  id := "aqa-3.8.4.3-4.f65"
+  text := "The human genome contains over a thousand VNTRs"
+  claim := .atLeast (e_SO_0001026.inCtx { taxon := e_NCBITaxon_9606 }) e_SO_0000643 1000
+  evidence := []
+/-- Most VNTRs lie in non-coding DNA -/
+def aqa_3_8_4_3_4_f3 : Statement where
+  id := "aqa-3.8.4.3-4.f3"
+  text := "Most VNTRs lie in non-coding DNA"
+  claim := .quant .most (.rel Rel.partOf e_SO_0000643 e_BLN_noncoding_dna)
+  evidence := []
+/-- A VNTR is made mainly of a short repeated base sequence -/
+def aqa_3_8_4_3_4_f4 : Statement where
+  id := "aqa-3.8.4.3-4.f4"
+  text := "A VNTR is made mainly of a short repeated base sequence"
+  claim := .rel ⟨.ro, 2473, false⟩ e_SO_0000643 e_BLN_vntr_repeat_unit
+  evidence := []
+/-- A VNTR holds many copies of its repeat unit in a row -/
+def aqa_3_8_4_3_4_f5 : Statement where
+  id := "aqa-3.8.4.3-4.f5"
+  text := "A VNTR holds many copies of its repeat unit in a row"
+  claim := .rel ⟨.ro, 53, false⟩ e_SO_0000643 e_BLN_many_tandem_copies
+  evidence := []
+/-- A person's VNTR pattern is almost always unique to them -/
+def aqa_3_8_4_3_4_f6 : Statement where
+  id := "aqa-3.8.4.3-4.f6"
+  text := "A person's VNTR pattern is almost always unique to them"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_vntr_pattern e_BLN_unique_to_individual)
+  evidence := []
+/-- Identical twins have the same VNTR pattern -/
+def aqa_3_8_4_3_4_f7 : Statement where
+  id := "aqa-3.8.4.3-4.f7"
+  text := "Identical twins have the same VNTR pattern"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_identical_twins e_BLN_same_vntr_pattern)
+  evidence := []
+/-- The more closely two people are related, the more similar their VNTR patterns -/
+def aqa_3_8_4_3_4_f8 : Statement where
+  id := "aqa-3.8.4.3-4.f8"
+  text := "The more closely two people are related, the more similar their VNTR patterns"
+  claim := .effect e_BLN_kinship .pos (.phenotype e_BLN_vntr_similarity)
+  evidence := []
+/-- Close relatives have similar VNTR patterns because they share more inherited VNTR alleles -/
+def aqa_3_8_4_3_4_f9 : Statement where
+  id := "aqa-3.8.4.3-4.f9"
+  text := "Close relatives have similar VNTR patterns because they share more inherited VNTR alleles"
+  claim := .mediatedBy e_BLN_kinship .pos (.phenotype e_BLN_vntr_similarity) (.phenotype e_BLN_shared_vntr_fraction)
+  evidence := []
+/-- A VNTR pattern comes from VNTR alleles inherited from the parents -/
+def aqa_3_8_4_3_4_f10 : Statement where
+  id := "aqa-3.8.4.3-4.f10"
+  text := "A VNTR pattern comes from VNTR alleles inherited from the parents"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_vntr_pattern e_BLN_vntr_inheritance
+  evidence := []
+/-- A VNTR allele is an allele -/
+def aqa_3_8_4_3_4_f11 : Statement where
+  id := "aqa-3.8.4.3-4.f11"
+  text := "A VNTR allele is an allele"
+  claim := .rel Rel.isA e_BLN_vntr_allele e_SO_0001023
+  evidence := []
+/-- Half of a person's VNTR alleles come from the mother -/
+def aqa_3_8_4_3_4_f12 : Statement where
+  id := "aqa-3.8.4.3-4.f12"
+  text := "Half of a person's VNTR alleles come from the mother"
+  claim := .quant .most (.measure e_NCBITaxon_9606 e_BLN_maternal_vntr_share 50 50 "%")
+  evidence := []
+/-- Half of a person's VNTR alleles come from the father -/
+def aqa_3_8_4_3_4_f13 : Statement where
+  id := "aqa-3.8.4.3-4.f13"
+  text := "Half of a person's VNTR alleles come from the father"
+  claim := .quant .most (.measure e_NCBITaxon_9606 e_BLN_paternal_vntr_share 50 50 "%")
+  evidence := []
+/-- Genetic fingerprinting reads the VNTR pattern -/
+def aqa_3_8_4_3_4_f14 : Statement where
+  id := "aqa-3.8.4.3-4.f14"
+  text := "Genetic fingerprinting reads the VNTR pattern"
+  claim := .rel ⟨.ro, 9006, false⟩ e_BLN_genetic_fingerprinting e_BLN_vntr_pattern
+  evidence := []
+/-- Genetic fingerprinting gives a genetic fingerprint -/
+def aqa_3_8_4_3_4_f15 : Statement where
+  id := "aqa-3.8.4.3-4.f15"
+  text := "Genetic fingerprinting gives a genetic fingerprint"
+  claim := .rel Rel.hasOutput e_BLN_genetic_fingerprinting e_BLN_genetic_fingerprint
+  evidence := []
+/-- Genetic fingerprinting starts from a DNA sample -/
+def aqa_3_8_4_3_4_f16 : Statement where
+  id := "aqa-3.8.4.3-4.f16"
+  text := "Genetic fingerprinting starts from a DNA sample"
+  claim := .rel Rel.hasInput e_BLN_genetic_fingerprinting e_BLN_dna_sample
+  evidence := []
+/-- Genetic fingerprinting usually includes PCR of the VNTR regions -/
+def aqa_3_8_4_3_4_f17 : Statement where
+  id := "aqa-3.8.4.3-4.f17"
+  text := "Genetic fingerprinting usually includes PCR of the VNTR regions"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_genetic_fingerprinting e_BLN_vntr_amplification)
+  evidence := []
+/-- Amplifying VNTR regions is PCR -/
+def aqa_3_8_4_3_4_f18 : Statement where
+  id := "aqa-3.8.4.3-4.f18"
+  text := "Amplifying VNTR regions is PCR"
+  claim := .rel Rel.isA e_BLN_vntr_amplification e_OBI_0000415
+  evidence := []
+/-- It copies the VNTR regions -/
+def aqa_3_8_4_3_4_f19 : Statement where
+  id := "aqa-3.8.4.3-4.f19"
+  text := "It copies the VNTR regions"
+  claim := .rel Rel.hasInput e_BLN_vntr_amplification e_BLN_vntr_region
+  evidence := []
+/-- A VNTR region contains a VNTR -/
+def aqa_3_8_4_3_4_f20 : Statement where
+  id := "aqa-3.8.4.3-4.f20"
+  text := "A VNTR region contains a VNTR"
+  claim := .rel Rel.hasPart e_BLN_vntr_region e_SO_0000643
+  evidence := []
+/-- It makes many copies of the VNTR regions -/
+def aqa_3_8_4_3_4_f21 : Statement where
+  id := "aqa-3.8.4.3-4.f21"
+  text := "It makes many copies of the VNTR regions"
+  claim := .effect e_BLN_vntr_amplification .pos (.amount e_BLN_vntr_region)
+  evidence := []
+/-- It uses primers for the flanking sequences -/
+def aqa_3_8_4_3_4_f22 : Statement where
+  id := "aqa-3.8.4.3-4.f22"
+  text := "It uses primers for the flanking sequences"
+  claim := .rel Rel.hasInput e_BLN_vntr_amplification e_BLN_flanking_primer
+  evidence := []
+/-- They are primers -/
+def aqa_3_8_4_3_4_f23 : Statement where
+  id := "aqa-3.8.4.3-4.f23"
+  text := "They are primers"
+  claim := .rel Rel.isA e_BLN_flanking_primer e_SO_0000112
+  evidence := []
+/-- Each primer binds a sequence flanking the repeats -/
+def aqa_3_8_4_3_4_f24 : Statement where
+  id := "aqa-3.8.4.3-4.f24"
+  text := "Each primer binds a sequence flanking the repeats"
+  claim := .rel ⟨.ro, 20339, false⟩ e_BLN_flanking_primer e_BLN_vntr_flank
+  evidence := []
+/-- The flanking sequence lies next to the VNTR -/
+def aqa_3_8_4_3_4_f25 : Statement where
+  id := "aqa-3.8.4.3-4.f25"
+  text := "The flanking sequence lies next to the VNTR"
+  claim := .rel ⟨.ro, 2220, false⟩ e_BLN_vntr_flank e_SO_0000643
+  evidence := []
+/-- Amplification lowers the smallest DNA sample needed -/
+def aqa_3_8_4_3_4_f26 : Statement where
+  id := "aqa-3.8.4.3-4.f26"
+  text := "Amplification lowers the smallest DNA sample needed"
+  claim := .effect e_BLN_vntr_amplification .neg (.phenotype e_BLN_min_sample_size)
+  evidence := []
+/-- A tiny DNA sample is enough for genetic fingerprinting -/
+def aqa_3_8_4_3_4_f27 : Statement where
+  id := "aqa-3.8.4.3-4.f27"
+  text := "A tiny DNA sample is enough for genetic fingerprinting"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_genetic_fingerprinting e_BLN_tiny_sample_sufficiency)
+  evidence := []
+/-- PCR amplification is what makes a tiny sample enough -/
+def aqa_3_8_4_3_4_f28 : Statement where
+  id := "aqa-3.8.4.3-4.f28"
+  text := "PCR amplification is what makes a tiny sample enough"
+  claim := .effect e_BLN_vntr_amplification .pos (.phenotype e_BLN_tiny_sample_sufficiency)
+  evidence := []
+/-- Genetic fingerprinting can use DNA from a single hair -/
+def aqa_3_8_4_3_6_f1 : Statement where
+  id := "aqa-3.8.4.3-6.f1"
+  text := "Genetic fingerprinting can use DNA from a single hair"
+  claim := .quant .some (.rel Rel.hasInput e_BLN_genetic_fingerprinting e_BLN_hair_dna)
+  evidence := []
+/-- Genetic fingerprinting can use DNA from a small blood stain -/
+def aqa_3_8_4_3_6_f2 : Statement where
+  id := "aqa-3.8.4.3-6.f2"
+  text := "Genetic fingerprinting can use DNA from a small blood stain"
+  claim := .quant .some (.rel Rel.hasInput e_BLN_genetic_fingerprinting e_BLN_blood_stain_dna)
+  evidence := []
+/-- Some genetic fingerprinting cuts the DNA with restriction endonucleases -/
+def aqa_3_8_4_3_4_f29 : Statement where
+  id := "aqa-3.8.4.3-4.f29"
+  text := "Some genetic fingerprinting cuts the DNA with restriction endonucleases"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_genetic_fingerprinting e_BLN_vntr_excision)
+  evidence := []
+/-- This cuts DNA at specific base sequences -/
+def aqa_3_8_4_3_4_f30 : Statement where
+  id := "aqa-3.8.4.3-4.f30"
+  text := "This cuts DNA at specific base sequences"
+  claim := .rel Rel.isA e_BLN_vntr_excision e_BLN_restriction_cutting
+  evidence := []
+/-- It uses restriction endonucleases -/
+def aqa_3_8_4_3_4_f31 : Statement where
+  id := "aqa-3.8.4.3-4.f31"
+  text := "It uses restriction endonucleases"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_vntr_excision e_BLN_restriction_enzyme
+  evidence := []
+/-- A restriction endonuclease binds its recognition sequence -/
+def aqa_3_8_4_3_4_f32 : Statement where
+  id := "aqa-3.8.4.3-4.f32"
+  text := "A restriction endonuclease binds its recognition sequence"
+  claim := .rel ⟨.ro, 2436, false⟩ e_BLN_restriction_enzyme e_BLN_recognition_sequence
+  evidence := []
+/-- The recognition sequences lie on either side of the VNTRs -/
+def aqa_3_8_4_3_4_f33 : Statement where
+  id := "aqa-3.8.4.3-4.f33"
+  text := "The recognition sequences lie on either side of the VNTRs"
+  claim := .quant .some (.rel Rel.locatedIn e_BLN_recognition_sequence e_BLN_vntr_flank)
+  evidence := []
+/-- Cutting gives VNTR fragments -/
+def aqa_3_8_4_3_4_f34 : Statement where
+  id := "aqa-3.8.4.3-4.f34"
+  text := "Cutting gives VNTR fragments"
+  claim := .rel Rel.hasOutput e_BLN_vntr_excision e_BLN_vntr_fragment
+  evidence := []
+/-- A VNTR fragment contains a VNTR -/
+def aqa_3_8_4_3_4_f35 : Statement where
+  id := "aqa-3.8.4.3-4.f35"
+  text := "A VNTR fragment contains a VNTR"
+  claim := .rel Rel.hasPart e_BLN_vntr_fragment e_SO_0000643
+  evidence := []
+/-- VNTR fragments differ in length -/
+def aqa_3_8_4_3_4_f36 : Statement where
+  id := "aqa-3.8.4.3-4.f36"
+  text := "VNTR fragments differ in length"
+  claim := .quant .most (.rel ⟨.ro, 2426, false⟩ e_BLN_vntr_fragment e_PATO_0000122)
+  evidence := []
+/-- Genetic fingerprinting includes gel electrophoresis -/
+def aqa_3_8_4_3_4_f37 : Statement where
+  id := "aqa-3.8.4.3-4.f37"
+  text := "Genetic fingerprinting includes gel electrophoresis"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_genetic_fingerprinting e_BLN_gel_electrophoresis)
+  evidence := []
+/-- Electrophoresis takes the VNTR fragments -/
+def aqa_3_8_4_3_4_f38 : Statement where
+  id := "aqa-3.8.4.3-4.f38"
+  text := "Electrophoresis takes the VNTR fragments"
+  claim := .rel Rel.hasInput e_BLN_gel_electrophoresis e_BLN_vntr_fragment
+  evidence := []
+/-- Electrophoresis separates DNA fragments by length -/
+def aqa_3_8_4_3_4_f39 : Statement where
+  id := "aqa-3.8.4.3-4.f39"
+  text := "Electrophoresis separates DNA fragments by length"
+  claim := .rel Rel.hasPart e_BLN_gel_electrophoresis e_BLN_length_separation
+  evidence := []
+/-- The separation acts on DNA fragments -/
+def aqa_3_8_4_3_4_f40 : Statement where
+  id := "aqa-3.8.4.3-4.f40"
+  text := "The separation acts on DNA fragments"
+  claim := .rel Rel.hasInput e_BLN_length_separation e_BLN_dna_fragment
+  evidence := []
+/-- DNA fragments are negatively charged -/
+def aqa_3_8_4_3_4_f41 : Statement where
+  id := "aqa-3.8.4.3-4.f41"
+  text := "DNA fragments are negatively charged"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_dna_fragment e_BLN_negative_charge
+  evidence := []
+/-- In electrophoresis the fragments move through the gel -/
+def aqa_3_8_4_3_4_f42 : Statement where
+  id := "aqa-3.8.4.3-4.f42"
+  text := "In electrophoresis the fragments move through the gel"
+  claim := .rel Rel.hasPart e_BLN_gel_electrophoresis e_BLN_fragment_migration
+  evidence := []
+/-- They move towards the positive electrode -/
+def aqa_3_8_4_3_4_f43 : Statement where
+  id := "aqa-3.8.4.3-4.f43"
+  text := "They move towards the positive electrode"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_fragment_migration e_BLN_positive_electrode
+  evidence := []
+/-- They move because they are negatively charged -/
+def aqa_3_8_4_3_4_f44 : Statement where
+  id := "aqa-3.8.4.3-4.f44"
+  text := "They move because they are negatively charged"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_fragment_migration e_BLN_negative_charge
+  evidence := []
+/-- Shorter fragments travel further through the gel -/
+def aqa_3_8_4_3_4_f45 : Statement where
+  id := "aqa-3.8.4.3-4.f45"
+  text := "Shorter fragments travel further through the gel"
+  claim := .effect e_BLN_fragment_length .neg (.phenotype e_BLN_migration_distance)
+  evidence := []
+/-- Some fingerprinting moves the separated fragments onto a membrane -/
+def aqa_3_8_4_3_4_f46 : Statement where
+  id := "aqa-3.8.4.3-4.f46"
+  text := "Some fingerprinting moves the separated fragments onto a membrane"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_genetic_fingerprinting e_BLN_southern_transfer)
+  evidence := []
+/-- The fragments end on a membrane -/
+def aqa_3_8_4_3_4_f47 : Statement where
+  id := "aqa-3.8.4.3-4.f47"
+  text := "The fragments end on a membrane"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_southern_transfer e_BLN_blot_membrane
+  evidence := []
+/-- The transfer moves the VNTR fragments -/
+def aqa_3_8_4_3_4_f48 : Statement where
+  id := "aqa-3.8.4.3-4.f48"
+  text := "The transfer moves the VNTR fragments"
+  claim := .rel Rel.hasInput e_BLN_southern_transfer e_BLN_vntr_fragment
+  evidence := []
+/-- Some fingerprinting finds the fragments with DNA probes -/
+def aqa_3_8_4_3_4_f49 : Statement where
+  id := "aqa-3.8.4.3-4.f49"
+  text := "Some fingerprinting finds the fragments with DNA probes"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_genetic_fingerprinting e_BLN_probe_hybridisation)
+  evidence := []
+/-- It uses VNTR probes -/
+def aqa_3_8_4_3_4_f50 : Statement where
+  id := "aqa-3.8.4.3-4.f50"
+  text := "It uses VNTR probes"
+  claim := .rel Rel.hasInput e_BLN_probe_hybridisation e_BLN_vntr_probe
+  evidence := []
+/-- A VNTR probe is a DNA probe -/
+def aqa_3_8_4_3_4_f51 : Statement where
+  id := "aqa-3.8.4.3-4.f51"
+  text := "A VNTR probe is a DNA probe"
+  claim := .rel Rel.isA e_BLN_vntr_probe e_BLN_dna_probe
+  evidence := []
+/-- A VNTR probe is complementary to the VNTR -/
+def aqa_3_8_4_3_4_f52 : Statement where
+  id := "aqa-3.8.4.3-4.f52"
+  text := "A VNTR probe is complementary to the VNTR"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_vntr_probe e_BLN_complementary_to_vntr
+  evidence := []
+/-- A VNTR probe binds the VNTR fragments -/
+def aqa_3_8_4_3_4_f53 : Statement where
+  id := "aqa-3.8.4.3-4.f53"
+  text := "A VNTR probe binds the VNTR fragments"
+  claim := .rel ⟨.ro, 20339, false⟩ e_BLN_vntr_probe e_BLN_vntr_fragment
+  evidence := []
+/-- Some probes carry a radioactive label -/
+def aqa_3_8_4_3_4_f54 : Statement where
+  id := "aqa-3.8.4.3-4.f54"
+  text := "Some probes carry a radioactive label"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_dna_probe e_BLN_radioactive_label)
+  evidence := []
+/-- Some probes carry a fluorescent label -/
+def aqa_3_8_4_3_4_f55 : Statement where
+  id := "aqa-3.8.4.3-4.f55"
+  text := "Some probes carry a fluorescent label"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_dna_probe e_BLN_fluorescent_label)
+  evidence := []
+/-- Genetic fingerprinting makes the fragments visible -/
+def aqa_3_8_4_3_4_f56 : Statement where
+  id := "aqa-3.8.4.3-4.f56"
+  text := "Genetic fingerprinting makes the fragments visible"
+  claim := .rel Rel.hasPart e_BLN_genetic_fingerprinting e_BLN_band_visualisation
+  evidence := []
+/-- It makes the separated VNTR fragments visible -/
+def aqa_3_8_4_3_4_f57 : Statement where
+  id := "aqa-3.8.4.3-4.f57"
+  text := "It makes the separated VNTR fragments visible"
+  claim := .rel Rel.hasInput e_BLN_band_visualisation e_BLN_vntr_fragment
+  evidence := []
+/-- Some use a radioactive label -/
+def aqa_3_8_4_3_4_f58 : Statement where
+  id := "aqa-3.8.4.3-4.f58"
+  text := "Some use a radioactive label"
+  claim := .quant .some (.rel ⟨.ro, 57, false⟩ e_BLN_band_visualisation e_BLN_radioactive_label)
+  evidence := []
+/-- Some use a fluorescent label -/
+def aqa_3_8_4_3_4_f59 : Statement where
+  id := "aqa-3.8.4.3-4.f59"
+  text := "Some use a fluorescent label"
+  claim := .quant .some (.rel ⟨.ro, 57, false⟩ e_BLN_band_visualisation e_BLN_fluorescent_label)
+  evidence := []
+/-- Some make the bands visible with labelled VNTR probes -/
+def aqa_3_8_4_3_4_f60 : Statement where
+  id := "aqa-3.8.4.3-4.f60"
+  text := "Some make the bands visible with labelled VNTR probes"
+  claim := .quant .some (.rel ⟨.ro, 57, false⟩ e_BLN_band_visualisation e_BLN_vntr_probe)
+  evidence := []
+/-- This gives a pattern of bands -/
+def aqa_3_8_4_3_4_f61 : Statement where
+  id := "aqa-3.8.4.3-4.f61"
+  text := "This gives a pattern of bands"
+  claim := .rel Rel.hasOutput e_BLN_band_visualisation e_BLN_band_pattern
+  evidence := []
+/-- A genetic fingerprint is a pattern of bands -/
+def aqa_3_8_4_3_4_f62 : Statement where
+  id := "aqa-3.8.4.3-4.f62"
+  text := "A genetic fingerprint is a pattern of bands"
+  claim := .rel Rel.isA e_BLN_genetic_fingerprint e_BLN_band_pattern
+  evidence := []
+/-- A chance match from an unrelated person is very unlikely -/
+def aqa_3_8_4_3_4_f63 : Statement where
+  id := "aqa-3.8.4.3-4.f63"
+  text := "A chance match from an unrelated person is very unlikely"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_chance_match e_BLN_very_low
+  evidence := []
+/-- Two samples with matching fingerprints very probably come from one person -/
+def aqa_3_8_4_3_4_f64 : Statement where
+  id := "aqa-3.8.4.3-4.f64"
+  text := "Two samples with matching fingerprints very probably come from one person"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_same_source_probability e_BLN_very_high
+  evidence := []
+/-- Paternity testing compares genetic fingerprints -/
+def aqa_3_8_4_3_2_f1 : Statement where
+  id := "aqa-3.8.4.3-2.f1"
+  text := "Paternity testing compares genetic fingerprints"
+  claim := .rel Rel.hasPart e_BLN_paternity_testing e_BLN_fingerprint_comparison
+  evidence := []
+/-- Paternity testing works because VNTR alleles are inherited from both parents -/
+def aqa_3_8_4_3_2_f2 : Statement where
+  id := "aqa-3.8.4.3-2.f2"
+  text := "Paternity testing works because VNTR alleles are inherited from both parents"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_paternity_testing e_BLN_vntr_inheritance
+  evidence := []
+/-- Each band in a child's fingerprint matches a band of the mother or father -/
+def aqa_3_8_4_3_2_f3 : Statement where
+  id := "aqa-3.8.4.3-2.f3"
+  text := "Each band in a child's fingerprint matches a band of the mother or father"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_child_band e_BLN_parent_band_match)
+  evidence := []
+/-- Testing family relationships compares genetic fingerprints -/
+def aqa_3_8_4_3_6_f3 : Statement where
+  id := "aqa-3.8.4.3-6.f3"
+  text := "Testing family relationships compares genetic fingerprints"
+  claim := .rel Rel.hasPart e_BLN_family_relationship_testing e_BLN_fingerprint_comparison
+  evidence := []
+/-- Comparing genetic fingerprints shows how closely people are related -/
+def aqa_3_8_4_3_6_f4 : Statement where
+  id := "aqa-3.8.4.3-6.f4"
+  text := "Comparing genetic fingerprints shows how closely people are related"
+  claim := .rel ⟨.ro, 9006, false⟩ e_BLN_fingerprint_comparison e_BLN_kinship
+  evidence := []
+/-- Fingerprinting many members of a population assesses its genetic diversity -/
+def aqa_3_8_4_3_2_f4 : Statement where
+  id := "aqa-3.8.4.3-2.f4"
+  text := "Fingerprinting many members of a population assesses its genetic diversity"
+  claim := .rel Rel.isA e_BLN_population_fingerprinting e_BLN_diversity_assessment
+  evidence := []
+/-- It is genetic fingerprinting -/
+def aqa_3_8_4_3_2_f5 : Statement where
+  id := "aqa-3.8.4.3-2.f5"
+  text := "It is genetic fingerprinting"
+  claim := .rel Rel.isA e_BLN_population_fingerprinting e_BLN_genetic_fingerprinting
+  evidence := []
+/-- It measures the genetic diversity of the population -/
+def aqa_3_8_4_3_2_f6 : Statement where
+  id := "aqa-3.8.4.3-2.f6"
+  text := "It measures the genetic diversity of the population"
+  claim := .rel ⟨.ro, 9006, false⟩ e_BLN_population_fingerprinting e_BLN_genetic_diversity
+  evidence := []
+/-- It compares the fingerprints of many individuals -/
+def aqa_3_8_4_3_2_f7 : Statement where
+  id := "aqa-3.8.4.3-2.f7"
+  text := "It compares the fingerprints of many individuals"
+  claim := .rel Rel.hasPart e_BLN_population_fingerprinting e_BLN_fingerprint_comparison
+  evidence := []
+/-- Greater genetic diversity shows as more different band patterns -/
+def aqa_3_8_4_3_2_f8 : Statement where
+  id := "aqa-3.8.4.3-2.f8"
+  text := "Greater genetic diversity shows as more different band patterns"
+  claim := .effect e_BLN_genetic_diversity .pos (.phenotype e_BLN_band_pattern_variety)
+  evidence := []
+/-- Forensic fingerprinting is genetic fingerprinting -/
+def aqa_3_8_4_3_3_f1 : Statement where
+  id := "aqa-3.8.4.3-3.f1"
+  text := "Forensic fingerprinting is genetic fingerprinting"
+  claim := .rel Rel.isA e_BLN_forensic_fingerprinting e_BLN_genetic_fingerprinting
+  evidence := []
+/-- Forensic fingerprinting compares fingerprints -/
+def aqa_3_8_4_3_3_f2 : Statement where
+  id := "aqa-3.8.4.3-3.f2"
+  text := "Forensic fingerprinting compares fingerprints"
+  claim := .rel Rel.hasPart e_BLN_forensic_fingerprinting e_BLN_fingerprint_comparison
+  evidence := []
+/-- It uses DNA from the crime scene -/
+def aqa_3_8_4_3_3_f3 : Statement where
+  id := "aqa-3.8.4.3-3.f3"
+  text := "It uses DNA from the crime scene"
+  claim := .rel Rel.hasInput e_BLN_forensic_fingerprinting e_BLN_crime_scene_dna
+  evidence := []
+/-- Crime-scene DNA can come from blood -/
+def aqa_3_8_4_3_3_f4 : Statement where
+  id := "aqa-3.8.4.3-3.f4"
+  text := "Crime-scene DNA can come from blood"
+  claim := .quant .some (.rel ⟨.ro, 1000, false⟩ e_BLN_crime_scene_dna e_UBERON_0000178)
+  evidence := []
+/-- Crime-scene DNA can come from semen -/
+def aqa_3_8_4_3_3_f5 : Statement where
+  id := "aqa-3.8.4.3-3.f5"
+  text := "Crime-scene DNA can come from semen"
+  claim := .quant .some (.rel ⟨.ro, 1000, false⟩ e_BLN_crime_scene_dna e_UBERON_0001968)
+  evidence := []
+/-- Crime-scene DNA can come from hair -/
+def aqa_3_8_4_3_3_f6 : Statement where
+  id := "aqa-3.8.4.3-3.f6"
+  text := "Crime-scene DNA can come from hair"
+  claim := .quant .some (.rel ⟨.ro, 1000, false⟩ e_BLN_crime_scene_dna e_UBERON_0001037)
+  evidence := []
+/-- Crime-scene DNA can come from skin -/
+def aqa_3_8_4_3_3_f7 : Statement where
+  id := "aqa-3.8.4.3-3.f7"
+  text := "Crime-scene DNA can come from skin"
+  claim := .quant .some (.rel ⟨.ro, 1000, false⟩ e_BLN_crime_scene_dna e_UBERON_0002097)
+  evidence := []
+/-- It compares the crime-scene fingerprint -/
+def aqa_3_8_4_3_3_f8 : Statement where
+  id := "aqa-3.8.4.3-3.f8"
+  text := "It compares the crime-scene fingerprint"
+  claim := .rel Rel.hasInput e_BLN_forensic_fingerprinting e_BLN_crime_scene_fingerprint
+  evidence := []
+/-- with the suspects' fingerprints -/
+def aqa_3_8_4_3_3_f9 : Statement where
+  id := "aqa-3.8.4.3-3.f9"
+  text := "with the suspects' fingerprints"
+  claim := .rel Rel.hasInput e_BLN_forensic_fingerprinting e_BLN_suspect_fingerprint
+  evidence := []
+/-- It can identify a suspect -/
+def aqa_3_8_4_3_3_f10 : Statement where
+  id := "aqa-3.8.4.3-3.f10"
+  text := "It can identify a suspect"
+  claim := .quant .some (.rel ⟨.ro, 2413, false⟩ e_BLN_forensic_fingerprinting e_BLN_suspect_identification)
+  evidence := []
+/-- It can rule a suspect out -/
+def aqa_3_8_4_3_3_f11 : Statement where
+  id := "aqa-3.8.4.3-3.f11"
+  text := "It can rule a suspect out"
+  claim := .quant .some (.rel ⟨.ro, 2413, false⟩ e_BLN_forensic_fingerprinting e_BLN_suspect_exclusion)
+  evidence := []
+/-- A match links the suspect to the scene -/
+def aqa_3_8_4_3_6_f5 : Statement where
+  id := "aqa-3.8.4.3-6.f5"
+  text := "A match links the suspect to the scene"
+  claim := .effect e_BLN_fingerprint_match .pos (.phenotype e_BLN_suspect_link)
+  evidence := []
+/-- The less likely a chance match, the stronger the link a match gives -/
+def aqa_3_8_4_3_6_f6 : Statement where
+  id := "aqa-3.8.4.3-6.f6"
+  text := "The less likely a chance match, the stronger the link a match gives"
+  claim := .effect e_BLN_chance_match .neg (.phenotype e_BLN_suspect_link)
+  evidence := []
+/-- A mismatch rules the suspect out -/
+def aqa_3_8_4_3_6_f7 : Statement where
+  id := "aqa-3.8.4.3-6.f7"
+  text := "A mismatch rules the suspect out"
+  claim := .quant .most (.effect e_BLN_fingerprint_mismatch .pos (.process e_BLN_suspect_exclusion))
+  evidence := []
+/-- Medical diagnostic fingerprinting is genetic fingerprinting -/
+def aqa_3_8_4_3_3_f12 : Statement where
+  id := "aqa-3.8.4.3-3.f12"
+  text := "Medical diagnostic fingerprinting is genetic fingerprinting"
+  claim := .rel Rel.isA e_BLN_medical_fingerprinting e_BLN_genetic_fingerprinting
+  evidence := []
+/-- It can show the risk of a genetic disorder -/
+def aqa_3_8_4_3_3_f13 : Statement where
+  id := "aqa-3.8.4.3-3.f13"
+  text := "It can show the risk of a genetic disorder"
+  claim := .quant .some (.rel ⟨.ro, 9006, false⟩ e_BLN_medical_fingerprinting e_BLN_disorder_risk)
+  evidence := []
+/-- It can detect alleles linked to a genetic disorder or cancer -/
+def aqa_3_8_4_3_3_f14 : Statement where
+  id := "aqa-3.8.4.3-3.f14"
+  text := "It can detect alleles linked to a genetic disorder or cancer"
+  claim := .quant .some (.rel ⟨.ro, 9006, false⟩ e_BLN_medical_fingerprinting e_BLN_disorder_allele_presence)
+  evidence := []
+/-- It can identify the type of a cancer -/
+def aqa_3_8_4_3_3_f15 : Statement where
+  id := "aqa-3.8.4.3-3.f15"
+  text := "It can identify the type of a cancer"
+  claim := .quant .some (.rel ⟨.ro, 9006, false⟩ e_BLN_medical_fingerprinting e_BLN_cancer_type)
+  evidence := []
+/-- It can identify an infecting pathogen -/
+def aqa_3_8_4_3_3_f16 : Statement where
+  id := "aqa-3.8.4.3-3.f16"
+  text := "It can identify an infecting pathogen"
+  claim := .quant .some (.rel ⟨.ro, 9006, false⟩ e_BLN_medical_fingerprinting e_BLN_pathogen_identity)
+  evidence := []
+/-- Its results can help choose a treatment -/
+def aqa_3_8_4_3_6_f8 : Statement where
+  id := "aqa-3.8.4.3-6.f8"
+  text := "Its results can help choose a treatment"
+  claim := .quant .some (.rel ⟨.ro, 2413, false⟩ e_BLN_medical_fingerprinting e_BLN_treatment_choice)
+  evidence := []
+/-- Breeding fingerprinting is genetic fingerprinting -/
+def aqa_3_8_4_3_3_f17 : Statement where
+  id := "aqa-3.8.4.3-3.f17"
+  text := "Breeding fingerprinting is genetic fingerprinting"
+  claim := .rel Rel.isA e_BLN_breeding_fingerprinting e_BLN_genetic_fingerprinting
+  evidence := []
+/-- It shows how closely animals or plants are related -/
+def aqa_3_8_4_3_3_f18 : Statement where
+  id := "aqa-3.8.4.3-3.f18"
+  text := "It shows how closely animals or plants are related"
+  claim := .rel ⟨.ro, 9006, false⟩ e_BLN_breeding_fingerprinting e_BLN_kinship
+  evidence := []
+/-- It helps breeders avoid inbreeding -/
+def aqa_3_8_4_3_3_f19 : Statement where
+  id := "aqa-3.8.4.3-3.f19"
+  text := "It helps breeders avoid inbreeding"
+  claim := .quant .some (.rel ⟨.ro, 2413, false⟩ e_BLN_breeding_fingerprinting e_BLN_inbreeding_avoidance)
+  evidence := []
+/-- Inbreeding lowers genetic diversity -/
+def aqa_3_8_4_3_3_f20 : Statement where
+  id := "aqa-3.8.4.3-3.f20"
+  text := "Inbreeding lowers genetic diversity"
+  claim := .effect e_BLN_inbreeding .neg (.phenotype e_BLN_genetic_diversity)
+  evidence := []
+/-- Inbreeding raises the risk of recessive disorders -/
+def aqa_3_8_4_3_6_f9 : Statement where
+  id := "aqa-3.8.4.3-6.f9"
+  text := "Inbreeding raises the risk of recessive disorders"
+  claim := .effect e_BLN_inbreeding .pos (.phenotype e_BLN_recessive_disorder_risk)
+  evidence := []
+/-- Avoiding inbreeding helps keep genetic diversity -/
+def aqa_3_8_4_3_3_f21 : Statement where
+  id := "aqa-3.8.4.3-3.f21"
+  text := "Avoiding inbreeding helps keep genetic diversity"
+  claim := .quant .most (.effect e_BLN_inbreeding_avoidance .pos (.phenotype e_BLN_genetic_diversity))
+  evidence := []
+/-- It can confirm an animal's pedigree -/
+def aqa_3_8_4_3_3_f22 : Statement where
+  id := "aqa-3.8.4.3-3.f22"
+  text := "It can confirm an animal's pedigree"
+  claim := .quant .some (.rel ⟨.ro, 9006, false⟩ e_BLN_breeding_fingerprinting e_BLN_animal_pedigree)
+  evidence := []
+/-- It can confirm the identity of a plant variety -/
+def aqa_3_8_4_3_3_f23 : Statement where
+  id := "aqa-3.8.4.3-3.f23"
+  text := "It can confirm the identity of a plant variety"
+  claim := .quant .some (.rel ⟨.ro, 9006, false⟩ e_BLN_breeding_fingerprinting e_BLN_plant_variety_identity)
+  evidence := []
+/-- It can show whether a pedigree or variety claim is genuine -/
+def aqa_3_8_4_3_3_f24 : Statement where
+  id := "aqa-3.8.4.3-3.f24"
+  text := "It can show whether a pedigree or variety claim is genuine"
+  claim := .quant .some (.rel ⟨.ro, 2413, false⟩ e_BLN_breeding_fingerprinting e_BLN_claim_verification)
+  evidence := []
+/-- It can show which individuals carry alleles for desired characteristics -/
+def aqa_3_8_4_3_6_f10 : Statement where
+  id := "aqa-3.8.4.3-6.f10"
+  text := "It can show which individuals carry alleles for desired characteristics"
+  claim := .quant .some (.rel ⟨.ro, 9006, false⟩ e_BLN_breeding_fingerprinting e_BLN_desired_allele_carriage)
+  evidence := []
+/-- It helps breeders choose which individuals to breed from -/
+def aqa_3_8_4_3_6_f11 : Statement where
+  id := "aqa-3.8.4.3-6.f11"
+  text := "It helps breeders choose which individuals to breed from"
+  claim := .quant .some (.rel ⟨.ro, 2413, false⟩ e_BLN_breeding_fingerprinting e_BLN_parent_selection)
+  evidence := []
 
 end BioLean.ALevel.AQA38

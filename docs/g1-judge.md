@@ -83,9 +83,8 @@ pinned by any file. Mark schemes (task G1.7) are the nearest thing to a pinned a
 **121 of the 301 AQA knowledge rows (40 percent) are headings**: the paraphrase names a topic or
 sets a task and does not state the biology. For 80 of them, sections 3.1 to 3.5 and 3.7, the expected content
 is now pinned as 497 required facts, and the judge marks each fact: 3.1 written by hand (G1.13), 3.2 and
-3.3 by the merge route (G1.13b, G1.13c, below), 3.4, 3.5 and 3.7 the same way (G1.13d, e, g). The other 41
-heading rows (3.6 and 3.8) are still judged as before,
-with the judge supplying the content.
+3.3 by the merge route (G1.13b, G1.13c, below), 3.4, 3.5 and 3.7 the same way (G1.13d, e, g). Since G1.13f, h
+all 121 are pinned (780 facts): 3.6 and 3.8 the same way (last section of this file).
 
 ```bash
 uv run python scripts/coverage/facts.py           # heading rows and pinned facts, by section
@@ -1608,6 +1607,83 @@ ROWS="3.2.3-6 3.2.4-2 3.2.4-9 3.2.4-13 3.4.2-2 3.4.2-7 3.4.3-5 3.4.3-6 3.4.3-7 3
 uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build ALevel
 uv run python scripts/coverage/select_claims.py run --model haiku --fresh --rows $ROWS --pending $S/sel.json
 uv run python scripts/coverage/select_claims.py run --model haiku --pending $S/sel.json
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending $S/j.json
+for s in 3.1 3.2 3.3 3.4 3.5 3.6 3.7 3.8; do
+  uv run python scripts/coverage/judge.py run --model opus --board AQA --section $s --draws 1 --out data/alevel/judge/written-$s-opus.tsv --pending $S/o$s.json
+done
+# each --pending file: model_calls split, one subagent per batch, model_calls fill, rerun until 0 calls wait
+```
+
+## Required facts and claims for 3.6 and 3.8 (tasks G1.13f and G1.13h)
+
+The last 41 heading rows: 3.6 response to stimuli (28) and 3.8 gene expression (13). Both halves of the job in one
+task: pin the facts (the G1.13b to g merge route), then write claims to them (the G1.13j, k recipe).
+
+**Facts.** Sonnet and Opus each wrote facts for every row with the 80 pinned rows as examples of grain, Opus merged
+the two (3.6: 181 and 186 to 194; 3.8: 85 and 92 to 92), and an independent Opus reader labelled every fact
+(`trials/3.x-merged-opus-reader.tsv`). It flagged 6 of 286 and I agreed with all: dropped as off the row, what a DNA
+probe is and how it hybridises (3.8.4.2-3, both belong to 3.8.4.2-1); dropped as misleading, that low blood glucose
+makes cells swell and burst (3.6.4.1-3); reworded, a resting potential held by equilibrium, a substitution changing
+"at most one amino acid", and the distal tubule placed in the medulla. Pinned: 3.6 193 facts (6.9 a row), 3.8 90
+(6.9), at most 8 a row. Copy test clean. Three more were reworded while claims were written, because the claim
+reviewers found them false or long: fast-twitch fibres have "thicker" myosin filaments (they are the same width:
+now "many"), glucagon and adrenaline "do not enter the cell" (liver cells take adrenaline up: now "act from outside
+the cell"), and 3.6.4.3-3 F8 (36 words, over the 30-word limit). The reader had passed the first two.
+
+Haiku controls: with a row's own facts as claims it finds all of them on all 121 pinned rows. With one left out it
+misses exactly that one on 115 of 121; the 6 misses are all new (3.6 and 3.8). On 3.6.1.1-5, 3.6.1.2-1 and 3.6.2.1-5
+the dropped fact overlaps a neighbour (the reflex is fast and unconscious; stretch-mediated channels; the refractory
+period defined, then its cause) and Haiku credits it from that; on 3.6.2.2-4 it is a plain miss; on 3.6.4.1-2 and
+3.8.4.3-4 it misses a second fact as well. Recorded as exceptions in the test (`DROP_MISSES_HAIKU`), not tuned away.
+
+**Claims.** 16 Opus writers (2 to 4 rows each) and, per writer, an Opus reviewer told to refute, with the G1.13k
+preview (a draft applied to a temporary copy of `written/`, rendered, and the exact judge input printed; scratch, not
+committed). The merge script mapped aliases by curie and, new this time, local terms by label, so two drafts' "myosin
+head" became one term; reviewers were also told to read a neighbouring draft and use its aliases. 1,350 claims (974
+in 3.6, 376 in 3.8), 767 new terms (661 local), 81 retags. 5 claims failed the first build on RO typing ("determined
+by" with a process as object) and were restated as "depends on"; two local labels broke the house rule ("whether to
+have children") and were renamed.
+
+What reviewers caught (about 90 restated, 7 dropped, 30 added): universals false outside the textbook case (every
+neuromuscular junction is cholinergic: insects use glutamate; every Schwann cell myelinates; every myelin sheath is
+made by a Schwann cell; insulin speeds glucose uptake into all cells; ADH acts on the whole distal tubule; every
+tumour suppressor controls division: BRCA1 repairs DNA; every primer is DNA; most somatic gene therapy must be
+repeated), wrong or too narrow terms (PR:P68133 is human skeletal actin, not actin; CL:0002371 reads "adult somatic
+cell", wrong for infant gene therapy; an ontology "unidimensional cell growth" for cell elongation), labels that
+carried the fact or made the claim false ("nylon membrane", "high likelihood of return after treatment"), and facts
+the claims only reached through a label (the medulla's role in heart rate).
+
+**Result. G1 259 to 288 of 301 (86.0 to 95.7 percent; in part 23 to 11, not at all 6 to 1, no claim 13 to 1).** 38 of
+the 41 rows are whole for Haiku; facts stated 480 to 759 of 780 (279 of 283 on 3.6 and 3.8). The selector ran fresh
+on the 41 rows, then on the 114 rows that met a new candidate; no row outside 3.6 and 3.8 changed its verdict. The
+Opus second judge calls 40 of 42 rows of 3.6 and 36 of 38 of 3.8 whole and agrees with Haiku on 40 and 37.
+
+| row | Haiku | missing (judge's reason) | why |
+|---|---|---|---|
+| 3.6.1.2-1 | in part (3 of 3) | F1, every receptor responds to one kind of stimulus | stated as "most" (Opus calls it whole) |
+| 3.6.4.3-3 | in part (3 of 3) | F1, the collecting duct as part of the nephron | it is not, by most anatomy: the claims say it joins the nephron |
+| 3.8.4.3-2 | in part (Opus tie-break) | F7, every child's band matches a parent's | stated as "most": new mutations break it |
+
+Opus differs on 3.6.2.2-1 (many mitochondria only in some presynaptic knobs) and 3.8.2.3-1 (no causal link from
+capsule to staying in place). All four are facts stated more strongly than the biology allows; the claims stay true
+and the judge sees the hedge. Rows not whole now: these 3, 3.1's 7 (G1.4c, G1.9l), 3.3.1-1 and 3.3.2-9, -10 (G1.13l).
+
+**Cost.** API $0: every call through the subagent route. About 5 million subagent tokens: 0.6 million for the facts
+(writers, merge, readers, controls), 2.4 million for the 32 writers and reviewers, 2.0 million for about 200 selector
+calls, about 160 Haiku draws and about 100 Opus calls (tie-breaks, second judge, reruns after the fact rewords).
+
+```bash
+S=$SCRATCH; W="uv run python scripts/coverage/write_facts.py"; T=data/alevel/trials; E="--examples data/alevel/required_facts.tsv"
+for s in 3.6 3.8; do
+  $W write --section $s --model claude-sonnet-5-5 $E --out $T/$s-written-sonnet.tsv --pending $S/ws$s.json
+  $W write --section $s --model claude-opus-5-5 $E --out $T/$s-written-opus.tsv --pending $S/wo$s.json
+  $W prune --model claude-opus-5-5 --draft $T/$s-written-sonnet.tsv $T/$s-written-opus.tsv --out $T/$s-merged-opus.tsv --pending $S/m$s.json
+done
+# reader per section, facts into required_facts.tsv, then the two controls (judge.py --facts-only --control [--drop-one])
+# claims: drafts merged into data/alevel/written/*.tsv, then
+uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build ALevel
+uv run python scripts/coverage/select_claims.py run --model haiku --fresh --rows $ROWS --pending $S/sel.json   # the 41 rows
+uv run python scripts/coverage/select_claims.py run --model haiku --pending $S/sel2.json
 uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending $S/j.json
 for s in 3.1 3.2 3.3 3.4 3.5 3.6 3.7 3.8; do
   uv run python scripts/coverage/judge.py run --model opus --board AQA --section $s --draws 1 --out data/alevel/judge/written-$s-opus.tsv --pending $S/o$s.json

@@ -40,17 +40,24 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 86.0 percent: 259 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 23 in part, 6 not at all, 13 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 10 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 3,539 claims on 2,060 terms, 1,464 local, no claim has evidence yet. Required facts pinned for the heading rows of 3.1 to 3.5 and 3.7 (80 rows, 497 facts); the claims state 480 of them. Every pinned row of 3.2, 3.4, 3.5 and 3.7 is whole (G1.13j, k). Of the 42 rows not whole: 32 are headings of 3.6 and 3.8 waiting for facts (G1.13f, h), 6 are 3.1's pinned rows (G1.4c), 3.3.1-1 needs a quotient (G1.9i), 3.3.2-9 and -10 are method, 3.1.4.2-6 has no claim. 76.1 percent before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 95.7 percent: 288 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 11 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 759 of them. 4,889 claims on 2,826 terms, 2,124 local, no claim has evidence yet. Of the 13 rows not whole: 3.1's 7 (6 pinned, G1.4c; 3.1.4.2-6 no claim, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.1.2-1, 3.6.4.3-3 and 3.8.4.3-2 (facts stronger than the biology, G1.13n). 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 20.1 percent, set by cells: cells 116 of 576 (20.1; 97 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97 and 105 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 3 have a model. Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 0.4 percent (genes 1 of 243); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111) |
 
 ## In progress
 
-- G1.13f, h Required facts for 3.6 and 3.8: Opus (personal), delegated thread, restarted 2026-12-13 11:00 UTC after the gero subscription hit its 5-hour limit; branch `t3/pin-response-expression-facts`.
 - G3.8c Asthma genes and treatments: Neon, delegated thread, resumed 2026-12-13 11:00 UTC from `t3/asthma-join-links` (WIP saved by coordinator).
 
 ## Ready
 
+- **G1.13n Facts stronger than the biology** (small, decision; from G1.13f, h). 3 rows stay in part because the claims hedge where the
+  pinned fact overstates: 3.6.1.2-1 F1 (every receptor responds to one stimulus), 3.6.4.3-3 F1 (collecting duct as part of the nephron),
+  3.8.4.3-2 F7 (every child's band matches a parent's); Opus also flags 3.6.2.2-1 F2 (many mitochondria in every knob) and 3.8.2.3-1
+  (capsule as the cause). Either reword the facts to what is true (the board's simplification is the issue) or accept them as is.
+- **G1.13o Wrong claims found by G1.13f, h reviewers outside their rows** (tiny). `aqa-3.6.tsv` 3.6.2.1-1.d (every motor neurone's
+  cell body in the CNS) and .h (terminals always on muscle): false for autonomic motor neurones; the claim that the myelin sheath is part
+  of a Schwann cell is false in the CNS. The textbook rounds ground actin as `PR:P68133`, human skeletal actin (ACTA1). Restate, then
+  rerun the selector and judges on the rows they serve.
 - **D-tasks: carry out Dan's 2026-12-13 decisions** (see "Decided (Dan, 2026-12-13)"). Suggested grouping, one PR
   each: (i) done, PR 102; (ii) D1 + D5 + D14
   "beside the share" columns in g3.py; (iii) D7 + D15 + D8 + D10 in the G2 scripts; (iv) D11 protein form in the core
@@ -82,11 +89,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G1.9j 3.4's claims use the rank "species" as a taxon** (code, tiny; from G1.9f). TAXRANK:0000006 is the rank; claims
   3.4.5-1 to -4 ("a species is a taxon", "a species is inside a genus", "Homo sapiens is a species") read it as a class
   of organisms. Switch them to `BLN:species` (G1.9f) or state "has rank"; rerun selector and judges on 3.4.5.
-- **G1.9k Tumour rows of 3.8 from the written claims** (small; from G1.9g). 3.8.2.3-2 (oncogenes, tumour suppressor genes,
-  their abnormal methylation, oestrogen in some breast cancers) is in part for Haiku and not at all for Opus, and
-  3.8.2.3-1 (benign against malignant) has no claim: both are headings, so they wait on G1.13h's facts, but the claims
-  are plain biology (an oncogene raises cell division; a tumour suppressor gene lowers it; methylation of a tumour
-  suppressor gene silences it). Write them with the 3.8 file if Dan's G1.13 call is slow.
 - **G1.4c 3.1's pinned rows the G1.4b rerun lost** (small; from G1.4b; now the largest pinned gap: 6 rows, 7 facts, after G1.13k. Use G1.13k's writer, reviewer and read-back preview recipe, `docs/g1-judge.md`). The selector rerun cost 3.1.3-6 its F3 (many
   energy-rich C-H bonds make a compact store; both judges) and 3.1.3-9 its F1 (Haiku only; Opus whole). F3 is a "so"
   (C12); F1 flips with the selector (back after G1.11e's rerun: 65 of 73). G1.9m's rerun cost 3.1.4.1-7 its F1 (proteins'
@@ -207,7 +209,7 @@ Days 1 to 3:
 - **G1.13d to h Required facts for the other heading rows** (bulk; ready: Dan decided D16 on 2026-12-13, the v1 merge
   route; no longer waits on Dan). One task per section: ~~b 3.2 cells (20 rows)~~ and ~~c 3.3 exchange (21)~~ done
   (PR 103); ~~d 3.4 genetic information (10)~~, ~~e 3.5 energy transfers (5)~~ and ~~g 3.7 genetics and populations
-  (12)~~ done (PR 107); f 3.6 response (28), h 3.8 gene expression (13) remain. Recipe in `docs/g1-judge.md`, "Sections 3.2 and 3.3 by the merge
+  (12)~~ done (PR 107); ~~f 3.6 response (28)~~ and ~~h 3.8 gene expression (13)~~ done (PR 113): every heading row is pinned. Recipe in `docs/g1-judge.md`, "Sections 3.2 and 3.3 by the merge
   route": Sonnet and Opus write with `--examples`, Opus merges, an Opus reader per section, copy test, both Haiku
   controls, then the selector and both judges. All of it runs through `--pending` while the CLI cannot log in. Two
   sections fit an hour. About 12 of these rows are skills filed as knowledge (see "G1 denominator").
@@ -546,6 +548,11 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 113 (G1.13f, h, Opus 5.5): **required facts for the heading rows of 3.6 and 3.8, and claims written to
+  them; G1 86.0 to 95.7 percent (259 to 288 of 301).** Every heading row is now pinned (121 rows, 780 facts; 759 stated). Facts by the
+  merge route (3.6 193, 3.8 90; reader flagged 6 of 286, 3 more reworded while writing claims, 2 of them false). 1,350 claims by 16
+  Opus writers and 16 refuting reviewers (767 new terms, 661 local). 38 of 41 rows whole; Opus agrees on 77 of 80. Haiku's drop-one
+  control is exact on 115 of 121 (6 named exceptions). Subagent route, $0 API, about 5 million subagent tokens. `docs/g1-judge.md`.
 - 2026-12-13 pull request 112 (G3.8f, Opus 5.5 WIP + Gemini 4 Neon): **rheumatoid arthritis's other GO-placed genes.
   Genes 16 to 25 of 72 (22.2 to 34.7 percent), still RA's lowest share; Codex's review turned down CCR6's and PADI2's quotes (27 before review).** Joined
   9 new genes (AIRE, ETS1, FCGR2A, IL12B, IL6R, PTPN2, REL, RUNX1, TRAF3IP2); CCR6 (quotes about recruitment, not

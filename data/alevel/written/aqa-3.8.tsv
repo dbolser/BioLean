@@ -1,52 +1,52 @@
 id	rows	claim	text
 aqa-3.8.1-1.a	3.8.1-1	.quant .some (.rel #during @gene_mutation @dna_replication)	Some gene mutations arise during DNA replication
-aqa-3.8.1-1.b	3.8.1-1	.rel #isa @base_addition @gene_mutation	Adding a base is a gene mutation
-aqa-3.8.1-1.c	3.8.1-1	.rel #isa @base_deletion @gene_mutation	Deleting a base is a gene mutation
-aqa-3.8.1-1.d	3.8.1-1	.rel #isa @base_substitution @gene_mutation	Substituting a base is a gene mutation
-aqa-3.8.1-1.e	3.8.1-1	.rel #isa @base_inversion @gene_mutation	Inverting a sequence of bases is a gene mutation
-aqa-3.8.1-1.f	3.8.1-1	.rel #isa @base_duplication @gene_mutation	Duplicating a sequence of bases is a gene mutation
-aqa-3.8.1-1.g	3.8.1-1	.rel #isa @base_translocation @gene_mutation	Translocating a sequence of bases is a gene mutation
+aqa-3.8.1-1.b	3.8.1-1;3.8.1-5	.rel #isa @base_addition @gene_mutation	Adding a base is a gene mutation
+aqa-3.8.1-1.c	3.8.1-1;3.8.1-5	.rel #isa @base_deletion @gene_mutation	Deleting a base is a gene mutation
+aqa-3.8.1-1.d	3.8.1-1;3.8.1-5	.rel #isa @base_substitution @gene_mutation	Substituting a base is a gene mutation
+aqa-3.8.1-1.e	3.8.1-1;3.8.1-5	.rel #isa @base_inversion @gene_mutation	Inverting a sequence of bases is a gene mutation
+aqa-3.8.1-1.f	3.8.1-1;3.8.1-5	.rel #isa @base_duplication @gene_mutation	Duplicating a sequence of bases is a gene mutation
+aqa-3.8.1-1.g	3.8.1-1;3.8.1-5	.rel #isa @base_translocation @gene_mutation	Translocating a sequence of bases is a gene mutation
 aqa-3.8.1-2.a	3.8.1-2	.quant .some (.rel #char @gene_mutation @spontaneous)	Some gene mutations arise spontaneously
 aqa-3.8.1-2.b	3.8.1-2	.effect @mutagen .pos (.phenotype @mutation_rate)	Mutagenic agents raise the mutation rate
-aqa-3.8.1-2.d	3.8.1-2	.quant .some (.rel #diff @mutant_polypeptide @aa_order)	Some polypeptides encoded by a mutated gene have a different amino acid sequence
+aqa-3.8.1-2.d	3.8.1-2;3.8.1-5	.quant .some (.rel #diff @mutant_polypeptide @aa_order)	Some polypeptides encoded by a mutated gene have a different amino acid sequence
 aqa-3.8.1-3.a	3.8.1-3	.rel #isa @one_triplet_mutation @gene_mutation	Some gene mutations change only one triplet
 aqa-3.8.1-3.b	3.8.1-3	.quant .most (.rel #isa @base_substitution @one_triplet_mutation)	A substitution of one base changes only one triplet
-aqa-3.8.1-3.c	3.8.1-3	.rel #char @genetic_code @degenerate	The genetic code is degenerate
+aqa-3.8.1-3.c	3.8.1-3;3.8.1-5	.rel #char @genetic_code @degenerate	The genetic code is degenerate
 aqa-3.8.1-3.d	3.8.1-3	.quant .some (.noEffect @one_triplet_mutation (.phenotype @aa_order))	Some mutations of one triplet leave the amino acid sequence unchanged
 aqa-3.8.1-3.e	3.8.1-3	.quant .some (.rel #diff @mutant_polypeptide @aa_order)	Others change the encoded amino acid
 aqa-3.8.1-3.f	3.8.1-3	.rel #isa @silent_mutation @one_triplet_mutation	A mutation of one triplet can leave the amino acid unchanged
-aqa-3.8.1-3.g	3.8.1-3	.rel #dependson @silent_mutation (@genetic_code.refine #char @degenerate)	That depends on the genetic code being degenerate
-aqa-3.8.1-3.h	3.8.1-3	.noEffect @silent_mutation (.phenotype @aa_order)	Such a mutation leaves the amino acid sequence unchanged
+aqa-3.8.1-3.g	3.8.1-3;3.8.1-5	.rel #dependson @silent_mutation (@genetic_code.refine #char @degenerate)	That depends on the genetic code being degenerate
+aqa-3.8.1-3.h	3.8.1-3;3.8.1-5	.noEffect @silent_mutation (.phenotype @aa_order)	Such a mutation leaves the amino acid sequence unchanged
 aqa-3.8.1-4.a	3.8.1-4	.rel #isa @frame_shift @gene_mutation	A frame shift is a gene mutation
-aqa-3.8.1-4.b	3.8.1-4	.rel #diff (@downstream_triplet.refine #formed @frame_shift) @reading_frame	A frame shift changes the reading of every triplet after the mutation point
-aqa-3.8.1-4.c	3.8.1-4	.quant .most (.rel #diff (@downstream_triplet.refine #formed @frame_shift) @base_sequence)	So almost every triplet after the mutation point has different bases
-aqa-3.8.1-4.d	3.8.1-4	.quant .some (.effect @base_addition .pos (.process @frame_shift))	Some additions of bases cause a frame shift
-aqa-3.8.1-4.e	3.8.1-4	.quant .some (.effect @base_deletion .pos (.process @frame_shift))	Some deletions of bases cause a frame shift
+aqa-3.8.1-4.b	3.8.1-4;3.8.1-5	.rel #diff (@downstream_triplet.refine #formed @frame_shift) @reading_frame	A frame shift changes the reading of every triplet after the mutation point
+aqa-3.8.1-4.c	3.8.1-4;3.8.1-5	.quant .most (.rel #diff (@downstream_triplet.refine #formed @frame_shift) @base_sequence)	So almost every triplet after the mutation point has different bases
+aqa-3.8.1-4.d	3.8.1-4;3.8.1-5	.quant .some (.effect @base_addition .pos (.process @frame_shift))	Some additions of bases cause a frame shift
+aqa-3.8.1-4.e	3.8.1-4;3.8.1-5	.quant .some (.effect @base_deletion .pos (.process @frame_shift))	Some deletions of bases cause a frame shift
 aqa-3.8.1-4.f	3.8.1-4	.noEffect @base_substitution (.process @frame_shift)	A substitution does not cause a frame shift
 aqa-3.8.2.1-1.a	3.8.2.1-1	.rel #cap @totipotent_cell @cell_division	A totipotent cell can divide
 aqa-3.8.2.1-1.b	3.8.2.1-1	.rel #potential @totipotent_cell @any_body_cell	A totipotent cell can give rise to any type of body cell
 aqa-3.8.2.1-1.c	3.8.2.1-1;3.8.2.1-4	.rel #char @totipotent_cell @potency_all	A totipotent cell can give rise to every type of body cell
 aqa-3.8.2.1-2.a	3.8.2.1-2	.rel #isa @selective_expression @gene_expression	Expressing only some genes is gene expression
-aqa-3.8.2.1-2.b	3.8.2.1-2	.rel #part @cell_differentiation @selective_expression	Cell specialisation comes from expressing only some of the cell's genes
+aqa-3.8.2.1-2.b	3.8.2.1-2;3.8.2.1-6	.rel #part @cell_differentiation @selective_expression	Cell specialisation comes from expressing only some of the cell's genes
 aqa-3.8.2.1-2.c	3.8.2.1-2	.rel #formed @specialised_cell @cell_differentiation	A specialised cell results from cell differentiation
 aqa-3.8.2.1-2.d	3.8.2.1-2	.rel #cap @totipotent_cell @cell_differentiation	Totipotent cells can specialise
 aqa-3.8.2.1-2.e	3.8.2.1-2	.rel #isa @cell_differentiation @developmental_process	Cell differentiation is part of development
-aqa-3.8.2.1-2.f	3.8.2.1-2	.effect @selective_expression .pos (.process @cell_differentiation)	Expressing only some genes makes cells specialise
+aqa-3.8.2.1-2.f	3.8.2.1-2;3.8.2.1-6	.effect @selective_expression .pos (.process @cell_differentiation)	Expressing only some genes makes cells specialise
 aqa-3.8.2.1-2.g	3.8.2.1-2	.quant .some (.rel #cap @totipotent_cell @selective_expression)	Totipotent cells come to express only some of their genes
-aqa-3.8.2.1-2.h	3.8.2.1-2	.quant .most (.rel #part @selective_expression @translation)	Expressing only some genes means translating only part of the DNA
+aqa-3.8.2.1-2.h	3.8.2.1-2;3.8.2.1-6	.quant .most (.rel #part @selective_expression @translation)	Expressing only some genes means translating only part of the DNA
 aqa-3.8.2.1-3.a	3.8.2.1-3	.rel #partof (@totipotent_cell.inCtx { taxon := @mammalia }) @embryo	In mammals totipotent cells are found in the embryo
 aqa-3.8.2.1-3.b	3.8.2.1-3	.rel #exends (@totipotent_cell.inCtx { taxon := @mammalia }) @cleavage_stage	In mammals totipotent cells last only into the early (cleavage) stage of the embryo
 aqa-3.8.2.1-3.c	3.8.2.1-3	.notRel #exoverlap (@totipotent_cell.inCtx { taxon := @mammalia }) @adult_stage	A mammal has no totipotent cells as an adult
 aqa-3.8.2.1-4.a	3.8.2.1-4	.quant .some (.rel #part (@embryo.inCtx { taxon := @mammalia }) @pluripotent_cell)	Mammalian embryos contain pluripotent cells
 aqa-3.8.2.1-4.b	3.8.2.1-4	.rel #part (@adult_organism.inCtx { taxon := @mammalia }) @multipotent_cell	An adult mammal has multipotent cells
-aqa-3.8.2.1-4.c	3.8.2.1-4	.rel #part (@adult_organism.inCtx { taxon := @mammalia }) @unipotent_cell	An adult mammal has unipotent cells
+aqa-3.8.2.1-4.c	3.8.2.1-4;3.8.2.1-6	.rel #part (@adult_organism.inCtx { taxon := @mammalia }) @unipotent_cell	An adult mammal has unipotent cells
 aqa-3.8.2.1-4.d	3.8.2.1-4	.rel #cap @multipotent_cell @cell_division	Multipotent cells can divide
-aqa-3.8.2.1-4.e	3.8.2.1-4	.rel #cap @unipotent_cell @cell_division	Unipotent cells can divide
+aqa-3.8.2.1-4.e	3.8.2.1-4;3.8.2.1-6	.rel #cap @unipotent_cell @cell_division	Unipotent cells can divide
 aqa-3.8.2.1-4.f	3.8.2.1-4	.rel #char @multipotent_cell @potency_limited	Multipotent cells give rise to only a few cell types
-aqa-3.8.2.1-4.g	3.8.2.1-4	.rel #char @unipotent_cell @potency_one	Unipotent cells give rise to only one cell type
+aqa-3.8.2.1-4.g	3.8.2.1-4;3.8.2.1-6	.rel #char @unipotent_cell @potency_one	Unipotent cells give rise to only one cell type
 aqa-3.8.2.1-4.h	3.8.2.1-4	.notRel #char @multipotent_cell @potency_all	Multipotent cells cannot give rise to every type of body cell
 aqa-3.8.2.1-4.i	3.8.2.1-4	.notRel #char @unipotent_cell @potency_all	Unipotent cells cannot give rise to every type of body cell
-aqa-3.8.2.1-4.j	3.8.2.1-4	.quant .some (.rel #potential @unipotent_cell @cardiomyocyte)	Some unipotent cells give rise to cardiomyocytes
+aqa-3.8.2.1-4.j	3.8.2.1-4;3.8.2.1-6	.quant .some (.rel #potential @unipotent_cell @cardiomyocyte)	Some unipotent cells give rise to cardiomyocytes
 aqa-3.8.2.1-5.a	3.8.2.1-5	.rel #cap @pluripotent_cell @cell_division	Pluripotent stem cells can divide
 aqa-3.8.2.1-5.b	3.8.2.1-5	.rel #char @pluripotent_cell @unlimited_division	Pluripotent stem cells can divide without limit
 aqa-3.8.2.1-5.c	3.8.2.1-5	.quant .some (.rel #in @stem_cell_therapy @pluripotent_cell)	Some treatments of human disorders use pluripotent stem cells
@@ -69,33 +69,33 @@ aqa-3.8.2.2-1.g	3.8.2.2-1	.quant .some (.effect (@tf_import.inCtx { cellType := 
 aqa-3.8.2.2-1.h	3.8.2.2-1	.quant .some (.effect (@tf_import.inCtx { cellType := @eukaryotic_cell }) .neg (.process @target_transcription))	Moving into the nucleus lets others switch their target genes off
 aqa-3.8.2.2-1.i	3.8.2.2-1	.rel #isa @estradiol @steroid_hormone	Oestrogen (oestradiol) is a steroid hormone
 aqa-3.8.2.2-1.j	3.8.2.2-1	.rel #role @estradiol @estrogen	Oestradiol acts as an oestrogen
-aqa-3.8.2.2-1.k	3.8.2.2-1	.rel #molint @estradiol @estrogen_receptor	Oestrogen binds the oestrogen receptor
-aqa-3.8.2.2-1.l	3.8.2.2-1	.rel #isa @estrogen_receptor @transcription_factor	The oestrogen receptor is a transcription factor
-aqa-3.8.2.2-1.m	3.8.2.2-1	.effect @estradiol .pos (.activity @estrogen_receptor)	Oestrogen binding activates the receptor
+aqa-3.8.2.2-1.k	3.8.2.2-1;3.8.2.3-2	.rel #molint @estradiol @estrogen_receptor	Oestrogen binds the oestrogen receptor
+aqa-3.8.2.2-1.l	3.8.2.2-1;3.8.2.3-2	.rel #isa @estrogen_receptor @transcription_factor	The oestrogen receptor is a transcription factor
+aqa-3.8.2.2-1.m	3.8.2.2-1;3.8.2.3-2	.effect @estradiol .pos (.activity @estrogen_receptor)	Oestrogen binding activates the receptor
 aqa-3.8.2.2-1.n	3.8.2.2-1	.quant .some (.rel #loc @estrogen_receptor @cytoplasm)	The receptor can be in the cytoplasm
 aqa-3.8.2.2-1.o	3.8.2.2-1	.quant .some (.rel #particip @estrogen_receptor @tf_import)	The receptor moves into the nucleus
 aqa-3.8.2.2-1.p	3.8.2.2-1	.rel #molint @estrogen_receptor @dna	The receptor binds DNA
 aqa-3.8.2.2-1.q	3.8.2.2-1	.mediatedBy @estradiol .pos (.process @er_target_transcription) (.activity @estrogen_receptor)	Oestrogen switches on transcription of its target genes through its receptor
 aqa-3.8.2.2-1.r	3.8.2.2-1	.rel #part @er_target_transcription @transcription_initiation	It does so by starting transcription
-aqa-3.8.2.2-3.a	3.8.2.2-3	.rel #char @epigenetic_regulation @heritable	Epigenetic changes are heritable
-aqa-3.8.2.2-3.b	3.8.2.2-3	.rel #isa @epigenetic_regulation @gene_expression_regulation	Epigenetics is a change in how genes work
-aqa-3.8.2.2-3.c	3.8.2.2-3	.noEffect @epigenetic_regulation (.phenotype @base_sequence)	Epigenetic changes do not change the base sequence of DNA
-aqa-3.8.2.2-3.d	3.8.2.2-3	.quant .some (.effect @environmental_change .pos (.process @epigenetic_regulation))	Changes in the environment cause epigenetic changes
+aqa-3.8.2.2-3.a	3.8.2.2-3;3.8.2.2-2	.rel #char @epigenetic_regulation @heritable	Epigenetic changes are heritable
+aqa-3.8.2.2-3.b	3.8.2.2-3;3.8.2.2-2;3.8.2.2-4	.rel #isa @epigenetic_regulation @gene_expression_regulation	Epigenetics is a change in how genes work
+aqa-3.8.2.2-3.c	3.8.2.2-3;3.8.2.2-2;3.8.2.2-4	.noEffect @epigenetic_regulation (.phenotype @base_sequence)	Epigenetic changes do not change the base sequence of DNA
+aqa-3.8.2.2-3.d	3.8.2.2-3;3.8.2.2-2	.quant .some (.effect @environmental_change .pos (.process @epigenetic_regulation))	Changes in the environment cause epigenetic changes
 aqa-3.8.2.2-3.e	3.8.2.2-3	.rel #isa @dna_methylation @methylation	DNA methylation is methylation
 aqa-3.8.2.2-3.f	3.8.2.2-3	.rel #in @dna_methylation @dna	Methylation of DNA acts on DNA
-aqa-3.8.2.2-3.g	3.8.2.2-3	.quant .some (.rel #part @epigenetic_regulation @dna_methylation)	Some epigenetic changes are by methylation of DNA
+aqa-3.8.2.2-3.g	3.8.2.2-3;3.8.2.2-2	.quant .some (.rel #part @epigenetic_regulation @dna_methylation)	Some epigenetic changes are by methylation of DNA
 aqa-3.8.2.2-3.h	3.8.2.2-3	.quant .most (.effect (@dna_methylation.inCtx { cellType := @eukaryotic_cell }) .neg (.process @transcription))	In eukaryotes, more methylation of DNA inhibits transcription
-aqa-3.8.2.2-3.i	3.8.2.2-3	.quant .some (.effect @environmental_change .pos (.process @dna_methylation))	Some environmental changes raise methylation of DNA
+aqa-3.8.2.2-3.i	3.8.2.2-3;3.8.2.2-2	.quant .some (.effect @environmental_change .pos (.process @dna_methylation))	Some environmental changes raise methylation of DNA
 aqa-3.8.2.2-3.j	3.8.2.2-3	.rel #isa @histone_acetylation @protein_acetylation	Acetylation of histones is protein acetylation
-aqa-3.8.2.2-3.k	3.8.2.2-3	.rel #in @histone_acetylation @histone	It acts on histones
-aqa-3.8.2.2-3.l	3.8.2.2-3	.rel #noncov @histone @dna	Histones are associated with DNA
-aqa-3.8.2.2-3.m	3.8.2.2-3	.rel #in @histone_deacetylation @histone	Deacetylation acts on histones
-aqa-3.8.2.2-3.n	3.8.2.2-3	.quant .most (.effect @histone_acetylation .pos (.process @transcription))	Acetylated histones allow transcription
-aqa-3.8.2.2-3.o	3.8.2.2-3	.quant .most (.effect @histone_deacetylation .neg (.process @transcription))	Less acetylation of histones inhibits transcription
-aqa-3.8.2.2-3.p	3.8.2.2-3	.quant .some (.rel #part @epigenetic_regulation @histone_deacetylation)	Some epigenetic changes are by decreased acetylation of histones
-aqa-3.8.2.2-3.q	3.8.2.2-3	.quant .some (.effect @environmental_change .pos (.process @histone_deacetylation))	Some environmental changes lower acetylation of histones
-aqa-3.8.2.2-3.r	3.8.2.2-3	.quant .some (.mediatedBy @environmental_change .neg (.process @transcription) (.process @dna_methylation))	Environmental change can inhibit transcription through more methylation of DNA
-aqa-3.8.2.2-3.s	3.8.2.2-3	.quant .some (.mediatedBy @environmental_change .neg (.process @transcription) (.process @histone_deacetylation))	Environmental change can inhibit transcription through less acetylation of histones
+aqa-3.8.2.2-3.k	3.8.2.2-3;3.8.2.2-2	.rel #in @histone_acetylation @histone	It acts on histones
+aqa-3.8.2.2-3.l	3.8.2.2-3;3.8.2.2-2	.rel #noncov @histone @dna	Histones are associated with DNA
+aqa-3.8.2.2-3.m	3.8.2.2-3;3.8.2.2-2	.rel #in @histone_deacetylation @histone	Deacetylation acts on histones
+aqa-3.8.2.2-3.n	3.8.2.2-3;3.8.2.2-2	.quant .most (.effect @histone_acetylation .pos (.process @transcription))	Acetylated histones allow transcription
+aqa-3.8.2.2-3.o	3.8.2.2-3;3.8.2.2-2	.quant .most (.effect @histone_deacetylation .neg (.process @transcription))	Less acetylation of histones inhibits transcription
+aqa-3.8.2.2-3.p	3.8.2.2-3;3.8.2.2-2	.quant .some (.rel #part @epigenetic_regulation @histone_deacetylation)	Some epigenetic changes are by decreased acetylation of histones
+aqa-3.8.2.2-3.q	3.8.2.2-3;3.8.2.2-2	.quant .some (.effect @environmental_change .pos (.process @histone_deacetylation))	Some environmental changes lower acetylation of histones
+aqa-3.8.2.2-3.r	3.8.2.2-3;3.8.2.2-2	.quant .some (.mediatedBy @environmental_change .neg (.process @transcription) (.process @dna_methylation))	Environmental change can inhibit transcription through more methylation of DNA
+aqa-3.8.2.2-3.s	3.8.2.2-3;3.8.2.2-2	.quant .some (.mediatedBy @environmental_change .neg (.process @transcription) (.process @histone_deacetylation))	Environmental change can inhibit transcription through less acetylation of histones
 aqa-3.8.2.2-5.a	3.8.2.2-5	.effect @rnai .neg (.process @rnai_target_translation)	RNA interference blocks translation of mRNA from its target genes
 aqa-3.8.2.2-5.b	3.8.2.2-5	.rel #in @rnai_target_translation @mrna	That translation reads mRNA
 aqa-3.8.2.2-5.c	3.8.2.2-5	.rel #isa @rnai_target_translation @translation	It is translation
@@ -159,7 +159,7 @@ aqa-3.8.4.1-2.l	3.8.4.1-2	.quant .most (.rel #cap @restriction_enzyme @restricti
 aqa-3.8.4.1-2.m	3.8.4.1-2	.rel #isa @gene_synthesis @fragment_production	Making the gene in a gene machine is a way to produce a DNA fragment
 aqa-3.8.4.1-2.n	3.8.4.1-2	.rel #out @gene_synthesis @dna_fragment	A gene machine gives a DNA fragment
 aqa-3.8.4.1-3.a	3.8.4.1-3	.effect @dna_amplification .pos (.amount @dna_fragment)	Amplifying a DNA fragment makes many copies of it
-aqa-3.8.4.1-3.b	3.8.4.1-3	.rel #isa @pcr @dna_amplification	PCR amplifies DNA fragments
+aqa-3.8.4.1-3.b	3.8.4.1-3;3.8.4.3-2;3.8.4.3-4	.rel #isa @pcr @dna_amplification	PCR amplifies DNA fragments
 aqa-3.8.4.1-3.c	3.8.4.1-3	.rel #char @pcr @in_vitro	PCR is done in vitro
 aqa-3.8.4.1-3.d	3.8.4.1-3;3.8.4.1-5	.rel #isa @in_vivo_cloning @dna_amplification	Copying fragments in host cells is amplification
 aqa-3.8.4.1-3.e	3.8.4.1-3;3.8.4.1-5	.rel #char @in_vivo_cloning @in_vivo	It is done in vivo
@@ -179,19 +179,19 @@ aqa-3.8.4.1-4.m	3.8.4.1-4	.rel #in @pcr @primer	PCR uses primers
 aqa-3.8.4.1-4.n	3.8.4.1-4	.rel #in @pcr @free_dna_nucleotide	PCR uses free DNA nucleotides
 aqa-3.8.4.1-4.o	3.8.4.1-4	.rel #hasp @pcr @thermostable_dna_pol	PCR uses a heat-stable DNA polymerase
 aqa-3.8.4.1-4.p	3.8.4.1-4	.rel #isa @thermostable_dna_pol @dna_polymerase	It is a DNA polymerase
-aqa-3.8.4.1-4.q	3.8.4.1-4	.quant .most (.measure @pcr_denaturation @reaction_temp 90 98 "°C")	Strands separate at about 95 °C
+aqa-3.8.4.1-4.q	3.8.4.1-4	".quant .most (.measure @pcr_denaturation @reaction_temp 90 98 ""°C"")"	Strands separate at about 95 °C
 aqa-3.8.4.1-4.r	3.8.4.1-4	.effect @temp_rise .pos (.process @pcr_denaturation)	Heating separates the strands
 aqa-3.8.4.1-4.s	3.8.4.1-4	.rel #part @pcr_denaturation @base_hbond_breaking	Separation breaks the hydrogen bonds between complementary bases
 aqa-3.8.4.1-4.t	3.8.4.1-4	.rel #in @pcr_denaturation @dna_fragment	Separation takes the double-stranded fragment
 aqa-3.8.4.1-4.u	3.8.4.1-4	.produces @pcr_denaturation @template_strand 2	It gives two single template strands
-aqa-3.8.4.1-4.v	3.8.4.1-4	.quant .most (.measure @primer_annealing @reaction_temp 50 65 "°C")	Primers anneal at about 55 °C
+aqa-3.8.4.1-4.v	3.8.4.1-4	".quant .most (.measure @primer_annealing @reaction_temp 50 65 ""°C"")"	Primers anneal at about 55 °C
 aqa-3.8.4.1-4.w	3.8.4.1-4	.effect @temp_fall .pos (.process @primer_annealing)	Cooling lets the primers anneal
 aqa-3.8.4.1-4.x	3.8.4.1-4	.rel #in @primer_annealing @primer	Annealing takes primers
 aqa-3.8.4.1-4.y	3.8.4.1-4	.rel #in @primer_annealing @template_strand	Annealing takes the template strands
 aqa-3.8.4.1-4.z	3.8.4.1-4	.rel #noncov (@primer.refine #particip @primer_annealing) @template_strand	An annealed primer is held to its template strand
 aqa-3.8.4.1-4.za	3.8.4.1-4	.rel #out @primer_annealing @base_pair_hbond	Annealing forms hydrogen bonds between complementary bases
 aqa-3.8.4.1-4.zb	3.8.4.1-4	.consumes @pcr_cycle @primer 2	Each cycle uses two primers, one per strand
-aqa-3.8.4.1-4.zc	3.8.4.1-4	.quant .most (.measure @pcr_extension @reaction_temp 70 75 "°C")	Extension runs at about 72 °C
+aqa-3.8.4.1-4.zc	3.8.4.1-4	".quant .most (.measure @pcr_extension @reaction_temp 70 75 ""°C"")"	Extension runs at about 72 °C
 aqa-3.8.4.1-4.zd	3.8.4.1-4	.rel #hasp @pcr_extension @thermostable_dna_pol	Extension uses the heat-stable DNA polymerase
 aqa-3.8.4.1-4.ze	3.8.4.1-4	.effect @thermostable_dna_pol .pos (.process @pcr_extension)	The polymerase drives extension
 aqa-3.8.4.1-4.zf	3.8.4.1-4	.rel #in @pcr_extension @primer	Extension starts from the primer
@@ -236,6 +236,382 @@ aqa-3.8.4.1-8.d	3.8.4.1-8	.quant .most (.rel #part @recombinant_vector @marker_g
 aqa-3.8.4.1-8.e	3.8.4.1-8	.quant .most (.rel #part @transformed_cell @marker_gene)	A transformed cell carries the marker gene
 aqa-3.8.4.3-1.a	3.8.4.3-1	.rel #part (@genome.inCtx { taxon := @humans }) @vntr	A human genome contains VNTRs
 aqa-3.8.4.3-1.b	3.8.4.3-1	.atLeast (@genome.inCtx { taxon := @humans }) @vntr 1000	A human genome contains many (at least a thousand) VNTRs
-aqa-3.8.4.3-1.c	3.8.4.3-1	.rel #isa @vntr @tandem_repeat	A VNTR is a tandem repeat
-aqa-3.8.4.3-1.d	3.8.4.3-1	.quant .most (.rel #char @vntr @variable_repeat_number)	The number of repeats at a VNTR varies between individuals
-aqa-3.8.4.3-1.e	3.8.4.3-1	.rel #char @vntr_match_probability @very_low	The probability that two individuals have the same VNTRs is very low
+aqa-3.8.4.3-1.c	3.8.4.3-1;3.8.4.3-2;3.8.4.3-4	.rel #isa @vntr @tandem_repeat	A VNTR is a tandem repeat
+aqa-3.8.4.3-1.d	3.8.4.3-1;3.8.4.3-2;3.8.4.3-4;3.8.4.3-3;3.8.4.3-6	.quant .most (.rel #char @vntr @variable_repeat_number)	The number of repeats at a VNTR varies between individuals
+aqa-3.8.4.3-1.e	3.8.4.3-1;3.8.4.3-4;3.8.4.3-3;3.8.4.3-6	.rel #char @vntr_match_probability @very_low	The probability that two individuals have the same VNTRs is very low
+aqa-3.8.1-5.f1	3.8.1-5	.quant .most (.rel #isa @gene_mutation @dna_sequence_change)	A gene mutation is a change in the base sequence of DNA
+aqa-3.8.1-5.f2	3.8.1-5	.quant .some (.effect @gene_mutation .pos (.process @aa_sequence_change))	Some gene mutations change the amino acid sequence of the polypeptide the gene codes for
+aqa-3.8.1-5.f3	3.8.1-5	.rel #isa @coding_substitution @base_substitution	A substitution in a coding sequence is a base substitution
+aqa-3.8.1-5.f4	3.8.1-5	.rel #char @coding_substitution @single_codon_change	A substitution of one base in a coding sequence changes only one codon
+aqa-3.8.1-5.f5	3.8.1-5	.quant .some (.rel #isa @coding_substitution @silent_mutation)	Some coding substitutions leave the amino acid unchanged
+aqa-3.8.1-5.f8	3.8.1-5	.rel #isa @missense_substitution @coding_substitution	A substitution giving a different amino acid is a coding substitution
+aqa-3.8.1-5.f9	3.8.1-5	.quant .some (.rel #isa @coding_substitution @missense_substitution)	Some coding substitutions give a codon for a different amino acid
+aqa-3.8.1-5.f10	3.8.1-5	.effect @missense_substitution .pos (.process @aa_sequence_change)	Such a substitution changes the amino acid sequence
+aqa-3.8.1-5.f11	3.8.1-5	.quant .some (.effect @missense_substitution .pos (.phenotype @tertiary_change))	Such a substitution can change the tertiary structure
+aqa-3.8.1-5.f12	3.8.1-5	.quant .some (.effect @missense_substitution .pos (.phenotype @polypeptide_function_change))	Such a substitution can change the function of the polypeptide
+aqa-3.8.1-5.f13	3.8.1-5	.rel #isa @nonsense_substitution @coding_substitution	A substitution giving a stop codon is a coding substitution
+aqa-3.8.1-5.f14	3.8.1-5	.quant .some (.rel #isa @coding_substitution @nonsense_substitution)	Some coding substitutions give a stop codon
+aqa-3.8.1-5.f15	3.8.1-5	.rel #out @nonsense_substitution @stop_codon	Such a substitution produces a stop codon
+aqa-3.8.1-5.f16	3.8.1-5	.effect @nonsense_substitution .pos (.process @early_termination)	Such a substitution makes translation end early
+aqa-3.8.1-5.f17	3.8.1-5	.rel #isa @early_termination @translation_termination	Early termination is termination of translation
+aqa-3.8.1-5.f18	3.8.1-5	.rel #out @early_termination @truncated_polypeptide	Early termination gives a shortened polypeptide
+aqa-3.8.1-5.f19	3.8.1-5	.quant .most (.notRel #isa @truncated_polypeptide @functional_protein)	Most shortened polypeptides do not function
+aqa-3.8.1-5.f20	3.8.1-5	.rel #isa @non_triplet_indel @gene_mutation	Adding or deleting a number of bases not a multiple of three is a gene mutation
+aqa-3.8.1-5.f21	3.8.1-5	.effect @non_triplet_indel .pos (.process @frame_shift)	Such an addition or deletion causes a frame shift
+aqa-3.8.1-5.f22	3.8.1-5	.quant .most (.effect @frame_shift .pos (.phenotype @downstream_codon_change))	A frame shift changes every codon after the mutation
+aqa-3.8.1-5.f23	3.8.1-5	.quant .most (.effect @frame_shift .pos (.phenotype @downstream_aa_change))	A frame shift changes many amino acids after the mutation
+aqa-3.8.1-5.f24	3.8.1-5	.quant .most (.effect @frame_shift .pos (.phenotype @tertiary_change))	A frame shift usually changes the tertiary structure
+aqa-3.8.1-5.f25	3.8.1-5	.quant .most (.notRel #isa @frameshift_polypeptide @functional_protein)	Most polypeptides from a frame-shifted gene do not function
+aqa-3.8.1-5.f26	3.8.1-5	.quant .most (.rel #isa @base_duplication @dna_sequence_change)	base_duplication changes the base sequence
+aqa-3.8.1-5.f27	3.8.1-5	.quant .some (.effect @base_duplication .pos (.process @aa_sequence_change))	base_duplication can change the amino acid sequence
+aqa-3.8.1-5.f28	3.8.1-5	.quant .most (.rel #isa @base_inversion @dna_sequence_change)	base_inversion changes the base sequence
+aqa-3.8.1-5.f29	3.8.1-5	.quant .some (.effect @base_inversion .pos (.process @aa_sequence_change))	base_inversion can change the amino acid sequence
+aqa-3.8.1-5.f30	3.8.1-5	.quant .most (.rel #isa @base_translocation @dna_sequence_change)	base_translocation changes the base sequence
+aqa-3.8.1-5.f31	3.8.1-5	.quant .some (.effect @base_translocation .pos (.process @aa_sequence_change))	base_translocation can change the amino acid sequence
+aqa-3.8.2.1-6.f1	3.8.2.1-6	.rel #cap @unipotent_cell @cell_differentiation	A unipotent stem cell can differentiate
+aqa-3.8.2.1-6.f2	3.8.2.1-6	.quant .most (.rel #loc @unipotent_cell @tissue)	Most unipotent stem cells sit in a tissue
+aqa-3.8.2.1-6.f3	3.8.2.1-6	.quant .most (.rel #cap @unipotent_cell @same_tissue_renewal)	Most unipotent stem cells replace cells of their own tissue
+aqa-3.8.2.1-6.f4	3.8.2.1-6	.rel #isa @cardiomyocyte @muscle_cell	A cardiomyocyte is a muscle cell
+aqa-3.8.2.1-6.f5	3.8.2.1-6	.rel #partof @cardiomyocyte @heart	A cardiomyocyte is part of the heart
+aqa-3.8.2.1-6.f6	3.8.2.1-6	.rel #isa @cardiac_unipotent_cell @unipotent_cell	A unipotent stem cell of the heart is a unipotent stem cell
+aqa-3.8.2.1-6.f7	3.8.2.1-6	.rel #loc @cardiac_unipotent_cell @heart	It is in the heart
+aqa-3.8.2.1-6.f8	3.8.2.1-6	.quant .some (.rel #potential @cardiac_unipotent_cell @cardiomyocyte)	Some heart unipotent cells can become cardiomyocytes
+aqa-3.8.2.1-6.f9	3.8.2.1-6	.quant .some (.rel #cap @cardiac_unipotent_cell @cardiomyocyte_renewal)	Some can replace old cardiomyocytes in adult life
+aqa-3.8.2.1-6.f10	3.8.2.1-6	.rel #char @cardiomyocyte_renewal @slow_rate	Cardiomyocyte replacement is slow
+aqa-3.8.2.1-6.f11	3.8.2.1-6	.effect @selective_expression .pos (.process @selective_protein_synthesis)	Expressing only some genes makes only some proteins
+aqa-3.8.2.2-2.f1	3.8.2.2-2	.quant .some (.rel #part @epigenetic_regulation @histone_acetylation)	Some epigenetic regulation acts by histone acetylation
+aqa-3.8.2.2-2.f2	3.8.2.2-2	.rel #composed @epigenome @epigenetic_tag	The epigenome is made of chemical tags
+aqa-3.8.2.2-2.f3	3.8.2.2-2	.quant .some (.rel #isa @methyl_group @epigenetic_tag)	Some methyl groups are epigenetic tags
+aqa-3.8.2.2-2.f4	3.8.2.2-2	.quant .some (.rel #isa @acetyl_group @epigenetic_tag)	Some acetyl groups are epigenetic tags
+aqa-3.8.2.2-2.f5	3.8.2.2-2	.quant .some (.rel #cov @epigenetic_tag @dna)	Some tags are bonded to DNA
+aqa-3.8.2.2-2.f6	3.8.2.2-2	.quant .some (.rel #cov @epigenetic_tag @histone)	Some tags are bonded to histones
+aqa-3.8.2.2-2.f7	3.8.2.2-2	.quant .some (.effect @dietary_change .pos (.process @dna_methylation))	dietary_change can change DNA methylation
+aqa-3.8.2.2-2.f8	3.8.2.2-2	.quant .some (.effect @dietary_change .pos (.process @histone_deacetylation))	dietary_change can change histone acetylation
+aqa-3.8.2.2-2.f9	3.8.2.2-2	.quant .some (.effect @dietary_change .pos (.process @epigenetic_regulation))	dietary_change can drive epigenetic regulation
+aqa-3.8.2.2-2.f10	3.8.2.2-2	.quant .some (.mediatedBy @dietary_change .neg (.process @gene_expression) (.process @dna_methylation))	dietary_change can lower gene expression through DNA methylation
+aqa-3.8.2.2-2.f11	3.8.2.2-2	.quant .some (.effect @stress_exposure .pos (.process @dna_methylation))	stress_exposure can change DNA methylation
+aqa-3.8.2.2-2.f12	3.8.2.2-2	.quant .some (.effect @stress_exposure .pos (.process @histone_deacetylation))	stress_exposure can change histone acetylation
+aqa-3.8.2.2-2.f13	3.8.2.2-2	.quant .some (.effect @stress_exposure .pos (.process @epigenetic_regulation))	stress_exposure can drive epigenetic regulation
+aqa-3.8.2.2-2.f14	3.8.2.2-2	.quant .some (.mediatedBy @stress_exposure .neg (.process @gene_expression) (.process @dna_methylation))	stress_exposure can lower gene expression through DNA methylation
+aqa-3.8.2.2-2.f15	3.8.2.2-2	.rel #isa @promoter_methylation @dna_methylation	Promoter methylation is DNA methylation
+aqa-3.8.2.2-2.f16	3.8.2.2-2	.rel #in @promoter_methylation @cytosine	Promoter methylation acts on cytosine bases
+aqa-3.8.2.2-2.f17	3.8.2.2-2	.rel #in @promoter_methylation @promoter	Promoter methylation acts on a promoter
+aqa-3.8.2.2-2.f18	3.8.2.2-2	.quant .most (.effect @promoter_methylation .neg (.process @tf_promoter_binding))	Promoter methylation usually stops transcription factors binding
+aqa-3.8.2.2-2.f19	3.8.2.2-2	.quant .most (.mediatedBy @promoter_methylation .neg (.process @transcription) (.process @tf_promoter_binding))	so the gene is not transcribed
+aqa-3.8.2.2-2.f20	3.8.2.2-2	.rel #char @histone @positively_charged	Histones are positively charged
+aqa-3.8.2.2-2.f21	3.8.2.2-2	.quant .most (.rel #char (@dna.inCtx { cellType := @eukaryotic_cell }) @histone_wrapping)	DNA in a eukaryotic cell is mostly wound around histones
+aqa-3.8.2.2-2.f22	3.8.2.2-2	.rel #part @chromatin @histone	Chromatin contains histones
+aqa-3.8.2.2-2.f23	3.8.2.2-2	.rel #part @chromatin @dna	Chromatin contains DNA
+aqa-3.8.2.2-2.f24	3.8.2.2-2	.effect @histone_acetylation .neg (.phenotype @histone_positive_charge)	Acetylation lowers the histone's positive charge
+aqa-3.8.2.2-2.f25	3.8.2.2-2	.quant .most (.effect @histone_acetylation .neg (.phenotype @chromatin_condensation))	Acetylation makes chromatin less condensed
+aqa-3.8.2.2-2.f26	3.8.2.2-2	.quant .most (.effect @histone_deacetylation .pos (.phenotype @chromatin_condensation))	Removing acetyl groups packs chromatin more tightly
+aqa-3.8.2.2-2.f27	3.8.2.2-2	.quant .most (.effect @histone_deacetylation .neg (.process @tf_dna_access))	so transcription factors and RNA polymerase cannot reach the DNA
+aqa-3.8.2.2-2.f28	3.8.2.2-2	.quant .most (.mediatedBy @histone_deacetylation .neg (.process @transcription) (.process @tf_dna_access))	so the gene is not transcribed
+aqa-3.8.2.2-2.f29	3.8.2.2-2	.quant .some (.rel #particip @epigenetic_tag @tag_cell_inheritance)	Some tags pass to daughter cells
+aqa-3.8.2.2-2.f30	3.8.2.2-2	.rel #during @tag_cell_inheritance @cell_division	This happens during cell division
+aqa-3.8.2.2-2.f31	3.8.2.2-2	.quant .some (.rel #particip @epigenetic_tag @tag_transgenerational)	Some tags pass from parents to offspring
+aqa-3.8.2.2-4.f1	3.8.2.2-4	.rel #regulates @epigenetic_change @gene_expression	An epigenetic change alters gene expression
+aqa-3.8.2.2-4.f2	3.8.2.2-4	.noEffect @epigenetic_change (.phenotype @base_sequence)	An epigenetic change leaves the DNA base sequence unchanged
+aqa-3.8.2.2-4.f3	3.8.2.2-4	.rel #isa @abnormal_epigenetic_change @epigenetic_change	An abnormal epigenetic change is an epigenetic change
+aqa-3.8.2.2-4.f4	3.8.2.2-4	.quant .some (.effect @abnormal_epigenetic_change .pos (.disease @disease))	Some abnormal epigenetic changes cause disease
+aqa-3.8.2.2-4.f5	3.8.2.2-4;3.8.2.3-2	.quant .some (.effect @abnormal_epigenetic_change .pos (.disease @cancer))	Some abnormal epigenetic changes cause cancer
+aqa-3.8.2.2-4.f6	3.8.2.2-4;3.8.2.3-2	.rel #in @tsg_hypermethylation @tumour_suppressor_gene	The added methylation acts on a tumour suppressor gene
+aqa-3.8.2.2-4.f7	3.8.2.2-4;3.8.2.3-2	.rel #isa @tsg_hypermethylation @abnormal_epigenetic_change	Raised methylation of a tumour suppressor gene is an abnormal epigenetic change
+aqa-3.8.2.2-4.f8	3.8.2.2-4;3.8.2.3-2	.effect @tsg_hypermethylation .neg (.process @tsg_transcription)	Raised methylation of a tumour suppressor gene switches off its transcription
+aqa-3.8.2.2-4.f9	3.8.2.2-4;3.8.2.3-2	.effect @tsg_hypermethylation .neg (.process @tsg_expression)	Raised methylation of a tumour suppressor gene switches the gene off
+aqa-3.8.2.2-4.f10	3.8.2.2-4;3.8.2.3-2	.quant .most (.effect @tsg_hypermethylation .neg (.process @cell_division_slowing))	Raised methylation of a tumour suppressor gene stops it slowing cell division
+aqa-3.8.2.2-4.f11	3.8.2.2-4;3.8.2.3-2	.quant .some (.effect @tsg_hypermethylation .pos (.process @uncontrolled_division))	Raised methylation of a tumour suppressor gene can let cells divide without control
+aqa-3.8.2.2-4.f12	3.8.2.2-4	.quant .some (.effect @tsg_hypermethylation .pos (.disease @neoplasm))	Raised methylation of a tumour suppressor gene can lead to a tumour
+aqa-3.8.2.2-4.f13	3.8.2.2-4;3.8.2.3-2	.quant .most (.effect @tsg_expression .pos (.process @cell_division_slowing))	Expression of a tumour suppressor gene slows cell division
+aqa-3.8.2.2-4.f14	3.8.2.2-4;3.8.2.3-2	.rel #in @po_hypomethylation @proto_oncogene	The lowered methylation acts on a proto-oncogene
+aqa-3.8.2.2-4.f15	3.8.2.2-4;3.8.2.3-2	.rel #isa @po_hypomethylation @abnormal_epigenetic_change	Lowered methylation of a proto-oncogene is an abnormal epigenetic change
+aqa-3.8.2.2-4.f16	3.8.2.2-4;3.8.2.3-2	.quant .most (.effect @po_hypomethylation .pos (.process @po_transcription))	Lowered methylation of a proto-oncogene raises its transcription
+aqa-3.8.2.2-4.f17	3.8.2.2-4	.quant .some (.effect @po_hypomethylation .pos (.process @untimely_po_expression))	Lowered methylation can switch a proto-oncogene on at the wrong time
+aqa-3.8.2.2-4.f18	3.8.2.2-4	.quant .some (.effect @po_hypomethylation .pos (.phenotype @cell_division_rate))	Lowered methylation of a proto-oncogene can make cells divide too fast
+aqa-3.8.2.2-4.f19	3.8.2.2-4;3.8.2.3-2	.quant .some (.effect @po_hypomethylation .pos (.process @uncontrolled_division))	Lowered methylation of a proto-oncogene can cause uncontrolled cell division
+aqa-3.8.2.2-4.f20	3.8.2.2-4	.quant .some (.effect @po_hypomethylation .pos (.disease @neoplasm))	Lowered methylation of a proto-oncogene can lead to a tumour
+aqa-3.8.2.2-4.f21	3.8.2.2-4	.quant .some (.effect @environmental_change .pos (.process @abnormal_epigenetic_change))	Some environmental factors trigger abnormal epigenetic changes
+aqa-3.8.2.2-4.f22	3.8.2.2-4	.quant .some (.effect @dietary_intake .pos (.process @epigenetic_change))	Diet can trigger epigenetic changes
+aqa-3.8.2.2-4.f23	3.8.2.2-4	.quant .some (.effect @tobacco_smoking .pos (.process @epigenetic_change))	Smoking can trigger epigenetic changes
+aqa-3.8.2.2-4.f24	3.8.2.2-4	.quant .some (.effect @pollutant_exposure .pos (.process @epigenetic_change))	Pollutants can trigger epigenetic changes
+aqa-3.8.2.2-4.f25	3.8.2.2-4	.quant .some (.mediatedBy @dietary_intake .pos (.disease @disease) (.process @abnormal_epigenetic_change))	Diet can raise disease risk through abnormal epigenetic changes
+aqa-3.8.2.2-4.f26	3.8.2.2-4	.quant .some (.mediatedBy @tobacco_smoking .pos (.disease @disease) (.process @abnormal_epigenetic_change))	Smoking can raise disease risk through abnormal epigenetic changes
+aqa-3.8.2.2-4.f27	3.8.2.2-4	.quant .some (.mediatedBy @pollutant_exposure .pos (.disease @disease) (.process @abnormal_epigenetic_change))	Pollutants can raise disease risk through abnormal epigenetic changes
+aqa-3.8.2.2-4.f28	3.8.2.2-4	.quant .most (.rel #char @epigenetic_change @drug_reversible)	Most epigenetic changes can be reversed by drugs
+aqa-3.8.2.2-4.f29	3.8.2.2-4	.quant .most (.notRel #char @gene_mutation @drug_reversible)	A change to the base sequence cannot be reversed by drugs
+aqa-3.8.2.2-4.f30	3.8.2.2-4	.rel #isa @epigenetic_drug @drug	An epigenetic drug is a drug
+aqa-3.8.2.2-4.f31	3.8.2.2-4	.quant .some (.effect @epigenetic_drug .neg (.process @abnormal_epigenetic_change))	Some epigenetic drugs reverse abnormal epigenetic changes
+aqa-3.8.2.2-4.f32	3.8.2.2-4	.quant .some (.effect @epigenetic_drug .neg (.disease @cancer))	Some epigenetic drugs treat cancer
+aqa-3.8.2.2-4.f33	3.8.2.2-4	.rel #isa @dnmt_inhibitor @epigenetic_drug	A DNA methyltransferase inhibitor is an epigenetic drug
+aqa-3.8.2.2-4.f34	3.8.2.2-4	.rel #isa @hdac_inhibitor @epigenetic_drug	A histone deacetylase inhibitor is an epigenetic drug
+aqa-3.8.2.2-4.f35	3.8.2.2-4	.rel #cap @dna_methyltransferase @dna_methylation	DNA methyltransferase adds methyl groups to DNA
+aqa-3.8.2.2-4.f36	3.8.2.2-4	.rel #cap @histone_deacetylase @histone_deacetylation	Histone deacetylase removes acetyl groups from histones
+aqa-3.8.2.2-4.f37	3.8.2.2-4	.effect @dnmt_inhibitor .neg (.activity @dna_methyltransferase)	The drug inhibits DNA methyltransferase
+aqa-3.8.2.2-4.f38	3.8.2.2-4	.effect @hdac_inhibitor .neg (.activity @histone_deacetylase)	The drug inhibits histone deacetylase
+aqa-3.8.2.2-4.f39	3.8.2.2-4	.quant .some (.effect @dnmt_inhibitor .pos (.process (@tsg_reactivation.inCtx { cellType := @malignant_cell })))	DNA methyltransferase inhibitors can reactivate silenced tumour suppressor genes in cancer cells
+aqa-3.8.2.2-4.f40	3.8.2.2-4	.quant .some (.effect @hdac_inhibitor .pos (.process (@tsg_reactivation.inCtx { cellType := @malignant_cell })))	Histone deacetylase inhibitors can reactivate silenced tumour suppressor genes in cancer cells
+aqa-3.8.2.2-4.f41	3.8.2.2-4	.quant .most (.effect @epigenetic_drug .pos (.process @off_target_expression_change))	Untargeted epigenetic drugs also change gene expression in normal cells
+aqa-3.8.2.2-4.f42	3.8.2.2-4	.rel #toend @targeted_drug_delivery @malignant_cell	Targeted delivery takes the drug to cancer cells
+aqa-3.8.2.2-4.f43	3.8.2.2-4	.effect @targeted_drug_delivery .neg (.process @off_target_expression_change)	Targeting the drug at cancer cells limits changes in normal cells
+aqa-3.8.2.2-4.f44	3.8.2.2-4	.quant .most (.rel #char @malignant_cell @abnormal_dna_methylation)	Most cancer cells have abnormal DNA methylation
+aqa-3.8.2.2-4.f45	3.8.2.2-4	.rel #measures @methylation_test @abnormal_dna_methylation	A methylation test detects abnormal DNA methylation
+aqa-3.8.2.2-4.f46	3.8.2.2-4	.quant .some (.rel #partof @methylation_test @early_cancer_diagnosis)	Methylation tests can be used to diagnose cancer early
+aqa-3.8.2.2-4.f47	3.8.2.2-4	.quant .some (.rel #partof @methylation_test @cancer_risk_assessment)	Methylation tests can be used to assess a person's cancer risk
+aqa-3.8.2.3-1.f1	3.8.2.3-1	.quant .most (.rel #char @benign_tumour @slow_growth)	A benign tumour usually grows slowly
+aqa-3.8.2.3-1.f2	3.8.2.3-1	.quant .most (.rel #part @benign_tumour @well_differentiated_cell)	A benign tumour is made of well-differentiated cells
+aqa-3.8.2.3-1.f3	3.8.2.3-1	.quant .most (.rel #char @well_differentiated_cell @normal_nucleus)	A well-differentiated tumour cell has a normal nucleus
+aqa-3.8.2.3-1.f4	3.8.2.3-1	.quant .most (.rel #char @well_differentiated_cell @normal_tissue_resemblance)	A well-differentiated tumour cell looks like the tissue's normal cells
+aqa-3.8.2.3-1.f5	3.8.2.3-1	.quant .most (.rel #surrounded @benign_tumour @tumour_capsule)	A benign tumour is usually enclosed in a capsule
+aqa-3.8.2.3-1.f6	3.8.2.3-1	.rel #char @benign_tumour @localised	A benign tumour stays in one place
+aqa-3.8.2.3-1.f7	3.8.2.3-1	.notRel #cap @benign_tumour @metastasis	A benign tumour does not spread to other parts of the body
+aqa-3.8.2.3-1.f8	3.8.2.3-1	.notRel #cap @benign_tumour @tissue_invasion	A benign tumour does not invade neighbouring tissues
+aqa-3.8.2.3-1.f9	3.8.2.3-1	.quant .most (.rel #char @benign_tumour @surgical_removability)	A benign tumour is usually easy to remove by surgery
+aqa-3.8.2.3-1.f10	3.8.2.3-1	.quant .most (.rel #char @benign_tumour @low_recurrence)	A benign tumour rarely comes back after removal
+aqa-3.8.2.3-1.f31	3.8.2.3-1	.quant .most (.rel #char @malignant_tumour @high_recurrence)	A malignant tumour is quite likely to come back after treatment
+aqa-3.8.2.3-1.f11	3.8.2.3-1	.quant .some (.rel #cap @benign_tumour @tissue_compression)	A benign tumour can press on nearby tissues
+aqa-3.8.2.3-1.f12	3.8.2.3-1	.quant .most (.rel #char @malignant_tumour @rapid_growth)	A malignant tumour usually grows rapidly
+aqa-3.8.2.3-1.f14	3.8.2.3-1	.quant .most (.notRel #surrounded @malignant_tumour @tumour_capsule)	A malignant tumour has no capsule
+aqa-3.8.2.3-1.f15	3.8.2.3-1	.rel #cap @malignant_tumour @tissue_invasion	A malignant tumour can invade neighbouring tissues
+aqa-3.8.2.3-1.f16	3.8.2.3-1	.quant .most (.rel #part @malignant_tumour @poorly_differentiated_cell)	A malignant tumour is made of poorly differentiated cells
+aqa-3.8.2.3-1.f17	3.8.2.3-1	.quant .some (.rel #char @poorly_differentiated_cell @large_irregular_nucleus)	Poorly differentiated tumour cells often have large irregular nuclei
+aqa-3.8.2.3-1.f18	3.8.2.3-1	.quant .some (.rel #char @malignant_cell @large_irregular_nucleus)	Cancer cells often have large irregular nuclei
+aqa-3.8.2.3-1.f19	3.8.2.3-1	.quant .most (.rel #cap @malignant_tumour @metastasis)	A malignant tumour can spread to other parts of the body
+aqa-3.8.2.3-1.f20	3.8.2.3-1	.rel #part @metastasis @tumour_cell_detachment	In metastasis cells break off the tumour
+aqa-3.8.2.3-1.f21	3.8.2.3-1	.rel #part @metastasis @tumour_cell_transport	In metastasis tumour cells are carried elsewhere in the body
+aqa-3.8.2.3-1.f22	3.8.2.3-1	.quant .some (.rel #occurs @tumour_cell_transport @blood)	Tumour cells can be carried in the blood
+aqa-3.8.2.3-1.f23	3.8.2.3-1	.quant .some (.rel #occurs @tumour_cell_transport @lymph)	Tumour cells can be carried in the lymph
+aqa-3.8.2.3-1.f24	3.8.2.3-1	.rel #out @metastasis @secondary_tumour	Metastasis forms secondary tumours
+aqa-3.8.2.3-1.f25	3.8.2.3-1	.rel #isa @secondary_tumour @malignant_tumour	A secondary tumour is a malignant tumour
+aqa-3.8.2.3-1.f26	3.8.2.3-1	.rel #isa @malignant_tumour @cancer	A malignant tumour is a cancer
+aqa-3.8.2.3-1.f27	3.8.2.3-1	.quant .some (.rel #part @malignant_tumour_treatment @tumour_surgery)	Malignant tumours are often treated by surgery
+aqa-3.8.2.3-1.f28	3.8.2.3-1	.quant .some (.rel #part @malignant_tumour_treatment @chemotherapy)	Malignant tumours often need chemotherapy as well
+aqa-3.8.2.3-1.f29	3.8.2.3-1	.quant .some (.rel #part @malignant_tumour_treatment @radiotherapy)	Malignant tumours often need radiotherapy as well
+aqa-3.8.2.3-1.f30	3.8.2.3-1	.rel #in @malignant_tumour_treatment @malignant_tumour	The treatment acts on a malignant tumour
+aqa-3.8.2.3-2.f1	3.8.2.3-2	.quant .most (.rel #isa @tumour_suppressor_gene @cell_division_control_gene)	A tumour suppressor gene controls cell division
+aqa-3.8.2.3-2.f2	3.8.2.3-2	.quant .most (.rel #isa @proto_oncogene @cell_division_control_gene)	A proto-oncogene controls cell division
+aqa-3.8.2.3-2.f3	3.8.2.3-2	.rel #isa @gene_mutation_cdc @gene_mutation	A mutation in such a gene is a gene mutation
+aqa-3.8.2.3-2.f4	3.8.2.3-2	.quant .some (.effect @gene_mutation_cdc .pos (.process @uncontrolled_division))	Mutations in genes controlling cell division can cause uncontrolled division
+aqa-3.8.2.3-2.f5	3.8.2.3-2	.quant .some (.effect @abnormal_epigenetic_change .pos (.process @uncontrolled_division))	Epigenetic changes can cause uncontrolled division
+aqa-3.8.2.3-2.f6	3.8.2.3-2	.rel #part @uncontrolled_division @mitosis	Uncontrolled cell division is by mitosis
+aqa-3.8.2.3-2.f7	3.8.2.3-2	.quant .most (.effect @po_expression .pos (.process @cell_division))	Expression of a proto-oncogene stimulates cell division
+aqa-3.8.2.3-2.f8	3.8.2.3-2	.rel #derives @oncogene @proto_oncogene	An oncogene comes from a proto-oncogene
+aqa-3.8.2.3-2.f9	3.8.2.3-2	.rel #isa @oncogenic_mutation @gene_mutation	An oncogenic mutation is a gene mutation
+aqa-3.8.2.3-2.f10	3.8.2.3-2	.quant .most (.rel #formed @oncogene @oncogenic_mutation)	An oncogene is formed by a mutation of a proto-oncogene
+aqa-3.8.2.3-2.f11	3.8.2.3-2	.quant .most (.rel #char @oncogene @permanently_active)	An oncogene is permanently switched on
+aqa-3.8.2.3-2.f12	3.8.2.3-2	.quant .most (.effect @oncogene_expression .pos (.process @continuous_division))	Expression of an oncogene makes cells divide continuously
+aqa-3.8.2.3-2.f13	3.8.2.3-2	.quant .some (.effect @tsg_expression .pos (.process (@apoptosis.inCtx { cellType := @damaged_dna_cell })))	Tumour suppressor genes cause cells with damaged DNA to die
+aqa-3.8.2.3-2.f14	3.8.2.3-2	.rel #isa @tsg_inactivating_mutation @gene_mutation	Inactivating a tumour suppressor gene is a gene mutation
+aqa-3.8.2.3-2.f15	3.8.2.3-2	.quant .some (.effect @tsg_inactivating_mutation .neg (.process @tsg_expression))	Such a mutation switches the tumour suppressor gene off
+aqa-3.8.2.3-2.f16	3.8.2.3-2	.quant .some (.effect @tsg_inactivating_mutation .pos (.process @uncontrolled_division))	Inactivating a tumour suppressor gene lets cells divide uncontrollably
+aqa-3.8.2.3-2.f17	3.8.2.3-2	.quant .some (.rel #char (@proto_oncogene.refine #particip @po_hypomethylation) @permanently_active)	A hypomethylated proto-oncogene can act like an oncogene, permanently on
+aqa-3.8.2.3-2.f18	3.8.2.3-2	.quant .some (.effect @raised_oestrogen .pos (.disease @breast_cancer))	Raised oestrogen is linked to some breast cancers
+aqa-3.8.2.3-2.f19	3.8.2.3-2	.quant .some (.rel #occurs (@oestrogen_production.inCtx { lifeStage := @postmenopausal_stage }) @breast_adipose)	After the menopause, some oestrogen is made in breast fat
+aqa-3.8.2.3-2.f20	3.8.2.3-2	.quant .some (.effect (@oestrogen_production.inCtx { anatomy := @breast_adipose }) .pos (.phenotype @raised_oestrogen))	Oestrogen made by breast fat can raise the oestrogen concentration
+aqa-3.8.2.3-2.f21	3.8.2.3-2	.rel #out @oestrogen_production @estrogen	Oestrogen production makes oestrogen
+aqa-3.8.2.3-2.f22	3.8.2.3-2	.quant .some (.rel #loc @estrogen_receptor @breast_cell)	Breast cells have oestrogen receptors
+aqa-3.8.2.3-2.f23	3.8.2.3-2	.rel #part @er_complex @estrogen	The complex contains oestrogen
+aqa-3.8.2.3-2.f24	3.8.2.3-2	.rel #part @er_complex @estrogen_receptor	The complex contains the oestrogen receptor
+aqa-3.8.2.3-2.f25	3.8.2.3-2	.rel #isa @er_complex @transcription_factor	The oestrogen-receptor complex is a transcription factor
+aqa-3.8.2.3-2.f26	3.8.2.3-2	.quant .some (.effect @er_complex .pos (.process @division_gene_transcription))	The complex can switch on genes that stimulate cell division
+aqa-3.8.2.3-2.f27	3.8.2.3-2	.quant .some (.effect @estradiol .pos (.process (@cell_division.inCtx { cellType := @mutated_breast_cell })))	Oestrogen can stimulate division of breast cells with mutations
+aqa-3.8.2.3-2.f28	3.8.2.3-2	.quant .some (.effect (@cell_division.inCtx { cellType := @mutated_breast_cell }) .pos (.disease @neoplasm))	Division of mutated breast cells can give a tumour
+aqa-3.8.2.3-2.f29	3.8.2.3-2	.quant .some (.rel #cap @breast_tumour_cell @oestrogen_production)	Some breast tumour cells produce oestrogen themselves
+aqa-3.8.2.3-2.f30	3.8.2.3-2	.quant .some (.effect @menopause .pos (.process (@oestrogen_production.inCtx { anatomy := @breast_adipose })))	After the menopause breast fat can make more oestrogen
+aqa-3.8.2.3-2.f31	3.8.2.3-2	.quant .some (.effect (@oestrogen_production.inCtx { cellType := @breast_tumour_cell }) .pos (.phenotype @raised_oestrogen))	Oestrogen made by the tumour cells can raise the oestrogen concentration
+aqa-3.8.4.1-4.f1	3.8.4.1-4	.rel #out @pcr @pcr_copies	PCR gives many copies of a DNA fragment
+aqa-3.8.4.1-4.f2	3.8.4.1-4	.rel #in @pcr @pcr_mixture	PCR runs on a reaction mixture
+aqa-3.8.4.1-4.f3	3.8.4.1-4	.rel #part @pcr_mixture @dna_fragment	The mixture holds the DNA fragment to copy
+aqa-3.8.4.1-4.f4	3.8.4.1-4	.rel #part @pcr_mixture @free_dna_nucleotide	The mixture holds free DNA nucleotides
+aqa-3.8.4.1-4.f5	3.8.4.1-4	.rel #part @pcr_mixture @primer_pair	The mixture holds a pair of primers
+aqa-3.8.4.1-4.f6	3.8.4.1-4	.count @primer_pair @primer 2	A primer pair is two primers
+aqa-3.8.4.1-4.f7	3.8.4.1-4	.rel #part @pcr_mixture @thermostable_dna_pol	The mixture holds a heat-stable DNA polymerase
+aqa-3.8.4.1-4.f8	3.8.4.1-4	.quant .most (.rel #loc @pcr_mixture @thermal_cycler)	The mixture sits in a thermal cycler
+aqa-3.8.4.1-4.f9	3.8.4.1-4	.quant .most (.rel #occurs @pcr @thermal_cycler)	PCR is run in a thermal cycler
+aqa-3.8.4.1-4.f10	3.8.4.1-4	.rel #char (@primer.refine #particip @primer_annealing) @single_stranded	A PCR primer is single-stranded
+aqa-3.8.4.1-4.f11	3.8.4.1-4	.rel #composed (@primer.refine #particip @primer_annealing) @dna	PCR primers are made of DNA
+aqa-3.8.4.1-4.f12	3.8.4.1-4	.quant .most (.countBetween (@primer.refine #particip @primer_annealing) @nucleotide_unit 15 35)	A PCR primer is short: 15 to 35 nucleotides
+aqa-3.8.4.1-4.f13	3.8.4.1-4	.rel #char (@primer.refine #particip @primer_annealing) @comp_fragment_end	A PCR primer matches one end of the fragment to copy
+aqa-3.8.4.1-4.f14	3.8.4.1-4	.rel #noncov (@primer.refine #particip @primer_annealing) @template_strand_end	An annealed primer binds at the end of a template strand
+aqa-3.8.4.1-4.f15	3.8.4.1-4	.rel #dependson @pcr_extension @primer	The polymerase needs a primer to start
+aqa-3.8.4.1-4.f16	3.8.4.1-4	.rel #char @pcr_extension @starts_at_primer	Extension starts from the primer
+aqa-3.8.4.1-4.f17	3.8.4.1-4	.rel #out @pcr_denaturation (@dna_strand.refine #char @single_stranded)	Strand separation leaves single strands
+aqa-3.8.4.1-4.f18	3.8.4.1-4	.quant .most (.rel #hasp @pcr (@dna_polymerase.inCtx { taxon := @hot_spring_bacterium }))	PCR mostly uses a DNA polymerase from hot-spring bacteria
+aqa-3.8.4.1-4.f18b	3.8.4.1-4	.quant .most (.rel #isa (@dna_polymerase.inCtx { taxon := @hot_spring_bacterium }) @thermostable_dna_pol)	DNA polymerase of hot-spring bacteria is heat-stable
+aqa-3.8.4.1-4.f19	3.8.4.1-4	.rel #isa @thermus_aquaticus @hot_spring_bacterium	Thermus aquaticus lives in hot springs
+aqa-3.8.4.1-4.f20	3.8.4.1-4	.quant .some (.rel #hasp @pcr (@dna_polymerase.inCtx { taxon := @thermus_aquaticus }))	Some PCR uses Thermus aquaticus polymerase
+aqa-3.8.4.1-4.f20b	3.8.4.1-4	.quant .some (.rel #isa (@dna_polymerase.inCtx { taxon := @thermus_aquaticus }) @thermostable_dna_pol)	Some Thermus aquaticus DNA polymerase is heat-stable
+aqa-3.8.4.1-4.f21	3.8.4.1-4	.rel #char @thermostable_dna_pol @stable_at_95	The polymerase is not denatured at 95 C
+aqa-3.8.4.1-4.f22	3.8.4.1-4	.quant .most (.rel #char @pcr_cycle @cycle_doubling)	Each cycle doubles the DNA
+aqa-3.8.4.1-4.f23	3.8.4.1-4	.quant .most (.rel #char @pcr @exponential_copies)	Copies rise exponentially with cycles
+aqa-3.8.4.1-12.f1	3.8.4.1-12	.quant .most (.effect @gene_therapy .neg (.disease @genetic_disorder))	Gene therapy treats a genetic disorder
+aqa-3.8.4.1-12.f2	3.8.4.1-12	.rel #part @gene_therapy @allele_insertion	Gene therapy inserts a functional allele into patient cells
+aqa-3.8.4.1-12.f3	3.8.4.1-12	.rel #in @allele_insertion @functional_allele	The insertion takes a functional allele
+aqa-3.8.4.1-12.f4	3.8.4.1-12	.rel #out @allele_insertion @treated_cell	Insertion leaves patient cells carrying the allele
+aqa-3.8.4.1-12.f5	3.8.4.1-12	.quant .most (.rel #part @patient_cell @faulty_allele)	The patient cells carry a faulty allele
+aqa-3.8.4.1-12.f6	3.8.4.1-12	.quant .most (.rel #detby @genetic_disorder @faulty_allele)	The disorder is caused by a faulty allele
+aqa-3.8.4.1-12.f7	3.8.4.1-12	.quant .some (.rel #isa @allele_insertion @allele_replacement)	Some insertions replace the faulty allele
+aqa-3.8.4.1-12.f8	3.8.4.1-12	.quant .some (.rel #isa @allele_insertion @allele_supplementation)	Some insertions add the allele alongside the faulty one
+aqa-3.8.4.1-12.f9	3.8.4.1-12	.rel #part @gene_therapy @recombinant_dna_tech	Gene therapy uses recombinant DNA technology
+aqa-3.8.4.1-12.f10	3.8.4.1-12	.rel #part @recombinant_dna_tech @allele_isolation	Recombinant DNA technology isolates the functional allele
+aqa-3.8.4.1-12.f11	3.8.4.1-12	.rel #out @allele_isolation @functional_allele	Isolation gives the functional allele
+aqa-3.8.4.1-12.f12	3.8.4.1-12	.rel #part @recombinant_dna_tech @allele_vector_insertion	Recombinant DNA technology inserts the allele into a vector
+aqa-3.8.4.1-12.f13	3.8.4.1-12	.rel #in @allele_vector_insertion @functional_allele	The insertion takes the functional allele
+aqa-3.8.4.1-12.f14	3.8.4.1-12	.rel #out @allele_vector_insertion @gt_vector	It gives a gene therapy vector
+aqa-3.8.4.1-12.f15	3.8.4.1-12	.rel #part @gt_vector @functional_allele	The vector carries the functional allele
+aqa-3.8.4.1-12.f16	3.8.4.1-12	.quant .some (.rel #isa @harmless_viral_vector @gt_vector)	Some vectors are harmless viruses
+aqa-3.8.4.1-12.f17	3.8.4.1-12	.quant .some (.rel #isa @gt_plasmid @gt_vector)	Some vectors are plasmids
+aqa-3.8.4.1-12.f18	3.8.4.1-12	.quant .some (.rel #isa @liposome @gt_vector)	Some vectors are liposomes
+aqa-3.8.4.1-12.f19	3.8.4.1-12	.rel #part @gene_therapy @allele_delivery	Gene therapy delivers the allele
+aqa-3.8.4.1-12.f20	3.8.4.1-12	.rel #hasp @allele_delivery @gt_vector	The vector delivers the allele
+aqa-3.8.4.1-12.f21	3.8.4.1-12	.rel #transports @allele_delivery @functional_allele	Delivery carries the functional allele
+aqa-3.8.4.1-12.f22	3.8.4.1-12	.rel #out @allele_delivery @treated_cell	Delivery leaves patient cells carrying the allele
+aqa-3.8.4.1-12.f23	3.8.4.1-12	.quant .most (.rel #part @treated_cell @functional_allele)	A treated cell has the functional allele
+aqa-3.8.4.1-12.f24	3.8.4.1-12	.quant .most (.rel #cap @treated_cell @inserted_allele_expression)	A treated cell expresses the inserted allele
+aqa-3.8.4.1-12.f25	3.8.4.1-12	.rel #isa @inserted_allele_expression @gene_expression	That is gene expression
+aqa-3.8.4.1-12.f26	3.8.4.1-12	.rel #out @inserted_allele_expression @functional_protein	Expression makes the missing functional protein
+aqa-3.8.4.1-12.f27	3.8.4.1-12	.rel #isa @somatic_gene_therapy @gene_therapy	Somatic gene therapy is gene therapy
+aqa-3.8.4.1-12.f28	3.8.4.1-12	.rel #out (@allele_delivery.refine #partof @somatic_gene_therapy) (@body_cell.refine #part @functional_allele)	In somatic gene therapy the allele ends up in body cells
+aqa-3.8.4.1-12.f29	3.8.4.1-12	.notRel #out (@allele_delivery.refine #partof @somatic_gene_therapy) (@gamete.refine #part @functional_allele)	Not in gametes
+aqa-3.8.4.1-12.f30	3.8.4.1-12	.rel #char @somatic_gene_therapy @non_heritable	Somatic gene therapy is not passed to offspring
+aqa-3.8.4.1-12.f31	3.8.4.1-12	.noEffect @somatic_gene_therapy (.phenotype @offspring_disorder_risk)	It does not change the chance of the disorder in offspring: it affects only the patient
+aqa-3.8.4.1-12.f32	3.8.4.1-12	.quant .some (.rel #char @somatic_gene_therapy @repeat_need)	Some somatic gene therapy must be repeated
+aqa-3.8.4.1-12.f33	3.8.4.1-12	.rel #part @treated_cell_turnover @cell_death	Treated body cells die
+aqa-3.8.4.1-12.f34	3.8.4.1-12	.effect @treated_cell_turnover .neg (.amount @treated_cell)	Their death and replacement lowers the number of treated cells
+aqa-3.8.4.1-12.f35	3.8.4.1-12	.quant .most (.rel #dependson @repeat_need @treated_cell_turnover)	Repeats are needed because treated cells die and are replaced
+aqa-3.8.4.2-3.f1	3.8.4.2-3	.rel #hasp @probe_screening @dna_probe	Screening uses DNA probes
+aqa-3.8.4.2-3.f2	3.8.4.2-3	.rel #out @probe_screening @allele_presence	Screening shows whether a person carries a given allele
+aqa-3.8.4.2-3.f3	3.8.4.2-3	.quant .some (.rel #hasp @probe_screening @disorder_allele)	Some screens detect an allele for an inherited disorder
+aqa-3.8.4.2-3.f4	3.8.4.2-3	.quant .some (.rel #hasp @probe_screening @cancer_susceptibility_allele)	Some screens detect an allele that raises cancer risk
+aqa-3.8.4.2-3.f5	3.8.4.2-3	.effect @cancer_susceptibility_allele .pos (.phenotype @cancer_risk)	Such an allele raises the risk of cancer
+aqa-3.8.4.2-3.f6	3.8.4.2-3	.quant .some (.rel #det @disorder_allele @genetic_disorder)	The allele for an inherited disorder causes it
+aqa-3.8.4.2-3.f7	3.8.4.2-3	.rel #out @probe_screening @screening_result	Screening gives a result
+aqa-3.8.4.2-3.f8	3.8.4.2-3	.rel #in @genetic_counselling @screening_result	Counselling uses screening results
+aqa-3.8.4.2-3.f9	3.8.4.2-3	.rel #hasp @genetic_counselling @genetic_counsellor	A counsellor gives the counselling
+aqa-3.8.4.2-3.f10	3.8.4.2-3	.rel #part @genetic_counselling @risk_explanation	Counselling explains the chance of passing on or developing a disorder
+aqa-3.8.4.2-3.f11	3.8.4.2-3	.rel #part @genetic_counselling @options_explanation	Counselling explains the options
+aqa-3.8.4.2-3.f12	3.8.4.2-3	.rel #in @risk_explanation @screening_result	The explanation draws on the screening result
+aqa-3.8.4.2-3.f13	3.8.4.2-3	.quant .most (.effect @genetic_counselling .pos (.process @informed_decision))	Counselling helps people make informed decisions
+aqa-3.8.4.2-3.f14	3.8.4.2-3	.quant .some (.rel #isa @children_decision @informed_decision)	Such as whether to have children
+aqa-3.8.4.2-3.f15	3.8.4.2-3	.quant .some (.rel #isa @prenatal_test_decision @informed_decision)	Such as whether to have prenatal testing
+aqa-3.8.4.2-3.f16	3.8.4.2-3	.quant .some (.rel #isa @prevention_decision @informed_decision)	Such as preventive steps against a disease
+aqa-3.8.4.2-3.f17	3.8.4.2-3	.rel #in @personalised_medicine @genotype	Personalised medicine uses the persons alleles
+aqa-3.8.4.2-3.f18	3.8.4.2-3	.rel #part @personalised_medicine @drug_choice	It chooses the drug
+aqa-3.8.4.2-3.f19	3.8.4.2-3	.rel #part @personalised_medicine @dose_choice	It chooses the dose
+aqa-3.8.4.2-3.f20	3.8.4.2-3	.rel #dependson (@drug_choice.refine #partof @personalised_medicine) @genotype	The drug choice depends on the persons alleles
+aqa-3.8.4.2-3.f21	3.8.4.2-3	.rel #dependson (@dose_choice.refine #partof @personalised_medicine) @genotype	The dose choice depends on the persons alleles
+aqa-3.8.4.2-3.f22	3.8.4.2-3	.quant .most (.effect @personalised_medicine .pos (.phenotype @drug_efficacy))	It raises the chance the drug works
+aqa-3.8.4.2-3.f23	3.8.4.2-3	.quant .some (.rel #det @allele @drug_response)	Some alleles affect a persons drug response
+aqa-3.8.4.2-3.f24	3.8.4.2-3	.quant .some (.effect @allele .neg (.phenotype @drug_efficacy))	Some alleles stop a drug working
+aqa-3.8.4.2-3.f25	3.8.4.2-3	.quant .some (.effect @allele .pos (.phenotype @side_effect_risk))	Some alleles make harmful side effects likely
+aqa-3.8.4.2-3.f26	3.8.4.2-3	.quant .some (.rel #part @personalised_medicine @ineffective_drug_avoidance)	Screening can avoid drugs that would not work
+aqa-3.8.4.2-3.f27	3.8.4.2-3	.quant .some (.rel #part @personalised_medicine @harmful_drug_avoidance)	Screening can avoid drugs with harmful side effects
+aqa-3.8.4.2-3.f28	3.8.4.2-3	.rel #in @ineffective_drug_avoidance @screening_result	Avoiding ineffective drugs uses screening results
+aqa-3.8.4.2-3.f29	3.8.4.2-3	.rel #in @harmful_drug_avoidance @screening_result	Avoiding harmful drugs uses screening results
+aqa-3.8.4.3-4.f1	3.8.4.3-2;3.8.4.3-4	.quant .most (.rel #part (@genome.inCtx { taxon := @eukaryotes }) @vntr)	Most eukaryotic genomes contain VNTRs
+aqa-3.8.4.3-4.f2	3.8.4.3-2;3.8.4.3-4	.quant .some (.atLeast (@genome.inCtx { taxon := @eukaryotes }) @vntr 100)	Many eukaryotic genomes contain at least a hundred VNTRs
+aqa-3.8.4.3-4.f65	3.8.4.3-2;3.8.4.3-4	.atLeast (@genome.inCtx { taxon := @humans }) @vntr 1000	The human genome contains over a thousand VNTRs
+aqa-3.8.4.3-4.f3	3.8.4.3-2;3.8.4.3-4	.quant .most (.rel #partof @vntr @noncoding_dna)	Most VNTRs lie in non-coding DNA
+aqa-3.8.4.3-4.f4	3.8.4.3-2;3.8.4.3-4	.rel #composed @vntr @vntr_repeat_unit	A VNTR is made mainly of a short repeated base sequence
+aqa-3.8.4.3-4.f5	3.8.4.3-2;3.8.4.3-4	.rel #char @vntr @many_tandem_copies	A VNTR holds many copies of its repeat unit in a row
+aqa-3.8.4.3-4.f6	3.8.4.3-2;3.8.4.3-4;3.8.4.3-3;3.8.4.3-6	.quant .most (.rel #char @vntr_pattern @unique_to_individual)	A person's VNTR pattern is almost always unique to them
+aqa-3.8.4.3-4.f7	3.8.4.3-2;3.8.4.3-4;3.8.4.3-3;3.8.4.3-6	.quant .most (.rel #char @identical_twins @same_vntr_pattern)	Identical twins have the same VNTR pattern
+aqa-3.8.4.3-4.f8	3.8.4.3-2;3.8.4.3-4;3.8.4.3-3;3.8.4.3-6	.effect @kinship .pos (.phenotype @vntr_similarity)	The more closely two people are related, the more similar their VNTR patterns
+aqa-3.8.4.3-4.f9	3.8.4.3-2;3.8.4.3-4;3.8.4.3-3;3.8.4.3-6	.mediatedBy @kinship .pos (.phenotype @vntr_similarity) (.phenotype @shared_vntr_fraction)	Close relatives have similar VNTR patterns because they share more inherited VNTR alleles
+aqa-3.8.4.3-4.f10	3.8.4.3-4;3.8.4.3-3;3.8.4.3-6	.rel #formed @vntr_pattern @vntr_inheritance	A VNTR pattern comes from VNTR alleles inherited from the parents
+aqa-3.8.4.3-4.f11	3.8.4.3-4;3.8.4.3-3;3.8.4.3-6	.rel #isa @vntr_allele @allele	A VNTR allele is an allele
+aqa-3.8.4.3-4.f12	3.8.4.3-4;3.8.4.3-3;3.8.4.3-6	".quant .most (.measure @humans @maternal_vntr_share 50 50 ""%"")"	Half of a person's VNTR alleles come from the mother
+aqa-3.8.4.3-4.f13	3.8.4.3-4;3.8.4.3-3;3.8.4.3-6	".quant .most (.measure @humans @paternal_vntr_share 50 50 ""%"")"	Half of a person's VNTR alleles come from the father
+aqa-3.8.4.3-4.f14	3.8.4.3-2;3.8.4.3-4;3.8.4.3-3;3.8.4.3-6	.rel #measures @genetic_fingerprinting @vntr_pattern	Genetic fingerprinting reads the VNTR pattern
+aqa-3.8.4.3-4.f15	3.8.4.3-2;3.8.4.3-4;3.8.4.3-3;3.8.4.3-6	.rel #out @genetic_fingerprinting @genetic_fingerprint	Genetic fingerprinting gives a genetic fingerprint
+aqa-3.8.4.3-4.f16	3.8.4.3-2;3.8.4.3-4;3.8.4.3-6	.rel #in @genetic_fingerprinting @dna_sample	Genetic fingerprinting starts from a DNA sample
+aqa-3.8.4.3-4.f17	3.8.4.3-2;3.8.4.3-4;3.8.4.3-6	.quant .most (.rel #part @genetic_fingerprinting @vntr_amplification)	Genetic fingerprinting usually includes PCR of the VNTR regions
+aqa-3.8.4.3-4.f18	3.8.4.3-2;3.8.4.3-4;3.8.4.3-6	.rel #isa @vntr_amplification @pcr	Amplifying VNTR regions is PCR
+aqa-3.8.4.3-4.f19	3.8.4.3-2;3.8.4.3-4;3.8.4.3-6	.rel #in @vntr_amplification @vntr_region	It copies the VNTR regions
+aqa-3.8.4.3-4.f20	3.8.4.3-2;3.8.4.3-4;3.8.4.3-6	.rel #part @vntr_region @vntr	A VNTR region contains a VNTR
+aqa-3.8.4.3-4.f21	3.8.4.3-2;3.8.4.3-4;3.8.4.3-6	.effect @vntr_amplification .pos (.amount @vntr_region)	It makes many copies of the VNTR regions
+aqa-3.8.4.3-4.f22	3.8.4.3-4	.rel #in @vntr_amplification @flanking_primer	It uses primers for the flanking sequences
+aqa-3.8.4.3-4.f23	3.8.4.3-4	.rel #isa @flanking_primer @primer	They are primers
+aqa-3.8.4.3-4.f24	3.8.4.3-4	.rel #noncov @flanking_primer @vntr_flank	Each primer binds a sequence flanking the repeats
+aqa-3.8.4.3-4.f25	3.8.4.3-4	.rel #adj @vntr_flank @vntr	The flanking sequence lies next to the VNTR
+aqa-3.8.4.3-4.f26	3.8.4.3-2;3.8.4.3-4;3.8.4.3-6	.effect @vntr_amplification .neg (.phenotype @min_sample_size)	Amplification lowers the smallest DNA sample needed
+aqa-3.8.4.3-4.f27	3.8.4.3-2;3.8.4.3-4;3.8.4.3-6	.quant .most (.rel #char @genetic_fingerprinting @tiny_sample_sufficiency)	A tiny DNA sample is enough for genetic fingerprinting
+aqa-3.8.4.3-4.f28	3.8.4.3-2;3.8.4.3-4;3.8.4.3-6	.effect @vntr_amplification .pos (.phenotype @tiny_sample_sufficiency)	PCR amplification is what makes a tiny sample enough
+aqa-3.8.4.3-6.f1	3.8.4.3-6;3.8.4.3-3	.quant .some (.rel #in @genetic_fingerprinting @hair_dna)	Genetic fingerprinting can use DNA from a single hair
+aqa-3.8.4.3-6.f2	3.8.4.3-6;3.8.4.3-3	.quant .some (.rel #in @genetic_fingerprinting @blood_stain_dna)	Genetic fingerprinting can use DNA from a small blood stain
+aqa-3.8.4.3-4.f29	3.8.4.3-4	.quant .some (.rel #part @genetic_fingerprinting @vntr_excision)	Some genetic fingerprinting cuts the DNA with restriction endonucleases
+aqa-3.8.4.3-4.f30	3.8.4.3-4	.rel #isa @vntr_excision @restriction_cutting	This cuts DNA at specific base sequences
+aqa-3.8.4.3-4.f31	3.8.4.3-4	.rel #hasp @vntr_excision @restriction_enzyme	It uses restriction endonucleases
+aqa-3.8.4.3-4.f32	3.8.4.3-4	.rel #molint @restriction_enzyme @recognition_sequence	A restriction endonuclease binds its recognition sequence
+aqa-3.8.4.3-4.f33	3.8.4.3-4	.quant .some (.rel #loc @recognition_sequence @vntr_flank)	The recognition sequences lie on either side of the VNTRs
+aqa-3.8.4.3-4.f34	3.8.4.3-4	.rel #out @vntr_excision @vntr_fragment	Cutting gives VNTR fragments
+aqa-3.8.4.3-4.f35	3.8.4.3-2;3.8.4.3-4	.rel #part @vntr_fragment @vntr	A VNTR fragment contains a VNTR
+aqa-3.8.4.3-4.f36	3.8.4.3-4	.quant .most (.rel #diff @vntr_fragment @length)	VNTR fragments differ in length
+aqa-3.8.4.3-4.f37	3.8.4.3-2;3.8.4.3-4	.quant .most (.rel #part @genetic_fingerprinting @gel_electrophoresis)	Genetic fingerprinting includes gel electrophoresis
+aqa-3.8.4.3-4.f38	3.8.4.3-2;3.8.4.3-4	.rel #in @gel_electrophoresis @vntr_fragment	Electrophoresis takes the VNTR fragments
+aqa-3.8.4.3-4.f39	3.8.4.3-2;3.8.4.3-4	.rel #part @gel_electrophoresis @length_separation	Electrophoresis separates DNA fragments by length
+aqa-3.8.4.3-4.f40	3.8.4.3-2;3.8.4.3-4	.rel #in @length_separation @dna_fragment	The separation acts on DNA fragments
+aqa-3.8.4.3-4.f41	3.8.4.3-2;3.8.4.3-4	.rel #char @dna_fragment @negative_charge	DNA fragments are negatively charged
+aqa-3.8.4.3-4.f42	3.8.4.3-2;3.8.4.3-4	.rel #part @gel_electrophoresis @fragment_migration	In electrophoresis the fragments move through the gel
+aqa-3.8.4.3-4.f43	3.8.4.3-2;3.8.4.3-4	.rel #toend @fragment_migration @positive_electrode	They move towards the positive electrode
+aqa-3.8.4.3-4.f44	3.8.4.3-2;3.8.4.3-4	.rel #dependson @fragment_migration @negative_charge	They move because they are negatively charged
+aqa-3.8.4.3-4.f45	3.8.4.3-2;3.8.4.3-4	.effect @fragment_length .neg (.phenotype @migration_distance)	Shorter fragments travel further through the gel
+aqa-3.8.4.3-4.f46	3.8.4.3-4	.quant .some (.rel #part @genetic_fingerprinting @southern_transfer)	Some fingerprinting moves the separated fragments onto a membrane
+aqa-3.8.4.3-4.f47	3.8.4.3-4	.rel #toend @southern_transfer @blot_membrane	The fragments end on a membrane
+aqa-3.8.4.3-4.f48	3.8.4.3-4	.rel #in @southern_transfer @vntr_fragment	The transfer moves the VNTR fragments
+aqa-3.8.4.3-4.f49	3.8.4.3-4	.quant .some (.rel #part @genetic_fingerprinting @probe_hybridisation)	Some fingerprinting finds the fragments with DNA probes
+aqa-3.8.4.3-4.f50	3.8.4.3-4	.rel #in @probe_hybridisation @vntr_probe	It uses VNTR probes
+aqa-3.8.4.3-4.f51	3.8.4.3-4	.rel #isa @vntr_probe @dna_probe	A VNTR probe is a DNA probe
+aqa-3.8.4.3-4.f52	3.8.4.3-4	.rel #char @vntr_probe @complementary_to_vntr	A VNTR probe is complementary to the VNTR
+aqa-3.8.4.3-4.f53	3.8.4.3-4	.rel #noncov @vntr_probe @vntr_fragment	A VNTR probe binds the VNTR fragments
+aqa-3.8.4.3-4.f54	3.8.4.3-2;3.8.4.3-4	.quant .some (.rel #part @dna_probe @radioactive_label)	Some probes carry a radioactive label
+aqa-3.8.4.3-4.f55	3.8.4.3-2;3.8.4.3-4	.quant .some (.rel #part @dna_probe @fluorescent_label)	Some probes carry a fluorescent label
+aqa-3.8.4.3-4.f56	3.8.4.3-2;3.8.4.3-4	.rel #part @genetic_fingerprinting @band_visualisation	Genetic fingerprinting makes the fragments visible
+aqa-3.8.4.3-4.f57	3.8.4.3-2;3.8.4.3-4	.rel #in @band_visualisation @vntr_fragment	It makes the separated VNTR fragments visible
+aqa-3.8.4.3-4.f58	3.8.4.3-2;3.8.4.3-4	.quant .some (.rel #hasp @band_visualisation @radioactive_label)	Some use a radioactive label
+aqa-3.8.4.3-4.f59	3.8.4.3-2;3.8.4.3-4	.quant .some (.rel #hasp @band_visualisation @fluorescent_label)	Some use a fluorescent label
+aqa-3.8.4.3-4.f60	3.8.4.3-2;3.8.4.3-4	.quant .some (.rel #hasp @band_visualisation @vntr_probe)	Some make the bands visible with labelled VNTR probes
+aqa-3.8.4.3-4.f61	3.8.4.3-2;3.8.4.3-4	.rel #out @band_visualisation @band_pattern	This gives a pattern of bands
+aqa-3.8.4.3-4.f62	3.8.4.3-2;3.8.4.3-4;3.8.4.3-3	.rel #isa @genetic_fingerprint @band_pattern	A genetic fingerprint is a pattern of bands
+aqa-3.8.4.3-4.f63	3.8.4.3-4;3.8.4.3-6	.rel #char @chance_match @very_low	A chance match from an unrelated person is very unlikely
+aqa-3.8.4.3-4.f64	3.8.4.3-4;3.8.4.3-6	.rel #char @same_source_probability @very_high	Two samples with matching fingerprints very probably come from one person
+aqa-3.8.4.3-2.f1	3.8.4.3-2;3.8.4.3-3;3.8.4.3-6	.rel #part @paternity_testing @fingerprint_comparison	Paternity testing compares genetic fingerprints
+aqa-3.8.4.3-2.f2	3.8.4.3-2;3.8.4.3-3;3.8.4.3-6	.rel #dependson @paternity_testing @vntr_inheritance	Paternity testing works because VNTR alleles are inherited from both parents
+aqa-3.8.4.3-2.f3	3.8.4.3-2;3.8.4.3-3;3.8.4.3-6	.quant .most (.rel #char @child_band @parent_band_match)	Each band in a child's fingerprint matches a band of the mother or father
+aqa-3.8.4.3-6.f3	3.8.4.3-6	.rel #part @family_relationship_testing @fingerprint_comparison	Testing family relationships compares genetic fingerprints
+aqa-3.8.4.3-6.f4	3.8.4.3-6;3.8.4.3-3	.rel #measures @fingerprint_comparison @kinship	Comparing genetic fingerprints shows how closely people are related
+aqa-3.8.4.3-2.f4	3.8.4.3-2	.rel #isa @population_fingerprinting @diversity_assessment	Fingerprinting many members of a population assesses its genetic diversity
+aqa-3.8.4.3-2.f5	3.8.4.3-2	.rel #isa @population_fingerprinting @genetic_fingerprinting	It is genetic fingerprinting
+aqa-3.8.4.3-2.f6	3.8.4.3-2	.rel #measures @population_fingerprinting @genetic_diversity	It measures the genetic diversity of the population
+aqa-3.8.4.3-2.f7	3.8.4.3-2	.rel #part @population_fingerprinting @fingerprint_comparison	It compares the fingerprints of many individuals
+aqa-3.8.4.3-2.f8	3.8.4.3-2	.effect @genetic_diversity .pos (.phenotype @band_pattern_variety)	Greater genetic diversity shows as more different band patterns
+aqa-3.8.4.3-3.f1	3.8.4.3-3;3.8.4.3-6	.rel #isa @forensic_fingerprinting @genetic_fingerprinting	Forensic fingerprinting is genetic fingerprinting
+aqa-3.8.4.3-3.f2	3.8.4.3-3;3.8.4.3-6	.rel #part @forensic_fingerprinting @fingerprint_comparison	Forensic fingerprinting compares fingerprints
+aqa-3.8.4.3-3.f3	3.8.4.3-3;3.8.4.3-6	.rel #in @forensic_fingerprinting @crime_scene_dna	It uses DNA from the crime scene
+aqa-3.8.4.3-3.f4	3.8.4.3-3	.quant .some (.rel #derives @crime_scene_dna @blood)	Crime-scene DNA can come from blood
+aqa-3.8.4.3-3.f5	3.8.4.3-3	.quant .some (.rel #derives @crime_scene_dna @semen)	Crime-scene DNA can come from semen
+aqa-3.8.4.3-3.f6	3.8.4.3-3	.quant .some (.rel #derives @crime_scene_dna @hair)	Crime-scene DNA can come from hair
+aqa-3.8.4.3-3.f7	3.8.4.3-3	.quant .some (.rel #derives @crime_scene_dna @skin)	Crime-scene DNA can come from skin
+aqa-3.8.4.3-3.f8	3.8.4.3-3;3.8.4.3-6	.rel #in @forensic_fingerprinting @crime_scene_fingerprint	It compares the crime-scene fingerprint
+aqa-3.8.4.3-3.f9	3.8.4.3-3;3.8.4.3-6	.rel #in @forensic_fingerprinting @suspect_fingerprint	with the suspects' fingerprints
+aqa-3.8.4.3-3.f10	3.8.4.3-3;3.8.4.3-6	.quant .some (.rel #provides @forensic_fingerprinting @suspect_identification)	It can identify a suspect
+aqa-3.8.4.3-3.f11	3.8.4.3-3;3.8.4.3-6	.quant .some (.rel #provides @forensic_fingerprinting @suspect_exclusion)	It can rule a suspect out
+aqa-3.8.4.3-6.f5	3.8.4.3-6;3.8.4.3-3	.effect @fingerprint_match .pos (.phenotype @suspect_link)	A match links the suspect to the scene
+aqa-3.8.4.3-6.f6	3.8.4.3-6	.effect @chance_match .neg (.phenotype @suspect_link)	The less likely a chance match, the stronger the link a match gives
+aqa-3.8.4.3-6.f7	3.8.4.3-6;3.8.4.3-3	.quant .most (.effect @fingerprint_mismatch .pos (.process @suspect_exclusion))	A mismatch rules the suspect out
+aqa-3.8.4.3-3.f12	3.8.4.3-3;3.8.4.3-6	.rel #isa @medical_fingerprinting @genetic_fingerprinting	Medical diagnostic fingerprinting is genetic fingerprinting
+aqa-3.8.4.3-3.f13	3.8.4.3-3;3.8.4.3-6	.quant .some (.rel #measures @medical_fingerprinting @disorder_risk)	It can show the risk of a genetic disorder
+aqa-3.8.4.3-3.f14	3.8.4.3-3;3.8.4.3-6	.quant .some (.rel #measures @medical_fingerprinting @disorder_allele_presence)	It can detect alleles linked to a genetic disorder or cancer
+aqa-3.8.4.3-3.f15	3.8.4.3-3;3.8.4.3-6	.quant .some (.rel #measures @medical_fingerprinting @cancer_type)	It can identify the type of a cancer
+aqa-3.8.4.3-3.f16	3.8.4.3-3;3.8.4.3-6	.quant .some (.rel #measures @medical_fingerprinting @pathogen_identity)	It can identify an infecting pathogen
+aqa-3.8.4.3-6.f8	3.8.4.3-6	.quant .some (.rel #provides @medical_fingerprinting @treatment_choice)	Its results can help choose a treatment
+aqa-3.8.4.3-3.f17	3.8.4.3-3;3.8.4.3-6	.rel #isa @breeding_fingerprinting @genetic_fingerprinting	Breeding fingerprinting is genetic fingerprinting
+aqa-3.8.4.3-3.f18	3.8.4.3-3;3.8.4.3-6	.rel #measures @breeding_fingerprinting @kinship	It shows how closely animals or plants are related
+aqa-3.8.4.3-3.f19	3.8.4.3-3;3.8.4.3-6	.quant .some (.rel #provides @breeding_fingerprinting @inbreeding_avoidance)	It helps breeders avoid inbreeding
+aqa-3.8.4.3-3.f20	3.8.4.3-3;3.8.4.3-6	.effect @inbreeding .neg (.phenotype @genetic_diversity)	Inbreeding lowers genetic diversity
+aqa-3.8.4.3-6.f9	3.8.4.3-6;3.8.4.3-3	.effect @inbreeding .pos (.phenotype @recessive_disorder_risk)	Inbreeding raises the risk of recessive disorders
+aqa-3.8.4.3-3.f21	3.8.4.3-3;3.8.4.3-6	.quant .most (.effect @inbreeding_avoidance .pos (.phenotype @genetic_diversity))	Avoiding inbreeding helps keep genetic diversity
+aqa-3.8.4.3-3.f22	3.8.4.3-3;3.8.4.3-6	.quant .some (.rel #measures @breeding_fingerprinting @animal_pedigree)	It can confirm an animal's pedigree
+aqa-3.8.4.3-3.f23	3.8.4.3-3;3.8.4.3-6	.quant .some (.rel #measures @breeding_fingerprinting @plant_variety_identity)	It can confirm the identity of a plant variety
+aqa-3.8.4.3-3.f24	3.8.4.3-3	.quant .some (.rel #provides @breeding_fingerprinting @claim_verification)	It can show whether a pedigree or variety claim is genuine
+aqa-3.8.4.3-6.f10	3.8.4.3-6	.quant .some (.rel #measures @breeding_fingerprinting @desired_allele_carriage)	It can show which individuals carry alleles for desired characteristics
+aqa-3.8.4.3-6.f11	3.8.4.3-6	.quant .some (.rel #provides @breeding_fingerprinting @parent_selection)	It helps breeders choose which individuals to breed from

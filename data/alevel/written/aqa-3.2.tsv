@@ -61,8 +61,8 @@ aqa-3.2.2-6.d	3.2.2-6	.consumes @cytokinesis @cell 1	Cytokinesis splits one cell
 aqa-3.2.2-6.e	3.2.2-6	.rel #part (@cell_division.inCtx { cellType := @eukaryotic_cell }) @cytokinesis	Cell division includes cytokinesis
 aqa-3.2.2-9.a	3.2.2-9	.rel #regulates @mitotic_cc_regulation @mitotic_cell_cycle	Mitosis and the cell cycle are regulated
 aqa-3.2.2-9.b	3.2.2-9	.effect @mitotic_cc_regulation .neg (.process @uncontrolled_division)	Control of the cell cycle prevents uncontrolled division
-aqa-3.2.2-9.c	3.2.2-9	.effect @uncontrolled_division .pos (.disease @neoplasm)	Uncontrolled cell division can give a tumour
-aqa-3.2.2-9.d	3.2.2-9	.effect @uncontrolled_division .pos (.disease @cancer)	Uncontrolled cell division can give cancer
+aqa-3.2.2-9.c	3.2.2-9;3.8.2.3-2;3.8.2.2-4	.effect @uncontrolled_division .pos (.disease @neoplasm)	Uncontrolled cell division can give a tumour
+aqa-3.2.2-9.d	3.2.2-9;3.8.2.3-2	.effect @uncontrolled_division .pos (.disease @cancer)	Uncontrolled cell division can give cancer
 aqa-3.2.2-9.e	3.2.2-9	.quant .some (.effect @antineoplastic .neg (.process @cell_division))	Many cancer treatments slow cell division
 aqa-3.2.2-9.f	3.2.2-9	.quant .some (.mediatedBy @antineoplastic .neg (.disease @cancer) (.process @cell_division))	They treat cancer by limiting how fast cells divide
 aqa-3.2.2-10.a	3.2.2-10	.rel #isa @binary_fission @cell_division	Binary fission is cell division
@@ -403,7 +403,7 @@ aqa-3.2.1.3-1.c	3.2.1.3-1	.less @electron_beam @visible_light @wavelength	Electr
 aqa-3.2.1.3-1.d	3.2.1.3-1	.effect @imaging_wavelength .neg (.phenotype @resolving_power)	The longer the wavelength a microscope uses, the poorer its resolving power
 aqa-3.2.1.3-1.e	3.2.1.3-1	.rel #detby @optical_resolving_power @light_wavelength	How finely a light microscope resolves is set by the wavelength of light
 aqa-3.2.1.3-1.f	3.2.1.3-1;3.2.1.3-2	.effect @min_separable_distance .neg (.phenotype @resolving_power)	The closer two points can be and still look separate, the greater the resolving power
-aqa-3.2.1.3-1.g	3.2.1.3-1	.measure @optical_microscope @min_separable_distance (1/5) (1/5) "µm"	A light microscope can separate points about 0.2 micrometres apart, no closer
+aqa-3.2.1.3-1.g	3.2.1.3-1	".measure @optical_microscope @min_separable_distance (1/5) (1/5) ""µm"""	A light microscope can separate points about 0.2 micrometres apart, no closer
 aqa-3.2.1.3-1.h	3.2.1.3-1	.rel #cap @optical_microscope @live_imaging	A light microscope can be used on living specimens
 aqa-3.2.1.3-1.i	3.2.1.3-1	.rel #cap @optical_microscope @colour_imaging	A light microscope gives a coloured image
 aqa-3.2.1.3-1.j	3.2.1.3-1	.notRel #cap @optical_microscope @ribosome_resolving	A light microscope cannot pick out ribosomes
