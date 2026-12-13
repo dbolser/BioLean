@@ -42,11 +42,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 95.7 percent: 288 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 11 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 759 of them. 4,889 claims on 2,826 terms, 2,124 local, no claim has evidence yet. Of the 13 rows not whole: 3.1's 7 (6 pinned, G1.4c; 3.1.4.2-6 no claim, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.1.2-1, 3.6.4.3-3 and 3.8.4.3-2 (facts stronger than the biology, G1.13n). 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 25.7 percent, set by cells: cells 148 of 576 (25.7; 128 without mouse evidence; 131 before G2.17e batch 2, PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120 and 123 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 21.1 percent (steps, 8 of 38, G3.16a, b, PR 124; 6 before); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (7 at 0 since G3.15, unsearched). Friedreich ataxia lowest 0 percent (gene 0 of 1, treatment 0 of 1); steps 5 of 9, symptoms 3 of 57 (G3.15b, PR 122). Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 21.1 percent (steps, 8 of 38, G3.16a, b, PR 124; 6 before); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (7 at 0 since G3.15, unsearched). Friedreich ataxia lowest 0 percent (gene 0 of 1, treatment 0 of 1); steps 5 of 9, symptoms 3 of 57 (G3.15b, PR 122). Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
 
-- G3.8n Asthma step-to-step and symptom links: Opus (personal), delegated thread, started 2026-12-13 15:0x UTC.
 - G3.15b adrenoleukodystrophy only: Opus (personal), delegated thread, started 2026-12-13 15:0x UTC.
 - G3.16c Parkinson's step links reread with an Opus extractor: Opus (personal), delegated thread, started 2026-12-13 15:3x UTC.
 - G2.17e batch 3 (next 25-30 CL-marker cells): Neon, delegated thread, started 2026-12-13 16:3x UTC.
@@ -436,10 +435,22 @@ Days 6 to 10:
   narrowest step (`chembl_target_steps.tsv`) as a start: for RA it was "cytokine production" by `regulates` for 33 of
   34 drugs, and the target said more (`docs/g3-joins.md`, "G3.8c"). Haiku for every role, extraction in batches of 2
   calls; most of the wall clock is Europe PMC (fetching 62 links took about 20 minutes).
-- **G3.8n Asthma step-to-step and symptom links** (bulk, small; from G3.8c, PR 121). Asthma's lowest share is 0
-  (symptoms 0 of 8, steps 0 of 10) because DisMech's 22 skeleton links are unsigned: 11 step-to-step and 11 step-to-symptom. Sign and search them
-  (`skeleton_links.py asthma`, `render_step_chains.py --treatments`), then chain the 10 joined genes and 17 drugs to
-  the 8 checklist symptoms (as G3.8i did for type 2 diabetes).
+- **G3.8p Asthma symptom links** (bulk, small; from G3.8n, PR NNN). Asthma's steps and symptoms stay 0 because no
+  step-to-symptom link holds 2 papers, while 7 of 11 step links do (`docs/g3-joins.md`, "G3.8n"). Papers state
+  wheeze, cough and chest tightness as a list beside the mechanism, which the checker reads as disease-wide.
+  **Next step:** hand-write symptom links the papers do state, as G3.10b did for RA: "airway obstruction (or
+  narrowing) causes wheeze" (wheeze's acoustics), "mucus hypersecretion causes cough", "nocturnal bronchoconstriction
+  disturbs sleep"; give them the bronchoconstriction or mucus step as agent so the chains reuse the 7 stated step
+  links. Keep them in their own `asthma_symptom_links.json` (`skeleton_links.py` rewrites `asthma_links.json`);
+  `render_step_chains.py` then needs to take both symptom sources (small code change). Then rerun the 2 one-paper
+  links (chest tightness, reduced exercise tolerance) at 48 papers. One bronchoconstriction symptom link at the bar
+  covers the bronchoconstriction, airway inflammation, type 2 response, CC16 and rhinovirus steps at once (5 of 10);
+  a mucus one adds mucus overproduction.
+- **G3.8q Asthma's last step links** (bulk, tiny; from G3.8n). One paper short: SIRT1 lowers the type 2 response,
+  SIRT1 lowers bronchoconstriction. None: SIRT1 lowers mucus overproduction, house dust mite oxidant signalling raises
+  airway inflammation. Rerun at 48 papers. Airway remodelling and beta2 agonist occupancy reach no symptom through
+  DisMech (ceiling 8 of 10): hand links "beta2 agonist occupancy lowers bronchoconstriction" and "airway remodelling
+  raises airway hyperresponsiveness / bronchoconstriction" would lift it to 10.
 - **G3.8o Asthma treatments and genes still short** (bulk, small; from G3.8c, PR 121). One supporting paper short at
   12 papers: dexamethasone (1 for, 1 against), vilanterol, methylprednisolone; APOE (1 for, 1 against), SHARPIN (2
   quotes in 1 paper), IL13, IL4R, PRKCQ, NOD2, IL6, SMAD3, PPARG. Rerun those 12 at `--max-papers 24` (or trial
@@ -574,6 +585,12 @@ Any time:
 
 ## Blocked on Dan
 
+- **May a disease's symptom list join a mechanism to a symptom? (G3.8n)** Asthma papers say "asthma is characterised
+  by episodes of airway narrowing leading to ... wheeze, shortness of breath, chest tightness and cough" (PMID
+  32317829). The checker turns such sentences down as about the disease as a whole, which keeps every asthma symptom
+  unjoined (31 symptom quotes, 2 sound). Options: keep the rule (hand links, G3.8p); or accept a quote that names the
+  mechanism, a causal word ("leading to", "causes") and the symptom, even inside a list. The second would also reopen
+  Parkinson's and RA symptom quotes.
 - **D6's DailyMed rule drops 68 drugs, not 5 (PR 102).** The question named 5 junk RA drugs; in fact 22 RA drugs rest
   on a DailyMed label alone (auranofin, penicillamine, 10 NSAIDs, 5 corticosteroids, and the 5), 7 of them joined, and
   21 CAD drugs (every statin, aspirin, ticagrelor, evolocumab: CAD treatments 25 to 2). Carried out as decided. Options:
@@ -665,6 +682,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request NNN (G3.8n, Opus 5.5): **asthma's 22 DisMech links signed and searched; symptoms 0 of 8,
+  steps 0 of 10, unchanged.** SIRT1's protective deacetylation step now lowers its 4 targets (`NAMED_FOR_FUNCTION`);
+  the other 18 raise. Haiku search and check at 24 papers, Opus recheck kept 33 of 37 sound quotes. 7 of 11 step links
+  reach the bar, no symptom link does (chest tightness and exercise tolerance 1 paper each), so no derivation counts
+  yet; 86 chains rendered wait on that. `render_step_chains.py` takes a skeleton file's own symptom links. Next:
+  G3.8p (symptom links), G3.8q. `docs/g3-joins.md`, "G3.8n".
 - 2026-12-13 pull request 127 (G3.17l, Opus 5.5): **one writer for gene join links,
   `scripts/diseases/gene_steps.py links <slug>`.** Rules in code (curated only; IEP-only and self-oligomerisation
   rows dropped; step and sign from GO), judgement calls as data with reasons (`gene_link_decisions.tsv`,
