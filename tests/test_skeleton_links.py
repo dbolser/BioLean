@@ -236,3 +236,41 @@ def test_every_skeleton_chain_raises_its_symptom():
             as_term = not root["lean"]["text"].lower().startswith(root["agent"].lower())
             as_term = as_term or root["agent"] in sl.NAMED_FOR_FUNCTION
             assert sign == (-1 if as_term else 1), (path.name, name, [link["lean"]["text"] for link in steps])
+
+
+ALD = yaml.safe_load(
+    r"""
+name: Toy Adrenal
+disease_term: {term: {id: "MONDO:0000005", label: toy adrenal}}
+pathophysiology:
+  - name: Adrenocortical dysfunction
+    biological_processes:
+      - {term: {id: "GO:0035929", label: steroid hormone secretion}, modifier: DECREASED}
+      - {term: {id: "GO:0006694", label: steroid biosynthetic process}, modifier: DECREASED}
+    downstream:
+      - target: Cortisol
+      - target: ACTH
+      - target: Reduced cortisol binding
+biochemical:
+  - name: Cortisol
+    presence: DECREASED
+    biomarker_term: {term: {id: "CHEBI:17650", label: cortisol}}
+  - name: ACTH
+    presence: INCREASED
+    biomarker_term: {term: {id: "CHEBI:3892", label: corticotropin}}
+  - name: Reduced cortisol binding
+    presence: DECREASED
+"""
+)
+
+
+def test_a_biomarker_dismech_says_is_low_flips_the_sign():
+    # G3.15b (adrenoleukodystrophy): "Cortisol" with presence DECREASED read "adrenocortical dysfunction raises
+    # cortisol", against DisMech's own quote ("low serum cortisol"). A name that already says the fall is not flipped.
+    data = sl.links_file(ds.convert(ALD, "toy_adrenal", "Toy.yaml"))
+    got = {link["id"]: (link["effect"], link["lean"]["text"]) for link in data["links"]}
+    assert got == {
+        "adrenocorticalDysfunction__cortisol": ("lowers", "adrenocortical dysfunction lowers cortisol"),
+        "adrenocorticalDysfunction__acth": ("raises", "adrenocortical dysfunction raises corticotropin"),
+        "adrenocorticalDysfunction__reducedCortisolBinding": ("raises", "adrenocortical dysfunction raises reduced cortisol binding"),
+    }

@@ -40,6 +40,7 @@ def need(slug: str) -> int:
 
 
 LOSS = re.compile(r"\b(dysfunction|resistance|impaired|deficien\w*|defective|loss|failure)\b", re.I)
+LOW = re.compile(r"\b(reduced|low|lower|decreased|absent)\b|" + LOSS.pattern, re.I)
 # Local steps whose name is the normal function their disease lowers (DisMech marks its process DECREASED), checked by
 # hand across every pinned DisMech file (PR 122): every other local step is named for the disease state.
 NAMED_FOR_FUNCTION = frozenset({
@@ -59,6 +60,9 @@ def flipped(node: Node) -> bool:
     flipped only when that name is the normal function the disease loses (`NAMED_FOR_FUNCTION`). Guessing this
     from a DECREASED process and no loss word misread 14 of 15 such steps (PR 122 review); a new one shows up
     as a chain whose sign reads wrong (tests/test_skeleton_links.py)."""
+    if node.node_kind == "other":  # a biomarker DisMech says is low in the disease ("Cortisol", presence DECREASED),
+        # unless its name already says so ("Reduced acid alpha-mannosidase activity")
+        return node.presence == "DECREASED" and not LOW.search(node.name)
     if node.node_kind != "step":
         return False
     base = node.curie.split("&", 1)[0]
@@ -73,8 +77,9 @@ def flipped(node: Node) -> bool:
 
 
 def named_for_function(node: Node) -> bool:
-    """A flipped step whose name says the function, not its loss: the claim's sign already reads in name terms."""
-    return flipped(node) and node.curie.startswith("BIOLEAN:")
+    """A flipped end whose name says the function or quantity, not its loss (a local step, a low biomarker): the
+    claim's sign already reads in name terms."""
+    return flipped(node) and (node.curie.startswith("BIOLEAN:") or node.node_kind == "other")
 
 
 def label_of(node: Node) -> str:
