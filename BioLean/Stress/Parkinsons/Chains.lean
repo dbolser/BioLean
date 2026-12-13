@@ -298,38 +298,6 @@ def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neu
   viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypokinesia))))
 def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_hypokinesia :=
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_hypokinesia)))
-def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaProcess (lit st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction) (viaProcess (lit autophagy_aggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))))
-def chain_st_bloodBrainBarrierDysfunction_neuroinflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaProcess (lit st_bloodBrainBarrierDysfunction_neuroinflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
-def chain_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor)))
-def chain_gene_PINK1_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaProcess (lit gene_PINK1_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
-def chain_gene_PRKN_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaProcess (lit gene_PRKN_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
-def chain_gene_CHCHD2_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaProcess (lit gene_CHCHD2_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
-def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
-def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
-def chain_gene_HIP1R_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaProcess (lit gene_HIP1R_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
-def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
-def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor)))))
-def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor)))))
-def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor)))
-def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
-def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor))))
-def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_pillRollingTremor :=
-  viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_pillRollingTremor)))
 def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_monotonicSpeech :=
   viaProcess (lit st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction) (viaProcess (lit autophagy_aggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_monotonicSpeech))))))
 def chain_st_bloodBrainBarrierDysfunction_neuroinflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_monotonicSpeech :=

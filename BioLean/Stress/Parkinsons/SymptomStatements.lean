@@ -94,20 +94,14 @@ def circuit_hypokinesia : Statement where
     { pmid := 42059057, year := 2026, kind := .observational, polarity := .supports, note := "The overactivation of this indirect pathway in PD thus results in excessive inhibitory outflow from the basal ganglia to sensorimotor cortex, suppressing the movement." }
   ]
 
-def circuit_pillRollingTremor : Statement where
-  id := "circuit_pillRollingTremor"
-  text := "basal ganglia circuit dysfunction raises pill-rolling tremor"
-  claim := .effect circuitDysfunction .pos (.phenotype pillRollingTremor)
-  evidence := [
-    { pmid := 22382359, year := 2012, kind := .review, polarity := .refutes, note := "These findings suggest that the basal ganglia cannot be the driving force behind resting tremor (Zaidel et al., 2009)." }
-  ]
+-- circuit_pillRollingTremor: no sound quote, no statement.
 
 def circuit_monotonicSpeech : Statement where
   id := "circuit_monotonicSpeech"
   text := "basal ganglia circuit dysfunction raises monotonic speech"
   claim := .effect circuitDysfunction .pos (.phenotype monotonicSpeech)
   evidence := [
-    { pmid := 43088368, year := 2026, kind := .review, polarity := .supports, note := "The main characteristics of hypomotoric dysarthria include: reduced volume, monotonous pitch/auditory intensity, unclear pronunciation, abnormal rhythm, and changes in speech rate. These impairments result from the speech–motor network dysfunction secondary to basal ganglia pathology and dopaminergic degeneration." }
+    { pmid := 43088368, year := 2026, kind := .review, polarity := .supports, note := "Dysarthria in patients with PD stems from the dysfunction of the basal ganglia, which results in abnormal muscle tone of the muscles related to articulation and phonation, making it impossible to precisely regulate sensorimotor function. In PD patients, it is manifested as weak articulation, abnormal prosody, reduced loudness, and a monotonic pitch [36]." }
   ]
 
 def circuit_micrographia : Statement where
@@ -115,6 +109,8 @@ def circuit_micrographia : Statement where
   text := "basal ganglia circuit dysfunction raises micrographia"
   claim := .effect circuitDysfunction .pos (.phenotype micrographia)
   evidence := [
+    { pmid := 26525918, year := 2016, kind := .observational, polarity := .supports, note := "Our findings suggest that consistent micrographia is related to dysfunction of the basal ganglia motor circuit; while dysfunction of the basal ganglia motor circuit and disconnection between the rostral supplementary motor area, rostral cingulate motor area and cerebellum likely contributes to progressive micrographia." },
+    { pmid := 40622366, year := 2025, kind := .observational, polarity := .supports, note := "Although previous studies have explored the potential contributions of peripheral nerve impairment, 51 , 52 muscle fibers alterations, 53 and joint abnormalities, 54 compelling evidence suggests that micrographia would reflect functional changes in the cortico‐basal ganglia‐thalamo‐cortical circuit." },
     { pmid := 42312129, year := 2026, kind := .observational, polarity := .supports, note := "Bradykinesia—reduced movement velocity and amplitude scaling due to basal ganglia output circuit dysfunction, resulting in progressive micrographia and variable stroke pressure;" }
   ]
 
@@ -136,7 +132,9 @@ def circuit_weakVoice : Statement where
   text := "basal ganglia circuit dysfunction raises weak voice"
   claim := .effect circuitDysfunction .pos (.phenotype weakVoice)
   evidence := [
-    { pmid := 42875899, year := 2026, kind := .observational, polarity := .supports, note := "For instance, altered functional connectivity between the basal ganglia and periaqueductal gray regions, which is critical for motor‐sensory integration, may underlie the reduced voice loudness observed in IwPD (Rektorova et al. 2012)." }
+    { pmid := 41682687, year := 2026, kind := .observational, polarity := .supports, note := "The speech disorder most often associated with PD is hypokinetic dysarthria, caused by basal ganglia dysfunction and affecting respiration, phonation, articulation, and prosody [7,8,9]. Typical features include reduced loudness, monopitch, imprecise consonants, and variable speech rate [7]." },
+    { pmid := 42875899, year := 2026, kind := .observational, polarity := .supports, note := "For instance, altered functional connectivity between the basal ganglia and periaqueductal gray regions, which is critical for motor‐sensory integration, may underlie the reduced voice loudness observed in IwPD (Rektorova et al. 2012)." },
+    { pmid := 43088368, year := 2026, kind := .review, polarity := .supports, note := "Dysarthria in patients with PD stems from the dysfunction of the basal ganglia, which results in abnormal muscle tone of the muscles related to articulation and phonation, making it impossible to precisely regulate sensorimotor function. In PD patients, it is manifested as weak articulation, abnormal prosody, reduced loudness, and a monotonic pitch [36]." }
   ]
 
 -- circuit_cogwheelRigidity: no sound quote, no statement.
@@ -158,7 +156,8 @@ def dopamine_urinaryUrgency : Statement where
   text := "striatal dopamine signalling lowers urinary urgency"
   claim := .effect striatalDopamine .neg (.phenotype urinaryUrgency)
   evidence := [
-    { pmid := 41459336, year := 2025, kind := .observational, polarity := .supports, note := "Although the exact pathophysiology remains unclear, evidence has suggested that degeneration of the nigrostriatal dopaminergic system impairs the inhibitory control of the micturition reflex, resulting in detrusor overactivity (Sakakibara et al., 2014; Qin et al., 2021)." }
+    { pmid := 41459336, year := 2025, kind := .observational, polarity := .supports, note := "Although the exact pathophysiology remains unclear, evidence has suggested that degeneration of the nigrostriatal dopaminergic system impairs the inhibitory control of the micturition reflex, resulting in detrusor overactivity (Sakakibara et al., 2014; Qin et al., 2021)." },
+    { pmid := 41947851, year := 2026, kind := .review, polarity := .supports, note := "In untreated patients with early-stage Parkinson's disease (PD), lower urinary tract symptoms are closely associated with dopaminergic degeneration in the substantia nigra-striatal pathway, thus indicating that dysfunction of the DA system can translate into a phenotype of detrusor overactivity and urgency/urge incontinence via the descending CPA pathway." }
   ]
 
 def aggregation_lewyBodies : Statement where
@@ -177,6 +176,8 @@ def aggregation_dementia : Statement where
   text := "alpha-synuclein aggregation raises dementia"
   claim := .effect inclusionAssembly .pos (.phenotype dementia)
   evidence := [
+    { pmid := 26721587, year := 2016, kind := .observational, polarity := .supports, note := "The cluster with occipital LRP was associated with non-AD type dementia clinical diagnosis in the Dem-AD-LB group and a faster progression to dementia in the PD groups." },
+    { pmid := 33272323, year := 2020, kind := .observational, polarity := .supports, note := "Digital quantification after immunohistochemical staining showed a significant increase in the severity of α-synuclein pathology in the hippocampus, entorhinal and occipitotemporal cortex of PDD compared to PDND cases." },
     { pmid := 41889331, year := 2026, kind := .observational, polarity := .supports, note := "High Lewy pathology stages, increased cortical Lewy burden and advancing Alzheimer’s disease (AD) co-pathology are associated with higher dementia risk.3,4" }
   ]
 

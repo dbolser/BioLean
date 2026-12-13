@@ -5,7 +5,7 @@ S-dementia	20563819	hedged ("one study showed a weak correlation") and about cog
 S-pillRollingTremor	42710366	says parkinsonian tremor, never pill-rolling tremor (HP:0025387)	Codex review of PR 47	
 S-pillRollingTremor	42823256	says tremor, never pill-rolling tremor (HP:0025387)	Codex review of PR 47	
 S-pillRollingTremor	41776187	says parkinsonian tremor, never pill-rolling tremor (HP:0025387)	Codex review of PR 47	
-S-dementia	33272323	says cognitive decline, not dementia	Codex review of PR 47	
+S-dementia	33272323	says cognitive decline, not dementia; quote-level since G3.13f: the same paper's PDD versus PDND comparison names dementia	Codex review of PR 47	Widespread cortical and limbic Lewy body deposition has been reported by several clinicopathological studies to be the best pathological correlate of cognitive decline in PD [1, 30, 34, 38, 47, 51].
 S-akinesia	40966690	never names akinesia, and is about psychomotor retardation, not Parkinson's disease	Opus 5.5, same rule as the Codex review of PR 47	
 S-pillRollingTremor	23404337	says resting tremor, never pill-rolling tremor (HP:0025387)	Opus 5.5, same rule as the Codex review of PR 47 (G3.13b)	
 S-pillRollingTremor	42255498	says Parkinson tremor, never pill-rolling tremor (HP:0025387)	Opus 5.5, same rule as the Codex review of PR 47 (G3.13b)	
@@ -21,3 +21,14 @@ S-hyposmia	39499184	says "olfactory dysfunction", a broader target than hyposmia
 S-hyposmia	41299532	says "olfactory dysfunction", a broader target than hyposmia (HP:0004409), as 27503075 (PR 47 rule)	Opus 5.5 review, G3.13e	
 S-hyposmia	40150062	says "olfactory dysfunction", a broader target than hyposmia (HP:0004409), as 27503075 (PR 47 rule)	Opus 5.5 review, G3.13e	
 S-depressionSerotonin	41606302	the "link" to depression in this conclusion is the paper's own result that higher [11C]DASB binding correlated with higher Beck Depression Inventory scores (abstract), which runs against serotonergic loss underlying depression; the result counts against (S-depressionSerotonin-11), not this sentence for	Opus 5.5 review of the Codex finding on PR 141, G3.13e	PRKN-PD is characterized by widespread serotonergic dysfunction, which is independent of dopaminergic degeneration and linked to key non-motor symptoms, particularly depression.
+S-pillRollingTremor	41855450	says rest tremor, never pill-rolling tremor (HP:0025387)	Opus 5.5 review, G3.13f (same rule as the Codex review of PR 47)	
+S-pillRollingTremor	22382359	says resting tremor, never pill-rolling tremor (HP:0025387); the rule that turned down the quotes for applies to this one against (one rule both ways, PR 141 review)	Opus 5.5 review, G3.13f (same rule as the Codex review of PR 47)	
+S-dementia	43070417	says cognitive decline, not dementia	Opus 5.5 review, G3.13f (same rule as the Codex review of PR 47)	
+S-dementia	42028419	says cognitive decline, not dementia	Opus 5.5 review, G3.13f (same rule as the Codex review of PR 47)	
+S-dementia	42185736	says cognitive impairment, not dementia	Opus 5.5 review, G3.13f (same rule as the Codex review of PR 47)	
+S-dopaResponsiveParkinsonism	42349894	names levodopa-responsive freezing of gait, not parkinsonism that responds to dopaminergic medication	Opus 5.5 review, G3.13f (same rule as the Codex review of PR 47)	
+S-dopaResponsiveParkinsonism	42125157	says levodopa improves "motor symptoms", never names parkinsonism (or its response) itself	Opus 5.5 review, G3.13f (same rule as the Codex review of PR 47)	
+S-dopaResponsiveParkinsonism	42248873	DAT PET tracks motor severity; names neither parkinsonism nor its response to dopaminergic medication	Opus 5.5 review, G3.13f (same rule as the Codex review of PR 47)	
+S-maskLikeFacies	42955392	says hypomimia, a separate HPO term (HP:0000338), never mask-like facies (HP:0000298)	Opus 5.5 review, G3.13f (same rule as the Codex review of PR 47)	
+S-dementia	25888551	Lewy pathology found without dementia in some cases; the meaning says pathology without the symptom is not the link, so it is no evidence for or against	Opus 5.5, Codex review of PR 147	
+S-dementia	28725699	no dementia despite cortical Lewy bodies in some cases; the meaning says pathology without the symptom is not the link, so it is no evidence for or against	Opus 5.5, Codex review of PR 147	

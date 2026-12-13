@@ -25,8 +25,7 @@ def join_circuit_akinesia :=
   viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_akinesia)
 def join_circuit_hypokinesia :=
   viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_hypokinesia)
-def join_circuit_pillRollingTremor :=
-  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_pillRollingTremor)
+-- circuit_pillRollingTremor: no statement, no join.
 def join_circuit_monotonicSpeech :=
   viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_monotonicSpeech)
 def join_circuit_micrographia :=
