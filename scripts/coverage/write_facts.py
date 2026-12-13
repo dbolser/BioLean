@@ -5,7 +5,9 @@ heading row from our paraphrase and its own biology knowledge, a second model pr
 A-level depth and the row's scope (at most 8 a row; `--atomic` for one statement a fact), and the draft is checked before it is copied
 into `data/alevel/required_facts.tsv`. The models see only our paraphrase and topic title: never
 the board's wording, a textbook or a mark scheme, and never the pinned facts they are scored against.
-They run through the `claude` CLI with no tools, so they cannot read the repository.
+They run through the `claude` CLI with no tools, so they cannot read the repository. Calls are cached
+(`biolean/model_calls.py`); when the CLI cannot log in, `--pending FILE` records the uncached calls for subagents of
+the same model to answer (`split`, then `fill`), and a rerun reads their answers.
 
 `score` marks, for each row, which pinned facts the draft states, with the fact judge of
 `judge.py` (its system prompt and schema): the pinned facts are the required facts and the draft's
@@ -24,13 +26,14 @@ import collections
 import csv
 import json
 import pathlib
-import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import facts as facts_mod
 import judge
+
+from biolean.model_calls import ModelCalls, Pending
 
 ROOT = facts_mod.ROOT
 MAX_FACTS = 8
@@ -211,25 +214,36 @@ def row_text(r: dict[str, str]) -> str:
     return f"Row ({r['board']} {r['spec_id']}, topic {r['topic']}): {r['paraphrase']}"
 
 
+MODEL = ModelCalls(judge.CACHE_DIR, "g1-write-facts")  # every write, prune and merge call, cached
+
+
 def call(model: str, system: str, prompt: str, schema: dict) -> tuple[dict, float, str]:
-    """One model call with no tools and no settings; returns (structured output, cost, model id)."""
-    cmd = [
-        "claude", "-p", prompt,
-        "--model", model,
-        "--system-prompt", system,
-        "--tools", "",
-        "--setting-sources", "",
-        "--no-session-persistence",
-        "--output-format", "json",
-        "--json-schema", json.dumps(schema),
-    ]  # fmt: skip
-    proc = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=900, cwd=judge.JUDGE_DIR)
-    if proc.returncode != 0:
-        raise RuntimeError(f"claude exited {proc.returncode}: {proc.stderr[-500:]}")
-    out = json.loads(proc.stdout)
-    so = out.get("structured_output") or json.loads(out["result"])
-    resolved = ",".join(sorted(out.get("modelUsage", {}))) or model
-    return so, float(out.get("total_cost_usd", 0.0)), resolved
+    """One cached model call with no tools and no settings; returns (structured output, cost, model id).
+    Raises `Pending` when `--pending` is set and the call is not cached."""
+    r = MODEL(model, system, prompt, schema)
+    return r.output, r.cost, r.model
+
+
+def run_rows(fn, items: list, args: argparse.Namespace) -> list | None:
+    """`fn` over `items` in parallel. With `--pending`, uncached calls are recorded, not made: they are written to the
+    pending file and None is returned, so no partial list is written."""
+    if args.pending:
+        MODEL.pending()
+        judge.MODEL.pending()
+
+    def safe(x):
+        try:
+            return fn(x)
+        except Pending:
+            return None
+
+    out = run_parallel(safe, items, args.jobs)
+    if args.pending:
+        n = MODEL.write_pending(args.pending) if MODEL.calls else judge.MODEL.write_pending(args.pending)
+        if n:
+            print(f"{sum(o is None for o in out)} of {len(items)} rows wait on {n} model calls, written to {args.pending}")
+            return None
+    return out
 
 
 def clean(text: str) -> str:
@@ -272,7 +286,9 @@ def cmd_write(args: argparse.Namespace) -> None:
         so, cost, resolved = call(args.model, system, row_text(r), WRITE_SCHEMA)
         return draft_rows(r, [(f, "written") for f in so["facts"]], resolved, version, cost)
 
-    out = [line for lines in run_parallel(one, rows, args.jobs) for line in lines]
+    if (done := run_rows(one, rows, args)) is None:
+        return
+    out = [line for lines in done for line in lines]
     write_tsv(pathlib.Path(args.out), DRAFT_COLUMNS, out)
     print(f"wrote {len(out)} facts for {len(rows)} rows; cost ${sum(float(x['cost_usd']) for x in out):.4f}")
 
@@ -312,7 +328,9 @@ def cmd_prune(args: argparse.Namespace) -> None:
         notes.append({"board": key[0], "spec_id": key[1], "dropped": judge.redact(clean(so["dropped"]))})
         return draft_rows(r, [(f["fact"], f["origin"]) for f in so["facts"]], resolved, version, cost)
 
-    out = [line for lines in run_parallel(one, keys, args.jobs) for line in lines]
+    if (done := run_rows(one, keys, args)) is None:
+        return
+    out = [line for lines in done for line in lines]
     out_path = pathlib.Path(args.out)
     write_tsv(out_path, DRAFT_COLUMNS, out)
     order = {k: i for i, k in enumerate(keys)}
@@ -352,7 +370,8 @@ def cmd_score(args: argparse.Namespace) -> None:
         return {"board": key[0], "spec_id": key[1], "model": resolved, "pinned": str(len(ids)), "stated": str(n),
                 "facts_stated": stated, "cost_usd": f"{cost:.6f}", "reason": judge.redact(reason)}  # fmt: skip
 
-    out = run_parallel(one, keys, args.jobs)
+    if (out := run_rows(one, keys, args)) is None:
+        return
     write_tsv(pathlib.Path(args.out), SCORE_COLUMNS, out)
     if args.reverse:
         n, m = sum(int(o["stated"]) for o in out), sum(int(o["pinned"]) for o in out)
@@ -416,6 +435,7 @@ def main(argv: list[str] | None = None) -> None:
         s.add_argument("--model", required=True, help="claude CLI model alias or id")
         s.add_argument("--out", required=True)
         s.add_argument("--jobs", type=int, default=6)
+        s.add_argument("--pending", type=pathlib.Path, help="write uncached model calls here instead of running them")
     rp = sub.add_parser("report", help="print the summary of a draft and its score")
     rp.add_argument("draft")
     rp.add_argument("score")
