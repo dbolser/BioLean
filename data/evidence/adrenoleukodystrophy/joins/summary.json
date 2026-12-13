@@ -1,0 +1,49 @@
+{
+ "mode": "run",
+ "prompt_version": "g3.5-v2",
+ "searcher_model": "haiku",
+ "checker_model": "haiku",
+ "links": [
+  {
+   "link": "T-elivaldogene-autotemcel",
+   "statement": "Elivaldogene autotemcel lowers ABCD1-mediated peroxisomal fatty acid transport defect (step 1)",
+   "papers_read": 12,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.0,
+   "cost_per_sound_quote_usd": 0.0
+  },
+  {
+   "link": "G-ABCD1",
+   "statement": "ABCD1 (ATP-binding cassette sub-family D member 1) lowers ABCD1-mediated peroxisomal fatty acid transport defect (the step ABCD1-mediated peroxisomal fatty acid transport defect)",
+   "papers_read": 6,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.0,
+   "cost_per_sound_quote_usd": 0.0,
+   "seed_pmids": 6,
+   "seed_papers_read": 6,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.0,
+ "links_waiting": 0,
+ "pending_calls": 0,
+ "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-2bfdc221-59ad5385e73bbef7/1308cdad-0bd8-4dd3-8060-ac36030fa6e5/scratchpad/adrenoleukodystrophy.pending.jsonl",
+ "sound_quotes": 3,
+ "cost_total_usd": 0.0,
+ "cost_per_sound_quote_usd": 0.0,
+ "checker_cost_per_sound_quote_usd": 0.0
+}

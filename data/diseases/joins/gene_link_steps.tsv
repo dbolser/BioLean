@@ -11,3 +11,5 @@ parkinsons	5	GO:0007005	normal	mitochondrial function
 parkinsons	7		normal	MAPK cascade activation	.phenotype mapkDysregulation
 parkinsons	25	GO:0072593	normal	oxidative stress	
 parkinsons	28	GO:0048488	normal		
+friedreich_ataxia	2		dysfunction	frataxin deficiency and iron-sulfur cluster assembly defect	
+adrenoleukodystrophy	1		dysfunction	ABCD1-mediated peroxisomal fatty acid transport defect	

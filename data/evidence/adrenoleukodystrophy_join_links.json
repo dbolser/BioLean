@@ -1,0 +1,58 @@
+{
+ "_about": "G3.15d: one link per adrenoleukodystrophy checklist gene and treatment, joining it to the skeleton step it acts on (as G3.8 and G3.12e). Elivaldogene autotemcel (ChEMBL mechanism: ABCD1 exogenous gene; autologous haematopoietic stem cells transduced with a lentiviral vector carrying ABCD1 cDNA) on step 1, the ABCD1-mediated peroxisomal fatty acid transport defect, the step its target names. ABCD1 from curated GO (gene_steps.py links). Small disease: 1 sound paper a link.",
+ "context": "adrenoleukodystrophy",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Adrenoleukodystrophy.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.Adrenoleukodystrophy"
+ },
+ "links": [
+  {
+   "id": "T-elivaldogene-autotemcel",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4594333",
+   "item_label": "ELIVALDOGENE AUTOTEMCEL",
+   "drug_class": "lentiviral ex vivo gene therapy",
+   "chembl_mechanism": "ABCD1 exogenous gene",
+   "agent": "Elivaldogene autotemcel",
+   "effect": "lowers",
+   "target": "ABCD1-mediated peroxisomal fatty acid transport defect (step 1)",
+   "meaning": "Elivaldogene autotemcel (eli-cel, Lenti-D, Skysona) is the patient's own haematopoietic stem cells transduced with a lentiviral vector carrying ABCD1 cDNA; their progeny, including brain microglia and macrophages, make functional ALDP (adrenoleukodystrophy protein), the peroxisomal transporter of very long-chain fatty acyl-CoA that the disease lacks. The quote itself must name elivaldogene autotemcel (or eli-cel, Lenti-D, or the Lenti-D/ABCD1 lentiviral gene therapy of autologous stem cells) and say that it supplies functional ABCD1 or ALDP, or restores peroxisomal very long-chain fatty acid transport or breakdown, in the patient's cells. A quote that only gives survival without major functional disability, Loes scores, dosing or adverse events is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_elivaldogeneAutotemcel_abcd1MediatedPeroxisomalFattyAcidTransportDefect",
+    "text": "elivaldogene autotemcel lowers the ABCD1-mediated peroxisomal fatty acid transport defect",
+    "claim": ".effect elivaldogeneAutotemcel .neg (.phenotype s_abcd1MediatedPeroxisomalFattyAcidTransportDefect)"
+   }
+  },
+  {
+   "id": "G-ABCD1",
+   "checklist": "genes",
+   "item_id": "HGNC:61",
+   "item_label": "ABCD1",
+   "dismech_step": "1",
+   "agent": "ABCD1 (ATP-binding cassette sub-family D member 1)",
+   "effect": "lowers",
+   "target": "ABCD1-mediated peroxisomal fatty acid transport defect (the step ABCD1-mediated peroxisomal fatty acid transport defect)",
+   "meaning": "ABCD1 (ALDP, adrenoleukodystrophy protein): the peroxisomal ABC half-transporter that imports very long-chain fatty acyl-CoA into the peroxisome for beta-oxidation; its normal product lowers the step 'ABCD1-mediated peroxisomal fatty acid transport defect'. The quote itself must name ABCD1 or ALDP and say that it transports very long-chain fatty acids (or their CoA esters) into peroxisomes, or that its loss, knockout or deficiency impairs that import or the peroxisomal beta-oxidation of very long-chain fatty acids, or that restoring ABCD1 restores it. A quote that only names a pathogenic ABCD1 variant, without the transport or beta-oxidation, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. Genetic association with adrenoleukodystrophy alone is not the link.",
+   "basis": "GO places it on step 1 by very long-chain fatty acid metabolic process (GO:0000038); fatty acid beta-oxidation (GO:0006635); long-chain fatty acid import into peroxisome (GO:0015910); very long-chain fatty acid catabolic process (GO:0042760) (IBA; IDA; IEA; IGI; IMP); sign from GO, flipped (the step reads as a dysfunction)",
+   "lean": {
+    "name": "gene_ABCD1_abcd1MediatedPeroxisomalFattyAcidTransportDefect",
+    "text": "ABCD1 lowers ABCD1-mediated peroxisomal fatty acid transport defect",
+    "claim": ".effect g_abcd1 .neg (.phenotype s_abcd1MediatedPeroxisomalFattyAcidTransportDefect)"
+   },
+   "seed_pmids": [
+    "9425230",
+    "18757502",
+    "21145416",
+    "29397936",
+    "17542813",
+    "23671276"
+   ],
+   "need": 1
+  }
+ ]
+}

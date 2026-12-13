@@ -84,9 +84,10 @@
     "adrenoleukodystrophy": {
       "lean_modules": [
         "BioLean.Lib.Diseases.Adrenoleukodystrophy",
-        "BioLean.Lib.Diseases.Adrenoleukodystrophy.Chains"
+        "BioLean.Lib.Diseases.Adrenoleukodystrophy.Chains",
+        "BioLean.Lib.Diseases.Adrenoleukodystrophy.Joins"
       ],
-      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/adrenoleukodystrophy_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py)."
+      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/adrenoleukodystrophy_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.15d adds BioLean.Lib.Diseases.Adrenoleukodystrophy.Joins: one statement for the checklist gene and for elivaldogene autotemcel on the step each acts on (data/evidence/adrenoleukodystrophy_join_links.json; entities in JoinEntities.lean)."
     },
     "cystinosis": {
       "lean_modules": [
@@ -97,9 +98,10 @@
     "friedreich_ataxia": {
       "lean_modules": [
         "BioLean.Lib.Diseases.FriedreichAtaxia",
-        "BioLean.Lib.Diseases.FriedreichAtaxia.Chains"
+        "BioLean.Lib.Diseases.FriedreichAtaxia.Chains",
+        "BioLean.Lib.Diseases.FriedreichAtaxia.Joins"
       ],
-      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/friedreich_ataxia_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py)."
+      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/friedreich_ataxia_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.15d adds BioLean.Lib.Diseases.FriedreichAtaxia.Joins: one statement for the checklist gene and for omaveloxolone on the step each acts on (data/evidence/friedreich_ataxia_join_links.json; entities in JoinEntities.lean)."
     },
     "asthma": {
       "lean_modules": [
