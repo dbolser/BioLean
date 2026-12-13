@@ -49,7 +49,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G1.13f, h Required facts for 3.6 and 3.8: Opus (personal), delegated thread, restarted 2026-12-13 11:00 UTC after the gero subscription hit its 5-hour limit; branch `t3/pin-response-expression-facts`.
 - G3.8c Asthma genes and treatments: Neon, delegated thread, resumed 2026-12-13 11:00 UTC from `t3/asthma-join-links` (WIP saved by coordinator).
 - G3.8f RA's other GO-placed genes: Neon, delegated thread, resumed 2026-12-13 11:00 UTC from `g3.8f-ra-genes-2` (`g3.8f-ra-genes` is older and stale).
-- G3.8i Type 2 diabetes step-to-step links: done in PR 111 (steps 0 to 8 of 13, symptoms 0 to 2 of 3), waiting to merge.
 
 ## Ready
 
