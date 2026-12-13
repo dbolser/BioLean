@@ -68,6 +68,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.15 Skeletons for the 8 small diseases D3 brought in** (small; from PR 102). Gaucher, Fabry, alpha-mannosidosis,
   achondroplasia, Rett, adrenoleukodystrophy, cystinosis, Friedreich ataxia have all four checklists but no model; run
   `dismech_skeleton.py` and `skeleton_links.py` as G3.12d did. Each has 1 gene; Gaucher 147 symptoms, others 46 to 92.
+- **G3.17 Place D12's new genes by GO before any search** (code, small; step-out from PR 102). D12 raised T2D genes
+  1 to 243 and Parkinson's 15 to 39; a paper search per gene would be the largest bulk job on the board. First run
+  the GO placement G3.8f uses for RA (gene's GO process under a step's process) over all 10 large diseases' new genes,
+  and report how many each joins; only the rest go to search.
 - **G3.16 Parkinson's steps are now the lowest share** (from PR 102): 6 of 38 (15.8 percent). Symptoms are 17 of 58.
 - **G2.8f Convert the Reactome import to protein forms** (code, small; from D11, PR 104). Pin UniProt sequence lengths
   for the import's accessions (one TSV from rest.uniprot.org, `fields=accession,length`), so the range (1, length)
