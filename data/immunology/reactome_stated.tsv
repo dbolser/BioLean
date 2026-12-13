@@ -117,7 +117,7 @@ R-HSA-1266684	Reaction	IL7 binds HGF(495-728) to form PPBSF	10	0	2	own		full		2	
 R-HSA-1295516	Reaction	p85 binds p(Y449)-IL7RA	23	3	1	own		full		2	1		0	R-HSA-1266695			
 R-HSA-1295519	Reaction	IL7R is phosphorylated on Y499	28	0	1	inferred (Mus musculus)	R-MMU-1295764	full		2	2	GO:0004715	0	R-HSA-1266695			
 R-HSA-1295540	BlackBoxEvent	IL7:p-Y449-IL7R:JAK1:IL2RG:p-JAK3:STAT5 phosphorylates STAT5	30	0	3	own		full		2	2	GO:0004713	0	R-HSA-1266695			
-R-HSA-1296421	Polymerisation	NLRP3 oligomerizes via NACHT domains	17	0	2	own		loss	polymer unit	1	1		0	R-HSA-844456			NLRP3 elicitors:NLRP3 oligomer
+R-HSA-1296421	Polymerisation	NLRP3 oligomerizes via NACHT domains	18	0	2	own		full		1	1		0	R-HSA-844456			
 R-HSA-1302698	Reaction	PRLR associates with JAK2	9	0	4	inferred (Rattus norvegicus)	R-RNO-1366606	full		2	1		0	R-HSA-1170546			
 R-HSA-1306876	BlackBoxEvent	NLRP3 activation by small molecules	19	0	1	own		full		2	2		0	R-HSA-844456 R-HSA-9660826			
 R-HSA-1362465	Reaction	GHBP binds GHR	11	0	1	own		full		2	1		0	R-HSA-982772			
@@ -156,7 +156,7 @@ R-HSA-1606327	Reaction	Phosphorylation and release of IRF3	28	0	3	own		full		2	3
 R-HSA-1606345	Reaction	Recruitment of IRF3 to activated ZBP1:TBK1	23	0	1	own		full		2	1		1	R-HSA-1606341		HCMV dsDNA; HSV2 dsDNA	
 R-HSA-166015	Reaction	Association of LBP with LPS	11	0	1	own		full		2	1		1	R-HSA-166016			
 R-HSA-166038	Reaction	GPI-bound CD14 binds LPS	13	0	1	own		full		2	2		0	R-HSA-166020			
-R-HSA-166041	Reaction	Transfer of LPS onto TLR4	35	0	4	own		loss	polymer unit	2	1		2	R-HSA-166016			SFTPA oligomer; SFTPD oligomer
+R-HSA-166041	Reaction	Transfer of LPS onto TLR4	46	0	4	own		full		2	1		2	R-HSA-166016			
 R-HSA-166072	Reaction	MyD88 forms a complex with MAL:activated TLR2/4	91	0	3	own		full		2	1		2	R-HSA-166058			
 R-HSA-166082	Reaction	IRAK4 binds to the activated TLR receptor:MAL:MyD88 complex	92	0	6	own		full		2	1		0	R-HSA-166058			
 R-HSA-166091	Reaction	IRAK1 or IRAK2 binds to the activated IRAK4 :activated TLR:MyD88:TIRAP complex	99	0	6	own		full		2	1		0	R-HSA-166058			
@@ -174,7 +174,7 @@ R-HSA-166726	Reaction	Activation of MASPs	157	0	1	own		loss	entity without id	1	
 R-HSA-166753	Reaction	Conversion of C4 into C4a and C4b	336	0	3	own		loss	range end unknown; entity without id	1	2	GO:0004252	0	R-HSA-166663	PhysicalEntity:Bacterial mannose surface pattern; Rna:MN908947.3	Antigen	
 R-HSA-166792	Reaction	Conversion of C2 into C2a and C2b	308	0	4	own		loss	range end unknown; entity without id	1	2	GO:0004252	0	R-HSA-166663	PhysicalEntity:Bacterial mannose surface pattern; Rna:MN908947.3	Antigen	
 R-HSA-166795	Reaction	Formation of Classical C3 convertase (C4b:C2a complex)	26	0	1	own		loss	entity without id	2	1		0	R-HSA-166663	PhysicalEntity:Cell surface		
-R-HSA-166817	Reaction	Cleavage of C3 by C3 convertases	59	0	1	own		loss	entity without id; polymer unit	1	2	GO:0004252	0	R-HSA-174577	PhysicalEntity:Cell surface		Properdin oligomer
+R-HSA-166817	Reaction	Cleavage of C3 by C3 convertases	61	0	1	own		loss	entity without id	1	2	GO:0004252	0	R-HSA-174577	PhysicalEntity:Cell surface		
 R-HSA-166869	Reaction	TRAF6 binds MEKK1	14	0	2	own		loss	requirement	2	1		1	R-HSA-975871 R-HSA-975138 R-HSA-166058			
 R-HSA-1671687	BlackBoxEvent	PRLR activation	29	0	1	own		full		1	1		0	R-HSA-1170546			
 R-HSA-1671691	Reaction	PRLR-bound STAT5 is phosphorylated	39	0	1	inferred (Rattus norvegicus)	R-RNO-1671699	full		2	2	GO:0004713	0	R-HSA-1170546			
@@ -199,7 +199,7 @@ R-HSA-168136	Reaction	Activated JNKs phosphorylate c-JUN	15	0	2	own		full		2	2	G
 R-HSA-168140	Reaction	Active IKK Complex phosphorylates NF-kappa-B inhibitor	30	0	3	own		full		2	3	GO:0004674	1	R-HSA-933542 R-HSA-1810476			
 R-HSA-168162	Reaction	Phosphorylation of human JNKs by activated MKK4/MKK7	21	0	3	own		full		2	2	GO:0008545	0	R-HSA-450321 R-HSA-2871796 R-HSA-2559580			
 R-HSA-168166	Reaction	NF-kappa-B complex is transported from cytosol to nucleus	43	0	3	own		full		1	1		1	R-HSA-445989 R-HSA-933542			
-R-HSA-168184	Reaction	Activated TAK1 mediates phosphorylation of the IKK Complex	86	0	6	own		loss	polymer unit	2	2	GO:0004674	2	R-HSA-445989 R-HSA-168638 R-HSA-9020702 R-HSA-9705671			K63polyUb
+R-HSA-168184	Reaction	Activated TAK1 mediates phosphorylation of the IKK Complex	115	0	6	own		full		2	2	GO:0004674	2	R-HSA-445989 R-HSA-168638 R-HSA-9020702 R-HSA-9705671			
 R-HSA-168400	Reaction	iE-DAP elicits a NOD1 response	8	0	2	own		full		2	1		0	R-HSA-168638			
 R-HSA-168405	Reaction	Activated NOD oligomer recruites RIP2 (RICK)	20	0	3	own		full		2	1		0	R-HSA-168638			
 R-HSA-168412	Reaction	MDP elicits a NOD2 response	8	0	2	own		full		2	1		0	R-HSA-168638			
@@ -207,7 +207,7 @@ R-HSA-168440	Reaction	Formation of Activated Protein 1 (AP-1) complex. ATF2/c-JU
 R-HSA-168896	Reaction	NS1 binds PKR	13	0	6	own		full		2	1		0	R-HSA-9833482 R-HSA-169131			
 R-HSA-168909	Reaction	RIG-I/MDA5 interacts with IPS-1	40	0	4	own		loss	entity without id	2	1		2	R-HSA-168928	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
 R-HSA-168910	Reaction	RIP1 facilitates IKK complex phosphorylation	46	0	4	own		full		2	2		2	R-HSA-1810476		FLUAV dsRNA Stranded; HCMV dsDNA; HSV2 dsDNA; Rotavirus dsRNA; viral double-stranded RNA	
-R-HSA-168915	Reaction	K63-linked ubiquitination of RIP1 bound to the activated TLR complex	78	1	2	own		loss	polymer unit	2	1	GO:0004842	0	R-HSA-937041			K63polyUb
+R-HSA-168915	Reaction	K63-linked ubiquitination of RIP1 bound to the activated TLR complex	107	1	2	own		full		2	1	GO:0004842	0	R-HSA-937041			
 R-HSA-168921	Reaction	TRIF:activated TLR3/TLR4 complex recruits RIP1	32	0	2	own		full		2	1		2	R-HSA-937041			
 R-HSA-168929	Reaction	Viral dsRNA:TLR3 recruits TRIF (TICAM1)	25	0	3	own		full		2	1		0	R-HSA-168164		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-168930	Reaction	Viral dsRNA:TLR3:TRIF complex recruits RIP1	29	0	2	own		full		2	1		1	R-HSA-168927		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
@@ -216,14 +216,14 @@ R-HSA-168934	Reaction	MAVS interacts with RIPK1 and FADD	37	0	1	own		loss	entity
 R-HSA-168935	Reaction	dsRNA binds to RIG-I	31	0	2	own		full		3	1		2	R-HSA-168928		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RV RNA	
 R-HSA-168947	BlackBoxEvent	Ligand binds to TLR10	13	0	1	own		loss	entity without id	2	1		0	R-HSA-168142	PhysicalEntity:Ligand recognized by TLR10		
 R-HSA-168950	Reaction	TLR6:TLR2 is recruited to ligand:CD14:CD36	23	0	7	own		full		2	1		0	R-HSA-168188			
-R-HSA-168951	Reaction	TLR1:TLR2 is recruited to ligand:CD14	22	0	3	own		loss	polymer unit	2	1		1	R-HSA-168179			SFTPA oligomer; SFTPD oligomer
+R-HSA-168951	Reaction	TLR1:TLR2 is recruited to ligand:CD14	33	0	3	own		full		2	1		1	R-HSA-168179			
 R-HSA-169680	Reaction	IP3 binds to the IP3 receptor, opening the endoplasmic reticulum Ca2+ channel	35	0	3	inferred (Rattus norvegicus)	R-RNO-182052	full		2	1	GO:0099604	0	R-HSA-422356 R-HSA-983695 R-HSA-9992296 R-HSA-2029485 R-HSA-2871809 R-HSA-5607763 R-HSA-5218921 R-HSA-112043 R-HSA-4086398 R-HSA-1489509 R-HSA-9664323			
 R-HSA-169683	Reaction	IP3R:I(1,4,5)P3 tetramer transports Ca2+ from ER lumen to cytosol	39	0	1	inferred (Rattus norvegicus)	R-RNO-182097	full		1	1	GO:0099604	2	R-HSA-5578775 R-HSA-422356 R-HSA-983695 R-HSA-9992296 R-HSA-2029485 R-HSA-2871809 R-HSA-5607763 R-HSA-5218921 R-HSA-112043 R-HSA-1489509 R-HSA-9664323			
 R-HSA-169719	Reaction	Secreted CD14 binds LPS	12	0	1	own		full		2	2		0	R-HSA-166020			
 R-HSA-173626	Reaction	Activation of C1r	190	0	1	own		loss	range end unknown	1	1	GO:0004252	1	R-HSA-173623		Antigen	
 R-HSA-173631	Reaction	Activation of C1s	181	0	1	own		loss	range end unknown	1	1	GO:0004252	0	R-HSA-173623		Antigen	
 R-HSA-173636	Reaction	Formation of classic pathway C5 convertase	33	0	1	own		loss	entity without id	2	1		0	R-HSA-174577	PhysicalEntity:Cell surface		
-R-HSA-173680	Reaction	Activation of C5	53	0	0	none		loss	entity without id; polymer unit	1	2	GO:0004252	0	R-HSA-174577	PhysicalEntity:Cell surface		Properdin oligomer
+R-HSA-173680	Reaction	Activation of C5	55	0	0	none		loss	entity without id	1	2	GO:0004252	0	R-HSA-174577	PhysicalEntity:Cell surface		
 R-HSA-173705	Reaction	C5b binds C6	12	0	1	own		full		2	1		0	R-HSA-166665			
 R-HSA-173709	Reaction	C7 binds C5b:C6	33	0	1	own		full		2	1		1	R-HSA-166665			
 R-HSA-173720	Reaction	C5b:C6:C7 translocates to the plasma membrane	33	0	1	own		full		1	1		1	R-HSA-166665			
@@ -232,11 +232,11 @@ R-HSA-173725	Reaction	C9 binds C5b:C6:C7:C8	42	0	1	own		full		2	1		1	R-HSA-16666
 R-HSA-173739	Reaction	Spontaneous hydrolysis of C3 thioester	13	0	1	own		full		2	1		0	R-HSA-173736			
 R-HSA-173740	Reaction	Factor B binds to C3(H2O)	13	0	1	own		full		2	1		0	R-HSA-173736			
 R-HSA-173745	Reaction	Factor D cleaves C3(H2O)-bound Factor B	23	1	3	own		full		1	2	GO:0004252	0	R-HSA-173736			
-R-HSA-173754	Reaction	Properdin stabilizes C3b:Bb bound to cell surfaces	18	0	3	own		loss	entity without id; polymer unit	2	1		0	R-HSA-173736	PhysicalEntity:Cell surface		Properdin oligomer
-R-HSA-174551	Reaction	Formation of alternative pathway C5 convertase	25	0	2	own		loss	entity without id; polymer unit	2	2	GO:0004252	0	R-HSA-173736	PhysicalEntity:Cell surface		Properdin oligomer
+R-HSA-173754	Reaction	Properdin stabilizes C3b:Bb bound to cell surfaces	20	0	3	own		loss	entity without id	2	1		0	R-HSA-173736	PhysicalEntity:Cell surface		
+R-HSA-174551	Reaction	Formation of alternative pathway C5 convertase	27	0	2	own		loss	entity without id	2	2	GO:0004252	0	R-HSA-173736	PhysicalEntity:Cell surface		
 R-HSA-177671	Reaction	Dimerized phospho-IRF3/IRF7 is transported to the nucleus	21	0	1	own		full		1	1		0	R-HSA-9013973 R-HSA-936964			
-R-HSA-177690	Reaction	Activated TLR3:TRIF:K63pUb-TRAF6 recruits TAK1complex	47	0	4	own		loss	polymer unit	3	1		0	R-HSA-9014325		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	K63polyUb
-R-HSA-177692	Reaction	Activation of recruited TAK1 within the activated TLR3 complex	52	0	5	own		loss	polymer unit	2	2	GO:0008349	0	R-HSA-9014325		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	K63polyUb
+R-HSA-177690	Reaction	Activated TLR3:TRIF:K63pUb-TRAF6 recruits TAK1complex	105	0	4	own		full		3	1		0	R-HSA-9014325		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
+R-HSA-177692	Reaction	Activation of recruited TAK1 within the activated TLR3 complex	81	0	5	own		full		2	2	GO:0008349	0	R-HSA-9014325		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-177694	Reaction	Viral dsRNA:TLR3:TICAM1 complex recruits TRAF6	26	0	3	own		full		2	1		0	R-HSA-9014325		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-1810457	Reaction	ZBP1(DAI) recruits RIP1 and RIP3	17	0	2	own		full		3	1		0	R-HSA-1810476		HCMV dsDNA; HSV2 dsDNA	
 R-HSA-183122	Reaction	Factor D cleaves C3b-bound Factor B	27	1	2	own		loss	entity without id	1	2	GO:0004252	0	R-HSA-173736	PhysicalEntity:Cell surface		
@@ -244,7 +244,7 @@ R-HSA-183126	Reaction	Factor B binds to surface-associated C3b	16	0	2	own		loss	
 R-HSA-183130	Reaction	C3(H2O):Factor Bb cleaves C3 to C3b and C3a	22	0	1	own		full		1	2	GO:0004252	0	R-HSA-173736			
 R-HSA-1834939	Reaction	STING recruits TBK1 and IRF3	65	0	11	own		full		3	1		9	R-HSA-3270619		HBV dsDNA; HSV1 dsDNA; L. monocytogenes dsDNA; VV dsDNA; viral minus strand DNA with sticky 3' end; viral plus strand DNA with sticky 3' end	
 R-HSA-1834951	Reaction	IFI16 binds cytosolic dsDNA	19	0	3	own		full		2	1		0	R-HSA-1834941		HSV1 dsDNA; L. monocytogenes dsDNA; VV dsDNA; viral minus strand DNA with sticky 3' end; viral plus strand DNA with sticky 3' end	
-R-HSA-1861595	Reaction	Extension of pseudopodia by myosin-X in a PI3K dependent manner	39	0	2	own		loss	polymer unit	4	2	GO:0003774	0	R-HSA-2029482 R-HSA-9664422			F-actin
+R-HSA-1861595	Reaction	Extension of pseudopodia by myosin-X in a PI3K dependent manner	44	0	2	own		full		4	2	GO:0003774	0	R-HSA-2029482 R-HSA-9664422			
 R-HSA-1861621	Reaction	Cross-linking of FCGRIIA with IgG-coated Ag	149	0	3	own		loss	range end unknown	2	1		0	R-HSA-2029481		Antigen	
 R-HSA-187895	Reaction	Engulfed CpG DNA binds to endosomal C-ter TLR9	17	0	2	own		full		2	1		2	R-HSA-168138		Unmethylated CpG DNA	
 R-HSA-188002	Reaction	Rab5-mediated recruitment of class III PI3K to TLR9	22	0	2	own		loss	requirement	2	1		1	R-HSA-168138		Unmethylated CpG DNA	
@@ -321,7 +321,7 @@ R-HSA-202394	Reaction	Translocation of CARMA1 to Plasma membrane	12	0	3	own		ful
 R-HSA-202407	Reaction	PLC-gamma1 hydrolyses PIP2	14	0	1	own		full		2	2	GO:0004435	0	R-HSA-202433 R-HSA-9664323			
 R-HSA-202437	Reaction	Phosphorylation of CARMA1	19	0	3	own		full		2	2	GO:0004674	0	R-HSA-202424			
 R-HSA-202443	Reaction	Oligomerization of CARMA1	16	0	1	own		full		2	1		0	R-HSA-202424			
-R-HSA-202453	Reaction	Auto-ubiquitination of TRAF6	36	0	1	own		loss	polymer unit	3	2	GO:0004842	0	R-HSA-202424			K63polyUb
+R-HSA-202453	Reaction	Auto-ubiquitination of TRAF6	65	0	1	own		full		3	2	GO:0004842	0	R-HSA-202424			
 R-HSA-202459	Reaction	Phosphorylation of Bcl10	20	0	1	own		full		2	2	GO:0004674	0	R-HSA-202424			
 R-HSA-202466	Reaction	Interaction of Bcl10 to CARMA1	15	0	2	own		full		2	1		0	R-HSA-202424			
 R-HSA-202472	Reaction	Translocation of TRAF6 to CBM complex	24	0	1	own		full		2	1		0	R-HSA-202424			
@@ -329,7 +329,7 @@ R-HSA-202478	Reaction	Interaction and oligomerization of MALT1 to Bcl10	20	0	1	o
 R-HSA-202489	Reaction	Oligomerization of Bcl10	19	0	1	own		full		2	1		0	R-HSA-202424			
 R-HSA-202500	Reaction	Activation of IKK complex	38	0	1	own		full		2	2	GO:0004674	0	R-HSA-202424			
 R-HSA-202510	Reaction	Activation of TAK1-TAB2 complex	35	0	3	own		full		3	2	GO:0004674	0	R-HSA-202424			
-R-HSA-202534	BlackBoxEvent	Ubiquitination of NEMO by TRAF6	37	0	2	own		loss	polymer unit	3	2	GO:0004842	0	R-HSA-202424 R-HSA-2871837 R-HSA-5607764			K63polyUb
+R-HSA-202534	BlackBoxEvent	Ubiquitination of NEMO by TRAF6	66	0	2	own		full		3	2	GO:0004842	0	R-HSA-202424 R-HSA-2871837 R-HSA-5607764			
 R-HSA-202541	Reaction	p-S177,S181-IKKB:IKKA:pUb-NEMO phosphorylates IkB-alpha:NF-kB	22	0	5	own		full		2	2	GO:0004674	0	R-HSA-202424 R-HSA-2871837 R-HSA-5607764			
 R-HSA-2025882	BlackBoxEvent	Calcineurin dephosphorylates NFATC1,2,3	43	0	6	own		full		1	1	GO:0004723	2	R-HSA-2025928			
 R-HSA-2025890	Reaction	Calcineurin binds NFATC1,2,3	34	0	5	own		full		4	1		0	R-HSA-2025928			
@@ -351,14 +351,14 @@ R-HSA-2029458	Reaction	Recruitment of VAV1 to p-6Y-SYK	180	0	2	own		loss	range e
 R-HSA-2029459	BlackBoxEvent	Sequestering and phosphorylation Fc gamma receptors in the lipid rafts	207	0	4	own		loss	range end unknown	2	2	GO:0004713	0	R-HSA-2029481		Antigen	
 R-HSA-2029460	Reaction	PAK1 phosphorylates LIMK1	9	0	2	own		full		2	2	GO:0004674	0	R-HSA-2029482 R-HSA-5627123			
 R-HSA-2029465	Reaction	RAC1:GTP and PIP3 bind WAVE Regulatory Complex (WRC)	34	3	2	own		full		4	1		0	R-HSA-2029482 R-HSA-4420097 R-HSA-5663213 R-HSA-9664422			
-R-HSA-2029466	Reaction	(WASPs, WAVE):G-actin:ARP2/3 binds F-actin	92	6	6	own		loss	polymer unit	2	1		0	R-HSA-2029482 R-HSA-5663213 R-HSA-9664422			F-actin
+R-HSA-2029466	Reaction	(WASPs, WAVE):G-actin:ARP2/3 binds F-actin	93	6	6	own		full		2	1		0	R-HSA-2029482 R-HSA-5663213 R-HSA-9664422			
 R-HSA-2029467	Reaction	Activation of RAC1 by CRKII:DOCK180:ELMO	188	0	1	own		loss	range end unknown	2	2	GO:0005085	0	R-HSA-2029482		Antigen	
 R-HSA-2029468	Reaction	Conversion of PA into DAG by PAP-1	11	1	2	own		full		2	2	GO:0008195	0	R-HSA-2029485			
 R-HSA-2029469	Reaction	p-ERK phosphorylates WAVEs and ABI	60	6	3	own		full		2	2	GO:0004674	0	R-HSA-2029482 R-HSA-5663213 R-HSA-9664422			
 R-HSA-2029471	Reaction	Hydrolysis of PC to PA by PLD	13	3	3	own		full		2	2	GO:0004630	0	R-HSA-2029485			
-R-HSA-2029473	BlackBoxEvent	Branching and elongation of mother and daughter filaments	38	0	2	own		loss	polymer unit	2	1		0	R-HSA-2029482 R-HSA-5663213 R-HSA-9664422			F-actin
+R-HSA-2029473	BlackBoxEvent	Branching and elongation of mother and daughter filaments	39	0	2	own		full		2	1		0	R-HSA-2029482 R-HSA-5663213 R-HSA-9664422			
 R-HSA-2029475	BlackBoxEvent	Production of AA by iPLA2 upon FCGR activation	8	0	3	own		full		2	2	GO:0016787	0	R-HSA-2029485			
-R-HSA-2029476	BlackBoxEvent	Role of myosins in phagosome formation	207	3	2	own		loss	range end unknown; polymer unit	4	3		0	R-HSA-2029482		Antigen	F-actin
+R-HSA-2029476	BlackBoxEvent	Role of myosins in phagosome formation	212	3	2	own		loss	range end unknown	4	3		0	R-HSA-2029482		Antigen	
 R-HSA-2032396	Reaction	Dimerized phospho-IRF3 migrates to the nucleus	12	0	1	own		full		1	1		0	R-HSA-1606341 R-HSA-3270619			
 R-HSA-203774	Reaction	Interaction of Csk with PAG	8	0	2	own		full		2	1		0	R-HSA-202427			
 R-HSA-203797	Reaction	ERKs are inactivated by dual-specific phosphatases (DUSPs)	39	0	1	own		full		2	2	GO:0004725	1	R-HSA-202670			
@@ -401,7 +401,7 @@ R-HSA-213406	Reaction	Disassociation of PLC-gamma1 from LAT	9	0	1	own		full		1	2
 R-HSA-213407	Reaction	Disassociation of PLC-gamma1 from SLP-76	13	0	1	own		full		1	2		0	R-HSA-202433			
 R-HSA-2172123	Reaction	Interaction of SIGLEC14/15/16 and DAP12	16	0	3	own		full		2	1		0	R-HSA-2172127			
 R-HSA-2172126	Reaction	DAP12 interacts with NKG2C	18	0	2	own		full		2	1		0	R-HSA-2172127			
-R-HSA-2197690	Reaction	Detachment of WASP/WAVE	98	6	2	own		loss	polymer unit	1	2		0	R-HSA-2029482 R-HSA-5663213 R-HSA-9664422			F-actin
+R-HSA-2197690	Reaction	Detachment of WASP/WAVE	99	6	2	own		full		1	2		0	R-HSA-2029482 R-HSA-5663213 R-HSA-9664422			
 R-HSA-2197691	Reaction	WIP binds WASP,N-WASP, activating them	30	0	7	own		full		3	1		0	R-HSA-2029482 R-HSA-5663213 R-HSA-9664422			
 R-HSA-2197697	Reaction	Recruitment of CRKII:DOCK180:ELMO complex to FCGR	180	0	1	own		loss	range end unknown	2	1		0	R-HSA-2029482		Antigen	
 R-HSA-2197698	Reaction	Src phosphorylate WASP,N-WASP	43	1	2	own		full		2	2	GO:0004713	0	R-HSA-2029482 R-HSA-5663213 R-HSA-9664422			
@@ -419,12 +419,12 @@ R-HSA-2213241	Reaction	Formation of nonameric complex	41	0	3	own		full		2	1		0	R
 R-HSA-2213243	Reaction	Fusion of COPII vesicle with Golgi complex	83	0	2	own		full		1	2		0	R-HSA-2132295			
 R-HSA-2213244	Reaction	Loading of antigenic peptides	51	0	5	own		full		2	2		0	R-HSA-2132295 R-HSA-9979719		MHC class II epitopes	
 R-HSA-2213246	Reaction	Disassociation of CLIP from MHC II	50	0	7	own		full		2	2		0	R-HSA-2132295			
-R-HSA-2213248	BlackBoxEvent	Transport of antigen loaded MHC II molecules to surface	221	7	7	own		loss	polymer unit	7	7		0	R-HSA-2132295 R-HSA-9979719		MHC class II epitopes	Microtubule protofilament
+R-HSA-2213248	BlackBoxEvent	Transport of antigen loaded MHC II molecules to surface	248	25	7	own		full		7	7		0	R-HSA-2132295 R-HSA-9979719		MHC class II epitopes	
 R-HSA-2262775	Reaction	Dissociation of p-IRAK2:TRAF6 from the activated TLR:oligo-Myd88:TIRAP:p-IRAK4 complex	99	0	2	own		full		1	2		0	R-HSA-166058			
 R-HSA-2262777	Reaction	TRAF6 binds to p-IRAK2	98	0	4	own		full		2	1		0	R-HSA-166058			
 R-HSA-2272668	Reaction	Interaction of DAP12 and KIR2DS5	13	0	2	own		full		2	1		0	R-HSA-2172127			
 R-HSA-2272753	Reaction	Interaction of DAP12 and KIR2DS4	23	0	2	own		full		2	1		0	R-HSA-2172127			
-R-HSA-2272795	Reaction	Interaction of DAP12 and KIR2DS1	16	0	1	own		loss	polymer unit	2	1		0	R-HSA-2172127			KIR2DS1 oligomer
+R-HSA-2272795	Reaction	Interaction of DAP12 and KIR2DS1	18	0	1	own		full		2	1		0	R-HSA-2172127			
 R-HSA-2316429	Reaction	PIP3 recruits PDPK1 to the membrane	12	0	1	own		full		2	1		0	R-HSA-114604 R-HSA-389357 R-HSA-5218920 R-HSA-1257604			
 R-HSA-2317314	Reaction	AKT binds PDPK1	17	2	2	own		full		2	1		0	R-HSA-389357 R-HSA-5218920 R-HSA-1257604			
 R-HSA-2317332	Reaction	PIP3 recruits AKT to the membrane	16	4	1	own		full		2	1		0	R-HSA-389357 R-HSA-1257604			
@@ -450,10 +450,10 @@ R-HSA-2424486	Reaction	Phosphorylation and activation of VAV2/VAV3 by SYK	62	0	1
 R-HSA-2424487	Reaction	Phosphorylation of PLC-gamma by p-BTK/p-SYK	70	0	2	own		full		2	2	GO:0004713	0	R-HSA-2424491			
 R-HSA-2426566	Reaction	Interaction of DAP12 and CLM7	11	0	1	own		full		2	1		0	R-HSA-2172127			
 R-HSA-2426569	Reaction	Interaction of DAP12 and IREM2	11	0	1	own		full		2	1		0	R-HSA-2172127			
-R-HSA-2454192	BlackBoxEvent	Allergen dependent IgE bound FCERI aggregation	152	0	3	own		loss	range end unknown; polymer unit	2	1		0	R-HSA-2454202		Allergen	FCERI:IgE aggregate
-R-HSA-2454208	Reaction	Phosphorylation of beta and gamma subunits by LYN	154	0	5	own		loss	range end unknown; polymer unit	3	2	GO:0004713	0	R-HSA-2454202		Allergen	FCERI:IgE aggregate; p-FCERI aggregate
-R-HSA-2454239	Reaction	Phosphorylation of SYK	155	0	1	inferred (Rattus norvegicus)	R-RNO-2054095	loss	range end unknown; polymer unit	2	2	GO:0004713	0	R-HSA-2454202		Allergen	p-FCERI aggregate
-R-HSA-2454240	Reaction	Recruitment of SYK to p-FCERI gamma subunit	148	0	3	own		loss	range end unknown; polymer unit	2	1		0	R-HSA-2454202		Allergen	p-FCERI aggregate
+R-HSA-2454192	BlackBoxEvent	Allergen dependent IgE bound FCERI aggregation	153	0	3	own		loss	range end unknown	2	1		0	R-HSA-2454202		Allergen	
+R-HSA-2454208	Reaction	Phosphorylation of beta and gamma subunits by LYN	171	0	5	own		loss	range end unknown	3	2	GO:0004713	0	R-HSA-2454202		Allergen	
+R-HSA-2454239	Reaction	Phosphorylation of SYK	163	0	1	inferred (Rattus norvegicus)	R-RNO-2054095	loss	range end unknown	2	2	GO:0004713	0	R-HSA-2454202		Allergen	
+R-HSA-2454240	Reaction	Recruitment of SYK to p-FCERI gamma subunit	156	0	3	own		loss	range end unknown	2	1		0	R-HSA-2454202		Allergen	
 R-HSA-2530429	Reaction	Formation of soluble VTN:C5b-C9	29	0	3	own		full		3	1		0	R-HSA-977606			
 R-HSA-2530445	Reaction	CD59 inhibits MAC formation	29	0	5	own		full		3	1		0	R-HSA-977606			
 R-HSA-2530453	Reaction	Vitronectin (VTN) binds to C5b:C6:C7	18	0	3	own		full		2	1		0	R-HSA-977606			
@@ -466,47 +466,47 @@ R-HSA-2559568	Reaction	SARM binds TICAM1:TRAM:TLR4:LY96:LPS:CD14	27	0	2	own		ful
 R-HSA-2562541	Reaction	TLR4-induced ripoptosome assembly	41	0	5	own		full		3	1		1	R-HSA-2562578			
 R-HSA-2562564	Reaction	Caspase-8 processing within TLR4 complex	46	0	6	own		full		1	2	GO:0004197	0	R-HSA-140534 R-HSA-2562578			
 R-HSA-2569057	Reaction	RIP3 binds TRIF to mediate necroptosis	38	2	4	own		full		2	1		0	R-HSA-2562578			
-R-HSA-2730833	Reaction	Phosphorylation of TEC kinases by p-SYK	187	2	4	own		loss	range end unknown; polymer unit	2	2	GO:0004713	0	R-HSA-2871809		Allergen	p-FCERI aggregate
+R-HSA-2730833	Reaction	Phosphorylation of TEC kinases by p-SYK	195	2	4	own		loss	range end unknown	2	2	GO:0004713	0	R-HSA-2871809		Allergen	
 R-HSA-2730835	Reaction	Autophosphorylation of PKC-theta	13	0	3	own		full		2	2		0	R-HSA-2871837			
-R-HSA-2730836	Reaction	Interaction of BCL10:MALT1 with CARMA1 to form CBM complex	16	0	1	own		loss	polymer unit	2	1		0	R-HSA-2871837			p-CARMA1 oligomer
+R-HSA-2730836	Reaction	Interaction of BCL10:MALT1 with CARMA1 to form CBM complex	17	0	1	own		full		2	1		0	R-HSA-2871837			
 R-HSA-2730837	Reaction	Recruitment of GRB2:SOS to p-10Y-NTAL	13	0	1	own		full		2	1		0	R-HSA-2730905			
 R-HSA-2730840	Reaction	Activation of RAC1 by VAV	41	0	2	own		full		3	2	GO:0005085	0	R-HSA-2871796			
 R-HSA-2730841	Reaction	Phosphorylation and activation of VAV	34	0	4	own		full		2	2		1	R-HSA-2871796			
 R-HSA-2730842	Reaction	PI3K associates with phosphorylated GAB2	24	0	3	own		full		2	1		0	R-HSA-2730905			
-R-HSA-2730843	Reaction	Phosphorylation of LAT by p-SYK	155	0	3	own		loss	range end unknown; polymer unit	2	2	GO:0004713	0	R-HSA-2454202		Allergen	p-FCERI aggregate
+R-HSA-2730843	Reaction	Phosphorylation of LAT by p-SYK	163	0	3	own		loss	range end unknown	2	2	GO:0004713	0	R-HSA-2454202		Allergen	
 R-HSA-2730844	Reaction	Interaction of GRB2:SOS complex with p-SHC1	10	0	3	own		full		2	1		0	R-HSA-2871796			
 R-HSA-2730847	Reaction	Hydrolysis of PIP2 by PLCG	37	1	1	own		full		2	2	GO:0004435	0	R-HSA-2871809			
 R-HSA-2730848	Reaction	Recruitment of GAB2 to PM and FCERI by binding to GRB2	17	0	3	inferred (Mus musculus)	R-MMU-2730846	full		3	1		0	R-HSA-2730905			
 R-HSA-2730849	BlackBoxEvent	Calcineurin binds and dephosphorylates NFAT	39	0	6	own		full		3	2	GO:0033192	0	R-HSA-2871809 R-HSA-5607763			
-R-HSA-2730851	Reaction	Phosphorylation of SLP-76 by p-SYK	174	0	4	own		loss	range end unknown; polymer unit	2	2	GO:0004713	0	R-HSA-2871796		Allergen	p-FCERI aggregate
+R-HSA-2730851	Reaction	Phosphorylation of SLP-76 by p-SYK	182	0	4	own		loss	range end unknown	2	2	GO:0004713	0	R-HSA-2871796		Allergen	
 R-HSA-2730856	Reaction	Autophosphorylation of PAK	50	0	2	own		full		2	3	GO:0004674	0	R-HSA-2871796			
 R-HSA-2730858	Reaction	Autophosphorylation of BTK/ITK	46	2	4	own		full		2	2	GO:0004713	0	R-HSA-2871809			
-R-HSA-2730860	Reaction	Phosphorylation of GAB2 by SYK/FYN	168	0	2	inferred (Mus musculus)	R-MMU-2730869	loss	range end unknown; polymer unit	2	2	GO:0004713	0	R-HSA-2730905		Allergen	p-FCERI aggregate
-R-HSA-2730861	Reaction	Recruitment of TAK1 kinase complex to oligo-K63-pUb-TRAF6	22	0	3	own		loss	polymer unit	2	1		0	R-HSA-2871837			BCL10 oligomer; MALT1 oligomer; p-CARMA1 oligomer
+R-HSA-2730860	Reaction	Phosphorylation of GAB2 by SYK/FYN	176	0	2	inferred (Mus musculus)	R-MMU-2730869	loss	range end unknown	2	2	GO:0004713	0	R-HSA-2730905		Allergen	
+R-HSA-2730861	Reaction	Recruitment of TAK1 kinase complex to oligo-K63-pUb-TRAF6	25	0	3	own		full		2	1		0	R-HSA-2871837			
 R-HSA-2730862	Reaction	Autophosphorylation of LYN kinase	12	0	1	own		full		2	2	GO:0004713	0	R-HSA-2454202			
 R-HSA-2730863	Reaction	Phosphorylation of CARMA1 by PKC-theta	16	0	3	own		full		3	2	GO:0004699	0	R-HSA-2871837			
-R-HSA-2730864	Reaction	Recruitment of TRAF6 to CBM complex by binding to MALT1	21	0	2	own		loss	polymer unit	2	1		0	R-HSA-2871837			BCL10 oligomer; MALT1 oligomer; p-CARMA1 oligomer
+R-HSA-2730864	Reaction	Recruitment of TRAF6 to CBM complex by binding to MALT1	24	0	2	own		full		2	1		0	R-HSA-2871837			
 R-HSA-2730867	Reaction	Translocation of CaN:CaM:NFAT to nucleus	54	0	1	own		full		1	1		0	R-HSA-2871809 R-HSA-5607763			
 R-HSA-2730868	Reaction	Phosphorylation of MEK7 by MEKK1	12	0	2	own		full		2	2	GO:0004674	0	R-HSA-2871796			
 R-HSA-2730870	Reaction	Phosphorylation of PIP2 to PIP3 by PI3K	27	0	2	own		full		2	2	GO:0046934	0	R-HSA-2730905			
 R-HSA-2730871	Reaction	RasGRP interacts with DAG and Ca2+	13	2	3	inferred (Mus musculus)	R-MMU-2730865	full		3	1		0	R-HSA-2871837			
 R-HSA-2730872	Reaction	Activation of Calcineurin	30	0	2	own		full		3	1		0	R-HSA-2871809 R-HSA-5607763 R-HSA-4086398			
-R-HSA-2730876	Reaction	Phosphorylation of IKK-beta by TAK1	33	0	5	own		loss	polymer unit	2	2	GO:0004674	0	R-HSA-2871837			BCL10 oligomer; MALT1 oligomer; p-CARMA1 oligomer
-R-HSA-2730882	Reaction	Phosphorylation of PKC-theta	152	0	2	own		loss	range end unknown; polymer unit	2	2	GO:0004713	0	R-HSA-2871837		Allergen	p-FCERI aggregate
-R-HSA-2730884	Reaction	Phosphorylation of NTAL by p-SYK/Lyn	152	0	2	own		loss	range end unknown; polymer unit	2	2	GO:0004713	0	R-HSA-2730905		Allergen	p-FCERI aggregate
+R-HSA-2730876	Reaction	Phosphorylation of IKK-beta by TAK1	36	0	5	own		full		2	2	GO:0004674	0	R-HSA-2871837			
+R-HSA-2730882	Reaction	Phosphorylation of PKC-theta	160	0	2	own		loss	range end unknown	2	2	GO:0004713	0	R-HSA-2871837		Allergen	
+R-HSA-2730884	Reaction	Phosphorylation of NTAL by p-SYK/Lyn	160	0	2	own		loss	range end unknown	2	2	GO:0004713	0	R-HSA-2730905		Allergen	
 R-HSA-2730885	Reaction	Recruitment of TEC kinases to p-SLP-76	37	1	3	inferred (Mus musculus)	R-MMU-2730850	full		3	1		0	R-HSA-2871809			
-R-HSA-2730886	Reaction	Phosphorylation of SHC by SYK kinase	154	0	3	own		loss	range end unknown; polymer unit	2	2	GO:0004713	0	R-HSA-2871796		Allergen	p-FCERI aggregate
+R-HSA-2730886	Reaction	Phosphorylation of SHC by SYK kinase	162	0	3	own		loss	range end unknown	2	2	GO:0004713	0	R-HSA-2871796		Allergen	
 R-HSA-2730887	Reaction	Autophosphorylation and activation of MEKK1	15	0	2	inferred (Mus musculus)	R-MMU-2730880	full		2	2	GO:0004709	1	R-HSA-2871796			
-R-HSA-2730888	Reaction	Phosphorylation of PLC-gamma	197	2	3	inferred (Rattus norvegicus)	R-RNO-2730881	loss	range end unknown; polymer unit	2	2	GO:0004713	0	R-HSA-2871809		Allergen	p-FCERI aggregate
+R-HSA-2730888	Reaction	Phosphorylation of PLC-gamma	205	2	3	inferred (Rattus norvegicus)	R-RNO-2730881	loss	range end unknown	2	2	GO:0004713	0	R-HSA-2871809		Allergen	
 R-HSA-2730889	Reaction	Recruitment of PAK to the membrane by binding active RAC1	41	0	4	own		full		2	1		0	R-HSA-2871796			
 R-HSA-2730892	Reaction	Recruitment of VAV to p-SLP-76	27	0	3	own		full		2	1		0	R-HSA-2871796			
 R-HSA-2730894	BlackBoxEvent	Released NF-kB complex is transported to the nucleus	15	0	1	own		full		1	1		0	R-HSA-202424 R-HSA-2871837 R-HSA-5607764 R-HSA-9020702			
 R-HSA-2730896	Reaction	Phosphorylation of MEK4 by MEKK1	11	0	2	own		full		2	2	GO:0004674	0	R-HSA-2871796			
-R-HSA-2730899	BlackBoxEvent	Oligomerization of BCL10 and MALT1	20	0	2	own		loss	polymer unit	3	1		0	R-HSA-2871837			BCL10 oligomer; MALT1 oligomer; p-CARMA1 oligomer
-R-HSA-2730900	BlackBoxEvent	Activation of TAK1 complex bound to pUb-TRAF6	29	0	4	own		loss	polymer unit	2	2	GO:0004674	0	R-HSA-2871837			BCL10 oligomer; MALT1 oligomer; p-CARMA1 oligomer
-R-HSA-2730902	BlackBoxEvent	Oligomerization of p-CARMA1	12	0	1	own		loss	polymer unit	2	1		0	R-HSA-2871837			p-CARMA1 oligomer
-R-HSA-2730903	BlackBoxEvent	Oligomerization of TRAF6	22	0	1	own		loss	polymer unit	2	1		0	R-HSA-2871837			BCL10 oligomer; MALT1 oligomer; TRAF6 oligomer; p-CARMA1 oligomer
-R-HSA-2730904	BlackBoxEvent	Auto-ubiquitination of TRAF6	30	0	1	own		loss	polymer unit	4	4	GO:0004842	0	R-HSA-2871837			BCL10 oligomer; K63polyUb; MALT1 oligomer; TRAF6 oligomer; p-CARMA1 oligomer
+R-HSA-2730899	BlackBoxEvent	Oligomerization of BCL10 and MALT1	23	0	2	own		full		3	1		0	R-HSA-2871837			
+R-HSA-2730900	BlackBoxEvent	Activation of TAK1 complex bound to pUb-TRAF6	32	0	4	own		full		2	2	GO:0004674	0	R-HSA-2871837			
+R-HSA-2730902	BlackBoxEvent	Oligomerization of p-CARMA1	13	0	1	own		full		2	1		0	R-HSA-2871837			
+R-HSA-2730903	BlackBoxEvent	Oligomerization of TRAF6	26	0	1	own		full		2	1		0	R-HSA-2871837			
+R-HSA-2730904	BlackBoxEvent	Auto-ubiquitination of TRAF6	63	0	1	own		full		4	4	GO:0004842	0	R-HSA-2871837			
 R-HSA-2855047	Reaction	Hydrolysis of internal thioester in C4b	30	0	1	own		full		2	1		0	R-HSA-977606			
 R-HSA-2855054	Reaction	Ficolin-2 binds to molecular patterns on the target cell surface	31	0	9	own		full		3	1		0	R-HSA-2855086			
 R-HSA-2855077	Reaction	Ficolin-3 binds to molecular patterns on the target cell surface	29	0	7	own		full		3	1		0	R-HSA-2855086			
@@ -602,7 +602,7 @@ R-HSA-446701	Reaction	IRAK4-activated IRAK1 autophosphorylates	32	0	1	own		full	
 R-HSA-446862	Reaction	Hyperphosphorylated IRAK1 associates with TRAF6	27	0	1	own		full		2	1		0	R-HSA-9020702			
 R-HSA-446868	Reaction	The Interleukin 1 receptor complex binds Tollip	25	0	1	own		full		2	1		0	R-HSA-9020702			
 R-HSA-446870	Reaction	Polyubiquitinated TRAF6 binds the TAK1 complex	19	0	1	own		full		2	1		0	R-HSA-9020702			
-R-HSA-446877	Reaction	TRAF6 is K63 poly-ubiquitinated	28	0	1	own		loss	polymer unit	1	1	GO:0004842	0	R-HSA-9020702			K63polyUb
+R-HSA-446877	Reaction	TRAF6 is K63 poly-ubiquitinated	57	0	1	own		full		1	1	GO:0004842	0	R-HSA-9020702			
 R-HSA-446894	Reaction	TRAF6 binding leads to IRAK1:TRAF6 release	34	0	1	own		full		1	4		1	R-HSA-9020702			
 R-HSA-447130	BlackBoxEvent	Interleukin-23 binds interleukin-23 receptor	22	0	1	own		full		3	1		0	R-HSA-9020933			
 R-HSA-447219	BlackBoxEvent	IL17RA and IL17RB bind IL25 dimer	16	0	0	none		full		3	1		0	R-HSA-448424			
@@ -656,13 +656,13 @@ R-HSA-450292	Reaction	Formation of Activated Protein 1 (AP-1) complex. cFOS/c-JU
 R-HSA-450296	Reaction	Phosphorylated MKK3/MKK6 migrates to nucleus	11	0	2	own		full		1	1		0	R-HSA-450302 R-HSA-2559580			
 R-HSA-450325	Reaction	c-FOS activation by phospho ERK1/2	20	0	2	own		full		2	2	GO:0004674	0	R-HSA-450341 R-HSA-2871796 R-HSA-2559580			
 R-HSA-450333	Reaction	Activated human MKK3/MKK6 phosphorylates p38 MAPK complexed with MAPKAPK2 or MAPKAPK3	26	0	2	own		full		2	2	GO:0004708	0	R-HSA-450302 R-HSA-2559580			
-R-HSA-450337	Reaction	Activated TAK1 phosphorylates MKK4/MKK7	72	0	3	own		loss	polymer unit	2	2	GO:0004674	0	R-HSA-450321			K63polyUb
-R-HSA-450346	Reaction	activated human TAK1 phosphorylates MKK3/MKK6	71	0	4	own		loss	polymer unit	2	2	GO:0004674	0	R-HSA-450302			K63polyUb
+R-HSA-450337	Reaction	Activated TAK1 phosphorylates MKK4/MKK7	101	0	3	own		full		2	2	GO:0004674	0	R-HSA-450321			
+R-HSA-450346	Reaction	activated human TAK1 phosphorylates MKK3/MKK6	100	0	4	own		full		2	2	GO:0004674	0	R-HSA-450302			
 R-HSA-450348	Reaction	Activated human JNKs migrate to nucleoplasm	14	0	3	own		full		1	1		0	R-HSA-450321 R-HSA-2871796 R-HSA-2559580			
-R-HSA-450358	Polymerisation	Activated TRAF6 synthesizes unanchored polyubiquitin chains upon TLR stimulation	62	0	1	own		loss	polymer unit	1	1	GO:0004842	0	R-HSA-975163 R-HSA-937072			K63polyUb
+R-HSA-450358	Polymerisation	Activated TRAF6 synthesizes unanchored polyubiquitin chains upon TLR stimulation	91	0	1	own		full		1	1	GO:0004842	0	R-HSA-975163 R-HSA-937072			
 R-HSA-450690	Reaction	hp-IRAK1,hp-IRAK4 bind Pellino1,2,3	18	0	5	own		full		2	1		0	R-HSA-9020702			
 R-HSA-450827	BlackBoxEvent	hp-IRAK1, hp-IRAK4 4 phosphorylate Pellino-1 and 2	27	1	2	own		full		2	2	GO:0004674	0	R-HSA-9020702			
-R-HSA-451418	Reaction	Pellino ubiquitinates IRAK1	24	1	1	own		loss	polymer unit	1	1	GO:0004842	0	R-HSA-9020702			K63polyUb
+R-HSA-451418	Reaction	Pellino ubiquitinates IRAK1	53	1	1	own		full		1	1	GO:0004842	0	R-HSA-9020702			
 R-HSA-451561	Reaction	NEMO binds polyubiquitinated IRAK1	12	0	1	own		full		2	1		0	R-HSA-9020702			
 R-HSA-451634	Reaction	NFKB p105, TPL2 (COT) and ABIN2 form a stable complex	14	0	3	own		full		3	1		2	R-HSA-5684264			
 R-HSA-451649	Reaction	TPL2 phosphorylates MEK1, SEK1	13	0	1	inferred (Mus musculus)	R-NUL-451681	full		2	2	GO:0004709	0	R-HSA-5684264			
@@ -689,10 +689,10 @@ R-HSA-5229273	Reaction	LCN2:2,5DHBA binds Fe3+	12	0	3	own		full		2	1		0	R-HSA-67
 R-HSA-5340385	Reaction	HAVCR2 binds LGALS9	10	0	2	own		full		2	1		0	R-HSA-451927			
 R-HSA-5362486	Reaction	TANK binds K63-poly-Ub-TRAF3:TICAM1:activated TLR4	32	0	2	own		full		2	1		0	R-HSA-936964			
 R-HSA-5362500	BlackBoxEvent	TANK is ubiquitinated within TANK:K63polyUb-TRAF3:TRIF:activated TLR4	62	0	2	own		full		2	1		0	R-HSA-936964			
-R-HSA-5432814	Reaction	SFTPA/SFTPD binds TLR2:TLR1	14	0	4	own		loss	polymer unit	2	1		0	R-HSA-5686938			SFTPA oligomer; SFTPD oligomer
+R-HSA-5432814	Reaction	SFTPA/SFTPD binds TLR2:TLR1	25	0	4	own		full		2	1		0	R-HSA-5686938			
 R-HSA-5432825	Reaction	HMGB1 binds TLR4:MD2	13	0	1	own		full		2	1		0	R-HSA-5686938			
 R-HSA-5432849	Reaction	Calprotectin binds TLR4:MD2	15	0	3	own		full		2	1		0	R-HSA-5686938			
-R-HSA-5432852	Reaction	SFTPA/SFTPD binds TLR4:MD2	14	0	4	own		loss	polymer unit	2	1		0	R-HSA-5686938			SFTPA oligomer; SFTPD oligomer
+R-HSA-5432852	Reaction	SFTPA/SFTPD binds TLR4:MD2	25	0	4	own		full		2	1		0	R-HSA-5686938			
 R-HSA-5607720	Reaction	p100:RELB binds active NIK:p-IKKA dimer	15	0	2	own		full		2	1		0	R-HSA-5607761 R-HSA-5676590			
 R-HSA-5607721	Reaction	Activation of NIK	6	0	2	own		full		1	1		0	R-HSA-5607761 R-HSA-5676590			
 R-HSA-5607722	Reaction	Active NIK phosphorylates IKKA dimer	19	0	3	own		full		3	2	GO:0004674	0	R-HSA-5607761 R-HSA-5676590			
@@ -702,28 +702,28 @@ R-HSA-5607725	BlackBoxEvent	SCF-beta-TRCP ubiquitinates p-7S-p100:RELB in active
 R-HSA-5607726	Reaction	Active NIK:p-S176,180-IKKA dimer phosphorylates p100:RELB	24	0	3	own		full		2	2	GO:0004674	0	R-HSA-5607761 R-HSA-5676590			
 R-HSA-5607728	BlackBoxEvent	beta-TRCP ubiquitinates IkB-alpha in p-S32,33-IkB-alpha:NF-kB complex	58	1	4	own		full		4	3	GO:0004842	0	R-HSA-202424 R-HSA-2871837 R-HSA-5607764			
 R-HSA-5607731	BlackBoxEvent	26S proteasome processes p-7S-p100:RELB to form p52:RELB	105	0	1	own		full		1	2	GO:0004175	0	R-HSA-5607761 R-HSA-5676590			
-R-HSA-5607732	Reaction	K63polyUb-TAK1 autophosphorylates	30	0	1	own		loss	polymer unit	2	2	GO:0004674	0	R-HSA-5607764			BCL10 oligomer; K63polyUb-TRAF6 oligomer; MALT1 oligomer; p-T231-CARD9 oligomer
-R-HSA-5607733	Reaction	BCL10 binds CARD9	8	0	1	own		loss	polymer unit	2	1		0	R-HSA-5607764			p-T231-CARD9 oligomer
+R-HSA-5607732	Reaction	K63polyUb-TAK1 autophosphorylates	34	0	1	own		full		2	2	GO:0004674	0	R-HSA-5607764			
+R-HSA-5607733	Reaction	BCL10 binds CARD9	9	0	1	own		full		2	1		0	R-HSA-5607764			
 R-HSA-5607734	Reaction	PKC-delta translocates to plasma membrane	8	0	3	own		full		2	1		0	R-HSA-5607764			
 R-HSA-5607735	Reaction	p-Y753,Y759-PLCG2 hydrolyses PIP2	11	0	1	own		full		2	2	GO:0004435	0	R-HSA-9992296 R-HSA-5607764			
-R-HSA-5607736	Polymerisation	MALT1 oligomerizes	13	0	3	own		loss	polymer unit	2	1		0	R-HSA-5607764			BCL10 oligomer; MALT1 oligomer; p-T231-CARD9 oligomer
-R-HSA-5607737	Polymerisation	BCL10 oligomerizes	11	0	1	own		loss	polymer unit	2	1		0	R-HSA-5607764			BCL10 oligomer; p-T231-CARD9 oligomer
+R-HSA-5607736	Polymerisation	MALT1 oligomerizes	16	0	3	own		full		2	1		0	R-HSA-5607764			
+R-HSA-5607737	Polymerisation	BCL10 oligomerizes	13	0	1	own		full		2	1		0	R-HSA-5607764			
 R-HSA-5607738	Reaction	SYK binds p-Y15-CLEC7A:1,3-beta-D-glucan	10	0	0	none		full		2	1		0	R-HSA-5607764			
 R-HSA-5607740	Reaction	PKC-delta phosphorylates CARD9	11	0	1	own		full		2	2	GO:0004699	0	R-HSA-5607764			
 R-HSA-5607741	Reaction	p52:RELB translocates from cytosol to nucleus	13	0	1	own		full		1	1		0	R-HSA-5607761 R-HSA-5676590			
-R-HSA-5607742	Reaction	K63polyUb-p-3T,1S-TAK1 phosphorylates IKK-beta	31	0	5	own		loss	polymer unit	2	2	GO:0004674	0	R-HSA-5607764			BCL10 oligomer; K63polyUb-TRAF6 oligomer; MALT1 oligomer; p-T231-CARD9 oligomer
-R-HSA-5607744	Reaction	MALT1 binds BCL10	10	0	2	own		loss	polymer unit	2	1		0	R-HSA-5607764			BCL10 oligomer; p-T231-CARD9 oligomer
+R-HSA-5607742	Reaction	K63polyUb-p-3T,1S-TAK1 phosphorylates IKK-beta	35	0	5	own		full		2	2	GO:0004674	0	R-HSA-5607764			
+R-HSA-5607744	Reaction	MALT1 binds BCL10	12	0	2	own		full		2	1		0	R-HSA-5607764			
 R-HSA-5607745	Reaction	1,3-beta-D-glucan:p-Y15-CLEC7A:SYK phosphorylates PLCG	15	0	2	inferred (Mus musculus)	R-MMU-5607754	full		2	2	GO:0004713	0	R-HSA-5607764			
 R-HSA-5607746	Reaction	PKC-delta is activated	8	0	2	own		full		1	1		0	R-HSA-5607764			
-R-HSA-5607747	Reaction	TRAF6 binds MALT1 oligomers	12	0	1	own		loss	polymer unit	2	1		0	R-HSA-5607764			BCL10 oligomer; MALT1 oligomer; p-T231-CARD9 oligomer
+R-HSA-5607747	Reaction	TRAF6 binds MALT1 oligomers	15	0	1	own		full		2	1		0	R-HSA-5607764			
 R-HSA-5607750	Reaction	SRC kinase phosphorylates CLEC7A:1,3-beta-D-glucan	14	0	5	own		full		2	2	GO:0004713	0	R-HSA-5607764			
-R-HSA-5607751	Polymerisation	TRAF6 oligomerizes	15	0	1	own		loss	polymer unit	2	1		0	R-HSA-5607764			BCL10 oligomer; MALT1 oligomer; TRAF6 oligomer; p-T231-CARD9 oligomer
-R-HSA-5607753	Polymerisation	CARD9 oligomerizes	7	0	2	own		loss	polymer unit	2	1		0	R-HSA-5607764			p-T231-CARD9 oligomer
+R-HSA-5607751	Polymerisation	TRAF6 oligomerizes	19	0	1	own		full		2	1		0	R-HSA-5607764			
+R-HSA-5607753	Polymerisation	CARD9 oligomerizes	8	0	2	own		full		2	1		0	R-HSA-5607764			
 R-HSA-5607755	Reaction	p-Y753,Y759-PLCG2 translocates from cytosol to plasma membrane	5	0	2	own		full		1	1		0	R-HSA-5607764			
-R-HSA-5607756	BlackBoxEvent	TRAF6 oligomer autoubiquitinates	24	0	2	own		loss	polymer unit	4	4	GO:0004842	0	R-HSA-5607764			BCL10 oligomer; K63polyUb; K63polyUb-TRAF6 oligomer; MALT1 oligomer; TRAF6 oligomer; p-T231-CARD9 oligomer
-R-HSA-5607757	BlackBoxEvent	K63polyUb-TRAF6 ubiquitinates TAK1	35	0	2	own		loss	polymer unit	4	4	GO:0004842	0	R-HSA-5607764			BCL10 oligomer; K63polyUb; K63polyUb-TRAF6 oligomer; MALT1 oligomer; p-T231-CARD9 oligomer
+R-HSA-5607756	BlackBoxEvent	TRAF6 oligomer autoubiquitinates	58	0	2	own		full		4	4	GO:0004842	0	R-HSA-5607764			
+R-HSA-5607757	BlackBoxEvent	K63polyUb-TRAF6 ubiquitinates TAK1	68	0	2	own		full		4	4	GO:0004842	0	R-HSA-5607764			
 R-HSA-5607758	Reaction	CLEC7A binds 1,3-beta-D-glucan	8	0	2	inferred (Mus musculus)	R-MMU-5607739	full		2	1		0	R-HSA-5607764			
-R-HSA-5607759	Reaction	TRIKA2 binds K63polyUb-TRAF6 oligomer	20	0	3	own		loss	polymer unit	2	1		0	R-HSA-5607764			BCL10 oligomer; K63polyUb-TRAF6 oligomer; MALT1 oligomer; p-T231-CARD9 oligomer
+R-HSA-5607759	Reaction	TRIKA2 binds K63polyUb-TRAF6 oligomer	24	0	3	own		full		2	1		0	R-HSA-5607764			
 R-HSA-5609665	Reaction	CHUK, IKBKB and IKBKG form IKK complex	9	0	1	own		full		3	1		0	R-HSA-445989			
 R-HSA-5621347	Reaction	PLCG2 translocates from cytosol to plasma membrane	24	0	2	own		full		1	2		0	R-HSA-5621480			
 R-HSA-5621352	Reaction	CLEC6A binds alpha-mannan in fungal cell walls	12	0	1	inferred (Mus musculus)	R-MMU-5621348	full		2	1		0	R-HSA-5621480			
@@ -753,13 +753,13 @@ R-HSA-5660666	Reaction	CBP and p300 binds NF-kB complex	13	0	1	own		full		2	1		0
 R-HSA-5660965	BlackBoxEvent	CCL17 and CCL22 genes are transcribed	15	0	1	own		full		1	1		2	R-HSA-5607761			
 R-HSA-5660980	Reaction	p-S276-RELA binds RELB	7	0	1	own		full		2	1		0	R-HSA-5621575			
 R-HSA-5668404	Reaction	TNFA binds TNFR2	11	0	2	own		full		2	1		0	R-HSA-5668541			
-R-HSA-5668414	BlackBoxEvent	TRAF2 ubiquitinates cIAP1,2 in cIAP1,2:TRAF1:TRAF2:TRAF3:NIK	109	0	2	own		loss	polymer unit	2	1	GO:0016740	0	R-HSA-5668541			K63polyUb
+R-HSA-5668414	BlackBoxEvent	TRAF2 ubiquitinates cIAP1,2 in cIAP1,2:TRAF1:TRAF2:TRAF3:NIK	138	0	2	own		full		2	1	GO:0016740	0	R-HSA-5668541			
 R-HSA-5668417	Reaction	cIAP1,2:TRAF2:TRAF3:NIK complex binds TNFR2 trimer	24	0	5	own		full		2	1		0	R-HSA-5668541			
-R-HSA-5668454	BlackBoxEvent	K63polyUb-cIAP1,2 ubiquitinates TRAF3	90	0	3	own		loss	polymer unit	2	1	GO:0004842	0	R-HSA-5668541			K48polyUb
+R-HSA-5668454	BlackBoxEvent	K63polyUb-cIAP1,2 ubiquitinates TRAF3	119	0	3	own		full		2	1	GO:0004842	0	R-HSA-5668541			
 R-HSA-5668467	Reaction	2xTNFR2 binds TNFA trimer:TNFR2	15	0	1	own		full		2	1		0	R-HSA-5668541			
 R-HSA-5668481	BlackBoxEvent	Protesomal degradation of K48polyUb-TRAF3	148	0	2	own		full		1	3	GO:0004175	0	R-HSA-5668541			
 R-HSA-5668520	BlackBoxEvent	26Sproteasome degrades K48polyUb-NIK	68	0	2	own		full		1	0	GO:0004175	0	R-HSA-5668541			
-R-HSA-5668534	BlackBoxEvent	cIAP1,2 ubiquitinates NIK in cIAP1,2:TRAF2::TRAF3:NIK	93	0	2	own		loss	polymer unit	2	3	GO:0004842	1	R-HSA-5668541			K48polyUb
+R-HSA-5668534	BlackBoxEvent	cIAP1,2 ubiquitinates NIK in cIAP1,2:TRAF2::TRAF3:NIK	122	0	2	own		full		2	3	GO:0004842	1	R-HSA-5668541			
 R-HSA-5668543	Reaction	TRAF3:NIK binds TRAF2:cIAP1/2	15	0	2	own		full		2	1		0	R-HSA-5668541			
 R-HSA-5668545	Reaction	NIK autophosphorylates on T559	9	0	1	own		full		2	2	GO:0004674	0	R-HSA-5676590			
 R-HSA-5668789	Reaction	LA,TNFSF14 binds LTBR	22	0	4	inferred (Mus musculus)	R-MMU-5668798	full		2	1		0	R-HSA-5676594			
@@ -797,15 +797,15 @@ R-HSA-5685605	Reaction	CS1 binds CS1	9	0	2	own		full		1	1		0	R-HSA-198933
 R-HSA-5685606	Reaction	CLEC2D binds KLRB1	12	0	1	own		full		2	1		0	R-HSA-198933			
 R-HSA-5685607	Reaction	Sialic acid binds SIGLEC	30	8	3	own		full		2	1		0	R-HSA-198933			
 R-HSA-5685608	Reaction	CLEC2B binds KLRF1 dimer	12	0	3	own		full		2	1		0	R-HSA-198933			
-R-HSA-5686625	Reaction	LAIR1 binds collagen	9	0	2	own		loss	polymer unit	2	1		0	R-HSA-198933			Collagen type XVII fibril
-R-HSA-5690669	Polymerisation	CD22 binds itself to form homo-oligomers	6	0	1	own		loss	polymer unit	1	1		0	R-HSA-5690714			NAc-CD22 homo-oligomer
+R-HSA-5686625	Reaction	LAIR1 binds collagen	24	0	2	own		full		2	1		0	R-HSA-198933			
+R-HSA-5690669	Polymerisation	CD22 binds itself to form homo-oligomers	7	0	1	own		full		1	1		0	R-HSA-5690714			
 R-HSA-5690701	Reaction	SHP1 binds p-CD22	139	0	3	own		loss	range end unknown	2	1		0	R-HSA-5690714		Antigen	
 R-HSA-5690702	Reaction	LYN phosphorylates CD22	145	0	3	own		loss	range end unknown	2	2	GO:0004713	0	R-HSA-5690714		Antigen	
 R-HSA-5690740	Reaction	CD22 binds B-cell receptor	136	0	4	own		loss	range end unknown	2	1		0	R-HSA-5690714		Antigen	
 R-HSA-5692315	Reaction	OX40L binds OX40	12	0	6	own		full		2	1		0	R-HSA-5669034			
 R-HSA-5693012	Reaction	TNFSF15 binds TNFRSF25	8	0	2	own		full		2	1		0	R-HSA-5669034			
-R-HSA-5696356	Reaction	OSCAR binds collagen and SP-D	14	0	3	own		loss	polymer unit	2	1		0	R-HSA-198933			Collagen type I fibril; Collagen type II fibril; Collagen type III fibril; SFTPD oligomer
-R-HSA-5696357	Reaction	LAIR2 binds collagen	11	0	2	own		loss	polymer unit	2	1		0	R-HSA-198933			Collagen type I fibril; Collagen type III fibril
+R-HSA-5696356	Reaction	OSCAR binds collagen and SP-D	124	0	3	own		full		2	1		0	R-HSA-198933			
+R-HSA-5696357	Reaction	LAIR2 binds collagen	90	0	2	own		full		2	1		0	R-HSA-198933			
 R-HSA-5696358	Reaction	TREM,CD300 binds lipids	39	0	8	own		full		2	1		0	R-HSA-198933			
 R-HSA-5696482	Reaction	CTF1 binds LIFR:JAKs	14	1	3	own		full		2	1		0	R-HSA-6788467			
 R-HSA-5696490	Reaction	CRLF1:CLCF1 binds CNTRF	13	0	2	own		full		2	1		0	R-HSA-6788467			
@@ -864,7 +864,7 @@ R-HSA-6788975	Reaction	Superoxide anion dismutates to H2O2	7	0	3	own		full		2	1	
 R-HSA-6788999	BlackBoxEvent	HV1-mediated H+ transfer	11	0	4	own		full		1	1	GO:0022843	0	R-HSA-1222556			
 R-HSA-6789031	Reaction	Membrane-bound myeloperoxidase (MPO) produces hypochlorous acid (HOCl)	21	0	2	own		loss	entity without id	3	2	GO:0004601	0	R-HSA-8941413	PhysicalEntity:Cell surface		
 R-HSA-6789042	Reaction	Hydroxyl-initiated lipid peroxidation	11	0	2	own		full		2	3		0	R-HSA-1222556		Lipid radical; Lipid-OOH; Unsaturated lipid	
-R-HSA-6789072	Reaction	PGLYRP1 binds bacterial peptidoglycan	13	0	2	own		loss	polymer unit	2	1		1	R-HSA-6803157			Peptidoglycan
+R-HSA-6789072	Reaction	PGLYRP1 binds bacterial peptidoglycan	14	0	2	own		full		2	1		1	R-HSA-6803157			
 R-HSA-6789077	BlackBoxEvent	Hydrogen peroxide enters the bacterium	6	0	2	own		full		1	1		0	R-HSA-1222556			
 R-HSA-6789092	Reaction	NOX2 generates superoxide anion from oxygen	27	0	2	own		full		2	3	GO:0016175	0	R-HSA-1222556			
 R-HSA-6789109	Reaction	Superoxide anion reacts with Fe-S cluster	14	0	0	none		full		3	3		0	R-HSA-1222556			
@@ -872,8 +872,8 @@ R-HSA-6789114	Reaction	Hydroxyl radical reacts with the base and sugar moiety of
 R-HSA-6789126	Reaction	Myeloperoxidase (MPO) produces hypochlorous acid (HOCl)	18	0	5	own		full		3	2	GO:0004601	0	R-HSA-8941413			
 R-HSA-6789136	BlackBoxEvent	Myeloperoxidase (MPO) binds to the bacterial cell surface	18	0	4	own		loss	entity without id	2	1		0	R-HSA-8941413	PhysicalEntity:Cell surface		
 R-HSA-6789160	Reaction	Hydrogen peroxide and Fe2+ react to hydroxyl, hydroxide and Fe3+	8	0	1	own		full		2	3		0	R-HSA-1222556			
-R-HSA-6789185	Reaction	Chloride ion and N-acyl group react to chloramide	12	0	2	own		loss	polymer unit	2	2		0	R-HSA-8941413			Peptidoglycan
-R-HSA-6789208	BlackBoxEvent	HOCl-induced glycosaminoglycan fragmentation	10	0	2	own		loss	polymer unit	1	2		1	R-HSA-8941413			Peptidoglycan
+R-HSA-6789185	Reaction	Chloride ion and N-acyl group react to chloramide	14	0	2	own		full		2	2		0	R-HSA-8941413			
+R-HSA-6789208	BlackBoxEvent	HOCl-induced glycosaminoglycan fragmentation	12	0	2	own		full		1	2		1	R-HSA-8941413			
 R-HSA-6789218	Reaction	Hypochlorous acid (HOCl) reacts with unsaturated lipid to form lipid chlorohydrins	10	0	1	own		full		2	2		0	R-HSA-8941413		Lipid-Cl; Unsaturated lipid	
 R-HSA-6789325	BlackBoxEvent	Expression of IL13-downregulated extracellular proteins	25	0	1	own		full		1	1		1	R-HSA-6785807			
 R-HSA-6789524	BlackBoxEvent	Expression of IL4,IL13-downregulated extracellular genes	29	0	1	own		full		1	1		1	R-HSA-6785807			
@@ -907,20 +907,20 @@ R-HSA-6798748	Reaction	Exocytosis of secretory granule lumen proteins	331	0	1	ow
 R-HSA-6798749	Reaction	Exocytosis of specific granule lumen proteins	221	0	1	own		full		1	1		0	R-HSA-6798695			
 R-HSA-6798751	Reaction	Exocytosis of azurophil granule lumen proteins	332	0	1	own		full		1	1		0	R-HSA-6798695			
 R-HSA-6799350	Reaction	Exocytosis of specific granule membrane proteins	268	0	1	own		full		1	1		0	R-HSA-6798695			
-R-HSA-6799959	Reaction	PGLYRP3,4 binds bacterial peptidoglycan	20	2	4	own		loss	polymer unit	2	1		1	R-HSA-6803157			Peptidoglycan
-R-HSA-6799977	BlackBoxEvent	PGLYRP2 hydrolyzes bacterial peptidoglycan	16	0	2	own		loss	polymer unit	2	3	GO:0008745	1	R-HSA-6803157			(GlcNAc+MurNac)n; Peptidoglycan
-R-HSA-6799981	Reaction	PGLYRP2 binds bacterial peptidoglycan	12	0	3	own		loss	polymer unit	2	1		0	R-HSA-6803157			Peptidoglycan
+R-HSA-6799959	Reaction	PGLYRP3,4 binds bacterial peptidoglycan	21	2	4	own		full		2	1		1	R-HSA-6803157			
+R-HSA-6799977	BlackBoxEvent	PGLYRP2 hydrolyzes bacterial peptidoglycan	19	0	2	own		full		2	3	GO:0008745	1	R-HSA-6803157			
+R-HSA-6799981	Reaction	PGLYRP2 binds bacterial peptidoglycan	13	0	3	own		full		2	1		0	R-HSA-6803157			
 R-HSA-6800426	Reaction	Exocytosis of ficolin-rich granule membrane proteins	190	0	1	own		full		1	1		0	R-HSA-6798695			
 R-HSA-6800434	Reaction	Exocytosis of ficolin-rich granule lumen proteins	407	0	1	own		full		1	1		0	R-HSA-6798695			
 R-HSA-6801687	BlackBoxEvent	PRTN3 cleaves CAMP(31-170) to generate CAMP(134-170)	10	0	1	own		full		1	1	GO:0004252	0	R-HSA-6803157			
 R-HSA-6801762	Reaction	REG3A oligomerize to form a pore complex	16	0	1	own		loss	entity without id	1	1		1	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
 R-HSA-6801766	BlackBoxEvent	Trypsin cleaves REG3A or REG3G to generate REG3A,G(38-175)	24	0	2	own		full		1	2	GO:0008236	0	R-HSA-6803157			
 R-HSA-6801776	Reaction	REG3A binds bacterial phospholipids	12	0	1	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
-R-HSA-6801808	Reaction	REG3A,REG3G binds bacterial peptidoglycan	13	0	2	own		loss	polymer unit	2	1		0	R-HSA-6803157			Peptidoglycan
+R-HSA-6801808	Reaction	REG3A,REG3G binds bacterial peptidoglycan	14	0	2	own		full		2	1		0	R-HSA-6803157			
 R-HSA-6802999	BlackBoxEvent	DCD is processed into DCD(63-110)	9	0	3	own		full		1	2		0	R-HSA-6803157			
 R-HSA-6803047	Reaction	DCD peptide binds bacterial membrane phospholipids	15	0	4	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
 R-HSA-6803060	BlackBoxEvent	DCD(63-110) is processed to DCD(63-109)	10	0	3	own		full		1	1	GO:0008233	0	R-HSA-6803157		unknown peptidase	
-R-HSA-6803063	Reaction	RNASEs bind bacterial LPS, PGN	21	1	7	own		loss	polymer unit	2	1		0	R-HSA-6803157			Peptidoglycan
+R-HSA-6803063	Reaction	RNASEs bind bacterial LPS, PGN	23	1	7	own		full		2	1		0	R-HSA-6803157			
 R-HSA-6803104	Reaction	DCD forms oligomeric complex	20	0	3	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
 R-HSA-6803545	Reaction	ATP7A transports cytosolic Cu2+ to phagosomal lumen	17	0	3	own		full		3	4	GO:0140581	0	R-HSA-6803544			
 R-HSA-6803978	Reaction	S-nitrosylation of cysteine residues in proteins by N2O3	9	0	3	own		full		2	2		0	R-HSA-1222556		Peptidyl-Cys-SH; Peptidyl-Cys-SNO	
@@ -948,26 +948,26 @@ R-HSA-6810643	Reaction	EPPIN protein complex binds bacteria	19	0	2	own		loss	ent
 R-HSA-6810724	Reaction	PI3 binds the bacterial surface	13	0	3	own		full		2	1		0	R-HSA-6803157			
 R-HSA-6813626	Reaction	LEAP2 binds bacteria	12	0	2	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
 R-HSA-6813659	Reaction	ELANE, CTSG or PRTN3 binds bacteria	15	0	3	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
-R-HSA-688136	Reaction	TNFAIP3 (A20) deubiquitinates RIP2	30	0	1	own		loss	polymer unit	1	2	GO:0061578	0	R-HSA-5689896 R-HSA-168638			K63polyUb
-R-HSA-688137	Reaction	RIP2 is K63 polyubiquitinated	38	3	1	own		loss	polymer unit	2	1	GO:0019787	0	R-HSA-168638			K63polyUb
+R-HSA-688136	Reaction	TNFAIP3 (A20) deubiquitinates RIP2	59	0	1	own		full		1	2	GO:0061578	0	R-HSA-5689896 R-HSA-168638			
+R-HSA-688137	Reaction	RIP2 is K63 polyubiquitinated	67	3	1	own		full		2	1	GO:0019787	0	R-HSA-168638			
 R-HSA-688985	Reaction	K63 polyubiquitinated RIP2 associates with the TAK1 complex	29	0	1	own		full		2	1		0	R-HSA-168638			
 R-HSA-706479	BlackBoxEvent	TAK1 is activated	37	0	3	own		full		1	1		0	R-HSA-168638			
 R-HSA-708349	Reaction	Activated NOD2 oligomerizes	10	0	1	own		full		1	1		0	R-HSA-168638			
 R-HSA-727819	Reaction	TAK1 phosphorylates MKK6	19	0	1	own		full		2	2	GO:0004709	0	R-HSA-168638 R-HSA-9020702			
-R-HSA-741386	Reaction	RIP2 induces K63-linked ubiquitination of NEMO	30	0	1	own		loss	polymer unit	2	1	GO:0004842	0	R-HSA-168638			K63polyUb
+R-HSA-741386	Reaction	RIP2 induces K63-linked ubiquitination of NEMO	59	0	1	own		full		2	1	GO:0004842	0	R-HSA-168638			
 R-HSA-741395	Reaction	CARD9 binds RIP2 (and NOD2)	21	0	1	inferred (Mus musculus)	R-MMU-741383	full		2	1		0	R-HSA-168638			
-R-HSA-741411	Reaction	CYLD deubiquitinates NEMO	25	0	2	own		loss	polymer unit	1	2	GO:0061578	0	R-HSA-168638			K63polyUb
+R-HSA-741411	Reaction	CYLD deubiquitinates NEMO	54	0	2	own		full		1	2	GO:0061578	0	R-HSA-168638			
 R-HSA-74448	Reaction	Calcium binds calmodulin	22	0	1	inferred (Bos taurus)	R-BTA-74447	full		2	1		0	R-HSA-445355 R-HSA-983695 R-HSA-2871809 R-HSA-5607763 R-HSA-2514859 R-HSA-5218921 R-HSA-111997 R-HSA-9664323 R-HSA-9856530			
-R-HSA-844438	Polymerisation	NLRP1 oligomerizes	8	0	1	own		loss	polymer unit	1	1		0	R-HSA-844455			MDP:NLRP1:ATP oligomer
+R-HSA-844438	Polymerisation	NLRP1 oligomerizes	9	0	1	own		full		1	1		0	R-HSA-844455			
 R-HSA-844440	BlackBoxEvent	NLRP3 activation by elicitor proteins	18	0	1	own		full		2	2		0	R-HSA-844456			
 R-HSA-844447	BlackBoxEvent	NLRP1 senses MDP	7	0	1	own		full		2	1		0	R-HSA-844455			
-R-HSA-844610	Reaction	ASC is recruited via a PYD-PYD interaction	9	0	2	own		loss	polymer unit	2	1		0	R-HSA-844456 R-HSA-9660826			NLRP3 elicitors:NLRP3 oligomer
-R-HSA-844612	Reaction	PYCARD recruits procaspase-1 via CARD	11	0	2	own		loss	polymer unit	2	1		0	R-HSA-844456 R-HSA-9660826			NLRP3 elicitors:NLRP3 oligomer
+R-HSA-844610	Reaction	ASC is recruited via a PYD-PYD interaction	23	0	2	own		full		2	1		0	R-HSA-844456 R-HSA-9660826			
+R-HSA-844612	Reaction	PYCARD recruits procaspase-1 via CARD	25	0	2	own		full		2	1		0	R-HSA-844456 R-HSA-9660826			
 R-HSA-844617	Reaction	IPAF binds procaspase-1	13	2	1	own		full		2	1		0	R-HSA-844623			
-R-HSA-844618	Reaction	dsDNA:AIM2:ASC cluster binds procaspase-1	9	0	2	inferred (Mus musculus)	R-MMU-877388	loss	polymer unit	2	1		0	R-HSA-844615			dsDNA:AIM2 oligomer
+R-HSA-844618	Reaction	dsDNA:AIM2:ASC cluster binds procaspase-1	12	0	2	inferred (Mus musculus)	R-MMU-877388	full		2	1		0	R-HSA-844615			
 R-HSA-844619	Reaction	AIM2 binds dsDNA	9	0	3	own		full		2	1		0	R-HSA-844615 R-HSA-1834949			
-R-HSA-844620	Reaction	dsDNA:AIM2 clusters bind ASC	7	0	2	inferred (Mus musculus)	R-MMU-877385	loss	polymer unit	2	1		0	R-HSA-844615			dsDNA:AIM2 oligomer
-R-HSA-847070	Reaction	Phosphorylated TAK1 dissociates from the TLR3 receptor complex	50	0	2	own		loss	polymer unit	1	2		0	R-HSA-9014325		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	K63polyUb
+R-HSA-844620	Reaction	dsDNA:AIM2 clusters bind ASC	10	0	2	inferred (Mus musculus)	R-MMU-877385	full		2	1		0	R-HSA-844615			
+R-HSA-847070	Reaction	Phosphorylated TAK1 dissociates from the TLR3 receptor complex	108	0	2	own		full		1	2		0	R-HSA-9014325		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-873917	BlackBoxEvent	Translocation of STAT1 dimer to nucleus	9	0	3	own		full		1	1		0	R-HSA-877300			
 R-HSA-873918	Reaction	Transphosphorylation of JAK1	41	0	1	own		full		2	2	GO:0004713	2	R-HSA-877300			
 R-HSA-873919	Reaction	Phosphorylation of JAK2	35	0	4	own		full		2	2	GO:0004713	0	R-HSA-877300			
@@ -977,7 +977,7 @@ R-HSA-873924	Reaction	Phosphorylation of IFNGR1 by JAK kinases	36	0	2	own		full	
 R-HSA-873926	Reaction	IFNG dimer binds IFNGR	22	0	8	own		full		2	1		0	R-HSA-877300			
 R-HSA-873927	Reaction	Release of STAT1 dimer from active receptor unit	26	0	3	own		full		1	2		0	R-HSA-877300			
 R-HSA-873951	Reaction	SGT1:HSP90 binds inactive NLRP3	13	0	2	own		full		2	1		0	R-HSA-844456 R-HSA-9660826			
-R-HSA-874079	Polymerisation	AIM2 oligomerizes	6	0	1	inferred (Mus musculus)	R-MMU-877396	loss	polymer unit	1	1		0	R-HSA-844615			dsDNA:AIM2 oligomer
+R-HSA-874079	Polymerisation	AIM2 oligomerizes	7	0	1	inferred (Mus musculus)	R-MMU-877396	full		1	1		0	R-HSA-844615			
 R-HSA-874084	BlackBoxEvent	IPAF is activated	11	2	4	inferred (Mus musculus)	R-NUL-844613	full		2	1		0	R-HSA-844623			
 R-HSA-874087	Reaction	SGT1 binds HSP90	11	0	1	own		full		2	1		0	R-HSA-844456 R-HSA-9660826			
 R-HSA-877158	Reaction	P2X7 forms oligomeric non-selective cation channels	10	0	1	inferred (Rattus norvegicus)	R-RNO-877248	full		1	1		0	R-HSA-844456			
@@ -1067,10 +1067,10 @@ R-HSA-8940998	Reaction	IL36RN, IL1F10 bind IL1RL2	12	0	1	own		full		2	1		0	R-HSA
 R-HSA-8941411	Reaction	OSCN- reacts with Cys residues	8	0	2	own		full		2	2		0	R-HSA-8941413		Peptidyl-Cys-SH; Peptidyl-Cys-SSCN	
 R-HSA-8942052	Reaction	Superoxide and nitric oxide react to peroxynitrite in the phagosome	6	0	4	own		full		2	1		0	R-HSA-1222556			
 R-HSA-8942075	Reaction	Peroxynitrite and carbon dioxide react to nitrosoperoxycarbonate	6	0	1	own		full		2	1		0	R-HSA-1222556			
-R-HSA-8948015	Reaction	hp-IRAK1:3xTRAF6 binds UBE2N:UBE2V1:K63-polyUb	19	0	1	own		loss	polymer unit	2	1		0	R-HSA-9020702			K63polyUb
+R-HSA-8948015	Reaction	hp-IRAK1:3xTRAF6 binds UBE2N:UBE2V1:K63-polyUb	48	0	1	own		full		2	1		0	R-HSA-9020702			
 R-HSA-8948018	BlackBoxEvent	UBE2N:UBE2V1 dissociates from hp-IRAK1:3xK63-polyUb-TRAF6:3xUBE2N:UBE2V1	20	0	1	own		full		1	2		0	R-HSA-9020702			
 R-HSA-8948027	Reaction	RNASEs bind bacterial phospholipids	19	1	7	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
-R-HSA-8948063	BlackBoxEvent	hp-IRAK1:p-Pellino, IRAK4:p-Pellino bind UBE2N:UBE2V1	26	1	1	own		loss	polymer unit	2	1		0	R-HSA-9020702			K63polyUb
+R-HSA-8948063	BlackBoxEvent	hp-IRAK1:p-Pellino, IRAK4:p-Pellino bind UBE2N:UBE2V1	55	1	1	own		full		2	1		0	R-HSA-9020702			
 R-HSA-8948066	BlackBoxEvent	K63polyUb-IRAK1 dissociates	17	1	1	own		full		1	3		0	R-HSA-9020702			
 R-HSA-8948180	Reaction	Peroxynitrite oxidizes Cys residues	9	0	1	own		full		2	2		0	R-HSA-1222556		Peptidyl-Cys-SH; Peptidyl-Cys-SOH	
 R-HSA-8948703	Reaction	NLRP4 and DTX4 associate with p-S172-TBK1 within dsDNA:ZBP1:TBK1	21	0	1	own		full		3	1		0	R-HSA-3134975		HCMV dsDNA; HSV2 dsDNA	
@@ -1157,7 +1157,7 @@ R-HSA-8950780	Reaction	p-Y705-STAT3 binds p-Y693-STAT4	8	0	2	own		full		2	1		0	R
 R-HSA-8950782	Reaction	p-STAT1 binds p-STAT3	8	0	2	own		full		2	1		0	R-HSA-9020956			
 R-HSA-8951486	Reaction	CD46 binds C4b	25	0	2	own		loss	entity without id	2	1		0	R-HSA-977606	PhysicalEntity:Cell surface		
 R-HSA-8951498	Reaction	Dissociation of Arf1:GDP, AP-1 Clathrin coated nonameric complex	86	2	8	own		full		1	3		0	R-HSA-2132295			
-R-HSA-8951499	Reaction	Loading of antigenic peptides on to class I MHC	37	0	5	own		loss	polymer unit	2	1		0	R-HSA-983170			BAP31 oligomer
+R-HSA-8951499	Reaction	Loading of antigenic peptides on to class I MHC	39	0	5	own		full		2	1		0	R-HSA-983170			
 R-HSA-8951500	Reaction	Dissociation of CANX from nonameric complex	45	0	3	own		full		1	2		0	R-HSA-2132295			
 R-HSA-8951595	Reaction	CALR, TAP, TAPBP dissociate from SEC22B:STX4	26	0	1	own		full		1	4		0	R-HSA-1236974			
 R-HSA-8952749	BlackBoxEvent	STAT4 binds p-Y-IL23R in IL23:IL23 receptor	26	0	1	own		full		2	1		0	R-HSA-9020933			
@@ -1195,7 +1195,7 @@ R-HSA-8983425	BlackBoxEvent	IL15:IL15RA:IL2RB:JAK1:IL2RG:p-JAK3:p-Y-SHC1:GRB2 bi
 R-HSA-8983518	BlackBoxEvent	IL35 binds IL6ST:IL6ST receptor	22	1	2	own		full		2	1		0	R-HSA-8984722			
 R-HSA-8983519	BlackBoxEvent	IL35 binds IL12RB2:IL12RB2 receptor	19	0	2	own		full		2	1		0	R-HSA-8984722			
 R-HSA-8983671	Reaction	OAS1 binds viral dsRNA intermediates produced by (+)ssRNA virus	11	0	1	own		loss	entity without id	2	1		0	R-HSA-8983711	Rna:M12294.2; Rna:M84727.1; Rna:TBEV (-)ssRNA genome replicate with secondary dsRNA structure		
-R-HSA-8983680	Polymerisation	OAS1 produces oligoadenylates	17	0	3	own		loss	entity without id; polymer unit	1	2	GO:0001730	0	R-HSA-8983711	Rna:M12294.2; Rna:M84727.1; Rna:TBEV (-)ssRNA genome replicate with secondary dsRNA structure		2'-5' oligoadenylate
+R-HSA-8983680	Polymerisation	OAS1 produces oligoadenylates	18	0	3	own		loss	entity without id	1	2	GO:0001730	0	R-HSA-8983711	Rna:M12294.2; Rna:M84727.1; Rna:TBEV (-)ssRNA genome replicate with secondary dsRNA structure		
 R-HSA-8983688	Reaction	OAS1 oligomerizes	13	0	1	own		loss	entity without id	1	1		0	R-HSA-8983711	Rna:M12294.2; Rna:M84727.1; Rna:TBEV (-)ssRNA genome replicate with secondary dsRNA structure		
 R-HSA-8983834	BlackBoxEvent	JAK1/JAK2/TYK2 bound to IL6ST:IL6ST are phosphorylated	32	2	1	own		full		2	2		0	R-HSA-8984722			
 R-HSA-8983835	BlackBoxEvent	JAK1/JAK2/TYK2 bound to IL6ST:IL6ST phosphorylate STAT1	27	0	1	own		full		2	2		0	R-HSA-8984722			
@@ -1214,10 +1214,10 @@ R-HSA-8984021	BlackBoxEvent	STAT1,STAT3 associate with IL27RA:IL12RB2 receptor	3
 R-HSA-8984023	BlackBoxEvent	p-STAT1, p-STAT3 dissociate from IL27RA:IL12RB2 receptor	32	0	2	own		full		1	3		0	R-HSA-8984722			
 R-HSA-8984963	BlackBoxEvent	EBI3 gene transcription and translation	12	0	1	own		full		1	1		1	R-HSA-8984722			
 R-HSA-8984964	BlackBoxEvent	IL12A gene transcription and translation	12	0	1	own		full		1	1		1	R-HSA-8984722			
-R-HSA-8985091	Reaction	OAS3 produces oligoadenylates	15	0	2	own		loss	entity without id; polymer unit	1	2	GO:0001730	0	R-HSA-8983711	Rna:M12294.2; Rna:M84727.1; Rna:SIV stem-loop m7G(5')pppA-genomic RNA		2'-5' oligoadenylate
+R-HSA-8985091	Reaction	OAS3 produces oligoadenylates	16	0	2	own		loss	entity without id	1	2	GO:0001730	0	R-HSA-8983711	Rna:M12294.2; Rna:M84727.1; Rna:SIV stem-loop m7G(5')pppA-genomic RNA		
 R-HSA-8985097	Reaction	OAS2 dimerizes	13	0	2	own		loss	entity without id	1	1		0	R-HSA-8983711	Rna:Replicated hRSV A genomic (-)ssRNA; Rna:hRSV A antigenomic (+)ssRNA		
-R-HSA-8985104	Polymerisation	OAS2 produces oligoadenylates	17	0	3	own		loss	entity without id; polymer unit	1	2	GO:0001730	0	R-HSA-8983711	Rna:Replicated hRSV A genomic (-)ssRNA; Rna:hRSV A antigenomic (+)ssRNA		2'-5' oligoadenylate
-R-HSA-8985123	Reaction	RNASEL binds 2'-5' oligoadenylate	19	0	4	own		loss	polymer unit	2	2		3	R-HSA-8983711			2'-5' oligoadenylate
+R-HSA-8985104	Polymerisation	OAS2 produces oligoadenylates	18	0	3	own		loss	entity without id	1	2	GO:0001730	0	R-HSA-8983711	Rna:Replicated hRSV A genomic (-)ssRNA; Rna:hRSV A antigenomic (+)ssRNA		
+R-HSA-8985123	Reaction	RNASEL binds 2'-5' oligoadenylate	20	0	4	own		full		2	2		3	R-HSA-8983711			
 R-HSA-8985138	Reaction	OAS2 binds viral dsRNA	13	0	4	own		loss	entity without id	2	1		0	R-HSA-8983711 R-HSA-9833110	Rna:Replicated hRSV A genomic (-)ssRNA; Rna:hRSV A antigenomic (+)ssRNA		
 R-HSA-8985153	Reaction	OASL binds DDX58	8	0	1	own		full		2	1		0	R-HSA-8983711			
 R-HSA-8985157	Reaction	OAS3 binds viral dsRNA intermediates produced by (+)ssRNA virus	11	0	2	own		loss	entity without id	2	1		0	R-HSA-8983711	Rna:M12294.2; Rna:M84727.1; Rna:SIV stem-loop m7G(5')pppA-genomic RNA		
@@ -1301,9 +1301,9 @@ R-HSA-9009554	BlackBoxEvent	IL34 dimer:SDC1 binds CSF1R	16	0	1	own		full		2	1		0
 R-HSA-9009558	Reaction	IL34 dimer binds SDC1	13	0	1	own		full		2	1		0	R-HSA-449836			
 R-HSA-9009700	BlackBoxEvent	IL2RB and IL2RG are phosphorylated	31	0	2	inferred (Mus musculus)	R-MMU-9009867	full		2	2		0	R-HSA-8983432			
 R-HSA-9009910	Reaction	IL37(?-218) binds p-S423,S425-SMAD3	8	0	2	own		full		2	1		0	R-HSA-9008059			
-R-HSA-9009936	BlackBoxEvent	RNASEL cleaves cellular ssRNA	12	0	2	own		none	polymer unit	1	1	GO:0004521	0	R-HSA-8983711		RNA fragment with 2'-3' cyclic phosphate; ssRNA	2'-5' oligoadenylate
-R-HSA-9009941	BlackBoxEvent	RNASEL cleaves viral ssRNA	12	0	1	own		none	polymer unit	1	1	GO:0004521	0	R-HSA-8983711		FLUAV UpN-ssRNA; RNA fragment with 2'-3' cyclic phosphate	2'-5' oligoadenylate
-R-HSA-9009950	Depolymerisation	PDE12 cleaves 2'-5' oligoadenylates	11	0	2	own		loss	polymer unit	2	3	GO:0004535	0	R-HSA-8983711			2'-5' oligoadenylate
+R-HSA-9009936	BlackBoxEvent	RNASEL cleaves cellular ssRNA	13	0	2	own		none		1	1	GO:0004521	0	R-HSA-8983711		RNA fragment with 2'-3' cyclic phosphate; ssRNA	
+R-HSA-9009941	BlackBoxEvent	RNASEL cleaves viral ssRNA	13	0	1	own		none		1	1	GO:0004521	0	R-HSA-8983711		FLUAV UpN-ssRNA; RNA fragment with 2'-3' cyclic phosphate	
+R-HSA-9009950	Depolymerisation	PDE12 cleaves 2'-5' oligoadenylates	12	0	2	own		full		2	3	GO:0004535	0	R-HSA-8983711			
 R-HSA-9011748	Reaction	IL9R binds JAK1	10	0	1	own		full		2	1		0	R-HSA-8985947			
 R-HSA-9012542	BlackBoxEvent	IL-37 binds caspase-1 active tetramer	14	0	4	own		full		2	1		0	R-HSA-9008059			
 R-HSA-9012556	BlackBoxEvent	CASP1 active tetramer complex cleaves IL-37	18	0	4	own		full		1	1	GO:0004197	0	R-HSA-9008059			
@@ -1322,7 +1322,7 @@ R-HSA-9013992	Reaction	TRAF3 binds to TRIF:activated TLR3 complex	28	0	3	own		fu
 R-HSA-9014052	Reaction	TXLNA (IL14) binds syntaxin3	9	0	1	own		full		2	1		0	R-HSA-449836			
 R-HSA-9014074	Reaction	TXLNA (IL14) binds syntaxin4	9	0	1	own		full		2	1		0	R-HSA-449836			
 R-HSA-9014320	Reaction	SARM binds viral dsRNA:TLR3:TICAM1	26	0	1	own		full		2	1		0	R-HSA-168164		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
-R-HSA-9014342	Reaction	K63-linked ubiquitination of RIP1 bound to the activated TLR complex	78	1	3	own		loss	polymer unit	2	1	GO:0004842	0	R-HSA-168927		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	K63polyUb
+R-HSA-9014342	Reaction	K63-linked ubiquitination of RIP1 bound to the activated TLR complex	107	1	3	own		full		2	1	GO:0004842	0	R-HSA-168927		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-9014343	Reaction	Nemo subunit of IKK complex binds polyubiquinated RIP1	32	0	2	own		full		2	1		0	R-HSA-168927		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-9021306	Reaction	C1-Inh binds and inactivates C1r, C1s	186	0	1	own		loss	range end unknown	1	1		0	R-HSA-977606		Antigen	
 R-HSA-9025969	BlackBoxEvent	IL7:p-Y449-IL7R:JAK1:IL2RG:p-JAK3 binds STAT5	23	0	2	own		full		2	1		0	R-HSA-1266695			
@@ -1340,7 +1340,7 @@ R-HSA-909730	Reaction	Phosphorylation of INFAR1 by TYK2	55	0	2	own		full		2	2	GO
 R-HSA-909732	Reaction	Phosphorylation of STAT2	54	0	3	own		full		2	2	GO:0004713	0	R-HSA-909733			
 R-HSA-909738	Reaction	SHP1 and SHP2 bind the common beta chain	43	0	1	own		full		2	1		0	R-HSA-512988			
 R-HSA-912527	BlackBoxEvent	SHC1 mediates cytokine-induced phosphorylation of GAB2	94	0	2	own		full		2	2		0	R-HSA-912526			
-R-HSA-912627	BlackBoxEvent	CBL ubiquitinates PI3K	46	8	1	own		loss	polymer unit	2	1		0	R-HSA-912631			K48polyUb
+R-HSA-912627	BlackBoxEvent	CBL ubiquitinates PI3K	75	8	1	own		full		2	1		0	R-HSA-912631			
 R-HSA-912629	Reaction	CBL is tyrosine phosphorylated	39	6	2	own		full		2	2	GO:0004713	0	R-HSA-912631			
 R-HSA-912680	Reaction	Inhibition of JAK kinase activity by SOCS1/3	58	0	1	inferred (Mus musculus)	R-MMU-912695	full		2	1		0	R-HSA-912694			
 R-HSA-912685	Reaction	UBP43 binds IFNAR2 and prevents JAK1 interaction	10	0	1	own		full		2	1		0	R-HSA-912694			
@@ -1364,7 +1364,7 @@ R-HSA-913996	Reaction	PKA/PKG phosphorylate Rap1GAP2	17	0	1	own		full		2	2	GO:00
 R-HSA-914022	Reaction	SHP2 can recruit GRB2	8	0	2	inferred (Mus musculus)	R-MMU-914067	full		2	1		0	R-HSA-512988			
 R-HSA-914036	Reaction	SHP1 and SHP2 dephosphorylate Y628 of IL3RB	63	0	1	own		full		1	1	GO:0004725	0	R-HSA-512988			
 R-HSA-914182	Reaction	14-3-3 zeta binding allows recruitment of PI3K	55	2	1	own		full		2	1		0	R-HSA-512988			
-R-HSA-918224	Reaction	DDX58 is K63 polyubiquitinated	40	0	5	own		loss	polymer unit	3	1	GO:0004842	1	R-HSA-168928 R-HSA-9705671		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RV RNA	K63polyUb
+R-HSA-918224	Reaction	DDX58 is K63 polyubiquitinated	69	0	5	own		full		3	1	GO:0004842	1	R-HSA-168928 R-HSA-9705671		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RV RNA	
 R-HSA-918225	Reaction	TBK1/IKK epsilon complex interacts with MAVS bound TRAF3	47	0	2	own		loss	entity without id	2	2		1	R-HSA-918233 R-HSA-9705671	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
 R-HSA-918227	Reaction	Recruitment of TRAF3 to MAVS	35	0	3	own		loss	entity without id	2	1		0	R-HSA-918233	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
 R-HSA-918229	Reaction	Phosphorylation and release of IRF3/IRF7	55	0	5	own		loss	entity without id	2	3	GO:0004674	0	R-HSA-918233	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
@@ -1387,30 +1387,30 @@ R-HSA-933538	Reaction	Recruitment of IRF7 to TRAF6	50	0	2	own		loss	entity witho
 R-HSA-933539	Reaction	Recruitment of IKK complex	47	0	1	own		loss	entity without id	2	1		0	R-HSA-933543	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
 R-HSA-936378	Reaction	Inhibition of DDX58/IFIH1 signaling by ATG5:ATG12:MAVS	38	0	1	inferred (Mus musculus)	R-MMU-936387	loss	entity without id	2	1		0	R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
 R-HSA-936380	Reaction	Interaction of PIN1 with p-IRF3	10	0	3	own		full		2	1		0	R-HSA-936440			
-R-HSA-936381	Reaction	OTUD5 deubiquitinates TRAF3	42	0	1	own		loss	entity without id; polymer unit	2	2	GO:0061578	0	R-HSA-5689896 R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	K63polyUb
+R-HSA-936381	Reaction	OTUD5 deubiquitinates TRAF3	71	0	1	own		loss	entity without id	2	2	GO:0061578	0	R-HSA-5689896 R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
 R-HSA-936390	BlackBoxEvent	CYLD mediated deubiquitination of DDX58 (RIG-I)	37	0	2	own		full		1	2	GO:0061578	0	R-HSA-5689880 R-HSA-936440			
 R-HSA-936412	BlackBoxEvent	RNF125 mediated ubiquitination of DDX58, IFIH1 and MAVS	23	4	1	inferred (Mus musculus)	R-NUL-936401	full		1	3	GO:0004842	0	R-HSA-936440			
 R-HSA-936462	BlackBoxEvent	PIN1 mediated IRF3 degradation	17	0	3	own		full		1	1	GO:0061630	1	R-HSA-936440 R-HSA-1169408		unknown ligase	
-R-HSA-936475	BlackBoxEvent	Negative regulation of DDX58/IFIH1 signaling by RNF216	38	0	1	own		loss	entity without id; polymer unit	2	2	GO:0061630	0	R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	K48polyUb
+R-HSA-936475	BlackBoxEvent	Negative regulation of DDX58/IFIH1 signaling by RNF216	67	0	1	own		loss	entity without id	2	2	GO:0061630	0	R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
 R-HSA-936563	Reaction	ISGylation of DDX58	14	0	1	own		full		2	1		0	R-HSA-936440			
 R-HSA-936564	Reaction	NLRX1 inhibits MAVS-DDX58 interaction	9	0	1	own		full		2	1		0	R-HSA-936440			
 R-HSA-936942	BlackBoxEvent	Auto ubiquitination of oligo-TRAF6 bound to p-IRAK2	45	0	1	own		full		2	1	GO:0004842	0	R-HSA-937042			
-R-HSA-936947	Reaction	Activated TLR4:TICAM1:K63pUb-TRAF6 recruits TAK1complex	41	0	3	own		loss	polymer unit	3	1		0	R-HSA-937072			K63polyUb
-R-HSA-936951	Reaction	Activation of TAK1 complex bound to activated TLR4 complex	52	0	4	own		loss	polymer unit	2	2	GO:0004674	0	R-HSA-937072			K63polyUb
+R-HSA-936947	Reaction	Activated TLR4:TICAM1:K63pUb-TRAF6 recruits TAK1complex	70	0	3	own		full		3	1		0	R-HSA-937072			
+R-HSA-936951	Reaction	Activation of TAK1 complex bound to activated TLR4 complex	81	0	4	own		full		2	2	GO:0004674	0	R-HSA-937072			
 R-HSA-936952	BlackBoxEvent	Auto ubiquitination of TRAF6 bound to the activated TLR4 complex	58	0	1	own		full		2	1		0	R-HSA-937072			
-R-HSA-936960	Reaction	Activated TRAF6:p-IRAK2 interacts with TAK1 complex	23	0	4	own		loss	polymer unit	3	1		0	R-HSA-937042			K63polyUb
+R-HSA-936960	Reaction	Activated TRAF6:p-IRAK2 interacts with TAK1 complex	52	0	4	own		full		3	1		0	R-HSA-937042			
 R-HSA-936963	Reaction	IRAK2 induces TRAF6 oligomerization	12	0	1	own		full		2	1		0	R-HSA-937042			
 R-HSA-936985	Reaction	Activated TLR4:TICAM1 recruits TRAF6	30	0	5	own		full		2	1		1	R-HSA-937072			
-R-HSA-936986	Polymerisation	Activated TRAF6 synthesizes unanchored polyubiquitin chains	37	0	1	own		loss	polymer unit	1	1	GO:0004842	0	R-HSA-937042			K63polyUb
-R-HSA-936991	Reaction	Auto phosphorylation of TAK1 bound to p-IRAK2:pUb oligo-TRAF6: free K63 pUb:TAB1:TAB2/TAB3	34	0	7	own		loss	polymer unit	2	2	GO:0008349	0	R-HSA-937042			K63polyUb
+R-HSA-936986	Polymerisation	Activated TRAF6 synthesizes unanchored polyubiquitin chains	66	0	1	own		full		1	1	GO:0004842	0	R-HSA-937042			
+R-HSA-936991	Reaction	Auto phosphorylation of TAK1 bound to p-IRAK2:pUb oligo-TRAF6: free K63 pUb:TAB1:TAB2/TAB3	63	0	7	own		full		2	2	GO:0008349	0	R-HSA-937042			
 R-HSA-937022	Reaction	IRAK4 autophosphorylation in the complex with activated TLR:MyD88:TIRAP	99	0	2	own		full		2	2	GO:0004674	0	R-HSA-166058			
 R-HSA-937029	Reaction	IKBKG subunit of IKK complex binds polyubiquinated RIP1	32	0	2	own		full		2	1		0	R-HSA-937041			
 R-HSA-937032	Reaction	NEMO subunit of IKK complex binds to activated IRAK1	13	0	3	own		full		2	1		0	R-HSA-937039			
 R-HSA-937034	Reaction	IRAK1 phosphorylates Pellino	19	1	3	own		full		2	2	GO:0004672	0	R-HSA-937039			
 R-HSA-937044	Reaction	Pellino binds hp-IRAK1:TRAF6	14	1	2	own		full		2	1		0	R-HSA-937039			
-R-HSA-937050	Reaction	Pellino ubiquitinates hp-IRAK1	25	1	4	own		loss	polymer unit	3	3	GO:0034450	0	R-HSA-937039			K63polyUb
+R-HSA-937050	Reaction	Pellino ubiquitinates hp-IRAK1	54	1	4	own		full		3	3	GO:0034450	0	R-HSA-937039			
 R-HSA-937059	Reaction	Phosphorylation of IRAK2 bound to the activated IRAK4:MyD88 oligomer:TIRAP:activated TLR complex	102	0	1	own		full		2	2	GO:0004674	0	R-HSA-166058			
-R-HSA-937075	Reaction	Phosphorylated TAK1 leaves activated TLR receptor complex	48	0	2	own		loss	polymer unit	1	2		0	R-HSA-937072			K63polyUb
+R-HSA-937075	Reaction	Phosphorylated TAK1 leaves activated TLR receptor complex	77	0	2	own		full		1	2		0	R-HSA-937072			
 R-HSA-937079	Reaction	MyD88 oligomerization within the complex of activated TLR:MAL:MyD88	93	0	3	own		full		2	1		0	R-HSA-166058			
 R-HSA-937337	Reaction	TAX1BP1:A20 inhibit TBK1/IKKi K63-polyubiquitination	12	0	1	own		full		2	1		0	R-HSA-936440			
 R-HSA-937343	Reaction	NLRC5 interacts with DDX58/IFIH1	33	0	1	own		loss	entity without id	2	1		0	R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
@@ -1439,23 +1439,23 @@ R-HSA-9607224	Reaction	Active FLT3:GRB2:p-Y-GAB2 binds PIK3R1	20	0	2	own		full		
 R-HSA-9607301	Reaction	Active FLT3:GRB2 binds SOS1	18	0	1	own		full		2	1		0	R-HSA-9607240			
 R-HSA-9607304	Reaction	SOS1-mediated nucleotide exchange of RAS downstream of FLT3	33	0	1	own		full		2	2	GO:0005085	0	R-HSA-9607240			
 R-HSA-9609274	BlackBoxEvent	Active FLT3 binds HCK	16	0	2	own		full		2	1		0	R-HSA-9706374			
-R-HSA-9615042	Depolymerisation	Viral 2',5'-PDE cleaves 2'-5' oligoadenylates	10	0	2	own		loss	polymer unit	2	3	GO:0004535	0	R-HSA-8983711			2'-5' oligoadenylate
+R-HSA-9615042	Depolymerisation	Viral 2',5'-PDE cleaves 2'-5' oligoadenylates	11	0	2	own		full		2	3	GO:0004535	0	R-HSA-8983711			
 R-HSA-9617941	BlackBoxEvent	SOD2 (MnSOD) gene expression	9	0	1	own		full		1	1		1	R-HSA-8950505			
 R-HSA-9625540	Reaction	Cys-sulfenyl chloride is converted to Cys-sulfenic acid	9	0	3	own		full		2	3		0	R-HSA-8941413		Peptidyl-Cys-SCl; Peptidyl-Cys-SOH	
 R-HSA-9625548	Reaction	Hypochlorous acid (HOCL) oxidizes Cys residues to form Cys-sulfenyl chloride	8	0	3	own		full		2	2		0	R-HSA-8941413		Peptidyl-Cys-SCl; Peptidyl-Cys-SH	
 R-HSA-9625904	Reaction	Hypochlorous acid (HOCL) reacts with Lys residue to form Lys-monochloramine	8	0	2	own		full		2	2		0	R-HSA-8941413		Peptidyl-Lys-NHCl; peptidyl-lysine	
 R-HSA-9625913	Reaction	Hypochlorous acid (HOCL) reacts with Lys-monochloramine	8	0	2	own		full		2	2		0	R-HSA-8941413		Peptidyl-Lys-NCl2; Peptidyl-Lys-NHCl	
 R-HSA-9626753	Reaction	H2O2 oxidizes Cys residues to form Cys-sulfenic acid	9	0	1	own		full		2	2		0	R-HSA-1222556		Peptidyl-Cys-SH; Peptidyl-Cys-SOH	
-R-HSA-9628444	Polymerisation	Activated TRAF6 synthesizes unanchored polyubiquitin chains upon TLR3 stimulation	55	0	1	own		loss	polymer unit	1	1	GO:0004842	0	R-HSA-9014325		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	K63polyUb
+R-HSA-9628444	Polymerisation	Activated TRAF6 synthesizes unanchored polyubiquitin chains upon TLR3 stimulation	84	0	1	own		full		1	1	GO:0004842	0	R-HSA-9014325		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-9630923	Reaction	NF-kappa-B inhibitor binds NF-kappa-B complex	15	0	1	own		full		2	1		0	R-HSA-445989			
 R-HSA-9645126	Reaction	Activators bind STAT5	27	2	1	own		full		2	1		0	R-HSA-9645135			
 R-HSA-9645134	Reaction	p-STAT5 dissociates from activator:STAT5 complex	27	0	1	own		full		1	2		0	R-HSA-9645135			
 R-HSA-9645137	Reaction	Activator phosphorylates STAT5	34	2	1	own		full		2	2		0	R-HSA-9645135			
-R-HSA-9645394	Polymerisation	Activated TRAF6 synthesizes unanchored polyubiquitin chains upon ALPK1:ADP-heptose stimulation	46	0	1	own		loss	polymer unit	1	1	GO:0004842	0	R-HSA-9645460			K63polyUb
-R-HSA-9645406	Reaction	ALPK1:ADP-heptose:p-T9-TIFA oligomer:K63pUb-TRAF6 oligomer recruits MAP3K7 (TAK1)	35	0	3	own		loss	polymer unit	3	1		0	R-HSA-9645460			K63polyUb
+R-HSA-9645394	Polymerisation	Activated TRAF6 synthesizes unanchored polyubiquitin chains upon ALPK1:ADP-heptose stimulation	75	0	1	own		full		1	1	GO:0004842	0	R-HSA-9645460			
+R-HSA-9645406	Reaction	ALPK1:ADP-heptose:p-T9-TIFA oligomer:K63pUb-TRAF6 oligomer recruits MAP3K7 (TAK1)	64	0	3	own		full		3	1		0	R-HSA-9645460			
 R-HSA-9645414	BlackBoxEvent	Auto ubiquitination of TRAF6 bound to ALPK1:ADP-heptose:TIFA oligomer	51	0	1	own		full		2	1	GO:0004842	0	R-HSA-9645460			
 R-HSA-9645428	Reaction	ALPK1 binds ADP-heptose	8	0	2	own		full		2	1		0	R-HSA-9645460			
-R-HSA-9645442	Reaction	Auto phosphorylation of TAK1 within the ALPK1:ADP-heptose:p-T9-TIFA:pUb-TRAF6: free K63 pUb:TAB1:TAB2/TAB3 :MAP3K7 complex	43	0	7	own		loss	polymer unit	2	2	GO:0008349	0	R-HSA-9645460			K63polyUb
+R-HSA-9645442	Reaction	Auto phosphorylation of TAK1 within the ALPK1:ADP-heptose:p-T9-TIFA:pUb-TRAF6: free K63 pUb:TAB1:TAB2/TAB3 :MAP3K7 complex	72	0	7	own		full		2	2	GO:0008349	0	R-HSA-9645460			
 R-HSA-9645481	Reaction	TIFA oligomerization	16	0	1	own		full		1	1		0	R-HSA-9645460			
 R-HSA-9645501	Reaction	TRAF6 oligomerizes within the ALPK1:ADP-heptose:TIFA oligomer complex	20	0	1	own		full		2	1		0	R-HSA-9645460			
 R-HSA-9645520	Reaction	ALPK1:ADP-heptose:TIFA oligomer recruits TRAF6	16	0	2	own		full		2	1		0	R-HSA-9645460			
@@ -1585,16 +1585,16 @@ R-HSA-9749505	Reaction	LRRC14 binds IKBKB and CHUK	10	0	1	own		full		3	1		0	R-HS
 R-HSA-9750226	Reaction	NLRC5 binds IKBKB and CHUK	11	0	1	own		full		3	1		2	R-HSA-9758274			
 R-HSA-9750942	BlackBoxEvent	USP14 deubiquitinates NLRC5	37	0	1	own		full		2	2	GO:0061578	0	R-HSA-9758274			
 R-HSA-9750946	BlackBoxEvent	TRAF2,6 ubiquitinates NLRC5	44	0	1	own		full		2	3	GO:0004842	0	R-HSA-9758274			
-R-HSA-975097	Reaction	Activated TRAF6:p-IRAK2 interacts with TAK1 complex upon TLR7/8 or 9 stimulation	29	0	3	own		loss	polymer unit	3	1		0	R-HSA-975163			K63polyUb
+R-HSA-975097	Reaction	Activated TRAF6:p-IRAK2 interacts with TAK1 complex upon TLR7/8 or 9 stimulation	58	0	3	own		full		3	1		0	R-HSA-975163			
 R-HSA-975098	Reaction	MyD88 oligomerization within the complex of activated TLR 7/8 or 9 : MyD88	47	0	3	own		full		2	1		0	R-HSA-975155		HIV1 GU-rich ssRNA; Influenza GU-rich ssRNA; SARS-CoV-1 GU-rich ssRNA; SARS-CoV-2 GU-rich ssRNA; Unmethylated CpG DNA	
 R-HSA-975100	Reaction	Dissociation of hp-IRAK1/or IRAK2:TRAF6-oligomer from the p-IRAK4 :oligo-Myd88:activated TLR7/8 or 9 complex	55	0	2	own		full		1	2		0	R-HSA-975138		HIV1 GU-rich ssRNA; Influenza GU-rich ssRNA; SARS-CoV-1 GU-rich ssRNA; SARS-CoV-2 GU-rich ssRNA; Unmethylated CpG DNA	
-R-HSA-975103	Reaction	Auto phosphorylation of TAK1 bound to p-IRAK2:pUb oligo-TRAF6: free K63 pUb:TAB1:TAB2/TAB3  upon TLR7/8 or 9 activation	32	0	3	own		loss	polymer unit	2	2		0	R-HSA-975163			K63polyUb
+R-HSA-975103	Reaction	Auto phosphorylation of TAK1 bound to p-IRAK2:pUb oligo-TRAF6: free K63 pUb:TAB1:TAB2/TAB3  upon TLR7/8 or 9 activation	61	0	3	own		full		2	2		0	R-HSA-975163			
 R-HSA-975106	Reaction	Phosphorylation and release of IRF7 upon TLR7/8 or 9 activation	59	0	2	own		full		2	3		0	R-HSA-975110		HIV1 GU-rich ssRNA; Influenza GU-rich ssRNA; SARS-CoV-1 GU-rich ssRNA; SARS-CoV-2 GU-rich ssRNA; Unmethylated CpG DNA	
 R-HSA-975111	Reaction	TRAF6 binds to hp- IRAK1/or p-IRAK2:p-IRAK4:MyD88:activated TLR7/8 or 9	54	0	4	own		full		2	1		0	R-HSA-975155		HIV1 GU-rich ssRNA; Influenza GU-rich ssRNA; SARS-CoV-1 GU-rich ssRNA; SARS-CoV-2 GU-rich ssRNA; Unmethylated CpG DNA	
 R-HSA-975115	Reaction	IRAK1/or IRAK2 binds to the activated IRAK4 :MyD88:activated TLR 7/8 or 9	53	0	4	own		full		2	1		0	R-HSA-975155		HIV1 GU-rich ssRNA; Influenza GU-rich ssRNA; SARS-CoV-1 GU-rich ssRNA; SARS-CoV-2 GU-rich ssRNA; Unmethylated CpG DNA	
-R-HSA-975118	BlackBoxEvent	TRAF6 ubiquitinqtes IRF7 within the activated TLR7/8 or 9 complex	65	0	2	own		loss	polymer unit	3	2	GO:0004842	0	R-HSA-975110		HIV1 GU-rich ssRNA; Influenza GU-rich ssRNA; SARS-CoV-1 GU-rich ssRNA; SARS-CoV-2 GU-rich ssRNA; Unmethylated CpG DNA	K63polyUb
+R-HSA-975118	BlackBoxEvent	TRAF6 ubiquitinqtes IRF7 within the activated TLR7/8 or 9 complex	94	0	2	own		full		3	2	GO:0004842	0	R-HSA-975110		HIV1 GU-rich ssRNA; Influenza GU-rich ssRNA; SARS-CoV-1 GU-rich ssRNA; SARS-CoV-2 GU-rich ssRNA; Unmethylated CpG DNA	
 R-HSA-975119	Reaction	NEMO subunit of IKK complex binds to activated IRAK1 upon stimulation of TLR7/8 or 9	13	0	3	own		full		2	1		0	R-HSA-975144			
-R-HSA-975122	Reaction	Pellino ubiquitinates hp-IRAK1 upon TLR7/8 or 9 activation<br>	23	1	3	own		loss	polymer unit	3	3	GO:0034450	0	R-HSA-975144			K63polyUb
+R-HSA-975122	Reaction	Pellino ubiquitinates hp-IRAK1 upon TLR7/8 or 9 activation<br>	52	1	3	own		full		3	3	GO:0034450	0	R-HSA-975144			
 R-HSA-975125	Reaction	Multiple IRAK1 autophosphorylation steps within the complex pIRAK4:MyD88:activated TLR7/8 or 9	56	0	1	own		full		2	2	GO:0004674	0	R-HSA-975155		HIV1 GU-rich ssRNA; Influenza GU-rich ssRNA; SARS-CoV-1 GU-rich ssRNA; SARS-CoV-2 GU-rich ssRNA; Unmethylated CpG DNA	
 R-HSA-975134	Reaction	Second phosphorylation of IRAK1 by IRAK4 bound to MyD88: activated TLR 7/8 or 9	56	0	1	own		full		2	2	GO:0004674	0	R-HSA-975155		HIV1 GU-rich ssRNA; Influenza GU-rich ssRNA; SARS-CoV-1 GU-rich ssRNA; SARS-CoV-2 GU-rich ssRNA; Unmethylated CpG DNA	
 R-HSA-975139	Reaction	IRAK1 phosphorylates Pellino upon TLR7/8 or 9 activation	18	1	3	own		full		2	2	GO:0004672	0	R-HSA-975144			
@@ -1612,7 +1612,7 @@ R-HSA-9757954	Reaction	N4BP1 binds IKBKG	14	0	1	own		full		2	1		1	R-HSA-9758274
 R-HSA-975852	Reaction	IRAK1/or IRAK2 binds to the activated IRAK4 :oligo MyD88:activated TLR5 or 10 complex	33	0	3	own		loss	entity without id	2	1		0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
 R-HSA-975853	Reaction	Multiple IRAK1 autophosphorylation within the complex p-IRAK4:oligo MyD88:activated TLR	36	0	1	own		loss	entity without id	2	2	GO:0004674	0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
 R-HSA-975857	Reaction	TRAF6 binds to hp- IRAK1 or p-IRAK2	34	0	4	own		loss	entity without id	2	1		0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
-R-HSA-9758604	BlackBoxEvent	Ubiquitination of IKBKG by TRAF6	122	0	2	own		loss	polymer unit	3	2	GO:0004842	1	R-HSA-445989			K63polyUb
+R-HSA-9758604	BlackBoxEvent	Ubiquitination of IKBKG by TRAF6	151	0	2	own		full		3	2	GO:0004842	1	R-HSA-445989			
 R-HSA-975861	Reaction	Phosphorylation of IRAK2 bound to the activated IRAK4:MyD88 oligomerl:activated TLR5 or 10 complex	36	0	1	own		loss	entity without id	2	2	GO:0004674	0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
 R-HSA-975865	Reaction	IRAK4 autophosphorylation within the complex activated TLR:MyD88	33	0	2	own		loss	entity without id	2	2	GO:0004674	0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
 R-HSA-975866	Reaction	MyD88 forms a complex with the activated TLR receptor	23	0	2	own		loss	entity without id	2	1		0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
@@ -1640,7 +1640,7 @@ R-HSA-977626	Reaction	C4b-binding protein binds C4b	30	0	3	own		full		2	1		0	R-H
 R-HSA-977629	Reaction	Displacement of C2a/Bb by CR1	48	0	3	own		loss	entity without id	1	4		0	R-HSA-977606	PhysicalEntity:Cell surface		
 R-HSA-981535	Reaction	CD55 (DAF) binds C3bBb, C4bC2a	43	0	3	own		loss	entity without id	2	1		0	R-HSA-977606	PhysicalEntity:Cell surface		
 R-HSA-981539	Reaction	C3b binds to cell surface	13	0	1	own		loss	entity without id	2	1		0	R-HSA-173736	PhysicalEntity:Cell surface		
-R-HSA-981621	Reaction	C3 convertases spontaneously dissociate	60	0	2	own		loss	entity without id; polymer unit	1	7		0	R-HSA-977606	PhysicalEntity:Cell surface		Properdin oligomer
+R-HSA-981621	Reaction	C3 convertases spontaneously dissociate	62	0	2	own		loss	entity without id	1	7		0	R-HSA-977606	PhysicalEntity:Cell surface		
 R-HSA-981637	Reaction	Complement factor I inactivates C4BP-bound C4b	57	0	1	own		full		1	4		0	R-HSA-977606			
 R-HSA-981648	BlackBoxEvent	C4b binding protein binds C4bC2a	34	0	1	own		loss	entity without id	2	1		0	R-HSA-977606	PhysicalEntity:Cell surface		
 R-HSA-981658	Reaction	Complement factor I binds C4BP	35	0	2	own		full		2	1		0	R-HSA-977606			
@@ -1658,7 +1658,7 @@ R-HSA-9823934	Reaction	OPTN binds TBK1 within the activated TLR4 complex	36	0	2	
 R-HSA-9823939	BlackBoxEvent	IKKε (IKBKE) is ubiquitinated within the activated TLR4	66	0	2	own		full		2	1		0	R-HSA-9824878			
 R-HSA-9824732	Reaction	G or G analog binds C-ter TLR7 dimer	14	0	4	own		full		2	1		0	R-HSA-5686938			
 R-HSA-9824882	Reaction	IKKε (IKBKE) is phosphorylated within the activated TLR4 complex	42	0	4	own		full		2	2		0	R-HSA-936964			
-R-HSA-982765	Polymerisation	Growth hormone forms dimers and oligomers	9	0	0	none		loss	polymer unit	1	1		0	R-HSA-982772			Growth hormone oligomer
+R-HSA-982765	Polymerisation	Growth hormone forms dimers and oligomers	10	0	0	none		full		1	1		0	R-HSA-982772			
 R-HSA-982768	BlackBoxEvent	GH:GHR:JAK2 complex undergoes a conformational change	23	0	1	own		full		1	1		0	R-HSA-982772			
 R-HSA-982775	Reaction	Growth hormone receptor dimerizes	15	0	1	own		full		1	1		1	R-HSA-982772			
 R-HSA-982778	Reaction	Growth hormone binds the growth hormone receptor	18	0	1	own		full		2	1		0	R-HSA-982772			
@@ -1672,9 +1672,9 @@ R-HSA-9828205	Reaction	TBK1 is phosphorylated within the activated TLR3 complex	
 R-HSA-9828209	Reaction	OPTN binds TBK1 within the activated TLR3 complex	34	0	2	own		full		2	1		0	R-HSA-9828211		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-9830706	Reaction	IKKε (IKBKE) is phosphorylated within the activated TLR3 complex	40	0	4	own		full		2	2		0	R-HSA-9013973		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-9830710	BlackBoxEvent	IKKε (IKBKE) is ubiquitinated within the activated TLR3 complex	65	0	2	own		full		2	1		0	R-HSA-9828211		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
-R-HSA-983138	Reaction	Transport of MHC heterotrimer to ER exit site	29	0	4	own		loss	polymer unit	1	2		0	R-HSA-983170			BAP31 oligomer
+R-HSA-983138	Reaction	Transport of MHC heterotrimer to ER exit site	31	0	4	own		full		1	2		0	R-HSA-983170			
 R-HSA-983140	Reaction	Transfer of Ub from E2 to substrate and release of E2	363	115	3	own		loss	entity without id	2	4	GO:0004842	0	R-HSA-983168	PhysicalEntity:antigenic substrate		
-R-HSA-983142	Reaction	Formation of peptide loading complex (PLC)	38	0	6	own		loss	polymer unit	5	1		0	R-HSA-983170			BAP31 oligomer
+R-HSA-983142	Reaction	Formation of peptide loading complex (PLC)	40	0	6	own		full		5	1		0	R-HSA-983170			
 R-HSA-983144	Reaction	Transport of Antigen peptide in to ER	17	0	4	own		full		3	3	GO:0015433	0	R-HSA-983170			
 R-HSA-983145	Reaction	Binding of newly synthesized MHC class I heavy chain (HC) with calnexin	26	1	6	own		full		2	1		0	R-HSA-983170			
 R-HSA-983146	Reaction	Interaction of beta-2-microglobulin (B2M) chain with  class I HC	34	1	3	own		full		2	2		0	R-HSA-983170			
@@ -1686,7 +1686,7 @@ R-HSA-983153	Reaction	E1 mediated ubiquitin activation	51	6	3	own		full		4	4	GO:
 R-HSA-983156	BlackBoxEvent	Polyubiquitination of substrate	365	115	4	own		loss	entity without id	3	4	GO:0004842	0	R-HSA-983168	PhysicalEntity:K48polyUb-antigenic substrate; PhysicalEntity:antigenic substrate		
 R-HSA-983157	Reaction	Interaction of E3 with substrate and E2-Ub complex	355	115	4	own		loss	entity without id	3	1		0	R-HSA-983168	PhysicalEntity:antigenic substrate		
 R-HSA-983158	BlackBoxEvent	Trimming of peptides in ER	9	0	3	own		full		1	2	GO:0004175	0	R-HSA-983170			
-R-HSA-983161	Reaction	Dissociation of the Antigenic peptide:MHC:B2M peptide loading complex	45	0	5	own		loss	polymer unit	1	5		0	R-HSA-983170			BAP31 oligomer
+R-HSA-983161	Reaction	Dissociation of the Antigenic peptide:MHC:B2M peptide loading complex	47	0	5	own		full		1	5		0	R-HSA-983170			
 R-HSA-983162	BlackBoxEvent	Trimming of N-ter extended precursor fragments by cytosolic aminopeptidases	13	0	5	own		full		1	2	GO:0004177	0	R-HSA-983168			
 R-HSA-9833436	Reaction	RSV N binds PKR	12	0	1	own		full		2	1		0	R-HSA-9833482 R-HSA-9833109			
 R-HSA-9833635	BlackBoxEvent	p-PKR dimer localizes to the nucleus	12	0	8	own		full		1	1		0	R-HSA-9833482			
@@ -1721,7 +1721,7 @@ R-HSA-9836184	Reaction	p-PKR dimer phosphorylates CDK1	12	0	2	own		full		2	2	GO:
 R-HSA-9836322	Reaction	p-PKR dimer phosphorylates MKK6	14	0	2	own		full		2	2	GO:0004672	0	R-HSA-9833482			
 R-HSA-9836362	Reaction	p-PKR dimer phosphorylates TP53 tetramer	18	0	7	own		full		2	2	GO:0004672	0	R-HSA-9833482			
 R-HSA-9836383	Reaction	p-PKR dimer phosphorylates ILF3:ILF2	17	0	3	own		full		2	3	GO:0004672	0	R-HSA-9833482			
-R-HSA-9836404	Reaction	p-PKR dimer phosphorylates MAPT	21	0	1	own		loss	polymer unit	2	3	GO:0004672	0	R-HSA-9833482			Microtubule protofilament
+R-HSA-9836404	Reaction	p-PKR dimer phosphorylates MAPT	48	18	1	own		full		2	3	GO:0004672	0	R-HSA-9833482			
 R-HSA-9836435	Reaction	p-PKR dimer phosphorylates SNCA	12	0	2	own		full		2	2	GO:0004672	0	R-HSA-9833482			
 R-HSA-9836449	Reaction	p-PKR dimer phosphorylates HIV tat	14	0	3	own		full		2	2	GO:0004672	0	R-HSA-9833482			
 R-HSA-9836500	Reaction	IKK complex is activated by PKR	14	0	5	own		full		2	1		0	R-HSA-9833482			
@@ -1751,7 +1751,7 @@ R-HSA-9860278	BlackBoxEvent	p-S446-IRF5 dimer translocates to the nucleus	10	0	1
 R-HSA-9860290	Reaction	TASL recruits IRF5	11	0	1	own		full		2	1		0	R-HSA-9860276			
 R-HSA-9860292	Reaction	Activated IKBKB phosphorylates IRF5	16	0	3	own		full		1	2	GO:0004674	0	R-HSA-9860276			
 R-HSA-9860295	Reaction	SLC15A4 binds TASL	13	0	3	own		full		2	1		0	R-HSA-9860276			
-R-HSA-990526	BlackBoxEvent	Recruitment of ITCH and K48 ubiquitination of MAVS	44	0	1	own		loss	entity without id; polymer unit	3	1	GO:0061630	0	R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	K48polyUb
+R-HSA-990526	BlackBoxEvent	Recruitment of ITCH and K48 ubiquitination of MAVS	73	0	1	own		loss	entity without id	3	1	GO:0061630	0	R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
 R-HSA-990528	Reaction	Interaction of PCBP2 with MAVS	36	0	1	own		loss	entity without id	2	1		0	R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
 R-HSA-9909046	Reaction	kallikrein:KNG1:(C1QBP,C1QBP:KRT1, PLAUR:KRT1):FXII -> FXIIa + kallikrein:KNG1:(C1QBP, C1QBP:KRT1, PLAUR:KRT1)	36	0	6	own		full		1	2	GO:0004252	0	R-HSA-9970672			
 R-HSA-9909048	Reaction	FXII:KLKB1:KNG1:(C1QBP,C1QBP:KRT1, PLAUR:KRT1) -> FXII:kallikrein:KNG1:(C1QBP, C1QBP:KRT1, PLAUR:KRT1)	39	0	6	own		full		1	1	GO:0004252	0	R-HSA-9970672			
@@ -1819,7 +1819,7 @@ R-HSA-9931314	Reaction	Proteasomal degradation of polyUb-p-S195-CD274	98	0	1	own
 R-HSA-9931409	Reaction	NEK2 phosphorylates CD274	7	0	1	own		full		1	1	GO:0004674	0	R-HSA-9929356			
 R-HSA-9931418	Reaction	CK2 phosphorylates CD274	15	0	1	own		full		2	2	GO:0004674	0	R-HSA-9929491			
 R-HSA-9931419	BlackBoxEvent	Transport of p-S184,T180-CD274 to cytosol	5	0	1	own		full		1	1		0	R-HSA-9929356			
-R-HSA-9931430	Reaction	MIB2-mediated K63-ubiquitination of CD274	7	0	1	own		loss	polymer unit	2	1	GO:0061630	0	R-HSA-9931295			K63polyUb
+R-HSA-9931430	Reaction	MIB2-mediated K63-ubiquitination of CD274	36	0	1	own		full		2	1	GO:0061630	0	R-HSA-9931295			
 R-HSA-9936162	Reaction	PD-1 binds PD-L1,PD-L2	17	0	1	own		full		2	1		1	R-HSA-9931295			
 R-HSA-9938014	Reaction	BCL6 and BACH2:MAFK bind the PRDM1 (BLIMP1) gene	12	0	1	own		full		3	1		0	R-HSA-9938024			
 R-HSA-9938034	Reaction	BATF, CEBPA, HOXC4, RELA:NFKB1, NFKB2:RELB, TCF3:E2F2, PAX5, IRF8, STAT6, MYB, and E2F5,7,8 bind the AICDA gene	39	0	1	own		full		12	1		0	R-HSA-9938024			
@@ -1850,17 +1850,17 @@ R-HSA-9946883	Reaction	BATF:IRF4, STAT3, and STAT6 bind the IL4 gene	18	0	1	infe
 R-HSA-9946887	Reaction	MAF (c-MAF) binds the IL21 gene	8	0	2	inferred (Mus musculus)	R-MMU-9966562	full		2	1		0	R-HSA-9938027			
 R-HSA-9947306	BlackBoxEvent	Error-prone DNA polymerase (REV1, POLH, POLI, POLZ) synthesizes DNA across the short single-stranded lesion	59	0	7	own		full		1	1	GO:0003887	0	R-HSA-9968297		DNA containing single strand nick (5' phosphate, 3' hydroxyl); SSB-gap-dsDNA	
 R-HSA-9947312	BlackBoxEvent	dsDNA containing uridine is replicated to yield dsDNA containing a C:G to A:T transition	5	0	1	inferred (Mus musculus)	R-MMU-9967593	none	entity without id	1	1		0	R-HSA-9938024	PhysicalEntity:2'-deoxyuridine in single-stranded DNA; PhysicalEntity:dsDNA containing C:G to T:A transition		
-R-HSA-9947842	Polymerisation	GBP1 hydrolyzes GTP forming GBP1 oligomers	27	0	5	own		loss	polymer unit	2	3	GO:0003924	1	R-HSA-9953170			GBP1 oligomer
+R-HSA-9947842	Polymerisation	GBP1 hydrolyzes GTP forming GBP1 oligomers	28	0	5	own		full		2	3	GO:0003924	1	R-HSA-9953170			
 R-HSA-9947849	BlackBoxEvent	CASP5 autocatalysis on LPS micelles	17	0	1	own		full		1	2	GO:0004197	0	R-HSA-9948011			
 R-HSA-9947861	BlackBoxEvent	CASP4 autocatalysis on LPS micelles	33	0	3	own		loss	range end unknown	1	3	GO:0004197	1	R-HSA-9948001			
-R-HSA-9947876	Polymerisation	GBP1:GBP2:GBP3:GBP4 forms higher-order structures	27	0	3	own		loss	polymer unit	2	3		0	R-HSA-9953170			GBP1 oligomer; LPS:(GBP1:GBP2:GBP3:GBP4) oligomer
-R-HSA-9947887	Reaction	GBP1 hydrolyzes GDP	21	0	4	own		loss	polymer unit	2	3	GO:0004382	0	R-HSA-9953170			GBP1 oligomer
-R-HSA-9947908	Reaction	CASP4 autocatalysis on the bacterial surface	33	0	2	own		loss	range end unknown; polymer unit	1	3	GO:0004197	1	R-HSA-9948001			LPS:(GBP1:GBP2:GBP3:GBP4) oligomer
+R-HSA-9947876	Polymerisation	GBP1:GBP2:GBP3:GBP4 forms higher-order structures	34	0	3	own		full		2	3		0	R-HSA-9953170			
+R-HSA-9947887	Reaction	GBP1 hydrolyzes GDP	22	0	4	own		full		2	3	GO:0004382	0	R-HSA-9953170			
+R-HSA-9947908	Reaction	CASP4 autocatalysis on the bacterial surface	50	0	2	own		loss	range end unknown	1	3	GO:0004197	1	R-HSA-9948001			
 R-HSA-9947932	Reaction	GBP1:GTP binds LPS on the bacterial surface	13	0	6	own		full		2	1		0	R-HSA-9953170			
-R-HSA-9947934	Reaction	CASP4 binds exposed LPS on the bacterial surface	9	0	3	own		loss	range end unknown; polymer unit	2	1		0	R-HSA-9948001			LPS:(GBP1:GBP2:GBP3:GBP4) oligomer
+R-HSA-9947934	Reaction	CASP4 binds exposed LPS on the bacterial surface	26	0	3	own		loss	range end unknown	2	1		0	R-HSA-9948001			
 R-HSA-9947937	Polymerisation	CASP5 dimerizes	11	0	1	own		full		2	1		0	R-HSA-9948011			
-R-HSA-9947940	Polymerisation	CASP4 forms dimers on the bacterial surface	15	0	1	own		loss	range end unknown; polymer unit	2	1		1	R-HSA-9948001			LPS:(GBP1:GBP2:GBP3:GBP4) oligomer
-R-HSA-9947946	Reaction	GBP2, GBP3, GBP4 bind to GBP1 oligomer on the bacterial surface	25	0	1	own		loss	polymer unit	5	1		0	R-HSA-9953170			GBP1 oligomer
+R-HSA-9947940	Polymerisation	CASP4 forms dimers on the bacterial surface	32	0	1	own		loss	range end unknown	2	1		1	R-HSA-9948001			
+R-HSA-9947946	Reaction	GBP2, GBP3, GBP4 bind to GBP1 oligomer on the bacterial surface	26	0	1	own		full		5	1		0	R-HSA-9953170			
 R-HSA-9947978	BlackBoxEvent	CASP5 cleaves IL18 at D36	16	0	3	own		full		1	2	GO:0004197	0	R-HSA-9960525			
 R-HSA-9947987	BlackBoxEvent	CASP4 cleaves IL18 at D36	16	0	3	own		loss	range end unknown	1	2	GO:0004197	0	R-HSA-9960519			
 R-HSA-9947997	BlackBoxEvent	CASP5 cleaves GSDMD	25	0	5	own		full		1	2	GO:0004197	1	R-HSA-5620971 R-HSA-9960525			
@@ -1868,7 +1868,7 @@ R-HSA-9947999	Reaction	GBP2 prenylation	13	0	1	own		full		2	2	GO:0004662	0	R-HSA
 R-HSA-9948016	Reaction	GBP1 prenylation	12	0	7	own		full		2	2	GO:0004660	0	R-HSA-9953170			
 R-HSA-9948146	BlackBoxEvent	CASP4 cleaves GSDMD	25	0	5	own		loss	range end unknown	1	2	GO:0004197	1	R-HSA-5620971 R-HSA-9960519			
 R-HSA-9948160	Reaction	SERPINB1 binds CASP4	9	0	1	own		loss	range end unknown	2	1		0	R-HSA-9948001			
-R-HSA-9953173	Reaction	GMP dissociates from the GBP1 oligomer	11	0	4	own		loss	polymer unit	1	3		0	R-HSA-9953170			GBP1 oligomer
+R-HSA-9953173	Reaction	GMP dissociates from the GBP1 oligomer	12	0	4	own		full		1	3		0	R-HSA-9953170			
 R-HSA-9954195	Reaction	GBP5 prenylation	13	0	1	own		full		2	2	GO:0004662	0	R-HSA-9953170			
 R-HSA-9954237	Reaction	PIM1 phosphorylates GBP1	14	0	1	own		full		2	2	GO:0004674	1	R-HSA-9968551			
 R-HSA-9954252	Reaction	GGC-GBP2, GGC-GBP5 bind furin	24	0	2	own		full		3	1		0	R-HSA-9953170			
@@ -1900,12 +1900,12 @@ R-HSA-997311	Reaction	Dephosphorylation of TYK2 by PTP1B	52	0	1	own		full		2	2	G
 R-HSA-997314	Reaction	Dephosphorylation of JAK1 by SHP1	55	0	2	own		full		2	2	GO:0004725	0	R-HSA-912694			
 R-HSA-997326	Reaction	Dephosphorylation of p-STAT1 dimer by nuclear isoform of TCPTP	14	0	2	own		full		2	2	GO:0004725	0	R-HSA-877312			
 R-HSA-9985784	Polymerisation	SARS-CoV-2 dsRNA-bound GGC-OAS1 oligomerizes	78	0	2	own		loss	entity without id	2	1		0	R-HSA-8983711	Rna:MN908947.3		
-R-HSA-9985802	Reaction	SARS-CoV-2 dsRNA-bound GGC-OAS1 produces 2'-5' oligoadenylates	78	0	4	own		loss	entity without id; polymer unit	1	2	GO:0001730	0	R-HSA-8983711	Rna:MN908947.3		2'-5' oligoadenylate
+R-HSA-9985802	Reaction	SARS-CoV-2 dsRNA-bound GGC-OAS1 produces 2'-5' oligoadenylates	79	0	4	own		loss	entity without id	1	2	GO:0001730	0	R-HSA-8983711	Rna:MN908947.3		
 R-HSA-9985953	Polymerisation	Flavivirus dsRNA-bound GGC-OAS1 oligomerizes	66	0	2	own		loss	entity without id	2	1		0	R-HSA-8983711	Rna:M12294.2; Rna:M84727.1		
 R-HSA-9985962	Reaction	OAS3 binds IAV dsRNA intermediate	9	0	2	own		full		2	1		0	R-HSA-8983711		FLUAV dsRNA Stranded	
 R-HSA-9985987	Reaction	GGC-C397-OAS1 binds SARS-CoV-2 dsRNA intermediate form	74	0	2	own		loss	entity without id	2	1		0	R-HSA-8983711	Rna:MN908947.3		
 R-HSA-9985994	Reaction	OAS1 prenylation	13	0	2	own		full		2	2	GO:0004662	0	R-HSA-8983711			
-R-HSA-9986014	Reaction	Flavivirus dsRNA-bound GGC-OAS1 produces 2'-5' oligoadenylates	66	0	1	own		loss	entity without id; polymer unit	1	2	GO:0001730	0	R-HSA-8983711	Rna:M12294.2; Rna:M84727.1		2'-5' oligoadenylate
+R-HSA-9986014	Reaction	Flavivirus dsRNA-bound GGC-OAS1 produces 2'-5' oligoadenylates	67	0	1	own		loss	entity without id	1	2	GO:0001730	0	R-HSA-8983711	Rna:M12294.2; Rna:M84727.1		
 R-HSA-9986021	Reaction	GGC-C397-OAS1 binds flavivirus dsRNA	62	0	1	own		loss	entity without id	2	1		0	R-HSA-8983711	Rna:M12294.2; Rna:M84727.1		
 R-HSA-9992169	BlackBoxEvent	FCGR3A (FcγRIIIa, CD16A) signalling induces VAV1 tyrosine phosphorylation downstream of rituximab-engaged FCGR3A	29	0	1	own		full		1	1		1	R-HSA-9992296			
 R-HSA-9992176	BlackBoxEvent	SYK and ZAP70 are tyrosine-phosphorylated and activated downstream of rituximab-engaged FCGR3A (FcγRIIIa, CD16A)	36	0	3	own		full		2	2		0	R-HSA-9992296			
