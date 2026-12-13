@@ -789,6 +789,53 @@ about "renal failure", not acute kidney injury; `rejected.tsv`). All model calls
 - `scripts/diseases/skeleton_chains.py` (new) writes one derivation per stated link to a symptom, chained back through
   stated links to the first stated step; any small disease's skeleton can reuse it.
 
+## G3.12f: hemophilia A and sickle cell disease, signed and searched
+
+**Hemophilia A: symptoms 0 to 3 of 24 (12.5 percent), steps 0 to 4 of 6. Sickle cell disease: symptoms 0 to 11 of
+28 (39.3 percent), steps 0 to 7 of 7. Genes (1 each) and treatments (19, 7) stay 0, so both lowest shares stay 0.**
+
+**Step out first (rule 4).** G3.12d's aHUS links file came from a one-off generator. `scripts/diseases/skeleton_links.py`
+now writes `data/evidence/<slug>_links.json` from the pinned DisMech file through `dismech_skeleton.convert`, so
+names match the Lean skeleton. Its sign rule: DisMech reads every link "agent raises target"; a step whose own GO term
+DisMech marks `DECREASED` ("Impaired Thrombin Generation" is GO's blood coagulation) is the normal function, so
+each such end flips the sign. Rerun on aHUS, it gives all 19 of G3.12d's hand-made claims, names, texts and seeds
+exactly (both "lowers"). `meaning` starts from the step names; a rerun keeps hand-written ones. Hemophilia A has 14
+"lowers" (normal coagulation lowers bleeding); sickle cell has none.
+
+**Search.** Pending route, subagents only: Opus queries and extraction (batches of 3 calls), Haiku checker, Opus
+recheck of every Haiku-sound quote. `"need": 1`; hemophilia A's 10 DisMech PMIDs are seeds, sickle cell has none.
+One Opus batch of 5 was refused once by a safety classifier (as in G3.12d); batches of 3 all went through.
+
+| disease | links | papers read | quotes (all found word for word) | Haiku sound | Opus kept | links with a sound quote | chains |
+|---|---|---|---|---|---|---|---|
+| hemophilia A | 19 | 101 | 137 | 12 | 11 | 9 (1 against) | 6 |
+| sickle cell disease | 33 | 193 | 261 | 108 | 98 | 27 | 17 |
+
+- **Hemophilia A.** Seeds settled 3 links (clot structure, TAFI to joint bleeding, hemarthrosis). Opus turned down a
+  quote on acquired hemophilia A (an autoimmune inhibitor disorder, `rejected.tsv`). The one sound quote against is
+  postpartum haemorrhage: "PPH occurrence was not higher in the haemophilia group" (carriers; PMID 41393866).
+  Covered: prolonged APTT, joint haemorrhage, oral cavity bleeding; steps factor VIII deficiency, impaired thrombin
+  generation, defective TAFI activation, unstable clot. **One link breaks the chain from factor VIII:** "intrinsic
+  tenase dysfunction lowers thrombin generation" has no sound quote, so chains start at thrombin generation. No
+  quote for 10 bleeding links (abnormal bleeding, bruising, muscle haematoma, after dental extraction or surgery,
+  intracranial, menorrhagia, epistaxis, gastrointestinal): papers state "hemophilia causes bleeding", not "an unstable
+  clot causes this bleed". The FVIII inhibitor link has a quote, but its symptom is not on the counted checklist.
+- **Sickle cell.** Opus turned down 10 of 108, each for naming a neighbouring end (a fall in deformability, not
+  sickling; "poor flow", not occlusion; acute, not chronic, organ injury; bone infarction, not avascular necrosis).
+  No quote for chest pain, priapism, avascular necrosis, chronic haemolytic anaemia, reticulocytosis, or
+  dehydration to haemolysis. **The skeleton has a loop** (sickling raises dehydration raises polymerisation raises
+  sickling), so `skeleton_chains.py`'s longest run starts at dehydration, not at HbS polymerisation; every step still
+  counts.
+- **Genes stay 0:** F8 and HBB are in the skeletons but no link joins a gene to its first step (G3.8's join links).
+  Treatments need G3.8's join links too.
+
+    uv run python scripts/diseases/skeleton_links.py hemophilia_a      # keeps hand-written meanings
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/hemophilia_a_links.json \
+        --out data/evidence/hemophilia_a/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/hemophilia_a/rejected.tsv --lean BioLean/Lib/Diseases/HemophiliaA/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/hemophilia_a_links.json \
+        BioLean/Lib/Diseases/HemophiliaA/Statements.lean BioLean/Lib/Diseases/HemophiliaA/Chains.lean
+
 ## G3.10c: rheumatoid arthritis, the DisMech step-to-step links
 
 **Step out (rule 4).** DisMech cites 5 quotes on 4 of its 12 RA links (`data/evidence/rheumatoid_arthritis/dismech/`).
