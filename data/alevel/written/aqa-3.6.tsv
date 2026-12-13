@@ -49,14 +49,15 @@ aqa-3.6.2.1-3.i	3.6.2.1-3	.effect @stimulus_strength .pos (.phenotype @ap_freque
 aqa-3.6.2.1-1.a	3.6.2.1-1	.rel #isa @motor_neuron @neuron	A motor neurone is a neurone
 aqa-3.6.2.1-1.b	3.6.2.1-1	.rel #part @motor_neuron @neuronal_cell_body	A motor neurone has a cell body
 aqa-3.6.2.1-1.c	3.6.2.1-1	.rel #part (@neuronal_cell_body.inCtx { cellType := @motor_neuron }) @nucleus	The cell body holds the nucleus
-aqa-3.6.2.1-1.d	3.6.2.1-1	.rel #loc (@neuronal_cell_body.inCtx { cellType := @motor_neuron }) @cns	A motor neurone's cell body lies in the central nervous system
+aqa-3.6.2.1-1.d	3.6.2.1-1	.rel #loc (@neuronal_cell_body.inCtx { cellType := @somatic_motor_neuron }) @cns	A somatic motor neurone's cell body lies in the central nervous system (an autonomic one's may lie in a ganglion)
 aqa-3.6.2.1-1.e	3.6.2.1-1	.rel #part @motor_neuron @dendrite	A motor neurone has dendrites
 aqa-3.6.2.1-1.f	3.6.2.1-1	.rel #part @motor_neuron @axon	A motor neurone has a long axon
 aqa-3.6.2.1-1.g	3.6.2.1-1	.rel #part @motor_neuron @axon_terminus	The axon ends in axon terminals
-aqa-3.6.2.1-1.h	3.6.2.1-1	.rel #adj (@axon_terminus.inCtx { cellType := @motor_neuron }) @muscle_fibre	Its axon terminals sit against muscle fibres
+aqa-3.6.2.1-1.h	3.6.2.1-1	.rel #adj (@axon_terminus.inCtx { cellType := @somatic_motor_neuron }) @muscle_fibre	A somatic motor neurone's axon terminals sit against skeletal muscle fibres
 aqa-3.6.2.1-1.i	3.6.2.1-1	.quant .most (.rel #surrounded (@axon.inCtx { cellType := @motor_neuron }) @myelin_sheath)	The axon of a motor neurone is usually wrapped in a myelin sheath
-aqa-3.6.2.1-1.j	3.6.2.1-1	.rel #partof @myelin_sheath @schwann_cell	The myelin sheath is made by Schwann cells wrapped round the axon
+aqa-3.6.2.1-1.j	3.6.2.1-1	.rel #partof (@myelin_sheath.inCtx { anatomy := @pns }) @schwann_cell	Outside the brain and spinal cord, the myelin sheath is part of a Schwann cell wrapped round the axon
 aqa-3.6.2.1-1.k	3.6.2.1-1	.rel #partof @node_of_ranvier @axon	Nodes of Ranvier are gaps in the sheath along the axon
+aqa-3.6.2.1-1.l	3.6.2.1-1	.rel #isa @somatic_motor_neuron @motor_neuron	A somatic motor neurone is a motor neurone
 aqa-3.6.2.1-6.a	3.6.2.1-6	.effect @myelin_sheath .pos (.phenotype @conduction_speed)	A myelin sheath speeds conduction of a nerve impulse
 aqa-3.6.2.1-6.b	3.6.2.1-6;3.6.2.1-4	.mediatedBy @myelin_sheath .pos (.phenotype @conduction_speed) (.process @saltatory)	It does so by saltatory conduction
 aqa-3.6.2.1-6.c	3.6.2.1-6	.rel #occurs @saltatory @myelinated_axon	Saltatory conduction happens in a myelinated axon

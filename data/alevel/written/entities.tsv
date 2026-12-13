@@ -2839,3 +2839,4 @@ reaction_specific	phenotype	BLN:reaction_specific	specificity for one reaction o
 interchain_hbond	chemical	BLN:interchain_hbond	hydrogen bond between neighbouring cellulose chains
 long_chain	phenotype	BLN:long_chain	long chain length
 dissolved_solute	chemical	BLN:dissolved_solute	solute dissolved in the cell's water
+somatic_motor_neuron	cellType	BLN:somatic_motor_neuron	somatic motor neuron
