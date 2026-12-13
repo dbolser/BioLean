@@ -2,6 +2,20 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.15b: Gaucher disease's DisMech links searched)
+
+- **Gaucher disease: steps 0 to 13 of 21 (61.9 percent), symptoms 0 to 7 of 147 (4.8 percent).** GBA1 and the 5
+  treatments have no join links, so the lowest share stays 0. 969 papers read, 206 quotes; Haiku marked 55 sound on
+  31 of 51 links, Opus kept 40 on 25. Covered symptoms: osteopenia, Erlenmeyer flask deformity, myoclonus,
+  hepatomegaly, splenomegaly, thrombocytopenia, anaemia. Details in `docs/g3-joins.md`, "G3.15b: Gaucher".
+- **Signs checked before the search: all 51 right.** No link ends at a biomarker, so PR 132's low-biomarker fix does
+  not apply; the 5 steps DisMech grounds on a DECREASED term give 12 "lowers" claims that read correctly.
+- **The skeleton puts two steps on one GO term.** Impaired sphingolipid catabolism and glucosylsphingosine
+  accumulation are both GO:0030149, so their joined link is a claim of a process on itself; the chains through it still
+  derive. A local entity for glucosylsphingosine would fix it.
+- **Most of Opus's 15 turn-downs name an end too broadly:** glycosphingolipid storage not said to be neuronal,
+  cytokines not said to come from macrophages, or GCase deficiency where the link starts one step later.
+
 ## 2026-12-13 (G3.17f: Parkinson's curated GO-placed genes searched)
 
 - **Parkinson's genes 11 to 14 of 39 (28.2 to 35.9 percent).** FYN, SH3GL2 and STK39 reach 2 papers; RIT2 and APOE

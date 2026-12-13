@@ -62,7 +62,7 @@
    "agent": "Glucocerebrosidase Deficiency",
    "effect": "raises",
    "target": "GBA1-Associated Alpha-Synuclein Proteostasis",
-   "meaning": "In Gaucher disease, glucocerebrosidase deficiency leads to gba1-associated alpha-synuclein proteostasis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, glucocerebrosidase deficiency (low GCase activity) leads to alpha-synuclein accumulation or aggregation. \"GBA1-associated alpha-synuclein proteostasis\" is one DisMech step: the disturbed handling of alpha-synuclein that GBA1 or glucocerebrosidase loss brings; a quote names it if it names alpha-synuclein accumulation or aggregation, or impaired lysosomal or autophagic clearance of alpha-synuclein. The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "21700325"
    ],
@@ -110,7 +110,7 @@
    "agent": "Impaired Sphingolipid Catabolism",
    "effect": "raises",
    "target": "Glucosylsphingosine Accumulation",
-   "meaning": "In Gaucher disease, impaired sphingolipid catabolism leads to glucosylsphingosine accumulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, impaired sphingolipid catabolism (glucosylceramide not broken down) leads to glucosylsphingosine accumulation (glucosylsphingosine, lyso-Gb1, the deacylated form of glucosylceramide, raised in tissue or plasma). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "28218669",
     "35764179"
@@ -191,7 +191,7 @@
    "agent": "Gaucher Cell Formation",
    "effect": "raises",
    "target": "Bone Marrow Infiltration",
-   "meaning": "In Gaucher disease, gaucher cell formation leads to bone marrow infiltration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, Gaucher cell formation (lipid-laden macrophages) leads to bone marrow infiltration by Gaucher cells (marrow infiltration or replacement, which lowers blood cell production). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "28218669"
    ],
@@ -239,7 +239,7 @@
    "agent": "Visceral Reticuloendothelial Infiltration",
    "effect": "raises",
    "target": "Hepatomegaly",
-   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to hepatomegaly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to hepatomegaly. The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -255,7 +255,7 @@
    "agent": "Visceral Reticuloendothelial Infiltration",
    "effect": "raises",
    "target": "Splenomegaly",
-   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to splenomegaly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to splenomegaly. The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -271,7 +271,7 @@
    "agent": "Visceral Reticuloendothelial Infiltration",
    "effect": "raises",
    "target": "Failure to Thrive",
-   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to failure to thrive. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to failure to thrive. The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -303,7 +303,7 @@
    "agent": "Bone Marrow Infiltration",
    "effect": "raises",
    "target": "Thrombocytopenia",
-   "meaning": "In Gaucher disease, bone marrow infiltration leads to thrombocytopenia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, bone marrow infiltration by Gaucher cells (marrow infiltration or replacement, which lowers blood cell production) leads to thrombocytopenia (low platelet count). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -319,7 +319,7 @@
    "agent": "Bone Marrow Infiltration",
    "effect": "raises",
    "target": "Anemia",
-   "meaning": "In Gaucher disease, bone marrow infiltration leads to anemia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, bone marrow infiltration by Gaucher cells (marrow infiltration or replacement, which lowers blood cell production) leads to anemia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -335,7 +335,7 @@
    "agent": "Bone Marrow Infiltration",
    "effect": "raises",
    "target": "Fatigue",
-   "meaning": "In Gaucher disease, bone marrow infiltration leads to fatigue. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, bone marrow infiltration by Gaucher cells (marrow infiltration or replacement, which lowers blood cell production) leads to fatigue. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_boneMarrowInfiltration_fatigue",
@@ -365,7 +365,7 @@
    "agent": "Glucosylsphingosine Accumulation",
    "effect": "raises",
    "target": "Neuronal Dysfunction and Loss",
-   "meaning": "In Gaucher disease, glucosylsphingosine accumulation leads to neuronal dysfunction and loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, glucosylsphingosine accumulation (glucosylsphingosine, lyso-Gb1, the deacylated form of glucosylceramide, raised in tissue or plasma) leads to neuronal dysfunction and loss. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "28218669"
    ],
@@ -381,7 +381,7 @@
    "agent": "Glucosylsphingosine Accumulation",
    "effect": "raises",
    "target": "Bone Remodeling Imbalance",
-   "meaning": "In Gaucher disease, glucosylsphingosine accumulation leads to bone remodeling imbalance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, glucosylsphingosine accumulation (glucosylsphingosine, lyso-Gb1, the deacylated form of glucosylceramide, raised in tissue or plasma) leads to bone remodeling imbalance (impaired osteoblast bone formation or raised osteoclast resorption, bone loss). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "28218669"
    ],
@@ -397,7 +397,7 @@
    "agent": "Glucosylsphingosine Accumulation",
    "effect": "raises",
    "target": "Lysolipid-Reactive B-Cell Stimulation",
-   "meaning": "In Gaucher disease, glucosylsphingosine accumulation leads to lysolipid-reactive b-cell stimulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, glucosylsphingosine accumulation (glucosylsphingosine, lyso-Gb1, the deacylated form of glucosylceramide, raised in tissue or plasma) leads to lysolipid-reactive B-cell stimulation (B cells or antibodies reactive to glucosylsphingosine, clonal B-cell expansion). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "26863356"
    ],
@@ -413,7 +413,7 @@
    "agent": "Bone Remodeling Imbalance",
    "effect": "raises",
    "target": "Bone Pain",
-   "meaning": "In Gaucher disease, bone remodeling imbalance leads to bone pain. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to bone pain. The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "19047232"
    ],
@@ -429,7 +429,7 @@
    "agent": "Bone Remodeling Imbalance",
    "effect": "raises",
    "target": "Osteopenia",
-   "meaning": "In Gaucher disease, bone remodeling imbalance leads to osteopenia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to osteopenia. The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_boneRemodelingImbalance_osteopenia",
@@ -443,7 +443,7 @@
    "agent": "Bone Remodeling Imbalance",
    "effect": "raises",
    "target": "Pathologic Fractures",
-   "meaning": "In Gaucher disease, bone remodeling imbalance leads to pathologic fractures. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to pathologic fractures. The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -459,7 +459,7 @@
    "agent": "Bone Remodeling Imbalance",
    "effect": "raises",
    "target": "Erlenmeyer Flask Deformity",
-   "meaning": "In Gaucher disease, bone remodeling imbalance leads to erlenmeyer flask deformity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to erlenmeyer flask deformity. The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "22010032"
    ],
@@ -491,7 +491,7 @@
    "agent": "Neuronal Glycosphingolipid Accumulation",
    "effect": "raises",
    "target": "Neuronal Dysfunction and Loss",
-   "meaning": "In Gaucher disease, neuronal glycosphingolipid accumulation leads to neuronal dysfunction and loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, glycosphingolipid accumulation in neurons (glucosylceramide or glucosylsphingosine in neurons or brain) leads to neuronal dysfunction and loss. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "28218669"
    ],
@@ -507,7 +507,7 @@
    "agent": "Neuroinflammation",
    "effect": "raises",
    "target": "Neuronal Dysfunction and Loss",
-   "meaning": "In Gaucher disease, neuroinflammation leads to neuronal dysfunction and loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, neuroinflammation (microglial or astrocytic activation, inflammatory response in the brain) leads to neuronal dysfunction and loss. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "39101473"
    ],
@@ -523,7 +523,7 @@
    "agent": "Neuronal Dysfunction and Loss",
    "effect": "raises",
    "target": "Oculomotor Apraxia",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to oculomotor apraxia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to oculomotor apraxia. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "37893235"
    ],
@@ -539,7 +539,7 @@
    "agent": "Neuronal Dysfunction and Loss",
    "effect": "raises",
    "target": "Horizontal Supranuclear Gaze Palsy",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to horizontal supranuclear gaze palsy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to horizontal supranuclear gaze palsy. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -555,7 +555,7 @@
    "agent": "Neuronal Dysfunction and Loss",
    "effect": "raises",
    "target": "Seizures",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to seizures. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to seizure. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -571,7 +571,7 @@
    "agent": "Neuronal Dysfunction and Loss",
    "effect": "raises",
    "target": "Myoclonus",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to myoclonus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to myoclonus. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -587,7 +587,7 @@
    "agent": "Neuronal Dysfunction and Loss",
    "effect": "raises",
    "target": "Dysphagia",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to dysphagia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to dysphagia. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -603,7 +603,7 @@
    "agent": "Neuronal Dysfunction and Loss",
    "effect": "raises",
    "target": "Spasticity",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to spasticity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to progressive spasticity. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -619,7 +619,7 @@
    "agent": "Neuronal Dysfunction and Loss",
    "effect": "raises",
    "target": "Global Developmental Delay",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to global developmental delay. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to global developmental delay. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -635,7 +635,7 @@
    "agent": "Neuronal Dysfunction and Loss",
    "effect": "raises",
    "target": "Strabismus",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to strabismus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to strabismus. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -651,7 +651,7 @@
    "agent": "GBA1-Associated Alpha-Synuclein Proteostasis",
    "effect": "raises",
    "target": "Parkinsonism",
-   "meaning": "In Gaucher disease, gba1-associated alpha-synuclein proteostasis leads to parkinsonism. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to parkinsonism (or Parkinson disease). \"GBA1-associated alpha-synuclein proteostasis\" is one DisMech step: the disturbed handling of alpha-synuclein that GBA1 or glucocerebrosidase loss brings; a quote names it if it names alpha-synuclein accumulation or aggregation, or impaired lysosomal or autophagic clearance of alpha-synuclein. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "30315684"
    ],
@@ -667,7 +667,7 @@
    "agent": "Splenic Sequestration",
    "effect": "raises",
    "target": "Anemia",
-   "meaning": "In Gaucher disease, splenic sequestration leads to anemia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, splenic sequestration leads to anemia. The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -683,7 +683,7 @@
    "agent": "Splenic Sequestration",
    "effect": "raises",
    "target": "Thrombocytopenia",
-   "meaning": "In Gaucher disease, splenic sequestration leads to thrombocytopenia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, splenic sequestration leads to thrombocytopenia. The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -747,7 +747,7 @@
    "agent": "Lysolipid-Reactive B-Cell Stimulation",
    "effect": "raises",
    "target": "Monoclonal Gammopathy",
-   "meaning": "In Gaucher disease, lysolipid-reactive b-cell stimulation leads to monoclonal gammopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, lysolipid-reactive b-cell stimulation leads to monoclonal gammopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "26863356"
    ],
@@ -763,7 +763,7 @@
    "agent": "Bone Infarction",
    "effect": "raises",
    "target": "Osteonecrosis",
-   "meaning": "In Gaucher disease, bone infarction leads to osteonecrosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, bone infarction leads to osteonecrosis. The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28218669"
    ],
@@ -779,7 +779,7 @@
    "agent": "Bone Infarction",
    "effect": "raises",
    "target": "Bone Pain",
-   "meaning": "In Gaucher disease, bone infarction leads to bone pain. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Gaucher disease, bone infarction leads to bone pain. The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "2013590",
     "20301446"
