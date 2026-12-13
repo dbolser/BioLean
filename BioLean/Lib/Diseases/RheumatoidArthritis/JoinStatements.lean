@@ -463,7 +463,9 @@ def gene_IL6R_cytokineSignalling : Statement where
   text := "IL6R raises cytokine-mediated signalling"
   claim := .effect g_il6r .pos (.process s_jakSTATSignaling)
   evidence := [
-    { pmid := 42938291, year := 2026, kind := .review, polarity := .supports, note := "A functional SNP rs222814 (IL6R Asp358Ala) impairs the classical signalling pathway, which has a protective effect on coronary heart disease (CHD), abdominal aortic aneurysm (AAA), and RA, but predisposes a person to asthma [52]." }
+    { pmid := 41216363, year := 2025, kind := .review, polarity := .supports, note := "Loss of IL6R function disrupts several key immune processes, including fever generation, acute-phase reactant production, and Th17 cell differentiation, primarily through the JAK/STAT3 signaling axis.40–42" },
+    { pmid := 43022585, year := 2026, kind := .review, polarity := .supports, note := "IL-6 binding to IL-6R/gp130 activates JAK, which drives STAT3, Ras–Raf–MAPK, and PI3K–Akt–mTOR." },
+    { pmid := 43075453, year := 2026, kind := .mechanistic, polarity := .supports, note := "In a mouse cardiac-surgery model, Keefe and colleagues found that infiltrating atrial macrophages shed soluble IL-6 receptor-α, enabling interleukin-6 (IL-6) trans-signaling in cardiomyocytes. Downstream signal transducer and activator of transcription 3 (STAT3)–CaMKII activation promoted RyR2 phosphorylation, calcium leak, and postoperative AF." }
   ]
 
 def gene_TYK2_cytokineSignalling : Statement where
@@ -639,6 +641,135 @@ def gene_EOMES_leukocyteActivation : Statement where
     { pmid := 37279078, year := 2023, kind := .mechanistic, polarity := .supports, note := "ΔT-BET and ΔEOMES single-KO NK cells had significantly impaired IFN-γ and TNF production in response to cytokine stimulation compared with WT NK cells (Figure 3, F and G)." },
     { pmid := 42553973, year := 2026, kind := .review, polarity := .supports, note := "Analysis of 88 human colorectal tumor specimens demonstrated a significant inverse correlation between Eomes expression and the presence of lymph node metastases (p < 0.02); mechanistically, Eomes was found to control cytolytic activity through direct regulation of perforin and IFN-γ production in tumor-infiltrating CD8+ T cells (Atreya et al., 2007; Rahim et al., 2023)." },
     { pmid := 42757465, year := 2026, kind := .review, polarity := .refutes, note := "Eomes has also been shown to downregulate the co-stimulatory molecule CD226, which further limits the activation and proliferation of CD8+ T cells." }
+  ]
+
+def gene_AIRE_autoimmuneResponse : Statement where
+  id := "gene_AIRE_autoimmuneResponse"
+  text := "AIRE lowers the autoimmune response"
+  claim := .effect g_aire .neg (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 12376594, year := 2002, kind := .mechanistic, polarity := .supports, note := "Humans expressing a defective form of the transcription factor AIRE (autoimmune regulator) develop multiorgan autoimmune disease." },
+    { pmid := 16111640, year := 2005, kind := .mechanistic, polarity := .supports, note := "Aire promotes the tolerization of thymocytes by inducing the expression of a battery of peripheral-tissue antigens in thymic medullary epithelial cells." },
+    { pmid := 42375376, year := 2026, kind := .review, polarity := .supports, note := "Medullary thymic epithelial cells (mTECs) express the Autoimmune Regulator (AIRE) protein, which drives the promiscuous transcription of peripheral tissue-restricted antigens - including insulin - thereby creating a 'genetic mirror' essential for the clonal deletion of autoreactive T-cells." },
+    { pmid := 42493359, year := 2026, kind := .mechanistic, polarity := .supports, note := "Aire‐deficient mice develop multiorgan autoimmunity and exhibit defects in negative selection within the thymus." },
+    { pmid := 42812403, year := 2026, kind := .review, polarity := .supports, note := "Impaired AIRE function results in multiorgan autoimmunity in mice and humans." },
+    { pmid := 42840929, year := 2026, kind := .review, polarity := .supports, note := "Generation of corresponding Aire mutations in mice similarly resulted in multi-organ autoimmunity, which has been shown to result from loss of expression of tissue-specific autoantigens (TSAs) in thymic medullary epithelial cells, expression that is important for T cell central tolerance to such proteins (9)." },
+    { pmid := 42847449, year := 2026, kind := .observational, polarity := .supports, note := "Autoimmune regulator mutations disrupt central tolerance and cause immunodeficiency and autoimmune manifestations." },
+    { pmid := 42872933, year := 2026, kind := .observational, polarity := .supports, note := "With neoplastic transformation of thymic cells, these cells may exhibit reduced AIRE, leading to an overabundance of autoreactive T cells." },
+    { pmid := 42965643, year := 2026, kind := .review, polarity := .supports, note := "The autoimmune regulator (AIRE) promotes the expression of tissue-restricted antigens by medullary thymic epithelial cells, enabling negative selection of autoreactive T cells before they enter the peripheral immune repertoire. Pathogenic AIRE variants disrupt this process, allowing autoreactive T cells to enter the peripheral repertoire, resulting in a characteristic pattern of organ-specific autoimmunity [21]." },
+    { pmid := 43009759, year := 2026, kind := .review, polarity := .supports, note := "AIRE activates the expression of a vast repertoire of TRAs, and its mutation leads to severe multi-organ autoimmunity; this is further supported by evidence that AIRE controls the heterogeneity of mTECs for self-antigen expression (Miller et al. 2024, Nishijima et al. 2022)." },
+    { pmid := 43113574, year := 2026, kind := .mechanistic, polarity := .supports, note := "When Aire‐dependent antigen presentation fails, central tolerance is disrupted, permitting the escape of autoreactive T cells and the development of multi‐organ autoimmunity." }
+  ]
+
+def gene_CCR6_autoimmuneResponse : Statement where
+  id := "gene_CCR6_autoimmuneResponse"
+  text := "CCR6 raises the autoimmune response"
+  claim := .effect g_ccr6 .pos (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 19662682, year := 2009, kind := .mechanistic, polarity := .refutes, note := "Surprisingly, IL-23-injected ears of WT and Ccr6-/- mice contained similar numbers of Th cells able to make IL-17A and/or IL-22." },
+    { pmid := 42266272, year := 2026, kind := .mechanistic, polarity := .refutes, note := "In CCR6-deficient mice, Foxp3+ cell infiltration into the spinal cord was reduced by approximately 75% at the peak phase of EAE, resulting in an elevated effector-to-Treg ratio and a more severe, prolonged disease course." }
+  ]
+
+def gene_FCGR2A_cytokines : Statement where
+  id := "gene_FCGR2A_cytokines"
+  text := "FCGR2A raises cytokine production"
+  claim := .effect g_fcgr2a .pos (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 40945637, year := 2025, kind := .inVitro, polarity := .supports, note := "In purified cultures of primary astrocytes, IgG immune complexes (IgG-IC) increased transcription of proinflammatory cytokines and chemokines. Expression of these cytokines and chemokines was reduced by siRNA-mediated knockdown of Fcgr2a, or by inhibition of the FcγRIIa effectors spleen tyrosine kinase (Syk) or nuclear factor-κB (NF-κB)." },
+    { pmid := 41112259, year := 2025, kind := .review, polarity := .supports, note := "The binding of immune complexes to FcγRIIA initiates intracellular signaling cascades, facilitating internalization and activation of downstream pathways (77). This engagement enhances phagocytic activity and promotes pro-inflammatory cytokine production through signal transduction pathways (78)." },
+    { pmid := 41112309, year := 2025, kind := .inVitro, polarity := .supports, note := "Cytokine production was altered in both lines, with CD16b -/- cells producing less IL-6 and IL-1β, and CD32a -/- cells producing less TNF-α and IL-10." },
+    { pmid := 42871134, year := 2026, kind := .review, polarity := .supports, note := "Mechanistically, FCGR2A signaling drives NLRP3- and ROS-dependent IL-1β production and neutrophil-recruiting chemokines, with responses modulated by FCGR2A genotype (36)." }
+  ]
+
+def gene_IL13_cytokines : Statement where
+  id := "gene_IL13_cytokines"
+  text := "IL13 lowers cytokine production"
+  claim := .effect g_il13 .neg (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 42945825, year := 2027, kind := .inVitro, polarity := .refutes, note := "In HNEpCs, IL-13 treatment induced oxidative stress and inflammatory injury, as indicated by reduced cell viability, SOD, and GSH levels, along with elevated ROS, MDA, TNF-α, and IL-6 levels." }
+  ]
+
+-- gene_MACIR_cytokines: no sound quote, no statement.
+
+def gene_PTPN2_cytokineSignalling : Statement where
+  id := "gene_PTPN2_cytokineSignalling"
+  text := "PTPN2 lowers cytokine-mediated signalling"
+  claim := .effect g_ptpn2 .neg (.process s_jakSTATSignaling)
+  evidence := [
+    { pmid := 12138178, year := 2002, kind := .inVitro, polarity := .supports, note := "Furthermore, the dephosphorylation of IFN-induced tyrosine-phosphorylated Stat1 is defective in TC-PTP-null mouse embryonic fibroblasts (MEFs) and primary thymocytes." },
+    { pmid := 39959585, year := 2024, kind := .observational, polarity := .supports, note := "Thaventhiran J.E.D. et al. demonstrated IFNγ-induced hyperphosphorylation of STAT1 in T-cell blasts of PTPN2-deficient patients (1). Meanwhile, Parlato M. et al. showed increased phosphorylation of STAT1 and STAT3 in response to IL-21 in a patient’s EBV-B cells compared to a healthy control (2)." },
+    { pmid := 39944077, year := 2025, kind := .review, polarity := .supports, note := "A mechanistic study revealed that loss of TC-PTP expression in Treg cells enhances IL-6-induced signal transducer and activator of transcription (STAT)3 phosphorylation, driving the conversion of Treg cells into pathogenic IL-17-producing “exTreg” cells [81]." },
+    { pmid := 40344246, year := 2025, kind := .review, polarity := .supports, note := "The protein tyrosine phosphatases (PTPs) PTPN1 and PTPN2 are known negative regulators of cytokine signaling." },
+    { pmid := 41424386, year := 2025, kind := .mechanistic, polarity := .supports, note := "After IL-21 stimulation, phosphorylation of Stat1 (Figure 6A) and Stat3 (Figure 6B) were found to be increased in Ptpn2-deficient B cells compared with controls." },
+    { pmid := 41438753, year := 2025, kind := .review, polarity := .supports, note := "Enhanced activation of the JAK-STAT pathway in T-ALL can result from mutations and deletions in protein tyrosine phosphatase non-receptor type 2 (PTPN2). Loss of PTPN2 function increases IL-7R signaling responsiveness, thereby amplifying downstream JAK-STAT activation (17)." },
+    { pmid := 42509809, year := 2026, kind := .inVitro, polarity := .supports, note := "Mechanistic studies have shown that PTPN2 deficiency enhances the responsiveness of leukemia cells to cytokines such as IL-7, leading to hyperactivation of the JAK/STAT signaling pathway and consequent promotion of cellular proliferation." },
+    { pmid := 42616863, year := 2026, kind := .mechanistic, polarity := .supports, note := "Using a B cell-specific Ptpn2 knockout mouse model, we show that Ptpn2 restrains both B cell receptor and interferon-γ (IFN-γ) signaling by directly dephosphorylating Lyn, STAT1, and STAT3. Loss of Ptpn2 leads to hyperactivation of these two signaling pathways, resulting in transcriptional reprogramming that promotes plasma cell differentiation and increased IFN-γ-driven antibody production." },
+    { pmid := 42738917, year := 2026, kind := .review, polarity := .supports, note := "Within the cell, the nuclear isoform TC45 (the nuclear localization variant of TC-PTP) acts on STAT3 within the nucleus to induce its dephosphorylation [83,84]" },
+    { pmid := 42882465, year := 2026, kind := .inVitro, polarity := .supports, note := "CRISPR-Cas9-mediated deletion of PTPN2, or pharmacologic inhibition using the PTPN2/PTP1B inhibitor ABBV-CLS-484, enhanced CAR and cytokine signaling in Lewis Y-specific CAR T cells [103]." },
+    { pmid := 42974102, year := 2026, kind := .review, polarity := .supports, note := "PTPN2 is an important negative regulator of the JAK–STAT pathway. By dephosphorylating JAK1 and STAT1, increased PTPN2 activity can attenuate IFN-γ signaling, impair antigen-presentation programs, and reduce the immunogenicity of tumor cells." }
+  ]
+
+def gene_TRAF3IP2_cytokines : Statement where
+  id := "gene_TRAF3IP2_cytokines"
+  text := "TRAF3IP2 raises cytokine production"
+  claim := .effect g_traf3ip2 .pos (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 18411338, year := 2008, kind := .inVitro, polarity := .supports, note := "Also, although WT MEFs up-regulated the expression of IL-6, CXCL-1, and the transcriptional regulators CCAAT/enhancer binding protein δ and IκBζ upon IL-17F treatment, Act1-deficient MEFs did not (Fig. 2 D)." },
+    { pmid := 28316374, year := 2017, kind := .review, polarity := .supports, note := "Act1 deficiency results in loss of IL-17-dependent NF-κB activation and proinflammatory cytokine production." },
+    { pmid := 41504891, year := 2026, kind := .inVitro, polarity := .supports, note := "Silencing of Act1 with shRNAs in N4BP1-deficient cells greatly diminished the upregulation of CXCL1, CCL20 and MMP9." }
+  ]
+
+def gene_RUNX1_cytokines : Statement where
+  id := "gene_RUNX1_cytokines"
+  text := "RUNX1 raises cytokine production"
+  claim := .effect g_runx1 .pos (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 17377532, year := 2007, kind := .inVitro, polarity := .supports, note := "Here we show that the transcription factor AML1 (acute myeloid leukaemia 1)/Runx1 (Runt-related transcription factor 1), which is crucially required for normal haematopoiesis including thymic T-cell development, activates IL-2 and IFN-gamma gene expression in conventional CD4+ T cells through binding to their respective promoters." },
+    { pmid := 41132193, year := 2025, kind := .inVitro, polarity := .refutes, note := "Moreover, it has been shown that overexpression of Runx1 strikingly inhibits the invasive phenotype of RA‐associated fibroblast‐like synoviocytes (RA‐FLS) and suppresses the expression of pro‐inflammatory cytokines IL‐6 and IL‐1β [16]." },
+    { pmid := 42243529, year := 2026, kind := .inVitro, polarity := .supports, note := "ELISA quantification revealed that RUNX1 knockdown in keratinocytes significantly decreased T cell secretion of pro-inflammatory cytokines (TNF-α, IFN-γ, and IL-17) (Fig. 4n, p, r). Conversely, RUNX1 overexpression in keratinocytes increased the percentage of T cells that produced pro-inflammatory cytokines (Fig. 4o, q, s)." },
+    { pmid := 42589239, year := 2026, kind := .review, polarity := .supports, note := "Functionally, RUNX1-mediated LRRC15 upregulation promotes FLS activation and inflammatory cytokine production. RUNX1 knockdown in RA FLS reduced LRRC15 expression by ~70% and also led to a significant decrease in IL-6, IL-8, and MMP3 secretion [14]. Conversely, RUNX1 overexpression in healthy FLSs induced LRRC15 expression and conferred an RA-like inflammatory phenotype [14]." }
+  ]
+
+def gene_IL12B_autoimmuneResponse : Statement where
+  id := "gene_IL12B_autoimmuneResponse"
+  text := "IL12B raises the autoimmune response"
+  claim := .effect g_il12b .pos (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 30909615, year := 2019, kind := .review, polarity := .supports, note := "IL-12 is a dimer consisting of p40 and p35, and is involved in the differentiation of naïve T cells into Th1 cells. By targeting p40, ustekinumab blocks two different T-cell activating mechanisms, namely Th1 and Th17 selection." },
+    { pmid := 34824210, year := 2021, kind := .review, polarity := .supports, note := "IL-12 and IL-23 share the signature p40 subunit, and an anti-IL-12/23 p40 antibody (p40 mAb) interferes with Tfh cell differentiation and inhibits proinflammatory cytokine secretion." },
+    { pmid := 42577425, year := 2026, kind := .review, polarity := .supports, note := "IL-12/23 inhibitors, represented by ustekinumab, target the shared p40 subunit of IL-12 and IL-23, thereby suppressing both Th1- and Th17-related immune pathways (84, 85)." }
+  ]
+
+def gene_IL23R_autoimmuneResponse : Statement where
+  id := "gene_IL23R_autoimmuneResponse"
+  text := "IL23R raises the autoimmune response"
+  claim := .effect g_il23r .pos (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 43101479, year := 2026, kind := .review, polarity := .supports, note := "There, IL-23R signaling promotes the differentiation of Th17 cells, which express CCR6 and CCR4, enabling their homing to both oral and intestinal mucosa." }
+  ]
+
+def gene_REL_cytokines : Statement where
+  id := "gene_REL_cytokines"
+  text := "REL raises cytokine production"
+  claim := .effect g_rel .pos (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 32062419, year := 2020, kind := .inVitro, polarity := .supports, note := "We show here that c-Rel is not a global suppressor of TNF-α-induced gene expression, and in fact several inflammatory genes are indeed dependent on c-Rel, including TNF-α itself (Figure S1), and several others show altered expression kinetics in the absence of c-Rel (Figure 1B)." },
+    { pmid := 37962530, year := 2023, kind := .mechanistic, polarity := .supports, note := "Unlike other NF-κB proteins that are expressed in a variety of cell types, c-Rel is preferentially expressed in activated lymphocytes and monocytes and promotes the expression of various pro-inflammatory cytokines such as interleukin (IL)-23,21 tumor necrosis factor-alpha (TNF-α),22 IL-17A,23 IL-2,24 IL-6,25 IL-1β,26 and interferon-gamma (IFN-γ).27" },
+    { pmid := 39586195, year := 2024, kind := .inVitro, polarity := .supports, note := "Mechanistically, c-Rel deficiency disrupted activating NF-κB dimers and allowed binding of inhibitory NF-κB homodimers to the IL-1β and IL-6 promoters thus inhibiting their expression." },
+    { pmid := 40562870, year := 2025, kind := .review, polarity := .supports, note := "c-Rel binds to the Il12b promoter to activate its transcription, and c-Rel deficiency in macrophages severely reduces the expression of IL-12 p40 at the mRNA and protein levels [65]." },
+    { pmid := 42400001, year := 2026, kind := .review, polarity := .supports, note := "Recent evidence from TLR7-driven inflammatory models indicates that c-Rel deficiency can alter the formation of activating NF-κB dimers and favor inhibitory p50 homodimer binding at the IL-1β and IL-6 promoters, thereby reducing inflammatory cytokine expression and Th17-polarizing capacity [178]." },
+    { pmid := 42483204, year := 2026, kind := .review, polarity := .supports, note := "Selective inhibition of c-Rel disrupts these c-Rel/p65 heterodimers, shifting the balance toward p50/p65 or p65/p65 dimers, which have different promoter affinities and transcriptional outputs. Consequently, TLR7-mediated production of IL-23, IL-12, and IL-1β is markedly reduced, while certain homeostatic NF-κB target genes remain intact." }
+  ]
+
+def gene_ETS1_bCells : Statement where
+  id := "gene_ETS1_bCells"
+  text := "ETS1 lowers B cell and plasma cell responses"
+  claim := .effect g_ets1 .neg (.phenotype s_bCellAndPlasmaCellResponses)
+  evidence := [
+    { pmid := 37565573, year := 2023, kind := .review, polarity := .supports, note := "In accord with this, gene knockout of Ets1 in mice leads to development of a lupus-like autoimmune disease, with enhanced activation and differentiation of both B cells and T cells." },
+    { pmid := 40053568, year := 2025, kind := .mechanistic, polarity := .supports, note := "Loss of Ets1 leads to increased B cell differentiation into antibody-secreting plasma cells [20] and forced expression of Ets1 blocks development of plasma cells [7,15,16,21]." },
+    { pmid := 40861439, year := 2025, kind := .review, polarity := .supports, note := "ETS1, whose expression is decreased in autoimmune diseases such as lupus, acts as a negative regulator of autoreactive plasma cell differentiation." },
+    { pmid := 42095075, year := 2026, kind := .observational, polarity := .supports, note := "In addition, ETS1 has been shown to inhibit plasmacytic differentiation, in part by blocking BLIMP1’s (PRDM1, upregulated in NR, see later in discussion) ability to bind to DNA, which allows for higher expression of its target genes such as PAX5." }
   ]
 
 end BioLean.Diseases.RheumatoidArthritis

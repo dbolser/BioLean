@@ -76,4 +76,15 @@ def g_icos : Entity .gene := ⟨"HGNC:5351", "ICOS"⟩
 def g_nfkbia : Entity .gene := ⟨"HGNC:7797", "NFKBIA"⟩
 def g_eomes : Entity .gene := ⟨"HGNC:3372", "EOMES"⟩
 
+/-! Checklist genes placed on a step by their GO annotations in G3.8f (the step chosen where the gene's GO process
+and its best-known action agree; `docs/g3-joins.md`, "G3.8f"). -/
+def g_aire : Entity .gene := ⟨"HGNC:360", "AIRE"⟩
+def g_ccr6 : Entity .gene := ⟨"HGNC:1607", "CCR6"⟩
+def g_fcgr2a : Entity .gene := ⟨"HGNC:3616", "FCGR2A"⟩
+def g_il13 : Entity .gene := ⟨"HGNC:5973", "IL13"⟩
+def g_macir : Entity .gene := ⟨"HGNC:25052", "MACIR"⟩
+def g_ptpn2 : Entity .gene := ⟨"HGNC:9650", "PTPN2"⟩
+def g_traf3ip2 : Entity .gene := ⟨"HGNC:1343", "TRAF3IP2"⟩
+def g_runx1 : Entity .gene := ⟨"HGNC:10471", "RUNX1"⟩
+
 end BioLean.Diseases.RheumatoidArthritis
