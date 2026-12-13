@@ -34,6 +34,15 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   step link to a symptom at the bar: only PADI2's would, and PADI2 is one paper short. 24 of the 28 kept quotes are
   from reviews; one is about osteoarthritis. `docs/g3-joins.md`, "G3.10c".
 
+## 2026-12-12 (G3.12e: atypical HUS, genes, eculizumab and the other symptoms)
+
+- **aHUS lowest share 0 to 57.1 percent: symptoms 4 to 12 of 21, genes 0 to 6 of 7 (DGKE's one quote was in macrophages), eculizumab joined, steps 1 to 8
+  of 8.** 7 gene links and eculizumab (on step 5, the membrane attack complex) as G3.8; 14 new symptom links for the
+  checklist symptoms DisMech lacks. Opus kept 86 of Haiku's 98 sound quotes. The platelet-to-renal-thrombosis link
+  stays unsound at 48 papers with renal TMA as the target (its 4 quotes name thrombi, not platelets), so steps 7 and 8
+  join only through `lit` links. 9 symptoms are short: papers list low C3, LDH, urea and proteinuria as features,
+  not effects. `skeleton_chains.py` writes one chain per root. `docs/g3-joins.md`, "G3.12e".
+
 ## 2026-12-12 (G3.10d: rheumatoid arthritis, the symptom search finished)
 
 - **Symptoms 3 to 10 of 45 (6.7 to 22.2 percent), steps 3 to 4 of 16; RA's lowest share 6.7 to 9.7 percent (genes

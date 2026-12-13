@@ -1,0 +1,153 @@
+{
+ "_about": "G3.12e: one link per atypical HUS checklist gene and treatment, joining it to the skeleton step it acts on (as G3.8 and G3.8c). The 7 checklist genes are all in the DisMech skeleton: CFH, CD46 and CFI on step 1 (DisMech's), THBD on step 1 by hand (thrombomodulin speeds factor I's inactivation of C3b), CFB and C3 on step 2 (DisMech's), DGKE on step 3 (DisMech's). Eculizumab (anti-C5; ChEMBL target C5, which G3.12 put on steps 2 and 4) on step 5, the membrane attack complex its block prevents. Gene links follow G3.8's sign convention (the statement is about the gene's normal product). Small disease: 1 sound paper a link.",
+ "context": "atypical hemolytic uremic syndrome",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.AtypicalHemolyticUremicSyndrome.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.AtypicalHemolyticUremicSyndrome"
+ },
+ "links": [
+  {
+   "id": "G-CFH",
+   "checklist": "genes",
+   "item_id": "HGNC:4883",
+   "item_label": "CFH",
+   "agent": "CFH",
+   "effect": "raises",
+   "target": "Negative regulation of the alternative complement pathway on cell surfaces (step 1, Loss of Surface Complement Regulation)",
+   "meaning": "Factor H is the main regulator of the alternative pathway on cell surfaces (cofactor for factor I, decay of the C3 convertase); aHUS CFH mutations (mostly in its C-terminal surface-binding domains) impair regulation on endothelium. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (mutation, knockout, deficiency, autoantibody) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that the gene's product does the step or that changing the gene changes it. Genetic association with aHUS alone is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "gene_CFH_lossOfSurfaceComplementRegulation",
+    "text": "CFH raises negative regulation of complement activation",
+    "claim": ".effect g_cfh .pos (.process s_lossOfSurfaceComplementRegulation)"
+   }
+  },
+  {
+   "id": "G-CD46",
+   "checklist": "genes",
+   "item_id": "HGNC:6953",
+   "item_label": "CD46",
+   "agent": "CD46",
+   "effect": "raises",
+   "target": "Negative regulation of the alternative complement pathway on cell surfaces (step 1, Loss of Surface Complement Regulation)",
+   "meaning": "CD46 (membrane cofactor protein, MCP) is a membrane-bound cofactor for factor I cleavage of C3b; aHUS CD46 mutations lower its expression or cofactor activity, so C3b is not inactivated on endothelium. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (mutation, knockout, deficiency, autoantibody) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that the gene's product does the step or that changing the gene changes it. Genetic association with aHUS alone is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "gene_CD46_lossOfSurfaceComplementRegulation",
+    "text": "CD46 raises negative regulation of complement activation",
+    "claim": ".effect g_cd46 .pos (.process s_lossOfSurfaceComplementRegulation)"
+   }
+  },
+  {
+   "id": "G-CFI",
+   "checklist": "genes",
+   "item_id": "HGNC:5394",
+   "item_label": "CFI",
+   "agent": "CFI",
+   "effect": "raises",
+   "target": "Negative regulation of the alternative complement pathway on cell surfaces (step 1, Loss of Surface Complement Regulation)",
+   "meaning": "Factor I is the serine protease that cleaves and inactivates C3b (with factor H or MCP as cofactor); aHUS CFI mutations lower its secretion or activity, so the alternative pathway is not controlled. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (mutation, knockout, deficiency, autoantibody) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that the gene's product does the step or that changing the gene changes it. Genetic association with aHUS alone is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "gene_CFI_lossOfSurfaceComplementRegulation",
+    "text": "CFI raises negative regulation of complement activation",
+    "claim": ".effect g_cfi .pos (.process s_lossOfSurfaceComplementRegulation)"
+   }
+  },
+  {
+   "id": "G-THBD",
+   "checklist": "genes",
+   "item_id": "HGNC:11784",
+   "item_label": "THBD",
+   "agent": "THBD",
+   "effect": "raises",
+   "target": "Negative regulation of the alternative complement pathway on cell surfaces (step 1, Loss of Surface Complement Regulation)",
+   "meaning": "Thrombomodulin binds C3b and factor H and speeds factor I's inactivation of C3b (and activates TAFI, which inactivates C3a and C5a); aHUS THBD mutations reduce this, so complement is less well regulated on endothelium. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (mutation, knockout, deficiency, autoantibody) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that the gene's product does the step or that changing the gene changes it. Genetic association with aHUS alone is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "gene_THBD_lossOfSurfaceComplementRegulation",
+    "text": "THBD raises negative regulation of complement activation",
+    "claim": ".effect g_thbd .pos (.process s_lossOfSurfaceComplementRegulation)"
+   }
+  },
+  {
+   "id": "G-CFB",
+   "checklist": "genes",
+   "item_id": "HGNC:1037",
+   "item_label": "CFB",
+   "agent": "CFB",
+   "effect": "raises",
+   "target": "Alternative complement pathway activation, the C3 convertase C3bBb (step 2, Gain-of-Function C3 Convertase Activity)",
+   "meaning": "Factor B is the catalytic part of the alternative pathway C3 convertase (C3bBb); aHUS CFB gain-of-function mutations make more convertase, or one that resists decay, and so overactivate the pathway. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (mutation, knockout, deficiency, autoantibody) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that the gene's product does the step or that changing the gene changes it. Genetic association with aHUS alone is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "gene_CFB_gainOfFunctionC3ConvertaseActivity",
+    "text": "CFB raises alternative complement pathway activation",
+    "claim": ".effect g_cfb .pos (.process s_gainOfFunctionC3ConvertaseActivity)"
+   }
+  },
+  {
+   "id": "G-C3",
+   "checklist": "genes",
+   "item_id": "HGNC:1318",
+   "item_label": "C3",
+   "agent": "C3",
+   "effect": "raises",
+   "target": "Alternative complement pathway activation, the C3 convertase C3bBb (step 2, Gain-of-Function C3 Convertase Activity)",
+   "meaning": "C3 (its C3b fragment) forms the alternative pathway C3 convertase and amplification loop; aHUS C3 gain-of-function mutations resist inactivation by factor H, MCP or factor I, so the pathway is overactivated. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (mutation, knockout, deficiency, autoantibody) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that the gene's product does the step or that changing the gene changes it. Genetic association with aHUS alone is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "gene_C3_gainOfFunctionC3ConvertaseActivity",
+    "text": "C3 raises alternative complement pathway activation",
+    "claim": ".effect g_c3 .pos (.process s_gainOfFunctionC3ConvertaseActivity)"
+   }
+  },
+  {
+   "id": "G-DGKE",
+   "checklist": "genes",
+   "item_id": "HGNC:2852",
+   "item_label": "DGKE",
+   "agent": "DGKE",
+   "effect": "raises",
+   "target": "Diacylglycerol kinase activity in endothelium and platelets (step 3, DGKE Loss and Prothrombotic Endothelial Signaling)",
+   "meaning": "DGKE encodes diacylglycerol kinase epsilon, which phosphorylates arachidonoyl-diacylglycerol and so ends DAG and protein kinase C signalling in endothelium, platelets and podocytes; recessive aHUS DGKE mutations remove this activity. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (mutation, knockout, deficiency, autoantibody) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that the gene's product does the step or that changing the gene changes it. Genetic association with aHUS alone is not the link.",
+   "seed_pmids": [
+    "23542698"
+   ],
+   "need": 1,
+   "lean": {
+    "name": "gene_DGKE_dgkeLossAndProthromboticEndothelialSignaling",
+    "text": "DGKE raises diacylglycerol kinase activity",
+    "claim": ".effect g_dgke .pos (.activity s_dgkeLossAndProthromboticEndothelialSignaling)"
+   }
+  },
+  {
+   "id": "T-eculizumab",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201828",
+   "item_label": "ECULIZUMAB",
+   "drug_class": "anti-C5 monoclonal antibody",
+   "chembl_mechanism": "Complement C5 inhibitor",
+   "agent": "Eculizumab",
+   "effect": "lowers",
+   "target": "Membrane attack complex (C5b-9) mediated endothelial injury (step 5)",
+   "meaning": "Eculizumab binds complement C5 and blocks its cleavage, so C5a and the membrane attack complex (C5b-9) do not form, and complement-mediated endothelial injury and thrombotic microangiopathy stop in aHUS. G3.12 put C5 on the alternative pathway steps (2, 4); its action is terminal, so the link follows the target to step 5. The quote itself must name eculizumab and say that it blocks C5 cleavage, terminal complement or membrane attack complex formation, or complement-mediated endothelial damage. A quote that only gives remission rates, dosing or infection risk is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_eculizumab_macMediatedEndothelialActivation",
+    "text": "eculizumab lowers MAC-mediated endothelial activation",
+    "claim": ".effect eculizumab .neg (.process s_macMediatedEndothelialActivation)"
+   }
+  }
+ ]
+}
