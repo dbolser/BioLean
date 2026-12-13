@@ -24,6 +24,9 @@ DisMech step links; a symptoms file's links of checklist "symptoms" only). `--th
 use at least one link of that file, so a model whose earlier chains are already rendered gains only the new ones; a
 new symptom link is then a derivation on its own.
 
+A DisMech skeleton's links file holds both kinds (G3.8n, asthma): leave out `--symptoms` and the steps files' links
+to a symptom (a `p_` entity) end the chains, while their other links are the steps.
+
 Usage:
     uv run python scripts/diseases/render_step_chains.py \\
         --steps data/evidence/rheumatoid_arthritis_step_links.json BioLean/Lib/Diseases/RheumatoidArthritis/StepStatements.lean \\
@@ -142,7 +145,8 @@ def module(path: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--steps", nargs=2, required=True, action="append", metavar=("LINKS", "STATEMENTS"))
-    ap.add_argument("--symptoms", nargs=2, required=True, action="append", metavar=("LINKS", "STATEMENTS"))
+    ap.add_argument("--symptoms", nargs=2, action="append", metavar=("LINKS", "STATEMENTS"),
+                    help="default: the steps files' links to a symptom (`p_` entity)")
     ap.add_argument("--joins", nargs=2, required=True, metavar=("LINKS", "STATEMENTS"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--namespace", help="Lean namespace (default: the first steps file's)")
@@ -151,7 +155,7 @@ def main(argv: list[str] | None = None) -> int:
                     help="also chain the joins file's treatment links (read-outs; G3.8i)")
     a = ap.parse_args(argv)
     steps = [(Path(x), Path(y)) for x, y in a.steps]
-    symptoms = [(Path(x), Path(y)) for x, y in a.symptoms]
+    symptoms = [(Path(x), Path(y)) for x, y in a.symptoms or []]
     jl, js = Path(a.joins[0]), Path(a.joins[1])
     ns = a.namespace or json.loads(steps[0][0].read_text(encoding="utf-8"))["lean"]["namespace"]
     treatments = stated(jl, js, "treatments") if a.treatments else []
@@ -161,9 +165,13 @@ def main(argv: list[str] | None = None) -> int:
     multi = len(symptoms) > 1
     imports = list(dict.fromkeys(module(p) for _, p in [*steps, *symptoms, (jl, js)]))
     source = ", ".join(f"`{p}`" for p in dict.fromkeys(str(x) for x, _ in [*steps, *symptoms, (jl, js)]))
-    text, counts = render([s for lp, sp in steps for s in stated(lp, sp)],
-                          [s for lp, sp in symptoms for s in stated(lp, sp, "symptoms" if multi else None)],
-                          stated(jl, js, "genes"), imports, ns, source, treatments, through)  # fmt: skip
+    step_links = [s for lp, sp in steps for s in stated(lp, sp)]
+    ends = [s for lp, sp in symptoms for s in stated(lp, sp, "symptoms" if multi else None)]
+    if a.symptoms is None:
+        ends = [s for s in step_links if s.target.startswith("p_")]
+        step_links = [s for s in step_links if not s.target.startswith("p_")]
+    text, counts = render(step_links, ends, stated(jl, js, "genes"), imports, ns, source, treatments,
+                          through)  # fmt: skip
     Path(a.out).write_text(text, encoding="utf-8")
     print(f"{a.out}: {json.dumps(counts)}")
     return 0

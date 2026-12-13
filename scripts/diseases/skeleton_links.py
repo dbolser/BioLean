@@ -42,7 +42,10 @@ def need(slug: str) -> int:
 LOSS = re.compile(r"\b(dysfunction|resistance|impaired|deficien\w*|defective|loss|failure)\b", re.I)
 # Local steps whose name is the normal function their disease lowers (DisMech marks its process DECREASED), checked by
 # hand across every pinned DisMech file (PR 122): every other local step is named for the disease state.
-NAMED_FOR_FUNCTION = frozenset({"Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1"})  # type 2 diabetes
+NAMED_FOR_FUNCTION = frozenset({
+    "Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1",  # type 2 diabetes
+    "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",  # asthma: "exerts protective effects" (G3.8n)
+})
 
 
 def flipped(node: Node) -> bool:
@@ -88,7 +91,10 @@ def text_of(node: Node) -> str:
     return (node.name if node.node_kind == "step" else label).lower()
 
 
-def meaning(disease: str, agent: str, target: str) -> str:
+def meaning(disease: str, agent: str, target: str, effect: str = "raises") -> str:
+    if effect == "lowers":
+        return (f"In {disease}, {agent.lower()} lowers {target.lower()}. The quote must name both and say that the "
+                f"first lowers, suppresses or protects against the second (in this disease or in general).")
     return (f"In {disease}, {agent.lower()} leads to {target.lower()}. The quote must name both and say that the "
             f"first causes or raises the second (in this disease or in general).")
 
@@ -101,14 +107,16 @@ def links_file(sk: Skeleton, old: dict[str, dict] | None = None) -> dict:
         neg = flipped(link.source) != flipped(link.target)
         effect = "lowers" if neg else "raises"
         name = "st_" + link.ident.replace("__", "_")
+        # in step-name terms: DisMech's links say "causes", so "raises", unless an end is named for the
+        # normal function its step loses (FATP1 uptake; PR 111 review) or protects with (SIRT1, G3.8n)
+        named = "lowers" if named_for_function(link.source) != named_for_function(link.target) else "raises"
         links.append({
             "id": link.ident,
             "agent": link.source.name,
-            # in step-name terms: DisMech's links say "causes", so "raises", unless an end is named for the
-            # normal function its step loses (FATP1 uptake; PR 111 review)
-            "effect": "lowers" if named_for_function(link.source) != named_for_function(link.target) else "raises",
+            "effect": named,
             "target": link.target.name,
-            "meaning": old.get(link.ident, {}).get("meaning") or meaning(disease, link.source.name, link.target.name),
+            "meaning": old.get(link.ident, {}).get("meaning")
+            or meaning(disease, link.source.name, link.target.name, named),
             "seed_pmids": list(dict.fromkeys(str(p) for p, polarity, _ in link.candidates if polarity == "supports")),
             "lean": {
                 "name": name,

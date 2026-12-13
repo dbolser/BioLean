@@ -152,6 +152,17 @@ def test_a_loss_named_by_the_step_or_abnormal_on_its_term_flips_the_sign():
     assert effects["chronicHyperglycemia__retinopathy"] == "raises"
 
 
+def test_asthma_sirt1_protects():
+    # G3.8n: DisMech's SIRT1 step "exerts protective effects in asthma"; its four links lower their targets, and
+    # the default meaning says so.
+    data = json.loads((REPO_ROOT / "data" / "evidence" / "asthma_links.json").read_text(encoding="utf-8"))
+    sirt1 = [link for link in data["links"] if link["id"].startswith("sirt1")]
+    assert len(sirt1) == 4 and all(link["effect"] == "lowers" and ".neg " in link["lean"]["claim"] for link in sirt1)
+    others = [link for link in data["links"] if not link["id"].startswith("sirt1")]
+    assert all(link["effect"] == "raises" and ".pos " in link["lean"]["claim"] for link in others)
+    assert "lowers" in sl.meaning("asthma", "A", "B", "lowers")
+
+
 def test_need_follows_the_disease_size():
     assert sl.need("type_2_diabetes") == 2 and sl.need("hemophilia_a") == 1
     data = json.loads((REPO_ROOT / "data" / "evidence" / "type_2_diabetes_links.json").read_text(encoding="utf-8"))
@@ -209,7 +220,8 @@ def test_every_skeleton_chain_raises_its_symptom():
     # Each chain from a root to a symptom, with every link stated, has a positive product of signs: the root's disease
     # state raises the symptom. The one exception is a root whose Lean entity is the normal function its step loses
     # (the claim's text names the term, not the step: aHUS's "negative regulation of complement activation"); losing it
-    # raises the symptom, so the product is negative.
+    # raises the symptom, so the product is negative. So is a root named for a protective function (asthma's SIRT1
+    # deacetylation, `NAMED_FOR_FUNCTION`): it lowers the symptom.
     files = skeleton_links_files()
     assert len(files) >= 12
     for path in files:
@@ -222,4 +234,5 @@ def test_every_skeleton_chain_raises_its_symptom():
                 sign *= -1 if ".neg " in link["lean"]["claim"] else 1
             root = steps[0]
             as_term = not root["lean"]["text"].lower().startswith(root["agent"].lower())
+            as_term = as_term or root["agent"] in sl.NAMED_FOR_FUNCTION
             assert sign == (-1 if as_term else 1), (path.name, name, [link["lean"]["text"] for link in steps])
