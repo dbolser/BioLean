@@ -851,15 +851,16 @@ def load_recheck(path: Path | None) -> dict[tuple[str, str, str], dict[str, str]
 
 def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str], dict[str, str]]) -> list[dict[str, str]]:
     """The recheck's mark, sound flag and reason replace the first checker's for every quote it checked and judged
-    otherwise. Run before `apply_rejections`. A row a reviewer rejected or a recheck already changed is left as it is,
-    so applying it again (`review`) changes nothing."""
+    otherwise. Run before `apply_rejections`. A row a reviewer rejected is left as it is. A row whose mark and sound
+    flag already match the recheck is left as it is, so applying the same recheck again (`review`) changes nothing,
+    while a corrected or replaced recheck still replaces an earlier recheck's verdict."""
     for r in rows:
         s = recheck.get((r["link"], r["pmid"], norm(r.get("quote", ""))))
-        if s and not r["reason"].startswith(("rejected in review", "recheck (")) and any(r.get(k, "") != s.get(k, "") for k in ("mark", "sound")):
+        if s and not r["reason"].startswith("rejected in review") and any(r.get(k, "") != s.get(k, "") for k in ("mark", "sound")):
+            before = "An earlier recheck" if r["reason"].startswith("recheck (") else f"First checker ({r.get('checker_model', '')})"
             r.update({k: s[k] for k in RECHECKED if k in s and k in r},
                      reason=f"recheck ({s.get('checker_model') or 'second checker'}): {s['reason']} "
-                            f"First checker ({r.get('checker_model', '')}) said {r['mark']}, sound {r['sound']}: "
-                            f"{r['reason']}")  # fmt: skip
+                            f"{before} said {r['mark']}, sound {r['sound']}: {r['reason']}")  # fmt: skip
     return rows
 
 

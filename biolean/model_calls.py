@@ -170,12 +170,16 @@ def _shingles(words: list[str]) -> set[tuple[str, ...]]:
     return {tuple(words[i : i + _N]) for i in range(len(words) - _N + 1)}
 
 
+# Fields whose quote marks are search syntax the model writes (exact phrases, synonyms), not passages from the prompt.
+GENERATED = frozenset({"query", "queries"})
+
+
 def strings(ans: Any) -> list[str]:
-    """Every string in an answer, depth first."""
+    """Every string in an answer, depth first, except under a `GENERATED` key."""
     if isinstance(ans, str):
         return [ans]
     if isinstance(ans, dict):
-        return [s for v in ans.values() for s in strings(v)]
+        return [s for k, v in ans.items() if k not in GENERATED for s in strings(v)]
     if isinstance(ans, list):
         return [s for v in ans for s in strings(v)]
     return []

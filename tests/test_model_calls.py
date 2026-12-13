@@ -131,3 +131,6 @@ def test_fill_holds_back_an_answer_that_quotes_another_calls_prompt(tmp_path):
     assert [pathlib.Path(x['cache']).exists() for x in (a, b, c)] == [False, False, True]
     assert mc.unquoted({'r': ['says "Lysosome failure [46] raises aggregation" here']},
                        'Lysosome failure raises aggregation.') == []
+    # Search queries write their own quoted phrases (PR 126 review): not checked against the prompt.
+    assert mc.unquoted({'queries': [{'query': 'glipizide AND "adenosine triphosphate sensitive potassium channels"',
+                                     'angle': 'for'}]}, 'Link: glipizide closes KATP channels.') == []

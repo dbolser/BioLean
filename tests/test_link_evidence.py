@@ -822,3 +822,10 @@ def test_review_applies_a_recheck_to_written_marks_without_a_model(tmp_path: pat
     assert "polarity := .supports" not in (tmp_path / "Out.lean").read_text()
     le.cmd_review(ns)
     assert le.read_tsv(out / "marks.tsv") == rows
+    # A corrected recheck replaces the earlier recheck's verdict (PR 126 review).
+    le.write_marks(re / "marks.tsv", [first[0] | {"mark": "irrelevant", "sound": "no", "reason": "off topic",
+                                                  "checker_model": "opus"}])  # fmt: skip
+    le.cmd_review(ns)
+    row = le.read_tsv(out / "marks.tsv")[0]
+    assert (row["mark"], row["sound"]) == ("irrelevant", "no")
+    assert row["reason"].startswith("recheck (opus): off topic An earlier recheck said refutes")
