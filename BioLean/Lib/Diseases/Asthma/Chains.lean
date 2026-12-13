@@ -1,7 +1,7 @@
 import BioLean.Lib.Diseases.Asthma.Statements
 import BioLean.Lib.Diseases.Asthma.JoinStatements
 
-/-! Rendered by `scripts/diseases/render_step_chains.py` from `data/evidence/asthma_links.json` and `data/evidence/asthma_join_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/render_step_chains.py` from `data/evidence/asthma_links.json`, `data/evidence/asthma_join_links.json`. Do not edit by hand.
 Step-to-step statements (task G3.10c) chained onto the symptom and gene joins: one derivation per path
 of stated links that ends at a symptom. -/
 
