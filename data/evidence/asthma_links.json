@@ -1,0 +1,349 @@
+{
+ "_about": "The 22 DisMech links of asthma (BioLean/Lib/Diseases/Asthma.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar).",
+ "context": "asthma",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Asthma"
+  ],
+  "namespace": "BioLean.Diseases.Asthma"
+ },
+ "links": [
+  {
+   "id": "airwayInflammation__bronchoconstriction",
+   "agent": "Airway Inflammation",
+   "effect": "raises",
+   "target": "Bronchoconstriction",
+   "meaning": "Airway inflammation (eosinophilic, mast cell or other inflammatory infiltrate of the airways) causes or promotes bronchoconstriction (airway smooth muscle contraction, airway narrowing) or airway hyperresponsiveness to constricting stimuli. The quote must name airway inflammation (or inflammatory mediators in the airway) and bronchoconstriction, airway smooth muscle contraction or airway hyperresponsiveness. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in asthma, an asthma model, or in general. Co-occurrence, a list of asthma features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "38395082"
+   ],
+   "lean": {
+    "name": "st_airwayInflammation_bronchoconstriction",
+    "text": "airway inflammation raises bronchoconstriction",
+    "claim": ".effect s_airwayInflammation .pos (.process s_bronchoconstriction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "type2ImmuneResponseTh2Signaling__airwayInflammation",
+   "agent": "Type 2 Immune Response / Th2 Signaling",
+   "effect": "raises",
+   "target": "Airway Inflammation",
+   "meaning": "\"Type 2 Immune Response / Th2 Signaling\" is one DisMech step; a quote names it if it names the type 2 (Th2) immune response, Th2 cells or Th2 differentiation, or the type 2 cytokines (IL-4, IL-5, IL-13) or their signalling. Type 2 (Th2) signalling drives airway inflammation: type 2 cytokines recruit or activate eosinophils, mast cells or other inflammatory cells in the airway. The quote must name the type 2 or Th2 response (or IL-4, IL-5, IL-13) and airway inflammation (or eosinophilic airway inflammation). The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in asthma, an asthma model, or in general. Co-occurrence, a list of asthma features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_type2ImmuneResponseTh2Signaling_airwayInflammation",
+    "text": "type 2 immune response / th2 signaling raises airway inflammation",
+    "claim": ".effect s_type2ImmuneResponseTh2Signaling .pos (.phenotype s_airwayInflammation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "type2ImmuneResponseTh2Signaling__mucusOverproduction",
+   "agent": "Type 2 Immune Response / Th2 Signaling",
+   "effect": "raises",
+   "target": "Mucus Overproduction",
+   "meaning": "\"Type 2 Immune Response / Th2 Signaling\" is one DisMech step; a quote names it if it names the type 2 (Th2) immune response, Th2 cells or Th2 differentiation, or the type 2 cytokines (IL-4, IL-5, IL-13) or their signalling. Type 2 signalling (IL-13 above all, or IL-4) causes mucus overproduction: goblet cell metaplasia or hyperplasia, MUC5AC or mucin expression, or mucus hypersecretion in the airway. The quote must name the type 2 or Th2 response (or IL-13 or IL-4) and mucus production, mucin expression or goblet cell metaplasia. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in asthma, an asthma model, or in general. Co-occurrence, a list of asthma features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_type2ImmuneResponseTh2Signaling_mucusOverproduction",
+    "text": "type 2 immune response / th2 signaling raises mucus overproduction",
+    "claim": ".effect s_type2ImmuneResponseTh2Signaling .pos (.process s_mucusOverproduction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "bronchoconstriction__wheezing",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Wheezing",
+   "meaning": "Bronchoconstriction (airway smooth muscle contraction, airway narrowing or airflow obstruction from it) causes wheezing (wheeze). D5: the quote must name the symptom itself (or a plain synonym), not a broader or narrower sign, and say that the airway change causes, produces or underlies it, in asthma or in general. A list of asthma symptoms that does not tie this one to the mechanism is not the link.",
+   "seed_pmids": [
+    "38395082"
+   ],
+   "lean": {
+    "name": "st_bronchoconstriction_wheezing",
+    "text": "bronchoconstriction raises wheezing",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_wheezing)"
+   },
+   "need": 2
+  },
+  {
+   "id": "bronchoconstriction__chestTightness",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Chest Tightness",
+   "meaning": "Bronchoconstriction (airway smooth muscle contraction, airway narrowing) causes chest tightness. D5: the quote must name the symptom itself (or a plain synonym), not a broader or narrower sign, and say that the airway change causes, produces or underlies it, in asthma or in general. A list of asthma symptoms that does not tie this one to the mechanism is not the link.",
+   "seed_pmids": [
+    "38395082"
+   ],
+   "lean": {
+    "name": "st_bronchoconstriction_chestTightness",
+    "text": "bronchoconstriction raises chest tightness",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_chestTightness)"
+   },
+   "need": 2
+  },
+  {
+   "id": "bronchoconstriction__rapidBreathing",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Rapid Breathing",
+   "meaning": "Bronchoconstriction or airway obstruction in asthma causes hyperventilation (breathing in excess of metabolic need, overbreathing, low arterial CO2 from breathing). Tachypnoea or rapid breathing counts only if the quote says hyperventilation. D5: the quote must name the symptom itself (or a plain synonym), not a broader or narrower sign, and say that the airway change causes, produces or underlies it, in asthma or in general. A list of asthma symptoms that does not tie this one to the mechanism is not the link.",
+   "seed_pmids": [
+    "17906597"
+   ],
+   "lean": {
+    "name": "st_bronchoconstriction_rapidBreathing",
+    "text": "bronchoconstriction raises hyperventilation",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_rapidBreathing)"
+   },
+   "need": 2
+  },
+  {
+   "id": "bronchoconstriction__respiratoryDistress",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Respiratory Distress",
+   "meaning": "Bronchoconstriction or severe airway narrowing (as in acute severe asthma) causes respiratory distress. D5: the quote must name the symptom itself (or a plain synonym), not a broader or narrower sign, and say that the airway change causes, produces or underlies it, in asthma or in general. A list of asthma symptoms that does not tie this one to the mechanism is not the link.",
+   "seed_pmids": [
+    "23798903"
+   ],
+   "lean": {
+    "name": "st_bronchoconstriction_respiratoryDistress",
+    "text": "bronchoconstriction raises respiratory distress",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_respiratoryDistress)"
+   },
+   "need": 2
+  },
+  {
+   "id": "bronchoconstriction__cyanosis",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Cyanosis",
+   "meaning": "Bronchoconstriction or severe airway narrowing (through hypoxaemia) causes cyanosis. D5: the quote must name the symptom itself (or a plain synonym), not a broader or narrower sign, and say that the airway change causes, produces or underlies it, in asthma or in general. A list of asthma symptoms that does not tie this one to the mechanism is not the link.",
+   "seed_pmids": [
+    "23798903"
+   ],
+   "lean": {
+    "name": "st_bronchoconstriction_cyanosis",
+    "text": "bronchoconstriction raises cyanosis",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_cyanosis)"
+   },
+   "need": 2
+  },
+  {
+   "id": "bronchoconstriction__exerciseIntolerance",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Exercise Intolerance",
+   "meaning": "Bronchoconstriction (including exercise-induced bronchoconstriction) or airflow limitation causes exercise intolerance (reduced exercise capacity or tolerance, exercise limitation). Exercise-induced bronchoconstriction alone is not exercise intolerance: the quote must say that exercise is limited. D5: the quote must name the symptom itself (or a plain synonym), not a broader or narrower sign, and say that the airway change causes, produces or underlies it, in asthma or in general. A list of asthma symptoms that does not tie this one to the mechanism is not the link.",
+   "seed_pmids": [
+    "32280032"
+   ],
+   "lean": {
+    "name": "st_bronchoconstriction_exerciseIntolerance",
+    "text": "bronchoconstriction raises exercise intolerance",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_exerciseIntolerance)"
+   },
+   "need": 2
+  },
+  {
+   "id": "bronchoconstriction__reducedExerciseTolerance",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Reduced Exercise Tolerance",
+   "meaning": "Bronchoconstriction (including exercise-induced bronchoconstriction) or airflow limitation causes exercise intolerance (reduced exercise capacity or tolerance, exercise limitation). Exercise-induced bronchoconstriction alone is not exercise intolerance: the quote must say that exercise is limited. D5: the quote must name the symptom itself (or a plain synonym), not a broader or narrower sign, and say that the airway change causes, produces or underlies it, in asthma or in general. A list of asthma symptoms that does not tie this one to the mechanism is not the link.",
+   "seed_pmids": [
+    "32280032"
+   ],
+   "lean": {
+    "name": "st_bronchoconstriction_reducedExerciseTolerance",
+    "text": "bronchoconstriction raises exercise intolerance",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_reducedExerciseTolerance)"
+   },
+   "need": 2
+  },
+  {
+   "id": "bronchoconstriction__fatigue",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Fatigue",
+   "meaning": "Bronchoconstriction or airflow obstruction (or the work of breathing against it) causes fatigue. D5: the quote must name the symptom itself (or a plain synonym), not a broader or narrower sign, and say that the airway change causes, produces or underlies it, in asthma or in general. A list of asthma symptoms that does not tie this one to the mechanism is not the link.",
+   "seed_pmids": [
+    "33783133"
+   ],
+   "lean": {
+    "name": "st_bronchoconstriction_fatigue",
+    "text": "bronchoconstriction raises fatigue",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_fatigue)"
+   },
+   "need": 2
+  },
+  {
+   "id": "bronchoconstriction__anxiety",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Anxiety",
+   "meaning": "Bronchoconstriction or asthma attacks (acute airway narrowing, breathlessness from it) cause anxiety. D5: the quote must name the symptom itself (or a plain synonym), not a broader or narrower sign, and say that the airway change causes, produces or underlies it, in asthma or in general. A list of asthma symptoms that does not tie this one to the mechanism is not the link.",
+   "seed_pmids": [
+    "10868701"
+   ],
+   "lean": {
+    "name": "st_bronchoconstriction_anxiety",
+    "text": "bronchoconstriction raises anxiety",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_anxiety)"
+   },
+   "need": 2
+  },
+  {
+   "id": "mucusOverproduction__coughing",
+   "agent": "Mucus Overproduction",
+   "effect": "raises",
+   "target": "Coughing",
+   "meaning": "Mucus overproduction (mucus hypersecretion, excess airway mucus, mucus plugging) causes cough. D5: the quote must name the symptom itself (or a plain synonym), not a broader or narrower sign, and say that the airway change causes, produces or underlies it, in asthma or in general. A list of asthma symptoms that does not tie this one to the mechanism is not the link.",
+   "seed_pmids": [
+    "24914235"
+   ],
+   "lean": {
+    "name": "st_mucusOverproduction_coughing",
+    "text": "mucus overproduction raises cough",
+    "claim": ".effect s_mucusOverproduction .pos (.phenotype p_coughing)"
+   },
+   "need": 2
+  },
+  {
+   "id": "mucusOverproduction__sleepDisturbance",
+   "agent": "Mucus Overproduction",
+   "effect": "raises",
+   "target": "Sleep Disturbance",
+   "meaning": "Mucus overproduction (or nocturnal cough and airway narrowing from it) causes sleep disturbance (night waking, poor sleep). D5: the quote must name the symptom itself (or a plain synonym), not a broader or narrower sign, and say that the airway change causes, produces or underlies it, in asthma or in general. A list of asthma symptoms that does not tie this one to the mechanism is not the link.",
+   "seed_pmids": [
+    "11990234"
+   ],
+   "lean": {
+    "name": "st_mucusOverproduction_sleepDisturbance",
+    "text": "mucus overproduction raises sleep disturbance",
+    "claim": ".effect s_mucusOverproduction .pos (.phenotype p_sleepDisturbance)"
+   },
+   "need": 2
+  },
+  {
+   "id": "sirt1MediatedNADSignalingAndProtectiveDeacetylation__type2ImmuneResponseTh2Signaling",
+   "agent": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",
+   "effect": "lowers",
+   "target": "Type 2 Immune Response / Th2 Signaling",
+   "meaning": "\"SIRT1-Mediated NAD+ Signaling and Protective Deacetylation\" is one DisMech step with two parts; a quote names it if it names SIRT1 (sirtuin 1) activity, activation or SIRT1-mediated deacetylation. \"Type 2 Immune Response / Th2 Signaling\" is one DisMech step; a quote names it if it names the type 2 (Th2) immune response, Th2 cells or Th2 differentiation, or the type 2 cytokines (IL-4, IL-5, IL-13) or their signalling. SIRT1 activity lowers the type 2 response: it suppresses Th2 differentiation or type 2 cytokine (IL-4, IL-5, IL-13) production, or SIRT1 loss or inhibition raises them. The quote itself must name both ends (or a plain synonym) and say that the first lowers, suppresses, inhibits or protects against the second (or that losing or blocking the first raises the second), in asthma, an asthma model, or in general. Co-occurrence, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_type2ImmuneResponseTh2Signaling",
+    "text": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers type 2 immune response / th2 signaling",
+    "claim": ".effect s_sirt1MediatedNADSignalingAndProtectiveDeacetylation .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+   },
+   "need": 2
+  },
+  {
+   "id": "sirt1MediatedNADSignalingAndProtectiveDeacetylation__mucusOverproduction",
+   "agent": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",
+   "effect": "lowers",
+   "target": "Mucus Overproduction",
+   "meaning": "\"SIRT1-Mediated NAD+ Signaling and Protective Deacetylation\" is one DisMech step with two parts; a quote names it if it names SIRT1 (sirtuin 1) activity, activation or SIRT1-mediated deacetylation. SIRT1 activity lowers mucus overproduction: it suppresses goblet cell metaplasia, MUC5AC or mucin expression, or mucus hypersecretion (or SIRT1 loss raises them). The quote itself must name both ends (or a plain synonym) and say that the first lowers, suppresses, inhibits or protects against the second (or that losing or blocking the first raises the second), in asthma, an asthma model, or in general. Co-occurrence, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_mucusOverproduction",
+    "text": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers mucus overproduction",
+    "claim": ".effect s_sirt1MediatedNADSignalingAndProtectiveDeacetylation .neg (.process s_mucusOverproduction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "sirt1MediatedNADSignalingAndProtectiveDeacetylation__airwayRemodeling",
+   "agent": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",
+   "effect": "lowers",
+   "target": "Airway Remodeling",
+   "meaning": "\"SIRT1-Mediated NAD+ Signaling and Protective Deacetylation\" is one DisMech step with two parts; a quote names it if it names SIRT1 (sirtuin 1) activity, activation or SIRT1-mediated deacetylation. SIRT1 activity lowers airway remodelling: subepithelial fibrosis, collagen deposition, airway smooth muscle proliferation or TGF-beta/Smad-driven remodelling (or SIRT1 loss raises it). The quote itself must name both ends (or a plain synonym) and say that the first lowers, suppresses, inhibits or protects against the second (or that losing or blocking the first raises the second), in asthma, an asthma model, or in general. Co-occurrence, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_airwayRemodeling",
+    "text": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers airway remodeling",
+    "claim": ".effect s_sirt1MediatedNADSignalingAndProtectiveDeacetylation .neg (.process s_airwayRemodeling)"
+   },
+   "need": 2
+  },
+  {
+   "id": "sirt1MediatedNADSignalingAndProtectiveDeacetylation__bronchoconstriction",
+   "agent": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",
+   "effect": "lowers",
+   "target": "Bronchoconstriction",
+   "meaning": "\"SIRT1-Mediated NAD+ Signaling and Protective Deacetylation\" is one DisMech step with two parts; a quote names it if it names SIRT1 (sirtuin 1) activity, activation or SIRT1-mediated deacetylation. SIRT1 activity lowers bronchoconstriction or airway hyperresponsiveness (airway smooth muscle contraction or contractility), or SIRT1 loss raises it. The quote itself must name both ends (or a plain synonym) and say that the first lowers, suppresses, inhibits or protects against the second (or that losing or blocking the first raises the second), in asthma, an asthma model, or in general. Co-occurrence, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_bronchoconstriction",
+    "text": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers bronchoconstriction",
+    "claim": ".effect s_sirt1MediatedNADSignalingAndProtectiveDeacetylation .neg (.process s_bronchoconstriction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection__type2ImmuneResponseTh2Signaling",
+   "agent": "Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection",
+   "effect": "raises",
+   "target": "Type 2 Immune Response / Th2 Signaling",
+   "meaning": "\"Type 2 Immune Response / Th2 Signaling\" is one DisMech step; a quote names it if it names the type 2 (Th2) immune response, Th2 cells or Th2 differentiation, or the type 2 cytokines (IL-4, IL-5, IL-13) or their signalling. Reduced or absent club cell secretoglobin (CC16, CC10, CCSP, uteroglobin, SCGB1A1) raises the type 2 response (Th2 cytokines, Th2 cells, GATA3), or CC16 lowers it. The quote must name CC16 (or a synonym) and the type 2 response or Th2 cytokines. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in asthma, an asthma model, or in general. Co-occurrence, a list of asthma features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "15356574"
+   ],
+   "lean": {
+    "name": "st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_type2ImmuneResponseTh2Signaling",
+    "text": "reduced club cell secretoglobin (cc16/scgb1a1) anti-inflammatory protection raises type 2 immune response / th2 signaling",
+    "claim": ".effect s_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+   },
+   "need": 2
+  },
+  {
+   "id": "reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection__airwayRemodeling",
+   "agent": "Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection",
+   "effect": "raises",
+   "target": "Airway Remodeling",
+   "meaning": "Reduced or absent club cell secretoglobin (CC16, CC10, CCSP, uteroglobin, SCGB1A1) raises airway remodelling (collagen deposition, subepithelial fibrosis, smooth muscle thickening), or CC16 lowers it. The quote must name CC16 (or a synonym) and airway remodelling or one of its parts. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in asthma, an asthma model, or in general. Co-occurrence, a list of asthma features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "30543455"
+   ],
+   "lean": {
+    "name": "st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_airwayRemodeling",
+    "text": "reduced club cell secretoglobin (cc16/scgb1a1) anti-inflammatory protection raises airway remodeling",
+    "claim": ".effect s_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection .pos (.process s_airwayRemodeling)"
+   },
+   "need": 2
+  },
+  {
+   "id": "earlyLifeRhinovirusWheezingIllnessAndAsthmaInception__type2ImmuneResponseTh2Signaling",
+   "agent": "Early-Life Rhinovirus Wheezing Illness and Asthma Inception",
+   "effect": "raises",
+   "target": "Type 2 Immune Response / Th2 Signaling",
+   "meaning": "\"Early-Life Rhinovirus Wheezing Illness and Asthma Inception\" is one DisMech step; a quote names it if it names rhinovirus infection (or rhinovirus-induced wheezing illness), especially in early life or in asthma. \"Type 2 Immune Response / Th2 Signaling\" is one DisMech step; a quote names it if it names the type 2 (Th2) immune response, Th2 cells or Th2 differentiation, or the type 2 cytokines (IL-4, IL-5, IL-13) or their signalling. Rhinovirus infection drives or amplifies the type 2 response (type 2 cytokines, IL-33, IL-25 or TSLP-driven type 2 inflammation, Th2 cells or ILC2s). The quote must name rhinovirus and the type 2 or Th2 response (or type 2 cytokines). The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in asthma, an asthma model, or in general. Co-occurrence, a list of asthma features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception_type2ImmuneResponseTh2Signaling",
+    "text": "early-life rhinovirus wheezing illness and asthma inception raises type 2 immune response / th2 signaling",
+    "claim": ".effect s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+   },
+   "need": 2
+  },
+  {
+   "id": "houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling__airwayInflammation",
+   "agent": "House Dust Mite Allergen Protease-Induced Epithelial Oxidant Signaling",
+   "effect": "raises",
+   "target": "Airway Inflammation",
+   "meaning": "House dust mite allergen (its protease allergens such as Der p 1, or HDM exposure) acting on the airway epithelium (protease activity, oxidant or ROS signalling, epithelial barrier disruption) causes or initiates airway inflammation. The quote must name house dust mite (or its allergens) and airway inflammation (or allergic airway inflammation). The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in asthma, an asthma model, or in general. Co-occurrence, a list of asthma features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling_airwayInflammation",
+    "text": "house dust mite allergen protease-induced epithelial oxidant signaling raises airway inflammation",
+    "claim": ".effect s_houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling .pos (.phenotype s_airwayInflammation)"
+   },
+   "need": 2
+  }
+ ]
+}

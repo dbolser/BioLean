@@ -2,6 +2,15 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.8n: asthma's DisMech links signed and searched)
+
+- **Asthma: steps 0 of 10, symptoms 0 of 8, unchanged.** 7 of the 11 step-to-step links reach 2 papers (33 quotes kept
+  by Opus of 37 Haiku-sound), but none of the 11 step-to-symptom links does, so no derivation ends at a symptom.
+- **Papers list asthma's symptoms; they rarely tie one to a mechanism.** 31 quotes on symptom links, 2 sound: the
+  rest are "asthma is characterised by airway narrowing leading to wheeze, ... cough" sentences, which the checker
+  reads as about the disease as a whole. Two quotes go against mucus causing cough (mucus plugs often without cough).
+- **A protective DisMech step.** SIRT1 deacetylation "exerts protective effects", so its 4 links lower their
+  targets; `skeleton_links.py` had them as raises. Details in `docs/g3-joins.md`, "G3.8n".
 ## 2026-12-13 (G3.17l: one writer for gene join links)
 
 - **`scripts/diseases/gene_steps.py links <slug>` writes a disease's gene join links from curated GO placement.**

@@ -249,3 +249,27 @@ def test_render_step_chains(tmp_path: Path) -> None:
     # A new symptom link with no step before it is its own derivation.
     out, counts = render(stated(*steps), stated(*symptoms), [], ["M"], "N", "test", through={"c_t"})
     assert "def chain_c_t :=\n  lit c_t" in out and counts["step_chains"] == 1
+
+
+def test_render_step_chains_one_skeleton_file(tmp_path: Path) -> None:
+    # G3.8n: a DisMech skeleton's links file holds step and symptom links; without --symptoms its `p_` links end chains.
+    from render_step_chains import main
+
+    def link(name: str, claim: str, checklist: str = "") -> dict:
+        return {"id": name, "checklist": checklist, "lean": {"name": name, "claim": claim}}
+
+    sk, sks = tmp_path / "sk.json", tmp_path / "Sk.lean"
+    sk.write_text(json.dumps({"lean": {"namespace": "N"}, "links": [
+        link("a_b", ".effect s_a .neg (.process s_b)"), link("b_w", ".effect s_b .pos (.phenotype p_w)")]}), encoding="utf-8")
+    sks.write_text("def a_b : Statement where\ndef b_w : Statement where\n", encoding="utf-8")
+    jl, js = tmp_path / "j.json", tmp_path / "J.lean"
+    jl.write_text(json.dumps({"lean": {"namespace": "N"}, "links": [
+        link("d_a", ".effect d .neg (.phenotype s_a)", "treatments")]}), encoding="utf-8")
+    js.write_text("def d_a : Statement where\n", encoding="utf-8")
+    out = tmp_path / "C.lean"
+    assert main(["--steps", str(sk), str(sks), "--joins", str(jl), str(js), "--out", str(out), "--treatments"]) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "def chain_a_b_b_w :=\n  viaProcess (lit a_b) (lit b_w)" in text
+    assert "def chain_d_a_a_b_b_w :=" in text
+    assert "chain_a_b :=" not in text  # a step link alone ends at no symptom
+    assert text.count(f"import {'.'.join(sks.with_suffix('').parts)}") == 1

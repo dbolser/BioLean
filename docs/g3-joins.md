@@ -1803,3 +1803,62 @@ by reactive oxygen species metabolism, HIP1R and RAB29 by mitochondrion organiza
 vesicle endocytosis (`synapticVesicleCycle`); GPNMB, RIT2 and STK39 (step 7) and SH3GL2 (step 30) are on steps with
 no Lean entity. Coronary artery disease, Alzheimer's, colorectal cancer, MS and type 1 diabetes have no join
 links file yet: register one first (as G3.8c).
+## G3.8n: asthma, the DisMech links signed and searched
+
+**Steps 0 of 10 and symptoms 0 of 8, unchanged; asthma's lowest share stays 0.** 7 of the 11 step-to-step links now
+reach the 2-paper bar, but none of the 11 step-to-symptom links does, so no derivation ends at a checklist symptom yet.
+
+**Signs.** `skeleton_links.py asthma` wrote all 22 links as "raises". DisMech's "SIRT1-Mediated NAD+ Signaling and
+Protective Deacetylation" step is a protective function ("SIRT1 ... exerts protective effects in asthma"; each of its
+four downstream descriptions says it inhibits or suppresses the target), so it joins `NAMED_FOR_FUNCTION` and its 4
+links read "lowers". The other 18 raise. The chain-sign test treats such a root as lowering its symptoms. The
+default `meaning` now says "lowers" for a lowering link.
+
+**Compound names.** SIRT1, "Type 2 Immune Response / Th2 Signaling" and "Early-Life Rhinovirus Wheezing Illness and
+Asthma Inception" are named either part, as PR 122 did for Friedreich ataxia. All 22 meanings are hand-written
+(`data/evidence/asthma_links.json`); the 11 symptom meanings carry D5 (the quote names the symptom itself).
+
+**One links file.** DisMech gives asthma's symptom links, so steps and symptoms share `asthma_links.json` and
+`Asthma/Statements.lean`. `render_step_chains.py` without `--symptoms` takes the steps file's links to a `p_` entity
+as the chain ends.
+
+**Search.** Pending route, subagents only: Haiku queries, extraction and checker at 24 papers a link, Opus recheck of
+every Haiku-sound quote. 89 quotes from 69 papers; Haiku marked 37 sound, Opus kept 33 (4 turned down: the quote names
+eosinophils, mast cells or IL-17A, not airway inflammation; `skeleton/rejected.tsv`).
+
+| link | papers kept |
+|---|---|
+| type 2 response raises mucus overproduction | 6 |
+| type 2 response raises airway inflammation | 4 |
+| rhinovirus wheezing illness raises type 2 response | 4 |
+| reduced CC16 raises airway remodelling | 3 |
+| airway inflammation raises bronchoconstriction | 2 |
+| reduced CC16 raises type 2 response | 2 |
+| SIRT1 lowers airway remodelling | 2 |
+| SIRT1 lowers type 2 response; SIRT1 lowers bronchoconstriction | 1 each |
+| SIRT1 lowers mucus overproduction; house dust mite signalling raises airway inflammation | 0 |
+| bronchoconstriction raises chest tightness; raises (reduced) exercise tolerance | 1 each |
+| the other 9 symptom links | 0 |
+
+**Why the symptom links fail.** Papers state asthma's symptoms as a list beside its mechanism ("asthma is
+characterised by episodes of airway narrowing leading to ... wheeze, shortness of breath, chest tightness and cough",
+PMID 32317829), and the checker reads such a sentence as a statement about the disease as a whole, as its rules say.
+Of the 31 quotes on symptom links, Haiku called 2 sound; most of the rest were turned down as symptom lists, as
+another disease (COPD, bronchiolitis, tumour obstruction), or as a narrower sign (ventilatory muscle fatigue). Two
+quotes go against: mucus plugs often occur without cough (PMIDs 41713949, 42839791).
+
+**Ceiling.** Airway remodelling and beta2 agonist occupancy have no DisMech link to a symptom, so DisMech's links can
+cover at most 8 of 10 steps. 86 chain derivations are rendered (12 step chains, 34 gene chains, 40 treatment
+chains); they count once a symptom link holds 2 papers.
+
+    L=data/evidence/asthma; M=BioLean/Lib/Diseases/Asthma
+    uv run python scripts/diseases/skeleton_links.py asthma      # keeps hand-written meanings
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_links.json --out $L/skeleton \
+        --searcher-model haiku --checker-model haiku --batch 4 --max-papers 24 --link-workers 5 \
+        --rejected $L/skeleton/rejected.tsv --pending FILE --lean $M/Statements.lean
+    # $L/skeleton-opus/haiku-sound.tsv = the sound rows of $L/skeleton/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_links.json \
+        --quotes $L/skeleton-opus/haiku-sound.tsv --out $L/skeleton-opus --checker-model opus --pending FILE
+    # Opus turn-downs go to $L/skeleton/rejected.tsv; rerun the search (cached) so Statements.lean drops them
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/Statements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
