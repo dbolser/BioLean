@@ -83,8 +83,8 @@ def st_oxidativeStress_adrenomyeloneuropathySpinalCordAxonopathy : Statement whe
 
 def st_astrocyteMetabolicAndInflammatoryDysfunction_bloodBrainBarrierDysfunction : Statement where
   id := "st_astrocyteMetabolicAndInflammatoryDysfunction_bloodBrainBarrierDysfunction"
-  text := "astrocyte metabolic and inflammatory dysfunction lowers extracellular matrix organization"
-  claim := .effect s_astrocyteMetabolicAndInflammatoryDysfunction .neg (.process s_bloodBrainBarrierDysfunction)
+  text := "astrocyte metabolic and inflammatory dysfunction raises blood-brain barrier dysfunction"
+  claim := .effect s_astrocyteMetabolicAndInflammatoryDysfunction .pos (.phenotype s_bloodBrainBarrierDysfunction)
   evidence := [
     { pmid := 40428412, year := 2025, kind := .review, polarity := .supports, note := "In response to multiple environmental stimuli, including those produced by microglia, astrocytes release a broad range of pro-inflammatory molecules, including chemokines (e.g., CCL2, CXC3L1, CXCL1) and cytokines (e.g., interferon-gamma (IFN-γ), IL-12, TNF, IL-10, and TGF-β). Those molecules open the BBB [410], attract inflammatory cells [347,411], and support immune cell invasion into the CNS or entry of molecules that exert suppressive effects [411]." },
     { pmid := 41704776, year := 2026, kind := .review, polarity := .supports, note := "These molecular patterns cause astroglia proliferation, activation (astrogliosis), and dysfunction, leading to endothelial cell injury, BBB disruption, macrophage infiltration, and consequent neuronal death." },

@@ -62,9 +62,12 @@ cystinosis and Friedreich ataxia (91 steps, 359 links; per disease in `skeletons
 1. **Step.** Exactly one term across `biological_processes`, `pathways`, `molecular_functions`
    and `chemical_entities`: the step is that term, placed in its cell type and site when DisMech
    gives exactly one of each (`Entity.inCtx`). Otherwise a local id, `BIOLEAN:<disease>.<step>`,
-   of kind phenotype (as program 12 did for basal ganglia circuit dysfunction). Every term
-   DisMech gives, with its modifier (`DECREASED`, `INCREASED`), stays on the step as an annotation.
-   The modifiers are a hint for the signs.
+   of kind phenotype (as program 12 did for basal ganglia circuit dysfunction). A local id too when
+   the one term is marked only `DYSREGULATED` or `ABNORMAL` (grounding `.undirectedTerm`): that says the
+   process is disordered, not which way it moves, so the step is not the process ("Blood-brain barrier
+   dysfunction" is not extracellular matrix organization; PR 132 review). Every term DisMech gives, with
+   its modifier (`DECREASED`, `INCREASED`, ...), stays on the step as an annotation. The modifiers are a
+   hint for the signs.
 2. **Link.** `UnsignedLink`: agent, target, DisMech's link type, candidates. `link.signed s` gives
    the claim once a sign is chosen; `link.statement s text evidence` gives a statement from checked
    evidence. Proved: with no evidence the opinion is vacuous, whatever DisMech cites.

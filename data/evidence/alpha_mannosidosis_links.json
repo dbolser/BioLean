@@ -66,8 +66,8 @@
    ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_neurodevelopmentalAndMotorImpairment",
-    "text": "glycoprotein catabolic process raises central nervous system development",
-    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .pos (.process s_neurodevelopmentalAndMotorImpairment)"
+    "text": "glycoprotein catabolic process lowers neurodevelopmental and motor impairment",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype s_neurodevelopmentalAndMotorImpairment)"
    },
    "need": 1
   },
@@ -98,8 +98,8 @@
    ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_skeletalAndCraniofacialStorageManifestations",
-    "text": "glycoprotein catabolic process raises skeletal system development",
-    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .pos (.process s_skeletalAndCraniofacialStorageManifestations)"
+    "text": "glycoprotein catabolic process lowers skeletal and craniofacial storage manifestations",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype s_skeletalAndCraniofacialStorageManifestations)"
    },
    "need": 1
   },
@@ -314,8 +314,8 @@
    ],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_intellectualDisability",
-    "text": "central nervous system development lowers intellectual disability",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_intellectualDisability)"
+    "text": "neurodevelopmental and motor impairment raises intellectual disability",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_intellectualDisability)"
    },
    "need": 1
   },
@@ -328,8 +328,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_globalDevelopmentalDelay",
-    "text": "central nervous system development lowers global developmental delay",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_globalDevelopmentalDelay)"
+    "text": "neurodevelopmental and motor impairment raises global developmental delay",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_globalDevelopmentalDelay)"
    },
    "need": 1
   },
@@ -342,8 +342,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_hypotonia",
-    "text": "central nervous system development lowers hypotonia",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_hypotonia)"
+    "text": "neurodevelopmental and motor impairment raises hypotonia",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_hypotonia)"
    },
    "need": 1
   },
@@ -356,8 +356,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_atypicalBehavior",
-    "text": "central nervous system development lowers atypical behavior",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_atypicalBehavior)"
+    "text": "neurodevelopmental and motor impairment raises atypical behavior",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_atypicalBehavior)"
    },
    "need": 1
   },
@@ -370,8 +370,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_hallucinations",
-    "text": "central nervous system development lowers hallucinations",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_hallucinations)"
+    "text": "neurodevelopmental and motor impairment raises hallucinations",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_hallucinations)"
    },
    "need": 1
   },
@@ -384,8 +384,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_increasedIntracranialPressure",
-    "text": "central nervous system development lowers increased intracranial pressure",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_increasedIntracranialPressure)"
+    "text": "neurodevelopmental and motor impairment raises increased intracranial pressure",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_increasedIntracranialPressure)"
    },
    "need": 1
   },
@@ -398,8 +398,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormIntellectualDisability",
-    "text": "central nervous system development lowers intellectual disability",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormIntellectualDisability)"
+    "text": "neurodevelopmental and motor impairment raises intellectual disability",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_infantileFormIntellectualDisability)"
    },
    "need": 1
   },
@@ -412,8 +412,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormHypotonia",
-    "text": "central nervous system development lowers hypotonia",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormHypotonia)"
+    "text": "neurodevelopmental and motor impairment raises hypotonia",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_infantileFormHypotonia)"
    },
    "need": 1
   },
@@ -426,8 +426,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormShortAttentionSpan",
-    "text": "central nervous system development lowers short attention span",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormShortAttentionSpan)"
+    "text": "neurodevelopmental and motor impairment raises short attention span",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_infantileFormShortAttentionSpan)"
    },
    "need": 1
   },
@@ -440,8 +440,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormDelayedSpeechAndLanguageDevelopment",
-    "text": "central nervous system development lowers delayed speech and language development",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormDelayedSpeechAndLanguageDevelopment)"
+    "text": "neurodevelopmental and motor impairment raises delayed speech and language development",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_infantileFormDelayedSpeechAndLanguageDevelopment)"
    },
    "need": 1
   },
@@ -454,8 +454,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_ataxiaInAlphaMannosidosisSubtypes",
-    "text": "central nervous system development lowers ataxia",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_ataxiaInAlphaMannosidosisSubtypes)"
+    "text": "neurodevelopmental and motor impairment raises ataxia",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_ataxiaInAlphaMannosidosisSubtypes)"
    },
    "need": 1
   },
@@ -468,8 +468,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormMildIntellectualDisability",
-    "text": "central nervous system development lowers mild intellectual disability",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormMildIntellectualDisability)"
+    "text": "neurodevelopmental and motor impairment raises mild intellectual disability",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_infantileFormMildIntellectualDisability)"
    },
    "need": 1
   },
@@ -482,8 +482,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_adultFormMildIntellectualDisability",
-    "text": "central nervous system development lowers mild intellectual disability",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_adultFormMildIntellectualDisability)"
+    "text": "neurodevelopmental and motor impairment raises mild intellectual disability",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_adultFormMildIntellectualDisability)"
    },
    "need": 1
   },
@@ -496,8 +496,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormMotorDelay",
-    "text": "central nervous system development lowers motor delay",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormMotorDelay)"
+    "text": "neurodevelopmental and motor impairment raises motor delay",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_infantileFormMotorDelay)"
    },
    "need": 1
   },
@@ -510,8 +510,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormSpecificLearningDisability",
-    "text": "central nervous system development lowers specific learning disability",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormSpecificLearningDisability)"
+    "text": "neurodevelopmental and motor impairment raises specific learning disability",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_infantileFormSpecificLearningDisability)"
    },
    "need": 1
   },
@@ -524,8 +524,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormMyopathy",
-    "text": "central nervous system development lowers myopathy",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormMyopathy)"
+    "text": "neurodevelopmental and motor impairment raises myopathy",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_infantileFormMyopathy)"
    },
    "need": 1
   },
@@ -538,8 +538,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_astheniaInAlphaMannosidosisSubtypes",
-    "text": "central nervous system development lowers asthenia",
-    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_astheniaInAlphaMannosidosisSubtypes)"
+    "text": "neurodevelopmental and motor impairment raises asthenia",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_astheniaInAlphaMannosidosisSubtypes)"
    },
    "need": 1
   },
@@ -682,8 +682,8 @@
    ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_coarseFacialFeatures",
-    "text": "skeletal system development lowers coarse facial features",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_coarseFacialFeatures)"
+    "text": "skeletal and craniofacial storage manifestations raises coarse facial features",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_coarseFacialFeatures)"
    },
    "need": 1
   },
@@ -696,8 +696,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_skeletalDysplasia",
-    "text": "skeletal system development lowers skeletal dysplasia",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_skeletalDysplasia)"
+    "text": "skeletal and craniofacial storage manifestations raises skeletal dysplasia",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_skeletalDysplasia)"
    },
    "need": 1
   },
@@ -712,8 +712,8 @@
    ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_scoliosis",
-    "text": "skeletal system development lowers scoliosis",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_scoliosis)"
+    "text": "skeletal and craniofacial storage manifestations raises scoliosis",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_scoliosis)"
    },
    "need": 1
   },
@@ -726,8 +726,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_macroglossia",
-    "text": "skeletal system development lowers macroglossia",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_macroglossia)"
+    "text": "skeletal and craniofacial storage manifestations raises macroglossia",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_macroglossia)"
    },
    "need": 1
   },
@@ -740,8 +740,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_narrowPalate",
-    "text": "skeletal system development lowers narrow palate",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_narrowPalate)"
+    "text": "skeletal and craniofacial storage manifestations raises narrow palate",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_narrowPalate)"
    },
    "need": 1
   },
@@ -754,8 +754,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_gingivalOvergrowth",
-    "text": "skeletal system development lowers gingival overgrowth",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_gingivalOvergrowth)"
+    "text": "skeletal and craniofacial storage manifestations raises gingival overgrowth",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_gingivalOvergrowth)"
    },
    "need": 1
   },
@@ -768,8 +768,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_macrocephaly",
-    "text": "skeletal system development lowers macrocephaly",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_macrocephaly)"
+    "text": "skeletal and craniofacial storage manifestations raises macrocephaly",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_macrocephaly)"
    },
    "need": 1
   },
@@ -782,8 +782,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_mandibularPrognathia",
-    "text": "skeletal system development lowers mandibular prognathia",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_mandibularPrognathia)"
+    "text": "skeletal and craniofacial storage manifestations raises mandibular prognathia",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_mandibularPrognathia)"
    },
    "need": 1
   },
@@ -796,8 +796,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_hypertelorism",
-    "text": "skeletal system development lowers hypertelorism",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_hypertelorism)"
+    "text": "skeletal and craniofacial storage manifestations raises hypertelorism",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_hypertelorism)"
    },
    "need": 1
   },
@@ -810,8 +810,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_prominentSupraorbitalRidges",
-    "text": "skeletal system development lowers prominent supraorbital ridges",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_prominentSupraorbitalRidges)"
+    "text": "skeletal and craniofacial storage manifestations raises prominent supraorbital ridges",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_prominentSupraorbitalRidges)"
    },
    "need": 1
   },
@@ -824,8 +824,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_macrotia",
-    "text": "skeletal system development lowers macrotia",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_macrotia)"
+    "text": "skeletal and craniofacial storage manifestations raises macrotia",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_macrotia)"
    },
    "need": 1
   },
@@ -838,8 +838,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_shortNeck",
-    "text": "skeletal system development lowers short neck",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_shortNeck)"
+    "text": "skeletal and craniofacial storage manifestations raises short neck",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_shortNeck)"
    },
    "need": 1
   },
@@ -852,8 +852,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_widelySpacedTeeth",
-    "text": "skeletal system development lowers widely spaced teeth",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_widelySpacedTeeth)"
+    "text": "skeletal and craniofacial storage manifestations raises widely spaced teeth",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_widelySpacedTeeth)"
    },
    "need": 1
   },
@@ -866,8 +866,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_dentalMalocclusion",
-    "text": "skeletal system development lowers dental malocclusion",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_dentalMalocclusion)"
+    "text": "skeletal and craniofacial storage manifestations raises dental malocclusion",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_dentalMalocclusion)"
    },
    "need": 1
   },
@@ -880,8 +880,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_arthritis",
-    "text": "skeletal system development lowers arthritis",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_arthritis)"
+    "text": "skeletal and craniofacial storage manifestations raises arthritis",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_arthritis)"
    },
    "need": 1
   },
@@ -894,8 +894,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_hipDysplasia",
-    "text": "skeletal system development lowers hip dysplasia",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_hipDysplasia)"
+    "text": "skeletal and craniofacial storage manifestations raises hip dysplasia",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_hipDysplasia)"
    },
    "need": 1
   },
@@ -908,8 +908,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_delayedSkeletalMaturation",
-    "text": "skeletal system development lowers delayed skeletal maturation",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_delayedSkeletalMaturation)"
+    "text": "skeletal and craniofacial storage manifestations raises delayed skeletal maturation",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_delayedSkeletalMaturation)"
    },
    "need": 1
   },
@@ -922,8 +922,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_kyphosis",
-    "text": "skeletal system development lowers kyphosis",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_kyphosis)"
+    "text": "skeletal and craniofacial storage manifestations raises kyphosis",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_kyphosis)"
    },
    "need": 1
   },
@@ -936,8 +936,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_craniofacialHyperostosis",
-    "text": "skeletal system development lowers craniofacial hyperostosis",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_craniofacialHyperostosis)"
+    "text": "skeletal and craniofacial storage manifestations raises craniofacial hyperostosis",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_craniofacialHyperostosis)"
    },
    "need": 1
   },
@@ -950,8 +950,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_depressedNasalBridge",
-    "text": "skeletal system development lowers depressed nasal bridge",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_depressedNasalBridge)"
+    "text": "skeletal and craniofacial storage manifestations raises depressed nasal bridge",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_depressedNasalBridge)"
    },
    "need": 1
   },
@@ -964,8 +964,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_bowingOfTheLongBones",
-    "text": "skeletal system development lowers bowing of the long bones",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_bowingOfTheLongBones)"
+    "text": "skeletal and craniofacial storage manifestations raises bowing of the long bones",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_bowingOfTheLongBones)"
    },
    "need": 1
   },
@@ -978,8 +978,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_hypoplasticInferiorIlia",
-    "text": "skeletal system development lowers hypoplastic inferior ilia",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_hypoplasticInferiorIlia)"
+    "text": "skeletal and craniofacial storage manifestations raises hypoplastic inferior ilia",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_hypoplasticInferiorIlia)"
    },
    "need": 1
   },
@@ -992,8 +992,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_openBite",
-    "text": "skeletal system development lowers open bite",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_openBite)"
+    "text": "skeletal and craniofacial storage manifestations raises open bite",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_openBite)"
    },
    "need": 1
   },
@@ -1006,8 +1006,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_avascularNecrosis",
-    "text": "skeletal system development lowers avascular necrosis",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_avascularNecrosis)"
+    "text": "skeletal and craniofacial storage manifestations raises avascular necrosis",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_avascularNecrosis)"
    },
    "need": 1
   },
@@ -1020,8 +1020,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_abnormalityOfTheHelix",
-    "text": "skeletal system development lowers abnormal helix morphology",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_abnormalityOfTheHelix)"
+    "text": "skeletal and craniofacial storage manifestations raises abnormal helix morphology",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_abnormalityOfTheHelix)"
    },
    "need": 1
   },
@@ -1034,8 +1034,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_synostosisOfJoints",
-    "text": "skeletal system development lowers synostosis of joints",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_synostosisOfJoints)"
+    "text": "skeletal and craniofacial storage manifestations raises synostosis of joints",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_synostosisOfJoints)"
    },
    "need": 1
   },
@@ -1048,8 +1048,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormCoarseFacialFeatures",
-    "text": "skeletal system development lowers coarse facial features",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_infantileFormCoarseFacialFeatures)"
+    "text": "skeletal and craniofacial storage manifestations raises coarse facial features",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_infantileFormCoarseFacialFeatures)"
    },
    "need": 1
   },
@@ -1062,8 +1062,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormHypertelorism",
-    "text": "skeletal system development lowers hypertelorism",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_infantileFormHypertelorism)"
+    "text": "skeletal and craniofacial storage manifestations raises hypertelorism",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_infantileFormHypertelorism)"
    },
    "need": 1
   },
@@ -1076,8 +1076,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormDysostosisMultiplex",
-    "text": "skeletal system development lowers dysostosis multiplex",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_infantileFormDysostosisMultiplex)"
+    "text": "skeletal and craniofacial storage manifestations raises dysostosis multiplex",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_infantileFormDysostosisMultiplex)"
    },
    "need": 1
   },
@@ -1090,8 +1090,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormFacialShapeDeformation",
-    "text": "skeletal system development lowers facial shape deformation",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_infantileFormFacialShapeDeformation)"
+    "text": "skeletal and craniofacial storage manifestations raises facial shape deformation",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_infantileFormFacialShapeDeformation)"
    },
    "need": 1
   },
@@ -1104,8 +1104,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormAbnormalSkeletalMorphology",
-    "text": "skeletal system development lowers abnormal skeletal morphology",
-    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_infantileFormAbnormalSkeletalMorphology)"
+    "text": "skeletal and craniofacial storage manifestations raises abnormal skeletal morphology",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_infantileFormAbnormalSkeletalMorphology)"
    },
    "need": 1
   }

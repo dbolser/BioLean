@@ -1,5 +1,5 @@
 {
-  "_about": "G3.8c: one link per type 2 diabetes checklist treatment, joining the drug to the step it acts on. The step and sign come from ChEMBL's mechanism of action (data/diseases/joins/type_2_diabetes_treatment_mechanisms.tsv), with G3.12's target-to-step join (chembl_target_steps.tsv) as a start; docs/g3-joins.md, 'G3.8c: type 2 diabetes', says where the pick differs. A step's Lean entity is the normal process DisMech grounds it on, so the sign follows that process (insulin secretion, insulin receptor signalling, glucose homeostasis raised; gluconeogenesis lowered). Tolbutamide, chlorpropamide and tolazamide left the checklist under D6 (DailyMed label only), so their links went. Not linked (no type 2 diabetes step: the indication is a complication, a lipid or a supplement): biotin, cyanocobalamin, fenofibrate, fenofibric acid, finerenone, folic acid, irbesartan, omega-3-acid ethyl esters, pyridoxine, ticagrelor, tyrosine. Gene link (1): GCK, the only checklist gene, on beta-cell insulin secretion (step 5), by G3.8's sign convention (the statement is about the gene's normal product). G3.17a adds 35 gene links: the checklist genes whose curated (non-IEA) GO annotation places them on a step (data/diseases/joins/gene_steps.tsv), one step each, seeded with the annotations' PMIDs; the sign is the gene's normal product on the step's normal process. Not linked (GO placement says nothing about the step): BEND3, GO places it on step 10 by its own homo-oligomerization; the step is islet amyloid polypeptide oligomerization; HCN1, its own homotetramerization (an ion channel), not islet amyloid polypeptide oligomerization (step 10); SLC1A2, its own homotrimerization (a glutamate transporter), not islet amyloid polypeptide oligomerization (step 10); TTN, titin's positive regulation of cAMP/PKA signalling is in heart muscle, not the incretin axis (step 11); AKAP6, mAKAP anchors PKA in heart and muscle; its cAMP/PKA annotation is by sequence similarity only, no beta-cell or incretin role; ZNF236, IEP only: its expression responds to glucose, which does not say it changes glucose homeostasis (step 12); TFAP2B, its IMP for regulation of insulin secretion rests on genetic association with type 2 diabetes and insulin resistance (PMIDs 15940393, 19325541), no direction for any step.",
+  "_about": "G3.8c: one link per type 2 diabetes checklist treatment, joining the drug to the step it acts on. The step and sign come from ChEMBL's mechanism of action (data/diseases/joins/type_2_diabetes_treatment_mechanisms.tsv), with G3.12's target-to-step join (chembl_target_steps.tsv) as a start; docs/g3-joins.md, 'G3.8c: type 2 diabetes', says where the pick differs. A step's Lean entity is the normal process DisMech grounds it on, so the sign follows that process (insulin secretion, insulin receptor signalling raised; gluconeogenesis lowered). Chronic Hyperglycemia (step 12) is the exception: DisMech marks its one GO term, glucose homeostasis, only ABNORMAL, so its entity is the step itself (a local phenotype) and drugs lower it; its links were glucose homeostasis raised until the undirected-term fix, with the same quotes. Tolbutamide, chlorpropamide and tolazamide left the checklist under D6 (DailyMed label only), so their links went. Not linked (no type 2 diabetes step: the indication is a complication, a lipid or a supplement): biotin, cyanocobalamin, fenofibrate, fenofibric acid, finerenone, folic acid, irbesartan, omega-3-acid ethyl esters, pyridoxine, ticagrelor, tyrosine. Gene link (1): GCK, the only checklist gene, on beta-cell insulin secretion (step 5), by G3.8's sign convention (the statement is about the gene's normal product). G3.17a adds 35 gene links: the checklist genes whose curated (non-IEA) GO annotation places them on a step (data/diseases/joins/gene_steps.tsv), one step each, seeded with the annotations' PMIDs; the sign is the gene's normal product on the step's normal process. Not linked (GO placement says nothing about the step): BEND3, GO places it on step 10 by its own homo-oligomerization; the step is islet amyloid polypeptide oligomerization; HCN1, its own homotetramerization (an ion channel), not islet amyloid polypeptide oligomerization (step 10); SLC1A2, its own homotrimerization (a glutamate transporter), not islet amyloid polypeptide oligomerization (step 10); TTN, titin's positive regulation of cAMP/PKA signalling is in heart muscle, not the incretin axis (step 11); AKAP6, mAKAP anchors PKA in heart and muscle; its cAMP/PKA annotation is by sequence similarity only, no beta-cell or incretin role; ZNF236, IEP only: its expression responds to glucose, which does not say it changes glucose homeostasis (step 12); TFAP2B, its IMP for regulation of insulin secretion rests on genetic association with type 2 diabetes and insulin resistance (PMIDs 15940393, 19325541), no direction for any step.",
   "context": "type 2 diabetes",
   "lean": {
     "imports": [
@@ -329,8 +329,8 @@
       "meaning": "The drug lowers raised blood glucose in type 2 diabetes by inhibiting the sodium-glucose cotransporter 2 (SGLT2) in the kidney, so that more glucose leaves in the urine. The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or raises urinary glucose excretion. A quote that only names its class, or reports only weight, blood pressure, heart or kidney outcomes, is not the link.",
       "lean": {
         "name": "drug_ertugliflozin_glucoseHomeostasis",
-        "text": "ertugliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)",
-        "claim": ".effect ertugliflozin .pos (.process s_chronicHyperglycemia)"
+        "text": "ertugliflozin lowers chronic hyperglycemia",
+        "claim": ".effect ertugliflozin .neg (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -347,8 +347,8 @@
       "meaning": "The drug lowers raised blood glucose in type 2 diabetes by inhibiting the sodium-glucose cotransporter 2 (SGLT2) in the kidney, so that more glucose leaves in the urine. The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or raises urinary glucose excretion. A quote that only names its class, or reports only weight, blood pressure, heart or kidney outcomes, is not the link.",
       "lean": {
         "name": "drug_bexagliflozin_glucoseHomeostasis",
-        "text": "bexagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)",
-        "claim": ".effect bexagliflozin .pos (.process s_chronicHyperglycemia)"
+        "text": "bexagliflozin lowers chronic hyperglycemia",
+        "claim": ".effect bexagliflozin .neg (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -365,8 +365,8 @@
       "meaning": "The drug lowers raised blood glucose in type 2 diabetes by inhibiting the sodium-glucose cotransporter 2 (SGLT2) in the kidney, so that more glucose leaves in the urine. The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or raises urinary glucose excretion. A quote that only names its class, or reports only weight, blood pressure, heart or kidney outcomes, is not the link.",
       "lean": {
         "name": "drug_canagliflozin_glucoseHomeostasis",
-        "text": "canagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)",
-        "claim": ".effect canagliflozin .pos (.process s_chronicHyperglycemia)"
+        "text": "canagliflozin lowers chronic hyperglycemia",
+        "claim": ".effect canagliflozin .neg (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -383,8 +383,8 @@
       "meaning": "The drug lowers raised blood glucose in type 2 diabetes by inhibiting the sodium-glucose cotransporter 2 (SGLT2) in the kidney, so that more glucose leaves in the urine. The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or raises urinary glucose excretion. A quote that only names its class, or reports only weight, blood pressure, heart or kidney outcomes, is not the link.",
       "lean": {
         "name": "drug_empagliflozin_glucoseHomeostasis",
-        "text": "empagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)",
-        "claim": ".effect empagliflozin .pos (.process s_chronicHyperglycemia)"
+        "text": "empagliflozin lowers chronic hyperglycemia",
+        "claim": ".effect empagliflozin .neg (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -401,8 +401,8 @@
       "meaning": "The drug lowers raised blood glucose in type 2 diabetes by inhibiting the sodium-glucose cotransporter 2 (SGLT2) in the kidney, so that more glucose leaves in the urine. The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or raises urinary glucose excretion. A quote that only names its class, or reports only weight, blood pressure, heart or kidney outcomes, is not the link.",
       "lean": {
         "name": "drug_dapagliflozin_glucoseHomeostasis",
-        "text": "dapagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)",
-        "claim": ".effect dapagliflozin .pos (.process s_chronicHyperglycemia)"
+        "text": "dapagliflozin lowers chronic hyperglycemia",
+        "claim": ".effect dapagliflozin .neg (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -419,8 +419,8 @@
       "meaning": "The drug lowers raised blood glucose in type 2 diabetes by inhibiting the sodium-glucose cotransporter 2 (SGLT2) in the kidney, so that more glucose leaves in the urine. The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or raises urinary glucose excretion. A quote that only names its class, or reports only weight, blood pressure, heart or kidney outcomes, is not the link.",
       "lean": {
         "name": "drug_sotagliflozin_glucoseHomeostasis",
-        "text": "sotagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)",
-        "claim": ".effect sotagliflozin .pos (.process s_chronicHyperglycemia)"
+        "text": "sotagliflozin lowers chronic hyperglycemia",
+        "claim": ".effect sotagliflozin .neg (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -437,8 +437,8 @@
       "meaning": "The drug lowers raised blood glucose, above all after meals, by inhibiting intestinal alpha-glucosidases (and, for acarbose, pancreatic alpha-amylase), which delays the digestion of carbohydrate. The quote itself must name the drug and say that it lowers blood glucose (post-meal or fasting glucose, or HbA1c) or delays carbohydrate digestion or glucose absorption. A quote that only names its class, or reports only side effects or cardiovascular outcomes, is not the link.",
       "lean": {
         "name": "drug_acarbose_glucoseHomeostasis",
-        "text": "acarbose improves glucose homeostasis (lowers chronic hyperglycaemia)",
-        "claim": ".effect acarbose .pos (.process s_chronicHyperglycemia)"
+        "text": "acarbose lowers chronic hyperglycemia",
+        "claim": ".effect acarbose .neg (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -455,8 +455,8 @@
       "meaning": "The drug lowers raised blood glucose, above all after meals, by inhibiting intestinal alpha-glucosidases (and, for acarbose, pancreatic alpha-amylase), which delays the digestion of carbohydrate. The quote itself must name the drug and say that it lowers blood glucose (post-meal or fasting glucose, or HbA1c) or delays carbohydrate digestion or glucose absorption. A quote that only names its class, or reports only side effects or cardiovascular outcomes, is not the link.",
       "lean": {
         "name": "drug_miglitol_glucoseHomeostasis",
-        "text": "miglitol improves glucose homeostasis (lowers chronic hyperglycaemia)",
-        "claim": ".effect miglitol .pos (.process s_chronicHyperglycemia)"
+        "text": "miglitol lowers chronic hyperglycemia",
+        "claim": ".effect miglitol .neg (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -599,8 +599,8 @@
       "meaning": "The drug lowers raised blood glucose in type 2 diabetes (bromocriptine as a quick-release central dopamine D2 agonist; colesevelam as a bile acid sequestrant). The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or improves glycaemic control in people with type 2 diabetes or prediabetes. A quote about its use in another condition only (Parkinson's disease, prolactinoma, high cholesterol) is not the link.",
       "lean": {
         "name": "drug_bromocriptine_glucoseHomeostasis",
-        "text": "bromocriptine improves glucose homeostasis (lowers chronic hyperglycaemia)",
-        "claim": ".effect bromocriptine .pos (.process s_chronicHyperglycemia)"
+        "text": "bromocriptine lowers chronic hyperglycemia",
+        "claim": ".effect bromocriptine .neg (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -617,8 +617,8 @@
       "meaning": "The drug lowers raised blood glucose in type 2 diabetes (bromocriptine as a quick-release central dopamine D2 agonist; colesevelam as a bile acid sequestrant). The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or improves glycaemic control in people with type 2 diabetes or prediabetes. A quote about its use in another condition only (Parkinson's disease, prolactinoma, high cholesterol) is not the link.",
       "lean": {
         "name": "drug_colesevelam_glucoseHomeostasis",
-        "text": "colesevelam improves glucose homeostasis (lowers chronic hyperglycaemia)",
-        "claim": ".effect colesevelam .pos (.process s_chronicHyperglycemia)"
+        "text": "colesevelam lowers chronic hyperglycemia",
+        "claim": ".effect colesevelam .neg (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -761,8 +761,8 @@
       "meaning": "FGFR4 is the liver receptor for FGF15/FGF19; its signalling promotes hepatic glycogen synthesis and suppresses gluconeogenesis after meals. Loss of FGFR4 (knockout, knockdown, blocking antibody) that worsens glucose tolerance, or FGFR4 activation that improves it, counts. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
       "lean": {
         "name": "gene_FGFR4_glucoseHomeostasis",
-        "text": "FGFR4 raises glucose homeostasis",
-        "claim": ".effect g_fgfr4 .pos (.process s_chronicHyperglycemia)"
+        "text": "FGFR4 lowers chronic hyperglycemia",
+        "claim": ".effect g_fgfr4 .neg (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -777,8 +777,8 @@
       "meaning": "GCKR binds and inhibits hepatic glucokinase, holding it in the nucleus during fasting, so it lowers hepatic glucose uptake. The common loss-of-function variant P446L, which weakens this inhibition, raises hepatic glucose phosphorylation and lowers fasting glucose. Evidence that loss of GCKR lowers blood glucose counts for the link; evidence that loss of GCKR worsens glucose tolerance counts against. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
       "lean": {
         "name": "gene_GCKR_glucoseHomeostasis",
-        "text": "GCKR lowers glucose homeostasis",
-        "claim": ".effect g_gckr .neg (.process s_chronicHyperglycemia)"
+        "text": "GCKR raises chronic hyperglycemia",
+        "claim": ".effect g_gckr .pos (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -994,8 +994,8 @@
       "meaning": "The leptin receptor carries leptin's signal that lowers blood glucose and improves insulin sensitivity; LEPR loss (db/db mice, LEPR-deficient humans, tissue knockouts) causes hyperglycaemia or glucose intolerance. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
       "lean": {
         "name": "gene_LEPR_glucoseHomeostasis",
-        "text": "LEPR raises glucose homeostasis",
-        "claim": ".effect g_lepr .pos (.process s_chronicHyperglycemia)"
+        "text": "LEPR lowers chronic hyperglycemia",
+        "claim": ".effect g_lepr .neg (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -1054,8 +1054,8 @@
       "meaning": "NKX6-1 is the beta-cell transcription factor that keeps beta-cell identity and glucose-stimulated insulin secretion; its loss in beta cells causes hyperglycaemia or diabetes. The quote must say that NKX6-1 loss or gain changes blood glucose, glucose tolerance or insulin secretion in response to glucose. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
       "lean": {
         "name": "gene_NKX61_glucoseHomeostasis",
-        "text": "NKX6-1 raises glucose homeostasis",
-        "claim": ".effect g_nkx61 .pos (.process s_chronicHyperglycemia)"
+        "text": "NKX6-1 lowers chronic hyperglycemia",
+        "claim": ".effect g_nkx61 .neg (.phenotype s_chronicHyperglycemia)"
       }
     },
     {
@@ -1138,8 +1138,8 @@
       "meaning": "PPAR-gamma drives adipocyte differentiation and insulin sensitivity; dominant-negative PPARG variants cause severe insulin resistance and diabetes, and tissue knockouts cause glucose intolerance. A quote about thiazolidinediones counts only if it says they act through PPAR-gamma to improve glucose control. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
       "lean": {
         "name": "gene_PPARG_glucoseHomeostasis",
-        "text": "PPARG raises glucose homeostasis",
-        "claim": ".effect g_pparg .pos (.process s_chronicHyperglycemia)"
+        "text": "PPARG lowers chronic hyperglycemia",
+        "claim": ".effect g_pparg .neg (.phenotype s_chronicHyperglycemia)"
       },
       "seed_pmids": [
         "10622252"
@@ -1253,8 +1253,8 @@
       "meaning": "Wolframin (WFS1) protects beta cells from endoplasmic reticulum stress; WFS1 loss (Wolfram syndrome, knockout) causes beta-cell loss, hyperglycaemia and diabetes. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
       "lean": {
         "name": "gene_WFS1_glucoseHomeostasis",
-        "text": "WFS1 raises glucose homeostasis",
-        "claim": ".effect g_wfs1 .pos (.process s_chronicHyperglycemia)"
+        "text": "WFS1 lowers chronic hyperglycemia",
+        "claim": ".effect g_wfs1 .neg (.phenotype s_chronicHyperglycemia)"
       },
       "seed_pmids": [
         "9817917"

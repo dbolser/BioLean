@@ -149,16 +149,16 @@ def drug_alogliptin_incretinAxis : Statement where
 
 def drug_ertugliflozin_glucoseHomeostasis : Statement where
   id := "drug_ertugliflozin_glucoseHomeostasis"
-  text := "ertugliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)"
-  claim := .effect ertugliflozin .pos (.process s_chronicHyperglycemia)
+  text := "ertugliflozin lowers chronic hyperglycemia"
+  claim := .effect ertugliflozin .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 42597194, year := 2026, kind := .observational, polarity := .supports, note := "Consistent with current clinical management guidelines for Alström syndrome, ertugliflozin demonstrated clinically meaningful reductions in fasting and postprandial glucose concentrations in two patients with AS, as documented in this longitudinal case report." }
   ]
 
 def drug_bexagliflozin_glucoseHomeostasis : Statement where
   id := "drug_bexagliflozin_glucoseHomeostasis"
-  text := "bexagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)"
-  claim := .effect bexagliflozin .pos (.process s_chronicHyperglycemia)
+  text := "bexagliflozin lowers chronic hyperglycemia"
+  claim := .effect bexagliflozin .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 41908952, year := 2026, kind := .mechanistic, polarity := .supports, note := "Bexagliflozin induces glucosuria via SGLT2i, and available feline data suggest that the magnitude of glucosuria may increase with higher doses, with the labeled regimen (15 mg/cat) having been developed to improve glycemic control in diabetic cats (15)." },
     { pmid := 42211460, year := 2026, kind := .review, polarity := .supports, note := "Bexagliflozin significantly reduced HbA1c, fasting plasma glucose (FPG), body weight, systolic blood pressure (SBP) and diastolic blood pressure (DBP) compared with placebo." },
@@ -167,8 +167,8 @@ def drug_bexagliflozin_glucoseHomeostasis : Statement where
 
 def drug_canagliflozin_glucoseHomeostasis : Statement where
   id := "drug_canagliflozin_glucoseHomeostasis"
-  text := "canagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)"
-  claim := .effect canagliflozin .pos (.process s_chronicHyperglycemia)
+  text := "canagliflozin lowers chronic hyperglycemia"
+  claim := .effect canagliflozin .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 42199152, year := 2026, kind := .mechanistic, polarity := .supports, note := "Canagliflozin significantly reduced fasting blood glucose levels, increased body weight (Figure S2E,F), improved UACR (Figure 1H), creatinine and blood urea nitrogen (BUN) (Figure S2G,H), and attenuated glomerular hypertrophy, mesangial matrix deposition, and basement membrane thickening (Figure 1I)." },
     { pmid := 43093440, year := 2026, kind := .mechanistic, polarity := .supports, note := "Notably, canagliflozin exerted a rapid, robust, and sustained antihyperglycemic activity, significantly reducing blood glucose levels from the week 1 to 4, reaching similar values to the HM control (Figure 8E)." }
@@ -176,8 +176,8 @@ def drug_canagliflozin_glucoseHomeostasis : Statement where
 
 def drug_empagliflozin_glucoseHomeostasis : Statement where
   id := "drug_empagliflozin_glucoseHomeostasis"
-  text := "empagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)"
-  claim := .effect empagliflozin .pos (.process s_chronicHyperglycemia)
+  text := "empagliflozin lowers chronic hyperglycemia"
+  claim := .effect empagliflozin .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 41525167, year := 2026, kind := .observational, polarity := .supports, note := "Compared with placebo, empagliflozin lowered the mean glucose level 2.3 mmol/L (95% CI 1.3 to 3.3; P = 0.0001)." },
     { pmid := 42736822, year := 2026, kind := .observational, polarity := .supports, note := "Empagliflozin significantly reduced SUA and improved fasting plasma glucose, with a potential trend toward favorable cardiovascular outcomes." },
@@ -186,24 +186,24 @@ def drug_empagliflozin_glucoseHomeostasis : Statement where
 
 def drug_dapagliflozin_glucoseHomeostasis : Statement where
   id := "drug_dapagliflozin_glucoseHomeostasis"
-  text := "dapagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)"
-  claim := .effect dapagliflozin .pos (.process s_chronicHyperglycemia)
+  text := "dapagliflozin lowers chronic hyperglycemia"
+  claim := .effect dapagliflozin .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 42700538, year := 2026, kind := .observational, polarity := .supports, note := "Dapagliflozin, as the first approved SGLT2i in China, inhibits the reabsorption of glucose in renal tubules and facilitates glucose excretion through urine, thereby reducing blood glucose levels continuously, stably and effectively over a long period of time in a non-insulin-dependent manner." }
   ]
 
 def drug_sotagliflozin_glucoseHomeostasis : Statement where
   id := "drug_sotagliflozin_glucoseHomeostasis"
-  text := "sotagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)"
-  claim := .effect sotagliflozin .pos (.process s_chronicHyperglycemia)
+  text := "sotagliflozin lowers chronic hyperglycemia"
+  claim := .effect sotagliflozin .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 41551500, year := 2025, kind := .review, polarity := .supports, note := "Studies have shown that sotagliflozin, with its dual SGLT1/2 inhibition, reduces glucose in a dose-dependent manner." }
   ]
 
 def drug_acarbose_glucoseHomeostasis : Statement where
   id := "drug_acarbose_glucoseHomeostasis"
-  text := "acarbose improves glucose homeostasis (lowers chronic hyperglycaemia)"
-  claim := .effect acarbose .pos (.process s_chronicHyperglycemia)
+  text := "acarbose lowers chronic hyperglycemia"
+  claim := .effect acarbose .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 42654410, year := 2026, kind := .review, polarity := .supports, note := "Acarbose is a pseudotetrasaccharide that competitively inhibits intestinal alpha-glucosidase and alpha-amylase enzymes in the brush border of the small intestinal epithelium, delaying the digestion and absorption of complex carbohydrates and disaccharides [42]." },
     { pmid := 43093440, year := 2026, kind := .mechanistic, polarity := .supports, note := "Regarding the control drugs, acarbose (Figure 8D) and pioglitazone (Figure 8F) effectively delayed the progressive elevation of blood glucose, showing significant values compared to the T2DM control group at weeks 3 and 4." }
@@ -211,8 +211,8 @@ def drug_acarbose_glucoseHomeostasis : Statement where
 
 def drug_miglitol_glucoseHomeostasis : Statement where
   id := "drug_miglitol_glucoseHomeostasis"
-  text := "miglitol improves glucose homeostasis (lowers chronic hyperglycaemia)"
-  claim := .effect miglitol .pos (.process s_chronicHyperglycemia)
+  text := "miglitol lowers chronic hyperglycemia"
+  claim := .effect miglitol .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 26964835, year := 2016, kind := .review, polarity := .supports, note := "A-glucosidase inhibitors, such as acarbose, miglitol and voglibose, not only decelerate the breakdown of starch into glucose in the small intestine but also decrease its bioavailability, resulting in reduced levels of glucose entering the blood stream and hence attenuated postprandial glucose excursions.365, 366, 367, 368, 369, 370" },
     { pmid := 39751859, year := 2024, kind := .review, polarity := .supports, note := "Miglitol significantly reduced daily blood glucose levels in elderly patients with T2DM [37]." },
@@ -270,8 +270,8 @@ def drug_metformin_gluconeogenesis : Statement where
 
 def drug_bromocriptine_glucoseHomeostasis : Statement where
   id := "drug_bromocriptine_glucoseHomeostasis"
-  text := "bromocriptine improves glucose homeostasis (lowers chronic hyperglycaemia)"
-  claim := .effect bromocriptine .pos (.process s_chronicHyperglycemia)
+  text := "bromocriptine lowers chronic hyperglycemia"
+  claim := .effect bromocriptine .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 37415177, year := 2023, kind := .review, polarity := .supports, note := "The studies demonstrated that patients who took bromocriptine treatment had significantly reduced blood glucose and BMI, which is the main cardiovascular risk factor in T2DM patients." },
     { pmid := 38863918, year := 2024, kind := .review, polarity := .supports, note := "Administration of bromocriptine-QR at a dose range of 1.6 to 4.8 mg/day as an adjunctive therapy reduced HbA1c and FBG in patients with uncontrolled type 2 diabetes mellitus (T2DM)." }
@@ -279,8 +279,8 @@ def drug_bromocriptine_glucoseHomeostasis : Statement where
 
 def drug_colesevelam_glucoseHomeostasis : Statement where
   id := "drug_colesevelam_glucoseHomeostasis"
-  text := "colesevelam improves glucose homeostasis (lowers chronic hyperglycaemia)"
-  claim := .effect colesevelam .pos (.process s_chronicHyperglycemia)
+  text := "colesevelam lowers chronic hyperglycemia"
+  claim := .effect colesevelam .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 38551029, year := 2024, kind := .observational, polarity := .supports, note := "Colesevelam, a bile acid sequestrant approved for the treatment of hypercholesterolaemia, improves glycaemic control in type 2 diabetes." },
     { pmid := 40662045, year := 2025, kind := .review, polarity := .supports, note := "Colesevelam is a bile acid sequestrant that has dual benefits in improving lipid and glycemic control. It lowers LDL cholesterol and modestly reduces hemoglobin A1c in type 2 diabetes patients." }
@@ -340,8 +340,8 @@ def gene_ENPP1_insulinSignalling : Statement where
 
 def gene_GCKR_glucoseHomeostasis : Statement where
   id := "gene_GCKR_glucoseHomeostasis"
-  text := "GCKR lowers glucose homeostasis"
-  claim := .effect g_gckr .neg (.process s_chronicHyperglycemia)
+  text := "GCKR raises chronic hyperglycemia"
+  claim := .effect g_gckr .pos (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 41150798, year := 2025, kind := .review, polarity := .supports, note := "Under fasting or hypoglycemic conditions, GKRP binds GCK and sequesters it in the nucleus, limiting the conversion of glucose to glucose-6-phosphate and thereby increasing blood glucose levels." },
     { pmid := 42309256, year := 2026, kind := .mechanistic, polarity := .supports, note := "Recently, the Agius lab generated a germline knock-in mouse model expressing the murine equivalent of the human GKRP P446L variant [24]. These mice exhibit reduced postprandial blood glucose and insulin levels, along with elevated serum cholesterol and hepatic TAG content." },
@@ -427,8 +427,8 @@ def gene_KCNJ11_insulinSecretion : Statement where
 
 def gene_LEPR_glucoseHomeostasis : Statement where
   id := "gene_LEPR_glucoseHomeostasis"
-  text := "LEPR raises glucose homeostasis"
-  claim := .effect g_lepr .pos (.process s_chronicHyperglycemia)
+  text := "LEPR lowers chronic hyperglycemia"
+  claim := .effect g_lepr .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 18258679, year := 2008, kind := .mechanistic, polarity := .supports, note := "Lepr KO(VMH) mice were hyperinsulinemic from the age of weaning and eventually developed overt glucose intolerance." },
     { pmid := 43025603, year := 2026, kind := .mechanistic, polarity := .supports, note := "To address this, we analyzed heterozygous leptin receptor mutant (db/+) mice at 6 and 12 months of age using metabolic, behavioral, biochemical, neuropathological, and transcriptomic approaches. Young db/+ mice were comparable to controls, whereas aged db/+ mice developed obesity, impaired glucose tolerance, and insulin resistance, accompanied by deficits in spatial learning and motor coordination." }
@@ -456,8 +456,8 @@ def gene_PIM3_insulinSecretion : Statement where
 
 def gene_PPARG_glucoseHomeostasis : Statement where
   id := "gene_PPARG_glucoseHomeostasis"
-  text := "PPARG raises glucose homeostasis"
-  claim := .effect g_pparg .pos (.process s_chronicHyperglycemia)
+  text := "PPARG lowers chronic hyperglycemia"
+  claim := .effect g_pparg .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 10622252, year := 1999, kind := .observational, polarity := .supports, note := "Our findings represent the first germline loss-of-function mutations in PPARgamma and provide compelling genetic evidence that this receptor is important in the control of insulin sensitivity, glucose homeostasis and blood pressure in man." }
   ]

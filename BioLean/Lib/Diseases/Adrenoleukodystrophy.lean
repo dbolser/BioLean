@@ -16,7 +16,7 @@ def s_abcd1MediatedPeroxisomalFattyAcidTransportDefect : Entity .phenotype := �
 def s_veryLongChainFattyAcidAccumulation : Entity .chemical := ⟨"CHEBI:27283", "very long-chain fatty acid"⟩
 def s_oxidativeStress : Entity .process := ⟨"GO:0006979", "response to oxidative stress"⟩
 def s_astrocyteMetabolicAndInflammatoryDysfunction : Entity .process := (⟨"GO:0006954", "inflammatory response"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000127", "astrocyte"⟩ : Entity .cellType) }
-def s_bloodBrainBarrierDysfunction : Entity .process := ⟨"GO:0030198", "extracellular matrix organization"⟩
+def s_bloodBrainBarrierDysfunction : Entity .phenotype := ⟨"BIOLEAN:adrenoleukodystrophy.blood_brain_barrier_dysfunction", "Blood-brain barrier dysfunction"⟩
 def s_microglialAndMacrophageActivation : Entity .phenotype := ⟨"BIOLEAN:adrenoleukodystrophy.microglial_and_macrophage_activation", "Microglial and macrophage activation"⟩
 def s_inflammatoryCerebralDemyelination : Entity .phenotype := ⟨"BIOLEAN:adrenoleukodystrophy.inflammatory_cerebral_demyelination", "Inflammatory cerebral demyelination"⟩
 def s_adrenomyeloneuropathySpinalCordAxonopathy : Entity .phenotype := ⟨"BIOLEAN:adrenoleukodystrophy.adrenomyeloneuropathy_spinal_cord_axonopathy", "Adrenomyeloneuropathy spinal cord axonopathy"⟩
@@ -59,8 +59,8 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0006979", label := "response to oxidative stress", modifier := "INCREASED" }] },
   { name := "Astrocyte metabolic and inflammatory dysfunction", target := .process s_astrocyteMetabolicAndInflammatoryDysfunction, curie := s_astrocyteMetabolicAndInflammatoryDysfunction.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000127", label := "astrocyte" }, { slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response", modifier := "INCREASED" }] },
-  { name := "Blood-brain barrier dysfunction", target := .process s_bloodBrainBarrierDysfunction, curie := s_bloodBrainBarrierDysfunction.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0030198", label := "extracellular matrix organization", modifier := "DYSREGULATED" }] },
+  { name := "Blood-brain barrier dysfunction", target := .phenotype s_bloodBrainBarrierDysfunction, curie := s_bloodBrainBarrierDysfunction.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0030198", label := "extracellular matrix organization", modifier := "DYSREGULATED" }] },
   { name := "Microglial and macrophage activation", target := .phenotype s_microglialAndMacrophageActivation, curie := s_microglialAndMacrophageActivation.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000129", label := "microglial cell" }, { slot := "cell_types", curie := "CL:0000235", label := "macrophage" }, { slot := "biological_processes", curie := "GO:0001774", label := "microglial cell activation", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:0042116", label := "macrophage activation", modifier := "INCREASED" }] },
   { name := "Inflammatory cerebral demyelination", target := .phenotype s_inflammatoryCerebralDemyelination, curie := s_inflammatoryCerebralDemyelination.curie,
@@ -96,7 +96,7 @@ def links : List UnsignedLink := [
   { id := "oxidativeStress__adrenomyeloneuropathySpinalCordAxonopathy", agent := s_oxidativeStress, target := .phenotype s_adrenomyeloneuropathySpinalCordAxonopathy, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 24316281, polarity := .supports, snippet := "Cell autonomous processes such as oxidative stress and energy shortage in axons as well as non-cell autonomous processes involving axon-glial interactions seem pertinent to the dying-back axonopathy." }] },
-  { id := "astrocyteMetabolicAndInflammatoryDysfunction__bloodBrainBarrierDysfunction", agent := s_astrocyteMetabolicAndInflammatoryDysfunction, target := .process s_bloodBrainBarrierDysfunction, targetKind := .step, linkType := "DIRECT" },
+  { id := "astrocyteMetabolicAndInflammatoryDysfunction__bloodBrainBarrierDysfunction", agent := s_astrocyteMetabolicAndInflammatoryDysfunction, target := .phenotype s_bloodBrainBarrierDysfunction, targetKind := .step, linkType := "DIRECT" },
   { id := "bloodBrainBarrierDysfunction__microglialAndMacrophageActivation", agent := s_bloodBrainBarrierDysfunction, target := .phenotype s_microglialAndMacrophageActivation, targetKind := .step, linkType := "DIRECT" },
   { id := "microglialAndMacrophageActivation__inflammatoryCerebralDemyelination", agent := s_microglialAndMacrophageActivation, target := .phenotype s_inflammatoryCerebralDemyelination, targetKind := .step, linkType := "DIRECT" },
   { id := "inflammatoryCerebralDemyelination__cnsDemyelination", agent := s_inflammatoryCerebralDemyelination, target := .phenotype p_cnsDemyelination, targetKind := .symptom, linkType := "DIRECT",
@@ -147,9 +147,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,
-    skeleton.localSymptoms, skeleton.genes.length) ==
-  (10, 4, 2, 4, 0, 15, 0, 1)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
+    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (10, 3, 2, 4, 1, 0, 15, 0, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (23, 11, 9, 3, 0, 19, 4)

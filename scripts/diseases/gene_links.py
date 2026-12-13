@@ -23,8 +23,10 @@ Rules (code, below), then decisions (data):
    the gene takes part in raises; a bare "regulation of" says nothing. That sign is on the step's GO term
    (`step_go` in gene_steps.tsv), so it carries to the step's Lean entity only when that term is the entity's own
    GO term, or when `gene_link_steps.tsv` says how the term reads on the step: `normal` (raising the term raises
-   the step) or `dysfunction` (the step is the term's failure: raising the term lowers the step, so the sign
-   flips). Otherwise, or when the terms give both directions or none, the gene needs a decision row.
+   the step), `dysfunction` (the step is the term's failure: raising the term lowers the step, so the sign
+   flips) or `disorder` (the step's Lean entity is a local phenotype for the term's disorder, as a step DisMech
+   grounds by one term marked only DYSREGULATED or ABNORMAL: the search text reads on the term, as `normal`, and
+   only the Lean claim flips onto the step). Otherwise, or when the terms give both directions or none, the gene needs a decision row.
    The GO rule is a proposal, not a finding: in G3.17a it gave the wrong sign for 4 of 35 genes (GCKR, GRB10,
    GRB14: a part of a process that inhibits it; VPS13C: a negative regulator of a repair process). Read every
    `basis` the command prints before the search.
@@ -101,11 +103,16 @@ class Step:
     target: str  # the link's `target` text
     phrase: str  # the step in the Lean text
     go: str  # the CURIE of the step's Lean entity
-    reads: dict[str, str]  # step GO term ("" for any) -> normal | dysfunction, from gene_link_steps.tsv
+    reads: dict[str, str]  # step GO term ("" for any) -> normal | dysfunction | disorder, from gene_link_steps.tsv
 
     def reading(self, step_go: str) -> str:
         """How a gene_steps row's step GO term reads on this step's Lean entity; "" when nobody has said."""
         return self.reads.get(step_go) or self.reads.get("") or ("normal" if step_go == self.go else "")
+
+    @property
+    def disorder(self) -> bool:
+        """The Lean entity is the disorder of the step's term: the claim's sign is the search's, flipped."""
+        return "disorder" in self.reads.values()
 
 
 def direction(name: str) -> str | None:
@@ -248,7 +255,7 @@ def plan(
         unread = sorted({r["step_go"] for r in on if not step.reading(r["step_go"])})
         if unread and not d.get("effect"):
             p.missing.extend(f"{gene}: step {idx} ({step.name}, Lean {step.claim_target}): add a gene_link_steps.tsv row "
-                             f"saying how {g} reads on it (normal or dysfunction)" for g in unread)  # fmt: skip
+                             f"saying how {g} reads on it (normal, dysfunction or disorder)" for g in unread)  # fmt: skip
             continue
         _, via_text = go_sign(on, go)
         if d.get("effect"):
@@ -275,6 +282,7 @@ def plan(
             gene_defs[g_name] = hgnc
             p.entities.append((g_name, hgnc, gene))
         effect = "raises" if sign == "pos" else "lowers"
+        claim_sign = FLIP[sign] if step.disorder else sign
         pmids = list(dict.fromkeys(pm for r in on for pm in r["pmids"].split("; ") if pm))
         lid = f"G-{gene}"
         assert lid not in ids, lid
@@ -286,8 +294,10 @@ def plan(
             "meaning": f"{agent}: its normal product {effect} {step.phrase} (the step {step.name}). "
                        + SIGN_CONVENTION.format(context=context),
             "basis": f"GO places it on step {idx} by {via_text} ({evidence}); {sign_basis}",
-            "lean": {"name": f"gene_{lean_ident(gene)}_{camel(step.name)}", "text": f"{gene} {effect} {step.phrase}",
-                     "claim": f".effect {g_name} .{sign} ({step.claim_target})"},
+            "lean": {"name": f"gene_{lean_ident(gene)}_{camel(step.name)}",
+                     "text": (f"{gene} {'raises' if claim_sign == 'pos' else 'lowers'} {step.name.lower()}" if step.disorder
+                              else f"{gene} {effect} {step.phrase}"),
+                     "claim": f".effect {g_name} .{claim_sign} ({step.claim_target})"},
         }  # fmt: skip
         if pmids:
             link["seed_pmids"] = pmids

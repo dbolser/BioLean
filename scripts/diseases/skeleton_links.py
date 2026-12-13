@@ -52,10 +52,11 @@ NAMED_FOR_FUNCTION = frozenset({
 def flipped(node: Node) -> bool:
     """A step whose entity is the normal function while the step is its loss (or disorder).
 
-    For an ontology term, two ways to tell (G3.12f, G3.8i): DisMech marks the step's own term DECREASED or
-    ABNORMAL ("Impaired Thrombin Generation" is GO's blood coagulation; "Chronic Hyperglycemia" is glucose
-    homeostasis, ABNORMAL); or the step's name says a loss its term's label does not ("Beta Cell Dysfunction" is
-    insulin secretion). A local (BIOLEAN) step's entity is its own name, which DisMech writes as the disease
+    For an ontology term, two ways to tell (G3.12f, G3.8i): DisMech marks the step's own term DECREASED
+    ("Impaired Thrombin Generation" is GO's blood coagulation); or the step's name says a loss its term's label does
+    not ("Beta Cell Dysfunction" is insulin secretion). A term DisMech marks only DYSREGULATED or ABNORMAL gives no
+    direction, so its step is local (`dismech_skeleton.UNDIRECTED`): "Chronic Hyperglycemia" is no longer glucose
+    homeostasis lowered, nor "Blood-brain barrier dysfunction" extracellular matrix organization (PR 132 review). A local (BIOLEAN) step's entity is its own name, which DisMech writes as the disease
     state ("Cardiomyocyte Mitochondrial Injury", "FXN GAA Repeat Expansion and Epigenetic Silencing"), so it is
     flipped only when that name is the normal function the disease loses (`NAMED_FOR_FUNCTION`). Guessing this
     from a DECREASED process and no loss word misread 14 of 15 such steps (PR 122 review); a new one shows up
@@ -69,7 +70,7 @@ def flipped(node: Node) -> bool:
     mods = {(curie, modifier) for _, curie, _, modifier in node.annotations}
     if base.startswith("BIOLEAN:"):
         return node.name in NAMED_FOR_FUNCTION
-    if (base, "DECREASED") in mods or (base, "ABNORMAL") in mods:
+    if (base, "DECREASED") in mods:
         return True
     if (base, "INCREASED") in mods:  # DisMech says the term itself rises ("Neuronal Loss" is cell death, INCREASED)
         return False

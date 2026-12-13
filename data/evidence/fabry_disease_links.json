@@ -353,7 +353,7 @@
    "lean": {
     "name": "st_cardiomyocyteGlycosphingolipidStorage_atrialCardiomyocyteElectrophysiologicalRemodeling",
     "text": "cardiomyocyte glycosphingolipid storage raises atrial cardiomyocyte electrophysiological remodeling",
-    "claim": ".effect s_cardiomyocyteGlycosphingolipidStorage .pos (.process s_atrialCardiomyocyteElectrophysiologicalRemodeling)"
+    "claim": ".effect s_cardiomyocyteGlycosphingolipidStorage .pos (.phenotype s_atrialCardiomyocyteElectrophysiologicalRemodeling)"
    },
    "need": 1
   },

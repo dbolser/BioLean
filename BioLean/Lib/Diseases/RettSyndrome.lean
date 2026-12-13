@@ -12,9 +12,9 @@ open BioLean.Disease
 
 /-! ## Steps -/
 
-def s_mecp2PathogenicVariants : Entity .process := (⟨"GO:0040029", "epigenetic regulation of gene expression"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000540", "neuron"⟩ : Entity .cellType) }
+def s_mecp2PathogenicVariants : Entity .phenotype := ⟨"BIOLEAN:rett_syndrome.mecp2_pathogenic_variants", "MECP2 Pathogenic Variants"⟩
 def s_lossOfMeCP2EpigeneticRegulation : Entity .phenotype := ⟨"BIOLEAN:rett_syndrome.loss_of_mecp2_epigenetic_regulation", "Loss of MeCP2 Epigenetic Regulation"⟩
-def s_dysregulatedNeuronalGeneExpression : Entity .process := (⟨"GO:0010468", "regulation of gene expression"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000540", "neuron"⟩ : Entity .cellType) }
+def s_dysregulatedNeuronalGeneExpression : Entity .phenotype := ⟨"BIOLEAN:rett_syndrome.dysregulated_neuronal_gene_expression", "Dysregulated Neuronal Gene Expression"⟩
 def s_nonCellAutonomousGlialInjuryOfNeurons : Entity .process := ⟨"GO:0048813", "dendrite morphogenesis"⟩
 def s_corticalExcitationInhibitionImbalance : Entity .phenotype := ⟨"BIOLEAN:rett_syndrome.cortical_excitation_inhibition_imbalance", "Cortical Excitation/Inhibition Imbalance"⟩
 def s_reducedSynapseAndDendriticSpineDensity : Entity .phenotype := ⟨"BIOLEAN:rett_syndrome.reduced_synapse_and_dendritic_spine_density", "Reduced Synapse and Dendritic Spine Density"⟩
@@ -48,12 +48,12 @@ def g_gabbr2 : Entity .gene := ⟨"HGNC:4507", "GABBR2"⟩
 /-! ## The skeleton -/
 
 def steps : List Step := [
-  { name := "MECP2 Pathogenic Variants", target := .process s_mecp2PathogenicVariants, curie := s_mecp2PathogenicVariants.curie,
-    grounding := .term, annotations := [{ slot := "genes", curie := "hgnc:6990", label := "MECP2" }, { slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "biological_processes", curie := "GO:0040029", label := "epigenetic regulation of gene expression", modifier := "DYSREGULATED" }] },
+  { name := "MECP2 Pathogenic Variants", target := .phenotype s_mecp2PathogenicVariants, curie := s_mecp2PathogenicVariants.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "genes", curie := "hgnc:6990", label := "MECP2" }, { slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "biological_processes", curie := "GO:0040029", label := "epigenetic regulation of gene expression", modifier := "DYSREGULATED" }] },
   { name := "Loss of MeCP2 Epigenetic Regulation", target := .phenotype s_lossOfMeCP2EpigeneticRegulation, curie := s_lossOfMeCP2EpigeneticRegulation.curie,
     grounding := .severalTerms, annotations := [{ slot := "genes", curie := "hgnc:6990", label := "MECP2" }, { slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "biological_processes", curie := "GO:0040029", label := "epigenetic regulation of gene expression", modifier := "DYSREGULATED" }, { slot := "biological_processes", curie := "GO:0010468", label := "regulation of gene expression", modifier := "DYSREGULATED" }, { slot := "biological_processes", curie := "GO:0006325", label := "chromatin organization", modifier := "DYSREGULATED" }, { slot := "biological_processes", curie := "GO:0008380", label := "RNA splicing", modifier := "DYSREGULATED" }] },
-  { name := "Dysregulated Neuronal Gene Expression", target := .process s_dysregulatedNeuronalGeneExpression, curie := s_dysregulatedNeuronalGeneExpression.curie,
-    grounding := .term, annotations := [{ slot := "genes", curie := "hgnc:6990", label := "MECP2" }, { slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "biological_processes", curie := "GO:0010468", label := "regulation of gene expression", modifier := "DYSREGULATED" }] },
+  { name := "Dysregulated Neuronal Gene Expression", target := .phenotype s_dysregulatedNeuronalGeneExpression, curie := s_dysregulatedNeuronalGeneExpression.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "genes", curie := "hgnc:6990", label := "MECP2" }, { slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "biological_processes", curie := "GO:0010468", label := "regulation of gene expression", modifier := "DYSREGULATED" }] },
   { name := "Non-Cell-Autonomous Glial Injury of Neurons", target := .process s_nonCellAutonomousGlialInjuryOfNeurons, curie := s_nonCellAutonomousGlialInjuryOfNeurons.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000129", label := "microglial cell" }, { slot := "cell_types", curie := "CL:0000128", label := "oligodendrocyte" }, { slot := "biological_processes", curie := "GO:0048813", label := "dendrite morphogenesis", modifier := "DECREASED" }] },
   { name := "Cortical Excitation/Inhibition Imbalance", target := .phenotype s_corticalExcitationInhibitionImbalance, curie := s_corticalExcitationInhibitionImbalance.curie,
@@ -73,7 +73,7 @@ def steps : List Step := [
 def links : List UnsignedLink := [
   { id := "mecp2PathogenicVariants__lossOfMeCP2EpigeneticRegulation", agent := s_mecp2PathogenicVariants, target := .phenotype s_lossOfMeCP2EpigeneticRegulation, targetKind := .step },
   { id := "mecp2PathogenicVariants__variantDependentClinicalSeverity", agent := s_mecp2PathogenicVariants, target := .phenotype s_variantDependentClinicalSeverity, targetKind := .step },
-  { id := "lossOfMeCP2EpigeneticRegulation__dysregulatedNeuronalGeneExpression", agent := s_lossOfMeCP2EpigeneticRegulation, target := .process s_dysregulatedNeuronalGeneExpression, targetKind := .step },
+  { id := "lossOfMeCP2EpigeneticRegulation__dysregulatedNeuronalGeneExpression", agent := s_lossOfMeCP2EpigeneticRegulation, target := .phenotype s_dysregulatedNeuronalGeneExpression, targetKind := .step },
   { id := "lossOfMeCP2EpigeneticRegulation__nonCellAutonomousGlialInjuryOfNeurons", agent := s_lossOfMeCP2EpigeneticRegulation, target := .process s_nonCellAutonomousGlialInjuryOfNeurons, targetKind := .step },
   { id := "dysregulatedNeuronalGeneExpression__reducedSynapseAndDendriticSpineDensity", agent := s_dysregulatedNeuronalGeneExpression, target := .phenotype s_reducedSynapseAndDendriticSpineDensity, targetKind := .step },
   { id := "dysregulatedNeuronalGeneExpression__reducedNeuronalSomaSize", agent := s_dysregulatedNeuronalGeneExpression, target := .process s_reducedNeuronalSomaSize, targetKind := .step },
@@ -112,9 +112,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,
-    skeleton.localSymptoms, skeleton.genes.length) ==
-  (10, 4, 1, 5, 0, 14, 0, 2)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
+    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (10, 2, 1, 5, 2, 0, 14, 0, 2)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (29, 10, 19, 0, 0, 0, 29)

@@ -14,16 +14,16 @@ open BioLean.Disease
 
 def s_cftrDysfunction : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.cftr_dysfunction", "CFTR Dysfunction"⟩
 def s_enacHyperactivityAndSodiumHyperabsorption : Entity .process := (⟨"GO:0006814", "sodium ion transport"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0002328", "bronchial epithelial cell"⟩ : Entity .cellType) }
-def s_airwaySurfaceLiquidDepletion : Entity .process := (⟨"GO:0070254", "mucus secretion"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002048", "lung"⟩ : Entity .anatomy), cellType := some (⟨"CL:0002328", "bronchial epithelial cell"⟩ : Entity .cellType) }
+def s_airwaySurfaceLiquidDepletion : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.airway_surface_liquid_depletion", "Airway Surface Liquid Depletion"⟩
 def s_airwaySurfaceLiquidAcidification : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.airway_surface_liquid_acidification", "Airway Surface Liquid Acidification"⟩
 def s_impairedMucociliaryClearance : Entity .process := ⟨"GO:0120197", "mucociliary clearance"⟩
-def s_mucusPlugging : Entity .process := (⟨"GO:0070254", "mucus secretion"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0002328", "bronchial epithelial cell"⟩ : Entity .cellType) }
+def s_mucusPlugging : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.mucus_plugging", "Mucus Plugging"⟩
 def s_smallAirwayObstruction : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.small_airway_obstruction", "Small-Airway Obstruction"⟩
-def s_chronicBacterialInfection : Entity .process := ⟨"GO:0042742", "defense response to bacterium"⟩
+def s_chronicBacterialInfection : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.chronic_bacterial_infection", "Chronic Bacterial Infection"⟩
 def s_macrophageCFTRDysfunction : Entity .process := (⟨"GO:0006909", "phagocytosis"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000235", "macrophage"⟩ : Entity .cellType) }
 def s_neutrophilicAirwayInflammation : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.neutrophilic_airway_inflammation", "Neutrophilic Airway Inflammation"⟩
 def s_neutrophilElastaseMediatedTissueInjury : Entity .process := ⟨"GO:0006508", "proteolysis"⟩
-def s_airwayRemodeling : Entity .process := (⟨"GO:0030198", "extracellular matrix organization"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002048", "lung"⟩ : Entity .anatomy) }
+def s_airwayRemodeling : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.airway_remodeling", "Airway Remodeling"⟩
 def s_bronchiectasis : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.bronchiectasis", "Bronchiectasis"⟩
 def s_respiratoryFailure : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.respiratory_failure", "Respiratory Failure"⟩
 def s_impairedPancreaticOrganogenesis : Entity .process := (⟨"GO:0031016", "pancreas development"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0001264", "pancreas"⟩ : Entity .anatomy) }
@@ -82,26 +82,26 @@ def steps : List Step := [
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000066", label := "epithelial cell" }, { slot := "molecular_functions", curie := "GO:0005254", label := "chloride channel activity", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0006821", label := "chloride transport", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0015701", label := "bicarbonate transport", modifier := "DECREASED" }] },
   { name := "ENaC Hyperactivity and Sodium Hyperabsorption", target := .process s_enacHyperactivityAndSodiumHyperabsorption, curie := s_enacHyperactivityAndSodiumHyperabsorption.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0002328", label := "bronchial epithelial cell" }, { slot := "biological_processes", curie := "GO:0006814", label := "sodium ion transport", modifier := "INCREASED" }] },
-  { name := "Airway Surface Liquid Depletion", target := .process s_airwaySurfaceLiquidDepletion, curie := s_airwaySurfaceLiquidDepletion.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0002328", label := "bronchial epithelial cell" }, { slot := "biological_processes", curie := "GO:0070254", label := "mucus secretion", modifier := "ABNORMAL" }, { slot := "locations", curie := "UBERON:0002048", label := "lung" }] },
+  { name := "Airway Surface Liquid Depletion", target := .phenotype s_airwaySurfaceLiquidDepletion, curie := s_airwaySurfaceLiquidDepletion.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "cell_types", curie := "CL:0002328", label := "bronchial epithelial cell" }, { slot := "biological_processes", curie := "GO:0070254", label := "mucus secretion", modifier := "ABNORMAL" }, { slot := "locations", curie := "UBERON:0002048", label := "lung" }] },
   { name := "Airway Surface Liquid Acidification", target := .phenotype s_airwaySurfaceLiquidAcidification, curie := s_airwaySurfaceLiquidAcidification.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0002328", label := "bronchial epithelial cell" }, { slot := "biological_processes", curie := "GO:0015701", label := "bicarbonate transport", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0042742", label := "defense response to bacterium", modifier := "DECREASED" }, { slot := "locations", curie := "UBERON:0002048", label := "lung" }] },
   { name := "Impaired Mucociliary Clearance", target := .process s_impairedMucociliaryClearance, curie := s_impairedMucociliaryClearance.curie,
     grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0120197", label := "mucociliary clearance", modifier := "DECREASED" }] },
-  { name := "Mucus Plugging", target := .process s_mucusPlugging, curie := s_mucusPlugging.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0002328", label := "bronchial epithelial cell" }, { slot := "biological_processes", curie := "GO:0070254", label := "mucus secretion", modifier := "ABNORMAL" }] },
+  { name := "Mucus Plugging", target := .phenotype s_mucusPlugging, curie := s_mucusPlugging.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "cell_types", curie := "CL:0002328", label := "bronchial epithelial cell" }, { slot := "biological_processes", curie := "GO:0070254", label := "mucus secretion", modifier := "ABNORMAL" }] },
   { name := "Small-Airway Obstruction", target := .phenotype s_smallAirwayObstruction, curie := s_smallAirwayObstruction.curie,
     grounding := .noTerm, annotations := [{ slot := "locations", curie := "UBERON:0002048", label := "lung" }] },
-  { name := "Chronic Bacterial Infection", target := .process s_chronicBacterialInfection, curie := s_chronicBacterialInfection.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0042742", label := "defense response to bacterium", modifier := "DYSREGULATED" }] },
+  { name := "Chronic Bacterial Infection", target := .phenotype s_chronicBacterialInfection, curie := s_chronicBacterialInfection.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0042742", label := "defense response to bacterium", modifier := "DYSREGULATED" }] },
   { name := "Macrophage CFTR Dysfunction", target := .process s_macrophageCFTRDysfunction, curie := s_macrophageCFTRDysfunction.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000235", label := "macrophage" }, { slot := "biological_processes", curie := "GO:0006909", label := "phagocytosis", modifier := "DECREASED" }] },
   { name := "Neutrophilic Airway Inflammation", target := .phenotype s_neutrophilicAirwayInflammation, curie := s_neutrophilicAirwayInflammation.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000775", label := "neutrophil" }, { slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:0030593", label := "neutrophil chemotaxis", modifier := "INCREASED" }] },
   { name := "Neutrophil Elastase-Mediated Tissue Injury", target := .process s_neutrophilElastaseMediatedTissueInjury, curie := s_neutrophilElastaseMediatedTissueInjury.curie,
     grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0006508", label := "proteolysis", modifier := "INCREASED" }] },
-  { name := "Airway Remodeling", target := .process s_airwayRemodeling, curie := s_airwayRemodeling.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0030198", label := "extracellular matrix organization", modifier := "ABNORMAL" }, { slot := "locations", curie := "UBERON:0002048", label := "lung" }] },
+  { name := "Airway Remodeling", target := .phenotype s_airwayRemodeling, curie := s_airwayRemodeling.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0030198", label := "extracellular matrix organization", modifier := "ABNORMAL" }, { slot := "locations", curie := "UBERON:0002048", label := "lung" }] },
   { name := "Bronchiectasis", target := .phenotype s_bronchiectasis, curie := s_bronchiectasis.curie,
     grounding := .noTerm, annotations := [{ slot := "locations", curie := "UBERON:0002048", label := "lung" }] },
   { name := "Respiratory Failure", target := .phenotype s_respiratoryFailure, curie := s_respiratoryFailure.curie,
@@ -139,7 +139,7 @@ def steps : List Step := [
 ]
 
 def links : List UnsignedLink := [
-  { id := "cftrDysfunction__airwaySurfaceLiquidDepletion", agent := s_cftrDysfunction, target := .process s_airwaySurfaceLiquidDepletion, targetKind := .step,
+  { id := "cftrDysfunction__airwaySurfaceLiquidDepletion", agent := s_cftrDysfunction, target := .phenotype s_airwaySurfaceLiquidDepletion, targetKind := .step,
     candidates := [
       { pmid := 23878362, polarity := .supports, snippet := "CF lungs are characterized by viscous, dehydrated mucus, persistent neutrophilia and chronic infections. ENaC is negatively regulated by CFTR and, in patients with CF, the absence of CFTR results in a double hit of reduced Cl-/HCO3- and H2O secretion as well as ENaC hyperactivity and increased Na+ and H2O absorption." }] },
   { id := "cftrDysfunction__airwaySurfaceLiquidAcidification", agent := s_cftrDysfunction, target := .phenotype s_airwaySurfaceLiquidAcidification, targetKind := .step, linkType := "DIRECT",
@@ -173,23 +173,23 @@ def links : List UnsignedLink := [
     candidates := [
       { pmid := 30986316, polarity := .supports, snippet := "Other complications include sinusitis, diabetes mellitus, bowel obstruction, hepatobiliary disease, hyponatremic dehydration, and infertility." }] },
   { id := "cftrDysfunction__reducedFemaleFertility", agent := s_cftrDysfunction, target := .phenotype p_reducedFemaleFertility, targetKind := .symptom, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES" },
-  { id := "enacHyperactivityAndSodiumHyperabsorption__airwaySurfaceLiquidDepletion", agent := s_enacHyperactivityAndSodiumHyperabsorption, target := .process s_airwaySurfaceLiquidDepletion, targetKind := .step,
+  { id := "enacHyperactivityAndSodiumHyperabsorption__airwaySurfaceLiquidDepletion", agent := s_enacHyperactivityAndSodiumHyperabsorption, target := .phenotype s_airwaySurfaceLiquidDepletion, targetKind := .step,
     candidates := [
       { pmid := 23878362, polarity := .supports, snippet := "CF lungs are characterized by viscous, dehydrated mucus, persistent neutrophilia and chronic infections. ENaC is negatively regulated by CFTR and, in patients with CF, the absence of CFTR results in a double hit of reduced Cl-/HCO3- and H2O secretion as well as ENaC hyperactivity and increased Na+ and H2O absorption." }] },
   { id := "airwaySurfaceLiquidDepletion__impairedMucociliaryClearance", agent := s_airwaySurfaceLiquidDepletion, target := .process s_impairedMucociliaryClearance, targetKind := .step,
     candidates := [
       { pmid := 23878362, polarity := .supports, snippet := "Together, these effects are hypothesized to trigger mucus dehydration, resulting in a failure to clear mucus." }] },
-  { id := "airwaySurfaceLiquidAcidification__chronicBacterialInfection", agent := s_airwaySurfaceLiquidAcidification, target := .process s_chronicBacterialInfection, targetKind := .step, linkType := "DIRECT",
+  { id := "airwaySurfaceLiquidAcidification__chronicBacterialInfection", agent := s_airwaySurfaceLiquidAcidification, target := .phenotype s_chronicBacterialInfection, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 22763554, polarity := .supports, snippet := "Without CFTR, airway epithelial HCO(3)(-) secretion is defective, the ASL pH falls and inhibits antimicrobial function, and thereby impairs the killing of bacteria that enter the newborn lung." }] },
-  { id := "impairedMucociliaryClearance__mucusPlugging", agent := s_impairedMucociliaryClearance, target := .process s_mucusPlugging, targetKind := .step,
+  { id := "impairedMucociliaryClearance__mucusPlugging", agent := s_impairedMucociliaryClearance, target := .phenotype s_mucusPlugging, targetKind := .step,
     candidates := [
       { pmid := 27140670, polarity := .supports, snippet := "Functional failure of CFTR results in mucus retention and chronic infection and subsequently in local airway inflammation that is harmful to the lungs." }] },
   { id := "impairedMucociliaryClearance__chronicProductiveCough", agent := s_impairedMucociliaryClearance, target := .phenotype p_chronicProductiveCough, targetKind := .symptom, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES" },
   { id := "mucusPlugging__smallAirwayObstruction", agent := s_mucusPlugging, target := .phenotype s_smallAirwayObstruction, targetKind := .step,
     candidates := [
       { pmid := 33526571, polarity := .supports, snippet := "Clinical characteristics include progressive obstructive lung disease, sinusitis, exocrine pancreatic insufficiency leading to malabsorption and malnutrition, liver and pancreatic dysfunction, and male infertility." }] },
-  { id := "mucusPlugging__chronicBacterialInfection", agent := s_mucusPlugging, target := .process s_chronicBacterialInfection, targetKind := .step,
+  { id := "mucusPlugging__chronicBacterialInfection", agent := s_mucusPlugging, target := .phenotype s_chronicBacterialInfection, targetKind := .step,
     candidates := [
       { pmid := 30986316, polarity := .supports, snippet := "Cystic fibrosis (CF) is an autosomal recessive disease characterized by pancreatic insufficiency and chronic endobronchial airway infection." }] },
   { id := "mucusPlugging__allergicBronchopulmonaryAspergillosis", agent := s_mucusPlugging, target := .phenotype p_allergicBronchopulmonaryAspergillosis, targetKind := .symptom, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES" },
@@ -204,13 +204,13 @@ def links : List UnsignedLink := [
     candidates := [
       { pmid := 30986316, polarity := .supports, snippet := "This latter feature results in progressive bronchiectasis and ultimately respiratory failure, which is the leading cause of death in patients with CF." }] },
   { id := "chronicBacterialInfection__recurrentRespiratoryInfections", agent := s_chronicBacterialInfection, target := .phenotype p_recurrentRespiratoryInfections, targetKind := .symptom, linkType := "DIRECT" },
-  { id := "macrophageCFTRDysfunction__chronicBacterialInfection", agent := s_macrophageCFTRDysfunction, target := .process s_chronicBacterialInfection, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
+  { id := "macrophageCFTRDysfunction__chronicBacterialInfection", agent := s_macrophageCFTRDysfunction, target := .phenotype s_chronicBacterialInfection, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 36265882, polarity := .supports, snippet := "However, MDM CFTR function correlated with clinical outcomes better than sweat chloride." }] },
   { id := "neutrophilicAirwayInflammation__neutrophilElastaseMediatedTissueInjury", agent := s_neutrophilicAirwayInflammation, target := .process s_neutrophilElastaseMediatedTissueInjury, targetKind := .step,
     candidates := [
       { pmid := 29258516, polarity := .supports, snippet := "The role of neutrophil elastase (NE) is poorly understood in bronchiectasis because of the lack of preclinical data and so most of the assumptions made about NE inhibitor potential benefit is based on data from CF." }] },
-  { id := "neutrophilElastaseMediatedTissueInjury__airwayRemodeling", agent := s_neutrophilElastaseMediatedTissueInjury, target := .process s_airwayRemodeling, targetKind := .step,
+  { id := "neutrophilElastaseMediatedTissueInjury__airwayRemodeling", agent := s_neutrophilElastaseMediatedTissueInjury, target := .phenotype s_airwayRemodeling, targetKind := .step,
     candidates := [
       { pmid := 30986316, polarity := .supports, snippet := "This latter feature results in progressive bronchiectasis and ultimately respiratory failure, which is the leading cause of death in patients with CF." }] },
   { id := "airwayRemodeling__bronchiectasis", agent := s_airwayRemodeling, target := .phenotype s_bronchiectasis, targetKind := .step,
@@ -287,9 +287,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,
-    skeleton.localSymptoms, skeleton.genes.length) ==
-  (29, 13, 13, 3, 0, 26, 0, 1)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
+    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (29, 9, 13, 3, 4, 0, 26, 0, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (59, 38, 21, 0, 0, 39, 21)

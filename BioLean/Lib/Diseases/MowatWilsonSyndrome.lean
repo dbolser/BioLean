@@ -14,9 +14,9 @@ open BioLean.Disease
 
 def s_2q22ContiguousGeneDeletionRemovingZEB2 : Entity .phenotype := ⟨"BIOLEAN:mowat_wilson_syndrome.2q22_contiguous_gene_deletion_removing_zeb2", "2q22 contiguous-gene deletion removing ZEB2"⟩
 def s_zeb2Haploinsufficiency : Entity .phenotype := ⟨"BIOLEAN:mowat_wilson_syndrome.zeb2_haploinsufficiency", "ZEB2 haploinsufficiency"⟩
-def s_abnormalNeurodevelopment : Entity .process := ⟨"GO:0030182", "neuron differentiation"⟩
+def s_abnormalNeurodevelopment : Entity .phenotype := ⟨"BIOLEAN:mowat_wilson_syndrome.abnormal_neurodevelopment", "Abnormal neurodevelopment"⟩
 def s_abnormalEntericNervousSystemDevelopment : Entity .phenotype := ⟨"BIOLEAN:mowat_wilson_syndrome.abnormal_enteric_nervous_system_development", "Abnormal enteric nervous system development"⟩
-def s_abnormalCraniofacialAndCardiacDevelopment : Entity .process := ⟨"GO:0007507", "heart development"⟩
+def s_abnormalCraniofacialAndCardiacDevelopment : Entity .phenotype := ⟨"BIOLEAN:mowat_wilson_syndrome.abnormal_craniofacial_and_cardiac_development", "Abnormal craniofacial and cardiac development"⟩
 
 /-! ## Symptoms and other link targets -/
 
@@ -42,21 +42,21 @@ def steps : List Step := [
     grounding := .noTerm, annotations := [{ slot := "gene", curie := "hgnc:14881", label := "ZEB2", modifier := "ABSENT" }, { slot := "genes", curie := "hgnc:14881", label := "ZEB2" }] },
   { name := "ZEB2 haploinsufficiency", target := .phenotype s_zeb2Haploinsufficiency, curie := s_zeb2Haploinsufficiency.curie,
     grounding := .noTerm, annotations := [{ slot := "gene", curie := "hgnc:14881", label := "ZEB2", modifier := "DECREASED" }, { slot := "genes", curie := "hgnc:14881", label := "ZEB2" }] },
-  { name := "Abnormal neurodevelopment", target := .process s_abnormalNeurodevelopment, curie := s_abnormalNeurodevelopment.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0030182", label := "neuron differentiation", modifier := "ABNORMAL" }] },
+  { name := "Abnormal neurodevelopment", target := .phenotype s_abnormalNeurodevelopment, curie := s_abnormalNeurodevelopment.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0030182", label := "neuron differentiation", modifier := "ABNORMAL" }] },
   { name := "Abnormal enteric nervous system development", target := .phenotype s_abnormalEntericNervousSystemDevelopment, curie := s_abnormalEntericNervousSystemDevelopment.curie,
     grounding := .noTerm, annotations := [] },
-  { name := "Abnormal craniofacial and cardiac development", target := .process s_abnormalCraniofacialAndCardiacDevelopment, curie := s_abnormalCraniofacialAndCardiacDevelopment.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0007507", label := "heart development", modifier := "ABNORMAL" }] }
+  { name := "Abnormal craniofacial and cardiac development", target := .phenotype s_abnormalCraniofacialAndCardiacDevelopment, curie := s_abnormalCraniofacialAndCardiacDevelopment.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0007507", label := "heart development", modifier := "ABNORMAL" }] }
 ]
 
 def links : List UnsignedLink := [
   { id := "2q22ContiguousGeneDeletionRemovingZEB2__zeb2Haploinsufficiency", agent := s_2q22ContiguousGeneDeletionRemovingZEB2, target := .phenotype s_zeb2Haploinsufficiency, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 23466526, polarity := .supports, snippet := "The majority of mutations lead to haplo-insufficiency through premature stop codons or large gene deletions." }] },
-  { id := "zeb2Haploinsufficiency__abnormalNeurodevelopment", agent := s_zeb2Haploinsufficiency, target := .process s_abnormalNeurodevelopment, targetKind := .step },
+  { id := "zeb2Haploinsufficiency__abnormalNeurodevelopment", agent := s_zeb2Haploinsufficiency, target := .phenotype s_abnormalNeurodevelopment, targetKind := .step },
   { id := "zeb2Haploinsufficiency__abnormalEntericNervousSystemDevelopment", agent := s_zeb2Haploinsufficiency, target := .phenotype s_abnormalEntericNervousSystemDevelopment, targetKind := .step },
-  { id := "zeb2Haploinsufficiency__abnormalCraniofacialAndCardiacDevelopment", agent := s_zeb2Haploinsufficiency, target := .process s_abnormalCraniofacialAndCardiacDevelopment, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES" },
+  { id := "zeb2Haploinsufficiency__abnormalCraniofacialAndCardiacDevelopment", agent := s_zeb2Haploinsufficiency, target := .phenotype s_abnormalCraniofacialAndCardiacDevelopment, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES" },
   { id := "abnormalNeurodevelopment__globalDevelopmentalDelay", agent := s_abnormalNeurodevelopment, target := .phenotype p_globalDevelopmentalDelay, targetKind := .symptom },
   { id := "abnormalNeurodevelopment__intellectualDisability", agent := s_abnormalNeurodevelopment, target := .phenotype p_intellectualDisability, targetKind := .symptom },
   { id := "abnormalNeurodevelopment__seizures", agent := s_abnormalNeurodevelopment, target := .phenotype p_seizures, targetKind := .symptom },
@@ -75,9 +75,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,
-    skeleton.localSymptoms, skeleton.genes.length) ==
-  (5, 2, 3, 0, 0, 10, 0, 1)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
+    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (5, 0, 3, 0, 2, 0, 10, 0, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (10, 4, 6, 0, 0, 1, 9)

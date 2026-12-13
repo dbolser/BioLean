@@ -20,7 +20,7 @@ def s_renalMicrovascularEndothelialGlycosphingolipidStorage : Entity .phenotype 
 def s_cardiomyocyteGlycosphingolipidStorage : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.cardiomyocyte_glycosphingolipid_storage", "Cardiomyocyte glycosphingolipid storage"⟩
 def s_myocardialHypertrophicAndFibroticRemodeling : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.myocardial_hypertrophic_and_fibrotic_remodeling", "Myocardial hypertrophic and fibrotic remodeling"⟩
 def s_cardiomyocyteAutophagyImpairmentAndOxidativeStress : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.cardiomyocyte_autophagy_impairment_and_oxidative_stress", "Cardiomyocyte autophagy impairment and oxidative stress"⟩
-def s_atrialCardiomyocyteElectrophysiologicalRemodeling : Entity .process := (⟨"GO:0086001", "cardiac muscle cell action potential"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002081", "cardiac atrium"⟩ : Entity .anatomy), cellType := some (⟨"CL:0002129", "regular atrial cardiac myocyte"⟩ : Entity .cellType) }
+def s_atrialCardiomyocyteElectrophysiologicalRemodeling : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.atrial_cardiomyocyte_electrophysiological_remodeling", "Atrial cardiomyocyte electrophysiological remodeling"⟩
 def s_vascularEndothelialGlycosphingolipidStorageAndDysfunction : Entity .process := (⟨"GO:0061756", "leukocyte adhesion to vascular endothelial cell"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0001981", "blood vessel"⟩ : Entity .anatomy) }
 def s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage : Entity .process := (⟨"GO:0160269", "sweat secretion"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0000010", "peripheral nervous system"⟩ : Entity .anatomy) }
 def s_ocularGlycosphingolipidDeposition : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.ocular_glycosphingolipid_deposition", "Ocular glycosphingolipid deposition"⟩
@@ -83,8 +83,8 @@ def steps : List Step := [
     grounding := .noTerm, annotations := [{ slot := "locations", curie := "UBERON:0000948", label := "heart" }] },
   { name := "Cardiomyocyte autophagy impairment and oxidative stress", target := .phenotype s_cardiomyocyteAutophagyImpairmentAndOxidativeStress, curie := s_cardiomyocyteAutophagyImpairmentAndOxidativeStress.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000746", label := "cardiac muscle cell" }, { slot := "locations", curie := "UBERON:0000948", label := "heart" }, { slot := "biological_processes", curie := "GO:0006914", label := "autophagy", modifier := "DYSREGULATED" }, { slot := "biological_processes", curie := "GO:0072593", label := "reactive oxygen species metabolic process", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:0006915", label := "apoptotic process", modifier := "INCREASED" }] },
-  { name := "Atrial cardiomyocyte electrophysiological remodeling", target := .process s_atrialCardiomyocyteElectrophysiologicalRemodeling, curie := s_atrialCardiomyocyteElectrophysiologicalRemodeling.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0002129", label := "regular atrial cardiac myocyte" }, { slot := "locations", curie := "UBERON:0002081", label := "cardiac atrium" }, { slot := "biological_processes", curie := "GO:0086001", label := "cardiac muscle cell action potential", modifier := "DYSREGULATED" }] },
+  { name := "Atrial cardiomyocyte electrophysiological remodeling", target := .phenotype s_atrialCardiomyocyteElectrophysiologicalRemodeling, curie := s_atrialCardiomyocyteElectrophysiologicalRemodeling.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "cell_types", curie := "CL:0002129", label := "regular atrial cardiac myocyte" }, { slot := "locations", curie := "UBERON:0002081", label := "cardiac atrium" }, { slot := "biological_processes", curie := "GO:0086001", label := "cardiac muscle cell action potential", modifier := "DYSREGULATED" }] },
   { name := "Vascular endothelial glycosphingolipid storage and dysfunction", target := .process s_vascularEndothelialGlycosphingolipidStorageAndDysfunction, curie := s_vascularEndothelialGlycosphingolipidStorageAndDysfunction.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000115", label := "endothelial cell" }, { slot := "cell_types", curie := "CL:0000192", label := "smooth muscle cell" }, { slot := "locations", curie := "UBERON:0001981", label := "blood vessel" }, { slot := "biological_processes", curie := "GO:0061756", label := "leukocyte adhesion to vascular endothelial cell" }] },
   { name := "Peripheral small-fiber and autonomic glycosphingolipid storage", target := .process s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage, curie := s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage.curie,
@@ -167,7 +167,7 @@ def links : List UnsignedLink := [
   { id := "cardiomyocyteGlycosphingolipidStorage__cardiomyocyteAutophagyImpairmentAndOxidativeStress", agent := s_cardiomyocyteGlycosphingolipidStorage, target := .phenotype s_cardiomyocyteAutophagyImpairmentAndOxidativeStress, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 30965672, polarity := .supports, snippet := "This caused impairment of autophagic flux and protein turnover, resulting in an increase of reactive oxygen species and apoptosis." }] },
-  { id := "cardiomyocyteGlycosphingolipidStorage__atrialCardiomyocyteElectrophysiologicalRemodeling", agent := s_cardiomyocyteGlycosphingolipidStorage, target := .process s_atrialCardiomyocyteElectrophysiologicalRemodeling, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
+  { id := "cardiomyocyteGlycosphingolipidStorage__atrialCardiomyocyteElectrophysiologicalRemodeling", agent := s_cardiomyocyteGlycosphingolipidStorage, target := .phenotype s_atrialCardiomyocyteElectrophysiologicalRemodeling, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 40557493, polarity := .supports, snippet := "GLA p.N215S iPSC-CMs were deficient in α-Gal A and exhibited globotriaosylceramide accumulation. Atrial GLA p.N215S iPSC-CMs demonstrated a more positive diastolic membrane potential, faster action potential upstroke velocity, greater incidence of delayed afterdepolarizations, greater contraction force, and alterations in calcium handling compared with wild-type iPSC-CMs." }] },
   { id := "cardiomyocyteGlycosphingolipidStorage__myocardialHypertrophicAndFibroticRemodeling", agent := s_cardiomyocyteGlycosphingolipidStorage, target := .phenotype s_myocardialHypertrophicAndFibroticRemodeling, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
@@ -266,9 +266,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,
-    skeleton.localSymptoms, skeleton.genes.length) ==
-  (18, 4, 7, 7, 0, 24, 0, 1)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
+    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (18, 3, 7, 7, 1, 0, 24, 0, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (52, 21, 28, 3, 0, 44, 8)
