@@ -46,7 +46,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.15h Fabry gene and treatment joins: Opus (personal), delegated thread, started 2026-12-13 23:3x UTC.
+- G3.15h Fabry gene and treatment joins: PR 153 open (Fabry lowest 0 to 17.9 percent), Lean check pending; coordinator merges when green.
+- G3.15g Gaucher enzyme replacement drugs: Opus (personal), delegated thread, started 2026-12-13 23:40 UTC.
+- G3.15b cystinosis: Opus (personal), delegated thread, started 2026-12-13 23:52 UTC.
 - G3.15b achondroplasia: Opus (personal), delegated thread, started 2026-12-13 21:5x UTC.
 - G2.16f the 21 cells G2.16e left out: Opus (personal), delegated thread, started 2026-12-13 22:5x UTC.
 
