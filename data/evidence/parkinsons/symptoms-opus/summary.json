@@ -1,0 +1,45 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/parkinsons/symptoms-opus/quotes.tsv",
+ "links": [
+  {
+   "link": "S-hyposmia",
+   "statement": "Alpha-Synuclein Aggregation raises Hyposmia",
+   "papers_read": null,
+   "quotes_proposed": 23,
+   "quotes_found_in_paper": 23,
+   "sound_supports": 9,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 8,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.0,
+   "cost_per_sound_quote_usd": 0.0
+  },
+  {
+   "link": "S-depressionSerotonin",
+   "statement": "Serotonergic synaptic transmission lowers Depression",
+   "papers_read": null,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 6,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 6,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.0,
+   "cost_per_sound_quote_usd": 0.0
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.0,
+ "links_waiting": 0,
+ "pending_calls": 0,
+ "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-e0431eee-231b4eeb775459e8/049b877b-593d-4d60-b9c2-71a5267af5a5/scratchpad/c2.json",
+ "sound_quotes": 15,
+ "cost_total_usd": 0.0,
+ "cost_per_sound_quote_usd": 0.0,
+ "checker_cost_per_sound_quote_usd": 0.0
+}

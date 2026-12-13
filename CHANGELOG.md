@@ -2,6 +2,23 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (PR PRNUM, G3.13e: Parkinson's raphe link, depression by serotonin, hyposmia)
+
+- **Parkinson's symptoms 19 to 21 of 58 (depression, hyposmia); steps 20 to 21 of 38 (serotonergic raphe neuron
+  loss); lowest share 32.8 to 35.9 percent, now genes (14 of 39).** Replaces PR 138, which GitHub closed when PR 137's
+  branch was deleted; regenerated on PR 137's review fixes from cache, no new search, same results.
+- **A hand link joins DisMech's raphe step to the model**: raphe neuron loss lowers serotonergic transmission (2
+  papers, both stated: median raphe loss denervates the neuraxis; raphe lesions deplete 5-HT in rats), so the anxiety,
+  fatigue and new depression links chain back to step 11.
+- **Depression by the serotonergic route settles at 6 papers**, 5 of them hedged ("may contribute"), which the
+  meaning ("underlies or correlates with") allows. **2 of the 3 new links rest on hedged quotes** (depression; hyposmia,
+  1 stated of 3); without the hedges neither reaches 2 papers.
+- **Opus on Haiku's turn-downs again found papers** (hyposmia: 9 papers called sound of 22 turned-down quotes), but Opus
+  also accepted "olfactory dysfunction" for hyposmia, a broader target it had turned down as "olfactory deficits" in
+  G3.13d; 5 papers were rejected by hand for that. 3 kept, 2 hedged (correlation, "biological rationale").
+- **Stooped posture, glabellar reflex, hypometric saccades and neurogenic bladder are off the 58** (D4, D6: atypical
+  syndromes only), so they were not searched. `docs/g3-joins.md`, "G3.13e".
+
 ## 2026-12-13 (G3.12k: atypical HUS reaches the G3 bar)
 
 - **aHUS lowest share 81.0 to 90.5 percent (symptoms 17 to 19 of 21); the first disease G3 counts (small diseases 0

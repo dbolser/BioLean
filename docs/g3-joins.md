@@ -1568,6 +1568,71 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.13e: Parkinson's raphe link, depression by serotonin, hyposmia
+
+**Symptoms 19 to 21 of 58 (depression, hyposmia); steps 20 to 21 of 38 (step 11, serotonergic raphe neuron loss).
+Parkinson's lowest share 32.8 to 35.9 percent: genes (14 of 39) are now the lowest; symptoms 36.2, steps 55.3.**
+
+**Carried onto main (PR PRNUM, replaces PR 138).** PR 138 was stacked on PR 137's branch and closed when that branch
+was deleted. Its source changes (the raphe hand link in `parkinsons_step_links.py`, `S-depressionSerotonin`, the 5
+hyposmia rejections) were re-applied on top of PR 137's two review fixes, which touched only the REM and gut links;
+the three G3.13e meanings did not change, so every check is cached and nothing was searched or checked again.
+`parkinsons_step_links.py` reproduces the links file byte for byte; `review --recheck`, `render_joins.py` and
+`render_step_chains.py` give the same Lean files as PR 138. Read-outs: 99 links, 76 at the bar, 54 established, 41
+unsupported, 4 contested, 12 with a sound quote against, 347 quotes (59 human). **Hedges (PR 137's standard: kept only
+where the meaning allows):** the raphe link's 2 quotes are stated; depression (5 of 6 hedged) and hyposmia (2 of 3)
+rest on hedged quotes, both meanings accept "underlies or correlates with", and neither has 2 stated papers.
+
+**Scope: two of the item's parts are off the checklist.** Stooped posture (HP:0025403), glabellar reflex (HP:0030904),
+hypometric saccades (HP:0000571) and neurogenic bladder (HP:0000011) are not among the 58: D4 and D6 dropped them as
+features of the atypical monogenic syndromes only (`data/diseases/manifest.json`, `dropped`). They were not searched;
+G3.13e was written before D4. Of the three "one paper short", only hyposmia counts.
+
+- **Raphe link (hand).** `parkinsons_step_links.py` writes a hand link from DisMech step 11 to the model's
+  serotonergic transmission (GO:0099153, the agent of the anxiety and fatigue links), as program 12's nigral neuron loss
+  lowers striatal dopamine; `HAND` now takes a model entity in its normal sense (`entity`), and such a link reads
+  "lowers". Its meaning names the raphe neurons' loss and accepts less serotonin, 5-HIAA, SERT or serotonergic
+  innervation, in Parkinson's, an animal model or in general. 25 papers, 2 sound: median raphe neuron loss "leads to
+  corresponding serotonergic denervation throughout the neuraxis" (PMID 22033559) and 5,7-DHT raphe lesions in rats
+  "produced selective and substantial 5-HT depletion" (PMID 40903701). The chain raphe loss, serotonergic transmission,
+  anxiety (and fatigue, depression) now joins step 11.
+- **Depression by serotonin** (`S-depressionSerotonin`, beside G3.13's neuroinflammation link, which has none). Seeds:
+  DisMech's raphe table (PMID 42646502) and HPO's papers. 30 papers, 6 sound after the Opus recheck (Haiku 7; Opus
+  turned down 42969617: depression from chronic pain, not Parkinson's). 5 of the 6 are hedged ("might explain", "may
+  contribute", "may be the primary cause", "is thought to contribute"); the meaning allows "underlies or correlates
+  with", so they stay. The one stated quote is SERT PET: "the significant contribution of SERT dysfunction within the
+  limbic system to the development of apathy, depression, and anxiety" (PMID 42064680).
+- **Hyposmia: Opus checked Haiku's 22 turn-downs** (all found quotes on the link, `symptoms-opus/quotes.tsv`), as
+  G3.16e did for steps. Opus called 11 quotes sound in 9 papers. **5 papers were rejected by hand** (`symptoms/rejected.tsv`):
+  they say "olfactory dysfunction", a broader target than hyposmia, the PR 47 rule G3.13d applied to "olfactory
+  deficits" (27503075); Opus applied it to that one and not to these. **Kept 3 papers, 2 hedged**: "it is caused by
+  α-synuclein (aSyn) pathology in the olfactory system" (42911254, from G3.13d), "Their appearance correlates with the
+  systemic distribution of Lewy pathology" of hyposmia among other prodromal signs (28282814), and α-synuclein
+  pathology in olfactory circuits "provides a biological rationale" for hyposmia (42513284). The meaning allows
+  correlation, so both hedged quotes count; without them hyposmia stays at 1.
+
+**Search.** As G3.16c, e: pending route, subagents only (Opus queries and extraction, batch 4; Haiku check; Opus
+recheck of every Haiku-sound quote on the two new links and of hyposmia's turn-downs; then `review --recheck`).
+About 20 subagent calls.
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python scripts/diseases/parkinsons_step_links.py
+    uv run python scripts/diseases/symptom_seeds.py ${P}_symptom_links.json data/diseases/checklists/parkinsons/symptoms.tsv
+    OPUS="--checker-model haiku --batch 4 --keep-earlier --extractor-model opus --searcher-model opus --pending FILE"
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_step_links.json --out $P/steps \
+        --rejected $P/steps/rejected.tsv --lean $M/StepStatements.lean $OPUS \
+        --ids serotonergicRapheNeuronLoss__serotonergicTransmission          # rounds until 0 pending
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean $OPUS --ids S-depressionSerotonin
+    # recheck: the raphe link's Haiku-sound rows appended to steps-opus/haiku-sound.tsv, then G3.16e's check;
+    # symptoms-opus/quotes.tsv = depression's Haiku-sound rows and every hyposmia row found in its paper:
+    uv run python scripts/evidence/link_evidence.py check --links ${P}_symptom_links.json \
+        --ids S-depressionSerotonin,S-hyposmia --quotes $P/symptoms-opus/quotes.tsv --out $P/symptoms-opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links ${P}_symptom_links.json --out $P/symptoms \
+        --lean $M/SymptomStatements.lean --recheck $P/symptoms-opus --rejected $P/symptoms/rejected.tsv
+    # same review for steps (steps-opus), then render_joins.py for symptoms and render_step_chains.py as in G3.16a, b
+
 ## G3.16e: Parkinson's REM, baroreflex and gut chains finished
 
 **Steps 13 to 20 of 38 (34.2 to 52.6 percent); symptoms 17 to 19 of 58 (constipation, abnormal autonomic physiology).

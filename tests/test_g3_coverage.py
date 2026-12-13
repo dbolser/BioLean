@@ -97,10 +97,12 @@ def test_real_repo_g3_baseline() -> None:
     # D4 (2026-12-13) took the symptoms annotated only to the 8 atypical syndromes off the checklist (124 to 58), so
     # steps were the lowest share; symptoms were 19 of 124 (fatigue and freezing of gait stay joined in the model).
     # G3.16c raised steps to 13 of 38, so genes (11 of 39) are the lowest share again.
-    assert pd.lowest_share == 19 / 58  # symptoms since G3.17f (genes 11 / 39 before); 17 / 58 before G3.16e
+    # G3.13e raised symptoms to 21 of 58, so genes (14 of 39) are the lowest share again.
+    assert pd.lowest_share == 14 / 39  # symptoms 19 / 58 before G3.13e; 17 / 58 before G3.16e
 
-    # G3.13c: sleep disturbance, anxiety, fatigue, dyskinesia; G3.16e: constipation, autonomic dysfunction
-    assert pd.checklists["symptoms"].covered == 19
+    # G3.13c: sleep disturbance, anxiety, fatigue, dyskinesia; G3.16e: constipation, autonomic dysfunction;
+    # G3.13e: depression (serotonergic route), hyposmia
+    assert pd.checklists["symptoms"].covered == 21
     assert pd.checklists["symptoms"].total == 58
     assert pd.checklists["symptoms"].unfiltered_total == 82
     assert pd.checklists["genes"].covered == 14  # G3.8 (11); G3.17f: FYN, SH3GL2, STK39
@@ -115,32 +117,33 @@ def test_real_repo_g3_baseline() -> None:
     # (step 29) and REM atonia loss (step 22), and put 27 more steps in the model (StepEntities.lean)
     # G3.16c: mitochondria, oxidative stress, ER stress, BBB, descending drive; G3.16e: pontine pathology, the gut
     # chain (dysbiosis, intestinal inflammation, enteric seeding), the baroreflex chain (denervation, norepinephrine,
-    # baroreflex failure)
-    assert pd.checklists["steps"].covered == 20  # 19 after the rat paper was rejected; the second PR 137 review fix found a second
+    # baroreflex failure); G3.13e: raphe neuron loss (step 11), by a hand link to serotonergic transmission
+    assert pd.checklists["steps"].covered == 21  # 20 before G3.13e; 19 after the rat paper was rejected; the second PR 137 review fix found a second
     # paper for the REM link (a 2022 review restating the 2020 fibril study, PMIDs 36362177 and 33170925)
     assert pd.checklists["steps"].total == 38
-    assert len(pd.checklists["steps"].mapped_uncovered_items) == 16
+    assert len(pd.checklists["steps"].mapped_uncovered_items) == 15
 
     assert pd.readouts is not None
     # 12 of program 12, 35 gene and treatment joins (G3.8), 29 symptom (G3.13 to G3.13d; G3.13d +2 one-paper links,
     # anosmia -1), 14 DisMech step links (G3.16a, b, c, e; 14 at the bar), 5 GO-placed gene joins (G3.17f; 3 at
-    # the bar; 7 since PR 136's review, which added HIP1R and GPNMB)
-    assert pd.readouts.statement_count == 97
+    # the bar; 7 since PR 136's review, which added HIP1R and GPNMB); G3.13e: the raphe and depression links
+    assert pd.readouts.statement_count == 99
     # 49 before G3.13b, 52 before G3.13c, 56 before G3.16a, 58 before G3.16c, 64 before G3.17f, 67 before G3.16e
     # 72 after the first PR 137 review fix (REM link's rat paper); 73 again after the second (a REM review paper)
-    assert pd.readouts.qualifying_link_count == 73
+    # 76 since G3.13e (raphe, depression by serotonin, hyposmia)
+    assert pd.readouts.qualifying_link_count == 76
     assert pd.readouts.verdicts == {
         # 47 before PR 136's review (SH3GL2's third paper); 48 before G3.16e; 52, then 51 in PR 137's review fixes
-        "established": 53,
-        "unsupported": 40,
+        "established": 54,  # 53 before G3.13e
+        "unsupported": 41,  # 40 before G3.13e
         "contested": 4,  # 5 before PR 137's second review fix (the colitis link lost its quote against)
         "refuted": 0,
     }
     # G3.16c: Ndufs4 knockout spares dopaminergic neurons; G3.17f: APOE, GPNMB. 13 before PR 137's second review fix:
     # DSS colitis leaving colonic alpha-synuclein unchanged is about levels, no longer against enteric aggregation
     assert pd.readouts.links_with_sound_quote_against == 12
-    assert pd.readouts.human_evidence_count == 57  # 55 before PR 137's second review fix
-    assert pd.readouts.evidence_count == 337  # 334 before PR 137's second review fix
+    assert pd.readouts.human_evidence_count == 59  # 57 before G3.13e; 55 before PR 137's second review fix
+    assert pd.readouts.evidence_count == 347  # 337 before G3.13e; 334 before PR 137's second review fix
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),
@@ -401,5 +404,5 @@ def test_cli_uv_run_entrypoint() -> None:
     )
     assert proc.returncode == 0
     assert "parkinsons" in proc.stdout
-    assert "32.8% (19/58)" in proc.stdout
-    assert "52.6% (20/38)" in proc.stdout
+    assert "36.2% (21/58)" in proc.stdout
+    assert "55.3% (21/38)" in proc.stdout
