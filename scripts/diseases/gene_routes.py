@@ -80,7 +80,7 @@ def gocam_processes(accessions: set[str], alias: dict[str, str]) -> dict[str, di
     import import_gocam as ig
 
     out: dict[str, dict[str, set[str]]] = defaultdict(lambda: {"own": set(), "paper": set(), "near": set()})
-    models, _ = ig.human_models(check=True)
+    models, _ = ig.human_models()  # downloads the pinned archive on a fresh cache
     for mid, (_, d) in models.items():
         m = ig.Model(mid, d)
         acc_of = {i: c.split(":", 1)[1] for i, c in m.cls.items() if c.startswith("UniProtKB:")}
@@ -191,8 +191,11 @@ def main(argv: list[str]) -> int:
                 print(f"  {n:>3}  {t}  {labels.get(t, '')}  ({breadth.get(t, 0)} human proteins)")
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    ts.write_tsv(args.out_dir / "gene_routes.tsv", COLUMNS, rows)
-    ts.write_tsv(args.out_dir / "gene_routes_summary.tsv", SUMMARY, summary)
+    for name, cols, new in (("gene_routes.tsv", COLUMNS, rows), ("gene_routes_summary.tsv", SUMMARY, summary)):
+        path = args.out_dir / name  # other diseases' rows are kept, as gene_steps.py and gene_sources.py do
+        kept = [r for r in (ts.read_tsv(path) if path.exists() else []) if r["slug"] not in slugs]
+        order = {r["slug"]: i for i, r in enumerate(ts.read_tsv(ts.DATA / "large.tsv"))}
+        ts.write_tsv(path, cols, sorted(kept + new, key=lambda r: order.get(r["slug"], len(order))))
     print("\t".join(SUMMARY))
     for s in summary:
         print("\t".join(s[c] for c in SUMMARY))
