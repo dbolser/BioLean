@@ -744,7 +744,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request PRNUM (G3.17q, Opus 5.5): **Parkinson's genes 16 to 18 of 39 (41.0 to 46.2 percent);
+- 2026-12-13 pull request 149 (G3.17q, Opus 5.5): **Parkinson's genes 16 to 18 of 39 (41.0 to 46.2 percent);
   lowest share 41.0 to 43.1 percent (symptoms lowest again).** No import settles a gene (Reactome: GAK unsigned in
   uncoating; GO-CAM: one RAB29 model, upstream of LRRK2). Decision rows: GPNMB signed lowers MAPK (GO's raises is
   IEA and TAS); RAB29 moved by hand to the autophagy-lysosome step (its GO step 5 paper is mitochondrial fission);
