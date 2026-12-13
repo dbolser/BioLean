@@ -67,13 +67,17 @@ def split(rows: list[dict[str, str]], routes: dict[tuple[str, str], dict[str, st
 
 def main(argv: list[str]) -> int:
     checklists = json.loads((ts.DATA / "manifest.json").read_text(encoding="utf-8"))["checklists"]
-    slugs = argv or [r["slug"] for r in ts.read_tsv(ts.DATA / "large.tsv")]
+    slugs = list(dict.fromkeys(argv)) or [r["slug"] for r in ts.read_tsv(ts.DATA / "large.tsv")]
     slugs = [s for s in slugs if checklists[s]["genes"]["status"] == "imported"]
     path = ts.JOINS / "gene_sources.tsv"
     rows = [r for r in (ts.read_tsv(path) if path.exists() else []) if r["slug"] not in slugs]
     for slug in slugs:
         genes = ts.read_tsv(ts.ROOT / checklists[slug]["genes"]["path"])
         by_gene = sources(genes[0]["submitters"].split(";")[0].strip())
+        # A checklist gene the paged lookup never reached has no sources: unknown, not GWAS-only.
+        if unseen := [g["gene_symbol"] for g in genes if g["gene_symbol"] not in by_gene]:
+            raise SystemExit(f"{slug}: {len(unseen)} checklist genes not in the Open Targets pages read "
+                             f"({', '.join(unseen[:10])}); nothing written")
         rows += [{"slug": slug, "gene": g["gene_symbol"], "score": g["score"],
                   "sources": "; ".join(sorted(by_gene.get(g["gene_symbol"], ()))),
                   "gene_level": "yes" if by_gene.get(g["gene_symbol"], set()) & GENE_LEVEL else "no"}
@@ -81,6 +85,11 @@ def main(argv: list[str]) -> int:
     ts.write_tsv(path, COLUMNS, rows)
     routes_path = ts.JOINS / "gene_routes.tsv"
     routes = {(r["slug"], r["gene"]): r for r in (ts.read_tsv(routes_path) if routes_path.exists() else [])}
+    # Placement counts need route data for every selected gene; without it they would read as zeros.
+    if lacking := [(r["slug"], r["gene"]) for r in rows if r["slug"] in slugs and (r["slug"], r["gene"]) not in routes]:
+        print(f"{routes_path.name} lacks {len(lacking)} of these genes (e.g. {lacking[0]}): run gene_routes.py for "
+              f"{', '.join(sorted({s for s, _ in lacking}))} first; placement counts not printed", file=sys.stderr)
+        return 1
     keys = list(split([], routes))
     print("\t".join(["slug", *keys]))
     for slug in slugs:

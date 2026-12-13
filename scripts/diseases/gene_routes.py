@@ -129,7 +129,7 @@ def main(argv: list[str]) -> int:
     p.add_argument("--out-dir", type=Path, default=ts.JOINS)
     args = p.parse_args(argv)
     checklists = json.loads((ts.DATA / "manifest.json").read_text(encoding="utf-8"))["checklists"]
-    slugs = args.slugs or [r["slug"] for r in ts.read_tsv(ts.DATA / "large.tsv")]
+    slugs = list(dict.fromkeys(args.slugs)) or [r["slug"] for r in ts.read_tsv(ts.DATA / "large.tsv")]
     slugs = [s for s in slugs if checklists[s]["steps"]["status"] == "imported"
              and checklists[s]["genes"]["status"] == "imported"]  # fmt: skip
     genes = {s: ts.read_tsv(ts.ROOT / checklists[s]["genes"]["path"]) for s in slugs}

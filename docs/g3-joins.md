@@ -2060,8 +2060,10 @@ not.
 - **A gene-level checklist would be thin for immune diseases:** asthma 2 genes, multiple sclerosis 2, type 1
   diabetes 5 (none placed), rheumatoid arthritis 6. Their known mechanism genes (IL33, TSLP, IL2RA) are GWAS-only in
   Open Targets and curated GO still places 23 to 30 of them. A middle rule, a GWAS gene also counts when a mouse
-  model (IMPC) or an approved drug's target backs it, gives 225 genes across the 9 diseases, 118 of them placed
-  (52.4 percent): type 2 diabetes 53 (25 placed), rheumatoid arthritis 33 (22), asthma 15 (11).
+  model (IMPC) or a drug target with clinical precedence (Open Targets' ChEMBL evidence: approved or in trial; the data
+  do not say which) backs it, gives 225 genes across the 9 diseases, 118 of them placed by curated GO (52.4 percent;
+  131 by any strict route): type 2 diabetes 53 (22 by curated GO, 25 by any strict route), rheumatoid arthritis 33
+  (18, 22), asthma 15 (10, 11).
 
 **Recommendation.** Build no Reactome, GO-CAM or IEA gene route: curated GO already holds what they know. Link type 2
 diabetes's 3 extra genes by hand. Ask Dan to narrow the gene checklist to genes with evidence about the gene itself

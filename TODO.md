@@ -114,9 +114,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   GO) and GLP1R (Reactome and GO-CAM) reach steps 5 and 11 (insulin secretion, incretin axis); curated GO misses them.
   `gene_steps.py links` takes curated rows only, so add them as hand links (as G3.8c's), then search at 12 papers.
   Ceiling moves from 36 to 39 of 243. `data/diseases/joins/gene_routes.tsv` has the steps per route.
-- **G3.17o Coronary artery disease: read the 17 genes only Reactome's upper pathways place** (tiny; from G3.17k).
-  They come through top-level "Extracellular matrix organization" and "Hemostasis" (CTRB1, ATP1B1, PDE5A, ...);
-  expect few to be real. Keep the ones a paper could support, as hand links beside G3.17b's 36. Do not build a
+- **G3.17o Coronary artery disease: read the 17 genes the other routes newly place** (tiny; from G3.17k). 14 come
+  only through Reactome's top-level "Extracellular matrix organization" and "Hemostasis" (CTRB1, ATP1B1, PDE5A, ...);
+  ANGPTL4 by IEA GO only; FBN2 and HTRA1 also by lower Reactome pathways. Expect few to be real. Keep the ones a paper could support, as hand links beside G3.17b's 36. Do not build a
   Reactome gene route: across 9 large diseases it adds 27 genes of 784 (`docs/g3-joins.md`, "G3.17k").
 - **G3.17m Register every disease's join links file at once** (code, small; step out, from the G3.17b, d, e, g, h
   pattern). Five Ready tasks each start with "register the join links file first (as G3.8c)". Do it once for coronary
@@ -606,8 +606,8 @@ Any time:
   large diseases: 663 of 784 genes are locus-only. Options: (a) keep D12; type 2 diabetes genes stop near 16 percent
   and the disease can never count. (b) Checklist = genes with gene-level evidence, locus-only genes shown beside the
   share: type 2 diabetes 27, Parkinson's 20, colorectal 38, Alzheimer's 12, CAD 9, RA 6, type 1 diabetes 5, asthma 2,
-  MS 2 (thin for the immune diseases). (c) As (b), plus a locus gene backed by a mouse model or an approved drug's
-  target: 225 genes, type 2 diabetes 53, RA 33, asthma 15. Recommendation: (b), or (c) if 2 genes is too few for
+  MS 2 (thin for the immune diseases). (c) As (b), plus a locus gene backed by a mouse model or a drug target with
+  clinical precedence (approved or in trial; Open Targets does not say which): 225 genes, type 2 diabetes 53, RA 33, asthma 15. Recommendation: (b), or (c) if 2 genes is too few for
   asthma and MS. Tables in `docs/g3-joins.md`, "G3.17k"; per-gene data in `data/diseases/joins/gene_sources.tsv`.
 - **May a disease's symptom list join a mechanism to a symptom? (G3.8n)** Asthma papers say "asthma is characterised
   by episodes of airway narrowing leading to ... wheeze, shortness of breath, chest tightness and cough" (PMID
