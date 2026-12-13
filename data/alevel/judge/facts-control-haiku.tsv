@@ -52,3 +52,30 @@ AQA	3.3.4.2-1	29539b58fa683e2589437135de19edfafec85534873285e65444fc3c808da029	h
 AQA	3.3.4.2-2	d7e5cba50a150e54d9cf52bb9b8b317e2d0fe8df550e602de9ff04a5128f61b0	haiku (agent)	yes	0.000000	Claims 1 to 7 each state one required fact in matching terms. No fact is missing.	F1;F2;F3;F4;F5;F6;F7				
 AQA	3.3.4.2-3	500b263e87adc1c82f18af390bfaf4dd861581c69c2fbe7668385b8d85604a85	haiku (agent)	yes	0.000000	Claims 1 to 6 each state one required fact in matching terms. No fact is missing.	F1;F2;F3;F4;F5;F6				
 AQA	3.3.4.2-4	64220c5ac2c60a0e3bbbeab580be4d71eafd046815b5022b3ae0c8e04226f53f	haiku (agent)	yes	0.000000	Claims 1 to 5 match facts F1 to F5 one for one, covering the ringing results, tracer studies, sucrose gradient and differing solute movement.	F1;F2;F3;F4;F5				
+AQA	3.4.2-2	7c91a1b56257527c8a54d344f030c99d897498bdde0c3e7c89445e4ed1e9a4d0	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4;F5;F6;F7				
+AQA	3.4.2-7	043be083d253b9f59fa79704c9f1f6bc165aa9b0dc934a7e49ec95af928e98ae	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4;F5;F6;F7;F8				
+AQA	3.4.3-5	fa753c4b84a73fa20fd66125900108d1958e6576641da5de141a7805387333a8	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4;F5;F6;F7				
+AQA	3.4.3-6	fe9d7c5bdfb85b52a579c5403fbff4421d79ece287f1bd747ac04148cedeadb9	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4;F5				
+AQA	3.4.3-7	47c8eab9948aecb5c62e3c50fc5ab97ea9aefe4d8f4d50449405eba286ac1b83	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4;F5				
+AQA	3.4.3-8	6549d2859d68fda0c1ab60f4bc32b9d3feb013284ffff6dadeab08630a01562c	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4;F5				
+AQA	3.4.4-3	4dd3b237f590c9ac18a642aee7b9fbb8cccd4a151f12c80100b29d019e5a4ddf	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4;F5;F6				
+AQA	3.4.4-8	2c272da0a46689825910bf59b9990701d16f080ffc7b82074e3210c8b1c89606	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4;F5;F6;F7				
+AQA	3.4.4-10	92c104984708b0687f222357e36dee0e3cde9a9e1a8eaf3366a90c2ae7b3d9e0	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4;F5				
+AQA	3.4.5-5	6fb2fe0e2572240dfaf498f40cd7cdfbf52899c96d1cab7b95b09330e5547404	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4;F5;F6;F7				
+AQA	3.5.1-4	898e39437cbdfa2f45f13aeb68fc331ee165787c10a8290bd51716aa1e8d3365	haiku (agent)	yes	0.000000	Each of F1 to F6 matches a claim in full, including the limiting-factor, light, CO2 and temperature points. No fact is missing.	F1;F2;F3;F4;F5;F6				
+AQA	3.5.4-3	03078e95bbe3a39d7dc6dcf46a709660ce6d2ec447b7f9aae303e362df1bc6fe	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4				
+AQA	3.5.4-4	69d66105d1bfd45a734ed8bb1ba25030849df08f9ba0eebc8e03d1783f18ee26	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4;F5				
+AQA	3.5.4-5	bbd0b4a55682b21e00063eca1f055b890073ffc8123a42752da5c1ed4e9eb89b	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4;F5;F6;F7;F8				
+AQA	3.5.4-7	64179dfad401d4325d18f75b883639cdcfd9e49a7266af73920024b396a817aa	haiku (agent)	yes	0.000000	Each of F1 to F6 matches a claim in full. No fact is missing.	F1;F2;F3;F4;F5;F6				
+AQA	3.7.1-6	66ed3c5808a92a527be57fefabbff72fda58cc996b3de461359f8330371c2e38	haiku (agent)	yes	0.000000	Each required fact has a claim that states it in full. No fact is missing.	F1;F2;F3;F4;F5;F6;F7;F8				
+AQA	3.7.1-8	7aad33c9c52ba88321efdf8fc5e45ca7b0fd5c654e058547251630827054e6b5	haiku (agent)	yes	0.000000	Each of F1 to F8 matches a claim in full. No fact is missing.	F1;F2;F3;F4;F5;F6;F7;F8				
+AQA	3.7.2-3	d3b3b8d1bdbf5b9c787c9767061cb32f51a6cddc5ea02e3e2aac32dec377e3d9	haiku (agent)	yes	0.000000	Each of F1 to F4 matches a claim in full. No fact is missing.	F1;F2;F3;F4				
+AQA	3.7.3-4	90da3a3abc8c07a016c8cd2db4e122f0f35bbaad1c061a554698095398c607f1	haiku (agent)	yes	0.000000	Each of F1 to F6 matches a claim in full. No fact is missing.	F1;F2;F3;F4;F5;F6				
+AQA	3.7.3-7	48364f53337f2d8472f3a5f2d704e4725433cd5b75266160e1e8c4430a6b4783	haiku (agent)	yes	0.000000	Each of F1 to F6 matches a claim in full. No fact is missing.	F1;F2;F3;F4;F5;F6				
+AQA	3.7.3-8	46eb4176ffd39751f4303d41d46493f536eaf264b7ef4b2f7278742644dd108b	haiku (agent)	yes	0.000000	Each of F1 to F5 matches a claim in full. No fact is missing.	F1;F2;F3;F4;F5				
+AQA	3.7.3-9	6fe9f0a8db19847b3b68e40b7684e83cbfc2db1b69dfbcf39625d0735176896b	haiku (agent)	yes	0.000000	Each of F1 to F6 matches a claim in full. No fact is missing.	F1;F2;F3;F4;F5;F6				
+AQA	3.7.3-10	27117eb7dae324248a27a7772c13876915c7d7c772248c3ced6aa4e3e3c1e6a3	haiku (agent)	yes	0.000000	Each of F1 to F6 matches a claim in full. No fact is missing.	F1;F2;F3;F4;F5;F6				
+AQA	3.7.3-11	fcbd8d6b5e07120023fa3b65b1eef08d35088713d32ad84855600c48699c12e8	haiku (agent)	yes	0.000000	Each of F1 to F7 matches a claim in full. No fact is missing.	F1;F2;F3;F4;F5;F6;F7				
+AQA	3.7.3-12	84a7568a8008b422e98fe4d76778dcd02fbfb945f80e4e8e54e0d4ceeb530fb5	haiku (agent)	yes	0.000000	Each of F1 to F6 matches a claim in full. No fact is missing.	F1;F2;F3;F4;F5;F6				
+AQA	3.7.4-6	c491284c5b2444d8bb0ff732f2a609327b14945d0ff85fa73a542af6e4c928bf	haiku (agent)	yes	0.000000	Each of F1 to F7 matches a claim in full. No fact is missing.	F1;F2;F3;F4;F5;F6;F7				
+AQA	3.7.4-10	d62f1325e9ee9cceee57e867bfe46ac24a111d85bdbf95ebfbe7fcf7c3ee781e	haiku (agent)	yes	0.000000	Each of F1 to F6 matches a claim in full. No fact is missing.	F1;F2;F3;F4;F5;F6				

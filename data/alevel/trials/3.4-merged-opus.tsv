@@ -1,0 +1,63 @@
+board	spec_id	fact_id	fact	origin	model	prompt_version	cost_usd
+AQA	3.4.2-2	F1	Messenger RNA is a single, linear polynucleotide strand of RNA nucleotides containing ribose and the bases adenine, uracil, cytosine and guanine.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.4.2-2	F2	Messenger RNA has no hydrogen bonds between its bases holding it in a fixed shape, so it stays an unfolded strand.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.2-2	F3	Messenger RNA carries a sequence of codons, each of three bases, complementary to the template strand of a gene.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.2-2	F4	Transfer RNA is a single polynucleotide strand of RNA folded into a clover-leaf shape, held by hydrogen bonds between paired bases.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.2-2	F5	Each transfer RNA molecule has an anticodon of three bases that pairs with a complementary codon on messenger RNA.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.2-2	F6	Each transfer RNA molecule has a binding site at one end where one specific amino acid attaches.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.2-2	F7	Transfer RNA molecules are much shorter than messenger RNA molecules.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.2-7	F1	The genetic code is a triplet code: each group of three bases on messenger RNA, called a codon, codes for one amino acid or a stop signal.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.4.2-7	F2	Messenger RNA is complementary to the template strand of DNA, with uracil in RNA pairing with adenine in DNA in place of thymine.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.2-7	F3	The coding strand of DNA has the same base sequence as the messenger RNA, except that thymine in DNA appears as uracil in RNA.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.2-7	F4	The genetic code is non-overlapping: messenger RNA is read in one direction from a start codon, and each base belongs to only one codon.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.2-7	F5	The genetic code is degenerate: most amino acids are coded for by more than one codon, but each codon codes for only one amino acid.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.2-7	F6	Stop codons do not code for an amino acid and end translation of the polypeptide.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.2-7	F7	A genetic code table gives the amino acid for each messenger RNA codon, so the codons read in order give the order of amino acids in the polypeptide.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.2-7	F8	A transfer RNA anticodon is complementary to the messenger RNA codon, so a genetic code table of messenger RNA codons is read using the codon, not the anticodon.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-5	F1	Before meiosis, the DNA replicates, so each chromosome consists of two identical sister chromatids joined at a centromere.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.4.3-5	F2	In meiosis I, homologous chromosomes pair up and are then separated, so each of the two cells formed gets one chromosome of each homologous pair.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-5	F3	After meiosis I, each cell is haploid but each chromosome still consists of two sister chromatids.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-5	F4	Crossing over in prophase I swaps sections between non-sister chromatids, so chromatids after meiosis I may carry sections from both homologous chromosomes.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-5	F5	In meiosis II, the centromeres divide and the sister chromatids of each chromosome separate into different cells, each chromatid becoming a single chromosome.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-5	F6	Meiosis of one diploid cell produces four haploid cells, each with one single-chromatid chromosome from each homologous pair.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-5	F7	Crossing over and independent segregation in meiosis I mean the four cells produced by meiosis differ from one another in their alleles.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-6	F1	Mitosis involves one nuclear division and produces two daughter cells, whereas meiosis involves two nuclear divisions and produces four daughter cells.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.4.3-6	F2	Mitosis produces cells with the same number of chromosomes as the parent cell, whereas meiosis halves the chromosome number, producing haploid cells.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-6	F3	Mitosis produces daughter cells that are genetically identical to each other and to the parent cell.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-6	F4	[...] and from the parent cell.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-6	F5	Crossing over between homologous chromosomes and independent segregation of homologous chromosomes in meiosis create genetic variation among the daughter cells.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-7	F1	Meiosis halves the chromosome number, turning a diploid cell into haploid cells.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.4.3-7	F2	In any life cycle, meiosis occurs at the point where a diploid stage gives rise to a haploid stage.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-7	F3	Fertilisation doubles the chromosome number, turning haploid gametes into a diploid zygote.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-7	F4	Mitosis keeps the chromosome number the same, so it can occur in both haploid and diploid stages of a life cycle.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-7	F5	In animals, meiosis occurs when gametes form, but in plants and many fungi and algae meiosis may form haploid spores that grow by mitosis before gametes form.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-8	F1	Gametes are haploid cells produced by meiosis, and gametes from one parent differ genetically because of crossing over and independent segregation in meiosis.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.4.3-8	F2	Fertilisation is random: any male gamete can fuse with any female gamete.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-8	F3	At fertilisation, two haploid gametes fuse to form a diploid zygote, with one set of chromosomes from each parent.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-8	F4	Random fusion of gametes produces new combinations of alleles, so offspring differ genetically from each other and from their parents.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.3-8	F5	Random fusion of gametes adds to the genetic variation already produced by crossing over and independent segregation in meiosis.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-3	F1	Individuals in a population vary, and some of this variation is caused by different alleles that arise by random mutation.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.4.4-3	F2	Selection pressures such as predation, disease and competition make some phenotypes better suited to the environment than others.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-3	F3	Individuals with alleles giving an advantageous phenotype are more likely to survive and reproduce; this is natural selection.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-3	F4	Individuals that survive and reproduce pass on their advantageous alleles to their offspring.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-3	F5	Over many generations, natural selection increases the frequency of advantageous alleles in the population and decreases the frequency of other alleles.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-3	F6	Evolution is a change in allele frequencies in a population over time.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-8	F1	Directional selection favours individuals with a phenotype at one extreme of the range, so the mean of the population shifts towards that extreme.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.4.4-8	F2	Directional selection occurs when the environment changes, so that an extreme phenotype becomes better suited than the previous average.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-8	F3	In a bacterial population, a random mutation can produce an allele for antibiotic resistance; when antibiotic is used, resistant bacteria survive while non-resistant bacteria die.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-8	F4	Antibiotic-resistant bacteria reproduce and pass the resistance allele to offspring, so the frequency of the resistance allele in the population increases over generations.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-8	F5	Stabilising selection favours individuals with a phenotype near the mean and selects against both extremes, so the mean stays the same and the range narrows.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-8	F6	Stabilising selection occurs when the environment stays the same, and it reduces variation in the population.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-8	F7	Human babies of very low or very high birth weight have higher death rates than babies of average birth weight, so birth weight is under stabilising selection.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-10	F1	Individuals in a population vary in phenotype because of differences in their alleles, which arise from mutation.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.4.4-10	F2	A change in the environment or a new selection pressure, such as a predator, disease or toxin, makes some phenotypes better suited than others.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-10	F3	Individuals with a phenotype better suited to the environment are more likely to survive, reproduce and pass on their alleles to offspring.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-10	F4	Over many generations, the frequency of alleles giving the advantageous phenotype rises, so the population changes in the characteristic the selection pressure acts on.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.4-10	F5	Directional selection shifts the mean phenotype of a population towards one extreme, whereas stabilising selection keeps the mean phenotype and reduces the range.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.5-5	F1	Closely related species share a more recent common ancestor, so they have more similar DNA base sequences and more similar proteins than distantly related species.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.4.5-5	F2	Genome sequencing finds the order of bases in an organism's DNA, so the base sequences of different species can be compared directly.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.5-5	F3	The fewer differences between the DNA base sequences of two species, the more closely related the species are.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.5-5	F4	The amino acid sequences of the same protein in different species can be compared; fewer differences show a closer evolutionary relationship.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.5-5	F5	In immunological comparison, antibodies raised against a protein from one species are mixed with the same protein from another species.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.5-5	F6	The more closely related two species are, the more similar their proteins, so the more antibody binds and the more precipitate forms.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.4.5-5	F7	Evidence from gene sequencing and immunology has led to some organisms being reclassified, correcting classifications based only on observable features.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0

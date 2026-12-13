@@ -1,0 +1,60 @@
+board	spec_id	fact_id	fact	origin	model	prompt_version	cost_usd
+AQA	3.4.2-2	F1	Messenger RNA is a single, linear polynucleotide strand of RNA nucleotides containing ribose and the bases adenine, uracil, cytosine and guanine.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.4.2-2	F2	Messenger RNA carries a sequence of codons, each of three bases, that is complementary to the template strand of a gene.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.2-2	F3	Messenger RNA has no hydrogen bonds between its bases holding it in a fixed shape, so it stays a straight, unfolded strand.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.2-2	F4	Transfer RNA is a single polynucleotide strand of RNA folded into a clover-leaf shape, held by hydrogen bonds between paired bases.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.2-2	F5	Each transfer RNA molecule has an anticodon of three bases that pairs with a complementary codon on messenger RNA.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.2-2	F6	Each transfer RNA molecule has a binding site at one end where one specific amino acid attaches.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.2-7	F1	The genetic code is a triplet code: each sequence of three bases, a codon, codes for one amino acid.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.4.2-7	F2	The genetic code is non-overlapping: each base is read as part of only one codon.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.2-7	F3	The genetic code is degenerate: most amino acids are coded for by more than one codon.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.2-7	F4	The genetic code is read from a start codon, and stop codons do not code for an amino acid but end the polypeptide.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.2-7	F5	Messenger RNA codons are complementary to the DNA template strand, with uracil in RNA pairing with adenine in DNA.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.2-7	F6	A transfer RNA anticodon is complementary to the messenger RNA codon, so the codon, not the anticodon, is looked up in a genetic code table.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.2-7	F7	The order of codons in messenger RNA decides the order of amino acids in the polypeptide.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-5	F1	Before meiosis, each chromosome is replicated, so it consists of two sister chromatids joined at a centromere.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.4.3-5	F2	In meiosis I, homologous chromosomes pair up and are then separated, so each of the two cells gets one chromosome of each homologous pair.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-5	F3	After meiosis I, each cell is haploid but each chromosome still consists of two chromatids.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-5	F4	In meiosis II, the sister chromatids of each chromosome are separated into different cells.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-5	F5	Meiosis of one diploid cell produces four haploid cells, each with one chromatid from each homologous pair.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-5	F6	Crossing over and independent segregation in meiosis I mean the chromosomes in the four cells after meiosis differ from one another in their alleles.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-6	F1	Mitosis involves one nuclear division and produces two daughter cells, whereas meiosis involves two divisions and produces four daughter cells.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.4.3-6	F2	Mitosis produces cells with the same number of chromosomes as the parent cell, whereas meiosis halves the chromosome number, producing haploid cells.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-6	F3	Mitosis produces daughter cells that are genetically identical to each other and to the parent cell.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-6	F4	[...] and from the parent cell.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-6	F5	Crossing over between homologous chromosomes and independent segregation of homologous chromosomes in meiosis create genetic variation among the daughter cells.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-7	F1	Meiosis halves the chromosome number, turning a diploid cell into haploid cells.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.4.3-7	F2	In any life cycle, meiosis occurs at the point where a diploid stage gives rise to a haploid stage.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-7	F3	Fertilisation doubles the chromosome number, turning haploid gametes into a diploid zygote.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-7	F4	Mitosis keeps the chromosome number the same, so it can occur in both haploid and diploid stages of a life cycle.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-7	F5	In animals, meiosis occurs when gametes are formed, but in other life cycles, such as those of fungi and plants, it may occur at other stages.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-8	F1	Gametes are haploid cells produced by meiosis, and each gamete carries a different combination of alleles.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.4.3-8	F2	At fertilisation, two haploid gametes fuse to form a diploid zygote, restoring the full chromosome number.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-8	F3	Fertilisation is random: any male gamete can fuse with any female gamete.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-8	F4	Random fertilisation produces new combinations of alleles from two parents, so offspring are genetically different from each other and from their parents.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.3-8	F5	Random fusion of gametes adds to the genetic variation already produced by crossing over and independent segregation in meiosis.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-3	F1	Random mutation produces new alleles of a gene, which creates genetic variation within a population.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.4.4-3	F2	Many new alleles are harmful or neutral, but some give an advantage in a particular environment.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-3	F3	Individuals with an advantageous allele are more likely to survive and reproduce, because of selection pressures such as predation, disease and competition.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-3	F4	Individuals that survive and reproduce pass the advantageous allele on to their offspring.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-3	F5	Over many generations, natural selection increases the frequency of an advantageous allele in the population.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-3	F6	Evolution is a change in allele frequencies in a population over time.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-8	F1	Directional selection favours individuals with a phenotype at one extreme of the range, so the mean of the population shifts towards that extreme.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.4.4-8	F2	Directional selection occurs when the environment changes.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-8	F3	When antibiotic is used, bacteria with an allele for antibiotic resistance survive and reproduce, so the frequency of the resistance allele rises: directional selection.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-8	F4	Stabilising selection favours individuals with a phenotype near the mean, and selects against both extremes.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-8	F5	Stabilising selection keeps the mean the same and narrows the range of phenotypes, and occurs when the environment stays the same.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-8	F6	Human babies of very low or very high birth weight have higher death rates than babies of average birth weight, so birth weight is under stabilising selection.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-10	F1	Individuals in a population vary in phenotype because of differences in their alleles, which arise from mutation.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.4.4-10	F2	A selection pressure, such as a predator, disease or change in climate, affects how likely individuals are to survive.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-10	F3	Individuals with a phenotype better suited to the environment are more likely to survive and reproduce.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-10	F4	Individuals that survive and reproduce pass on their advantageous alleles to their offspring.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-10	F5	Over many generations, natural selection increases the frequency of advantageous alleles in a population.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.4-10	F6	Directional selection shifts the mean phenotype of a population towards one extreme, whereas stabilising selection keeps the mean phenotype and reduces the range.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.5-5	F1	Genome sequencing finds the order of bases in an organism's DNA, so the base sequences of different species can be compared directly.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.4.5-5	F2	The more similar the DNA base sequences of two species, the more closely related they are and the more recently they shared a common ancestor.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.5-5	F3	The amino acid sequences of the same protein in different species can be compared; fewer differences show a closer evolutionary relationship.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.5-5	F4	Comparing messenger RNA base sequences between species also shows how closely related the species are.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.5-5	F5	In immunological comparison, antibodies raised against a protein from one species are mixed with the same protein from another species.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.5-5	F6	The more closely related two species are, the more similar their proteins, so the more antibody binds and the more precipitate forms.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.4.5-5	F7	Evidence from gene sequencing and immunology has led to some organisms being reclassified.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
