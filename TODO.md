@@ -743,7 +743,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request PRNUM (G3.17p, Opus 5.5): **Parkinson's genes 14 to 16 of 39 (35.9 to 41.0 percent): RIT2
+- 2026-12-13 pull request 145 (G3.17p, Opus 5.5): **Parkinson's genes 14 to 16 of 39 (35.9 to 41.0 percent): RIT2
   (3 papers) and APOE (6 for, 2 against; contested to unsupported) join;** Parkinson's lowest share 35.9 to 36.2 percent (symptoms 21 of 58 lowest again, since PR 141).
   48-paper search (Europe PMC gave 27 to 47 a link), the 3 retargeted links still short (GAK, HIP1R, RAB29) with new queries. Haiku 6 sound of 25;
   Opus checked all 25 and kept 14 (11 for, 3 against), adding allele, citing and refuting quotes Haiku turned down.
