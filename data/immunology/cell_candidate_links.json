@@ -729,6 +729,707 @@
      "curie": "GO:0001816"
     }
    }
+  },
+  {
+   "id": "CL_0000788-function",
+   "kind": "cell",
+   "agent": "naive B cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "lymphocyte migration"
+   ],
+   "need": 1,
+   "meaning": "A naive B cell is a mature B cell that has the phenotype surface IgD-positive, surface IgM-positive, CD20-positive, CD27-negative and that has not yet been activated by antigen in the periphery. Also called: naive B lymphocyte; naive B-cell; naive B-lymphocyte.",
+   "seed_pmids": [
+    "19447676",
+    "20081059",
+    "20839338",
+    "20933013",
+    "22343568",
+    "31624246",
+    "6364822",
+    "25827019",
+    "28459117",
+    "31892341",
+    "32079746",
+    "24337546"
+   ],
+   "cell": "CL:0000788",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "lymphocyte migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0072676"
+    }
+   }
+  },
+  {
+   "id": "CL_0000898-function",
+   "kind": "cell",
+   "agent": "naive T cell",
+   "effect": "function",
+   "targets": [
+    "T cell migration",
+    "T cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "Mature T cell not yet exposed to antigen with the phenotype CCR7-positive, CD45RA-positive, and CD127-positive. This cell type is also described as being CD25-negative, CD62L-high and CD44-low. Also called: naive T lymphocyte; naive T-cell; naive T-lymphocyte.",
+   "seed_pmids": [
+    "19100699"
+   ],
+   "cell": "CL:0000898",
+   "objects": {
+    "T cell migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0072678"
+    },
+    "T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042098"
+    }
+   }
+  },
+  {
+   "id": "CL_0000900-function",
+   "kind": "cell",
+   "agent": "naive thymus-derived CD8-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "T cell migration",
+    "T cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive, alpha-beta T cell that has not experienced activation via antigen contact and has the phenotype CD45RA-positive, CCR7-positive and CD127-positive. This cell type is also described as being CD25-negative, CD62L-high and CD44-low. Also called: naive thymus-dervied CD8-positive, alpha-beta T lymphocyte; naive thymus-dervied CD8-positive, alpha-beta T-cell; naive thymus-dervied CD8-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [
+    "22343568",
+    "18785267",
+    "30824527",
+    "31892341"
+   ],
+   "cell": "CL:0000900",
+   "objects": {
+    "T cell migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0072678"
+    },
+    "T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042098"
+    }
+   }
+  },
+  {
+   "id": "CL_0000970-function",
+   "kind": "cell",
+   "agent": "unswitched memory B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin production",
+    "humoral immune response"
+   ],
+   "need": 1,
+   "meaning": "An unswitched memory B cell is a memory B cell that has the phenotype IgM-positive, IgD-positive, CD27-positive, CD138-negative, IgG-negative, IgE-negative, and IgA-negative. Also called: non-class-switched memory B cell; unswitched memory B lymphocyte; unswitched memory B-cell; unswitched memory B-lymphocyte.",
+   "seed_pmids": [
+    "20933013",
+    "22343568",
+    "17067941",
+    "28459117",
+    "32079746"
+   ],
+   "cell": "CL:0000970",
+   "objects": {
+    "immunoglobulin production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002377"
+    },
+    "humoral immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006959"
+    }
+   }
+  },
+  {
+   "id": "CL_0000972-function",
+   "kind": "cell",
+   "agent": "class switched memory B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin production",
+    "humoral immune response"
+   ],
+   "need": 1,
+   "meaning": "A class switched memory B cell is a memory B cell that has undergone Ig class switching and therefore is IgM-negative on the cell surface. These cells are CD27-positive and have either IgG, IgE, or IgA on the cell surface. Also called: class switched memory B lymphocyte; class switched memory B-cell; class switched memory B-lymphocyte.",
+   "seed_pmids": [
+    "20933013",
+    "9295047",
+    "17067941",
+    "24337546",
+    "28459117",
+    "31892341",
+    "32079746",
+    "33074357"
+   ],
+   "cell": "CL:0000972",
+   "objects": {
+    "immunoglobulin production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002377"
+    },
+    "humoral immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006959"
+    }
+   }
+  },
+  {
+   "id": "CL_0001054-function",
+   "kind": "cell",
+   "agent": "CD14-positive monocyte",
+   "effect": "function",
+   "targets": [
+    "phagocytosis",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "A monocyte that expresses CD14 and is negative for the lineage markers CD3, CD19, and CD20.",
+   "seed_pmids": [
+    "22343568"
+   ],
+   "cell": "CL:0001054",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0002057-function",
+   "kind": "cell",
+   "agent": "CD14-positive, CD16-negative classical monocyte",
+   "effect": "function",
+   "targets": [
+    "phagocytosis",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "A classical monocyte that is CD14-positive, CD16-negative, CD64-positive, CD163-positive. Also called: CD16- monocyte; CD16-negative monocyte.",
+   "seed_pmids": [
+    "15615263",
+    "1706877",
+    "19689341",
+    "22343568"
+   ],
+   "cell": "CL:0002057",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0000868-function",
+   "kind": "cell",
+   "agent": "lymph node macrophage",
+   "effect": "function",
+   "targets": [
+    "phagocytosis",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A secondary lymphoid organ macrophage found in a lymph node. This cell is CD169-high. Also called: MF.LN.",
+   "seed_pmids": [
+    "11971865"
+   ],
+   "cell": "CL:0000868",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0000876-function",
+   "kind": "cell",
+   "agent": "splenic white pulp macrophage",
+   "effect": "function",
+   "targets": [
+    "phagocytosis",
+    "apoptotic cell clearance"
+   ],
+   "need": 1,
+   "meaning": "A splenic macrophage found in the white pulp of the spleen. Markers include F4/80-negative, CD68-positive, and macrosialin-positive.",
+   "seed_pmids": [
+    "11207597",
+    "25827019",
+    "31892341",
+    "21394653"
+   ],
+   "cell": "CL:0000876",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "apoptotic cell clearance": {
+     "rel": "RO:0002215",
+     "curie": "GO:0043277"
+    }
+   }
+  },
+  {
+   "id": "CL_0020030-function",
+   "kind": "cell",
+   "agent": "CD4-positive exhausted alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "interleukin-10 production",
+    "interleukin-21 production"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive alpha-beta T cell that displays impaired function and altered differentiation as a result of chronic antigenic stimulation (e.g., chronic infection, tumors, or persistent inflammation). This state is characterised by sustained expression of PD-1 as a shared feature. Additional exhaustion-associated molecules, including the transcription factor TOX, and context- or stage-dependent changes in markers such as LAG-3, TIM-3, CD39, and T-bet, may also be observed; however, the expression levels of these molecules vary depending on exhaustion stage and tissue environment. Also called: CD4+ exhausted T lymphocyte; exhausted CD4 T cell; exhausted CD4-positive T cell.",
+   "seed_pmids": [
+    "31207603",
+    "31390978",
+    "36907685",
+    "38166256"
+   ],
+   "cell": "CL:0020030",
+   "objects": {
+    "interleukin-10 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032613"
+    },
+    "interleukin-21 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032625"
+    }
+   }
+  },
+  {
+   "id": "CL_0020031-function",
+   "kind": "cell",
+   "agent": "CD8-positive exhausted alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "T cell mediated cytotoxicity",
+    "chemokine production"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive alpha-beta T cell that displays impaired function and altered differentiation as a result of chronic antigenic stimulation (e.g., chronic infection, tumours, or persistent inflammation). This state is characterised by sustained expression of PD-1 as a shared feature. Additional exhaustion-associated molecules, including expression of the transcription factor TOX and reduced T-bet, and context- or stage-dependent changes in markers such as LAG-3, TIM-3, CD39, and EOMES, may also be observed; however, the expression levels of these molecules vary depending on exhaustion stage and disease context. Also called: CD8+ exhausted T lymphocyte; exhausted CD8 T cell; exhausted CD8-positive T cell.",
+   "seed_pmids": [
+    "31207603",
+    "36907685",
+    "38166256"
+   ],
+   "cell": "CL:0020031",
+   "objects": {
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    },
+    "chemokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032602"
+    }
+   }
+  },
+  {
+   "id": "CL_4033040-function",
+   "kind": "cell",
+   "agent": "lung resident memory CD8-positive, CD103-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "type II interferon production",
+    "T cell mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "A lung resident memory CD8-positive, alpha-beta T cell that is CD103-positive. Also called: lung resident memory CD8-positive CD103-positive, alpha-beta T cell; lung TRM CD8-positive, CD103-positive cell; lung TRM CD8-positive, integrin alpha E-positive cell.",
+   "seed_pmids": [
+    "27776108"
+   ],
+   "cell": "CL:4033040",
+   "objects": {
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    },
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    }
+   }
+  },
+  {
+   "id": "CL_0001079-function",
+   "kind": "cell",
+   "agent": "NKp44-positive group 3 innate lymphoid cell, human",
+   "effect": "function",
+   "targets": [
+    "interleukin-22 production",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "A group 3 innate lymphoid cell in the human with the phenotype IL-7Ralpha-positive, and NKp44-positive.",
+   "seed_pmids": [
+    "24778151",
+    "31500958"
+   ],
+   "cell": "CL:0001079",
+   "objects": {
+    "interleukin-22 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032626"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0001080-function",
+   "kind": "cell",
+   "agent": "NKp44-negative group 3 innate lymphoid cell, human",
+   "effect": "function",
+   "targets": [
+    "interleukin-17 production",
+    "tumor necrosis factor production"
+   ],
+   "need": 1,
+   "meaning": "A group 3 innate lymphoid cell in the human with the phenotype IL-7Ralpha-positive, and NKp44-negative.",
+   "seed_pmids": [
+    "24778151",
+    "31500958"
+   ],
+   "cell": "CL:0001080",
+   "objects": {
+    "interleukin-17 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032620"
+    },
+    "tumor necrosis factor production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032640"
+    }
+   }
+  },
+  {
+   "id": "CL_0001007-function",
+   "kind": "cell",
+   "agent": "interstitial dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "T cell activation"
+   ],
+   "need": 1,
+   "meaning": "Interstitial dendritic cell is a conventional dendritic cell that is CD11b-positive, CD1a-positive, CD206-positive, CD209-positive, and CD36-positive.",
+   "seed_pmids": [
+    "17850486",
+    "19243617"
+   ],
+   "cell": "CL:0001007",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    }
+   }
+  },
+  {
+   "id": "CL_0001009-function",
+   "kind": "cell",
+   "agent": "immature dermal dendritic cell",
+   "effect": "function",
+   "targets": [
+    "endocytosis",
+    "phagocytosis"
+   ],
+   "need": 1,
+   "meaning": "Immature dermal dendritic cell is a dermal dendritic cell that is CD80-low, CD86-low, and MHCII-low.",
+   "seed_pmids": [
+    "19243617"
+   ],
+   "cell": "CL:0001009",
+   "objects": {
+    "endocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006897"
+    },
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    }
+   }
+  },
+  {
+   "id": "CL_0001010-function",
+   "kind": "cell",
+   "agent": "mature dermal dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "T cell activation"
+   ],
+   "need": 1,
+   "meaning": "Mature dermal dendritic cell is a dermal dendritic cell that is CD80-high, CD86-high, MHCII-high and is CD83-positive.",
+   "seed_pmids": [
+    "19243617"
+   ],
+   "cell": "CL:0001010",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    }
+   }
+  },
+  {
+   "id": "CL_0001011-function",
+   "kind": "cell",
+   "agent": "immature interstitial dendritic cell",
+   "effect": "function",
+   "targets": [
+    "endocytosis",
+    "phagocytosis"
+   ],
+   "need": 1,
+   "meaning": "Immature interstitial dendritic cell is a interstitial dendritic cell that is CD80-low, CD86-low, and MHCII-low.",
+   "seed_pmids": [
+    "17850486",
+    "19243617"
+   ],
+   "cell": "CL:0001011",
+   "objects": {
+    "endocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006897"
+    },
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    }
+   }
+  },
+  {
+   "id": "CL_0001013-function",
+   "kind": "cell",
+   "agent": "mature interstitial dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "T cell activation"
+   ],
+   "need": 1,
+   "meaning": "Mature interstitial dendritic cell is a interstitial dendritic cell that is CD80-high, CD86-high, MHCII-high and is CD83-positive.",
+   "seed_pmids": [
+    "17850486",
+    "19243617"
+   ],
+   "cell": "CL:0001013",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    }
+   }
+  },
+  {
+   "id": "CL_4052051-function",
+   "kind": "cell",
+   "agent": "uterine natural killer cell 1, human",
+   "effect": "function",
+   "targets": [
+    "blood vessel remodeling",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "​​A uterine natural killer subset that is present in the endometrial lining during the non-pregnant state (Garcia-Alonso et al., 2021) and in the decidua during pregnancy (Vento-Tormo et al., 2018). It expresses the uterine resident marker CD49a and is distinguished from uNK2 and uNK3 by CD39 expression and the absence of CD103 (Whettlock et al., 2022) and CD160 (Marečková et al., 2024). It also expresses higher levels of killer-cell immunoglobulin-like receptors (KIRs) and leukocyte immunoglobulin-like receptor B1 (LILRB1), which facilitate interaction with human leukocyte antigens (HLAs) on extravillous trophoblast cells, promoting immune tolerance and implantation. Enriched in the endometrium post-ovulation (Marečková et al., 2024) and prominent in early pregnancy (Whettlock et al., 2022), uNK1 regulates trophoblast invasion and spiral artery remodeling (Zhang & Wei, 2021).",
+   "seed_pmids": [
+    "30429548",
+    "34512661",
+    "34857954",
+    "35784314",
+    "39198675"
+   ],
+   "cell": "CL:4052051",
+   "objects": {
+    "blood vessel remodeling": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001974"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_4052055-function",
+   "kind": "cell",
+   "agent": "mature NK T cell, human",
+   "effect": "function",
+   "targets": [
+    "type II interferon production",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "A mature NK T cell that can be identified by the expression of CD56 in humans. Also called: mature natural killer T cell, human; mature natural killer T lymphocyte, human; mature natural killer T-lymphocyte, human; mature NK T lymphocyte, human; mature NK T-cell, human; mature NK T-lymphocyte, human; mature NKT cell, human.",
+   "seed_pmids": [
+    "30714682",
+    "30875134"
+   ],
+   "cell": "CL:4052055",
+   "objects": {
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0001087-function",
+   "kind": "cell",
+   "agent": "effector memory CD4-positive, alpha-beta T cell, terminally differentiated",
+   "effect": "function",
+   "targets": [
+    "T cell mediated cytotoxicity",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, alpha beta memory T cell with the phenotype CD45RA-positive, CD45RO-negative, and CCR7-negative. Also called: CD4+ TEMRA; CD4-positive TEMRA.",
+   "seed_pmids": [
+    "17465678",
+    "26883338",
+    "27997758",
+    "29133794"
+   ],
+   "cell": "CL:0001087",
+   "objects": {
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0002396-function",
+   "kind": "cell",
+   "agent": "CD14-low, CD16-positive monocyte",
+   "effect": "function",
+   "targets": [
+    "cytokine production",
+    "leukocyte migration"
+   ],
+   "need": 1,
+   "meaning": "A patrolling monocyte that is CD14-low and CD16-positive. Also called: non-classical monocyte, human.",
+   "seed_pmids": [
+    "20870168"
+   ],
+   "cell": "CL:0002396",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    },
+    "leukocyte migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0050900"
+    }
+   }
+  },
+  {
+   "id": "CL_0002397-function",
+   "kind": "cell",
+   "agent": "CD14-positive, CD16-positive monocyte",
+   "effect": "function",
+   "targets": [
+    "cytokine production",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A CD14-positive monocyte that is also CD16-positive and CCR2-negative. Also called: CD16+ monocyte.",
+   "seed_pmids": [
+    "20628149",
+    "21937707",
+    "22343568"
+   ],
+   "cell": "CL:0002397",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0000915-function",
+   "kind": "cell",
+   "agent": "CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell",
+   "effect": "function",
+   "targets": [
+    "negative regulation of immune response",
+    "T cell mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "An alpha-beta intraepithelial T cell with the phenotype CD8-alpha-alpha-positive located in the columnar epithelium of the gastrointestinal tract. These cells have a memory phenotype of CD2-negative and CD5-negative. Also called: CD8-alpha-alpha-positive, alpha-beta intraepithelial T lymphocyte; CD8-alpha-alpha-positive, alpha-beta intraepithelial T-cell; CD8-alpha-alpha-positive, alpha-beta intraepithelial T-lymphocyte.",
+   "seed_pmids": [
+    "11685222"
+   ],
+   "cell": "CL:0000915",
+   "objects": {
+    "negative regulation of immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0050777"
+    },
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    }
+   }
   }
  ]
 }
