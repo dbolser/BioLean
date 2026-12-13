@@ -2,6 +2,21 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.15b: Fabry disease, signed and searched)
+
+- **Fabry disease symptoms 0 to 12 of 67 (17.9 percent), steps 0 to 14 of 18 (77.8 percent); lowest share stays 0**
+  until GLA and the 4 treatments are joined (G3.15h). 34 of 52 DisMech links have a sound quote (96 supporting quotes
+  kept by Opus of 108 Haiku-sound, from 300 quotes in 127 papers).
+- **A step's one term can be wrong even when DisMech marks it.** "Peripheral small-fiber and autonomic glycosphingolipid
+  storage" was grounded on GO's sweat secretion (DECREASED), so its links read "sweat secretion lowers pain" and
+  "... lowers nausea". `step_terms.tsv` judged only unmarked or shared terms (PR 142), so it missed this one; the step
+  is now local. Later G3.15b runs should read each step's term, not only the unmarked ones.
+- **Counterevidence kept.** Opus also read the 5 quotes Haiku marked "refutes" but unsound and kept 1: in a Fabry case
+  report podocyte effacement "could not explain the nephrotic syndrome phenotype". Nephrotic syndrome has 1 paper for
+  and 1 against and counts at the small-disease bar, as GPNMB does for Parkinson's.
+- **Hedged quotes.** 18 of 96 kept quotes hedge; 5 links rest on them alone, 2 of them checklist symptoms (transient
+  ischemic attack, abdominal pain). 62 of the 96 are from reviews. Details in `docs/g3-joins.md`, "G3.15b: Fabry disease".
+
 ## 2026-12-13 (G3.17q: Parkinson's, the 4 GO-placed genes still short)
 
 - **Parkinson's genes 16 to 18 of 39 (41.0 to 46.2 percent): GPNMB and RAB29 join; lowest share 41.0 to 43.1
