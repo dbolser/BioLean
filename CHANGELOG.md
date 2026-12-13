@@ -2,6 +2,12 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.15: skeletons for the 8 small diseases D3 brought in)
+
+- **11 of the 21 small diseases with checklists now have a model** (3 before). Gaucher, Fabry, alpha-mannosidosis,
+  achondroplasia, Rett, adrenoleukodystrophy, cystinosis and Friedreich ataxia are DisMech skeletons, each with a
+  signed links file for the search. Every share stays 0 until the search runs. Every gene and step is in the model;
+  symptoms only 10 to 54 of each checklist (Gaucher 20 of 147). Details in `docs/g3-joins.md`, "G3.15".
 ## 2026-12-13 (G2.8f: the Reactome import as protein forms)
 
 - **Reactions stated in full with a paper: 505 to 1,399 of 1,917 (26.3 to 73.0 percent).** Every protein with an
@@ -60,7 +66,6 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   antibody monomer has exactly 4 chains; an antibody has at least 1 monomer" was, and is true of IgM too.
 - **What is left is not biology the core can say.** 3.3.1-1 needs a quotient (ratio = area / volume, 6/L), the G1.9i
   gap; 3.3.2-9 and -10 are about evidence, method and law. 3.2.3-6 is an ordinary missing claim.
-||||||| parent of 8373857 (G3.8i: type 2 diabetes step and symptom searches; chains (steps 0 to 8 of 13, symptoms 0 to 2 of 3))
 
 ## 2026-12-13 (D-tasks i: Dan's checklist rules D3, D4, D6, D12, D13)
 

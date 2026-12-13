@@ -1,0 +1,602 @@
+{
+ "_about": "The 38 DisMech links of achondroplasia (BioLean/Lib/Diseases/Achondroplasia.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "achondroplasia",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Achondroplasia"
+  ],
+  "namespace": "BioLean.Diseases.Achondroplasia"
+ },
+ "links": [
+  {
+   "id": "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__prolongedFGFR3SignalingInGrowthPlateChondrocytes",
+   "agent": "FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+   "effect": "raises",
+   "target": "Prolonged FGFR3 signaling in growth-plate chondrocytes",
+   "meaning": "In achondroplasia, fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation leads to prolonged fgfr3 signaling in growth-plate chondrocytes. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "10611230"
+   ],
+   "lean": {
+    "name": "st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_prolongedFGFR3SignalingInGrowthPlateChondrocytes",
+    "text": "fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation raises prolonged fgfr3 signaling in growth-plate chondrocytes",
+    "claim": ".effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype s_prolongedFGFR3SignalingInGrowthPlateChondrocytes)"
+   },
+   "need": 1
+  },
+  {
+   "id": "prolongedFGFR3SignalingInGrowthPlateChondrocytes__growthPlateChondrocyteDysregulation",
+   "agent": "Prolonged FGFR3 signaling in growth-plate chondrocytes",
+   "effect": "raises",
+   "target": "Growth-plate chondrocyte dysregulation",
+   "meaning": "In achondroplasia, prolonged fgfr3 signaling in growth-plate chondrocytes leads to growth-plate chondrocyte dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "14871928"
+   ],
+   "lean": {
+    "name": "st_prolongedFGFR3SignalingInGrowthPlateChondrocytes_growthPlateChondrocyteDysregulation",
+    "text": "prolonged fgfr3 signaling in growth-plate chondrocytes raises growth-plate chondrocyte dysregulation",
+    "claim": ".effect s_prolongedFGFR3SignalingInGrowthPlateChondrocytes .pos (.phenotype s_growthPlateChondrocyteDysregulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "prolongedFGFR3SignalingInGrowthPlateChondrocytes__primaryCiliumShorteningAndDisruptedCiliarySignaling",
+   "agent": "Prolonged FGFR3 signaling in growth-plate chondrocytes",
+   "effect": "raises",
+   "target": "Primary cilium shortening and disrupted ciliary signaling",
+   "meaning": "In achondroplasia, prolonged fgfr3 signaling in growth-plate chondrocytes leads to primary cilium shortening and disrupted ciliary signaling. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "29040558"
+   ],
+   "lean": {
+    "name": "st_prolongedFGFR3SignalingInGrowthPlateChondrocytes_primaryCiliumShorteningAndDisruptedCiliarySignaling",
+    "text": "prolonged fgfr3 signaling in growth-plate chondrocytes raises primary cilium shortening and disrupted ciliary signaling",
+    "claim": ".effect s_prolongedFGFR3SignalingInGrowthPlateChondrocytes .pos (.phenotype s_primaryCiliumShorteningAndDisruptedCiliarySignaling)"
+   },
+   "need": 1
+  },
+  {
+   "id": "primaryCiliumShorteningAndDisruptedCiliarySignaling__growthPlateChondrocyteDysregulation",
+   "agent": "Primary cilium shortening and disrupted ciliary signaling",
+   "effect": "raises",
+   "target": "Growth-plate chondrocyte dysregulation",
+   "meaning": "In achondroplasia, primary cilium shortening and disrupted ciliary signaling leads to growth-plate chondrocyte dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35078974"
+   ],
+   "lean": {
+    "name": "st_primaryCiliumShorteningAndDisruptedCiliarySignaling_growthPlateChondrocyteDysregulation",
+    "text": "primary cilium shortening and disrupted ciliary signaling raises growth-plate chondrocyte dysregulation",
+    "claim": ".effect s_primaryCiliumShorteningAndDisruptedCiliarySignaling .pos (.phenotype s_growthPlateChondrocyteDysregulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "growthPlateChondrocyteDysregulation__impairedEndochondralOssificationAndChondrodysplasia",
+   "agent": "Growth-plate chondrocyte dysregulation",
+   "effect": "raises",
+   "target": "Impaired endochondral ossification and chondrodysplasia",
+   "meaning": "In achondroplasia, growth-plate chondrocyte dysregulation leads to impaired endochondral ossification and chondrodysplasia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "14871928",
+    "14751560"
+   ],
+   "lean": {
+    "name": "st_growthPlateChondrocyteDysregulation_impairedEndochondralOssificationAndChondrodysplasia",
+    "text": "growth-plate chondrocyte dysregulation raises impaired endochondral ossification and chondrodysplasia",
+    "claim": ".effect s_growthPlateChondrocyteDysregulation .pos (.phenotype s_impairedEndochondralOssificationAndChondrodysplasia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__reducedLongitudinalGrowthOfEndochondralBones",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Reduced longitudinal growth of endochondral bones",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to reduced longitudinal growth of endochondral bones. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "14871928"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_reducedLongitudinalGrowthOfEndochondralBones",
+    "text": "impaired endochondral ossification and chondrodysplasia raises reduced longitudinal growth of endochondral bones",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype s_reducedLongitudinalGrowthOfEndochondralBones)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__cranialBaseAndVertebralSynchondrosisDysplasia",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Cranial-base and vertebral synchondrosis dysplasia",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to cranial-base and vertebral synchondrosis dysplasia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "18923003"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_cranialBaseAndVertebralSynchondrosisDysplasia",
+    "text": "impaired endochondral ossification and chondrodysplasia raises cranial-base and vertebral synchondrosis dysplasia",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype s_cranialBaseAndVertebralSynchondrosisDysplasia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__congenitalSpinalCanalConstraintWithSuperimposedDegeneration",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Congenital spinal-canal constraint with superimposed degeneration",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to congenital spinal-canal constraint with superimposed degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32864841"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_congenitalSpinalCanalConstraintWithSuperimposedDegeneration",
+    "text": "impaired endochondral ossification and chondrodysplasia raises congenital spinal-canal constraint with superimposed degeneration",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype s_congenitalSpinalCanalConstraintWithSuperimposedDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__elbowContracture",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Elbow contracture",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to elbow contracture. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32864841"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_elbowContracture",
+    "text": "impaired endochondral ossification and chondrodysplasia raises elbow contracture",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_elbowContracture)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__radialHeadDislocation",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Radial head dislocation",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to radial head dislocation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32864841"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_radialHeadDislocation",
+    "text": "impaired endochondral ossification and chondrodysplasia raises dislocated radial head",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_radialHeadDislocation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__limitedElbowExtension",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Limited elbow extension",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to limited elbow extension. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_limitedElbowExtension",
+    "text": "impaired endochondral ossification and chondrodysplasia raises limited elbow extension",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_limitedElbowExtension)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__thoracicHypoplasia",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Thoracic hypoplasia",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to thoracic hypoplasia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_thoracicHypoplasia",
+    "text": "impaired endochondral ossification and chondrodysplasia raises thoracic hypoplasia",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_thoracicHypoplasia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__restrictiveVentilatoryDefect",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Restrictive ventilatory defect",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to restrictive ventilatory defect. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_restrictiveVentilatoryDefect",
+    "text": "impaired endochondral ossification and chondrodysplasia raises restrictive ventilatory defect",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_restrictiveVentilatoryDefect)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__bowingOfTheLegs",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Bowing of the legs",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to bowing of the legs. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32864841"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_bowingOfTheLegs",
+    "text": "impaired endochondral ossification and chondrodysplasia raises bowing of the legs",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_bowingOfTheLegs)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedLongitudinalGrowthOfEndochondralBones__disproportionateShortStature",
+   "agent": "Reduced longitudinal growth of endochondral bones",
+   "effect": "raises",
+   "target": "Disproportionate short stature",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to disproportionate short stature. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32803853"
+   ],
+   "lean": {
+    "name": "st_reducedLongitudinalGrowthOfEndochondralBones_disproportionateShortStature",
+    "text": "reduced longitudinal growth of endochondral bones raises disproportionate short-limb short stature",
+    "claim": ".effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_disproportionateShortStature)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedLongitudinalGrowthOfEndochondralBones__rhizomelia",
+   "agent": "Reduced longitudinal growth of endochondral bones",
+   "effect": "raises",
+   "target": "Rhizomelia",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to rhizomelia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "29972438"
+   ],
+   "lean": {
+    "name": "st_reducedLongitudinalGrowthOfEndochondralBones_rhizomelia",
+    "text": "reduced longitudinal growth of endochondral bones raises rhizomelia",
+    "claim": ".effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_rhizomelia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedLongitudinalGrowthOfEndochondralBones__limbUndergrowth",
+   "agent": "Reduced longitudinal growth of endochondral bones",
+   "effect": "raises",
+   "target": "Limb undergrowth",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to limb undergrowth. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedLongitudinalGrowthOfEndochondralBones_limbUndergrowth",
+    "text": "reduced longitudinal growth of endochondral bones raises limb undergrowth",
+    "claim": ".effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_limbUndergrowth)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedLongitudinalGrowthOfEndochondralBones__brachydactyly",
+   "agent": "Reduced longitudinal growth of endochondral bones",
+   "effect": "raises",
+   "target": "Brachydactyly",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to brachydactyly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedLongitudinalGrowthOfEndochondralBones_brachydactyly",
+    "text": "reduced longitudinal growth of endochondral bones raises brachydactyly",
+    "claim": ".effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_brachydactyly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedLongitudinalGrowthOfEndochondralBones__tridentHand",
+   "agent": "Reduced longitudinal growth of endochondral bones",
+   "effect": "raises",
+   "target": "Trident hand",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to trident hand. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedLongitudinalGrowthOfEndochondralBones_tridentHand",
+    "text": "reduced longitudinal growth of endochondral bones raises trident hand",
+    "claim": ".effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_tridentHand)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedLongitudinalGrowthOfEndochondralBones__shortMiddlePhalanxOfFinger",
+   "agent": "Reduced longitudinal growth of endochondral bones",
+   "effect": "raises",
+   "target": "Short middle phalanx of finger",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to short middle phalanx of finger. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedLongitudinalGrowthOfEndochondralBones_shortMiddlePhalanxOfFinger",
+    "text": "reduced longitudinal growth of endochondral bones raises short middle phalanx of finger",
+    "claim": ".effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_shortMiddlePhalanxOfFinger)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedLongitudinalGrowthOfEndochondralBones__shortProximalPhalanxOfFinger",
+   "agent": "Reduced longitudinal growth of endochondral bones",
+   "effect": "raises",
+   "target": "Short proximal phalanx of finger",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to short proximal phalanx of finger. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedLongitudinalGrowthOfEndochondralBones_shortProximalPhalanxOfFinger",
+    "text": "reduced longitudinal growth of endochondral bones raises short proximal phalanx of finger",
+    "claim": ".effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_shortProximalPhalanxOfFinger)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedLongitudinalGrowthOfEndochondralBones__delayedGrossMotorDevelopment",
+   "agent": "Reduced longitudinal growth of endochondral bones",
+   "effect": "raises",
+   "target": "Delayed gross motor development",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to delayed gross motor development. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedLongitudinalGrowthOfEndochondralBones_delayedGrossMotorDevelopment",
+    "text": "reduced longitudinal growth of endochondral bones raises delayed gross motor development",
+    "claim": ".effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_delayedGrossMotorDevelopment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cranialBaseAndVertebralSynchondrosisDysplasia__foramenMagnumStenosis",
+   "agent": "Cranial-base and vertebral synchondrosis dysplasia",
+   "effect": "raises",
+   "target": "Foramen magnum stenosis",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to foramen magnum stenosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32883660"
+   ],
+   "lean": {
+    "name": "st_cranialBaseAndVertebralSynchondrosisDysplasia_foramenMagnumStenosis",
+    "text": "cranial-base and vertebral synchondrosis dysplasia raises small foramen magnum",
+    "claim": ".effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype p_foramenMagnumStenosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cranialBaseAndVertebralSynchondrosisDysplasia__jugularForamenVenousOutflowImpairment",
+   "agent": "Cranial-base and vertebral synchondrosis dysplasia",
+   "effect": "raises",
+   "target": "Jugular-foramen venous outflow impairment",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to jugular-foramen venous outflow impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "33579320"
+   ],
+   "lean": {
+    "name": "st_cranialBaseAndVertebralSynchondrosisDysplasia_jugularForamenVenousOutflowImpairment",
+    "text": "cranial-base and vertebral synchondrosis dysplasia raises jugular-foramen venous outflow impairment",
+    "claim": ".effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype s_jugularForamenVenousOutflowImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cranialBaseAndVertebralSynchondrosisDysplasia__craniofacialAndUpperAirwayRestriction",
+   "agent": "Cranial-base and vertebral synchondrosis dysplasia",
+   "effect": "raises",
+   "target": "Craniofacial and upper-airway restriction",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to craniofacial and upper-airway restriction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37072824"
+   ],
+   "lean": {
+    "name": "st_cranialBaseAndVertebralSynchondrosisDysplasia_craniofacialAndUpperAirwayRestriction",
+    "text": "cranial-base and vertebral synchondrosis dysplasia raises craniofacial and upper-airway restriction",
+    "claim": ".effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype s_craniofacialAndUpperAirwayRestriction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cranialBaseAndVertebralSynchondrosisDysplasia__depressedNasalBridge",
+   "agent": "Cranial-base and vertebral synchondrosis dysplasia",
+   "effect": "raises",
+   "target": "Depressed nasal bridge",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to depressed nasal bridge. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37072824"
+   ],
+   "lean": {
+    "name": "st_cranialBaseAndVertebralSynchondrosisDysplasia_depressedNasalBridge",
+    "text": "cranial-base and vertebral synchondrosis dysplasia raises depressed nasal bridge",
+    "claim": ".effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype p_depressedNasalBridge)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cranialBaseAndVertebralSynchondrosisDysplasia__cervicalMyelopathy",
+   "agent": "Cranial-base and vertebral synchondrosis dysplasia",
+   "effect": "raises",
+   "target": "Cervical myelopathy",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to cervical myelopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "33579320"
+   ],
+   "lean": {
+    "name": "st_cranialBaseAndVertebralSynchondrosisDysplasia_cervicalMyelopathy",
+    "text": "cranial-base and vertebral synchondrosis dysplasia raises cervical myelopathy",
+    "claim": ".effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype p_cervicalMyelopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cranialBaseAndVertebralSynchondrosisDysplasia__centralSleepApnea",
+   "agent": "Cranial-base and vertebral synchondrosis dysplasia",
+   "effect": "raises",
+   "target": "Central sleep apnea",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to central sleep apnea. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "33579320"
+   ],
+   "lean": {
+    "name": "st_cranialBaseAndVertebralSynchondrosisDysplasia_centralSleepApnea",
+    "text": "cranial-base and vertebral synchondrosis dysplasia raises central sleep apnea",
+    "claim": ".effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype p_centralSleepApnea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cranialBaseAndVertebralSynchondrosisDysplasia__caudalInterpedicularNarrowing",
+   "agent": "Cranial-base and vertebral synchondrosis dysplasia",
+   "effect": "raises",
+   "target": "Caudal interpedicular narrowing",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to caudal interpedicular narrowing. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "29972438"
+   ],
+   "lean": {
+    "name": "st_cranialBaseAndVertebralSynchondrosisDysplasia_caudalInterpedicularNarrowing",
+    "text": "cranial-base and vertebral synchondrosis dysplasia raises caudal interpedicular narrowing",
+    "claim": ".effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype p_caudalInterpedicularNarrowing)"
+   },
+   "need": 1
+  },
+  {
+   "id": "jugularForamenVenousOutflowImpairment__hydrocephalus",
+   "agent": "Jugular-foramen venous outflow impairment",
+   "effect": "raises",
+   "target": "Hydrocephalus",
+   "meaning": "In achondroplasia, jugular-foramen venous outflow impairment leads to hydrocephalus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "33579320"
+   ],
+   "lean": {
+    "name": "st_jugularForamenVenousOutflowImpairment_hydrocephalus",
+    "text": "jugular-foramen venous outflow impairment raises hydrocephalus",
+    "claim": ".effect s_jugularForamenVenousOutflowImpairment .pos (.phenotype p_hydrocephalus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "craniofacialAndUpperAirwayRestriction__midfaceRetrusion",
+   "agent": "Craniofacial and upper-airway restriction",
+   "effect": "raises",
+   "target": "Midface retrusion",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to midface retrusion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37072824"
+   ],
+   "lean": {
+    "name": "st_craniofacialAndUpperAirwayRestriction_midfaceRetrusion",
+    "text": "craniofacial and upper-airway restriction raises midface retrusion",
+    "claim": ".effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_midfaceRetrusion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "craniofacialAndUpperAirwayRestriction__obstructiveSleepApnea",
+   "agent": "Craniofacial and upper-airway restriction",
+   "effect": "raises",
+   "target": "Obstructive sleep apnea",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to obstructive sleep apnea. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37072824"
+   ],
+   "lean": {
+    "name": "st_craniofacialAndUpperAirwayRestriction_obstructiveSleepApnea",
+    "text": "craniofacial and upper-airway restriction raises obstructive sleep apnea",
+    "claim": ".effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_obstructiveSleepApnea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "craniofacialAndUpperAirwayRestriction__functionalAbnormalityOfTheMiddleEar",
+   "agent": "Craniofacial and upper-airway restriction",
+   "effect": "raises",
+   "target": "Functional abnormality of the middle ear",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to functional abnormality of the middle ear. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34736503"
+   ],
+   "lean": {
+    "name": "st_craniofacialAndUpperAirwayRestriction_functionalAbnormalityOfTheMiddleEar",
+    "text": "craniofacial and upper-airway restriction raises functional abnormality of the middle ear",
+    "claim": ".effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_functionalAbnormalityOfTheMiddleEar)"
+   },
+   "need": 1
+  },
+  {
+   "id": "craniofacialAndUpperAirwayRestriction__otitisMediaWithEffusion",
+   "agent": "Craniofacial and upper-airway restriction",
+   "effect": "raises",
+   "target": "Otitis media with effusion",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to otitis media with effusion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34736503"
+   ],
+   "lean": {
+    "name": "st_craniofacialAndUpperAirwayRestriction_otitisMediaWithEffusion",
+    "text": "craniofacial and upper-airway restriction raises otitis media with effusion",
+    "claim": ".effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_otitisMediaWithEffusion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "craniofacialAndUpperAirwayRestriction__conductiveHearingImpairment",
+   "agent": "Craniofacial and upper-airway restriction",
+   "effect": "raises",
+   "target": "Conductive hearing impairment",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to conductive hearing impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34736503"
+   ],
+   "lean": {
+    "name": "st_craniofacialAndUpperAirwayRestriction_conductiveHearingImpairment",
+    "text": "craniofacial and upper-airway restriction raises conductive hearing impairment",
+    "claim": ".effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_conductiveHearingImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "craniofacialAndUpperAirwayRestriction__delayedSpeechAndLanguageDevelopment",
+   "agent": "Craniofacial and upper-airway restriction",
+   "effect": "raises",
+   "target": "Delayed speech and language development",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to delayed speech and language development. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_craniofacialAndUpperAirwayRestriction_delayedSpeechAndLanguageDevelopment",
+    "text": "craniofacial and upper-airway restriction raises delayed speech and language development",
+    "claim": ".effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_delayedSpeechAndLanguageDevelopment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "congenitalSpinalCanalConstraintWithSuperimposedDegeneration__spinalCanalStenosis",
+   "agent": "Congenital spinal-canal constraint with superimposed degeneration",
+   "effect": "raises",
+   "target": "Spinal canal stenosis",
+   "meaning": "In achondroplasia, congenital spinal-canal constraint with superimposed degeneration leads to spinal canal stenosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32864841"
+   ],
+   "lean": {
+    "name": "st_congenitalSpinalCanalConstraintWithSuperimposedDegeneration_spinalCanalStenosis",
+    "text": "congenital spinal-canal constraint with superimposed degeneration raises spinal canal stenosis",
+    "claim": ".effect s_congenitalSpinalCanalConstraintWithSuperimposedDegeneration .pos (.phenotype p_spinalCanalStenosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "congenitalSpinalCanalConstraintWithSuperimposedDegeneration__cervicalSpinalCanalStenosis",
+   "agent": "Congenital spinal-canal constraint with superimposed degeneration",
+   "effect": "raises",
+   "target": "Cervical spinal canal stenosis",
+   "meaning": "In achondroplasia, congenital spinal-canal constraint with superimposed degeneration leads to cervical spinal canal stenosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32864841"
+   ],
+   "lean": {
+    "name": "st_congenitalSpinalCanalConstraintWithSuperimposedDegeneration_cervicalSpinalCanalStenosis",
+    "text": "congenital spinal-canal constraint with superimposed degeneration raises cervical spinal canal stenosis",
+    "claim": ".effect s_congenitalSpinalCanalConstraintWithSuperimposedDegeneration .pos (.phenotype p_cervicalSpinalCanalStenosis)"
+   },
+   "need": 1
+  }
+ ]
+}

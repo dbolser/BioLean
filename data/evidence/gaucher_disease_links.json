@@ -1,0 +1,827 @@
+{
+ "_about": "The 51 DisMech links of Gaucher disease (BioLean/Lib/Diseases/GaucherDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "Gaucher disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.GaucherDisease"
+  ],
+  "namespace": "BioLean.Diseases.GaucherDisease"
+ },
+ "links": [
+  {
+   "id": "gba1Mutation__glucocerebrosidaseDeficiency",
+   "agent": "GBA1 Mutation",
+   "effect": "raises",
+   "target": "Glucocerebrosidase Deficiency",
+   "meaning": "In Gaucher disease, gba1 mutation leads to glucocerebrosidase deficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_gba1Mutation_glucocerebrosidaseDeficiency",
+    "text": "gba1 mutation lowers glucosylceramidase activity",
+    "claim": ".effect s_gba1Mutation .neg (.activity s_glucocerebrosidaseDeficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glucocerebrosidaseDeficiency__impairedSphingolipidCatabolism",
+   "agent": "Glucocerebrosidase Deficiency",
+   "effect": "raises",
+   "target": "Impaired Sphingolipid Catabolism",
+   "meaning": "In Gaucher disease, glucocerebrosidase deficiency leads to impaired sphingolipid catabolism. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_glucocerebrosidaseDeficiency_impairedSphingolipidCatabolism",
+    "text": "glucosylceramidase activity raises sphingolipid catabolic process",
+    "claim": ".effect s_glucocerebrosidaseDeficiency .pos (.process s_impairedSphingolipidCatabolism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glucocerebrosidaseDeficiency__neuronalGlycosphingolipidAccumulation",
+   "agent": "Glucocerebrosidase Deficiency",
+   "effect": "raises",
+   "target": "Neuronal Glycosphingolipid Accumulation",
+   "meaning": "In Gaucher disease, glucocerebrosidase deficiency leads to neuronal glycosphingolipid accumulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_glucocerebrosidaseDeficiency_neuronalGlycosphingolipidAccumulation",
+    "text": "glucosylceramidase activity lowers neuronal glycosphingolipid accumulation",
+    "claim": ".effect s_glucocerebrosidaseDeficiency .neg (.phenotype s_neuronalGlycosphingolipidAccumulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glucocerebrosidaseDeficiency__gba1AssociatedAlphaSynucleinProteostasis",
+   "agent": "Glucocerebrosidase Deficiency",
+   "effect": "raises",
+   "target": "GBA1-Associated Alpha-Synuclein Proteostasis",
+   "meaning": "In Gaucher disease, glucocerebrosidase deficiency leads to gba1-associated alpha-synuclein proteostasis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21700325"
+   ],
+   "lean": {
+    "name": "st_glucocerebrosidaseDeficiency_gba1AssociatedAlphaSynucleinProteostasis",
+    "text": "glucosylceramidase activity raises sphingolipid catabolic process",
+    "claim": ".effect s_glucocerebrosidaseDeficiency .pos (.process s_gba1AssociatedAlphaSynucleinProteostasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glucocerebrosidaseDeficiency__stromalInflammatorySecretome",
+   "agent": "Glucocerebrosidase Deficiency",
+   "effect": "raises",
+   "target": "Stromal Inflammatory Secretome",
+   "meaning": "In Gaucher disease, glucocerebrosidase deficiency leads to stromal inflammatory secretome. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "19587377"
+   ],
+   "lean": {
+    "name": "st_glucocerebrosidaseDeficiency_stromalInflammatorySecretome",
+    "text": "glucosylceramidase activity lowers stromal inflammatory secretome",
+    "claim": ".effect s_glucocerebrosidaseDeficiency .neg (.phenotype s_stromalInflammatorySecretome)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedSphingolipidCatabolism__glucocerebrosideAccumulationInMacrophages",
+   "agent": "Impaired Sphingolipid Catabolism",
+   "effect": "raises",
+   "target": "Glucocerebroside Accumulation in Macrophages",
+   "meaning": "In Gaucher disease, impaired sphingolipid catabolism leads to glucocerebroside accumulation in macrophages. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_impairedSphingolipidCatabolism_glucocerebrosideAccumulationInMacrophages",
+    "text": "sphingolipid catabolic process lowers glucocerebroside accumulation in macrophages",
+    "claim": ".effect s_impairedSphingolipidCatabolism .neg (.phenotype s_glucocerebrosideAccumulationInMacrophages)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedSphingolipidCatabolism__glucosylsphingosineAccumulation",
+   "agent": "Impaired Sphingolipid Catabolism",
+   "effect": "raises",
+   "target": "Glucosylsphingosine Accumulation",
+   "meaning": "In Gaucher disease, impaired sphingolipid catabolism leads to glucosylsphingosine accumulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669",
+    "35764179"
+   ],
+   "lean": {
+    "name": "st_impairedSphingolipidCatabolism_glucosylsphingosineAccumulation",
+    "text": "sphingolipid catabolic process raises sphingolipid catabolic process",
+    "claim": ".effect s_impairedSphingolipidCatabolism .pos (.process s_glucosylsphingosineAccumulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glucocerebrosideAccumulationInMacrophages__gaucherCellFormation",
+   "agent": "Glucocerebroside Accumulation in Macrophages",
+   "effect": "raises",
+   "target": "Gaucher Cell Formation",
+   "meaning": "In Gaucher disease, glucocerebroside accumulation in macrophages leads to gaucher cell formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_glucocerebrosideAccumulationInMacrophages_gaucherCellFormation",
+    "text": "glucocerebroside accumulation in macrophages raises gaucher cell formation",
+    "claim": ".effect s_glucocerebrosideAccumulationInMacrophages .pos (.process s_gaucherCellFormation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glucocerebrosideAccumulationInMacrophages__complementC5aR1Activation",
+   "agent": "Glucocerebroside Accumulation in Macrophages",
+   "effect": "raises",
+   "target": "Complement C5aR1 Activation",
+   "meaning": "In Gaucher disease, glucocerebroside accumulation in macrophages leads to complement c5ar1 activation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28225753"
+   ],
+   "lean": {
+    "name": "st_glucocerebrosideAccumulationInMacrophages_complementC5aR1Activation",
+    "text": "glucocerebroside accumulation in macrophages raises complement c5ar1 activation",
+    "claim": ".effect s_glucocerebrosideAccumulationInMacrophages .pos (.phenotype s_complementC5aR1Activation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glucocerebrosideAccumulationInMacrophages__mincleDependentLipidSensing",
+   "agent": "Glucocerebroside Accumulation in Macrophages",
+   "effect": "raises",
+   "target": "Mincle-Dependent Lipid Sensing",
+   "meaning": "In Gaucher disease, glucocerebroside accumulation in macrophages leads to mincle-dependent lipid sensing. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28373578"
+   ],
+   "lean": {
+    "name": "st_glucocerebrosideAccumulationInMacrophages_mincleDependentLipidSensing",
+    "text": "glucocerebroside accumulation in macrophages raises mincle-dependent lipid sensing",
+    "claim": ".effect s_glucocerebrosideAccumulationInMacrophages .pos (.phenotype s_mincleDependentLipidSensing)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gaucherCellFormation__visceralReticuloendothelialInfiltration",
+   "agent": "Gaucher Cell Formation",
+   "effect": "raises",
+   "target": "Visceral Reticuloendothelial Infiltration",
+   "meaning": "In Gaucher disease, gaucher cell formation leads to visceral reticuloendothelial infiltration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_gaucherCellFormation_visceralReticuloendothelialInfiltration",
+    "text": "gaucher cell formation raises visceral reticuloendothelial infiltration",
+    "claim": ".effect s_gaucherCellFormation .pos (.phenotype s_visceralReticuloendothelialInfiltration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gaucherCellFormation__boneMarrowInfiltration",
+   "agent": "Gaucher Cell Formation",
+   "effect": "raises",
+   "target": "Bone Marrow Infiltration",
+   "meaning": "In Gaucher disease, gaucher cell formation leads to bone marrow infiltration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_gaucherCellFormation_boneMarrowInfiltration",
+    "text": "gaucher cell formation lowers hemopoiesis",
+    "claim": ".effect s_gaucherCellFormation .neg (.process s_boneMarrowInfiltration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gaucherCellFormation__macrophageInflammatoryMediatorRelease",
+   "agent": "Gaucher Cell Formation",
+   "effect": "raises",
+   "target": "Macrophage Inflammatory Mediator Release",
+   "meaning": "In Gaucher disease, gaucher cell formation leads to macrophage inflammatory mediator release. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_gaucherCellFormation_macrophageInflammatoryMediatorRelease",
+    "text": "gaucher cell formation raises macrophage inflammatory mediator release",
+    "claim": ".effect s_gaucherCellFormation .pos (.phenotype s_macrophageInflammatoryMediatorRelease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gaucherCellFormation__boneInfarction",
+   "agent": "Gaucher Cell Formation",
+   "effect": "raises",
+   "target": "Bone Infarction",
+   "meaning": "In Gaucher disease, gaucher cell formation leads to bone infarction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_gaucherCellFormation_boneInfarction",
+    "text": "gaucher cell formation raises bone infarction",
+    "claim": ".effect s_gaucherCellFormation .pos (.phenotype s_boneInfarction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "visceralReticuloendothelialInfiltration__hepatomegaly",
+   "agent": "Visceral Reticuloendothelial Infiltration",
+   "effect": "raises",
+   "target": "Hepatomegaly",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to hepatomegaly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_visceralReticuloendothelialInfiltration_hepatomegaly",
+    "text": "visceral reticuloendothelial infiltration raises hepatomegaly",
+    "claim": ".effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_hepatomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "visceralReticuloendothelialInfiltration__splenomegaly",
+   "agent": "Visceral Reticuloendothelial Infiltration",
+   "effect": "raises",
+   "target": "Splenomegaly",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to splenomegaly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_visceralReticuloendothelialInfiltration_splenomegaly",
+    "text": "visceral reticuloendothelial infiltration raises splenomegaly",
+    "claim": ".effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_splenomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "visceralReticuloendothelialInfiltration__failureToThrive",
+   "agent": "Visceral Reticuloendothelial Infiltration",
+   "effect": "raises",
+   "target": "Failure to Thrive",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to failure to thrive. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_visceralReticuloendothelialInfiltration_failureToThrive",
+    "text": "visceral reticuloendothelial infiltration raises failure to thrive",
+    "claim": ".effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_failureToThrive)"
+   },
+   "need": 1
+  },
+  {
+   "id": "visceralReticuloendothelialInfiltration__splenicSequestration",
+   "agent": "Visceral Reticuloendothelial Infiltration",
+   "effect": "raises",
+   "target": "Splenic Sequestration",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to splenic sequestration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_visceralReticuloendothelialInfiltration_splenicSequestration",
+    "text": "visceral reticuloendothelial infiltration raises splenic sequestration",
+    "claim": ".effect s_visceralReticuloendothelialInfiltration .pos (.phenotype s_splenicSequestration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneMarrowInfiltration__thrombocytopenia",
+   "agent": "Bone Marrow Infiltration",
+   "effect": "raises",
+   "target": "Thrombocytopenia",
+   "meaning": "In Gaucher disease, bone marrow infiltration leads to thrombocytopenia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_boneMarrowInfiltration_thrombocytopenia",
+    "text": "hemopoiesis lowers thrombocytopenia",
+    "claim": ".effect s_boneMarrowInfiltration .neg (.phenotype p_thrombocytopenia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneMarrowInfiltration__anemia",
+   "agent": "Bone Marrow Infiltration",
+   "effect": "raises",
+   "target": "Anemia",
+   "meaning": "In Gaucher disease, bone marrow infiltration leads to anemia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_boneMarrowInfiltration_anemia",
+    "text": "hemopoiesis lowers anemia",
+    "claim": ".effect s_boneMarrowInfiltration .neg (.phenotype p_anemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneMarrowInfiltration__fatigue",
+   "agent": "Bone Marrow Infiltration",
+   "effect": "raises",
+   "target": "Fatigue",
+   "meaning": "In Gaucher disease, bone marrow infiltration leads to fatigue. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_boneMarrowInfiltration_fatigue",
+    "text": "hemopoiesis lowers fatigue",
+    "claim": ".effect s_boneMarrowInfiltration .neg (.phenotype p_fatigue)"
+   },
+   "need": 1
+  },
+  {
+   "id": "macrophageInflammatoryMediatorRelease__boneRemodelingImbalance",
+   "agent": "Macrophage Inflammatory Mediator Release",
+   "effect": "raises",
+   "target": "Bone Remodeling Imbalance",
+   "meaning": "In Gaucher disease, macrophage inflammatory mediator release leads to bone remodeling imbalance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_macrophageInflammatoryMediatorRelease_boneRemodelingImbalance",
+    "text": "macrophage inflammatory mediator release raises bone remodeling imbalance",
+    "claim": ".effect s_macrophageInflammatoryMediatorRelease .pos (.process s_boneRemodelingImbalance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glucosylsphingosineAccumulation__neuronalDysfunctionAndLoss",
+   "agent": "Glucosylsphingosine Accumulation",
+   "effect": "raises",
+   "target": "Neuronal Dysfunction and Loss",
+   "meaning": "In Gaucher disease, glucosylsphingosine accumulation leads to neuronal dysfunction and loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_glucosylsphingosineAccumulation_neuronalDysfunctionAndLoss",
+    "text": "sphingolipid catabolic process lowers neuronal dysfunction and loss",
+    "claim": ".effect s_glucosylsphingosineAccumulation .neg (.phenotype s_neuronalDysfunctionAndLoss)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glucosylsphingosineAccumulation__boneRemodelingImbalance",
+   "agent": "Glucosylsphingosine Accumulation",
+   "effect": "raises",
+   "target": "Bone Remodeling Imbalance",
+   "meaning": "In Gaucher disease, glucosylsphingosine accumulation leads to bone remodeling imbalance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_glucosylsphingosineAccumulation_boneRemodelingImbalance",
+    "text": "sphingolipid catabolic process lowers bone remodeling imbalance",
+    "claim": ".effect s_glucosylsphingosineAccumulation .neg (.process s_boneRemodelingImbalance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glucosylsphingosineAccumulation__lysolipidReactiveBCellStimulation",
+   "agent": "Glucosylsphingosine Accumulation",
+   "effect": "raises",
+   "target": "Lysolipid-Reactive B-Cell Stimulation",
+   "meaning": "In Gaucher disease, glucosylsphingosine accumulation leads to lysolipid-reactive b-cell stimulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26863356"
+   ],
+   "lean": {
+    "name": "st_glucosylsphingosineAccumulation_lysolipidReactiveBCellStimulation",
+    "text": "sphingolipid catabolic process lowers lysolipid-reactive b-cell stimulation",
+    "claim": ".effect s_glucosylsphingosineAccumulation .neg (.phenotype s_lysolipidReactiveBCellStimulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneRemodelingImbalance__bonePain",
+   "agent": "Bone Remodeling Imbalance",
+   "effect": "raises",
+   "target": "Bone Pain",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to bone pain. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "19047232"
+   ],
+   "lean": {
+    "name": "st_boneRemodelingImbalance_bonePain",
+    "text": "bone remodeling imbalance raises bone pain",
+    "claim": ".effect s_boneRemodelingImbalance .pos (.phenotype p_bonePain)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneRemodelingImbalance__osteopenia",
+   "agent": "Bone Remodeling Imbalance",
+   "effect": "raises",
+   "target": "Osteopenia",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to osteopenia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_boneRemodelingImbalance_osteopenia",
+    "text": "bone remodeling imbalance raises osteopenia",
+    "claim": ".effect s_boneRemodelingImbalance .pos (.phenotype p_osteopenia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneRemodelingImbalance__pathologicFractures",
+   "agent": "Bone Remodeling Imbalance",
+   "effect": "raises",
+   "target": "Pathologic Fractures",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to pathologic fractures. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_boneRemodelingImbalance_pathologicFractures",
+    "text": "bone remodeling imbalance raises pathologic fracture",
+    "claim": ".effect s_boneRemodelingImbalance .pos (.phenotype p_pathologicFractures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneRemodelingImbalance__erlenmeyerFlaskDeformity",
+   "agent": "Bone Remodeling Imbalance",
+   "effect": "raises",
+   "target": "Erlenmeyer Flask Deformity",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to erlenmeyer flask deformity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "22010032"
+   ],
+   "lean": {
+    "name": "st_boneRemodelingImbalance_erlenmeyerFlaskDeformity",
+    "text": "bone remodeling imbalance raises erlenmeyer flask deformity of the femurs",
+    "claim": ".effect s_boneRemodelingImbalance .pos (.phenotype p_erlenmeyerFlaskDeformity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalGlycosphingolipidAccumulation__neuroinflammation",
+   "agent": "Neuronal Glycosphingolipid Accumulation",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "In Gaucher disease, neuronal glycosphingolipid accumulation leads to neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "30315684"
+   ],
+   "lean": {
+    "name": "st_neuronalGlycosphingolipidAccumulation_neuroinflammation",
+    "text": "neuronal glycosphingolipid accumulation raises neuroinflammation",
+    "claim": ".effect s_neuronalGlycosphingolipidAccumulation .pos (.process s_neuroinflammation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalGlycosphingolipidAccumulation__neuronalDysfunctionAndLoss",
+   "agent": "Neuronal Glycosphingolipid Accumulation",
+   "effect": "raises",
+   "target": "Neuronal Dysfunction and Loss",
+   "meaning": "In Gaucher disease, neuronal glycosphingolipid accumulation leads to neuronal dysfunction and loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_neuronalGlycosphingolipidAccumulation_neuronalDysfunctionAndLoss",
+    "text": "neuronal glycosphingolipid accumulation raises neuronal dysfunction and loss",
+    "claim": ".effect s_neuronalGlycosphingolipidAccumulation .pos (.phenotype s_neuronalDysfunctionAndLoss)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuroinflammation__neuronalDysfunctionAndLoss",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Neuronal Dysfunction and Loss",
+   "meaning": "In Gaucher disease, neuroinflammation leads to neuronal dysfunction and loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39101473"
+   ],
+   "lean": {
+    "name": "st_neuroinflammation_neuronalDysfunctionAndLoss",
+    "text": "neuroinflammation raises neuronal dysfunction and loss",
+    "claim": ".effect s_neuroinflammation .pos (.phenotype s_neuronalDysfunctionAndLoss)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__oculomotorApraxia",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Oculomotor Apraxia",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to oculomotor apraxia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37893235"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_oculomotorApraxia",
+    "text": "neuronal dysfunction and loss raises oculomotor apraxia",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_oculomotorApraxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__horizontalSupranuclearGazePalsy",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Horizontal Supranuclear Gaze Palsy",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to horizontal supranuclear gaze palsy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_horizontalSupranuclearGazePalsy",
+    "text": "neuronal dysfunction and loss raises horizontal supranuclear gaze palsy",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_horizontalSupranuclearGazePalsy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__seizures",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Seizures",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to seizures. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_seizures",
+    "text": "neuronal dysfunction and loss raises seizure",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_seizures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__myoclonus",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Myoclonus",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to myoclonus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_myoclonus",
+    "text": "neuronal dysfunction and loss raises myoclonus",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_myoclonus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__dysphagia",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Dysphagia",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to dysphagia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_dysphagia",
+    "text": "neuronal dysfunction and loss raises dysphagia",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_dysphagia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__spasticity",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Spasticity",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to spasticity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_spasticity",
+    "text": "neuronal dysfunction and loss raises progressive spasticity",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_spasticity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__globalDevelopmentalDelay",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Global Developmental Delay",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to global developmental delay. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_globalDevelopmentalDelay",
+    "text": "neuronal dysfunction and loss raises global developmental delay",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_globalDevelopmentalDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__strabismus",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Strabismus",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to strabismus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_strabismus",
+    "text": "neuronal dysfunction and loss raises strabismus",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_strabismus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gba1AssociatedAlphaSynucleinProteostasis__parkinsonism",
+   "agent": "GBA1-Associated Alpha-Synuclein Proteostasis",
+   "effect": "raises",
+   "target": "Parkinsonism",
+   "meaning": "In Gaucher disease, gba1-associated alpha-synuclein proteostasis leads to parkinsonism. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "30315684"
+   ],
+   "lean": {
+    "name": "st_gba1AssociatedAlphaSynucleinProteostasis_parkinsonism",
+    "text": "sphingolipid catabolic process lowers parkinsonism",
+    "claim": ".effect s_gba1AssociatedAlphaSynucleinProteostasis .neg (.phenotype p_parkinsonism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "splenicSequestration__anemia",
+   "agent": "Splenic Sequestration",
+   "effect": "raises",
+   "target": "Anemia",
+   "meaning": "In Gaucher disease, splenic sequestration leads to anemia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_splenicSequestration_anemia",
+    "text": "splenic sequestration raises anemia",
+    "claim": ".effect s_splenicSequestration .pos (.phenotype p_anemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "splenicSequestration__thrombocytopenia",
+   "agent": "Splenic Sequestration",
+   "effect": "raises",
+   "target": "Thrombocytopenia",
+   "meaning": "In Gaucher disease, splenic sequestration leads to thrombocytopenia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_splenicSequestration_thrombocytopenia",
+    "text": "splenic sequestration raises thrombocytopenia",
+    "claim": ".effect s_splenicSequestration .pos (.phenotype p_thrombocytopenia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "complementC5aR1Activation__increasedGlucosylceramideSynthesis",
+   "agent": "Complement C5aR1 Activation",
+   "effect": "raises",
+   "target": "Increased Glucosylceramide Synthesis",
+   "meaning": "In Gaucher disease, complement c5ar1 activation leads to increased glucosylceramide synthesis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28225753"
+   ],
+   "lean": {
+    "name": "st_complementC5aR1Activation_increasedGlucosylceramideSynthesis",
+    "text": "complement c5ar1 activation raises increased glucosylceramide synthesis",
+    "claim": ".effect s_complementC5aR1Activation .pos (.phenotype s_increasedGlucosylceramideSynthesis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "complementC5aR1Activation__macrophageInflammatoryMediatorRelease",
+   "agent": "Complement C5aR1 Activation",
+   "effect": "raises",
+   "target": "Macrophage Inflammatory Mediator Release",
+   "meaning": "In Gaucher disease, complement c5ar1 activation leads to macrophage inflammatory mediator release. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28225753"
+   ],
+   "lean": {
+    "name": "st_complementC5aR1Activation_macrophageInflammatoryMediatorRelease",
+    "text": "complement c5ar1 activation raises macrophage inflammatory mediator release",
+    "claim": ".effect s_complementC5aR1Activation .pos (.phenotype s_macrophageInflammatoryMediatorRelease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "increasedGlucosylceramideSynthesis__glucocerebrosideAccumulationInMacrophages",
+   "agent": "Increased Glucosylceramide Synthesis",
+   "effect": "raises",
+   "target": "Glucocerebroside Accumulation in Macrophages",
+   "meaning": "In Gaucher disease, increased glucosylceramide synthesis leads to glucocerebroside accumulation in macrophages. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28225753"
+   ],
+   "lean": {
+    "name": "st_increasedGlucosylceramideSynthesis_glucocerebrosideAccumulationInMacrophages",
+    "text": "increased glucosylceramide synthesis raises glucocerebroside accumulation in macrophages",
+    "claim": ".effect s_increasedGlucosylceramideSynthesis .pos (.phenotype s_glucocerebrosideAccumulationInMacrophages)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lysolipidReactiveBCellStimulation__monoclonalGammopathy",
+   "agent": "Lysolipid-Reactive B-Cell Stimulation",
+   "effect": "raises",
+   "target": "Monoclonal Gammopathy",
+   "meaning": "In Gaucher disease, lysolipid-reactive b-cell stimulation leads to monoclonal gammopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26863356"
+   ],
+   "lean": {
+    "name": "st_lysolipidReactiveBCellStimulation_monoclonalGammopathy",
+    "text": "lysolipid-reactive b-cell stimulation raises paraproteinemia",
+    "claim": ".effect s_lysolipidReactiveBCellStimulation .pos (.phenotype p_monoclonalGammopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneInfarction__osteonecrosis",
+   "agent": "Bone Infarction",
+   "effect": "raises",
+   "target": "Osteonecrosis",
+   "meaning": "In Gaucher disease, bone infarction leads to osteonecrosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28218669"
+   ],
+   "lean": {
+    "name": "st_boneInfarction_osteonecrosis",
+    "text": "bone infarction raises avascular necrosis",
+    "claim": ".effect s_boneInfarction .pos (.phenotype p_osteonecrosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneInfarction__bonePain",
+   "agent": "Bone Infarction",
+   "effect": "raises",
+   "target": "Bone Pain",
+   "meaning": "In Gaucher disease, bone infarction leads to bone pain. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "2013590",
+    "20301446"
+   ],
+   "lean": {
+    "name": "st_boneInfarction_bonePain",
+    "text": "bone infarction raises bone pain",
+    "claim": ".effect s_boneInfarction .pos (.phenotype p_bonePain)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mincleDependentLipidSensing__macrophageInflammatoryMediatorRelease",
+   "agent": "Mincle-Dependent Lipid Sensing",
+   "effect": "raises",
+   "target": "Macrophage Inflammatory Mediator Release",
+   "meaning": "In Gaucher disease, mincle-dependent lipid sensing leads to macrophage inflammatory mediator release. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28373578"
+   ],
+   "lean": {
+    "name": "st_mincleDependentLipidSensing_macrophageInflammatoryMediatorRelease",
+    "text": "mincle-dependent lipid sensing raises macrophage inflammatory mediator release",
+    "claim": ".effect s_mincleDependentLipidSensing .pos (.phenotype s_macrophageInflammatoryMediatorRelease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "stromalInflammatorySecretome__boneRemodelingImbalance",
+   "agent": "Stromal Inflammatory Secretome",
+   "effect": "raises",
+   "target": "Bone Remodeling Imbalance",
+   "meaning": "In Gaucher disease, stromal inflammatory secretome leads to bone remodeling imbalance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "19587377"
+   ],
+   "lean": {
+    "name": "st_stromalInflammatorySecretome_boneRemodelingImbalance",
+    "text": "stromal inflammatory secretome raises bone remodeling imbalance",
+    "claim": ".effect s_stromalInflammatorySecretome .pos (.process s_boneRemodelingImbalance)"
+   },
+   "need": 1
+  }
+ ]
+}
