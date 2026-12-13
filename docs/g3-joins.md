@@ -2145,3 +2145,77 @@ Rerun (cached, so free):
     uv run python scripts/diseases/render_joins.py $L BioLean/Stress/Parkinsons/JoinStatements.lean \
         BioLean/Stress/Parkinsons/Joins.lean
     # then render_step_chains.py as in "G3.16a, b"
+
+## G3.15b: Gaucher disease, signed and searched
+
+**Steps 0 to 13 of 21 (61.9 percent), symptoms 0 to 7 of 147 (4.8 percent). Gene (GBA1, 0 of 1) and treatments (0 of
+5) stay 0, so the lowest share stays 0.** Third of the 8 G3.15 skeletons searched (after Friedreich ataxia, PR 122, and
+adrenoleukodystrophy, PR 132).
+
+**Before the search.** The two checks the earlier runs taught.
+
+- *Signs.* All 51 links read right. No link ends at a biomarker (PR 132's low-cortisol case), so every end is a step or
+  a symptom. Five steps are flipped because DisMech marks their own GO term DECREASED: glucocerebrosidase deficiency
+  (glucosylceramidase activity), impaired sphingolipid catabolism and glucosylsphingosine accumulation (both GO's
+  sphingolipid catabolic process), bone marrow infiltration (haematopoiesis, in marrow) and GBA1-associated
+  alpha-synuclein proteostasis (sphingolipid catabolism in brain neurons). Their 12 "lowers" claims all say the normal
+  function protects ("glucosylceramidase activity lowers neuronal glycosphingolipid accumulation", "hemopoiesis lowers
+  thrombocytopenia"). Bone remodelling imbalance is a local step since PR 135 (its GO term is only DYSREGULATED); the INCREASED steps
+  stay as named. PR 135 landed during the search; the statements were rendered again from cache and only that
+  step's kind changed (process to phenotype).
+- *Compound names.* One step is a pair: "Neuronal Dysfunction and Loss" (11 links). Its meanings let a quote name
+  either part. The alpha-synuclein step, glucosylsphingosine, bone marrow infiltration and the glucosylsphingosine
+  target steps got plain-words meanings, and every symptom link says the quote must name the symptom itself (D5): 32
+  of 51 meanings hand-written, before the search.
+
+**Search.** Pending route, subagents only: Opus queries and extraction (batches of 3 calls), Haiku checker (batches of
+8), Opus recheck of every Haiku-sound quote (batches of 3). `"need": 1`; 49 of 51 links have a DisMech seed. 969 papers
+read, 206 quotes (100 papers), all found word for word (162 in full text). Six rounds of answers.
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 55 of 206 | 31 of 51 |
+| Opus kept | 40 of 55 (all supporting) | 25 of 51 |
+
+- **Joined, on chains to a checklist symptom:** the root chain GBA1 mutation lowers GCase activity (the seed review),
+  GCase deficiency impairs glucosylceramide breakdown (3 papers), which raises glucosylsphingosine (1), which raises
+  bone remodelling imbalance (2) and neuronal dysfunction and loss (1). From these: osteopenia and Erlenmeyer flask
+  deformity (bone), myoclonus (neurons). Gaucher cells to marrow infiltration (1) to thrombocytopenia and anaemia;
+  visceral infiltration to hepatomegaly and splenomegaly (the same review sentence); splenic sequestration to
+  thrombocytopenia (4 papers). 7 checklist symptoms: osteopenia, myoclonus, splenomegaly, thrombocytopenia, anaemia,
+  hepatomegaly, Erlenmeyer flask deformity.
+- **Stated but not on the checklist:** progressive spasticity (1 paper) and parkinsonism (1, through the
+  alpha-synuclein step) are joined, but neither HPO term is on Gaucher's checklist. Glucosylsphingosine raises
+  lysolipid-reactive B-cell stimulation (4 papers), but its link to monoclonal gammopathy has none (8 quotes).
+- **No sound quote (26 links), which leaves the symptoms unreached:** bone pain (6 quotes over two links),
+  pathologic fracture (3), avascular necrosis (1), fatigue (1), failure to thrive (0), and six of the eight neurological
+  signs (oculomotor apraxia and gaze palsy 0 quotes; seizures, dysphagia, developmental delay, strabismus 1 to 4). The
+  macrophage branch (complement C5aR1, Mincle, mediator release, glucosylceramide synthesis) has no sound link. As in
+  the first two diseases, papers list these as features of the disease, not as results of a step.
+- **Opus turned down 15** (`rejected.tsv`). Most name an end too broadly: glycosphingolipid accumulation not said to be
+  in neurons (6; two of them also say "inflammation", not neuroinflammation), GCase deficiency or a GBA mutation
+  where the link starts at impaired catabolism (4), storage or cytokines not said to be in macrophages (4); and one review sentence whose
+  claim runs from infiltration to symptoms, not from Gaucher cells to infiltration.
+- **Cautions.** 33 of the 40 kept quotes are from reviews. Splenic sequestration to thrombocytopenia rests on general
+  statements from other diseases (myelofibrosis, Wiskott-Aldrich, infection); the stromal secretome link on age-related
+  bone loss; the myoclonus link on paediatric neurodegeneration in general. One kept quote (PMID 41199336) is a figure
+  legend. No person has checked the marks.
+- **Two steps share one entity.** The skeleton grounds both "Impaired Sphingolipid Catabolism" and "Glucosylsphingosine
+  Accumulation" on GO:0030149 (DisMech marks it DECREASED on both), so their joined link reads "sphingolipid catabolic
+  process raises sphingolipid catabolic process", and every chain to bone and neurons passes through it. The search
+  used the step names, so the evidence is right; the Lean claim says nothing. A local entity for glucosylsphingosine
+  (as G3.3 does for steps with no term) would fix it.
+- **Gene and treatments need join links** (G3.8's route). G3.17 placed GBA1 on a step by curated GO.
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/gaucher_disease_links.json \
+        --out data/evidence/gaucher_disease/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/gaucher_disease/rejected.tsv --link-workers 2 --pending FILE
+    # sound.tsv = the rows of links/marks.tsv with sound = yes (before the recheck)
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/gaucher_disease_links.json \
+        --quotes data/evidence/gaucher_disease/sound.tsv --out data/evidence/gaucher_disease/opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/gaucher_disease_links.json \
+        --out data/evidence/gaucher_disease/links --recheck data/evidence/gaucher_disease/opus \
+        --rejected data/evidence/gaucher_disease/rejected.tsv --lean BioLean/Lib/Diseases/GaucherDisease/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
+        BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean
