@@ -2,6 +2,13 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G2.8b: Reactome polymer units)
+
+- **Reactions stated in full with a paper: 1,573 to 1,677 of 1,917 (82.1 to 87.5 percent).** Each of Reactome's 33
+  polymers now `has_part` its repeated unit from the content service; BioPAX drops the unit. 8 units are missing from
+  BioPAX altogether and are taken from the content service with their parts. "Polymer unit" is no longer a loss.
+- **Reactome gives a least unit count ("at least 3") for 21 of 34 units and never a most.** The core's count is exact,
+  so the count is not stated (G2.8i). Details in `docs/g2-reactome-import.md`, "G2.8b".
 ## 2026-12-13 (G3.16: Parkinson's steps, step out to GO-CAM and Reactome)
 
 - **GO-CAM and Reactome fill none of Parkinson's 69 DisMech step links; steps stay 6 of 38 (15.8 percent).** Both
