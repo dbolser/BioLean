@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.16c Parkinson's step links reread with an Opus extractor: Opus (personal), delegated thread, started 2026-12-13 15:3x UTC.
 - G2.17e batch 3 (next 25-30 CL-marker cells): Neon, delegated thread, started 2026-12-13 16:3x UTC.
 - Unswap 3 mis-filed Haiku answers and recheck with Opus: Opus (personal), delegated thread, started 2026-12-13 16:4x UTC.
+- G3.17f Parkinson's 10 new GO-placed genes: Opus (personal), delegated thread, started 2026-12-13 16:5x UTC.
+- G3.17k Type 2 diabetes genes beyond curated GO: Fable (personal), delegated thread, started 2026-12-13 17:0x UTC.
 
 ## Ready
 
@@ -115,6 +117,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   reach no step by curated GO, so genes stay type 2 diabetes's lowest share below 15 percent. Ask (rule 4): would
   Reactome pathway membership, GO-CAM models or IEA placements (2 genes) place more, or is the checklist (Open Targets
   at 0.7, D12) too wide for a mechanism model? Possibly a question for Dan.
+- **G3.17m Register every disease's join links file at once** (code, small; step out, from the G3.17b, d, e, g, h
+  pattern). Five Ready tasks each start with "register the join links file first (as G3.8c)". Do it once for coronary
+  artery disease, Alzheimer's, colorectal cancer, multiple sclerosis and type 1 diabetes (or make registration
+  automatic from the disease list), so those five shrink to the `gene_steps.py links` step.
 - **G3.17b Coronary artery disease: search the 36 curated GO-placed genes** (bulk; from G3.17, PR 114). 36 of 154
   checklist genes reach a step by curated GO (27 with experimental PMID seeds, 6 of 6 specific-GO steps reached). Needs
   the CAD join links file registered first (G3.8c). Then write the gene links: `uv run python scripts/diseases/gene_steps.py links coronary_artery_disease --dry-run`, add the decision and step rows it asks for
