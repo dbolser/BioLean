@@ -76,8 +76,26 @@ SYMPTOMS = {
 }
 TARGET_OF_KIND = {"process": "process", "phenotype": "phenotype", "function": "activity"}
 
-# G3.16b: the two hand links that end the REM sleep and baroreflex chains at a checklist symptom.
+# G3.16b: the two hand links that end the REM sleep and baroreflex chains at a checklist symptom; G3.16e: one hand link
+# that steps over DisMech's intermediate REM step (papers state a sublaterodorsal lesion's outcome, REM sleep without
+# atonia, not the lost projection). A hand link ends at a checklist symptom (`symptom`) or at a skeleton step (`target`).
 HAND = [
+    {
+        "id": "pontineTegmentalAlphaSynucleinPathology__remSleepMuscleAtoniaLoss",
+        "source": "s_pontineTegmentalAlphaSynucleinPathology", "target": "s_remSleepMuscleAtoniaLoss",
+        "meaning": "In Parkinson's disease and the synucleinopathies, alpha-synuclein pathology in the dorsal "
+                   "pontine tegmentum, above all the sublaterodorsal nucleus (SLD, sublaterodorsal tegmental "
+                   "nucleus; in humans the subcoeruleus or coeruleus/subcoeruleus complex, peri-locus coeruleus "
+                   "alpha), causes loss of the muscle atonia of REM sleep (REM sleep without atonia, the sign of REM "
+                   "sleep behaviour disorder). The quote must name alpha-synuclein pathology (alpha-synucleinopathy, "
+                   "alpha-synuclein aggregates or inclusions, Lewy pathology, or alpha-synuclein fibrils or "
+                   "preformed fibrils injected there) in the SLD, subcoeruleus or pontine tegmentum, and say that it "
+                   "causes, produces or underlies REM sleep without atonia, loss of REM atonia or REM sleep "
+                   "behaviour disorder (or RBD-like behaviour in animals). Animal studies count when the pathology "
+                   "is alpha-synuclein (fibril injection). A lesion, ablation, silencing, neuron loss or "
+                   "degeneration of the SLD with no alpha-synuclein named is not the link; nor is an imaging or "
+                   "post-mortem association with no causal word, or damage to the locus coeruleus alone.",
+    },
     {
         "id": "remSleepMuscleAtoniaLoss__sleepDisturbance",
         "source": "s_remSleepMuscleAtoniaLoss", "symptom": ("sleepDisturbance", "Sleep disturbance"),
@@ -98,6 +116,26 @@ HAND = [
                    "that the first causes or underlies the second. A list of autonomic features alone is not the link.",
     },
 ]
+
+
+# G3.16e: seed papers chosen by hand (on top of DisMech's), for links one paper short after G3.16c.
+SEEDS = {
+    "pontineTegmentalAlphaSynucleinPathology__remSleepMuscleAtoniaLoss": [
+        "33170925", "41548850", "28394031", "28007991", "16688184", "36362177"],
+    # Goldstein's group: cardiac 18F-dopamine or MIBG denervation and plasma norepinephrine in PD with OH.
+    "cardiacAndVascularSympatheticNoradrenergicDenervation__deficientNorepinephrineReleaseOnStanding": [
+        "11971094", "10979878", "18661549", "16216982", "21762927", "9041100", "25638582"],
+    "deficientNorepinephrineReleaseOnStanding__failureOfBaroreflexMediatedVasoconstriction": [
+        "33710459", "36507976", "43007525", "16216982", "21762927", "11971094"],
+    "failureOfBaroreflexMediatedVasoconstriction__autonomicDysfunction": [
+        "33710459", "21762927", "43007525", "36507976", "16216982"],
+    "intermediolateralNucleusPreganglionicNeuronLoss__deficientNorepinephrineReleaseOnStanding": ["27061071"],
+    # Colitis and gut inflammation raise enteric alpha-synuclein; gut-seeded fibrils cause gut dysfunction.
+    "intestinalInflammationAndBarrierDysfunction__entericAlphaSynucleinSeeding": [
+        "37284635", "28651250", "31079293", "31123415", "41654526"],
+    "entericAlphaSynucleinSeeding__constipation": ["32066981", "30774946", "40835100", "41808195", "31255487",
+                                                   "20856865"],
+}
 
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
@@ -141,7 +179,8 @@ def main() -> None:
             "agent": link.source.name, "effect": "raises", "target": link.target.name,
             "meaning": old.get(ident, {}).get("meaning") or meaning("Parkinson's disease", link.source.name,
                                                                     link.target.name),
-            "seed_pmids": list(dict.fromkeys(str(p) for p, pol, _ in link.candidates if pol == "supports")),
+            "seed_pmids": list(dict.fromkeys([str(p) for p, pol, _ in link.candidates if pol == "supports"]
+                                             + SEEDS.get(ident, []))),
             "lean": {"name": "st_" + ident.replace("__", "_"), "text": f"{at} {'lowers' if neg else 'raises'} {tt}",
                      "claim": f".effect {a} .{'neg' if neg else 'pos'} (.{tk} {t})"},
             "need": 2,
@@ -149,22 +188,31 @@ def main() -> None:
     for h in HAND:
         node = nodes[h["source"]]
         a, _, an, at = end(node)
-        ent, label = h["symptom"]
+        if "target" in h:
+            tnode = nodes[h["target"]]
+            ent, tk, tn, tt = end(tnode)
+            label, checklist = tnode.name, {}
+        else:
+            (ent, label), tk, tn, checklist = h["symptom"], "phenotype", False, {"checklist": "symptoms"}
+            tt = label.lower()
+        neg = an != tn
         links.append({
-            "id": h["id"], "checklist": "symptoms", "agent": node.name, "effect": "raises", "target": label,
-            "meaning": old.get(h["id"], {}).get("meaning") or h["meaning"], "seed_pmids": [],
+            "id": h["id"], **checklist, "agent": node.name, "effect": "raises", "target": label,
+            "meaning": old.get(h["id"], {}).get("meaning") or h["meaning"], "seed_pmids": SEEDS.get(h["id"], []),
             "lean": {"name": "st_" + h["id"].replace("__", "_"),
-                     "text": f"{at} {'lowers' if an else 'raises'} {label.lower()}",
-                     "claim": f".effect {a} .{'neg' if an else 'pos'} (.phenotype {ent})"},
+                     "text": f"{at} {'lowers' if neg else 'raises'} {tt}",
+                     "claim": f".effect {a} .{'neg' if neg else 'pos'} (.{tk} {ent})"},
             "need": 2,
         })
     OUT.write_text(json.dumps({
         "_about": "G3.16a, b: Parkinson's DisMech step links on each uncovered step's shortest path to a covered step "
                   "or checklist symptom (stepout_imports.tsv, fills_steps), the 5 upstream links on the REM sleep and "
-                  "baroreflex chains, and 2 hand links ending those chains at a checklist symptom. Written by "
+                  "baroreflex chains, 2 hand links ending those chains at a checklist symptom, and G3.16e's hand link "
+                  "from pontine pathology to REM atonia loss. Written by "
                   "scripts/diseases/parkinsons_step_links.py; `meaning` may be edited by hand. Ends that are model "
                   "steps are the model's entities (BioLean/Stress/Parkinsons/Entities.lean); new steps are in "
-                  "StepEntities.lean. Seeds are DisMech's cited PMIDs. 2 sound papers a link (G3's bar).",
+                  "StepEntities.lean. Seeds are DisMech's cited PMIDs plus G3.16e's hand-picked ones (SEEDS). 2 sound "
+                  "papers a link (G3's bar).",
         "context": "Parkinson's disease",
         "lean": {"imports": ["BioLean", "BioLean.Stress.Parkinsons.StepEntities"],
                  "namespace": "BioLean.Stress.Parkinsons"},
