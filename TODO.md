@@ -435,7 +435,7 @@ Days 6 to 10:
   narrowest step (`chembl_target_steps.tsv`) as a start: for RA it was "cytokine production" by `regulates` for 33 of
   34 drugs, and the target said more (`docs/g3-joins.md`, "G3.8c"). Haiku for every role, extraction in batches of 2
   calls; most of the wall clock is Europe PMC (fetching 62 links took about 20 minutes).
-- **G3.8p Asthma symptom links** (bulk, small; from G3.8n, PR NNN). Asthma's steps and symptoms stay 0 because no
+- **G3.8p Asthma symptom links** (bulk, small; from G3.8n, PR 128). Asthma's steps and symptoms stay 0 because no
   step-to-symptom link holds 2 papers, while 7 of 11 step links do (`docs/g3-joins.md`, "G3.8n"). Papers state
   wheeze, cough and chest tightness as a list beside the mechanism, which the checker reads as disease-wide.
   **Next step:** hand-write symptom links the papers do state, as G3.10b did for RA: "airway obstruction (or
@@ -682,7 +682,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request NNN (G3.8n, Opus 5.5): **asthma's 22 DisMech links signed and searched; symptoms 0 of 8,
+- 2026-12-13 pull request 128 (G3.8n, Opus 5.5): **asthma's 22 DisMech links signed and searched; symptoms 0 of 8,
   steps 0 of 10, unchanged.** SIRT1's protective deacetylation step now lowers its 4 targets (`NAMED_FOR_FUNCTION`);
   the other 18 raise. Haiku search and check at 24 papers, Opus recheck kept 33 of 37 sound quotes. 7 of 11 step links
   reach the bar, no symptom link does (chest tightness and exercise tolerance 1 paper each), so no derivation counts
