@@ -13,7 +13,7 @@ from scripts.coverage import facts, g1, judge, readback, select_claims
 def test_every_textbook_statement_reads_back() -> None:
     st = readback.statements()
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
-    assert len(written) == 4889  # 1350 for the pinned facts of 3.6 and 3.8's heading rows (G1.13f, h: 974 in 3.6, 376 in 3.8); 3539 before. 840 for the pinned facts of 3.4, 3.5 and 3.7's heading rows and the last 4 rows of 3.2 (G1.13k); 2699 before. 924 for the pinned facts of 3.2 and 3.3's heading rows (G1.13j: 414 in 3.2, 510 in 3.3); 1775 before. Claims written per specification row: 399 for 3.1 (G1.4, G1.4b), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
+    assert len(written) == 4887  # 1348 after the PR 113 review dropped 2 bipolar-neurone counts (connections are not parts); 1350 for the pinned facts of 3.6 and 3.8's heading rows (G1.13f, h: 974 in 3.6, 376 in 3.8); 3539 before. 840 for the pinned facts of 3.4, 3.5 and 3.7's heading rows and the last 4 rows of 3.2 (G1.13k); 2699 before. 924 for the pinned facts of 3.2 and 3.3's heading rows (G1.13j: 414 in 3.2, 510 in 3.3); 1775 before. Claims written per specification row: 399 for 3.1 (G1.4, G1.4b), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
     # 252 for 3.5 (G1.9d), 120 for 3.6 (G1.9e), 116 for 3.7 (G1.9f), 240 for 3.8 (G1.9g; 37 for PCR, G1.9m);
     # 60 for the 9 margin rows (G1.12j: 11 in 3.1, 20 in 3.2, 6 in 3.3, 4 in 3.4, 19 in 3.6);
     # 88 for 7 more heading rows (G1.12k: 20 in 3.2, 25 in 3.4, 43 in 3.6); 52 for the T and B cell rows (G1.12l)
@@ -78,7 +78,7 @@ def test_verdicts_are_fresh_and_cover_every_judgeable_row() -> None:
         assert bool(v["tiebreak"]) == judge.split_on_whole(v["draw_verdicts"].split(";")), k
         assert not v["tiebreak"] or v["verdict"] == v["tiebreak"], k
         assert v["tiebreak_model"] == (judge.TIEBREAK if v["tiebreak"] else ""), k
-    assert sum(bool(verdicts[k]["tiebreak"]) for k in g1_rows) == 18  # G1.13f, h: 7 rows of 3.6 and 3.8 split on whole. 11 before: review of PR 110: 3.7.1-6 split (whole, in part, whole) after its linked-cross claim was restated. G1.13k: 3.2.4-13 now whole on all 3 draws, 3.1.4.1-9's draws agree once the selector rerun changed its input; 12 after G1.13j. G1.13j after G1.13d, e, g: 12 rows split on whole (3.2.2-8, 3.2.3-6, 3.2.4-8, -12, -13, 3.3.2-10, 3.3.4.1-7, 3.3.4.2-1 new; 3.3.1-2 agrees now); 5 after G1.13b: 3.2.4-11's draws agree once its facts are pinned; 6 before; 8 before G1.12k (3 agree on whole, 3.2.4-11 split); 16 before G1.12j: 8 of them now agree on whole
+    assert sum(bool(verdicts[k]["tiebreak"]) for k in g1_rows) == 19  # PR 113 review: 3.6.1.2-4 split (whole, whole, in part) after 2 claims were dropped; 18 before. G1.13f, h: 7 rows of 3.6 and 3.8 split on whole. 11 before: review of PR 110: 3.7.1-6 split (whole, in part, whole) after its linked-cross claim was restated. G1.13k: 3.2.4-13 now whole on all 3 draws, 3.1.4.1-9's draws agree once the selector rerun changed its input; 12 after G1.13j. G1.13j after G1.13d, e, g: 12 rows split on whole (3.2.2-8, 3.2.3-6, 3.2.4-8, -12, -13, 3.3.2-10, 3.3.4.1-7, 3.3.4.2-1 new; 3.3.1-2 agrees now); 5 after G1.13b: 3.2.4-11's draws agree once its facts are pinned; 6 before; 8 before G1.12k (3 agree on whole, 3.2.4-11 split); 16 before G1.12j: 8 of them now agree on whole
 
 
 def test_vote_takes_the_median_verdict_and_facts_stated_by_a_majority() -> None:

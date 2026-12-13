@@ -311,7 +311,6 @@ aqa-3.6.1.2-4.f20	3.6.1.2-4	.rel #dependson @iodopsin_breakdown @high_intensity_
 aqa-3.6.1.2-4.f21	3.6.1.2-4	.rel #cap @rod_cell @dim_light_vision	Rod cells work in dim light
 aqa-3.6.1.2-4.f22	3.6.1.2-4	.notRel #cap @cone_cell @dim_light_vision	Cone cells do not work in dim light
 aqa-3.6.1.2-4.f23	3.6.1.2-4	.rel #cap @cone_cell @bright_light_vision	Cone cells work in bright light
-aqa-3.6.1.2-4.f24	3.6.1.2-4	.quant .most (.atLeast @rod_bipolar @rod_cell 10)	Many rod cells usually connect to one bipolar neurone
 aqa-3.6.1.2-4.f25	3.6.1.2-4	.rel #char @rod_cell @rod_convergence	Many rod cells converge on one bipolar neurone
 aqa-3.6.1.2-4.f26	3.6.1.2-4	.rel #occurs @spatial_summation @rod_bipolar	Generator potentials from several rods add up in their bipolar neurone
 aqa-3.6.1.2-4.f27	3.6.1.2-4	.effect @spatial_summation .pos (.process @threshold_depol)	The summed generator potentials reach the threshold
@@ -321,7 +320,6 @@ aqa-3.6.1.2-4.f30	3.6.1.2-4	.mediatedBy @rod_convergence .neg (.phenotype (@visu
 aqa-3.6.1.2-4.f31	3.6.1.2-4	.effect @rod_convergence .neg (.phenotype @receptor_resolution)	Convergence stops the brain telling which rod was stimulated
 aqa-3.6.1.2-4.f32	3.6.1.2-4	.effect @receptor_resolution .pos (.phenotype @visual_acuity)	Telling which receptor was stimulated gives visual acuity
 aqa-3.6.1.2-4.f33	3.6.1.2-4	.less @rod_cell @cone_cell @visual_acuity	Cones give higher visual acuity than rods
-aqa-3.6.1.2-4.f34	3.6.1.2-4	.quant .most (.count (@cone_bipolar.inCtx { anatomy := @fovea }) @cone_cell 1)	In the fovea a bipolar neurone usually serves one cone cell
 aqa-3.6.1.2-4.f35	3.6.1.2-4	.quant .most (.rel #char (@cone_cell.inCtx { anatomy := @fovea }) @separate_cone_pathway)	Most cone cells in the fovea have their own pathway to the optic nerve
 aqa-3.6.1.2-4.f36	3.6.1.2-4	.mediatedBy @separate_cone_pathway .pos (.phenotype (@visual_acuity.inCtx { cellType := @cone_cell })) (.phenotype @receptor_resolution)	A separate pathway per cone gives high acuity because the brain can tell which cone was stimulated
 aqa-3.6.1.2-4.f37	3.6.1.2-4	.effect @separate_cone_pathway .neg (.phenotype (@light_sensitivity.inCtx { cellType := @cone_cell }))	A separate pathway per cone lowers sensitivity to light

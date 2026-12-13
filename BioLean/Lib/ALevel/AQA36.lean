@@ -1879,12 +1879,6 @@ def aqa_3_6_1_2_4_f23 : Statement where
   text := "Cone cells work in bright light"
   claim := .rel Rel.capableOf e_BLN_retinal_cone_cell e_BLN_vision_in_bright_light
   evidence := []
-/-- Many rod cells usually connect to one bipolar neurone -/
-def aqa_3_6_1_2_4_f24 : Statement where
-  id := "aqa-3.6.1.2-4.f24"
-  text := "Many rod cells usually connect to one bipolar neurone"
-  claim := .quant .most (.atLeast e_BLN_bipolar_neurone_serving_rod_cells e_BLN_retinal_rod_cell 10)
-  evidence := []
 /-- Many rod cells converge on one bipolar neurone -/
 def aqa_3_6_1_2_4_f25 : Statement where
   id := "aqa-3.6.1.2-4.f25"
@@ -1938,12 +1932,6 @@ def aqa_3_6_1_2_4_f33 : Statement where
   id := "aqa-3.6.1.2-4.f33"
   text := "Cones give higher visual acuity than rods"
   claim := .less e_BLN_retinal_rod_cell e_BLN_retinal_cone_cell e_BLN_visual_acuity
-  evidence := []
-/-- In the fovea a bipolar neurone usually serves one cone cell -/
-def aqa_3_6_1_2_4_f34 : Statement where
-  id := "aqa-3.6.1.2-4.f34"
-  text := "In the fovea a bipolar neurone usually serves one cone cell"
-  claim := .quant .most (.count (e_BLN_bipolar_neurone_linked_to_cone_cells.inCtx { anatomy := e_BLN_fovea_centralis }) e_BLN_retinal_cone_cell 1)
   evidence := []
 /-- Most cone cells in the fovea have their own pathway to the optic nerve -/
 def aqa_3_6_1_2_4_f35 : Statement where
