@@ -421,6 +421,199 @@ AQA	3.5.4-7	F3	An algal bloom blocks light from reaching plants lower in the wat
 AQA	3.5.4-7	F4	Saprobiotic bacteria decomposing dead plants and algae respire aerobically and use up oxygen dissolved in the water.
 AQA	3.5.4-7	F5	Low dissolved oxygen in eutrophic water kills fish and other aerobic organisms.
 AQA	3.5.4-7	F6	Fertiliser use can reduce species diversity, because species that grow fast with high nitrate levels outcompete other species.
+AQA	3.6.1.1-3	F1	Indoleacetic acid (IAA) is a plant growth substance made in the tips of shoots and roots that moves to other regions and affects cell elongation.
+AQA	3.6.1.1-3	F2	In shoots, a high concentration of IAA stimulates cell elongation.
+AQA	3.6.1.1-3	F3	In roots, a high concentration of IAA inhibits cell elongation.
+AQA	3.6.1.1-3	F4	When light comes from one side, IAA moves to the shaded side of a shoot or root tip, so IAA concentration is higher on the shaded side.
+AQA	3.6.1.1-3	F5	In phototropism, cells on the shaded side of a shoot elongate more than those on the lit side, so the shoot bends towards the light.
+AQA	3.6.1.1-3	F6	In a root, IAA collecting on the shaded side inhibits elongation there, so the root bends away from light.
+AQA	3.6.1.1-3	F7	Under gravity, IAA collects on the lower side of a horizontal shoot or root.
+AQA	3.6.1.1-3	F8	In gravitropism, the lower side of a shoot elongates more so the shoot grows upwards, while the lower side of a root elongates less so the root grows downwards.
+AQA	3.6.1.1-5	F1	A simple reflex is a rapid, automatic response to a stimulus that does not involve conscious thought by the brain.
+AQA	3.6.1.1-5	F2	A simple reflex arc has three neurones: a sensory neurone, a relay neurone and a motor neurone.
+AQA	3.6.1.1-5	F3	In a reflex arc, a receptor detects the stimulus and the sensory neurone carries impulses to the relay neurone in the central nervous system.
+AQA	3.6.1.1-5	F4	In a reflex arc, the relay neurone passes impulses to the motor neurone, which carries them to an effector, such as a muscle.
+AQA	3.6.1.1-5	F5	A reflex arc passes through few synapses and does not involve the brain's conscious decision-making, so the response is very fast.
+AQA	3.6.1.1-5	F6	Reflexes protect the body by moving it away from harmful stimuli, such as heat or sharp objects, before much damage is done.
+AQA	3.6.1.2-1	F1	Each type of receptor responds only to one specific type of stimulus.
+AQA	3.6.1.2-1	F2	A Pacinian corpuscle responds only to mechanical pressure, not to other stimuli such as light.
+AQA	3.6.1.2-1	F3	The membrane of the sensory neurone ending in a Pacinian corpuscle contains stretch-mediated sodium ion channels.
+AQA	3.6.1.2-1	F4	Pressure on a Pacinian corpuscle deforms the lamellae, which stretches the neurone membrane and widens its stretch-mediated sodium ion channels.
+AQA	3.6.1.2-1	F5	Sodium ions diffuse into the sensory neurone ending of a Pacinian corpuscle, which depolarises the membrane and produces a generator potential.
+AQA	3.6.1.2-1	F6	A generator potential is a change in membrane potential caused by a stimulus in a receptor cell.
+AQA	3.6.1.2-1	F7	A larger pressure on a Pacinian corpuscle produces a larger generator potential.
+AQA	3.6.1.2-1	F8	When a generator potential reaches the threshold, it triggers an action potential in the sensory neurone.
+AQA	3.6.1.2-2	F1	A Pacinian corpuscle is a pressure receptor found deep in the skin, especially of the fingers and soles of the feet.
+AQA	3.6.1.2-2	F2	At the centre of a Pacinian corpuscle is the ending of a single sensory neurone, which has no myelin sheath there.
+AQA	3.6.1.2-2	F3	The sensory neurone ending in a Pacinian corpuscle is surrounded by many concentric layers of connective tissue called lamellae, separated by a viscous gel.
+AQA	3.6.1.2-2	F4	The membrane of the sensory neurone ending in a Pacinian corpuscle contains stretch-mediated sodium ion channels.
+AQA	3.6.1.2-4	F1	Rod cells contain the pigment rhodopsin, and cone cells contain one of three types of iodopsin, each sensitive to red, green or blue light.
+AQA	3.6.1.2-4	F2	Rhodopsin is broken down by low-intensity light, whereas iodopsin needs high-intensity light, so rods work in dim light and cones only in bright light.
+AQA	3.6.1.2-4	F3	Many rod cells connect to one bipolar neurone, so their small generator potentials add together to reach threshold: this summation makes rods very sensitive to light.
+AQA	3.6.1.2-4	F4	Because many rod cells share one neurone to the optic nerve, the brain cannot tell which rod was stimulated, so rods give low visual acuity.
+AQA	3.6.1.2-4	F5	Each cone cell connects to its own bipolar neurone, so separate impulses reach the brain from neighbouring cones, giving high visual acuity.
+AQA	3.6.1.2-4	F6	Because each cone cell has its own neurone, cones need brighter light to reach threshold, so cones have low sensitivity to light.
+AQA	3.6.1.2-4	F7	Rod cells have only one pigment, so they give vision only in black and white.
+AQA	3.6.1.2-4	F8	Cone cells of three types absorb different wavelengths, and the brain compares how much each type is stimulated, which gives colour vision.
+AQA	3.6.1.3-1	F1	Cardiac muscle is myogenic: it contracts and relaxes by itself without needing nerve impulses to start each beat.
+AQA	3.6.1.3-1	F2	The sinoatrial node (SAN) is a patch of cells in the wall of the right atrium that sends out regular waves of electrical excitation, acting as the pacemaker.
+AQA	3.6.1.3-1	F3	A wave of excitation from the sinoatrial node spreads across both atria, causing them to contract.
+AQA	3.6.1.3-1	F4	A layer of non-conducting tissue between the atria and ventricles stops the wave of excitation passing directly to the ventricles.
+AQA	3.6.1.3-1	F5	The atrioventricular node (AVN) picks up excitation from the atria and passes it to the bundle of His after a short delay.
+AQA	3.6.1.3-1	F6	The delay at the atrioventricular node lets the atria finish emptying into the ventricles before the ventricles contract.
+AQA	3.6.1.3-1	F7	The bundle of His carries excitation down the septum to the apex, where it branches into Purkyne tissue that carries excitation up through the ventricle walls.
+AQA	3.6.1.3-1	F8	Purkyne tissue makes the ventricles contract from the apex upwards, pushing blood up into the arteries.
+AQA	3.6.1.3-2	F1	Heart rate is controlled by the cardiovascular centre in the medulla oblongata of the brain.
+AQA	3.6.1.3-2	F2	Pressure receptors (baroreceptors) are found in the walls of the aorta and carotid arteries and detect changes in blood pressure.
+AQA	3.6.1.3-2	F3	Chemoreceptors are found in the aorta, carotid arteries and medulla and detect changes in blood carbon dioxide concentration, through the change in blood pH.
+AQA	3.6.1.3-2	F4	The autonomic nervous system controls heart rate through sympathetic nerves, which raise heart rate, and parasympathetic nerves, which lower it.
+AQA	3.6.1.3-2	F5	Sympathetic and parasympathetic nerves act on the sinoatrial node, the effector, which changes how often it sends waves of excitation.
+AQA	3.6.1.3-2	F6	When blood pressure rises, pressure receptors send more impulses to the medulla, which sends more impulses along parasympathetic nerves, slowing the heart.
+AQA	3.6.1.3-2	F7	When blood pressure falls, pressure receptors send impulses to the medulla, which sends more impulses along sympathetic nerves, speeding up the heart.
+AQA	3.6.1.3-2	F8	A rise in blood carbon dioxide concentration lowers blood pH; chemoreceptors detect this and the medulla sends more sympathetic impulses, raising heart rate.
+AQA	3.6.2.1-1	F1	A motor neurone carries impulses from the central nervous system to an effector, a muscle or gland.
+AQA	3.6.2.1-1	F2	A motor neurone has a cell body in the central nervous system containing the nucleus and many organelles, such as rough endoplasmic reticulum.
+AQA	3.6.2.1-1	F3	Dendrites are short branched extensions of a motor neurone's cell body that receive impulses from other neurones.
+AQA	3.6.2.1-1	F4	The axon of a motor neurone is a single long fibre that carries impulses away from the cell body to an effector, such as a muscle.
+AQA	3.6.2.1-1	F5	In a myelinated motor neurone, Schwann cells wrap around the axon many times, forming a myelin sheath of membrane layers rich in lipid.
+AQA	3.6.2.1-1	F6	The myelin sheath around an axon is an electrical insulator.
+AQA	3.6.2.1-1	F7	Nodes of Ranvier are small gaps in the myelin sheath between neighbouring Schwann cells, where the axon membrane is exposed.
+AQA	3.6.2.1-1	F8	At the end of a motor neurone's axon are axon terminals that form synapses with an effector, such as neuromuscular junctions with muscle fibres.
+AQA	3.6.2.1-2	F1	At rest, the inside of a neurone's axon is negative relative to the outside, at a resting potential of about minus 70 millivolts.
+AQA	3.6.2.1-2	F2	Sodium-potassium pumps in the axon membrane use ATP to actively transport three sodium ions out for every two potassium ions in.
+AQA	3.6.2.1-2	F3	The sodium-potassium pump makes the sodium ion concentration higher outside the axon and the potassium ion concentration higher inside.
+AQA	3.6.2.1-2	F4	At rest, the axon membrane is more permeable to potassium ions than to sodium ions, because more potassium ion channels are open.
+AQA	3.6.2.1-2	F5	Potassium ions diffuse out of the resting axon down their concentration gradient, while few sodium ions diffuse back in.
+AQA	3.6.2.1-2	F6	More positive ions leave a resting axon than enter it, so the inside of the axon membrane is polarised, negative relative to the outside.
+AQA	3.6.2.1-2	F7	At rest, potassium ions diffusing out are pulled back by the negative charge inside the axon; this electrochemical gradient, together with the sodium-potassium pump, keeps the resting potential steady.
+AQA	3.6.2.1-4	F1	A stimulus opens sodium ion channels, and sodium ions diffuse in, so the membrane depolarises; if the threshold is reached, more sodium ion channels open.
+AQA	3.6.2.1-4	F2	After the peak, sodium ion channels close and potassium ion channels open, so potassium ions diffuse out and the membrane repolarises.
+AQA	3.6.2.1-4	F3	An action potential is propagated because local currents of sodium ions depolarise the next region of axon membrane to threshold, so an action potential occurs there.
+AQA	3.6.2.1-4	F4	In a non-myelinated axon, the action potential travels as a wave of depolarisation along the whole length of the axon membrane.
+AQA	3.6.2.1-4	F5	The refractory period behind an action potential stops a new action potential forming there, so the impulse travels in one direction and action potentials stay separate.
+AQA	3.6.2.1-4	F6	In a myelinated axon, the myelin sheath of Schwann cells electrically insulates the axon, so depolarisation happens only at the nodes of Ranvier between Schwann cells.
+AQA	3.6.2.1-4	F7	In a myelinated axon, the action potential jumps from one node of Ranvier to the next, which is called saltatory conduction.
+AQA	3.6.2.1-4	F8	Saltatory conduction in a myelinated axon carries an impulse faster than conduction along a non-myelinated axon of the same diameter.
+AQA	3.6.2.1-5	F1	The refractory period is the short time after an action potential during which the axon membrane cannot produce another action potential.
+AQA	3.6.2.1-5	F2	During the refractory period, voltage-gated sodium ion channels are closed and cannot open, so another action potential cannot form.
+AQA	3.6.2.1-5	F3	Because the membrane behind an action potential is refractory, an action potential can travel along the axon in only one direction.
+AQA	3.6.2.1-5	F4	The refractory period makes action potentials discrete, separate impulses that do not overlap.
+AQA	3.6.2.1-5	F5	The refractory period sets a minimum time between action potentials, which limits how many impulses an axon can send per second.
+AQA	3.6.2.2-1	F1	A synapse is the junction between two neurones, made of a presynaptic knob, a synaptic cleft about 20 nanometres wide and a postsynaptic membrane.
+AQA	3.6.2.2-1	F2	The presynaptic knob contains many mitochondria, which supply ATP, and many vesicles containing neurotransmitter.
+AQA	3.6.2.2-1	F3	The presynaptic membrane of a synapse has voltage-gated calcium ion channels that open when an impulse arrives.
+AQA	3.6.2.2-1	F4	The postsynaptic membrane has receptor proteins that bind the neurotransmitter and are linked to sodium ion channels.
+AQA	3.6.2.2-1	F5	At a cholinergic synapse the neurotransmitter is acetylcholine, and the enzyme acetylcholinesterase in the synaptic cleft breaks acetylcholine down.
+AQA	3.6.2.2-1	F6	A neuromuscular junction is a synapse between a motor neurone and a muscle fibre, with the muscle fibre membrane acting as the postsynaptic membrane.
+AQA	3.6.2.2-1	F7	At a neuromuscular junction the postsynaptic muscle membrane is folded, which increases its surface area for acetylcholine receptors and acetylcholinesterase.
+AQA	3.6.2.2-1	F8	A neuromuscular junction is always excitatory, whereas a synapse between neurones can be excitatory or inhibitory.
+AQA	3.6.2.2-2	F1	An action potential arriving at the presynaptic knob opens voltage-gated calcium ion channels, and calcium ions diffuse into the presynaptic knob.
+AQA	3.6.2.2-2	F2	Calcium ions entering the presynaptic knob make vesicles fuse with the presynaptic membrane and release acetylcholine into the cleft by exocytosis.
+AQA	3.6.2.2-2	F3	Acetylcholine diffuses across the synaptic cleft and binds to receptors on the postsynaptic membrane, opening sodium ion channels so sodium ions enter.
+AQA	3.6.2.2-2	F4	If depolarisation of the postsynaptic membrane reaches the threshold, an action potential is generated in the postsynaptic neurone.
+AQA	3.6.2.2-2	F5	Acetylcholinesterase in the synaptic cleft hydrolyses acetylcholine into choline and ethanoic acid, which diffuse back into the presynaptic knob and are recombined into acetylcholine using ATP.
+AQA	3.6.2.2-2	F6	Transmission across a synapse is one way because only the presynaptic knob has vesicles of neurotransmitter and only the postsynaptic membrane has its receptors.
+AQA	3.6.2.2-2	F7	In spatial summation, neurotransmitter from several presynaptic neurones together reaches the threshold; in temporal summation, one presynaptic neurone fires repeatedly in quick succession to reach the threshold.
+AQA	3.6.2.2-2	F8	At an inhibitory synapse the neurotransmitter opens chloride ion channels and potassium ion channels, hyperpolarising the postsynaptic membrane so an action potential is less likely to be generated.
+AQA	3.6.2.2-3	F1	A cholinergic synapse and a neuromuscular junction both release acetylcholine from the presynaptic membrane, by exocytosis triggered by calcium ion entry.
+AQA	3.6.2.2-3	F2	Both a cholinergic synapse and a neuromuscular junction use acetylcholinesterase in the cleft to break down acetylcholine and end the signal.
+AQA	3.6.2.2-3	F3	A cholinergic synapse links two neurones, whereas a neuromuscular junction links a motor neurone to a muscle fibre.
+AQA	3.6.2.2-3	F4	A cholinergic synapse can be excitatory or inhibitory, whereas a neuromuscular junction is only excitatory.
+AQA	3.6.2.2-3	F5	A cholinergic synapse starts a new action potential in the postsynaptic neurone, whereas a neuromuscular junction makes the muscle fibre contract.
+AQA	3.6.2.2-3	F6	At a neuromuscular junction one impulse always produces an action potential in the muscle fibre, whereas at a cholinergic synapse summation may be needed to reach the threshold.
+AQA	3.6.2.2-3	F7	A neuromuscular junction has a folded postsynaptic membrane with more receptors and acetylcholinesterase than the postsynaptic membrane of a cholinergic synapse.
+AQA	3.6.2.2-4	F1	A drug with a shape like a neurotransmitter can bind its receptors on the postsynaptic membrane and trigger an action potential, increasing transmission across the synapse.
+AQA	3.6.2.2-4	F2	A drug that binds neurotransmitter receptors without activating them blocks the neurotransmitter from binding, so fewer action potentials form in the postsynaptic neurone.
+AQA	3.6.2.2-4	F3	A drug that inhibits the enzyme breaking down neurotransmitter leaves neurotransmitter in the cleft for longer, so the postsynaptic membrane is stimulated for longer.
+AQA	3.6.2.2-4	F4	A drug that increases the release of neurotransmitter from the presynaptic knob increases stimulation of the postsynaptic membrane.
+AQA	3.6.2.2-4	F5	A drug that stops release of neurotransmitter, for example by blocking calcium ion channels in the presynaptic membrane, reduces or stops transmission across the synapse.
+AQA	3.6.2.2-4	F6	A drug that blocks reuptake of a neurotransmitter into the presynaptic knob keeps the neurotransmitter in the synaptic cleft longer, increasing stimulation of the postsynaptic membrane.
+AQA	3.6.3-2	F1	A skeletal muscle is made of many bundles of muscle fibres held together by connective tissue.
+AQA	3.6.3-2	F2	A skeletal muscle fibre is a long multinucleate cell formed from fused cells, bounded by a sarcolemma and filled with sarcoplasm.
+AQA	3.6.3-2	F3	A muscle fibre contains many mitochondria and a sarcoplasmic reticulum that stores calcium ions.
+AQA	3.6.3-2	F4	The sarcolemma folds inwards into the muscle fibre as transverse tubules, which carry electrical impulses into the fibre.
+AQA	3.6.3-2	F5	Each muscle fibre contains many parallel myofibrils, each made of repeating sarcomeres running from one Z-line to the next.
+AQA	3.6.3-2	F6	In a myofibril, thin actin filaments are attached to the Z-lines and thick myosin filaments lie in the middle of each sarcomere, overlapping the actin.
+AQA	3.6.3-2	F7	In a sarcomere, the A-band is the length of the myosin filaments, the I-band holds only actin filaments, and the H-zone holds only myosin filaments.
+AQA	3.6.3-2	F8	Alternating light I-bands and dark A-bands along myofibrils give skeletal muscle its striped appearance under the microscope.
+AQA	3.6.3-3	F1	Muscle contraction happens by the sliding filament mechanism, in which actin filaments slide past myosin filaments and shorten the sarcomere.
+AQA	3.6.3-3	F2	When muscle is relaxed, tropomyosin covers the myosin-binding sites on actin filaments.
+AQA	3.6.3-3	F3	An action potential in a muscle fibre causes the sarcoplasmic reticulum to release calcium ions into the sarcoplasm.
+AQA	3.6.3-3	F4	Calcium ions cause tropomyosin to move away from the myosin-binding sites on actin, exposing the binding sites.
+AQA	3.6.3-3	F5	Myosin heads bind to the exposed binding sites on actin, forming actinomyosin cross-bridges.
+AQA	3.6.3-3	F6	Each myosin head changes angle and pulls the actin filament towards the centre of the sarcomere, releasing ADP and phosphate.
+AQA	3.6.3-3	F7	ATP binding to a myosin head makes the myosin head detach from actin.
+AQA	3.6.3-3	F8	Hydrolysis of ATP by ATP hydrolase in the myosin head, activated by calcium ions, returns the myosin head to its original position, ready to bind actin again.
+AQA	3.6.3-4	F1	In resting muscle, tropomyosin lies along the actin filament and blocks the myosin-binding sites on actin.
+AQA	3.6.3-4	F2	An action potential in a muscle fibre makes the sarcoplasmic reticulum release calcium ions, which cause tropomyosin to move and expose the myosin-binding sites on actin.
+AQA	3.6.3-4	F3	Myosin heads carrying ADP and phosphate bind to exposed binding sites on actin, forming actinomyosin cross-bridges.
+AQA	3.6.3-4	F4	A myosin head changes angle in a power stroke, pulling the actin filament along and releasing ADP and phosphate.
+AQA	3.6.3-4	F5	ATP binding to a myosin head detaches it from actin, and ATP hydrolase activated by calcium ions hydrolyses the ATP to return the head to its original position.
+AQA	3.6.3-4	F6	While calcium ions remain, myosin heads repeatedly attach to actin further along, pull and detach, so actinomyosin cross-bridges form again and again.
+AQA	3.6.3-4	F7	When stimulation stops, calcium ions are actively transported back into the sarcoplasmic reticulum, tropomyosin blocks the binding sites again and the muscle relaxes.
+AQA	3.6.3-5	F1	Hydrolysis of ATP provides the energy for the myosin head to return to its original position after each power stroke.
+AQA	3.6.3-5	F2	ATP binding to a myosin head causes the myosin head to detach from actin.
+AQA	3.6.3-5	F3	ATP provides the energy for active transport of calcium ions back into the sarcoplasmic reticulum when a muscle relaxes.
+AQA	3.6.3-5	F4	Phosphocreatine is stored in muscle and gives its phosphate to ADP to regenerate ATP quickly, without needing oxygen.
+AQA	3.6.3-5	F5	Phosphocreatine supplies ATP for short bursts of intense exercise, runs out after a few seconds, and is replenished from ATP when the muscle rests.
+AQA	3.6.3-6	F1	Slow-twitch muscle fibres contract slowly and can keep contracting for a long time without tiring, so they suit sustained, low-intensity activity.
+AQA	3.6.3-6	F2	Slow-twitch muscle fibres are adapted for aerobic respiration, with many mitochondria, a rich blood supply and much myoglobin, which stores oxygen and makes the fibres red.
+AQA	3.6.3-6	F3	Slow-twitch muscle fibres are common in muscles used for posture, such as back muscles, and for endurance, such as calf muscles.
+AQA	3.6.3-6	F4	Fast-twitch muscle fibres contract quickly and powerfully but only for a short time, because they tire quickly.
+AQA	3.6.3-6	F5	Fast-twitch muscle fibres have many myosin filaments, a large store of glycogen and phosphocreatine, and many enzymes for anaerobic respiration.
+AQA	3.6.3-6	F6	Fast-twitch muscle fibres have few mitochondria, little myoglobin and a poor blood supply, so they appear pale.
+AQA	3.6.3-6	F7	Fast-twitch muscle fibres are common in muscles used for short bursts of intense activity, such as the leg muscles of sprinters.
+AQA	3.6.4.1-2	F1	Enzymes have a specific tertiary structure that gives their active site a shape complementary to their substrate.
+AQA	3.6.4.1-2	F2	Enzymes have an optimum temperature and an optimum pH at which their rate of reaction is highest.
+AQA	3.6.4.1-2	F3	A rise in body temperature well above normal breaks hydrogen and ionic bonds in enzymes, changing the shape of the active site so enzymes are denatured.
+AQA	3.6.4.1-2	F4	A fall in body temperature lowers the kinetic energy of enzyme and substrate molecules, so fewer enzyme-substrate complexes form and metabolic reactions slow.
+AQA	3.6.4.1-2	F5	A change in blood pH alters the charges on amino acid R groups of enzymes, breaking ionic and hydrogen bonds and changing the shape of the active site.
+AQA	3.6.4.1-2	F6	When an enzyme's active site changes shape, fewer substrate molecules fit it, so fewer enzyme-substrate complexes form and the rate of reaction falls.
+AQA	3.6.4.1-2	F7	Keeping core temperature and blood pH steady keeps enzymes working near their optimum, so metabolic reactions proceed at a steady, suitable rate.
+AQA	3.6.4.1-3	F1	Glucose is the main respiratory substrate, so cells need a steady supply of glucose from the blood to make ATP by respiration.
+AQA	3.6.4.1-3	F2	If blood glucose concentration falls too low, cells such as brain cells lack respiratory substrate and cannot make enough ATP.
+AQA	3.6.4.1-3	F3	Glucose dissolved in the blood lowers the water potential of the blood.
+AQA	3.6.4.1-3	F4	If blood glucose concentration rises too high, the water potential of the blood falls, so water leaves cells by osmosis and the cells shrink and work less well.
+AQA	3.6.4.2-1	F1	Blood glucose concentration rises when glucose is absorbed into the blood from carbohydrate digested in the gut.
+AQA	3.6.4.2-1	F2	Blood glucose concentration falls when cells take up glucose for respiration, such as during exercise.
+AQA	3.6.4.2-1	F3	Blood glucose concentration rises when the liver breaks down stored glycogen into glucose and releases the glucose into the blood.
+AQA	3.6.4.2-1	F4	Blood glucose concentration rises when the liver makes glucose from non-carbohydrate sources, such as amino acids and glycerol.
+AQA	3.6.4.2-1	F5	Blood glucose concentration falls when liver and muscle cells take up glucose and convert it into glycogen or fat.
+AQA	3.6.4.2-1	F6	The hormones insulin, glucagon and adrenaline change blood glucose concentration by controlling how much glucose cells take up, store or release.
+AQA	3.6.4.2-2	F1	Glycogenesis is the conversion of glucose into glycogen in liver cells, which lowers blood glucose concentration.
+AQA	3.6.4.2-2	F2	Insulin stimulates liver cells to carry out glycogenesis when blood glucose concentration is high.
+AQA	3.6.4.2-2	F3	Glycogenolysis is the hydrolysis of glycogen to glucose in liver cells, which raises blood glucose concentration.
+AQA	3.6.4.2-2	F4	Glucagon and adrenaline stimulate glycogenolysis in liver cells by activating the enzymes that break glycogen down.
+AQA	3.6.4.2-2	F5	Gluconeogenesis is the production of glucose in liver cells from non-carbohydrate sources, such as amino acids and glycerol, which raises blood glucose concentration.
+AQA	3.6.4.2-2	F6	Glucagon stimulates gluconeogenesis in liver cells when blood glucose concentration is low and glycogen stores are used up.
+AQA	3.6.4.2-6	F1	Glucagon and adrenaline are first messengers that bind to specific complementary receptors on the outer surface of the cell-surface membrane of liver cells, so they act from outside the cell.
+AQA	3.6.4.2-6	F2	Binding of glucagon or adrenaline to its receptor changes the receptor's shape, which activates the enzyme adenylate cyclase inside the cell.
+AQA	3.6.4.2-6	F3	Activated adenylate cyclase converts ATP into cyclic AMP (cAMP).
+AQA	3.6.4.2-6	F4	Cyclic AMP acts as a second messenger that carries the hormone's signal inside the cell.
+AQA	3.6.4.2-6	F5	Cyclic AMP activates protein kinase A.
+AQA	3.6.4.2-6	F6	Activated protein kinase A starts a cascade of enzyme activations that leads to glycogenolysis, the breakdown of glycogen into glucose.
+AQA	3.6.4.2-6	F7	Glucose produced by glycogenolysis in liver cells diffuses into the blood, raising blood glucose concentration.
+AQA	3.6.4.2-7	F1	In type I diabetes the immune system destroys the beta cells of the islets of Langerhans, so the pancreas makes little or no insulin.
+AQA	3.6.4.2-7	F2	Type I diabetes is managed by regular injections of insulin, matched to carbohydrate intake and blood glucose tests.
+AQA	3.6.4.2-7	F3	In type II diabetes body cells respond less to insulin because their insulin receptors work less well, and the pancreas may make less insulin.
+AQA	3.6.4.2-7	F4	Type II diabetes is linked to obesity, lack of exercise, a diet high in sugar and refined carbohydrate, and age.
+AQA	3.6.4.2-7	F5	Type II diabetes is managed by a diet low in sugar and refined carbohydrate, weight loss and regular exercise.
+AQA	3.6.4.2-7	F6	When diet and exercise do not control type II diabetes, drugs that improve the response to insulin, or insulin injections, are used.
+AQA	3.6.4.3-2	F1	Osmoreceptors in the hypothalamus detect the water potential of the blood.
+AQA	3.6.4.3-2	F2	When blood water potential falls, osmoreceptor cells lose water by osmosis and shrink, which stimulates neurosecretory cells in the hypothalamus.
+AQA	3.6.4.3-2	F3	Antidiuretic hormone (ADH) is made in the hypothalamus and passes along neurones to the posterior pituitary, where it is stored.
+AQA	3.6.4.3-2	F4	When blood water potential is low, the posterior pituitary releases more ADH into the blood.
+AQA	3.6.4.3-2	F5	ADH makes the walls of the distal convoluted tubule and collecting duct more permeable to water by adding aquaporins to their cell membranes.
+AQA	3.6.4.3-2	F6	With more ADH, more water is reabsorbed by osmosis from the distal convoluted tubule and collecting duct into the blood, so a small volume of concentrated urine forms.
+AQA	3.6.4.3-2	F7	When blood water potential is high, less ADH is released, so less water is reabsorbed and a large volume of dilute urine is produced.
+AQA	3.6.4.3-3	F1	A nephron consists of a Bowman's capsule around a glomerulus, a proximal convoluted tubule, a loop of Henle, a distal convoluted tubule and a collecting duct.
+AQA	3.6.4.3-3	F2	High hydrostatic pressure in the glomerulus, as the afferent arteriole is wider than the efferent, forces water, glucose, ions and urea into the Bowman's capsule as glomerular filtrate.
+AQA	3.6.4.3-3	F3	Blood cells and large proteins are too big to pass through the basement membrane of the glomerulus, so they stay in the blood.
+AQA	3.6.4.3-3	F4	Cells of the proximal convoluted tubule have microvilli and many mitochondria, and reabsorb all the glucose by co-transport with sodium ions, and much water by osmosis.
+AQA	3.6.4.3-3	F5	Cells of the ascending limb of the loop of Henle actively transport sodium ions out into the medulla and are impermeable to water.
+AQA	3.6.4.3-3	F6	Sodium ions pumped out of the ascending limb of the loop of Henle lower the water potential of the medulla, so water leaves the descending limb by osmosis.
+AQA	3.6.4.3-3	F7	The loop of Henle builds a gradient of sodium ion concentration in the medulla, rising towards the tip of the loop.
+AQA	3.6.4.3-3	F8	Water leaves the distal convoluted tubule and collecting duct by osmosis, drawn by the low water potential of the medulla around the collecting duct; ADH controls how much.
 AQA	3.7.1-6	F1	A genetic diagram labels the parental phenotypes and genotypes, the gametes, the offspring genotypes and the offspring phenotypes, with the key to the allele symbols.
 AQA	3.7.1-6	F2	In a monohybrid cross between two heterozygotes with complete dominance, the offspring show a 3 dominant to 1 recessive phenotype ratio.
 AQA	3.7.1-6	F3	Codominant alleles are both expressed in a heterozygote, so a cross between two heterozygotes gives a 1:2:1 ratio of phenotypes.
@@ -496,3 +689,93 @@ AQA	3.7.4-10	F3	A natural resource is used sustainably when it is taken no faste
 AQA	3.7.4-10	F4	Conservation is the management of ecosystems and their species to keep biodiversity and natural resources while allowing some human use.
 AQA	3.7.4-10	F5	Sustainable practices, such as fishing quotas, minimum net mesh sizes and replanting after felling, let humans use resources while keeping populations of the harvested species stable.
 AQA	3.7.4-10	F6	Balancing demand and conservation involves compromise between economic and social needs, such as jobs and food, and the ecological need to protect species and habitats.
+AQA	3.8.1-5	F1	A gene mutation is a change in the base sequence of DNA, which can change the sequence of amino acids in the polypeptide the gene codes for.
+AQA	3.8.1-5	F2	A substitution mutation replaces one base with another, so it changes only one codon.
+AQA	3.8.1-5	F3	Because the genetic code is degenerate, a substitution may produce a codon for the same amino acid, so the polypeptide is unchanged.
+AQA	3.8.1-5	F4	A substitution may produce a codon for a different amino acid, which can change the tertiary structure and function of the polypeptide.
+AQA	3.8.1-5	F5	A substitution may produce a stop codon, so translation ends early and a shortened, usually non-functional, polypeptide is made.
+AQA	3.8.1-5	F6	An addition or deletion of bases that is not a multiple of three causes a frame shift, so every codon after the mutation is changed.
+AQA	3.8.1-5	F7	A frame shift changes many amino acids after the mutation, so the polypeptide usually has a different tertiary structure and does not function.
+AQA	3.8.1-5	F8	Duplication, inversion and translocation of bases also change the base sequence and can change the amino acid sequence of the polypeptide.
+AQA	3.8.2.1-6	F1	A unipotent stem cell can divide and differentiate into only one type of cell.
+AQA	3.8.2.1-6	F2	Unipotent stem cells are found in adult tissues, where they replace cells of their own tissue.
+AQA	3.8.2.1-6	F3	Cardiomyocytes are the muscle cells of the heart.
+AQA	3.8.2.1-6	F4	Cardiomyocytes can form from unipotent stem cells in the heart, and may slowly replace old cardiomyocytes during adult life.
+AQA	3.8.2.1-6	F5	A stem cell differentiates into a specialised cell because only some of its genes are expressed, so only some proteins are made.
+AQA	3.8.2.2-2	F1	Epigenetic regulation controls gene expression through heritable changes to DNA and its histone proteins that do not change the base sequence of DNA.
+AQA	3.8.2.2-2	F2	The epigenome consists of chemical tags, such as methyl groups and acetyl groups, attached to DNA and histone proteins.
+AQA	3.8.2.2-2	F3	Environmental factors such as diet and stress can change epigenetic tags on DNA and histones, and so change gene expression.
+AQA	3.8.2.2-2	F4	Increased methylation of DNA, usually at cytosine bases in a gene's promoter, prevents transcription factors binding, so the gene is not transcribed.
+AQA	3.8.2.2-2	F5	DNA is wound around positively charged histones; acetylation of histones reduces their positive charge, so chromatin is less condensed and the gene can be transcribed.
+AQA	3.8.2.2-2	F6	Removal of acetyl groups from histones makes chromatin more tightly packed, so transcription factors and RNA polymerase cannot reach the DNA and the gene is not transcribed.
+AQA	3.8.2.2-2	F7	Epigenetic tags can be passed on to daughter cells when a cell divides, and some can be passed from parents to offspring.
+AQA	3.8.2.2-4	F1	Epigenetic changes alter gene expression without changing the DNA base sequence, and abnormal epigenetic changes can cause diseases, including cancer.
+AQA	3.8.2.2-4	F2	Increased methylation of a tumour suppressor gene switches it off, so cell division is not slowed and a tumour may form.
+AQA	3.8.2.2-4	F3	Decreased methylation of a proto-oncogene can switch it on at the wrong time, so cells divide too quickly and a tumour may form.
+AQA	3.8.2.2-4	F4	Epigenetic changes can be triggered by environmental factors such as diet, smoking and pollutants, so these factors can affect the risk of disease.
+AQA	3.8.2.2-4	F5	Unlike changes to the base sequence of DNA, epigenetic changes can be reversed, so they are targets for drug treatments.
+AQA	3.8.2.2-4	F6	Drugs that inhibit the enzymes that add methyl groups to DNA or remove acetyl groups from histones can reactivate silenced tumour suppressor genes in cancer cells.
+AQA	3.8.2.2-4	F7	Epigenetic drugs must be targeted at cancer cells, because they would also change the expression of genes in normal cells.
+AQA	3.8.2.2-4	F8	Tests that detect abnormal DNA methylation can be used to diagnose cancer early or to identify a person's risk of developing it.
+AQA	3.8.2.3-1	F1	A benign tumour grows slowly and its cells are well differentiated with normal nuclei, so they look like the normal cells of the tissue.
+AQA	3.8.2.3-1	F2	A benign tumour is usually surrounded by a capsule, so it stays in one place and does not spread to other parts of the body.
+AQA	3.8.2.3-1	F3	A benign tumour is usually easy to remove by surgery and rarely comes back, but it may press on nearby tissues.
+AQA	3.8.2.3-1	F4	A malignant tumour grows rapidly and has no capsule, so it can invade neighbouring tissues.
+AQA	3.8.2.3-1	F5	Malignant tumour cells are poorly differentiated and often have large, irregular nuclei.
+AQA	3.8.2.3-1	F6	Cells of a malignant tumour can break off and spread through the blood or lymph to form secondary tumours elsewhere, which is metastasis.
+AQA	3.8.2.3-1	F7	Malignant tumours are cancers, often need chemotherapy or radiotherapy as well as surgery, and are more likely to return after treatment.
+AQA	3.8.2.3-2	F1	A tumour forms when mutations or epigenetic changes disrupt the genes that control cell division, so cells divide by mitosis in an uncontrolled way.
+AQA	3.8.2.3-2	F2	Proto-oncogenes stimulate cell division; a mutation can turn a proto-oncogene into an oncogene that is permanently active, so cells divide continuously.
+AQA	3.8.2.3-2	F3	Tumour suppressor genes slow cell division and cause cells with damaged DNA to die; a mutation that inactivates a tumour suppressor gene lets cells divide uncontrollably.
+AQA	3.8.2.3-2	F4	Hypermethylation of a tumour suppressor gene prevents its transcription, so the gene is inactivated and cell division is no longer slowed.
+AQA	3.8.2.3-2	F5	Hypomethylation of a proto-oncogene increases its transcription, so the proto-oncogene acts like an oncogene and causes uncontrolled cell division.
+AQA	3.8.2.3-2	F6	Raised oestrogen concentration is linked to some breast cancers; after the menopause, fat tissue in the breast can produce more oestrogen.
+AQA	3.8.2.3-2	F7	Oestrogen binds a receptor in breast cells, forming a complex that acts as a transcription factor and can switch on genes that stimulate cell division.
+AQA	3.8.2.3-2	F8	When oestrogen stimulates division of breast cells that carry mutations, a tumour can develop, and the tumour cells may produce more oestrogen themselves.
+AQA	3.8.4.1-4	F1	The polymerase chain reaction is an in vitro method that makes many copies of a DNA fragment.
+AQA	3.8.4.1-4	F2	The reaction mixture contains the DNA fragment, free DNA nucleotides, two primers and a heat-stable DNA polymerase, in a thermal cycler.
+AQA	3.8.4.1-4	F3	Primers are short single-stranded DNA sequences complementary to the ends of the fragment to be copied, and give DNA polymerase a starting point.
+AQA	3.8.4.1-4	F4	Heating the mixture to about 95 °C breaks the hydrogen bonds between the DNA strands, separating them into single strands.
+AQA	3.8.4.1-4	F5	Cooling the mixture to about 55 °C lets primers bind to complementary bases at the ends of each single DNA strand.
+AQA	3.8.4.1-4	F6	At about 72 °C, DNA polymerase joins free nucleotides complementary to each single strand, starting from the primer, to make new strands.
+AQA	3.8.4.1-4	F7	DNA polymerase used in the polymerase chain reaction comes from bacteria living in hot springs, so it is not denatured at 95 °C.
+AQA	3.8.4.1-4	F8	Each cycle of the polymerase chain reaction doubles the amount of DNA, so the number of copies rises exponentially with the number of cycles.
+AQA	3.8.4.1-12	F1	Gene therapy treats a genetic disorder by inserting a functional allele into a patient's cells to replace or supplement a faulty allele.
+AQA	3.8.4.1-12	F2	Recombinant DNA technology is used to isolate the functional allele and insert it into a vector, such as a harmless virus, plasmid or liposome.
+AQA	3.8.4.1-12	F3	The vector delivers the functional allele into the patient's cells, where the allele is expressed and the missing functional protein is made.
+AQA	3.8.4.1-12	F4	In somatic gene therapy, the allele is inserted into body cells, so the treatment affects only the patient and is not passed to offspring.
+AQA	3.8.4.1-12	F5	Somatic gene therapy often has to be repeated because the treated body cells die and are replaced.
+AQA	3.8.4.2-3	F1	Screening with DNA probes shows whether a person carries an allele for an inherited disorder or an allele that raises the risk of a disease such as cancer.
+AQA	3.8.4.2-3	F2	In genetic counselling, a counsellor uses screening results to explain to a person the chance of passing on or developing a disorder, and the options available.
+AQA	3.8.4.2-3	F3	Genetic counselling helps people make informed decisions, such as whether to have children, have prenatal testing or take preventive steps against a disease.
+AQA	3.8.4.2-3	F4	Personalised medicine uses information about a person's alleles to choose the drug and dose most likely to work for that person.
+AQA	3.8.4.2-3	F5	Alleles can affect how a person responds to a drug, so screening can avoid drugs that would not work or would cause harmful side effects.
+AQA	3.8.4.3-2	F1	Non-coding DNA contains variable number tandem repeats, short base sequences repeated many times, and the number of repeats differs between individuals.
+AQA	3.8.4.3-2	F2	The polymerase chain reaction copies the DNA regions containing variable number tandem repeats many times, so a small sample is enough for genetic fingerprinting.
+AQA	3.8.4.3-2	F3	In genetic fingerprinting, DNA fragments containing variable number tandem repeats are separated by size using gel electrophoresis.
+AQA	3.8.4.3-2	F4	In gel electrophoresis, negatively charged DNA fragments move towards the positive electrode, and smaller fragments travel further.
+AQA	3.8.4.3-2	F5	DNA fragments on an electrophoresis gel are made visible with a radioactive or fluorescent label, giving a pattern of bands that is a genetic fingerprint.
+AQA	3.8.4.3-2	F6	The more closely related two individuals are, the more similar their patterns of variable number tandem repeats.
+AQA	3.8.4.3-2	F7	In a paternity test, each band in a child's genetic fingerprint must match a band in the mother's or the father's fingerprint.
+AQA	3.8.4.3-2	F8	Comparing genetic fingerprints of many individuals measures the genetic variability of a population: more different band patterns show greater genetic diversity.
+AQA	3.8.4.3-3	F1	Genetic fingerprinting compares the pattern of variable number tandem repeats (VNTRs) in DNA, which is unique to each individual except identical twins.
+AQA	3.8.4.3-3	F2	In forensics, a genetic fingerprint from DNA in blood, semen, hair or skin at a crime scene is compared with those of suspects to identify or exclude them.
+AQA	3.8.4.3-3	F3	Genetic fingerprinting is used in paternity testing, because a child inherits half of its VNTR bands from each parent.
+AQA	3.8.4.3-3	F4	In medical diagnosis, genetic fingerprinting can identify a person's risk of a genetic disorder, or identify the type of cancer or infectious agent present.
+AQA	3.8.4.3-3	F5	In animal and plant breeding, genetic fingerprinting shows how closely related individuals are, so that breeders can avoid inbreeding and keep genetic diversity.
+AQA	3.8.4.3-3	F6	Genetic fingerprinting can confirm the pedigree of animals and the identity of plant varieties, and so show whether a sale or breeding claim is genuine.
+AQA	3.8.4.3-4	F1	Eukaryotic genomes contain many variable number tandem repeats (VNTRs), non-coding base sequences repeated many times in a row.
+AQA	3.8.4.3-4	F2	The number of repeats at each VNTR locus differs between individuals, so the pattern of VNTR lengths is unique to each person except identical twins.
+AQA	3.8.4.3-4	F3	The more closely related two individuals are, the more similar their VNTR patterns, because VNTRs are inherited from parents.
+AQA	3.8.4.3-4	F4	The polymerase chain reaction (PCR) amplifies the VNTR regions from a small DNA sample, using primers that bind to sequences flanking the repeats.
+AQA	3.8.4.3-4	F5	Restriction endonucleases cut the DNA at specific recognition sequences on either side of the VNTRs, giving fragments of different lengths.
+AQA	3.8.4.3-4	F6	Gel electrophoresis separates DNA fragments by length, because the negatively charged fragments move towards the positive electrode and shorter fragments move further.
+AQA	3.8.4.3-4	F7	The separated DNA fragments are transferred to a membrane and located with labelled DNA probes, radioactive or fluorescent, complementary to the VNTRs.
+AQA	3.8.4.3-4	F8	The pattern of bands made visible by the probes is the genetic fingerprint, and two samples with matching band patterns are very likely from the same individual.
+AQA	3.8.4.3-6	F1	The pattern of variable number tandem repeats (VNTRs) in DNA is unique to each individual except identical twins, and is more similar between close relatives.
+AQA	3.8.4.3-6	F2	In forensics, a crime-scene genetic fingerprint that matches a suspect's links that person to the scene, because a chance match is very unlikely; a mismatch rules them out.
+AQA	3.8.4.3-6	F3	Genetic fingerprinting needs only a tiny sample, such as a single hair or small blood stain, because the polymerase chain reaction amplifies the DNA.
+AQA	3.8.4.3-6	F4	Genetic fingerprinting can establish paternity or other family relationships, because each person inherits half of their VNTRs from each parent.
+AQA	3.8.4.3-6	F5	In medical diagnosis, genetic fingerprinting can detect alleles linked to a genetic disorder or cancer, or identify a pathogen, which helps choose treatment.
+AQA	3.8.4.3-6	F6	Breeders use genetic fingerprinting to see how closely related animals or plants are, so they can avoid inbreeding, which lowers genetic diversity and raises the risk of recessive disorders.
+AQA	3.8.4.3-6	F7	Breeders use genetic fingerprinting to confirm the pedigree of animals or the identity of plant varieties, so they know which individuals carry the desired characteristics.

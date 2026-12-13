@@ -1,0 +1,14 @@
+board	spec_id	dropped
+AQA	3.8.1-5	Merged duplicate definitions and substitution facts from both drafts. Dropped Draft A's fact on insertions or deletions of a multiple of three bases to stay within 8 facts; the frame shift fact already states the not-a-multiple-of-three condition.
+AQA	3.8.2.1-6	Dropped Draft A's comparison with pluripotent and totipotent cells as a neighbouring topic. Merged duplicate definitions, the self-renewal fact and the cardiomyocyte replacement facts.
+AQA	3.8.2.2-2	Nothing substantive dropped; merged overlapping methylation, acetylation and heritability facts from both drafts, and separated the environmental-factor point from the epigenome definition.
+AQA	3.8.2.2-4	Dropped Draft A's general abnormal-epigenetics fact, reversibility fact and diagnosis fact as repeats of clearer Draft B versions; Draft B's combined methylation fact was replaced by Draft A's two separate facts.
+AQA	3.8.2.3-1	Dropped Draft B's general tumour definition as outside the row's comparison of the two types; merged overlapping benign and malignant facts from both drafts.
+AQA	3.8.2.3-2	Dropped Draft A's facts as repeats of the matching Draft B facts, including its general oestrogen-and-division fact, which the receptor and mutation facts cover.
+AQA	3.8.4.1-4	Dropped Draft A's step facts as repeats of Draft B's; merged the two primer facts into one.
+AQA	3.8.4.1-12	Dropped germ line therapy ethics, silencing of dominant alleles and the cystic fibrosis example as beyond the link the row asks for; Draft A's other facts repeat Draft B's.
+AQA	3.8.4.2-3	Dropped Draft A's carrier example as covered by the screening fact, and its point on access to results as outside the row; other Draft A facts repeat Draft B's.
+AQA	3.8.4.3-2	Dropped the restriction enzyme cutting step to stay within 8 facts, as it is optional for PCR-copied fragments; dropped Draft B's list of uses as covered by the paternity fact; merged duplicates.
+AQA	3.8.4.3-3	Dropped Draft A's tissue-matching claim, which is tissue typing rather than VNTR fingerprinting, and its selection-for-alleles point as vague; Draft A's relationship fact was misfiled under medical diagnosis and is covered by the paternity fact.
+AQA	3.8.4.3-4	Dropped Draft A's facts that repeat Draft B's; took Draft A's PCR fact for its primers detail.
+AQA	3.8.4.3-6	Dropped Draft A's tissue-matching fact, which is tissue typing rather than VNTR fingerprinting; merged forensic match and exclusion facts; other Draft A facts repeat Draft B's.
