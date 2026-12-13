@@ -46,7 +46,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.8c Type 2 diabetes genes and treatments: Opus, delegated thread, 2026-12-12 23:05 UTC.
+- G3.8c Type 2 diabetes genes and treatments: Opus, delegated thread, restarted 2026-12-13 07:1x UTC from branch
+  `t3/type-2-diabetes-joins` (first child hit the usage limit at 00:47 UTC after writing 38 links; WIP pushed).
+- D-tasks (i) checklist rules D4, D6, D12, D13, D3 in `build_disease_data.py`: Opus, delegated thread, 2026-12-13 07:1x UTC.
+- D-tasks (iv) D11 protein form in the core: Opus, delegated thread, 2026-12-13 07:1x UTC.
+- D-tasks (v) D16 = G1.13b to h, required facts for the heading rows: Opus, delegated thread, 2026-12-13 07:1x UTC.
 
 ## Ready
 
@@ -238,7 +242,8 @@ Days 6 to 10:
   serotonergic route (DisMech's raphe table); (3) stooped posture, glabellar reflex. Do not search the narrow signs
   again until Dan rules on the is_a question (Blocked): papers name the syndrome or the mechanism, not HPO's term.
   Hyposmia, hypometric saccades and neurogenic bladder are one paper short (`docs/g3-joins.md`, "G3.13d").
-- **G3.12h aHUS: the last 9 symptoms and DGKE** (bulk, small; from G3.12e, PR 99). Short at 48 papers: proteinuria,
+- **G3.12h aHUS: the last 9 symptoms and DGKE** (bulk, small; from G3.12e, PR 99). Next step: resume from branch
+  `t3/ahus-symptom-coverage` (a child's unbuilt WIP, stopped by a usage limit 2026-12-13 00:35 UTC). Short at 48 papers: proteinuria,
   haematuria, low C3, reduced complement, low factor B, raised LDH, raised urea, anuria, abnormality of metabolism.
   Papers list them as features of aHUS; the checker wants the cause in the quote's words. Try seed papers that measure
   the effect (C3 consumption in CFB/C3 gain-of-function studies, PMID 21902819 is close), or narrower meanings
@@ -286,7 +291,8 @@ Days 6 to 10:
   narrowest step (`chembl_target_steps.tsv`) as a start: for RA it was "cytokine production" by `regulates` for 33 of
   34 drugs, and the target said more (`docs/g3-joins.md`, "G3.8c"). Haiku for every role, extraction in batches of 2
   calls; most of the wall clock is Europe PMC (fetching 62 links took about 20 minutes).
-- **G3.8f Rheumatoid arthritis: the other GO-placed genes** (bulk, small; from G3.8d). `gene_steps.tsv` puts 29 of RA's
+- **G3.8f Rheumatoid arthritis: the other GO-placed genes** (bulk, small; from G3.8d). Next step: resume from branch
+  `g3.8f-ra-genes` (a child's unbuilt WIP, stopped by a usage limit 2026-12-13 00:28 UTC). `gene_steps.tsv` puts 29 of RA's
   72 genes on a step; 22 are in the model now. Left with a curated GO route: AIRE, CCR6, FCGR2A, IL13, MACIR, PTPN2,
   TRAF3IP2 (no experimental PMID, so no seed: search only), RUNX1 (IL-2 production, weak fit). Short at 48 papers:
   IL12B, IL23R (1 paper each: try step 1, Th17 response, where GO also places them), IL6R, PADI2, ETS1; REL none.
