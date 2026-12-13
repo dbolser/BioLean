@@ -160,7 +160,7 @@ def test_rheumatoid_arthritis_treatment_links_name_checklist_drugs_and_model_ent
 
 
 def test_type_2_diabetes_join_links_name_checklist_items_and_model_steps() -> None:
-    """G3.8c: each type 2 diabetes link is one checklist drug or gene, on a skeleton step (D1, D14: no symptom-only joins)."""
+    """G3.8c, G3.17a: each type 2 diabetes link is one checklist drug or gene, on a skeleton step (D1, D14: no symptom-only joins)."""
     links = json.loads((REPO_ROOT / "data/evidence/type_2_diabetes_join_links.json").read_text(encoding="utf-8"))["links"]
     checklists = REPO_ROOT / "data/diseases/checklists/type_2_diabetes"
     ids = {}
@@ -178,7 +178,8 @@ def test_type_2_diabetes_join_links_name_checklist_items_and_model_steps() -> No
         assert k["item_id"] in ids[k["checklist"]], k["id"]
         agent, _, kind, target = CLAIM.match(k["lean"]["claim"]).groups()
         prefix = "Entity .chemical := ⟨\"CHEMBL.COMPOUND:" if k["checklist"] == "treatments" else "Entity .gene := ⟨\""
-        assert f'def {agent} : {prefix}{k["item_id"]}"' in ents, k["id"]
+        # G3.17a: the skeleton's genes (TCF7L2, PPARG, KCNJ11, SLC30A8) are in Type2Diabetes.lean, the rest in JoinEntities.lean
+        assert f'def {agent} : {prefix}{k["item_id"]}"' in (ents if k["checklist"] == "treatments" else src + ents), k["id"]
         assert target in step_ents, k["id"]
 
 

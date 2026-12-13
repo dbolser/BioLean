@@ -1,5 +1,5 @@
 {
-  "_about": "G3.8c: one link per type 2 diabetes checklist treatment, joining the drug to the step it acts on. The step and sign come from ChEMBL's mechanism of action (data/diseases/joins/type_2_diabetes_treatment_mechanisms.tsv), with G3.12's target-to-step join (chembl_target_steps.tsv) as a start; docs/g3-joins.md, 'G3.8c: type 2 diabetes', says where the pick differs. A step's Lean entity is the normal process DisMech grounds it on, so the sign follows that process (insulin secretion, insulin receptor signalling, glucose homeostasis raised; gluconeogenesis lowered). Tolbutamide, chlorpropamide and tolazamide left the checklist under D6 (DailyMed label only), so their links went. Not linked (no type 2 diabetes step: the indication is a complication, a lipid or a supplement): biotin, cyanocobalamin, fenofibrate, fenofibric acid, finerenone, folic acid, irbesartan, omega-3-acid ethyl esters, pyridoxine, ticagrelor, tyrosine. Gene link (1): GCK, the only checklist gene, on beta-cell insulin secretion (step 5), by G3.8's sign convention (the statement is about the gene's normal product).",
+  "_about": "G3.8c: one link per type 2 diabetes checklist treatment, joining the drug to the step it acts on. The step and sign come from ChEMBL's mechanism of action (data/diseases/joins/type_2_diabetes_treatment_mechanisms.tsv), with G3.12's target-to-step join (chembl_target_steps.tsv) as a start; docs/g3-joins.md, 'G3.8c: type 2 diabetes', says where the pick differs. A step's Lean entity is the normal process DisMech grounds it on, so the sign follows that process (insulin secretion, insulin receptor signalling, glucose homeostasis raised; gluconeogenesis lowered). Tolbutamide, chlorpropamide and tolazamide left the checklist under D6 (DailyMed label only), so their links went. Not linked (no type 2 diabetes step: the indication is a complication, a lipid or a supplement): biotin, cyanocobalamin, fenofibrate, fenofibric acid, finerenone, folic acid, irbesartan, omega-3-acid ethyl esters, pyridoxine, ticagrelor, tyrosine. Gene link (1): GCK, the only checklist gene, on beta-cell insulin secretion (step 5), by G3.8's sign convention (the statement is about the gene's normal product). G3.17a adds 35 gene links: the checklist genes whose curated (non-IEA) GO annotation places them on a step (data/diseases/joins/gene_steps.tsv), one step each, seeded with the annotations' PMIDs; the sign is the gene's normal product on the step's normal process. Not linked (GO placement says nothing about the step): BEND3, GO places it on step 10 by its own homo-oligomerization; the step is islet amyloid polypeptide oligomerization; HCN1, its own homotetramerization (an ion channel), not islet amyloid polypeptide oligomerization (step 10); SLC1A2, its own homotrimerization (a glutamate transporter), not islet amyloid polypeptide oligomerization (step 10); TTN, titin's positive regulation of cAMP/PKA signalling is in heart muscle, not the incretin axis (step 11); AKAP6, mAKAP anchors PKA in heart and muscle; its cAMP/PKA annotation is by sequence similarity only, no beta-cell or incretin role; ZNF236, IEP only: its expression responds to glucose, which does not say it changes glucose homeostasis (step 12); TFAP2B, its IMP for regulation of insulin secretion rests on genetic association with type 2 diabetes and insulin resistance (PMIDs 15940393, 19325541), no direction for any step.",
   "context": "type 2 diabetes",
   "lean": {
     "imports": [
@@ -635,6 +635,645 @@
         "name": "gene_GCK_insulinSecretion",
         "text": "GCK raises insulin secretion by beta cells",
         "claim": ".effect g_gck .pos (.process s_betaCellDysfunction)"
+      }
+    },
+    {
+      "id": "G-ABCC8",
+      "checklist": "genes",
+      "item_id": "HGNC:59",
+      "item_label": "ABCC8",
+      "dismech_step": "5",
+      "agent": "ABCC8 (SUR1, the sulfonylurea receptor subunit of the beta-cell KATP channel)",
+      "effect": "lowers",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "SUR1 (ABCC8) with Kir6.2 forms the beta-cell ATP-sensitive potassium (KATP) channel; while open the channel holds the beta cell hyperpolarised and so restrains insulin secretion. Loss of function (inactivating ABCC8 variants in congenital hyperinsulinism, Sur1 knockout) raises insulin secretion; gain of function (activating variants in neonatal diabetes) lowers it. A quote that sulfonylureas close the channel and so release insulin counts only if it names SUR1 or ABCC8. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_ABCC8_insulinSecretion",
+        "text": "ABCC8 lowers insulin secretion by beta cells",
+        "claim": ".effect g_abcc8 .neg (.process s_betaCellDysfunction)"
+      }
+    },
+    {
+      "id": "G-ACSL1",
+      "checklist": "genes",
+      "item_id": "HGNC:3569",
+      "item_label": "ACSL1",
+      "dismech_step": "3",
+      "agent": "ACSL1 (long-chain acyl-CoA synthetase 1)",
+      "effect": "raises",
+      "target": "Long-chain fatty acid uptake into adipocytes (the step Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1)",
+      "meaning": "ACSL1 activates long-chain fatty acids to acyl-CoA in adipocytes and with FATP1 drives their uptake (vectorial acylation); knockdown or knockout of ACSL1 lowers fatty acid uptake into adipocytes. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_ACSL1_adipocyteFattyAcidUptake",
+        "text": "ACSL1 raises fatty acid uptake into adipocytes",
+        "claim": ".effect g_acsl1 .pos (.phenotype s_insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1)"
+      },
+      "seed_pmids": [
+        "22022213"
+      ]
+    },
+    {
+      "id": "G-ADCY5",
+      "checklist": "genes",
+      "item_id": "HGNC:236",
+      "item_label": "ADCY5",
+      "dismech_step": "5",
+      "agent": "ADCY5 (adenylate cyclase 5)",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "Adenylate cyclase 5 makes cAMP in beta cells and couples glucose to insulin secretion; ADCY5 knockdown in human islets impairs glucose-stimulated insulin secretion. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_ADCY5_insulinSecretion",
+        "text": "ADCY5 raises insulin secretion by beta cells",
+        "claim": ".effect g_adcy5 .pos (.process s_betaCellDysfunction)"
+      },
+      "seed_pmids": [
+        "24740569"
+      ]
+    },
+    {
+      "id": "G-AKT2",
+      "checklist": "genes",
+      "item_id": "HGNC:392",
+      "item_label": "AKT2",
+      "dismech_step": "4",
+      "agent": "AKT2 (protein kinase B beta)",
+      "effect": "raises",
+      "target": "Insulin receptor signalling (the step Insulin Resistance, whose normal process is the insulin receptor signalling pathway)",
+      "meaning": "AKT2 is the kinase downstream of the insulin receptor, IRS and PI3K that carries the insulin signal (GLUT4 translocation, glycogen synthesis); AKT2 knockout or loss-of-function variants cause insulin resistance. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_AKT2_insulinSignalling",
+        "text": "AKT2 raises insulin receptor signalling",
+        "claim": ".effect g_akt2 .pos (.process s_insulinResistance)"
+      },
+      "seed_pmids": [
+        "16814735"
+      ]
+    },
+    {
+      "id": "G-ENPP1",
+      "checklist": "genes",
+      "item_id": "HGNC:3356",
+      "item_label": "ENPP1",
+      "dismech_step": "4",
+      "agent": "ENPP1 (PC-1, ectonucleotide pyrophosphatase/phosphodiesterase 1)",
+      "effect": "lowers",
+      "target": "Insulin receptor signalling (the step Insulin Resistance, whose normal process is the insulin receptor signalling pathway)",
+      "meaning": "ENPP1 (plasma cell antigen PC-1) binds the insulin receptor and inhibits its tyrosine kinase activity; overexpression of ENPP1 lowers insulin receptor signalling, and its knockdown raises it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_ENPP1_insulinSignalling",
+        "text": "ENPP1 lowers insulin receptor signalling",
+        "claim": ".effect g_enpp1 .neg (.process s_insulinResistance)"
+      },
+      "seed_pmids": [
+        "7830796",
+        "17849011"
+      ]
+    },
+    {
+      "id": "G-FBXW7",
+      "checklist": "genes",
+      "item_id": "HGNC:16712",
+      "item_label": "FBXW7",
+      "dismech_step": "7",
+      "agent": "FBXW7 (F-box/WD repeat protein 7)",
+      "effect": "lowers",
+      "target": "Mitochondrial dysfunction and oxidative stress (the step Mitochondrial Dysfunction and Oxidative Stress)",
+      "meaning": "FBXW7 was found in a genome-wide RNAi screen as a regulator of PINK1/Parkin mitophagy, the removal of damaged mitochondria. The link is that FBXW7 protects mitochondrial function: a quote must say that loss of FBXW7 causes mitochondrial dysfunction, impaired mitophagy or oxidative stress, or that FBXW7 preserves mitochondrial function. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_FBXW7_mitochondrialDysfunction",
+        "text": "FBXW7 lowers mitochondrial dysfunction",
+        "claim": ".effect g_fbxw7 .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)"
+      },
+      "seed_pmids": [
+        "24912190"
+      ]
+    },
+    {
+      "id": "G-FGFR4",
+      "checklist": "genes",
+      "item_id": "HGNC:3691",
+      "item_label": "FGFR4",
+      "dismech_step": "12",
+      "agent": "FGFR4 (fibroblast growth factor receptor 4, the hepatic FGF15/19 receptor)",
+      "effect": "raises",
+      "target": "Glucose homeostasis, keeping blood glucose down (the step Chronic Hyperglycemia, whose normal process is glucose homeostasis)",
+      "meaning": "FGFR4 is the liver receptor for FGF15/FGF19; its signalling promotes hepatic glycogen synthesis and suppresses gluconeogenesis after meals. Loss of FGFR4 (knockout, knockdown, blocking antibody) that worsens glucose tolerance, or FGFR4 activation that improves it, counts. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_FGFR4_glucoseHomeostasis",
+        "text": "FGFR4 raises glucose homeostasis",
+        "claim": ".effect g_fgfr4 .pos (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "G-GCKR",
+      "checklist": "genes",
+      "item_id": "HGNC:4196",
+      "item_label": "GCKR",
+      "dismech_step": "12",
+      "agent": "GCKR (glucokinase regulatory protein)",
+      "effect": "lowers",
+      "target": "Glucose homeostasis, keeping blood glucose down (the step Chronic Hyperglycemia, whose normal process is glucose homeostasis)",
+      "meaning": "GCKR binds and inhibits hepatic glucokinase, holding it in the nucleus during fasting, so it lowers hepatic glucose uptake. The common loss-of-function variant P446L, which weakens this inhibition, raises hepatic glucose phosphorylation and lowers fasting glucose. Evidence that loss of GCKR lowers blood glucose counts for the link; evidence that loss of GCKR worsens glucose tolerance counts against. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_GCKR_glucoseHomeostasis",
+        "text": "GCKR lowers glucose homeostasis",
+        "claim": ".effect g_gckr .neg (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "G-GRB10",
+      "checklist": "genes",
+      "item_id": "HGNC:4564",
+      "item_label": "GRB10",
+      "dismech_step": "4",
+      "agent": "GRB10 (growth factor receptor-bound protein 10)",
+      "effect": "lowers",
+      "target": "Insulin receptor signalling (the step Insulin Resistance, whose normal process is the insulin receptor signalling pathway)",
+      "meaning": "GRB10 binds the activated insulin receptor and inhibits its kinase activity and IRS phosphorylation; GRB10 knockout or knockdown raises insulin signalling and its overexpression lowers it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_GRB10_insulinSignalling",
+        "text": "GRB10 lowers insulin receptor signalling",
+        "claim": ".effect g_grb10 .neg (.process s_insulinResistance)"
+      }
+    },
+    {
+      "id": "G-GRB14",
+      "checklist": "genes",
+      "item_id": "HGNC:4565",
+      "item_label": "GRB14",
+      "dismech_step": "4",
+      "agent": "GRB14 (growth factor receptor-bound protein 14)",
+      "effect": "lowers",
+      "target": "Insulin receptor signalling (the step Insulin Resistance, whose normal process is the insulin receptor signalling pathway)",
+      "meaning": "GRB14 binds the activated insulin receptor kinase and inhibits it; Grb14 knockout or knockdown raises insulin signalling (IRS-1 and AKT phosphorylation) and its overexpression lowers it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_GRB14_insulinSignalling",
+        "text": "GRB14 lowers insulin receptor signalling",
+        "claim": ".effect g_grb14 .neg (.process s_insulinResistance)"
+      }
+    },
+    {
+      "id": "G-HNF1A",
+      "checklist": "genes",
+      "item_id": "HGNC:11621",
+      "item_label": "HNF1A",
+      "dismech_step": "5",
+      "agent": "HNF1A (hepatocyte nuclear factor 1-alpha)",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "HNF1A is a beta-cell transcription factor; loss-of-function HNF1A variants (MODY3) and knockout lower glucose-stimulated insulin secretion. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_HNF1A_insulinSecretion",
+        "text": "HNF1A raises insulin secretion by beta cells",
+        "claim": ".effect g_hnf1a .pos (.process s_betaCellDysfunction)"
+      },
+      "seed_pmids": [
+        "10333057"
+      ]
+    },
+    {
+      "id": "G-HNF4A",
+      "checklist": "genes",
+      "item_id": "HGNC:5024",
+      "item_label": "HNF4A",
+      "dismech_step": "5",
+      "agent": "HNF4A (hepatocyte nuclear factor 4-alpha)",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "HNF4A is a beta-cell transcription factor; loss-of-function HNF4A variants (MODY1) and beta-cell knockout lower glucose-stimulated insulin secretion. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_HNF4A_insulinSecretion",
+        "text": "HNF4A raises insulin secretion by beta cells",
+        "claim": ".effect g_hnf4a .pos (.process s_betaCellDysfunction)"
+      }
+    },
+    {
+      "id": "G-IGF1R",
+      "checklist": "genes",
+      "item_id": "HGNC:5465",
+      "item_label": "IGF1R",
+      "dismech_step": "4",
+      "agent": "IGF1R (insulin-like growth factor 1 receptor)",
+      "effect": "raises",
+      "target": "Insulin receptor signalling (the step Insulin Resistance, whose normal process is the insulin receptor signalling pathway)",
+      "meaning": "IGF1R forms hybrid receptors with the insulin receptor and signals through the same IRS, PI3K and AKT pathway. The quote must say that IGF1R itself (knockout, knockdown, inhibition, overexpression) changes insulin receptor signalling or insulin action (insulin sensitivity), not only IGF-1 signalling. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_IGF1R_insulinSignalling",
+        "text": "IGF1R raises insulin receptor signalling",
+        "claim": ".effect g_igf1r .pos (.process s_insulinResistance)"
+      }
+    },
+    {
+      "id": "G-IL12B",
+      "checklist": "genes",
+      "item_id": "HGNC:5970",
+      "item_label": "IL12B",
+      "dismech_step": "1",
+      "agent": "IL12B (IL-12 p40, shared by IL-12 and IL-23)",
+      "effect": "raises",
+      "target": "White adipose tissue inflammation (TNF and other inflammatory cytokine production in adipose tissue; the step White Adipose Tissue Inflammation)",
+      "meaning": "IL-12 p40 (IL12B), part of IL-12 and IL-23, promotes TNF and inflammatory cytokine production by immune cells; in obesity it drives adipose tissue inflammation. The quote must say that IL12B, IL-12 or IL-23 p40 (deficiency, blockade, or excess) changes inflammation or TNF production in adipose tissue. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_IL12B_adiposeInflammation",
+        "text": "IL12B raises white adipose tissue inflammation",
+        "claim": ".effect g_il12b .pos (.phenotype s_whiteAdiposeTissueInflammation)"
+      },
+      "seed_pmids": [
+        "16751425"
+      ]
+    },
+    {
+      "id": "G-INHBB",
+      "checklist": "genes",
+      "item_id": "HGNC:6067",
+      "item_label": "INHBB",
+      "dismech_step": "5",
+      "agent": "INHBB (inhibin beta B, activin B)",
+      "effect": "lowers",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "Activin B (INHBB) acts on beta cells and restrains insulin secretion; a quote that activin B or INHBB lowers insulin secretion, or that its loss or blockade raises it, counts. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_INHBB_insulinSecretion",
+        "text": "INHBB lowers insulin secretion by beta cells",
+        "claim": ".effect g_inhbb .neg (.process s_betaCellDysfunction)"
+      }
+    },
+    {
+      "id": "G-INS",
+      "checklist": "genes",
+      "item_id": "HGNC:6081",
+      "item_label": "INS",
+      "dismech_step": "4",
+      "agent": "INS (insulin)",
+      "effect": "raises",
+      "target": "Insulin receptor signalling (the step Insulin Resistance, whose normal process is the insulin receptor signalling pathway)",
+      "meaning": "Insulin, the product of INS, binds and activates the insulin receptor and so starts the insulin receptor signalling pathway (IRS, PI3K, AKT). The quote must name insulin (or INS) and say that it activates the insulin receptor or its signalling. A quote about a named insulin drug product, or about insulin resistance in general, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_INS_insulinSignalling",
+        "text": "INS raises insulin receptor signalling",
+        "claim": ".effect g_ins .pos (.process s_insulinResistance)"
+      },
+      "seed_pmids": [
+        "8702995",
+        "14615391",
+        "15792832",
+        "19727662",
+        "20455999"
+      ]
+    },
+    {
+      "id": "G-IRS1",
+      "checklist": "genes",
+      "item_id": "HGNC:6125",
+      "item_label": "IRS1",
+      "dismech_step": "4",
+      "agent": "IRS1 (insulin receptor substrate 1)",
+      "effect": "raises",
+      "target": "Insulin receptor signalling (the step Insulin Resistance, whose normal process is the insulin receptor signalling pathway)",
+      "meaning": "IRS1 is phosphorylated by the insulin receptor and recruits PI3K, carrying the signal to AKT; IRS1 knockout, knockdown or serine phosphorylation lowers insulin signalling. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_IRS1_insulinSignalling",
+        "text": "IRS1 raises insulin receptor signalling",
+        "claim": ".effect g_irs1 .pos (.process s_insulinResistance)"
+      },
+      "seed_pmids": [
+        "7537849",
+        "7559478",
+        "16516141",
+        "16814735",
+        "23401856",
+        "38056462"
+      ]
+    },
+    {
+      "id": "G-IRS2",
+      "checklist": "genes",
+      "item_id": "HGNC:6126",
+      "item_label": "IRS2",
+      "dismech_step": "4",
+      "agent": "IRS2 (insulin receptor substrate 2)",
+      "effect": "raises",
+      "target": "Insulin receptor signalling (the step Insulin Resistance, whose normal process is the insulin receptor signalling pathway)",
+      "meaning": "IRS2 is phosphorylated by the insulin receptor and recruits PI3K, carrying the signal to AKT; IRS2 knockout or knockdown lowers insulin signalling (notably in liver). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_IRS2_insulinSignalling",
+        "text": "IRS2 raises insulin receptor signalling",
+        "claim": ".effect g_irs2 .pos (.process s_insulinResistance)"
+      }
+    },
+    {
+      "id": "G-KCNJ11",
+      "checklist": "genes",
+      "item_id": "HGNC:6257",
+      "item_label": "KCNJ11",
+      "dismech_step": "5",
+      "agent": "KCNJ11 (Kir6.2, the pore of the beta-cell KATP channel)",
+      "effect": "lowers",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "Kir6.2 (KCNJ11) with SUR1 forms the beta-cell ATP-sensitive potassium (KATP) channel; while open the channel holds the beta cell hyperpolarised and so restrains insulin secretion. Loss of function (inactivating KCNJ11 variants in congenital hyperinsulinism, Kir6.2 knockout) raises insulin secretion; gain of function (activating variants such as in neonatal diabetes, the E23K risk variant) lowers it. A quote that closure of the channel triggers secretion counts only if it names Kir6.2 or KCNJ11. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_KCNJ11_insulinSecretion",
+        "text": "KCNJ11 lowers insulin secretion by beta cells",
+        "claim": ".effect g_kcnj11 .neg (.process s_betaCellDysfunction)"
+      },
+      "seed_pmids": [
+        "8923010",
+        "15115830"
+      ]
+    },
+    {
+      "id": "G-LEPR",
+      "checklist": "genes",
+      "item_id": "HGNC:6554",
+      "item_label": "LEPR",
+      "dismech_step": "12",
+      "agent": "LEPR (leptin receptor)",
+      "effect": "raises",
+      "target": "Glucose homeostasis, keeping blood glucose down (the step Chronic Hyperglycemia, whose normal process is glucose homeostasis)",
+      "meaning": "The leptin receptor carries leptin's signal that lowers blood glucose and improves insulin sensitivity; LEPR loss (db/db mice, LEPR-deficient humans, tissue knockouts) causes hyperglycaemia or glucose intolerance. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_LEPR_glucoseHomeostasis",
+        "text": "LEPR raises glucose homeostasis",
+        "claim": ".effect g_lepr .pos (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "G-LPL",
+      "checklist": "genes",
+      "item_id": "HGNC:6677",
+      "item_label": "LPL",
+      "dismech_step": "1",
+      "agent": "LPL (lipoprotein lipase)",
+      "effect": "raises",
+      "target": "White adipose tissue inflammation (TNF and other inflammatory cytokine production in adipose tissue; the step White Adipose Tissue Inflammation)",
+      "meaning": "Lipoprotein lipase hydrolyses triglyceride and releases fatty acids; in adipose tissue, macrophage or adipocyte LPL-derived lipids can drive inflammation. The quote must say that LPL (deficiency, knockout, overexpression or inhibition) changes inflammation or inflammatory cytokine production in adipose tissue; LPL's lipolysis alone is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_LPL_adiposeInflammation",
+        "text": "LPL raises white adipose tissue inflammation",
+        "claim": ".effect g_lpl .pos (.phenotype s_whiteAdiposeTissueInflammation)"
+      },
+      "seed_pmids": [
+        "182536",
+        "2110364",
+        "2340307",
+        "3973011",
+        "11342582",
+        "27578112",
+        "30559189"
+      ]
+    },
+    {
+      "id": "G-MTNR1B",
+      "checklist": "genes",
+      "item_id": "HGNC:7464",
+      "item_label": "MTNR1B",
+      "dismech_step": "5",
+      "agent": "MTNR1B (melatonin receptor 1B, MT2)",
+      "effect": "lowers",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "The melatonin receptor MT2 (MTNR1B) on beta cells lowers cAMP and inhibits insulin secretion; the rs10830963 risk allele raises MTNR1B expression and lowers insulin secretion, and MT2 knockout raises it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_MTNR1B_insulinSecretion",
+        "text": "MTNR1B lowers insulin secretion by beta cells",
+        "claim": ".effect g_mtnr1b .neg (.process s_betaCellDysfunction)"
+      },
+      "seed_pmids": [
+        "20668700"
+      ]
+    },
+    {
+      "id": "G-NKX6-1",
+      "checklist": "genes",
+      "item_id": "HGNC:7839",
+      "item_label": "NKX6-1",
+      "dismech_step": "12",
+      "agent": "NKX6-1 (NK6 homeobox 1)",
+      "effect": "raises",
+      "target": "Glucose homeostasis, keeping blood glucose down (the step Chronic Hyperglycemia, whose normal process is glucose homeostasis)",
+      "meaning": "NKX6-1 is the beta-cell transcription factor that keeps beta-cell identity and glucose-stimulated insulin secretion; its loss in beta cells causes hyperglycaemia or diabetes. The quote must say that NKX6-1 loss or gain changes blood glucose, glucose tolerance or insulin secretion in response to glucose. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_NKX61_glucoseHomeostasis",
+        "text": "NKX6-1 raises glucose homeostasis",
+        "claim": ".effect g_nkx61 .pos (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "G-PDE3A",
+      "checklist": "genes",
+      "item_id": "HGNC:8778",
+      "item_label": "PDE3A",
+      "dismech_step": "11",
+      "agent": "PDE3A (phosphodiesterase 3A)",
+      "effect": "raises",
+      "target": "Incretin axis dysfunction: loss of the incretin (GLP-1, GIP) cAMP signal that potentiates glucose-stimulated insulin secretion (the step Incretin Axis Dysfunction)",
+      "meaning": "PDE3A breaks down cAMP and so damps the cAMP/PKA signal by which incretins (GLP-1, GIP) potentiate insulin secretion. The quote must say that PDE3A (or PDE3 by inhibition naming PDE3A) lowers cAMP-potentiated or incretin-potentiated insulin secretion, or that its inhibition or loss raises it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_PDE3A_incretinAxis",
+        "text": "PDE3A raises incretin axis dysfunction",
+        "claim": ".effect g_pde3a .pos (.phenotype s_incretinAxisDysfunction)"
+      }
+    },
+    {
+      "id": "G-PGM1",
+      "checklist": "genes",
+      "item_id": "HGNC:8905",
+      "item_label": "PGM1",
+      "dismech_step": "6",
+      "agent": "PGM1 (phosphoglucomutase 1)",
+      "effect": "raises",
+      "target": "Hepatic gluconeogenesis (the step Hepatic Glucose Overproduction)",
+      "meaning": "Phosphoglucomutase 1 interconverts glucose-1-phosphate and glucose-6-phosphate, linking glycogen to glycolysis and gluconeogenesis; PGM1 deficiency (PGM1-CDG) causes fasting hypoglycaemia. The quote must say that PGM1 loss or gain changes hepatic glucose production, gluconeogenesis or fasting glucose. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_PGM1_gluconeogenesis",
+        "text": "PGM1 raises hepatic gluconeogenesis",
+        "claim": ".effect g_pgm1 .pos (.process s_hepaticGlucoseOverproduction)"
+      }
+    },
+    {
+      "id": "G-PIM3",
+      "checklist": "genes",
+      "item_id": "HGNC:19310",
+      "item_label": "PIM3",
+      "dismech_step": "5",
+      "agent": "PIM3 (serine/threonine kinase PIM3)",
+      "effect": "lowers",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "PIM3 is a beta-cell kinase that inhibits glucose-stimulated insulin secretion; PIM3 knockout or knockdown raises it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_PIM3_insulinSecretion",
+        "text": "PIM3 lowers insulin secretion by beta cells",
+        "claim": ".effect g_pim3 .neg (.process s_betaCellDysfunction)"
+      }
+    },
+    {
+      "id": "G-PNPLA3",
+      "checklist": "genes",
+      "item_id": "HGNC:18590",
+      "item_label": "PNPLA3",
+      "dismech_step": "1",
+      "agent": "PNPLA3 (adiponutrin)",
+      "effect": "raises",
+      "target": "White adipose tissue inflammation (TNF and other inflammatory cytokine production in adipose tissue; the step White Adipose Tissue Inflammation)",
+      "meaning": "PNPLA3 is a triglyceride lipase in adipocytes and liver. The quote must say that PNPLA3 (or its I148M variant, knockout, knockdown, overexpression) changes inflammation or inflammatory cytokine production in adipose tissue; liver fat or liver inflammation alone is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_PNPLA3_adiposeInflammation",
+        "text": "PNPLA3 raises white adipose tissue inflammation",
+        "claim": ".effect g_pnpla3 .pos (.phenotype s_whiteAdiposeTissueInflammation)"
+      },
+      "seed_pmids": [
+        "15364929",
+        "22560221"
+      ]
+    },
+    {
+      "id": "G-PPARG",
+      "checklist": "genes",
+      "item_id": "HGNC:9236",
+      "item_label": "PPARG",
+      "dismech_step": "12",
+      "agent": "PPARG (peroxisome proliferator-activated receptor gamma)",
+      "effect": "raises",
+      "target": "Glucose homeostasis, keeping blood glucose down (the step Chronic Hyperglycemia, whose normal process is glucose homeostasis)",
+      "meaning": "PPAR-gamma drives adipocyte differentiation and insulin sensitivity; dominant-negative PPARG variants cause severe insulin resistance and diabetes, and tissue knockouts cause glucose intolerance. A quote about thiazolidinediones counts only if it says they act through PPAR-gamma to improve glucose control. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_PPARG_glucoseHomeostasis",
+        "text": "PPARG raises glucose homeostasis",
+        "claim": ".effect g_pparg .pos (.process s_chronicHyperglycemia)"
+      },
+      "seed_pmids": [
+        "10622252"
+      ]
+    },
+    {
+      "id": "G-PTPN22",
+      "checklist": "genes",
+      "item_id": "HGNC:9652",
+      "item_label": "PTPN22",
+      "dismech_step": "1",
+      "agent": "PTPN22 (lymphoid tyrosine phosphatase, LYP)",
+      "effect": "lowers",
+      "target": "White adipose tissue inflammation (TNF and other inflammatory cytokine production in adipose tissue; the step White Adipose Tissue Inflammation)",
+      "meaning": "PTPN22 is a phosphatase in immune cells that restrains TNF and inflammatory cytokine production. The quote must say that PTPN22 (or its R620W variant, knockout, knockdown) changes inflammation or TNF production, and the link is strongest in adipose tissue; a quote about autoimmunity in general without inflammatory cytokine production is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_PTPN22_adiposeInflammation",
+        "text": "PTPN22 lowers white adipose tissue inflammation",
+        "claim": ".effect g_ptpn22 .neg (.phenotype s_whiteAdiposeTissueInflammation)"
+      },
+      "seed_pmids": [
+        "23991106"
+      ]
+    },
+    {
+      "id": "G-RFX6",
+      "checklist": "genes",
+      "item_id": "HGNC:21478",
+      "item_label": "RFX6",
+      "dismech_step": "5",
+      "agent": "RFX6 (regulatory factor X6)",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "RFX6 is a beta-cell transcription factor that maintains glucose-stimulated insulin secretion (it controls KATP and calcium channel genes); RFX6 knockdown or loss-of-function variants lower insulin secretion. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_RFX6_insulinSecretion",
+        "text": "RFX6 raises insulin secretion by beta cells",
+        "claim": ".effect g_rfx6 .pos (.process s_betaCellDysfunction)"
+      },
+      "seed_pmids": [
+        "20148032",
+        "25497100"
+      ]
+    },
+    {
+      "id": "G-SLC30A8",
+      "checklist": "genes",
+      "item_id": "HGNC:20303",
+      "item_label": "SLC30A8",
+      "dismech_step": "5",
+      "agent": "SLC30A8 (ZnT8, the beta-cell zinc transporter)",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "ZnT8 (SLC30A8) loads zinc into insulin secretory granules for insulin crystallisation and storage; knockout or knockdown changes glucose-stimulated insulin secretion. Evidence that loss of ZnT8 lowers insulin secretion counts for; evidence that loss of ZnT8 raises it (as in protective human loss-of-function carriers) counts against. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_SLC30A8_insulinSecretion",
+        "text": "SLC30A8 raises insulin secretion by beta cells",
+        "claim": ".effect g_slc30a8 .pos (.process s_betaCellDysfunction)"
+      },
+      "seed_pmids": [
+        "16984975"
+      ]
+    },
+    {
+      "id": "G-TCF7L2",
+      "checklist": "genes",
+      "item_id": "HGNC:11641",
+      "item_label": "TCF7L2",
+      "dismech_step": "5",
+      "agent": "TCF7L2 (transcription factor 7-like 2, TCF4)",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "TCF7L2 is the Wnt-signalling transcription factor that maintains beta-cell function and incretin receptor expression; its knockdown or the rs7903146 risk allele lowers glucose-stimulated insulin secretion. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_TCF7L2_insulinSecretion",
+        "text": "TCF7L2 raises insulin secretion by beta cells",
+        "claim": ".effect g_tcf7l2 .pos (.process s_betaCellDysfunction)"
+      },
+      "seed_pmids": [
+        "19386626"
+      ]
+    },
+    {
+      "id": "G-VPS13C",
+      "checklist": "genes",
+      "item_id": "HGNC:23594",
+      "item_label": "VPS13C",
+      "dismech_step": "7",
+      "agent": "VPS13C (vacuolar protein sorting 13 homolog C)",
+      "effect": "lowers",
+      "target": "Mitochondrial dysfunction and oxidative stress (the step Mitochondrial Dysfunction and Oxidative Stress)",
+      "meaning": "VPS13C maintains mitochondrial membrane potential and morphology; its loss (Parkinson's-linked loss-of-function variants, knockdown) causes mitochondrial dysfunction and increased PINK1/Parkin mitophagy. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_VPS13C_mitochondrialDysfunction",
+        "text": "VPS13C lowers mitochondrial dysfunction",
+        "claim": ".effect g_vps13c .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)"
+      },
+      "seed_pmids": [
+        "26942284"
+      ]
+    },
+    {
+      "id": "G-WFS1",
+      "checklist": "genes",
+      "item_id": "HGNC:12762",
+      "item_label": "WFS1",
+      "dismech_step": "12",
+      "agent": "WFS1 (wolframin)",
+      "effect": "raises",
+      "target": "Glucose homeostasis, keeping blood glucose down (the step Chronic Hyperglycemia, whose normal process is glucose homeostasis)",
+      "meaning": "Wolframin (WFS1) protects beta cells from endoplasmic reticulum stress; WFS1 loss (Wolfram syndrome, knockout) causes beta-cell loss, hyperglycaemia and diabetes. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_WFS1_glucoseHomeostasis",
+        "text": "WFS1 raises glucose homeostasis",
+        "claim": ".effect g_wfs1 .pos (.process s_chronicHyperglycemia)"
+      },
+      "seed_pmids": [
+        "9817917"
+      ]
+    },
+    {
+      "id": "G-WIPI1",
+      "checklist": "genes",
+      "item_id": "HGNC:25471",
+      "item_label": "WIPI1",
+      "dismech_step": "7",
+      "agent": "WIPI1 (WD repeat domain phosphoinositide-interacting protein 1)",
+      "effect": "lowers",
+      "target": "Mitochondrial dysfunction and oxidative stress (the step Mitochondrial Dysfunction and Oxidative Stress)",
+      "meaning": "WIPI1 binds PI3P at the forming autophagosome and is needed for autophagy, including mitophagy that clears damaged mitochondria. The quote must say that WIPI1 loss or gain changes mitophagy, mitochondrial function or oxidative stress. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_WIPI1_mitochondrialDysfunction",
+        "text": "WIPI1 lowers mitochondrial dysfunction",
+        "claim": ".effect g_wipi1 .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)"
       }
     }
   ]
