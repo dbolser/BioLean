@@ -1286,7 +1286,7 @@ check, `skeleton_chains.py`, `render_joins.py` and `g3.py` as there.
 
 ## G3.8f: rheumatoid arthritis, the other GO-placed genes
 
-**RA genes 16 to 27 of 72 (22.2 to 37.5 percent); RA lowest share 22.2 (genes) to 36.1 percent (symptoms, 13 of 36).**
+**RA genes 16 to 25 of 72 (22.2 to 34.7 percent) after review (27 before), still RA's lowest share.**
 Symptoms (13 of 36), treatments (26 of 33) and steps (13 of 16) are unchanged (denominators under PR 102's checklist
 rules).
 
@@ -1354,3 +1354,56 @@ Rerun (cached):
         --joins $L BioLean/Lib/Diseases/RheumatoidArthritis/JoinStatements.lean \
         --out BioLean/Lib/Diseases/RheumatoidArthritis/Chains.lean
     uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
+||||||| parent of 5c3ddb2 (G3.8i: type 2 diabetes step and symptom searches; chains (steps 0 to 8 of 13, symptoms 0 to 2 of 3))
+||||||| parent of 8373857 (G3.8i: type 2 diabetes step and symptom searches; chains (steps 0 to 8 of 13, symptoms 0 to 2 of 3))
+
+## G3.8i: type 2 diabetes, the DisMech step links signed and searched
+
+**Steps 0 to 8 of 13 (61.5 percent), symptoms 0 to 2 of 3 (66.7 percent). Genes 1 of 243 (0.4) and treatments 22
+of 41 (53.7) are unchanged, so the lowest share is now genes, 0.4 percent.**
+
+**Signs.** `skeleton_links.py` gained two rules: a step named for a loss its GO term's label does not say ("Insulin
+Resistance" is GO's insulin receptor signaling pathway), or whose own term DisMech marks `ABNORMAL`, is the normal
+function and flips the sign; so does a local step named for a `DECREASED` function. aHUS, hemophilia A and sickle cell
+claims are unchanged. 14 links, `"need": 2`.
+
+**Symptom links** (`type_2_diabetes_symptom_links.json`, hand-written): no DisMech link ends at a checklist symptom.
+Insulin resistance (HP:0000855) from insulin signalling; type II diabetes mellitus (HP:0005978) from beta-cell
+failure, insulin resistance and hepatic glucose overproduction. Increased waist to hip ratio has no link: central
+obesity causes the disease rather than following from it.
+
+**Search.** Pending route, subagents only: Haiku queries, extraction and checker (24 papers a link; 48 for beta-cell
+failure raises type 2 diabetes, which had 1 paper at 24), Opus recheck of every Haiku-sound quote. Steps: 349 papers,
+83 Haiku-sound, Opus kept 76; this agent turned down 1 more (gestational diabetes). Symptoms: 120 papers, 9
+Haiku-sound, Opus kept 8; this agent turned down a PCOS quote. Every turn-down is in `steps/rejected.tsv` or
+`symptoms/rejected.tsv`.
+
+| link | papers kept |
+|---|---|
+| step links (14) | 2 to 10 each; all 14 at the bar |
+| insulin signalling lowers insulin resistance | 2 |
+| beta-cell function lowers type 2 diabetes | 3 |
+| insulin signalling lowers type 2 diabetes | 2 |
+| hepatic glucose overproduction raises type 2 diabetes | 0 (no quote in 24 papers) |
+
+**Steps not covered**, and why: hepatic glucose overproduction (its only symptom link has no quote; its link to
+hyperglycaemia has 6, but hyperglycaemia is not on the checklist); chronic hyperglycaemia (leads to retinopathy and
+neuropathy, neither on the checklist); FATP1 fatty acid uptake (2 papers, but nothing leads on from it);
+mitochondrial dysfunction and GLP-1 receptor engagement (no DisMech link touches them).
+
+**Treatment chains** (`render_step_chains.py --treatments`): 17 derivations put a drug join in front of a step chain;
+11 drugs reach a symptom through the model. They are read-outs: a treatment counts for G3 by its join to a step alone.
+
+    L=data/evidence/type_2_diabetes; M=BioLean/Lib/Diseases/Type2Diabetes
+    uv run python scripts/diseases/skeleton_links.py type_2_diabetes      # keeps hand-written meanings
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_links.json --out $L/steps \
+        --searcher-model haiku --checker-model haiku --batch 4 --rejected $L/steps/rejected.tsv --pending FILE \
+        --lean $M/StepStatements.lean
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_symptom_links.json --out $L/symptoms \
+        --searcher-model haiku --checker-model haiku --batch 4 --rejected $L/symptoms/rejected.tsv --pending FILE \
+        --lean $M/SymptomStatements.lean          # --ids S-t2dm-betaCell --max-papers 48 for that link
+    uv run python scripts/evidence/link_evidence.py check --links ... --quotes $L/steps-opus/haiku-sound.tsv \
+        --out $L/steps-opus --checker-model opus --pending FILE      # likewise symptoms-opus
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
