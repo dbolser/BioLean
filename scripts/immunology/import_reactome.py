@@ -39,7 +39,7 @@ lost: protein forms state them (G2.8f).
     uv run python scripts/immunology/import_reactome.py --check    # offline: regenerate in memory, fail on any diff
     uv run python scripts/immunology/import_reactome.py --limit N  # only the first N reactions (by id), for a trial
 """
-import argparse, collections, csv, hashlib, io, json, os, pathlib, pickle, re, sys, time, urllib.error, \
+import argparse, collections, csv, functools, hashlib, io, json, os, pathlib, pickle, re, sys, time, urllib.error, \
     urllib.request, zipfile
 import xml.etree.ElementTree as ET
 
@@ -317,6 +317,13 @@ def query_ids(ids):
             time.sleep(wait)
 
 
+@functools.cache
+def check_release():
+    """Exit unless the content service serves RELEASE; called once before any uncached request."""
+    version = bl.get(f'{SERVICE}/database/version').decode().strip()
+    if version != RELEASE: sys.exit(f'the content service serves release {version}, not {RELEASE}')
+
+
 def fetch_records(ids):
     """The content service's record of each stable id, cached per id under the probe's cache."""
     out, todo = {}, []
@@ -325,8 +332,7 @@ def fetch_records(ids):
         if path.exists(): out[i] = json.loads(path.read_text(encoding='utf-8'))
         else: todo.append(i)
     if todo:
-        version = bl.get(f'{SERVICE}/database/version').decode().strip()
-        if version != RELEASE: sys.exit(f'the content service serves release {version}, not {RELEASE}')
+        check_release()
         (CACHE / 'ids').mkdir(parents=True, exist_ok=True)
     for n in range(0, len(todo), 20):
         batch = todo[n:n + 20]
@@ -343,6 +349,7 @@ def enhanced(i):
     """The content service's enhanced record of one stable id (it has `inferredFrom`, which query/ids leaves out)."""
     path = CACHE / 'enhanced' / f'{i}.json'
     if not path.exists():
+        check_release()
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(bl.get(f'{SERVICE}/query/enhanced/{i}')); time.sleep(0.5)
     return json.loads(path.read_text(encoding='utf-8'))
