@@ -2,7 +2,7 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
-## 2026-12-13 (bug: the Opus recheck's mark did not reach Lean)
+## 2026-12-13 (PR 126: the Opus recheck's mark did not reach Lean)
 
 - **No Lean file and no G3 measure changed.** Across the 12 evidence folders that feed Lean and have an Opus recheck,
   no quote sound in both passes has a different polarity once G-INHBB-03 (fixed by hand in PR 125) is counted. The

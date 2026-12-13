@@ -52,7 +52,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
-- **Unswap 3 mis-filed Haiku answers and recheck 2 quotes with Opus** (small; from PR NNN). On the pending route a
+- **Unswap 3 mis-filed Haiku answers and recheck 2 quotes with Opus** (small; from PR 126). On the pending route a
   subagent filed answers under each other's keys: G-INHBB-03/-04 (type 2 diabetes joins), sickle cell
   `vasoOcclusion__avascularNecrosis-03/-04` and `chronicHemolysis__pigmentGallstones-05/-06`. The cached answers in
   `~/.cache/biolean/evidence/model/` are still swapped. Swap each pair's files back, rerun from cache, then one Opus
@@ -651,7 +651,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request NNN (bug from the PR 125 review, Opus 5.5): **the Opus recheck's mark now reaches Lean; no
+- 2026-12-13 pull request 126 (bug from the PR 125 review, Opus 5.5): **the Opus recheck's mark now reaches Lean; no
   Lean file or G3 measure changed.** `link_evidence.py run --recheck DIR` takes the recheck's mark, sound flag and
   reason before rejections; new `review` re-applies a recheck and rejections to written marks with no model call. Ran
   `review` on the 12 run folders with a recheck: 0 quotes sound in both passes differ in polarity (INHBB-03 was
