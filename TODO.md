@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G1.13n Facts stronger than the biology (with G1.13o if it fits): Opus (personal), delegated thread, branch t3/strengthen-biology-facts, started 2026-12-13 22:0x UTC.
 - G3.15b alpha-mannosidosis (with MAN2B1 and velmanase joins if they fit): Opus (personal), delegated thread, started 2026-12-13 21:4x UTC.
 - G3.13f Parkinson's symptoms: Opus reads Haiku's turn-downs: Opus (personal), delegated thread, started 2026-12-13 21:2x UTC.
 - G3.15b Fabry disease only: Opus (personal), delegated thread, started 2026-12-13 20:3x UTC.
