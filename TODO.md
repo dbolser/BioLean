@@ -211,7 +211,7 @@ Days 1 to 3:
 - **G1.13d to h Required facts for the other heading rows** (bulk; ready: Dan decided D16 on 2026-12-13, the v1 merge
   route; no longer waits on Dan). One task per section: ~~b 3.2 cells (20 rows)~~ and ~~c 3.3 exchange (21)~~ done
   (PR 103); ~~d 3.4 genetic information (10)~~, ~~e 3.5 energy transfers (5)~~ and ~~g 3.7 genetics and populations
-  (12)~~ done (G1.13d, e, g PR); f 3.6 response (28), h 3.8 gene expression (13) remain. Recipe in `docs/g1-judge.md`, "Sections 3.2 and 3.3 by the merge
+  (12)~~ done (PR 107); f 3.6 response (28), h 3.8 gene expression (13) remain. Recipe in `docs/g1-judge.md`, "Sections 3.2 and 3.3 by the merge
   route": Sonnet and Opus write with `--examples`, Opus merges, an Opus reader per section, copy test, both Haiku
   controls, then the selector and both judges. All of it runs through `--pending` while the CLI cannot log in. Two
   sections fit an hour. About 12 of these rows are skills filed as knowledge (see "G1 denominator").
@@ -544,7 +544,7 @@ file (commit before this one) and the docs named there.
   on reading (tonsil centroblasts, D9), 1 rat left out: 19 count. Medullary macrophage and immature NK T cell got none (G2.17k);
   monocytoid B cell has no candidate (G2.17l); 5 thymocyte stages wait on G2.17f.
 
-- 2026-12-13 pull request PRNUM (G1.13d, e, g, Opus 5.5; D16): **required facts for 3.4, 3.5 and 3.7 by the merge
+- 2026-12-13 pull request 107 (G1.13d, e, g, Opus 5.5; D16): **required facts for 3.4, 3.5 and 3.7 by the merge
   route; G1 67.1 to 64.8 percent (202 to 195 of 301).** 27 heading rows, 166 facts (62, 29, 75; 6.1 a row, at most 8).
   The Opus reader flagged 3 of 167 (1 off the row, 1 misleading, 1 copy-redacted fragment), all fixed. Haiku controls
   27 of 27 both ways. Every plain row stays whole; the 7 rows lost are headings the judge had passed on content it chose
