@@ -1,0 +1,117 @@
+"""G3.12f: a skeleton disease's DisMech links as a links file for the evidence search.
+
+Builds `data/evidence/<slug>_links.json` (the format `scripts/evidence/link_evidence.py` reads, as
+G3.12d's aHUS file) from the disease's DisMech file at the pinned commit, through the same
+`convert` as `dismech_skeleton.py`, so the names match the Lean skeleton.
+
+Each DisMech link reads "agent raises target". The Lean claim is on the skeleton's entities, and a
+step named for a loss often carries the normal term (DisMech's `modifier: DECREASED` on the step's
+own term: "Impaired Thrombin Generation" is GO's blood coagulation). Such an end is flipped, so the
+claim's sign is "raises" with an even number of flipped ends and "lowers" with one.
+
+`meaning` (what the quote must say) is written from the step names; read it and rewrite any that
+read badly. A rerun keeps each link's `meaning` from the existing file, so hand edits survive.
+DisMech's cited PMIDs (supporting) are the link's `seed_pmids`; `need` is 1 (small disease).
+
+    uv run python scripts/diseases/skeleton_links.py hemophilia_a
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_disease_data import DEFAULT_CACHE_DIR, DISMECH_RAW_BASE, REPO_ROOT, fetch_to_cache  # noqa: E402
+from dismech_skeleton import Node, Skeleton, convert, module_name, pinned_diseases  # noqa: E402
+
+EVIDENCE_DIR = REPO_ROOT / "data" / "evidence"
+
+
+def flipped(node: Node) -> bool:
+    """A step whose own (non-local) term DisMech marks DECREASED: the entity is the normal function."""
+    base = node.curie.split("&", 1)[0]
+    return node.node_kind == "step" and not base.startswith("BIOLEAN:") and any(
+        curie == base and modifier == "DECREASED" for _, curie, _, modifier in node.annotations)
+
+
+def text_of(node: Node) -> str:
+    """How an end reads in the claim's text: the step's name, or the term's label where the entity is the
+    term itself (a flipped step, whose name says the loss; a symptom)."""
+    m = re.search(r'⟨"[^"]*", "((?:[^"\\]|\\.)*)"⟩', node.lean)
+    label = m[1] if m else node.name
+    if flipped(node):
+        return label
+    return (node.name if node.node_kind == "step" else label).lower()
+
+
+def meaning(disease: str, agent: str, target: str) -> str:
+    return (f"In {disease}, {agent.lower()} leads to {target.lower()}. The quote must name both and say that the "
+            f"first causes or raises the second (in this disease or in general).")
+
+
+def links_file(sk: Skeleton, old: dict[str, dict] | None = None) -> dict:
+    old = old or {}
+    disease = sk.disease[1]
+    links = []
+    for link in sk.links:
+        neg = flipped(link.source) != flipped(link.target)
+        effect = "lowers" if neg else "raises"
+        name = "st_" + link.ident.replace("__", "_")
+        links.append({
+            "id": link.ident,
+            "agent": link.source.name,
+            "effect": "raises",
+            "target": link.target.name,
+            "meaning": old.get(link.ident, {}).get("meaning") or meaning(disease, link.source.name, link.target.name),
+            "seed_pmids": list(dict.fromkeys(str(p) for p, polarity, _ in link.candidates if polarity == "supports")),
+            "lean": {
+                "name": name,
+                "text": f"{text_of(link.source)} {effect} {text_of(link.target)}",
+                "claim": f".effect {link.source.ident} .{'neg' if neg else 'pos'} ({link.target.target})",
+            },
+            "need": 1,
+        })
+    module = f"BioLean.Lib.Diseases.{module_name(sk.slug)}"
+    return {
+        "_about": f"The {len(links)} DisMech links of {disease} ({module.replace('.', '/')}.lean), each as DisMech "
+                  "states it (agent raises target, by step name) for the search, and as a signed claim on the "
+                  "skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). "
+                  "Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are "
+                  "DisMech's own cited PMIDs (rule 4). Small disease: 1 sound paper a link.",
+        "context": disease,
+        "lean": {"imports": ["BioLean", module], "namespace": f"BioLean.Diseases.{module_name(sk.slug)}"},
+        "links": links,
+    }
+
+
+def load(slug: str, cache_dir: Path = DEFAULT_CACHE_DIR) -> Skeleton:
+    files = {s: f for s, _, f in pinned_diseases()}
+    if slug not in files:
+        raise SystemExit(f"{slug}: not a pinned disease (dismech_skeleton.pinned_diseases)")
+    path = fetch_to_cache(f"{DISMECH_RAW_BASE}/{files[slug]}", cache_dir / "dismech" / files[slug])
+    return convert(yaml.safe_load(path.read_text(encoding="utf-8")), slug, files[slug])
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("slug")
+    parser.add_argument("--out", type=Path, help="default: data/evidence/<slug>_links.json")
+    parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
+    args = parser.parse_args()
+    out = args.out or EVIDENCE_DIR / f"{args.slug}_links.json"
+    old = {}
+    if out.exists():
+        old = {link["id"]: link for link in json.loads(out.read_text(encoding="utf-8"))["links"]}
+    data = links_file(load(args.slug, args.cache_dir), old)
+    out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{out}: {len(data['links'])} links, {sum(1 for x in data['links'] if x['seed_pmids'])} with seeds, "
+          f"{sum(1 for x in data['links'] if '.neg' in x['lean']['claim'])} lowers")
+
+
+if __name__ == "__main__":
+    main()
