@@ -107,12 +107,13 @@ def test_parkinsons_symptom_links_name_checklist_symptoms() -> None:
 
 
 def test_rheumatoid_arthritis_symptom_links_name_checklist_symptoms_and_model_entities() -> None:
-    """G3.10b: every RA link is one counted checklist symptom, from a skeleton step, to an entity that exists."""
+    """G3.10b: every RA link is one counted checklist symptom, from a skeleton step, to an entity that exists.
+    G3.10f: a symptom may have a second link, from another step (C-reactive protein, sedimentation rate)."""
     links = json.loads((REPO_ROOT / "data/evidence/rheumatoid_arthritis_symptom_links.json").read_text(encoding="utf-8"))["links"]
     with (REPO_ROOT / "data/diseases/checklists/rheumatoid_arthritis/symptoms.tsv").open(encoding="utf-8") as f:
         ids = {r["hpo_id"] for r in csv.DictReader(f, delimiter="\t")}
     assert len({k["id"] for k in links}) == len(links) and len({k["lean"]["name"] for k in links}) == len(links)
-    assert len({k["item_id"] for k in links}) == len(links) and {k["item_id"] for k in links} <= ids
+    assert len({(k["item_id"], k["dismech_step"]) for k in links}) == len(links) and {k["item_id"] for k in links} <= ids
     lean = REPO_ROOT / "BioLean/Lib/Diseases"
     src = (lean / "RheumatoidArthritis.lean").read_text(encoding="utf-8")
     src += (lean / "RheumatoidArthritis/SymptomEntities.lean").read_text(encoding="utf-8")

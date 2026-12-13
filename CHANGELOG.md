@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.10f: rheumatoid arthritis, the symptoms one paper short)
+
+- **RA symptoms 10 to 13 of 45 (22.2 to 28.9 percent), steps 9 to 13 of 16 (56.2 to 81.2); lowest share stays 22.2
+  percent, now genes alone.** Joined: abnormal joint morphology (destruction), raised CRP and synovitis; on them
+  destruction, cellular heterogeneity, JAK/STAT and the autoimmune response reach a symptom. Rule 4: HPO's two RA
+  references (a seminar, StatPearls) gave no quote as seeds; trial seeds give drug effects, which the links turn down.
+  What worked: review-only queries (`query_filter`), new Opus queries, and a second step on CRP (cytokine production,
+  5 papers, mostly not about RA). JAK/STAT to ESR found no quote: reviews give the mechanism for CRP, not ESR. Opus
+  kept all 10 of Haiku's new sound quotes. `docs/g3-joins.md`, "G3.10f".
+
 ## 2026-12-13 (G3.8d: rheumatoid arthritis, the last genes and treatments)
 
 - **Genes 7 to 16 of 72 (9.7 to 22.2 percent), treatments 30 to 33 of 55; RA's lowest share 9.7 to 22.2 percent

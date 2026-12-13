@@ -130,27 +130,30 @@ def test_real_repo_g3_baseline() -> None:
     # Opus rechecks) joins 7 more symptoms and synovial hyperplasia (osteolysis); genes are now the lowest share.
     # G3.10c signs the 12 DisMech step-to-step links; chained onto the joined symptoms they put more steps on a derivation.
     # G3.8d places 10 more checklist genes on a step by their GO annotations (9 genes join, STAT4 among them) and joins
-    # 3 more treatments; links with a first sound quote gain a statement (86 in all).
+    # 3 more treatments; links with a first sound quote gain a statement (86 in all). G3.10f reads reviews for the
+    # symptoms one paper short and adds cytokines to CRP and JAK/STAT to ESR: abnormal joint morphology, CRP (both
+    # links) and synovitis join; on them destruction, cellular heterogeneity, JAK/STAT and the autoimmune response chain.
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
-    assert ra.lowest_share == 16 / 72  # genes and symptoms tie (G3.8d)
+    assert ra.lowest_share == 16 / 72  # genes (G3.8d); symptoms 13 of 45 since G3.10f
     in_model = {
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
-        "symptoms": (10, 45),
+        "symptoms": (13, 45),
         "genes": (16, 72),
         "treatments": (33, 55),
-        "steps": (9, 16),
+        "steps": (13, 16),
     }
     assert ra.checklists["symptoms"].unfiltered_total == 74
     assert in_model == {"symptoms": 24, "genes": 22, "treatments": 50, "steps": 16}
     assert ra.readouts is not None
     # 16 symptom statements (5 G3.10b, 11 more G3.10d), 46 gene or treatment statements (G3.8c) and 10 step statements
-    # (G3.10c, all at the bar). Skeleton's `UnsignedLink.statement` is a function, not a link.
-    assert ra.readouts.statement_count == 86
-    assert ra.readouts.qualifying_link_count == 69
+    # (G3.10c, all at the bar); G3.10f adds 2 symptom statements (joint swelling's first quote, cytokines to CRP;
+    # JAK/STAT to ESR has no quote). Skeleton's `UnsignedLink.statement` is a function, not a link.
+    assert ra.readouts.statement_count == 88
+    assert ra.readouts.qualifying_link_count == 73
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.

@@ -9,6 +9,26 @@ of stated links that ends at a symptom. -/
 namespace BioLean.Diseases.RheumatoidArthritis
 open Derivation
 
+def chain_step_lactate_hyperplasia_synovium_jointSwelling :=
+  viaPhenotype (lit step_lactate_hyperplasia) (lit synovium_jointSwelling)
+def chain_step_glycolysis_lactate_step_lactate_hyperplasia_synovium_jointSwelling :=
+  viaPhenotype (lit step_glycolysis_lactate) (viaPhenotype (lit step_lactate_hyperplasia) (lit synovium_jointSwelling))
+def chain_step_hypoxia_glycolysis_step_glycolysis_lactate_step_lactate_hyperplasia_synovium_jointSwelling :=
+  viaProcess (lit step_hypoxia_glycolysis) (viaPhenotype (lit step_glycolysis_lactate) (viaPhenotype (lit step_lactate_hyperplasia) (lit synovium_jointSwelling)))
+def chain_gene_IL12B_cytokines_cytokines_arthritis :=
+  viaProcess (lit gene_IL12B_cytokines) (lit cytokines_arthritis)
+def chain_gene_IL23R_cytokines_cytokines_arthritis :=
+  viaProcess (lit gene_IL23R_cytokines) (lit cytokines_arthritis)
+def chain_gene_IL12RB2_cytokines_cytokines_arthritis :=
+  viaProcess (lit gene_IL12RB2_cytokines) (lit cytokines_arthritis)
+def chain_gene_GATA3_cytokines_cytokines_arthritis :=
+  viaProcess (lit gene_GATA3_cytokines) (lit cytokines_arthritis)
+def chain_gene_IRF5_cytokines_cytokines_arthritis :=
+  viaProcess (lit gene_IRF5_cytokines) (lit cytokines_arthritis)
+def chain_gene_TNFSF4_cytokines_cytokines_arthritis :=
+  viaProcess (lit gene_TNFSF4_cytokines) (lit cytokines_arthritis)
+def chain_gene_CCN4_cytokines_cytokines_arthritis :=
+  viaProcess (lit gene_CCN4_cytokines) (lit cytokines_arthritis)
 def chain_step_glycolysis_cytokines_cytokines_arthritis :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_arthritis)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_arthritis :=
@@ -29,6 +49,22 @@ def chain_step_hypoxia_glycolysis_step_glycolysis_lactate_step_lactate_hyperplas
   viaProcess (lit step_hypoxia_glycolysis) (viaPhenotype (lit step_glycolysis_lactate) (viaPhenotype (lit step_lactate_hyperplasia) (viaPhenotype (lit step_hyperplasia_destruction) (lit destruction_jointDeformity))))
 def chain_step_heterogeneity_destruction_destruction_jointDeformity :=
   viaPhenotype (lit step_heterogeneity_destruction) (lit destruction_jointDeformity)
+def chain_gene_EOMES_leukocyteActivation_step_heterogeneity_destruction_destruction_jointDeformity :=
+  viaProcess (lit gene_EOMES_leukocyteActivation) (viaPhenotype (lit step_heterogeneity_destruction) (lit destruction_jointDeformity))
+def chain_gene_IL12B_cytokines_cytokines_anemia :=
+  viaProcess (lit gene_IL12B_cytokines) (lit cytokines_anemia)
+def chain_gene_IL23R_cytokines_cytokines_anemia :=
+  viaProcess (lit gene_IL23R_cytokines) (lit cytokines_anemia)
+def chain_gene_IL12RB2_cytokines_cytokines_anemia :=
+  viaProcess (lit gene_IL12RB2_cytokines) (lit cytokines_anemia)
+def chain_gene_GATA3_cytokines_cytokines_anemia :=
+  viaProcess (lit gene_GATA3_cytokines) (lit cytokines_anemia)
+def chain_gene_IRF5_cytokines_cytokines_anemia :=
+  viaProcess (lit gene_IRF5_cytokines) (lit cytokines_anemia)
+def chain_gene_TNFSF4_cytokines_cytokines_anemia :=
+  viaProcess (lit gene_TNFSF4_cytokines) (lit cytokines_anemia)
+def chain_gene_CCN4_cytokines_cytokines_anemia :=
+  viaProcess (lit gene_CCN4_cytokines) (lit cytokines_anemia)
 def chain_step_glycolysis_cytokines_cytokines_anemia :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_anemia)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_anemia :=
@@ -41,10 +77,30 @@ def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_vasculitis :=
   viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_vasculitis))
 def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_vasculitis :=
   viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_vasculitis)))
+def chain_gene_STAT4_cytokineSignalling_jakStat_crp :=
+  viaProcess (lit gene_STAT4_cytokineSignalling) (lit jakStat_crp)
 def chain_gene_IL6R_cytokineSignalling_jakStat_crp :=
   viaProcess (lit gene_IL6R_cytokineSignalling) (lit jakStat_crp)
 def chain_gene_TYK2_cytokineSignalling_jakStat_crp :=
   viaProcess (lit gene_TYK2_cytokineSignalling) (lit jakStat_crp)
+def chain_gene_IL12B_cytokines_cytokines_crp :=
+  viaProcess (lit gene_IL12B_cytokines) (lit cytokines_crp)
+def chain_gene_IL23R_cytokines_cytokines_crp :=
+  viaProcess (lit gene_IL23R_cytokines) (lit cytokines_crp)
+def chain_gene_IL12RB2_cytokines_cytokines_crp :=
+  viaProcess (lit gene_IL12RB2_cytokines) (lit cytokines_crp)
+def chain_gene_GATA3_cytokines_cytokines_crp :=
+  viaProcess (lit gene_GATA3_cytokines) (lit cytokines_crp)
+def chain_gene_IRF5_cytokines_cytokines_crp :=
+  viaProcess (lit gene_IRF5_cytokines) (lit cytokines_crp)
+def chain_gene_TNFSF4_cytokines_cytokines_crp :=
+  viaProcess (lit gene_TNFSF4_cytokines) (lit cytokines_crp)
+def chain_gene_CCN4_cytokines_cytokines_crp :=
+  viaProcess (lit gene_CCN4_cytokines) (lit cytokines_crp)
+def chain_step_glycolysis_cytokines_cytokines_crp :=
+  viaProcess (lit step_glycolysis_cytokines) (lit cytokines_crp)
+def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_crp :=
+  viaProcess (lit step_hypoxia_glycolysis) (viaProcess (lit step_glycolysis_cytokines) (lit cytokines_crp))
 def chain_gene_PADI4_nets_nets_acpa :=
   viaProcess (lit gene_PADI4_nets) (lit nets_acpa)
 def chain_step_periodontal_nets_nets_acpa :=
@@ -61,18 +117,74 @@ def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_rf :=
   viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_rf))
 def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_rf :=
   viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_rf)))
+def chain_gene_IL12B_cytokines_cytokines_jointStiffness :=
+  viaProcess (lit gene_IL12B_cytokines) (lit cytokines_jointStiffness)
+def chain_gene_IL23R_cytokines_cytokines_jointStiffness :=
+  viaProcess (lit gene_IL23R_cytokines) (lit cytokines_jointStiffness)
+def chain_gene_IL12RB2_cytokines_cytokines_jointStiffness :=
+  viaProcess (lit gene_IL12RB2_cytokines) (lit cytokines_jointStiffness)
+def chain_gene_GATA3_cytokines_cytokines_jointStiffness :=
+  viaProcess (lit gene_GATA3_cytokines) (lit cytokines_jointStiffness)
+def chain_gene_IRF5_cytokines_cytokines_jointStiffness :=
+  viaProcess (lit gene_IRF5_cytokines) (lit cytokines_jointStiffness)
+def chain_gene_TNFSF4_cytokines_cytokines_jointStiffness :=
+  viaProcess (lit gene_TNFSF4_cytokines) (lit cytokines_jointStiffness)
+def chain_gene_CCN4_cytokines_cytokines_jointStiffness :=
+  viaProcess (lit gene_CCN4_cytokines) (lit cytokines_jointStiffness)
 def chain_step_glycolysis_cytokines_cytokines_jointStiffness :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_jointStiffness)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_jointStiffness :=
   viaProcess (lit step_hypoxia_glycolysis) (viaProcess (lit step_glycolysis_cytokines) (lit cytokines_jointStiffness))
+def chain_gene_IL12B_cytokines_cytokines_weightLoss :=
+  viaProcess (lit gene_IL12B_cytokines) (lit cytokines_weightLoss)
+def chain_gene_IL23R_cytokines_cytokines_weightLoss :=
+  viaProcess (lit gene_IL23R_cytokines) (lit cytokines_weightLoss)
+def chain_gene_IL12RB2_cytokines_cytokines_weightLoss :=
+  viaProcess (lit gene_IL12RB2_cytokines) (lit cytokines_weightLoss)
+def chain_gene_GATA3_cytokines_cytokines_weightLoss :=
+  viaProcess (lit gene_GATA3_cytokines) (lit cytokines_weightLoss)
+def chain_gene_IRF5_cytokines_cytokines_weightLoss :=
+  viaProcess (lit gene_IRF5_cytokines) (lit cytokines_weightLoss)
+def chain_gene_TNFSF4_cytokines_cytokines_weightLoss :=
+  viaProcess (lit gene_TNFSF4_cytokines) (lit cytokines_weightLoss)
+def chain_gene_CCN4_cytokines_cytokines_weightLoss :=
+  viaProcess (lit gene_CCN4_cytokines) (lit cytokines_weightLoss)
 def chain_step_glycolysis_cytokines_cytokines_weightLoss :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_weightLoss)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_weightLoss :=
   viaProcess (lit step_hypoxia_glycolysis) (viaProcess (lit step_glycolysis_cytokines) (lit cytokines_weightLoss))
+def chain_gene_IL12B_cytokines_cytokines_fever :=
+  viaProcess (lit gene_IL12B_cytokines) (lit cytokines_fever)
+def chain_gene_IL23R_cytokines_cytokines_fever :=
+  viaProcess (lit gene_IL23R_cytokines) (lit cytokines_fever)
+def chain_gene_IL12RB2_cytokines_cytokines_fever :=
+  viaProcess (lit gene_IL12RB2_cytokines) (lit cytokines_fever)
+def chain_gene_GATA3_cytokines_cytokines_fever :=
+  viaProcess (lit gene_GATA3_cytokines) (lit cytokines_fever)
+def chain_gene_IRF5_cytokines_cytokines_fever :=
+  viaProcess (lit gene_IRF5_cytokines) (lit cytokines_fever)
+def chain_gene_TNFSF4_cytokines_cytokines_fever :=
+  viaProcess (lit gene_TNFSF4_cytokines) (lit cytokines_fever)
+def chain_gene_CCN4_cytokines_cytokines_fever :=
+  viaProcess (lit gene_CCN4_cytokines) (lit cytokines_fever)
 def chain_step_glycolysis_cytokines_cytokines_fever :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_fever)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_fever :=
   viaProcess (lit step_hypoxia_glycolysis) (viaProcess (lit step_glycolysis_cytokines) (lit cytokines_fever))
+def chain_gene_IL12B_cytokines_cytokines_esr :=
+  viaProcess (lit gene_IL12B_cytokines) (lit cytokines_esr)
+def chain_gene_IL23R_cytokines_cytokines_esr :=
+  viaProcess (lit gene_IL23R_cytokines) (lit cytokines_esr)
+def chain_gene_IL12RB2_cytokines_cytokines_esr :=
+  viaProcess (lit gene_IL12RB2_cytokines) (lit cytokines_esr)
+def chain_gene_GATA3_cytokines_cytokines_esr :=
+  viaProcess (lit gene_GATA3_cytokines) (lit cytokines_esr)
+def chain_gene_IRF5_cytokines_cytokines_esr :=
+  viaProcess (lit gene_IRF5_cytokines) (lit cytokines_esr)
+def chain_gene_TNFSF4_cytokines_cytokines_esr :=
+  viaProcess (lit gene_TNFSF4_cytokines) (lit cytokines_esr)
+def chain_gene_CCN4_cytokines_cytokines_esr :=
+  viaProcess (lit gene_CCN4_cytokines) (lit cytokines_esr)
 def chain_step_glycolysis_cytokines_cytokines_esr :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_esr)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_esr :=
@@ -81,8 +193,12 @@ def chain_gene_PTPN22_autoimmuneResponse_autoimmune_synovitis :=
   viaPhenotype (lit gene_PTPN22_autoimmuneResponse) (lit autoimmune_synovitis)
 def chain_gene_CTLA4_autoimmuneResponse_autoimmune_synovitis :=
   viaPhenotype (lit gene_CTLA4_autoimmuneResponse) (lit autoimmune_synovitis)
+def chain_gene_ETS1_autoimmuneResponse_autoimmune_synovitis :=
+  viaPhenotype (lit gene_ETS1_autoimmuneResponse) (lit autoimmune_synovitis)
 def chain_gene_BACH2_autoimmuneResponse_autoimmune_synovitis :=
   viaPhenotype (lit gene_BACH2_autoimmuneResponse) (lit autoimmune_synovitis)
+def chain_gene_ICOS_autoimmuneResponse_autoimmune_synovitis :=
+  viaPhenotype (lit gene_ICOS_autoimmuneResponse) (lit autoimmune_synovitis)
 def chain_step_lactate_hyperplasia_synovium_osteolysis :=
   viaPhenotype (lit step_lactate_hyperplasia) (lit synovium_osteolysis)
 def chain_step_glycolysis_lactate_step_lactate_hyperplasia_synovium_osteolysis :=
@@ -105,6 +221,8 @@ def chain_step_hypoxia_glycolysis_step_glycolysis_lactate_step_lactate_hyperplas
   viaProcess (lit step_hypoxia_glycolysis) (viaPhenotype (lit step_glycolysis_lactate) (viaPhenotype (lit step_lactate_hyperplasia) (viaPhenotype (lit step_hyperplasia_destruction) (lit destruction_limitedMobility))))
 def chain_step_heterogeneity_destruction_destruction_limitedMobility :=
   viaPhenotype (lit step_heterogeneity_destruction) (lit destruction_limitedMobility)
+def chain_gene_EOMES_leukocyteActivation_step_heterogeneity_destruction_destruction_limitedMobility :=
+  viaProcess (lit gene_EOMES_leukocyteActivation) (viaPhenotype (lit step_heterogeneity_destruction) (lit destruction_limitedMobility))
 def chain_gene_IRF4_bCells_bCells_nodule :=
   viaPhenotype (lit gene_IRF4_bCells) (lit bCells_nodule)
 def chain_step_periodontal_bCells_bCells_nodule :=

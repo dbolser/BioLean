@@ -42,13 +42,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 69.8 percent: 210 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 50 in part, 10 not at all, 31 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 6 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Of the 91 rows not whole, 90 are topic headings: 84 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 6 are 3.1's pinned rows (66 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 19.4 percent, set by cells: cells 112 of 576 (19.4; 93 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95 and 97 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 22.2 percent (genes 16 of 72 after G3.8d, and symptoms 10 of 45); treatments 33 of 55 (60.0); steps 9 of 16 (56.2) after G3.10c. Small: 21 have checklists (13 complete, G3.12b); 3 have a model (G3.12d). Atypical HUS lowest 57.1 percent (symptoms 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8 (G3.12e). Sickle cell and hemophilia A: skeleton only, all 0 |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 22.2 percent (genes 16 of 72 after G3.8d); symptoms 13 of 45 (28.9) and steps 13 of 16 (81.2) after G3.10f; treatments 33 of 55 (60.0). Small: 21 have checklists (13 complete, G3.12b); 3 have a model (G3.12d). Atypical HUS lowest 57.1 percent (symptoms 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8 (G3.12e). Sickle cell and hemophilia A: skeleton only, all 0 |
 
 ## In progress
 
 - G3.12f Sign and search hemophilia A, then sickle cell: Opus, delegated thread, 2026-12-12 22:49 UTC.
 - G3.8c Type 2 diabetes genes and treatments: Opus, delegated thread, 2026-12-12 23:05 UTC.
-- G3.10f RA's 7 symptoms one paper short: Opus, delegated thread (branch t3/ra-symptom-evidence), 2026-12-12 23:40 UTC.
 
 ## Ready
 
@@ -334,12 +333,12 @@ Days 10 to 14:
   it; G1.9d moved the context onto the filler instead. Parse it, or make `emit_written.py` reject it with a clear error.
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G3.6; G2.9 merged). Cost per disease.
-- **G3.10f Rheumatoid arthritis: the 7 symptoms one paper short** (bulk, small; from G3.10d). Abnormal joint
-  morphology, raised CRP, raised ESR, synovitis, limitation of joint mobility, subcutaneous nodule (all at 48 papers),
-  and joint swelling has none. The 9 G3.10b links still search with Sonnet's queries: let Opus write new ones
-  (`--searcher-model opus --keep-earlier`, a new query set means new papers) and try review-aimed queries. CRP's and
-  ESR's quotes say IL-6 drives the acute-phase response: a link from JAK/STAT (step 8) to ESR, as for CRP, may fit the
-  papers better than cytokine production. Commands: `docs/g3-joins.md`, "G3.10d". Up to 7 symptoms.
+- **G3.10h Rheumatoid arthritis: the 4 symptoms still one paper short** (bulk, small; from G3.10f, PR 100). Joint
+  swelling, raised ESR, limitation of joint mobility, subcutaneous nodule: each has 1 sound paper after 48 papers of
+  any kind (G3.10d) and 50 reviews (G3.10f). Reviews gave little (28 quotes from about 380). Try a second step where
+  the quotes point: ESR from JAK/STAT found nothing, so ESR's papers name IL-6 as a cytokine; limited mobility may fit
+  synovial hyperplasia (pain and effusion) as well as destruction; nodules may fit the autoimmune response (immune
+  complexes, T cells). Or read primary papers past 48. `docs/g3-joins.md`, "G3.10f". Up to 4 symptoms.
 - **G3.10e Rheumatoid arthritis: the 11 symptoms that need no step link** (deep, small; from G3.10b). 8 Felty
   infections (recurrent infections, pneumonia, sinusitis, ...) follow from the low neutrophil count (joined since G3.10d): write
   symptom-to-symptom links *neutropenia raises infection* chained on the B cell link, as G3.13 chains motor signs.
@@ -352,9 +351,8 @@ Days 10 to 14:
   IL-6 acting on the spinal cord). Read both to 48 papers (Opus
   extractor, batches of 2). PADI2 (G3.8c, one paper short) is the only gene whose chain runs through step links
   (mucosa, hypercitrullination, NETs or B cells): one more PADI2 paper gives the first gene chained through a step
-  link. Steps 8, 9, 14 and 16 still need a symptom link (JAK/STAT raises CRP is G3.10b's, unjoined; NF-kB has none).
-  Steps 7 and 15 (destruction, cellular heterogeneity) join free when a destruction symptom joins (G3.10f's abnormal
-  joint morphology or limited mobility): rerun `render_step_chains.py` after it (`docs/g3-joins.md`, "G3.10c").
+  link (G3.10f made EOMES the first, through cellular heterogeneity and destruction). Steps 9, 14 and 16 still need a
+  symptom link (NF-kB has none); steps 7, 8 and 15 joined in G3.10f. Rerun `render_step_chains.py` after any join.
 - **C14 One chain renderer for skeleton diseases** (code, small; from G3.10c and G3.12d, merged the same hour).
   `skeleton_chains.py` (G3.12d) writes one chain per symptom link from one links file, along the longest stated run;
   `render_step_chains.py` (G3.10c) joins step, symptom and gene links files and writes every path and every suffix,
@@ -537,6 +535,13 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 100 (G3.10f, Opus 5.5): rheumatoid arthritis's symptoms one paper short. **Symptoms 10 to
+  13 of 45 (22.2 to 28.9 percent), steps 9 to 13 of 16 (56.2 to 81.2); genes 16 of 72 (22.2) and treatments 33 of 55
+  (60.0) unchanged; lowest 22.2 percent, now genes alone.** Joined: abnormal joint morphology, raised CRP, synovitis.
+  Rule 4: HPO's two RA references as seeds gave no quote; trial seeds give drug effects the links turn down.
+  Review-only queries (new `query_filter` per link) gave Opus new queries; a second CRP link (cytokine production, 5
+  papers) and JAK/STAT to CRP (2) both pass; JAK/STAT to ESR found none. Opus kept all 10 of Haiku's new sound quotes.
+  EOMES is the first gene chained through a step link at the bar. `docs/g3-joins.md`, "G3.10f".
 - 2026-12-13 pull request 99 (G3.12e, Opus 5.5): **aHUS genes, eculizumab and the other symptoms. Lowest share 0 to
   57.1 percent: symptoms 4 to 12 of 21 (57.1), genes 0 to 6 of 7 (85.7; DGKE's one quote was in macrophages),
   treatment 1 of 1 (100), steps 1 to 8 of 8 (100).** Gene and eculizumab join links as G3.8; 14 new symptom links;

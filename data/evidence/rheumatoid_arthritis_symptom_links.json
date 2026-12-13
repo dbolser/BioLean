@@ -1,5 +1,5 @@
 {
- "_about": "G3.10b: one link per rheumatoid arthritis checklist symptom (HPO term), from the DisMech step that causes it. Hand-written: DisMech's RA file has no step-to-symptom edge (its 32 phenotypes carry free-text notes only, used here as hints) and HPO annotations name no cause. 24 of the 45 counted symptoms have a link; docs/g3-joins.md, 'G3.10b', lists the 21 without one and why. Every join is the statement alone (`lit`): RA's 12 DisMech step-to-step links are unsigned and have no statement yet (G3.10c).",
+ "_about": "G3.10b: one link per rheumatoid arthritis checklist symptom (HPO term), from the DisMech step that causes it. Hand-written: DisMech's RA file has no step-to-symptom edge (its 32 phenotypes carry free-text notes only, used here as hints) and HPO annotations name no cause. 24 of the 45 counted symptoms have a link; docs/g3-joins.md, 'G3.10b', lists the 21 without one and why. Every join is the statement alone (`lit`): RA's 12 DisMech step-to-step links are unsigned and have no statement yet (G3.10c). G3.10f added a second link for two signs (inflammatory cytokine production raises C-reactive protein; JAK/STAT signalling raises the sedimentation rate), read only reviews (`query_filter`) for the 7 links one paper short, and seeds every one of them with HPO's two RA references.",
  "context": "rheumatoid arthritis",
  "lean": {
   "imports": [
@@ -24,7 +24,12 @@
     "text": "synovial hyperplasia raises joint swelling",
     "claim": ".effect s_synovialHyperplasia .pos (.phenotype p_jointSwelling)",
     "entity": "p_jointSwelling"
-   }
+   },
+   "seed_pmids": [
+    "28723028",
+    "27156434"
+   ],
+   "query_filter": "PUB_TYPE:review"
   },
   {
    "id": "S-arthritis",
@@ -58,7 +63,12 @@
     "text": "cartilage and bone destruction raises abnormal joint morphology",
     "claim": ".effect s_cartilageAndBoneDestruction .pos (.phenotype p_jointDeformity)",
     "entity": "p_jointDeformity"
-   }
+   },
+   "seed_pmids": [
+    "28723028",
+    "27156434"
+   ],
+   "query_filter": "PUB_TYPE:review"
   },
   {
    "id": "S-swanNeck",
@@ -177,7 +187,34 @@
     "text": "JAK/STAT signalling raises elevated circulating C-reactive protein",
     "claim": ".effect s_jakSTATSignaling .pos (.phenotype elevatedCRP)",
     "entity": "elevatedCRP"
-   }
+   },
+   "seed_pmids": [
+    "28723028",
+    "27156434"
+   ],
+   "query_filter": "PUB_TYPE:review"
+  },
+  {
+   "id": "S-crpCytokines",
+   "checklist": "symptoms",
+   "item_id": "HP:0011227",
+   "item_label": "Elevated circulating C-reactive protein concentration",
+   "dismech_step": "2",
+   "agent": "Inflammatory Cytokine Production",
+   "effect": "raises",
+   "target": "Elevated circulating C-reactive protein concentration",
+   "meaning": "Inflammatory cytokines, above all IL-6 (with IL-1 and TNF), induce the liver to make C-reactive protein, so cytokine production raises circulating C-reactive protein in rheumatoid arthritis. The quote itself must name inflammatory cytokines (TNF, IL-1, IL-6 or pro-inflammatory cytokines as a group) or their production and C-reactive protein (or the acute-phase response it is part of, with C-reactive protein named), and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "cytokines_crp",
+    "text": "inflammatory cytokine production raises elevated circulating C-reactive protein",
+    "claim": ".effect s_inflammatoryCytokineProduction .pos (.phenotype elevatedCRP)",
+    "entity": "elevatedCRP"
+   },
+   "seed_pmids": [
+    "28723028",
+    "27156434"
+   ],
+   "query_filter": "PUB_TYPE:review"
   },
   {
    "id": "S-acpa",
@@ -279,7 +316,34 @@
     "text": "inflammatory cytokine production raises elevated erythrocyte sedimentation rate",
     "claim": ".effect s_inflammatoryCytokineProduction .pos (.phenotype elevatedESR)",
     "entity": "elevatedESR"
-   }
+   },
+   "seed_pmids": [
+    "28723028",
+    "27156434"
+   ],
+   "query_filter": "PUB_TYPE:review"
+  },
+  {
+   "id": "S-esrJakStat",
+   "checklist": "symptoms",
+   "item_id": "HP:0003565",
+   "item_label": "Elevated erythrocyte sedimentation rate",
+   "dismech_step": "8",
+   "agent": "JAK/STAT Signaling",
+   "effect": "raises",
+   "target": "Elevated erythrocyte sedimentation rate",
+   "meaning": "IL-6 signalling through JAK and STAT3 drives the hepatic acute-phase response (fibrinogen), which raises the erythrocyte sedimentation rate in rheumatoid arthritis. The quote itself must name JAK/STAT signalling (JAK kinases, STAT3, or IL-6 signalling through them, such as IL-6 receptor signalling) and the erythrocyte sedimentation rate (or the acute-phase response with the sedimentation rate named), and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "jakStat_esr",
+    "text": "JAK/STAT signalling raises elevated erythrocyte sedimentation rate",
+    "claim": ".effect s_jakSTATSignaling .pos (.phenotype elevatedESR)",
+    "entity": "elevatedESR"
+   },
+   "seed_pmids": [
+    "28723028",
+    "27156434"
+   ],
+   "query_filter": "PUB_TYPE:review"
   },
   {
    "id": "S-polyarthritis",
@@ -313,7 +377,12 @@
     "text": "the autoimmune response raises synovitis",
     "claim": ".effect s_autoimmuneResponse .pos (.phenotype synovitis)",
     "entity": "synovitis"
-   }
+   },
+   "seed_pmids": [
+    "28723028",
+    "27156434"
+   ],
+   "query_filter": "PUB_TYPE:review"
   },
   {
    "id": "S-ipErosions",
@@ -381,7 +450,12 @@
     "text": "cartilage and bone destruction raises limitation of joint mobility",
     "claim": ".effect s_cartilageAndBoneDestruction .pos (.phenotype limitationOfJointMobility)",
     "entity": "limitationOfJointMobility"
-   }
+   },
+   "seed_pmids": [
+    "28723028",
+    "27156434"
+   ],
+   "query_filter": "PUB_TYPE:review"
   },
   {
    "id": "S-nodule",
@@ -398,7 +472,12 @@
     "text": "B cell and plasma cell responses raises subcutaneous nodules",
     "claim": ".effect s_bCellAndPlasmaCellResponses .pos (.phenotype subcutaneousNodule)",
     "entity": "subcutaneousNodule"
-   }
+   },
+   "seed_pmids": [
+    "28723028",
+    "27156434"
+   ],
+   "query_filter": "PUB_TYPE:review"
   },
   {
    "id": "S-neutropenia",
