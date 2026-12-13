@@ -1,0 +1,785 @@
+slug	gene	hgnc_id	score	linked	any_curated_process	curated	iea	broad	reactome	reactome_up	gocam	gocam_paper	gocam_near	steps
+parkinsons	PRKN	HGNC:8607	0.9430	yes	yes	yes	yes	yes	yes	yes	no	no	yes	curated:2,4,5,6,7,13,14,18,20,23,25,27; iea:2,4,5,6,7,13,14,18,20,21,23,25,27,28; broad:2,4,5,6,7,13,14,18,20,23,25,27,31; reactome:13,14; reactome_up:5,13,14; gocam_near:5,13,14
+parkinsons	PINK1	HGNC:14581	0.9409	yes	yes	yes	yes	yes	yes	yes	yes	yes	yes	curated:5,6,7,13,14,25; iea:5,6,7,13,14,25; broad:5,6,7,13,14,25,31; reactome:13,14; reactome_up:5,13,14; gocam:5,13,14; gocam_paper:5,13,14; gocam_near:5,13,14
+parkinsons	ATP13A2	HGNC:30213	0.9362	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,6,13,14,26,29; iea:5,6,13,14,26,29; broad:5,6,13,14,25,26,29,31
+parkinsons	LRRK2	HGNC:18618	0.9265	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,6,7,13,14,21,25,27,28; iea:5,6,7,8,13,14,21,25,27,28; broad:5,6,7,13,14,21,25,27,28,31
+parkinsons	SNCA	HGNC:11138	0.9228	yes	yes	yes	yes	yes	no	no	no	no	no	curated:1,2,5,8,13,14,25,26,28; iea:1,2,5,8,13,14,25,26,28; broad:1,2,5,8,13,14,17,25,26,28,31
+parkinsons	DDOST	HGNC:2728	0.9223	no	yes	no	no	yes	no	no	no	no	no	broad:31
+parkinsons	PARK7	HGNC:16369	0.8971	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:1,5,6,13,14,25,27; iea:1,5,6,13,14,25,27,28; broad:1,5,6,13,14,17,25,27,31; reactome:13,14; reactome_up:13,14
+parkinsons	GBA1	HGNC:4177	0.8945	yes	yes	yes	yes	yes	no	no	no	no	no	curated:7,8,13,14; iea:7,8,13,14; broad:7,8,13,14,17,31
+parkinsons	TMEM175	HGNC:28709	0.8835	no	yes	no	no	no	no	no	no	no	no	
+parkinsons	PLA2G6	HGNC:9039	0.8825	yes	yes	no	no	yes	no	no	no	no	no	broad:14,31
+parkinsons	FBXO7	HGNC:13586	0.8789	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,13,14; iea:5,13,14; broad:5,13,14,31
+parkinsons	SH3GL2	HGNC:10831	0.8758	no	yes	yes	yes	yes	no	no	no	no	no	curated:7,28,30; iea:7,28,30; broad:7,14,28,30,31
+parkinsons	STK39	HGNC:17717	0.8675	no	yes	yes	yes	yes	no	no	no	no	no	curated:7; iea:7; broad:7,31
+parkinsons	PACRG	HGNC:19152	0.8504	no	yes	no	no	no	no	no	no	no	no	
+parkinsons	BST1	HGNC:1118	0.8394	no	yes	yes	yes	yes	no	no	no	no	no	curated:5,25; iea:5,25; broad:5,17,25,31
+parkinsons	ENSG00000288636		0.8378	no	no	no	no	no	no	no	no	no	no	
+parkinsons	DNAJC6	HGNC:15469	0.8261	yes	yes	yes	yes	yes	no	no	no	no	no	curated:28; iea:28; broad:14,28
+parkinsons	RIT2	HGNC:10017	0.8242	no	yes	yes	yes	yes	no	no	no	no	no	curated:7; iea:7; broad:7,14
+parkinsons	VPS13C	HGNC:23594	0.8183	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,6,13,14; iea:5,6,13,14; broad:5,6,13,14,31
+parkinsons	ITPKB	HGNC:6179	0.8177	no	yes	no	no	yes	no	no	no	no	no	broad:31
+parkinsons	HIP1R	HGNC:18415	0.8108	no	yes	yes	yes	yes	no	no	no	no	no	curated:5,6; iea:5,6; broad:5,6,14
+parkinsons	NR4A2	HGNC:7981	0.7733	no	yes	no	no	yes	no	no	no	no	no	broad:31
+parkinsons	IGSF9B	HGNC:32326	0.7705	no	no	no	no	no	no	no	no	no	no	
+parkinsons	CHCHD2	HGNC:21645	0.7647	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:5,6; iea:5,6; broad:5,6,25,31; reactome:5,6; reactome_up:5,6
+parkinsons	GAK	HGNC:4113	0.7617	no	yes	yes	yes	yes	no	no	no	no	no	curated:28; iea:28; broad:14,28,31
+parkinsons	SIPA1L2	HGNC:23800	0.7614	no	no	no	no	no	no	no	no	no	no	
+parkinsons	TMEM163	HGNC:25380	0.7589	no	yes	no	no	no	no	no	no	no	no	
+parkinsons	SLC2A13	HGNC:15956	0.7532	no	yes	no	no	yes	no	no	no	no	no	broad:31
+parkinsons	APOE	HGNC:613	0.7479	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,7,18,20,23,30; iea:4,7,18,20,23,30; broad:4,7,14,17,18,20,23,25,30,31
+parkinsons	GPNMB	HGNC:4462	0.7449	no	yes	yes	yes	yes	no	no	no	no	no	curated:7; iea:7,8; broad:7,31
+parkinsons	VPS35	HGNC:13487	0.7436	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,6,13,14; iea:1,5,6,13,14; broad:5,6,13,14,17,31
+parkinsons	CTSB	HGNC:2527	0.7358	no	yes	no	no	yes	no	no	no	no	no	broad:31
+parkinsons	CD38	HGNC:1667	0.7289	no	yes	no	no	yes	no	no	no	no	yes	broad:31; gocam_near:7
+parkinsons	FLG	HGNC:3748	0.7278	no	yes	no	no	no	no	no	no	no	no	
+parkinsons	MAPT	HGNC:6893	0.7234	yes	yes	yes	yes	yes	no	no	no	no	no	curated:4,5,6,8,9,13,14,18,20,23,25; iea:4,5,6,8,9,13,14,18,20,23,25; broad:4,5,6,8,9,13,14,17,18,20,23,25,31
+parkinsons	HRNR	HGNC:20846	0.7141	no	yes	no	no	no	no	no	no	no	no	
+parkinsons	FYN	HGNC:4037	0.7132	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:5,25,26; iea:5,25,26; broad:5,14,17,25,26,31; reactome:7; reactome_up:7
+parkinsons	RAB29	HGNC:9789	0.7083	no	yes	yes	yes	yes	no	no	no	no	no	curated:5,6; iea:5,6; broad:5,6,14,31
+parkinsons	SYNJ1	HGNC:11503		yes	yes	yes	yes	yes	no	no	no	no	no	curated:28; iea:28; broad:14,28,31
+alzheimers	PSEN1	HGNC:9508	0.9545	no	yes	yes	yes	yes	no	no	yes	yes	yes	curated:1,5,12,13,15,20; iea:1,5,12,13,15,20; broad:1,5,12,13,15,17,20; gocam:1,15; gocam_paper:1,15; gocam_near:1,15
+alzheimers	CR1	HGNC:2334	0.9332	no	yes	yes	yes	yes	yes	yes	no	no	yes	curated:5,14,18; iea:5,14,18; broad:5,14,18; reactome:18; reactome_up:18; gocam_near:18
+alzheimers	APP	HGNC:620	0.9271	no	yes	yes	yes	yes	yes	yes	no	no	yes	curated:1,3,5,8,9,12,13,14,15,16,20; iea:1,3,5,8,9,12,13,14,15,16,20; broad:1,3,5,8,9,10,12,13,14,15,16,17,19,20; reactome:1,12,20; reactome_up:1,12,20; gocam_near:1,15,16
+alzheimers	TREM2	HGNC:17761	0.9181	no	yes	yes	yes	yes	no	no	yes	yes	yes	curated:1,5,8,9,10,12,13,18,20,25; iea:1,5,8,9,10,12,13,18,20,25; broad:1,5,8,9,10,12,13,17,18,19,20,25; gocam:8,9; gocam_paper:8,9; gocam_near:8,9
+alzheimers	APOE	HGNC:613	0.9115	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:1,2,3,8,9,12,15,16,20,23; iea:1,2,3,8,9,12,15,16,20,23; broad:1,2,3,6,8,9,10,12,15,16,19,20,23; reactome:1,12,20; reactome_up:1,12,20
+alzheimers	PSEN2	HGNC:9509	0.9106	no	yes	yes	yes	yes	no	no	no	no	no	curated:1,15; iea:1,15; broad:1,15
+alzheimers	PLCG2	HGNC:9066	0.9090	no	yes	yes	yes	yes	no	yes	no	no	no	curated:1,5,6,13,18,25; iea:1,5,6,13,18,25; broad:1,5,6,13,18,19,25; reactome_up:5,18,25
+alzheimers	APOC1	HGNC:607	0.8978	no	yes	no	no	yes	no	no	no	no	no	broad:19
+alzheimers	MS4A6A	HGNC:13375	0.8939	no	yes	no	no	no	no	no	no	no	no	
+alzheimers	APH1B	HGNC:24080	0.8918	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:1,15; iea:1,15; broad:1,15; reactome:1,12,20; reactome_up:1,12,20
+alzheimers	ACE	HGNC:2707	0.8880	no	yes	yes	yes	yes	no	no	no	no	no	curated:3; iea:3; broad:3
+alzheimers	ABI3	HGNC:29859	0.8673	no	yes	yes	yes	yes	no	no	no	no	no	curated:22; iea:22; broad:22
+alzheimers	MME	HGNC:7154	0.8673	no	yes	yes	yes	yes	no	no	no	no	no	curated:8,9; iea:3,8,9; broad:8,9
+alzheimers	NCK2	HGNC:7665	0.8639	no	yes	no	no	yes	no	no	no	no	no	broad:17
+alzheimers	CD33	HGNC:1659	0.8624	no	yes	yes	yes	yes	no	no	no	no	no	curated:5,12; iea:5,12; broad:5,12
+alzheimers	ABCA7	HGNC:37	0.8616	no	yes	yes	yes	yes	no	no	no	no	no	curated:1,5,8,9,15,18,25; iea:1,5,8,9,15,18,25; broad:1,5,8,9,15,18,19,25
+alzheimers	BIN1	HGNC:1052	0.8613	no	yes	yes	yes	yes	no	no	no	no	no	curated:1,10,15; iea:1,10,15; broad:1,10,15,17,19
+alzheimers	SHARPIN	HGNC:25321	0.8613	no	yes	no	no	yes	no	no	no	no	no	broad:10
+alzheimers	LIPC	HGNC:6619	0.8610	no	yes	no	no	no	no	no	no	no	no	
+alzheimers	ATP8B4	HGNC:13536	0.8584	no	yes	no	no	no	no	no	no	no	no	
+alzheimers	EPHA1	HGNC:3385	0.8547	no	yes	no	no	no	no	no	no	no	no	
+alzheimers	CTSB	HGNC:2527	0.8354	no	yes	no	no	yes	no	no	no	no	no	broad:10,17
+alzheimers	H2BC4	HGNC:4757	0.8270	no	no	no	no	no	no	no	no	no	no	
+alzheimers	HFE	HGNC:4886	0.8270	no	yes	yes	yes	yes	no	no	no	no	no	curated:5; iea:5; broad:5,10,19
+alzheimers	GRN	HGNC:4601	0.8170	no	yes	yes	yes	yes	no	no	no	no	no	curated:1,5,10,13,19; iea:1,5,10,13,19; broad:1,5,10,13,17,19
+alzheimers	RASGEF1C	HGNC:27400	0.8164	no	yes	no	no	no	no	no	no	no	no	
+alzheimers	PILRA	HGNC:20396	0.8044	no	yes	no	no	no	no	no	no	no	no	
+alzheimers	PICALM	HGNC:15514	0.8033	no	yes	yes	yes	yes	no	no	no	no	no	curated:1,8,9,15; iea:1,8,9,15; broad:1,8,9,15,19
+alzheimers	MPO	HGNC:7218	0.7998	no	yes	no	no	yes	no	no	no	no	no	broad:6,17
+alzheimers	RBCK1	HGNC:15864	0.7924	no	yes	no	no	yes	no	no	no	no	no	broad:5,10
+alzheimers	LRRC25	HGNC:29806	0.7908	no	no	no	no	no	no	no	no	no	no	
+alzheimers	ADAM10	HGNC:188	0.7887	no	yes	yes	yes	yes	yes	yes	yes	yes	yes	curated:1,5,14,15; iea:1,5,14,15; broad:1,5,14,15; reactome:1,12,20; reactome_up:1,12,20; gocam:1,15; gocam_paper:1,15; gocam_near:1,15
+alzheimers	SORL1	HGNC:11185	0.7885	no	yes	yes	yes	yes	yes	yes	no	no	yes	curated:1,2,5,10,15; iea:1,2,5,10,15; broad:1,2,5,10,15,19; reactome:1,12,20; reactome_up:1,12,20; gocam_near:1,12,15
+alzheimers	PTK2B	HGNC:9612	0.7843	no	yes	yes	yes	yes	no	no	no	no	no	curated:2,3; iea:2,3; broad:2,3,10,17
+alzheimers	IL34	HGNC:28529	0.7765	no	yes	yes	yes	yes	no	no	no	no	no	curated:2; iea:2; broad:2
+alzheimers	CASS4	HGNC:15878	0.7681	no	yes	yes	yes	yes	no	no	no	no	no	curated:2; iea:2; broad:2
+alzheimers	CD2AP	HGNC:14258	0.7652	no	yes	yes	yes	yes	no	no	no	no	no	curated:12; iea:12; broad:12
+alzheimers	RIN3	HGNC:18751	0.7628	no	yes	no	no	yes	no	no	no	no	no	broad:19
+alzheimers	ABCA1	HGNC:29	0.7554	no	yes	yes	yes	yes	no	no	no	no	no	curated:12,23; iea:12,23; broad:12,23
+alzheimers	USP6NL	HGNC:16858	0.7540	no	yes	no	no	no	no	no	no	no	no	
+alzheimers	DOCK4	HGNC:19192	0.7496	no	yes	no	no	no	no	no	no	no	no	
+alzheimers	JAZF1	HGNC:28917	0.7496	no	yes	no	no	no	no	no	no	no	no	
+alzheimers	SLC26A1	HGNC:10993	0.7479	no	yes	no	no	no	no	no	no	no	no	
+alzheimers	CTSH	HGNC:2535	0.7430	no	yes	yes	yes	yes	no	no	no	no	no	curated:14; iea:14; broad:10,14
+alzheimers	TSPAN14	HGNC:23303	0.7414	no	yes	no	no	no	yes	yes	no	no	no	reactome:1,12,20; reactome_up:1,12,20
+alzheimers	CLU	HGNC:2095	0.7280	no	yes	yes	yes	yes	yes	yes	yes	yes	yes	curated:1,2,5,8,9,10,12,13,15,18,20,23; iea:1,2,5,8,9,10,12,13,15,18,20,23; broad:1,2,5,8,9,10,12,13,15,17,18,19,20,23; reactome:18; reactome_up:18; gocam:8,9,18; gocam_paper:8,9,18; gocam_near:8,9,18
+alzheimers	TSPOAP1	HGNC:16831	0.7266	no	yes	yes	yes	yes	no	yes	no	no	no	curated:3; iea:3; broad:3; reactome_up:3
+alzheimers	SIGLEC9	HGNC:10878	0.7204	no	yes	no	no	no	no	no	no	no	no	
+alzheimers	NECTIN2	HGNC:9707	0.7139	no	yes	yes	yes	yes	no	no	no	no	no	curated:14; iea:14; broad:5,14
+alzheimers	RHOH	HGNC:686	0.7075	no	yes	no	no	no	no	no	no	no	no	
+alzheimers	ANO5	HGNC:27337	0.7069	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	FTO	HGNC:24678	0.9800	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CTRB1	HGNC:2521	0.9591	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CTRB2	HGNC:2522	0.9561	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	UBE2E2	HGNC:12478	0.9496	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	HNF1A	HGNC:11621	0.9464	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,12; iea:5,11,12; broad:2,5,12
+type_2_diabetes	JAZF1	HGNC:28917	0.9464	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	APOE	HGNC:613	0.9453	no	yes	no	no	yes	no	no	no	no	no	broad:1,2,7
+type_2_diabetes	RASGRP1	HGNC:9878	0.9305	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	GCK	HGNC:4195	0.9304	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,6,11,12; iea:5,6,11,12; broad:2,5,6,11,12
+type_2_diabetes	KL	HGNC:6344	0.9282	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	WFS1	HGNC:12762	0.9274	yes	yes	yes	yes	yes	no	no	no	no	no	curated:12; iea:12; broad:12
+type_2_diabetes	TFAP2B	HGNC:11743	0.9255	no	yes	yes	yes	yes	no	no	no	no	no	curated:5,11; iea:5,11; broad:2,5,11
+type_2_diabetes	LPL	HGNC:6677	0.9244	yes	yes	yes	yes	yes	no	no	no	no	no	curated:1; iea:1; broad:1
+type_2_diabetes	KCNJ11	HGNC:6257	0.9215	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:5,11; iea:5,11; broad:2,5,11; reactome:5,11; reactome_up:5,11
+type_2_diabetes	RREB1	HGNC:10449	0.9196	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ABCC8	HGNC:59	0.9174	yes	yes	yes	yes	yes	yes	yes	yes	no	yes	curated:5,11; iea:1,5,11,12; broad:2,5,11; reactome:5,11; reactome_up:5,11; gocam:5,11; gocam_near:5,11
+type_2_diabetes	ABO	HGNC:79	0.9158	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	ANKH	HGNC:15492	0.9139	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	TLE1	HGNC:11837	0.9095	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	MTNR1B	HGNC:7464	0.9078	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,11,12; iea:5,11,12; broad:2,5,11,12
+type_2_diabetes	PROX1	HGNC:9459	0.9053	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	HMGA2	HGNC:5009	0.9043	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	DGKB	HGNC:2850	0.9029	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	FGFR4	HGNC:3691	0.9013	yes	yes	yes	yes	yes	no	yes	no	no	no	curated:12; iea:12; broad:12; reactome_up:2,3,4
+type_2_diabetes	GCKR	HGNC:4196	0.8990	yes	yes	yes	yes	yes	no	no	no	no	no	curated:12; iea:12; broad:2,12
+type_2_diabetes	ADCY5	HGNC:236	0.8984	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:5,11,12; iea:5,11,12; broad:2,5,11,12; reactome:5,11; reactome_up:5,11
+type_2_diabetes	PPARG	HGNC:9236	0.8977	yes	yes	yes	yes	yes	no	no	no	no	no	curated:12; iea:12; broad:1,2,12
+type_2_diabetes	SLC2A2	HGNC:11006	0.8938	no	yes	no	yes	no	yes	yes	no	no	no	iea:5,11,12; reactome:5,11; reactome_up:5,11
+type_2_diabetes	FBRSL1	HGNC:29308	0.8934	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	INHBB	HGNC:6067	0.8914	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,11; iea:5,11; broad:2,5,11
+type_2_diabetes	ETV1	HGNC:3490	0.8904	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ENPP1	HGNC:3356	0.8895	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,3,4; iea:2,3,4; broad:2,3,4
+type_2_diabetes	SLC22A3	HGNC:10967	0.8890	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	GPSM1	HGNC:17858	0.8884	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PNPLA3	HGNC:18590	0.8878	yes	yes	yes	yes	yes	no	no	no	no	no	curated:1; iea:1; broad:1
+type_2_diabetes	GRP	HGNC:4605	0.8874	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	SLC12A8	HGNC:15595	0.8849	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	BCL2L11	HGNC:994	0.8829	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	KCNQ1	HGNC:6294	0.8814	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	EYA2	HGNC:3520	0.8797	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ZFHX3	HGNC:777	0.8759	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PRC1	HGNC:9341	0.8734	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	IGF2BP2	HGNC:28867	0.8730	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ST6GAL1	HGNC:10860	0.8726	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	TENT5C	HGNC:24712	0.8717	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	WSCD2	HGNC:29117	0.8710	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	MYO5C	HGNC:7604	0.8686	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	HNF4A	HGNC:5024	0.8656	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,11,12; iea:5,11,12; broad:2,5,11,12
+type_2_diabetes	SLC30A8	HGNC:20303	0.8643	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,11; iea:5,11; broad:2,5,11
+type_2_diabetes	GLIS3	HGNC:28510	0.8628	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	NKX6-3	HGNC:26328	0.8621	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	NFATC2	HGNC:7776	0.8605	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	SPRED2	HGNC:17722	0.8605	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	GP2	HGNC:4441	0.8593	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	NEUROG3	HGNC:13806	0.8579	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PTGFRN	HGNC:9601	0.8567	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CCND1	HGNC:1582	0.8560	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	TRIM66	HGNC:29005	0.8556	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ARAP1	HGNC:16925	0.8548	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	SINHCAF	HGNC:30702	0.8544	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	GIGYF1	HGNC:9126	0.8523	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ZMIZ1	HGNC:16493	0.8508	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	NLGN1	HGNC:14291	0.8493	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	TET2	HGNC:25941	0.8452	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ONECUT1	HGNC:8138	0.8446	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CTBP1	HGNC:2494	0.8405	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	LRMDA	HGNC:23405	0.8397	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	HNF1B	HGNC:11630	0.8392	no	yes	no	yes	no	no	no	no	no	no	iea:5
+type_2_diabetes	HHEX	HGNC:4901	0.8390	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	AUTS2	HGNC:14262	0.8387	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	KLF14	HGNC:23025	0.8383	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CDKN2B	HGNC:1788	0.8380	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	SCTR	HGNC:10608	0.8370	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	GTF2I	HGNC:4659	0.8353	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	TRPS1	HGNC:12340	0.8344	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	HHIP	HGNC:14866	0.8338	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	LONRF1	HGNC:26302	0.8338	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	BEND3	HGNC:23040	0.8332	no	yes	yes	yes	yes	no	no	no	no	no	curated:10; iea:10; broad:10
+type_2_diabetes	KCNK17	HGNC:14465	0.8323	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ACSL1	HGNC:3569	0.8308	yes	yes	yes	yes	yes	no	no	no	no	no	curated:3; iea:3; broad:3
+type_2_diabetes	CPA1	HGNC:2296	0.8304	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	EBF2	HGNC:19090	0.8298	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CDKN1B	HGNC:1785	0.8296	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	JADE2	HGNC:22984	0.8272	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ARID5B	HGNC:17362	0.8255	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	RFX6	HGNC:21478	0.8249	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,11,12; iea:5,11,12; broad:2,5,11,12
+type_2_diabetes	ATP5F1E	HGNC:838	0.8246	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	GNPDA2	HGNC:21526	0.8245	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ITGA1	HGNC:6134	0.8238	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	HDAC9	HGNC:14065	0.8207	no	yes	no	no	yes	no	no	no	no	no	broad:1
+type_2_diabetes	CTTNBP2	HGNC:15679	0.8206	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	TTN	HGNC:12403	0.8194	no	yes	yes	yes	yes	no	no	no	no	no	curated:11; iea:11; broad:11
+type_2_diabetes	TFRC	HGNC:11763	0.8187	no	yes	no	no	yes	no	no	no	no	no	broad:2
+type_2_diabetes	PML	HGNC:9113	0.8179	no	yes	no	no	yes	no	no	no	no	no	broad:7
+type_2_diabetes	ANK1	HGNC:492	0.8164	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	TYK2	HGNC:12440	0.8163	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	MBNL1	HGNC:6923	0.8144	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CEP68	HGNC:29076	0.8140	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	GRID1	HGNC:4575	0.8125	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PCDH17	HGNC:14267	0.8124	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	HIVEP2	HGNC:4921	0.8117	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	NUS1	HGNC:21042	0.8109	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CPNE4	HGNC:2317	0.8107	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PLXND1	HGNC:9107	0.8101	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PAX4	HGNC:8618	0.8098	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PEAK1	HGNC:29431	0.8092	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	RGS17	HGNC:14088	0.8089	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ATXN7	HGNC:10560	0.8076	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	RSPO3	HGNC:20866	0.8076	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	SH2B3	HGNC:29605	0.8055	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	BDNF	HGNC:1033	0.8018	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PDE3A	HGNC:8778	0.8013	yes	yes	yes	yes	yes	no	no	no	no	no	curated:11; iea:11; broad:11
+type_2_diabetes	ZNF257	HGNC:13498	0.8011	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CDKAL1	HGNC:21050	0.7988	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CAMK1D	HGNC:19341	0.7980	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	TCF7L2	HGNC:11641	0.7975	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,6,11,12; iea:5,6,11,12; broad:2,5,6,11,12
+type_2_diabetes	CYTH1	HGNC:9501	0.7960	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PSMD6	HGNC:9564	0.7943	no	yes	no	no	yes	no	no	no	no	no	broad:7
+type_2_diabetes	ACVR1C	HGNC:18123	0.7932	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ETS1	HGNC:3488	0.7914	no	yes	no	no	yes	no	no	no	no	no	broad:1
+type_2_diabetes	CMIP	HGNC:24319	0.7902	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	FBXW7	HGNC:16712	0.7885	yes	yes	yes	yes	yes	no	no	no	no	no	curated:7; iea:7; broad:7
+type_2_diabetes	CCND2	HGNC:1583	0.7882	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	HMG20A	HGNC:5001	0.7881	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	NHSL1	HGNC:21021	0.7880	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	SLC39A11	HGNC:14463	0.7879	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	DNMT3A	HGNC:2978	0.7830	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	BCL2	HGNC:990	0.7808	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	WDR11	HGNC:13831	0.7808	no	yes	no	no	yes	no	no	no	no	no	broad:2
+type_2_diabetes	ZNF236	HGNC:13028	0.7807	no	yes	yes	yes	yes	no	no	no	no	no	curated:12; iea:12; broad:12
+type_2_diabetes	TP53INP1	HGNC:18022	0.7798	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PAM	HGNC:8596	0.7776	no	yes	no	no	yes	no	no	no	no	no	broad:7
+type_2_diabetes	TSPAN8	HGNC:11855	0.7771	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	TSHZ2	HGNC:13010	0.7762	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	LEPR	HGNC:6554	0.7758	yes	yes	yes	yes	yes	no	no	no	no	no	curated:12; iea:12; broad:1,12
+type_2_diabetes	GLP1R	HGNC:4324	0.7751	no	yes	no	no	no	yes	yes	yes	no	yes	reactome:5,11; reactome_up:5,11; gocam:5,11; gocam_near:5,11
+type_2_diabetes	IRS1	HGNC:6125	0.7739	yes	yes	yes	yes	yes	no	yes	yes	yes	yes	curated:2,3,4,5,11,12; iea:2,3,4,5,11,12; broad:2,3,4,5,11,12; reactome_up:2,3,4; gocam:2,3,4,12; gocam_paper:2,3,4,12; gocam_near:2,3,4,12
+type_2_diabetes	LAMA1	HGNC:6481	0.7739	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	MINDY1	HGNC:25648	0.7728	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	PPP3CA	HGNC:9314	0.7721	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	SLC1A2	HGNC:10940	0.7704	no	yes	yes	yes	yes	no	no	no	no	no	curated:10; iea:10; broad:10
+type_2_diabetes	UBE2E3	HGNC:12479	0.7680	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	SLC16A11	HGNC:23093	0.7672	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	MSRA	HGNC:7377	0.7668	no	yes	no	no	yes	no	no	no	no	no	broad:7
+type_2_diabetes	RNF6	HGNC:10069	0.7661	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PCBD1	HGNC:8646	0.7660	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	ARPP21	HGNC:16968	0.7653	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	PGM1	HGNC:8905	0.7640	yes	yes	yes	yes	yes	no	no	no	no	no	curated:6; iea:6; broad:6
+type_2_diabetes	CDH7	HGNC:1766	0.7639	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	FANCL	HGNC:20748	0.7637	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	IL12B	HGNC:5970	0.7636	yes	yes	yes	yes	yes	no	no	no	no	no	curated:1; iea:1; broad:1,2
+type_2_diabetes	MED23	HGNC:2372	0.7627	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CAMK2B	HGNC:1461	0.7618	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	MEF2C	HGNC:6996	0.7594	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CENPW	HGNC:21488	0.7591	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PLEKHA1	HGNC:14335	0.7574	no	yes	no	no	yes	no	no	no	no	no	broad:7
+type_2_diabetes	CDKN1C	HGNC:1786	0.7549	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	KLHL42	HGNC:29252	0.7547	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	MEOX2	HGNC:7014	0.7539	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	RBMS1	HGNC:9907	0.7534	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	VPS13C	HGNC:23594	0.7524	yes	yes	yes	yes	yes	no	no	no	no	no	curated:7; iea:7; broad:7
+type_2_diabetes	VPS33B	HGNC:12712	0.7524	no	yes	no	no	yes	no	no	no	no	no	broad:2
+type_2_diabetes	ZC3H11B	HGNC:25659	0.7515	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	UNC5C	HGNC:12569	0.7513	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	FAIM2	HGNC:17067	0.7500	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ZZEF1	HGNC:29027	0.7496	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	PATJ	HGNC:28881	0.7487	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	UBE3C	HGNC:16803	0.7484	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	JPH1	HGNC:14201	0.7481	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	OLFM4	HGNC:17190	0.7474	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	SNTB1	HGNC:11168	0.7467	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	GPR26	HGNC:4481	0.7449	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	EYA1	HGNC:3519	0.7432	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ZEB2	HGNC:14881	0.7430	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	TCF4	HGNC:11634	0.7423	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	FXYD2	HGNC:4026	0.7418	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	YKT6	HGNC:16959	0.7414	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PDZRN4	HGNC:30552	0.7408	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	PRIM1	HGNC:9369	0.7406	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	SSR1	HGNC:11323	0.7405	no	yes	no	no	yes	no	no	no	no	no	broad:2
+type_2_diabetes	AOAH	HGNC:548	0.7403	no	yes	no	no	yes	no	no	no	no	no	broad:1
+type_2_diabetes	LRFN2	HGNC:21226	0.7392	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	GRB14	HGNC:4565	0.7380	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,3,4; iea:2,3,4; broad:2,3,4
+type_2_diabetes	MPPED2	HGNC:1180	0.7377	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	DMRTA2	HGNC:13908	0.7375	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PPP2R3A	HGNC:9307	0.7375	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	MAGI2	HGNC:18957	0.7373	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PPIP5K2	HGNC:29035	0.7368	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	FGFR3	HGNC:3690	0.7364	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	LRRC74A	HGNC:23346	0.7363	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	NEGR1	HGNC:17302	0.7360	no	yes	no	no	yes	no	no	no	no	no	broad:2
+type_2_diabetes	HEY2	HGNC:4881	0.7356	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	DHFR2	HGNC:27309	0.7349	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ENSG00000293584		0.7339	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	MAML3	HGNC:16272	0.7329	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ERBB4	HGNC:3432	0.7325	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CRHR2	HGNC:2358	0.7317	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	LINGO2	HGNC:21207	0.7312	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	LRRC1	HGNC:14307	0.7306	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	SSPN	HGNC:11322	0.7300	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	IRS2	HGNC:6126	0.7297	yes	yes	yes	yes	yes	no	yes	no	no	no	curated:2,3,4,5,11; iea:2,3,4,5,11,12; broad:2,3,4,5,11; reactome_up:2,3,4
+type_2_diabetes	PELO	HGNC:8829	0.7296	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	VPS53	HGNC:25608	0.7285	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ALDH2	HGNC:404	0.7271	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	CHD1L	HGNC:1916	0.7265	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	MC4R	HGNC:6932	0.7261	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	MYC	HGNC:7553	0.7250	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	MRPS30	HGNC:8769	0.7243	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	ADH1B	HGNC:250	0.7236	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	GALNT3	HGNC:4125	0.7236	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	NYNRIN	HGNC:20165	0.7233	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	IL13	HGNC:5973	0.7229	no	yes	no	no	yes	no	no	no	no	no	broad:1
+type_2_diabetes	TM4SF4	HGNC:11856	0.7209	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	AKAP6	HGNC:376	0.7208	no	yes	yes	yes	yes	no	no	no	no	no	curated:11; iea:11; broad:11
+type_2_diabetes	ADAMTS9	HGNC:13202	0.7204	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	RELN	HGNC:9957	0.7204	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	BEND7	HGNC:23514	0.7171	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	KCNH7	HGNC:18863	0.7167	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	KSR2	HGNC:18610	0.7165	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	JPH2	HGNC:14202	0.7161	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	NKX6-1	HGNC:7839	0.7161	yes	yes	yes	yes	yes	no	no	no	no	no	curated:12; iea:5,11,12; broad:12
+type_2_diabetes	SLC39A10	HGNC:20861	0.7152	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	GRB10	HGNC:4564	0.7140	yes	yes	yes	yes	yes	no	yes	no	no	no	curated:2,3,4; iea:2,3,4; broad:2,3,4; reactome_up:2,3,4
+type_2_diabetes	AKT2	HGNC:392	0.7139	yes	yes	yes	yes	yes	no	yes	no	no	no	curated:2,3,4; iea:2,3,4; broad:2,3,4; reactome_up:2,3,4
+type_2_diabetes	PARP8	HGNC:26124	0.7123	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	BAK1	HGNC:949	0.7118	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	SLCO6A1	HGNC:23613	0.7117	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PTPN22	HGNC:9652	0.7103	yes	yes	yes	yes	yes	no	no	no	no	no	curated:1; iea:1; broad:1
+type_2_diabetes	TSEN15	HGNC:16791	0.7099	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	SLC38A11	HGNC:26836	0.7087	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	IGF1R	HGNC:5465	0.7072	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,3,4,12; iea:2,3,4,12; broad:2,3,4,12
+type_2_diabetes	RAP1GAP	HGNC:9858	0.7067	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	STXBP6	HGNC:19666	0.7051	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PDCD4	HGNC:8763	0.7040	no	yes	no	no	yes	no	no	no	no	no	broad:1
+type_2_diabetes	TMEM18	HGNC:25257	0.7039	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	PIM3	HGNC:19310	0.7033	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5,11,12; iea:5,11,12; broad:2,5,11,12
+type_2_diabetes	WIPI1	HGNC:25471	0.7030	yes	yes	yes	yes	yes	no	no	no	no	no	curated:7; iea:7; broad:7
+type_2_diabetes	INS	HGNC:6081	0.7022	yes	yes	yes	yes	yes	yes	yes	yes	yes	yes	curated:2,3,4,6,12; iea:2,3,4,6,12; broad:1,2,3,4,6,12; reactome:2,3,4,5,11; reactome_up:2,3,4,5,11; gocam:2,3,4,12; gocam_paper:2,3,4,12; gocam_near:2,3,4,5,11,12
+type_2_diabetes	SGIP1	HGNC:25412	0.7017	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	STEAP1	HGNC:11378	0.7013	no	no	no	no	no	no	no	no	no	no	
+type_2_diabetes	TH	HGNC:11782	0.7010	no	yes	no	no	no	no	no	no	no	no	
+type_2_diabetes	HCN1	HGNC:4845	0.7007	no	yes	yes	yes	yes	no	no	no	no	no	curated:10; iea:10; broad:10
+type_2_diabetes	PTEN	HGNC:9588	0.7007	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	SH2B3	HGNC:29605	0.9502	no	yes	no	no	yes	no	no	no	no	no	broad:6
+type_1_diabetes	CTLA4	HGNC:2505	0.9355	no	yes	no	no	yes	no	no	no	no	no	broad:10
+type_1_diabetes	TYK2	HGNC:12440	0.9187	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:5; iea:5; broad:5,6; reactome:5; reactome_up:5
+type_1_diabetes	CTRB1	HGNC:2521	0.9013	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	CTRB2	HGNC:2522	0.8916	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	CTSH	HGNC:2535	0.8895	no	yes	yes	yes	yes	no	no	no	no	no	curated:6; iea:6; broad:4,6
+type_1_diabetes	BACH2	HGNC:14078	0.8825	no	yes	no	no	yes	no	no	no	no	no	broad:4
+type_1_diabetes	IL10	HGNC:5962	0.8737	no	yes	yes	yes	yes	no	no	no	no	no	curated:5,6; iea:5,6; broad:4,5,6,10
+type_1_diabetes	TCF7L2	HGNC:11641	0.8717	no	yes	no	no	yes	no	no	no	no	no	broad:10
+type_1_diabetes	SIRPG	HGNC:15757	0.8654	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	CD226	HGNC:16961	0.8599	no	yes	no	no	yes	no	no	no	no	no	broad:4
+type_1_diabetes	FUT2	HGNC:4013	0.8402	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	SUOX	HGNC:11460	0.8392	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	PTPN2	HGNC:9650	0.8129	no	yes	yes	yes	yes	no	no	no	no	no	curated:5; iea:5; broad:5,6
+type_1_diabetes	IL2RA	HGNC:6008	0.8116	no	yes	no	no	yes	no	no	no	no	no	broad:6,10
+type_1_diabetes	INS	HGNC:6081	0.8065	no	yes	no	no	yes	no	no	no	no	no	broad:10
+type_1_diabetes	PTPN22	HGNC:9652	0.7884	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	ZFP36L1	HGNC:1107	0.7847	no	yes	no	no	yes	no	no	no	no	no	broad:10
+type_1_diabetes	APOBR	HGNC:24087	0.7823	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	HNF1A	HGNC:11621	0.7540	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	GLIS3	HGNC:28510	0.7523	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	FTO	HGNC:24678	0.7514	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	ICOS	HGNC:5351	0.7431	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	UBASH3A	HGNC:12462	0.7382	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	CDKAL1	HGNC:21050	0.7369	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	IFIH1	HGNC:18873	0.7363	no	yes	yes	yes	yes	no	no	yes	yes	yes	curated:3,5; iea:3,5; broad:3,5; gocam:3,5; gocam_paper:3,5; gocam_near:3,5
+type_1_diabetes	KCNQ1	HGNC:6294	0.7296	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	ERBB3	HGNC:3431	0.7273	no	yes	no	no	yes	no	no	no	no	no	broad:10
+type_1_diabetes	PGM1	HGNC:8905	0.7178	no	yes	no	no	no	no	no	no	no	no	
+type_1_diabetes	C1QTNF6	HGNC:14343	0.7093	no	no	no	no	no	no	no	no	no	no	
+type_1_diabetes	GATA3	HGNC:4172	0.7086	no	yes	no	no	yes	no	no	no	no	no	broad:10
+rheumatoid_arthritis	TYK2	HGNC:12440	0.9732	yes	yes	no	no	yes	no	no	no	no	yes	broad:8,9,10; gocam_near:14,15
+rheumatoid_arthritis	CTLA4	HGNC:2505	0.9615	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:14; iea:14; broad:9,10,14; reactome:14; reactome_up:14
+rheumatoid_arthritis	CD40	HGNC:11919	0.9502	no	yes	no	no	yes	no	no	no	no	no	broad:1,8,9,10
+rheumatoid_arthritis	SH2B3	HGNC:29605	0.9419	no	yes	no	no	yes	no	no	no	no	no	broad:8
+rheumatoid_arthritis	IL12B	HGNC:5970	0.9190	yes	yes	yes	yes	yes	no	no	no	no	yes	curated:1,2,5,9,14,15; iea:1,2,5,9,14,15; broad:1,2,5,8,9,10,14,15; gocam_near:14,15
+rheumatoid_arthritis	IL2RA	HGNC:6008	0.9132	no	yes	no	yes	yes	yes	yes	no	no	no	iea:14; broad:8,9,10; reactome:14; reactome_up:14
+rheumatoid_arthritis	IL6R	HGNC:6019	0.8978	yes	yes	yes	yes	yes	no	no	no	no	no	curated:1,2,5,9,14,15; iea:1,2,5,9,14,15; broad:1,2,5,8,9,10,14,15
+rheumatoid_arthritis	SYNGR1	HGNC:11498	0.8923	no	yes	no	no	yes	yes	yes	no	no	no	broad:16; reactome:15; reactome_up:15
+rheumatoid_arthritis	UBASH3A	HGNC:12462	0.8898	no	yes	no	no	yes	no	no	no	no	no	broad:9,10
+rheumatoid_arthritis	RASGRP1	HGNC:9878	0.8857	no	yes	no	yes	yes	no	no	no	no	no	iea:14; broad:9,10
+rheumatoid_arthritis	IRF5	HGNC:6120	0.8832	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,5,9; iea:2,5,9; broad:2,5,8,9,10
+rheumatoid_arthritis	GATA3	HGNC:4172	0.8829	yes	yes	yes	yes	yes	no	yes	no	no	no	curated:2,5,9,14,15; iea:2,5,9,14,15; broad:1,2,5,9,10,14,15; reactome_up:14
+rheumatoid_arthritis	LBH	HGNC:29532	0.8795	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	IL23R	HGNC:19100	0.8768	yes	yes	yes	yes	yes	no	no	no	no	no	curated:1,2,5,9,14,15; iea:1,2,5,9,14,15; broad:1,2,5,8,9,10,14,15
+rheumatoid_arthritis	PADI4	HGNC:18368	0.8726	yes	yes	no	no	yes	no	no	no	no	no	broad:5,14
+rheumatoid_arthritis	TRAF3IP2	HGNC:1343	0.8715	yes	yes	yes	yes	yes	no	no	no	no	no	curated:1,2,5,9; iea:1,2,5,9,14; broad:1,2,5,8,9,10
+rheumatoid_arthritis	SUOX	HGNC:11460	0.8674	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	ARID5B	HGNC:17362	0.8601	no	yes	no	no	yes	no	no	no	no	no	broad:5,14
+rheumatoid_arthritis	NFKBIE	HGNC:7799	0.8562	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	FCRL3	HGNC:18506	0.8536	no	yes	no	no	yes	no	no	no	no	no	broad:9,10
+rheumatoid_arthritis	PLCL2	HGNC:9064	0.8388	no	yes	no	no	yes	no	no	no	no	no	broad:16
+rheumatoid_arthritis	BLK	HGNC:1057	0.8365	no	yes	no	no	yes	no	no	no	no	no	broad:9,10
+rheumatoid_arthritis	STAT4	HGNC:11365	0.8308	yes	yes	yes	yes	yes	yes	yes	no	no	yes	curated:14,15; iea:14,15; broad:8,9,10,14,15; reactome:14,15; reactome_up:14,15; gocam_near:14,15
+rheumatoid_arthritis	CD83	HGNC:1703	0.8259	no	yes	no	no	yes	no	no	no	no	no	broad:9,10
+rheumatoid_arthritis	EOMES	HGNC:3372	0.8254	yes	yes	yes	yes	yes	no	no	no	no	no	curated:14,15; iea:14,15; broad:9,10,14,15
+rheumatoid_arthritis	CCR6	HGNC:1607	0.8219	yes	yes	yes	yes	yes	no	no	no	no	no	curated:14,15; iea:14,15; broad:1,9,10,14,15
+rheumatoid_arthritis	RUNX1	HGNC:10471	0.8177	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:2,5,9,14; iea:2,5,9,14; broad:2,5,9,14; reactome:14,15; reactome_up:14,15
+rheumatoid_arthritis	AFF3	HGNC:6473	0.8116	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	FLT3	HGNC:3765	0.8087	no	yes	no	no	yes	no	no	no	no	no	broad:8
+rheumatoid_arthritis	ITPR3	HGNC:6182	0.8081	no	yes	no	no	no	no	no	no	no	yes	gocam_near:14
+rheumatoid_arthritis	CLNK	HGNC:17438	0.8030	no	yes	yes	yes	yes	no	no	no	no	no	curated:15; iea:2,5,9,15; broad:9,10,15
+rheumatoid_arthritis	PTPN22	HGNC:9652	0.7989	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,5,9,14; iea:2,5,9,14; broad:1,2,5,9,10,14
+rheumatoid_arthritis	MACIR	HGNC:25052	0.7987	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,5,9; iea:2,5,9; broad:1,2,5,9
+rheumatoid_arthritis	BCL2L11	HGNC:994	0.7969	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	B3GNT2	HGNC:15629	0.7948	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	TMEM151B	HGNC:21315	0.7941	no	no	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	BACH2	HGNC:14078	0.7940	yes	yes	no	no	yes	no	no	no	no	no	broad:9,10
+rheumatoid_arthritis	TNFAIP3	HGNC:11896	0.7891	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:2,5,9; iea:2,5,9; broad:1,2,5,8,9,10; reactome:2,5,9; reactome_up:2,5,9
+rheumatoid_arthritis	RAD51B	HGNC:9822	0.7874	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	ANKRD55	HGNC:25681	0.7857	no	no	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	TAGAP	HGNC:15669	0.7837	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	AIRE	HGNC:360	0.7789	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,5,9,14; iea:2,5,9,14; broad:2,5,9,10,14
+rheumatoid_arthritis	PADI2	HGNC:18341	0.7789	yes	yes	no	no	yes	yes	yes	no	no	no	broad:5,8,14; reactome:15; reactome_up:15
+rheumatoid_arthritis	RTKN2	HGNC:19364	0.7777	no	yes	no	no	yes	no	no	no	no	no	broad:9,10
+rheumatoid_arthritis	ICOS	HGNC:5351	0.7756	yes	yes	yes	yes	yes	no	no	yes	yes	yes	curated:14; iea:14; broad:9,10,14; gocam:14; gocam_paper:14; gocam_near:14
+rheumatoid_arthritis	FCGR2A	HGNC:3616	0.7659	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:2,5,9; iea:2,5,9; broad:1,2,5,9,10; reactome:15; reactome_up:15
+rheumatoid_arthritis	SPRED2	HGNC:17722	0.7634	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	IFNGR2	HGNC:5440	0.7580	no	yes	no	no	yes	no	no	no	no	no	broad:8,9,10
+rheumatoid_arthritis	CD226	HGNC:16961	0.7485	no	yes	no	yes	yes	no	no	no	no	no	iea:2,5,9; broad:9,10
+rheumatoid_arthritis	TNFRSF1A	HGNC:11916	0.7470	no	yes	no	no	yes	no	no	no	no	no	broad:1,8
+rheumatoid_arthritis	PTPN2	HGNC:9650	0.7428	yes	yes	yes	yes	yes	no	no	no	no	no	curated:14; iea:14; broad:1,8,9,10,14
+rheumatoid_arthritis	TNIP1	HGNC:16903	0.7398	no	yes	no	no	yes	no	no	no	no	no	broad:1,9,10
+rheumatoid_arthritis	ERAP1	HGNC:18173	0.7389	no	yes	no	no	yes	no	no	no	no	no	broad:9,10
+rheumatoid_arthritis	FAM8A1	HGNC:16372	0.7340	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	ETS1	HGNC:3488	0.7338	yes	yes	no	no	yes	no	yes	no	no	no	broad:1,9,10; reactome_up:14
+rheumatoid_arthritis	IFNAR2	HGNC:5433	0.7311	no	yes	no	no	yes	no	no	no	no	no	broad:8,9,10
+rheumatoid_arthritis	TNFSF4	HGNC:11934	0.7298	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,5,9,14,15; iea:2,5,9,14,15; broad:1,2,5,9,10,14,15
+rheumatoid_arthritis	MMEL1	HGNC:14668	0.7270	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	NRSN1	HGNC:17881	0.7248	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	IL13	HGNC:5973	0.7232	yes	yes	yes	yes	yes	no	yes	no	no	yes	curated:2,5,9; iea:2,5,9; broad:1,2,5,8,9; reactome_up:14; gocam_near:2,5,9
+rheumatoid_arthritis	IRF4	HGNC:6119	0.7175	yes	yes	yes	yes	yes	no	yes	no	no	no	curated:1,2,5,9,14,15; iea:1,2,5,9,14,15; broad:1,2,5,9,10,14,15; reactome_up:14
+rheumatoid_arthritis	IL12RB2	HGNC:5972	0.7159	yes	yes	yes	yes	yes	yes	yes	no	no	yes	curated:2,5,9; iea:2,5,9; broad:2,5,8,9,10; reactome:14,15; reactome_up:14,15; gocam_near:14,15
+rheumatoid_arthritis	NFKBIA	HGNC:7797	0.7134	yes	yes	yes	yes	yes	no	yes	no	no	yes	curated:2,5,9; iea:2,5,9; broad:1,2,5,8,9,10; reactome_up:2,5,9; gocam_near:2,5,9
+rheumatoid_arthritis	C1orf141	HGNC:32044	0.7122	no	no	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	GPR35	HGNC:4492	0.7106	no	yes	no	no	yes	no	no	no	no	no	broad:8
+rheumatoid_arthritis	CCN4	HGNC:12769	0.7081	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,5,9; iea:2,5,9; broad:1,2,5,9
+rheumatoid_arthritis	TNFSF15	HGNC:11931	0.7074	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	CCL21	HGNC:10620	0.7068	no	yes	no	no	yes	no	no	no	no	no	broad:1,8,9,10
+rheumatoid_arthritis	AARS2	HGNC:21022	0.7063	no	yes	no	no	yes	no	no	no	no	no	broad:9,10
+rheumatoid_arthritis	DRC5	HGNC:11693	0.7048	no	yes	no	no	no	no	no	no	no	no	
+rheumatoid_arthritis	REL	HGNC:9954	0.7017	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,5,9; iea:2,5,9; broad:2,5,9,10
+rheumatoid_arthritis	NCF2	HGNC:7661	0.7015	no	yes	no	no	yes	no	no	no	no	no	broad:9,10
+multiple_sclerosis	TNFRSF1A	HGNC:11916	0.8314	no	yes	no	no	yes	no	no	no	no	no	broad:1,4,7,8
+multiple_sclerosis	TNFSF14	HGNC:11930	0.8161	no	yes	yes	yes	yes	no	no	no	no	no	curated:1; iea:1; broad:1,4,7,8
+multiple_sclerosis	IL7R	HGNC:6024	0.8146	no	yes	yes	yes	yes	no	no	no	no	no	curated:1; iea:1; broad:1
+multiple_sclerosis	CD58	HGNC:1688	0.8137	no	yes	no	no	no	no	no	no	no	no	
+multiple_sclerosis	IL2RA	HGNC:6008	0.8098	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:1; iea:1; broad:1; reactome:1; reactome_up:1
+multiple_sclerosis	CD5	HGNC:1685	0.8002	no	yes	yes	yes	yes	no	no	no	no	no	curated:1; iea:1; broad:1
+multiple_sclerosis	CD86	HGNC:1705	0.7999	no	yes	yes	yes	yes	no	yes	yes	yes	yes	curated:1,3; iea:1,3; broad:1,3; reactome_up:1; gocam:1; gocam_paper:1; gocam_near:1
+multiple_sclerosis	CD40	HGNC:11919	0.7958	no	yes	yes	yes	yes	no	no	no	no	no	curated:3; iea:3; broad:1,3,4,7,8
+multiple_sclerosis	CYP24A1	HGNC:2602	0.7937	no	yes	no	no	no	no	no	no	no	no	
+multiple_sclerosis	TAGAP	HGNC:15669	0.7835	no	yes	no	no	no	no	no	no	no	no	
+multiple_sclerosis	RGS1	HGNC:9991	0.7834	no	yes	no	no	no	no	no	no	no	no	
+multiple_sclerosis	IL12A	HGNC:5969	0.7255	no	yes	yes	yes	yes	no	no	no	no	yes	curated:1,3; iea:1,3; broad:1,3; gocam_near:1,5
+multiple_sclerosis	CBLB	HGNC:1542	0.7150	no	yes	yes	yes	yes	no	no	no	no	yes	curated:1; iea:1; broad:1; gocam_near:1
+multiple_sclerosis	BACH2	HGNC:14078	0.7062	no	yes	no	no	no	no	no	no	no	no	
+multiple_sclerosis	GATA3	HGNC:4172	0.7053	no	yes	yes	yes	yes	no	yes	no	no	no	curated:1; iea:1; broad:1,4,7,8; reactome_up:1
+asthma	FLG	HGNC:3748	0.9785	no	yes	no	no	no	no	no	no	no	no	
+asthma	IL7R	HGNC:6024	0.9704	no	yes	no	no	no	no	no	no	no	no	
+asthma	IL13	HGNC:5973	0.9610	yes	yes	yes	yes	yes	no	no	no	no	no	curated:7; iea:7; broad:1,6,7
+asthma	OTULINL	HGNC:25629	0.9587	no	no	no	no	no	no	no	no	no	no	
+asthma	IL4R	HGNC:6015	0.9585	yes	yes	yes	yes	yes	no	no	yes	yes	yes	curated:2; iea:2; broad:2; gocam:2; gocam_paper:2; gocam_near:2
+asthma	TNFRSF8	HGNC:11923	0.9575	no	yes	no	no	no	no	no	no	no	no	
+asthma	BACH2	HGNC:14078	0.9545	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	D2HGDH	HGNC:28358	0.9461	no	yes	no	no	no	no	no	no	no	no	
+asthma	TSLP	HGNC:30743	0.9442	no	yes	no	no	yes	no	no	no	no	yes	broad:1; gocam_near:7
+asthma	IRAG1	HGNC:7237	0.9409	no	no	no	no	no	no	no	no	no	no	
+asthma	IL33R	HGNC:5998	0.9385	no	no	no	no	no	no	no	no	no	no	
+asthma	LPP	HGNC:6679	0.9350	no	yes	no	no	no	no	no	no	no	no	
+asthma	IL33	HGNC:16028	0.9337	yes	yes	yes	yes	yes	no	no	yes	yes	yes	curated:7; iea:2,7; broad:1,6,7; gocam:7; gocam_paper:7; gocam_near:7
+asthma	PRKCQ	HGNC:9410	0.9334	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,9; iea:2,9; broad:2,6,9
+asthma	GATA3	HGNC:4172	0.9282	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,7,8; iea:1,2,7,8; broad:1,2,6,7,8
+asthma	SMAD3	HGNC:6769	0.9246	yes	yes	yes	yes	yes	no	no	no	no	no	curated:7; iea:7; broad:1,6,7
+asthma	NPNT	HGNC:27405	0.9205	no	yes	no	no	no	no	no	no	no	no	
+asthma	TBL1XR1	HGNC:29529	0.9179	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	TLR1	HGNC:11847	0.9168	no	yes	no	no	no	no	no	no	no	no	
+asthma	SUOX	HGNC:11460	0.9165	no	yes	no	no	no	no	no	no	no	no	
+asthma	IL6R	HGNC:6019	0.9156	no	yes	no	no	yes	no	no	no	no	no	broad:1
+asthma	RUNX1	HGNC:10471	0.9140	no	yes	yes	yes	yes	no	no	no	no	no	curated:5; iea:5; broad:5,6
+asthma	JAZF1	HGNC:28917	0.9122	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	TESPA1	HGNC:29109	0.9053	no	yes	no	no	no	no	no	no	no	no	
+asthma	IL21R	HGNC:6006	0.9022	no	yes	no	no	no	no	no	no	no	no	
+asthma	APOE	HGNC:613	0.9009	yes	yes	yes	yes	yes	no	no	no	no	no	curated:7,9; iea:7,9; broad:1,6,7,9
+asthma	IL6	HGNC:6018	0.9006	yes	yes	yes	yes	yes	yes	yes	no	no	yes	curated:2,5,8; iea:2,5,8; broad:1,2,5,6,8; reactome:1,7; reactome_up:1,7; gocam_near:7,8
+asthma	BCL2L11	HGNC:994	0.8852	no	yes	no	no	no	no	no	no	no	no	
+asthma	PTPRC	HGNC:9666	0.8783	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,7,8; iea:2,7,8; broad:1,2,6,7,8
+asthma	PLXNC1	HGNC:9106	0.8730	no	yes	no	no	no	no	no	no	no	no	
+asthma	GNA15	HGNC:4383	0.8611	no	yes	no	no	no	no	no	no	no	no	
+asthma	NRROS	HGNC:24613	0.8592	no	yes	no	no	yes	no	no	no	no	no	broad:1
+asthma	STAT6	HGNC:11368	0.8574	yes	yes	yes	yes	yes	no	no	yes	yes	yes	curated:2; iea:2; broad:2,6; gocam:2; gocam_paper:2; gocam_near:2
+asthma	TNFSF4	HGNC:11934	0.8573	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,8; iea:2,8; broad:1,2,6,8
+asthma	ZNF652	HGNC:29147	0.8572	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	SLC7A10	HGNC:11058	0.8556	no	yes	no	no	no	no	no	no	no	no	
+asthma	ADORA1	HGNC:262	0.8546	yes	yes	yes	yes	yes	no	no	no	no	no	curated:9; iea:7,9; broad:1,9
+asthma	SERPING1	HGNC:1228	0.8529	no	yes	no	no	no	no	no	no	no	no	
+asthma	FTO	HGNC:24678	0.8528	no	yes	no	no	no	no	no	no	no	no	
+asthma	IL2RA	HGNC:6008	0.8524	yes	yes	no	yes	no	no	no	no	no	no	iea:1
+asthma	RAD51B	HGNC:9822	0.8518	no	yes	no	no	no	no	no	no	no	no	
+asthma	WDR36	HGNC:30696	0.8500	no	yes	no	no	no	no	no	no	no	no	
+asthma	SHARPIN	HGNC:25321	0.8493	yes	yes	yes	yes	yes	no	no	no	no	no	curated:7; iea:7; broad:1,7
+asthma	ADAMTSL3	HGNC:14633	0.8473	no	no	no	no	no	no	no	no	no	no	
+asthma	RUNX3	HGNC:10473	0.8472	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	SLC39A8	HGNC:20862	0.8463	yes	yes	yes	yes	yes	no	no	no	no	no	curated:7; iea:7; broad:1,6,7
+asthma	NOD2	HGNC:5331	0.8452	yes	yes	yes	yes	yes	no	no	no	no	yes	curated:2,8; iea:2,8; broad:1,2,6,8; gocam_near:8
+asthma	CDHR3	HGNC:26308	0.8419	yes	yes	no	no	no	no	no	no	no	no	
+asthma	ZNF217	HGNC:13009	0.8374	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	IRF1	HGNC:6116	0.8365	yes	yes	yes	yes	yes	no	no	no	no	no	curated:8; iea:8; broad:6,8
+asthma	ELAVL2	HGNC:3313	0.8348	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	GLIS3	HGNC:28510	0.8309	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	CD247	HGNC:1677	0.8204	no	yes	no	no	no	no	no	no	no	no	
+asthma	CSF2	HGNC:2434	0.8204	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	ITGB8	HGNC:6163	0.8204	no	yes	no	no	no	no	no	no	no	no	
+asthma	GSDMB	HGNC:23690	0.8179	no	yes	no	no	yes	no	no	no	no	no	broad:1
+asthma	LRRC32	HGNC:4161	0.8157	no	yes	no	no	no	no	no	no	no	no	
+asthma	AHI1	HGNC:21575	0.8153	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	FCER1G	HGNC:3611	0.8147	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2; iea:2; broad:2
+asthma	USP8	HGNC:12631	0.8135	no	yes	no	no	no	no	no	no	no	no	
+asthma	TPD52L3	HGNC:23382	0.8108	no	no	no	no	no	no	no	no	no	no	
+asthma	IL18RAP	HGNC:5989	0.8095	no	yes	no	no	yes	no	no	no	no	no	broad:1
+asthma	NFKBIA	HGNC:7797	0.8075	no	yes	no	no	yes	no	no	no	no	yes	broad:1,6; gocam_near:8
+asthma	HHEX	HGNC:4901	0.8074	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	TNFRSF11A	HGNC:11908	0.8054	no	yes	yes	yes	yes	no	no	no	no	no	curated:5; iea:5; broad:1,5
+asthma	IL5	HGNC:6016	0.8030	yes	yes	yes	yes	yes	no	no	yes	yes	yes	curated:2; iea:2; broad:1,2; gocam:2; gocam_paper:2; gocam_near:2
+asthma	GADD45G	HGNC:4097	0.8024	no	yes	no	no	no	no	no	no	no	no	
+asthma	RPS26	HGNC:10414	0.8015	no	yes	no	no	no	no	no	no	no	no	
+asthma	KLF5	HGNC:6349	0.8001	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	ZBTB10	HGNC:30953	0.7983	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	GLB1	HGNC:4298	0.7950	no	yes	no	no	no	no	no	no	no	no	
+asthma	HDAC7	HGNC:14067	0.7923	yes	yes	yes	yes	yes	no	no	no	no	no	curated:6; iea:6; broad:6
+asthma	TSPAN8	HGNC:11855	0.7827	no	no	no	no	no	no	no	no	no	no	
+asthma	IL18R1	HGNC:5988	0.7825	yes	yes	yes	yes	yes	no	no	no	no	no	curated:7; iea:7; broad:1,7
+asthma	IPCEF1	HGNC:21204	0.7821	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	NDFIP1	HGNC:17592	0.7819	no	yes	no	no	no	no	no	no	no	no	
+asthma	TRAF3	HGNC:12033	0.7819	yes	yes	yes	yes	yes	no	no	no	no	yes	curated:8; iea:8; broad:8; gocam_near:8
+asthma	TLR10	HGNC:15634	0.7815	no	yes	no	no	no	no	no	no	no	no	
+asthma	MUC16	HGNC:15582	0.7796	no	yes	no	no	no	no	no	no	no	no	
+asthma	ZPBP2	HGNC:20678	0.7785	no	yes	no	no	no	no	no	no	no	no	
+asthma	SH2B3	HGNC:29605	0.7783	no	yes	no	no	no	no	no	no	no	no	
+asthma	IRF4	HGNC:6119	0.7755	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2; iea:2; broad:2,6
+asthma	IL36R	HGNC:5999	0.7750	no	no	no	no	no	no	no	no	no	no	
+asthma	CD28	HGNC:1653	0.7724	yes	yes	yes	yes	yes	no	yes	no	no	no	curated:2; iea:2; broad:2; reactome_up:8
+asthma	ID4	HGNC:5363	0.7721	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	TGFBR1	HGNC:11772	0.7711	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	SERPINB7	HGNC:13902	0.7706	no	no	no	no	no	no	no	no	no	no	
+asthma	PRR5L	HGNC:25878	0.7664	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	FADS2	HGNC:3575	0.7634	no	yes	no	no	no	no	no	no	no	no	
+asthma	SLC22A5	HGNC:10969	0.7631	no	yes	no	no	no	no	no	no	no	no	
+asthma	CCL20	HGNC:10619	0.7626	no	yes	no	no	yes	no	no	no	no	no	broad:1
+asthma	BLTP1	HGNC:26953	0.7619	no	yes	no	no	no	no	no	no	no	no	
+asthma	TNFAIP8	HGNC:17260	0.7574	no	yes	no	no	no	no	no	no	no	no	
+asthma	RIN3	HGNC:18751	0.7560	no	yes	no	no	no	no	no	no	no	no	
+asthma	ZFP36L1	HGNC:1107	0.7556	no	yes	no	no	no	no	no	no	no	no	
+asthma	SPSB1	HGNC:30628	0.7546	no	yes	no	no	no	no	no	no	no	no	
+asthma	COL16A1	HGNC:2193	0.7511	no	yes	no	no	no	no	no	no	no	no	
+asthma	ALOX15	HGNC:433	0.7502	no	yes	no	no	yes	no	yes	no	no	no	broad:1; reactome_up:7
+asthma	POLI	HGNC:9182	0.7474	no	yes	no	no	no	no	no	no	no	no	
+asthma	TBX21	HGNC:11599	0.7472	yes	yes	yes	yes	yes	no	no	no	no	no	curated:2,7,8; iea:2,7,8; broad:2,6,7,8
+asthma	CYP26B1	HGNC:20581	0.7464	no	yes	no	no	no	no	no	no	no	no	
+asthma	CSF3	HGNC:2438	0.7446	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	RORA	HGNC:10258	0.7426	yes	yes	yes	yes	yes	no	no	no	no	no	curated:7; iea:7; broad:1,6,7
+asthma	ZNF512B	HGNC:29212	0.7375	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	NEK6	HGNC:7749	0.7347	no	yes	no	no	no	no	no	no	no	no	
+asthma	PPARG	HGNC:9236	0.7275	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5; iea:5; broad:1,5,6
+asthma	MECOM	HGNC:3498	0.7274	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	ENSG00000293584		0.7270	no	no	no	no	no	no	no	no	no	no	
+asthma	SEPTIN8	HGNC:16511	0.7243	no	yes	no	no	no	no	no	no	no	no	
+asthma	SLC25A46	HGNC:25198	0.7237	no	yes	no	no	no	no	no	no	no	no	
+asthma	IL2	HGNC:6001	0.7207	yes	yes	yes	yes	yes	no	no	no	no	no	curated:5; iea:5; broad:1,5
+asthma	EXD1	HGNC:28507	0.7181	no	yes	no	no	no	no	no	no	no	no	
+asthma	TCF7	HGNC:11639	0.7177	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	ID2	HGNC:5361	0.7160	no	yes	no	no	yes	no	no	no	no	no	broad:6
+asthma	SIK2	HGNC:21680	0.7158	no	yes	no	no	no	no	no	no	no	no	
+asthma	TPCN2	HGNC:20820	0.7127	yes	yes	yes	yes	yes	no	no	no	no	no	curated:3; iea:3; broad:3
+asthma	GSAP	HGNC:28042	0.7093	no	yes	no	no	no	no	no	no	no	no	
+asthma	TPRG1	HGNC:24759	0.7087	no	no	no	no	no	no	no	no	no	no	
+asthma	HHIP	HGNC:14866	0.7083	no	yes	no	no	no	no	no	no	no	no	
+asthma	NSMCE1	HGNC:29897	0.7070	no	yes	no	no	no	no	no	no	no	no	
+asthma	IP6K3	HGNC:17269	0.7032	no	yes	no	no	no	no	no	no	no	no	
+asthma	TMEM232	HGNC:37270	0.7022	no	yes	no	no	no	no	no	no	no	no	
+asthma	FOXP1	HGNC:3823	0.7021	no	yes	no	no	yes	no	no	no	no	no	broad:1,6
+asthma	IL4	HGNC:6014	0.7014	yes	yes	yes	yes	yes	no	no	yes	yes	yes	curated:2,7,8; iea:2,7,8; broad:1,2,6,7,8; gocam:2; gocam_paper:2; gocam_near:2
+coronary_artery_disease	LDLR	HGNC:6547	0.9844	no	yes	yes	yes	yes	no	no	no	no	no	curated:2; iea:2; broad:2,3
+coronary_artery_disease	SORT1	HGNC:11186	0.9798	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	SH2B3	HGNC:29605	0.9729	no	yes	yes	yes	yes	no	yes	no	no	no	curated:6; iea:6; broad:6; reactome_up:6
+coronary_artery_disease	APOE	HGNC:613	0.9647	no	yes	yes	yes	yes	no	no	no	no	no	curated:1,2,3,6; iea:1,2,3,6; broad:1,2,3,6
+coronary_artery_disease	CELSR2	HGNC:3231	0.9636	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	HNF1A	HGNC:11621	0.9593	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	FES	HGNC:3657	0.9570	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	IL6R	HGNC:6019	0.9551	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,6; iea:4,6; broad:3,4,6
+coronary_artery_disease	APOA5	HGNC:17288	0.9538	no	yes	yes	yes	yes	no	no	no	no	no	curated:2; iea:2; broad:2
+coronary_artery_disease	PCSK9	HGNC:20001	0.9526	no	yes	yes	yes	yes	no	no	no	no	no	curated:2; iea:2; broad:2
+coronary_artery_disease	FN1	HGNC:3778	0.9488	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:6; iea:6; broad:6; reactome:4,5; reactome_up:4,5,6
+coronary_artery_disease	JCAD	HGNC:29283	0.9485	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	FLT1	HGNC:3763	0.9478	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ZC3HC1	HGNC:29913	0.9469	no	no	no	no	no	no	no	no	no	no	
+coronary_artery_disease	FGF5	HGNC:3683	0.9381	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	EDNRA	HGNC:3179	0.9331	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	APOB	HGNC:603	0.9329	no	yes	yes	yes	yes	no	yes	no	no	no	curated:2,3; iea:2,3; broad:2,3; reactome_up:6
+coronary_artery_disease	REST	HGNC:9966	0.9322	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ITGB5	HGNC:6160	0.9317	no	yes	no	no	no	no	yes	no	no	no	reactome_up:4,5
+coronary_artery_disease	ADAMTS7	HGNC:223	0.9291	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,5; iea:4,5; broad:4,5
+coronary_artery_disease	SERPINA1	HGNC:8941	0.9286	no	no	no	no	no	no	yes	no	no	no	reactome_up:6
+coronary_artery_disease	LPA	HGNC:6667	0.9280	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ANGPTL4	HGNC:16039	0.9260	no	yes	no	yes	no	no	no	no	no	no	iea:6
+coronary_artery_disease	TGFB1	HGNC:11766	0.9253	no	yes	yes	yes	yes	no	yes	no	no	no	curated:3,4,5; iea:3,4,5; broad:3,4,5; reactome_up:4,5,6
+coronary_artery_disease	HHIPL1	HGNC:19710	0.9249	no	no	no	no	no	no	no	no	no	no	
+coronary_artery_disease	TNS1	HGNC:11973	0.9173	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	FURIN	HGNC:8568	0.9161	no	yes	yes	yes	yes	no	yes	no	no	no	curated:2,4,5; iea:2,4,5; broad:2,3,4,5; reactome_up:4,5
+coronary_artery_disease	COL4A1	HGNC:2202	0.9154	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,5; iea:4,5; broad:4,5; reactome:4,5; reactome_up:4,5
+coronary_artery_disease	CDH13	HGNC:1753	0.9125	no	yes	yes	yes	yes	no	no	no	no	no	curated:4; iea:4; broad:4
+coronary_artery_disease	SERPINH1	HGNC:1546	0.9120	no	yes	yes	yes	yes	no	yes	no	no	no	curated:4,5; iea:4,5; broad:4,5; reactome_up:4,5
+coronary_artery_disease	SCARB1	HGNC:1664	0.9076	no	yes	yes	yes	yes	no	no	no	no	no	curated:2,3; iea:2,3; broad:2,3
+coronary_artery_disease	SEMA5A	HGNC:10736	0.9073	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ABCG8	HGNC:13887	0.9065	no	yes	yes	yes	yes	no	no	no	no	no	curated:2; iea:2; broad:2
+coronary_artery_disease	FTO	HGNC:24678	0.9064	no	yes	yes	yes	yes	no	no	no	no	no	curated:3; iea:3; broad:3
+coronary_artery_disease	HP	HGNC:5141	0.9032	no	yes	no	no	yes	no	no	no	no	no	broad:3
+coronary_artery_disease	PHACTR1	HGNC:20990	0.9015	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	COL4A2	HGNC:2203	0.9012	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,5; iea:4,5; broad:4,5; reactome:4,5; reactome_up:4,5
+coronary_artery_disease	LIPA	HGNC:6617	0.9008	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	CTAGE1	HGNC:24346	0.8911	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	PROCR	HGNC:9452	0.8879	no	yes	no	no	no	no	yes	no	no	no	reactome_up:6
+coronary_artery_disease	TCF21	HGNC:11632	0.8840	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	LIPC	HGNC:6619	0.8830	no	yes	yes	yes	yes	no	no	no	no	no	curated:2; iea:2; broad:2
+coronary_artery_disease	PLPP3	HGNC:9229	0.8802	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	CDKN2A	HGNC:1787	0.8772	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ARHGAP42	HGNC:26545	0.8745	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	SLC22A1	HGNC:10963	0.8734	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	PRDM16	HGNC:14000	0.8706	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ABO	HGNC:79	0.8694	no	no	no	no	no	no	no	no	no	no	
+coronary_artery_disease	GUCY1A1	HGNC:4685	0.8655	no	yes	no	no	no	no	yes	no	no	no	reactome_up:6
+coronary_artery_disease	PRKCE	HGNC:9401	0.8628	no	yes	no	no	no	no	yes	no	no	no	reactome_up:6
+coronary_artery_disease	LRP6	HGNC:6698	0.8594	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	SLC22A3	HGNC:10967	0.8554	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	FBN2	HGNC:3604	0.8522	no	yes	no	no	no	yes	yes	no	no	no	reactome:4,5; reactome_up:4,5
+coronary_artery_disease	MPDZ	HGNC:7208	0.8515	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ZEB2	HGNC:14881	0.8508	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	TCF7L2	HGNC:11641	0.8501	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	TRIM5	HGNC:16276	0.8485	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	CTRB1	HGNC:2521	0.8474	no	yes	no	no	no	no	yes	no	no	no	reactome_up:4,5
+coronary_artery_disease	MRAS	HGNC:7227	0.8474	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	PECAM1	HGNC:8823	0.8472	no	yes	no	no	no	no	yes	no	no	no	reactome_up:4,5,6
+coronary_artery_disease	FIGN	HGNC:13285	0.8451	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	CDKN2B	HGNC:1788	0.8417	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	LPL	HGNC:6677	0.8405	no	yes	yes	yes	yes	no	no	no	no	no	curated:2,3; iea:2,3; broad:2,3
+coronary_artery_disease	UMPS	HGNC:12563	0.8398	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	HDGFL1	HGNC:21095	0.8379	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ABCG5	HGNC:13886	0.8361	no	yes	yes	yes	yes	no	no	no	no	no	curated:2; iea:2; broad:2
+coronary_artery_disease	DAB2IP	HGNC:17294	0.8355	no	yes	yes	yes	yes	no	no	no	no	yes	curated:3; iea:3; broad:3; gocam_near:3
+coronary_artery_disease	PDE3A	HGNC:8778	0.8345	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	SMAD7	HGNC:6773	0.8343	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	RGL3	HGNC:30282	0.8324	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	C1S	HGNC:1247	0.8306	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	TWIST1	HGNC:12428	0.8271	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	PID1	HGNC:26084	0.8261	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	MEF2A	HGNC:6993	0.8255	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	KCNK5	HGNC:6280	0.8195	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	CDKN1A	HGNC:1784	0.8192	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ABCA1	HGNC:29	0.8167	no	yes	yes	yes	yes	no	no	no	no	no	curated:2,3; iea:2,3; broad:2,3
+coronary_artery_disease	SLC2A12	HGNC:18067	0.8149	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	HMBS	HGNC:4982	0.8131	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	PARP12	HGNC:21919	0.8128	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ATP1B1	HGNC:804	0.8091	no	yes	no	no	no	no	yes	no	no	no	reactome_up:6
+coronary_artery_disease	FOXC1	HGNC:3800	0.8085	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ATP2B1	HGNC:814	0.8082	no	yes	no	no	no	no	yes	no	no	no	reactome_up:6
+coronary_artery_disease	RAB23	HGNC:14263	0.8072	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	TENT5A	HGNC:18345	0.8064	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	HGFAC	HGNC:4894	0.7988	no	yes	yes	yes	yes	no	no	no	no	no	curated:6; iea:6; broad:6
+coronary_artery_disease	PLG	HGNC:9071	0.7985	no	yes	yes	yes	yes	yes	yes	yes	yes	yes	curated:4,5,6; iea:4,5,6; broad:4,5,6; reactome:4,5,6; reactome_up:4,5,6; gocam:4,5; gocam_paper:4,5; gocam_near:4,5
+coronary_artery_disease	PCCB	HGNC:8654	0.7966	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	C1R	HGNC:1246	0.7959	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	TSPAN14	HGNC:23303	0.7958	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	RAPH1	HGNC:14436	0.7941	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	TBX2	HGNC:11597	0.7907	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	CDC123	HGNC:16827	0.7872	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	CTRB2	HGNC:2522	0.7864	no	yes	no	no	no	no	yes	no	no	no	reactome_up:4,5
+coronary_artery_disease	ZNF652	HGNC:29147	0.7864	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	TRIB1	HGNC:16891	0.7828	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	PNPLA3	HGNC:18590	0.7820	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	IGF2R	HGNC:5467	0.7818	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	DOK7	HGNC:26594	0.7808	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	CELA2A	HGNC:24609	0.7789	no	yes	yes	yes	yes	no	no	no	no	no	curated:6; iea:6; broad:6
+coronary_artery_disease	SVEP1	HGNC:15985	0.7779	no	yes	yes	yes	yes	no	no	no	no	no	curated:6; iea:6; broad:6
+coronary_artery_disease	MCF2L	HGNC:14576	0.7777	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	FGD5	HGNC:19117	0.7773	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	FHL1	HGNC:3702	0.7729	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	FER	HGNC:3655	0.7705	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	PPARG	HGNC:9236	0.7696	no	yes	yes	yes	yes	no	no	no	no	no	curated:3,4,5; iea:3,4,5; broad:3,4,5
+coronary_artery_disease	SWAP70	HGNC:17070	0.7693	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	WWP2	HGNC:16804	0.7673	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ADAM19	HGNC:197	0.7670	no	yes	no	no	no	no	yes	no	no	no	reactome_up:4,5
+coronary_artery_disease	AGPAT4	HGNC:20885	0.7656	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	PALLD	HGNC:17068	0.7650	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	HTRA1	HGNC:9476	0.7648	no	yes	no	no	no	yes	yes	no	no	no	reactome:4,5; reactome_up:4,5
+coronary_artery_disease	AFAP1	HGNC:24017	0.7641	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ZFHX3	HGNC:777	0.7626	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	FDX1	HGNC:3638	0.7606	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	TBX5	HGNC:11604	0.7601	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	PHB1	HGNC:8912	0.7596	no	yes	yes	yes	yes	no	no	no	no	no	curated:4; iea:4; broad:4
+coronary_artery_disease	NGF	HGNC:7808	0.7584	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	DCLRE1B	HGNC:17641	0.7578	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	IRS1	HGNC:6125	0.7571	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	GMDS	HGNC:4369	0.7546	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	HPR	HGNC:5156	0.7477	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	PDE5A	HGNC:8784	0.7462	no	yes	no	no	no	no	yes	no	no	no	reactome_up:6
+coronary_artery_disease	DOCK5	HGNC:23476	0.7461	no	yes	no	no	no	no	yes	no	no	no	reactome_up:6
+coronary_artery_disease	SEMA3C	HGNC:10725	0.7454	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	CETP	HGNC:1869	0.7450	no	yes	yes	yes	yes	no	no	no	no	no	curated:2,3; iea:2,3; broad:2,3
+coronary_artery_disease	CYP4V2	HGNC:23198	0.7448	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	IRX1	HGNC:14358	0.7438	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	CCM2	HGNC:21708	0.7436	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	ZNF827	HGNC:27193	0.7430	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	PLEKHG1	HGNC:20884	0.7420	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	STN1	HGNC:26200	0.7409	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	MAP1S	HGNC:15715	0.7384	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	APOC3	HGNC:610	0.7375	no	yes	yes	yes	yes	no	no	no	no	no	curated:2; iea:2; broad:2
+coronary_artery_disease	NAT2	HGNC:7646	0.7361	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	SHROOM3	HGNC:30422	0.7342	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	SOS2	HGNC:11188	0.7316	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	INPP5B	HGNC:6077	0.7279	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	COL6A3	HGNC:2213	0.7274	no	yes	no	no	no	no	yes	no	no	no	reactome_up:4,5
+coronary_artery_disease	SMAD3	HGNC:6769	0.7271	no	yes	yes	yes	yes	no	no	no	no	no	curated:1,4,5; iea:1,4,5; broad:1,3,4,5
+coronary_artery_disease	MTAP	HGNC:7413	0.7269	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	GALNT2	HGNC:4124	0.7252	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	BMPR1B	HGNC:1077	0.7240	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	MAP3K4	HGNC:6856	0.7183	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	LOXL4	HGNC:17171	0.7140	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,5; iea:4,5; broad:4,5; reactome:4,5; reactome_up:4,5
+coronary_artery_disease	ST3GAL4	HGNC:10864	0.7108	no	yes	yes	yes	yes	no	no	no	no	no	curated:6; iea:6; broad:6
+coronary_artery_disease	UBASH3B	HGNC:29884	0.7073	no	yes	yes	yes	yes	no	no	no	no	no	curated:6; iea:6; broad:6
+coronary_artery_disease	BTBD16	HGNC:26340	0.7057	no	no	no	no	no	no	no	no	no	no	
+coronary_artery_disease	YBX3	HGNC:2428	0.7049	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	TBX20	HGNC:11598	0.7036	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	DDI1	HGNC:18961	0.7035	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	GNPDA2	HGNC:21526	0.7016	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	MASP1	HGNC:6901	0.7009	no	yes	no	no	no	no	no	no	no	no	
+coronary_artery_disease	LIPG	HGNC:6623	0.7004	no	yes	yes	yes	yes	no	no	no	no	no	curated:2; iea:2; broad:2
+colorectal_cancer	MSH2	HGNC:7325	0.9752	no	yes	no	no	yes	no	no	no	no	no	broad:13
+colorectal_cancer	MSH6	HGNC:7329	0.9706	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	FBXO11	HGNC:13590	0.9696	no	yes	yes	yes	yes	no	no	no	no	yes	curated:6; iea:6; broad:6; gocam_near:6
+colorectal_cancer	LRRFIP2	HGNC:6703	0.9645	no	no	no	no	no	no	no	no	no	no	
+colorectal_cancer	MLH1	HGNC:7127	0.9485	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	PMS2	HGNC:9122	0.9388	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	SMAD7	HGNC:6773	0.9297	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,6,9; iea:4,6,9; broad:4,5,6,9
+colorectal_cancer	MLH3	HGNC:7128	0.9272	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	TP53	HGNC:11998	0.9197	no	yes	no	no	yes	no	yes	no	no	no	broad:13; reactome_up:11
+colorectal_cancer	APC	HGNC:583	0.9182	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4; iea:4; broad:4,5,6; reactome:4; reactome_up:4
+colorectal_cancer	FGFR3	HGNC:3690	0.9045	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,11; iea:4,11; broad:4,11
+colorectal_cancer	FLCN	HGNC:27310	0.9015	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,11; iea:4,11; broad:4,11
+colorectal_cancer	BMP2	HGNC:1069	0.8933	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,6; iea:4,6; broad:4,5,6
+colorectal_cancer	TMEM238L	HGNC:44356	0.8927	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	ZMIZ1	HGNC:16493	0.8924	no	yes	no	no	yes	no	no	no	no	no	broad:5
+colorectal_cancer	POU5F1B	HGNC:9223	0.8918	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	C11orf65	HGNC:28519	0.8879	no	no	no	no	no	no	no	no	no	no	
+colorectal_cancer	AXIN2	HGNC:904	0.8725	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,6; iea:4,6; broad:4,6; reactome:4; reactome_up:4
+colorectal_cancer	BMP4	HGNC:1071	0.8683	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,8; iea:4,6,8; broad:4,5,8,13
+colorectal_cancer	PTGER4	HGNC:9596	0.8589	no	yes	yes	yes	yes	no	no	no	no	yes	curated:4; iea:4; broad:4,5; gocam_near:4
+colorectal_cancer	SH2B3	HGNC:29605	0.8572	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,11; iea:4,11; broad:4,11
+colorectal_cancer	CHEK2	HGNC:16627	0.8565	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	NRAS	HGNC:7989	0.8548	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4; iea:4; broad:4; reactome:4; reactome_up:4
+colorectal_cancer	EP300	HGNC:3373	0.8518	no	yes	yes	yes	yes	no	yes	no	no	yes	curated:4; iea:4; broad:4; reactome_up:4; gocam_near:9,11
+colorectal_cancer	ATM	HGNC:795	0.8462	no	yes	no	no	yes	no	no	no	no	no	broad:5,6
+colorectal_cancer	KLF5	HGNC:6349	0.8456	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	PALB2	HGNC:26144	0.8384	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	CTNNA1	HGNC:2509	0.8364	no	yes	no	no	yes	no	no	no	no	no	broad:5
+colorectal_cancer	BRCA1	HGNC:1100	0.8290	no	yes	yes	yes	yes	no	no	no	no	no	curated:8; iea:8; broad:8,13
+colorectal_cancer	EPCAM	HGNC:11529	0.8222	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	MUTYH	HGNC:7527	0.8165	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	POLE	HGNC:9177	0.8117	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	CCND2	HGNC:1583	0.8054	no	yes	no	no	yes	no	no	no	no	no	broad:13
+colorectal_cancer	SIL1	HGNC:24624	0.8017	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	MPRIP	HGNC:30321	0.8001	no	no	no	no	no	no	no	no	no	no	
+colorectal_cancer	BRCA2	HGNC:1101	0.7927	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	AMER1	HGNC:26837	0.7713	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4; iea:4; broad:4; reactome:4; reactome_up:4
+colorectal_cancer	BRAF	HGNC:1097	0.7707	no	yes	yes	yes	yes	no	yes	no	no	no	curated:4; iea:4; broad:4,13; reactome_up:4
+colorectal_cancer	CTNNB1	HGNC:2514	0.7703	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,6,8,13; iea:4,6,8,13; broad:4,6,8,13; reactome:4; reactome_up:4
+colorectal_cancer	PREX1	HGNC:32594	0.7663	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	PIK3CA	HGNC:8975	0.7661	no	yes	yes	yes	yes	yes	yes	no	no	yes	curated:11; iea:11; broad:5,11,13; reactome:4,11; reactome_up:4,11; gocam_near:4,11
+colorectal_cancer	POU2AF3	HGNC:26978	0.7594	no	no	no	no	no	no	no	no	no	no	
+colorectal_cancer	TOX2	HGNC:16095	0.7565	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	DUSP10	HGNC:3065	0.7464	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4; iea:4; broad:4,5; reactome:4; reactome_up:4
+colorectal_cancer	DMD	HGNC:2928	0.7447	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	ERBB2	HGNC:3430	0.7447	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,8,11; iea:4,8,11; broad:4,8,11,13; reactome:4,11; reactome_up:4,11
+colorectal_cancer	MT-CO1	HGNC:7419	0.7447	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	SMAD4	HGNC:6770	0.7447	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,6; iea:4,6; broad:4,5,6; reactome:13; reactome_up:13
+colorectal_cancer	TGFBR2	HGNC:11773	0.7433	no	yes	yes	yes	yes	no	no	no	no	no	curated:6,8; iea:6,8; broad:6,8
+colorectal_cancer	PMS1	HGNC:9121	0.7404	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	FGFR2	HGNC:3689	0.7131	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,8; iea:4,6,8; broad:4,8,13
+colorectal_cancer	CLPTM1L	HGNC:24308	0.7069	no	no	no	no	no	no	no	no	no	no	
+colorectal_cancer	SMAD6	HGNC:6772	0.7028	no	yes	no	no	yes	no	no	no	no	no	broad:13
+colorectal_cancer	CHRDL2	HGNC:24168	0.7027	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	POLD1	HGNC:9175		no	yes	no	no	no	no	no	no	no	no	

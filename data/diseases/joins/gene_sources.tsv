@@ -1,0 +1,785 @@
+slug	gene	score	sources	gene_level
+parkinsons	PRKN	0.9430	clingen; europepmc; eva; genomics_england; impc; orphanet; uniprot_literature; uniprot_variants	yes
+parkinsons	PINK1	0.9409	clingen; europepmc; eva; genomics_england; impc; orphanet; uniprot_literature; uniprot_variants	yes
+parkinsons	ATP13A2	0.9362	clingen; europepmc; eva; gene2phenotype; genomics_england; impc; orphanet; uniprot_literature; uniprot_variants	yes
+parkinsons	LRRK2	0.9265	clingen; crispr_screen; europepmc; eva; gene_burden; genomics_england; gwas_credible_sets; impc; orphanet; uniprot_literature; uniprot_variants	yes
+parkinsons	SNCA	0.9228	clingen; clinical_precedence; europepmc; eva; expression_atlas; genomics_england; gwas_credible_sets; orphanet; uniprot_literature; uniprot_variants	yes
+parkinsons	DDOST	0.9223	europepmc; eva	yes
+parkinsons	PARK7	0.8971	clingen; europepmc; eva; genomics_england; impc; orphanet; uniprot_literature; uniprot_variants	yes
+parkinsons	GBA1	0.8945	clingen; europepmc; eva; gene_burden; gwas_credible_sets; uniprot_literature	yes
+parkinsons	TMEM175	0.8835	europepmc; gwas_credible_sets; impc; uniprot_literature	yes
+parkinsons	PLA2G6	0.8825	europepmc; eva; genomics_england; impc; orphanet; uniprot_literature; uniprot_variants	yes
+parkinsons	FBXO7	0.8789	europepmc; eva; genomics_england; orphanet; uniprot_literature; uniprot_variants	yes
+parkinsons	SH3GL2	0.8758	europepmc; expression_atlas; gwas_credible_sets	no
+parkinsons	STK39	0.8675	europepmc; gwas_credible_sets	no
+parkinsons	PACRG	0.8504	europepmc; eva	yes
+parkinsons	BST1	0.8394	europepmc; gwas_credible_sets	no
+parkinsons	ENSG00000288636	0.8378	eva	yes
+parkinsons	DNAJC6	0.8261	europepmc; eva; expression_atlas; genomics_england; orphanet; uniprot_literature; uniprot_variants	yes
+parkinsons	RIT2	0.8242	europepmc; gwas_credible_sets	no
+parkinsons	VPS13C	0.8183	europepmc; eva; genomics_england; gwas_credible_sets; orphanet; uniprot_literature; uniprot_variants	yes
+parkinsons	ITPKB	0.8177	crispr_screen; europepmc; expression_atlas; gwas_credible_sets	no
+parkinsons	HIP1R	0.8108	europepmc; gwas_credible_sets	no
+parkinsons	NR4A2	0.7733	europepmc; eva; expression_atlas; impc	yes
+parkinsons	IGSF9B	0.7705	europepmc; gwas_credible_sets	no
+parkinsons	CHCHD2	0.7647	europepmc; eva; genomics_england; impc	yes
+parkinsons	GAK	0.7617	crispr_screen; europepmc; gwas_credible_sets	no
+parkinsons	SIPA1L2	0.7614	europepmc; expression_atlas; gwas_credible_sets	no
+parkinsons	TMEM163	0.7589	europepmc; gwas_credible_sets	no
+parkinsons	SLC2A13	0.7532	europepmc; expression_atlas; gwas_credible_sets	no
+parkinsons	APOE	0.7479	crispr_screen; europepmc; gwas_credible_sets	no
+parkinsons	GPNMB	0.7449	europepmc; gwas_credible_sets	no
+parkinsons	VPS35	0.7436	clingen; europepmc; eva; genomics_england; orphanet; uniprot_literature; uniprot_variants	yes
+parkinsons	CTSB	0.7358	europepmc; gwas_credible_sets	no
+parkinsons	CD38	0.7289	europepmc; gwas_credible_sets	no
+parkinsons	FLG	0.7278	europepmc; gwas_credible_sets	no
+parkinsons	MAPT	0.7234	europepmc; eva; genomics_england; gwas_credible_sets; impc	yes
+parkinsons	HRNR	0.7141	europepmc; gwas_credible_sets	no
+parkinsons	FYN	0.7132	europepmc; gwas_credible_sets	no
+parkinsons	RAB29	0.7083	europepmc; gwas_credible_sets	no
+parkinsons	SYNJ1		europepmc; eva; expression_atlas; impc; orphanet	yes
+alzheimers	PSEN1	0.9545	clinical_precedence; europepmc; eva; expression_atlas; genomics_england; impc; orphanet; uniprot_literature; uniprot_variants	yes
+alzheimers	CR1	0.9332	europepmc; gwas_credible_sets	no
+alzheimers	APP	0.9271	clinical_precedence; europepmc; eva; genomics_england; gwas_credible_sets; impc; orphanet; reactome; uniprot_literature; uniprot_variants	yes
+alzheimers	TREM2	0.9181	europepmc; gwas_credible_sets; impc	no
+alzheimers	APOE	0.9115	crispr_screen; europepmc; eva; expression_atlas; gwas_credible_sets; impc; uniprot_literature; uniprot_variants	yes
+alzheimers	PSEN2	0.9106	clinical_precedence; europepmc; eva; genomics_england; orphanet; uniprot_literature; uniprot_variants	yes
+alzheimers	PLCG2	0.9090	europepmc; gwas_credible_sets	no
+alzheimers	APOC1	0.8978	europepmc; gwas_credible_sets	no
+alzheimers	MS4A6A	0.8939	europepmc; gwas_credible_sets	no
+alzheimers	APH1B	0.8918	clinical_precedence; europepmc; gwas_credible_sets	no
+alzheimers	ACE	0.8880	clinical_precedence; europepmc; genomics_england; gwas_credible_sets	yes
+alzheimers	ABI3	0.8673	europepmc; gwas_credible_sets	no
+alzheimers	MME	0.8673	europepmc; gwas_credible_sets	no
+alzheimers	NCK2	0.8639	crispr_screen; europepmc; gwas_credible_sets	no
+alzheimers	CD33	0.8624	crispr_screen; europepmc; gwas_credible_sets	no
+alzheimers	ABCA7	0.8616	europepmc; eva; gwas_credible_sets; uniprot_literature; uniprot_variants	yes
+alzheimers	BIN1	0.8613	europepmc; gwas_credible_sets	no
+alzheimers	SHARPIN	0.8613	europepmc; gwas_credible_sets	no
+alzheimers	LIPC	0.8610	europepmc; gwas_credible_sets	no
+alzheimers	ATP8B4	0.8584	europepmc; gwas_credible_sets	no
+alzheimers	EPHA1	0.8547	crispr_screen; europepmc; gwas_credible_sets	no
+alzheimers	CTSB	0.8354	europepmc; gwas_credible_sets	no
+alzheimers	H2BC4	0.8270	eva	yes
+alzheimers	HFE	0.8270	europepmc; eva; genomics_england; impc	yes
+alzheimers	GRN	0.8170	europepmc; eva; gwas_credible_sets; impc	yes
+alzheimers	RASGEF1C	0.8164	europepmc; gwas_credible_sets	no
+alzheimers	PILRA	0.8044	europepmc; gwas_credible_sets	no
+alzheimers	PICALM	0.8033	europepmc; gwas_credible_sets	no
+alzheimers	MPO	0.7998	europepmc; eva	yes
+alzheimers	RBCK1	0.7924	europepmc; gwas_credible_sets	no
+alzheimers	LRRC25	0.7908	europepmc; gwas_credible_sets	no
+alzheimers	ADAM10	0.7887	europepmc; eva; expression_atlas; gwas_credible_sets; uniprot_literature; uniprot_variants	yes
+alzheimers	SORL1	0.7885	europepmc; eva; expression_atlas; gene_burden; genomics_england; gwas_credible_sets; impc; orphanet; uniprot_literature; uniprot_variants	yes
+alzheimers	PTK2B	0.7843	europepmc; gwas_credible_sets	no
+alzheimers	IL34	0.7765	europepmc; gwas_credible_sets	no
+alzheimers	CASS4	0.7681	europepmc; gwas_credible_sets	no
+alzheimers	CD2AP	0.7652	europepmc; gwas_credible_sets	no
+alzheimers	RIN3	0.7628	europepmc; gwas_credible_sets	no
+alzheimers	ABCA1	0.7554	clinical_precedence; europepmc; gwas_credible_sets	no
+alzheimers	USP6NL	0.7540	europepmc; gwas_credible_sets	no
+alzheimers	DOCK4	0.7496	europepmc; gwas_credible_sets	no
+alzheimers	JAZF1	0.7496	crispr_screen; europepmc; expression_atlas; gwas_credible_sets	no
+alzheimers	SLC26A1	0.7479	europepmc; gwas_credible_sets	no
+alzheimers	CTSH	0.7430	crispr_screen; europepmc; expression_atlas; gwas_credible_sets	no
+alzheimers	TSPAN14	0.7414	europepmc; gwas_credible_sets	no
+alzheimers	CLU	0.7280	europepmc; expression_atlas; gwas_credible_sets	no
+alzheimers	TSPOAP1	0.7266	europepmc; gwas_credible_sets	no
+alzheimers	SIGLEC9	0.7204	europepmc; gwas_credible_sets	no
+alzheimers	NECTIN2	0.7139	europepmc; gwas_credible_sets	no
+alzheimers	RHOH	0.7075	europepmc; gwas_credible_sets	no
+alzheimers	ANO5	0.7069	expression_atlas; gwas_credible_sets	no
+type_2_diabetes	FTO	0.9800	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	CTRB1	0.9591	europepmc; gwas_credible_sets	no
+type_2_diabetes	CTRB2	0.9561	europepmc; gwas_credible_sets	no
+type_2_diabetes	UBE2E2	0.9496	europepmc; gwas_credible_sets	no
+type_2_diabetes	HNF1A	0.9464	europepmc; eva; eva_somatic; gene_burden; genomics_england; gwas_credible_sets; impc; orphanet	yes
+type_2_diabetes	JAZF1	0.9464	europepmc; gwas_credible_sets	no
+type_2_diabetes	APOE	0.9453	europepmc; gwas_credible_sets	no
+type_2_diabetes	RASGRP1	0.9305	europepmc; gwas_credible_sets	no
+type_2_diabetes	GCK	0.9304	clinical_precedence; europepmc; eva; gene_burden; genomics_england; gwas_credible_sets; impc; orphanet; uniprot_literature; uniprot_variants	yes
+type_2_diabetes	KL	0.9282	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	WFS1	0.9274	europepmc; eva; genomics_england; gwas_credible_sets; impc	yes
+type_2_diabetes	TFAP2B	0.9255	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	LPL	0.9244	europepmc; gwas_credible_sets	no
+type_2_diabetes	KCNJ11	0.9215	clinical_precedence; europepmc; eva; eva_somatic; genomics_england; gwas_credible_sets; orphanet	yes
+type_2_diabetes	RREB1	0.9196	europepmc; gwas_credible_sets	no
+type_2_diabetes	ABCC8	0.9174	clinical_precedence; europepmc; eva; eva_somatic; genomics_england; gwas_credible_sets; impc; orphanet	yes
+type_2_diabetes	ABO	0.9158	europepmc; gwas_credible_sets	no
+type_2_diabetes	ANKH	0.9139	europepmc; gwas_credible_sets	no
+type_2_diabetes	TLE1	0.9095	europepmc; gwas_credible_sets	no
+type_2_diabetes	MTNR1B	0.9078	clinical_precedence; europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	PROX1	0.9053	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	HMGA2	0.9043	europepmc; gwas_credible_sets	no
+type_2_diabetes	DGKB	0.9029	europepmc; gwas_credible_sets	no
+type_2_diabetes	FGFR4	0.9013	clinical_precedence; europepmc; gwas_credible_sets	no
+type_2_diabetes	GCKR	0.8990	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	ADCY5	0.8984	europepmc; gwas_credible_sets	no
+type_2_diabetes	PPARG	0.8977	clinical_precedence; europepmc; eva; gene_burden; genomics_england; gwas_credible_sets; impc	yes
+type_2_diabetes	SLC2A2	0.8938	europepmc; eva; eva_somatic; expression_atlas; genomics_england; gwas_credible_sets; impc	yes
+type_2_diabetes	FBRSL1	0.8934	europepmc; gwas_credible_sets	no
+type_2_diabetes	INHBB	0.8914	europepmc; gwas_credible_sets	no
+type_2_diabetes	ETV1	0.8904	europepmc; gwas_credible_sets	no
+type_2_diabetes	ENPP1	0.8895	europepmc; eva; eva_somatic; uniprot_literature	yes
+type_2_diabetes	SLC22A3	0.8890	europepmc; gwas_credible_sets	no
+type_2_diabetes	GPSM1	0.8884	europepmc; gwas_credible_sets	no
+type_2_diabetes	PNPLA3	0.8878	europepmc; gwas_credible_sets	no
+type_2_diabetes	GRP	0.8874	europepmc; gwas_credible_sets	no
+type_2_diabetes	SLC12A8	0.8849	europepmc; gwas_credible_sets	no
+type_2_diabetes	BCL2L11	0.8829	europepmc; gwas_credible_sets	no
+type_2_diabetes	KCNQ1	0.8814	europepmc; gwas_credible_sets; uniprot_literature	yes
+type_2_diabetes	EYA2	0.8797	europepmc; gwas_credible_sets	no
+type_2_diabetes	ZFHX3	0.8759	europepmc; gwas_credible_sets	no
+type_2_diabetes	PRC1	0.8734	europepmc; gwas_credible_sets	no
+type_2_diabetes	IGF2BP2	0.8730	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	ST6GAL1	0.8726	europepmc; gwas_credible_sets	no
+type_2_diabetes	TENT5C	0.8717	europepmc; gwas_credible_sets	no
+type_2_diabetes	WSCD2	0.8710	europepmc; gwas_credible_sets	no
+type_2_diabetes	MYO5C	0.8686	europepmc; gwas_credible_sets	no
+type_2_diabetes	HNF4A	0.8656	europepmc; eva; eva_somatic; gene_burden; genomics_england; gwas_credible_sets; impc; orphanet; uniprot_literature; uniprot_variants	yes
+type_2_diabetes	SLC30A8	0.8643	europepmc; eva; gene_burden; gwas_credible_sets; impc	yes
+type_2_diabetes	GLIS3	0.8628	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	NKX6-3	0.8621	europepmc; expression_atlas; gwas_credible_sets	no
+type_2_diabetes	NFATC2	0.8605	europepmc; gwas_credible_sets	no
+type_2_diabetes	SPRED2	0.8605	europepmc; gwas_credible_sets	no
+type_2_diabetes	GP2	0.8593	europepmc; gwas_credible_sets	no
+type_2_diabetes	NEUROG3	0.8579	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	PTGFRN	0.8567	europepmc; gwas_credible_sets	no
+type_2_diabetes	CCND1	0.8560	europepmc; gwas_credible_sets	no
+type_2_diabetes	TRIM66	0.8556	europepmc; gwas_credible_sets	no
+type_2_diabetes	ARAP1	0.8548	europepmc; gwas_credible_sets	no
+type_2_diabetes	SINHCAF	0.8544	europepmc; gwas_credible_sets	no
+type_2_diabetes	GIGYF1	0.8523	europepmc; gene_burden; gwas_credible_sets	yes
+type_2_diabetes	ZMIZ1	0.8508	europepmc; gwas_credible_sets	no
+type_2_diabetes	NLGN1	0.8493	europepmc; gwas_credible_sets	no
+type_2_diabetes	TET2	0.8452	europepmc; gwas_credible_sets	no
+type_2_diabetes	ONECUT1	0.8446	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	CTBP1	0.8405	europepmc; gwas_credible_sets	no
+type_2_diabetes	LRMDA	0.8397	gwas_credible_sets	no
+type_2_diabetes	HNF1B	0.8392	europepmc; eva; genomics_england; gwas_credible_sets; impc; uniprot_literature; uniprot_variants	yes
+type_2_diabetes	HHEX	0.8390	europepmc; gwas_credible_sets	no
+type_2_diabetes	AUTS2	0.8387	europepmc; gwas_credible_sets	no
+type_2_diabetes	KLF14	0.8383	europepmc; gwas_credible_sets	no
+type_2_diabetes	CDKN2B	0.8380	europepmc; gwas_credible_sets	no
+type_2_diabetes	SCTR	0.8370	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	GTF2I	0.8353	europepmc; gwas_credible_sets	no
+type_2_diabetes	TRPS1	0.8344	europepmc; gwas_credible_sets	no
+type_2_diabetes	HHIP	0.8338	europepmc; gwas_credible_sets	no
+type_2_diabetes	LONRF1	0.8338	gwas_credible_sets	no
+type_2_diabetes	BEND3	0.8332	gwas_credible_sets	no
+type_2_diabetes	KCNK17	0.8323	europepmc; gwas_credible_sets	no
+type_2_diabetes	ACSL1	0.8308	europepmc; gwas_credible_sets	no
+type_2_diabetes	CPA1	0.8304	europepmc; gwas_credible_sets	no
+type_2_diabetes	EBF2	0.8298	gwas_credible_sets	no
+type_2_diabetes	CDKN1B	0.8296	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	JADE2	0.8272	gwas_credible_sets	no
+type_2_diabetes	ARID5B	0.8255	europepmc; gwas_credible_sets	no
+type_2_diabetes	RFX6	0.8249	europepmc; gene_burden; gwas_credible_sets	yes
+type_2_diabetes	ATP5F1E	0.8246	europepmc; gwas_credible_sets	no
+type_2_diabetes	GNPDA2	0.8245	europepmc; gwas_credible_sets	no
+type_2_diabetes	ITGA1	0.8238	europepmc; gwas_credible_sets	no
+type_2_diabetes	HDAC9	0.8207	clinical_precedence; europepmc; gwas_credible_sets	no
+type_2_diabetes	CTTNBP2	0.8206	europepmc; gwas_credible_sets	no
+type_2_diabetes	TTN	0.8194	europepmc; gwas_credible_sets	no
+type_2_diabetes	TFRC	0.8187	europepmc; gwas_credible_sets	no
+type_2_diabetes	PML	0.8179	europepmc; gwas_credible_sets	no
+type_2_diabetes	ANK1	0.8164	europepmc; gwas_credible_sets	no
+type_2_diabetes	TYK2	0.8163	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	MBNL1	0.8144	europepmc; gwas_credible_sets	no
+type_2_diabetes	CEP68	0.8140	europepmc; gwas_credible_sets	no
+type_2_diabetes	GRID1	0.8125	gwas_credible_sets	no
+type_2_diabetes	PCDH17	0.8124	gwas_credible_sets	no
+type_2_diabetes	HIVEP2	0.8117	europepmc; gwas_credible_sets	no
+type_2_diabetes	NUS1	0.8109	europepmc; gwas_credible_sets	no
+type_2_diabetes	CPNE4	0.8107	europepmc; gwas_credible_sets	no
+type_2_diabetes	PLXND1	0.8101	europepmc; gwas_credible_sets	no
+type_2_diabetes	PAX4	0.8098	europepmc; eva; gene_burden; genomics_england; gwas_credible_sets; orphanet; uniprot_literature; uniprot_variants	yes
+type_2_diabetes	PEAK1	0.8092	europepmc; gwas_credible_sets	no
+type_2_diabetes	RGS17	0.8089	europepmc; gwas_credible_sets	no
+type_2_diabetes	ATXN7	0.8076	europepmc; gwas_credible_sets	no
+type_2_diabetes	RSPO3	0.8076	europepmc; gwas_credible_sets	no
+type_2_diabetes	SH2B3	0.8055	europepmc; gwas_credible_sets	no
+type_2_diabetes	BDNF	0.8018	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	PDE3A	0.8013	europepmc; gwas_credible_sets	no
+type_2_diabetes	ZNF257	0.8011	europepmc; gwas_credible_sets	no
+type_2_diabetes	CDKAL1	0.7988	europepmc; eva; gwas_credible_sets; impc; uniprot_literature	yes
+type_2_diabetes	CAMK1D	0.7980	europepmc; gwas_credible_sets	no
+type_2_diabetes	TCF7L2	0.7975	europepmc; eva; gwas_credible_sets; impc; uniprot_literature	yes
+type_2_diabetes	CYTH1	0.7960	gwas_credible_sets	no
+type_2_diabetes	PSMD6	0.7943	europepmc; gwas_credible_sets	no
+type_2_diabetes	ACVR1C	0.7932	europepmc; gwas_credible_sets	no
+type_2_diabetes	ETS1	0.7914	europepmc; gwas_credible_sets	no
+type_2_diabetes	CMIP	0.7902	europepmc; gwas_credible_sets	no
+type_2_diabetes	FBXW7	0.7885	europepmc; gwas_credible_sets	no
+type_2_diabetes	CCND2	0.7882	europepmc; gwas_credible_sets	no
+type_2_diabetes	HMG20A	0.7881	europepmc; gwas_credible_sets	no
+type_2_diabetes	NHSL1	0.7880	europepmc; gwas_credible_sets	no
+type_2_diabetes	SLC39A11	0.7879	europepmc; gwas_credible_sets	no
+type_2_diabetes	DNMT3A	0.7830	europepmc; gwas_credible_sets	no
+type_2_diabetes	BCL2	0.7808	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	WDR11	0.7808	europepmc; gwas_credible_sets	no
+type_2_diabetes	ZNF236	0.7807	europepmc; gwas_credible_sets	no
+type_2_diabetes	TP53INP1	0.7798	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	PAM	0.7776	europepmc; gene_burden; gwas_credible_sets	yes
+type_2_diabetes	TSPAN8	0.7771	europepmc; gwas_credible_sets	no
+type_2_diabetes	TSHZ2	0.7762	europepmc; gwas_credible_sets	no
+type_2_diabetes	LEPR	0.7758	clinical_precedence; europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	GLP1R	0.7751	clinical_precedence; europepmc; eva; gwas_credible_sets; impc	yes
+type_2_diabetes	IRS1	0.7739	europepmc; eva; gwas_credible_sets; impc; uniprot_literature; uniprot_variants	yes
+type_2_diabetes	LAMA1	0.7739	europepmc; gwas_credible_sets	no
+type_2_diabetes	MINDY1	0.7728	europepmc; gwas_credible_sets	no
+type_2_diabetes	PPP3CA	0.7721	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	SLC1A2	0.7704	europepmc; gwas_credible_sets	no
+type_2_diabetes	UBE2E3	0.7680	europepmc; gwas_credible_sets	no
+type_2_diabetes	SLC16A11	0.7672	europepmc; gwas_credible_sets; uniprot_literature	yes
+type_2_diabetes	MSRA	0.7668	europepmc; gwas_credible_sets	no
+type_2_diabetes	RNF6	0.7661	europepmc; gwas_credible_sets	no
+type_2_diabetes	PCBD1	0.7660	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	ARPP21	0.7653	gwas_credible_sets	no
+type_2_diabetes	PGM1	0.7640	europepmc; gwas_credible_sets	no
+type_2_diabetes	CDH7	0.7639	gwas_credible_sets	no
+type_2_diabetes	FANCL	0.7637	europepmc; gwas_credible_sets	no
+type_2_diabetes	IL12B	0.7636	europepmc; gwas_credible_sets	no
+type_2_diabetes	MED23	0.7627	europepmc; gwas_credible_sets	no
+type_2_diabetes	CAMK2B	0.7618	europepmc; gwas_credible_sets	no
+type_2_diabetes	MEF2C	0.7594	europepmc; gwas_credible_sets	no
+type_2_diabetes	CENPW	0.7591	europepmc; gwas_credible_sets	no
+type_2_diabetes	PLEKHA1	0.7574	europepmc; gwas_credible_sets	no
+type_2_diabetes	CDKN1C	0.7549	europepmc; gwas_credible_sets	no
+type_2_diabetes	KLHL42	0.7547	europepmc; gwas_credible_sets	no
+type_2_diabetes	MEOX2	0.7539	europepmc; gwas_credible_sets	no
+type_2_diabetes	RBMS1	0.7534	europepmc; gwas_credible_sets	no
+type_2_diabetes	VPS13C	0.7524	europepmc; gwas_credible_sets	no
+type_2_diabetes	VPS33B	0.7524	europepmc; gwas_credible_sets	no
+type_2_diabetes	ZC3H11B	0.7515	gwas_credible_sets	no
+type_2_diabetes	UNC5C	0.7513	gwas_credible_sets	no
+type_2_diabetes	FAIM2	0.7500	europepmc; gwas_credible_sets	no
+type_2_diabetes	ZZEF1	0.7496	europepmc; gwas_credible_sets	no
+type_2_diabetes	PATJ	0.7487	europepmc; gwas_credible_sets	no
+type_2_diabetes	UBE3C	0.7484	europepmc; gwas_credible_sets	no
+type_2_diabetes	JPH1	0.7481	gwas_credible_sets	no
+type_2_diabetes	OLFM4	0.7474	europepmc; expression_atlas; gwas_credible_sets	no
+type_2_diabetes	SNTB1	0.7467	gwas_credible_sets	no
+type_2_diabetes	GPR26	0.7449	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	EYA1	0.7432	gwas_credible_sets	no
+type_2_diabetes	ZEB2	0.7430	europepmc; gwas_credible_sets	no
+type_2_diabetes	TCF4	0.7423	europepmc; gwas_credible_sets	no
+type_2_diabetes	FXYD2	0.7418	clinical_precedence; europepmc; gwas_credible_sets	no
+type_2_diabetes	YKT6	0.7414	gwas_credible_sets	no
+type_2_diabetes	PDZRN4	0.7408	gwas_credible_sets	no
+type_2_diabetes	PRIM1	0.7406	europepmc; gwas_credible_sets	no
+type_2_diabetes	SSR1	0.7405	europepmc; gwas_credible_sets	no
+type_2_diabetes	AOAH	0.7403	gwas_credible_sets	no
+type_2_diabetes	LRFN2	0.7392	europepmc; gwas_credible_sets	no
+type_2_diabetes	GRB14	0.7380	europepmc; gene_burden; gwas_credible_sets	yes
+type_2_diabetes	MPPED2	0.7377	europepmc; gwas_credible_sets	no
+type_2_diabetes	DMRTA2	0.7375	gwas_credible_sets	no
+type_2_diabetes	PPP2R3A	0.7375	europepmc; gwas_credible_sets	no
+type_2_diabetes	MAGI2	0.7373	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	PPIP5K2	0.7368	europepmc; gwas_credible_sets	no
+type_2_diabetes	FGFR3	0.7364	europepmc; gwas_credible_sets	no
+type_2_diabetes	LRRC74A	0.7363	gwas_credible_sets	no
+type_2_diabetes	NEGR1	0.7360	europepmc; gwas_credible_sets	no
+type_2_diabetes	HEY2	0.7356	europepmc; gwas_credible_sets	no
+type_2_diabetes	DHFR2	0.7349	europepmc; gwas_credible_sets	no
+type_2_diabetes	ENSG00000293584	0.7339	gwas_credible_sets	no
+type_2_diabetes	MAML3	0.7329	europepmc; gwas_credible_sets	no
+type_2_diabetes	ERBB4	0.7325	europepmc; gwas_credible_sets	no
+type_2_diabetes	CRHR2	0.7317	europepmc; gwas_credible_sets	no
+type_2_diabetes	LINGO2	0.7312	europepmc; gwas_credible_sets	no
+type_2_diabetes	LRRC1	0.7306	gwas_credible_sets	no
+type_2_diabetes	SSPN	0.7300	europepmc; gwas_credible_sets	no
+type_2_diabetes	IRS2	0.7297	europepmc; eva; gene_burden; gwas_credible_sets; impc	yes
+type_2_diabetes	PELO	0.7296	europepmc; gwas_credible_sets	no
+type_2_diabetes	VPS53	0.7285	europepmc; gwas_credible_sets	no
+type_2_diabetes	ALDH2	0.7271	europepmc; gwas_credible_sets	no
+type_2_diabetes	CHD1L	0.7265	europepmc; gwas_credible_sets	no
+type_2_diabetes	MC4R	0.7261	europepmc; gwas_credible_sets; impc	no
+type_2_diabetes	MYC	0.7250	europepmc; gwas_credible_sets	no
+type_2_diabetes	MRPS30	0.7243	europepmc; gwas_credible_sets	no
+type_2_diabetes	ADH1B	0.7236	europepmc; gwas_credible_sets	no
+type_2_diabetes	GALNT3	0.7236	europepmc; gwas_credible_sets	no
+type_2_diabetes	NYNRIN	0.7233	gwas_credible_sets	no
+type_2_diabetes	IL13	0.7229	europepmc; gwas_credible_sets	no
+type_2_diabetes	TM4SF4	0.7209	europepmc; gwas_credible_sets	no
+type_2_diabetes	AKAP6	0.7208	europepmc; gwas_credible_sets	no
+type_2_diabetes	ADAMTS9	0.7204	europepmc; gene_burden; gwas_credible_sets	yes
+type_2_diabetes	RELN	0.7204	europepmc; gwas_credible_sets	no
+type_2_diabetes	BEND7	0.7171	europepmc; gwas_credible_sets	no
+type_2_diabetes	KCNH7	0.7167	gwas_credible_sets	no
+type_2_diabetes	KSR2	0.7165	europepmc; eva; gwas_credible_sets	yes
+type_2_diabetes	JPH2	0.7161	europepmc; gwas_credible_sets	no
+type_2_diabetes	NKX6-1	0.7161	europepmc; gwas_credible_sets	no
+type_2_diabetes	SLC39A10	0.7152	gwas_credible_sets	no
+type_2_diabetes	GRB10	0.7140	europepmc; gwas_credible_sets	no
+type_2_diabetes	AKT2	0.7139	europepmc; eva; genomics_england; gwas_credible_sets; impc; uniprot_literature	yes
+type_2_diabetes	PARP8	0.7123	gwas_credible_sets	no
+type_2_diabetes	BAK1	0.7118	europepmc; gwas_credible_sets	no
+type_2_diabetes	SLCO6A1	0.7117	gwas_credible_sets	no
+type_2_diabetes	PTPN22	0.7103	europepmc; gwas_credible_sets	no
+type_2_diabetes	TSEN15	0.7099	gwas_credible_sets	no
+type_2_diabetes	SLC38A11	0.7087	europepmc; gwas_credible_sets	no
+type_2_diabetes	IGF1R	0.7072	clinical_precedence; europepmc; gwas_credible_sets	no
+type_2_diabetes	RAP1GAP	0.7067	gwas_credible_sets	no
+type_2_diabetes	STXBP6	0.7051	europepmc; gwas_credible_sets	no
+type_2_diabetes	PDCD4	0.7040	europepmc; gwas_credible_sets	no
+type_2_diabetes	TMEM18	0.7039	europepmc; gwas_credible_sets	no
+type_2_diabetes	PIM3	0.7033	europepmc; gwas_credible_sets	no
+type_2_diabetes	WIPI1	0.7030	europepmc; gwas_credible_sets	no
+type_2_diabetes	INS	0.7022	europepmc; eva; gwas_credible_sets; impc; orphanet	yes
+type_2_diabetes	SGIP1	0.7017	europepmc; gwas_credible_sets	no
+type_2_diabetes	STEAP1	0.7013	gwas_credible_sets	no
+type_2_diabetes	TH	0.7010	europepmc; gwas_credible_sets	no
+type_2_diabetes	HCN1	0.7007	europepmc; gwas_credible_sets	no
+type_2_diabetes	PTEN	0.7007	europepmc; gwas_credible_sets	no
+type_1_diabetes	SH2B3	0.9502	europepmc; gwas_credible_sets; uniprot_literature	yes
+type_1_diabetes	CTLA4	0.9355	europepmc; gwas_credible_sets	no
+type_1_diabetes	TYK2	0.9187	europepmc; gwas_credible_sets	no
+type_1_diabetes	CTRB1	0.9013	europepmc; gwas_credible_sets	no
+type_1_diabetes	CTRB2	0.8916	europepmc; gwas_credible_sets	no
+type_1_diabetes	CTSH	0.8895	europepmc; gwas_credible_sets	no
+type_1_diabetes	BACH2	0.8825	europepmc; gwas_credible_sets	no
+type_1_diabetes	IL10	0.8737	europepmc; gwas_credible_sets	no
+type_1_diabetes	TCF7L2	0.8717	europepmc; expression_atlas; gwas_credible_sets; impc	no
+type_1_diabetes	SIRPG	0.8654	europepmc; gwas_credible_sets	no
+type_1_diabetes	CD226	0.8599	europepmc; gwas_credible_sets	no
+type_1_diabetes	FUT2	0.8402	europepmc; gwas_credible_sets	no
+type_1_diabetes	SUOX	0.8392	europepmc; gwas_credible_sets	no
+type_1_diabetes	PTPN2	0.8129	europepmc; gwas_credible_sets	no
+type_1_diabetes	IL2RA	0.8116	clinical_precedence; europepmc; genomics_england; gwas_credible_sets	yes
+type_1_diabetes	INS	0.8065	europepmc; eva; genomics_england; gwas_credible_sets; impc	yes
+type_1_diabetes	PTPN22	0.7884	europepmc; eva; expression_atlas; gwas_credible_sets; uniprot_literature	yes
+type_1_diabetes	ZFP36L1	0.7847	gwas_credible_sets	no
+type_1_diabetes	APOBR	0.7823	europepmc; gwas_credible_sets	no
+type_1_diabetes	HNF1A	0.7540	europepmc; eva; gene_burden; genomics_england; impc	yes
+type_1_diabetes	GLIS3	0.7523	europepmc; gwas_credible_sets; impc	no
+type_1_diabetes	FTO	0.7514	europepmc; gwas_credible_sets	no
+type_1_diabetes	ICOS	0.7431	europepmc; gwas_credible_sets	no
+type_1_diabetes	UBASH3A	0.7382	europepmc; gwas_credible_sets	no
+type_1_diabetes	CDKAL1	0.7369	europepmc; gwas_credible_sets	no
+type_1_diabetes	IFIH1	0.7363	europepmc; gwas_credible_sets	no
+type_1_diabetes	KCNQ1	0.7296	europepmc; gwas_credible_sets; impc	no
+type_1_diabetes	ERBB3	0.7273	europepmc; gwas_credible_sets	no
+type_1_diabetes	PGM1	0.7178	europepmc; gwas_credible_sets	no
+type_1_diabetes	C1QTNF6	0.7093	europepmc; gwas_credible_sets	no
+type_1_diabetes	GATA3	0.7086	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	TYK2	0.9732	clinical_precedence; europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	CTLA4	0.9615	europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	CD40	0.9502	clinical_precedence; europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	SH2B3	0.9419	europepmc; expression_atlas; gwas_credible_sets; impc	no
+rheumatoid_arthritis	IL12B	0.9190	clinical_precedence; europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	IL2RA	0.9132	clinical_precedence; europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	IL6R	0.8978	clinical_precedence; europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	SYNGR1	0.8923	europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	UBASH3A	0.8898	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	RASGRP1	0.8857	europepmc; expression_atlas; gwas_credible_sets; impc	no
+rheumatoid_arthritis	IRF5	0.8832	europepmc; gwas_credible_sets; uniprot_literature	yes
+rheumatoid_arthritis	GATA3	0.8829	europepmc; expression_atlas; gwas_credible_sets; impc	no
+rheumatoid_arthritis	LBH	0.8795	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	IL23R	0.8768	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	PADI4	0.8726	europepmc; eva; gwas_credible_sets; impc; uniprot_literature	yes
+rheumatoid_arthritis	TRAF3IP2	0.8715	clinical_precedence; europepmc; expression_atlas; gwas_credible_sets; impc	no
+rheumatoid_arthritis	SUOX	0.8674	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	ARID5B	0.8601	europepmc; expression_atlas; gwas_credible_sets	no
+rheumatoid_arthritis	NFKBIE	0.8562	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	FCRL3	0.8536	europepmc; gwas_credible_sets; uniprot_literature	yes
+rheumatoid_arthritis	PLCL2	0.8388	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	BLK	0.8365	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	STAT4	0.8308	europepmc; gwas_credible_sets; uniprot_literature	yes
+rheumatoid_arthritis	CD83	0.8259	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	EOMES	0.8254	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	CCR6	0.8219	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	RUNX1	0.8177	europepmc; expression_atlas; gwas_credible_sets; impc	no
+rheumatoid_arthritis	AFF3	0.8116	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	FLT3	0.8087	clinical_precedence; europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	ITPR3	0.8081	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	CLNK	0.8030	europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	PTPN22	0.7989	europepmc; eva; expression_atlas; gwas_credible_sets; impc; uniprot_literature	yes
+rheumatoid_arthritis	MACIR	0.7987	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	BCL2L11	0.7969	europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	B3GNT2	0.7948	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	TMEM151B	0.7941	gwas_credible_sets	no
+rheumatoid_arthritis	BACH2	0.7940	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	TNFAIP3	0.7891	europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	RAD51B	0.7874	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	ANKRD55	0.7857	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	TAGAP	0.7837	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	AIRE	0.7789	europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	PADI2	0.7789	europepmc; eva	yes
+rheumatoid_arthritis	RTKN2	0.7777	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	ICOS	0.7756	clinical_precedence; europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	FCGR2A	0.7659	europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	SPRED2	0.7634	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	IFNGR2	0.7580	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	CD226	0.7485	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	TNFRSF1A	0.7470	europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	PTPN2	0.7428	europepmc; expression_atlas; gwas_credible_sets; impc	no
+rheumatoid_arthritis	TNIP1	0.7398	europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	ERAP1	0.7389	europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	FAM8A1	0.7340	gwas_credible_sets	no
+rheumatoid_arthritis	ETS1	0.7338	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	IFNAR2	0.7311	europepmc; expression_atlas; gwas_credible_sets	no
+rheumatoid_arthritis	TNFSF4	0.7298	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	MMEL1	0.7270	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	NRSN1	0.7248	gwas_credible_sets	no
+rheumatoid_arthritis	IL13	0.7232	europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	IRF4	0.7175	europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	IL12RB2	0.7159	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	NFKBIA	0.7134	europepmc; expression_atlas; gwas_credible_sets	no
+rheumatoid_arthritis	C1orf141	0.7122	gwas_credible_sets	no
+rheumatoid_arthritis	GPR35	0.7106	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	CCN4	0.7081	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	TNFSF15	0.7074	europepmc; expression_atlas; gwas_credible_sets	no
+rheumatoid_arthritis	CCL21	0.7068	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	AARS2	0.7063	gwas_credible_sets	no
+rheumatoid_arthritis	DRC5	0.7048	europepmc; gwas_credible_sets	no
+rheumatoid_arthritis	REL	0.7017	europepmc; gwas_credible_sets; impc	no
+rheumatoid_arthritis	NCF2	0.7015	europepmc; expression_atlas; gwas_credible_sets; impc	no
+multiple_sclerosis	TNFRSF1A	0.8314	europepmc; eva; gwas_credible_sets; uniprot_literature	yes
+multiple_sclerosis	TNFSF14	0.8161	clinical_precedence; europepmc; gwas_credible_sets	no
+multiple_sclerosis	IL7R	0.8146	europepmc; gwas_credible_sets; uniprot_literature	yes
+multiple_sclerosis	CD58	0.8137	europepmc; gwas_credible_sets	no
+multiple_sclerosis	IL2RA	0.8098	clinical_precedence; europepmc; gwas_credible_sets	no
+multiple_sclerosis	CD5	0.8002	europepmc; gwas_credible_sets	no
+multiple_sclerosis	CD86	0.7999	clinical_precedence; europepmc; gwas_credible_sets	no
+multiple_sclerosis	CD40	0.7958	europepmc; gwas_credible_sets	no
+multiple_sclerosis	CYP24A1	0.7937	europepmc; gwas_credible_sets	no
+multiple_sclerosis	TAGAP	0.7835	europepmc; gwas_credible_sets	no
+multiple_sclerosis	RGS1	0.7834	europepmc; gwas_credible_sets	no
+multiple_sclerosis	IL12A	0.7255	clinical_precedence; europepmc; gwas_credible_sets	no
+multiple_sclerosis	CBLB	0.7150	europepmc; gwas_credible_sets	no
+multiple_sclerosis	BACH2	0.7062	europepmc; gwas_credible_sets	no
+multiple_sclerosis	GATA3	0.7053	europepmc; gwas_credible_sets	no
+asthma	FLG	0.9785	europepmc; gene_burden; gwas_credible_sets	yes
+asthma	IL7R	0.9704	europepmc; gwas_credible_sets	no
+asthma	IL13	0.9610	clinical_precedence; europepmc; expression_atlas; gwas_credible_sets; impc	no
+asthma	OTULINL	0.9587	europepmc; gwas_credible_sets	no
+asthma	IL4R	0.9585	clinical_precedence; europepmc; gwas_credible_sets; impc	no
+asthma	TNFRSF8	0.9575	europepmc; gwas_credible_sets	no
+asthma	BACH2	0.9545	europepmc; gwas_credible_sets	no
+asthma	D2HGDH	0.9461	europepmc; gwas_credible_sets	no
+asthma	TSLP	0.9442	clinical_precedence; europepmc; gwas_credible_sets	no
+asthma	IRAG1	0.9409	europepmc; expression_atlas; gwas_credible_sets	no
+asthma	IL33R	0.9385	clinical_precedence; europepmc; gwas_credible_sets	no
+asthma	LPP	0.9350	europepmc; gwas_credible_sets	no
+asthma	IL33	0.9337	clinical_precedence; europepmc; gene_burden; gwas_credible_sets	yes
+asthma	PRKCQ	0.9334	europepmc; gwas_credible_sets	no
+asthma	GATA3	0.9282	europepmc; gwas_credible_sets	no
+asthma	SMAD3	0.9246	europepmc; expression_atlas; gwas_credible_sets	no
+asthma	NPNT	0.9205	europepmc; gwas_credible_sets	no
+asthma	TBL1XR1	0.9179	gwas_credible_sets	no
+asthma	TLR1	0.9168	europepmc; gwas_credible_sets	no
+asthma	SUOX	0.9165	europepmc; gwas_credible_sets	no
+asthma	IL6R	0.9156	europepmc; gwas_credible_sets	no
+asthma	RUNX1	0.9140	europepmc; gwas_credible_sets	no
+asthma	JAZF1	0.9122	europepmc; gwas_credible_sets	no
+asthma	TESPA1	0.9053	europepmc; gwas_credible_sets	no
+asthma	IL21R	0.9022	europepmc; gwas_credible_sets	no
+asthma	APOE	0.9009	europepmc; gwas_credible_sets	no
+asthma	IL6	0.9006	clinical_precedence; europepmc; gwas_credible_sets	no
+asthma	BCL2L11	0.8852	europepmc; gwas_credible_sets	no
+asthma	PTPRC	0.8783	europepmc; gwas_credible_sets	no
+asthma	PLXNC1	0.8730	europepmc; gwas_credible_sets	no
+asthma	GNA15	0.8611	europepmc; expression_atlas; gwas_credible_sets	no
+asthma	NRROS	0.8592	europepmc; gwas_credible_sets	no
+asthma	STAT6	0.8574	europepmc; gwas_credible_sets	no
+asthma	TNFSF4	0.8573	clinical_precedence; europepmc; expression_atlas; gwas_credible_sets	no
+asthma	ZNF652	0.8572	europepmc; gwas_credible_sets	no
+asthma	SLC7A10	0.8556	europepmc; gwas_credible_sets	no
+asthma	ADORA1	0.8546	clinical_precedence; europepmc; gwas_credible_sets	no
+asthma	SERPING1	0.8529	europepmc; expression_atlas; gwas_credible_sets	no
+asthma	FTO	0.8528	europepmc; gwas_credible_sets	no
+asthma	IL2RA	0.8524	clinical_precedence; europepmc; gwas_credible_sets	no
+asthma	RAD51B	0.8518	europepmc; gwas_credible_sets	no
+asthma	WDR36	0.8500	europepmc; gwas_credible_sets	no
+asthma	SHARPIN	0.8493	gwas_credible_sets	no
+asthma	ADAMTSL3	0.8473	europepmc; gwas_credible_sets	no
+asthma	RUNX3	0.8472	europepmc; expression_atlas; gwas_credible_sets	no
+asthma	SLC39A8	0.8463	europepmc; gwas_credible_sets	no
+asthma	NOD2	0.8452	europepmc; gwas_credible_sets	no
+asthma	CDHR3	0.8419	europepmc; gwas_credible_sets	no
+asthma	ZNF217	0.8374	europepmc; gwas_credible_sets	no
+asthma	IRF1	0.8365	europepmc; gwas_credible_sets	no
+asthma	ELAVL2	0.8348	europepmc; gwas_credible_sets	no
+asthma	GLIS3	0.8309	gwas_credible_sets	no
+asthma	CD247	0.8204	europepmc; gwas_credible_sets	no
+asthma	CSF2	0.8204	clinical_precedence; europepmc; expression_atlas; gwas_credible_sets	no
+asthma	ITGB8	0.8204	europepmc; gwas_credible_sets	no
+asthma	GSDMB	0.8179	europepmc; gwas_credible_sets	no
+asthma	LRRC32	0.8157	europepmc; gwas_credible_sets	no
+asthma	AHI1	0.8153	europepmc; gwas_credible_sets	no
+asthma	FCER1G	0.8147	europepmc; gwas_credible_sets	no
+asthma	USP8	0.8135	europepmc; gwas_credible_sets	no
+asthma	TPD52L3	0.8108	gwas_credible_sets	no
+asthma	IL18RAP	0.8095	europepmc; expression_atlas; gwas_credible_sets	no
+asthma	NFKBIA	0.8075	europepmc; expression_atlas; gwas_credible_sets	no
+asthma	HHEX	0.8074	europepmc; gwas_credible_sets	no
+asthma	TNFRSF11A	0.8054	europepmc; gwas_credible_sets	no
+asthma	IL5	0.8030	clinical_precedence; europepmc; gwas_credible_sets	no
+asthma	GADD45G	0.8024	europepmc; gwas_credible_sets	no
+asthma	RPS26	0.8015	europepmc; gwas_credible_sets	no
+asthma	KLF5	0.8001	europepmc; gwas_credible_sets	no
+asthma	ZBTB10	0.7983	europepmc; gwas_credible_sets	no
+asthma	GLB1	0.7950	europepmc; gwas_credible_sets	no
+asthma	HDAC7	0.7923	europepmc; gwas_credible_sets	no
+asthma	TSPAN8	0.7827	europepmc; gwas_credible_sets	no
+asthma	IL18R1	0.7825	europepmc; gwas_credible_sets	no
+asthma	IPCEF1	0.7821	gwas_credible_sets	no
+asthma	NDFIP1	0.7819	europepmc; gwas_credible_sets	no
+asthma	TRAF3	0.7819	europepmc; expression_atlas; gwas_credible_sets	no
+asthma	TLR10	0.7815	europepmc; gwas_credible_sets	no
+asthma	MUC16	0.7796	europepmc; gwas_credible_sets	no
+asthma	ZPBP2	0.7785	europepmc; gwas_credible_sets	no
+asthma	SH2B3	0.7783	europepmc; gwas_credible_sets	no
+asthma	IRF4	0.7755	europepmc; gwas_credible_sets	no
+asthma	IL36R	0.7750	europepmc; gwas_credible_sets	no
+asthma	CD28	0.7724	europepmc; gwas_credible_sets	no
+asthma	ID4	0.7721	gwas_credible_sets	no
+asthma	TGFBR1	0.7711	europepmc; gwas_credible_sets	no
+asthma	SERPINB7	0.7706	europepmc; gwas_credible_sets	no
+asthma	PRR5L	0.7664	europepmc; expression_atlas; gwas_credible_sets	no
+asthma	FADS2	0.7634	europepmc; gwas_credible_sets	no
+asthma	SLC22A5	0.7631	europepmc; gwas_credible_sets	no
+asthma	CCL20	0.7626	europepmc; gwas_credible_sets	no
+asthma	BLTP1	0.7619	europepmc; gwas_credible_sets	no
+asthma	TNFAIP8	0.7574	europepmc; gwas_credible_sets	no
+asthma	RIN3	0.7560	gwas_credible_sets	no
+asthma	ZFP36L1	0.7556	europepmc; gwas_credible_sets	no
+asthma	SPSB1	0.7546	gwas_credible_sets	no
+asthma	COL16A1	0.7511	europepmc; gwas_credible_sets	no
+asthma	ALOX15	0.7502	europepmc; gwas_credible_sets	no
+asthma	POLI	0.7474	europepmc; gwas_credible_sets	no
+asthma	TBX21	0.7472	europepmc; gwas_credible_sets; impc	no
+asthma	CYP26B1	0.7464	europepmc; gwas_credible_sets	no
+asthma	CSF3	0.7446	europepmc; gwas_credible_sets	no
+asthma	RORA	0.7426	europepmc; gwas_credible_sets	no
+asthma	ZNF512B	0.7375	gwas_credible_sets	no
+asthma	NEK6	0.7347	europepmc; expression_atlas; gwas_credible_sets	no
+asthma	PPARG	0.7275	clinical_precedence; europepmc; gwas_credible_sets	no
+asthma	MECOM	0.7274	europepmc; gwas_credible_sets	no
+asthma	ENSG00000293584	0.7270	gwas_credible_sets	no
+asthma	SEPTIN8	0.7243	gwas_credible_sets	no
+asthma	SLC25A46	0.7237	europepmc; gwas_credible_sets	no
+asthma	IL2	0.7207	europepmc; gwas_credible_sets	no
+asthma	EXD1	0.7181	gwas_credible_sets	no
+asthma	TCF7	0.7177	europepmc; gwas_credible_sets	no
+asthma	ID2	0.7160	gwas_credible_sets	no
+asthma	SIK2	0.7158	europepmc; gwas_credible_sets	no
+asthma	TPCN2	0.7127	europepmc; gwas_credible_sets	no
+asthma	GSAP	0.7093	europepmc; expression_atlas; gwas_credible_sets	no
+asthma	TPRG1	0.7087	gwas_credible_sets	no
+asthma	HHIP	0.7083	europepmc; gwas_credible_sets	no
+asthma	NSMCE1	0.7070	europepmc; gwas_credible_sets	no
+asthma	IP6K3	0.7032	gwas_credible_sets	no
+asthma	TMEM232	0.7022	europepmc; gwas_credible_sets	no
+asthma	FOXP1	0.7021	europepmc; gwas_credible_sets	no
+asthma	IL4	0.7014	clinical_precedence; europepmc; gwas_credible_sets	no
+coronary_artery_disease	LDLR	0.9844	europepmc; gene_burden; gwas_credible_sets; impc	yes
+coronary_artery_disease	SORT1	0.9798	europepmc; gwas_credible_sets	no
+coronary_artery_disease	SH2B3	0.9729	europepmc; gwas_credible_sets	no
+coronary_artery_disease	APOE	0.9647	europepmc; gwas_credible_sets; impc; uniprot_literature; uniprot_variants	yes
+coronary_artery_disease	CELSR2	0.9636	europepmc; gwas_credible_sets	no
+coronary_artery_disease	HNF1A	0.9593	europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	FES	0.9570	europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	IL6R	0.9551	europepmc; gwas_credible_sets	no
+coronary_artery_disease	APOA5	0.9538	europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	PCSK9	0.9526	clinical_precedence; europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	FN1	0.9488	europepmc; gwas_credible_sets	no
+coronary_artery_disease	JCAD	0.9485	europepmc; gwas_credible_sets	no
+coronary_artery_disease	FLT1	0.9478	europepmc; gwas_credible_sets	no
+coronary_artery_disease	ZC3HC1	0.9469	europepmc; gwas_credible_sets	no
+coronary_artery_disease	FGF5	0.9381	europepmc; gwas_credible_sets	no
+coronary_artery_disease	EDNRA	0.9331	clinical_precedence; europepmc; gwas_credible_sets	no
+coronary_artery_disease	APOB	0.9329	clinical_precedence; europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	REST	0.9322	europepmc; gwas_credible_sets	no
+coronary_artery_disease	ITGB5	0.9317	europepmc; gwas_credible_sets	no
+coronary_artery_disease	ADAMTS7	0.9291	europepmc; gwas_credible_sets	no
+coronary_artery_disease	SERPINA1	0.9286	europepmc; gwas_credible_sets	no
+coronary_artery_disease	LPA	0.9280	clinical_precedence; europepmc; gwas_credible_sets	no
+coronary_artery_disease	ANGPTL4	0.9260	europepmc; gwas_credible_sets	no
+coronary_artery_disease	TGFB1	0.9253	europepmc; gwas_credible_sets	no
+coronary_artery_disease	HHIPL1	0.9249	europepmc; gwas_credible_sets	no
+coronary_artery_disease	TNS1	0.9173	europepmc; gwas_credible_sets	no
+coronary_artery_disease	FURIN	0.9161	europepmc; gwas_credible_sets	no
+coronary_artery_disease	COL4A1	0.9154	clinical_precedence; europepmc; gwas_credible_sets	no
+coronary_artery_disease	CDH13	0.9125	europepmc; gwas_credible_sets	no
+coronary_artery_disease	SERPINH1	0.9120	europepmc; gwas_credible_sets	no
+coronary_artery_disease	SCARB1	0.9076	europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	SEMA5A	0.9073	europepmc; gwas_credible_sets	no
+coronary_artery_disease	ABCG8	0.9065	europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	FTO	0.9064	europepmc; gwas_credible_sets	no
+coronary_artery_disease	HP	0.9032	europepmc; gwas_credible_sets	no
+coronary_artery_disease	PHACTR1	0.9015	europepmc; gwas_credible_sets	no
+coronary_artery_disease	COL4A2	0.9012	clinical_precedence; europepmc; gwas_credible_sets	no
+coronary_artery_disease	LIPA	0.9008	europepmc; gwas_credible_sets	no
+coronary_artery_disease	CTAGE1	0.8911	gwas_credible_sets; impc	no
+coronary_artery_disease	PROCR	0.8879	europepmc; gwas_credible_sets	no
+coronary_artery_disease	TCF21	0.8840	europepmc; gwas_credible_sets	no
+coronary_artery_disease	LIPC	0.8830	europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	PLPP3	0.8802	europepmc; gwas_credible_sets	no
+coronary_artery_disease	CDKN2A	0.8772	europepmc; gwas_credible_sets	no
+coronary_artery_disease	ARHGAP42	0.8745	europepmc; gwas_credible_sets	no
+coronary_artery_disease	SLC22A1	0.8734	europepmc; gwas_credible_sets	no
+coronary_artery_disease	PRDM16	0.8706	europepmc; gwas_credible_sets	no
+coronary_artery_disease	ABO	0.8694	europepmc; gwas_credible_sets	no
+coronary_artery_disease	GUCY1A1	0.8655	clinical_precedence; europepmc; gwas_credible_sets	no
+coronary_artery_disease	PRKCE	0.8628	europepmc; gwas_credible_sets	no
+coronary_artery_disease	LRP6	0.8594	europepmc; eva; impc; uniprot_literature; uniprot_variants	yes
+coronary_artery_disease	SLC22A3	0.8554	europepmc; gwas_credible_sets	no
+coronary_artery_disease	FBN2	0.8522	europepmc; gwas_credible_sets	no
+coronary_artery_disease	MPDZ	0.8515	gwas_credible_sets	no
+coronary_artery_disease	ZEB2	0.8508	europepmc; gwas_credible_sets	no
+coronary_artery_disease	TCF7L2	0.8501	europepmc; gwas_credible_sets	no
+coronary_artery_disease	TRIM5	0.8485	europepmc; gwas_credible_sets	no
+coronary_artery_disease	CTRB1	0.8474	europepmc; gwas_credible_sets	no
+coronary_artery_disease	MRAS	0.8474	europepmc; gwas_credible_sets	no
+coronary_artery_disease	PECAM1	0.8472	europepmc; gwas_credible_sets	no
+coronary_artery_disease	FIGN	0.8451	europepmc; gwas_credible_sets	no
+coronary_artery_disease	CDKN2B	0.8417	europepmc; gwas_credible_sets	no
+coronary_artery_disease	LPL	0.8405	europepmc; eva; gwas_credible_sets; impc	yes
+coronary_artery_disease	UMPS	0.8398	europepmc; gwas_credible_sets	no
+coronary_artery_disease	HDGFL1	0.8379	gwas_credible_sets	no
+coronary_artery_disease	ABCG5	0.8361	europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	DAB2IP	0.8355	europepmc; gwas_credible_sets	no
+coronary_artery_disease	PDE3A	0.8345	clinical_precedence; europepmc; gwas_credible_sets	no
+coronary_artery_disease	SMAD7	0.8343	europepmc; gwas_credible_sets	no
+coronary_artery_disease	RGL3	0.8324	europepmc; gwas_credible_sets	no
+coronary_artery_disease	C1S	0.8306	europepmc; gwas_credible_sets	no
+coronary_artery_disease	TWIST1	0.8271	europepmc; gwas_credible_sets	no
+coronary_artery_disease	PID1	0.8261	europepmc; gwas_credible_sets	no
+coronary_artery_disease	MEF2A	0.8255	europepmc; eva; uniprot_literature	yes
+coronary_artery_disease	KCNK5	0.8195	europepmc; gwas_credible_sets	no
+coronary_artery_disease	CDKN1A	0.8192	europepmc; gwas_credible_sets	no
+coronary_artery_disease	ABCA1	0.8167	clinical_precedence; europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	SLC2A12	0.8149	europepmc; gwas_credible_sets	no
+coronary_artery_disease	HMBS	0.8131	gwas_credible_sets	no
+coronary_artery_disease	PARP12	0.8128	europepmc; gwas_credible_sets	no
+coronary_artery_disease	ATP1B1	0.8091	europepmc; gwas_credible_sets	no
+coronary_artery_disease	FOXC1	0.8085	europepmc; gwas_credible_sets	no
+coronary_artery_disease	ATP2B1	0.8082	europepmc; gwas_credible_sets	no
+coronary_artery_disease	RAB23	0.8072	europepmc; gwas_credible_sets	no
+coronary_artery_disease	TENT5A	0.8064	europepmc; gwas_credible_sets	no
+coronary_artery_disease	HGFAC	0.7988	europepmc; gwas_credible_sets	no
+coronary_artery_disease	PLG	0.7985	europepmc; gwas_credible_sets	no
+coronary_artery_disease	PCCB	0.7966	europepmc; gwas_credible_sets	no
+coronary_artery_disease	C1R	0.7959	europepmc; gwas_credible_sets	no
+coronary_artery_disease	TSPAN14	0.7958	europepmc; gwas_credible_sets	no
+coronary_artery_disease	RAPH1	0.7941	gwas_credible_sets	no
+coronary_artery_disease	TBX2	0.7907	europepmc; gwas_credible_sets	no
+coronary_artery_disease	CDC123	0.7872	gwas_credible_sets	no
+coronary_artery_disease	CTRB2	0.7864	europepmc; gwas_credible_sets	no
+coronary_artery_disease	ZNF652	0.7864	europepmc; gwas_credible_sets	no
+coronary_artery_disease	TRIB1	0.7828	europepmc; gwas_credible_sets	no
+coronary_artery_disease	PNPLA3	0.7820	europepmc; gwas_credible_sets	no
+coronary_artery_disease	IGF2R	0.7818	europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	DOK7	0.7808	gwas_credible_sets	no
+coronary_artery_disease	CELA2A	0.7789	europepmc; eva	yes
+coronary_artery_disease	SVEP1	0.7779	europepmc; gwas_credible_sets	no
+coronary_artery_disease	MCF2L	0.7777	europepmc; gwas_credible_sets	no
+coronary_artery_disease	FGD5	0.7773	europepmc; gwas_credible_sets	no
+coronary_artery_disease	FHL1	0.7729	europepmc; gwas_credible_sets	no
+coronary_artery_disease	FER	0.7705	europepmc; gwas_credible_sets	no
+coronary_artery_disease	PPARG	0.7696	clinical_precedence; europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	SWAP70	0.7693	europepmc; gwas_credible_sets	no
+coronary_artery_disease	WWP2	0.7673	gwas_credible_sets	no
+coronary_artery_disease	ADAM19	0.7670	gwas_credible_sets; impc	no
+coronary_artery_disease	AGPAT4	0.7656	europepmc; gwas_credible_sets	no
+coronary_artery_disease	PALLD	0.7650	europepmc; gwas_credible_sets	no
+coronary_artery_disease	HTRA1	0.7648	europepmc; gwas_credible_sets	no
+coronary_artery_disease	AFAP1	0.7641	europepmc; gwas_credible_sets	no
+coronary_artery_disease	ZFHX3	0.7626	europepmc; gwas_credible_sets	no
+coronary_artery_disease	FDX1	0.7606	europepmc; gwas_credible_sets	no
+coronary_artery_disease	TBX5	0.7601	europepmc; gwas_credible_sets	no
+coronary_artery_disease	PHB1	0.7596	europepmc; gwas_credible_sets	no
+coronary_artery_disease	NGF	0.7584	europepmc; gwas_credible_sets	no
+coronary_artery_disease	DCLRE1B	0.7578	gwas_credible_sets	no
+coronary_artery_disease	IRS1	0.7571	europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	GMDS	0.7546	gwas_credible_sets	no
+coronary_artery_disease	HPR	0.7477	europepmc; gwas_credible_sets	no
+coronary_artery_disease	PDE5A	0.7462	clinical_precedence; europepmc; gwas_credible_sets	no
+coronary_artery_disease	DOCK5	0.7461	gwas_credible_sets	no
+coronary_artery_disease	SEMA3C	0.7454	europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	CETP	0.7450	clinical_precedence; europepmc; eva; gwas_credible_sets	yes
+coronary_artery_disease	CYP4V2	0.7448	europepmc; gwas_credible_sets	no
+coronary_artery_disease	IRX1	0.7438	gwas_credible_sets	no
+coronary_artery_disease	CCM2	0.7436	europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	ZNF827	0.7430	europepmc; gwas_credible_sets	no
+coronary_artery_disease	PLEKHG1	0.7420	europepmc; gwas_credible_sets	no
+coronary_artery_disease	STN1	0.7409	europepmc; gwas_credible_sets	no
+coronary_artery_disease	MAP1S	0.7384	europepmc; gwas_credible_sets	no
+coronary_artery_disease	APOC3	0.7375	europepmc; eva; gwas_credible_sets; impc	yes
+coronary_artery_disease	NAT2	0.7361	europepmc; gwas_credible_sets	no
+coronary_artery_disease	SHROOM3	0.7342	europepmc; gwas_credible_sets	no
+coronary_artery_disease	SOS2	0.7316	europepmc; gwas_credible_sets	no
+coronary_artery_disease	INPP5B	0.7279	gwas_credible_sets	no
+coronary_artery_disease	COL6A3	0.7274	clinical_precedence; europepmc; gwas_credible_sets; impc	no
+coronary_artery_disease	SMAD3	0.7271	europepmc; eva; gwas_credible_sets; impc	yes
+coronary_artery_disease	MTAP	0.7269	europepmc; gwas_credible_sets	no
+coronary_artery_disease	GALNT2	0.7252	europepmc; gwas_credible_sets	no
+coronary_artery_disease	BMPR1B	0.7240	europepmc; gwas_credible_sets	no
+coronary_artery_disease	MAP3K4	0.7183	europepmc; gwas_credible_sets	no
+coronary_artery_disease	LOXL4	0.7140	europepmc; gwas_credible_sets	no
+coronary_artery_disease	ST3GAL4	0.7108	europepmc; gwas_credible_sets	no
+coronary_artery_disease	UBASH3B	0.7073	gwas_credible_sets	no
+coronary_artery_disease	BTBD16	0.7057	europepmc; gwas_credible_sets	no
+coronary_artery_disease	YBX3	0.7049	gwas_credible_sets	no
+coronary_artery_disease	TBX20	0.7036	europepmc; gwas_credible_sets	no
+coronary_artery_disease	DDI1	0.7035	gwas_credible_sets	no
+coronary_artery_disease	GNPDA2	0.7016	europepmc; gwas_credible_sets	no
+coronary_artery_disease	MASP1	0.7009	europepmc; gwas_credible_sets	no
+coronary_artery_disease	LIPG	0.7004	europepmc; gwas_credible_sets; impc	no
+colorectal_cancer	MSH2	0.9752	cancer_gene_census; clingen; europepmc; eva; eva_somatic; expression_atlas; gene2phenotype; gene_burden; genomics_england; impc; orphanet; reactome; uniprot_literature; uniprot_variants	yes
+colorectal_cancer	MSH6	0.9706	cancer_gene_census; clingen; europepmc; eva; eva_somatic; expression_atlas; gene2phenotype; gene_burden; genomics_england; impc; orphanet; reactome; uniprot_literature; uniprot_variants	yes
+colorectal_cancer	FBXO11	0.9696	cancer_gene_census; europepmc; eva; eva_somatic; impc	yes
+colorectal_cancer	LRRFIP2	0.9645	europepmc; eva; eva_somatic	yes
+colorectal_cancer	MLH1	0.9485	cancer_gene_census; clingen; europepmc; eva; eva_somatic; gene2phenotype; gene_burden; genomics_england; gwas_credible_sets; impc; orphanet; reactome; uniprot_literature; uniprot_variants	yes
+colorectal_cancer	PMS2	0.9388	cancer_gene_census; clingen; europepmc; eva; eva_somatic; gene2phenotype; genomics_england; orphanet; reactome; uniprot_literature; uniprot_variants	yes
+colorectal_cancer	SMAD7	0.9297	europepmc; gwas_credible_sets	no
+colorectal_cancer	MLH3	0.9272	clingen; europepmc; eva; eva_somatic; uniprot_literature	yes
+colorectal_cancer	TP53	0.9197	cancer_gene_census; clinical_precedence; europepmc; eva; eva_somatic; genomics_england; impc; intogen	yes
+colorectal_cancer	APC	0.9182	cancer_biomarkers; cancer_gene_census; europepmc; eva; eva_somatic; gene_burden; genomics_england; gwas_credible_sets; impc; intogen; reactome	yes
+colorectal_cancer	FGFR3	0.9045	cancer_gene_census; clinical_precedence; europepmc; eva; eva_somatic	yes
+colorectal_cancer	FLCN	0.9015	cancer_gene_census; europepmc; eva; eva_somatic; impc	yes
+colorectal_cancer	BMP2	0.8933	europepmc; expression_atlas; gwas_credible_sets	no
+colorectal_cancer	TMEM238L	0.8927	europepmc; gwas_credible_sets	no
+colorectal_cancer	ZMIZ1	0.8924	europepmc; gwas_credible_sets	no
+colorectal_cancer	POU5F1B	0.8918	europepmc; expression_atlas; gwas_credible_sets	no
+colorectal_cancer	C11orf65	0.8879	eva; eva_somatic	yes
+colorectal_cancer	AXIN2	0.8725	cancer_gene_census; europepmc; eva; eva_somatic; expression_atlas; uniprot_literature	yes
+colorectal_cancer	BMP4	0.8683	europepmc; expression_atlas; gwas_credible_sets	no
+colorectal_cancer	PTGER4	0.8589	clinical_precedence; europepmc; expression_atlas; gwas_credible_sets	no
+colorectal_cancer	SH2B3	0.8572	cancer_gene_census; europepmc; gwas_credible_sets	no
+colorectal_cancer	CHEK2	0.8565	cancer_gene_census; clingen; clinical_precedence; europepmc; eva; orphanet	yes
+colorectal_cancer	NRAS	0.8548	cancer_biomarkers; cancer_gene_census; europepmc; eva; eva_somatic; genomics_england; intogen	yes
+colorectal_cancer	EP300	0.8518	cancer_gene_census; europepmc; eva; eva_somatic; intogen	yes
+colorectal_cancer	ATM	0.8462	cancer_biomarkers; cancer_gene_census; europepmc; eva; eva_somatic; impc; intogen; orphanet	yes
+colorectal_cancer	KLF5	0.8456	crispr; europepmc; gwas_credible_sets; impc	no
+colorectal_cancer	PALB2	0.8384	cancer_gene_census; europepmc; eva; expression_atlas	yes
+colorectal_cancer	CTNNA1	0.8364	cancer_gene_census; clingen; europepmc; eva; intogen	yes
+colorectal_cancer	BRCA1	0.8290	cancer_gene_census; europepmc; eva	yes
+colorectal_cancer	EPCAM	0.8222	clingen; clinical_precedence; europepmc; eva; gene2phenotype; genomics_england; impc; orphanet; uniprot_literature	yes
+colorectal_cancer	MUTYH	0.8165	cancer_gene_census; clingen; europepmc; eva; gene_burden; genomics_england; orphanet; reactome	yes
+colorectal_cancer	POLE	0.8117	cancer_biomarkers; cancer_gene_census; clingen; clinical_precedence; europepmc; eva; genomics_england; orphanet	yes
+colorectal_cancer	CCND2	0.8054	cancer_gene_census; crispr; europepmc; gwas_credible_sets	no
+colorectal_cancer	SIL1	0.8017	europepmc; eva	yes
+colorectal_cancer	MPRIP	0.8001	europepmc; eva; eva_somatic; gwas_credible_sets	yes
+colorectal_cancer	BRCA2	0.7927	cancer_gene_census; crispr; europepmc; eva; expression_atlas; gwas_credible_sets; orphanet	yes
+colorectal_cancer	AMER1	0.7713	cancer_gene_census; europepmc; eva; intogen	yes
+colorectal_cancer	BRAF	0.7707	cancer_biomarkers; cancer_gene_census; clinical_precedence; crispr; europepmc; eva; eva_somatic; impc; intogen; uniprot_literature; uniprot_variants	yes
+colorectal_cancer	CTNNB1	0.7703	cancer_biomarkers; cancer_gene_census; clinical_precedence; crispr; europepmc; eva; eva_somatic; gwas_credible_sets; impc; intogen; uniprot_literature	yes
+colorectal_cancer	PREX1	0.7663	europepmc; gwas_credible_sets	no
+colorectal_cancer	PIK3CA	0.7661	cancer_biomarkers; cancer_gene_census; clinical_precedence; europepmc; eva; eva_somatic; intogen; uniprot_literature; uniprot_variants	yes
+colorectal_cancer	POU2AF3	0.7594	europepmc; gwas_credible_sets	no
+colorectal_cancer	TOX2	0.7565	europepmc; gwas_credible_sets	no
+colorectal_cancer	DUSP10	0.7464	europepmc; gwas_credible_sets	no
+colorectal_cancer	DMD	0.7447	europepmc; eva; expression_atlas	yes
+colorectal_cancer	ERBB2	0.7447	cancer_biomarkers; cancer_gene_census; clinical_precedence; crispr; europepmc; eva; intogen	yes
+colorectal_cancer	MT-CO1	0.7447	europepmc; eva; expression_atlas; uniprot_literature	yes
+colorectal_cancer	SMAD4	0.7447	cancer_gene_census; europepmc; eva; eva_somatic; genomics_england; impc; intogen; uniprot_literature	yes
+colorectal_cancer	TGFBR2	0.7433	cancer_gene_census; europepmc; eva; eva_somatic; intogen	yes
+colorectal_cancer	PMS1	0.7404	cancer_gene_census; clingen; europepmc; eva; expression_atlas	yes
+colorectal_cancer	FGFR2	0.7131	cancer_biomarkers; cancer_gene_census; clinical_precedence; europepmc; eva; expression_atlas; gwas_credible_sets; impc	yes
+colorectal_cancer	CLPTM1L	0.7069	europepmc; gwas_credible_sets	no
+colorectal_cancer	SMAD6	0.7028	europepmc; gwas_credible_sets	no
+colorectal_cancer	CHRDL2	0.7027	europepmc; expression_atlas; gwas_credible_sets	no
+colorectal_cancer	POLD1		cancer_gene_census; clinical_precedence; europepmc; eva; genomics_england; orphanet; uniprot_literature; uniprot_variants	yes
