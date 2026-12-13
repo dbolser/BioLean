@@ -48,7 +48,7 @@ AQA	3.1.4.2-2	F5	Once the products leave, the active site returns to its first s
 AQA	3.1.4.2-4	F1	The active site of an enzyme has a specific shape, which comes from the tertiary structure of the enzyme.
 AQA	3.1.4.2-4	F2	The tertiary structure of an enzyme is set by its sequence of amino acids.
 AQA	3.1.4.2-4	F3	Only a substrate whose shape is complementary to the active site can bind it and form an enzyme-substrate complex.
-AQA	3.1.4.2-4	F4	Each enzyme catalyses only one reaction, or one type of reaction, because only its own substrate fits its active site.
+AQA	3.1.4.2-4	F4	Most enzymes catalyse only one reaction, or one type of reaction, because only their own substrate fits the active site.
 AQA	3.1.4.2-5	F1	Below the optimum temperature, a rise in temperature raises the rate of an enzyme-catalysed reaction.
 AQA	3.1.4.2-5	F2	At a higher temperature molecules have more kinetic energy, so enzyme and substrate collide more often and form more enzyme-substrate complexes.
 AQA	3.1.4.2-5	F3	Above the optimum temperature, bonds that hold the tertiary structure break, the active site changes shape and the rate falls: the enzyme is denatured.
@@ -435,7 +435,7 @@ AQA	3.6.1.1-5	F3	In a reflex arc, a receptor detects the stimulus and the sensor
 AQA	3.6.1.1-5	F4	In a reflex arc, the relay neurone passes impulses to the motor neurone, which carries them to an effector, such as a muscle.
 AQA	3.6.1.1-5	F5	A reflex arc passes through few synapses and does not involve the brain's conscious decision-making, so the response is very fast.
 AQA	3.6.1.1-5	F6	Reflexes protect the body by moving it away from harmful stimuli, such as heat or sharp objects, before much damage is done.
-AQA	3.6.1.2-1	F1	Each type of receptor responds only to one specific type of stimulus.
+AQA	3.6.1.2-1	F1	Most types of receptor respond only to one specific type of stimulus.
 AQA	3.6.1.2-1	F2	A Pacinian corpuscle responds only to mechanical pressure, not to other stimuli such as light.
 AQA	3.6.1.2-1	F3	The membrane of the sensory neurone ending in a Pacinian corpuscle contains stretch-mediated sodium ion channels.
 AQA	3.6.1.2-1	F4	Pressure on a Pacinian corpuscle deforms the lamellae, which stretches the neurone membrane and widens its stretch-mediated sodium ion channels.
@@ -472,12 +472,12 @@ AQA	3.6.1.3-2	F6	When blood pressure rises, pressure receptors send more impulse
 AQA	3.6.1.3-2	F7	When blood pressure falls, pressure receptors send impulses to the medulla, which sends more impulses along sympathetic nerves, speeding up the heart.
 AQA	3.6.1.3-2	F8	A rise in blood carbon dioxide concentration lowers blood pH; chemoreceptors detect this and the medulla sends more sympathetic impulses, raising heart rate.
 AQA	3.6.2.1-1	F1	A motor neurone carries impulses from the central nervous system to an effector, a muscle or gland.
-AQA	3.6.2.1-1	F2	A motor neurone has a cell body in the central nervous system containing the nucleus and many organelles, such as rough endoplasmic reticulum.
+AQA	3.6.2.1-1	F2	A motor neurone has a cell body containing the nucleus and many organelles, such as rough endoplasmic reticulum; a somatic motor neurone's cell body lies in the central nervous system.
 AQA	3.6.2.1-1	F3	Dendrites are short branched extensions of a motor neurone's cell body that receive impulses from other neurones.
 AQA	3.6.2.1-1	F4	The axon of a motor neurone is a single long fibre that carries impulses away from the cell body to an effector, such as a muscle.
 AQA	3.6.2.1-1	F5	In a myelinated motor neurone, Schwann cells wrap around the axon many times, forming a myelin sheath of membrane layers rich in lipid.
 AQA	3.6.2.1-1	F6	The myelin sheath around an axon is an electrical insulator.
-AQA	3.6.2.1-1	F7	Nodes of Ranvier are small gaps in the myelin sheath between neighbouring Schwann cells, where the axon membrane is exposed.
+AQA	3.6.2.1-1	F7	Nodes of Ranvier are small gaps in the myelin sheath, most of them between neighbouring Schwann cells, where the axon membrane is exposed.
 AQA	3.6.2.1-1	F8	At the end of a motor neurone's axon are axon terminals that form synapses with an effector, such as neuromuscular junctions with muscle fibres.
 AQA	3.6.2.1-2	F1	At rest, the inside of a neurone's axon is negative relative to the outside, at a resting potential of about minus 70 millivolts.
 AQA	3.6.2.1-2	F2	Sodium-potassium pumps in the axon membrane use ATP to actively transport three sodium ions out for every two potassium ions in.
@@ -500,7 +500,7 @@ AQA	3.6.2.1-5	F3	Because the membrane behind an action potential is refractory, 
 AQA	3.6.2.1-5	F4	The refractory period makes action potentials discrete, separate impulses that do not overlap.
 AQA	3.6.2.1-5	F5	The refractory period sets a minimum time between action potentials, which limits how many impulses an axon can send per second.
 AQA	3.6.2.2-1	F1	A synapse is the junction between two neurones, made of a presynaptic knob, a synaptic cleft about 20 nanometres wide and a postsynaptic membrane.
-AQA	3.6.2.2-1	F2	The presynaptic knob contains many mitochondria, which supply ATP, and many vesicles containing neurotransmitter.
+AQA	3.6.2.2-1	F2	The presynaptic knob contains many vesicles containing neurotransmitter, and often many mitochondria, which supply ATP.
 AQA	3.6.2.2-1	F3	The presynaptic membrane of a synapse has voltage-gated calcium ion channels that open when an impulse arrives.
 AQA	3.6.2.2-1	F4	The postsynaptic membrane has receptor proteins that bind the neurotransmitter and are linked to sodium ion channels.
 AQA	3.6.2.2-1	F5	At a cholinergic synapse the neurotransmitter is acetylcholine, and the enzyme acetylcholinesterase in the synaptic cleft breaks acetylcholine down.
@@ -606,7 +606,7 @@ AQA	3.6.4.3-2	F4	When blood water potential is low, the posterior pituitary rele
 AQA	3.6.4.3-2	F5	ADH makes the walls of the distal convoluted tubule and collecting duct more permeable to water by adding aquaporins to their cell membranes.
 AQA	3.6.4.3-2	F6	With more ADH, more water is reabsorbed by osmosis from the distal convoluted tubule and collecting duct into the blood, so a small volume of concentrated urine forms.
 AQA	3.6.4.3-2	F7	When blood water potential is high, less ADH is released, so less water is reabsorbed and a large volume of dilute urine is produced.
-AQA	3.6.4.3-3	F1	A nephron consists of a Bowman's capsule around a glomerulus, a proximal convoluted tubule, a loop of Henle, a distal convoluted tubule and a collecting duct.
+AQA	3.6.4.3-3	F1	A nephron consists of a Bowman's capsule around a glomerulus, a proximal convoluted tubule, a loop of Henle and a distal convoluted tubule, which drains into a collecting duct.
 AQA	3.6.4.3-3	F2	High hydrostatic pressure in the glomerulus, as the afferent arteriole is wider than the efferent, forces water, glucose, ions and urea into the Bowman's capsule as glomerular filtrate.
 AQA	3.6.4.3-3	F3	Blood cells and large proteins are too big to pass through the basement membrane of the glomerulus, so they stay in the blood.
 AQA	3.6.4.3-3	F4	Cells of the proximal convoluted tubule have microvilli and many mitochondria, and reabsorb all the glucose by co-transport with sodium ions, and much water by osmosis.
@@ -718,9 +718,9 @@ AQA	3.8.2.2-4	F6	Drugs that inhibit the enzymes that add methyl groups to DNA or
 AQA	3.8.2.2-4	F7	Epigenetic drugs must be targeted at cancer cells, because they would also change the expression of genes in normal cells.
 AQA	3.8.2.2-4	F8	Tests that detect abnormal DNA methylation can be used to diagnose cancer early or to identify a person's risk of developing it.
 AQA	3.8.2.3-1	F1	A benign tumour grows slowly and its cells are well differentiated with normal nuclei, so they look like the normal cells of the tissue.
-AQA	3.8.2.3-1	F2	A benign tumour is usually surrounded by a capsule, so it stays in one place and does not spread to other parts of the body.
+AQA	3.8.2.3-1	F2	A benign tumour is usually surrounded by a capsule, and it stays in one place: it does not invade nearby tissues or spread to other parts of the body.
 AQA	3.8.2.3-1	F3	A benign tumour is usually easy to remove by surgery and rarely comes back, but it may press on nearby tissues.
-AQA	3.8.2.3-1	F4	A malignant tumour grows rapidly and has no capsule, so it can invade neighbouring tissues.
+AQA	3.8.2.3-1	F4	A malignant tumour grows rapidly, usually has no capsule, and can invade neighbouring tissues.
 AQA	3.8.2.3-1	F5	Malignant tumour cells are poorly differentiated and often have large, irregular nuclei.
 AQA	3.8.2.3-1	F6	Cells of a malignant tumour can break off and spread through the blood or lymph to form secondary tumours elsewhere, which is metastasis.
 AQA	3.8.2.3-1	F7	Malignant tumours are cancers, often need chemotherapy or radiotherapy as well as surgery, and are more likely to return after treatment.
@@ -756,7 +756,7 @@ AQA	3.8.4.3-2	F3	In genetic fingerprinting, DNA fragments containing variable nu
 AQA	3.8.4.3-2	F4	In gel electrophoresis, negatively charged DNA fragments move towards the positive electrode, and smaller fragments travel further.
 AQA	3.8.4.3-2	F5	DNA fragments on an electrophoresis gel are made visible with a radioactive or fluorescent label, giving a pattern of bands that is a genetic fingerprint.
 AQA	3.8.4.3-2	F6	The more closely related two individuals are, the more similar their patterns of variable number tandem repeats.
-AQA	3.8.4.3-2	F7	In a paternity test, each band in a child's genetic fingerprint must match a band in the mother's or the father's fingerprint.
+AQA	3.8.4.3-2	F7	In a paternity test, nearly every band in a child's genetic fingerprint matches a band in the mother's or the father's fingerprint.
 AQA	3.8.4.3-2	F8	Comparing genetic fingerprints of many individuals measures the genetic variability of a population: more different band patterns show greater genetic diversity.
 AQA	3.8.4.3-3	F1	Genetic fingerprinting compares the pattern of variable number tandem repeats (VNTRs) in DNA, which is unique to each individual except identical twins.
 AQA	3.8.4.3-3	F2	In forensics, a genetic fingerprint from DNA in blood, semen, hair or skin at a crime scene is compared with those of suspects to identify or exclude them.

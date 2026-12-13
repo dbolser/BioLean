@@ -1725,3 +1725,42 @@ the ordinary run (7, 3 and 1 calls over 3 rounds). Haiku judge: 10 rows (30 draw
 tie-break. Opus second judge: 10, then 1 and 1. 3.1.3-5 met new claims and now splits (in part, whole, whole; Opus
 tie-break whole). `data/alevel/source/` was missing in the worktree, so the PDFs were fetched (hashes matched) and
 `extract_spec.py` rebuilt `spec_verbatim.tsv`; `spec.tsv` did not change.
+
+## Facts stronger than the biology (tasks G1.13n and G1.13o)
+
+**Answer: G1 97.0 to 97.7 percent (292 to 294 of 301).** Nine pinned facts said more than is true; each now says what
+is true. 3.1.4.2-4, 3.6.1.2-1, 3.6.4.3-3 and 3.8.4.3-2 are whole for Haiku and Opus. 3.6.2.1-1 and 3.8.2.3-1 went from
+whole to in part for Haiku; Opus calls all 42 judged rows of 3.6 and all 38 of 3.8 whole.
+
+| row, fact | was | now | why |
+|---|---|---|---|
+| 3.1.4.2-4 F4 | each enzyme catalyses only one reaction or type | most enzymes | Rubisco's one site carboxylates and oxygenates |
+| 3.6.1.2-1 F1 | each type of receptor responds to one stimulus | most types | polymodal nociceptors |
+| 3.6.4.3-3 F1 | the nephron includes the collecting duct | the distal tubule drains into a collecting duct | the collecting duct is not part of the nephron (it grows from the ureteric bud) |
+| 3.8.4.3-2 F7 | each band of a child matches a parent's | nearly every band | new VNTR mutations |
+| 3.6.2.2-1 F2 | the knob contains many mitochondria | often many | many central boutons have none (Opus flag) |
+| 3.8.2.3-1 F2, F4 | capsule, so it stays in place; no capsule, so it invades | capsule and stays in place; usually no capsule and can invade | the capsule does not cause staying in place (Opus flag) |
+| 3.6.2.1-1 F2 | cell body in the CNS | a somatic motor neurone's cell body in the CNS | autonomic motor neurones' cell bodies lie in ganglia |
+| 3.6.2.1-1 F7 | nodes between neighbouring Schwann cells | most of them | in the CNS stretch of the axon oligodendrocytes make the myelin |
+
+**G1.13o.** Three claims in `aqa-3.6.tsv` said what is false: .d (every motor neurone's cell body in the CNS) and .h
+(terminals always on skeletal muscle) now hold for a new local term, `somatic_motor_neuron` (a motor neurone; no CL term
+in our closure), and .j (myelin sheath part of a Schwann cell) now holds in the peripheral nervous system only. Those
+three overstated claims had been holding up 3.6.2.1-1's whole verdict. Once they were true, the row's F2 and F7 showed
+the same overstatement and were reworded (above). Haiku now misses F1 (carries impulses from the CNS: stated "in most
+cases", since autonomic motor neurones start in a ganglion) and F3 (dendrites as extensions, a judge miss: 3 of 3
+draws said so before). The row is in part, but its claims are now true. The textbook's `PR:P68133` for actin
+(`TextbookClaimsR2`) is left: changing it means a new import, not a relabel.
+
+**3.8.2.3-1 lost its whole verdict on a fact no one changed.** Its F7 (malignant tumours often need chemotherapy or
+radiotherapy as well as surgery) was stated in all 3 draws before; with F2 and F4 reworded, all 3 new draws say the claims
+give the treatments only "in some cases" and the return only against benign tumours. Opus calls the row whole.
+
+**Controls.** With its own facts as claims, Haiku finds all of them on all 121 rows. Drop-one is now exact on
+3.6.1.2-1 (it was an exception), so 5 exceptions remain. Opus drop-one on 3.1 is exact. Two control answers came from batches
+that held several calls, and both were wrong: the positive control of 3.6.1.2-1 missed F3, giving the reason of the
+drop call in the same batch word for word, and the drop-one of 3.6.4.3-3 missed a second fact (F3 as well as F6). Each was asked once more,
+alone, and the new answer kept. From here, one call per subagent.
+
+**Route.** The subagent route only ($0 API; the CLI login had expired). About 60 Haiku and 9 Opus calls, about 1 million
+subagent tokens. Same commands as G1.13f, h.

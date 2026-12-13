@@ -307,11 +307,11 @@ def aqa_3_6_2_1_1_c : Statement where
   text := "The cell body holds the nucleus"
   claim := .rel Rel.hasPart (e_GO_0043025.inCtx { cellType := e_CL_0000100 }) e_GO_0005634
   evidence := []
-/-- A motor neurone's cell body lies in the central nervous system -/
+/-- A somatic motor neurone's cell body lies in the central nervous system (an autonomic one's may lie in a ganglion) -/
 def aqa_3_6_2_1_1_d : Statement where
   id := "aqa-3.6.2.1-1.d"
-  text := "A motor neurone's cell body lies in the central nervous system"
-  claim := .rel Rel.locatedIn (e_GO_0043025.inCtx { cellType := e_CL_0000100 }) e_UBERON_0001017
+  text := "A somatic motor neurone's cell body lies in the central nervous system (an autonomic one's may lie in a ganglion)"
+  claim := .rel Rel.locatedIn (e_GO_0043025.inCtx { cellType := e_BLN_somatic_motor_neuron }) e_UBERON_0001017
   evidence := []
 /-- A motor neurone has dendrites -/
 def aqa_3_6_2_1_1_e : Statement where
@@ -331,11 +331,11 @@ def aqa_3_6_2_1_1_g : Statement where
   text := "The axon ends in axon terminals"
   claim := .rel Rel.hasPart e_CL_0000100 e_GO_0043679
   evidence := []
-/-- Its axon terminals sit against muscle fibres -/
+/-- A somatic motor neurone's axon terminals sit against skeletal muscle fibres -/
 def aqa_3_6_2_1_1_h : Statement where
   id := "aqa-3.6.2.1-1.h"
-  text := "Its axon terminals sit against muscle fibres"
-  claim := .rel ⟨.ro, 2220, false⟩ (e_GO_0043679.inCtx { cellType := e_CL_0000100 }) e_CL_0008002
+  text := "A somatic motor neurone's axon terminals sit against skeletal muscle fibres"
+  claim := .rel ⟨.ro, 2220, false⟩ (e_GO_0043679.inCtx { cellType := e_BLN_somatic_motor_neuron }) e_CL_0008002
   evidence := []
 /-- The axon of a motor neurone is usually wrapped in a myelin sheath -/
 def aqa_3_6_2_1_1_i : Statement where
@@ -343,17 +343,23 @@ def aqa_3_6_2_1_1_i : Statement where
   text := "The axon of a motor neurone is usually wrapped in a myelin sheath"
   claim := .quant .most (.rel Rel.surroundedBy (e_GO_0030424.inCtx { cellType := e_CL_0000100 }) e_GO_0043209)
   evidence := []
-/-- The myelin sheath is made by Schwann cells wrapped round the axon -/
+/-- Outside the brain and spinal cord, the myelin sheath is part of a Schwann cell wrapped round the axon -/
 def aqa_3_6_2_1_1_j : Statement where
   id := "aqa-3.6.2.1-1.j"
-  text := "The myelin sheath is made by Schwann cells wrapped round the axon"
-  claim := .rel Rel.partOf e_GO_0043209 e_CL_0002573
+  text := "Outside the brain and spinal cord, the myelin sheath is part of a Schwann cell wrapped round the axon"
+  claim := .rel Rel.partOf (e_GO_0043209.inCtx { anatomy := e_UBERON_0000010 }) e_CL_0002573
   evidence := []
 /-- Nodes of Ranvier are gaps in the sheath along the axon -/
 def aqa_3_6_2_1_1_k : Statement where
   id := "aqa-3.6.2.1-1.k"
   text := "Nodes of Ranvier are gaps in the sheath along the axon"
   claim := .rel Rel.partOf e_GO_0033268 e_GO_0030424
+  evidence := []
+/-- A somatic motor neurone is a motor neurone -/
+def aqa_3_6_2_1_1_l : Statement where
+  id := "aqa-3.6.2.1-1.l"
+  text := "A somatic motor neurone is a motor neurone"
+  claim := .rel Rel.isA e_BLN_somatic_motor_neuron e_CL_0000100
   evidence := []
 /-- A myelin sheath speeds conduction of a nerve impulse -/
 def aqa_3_6_2_1_6_a : Statement where

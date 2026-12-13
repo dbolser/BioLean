@@ -2,6 +2,20 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (PR 148, G1.13n, o: facts and claims stronger than the biology)
+
+- **G1 97.0 to 97.7 percent (292 to 294 of 301).** Nine pinned facts were stronger than the biology and now say what
+  is true ("most enzymes", "most types of receptor", the collecting duct outside the nephron, "nearly every band",
+  "often many mitochondria", no causal capsule, the somatic motor neurone). 3.1.4.2-4, 3.6.1.2-1, 3.6.4.3-3 and
+  3.8.4.3-2 are now whole. Opus calls every judged row of 3.6 and 3.8 whole.
+- **True claims cost a row.** 3.6.2.1-1 was whole only because three false claims (every motor neurone's cell body in the
+  CNS, every terminal on skeletal muscle, every myelin sheath part of a Schwann cell) let the judge read its facts as
+  stated. With those claims made true, its facts showed the same overstatement; after rewording, Haiku still wants
+  "from the CNS" unhedged. 3.8.2.3-1 lost F7 on new draws though F7 did not change. `docs/g1-judge.md`, "Facts
+  stronger than the biology".
+- **Batches of several calls leak between calls.** A positive control copied its neighbour's reason word for word.
+  Pending calls now go one per subagent.
+
 ## 2026-12-13 (PR 146, G3.15f: Gaucher disease genes and treatments)
 
 - **Gaucher disease's lowest share 0 to 4.8 percent**, now set by symptoms (7 of 147). GBA1 joins step 3 (1 paper);
