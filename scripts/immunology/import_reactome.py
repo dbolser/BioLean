@@ -11,17 +11,23 @@ Sources, all Reactome release 98:
                       candidates, which regulations are "required", and the reaction a human one was inferred from
                       (with that reaction's papers). Fetched once, 20 ids a request, and pinned in
                       data/immunology/reactome_service.json; the script stops if the live release is not 98.
+  UniProt             the sequence length of each accession (rest.uniprot.org, fields accession and length), pinned
+                      in data/immunology/uniprot_lengths.tsv, so the range (1, length) BioPAX gives most full-length
+                      proteins is dropped.
 
 Each reaction becomes a list of claims shaped like BioLean/Examples/ReactomeProbe.lean (has_input, has_output,
 consumes, produces, occurs_in, enables, is_a its GO function, signed effect of each regulator, part_of each pathway it
-sits in, and every complex part, set member and fragment reachable from its participants). Every claim carries the
+sits in, and every complex part, set member and fragment reachable from its participants). Every protein is a
+protein form (decision D11, BioLean/ProteinForm.lean): its accession, its residue range unless that is the whole
+chain, and its PSI-MOD residues with their positions; a form with a range `is_a` its accession (`fragmentOf`). Every claim carries the
 reaction's own papers as author statements (GO TAS, ECO:0000304). A reaction with no paper of its own that Reactome
 inferred from another species' reaction takes that reaction's papers, marked with the taxon. A candidate set member
 is stated with its paper as a `hypothesis` (weight 0), as the probe proposed.
 
-What is lost per reaction (column `lost` of reactome_stated.tsv), as in the probe: residue position, fragment range,
-entity without an id outside Reactome, "required" regulation; and new here, regulation by an event (BioPAX names a
-pathway or reaction as controller; the core's `effect` target is a process, its agent an entity).
+What is lost per reaction (column `lost` of reactome_stated.tsv): entity without an id outside Reactome, polymer
+unit, "required" regulation, regulation by an event (BioPAX names a pathway or reaction as controller; the core's
+`effect` target is a process, its agent an entity). The probe's residue position and fragment range are no longer
+lost: protein forms state them (G2.8f).
 
     uv run python scripts/immunology/import_reactome.py            # regenerate the Lean, the TSVs and the summary
     uv run python scripts/immunology/import_reactome.py --check    # offline: regenerate in memory, fail on any diff
@@ -41,6 +47,8 @@ OUT_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
 SERVICE_PIN = DATA / 'reactome_service.json'
 STATED = DATA / 'reactome_stated.tsv'
 SAMPLE = DATA / 'reactome_biopax_sample.tsv'
+LENGTHS = DATA / 'uniprot_lengths.tsv'
+UNIPROT = 'https://rest.uniprot.org/uniprotkb'
 SUMMARY = DATA / 'reactome_import_summary.json'
 PROBE = DATA / 'reactome_probe_sample.tsv'
 RELEASE = bl.REACTOME_RELEASE
@@ -308,13 +316,45 @@ def pubmed_year(pmid):
     return int(m[1])
 
 
+def uniprot_lengths(accs, offline):
+    """{accession curie: UniProt sequence length}, pinned in LENGTHS; fetches the accessions it lacks. An isoform
+    (`P01116-2`) is its own sequence, fetched by search with isoforms included; the isoform an entry displays
+    (`P0DTD1-1`) search does not return, so it takes the entry's length. One UniProt has no length for is pinned with
+    an empty length and keeps BioPAX's range."""
+    pinned = {}
+    if LENGTHS.exists():
+        with open(LENGTHS, newline='', encoding='utf-8') as f:
+            pinned = {r['accession']: int(r['length']) if r['length'] else None for r in csv.DictReader(f, delimiter='\t')}
+    todo = sorted({a.removeprefix('UniProtKB:') for a in accs} - pinned.keys())
+    if todo:
+        if offline: sys.exit(f'{LENGTHS} lacks {len(todo)} accessions; run without --check')
+        canon, iso = [a for a in todo if '-' not in a], [a for a in todo if '-' in a]
+        urls = [f'{UNIPROT}/accessions?accessions={",".join(canon[n:n + 500])}&fields=accession,length&format=tsv'
+                for n in range(0, len(canon), 500)]
+        urls += [f'{UNIPROT}/search?query=' + '+OR+'.join(f'accession:{a}' for a in iso[n:n + 20]) +
+                 '&includeIsoform=true&fields=accession,length&format=tsv&size=500' for n in range(0, len(iso), 20)]
+        for url in urls:
+            for line in bl.get(url).decode().splitlines()[1:]:
+                acc, n = line.split('\t')
+                if acc in todo: pinned[acc] = int(n)
+            time.sleep(0.3)
+        for a in [a for a in iso if a not in pinned]:
+            head, *rows = bl.get(f'{UNIPROT}/{a.split("-")[0]}?fields=accession,length,cc_alternative_products'
+                                 '&format=tsv').decode().splitlines()
+            if rows and f'IsoId={a}; Sequence=Displayed' in rows[0]: pinned[a] = int(rows[0].split('\t')[1])
+        pinned |= {a: None for a in todo if a not in pinned}
+        with open(LENGTHS, 'w', newline='', encoding='utf-8') as f:
+            f.write('accession\tlength\n' + ''.join(f'{a}\t{n or ""}\n' for a, n in sorted(pinned.items())))
+    return {f'UniProtKB:{a}': n for a, n in pinned.items() if n}
+
+
 # --- the model of one entity -------------------------------------------------------------------------------------
 
 class Model:
     """Lean names, kinds and expressions of the entities, and the claims each one brings."""
 
-    def __init__(self, bp, terms, fragments, candidates):
-        self.bp, self.terms, self.fragments, self.candidates = bp, terms, fragments, candidates
+    def __init__(self, bp, terms, lengths, candidates):
+        self.bp, self.terms, self.lengths, self.candidates = bp, terms, lengths, candidates
         self.entities = {}        # rdf id -> (lean name, kind, expression, docstring)
         self.compartments, self.mods, self.functions, self.processes = {}, {}, {}, {}
 
@@ -333,16 +373,22 @@ class Model:
         stid, label = bp.stid(k), bp.label(k)
         name = lean_name(stid)
         ref = None if bp.members(k) or bp.cls(k) == 'Complex' else bp.reference(k)
+        form = protein_form(bp, k, self.lengths)
         if bp.cls(k) == 'Complex' and not bp.members(k):
             expr = f'(cplx {lean_str(stid)} {lean_str(label)})'
-        elif ref and not (bp.cls(k) == 'Protein' and k in self.fragments):
+        elif form:
+            expr = form[1]
+        elif ref and bp.cls(k) != 'Protein':
             expr = f'(⟨{lean_str(ref[0])}, {lean_str(ref[1])}⟩ : E .{kind})'
         else:
             expr = f'(⟨{lean_str("Reactome:" + stid)}, {lean_str(label)}⟩ : E .{kind})'
+            if bp.cls(k) == 'Protein' and not bp.members(k) and any(m for m, _, _ in bp.residues(k)):
+                # no accession, or a range end Reactome does not know: the Reactome id names the chain; its residues
+                # are still said
+                expr = pf.lean_expr(expr, None, [(m, p) for m, _, p in bp.residues(k) if m], lean_name)
         if bp.cls(k) == 'Protein' and not bp.members(k):
-            for mod in sorted({m for m, _, _ in bp.residues(k) if m}):
-                self.mods[mod] = next(t for m, t, _ in bp.residues(k) if m == mod)
-                expr = f'(modified {expr} {lean_name(mod)})'
+            for mod, term, _ in bp.residues(k):
+                if mod: self.mods.setdefault(mod, term)
         loc = self.loc(k)
         if loc: expr = f'at_ {expr} {lean_name(loc[0])}'
         self.entities[k] = (name, kind, expr, label)
@@ -366,7 +412,7 @@ class Model:
                 claims.append(f'part{LETTER[self.kind(c)]} {me} {self.entity(c)}')
                 if n > 1: claims.append(f'.count {me} {self.entity(c)} {n}')
                 self.structure(c, claims, candidates, seen)
-        elif bp.cls(k) == 'Protein' and k in self.fragments:
+        elif bp.cls(k) == 'Protein' and (form_range(bp, k, self.lengths) or range_unknown(bp, k)):
             acc, sym = bp.reference(k)
             claims.append(f'fragmentOf {me} ⟨{lean_str(acc)}, {lean_str(sym)}⟩')
 
@@ -411,37 +457,31 @@ def controllers(bp, rxn):
     return cats, regs
 
 
-def protein_form(bp, k, lengths):
-    """D11 worked example, not yet used by the import (TODO.md, G2.8f): BioPAX protein k as a protein form, as
-    (curie, Lean term), or None if k has no accession. `lengths` maps an accession curie to its UniProt sequence
-    length, so that the range (1, length) BioPAX gives most full-length proteins is dropped. The Lean term uses the
-    helper `form` of `BioLean/Examples/ReactomeForms.lean`, and the import's names for PSI-MOD terms."""
+def range_unknown(bp, k):
+    """Reactome writes -1 for a range end it does not know (`PKP1(?-?)`); a form cannot say that."""
+    return bp.cls(k) == 'Protein' and any(x is not None and x < 1 for x in bp.range(k))
+
+
+def form_range(bp, k, lengths):
+    """The residue range of protein k's form: BioPAX's, or None when it has none or it is the whole UniProt chain."""
     ref = bp.reference(k)
-    if bp.cls(k) != 'Protein' or bp.members(k) or not ref: return None
-    rng = pf.normalise_range(bp.range(k), lengths.get(ref[0]))
+    return pf.normalise_range(bp.range(k), lengths.get(ref[0])) if ref else None
+
+
+def protein_form(bp, k, lengths):
+    """BioPAX protein k as a protein form (decision D11), as (curie, Lean term), or None if k is not a protein with an
+    accession. `lengths` maps an accession curie to its UniProt sequence length, so that the range (1, length) BioPAX
+    gives most full-length proteins is dropped. The Lean term uses the helper `form` of
+    `BioLean/Examples/ReactomeForms.lean`, and the import's names for PSI-MOD terms."""
+    ref = bp.reference(k)
+    if bp.cls(k) != 'Protein' or bp.members(k) or not ref or range_unknown(bp, k): return None
+    rng = form_range(bp, k, lengths)
     residues = [(mod, pos) for mod, _, pos in bp.residues(k) if mod]
     return (pf.curie(ref[0], rng, residues),
             pf.lean_expr(f'(⟨{lean_str(ref[0])}, {lean_str(ref[1])}⟩ : E .protein)', rng, residues, lean_name))
 
 
 def is_event(bp, k): return bp.cls(k) in ('Pathway', 'BiochemicalReaction', 'TemplateReaction', 'Degradation')
-
-
-def fragment_forms(bp, rxns):
-    """Protein entities named by their Reactome id: those whose accession appears with two ranges in one reaction
-    (the probe's rule for a fragment)."""
-    out = set()
-    for rxn in rxns:
-        left, right = bp.sides(rxn)
-        cats, regs = controllers(bp, rxn)
-        forms = collections.defaultdict(set)
-        for r in left + right + [c for c, _ in cats] + [c for c, _ in regs if not is_event(bp, c)]:
-            for k in bp.leaves(r):
-                if bp.cls(k) == 'Protein' and not bp.members(k) and bp.reference(k):
-                    forms[bp.reference(k)[0]].add((bp.range(k), k))
-        for acc, fs in forms.items():
-            if len({rg for rg, _ in fs}) > 1: out |= {k for _, k in fs}
-    return out
 
 
 def reaction(bp, model, rid, row, flags, pmids, terms):
@@ -498,11 +538,9 @@ def reaction(bp, model, rid, row, flags, pmids, terms):
 
     f = facts(bp, left + right + [c for c, _ in cats] + [c for c, _ in regs if not is_event(bp, c)])
     io_f = facts(bp, left + right)
-    frag = any(k in model.fragments for root in left + right + [c for c, _ in cats] + [c for c, _ in regs]
-               for k in bp.leaves(root))
     lost = []
-    if f['positions']: lost.append('residue position')
-    if frag: lost.append('fragment')
+    if any(range_unknown(bp, k) for root in left + right + [c for c, _ in cats] + [c for c, _ in regs if not is_event(bp, c)]
+           for k in bp.leaves(root) if not bp.members(k)): lost.append('range end unknown')
     if f['ungrounded']: lost.append('entity without id')
     if f['polymers']: lost.append('polymer unit')
     if fl['requirement']: lost.append('requirement')
@@ -576,24 +614,43 @@ def compare_sample(rows):
     return out
 
 
+def forms_summary(bp, prots, lengths):
+    """How the imported proteins with an accession become forms: ranges dropped as the whole chain, ranges kept."""
+    acc = lambda k: bp.reference(k)[0]   # noqa: E731
+    with_range = [k for k in prots if bp.range(k) != (None, None)]
+    whole = [k for k in with_range if form_range(bp, k, lengths) is None]
+    unknown = [k for k in prots if range_unknown(bp, k)]
+    forms = {protein_form(bp, k, lengths)[0] for k in prots if k not in unknown}
+    invalid = sorted(bp.stid(k) for k in prots if k not in unknown and not pf.valid(
+        form_range(bp, k, lengths), [(m, p) for m, _, p in bp.residues(k) if m]))
+    past = sorted(bp.stid(k) for k in with_range if k not in unknown and acc(k) in lengths
+                  and bp.range(k)[1] > lengths[acc(k)])
+    return {'proteins': len(prots), 'accessions': len({acc(k) for k in prots}), 'distinct_forms': len(forms),
+            'biopax_range': len(with_range), 'range_is_whole_chain': len(whole),
+            'range_kept': len(with_range) - len(whole) - len(unknown), 'range_end_unknown': len(unknown),
+            'range_past_uniprot_length': past, 'with_residues': sum(bool(bp.residues(k)) for k in prots),
+            'accessions_without_length': sorted({acc(k) for k in prots} - lengths.keys()),
+            'residues_not_valid': invalid}
+
+
 # --- writing -----------------------------------------------------------------------------------------------------
 
 def helpers_module():
     kinds = ['protein', 'chemical', 'component', 'gene']
-    lines = [f'import BioLean.Examples.ReactomeProbe\n\n/-! # Reactome immune reactions: helpers\n\n{HEADER}\n\n'
+    lines = [f'import BioLean.Examples.ReactomeForms\n\n/-! # Reactome immune reactions: helpers\n\n{HEADER}\n\n'
              'The probe\'s helpers (`BioLean/Examples/ReactomeProbe.lean`) and the ones the import adds. Relation and '
              'kinds are fixed per helper, so `Rel.accepts` is decided once per helper, not once per statement. -/\n',
              'namespace BioLean.Immune.Reactome\nopen BioLean BioLean.ReactomeProbe\n',
              'export BioLean.ReactomeProbe (E rxn cplx at_ ref inP inC inX inG outP outC outX occursIn partP partC partX',
-             '  enablesP enablesX isFunction fragmentOf)\n',
+             '  enablesP enablesX isFunction fragmentOf)',
+             '-- a protein form (decision D11): accession, residue range unless the whole chain, PSI-MOD residues',
+             'export BioLean.ReactomeForms (form)\n',
              'def outG (r : E .process) (x : E .gene) : Claim := .rel Rel.hasOutput r x',
              'def partG (x : E .component) (p : E .gene) : Claim := .rel Rel.hasPart x p',
              'def enablesC (p : E .chemical) (r : E .process) : Claim := .rel Rel.enables p r',
              'def enablesG (p : E .gene) (r : E .process) : Claim := .rel Rel.enables p r',
              'def partOf (r pathway : E .process) : Claim := .rel Rel.partOf r pathway',
              'def isProcess (pathway go : E .process) : Claim := .rel Rel.isA pathway go',
-             '/-- A protein with a modified residue of the given PSI-MOD kind; the position is not said. -/',
-             'def modified (p : E .protein) (residue : E .chemical) : E .protein := p.refine Rel.hasPart residue',
              '/-- A set member: `m is_a s`. A set takes the kind of its members; a mixed set is a component. -/']
     for a in kinds:
         for b in kinds:
@@ -651,9 +708,10 @@ def entity_modules(model):
     for i in range(0, len(ents), ENTITIES_PER_MODULE):
         part = ents[i:i + ENTITIES_PER_MODULE]
         out = [f'import BioLean.Lib.Immune.ReactomeTerms\n\n/-! # Reactome immune reactions: entities, part '
-               f'{len(mods) + 1}\n\n{HEADER}\n\n{len(part)} physical entities, each named by its Reactome id. A protein, '
-               'small molecule or gene with an id outside Reactome is that id, refined by its modified residues and '
-               'its compartment; a complex or set is its Reactome id. -/\n',
+               f'{len(mods) + 1}\n\n{HEADER}\n\n{len(part)} physical entities, each named by its Reactome id. A protein '
+               'is a protein form (accession, residue range unless the whole chain, modified residues with positions); '
+               'a small molecule or gene with an id outside Reactome is that id; each in its compartment. A complex '
+               'or set is its Reactome id. -/\n',
                'namespace BioLean.Immune.Reactome\nopen BioLean\n']
         for name, kind, expr, label in part:
             out.append(f'/-- {lean_doc(label)} -/')
@@ -764,7 +822,11 @@ def main():
                    if bp.cls(k) == 'PhysicalEntity' and not bp.members(k) and not bp.reference(k)})
     flags = service_flags([r['id'] for r in rows], sets, bare, {r['id'] for r in rows if not pmids.get(r['id'])}, offline)
     bp.polymers = {i for i, c in flags['classes'].items() if c == 'Polymer'}
-    model = Model(bp, terms, fragment_forms(bp, rxns), flags['sets'])
+    prots = {k for rxn in rxns for c in sum(bp.sides(rxn), []) + [c for c, _ in sum(controllers(bp, rxn), [])]
+             if not is_event(bp, c) for k in bp.leaves(c)
+             if bp.cls(k) == 'Protein' and not bp.members(k) and bp.reference(k)}
+    lengths = uniprot_lengths({bp.reference(k)[0] for k in prots}, offline)
+    model = Model(bp, terms, lengths, flags['sets'])
     blocks, stated = [], []
     for row in rows:
         src, st, n = reaction(bp, model, row['id'], row, flags, pmids, terms)
@@ -802,6 +864,7 @@ def main():
         'verdict_with_paper': dict(sorted(c(s['verdict'] for s in stated if s['papers']).items())),
         'lost': dict(lost.most_common()),
         'lost_only': dict(c(s['lost'] for s in stated if s['verdict'] == 'loss' and '; ' not in s['lost']).most_common()),
+        'protein_forms': forms_summary(bp, prots, lengths),
         'paper_years_missing': sorted({p for r in rows for p in pmids.get(r['id'], []) if p not in bp.pubmed}),
         'probe_sample_from_biopax': {k: {'agree': v['agree'], 'differ': v['differ']} for k, v in comparison.items()},
     }
