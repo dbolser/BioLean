@@ -581,6 +581,10 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 118 (G2.8c, Opus 5.5): **Reactome entities without id. Reactions stated in full with a paper
+  went from 1,399 to 1,573 of 1,917 (73.0 to 82.1 percent); 136 of them rest on a ChEBI class.** 71 drugs are now their
+  Guide to Pharmacology ligand id. 87 bare entities ("Antigen", viral dsRNA) are stated `is_a` the ChEBI class Reactome
+  links them to. "Entity without id" fell from 387 to 147 reactions; the rest is G2.8h. `docs/g2-reactome-import.md`, "G2.8c".
 - 2026-12-13 pull request 116 (G2.8f, Opus 5.5): **the Reactome import as D11 protein forms. Reactions stated in full
   with a paper went from 505 to 1,399 of 1,917 (26.3 to 73.0 percent); in the probe's 100, 75 are in full (it predicted
   27 to 72).** UniProt lengths are pinned for 2,511 accessions, and 2,115 whole-chain ranges are dropped. "Range end
