@@ -724,7 +724,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request NNN (G3.4b and G3.15d, Opus 5.5): **29 skeleton steps no longer take a term that is not the
+- 2026-12-13 pull request 142 (G3.4b and G3.15d, Opus 5.5): **29 skeleton steps no longer take a term that is not the
   step, and no two steps share a term; no G3 measure moves.** The 39 steps on one unmarked term are judged in
   `data/diseases/step_terms.tsv` (15 keep, 24 local, a reason each), plus 7 rows settling shared DECREASED or INCREASED
   terms; local ones get grounding `.relatedTerm` (local ids 280 to 309 of 402). Gaucher's self-claim (G3.15d) and its

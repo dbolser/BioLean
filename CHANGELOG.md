@@ -2,7 +2,7 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
-## 2026-12-13 (PR NNN, G3.4b and G3.15d: a step's one term names it only when a person says so)
+## 2026-12-13 (PR 142, G3.4b and G3.15d: a step's one term names it only when a person says so)
 
 - **29 skeleton steps no longer take a term that is not the step; no G3 measure moves.** Each of the 39 steps whose one
   GO or ChEBI term DisMech leaves unmarked was read, with its description, and judged in `data/diseases/step_terms.tsv`
