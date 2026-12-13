@@ -102,6 +102,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.8k). 43 of 243 checklist genes reach a step by curated GO (28 with experimental PMID seeds; GCK already joined,
   skeleton genes KCNJ11, PPARG, SLC30A8, TCF7L2 all placed). Write join links from `data/diseases/joins/gene_steps.tsv`
   and run `link_evidence.py` as G3.8d/f did for RA.
+- **G3.17i One writer for gene join links** (code, small; step-out 2026-12-13 15:0x). G3.17a to h each say "write
+  gene join links from `gene_steps.tsv`" by hand. After G3.17a lands, lift its writer into
+  `scripts/diseases/gene_steps.py links <disease>` (links plus GO experimental PMID seeds), so G3.17b to h become
+  one command each before the search.
 - **G3.17b Coronary artery disease: search the 36 curated GO-placed genes** (bulk; from G3.17, PR 114). 36 of 154
   checklist genes reach a step by curated GO (27 with experimental PMID seeds, 6 of 6 specific-GO steps reached). Needs
   the CAD skeleton registered first (G3.8c); write gene join links from `gene_steps.tsv`.
