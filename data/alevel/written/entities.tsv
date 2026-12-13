@@ -2825,3 +2825,17 @@ desired_allele_carriage	phenotype	BLN:desired_allele_carriage	carriage of allele
 parent_selection	process	BLN:parent_selection	choice of animals or plants for breeding
 population_fingerprinting	process	BLN:population_fingerprinting	genetic fingerprinting of many individuals of a population
 band_pattern_variety	phenotype	BLN:band_pattern_variety	number of different band patterns in a population sample
+c1_hydroxyl	chemical	BLN:c1_hydroxyl	hydroxyl group on carbon 1 of glucose
+below_ring_plane	component	BLN:below_ring_plane	space below the plane of the glucose ring as drawn
+above_ring_plane	component	BLN:above_ring_plane	space above the plane of the glucose ring as drawn
+c1_oh_position	phenotype	BLN:c1_oh_position	position of the hydroxyl group on carbon 1 of glucose
+glucose_anomer_form	phenotype	BLN:glucose_anomer_form	alpha or beta form of glucose
+alternating_inversion	phenotype	BLN:alternating_inversion	180-degree rotation of every second glucose unit relative to its neighbours
+chain_straightness	phenotype	BLN:chain_straightness	straightness of a polysaccharide chain
+many_ch_bonds	phenotype	BLN:many_ch_bonds	high number of carbon-hydrogen bonds per unit mass
+compact_energy_store	chemical	BLN:compact_energy_store	compact energy store
+many_hbonds	phenotype	BLN:many_hbonds	large number of hydrogen bonds between polar R groups
+reaction_specific	phenotype	BLN:reaction_specific	specificity for one reaction or one type of reaction
+interchain_hbond	chemical	BLN:interchain_hbond	hydrogen bond between neighbouring cellulose chains
+long_chain	phenotype	BLN:long_chain	long chain length
+dissolved_solute	chemical	BLN:dissolved_solute	solute dissolved in the cell's water

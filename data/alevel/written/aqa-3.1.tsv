@@ -409,3 +409,29 @@ aqa-3.1.8-3.m	3.1.8-3	.mediatedBy @na_export .pos (.process @na_aa_cotransport) 
 aqa-3.1.8-3.n	3.1.8-3	.rel #part @backbone @phosphate_group	The backbone of a DNA strand has phosphate groups
 aqa-3.1.8-3.o	3.1.8-3	.rel #cov (@phosphate_group.refine Rel.partOf @backbone) @deoxyribose	In the backbone a phosphate group joins the sugars
 aqa-3.1.8-3.p	3.1.8-3	.rel #break @atp_hydrolysis @terminal_phosphate_bond	ATP hydrolysis breaks the bond to the last phosphate
+aqa-3.1.2-4.k	3.1.2-4	.rel #loc (@c1_hydroxyl.refine Rel.partOf @alpha_glucose) @below_ring_plane	In alpha-glucose the hydroxyl on carbon 1 points below the ring
+aqa-3.1.2-4.l	3.1.2-4	.rel #loc (@c1_hydroxyl.refine Rel.partOf @beta_glucose) @above_ring_plane	In beta-glucose the hydroxyl on carbon 1 points above the ring
+aqa-3.1.2-4.o	3.1.2-4	.count @alpha_glucose @carbon_atom 6	Alpha-glucose has six carbon atoms
+aqa-3.1.2-4.p	3.1.2-4	.count @alpha_glucose @hydrogen_atom 12	Alpha-glucose has twelve hydrogen atoms
+aqa-3.1.2-4.q	3.1.2-4	.count @alpha_glucose @oxygen_atom 6	Alpha-glucose has six oxygen atoms
+aqa-3.1.2-4.r	3.1.2-4	.count @beta_glucose @carbon_atom 6	Beta-glucose has six carbon atoms
+aqa-3.1.2-4.s	3.1.2-4	.count @beta_glucose @hydrogen_atom 12	Beta-glucose has twelve hydrogen atoms
+aqa-3.1.2-4.t	3.1.2-4	.count @beta_glucose @oxygen_atom 6	Beta-glucose has six oxygen atoms
+aqa-3.1.2-4.u	3.1.2-4	.rel #detby @glucose_anomer_form @c1_oh_position	Whether glucose is alpha or beta is set by the position of the hydroxyl on carbon 1
+aqa-3.1.2-8.zj	3.1.2-8	.rel #char @cellulose @alternating_inversion	In cellulose every second glucose is turned over
+aqa-3.1.2-8.zk	3.1.2-8	.effect @alternating_inversion .pos (.phenotype @chain_straightness)	Turning every second glucose over makes the chain straight
+aqa-3.1.3-6.t	3.1.3-6	.rel #char @triglyceride @many_ch_bonds	A triglyceride has many carbon-hydrogen bonds for its mass
+aqa-3.1.3-6.u	3.1.3-6	.rel #role @ch_bond @energy_store	Carbon-hydrogen bonds store energy
+aqa-3.1.3-6.v	3.1.3-6	.effect @many_ch_bonds .pos (.phenotype @energy_per_mass)	Many carbon-hydrogen bonds per mass give much energy per mass
+aqa-3.1.3-6.w	3.1.3-6	.rel #role @triglyceride @compact_energy_store	Triglycerides are a compact energy store
+aqa-3.1.4.1-6.m	3.1.4.1-6	.quant .most (.rel #char @protein @many_hbonds)	Most proteins have many hydrogen bonds between R groups
+aqa-3.1.4.2-4.h	3.1.4.2-4	.quant .most (.rel #char @enzyme @reaction_specific)	Most enzymes catalyse only one reaction or type of reaction
+aqa-3.1.4.2-4.i	3.1.4.2-4	.rel #detby @reaction_specific @site_shape	That specificity is set by the shape of the active site
+aqa-3.1.5.1-6.e	3.1.5.1-6	.rel #carrier @chromosome @genetic_information	Chromosomes carry genetic information
+aqa-3.1.2-4.v	3.1.2-4	.rel #diff @glucose @c1_oh_position	Glucose molecules differ in the position of the hydroxyl on carbon 1
+aqa-3.1.2-8.zl	3.1.2-8	.rel #part @microfibril @interchain_hbond	Hydrogen bonds between neighbouring chains are part of a microfibril
+aqa-3.1.2-8.zm	3.1.2-8	.effect @interchain_hbond .pos (.phenotype @tensile_strength)	These hydrogen bonds give microfibrils high tensile strength
+aqa-3.1.2-8.zn	3.1.2-8	.rel #char @cellulose @long_chain	Cellulose is a long chain
+aqa-3.1.2-8.zo	3.1.2-8	.effect @large .neg (.process @diffusion_out)	A large molecule diffuses out of the cell less
+aqa-3.1.2-8.zp	3.1.2-8	.effect @insoluble .neg (.process @diffusion_out)	An insoluble molecule diffuses out of the cell less
+aqa-3.1.2-8.zq	3.1.2-8	.effect @dissolved_solute .neg (.phenotype @water_potential)	Dissolved solutes lower the water potential of the cell
