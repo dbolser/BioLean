@@ -170,28 +170,39 @@ def _shingles(words: list[str]) -> set[tuple[str, ...]]:
     return {tuple(words[i : i + _N]) for i in range(len(words) - _N + 1)}
 
 
-# Fields whose quote marks are search syntax the model writes (exact phrases, synonyms), not passages from the prompt.
-GENERATED = frozenset({"query", "queries"})
+# Fields that by contract copy from the call's prompt: an extracted quote, or a checker's reason citing the quote it
+# checked. Other fields (search queries, written facts) may put their own phrases in quote marks.
+GROUNDED = frozenset({"quote", "reason"})
 
 
 def strings(ans: Any) -> list[str]:
-    """Every string in an answer, depth first, except under a `GENERATED` key."""
+    """Every string in an answer, depth first."""
     if isinstance(ans, str):
         return [ans]
     if isinstance(ans, dict):
-        return [s for k, v in ans.items() if k not in GENERATED for s in strings(v)]
+        return [s for v in ans.values() for s in strings(v)]
     if isinstance(ans, list):
         return [s for v in ans for s in strings(v)]
     return []
 
 
+def grounded(ans: Any) -> list[str]:
+    """The strings an answer holds under a `GROUNDED` key, at any depth."""
+    if isinstance(ans, dict):
+        return [s for k, v in ans.items() for s in (strings(v) if k in GROUNDED else grounded(v))]
+    if isinstance(ans, list):
+        return [s for v in ans for s in grounded(v)]
+    return []
+
+
 def unquoted(ans: Any, text: str) -> list[str]:
-    """The passages an answer puts in quote marks that `text` (the call's system prompt and prompt) does not hold: a
+    """The passages an answer puts in quote marks, under a `GROUNDED` key (or in a bare string), that `text` (the call's
+    system prompt and prompt) does not hold: a
     passage of 4 or more words, split at ellipses and at an editor's square brackets ("block[s]"), is held when at least
     half of its runs of 4 words are in `text`, case, punctuation and numbers aside, so a dropped citation or two words
     swapped still pass. An answer filed under another call's key quotes that call's passage, so it shows here."""
     have, out = _shingles(_words(text)), []
-    for s in strings(ans):
+    for s in grounded(ans) if isinstance(ans, (dict, list)) else strings(ans):
         for m in _QUOTED.finditer(s):
             for piece in re.split(r"\.\.\.|…|\[[^\]]*\]|[\[\]]", next(g for g in m.groups() if g is not None)):
                 grams = _shingles(_words(piece))

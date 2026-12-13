@@ -829,3 +829,16 @@ def test_review_applies_a_recheck_to_written_marks_without_a_model(tmp_path: pat
     row = le.read_tsv(out / "marks.tsv")[0]
     assert (row["mark"], row["sound"]) == ("irrelevant", "no")
     assert row["reason"].startswith("recheck (opus): off topic An earlier recheck said refutes")
+    le.cmd_review(ns)
+    assert le.read_tsv(out / "marks.tsv")[0] == row
+    # Same verdict, corrected reason: the stale recheck reason is replaced (PR 126 review).
+    le.write_marks(re / "marks.tsv", [first[0] | {"mark": "irrelevant", "sound": "no", "reason": "not about beta cells",
+                                                  "checker_model": "opus"}])  # fmt: skip
+    le.cmd_review(ns)
+    assert le.read_tsv(out / "marks.tsv")[0]["reason"].startswith("recheck (opus): not about beta cells An earlier")
+    # The recheck's found_in comes with its verdict (it may have read full text the first run did not).
+    le.write_marks(re / "marks.tsv", [first[0] | {"mark": "supports", "sound": "yes", "reason": "fine",
+                                                  "found_in": "full text (recheck)", "checker_model": "opus"}])  # fmt: skip
+    le.cmd_review(ns)
+    row = le.read_tsv(out / "marks.tsv")[0]
+    assert (row["sound"], row["found_in"]) == ("yes", "full text (recheck)")

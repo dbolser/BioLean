@@ -33,7 +33,8 @@ Rereading (G3.10d): `--extractor-model` lets another model read the papers for q
 (checked again from the cache), so a new extractor or a larger `--max-papers` only adds quotes.
 
 Recheck: a stronger checker (Opus) reruns `check` on the quotes the first checker marked sound, into a `*-opus/` folder.
-`run --recheck DIR` takes each quote's mark, sound flag and reason from DIR/marks.tsv when DIR holds that quote, so the
+`run --recheck DIR` takes each quote's mark, sound flag, reason and where it was found from DIR/marks.tsv when DIR
+holds that quote and judged it otherwise (`apply_recheck`), so the
 marks file, the summary and the Lean statements say what the recheck said; reviewer rejections (`--rejected`) still
 apply after it. Rows kept from an earlier marks.tsv (links that wait, or that `--ids` leaves out) keep their marks as
 written. `review` applies a recheck and the rejections to the marks already in `--out` and writes them, the summary's
@@ -837,7 +838,7 @@ def load_rejections(path: Path | None) -> dict[tuple[str, ...], str]:
             f"rejected in review ({r['by']}): {r['reason']}" for r in read_tsv(path)}  # fmt: skip
 
 
-RECHECKED = ("study_type", "says_link", "right_direction", "mark", "sound", "object", "species")
+RECHECKED = ("study_type", "says_link", "right_direction", "mark", "sound", "object", "species", "found_in")
 
 
 def load_recheck(path: Path | None) -> dict[tuple[str, str, str], dict[str, str]]:
@@ -850,17 +851,22 @@ def load_recheck(path: Path | None) -> dict[tuple[str, str, str], dict[str, str]
 
 
 def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str], dict[str, str]]) -> list[dict[str, str]]:
-    """The recheck's mark, sound flag and reason replace the first checker's for every quote it checked and judged
-    otherwise. Run before `apply_rejections`. A row a reviewer rejected is left as it is. A row whose mark and sound
-    flag already match the recheck is left as it is, so applying the same recheck again (`review`) changes nothing,
-    while a corrected or replaced recheck still replaces an earlier recheck's verdict."""
+    """The recheck's marks (`RECHECKED`, with where it found the quote) and reason replace the first checker's for every
+    quote it checked and judged otherwise; where it agrees, the first checker's row stands. Run before
+    `apply_rejections`. A row a reviewer rejected is left as it is. A row an earlier recheck changed takes the current
+    recheck's verdict and reason when either differs, so a corrected recheck replaces it, while applying the same
+    recheck again (`review`) changes nothing."""
     for r in rows:
         s = recheck.get((r["link"], r["pmid"], norm(r.get("quote", ""))))
-        if s and not r["reason"].startswith("rejected in review") and any(r.get(k, "") != s.get(k, "") for k in ("mark", "sound")):
+        if not s or r["reason"].startswith("rejected in review"):
+            continue
+        head = f"recheck ({s.get('checker_model') or 'second checker'}): {s['reason']} "
+        differs = any(r.get(k, "") != s.get(k, "") for k in ("mark", "sound"))
+        stale = r["reason"].startswith("recheck (") and not r["reason"].startswith(head)
+        if differs or stale:
             before = "An earlier recheck" if r["reason"].startswith("recheck (") else f"First checker ({r.get('checker_model', '')})"
             r.update({k: s[k] for k in RECHECKED if k in s and k in r},
-                     reason=f"recheck ({s.get('checker_model') or 'second checker'}): {s['reason']} "
-                            f"{before} said {r['mark']}, sound {r['sound']}: {r['reason']}")  # fmt: skip
+                     reason=f"{head}{before} said {r['mark']}, sound {r['sound']}: {r['reason']}")  # fmt: skip
     return rows
 
 
