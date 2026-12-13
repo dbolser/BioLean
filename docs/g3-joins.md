@@ -3007,3 +3007,69 @@ causes the other.
         --lean BioLean/Lib/Diseases/AlphaMannosidosis/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/alpha_mannosidosis_links.json \
         BioLean/Lib/Diseases/AlphaMannosidosis/Statements.lean BioLean/Lib/Diseases/AlphaMannosidosis/Chains.lean
+
+## G3.15i: alpha-mannosidosis, gene and treatment
+
+**Alpha-mannosidosis's lowest share 0 to 17.4 percent; symptoms (16 of 92) now set it.** MAN2B1 joins (gene 0 to 1 of
+1) and velmanase alfa joins (treatment 0 to 1 of 1). Steps stay 5 of 5. Registered as G3.15e (links file,
+`JoinEntities.lean` with the drug, `AlphaMannosidosis.Joins` in `lakefile.toml` and `lean_models.json`; the joins test
+now covers alpha-mannosidosis). Built on PR 152's branch, which was not yet on main when this started.
+
+**The links** (`"need": 1`):
+
+| link | step | claim | basis |
+|---|---|---|---|
+| MAN2B1 | 2, mannose-rich oligosaccharide lysosomal storage (GO:0006516, glycoprotein catabolic process) | raises | `gene_steps.py links`: curated GO glycoprotein catabolic process (IC, IDA), sign from GO |
+| velmanase alfa | 1, MAN2B1 lysosomal alpha-mannosidase deficiency | lowers | ChEMBL: high-mannose oligosaccharide hydrolytic enzyme (recombinant lysosomal alpha-mannosidase) |
+
+- *MAN2B1's step.* The `basis` reads right: the enzyme takes part in glycoprotein breakdown, and step 2's Lean entity
+  is that GO process, so no `gene_link_steps.tsv` row was needed. Step 1 (the deficiency) is a local phenotype; the
+  rule prefers the process step. The generated meaning was made specific (cleaving alpha-mannosidic linkages of
+  N-glycans or mannose-rich oligosaccharides in lysosomal breakdown; loss makes them accumulate; a variant, the
+  structure or the diagnostic assay alone is not the link).
+- *Velmanase alfa's step.* The drug is the missing enzyme, so it sits on the step that names the enzyme's deficiency
+  (its annotation is alpha-mannosidase activity, DECREASED), as `.neg (.phenotype s_man2b1...)`. Following G3.15g's
+  finding (PR 146: enzyme replacement quotes describe the product, not what it does), the meaning accepts a quote
+  that the drug replaces or restores alpha-mannosidase activity, is taken up into cells or lysosomes as active
+  enzyme, or lowers stored or excreted mannose-rich oligosaccharides; a product description or a clinical outcome
+  alone (walking test, IgG, lung function) is not the link.
+
+**Search (2026-12-13), pending route.** Haiku queries, extraction and checker (subagents), 12 papers a link (MAN2B1
+read only its 2 GO seed papers). **Opus rechecked every found quote**, not only Haiku's sound ones (as PR 152), with one
+rule for and against. No quote refutes either link.
+
+| link | papers read | quotes | Haiku sound | Opus kept |
+|---|---|---|---|---|
+| velmanase alfa | 12 | 5 | 4 | 3 papers |
+| MAN2B1 | 2 (GO seed papers) | 3 | 1 | 2 papers |
+
+- **Velmanase alfa, kept:** a review ("reaches lysosomes through mannose-6-phosphate receptors and breaks down
+  accumulated mannose-rich oligosaccharides", PMID 42482083), a case report (ERT with recombinant alpha-mannosidase
+  gives "reduced serum oligosaccharide levels", PMID 42553539) and a mouse study (rhLAMAN given intravenously,
+  "immunohistochemistry revealed lysosomal delivery of the injected enzyme", PMID 18713755). Opus turned down a Haiku
+  pass from a mouse study ("human LAMAN ... sufficient to clear liver, kidney and heart from neutral oligosaccharides",
+  PMID 15269179: the quote names neither the recombinant drug nor mannose-rich oligosaccharides) and agreed with
+  Haiku's turn-down of "neuropathology ... can be efficiently treated" (an outcome only).
+- **MAN2B1, kept:** "This enzyme is required for the degradation of N-linked carbohydrates during glycoprotein
+  catabolism" (PMID 8910458) and "LysMan cleaved all of the alpha-linked mannose residues from high mannose
+  oligosaccharides except the core alpha1-6mannose residue" (PMID 16115860, a Haiku turn-down Opus passed). Opus
+  turned down the cDNA expression sentence of PMID 8910458 (it names the enzyme only in the sentence before).
+- **The ERT meaning worked where Gaucher's did not:** the enzyme-replacement quotes that passed state uptake,
+  lysosomal delivery or oligosaccharide clearance, the three things the meaning lists.
+- **Cautions.** The two human velmanase papers are dated 2026, one a single case report; the third is a mouse study.
+  No person has checked the marks. Chains do not change (`skeleton_chains.py` rerun, same file); 20 of 21 chains
+  still start at a grouping step (G3.15j).
+
+Rerun (cached, so free), `S=alpha_mannosidosis`, `M=AlphaMannosidosis`:
+
+    L=data/evidence/${S}_join_links.json; D=data/evidence/$S/joins
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model haiku \
+        --checker-model haiku --max-papers 12 --link-workers 2 --rejected $D/rejected.tsv --pending FILE
+    # $D-opus/all-quotes.tsv = $D/marks.tsv as the search wrote it (every quote)
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/all-quotes.tsv --out $D-opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/$M/JoinStatements.lean \
+        BioLean/Lib/Diseases/$M/Joins.lean
+    uv run python scripts/coverage/g3.py --disease $S
