@@ -29,15 +29,17 @@
     },
     "sickle_cell_disease": {
       "lean_modules": [
-        "BioLean.Lib.Diseases.SickleCellDisease"
+        "BioLean.Lib.Diseases.SickleCellDisease",
+        "BioLean.Lib.Diseases.SickleCellDisease.Chains"
       ],
-      "notes": "G3.12d baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.10 did for rheumatoid arthritis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned."
+      "notes": "G3.12d baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.10 did for rheumatoid arthritis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.12f adds the DisMech links signed (data/evidence/sickle_cell_disease_links.json, written by scripts/diseases/skeleton_links.py), statements from the G3.5 search (Opus extraction, Haiku check, Opus recheck; 1 sound paper a link), and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py)."
     },
     "hemophilia_a": {
       "lean_modules": [
-        "BioLean.Lib.Diseases.HemophiliaA"
+        "BioLean.Lib.Diseases.HemophiliaA",
+        "BioLean.Lib.Diseases.HemophiliaA.Chains"
       ],
-      "notes": "G3.12d baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.10 did for rheumatoid arthritis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned."
+      "notes": "G3.12d baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.10 did for rheumatoid arthritis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.12f adds the DisMech links signed (data/evidence/hemophilia_a_links.json, written by scripts/diseases/skeleton_links.py), statements from the G3.5 search (Opus extraction, Haiku check, Opus recheck; 1 sound paper a link), and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py)."
     }
   }
 }
