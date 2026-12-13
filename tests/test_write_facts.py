@@ -140,6 +140,7 @@ def test_write_with_pending_records_calls_then_reads_answers(tmp_path, monkeypat
         raise AssertionError("no model may run in pending mode")
 
     monkeypatch.setattr(wf, "MODEL", ModelCalls(tmp_path / "cache", "test", run=no_cli))
+    monkeypatch.setattr(wf.judge, "board_wording", lambda: (set(), set()))  # the git-ignored source is optional
     out, pend = tmp_path / "out.tsv", tmp_path / "pending.json"
     argv = ["write", "--section", "3.2", "--model", "claude-sonnet-5-5", "--out", str(out), "--pending", str(pend)]
     wf.main(argv)
