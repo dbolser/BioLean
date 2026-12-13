@@ -139,9 +139,10 @@ def test_mouse_functions():
     sure = sum(base(r) and (int(r['functions']) > 0 or int(r['go_functions']) > 0 or int(r['logdef_functions']) > 0
                             or r['id'] in human_def)
                for r in stated_rows)
-    # plus GO-CAM functions, whose items may cite only a GO_REF
+    # plus GO-CAM functions (whose items may cite only a GO_REF) and quoted candidate functions (G2.17h/G2.17e; some mouse)
     most = sum(base(r) and (int(r['functions']) > 0 or int(r['go_functions']) > 0 or int(r['gocam_functions']) > 0
-                            or int(r['logdef_functions']) > 0 or r['id'] in human_def) for r in stated_rows)
+                            or int(r['logdef_functions']) > 0 or int(r['quoted_functions']) > 0
+                            or r['id'] in human_def) for r in stated_rows)
     # plus cells with no definition paper whose lineage has a checked quote (G2.16b; some may be mouse quotes)
     most += sum(not r['def_pmids'] and int(r['quoted_lineage']) > 0 for r in stated_rows)
     assert sure <= int(pinned['all_paper_no_mouse']) <= most < int(pinned['all_paper'])
