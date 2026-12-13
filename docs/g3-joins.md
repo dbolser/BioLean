@@ -1611,6 +1611,35 @@ G3.13e was written before D4. Of the three "one paper short", only hyposmia coun
   pathology in olfactory circuits "provides a biological rationale" for hyposmia (42513284). The meaning allows
   correlation, so both hedged quotes count; without them hyposmia stays at 1.
 
+**Review fix (PR 141, Codex): one reading of "correlates with", for and against.** The depression meaning accepts
+correlation and SERT imaging, but the checker's general rule ("an association ... is not the link") made Haiku turn
+down correlations in both directions, and Opus had read only Haiku's 7 sound quotes. Opus read the other 8 (no new
+search; `symptoms-opus/quotes.tsv` now holds all 15):
+- **For, 4 more quotes:** 2 say dorsal raphe loss is worse in depressed than non-depressed PD patients (42348768,
+  42194091, papers already counted), 1 hedged review (42646502, "possibly causing depression"), and the PRKN PET
+  study's conclusion (41606302, below). Still out: a list of neurotransmitters (30653247) and "In PD patients without
+  depression, apathy, or anxiety, the serotonergic system is likely to remain relatively preserved" (42064680).
+- **Against, both sound:** in PRKN-PD "greater severity of depressive symptoms ... were paradoxically associated with
+  higher [11C]DASB binding" (41606302, human PET), and a review of genetic PD imaging: "increased SERT binding is
+  linked with severe depressive symptomatology" (42244206). Kept: the meaning counts SERT binding as the measure of
+  serotonergic integrity (41606302's authors use it "to quantify serotonergic terminals integrity"), and quotes for
+  are accepted on that basis (42587556, 42064680). **Caveat:** the review's next sentence explains the finding by
+  "concomitant SERT upregulation, typical of depression, and serotonin denervation", so higher binding need not mean
+  more serotonin; the review's refs 62 to 67 may include 41606302.
+- **Rejected by hand (quote-level, `symptoms/rejected.tsv` now has a quote column):** 41606302's conclusion as
+  support ("serotonergic dysfunction ... linked to key non-motor symptoms, particularly depression"). The abstract's
+  link to depression is the reversed correlation (higher [11C]DASB binding with higher Beck Depression Inventory
+  scores), so the paper counts against, not for. The renderer keeps one quote per paper, so without this the paper's
+  result against was hidden behind its conclusion for.
+- **Result: depression 7 papers for, 2 against (was 6 and 0); the link is unsupported, not established** (belief
+  0.77, disbelief 0.17; contested needs both at least 0.25). Depression still counts toward symptoms (21 of 58
+  unchanged). Parkinson's: 53 established, 42 unsupported, 4 contested; 13 links with a sound quote against; 350
+  quotes (60 human).
+- **Hyposmia: no stricter rule against.** Opus read all 23 found quotes and accepted correlations for (28282814,
+  39499184). The one quote against (Witt et al.: "total α-syn expression and distribution exhibited comparable
+  levels" across PD, hyposmic and control groups, 41299532) fails because expression levels are not aggregation, the
+  rule that also turned down 3 quotes for (overexpressing mice, twice; toxin-raised α-synuclein).
+
 **Search.** As G3.16c, e: pending route, subagents only (Opus queries and extraction, batch 4; Haiku check; Opus
 recheck of every Haiku-sound quote on the two new links and of hyposmia's turn-downs; then `review --recheck`).
 About 20 subagent calls.
@@ -1625,7 +1654,8 @@ About 20 subagent calls.
     uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
         --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean $OPUS --ids S-depressionSerotonin
     # recheck: the raphe link's Haiku-sound rows appended to steps-opus/haiku-sound.tsv, then G3.16e's check;
-    # symptoms-opus/quotes.tsv = depression's Haiku-sound rows and every hyposmia row found in its paper:
+    # symptoms-opus/quotes.tsv = every depression row (Haiku-sound ones first; the rest since the review fix) and
+    # every hyposmia row found in its paper:
     uv run python scripts/evidence/link_evidence.py check --links ${P}_symptom_links.json \
         --ids S-depressionSerotonin,S-hyposmia --quotes $P/symptoms-opus/quotes.tsv --out $P/symptoms-opus \
         --checker-model opus --pending FILE

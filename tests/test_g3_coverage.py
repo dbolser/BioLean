@@ -134,16 +134,18 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.readouts.qualifying_link_count == 76
     assert pd.readouts.verdicts == {
         # 47 before PR 136's review (SH3GL2's third paper); 48 before G3.16e; 52, then 51 in PR 137's review fixes
-        "established": 54,  # 53 before G3.13e
-        "unsupported": 41,  # 40 before G3.13e
+        # 54 and 41 in G3.13e until its review fix: the depression link gained 2 sound quotes against (SERT binding)
+        "established": 53,  # 53 before G3.13e
+        "unsupported": 42,  # 40 before G3.13e
         "contested": 4,  # 5 before PR 137's second review fix (the colitis link lost its quote against)
         "refuted": 0,
     }
     # G3.16c: Ndufs4 knockout spares dopaminergic neurons; G3.17f: APOE, GPNMB. 13 before PR 137's second review fix:
     # DSS colitis leaving colonic alpha-synuclein unchanged is about levels, no longer against enteric aggregation
-    assert pd.readouts.links_with_sound_quote_against == 12
-    assert pd.readouts.human_evidence_count == 59  # 57 before G3.13e; 55 before PR 137's second review fix
-    assert pd.readouts.evidence_count == 347  # 337 before G3.13e; 334 before PR 137's second review fix
+    # G3.13e review fix: higher SERT binding with worse depression, against serotonin_depression
+    assert pd.readouts.links_with_sound_quote_against == 13
+    assert pd.readouts.human_evidence_count == 60  # 59 before G3.13e's review fix; 57 before G3.13e; 55 before PR 137's second review fix
+    assert pd.readouts.evidence_count == 350  # 347 before G3.13e's review fix; 337 before G3.13e; 334 before PR 137's second review fix
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),

@@ -18,6 +18,18 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   G3.13d; 5 papers were rejected by hand for that. 3 kept, 2 hedged (correlation, "biological rationale").
 - **Stooped posture, glabellar reflex, hypometric saccades and neurogenic bladder are off the 58** (D4, D6: atypical
   syndromes only), so they were not searched. `docs/g3-joins.md`, "G3.13e".
+- **Review fix (Codex): the correlation rule now applies to evidence against as well as for.** Depression's meaning
+  accepts correlation and SERT imaging, but Haiku had turned down correlations both ways (the checker's general rule
+  says an association is not the link), and Opus had read only Haiku's sound quotes. Opus read the other 8: 4 more
+  quotes for (raphe loss worse in depressed than non-depressed patients, twice; one hedged review) and both quotes
+  against are sound: in PRKN carriers "greater severity of depressive symptoms ... were paradoxically associated with
+  higher [11C]DASB binding" (PMID 41606302), and a review: "increased SERT binding is linked with severe depressive
+  symptomatology" (PMID 42244206). That paper's conclusion ("serotonergic dysfunction ... linked to ... particularly
+  depression") was rejected as support by hand: the link it names is that same reversed correlation. **Depression: 7
+  papers for, 2 against; the link goes from established to unsupported** (belief 0.77, disbelief 0.17; not
+  contested). Caveat: the review explains the finding by SERT upregulation in depression on top of serotonergic
+  denervation, so higher SERT binding need not mean more serotonin. Hyposmia's one quote against fails on its
+  target (alpha-synuclein expression, not aggregation), as 3 quotes for do: no stricter rule there.
 
 ## 2026-12-13 (G3.12k: atypical HUS reaches the G3 bar)
 

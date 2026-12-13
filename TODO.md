@@ -743,7 +743,10 @@ file (commit before this one) and the docs named there.
   Hand link raphe neuron loss lowers serotonergic transmission (2 papers, both stated); depression by serotonin 6 papers
   (5 hedged, meaning allows); hyposmia 3 papers (2 hedged) after Opus checked Haiku's turn-downs and 5 "olfactory
   dysfunction" papers were rejected by hand. 2 of the 3 links rest on hedged quotes. Carried onto PR 137's review fixes
-  from cache, no new search. `docs/g3-joins.md`, "G3.13e".
+  from cache, no new search. **Review fix (Codex):** Opus read all 15 depression quotes with the meaning's
+  correlation rule both ways: 7 papers for, 2 against (higher SERT binding with worse depression), so the link is
+  unsupported, not established (verdicts 54 to 53 established); depression still counts (7 papers). Hyposmia's one
+  quote against fails for naming expression levels, as 3 for do. `docs/g3-joins.md`, "G3.13e".
 - 2026-12-13 pull request 140 (G3.12k, Opus 5.5): **aHUS lowest share 81.0 to 90.5 percent (symptoms 17 to 19 of 21);
   the first disease G3 counts (small 0 to 1 of 100).** A D5 audit took abnormality of blood and anaemia's old quotes
   off; anuria, metabolism/homeostasis, reduced complement (contested: 1 for, 1 against) and anaemia
