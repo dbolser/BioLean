@@ -132,7 +132,7 @@ def st_systemicTMA_bloodAbnormality : Statement where
     { pmid := 42942177, year := 2026, kind := .review, polarity := .supports, note := "In the setting of this deficiency, ultra-large multimers of von Willebrand factor persist and accumulate in the bloodstream, promoting spontaneous platelet aggregation, which contributes to the formation of disseminated microthrombi that occlude microcirculation [1,2,3]. The immediate clinical consequences are massive platelet consumption and mechanical shearing of red blood cells, culminating in acute organ ischemia [4]." }
   ]
 
--- st_renalTMA_metabolismAbnormality: no sound quote, no statement.
+-- st_aki_metabolismAbnormality: no sound quote, no statement.
 
 def st_renalTMA_anemia : Statement where
   id := "st_renalTMA_anemia"
@@ -142,7 +142,7 @@ def st_renalTMA_anemia : Statement where
     { pmid := 42908048, year := 2026, kind := .observational, polarity := .supports, note := "Class IV lupus nephritis is the most severe form and sometimes complicated by thrombotic microangiopathy (TMA), leading to microangiopathic hemolytic anemia, thrombocytopenia and acute kidney injury (AKI)." }
   ]
 
--- st_renalTMA_increasedBUN: no sound quote, no statement.
+-- st_aki_increasedBUN: no sound quote, no statement.
 
 def st_renalTMA_elevatedCreatinine : Statement where
   id := "st_renalTMA_elevatedCreatinine"
@@ -153,9 +153,9 @@ def st_renalTMA_elevatedCreatinine : Statement where
     { pmid := 43047983, year := 2026, kind := .review, polarity := .supports, note := "Characteristic laboratory features of TMA include thrombocytopenia and microangiopathic hemolytic anemia, demonstrated by the presence of schistocytes on peripheral smear, and elevated serum creatinine due to its renal involvement." }
   ]
 
--- st_renalTMA_anuria: no sound quote, no statement.
+-- st_aki_anuria: no sound quote, no statement.
 
--- st_renalTMA_abnormalLDH: no sound quote, no statement.
+-- st_maha_abnormalLDH: no sound quote, no statement.
 
 def st_complementDysregulation_hus : Statement where
   id := "st_complementDysregulation_hus"
@@ -174,7 +174,7 @@ def st_complementDysregulation_hus : Statement where
 
 -- st_complementDysregulation_decreasedC3: no sound quote, no statement.
 
--- st_c3GainOfFunction_decreasedFactorB: no sound quote, no statement.
+-- st_complementDysregulation_decreasedFactorB: no sound quote, no statement.
 
 def st_lossOfRegulation_complementAbnormality : Statement where
   id := "st_lossOfRegulation_complementAbnormality"
