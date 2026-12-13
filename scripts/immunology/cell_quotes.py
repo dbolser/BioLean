@@ -71,9 +71,11 @@ OPUS = ROOT / 'data' / 'evidence' / 'immune_cells-opus' / 'marks.tsv'
 REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_quote_review_links.json'
 EVIDENCE = ROOT / 'data' / 'evidence'
 ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cells-reviews',
-          'g2.17h': EVIDENCE / 'immune_cells-functions'}  # Opus: the dir + '-opus'
+          'g2.17h': EVIDENCE / 'immune_cells-functions',
+          'g2.17h-reviews': EVIDENCE / 'immune_cells-functions-reviews'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
+CANDIDATE_REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_review_links.json'
 REVIEW_FILTER = 'PUB_TYPE:review'
 REJECTED = ROOT / 'data' / 'immunology' / 'cell_quotes_rejected.tsv'  # (link, pmid, reason, by): a reviewer's rejections
 SEEDS = 12  # seed papers per statement: two extraction calls of six papers
@@ -261,6 +263,21 @@ def cmd_reviews(check):
           f'{len({k["cell"] for k in out})} cells, reviews only')
 
 
+def cmd_candidate_reviews(check):
+    links = json.loads(CANDIDATE_LINKS.read_text(encoding='utf-8'))['links']
+    d = ROUNDS['g2.17h']
+    first = confirmed(links, read_tsv(d / 'marks.tsv'), read_tsv(opus_dir(d) / 'marks.tsv'), rejected_pairs())
+    out = review_links(links, first)
+    text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'query_filter': REVIEW_FILTER, 'links': out},
+                      indent=1, ensure_ascii=False) + '\n'
+    if check:
+        if not CANDIDATE_REVIEW_LINKS.exists() or CANDIDATE_REVIEW_LINKS.read_text(encoding='utf-8') != text:
+            sys.exit(f'stale: {CANDIDATE_REVIEW_LINKS}; rerun `candidate-reviews`')
+    else:
+        CANDIDATE_REVIEW_LINKS.write_text(text, encoding='utf-8')
+    print(f'{len(out)} candidate function statements without a confirmed quote, reviews only')
+
+
 def cmd_sound(rnd):
     """Haiku's sound quotes of a round, as the `--quotes` file of the Opus recheck."""
     marks, sound = ROUNDS[rnd] / 'marks.tsv', ROUNDS[rnd] / 'sound.tsv'
@@ -318,13 +335,13 @@ def cmd_pin():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('cmd', choices=['links', 'reviews', 'candidates', 'sound', 'pin'])
+    ap.add_argument('cmd', choices=['links', 'reviews', 'candidates', 'candidate-reviews', 'sound', 'pin'])
     ap.add_argument('--check', action='store_true', help='links, reviews, candidates: fail if the committed links file is stale (offline)')
     ap.add_argument('--round', choices=list(ROUNDS), default='g2.16b', help='sound: which round\'s Haiku marks')
     a = ap.parse_args()
     {'links': lambda: cmd_links(a.check), 'reviews': lambda: cmd_reviews(a.check),
-     'candidates': lambda: cmd_candidates(a.check), 'sound': lambda: cmd_sound(a.round),
-     'pin': cmd_pin}[a.cmd]()
+     'candidates': lambda: cmd_candidates(a.check), 'candidate-reviews': lambda: cmd_candidate_reviews(a.check),
+     'sound': lambda: cmd_sound(a.round), 'pin': cmd_pin}[a.cmd]()
 
 
 if __name__ == '__main__':

@@ -56,7 +56,7 @@ CL:0000784	plasmacytoid dendritic cell	1	0	1	0	3	4	0	0	1	0	0	0	0	17893202|155967
 CL:0000785	mature B cell	3	0	2	0	0	2	0	0	0	0	0	0	0	
 CL:0000786	plasma cell	2	4	0	0	0	2	0	0	0	27	0	0	0	19447676|20081059|20839338|20951740
 CL:0000787	memory B cell	1	3	0	0	0	0	0	0	0	18	0	0	1	20081059|20839338
-CL:0000788	naive B cell	1	4	0	0	0	0	0	0	0	27	0	0	0	19447676|20081059|20839338|20933013|22343568
+CL:0000788	naive B cell	1	4	0	0	0	0	0	0	0	27	0	0	3	19447676|20081059|20839338|20933013|22343568
 CL:0000789	alpha-beta T cell	1	1	0	1	0	1	0	0	1	0	1	1	0	
 CL:0000790	immature alpha-beta T cell	2	0	0	0	0	13	0	0	0	0	0	0	0	
 CL:0000791	mature alpha-beta T cell	3	0	0	0	0	0	0	0	0	0	0	0	0	
@@ -105,7 +105,7 @@ CL:0000864	tissue-resident macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	19770654
 CL:0000865	gastrointestinal tract (lamina propria) macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000866	thymic macrophage	1	0	1	0	0	0	0	0	0	17	0	0	0	9048205
 CL:0000867	secondary lymphoid organ macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	
-CL:0000868	lymph node macrophage	1	3	0	0	0	0	0	0	0	0	0	0	0	11971865
+CL:0000868	lymph node macrophage	1	3	0	0	0	0	0	0	0	0	0	0	1	11971865
 CL:0000869	tonsillar macrophage	1	0	1	0	0	0	0	0	0	0	0	0	0	16048540
 CL:0000870	Peyer's patch macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000871	splenic macrophage	2	0	1	0	0	0	0	0	0	0	0	0	0	15771589|16322748
@@ -132,13 +132,13 @@ CL:0000893	thymocyte	1	0	0	0	0	15	0	0	0	0	0	0	0	12415312
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	3	6	0	0	0	2	0	0	0	9	0	0	0	19100699|22343568
 CL:0000896	activated CD4-positive, alpha-beta T cell	2	4	0	1	3	0	0	0	0	0	0	1	0	
 CL:0000897	CD4-positive, alpha-beta memory T cell	2	0	0	0	0	0	0	0	0	19	0	0	0	
-CL:0000898	naive T cell	1	5	0	0	0	0	0	0	0	0	0	0	0	19100699
+CL:0000898	naive T cell	1	5	0	0	0	0	0	0	0	0	0	0	1	19100699
 CL:0000899	T-helper 17 cell	1	2	1	0	0	7	0	0	0	16	0	0	0	20303875|20969597|22343568
-CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	3	6	0	0	0	0	0	0	0	9	0	0	0	22343568
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	3	6	0	0	0	0	0	0	0	9	0	0	1	22343568
 CL:0000901	Tr1 cell	2	0	2	0	0	1	0	0	0	0	0	0	0	16903904
 CL:0000902	induced T-regulatory cell	2	1	0	2	2	12	0	0	0	0	0	0	0	19464985
 CL:0000903	natural T-regulatory cell	2	2	0	0	0	0	0	2	0	0	0	0	0	19464985
-CL:0000904	central memory CD4-positive, alpha-beta T cell	1	3	0	0	0	0	0	0	0	0	0	0	0	22343568
+CL:0000904	central memory CD4-positive, alpha-beta T cell	1	3	0	0	0	0	0	0	0	0	0	0	1	22343568
 CL:0000905	effector memory CD4-positive, alpha-beta T cell	1	3	0	0	0	0	0	0	0	0	0	0	0	22343568
 CL:0000906	activated CD8-positive, alpha-beta T cell	2	5	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000907	central memory CD8-positive, alpha-beta T cell	1	3	0	0	0	0	0	0	0	0	0	0	1	20146720|22343568
@@ -147,7 +147,7 @@ CL:0000909	CD8-positive, alpha-beta memory T cell	2	0	0	0	0	1	0	0	0	21	0	0	0	201
 CL:0000910	cytotoxic T cell	1	0	1	0	2	4	0	0	2	7	0	0	0	18395547
 CL:0000911	effector T cell	1	0	0	0	0	1	0	0	0	0	0	0	0	18395547
 CL:0000912	helper T cell	1	0	1	0	0	3	0	0	0	0	0	0	0	18395547
-CL:0000913	effector memory CD8-positive, alpha-beta T cell	1	3	0	0	0	0	0	0	0	0	0	0	0	20146720|22343568
+CL:0000913	effector memory CD8-positive, alpha-beta T cell	1	3	0	0	0	0	0	0	0	0	0	0	1	20146720|22343568
 CL:0000914	immature NK T cell	2	0	0	0	0	0	0	0	0	19	0	0	0	17589542|19169262
 CL:0000915	CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell	2	3	0	0	0	0	0	0	0	0	0	0	0	11685222
 CL:0000916	dendritic epidermal T cell	2	0	1	0	0	0	0	0	0	0	0	0	0	11976459
@@ -203,8 +203,8 @@ CL:0000966	Bm4 B cell	2	3	0	0	0	0	0	0	0	0	0	0	0	11564773|18432934|19350211|31681
 CL:0000967	Bm5 B cell	2	1	0	0	0	0	0	0	0	0	0	0	0	11564773|18432934|19350211|31681331|8006591
 CL:0000968	Be cell	1	1	2	0	0	0	0	0	0	0	0	0	0	11101868|20224569
 CL:0000969	regulatory B cell	1	2	2	0	0	0	0	0	0	0	0	0	0	11869683|18482568|20224569|20809522
-CL:0000970	unswitched memory B cell	2	7	0	0	0	0	0	0	0	13	0	0	0	20933013|22343568
-CL:0000971	IgM memory B cell	1	2	0	0	0	0	0	0	0	0	0	0	0	19447676
+CL:0000970	unswitched memory B cell	2	7	0	0	0	0	0	0	0	13	0	0	1	20933013|22343568
+CL:0000971	IgM memory B cell	1	2	0	0	0	0	0	0	0	0	0	0	2	19447676
 CL:0000972	class switched memory B cell	2	2	0	0	0	0	0	0	0	15	0	0	0	20933013|9295047
 CL:0000973	IgA memory B cell	1	1	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000974	long lived plasma cell	2	7	0	0	0	0	1	0	0	0	0	0	0	16014527
@@ -239,8 +239,8 @@ CL:0001004	immature CD8-alpha-positive CD11b-negative dendritic cell	2	3	0	0	0	0
 CL:0001005	mature CD8-alpha-positive CD11b-negative dendritic cell	3	4	0	0	0	0	0	0	0	0	0	0	0	18082389
 CL:0001006	dermal dendritic cell	1	3	0	0	0	0	0	0	0	0	0	0	1	18082389
 CL:0001007	interstitial dendritic cell	1	5	0	0	0	0	0	0	0	0	0	0	0	17850486
-CL:0001009	immature dermal dendritic cell	2	3	0	0	0	0	0	0	0	0	0	0	0	18082389
-CL:0001010	mature dermal dendritic cell	3	4	0	0	0	0	0	0	0	0	0	0	0	18082389
+CL:0001009	immature dermal dendritic cell	2	3	0	0	0	0	0	0	0	0	0	0	1	18082389
+CL:0001010	mature dermal dendritic cell	3	4	0	0	0	0	0	0	0	0	0	0	2	18082389
 CL:0001011	immature interstitial dendritic cell	2	3	0	0	0	0	0	0	0	0	0	0	0	17850486
 CL:0001013	mature interstitial dendritic cell	3	4	0	0	0	0	0	0	0	0	0	0	0	17850486
 CL:0001014	CD1a-positive Langerhans cell	1	2	0	0	0	0	0	0	0	0	0	0	0	17850486
@@ -253,7 +253,7 @@ CL:0001022	CD115-positive monocyte	4	2	0	0	0	0	0	0	0	0	0	0	0	17952047
 CL:0001041	CD8-positive, CXCR3-positive, alpha-beta regulatory T cell	1	1	3	0	0	0	0	0	0	0	0	0	0	19609979
 CL:0001042	T-helper 22 cell	1	0	1	0	0	0	0	0	0	0	0	0	0	19578368|19578369
 CL:0001043	activated CD4-positive, alpha-beta T cell, human	1	2	0	0	0	0	0	0	0	0	0	0	0	22343568
-CL:0001044	effector CD4-positive, alpha-beta T cell	2	5	0	0	0	0	0	0	0	0	0	0	0	22343568
+CL:0001044	effector CD4-positive, alpha-beta T cell	2	5	0	0	0	0	0	0	0	0	0	0	1	22343568
 CL:0001045	naive CCR4-positive regulatory T cell	2	2	0	0	0	0	0	0	0	0	0	0	0	22343568
 CL:0001046	memory CCR4-positive regulatory T cell	2	2	0	0	0	0	0	0	0	0	0	0	0	22343568
 CL:0001047	CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell	1	1	0	0	0	0	0	0	0	0	0	0	0	22343568
@@ -281,11 +281,11 @@ CL:0001075	KLRG1-positive innate lymphoid cell, human	1	1	0	0	0	0	0	0	0	0	0	0	0	
 CL:0001076	NKp46-positive innate lymphoid cell, human	1	1	0	0	0	0	0	0	0	0	0	0	0	31201208|31337734
 CL:0001077	ILC1, human	1	1	0	0	0	0	0	0	0	0	0	0	2	31500958
 CL:0001078	group 3 innate lymphoid cell, human	1	1	0	0	0	0	0	0	0	17	0	0	1	31500958
-CL:0001079	NKp44-positive group 3 innate lymphoid cell, human	1	2	0	0	0	0	0	0	0	0	0	0	0	24778151|31500958
-CL:0001080	NKp44-negative group 3 innate lymphoid cell, human	1	2	0	0	0	0	0	0	0	0	0	0	0	24778151|31500958
+CL:0001079	NKp44-positive group 3 innate lymphoid cell, human	1	2	0	0	0	0	0	0	0	0	0	0	2	24778151|31500958
+CL:0001080	NKp44-negative group 3 innate lymphoid cell, human	1	2	0	0	0	0	0	0	0	0	0	0	1	24778151|31500958
 CL:0001081	group 2 innate lymphoid cell, human	1	4	0	0	0	0	0	0	0	0	0	0	1	24778151|26844414
 CL:0001082	immature innate lymphoid cell	1	0	0	0	0	0	0	0	0	0	0	0	0	
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	3	3	0	0	0	0	0	0	0	0	0	0	0	17465678|26883338|27997758|29133794
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	3	3	0	0	0	0	0	0	0	0	0	0	1	17465678|26883338|27997758|29133794
 CL:0001200	lymphocyte of B lineage, CD19-positive	1	2	0	0	0	0	0	0	0	0	0	0	0	
 CL:0001201	B cell, CD19-positive	2	1	1	0	0	0	0	0	0	0	0	1	0	
 CL:0001202	CD86-positive plasmablast	1	1	0	0	0	0	0	0	0	0	0	0	0	20398308
@@ -357,8 +357,8 @@ CL:0002378	immature Vgamma2-positive fetal thymocyte	1	0	0	0	0	0	0	0	0	0	0	0	0
 CL:0002393	intermediate monocyte	2	4	0	0	0	0	0	0	0	0	0	0	2	20628149|20870168
 CL:0002394	CD141-positive myeloid dendritic cell	1	1	3	0	0	0	0	0	0	16	0	0	0	20479116|20479115|17332250|20628149
 CL:0002395	Gr1-high classical monocyte	2	6	0	0	0	0	0	0	0	0	0	0	0	20628149|27098205|8890901
-CL:0002396	CD14-low, CD16-positive monocyte	3	2	0	0	0	0	0	0	0	0	0	0	0	20870168
-CL:0002397	CD14-positive, CD16-positive monocyte	1	2	0	0	0	0	0	0	0	0	0	0	0	20628149|21937707|22343568
+CL:0002396	CD14-low, CD16-positive monocyte	3	2	0	0	0	0	0	0	0	0	0	0	1	20870168
+CL:0002397	CD14-positive, CD16-positive monocyte	1	2	0	0	0	0	0	0	0	0	0	0	1	20628149|21937707|22343568
 CL:0002398	Gr1-positive, CD43-positive monocyte	3	4	0	0	0	0	0	0	0	0	0	0	0	20628149|27098205
 CL:0002399	CD1c-positive myeloid dendritic cell	1	1	1	0	0	0	0	0	0	20	0	0	0	20204387|20628149
 CL:0002400	fraction B/C precursor B cell	1	5	0	0	0	0	0	0	0	0	0	0	0	37442242
@@ -564,7 +564,7 @@ CL:4052020	lung resident granzyme K-associated CD8 T cell	2	1	0	0	0	0	0	0	0	0	0	
 CL:4052021	granzyme K-associated CD8 T cell	1	1	0	0	0	0	1	0	0	0	0	0	0	35704599|37449888
 CL:4052028	uterine natural killer cell	1	0	0	0	0	0	0	0	0	0	0	0	0	35720413|39198675
 CL:4052032	granzyme H-associated CD8 T cell	1	1	0	0	0	0	0	0	0	0	0	0	0	35389781
-CL:4052051	uterine natural killer cell 1, human	1	4	0	0	0	0	0	0	0	0	0	0	0	30429548|34512661|34857954|35784314|39198675
+CL:4052051	uterine natural killer cell 1, human	1	4	0	0	0	0	0	0	0	0	0	0	2	30429548|34512661|34857954|35784314|39198675
 CL:4052052	uterine natural killer cell 2, human	1	4	0	0	0	0	0	2	0	0	0	0	0	30429548|34857954|35784314|39198675
 CL:4052053	uterine natural killer cell 3, human	1	4	0	0	0	0	1	0	0	0	0	0	0	30429548|31959757|34857954|35784314|39198675
 CL:4052055	mature NK T cell, human	1	1	0	0	0	0	0	0	0	0	0	0	0	30714682|30875134
