@@ -97,15 +97,15 @@ def test_real_repo_g3_baseline() -> None:
     # D4 (2026-12-13) took the symptoms annotated only to the 8 atypical syndromes off the checklist (124 to 58), so
     # steps were the lowest share; symptoms were 19 of 124 (fatigue and freezing of gait stay joined in the model).
     # G3.16c raised steps to 13 of 38, so genes (11 of 39) are the lowest share again.
-    # G3.13e raised symptoms to 21 of 58, so genes (14 of 39) are the lowest share again.
-    assert pd.lowest_share == 14 / 39  # symptoms 19 / 58 before G3.13e; 17 / 58 before G3.16e
+    # G3.13e raised symptoms to 21 of 58, so genes (14 of 39) were the lowest share again; G3.17p raised genes to 16.
+    assert pd.lowest_share == 21 / 58  # symptoms since G3.17p; genes 14 / 39 after G3.13e; symptoms 19 / 58 before it
 
     # G3.13c: sleep disturbance, anxiety, fatigue, dyskinesia; G3.16e: constipation, autonomic dysfunction;
     # G3.13e: depression (serotonergic route), hyposmia
     assert pd.checklists["symptoms"].covered == 21
     assert pd.checklists["symptoms"].total == 58
     assert pd.checklists["symptoms"].unfiltered_total == 82
-    assert pd.checklists["genes"].covered == 14  # G3.8 (11); G3.17f: FYN, SH3GL2, STK39
+    assert pd.checklists["genes"].covered == 16  # G3.8 (11); G3.17f: FYN, SH3GL2, STK39; G3.17p: RIT2, APOE
     assert pd.checklists["genes"].total == 39  # D12: Open Targets >= 0.7 (38) and SYNJ1, Mendelian below the cut
     # G3.8; 2 of them joined to a symptom only. D13 drops ioflupane (diagnostic agent), D6 atropine (DailyMed only).
     assert pd.checklists["treatments"].covered == 18
@@ -130,14 +130,14 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.readouts.statement_count == 99
     # 49 before G3.13b, 52 before G3.13c, 56 before G3.16a, 58 before G3.16c, 64 before G3.17f, 67 before G3.16e
     # 72 after the first PR 137 review fix (REM link's rat paper); 73 again after the second (a REM review paper)
-    # 76 since G3.13e (raphe, depression by serotonin, hyposmia)
-    assert pd.readouts.qualifying_link_count == 76
+    # 76 since G3.13e (raphe, depression by serotonin, hyposmia); 78 since G3.17p (RIT2 and APOE at 48 papers a link)
+    assert pd.readouts.qualifying_link_count == 78
     assert pd.readouts.verdicts == {
         # 47 before PR 136's review (SH3GL2's third paper); 48 before G3.16e; 52, then 51 in PR 137's review fixes
         # 54 and 41 in G3.13e until its review fix: the depression link gained 2 sound quotes against (SERT binding)
-        "established": 53,  # 53 before G3.13e
+        "established": 54,  # 53 before G3.17p (RIT2); 53 before G3.13e
         "unsupported": 42,  # 40 before G3.13e
-        "contested": 4,  # 5 before PR 137's second review fix (the colitis link lost its quote against)
+        "contested": 3,  # APOE (6 for, 2 against) is unsupported since G3.17p; 4 before it; 5 before PR 137's second review fix (the colitis link lost its quote against)
         "refuted": 0,
     }
     # G3.16c: Ndufs4 knockout spares dopaminergic neurons; G3.17f: APOE, GPNMB. 13 before PR 137's second review fix:
@@ -145,7 +145,7 @@ def test_real_repo_g3_baseline() -> None:
     # G3.13e review fix: higher SERT binding with worse depression, against serotonin_depression
     assert pd.readouts.links_with_sound_quote_against == 13
     assert pd.readouts.human_evidence_count == 60  # 59 before G3.13e's review fix; 57 before G3.13e; 55 before PR 137's second review fix
-    assert pd.readouts.evidence_count == 350  # 347 before G3.13e's review fix; 337 before G3.13e; 334 before PR 137's second review fix
+    assert pd.readouts.evidence_count == 359  # G3.17p: APOE +6, RIT2 +2, GPNMB +1; 350 before; 347 before G3.13e's review fix; 337 before G3.13e; 334 before PR 137's second review fix
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),
