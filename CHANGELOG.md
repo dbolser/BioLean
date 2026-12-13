@@ -2,7 +2,7 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
-## 2026-12-13 (PR NNN, G3.16e: Parkinson's REM, baroreflex and gut chains finished)
+## 2026-12-13 (PR 137, G3.16e: Parkinson's REM, baroreflex and gut chains finished)
 
 - **Parkinson's steps 13 to 20 of 38 (34.2 to 52.6 percent); symptoms 17 to 19 of 58 (constipation, abnormal
   autonomic physiology); Parkinson's lowest share 29.3 to 32.8 percent (symptoms; genes 14 of 39 since PR 136). Three chains now reach a checklist
