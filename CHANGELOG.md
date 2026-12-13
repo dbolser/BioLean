@@ -2,6 +2,20 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.13f: Parkinson's symptoms, Opus reads every found quote)
+
+- **Parkinson's symptoms 21 to 25 of 58 (36.2 to 43.1 percent): dementia (3 papers for, 2 against), micrographia (3),
+  weak voice (3) and urinary urgency (2) join.** Parkinson's lowest share 36.2 to 41.0 percent, now set by genes (16
+  of 39). No new search: Opus read all 104 found quotes on the 17 symptom links in the model and still short. Haiku had
+  called 12 of them sound and Opus called 38 sound.
+- **One rule for and against (the quote names the symptom itself) took 10 papers out by hand.** Pill-rolling tremor's
+  quotes say "rest" or "Parkinsonian" tremor, and that includes its only quote against, so the link has no statement
+  and its 16 chains are gone. Quotes that say "cognitive decline" no longer count for or against dementia.
+- **Dementia is contested** (belief and disbelief 0.43): correlations with Lewy burden, against two series where
+  Lewy pathology came without dementia.
+- **2 of the 4 joins rest on hedged quotes** (micrographia, urinary urgency). Their meanings accept a hedged causal
+  sentence, and urinary urgency's also accepts correlation. Details in `docs/g3-joins.md`, "G3.13f".
+
 ## 2026-12-13 (PR 146, G3.15f: Gaucher disease genes and treatments)
 
 - **Gaucher disease's lowest share 0 to 4.8 percent**, now set by symptoms (7 of 147). GBA1 joins step 3 (1 paper);

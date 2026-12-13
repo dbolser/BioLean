@@ -1569,6 +1569,83 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.13f: Parkinson's, Opus reads every found quote on the 17 symptom links still short
+
+**Symptoms 21 to 25 of 58 (36.2 to 43.1 percent): dementia, micrographia, weak voice and urinary urgency join.**
+Parkinson's lowest share 36.2 to 41.0 percent: genes (16 of 39 since G3.17f, p) are the lowest again; steps (21 of 38)
+and treatments (18 of 27) are unchanged. No new search: every link had cached papers (nigral gliosis's 25 from C13b's
+Haiku run, replayed free into `symptoms/marks.tsv`; leg dystonia's 25 gave no quote, so nothing to check).
+
+**Check.** Opus (pending route, 11 Opus subagents, 95 calls; 9 were cached from C13b's recheck) read all 104 found
+quotes on the 17 links, not only Haiku's 12 sound ones (`symptoms-opus/quotes.tsv`; its marks replace only these
+links' rows in `symptoms-opus/marks.tsv`, as G3.17p did). Opus called 38 sound. Each was then read by hand against
+the link's meaning and the rule from the Codex review of PR 47, which says the quote must name the symptom itself.
+That rule was applied the same way to quotes for and against (PR 141 review). 10 papers rejected
+(`symptoms/rejected.tsv`):
+- **Pill-rolling tremor: 0 for, 0 against (was 0 for, 1 against).** Opus accepted 4 more quotes, but they say "rest
+  tremor", "Parkinson tremor" or "Parkinsonian tremor" (3 were already rejected for that in G3.13b). The one quote
+  against ("the basal ganglia cannot be the driving force behind resting tremor", PMID 22382359) says resting tremor
+  too, so it fails by the same rule. With no sound quote the link has no statement, so 16 chains that ended at
+  pill-rolling tremor are gone (step chains 128 to 122, gene chains 180 to 170).
+- **Dementia: 3 papers for, 2 against (was 1 for).** For: Lewy pathology stages and cortical Lewy burden "are
+  associated with higher dementia risk" (41889331); more α-synuclein pathology in the hippocampus and cortex "of PDD
+  compared to PDND cases" (33272323); occipital Lewy-related pathology "associated with ... a faster progression to
+  dementia in the PD groups" (26721587). The meaning accepts correlation. Against: 55 percent of Parkinson's cases at
+  Braak stage 5 to 6 "lacked clinical evidence of dementia" (25888551); no clinical dementia at death "irrespective of
+  the presence of cortical Lewy bodies" (28725699). Rejected: 3 quotes that say cognitive decline or impairment
+  (43070417, 42028419, 42185736), and 20563819's quote against for the same reason. 33272323's old paper-level
+  rejection (its "cognitive decline" sentence) is now quote-level, so its PDD sentence counts. **The link is contested**
+  (belief 0.43, disbelief 0.43).
+- **Micrographia: 3 papers (was 1).** Basal ganglia output dysfunction "resulting in progressive micrographia"
+  (42312129, stated); micrographia "would reflect functional changes in the cortico‐basal ganglia‐thalamo‐cortical
+  circuit" (40622366, hedged: "compelling evidence suggests"); basal ganglia motor circuit dysfunction "likely
+  contributes to progressive micrographia" (26525918, hedged).
+- **Weak voice: 3 papers (was 1).** Dysarthria "stems from the dysfunction of the basal ganglia" and shows as "reduced
+  loudness" (43088368, review); hypokinetic dysarthria "caused by basal ganglia dysfunction", with "reduced loudness"
+  among its features (41682687); basal ganglia to periaqueductal gray connectivity "may underlie the reduced voice
+  loudness" (42875899, hedged).
+- **Urinary urgency: 2 papers (was 1).** Nigrostriatal degeneration "impairs the inhibitory control of the micturition
+  reflex, resulting in detrusor overactivity" (41459336, hedged: "evidence has suggested"); lower urinary tract
+  symptoms "closely associated with dopaminergic degeneration in the substantia nigra-striatal pathway", translating to
+  "detrusor overactivity and urgency/urge incontinence" (41947851). The meaning names detrusor overactivity and
+  accepts correlation.
+- **Dopa-responsive parkinsonism: 0 (Opus 3, all rejected).** Freezing of gait, not parkinsonism (42349894);
+  levodopa improves "motor symptoms" (42125157); DAT PET tracks motor severity (42248873). The second is close; a
+  meaning that accepted "motor symptoms" of Parkinson's as parkinsonism would admit it, so that is a decision for the
+  meaning, not this check.
+- **Mask-like facies: 0.** Its one Opus-sound quote says hypomimia, a separate HPO term (42955392 counts for hypomimic
+  face). Still 1 paper: dystonia, hypomimic face, shuffling gait, monotonic speech, hallucinations, dysphagia. None:
+  cogwheel rigidity, visual hallucination, nigral gliosis (6 quotes, none sound: they describe glial activation itself or glia in general), leg
+  dystonia.
+
+**Hedged quotes.** 2 of the 4 new links rest on them. Micrographia has 1 stated paper and 2 hedged; urinary urgency
+has 1 stated and 1 hedged. The basal ganglia meaning asks that the first "causes, drives or underlies" the second, and
+a hedged causal claim passes, as for constipation in G3.16e. Correlation alone does not pass, and none of these quotes
+is only a correlation. The striatal dopamine meaning (urinary urgency) also accepts correlation. Weak voice keeps 2
+papers and dementia 3 without a hedge.
+
+**Cautions.** Weak voice's two stated papers describe dysarthria and list reduced loudness among its features. They
+name the symptom, but the causal sentence is about the dysarthria. Dementia's quotes for are correlations from
+clinicopathological series and are weighed against two series of Lewy pathology without dementia. No person has
+checked the marks.
+
+**Read-outs (Parkinson's).** 98 links (99 before; pill-rolling tremor lost its statement), 82 at the bar (78), 53
+established, 41 unsupported, 4 contested; 13 with a sound quote against (dementia +1, pill-rolling tremor -1); 367
+quotes, 65 human.
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    IDS=S-dystonia,S-hypomimicFace,S-shufflingGait,S-pillRollingTremor,S-monotonicSpeech,S-micrographia,S-maskLikeFacies,S-weakVoice,S-cogwheelRigidity,S-dopaResponsiveParkinsonism,S-urinaryUrgency,S-dementia,S-hallucinations,S-visualHallucination,S-dysphagia,S-nigralGliosis,S-legDystonia
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model haiku \
+        --checker-model haiku --pending FILE --ids S-nigralGliosis                      # cached (C13b), 0 pending
+    awk -F'\t' -v re="^(${IDS//,/|})\$" 'NR==1 || ($2 ~ re && $9!="not found")' $P/symptoms/marks.tsv > Q.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${P}_symptom_links.json --ids $IDS --quotes Q.tsv \
+        --out OUT --checker-model opus --pending FILE                                   # rounds until 0 pending
+    # Q.tsv's rows and OUT/marks.tsv's rows replace these links' rows in $P/symptoms-opus/quotes.tsv and marks.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${P}_symptom_links.json --out $P/symptoms \
+        --lean $M/SymptomStatements.lean --recheck $P/symptoms-opus --rejected $P/symptoms/rejected.tsv
+    # then render_joins.py for symptoms and render_step_chains.py as in "G3.16a, b"
+
 ## G3.13e: Parkinson's raphe link, depression by serotonin, hyposmia
 
 **Symptoms 19 to 21 of 58 (depression, hyposmia); steps 20 to 21 of 38 (step 11, serotonergic raphe neuron loss).
