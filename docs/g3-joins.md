@@ -1141,3 +1141,85 @@ Rerun (cached, so free; the 14 links the first command names read 48 papers, the
 SHORT_IDS: the 6 G3.12d links rerun (both platelet-to-TMA links, loss of regulation, thrombocytopenia, proteinuria,
 haematuria) and the 8 new links still short (`metabolismAbnormality`, `increasedBUN`, `elevatedCreatinine`, `anuria`,
 `abnormalLDH`, `reducedComplement`, `decreasedC3`, `decreasedFactorB`). OTHER_NEW_IDS: the other 6 new links.
+
+## G3.8c: type 2 diabetes, genes and treatments
+
+**Step out (rule 4).** As for RA: ChEMBL's mechanism of action gives drug to target
+(`data/diseases/joins/type_2_diabetes_treatment_mechanisms.tsv`), the DisMech skeleton gives the steps, and no source
+gives a quote, so the quotes come from the G3.5 search. Under PR 102's checklist rules the checklist has 41 treatments
+(D6 dropped 7 DailyMed-only rows, among them tolbutamide, chlorpropamide and tolazamide, whose links went) and 243
+genes (D12: Open Targets genetic association at 0.7 or more; it had 1, GCK). No drug's only mechanism is
+"Diagnostic agent" (D13).
+
+**The links** (`data/evidence/type_2_diabetes_join_links.json`, 35; drug entities in
+`BioLean/Lib/Diseases/Type2Diabetes/JoinEntities.lean`). Each drug goes to the step its ChEMBL target acts on; the sign
+follows the step's normal process (DisMech grounds each step on one):
+
+| class (ChEMBL target) | drugs | step | sign |
+|---|---|---|---|
+| sulfonylureas, meglitinides (SUR1/Kir6.2) | 5 | 5, insulin secretion by beta cells | raises |
+| GLP-1 receptor agonists, tirzepatide | 7 | 13, GLP-1 receptor activity | raises |
+| DPP-4 inhibitors | 5 | 11, incretin axis dysfunction | lowers |
+| SGLT2 inhibitors, alpha-glucosidase inhibitors, bromocriptine, colesevelam | 10 | 12, glucose homeostasis | raises |
+| insulins (insulin receptor) | 4 | 4, insulin receptor signalling | raises |
+| thiazolidinediones (PPAR-gamma) | 2 | 4, insulin receptor signalling | raises |
+| metformin (complex I, mGPD) | 1 | 6, hepatic gluconeogenesis | lowers |
+| GCK (gene) | 1 | 5, insulin secretion by beta cells | raises |
+
+The first draft put the two thiazolidinediones on the symptom "insulin resistance" (HP:0000855). They now go to step 4:
+under D14 a drug joined only to a symptom is reported apart, and improved insulin sensitivity is the step's output.
+Every link is on a step, and GCK joins through a step (D1). **Not linked (7):** cyanocobalamin, fenofibrate,
+finerenone, folic acid, irbesartan, omega-3-acid ethyl esters, ticagrelor: their indication is a complication, a blood
+fat or a supplement, with no type 2 diabetes step. The treatments ceiling is 34 of 41 (83 percent).
+
+**Search (2026-12-13), pending route, Haiku 5.5 subagents for every role** (extraction in batches of 2 calls, checks
+in batches of 4): all links at 12 papers, then the short links at 24. On the 35 links that stay, Haiku marked 90 quotes
+sound; **Opus 5.5 rechecked all 90 and kept 83** (80 for, 3 against; `data/evidence/type_2_diabetes/joins-opus/`). Its 7 turn-downs are in
+`joins/rejected.tsv`, one row per quote: two textbook insulin-signalling quotes that never name the drug (human
+insulin), a glipizide quote that only ranks rates, liraglutide "involvement" of GLP-1R in bone, acarbose damping glucose
+swings in post-bariatric hypoglycaemia, insulin detemir's lower receptor affinity, and a GCK quote whose variant is not
+said in the quote to lose function.
+
+| | before | after |
+|---|---|---|
+| treatments at the 2-paper bar | 0 of 41 | **22 of 41 (53.7 percent)** |
+| genes | 0 of 243 | **1 of 243 (0.4 percent)** |
+| symptoms | 0 of 3 | 0 of 3 |
+| steps | 0 of 13 | 0 of 13 |
+| type 2 diabetes's lowest share | 0 | 0 (symptoms, steps) |
+
+- **Joined (22 drugs):** glyburide, repaglinide, nateglinide; albiglutide, dulaglutide, lixisenatide,
+  semaglutide, tirzepatide; sitagliptin, vildagliptin, alogliptin; bexagliflozin, canagliflozin, empagliflozin,
+  acarbose, miglitol, bromocriptine, colesevelam; insulin icodec; rosiglitazone, pioglitazone; metformin. **GCK** (3
+  papers).
+- **One paper short (7):** glipizide, liraglutide, exenatide, linagliptin, ertugliflozin, dapagliflozin, sotagliflozin.
+  **None (5):** glimepiride, saxagliptin, insulin glargine, insulin human, insulin detemir.
+  The insulins are the hard class: papers describe insulin the hormone, not the named product.
+- **Against (1 paper each):** glyburide (chronic glibenclamide in mice ends in impaired secretion), metformin
+  (endogenous glucose production unchanged in one clamp study), colesevelam (no effect on postprandial glucose in a
+  single-dose trial). Each still has 2 or more papers for.
+- **Steps and symptoms do not move.** A treatment's statement alone joins it; type 2 diabetes's DisMech step-to-step
+  links have no statements yet, so nothing chains to a symptom. That is the next lever (as G3.10c and G3.12f did).
+- **Genes.** GCK is the only gene linked. KCNJ11, PPARG, SLC30A8 and TCF7L2 are in the DisMech skeleton but were
+  not on the old checklist, so have no link yet; the other 238 are association signals with no entity (G3.8g, G3.17).
+- **Cautions.** 53 of the 83 kept quotes are from papers dated 2026. No person has checked the marks.
+
+Rerun (cached, so free):
+
+    L=data/evidence/type_2_diabetes_join_links.json; D=data/evidence/type_2_diabetes/joins
+    COMMON="--links $L --out $D --searcher-model haiku --checker-model haiku --rejected $D/rejected.tsv --pending FILE \
+        --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean"
+    uv run python scripts/evidence/link_evidence.py run $COMMON --max-papers 12 --ids OTHER_IDS
+    uv run python scripts/evidence/link_evidence.py run $COMMON --max-papers 24 --ids SHORT_IDS
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean \
+        BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
+    uv run python scripts/coverage/g3.py --disease type_2_diabetes
+
+SHORT_IDS (24 papers): glimepiride, glyburide, lixisenatide, semaglutide,
+liraglutide, exenatide, sitagliptin, vildagliptin, linagliptin, saxagliptin, ertugliflozin, canagliflozin,
+empagliflozin, dapagliflozin, sotagliflozin, acarbose, miglitol, insulin glargine, insulin detemir, insulin icodec (as
+`T-` ids, insulins `T-insulinGlargine` etc.). OTHER_IDS: the other 15 links. The Opus `check` reads
+`joins-opus/haiku-sound.tsv` (the Haiku-sound rows of `joins/marks.tsv`); its turn-downs go to `joins/rejected.tsv`, one
+row per quote, and the two `run` commands then drop them.

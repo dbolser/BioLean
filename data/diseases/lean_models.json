@@ -40,6 +40,13 @@
         "BioLean.Lib.Diseases.HemophiliaA.Chains"
       ],
       "notes": "G3.12d baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.10 did for rheumatoid arthritis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.12f adds the DisMech links signed (data/evidence/hemophilia_a_links.json, written by scripts/diseases/skeleton_links.py), statements from the G3.5 search (Opus extraction, Haiku check, Opus recheck; 1 sound paper a link), and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py)."
+    },
+    "type_2_diabetes": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.Type2Diabetes",
+        "BioLean.Lib.Diseases.Type2Diabetes.Joins"
+      ],
+      "notes": "G3.8c baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), registered as G3.10 did for rheumatoid arthritis (13 steps, 10 symptoms, 6 genes, unsigned step-to-step links, no statements). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.8c adds BioLean.Lib.Diseases.Type2Diabetes.Joins: one statement per checklist treatment on the step it acts on, and GCK, the one checklist gene, on beta-cell insulin secretion (links in data/evidence/type_2_diabetes_join_links.json); drugs match the checklist by their CHEMBL.COMPOUND id."
     }
   }
 }

@@ -1,0 +1,641 @@
+{
+  "_about": "G3.8c: one link per type 2 diabetes checklist treatment, joining the drug to the step it acts on. The step and sign come from ChEMBL's mechanism of action (data/diseases/joins/type_2_diabetes_treatment_mechanisms.tsv), with G3.12's target-to-step join (chembl_target_steps.tsv) as a start; docs/g3-joins.md, 'G3.8c: type 2 diabetes', says where the pick differs. A step's Lean entity is the normal process DisMech grounds it on, so the sign follows that process (insulin secretion, insulin receptor signalling, glucose homeostasis raised; gluconeogenesis lowered). Tolbutamide, chlorpropamide and tolazamide left the checklist under D6 (DailyMed label only), so their links went. Not linked (no type 2 diabetes step: the indication is a complication, a lipid or a supplement): biotin, cyanocobalamin, fenofibrate, fenofibric acid, finerenone, folic acid, irbesartan, omega-3-acid ethyl esters, pyridoxine, ticagrelor, tyrosine. Gene link (1): GCK, the only checklist gene, on beta-cell insulin secretion (step 5), by G3.8's sign convention (the statement is about the gene's normal product).",
+  "context": "type 2 diabetes",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.Type2Diabetes.JoinEntities"
+    ],
+    "namespace": "BioLean.Diseases.Type2Diabetes"
+  },
+  "links": [
+    {
+      "id": "T-glipizide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1073",
+      "item_label": "GLIPIZIDE",
+      "dismech_step": "5",
+      "drug_class": "insulin secretagogue (sulfonylurea or meglitinide; closes beta-cell KATP channels)",
+      "chembl_mechanism": "Sulfonylurea receptor 1, Kir6.2 blocker",
+      "agent": "Glipizide",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "The drug raises insulin secretion from pancreatic beta cells: it binds the sulfonylurea receptor (SUR1) and closes ATP-sensitive potassium (KATP, Kir6.2) channels, so the beta cell depolarises and releases insulin. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_glipizide_insulinSecretion",
+        "text": "glipizide raises insulin secretion by beta cells",
+        "claim": ".effect glipizide .pos (.process s_betaCellDysfunction)"
+      }
+    },
+    {
+      "id": "T-glimepiride",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1481",
+      "item_label": "GLIMEPIRIDE",
+      "dismech_step": "5",
+      "drug_class": "insulin secretagogue (sulfonylurea or meglitinide; closes beta-cell KATP channels)",
+      "chembl_mechanism": "Sulfonylurea receptor 1, Kir6.2 blocker",
+      "agent": "Glimepiride",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "The drug raises insulin secretion from pancreatic beta cells: it binds the sulfonylurea receptor (SUR1) and closes ATP-sensitive potassium (KATP, Kir6.2) channels, so the beta cell depolarises and releases insulin. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_glimepiride_insulinSecretion",
+        "text": "glimepiride raises insulin secretion by beta cells",
+        "claim": ".effect glimepiride .pos (.process s_betaCellDysfunction)"
+      }
+    },
+    {
+      "id": "T-glyburide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL472",
+      "item_label": "GLYBURIDE",
+      "dismech_step": "5",
+      "drug_class": "insulin secretagogue (sulfonylurea or meglitinide; closes beta-cell KATP channels)",
+      "chembl_mechanism": "Sulfonylurea receptor 1, Kir6.2 blocker",
+      "agent": "Glyburide",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "The drug raises insulin secretion from pancreatic beta cells: it binds the sulfonylurea receptor (SUR1) and closes ATP-sensitive potassium (KATP, Kir6.2) channels, so the beta cell depolarises and releases insulin. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_glyburide_insulinSecretion",
+        "text": "glyburide raises insulin secretion by beta cells",
+        "claim": ".effect glyburide .pos (.process s_betaCellDysfunction)"
+      }
+    },
+    {
+      "id": "T-repaglinide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1272",
+      "item_label": "REPAGLINIDE",
+      "dismech_step": "5",
+      "drug_class": "insulin secretagogue (sulfonylurea or meglitinide; closes beta-cell KATP channels)",
+      "chembl_mechanism": "Sulfonylurea receptor 1, Kir6.2 blocker",
+      "agent": "Repaglinide",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "The drug raises insulin secretion from pancreatic beta cells: it binds the sulfonylurea receptor (SUR1) and closes ATP-sensitive potassium (KATP, Kir6.2) channels, so the beta cell depolarises and releases insulin. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_repaglinide_insulinSecretion",
+        "text": "repaglinide raises insulin secretion by beta cells",
+        "claim": ".effect repaglinide .pos (.process s_betaCellDysfunction)"
+      }
+    },
+    {
+      "id": "T-nateglinide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL783",
+      "item_label": "NATEGLINIDE",
+      "dismech_step": "5",
+      "drug_class": "insulin secretagogue (sulfonylurea or meglitinide; closes beta-cell KATP channels)",
+      "chembl_mechanism": "Sulfonylurea receptor 1, Kir6.2 blocker",
+      "agent": "Nateglinide",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "The drug raises insulin secretion from pancreatic beta cells: it binds the sulfonylurea receptor (SUR1) and closes ATP-sensitive potassium (KATP, Kir6.2) channels, so the beta cell depolarises and releases insulin. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_nateglinide_insulinSecretion",
+        "text": "nateglinide raises insulin secretion by beta cells",
+        "claim": ".effect nateglinide .pos (.process s_betaCellDysfunction)"
+      }
+    },
+    {
+      "id": "T-albiglutide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2107841",
+      "item_label": "ALBIGLUTIDE",
+      "dismech_step": "13",
+      "drug_class": "GLP-1 receptor agonist (tirzepatide also activates the GIP receptor)",
+      "chembl_mechanism": "Glucagon-like peptide 1 receptor agonist",
+      "agent": "Albiglutide",
+      "effect": "raises",
+      "target": "GLP-1 receptor activity (the step GLP-1 Receptor Engagement)",
+      "meaning": "The drug activates the glucagon-like peptide 1 (GLP-1) receptor: it binds and stimulates GLP1R, for example raising cAMP in receptor-bearing cells, or acts through the receptor so that its effect is lost with a GLP-1 receptor antagonist or knockout. The quote itself must name the drug and say that it binds, activates or acts through the GLP-1 receptor; naming it a GLP-1 receptor agonist counts only when the quote also says what that receptor action does (for example glucose-dependent insulin secretion). A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_albiglutide_glp1Receptor",
+        "text": "albiglutide raises GLP-1 receptor activity",
+        "claim": ".effect albiglutide .pos (.activity s_glp1ReceptorEngagementIncretinMimeticTarget)"
+      }
+    },
+    {
+      "id": "T-dulaglutide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2108027",
+      "item_label": "DULAGLUTIDE",
+      "dismech_step": "13",
+      "drug_class": "GLP-1 receptor agonist (tirzepatide also activates the GIP receptor)",
+      "chembl_mechanism": "Glucagon-like peptide 1 receptor agonist",
+      "agent": "Dulaglutide",
+      "effect": "raises",
+      "target": "GLP-1 receptor activity (the step GLP-1 Receptor Engagement)",
+      "meaning": "The drug activates the glucagon-like peptide 1 (GLP-1) receptor: it binds and stimulates GLP1R, for example raising cAMP in receptor-bearing cells, or acts through the receptor so that its effect is lost with a GLP-1 receptor antagonist or knockout. The quote itself must name the drug and say that it binds, activates or acts through the GLP-1 receptor; naming it a GLP-1 receptor agonist counts only when the quote also says what that receptor action does (for example glucose-dependent insulin secretion). A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_dulaglutide_glp1Receptor",
+        "text": "dulaglutide raises GLP-1 receptor activity",
+        "claim": ".effect dulaglutide .pos (.activity s_glp1ReceptorEngagementIncretinMimeticTarget)"
+      }
+    },
+    {
+      "id": "T-lixisenatide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2108336",
+      "item_label": "LIXISENATIDE",
+      "dismech_step": "13",
+      "drug_class": "GLP-1 receptor agonist (tirzepatide also activates the GIP receptor)",
+      "chembl_mechanism": "Glucagon-like peptide 1 receptor agonist",
+      "agent": "Lixisenatide",
+      "effect": "raises",
+      "target": "GLP-1 receptor activity (the step GLP-1 Receptor Engagement)",
+      "meaning": "The drug activates the glucagon-like peptide 1 (GLP-1) receptor: it binds and stimulates GLP1R, for example raising cAMP in receptor-bearing cells, or acts through the receptor so that its effect is lost with a GLP-1 receptor antagonist or knockout. The quote itself must name the drug and say that it binds, activates or acts through the GLP-1 receptor; naming it a GLP-1 receptor agonist counts only when the quote also says what that receptor action does (for example glucose-dependent insulin secretion). A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_lixisenatide_glp1Receptor",
+        "text": "lixisenatide raises GLP-1 receptor activity",
+        "claim": ".effect lixisenatide .pos (.activity s_glp1ReceptorEngagementIncretinMimeticTarget)"
+      }
+    },
+    {
+      "id": "T-semaglutide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2108724",
+      "item_label": "SEMAGLUTIDE",
+      "dismech_step": "13",
+      "drug_class": "GLP-1 receptor agonist (tirzepatide also activates the GIP receptor)",
+      "chembl_mechanism": "Glucagon-like peptide 1 receptor agonist",
+      "agent": "Semaglutide",
+      "effect": "raises",
+      "target": "GLP-1 receptor activity (the step GLP-1 Receptor Engagement)",
+      "meaning": "The drug activates the glucagon-like peptide 1 (GLP-1) receptor: it binds and stimulates GLP1R, for example raising cAMP in receptor-bearing cells, or acts through the receptor so that its effect is lost with a GLP-1 receptor antagonist or knockout. The quote itself must name the drug and say that it binds, activates or acts through the GLP-1 receptor; naming it a GLP-1 receptor agonist counts only when the quote also says what that receptor action does (for example glucose-dependent insulin secretion). A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_semaglutide_glp1Receptor",
+        "text": "semaglutide raises GLP-1 receptor activity",
+        "claim": ".effect semaglutide .pos (.activity s_glp1ReceptorEngagementIncretinMimeticTarget)"
+      }
+    },
+    {
+      "id": "T-liraglutide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL4084119",
+      "item_label": "LIRAGLUTIDE",
+      "dismech_step": "13",
+      "drug_class": "GLP-1 receptor agonist (tirzepatide also activates the GIP receptor)",
+      "chembl_mechanism": "Glucagon-like peptide 1 receptor agonist",
+      "agent": "Liraglutide",
+      "effect": "raises",
+      "target": "GLP-1 receptor activity (the step GLP-1 Receptor Engagement)",
+      "meaning": "The drug activates the glucagon-like peptide 1 (GLP-1) receptor: it binds and stimulates GLP1R, for example raising cAMP in receptor-bearing cells, or acts through the receptor so that its effect is lost with a GLP-1 receptor antagonist or knockout. The quote itself must name the drug and say that it binds, activates or acts through the GLP-1 receptor; naming it a GLP-1 receptor agonist counts only when the quote also says what that receptor action does (for example glucose-dependent insulin secretion). A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_liraglutide_glp1Receptor",
+        "text": "liraglutide raises GLP-1 receptor activity",
+        "claim": ".effect liraglutide .pos (.activity s_glp1ReceptorEngagementIncretinMimeticTarget)"
+      }
+    },
+    {
+      "id": "T-exenatide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL414357",
+      "item_label": "EXENATIDE",
+      "dismech_step": "13",
+      "drug_class": "GLP-1 receptor agonist (tirzepatide also activates the GIP receptor)",
+      "chembl_mechanism": "Glucagon-like peptide 1 receptor agonist",
+      "agent": "Exenatide",
+      "effect": "raises",
+      "target": "GLP-1 receptor activity (the step GLP-1 Receptor Engagement)",
+      "meaning": "The drug activates the glucagon-like peptide 1 (GLP-1) receptor: it binds and stimulates GLP1R, for example raising cAMP in receptor-bearing cells, or acts through the receptor so that its effect is lost with a GLP-1 receptor antagonist or knockout. The quote itself must name the drug and say that it binds, activates or acts through the GLP-1 receptor; naming it a GLP-1 receptor agonist counts only when the quote also says what that receptor action does (for example glucose-dependent insulin secretion). A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_exenatide_glp1Receptor",
+        "text": "exenatide raises GLP-1 receptor activity",
+        "claim": ".effect exenatide .pos (.activity s_glp1ReceptorEngagementIncretinMimeticTarget)"
+      }
+    },
+    {
+      "id": "T-tirzepatide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL4297839",
+      "item_label": "TIRZEPATIDE",
+      "dismech_step": "13",
+      "drug_class": "GLP-1 receptor agonist (tirzepatide also activates the GIP receptor)",
+      "chembl_mechanism": "Glucagon-like peptide 1 receptor agonist; Gastric inhibitory polypeptide receptor agonist",
+      "agent": "Tirzepatide",
+      "effect": "raises",
+      "target": "GLP-1 receptor activity (the step GLP-1 Receptor Engagement)",
+      "meaning": "The drug activates the glucagon-like peptide 1 (GLP-1) receptor: it binds and stimulates GLP1R, for example raising cAMP in receptor-bearing cells, or acts through the receptor so that its effect is lost with a GLP-1 receptor antagonist or knockout. The quote itself must name the drug and say that it binds, activates or acts through the GLP-1 receptor; naming it a GLP-1 receptor agonist counts only when the quote also says what that receptor action does (for example glucose-dependent insulin secretion). A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_tirzepatide_glp1Receptor",
+        "text": "tirzepatide raises GLP-1 receptor activity",
+        "claim": ".effect tirzepatide .pos (.activity s_glp1ReceptorEngagementIncretinMimeticTarget)"
+      }
+    },
+    {
+      "id": "T-sitagliptin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1422",
+      "item_label": "SITAGLIPTIN",
+      "dismech_step": "11",
+      "drug_class": "dipeptidyl peptidase-4 (DPP-4) inhibitor",
+      "chembl_mechanism": "Dipeptidyl peptidase IV inhibitor",
+      "agent": "Sitagliptin",
+      "effect": "lowers",
+      "target": "Incretin axis dysfunction (too little active GLP-1 and GIP)",
+      "meaning": "The drug restores the incretin axis: it inhibits dipeptidyl peptidase-4 (DPP-4), the enzyme that inactivates GLP-1 and GIP, and so raises the levels of active (intact) GLP-1 or GIP. The quote itself must name the drug and say that it inhibits DPP-4 activity or raises active GLP-1 or GIP levels. A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_sitagliptin_incretinAxis",
+        "text": "sitagliptin lowers incretin axis dysfunction",
+        "claim": ".effect sitagliptin .neg (.phenotype s_incretinAxisDysfunction)"
+      }
+    },
+    {
+      "id": "T-vildagliptin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL142703",
+      "item_label": "VILDAGLIPTIN",
+      "dismech_step": "11",
+      "drug_class": "dipeptidyl peptidase-4 (DPP-4) inhibitor",
+      "chembl_mechanism": "Dipeptidyl peptidase IV inhibitor",
+      "agent": "Vildagliptin",
+      "effect": "lowers",
+      "target": "Incretin axis dysfunction (too little active GLP-1 and GIP)",
+      "meaning": "The drug restores the incretin axis: it inhibits dipeptidyl peptidase-4 (DPP-4), the enzyme that inactivates GLP-1 and GIP, and so raises the levels of active (intact) GLP-1 or GIP. The quote itself must name the drug and say that it inhibits DPP-4 activity or raises active GLP-1 or GIP levels. A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_vildagliptin_incretinAxis",
+        "text": "vildagliptin lowers incretin axis dysfunction",
+        "claim": ".effect vildagliptin .neg (.phenotype s_incretinAxisDysfunction)"
+      }
+    },
+    {
+      "id": "T-linagliptin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL237500",
+      "item_label": "LINAGLIPTIN",
+      "dismech_step": "11",
+      "drug_class": "dipeptidyl peptidase-4 (DPP-4) inhibitor",
+      "chembl_mechanism": "Dipeptidyl peptidase IV inhibitor",
+      "agent": "Linagliptin",
+      "effect": "lowers",
+      "target": "Incretin axis dysfunction (too little active GLP-1 and GIP)",
+      "meaning": "The drug restores the incretin axis: it inhibits dipeptidyl peptidase-4 (DPP-4), the enzyme that inactivates GLP-1 and GIP, and so raises the levels of active (intact) GLP-1 or GIP. The quote itself must name the drug and say that it inhibits DPP-4 activity or raises active GLP-1 or GIP levels. A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_linagliptin_incretinAxis",
+        "text": "linagliptin lowers incretin axis dysfunction",
+        "claim": ".effect linagliptin .neg (.phenotype s_incretinAxisDysfunction)"
+      }
+    },
+    {
+      "id": "T-alogliptin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL376359",
+      "item_label": "ALOGLIPTIN",
+      "dismech_step": "11",
+      "drug_class": "dipeptidyl peptidase-4 (DPP-4) inhibitor",
+      "chembl_mechanism": "Dipeptidyl peptidase IV inhibitor",
+      "agent": "Alogliptin",
+      "effect": "lowers",
+      "target": "Incretin axis dysfunction (too little active GLP-1 and GIP)",
+      "meaning": "The drug restores the incretin axis: it inhibits dipeptidyl peptidase-4 (DPP-4), the enzyme that inactivates GLP-1 and GIP, and so raises the levels of active (intact) GLP-1 or GIP. The quote itself must name the drug and say that it inhibits DPP-4 activity or raises active GLP-1 or GIP levels. A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_alogliptin_incretinAxis",
+        "text": "alogliptin lowers incretin axis dysfunction",
+        "claim": ".effect alogliptin .neg (.phenotype s_incretinAxisDysfunction)"
+      }
+    },
+    {
+      "id": "T-saxagliptin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL385517",
+      "item_label": "SAXAGLIPTIN ANHYDROUS",
+      "dismech_step": "11",
+      "drug_class": "dipeptidyl peptidase-4 (DPP-4) inhibitor",
+      "chembl_mechanism": "Dipeptidyl peptidase IV inhibitor",
+      "agent": "Saxagliptin",
+      "effect": "lowers",
+      "target": "Incretin axis dysfunction (too little active GLP-1 and GIP)",
+      "meaning": "The drug restores the incretin axis: it inhibits dipeptidyl peptidase-4 (DPP-4), the enzyme that inactivates GLP-1 and GIP, and so raises the levels of active (intact) GLP-1 or GIP. The quote itself must name the drug and say that it inhibits DPP-4 activity or raises active GLP-1 or GIP levels. A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_saxagliptin_incretinAxis",
+        "text": "saxagliptin lowers incretin axis dysfunction",
+        "claim": ".effect saxagliptin .neg (.phenotype s_incretinAxisDysfunction)"
+      }
+    },
+    {
+      "id": "T-ertugliflozin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1770248",
+      "item_label": "ERTUGLIFLOZIN",
+      "dismech_step": "12",
+      "drug_class": "sodium-glucose cotransporter 2 (SGLT2) inhibitor",
+      "chembl_mechanism": "Sodium/glucose cotransporter 2 inhibitor",
+      "agent": "Ertugliflozin",
+      "effect": "raises",
+      "target": "Glucose homeostasis: control of raised blood glucose (the step Chronic Hyperglycemia)",
+      "meaning": "The drug lowers raised blood glucose in type 2 diabetes by inhibiting the sodium-glucose cotransporter 2 (SGLT2) in the kidney, so that more glucose leaves in the urine. The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or raises urinary glucose excretion. A quote that only names its class, or reports only weight, blood pressure, heart or kidney outcomes, is not the link.",
+      "lean": {
+        "name": "drug_ertugliflozin_glucoseHomeostasis",
+        "text": "ertugliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)",
+        "claim": ".effect ertugliflozin .pos (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "T-bexagliflozin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1808388",
+      "item_label": "BEXAGLIFLOZIN",
+      "dismech_step": "12",
+      "drug_class": "sodium-glucose cotransporter 2 (SGLT2) inhibitor",
+      "chembl_mechanism": "Sodium/glucose cotransporter 2 inhibitor",
+      "agent": "Bexagliflozin",
+      "effect": "raises",
+      "target": "Glucose homeostasis: control of raised blood glucose (the step Chronic Hyperglycemia)",
+      "meaning": "The drug lowers raised blood glucose in type 2 diabetes by inhibiting the sodium-glucose cotransporter 2 (SGLT2) in the kidney, so that more glucose leaves in the urine. The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or raises urinary glucose excretion. A quote that only names its class, or reports only weight, blood pressure, heart or kidney outcomes, is not the link.",
+      "lean": {
+        "name": "drug_bexagliflozin_glucoseHomeostasis",
+        "text": "bexagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)",
+        "claim": ".effect bexagliflozin .pos (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "T-canagliflozin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2048484",
+      "item_label": "CANAGLIFLOZIN ANHYDROUS",
+      "dismech_step": "12",
+      "drug_class": "sodium-glucose cotransporter 2 (SGLT2) inhibitor",
+      "chembl_mechanism": "Sodium/glucose cotransporter 2 inhibitor",
+      "agent": "Canagliflozin",
+      "effect": "raises",
+      "target": "Glucose homeostasis: control of raised blood glucose (the step Chronic Hyperglycemia)",
+      "meaning": "The drug lowers raised blood glucose in type 2 diabetes by inhibiting the sodium-glucose cotransporter 2 (SGLT2) in the kidney, so that more glucose leaves in the urine. The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or raises urinary glucose excretion. A quote that only names its class, or reports only weight, blood pressure, heart or kidney outcomes, is not the link.",
+      "lean": {
+        "name": "drug_canagliflozin_glucoseHomeostasis",
+        "text": "canagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)",
+        "claim": ".effect canagliflozin .pos (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "T-empagliflozin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2107830",
+      "item_label": "EMPAGLIFLOZIN",
+      "dismech_step": "12",
+      "drug_class": "sodium-glucose cotransporter 2 (SGLT2) inhibitor",
+      "chembl_mechanism": "Sodium/glucose cotransporter 2 inhibitor",
+      "agent": "Empagliflozin",
+      "effect": "raises",
+      "target": "Glucose homeostasis: control of raised blood glucose (the step Chronic Hyperglycemia)",
+      "meaning": "The drug lowers raised blood glucose in type 2 diabetes by inhibiting the sodium-glucose cotransporter 2 (SGLT2) in the kidney, so that more glucose leaves in the urine. The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or raises urinary glucose excretion. A quote that only names its class, or reports only weight, blood pressure, heart or kidney outcomes, is not the link.",
+      "lean": {
+        "name": "drug_empagliflozin_glucoseHomeostasis",
+        "text": "empagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)",
+        "claim": ".effect empagliflozin .pos (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "T-dapagliflozin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL429910",
+      "item_label": "DAPAGLIFLOZIN",
+      "dismech_step": "12",
+      "drug_class": "sodium-glucose cotransporter 2 (SGLT2) inhibitor",
+      "chembl_mechanism": "Sodium/glucose cotransporter 2 inhibitor",
+      "agent": "Dapagliflozin",
+      "effect": "raises",
+      "target": "Glucose homeostasis: control of raised blood glucose (the step Chronic Hyperglycemia)",
+      "meaning": "The drug lowers raised blood glucose in type 2 diabetes by inhibiting the sodium-glucose cotransporter 2 (SGLT2) in the kidney, so that more glucose leaves in the urine. The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or raises urinary glucose excretion. A quote that only names its class, or reports only weight, blood pressure, heart or kidney outcomes, is not the link.",
+      "lean": {
+        "name": "drug_dapagliflozin_glucoseHomeostasis",
+        "text": "dapagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)",
+        "claim": ".effect dapagliflozin .pos (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "T-sotagliflozin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL3039507",
+      "item_label": "SOTAGLIFLOZIN",
+      "dismech_step": "12",
+      "drug_class": "sodium-glucose cotransporter 2 (SGLT2) inhibitor",
+      "chembl_mechanism": "Sodium/glucose cotransporter 2 inhibitor; Sodium/glucose cotransporter 1 inhibitor",
+      "agent": "Sotagliflozin",
+      "effect": "raises",
+      "target": "Glucose homeostasis: control of raised blood glucose (the step Chronic Hyperglycemia)",
+      "meaning": "The drug lowers raised blood glucose in type 2 diabetes by inhibiting the sodium-glucose cotransporter 2 (SGLT2) in the kidney, so that more glucose leaves in the urine. The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or raises urinary glucose excretion. A quote that only names its class, or reports only weight, blood pressure, heart or kidney outcomes, is not the link.",
+      "lean": {
+        "name": "drug_sotagliflozin_glucoseHomeostasis",
+        "text": "sotagliflozin improves glucose homeostasis (lowers chronic hyperglycaemia)",
+        "claim": ".effect sotagliflozin .pos (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "T-acarbose",
+      "checklist": "treatments",
+      "item_id": "CHEMBL404271",
+      "item_label": "ACARBOSE",
+      "dismech_step": "12",
+      "drug_class": "alpha-glucosidase inhibitor",
+      "chembl_mechanism": "Pancreatic alpha-amylase inhibitor; Maltase-glucoamylase inhibitor",
+      "agent": "Acarbose",
+      "effect": "raises",
+      "target": "Glucose homeostasis: control of raised blood glucose (the step Chronic Hyperglycemia)",
+      "meaning": "The drug lowers raised blood glucose, above all after meals, by inhibiting intestinal alpha-glucosidases (and, for acarbose, pancreatic alpha-amylase), which delays the digestion of carbohydrate. The quote itself must name the drug and say that it lowers blood glucose (post-meal or fasting glucose, or HbA1c) or delays carbohydrate digestion or glucose absorption. A quote that only names its class, or reports only side effects or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_acarbose_glucoseHomeostasis",
+        "text": "acarbose improves glucose homeostasis (lowers chronic hyperglycaemia)",
+        "claim": ".effect acarbose .pos (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "T-miglitol",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1561",
+      "item_label": "MIGLITOL",
+      "dismech_step": "12",
+      "drug_class": "alpha-glucosidase inhibitor",
+      "chembl_mechanism": "Maltase-glucoamylase inhibitor; Lysosomal alpha-glucosidase inhibitor",
+      "agent": "Miglitol",
+      "effect": "raises",
+      "target": "Glucose homeostasis: control of raised blood glucose (the step Chronic Hyperglycemia)",
+      "meaning": "The drug lowers raised blood glucose, above all after meals, by inhibiting intestinal alpha-glucosidases (and, for acarbose, pancreatic alpha-amylase), which delays the digestion of carbohydrate. The quote itself must name the drug and say that it lowers blood glucose (post-meal or fasting glucose, or HbA1c) or delays carbohydrate digestion or glucose absorption. A quote that only names its class, or reports only side effects or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_miglitol_glucoseHomeostasis",
+        "text": "miglitol improves glucose homeostasis (lowers chronic hyperglycaemia)",
+        "claim": ".effect miglitol .pos (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "T-insulinGlargine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201497",
+      "item_label": "INSULIN GLARGINE",
+      "dismech_step": "4",
+      "drug_class": "insulin or insulin analogue (insulin receptor agonist)",
+      "chembl_mechanism": "Insulin receptor agonist",
+      "agent": "Insulin glargine",
+      "effect": "raises",
+      "target": "Insulin receptor signalling (the step Insulin Resistance)",
+      "meaning": "The drug activates insulin receptor signalling: it binds and activates the insulin receptor (receptor autophosphorylation, IRS-1 or Akt phosphorylation, or glucose uptake through that signalling). The quote itself must name the drug (for human insulin, regular or human insulin counts) and say that it binds or activates the insulin receptor or its signalling. A quote that only reports HbA1c, blood glucose, hypoglycaemia or dosing is not the link.",
+      "lean": {
+        "name": "drug_insulinGlargine_insulinSignalling",
+        "text": "insulin glargine raises insulin receptor signalling",
+        "claim": ".effect insulinGlargine .pos (.process s_insulinResistance)"
+      }
+    },
+    {
+      "id": "T-insulinHuman",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201631",
+      "item_label": "INSULIN HUMAN",
+      "dismech_step": "4",
+      "drug_class": "insulin or insulin analogue (insulin receptor agonist)",
+      "chembl_mechanism": "Insulin receptor agonist",
+      "agent": "Human insulin (regular insulin)",
+      "effect": "raises",
+      "target": "Insulin receptor signalling (the step Insulin Resistance)",
+      "meaning": "The drug activates insulin receptor signalling: it binds and activates the insulin receptor (receptor autophosphorylation, IRS-1 or Akt phosphorylation, or glucose uptake through that signalling). The quote itself must name the drug (for human insulin, regular or human insulin counts) and say that it binds or activates the insulin receptor or its signalling. A quote that only reports HbA1c, blood glucose, hypoglycaemia or dosing is not the link.",
+      "lean": {
+        "name": "drug_insulinHuman_insulinSignalling",
+        "text": "insulin human raises insulin receptor signalling",
+        "claim": ".effect insulinHuman .pos (.process s_insulinResistance)"
+      }
+    },
+    {
+      "id": "T-insulinDetemir",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2104391",
+      "item_label": "INSULIN DETEMIR",
+      "dismech_step": "4",
+      "drug_class": "insulin or insulin analogue (insulin receptor agonist)",
+      "chembl_mechanism": "Insulin receptor agonist",
+      "agent": "Insulin detemir",
+      "effect": "raises",
+      "target": "Insulin receptor signalling (the step Insulin Resistance)",
+      "meaning": "The drug activates insulin receptor signalling: it binds and activates the insulin receptor (receptor autophosphorylation, IRS-1 or Akt phosphorylation, or glucose uptake through that signalling). The quote itself must name the drug (for human insulin, regular or human insulin counts) and say that it binds or activates the insulin receptor or its signalling. A quote that only reports HbA1c, blood glucose, hypoglycaemia or dosing is not the link.",
+      "lean": {
+        "name": "drug_insulinDetemir_insulinSignalling",
+        "text": "insulin detemir raises insulin receptor signalling",
+        "claim": ".effect insulinDetemir .pos (.process s_insulinResistance)"
+      }
+    },
+    {
+      "id": "T-insulinIcodec",
+      "checklist": "treatments",
+      "item_id": "CHEMBL4594581",
+      "item_label": "INSULIN ICODEC",
+      "dismech_step": "4",
+      "drug_class": "insulin or insulin analogue (insulin receptor agonist)",
+      "chembl_mechanism": "Insulin receptor agonist",
+      "agent": "Insulin icodec",
+      "effect": "raises",
+      "target": "Insulin receptor signalling (the step Insulin Resistance)",
+      "meaning": "The drug activates insulin receptor signalling: it binds and activates the insulin receptor (receptor autophosphorylation, IRS-1 or Akt phosphorylation, or glucose uptake through that signalling). The quote itself must name the drug (for human insulin, regular or human insulin counts) and say that it binds or activates the insulin receptor or its signalling. A quote that only reports HbA1c, blood glucose, hypoglycaemia or dosing is not the link.",
+      "lean": {
+        "name": "drug_insulinIcodec_insulinSignalling",
+        "text": "insulin icodec raises insulin receptor signalling",
+        "claim": ".effect insulinIcodec .pos (.process s_insulinResistance)"
+      }
+    },
+    {
+      "id": "T-rosiglitazone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL121",
+      "item_label": "ROSIGLITAZONE",
+      "dismech_step": "4",
+      "drug_class": "thiazolidinedione (PPAR-gamma agonist)",
+      "chembl_mechanism": "Peroxisome proliferator-activated receptor gamma agonist",
+      "agent": "Rosiglitazone",
+      "effect": "raises",
+      "target": "Insulin receptor signalling (the step Insulin Resistance)",
+      "meaning": "The drug raises the response of muscle, fat or liver to insulin (insulin sensitivity, the output of insulin receptor signalling): it activates PPAR-gamma and so raises insulin-stimulated glucose disposal. The quote itself must name the drug and say that it improves insulin sensitivity, lowers insulin resistance or raises insulin signalling or insulin-stimulated glucose uptake (for example by clamp, HOMA-IR or insulin-stimulated glucose uptake). A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_rosiglitazone_insulinSignalling",
+        "text": "rosiglitazone raises insulin receptor signalling",
+        "claim": ".effect rosiglitazone .pos (.process s_insulinResistance)"
+      }
+    },
+    {
+      "id": "T-pioglitazone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL595",
+      "item_label": "PIOGLITAZONE",
+      "dismech_step": "4",
+      "drug_class": "thiazolidinedione (PPAR-gamma agonist)",
+      "chembl_mechanism": "Peroxisome proliferator-activated receptor gamma agonist",
+      "agent": "Pioglitazone",
+      "effect": "raises",
+      "target": "Insulin receptor signalling (the step Insulin Resistance)",
+      "meaning": "The drug raises the response of muscle, fat or liver to insulin (insulin sensitivity, the output of insulin receptor signalling): it activates PPAR-gamma and so raises insulin-stimulated glucose disposal. The quote itself must name the drug and say that it improves insulin sensitivity, lowers insulin resistance or raises insulin signalling or insulin-stimulated glucose uptake (for example by clamp, HOMA-IR or insulin-stimulated glucose uptake). A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_pioglitazone_insulinSignalling",
+        "text": "pioglitazone raises insulin receptor signalling",
+        "claim": ".effect pioglitazone .pos (.process s_insulinResistance)"
+      }
+    },
+    {
+      "id": "T-metformin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1431",
+      "item_label": "METFORMIN",
+      "dismech_step": "6",
+      "drug_class": "biguanide",
+      "chembl_mechanism": "Mitochondrial complex I (NADH dehydrogenase) inhibitor; Mitochondrial glycerol-3-phosphate dehydrogenase inhibitor",
+      "agent": "Metformin",
+      "effect": "lowers",
+      "target": "Hepatic gluconeogenesis (the step Hepatic Glucose Overproduction)",
+      "meaning": "The drug lowers glucose production by the liver: it suppresses hepatic gluconeogenesis, for example by inhibiting mitochondrial complex I or mitochondrial glycerol-3-phosphate dehydrogenase in hepatocytes. The quote itself must name the drug and say that it lowers hepatic (or endogenous) glucose production or gluconeogenesis. A quote that only names the drug's class without saying what that does, or only reports HbA1c, blood glucose, body weight or cardiovascular outcomes, is not the link.",
+      "lean": {
+        "name": "drug_metformin_gluconeogenesis",
+        "text": "metformin lowers hepatic gluconeogenesis",
+        "claim": ".effect metformin .neg (.process s_hepaticGlucoseOverproduction)"
+      }
+    },
+    {
+      "id": "T-bromocriptine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL493",
+      "item_label": "BROMOCRIPTINE",
+      "dismech_step": "12",
+      "drug_class": "other glucose-lowering drug (bromocriptine: dopamine D2 agonist; colesevelam: bile acid sequestrant)",
+      "chembl_mechanism": "D2-like dopamine receptor agonist",
+      "agent": "Bromocriptine",
+      "effect": "raises",
+      "target": "Glucose homeostasis: control of raised blood glucose (the step Chronic Hyperglycemia)",
+      "meaning": "The drug lowers raised blood glucose in type 2 diabetes (bromocriptine as a quick-release central dopamine D2 agonist; colesevelam as a bile acid sequestrant). The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or improves glycaemic control in people with type 2 diabetes or prediabetes. A quote about its use in another condition only (Parkinson's disease, prolactinoma, high cholesterol) is not the link.",
+      "lean": {
+        "name": "drug_bromocriptine_glucoseHomeostasis",
+        "text": "bromocriptine improves glucose homeostasis (lowers chronic hyperglycaemia)",
+        "claim": ".effect bromocriptine .pos (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "T-colesevelam",
+      "checklist": "treatments",
+      "item_id": "CHEMBL6068331",
+      "item_label": "COLESEVELAM",
+      "dismech_step": "12",
+      "drug_class": "other glucose-lowering drug (bromocriptine: dopamine D2 agonist; colesevelam: bile acid sequestrant)",
+      "chembl_mechanism": "Bile acids sequestering agent",
+      "agent": "Colesevelam",
+      "effect": "raises",
+      "target": "Glucose homeostasis: control of raised blood glucose (the step Chronic Hyperglycemia)",
+      "meaning": "The drug lowers raised blood glucose in type 2 diabetes (bromocriptine as a quick-release central dopamine D2 agonist; colesevelam as a bile acid sequestrant). The quote itself must name the drug and say that it lowers blood glucose (fasting or post-meal plasma glucose, or HbA1c) or improves glycaemic control in people with type 2 diabetes or prediabetes. A quote about its use in another condition only (Parkinson's disease, prolactinoma, high cholesterol) is not the link.",
+      "lean": {
+        "name": "drug_colesevelam_glucoseHomeostasis",
+        "text": "colesevelam improves glucose homeostasis (lowers chronic hyperglycaemia)",
+        "claim": ".effect colesevelam .pos (.process s_chronicHyperglycemia)"
+      }
+    },
+    {
+      "id": "G-GCK",
+      "checklist": "genes",
+      "item_id": "HGNC:4195",
+      "item_label": "GCK",
+      "dismech_step": "5",
+      "agent": "GCK (glucokinase)",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "Glucokinase (GCK, hexokinase IV) is the glucose sensor of pancreatic beta cells: it sets the glucose threshold for insulin secretion. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (inactivating GCK variants as in GCK-MODY, knockout, knockdown) counts when the loss lowers glucose-stimulated insulin secretion; evidence from gain of function (activating variants causing hyperinsulinism, glucokinase activators) counts when the gain raises it. The quote itself must name GCK or glucokinase and insulin secretion, and say that changing glucokinase changes insulin secretion. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_GCK_insulinSecretion",
+        "text": "GCK raises insulin secretion by beta cells",
+        "claim": ".effect g_gck .pos (.process s_betaCellDysfunction)"
+      }
+    }
+  ]
+}
