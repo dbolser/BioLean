@@ -1,0 +1,140 @@
+{
+ "_about": "G3.15f: one link per Gaucher disease checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (as G3.15e). The three enzyme replacement therapies (ChEMBL: glucocerebroside hydrolytic enzyme) raise step 2's term, glucosylceramidase activity (GO:0004348; the step Glucocerebrosidase Deficiency reads it DECREASED). The two substrate reduction therapies (ChEMBL: ceramide glucosyltransferase inhibitor) lower step 17, increased glucosylceramide synthesis, the narrowest step naming the enzyme's product being made. GBA1 from curated GO (gene_steps.py links). Small disease: 1 sound paper a link.",
+ "context": "Gaucher disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.GaucherDisease.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.GaucherDisease"
+ },
+ "links": [
+  {
+   "id": "T-imiglucerase",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201632",
+   "item_label": "IMIGLUCERASE",
+   "dismech_step": "2",
+   "drug_class": "enzyme replacement therapy (recombinant glucocerebrosidase)",
+   "chembl_mechanism": "Glucocerebroside hydrolytic enzyme",
+   "agent": "Imiglucerase",
+   "effect": "raises",
+   "target": "Glucosylceramidase activity (the step Glucocerebrosidase Deficiency)",
+   "meaning": "Imiglucerase is a recombinant human glucocerebrosidase (acid beta-glucosidase, GCase, glucosylceramidase) given as enzyme replacement therapy: it is taken up by macrophages through mannose receptors and delivered to lysosomes, where it hydrolyses glucosylceramide (glucocerebroside) to ceramide and glucose, so it restores the glucosylceramidase activity that GBA1 deficiency removes. The quote itself must name Imiglucerase (or Cerezyme) and say that it has, supplies or restores glucocerebrosidase (GCase, glucosylceramidase) activity, or that it hydrolyses or clears glucosylceramide or glucosylsphingosine, or that it is taken up into macrophages or lysosomes as active enzyme. A quote that only gives spleen or liver volume, haemoglobin, platelet counts, bone outcomes, dosing, infusion reactions or antibodies is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_imiglucerase_glucosylceramidaseActivity",
+    "text": "imiglucerase raises glucosylceramidase activity",
+    "claim": ".effect imiglucerase .pos (.activity s_glucocerebrosidaseDeficiency)"
+   }
+  },
+  {
+   "id": "T-velaglucerase",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201865",
+   "item_label": "VELAGLUCERASE ALFA",
+   "dismech_step": "2",
+   "drug_class": "enzyme replacement therapy (recombinant glucocerebrosidase)",
+   "chembl_mechanism": "Glucocerebroside hydrolytic enzyme",
+   "agent": "Velaglucerase alfa",
+   "effect": "raises",
+   "target": "Glucosylceramidase activity (the step Glucocerebrosidase Deficiency)",
+   "meaning": "Velaglucerase alfa is a recombinant human glucocerebrosidase (acid beta-glucosidase, GCase, glucosylceramidase) given as enzyme replacement therapy: it is taken up by macrophages through mannose receptors and delivered to lysosomes, where it hydrolyses glucosylceramide (glucocerebroside) to ceramide and glucose, so it restores the glucosylceramidase activity that GBA1 deficiency removes. The quote itself must name Velaglucerase alfa (or VPRIV) and say that it has, supplies or restores glucocerebrosidase (GCase, glucosylceramidase) activity, or that it hydrolyses or clears glucosylceramide or glucosylsphingosine, or that it is taken up into macrophages or lysosomes as active enzyme. A quote that only gives spleen or liver volume, haemoglobin, platelet counts, bone outcomes, dosing, infusion reactions or antibodies is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_velaglucerase_glucosylceramidaseActivity",
+    "text": "velaglucerase alfa raises glucosylceramidase activity",
+    "claim": ".effect velaglucerase .pos (.activity s_glucocerebrosidaseDeficiency)"
+   }
+  },
+  {
+   "id": "T-taliglucerase",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1964120",
+   "item_label": "TALIGLUCERASE ALFA",
+   "dismech_step": "2",
+   "drug_class": "enzyme replacement therapy (recombinant glucocerebrosidase)",
+   "chembl_mechanism": "Glucocerebroside hydrolytic enzyme",
+   "agent": "Taliglucerase alfa",
+   "effect": "raises",
+   "target": "Glucosylceramidase activity (the step Glucocerebrosidase Deficiency)",
+   "meaning": "Taliglucerase alfa is a recombinant human glucocerebrosidase (acid beta-glucosidase, GCase, glucosylceramidase) given as enzyme replacement therapy: it is taken up by macrophages through mannose receptors and delivered to lysosomes, where it hydrolyses glucosylceramide (glucocerebroside) to ceramide and glucose, so it restores the glucosylceramidase activity that GBA1 deficiency removes. The quote itself must name Taliglucerase alfa (or Elelyso) and say that it has, supplies or restores glucocerebrosidase (GCase, glucosylceramidase) activity, or that it hydrolyses or clears glucosylceramide or glucosylsphingosine, or that it is taken up into macrophages or lysosomes as active enzyme. A quote that only gives spleen or liver volume, haemoglobin, platelet counts, bone outcomes, dosing, infusion reactions or antibodies is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_taliglucerase_glucosylceramidaseActivity",
+    "text": "taliglucerase alfa raises glucosylceramidase activity",
+    "claim": ".effect taliglucerase .pos (.activity s_glucocerebrosidaseDeficiency)"
+   }
+  },
+  {
+   "id": "T-eliglustat",
+   "checklist": "treatments",
+   "item_id": "CHEMBL2110588",
+   "item_label": "ELIGLUSTAT",
+   "dismech_step": "17",
+   "drug_class": "substrate reduction therapy (glucosylceramide synthase inhibitor)",
+   "chembl_mechanism": "Ceramide glucosyltransferase inhibitor",
+   "agent": "Eliglustat",
+   "effect": "lowers",
+   "target": "Glucosylceramide synthesis (the step Increased Glucosylceramide Synthesis)",
+   "meaning": "Eliglustat inhibits glucosylceramide synthase (UDP-glucose ceramide glucosyltransferase, UGCG, ceramide glucosyltransferase), the enzyme that makes glucosylceramide from ceramide, so it lowers glucosylceramide synthesis (substrate reduction therapy). The quote itself must name Eliglustat (or Cerdelga or Genz-112638) and say that it inhibits glucosylceramide synthase or lowers glucosylceramide synthesis or production, or that it lowers glucosylceramide levels by that inhibition. A quote that only gives spleen or liver volume, haemoglobin, platelet counts, dosing, pharmacokinetics or adverse events is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_eliglustat_increasedGlucosylceramideSynthesis",
+    "text": "eliglustat lowers increased glucosylceramide synthesis",
+    "claim": ".effect eliglustat .neg (.phenotype s_increasedGlucosylceramideSynthesis)"
+   }
+  },
+  {
+   "id": "T-miglustat",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1029",
+   "item_label": "MIGLUSTAT",
+   "dismech_step": "17",
+   "drug_class": "substrate reduction therapy (glucosylceramide synthase inhibitor)",
+   "chembl_mechanism": "Ceramide glucosyltransferase inhibitor",
+   "agent": "Miglustat",
+   "effect": "lowers",
+   "target": "Glucosylceramide synthesis (the step Increased Glucosylceramide Synthesis)",
+   "meaning": "Miglustat inhibits glucosylceramide synthase (UDP-glucose ceramide glucosyltransferase, UGCG, ceramide glucosyltransferase), the enzyme that makes glucosylceramide from ceramide, so it lowers glucosylceramide synthesis (substrate reduction therapy). The quote itself must name Miglustat (or Zavesca, N-butyldeoxynojirimycin or NB-DNJ) and say that it inhibits glucosylceramide synthase or lowers glucosylceramide synthesis or production, or that it lowers glucosylceramide levels by that inhibition. A quote that only gives spleen or liver volume, haemoglobin, platelet counts, dosing, pharmacokinetics or adverse events is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_miglustat_increasedGlucosylceramideSynthesis",
+    "text": "miglustat lowers increased glucosylceramide synthesis",
+    "claim": ".effect miglustat .neg (.phenotype s_increasedGlucosylceramideSynthesis)"
+   }
+  },
+  {
+   "id": "G-GBA1",
+   "checklist": "genes",
+   "item_id": "HGNC:4177",
+   "item_label": "GBA1",
+   "dismech_step": "3",
+   "agent": "GBA1 (Lysosomal acid glucosylceramidase)",
+   "effect": "raises",
+   "target": "Sphingolipid catabolic process (the step Impaired Sphingolipid Catabolism)",
+   "meaning": "GBA1 (lysosomal acid glucosylceramidase, glucocerebrosidase, GCase): its normal product hydrolyses glucosylceramide (glucocerebroside) to ceramide and glucose in the lysosome, a step of sphingolipid catabolism, so it raises sphingolipid catabolic process (the step Impaired Sphingolipid Catabolism). The quote itself must name GBA1, GBA, glucocerebrosidase, GCase or acid beta-glucosidase and say that it hydrolyses or breaks down glucosylceramide or glucosylsphingosine (or another sphingolipid), or that its loss, knockdown, knockout, inhibition or a loss-of-function variant lowers that breakdown or makes glucosylceramide or glucosylsphingosine accumulate. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that names only a variant and the disease, or only genetic association with Gaucher disease or Parkinson's disease, is not the link.",
+   "basis": "GO places it on step 3 by glucosylceramide catabolic process (GO:0006680) (IBA; IDA; IEA; IMP); sign from GO",
+   "lean": {
+    "name": "gene_GBA1_impairedSphingolipidCatabolism",
+    "text": "GBA1 raises sphingolipid catabolic process",
+    "claim": ".effect g_gba .pos (.process s_impairedSphingolipidCatabolism)"
+   },
+   "seed_pmids": [
+    "9201993",
+    "16293621",
+    "19279011",
+    "21700325",
+    "24022302",
+    "24211208",
+    "25584808"
+   ],
+   "need": 1
+  }
+ ]
+}

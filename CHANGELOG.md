@@ -2,6 +2,15 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (PR 146, G3.15f: Gaucher disease genes and treatments)
+
+- **Gaucher disease's lowest share 0 to 4.8 percent**, now set by symptoms (7 of 147). GBA1 joins step 3 (1 paper);
+  eliglustat and miglustat join step 17, increased glucosylceramide synthesis (5 papers each). Opus kept all 11
+  Haiku-sound quotes; none refutes.
+- **The three enzyme replacement drugs found no sound quote in 24 papers each.** Their papers say what the drug is
+  (a recombinant glucocerebrosidase made in carrot or human cells) or what it does to patients, not that it raises
+  GCase activity. Treatments are 2 of 5. `docs/g3-joins.md`, "G3.15f".
+
 ## 2026-12-13 (G3.17p: Parkinson's GO-placed genes searched to 48 papers)
 
 - **Parkinson's genes 14 to 16 of 39 (35.9 to 41.0 percent): RIT2 (3 papers) and APOE (6 for, 2 against) join.**

@@ -53,9 +53,10 @@
     "gaucher_disease": {
       "lean_modules": [
         "BioLean.Lib.Diseases.GaucherDisease",
-        "BioLean.Lib.Diseases.GaucherDisease.Chains"
+        "BioLean.Lib.Diseases.GaucherDisease.Chains",
+        "BioLean.Lib.Diseases.GaucherDisease.Joins"
       ],
-      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/gaucher_disease_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py)."
+      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/gaucher_disease_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.15f adds BioLean.Lib.Diseases.GaucherDisease.Joins: one statement for the checklist gene and for each of the 5 checklist drugs on the step each acts on (data/evidence/gaucher_disease_join_links.json; entities in JoinEntities.lean)."
     },
     "fabry_disease": {
       "lean_modules": [
