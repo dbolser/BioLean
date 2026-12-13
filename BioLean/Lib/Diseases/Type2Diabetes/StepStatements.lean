@@ -151,8 +151,8 @@ def st_incretinAxisDysfunction_betaCellDysfunction : Statement where
 
 def st_chronicHyperglycemia_diabeticRetinopathy : Statement where
   id := "st_chronicHyperglycemia_diabeticRetinopathy"
-  text := "glucose homeostasis lowers retinopathy"
-  claim := .effect s_chronicHyperglycemia .neg (.phenotype p_diabeticRetinopathy)
+  text := "chronic hyperglycemia raises retinopathy"
+  claim := .effect s_chronicHyperglycemia .pos (.phenotype p_diabeticRetinopathy)
   evidence := [
     { pmid := 29301251, year := 2018, kind := .review, polarity := .supports, note := "The trigger for developing diabetic retinopathy is diabetes-induced hyperglycemia, accompanied by leukostasis and vascular leakages." },
     { pmid := 33248932, year := 2020, kind := .review, polarity := .supports, note := "The main pathophysiology of DR is various changes caused by hyperglycemia, including the thickening of retinal capillary basement membrane, increased retinal vascular permeability, tissue ischemia, and the release of various vasoactive substances, leading to neovascularization." },
@@ -163,8 +163,8 @@ def st_chronicHyperglycemia_diabeticRetinopathy : Statement where
 
 def st_chronicHyperglycemia_peripheralNeuropathy : Statement where
   id := "st_chronicHyperglycemia_peripheralNeuropathy"
-  text := "glucose homeostasis lowers peripheral neuropathy"
-  claim := .effect s_chronicHyperglycemia .neg (.phenotype p_peripheralNeuropathy)
+  text := "chronic hyperglycemia raises peripheral neuropathy"
+  claim := .effect s_chronicHyperglycemia .pos (.phenotype p_peripheralNeuropathy)
   evidence := [
     { pmid := 20876709, year := 2010, kind := .review, polarity := .supports, note := "DSPN is a symmetrical, length-dependent sensorimotor polyneuropathy attributableto metabolic and microvessel alterations as a result of chronic hyperglycemia exposure (diabetes) and cardiovascular risk covariates." },
     { pmid := 24843457, year := 2011, kind := .review, polarity := .supports, note := "As a consequence of longstanding hyperglycemia, a downstream metabolic cascade leads to peripheral nerve injury through an increased flux of the polyol pathway, enhanced advanced glycation end-products formation, excessive release of cytokines, activation of protein kinase C and exaggerated oxidative stress, as well as other confounding factors." },

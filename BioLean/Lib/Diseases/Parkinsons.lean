@@ -14,7 +14,7 @@ open BioLean.Disease
 
 def s_dopaminergicNeuronLoss : Entity .process := (⟨"GO:0042416", "dopamine biosynthetic process"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002038", "substantia nigra"⟩ : Entity .anatomy), cellType := some (⟨"CL:0000700", "dopaminergic neuron"⟩ : Entity .cellType) }
 def s_striatalDopamineDeficiency : Entity .phenotype := ⟨"BIOLEAN:parkinsons.striatal_dopamine_deficiency", "Striatal Dopamine Deficiency"⟩
-def s_basalGangliaCircuitDysfunction : Entity .process := (⟨"GO:0051932", "synaptic transmission, GABAergic"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002420", "basal ganglion"⟩ : Entity .anatomy) }
+def s_basalGangliaCircuitDysfunction : Entity .phenotype := ⟨"BIOLEAN:parkinsons.basal_ganglia_circuit_dysfunction", "Basal Ganglia Circuit Dysfunction"⟩
 def s_alphaSynucleinAggregation : Entity .process := ⟨"GO:0070841", "inclusion body assembly"⟩
 def s_mitochondrialDysfunction : Entity .phenotype := ⟨"BIOLEAN:parkinsons.mitochondrial_dysfunction", "Mitochondrial Dysfunction"⟩
 def s_pgc1alphaTranscriptionalProgramRepression : Entity .phenotype := ⟨"BIOLEAN:parkinsons.pgc_1alpha_transcriptional_program_repression", "PGC-1alpha Transcriptional Program Repression"⟩
@@ -111,8 +111,8 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000700", label := "dopaminergic neuron" }, { slot := "locations", curie := "UBERON:0002038", label := "substantia nigra" }, { slot := "biological_processes", curie := "GO:0042416", label := "dopamine biosynthetic process" }] },
   { name := "Striatal Dopamine Deficiency", target := .phenotype s_striatalDopamineDeficiency, curie := s_striatalDopamineDeficiency.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:1001474", label := "medium spiny neuron" }, { slot := "biological_processes", curie := "GO:0001963", label := "synaptic transmission, dopaminergic", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0014046", label := "dopamine secretion", modifier := "DECREASED" }, { slot := "locations", curie := "UBERON:0002435", label := "striatum" }] },
-  { name := "Basal Ganglia Circuit Dysfunction", target := .process s_basalGangliaCircuitDysfunction, curie := s_basalGangliaCircuitDysfunction.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:1001474", label := "medium spiny neuron" }, { slot := "cell_types", curie := "CL:0000617", label := "GABAergic neuron" }, { slot := "biological_processes", curie := "GO:0051932", label := "synaptic transmission, GABAergic", modifier := "DYSREGULATED" }, { slot := "locations", curie := "UBERON:0002420", label := "basal ganglion" }] },
+  { name := "Basal Ganglia Circuit Dysfunction", target := .phenotype s_basalGangliaCircuitDysfunction, curie := s_basalGangliaCircuitDysfunction.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "cell_types", curie := "CL:1001474", label := "medium spiny neuron" }, { slot := "cell_types", curie := "CL:0000617", label := "GABAergic neuron" }, { slot := "biological_processes", curie := "GO:0051932", label := "synaptic transmission, GABAergic", modifier := "DYSREGULATED" }, { slot := "locations", curie := "UBERON:0002420", label := "basal ganglion" }] },
   { name := "Alpha-Synuclein Aggregation", target := .process s_alphaSynucleinAggregation, curie := s_alphaSynucleinAggregation.curie,
     grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0070841", label := "inclusion body assembly" }] },
   { name := "Mitochondrial Dysfunction", target := .phenotype s_mitochondrialDysfunction, curie := s_mitochondrialDysfunction.curie,
@@ -189,7 +189,7 @@ def links : List UnsignedLink := [
   { id := "dopaminergicNeuronLoss__striatalDopamineDeficiency", agent := s_dopaminergicNeuronLoss, target := .phenotype s_striatalDopamineDeficiency, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 28332488, polarity := .supports, snippet := "Neuronal loss in the substantia nigra, which causes striatal dopamine deficiency, and intracellular inclusions containing aggregates of α-synuclein are the neuropathological hallmarks of Parkinson disease." }] },
-  { id := "striatalDopamineDeficiency__basalGangliaCircuitDysfunction", agent := s_striatalDopamineDeficiency, target := .process s_basalGangliaCircuitDysfunction, targetKind := .step, linkType := "DIRECT",
+  { id := "striatalDopamineDeficiency__basalGangliaCircuitDysfunction", agent := s_striatalDopamineDeficiency, target := .phenotype s_basalGangliaCircuitDysfunction, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 18781672, polarity := .supports, snippet := "Dopaminergic depletion in Parkinson's disease disrupts the corticostriatal balance leading to increased activity the indirect circuit and reduced activity in the direct circuit." }] },
   { id := "striatalDopamineDeficiency__intestinalTightJunctionProteinLoss", agent := s_striatalDopamineDeficiency, target := .process s_intestinalTightJunctionProteinLoss, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
@@ -374,9 +374,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,
-    skeleton.localSymptoms, skeleton.genes.length) ==
-  (38, 14, 7, 17, 0, 22, 0, 25)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
+    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (38, 13, 7, 17, 1, 0, 22, 0, 25)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (69, 55, 14, 0, 0, 61, 23)

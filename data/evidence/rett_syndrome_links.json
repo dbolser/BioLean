@@ -47,7 +47,7 @@
    "lean": {
     "name": "st_lossOfMeCP2EpigeneticRegulation_dysregulatedNeuronalGeneExpression",
     "text": "loss of mecp2 epigenetic regulation raises dysregulated neuronal gene expression",
-    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.process s_dysregulatedNeuronalGeneExpression)"
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype s_dysregulatedNeuronalGeneExpression)"
    },
    "need": 1
   },

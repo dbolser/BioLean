@@ -356,7 +356,7 @@
    "lean": {
     "name": "st_macrophageInflammatoryMediatorRelease_boneRemodelingImbalance",
     "text": "macrophage inflammatory mediator release raises bone remodeling imbalance",
-    "claim": ".effect s_macrophageInflammatoryMediatorRelease .pos (.process s_boneRemodelingImbalance)"
+    "claim": ".effect s_macrophageInflammatoryMediatorRelease .pos (.phenotype s_boneRemodelingImbalance)"
    },
    "need": 1
   },
@@ -388,7 +388,7 @@
    "lean": {
     "name": "st_glucosylsphingosineAccumulation_boneRemodelingImbalance",
     "text": "sphingolipid catabolic process lowers bone remodeling imbalance",
-    "claim": ".effect s_glucosylsphingosineAccumulation .neg (.process s_boneRemodelingImbalance)"
+    "claim": ".effect s_glucosylsphingosineAccumulation .neg (.phenotype s_boneRemodelingImbalance)"
    },
    "need": 1
   },
@@ -819,7 +819,7 @@
    "lean": {
     "name": "st_stromalInflammatorySecretome_boneRemodelingImbalance",
     "text": "stromal inflammatory secretome raises bone remodeling imbalance",
-    "claim": ".effect s_stromalInflammatorySecretome .pos (.process s_boneRemodelingImbalance)"
+    "claim": ".effect s_stromalInflammatorySecretome .pos (.phenotype s_boneRemodelingImbalance)"
    },
    "need": 1
   }

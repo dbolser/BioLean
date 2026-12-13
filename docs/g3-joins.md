@@ -1370,7 +1370,8 @@ of 41 (53.7) are unchanged, so the lowest share is now genes, 0.4 percent.**
 **Signs.** `skeleton_links.py` gained two rules: a step named for a loss its GO term's label does not say ("Insulin
 Resistance" is GO's insulin receptor signaling pathway), or whose own term DisMech marks `ABNORMAL`, is the normal
 function and flips the sign; so does a local step named for a `DECREASED` function. aHUS, hemophilia A and sickle cell
-claims are unchanged. 14 links, `"need": 2`.
+claims are unchanged. 14 links, `"need": 2`. (Since the undirected-term fix, an `ABNORMAL`-only term no longer names
+its step: "Chronic Hyperglycemia" is a local phenotype and its links read "raises"; same quotes. See CHANGELOG.)
 
 **Symptom links** (`type_2_diabetes_symptom_links.json`, hand-written): no DisMech link ends at a checklist symptom.
 Insulin resistance (HP:0000855) from insulin signalling; type II diabetes mellitus (HP:0005978) from beta-cell

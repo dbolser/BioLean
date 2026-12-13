@@ -144,8 +144,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_astrocyteMetabolicAndInflammatoryDysfunction_bloodBrainBarrierDysfunction",
-    "text": "astrocyte metabolic and inflammatory dysfunction lowers extracellular matrix organization",
-    "claim": ".effect s_astrocyteMetabolicAndInflammatoryDysfunction .neg (.process s_bloodBrainBarrierDysfunction)"
+    "text": "astrocyte metabolic and inflammatory dysfunction raises blood-brain barrier dysfunction",
+    "claim": ".effect s_astrocyteMetabolicAndInflammatoryDysfunction .pos (.phenotype s_bloodBrainBarrierDysfunction)"
    },
    "need": 1
   },
@@ -158,8 +158,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_bloodBrainBarrierDysfunction_microglialAndMacrophageActivation",
-    "text": "extracellular matrix organization lowers microglial and macrophage activation",
-    "claim": ".effect s_bloodBrainBarrierDysfunction .neg (.phenotype s_microglialAndMacrophageActivation)"
+    "text": "blood-brain barrier dysfunction raises microglial and macrophage activation",
+    "claim": ".effect s_bloodBrainBarrierDysfunction .pos (.phenotype s_microglialAndMacrophageActivation)"
    },
    "need": 1
   },

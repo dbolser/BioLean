@@ -134,15 +134,16 @@ phenotypes:
 )
 
 
-def test_a_loss_named_by_the_step_or_abnormal_on_its_term_flips_the_sign():
+def test_a_loss_named_by_the_step_flips_the_sign_and_abnormal_makes_the_step_local():
     # G3.8i: DisMech's type 2 diabetes file marks no step DECREASED, but "Beta Cell Dysfunction" is GO's insulin
-    # secretion (the name says the loss), "Chronic Hyperglycemia" is glucose homeostasis marked ABNORMAL, and a local
-    # step named for a function whose process is DECREASED (FATP1 uptake) is that function.
+    # secretion (the name says the loss), and a local step named for a function whose process is DECREASED (FATP1
+    # uptake) is that function. "Chronic Hyperglycemia" is glucose homeostasis marked only ABNORMAL, which gives no
+    # direction, so the step is its own local phenotype and is not flipped (PR 132 review).
     data = sl.links_file(ds.convert(T2D, "toy_diabetes", "Toy.yaml"))
     got = {link["id"]: link["lean"]["claim"] for link in data["links"]}
     assert got == {
-        "betaCellDysfunction__chronicHyperglycemia": ".effect s_betaCellDysfunction .pos (.process s_chronicHyperglycemia)",
-        "chronicHyperglycemia__retinopathy": ".effect s_chronicHyperglycemia .neg (.phenotype p_retinopathy)",
+        "betaCellDysfunction__chronicHyperglycemia": ".effect s_betaCellDysfunction .neg (.phenotype s_chronicHyperglycemia)",
+        "chronicHyperglycemia__retinopathy": ".effect s_chronicHyperglycemia .pos (.phenotype p_retinopathy)",
         "tissueInflammation__insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1":
             ".effect s_tissueInflammation .neg (.phenotype s_insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1)",
     }

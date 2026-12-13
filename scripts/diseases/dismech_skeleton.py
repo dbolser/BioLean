@@ -54,6 +54,9 @@ WHAT_SLOTS = {
     "molecular_functions": ("function", "GO"),
     "chemical_entities": ("chemical", "CHEBI"),
 }
+# DisMech modifiers that say a term is disordered but not which way it moves. A step whose one term carries only
+# these is a disorder of that term, not the term, so it gets a local id (PR 132 review).
+UNDIRECTED = frozenset({"DYSREGULATED", "ABNORMAL"})
 # Slots that say where: used as context when the step has exactly one of them.
 CELL_SLOT, SITE_SLOT = ("cell_types", "CL"), ("locations", "UBERON")
 TARGET_OF_KIND = {"process": "process", "function": "activity", "chemical": "amount", "phenotype": "phenotype"}
@@ -64,7 +67,7 @@ POLARITY = {"SUPPORT": "supports", "REFUTE": "refutes"}
 
 STATS_COLUMNS = [
     "slug", "size", "dismech_file", "module", "steps", "grounded", "local_no_term",
-    "local_several_terms", "shared_ids", "symptoms", "local_symptoms", "genes", "genes_without_id", "links",
+    "local_several_terms", "local_undirected_term", "shared_ids", "symptoms", "local_symptoms", "genes", "genes_without_id", "links",
     "links_to_step", "links_to_symptom", "links_to_other", "links_unresolved", "candidates",
     "links_without_candidate", "other_refs", "compiles",
 ]
@@ -129,7 +132,7 @@ class Node:
     curie: str
     lean: str  # Lean term of type `Entity kind`
     node_kind: str  # step, symptom, other, unresolved
-    grounding: str = ""  # steps only: term, noTerm, severalTerms
+    grounding: str = ""  # steps only: term, noTerm, severalTerms, undirectedTerm
     annotations: list[tuple[str, str, str, str]] = field(default_factory=list)
     presence: str = ""  # other (biomarker) targets only: DisMech's `presence` (DECREASED: low cortisol)
 
@@ -169,6 +172,7 @@ class Skeleton:
             "grounded": ground["term"],
             "local_no_term": ground["noTerm"],
             "local_several_terms": ground["severalTerms"],
+            "local_undirected_term": ground["undirectedTerm"],
             "shared_ids": sum(1 for s in self.steps if curies[s.curie] > 1),
             "symptoms": len(self.symptoms),
             "local_symptoms": sum(1 for s in self.symptoms if s.curie.startswith("BIOLEAN:")),
@@ -191,6 +195,12 @@ def entity(kind: str, curie: str, label: str, typed: bool = False) -> str:
     return f"({lean} : Entity .{kind})" if typed else lean
 
 
+def undirected(curie: str, annotations: list[tuple[str, str, str, str]]) -> bool:
+    """DisMech marks the term only as disordered (`UNDIRECTED`), never with a direction or unmarked."""
+    mods = {mod for slot, c, _, mod in annotations if c == curie and slot in WHAT_SLOTS}
+    return bool(mods) and mods <= UNDIRECTED
+
+
 def step_node(step: dict, slug: str, names: Names, local: Names) -> Node:
     annotations: list[tuple[str, str, str, str]] = []
     by_slot: dict[str, list[tuple[str, str]]] = {}
@@ -211,10 +221,10 @@ def step_node(step: dict, slug: str, names: Names, local: Names) -> Node:
 
     name = str(step["name"])
     ident = names.fresh("s_" + camel(name))
-    if len(what) != 1:
+    if len(what) != 1 or undirected(what[0][1], annotations):
         curie = local.fresh(f"BIOLEAN:{slug}.{snake(name)}")
-        return Node(ident, name, "phenotype", curie, entity("phenotype", curie, name), "step",
-                    "severalTerms" if what else "noTerm", annotations)
+        grounding = "undirectedTerm" if len(what) == 1 else "severalTerms" if what else "noTerm"
+        return Node(ident, name, "phenotype", curie, entity("phenotype", curie, name), "step", grounding, annotations)
 
     kind, curie, label = what[0]
     lean, context = entity(kind, curie, label), []
@@ -382,10 +392,11 @@ def render(sk: Skeleton, source: str) -> str:
         "",
         "-- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.",
         "#guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,",
-        "    skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,",
-        "    skeleton.localSymptoms, skeleton.genes.length) ==",
+        "    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,",
+        "    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==",
         f"  ({stats['steps']}, {stats['grounded']}, {stats['local_no_term']}, {stats['local_several_terms']}, "
-        f"{stats['shared_ids']}, {stats['symptoms']}, {stats['local_symptoms']}, {stats['genes']})",
+        f"{stats['local_undirected_term']}, {stats['shared_ids']}, {stats['symptoms']}, {stats['local_symptoms']}, "
+        f"{stats['genes']})",
         "#guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,",
         "    skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==",
         f"  ({stats['links']}, {stats['links_to_step']}, {stats['links_to_symptom']}, {stats['links_to_other']}, "
@@ -483,10 +494,10 @@ def main() -> None:
     total = Counter()
     for row in rows:
         total.update({k: v for k, v in row.items() if isinstance(v, int)})
-    local = total["local_no_term"] + total["local_several_terms"]
+    local = total["local_no_term"] + total["local_several_terms"] + total["local_undirected_term"]
     print(f"{len(rows)} diseases, {total['steps']} steps, {total['links']} links")
-    print(f"steps with a local id: {local} of {total['steps']} "
-          f"({total['local_no_term']} no term, {total['local_several_terms']} several terms)")
+    print(f"steps with a local id: {local} of {total['steps']} ({total['local_no_term']} no term, "
+          f"{total['local_several_terms']} several terms, {total['local_undirected_term']} one undirected term)")
     if args.compile:
         print(f"modules that compile: {sum(r['compiles'] == 'yes' for r in rows)} of {len(rows)}")
 

@@ -16,7 +16,7 @@ def s_dhcr7Deficiency : Entity .phenotype := ⟨"BIOLEAN:smith_lemli_opitz_syndr
 def s_7DehydrocholesterolAccumulation : Entity .chemical := ⟨"CHEBI:17759", "cholesta-5,7-dien-3beta-ol"⟩
 def s_relativeCholesterolDeficiency : Entity .phenotype := ⟨"BIOLEAN:smith_lemli_opitz_syndrome.relative_cholesterol_deficiency", "Relative Cholesterol Deficiency"⟩
 def s_impairedSmoothenedActivation : Entity .process := ⟨"GO:0007224", "smoothened signaling pathway"⟩
-def s_congenitalMalformationPattern : Entity .process := ⟨"GO:0048598", "embryonic morphogenesis"⟩
+def s_congenitalMalformationPattern : Entity .phenotype := ⟨"BIOLEAN:smith_lemli_opitz_syndrome.congenital_malformation_pattern", "Congenital Malformation Pattern"⟩
 def s_7DHCDerivedOxysterolToxicity : Entity .chemical := ⟨"CHEBI:53030", "oxysterol"⟩
 def s_oxidativeStressLinkedAutophagy : Entity .phenotype := ⟨"BIOLEAN:smith_lemli_opitz_syndrome.oxidative_stress_linked_autophagy", "Oxidative Stress-Linked Autophagy"⟩
 def s_prematureNeurogenesis : Entity .phenotype := ⟨"BIOLEAN:smith_lemli_opitz_syndrome.premature_neurogenesis", "Premature Neurogenesis"⟩
@@ -50,8 +50,8 @@ def steps : List Step := [
     grounding := .severalTerms, annotations := [{ slot := "chemical_entities", curie := "CHEBI:16113", label := "cholesterol", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0042632", label := "cholesterol homeostasis", modifier := "DYSREGULATED" }] },
   { name := "Impaired Smoothened Activation", target := .process s_impairedSmoothenedActivation, curie := s_impairedSmoothenedActivation.curie,
     grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0007224", label := "smoothened signaling pathway", modifier := "DECREASED" }] },
-  { name := "Congenital Malformation Pattern", target := .process s_congenitalMalformationPattern, curie := s_congenitalMalformationPattern.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0048598", label := "embryonic morphogenesis", modifier := "DYSREGULATED" }] },
+  { name := "Congenital Malformation Pattern", target := .phenotype s_congenitalMalformationPattern, curie := s_congenitalMalformationPattern.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0048598", label := "embryonic morphogenesis", modifier := "DYSREGULATED" }] },
   { name := "7-DHC-Derived Oxysterol Toxicity", target := .amount s_7DHCDerivedOxysterolToxicity, curie := s_7DHCDerivedOxysterolToxicity.curie,
     grounding := .term, annotations := [{ slot := "chemical_entities", curie := "CHEBI:53030", label := "oxysterol", modifier := "INCREASED" }] },
   { name := "Oxidative Stress-Linked Autophagy", target := .phenotype s_oxidativeStressLinkedAutophagy, curie := s_oxidativeStressLinkedAutophagy.curie,
@@ -88,7 +88,7 @@ def links : List UnsignedLink := [
   { id := "relativeCholesterolDeficiency__plasmaCholesterol", agent := s_relativeCholesterolDeficiency, target := .amount o_plasmaCholesterol, targetKind := .other, linkType := "DIRECT",
     candidates := [
       { pmid := 7706951, polarity := .supports, snippet := "It is characterized biochemically by low plasma cholesterol and greatly elevated levels of two dehydrocholesterols, one of which is the cholesterol precursor 7-dehydrocholesterol." }] },
-  { id := "impairedSmoothenedActivation__congenitalMalformationPattern", agent := s_impairedSmoothenedActivation, target := .process s_congenitalMalformationPattern, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
+  { id := "impairedSmoothenedActivation__congenitalMalformationPattern", agent := s_impairedSmoothenedActivation, target := .phenotype s_congenitalMalformationPattern, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 26685159, polarity := .supports, snippet := "Morphological abnormalities in SLOS resemble those seen in congenital Sonic Hedgehog (SHH)-deficient conditions, leading to the proposal that the pathogenesis of SLOS is mediated by aberrant SHH signalling." },
       { pmid := 26685159, polarity := .supports, snippet := "SHH signalling is transduced through the transmembrane protein Smoothened (SMO), which localizes to the primary cilium of a cell on activation and is both positively and negatively regulated by sterol molecules derived from cholesterol biosynthesis." }] },
@@ -131,9 +131,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,
-    skeleton.localSymptoms, skeleton.genes.length) ==
-  (8, 4, 0, 4, 0, 8, 0, 2)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
+    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (8, 3, 0, 4, 1, 0, 8, 0, 2)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (17, 7, 8, 2, 0, 24, 0)

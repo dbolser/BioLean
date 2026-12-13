@@ -23,7 +23,7 @@ def s_ceramideAccumulation : Entity .process := ⟨"GO:0046513", "ceramide biosy
 def s_diacylglycerolAccumulation : Entity .function := (⟨"GO:0004697", "diacylglycerol-dependent serine/threonine kinase activity"⟩ : Entity .function).inCtx { cellType := some (⟨"CL:0000188", "cell of skeletal muscle"⟩ : Entity .cellType) }
 def s_isletAmyloidPolypeptideOligomerProteotoxicity : Entity .process := (⟨"GO:0051260", "protein homooligomerization"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000169", "type B pancreatic cell"⟩ : Entity .cellType) }
 def s_incretinAxisDysfunction : Entity .phenotype := ⟨"BIOLEAN:type_2_diabetes.incretin_axis_dysfunction", "Incretin Axis Dysfunction"⟩
-def s_chronicHyperglycemia : Entity .process := ⟨"GO:0042593", "glucose homeostasis"⟩
+def s_chronicHyperglycemia : Entity .phenotype := ⟨"BIOLEAN:type_2_diabetes.chronic_hyperglycemia", "Chronic Hyperglycemia"⟩
 def s_glp1ReceptorEngagementIncretinMimeticTarget : Entity .function := ⟨"GO:0044508", "glucagon-like peptide 1 receptor activity"⟩
 
 /-! ## Symptoms and other link targets -/
@@ -73,8 +73,8 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000169", label := "type B pancreatic cell" }, { slot := "biological_processes", curie := "GO:0051260", label := "protein homooligomerization", modifier := "INCREASED" }] },
   { name := "Incretin Axis Dysfunction", target := .phenotype s_incretinAxisDysfunction, curie := s_incretinAxisDysfunction.curie,
     grounding := .severalTerms, annotations := [{ slot := "genes", curie := "hgnc:11641", label := "TCF7L2" }, { slot := "cell_types", curie := "CL:0000169", label := "type B pancreatic cell" }, { slot := "cell_types", curie := "CL:0000164", label := "enteroendocrine cell" }, { slot := "biological_processes", curie := "GO:0141156", label := "cAMP/PKA signal transduction" }, { slot := "biological_processes", curie := "GO:0050796", label := "regulation of insulin secretion" }] },
-  { name := "Chronic Hyperglycemia", target := .process s_chronicHyperglycemia, curie := s_chronicHyperglycemia.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0042593", label := "glucose homeostasis", modifier := "ABNORMAL" }] },
+  { name := "Chronic Hyperglycemia", target := .phenotype s_chronicHyperglycemia, curie := s_chronicHyperglycemia.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0042593", label := "glucose homeostasis", modifier := "ABNORMAL" }] },
   { name := "GLP-1 Receptor Engagement (Incretin Mimetic Target)", target := .activity s_glp1ReceptorEngagementIncretinMimeticTarget, curie := s_glp1ReceptorEngagementIncretinMimeticTarget.curie,
     grounding := .term, annotations := [{ slot := "molecular_functions", curie := "GO:0044508", label := "glucagon-like peptide 1 receptor activity", modifier := "INCREASED" }, { slot := "genes", curie := "hgnc:4324", label := "GLP1R" }] }
 ]
@@ -137,9 +137,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,
-    skeleton.localSymptoms, skeleton.genes.length) ==
-  (13, 8, 0, 5, 0, 10, 0, 6)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
+    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (13, 7, 0, 5, 1, 0, 10, 0, 6)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (14, 10, 4, 0, 0, 17, 0)

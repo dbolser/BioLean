@@ -13,7 +13,7 @@ open BioLean.Disease
 /-! ## Steps -/
 
 def s_endothelialDysfunction : Entity .process := (⟨"GO:0006809", "nitric oxide biosynthetic process"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000115", "endothelial cell"⟩ : Entity .cellType) }
-def s_coronaryEndothelialInjuryAndSubendothelialLDLRetention : Entity .process := (⟨"GO:0042632", "cholesterol homeostasis"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000115", "endothelial cell"⟩ : Entity .cellType) }
+def s_coronaryEndothelialInjuryAndSubendothelialLDLRetention : Entity .phenotype := ⟨"BIOLEAN:coronary_artery_disease.coronary_endothelial_injury_and_subendothelial_ldl_retention", "Coronary Endothelial Injury and Subendothelial LDL Retention"⟩
 def s_monocyteRecruitmentAndMacrophageFoamCellFormation : Entity .phenotype := ⟨"BIOLEAN:coronary_artery_disease.monocyte_recruitment_and_macrophage_foam_cell_formation", "Monocyte Recruitment and Macrophage Foam Cell Formation"⟩
 def s_atheroscleroticPlaqueFormation : Entity .phenotype := ⟨"BIOLEAN:coronary_artery_disease.atherosclerotic_plaque_formation", "Atherosclerotic Plaque Formation"⟩
 def s_advancedAtheromaWithNecroticCoreAndFibrousCap : Entity .process := (⟨"GO:0030198", "extracellular matrix organization"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0001621", "coronary artery"⟩ : Entity .anatomy), cellType := some (⟨"CL:0000359", "vascular associated smooth muscle cell"⟩ : Entity .cellType) }
@@ -38,8 +38,8 @@ def g_dab2ip : Entity .gene := ⟨"HGNC:17294", "DAB2IP"⟩
 def steps : List Step := [
   { name := "Endothelial Dysfunction", target := .process s_endothelialDysfunction, curie := s_endothelialDysfunction.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000115", label := "endothelial cell" }, { slot := "biological_processes", curie := "GO:0006809", label := "nitric oxide biosynthetic process", modifier := "DECREASED" }] },
-  { name := "Coronary Endothelial Injury and Subendothelial LDL Retention", target := .process s_coronaryEndothelialInjuryAndSubendothelialLDLRetention, curie := s_coronaryEndothelialInjuryAndSubendothelialLDLRetention.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000115", label := "endothelial cell" }, { slot := "biological_processes", curie := "GO:0042632", label := "cholesterol homeostasis", modifier := "DYSREGULATED" }] },
+  { name := "Coronary Endothelial Injury and Subendothelial LDL Retention", target := .phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention, curie := s_coronaryEndothelialInjuryAndSubendothelialLDLRetention.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000115", label := "endothelial cell" }, { slot := "biological_processes", curie := "GO:0042632", label := "cholesterol homeostasis", modifier := "DYSREGULATED" }] },
   { name := "Monocyte Recruitment and Macrophage Foam Cell Formation", target := .phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation, curie := s_monocyteRecruitmentAndMacrophageFoamCellFormation.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000235", label := "macrophage" }, { slot := "cell_types", curie := "CL:0000891", label := "foam cell" }, { slot := "biological_processes", curie := "GO:0090077", label := "foam cell differentiation", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:0019915", label := "lipid storage", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response", modifier := "INCREASED" }] },
   { name := "Atherosclerotic Plaque Formation", target := .phenotype s_atheroscleroticPlaqueFormation, curie := s_atheroscleroticPlaqueFormation.curie,
@@ -53,7 +53,7 @@ def steps : List Step := [
 ]
 
 def links : List UnsignedLink := [
-  { id := "endothelialDysfunction__coronaryEndothelialInjuryAndSubendothelialLDLRetention", agent := s_endothelialDysfunction, target := .process s_coronaryEndothelialInjuryAndSubendothelialLDLRetention, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
+  { id := "endothelialDysfunction__coronaryEndothelialInjuryAndSubendothelialLDLRetention", agent := s_endothelialDysfunction, target := .phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 26844337, polarity := .supports, snippet := "Arterial injury causes endothelial dysfunction promoting modification of apoB containing lipoproteins and infiltration of monocytes into the subendothelial space." }] },
   { id := "coronaryEndothelialInjuryAndSubendothelialLDLRetention__monocyteRecruitmentAndMacrophageFoamCellFormation", agent := s_coronaryEndothelialInjuryAndSubendothelialLDLRetention, target := .phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation, targetKind := .step, linkType := "DIRECT",
@@ -85,9 +85,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,
-    skeleton.localSymptoms, skeleton.genes.length) ==
-  (7, 5, 0, 2, 0, 3, 0, 4)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
+    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (7, 4, 0, 2, 1, 0, 3, 0, 4)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (8, 5, 3, 0, 0, 6, 2)

@@ -83,6 +83,46 @@ def test_grounding_rule(sk):
     assert len(two.annotations) == 2
 
 
+UNDIRECTED_DOC = yaml.safe_load(
+    """
+name: Toy Disease
+pathophysiology:
+  - name: Blood-brain barrier dysfunction
+    biological_processes:
+      - {term: {id: "GO:0030198", label: extracellular matrix organization}, modifier: DYSREGULATED}
+  - name: Mucus Plugging
+    biological_processes:
+      - {term: {id: "GO:0070254", label: mucus secretion}, modifier: ABNORMAL}
+  - name: Impaired Coagulation
+    biological_processes:
+      - {term: {id: "GO:0007596", label: blood coagulation}, modifier: DECREASED}
+  - name: Half Marked
+    biological_processes:
+      - {term: {id: "GO:0006954", label: inflammatory response}, modifier: DYSREGULATED}
+    pathways:
+      - {term: {id: "GO:0006954", label: inflammatory response}}
+"""
+)
+
+
+def test_a_term_marked_only_as_disordered_does_not_name_the_step():
+    # PR 132 review: DisMech grounds "Blood-brain barrier dysfunction" by extracellular matrix organization, marked
+    # DYSREGULATED. That says the process is disordered, not which way it moves, so the step is not the process:
+    # a local phenotype, with the term kept as an annotation. ABNORMAL says no more. A direction keeps the term, and so
+    # does an unmarked mention of it.
+    bbb, mucus, coag, half = ds.convert(UNDIRECTED_DOC, "toy", "Toy.yaml").steps
+    for step, mod in ((bbb, "DYSREGULATED"), (mucus, "ABNORMAL")):
+        assert (step.grounding, step.kind) == ("undirectedTerm", "phenotype")
+        assert step.curie == f"BIOLEAN:toy.{ds.snake(step.name)}" and step.target == f".phenotype {step.ident}"
+        assert [a[3] for a in step.annotations] == [mod]
+    assert (bbb.curie, bbb.lean) == ("BIOLEAN:toy.blood_brain_barrier_dysfunction",
+                                     '⟨"BIOLEAN:toy.blood_brain_barrier_dysfunction", "Blood-brain barrier dysfunction"⟩')
+    assert (coag.grounding, coag.curie) == ("term", "GO:0007596")
+    assert (half.grounding, half.curie) == ("term", "GO:0006954")
+    stats = ds.convert(UNDIRECTED_DOC, "toy", "Toy.yaml").stats()
+    assert (stats["grounded"], stats["local_undirected_term"]) == (2, 2)
+
+
 def test_links_are_unsigned_with_candidates(sk):
     to_step, to_symptom, to_other, unresolved, chem = sk.links
     assert [link.target.node_kind for link in sk.links] == ["step", "symptom", "other", "unresolved", "symptom"]
@@ -105,7 +145,7 @@ def test_render(sk):
         assert word not in text
     assert r'snippet := "a \"quoted\" back\\slash and a new line"' in text
     assert 'def g_snca : Entity .gene := ⟨"HGNC:11138", "SNCA"⟩' in text
-    assert "(4, 2, 1, 1, 0, 2, 1, 1)" in text and "(5, 1, 2, 1, 1, 2, 4)" in text
+    assert "(4, 2, 1, 1, 0, 0, 2, 1, 1)" in text and "(5, 1, 2, 1, 1, 2, 4)" in text
     # Lean names are unique.
     names = [line.split()[1] for line in text.splitlines() if line.startswith("def ")]
     assert len(names) == len(set(names))
@@ -142,8 +182,10 @@ def test_stats_table_matches_modules():
         text = (ds.LEAN_DIR / f"{ds.module_name(row['slug'])}.lean").read_text(encoding="utf-8")
         # The module pins the same counts with `#guard`, so the table cannot drift from the Lean.
         assert (f"({row['steps']}, {row['grounded']}, {row['local_no_term']}, {row['local_several_terms']}, "
-                f"{row['shared_ids']}, {row['symptoms']}, {row['local_symptoms']}, {row['genes']})") in text
-        assert int(row["steps"]) == sum(int(row[k]) for k in ("grounded", "local_no_term", "local_several_terms"))
+                f"{row['local_undirected_term']}, {row['shared_ids']}, {row['symptoms']}, {row['local_symptoms']}, "
+                f"{row['genes']})") in text
+        assert int(row["steps"]) == sum(int(row[k]) for k in
+                                        ("grounded", "local_no_term", "local_several_terms", "local_undirected_term"))
         assert int(row["links"]) == sum(
             int(row[k]) for k in ("links_to_step", "links_to_symptom", "links_to_other", "links_unresolved"))
 

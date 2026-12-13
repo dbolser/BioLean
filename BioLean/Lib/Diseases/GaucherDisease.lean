@@ -21,7 +21,7 @@ def s_visceralReticuloendothelialInfiltration : Entity .phenotype := ⟨"BIOLEAN
 def s_boneMarrowInfiltration : Entity .process := (⟨"GO:0030097", "hemopoiesis"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002371", "bone marrow"⟩ : Entity .anatomy) }
 def s_macrophageInflammatoryMediatorRelease : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.macrophage_inflammatory_mediator_release", "Macrophage Inflammatory Mediator Release"⟩
 def s_glucosylsphingosineAccumulation : Entity .process := ⟨"GO:0030149", "sphingolipid catabolic process"⟩
-def s_boneRemodelingImbalance : Entity .process := (⟨"GO:0046849", "bone remodeling"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002371", "bone marrow"⟩ : Entity .anatomy) }
+def s_boneRemodelingImbalance : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.bone_remodeling_imbalance", "Bone Remodeling Imbalance"⟩
 def s_neuronalGlycosphingolipidAccumulation : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.neuronal_glycosphingolipid_accumulation", "Neuronal Glycosphingolipid Accumulation"⟩
 def s_neuroinflammation : Entity .process := (⟨"GO:0150076", "neuroinflammatory response"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000129", "microglial cell"⟩ : Entity .cellType) }
 def s_neuronalDysfunctionAndLoss : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.neuronal_dysfunction_and_loss", "Neuronal Dysfunction and Loss"⟩
@@ -90,8 +90,8 @@ def steps : List Step := [
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000235", label := "macrophage" }, { slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:0042116", label := "macrophage activation", modifier := "INCREASED" }] },
   { name := "Glucosylsphingosine Accumulation", target := .process s_glucosylsphingosineAccumulation, curie := s_glucosylsphingosineAccumulation.curie,
     grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0030149", label := "sphingolipid catabolic process", modifier := "DECREASED" }] },
-  { name := "Bone Remodeling Imbalance", target := .process s_boneRemodelingImbalance, curie := s_boneRemodelingImbalance.curie,
-    grounding := .term, annotations := [{ slot := "locations", curie := "UBERON:0002371", label := "bone marrow" }, { slot := "biological_processes", curie := "GO:0046849", label := "bone remodeling", modifier := "DYSREGULATED" }] },
+  { name := "Bone Remodeling Imbalance", target := .phenotype s_boneRemodelingImbalance, curie := s_boneRemodelingImbalance.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "locations", curie := "UBERON:0002371", label := "bone marrow" }, { slot := "biological_processes", curie := "GO:0046849", label := "bone remodeling", modifier := "DYSREGULATED" }] },
   { name := "Neuronal Glycosphingolipid Accumulation", target := .phenotype s_neuronalGlycosphingolipidAccumulation, curie := s_neuronalGlycosphingolipidAccumulation.curie,
     grounding := .noTerm, annotations := [{ slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "locations", curie := "UBERON:0000955", label := "brain" }] },
   { name := "Neuroinflammation", target := .process s_neuroinflammation, curie := s_neuroinflammation.curie,
@@ -181,13 +181,13 @@ def links : List UnsignedLink := [
       { pmid := 28218669, polarity := .supports, snippet := "The main cause of the cytopenia, splenomegaly, hepatomegaly, and bone lesions associated with the disease is considered to be the infiltration of the bone marrow, spleen, and liver by Gaucher cells." }] },
   { id := "boneMarrowInfiltration__fatigue", agent := s_boneMarrowInfiltration, target := .phenotype p_fatigue, targetKind := .symptom, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     otherRefs := ["ORPHA:355"] },
-  { id := "macrophageInflammatoryMediatorRelease__boneRemodelingImbalance", agent := s_macrophageInflammatoryMediatorRelease, target := .process s_boneRemodelingImbalance, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
+  { id := "macrophageInflammatoryMediatorRelease__boneRemodelingImbalance", agent := s_macrophageInflammatoryMediatorRelease, target := .phenotype s_boneRemodelingImbalance, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 28218669, polarity := .supports, snippet := "Osteoporosis may be linked to IL-10, which inhibits osteoblast activity, but also to IL-1β, IL-6 and M-CSF, MIP-1α and MIP-1β, which stimulate bone resorption by increasing osteoclast activity" }] },
   { id := "glucosylsphingosineAccumulation__neuronalDysfunctionAndLoss", agent := s_glucosylsphingosineAccumulation, target := .phenotype s_neuronalDysfunctionAndLoss, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 28218669, polarity := .supports, snippet := "the accumulation of glucosylsphingosine may cause neuronal dysfunction and death, leading mainly to GD-related neurological symptoms" }] },
-  { id := "glucosylsphingosineAccumulation__boneRemodelingImbalance", agent := s_glucosylsphingosineAccumulation, target := .process s_boneRemodelingImbalance, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
+  { id := "glucosylsphingosineAccumulation__boneRemodelingImbalance", agent := s_glucosylsphingosineAccumulation, target := .phenotype s_boneRemodelingImbalance, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 28218669, polarity := .supports, snippet := "Sphingosine could be particularly toxic to bone; in this model, deletion of GBA2 could reverse the Gaucher disease phenotype, particularly the bone abnormalities." }] },
   { id := "glucosylsphingosineAccumulation__lysolipidReactiveBCellStimulation", agent := s_glucosylsphingosineAccumulation, target := .phenotype s_lysolipidReactiveBCellStimulation, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
@@ -269,7 +269,7 @@ def links : List UnsignedLink := [
   { id := "mincleDependentLipidSensing__macrophageInflammatoryMediatorRelease", agent := s_mincleDependentLipidSensing, target := .phenotype s_macrophageInflammatoryMediatorRelease, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 28373578, polarity := .supports, snippet := "Synthetic β-GlcCer activated myeloid cells and induced production of inflammatory cytokines; this production was abrogated in Mincle-deficient cells." }] },
-  { id := "stromalInflammatorySecretome__boneRemodelingImbalance", agent := s_stromalInflammatorySecretome, target := .process s_boneRemodelingImbalance, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
+  { id := "stromalInflammatorySecretome__boneRemodelingImbalance", agent := s_stromalInflammatorySecretome, target := .phenotype s_boneRemodelingImbalance, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 19587377, polarity := .supports, snippet := "In conclusion, Gaucher disease MSCs display an altered secretome that could contribute to skeletal disease and immune disease manifestations in a manner distinct and additive to Gaucher macrophages themselves." }] }
 ]
@@ -284,9 +284,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,
-    skeleton.localSymptoms, skeleton.genes.length) ==
-  (21, 8, 12, 1, 2, 28, 1, 1)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
+    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (21, 7, 12, 1, 1, 2, 28, 1, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (51, 27, 24, 0, 0, 53, 2)

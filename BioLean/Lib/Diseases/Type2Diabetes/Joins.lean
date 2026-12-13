@@ -48,7 +48,7 @@ def join_gene_AKT2_insulinSignalling : Derivation (.effect g_akt2 .pos (.process
 def join_gene_ENPP1_insulinSignalling : Derivation (.effect g_enpp1 .neg (.process s_insulinResistance)) := lit gene_ENPP1_insulinSignalling
 -- gene_FBXW7_mitochondrialDysfunction: no statement, no join.
 -- gene_FGFR4_glucoseHomeostasis: no statement, no join.
-def join_gene_GCKR_glucoseHomeostasis : Derivation (.effect g_gckr .neg (.process s_chronicHyperglycemia)) := lit gene_GCKR_glucoseHomeostasis
+def join_gene_GCKR_glucoseHomeostasis : Derivation (.effect g_gckr .pos (.phenotype s_chronicHyperglycemia)) := lit gene_GCKR_glucoseHomeostasis
 def join_gene_GRB10_insulinSignalling : Derivation (.effect g_grb10 .neg (.process s_insulinResistance)) := lit gene_GRB10_insulinSignalling
 def join_gene_GRB14_insulinSignalling : Derivation (.effect g_grb14 .neg (.process s_insulinResistance)) := lit gene_GRB14_insulinSignalling
 def join_gene_HNF1A_insulinSecretion : Derivation (.effect g_hnf1a .pos (.process s_betaCellDysfunction)) := lit gene_HNF1A_insulinSecretion
@@ -60,7 +60,7 @@ def join_gene_INS_insulinSignalling : Derivation (.effect g_ins .pos (.process s
 def join_gene_IRS1_insulinSignalling : Derivation (.effect g_irs1 .pos (.process s_insulinResistance)) := lit gene_IRS1_insulinSignalling
 def join_gene_IRS2_insulinSignalling : Derivation (.effect g_irs2 .pos (.process s_insulinResistance)) := lit gene_IRS2_insulinSignalling
 def join_gene_KCNJ11_insulinSecretion : Derivation (.effect g_kcnj11 .neg (.process s_betaCellDysfunction)) := lit gene_KCNJ11_insulinSecretion
-def join_gene_LEPR_glucoseHomeostasis : Derivation (.effect g_lepr .pos (.process s_chronicHyperglycemia)) := lit gene_LEPR_glucoseHomeostasis
+def join_gene_LEPR_glucoseHomeostasis : Derivation (.effect g_lepr .neg (.phenotype s_chronicHyperglycemia)) := lit gene_LEPR_glucoseHomeostasis
 -- gene_LPL_adiposeInflammation: no statement, no join.
 -- gene_MTNR1B_insulinSecretion: no statement, no join.
 -- gene_NKX61_glucoseHomeostasis: no statement, no join.
@@ -68,7 +68,7 @@ def join_gene_LEPR_glucoseHomeostasis : Derivation (.effect g_lepr .pos (.proces
 -- gene_PGM1_gluconeogenesis: no statement, no join.
 def join_gene_PIM3_insulinSecretion : Derivation (.effect g_pim3 .neg (.process s_betaCellDysfunction)) := lit gene_PIM3_insulinSecretion
 -- gene_PNPLA3_adiposeInflammation: no statement, no join.
-def join_gene_PPARG_glucoseHomeostasis : Derivation (.effect g_pparg .pos (.process s_chronicHyperglycemia)) := lit gene_PPARG_glucoseHomeostasis
+def join_gene_PPARG_glucoseHomeostasis : Derivation (.effect g_pparg .neg (.phenotype s_chronicHyperglycemia)) := lit gene_PPARG_glucoseHomeostasis
 -- gene_PTPN22_adiposeInflammation: no statement, no join.
 def join_gene_RFX6_insulinSecretion : Derivation (.effect g_rfx6 .pos (.process s_betaCellDysfunction)) := lit gene_RFX6_insulinSecretion
 def join_gene_SLC30A8_insulinSecretion : Derivation (.effect g_slc30a8 .pos (.process s_betaCellDysfunction)) := lit gene_SLC30A8_insulinSecretion

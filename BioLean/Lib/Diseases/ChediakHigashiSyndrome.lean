@@ -16,7 +16,7 @@ def s_lystLossAndAberrantLysosomeRelatedOrganelleBiogenesis : Entity .phenotype 
 def s_melanosomeDysfunctionAndPartialAlbinism : Entity .phenotype := ⟨"BIOLEAN:chediak_higashi_syndrome.melanosome_dysfunction_and_partial_albinism", "Melanosome Dysfunction and Partial Albinism"⟩
 def s_leukocyteDysfunctionAndImpairedCytotoxicity : Entity .phenotype := ⟨"BIOLEAN:chediak_higashi_syndrome.leukocyte_dysfunction_and_impaired_cytotoxicity", "Leukocyte Dysfunction and Impaired Cytotoxicity"⟩
 def s_plateletDenseGranuleDeficiencyAndBleeding : Entity .process := (⟨"GO:0045055", "regulated exocytosis"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000233", "platelet"⟩ : Entity .cellType) }
-def s_progressiveNeurodegeneration : Entity .process := (⟨"GO:0007040", "lysosome organization"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000540", "neuron"⟩ : Entity .cellType) }
+def s_progressiveNeurodegeneration : Entity .phenotype := ⟨"BIOLEAN:chediak_higashi_syndrome.progressive_neurodegeneration", "Progressive Neurodegeneration"⟩
 def s_acceleratedPhaseHLHLikeLymphoproliferation : Entity .process := ⟨"GO:0006909", "phagocytosis"⟩
 
 /-! ## Symptoms and other link targets -/
@@ -53,8 +53,8 @@ def steps : List Step := [
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000775", label := "neutrophil" }, { slot := "cell_types", curie := "CL:0000623", label := "natural killer cell" }, { slot := "cell_types", curie := "CL:0000910", label := "cytotoxic T cell" }, { slot := "biological_processes", curie := "GO:0042267", label := "natural killer cell mediated cytotoxicity", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0030593", label := "neutrophil chemotaxis", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0045055", label := "regulated exocytosis", modifier := "DECREASED" }] },
   { name := "Platelet Dense-Granule Deficiency and Bleeding", target := .process s_plateletDenseGranuleDeficiencyAndBleeding, curie := s_plateletDenseGranuleDeficiencyAndBleeding.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000233", label := "platelet" }, { slot := "biological_processes", curie := "GO:0045055", label := "regulated exocytosis", modifier := "DECREASED" }] },
-  { name := "Progressive Neurodegeneration", target := .process s_progressiveNeurodegeneration, curie := s_progressiveNeurodegeneration.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "biological_processes", curie := "GO:0007040", label := "lysosome organization", modifier := "ABNORMAL" }] },
+  { name := "Progressive Neurodegeneration", target := .phenotype s_progressiveNeurodegeneration, curie := s_progressiveNeurodegeneration.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "biological_processes", curie := "GO:0007040", label := "lysosome organization", modifier := "ABNORMAL" }] },
   { name := "Accelerated Phase (HLH-like Lymphoproliferation)", target := .process s_acceleratedPhaseHLHLikeLymphoproliferation, curie := s_acceleratedPhaseHLHLikeLymphoproliferation.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000235", label := "macrophage" }, { slot := "cell_types", curie := "CL:0000910", label := "cytotoxic T cell" }, { slot := "biological_processes", curie := "GO:0006909", label := "phagocytosis", modifier := "INCREASED" }] }
 ]
@@ -67,7 +67,7 @@ def links : List UnsignedLink := [
   { id := "lystLossAndAberrantLysosomeRelatedOrganelleBiogenesis__melanosomeDysfunctionAndPartialAlbinism", agent := s_lystLossAndAberrantLysosomeRelatedOrganelleBiogenesis, target := .phenotype s_melanosomeDysfunctionAndPartialAlbinism, targetKind := .step },
   { id := "lystLossAndAberrantLysosomeRelatedOrganelleBiogenesis__leukocyteDysfunctionAndImpairedCytotoxicity", agent := s_lystLossAndAberrantLysosomeRelatedOrganelleBiogenesis, target := .phenotype s_leukocyteDysfunctionAndImpairedCytotoxicity, targetKind := .step },
   { id := "lystLossAndAberrantLysosomeRelatedOrganelleBiogenesis__plateletDenseGranuleDeficiencyAndBleeding", agent := s_lystLossAndAberrantLysosomeRelatedOrganelleBiogenesis, target := .process s_plateletDenseGranuleDeficiencyAndBleeding, targetKind := .step },
-  { id := "lystLossAndAberrantLysosomeRelatedOrganelleBiogenesis__progressiveNeurodegeneration", agent := s_lystLossAndAberrantLysosomeRelatedOrganelleBiogenesis, target := .process s_progressiveNeurodegeneration, targetKind := .step },
+  { id := "lystLossAndAberrantLysosomeRelatedOrganelleBiogenesis__progressiveNeurodegeneration", agent := s_lystLossAndAberrantLysosomeRelatedOrganelleBiogenesis, target := .phenotype s_progressiveNeurodegeneration, targetKind := .step },
   { id := "melanosomeDysfunctionAndPartialAlbinism__partialOculocutaneousAlbinism", agent := s_melanosomeDysfunctionAndPartialAlbinism, target := .phenotype p_partialOculocutaneousAlbinism, targetKind := .symptom, linkType := "DIRECT",
     candidates := [
       { pmid := 20301751, polarity := .supports, snippet := "Chediak-Higashi syndrome (CHS) is characterized by partial oculocutaneous albinism (OCA)" }] },
@@ -128,9 +128,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,
-    skeleton.localSymptoms, skeleton.genes.length) ==
-  (6, 3, 0, 3, 0, 16, 0, 1)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
+    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (6, 2, 0, 3, 1, 0, 16, 0, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (20, 5, 15, 0, 0, 21, 5)

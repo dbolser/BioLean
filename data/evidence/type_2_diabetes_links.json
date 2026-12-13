@@ -213,8 +213,8 @@
    ],
    "lean": {
     "name": "st_chronicHyperglycemia_diabeticRetinopathy",
-    "text": "glucose homeostasis lowers retinopathy",
-    "claim": ".effect s_chronicHyperglycemia .neg (.phenotype p_diabeticRetinopathy)"
+    "text": "chronic hyperglycemia raises retinopathy",
+    "claim": ".effect s_chronicHyperglycemia .pos (.phenotype p_diabeticRetinopathy)"
    },
    "need": 2
   },
@@ -229,8 +229,8 @@
    ],
    "lean": {
     "name": "st_chronicHyperglycemia_peripheralNeuropathy",
-    "text": "glucose homeostasis lowers peripheral neuropathy",
-    "claim": ".effect s_chronicHyperglycemia .neg (.phenotype p_peripheralNeuropathy)"
+    "text": "chronic hyperglycemia raises peripheral neuropathy",
+    "claim": ".effect s_chronicHyperglycemia .pos (.phenotype p_peripheralNeuropathy)"
    },
    "need": 2
   }

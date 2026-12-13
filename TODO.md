@@ -47,12 +47,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G2.17e batch 4 (31 queued review searches, then next 25 cells): Neon, delegated thread, started 2026-12-13 18:1x UTC.
-- Bug: DYSREGULATED-only step grounding (see Bugs to fix): Opus (personal), delegated thread, started 2026-12-13 18:0x UTC.
 - G3.15b Gaucher disease only: Opus (personal), delegated thread, started 2026-12-13 17:1x UTC.
 - G3.17f Parkinson's 10 new GO-placed genes: Opus (personal), delegated thread, started 2026-12-13 16:5x UTC.
 
 ## Ready
 
+- **G3.4b Steps named by an unmarked term that is not the step** (small, decision; from the DYSREGULATED fix). 39
+  skeleton steps take their one GO term with no modifier, and some are not that process: "Dopaminergic Neuron Loss" is
+  dopamine biosynthesis, "Blood-brain barrier dysfunction in cerebral malaria" is inflammatory response. Their sign rests
+  on loss words in the name (`skeleton_links.flipped`). Read the 39 (list: `dismech_skeleton.convert` steps with grounding
+  `term` and no modifier on the term) and either make the wrong ones local or keep them as G3.4's normal-term choice.
 - **G1.13n Facts stronger than the biology** (small, decision; from G1.13f, h and G1.4c). 4 rows stay in part because the claims hedge where the
   pinned fact overstates: 3.1.4.2-4 F4 (each enzyme catalyses only one reaction or type: stated as "most", since Rubisco's one
   active site carboxylates and oxygenates and bifunctional enzymes have two sites; Opus calls it whole), 3.6.1.2-1 F1 (every receptor responds to one stimulus), 3.6.4.3-3 F1 (collecting duct as part of the nephron),
@@ -714,6 +718,13 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 135 (bug from PR 132 review, Opus 5.5): **a GO term DisMech marks only DYSREGULATED or ABNORMAL
+  no longer names its step; no G3 measure moves.** 21 steps in 15 skeletons (11 DYSREGULATED, 10 ABNORMAL; ABNORMAL was
+  read as "lowered", wrong for CF mucus plugging, airway remodelling and Alzheimer's mesenchymal drift) are now local
+  phenotypes, grounding `.undirectedTerm`, the term kept as an annotation. Adrenoleukodystrophy's stated BBB link and type
+  2 diabetes's 2 hyperglycaemia step statements and 16 join links flip with the entity, same quotes (`link_evidence.py
+  review`, no model call). `gene_link_steps.tsv` gains the reading `disorder` (search on the term, claim flipped) so the
+  writer still reproduces G3.17a's genes. `g3.py` report identical before and after.
 - 2026-12-13 pull request 134 (G2.17e batch 3, Gemini 4 Neon): **cells share 148 to 162 of 576 (25.7 to 28.1 percent;
   128 to 140 without mouse evidence); G2 moves with it.** Added Cros et al. 2010 (`PMID:20832340`) as `seed_pmids` on
   `CL:0001054` and `CL:0002057` (both settled with human quotes) and pinned 26 new CL-marker cells (52 GO processes) in
@@ -1449,14 +1460,6 @@ file (commit before this one) and the docs named there.
 - 2026-12-09 pull requests 6 and 7: Parkinson's quote check and chain derived on the core.
 
 ## Bugs to fix
-
-- **A step grounded only by a DYSREGULATED GO term takes that term's identity** (from PR 132 review). DisMech grounds
-  adrenoleukodystrophy's "Blood-brain barrier dysfunction" by GO:0030198 extracellular matrix organization
-  (DYSREGULATED), so `dismech_skeleton.py` makes the step that GO process and signed links become claims about matrix
-  organization, which no quote states. 15 skeletons have such steps (Rett and Sotos 5 each; Friedreich's "FXN GAA
-  repeat expansion"; RA, Parkinson's, Alzheimer's, CAD, MS, CF one or two). Fix: make such a step a local phenotype
-  (`BIOLEAN:<slug>.<step>`) keeping the GO term as an annotation, regenerate skeletons, statements and chains, and
-  report any measure change.
 
 The evidence de-duplication bug (a paper that both supports and refutes lost its second
 item) was fixed 2026-12-09; see CHANGELOG.

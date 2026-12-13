@@ -35,7 +35,7 @@ def s_selectiveVulnerabilityOfRORBEntorhinalExcitatoryNeurons : Entity .process 
 def s_necroptoticNeuronalDeath : Entity .process := (⟨"GO:0070266", "necroptotic process"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000540", "neuron"⟩ : Entity .cellType) }
 def s_senescentCellAccumulation : Entity .process := ⟨"GO:0090398", "cellular senescence"⟩
 def s_oligodendrocyteAndMyelinDysfunction : Entity .phenotype := ⟨"BIOLEAN:alzheimers.oligodendrocyte_and_myelin_dysfunction", "Oligodendrocyte and Myelin Dysfunction"⟩
-def s_glialAndPericyteMesenchymalDrift : Entity .process := ⟨"GO:0048762", "mesenchymal cell differentiation"⟩
+def s_glialAndPericyteMesenchymalDrift : Entity .phenotype := ⟨"BIOLEAN:alzheimers.glial_and_pericyte_mesenchymal_drift", "Glial and Pericyte Mesenchymal Drift"⟩
 def s_microglialLipidDropletAccumulation : Entity .phenotype := ⟨"BIOLEAN:alzheimers.microglial_lipid_droplet_accumulation", "Microglial Lipid Droplet Accumulation"⟩
 def s_interneuronDysfunctionAndNetworkHypersynchrony : Entity .phenotype := ⟨"BIOLEAN:alzheimers.interneuron_dysfunction_and_network_hypersynchrony", "Interneuron Dysfunction and Network Hypersynchrony"⟩
 def s_tauInducedNucleocytoplasmicTransportFailure : Entity .process := (⟨"GO:0006913", "nucleocytoplasmic transport"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000540", "neuron"⟩ : Entity .cellType) }
@@ -133,8 +133,8 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000127", label := "astrocyte" }, { slot := "cell_types", curie := "CL:0000129", label := "microglial cell" }, { slot := "cell_types", curie := "CL:0002453", label := "oligodendrocyte precursor cell" }, { slot := "cell_types", curie := "CL:0000679", label := "glutamatergic neuron" }, { slot := "biological_processes", curie := "GO:0090398", label := "cellular senescence", modifier := "INCREASED" }, { slot := "genes", curie := "hgnc:1787", label := "CDKN2A" }] },
   { name := "Oligodendrocyte and Myelin Dysfunction", target := .phenotype s_oligodendrocyteAndMyelinDysfunction, curie := s_oligodendrocyteAndMyelinDysfunction.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000128", label := "oligodendrocyte" }, { slot := "cell_types", curie := "CL:0002453", label := "oligodendrocyte precursor cell" }, { slot := "cell_types", curie := "CL:0000129", label := "microglial cell" }, { slot := "biological_processes", curie := "GO:0042552", label := "myelination", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0008203", label := "cholesterol metabolic process", modifier := "DYSREGULATED" }, { slot := "genes", curie := "hgnc:613", label := "APOE" }, { slot := "genes", curie := "hgnc:620", label := "APP" }] },
-  { name := "Glial and Pericyte Mesenchymal Drift", target := .process s_glialAndPericyteMesenchymalDrift, curie := s_glialAndPericyteMesenchymalDrift.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000127", label := "astrocyte" }, { slot := "cell_types", curie := "CL:0000128", label := "oligodendrocyte" }, { slot := "cell_types", curie := "CL:2000043", label := "brain pericyte" }, { slot := "biological_processes", curie := "GO:0048762", label := "mesenchymal cell differentiation", modifier := "ABNORMAL" }] },
+  { name := "Glial and Pericyte Mesenchymal Drift", target := .phenotype s_glialAndPericyteMesenchymalDrift, curie := s_glialAndPericyteMesenchymalDrift.curie,
+    grounding := .undirectedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000127", label := "astrocyte" }, { slot := "cell_types", curie := "CL:0000128", label := "oligodendrocyte" }, { slot := "cell_types", curie := "CL:2000043", label := "brain pericyte" }, { slot := "biological_processes", curie := "GO:0048762", label := "mesenchymal cell differentiation", modifier := "ABNORMAL" }] },
   { name := "Microglial Lipid Droplet Accumulation", target := .phenotype s_microglialLipidDropletAccumulation, curie := s_microglialLipidDropletAccumulation.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000129", label := "microglial cell" }, { slot := "biological_processes", curie := "GO:0034389", label := "lipid droplet organization", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:0006909", label := "phagocytosis", modifier := "DECREASED" }, { slot := "cellular_components", curie := "GO:0005811", label := "lipid droplet" }, { slot := "genes", curie := "hgnc:3569", label := "ACSL1" }, { slot := "genes", curie := "hgnc:613", label := "APOE" }] },
   { name := "Interneuron Dysfunction and Network Hypersynchrony", target := .phenotype s_interneuronDysfunctionAndNetworkHypersynchrony, curie := s_interneuronDysfunctionAndNetworkHypersynchrony.curie,
@@ -351,9 +351,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,
-    skeleton.localSymptoms, skeleton.genes.length) ==
-  (31, 9, 2, 20, 0, 15, 0, 19)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
+    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (31, 8, 2, 20, 1, 0, 15, 0, 19)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (57, 47, 10, 0, 0, 73, 0)

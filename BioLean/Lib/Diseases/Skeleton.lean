@@ -35,6 +35,11 @@ inductive Grounding
   | noTerm
   /-- The source gives several such terms and singles none out: local id. -/
   | severalTerms
+  /-- The source gives exactly one such term but says only that it is disordered (DisMech's
+  `DYSREGULATED` or `ABNORMAL`), not which way it moves: the step is a disorder of the term, not
+  the term ("Blood-brain barrier dysfunction" with extracellular matrix organization), so it gets a
+  local id and the term stays an annotation. -/
+  | undirectedTerm
   deriving DecidableEq, Repr
 
 /-- An ontology term the source attaches to a step, kept as given. `modifier` is the source's
