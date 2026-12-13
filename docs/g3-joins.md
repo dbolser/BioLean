@@ -1460,3 +1460,40 @@ Rerun (one command per disease, or all diseases):
     uv run python scripts/diseases/gene_steps.py type_2_diabetes
     uv run python scripts/diseases/gene_steps.py --large
     uv run python scripts/diseases/gene_steps.py
+
+## G3.16: Parkinson's steps, what GO-CAM and Reactome hold
+
+**Step out (rule 4) first: neither import states any Parkinson's step link, so nothing was joined. Steps stay 6 of 38
+(15.8 percent).** `scripts/diseases/stepout_imports.py parkinsons` writes one row per DisMech link to
+[`stepout_imports.tsv`](../data/evidence/parkinsons/stepout_imports.tsv).
+
+- **GO-CAM** (all 2,175 production human models of GO release 2026-08-05, not only the immune ones PR 36 imported):
+  **0 of 69 DisMech links** have a PMID-cited causal edge from an activity under the agent step's GO terms to one under
+  the target's. A first, loose pass found 3; all were artefacts. LRRK2 GTPase dysregulation and the autophagy-lysosome
+  step share GO's autophagy term, so any autophagy edge matched both (none of the 12 models names LRRK2). The other two
+  cite no PMID (Reactome-derived models). With shared terms excluded, the few hits left join unrelated steps through
+  broad terms (inflammasome pores as "inflammatory response", gephyrin as "vesicle-mediated transport").
+- **Reactome** (release 98 events mapped to GO): events sit under 14 of the 38 steps, but Reactome orders reactions
+  inside a pathway; it states no cause between disease processes, so it can fill no link by construction.
+- **Why:** both describe normal molecular function. The DisMech links are disease-level ("mitochondrial dysfunction
+  raises dopaminergic neuron loss"). The models the task named exist (PINK1 role in mitophagy, PINK1-PRKN and VDAC1,
+  regulation of LRRK2 by TRIM1, SNCA, dopamine biosynthesis) but say what the proteins do, not what their loss does.
+  They bear on gene joins (LRRK2 and FBXO7 are in the model but not covered), not on steps.
+
+**The remainder for paper search.** For each step not covered, the fewest DisMech links to a covered step or a
+checklist symptom (g3.py's frequency filter): **23 links would cover 23 steps**, at most 29 of 38 (76.3 percent). None
+of the 23 has a sound DisMech-cited quote (`dismech/marks.tsv`: 3 sound of 61; 2 on links already covered, 1 on reactive astrogliosis raises oxidative
+stress, which is not on a shortest path).
+
+**9 steps have no path**, so 90 percent (35 of 38) needs more than the DisMech links:
+
+| steps | why | way out |
+|---|---|---|
+| pontine tegmental alpha-synuclein pathology, loss of descending drive, REM sleep atonia loss | end at REM sleep behaviour disorder, not on the checklist | a hand link to sleep disturbance (HP:0002360, covered) |
+| cardiac sympathetic denervation, intermediolateral nucleus loss, deficient norepinephrine release, baroreflex failure | end at neurogenic orthostatic hypotension; orthostatic hypotension is on HPO at 2 of 12, below the frequency bar | a hand link to abnormal autonomic nervous system physiology (HP:0012332, on the checklist) |
+| metabolic dysfunction and weight loss | ends at weight loss, which HPO marks occasional | none in the checklist |
+| postsynaptic D2/D3 occupancy by agonist therapy | a treatment, no downstream link | none; arguably not a disease step |
+
+With the two hand links, the ceiling is 36 of 38 (94.7 percent).
+
+    uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
