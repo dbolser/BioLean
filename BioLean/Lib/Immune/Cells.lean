@@ -30,17 +30,17 @@ carry the papers the table's row cites, not the definition's. 74 cells have one 
 CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
-with no definition paper whose quote Haiku found and Opus rechecked: 21 cells have one.
+with no definition paper whose quote Haiku found and Opus rechecked: 25 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 379 with a
-marker, 201 with a function, 133 with all three. The plan's G2 cells layer counts a cell when all
+marker, 205 with a function, 137 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 389 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-112 of 576 (`with_all_paper`); without mouse evidence, 93. -/
+116 of 576 (`with_all_paper`); without mouse evidence, 97. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -1170,7 +1170,7 @@ def cell_CL_0000882 : Cell := Cell.mark hubmap_CL_0000882 <| Cell.cite [(9048205
   []⟩
 
 /-- thymic cortical macrophage -/
-def cell_CL_0000883 : Cell := Cell.mark hubmap_CL_0000883 <| Cell.cite [(9048205, 1997)] ⟨CL_0000883,
+def cell_CL_0000883 : Cell := Cell.quote quoted_CL_0000883 <| Cell.mark hubmap_CL_0000883 <| Cell.cite [(9048205, 1997)] ⟨CL_0000883,
   [isA .inferred CL_0000883 CL_0000866],
   [],
   []⟩
@@ -4004,19 +4004,19 @@ def cell_CL_0009083 : Cell := Cell.mark hubmap_CL_0009083 <| Cell.cite [(3230463
   []⟩
 
 /-- centrocyte -/
-def cell_CL_0009111 : Cell := Cell.mark hubmap_CL_0009111 <| Cell.cite [(17067937, 2006)] ⟨CL_0009111,
+def cell_CL_0009111 : Cell := Cell.quote quoted_CL_0009111 <| Cell.mark hubmap_CL_0009111 <| Cell.cite [(17067937, 2006)] ⟨CL_0009111,
   [isA .subclass CL_0009111 CL_0000844],
   [],
   []⟩
 
 /-- centroblast -/
-def cell_CL_0009112 : Cell := Cell.mark hubmap_CL_0009112 <| Cell.cite [(17067937, 2006)] ⟨CL_0009112,
+def cell_CL_0009112 : Cell := Cell.quote quoted_CL_0009112 <| Cell.mark hubmap_CL_0009112 <| Cell.cite [(17067937, 2006)] ⟨CL_0009112,
   [isA .subclass CL_0009112 CL_0000844],
   [],
   []⟩
 
 /-- T follicular regulatory cell -/
-def cell_CL_0009113 : Cell := Cell.mark hubmap_CL_0009113 <| Cell.cite [(15578096, 2004), (26501424, 2015), (29769249, 2018)] ⟨CL_0009113,
+def cell_CL_0009113 : Cell := Cell.quote quoted_CL_0009113 <| Cell.mark hubmap_CL_0009113 <| Cell.cite [(15578096, 2004), (26501424, 2015), (29769249, 2018)] ⟨CL_0009113,
   [isA .subclass CL_0009113 CL_0000815],
   [],
   []⟩
@@ -5165,12 +5165,12 @@ def cells : List Cell := [
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
 theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 379 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 201 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 205 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    133 := by decide +kernel
+    137 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 389 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 112 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 93 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 116 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 97 :=
   by decide +kernel
 
 end BioLean.Immune.CL
