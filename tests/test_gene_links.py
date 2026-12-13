@@ -148,3 +148,9 @@ def test_reproduces_the_g3_17a_type_2_diabetes_gene_links() -> None:
 
     assert {i: key(k) for i, k in by_id(p).items()} == {i: key(k) for i, k in done.items()}
     assert {g for g, _ in p.excluded} == {"AKAP6", "BEND3", "HCN1", "SLC1A2", "TFAP2B", "TTN", "ZNF236"}
+
+
+def test_links_carry_the_disease_bar() -> None:
+    """G3.15d: a small disease's gene links need 1 sound paper; `link_evidence.py` reads a missing `need` as 2."""
+    assert gl.sound_papers_needed("type_2_diabetes") == 2
+    assert gl.sound_papers_needed("friedreich_ataxia") == 1

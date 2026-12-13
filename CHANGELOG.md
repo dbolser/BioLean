@@ -30,6 +30,17 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   RORgt+ IL-22-producing ILC3s, a narrower population, with CD34 unstated (a child stand-in, D9). The other 13 name
   their own cell; `immature NK T cell stage II, mouse` holds because its quote covers the CD24-low CD44-low iNKT stage
   CL defines (the paper calls it stage 1). Both statements are requeued (51 in `cell_candidate_review_links.json`).
+## 2026-12-13 (PR 143, G3.15e: Friedreich ataxia and adrenoleukodystrophy genes and treatments)
+
+- **Friedreich ataxia's lowest share 0 to 5.3 percent, adrenoleukodystrophy's 0 to 2.2 percent.** FXN, omaveloxolone,
+  ABCD1 and elivaldogene autotemcel each join a skeleton step with at least one sound paper (Opus kept all 11
+  Haiku-sound quotes). Symptoms now set both lowest shares (3 of 57, 2 of 92).
+- **Omaveloxolone is contested**: 2 papers say it lowers oxidative stress through Nrf2 (one in Friedreich ataxia), 2
+  cell studies say it did not lower, or raised, reactive oxygen species. Both are kept.
+- **Small diseases' gene links asked for 2 papers.** `gene_links.py` wrote no `need`, which `link_evidence.py` reads as
+  2. Links now carry the disease's bar (1 for a small disease).
+- Omaveloxolone sits on oxidative stress (its Nrf2 mechanism), not on G3.12's ferroptosis step, which rests on one GO
+  annotation outside the disease. `docs/g3-joins.md`, "G3.15e".
 
 ## 2026-12-13 (PR 142, G3.4b and G3.15d: a step's one term names it only when a person says so)
 
