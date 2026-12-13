@@ -42,11 +42,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 95.7 percent: 288 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 11 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 759 of them. 4,889 claims on 2,826 terms, 2,124 local, no claim has evidence yet. Of the 13 rows not whole: 3.1's 7 (6 pinned, G1.4c; 3.1.4.2-6 no claim, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.1.2-1, 3.6.4.3-3 and 3.8.4.3-2 (facts stronger than the biology, G1.13n). 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 22.7 percent, set by cells: cells 131 of 576 (22.7; 111 without mouse evidence; 116 before G2.17e, PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97 and 105 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (8 at 0 since G3.15, unsearched). Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 0.4 percent (genes 1 of 243); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111) |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (8 at 0 since G3.15, unsearched). Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 0.4 percent (genes 1 of 243); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
 
-- G3.8c Asthma genes and treatments: agent finished; PR 121 open (Lean build passes, Codex no findings), waiting on CodeRabbit, coordinator merges.
 - G3.15b Friedreich ataxia evidence search: Opus (personal), delegated thread, started 2026-12-13 12:4x UTC.
 - G3.16a and G3.16b Parkinson's step link search: Opus (personal), delegated thread, started 2026-12-13 12:53 UTC, branch `t3/parkinsons-step-links` (Ready entries below are its task).
 - G3.17a Type 2 diabetes: search the 42 curated GO-placed genes: Opus (personal), delegated thread, started 2026-12-13 14:0x UTC.
@@ -389,13 +388,21 @@ Days 6 to 10:
   enzymes that remove the step's molecule. (3) Multiple sclerosis joins 4 of 31: check its step processes against
   S1P receptor, integrin and CD52 annotations.
 - **G3.8c Genes and treatments for the other large diseases** (bulk; RA done first, PR 89; type 2
-  diabetes PR 106). Next: asthma, then colorectal cancer, Alzheimer's (drug counts changed under PR 102's checklist
+  diabetes PR 106; asthma PR 121). Next: colorectal cancer, Alzheimer's (drug counts changed under PR 102's checklist
   rules: recount with `g3.py`). One disease per PR. Put every link on a step (D1, D14). The G3.8
   design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`;
   drug entities need only their `CHEMBL.COMPOUND` id (G3.8c). Pick the step from the ChEMBL target, using G3.12's
   narrowest step (`chembl_target_steps.tsv`) as a start: for RA it was "cytokine production" by `regulates` for 33 of
   34 drugs, and the target said more (`docs/g3-joins.md`, "G3.8c"). Haiku for every role, extraction in batches of 2
   calls; most of the wall clock is Europe PMC (fetching 62 links took about 20 minutes).
+- **G3.8n Asthma step-to-step and symptom links** (bulk, small; from G3.8c, PR 121). Asthma's lowest share is 0
+  (symptoms 0 of 8, steps 0 of 10) because DisMech's 22 step-to-step links are unsigned. Sign and search them
+  (`skeleton_links.py asthma`, `render_step_chains.py --treatments`), then chain the 10 joined genes and 17 drugs to
+  the 8 checklist symptoms (as G3.8i did for type 2 diabetes).
+- **G3.8o Asthma treatments and genes still short** (bulk, small; from G3.8c, PR 121). One supporting paper short at
+  12 papers: dexamethasone (1 for, 1 against), vilanterol, methylprednisolone; APOE (1 for, 1 against), SHARPIN (2
+  quotes in 1 paper), IL13, IL4R, PRKCQ, NOD2, IL6, SMAD3, PPARG. Rerun those 12 at `--max-papers 24` (or trial
+  seeds). The 12 unjoined glucocorticoid esters/salts fit G3.8e's class-link route.
 - **G3.8l Type 2 diabetes, the last 5 steps** (bulk, small; from G3.8i, PR 111). Steps 8 of 13. Search "hepatic glucose
   overproduction raises type 2 diabetes" at 48 papers (none at 24; `S-t2dm-hepatic` in
   `type_2_diabetes_symptom_links.json`). Hand-write links for mitochondrial dysfunction and GLP-1 receptor engagement
@@ -617,6 +624,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 121 (G3.8c, Gemini 4 Neon): **asthma genes and treatments.** Treatments 0 to 17 of 35
+  (48.6 percent), genes 0 to 10 of 124 (8.1 percent); symptoms 0 of 8, steps 0 of 10 (lowest 0.0 percent). 66 links
+  (all 35 checklist drugs and 31 GO- or DisMech-placed genes), each on a skeleton step (D1, D14), searched by the
+  pending route at 12 papers per link; strict recheck kept 128 of 172 sound quotes (44 rejected in `joins/rejected.tsv`;
+  111 kept in Lean on 39 statements). Asthma registered in `lakefile.toml` and `lean_models.json`. Next: step-to-step
+  and symptom links (G3.8n), 12 short links at 24 papers (G3.8o). `docs/g3-joins.md`, "G3.8c: asthma".
 - 2026-12-13 pull request 120 (G2.17e step-out + validation sample, Gemini 4 Neon): **cells share 116 to 131 of 576
   (20.1 to 22.7 percent; 97 to 111 without mouse evidence); G2 moves with it.** Rule 4 step-out: 0 of 171 cells
   have `capable_of`/`capable_of_part_of`/`participates_in` in `cl-full.obo` or `cl-plus.obo`, and `go-plus`/`go-basic`
