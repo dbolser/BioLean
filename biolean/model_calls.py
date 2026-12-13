@@ -9,7 +9,9 @@ with a pending file records each uncached call instead of making it, and the cal
     2. answer  subagents (the Agent tool, one model per call's `model`) read FILE and write a JSON list of
                {"key", "answer"}, each answer fitting its call's schema. `split` cuts FILE into batches for them.
     3. fill    `uv run python -m biolean.model_calls fill FILE ANSWERS --model haiku` checks each answer against its
-               call's schema and model, and caches it (cost 0, model "haiku (agent)").
+               call's schema and model, and caches it (cost 0, model "haiku (agent)"). An answer that quotes words
+               its own call's prompt does not hold was written for another call (a subagent filed it under the wrong
+               key, as G-INHBB-03 and -04 in PR 125): it is not cached, so the call stays pending.
     4. rerun   the script as in step 1: the calls now hit the cache. Repeat until no call is pending.
 
 A call may carry a draw index (`draw`, default 0): draw n > 0 of the same call is cached beside draw 0 under its own
@@ -26,6 +28,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -153,11 +156,56 @@ def invalid(ans: Any, schema: dict[str, Any], where: str = "answer") -> str:
     return ""
 
 
-def fill(pending: pathlib.Path, answers: pathlib.Path, model: str, model_used: str | None = None) -> int:
+_QUOTED = re.compile(r"(?<![\w])'([^']+)'(?![\w])|\"([^\"]+)\"|“([^”]+)”|‘([^’]+)’")
+_FOLD = str.maketrans({"‐": "-", "‑": "-", "–": "-", "—": "-", "−": "-", "’": "'", "‘": "'", "“": '"', "”": '"'})
+_N = 4  # words in a shingle
+
+
+def _words(text: str) -> list[str]:
+    """Lower-case words, numbers left out (a quoting model often drops citation numbers such as "[46]" or ",62,64")."""
+    return [w for w in re.findall(r"[^\W_]+", text.translate(_FOLD).lower()) if not w.isdigit()]
+
+
+def _shingles(words: list[str]) -> set[tuple[str, ...]]:
+    return {tuple(words[i : i + _N]) for i in range(len(words) - _N + 1)}
+
+
+def strings(ans: Any) -> list[str]:
+    """Every string in an answer, depth first."""
+    if isinstance(ans, str):
+        return [ans]
+    if isinstance(ans, dict):
+        return [s for v in ans.values() for s in strings(v)]
+    if isinstance(ans, list):
+        return [s for v in ans for s in strings(v)]
+    return []
+
+
+def unquoted(ans: Any, text: str) -> list[str]:
+    """The passages an answer puts in quote marks that `text` (the call's system prompt and prompt) does not hold: a
+    passage of 4 or more words, split at ellipses and at an editor's square brackets ("block[s]"), is held when at least
+    half of its runs of 4 words are in `text`, case, punctuation and numbers aside, so a dropped citation or two words
+    swapped still pass. An answer filed under another call's key quotes that call's passage, so it shows here."""
+    have, out = _shingles(_words(text)), []
+    for s in strings(ans):
+        for m in _QUOTED.finditer(s):
+            for piece in re.split(r"\.\.\.|…|\[[^\]]*\]|[\[\]]", next(g for g in m.groups() if g is not None)):
+                grams = _shingles(_words(piece))
+                if grams and 2 * len(grams & have) < len(grams):
+                    out.append(" ".join(piece.split()))
+    return out
+
+
+def fill(pending: pathlib.Path, answers: pathlib.Path, model: str, model_used: str | None = None,
+         suspect: list[str] | None = None) -> int:  # fmt: skip
     """Cache answers to pending calls made outside the script: `answers` is a JSON list of {key, answer}. Only calls that
-    asked for `model` may be filled, and each answer must fit its call's schema; on any error nothing is cached."""
+    asked for `model` may be filled, and each answer must fit its call's schema; on any error nothing is cached. An
+    answer that quotes a passage its call's prompt does not hold (`unquoted`) is not cached, nor is the answer of any
+    call in the batch whose prompt holds that passage (the two were likely swapped): each goes in `suspect` with why,
+    and its call stays pending for the next round."""
     pend = {p["key"]: p for p in json.loads(pathlib.Path(pending).read_text(encoding="utf-8"))}
-    todo = []
+    todo: dict[str, tuple[pathlib.Path, Reply, str]] = {}
+    held: dict[str, str] = {}
     for x in json.loads(pathlib.Path(answers).read_text(encoding="utf-8")):
         if x["key"] not in pend:
             raise ValueError(f"{x['key']}: not a pending call")
@@ -166,11 +214,19 @@ def fill(pending: pathlib.Path, answers: pathlib.Path, model: str, model_used: s
             raise ValueError(f"{x['key']}: asked for {c['model']}, not {model}")
         if why := invalid(x["answer"], c["schema"]):
             raise ValueError(f"{x['key']}: {why}")
-        todo.append((pathlib.Path(c["cache"]), Reply(x["answer"], 0.0, model_used or f"{model} (agent)"),
-                     c.get("field", "answer")))  # fmt: skip
-    for p, r, field in todo:
-        write_cache(p, r, field)
-    return len(todo)
+        if miss := unquoted(x["answer"], c["system"] + "\n" + c["prompt"]):
+            held[x["key"]] = f"quotes {miss[0]!r}, not in its prompt"
+            for k, other in pend.items():
+                if k != x["key"] and not unquoted(f'"{miss[0]}"', other["system"] + "\n" + other["prompt"]):
+                    held.setdefault(k, f"its prompt holds {miss[0]!r}, quoted in the answer for {x['key']}")
+        todo[x["key"]] = (pathlib.Path(c["cache"]), Reply(x["answer"], 0.0, model_used or f"{model} (agent)"),
+                          c.get("field", "answer"))  # fmt: skip
+    if suspect is not None:
+        suspect += [f"{k}: {why}" for k, why in held.items() if k in todo]
+    for k, (p, r, field) in todo.items():
+        if k not in held:
+            write_cache(p, r, field)
+    return len(todo.keys() - held.keys())
 
 
 BRIEF = """You stand in for a model that a script would have called through `claude -p`. Read the JSON file {batch}: a list
@@ -215,12 +271,15 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--size", type=int, default=20)
     a = ap.parse_args(argv)
     if a.cmd == "fill":
+        suspect: list[str] = []
         try:
-            n = fill(a.pending, a.answers, a.model, a.model_used)
+            n = fill(a.pending, a.answers, a.model, a.model_used, suspect)
         except ValueError as e:
             sys.exit(str(e))
         total = sum(c["model"] == a.model for c in json.loads(a.pending.read_text(encoding="utf-8")))
         print(f"cached {n} of {total} pending {a.model} answers")
+        for line in suspect:
+            print(f"not cached (answer for another call?): {line}", file=sys.stderr)
     else:
         for p in split(a.pending, a.out, a.size):
             print(f"{p}\n  brief for a {p.name.rsplit('-', 1)[0]} subagent:\n"

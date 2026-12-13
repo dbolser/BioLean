@@ -32,6 +32,14 @@ Rereading (G3.10d): `--extractor-model` lets another model read the papers for q
 (and so the papers) stay as cached, and `--keep-earlier` keeps the run links' quotes from the earlier marks.tsv
 (checked again from the cache), so a new extractor or a larger `--max-papers` only adds quotes.
 
+Recheck: a stronger checker (Opus) reruns `check` on the quotes the first checker marked sound, into a `*-opus/` folder.
+`run --recheck DIR` takes each quote's mark, sound flag and reason from DIR/marks.tsv when DIR holds that quote, so the
+marks file, the summary and the Lean statements say what the recheck said; reviewer rejections (`--rejected`) still
+apply after it. Rows kept from an earlier marks.tsv (links that wait, or that `--ids` leaves out) keep their marks as
+written. `review` applies a recheck and the rejections to the marks already in `--out` and writes them, the summary's
+evidence counts and the Lean statements again, with no search and no model call. Before this option the recheck only removed quotes through `rejected.tsv`, so a quote the recheck turned to
+refutes kept the first checker's supports in Lean (G-INHBB-03, PR 125).
+
 Cell statements (task G2.16b): a link with `"kind": "cell"` states one fact about an immune cell type instead of a
 causal link: `"effect"` is "is_a" (its parent type), "marker" (a marker it carries) or "function" (what it can do), and
 `"targets"` lists the objects CL gives it (any one will do). The same steps run with prompts for that statement: a sound
@@ -762,12 +770,17 @@ def earlier_cands(rows: list[dict[str, str]], link: Link) -> list[Candidate]:
 
 def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: argparse.Namespace,
              rejected: dict[tuple[str, ...], str] | None = None, extractor: Model | None = None,
-             earlier: list[Candidate] = ()) -> tuple[list[dict[str, str]], Costs, int, dict[str, Any]]:  # fmt: skip
+             earlier: list[Candidate] = (), recheck: dict[tuple[str, str, str], dict[str, str]] | None = None,
+             ) -> tuple[list[dict[str, str]], Costs, int, dict[str, Any]]:  # fmt: skip
     """Seed papers first (if the link has any); the Europe PMC search only when they leave the link
-    short of 2 sound papers. Reviewer rejections apply before that decision. `extractor` (default: the searcher)
+    short of 2 sound papers. The recheck's marks, then reviewer rejections, apply before that decision. `extractor` (default: the searcher)
     reads the papers for quotes. `earlier` quotes (from an earlier run) are checked again (cached) and kept, so a new
     extractor or more papers only add quotes."""
     costs, seen, extractor = Costs(), list(earlier), extractor or searcher
+
+    def review(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+        return apply_rejections(apply_recheck(rows, recheck or {}), rejected or {})
+
     seeds = [Paper.from_epmc(r) for r in (epmc.paper(p) for p in dict.fromkeys(link.seed_pmids)) if r]
     seeds = [p for p in seeds if p.pmid and p.abstract]
     old = []  # earlier quotes, checked first so those from seed papers count toward settling the link
@@ -777,8 +790,8 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
             if (hit := epmc.paper(pmid)) is not None:
                 have[pmid] = Paper.from_epmc(hit)
                 load_full_text(epmc, have[pmid], link, a.paragraphs)
-        old = apply_rejections(check_cands(link, have, list(earlier), checker, a, costs), rejected or {})
-    rows = apply_rejections(read_papers(link, seeds, extractor, checker, epmc, a, costs, seen), rejected or {}) if seeds else []
+        old = review(check_cands(link, have, list(earlier), checker, a, costs))
+    rows = review(read_papers(link, seeds, extractor, checker, epmc, a, costs, seen)) if seeds else []
     seed_sound = sound_pmids(rows + [r for r in old if r["pmid"] in {p.pmid for p in seeds}], link.id, "supports")
     settled = len(seed_sound) >= link.need
     papers = list(seeds)
@@ -786,7 +799,7 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
         have = {p.pmid for p in seeds}
         found = [p for p in search_papers(link, searcher, epmc, costs, n_queries=a.queries, per_query=a.per_query,
                                           max_papers=a.max_papers, sort=a.sort) if p.pmid not in have]  # fmt: skip
-        rows += apply_rejections(read_papers(link, found, extractor, checker, epmc, a, costs, seen), rejected or {})
+        rows += review(read_papers(link, found, extractor, checker, epmc, a, costs, seen))
         papers += found
     rows = old + rows
     seed_info = {"seed_pmids": len(link.seed_pmids), "seed_papers_read": len(seeds),
@@ -822,6 +835,32 @@ def load_rejections(path: Path | None) -> dict[tuple[str, ...], str]:
         return {}
     return {(r["link"], r["pmid"], *([norm(r["quote"])] if r.get("quote") else [])):
             f"rejected in review ({r['by']}): {r['reason']}" for r in read_tsv(path)}  # fmt: skip
+
+
+RECHECKED = ("study_type", "says_link", "right_direction", "mark", "sound", "object", "species")
+
+
+def load_recheck(path: Path | None) -> dict[tuple[str, str, str], dict[str, str]]:
+    """A recheck's marks (a `check` run's folder or marks.tsv), keyed by (link, pmid, quote): only quotes it found in
+    their paper and so checked."""
+    if path is None:
+        return {}
+    rows = read_tsv(path / "marks.tsv" if path.is_dir() else path)
+    return {(r["link"], r["pmid"], norm(r["quote"])): r for r in rows if r.get("found_in") not in (None, "", "not found")}
+
+
+def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str], dict[str, str]]) -> list[dict[str, str]]:
+    """The recheck's mark, sound flag and reason replace the first checker's for every quote it checked and judged
+    otherwise. Run before `apply_rejections`. A row a reviewer rejected or a recheck already changed is left as it is,
+    so applying it again (`review`) changes nothing."""
+    for r in rows:
+        s = recheck.get((r["link"], r["pmid"], norm(r.get("quote", ""))))
+        if s and not r["reason"].startswith(("rejected in review", "recheck (")) and any(r.get(k, "") != s.get(k, "") for k in ("mark", "sound")):
+            r.update({k: s[k] for k in RECHECKED if k in s and k in r},
+                     reason=f"recheck ({s.get('checker_model') or 'second checker'}): {s['reason']} "
+                            f"First checker ({r.get('checker_model', '')}) said {r['mark']}, sound {r['sound']}: "
+                            f"{r['reason']}")  # fmt: skip
+    return rows
 
 
 def apply_rejections(rows: list[dict[str, str]], rejected: dict[tuple[str, ...], str]) -> list[dict[str, str]]:
@@ -1041,12 +1080,13 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     extractor = extractor or searcher
     epmc = epmc or EuropePMC(cache)
     rejected = load_rejections(Path(a.rejected) if getattr(a, "rejected", None) else None)
+    recheck = load_recheck(Path(a.recheck) if getattr(a, "recheck", None) else None)
     calls = start_pending(a, searcher, checker, extractor)
     prior = earlier_rows(Path(a.out), {k.id for k in links}) if getattr(a, "keep_earlier", False) else []
     rows, per_link, c_s, c_c = [], [], 0.0, 0.0
     def one(link: Link) -> tuple[list[dict[str, str]], Costs, int, dict[str, Any]] | None:
         try:
-            out = run_link(link, searcher, checker, epmc, a, rejected, extractor, earlier_cands(prior, link))
+            out = run_link(link, searcher, checker, epmc, a, rejected, extractor, earlier_cands(prior, link), recheck)
         except Pending:
             print(f"{link.id}: waits on model calls", file=sys.stderr)
             return None
@@ -1131,6 +1171,22 @@ def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropeP
     return summary
 
 
+def cmd_review(a: argparse.Namespace) -> dict[str, Any]:
+    """A recheck (`--recheck`) and reviewer rejections (`--rejected`) applied to the marks already in `--out`; marks.tsv,
+    the summary's per-link evidence counts and the Lean statements written again. No search, no model call."""
+    out = Path(a.out)
+    links, lean_cfg = load_links(Path(a.links))
+    rows = read_tsv(out / "marks.tsv")
+    rows = apply_rejections(apply_recheck(rows, load_recheck(Path(a.recheck) if a.recheck else None)),
+                            load_rejections(Path(a.rejected) if a.rejected else None))  # fmt: skip
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    by_id = {k.id: k for k in links}
+    summary["links"] = [retained_summary(by_id[x["link"]], x, rows) if x["link"] in by_id and not x.get("waiting") else x
+                        for x in summary.get("links", [])]  # fmt: skip
+    finish(out, links, rows, summary, lean_cfg, Path(a.lean) if a.lean else None)
+    return summary
+
+
 def cmd_compare(a: argparse.Namespace) -> dict[str, Any]:
     res = compare(known_rows(Path(a.known)), read_tsv(Path(a.ours)), a.ids.split(",") if a.ids else None)
     print(json.dumps(res, indent=1))
@@ -1161,6 +1217,8 @@ def parser() -> argparse.ArgumentParser:
                                 "cached), so a new extractor or more papers only add quotes")
             s.add_argument("--link-workers", type=int, default=1, help="links searched in parallel (default 1)")
             s.add_argument("--rejected", help="TSV (link, pmid, reason, by) of sound marks a reviewer rejected")
+            s.add_argument("--recheck", help="a recheck's folder (or marks.tsv), from `check --checker-model opus` on "
+                                             "the sound quotes: its mark and sound flag win for each quote it checked")
             s.add_argument("--queries", type=int, default=4, help="queries the searcher writes per link")
             s.add_argument("--per-query", type=int, default=8, help="Europe PMC hits read per query")
             s.add_argument("--max-papers", type=int, default=24, help="papers read per link")
@@ -1170,6 +1228,12 @@ def parser() -> argparse.ArgumentParser:
             s.add_argument("--paragraphs", type=int, default=6, help="full-text paragraphs kept per open-access paper")
         else:
             s.add_argument("--quotes", required=True, help="marks TSV with link, pmid, quote, stance")
+    r = sub.add_parser("review", help="apply a recheck and rejections to the marks in --out; no search, no model call")
+    r.add_argument("--links", required=True, help="links JSON file")
+    r.add_argument("--out", required=True, help="the folder whose marks.tsv and summary.json are reviewed")
+    r.add_argument("--lean", help="write Lean statements to this file")
+    r.add_argument("--recheck", help="a recheck's folder (or marks.tsv): its mark and sound flag win")
+    r.add_argument("--rejected", help="TSV (link, pmid, reason, by) of sound marks a reviewer rejected")
     c = sub.add_parser("compare")
     c.add_argument("--known", required=True, help="program 12 marks TSV")
     c.add_argument("--ours", required=True, help="this script's marks TSV")
@@ -1179,7 +1243,7 @@ def parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> None:
     a = parser().parse_args(argv)
-    {"run": cmd_run, "check": cmd_check, "compare": cmd_compare}[a.cmd](a)
+    {"run": cmd_run, "check": cmd_check, "review": cmd_review, "compare": cmd_compare}[a.cmd](a)
 
 
 if __name__ == "__main__":
