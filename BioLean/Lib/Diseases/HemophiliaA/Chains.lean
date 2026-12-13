@@ -1,7 +1,7 @@
 import BioLean.Lib.Diseases.HemophiliaA.Statements
 
 /-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/hemophilia_a_links.json`. Do not edit by hand.
-One derivation per stated link to a symptom, chained from the first stated step that leads to it. -/
+One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
 
 namespace BioLean.Diseases.HemophiliaA
 open Derivation

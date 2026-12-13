@@ -1,7 +1,7 @@
 import BioLean.Lib.Diseases.SickleCellDisease.Statements
 
 /-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/sickle_cell_disease_links.json`. Do not edit by hand.
-One derivation per stated link to a symptom, chained from the first stated step that leads to it. -/
+One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
 
 namespace BioLean.Diseases.SickleCellDisease
 open Derivation
