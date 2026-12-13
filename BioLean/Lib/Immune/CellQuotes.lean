@@ -230,8 +230,7 @@ def quoted_CL_0000920 : List Statement × List Statement × List Statement :=
   ([],
    [],
    [qCapableOfProcess CL_0000920 GO_0050777
-    [quote 34335631 2021 "Among other mechanisms, CD8+CD28- Tregs were found to exert their function by induction of tolerance in antigen presenting cells (APC) with subsequent inhibition of CD4+ T cells (7)." "not stated",
-     quote 36721233 2023 "Some studies have shown that immune-senescence CD8+CD28− cells have immunosuppressive functions [21, 22]." "not stated"]])
+    [quote 34335631 2021 "Among other mechanisms, CD8+CD28- Tregs were found to exert their function by induction of tolerance in antigen presenting cells (APC) with subsequent inhibition of CD4+ T cells (7)." "not stated"]])
 
 /-- CD4-positive type I NK T cell secreting interleukin-4: lineage, markers, functions -/
 def quoted_CL_0000927 : List Statement × List Statement × List Statement :=
