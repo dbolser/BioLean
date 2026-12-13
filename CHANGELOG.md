@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (PR 130: 3 swapped Haiku answers put back)
+
+- **Sickle cell symptoms 10 to 11 of 28 (35.7 to 39.3 percent): avascular necrosis is now covered.** Its Haiku check
+  had been filed under a neighbouring quote's key (PR 126); with the answers swapped back, "AVN ... resulting from
+  recurrent vaso-occlusive episodes and chronic microvascular ischemia" (PMID 42044072) is Haiku-sound and Opus keeps
+  it. The lowest share stays 0 (HBB and the 7 treatments have no join links).
+- **Type 2 diabetes unchanged.** INHBB now has 1 paper for (a hedged review: activin B via ALK7 "may be important for
+  inhibiting ... insulin secretion", PMID 40208114) and 1 against (islets given activin B did not change secretion);
+  2 are needed. The gallstones pair changed nothing (same paper, both sound either way).
+
 ## 2026-12-13 (G3.16c: Parkinson's step links reread by Opus)
 
 - **Parkinson's steps 8 to 13 of 38 (21.1 to 34.2 percent); genes (28.2 percent) are its lowest share again.**
