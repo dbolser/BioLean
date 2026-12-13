@@ -428,24 +428,14 @@ def gene_FYN_oxidativeStress : Statement where
 
 -- gene_GAK_synapticDysfunction: no sound quote, no statement.
 
-def gene_GPNMB_mapkDysregulation : Statement where
-  id := "gene_GPNMB_mapkDysregulation"
-  text := "GPNMB raises MAPK cascade activation"
-  claim := .effect g_gpnmb .pos (.phenotype mapkDysregulation)
+def gene_RAB29_autophagyLysosomePathwayDysfunction : Statement where
+  id := "gene_RAB29_autophagyLysosomePathwayDysfunction"
+  text := "RAB29 raises autophagy-lysosome pathway function"
+  claim := .effect g_rab29 .pos (.process autophagy)
   evidence := [
-    { pmid := 39643105, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Mechanistically, GPNMB positively modulated the PI3K/Akt/GSK3β pathway while negatively regulating p38 MAPK, JNK, and ERK activation." },
-    { pmid := 41492208, year := 2026, kind := .inVitro, polarity := .refutes, note := "In siGPNMB cells, basal phosphorylation levels of ERK and JNK were already elevated, suggesting that these pathways were in a ‘pre-activated state’ even before stimulation." }
+    { pmid := 29125462, year := 2017, kind := .mechanistic, polarity := .supports, note := "Rab29 localizes to the trans-Golgi network (TGN) and Rab29 knockout mice mimic a phenotype of LRRK2 knockouts – an age-associated lysosomal defect in the kidney (Baptista et al., 2013; International Parkinson’s Disease Genomics Consortium et al., 2014; Kuwahara et al., 2016)." },
+    { pmid := 32709066, year := 2020, kind := .inVitro, polarity := .supports, note := "While knockdown of RAB29 was without effect on EGFR trafficking, RAB29 expression rescued the pathogenic LRRK2-mediated endolysosomal trafficking deficits." }
   ]
-
-def gene_HIP1R_mitochondrialDysfunction : Statement where
-  id := "gene_HIP1R_mitochondrialDysfunction"
-  text := "HIP1R lowers mitochondrial function"
-  claim := .effect g_hip1r .neg (.process oxPhos)
-  evidence := [
-    { pmid := 19255499, year := 2009, kind := .inVitro, polarity := .supports, note := "Ectopic expression of HIP1R resulted in moderate cell death of 293T cells in conjunction with the dissipation of mitochondrial membrane potential and caspase 9 activation." }
-  ]
-
--- gene_RAB29_mitochondrialDysfunction: no sound quote, no statement.
 
 def gene_RIT2_mapkDysregulation : Statement where
   id := "gene_RIT2_mapkDysregulation"
@@ -474,6 +464,22 @@ def gene_STK39_mapkDysregulation : Statement where
   evidence := [
     { pmid := 10980603, year := 2000, kind := .inVitro, polarity := .supports, note := "SPAK specifically activates the p38 pathway in cotransfection assays." },
     { pmid := 42600550, year := 2026, kind := .inVitro, polarity := .supports, note := "Mechanistically, STK39 interacted with MAPK14 to activate p38 MAPK signaling, promoting ELK1-mediated transcriptional upregulation of NLRP3 and subsequent pyroptotic cell death." }
+  ]
+
+def gene_GPNMB_mapkDysregulation : Statement where
+  id := "gene_GPNMB_mapkDysregulation"
+  text := "GPNMB lowers MAPK cascade activation"
+  claim := .effect g_gpnmb .neg (.phenotype mapkDysregulation)
+  evidence := [
+    { pmid := 25010402, year := 2014, kind := .mechanistic, polarity := .refutes, note := "Phosphorylation of extracellular signal-regulated kinase 1 and 2 (ERK1/2), and protein kinase B (Akt), were increased in the GPNMB Tg group according to Western blotting data." },
+    { pmid := 27836549, year := 2016, kind := .inVitro, polarity := .refutes, note := "We showed that GPNMB interacts with Na + /K + -ATPase α subunits to activate PI3K/Akt and MEK/ERK pathways." },
+    { pmid := 31347172, year := 2020, kind := .inVitro, polarity := .supports, note := "Taken together, our study revealed that CSE1L inhibition decreased MITF and suppressed GPNMB expression, thereby activating the PI3K/Akt/mTOR and MEK/ERK signaling pathway, ultimately inhibiting the tumor growth and metastasis in GC." },
+    { pmid := 34639184, year := 2021, kind := .inVitro, polarity := .refutes, note := "Furthermore, the effect of rGPNMB was not altered by the knockdown of CD44, which is a well-known receptor of GPNMB, but accompanied by the suppressed phosphorylation of AKT but not ERK, p38, or JNK." },
+    { pmid := 34966452, year := 2022, kind := .inVitro, polarity := .refutes, note := "In addition, the protein expression levels of phosphorylated ERK were lower in the GPNMB shRNA-transduced ACHN cells compared with those in the control cells." },
+    { pmid := 36566014, year := 2023, kind := .inVitro, polarity := .refutes, note := "Mechanistically, Co-IP assay and siRNA or inhibitor intervention demonstrated that integrin αVβ1 receptor mediated GPNMB effect on AAFs, which also activated downstream Akt and Erk pathway in AAFs." },
+    { pmid := 39643105, year := 2025, kind := .mechanistic, polarity := .supports, note := "Mechanistically, GPNMB positively modulated the PI3K/Akt/GSK3β pathway while negatively regulating p38 MAPK, JNK, and ERK activation." },
+    { pmid := 41492208, year := 2026, kind := .inVitro, polarity := .supports, note := "In siGPNMB cells, basal phosphorylation levels of ERK and JNK were already elevated, suggesting that these pathways were in a ‘pre-activated state’ even before stimulation." },
+    { pmid := 42970014, year := 2026, kind := .inVitro, polarity := .refutes, note := "Glycoprotein nonmetastatic melanoma protein B overexpression increased the expression of integrins, including integrin beta 1 (ITGB1) and integrin alpha 5 (ITGA5), and activated protein kinase B (AKT) and extracellular signal-regulated kinase (ERK) signaling, as evidenced by elevated phospho-AKT (Ser473) and phospho-ERK 1 and 2 (Thr202/204)." }
   ]
 
 end BioLean.Stress.Parkinsons

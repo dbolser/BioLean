@@ -2778,3 +2778,63 @@ Rerun (cached, so free), `S=gaucher_disease`, `M=GaucherDisease`:
     uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/$M/JoinStatements.lean \
         BioLean/Lib/Diseases/$M/Joins.lean
     uv run python scripts/coverage/g3.py --disease $S
+
+## G3.17q: Parkinson's, the 4 GO-placed genes still short after 48 papers
+
+**Genes 16 to 18 of 39 (41.0 to 46.2 percent): GPNMB and RAB29 join; HIP1R dropped; GAK still short.** Parkinson's
+lowest share moves 41.0 to 43.1 percent, now set by symptoms (25 of 58). Steps (21 of 38) and treatments (18 of 27)
+are unchanged.
+
+**Imports first (rule 4).** None settles a gene. Reactome has GAK in the clathrin-uncoating reactions (Hsc70 and
+auxilin recruitment) and GPNMB only in an EGFR, PTK6 and LRRK2 cancer pathway: participants, unsigned, no quote.
+GO-CAM has one RAB29 model (regulation of LRRK2 activity by TRIM1), none for the other three. Monarch gives
+gene-to-disease associations only.
+
+**Decisions** (`data/diseases/joins/gene_link_decisions.tsv`, one row each):
+
+| gene | was | now | why |
+|---|---|---|---|
+| GPNMB | step 7, raises | step 7, **lowers** (relinked by `gene_steps.py links`) | GO's positive regulation of ERK1/2 is IEA and TAS only; both papers found in G3.17p (stroke, endothelial cells) say GPNMB damps p38, JNK and ERK |
+| GAK | step 28, no seeds | step 28, **3 seeds by hand** | GAK and auxilin knockout papers: 18434600 (conditional knockout), 26345367 (GAK fragments in brain), 20160091 (auxilin knockout synapses) |
+| RAB29 | step 5, oxidative phosphorylation | **step 13, autophagy-lysosome pathway** (hand link, seeds 23395371, 27424887) | its step 5 IMP (25767741) is Drp1 binding and mitochondrial fission, not function; RAB29 (RAB7L1) loss gives endolysosomal sorting and lysosome defects. GO has no curated row on step 13, so the writer cannot place it there; the decision row records the move |
+| HIP1R | step 5, lowers | **dropped** (`other`) | its only placement and only paper (19255499) is ectopic HIP1R triggering BAK-dependent death in 293T cells: apoptosis, not mitochondrial function in neurons |
+
+The stale Opus marks of GPNMB, HIP1R and RAB29 (written against the old sign or target) were taken out of
+`joins-opus/marks.tsv` before the search, so they cannot override the new checks.
+
+**Search (2026-12-13), pending route as G3.17p:** Haiku 5.5 subagents wrote the queries, read up to 48 papers a
+link (`--keep-earlier`, so the earlier quotes were checked again under the new sign or target) and checked the
+quotes (5 rounds, 41 Haiku calls). 29 quotes; **Opus 5.5 checked all 29** (23 calls; one answer filed under the
+wrong key was caught by `fill` and answered again).
+
+| gene | papers for | against | verdict | the quotes |
+|---|---|---|---|---|
+| **RAB29** | 2 | 0 | unsupported | RAB29 expression rescues pathogenic LRRK2 endolysosomal trafficking deficits (32709066, cells); Rab29 knockout mice have an age-associated lysosomal defect in the kidney (29125462, a citing sentence) |
+| **GPNMB** | 3 | 6 | contested | For: it negatively regulates p38, JNK and ERK after stroke (39643105, mice); ERK and JNK phosphorylation rise in siGPNMB endothelial cells (41492208); MEK/ERK activated when GPNMB is suppressed (31347172, gastric cancer). Against: ERK1/2 phosphorylation up in GPNMB transgenic mice after cerebral ischemia (25010402); GPNMB activates MEK/ERK through Na+/K+-ATPase (27836549, glioma); recombinant GPNMB leaves ERK, p38 and JNK unchanged (34639184); GPNMB raises ERK in renal carcinoma cells (34966452), aortic fibroblasts (36566014) and breast cancer cells (42970014) |
+| GAK | 0 | 0 | | 7 quotes, none sound: the knockout paper (18434600) says GAK deletion disrupts clathrin-mediated endocytosis in general, never the synaptic vesicle cycle; the other seeds gave no quote |
+
+- **GPNMB's direction depends on the tissue.** In brain the two studies disagree (stroke: lowers; ischemia
+  transgenic: raises), and most of the papers against are cancer or fibroblast lines. Either sign would reach the
+  2-paper bar (6 papers for "raises", 3 for "lowers"), so the gene counts whichever way it is signed; the measure
+  does not tell a contested link from a supported one. Kept at "lowers" for the step's neuroinflammatory reading.
+- **RAB29's two papers** are kidney and cell-line work, one a citing sentence; neither seed (MacLeod 2013, paywalled,
+  abstract only; Kuwahara 2016) gave a quote.
+- **Chains:** HIP1R's 17 gene chains are gone (153 gene chains, 122 step chains). RAB29 on autophagy and GPNMB on
+  MAPK reach no symptom yet.
+- No person has checked the marks.
+
+Rerun (cached, so free):
+
+    L=data/evidence/parkinsons_join_links.json; D=data/evidence/parkinsons/joins
+    IDS=G-GPNMB,G-GAK,G-RAB29
+    uv run python scripts/diseases/gene_steps.py links parkinsons                  # writes G-GPNMB (indent 1 after)
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model haiku --checker-model haiku \
+        --rejected $D/rejected.tsv --pending FILE --lean BioLean/Stress/Parkinsons/JoinStatements.lean \
+        --max-papers 48 --ids $IDS --link-workers 3 --keep-earlier                     # rounds until 0 pending
+    awk -F'\t' 'NR==1 || $2 ~ /^G-(GAK|GPNMB|RAB29)$/' $D/marks.tsv > $D-opus/g3-17q-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/g3-17q-quotes.tsv --ids $IDS \
+        --out OUT --checker-model opus --pending FILE
+    # OUT/marks.tsv's rows replace the 3 links' rows in $D-opus/marks.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.17f"

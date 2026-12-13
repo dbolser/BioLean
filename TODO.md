@@ -42,7 +42,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 97.7 percent: 294 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 5 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 766 of them. 4,914 claims on 2,841 terms, 2,139 local, no claim has evidence yet. Of the 7 rows not whole: 3.1.5.1-6 and 3.1.4.2-6 (history of ideas, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.2.1-1 (somatic-only facts, G1.13p) and 3.8.2.3-1 (F7 for Haiku, G1.13q); Opus calls the last two whole. 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 31.8 percent, set by cells: cells 183 of 576 (31.8; 152 without mouse evidence; 175 before G2.17e batch 5; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144 and G2.17e batch 5 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 1 of 100 small (atypical HUS, G3.12k). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 41.0 percent (genes 16 of 39, G3.17p; 14 after G3.17f, 11 before; Open Targets at 0.7, D12); symptoms 25 of 58 (43.1; G3.13f; 21 after G3.13e, PR 141; 19 before, 17 before G3.16e, PR 137; 124 before D4), steps 21 of 38 (55.3; G3.13e; 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (5 at 0 since G3.15, unsearched). Friedreich ataxia lowest 5.3 percent (symptoms 3 of 57; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 5 of 9 (G3.15b, PR 122). Adrenoleukodystrophy lowest 2.2 percent (symptoms 2 of 92; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 3 of 10 (G3.15b, PR 132). Gaucher disease lowest 4.8 percent (symptoms 7 of 147; 0 before G3.15f, PR 146); gene 1 of 1, treatments 2 of 5 (G3.15f; the 3 enzyme replacements unjoined), steps 13 of 21 (G3.15b, PR 139). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 1 of 100 small (atypical HUS, G3.12k). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 43.1 percent (symptoms 25 of 58, G3.13f; 21 after G3.13e, PR 141; 19 before, 17 before G3.16e, PR 137; 124 before D4), genes 18 of 39 (46.2; G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12), steps 21 of 38 (55.3; G3.13e; 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (5 at 0 since G3.15, unsearched). Friedreich ataxia lowest 5.3 percent (symptoms 3 of 57; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 5 of 9 (G3.15b, PR 122). Adrenoleukodystrophy lowest 2.2 percent (symptoms 2 of 92; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 3 of 10 (G3.15b, PR 132). Gaucher disease lowest 4.8 percent (symptoms 7 of 147; 0 before G3.15f, PR 146); gene 1 of 1, treatments 2 of 5 (G3.15f; the 3 enzyme replacements unjoined), steps 13 of 21 (G3.15b, PR 139). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
 
@@ -143,7 +143,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.18a Recheck's study type never reaches the marks** (code, small; from the Codex review of PR 129).
   `apply_recheck` (`scripts/evidence/link_evidence.py`) takes the recheck's fields only when `mark` or `sound`
   differ, so a recheck that keeps the mark but changes `study_type` is dropped. Example: Parkinson's PMIDs 38744846 and
-  19076434 are `review` by the Opus recheck but render `.mechanistic` (weight 0.7 vs 0.6). Decide: should `study_type`
+  19076434 are `review` by the Opus recheck but render `.mechanistic` (weight 0.7 vs 0.6). PMID 27836549 (GPNMB,
+  `cell` by Opus, `animal` in the marks) was one more instance, fixed by hand in the marks in PR 149. Decide: should `study_type`
   alone count as a difference? If yes, change it, add a pytest, rerun `review` for every disease, and report which
   statements' belief changed.
 - **G3.17b Coronary artery disease: search the 36 curated GO-placed genes** (bulk; from G3.17, PR 114). 36 of 154
@@ -166,16 +167,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Wnt signalling). Register the join links file first (as G3.8c), then `uv run python scripts/diseases/gene_steps.py links colorectal_cancer --dry-run`, add the decision and step rows it asks for
   (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
   `--dry-run` (`docs/g3-joins.md`, "G3.17l").
-- **G3.17q Parkinson's: the 4 GO-placed genes still short after 48 papers** (decision, small; from G3.17p).
-  GPNMB has 2 papers against and none for: it lowers p38, JNK and ERK activation (stroke, PMID 39643105; siGPNMB
-  endothelial cells, 41492208), so its GO placement (IEA and TAS, positive regulation of ERK1/2) reads the wrong way.
-  HIP1R has 1 paper (overexpression dissipates mitochondrial membrane potential, 19255499). GAK (35 papers, 6 quotes:
-  "a role in synaptic endocytosis", no change stated) and RAB29 (32 papers, 1 quote on mitochondrial position and
-  fission) have none. The gene ceiling by curated GO is 23 of 39. **Next step:** decide per gene with a decision row
-  (`data/diseases/joins/gene_link_decisions.tsv`): GPNMB signed "lowers" on MAPK dysregulation (then search again;
-  its 2 refutations become supports), or left as a refuted link; GAK seeded with auxilin/GAK knockout papers on
-  synaptic vesicle uncoating (e.g. the GAK conditional knockout studies) and searched; RAB29 and HIP1R dropped (`other`)
-  or moved, since neither paper set speaks to mitochondrial function in neurons.
+- **G3.17r Parkinson's: GAK, the last GO-placed gene short** (search, tiny; from G3.17q). 0 sound papers after 48
+  papers and 3 hand seeds: its knockout papers say clathrin-mediated endocytosis in general (fibroblasts, liver,
+  brain histology), never the synaptic vesicle cycle, and the synapse work is on auxilin (DNAJC6, already joined).
+  **Next step:** try a narrower query set on GAK knockdown in neurons (41823255 cites "GAK inhibition results in
+  reduced neurite outgrowth and synapse formation"; find its primary source and seed it), or drop it (`other`,
+  synaptic role shown only for its paralog) with a decision row. Genes would then stop at 18 of 39 by curated GO.
 - **G3.17g Multiple sclerosis: search the 9 curated GO-placed genes** (bulk, small; from G3.17, PR 114). 9 of 15
   checklist genes reach a step by curated GO (4 with experimental PMID seeds, 2 of 10 specific-GO steps reached).
   Register the MS join links file first (as G3.8c), then `uv run python scripts/diseases/gene_steps.py links multiple_sclerosis --dry-run`, add the decision and step rows it asks for
@@ -649,6 +646,12 @@ Any time:
 
 ## Blocked on Dan
 
+- **Should a contested link count toward a G3 share? (G3.17q)** GPNMB has 3 sound papers that it lowers MAPK
+  activation and 6 that it raises it; signed either way it passes the 2-paper bar, so the genes share counts it
+  whatever the sign. Options: (a) keep the bar as is (papers for only); (b) count a link only when its verdict is
+  not contested or refuted (Parkinson's would lose GPNMB and any other contested join). Recommendation: (b) for
+  joins, since the share is meant to say the model explains the item.
+
 - **Is the gene checklist too wide for a mechanism model? (G3.17k)** No import fixes type 2 diabetes genes:
   Reactome, GO-CAM and IEA GO together place 3 more of the 207 unlinked genes. The cause is D12's list: 216 of 243
   genes are there by a GWAS locus alone (Open Targets guesses the gene; curated GO places 27, 12.5 percent), 27 by
@@ -758,6 +761,14 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 149 (G3.17q, Opus 5.5): **Parkinson's genes 16 to 18 of 39 (41.0 to 46.2 percent);
+  lowest share 41.0 to 43.1 percent (symptoms lowest again).** No import settles a gene (Reactome: GAK unsigned in
+  uncoating; GO-CAM: one RAB29 model, upstream of LRRK2). Decision rows: GPNMB signed lowers MAPK (GO's raises is
+  IEA and TAS); RAB29 moved by hand to the autophagy-lysosome step (its GO step 5 paper is mitochondrial fission);
+  HIP1R dropped (one 293T apoptosis paper); GAK seeded with 3 knockout papers. Haiku search to 48 papers, Opus
+  checked all 29 quotes. RAB29 joins (2 papers, kidney and cells). GPNMB joins but is contested: 3 papers for
+  lowers, 6 against (mostly cancer lines; the two brain studies disagree), and "raises" would also pass the bar.
+  GAK 0. `docs/g3-joins.md`, "G3.17q".
 - 2026-12-13 pull request (G2.17e batch 5, Opus 5.5 with Haiku subagents): **cells share 175 to 183 of 576 (30.4 to 31.8
   percent; 147 to 152 without mouse evidence); G2 moves with it.** Review search on the 51 queued statements: 8 new
   Haiku-sound quotes, all rejected by the Opus audit as parent or sibling stand-ins (0 cells). 25 new cells pinned
