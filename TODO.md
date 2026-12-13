@@ -743,7 +743,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request PRNUM (G1.13n, o, Opus 5.5): **facts and claims stronger than the biology; G1 97.0 to 97.7
+- 2026-12-13 pull request 148 (G1.13n, o, Opus 5.5): **facts and claims stronger than the biology; G1 97.0 to 97.7
   percent (292 to 294 of 301).** Nine pinned facts reworded to what is true; 3.1.4.2-4, 3.6.1.2-1, 3.6.4.3-3 and 3.8.4.3-2
   whole. G1.13o's three false claims (motor neurone cell body and terminals; Schwann-cell myelin) made true with a local
   somatic motor neurone and a PNS context. That cost 3.6.2.1-1 its whole verdict, which had rested on them (G1.13p);

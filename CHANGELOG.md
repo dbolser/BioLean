@@ -2,7 +2,7 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
-## 2026-12-13 (G1.13n, o: facts and claims stronger than the biology)
+## 2026-12-13 (PR 148, G1.13n, o: facts and claims stronger than the biology)
 
 - **G1 97.0 to 97.7 percent (292 to 294 of 301).** Nine pinned facts were stronger than the biology and now say what
   is true ("most enzymes", "most types of receptor", the collecting duct outside the nephron, "nearly every band",
