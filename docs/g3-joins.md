@@ -1556,6 +1556,8 @@ dopaminergic neuron loss (PMID 38744846, mitochondrial dysfunction).
     uv run python scripts/evidence/link_evidence.py run $COMMON --ids <5 rewritten> --searcher-model opus
     # then the same two with --max-papers 48 and --ids the links still short; Opus recheck as in G3.16a, b;
     # turn-downs to $P/steps/rejected.tsv, rerun (cached), render_step_chains.py as in G3.16a, b.
+    # After rebasing on PR 126: `link_evidence.py review --links ... --out $P/steps --lean $M/StepStatements.lean
+    #     --recheck $P/steps-opus --rejected $P/steps/rejected.tsv` (no change: every quote Opus kept, it marked as Haiku did).
 
 ## G3.16a, b: Parkinson's DisMech step links signed and searched
 
