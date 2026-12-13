@@ -2,6 +2,21 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G1.13k: claims written to the pinned facts of 3.4, 3.5 and 3.7)
+
+- **G1 76.1 to 86.0 percent (229 to 259 of 301 AQA knowledge rows).** 840 claims written to the 166 required facts of
+  3.4, 3.5 and 3.7's 27 heading rows and the last 4 rows of 3.2: all 31 whole for Haiku (1 before), 30 for the Opus
+  second judge. Facts stated on pinned rows 332 to 480 of 497. Every pinned row of 3.2, 3.4, 3.5 and 3.7 is whole.
+- **The 3.2.4 rows were a writing gap, not a selector one.** A row's written claims always reach the judge; the
+  claims were about an "antibody monomer" while the facts are about an antibody. Claims on the fact's own subject
+  closed them.
+- **A read-back preview before any build helps writers.** Writers saw the judge's exact input for their draft; 823 of
+  825 claims compiled on the first build (2 RO typing errors).
+- **Reviewers still catch universals false at the edges:** autopolyploid meiosis, decomposition in water, the
+  Bombay phenotype, pseudoautosomal genes, mycoheterotrophic plants, drift in one generation.
+- **What is left on pinned rows is 3.1's own rows (G1.4c), a quotient (G1.9i) and method (3.3.2-9, -10).** The other
+  32 rows not whole are 3.6 and 3.8's headings, which wait for pinned facts (G1.13f, h).
+
 ## 2026-12-13 (G1.13j: claims written to the pinned facts of 3.2 and 3.3)
 
 - **G1 64.8 to 76.1 percent (195 to 229 of 301 AQA knowledge rows), after PR 107.** 924 claims written to the 258

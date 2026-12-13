@@ -703,5 +703,2087 @@ def aqa_3_7_4_9_d : Statement where
   text := "Managing succession usually holds it back"
   claim := .quant .most (.effect e_BLN_succession_management .neg (.process e_ENVO_01001824))
   evidence := []
+/-- A full genetic diagram shows what the parents look like -/
+def aqa_3_7_1_6_k01 : Statement where
+  id := "aqa-3.7.1-6.k01"
+  text := "A full genetic diagram shows what the parents look like"
+  claim := .rel Rel.hasPart e_BLN_labelled_genetic_diagram e_BLN_gd_parent_phenotypes
+  evidence := []
+/-- It shows the parents' genotypes -/
+def aqa_3_7_1_6_k02 : Statement where
+  id := "aqa-3.7.1-6.k02"
+  text := "It shows the parents' genotypes"
+  claim := .rel Rel.hasPart e_BLN_labelled_genetic_diagram e_BLN_gd_parent_genotypes
+  evidence := []
+/-- It shows the gametes -/
+def aqa_3_7_1_6_k03 : Statement where
+  id := "aqa-3.7.1-6.k03"
+  text := "It shows the gametes"
+  claim := .rel Rel.hasPart e_BLN_labelled_genetic_diagram e_BLN_gd_gametes
+  evidence := []
+/-- It shows the offspring genotypes -/
+def aqa_3_7_1_6_k04 : Statement where
+  id := "aqa-3.7.1-6.k04"
+  text := "It shows the offspring genotypes"
+  claim := .rel Rel.hasPart e_BLN_labelled_genetic_diagram e_BLN_gd_offspring_genotypes
+  evidence := []
+/-- It shows the offspring phenotypes -/
+def aqa_3_7_1_6_k05 : Statement where
+  id := "aqa-3.7.1-6.k05"
+  text := "It shows the offspring phenotypes"
+  claim := .rel Rel.hasPart e_BLN_labelled_genetic_diagram e_BLN_gd_offspring_phenotypes
+  evidence := []
+/-- It gives a key to the allele letters -/
+def aqa_3_7_1_6_k06 : Statement where
+  id := "aqa-3.7.1-6.k06"
+  text := "It gives a key to the allele letters"
+  claim := .rel Rel.hasPart e_BLN_labelled_genetic_diagram e_BLN_gd_allele_key
+  evidence := []
+/-- Crossing two heterozygotes at a fully dominant locus is expected to give 3 dominant to 1 recessive -/
+def aqa_3_7_1_6_k07 : Statement where
+  id := "aqa-3.7.1-6.k07"
+  text := "Crossing two heterozygotes at a fully dominant locus is expected to give 3 dominant to 1 recessive"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_mono_het_cross e_BLN_ratio_3_1
+  evidence := []
+/-- A quarter of such offspring are expected to show the recessive trait -/
+def aqa_3_7_1_6_k08 : Statement where
+  id := "aqa-3.7.1-6.k08"
+  text := "A quarter of such offspring are expected to show the recessive trait"
+  claim := .measure e_BLN_mono_het_cross e_BLN_pct_recessive_offspring 25 25 "%"
+  evidence := []
+/-- With codominance the heterozygote looks unlike either homozygote -/
+def aqa_3_7_1_6_k09 : Statement where
+  id := "aqa-3.7.1-6.k09"
+  text := "With codominance the heterozygote looks unlike either homozygote"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_codom_heterozygote e_BLN_distinct_het_phenotype
+  evidence := []
+/-- Crossing two heterozygotes for codominant alleles is expected to give 1:2:1 -/
+def aqa_3_7_1_6_k10 : Statement where
+  id := "aqa-3.7.1-6.k10"
+  text := "Crossing two heterozygotes for codominant alleles is expected to give 1:2:1"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_codom_het_cross e_BLN_ratio_1_2_1
+  evidence := []
+/-- Half the offspring of that cross are expected to be heterozygous -/
+def aqa_3_7_1_6_k11 : Statement where
+  id := "aqa-3.7.1-6.k11"
+  text := "Half the offspring of that cross are expected to be heterozygous"
+  claim := .measure e_BLN_codom_het_cross e_BLN_pct_heterozygous_offspring 50 50 "%"
+  evidence := []
+/-- A dihybrid cross of double heterozygotes for unlinked genes is expected to give 9:3:3:1 -/
+def aqa_3_7_1_6_k12 : Statement where
+  id := "aqa-3.7.1-6.k12"
+  text := "A dihybrid cross of double heterozygotes for unlinked genes is expected to give 9:3:3:1"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_dihybrid_het_cross e_BLN_ratio_9_3_3_1
+  evidence := []
+/-- The 9:3:3:1 comes from the two genes being inherited independently -/
+def aqa_3_7_1_6_k13 : Statement where
+  id := "aqa-3.7.1-6.k13"
+  text := "The 9:3:3:1 comes from the two genes being inherited independently"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_ratio_9_3_3_1 e_BLN_independent_inheritance
+  evidence := []
+/-- Independent inheritance comes from independent segregation in meiosis -/
+def aqa_3_7_1_6_k14 : Statement where
+  id := "aqa-3.7.1-6.k14"
+  text := "Independent inheritance comes from independent segregation in meiosis"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_independent_inheritance e_BLN_independent_segregation
+  evidence := []
+/-- The dihybrid cross involves a pair of unlinked genes -/
+def aqa_3_7_1_6_k15 : Statement where
+  id := "aqa-3.7.1-6.k15"
+  text := "The dihybrid cross involves a pair of unlinked genes"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_dihybrid_het_cross e_BLN_unlinked_genes
+  evidence := []
+/-- Epistasis is an interaction between genes -/
+def aqa_3_7_1_6_k16 : Statement where
+  id := "aqa-3.7.1-6.k16"
+  text := "Epistasis is an interaction between genes"
+  claim := .rel Rel.isA e_BLN_epistasis e_BLN_gene_interaction
+  evidence := []
+/-- In epistasis an allele of one gene alters how another gene is expressed -/
+def aqa_3_7_1_6_k17 : Statement where
+  id := "aqa-3.7.1-6.k17"
+  text := "In epistasis an allele of one gene alters how another gene is expressed"
+  claim := .rel Rel.isA e_BLN_epistasis e_BLN_epistatic_alteration
+  evidence := []
+/-- In some cases epistasis masks the other gene -/
+def aqa_3_7_1_6_k18 : Statement where
+  id := "aqa-3.7.1-6.k18"
+  text := "In some cases epistasis masks the other gene"
+  claim := .quant .some (.rel Rel.isA e_BLN_epistasis e_BLN_epistatic_masking)
+  evidence := []
+/-- With epistasis the dihybrid cross does not give 9:3:3:1 -/
+def aqa_3_7_1_6_k19 : Statement where
+  id := "aqa-3.7.1-6.k19"
+  text := "With epistasis the dihybrid cross does not give 9:3:3:1"
+  claim := .notRel ⟨.ro, 53, false⟩ e_BLN_epistatic_cross e_BLN_ratio_9_3_3_1
+  evidence := []
+/-- Some epistatic dihybrid crosses give 9:3:4 -/
+def aqa_3_7_1_6_k20 : Statement where
+  id := "aqa-3.7.1-6.k20"
+  text := "Some epistatic dihybrid crosses give 9:3:4"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_BLN_epistatic_cross e_BLN_ratio_9_3_4)
+  evidence := []
+/-- A gene with multiple alleles has three or more alleles -/
+def aqa_3_7_1_6_k21 : Statement where
+  id := "aqa-3.7.1-6.k21"
+  text := "A gene with multiple alleles has three or more alleles"
+  claim := .atLeast (e_SO_0000704.refine ⟨.ro, 53, false⟩ e_BLN_multiple_alleles) e_SO_0001023 3
+  evidence := []
+/-- A diploid individual carries just two alleles at one autosomal locus -/
+def aqa_3_7_1_6_k22 : Statement where
+  id := "aqa-3.7.1-6.k22"
+  text := "A diploid individual carries just two alleles at one autosomal locus"
+  claim := .count e_BLN_diploid_locus_genotype e_BLN_allele_copy 2
+  evidence := []
+/-- The ABO gene has at least three alleles -/
+def aqa_3_7_1_6_k23 : Statement where
+  id := "aqa-3.7.1-6.k23"
+  text := "The ABO gene has at least three alleles"
+  claim := .atLeast e_BLN_abo_gene e_BLN_abo_allele 3
+  evidence := []
+/-- IA is an ABO allele -/
+def aqa_3_7_1_6_k24 : Statement where
+  id := "aqa-3.7.1-6.k24"
+  text := "IA is an ABO allele"
+  claim := .rel Rel.isA e_BLN_ia_allele e_BLN_abo_allele
+  evidence := []
+/-- IB is an ABO allele -/
+def aqa_3_7_1_6_k25 : Statement where
+  id := "aqa-3.7.1-6.k25"
+  text := "IB is an ABO allele"
+  claim := .rel Rel.isA e_BLN_ib_allele e_BLN_abo_allele
+  evidence := []
+/-- IO is an ABO allele -/
+def aqa_3_7_1_6_k26 : Statement where
+  id := "aqa-3.7.1-6.k26"
+  text := "IO is an ABO allele"
+  claim := .rel Rel.isA e_BLN_io_allele e_BLN_abo_allele
+  evidence := []
+/-- Nearly every IA IB person is blood group AB (the rare Bombay type is the exception) -/
+def aqa_3_7_1_6_k27 : Statement where
+  id := "aqa-3.7.1-6.k27"
+  text := "Nearly every IA IB person is blood group AB (the rare Bombay type is the exception)"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_ia_ib_person e_BLN_blood_group_ab)
+  evidence := []
+/-- In IA IB, IA shows alongside IB: they are codominant -/
+def aqa_3_7_1_6_k28 : Statement where
+  id := "aqa-3.7.1-6.k28"
+  text := "In IA IB, IA shows alongside IB: they are codominant"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_ia_allele.refine Rel.partOf e_BLN_ia_ib_genotype) e_BLN_both_expressed
+  evidence := []
+/-- In IA IB, IB shows alongside IA -/
+def aqa_3_7_1_6_k29 : Statement where
+  id := "aqa-3.7.1-6.k29"
+  text := "In IA IB, IB shows alongside IA"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_ib_allele.refine Rel.partOf e_BLN_ia_ib_genotype) e_BLN_both_expressed
+  evidence := []
+/-- Nearly every IA IO person is blood group A, so IA wins over IO -/
+def aqa_3_7_1_6_k30 : Statement where
+  id := "aqa-3.7.1-6.k30"
+  text := "Nearly every IA IO person is blood group A, so IA wins over IO"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_ia_io_person e_BLN_blood_group_a)
+  evidence := []
+/-- Only IO IO gives group O -/
+def aqa_3_7_1_6_k31 : Statement where
+  id := "aqa-3.7.1-6.k31"
+  text := "Only IO IO gives group O"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_io_io_person e_BLN_blood_group_o
+  evidence := []
+/-- IO is recessive -/
+def aqa_3_7_1_6_k32 : Statement where
+  id := "aqa-3.7.1-6.k32"
+  text := "IO is recessive"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_io_allele e_BLN_recessive
+  evidence := []
+/-- IO is masked by IA or IB in a heterozygote -/
+def aqa_3_7_1_6_k33 : Statement where
+  id := "aqa-3.7.1-6.k33"
+  text := "IO is masked by IA or IB in a heterozygote"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_io_allele e_BLN_masked_het
+  evidence := []
+/-- Most sex-linked genes of mammals are on the X chromosome -/
+def aqa_3_7_1_6_k34 : Statement where
+  id := "aqa-3.7.1-6.k34"
+  text := "Most sex-linked genes of mammals are on the X chromosome"
+  claim := .quant .most (.rel Rel.locatedIn (e_BLN_sex_linked_gene.inCtx { taxon := e_NCBITaxon_40674 }) e_GO_0000805)
+  evidence := []
+/-- An X-linked recessive allele sits on the X chromosome -/
+def aqa_3_7_1_6_k35 : Statement where
+  id := "aqa-3.7.1-6.k35"
+  text := "An X-linked recessive allele sits on the X chromosome"
+  claim := .rel Rel.locatedIn e_BLN_x_linked_recessive_allele e_GO_0000805
+  evidence := []
+/-- Most male mammals have one X chromosome -/
+def aqa_3_7_1_6_k36 : Statement where
+  id := "aqa-3.7.1-6.k36"
+  text := "Most male mammals have one X chromosome"
+  claim := .quant .most (.count e_BLN_male_mammal e_GO_0000805 1)
+  evidence := []
+/-- Most female mammals have two X chromosomes -/
+def aqa_3_7_1_6_k37 : Statement where
+  id := "aqa-3.7.1-6.k37"
+  text := "Most female mammals have two X chromosomes"
+  claim := .quant .most (.count e_BLN_female_mammal e_GO_0000805 2)
+  evidence := []
+/-- In a male one copy of an X-linked recessive allele usually shows in the phenotype -/
+def aqa_3_7_1_6_k38 : Statement where
+  id := "aqa-3.7.1-6.k38"
+  text := "In a male one copy of an X-linked recessive allele usually shows in the phenotype"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ (e_BLN_x_linked_recessive_allele.inCtx { taxon := e_BLN_male_mammal }) e_BLN_expressed_single_copy)
+  evidence := []
+/-- A heterozygous female usually does not show the recessive X-linked trait -/
+def aqa_3_7_1_6_k39 : Statement where
+  id := "aqa-3.7.1-6.k39"
+  text := "A heterozygous female usually does not show the recessive X-linked trait"
+  claim := .quant .most (.notRel ⟨.ro, 53, false⟩ e_BLN_carrier_female e_BLN_x_recessive_phenotype)
+  evidence := []
+/-- Where such an allele is rare, males show the trait more often than females -/
+def aqa_3_7_1_6_k40 : Statement where
+  id := "aqa-3.7.1-6.k40"
+  text := "Where such an allele is rare, males show the trait more often than females"
+  claim := .quant .most (.less e_BLN_females_of_population e_BLN_males_of_population e_BLN_x_recessive_frequency)
+  evidence := []
+/-- The two genes lie on an autosome -/
+def aqa_3_7_1_6_k41 : Statement where
+  id := "aqa-3.7.1-6.k41"
+  text := "The two genes lie on an autosome"
+  claim := .rel Rel.locatedIn e_BLN_same_autosome_genes e_GO_0030849
+  evidence := []
+/-- Two genes on one autosome are linked -/
+def aqa_3_7_1_6_k42 : Statement where
+  id := "aqa-3.7.1-6.k42"
+  text := "Two genes on one autosome are linked"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_same_autosome_genes e_BLN_genetic_linkage
+  evidence := []
+/-- Linkage makes the alleles of two genes tend to be passed on together -/
+def aqa_3_7_1_6_k43 : Statement where
+  id := "aqa-3.7.1-6.k43"
+  text := "Linkage makes the alleles of two genes tend to be passed on together"
+  claim := .effect e_BLN_genetic_linkage .pos (.process e_BLN_joint_inheritance)
+  evidence := []
+/-- Most offspring of a linked cross carry the parents' allele combinations -/
+def aqa_3_7_1_6_k44 : Statement where
+  id := "aqa-3.7.1-6.k44"
+  text := "Most offspring of a linked cross carry the parents' allele combinations"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_linked_cross_offspring e_BLN_parental_combination)
+  evidence := []
+/-- A few offspring carry new combinations -/
+def aqa_3_7_1_6_k45 : Statement where
+  id := "aqa-3.7.1-6.k45"
+  text := "A few offspring carry new combinations"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_BLN_linked_cross_offspring e_BLN_recombinant_combination)
+  evidence := []
+/-- New combinations of linked alleles come from crossing over -/
+def aqa_3_7_1_6_k46 : Statement where
+  id := "aqa-3.7.1-6.k46"
+  text := "New combinations of linked alleles come from crossing over"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_recombinant_combination e_GO_0007131
+  evidence := []
+/-- Recombinants are expected to make up under half the offspring of a linked cross -/
+def aqa_3_7_1_6_k47 : Statement where
+  id := "aqa-3.7.1-6.k47"
+  text := "Recombinants are expected to make up under half the offspring of a linked cross"
+  claim := .measure e_BLN_linked_cross e_BLN_pct_recombinant_offspring 0 50 "%"
+  evidence := []
+/-- A normal diploid individual holds just two alleles at any one autosomal locus -/
+def aqa_3_7_1_6_k48 : Statement where
+  id := "aqa-3.7.1-6.k48"
+  text := "A normal diploid individual holds just two alleles at any one autosomal locus"
+  claim := .count e_BLN_euploid_diploid_organism e_BLN_allele_at_autosomal_locus 2
+  evidence := []
+/-- In IA IO, IA shows in the phenotype -/
+def aqa_3_7_1_6_k49 : Statement where
+  id := "aqa-3.7.1-6.k49"
+  text := "In IA IO, IA shows in the phenotype"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_ia_allele.refine Rel.partOf e_BLN_ia_io_genotype) e_BLN_expressed_het
+  evidence := []
+/-- In IA IO, IO is hidden by IA -/
+def aqa_3_7_1_6_k50 : Statement where
+  id := "aqa-3.7.1-6.k50"
+  text := "In IA IO, IO is hidden by IA"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_io_allele.refine Rel.partOf e_BLN_ia_io_genotype) e_BLN_masked_het
+  evidence := []
+/-- Nearly every IB IO person is blood group B, so IB wins over IO -/
+def aqa_3_7_1_6_k51 : Statement where
+  id := "aqa-3.7.1-6.k51"
+  text := "Nearly every IB IO person is blood group B, so IB wins over IO"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_ib_io_person e_BLN_blood_group_b)
+  evidence := []
+/-- The chi-squared test weighs observed against expected counts per phenotype -/
+def aqa_3_7_1_8_k01 : Statement where
+  id := "aqa-3.7.1-8.k01"
+  text := "The chi-squared test weighs observed against expected counts per phenotype"
+  claim := .rel Rel.isA e_BLN_chi_squared_test e_BLN_obs_exp_comparison
+  evidence := []
+/-- It takes the observed numbers -/
+def aqa_3_7_1_8_k02 : Statement where
+  id := "aqa-3.7.1-8.k02"
+  text := "It takes the observed numbers"
+  claim := .rel Rel.hasInput e_BLN_chi_squared_test e_BLN_observed_numbers
+  evidence := []
+/-- It takes the expected numbers -/
+def aqa_3_7_1_8_k03 : Statement where
+  id := "aqa-3.7.1-8.k03"
+  text := "It takes the expected numbers"
+  claim := .rel Rel.hasInput e_BLN_chi_squared_test e_BLN_expected_numbers
+  evidence := []
+/-- Expected numbers come from the predicted genetic ratio -/
+def aqa_3_7_1_8_k04 : Statement where
+  id := "aqa-3.7.1-8.k04"
+  text := "Expected numbers come from the predicted genetic ratio"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_expected_numbers e_BLN_predicted_ratio
+  evidence := []
+/-- Expected numbers depend on how many offspring there are in all -/
+def aqa_3_7_1_8_k05 : Statement where
+  id := "aqa-3.7.1-8.k05"
+  text := "Expected numbers depend on how many offspring there are in all"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_expected_numbers e_BLN_total_offspring
+  evidence := []
+/-- Expected numbers depend on each class's share of the ratio -/
+def aqa_3_7_1_8_k06 : Statement where
+  id := "aqa-3.7.1-8.k06"
+  text := "Expected numbers depend on each class's share of the ratio"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_expected_numbers e_BLN_class_share
+  evidence := []
+/-- Expected number = total times the class's share -/
+def aqa_3_7_1_8_k07 : Statement where
+  id := "aqa-3.7.1-8.k07"
+  text := "Expected number = total times the class's share"
+  claim := .rel Rel.isA e_BLN_expected_numbers e_BLN_total_times_share
+  evidence := []
+/-- The test has a null hypothesis of no significant difference -/
+def aqa_3_7_1_8_k08 : Statement where
+  id := "aqa-3.7.1-8.k08"
+  text := "The test has a null hypothesis of no significant difference"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_chi_squared_test e_BLN_chi_null_hypothesis
+  evidence := []
+/-- The null hypothesis puts any difference down to chance -/
+def aqa_3_7_1_8_k09 : Statement where
+  id := "aqa-3.7.1-8.k09"
+  text := "The null hypothesis puts any difference down to chance"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_chi_null_hypothesis e_BLN_chance_attribution
+  evidence := []
+/-- The test gives a chi-squared value -/
+def aqa_3_7_1_8_k10 : Statement where
+  id := "aqa-3.7.1-8.k10"
+  text := "The test gives a chi-squared value"
+  claim := .rel Rel.hasOutput e_BLN_chi_squared_test e_BLN_chi_squared_value
+  evidence := []
+/-- Chi-squared is the sum of (O - E) squared over E -/
+def aqa_3_7_1_8_k11 : Statement where
+  id := "aqa-3.7.1-8.k11"
+  text := "Chi-squared is the sum of (O - E) squared over E"
+  claim := .rel Rel.isA e_BLN_chi_squared_value e_BLN_chi_sq_sum
+  evidence := []
+/-- A bigger gap between observed and expected gives a bigger chi-squared -/
+def aqa_3_7_1_8_k12 : Statement where
+  id := "aqa-3.7.1-8.k12"
+  text := "A bigger gap between observed and expected gives a bigger chi-squared"
+  claim := .effect e_BLN_obs_exp_difference .pos (.phenotype e_BLN_chi_squared_value)
+  evidence := []
+/-- The test has degrees of freedom -/
+def aqa_3_7_1_8_k13 : Statement where
+  id := "aqa-3.7.1-8.k13"
+  text := "The test has degrees of freedom"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_chi_squared_test e_BLN_degrees_of_freedom
+  evidence := []
+/-- Degrees of freedom are the number of classes less one -/
+def aqa_3_7_1_8_k14 : Statement where
+  id := "aqa-3.7.1-8.k14"
+  text := "Degrees of freedom are the number of classes less one"
+  claim := .rel Rel.isA e_BLN_degrees_of_freedom e_BLN_classes_minus_one
+  evidence := []
+/-- More classes, more degrees of freedom -/
+def aqa_3_7_1_8_k15 : Statement where
+  id := "aqa-3.7.1-8.k15"
+  text := "More classes, more degrees of freedom"
+  claim := .effect e_BLN_phenotype_class_number .pos (.phenotype e_BLN_degrees_of_freedom)
+  evidence := []
+/-- Two classes give one degree of freedom -/
+def aqa_3_7_1_8_k16 : Statement where
+  id := "aqa-3.7.1-8.k16"
+  text := "Two classes give one degree of freedom"
+  claim := .measure e_BLN_chi_test_two_classes e_BLN_degrees_of_freedom 1 1 ""
+  evidence := []
+/-- Four classes give three degrees of freedom -/
+def aqa_3_7_1_8_k17 : Statement where
+  id := "aqa-3.7.1-8.k17"
+  text := "Four classes give three degrees of freedom"
+  claim := .measure e_BLN_chi_test_four_classes e_BLN_degrees_of_freedom 3 3 ""
+  evidence := []
+/-- The test compares the calculated value with a critical value -/
+def aqa_3_7_1_8_k18 : Statement where
+  id := "aqa-3.7.1-8.k18"
+  text := "The test compares the calculated value with a critical value"
+  claim := .rel Rel.hasPart e_BLN_chi_squared_test e_BLN_critical_comparison
+  evidence := []
+/-- The comparison uses the calculated value -/
+def aqa_3_7_1_8_k19 : Statement where
+  id := "aqa-3.7.1-8.k19"
+  text := "The comparison uses the calculated value"
+  claim := .rel Rel.hasInput e_BLN_critical_comparison e_BLN_chi_squared_value
+  evidence := []
+/-- The comparison uses the critical value at p = 0.05 -/
+def aqa_3_7_1_8_k20 : Statement where
+  id := "aqa-3.7.1-8.k20"
+  text := "The comparison uses the critical value at p = 0.05"
+  claim := .rel Rel.hasInput e_BLN_critical_comparison e_BLN_critical_value
+  evidence := []
+/-- The critical value is read from a table -/
+def aqa_3_7_1_8_k21 : Statement where
+  id := "aqa-3.7.1-8.k21"
+  text := "The critical value is read from a table"
+  claim := .rel Rel.hasInput e_BLN_critical_comparison e_BLN_critical_value_table
+  evidence := []
+/-- The critical value depends on the degrees of freedom -/
+def aqa_3_7_1_8_k22 : Statement where
+  id := "aqa-3.7.1-8.k22"
+  text := "The critical value depends on the degrees of freedom"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_critical_value e_BLN_degrees_of_freedom
+  evidence := []
+/-- With one degree of freedom the critical value is 3.841 -/
+def aqa_3_7_1_8_k23 : Statement where
+  id := "aqa-3.7.1-8.k23"
+  text := "With one degree of freedom the critical value is 3.841"
+  claim := .measure e_BLN_chi_test_two_classes e_BLN_critical_value (3841/1000) (3841/1000) ""
+  evidence := []
+/-- With three degrees of freedom it is 7.815 -/
+def aqa_3_7_1_8_k24 : Statement where
+  id := "aqa-3.7.1-8.k24"
+  text := "With three degrees of freedom it is 7.815"
+  claim := .measure e_BLN_chi_test_four_classes e_BLN_critical_value (1563/200) (1563/200) ""
+  evidence := []
+/-- Below the critical value the difference is not significant -/
+def aqa_3_7_1_8_k25 : Statement where
+  id := "aqa-3.7.1-8.k25"
+  text := "Below the critical value the difference is not significant"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_chi_squared_test.refine ⟨.ro, 53, false⟩ e_BLN_chi_below_critical) e_BLN_not_significant
+  evidence := []
+/-- Below the critical value the null hypothesis is accepted -/
+def aqa_3_7_1_8_k26 : Statement where
+  id := "aqa-3.7.1-8.k26"
+  text := "Below the critical value the null hypothesis is accepted"
+  claim := .rel Rel.hasPart (e_BLN_chi_squared_test.refine ⟨.ro, 53, false⟩ e_BLN_chi_below_critical) e_BLN_null_acceptance
+  evidence := []
+/-- A non-significant difference can be put down to chance -/
+def aqa_3_7_1_8_k27 : Statement where
+  id := "aqa-3.7.1-8.k27"
+  text := "A non-significant difference can be put down to chance"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_not_significant e_BLN_chance_alone
+  evidence := []
+/-- Above the critical value the difference is significant -/
+def aqa_3_7_1_8_k28 : Statement where
+  id := "aqa-3.7.1-8.k28"
+  text := "Above the critical value the difference is significant"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_chi_squared_test.refine ⟨.ro, 53, false⟩ e_BLN_chi_above_critical) e_BLN_significant_difference
+  evidence := []
+/-- Above the critical value the null hypothesis is rejected -/
+def aqa_3_7_1_8_k29 : Statement where
+  id := "aqa-3.7.1-8.k29"
+  text := "Above the critical value the null hypothesis is rejected"
+  claim := .rel Rel.hasPart (e_BLN_chi_squared_test.refine ⟨.ro, 53, false⟩ e_BLN_chi_above_critical) e_BLN_null_rejection
+  evidence := []
+/-- A significant difference is not put down to chance alone -/
+def aqa_3_7_1_8_k30 : Statement where
+  id := "aqa-3.7.1-8.k30"
+  text := "A significant difference is not put down to chance alone"
+  claim := .notRel ⟨.ro, 53, false⟩ e_BLN_significant_difference e_BLN_chance_alone
+  evidence := []
+/-- A gene pool is the whole set of alleles, of every gene, carried by a population at one moment -/
+def aqa_3_7_2_3_k01 : Statement where
+  id := "aqa-3.7.2-3.k01"
+  text := "A gene pool is the whole set of alleles, of every gene, carried by a population at one moment"
+  claim := .rel Rel.isA e_BLN_gene_pool e_BLN_population_allele_set
+  evidence := []
+/-- A gene pool belongs to one moment in time -/
+def aqa_3_7_2_3_k02 : Statement where
+  id := "aqa-3.7.2-3.k02"
+  text := "A gene pool belongs to one moment in time"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_gene_pool e_BLN_particular_time
+  evidence := []
+/-- A gene pool takes in every gene of the population -/
+def aqa_3_7_2_3_k03 : Statement where
+  id := "aqa-3.7.2-3.k03"
+  text := "A gene pool takes in every gene of the population"
+  claim := .rel Rel.hasPart e_BLN_gene_pool e_SO_0000704
+  evidence := []
+/-- Each allele carried by a population belongs to its gene pool -/
+def aqa_3_7_2_3_k04 : Statement where
+  id := "aqa-3.7.2-3.k04"
+  text := "Each allele carried by a population belongs to its gene pool"
+  claim := .rel Rel.partOf (e_SO_0001023.refine Rel.partOf e_PCO_0000001) e_BLN_gene_pool
+  evidence := []
+/-- Allele frequency is the share one allele makes up of all the copies of its gene in a population -/
+def aqa_3_7_2_3_k05 : Statement where
+  id := "aqa-3.7.2-3.k05"
+  text := "Allele frequency is the share one allele makes up of all the copies of its gene in a population"
+  claim := .rel Rel.isA e_STATO_0000254 e_BLN_allele_proportion
+  evidence := []
+/-- Allele frequency depends on how many copies of that allele the population holds -/
+def aqa_3_7_2_3_k06 : Statement where
+  id := "aqa-3.7.2-3.k06"
+  text := "Allele frequency depends on how many copies of that allele the population holds"
+  claim := .rel ⟨.ro, 2507, false⟩ e_STATO_0000254 e_BLN_allele_copy_number
+  evidence := []
+/-- Allele frequency depends on the total count of copies of the gene in the population -/
+def aqa_3_7_2_3_k07 : Statement where
+  id := "aqa-3.7.2-3.k07"
+  text := "Allele frequency depends on the total count of copies of the gene in the population"
+  claim := .rel ⟨.ro, 2507, false⟩ e_STATO_0000254 e_BLN_gene_copy_total
+  evidence := []
+/-- More copies of an allele means a higher allele frequency -/
+def aqa_3_7_2_3_k08 : Statement where
+  id := "aqa-3.7.2-3.k08"
+  text := "More copies of an allele means a higher allele frequency"
+  claim := .effect e_BLN_allele_copy_number .pos (.phenotype e_STATO_0000254)
+  evidence := []
+/-- More copies of the gene in all means a lower frequency for each allele -/
+def aqa_3_7_2_3_k09 : Statement where
+  id := "aqa-3.7.2-3.k09"
+  text := "More copies of the gene in all means a lower frequency for each allele"
+  claim := .effect e_BLN_gene_copy_total .neg (.phenotype e_STATO_0000254)
+  evidence := []
+/-- In any population the frequencies of the alleles of one gene total one -/
+def aqa_3_7_2_3_k10 : Statement where
+  id := "aqa-3.7.2-3.k10"
+  text := "In any population the frequencies of the alleles of one gene total one"
+  claim := .measure e_PCO_0000001 e_BLN_allele_freq_sum 1 1 ""
+  evidence := []
+/-- Written as percentages, those frequencies total one hundred -/
+def aqa_3_7_2_3_k11 : Statement where
+  id := "aqa-3.7.2-3.k11"
+  text := "Written as percentages, those frequencies total one hundred"
+  claim := .measure e_PCO_0000001 e_BLN_allele_freq_sum 100 100 "%"
+  evidence := []
+/-- An allele frequency given as a decimal lies from zero to one -/
+def aqa_3_7_2_3_k12 : Statement where
+  id := "aqa-3.7.2-3.k12"
+  text := "An allele frequency given as a decimal lies from zero to one"
+  claim := .measure (e_SO_0001023.refine Rel.partOf e_BLN_gene_pool) e_STATO_0000254 0 1 ""
+  evidence := []
+/-- An allele frequency given as a percentage lies from zero to one hundred -/
+def aqa_3_7_2_3_k13 : Statement where
+  id := "aqa-3.7.2-3.k13"
+  text := "An allele frequency given as a percentage lies from zero to one hundred"
+  claim := .measure (e_SO_0001023.refine Rel.partOf e_BLN_gene_pool) e_STATO_0000254 0 100 "%"
+  evidence := []
+/-- In some populations allele frequencies shift between generations -/
+def aqa_3_7_2_3_k14 : Statement where
+  id := "aqa-3.7.2-3.k14"
+  text := "In some populations allele frequencies shift between generations"
+  claim := .quant .some (.rel Rel.occursIn e_BLN_intergen_freq_change e_PCO_0000001)
+  evidence := []
+/-- A shift in allele frequencies between generations is a change in allele frequencies -/
+def aqa_3_7_2_3_k15 : Statement where
+  id := "aqa-3.7.2-3.k15"
+  text := "A shift in allele frequencies between generations is a change in allele frequencies"
+  claim := .rel Rel.isA e_BLN_intergen_freq_change e_BLN_allele_freq_change
+  evidence := []
+/-- A shift in allele frequencies between generations is evolution -/
+def aqa_3_7_2_3_k16 : Statement where
+  id := "aqa-3.7.2-3.k16"
+  text := "A shift in allele frequencies between generations is evolution"
+  claim := .rel Rel.isA e_BLN_intergen_freq_change e_BLN_evolution
+  evidence := []
+/-- Such a shift takes place in a gene pool -/
+def aqa_3_7_2_3_k17 : Statement where
+  id := "aqa-3.7.2-3.k17"
+  text := "Such a shift takes place in a gene pool"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_intergen_freq_change e_BLN_gene_pool
+  evidence := []
+/-- Stabilising selection is a kind of natural selection -/
+def aqa_3_7_3_4_k01 : Statement where
+  id := "aqa-3.7.3-4.k01"
+  text := "Stabilising selection is a kind of natural selection"
+  claim := .rel Rel.isA e_BLN_stabilising_selection e_BLN_natural_selection
+  evidence := []
+/-- Directional selection is a kind of natural selection -/
+def aqa_3_7_3_4_k02 : Statement where
+  id := "aqa-3.7.3-4.k02"
+  text := "Directional selection is a kind of natural selection"
+  claim := .rel Rel.isA e_BLN_directional_selection e_BLN_natural_selection
+  evidence := []
+/-- Disruptive selection is a kind of natural selection -/
+def aqa_3_7_3_4_k03 : Statement where
+  id := "aqa-3.7.3-4.k03"
+  text := "Disruptive selection is a kind of natural selection"
+  claim := .rel Rel.isA e_BLN_disruptive_selection e_BLN_natural_selection
+  evidence := []
+/-- Stabilising selection favours individuals close to the average phenotype -/
+def aqa_3_7_3_4_k04 : Statement where
+  id := "aqa-3.7.3-4.k04"
+  text := "Stabilising selection favours individuals close to the average phenotype"
+  claim := .effect e_BLN_stabilising_selection .pos (.phenotype e_BLN_success_near_mean)
+  evidence := []
+/-- Stabilising selection works against individuals at both ends of the range -/
+def aqa_3_7_3_4_k05 : Statement where
+  id := "aqa-3.7.3-4.k05"
+  text := "Stabilising selection works against individuals at both ends of the range"
+  claim := .effect e_BLN_stabilising_selection .neg (.phenotype e_BLN_success_both_extremes)
+  evidence := []
+/-- Stabilising selection leaves the average phenotype where it was -/
+def aqa_3_7_3_4_k06 : Statement where
+  id := "aqa-3.7.3-4.k06"
+  text := "Stabilising selection leaves the average phenotype where it was"
+  claim := .noEffect e_BLN_stabilising_selection (.phenotype e_BLN_mean_phenotype)
+  evidence := []
+/-- Stabilising selection narrows the spread of phenotypes -/
+def aqa_3_7_3_4_k07 : Statement where
+  id := "aqa-3.7.3-4.k07"
+  text := "Stabilising selection narrows the spread of phenotypes"
+  claim := .effect e_BLN_stabilising_selection .neg (.phenotype e_BLN_phenotypic_variation)
+  evidence := []
+/-- Stabilising selection usually takes place in an unchanging environment -/
+def aqa_3_7_3_4_k08 : Statement where
+  id := "aqa-3.7.3-4.k08"
+  text := "Stabilising selection usually takes place in an unchanging environment"
+  claim := .quant .most (.rel Rel.occursIn e_BLN_stabilising_selection e_BLN_stable_environment)
+  evidence := []
+/-- Selection on human birth mass is stabilising -/
+def aqa_3_7_3_4_k09 : Statement where
+  id := "aqa-3.7.3-4.k09"
+  text := "Selection on human birth mass is stabilising"
+  claim := .rel Rel.isA e_BLN_birth_mass_selection e_BLN_stabilising_selection
+  evidence := []
+/-- Being born very light lowers a baby's chance of surviving -/
+def aqa_3_7_3_4_k10 : Statement where
+  id := "aqa-3.7.3-4.k10"
+  text := "Being born very light lowers a baby's chance of surviving"
+  claim := .effect e_BLN_very_low_birth_mass .neg (.phenotype e_BLN_survival)
+  evidence := []
+/-- Being born very heavy lowers a baby's chance of surviving -/
+def aqa_3_7_3_4_k11 : Statement where
+  id := "aqa-3.7.3-4.k11"
+  text := "Being born very heavy lowers a baby's chance of surviving"
+  claim := .effect e_BLN_very_high_birth_mass .neg (.phenotype e_BLN_survival)
+  evidence := []
+/-- Directional selection favours individuals at one end of the range -/
+def aqa_3_7_3_4_k12 : Statement where
+  id := "aqa-3.7.3-4.k12"
+  text := "Directional selection favours individuals at one end of the range"
+  claim := .effect e_BLN_directional_selection .pos (.phenotype e_BLN_success_one_extreme)
+  evidence := []
+/-- Directional selection moves the average phenotype towards the favoured end -/
+def aqa_3_7_3_4_k13 : Statement where
+  id := "aqa-3.7.3-4.k13"
+  text := "Directional selection moves the average phenotype towards the favoured end"
+  claim := .effect e_BLN_directional_selection .pos (.process e_BLN_mean_shift)
+  evidence := []
+/-- A change in the environment usually brings about directional selection -/
+def aqa_3_7_3_4_k14 : Statement where
+  id := "aqa-3.7.3-4.k14"
+  text := "A change in the environment usually brings about directional selection"
+  claim := .quant .most (.effect e_BLN_environmental_change .pos (.process e_BLN_directional_selection))
+  evidence := []
+/-- Selection for antibiotic resistance in bacteria is directional -/
+def aqa_3_7_3_4_k15 : Statement where
+  id := "aqa-3.7.3-4.k15"
+  text := "Selection for antibiotic resistance in bacteria is directional"
+  claim := .rel Rel.isA e_BLN_resistance_selection e_BLN_directional_selection
+  evidence := []
+/-- Using antibiotics drives selection for resistant bacteria -/
+def aqa_3_7_3_4_k16 : Statement where
+  id := "aqa-3.7.3-4.k16"
+  text := "Using antibiotics drives selection for resistant bacteria"
+  claim := .effect e_BLN_antibiotic .pos (.process e_BLN_resistance_selection)
+  evidence := []
+/-- That selection raises the share of resistant bacteria -/
+def aqa_3_7_3_4_k17 : Statement where
+  id := "aqa-3.7.3-4.k17"
+  text := "That selection raises the share of resistant bacteria"
+  claim := .effect e_BLN_resistance_selection .pos (.phenotype e_BLN_resistant_share)
+  evidence := []
+/-- Disruptive selection favours individuals at both ends of the range -/
+def aqa_3_7_3_4_k18 : Statement where
+  id := "aqa-3.7.3-4.k18"
+  text := "Disruptive selection favours individuals at both ends of the range"
+  claim := .effect e_BLN_disruptive_selection .pos (.phenotype e_BLN_success_both_extremes)
+  evidence := []
+/-- Disruptive selection works against individuals in the middle -/
+def aqa_3_7_3_4_k19 : Statement where
+  id := "aqa-3.7.3-4.k19"
+  text := "Disruptive selection works against individuals in the middle"
+  claim := .effect e_BLN_disruptive_selection .neg (.phenotype e_BLN_success_intermediate)
+  evidence := []
+/-- Disruptive selection widens the spread of phenotypes -/
+def aqa_3_7_3_4_k20 : Statement where
+  id := "aqa-3.7.3-4.k20"
+  text := "Disruptive selection widens the spread of phenotypes"
+  claim := .effect e_BLN_disruptive_selection .pos (.phenotype e_BLN_phenotypic_variation)
+  evidence := []
+/-- Disruptive selection can divide a population into two differing groups -/
+def aqa_3_7_3_4_k21 : Statement where
+  id := "aqa-3.7.3-4.k21"
+  text := "Disruptive selection can divide a population into two differing groups"
+  claim := .quant .some (.effect e_BLN_disruptive_selection .pos (.process e_BLN_population_split))
+  evidence := []
+/-- Disruptive selection usually takes place where the environment offers two distinct conditions -/
+def aqa_3_7_3_4_k22 : Statement where
+  id := "aqa-3.7.3-4.k22"
+  text := "Disruptive selection usually takes place where the environment offers two distinct conditions"
+  claim := .quant .most (.rel Rel.occursIn e_BLN_disruptive_selection e_BLN_two_niche_environment)
+  evidence := []
+/-- Disruptive selection can lead on to speciation -/
+def aqa_3_7_3_4_k23 : Statement where
+  id := "aqa-3.7.3-4.k23"
+  text := "Disruptive selection can lead on to speciation"
+  claim := .quant .some (.effect e_BLN_disruptive_selection .pos (.process e_BLN_speciation))
+  evidence := []
+/-- Selection in an unchanging environment is usually stabilising -/
+def aqa_3_7_3_4_k24 : Statement where
+  id := "aqa-3.7.3-4.k24"
+  text := "Selection in an unchanging environment is usually stabilising"
+  claim := .quant .most (.rel Rel.isA (e_BLN_natural_selection.refine Rel.occursIn e_BLN_stable_environment) e_BLN_stabilising_selection)
+  evidence := []
+/-- Antibiotic use raises the share of resistant cells in a bacterial population -/
+def aqa_3_7_3_4_k25 : Statement where
+  id := "aqa-3.7.3-4.k25"
+  text := "Antibiotic use raises the share of resistant cells in a bacterial population"
+  claim := .effect e_BLN_antibiotic .pos (.phenotype e_BLN_resistant_share)
+  evidence := []
+/-- Speciation needs populations to be reproductively separated -/
+def aqa_3_7_3_7_k01 : Statement where
+  id := "aqa-3.7.3-7.k01"
+  text := "Speciation needs populations to be reproductively separated"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_speciation e_BLN_reproductive_isolation
+  evidence := []
+/-- Reproductive separation promotes speciation -/
+def aqa_3_7_3_7_k02 : Statement where
+  id := "aqa-3.7.3-7.k02"
+  text := "Reproductive separation promotes speciation"
+  claim := .effect e_BLN_reproductive_isolation .pos (.process e_BLN_speciation)
+  evidence := []
+/-- Reproductive separation stops two gene pools mixing -/
+def aqa_3_7_3_7_k03 : Statement where
+  id := "aqa-3.7.3-7.k03"
+  text := "Reproductive separation stops two gene pools mixing"
+  claim := .effect e_BLN_reproductive_isolation .neg (.process e_BLN_gene_pool_mixing)
+  evidence := []
+/-- Gene pools of reproductively separated populations do not mix -/
+def aqa_3_7_3_7_k04 : Statement where
+  id := "aqa-3.7.3-7.k04"
+  text := "Gene pools of reproductively separated populations do not mix"
+  claim := .notRel Rel.occursIn e_BLN_gene_pool_mixing (e_PCO_0000001.refine ⟨.ro, 53, false⟩ e_BLN_reproductive_isolation)
+  evidence := []
+/-- Allopatric speciation is speciation -/
+def aqa_3_7_3_7_k05 : Statement where
+  id := "aqa-3.7.3-7.k05"
+  text := "Allopatric speciation is speciation"
+  claim := .rel Rel.isA e_BLN_allopatric_speciation e_BLN_speciation
+  evidence := []
+/-- Allopatric speciation yields a new species -/
+def aqa_3_7_3_7_k06 : Statement where
+  id := "aqa-3.7.3-7.k06"
+  text := "Allopatric speciation yields a new species"
+  claim := .rel Rel.hasOutput e_BLN_allopatric_speciation e_BLN_new_species
+  evidence := []
+/-- Allopatric speciation involves a geographical barrier -/
+def aqa_3_7_3_7_k07 : Statement where
+  id := "aqa-3.7.3-7.k07"
+  text := "Allopatric speciation involves a geographical barrier"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_allopatric_speciation e_BLN_geographical_barrier
+  evidence := []
+/-- Allopatric speciation involves populations cut off from each other by a barrier -/
+def aqa_3_7_3_7_k08 : Statement where
+  id := "aqa-3.7.3-7.k08"
+  text := "Allopatric speciation involves populations cut off from each other by a barrier"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_allopatric_speciation e_BLN_separated_pops
+  evidence := []
+/-- A river can act as a geographical barrier -/
+def aqa_3_7_3_7_k09 : Statement where
+  id := "aqa-3.7.3-7.k09"
+  text := "A river can act as a geographical barrier"
+  claim := .quant .some (.rel Rel.isA e_ENVO_00000022 e_BLN_geographical_barrier)
+  evidence := []
+/-- A mountain range can act as a geographical barrier -/
+def aqa_3_7_3_7_k10 : Statement where
+  id := "aqa-3.7.3-7.k10"
+  text := "A mountain range can act as a geographical barrier"
+  claim := .quant .some (.rel Rel.isA e_BLN_mountain_range e_BLN_geographical_barrier)
+  evidence := []
+/-- A geographical barrier separates populations reproductively -/
+def aqa_3_7_3_7_k11 : Statement where
+  id := "aqa-3.7.3-7.k11"
+  text := "A geographical barrier separates populations reproductively"
+  claim := .effect e_BLN_geographical_barrier .pos (.phenotype e_BLN_reproductive_isolation)
+  evidence := []
+/-- Populations cut off by a barrier are reproductively separated -/
+def aqa_3_7_3_7_k12 : Statement where
+  id := "aqa-3.7.3-7.k12"
+  text := "Populations cut off by a barrier are reproductively separated"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_separated_pops e_BLN_reproductive_isolation
+  evidence := []
+/-- Populations cut off by a barrier cannot breed with each other -/
+def aqa_3_7_3_7_k13 : Statement where
+  id := "aqa-3.7.3-7.k13"
+  text := "Populations cut off by a barrier cannot breed with each other"
+  claim := .notRel Rel.capableOf e_BLN_separated_pops e_BLN_cross_barrier_interbreeding
+  evidence := []
+/-- Populations cut off by a barrier usually face different selection pressures -/
+def aqa_3_7_3_7_k14 : Statement where
+  id := "aqa-3.7.3-7.k14"
+  text := "Populations cut off by a barrier usually face different selection pressures"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_separated_pops e_BLN_different_selection_pressures)
+  evidence := []
+/-- Different selection pressures make allele frequencies change differently in the two populations -/
+def aqa_3_7_3_7_k15 : Statement where
+  id := "aqa-3.7.3-7.k15"
+  text := "Different selection pressures make allele frequencies change differently in the two populations"
+  claim := .effect e_BLN_different_selection_pressures .pos (.process e_BLN_divergent_freq_change)
+  evidence := []
+/-- Mutations arising separately in each population make their allele frequencies diverge -/
+def aqa_3_7_3_7_k16 : Statement where
+  id := "aqa-3.7.3-7.k16"
+  text := "Mutations arising separately in each population make their allele frequencies diverge"
+  claim := .effect (e_BLN_gene_mutation.refine Rel.occursIn e_BLN_separated_pops) .pos (.process e_BLN_divergent_freq_change)
+  evidence := []
+/-- Chance drift in each population makes their allele frequencies diverge -/
+def aqa_3_7_3_7_k17 : Statement where
+  id := "aqa-3.7.3-7.k17"
+  text := "Chance drift in each population makes their allele frequencies diverge"
+  claim := .effect (e_BLN_genetic_drift.refine Rel.occursIn e_BLN_separated_pops) .pos (.process e_BLN_divergent_freq_change)
+  evidence := []
+/-- Genetic drift is a change in allele frequencies -/
+def aqa_3_7_3_7_k18 : Statement where
+  id := "aqa-3.7.3-7.k18"
+  text := "Genetic drift is a change in allele frequencies"
+  claim := .rel Rel.isA e_BLN_genetic_drift e_BLN_allele_freq_change
+  evidence := []
+/-- Diverging allele frequencies build up differences between the gene pools -/
+def aqa_3_7_3_7_k19 : Statement where
+  id := "aqa-3.7.3-7.k19"
+  text := "Diverging allele frequencies build up differences between the gene pools"
+  claim := .effect e_BLN_divergent_freq_change .pos (.process e_BLN_gene_pool_divergence)
+  evidence := []
+/-- Allopatric speciation ends with populations unable to breed together and have fertile young -/
+def aqa_3_7_3_7_k20 : Statement where
+  id := "aqa-3.7.3-7.k20"
+  text := "Allopatric speciation ends with populations unable to breed together and have fertile young"
+  claim := .rel Rel.hasOutput e_BLN_allopatric_speciation e_BLN_reproductive_incompatibility
+  evidence := []
+/-- Populations that meet again after allopatric speciation cannot breed together to give fertile young -/
+def aqa_3_7_3_7_k21 : Statement where
+  id := "aqa-3.7.3-7.k21"
+  text := "Populations that meet again after allopatric speciation cannot breed together to give fertile young"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_reunited_pops e_BLN_reproductive_incompatibility
+  evidence := []
+/-- Sympatric speciation is speciation -/
+def aqa_3_7_3_7_k22 : Statement where
+  id := "aqa-3.7.3-7.k22"
+  text := "Sympatric speciation is speciation"
+  claim := .rel Rel.isA e_BLN_sympatric_speciation e_BLN_speciation
+  evidence := []
+/-- Sympatric speciation yields a new species -/
+def aqa_3_7_3_7_k23 : Statement where
+  id := "aqa-3.7.3-7.k23"
+  text := "Sympatric speciation yields a new species"
+  claim := .rel Rel.hasOutput e_BLN_sympatric_speciation e_BLN_new_species
+  evidence := []
+/-- Sympatric speciation happens in the same area as the parent population -/
+def aqa_3_7_3_7_k24 : Statement where
+  id := "aqa-3.7.3-7.k24"
+  text := "Sympatric speciation happens in the same area as the parent population"
+  claim := .rel Rel.occursIn e_BLN_sympatric_speciation e_BLN_parent_range
+  evidence := []
+/-- Sympatric speciation involves no geographical barrier -/
+def aqa_3_7_3_7_k25 : Statement where
+  id := "aqa-3.7.3-7.k25"
+  text := "Sympatric speciation involves no geographical barrier"
+  claim := .notRel ⟨.ro, 57, false⟩ e_BLN_sympatric_speciation e_BLN_geographical_barrier
+  evidence := []
+/-- Sympatric speciation needs reproductive separation -/
+def aqa_3_7_3_7_k26 : Statement where
+  id := "aqa-3.7.3-7.k26"
+  text := "Sympatric speciation needs reproductive separation"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_sympatric_speciation e_BLN_reproductive_isolation
+  evidence := []
+/-- Some mutations separate groups reproductively -/
+def aqa_3_7_3_7_k27 : Statement where
+  id := "aqa-3.7.3-7.k27"
+  text := "Some mutations separate groups reproductively"
+  claim := .quant .some (.effect e_BLN_gene_mutation .pos (.phenotype e_BLN_reproductive_isolation))
+  evidence := []
+/-- Polyploidy comes from a mutation in chromosome number -/
+def aqa_3_7_3_7_k28 : Statement where
+  id := "aqa-3.7.3-7.k28"
+  text := "Polyploidy comes from a mutation in chromosome number"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_polyploidy e_BLN_chromosome_number_mutation
+  evidence := []
+/-- Some changes in chromosome number separate groups reproductively -/
+def aqa_3_7_3_7_k29 : Statement where
+  id := "aqa-3.7.3-7.k29"
+  text := "Some changes in chromosome number separate groups reproductively"
+  claim := .quant .some (.effect e_BLN_chromosome_number_mutation .pos (.phenotype e_BLN_reproductive_isolation))
+  evidence := []
+/-- Polyploidy separates the polyploid group reproductively from its parents -/
+def aqa_3_7_3_7_k30 : Statement where
+  id := "aqa-3.7.3-7.k30"
+  text := "Polyploidy separates the polyploid group reproductively from its parents"
+  claim := .effect e_BLN_polyploidy .pos (.phenotype e_BLN_reproductive_isolation)
+  evidence := []
+/-- Polyploidy can lead to sympatric speciation -/
+def aqa_3_7_3_7_k31 : Statement where
+  id := "aqa-3.7.3-7.k31"
+  text := "Polyploidy can lead to sympatric speciation"
+  claim := .quant .some (.effect e_BLN_polyploidy .pos (.process e_BLN_sympatric_speciation))
+  evidence := []
+/-- Differences in courtship separate groups reproductively -/
+def aqa_3_7_3_7_k32 : Statement where
+  id := "aqa-3.7.3-7.k32"
+  text := "Differences in courtship separate groups reproductively"
+  claim := .effect e_BLN_courtship_difference .pos (.phenotype e_BLN_reproductive_isolation)
+  evidence := []
+/-- Differences in courtship can lead to sympatric speciation -/
+def aqa_3_7_3_7_k33 : Statement where
+  id := "aqa-3.7.3-7.k33"
+  text := "Differences in courtship can lead to sympatric speciation"
+  claim := .quant .some (.effect e_BLN_courtship_difference .pos (.process e_BLN_sympatric_speciation))
+  evidence := []
+/-- Different breeding seasons separate groups reproductively -/
+def aqa_3_7_3_7_k34 : Statement where
+  id := "aqa-3.7.3-7.k34"
+  text := "Different breeding seasons separate groups reproductively"
+  claim := .effect e_BLN_breeding_season_difference .pos (.phenotype e_BLN_reproductive_isolation)
+  evidence := []
+/-- Different breeding seasons can lead to sympatric speciation -/
+def aqa_3_7_3_7_k35 : Statement where
+  id := "aqa-3.7.3-7.k35"
+  text := "Different breeding seasons can lead to sympatric speciation"
+  claim := .quant .some (.effect e_BLN_breeding_season_difference .pos (.process e_BLN_sympatric_speciation))
+  evidence := []
+/-- Differences in body shape separate groups reproductively -/
+def aqa_3_7_3_7_k36 : Statement where
+  id := "aqa-3.7.3-7.k36"
+  text := "Differences in body shape separate groups reproductively"
+  claim := .effect e_BLN_body_shape_difference .pos (.phenotype e_BLN_reproductive_isolation)
+  evidence := []
+/-- Differences in body shape can lead to sympatric speciation -/
+def aqa_3_7_3_7_k37 : Statement where
+  id := "aqa-3.7.3-7.k37"
+  text := "Differences in body shape can lead to sympatric speciation"
+  claim := .quant .some (.effect e_BLN_body_shape_difference .pos (.process e_BLN_sympatric_speciation))
+  evidence := []
+/-- Allopatric speciation includes allele frequencies drifting apart in the two populations -/
+def aqa_3_7_3_7_k38 : Statement where
+  id := "aqa-3.7.3-7.k38"
+  text := "Allopatric speciation includes allele frequencies drifting apart in the two populations"
+  claim := .rel Rel.hasPart e_BLN_allopatric_speciation e_BLN_divergent_freq_change
+  evidence := []
+/-- A change in chromosome number is a mutation -/
+def aqa_3_7_3_7_k39 : Statement where
+  id := "aqa-3.7.3-7.k39"
+  text := "A change in chromosome number is a mutation"
+  claim := .rel Rel.isA e_BLN_chromosome_number_mutation e_BLN_mutation
+  evidence := []
+/-- A gene mutation is a mutation -/
+def aqa_3_7_3_7_k40 : Statement where
+  id := "aqa-3.7.3-7.k40"
+  text := "A gene mutation is a mutation"
+  claim := .rel Rel.isA e_BLN_gene_mutation e_BLN_mutation
+  evidence := []
+/-- Some mutations cut a group off reproductively -/
+def aqa_3_7_3_7_k41 : Statement where
+  id := "aqa-3.7.3-7.k41"
+  text := "Some mutations cut a group off reproductively"
+  claim := .quant .some (.effect e_BLN_mutation .pos (.phenotype e_BLN_reproductive_isolation))
+  evidence := []
+/-- A mutation can set off sympatric speciation -/
+def aqa_3_7_3_7_k42 : Statement where
+  id := "aqa-3.7.3-7.k42"
+  text := "A mutation can set off sympatric speciation"
+  claim := .quant .some (.effect e_BLN_mutation .pos (.process e_BLN_sympatric_speciation))
+  evidence := []
+/-- Genetic drift is one kind of change in a population's allele frequencies -/
+def aqa_3_7_3_8_k01 : Statement where
+  id := "aqa-3.7.3-8.k01"
+  text := "Genetic drift is one kind of change in a population's allele frequencies"
+  claim := .rel Rel.isA e_BLN_genetic_drift e_BLN_allele_freq_change
+  evidence := []
+/-- Genetic drift is random -/
+def aqa_3_7_3_8_k02 : Statement where
+  id := "aqa-3.7.3-8.k02"
+  text := "Genetic drift is random"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_genetic_drift e_BLN_random
+  evidence := []
+/-- Drift comes from chance in which individuals live, breed and hand on alleles -/
+def aqa_3_7_3_8_k03 : Statement where
+  id := "aqa-3.7.3-8.k03"
+  text := "Drift comes from chance in which individuals live, breed and hand on alleles"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_genetic_drift e_BLN_chance_breeding
+  evidence := []
+/-- Drift takes place as one generation gives way to the next -/
+def aqa_3_7_3_8_k04 : Statement where
+  id := "aqa-3.7.3-8.k04"
+  text := "Drift takes place as one generation gives way to the next"
+  claim := .rel Rel.happensDuring e_BLN_genetic_drift e_BLN_generation_turnover
+  evidence := []
+/-- Drift happens within a population -/
+def aqa_3_7_3_8_k05 : Statement where
+  id := "aqa-3.7.3-8.k05"
+  text := "Drift happens within a population"
+  claim := .rel Rel.occursIn e_BLN_genetic_drift e_PCO_0000001
+  evidence := []
+/-- The smaller the population, the bigger the swings in allele frequency from drift -/
+def aqa_3_7_3_8_k06 : Statement where
+  id := "aqa-3.7.3-8.k06"
+  text := "The smaller the population, the bigger the swings in allele frequency from drift"
+  claim := .effect e_BLN_population_size .neg (.phenotype e_BLN_drift_change_size)
+  evidence := []
+/-- In a smaller population each individual holds a bigger share of the gene pool -/
+def aqa_3_7_3_8_k08 : Statement where
+  id := "aqa-3.7.3-8.k08"
+  text := "In a smaller population each individual holds a bigger share of the gene pool"
+  claim := .effect e_BLN_population_size .neg (.phenotype e_BLN_individual_allele_share)
+  evidence := []
+/-- The bigger each individual's share of the alleles, the more chance events shift allele frequency -/
+def aqa_3_7_3_8_k09 : Statement where
+  id := "aqa-3.7.3-8.k09"
+  text := "The bigger each individual's share of the alleles, the more chance events shift allele frequency"
+  claim := .effect e_BLN_individual_allele_share .pos (.phenotype e_BLN_drift_change_size)
+  evidence := []
+/-- In a small population drift promotes losing alleles -/
+def aqa_3_7_3_8_k10 : Statement where
+  id := "aqa-3.7.3-8.k10"
+  text := "In a small population drift promotes losing alleles"
+  claim := .effect (e_BLN_genetic_drift.inCtx { taxon := e_BLN_small_population }) .pos (.process e_BLN_allele_loss)
+  evidence := []
+/-- In a small population drift promotes one allele becoming the only one of its gene -/
+def aqa_3_7_3_8_k11 : Statement where
+  id := "aqa-3.7.3-8.k11"
+  text := "In a small population drift promotes one allele becoming the only one of its gene"
+  claim := .effect (e_BLN_genetic_drift.inCtx { taxon := e_BLN_small_population }) .pos (.process e_BLN_allele_fixation)
+  evidence := []
+/-- Losing an allele lowers genetic diversity -/
+def aqa_3_7_3_8_k12 : Statement where
+  id := "aqa-3.7.3-8.k12"
+  text := "Losing an allele lowers genetic diversity"
+  claim := .effect e_BLN_allele_loss .neg (.phenotype e_BLN_genetic_diversity)
+  evidence := []
+/-- Fixing an allele lowers genetic diversity -/
+def aqa_3_7_3_8_k13 : Statement where
+  id := "aqa-3.7.3-8.k13"
+  text := "Fixing an allele lowers genetic diversity"
+  claim := .effect e_BLN_allele_fixation .neg (.phenotype e_BLN_genetic_diversity)
+  evidence := []
+/-- Drift in a small population lowers genetic diversity -/
+def aqa_3_7_3_8_k14 : Statement where
+  id := "aqa-3.7.3-8.k14"
+  text := "Drift in a small population lowers genetic diversity"
+  claim := .effect (e_BLN_genetic_drift.inCtx { taxon := e_BLN_small_population }) .neg (.phenotype e_BLN_genetic_diversity)
+  evidence := []
+/-- Whether an allele helps its carrier makes no difference to drift -/
+def aqa_3_7_3_8_k15 : Statement where
+  id := "aqa-3.7.3-8.k15"
+  text := "Whether an allele helps its carrier makes no difference to drift"
+  claim := .noEffect e_BLN_allele_advantage (.process e_BLN_genetic_drift)
+  evidence := []
+/-- Drift is not natural selection -/
+def aqa_3_7_3_8_k16 : Statement where
+  id := "aqa-3.7.3-8.k16"
+  text := "Drift is not natural selection"
+  claim := .notRel Rel.isA e_BLN_genetic_drift e_BLN_natural_selection
+  evidence := []
+/-- The advantage an allele gives drives natural selection for it -/
+def aqa_3_7_3_8_k17 : Statement where
+  id := "aqa-3.7.3-8.k17"
+  text := "The advantage an allele gives drives natural selection for it"
+  claim := .effect e_BLN_allele_advantage .pos (.process e_BLN_natural_selection)
+  evidence := []
+/-- In a small population drift can move allele frequency more than selection does -/
+def aqa_3_7_3_8_k18 : Statement where
+  id := "aqa-3.7.3-8.k18"
+  text := "In a small population drift can move allele frequency more than selection does"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ (e_BLN_genetic_drift.inCtx { taxon := e_BLN_small_population }) e_BLN_stronger_than_selection)
+  evidence := []
+/-- Drift in a small population can raise the share of an allele that brings no benefit -/
+def aqa_3_7_3_8_k19 : Statement where
+  id := "aqa-3.7.3-8.k19"
+  text := "Drift in a small population can raise the share of an allele that brings no benefit"
+  claim := .quant .some (.effect (e_BLN_genetic_drift.inCtx { taxon := e_BLN_small_population }) .pos (.phenotype e_BLN_neutral_allele_frequency))
+  evidence := []
+/-- In a small population an allele that brings no benefit can be widespread -/
+def aqa_3_7_3_8_k20 : Statement where
+  id := "aqa-3.7.3-8.k20"
+  text := "In a small population an allele that brings no benefit can be widespread"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ (e_BLN_neutral_allele.inCtx { taxon := e_BLN_small_population }) e_BLN_common)
+  evidence := []
+/-- An allele with no advantage is still an allele -/
+def aqa_3_7_3_8_k21 : Statement where
+  id := "aqa-3.7.3-8.k21"
+  text := "An allele with no advantage is still an allele"
+  claim := .rel Rel.isA e_BLN_neutral_allele e_SO_0001023
+  evidence := []
+/-- Each new allele widens the genetic variation of a population -/
+def aqa_3_7_3_9_k01 : Statement where
+  id := "aqa-3.7.3-9.k01"
+  text := "Each new allele widens the genetic variation of a population"
+  claim := .effect e_BLN_new_allele .pos (.phenotype e_BLN_genetic_variation)
+  evidence := []
+/-- In animals meiosis gives rise to gametes -/
+def aqa_3_7_3_9_k02 : Statement where
+  id := "aqa-3.7.3-9.k02"
+  text := "In animals meiosis gives rise to gametes"
+  claim := .rel Rel.hasOutput (e_GO_0051321.inCtx { taxon := e_NCBITaxon_33208 }) e_CL_0000300
+  evidence := []
+/-- Independent assortment of homologues makes gametes differ genetically -/
+def aqa_3_7_3_9_k03 : Statement where
+  id := "aqa-3.7.3-9.k03"
+  text := "Independent assortment of homologues makes gametes differ genetically"
+  claim := .effect e_BLN_independent_segregation .pos (.phenotype e_BLN_gamete_genetic_difference)
+  evidence := []
+/-- Crossing over makes gametes differ genetically -/
+def aqa_3_7_3_9_k04 : Statement where
+  id := "aqa-3.7.3-9.k04"
+  text := "Crossing over makes gametes differ genetically"
+  claim := .effect e_GO_0007131 .pos (.phenotype e_BLN_gamete_genetic_difference)
+  evidence := []
+/-- Diet is an environmental factor -/
+def aqa_3_7_3_9_k05 : Statement where
+  id := "aqa-3.7.3-9.k05"
+  text := "Diet is an environmental factor"
+  claim := .rel Rel.isA e_BLN_diet e_BLN_env_factor
+  evidence := []
+/-- Temperature is an environmental factor -/
+def aqa_3_7_3_9_k06 : Statement where
+  id := "aqa-3.7.3-9.k06"
+  text := "Temperature is an environmental factor"
+  claim := .rel Rel.isA e_BLN_surrounding_temperature e_BLN_env_factor
+  evidence := []
+/-- Light is an environmental factor -/
+def aqa_3_7_3_9_k07 : Statement where
+  id := "aqa-3.7.3-9.k07"
+  text := "Light is an environmental factor"
+  claim := .rel Rel.isA e_BLN_light_level e_BLN_env_factor
+  evidence := []
+/-- Some environmental factors raise the expression of genes -/
+def aqa_3_7_3_9_k08 : Statement where
+  id := "aqa-3.7.3-9.k08"
+  text := "Some environmental factors raise the expression of genes"
+  claim := .quant .some (.effect e_BLN_env_factor .pos (.process e_GO_0010467))
+  evidence := []
+/-- Organisms with one genotype can still differ in phenotype -/
+def aqa_3_7_3_9_k09 : Statement where
+  id := "aqa-3.7.3-9.k09"
+  text := "Organisms with one genotype can still differ in phenotype"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_BLN_identical_genotype_group e_BLN_phenotypic_variation)
+  evidence := []
+/-- Such a characteristic depends on genes -/
+def aqa_3_7_3_9_k10 : Statement where
+  id := "aqa-3.7.3-9.k10"
+  text := "Such a characteristic depends on genes"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_polygenic_character e_SO_0000704
+  evidence := []
+/-- Such a characteristic depends on the environment -/
+def aqa_3_7_3_9_k11 : Statement where
+  id := "aqa-3.7.3-9.k11"
+  text := "Such a characteristic depends on the environment"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_polygenic_character e_ENVO_01000254
+  evidence := []
+/-- A trait set by many genes and the environment varies continuously -/
+def aqa_3_7_3_9_k12 : Statement where
+  id := "aqa-3.7.3-9.k12"
+  text := "A trait set by many genes and the environment varies continuously"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_polygenic_character e_BLN_continuous_variation
+  evidence := []
+/-- Bigger populations have more breeding individuals -/
+def aqa_3_7_3_10_k01 : Statement where
+  id := "aqa-3.7.3-10.k01"
+  text := "Bigger populations have more breeding individuals"
+  claim := .effect e_BLN_population_size .pos (.phenotype e_BLN_breeder_number)
+  evidence := []
+/-- The alleles handed on are a sample of the gene pool -/
+def aqa_3_7_3_10_k02 : Statement where
+  id := "aqa-3.7.3-10.k02"
+  text := "The alleles handed on are a sample of the gene pool"
+  claim := .rel Rel.isA e_BLN_passed_alleles e_BLN_gene_pool_sample
+  evidence := []
+/-- Which alleles get handed on is a matter of chance -/
+def aqa_3_7_3_10_k03 : Statement where
+  id := "aqa-3.7.3-10.k03"
+  text := "Which alleles get handed on is a matter of chance"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_passed_alleles e_BLN_random
+  evidence := []
+/-- Fewer breeders hand on fewer alleles -/
+def aqa_3_7_3_10_k04 : Statement where
+  id := "aqa-3.7.3-10.k04"
+  text := "Fewer breeders hand on fewer alleles"
+  claim := .effect e_BLN_breeder_number .pos (.phenotype e_BLN_passed_sample_size)
+  evidence := []
+/-- A smaller sample of alleles means bigger chance swings -/
+def aqa_3_7_3_10_k05 : Statement where
+  id := "aqa-3.7.3-10.k05"
+  text := "A smaller sample of alleles means bigger chance swings"
+  claim := .effect e_BLN_passed_sample_size .neg (.phenotype e_BLN_drift_change_size)
+  evidence := []
+/-- In a small population a few chance deaths shift allele frequencies -/
+def aqa_3_7_3_10_k06 : Statement where
+  id := "aqa-3.7.3-10.k06"
+  text := "In a small population a few chance deaths shift allele frequencies"
+  claim := .effect (e_BLN_chance_individual_loss.inCtx { taxon := e_BLN_small_population }) .pos (.process e_BLN_allele_freq_change)
+  evidence := []
+/-- In a large population drift usually shifts allele frequency only slightly -/
+def aqa_3_7_3_10_k08 : Statement where
+  id := "aqa-3.7.3-10.k08"
+  text := "In a large population drift usually shifts allele frequency only slightly"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ (e_BLN_genetic_drift.inCtx { taxon := e_BLN_large_population }) e_BLN_slight_freq_change)
+  evidence := []
+/-- The bigger the population, the more chance gains and losses offset -/
+def aqa_3_7_3_10_k09 : Statement where
+  id := "aqa-3.7.3-10.k09"
+  text := "The bigger the population, the more chance gains and losses offset"
+  claim := .effect e_BLN_population_size .pos (.process e_BLN_chance_cancelling)
+  evidence := []
+/-- Offsetting keeps drift's change in allele frequency small -/
+def aqa_3_7_3_10_k10 : Statement where
+  id := "aqa-3.7.3-10.k10"
+  text := "Offsetting keeps drift's change in allele frequency small"
+  claim := .effect e_BLN_chance_cancelling .neg (.phenotype e_BLN_drift_change_size)
+  evidence := []
+/-- Bigger populations take more generations to lose or fix an allele by drift -/
+def aqa_3_7_3_10_k11 : Statement where
+  id := "aqa-3.7.3-10.k11"
+  text := "Bigger populations take more generations to lose or fix an allele by drift"
+  claim := .effect e_BLN_population_size .pos (.phenotype e_BLN_drift_fixation_time)
+  evidence := []
+/-- Most alleles in a large population persist for many generations -/
+def aqa_3_7_3_10_k12 : Statement where
+  id := "aqa-3.7.3-10.k12"
+  text := "Most alleles in a large population persist for many generations"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ (e_SO_0001023.inCtx { taxon := e_BLN_large_population }) e_BLN_persistent)
+  evidence := []
+/-- In a large population selection usually moves allele frequency more than drift -/
+def aqa_3_7_3_10_k13 : Statement where
+  id := "aqa-3.7.3-10.k13"
+  text := "In a large population selection usually moves allele frequency more than drift"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ (e_BLN_natural_selection.inCtx { taxon := e_BLN_large_population }) e_BLN_stronger_than_drift)
+  evidence := []
+/-- In a small population chance can remove an allele in a handful of generations -/
+def aqa_3_7_3_10_k14 : Statement where
+  id := "aqa-3.7.3-10.k14"
+  text := "In a small population chance can remove an allele in a handful of generations"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ (e_BLN_allele_loss.inCtx { taxon := e_BLN_small_population }) e_BLN_few_generations)
+  evidence := []
+/-- In a small population chance can fix an allele in a handful of generations -/
+def aqa_3_7_3_10_k15 : Statement where
+  id := "aqa-3.7.3-10.k15"
+  text := "In a small population chance can fix an allele in a handful of generations"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ (e_BLN_allele_fixation.inCtx { taxon := e_BLN_small_population }) e_BLN_few_generations)
+  evidence := []
+/-- In a small population drift usually moves allele frequency a lot each generation -/
+def aqa_3_7_3_8_k22 : Statement where
+  id := "aqa-3.7.3-8.k22"
+  text := "In a small population drift usually moves allele frequency a lot each generation"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ (e_BLN_genetic_drift.inCtx { taxon := e_BLN_small_population }) e_BLN_large_freq_change)
+  evidence := []
+/-- In a small population, losing a few individuals by chance usually shifts allele frequency a lot -/
+def aqa_3_7_3_10_k16 : Statement where
+  id := "aqa-3.7.3-10.k16"
+  text := "In a small population, losing a few individuals by chance usually shifts allele frequency a lot"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ (e_BLN_chance_individual_loss.inCtx { taxon := e_BLN_small_population }) e_BLN_large_freq_change)
+  evidence := []
+/-- Bigger populations hand on more alleles to the next generation -/
+def aqa_3_7_3_10_k17 : Statement where
+  id := "aqa-3.7.3-10.k17"
+  text := "Bigger populations hand on more alleles to the next generation"
+  claim := .effect e_BLN_population_size .pos (.phenotype e_BLN_passed_sample_size)
+  evidence := []
+/-- Members of most populations differ in phenotype -/
+def aqa_3_7_3_11_k01 : Statement where
+  id := "aqa-3.7.3-11.k01"
+  text := "Members of most populations differ in phenotype"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_PCO_0000001 e_BLN_phenotypic_variation)
+  evidence := []
+/-- Mutation adds to differences in phenotype -/
+def aqa_3_7_3_11_k02 : Statement where
+  id := "aqa-3.7.3-11.k02"
+  text := "Mutation adds to differences in phenotype"
+  claim := .effect e_BLN_gene_mutation .pos (.phenotype e_BLN_phenotypic_variation)
+  evidence := []
+/-- Meiosis adds to differences in phenotype -/
+def aqa_3_7_3_11_k03 : Statement where
+  id := "aqa-3.7.3-11.k03"
+  text := "Meiosis adds to differences in phenotype"
+  claim := .effect e_GO_0051321 .pos (.phenotype e_BLN_phenotypic_variation)
+  evidence := []
+/-- Random fusion of gametes adds to differences in phenotype -/
+def aqa_3_7_3_11_k04 : Statement where
+  id := "aqa-3.7.3-11.k04"
+  text := "Random fusion of gametes adds to differences in phenotype"
+  claim := .effect (e_GO_0009566.refine ⟨.ro, 53, false⟩ e_BLN_random) .pos (.phenotype e_BLN_phenotypic_variation)
+  evidence := []
+/-- A change in surroundings usually brings a new selection pressure -/
+def aqa_3_7_3_11_k05 : Statement where
+  id := "aqa-3.7.3-11.k05"
+  text := "A change in surroundings usually brings a new selection pressure"
+  claim := .quant .most (.effect e_BLN_environmental_change .pos (.process e_BLN_selection_pressure))
+  evidence := []
+/-- Selection favours individuals whose phenotype suits the environment -/
+def aqa_3_7_3_11_k06 : Statement where
+  id := "aqa-3.7.3-11.k06"
+  text := "Selection favours individuals whose phenotype suits the environment"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_suited_individual e_BLN_selective_advantage
+  evidence := []
+/-- Selection pressure makes advantageous phenotypes commoner -/
+def aqa_3_7_3_11_k07 : Statement where
+  id := "aqa-3.7.3-11.k07"
+  text := "Selection pressure makes advantageous phenotypes commoner"
+  claim := .effect e_BLN_selection_pressure .pos (.phenotype e_BLN_adv_phenotype_frequency)
+  evidence := []
+/-- A phenotype suited to the surroundings raises the chance of survival -/
+def aqa_3_7_3_11_k08 : Statement where
+  id := "aqa-3.7.3-11.k08"
+  text := "A phenotype suited to the surroundings raises the chance of survival"
+  claim := .effect e_BLN_suited_phenotype .pos (.phenotype e_BLN_survival)
+  evidence := []
+/-- A phenotype suited to the surroundings raises reproductive success -/
+def aqa_3_7_3_11_k09 : Statement where
+  id := "aqa-3.7.3-11.k09"
+  text := "A phenotype suited to the surroundings raises reproductive success"
+  claim := .effect e_BLN_suited_phenotype .pos (.phenotype e_BLN_reproductive_success)
+  evidence := []
+/-- An allele giving a well-suited phenotype raises its carrier's survival -/
+def aqa_3_7_3_11_k10 : Statement where
+  id := "aqa-3.7.3-11.k10"
+  text := "An allele giving a well-suited phenotype raises its carrier's survival"
+  claim := .effect (e_SO_0001023.refine ⟨.ro, 2508, false⟩ e_BLN_suited_phenotype) .pos (.phenotype e_BLN_survival)
+  evidence := []
+/-- An allele giving a well-suited phenotype raises its carrier's reproduction -/
+def aqa_3_7_3_11_k11 : Statement where
+  id := "aqa-3.7.3-11.k11"
+  text := "An allele giving a well-suited phenotype raises its carrier's reproduction"
+  claim := .effect (e_SO_0001023.refine ⟨.ro, 2508, false⟩ e_BLN_suited_phenotype) .pos (.phenotype e_BLN_reproductive_success)
+  evidence := []
+/-- Reproducing more passes more of the well-suited alleles to offspring -/
+def aqa_3_7_3_11_k12 : Statement where
+  id := "aqa-3.7.3-11.k12"
+  text := "Reproducing more passes more of the well-suited alleles to offspring"
+  claim := .effect e_BLN_reproductive_success .pos (.process (e_BLN_allele_inheritance.refine ⟨.ro, 57, false⟩ (e_SO_0001023.refine ⟨.ro, 2508, false⟩ e_BLN_suited_phenotype)))
+  evidence := []
+/-- Natural selection makes advantageous phenotypes commoner -/
+def aqa_3_7_3_11_k13 : Statement where
+  id := "aqa-3.7.3-11.k13"
+  text := "Natural selection makes advantageous phenotypes commoner"
+  claim := .effect e_BLN_natural_selection .pos (.phenotype e_BLN_adv_phenotype_frequency)
+  evidence := []
+/-- The more generations pass, the commoner advantageous phenotypes usually become -/
+def aqa_3_7_3_11_k14 : Statement where
+  id := "aqa-3.7.3-11.k14"
+  text := "The more generations pass, the commoner advantageous phenotypes usually become"
+  claim := .quant .most (.effect e_BLN_generations .pos (.phenotype e_BLN_adv_phenotype_frequency))
+  evidence := []
+/-- Reproductively separated populations exchange no genes -/
+def aqa_3_7_3_11_k15 : Statement where
+  id := "aqa-3.7.3-11.k15"
+  text := "Reproductively separated populations exchange no genes"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_reproductive_isolation e_BLN_no_gene_flow
+  evidence := []
+/-- Reproductive separation cuts gene flow -/
+def aqa_3_7_3_11_k16 : Statement where
+  id := "aqa-3.7.3-11.k16"
+  text := "Reproductive separation cuts gene flow"
+  claim := .effect e_BLN_reproductive_isolation .neg (.process e_BLN_gene_flow)
+  evidence := []
+/-- A physical barrier can keep two populations apart reproductively -/
+def aqa_3_7_3_11_k17 : Statement where
+  id := "aqa-3.7.3-11.k17"
+  text := "A physical barrier can keep two populations apart reproductively"
+  claim := .effect e_BLN_geographical_barrier .pos (.phenotype e_BLN_reproductive_isolation)
+  evidence := []
+/-- A mutation that stops mating separates populations reproductively -/
+def aqa_3_7_3_11_k18 : Statement where
+  id := "aqa-3.7.3-11.k18"
+  text := "A mutation that stops mating separates populations reproductively"
+  claim := .effect e_BLN_mating_block_mutation .pos (.phenotype e_BLN_reproductive_isolation)
+  evidence := []
+/-- A behaviour change that stops mating separates populations reproductively -/
+def aqa_3_7_3_11_k19 : Statement where
+  id := "aqa-3.7.3-11.k19"
+  text := "A behaviour change that stops mating separates populations reproductively"
+  claim := .effect e_BLN_mating_block_behaviour .pos (.phenotype e_BLN_reproductive_isolation)
+  evidence := []
+/-- Such a mutation stops mating -/
+def aqa_3_7_3_11_k20 : Statement where
+  id := "aqa-3.7.3-11.k20"
+  text := "Such a mutation stops mating"
+  claim := .effect e_BLN_mating_block_mutation .neg (.process e_GO_0007618)
+  evidence := []
+/-- Such a behaviour change stops mating -/
+def aqa_3_7_3_11_k21 : Statement where
+  id := "aqa-3.7.3-11.k21"
+  text := "Such a behaviour change stops mating"
+  claim := .effect e_BLN_mating_block_behaviour .neg (.process e_GO_0007618)
+  evidence := []
+/-- Separated populations are reproductively isolated -/
+def aqa_3_7_3_11_k22 : Statement where
+  id := "aqa-3.7.3-11.k22"
+  text := "Separated populations are reproductively isolated"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_isolated_populations e_BLN_reproductive_isolation
+  evidence := []
+/-- Separated populations exchange no genes -/
+def aqa_3_7_3_11_k23 : Statement where
+  id := "aqa-3.7.3-11.k23"
+  text := "Separated populations exchange no genes"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_isolated_populations e_BLN_no_gene_flow
+  evidence := []
+/-- Separated populations usually meet different selection pressures -/
+def aqa_3_7_3_11_k24 : Statement where
+  id := "aqa-3.7.3-11.k24"
+  text := "Separated populations usually meet different selection pressures"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_isolated_populations e_BLN_selection_pressure_difference)
+  evidence := []
+/-- Each separated population gets its own mutations -/
+def aqa_3_7_3_11_k25 : Statement where
+  id := "aqa-3.7.3-11.k25"
+  text := "Each separated population gets its own mutations"
+  claim := .rel ⟨.ro, 56, false⟩ e_BLN_isolated_populations e_BLN_separate_mutations
+  evidence := []
+/-- Separated populations undergo genetic drift -/
+def aqa_3_7_3_11_k26 : Statement where
+  id := "aqa-3.7.3-11.k26"
+  text := "Separated populations undergo genetic drift"
+  claim := .rel ⟨.ro, 56, false⟩ e_BLN_isolated_populations e_BLN_genetic_drift
+  evidence := []
+/-- Different selection pressures make allele frequencies diverge -/
+def aqa_3_7_3_11_k27 : Statement where
+  id := "aqa-3.7.3-11.k27"
+  text := "Different selection pressures make allele frequencies diverge"
+  claim := .effect e_BLN_selection_pressure_difference .pos (.phenotype e_BLN_allele_freq_difference)
+  evidence := []
+/-- Different mutations make allele frequencies diverge -/
+def aqa_3_7_3_11_k28 : Statement where
+  id := "aqa-3.7.3-11.k28"
+  text := "Different mutations make allele frequencies diverge"
+  claim := .effect e_BLN_separate_mutations .pos (.phenotype e_BLN_allele_freq_difference)
+  evidence := []
+/-- Drift in separated populations makes allele frequencies diverge -/
+def aqa_3_7_3_11_k29 : Statement where
+  id := "aqa-3.7.3-11.k29"
+  text := "Drift in separated populations makes allele frequencies diverge"
+  claim := .effect (e_BLN_genetic_drift.refine ⟨.ro, 57, false⟩ e_BLN_isolated_populations) .pos (.phenotype e_BLN_allele_freq_difference)
+  evidence := []
+/-- Different selection pressures make phenotypes diverge -/
+def aqa_3_7_3_11_k30 : Statement where
+  id := "aqa-3.7.3-11.k30"
+  text := "Different selection pressures make phenotypes diverge"
+  claim := .effect e_BLN_selection_pressure_difference .pos (.phenotype e_BLN_phenotype_difference)
+  evidence := []
+/-- Diverging allele frequencies make phenotypes diverge -/
+def aqa_3_7_3_11_k31 : Statement where
+  id := "aqa-3.7.3-11.k31"
+  text := "Diverging allele frequencies make phenotypes diverge"
+  claim := .effect e_BLN_allele_freq_difference .pos (.phenotype e_BLN_phenotype_difference)
+  evidence := []
+/-- Enough genetic difference stops interbreeding with fertile results -/
+def aqa_3_7_3_11_k32 : Statement where
+  id := "aqa-3.7.3-11.k32"
+  text := "Enough genetic difference stops interbreeding with fertile results"
+  claim := .effect e_BLN_allele_freq_difference .pos (.phenotype e_BLN_reproductive_incompatibility)
+  evidence := []
+/-- Separated populations that can no longer interbreed to give fertile young are separate species -/
+def aqa_3_7_3_11_k33 : Statement where
+  id := "aqa-3.7.3-11.k33"
+  text := "Separated populations that can no longer interbreed to give fertile young are separate species"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_isolated_populations.refine ⟨.ro, 53, false⟩ e_BLN_reproductive_incompatibility) e_BLN_separate_species
+  evidence := []
+/-- Diverging allele frequencies lead to speciation once interbreeding fails -/
+def aqa_3_7_3_11_k34 : Statement where
+  id := "aqa-3.7.3-11.k34"
+  text := "Diverging allele frequencies lead to speciation once interbreeding fails"
+  claim := .mediatedBy e_BLN_allele_freq_difference .pos (.process e_BLN_speciation) (.phenotype e_BLN_reproductive_incompatibility)
+  evidence := []
+/-- Evolution means allele frequencies in a population shifting over time -/
+def aqa_3_7_3_12_k01 : Statement where
+  id := "aqa-3.7.3-12.k01"
+  text := "Evolution means allele frequencies in a population shifting over time"
+  claim := .rel Rel.isA e_BLN_evolution e_BLN_allele_freq_change_time
+  evidence := []
+/-- A shift in allele frequencies over time is a shift in allele frequencies -/
+def aqa_3_7_3_12_k02 : Statement where
+  id := "aqa-3.7.3-12.k02"
+  text := "A shift in allele frequencies over time is a shift in allele frequencies"
+  claim := .rel Rel.isA e_BLN_allele_freq_change_time e_BLN_allele_freq_change
+  evidence := []
+/-- New alleles add genetic variation -/
+def aqa_3_7_3_12_k03 : Statement where
+  id := "aqa-3.7.3-12.k03"
+  text := "New alleles add genetic variation"
+  claim := .effect e_BLN_new_allele .pos (.phenotype e_BLN_genetic_variation)
+  evidence := []
+/-- Natural selection needs genetic variation to act on -/
+def aqa_3_7_3_12_k04 : Statement where
+  id := "aqa-3.7.3-12.k04"
+  text := "Natural selection needs genetic variation to act on"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_natural_selection e_BLN_genetic_variation
+  evidence := []
+/-- Genetic drift needs genetic variation to act on -/
+def aqa_3_7_3_12_k05 : Statement where
+  id := "aqa-3.7.3-12.k05"
+  text := "Genetic drift needs genetic variation to act on"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_genetic_drift e_BLN_genetic_variation
+  evidence := []
+/-- Natural selection acts on genetic variation -/
+def aqa_3_7_3_12_k06 : Statement where
+  id := "aqa-3.7.3-12.k06"
+  text := "Natural selection acts on genetic variation"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_natural_selection e_BLN_genetic_variation
+  evidence := []
+/-- Genetic drift acts on genetic variation -/
+def aqa_3_7_3_12_k07 : Statement where
+  id := "aqa-3.7.3-12.k07"
+  text := "Genetic drift acts on genetic variation"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_genetic_drift e_BLN_genetic_variation
+  evidence := []
+/-- Genetic drift acts on alleles -/
+def aqa_3_7_3_12_k08 : Statement where
+  id := "aqa-3.7.3-12.k08"
+  text := "Genetic drift acts on alleles"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_genetic_drift e_SO_0001023
+  evidence := []
+/-- Natural selection shifts allele frequencies -/
+def aqa_3_7_3_12_k09 : Statement where
+  id := "aqa-3.7.3-12.k09"
+  text := "Natural selection shifts allele frequencies"
+  claim := .effect e_BLN_natural_selection .pos (.process e_BLN_allele_freq_change)
+  evidence := []
+/-- Drift shifts allele frequencies -/
+def aqa_3_7_3_12_k10 : Statement where
+  id := "aqa-3.7.3-12.k10"
+  text := "Drift shifts allele frequencies"
+  claim := .effect e_BLN_genetic_drift .pos (.process e_BLN_allele_freq_change)
+  evidence := []
+/-- Over more generations of selection a population usually fits its surroundings better -/
+def aqa_3_7_3_12_k11 : Statement where
+  id := "aqa-3.7.3-12.k11"
+  text := "Over more generations of selection a population usually fits its surroundings better"
+  claim := .quant .most (.effect e_BLN_generations .pos (.phenotype e_BLN_environmental_fit))
+  evidence := []
+/-- Selection pressure is set by the environment -/
+def aqa_3_7_3_12_k12 : Statement where
+  id := "aqa-3.7.3-12.k12"
+  text := "Selection pressure is set by the environment"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_selection_pressure e_ENVO_01000254
+  evidence := []
+/-- Different surroundings give different selection pressures -/
+def aqa_3_7_3_12_k13 : Statement where
+  id := "aqa-3.7.3-12.k13"
+  text := "Different surroundings give different selection pressures"
+  claim := .effect e_BLN_env_difference .pos (.phenotype e_BLN_selection_pressure_difference)
+  evidence := []
+/-- Different surroundings make two populations' gene pools diverge -/
+def aqa_3_7_3_12_k15 : Statement where
+  id := "aqa-3.7.3-12.k15"
+  text := "Different surroundings make two populations' gene pools diverge"
+  claim := .effect e_BLN_env_difference .pos (.process e_BLN_gene_pool_divergence)
+  evidence := []
+/-- Different selection pressures make gene pools diverge -/
+def aqa_3_7_3_12_k16 : Statement where
+  id := "aqa-3.7.3-12.k16"
+  text := "Different selection pressures make gene pools diverge"
+  claim := .effect e_BLN_selection_pressure_difference .pos (.process e_BLN_gene_pool_divergence)
+  evidence := []
+/-- Reproductive separation promotes speciation -/
+def aqa_3_7_3_12_k17 : Statement where
+  id := "aqa-3.7.3-12.k17"
+  text := "Reproductive separation promotes speciation"
+  claim := .effect e_BLN_reproductive_isolation .pos (.process e_BLN_speciation)
+  evidence := []
+/-- Speciation needs reproductive separation -/
+def aqa_3_7_3_12_k18 : Statement where
+  id := "aqa-3.7.3-12.k18"
+  text := "Speciation needs reproductive separation"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_speciation e_BLN_reproductive_isolation
+  evidence := []
+/-- Speciation repeated over millions of years is speciation -/
+def aqa_3_7_3_12_k19 : Statement where
+  id := "aqa-3.7.3-12.k19"
+  text := "Speciation repeated over millions of years is speciation"
+  claim := .rel Rel.isA e_BLN_repeated_speciation e_BLN_speciation
+  evidence := []
+/-- Each speciation adds to the number of species -/
+def aqa_3_7_3_12_k20 : Statement where
+  id := "aqa-3.7.3-12.k20"
+  text := "Each speciation adds to the number of species"
+  claim := .effect e_BLN_speciation .pos (.phenotype e_BLN_species_count)
+  evidence := []
+/-- Speciation repeated over ages multiplies the number of species -/
+def aqa_3_7_3_12_k21 : Statement where
+  id := "aqa-3.7.3-12.k21"
+  text := "Speciation repeated over ages multiplies the number of species"
+  claim := .effect e_BLN_repeated_speciation .pos (.phenotype e_BLN_species_count)
+  evidence := []
+/-- Speciation repeated over ages builds the variety of life -/
+def aqa_3_7_3_12_k22 : Statement where
+  id := "aqa-3.7.3-12.k22"
+  text := "Speciation repeated over ages builds the variety of life"
+  claim := .effect e_BLN_repeated_speciation .pos (.phenotype e_BLN_biodiversity)
+  evidence := []
+/-- Every species descends from an ancestor shared with other species -/
+def aqa_3_7_3_12_k23 : Statement where
+  id := "aqa-3.7.3-12.k23"
+  text := "Every species descends from an ancestor shared with other species"
+  claim := .rel ⟨.ro, 1000, false⟩ e_BLN_species e_BLN_common_ancestor
+  evidence := []
+/-- A shared ancestor was itself a species -/
+def aqa_3_7_3_12_k24 : Statement where
+  id := "aqa-3.7.3-12.k24"
+  text := "A shared ancestor was itself a species"
+  claim := .rel Rel.isA e_BLN_common_ancestor e_BLN_species
+  evidence := []
+/-- Different surroundings make two populations adapt differently -/
+def aqa_3_7_3_12_k25 : Statement where
+  id := "aqa-3.7.3-12.k25"
+  text := "Different surroundings make two populations adapt differently"
+  claim := .effect e_BLN_env_difference .pos (.phenotype e_BLN_adaptation_difference)
+  evidence := []
+/-- Different surroundings make two populations diverge in phenotype -/
+def aqa_3_7_3_12_k26 : Statement where
+  id := "aqa-3.7.3-12.k26"
+  text := "Different surroundings make two populations diverge in phenotype"
+  claim := .effect e_BLN_env_difference .pos (.phenotype e_BLN_phenotype_difference)
+  evidence := []
+/-- Repeated speciation has happened across many environments -/
+def aqa_3_7_3_12_k27 : Statement where
+  id := "aqa-3.7.3-12.k27"
+  text := "Repeated speciation has happened across many environments"
+  claim := .rel Rel.occursIn e_BLN_repeated_speciation e_BLN_many_environments
+  evidence := []
+/-- Once populations stop interbreeding their allele frequencies drift apart -/
+def aqa_3_7_3_11_k35 : Statement where
+  id := "aqa-3.7.3-11.k35"
+  text := "Once populations stop interbreeding their allele frequencies drift apart"
+  claim := .effect e_BLN_reproductive_isolation .pos (.phenotype e_BLN_allele_freq_difference)
+  evidence := []
+/-- Each round of splitting starts from an ancestral species -/
+def aqa_3_7_3_12_k28 : Statement where
+  id := "aqa-3.7.3-12.k28"
+  text := "Each round of splitting starts from an ancestral species"
+  claim := .rel Rel.hasInput e_BLN_repeated_speciation e_BLN_common_ancestor
+  evidence := []
+/-- Succession means the set of species in a community changes over time -/
+def aqa_3_7_4_6_k01 : Statement where
+  id := "aqa-3.7.4-6.k01"
+  text := "Succession means the set of species in a community changes over time"
+  claim := .rel Rel.isA e_ENVO_01001824 e_BLN_species_turnover
+  evidence := []
+/-- Primary succession is a kind of succession -/
+def aqa_3_7_4_6_k02 : Statement where
+  id := "aqa-3.7.4-6.k02"
+  text := "Primary succession is a kind of succession"
+  claim := .rel Rel.isA e_BLN_primary_succession e_ENVO_01001824
+  evidence := []
+/-- Primary succession has a first stage -/
+def aqa_3_7_4_6_k03 : Statement where
+  id := "aqa-3.7.4-6.k03"
+  text := "Primary succession has a first stage"
+  claim := .rel Rel.partOf e_BLN_primary_first_stage e_BLN_primary_succession
+  evidence := []
+/-- Primary succession starts on freshly exposed ground -/
+def aqa_3_7_4_6_k04 : Statement where
+  id := "aqa-3.7.4-6.k04"
+  text := "Primary succession starts on freshly exposed ground"
+  claim := .rel Rel.occursIn e_BLN_primary_first_stage e_BLN_newly_exposed_ground
+  evidence := []
+/-- Freshly exposed ground lacks soil -/
+def aqa_3_7_4_6_k05 : Statement where
+  id := "aqa-3.7.4-6.k05"
+  text := "Freshly exposed ground lacks soil"
+  claim := .notRel Rel.hasPart e_BLN_newly_exposed_ground e_ENVO_00001998
+  evidence := []
+/-- Freshly exposed ground can be bare rock -/
+def aqa_3_7_4_6_k06 : Statement where
+  id := "aqa-3.7.4-6.k06"
+  text := "Freshly exposed ground can be bare rock"
+  claim := .quant .some (.rel Rel.isA e_BLN_newly_exposed_ground e_BLN_bare_rock)
+  evidence := []
+/-- Freshly exposed ground can be a sand dune -/
+def aqa_3_7_4_6_k07 : Statement where
+  id := "aqa-3.7.4-6.k07"
+  text := "Freshly exposed ground can be a sand dune"
+  claim := .quant .some (.rel Rel.isA e_BLN_newly_exposed_ground e_BLN_sand_dune)
+  evidence := []
+/-- Conditions on freshly exposed ground are harsh -/
+def aqa_3_7_4_6_k08 : Statement where
+  id := "aqa-3.7.4-6.k08"
+  text := "Conditions on freshly exposed ground are harsh"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_newly_exposed_ground e_BLN_harsh_conditions
+  evidence := []
+/-- In the first stage pioneer species colonise -/
+def aqa_3_7_4_6_k09 : Statement where
+  id := "aqa-3.7.4-6.k09"
+  text := "In the first stage pioneer species colonise"
+  claim := .rel Rel.hasPart e_BLN_primary_first_stage (e_BLN_colonisation.refine ⟨.ro, 57, false⟩ e_BLN_pioneer_species)
+  evidence := []
+/-- Lichens are one kind of pioneer -/
+def aqa_3_7_4_6_k10 : Statement where
+  id := "aqa-3.7.4-6.k10"
+  text := "Lichens are one kind of pioneer"
+  claim := .quant .some (.rel Rel.isA e_BLN_pioneer_species e_BLN_lichen)
+  evidence := []
+/-- Pioneers usually cope with little water -/
+def aqa_3_7_4_6_k11 : Statement where
+  id := "aqa-3.7.4-6.k11"
+  text := "Pioneers usually cope with little water"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_pioneer_species e_BLN_adapt_low_water)
+  evidence := []
+/-- Pioneers cope with scarce nutrients -/
+def aqa_3_7_4_6_k12 : Statement where
+  id := "aqa-3.7.4-6.k12"
+  text := "Pioneers cope with scarce nutrients"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_pioneer_species e_BLN_adapt_low_nutrients
+  evidence := []
+/-- Pioneers usually cope with very hot or cold conditions -/
+def aqa_3_7_4_6_k13 : Statement where
+  id := "aqa-3.7.4-6.k13"
+  text := "Pioneers usually cope with very hot or cold conditions"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_pioneer_species e_BLN_adapt_extreme_temp)
+  evidence := []
+/-- Dead pioneers rot down into a thin soil -/
+def aqa_3_7_4_6_k14 : Statement where
+  id := "aqa-3.7.4-6.k14"
+  text := "Dead pioneers rot down into a thin soil"
+  claim := .rel Rel.hasOutput e_BLN_pioneer_decomposition e_BLN_thin_soil
+  evidence := []
+/-- That thin layer is soil -/
+def aqa_3_7_4_6_k15 : Statement where
+  id := "aqa-3.7.4-6.k15"
+  text := "That thin layer is soil"
+  claim := .rel Rel.isA e_BLN_thin_soil e_ENVO_00001998
+  evidence := []
+/-- Rotting pioneers yield humus -/
+def aqa_3_7_4_6_k16 : Statement where
+  id := "aqa-3.7.4-6.k16"
+  text := "Rotting pioneers yield humus"
+  claim := .rel Rel.hasOutput e_BLN_pioneer_decomposition e_BLN_humus
+  evidence := []
+/-- The thin soil contains humus -/
+def aqa_3_7_4_6_k17 : Statement where
+  id := "aqa-3.7.4-6.k17"
+  text := "The thin soil contains humus"
+  claim := .rel Rel.hasPart e_BLN_thin_soil e_BLN_humus
+  evidence := []
+/-- Humus helps soil hold water -/
+def aqa_3_7_4_6_k18 : Statement where
+  id := "aqa-3.7.4-6.k18"
+  text := "Humus helps soil hold water"
+  claim := .effect e_BLN_humus .pos (.amount (e_CHEBI_15377.refine Rel.locatedIn e_ENVO_00001998))
+  evidence := []
+/-- Humus helps soil hold mineral nutrients -/
+def aqa_3_7_4_6_k19 : Statement where
+  id := "aqa-3.7.4-6.k19"
+  text := "Humus helps soil hold mineral nutrients"
+  claim := .effect e_BLN_humus .pos (.amount (e_BLN_mineral_nutrients.refine Rel.locatedIn e_ENVO_00001998))
+  evidence := []
+/-- Biodiversity usually rises during succession -/
+def aqa_3_7_4_6_k20 : Statement where
+  id := "aqa-3.7.4-6.k20"
+  text := "Biodiversity usually rises during succession"
+  claim := .quant .most (.effect e_ENVO_01001824 .pos (.phenotype e_BLN_biodiversity))
+  evidence := []
+/-- Biomass usually rises during succession -/
+def aqa_3_7_4_6_k21 : Statement where
+  id := "aqa-3.7.4-6.k21"
+  text := "Biomass usually rises during succession"
+  claim := .quant .most (.effect e_ENVO_01001824 .pos (.amount e_BLN_biomass))
+  evidence := []
+/-- Soil usually gets deeper during succession -/
+def aqa_3_7_4_6_k22 : Statement where
+  id := "aqa-3.7.4-6.k22"
+  text := "Soil usually gets deeper during succession"
+  claim := .quant .most (.effect e_ENVO_01001824 .pos (.phenotype e_BLN_soil_depth))
+  evidence := []
+/-- Succession has a final stage -/
+def aqa_3_7_4_6_k23 : Statement where
+  id := "aqa-3.7.4-6.k23"
+  text := "Succession has a final stage"
+  claim := .rel Rel.partOf e_BLN_succession_final_stage e_ENVO_01001824
+  evidence := []
+/-- The final stage is a climax community -/
+def aqa_3_7_4_6_k24 : Statement where
+  id := "aqa-3.7.4-6.k24"
+  text := "The final stage is a climax community"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_succession_final_stage e_BLN_climax_community
+  evidence := []
+/-- A climax community is a community -/
+def aqa_3_7_4_6_k25 : Statement where
+  id := "aqa-3.7.4-6.k25"
+  text := "A climax community is a community"
+  claim := .rel Rel.isA e_BLN_climax_community e_PCO_0000002
+  evidence := []
+/-- A climax community keeps the same species -/
+def aqa_3_7_4_6_k26 : Statement where
+  id := "aqa-3.7.4-6.k26"
+  text := "A climax community keeps the same species"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_climax_community e_BLN_composition_stability
+  evidence := []
+/-- Some climax communities are woodland -/
+def aqa_3_7_4_6_k27 : Statement where
+  id := "aqa-3.7.4-6.k27"
+  text := "Some climax communities are woodland"
+  claim := .quant .some (.rel Rel.isA e_BLN_climax_community e_BLN_woodland_community)
+  evidence := []
+/-- Which climax community forms depends on abiotic conditions -/
+def aqa_3_7_4_6_k28 : Statement where
+  id := "aqa-3.7.4-6.k28"
+  text := "Which climax community forms depends on abiotic conditions"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_climax_community e_BLN_abiotic_conditions
+  evidence := []
+/-- A change in conditions can upset a stable community -/
+def aqa_3_7_4_6_k29 : Statement where
+  id := "aqa-3.7.4-6.k29"
+  text := "A change in conditions can upset a stable community"
+  claim := .quant .some (.effect e_BLN_abiotic_change .neg (.phenotype e_BLN_composition_stability))
+  evidence := []
+/-- Every pioneer copes with a hostile physical setting -/
+def aqa_3_7_4_6_k30 : Statement where
+  id := "aqa-3.7.4-6.k30"
+  text := "Every pioneer copes with a hostile physical setting"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_pioneer_species e_BLN_adapt_harsh
+  evidence := []
+/-- A shift in physical conditions can lead to new species taking over -/
+def aqa_3_7_4_6_k31 : Statement where
+  id := "aqa-3.7.4-6.k31"
+  text := "A shift in physical conditions can lead to new species taking over"
+  claim := .quant .some (.effect e_BLN_abiotic_change .pos (.process e_BLN_species_replacement))
+  evidence := []
+/-- Newcomers usually displace the old species by competing with them -/
+def aqa_3_7_4_6_k32 : Statement where
+  id := "aqa-3.7.4-6.k32"
+  text := "Newcomers usually displace the old species by competing with them"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_species_replacement (e_BLN_interspecific_competition.refine ⟨.ro, 57, false⟩ e_BLN_later_species))
+  evidence := []
+/-- People need natural resources -/
+def aqa_3_7_4_10_k01 : Statement where
+  id := "aqa-3.7.4-10.k01"
+  text := "People need natural resources"
+  claim := .rel ⟨.ro, 53, false⟩ e_NCBITaxon_9606 e_BLN_resource_demand
+  evidence := []
+/-- Food is a natural resource -/
+def aqa_3_7_4_10_k02 : Statement where
+  id := "aqa-3.7.4-10.k02"
+  text := "Food is a natural resource"
+  claim := .rel Rel.isA e_BLN_food e_BLN_natural_resource
+  evidence := []
+/-- Timber is a natural resource -/
+def aqa_3_7_4_10_k03 : Statement where
+  id := "aqa-3.7.4-10.k03"
+  text := "Timber is a natural resource"
+  claim := .rel Rel.isA e_BLN_timber e_BLN_natural_resource
+  evidence := []
+/-- Fuel is a natural resource -/
+def aqa_3_7_4_10_k04 : Statement where
+  id := "aqa-3.7.4-10.k04"
+  text := "Fuel is a natural resource"
+  claim := .rel Rel.isA e_BLN_fuel e_BLN_natural_resource
+  evidence := []
+/-- Water is a natural resource -/
+def aqa_3_7_4_10_k05 : Statement where
+  id := "aqa-3.7.4-10.k05"
+  text := "Water is a natural resource"
+  claim := .rel Rel.isA e_CHEBI_15377 e_BLN_natural_resource
+  evidence := []
+/-- Greater human need drives more taking of resources -/
+def aqa_3_7_4_10_k06 : Statement where
+  id := "aqa-3.7.4-10.k06"
+  text := "Greater human need drives more taking of resources"
+  claim := .effect e_BLN_resource_demand .pos (.process e_BLN_resource_extraction)
+  evidence := []
+/-- People do the taking -/
+def aqa_3_7_4_10_k07 : Statement where
+  id := "aqa-3.7.4-10.k07"
+  text := "People do the taking"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_resource_extraction e_NCBITaxon_9606
+  evidence := []
+/-- Taking resources can harm ecosystems -/
+def aqa_3_7_4_10_k08 : Statement where
+  id := "aqa-3.7.4-10.k08"
+  text := "Taking resources can harm ecosystems"
+  claim := .quant .some (.effect e_BLN_resource_extraction .pos (.phenotype e_BLN_ecosystem_damage))
+  evidence := []
+/-- Taking resources can cut biodiversity -/
+def aqa_3_7_4_10_k09 : Statement where
+  id := "aqa-3.7.4-10.k09"
+  text := "Taking resources can cut biodiversity"
+  claim := .quant .some (.effect e_BLN_resource_extraction .neg (.phenotype e_BLN_biodiversity))
+  evidence := []
+/-- Overexploitation is a way of taking resources -/
+def aqa_3_7_4_10_k10 : Statement where
+  id := "aqa-3.7.4-10.k10"
+  text := "Overexploitation is a way of taking resources"
+  claim := .rel Rel.isA e_BLN_overexploitation e_BLN_resource_extraction
+  evidence := []
+/-- Overfishing is overexploitation -/
+def aqa_3_7_4_10_k11 : Statement where
+  id := "aqa-3.7.4-10.k11"
+  text := "Overfishing is overexploitation"
+  claim := .rel Rel.isA e_BLN_overfishing e_BLN_overexploitation
+  evidence := []
+/-- Forest clearance can be overexploitation -/
+def aqa_3_7_4_10_k12 : Statement where
+  id := "aqa-3.7.4-10.k12"
+  text := "Forest clearance can be overexploitation"
+  claim := .quant .some (.rel Rel.isA e_BLN_forest_clearing e_BLN_overexploitation)
+  evidence := []
+/-- Overexploitation shrinks the harvested population -/
+def aqa_3_7_4_10_k13 : Statement where
+  id := "aqa-3.7.4-10.k13"
+  text := "Overexploitation shrinks the harvested population"
+  claim := .effect e_BLN_overexploitation .neg (.phenotype e_BLN_harvested_population_size)
+  evidence := []
+/-- Overexploitation usually cuts biodiversity -/
+def aqa_3_7_4_10_k14 : Statement where
+  id := "aqa-3.7.4-10.k14"
+  text := "Overexploitation usually cuts biodiversity"
+  claim := .quant .most (.effect e_BLN_overexploitation .neg (.phenotype e_BLN_biodiversity))
+  evidence := []
+/-- Overexploitation can use a resource up -/
+def aqa_3_7_4_10_k15 : Statement where
+  id := "aqa-3.7.4-10.k15"
+  text := "Overexploitation can use a resource up"
+  claim := .quant .some (.effect e_BLN_overexploitation .pos (.process e_BLN_resource_depletion))
+  evidence := []
+/-- Sustainable use takes a resource no faster than it renews -/
+def aqa_3_7_4_10_k16 : Statement where
+  id := "aqa-3.7.4-10.k16"
+  text := "Sustainable use takes a resource no faster than it renews"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_sustainable_use e_BLN_use_within_replacement
+  evidence := []
+/-- A resource used sustainably stays available later -/
+def aqa_3_7_4_10_k17 : Statement where
+  id := "aqa-3.7.4-10.k17"
+  text := "A resource used sustainably stays available later"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_natural_resource.refine ⟨.ro, 56, false⟩ e_BLN_sustainable_use) e_BLN_future_availability
+  evidence := []
+/-- Conservation manages ecosystems and their species -/
+def aqa_3_7_4_10_k18 : Statement where
+  id := "aqa-3.7.4-10.k18"
+  text := "Conservation manages ecosystems and their species"
+  claim := .rel Rel.isA e_BLN_conservation e_BLN_ecosystem_management
+  evidence := []
+/-- Conservation usually keeps resources for the future -/
+def aqa_3_7_4_10_k19 : Statement where
+  id := "aqa-3.7.4-10.k19"
+  text := "Conservation usually keeps resources for the future"
+  claim := .quant .most (.effect e_BLN_conservation .pos (.phenotype e_BLN_future_availability))
+  evidence := []
+/-- Conservation usually still lets people use resources sustainably -/
+def aqa_3_7_4_10_k20 : Statement where
+  id := "aqa-3.7.4-10.k20"
+  text := "Conservation usually still lets people use resources sustainably"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_conservation e_BLN_sustainable_use)
+  evidence := []
+/-- Fishing quotas are a sustainable practice -/
+def aqa_3_7_4_10_k21 : Statement where
+  id := "aqa-3.7.4-10.k21"
+  text := "Fishing quotas are a sustainable practice"
+  claim := .rel Rel.isA e_BLN_fishing_quota e_BLN_sustainable_practice
+  evidence := []
+/-- A minimum mesh size is a sustainable practice -/
+def aqa_3_7_4_10_k22 : Statement where
+  id := "aqa-3.7.4-10.k22"
+  text := "A minimum mesh size is a sustainable practice"
+  claim := .rel Rel.isA e_BLN_net_mesh_limit e_BLN_sustainable_practice
+  evidence := []
+/-- Replanting after felling is a sustainable practice -/
+def aqa_3_7_4_10_k23 : Statement where
+  id := "aqa-3.7.4-10.k23"
+  text := "Replanting after felling is a sustainable practice"
+  claim := .rel Rel.isA e_BLN_replanting e_BLN_sustainable_practice
+  evidence := []
+/-- Such practices are sustainable use -/
+def aqa_3_7_4_10_k24 : Statement where
+  id := "aqa-3.7.4-10.k24"
+  text := "Such practices are sustainable use"
+  claim := .rel Rel.isA e_BLN_sustainable_practice e_BLN_sustainable_use
+  evidence := []
+/-- Such practices still include harvesting -/
+def aqa_3_7_4_10_k25 : Statement where
+  id := "aqa-3.7.4-10.k25"
+  text := "Such practices still include harvesting"
+  claim := .rel Rel.hasPart e_BLN_sustainable_practice e_AGRO_00000025
+  evidence := []
+/-- Such practices keep the harvested population steady -/
+def aqa_3_7_4_10_k26 : Statement where
+  id := "aqa-3.7.4-10.k26"
+  text := "Such practices keep the harvested population steady"
+  claim := .effect e_BLN_sustainable_practice .pos (.phenotype e_BLN_harvested_pop_stability)
+  evidence := []
+/-- Larger mesh lets young fish escape -/
+def aqa_3_7_4_10_k27 : Statement where
+  id := "aqa-3.7.4-10.k27"
+  text := "Larger mesh lets young fish escape"
+  claim := .effect e_BLN_net_mesh_limit .neg (.phenotype e_BLN_immature_fish_catch)
+  evidence := []
+/-- Quotas reduce overfishing -/
+def aqa_3_7_4_10_k28 : Statement where
+  id := "aqa-3.7.4-10.k28"
+  text := "Quotas reduce overfishing"
+  claim := .effect e_BLN_fishing_quota .neg (.process e_BLN_overfishing)
+  evidence := []
+/-- Balancing involves conservation -/
+def aqa_3_7_4_10_k29 : Statement where
+  id := "aqa-3.7.4-10.k29"
+  text := "Balancing involves conservation"
+  claim := .rel Rel.hasPart e_BLN_balanced_management e_BLN_conservation
+  evidence := []
+/-- Balancing also involves taking resources -/
+def aqa_3_7_4_10_k30 : Statement where
+  id := "aqa-3.7.4-10.k30"
+  text := "Balancing also involves taking resources"
+  claim := .rel Rel.hasPart e_BLN_balanced_management e_BLN_resource_extraction
+  evidence := []
+/-- Balancing weighs economic needs -/
+def aqa_3_7_4_10_k31 : Statement where
+  id := "aqa-3.7.4-10.k31"
+  text := "Balancing weighs economic needs"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_balanced_management e_BLN_economic_needs
+  evidence := []
+/-- Balancing weighs social needs -/
+def aqa_3_7_4_10_k32 : Statement where
+  id := "aqa-3.7.4-10.k32"
+  text := "Balancing weighs social needs"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_balanced_management e_BLN_social_needs
+  evidence := []
+/-- Balancing weighs protecting species and habitats -/
+def aqa_3_7_4_10_k33 : Statement where
+  id := "aqa-3.7.4-10.k33"
+  text := "Balancing weighs protecting species and habitats"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_balanced_management e_BLN_ecological_need
+  evidence := []
+/-- Taking resources usually provides jobs -/
+def aqa_3_7_4_10_k34 : Statement where
+  id := "aqa-3.7.4-10.k34"
+  text := "Taking resources usually provides jobs"
+  claim := .quant .most (.effect e_BLN_resource_extraction .pos (.phenotype e_BLN_employment))
+  evidence := []
+/-- Conservation can cost jobs -/
+def aqa_3_7_4_10_k35 : Statement where
+  id := "aqa-3.7.4-10.k35"
+  text := "Conservation can cost jobs"
+  claim := .quant .some (.effect e_BLN_conservation .neg (.phenotype e_BLN_employment))
+  evidence := []
+/-- Taking resources can feed people -/
+def aqa_3_7_4_10_k36 : Statement where
+  id := "aqa-3.7.4-10.k36"
+  text := "Taking resources can feed people"
+  claim := .quant .some (.effect e_BLN_resource_extraction .pos (.phenotype e_BLN_food_supply))
+  evidence := []
+/-- Balancing means trading off what people need against protecting wildlife -/
+def aqa_3_7_4_10_k37 : Statement where
+  id := "aqa-3.7.4-10.k37"
+  text := "Balancing means trading off what people need against protecting wildlife"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_balanced_management e_BLN_compromise
+  evidence := []
+/-- In a heterozygote carrying two codominant alleles, each allele shows in the phenotype alongside the other. -/
+def aqa_3_7_1_6_k52 : Statement where
+  id := "aqa-3.7.1-6.k52"
+  text := "In a heterozygote carrying two codominant alleles, each allele shows in the phenotype alongside the other."
+  claim := .rel ⟨.ro, 53, false⟩ (e_SO_0001023.refine Rel.partOf e_BLN_heterozygous_genotype_with_two_codominant_alleles) e_BLN_both_expressed
+  evidence := []
+/-- Members of a population carrying different alleles is what genetic variation means. -/
+def aqa_3_7_3_9_k13 : Statement where
+  id := "aqa-3.7.3-9.k13"
+  text := "Members of a population carrying different alleles is what genetic variation means."
+  claim := .rel Rel.isA e_BLN_allele_difference e_BLN_genetic_variation
+  evidence := []
 
 end BioLean.ALevel.AQA37

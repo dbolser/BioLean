@@ -1627,3 +1627,434 @@ causal_support	phenotype	BLN:causal_support	support for a cause-and-effect relat
 smooth_er	component	GO:0005790	smooth endoplasmic reticulum
 nuclear_envelope_breakdown	process	GO:0051081	nuclear membrane disassembly
 o2_supply_per_mass	phenotype	BLN:o2_supply_per_mass	supply rate of oxygen and respiratory substrate per unit of body mass
+nonself_recognition	phenotype	BLN:nonself_recognition	recognition as non-self by the immune system
+self_cell	cellType	BLN:self_cell	healthy body cell of the same individual
+self_nonself_discrimination	process	BLN:self_nonself_discrimination	distinguishing of self from non-self by the immune system
+noncomp_antigen	chemical	BLN:noncomp_antigen	antigen not complementary in shape to the antibody or receptor
+antibody_chain_holding	phenotype	BLN:antibody_chain_holding	holding together of the polypeptide chains of an antibody
+passive_immunity_duration	phenotype	BLN:passive_immunity_duration	length of time passive immunity lasts
+stop_codon	gene	SO:0000319	stop codon
+start_codon	gene	SO:0000318	start codon
+sense_codon	gene	BLN:sense_codon	codon of the standard genetic code coding for an amino acid
+coding_strand	chemical	BLN:coding_strand	coding strand of DNA
+code_table	gene	BLN:code_table	genetic code table of mRNA codons
+translation_initiation	process	GO:0006413	translational initiation
+translation_termination	process	GO:0006415	translational termination
+trna_3_end	component	BLN:trna_3_end	3' end of a tRNA molecule
+one_aa_specific	phenotype	BLN:one_aa_specific	specificity for one kind of amino acid
+comp_codon	phenotype	BLN:comp_codon	base sequence complementary to a codon on mRNA
+comp_template_triplet	phenotype	BLN:comp_template_triplet	base sequence complementary to a base triplet of the template strand
+comp_template	phenotype	BLN:comp_template	base sequence complementary to the template strand of DNA
+mrna_like_sequence	phenotype	BLN:mrna_like_sequence	base sequence of the mRNA, with thymine in place of uracil
+triplet_reading	phenotype	BLN:triplet_reading	reading of bases in groups of three
+one_codon_per_base	phenotype	BLN:one_codon_per_base	reading of each base in only one codon
+one_direction_reading	phenotype	BLN:one_direction_reading	reading of mRNA in one direction only
+one_aa_coded	phenotype	BLN:one_aa_coded	coding for only one kind of amino acid
+several_codons	phenotype	BLN:several_codons	coding by more than one codon
+pre_mrna_like_sequence	phenotype	BLN:pre_mrna_like_sequence	base sequence of the primary transcript, with thymine in place of uracil
+premeiotic_replication	process	GO:0006279	premeiotic DNA replication
+meiotic_prophase_i	process	GO:0007128	meiotic prophase I
+meiotic_pairing	process	GO:0007129	homologous chromosome pairing at meiosis
+meiotic_sister_segregation	process	GO:0045144	meiotic sister chromatid segregation
+gamete_generation	process	GO:0007276	gamete generation
+zygote	cellType	CL:0010017	zygote
+embryophyta	taxon	NCBITaxon:3193	Embryophyta
+centromere_joined	phenotype	BLN:centromere_joined	joined to its sister chromatid at the centromere
+homologous_pair	component	BLN:homologous_pair	pair of homologous chromosomes
+one_of_each_pair	phenotype	BLN:one_of_each_pair	carrying one chromosome of every homologous pair
+non_sister_chromatid	component	BLN:non_sister_chromatid	non-sister chromatid of a homologous chromosome
+chromatid_section_exchange	process	BLN:chromatid_section_exchange	exchange of sections between non-sister chromatids
+recombinant_chromatid	component	BLN:recombinant_chromatid	chromatid carrying sections from both homologous chromosomes
+apart_from_sister	phenotype	BLN:apart_from_sister	ending in a different cell from its sister chromatid
+meiotic_allele_difference	phenotype	BLN:meiotic_allele_difference	allele differences among the cells from one meiosis
+double_chromosome_number	phenotype	BLN:double_chromosome_number	twice the chromosome number of a gamete
+haploid_phase	process	BLN:haploid_phase	haploid phase of a life cycle
+diploid_phase	process	BLN:diploid_phase	diploid phase of a life cycle
+meiospore	cellType	BLN:meiospore	spore formed by meiosis
+gamete_difference	phenotype	BLN:gamete_difference	genetic differences among the gametes of one parent
+added_variation	phenotype	BLN:added_variation	genetic variation beyond that from crossing over and independent segregation
+maternal_set	component	BLN:maternal_set	maternal set of chromosomes
+paternal_set	component	BLN:paternal_set	paternal set of chromosomes
+allele_difference	phenotype	BLN:allele_difference	difference in alleles between members of a population
+selection_pressure	process	BLN:selection_pressure	selection pressure
+fitness_difference	phenotype	BLN:fitness_difference	difference between phenotypes in fit to the environment
+adv_phenotype	phenotype	BLN:adv_phenotype	advantageous phenotype
+other_allele_frequency	phenotype	BLN:other_allele_frequency	frequency of a less advantageous allele in a population
+directional_selection	process	BLN:directional_selection	directional selection
+stabilising_selection	process	BLN:stabilising_selection	stabilising selection
+favoured_extreme	phenotype	BLN:favoured_extreme	phenotype at the favoured extreme of the range in a population
+either_extreme	phenotype	BLN:either_extreme	phenotype at either extreme of the range in a population
+mean_phenotype	phenotype	BLN:mean_phenotype	phenotype near the mean of a population
+population_mean	phenotype	BLN:population_mean	mean value of a characteristic in a population
+mean_shift	process	BLN:mean_shift	shift of the population mean towards the favoured extreme
+phenotype_range	phenotype	BLN:phenotype_range	range of phenotypes in a population
+changing	phenotype	BLN:changing	changing over time
+unchanging	phenotype	BLN:unchanging	unchanging over time
+resistance_allele	gene	BLN:resistance_allele	allele for antibiotic resistance
+resistant_bacterium	taxon	BLN:resistant_bacterium	bacterium resistant to the antibiotic in use
+sensitive_bacterium	taxon	BLN:sensitive_bacterium	bacterium sensitive to the antibiotic in use
+resistance_inheritance	process	BLN:resistance_inheritance	passing of the resistance allele to offspring bacteria
+resistance_allele_freq	phenotype	BLN:resistance_allele_freq	frequency of the resistance allele in a bacterial population
+low_bw_baby	taxon	BLN:low_bw_baby	human baby of very low birth weight
+high_bw_baby	taxon	BLN:high_bw_baby	human baby of very high birth weight
+avg_bw_baby	taxon	BLN:avg_bw_baby	human baby of average birth weight
+birth_weight_selection	process	BLN:birth_weight_selection	natural selection on human birth weight
+phenotype_advantage	phenotype	BLN:phenotype_advantage	advantage of some phenotypes over others in an environment
+better_suited_phenotype	phenotype	BLN:better_suited_phenotype	phenotype better suited to the environment
+suited_allele_frequency	phenotype	BLN:suited_allele_frequency	frequency in a population of alleles giving the better suited phenotype
+population_trait_change	process	BLN:population_trait_change	change of a population in the characteristic under selection
+mean_shift_to_extreme	process	BLN:mean_shift_to_extreme	shift of the mean phenotype of a population towards one extreme
+extreme_phenotype_frequency	phenotype	BLN:extreme_phenotype_frequency	frequency of individuals with a phenotype at one extreme
+relatedness	phenotype	BLN:relatedness	closeness of the evolutionary relationship between two species
+time_since_ancestor	phenotype	BLN:time_since_ancestor	time since the most recent common ancestor of two species
+aa_seq_difference	phenotype	BLN:aa_seq_difference	difference between the amino acid sequences of one protein in two species
+protein_similarity	phenotype	BLN:protein_similarity	similarity of the same protein in two species
+dna_comparison	process	BLN:dna_comparison	comparison of the DNA base sequences of two species
+aa_comparison	process	BLN:aa_comparison	comparison of the amino acid sequences of one protein in two species
+immuno_comparison	process	BLN:immuno_comparison	immunological comparison of one protein between two species
+raised_antibody	protein	BLN:raised_antibody	antibody raised against a protein from a first species
+second_species_protein	protein	BLN:second_species_protein	same protein taken from a second species
+antibody_protein_mixing	process	BLN:antibody_protein_mixing	mixing of raised antibodies with the protein from a second species
+bound_antibody_amount	phenotype	BLN:bound_antibody_amount	amount of raised antibody bound to the second species' protein
+precipitate_amount	phenotype	BLN:precipitate_amount	amount of antibody-protein precipitate formed
+reclassification	process	BLN:reclassification	reclassification of organisms
+feature_class_correction	process	BLN:feature_class_correction	correction of a classification made from observable features alone
+feature_classification	process	BLN:feature_classification	classification of organisms by observable features alone
+individual_organism	taxon	BLN:individual_organism	individual organism
+photosynthesis_rate	phenotype	BLN:photosynthesis_rate	rate of photosynthesis
+limiting_factor	phenotype	BLN:limiting_factor	limiting factor of the rate of photosynthesis
+shortest_supply	phenotype	BLN:shortest_supply	shortest supply relative to need among the factors of photosynthesis
+limiting_factor_rise	phenotype	BLN:limiting_factor_rise	rise in the limiting factor of photosynthesis
+nonlimiting_factor_rise	phenotype	BLN:nonlimiting_factor_rise	rise in a factor of photosynthesis other than the limiting factor
+light_intensity	phenotype	BLN:light_intensity	light intensity
+light_rise_limiting	phenotype	BLN:light_rise_limiting	rise in light intensity while light limits photosynthesis
+co2_rise_limiting	phenotype	BLN:co2_rise_limiting	rise in carbon dioxide concentration while carbon dioxide limits photosynthesis
+temp_rise_limiting	phenotype	BLN:temp_rise_limiting	rise in temperature below the optimum while temperature limits photosynthesis
+carbon_fixation	process	GO:0015977	carbon fixation
+rubisco_denaturation	process	BLN:rubisco_denaturation	denaturation of rubisco
+plotted_factor	phenotype	BLN:plotted_factor	value of the factor plotted against the rate of photosynthesis
+limit_shift	process	BLN:limit_shift	change of the limiting factor of photosynthesis to another factor
+other_limiting_factor	phenotype	BLN:other_limiting_factor	limiting factor of photosynthesis other than the plotted factor
+rising_rate	phenotype	BLN:rising_rate	rate of photosynthesis on the rising part of the curve
+plateau_rate	phenotype	BLN:plateau_rate	rate of photosynthesis on the level part of the curve
+rate_curve	phenotype	BLN:rate_curve	graph of the rate of photosynthesis against one factor
+rising_part	phenotype	BLN:rising_part	rising part of the curve of photosynthesis rate
+level_part	phenotype	BLN:level_part	level part of the curve of photosynthesis rate
+fungi_or_bacteria	taxon	BLN:fungi_or_bacteria	fungi or bacteria
+dead_plant_remains	anatomy	BLN:dead_plant_remains	dead plant remains
+dead_animal_remains	anatomy	BLN:dead_animal_remains	dead animal remains
+extracellular_digestion	process	BLN:extracellular_digestion	extracellular digestion
+soluble_product	chemical	BLN:soluble_product	soluble product of extracellular digestion
+decomposition	process	BLN:decomposition	decomposition of dead organic matter
+ammonium	chemical	CHEBI:28938	ammonium
+plant_ion_uptake	process	BLN:plant_ion_uptake	uptake of inorganic ions from the soil by plants
+mycorrhiza	anatomy	BLN:mycorrhiza	mycorrhiza
+mycorrhizal_symbiosis	process	BLN:mycorrhizal_symbiosis	mycorrhizal symbiosis
+mutualism	process	BLN:mutualism	mutualism
+mycorrhizal_fungus	taxon	BLN:mycorrhizal_fungus	mycorrhizal fungus
+plant_root	anatomy	PO:0009005	root
+mycorrhizal_hypha	anatomy	BLN:mycorrhizal_hypha	hypha of a mycorrhizal fungus
+absorptive_area	phenotype	BLN:absorptive_area	surface area for absorbing water and mineral ions
+hyphal_absorption	process	BLN:hyphal_absorption	absorption from the soil by mycorrhizal hyphae
+soil_beyond_root	anatomy	BLN:soil_beyond_root	soil beyond the reach of the roots
+fungus_to_plant	process	BLN:fungus_to_plant	transfer of substances from a mycorrhizal fungus to its host plant
+plant_to_fungus	process	BLN:plant_to_fungus	transfer of substances from a host plant to its mycorrhizal fungus
+water_retention_root	process	BLN:water_retention_root	retention of water and ions around the roots
+drought_resistance	phenotype	BLN:drought_resistance	drought resistance of a plant
+scarce_ion_uptake	process	BLN:scarce_ion_uptake	uptake by a plant of ions scarce in the soil
+saprobiont	taxon	BLN:saprobiont	saprobiont
+sap_enzyme_secretion	process	BLN:sap_enzyme_secretion	secretion of digestive enzymes by a saprobiont
+sap_absorption	process	BLN:sap_absorption	absorption of soluble digestion products by a saprobiont
+dinitrogen	chemical	CHEBI:17997	dinitrogen
+ammonia	chemical	CHEBI:16134	ammonia
+nitrite	chemical	CHEBI:16301	nitrite
+urea	chemical	CHEBI:16199	urea
+nitrogen_fixation	process	GO:0009399	nitrogen fixation
+organic_n	chemical	BLN:organic_n	nitrogen-containing organic compound
+nitrogenous_waste	chemical	BLN:nitrogenous_waste	nitrogenous waste of an organism
+n_fixing_bacteria	taxon	BLN:n_fixing_bacteria	nitrogen-fixing bacteria
+free_n_fixer	taxon	BLN:free_n_fixer	free-living nitrogen-fixing bacteria
+nodule_n_fixer	taxon	BLN:nodule_n_fixer	root-nodule nitrogen-fixing bacteria
+saprobiotic_bacteria	taxon	BLN:saprobiotic_bacteria	saprobiotic bacteria
+nitrifying_bacteria	taxon	BLN:nitrifying_bacteria	nitrifying bacteria
+denitrifying_bacteria	taxon	BLN:denitrifying_bacteria	denitrifying bacteria
+root_nodule	anatomy	BLN:root_nodule	root nodule
+legume_root	anatomy	BLN:legume_root	root of a leguminous plant
+aerated_soil	anatomy	BLN:aerated_soil	well-aerated soil
+waterlogged_soil	anatomy	BLN:waterlogged_soil	waterlogged soil
+anoxia	phenotype	BLN:anoxia	absence of oxygen
+waterlogging	phenotype	BLN:waterlogging	waterlogging of soil
+eutrophic_water	anatomy	BLN:eutrophic_water	eutrophic body of water
+soil_aeration	phenotype	BLN:soil_aeration	aeration of soil
+chem_reduction	process	BLN:chem_reduction	chemical reduction
+chem_oxidation	process	BLN:chem_oxidation	chemical oxidation
+ammonium_formation	process	BLN:ammonium_formation	conversion of ammonia to ammonium ions
+ammonium_uptake	process	BLN:ammonium_uptake	uptake of ammonium ions by a plant
+nitrate_uptake	process	BLN:nitrate_uptake	uptake of nitrate ions by a plant
+legume_mutualism	process	BLN:legume_mutualism	mutualism between a leguminous plant and root-nodule bacteria
+saprobiotic_nutrition	process	BLN:saprobiotic_nutrition	saprobiotic nutrition
+ammonification	process	BLN:ammonification	ammonification
+nitrification	process	BLN:nitrification	nitrification
+ammonium_oxidation	process	BLN:ammonium_oxidation	oxidation of ammonium ions to nitrite ions
+nitrite_oxidation	process	BLN:nitrite_oxidation	oxidation of nitrite ions to nitrate ions
+denitrification	process	BLN:denitrification	denitrification
+river	anatomy	ENVO:00000022	river
+lake	anatomy	ENVO:00000020	lake
+water_body	anatomy	BLN:water_body	body of water
+water_surface	anatomy	BLN:water_surface	surface layer of a body of water
+rainwater	chemical	BLN:rainwater	rainwater
+fertiliser_ion	chemical	BLN:fertiliser_ion	soluble ion from fertiliser
+fertiliser_leaching	process	BLN:fertiliser_leaching	leaching of fertiliser ions from soil
+eutrophication	process	BLN:eutrophication	eutrophication
+algal_bloom	process	BLN:algal_bloom	algal bloom
+rapid_algal_growth	process	BLN:rapid_algal_growth	rapid growth of algae
+submerged_plant	taxon	BLN:submerged_plant	plant growing below the water surface
+light_below	phenotype	BLN:light_below	light reaching plants below the water surface
+organism_death	process	BLN:organism_death	death of an organism
+dead_aquatic_matter	anatomy	BLN:dead_aquatic_matter	dead plants and algae in water
+aquatic_decomposition	process	BLN:aquatic_decomposition	decomposition of dead plants and algae in water
+low_dissolved_o2	phenotype	BLN:low_dissolved_o2	low concentration of oxygen dissolved in water
+aerobic_organism	taxon	BLN:aerobic_organism	aerobic organism
+nitrophile	taxon	BLN:nitrophile	plant species growing fast at high nitrate levels
+nitrophile_growth	phenotype	BLN:nitrophile_growth	growth rate of fast-growing plant species at high nitrate
+fast_grower_outcompeting	process	BLN:fast_grower_outcompeting	outcompeting of other plant species by fast-growing species
+rainfall	process	BLN:rainfall	rainfall
+labelled_genetic_diagram	component	BLN:labelled_genetic_diagram	completely labelled genetic diagram of a cross
+gd_parent_phenotypes	component	BLN:gd_parent_phenotypes	label for the phenotypes of the parents
+gd_parent_genotypes	component	BLN:gd_parent_genotypes	label for the genotypes of the parents
+gd_gametes	component	BLN:gd_gametes	label for the gametes each parent makes
+gd_offspring_genotypes	component	BLN:gd_offspring_genotypes	label for the genotypes of the offspring
+gd_offspring_phenotypes	component	BLN:gd_offspring_phenotypes	label for the phenotypes of the offspring
+gd_allele_key	component	BLN:gd_allele_key	key to the symbols used for the alleles
+mono_het_cross	process	BLN:mono_het_cross	monohybrid cross of two heterozygotes for a completely dominant allele
+ratio_3_1	phenotype	BLN:ratio_3_1	expected offspring phenotype ratio of 3 dominant to 1 recessive
+pct_recessive_offspring	phenotype	BLN:pct_recessive_offspring	expected percentage of offspring with the recessive phenotype
+codom_het_cross	process	BLN:codom_het_cross	monohybrid cross of two heterozygotes for two codominant alleles
+ratio_1_2_1	phenotype	BLN:ratio_1_2_1	expected offspring phenotype ratio of 1 to 2 to 1
+pct_heterozygous_offspring	phenotype	BLN:pct_heterozygous_offspring	expected percentage of heterozygous offspring
+codom_heterozygote	taxon	BLN:codom_heterozygote	organism heterozygous for two codominant alleles
+distinct_het_phenotype	phenotype	BLN:distinct_het_phenotype	phenotype different from that of either homozygote
+dihybrid_het_cross	process	BLN:dihybrid_het_cross	dihybrid cross of double heterozygotes, unlinked non-epistatic genes, complete dominance
+ratio_9_3_3_1	phenotype	BLN:ratio_9_3_3_1	expected offspring phenotype ratio of 9 to 3 to 3 to 1
+independent_inheritance	process	BLN:independent_inheritance	independent inheritance of the alleles of two unlinked genes
+unlinked_genes	gene	BLN:unlinked_genes	pair of unlinked genes
+epistasis	process	BLN:epistasis	epistasis
+gene_interaction	process	BLN:gene_interaction	interaction between two genes in producing a phenotype
+epistatic_alteration	process	BLN:epistatic_alteration	alteration of one gene's expression by an allele of another gene
+epistatic_masking	process	BLN:epistatic_masking	masking of one gene's expression by an allele of another gene
+epistatic_cross	process	BLN:epistatic_cross	dihybrid cross of double heterozygotes for two epistatically interacting genes
+ratio_9_3_4	phenotype	BLN:ratio_9_3_4	expected offspring phenotype ratio of 9 to 3 to 4
+diploid_locus_genotype	gene	BLN:diploid_locus_genotype	genotype of a euploid diploid organism at one autosomal locus
+abo_gene	gene	BLN:abo_gene	ABO blood group gene
+abo_allele	gene	BLN:abo_allele	allele of the ABO blood group gene
+ia_allele	gene	BLN:ia_allele	IA allele of the ABO blood group gene
+ib_allele	gene	BLN:ib_allele	IB allele of the ABO blood group gene
+io_allele	gene	BLN:io_allele	IO allele of the ABO blood group gene
+ia_ib_genotype	gene	BLN:ia_ib_genotype	IA IB genotype
+ia_ib_person	taxon	BLN:ia_ib_person	person with the IA IB genotype
+ia_io_person	taxon	BLN:ia_io_person	person with the IA IO genotype
+io_io_person	taxon	BLN:io_io_person	person with the IO IO genotype
+blood_group_ab	phenotype	BLN:blood_group_ab	blood group AB
+blood_group_a	phenotype	BLN:blood_group_a	blood group A
+blood_group_o	phenotype	BLN:blood_group_o	blood group O
+x_chromosome	component	GO:0000805	X chromosome
+autosome	component	GO:0030849	autosome
+sex_linked_gene	gene	BLN:sex_linked_gene	sex-linked gene
+x_linked_recessive_allele	gene	BLN:x_linked_recessive_allele	recessive allele of a gene on the X chromosome
+male_mammal	taxon	BLN:male_mammal	male mammal
+female_mammal	taxon	BLN:female_mammal	female mammal
+carrier_female	taxon	BLN:carrier_female	female mammal heterozygous for a recessive X-linked allele
+x_recessive_phenotype	phenotype	BLN:x_recessive_phenotype	phenotype of a recessive X-linked allele
+expressed_single_copy	phenotype	BLN:expressed_single_copy	expressed in the phenotype from a single copy
+x_recessive_frequency	phenotype	BLN:x_recessive_frequency	frequency of a recessive X-linked phenotype in a population
+males_of_population	taxon	BLN:males_of_population	males of a mammal population with a rare recessive X-linked allele
+females_of_population	taxon	BLN:females_of_population	females of a mammal population with a rare recessive X-linked allele
+same_autosome_genes	gene	BLN:same_autosome_genes	two genes on the same autosome
+genetic_linkage	phenotype	BLN:genetic_linkage	genetic linkage
+joint_inheritance	process	BLN:joint_inheritance	inheritance of the alleles of two genes together
+linked_cross	process	BLN:linked_cross	cross involving a double heterozygote for two autosomally linked genes
+linked_cross_offspring	taxon	BLN:linked_cross_offspring	offspring of a cross involving two autosomally linked genes
+parental_combination	phenotype	BLN:parental_combination	parental combination of alleles of two linked genes
+recombinant_combination	phenotype	BLN:recombinant_combination	recombinant combination of alleles of two linked genes
+pct_recombinant_offspring	phenotype	BLN:pct_recombinant_offspring	expected percentage of recombinant offspring
+euploid_diploid_organism	taxon	BLN:euploid_diploid_organism	euploid diploid organism
+allele_at_autosomal_locus	gene	BLN:allele_at_autosomal_locus	copy of an allele at a given autosomal locus
+ia_io_genotype	gene	BLN:ia_io_genotype	IA IO genotype
+ib_io_person	taxon	BLN:ib_io_person	person with the IB IO genotype
+blood_group_b	phenotype	BLN:blood_group_b	blood group B
+chi_squared_test	process	BLN:chi_squared_test	chi-squared test
+obs_exp_comparison	process	BLN:obs_exp_comparison	comparison of observed with expected numbers of offspring in phenotype classes
+observed_numbers	phenotype	BLN:observed_numbers	observed number of offspring in each phenotype class
+expected_numbers	phenotype	BLN:expected_numbers	expected number of offspring in each phenotype class
+predicted_ratio	phenotype	BLN:predicted_ratio	predicted genetic ratio of phenotypes
+total_offspring	phenotype	BLN:total_offspring	total number of offspring
+class_share	phenotype	BLN:class_share	share of a phenotype class in the predicted ratio
+total_times_share	phenotype	BLN:total_times_share	total number of offspring multiplied by the class's share of the ratio
+chi_null_hypothesis	phenotype	BLN:chi_null_hypothesis	null hypothesis of no significant difference between observed and expected numbers
+chance_attribution	phenotype	BLN:chance_attribution	attribution of any difference between observed and expected numbers to chance
+obs_exp_difference	phenotype	BLN:obs_exp_difference	size of the difference between observed and expected numbers of offspring
+chi_squared_value	phenotype	BLN:chi_squared_value	chi-squared value
+chi_sq_sum	phenotype	BLN:chi_sq_sum	sum over phenotype classes of (observed minus expected) squared over expected
+degrees_of_freedom	phenotype	BLN:degrees_of_freedom	degrees of freedom
+phenotype_class_number	phenotype	BLN:phenotype_class_number	number of phenotype classes
+classes_minus_one	phenotype	BLN:classes_minus_one	number of phenotype classes minus one
+chi_test_two_classes	process	BLN:chi_test_two_classes	chi-squared test on two phenotype classes
+chi_test_four_classes	process	BLN:chi_test_four_classes	chi-squared test on four phenotype classes
+critical_value	phenotype	BLN:critical_value	critical value of chi-squared at the 0.05 probability level
+critical_value_table	component	BLN:critical_value_table	table of critical values of chi-squared
+critical_comparison	process	BLN:critical_comparison	comparison of a calculated chi-squared value with the critical value
+chi_below_critical	phenotype	BLN:chi_below_critical	calculated chi-squared value below the critical value
+chi_above_critical	phenotype	BLN:chi_above_critical	calculated chi-squared value above the critical value at the 5% level
+not_significant	phenotype	BLN:not_significant	no significant difference between observed and expected numbers
+significant_difference	phenotype	BLN:significant_difference	significant difference between observed and expected numbers
+null_acceptance	process	BLN:null_acceptance	acceptance of the null hypothesis
+null_rejection	process	BLN:null_rejection	rejection of the null hypothesis
+chance_alone	phenotype	BLN:chance_alone	attributable to chance alone
+population_allele_set	gene	BLN:population_allele_set	set of alleles of all genes in a population at one time
+allele_proportion	phenotype	BLN:allele_proportion	proportion of one allele among a population's copies of its gene
+allele_copy_number	phenotype	BLN:allele_copy_number	number of copies of one allele in a population
+gene_copy_total	phenotype	BLN:gene_copy_total	total copies of all alleles of one gene in a population
+allele_freq_sum	phenotype	BLN:allele_freq_sum	sum of the allele frequencies of one gene
+intergen_freq_change	process	BLN:intergen_freq_change	change in allele frequencies from one generation to the next
+disruptive_selection	process	BLN:disruptive_selection	disruptive selection
+success_near_mean	phenotype	BLN:success_near_mean	reproductive success of individuals with a phenotype near the mean
+success_both_extremes	phenotype	BLN:success_both_extremes	reproductive success of individuals with a phenotype at either extreme
+success_one_extreme	phenotype	BLN:success_one_extreme	reproductive success of individuals with a phenotype at one extreme
+success_intermediate	phenotype	BLN:success_intermediate	reproductive success of individuals with an intermediate phenotype
+stable_environment	anatomy	BLN:stable_environment	stable environment
+birth_mass_selection	process	BLN:birth_mass_selection	natural selection on human birth mass
+very_low_birth_mass	phenotype	BLN:very_low_birth_mass	very low human birth mass
+very_high_birth_mass	phenotype	BLN:very_high_birth_mass	very high human birth mass
+cross_barrier_interbreeding	process	BLN:cross_barrier_interbreeding	interbreeding across a geographical barrier
+chromosome_number_mutation	process	BLN:chromosome_number_mutation	mutation in chromosome number
+resistance_selection	process	BLN:resistance_selection	natural selection for antibiotic resistance in bacteria
+resistant_share	phenotype	BLN:resistant_share	proportion of antibiotic-resistant bacteria in a bacterial population
+population_split	process	BLN:population_split	split of a population into two groups with different phenotypes
+two_niche_environment	anatomy	BLN:two_niche_environment	environment with two different conditions or niches
+gene_pool_mixing	process	BLN:gene_pool_mixing	mixing of the gene pools of two populations
+allopatric_speciation	process	BLN:allopatric_speciation	allopatric speciation
+sympatric_speciation	process	BLN:sympatric_speciation	sympatric speciation
+geographical_barrier	anatomy	BLN:geographical_barrier	geographical barrier
+mountain_range	anatomy	BLN:mountain_range	mountain range
+separated_pops	taxon	BLN:separated_pops	populations separated by a geographical barrier
+different_selection_pressures	phenotype	BLN:different_selection_pressures	different selection pressures on populations separated by a barrier
+genetic_drift	process	BLN:genetic_drift	genetic drift
+divergent_freq_change	process	BLN:divergent_freq_change	different changes in allele frequency in each of two populations
+reunited_pops	taxon	BLN:reunited_pops	formerly separated populations meeting again after allopatric speciation
+parent_range	anatomy	BLN:parent_range	area occupied by the parent population
+mutation	process	BLN:mutation	mutation
+polyploidy	phenotype	BLN:polyploidy	polyploidy
+courtship_difference	phenotype	BLN:courtship_difference	difference in courtship behaviour that prevents mating between groups
+breeding_season_difference	phenotype	BLN:breeding_season_difference	difference in breeding season between groups of one population
+body_shape_difference	phenotype	BLN:body_shape_difference	difference in body shape that prevents mating between groups
+chance_breeding	process	BLN:chance_breeding	chance differences in survival, breeding and passing on of alleles
+generation_turnover	process	BLN:generation_turnover	replacement of one generation of a population by the next
+small_population	taxon	BLN:small_population	small population of organisms
+large_population	taxon	BLN:large_population	large population of organisms
+drift_change_size	phenotype	BLN:drift_change_size	size of the change in allele frequency caused by genetic drift
+individual_allele_share	phenotype	BLN:individual_allele_share	proportion of the alleles of a gene pool carried by one individual
+allele_loss	process	BLN:allele_loss	loss of an allele from a gene pool
+allele_fixation	process	BLN:allele_fixation	fixation of an allele as the sole allele of its gene
+allele_advantage	phenotype	BLN:allele_advantage	selective advantage given by an allele
+neutral_allele	gene	BLN:neutral_allele	allele giving no selective advantage
+neutral_allele_frequency	phenotype	BLN:neutral_allele_frequency	frequency of an allele giving no selective advantage
+stronger_than_drift	phenotype	BLN:stronger_than_drift	stronger effect on allele frequency than genetic drift
+stronger_than_selection	phenotype	BLN:stronger_than_selection	stronger effect on allele frequency than natural selection
+slight_freq_change	phenotype	BLN:slight_freq_change	small change in allele frequency per generation
+few_generations	phenotype	BLN:few_generations	taking only a few generations
+common	phenotype	BLN:common	common in a population
+breeder_number	phenotype	BLN:breeder_number	number of individuals in a population that breed
+passed_alleles	gene	BLN:passed_alleles	set of alleles passed on to the next generation
+gene_pool_sample	gene	BLN:gene_pool_sample	sample of the alleles of a gene pool
+passed_sample_size	phenotype	BLN:passed_sample_size	number of alleles passed on to the next generation
+chance_individual_loss	process	BLN:chance_individual_loss	chance death or breeding failure of a few individuals
+chance_cancelling	process	BLN:chance_cancelling	cancelling out of chance gains and losses of an allele between individuals
+drift_fixation_time	phenotype	BLN:drift_fixation_time	number of generations until an allele drifts to loss or fixation
+persistent	phenotype	BLN:persistent	persisting over many generations
+gamete_genetic_difference	phenotype	BLN:gamete_genetic_difference	genetic differences between gametes made by one organism
+env_factor	phenotype	BLN:env_factor	environmental factor acting on an organism
+diet	phenotype	BLN:diet	diet of an organism
+surrounding_temperature	phenotype	BLN:surrounding_temperature	temperature of an organism's surroundings
+light_level	phenotype	BLN:light_level	light intensity reaching an organism
+identical_genotype_group	taxon	BLN:identical_genotype_group	group of organisms sharing one genotype
+polygenic_character	phenotype	BLN:polygenic_character	characteristic controlled by many genes and influenced by the environment
+continuous_variation	phenotype	BLN:continuous_variation	continuous variation over a wide range of phenotypes
+large_freq_change	phenotype	BLN:large_freq_change	large change in allele frequency per generation
+suited_phenotype	phenotype	BLN:suited_phenotype	phenotype suited to the environment
+suited_individual	taxon	BLN:suited_individual	individual with a phenotype suited to the environment
+selective_advantage	phenotype	BLN:selective_advantage	selective advantage
+adv_phenotype_frequency	phenotype	BLN:adv_phenotype_frequency	frequency of an advantageous phenotype in a population
+gene_flow	process	BLN:gene_flow	gene flow between populations
+no_gene_flow	phenotype	BLN:no_gene_flow	absence of gene flow between two populations
+mating_block_mutation	process	BLN:mating_block_mutation	mutation preventing mating between members of two populations
+mating_block_behaviour	process	BLN:mating_block_behaviour	behaviour change preventing mating between members of two populations
+isolated_populations	taxon	BLN:isolated_populations	two populations of one species reproductively separated from each other
+selection_pressure_difference	phenotype	BLN:selection_pressure_difference	difference in selection pressure between two populations
+separate_mutations	process	BLN:separate_mutations	different gene mutations arising in each of two populations
+allele_freq_difference	phenotype	BLN:allele_freq_difference	difference in allele frequencies between two populations
+phenotype_difference	phenotype	BLN:phenotype_difference	difference in phenotype between two populations
+separate_species	phenotype	BLN:separate_species	membership of separate species
+allele_freq_change_time	process	BLN:allele_freq_change_time	change in the allele frequencies of a population over time
+env_difference	phenotype	BLN:env_difference	difference in environment between two populations
+adaptation_difference	phenotype	BLN:adaptation_difference	difference in adaptations between two populations
+common_ancestor	taxon	BLN:common_ancestor	common ancestor of a group of species
+repeated_speciation	process	BLN:repeated_speciation	repeated speciation over millions of years
+many_environments	anatomy	BLN:many_environments	many different environments
+species_turnover	process	BLN:species_turnover	change over time in the species making up a local community
+primary_succession	process	BLN:primary_succession	primary succession
+primary_first_stage	process	BLN:primary_first_stage	first stage of primary succession
+succession_final_stage	process	BLN:succession_final_stage	final stage of ecological succession
+newly_exposed_ground	anatomy	BLN:newly_exposed_ground	newly exposed ground
+bare_rock	anatomy	BLN:bare_rock	bare rock
+sand_dune	anatomy	BLN:sand_dune	sand dune
+colonisation	process	BLN:colonisation	colonisation of an area
+pioneer_species	taxon	BLN:pioneer_species	pioneer species
+lichen	taxon	BLN:lichen	lichen
+harsh_conditions	phenotype	BLN:harsh_conditions	harsh abiotic conditions
+adapt_low_water	phenotype	BLN:adapt_low_water	adaptation to lack of water
+adapt_low_nutrients	phenotype	BLN:adapt_low_nutrients	adaptation to a low supply of nutrients
+adapt_extreme_temp	phenotype	BLN:adapt_extreme_temp	adaptation to extreme temperatures
+pioneer_decomposition	process	BLN:pioneer_decomposition	decomposition of dead pioneer species
+humus	chemical	BLN:humus	humus
+thin_soil	anatomy	BLN:thin_soil	thin soil
+mineral_nutrients	chemical	BLN:mineral_nutrients	mineral nutrients
+soil_depth	phenotype	BLN:soil_depth	depth of soil
+climax_community	taxon	BLN:climax_community	climax community
+woodland_community	taxon	BLN:woodland_community	woodland community
+composition_stability	phenotype	BLN:composition_stability	stability of species composition
+abiotic_change	process	BLN:abiotic_change	change in abiotic conditions
+natural_resource	chemical	BLN:natural_resource	natural resource
+food	chemical	BLN:food	food
+timber	chemical	BLN:timber	timber
+fuel	chemical	BLN:fuel	fuel
+resource_demand	phenotype	BLN:resource_demand	human demand for natural resources
+resource_extraction	process	BLN:resource_extraction	human extraction of natural resources
+ecosystem_damage	phenotype	BLN:ecosystem_damage	damage to ecosystems
+overexploitation	process	BLN:overexploitation	overexploitation of a natural resource
+overfishing	process	BLN:overfishing	overfishing
+forest_clearing	process	BLN:forest_clearing	clearing of forests
+harvested_population_size	phenotype	BLN:harvested_population_size	size of a harvested population
+resource_depletion	process	BLN:resource_depletion	exhaustion of a natural resource
+sustainable_use	process	BLN:sustainable_use	sustainable use of a natural resource
+use_within_replacement	phenotype	BLN:use_within_replacement	rate of use no greater than rate of replacement
+future_availability	phenotype	BLN:future_availability	availability of natural resources to future generations
+ecosystem_management	process	BLN:ecosystem_management	management of ecosystems and their species
+sustainable_practice	process	BLN:sustainable_practice	sustainable harvesting practice
+fishing_quota	process	BLN:fishing_quota	enforcement of a fishing quota
+net_mesh_limit	process	BLN:net_mesh_limit	use of a minimum net mesh size
+replanting	process	BLN:replanting	replanting of trees after felling
+harvested_pop_stability	phenotype	BLN:harvested_pop_stability	stability of the size of a harvested population
+immature_fish_catch	phenotype	BLN:immature_fish_catch	catch of immature fish
+balanced_management	process	BLN:balanced_management	management balancing human needs and conservation
+economic_needs	phenotype	BLN:economic_needs	economic needs of people
+social_needs	phenotype	BLN:social_needs	social needs of people
+ecological_need	phenotype	BLN:ecological_need	need to protect species and habitats
+employment	phenotype	BLN:employment	employment
+food_supply	phenotype	BLN:food_supply	food supply for people
+adapt_harsh	phenotype	BLN:adapt_harsh	adaptation to harsh abiotic conditions
+compromise	phenotype	BLN:compromise	compromise between human needs and the protection of species and habitats
+offspring_difference	phenotype	BLN:genetic_differences_among_offspring_of_the_same_parents	genetic differences among offspring of the same parents
+offspring_parent_difference	phenotype	BLN:genetic_differences_between_offspring_and_their_parents	genetic differences between offspring and their parents
+unchanged_population_mean	phenotype	BLN:unchanged_mean_phenotype_of_a_population	unchanged mean phenotype of a population
+codom_het_genotype	gene	BLN:heterozygous_genotype_with_two_codominant_alleles	heterozygous genotype with two codominant alleles
+wp_gradient_membrane	phenotype	BLN:wp_gradient_membrane	steepness of the water potential gradient across a membrane

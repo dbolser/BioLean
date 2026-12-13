@@ -324,7 +324,7 @@ aqa-3.1.5.1-3.z	3.1.5.1-3	.rel #isa @ribose @pentose	Ribose is a pentose
 aqa-3.1.5.1-4.a	3.1.5.1-4	.rel #char @dna @double_helix	DNA is a double helix
 aqa-3.1.5.1-4.b	3.1.5.1-4	.count @dna @dna_strand 2	A DNA molecule has two polynucleotide strands
 aqa-3.1.5.1-4.c	3.1.5.1-4	.rel #part @dna @base_pair_hbond	The strands are held by hydrogen bonds between complementary bases
-aqa-3.1.5.1-4.d	3.1.5.1-4	.rel #noncov (@adenine.refine Rel.partOf @dna) @thymine	In DNA adenine pairs with thymine
+aqa-3.1.5.1-4.d	3.1.5.1-4;3.4.2-7	.rel #noncov (@adenine.refine Rel.partOf @dna) @thymine	In DNA adenine pairs with thymine
 aqa-3.1.5.1-4.e	3.1.5.1-4	.rel #noncov (@guanine.refine Rel.partOf @dna) @cytosine	In DNA guanine pairs with cytosine
 aqa-3.1.5.1-4.f	3.1.5.1-4	.rel #noncov (@dna_strand.refine Rel.partOf @dna) @dna_strand	Hydrogen bonds between base pairs hold the two strands together
 aqa-3.1.5.1-4.g	3.1.5.1-4	.rel #isa @dna_strand @polynucleotide	Each strand is a polynucleotide

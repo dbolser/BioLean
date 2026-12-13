@@ -1519,5 +1519,1319 @@ def aqa_3_5_4_6_i : Statement where
   text := "Artificial fertilisers are fertilisers"
   claim := .rel ⟨.ro, 87, false⟩ e_BLN_artificial_fertiliser e_CHEBI_33287
   evidence := []
+/-- The factor that limits photosynthesis is the one in least supply for what is needed -/
+def aqa_3_5_1_4_k01 : Statement where
+  id := "aqa-3.5.1-4.k01"
+  text := "The factor that limits photosynthesis is the one in least supply for what is needed"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_limiting_factor e_BLN_shortest_supply
+  evidence := []
+/-- Raising the limiting factor speeds photosynthesis -/
+def aqa_3_5_1_4_k02 : Statement where
+  id := "aqa-3.5.1-4.k02"
+  text := "Raising the limiting factor speeds photosynthesis"
+  claim := .effect e_BLN_limiting_factor_rise .pos (.phenotype e_BLN_photosynthesis_rate)
+  evidence := []
+/-- Raising a factor that is not limiting leaves the rate about the same -/
+def aqa_3_5_1_4_k03 : Statement where
+  id := "aqa-3.5.1-4.k03"
+  text := "Raising a factor that is not limiting leaves the rate about the same"
+  claim := .quant .most (.noEffect e_BLN_nonlimiting_factor_rise (.phenotype e_BLN_photosynthesis_rate))
+  evidence := []
+/-- Raise the limiting factor far enough and a different factor becomes the limit -/
+def aqa_3_5_1_4_k04 : Statement where
+  id := "aqa-3.5.1-4.k04"
+  text := "Raise the limiting factor far enough and a different factor becomes the limit"
+  claim := .quant .most (.effect e_BLN_limiting_factor_rise .pos (.process e_BLN_limit_shift))
+  evidence := []
+/-- Light intensity can be what limits photosynthesis -/
+def aqa_3_5_1_4_k05 : Statement where
+  id := "aqa-3.5.1-4.k05"
+  text := "Light intensity can be what limits photosynthesis"
+  claim := .quant .some (.rel Rel.isA e_BLN_light_intensity e_BLN_limiting_factor)
+  evidence := []
+/-- The light-dependent stage takes in light -/
+def aqa_3_5_1_4_k06 : Statement where
+  id := "aqa-3.5.1-4.k06"
+  text := "The light-dependent stage takes in light"
+  claim := .rel Rel.hasInput (e_GO_0019684.inCtx { component := e_GO_0009507 }) e_CHEBI_30212
+  evidence := []
+/-- The light-dependent stage includes absorbing light -/
+def aqa_3_5_1_4_k07 : Statement where
+  id := "aqa-3.5.1-4.k07"
+  text := "The light-dependent stage includes absorbing light"
+  claim := .rel Rel.hasPart (e_GO_0019684.inCtx { component := e_GO_0009507 }) e_GO_0016037
+  evidence := []
+/-- When light is short, more light speeds photosynthesis through the light-dependent stage -/
+def aqa_3_5_1_4_k08 : Statement where
+  id := "aqa-3.5.1-4.k08"
+  text := "When light is short, more light speeds photosynthesis through the light-dependent stage"
+  claim := .mediatedBy e_BLN_light_rise_limiting .pos (.phenotype e_BLN_photosynthesis_rate) (.process (e_GO_0019684.inCtx { component := e_GO_0009507 }))
+  evidence := []
+/-- When light is short, more light gives more ATP -/
+def aqa_3_5_1_4_k09 : Statement where
+  id := "aqa-3.5.1-4.k09"
+  text := "When light is short, more light gives more ATP"
+  claim := .effect e_BLN_light_rise_limiting .pos (.amount e_CHEBI_15422)
+  evidence := []
+/-- When light is short, more light gives more reduced NADP -/
+def aqa_3_5_1_4_k10 : Statement where
+  id := "aqa-3.5.1-4.k10"
+  text := "When light is short, more light gives more reduced NADP"
+  claim := .effect e_BLN_light_rise_limiting .pos (.amount e_CHEBI_16474)
+  evidence := []
+/-- Carbon dioxide concentration can be what limits photosynthesis -/
+def aqa_3_5_1_4_k11 : Statement where
+  id := "aqa-3.5.1-4.k11"
+  text := "Carbon dioxide concentration can be what limits photosynthesis"
+  claim := .quant .some (.rel Rel.isA e_BLN_co2_conc e_BLN_limiting_factor)
+  evidence := []
+/-- Rubisco fixes carbon dioxide -/
+def aqa_3_5_1_4_k12 : Statement where
+  id := "aqa-3.5.1-4.k12"
+  text := "Rubisco fixes carbon dioxide"
+  claim := .rel Rel.capableOf e_BLN_rubisco e_GO_0015977
+  evidence := []
+/-- The rubisco reaction takes in carbon dioxide -/
+def aqa_3_5_1_4_k13 : Statement where
+  id := "aqa-3.5.1-4.k13"
+  text := "The rubisco reaction takes in carbon dioxide"
+  claim := .rel Rel.hasInput e_BLN_rubp_carboxylation e_CHEBI_16526
+  evidence := []
+/-- The rubisco reaction is carbon fixation -/
+def aqa_3_5_1_4_k14 : Statement where
+  id := "aqa-3.5.1-4.k14"
+  text := "The rubisco reaction is carbon fixation"
+  claim := .rel Rel.isA e_BLN_rubp_carboxylation e_GO_0015977
+  evidence := []
+/-- Carbon fixation is a step of the light-independent stage -/
+def aqa_3_5_1_4_k15 : Statement where
+  id := "aqa-3.5.1-4.k15"
+  text := "Carbon fixation is a step of the light-independent stage"
+  claim := .rel Rel.hasPart (e_GO_0019685.inCtx { component := e_GO_0009507 }) e_GO_0015977
+  evidence := []
+/-- When carbon dioxide is short, more of it speeds photosynthesis through the rubisco reaction -/
+def aqa_3_5_1_4_k16 : Statement where
+  id := "aqa-3.5.1-4.k16"
+  text := "When carbon dioxide is short, more of it speeds photosynthesis through the rubisco reaction"
+  claim := .mediatedBy e_BLN_co2_rise_limiting .pos (.phenotype e_BLN_photosynthesis_rate) (.process e_BLN_rubp_carboxylation)
+  evidence := []
+/-- Temperature can be what limits photosynthesis -/
+def aqa_3_5_1_4_k17 : Statement where
+  id := "aqa-3.5.1-4.k17"
+  text := "Temperature can be what limits photosynthesis"
+  claim := .quant .some (.rel Rel.isA e_BLN_reaction_temp e_BLN_limiting_factor)
+  evidence := []
+/-- Rubisco is an enzyme -/
+def aqa_3_5_1_4_k18 : Statement where
+  id := "aqa-3.5.1-4.k18"
+  text := "Rubisco is an enzyme"
+  claim := .rel Rel.isA e_BLN_rubisco e_BLN_enzyme
+  evidence := []
+/-- Rubisco takes part in the light-independent stage -/
+def aqa_3_5_1_4_k19 : Statement where
+  id := "aqa-3.5.1-4.k19"
+  text := "Rubisco takes part in the light-independent stage"
+  claim := .rel ⟨.ro, 57, false⟩ (e_GO_0019685.inCtx { component := e_GO_0009507 }) e_BLN_rubisco
+  evidence := []
+/-- Warming below the optimum raises rubisco activity -/
+def aqa_3_5_1_4_k20 : Statement where
+  id := "aqa-3.5.1-4.k20"
+  text := "Warming below the optimum raises rubisco activity"
+  claim := .effect e_BLN_temp_below .pos (.activity e_BLN_rubisco)
+  evidence := []
+/-- When temperature is the limit, warming speeds photosynthesis by raising rubisco activity -/
+def aqa_3_5_1_4_k21 : Statement where
+  id := "aqa-3.5.1-4.k21"
+  text := "When temperature is the limit, warming speeds photosynthesis by raising rubisco activity"
+  claim := .mediatedBy e_BLN_temp_rise_limiting .pos (.phenotype e_BLN_photosynthesis_rate) (.activity e_BLN_rubisco)
+  evidence := []
+/-- Past the optimum temperature photosynthesis slows -/
+def aqa_3_5_1_4_k22 : Statement where
+  id := "aqa-3.5.1-4.k22"
+  text := "Past the optimum temperature photosynthesis slows"
+  claim := .effect e_BLN_temp_above .neg (.phenotype e_BLN_photosynthesis_rate)
+  evidence := []
+/-- Past the optimum rubisco denatures -/
+def aqa_3_5_1_4_k23 : Statement where
+  id := "aqa-3.5.1-4.k23"
+  text := "Past the optimum rubisco denatures"
+  claim := .effect e_BLN_temp_above .pos (.process e_BLN_rubisco_denaturation)
+  evidence := []
+/-- Denatured rubisco works less -/
+def aqa_3_5_1_4_k24 : Statement where
+  id := "aqa-3.5.1-4.k24"
+  text := "Denatured rubisco works less"
+  claim := .effect e_BLN_rubisco_denaturation .neg (.activity e_BLN_rubisco)
+  evidence := []
+/-- Too hot slows photosynthesis because rubisco denatures -/
+def aqa_3_5_1_4_k25 : Statement where
+  id := "aqa-3.5.1-4.k25"
+  text := "Too hot slows photosynthesis because rubisco denatures"
+  claim := .mediatedBy e_BLN_temp_above .neg (.phenotype e_BLN_photosynthesis_rate) (.process e_BLN_rubisco_denaturation)
+  evidence := []
+/-- Such a graph mostly has a climbing stretch -/
+def aqa_3_5_1_4_k26 : Statement where
+  id := "aqa-3.5.1-4.k26"
+  text := "Such a graph mostly has a climbing stretch"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_rate_curve e_BLN_rising_part)
+  evidence := []
+/-- and a flat stretch -/
+def aqa_3_5_1_4_k27 : Statement where
+  id := "aqa-3.5.1-4.k27"
+  text := "and a flat stretch"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_rate_curve e_BLN_level_part)
+  evidence := []
+/-- The climb comes at lower values of the plotted factor than the flat stretch -/
+def aqa_3_5_1_4_k28 : Statement where
+  id := "aqa-3.5.1-4.k28"
+  text := "The climb comes at lower values of the plotted factor than the flat stretch"
+  claim := .less e_BLN_rising_part e_BLN_level_part e_BLN_plotted_factor
+  evidence := []
+/-- On the climb the plotted factor raises the rate -/
+def aqa_3_5_1_4_k29 : Statement where
+  id := "aqa-3.5.1-4.k29"
+  text := "On the climb the plotted factor raises the rate"
+  claim := .effect e_BLN_plotted_factor .pos (.phenotype e_BLN_rising_rate)
+  evidence := []
+/-- On the flat stretch the plotted factor no longer changes the rate -/
+def aqa_3_5_1_4_k30 : Statement where
+  id := "aqa-3.5.1-4.k30"
+  text := "On the flat stretch the plotted factor no longer changes the rate"
+  claim := .noEffect e_BLN_plotted_factor (.phenotype e_BLN_plateau_rate)
+  evidence := []
+/-- On the flat stretch another factor sets the rate -/
+def aqa_3_5_1_4_k31 : Statement where
+  id := "aqa-3.5.1-4.k31"
+  text := "On the flat stretch another factor sets the rate"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_plateau_rate e_BLN_other_limiting_factor
+  evidence := []
+/-- Nearly all saprobionts are microbes -/
+def aqa_3_5_4_3_k01 : Statement where
+  id := "aqa-3.5.4-3.k01"
+  text := "Nearly all saprobionts are microbes"
+  claim := .quant .most (.rel Rel.isA e_BLN_saprobiont e_BLN_microorganisms)
+  evidence := []
+/-- Mostly they are fungi or bacteria -/
+def aqa_3_5_4_3_k02 : Statement where
+  id := "aqa-3.5.4-3.k02"
+  text := "Mostly they are fungi or bacteria"
+  claim := .quant .most (.rel Rel.isA e_BLN_saprobiont e_BLN_fungi_or_bacteria)
+  evidence := []
+/-- Some saprobionts are fungi -/
+def aqa_3_5_4_3_k03 : Statement where
+  id := "aqa-3.5.4-3.k03"
+  text := "Some saprobionts are fungi"
+  claim := .quant .some (.rel Rel.isA e_BLN_saprobiont e_NCBITaxon_4751)
+  evidence := []
+/-- Some saprobionts are bacteria -/
+def aqa_3_5_4_3_k04 : Statement where
+  id := "aqa-3.5.4-3.k04"
+  text := "Some saprobionts are bacteria"
+  claim := .quant .some (.rel Rel.isA e_BLN_saprobiont e_NCBITaxon_2)
+  evidence := []
+/-- Saprobionts are decomposers -/
+def aqa_3_5_4_3_k05 : Statement where
+  id := "aqa-3.5.4-3.k05"
+  text := "Saprobionts are decomposers"
+  claim := .rel Rel.isA e_BLN_saprobiont e_BLN_decomposers
+  evidence := []
+/-- Saprobionts feed on dead organic material -/
+def aqa_3_5_4_3_k06 : Statement where
+  id := "aqa-3.5.4-3.k06"
+  text := "Saprobionts feed on dead organic material"
+  claim := .rel ⟨.ro, 2457, false⟩ e_BLN_saprobiont e_ENVO_01001103
+  evidence := []
+/-- Some feed on dead plants -/
+def aqa_3_5_4_3_k07 : Statement where
+  id := "aqa-3.5.4-3.k07"
+  text := "Some feed on dead plants"
+  claim := .quant .some (.rel ⟨.ro, 2457, false⟩ e_BLN_saprobiont e_BLN_dead_plant_remains)
+  evidence := []
+/-- Some feed on dead animals -/
+def aqa_3_5_4_3_k08 : Statement where
+  id := "aqa-3.5.4-3.k08"
+  text := "Some feed on dead animals"
+  claim := .quant .some (.rel ⟨.ro, 2457, false⟩ e_BLN_saprobiont e_BLN_dead_animal_remains)
+  evidence := []
+/-- Some feed on faeces -/
+def aqa_3_5_4_3_k09 : Statement where
+  id := "aqa-3.5.4-3.k09"
+  text := "Some feed on faeces"
+  claim := .quant .some (.rel ⟨.ro, 2457, false⟩ e_BLN_saprobiont e_UBERON_0001988)
+  evidence := []
+/-- Saprobionts digest food outside their cells -/
+def aqa_3_5_4_3_k10 : Statement where
+  id := "aqa-3.5.4-3.k10"
+  text := "Saprobionts digest food outside their cells"
+  claim := .rel Rel.capableOf e_BLN_saprobiont e_BLN_extracellular_digestion
+  evidence := []
+/-- Saprobionts release digestive enzymes onto dead matter -/
+def aqa_3_5_4_3_k11 : Statement where
+  id := "aqa-3.5.4-3.k11"
+  text := "Saprobionts release digestive enzymes onto dead matter"
+  claim := .rel Rel.capableOf e_BLN_saprobiont (e_BLN_sap_enzyme_secretion.refine ⟨.ro, 2339, false⟩ e_ENVO_01001103)
+  evidence := []
+/-- Their outside digestion starts by releasing enzymes onto the dead matter -/
+def aqa_3_5_4_3_k12 : Statement where
+  id := "aqa-3.5.4-3.k12"
+  text := "Their outside digestion starts by releasing enzymes onto the dead matter"
+  claim := .rel Rel.hasPart (e_BLN_extracellular_digestion.inCtx { taxon := e_BLN_saprobiont }) (e_BLN_sap_enzyme_secretion.refine ⟨.ro, 2339, false⟩ e_ENVO_01001103)
+  evidence := []
+/-- Their outside digestion acts on dead matter -/
+def aqa_3_5_4_3_k13 : Statement where
+  id := "aqa-3.5.4-3.k13"
+  text := "Their outside digestion acts on dead matter"
+  claim := .rel Rel.hasInput (e_BLN_extracellular_digestion.inCtx { taxon := e_BLN_saprobiont }) e_ENVO_01001103
+  evidence := []
+/-- Their outside digestion gives soluble products -/
+def aqa_3_5_4_3_k14 : Statement where
+  id := "aqa-3.5.4-3.k14"
+  text := "Their outside digestion gives soluble products"
+  claim := .rel Rel.hasOutput (e_BLN_extracellular_digestion.inCtx { taxon := e_BLN_saprobiont }) e_BLN_soluble_product
+  evidence := []
+/-- Saprobionts take up the soluble products -/
+def aqa_3_5_4_3_k15 : Statement where
+  id := "aqa-3.5.4-3.k15"
+  text := "Saprobionts take up the soluble products"
+  claim := .rel Rel.capableOf e_BLN_saprobiont e_BLN_sap_absorption
+  evidence := []
+/-- What they take up is what the outside digestion made -/
+def aqa_3_5_4_3_k16 : Statement where
+  id := "aqa-3.5.4-3.k16"
+  text := "What they take up is what the outside digestion made"
+  claim := .rel Rel.hasInput e_BLN_sap_absorption (e_BLN_soluble_product.refine ⟨.ro, 2354, false⟩ e_BLN_extracellular_digestion)
+  evidence := []
+/-- Saprobionts break down dead organic matter -/
+def aqa_3_5_4_3_k17 : Statement where
+  id := "aqa-3.5.4-3.k17"
+  text := "Saprobionts break down dead organic matter"
+  claim := .rel Rel.capableOf e_BLN_saprobiont e_BLN_decomposition
+  evidence := []
+/-- Their decomposition breaks down organic compounds -/
+def aqa_3_5_4_3_k18 : Statement where
+  id := "aqa-3.5.4-3.k18"
+  text := "Their decomposition breaks down organic compounds"
+  claim := .rel ⟨.ro, 2586, false⟩ (e_BLN_decomposition.inCtx { taxon := e_BLN_saprobiont }) e_CHEBI_50860
+  evidence := []
+/-- Their decomposition releases inorganic ions -/
+def aqa_3_5_4_3_k19 : Statement where
+  id := "aqa-3.5.4-3.k19"
+  text := "Their decomposition releases inorganic ions"
+  claim := .rel Rel.hasOutput (e_BLN_decomposition.inCtx { taxon := e_BLN_saprobiont }) e_CHEBI_36914
+  evidence := []
+/-- Breakdown of dead matter by saprobionts in soil adds inorganic ions to the soil -/
+def aqa_3_5_4_3_k20 : Statement where
+  id := "aqa-3.5.4-3.k20"
+  text := "Breakdown of dead matter by saprobionts in soil adds inorganic ions to the soil"
+  claim := .effect (e_BLN_decomposition.inCtx { anatomy := e_ENVO_00001998, taxon := e_BLN_saprobiont }) .pos (.amount (e_CHEBI_36914.refine Rel.locatedIn e_ENVO_00001998))
+  evidence := []
+/-- Ammonium is an inorganic ion -/
+def aqa_3_5_4_3_k21 : Statement where
+  id := "aqa-3.5.4-3.k21"
+  text := "Ammonium is an inorganic ion"
+  claim := .rel Rel.isA e_CHEBI_28938 e_CHEBI_36914
+  evidence := []
+/-- Usually it adds ammonium to the soil -/
+def aqa_3_5_4_3_k22 : Statement where
+  id := "aqa-3.5.4-3.k22"
+  text := "Usually it adds ammonium to the soil"
+  claim := .quant .most (.effect (e_BLN_decomposition.inCtx { anatomy := e_ENVO_00001998, taxon := e_BLN_saprobiont }) .pos (.amount (e_CHEBI_28938.refine Rel.locatedIn e_ENVO_00001998)))
+  evidence := []
+/-- Usually it adds phosphate to the soil -/
+def aqa_3_5_4_3_k23 : Statement where
+  id := "aqa-3.5.4-3.k23"
+  text := "Usually it adds phosphate to the soil"
+  claim := .quant .most (.effect (e_BLN_decomposition.inCtx { anatomy := e_ENVO_00001998, taxon := e_BLN_saprobiont }) .pos (.amount (e_CHEBI_26020.refine Rel.locatedIn e_ENVO_00001998)))
+  evidence := []
+/-- Saprobionts take part in recycling nitrogen -/
+def aqa_3_5_4_3_k24 : Statement where
+  id := "aqa-3.5.4-3.k24"
+  text := "Saprobionts take part in recycling nitrogen"
+  claim := .rel ⟨.ro, 57, false⟩ e_ENVO_01001330 e_BLN_saprobiont
+  evidence := []
+/-- Saprobionts take part in recycling phosphorus -/
+def aqa_3_5_4_3_k25 : Statement where
+  id := "aqa-3.5.4-3.k25"
+  text := "Saprobionts take part in recycling phosphorus"
+  claim := .rel ⟨.ro, 57, false⟩ e_ENVO_01001332 e_BLN_saprobiont
+  evidence := []
+/-- Saprobionts drive nitrogen recycling by decomposing dead matter -/
+def aqa_3_5_4_3_k26 : Statement where
+  id := "aqa-3.5.4-3.k26"
+  text := "Saprobionts drive nitrogen recycling by decomposing dead matter"
+  claim := .mediatedBy e_BLN_saprobiont .pos (.process e_ENVO_01001330) (.process (e_BLN_decomposition.inCtx { taxon := e_BLN_saprobiont }))
+  evidence := []
+/-- Saprobionts drive phosphorus recycling by decomposing dead matter -/
+def aqa_3_5_4_3_k27 : Statement where
+  id := "aqa-3.5.4-3.k27"
+  text := "Saprobionts drive phosphorus recycling by decomposing dead matter"
+  claim := .mediatedBy e_BLN_saprobiont .pos (.process e_ENVO_01001332) (.process (e_BLN_decomposition.inCtx { taxon := e_BLN_saprobiont }))
+  evidence := []
+/-- Plants take up inorganic ions from the soil -/
+def aqa_3_5_4_3_k28 : Statement where
+  id := "aqa-3.5.4-3.k28"
+  text := "Plants take up inorganic ions from the soil"
+  claim := .rel Rel.hasInput e_BLN_plant_ion_uptake (e_CHEBI_36914.refine Rel.locatedIn e_ENVO_00001998)
+  evidence := []
+/-- Ions freed by saprobionts are available for plants to take up -/
+def aqa_3_5_4_3_k29 : Statement where
+  id := "aqa-3.5.4-3.k29"
+  text := "Ions freed by saprobionts are available for plants to take up"
+  claim := .rel ⟨.ro, 2413, false⟩ (e_BLN_decomposition.inCtx { anatomy := e_ENVO_00001998, taxon := e_BLN_saprobiont }) e_BLN_plant_ion_uptake
+  evidence := []
+/-- Their decomposition helps plants take up ions -/
+def aqa_3_5_4_3_k30 : Statement where
+  id := "aqa-3.5.4-3.k30"
+  text := "Their decomposition helps plants take up ions"
+  claim := .quant .most (.effect (e_BLN_decomposition.inCtx { anatomy := e_ENVO_00001998, taxon := e_BLN_saprobiont }) .pos (.process e_BLN_plant_ion_uptake))
+  evidence := []
+/-- The fungus-root partnership usually benefits both sides -/
+def aqa_3_5_4_4_k01 : Statement where
+  id := "aqa-3.5.4-4.k01"
+  text := "The fungus-root partnership usually benefits both sides"
+  claim := .quant .most (.rel Rel.isA e_BLN_mycorrhizal_symbiosis e_BLN_mutualism)
+  evidence := []
+/-- The partnership involves a fungus -/
+def aqa_3_5_4_4_k02 : Statement where
+  id := "aqa-3.5.4-4.k02"
+  text := "The partnership involves a fungus"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_mycorrhizal_symbiosis e_BLN_mycorrhizal_fungus
+  evidence := []
+/-- and a plant root -/
+def aqa_3_5_4_4_k03 : Statement where
+  id := "aqa-3.5.4-4.k03"
+  text := "and a plant root"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_mycorrhizal_symbiosis e_PO_0009005
+  evidence := []
+/-- A mycorrhizal fungus is a fungus -/
+def aqa_3_5_4_4_k04 : Statement where
+  id := "aqa-3.5.4-4.k04"
+  text := "A mycorrhizal fungus is a fungus"
+  claim := .rel Rel.isA e_BLN_mycorrhizal_fungus e_NCBITaxon_4751
+  evidence := []
+/-- A mycorrhiza is the site of the partnership -/
+def aqa_3_5_4_4_k05 : Statement where
+  id := "aqa-3.5.4-4.k05"
+  text := "A mycorrhiza is the site of the partnership"
+  claim := .rel ⟨.ro, 56, false⟩ e_BLN_mycorrhiza e_BLN_mycorrhizal_symbiosis
+  evidence := []
+/-- A mycorrhiza includes a root -/
+def aqa_3_5_4_4_k06 : Statement where
+  id := "aqa-3.5.4-4.k06"
+  text := "A mycorrhiza includes a root"
+  claim := .rel Rel.hasPart e_BLN_mycorrhiza e_PO_0009005
+  evidence := []
+/-- A mycorrhiza includes fungal hyphae -/
+def aqa_3_5_4_4_k07 : Statement where
+  id := "aqa-3.5.4-4.k07"
+  text := "A mycorrhiza includes fungal hyphae"
+  claim := .rel Rel.hasPart e_BLN_mycorrhiza e_BLN_mycorrhizal_hypha
+  evidence := []
+/-- The hyphae belong to the fungus -/
+def aqa_3_5_4_4_k08 : Statement where
+  id := "aqa-3.5.4-4.k08"
+  text := "The hyphae belong to the fungus"
+  claim := .rel Rel.partOf e_BLN_mycorrhizal_hypha e_BLN_mycorrhizal_fungus
+  evidence := []
+/-- Some hyphae grow inside the root -/
+def aqa_3_5_4_4_k09 : Statement where
+  id := "aqa-3.5.4-4.k09"
+  text := "Some hyphae grow inside the root"
+  claim := .quant .some (.rel Rel.locatedIn e_BLN_mycorrhizal_hypha e_PO_0009005)
+  evidence := []
+/-- Some hyphae grow on the root surface -/
+def aqa_3_5_4_4_k10 : Statement where
+  id := "aqa-3.5.4-4.k10"
+  text := "Some hyphae grow on the root surface"
+  claim := .quant .some (.rel ⟨.ro, 2220, false⟩ e_BLN_mycorrhizal_hypha e_PO_0009005)
+  evidence := []
+/-- Every mycorrhiza has hyphae out in the soil -/
+def aqa_3_5_4_4_k11 : Statement where
+  id := "aqa-3.5.4-4.k11"
+  text := "Every mycorrhiza has hyphae out in the soil"
+  claim := .rel Rel.hasPart e_BLN_mycorrhiza (e_BLN_mycorrhizal_hypha.refine Rel.locatedIn e_ENVO_00001998)
+  evidence := []
+/-- Hyphae are thinner than roots -/
+def aqa_3_5_4_4_k12 : Statement where
+  id := "aqa-3.5.4-4.k12"
+  text := "Hyphae are thinner than roots"
+  claim := .less e_BLN_mycorrhizal_hypha e_PO_0009005 e_PATO_0001334
+  evidence := []
+/-- Hyphae add area for taking up water and mineral ions -/
+def aqa_3_5_4_4_k13 : Statement where
+  id := "aqa-3.5.4-4.k13"
+  text := "Hyphae add area for taking up water and mineral ions"
+  claim := .effect e_BLN_mycorrhizal_hypha .pos (.phenotype e_BLN_absorptive_area)
+  evidence := []
+/-- A plant with mycorrhizae has more area to take up water and ions -/
+def aqa_3_5_4_4_k14 : Statement where
+  id := "aqa-3.5.4-4.k14"
+  text := "A plant with mycorrhizae has more area to take up water and ions"
+  claim := .effect e_BLN_mycorrhiza .pos (.phenotype (e_BLN_absorptive_area.inCtx { taxon := e_NCBITaxon_33090 }))
+  evidence := []
+/-- Mycorrhizal fungi take things up from the soil through hyphae -/
+def aqa_3_5_4_4_k15 : Statement where
+  id := "aqa-3.5.4-4.k15"
+  text := "Mycorrhizal fungi take things up from the soil through hyphae"
+  claim := .rel Rel.capableOf e_BLN_mycorrhizal_fungus e_BLN_hyphal_absorption
+  evidence := []
+/-- They take up soil water -/
+def aqa_3_5_4_4_k16 : Statement where
+  id := "aqa-3.5.4-4.k16"
+  text := "They take up soil water"
+  claim := .rel Rel.hasInput e_BLN_hyphal_absorption (e_CHEBI_15377.refine Rel.locatedIn e_ENVO_00001998)
+  evidence := []
+/-- They take up inorganic ions from the soil -/
+def aqa_3_5_4_4_k17 : Statement where
+  id := "aqa-3.5.4-4.k17"
+  text := "They take up inorganic ions from the soil"
+  claim := .rel Rel.hasInput e_BLN_hyphal_absorption (e_CHEBI_36914.refine Rel.locatedIn e_ENVO_00001998)
+  evidence := []
+/-- Usually including phosphate -/
+def aqa_3_5_4_4_k18 : Statement where
+  id := "aqa-3.5.4-4.k18"
+  text := "Usually including phosphate"
+  claim := .quant .most (.rel Rel.hasInput e_BLN_hyphal_absorption (e_CHEBI_26020.refine Rel.locatedIn e_ENVO_00001998))
+  evidence := []
+/-- Mostly from soil the roots do not reach -/
+def aqa_3_5_4_4_k19 : Statement where
+  id := "aqa-3.5.4-4.k19"
+  text := "Mostly from soil the roots do not reach"
+  claim := .quant .most (.rel Rel.occursIn e_BLN_hyphal_absorption e_BLN_soil_beyond_root)
+  evidence := []
+/-- Water and ions pass from fungus to plant -/
+def aqa_3_5_4_4_k20 : Statement where
+  id := "aqa-3.5.4-4.k20"
+  text := "Water and ions pass from fungus to plant"
+  claim := .rel Rel.capableOf e_BLN_mycorrhiza e_BLN_fungus_to_plant
+  evidence := []
+/-- What the hyphae take up is passed on -/
+def aqa_3_5_4_4_k21 : Statement where
+  id := "aqa-3.5.4-4.k21"
+  text := "What the hyphae take up is passed on"
+  claim := .rel ⟨.ro, 2413, false⟩ e_BLN_hyphal_absorption e_BLN_fungus_to_plant
+  evidence := []
+/-- The fungus passes water to the plant -/
+def aqa_3_5_4_4_k22 : Statement where
+  id := "aqa-3.5.4-4.k22"
+  text := "The fungus passes water to the plant"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_fungus_to_plant e_CHEBI_15377
+  evidence := []
+/-- The fungus passes inorganic ions to the plant -/
+def aqa_3_5_4_4_k23 : Statement where
+  id := "aqa-3.5.4-4.k23"
+  text := "The fungus passes inorganic ions to the plant"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_fungus_to_plant e_CHEBI_36914
+  evidence := []
+/-- The transfer ends in the root -/
+def aqa_3_5_4_4_k24 : Statement where
+  id := "aqa-3.5.4-4.k24"
+  text := "The transfer ends in the root"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_fungus_to_plant e_PO_0009005
+  evidence := []
+/-- Hyphae keep water and ions near the roots -/
+def aqa_3_5_4_4_k25 : Statement where
+  id := "aqa-3.5.4-4.k25"
+  text := "Hyphae keep water and ions near the roots"
+  claim := .rel Rel.capableOf e_BLN_mycorrhizal_fungus e_BLN_water_retention_root
+  evidence := []
+/-- So mycorrhizae usually help plants survive drought -/
+def aqa_3_5_4_4_k26 : Statement where
+  id := "aqa-3.5.4-4.k26"
+  text := "So mycorrhizae usually help plants survive drought"
+  claim := .quant .most (.mediatedBy e_BLN_mycorrhiza .pos (.phenotype e_BLN_drought_resistance) (.process e_BLN_water_retention_root))
+  evidence := []
+/-- Mycorrhizae usually help plants take up ions in short supply -/
+def aqa_3_5_4_4_k27 : Statement where
+  id := "aqa-3.5.4-4.k27"
+  text := "Mycorrhizae usually help plants take up ions in short supply"
+  claim := .quant .most (.effect e_BLN_mycorrhiza .pos (.process e_BLN_scarce_ion_uptake))
+  evidence := []
+/-- Mycorrhizae usually raise ion uptake by plants -/
+def aqa_3_5_4_4_k28 : Statement where
+  id := "aqa-3.5.4-4.k28"
+  text := "Mycorrhizae usually raise ion uptake by plants"
+  claim := .quant .most (.effect e_BLN_mycorrhiza .pos (.process e_BLN_plant_ion_uptake))
+  evidence := []
+/-- Usually the plant feeds the fungus -/
+def aqa_3_5_4_4_k29 : Statement where
+  id := "aqa-3.5.4-4.k29"
+  text := "Usually the plant feeds the fungus"
+  claim := .quant .most (.rel Rel.capableOf e_BLN_mycorrhiza e_BLN_plant_to_fungus)
+  evidence := []
+/-- The plant passes organic compounds to the fungus -/
+def aqa_3_5_4_4_k30 : Statement where
+  id := "aqa-3.5.4-4.k30"
+  text := "The plant passes organic compounds to the fungus"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_plant_to_fungus e_CHEBI_50860
+  evidence := []
+/-- These include sugars -/
+def aqa_3_5_4_4_k31 : Statement where
+  id := "aqa-3.5.4-4.k31"
+  text := "These include sugars"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_plant_to_fungus e_CHEBI_16646
+  evidence := []
+/-- This transfer starts in the root -/
+def aqa_3_5_4_4_k32 : Statement where
+  id := "aqa-3.5.4-4.k32"
+  text := "This transfer starts in the root"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_plant_to_fungus e_PO_0009005
+  evidence := []
+/-- The fungus gets its food from the plant -/
+def aqa_3_5_4_4_k33 : Statement where
+  id := "aqa-3.5.4-4.k33"
+  text := "The fungus gets its food from the plant"
+  claim := .rel ⟨.ro, 2457, false⟩ e_BLN_mycorrhizal_fungus e_NCBITaxon_33090
+  evidence := []
+/-- The rubisco step belongs to the light-independent stage -/
+def aqa_3_5_1_4_k32 : Statement where
+  id := "aqa-3.5.1-4.k32"
+  text := "The rubisco step belongs to the light-independent stage"
+  claim := .rel Rel.hasPart (e_GO_0019685.inCtx { component := e_GO_0009507 }) e_BLN_rubp_carboxylation
+  evidence := []
+/-- Rubisco takes part in each carboxylation of RuBP -/
+def aqa_3_5_1_4_k33 : Statement where
+  id := "aqa-3.5.1-4.k33"
+  text := "Rubisco takes part in each carboxylation of RuBP"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_rubp_carboxylation e_BLN_rubisco
+  evidence := []
+/-- Dead plant material counts as detritus -/
+def aqa_3_5_4_3_k31 : Statement where
+  id := "aqa-3.5.4-3.k31"
+  text := "Dead plant material counts as detritus"
+  claim := .rel Rel.isA e_BLN_dead_plant_remains e_ENVO_01001103
+  evidence := []
+/-- Dead animal material counts as detritus -/
+def aqa_3_5_4_3_k32 : Statement where
+  id := "aqa-3.5.4-3.k32"
+  text := "Dead animal material counts as detritus"
+  claim := .rel Rel.isA e_BLN_dead_animal_remains e_ENVO_01001103
+  evidence := []
+/-- Saprobiont breakdown in soil splits organic compounds -/
+def aqa_3_5_4_3_k33 : Statement where
+  id := "aqa-3.5.4-3.k33"
+  text := "Saprobiont breakdown in soil splits organic compounds"
+  claim := .rel ⟨.ro, 2586, false⟩ (e_BLN_decomposition.inCtx { anatomy := e_ENVO_00001998, taxon := e_BLN_saprobiont }) e_CHEBI_50860
+  evidence := []
+/-- Saprobiont breakdown in soil gives off inorganic ions -/
+def aqa_3_5_4_3_k34 : Statement where
+  id := "aqa-3.5.4-3.k34"
+  text := "Saprobiont breakdown in soil gives off inorganic ions"
+  claim := .rel Rel.hasOutput (e_BLN_decomposition.inCtx { anatomy := e_ENVO_00001998, taxon := e_BLN_saprobiont }) e_CHEBI_36914
+  evidence := []
+/-- Every mycorrhiza has hyphae within the root -/
+def aqa_3_5_4_4_k34 : Statement where
+  id := "aqa-3.5.4-4.k34"
+  text := "Every mycorrhiza has hyphae within the root"
+  claim := .rel Rel.hasPart e_BLN_mycorrhiza (e_BLN_mycorrhizal_hypha.refine Rel.locatedIn e_PO_0009005)
+  evidence := []
+/-- Every mycorrhiza has hyphae next to the root -/
+def aqa_3_5_4_4_k35 : Statement where
+  id := "aqa-3.5.4-4.k35"
+  text := "Every mycorrhiza has hyphae next to the root"
+  claim := .rel Rel.hasPart e_BLN_mycorrhiza (e_BLN_mycorrhizal_hypha.refine ⟨.ro, 2220, false⟩ e_PO_0009005)
+  evidence := []
+/-- Nitrogen-fixing bacteria carry out nitrogen fixation -/
+def aqa_3_5_4_5_k01 : Statement where
+  id := "aqa-3.5.4-5.k01"
+  text := "Nitrogen-fixing bacteria carry out nitrogen fixation"
+  claim := .rel Rel.capableOf e_BLN_n_fixing_bacteria e_GO_0009399
+  evidence := []
+/-- Fixation takes in nitrogen gas -/
+def aqa_3_5_4_5_k02 : Statement where
+  id := "aqa-3.5.4-5.k02"
+  text := "Fixation takes in nitrogen gas"
+  claim := .rel Rel.hasInput e_GO_0009399 e_CHEBI_17997
+  evidence := []
+/-- The nitrogen gas fixed usually comes from the air -/
+def aqa_3_5_4_5_k03 : Statement where
+  id := "aqa-3.5.4-5.k03"
+  text := "The nitrogen gas fixed usually comes from the air"
+  claim := .quant .most (.rel Rel.hasInput e_GO_0009399 (e_CHEBI_17997.refine Rel.locatedIn e_ENVO_00002005))
+  evidence := []
+/-- Fixation gives ammonia -/
+def aqa_3_5_4_5_k04 : Statement where
+  id := "aqa-3.5.4-5.k04"
+  text := "Fixation gives ammonia"
+  claim := .rel Rel.hasOutput e_GO_0009399 e_CHEBI_16134
+  evidence := []
+/-- Fixation is a reduction -/
+def aqa_3_5_4_5_k05 : Statement where
+  id := "aqa-3.5.4-5.k05"
+  text := "Fixation is a reduction"
+  claim := .rel Rel.isA e_GO_0009399 e_BLN_chem_reduction
+  evidence := []
+/-- Ammonia is the starting point of ammonium formation -/
+def aqa_3_5_4_5_k06 : Statement where
+  id := "aqa-3.5.4-5.k06"
+  text := "Ammonia is the starting point of ammonium formation"
+  claim := .rel Rel.hasInput e_BLN_ammonium_formation e_CHEBI_16134
+  evidence := []
+/-- Ammonia turns into ammonium ions -/
+def aqa_3_5_4_5_k07 : Statement where
+  id := "aqa-3.5.4-5.k07"
+  text := "Ammonia turns into ammonium ions"
+  claim := .rel Rel.hasOutput e_BLN_ammonium_formation e_CHEBI_28938
+  evidence := []
+/-- The ammonia from fixation goes on to form ammonium ions -/
+def aqa_3_5_4_5_k08 : Statement where
+  id := "aqa-3.5.4-5.k08"
+  text := "The ammonia from fixation goes on to form ammonium ions"
+  claim := .rel ⟨.ro, 2413, false⟩ e_GO_0009399 e_BLN_ammonium_formation
+  evidence := []
+/-- Most plants can take up ammonium ions -/
+def aqa_3_5_4_5_k09 : Statement where
+  id := "aqa-3.5.4-5.k09"
+  text := "Most plants can take up ammonium ions"
+  claim := .quant .most (.rel Rel.capableOf e_NCBITaxon_33090 e_BLN_ammonium_uptake)
+  evidence := []
+/-- Ammonium uptake takes in ammonium ions -/
+def aqa_3_5_4_5_k10 : Statement where
+  id := "aqa-3.5.4-5.k10"
+  text := "Ammonium uptake takes in ammonium ions"
+  claim := .rel Rel.hasInput e_BLN_ammonium_uptake e_CHEBI_28938
+  evidence := []
+/-- Free-living fixers are nitrogen-fixing bacteria -/
+def aqa_3_5_4_5_k11 : Statement where
+  id := "aqa-3.5.4-5.k11"
+  text := "Free-living fixers are nitrogen-fixing bacteria"
+  claim := .rel Rel.isA e_BLN_free_n_fixer e_BLN_n_fixing_bacteria
+  evidence := []
+/-- Some free-living fixers live in soil -/
+def aqa_3_5_4_5_k12 : Statement where
+  id := "aqa-3.5.4-5.k12"
+  text := "Some free-living fixers live in soil"
+  claim := .quant .some (.rel Rel.locatedIn e_BLN_free_n_fixer e_ENVO_00001998)
+  evidence := []
+/-- Some nitrogen-fixing bacteria live in soil -/
+def aqa_3_5_4_5_k13 : Statement where
+  id := "aqa-3.5.4-5.k13"
+  text := "Some nitrogen-fixing bacteria live in soil"
+  claim := .quant .some (.rel Rel.locatedIn e_BLN_n_fixing_bacteria e_ENVO_00001998)
+  evidence := []
+/-- Nodule bacteria are nitrogen-fixing bacteria -/
+def aqa_3_5_4_5_k14 : Statement where
+  id := "aqa-3.5.4-5.k14"
+  text := "Nodule bacteria are nitrogen-fixing bacteria"
+  claim := .rel Rel.isA e_BLN_nodule_n_fixer e_BLN_n_fixing_bacteria
+  evidence := []
+/-- Nodule bacteria live inside root nodules -/
+def aqa_3_5_4_5_k15 : Statement where
+  id := "aqa-3.5.4-5.k15"
+  text := "Nodule bacteria live inside root nodules"
+  claim := .rel Rel.locatedIn e_BLN_nodule_n_fixer e_BLN_root_nodule
+  evidence := []
+/-- Most root nodules are on legume roots -/
+def aqa_3_5_4_5_k16 : Statement where
+  id := "aqa-3.5.4-5.k16"
+  text := "Most root nodules are on legume roots"
+  claim := .quant .most (.rel Rel.partOf e_BLN_root_nodule e_BLN_legume_root)
+  evidence := []
+/-- The legume-bacteria partnership is a mutualism -/
+def aqa_3_5_4_5_k18 : Statement where
+  id := "aqa-3.5.4-5.k18"
+  text := "The legume-bacteria partnership is a mutualism"
+  claim := .rel Rel.isA e_BLN_legume_mutualism e_BLN_mutualism
+  evidence := []
+/-- Nodule bacteria take part in that partnership -/
+def aqa_3_5_4_5_k19 : Statement where
+  id := "aqa-3.5.4-5.k19"
+  text := "Nodule bacteria take part in that partnership"
+  claim := .rel ⟨.ro, 56, false⟩ e_BLN_nodule_n_fixer e_BLN_legume_mutualism
+  evidence := []
+/-- Most legumes take part in that partnership -/
+def aqa_3_5_4_5_k20 : Statement where
+  id := "aqa-3.5.4-5.k20"
+  text := "Most legumes take part in that partnership"
+  claim := .quant .most (.rel ⟨.ro, 56, false⟩ e_NCBITaxon_3803 e_BLN_legume_mutualism)
+  evidence := []
+/-- Saprobiotic bacteria are saprobionts -/
+def aqa_3_5_4_5_k21 : Statement where
+  id := "aqa-3.5.4-5.k21"
+  text := "Saprobiotic bacteria are saprobionts"
+  claim := .rel Rel.isA e_BLN_saprobiotic_bacteria e_BLN_saprobiont
+  evidence := []
+/-- Saprobiotic bacteria are decomposers -/
+def aqa_3_5_4_5_k22 : Statement where
+  id := "aqa-3.5.4-5.k22"
+  text := "Saprobiotic bacteria are decomposers"
+  claim := .rel Rel.isA e_BLN_saprobiotic_bacteria e_BLN_decomposers
+  evidence := []
+/-- Saprobiotic bacteria feed on dead organic matter -/
+def aqa_3_5_4_5_k23 : Statement where
+  id := "aqa-3.5.4-5.k23"
+  text := "Saprobiotic bacteria feed on dead organic matter"
+  claim := .rel ⟨.ro, 2457, false⟩ e_BLN_saprobiotic_bacteria e_ENVO_01001103
+  evidence := []
+/-- Saprobionts feed saprobiotically -/
+def aqa_3_5_4_5_k24 : Statement where
+  id := "aqa-3.5.4-5.k24"
+  text := "Saprobionts feed saprobiotically"
+  claim := .rel Rel.capableOf e_BLN_saprobiont e_BLN_saprobiotic_nutrition
+  evidence := []
+/-- Saprobiotic feeding includes releasing enzymes -/
+def aqa_3_5_4_5_k25 : Statement where
+  id := "aqa-3.5.4-5.k25"
+  text := "Saprobiotic feeding includes releasing enzymes"
+  claim := .rel Rel.hasPart e_BLN_saprobiotic_nutrition e_BLN_sap_enzyme_secretion
+  evidence := []
+/-- The enzymes are released onto dead organic matter -/
+def aqa_3_5_4_5_k26 : Statement where
+  id := "aqa-3.5.4-5.k26"
+  text := "The enzymes are released onto dead organic matter"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_sap_enzyme_secretion e_ENVO_01001103
+  evidence := []
+/-- Saprobiotic feeding includes digestion outside the cell -/
+def aqa_3_5_4_5_k27 : Statement where
+  id := "aqa-3.5.4-5.k27"
+  text := "Saprobiotic feeding includes digestion outside the cell"
+  claim := .rel Rel.hasPart e_BLN_saprobiotic_nutrition e_BLN_extracellular_digestion
+  evidence := []
+/-- In saprobionts that digestion works on dead organic matter -/
+def aqa_3_5_4_5_k28 : Statement where
+  id := "aqa-3.5.4-5.k28"
+  text := "In saprobionts that digestion works on dead organic matter"
+  claim := .rel Rel.hasInput (e_BLN_extracellular_digestion.inCtx { taxon := e_BLN_saprobiont }) e_ENVO_01001103
+  evidence := []
+/-- That digestion gives soluble products -/
+def aqa_3_5_4_5_k29 : Statement where
+  id := "aqa-3.5.4-5.k29"
+  text := "That digestion gives soluble products"
+  claim := .rel Rel.hasOutput e_BLN_extracellular_digestion e_BLN_soluble_product
+  evidence := []
+/-- Saprobiotic feeding includes absorbing the products -/
+def aqa_3_5_4_5_k30 : Statement where
+  id := "aqa-3.5.4-5.k30"
+  text := "Saprobiotic feeding includes absorbing the products"
+  claim := .rel Rel.hasPart e_BLN_saprobiotic_nutrition e_BLN_sap_absorption
+  evidence := []
+/-- What is absorbed is the soluble products -/
+def aqa_3_5_4_5_k31 : Statement where
+  id := "aqa-3.5.4-5.k31"
+  text := "What is absorbed is the soluble products"
+  claim := .rel Rel.hasInput e_BLN_sap_absorption e_BLN_soluble_product
+  evidence := []
+/-- In saprobionts, digestion comes before absorption -/
+def aqa_3_5_4_5_k32 : Statement where
+  id := "aqa-3.5.4-5.k32"
+  text := "In saprobionts, digestion comes before absorption"
+  claim := .rel Rel.precedes (e_BLN_extracellular_digestion.inCtx { taxon := e_BLN_saprobiont }) e_BLN_sap_absorption
+  evidence := []
+/-- Saprobionts carry out ammonification -/
+def aqa_3_5_4_5_k33 : Statement where
+  id := "aqa-3.5.4-5.k33"
+  text := "Saprobionts carry out ammonification"
+  claim := .rel Rel.capableOf e_BLN_saprobiont e_BLN_ammonification
+  evidence := []
+/-- Ammonification breaks down organic nitrogen compounds -/
+def aqa_3_5_4_5_k34 : Statement where
+  id := "aqa-3.5.4-5.k34"
+  text := "Ammonification breaks down organic nitrogen compounds"
+  claim := .rel ⟨.ro, 2586, false⟩ e_BLN_ammonification e_BLN_organic_n
+  evidence := []
+/-- Ammonification takes in organic nitrogen compounds -/
+def aqa_3_5_4_5_k35 : Statement where
+  id := "aqa-3.5.4-5.k35"
+  text := "Ammonification takes in organic nitrogen compounds"
+  claim := .rel Rel.hasInput e_BLN_ammonification e_BLN_organic_n
+  evidence := []
+/-- Proteins can be broken down this way -/
+def aqa_3_5_4_5_k36 : Statement where
+  id := "aqa-3.5.4-5.k36"
+  text := "Proteins can be broken down this way"
+  claim := .quant .some (.rel Rel.hasInput e_BLN_ammonification e_CHEBI_36080)
+  evidence := []
+/-- Urea can be broken down this way -/
+def aqa_3_5_4_5_k37 : Statement where
+  id := "aqa-3.5.4-5.k37"
+  text := "Urea can be broken down this way"
+  claim := .quant .some (.rel Rel.hasInput e_BLN_ammonification e_CHEBI_16199)
+  evidence := []
+/-- Urea is an organic nitrogen compound -/
+def aqa_3_5_4_5_k38 : Statement where
+  id := "aqa-3.5.4-5.k38"
+  text := "Urea is an organic nitrogen compound"
+  claim := .rel Rel.isA e_CHEBI_16199 e_BLN_organic_n
+  evidence := []
+/-- The input can be dead organic matter -/
+def aqa_3_5_4_5_k39 : Statement where
+  id := "aqa-3.5.4-5.k39"
+  text := "The input can be dead organic matter"
+  claim := .quant .some (.rel Rel.hasInput e_BLN_ammonification e_ENVO_01001103)
+  evidence := []
+/-- The input can be nitrogen-rich waste -/
+def aqa_3_5_4_5_k40 : Statement where
+  id := "aqa-3.5.4-5.k40"
+  text := "The input can be nitrogen-rich waste"
+  claim := .quant .some (.rel Rel.hasInput e_BLN_ammonification e_BLN_nitrogenous_waste)
+  evidence := []
+/-- Ammonification releases ammonia -/
+def aqa_3_5_4_5_k41 : Statement where
+  id := "aqa-3.5.4-5.k41"
+  text := "Ammonification releases ammonia"
+  claim := .rel Rel.hasOutput e_BLN_ammonification e_CHEBI_16134
+  evidence := []
+/-- That ammonia goes on to form ammonium ions -/
+def aqa_3_5_4_5_k42 : Statement where
+  id := "aqa-3.5.4-5.k42"
+  text := "That ammonia goes on to form ammonium ions"
+  claim := .rel ⟨.ro, 2413, false⟩ e_BLN_ammonification e_BLN_ammonium_formation
+  evidence := []
+/-- Nitrifying bacteria carry out nitrification -/
+def aqa_3_5_4_5_k43 : Statement where
+  id := "aqa-3.5.4-5.k43"
+  text := "Nitrifying bacteria carry out nitrification"
+  claim := .rel Rel.capableOf e_BLN_nitrifying_bacteria e_BLN_nitrification
+  evidence := []
+/-- Nitrification includes turning ammonium into nitrite -/
+def aqa_3_5_4_5_k44 : Statement where
+  id := "aqa-3.5.4-5.k44"
+  text := "Nitrification includes turning ammonium into nitrite"
+  claim := .rel Rel.hasPart e_BLN_nitrification e_BLN_ammonium_oxidation
+  evidence := []
+/-- Nitrification includes turning nitrite into nitrate -/
+def aqa_3_5_4_5_k45 : Statement where
+  id := "aqa-3.5.4-5.k45"
+  text := "Nitrification includes turning nitrite into nitrate"
+  claim := .rel Rel.hasPart e_BLN_nitrification e_BLN_nitrite_oxidation
+  evidence := []
+/-- The ammonium step comes before the nitrite step -/
+def aqa_3_5_4_5_k46 : Statement where
+  id := "aqa-3.5.4-5.k46"
+  text := "The ammonium step comes before the nitrite step"
+  claim := .rel Rel.precedes e_BLN_ammonium_oxidation e_BLN_nitrite_oxidation
+  evidence := []
+/-- The first step is an oxidation -/
+def aqa_3_5_4_5_k47 : Statement where
+  id := "aqa-3.5.4-5.k47"
+  text := "The first step is an oxidation"
+  claim := .rel Rel.isA e_BLN_ammonium_oxidation e_BLN_chem_oxidation
+  evidence := []
+/-- The second step is an oxidation -/
+def aqa_3_5_4_5_k48 : Statement where
+  id := "aqa-3.5.4-5.k48"
+  text := "The second step is an oxidation"
+  claim := .rel Rel.isA e_BLN_nitrite_oxidation e_BLN_chem_oxidation
+  evidence := []
+/-- The first step takes in ammonium ions -/
+def aqa_3_5_4_5_k49 : Statement where
+  id := "aqa-3.5.4-5.k49"
+  text := "The first step takes in ammonium ions"
+  claim := .rel Rel.hasInput e_BLN_ammonium_oxidation e_CHEBI_28938
+  evidence := []
+/-- The first step gives nitrite ions -/
+def aqa_3_5_4_5_k50 : Statement where
+  id := "aqa-3.5.4-5.k50"
+  text := "The first step gives nitrite ions"
+  claim := .rel Rel.hasOutput e_BLN_ammonium_oxidation e_CHEBI_16301
+  evidence := []
+/-- The second step takes in nitrite ions -/
+def aqa_3_5_4_5_k51 : Statement where
+  id := "aqa-3.5.4-5.k51"
+  text := "The second step takes in nitrite ions"
+  claim := .rel Rel.hasInput e_BLN_nitrite_oxidation e_CHEBI_16301
+  evidence := []
+/-- The second step gives nitrate ions -/
+def aqa_3_5_4_5_k52 : Statement where
+  id := "aqa-3.5.4-5.k52"
+  text := "The second step gives nitrate ions"
+  claim := .rel Rel.hasOutput e_BLN_nitrite_oxidation e_CHEBI_17632
+  evidence := []
+/-- Most plants can take up nitrate ions -/
+def aqa_3_5_4_5_k53 : Statement where
+  id := "aqa-3.5.4-5.k53"
+  text := "Most plants can take up nitrate ions"
+  claim := .quant .most (.rel Rel.capableOf e_NCBITaxon_33090 e_BLN_nitrate_uptake)
+  evidence := []
+/-- Nitrate uptake takes in nitrate ions -/
+def aqa_3_5_4_5_k54 : Statement where
+  id := "aqa-3.5.4-5.k54"
+  text := "Nitrate uptake takes in nitrate ions"
+  claim := .rel Rel.hasInput e_BLN_nitrate_uptake e_CHEBI_17632
+  evidence := []
+/-- Nitrification supplies the nitrate plants take up -/
+def aqa_3_5_4_5_k55 : Statement where
+  id := "aqa-3.5.4-5.k55"
+  text := "Nitrification supplies the nitrate plants take up"
+  claim := .rel ⟨.ro, 2413, false⟩ e_BLN_nitrification e_BLN_nitrate_uptake
+  evidence := []
+/-- The first step uses oxygen -/
+def aqa_3_5_4_5_k56 : Statement where
+  id := "aqa-3.5.4-5.k56"
+  text := "The first step uses oxygen"
+  claim := .rel Rel.hasInput e_BLN_ammonium_oxidation e_CHEBI_15379
+  evidence := []
+/-- The second step uses oxygen -/
+def aqa_3_5_4_5_k57 : Statement where
+  id := "aqa-3.5.4-5.k57"
+  text := "The second step uses oxygen"
+  claim := .rel Rel.hasInput e_BLN_nitrite_oxidation e_CHEBI_15379
+  evidence := []
+/-- Nitrification needs oxygen -/
+def aqa_3_5_4_5_k58 : Statement where
+  id := "aqa-3.5.4-5.k58"
+  text := "Nitrification needs oxygen"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_nitrification e_CHEBI_15379
+  evidence := []
+/-- Better soil aeration speeds nitrification -/
+def aqa_3_5_4_5_k59 : Statement where
+  id := "aqa-3.5.4-5.k59"
+  text := "Better soil aeration speeds nitrification"
+  claim := .effect e_BLN_soil_aeration .pos (.process e_BLN_nitrification)
+  evidence := []
+/-- Nitrification in soil mostly happens where soil is well aerated -/
+def aqa_3_5_4_5_k60 : Statement where
+  id := "aqa-3.5.4-5.k60"
+  text := "Nitrification in soil mostly happens where soil is well aerated"
+  claim := .quant .most (.rel Rel.occursIn (e_BLN_nitrification.inCtx { anatomy := e_ENVO_00001998 }) e_BLN_aerated_soil)
+  evidence := []
+/-- Denitrifying bacteria carry out denitrification -/
+def aqa_3_5_4_5_k61 : Statement where
+  id := "aqa-3.5.4-5.k61"
+  text := "Denitrifying bacteria carry out denitrification"
+  claim := .rel Rel.capableOf e_BLN_denitrifying_bacteria e_BLN_denitrification
+  evidence := []
+/-- Denitrification takes in nitrate ions -/
+def aqa_3_5_4_5_k62 : Statement where
+  id := "aqa-3.5.4-5.k62"
+  text := "Denitrification takes in nitrate ions"
+  claim := .rel Rel.hasInput e_BLN_denitrification e_CHEBI_17632
+  evidence := []
+/-- Denitrification gives nitrogen gas -/
+def aqa_3_5_4_5_k63 : Statement where
+  id := "aqa-3.5.4-5.k63"
+  text := "Denitrification gives nitrogen gas"
+  claim := .rel Rel.hasOutput e_BLN_denitrification e_CHEBI_17997
+  evidence := []
+/-- Denitrification adds nitrogen gas to the air -/
+def aqa_3_5_4_5_k64 : Statement where
+  id := "aqa-3.5.4-5.k64"
+  text := "Denitrification adds nitrogen gas to the air"
+  claim := .effect e_BLN_denitrification .pos (.amount (e_CHEBI_17997.refine Rel.locatedIn e_ENVO_00002005))
+  evidence := []
+/-- Oxygen holds back denitrification -/
+def aqa_3_5_4_5_k65 : Statement where
+  id := "aqa-3.5.4-5.k65"
+  text := "Oxygen holds back denitrification"
+  claim := .effect e_CHEBI_15379 .neg (.process e_BLN_denitrification)
+  evidence := []
+/-- Lack of oxygen favours denitrification -/
+def aqa_3_5_4_5_k66 : Statement where
+  id := "aqa-3.5.4-5.k66"
+  text := "Lack of oxygen favours denitrification"
+  claim := .effect e_BLN_anoxia .pos (.process e_BLN_denitrification)
+  evidence := []
+/-- Denitrification can happen in waterlogged soil -/
+def aqa_3_5_4_5_k67 : Statement where
+  id := "aqa-3.5.4-5.k67"
+  text := "Denitrification can happen in waterlogged soil"
+  claim := .quant .some (.rel Rel.occursIn e_BLN_denitrification e_BLN_waterlogged_soil)
+  evidence := []
+/-- Waterlogging drives oxygen out of soil -/
+def aqa_3_5_4_5_k68 : Statement where
+  id := "aqa-3.5.4-5.k68"
+  text := "Waterlogging drives oxygen out of soil"
+  claim := .effect e_BLN_waterlogging .neg (.amount (e_CHEBI_15379.refine Rel.locatedIn e_ENVO_00001998))
+  evidence := []
+/-- Waterlogging favours denitrification -/
+def aqa_3_5_4_5_k69 : Statement where
+  id := "aqa-3.5.4-5.k69"
+  text := "Waterlogging favours denitrification"
+  claim := .effect e_BLN_waterlogging .pos (.process e_BLN_denitrification)
+  evidence := []
+/-- Denitrification lowers soil nitrate -/
+def aqa_3_5_4_5_k70 : Statement where
+  id := "aqa-3.5.4-5.k70"
+  text := "Denitrification lowers soil nitrate"
+  claim := .effect e_BLN_denitrification .neg (.amount (e_CHEBI_17632.refine Rel.locatedIn e_ENVO_00001998))
+  evidence := []
+/-- Denitrification usually leaves plants less nitrate to take up -/
+def aqa_3_5_4_5_k71 : Statement where
+  id := "aqa-3.5.4-5.k71"
+  text := "Denitrification usually leaves plants less nitrate to take up"
+  claim := .quant .most (.effect e_BLN_denitrification .neg (.process e_BLN_nitrate_uptake))
+  evidence := []
+/-- Leaching carries away soluble ions from fertiliser -/
+def aqa_3_5_4_7_k01 : Statement where
+  id := "aqa-3.5.4-7.k01"
+  text := "Leaching carries away soluble ions from fertiliser"
+  claim := .rel Rel.hasInput e_BLN_fertiliser_leaching e_BLN_fertiliser_ion
+  evidence := []
+/-- One such ion is nitrate -/
+def aqa_3_5_4_7_k02 : Statement where
+  id := "aqa-3.5.4-7.k02"
+  text := "One such ion is nitrate"
+  claim := .quant .some (.rel Rel.isA e_BLN_fertiliser_ion e_CHEBI_17632)
+  evidence := []
+/-- Nitrate is often leached -/
+def aqa_3_5_4_7_k03 : Statement where
+  id := "aqa-3.5.4-7.k03"
+  text := "Nitrate is often leached"
+  claim := .quant .some (.rel Rel.hasInput e_BLN_fertiliser_leaching e_CHEBI_17632)
+  evidence := []
+/-- Leaching starts in the soil -/
+def aqa_3_5_4_7_k04 : Statement where
+  id := "aqa-3.5.4-7.k04"
+  text := "Leaching starts in the soil"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_fertiliser_leaching e_ENVO_00001998
+  evidence := []
+/-- Rainwater takes part in leaching -/
+def aqa_3_5_4_7_k05 : Statement where
+  id := "aqa-3.5.4-7.k05"
+  text := "Rainwater takes part in leaching"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_fertiliser_leaching e_BLN_rainwater
+  evidence := []
+/-- Leached ions can end up in rivers -/
+def aqa_3_5_4_7_k06 : Statement where
+  id := "aqa-3.5.4-7.k06"
+  text := "Leached ions can end up in rivers"
+  claim := .quant .some (.rel ⟨.ro, 2339, false⟩ e_BLN_fertiliser_leaching e_ENVO_00000022)
+  evidence := []
+/-- Leached ions can end up in lakes -/
+def aqa_3_5_4_7_k07 : Statement where
+  id := "aqa-3.5.4-7.k07"
+  text := "Leached ions can end up in lakes"
+  claim := .quant .some (.rel ⟨.ro, 2339, false⟩ e_BLN_fertiliser_leaching e_ENVO_00000020)
+  evidence := []
+/-- Leaching usually raises nitrate in water -/
+def aqa_3_5_4_7_k08 : Statement where
+  id := "aqa-3.5.4-7.k08"
+  text := "Leaching usually raises nitrate in water"
+  claim := .quant .most (.effect e_BLN_fertiliser_leaching .pos (.amount (e_CHEBI_17632.refine Rel.locatedIn e_BLN_water_body)))
+  evidence := []
+/-- Eutrophication usually includes an algal bloom -/
+def aqa_3_5_4_7_k09 : Statement where
+  id := "aqa-3.5.4-7.k09"
+  text := "Eutrophication usually includes an algal bloom"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_eutrophication e_BLN_algal_bloom)
+  evidence := []
+/-- An algal bloom is fast growth of algae -/
+def aqa_3_5_4_7_k10 : Statement where
+  id := "aqa-3.5.4-7.k10"
+  text := "An algal bloom is fast growth of algae"
+  claim := .rel Rel.isA e_BLN_algal_bloom e_BLN_rapid_algal_growth
+  evidence := []
+/-- Blooms mostly form at the surface -/
+def aqa_3_5_4_7_k11 : Statement where
+  id := "aqa-3.5.4-7.k11"
+  text := "Blooms mostly form at the surface"
+  claim := .quant .most (.rel Rel.occursIn e_BLN_algal_bloom e_BLN_water_surface)
+  evidence := []
+/-- More nitrate in water usually drives a bloom -/
+def aqa_3_5_4_7_k12 : Statement where
+  id := "aqa-3.5.4-7.k12"
+  text := "More nitrate in water usually drives a bloom"
+  claim := .quant .most (.effect (e_CHEBI_17632.refine Rel.locatedIn e_BLN_water_body) .pos (.process e_BLN_algal_bloom))
+  evidence := []
+/-- More phosphate in water usually drives a bloom -/
+def aqa_3_5_4_7_k13 : Statement where
+  id := "aqa-3.5.4-7.k13"
+  text := "More phosphate in water usually drives a bloom"
+  claim := .quant .most (.effect (e_CHEBI_26020.refine Rel.locatedIn e_BLN_water_body) .pos (.process e_BLN_algal_bloom))
+  evidence := []
+/-- Leaching usually feeds eutrophication -/
+def aqa_3_5_4_7_k14 : Statement where
+  id := "aqa-3.5.4-7.k14"
+  text := "Leaching usually feeds eutrophication"
+  claim := .quant .most (.effect e_BLN_fertiliser_leaching .pos (.process e_BLN_eutrophication))
+  evidence := []
+/-- A bloom cuts the light reaching plants underneath -/
+def aqa_3_5_4_7_k15 : Statement where
+  id := "aqa-3.5.4-7.k15"
+  text := "A bloom cuts the light reaching plants underneath"
+  claim := .effect e_BLN_algal_bloom .neg (.phenotype e_BLN_light_below)
+  evidence := []
+/-- Underwater plants photosynthesise more with more light -/
+def aqa_3_5_4_7_k16 : Statement where
+  id := "aqa-3.5.4-7.k16"
+  text := "Underwater plants photosynthesise more with more light"
+  claim := .effect e_BLN_light_below .pos (.process (e_GO_0015979.inCtx { taxon := e_BLN_submerged_plant }))
+  evidence := []
+/-- So a bloom reduces photosynthesis in underwater plants by shading them -/
+def aqa_3_5_4_7_k17 : Statement where
+  id := "aqa-3.5.4-7.k17"
+  text := "So a bloom reduces photosynthesis in underwater plants by shading them"
+  claim := .mediatedBy e_BLN_algal_bloom .neg (.process (e_GO_0015979.inCtx { taxon := e_BLN_submerged_plant })) (.phenotype e_BLN_light_below)
+  evidence := []
+/-- Too little photosynthesis kills underwater plants -/
+def aqa_3_5_4_7_k18 : Statement where
+  id := "aqa-3.5.4-7.k18"
+  text := "Too little photosynthesis kills underwater plants"
+  claim := .effect (e_GO_0015979.inCtx { taxon := e_BLN_submerged_plant }) .neg (.process (e_BLN_organism_death.inCtx { taxon := e_BLN_submerged_plant }))
+  evidence := []
+/-- A bloom causes underwater plants to die -/
+def aqa_3_5_4_7_k19 : Statement where
+  id := "aqa-3.5.4-7.k19"
+  text := "A bloom causes underwater plants to die"
+  claim := .effect e_BLN_algal_bloom .pos (.process (e_BLN_organism_death.inCtx { taxon := e_BLN_submerged_plant }))
+  evidence := []
+/-- The decomposition works on dead plants and algae -/
+def aqa_3_5_4_7_k20 : Statement where
+  id := "aqa-3.5.4-7.k20"
+  text := "The decomposition works on dead plants and algae"
+  claim := .rel Rel.hasInput e_BLN_aquatic_decomposition e_BLN_dead_aquatic_matter
+  evidence := []
+/-- Saprobiotic bacteria do that decomposing -/
+def aqa_3_5_4_7_k21 : Statement where
+  id := "aqa-3.5.4-7.k21"
+  text := "Saprobiotic bacteria do that decomposing"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_aquatic_decomposition e_BLN_saprobiotic_bacteria
+  evidence := []
+/-- Most saprobiotic bacteria respire aerobically -/
+def aqa_3_5_4_7_k22 : Statement where
+  id := "aqa-3.5.4-7.k22"
+  text := "Most saprobiotic bacteria respire aerobically"
+  claim := .quant .most (.rel Rel.capableOf e_BLN_saprobiotic_bacteria e_GO_0009060)
+  evidence := []
+/-- The decomposition usually involves aerobic respiration -/
+def aqa_3_5_4_7_k23 : Statement where
+  id := "aqa-3.5.4-7.k23"
+  text := "The decomposition usually involves aerobic respiration"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_aquatic_decomposition e_GO_0009060)
+  evidence := []
+/-- Decomposition uses up dissolved oxygen -/
+def aqa_3_5_4_7_k24 : Statement where
+  id := "aqa-3.5.4-7.k24"
+  text := "Decomposition uses up dissolved oxygen"
+  claim := .effect e_BLN_aquatic_decomposition .neg (.amount (e_CHEBI_15379.refine Rel.locatedIn e_BLN_water_body))
+  evidence := []
+/-- A bloom leads to more decomposition -/
+def aqa_3_5_4_7_k25 : Statement where
+  id := "aqa-3.5.4-7.k25"
+  text := "A bloom leads to more decomposition"
+  claim := .effect e_BLN_algal_bloom .pos (.process e_BLN_aquatic_decomposition)
+  evidence := []
+/-- Low oxygen in water kills fish -/
+def aqa_3_5_4_7_k26 : Statement where
+  id := "aqa-3.5.4-7.k26"
+  text := "Low oxygen in water kills fish"
+  claim := .effect e_BLN_low_dissolved_o2 .pos (.process (e_BLN_organism_death.inCtx { taxon := e_NCBITaxon_7898 }))
+  evidence := []
+/-- Low oxygen in water kills aerobic organisms -/
+def aqa_3_5_4_7_k27 : Statement where
+  id := "aqa-3.5.4-7.k27"
+  text := "Low oxygen in water kills aerobic organisms"
+  claim := .effect e_BLN_low_dissolved_o2 .pos (.process (e_BLN_organism_death.inCtx { taxon := e_BLN_aerobic_organism }))
+  evidence := []
+/-- Eutrophic water is a body of water -/
+def aqa_3_5_4_7_k28 : Statement where
+  id := "aqa-3.5.4-7.k28"
+  text := "Eutrophic water is a body of water"
+  claim := .rel Rel.isA e_BLN_eutrophic_water e_BLN_water_body
+  evidence := []
+/-- Eutrophic water is usually short of dissolved oxygen -/
+def aqa_3_5_4_7_k29 : Statement where
+  id := "aqa-3.5.4-7.k29"
+  text := "Eutrophic water is usually short of dissolved oxygen"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_eutrophic_water e_BLN_low_dissolved_o2)
+  evidence := []
+/-- Eutrophication usually lowers dissolved oxygen -/
+def aqa_3_5_4_7_k30 : Statement where
+  id := "aqa-3.5.4-7.k30"
+  text := "Eutrophication usually lowers dissolved oxygen"
+  claim := .quant .most (.effect e_BLN_eutrophication .neg (.amount (e_CHEBI_15379.refine Rel.locatedIn e_BLN_water_body)))
+  evidence := []
+/-- Eutrophication usually kills fish -/
+def aqa_3_5_4_7_k31 : Statement where
+  id := "aqa-3.5.4-7.k31"
+  text := "Eutrophication usually kills fish"
+  claim := .quant .most (.effect e_BLN_eutrophication .pos (.process (e_BLN_organism_death.inCtx { taxon := e_NCBITaxon_7898 })))
+  evidence := []
+/-- Fertiliser can cut the number of species -/
+def aqa_3_5_4_7_k32 : Statement where
+  id := "aqa-3.5.4-7.k32"
+  text := "Fertiliser can cut the number of species"
+  claim := .quant .some (.effect e_BLN_fertiliser_application .neg (.phenotype e_BLN_species_richness))
+  evidence := []
+/-- Fertiliser can cut biodiversity -/
+def aqa_3_5_4_7_k33 : Statement where
+  id := "aqa-3.5.4-7.k33"
+  text := "Fertiliser can cut biodiversity"
+  claim := .quant .some (.effect e_BLN_fertiliser_application .neg (.phenotype e_BLN_biodiversity))
+  evidence := []
+/-- More soil nitrate speeds the fast growers -/
+def aqa_3_5_4_7_k34 : Statement where
+  id := "aqa-3.5.4-7.k34"
+  text := "More soil nitrate speeds the fast growers"
+  claim := .effect (e_CHEBI_17632.refine Rel.locatedIn e_ENVO_00001998) .pos (.phenotype e_BLN_nitrophile_growth)
+  evidence := []
+/-- Fast growers do the outcompeting -/
+def aqa_3_5_4_7_k35 : Statement where
+  id := "aqa-3.5.4-7.k35"
+  text := "Fast growers do the outcompeting"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_fast_grower_outcompeting e_BLN_nitrophile
+  evidence := []
+/-- Faster growth pushes out other species -/
+def aqa_3_5_4_7_k36 : Statement where
+  id := "aqa-3.5.4-7.k36"
+  text := "Faster growth pushes out other species"
+  claim := .effect e_BLN_nitrophile_growth .pos (.process e_BLN_fast_grower_outcompeting)
+  evidence := []
+/-- Pushing out species lowers species richness -/
+def aqa_3_5_4_7_k37 : Statement where
+  id := "aqa-3.5.4-7.k37"
+  text := "Pushing out species lowers species richness"
+  claim := .effect e_BLN_fast_grower_outcompeting .neg (.phenotype e_BLN_species_richness)
+  evidence := []
+/-- Fertiliser can cut species numbers as fast growers crowd others out -/
+def aqa_3_5_4_7_k38 : Statement where
+  id := "aqa-3.5.4-7.k38"
+  text := "Fertiliser can cut species numbers as fast growers crowd others out"
+  claim := .quant .some (.mediatedBy e_BLN_fertiliser_application .neg (.phenotype e_BLN_species_richness) (.process e_BLN_fast_grower_outcompeting))
+  evidence := []
+/-- The ammonium formed is what plants take up -/
+def aqa_3_5_4_5_k72 : Statement where
+  id := "aqa-3.5.4-5.k72"
+  text := "The ammonium formed is what plants take up"
+  claim := .rel ⟨.ro, 2413, false⟩ e_BLN_ammonium_formation e_BLN_ammonium_uptake
+  evidence := []
+/-- Saprobiotic bacteria release digestive enzymes -/
+def aqa_3_5_4_5_k73 : Statement where
+  id := "aqa-3.5.4-5.k73"
+  text := "Saprobiotic bacteria release digestive enzymes"
+  claim := .rel Rel.capableOf e_BLN_saprobiotic_bacteria e_BLN_sap_enzyme_secretion
+  evidence := []
+/-- Saprobiotic bacteria digest food outside their cells -/
+def aqa_3_5_4_5_k74 : Statement where
+  id := "aqa-3.5.4-5.k74"
+  text := "Saprobiotic bacteria digest food outside their cells"
+  claim := .rel Rel.capableOf e_BLN_saprobiotic_bacteria e_BLN_extracellular_digestion
+  evidence := []
+/-- Saprobiotic bacteria absorb the soluble products -/
+def aqa_3_5_4_5_k75 : Statement where
+  id := "aqa-3.5.4-5.k75"
+  text := "Saprobiotic bacteria absorb the soluble products"
+  claim := .rel Rel.capableOf e_BLN_saprobiotic_bacteria e_BLN_sap_absorption
+  evidence := []
+/-- Waterlogged soil usually lacks oxygen -/
+def aqa_3_5_4_5_k76 : Statement where
+  id := "aqa-3.5.4-5.k76"
+  text := "Waterlogged soil usually lacks oxygen"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_waterlogged_soil e_BLN_anoxia)
+  evidence := []
+/-- More rain usually means more leaching -/
+def aqa_3_5_4_7_k39 : Statement where
+  id := "aqa-3.5.4-7.k39"
+  text := "More rain usually means more leaching"
+  claim := .quant .most (.effect e_BLN_rainfall .pos (.process e_BLN_fertiliser_leaching))
+  evidence := []
+/-- Decomposers use up dissolved oxygen through aerobic respiration -/
+def aqa_3_5_4_7_k40 : Statement where
+  id := "aqa-3.5.4-7.k40"
+  text := "Decomposers use up dissolved oxygen through aerobic respiration"
+  claim := .quant .most (.mediatedBy e_BLN_aquatic_decomposition .neg (.amount (e_CHEBI_15379.refine Rel.locatedIn e_BLN_water_body)) (.process e_GO_0009060))
+  evidence := []
+/-- Eutrophication usually kills aerobic organisms -/
+def aqa_3_5_4_7_k41 : Statement where
+  id := "aqa-3.5.4-7.k41"
+  text := "Eutrophication usually kills aerobic organisms"
+  claim := .quant .most (.effect e_BLN_eutrophication .pos (.process (e_BLN_organism_death.inCtx { taxon := e_BLN_aerobic_organism })))
+  evidence := []
+/-- More soil nitrate usually lets fast growers crowd out others -/
+def aqa_3_5_4_7_k42 : Statement where
+  id := "aqa-3.5.4-7.k42"
+  text := "More soil nitrate usually lets fast growers crowd out others"
+  claim := .quant .most (.effect (e_CHEBI_17632.refine Rel.locatedIn e_ENVO_00001998) .pos (.process e_BLN_fast_grower_outcompeting))
+  evidence := []
 
 end BioLean.ALevel.AQA35

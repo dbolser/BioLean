@@ -1429,5 +1429,1379 @@ def aqa_3_4_7_3_i : Statement where
   text := "Gene technology made assessment by sequencing possible"
   claim := .effect e_BLN_gene_technology .pos (.process (e_BLN_diversity_assessment.refine Rel.hasPart e_OBI_0000626))
   evidence := []
+/-- An mRNA molecule is a polynucleotide -/
+def aqa_3_4_2_2_k01 : Statement where
+  id := "aqa-3.4.2-2.k01"
+  text := "An mRNA molecule is a polynucleotide"
+  claim := .rel Rel.isA e_CHEBI_33699 e_CHEBI_15986
+  evidence := []
+/-- mRNA contains the sugar ribose -/
+def aqa_3_4_2_2_k02 : Statement where
+  id := "aqa-3.4.2-2.k02"
+  text := "mRNA contains the sugar ribose"
+  claim := .rel Rel.hasPart e_CHEBI_33699 e_CHEBI_33942
+  evidence := []
+/-- mRNA contains adenine -/
+def aqa_3_4_2_2_k03 : Statement where
+  id := "aqa-3.4.2-2.k03"
+  text := "mRNA contains adenine"
+  claim := .rel Rel.hasPart e_CHEBI_33699 e_CHEBI_16708
+  evidence := []
+/-- mRNA contains uracil -/
+def aqa_3_4_2_2_k04 : Statement where
+  id := "aqa-3.4.2-2.k04"
+  text := "mRNA contains uracil"
+  claim := .rel Rel.hasPart e_CHEBI_33699 e_CHEBI_17568
+  evidence := []
+/-- mRNA contains cytosine -/
+def aqa_3_4_2_2_k05 : Statement where
+  id := "aqa-3.4.2-2.k05"
+  text := "mRNA contains cytosine"
+  claim := .rel Rel.hasPart e_CHEBI_33699 e_CHEBI_16040
+  evidence := []
+/-- mRNA contains guanine -/
+def aqa_3_4_2_2_k06 : Statement where
+  id := "aqa-3.4.2-2.k06"
+  text := "mRNA contains guanine"
+  claim := .rel Rel.hasPart e_CHEBI_33699 e_CHEBI_16235
+  evidence := []
+/-- A codon is three bases -/
+def aqa_3_4_2_2_k07 : Statement where
+  id := "aqa-3.4.2-2.k07"
+  text := "A codon is three bases"
+  claim := .count e_SO_0000360 e_CHEBI_18282 3
+  evidence := []
+/-- Almost every codon pairs base for base with a triplet on the gene's template strand (edited codons are the exception) -/
+def aqa_3_4_2_2_k08 : Statement where
+  id := "aqa-3.4.2-2.k08"
+  text := "Almost every codon pairs base for base with a triplet on the gene's template strand (edited codons are the exception)"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_SO_0000360 e_BLN_comp_template_triplet)
+  evidence := []
+/-- A tRNA carries one anticodon -/
+def aqa_3_4_2_2_k09 : Statement where
+  id := "aqa-3.4.2-2.k09"
+  text := "A tRNA carries one anticodon"
+  claim := .count e_CHEBI_17843 e_SO_0001174 1
+  evidence := []
+/-- An anticodon is three bases -/
+def aqa_3_4_2_2_k10 : Statement where
+  id := "aqa-3.4.2-2.k10"
+  text := "An anticodon is three bases"
+  claim := .count e_SO_0001174 e_CHEBI_18282 3
+  evidence := []
+/-- An anticodon's bases pair with those of a codon -/
+def aqa_3_4_2_2_k11 : Statement where
+  id := "aqa-3.4.2-2.k11"
+  text := "An anticodon's bases pair with those of a codon"
+  claim := .rel ⟨.ro, 53, false⟩ e_SO_0001174 e_BLN_comp_codon
+  evidence := []
+/-- A tRNA has one place for an amino acid to attach -/
+def aqa_3_4_2_2_k12 : Statement where
+  id := "aqa-3.4.2-2.k12"
+  text := "A tRNA has one place for an amino acid to attach"
+  claim := .count e_CHEBI_17843 e_BLN_aa_attachment_site 1
+  evidence := []
+/-- That place lies at the 3' end of the tRNA -/
+def aqa_3_4_2_2_k13 : Statement where
+  id := "aqa-3.4.2-2.k13"
+  text := "That place lies at the 3' end of the tRNA"
+  claim := .rel Rel.partOf e_BLN_aa_attachment_site e_BLN_trna_3_end
+  evidence := []
+/-- Each tRNA takes only one kind of amino acid -/
+def aqa_3_4_2_2_k14 : Statement where
+  id := "aqa-3.4.2-2.k14"
+  text := "Each tRNA takes only one kind of amino acid"
+  claim := .rel ⟨.ro, 53, false⟩ e_CHEBI_17843 e_BLN_one_aa_specific
+  evidence := []
+/-- A tRNA molecule is a polynucleotide -/
+def aqa_3_4_2_2_k15 : Statement where
+  id := "aqa-3.4.2-2.k15"
+  text := "A tRNA molecule is a polynucleotide"
+  claim := .rel Rel.isA e_CHEBI_17843 e_CHEBI_15986
+  evidence := []
+/-- The code is read three bases at a time -/
+def aqa_3_4_2_7_k01 : Statement where
+  id := "aqa-3.4.2-7.k01"
+  text := "The code is read three bases at a time"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_genetic_code e_BLN_triplet_reading
+  evidence := []
+/-- There are 64 possible codons -/
+def aqa_3_4_2_7_k02 : Statement where
+  id := "aqa-3.4.2-7.k02"
+  text := "There are 64 possible codons"
+  claim := .cardinality e_SO_0000360 64
+  evidence := []
+/-- A sense codon is a codon -/
+def aqa_3_4_2_7_k03 : Statement where
+  id := "aqa-3.4.2-7.k03"
+  text := "A sense codon is a codon"
+  claim := .rel Rel.isA e_BLN_sense_codon e_SO_0000360
+  evidence := []
+/-- A sense codon specifies an amino acid -/
+def aqa_3_4_2_7_k04 : Statement where
+  id := "aqa-3.4.2-7.k04"
+  text := "A sense codon specifies an amino acid"
+  claim := .rel ⟨.ro, 2508, false⟩ e_BLN_sense_codon e_CHEBI_33709
+  evidence := []
+/-- In the standard code a codon for an amino acid specifies just one kind -/
+def aqa_3_4_2_7_k05 : Statement where
+  id := "aqa-3.4.2-7.k05"
+  text := "In the standard code a codon for an amino acid specifies just one kind"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_sense_codon e_BLN_one_aa_coded
+  evidence := []
+/-- A stop codon is a codon -/
+def aqa_3_4_2_7_k06 : Statement where
+  id := "aqa-3.4.2-7.k06"
+  text := "A stop codon is a codon"
+  claim := .rel Rel.isA e_SO_0000319 e_SO_0000360
+  evidence := []
+/-- A stop codon specifies no amino acid -/
+def aqa_3_4_2_7_k07 : Statement where
+  id := "aqa-3.4.2-7.k07"
+  text := "A stop codon specifies no amino acid"
+  claim := .notRel ⟨.ro, 2508, false⟩ e_SO_0000319 e_CHEBI_33709
+  evidence := []
+/-- A stop codon takes part in ending translation -/
+def aqa_3_4_2_7_k08 : Statement where
+  id := "aqa-3.4.2-7.k08"
+  text := "A stop codon takes part in ending translation"
+  claim := .rel ⟨.ro, 56, false⟩ e_SO_0000319 e_GO_0006415
+  evidence := []
+/-- Termination is the last part of translation -/
+def aqa_3_4_2_7_k09 : Statement where
+  id := "aqa-3.4.2-7.k09"
+  text := "Termination is the last part of translation"
+  claim := .rel Rel.partOf e_GO_0006415 e_GO_0006412
+  evidence := []
+/-- The standard code has 61 codons that specify amino acids -/
+def aqa_3_4_2_7_k10 : Statement where
+  id := "aqa-3.4.2-7.k10"
+  text := "The standard code has 61 codons that specify amino acids"
+  claim := .cardinality e_BLN_sense_codon 61
+  evidence := []
+/-- In the standard code there are three stop codons -/
+def aqa_3_4_2_7_k11 : Statement where
+  id := "aqa-3.4.2-7.k11"
+  text := "In the standard code there are three stop codons"
+  claim := .quant .most (.cardinality e_SO_0000319 3)
+  evidence := []
+/-- While RNA is made, its uracil pairs with adenine on the template -/
+def aqa_3_4_2_7_k12 : Statement where
+  id := "aqa-3.4.2-7.k12"
+  text := "While RNA is made, its uracil pairs with adenine on the template"
+  claim := .rel ⟨.ro, 20339, false⟩ (e_CHEBI_17568.inCtx { stage := e_GO_0006351 }) (e_CHEBI_16708.refine Rel.partOf e_BLN_template_strand)
+  evidence := []
+/-- While RNA is made, its adenine pairs with thymine on the template -/
+def aqa_3_4_2_7_k13 : Statement where
+  id := "aqa-3.4.2-7.k13"
+  text := "While RNA is made, its adenine pairs with thymine on the template"
+  claim := .rel ⟨.ro, 20339, false⟩ (e_CHEBI_16708.inCtx { stage := e_GO_0006351 }) (e_CHEBI_17821.refine Rel.partOf e_BLN_template_strand)
+  evidence := []
+/-- mRNA normally carries no thymine -/
+def aqa_3_4_2_7_k14 : Statement where
+  id := "aqa-3.4.2-7.k14"
+  text := "mRNA normally carries no thymine"
+  claim := .quant .most (.notRel Rel.hasPart e_CHEBI_33699 e_CHEBI_17821)
+  evidence := []
+/-- The primary transcript pairs base for base with the template strand -/
+def aqa_3_4_2_7_k15 : Statement where
+  id := "aqa-3.4.2-7.k15"
+  text := "The primary transcript pairs base for base with the template strand"
+  claim := .rel ⟨.ro, 53, false⟩ e_SO_0000120 e_BLN_comp_template
+  evidence := []
+/-- The coding strand is one strand of the DNA -/
+def aqa_3_4_2_7_k16 : Statement where
+  id := "aqa-3.4.2-7.k16"
+  text := "The coding strand is one strand of the DNA"
+  claim := .rel Rel.isA e_BLN_coding_strand e_BLN_dna_strand
+  evidence := []
+/-- The coding strand pairs with the template strand -/
+def aqa_3_4_2_7_k17 : Statement where
+  id := "aqa-3.4.2-7.k17"
+  text := "The coding strand pairs with the template strand"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_coding_strand e_BLN_comp_template
+  evidence := []
+/-- In a bacterium the coding strand reads like the mRNA but with T where the mRNA has U -/
+def aqa_3_4_2_7_k18 : Statement where
+  id := "aqa-3.4.2-7.k18"
+  text := "In a bacterium the coding strand reads like the mRNA but with T where the mRNA has U"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_coding_strand.inCtx { cellType := e_CL_0000520 }) e_BLN_mrna_like_sequence
+  evidence := []
+/-- Ribosomes move along mRNA one way only -/
+def aqa_3_4_2_7_k19 : Statement where
+  id := "aqa-3.4.2-7.k19"
+  text := "Ribosomes move along mRNA one way only"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0006412 e_BLN_one_direction_reading
+  evidence := []
+/-- A start codon is a codon -/
+def aqa_3_4_2_7_k20 : Statement where
+  id := "aqa-3.4.2-7.k20"
+  text := "A start codon is a codon"
+  claim := .rel Rel.isA e_SO_0000318 e_SO_0000360
+  evidence := []
+/-- An mRNA carries a start codon -/
+def aqa_3_4_2_7_k21 : Statement where
+  id := "aqa-3.4.2-7.k21"
+  text := "An mRNA carries a start codon"
+  claim := .rel Rel.hasPart e_CHEBI_33699 e_SO_0000318
+  evidence := []
+/-- Translation begins at the start codon -/
+def aqa_3_4_2_7_k22 : Statement where
+  id := "aqa-3.4.2-7.k22"
+  text := "Translation begins at the start codon"
+  claim := .rel ⟨.ro, 56, false⟩ e_SO_0000318 e_GO_0006413
+  evidence := []
+/-- Initiation is the first part of translation -/
+def aqa_3_4_2_7_k23 : Statement where
+  id := "aqa-3.4.2-7.k23"
+  text := "Initiation is the first part of translation"
+  claim := .rel Rel.partOf e_GO_0006413 e_GO_0006412
+  evidence := []
+/-- No base is shared between two codons -/
+def aqa_3_4_2_7_k24 : Statement where
+  id := "aqa-3.4.2-7.k24"
+  text := "No base is shared between two codons"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_genetic_code e_BLN_one_codon_per_base
+  evidence := []
+/-- Most amino acids have more than one codon -/
+def aqa_3_4_2_7_k25 : Statement where
+  id := "aqa-3.4.2-7.k25"
+  text := "Most amino acids have more than one codon"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_proteinogenic_aa e_BLN_several_codons)
+  evidence := []
+/-- A code table lists mRNA codons -/
+def aqa_3_4_2_7_k26 : Statement where
+  id := "aqa-3.4.2-7.k26"
+  text := "A code table lists mRNA codons"
+  claim := .rel Rel.hasPart e_BLN_code_table e_SO_0000360
+  evidence := []
+/-- A code table does not list anticodons -/
+def aqa_3_4_2_7_k27 : Statement where
+  id := "aqa-3.4.2-7.k27"
+  text := "A code table does not list anticodons"
+  claim := .notRel Rel.hasPart e_BLN_code_table e_SO_0001174
+  evidence := []
+/-- A code table gives amino acids -/
+def aqa_3_4_2_7_k28 : Statement where
+  id := "aqa-3.4.2-7.k28"
+  text := "A code table gives amino acids"
+  claim := .rel Rel.hasPart e_BLN_code_table e_CHEBI_33709
+  evidence := []
+/-- A bacterial mRNA pairs base for base with the template strand -/
+def aqa_3_4_2_7_k29 : Statement where
+  id := "aqa-3.4.2-7.k29"
+  text := "A bacterial mRNA pairs base for base with the template strand"
+  claim := .rel ⟨.ro, 53, false⟩ (e_CHEBI_33699.inCtx { cellType := e_CL_0000520 }) e_BLN_comp_template
+  evidence := []
+/-- mRNA usually matches the template strand by base pairing (in eukaryotes only the exons, and not the added tail) -/
+def aqa_3_4_2_7_k30 : Statement where
+  id := "aqa-3.4.2-7.k30"
+  text := "mRNA usually matches the template strand by base pairing (in eukaryotes only the exons, and not the added tail)"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_CHEBI_33699 e_BLN_comp_template)
+  evidence := []
+/-- The coding strand reads like the primary transcript but with T where the transcript has U -/
+def aqa_3_4_2_7_k31 : Statement where
+  id := "aqa-3.4.2-7.k31"
+  text := "The coding strand reads like the primary transcript but with T where the transcript has U"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_coding_strand e_BLN_pre_mrna_like_sequence
+  evidence := []
+/-- Premeiotic DNA replication is a kind of DNA copying -/
+def aqa_3_4_3_5_k01 : Statement where
+  id := "aqa-3.4.3-5.k01"
+  text := "Premeiotic DNA replication is a kind of DNA copying"
+  claim := .rel Rel.isA e_GO_0006279 e_GO_0006260
+  evidence := []
+/-- The DNA is copied before the first meiotic division -/
+def aqa_3_4_3_5_k02 : Statement where
+  id := "aqa-3.4.3-5.k02"
+  text := "The DNA is copied before the first meiotic division"
+  claim := .rel Rel.precedes e_GO_0006279 e_GO_0007127
+  evidence := []
+/-- DNA copying before meiosis belongs to the meiotic cycle -/
+def aqa_3_4_3_5_k03 : Statement where
+  id := "aqa-3.4.3-5.k03"
+  text := "DNA copying before meiosis belongs to the meiotic cycle"
+  claim := .rel Rel.partOf e_GO_0006279 e_GO_0051321
+  evidence := []
+/-- In the first meiotic division every chromosome has two sister chromatids -/
+def aqa_3_4_3_5_k04 : Statement where
+  id := "aqa-3.4.3-5.k04"
+  text := "In the first meiotic division every chromosome has two sister chromatids"
+  claim := .count (e_GO_0005694.inCtx { stage := e_GO_0007127 }) e_BLN_sister_chromatid 2
+  evidence := []
+/-- Sister chromatids made by premeiotic copying match each other -/
+def aqa_3_4_3_5_k05 : Statement where
+  id := "aqa-3.4.3-5.k05"
+  text := "Sister chromatids made by premeiotic copying match each other"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_sister_chromatid.refine ⟨.ro, 2354, false⟩ e_GO_0006279) e_BLN_sister_chromatid_identity
+  evidence := []
+/-- In the first meiotic division each chromosome has a centromere -/
+def aqa_3_4_3_5_k06 : Statement where
+  id := "aqa-3.4.3-5.k06"
+  text := "In the first meiotic division each chromosome has a centromere"
+  claim := .rel Rel.hasPart (e_GO_0005694.inCtx { stage := e_GO_0007127 }) e_GO_0000775
+  evidence := []
+/-- In the first division sister chromatids are held together at the centromere -/
+def aqa_3_4_3_5_k07 : Statement where
+  id := "aqa-3.4.3-5.k07"
+  text := "In the first division sister chromatids are held together at the centromere"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_sister_chromatid.inCtx { stage := e_GO_0007127 }) e_BLN_centromere_joined
+  evidence := []
+/-- Homologous chromosomes pair in the first division -/
+def aqa_3_4_3_5_k08 : Statement where
+  id := "aqa-3.4.3-5.k08"
+  text := "Homologous chromosomes pair in the first division"
+  claim := .rel Rel.hasPart e_GO_0007127 e_GO_0007129
+  evidence := []
+/-- Pairing involves homologous chromosomes -/
+def aqa_3_4_3_5_k09 : Statement where
+  id := "aqa-3.4.3-5.k09"
+  text := "Pairing involves homologous chromosomes"
+  claim := .rel ⟨.ro, 57, false⟩ e_GO_0007129 e_BLN_homologous_chromosome
+  evidence := []
+/-- Homologous chromosomes are pulled apart in the first division -/
+def aqa_3_4_3_5_k10 : Statement where
+  id := "aqa-3.4.3-5.k10"
+  text := "Homologous chromosomes are pulled apart in the first division"
+  claim := .rel Rel.hasPart e_GO_0007127 e_GO_0045143
+  evidence := []
+/-- Homologues pair first, then separate -/
+def aqa_3_4_3_5_k11 : Statement where
+  id := "aqa-3.4.3-5.k11"
+  text := "Homologues pair first, then separate"
+  claim := .rel Rel.precedes e_GO_0007129 e_GO_0045143
+  evidence := []
+/-- A homologous pair is two chromosomes -/
+def aqa_3_4_3_5_k12 : Statement where
+  id := "aqa-3.4.3-5.k12"
+  text := "A homologous pair is two chromosomes"
+  claim := .count e_BLN_homologous_pair e_BLN_homologous_chromosome 2
+  evidence := []
+/-- Each cell from the first division gets one member of every pair -/
+def aqa_3_4_3_5_k13 : Statement where
+  id := "aqa-3.4.3-5.k13"
+  text := "Each cell from the first division gets one member of every pair"
+  claim := .rel ⟨.ro, 53, false⟩ (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0007127) e_BLN_one_of_each_pair
+  evidence := []
+/-- Crossing over takes place in prophase I -/
+def aqa_3_4_3_5_k15 : Statement where
+  id := "aqa-3.4.3-5.k15"
+  text := "Crossing over takes place in prophase I"
+  claim := .rel Rel.happensDuring e_GO_0007131 e_GO_0007128
+  evidence := []
+/-- Crossing over swaps segments between non-sister chromatids -/
+def aqa_3_4_3_5_k16 : Statement where
+  id := "aqa-3.4.3-5.k16"
+  text := "Crossing over swaps segments between non-sister chromatids"
+  claim := .rel Rel.hasPart e_GO_0007131 e_BLN_chromatid_section_exchange
+  evidence := []
+/-- The swap involves non-sister chromatids -/
+def aqa_3_4_3_5_k17 : Statement where
+  id := "aqa-3.4.3-5.k17"
+  text := "The swap involves non-sister chromatids"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_chromatid_section_exchange e_BLN_non_sister_chromatid
+  evidence := []
+/-- Crossing over yields chromatids with parts of both homologues -/
+def aqa_3_4_3_5_k18 : Statement where
+  id := "aqa-3.4.3-5.k18"
+  text := "Crossing over yields chromatids with parts of both homologues"
+  claim := .rel Rel.hasOutput e_GO_0007131 e_BLN_recombinant_chromatid
+  evidence := []
+/-- Some chromosomes after the first division carry a mixed chromatid -/
+def aqa_3_4_3_5_k19 : Statement where
+  id := "aqa-3.4.3-5.k19"
+  text := "Some chromosomes after the first division carry a mixed chromatid"
+  claim := .quant .some (.rel Rel.hasPart (e_GO_0005694.refine Rel.partOf (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0007127)) e_BLN_recombinant_chromatid)
+  evidence := []
+/-- Centromeres split in the second division -/
+def aqa_3_4_3_5_k20 : Statement where
+  id := "aqa-3.4.3-5.k20"
+  text := "Centromeres split in the second division"
+  claim := .rel Rel.hasPart e_GO_0007135 e_BLN_centromere_division
+  evidence := []
+/-- Sister chromatids are pulled apart in the second division -/
+def aqa_3_4_3_5_k21 : Statement where
+  id := "aqa-3.4.3-5.k21"
+  text := "Sister chromatids are pulled apart in the second division"
+  claim := .rel Rel.hasPart e_GO_0007135 e_GO_0045144
+  evidence := []
+/-- That separation acts on sister chromatids -/
+def aqa_3_4_3_5_k22 : Statement where
+  id := "aqa-3.4.3-5.k22"
+  text := "That separation acts on sister chromatids"
+  claim := .rel ⟨.ro, 57, false⟩ e_GO_0045144 e_BLN_sister_chromatid
+  evidence := []
+/-- Each sister chromatid ends up in a different cell from its sister -/
+def aqa_3_4_3_5_k23 : Statement where
+  id := "aqa-3.4.3-5.k23"
+  text := "Each sister chromatid ends up in a different cell from its sister"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_sister_chromatid.inCtx { stage := e_GO_0007135 }) e_BLN_apart_from_sister
+  evidence := []
+/-- Each chromosome of a cell from the second division was a sister chromatid -/
+def aqa_3_4_3_5_k24 : Statement where
+  id := "aqa-3.4.3-5.k24"
+  text := "Each chromosome of a cell from the second division was a sister chromatid"
+  claim := .rel ⟨.ro, 1000, false⟩ (e_GO_0005694.refine Rel.partOf (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0007135)) e_BLN_sister_chromatid
+  evidence := []
+/-- Each cell from meiosis gets one member of every pair -/
+def aqa_3_4_3_5_k25 : Statement where
+  id := "aqa-3.4.3-5.k25"
+  text := "Each cell from meiosis gets one member of every pair"
+  claim := .rel ⟨.ro, 53, false⟩ (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0051321) e_BLN_one_of_each_pair
+  evidence := []
+/-- Each cell from the second division gets one member of every pair -/
+def aqa_3_4_3_5_k26 : Statement where
+  id := "aqa-3.4.3-5.k26"
+  text := "Each cell from the second division gets one member of every pair"
+  claim := .rel ⟨.ro, 53, false⟩ (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0007135) e_BLN_one_of_each_pair
+  evidence := []
+/-- Crossing over makes the products of one meiosis differ in alleles -/
+def aqa_3_4_3_5_k28 : Statement where
+  id := "aqa-3.4.3-5.k28"
+  text := "Crossing over makes the products of one meiosis differ in alleles"
+  claim := .effect e_GO_0007131 .pos (.phenotype e_BLN_meiotic_allele_difference)
+  evidence := []
+/-- Independent segregation makes the products of one meiosis differ in alleles -/
+def aqa_3_4_3_5_k29 : Statement where
+  id := "aqa-3.4.3-5.k29"
+  text := "Independent segregation makes the products of one meiosis differ in alleles"
+  claim := .effect e_BLN_independent_segregation .pos (.phenotype e_BLN_meiotic_allele_difference)
+  evidence := []
+/-- Fertilisation gives one zygote -/
+def aqa_3_4_3_7_k01 : Statement where
+  id := "aqa-3.4.3-7.k01"
+  text := "Fertilisation gives one zygote"
+  claim := .produces e_GO_0009566 e_CL_0010017 1
+  evidence := []
+/-- A zygote is usually diploid -/
+def aqa_3_4_3_7_k02 : Statement where
+  id := "aqa-3.4.3-7.k02"
+  text := "A zygote is usually diploid"
+  claim := .quant .most (.rel Rel.isA e_CL_0010017 e_CL_0000415)
+  evidence := []
+/-- Fertilisation yields a zygote -/
+def aqa_3_4_3_7_k03 : Statement where
+  id := "aqa-3.4.3-7.k03"
+  text := "Fertilisation yields a zygote"
+  claim := .rel Rel.hasOutput e_GO_0009566 e_CL_0010017
+  evidence := []
+/-- A zygote has twice a gamete's chromosome number -/
+def aqa_3_4_3_7_k04 : Statement where
+  id := "aqa-3.4.3-7.k04"
+  text := "A zygote has twice a gamete's chromosome number"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0010017 e_BLN_double_chromosome_number
+  evidence := []
+/-- Fertilisation raises the chromosome number -/
+def aqa_3_4_3_7_k05 : Statement where
+  id := "aqa-3.4.3-7.k05"
+  text := "Fertilisation raises the chromosome number"
+  claim := .effect e_GO_0009566 .pos (.phenotype e_BLN_chromosome_number)
+  evidence := []
+/-- Mitosis of a haploid cell gives haploid cells -/
+def aqa_3_4_3_7_k06 : Statement where
+  id := "aqa-3.4.3-7.k06"
+  text := "Mitosis of a haploid cell gives haploid cells"
+  claim := .rel Rel.isA (e_CL_0000000.refine ⟨.ro, 2354, false⟩ (e_GO_0140014.inCtx { cellType := e_CL_0000413 })) e_CL_0000413
+  evidence := []
+/-- Mitosis of a diploid cell gives diploid cells -/
+def aqa_3_4_3_7_k07 : Statement where
+  id := "aqa-3.4.3-7.k07"
+  text := "Mitosis of a diploid cell gives diploid cells"
+  claim := .rel Rel.isA (e_CL_0000000.refine ⟨.ro, 2354, false⟩ (e_GO_0140014.inCtx { cellType := e_CL_0000415 })) e_CL_0000415
+  evidence := []
+/-- Some haploid cells can divide by mitosis -/
+def aqa_3_4_3_7_k08 : Statement where
+  id := "aqa-3.4.3-7.k08"
+  text := "Some haploid cells can divide by mitosis"
+  claim := .quant .some (.rel Rel.capableOf e_CL_0000413 e_GO_0140014)
+  evidence := []
+/-- Some diploid cells can divide by mitosis -/
+def aqa_3_4_3_7_k09 : Statement where
+  id := "aqa-3.4.3-7.k09"
+  text := "Some diploid cells can divide by mitosis"
+  claim := .quant .some (.rel Rel.capableOf e_CL_0000415 e_GO_0140014)
+  evidence := []
+/-- In some life cycles the haploid phase includes mitosis -/
+def aqa_3_4_3_7_k10 : Statement where
+  id := "aqa-3.4.3-7.k10"
+  text := "In some life cycles the haploid phase includes mitosis"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_haploid_phase e_GO_0140014)
+  evidence := []
+/-- In some life cycles the diploid phase includes mitosis -/
+def aqa_3_4_3_7_k11 : Statement where
+  id := "aqa-3.4.3-7.k11"
+  text := "In some life cycles the diploid phase includes mitosis"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_diploid_phase e_GO_0140014)
+  evidence := []
+/-- Meiosis follows the diploid phase -/
+def aqa_3_4_3_7_k12 : Statement where
+  id := "aqa-3.4.3-7.k12"
+  text := "Meiosis follows the diploid phase"
+  claim := .rel Rel.precedes e_BLN_diploid_phase e_GO_0051321
+  evidence := []
+/-- The haploid phase follows meiosis -/
+def aqa_3_4_3_7_k13 : Statement where
+  id := "aqa-3.4.3-7.k13"
+  text := "The haploid phase follows meiosis"
+  claim := .rel Rel.precedes e_GO_0051321 e_BLN_haploid_phase
+  evidence := []
+/-- In animals meiosis is part of making gametes -/
+def aqa_3_4_3_7_k14 : Statement where
+  id := "aqa-3.4.3-7.k14"
+  text := "In animals meiosis is part of making gametes"
+  claim := .rel Rel.partOf (e_GO_0051321.inCtx { taxon := e_NCBITaxon_33208 }) e_GO_0007276
+  evidence := []
+/-- In animals meiosis yields gametes -/
+def aqa_3_4_3_7_k15 : Statement where
+  id := "aqa-3.4.3-7.k15"
+  text := "In animals meiosis yields gametes"
+  claim := .rel Rel.hasOutput (e_GO_0051321.inCtx { taxon := e_NCBITaxon_33208 }) e_CL_0000300
+  evidence := []
+/-- In land plants meiosis yields spores -/
+def aqa_3_4_3_7_k16 : Statement where
+  id := "aqa-3.4.3-7.k16"
+  text := "In land plants meiosis yields spores"
+  claim := .rel Rel.hasOutput (e_GO_0051321.inCtx { taxon := e_NCBITaxon_3193 }) e_BLN_meiospore
+  evidence := []
+/-- In some fungi meiosis yields spores -/
+def aqa_3_4_3_7_k17 : Statement where
+  id := "aqa-3.4.3-7.k17"
+  text := "In some fungi meiosis yields spores"
+  claim := .quant .some (.rel Rel.hasOutput (e_GO_0051321.inCtx { taxon := e_NCBITaxon_4751 }) e_BLN_meiospore)
+  evidence := []
+/-- In some algae meiosis yields spores -/
+def aqa_3_4_3_7_k18 : Statement where
+  id := "aqa-3.4.3-7.k18"
+  text := "In some algae meiosis yields spores"
+  claim := .quant .some (.rel Rel.hasOutput (e_GO_0051321.inCtx { taxon := e_BLN_algae }) e_BLN_meiospore)
+  evidence := []
+/-- A meiospore is usually haploid -/
+def aqa_3_4_3_7_k19 : Statement where
+  id := "aqa-3.4.3-7.k19"
+  text := "A meiospore is usually haploid"
+  claim := .quant .most (.rel Rel.isA e_BLN_meiospore e_CL_0000413)
+  evidence := []
+/-- Most land plant spores go on to divide by mitosis -/
+def aqa_3_4_3_7_k20 : Statement where
+  id := "aqa-3.4.3-7.k20"
+  text := "Most land plant spores go on to divide by mitosis"
+  claim := .quant .most (.rel ⟨.ro, 56, false⟩ (e_BLN_meiospore.inCtx { taxon := e_NCBITaxon_3193 }) e_GO_0140014)
+  evidence := []
+/-- Land plant gametes are made by mitosis -/
+def aqa_3_4_3_7_k21 : Statement where
+  id := "aqa-3.4.3-7.k21"
+  text := "Land plant gametes are made by mitosis"
+  claim := .rel ⟨.ro, 2354, false⟩ (e_CL_0000300.inCtx { taxon := e_NCBITaxon_3193 }) e_GO_0140014
+  evidence := []
+/-- Land plant gametes are not made directly by meiosis -/
+def aqa_3_4_3_7_k22 : Statement where
+  id := "aqa-3.4.3-7.k22"
+  text := "Land plant gametes are not made directly by meiosis"
+  claim := .notRel ⟨.ro, 2354, false⟩ (e_CL_0000300.inCtx { taxon := e_NCBITaxon_3193 }) e_GO_0051321
+  evidence := []
+/-- Animal gametes come from meiosis -/
+def aqa_3_4_3_8_k01 : Statement where
+  id := "aqa-3.4.3-8.k01"
+  text := "Animal gametes come from meiosis"
+  claim := .rel ⟨.ro, 2354, false⟩ (e_CL_0000300.inCtx { taxon := e_NCBITaxon_33208 }) e_GO_0051321
+  evidence := []
+/-- Crossing over makes one parent's gametes differ -/
+def aqa_3_4_3_8_k02 : Statement where
+  id := "aqa-3.4.3-8.k02"
+  text := "Crossing over makes one parent's gametes differ"
+  claim := .effect e_GO_0007131 .pos (.phenotype e_BLN_gamete_difference)
+  evidence := []
+/-- Independent segregation makes one parent's gametes differ -/
+def aqa_3_4_3_8_k03 : Statement where
+  id := "aqa-3.4.3-8.k03"
+  text := "Independent segregation makes one parent's gametes differ"
+  claim := .effect e_BLN_independent_segregation .pos (.phenotype e_BLN_gamete_difference)
+  evidence := []
+/-- In animals fertilisation comes after meiosis -/
+def aqa_3_4_3_8_k04 : Statement where
+  id := "aqa-3.4.3-8.k04"
+  text := "In animals fertilisation comes after meiosis"
+  claim := .rel Rel.precededBy (e_GO_0009566.inCtx { taxon := e_NCBITaxon_33208 }) e_GO_0051321
+  evidence := []
+/-- Random fusion adds variation on top of that from meiosis -/
+def aqa_3_4_3_8_k05 : Statement where
+  id := "aqa-3.4.3-8.k05"
+  text := "Random fusion adds variation on top of that from meiosis"
+  claim := .effect e_BLN_random_pairing .pos (.phenotype e_BLN_added_variation)
+  evidence := []
+/-- A zygote usually holds one chromosome set from the mother -/
+def aqa_3_4_3_8_k06 : Statement where
+  id := "aqa-3.4.3-8.k06"
+  text := "A zygote usually holds one chromosome set from the mother"
+  claim := .quant .most (.count e_CL_0010017 e_BLN_maternal_set 1)
+  evidence := []
+/-- A zygote usually holds one chromosome set from the father -/
+def aqa_3_4_3_8_k07 : Statement where
+  id := "aqa-3.4.3-8.k07"
+  text := "A zygote usually holds one chromosome set from the father"
+  claim := .quant .most (.count e_CL_0010017 e_BLN_paternal_set 1)
+  evidence := []
+/-- In some fungi the spores from meiosis divide by mitosis -/
+def aqa_3_4_3_7_k23 : Statement where
+  id := "aqa-3.4.3-7.k23"
+  text := "In some fungi the spores from meiosis divide by mitosis"
+  claim := .quant .some (.rel ⟨.ro, 56, false⟩ (e_BLN_meiospore.inCtx { taxon := e_NCBITaxon_4751 }) e_GO_0140014)
+  evidence := []
+/-- In some algae the spores from meiosis divide by mitosis -/
+def aqa_3_4_3_7_k24 : Statement where
+  id := "aqa-3.4.3-7.k24"
+  text := "In some algae the spores from meiosis divide by mitosis"
+  claim := .quant .some (.rel ⟨.ro, 56, false⟩ (e_BLN_meiospore.inCtx { taxon := e_BLN_algae }) e_GO_0140014)
+  evidence := []
+/-- Members of most populations differ in phenotype -/
+def aqa_3_4_4_3_k01 : Statement where
+  id := "aqa-3.4.4-3.k01"
+  text := "Members of most populations differ in phenotype"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_PCO_0000001 e_BLN_phenotypic_variation)
+  evidence := []
+/-- Members carrying different alleles differ more in phenotype -/
+def aqa_3_4_4_3_k02 : Statement where
+  id := "aqa-3.4.4-3.k02"
+  text := "Members carrying different alleles differ more in phenotype"
+  claim := .effect e_BLN_allele_difference .pos (.phenotype e_BLN_phenotypic_variation)
+  evidence := []
+/-- Having different alleles is a form of genetic variation -/
+def aqa_3_4_4_3_k03 : Statement where
+  id := "aqa-3.4.4-3.k03"
+  text := "Having different alleles is a form of genetic variation"
+  claim := .rel Rel.isA e_BLN_allele_difference e_BLN_genetic_variation
+  evidence := []
+/-- Differences in alleles trace back to gene mutations -/
+def aqa_3_4_4_3_k04 : Statement where
+  id := "aqa-3.4.4-3.k04"
+  text := "Differences in alleles trace back to gene mutations"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_allele_difference e_BLN_gene_mutation
+  evidence := []
+/-- Gene mutations add allele differences to a population -/
+def aqa_3_4_4_3_k05 : Statement where
+  id := "aqa-3.4.4-3.k05"
+  text := "Gene mutations add allele differences to a population"
+  claim := .effect e_BLN_gene_mutation .pos (.phenotype e_BLN_allele_difference)
+  evidence := []
+/-- Predation acts as a selection pressure -/
+def aqa_3_4_4_3_k06 : Statement where
+  id := "aqa-3.4.4-3.k06"
+  text := "Predation acts as a selection pressure"
+  claim := .rel Rel.isA e_ECOCORE_00000102 e_BLN_selection_pressure
+  evidence := []
+/-- Competition for resources acts as a selection pressure -/
+def aqa_3_4_4_3_k07 : Statement where
+  id := "aqa-3.4.4-3.k07"
+  text := "Competition for resources acts as a selection pressure"
+  claim := .rel Rel.isA e_BLN_competition e_BLN_selection_pressure
+  evidence := []
+/-- A selection pressure makes some phenotypes suit the environment better than others -/
+def aqa_3_4_4_3_k08 : Statement where
+  id := "aqa-3.4.4-3.k08"
+  text := "A selection pressure makes some phenotypes suit the environment better than others"
+  claim := .effect e_BLN_selection_pressure .pos (.phenotype e_BLN_fitness_difference)
+  evidence := []
+/-- Predators make some phenotypes suit the surroundings better than others -/
+def aqa_3_4_4_3_k09 : Statement where
+  id := "aqa-3.4.4-3.k09"
+  text := "Predators make some phenotypes suit the surroundings better than others"
+  claim := .effect e_ECOCORE_00000102 .pos (.phenotype e_BLN_fitness_difference)
+  evidence := []
+/-- Disease makes some phenotypes suit the surroundings better than others -/
+def aqa_3_4_4_3_k10 : Statement where
+  id := "aqa-3.4.4-3.k10"
+  text := "Disease makes some phenotypes suit the surroundings better than others"
+  claim := .effect e_MONDO_0000001 .pos (.phenotype e_BLN_fitness_difference)
+  evidence := []
+/-- Competition makes some phenotypes suit the surroundings better than others -/
+def aqa_3_4_4_3_k11 : Statement where
+  id := "aqa-3.4.4-3.k11"
+  text := "Competition makes some phenotypes suit the surroundings better than others"
+  claim := .effect e_BLN_competition .pos (.phenotype e_BLN_fitness_difference)
+  evidence := []
+/-- A selection pressure causes some individuals to survive and breed more than others -/
+def aqa_3_4_4_3_k12 : Statement where
+  id := "aqa-3.4.4-3.k12"
+  text := "A selection pressure causes some individuals to survive and breed more than others"
+  claim := .effect e_BLN_selection_pressure .pos (.process e_BLN_differential_survival)
+  evidence := []
+/-- An allele that helps the organism gives it an advantageous phenotype -/
+def aqa_3_4_4_3_k13 : Statement where
+  id := "aqa-3.4.4-3.k13"
+  text := "An allele that helps the organism gives it an advantageous phenotype"
+  claim := .rel ⟨.ro, 2508, false⟩ (e_SO_0001023.refine ⟨.ro, 53, false⟩ e_BLN_advantageous) e_BLN_adv_phenotype
+  evidence := []
+/-- An advantageous phenotype raises the chance of staying alive -/
+def aqa_3_4_4_3_k14 : Statement where
+  id := "aqa-3.4.4-3.k14"
+  text := "An advantageous phenotype raises the chance of staying alive"
+  claim := .effect e_BLN_adv_phenotype .pos (.phenotype e_BLN_survival)
+  evidence := []
+/-- An advantageous phenotype raises breeding success -/
+def aqa_3_4_4_3_k15 : Statement where
+  id := "aqa-3.4.4-3.k15"
+  text := "An advantageous phenotype raises breeding success"
+  claim := .effect e_BLN_adv_phenotype .pos (.phenotype e_BLN_reproductive_success)
+  evidence := []
+/-- Carrying a helpful allele raises the chance of staying alive -/
+def aqa_3_4_4_3_k16 : Statement where
+  id := "aqa-3.4.4-3.k16"
+  text := "Carrying a helpful allele raises the chance of staying alive"
+  claim := .effect (e_SO_0001023.refine ⟨.ro, 53, false⟩ e_BLN_advantageous) .pos (.phenotype e_BLN_survival)
+  evidence := []
+/-- Carrying a helpful allele raises breeding success -/
+def aqa_3_4_4_3_k17 : Statement where
+  id := "aqa-3.4.4-3.k17"
+  text := "Carrying a helpful allele raises breeding success"
+  claim := .effect (e_SO_0001023.refine ⟨.ro, 53, false⟩ e_BLN_advantageous) .pos (.phenotype e_BLN_reproductive_success)
+  evidence := []
+/-- Under selection, more generations make a helpful allele more common -/
+def aqa_3_4_4_3_k18 : Statement where
+  id := "aqa-3.4.4-3.k18"
+  text := "Under selection, more generations make a helpful allele more common"
+  claim := .effect (e_BLN_generations.inCtx { stage := e_BLN_natural_selection }) .pos (.phenotype e_BLN_adv_allele_frequency)
+  evidence := []
+/-- Under selection, more generations make less helpful alleles rarer -/
+def aqa_3_4_4_3_k19 : Statement where
+  id := "aqa-3.4.4-3.k19"
+  text := "Under selection, more generations make less helpful alleles rarer"
+  claim := .effect (e_BLN_generations.inCtx { stage := e_BLN_natural_selection }) .neg (.phenotype e_BLN_other_allele_frequency)
+  evidence := []
+/-- Selection lowers how common the less helpful alleles are -/
+def aqa_3_4_4_3_k20 : Statement where
+  id := "aqa-3.4.4-3.k20"
+  text := "Selection lowers how common the less helpful alleles are"
+  claim := .effect e_BLN_natural_selection .neg (.phenotype e_BLN_other_allele_frequency)
+  evidence := []
+/-- Directional selection is one kind of natural selection -/
+def aqa_3_4_4_8_k01 : Statement where
+  id := "aqa-3.4.4-8.k01"
+  text := "Directional selection is one kind of natural selection"
+  claim := .rel Rel.isA e_BLN_directional_selection e_BLN_natural_selection
+  evidence := []
+/-- In directional selection, the favoured extreme phenotype survives better -/
+def aqa_3_4_4_8_k02 : Statement where
+  id := "aqa-3.4.4-8.k02"
+  text := "In directional selection, the favoured extreme phenotype survives better"
+  claim := .effect (e_BLN_favoured_extreme.inCtx { stage := e_BLN_directional_selection }) .pos (.phenotype e_BLN_survival)
+  evidence := []
+/-- In directional selection, the favoured extreme phenotype breeds more -/
+def aqa_3_4_4_8_k03 : Statement where
+  id := "aqa-3.4.4-8.k03"
+  text := "In directional selection, the favoured extreme phenotype breeds more"
+  claim := .effect (e_BLN_favoured_extreme.inCtx { stage := e_BLN_directional_selection }) .pos (.phenotype e_BLN_reproductive_success)
+  evidence := []
+/-- Directional selection moves the population mean towards the favoured extreme -/
+def aqa_3_4_4_8_k04 : Statement where
+  id := "aqa-3.4.4-8.k04"
+  text := "Directional selection moves the population mean towards the favoured extreme"
+  claim := .effect e_BLN_directional_selection .pos (.process e_BLN_mean_shift)
+  evidence := []
+/-- Directional selection usually takes place where the environment is changing -/
+def aqa_3_4_4_8_k05 : Statement where
+  id := "aqa-3.4.4-8.k05"
+  text := "Directional selection usually takes place where the environment is changing"
+  claim := .quant .most (.rel Rel.occursIn e_BLN_directional_selection (e_ENVO_01000254.refine ⟨.ro, 53, false⟩ e_BLN_changing))
+  evidence := []
+/-- A change in the environment brings about directional selection -/
+def aqa_3_4_4_8_k06 : Statement where
+  id := "aqa-3.4.4-8.k06"
+  text := "A change in the environment brings about directional selection"
+  claim := .effect e_BLN_environmental_change .pos (.process e_BLN_directional_selection)
+  evidence := []
+/-- In directional selection the favoured extreme phenotype is the advantageous one -/
+def aqa_3_4_4_8_k07 : Statement where
+  id := "aqa-3.4.4-8.k07"
+  text := "In directional selection the favoured extreme phenotype is the advantageous one"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_favoured_extreme.inCtx { stage := e_BLN_directional_selection }) e_BLN_advantageous
+  evidence := []
+/-- In directional selection the old average phenotype suits the new environment less than the favoured extreme -/
+def aqa_3_4_4_8_k08 : Statement where
+  id := "aqa-3.4.4-8.k08"
+  text := "In directional selection the old average phenotype suits the new environment less than the favoured extreme"
+  claim := .less (e_BLN_mean_phenotype.inCtx { stage := e_BLN_directional_selection }) (e_BLN_favoured_extreme.inCtx { stage := e_BLN_directional_selection }) e_BLN_environmental_fit
+  evidence := []
+/-- A mutation in a bacterium can give an allele for antibiotic resistance -/
+def aqa_3_4_4_8_k09 : Statement where
+  id := "aqa-3.4.4-8.k09"
+  text := "A mutation in a bacterium can give an allele for antibiotic resistance"
+  claim := .quant .some (.rel Rel.hasOutput (e_BLN_gene_mutation.inCtx { taxon := e_NCBITaxon_2 }) e_BLN_resistance_allele)
+  evidence := []
+/-- A resistance allele arises from a gene mutation -/
+def aqa_3_4_4_8_k10 : Statement where
+  id := "aqa-3.4.4-8.k10"
+  text := "A resistance allele arises from a gene mutation"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_resistance_allele e_BLN_gene_mutation
+  evidence := []
+/-- A resistant bacterium is a bacterium -/
+def aqa_3_4_4_8_k11 : Statement where
+  id := "aqa-3.4.4-8.k11"
+  text := "A resistant bacterium is a bacterium"
+  claim := .rel Rel.isA e_BLN_resistant_bacterium e_NCBITaxon_2
+  evidence := []
+/-- A sensitive bacterium is a bacterium -/
+def aqa_3_4_4_8_k12 : Statement where
+  id := "aqa-3.4.4-8.k12"
+  text := "A sensitive bacterium is a bacterium"
+  claim := .rel Rel.isA e_BLN_sensitive_bacterium e_NCBITaxon_2
+  evidence := []
+/-- Most resistant bacteria carry a resistance allele -/
+def aqa_3_4_4_8_k13 : Statement where
+  id := "aqa-3.4.4-8.k13"
+  text := "Most resistant bacteria carry a resistance allele"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_resistant_bacterium e_BLN_resistance_allele)
+  evidence := []
+/-- The drug does not kill bacteria resistant to it -/
+def aqa_3_4_4_8_k14 : Statement where
+  id := "aqa-3.4.4-8.k14"
+  text := "The drug does not kill bacteria resistant to it"
+  claim := .noEffect e_BLN_antibiotic (.process (e_GO_0008219.inCtx { taxon := e_BLN_resistant_bacterium }))
+  evidence := []
+/-- The drug kills bacteria sensitive to it -/
+def aqa_3_4_4_8_k15 : Statement where
+  id := "aqa-3.4.4-8.k15"
+  text := "The drug kills bacteria sensitive to it"
+  claim := .effect e_BLN_antibiotic .pos (.process (e_GO_0008219.inCtx { taxon := e_BLN_sensitive_bacterium }))
+  evidence := []
+/-- With the drug present, resistant bacteria survive better than sensitive ones -/
+def aqa_3_4_4_8_k16 : Statement where
+  id := "aqa-3.4.4-8.k16"
+  text := "With the drug present, resistant bacteria survive better than sensitive ones"
+  claim := .less (e_BLN_sensitive_bacterium.inCtx { condition := some (.environment e_BLN_antibiotic) }) (e_BLN_resistant_bacterium.inCtx { condition := some (.environment e_BLN_antibiotic) }) e_BLN_survival
+  evidence := []
+/-- A resistant bacterium can reproduce -/
+def aqa_3_4_4_8_k17 : Statement where
+  id := "aqa-3.4.4-8.k17"
+  text := "A resistant bacterium can reproduce"
+  claim := .rel Rel.capableOf e_BLN_resistant_bacterium e_GO_0022414
+  evidence := []
+/-- A resistant bacterium can hand the resistance allele to its offspring -/
+def aqa_3_4_4_8_k18 : Statement where
+  id := "aqa-3.4.4-8.k18"
+  text := "A resistant bacterium can hand the resistance allele to its offspring"
+  claim := .rel Rel.capableOf e_BLN_resistant_bacterium e_BLN_resistance_inheritance
+  evidence := []
+/-- Handing on resistance involves the resistance allele -/
+def aqa_3_4_4_8_k19 : Statement where
+  id := "aqa-3.4.4-8.k19"
+  text := "Handing on resistance involves the resistance allele"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_resistance_inheritance e_BLN_resistance_allele
+  evidence := []
+/-- Handing on resistance is a case of passing an allele to offspring -/
+def aqa_3_4_4_8_k20 : Statement where
+  id := "aqa-3.4.4-8.k20"
+  text := "Handing on resistance is a case of passing an allele to offspring"
+  claim := .rel Rel.isA e_BLN_resistance_inheritance e_BLN_allele_inheritance
+  evidence := []
+/-- Using the drug makes the resistance allele more common among bacteria -/
+def aqa_3_4_4_8_k21 : Statement where
+  id := "aqa-3.4.4-8.k21"
+  text := "Using the drug makes the resistance allele more common among bacteria"
+  claim := .effect e_BLN_antibiotic .pos (.phenotype e_BLN_resistance_allele_freq)
+  evidence := []
+/-- With the drug present, the resistance allele gets more common with each generation -/
+def aqa_3_4_4_8_k22 : Statement where
+  id := "aqa-3.4.4-8.k22"
+  text := "With the drug present, the resistance allele gets more common with each generation"
+  claim := .effect (e_BLN_generations.inCtx { condition := some (.environment e_BLN_antibiotic) }) .pos (.phenotype e_BLN_resistance_allele_freq)
+  evidence := []
+/-- Stabilising selection is one kind of natural selection -/
+def aqa_3_4_4_8_k23 : Statement where
+  id := "aqa-3.4.4-8.k23"
+  text := "Stabilising selection is one kind of natural selection"
+  claim := .rel Rel.isA e_BLN_stabilising_selection e_BLN_natural_selection
+  evidence := []
+/-- In stabilising selection, phenotypes near the mean survive better -/
+def aqa_3_4_4_8_k24 : Statement where
+  id := "aqa-3.4.4-8.k24"
+  text := "In stabilising selection, phenotypes near the mean survive better"
+  claim := .effect (e_BLN_mean_phenotype.inCtx { stage := e_BLN_stabilising_selection }) .pos (.phenotype e_BLN_survival)
+  evidence := []
+/-- In stabilising selection, phenotypes near the mean breed more -/
+def aqa_3_4_4_8_k25 : Statement where
+  id := "aqa-3.4.4-8.k25"
+  text := "In stabilising selection, phenotypes near the mean breed more"
+  claim := .effect (e_BLN_mean_phenotype.inCtx { stage := e_BLN_stabilising_selection }) .pos (.phenotype e_BLN_reproductive_success)
+  evidence := []
+/-- In stabilising selection, both extreme phenotypes survive less well -/
+def aqa_3_4_4_8_k26 : Statement where
+  id := "aqa-3.4.4-8.k26"
+  text := "In stabilising selection, both extreme phenotypes survive less well"
+  claim := .effect (e_BLN_either_extreme.inCtx { stage := e_BLN_stabilising_selection }) .neg (.phenotype e_BLN_survival)
+  evidence := []
+/-- In stabilising selection, both extreme phenotypes breed less -/
+def aqa_3_4_4_8_k27 : Statement where
+  id := "aqa-3.4.4-8.k27"
+  text := "In stabilising selection, both extreme phenotypes breed less"
+  claim := .effect (e_BLN_either_extreme.inCtx { stage := e_BLN_stabilising_selection }) .neg (.phenotype e_BLN_reproductive_success)
+  evidence := []
+/-- Stabilising selection leaves the population mean where it was -/
+def aqa_3_4_4_8_k28 : Statement where
+  id := "aqa-3.4.4-8.k28"
+  text := "Stabilising selection leaves the population mean where it was"
+  claim := .noEffect e_BLN_stabilising_selection (.phenotype e_BLN_population_mean)
+  evidence := []
+/-- Stabilising selection narrows the spread of phenotypes -/
+def aqa_3_4_4_8_k29 : Statement where
+  id := "aqa-3.4.4-8.k29"
+  text := "Stabilising selection narrows the spread of phenotypes"
+  claim := .effect e_BLN_stabilising_selection .neg (.phenotype e_BLN_phenotype_range)
+  evidence := []
+/-- Stabilising selection usually takes place where the environment stays the same -/
+def aqa_3_4_4_8_k30 : Statement where
+  id := "aqa-3.4.4-8.k30"
+  text := "Stabilising selection usually takes place where the environment stays the same"
+  claim := .quant .most (.rel Rel.occursIn e_BLN_stabilising_selection (e_ENVO_01000254.refine ⟨.ro, 53, false⟩ e_BLN_unchanging))
+  evidence := []
+/-- Stabilising selection cuts the variation within a population -/
+def aqa_3_4_4_8_k31 : Statement where
+  id := "aqa-3.4.4-8.k31"
+  text := "Stabilising selection cuts the variation within a population"
+  claim := .effect e_BLN_stabilising_selection .neg (.phenotype e_BLN_phenotypic_variation)
+  evidence := []
+/-- A very light newborn is a human -/
+def aqa_3_4_4_8_k32 : Statement where
+  id := "aqa-3.4.4-8.k32"
+  text := "A very light newborn is a human"
+  claim := .rel Rel.isA e_BLN_low_bw_baby e_NCBITaxon_9606
+  evidence := []
+/-- Very light newborns are usually less likely to survive than average ones -/
+def aqa_3_4_4_8_k33 : Statement where
+  id := "aqa-3.4.4-8.k33"
+  text := "Very light newborns are usually less likely to survive than average ones"
+  claim := .quant .most (.less e_BLN_low_bw_baby e_BLN_avg_bw_baby e_BLN_survival)
+  evidence := []
+/-- Very heavy newborns are usually less likely to survive than average ones -/
+def aqa_3_4_4_8_k34 : Statement where
+  id := "aqa-3.4.4-8.k34"
+  text := "Very heavy newborns are usually less likely to survive than average ones"
+  claim := .quant .most (.less e_BLN_high_bw_baby e_BLN_avg_bw_baby e_BLN_survival)
+  evidence := []
+/-- Selection on human birth weight is stabilising -/
+def aqa_3_4_4_8_k35 : Statement where
+  id := "aqa-3.4.4-8.k35"
+  text := "Selection on human birth weight is stabilising"
+  claim := .rel Rel.isA e_BLN_birth_weight_selection e_BLN_stabilising_selection
+  evidence := []
+/-- A very heavy newborn is a human -/
+def aqa_3_4_4_8_k36 : Statement where
+  id := "aqa-3.4.4-8.k36"
+  text := "A very heavy newborn is a human"
+  claim := .rel Rel.isA e_BLN_high_bw_baby e_NCBITaxon_9606
+  evidence := []
+/-- A newborn of average weight is a human -/
+def aqa_3_4_4_8_k37 : Statement where
+  id := "aqa-3.4.4-8.k37"
+  text := "A newborn of average weight is a human"
+  claim := .rel Rel.isA e_BLN_avg_bw_baby e_NCBITaxon_9606
+  evidence := []
+/-- Members of a population differ in phenotype -/
+def aqa_3_4_4_10_k01 : Statement where
+  id := "aqa-3.4.4-10.k01"
+  text := "Members of a population differ in phenotype"
+  claim := .rel ⟨.ro, 53, false⟩ e_PCO_0000001 e_BLN_phenotypic_variation
+  evidence := []
+/-- Different alleles in different members make their phenotypes differ -/
+def aqa_3_4_4_10_k02 : Statement where
+  id := "aqa-3.4.4-10.k02"
+  text := "Different alleles in different members make their phenotypes differ"
+  claim := .effect e_BLN_allele_difference .pos (.phenotype e_BLN_phenotypic_variation)
+  evidence := []
+/-- Differences in alleles come from gene mutation -/
+def aqa_3_4_4_10_k03 : Statement where
+  id := "aqa-3.4.4-10.k03"
+  text := "Differences in alleles come from gene mutation"
+  claim := .rel ⟨.ro, 2354, false⟩ e_BLN_allele_difference e_BLN_gene_mutation
+  evidence := []
+/-- Every allele arose by gene mutation -/
+def aqa_3_4_4_10_k04 : Statement where
+  id := "aqa-3.4.4-10.k04"
+  text := "Every allele arose by gene mutation"
+  claim := .rel ⟨.ro, 2354, false⟩ e_SO_0001023 e_BLN_gene_mutation
+  evidence := []
+/-- A selection pressure makes some phenotypes fit better than others -/
+def aqa_3_4_4_10_k05 : Statement where
+  id := "aqa-3.4.4-10.k05"
+  text := "A selection pressure makes some phenotypes fit better than others"
+  claim := .effect e_BLN_selection_pressure .pos (.phenotype e_BLN_phenotype_advantage)
+  evidence := []
+/-- An environmental change can bring a new selection pressure -/
+def aqa_3_4_4_10_k06 : Statement where
+  id := "aqa-3.4.4-10.k06"
+  text := "An environmental change can bring a new selection pressure"
+  claim := .quant .some (.effect e_BLN_environmental_change .pos (.process e_BLN_selection_pressure))
+  evidence := []
+/-- An environmental change can make some phenotypes fit better than others -/
+def aqa_3_4_4_10_k07 : Statement where
+  id := "aqa-3.4.4-10.k07"
+  text := "An environmental change can make some phenotypes fit better than others"
+  claim := .quant .some (.effect e_BLN_environmental_change .pos (.phenotype e_BLN_phenotype_advantage))
+  evidence := []
+/-- Predation is a selection pressure -/
+def aqa_3_4_4_10_k08 : Statement where
+  id := "aqa-3.4.4-10.k08"
+  text := "Predation is a selection pressure"
+  claim := .rel Rel.isA e_ECOCORE_00000102 e_BLN_selection_pressure
+  evidence := []
+/-- A disease imposes a selection pressure -/
+def aqa_3_4_4_10_k09 : Statement where
+  id := "aqa-3.4.4-10.k09"
+  text := "A disease imposes a selection pressure"
+  claim := .effect e_MONDO_0000001 .pos (.process e_BLN_selection_pressure)
+  evidence := []
+/-- A toxin imposes a selection pressure -/
+def aqa_3_4_4_10_k10 : Statement where
+  id := "aqa-3.4.4-10.k10"
+  text := "A toxin imposes a selection pressure"
+  claim := .effect e_CHEBI_27026 .pos (.process e_BLN_selection_pressure)
+  evidence := []
+/-- A better suited phenotype raises an individual's chance of survival -/
+def aqa_3_4_4_10_k11 : Statement where
+  id := "aqa-3.4.4-10.k11"
+  text := "A better suited phenotype raises an individual's chance of survival"
+  claim := .effect e_BLN_better_suited_phenotype .pos (.phenotype e_BLN_survival)
+  evidence := []
+/-- A better suited phenotype raises reproductive success -/
+def aqa_3_4_4_10_k12 : Statement where
+  id := "aqa-3.4.4-10.k12"
+  text := "A better suited phenotype raises reproductive success"
+  claim := .effect e_BLN_better_suited_phenotype .pos (.phenotype e_BLN_reproductive_success)
+  evidence := []
+/-- A better suited phenotype leads to more offspring -/
+def aqa_3_4_4_10_k13 : Statement where
+  id := "aqa-3.4.4-10.k13"
+  text := "A better suited phenotype leads to more offspring"
+  claim := .effect e_BLN_better_suited_phenotype .pos (.phenotype e_BLN_offspring_number)
+  evidence := []
+/-- A better suited phenotype raises how often its alleles pass to offspring -/
+def aqa_3_4_4_10_k14 : Statement where
+  id := "aqa-3.4.4-10.k14"
+  text := "A better suited phenotype raises how often its alleles pass to offspring"
+  claim := .effect e_BLN_better_suited_phenotype .pos (.process e_BLN_allele_inheritance)
+  evidence := []
+/-- Its alleles pass on more because its carriers breed more -/
+def aqa_3_4_4_10_k15 : Statement where
+  id := "aqa-3.4.4-10.k15"
+  text := "Its alleles pass on more because its carriers breed more"
+  claim := .mediatedBy e_BLN_better_suited_phenotype .pos (.process e_BLN_allele_inheritance) (.phenotype e_BLN_reproductive_success)
+  evidence := []
+/-- Surviving longer raises reproductive success -/
+def aqa_3_4_4_10_k16 : Statement where
+  id := "aqa-3.4.4-10.k16"
+  text := "Surviving longer raises reproductive success"
+  claim := .effect e_BLN_survival .pos (.phenotype e_BLN_reproductive_success)
+  evidence := []
+/-- Over more generations the alleles for the better suited phenotype grow more common -/
+def aqa_3_4_4_10_k17 : Statement where
+  id := "aqa-3.4.4-10.k17"
+  text := "Over more generations the alleles for the better suited phenotype grow more common"
+  claim := .quant .most (.effect e_BLN_generations .pos (.phenotype e_BLN_suited_allele_frequency))
+  evidence := []
+/-- Those alleles grow more common because they are passed on more -/
+def aqa_3_4_4_10_k18 : Statement where
+  id := "aqa-3.4.4-10.k18"
+  text := "Those alleles grow more common because they are passed on more"
+  claim := .mediatedBy e_BLN_better_suited_phenotype .pos (.phenotype e_BLN_suited_allele_frequency) (.process e_BLN_allele_inheritance)
+  evidence := []
+/-- A selection pressure raises the frequency of alleles for the favoured phenotype -/
+def aqa_3_4_4_10_k19 : Statement where
+  id := "aqa-3.4.4-10.k19"
+  text := "A selection pressure raises the frequency of alleles for the favoured phenotype"
+  claim := .effect e_BLN_selection_pressure .pos (.phenotype e_BLN_suited_allele_frequency)
+  evidence := []
+/-- The population changes in the selected trait as those allele frequencies rise -/
+def aqa_3_4_4_10_k20 : Statement where
+  id := "aqa-3.4.4-10.k20"
+  text := "The population changes in the selected trait as those allele frequencies rise"
+  claim := .mediatedBy e_BLN_selection_pressure .pos (.process e_BLN_population_trait_change) (.phenotype e_BLN_suited_allele_frequency)
+  evidence := []
+/-- That change happens in a population -/
+def aqa_3_4_4_10_k21 : Statement where
+  id := "aqa-3.4.4-10.k21"
+  text := "That change happens in a population"
+  claim := .rel Rel.occursIn e_BLN_population_trait_change e_PCO_0000001
+  evidence := []
+/-- Directional selection is a kind of natural selection -/
+def aqa_3_4_4_10_k22 : Statement where
+  id := "aqa-3.4.4-10.k22"
+  text := "Directional selection is a kind of natural selection"
+  claim := .rel Rel.isA e_BLN_directional_selection e_BLN_natural_selection
+  evidence := []
+/-- Stabilising selection is a kind of natural selection -/
+def aqa_3_4_4_10_k23 : Statement where
+  id := "aqa-3.4.4-10.k23"
+  text := "Stabilising selection is a kind of natural selection"
+  claim := .rel Rel.isA e_BLN_stabilising_selection e_BLN_natural_selection
+  evidence := []
+/-- Directional selection moves the mean phenotype towards one extreme -/
+def aqa_3_4_4_10_k24 : Statement where
+  id := "aqa-3.4.4-10.k24"
+  text := "Directional selection moves the mean phenotype towards one extreme"
+  claim := .effect e_BLN_directional_selection .pos (.process e_BLN_mean_shift_to_extreme)
+  evidence := []
+/-- That shift is a shift of the mean phenotype -/
+def aqa_3_4_4_10_k25 : Statement where
+  id := "aqa-3.4.4-10.k25"
+  text := "That shift is a shift of the mean phenotype"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_mean_shift_to_extreme e_BLN_mean_phenotype
+  evidence := []
+/-- Directional selection makes one extreme phenotype more common -/
+def aqa_3_4_4_10_k26 : Statement where
+  id := "aqa-3.4.4-10.k26"
+  text := "Directional selection makes one extreme phenotype more common"
+  claim := .effect e_BLN_directional_selection .pos (.phenotype e_BLN_extreme_phenotype_frequency)
+  evidence := []
+/-- Stabilising selection leaves the mean phenotype where it is -/
+def aqa_3_4_4_10_k27 : Statement where
+  id := "aqa-3.4.4-10.k27"
+  text := "Stabilising selection leaves the mean phenotype where it is"
+  claim := .noEffect e_BLN_stabilising_selection (.phenotype e_BLN_mean_phenotype)
+  evidence := []
+/-- Stabilising selection narrows the range of phenotypes -/
+def aqa_3_4_4_10_k28 : Statement where
+  id := "aqa-3.4.4-10.k28"
+  text := "Stabilising selection narrows the range of phenotypes"
+  claim := .effect e_BLN_stabilising_selection .neg (.phenotype e_BLN_phenotype_range)
+  evidence := []
+/-- The more closely two species are related, the more recently their last common ancestor lived -/
+def aqa_3_4_5_5_k01 : Statement where
+  id := "aqa-3.4.5-5.k01"
+  text := "The more closely two species are related, the more recently their last common ancestor lived"
+  claim := .effect e_BLN_relatedness .neg (.phenotype e_BLN_time_since_ancestor)
+  evidence := []
+/-- The longer since the common ancestor, the more their DNA base sequences differ -/
+def aqa_3_4_5_5_k02 : Statement where
+  id := "aqa-3.4.5-5.k02"
+  text := "The longer since the common ancestor, the more their DNA base sequences differ"
+  claim := .effect e_BLN_time_since_ancestor .pos (.phenotype e_BLN_dna_difference)
+  evidence := []
+/-- The longer since the common ancestor, the more the amino acid sequences of a protein differ -/
+def aqa_3_4_5_5_k03 : Statement where
+  id := "aqa-3.4.5-5.k03"
+  text := "The longer since the common ancestor, the more the amino acid sequences of a protein differ"
+  claim := .effect e_BLN_time_since_ancestor .pos (.phenotype e_BLN_aa_seq_difference)
+  evidence := []
+/-- Close relatives differ less in DNA because they split more recently -/
+def aqa_3_4_5_5_k04 : Statement where
+  id := "aqa-3.4.5-5.k04"
+  text := "Close relatives differ less in DNA because they split more recently"
+  claim := .mediatedBy e_BLN_relatedness .neg (.phenotype e_BLN_dna_difference) (.phenotype e_BLN_time_since_ancestor)
+  evidence := []
+/-- Close relatives differ less in protein sequence because they split more recently -/
+def aqa_3_4_5_5_k05 : Statement where
+  id := "aqa-3.4.5-5.k05"
+  text := "Close relatives differ less in protein sequence because they split more recently"
+  claim := .mediatedBy e_BLN_relatedness .neg (.phenotype e_BLN_aa_seq_difference) (.phenotype e_BLN_time_since_ancestor)
+  evidence := []
+/-- Closer relatives have more similar proteins -/
+def aqa_3_4_5_5_k06 : Statement where
+  id := "aqa-3.4.5-5.k06"
+  text := "Closer relatives have more similar proteins"
+  claim := .effect e_BLN_relatedness .pos (.phenotype e_BLN_protein_similarity)
+  evidence := []
+/-- Comparing species by DNA uses their base sequences -/
+def aqa_3_4_5_5_k07 : Statement where
+  id := "aqa-3.4.5-5.k07"
+  text := "Comparing species by DNA uses their base sequences"
+  claim := .rel Rel.hasInput e_BLN_dna_comparison e_BLN_dna_base_sequence
+  evidence := []
+/-- That comparison measures how much the base sequences differ -/
+def aqa_3_4_5_5_k08 : Statement where
+  id := "aqa-3.4.5-5.k08"
+  text := "That comparison measures how much the base sequences differ"
+  claim := .rel ⟨.ro, 9006, false⟩ e_BLN_dna_comparison e_BLN_dna_difference
+  evidence := []
+/-- Comparing DNA base sequences measures how closely two species are related -/
+def aqa_3_4_5_5_k09 : Statement where
+  id := "aqa-3.4.5-5.k09"
+  text := "Comparing DNA base sequences measures how closely two species are related"
+  claim := .rel ⟨.ro, 9006, false⟩ e_BLN_dna_comparison e_BLN_relatedness
+  evidence := []
+/-- Comparing a protein across species uses its amino acid order -/
+def aqa_3_4_5_5_k10 : Statement where
+  id := "aqa-3.4.5-5.k10"
+  text := "Comparing a protein across species uses its amino acid order"
+  claim := .rel Rel.hasInput e_BLN_aa_comparison e_BLN_aa_order
+  evidence := []
+/-- That comparison measures how much the amino acid sequences differ -/
+def aqa_3_4_5_5_k11 : Statement where
+  id := "aqa-3.4.5-5.k11"
+  text := "That comparison measures how much the amino acid sequences differ"
+  claim := .rel ⟨.ro, 9006, false⟩ e_BLN_aa_comparison e_BLN_aa_seq_difference
+  evidence := []
+/-- Comparing amino acid sequences measures how closely two species are related -/
+def aqa_3_4_5_5_k12 : Statement where
+  id := "aqa-3.4.5-5.k12"
+  text := "Comparing amino acid sequences measures how closely two species are related"
+  claim := .rel ⟨.ro, 9006, false⟩ e_BLN_aa_comparison e_BLN_relatedness
+  evidence := []
+/-- An antibody raised against one species' protein is an antibody -/
+def aqa_3_4_5_5_k13 : Statement where
+  id := "aqa-3.4.5-5.k13"
+  text := "An antibody raised against one species' protein is an antibody"
+  claim := .rel Rel.isA e_BLN_raised_antibody e_BLN_antibody
+  evidence := []
+/-- The immunological test includes mixing the antibodies with the other species' protein -/
+def aqa_3_4_5_5_k14 : Statement where
+  id := "aqa-3.4.5-5.k14"
+  text := "The immunological test includes mixing the antibodies with the other species' protein"
+  claim := .rel Rel.hasPart e_BLN_immuno_comparison e_BLN_antibody_protein_mixing
+  evidence := []
+/-- The mixing uses the antibody raised against the first species' protein -/
+def aqa_3_4_5_5_k15 : Statement where
+  id := "aqa-3.4.5-5.k15"
+  text := "The mixing uses the antibody raised against the first species' protein"
+  claim := .rel Rel.hasInput e_BLN_antibody_protein_mixing e_BLN_raised_antibody
+  evidence := []
+/-- The mixing uses the same protein from the second species -/
+def aqa_3_4_5_5_k16 : Statement where
+  id := "aqa-3.4.5-5.k16"
+  text := "The mixing uses the same protein from the second species"
+  claim := .rel Rel.hasInput e_BLN_antibody_protein_mixing e_BLN_second_species_protein
+  evidence := []
+/-- The immunological test measures how much precipitate forms -/
+def aqa_3_4_5_5_k17 : Statement where
+  id := "aqa-3.4.5-5.k17"
+  text := "The immunological test measures how much precipitate forms"
+  claim := .rel ⟨.ro, 9006, false⟩ e_BLN_immuno_comparison e_BLN_precipitate_amount
+  evidence := []
+/-- The immunological test measures how closely two species are related -/
+def aqa_3_4_5_5_k18 : Statement where
+  id := "aqa-3.4.5-5.k18"
+  text := "The immunological test measures how closely two species are related"
+  claim := .rel ⟨.ro, 9006, false⟩ e_BLN_immuno_comparison e_BLN_relatedness
+  evidence := []
+/-- The more alike the proteins, the more antibody binds -/
+def aqa_3_4_5_5_k19 : Statement where
+  id := "aqa-3.4.5-5.k19"
+  text := "The more alike the proteins, the more antibody binds"
+  claim := .effect e_BLN_protein_similarity .pos (.phenotype e_BLN_bound_antibody_amount)
+  evidence := []
+/-- The more antibody binds, the more precipitate forms -/
+def aqa_3_4_5_5_k20 : Statement where
+  id := "aqa-3.4.5-5.k20"
+  text := "The more antibody binds, the more precipitate forms"
+  claim := .effect e_BLN_bound_antibody_amount .pos (.phenotype e_BLN_precipitate_amount)
+  evidence := []
+/-- Closer relatives bind more antibody because their proteins are more alike -/
+def aqa_3_4_5_5_k21 : Statement where
+  id := "aqa-3.4.5-5.k21"
+  text := "Closer relatives bind more antibody because their proteins are more alike"
+  claim := .mediatedBy e_BLN_relatedness .pos (.phenotype e_BLN_bound_antibody_amount) (.phenotype e_BLN_protein_similarity)
+  evidence := []
+/-- Closer relatives give more precipitate because more antibody binds -/
+def aqa_3_4_5_5_k22 : Statement where
+  id := "aqa-3.4.5-5.k22"
+  text := "Closer relatives give more precipitate because more antibody binds"
+  claim := .mediatedBy e_BLN_relatedness .pos (.phenotype e_BLN_precipitate_amount) (.phenotype e_BLN_bound_antibody_amount)
+  evidence := []
+/-- Evidence from DNA comparison has led to organisms being reclassified -/
+def aqa_3_4_5_5_k23 : Statement where
+  id := "aqa-3.4.5-5.k23"
+  text := "Evidence from DNA comparison has led to organisms being reclassified"
+  claim := .effect e_BLN_dna_comparison .pos (.process e_BLN_reclassification)
+  evidence := []
+/-- Evidence from immunological tests has led to organisms being reclassified -/
+def aqa_3_4_5_5_k24 : Statement where
+  id := "aqa-3.4.5-5.k24"
+  text := "Evidence from immunological tests has led to organisms being reclassified"
+  claim := .effect e_BLN_immuno_comparison .pos (.process e_BLN_reclassification)
+  evidence := []
+/-- Some reclassifications put right groupings that rested on visible features -/
+def aqa_3_4_5_5_k25 : Statement where
+  id := "aqa-3.4.5-5.k25"
+  text := "Some reclassifications put right groupings that rested on visible features"
+  claim := .quant .some (.rel Rel.isA e_BLN_reclassification e_BLN_feature_class_correction)
+  evidence := []
+/-- Sequencing genomes supplies the base sequences that species comparisons use -/
+def aqa_3_4_5_5_k26 : Statement where
+  id := "aqa-3.4.5-5.k26"
+  text := "Sequencing genomes supplies the base sequences that species comparisons use"
+  claim := .quant .some (.rel ⟨.ro, 2413, false⟩ e_OBI_0002117 e_BLN_dna_comparison)
+  evidence := []
+/-- Some reclassifications replaced groupings made from visible features alone -/
+def aqa_3_4_5_5_k27 : Statement where
+  id := "aqa-3.4.5-5.k27"
+  text := "Some reclassifications replaced groupings made from visible features alone"
+  claim := .quant .some (.rel Rel.precededBy e_BLN_reclassification e_BLN_feature_classification)
+  evidence := []
+/-- An organism whose phenotype fits its surroundings better is more likely to stay alive -/
+def aqa_3_4_4_10_k29 : Statement where
+  id := "aqa-3.4.4-10.k29"
+  text := "An organism whose phenotype fits its surroundings better is more likely to stay alive"
+  claim := .effect (e_BLN_individual_organism.refine ⟨.ro, 53, false⟩ e_BLN_better_suited_phenotype) .pos (.phenotype e_BLN_survival)
+  evidence := []
+/-- An organism whose phenotype fits its surroundings better breeds more successfully -/
+def aqa_3_4_4_10_k30 : Statement where
+  id := "aqa-3.4.4-10.k30"
+  text := "An organism whose phenotype fits its surroundings better breeds more successfully"
+  claim := .effect (e_BLN_individual_organism.refine ⟨.ro, 53, false⟩ e_BLN_better_suited_phenotype) .pos (.phenotype e_BLN_reproductive_success)
+  evidence := []
+/-- An organism whose phenotype fits its surroundings better hands on more of its alleles -/
+def aqa_3_4_4_10_k31 : Statement where
+  id := "aqa-3.4.4-10.k31"
+  text := "An organism whose phenotype fits its surroundings better hands on more of its alleles"
+  claim := .effect (e_BLN_individual_organism.refine ⟨.ro, 53, false⟩ e_BLN_better_suited_phenotype) .pos (.process e_BLN_allele_inheritance)
+  evidence := []
+/-- As those alleles grow common, the population shifts in the selected trait -/
+def aqa_3_4_4_10_k32 : Statement where
+  id := "aqa-3.4.4-10.k32"
+  text := "As those alleles grow common, the population shifts in the selected trait"
+  claim := .effect e_BLN_suited_allele_frequency .pos (.process e_BLN_population_trait_change)
+  evidence := []
+/-- Chance pairing of gametes makes siblings genetically unlike one another. -/
+def aqa_3_4_3_8_k08 : Statement where
+  id := "aqa-3.4.3-8.k08"
+  text := "Chance pairing of gametes makes siblings genetically unlike one another."
+  claim := .effect e_BLN_random_pairing .pos (.phenotype e_BLN_genetic_differences_among_offspring_of_the_same_parents)
+  evidence := []
+/-- Chance pairing of gametes makes offspring genetically unlike their parents. -/
+def aqa_3_4_3_8_k09 : Statement where
+  id := "aqa-3.4.3-8.k09"
+  text := "Chance pairing of gametes makes offspring genetically unlike their parents."
+  claim := .effect e_BLN_random_pairing .pos (.phenotype e_BLN_genetic_differences_between_offspring_and_their_parents)
+  evidence := []
+/-- New mixes of alleles from two parents make siblings genetically unlike one another. -/
+def aqa_3_4_3_8_k10 : Statement where
+  id := "aqa-3.4.3-8.k10"
+  text := "New mixes of alleles from two parents make siblings genetically unlike one another."
+  claim := .effect e_BLN_new_allele_combination .pos (.phenotype e_BLN_genetic_differences_among_offspring_of_the_same_parents)
+  evidence := []
+/-- New mixes of alleles from two parents make offspring genetically unlike their parents. -/
+def aqa_3_4_3_8_k11 : Statement where
+  id := "aqa-3.4.3-8.k11"
+  text := "New mixes of alleles from two parents make offspring genetically unlike their parents."
+  claim := .effect e_BLN_new_allele_combination .pos (.phenotype e_BLN_genetic_differences_between_offspring_and_their_parents)
+  evidence := []
+/-- Stabilising selection leaves the population's average value of the trait where it was. -/
+def aqa_3_4_4_10_k33 : Statement where
+  id := "aqa-3.4.4-10.k33"
+  text := "Stabilising selection leaves the population's average value of the trait where it was."
+  claim := .noEffect e_BLN_stabilising_selection (.phenotype e_BLN_population_mean)
+  evidence := []
+/-- Under stabilising selection the population's average phenotype does not move. -/
+def aqa_3_4_4_10_k34 : Statement where
+  id := "aqa-3.4.4-10.k34"
+  text := "Under stabilising selection the population's average phenotype does not move."
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_stabilising_selection e_BLN_unchanged_mean_phenotype_of_a_population
+  evidence := []
+/-- Chance fusion of gametes yields fresh mixes of the two parents' alleles. -/
+def aqa_3_4_3_8_k12 : Statement where
+  id := "aqa-3.4.3-8.k12"
+  text := "Chance fusion of gametes yields fresh mixes of the two parents' alleles."
+  claim := .effect (e_GO_0009566.refine ⟨.ro, 53, false⟩ e_BLN_random) .pos (.phenotype e_BLN_new_allele_combination)
+  evidence := []
+/-- Chance fusion of gametes makes siblings genetically unlike one another. -/
+def aqa_3_4_3_8_k13 : Statement where
+  id := "aqa-3.4.3-8.k13"
+  text := "Chance fusion of gametes makes siblings genetically unlike one another."
+  claim := .effect (e_GO_0009566.refine ⟨.ro, 53, false⟩ e_BLN_random) .pos (.phenotype e_BLN_genetic_differences_among_offspring_of_the_same_parents)
+  evidence := []
+/-- Chance fusion of gametes makes offspring genetically unlike their parents. -/
+def aqa_3_4_3_8_k14 : Statement where
+  id := "aqa-3.4.3-8.k14"
+  text := "Chance fusion of gametes makes offspring genetically unlike their parents."
+  claim := .effect (e_GO_0009566.refine ⟨.ro, 53, false⟩ e_BLN_random) .pos (.phenotype e_BLN_genetic_differences_between_offspring_and_their_parents)
+  evidence := []
 
 end BioLean.ALevel.AQA34

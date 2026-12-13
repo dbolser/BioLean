@@ -38,9 +38,9 @@ aqa-3.4.1-6.b	3.4.1-6	.rel #part @protein_coding_gene @base_triplet	A protein-co
 aqa-3.4.1-6.c	3.4.1-6	.quant .most (.rel #det @base_triplet @amino_acid)	A DNA triplet (other than a stop triplet) specifies an amino acid
 aqa-3.4.1-6.d	3.4.1-6	.cardinality @base_triplet 64	There are 64 different triplets
 aqa-3.4.1-6.e	3.4.1-6	.cardinality @proteinogenic_aa 20	There are 20 amino acids in proteins
-aqa-3.4.1-6.g	3.4.1-6;3.4.3-1	.rel #char @genetic_code @degenerate	The genetic code is degenerate
+aqa-3.4.1-6.g	3.4.1-6;3.4.3-1;3.4.2-7	.rel #char @genetic_code @degenerate	The genetic code is degenerate
 aqa-3.4.1-6.h	3.4.1-6	.rel #char @genetic_code @universal	The genetic code is universal
-aqa-3.4.1-6.i	3.4.1-6	.rel #char @genetic_code @non_overlapping	The genetic code is non-overlapping
+aqa-3.4.1-6.i	3.4.1-6;3.4.2-7	.rel #char @genetic_code @non_overlapping	The genetic code is non-overlapping
 aqa-3.4.1-6.j	3.4.1-6	.rel #part @genetic_code @base_triplet	The genetic code is read in triplets
 aqa-3.4.1-7.a	3.4.1-7	.rel #part (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @noncoding_dna	Eukaryotic nuclear DNA contains non-coding DNA
 aqa-3.4.1-7.b	3.4.1-7	.rel #part (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @intergenic_region	It has stretches between genes
@@ -95,13 +95,13 @@ aqa-3.4.2-5.h	3.4.2-5	.rel #part @mrna_splicing @intron_removal	Splicing removes
 aqa-3.4.2-5.i	3.4.2-5	.rel #part @mrna_splicing @exon_joining	Splicing joins the exons
 aqa-3.4.2-6.a	3.4.2-6	.rel #out @translation @polypeptide	Translation makes a polypeptide
 aqa-3.4.2-6.b	3.4.2-6	.rel #in @translation @mrna	Translation reads mRNA
-aqa-3.4.2-6.c	3.4.2-6	.rel #part @mrna @codon	mRNA carries codons
+aqa-3.4.2-6.c	3.4.2-6;3.4.2-7	.rel #part @mrna @codon	mRNA carries codons
 aqa-3.4.2-6.d	3.4.2-6	.rel #det @codon_sequence @aa_order	The codon sequence sets the order of amino acids
 aqa-3.4.2-6.e	3.4.2-6	.rel #occurs @translation @ribosome	Translation takes place on ribosomes
 aqa-3.4.2-6.f	3.4.2-6	.rel #hasp @translation @trna	tRNA takes part in translation
-aqa-3.4.2-6.g	3.4.2-6	.rel #carrier @trna @amino_acid	tRNA carries an amino acid
+aqa-3.4.2-6.g	3.4.2-6;3.4.2-2	.rel #carrier @trna @amino_acid	tRNA carries an amino acid
 aqa-3.4.2-6.h	3.4.2-6	.rel #part @trna @anticodon	tRNA has an anticodon
-aqa-3.4.2-6.i	3.4.2-6	.rel #noncov (@anticodon.inCtx { stage := @translation }) @codon	In translation the anticodon pairs with a codon
+aqa-3.4.2-6.i	3.4.2-6;3.4.2-2;3.4.2-7	.rel #noncov (@anticodon.inCtx { stage := @translation }) @codon	In translation the anticodon pairs with a codon
 aqa-3.4.2-6.j	3.4.2-6	.rel #part @translation @aa_condensation	Translation joins amino acids by condensation
 aqa-3.4.2-6.k	3.4.2-6	.rel #in @translation @atp	Translation uses ATP
 aqa-3.4.2-6.l	3.4.2-6	.rel #part @translation @atp_hydrolysis	Translation includes ATP hydrolysis
@@ -117,20 +117,20 @@ aqa-3.4.3-2.b	3.4.3-2	.rel #char (@gamete.refine #formed (@nondisjunction.inCtx 
 aqa-3.4.3-2.c	3.4.3-2	.quant .some (.rel #char (@nondisjunction.inCtx { stage := @meiosis }) @spontaneous)	Non-disjunction in meiosis happens spontaneously
 aqa-3.4.3-2.d	3.4.3-2	.rel #hasp @nondisjunction @chromosome	Non-disjunction is of chromosomes
 aqa-3.4.3-3.b	3.4.3-3;3.4.3-6	.notRel #char (@cell.refine #formed @meiosis) @genetic_identity	Cells made by meiosis are not genetically identical to the parent
-aqa-3.4.3-3.c	3.4.3-3;3.4.3-8	.notRel #char (@cell.refine #formed @meiosis) @sibling_identity	Cells made by meiosis are not genetically identical to one another
+aqa-3.4.3-3.c	3.4.3-3;3.4.3-8;3.4.3-5	.notRel #char (@cell.refine #formed @meiosis) @sibling_identity	Cells made by meiosis are not genetically identical to one another
 aqa-3.4.3-4.a	3.4.3-4;3.4.3-6;3.4.3-5	.count @meiosis @nuclear_division 2	Meiosis has two nuclear divisions
 aqa-3.4.3-4.b	3.4.3-4	.rel #part @meiosis @meiosis_i	Meiosis includes meiosis I
 aqa-3.4.3-4.c	3.4.3-4	.rel #part @meiosis @meiosis_ii	Meiosis includes meiosis II
 aqa-3.4.3-4.d	3.4.3-4	.rel #precedes @meiosis_i @meiosis_ii	Meiosis I comes before meiosis II
 aqa-3.4.3-4.e	3.4.3-4;3.4.3-6;3.4.3-5	.consumes @meiosis @diploid_cell 1	Meiosis starts from one diploid cell
 aqa-3.4.3-4.f	3.4.3-4;3.4.3-6;3.4.3-5	.quant .most (.produces @meiosis @haploid_cell 4)	Meiosis usually gives four haploid cells
-aqa-3.4.3-4.g	3.4.3-4	.rel #partof @independent_segregation @meiosis_i	Independent segregation happens in meiosis I
-aqa-3.4.3-4.h	3.4.3-4	.rel #isa @independent_segregation @homolog_segregation	It is a segregation of homologous chromosomes
+aqa-3.4.3-4.g	3.4.3-4;3.7.3-9	.rel #partof @independent_segregation @meiosis_i	Independent segregation happens in meiosis I
+aqa-3.4.3-4.h	3.4.3-4;3.7.3-9	.rel #isa @independent_segregation @homolog_segregation	It is a segregation of homologous chromosomes
 aqa-3.4.3-4.i	3.4.3-4	.rel #hasp @independent_segregation @homologous_chromosome	It acts on homologous chromosomes
-aqa-3.4.3-4.j	3.4.3-4;3.4.3-3	.effect @independent_segregation .pos (.phenotype @genetic_variation)	Independent segregation makes the cells genetically different
-aqa-3.4.3-4.k	3.4.3-4	.rel #partof @crossing_over @meiosis_i	Crossing over happens in meiosis I
-aqa-3.4.3-4.l	3.4.3-4	.rel #hasp @crossing_over @homologous_chromosome	Crossing over is between homologous chromosomes
-aqa-3.4.3-4.m	3.4.3-4;3.4.3-3	.effect @crossing_over .pos (.phenotype @genetic_variation)	Crossing over adds genetic variation
+aqa-3.4.3-4.j	3.4.3-4;3.4.3-3;3.4.3-5;3.4.3-8	.effect @independent_segregation .pos (.phenotype @genetic_variation)	Independent segregation makes the cells genetically different
+aqa-3.4.3-4.k	3.4.3-4;3.4.3-5;3.7.3-9	.rel #partof @crossing_over @meiosis_i	Crossing over happens in meiosis I
+aqa-3.4.3-4.l	3.4.3-4;3.7.3-9	.rel #hasp @crossing_over @homologous_chromosome	Crossing over is between homologous chromosomes
+aqa-3.4.3-4.m	3.4.3-4;3.4.3-3;3.4.3-5;3.4.3-8	.effect @crossing_over .pos (.phenotype @genetic_variation)	Crossing over adds genetic variation
 aqa-3.4.3-5.a	3.4.3-5	.consumes @meiosis_i @diploid_cell 1	Meiosis I starts from one diploid cell
 aqa-3.4.3-5.b	3.4.3-5	.produces @meiosis_i @haploid_cell 2	Meiosis I gives two haploid cells
 aqa-3.4.3-5.c	3.4.3-5	.consumes @meiosis_ii @haploid_cell 1	Meiosis II starts from one haploid cell made by meiosis I
@@ -138,47 +138,47 @@ aqa-3.4.3-5.d	3.4.3-5	.produces @meiosis_ii @haploid_cell 2	Meiosis II gives two
 aqa-3.4.3-5.e	3.4.3-5	.rel #char (@cell.refine #formed @meiosis_i) @half_chromosome_number	Cells made by meiosis I have half the parent cell's chromosome number
 aqa-3.4.3-5.f	3.4.3-5	.count (@chromosome.refine #partof (@cell.refine #formed @meiosis_i)) @chromatid 2	Each chromosome of a cell made by meiosis I has two chromatids
 aqa-3.4.3-5.g	3.4.3-5	.count (@chromosome.refine #partof (@cell.refine #formed @meiosis_ii)) @chromatid 1	Each chromosome of a cell made by meiosis II has one chromatid
-aqa-3.4.3-6.a	3.4.3-6	.rel #char (@cell.refine #formed @mitosis) @parent_chromosome_number	Cells made by mitosis have the parent cell's chromosome number
-aqa-3.4.3-6.b	3.4.3-6	.rel #char (@cell.refine #formed @meiosis) @half_chromosome_number	Cells made by meiosis have half the parent cell's chromosome number
+aqa-3.4.3-6.a	3.4.3-6;3.4.3-7	.rel #char (@cell.refine #formed @mitosis) @parent_chromosome_number	Cells made by mitosis have the parent cell's chromosome number
+aqa-3.4.3-6.b	3.4.3-6;3.4.3-7	.rel #char (@cell.refine #formed @meiosis) @half_chromosome_number	Cells made by meiosis have half the parent cell's chromosome number
 aqa-3.4.3-6.c	3.4.3-6	.notRel #char (@cell.refine #formed @meiosis) @parent_chromosome_number	Cells made by meiosis do not keep the parent's chromosome number
 aqa-3.4.3-6.d	3.4.3-6	.count @mitotic_cell_cycle @nuclear_division 1	Mitosis has one nuclear division
-aqa-3.4.3-8.a	3.4.3-8	.rel #isa @gamete @haploid_cell	A gamete is a haploid cell
-aqa-3.4.3-8.b	3.4.3-8	.consumes @fertilisation @gamete 2	Fertilisation fuses two gametes
+aqa-3.4.3-8.a	3.4.3-8;3.4.3-7	.rel #isa @gamete @haploid_cell	A gamete is a haploid cell
+aqa-3.4.3-8.b	3.4.3-8;3.4.3-7;3.7.3-9	.consumes @fertilisation @gamete 2	Fertilisation fuses two gametes
 aqa-3.4.3-8.c	3.4.3-8	.produces @fertilisation @diploid_cell 1	Fertilisation gives one diploid cell
-aqa-3.4.3-8.d	3.4.3-8	.rel #char @fertilisation @random_pairing	Which two gametes fuse is a matter of chance
-aqa-3.4.3-8.e	3.4.3-8	.effect @fertilisation .pos (.phenotype @new_allele_combination)	Fertilisation brings together a new combination of alleles from two parents
-aqa-3.4.3-8.f	3.4.3-8	.effect @new_allele_combination .pos (.phenotype @genetic_variation)	New combinations of alleles add genetic variation
+aqa-3.4.3-8.d	3.4.3-8;3.7.3-9	.rel #char @fertilisation @random_pairing	Which two gametes fuse is a matter of chance
+aqa-3.4.3-8.e	3.4.3-8;3.7.3-9	.effect @fertilisation .pos (.phenotype @new_allele_combination)	Fertilisation brings together a new combination of alleles from two parents
+aqa-3.4.3-8.f	3.4.3-8;3.7.3-9	.effect @new_allele_combination .pos (.phenotype @genetic_variation)	New combinations of alleles add genetic variation
 aqa-3.4.3-8.g	3.4.3-8	.effect @random_pairing .pos (.phenotype @genetic_variation)	Random fusion of gametes adds genetic variation
 aqa-3.4.4-1.a	3.4.4-1	.rel #char @population @genetic_diversity	A population has a genetic diversity
 aqa-3.4.4-1.b	3.4.4-1	.rel #isa @genetic_diversity @allele_count	Genetic diversity is the number of different alleles in a population
 aqa-3.4.4-1.c	3.4.4-1	.effect @allele_count .pos (.phenotype @genetic_diversity)	More alleles means more genetic diversity
-aqa-3.4.4-2.a	3.4.4-2	.effect @genetic_diversity .pos (.process @natural_selection)	Genetic diversity allows natural selection
-aqa-3.4.4-2.b	3.4.4-2	.rel #hasp @natural_selection @allele	Natural selection acts on alleles
+aqa-3.4.4-2.a	3.4.4-2;3.7.3-12	.effect @genetic_diversity .pos (.process @natural_selection)	Genetic diversity allows natural selection
+aqa-3.4.4-2.b	3.4.4-2;3.7.3-12	.rel #hasp @natural_selection @allele	Natural selection acts on alleles
 aqa-3.4.4-2.c	3.4.4-2	.rel #occurs @natural_selection @population	Natural selection happens in populations
 aqa-3.4.4-2.d	3.4.4-2	.notRel #occurs @natural_selection (@population.refine #char @genetically_uniform)	Without genetic diversity there is no natural selection
-aqa-3.4.4-4.a	3.4.4-4	.rel #out @gene_mutation @new_allele	Mutation makes new alleles
-aqa-3.4.4-4.b	3.4.4-4	.rel #formed @new_allele @gene_mutation	A new allele arises from a gene mutation
-aqa-3.4.4-4.c	3.4.4-4	.rel #isa @new_allele @allele	A new allele is an allele
-aqa-3.4.4-4.d	3.4.4-4	.rel #char @gene_mutation @random	Gene mutation is random
+aqa-3.4.4-4.a	3.4.4-4;3.7.3-9;3.7.3-12	.rel #out @gene_mutation @new_allele	Mutation makes new alleles
+aqa-3.4.4-4.b	3.4.4-4;3.4.4-3;3.4.4-10;3.7.3-12	.rel #formed @new_allele @gene_mutation	A new allele arises from a gene mutation
+aqa-3.4.4-4.c	3.4.4-4;3.7.3-9	.rel #isa @new_allele @allele	A new allele is an allele
+aqa-3.4.4-4.d	3.4.4-4;3.4.4-3;3.4.4-8	.rel #char @gene_mutation @random	Gene mutation is random
 aqa-3.4.4-5.a	3.4.4-5	.quant .some (.rel #char @gene_mutation @harmful)	Many mutations are harmful
 aqa-3.4.4-5.b	3.4.4-5	.quant .some (.rel #char @new_allele @advantageous)	Some new alleles are advantageous
 aqa-3.4.4-5.c	3.4.4-5	.rel #detby @advantageous @environment	Whether an allele is advantageous depends on the environment
-aqa-3.4.4-5.d	3.4.4-5	.effect (@new_allele.refine #char @advantageous) .pos (.phenotype @reproductive_success)	An advantageous allele raises the reproductive success of the organism carrying it
+aqa-3.4.4-5.d	3.4.4-5;3.4.4-3	.effect (@new_allele.refine #char @advantageous) .pos (.phenotype @reproductive_success)	An advantageous allele raises the reproductive success of the organism carrying it
 aqa-3.4.4-6.a	3.4.4-6	.quant .some (.rel #hasp @allele_inheritance (@new_allele.refine #char @advantageous))	The advantageous allele is passed to offspring
 aqa-3.4.4-6.b	3.4.4-6	.rel #partof @allele_inheritance @reproduction	Passing on alleles is part of reproduction
 aqa-3.4.4-6.c	3.4.4-6	.effect @reproductive_success .pos (.process @allele_inheritance)	More successful reproduction passes the allele on more
 aqa-3.4.4-7.a	3.4.4-7	.mediatedBy (@new_allele.refine #char @advantageous) .pos (.phenotype @adv_allele_frequency) (.phenotype @reproductive_success)	The advantageous allele becomes more common because its carriers reproduce more
-aqa-3.4.4-7.b	3.4.4-7	.quant .most (.effect @generations .pos (.phenotype @adv_allele_frequency))	Over more generations it becomes more common
+aqa-3.4.4-7.b	3.4.4-7;3.4.4-3;3.7.3-11;3.7.3-12	.quant .most (.effect @generations .pos (.phenotype @adv_allele_frequency))	Over more generations it becomes more common
 aqa-3.4.4-7.c	3.4.4-7;3.4.4-9	.effect @natural_selection .pos (.phenotype @adv_allele_frequency)	Natural selection raises the frequency of advantageous alleles
 aqa-3.4.4-9.a	3.4.4-9	.effect @natural_selection .pos (.phenotype @environmental_fit)	Natural selection makes species better suited to their environment
-aqa-3.4.4-9.b	3.4.4-9;3.4.4-12	.effect @natural_selection .pos (.phenotype @adaptation)	Natural selection produces adaptations
+aqa-3.4.4-9.b	3.4.4-9;3.4.4-12;3.7.3-12	.effect @natural_selection .pos (.phenotype @adaptation)	Natural selection produces adaptations
 aqa-3.4.4-9.c	3.4.4-9	.rel #isa @anatomical_adaptation @adaptation	Some adaptations are anatomical
 aqa-3.4.4-9.d	3.4.4-9	.rel #isa @physiological_adaptation @adaptation	Some are physiological
 aqa-3.4.4-9.e	3.4.4-9	.rel #isa @behavioural_adaptation @adaptation	Some are behavioural
 aqa-3.4.4-9.f	3.4.4-9	.effect @adaptation .pos (.phenotype @environmental_fit)	Adaptations suit the organism to its environment
 aqa-3.4.4-12.a	3.4.4-12	.effect @natural_selection .pos (.process @evolution)	Selection drives evolution
 aqa-3.4.4-12.b	3.4.4-12	.effect @adaptation .pos (.process @evolution)	Adaptation drives evolution
-aqa-3.4.4-12.c	3.4.4-12	.effect @evolution .pos (.phenotype @biodiversity)	Evolution produces the diversity of life
+aqa-3.4.4-12.c	3.4.4-12;3.7.3-12	.effect @evolution .pos (.phenotype @biodiversity)	Evolution produces the diversity of life
 aqa-3.4.4-12.d	3.4.4-12	.rel #partof @natural_selection @evolution	Natural selection is part of evolution
 aqa-3.4.5-1.a	3.4.5-1	.quant .some (.rel #out (@mating.inCtx { taxon := @species_rank }) (@offspring.refine #char @fertile))	Mating within a species gives fertile offspring
 aqa-3.4.5-1.b	3.4.5-1	.notRel #out @interspecies_mating (@offspring.refine #char @fertile)	Mating between different species gives no fertile offspring
@@ -217,9 +217,9 @@ aqa-3.4.6-2.b	3.4.6-2	.rel #isa @species_richness @species_count	Species richnes
 aqa-3.4.6-3.a	3.4.6-3	.rel #char @community @diversity_index	A community has an index of diversity
 aqa-3.4.6-3.b	3.4.6-3	.rel #detby @diversity_index @species_count	It depends on the number of species
 aqa-3.4.6-3.c	3.4.6-3	.rel #detby @diversity_index @individuals_per_species	It depends on the number of individuals of each species
-aqa-3.4.6-5.a	3.4.6-5	.quant .most (.effect @agriculture .neg (.phenotype @biodiversity))	Farming lowers biodiversity
+aqa-3.4.6-5.a	3.4.6-5;3.7.4-10	.quant .most (.effect @agriculture .neg (.phenotype @biodiversity))	Farming lowers biodiversity
 aqa-3.4.6-5.b	3.4.6-5	.effect @conservation .pos (.phenotype @biodiversity)	Conservation raises biodiversity
-aqa-3.4.6-5.c	3.4.6-5	.effect @agriculture .pos (.phenotype @agricultural_production)	Farming gives agricultural production
+aqa-3.4.6-5.c	3.4.6-5;3.7.4-10	.effect @agriculture .pos (.phenotype @agricultural_production)	Farming gives agricultural production
 aqa-3.4.6-5.d	3.4.6-5	.quant .some (.effect @conservation .neg (.phenotype @agricultural_production))	Some conservation costs agricultural production
 aqa-3.4.7-1.a	3.4.7-1	.rel #out @diversity_assessment @diversity_measure	Genetic diversity can be assessed
 aqa-3.4.7-1.b	3.4.7-1;3.4.7-3	.quant .some (.rel #in @diversity_assessment @trait_frequency)	By comparing how often characteristics occur
@@ -236,3 +236,232 @@ aqa-3.4.7-3.f	3.4.7-3	.rel #in @trait_inference @trait_frequency	Before, DNA dif
 aqa-3.4.7-3.g	3.4.7-3	.rel #out @trait_inference @dna_difference	That inference gave DNA differences only indirectly
 aqa-3.4.7-3.h	3.4.7-3	.rel #after (@diversity_assessment.refine #part @dna_sequencing) (@diversity_assessment.refine #part @trait_inference)	Assessing diversity by sequencing came after assessing it from characteristics
 aqa-3.4.7-3.i	3.4.7-3	.effect @gene_technology .pos (.process (@diversity_assessment.refine #part @dna_sequencing))	Gene technology made assessment by sequencing possible
+aqa-3.4.2-2.k01	3.4.2-2	.rel #isa @mrna @polynucleotide	An mRNA molecule is a polynucleotide
+aqa-3.4.2-2.k02	3.4.2-2	.rel #part @mrna @ribose	mRNA contains the sugar ribose
+aqa-3.4.2-2.k03	3.4.2-2	.rel #part @mrna @adenine	mRNA contains adenine
+aqa-3.4.2-2.k04	3.4.2-2;3.4.2-7	.rel #part @mrna @uracil	mRNA contains uracil
+aqa-3.4.2-2.k05	3.4.2-2	.rel #part @mrna @cytosine	mRNA contains cytosine
+aqa-3.4.2-2.k06	3.4.2-2	.rel #part @mrna @guanine	mRNA contains guanine
+aqa-3.4.2-2.k07	3.4.2-2;3.4.2-7	.count @codon @nucleobase 3	A codon is three bases
+aqa-3.4.2-2.k08	3.4.2-2;3.4.2-7	.quant .most (.rel #char @codon @comp_template_triplet)	Almost every codon pairs base for base with a triplet on the gene's template strand (edited codons are the exception)
+aqa-3.4.2-2.k09	3.4.2-2	.count @trna @anticodon 1	A tRNA carries one anticodon
+aqa-3.4.2-2.k10	3.4.2-2	.count @anticodon @nucleobase 3	An anticodon is three bases
+aqa-3.4.2-2.k11	3.4.2-2;3.4.2-7	.rel #char @anticodon @comp_codon	An anticodon's bases pair with those of a codon
+aqa-3.4.2-2.k12	3.4.2-2	.count @trna @aa_attachment_site 1	A tRNA has one place for an amino acid to attach
+aqa-3.4.2-2.k13	3.4.2-2	.rel #partof @aa_attachment_site @trna_3_end	That place lies at the 3' end of the tRNA
+aqa-3.4.2-2.k14	3.4.2-2	.rel #char @trna @one_aa_specific	Each tRNA takes only one kind of amino acid
+aqa-3.4.2-2.k15	3.4.2-2	.rel #isa @trna @polynucleotide	A tRNA molecule is a polynucleotide
+aqa-3.4.2-7.k01	3.4.2-7	.rel #char @genetic_code @triplet_reading	The code is read three bases at a time
+aqa-3.4.2-7.k02	3.4.2-7	.cardinality @codon 64	There are 64 possible codons
+aqa-3.4.2-7.k03	3.4.2-7	.rel #isa @sense_codon @codon	A sense codon is a codon
+aqa-3.4.2-7.k04	3.4.2-7	.rel #det @sense_codon @amino_acid	A sense codon specifies an amino acid
+aqa-3.4.2-7.k05	3.4.2-7	.rel #char @sense_codon @one_aa_coded	In the standard code a codon for an amino acid specifies just one kind
+aqa-3.4.2-7.k06	3.4.2-7	.rel #isa @stop_codon @codon	A stop codon is a codon
+aqa-3.4.2-7.k07	3.4.2-7	.notRel #det @stop_codon @amino_acid	A stop codon specifies no amino acid
+aqa-3.4.2-7.k08	3.4.2-7	.rel #particip @stop_codon @translation_termination	A stop codon takes part in ending translation
+aqa-3.4.2-7.k09	3.4.2-7	.rel #partof @translation_termination @translation	Termination is the last part of translation
+aqa-3.4.2-7.k10	3.4.2-7	.cardinality @sense_codon 61	The standard code has 61 codons that specify amino acids
+aqa-3.4.2-7.k11	3.4.2-7	.quant .most (.cardinality @stop_codon 3)	In the standard code there are three stop codons
+aqa-3.4.2-7.k12	3.4.2-7	.rel #noncov (@uracil.inCtx { stage := @transcription }) (@adenine.refine #partof @template_strand)	While RNA is made, its uracil pairs with adenine on the template
+aqa-3.4.2-7.k13	3.4.2-7	.rel #noncov (@adenine.inCtx { stage := @transcription }) (@thymine.refine #partof @template_strand)	While RNA is made, its adenine pairs with thymine on the template
+aqa-3.4.2-7.k14	3.4.2-7	.quant .most (.notRel #part @mrna @thymine)	mRNA normally carries no thymine
+aqa-3.4.2-7.k15	3.4.2-7	.rel #char @pre_mrna @comp_template	The primary transcript pairs base for base with the template strand
+aqa-3.4.2-7.k16	3.4.2-7	.rel #isa @coding_strand @dna_strand	The coding strand is one strand of the DNA
+aqa-3.4.2-7.k17	3.4.2-7	.rel #char @coding_strand @comp_template	The coding strand pairs with the template strand
+aqa-3.4.2-7.k18	3.4.2-7	.rel #char (@coding_strand.inCtx { cellType := @prokaryotic_cell }) @mrna_like_sequence	In a bacterium the coding strand reads like the mRNA but with T where the mRNA has U
+aqa-3.4.2-7.k19	3.4.2-7	.rel #char @translation @one_direction_reading	Ribosomes move along mRNA one way only
+aqa-3.4.2-7.k20	3.4.2-7	.rel #isa @start_codon @codon	A start codon is a codon
+aqa-3.4.2-7.k21	3.4.2-7	.rel #part @mrna @start_codon	An mRNA carries a start codon
+aqa-3.4.2-7.k22	3.4.2-7	.rel #particip @start_codon @translation_initiation	Translation begins at the start codon
+aqa-3.4.2-7.k23	3.4.2-7	.rel #partof @translation_initiation @translation	Initiation is the first part of translation
+aqa-3.4.2-7.k24	3.4.2-7	.rel #char @genetic_code @one_codon_per_base	No base is shared between two codons
+aqa-3.4.2-7.k25	3.4.2-7	.quant .most (.rel #char @proteinogenic_aa @several_codons)	Most amino acids have more than one codon
+aqa-3.4.2-7.k26	3.4.2-7	.rel #part @code_table @codon	A code table lists mRNA codons
+aqa-3.4.2-7.k27	3.4.2-7	.notRel #part @code_table @anticodon	A code table does not list anticodons
+aqa-3.4.2-7.k28	3.4.2-7	.rel #part @code_table @amino_acid	A code table gives amino acids
+aqa-3.4.2-7.k29	3.4.2-7;3.4.2-2	.rel #char (@mrna.inCtx { cellType := @prokaryotic_cell }) @comp_template	A bacterial mRNA pairs base for base with the template strand
+aqa-3.4.2-7.k30	3.4.2-7;3.4.2-2	.quant .most (.rel #char @mrna @comp_template)	mRNA usually matches the template strand by base pairing (in eukaryotes only the exons, and not the added tail)
+aqa-3.4.2-7.k31	3.4.2-7	.rel #char @coding_strand @pre_mrna_like_sequence	The coding strand reads like the primary transcript but with T where the transcript has U
+aqa-3.4.3-5.k01	3.4.3-5	.rel #isa @premeiotic_replication @dna_replication	Premeiotic DNA replication is a kind of DNA copying
+aqa-3.4.3-5.k02	3.4.3-5	.rel #precedes @premeiotic_replication @meiosis_i	The DNA is copied before the first meiotic division
+aqa-3.4.3-5.k03	3.4.3-5	.rel #partof @premeiotic_replication @meiosis	DNA copying before meiosis belongs to the meiotic cycle
+aqa-3.4.3-5.k04	3.4.3-5	.count (@chromosome.inCtx { stage := @meiosis_i }) @sister_chromatid 2	In the first meiotic division every chromosome has two sister chromatids
+aqa-3.4.3-5.k05	3.4.3-5	.rel #char (@sister_chromatid.refine #formed @premeiotic_replication) @sister_chromatid_identity	Sister chromatids made by premeiotic copying match each other
+aqa-3.4.3-5.k06	3.4.3-5	.rel #part (@chromosome.inCtx { stage := @meiosis_i }) @centromere	In the first meiotic division each chromosome has a centromere
+aqa-3.4.3-5.k07	3.4.3-5	.rel #char (@sister_chromatid.inCtx { stage := @meiosis_i }) @centromere_joined	In the first division sister chromatids are held together at the centromere
+aqa-3.4.3-5.k08	3.4.3-5	.rel #part @meiosis_i @meiotic_pairing	Homologous chromosomes pair in the first division
+aqa-3.4.3-5.k09	3.4.3-5	.rel #hasp @meiotic_pairing @homologous_chromosome	Pairing involves homologous chromosomes
+aqa-3.4.3-5.k10	3.4.3-5	.rel #part @meiosis_i @homolog_segregation	Homologous chromosomes are pulled apart in the first division
+aqa-3.4.3-5.k11	3.4.3-5	.rel #precedes @meiotic_pairing @homolog_segregation	Homologues pair first, then separate
+aqa-3.4.3-5.k12	3.4.3-5	.count @homologous_pair @homologous_chromosome 2	A homologous pair is two chromosomes
+aqa-3.4.3-5.k13	3.4.3-5	.rel #char (@cell.refine #formed @meiosis_i) @one_of_each_pair	Each cell from the first division gets one member of every pair
+aqa-3.4.3-5.k15	3.4.3-5	.rel #during @crossing_over @meiotic_prophase_i	Crossing over takes place in prophase I
+aqa-3.4.3-5.k16	3.4.3-5	.rel #part @crossing_over @chromatid_section_exchange	Crossing over swaps segments between non-sister chromatids
+aqa-3.4.3-5.k17	3.4.3-5	.rel #hasp @chromatid_section_exchange @non_sister_chromatid	The swap involves non-sister chromatids
+aqa-3.4.3-5.k18	3.4.3-5	.rel #out @crossing_over @recombinant_chromatid	Crossing over yields chromatids with parts of both homologues
+aqa-3.4.3-5.k19	3.4.3-5	.quant .some (.rel #part (@chromosome.refine #partof (@cell.refine #formed @meiosis_i)) @recombinant_chromatid)	Some chromosomes after the first division carry a mixed chromatid
+aqa-3.4.3-5.k20	3.4.3-5	.rel #part @meiosis_ii @centromere_division	Centromeres split in the second division
+aqa-3.4.3-5.k21	3.4.3-5	.rel #part @meiosis_ii @meiotic_sister_segregation	Sister chromatids are pulled apart in the second division
+aqa-3.4.3-5.k22	3.4.3-5	.rel #hasp @meiotic_sister_segregation @sister_chromatid	That separation acts on sister chromatids
+aqa-3.4.3-5.k23	3.4.3-5	.rel #char (@sister_chromatid.inCtx { stage := @meiosis_ii }) @apart_from_sister	Each sister chromatid ends up in a different cell from its sister
+aqa-3.4.3-5.k24	3.4.3-5	.rel #derives (@chromosome.refine #partof (@cell.refine #formed @meiosis_ii)) @sister_chromatid	Each chromosome of a cell from the second division was a sister chromatid
+aqa-3.4.3-5.k25	3.4.3-5	.rel #char (@cell.refine #formed @meiosis) @one_of_each_pair	Each cell from meiosis gets one member of every pair
+aqa-3.4.3-5.k26	3.4.3-5	.rel #char (@cell.refine #formed @meiosis_ii) @one_of_each_pair	Each cell from the second division gets one member of every pair
+aqa-3.4.3-5.k28	3.4.3-5	.effect @crossing_over .pos (.phenotype @meiotic_allele_difference)	Crossing over makes the products of one meiosis differ in alleles
+aqa-3.4.3-5.k29	3.4.3-5	.effect @independent_segregation .pos (.phenotype @meiotic_allele_difference)	Independent segregation makes the products of one meiosis differ in alleles
+aqa-3.4.3-7.k01	3.4.3-7;3.4.3-8	.produces @fertilisation @zygote 1	Fertilisation gives one zygote
+aqa-3.4.3-7.k02	3.4.3-7;3.4.3-8	.quant .most (.rel #isa @zygote @diploid_cell)	A zygote is usually diploid
+aqa-3.4.3-7.k03	3.4.3-7	.rel #out @fertilisation @zygote	Fertilisation yields a zygote
+aqa-3.4.3-7.k04	3.4.3-7	.rel #char @zygote @double_chromosome_number	A zygote has twice a gamete's chromosome number
+aqa-3.4.3-7.k05	3.4.3-7	.effect @fertilisation .pos (.phenotype @chromosome_number)	Fertilisation raises the chromosome number
+aqa-3.4.3-7.k06	3.4.3-7	.rel #isa (@cell.refine #formed (@mitosis.inCtx { cellType := @haploid_cell })) @haploid_cell	Mitosis of a haploid cell gives haploid cells
+aqa-3.4.3-7.k07	3.4.3-7	.rel #isa (@cell.refine #formed (@mitosis.inCtx { cellType := @diploid_cell })) @diploid_cell	Mitosis of a diploid cell gives diploid cells
+aqa-3.4.3-7.k08	3.4.3-7	.quant .some (.rel #cap @haploid_cell @mitosis)	Some haploid cells can divide by mitosis
+aqa-3.4.3-7.k09	3.4.3-7	.quant .some (.rel #cap @diploid_cell @mitosis)	Some diploid cells can divide by mitosis
+aqa-3.4.3-7.k10	3.4.3-7	.quant .some (.rel #part @haploid_phase @mitosis)	In some life cycles the haploid phase includes mitosis
+aqa-3.4.3-7.k11	3.4.3-7	.quant .some (.rel #part @diploid_phase @mitosis)	In some life cycles the diploid phase includes mitosis
+aqa-3.4.3-7.k12	3.4.3-7	.rel #precedes @diploid_phase @meiosis	Meiosis follows the diploid phase
+aqa-3.4.3-7.k13	3.4.3-7	.rel #precedes @meiosis @haploid_phase	The haploid phase follows meiosis
+aqa-3.4.3-7.k14	3.4.3-7	.rel #partof (@meiosis.inCtx { taxon := @metazoa }) @gamete_generation	In animals meiosis is part of making gametes
+aqa-3.4.3-7.k15	3.4.3-7;3.4.3-8	.rel #out (@meiosis.inCtx { taxon := @metazoa }) @gamete	In animals meiosis yields gametes
+aqa-3.4.3-7.k16	3.4.3-7	.rel #out (@meiosis.inCtx { taxon := @embryophyta }) @meiospore	In land plants meiosis yields spores
+aqa-3.4.3-7.k17	3.4.3-7	.quant .some (.rel #out (@meiosis.inCtx { taxon := @fungi }) @meiospore)	In some fungi meiosis yields spores
+aqa-3.4.3-7.k18	3.4.3-7	.quant .some (.rel #out (@meiosis.inCtx { taxon := @algae }) @meiospore)	In some algae meiosis yields spores
+aqa-3.4.3-7.k19	3.4.3-7	.quant .most (.rel #isa @meiospore @haploid_cell)	A meiospore is usually haploid
+aqa-3.4.3-7.k20	3.4.3-7	.quant .most (.rel #particip (@meiospore.inCtx { taxon := @embryophyta }) @mitosis)	Most land plant spores go on to divide by mitosis
+aqa-3.4.3-7.k21	3.4.3-7	.rel #formed (@gamete.inCtx { taxon := @embryophyta }) @mitosis	Land plant gametes are made by mitosis
+aqa-3.4.3-7.k22	3.4.3-7	.notRel #formed (@gamete.inCtx { taxon := @embryophyta }) @meiosis	Land plant gametes are not made directly by meiosis
+aqa-3.4.3-8.k01	3.4.3-8	.rel #formed (@gamete.inCtx { taxon := @metazoa }) @meiosis	Animal gametes come from meiosis
+aqa-3.4.3-8.k02	3.4.3-8	.effect @crossing_over .pos (.phenotype @gamete_difference)	Crossing over makes one parent's gametes differ
+aqa-3.4.3-8.k03	3.4.3-8	.effect @independent_segregation .pos (.phenotype @gamete_difference)	Independent segregation makes one parent's gametes differ
+aqa-3.4.3-8.k04	3.4.3-8	.rel #after (@fertilisation.inCtx { taxon := @metazoa }) @meiosis	In animals fertilisation comes after meiosis
+aqa-3.4.3-8.k05	3.4.3-8	.effect @random_pairing .pos (.phenotype @added_variation)	Random fusion adds variation on top of that from meiosis
+aqa-3.4.3-8.k06	3.4.3-8	.quant .most (.count @zygote @maternal_set 1)	A zygote usually holds one chromosome set from the mother
+aqa-3.4.3-8.k07	3.4.3-8	.quant .most (.count @zygote @paternal_set 1)	A zygote usually holds one chromosome set from the father
+aqa-3.4.3-7.k23	3.4.3-7	.quant .some (.rel #particip (@meiospore.inCtx { taxon := @fungi }) @mitosis)	In some fungi the spores from meiosis divide by mitosis
+aqa-3.4.3-7.k24	3.4.3-7	.quant .some (.rel #particip (@meiospore.inCtx { taxon := @algae }) @mitosis)	In some algae the spores from meiosis divide by mitosis
+aqa-3.4.4-3.k01	3.4.4-3	.quant .most (.rel #char @population @phenotypic_variation)	Members of most populations differ in phenotype
+aqa-3.4.4-3.k02	3.4.4-3	.effect @allele_difference .pos (.phenotype @phenotypic_variation)	Members carrying different alleles differ more in phenotype
+aqa-3.4.4-3.k03	3.4.4-3	.rel #isa @allele_difference @genetic_variation	Having different alleles is a form of genetic variation
+aqa-3.4.4-3.k04	3.4.4-3	.rel #formed @allele_difference @gene_mutation	Differences in alleles trace back to gene mutations
+aqa-3.4.4-3.k05	3.4.4-3	.effect @gene_mutation .pos (.phenotype @allele_difference)	Gene mutations add allele differences to a population
+aqa-3.4.4-3.k06	3.4.4-3	.rel #isa @predation @selection_pressure	Predation acts as a selection pressure
+aqa-3.4.4-3.k07	3.4.4-3	.rel #isa @competition @selection_pressure	Competition for resources acts as a selection pressure
+aqa-3.4.4-3.k08	3.4.4-3	.effect @selection_pressure .pos (.phenotype @fitness_difference)	A selection pressure makes some phenotypes suit the environment better than others
+aqa-3.4.4-3.k09	3.4.4-3	.effect @predation .pos (.phenotype @fitness_difference)	Predators make some phenotypes suit the surroundings better than others
+aqa-3.4.4-3.k10	3.4.4-3	.effect @disease .pos (.phenotype @fitness_difference)	Disease makes some phenotypes suit the surroundings better than others
+aqa-3.4.4-3.k11	3.4.4-3	.effect @competition .pos (.phenotype @fitness_difference)	Competition makes some phenotypes suit the surroundings better than others
+aqa-3.4.4-3.k12	3.4.4-3	.effect @selection_pressure .pos (.process @differential_survival)	A selection pressure causes some individuals to survive and breed more than others
+aqa-3.4.4-3.k13	3.4.4-3	.rel #det (@allele.refine #char @advantageous) @adv_phenotype	An allele that helps the organism gives it an advantageous phenotype
+aqa-3.4.4-3.k14	3.4.4-3	.effect @adv_phenotype .pos (.phenotype @survival)	An advantageous phenotype raises the chance of staying alive
+aqa-3.4.4-3.k15	3.4.4-3	.effect @adv_phenotype .pos (.phenotype @reproductive_success)	An advantageous phenotype raises breeding success
+aqa-3.4.4-3.k16	3.4.4-3	.effect (@allele.refine #char @advantageous) .pos (.phenotype @survival)	Carrying a helpful allele raises the chance of staying alive
+aqa-3.4.4-3.k17	3.4.4-3	.effect (@allele.refine #char @advantageous) .pos (.phenotype @reproductive_success)	Carrying a helpful allele raises breeding success
+aqa-3.4.4-3.k18	3.4.4-3	.effect (@generations.inCtx { stage := @natural_selection }) .pos (.phenotype @adv_allele_frequency)	Under selection, more generations make a helpful allele more common
+aqa-3.4.4-3.k19	3.4.4-3	.effect (@generations.inCtx { stage := @natural_selection }) .neg (.phenotype @other_allele_frequency)	Under selection, more generations make less helpful alleles rarer
+aqa-3.4.4-3.k20	3.4.4-3	.effect @natural_selection .neg (.phenotype @other_allele_frequency)	Selection lowers how common the less helpful alleles are
+aqa-3.4.4-8.k01	3.4.4-8	.rel #isa @directional_selection @natural_selection	Directional selection is one kind of natural selection
+aqa-3.4.4-8.k02	3.4.4-8	.effect (@favoured_extreme.inCtx { stage := @directional_selection }) .pos (.phenotype @survival)	In directional selection, the favoured extreme phenotype survives better
+aqa-3.4.4-8.k03	3.4.4-8	.effect (@favoured_extreme.inCtx { stage := @directional_selection }) .pos (.phenotype @reproductive_success)	In directional selection, the favoured extreme phenotype breeds more
+aqa-3.4.4-8.k04	3.4.4-8	.effect @directional_selection .pos (.process @mean_shift)	Directional selection moves the population mean towards the favoured extreme
+aqa-3.4.4-8.k05	3.4.4-8	.quant .most (.rel #occurs @directional_selection (@environment.refine #char @changing))	Directional selection usually takes place where the environment is changing
+aqa-3.4.4-8.k06	3.4.4-8	.effect @environmental_change .pos (.process @directional_selection)	A change in the environment brings about directional selection
+aqa-3.4.4-8.k07	3.4.4-8	.rel #char (@favoured_extreme.inCtx { stage := @directional_selection }) @advantageous	In directional selection the favoured extreme phenotype is the advantageous one
+aqa-3.4.4-8.k08	3.4.4-8	.less (@mean_phenotype.inCtx { stage := @directional_selection }) (@favoured_extreme.inCtx { stage := @directional_selection }) @environmental_fit	In directional selection the old average phenotype suits the new environment less than the favoured extreme
+aqa-3.4.4-8.k09	3.4.4-8	.quant .some (.rel #out (@gene_mutation.inCtx { taxon := @bacteria }) @resistance_allele)	A mutation in a bacterium can give an allele for antibiotic resistance
+aqa-3.4.4-8.k10	3.4.4-8	.rel #formed @resistance_allele @gene_mutation	A resistance allele arises from a gene mutation
+aqa-3.4.4-8.k11	3.4.4-8	.rel #isa @resistant_bacterium @bacteria	A resistant bacterium is a bacterium
+aqa-3.4.4-8.k12	3.4.4-8	.rel #isa @sensitive_bacterium @bacteria	A sensitive bacterium is a bacterium
+aqa-3.4.4-8.k13	3.4.4-8	.quant .most (.rel #part @resistant_bacterium @resistance_allele)	Most resistant bacteria carry a resistance allele
+aqa-3.4.4-8.k14	3.4.4-8	.noEffect @antibiotic (.process (@cell_death.inCtx { taxon := @resistant_bacterium }))	The drug does not kill bacteria resistant to it
+aqa-3.4.4-8.k15	3.4.4-8	.effect @antibiotic .pos (.process (@cell_death.inCtx { taxon := @sensitive_bacterium }))	The drug kills bacteria sensitive to it
+aqa-3.4.4-8.k16	3.4.4-8	.less (@sensitive_bacterium.inCtx { condition := some (.environment @antibiotic) }) (@resistant_bacterium.inCtx { condition := some (.environment @antibiotic) }) @survival	With the drug present, resistant bacteria survive better than sensitive ones
+aqa-3.4.4-8.k17	3.4.4-8	.rel #cap @resistant_bacterium @reproduction	A resistant bacterium can reproduce
+aqa-3.4.4-8.k18	3.4.4-8	.rel #cap @resistant_bacterium @resistance_inheritance	A resistant bacterium can hand the resistance allele to its offspring
+aqa-3.4.4-8.k19	3.4.4-8	.rel #hasp @resistance_inheritance @resistance_allele	Handing on resistance involves the resistance allele
+aqa-3.4.4-8.k20	3.4.4-8	.rel #isa @resistance_inheritance @allele_inheritance	Handing on resistance is a case of passing an allele to offspring
+aqa-3.4.4-8.k21	3.4.4-8	.effect @antibiotic .pos (.phenotype @resistance_allele_freq)	Using the drug makes the resistance allele more common among bacteria
+aqa-3.4.4-8.k22	3.4.4-8	.effect (@generations.inCtx { condition := some (.environment @antibiotic) }) .pos (.phenotype @resistance_allele_freq)	With the drug present, the resistance allele gets more common with each generation
+aqa-3.4.4-8.k23	3.4.4-8	.rel #isa @stabilising_selection @natural_selection	Stabilising selection is one kind of natural selection
+aqa-3.4.4-8.k24	3.4.4-8	.effect (@mean_phenotype.inCtx { stage := @stabilising_selection }) .pos (.phenotype @survival)	In stabilising selection, phenotypes near the mean survive better
+aqa-3.4.4-8.k25	3.4.4-8	.effect (@mean_phenotype.inCtx { stage := @stabilising_selection }) .pos (.phenotype @reproductive_success)	In stabilising selection, phenotypes near the mean breed more
+aqa-3.4.4-8.k26	3.4.4-8	.effect (@either_extreme.inCtx { stage := @stabilising_selection }) .neg (.phenotype @survival)	In stabilising selection, both extreme phenotypes survive less well
+aqa-3.4.4-8.k27	3.4.4-8	.effect (@either_extreme.inCtx { stage := @stabilising_selection }) .neg (.phenotype @reproductive_success)	In stabilising selection, both extreme phenotypes breed less
+aqa-3.4.4-8.k28	3.4.4-8	.noEffect @stabilising_selection (.phenotype @population_mean)	Stabilising selection leaves the population mean where it was
+aqa-3.4.4-8.k29	3.4.4-8	.effect @stabilising_selection .neg (.phenotype @phenotype_range)	Stabilising selection narrows the spread of phenotypes
+aqa-3.4.4-8.k30	3.4.4-8	.quant .most (.rel #occurs @stabilising_selection (@environment.refine #char @unchanging))	Stabilising selection usually takes place where the environment stays the same
+aqa-3.4.4-8.k31	3.4.4-8	.effect @stabilising_selection .neg (.phenotype @phenotypic_variation)	Stabilising selection cuts the variation within a population
+aqa-3.4.4-8.k32	3.4.4-8	.rel #isa @low_bw_baby @humans	A very light newborn is a human
+aqa-3.4.4-8.k33	3.4.4-8	.quant .most (.less @low_bw_baby @avg_bw_baby @survival)	Very light newborns are usually less likely to survive than average ones
+aqa-3.4.4-8.k34	3.4.4-8	.quant .most (.less @high_bw_baby @avg_bw_baby @survival)	Very heavy newborns are usually less likely to survive than average ones
+aqa-3.4.4-8.k35	3.4.4-8	.rel #isa @birth_weight_selection @stabilising_selection	Selection on human birth weight is stabilising
+aqa-3.4.4-8.k36	3.4.4-8	.rel #isa @high_bw_baby @humans	A very heavy newborn is a human
+aqa-3.4.4-8.k37	3.4.4-8	.rel #isa @avg_bw_baby @humans	A newborn of average weight is a human
+aqa-3.4.4-10.k01	3.4.4-10	.rel #char @population @phenotypic_variation	Members of a population differ in phenotype
+aqa-3.4.4-10.k02	3.4.4-10	.effect @allele_difference .pos (.phenotype @phenotypic_variation)	Different alleles in different members make their phenotypes differ
+aqa-3.4.4-10.k03	3.4.4-10	.rel #formed @allele_difference @gene_mutation	Differences in alleles come from gene mutation
+aqa-3.4.4-10.k04	3.4.4-10	.rel #formed @allele @gene_mutation	Every allele arose by gene mutation
+aqa-3.4.4-10.k05	3.4.4-10	.effect @selection_pressure .pos (.phenotype @phenotype_advantage)	A selection pressure makes some phenotypes fit better than others
+aqa-3.4.4-10.k06	3.4.4-10	.quant .some (.effect @environmental_change .pos (.process @selection_pressure))	An environmental change can bring a new selection pressure
+aqa-3.4.4-10.k07	3.4.4-10	.quant .some (.effect @environmental_change .pos (.phenotype @phenotype_advantage))	An environmental change can make some phenotypes fit better than others
+aqa-3.4.4-10.k08	3.4.4-10	.rel #isa @predation @selection_pressure	Predation is a selection pressure
+aqa-3.4.4-10.k09	3.4.4-10	.effect @disease .pos (.process @selection_pressure)	A disease imposes a selection pressure
+aqa-3.4.4-10.k10	3.4.4-10	.effect @toxin .pos (.process @selection_pressure)	A toxin imposes a selection pressure
+aqa-3.4.4-10.k11	3.4.4-10	.effect @better_suited_phenotype .pos (.phenotype @survival)	A better suited phenotype raises an individual's chance of survival
+aqa-3.4.4-10.k12	3.4.4-10	.effect @better_suited_phenotype .pos (.phenotype @reproductive_success)	A better suited phenotype raises reproductive success
+aqa-3.4.4-10.k13	3.4.4-10	.effect @better_suited_phenotype .pos (.phenotype @offspring_number)	A better suited phenotype leads to more offspring
+aqa-3.4.4-10.k14	3.4.4-10	.effect @better_suited_phenotype .pos (.process @allele_inheritance)	A better suited phenotype raises how often its alleles pass to offspring
+aqa-3.4.4-10.k15	3.4.4-10	.mediatedBy @better_suited_phenotype .pos (.process @allele_inheritance) (.phenotype @reproductive_success)	Its alleles pass on more because its carriers breed more
+aqa-3.4.4-10.k16	3.4.4-10	.effect @survival .pos (.phenotype @reproductive_success)	Surviving longer raises reproductive success
+aqa-3.4.4-10.k17	3.4.4-10	.quant .most (.effect @generations .pos (.phenotype @suited_allele_frequency))	Over more generations the alleles for the better suited phenotype grow more common
+aqa-3.4.4-10.k18	3.4.4-10	.mediatedBy @better_suited_phenotype .pos (.phenotype @suited_allele_frequency) (.process @allele_inheritance)	Those alleles grow more common because they are passed on more
+aqa-3.4.4-10.k19	3.4.4-10	.effect @selection_pressure .pos (.phenotype @suited_allele_frequency)	A selection pressure raises the frequency of alleles for the favoured phenotype
+aqa-3.4.4-10.k20	3.4.4-10	.mediatedBy @selection_pressure .pos (.process @population_trait_change) (.phenotype @suited_allele_frequency)	The population changes in the selected trait as those allele frequencies rise
+aqa-3.4.4-10.k21	3.4.4-10	.rel #occurs @population_trait_change @population	That change happens in a population
+aqa-3.4.4-10.k22	3.4.4-10	.rel #isa @directional_selection @natural_selection	Directional selection is a kind of natural selection
+aqa-3.4.4-10.k23	3.4.4-10	.rel #isa @stabilising_selection @natural_selection	Stabilising selection is a kind of natural selection
+aqa-3.4.4-10.k24	3.4.4-10	.effect @directional_selection .pos (.process @mean_shift_to_extreme)	Directional selection moves the mean phenotype towards one extreme
+aqa-3.4.4-10.k25	3.4.4-10	.rel #hasp @mean_shift_to_extreme @mean_phenotype	That shift is a shift of the mean phenotype
+aqa-3.4.4-10.k26	3.4.4-10	.effect @directional_selection .pos (.phenotype @extreme_phenotype_frequency)	Directional selection makes one extreme phenotype more common
+aqa-3.4.4-10.k27	3.4.4-10	.noEffect @stabilising_selection (.phenotype @mean_phenotype)	Stabilising selection leaves the mean phenotype where it is
+aqa-3.4.4-10.k28	3.4.4-10	.effect @stabilising_selection .neg (.phenotype @phenotype_range)	Stabilising selection narrows the range of phenotypes
+aqa-3.4.5-5.k01	3.4.5-5	.effect @relatedness .neg (.phenotype @time_since_ancestor)	The more closely two species are related, the more recently their last common ancestor lived
+aqa-3.4.5-5.k02	3.4.5-5	.effect @time_since_ancestor .pos (.phenotype @dna_difference)	The longer since the common ancestor, the more their DNA base sequences differ
+aqa-3.4.5-5.k03	3.4.5-5	.effect @time_since_ancestor .pos (.phenotype @aa_seq_difference)	The longer since the common ancestor, the more the amino acid sequences of a protein differ
+aqa-3.4.5-5.k04	3.4.5-5	.mediatedBy @relatedness .neg (.phenotype @dna_difference) (.phenotype @time_since_ancestor)	Close relatives differ less in DNA because they split more recently
+aqa-3.4.5-5.k05	3.4.5-5	.mediatedBy @relatedness .neg (.phenotype @aa_seq_difference) (.phenotype @time_since_ancestor)	Close relatives differ less in protein sequence because they split more recently
+aqa-3.4.5-5.k06	3.4.5-5	.effect @relatedness .pos (.phenotype @protein_similarity)	Closer relatives have more similar proteins
+aqa-3.4.5-5.k07	3.4.5-5	.rel #in @dna_comparison @dna_base_sequence	Comparing species by DNA uses their base sequences
+aqa-3.4.5-5.k08	3.4.5-5	.rel #measures @dna_comparison @dna_difference	That comparison measures how much the base sequences differ
+aqa-3.4.5-5.k09	3.4.5-5	.rel #measures @dna_comparison @relatedness	Comparing DNA base sequences measures how closely two species are related
+aqa-3.4.5-5.k10	3.4.5-5	.rel #in @aa_comparison @aa_order	Comparing a protein across species uses its amino acid order
+aqa-3.4.5-5.k11	3.4.5-5	.rel #measures @aa_comparison @aa_seq_difference	That comparison measures how much the amino acid sequences differ
+aqa-3.4.5-5.k12	3.4.5-5	.rel #measures @aa_comparison @relatedness	Comparing amino acid sequences measures how closely two species are related
+aqa-3.4.5-5.k13	3.4.5-5	.rel #isa @raised_antibody @antibody	An antibody raised against one species' protein is an antibody
+aqa-3.4.5-5.k14	3.4.5-5	.rel #part @immuno_comparison @antibody_protein_mixing	The immunological test includes mixing the antibodies with the other species' protein
+aqa-3.4.5-5.k15	3.4.5-5	.rel #in @antibody_protein_mixing @raised_antibody	The mixing uses the antibody raised against the first species' protein
+aqa-3.4.5-5.k16	3.4.5-5	.rel #in @antibody_protein_mixing @second_species_protein	The mixing uses the same protein from the second species
+aqa-3.4.5-5.k17	3.4.5-5	.rel #measures @immuno_comparison @precipitate_amount	The immunological test measures how much precipitate forms
+aqa-3.4.5-5.k18	3.4.5-5	.rel #measures @immuno_comparison @relatedness	The immunological test measures how closely two species are related
+aqa-3.4.5-5.k19	3.4.5-5	.effect @protein_similarity .pos (.phenotype @bound_antibody_amount)	The more alike the proteins, the more antibody binds
+aqa-3.4.5-5.k20	3.4.5-5	.effect @bound_antibody_amount .pos (.phenotype @precipitate_amount)	The more antibody binds, the more precipitate forms
+aqa-3.4.5-5.k21	3.4.5-5	.mediatedBy @relatedness .pos (.phenotype @bound_antibody_amount) (.phenotype @protein_similarity)	Closer relatives bind more antibody because their proteins are more alike
+aqa-3.4.5-5.k22	3.4.5-5	.mediatedBy @relatedness .pos (.phenotype @precipitate_amount) (.phenotype @bound_antibody_amount)	Closer relatives give more precipitate because more antibody binds
+aqa-3.4.5-5.k23	3.4.5-5	.effect @dna_comparison .pos (.process @reclassification)	Evidence from DNA comparison has led to organisms being reclassified
+aqa-3.4.5-5.k24	3.4.5-5	.effect @immuno_comparison .pos (.process @reclassification)	Evidence from immunological tests has led to organisms being reclassified
+aqa-3.4.5-5.k25	3.4.5-5	.quant .some (.rel #isa @reclassification @feature_class_correction)	Some reclassifications put right groupings that rested on visible features
+aqa-3.4.5-5.k26	3.4.5-5	.quant .some (.rel #provides @genome_sequencing @dna_comparison)	Sequencing genomes supplies the base sequences that species comparisons use
+aqa-3.4.5-5.k27	3.4.5-5	.quant .some (.rel #after @reclassification @feature_classification)	Some reclassifications replaced groupings made from visible features alone
+aqa-3.4.4-10.k29	3.4.4-10	.effect (@individual_organism.refine #char @better_suited_phenotype) .pos (.phenotype @survival)	An organism whose phenotype fits its surroundings better is more likely to stay alive
+aqa-3.4.4-10.k30	3.4.4-10	.effect (@individual_organism.refine #char @better_suited_phenotype) .pos (.phenotype @reproductive_success)	An organism whose phenotype fits its surroundings better breeds more successfully
+aqa-3.4.4-10.k31	3.4.4-10	.effect (@individual_organism.refine #char @better_suited_phenotype) .pos (.process @allele_inheritance)	An organism whose phenotype fits its surroundings better hands on more of its alleles
+aqa-3.4.4-10.k32	3.4.4-10	.effect @suited_allele_frequency .pos (.process @population_trait_change)	As those alleles grow common, the population shifts in the selected trait
+aqa-3.4.3-8.k08	3.4.3-8	.effect @random_pairing .pos (.phenotype @offspring_difference)	Chance pairing of gametes makes siblings genetically unlike one another.
+aqa-3.4.3-8.k09	3.4.3-8	.effect @random_pairing .pos (.phenotype @offspring_parent_difference)	Chance pairing of gametes makes offspring genetically unlike their parents.
+aqa-3.4.3-8.k10	3.4.3-8	.effect @new_allele_combination .pos (.phenotype @offspring_difference)	New mixes of alleles from two parents make siblings genetically unlike one another.
+aqa-3.4.3-8.k11	3.4.3-8	.effect @new_allele_combination .pos (.phenotype @offspring_parent_difference)	New mixes of alleles from two parents make offspring genetically unlike their parents.
+aqa-3.4.4-10.k33	3.4.4-10;3.7.3-4	.noEffect @stabilising_selection (.phenotype @population_mean)	Stabilising selection leaves the population's average value of the trait where it was.
+aqa-3.4.4-10.k34	3.4.4-10;3.7.3-4	.rel #char @stabilising_selection @unchanged_population_mean	Under stabilising selection the population's average phenotype does not move.
+aqa-3.4.3-8.k12	3.4.3-8	.effect (@fertilisation.refine #char @random) .pos (.phenotype @new_allele_combination)	Chance fusion of gametes yields fresh mixes of the two parents' alleles.
+aqa-3.4.3-8.k13	3.4.3-8	.effect (@fertilisation.refine #char @random) .pos (.phenotype @offspring_difference)	Chance fusion of gametes makes siblings genetically unlike one another.
+aqa-3.4.3-8.k14	3.4.3-8	.effect (@fertilisation.refine #char @random) .pos (.phenotype @offspring_parent_difference)	Chance fusion of gametes makes offspring genetically unlike their parents.

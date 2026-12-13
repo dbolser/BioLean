@@ -9,8 +9,8 @@ aqa-3.5.1-1.g	3.5.1-1	.rel #out (@photoionisation.inCtx { component := @chloropl
 aqa-3.5.1-1.h	3.5.1-1	.rel #provides (@photoionisation.inCtx { component := @chloroplast }) (@photo_etc.inCtx { component := @chloroplast })	The freed electrons pass along the electron transfer chain
 aqa-3.5.1-1.i	3.5.1-1	.rel #in (@photo_etc.inCtx { component := @chloroplast }) @electron	The electron transfer chain takes in electrons
 aqa-3.5.1-1.j	3.5.1-1	.rel #partof (@photo_etc.inCtx { component := @chloroplast }) (@light_reaction.inCtx { component := @chloroplast })	The electron transfer chain is part of the light-dependent reaction
-aqa-3.5.1-1.k	3.5.1-1;3.5.1-2	.rel #out (@light_reaction.inCtx { component := @chloroplast }) @atp	The light-dependent reaction makes ATP
-aqa-3.5.1-1.l	3.5.1-1;3.5.1-2	.rel #out (@light_reaction.inCtx { component := @chloroplast }) @nadph	The light-dependent reaction makes reduced NADP
+aqa-3.5.1-1.k	3.5.1-1;3.5.1-2;3.5.1-4	.rel #out (@light_reaction.inCtx { component := @chloroplast }) @atp	The light-dependent reaction makes ATP
+aqa-3.5.1-1.l	3.5.1-1;3.5.1-2;3.5.1-4	.rel #out (@light_reaction.inCtx { component := @chloroplast }) @nadph	The light-dependent reaction makes reduced NADP
 aqa-3.5.1-1.m	3.5.1-1	.rel #in (@light_reaction.inCtx { component := @chloroplast }) @nadp	The light-dependent reaction takes in NADP
 aqa-3.5.1-1.n	3.5.1-1	.rel #partof (@photophosphorylation.inCtx { component := @chloroplast }) (@light_reaction.inCtx { component := @chloroplast })	Photophosphorylation (making ATP) is part of the light-dependent reaction
 aqa-3.5.1-1.o	3.5.1-1	.rel #out (@photophosphorylation.inCtx { component := @chloroplast }) @atp	Photophosphorylation makes ATP
@@ -41,7 +41,7 @@ aqa-3.5.1-2.l	3.5.1-2	.rel #out (@dark_reaction.inCtx { component := @chloroplas
 aqa-3.5.1-3.a	3.5.1-3	.rel #partof (@calvin_cycle.inCtx { component := @chloroplast }) (@dark_reaction.inCtx { component := @chloroplast })	The Calvin cycle is the light-independent reaction
 aqa-3.5.1-3.b	3.5.1-3	.rel #occurs (@calvin_cycle.inCtx { component := @chloroplast }) @chloroplast_stroma	In a chloroplast the Calvin cycle takes place in the stroma
 aqa-3.5.1-3.c	3.5.1-3	.rel #part @calvin_cycle @rubp_carboxylation	Carboxylation of RuBP is a step of the Calvin cycle
-aqa-3.5.1-3.d	3.5.1-3	.rel #cap @rubisco @rubp_carboxylation	Rubisco catalyses the carboxylation of RuBP
+aqa-3.5.1-3.d	3.5.1-3;3.5.1-4	.rel #cap @rubisco @rubp_carboxylation	Rubisco catalyses the carboxylation of RuBP
 aqa-3.5.1-3.e	3.5.1-3	.consumes @rubp_carboxylation @co2 1	One carbon dioxide combines ...
 aqa-3.5.1-3.f	3.5.1-3	.consumes @rubp_carboxylation @rubp 1	... with one ribulose bisphosphate (RuBP)
 aqa-3.5.1-3.g	3.5.1-3	.produces @rubp_carboxylation @gp 2	This gives two molecules of glycerate 3-phosphate (GP)
@@ -251,3 +251,222 @@ aqa-3.5.4-6.f	3.5.4-6	.quant .most (.effect @fertiliser_application .pos (.amoun
 aqa-3.5.4-6.g	3.5.4-6	.quant .most (.effect @fertiliser_application .pos (.amount (@phosphate.refine #loc @soil)))	Fertiliser puts phosphate back
 aqa-3.5.4-6.h	3.5.4-6	.quant .most (.rel #role @animal_manure @fertiliser)	Manure is a natural fertiliser
 aqa-3.5.4-6.i	3.5.4-6	.rel #role @artificial_fertiliser @fertiliser	Artificial fertilisers are fertilisers
+aqa-3.5.1-4.k01	3.5.1-4	.rel #char @limiting_factor @shortest_supply	The factor that limits photosynthesis is the one in least supply for what is needed
+aqa-3.5.1-4.k02	3.5.1-4	.effect @limiting_factor_rise .pos (.phenotype @photosynthesis_rate)	Raising the limiting factor speeds photosynthesis
+aqa-3.5.1-4.k03	3.5.1-4	.quant .most (.noEffect @nonlimiting_factor_rise (.phenotype @photosynthesis_rate))	Raising a factor that is not limiting leaves the rate about the same
+aqa-3.5.1-4.k04	3.5.1-4	.quant .most (.effect @limiting_factor_rise .pos (.process @limit_shift))	Raise the limiting factor far enough and a different factor becomes the limit
+aqa-3.5.1-4.k05	3.5.1-4	.quant .some (.rel #isa @light_intensity @limiting_factor)	Light intensity can be what limits photosynthesis
+aqa-3.5.1-4.k06	3.5.1-4	.rel #in (@light_reaction.inCtx { component := @chloroplast }) @photon	The light-dependent stage takes in light
+aqa-3.5.1-4.k07	3.5.1-4	.rel #part (@light_reaction.inCtx { component := @chloroplast }) @light_absorption	The light-dependent stage includes absorbing light
+aqa-3.5.1-4.k08	3.5.1-4	.mediatedBy @light_rise_limiting .pos (.phenotype @photosynthesis_rate) (.process (@light_reaction.inCtx { component := @chloroplast }))	When light is short, more light speeds photosynthesis through the light-dependent stage
+aqa-3.5.1-4.k09	3.5.1-4	.effect @light_rise_limiting .pos (.amount @atp)	When light is short, more light gives more ATP
+aqa-3.5.1-4.k10	3.5.1-4	.effect @light_rise_limiting .pos (.amount @nadph)	When light is short, more light gives more reduced NADP
+aqa-3.5.1-4.k11	3.5.1-4	.quant .some (.rel #isa @co2_conc @limiting_factor)	Carbon dioxide concentration can be what limits photosynthesis
+aqa-3.5.1-4.k12	3.5.1-4	.rel #cap @rubisco @carbon_fixation	Rubisco fixes carbon dioxide
+aqa-3.5.1-4.k13	3.5.1-4	.rel #in @rubp_carboxylation @co2	The rubisco reaction takes in carbon dioxide
+aqa-3.5.1-4.k14	3.5.1-4	.rel #isa @rubp_carboxylation @carbon_fixation	The rubisco reaction is carbon fixation
+aqa-3.5.1-4.k15	3.5.1-4	.rel #part (@dark_reaction.inCtx { component := @chloroplast }) @carbon_fixation	Carbon fixation is a step of the light-independent stage
+aqa-3.5.1-4.k16	3.5.1-4	.mediatedBy @co2_rise_limiting .pos (.phenotype @photosynthesis_rate) (.process @rubp_carboxylation)	When carbon dioxide is short, more of it speeds photosynthesis through the rubisco reaction
+aqa-3.5.1-4.k17	3.5.1-4	.quant .some (.rel #isa @reaction_temp @limiting_factor)	Temperature can be what limits photosynthesis
+aqa-3.5.1-4.k18	3.5.1-4	.rel #isa @rubisco @enzyme	Rubisco is an enzyme
+aqa-3.5.1-4.k19	3.5.1-4	.rel #hasp (@dark_reaction.inCtx { component := @chloroplast }) @rubisco	Rubisco takes part in the light-independent stage
+aqa-3.5.1-4.k20	3.5.1-4	.effect @temp_below .pos (.activity @rubisco)	Warming below the optimum raises rubisco activity
+aqa-3.5.1-4.k21	3.5.1-4	.mediatedBy @temp_rise_limiting .pos (.phenotype @photosynthesis_rate) (.activity @rubisco)	When temperature is the limit, warming speeds photosynthesis by raising rubisco activity
+aqa-3.5.1-4.k22	3.5.1-4	.effect @temp_above .neg (.phenotype @photosynthesis_rate)	Past the optimum temperature photosynthesis slows
+aqa-3.5.1-4.k23	3.5.1-4	.effect @temp_above .pos (.process @rubisco_denaturation)	Past the optimum rubisco denatures
+aqa-3.5.1-4.k24	3.5.1-4	.effect @rubisco_denaturation .neg (.activity @rubisco)	Denatured rubisco works less
+aqa-3.5.1-4.k25	3.5.1-4	.mediatedBy @temp_above .neg (.phenotype @photosynthesis_rate) (.process @rubisco_denaturation)	Too hot slows photosynthesis because rubisco denatures
+aqa-3.5.1-4.k26	3.5.1-4	.quant .most (.rel #part @rate_curve @rising_part)	Such a graph mostly has a climbing stretch
+aqa-3.5.1-4.k27	3.5.1-4	.quant .most (.rel #part @rate_curve @level_part)	and a flat stretch
+aqa-3.5.1-4.k28	3.5.1-4	.less @rising_part @level_part @plotted_factor	The climb comes at lower values of the plotted factor than the flat stretch
+aqa-3.5.1-4.k29	3.5.1-4	.effect @plotted_factor .pos (.phenotype @rising_rate)	On the climb the plotted factor raises the rate
+aqa-3.5.1-4.k30	3.5.1-4	.noEffect @plotted_factor (.phenotype @plateau_rate)	On the flat stretch the plotted factor no longer changes the rate
+aqa-3.5.1-4.k31	3.5.1-4	.rel #detby @plateau_rate @other_limiting_factor	On the flat stretch another factor sets the rate
+aqa-3.5.4-3.k01	3.5.4-3	.quant .most (.rel #isa @saprobiont @microorganisms)	Nearly all saprobionts are microbes
+aqa-3.5.4-3.k02	3.5.4-3	.quant .most (.rel #isa @saprobiont @fungi_or_bacteria)	Mostly they are fungi or bacteria
+aqa-3.5.4-3.k03	3.5.4-3	.quant .some (.rel #isa @saprobiont @fungi)	Some saprobionts are fungi
+aqa-3.5.4-3.k04	3.5.4-3	.quant .some (.rel #isa @saprobiont @bacteria)	Some saprobionts are bacteria
+aqa-3.5.4-3.k05	3.5.4-3	.rel #isa @saprobiont @decomposers	Saprobionts are decomposers
+aqa-3.5.4-3.k06	3.5.4-3	.rel #acqnut @saprobiont @detritus	Saprobionts feed on dead organic material
+aqa-3.5.4-3.k07	3.5.4-3	.quant .some (.rel #acqnut @saprobiont @dead_plant_remains)	Some feed on dead plants
+aqa-3.5.4-3.k08	3.5.4-3	.quant .some (.rel #acqnut @saprobiont @dead_animal_remains)	Some feed on dead animals
+aqa-3.5.4-3.k09	3.5.4-3	.quant .some (.rel #acqnut @saprobiont @feces)	Some feed on faeces
+aqa-3.5.4-3.k10	3.5.4-3	.rel #cap @saprobiont @extracellular_digestion	Saprobionts digest food outside their cells
+aqa-3.5.4-3.k11	3.5.4-3	.rel #cap @saprobiont (@sap_enzyme_secretion.refine #toend @detritus)	Saprobionts release digestive enzymes onto dead matter
+aqa-3.5.4-3.k12	3.5.4-3	.rel #part (@extracellular_digestion.inCtx { taxon := @saprobiont }) (@sap_enzyme_secretion.refine #toend @detritus)	Their outside digestion starts by releasing enzymes onto the dead matter
+aqa-3.5.4-3.k13	3.5.4-3	.rel #in (@extracellular_digestion.inCtx { taxon := @saprobiont }) @detritus	Their outside digestion acts on dead matter
+aqa-3.5.4-3.k14	3.5.4-3	.rel #out (@extracellular_digestion.inCtx { taxon := @saprobiont }) @soluble_product	Their outside digestion gives soluble products
+aqa-3.5.4-3.k15	3.5.4-3	.rel #cap @saprobiont @sap_absorption	Saprobionts take up the soluble products
+aqa-3.5.4-3.k16	3.5.4-3	.rel #in @sap_absorption (@soluble_product.refine #formed @extracellular_digestion)	What they take up is what the outside digestion made
+aqa-3.5.4-3.k17	3.5.4-3	.rel #cap @saprobiont @decomposition	Saprobionts break down dead organic matter
+aqa-3.5.4-3.k18	3.5.4-3	.rel #break (@decomposition.inCtx { taxon := @saprobiont }) @organic_compound	Their decomposition breaks down organic compounds
+aqa-3.5.4-3.k19	3.5.4-3	.rel #out (@decomposition.inCtx { taxon := @saprobiont }) @inorganic_ion	Their decomposition releases inorganic ions
+aqa-3.5.4-3.k20	3.5.4-3	.effect (@decomposition.inCtx { anatomy := @soil, taxon := @saprobiont }) .pos (.amount (@inorganic_ion.refine #loc @soil))	Breakdown of dead matter by saprobionts in soil adds inorganic ions to the soil
+aqa-3.5.4-3.k21	3.5.4-3	.rel #isa @ammonium @inorganic_ion	Ammonium is an inorganic ion
+aqa-3.5.4-3.k22	3.5.4-3	.quant .most (.effect (@decomposition.inCtx { anatomy := @soil, taxon := @saprobiont }) .pos (.amount (@ammonium.refine #loc @soil)))	Usually it adds ammonium to the soil
+aqa-3.5.4-3.k23	3.5.4-3	.quant .most (.effect (@decomposition.inCtx { anatomy := @soil, taxon := @saprobiont }) .pos (.amount (@phosphate.refine #loc @soil)))	Usually it adds phosphate to the soil
+aqa-3.5.4-3.k24	3.5.4-3	.rel #hasp @nitrogen_cycling @saprobiont	Saprobionts take part in recycling nitrogen
+aqa-3.5.4-3.k25	3.5.4-3	.rel #hasp @phosphorus_cycling @saprobiont	Saprobionts take part in recycling phosphorus
+aqa-3.5.4-3.k26	3.5.4-3	.mediatedBy @saprobiont .pos (.process @nitrogen_cycling) (.process (@decomposition.inCtx { taxon := @saprobiont }))	Saprobionts drive nitrogen recycling by decomposing dead matter
+aqa-3.5.4-3.k27	3.5.4-3	.mediatedBy @saprobiont .pos (.process @phosphorus_cycling) (.process (@decomposition.inCtx { taxon := @saprobiont }))	Saprobionts drive phosphorus recycling by decomposing dead matter
+aqa-3.5.4-3.k28	3.5.4-3	.rel #in @plant_ion_uptake (@inorganic_ion.refine #loc @soil)	Plants take up inorganic ions from the soil
+aqa-3.5.4-3.k29	3.5.4-3	.rel #provides (@decomposition.inCtx { anatomy := @soil, taxon := @saprobiont }) @plant_ion_uptake	Ions freed by saprobionts are available for plants to take up
+aqa-3.5.4-3.k30	3.5.4-3	.quant .most (.effect (@decomposition.inCtx { anatomy := @soil, taxon := @saprobiont }) .pos (.process @plant_ion_uptake))	Their decomposition helps plants take up ions
+aqa-3.5.4-4.k01	3.5.4-4	.quant .most (.rel #isa @mycorrhizal_symbiosis @mutualism)	The fungus-root partnership usually benefits both sides
+aqa-3.5.4-4.k02	3.5.4-4	.rel #hasp @mycorrhizal_symbiosis @mycorrhizal_fungus	The partnership involves a fungus
+aqa-3.5.4-4.k03	3.5.4-4	.rel #hasp @mycorrhizal_symbiosis @plant_root	and a plant root
+aqa-3.5.4-4.k04	3.5.4-4	.rel #isa @mycorrhizal_fungus @fungi	A mycorrhizal fungus is a fungus
+aqa-3.5.4-4.k05	3.5.4-4	.rel #particip @mycorrhiza @mycorrhizal_symbiosis	A mycorrhiza is the site of the partnership
+aqa-3.5.4-4.k06	3.5.4-4	.rel #part @mycorrhiza @plant_root	A mycorrhiza includes a root
+aqa-3.5.4-4.k07	3.5.4-4	.rel #part @mycorrhiza @mycorrhizal_hypha	A mycorrhiza includes fungal hyphae
+aqa-3.5.4-4.k08	3.5.4-4	.rel #partof @mycorrhizal_hypha @mycorrhizal_fungus	The hyphae belong to the fungus
+aqa-3.5.4-4.k09	3.5.4-4	.quant .some (.rel #loc @mycorrhizal_hypha @plant_root)	Some hyphae grow inside the root
+aqa-3.5.4-4.k10	3.5.4-4	.quant .some (.rel #adj @mycorrhizal_hypha @plant_root)	Some hyphae grow on the root surface
+aqa-3.5.4-4.k11	3.5.4-4	.rel #part @mycorrhiza (@mycorrhizal_hypha.refine #loc @soil)	Every mycorrhiza has hyphae out in the soil
+aqa-3.5.4-4.k12	3.5.4-4	.less @mycorrhizal_hypha @plant_root @diameter	Hyphae are thinner than roots
+aqa-3.5.4-4.k13	3.5.4-4	.effect @mycorrhizal_hypha .pos (.phenotype @absorptive_area)	Hyphae add area for taking up water and mineral ions
+aqa-3.5.4-4.k14	3.5.4-4	.effect @mycorrhiza .pos (.phenotype (@absorptive_area.inCtx { taxon := @plants }))	A plant with mycorrhizae has more area to take up water and ions
+aqa-3.5.4-4.k15	3.5.4-4	.rel #cap @mycorrhizal_fungus @hyphal_absorption	Mycorrhizal fungi take things up from the soil through hyphae
+aqa-3.5.4-4.k16	3.5.4-4	.rel #in @hyphal_absorption (@water.refine #loc @soil)	They take up soil water
+aqa-3.5.4-4.k17	3.5.4-4	.rel #in @hyphal_absorption (@inorganic_ion.refine #loc @soil)	They take up inorganic ions from the soil
+aqa-3.5.4-4.k18	3.5.4-4	.quant .most (.rel #in @hyphal_absorption (@phosphate.refine #loc @soil))	Usually including phosphate
+aqa-3.5.4-4.k19	3.5.4-4	.quant .most (.rel #occurs @hyphal_absorption @soil_beyond_root)	Mostly from soil the roots do not reach
+aqa-3.5.4-4.k20	3.5.4-4	.rel #cap @mycorrhiza @fungus_to_plant	Water and ions pass from fungus to plant
+aqa-3.5.4-4.k21	3.5.4-4	.rel #provides @hyphal_absorption @fungus_to_plant	What the hyphae take up is passed on
+aqa-3.5.4-4.k22	3.5.4-4	.rel #transports @fungus_to_plant @water	The fungus passes water to the plant
+aqa-3.5.4-4.k23	3.5.4-4	.rel #transports @fungus_to_plant @inorganic_ion	The fungus passes inorganic ions to the plant
+aqa-3.5.4-4.k24	3.5.4-4	.rel #toend @fungus_to_plant @plant_root	The transfer ends in the root
+aqa-3.5.4-4.k25	3.5.4-4	.rel #cap @mycorrhizal_fungus @water_retention_root	Hyphae keep water and ions near the roots
+aqa-3.5.4-4.k26	3.5.4-4	.quant .most (.mediatedBy @mycorrhiza .pos (.phenotype @drought_resistance) (.process @water_retention_root))	So mycorrhizae usually help plants survive drought
+aqa-3.5.4-4.k27	3.5.4-4	.quant .most (.effect @mycorrhiza .pos (.process @scarce_ion_uptake))	Mycorrhizae usually help plants take up ions in short supply
+aqa-3.5.4-4.k28	3.5.4-4	.quant .most (.effect @mycorrhiza .pos (.process @plant_ion_uptake))	Mycorrhizae usually raise ion uptake by plants
+aqa-3.5.4-4.k29	3.5.4-4	.quant .most (.rel #cap @mycorrhiza @plant_to_fungus)	Usually the plant feeds the fungus
+aqa-3.5.4-4.k30	3.5.4-4	.rel #transports @plant_to_fungus @organic_compound	The plant passes organic compounds to the fungus
+aqa-3.5.4-4.k31	3.5.4-4	.rel #transports @plant_to_fungus @carbohydrate	These include sugars
+aqa-3.5.4-4.k32	3.5.4-4	.rel #tostart @plant_to_fungus @plant_root	This transfer starts in the root
+aqa-3.5.4-4.k33	3.5.4-4	.rel #acqnut @mycorrhizal_fungus @plants	The fungus gets its food from the plant
+aqa-3.5.1-4.k32	3.5.1-4	.rel #part (@dark_reaction.inCtx { component := @chloroplast }) @rubp_carboxylation	The rubisco step belongs to the light-independent stage
+aqa-3.5.1-4.k33	3.5.1-4	.rel #hasp @rubp_carboxylation @rubisco	Rubisco takes part in each carboxylation of RuBP
+aqa-3.5.4-3.k31	3.5.4-3	.rel #isa @dead_plant_remains @detritus	Dead plant material counts as detritus
+aqa-3.5.4-3.k32	3.5.4-3	.rel #isa @dead_animal_remains @detritus	Dead animal material counts as detritus
+aqa-3.5.4-3.k33	3.5.4-3	.rel #break (@decomposition.inCtx { anatomy := @soil, taxon := @saprobiont }) @organic_compound	Saprobiont breakdown in soil splits organic compounds
+aqa-3.5.4-3.k34	3.5.4-3	.rel #out (@decomposition.inCtx { anatomy := @soil, taxon := @saprobiont }) @inorganic_ion	Saprobiont breakdown in soil gives off inorganic ions
+aqa-3.5.4-4.k34	3.5.4-4	.rel #part @mycorrhiza (@mycorrhizal_hypha.refine #loc @plant_root)	Every mycorrhiza has hyphae within the root
+aqa-3.5.4-4.k35	3.5.4-4	.rel #part @mycorrhiza (@mycorrhizal_hypha.refine #adj @plant_root)	Every mycorrhiza has hyphae next to the root
+aqa-3.5.4-5.k01	3.5.4-5	.rel #cap @n_fixing_bacteria @nitrogen_fixation	Nitrogen-fixing bacteria carry out nitrogen fixation
+aqa-3.5.4-5.k02	3.5.4-5	.rel #in @nitrogen_fixation @dinitrogen	Fixation takes in nitrogen gas
+aqa-3.5.4-5.k03	3.5.4-5	.quant .most (.rel #in @nitrogen_fixation (@dinitrogen.refine #loc @air))	The nitrogen gas fixed usually comes from the air
+aqa-3.5.4-5.k04	3.5.4-5	.rel #out @nitrogen_fixation @ammonia	Fixation gives ammonia
+aqa-3.5.4-5.k05	3.5.4-5	.rel #isa @nitrogen_fixation @chem_reduction	Fixation is a reduction
+aqa-3.5.4-5.k06	3.5.4-5	.rel #in @ammonium_formation @ammonia	Ammonia is the starting point of ammonium formation
+aqa-3.5.4-5.k07	3.5.4-5	.rel #out @ammonium_formation @ammonium	Ammonia turns into ammonium ions
+aqa-3.5.4-5.k08	3.5.4-5	.rel #provides @nitrogen_fixation @ammonium_formation	The ammonia from fixation goes on to form ammonium ions
+aqa-3.5.4-5.k09	3.5.4-5	.quant .most (.rel #cap @plants @ammonium_uptake)	Most plants can take up ammonium ions
+aqa-3.5.4-5.k10	3.5.4-5	.rel #in @ammonium_uptake @ammonium	Ammonium uptake takes in ammonium ions
+aqa-3.5.4-5.k11	3.5.4-5	.rel #isa @free_n_fixer @n_fixing_bacteria	Free-living fixers are nitrogen-fixing bacteria
+aqa-3.5.4-5.k12	3.5.4-5	.quant .some (.rel #loc @free_n_fixer @soil)	Some free-living fixers live in soil
+aqa-3.5.4-5.k13	3.5.4-5	.quant .some (.rel #loc @n_fixing_bacteria @soil)	Some nitrogen-fixing bacteria live in soil
+aqa-3.5.4-5.k14	3.5.4-5	.rel #isa @nodule_n_fixer @n_fixing_bacteria	Nodule bacteria are nitrogen-fixing bacteria
+aqa-3.5.4-5.k15	3.5.4-5	.rel #loc @nodule_n_fixer @root_nodule	Nodule bacteria live inside root nodules
+aqa-3.5.4-5.k16	3.5.4-5	.quant .most (.rel #partof @root_nodule @legume_root)	Most root nodules are on legume roots
+aqa-3.5.4-5.k18	3.5.4-5	.rel #isa @legume_mutualism @mutualism	The legume-bacteria partnership is a mutualism
+aqa-3.5.4-5.k19	3.5.4-5	.rel #particip @nodule_n_fixer @legume_mutualism	Nodule bacteria take part in that partnership
+aqa-3.5.4-5.k20	3.5.4-5	.quant .most (.rel #particip @fabaceae @legume_mutualism)	Most legumes take part in that partnership
+aqa-3.5.4-5.k21	3.5.4-5	.rel #isa @saprobiotic_bacteria @saprobiont	Saprobiotic bacteria are saprobionts
+aqa-3.5.4-5.k22	3.5.4-5	.rel #isa @saprobiotic_bacteria @decomposers	Saprobiotic bacteria are decomposers
+aqa-3.5.4-5.k23	3.5.4-5	.rel #acqnut @saprobiotic_bacteria @detritus	Saprobiotic bacteria feed on dead organic matter
+aqa-3.5.4-5.k24	3.5.4-5	.rel #cap @saprobiont @saprobiotic_nutrition	Saprobionts feed saprobiotically
+aqa-3.5.4-5.k25	3.5.4-5	.rel #part @saprobiotic_nutrition @sap_enzyme_secretion	Saprobiotic feeding includes releasing enzymes
+aqa-3.5.4-5.k26	3.5.4-5	.rel #toend @sap_enzyme_secretion @detritus	The enzymes are released onto dead organic matter
+aqa-3.5.4-5.k27	3.5.4-5	.rel #part @saprobiotic_nutrition @extracellular_digestion	Saprobiotic feeding includes digestion outside the cell
+aqa-3.5.4-5.k28	3.5.4-5	.rel #in (@extracellular_digestion.inCtx { taxon := @saprobiont }) @detritus	In saprobionts that digestion works on dead organic matter
+aqa-3.5.4-5.k29	3.5.4-5	.rel #out @extracellular_digestion @soluble_product	That digestion gives soluble products
+aqa-3.5.4-5.k30	3.5.4-5	.rel #part @saprobiotic_nutrition @sap_absorption	Saprobiotic feeding includes absorbing the products
+aqa-3.5.4-5.k31	3.5.4-5	.rel #in @sap_absorption @soluble_product	What is absorbed is the soluble products
+aqa-3.5.4-5.k32	3.5.4-5	.rel #precedes (@extracellular_digestion.inCtx { taxon := @saprobiont }) @sap_absorption	In saprobionts, digestion comes before absorption
+aqa-3.5.4-5.k33	3.5.4-5	.rel #cap @saprobiont @ammonification	Saprobionts carry out ammonification
+aqa-3.5.4-5.k34	3.5.4-5	.rel #break @ammonification @organic_n	Ammonification breaks down organic nitrogen compounds
+aqa-3.5.4-5.k35	3.5.4-5	.rel #in @ammonification @organic_n	Ammonification takes in organic nitrogen compounds
+aqa-3.5.4-5.k36	3.5.4-5	.quant .some (.rel #in @ammonification @protein)	Proteins can be broken down this way
+aqa-3.5.4-5.k37	3.5.4-5	.quant .some (.rel #in @ammonification @urea)	Urea can be broken down this way
+aqa-3.5.4-5.k38	3.5.4-5	.rel #isa @urea @organic_n	Urea is an organic nitrogen compound
+aqa-3.5.4-5.k39	3.5.4-5	.quant .some (.rel #in @ammonification @detritus)	The input can be dead organic matter
+aqa-3.5.4-5.k40	3.5.4-5	.quant .some (.rel #in @ammonification @nitrogenous_waste)	The input can be nitrogen-rich waste
+aqa-3.5.4-5.k41	3.5.4-5	.rel #out @ammonification @ammonia	Ammonification releases ammonia
+aqa-3.5.4-5.k42	3.5.4-5	.rel #provides @ammonification @ammonium_formation	That ammonia goes on to form ammonium ions
+aqa-3.5.4-5.k43	3.5.4-5	.rel #cap @nitrifying_bacteria @nitrification	Nitrifying bacteria carry out nitrification
+aqa-3.5.4-5.k44	3.5.4-5	.rel #part @nitrification @ammonium_oxidation	Nitrification includes turning ammonium into nitrite
+aqa-3.5.4-5.k45	3.5.4-5	.rel #part @nitrification @nitrite_oxidation	Nitrification includes turning nitrite into nitrate
+aqa-3.5.4-5.k46	3.5.4-5	.rel #precedes @ammonium_oxidation @nitrite_oxidation	The ammonium step comes before the nitrite step
+aqa-3.5.4-5.k47	3.5.4-5	.rel #isa @ammonium_oxidation @chem_oxidation	The first step is an oxidation
+aqa-3.5.4-5.k48	3.5.4-5	.rel #isa @nitrite_oxidation @chem_oxidation	The second step is an oxidation
+aqa-3.5.4-5.k49	3.5.4-5	.rel #in @ammonium_oxidation @ammonium	The first step takes in ammonium ions
+aqa-3.5.4-5.k50	3.5.4-5	.rel #out @ammonium_oxidation @nitrite	The first step gives nitrite ions
+aqa-3.5.4-5.k51	3.5.4-5	.rel #in @nitrite_oxidation @nitrite	The second step takes in nitrite ions
+aqa-3.5.4-5.k52	3.5.4-5	.rel #out @nitrite_oxidation @nitrate	The second step gives nitrate ions
+aqa-3.5.4-5.k53	3.5.4-5	.quant .most (.rel #cap @plants @nitrate_uptake)	Most plants can take up nitrate ions
+aqa-3.5.4-5.k54	3.5.4-5	.rel #in @nitrate_uptake @nitrate	Nitrate uptake takes in nitrate ions
+aqa-3.5.4-5.k55	3.5.4-5	.rel #provides @nitrification @nitrate_uptake	Nitrification supplies the nitrate plants take up
+aqa-3.5.4-5.k56	3.5.4-5	.rel #in @ammonium_oxidation @dioxygen	The first step uses oxygen
+aqa-3.5.4-5.k57	3.5.4-5	.rel #in @nitrite_oxidation @dioxygen	The second step uses oxygen
+aqa-3.5.4-5.k58	3.5.4-5	.rel #dependson @nitrification @dioxygen	Nitrification needs oxygen
+aqa-3.5.4-5.k59	3.5.4-5	.effect @soil_aeration .pos (.process @nitrification)	Better soil aeration speeds nitrification
+aqa-3.5.4-5.k60	3.5.4-5	.quant .most (.rel #occurs (@nitrification.inCtx { anatomy := @soil }) @aerated_soil)	Nitrification in soil mostly happens where soil is well aerated
+aqa-3.5.4-5.k61	3.5.4-5	.rel #cap @denitrifying_bacteria @denitrification	Denitrifying bacteria carry out denitrification
+aqa-3.5.4-5.k62	3.5.4-5	.rel #in @denitrification @nitrate	Denitrification takes in nitrate ions
+aqa-3.5.4-5.k63	3.5.4-5	.rel #out @denitrification @dinitrogen	Denitrification gives nitrogen gas
+aqa-3.5.4-5.k64	3.5.4-5	.effect @denitrification .pos (.amount (@dinitrogen.refine #loc @air))	Denitrification adds nitrogen gas to the air
+aqa-3.5.4-5.k65	3.5.4-5	.effect @dioxygen .neg (.process @denitrification)	Oxygen holds back denitrification
+aqa-3.5.4-5.k66	3.5.4-5	.effect @anoxia .pos (.process @denitrification)	Lack of oxygen favours denitrification
+aqa-3.5.4-5.k67	3.5.4-5	.quant .some (.rel #occurs @denitrification @waterlogged_soil)	Denitrification can happen in waterlogged soil
+aqa-3.5.4-5.k68	3.5.4-5	.effect @waterlogging .neg (.amount (@dioxygen.refine #loc @soil))	Waterlogging drives oxygen out of soil
+aqa-3.5.4-5.k69	3.5.4-5	.effect @waterlogging .pos (.process @denitrification)	Waterlogging favours denitrification
+aqa-3.5.4-5.k70	3.5.4-5	.effect @denitrification .neg (.amount (@nitrate.refine #loc @soil))	Denitrification lowers soil nitrate
+aqa-3.5.4-5.k71	3.5.4-5	.quant .most (.effect @denitrification .neg (.process @nitrate_uptake))	Denitrification usually leaves plants less nitrate to take up
+aqa-3.5.4-7.k01	3.5.4-7	.rel #in @fertiliser_leaching @fertiliser_ion	Leaching carries away soluble ions from fertiliser
+aqa-3.5.4-7.k02	3.5.4-7	.quant .some (.rel #isa @fertiliser_ion @nitrate)	One such ion is nitrate
+aqa-3.5.4-7.k03	3.5.4-7	.quant .some (.rel #in @fertiliser_leaching @nitrate)	Nitrate is often leached
+aqa-3.5.4-7.k04	3.5.4-7	.rel #tostart @fertiliser_leaching @soil	Leaching starts in the soil
+aqa-3.5.4-7.k05	3.5.4-7	.rel #hasp @fertiliser_leaching @rainwater	Rainwater takes part in leaching
+aqa-3.5.4-7.k06	3.5.4-7	.quant .some (.rel #toend @fertiliser_leaching @river)	Leached ions can end up in rivers
+aqa-3.5.4-7.k07	3.5.4-7	.quant .some (.rel #toend @fertiliser_leaching @lake)	Leached ions can end up in lakes
+aqa-3.5.4-7.k08	3.5.4-7	.quant .most (.effect @fertiliser_leaching .pos (.amount (@nitrate.refine #loc @water_body)))	Leaching usually raises nitrate in water
+aqa-3.5.4-7.k09	3.5.4-7	.quant .most (.rel #part @eutrophication @algal_bloom)	Eutrophication usually includes an algal bloom
+aqa-3.5.4-7.k10	3.5.4-7	.rel #isa @algal_bloom @rapid_algal_growth	An algal bloom is fast growth of algae
+aqa-3.5.4-7.k11	3.5.4-7	.quant .most (.rel #occurs @algal_bloom @water_surface)	Blooms mostly form at the surface
+aqa-3.5.4-7.k12	3.5.4-7	.quant .most (.effect (@nitrate.refine #loc @water_body) .pos (.process @algal_bloom))	More nitrate in water usually drives a bloom
+aqa-3.5.4-7.k13	3.5.4-7	.quant .most (.effect (@phosphate.refine #loc @water_body) .pos (.process @algal_bloom))	More phosphate in water usually drives a bloom
+aqa-3.5.4-7.k14	3.5.4-7	.quant .most (.effect @fertiliser_leaching .pos (.process @eutrophication))	Leaching usually feeds eutrophication
+aqa-3.5.4-7.k15	3.5.4-7	.effect @algal_bloom .neg (.phenotype @light_below)	A bloom cuts the light reaching plants underneath
+aqa-3.5.4-7.k16	3.5.4-7	.effect @light_below .pos (.process (@photosynthesis.inCtx { taxon := @submerged_plant }))	Underwater plants photosynthesise more with more light
+aqa-3.5.4-7.k17	3.5.4-7	.mediatedBy @algal_bloom .neg (.process (@photosynthesis.inCtx { taxon := @submerged_plant })) (.phenotype @light_below)	So a bloom reduces photosynthesis in underwater plants by shading them
+aqa-3.5.4-7.k18	3.5.4-7	.effect (@photosynthesis.inCtx { taxon := @submerged_plant }) .neg (.process (@organism_death.inCtx { taxon := @submerged_plant }))	Too little photosynthesis kills underwater plants
+aqa-3.5.4-7.k19	3.5.4-7	.effect @algal_bloom .pos (.process (@organism_death.inCtx { taxon := @submerged_plant }))	A bloom causes underwater plants to die
+aqa-3.5.4-7.k20	3.5.4-7	.rel #in @aquatic_decomposition @dead_aquatic_matter	The decomposition works on dead plants and algae
+aqa-3.5.4-7.k21	3.5.4-7	.rel #hasp @aquatic_decomposition @saprobiotic_bacteria	Saprobiotic bacteria do that decomposing
+aqa-3.5.4-7.k22	3.5.4-7	.quant .most (.rel #cap @saprobiotic_bacteria @aerobic_respiration)	Most saprobiotic bacteria respire aerobically
+aqa-3.5.4-7.k23	3.5.4-7	.quant .most (.rel #part @aquatic_decomposition @aerobic_respiration)	The decomposition usually involves aerobic respiration
+aqa-3.5.4-7.k24	3.5.4-7	.effect @aquatic_decomposition .neg (.amount (@dioxygen.refine #loc @water_body))	Decomposition uses up dissolved oxygen
+aqa-3.5.4-7.k25	3.5.4-7	.effect @algal_bloom .pos (.process @aquatic_decomposition)	A bloom leads to more decomposition
+aqa-3.5.4-7.k26	3.5.4-7	.effect @low_dissolved_o2 .pos (.process (@organism_death.inCtx { taxon := @actinopterygii }))	Low oxygen in water kills fish
+aqa-3.5.4-7.k27	3.5.4-7	.effect @low_dissolved_o2 .pos (.process (@organism_death.inCtx { taxon := @aerobic_organism }))	Low oxygen in water kills aerobic organisms
+aqa-3.5.4-7.k28	3.5.4-7	.rel #isa @eutrophic_water @water_body	Eutrophic water is a body of water
+aqa-3.5.4-7.k29	3.5.4-7	.quant .most (.rel #char @eutrophic_water @low_dissolved_o2)	Eutrophic water is usually short of dissolved oxygen
+aqa-3.5.4-7.k30	3.5.4-7	.quant .most (.effect @eutrophication .neg (.amount (@dioxygen.refine #loc @water_body)))	Eutrophication usually lowers dissolved oxygen
+aqa-3.5.4-7.k31	3.5.4-7	.quant .most (.effect @eutrophication .pos (.process (@organism_death.inCtx { taxon := @actinopterygii })))	Eutrophication usually kills fish
+aqa-3.5.4-7.k32	3.5.4-7	.quant .some (.effect @fertiliser_application .neg (.phenotype @species_richness))	Fertiliser can cut the number of species
+aqa-3.5.4-7.k33	3.5.4-7	.quant .some (.effect @fertiliser_application .neg (.phenotype @biodiversity))	Fertiliser can cut biodiversity
+aqa-3.5.4-7.k34	3.5.4-7	.effect (@nitrate.refine #loc @soil) .pos (.phenotype @nitrophile_growth)	More soil nitrate speeds the fast growers
+aqa-3.5.4-7.k35	3.5.4-7	.rel #hasp @fast_grower_outcompeting @nitrophile	Fast growers do the outcompeting
+aqa-3.5.4-7.k36	3.5.4-7	.effect @nitrophile_growth .pos (.process @fast_grower_outcompeting)	Faster growth pushes out other species
+aqa-3.5.4-7.k37	3.5.4-7	.effect @fast_grower_outcompeting .neg (.phenotype @species_richness)	Pushing out species lowers species richness
+aqa-3.5.4-7.k38	3.5.4-7	.quant .some (.mediatedBy @fertiliser_application .neg (.phenotype @species_richness) (.process @fast_grower_outcompeting))	Fertiliser can cut species numbers as fast growers crowd others out
+aqa-3.5.4-5.k72	3.5.4-5	.rel #provides @ammonium_formation @ammonium_uptake	The ammonium formed is what plants take up
+aqa-3.5.4-5.k73	3.5.4-5	.rel #cap @saprobiotic_bacteria @sap_enzyme_secretion	Saprobiotic bacteria release digestive enzymes
+aqa-3.5.4-5.k74	3.5.4-5	.rel #cap @saprobiotic_bacteria @extracellular_digestion	Saprobiotic bacteria digest food outside their cells
+aqa-3.5.4-5.k75	3.5.4-5	.rel #cap @saprobiotic_bacteria @sap_absorption	Saprobiotic bacteria absorb the soluble products
+aqa-3.5.4-5.k76	3.5.4-5	.quant .most (.rel #char @waterlogged_soil @anoxia)	Waterlogged soil usually lacks oxygen
+aqa-3.5.4-7.k39	3.5.4-7	.quant .most (.effect @rainfall .pos (.process @fertiliser_leaching))	More rain usually means more leaching
+aqa-3.5.4-7.k40	3.5.4-7	.quant .most (.mediatedBy @aquatic_decomposition .neg (.amount (@dioxygen.refine #loc @water_body)) (.process @aerobic_respiration))	Decomposers use up dissolved oxygen through aerobic respiration
+aqa-3.5.4-7.k41	3.5.4-7	.quant .most (.effect @eutrophication .pos (.process (@organism_death.inCtx { taxon := @aerobic_organism })))	Eutrophication usually kills aerobic organisms
+aqa-3.5.4-7.k42	3.5.4-7	.quant .most (.effect (@nitrate.refine #loc @soil) .pos (.process @fast_grower_outcompeting))	More soil nitrate usually lets fast growers crowd out others
