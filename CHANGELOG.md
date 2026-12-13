@@ -2,7 +2,7 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
-## 2026-12-13 (PR NNN, bug: a disordered GO term no longer names its step)
+## 2026-12-13 (PR 135, bug: a disordered GO term no longer names its step)
 
 - **21 skeleton steps across 15 diseases are now local phenotypes; no G3 measure moves.** DisMech grounded each with one
   GO term marked only `DYSREGULATED` (11) or `ABNORMAL` (10). Neither says which way the process moves, so the step is

@@ -718,7 +718,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request NNN (bug from PR 132 review, Opus 5.5): **a GO term DisMech marks only DYSREGULATED or ABNORMAL
+- 2026-12-13 pull request 135 (bug from PR 132 review, Opus 5.5): **a GO term DisMech marks only DYSREGULATED or ABNORMAL
   no longer names its step; no G3 measure moves.** 21 steps in 15 skeletons (11 DYSREGULATED, 10 ABNORMAL; ABNORMAL was
   read as "lowered", wrong for CF mucus plugging, airway remodelling and Alzheimer's mesenchymal drift) are now local
   phenotypes, grounding `.undirectedTerm`, the term kept as an annotation. Adrenoleukodystrophy's stated BBB link and type
