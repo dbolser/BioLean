@@ -2433,8 +2433,9 @@ Rerun (cached, so free):
 
 ## G3.17p: Parkinson's, the 6 GO-placed genes short of the bar, searched to 48 papers
 
-**Genes 14 to 16 of 39 (35.9 to 41.0 percent): RIT2 and APOE join.** Symptoms (19 of 58, 32.8 percent) stay
-Parkinson's lowest share; steps (20 of 38) and treatments (18 of 27) are unchanged.
+**Genes 14 to 16 of 39 (35.9 to 41.0 percent): RIT2 and APOE join.** Parkinson's lowest share moves 35.9 to 36.2
+percent: symptoms (21 of 58 since G3.13e, PR 141) are lowest again. Steps (21 of 38) and treatments (18 of 27) are
+unchanged.
 
 **Search (2026-12-13), pending route as G3.17f:** Haiku 5.5 subagents wrote the queries, read up to 48 papers a link
 and checked the quotes (4 rounds, 40 Haiku calls). The 4 links whose target text PR 136's review corrected (GAK,
@@ -2460,7 +2461,7 @@ to 47 papers a link, so no link reached 48. 25 quotes, all found in their papers
   sound refutations weigh against six supports from reviews and in-vitro work. GPNMB's two papers say the
   opposite of its GO placement (IEA and TAS, positive regulation of ERK1/2). No gene is dropped: each paper speaks to
   its step, even if only against it or only weakly. No person has checked the marks.
-- **Chains:** unchanged (180 gene chains, 125 step chains; a chain is rendered whatever its evidence).
+- **Chains:** unchanged (180 gene chains, 128 step chains; a chain is rendered whatever its evidence).
 
 Rerun (cached, so free):
 
