@@ -1,0 +1,13 @@
+board	spec_id	dropped
+AQA	3.7.1-6	Duplicate monohybrid, codominance, dihybrid, epistasis and sex-linkage facts from the other draft; merged the two multiple-allele facts; merged the autosomal linkage and crossing-over facts to stay within 8 and drop the gene-distance detail.
+AQA	3.7.1-8	Draft A fact 1 is covered by the test and expected-number facts; repeated null hypothesis, formula and degrees-of-freedom facts; Draft B's claim that a significant result suggests linkage or epistasis goes past what the row asks.
+AQA	3.7.2-3	Repeated gene pool and allele frequency definitions; the three Hardy-Weinberg facts belong to the neighbouring Hardy-Weinberg row.
+AQA	3.7.3-4	Repeated versions of each selection type from the other draft.
+AQA	3.7.3-7	Repeated definitions of speciation, allopatric and sympatric speciation from Draft A; Draft B fact 3 reworded to name allopatric speciation so it stands alone.
+AQA	3.7.3-8	Repeated drift definition and small-population facts; bottleneck and founder effect belong to a neighbouring topic.
+AQA	3.7.3-9	The two drafts match point for point; kept one version of each.
+AQA	3.7.3-10	Repeated chance-event, large-population and loss-or-fixation facts; Draft A's summary fact repeats the others.
+AQA	3.7.3-11	Draft A's survival, allele-frequency, isolation, divergence and new-species facts repeat Draft B's; its selection-pressure point was split out as its own fact.
+AQA	3.7.3-12	Repeated mutation, divergence and speciation facts; merged the two repeated-speciation facts; DNA and protein similarity between related species belongs to a neighbouring topic.
+AQA	3.7.4-6	Draft A's facts repeat Draft B's; the moss-grass-shrub sequence is example detail covered by the general colonisation fact.
+AQA	3.7.4-10	Repeated definitions of human demand, sustainability and conservation; managing succession by grazing or coppicing belongs to the neighbouring succession row; the second conflict-balancing fact repeats the compromise fact.

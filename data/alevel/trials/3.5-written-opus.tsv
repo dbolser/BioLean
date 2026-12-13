@@ -1,0 +1,31 @@
+board	spec_id	fact_id	fact	origin	model	prompt_version	cost_usd
+AQA	3.5.1-4	F1	A limiting factor is the factor in shortest supply, which limits the rate of a process even when other factors are increased.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.5.1-4	F2	Light intensity can limit the rate of photosynthesis because light supplies the energy for the light-dependent reaction.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.1-4	F3	Carbon dioxide concentration can limit the rate of photosynthesis because carbon dioxide is fixed by rubisco in the light-independent reaction.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.1-4	F4	Temperature can limit the rate of photosynthesis because it affects the activity of enzymes such as rubisco in the light-independent reaction.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.1-4	F5	On a graph of photosynthesis rate against one factor, the rate rises then levels off where another factor becomes limiting.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.1-4	F6	Above an optimum temperature, the rate of photosynthesis falls because enzymes such as rubisco denature.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-3	F1	Saprobionts, such as many bacteria and fungi, feed on dead organic matter and the waste of organisms.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.5.4-3	F2	Saprobionts secrete enzymes onto dead organic matter and absorb the soluble products of this extracellular digestion.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-3	F3	Decomposition by saprobionts releases inorganic ions, such as ammonium and phosphate ions, from organic compounds into the soil.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-3	F4	By releasing nutrients from dead material, saprobionts recycle nitrogen and phosphorus so that plants can take them up again.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-4	F1	Mycorrhizae are mutualistic associations between fungi and the roots of plants.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.5.4-4	F2	The fungal hyphae of mycorrhizae spread through the soil and greatly increase the surface area for absorbing water and mineral ions.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-4	F3	Mycorrhizal fungi take up water and inorganic ions, such as phosphate ions, and pass them to the plant roots.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-4	F4	Mycorrhizal fungi hold water and ions around the roots, which helps plants resist drought and take up scarce ions.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-4	F5	In return for water and ions, the plant supplies the mycorrhizal fungus with organic compounds such as sugars.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-5	F1	In nitrogen fixation, nitrogen-fixing bacteria reduce nitrogen gas from the air to ammonia, which plants can then use.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.5.4-5	F2	Some nitrogen-fixing bacteria live free in the soil and others live in root nodules of leguminous plants in a mutualistic relationship.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-5	F3	In ammonification, saprobiotic bacteria and fungi break down nitrogen-containing compounds in dead organisms and wastes, releasing ammonia that forms ammonium ions.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-5	F4	Saprobiotic bacteria feed by secreting enzymes onto dead matter and absorbing the soluble products of extracellular digestion.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-5	F5	In nitrification, nitrifying bacteria oxidise ammonium ions to nitrite ions and then nitrite ions to nitrate ions, which plants absorb.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-5	F6	Nitrification needs oxygen, so it occurs in well-aerated soils.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-5	F7	In denitrification, denitrifying bacteria convert nitrate ions into nitrogen gas, which returns to the atmosphere.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-5	F8	Denitrification occurs under anaerobic conditions, such as in waterlogged soils, and reduces the nitrate available to plants.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-7	F1	Leaching is the washing of soluble nutrients, such as nitrate ions, out of soil by rainwater into rivers and lakes.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.5.4-7	F2	Fertiliser applied in excess or just before heavy rain is more likely to be leached than taken up by crops.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-7	F3	In eutrophication, raised nitrate or phosphate concentrations in water cause rapid growth of algae at the surface, an algal bloom.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-7	F4	An algal bloom blocks light from reaching plants lower in the water, so those plants die.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-7	F5	Saprobiotic bacteria decomposing dead plants and algae respire aerobically and use up oxygen dissolved in the water.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-7	F6	Low dissolved oxygen in eutrophic water kills fish and other aerobic organisms.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.5.4-7	F7	Fertiliser use can reduce species diversity, because species that grow fast with high nitrate levels outcompete other species.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0

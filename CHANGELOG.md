@@ -23,6 +23,16 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   Fabry, alpha-mannosidosis, achondroplasia, Rett, adrenoleukodystrophy, cystinosis, Friedreich ataxia. Still 21 small
   diseases have checklists; now all 21 are complete. Cholera's G3.3 skeleton stays built.
 
+## 2026-12-13 (G1.13d, G1.13e, G1.13g: required facts for sections 3.4, 3.5 and 3.7)
+
+- **G1 67.1 to 64.8 percent (202 to 195 of 301): 27 more heading rows judged against fixed facts.** The merge route
+  (D16) wrote 166 facts for 3.4, 3.5 and 3.7 (6.1 a row). An independent Opus reader flagged 3 of 167: why farmers
+  fertilise is off a row about fertiliser's harm, "mRNA has no hydrogen bonds between its bases" is too absolute, and
+  one fact was a fragment left by the copy test; all fixed. Haiku's controls pass on all 27 rows. Every plain row
+  in 3.4, 3.5 and 3.7 stays whole; 7 heading rows (mRNA and tRNA structure, meiosis, natural selection, gene pool, variation) the judge had
+  passed on content it chose itself now fall short. Claims state 25 of 136 facts on the 22 new pinned rows with claims; 3.5's state none.
+  Next: claims written to the facts (G1.13k). `docs/g1-judge.md`, "Sections 3.4, 3.5 and 3.7".
+
 ## 2026-12-13 (G1.13b and G1.13c: required facts for sections 3.2 and 3.3)
 
 - **G1 69.8 to 67.1 percent (210 to 202 of 301): pinning the content of 41 heading rows makes the measure honest.**

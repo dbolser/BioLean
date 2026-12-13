@@ -330,3 +330,169 @@ AQA	3.3.4.2-4	F2	Ringing experiments leave the xylem intact, so they show that s
 AQA	3.3.4.2-4	F3	Radioactive tracer studies show labelled sugars moving from leaves to sinks through the phloem, consistent with mass flow from source to sink.
 AQA	3.3.4.2-4	F4	The concentration of sucrose is higher in the phloem near a source than near a sink, which supports the mass flow hypothesis.
 AQA	3.3.4.2-4	F5	Different solutes in the phloem can move at different speeds and in different directions at the same time, which mass flow alone does not explain.
+AQA	3.4.2-2	F1	Messenger RNA is a single, linear polynucleotide strand of RNA nucleotides containing ribose and the bases adenine, uracil, cytosine and guanine.
+AQA	3.4.2-2	F2	Messenger RNA is a linear strand, not folded into a fixed shape held by base pairing as transfer RNA is.
+AQA	3.4.2-2	F3	Messenger RNA carries a sequence of codons, each of three bases, complementary to the template strand of a gene.
+AQA	3.4.2-2	F4	Transfer RNA is a single polynucleotide strand of RNA folded into a clover-leaf shape, held by hydrogen bonds between paired bases.
+AQA	3.4.2-2	F5	Each transfer RNA molecule has an anticodon of three bases that pairs with a complementary codon on messenger RNA.
+AQA	3.4.2-2	F6	Each transfer RNA molecule has a binding site at one end where one specific amino acid attaches.
+AQA	3.4.2-2	F7	Transfer RNA molecules are much shorter than messenger RNA molecules.
+AQA	3.4.2-7	F1	The genetic code is a triplet code: each group of three bases on messenger RNA, called a codon, codes for one amino acid or a stop signal.
+AQA	3.4.2-7	F2	Messenger RNA is complementary to the template strand of DNA, with uracil in RNA pairing with adenine in DNA in place of thymine.
+AQA	3.4.2-7	F3	The coding strand of DNA has the same base sequence as the messenger RNA, except that thymine in DNA appears as uracil in RNA.
+AQA	3.4.2-7	F4	The genetic code is non-overlapping: messenger RNA is read in one direction from a start codon, and each base belongs to only one codon.
+AQA	3.4.2-7	F5	The genetic code is degenerate: most amino acids are coded for by more than one codon, but each codon codes for only one amino acid.
+AQA	3.4.2-7	F6	Stop codons do not code for an amino acid and end translation of the polypeptide.
+AQA	3.4.2-7	F7	A genetic code table gives the amino acid for each messenger RNA codon, so the codons read in order give the order of amino acids in the polypeptide.
+AQA	3.4.2-7	F8	A transfer RNA anticodon is complementary to the messenger RNA codon, so a genetic code table of messenger RNA codons is read using the codon, not the anticodon.
+AQA	3.4.3-5	F1	Before meiosis, the DNA replicates, so each chromosome consists of two identical sister chromatids joined at a centromere.
+AQA	3.4.3-5	F2	In meiosis I, homologous chromosomes pair up and are then separated, so each of the two cells formed gets one chromosome of each homologous pair.
+AQA	3.4.3-5	F3	After meiosis I, each cell is haploid but each chromosome still consists of two sister chromatids.
+AQA	3.4.3-5	F4	Crossing over in prophase I swaps sections between non-sister chromatids, so chromatids after meiosis I may carry sections from both homologous chromosomes.
+AQA	3.4.3-5	F5	In meiosis II, the centromeres divide and the sister chromatids of each chromosome separate into different cells, each chromatid becoming a single chromosome.
+AQA	3.4.3-5	F6	Meiosis of one diploid cell produces four haploid cells, each with one single-chromatid chromosome from each homologous pair.
+AQA	3.4.3-5	F7	Crossing over and independent segregation in meiosis I mean the four cells produced by meiosis differ from one another in their alleles.
+AQA	3.4.3-6	F1	Mitosis involves one nuclear division and produces two daughter cells, whereas meiosis involves two nuclear divisions and produces four daughter cells.
+AQA	3.4.3-6	F2	Mitosis produces cells with the same number of chromosomes as the parent cell, whereas meiosis halves the chromosome number, producing haploid cells.
+AQA	3.4.3-6	F3	Mitosis produces daughter cells that are genetically identical to each other and to the parent cell.
+AQA	3.4.3-6	F4	Meiosis produces daughter cells that are not genetically identical: each differs from the others and from the parent cell.
+AQA	3.4.3-6	F5	Crossing over between homologous chromosomes and independent segregation of homologous chromosomes in meiosis create genetic variation among the daughter cells.
+AQA	3.4.3-7	F1	Meiosis halves the chromosome number, turning a diploid cell into haploid cells.
+AQA	3.4.3-7	F2	In any life cycle, meiosis occurs at the point where a diploid stage gives rise to a haploid stage.
+AQA	3.4.3-7	F3	Fertilisation doubles the chromosome number, turning haploid gametes into a diploid zygote.
+AQA	3.4.3-7	F4	Mitosis keeps the chromosome number the same, so it can occur in both haploid and diploid stages of a life cycle.
+AQA	3.4.3-7	F5	In animals, meiosis occurs when gametes form, but in plants and many fungi and algae meiosis may form haploid spores that grow by mitosis before gametes form.
+AQA	3.4.3-8	F1	Gametes are haploid cells produced by meiosis, and gametes from one parent differ genetically because of crossing over and independent segregation in meiosis.
+AQA	3.4.3-8	F2	Fertilisation is random: any male gamete can fuse with any female gamete.
+AQA	3.4.3-8	F3	At fertilisation, two haploid gametes fuse to form a diploid zygote, with one set of chromosomes from each parent.
+AQA	3.4.3-8	F4	Random fusion of gametes produces new combinations of alleles, so offspring differ genetically from each other and from their parents.
+AQA	3.4.3-8	F5	Random fusion of gametes adds to the genetic variation already produced by crossing over and independent segregation in meiosis.
+AQA	3.4.4-3	F1	Individuals in a population vary, and some of this variation is caused by different alleles that arise by random mutation.
+AQA	3.4.4-3	F2	Selection pressures such as predation, disease and competition make some phenotypes better suited to the environment than others.
+AQA	3.4.4-3	F3	Individuals with alleles giving an advantageous phenotype are more likely to survive and reproduce; this is natural selection.
+AQA	3.4.4-3	F4	Individuals that survive and reproduce pass on their advantageous alleles to their offspring.
+AQA	3.4.4-3	F5	Over many generations, natural selection increases the frequency of advantageous alleles in the population and decreases the frequency of other alleles.
+AQA	3.4.4-3	F6	Evolution is a change in allele frequencies in a population over time.
+AQA	3.4.4-8	F1	Directional selection favours individuals with a phenotype at one extreme of the range, so the mean of the population shifts towards that extreme.
+AQA	3.4.4-8	F2	Directional selection occurs when the environment changes, so that an extreme phenotype becomes better suited than the previous average.
+AQA	3.4.4-8	F3	In a bacterial population, a random mutation can produce an allele for antibiotic resistance; when antibiotic is used, resistant bacteria survive while non-resistant bacteria die.
+AQA	3.4.4-8	F4	Antibiotic-resistant bacteria reproduce and pass the resistance allele to offspring, so the frequency of the resistance allele in the population increases over generations.
+AQA	3.4.4-8	F5	Stabilising selection favours individuals with a phenotype near the mean and selects against both extremes, so the mean stays the same and the range narrows.
+AQA	3.4.4-8	F6	Stabilising selection occurs when the environment stays the same, and it reduces variation in the population.
+AQA	3.4.4-8	F7	Human babies of very low or very high birth weight have higher death rates than babies of average birth weight, so birth weight is under stabilising selection.
+AQA	3.4.4-10	F1	Individuals in a population vary in phenotype because of differences in their alleles, which arise from mutation.
+AQA	3.4.4-10	F2	A change in the environment or a new selection pressure, such as a predator, disease or toxin, makes some phenotypes better suited than others.
+AQA	3.4.4-10	F3	Individuals with a phenotype better suited to the environment are more likely to survive, reproduce and pass on their alleles to offspring.
+AQA	3.4.4-10	F4	Over many generations, the frequency of alleles giving the advantageous phenotype rises, so the population changes in the characteristic the selection pressure acts on.
+AQA	3.4.4-10	F5	Directional selection shifts the mean phenotype of a population towards one extreme, whereas stabilising selection keeps the mean phenotype and reduces the range.
+AQA	3.4.5-5	F1	Closely related species share a more recent common ancestor, so they have more similar DNA base sequences and more similar proteins than distantly related species.
+AQA	3.4.5-5	F2	Genome sequencing finds the order of bases in an organism's DNA, so the base sequences of different species can be compared directly.
+AQA	3.4.5-5	F3	The fewer differences between the DNA base sequences of two species, the more closely related the species are.
+AQA	3.4.5-5	F4	The amino acid sequences of the same protein in different species can be compared; fewer differences show a closer evolutionary relationship.
+AQA	3.4.5-5	F5	In immunological comparison, antibodies raised against a protein from one species are mixed with the same protein from another species.
+AQA	3.4.5-5	F6	The more closely related two species are, the more similar their proteins, so the more antibody binds and the more precipitate forms.
+AQA	3.4.5-5	F7	Evidence from gene sequencing and immunology has led to some organisms being reclassified, correcting classifications based only on observable features.
+AQA	3.5.1-4	F1	A limiting factor is the factor in shortest supply; raising it increases the rate of photosynthesis until another factor becomes limiting.
+AQA	3.5.1-4	F2	Light intensity can limit the rate of photosynthesis, because the light-dependent reaction needs light energy to make ATP and reduced NADP.
+AQA	3.5.1-4	F3	Carbon dioxide concentration can limit the rate of photosynthesis because carbon dioxide is fixed by rubisco in the light-independent reaction.
+AQA	3.5.1-4	F4	Temperature can limit the rate of photosynthesis because it affects the activity of enzymes such as rubisco in the light-independent reaction.
+AQA	3.5.1-4	F5	Above an optimum temperature, the rate of photosynthesis falls because enzymes such as rubisco denature.
+AQA	3.5.1-4	F6	On a graph of photosynthesis rate against one factor, the rate rises then levels off where a different factor becomes limiting.
+AQA	3.5.4-3	F1	Saprobionts are microorganisms, mainly fungi and bacteria, that feed on dead plant and animal remains and on waste such as faeces.
+AQA	3.5.4-3	F2	Saprobionts secrete enzymes onto dead organic matter and absorb the soluble products of this extracellular digestion.
+AQA	3.5.4-3	F3	Decomposition by saprobionts releases inorganic ions, such as ammonium and phosphate ions, from organic compounds into the soil.
+AQA	3.5.4-3	F4	By releasing nutrients from dead material, saprobionts recycle nitrogen and phosphorus so that plants can take them up again.
+AQA	3.5.4-4	F1	Mycorrhizae are mutualistic associations between fungi and the roots of plants, in which fungal hyphae grow in and around the root.
+AQA	3.5.4-4	F2	The fungal hyphae of mycorrhizae spread through the soil and greatly increase the surface area for absorbing water and mineral ions.
+AQA	3.5.4-4	F3	Mycorrhizal fungi take up water and inorganic ions, such as phosphate ions, from soil beyond the roots and pass them to the plant.
+AQA	3.5.4-4	F4	Mycorrhizal fungi hold water and ions around the roots, which helps plants resist drought and take up scarce ions.
+AQA	3.5.4-4	F5	In return for water and ions, the plant supplies the mycorrhizal fungus with organic compounds such as sugars.
+AQA	3.5.4-5	F1	In nitrogen fixation, nitrogen-fixing bacteria reduce nitrogen gas from the air to ammonia, which forms ammonium ions that plants can use.
+AQA	3.5.4-5	F2	Some nitrogen-fixing bacteria live free in the soil and others live in root nodules of leguminous plants in a mutualistic relationship.
+AQA	3.5.4-5	F3	Saprobiotic bacteria feed by secreting enzymes onto dead matter and absorbing the soluble products of extracellular digestion.
+AQA	3.5.4-5	F4	In ammonification, saprobionts break down nitrogen-containing compounds such as proteins and urea in dead organisms and wastes, releasing ammonia that forms ammonium ions.
+AQA	3.5.4-5	F5	In nitrification, nitrifying bacteria oxidise ammonium ions to nitrite ions and then nitrite ions to nitrate ions, which plants absorb.
+AQA	3.5.4-5	F6	Nitrification needs oxygen, so it occurs in well-aerated soils.
+AQA	3.5.4-5	F7	In denitrification, denitrifying bacteria convert nitrate ions into nitrogen gas, which returns to the atmosphere.
+AQA	3.5.4-5	F8	Denitrification occurs under anaerobic conditions, such as in waterlogged soils, and reduces the nitrate available to plants.
+AQA	3.5.4-7	F1	Leaching is the washing of soluble fertiliser ions, such as nitrate, out of soil by rainwater into rivers and lakes.
+AQA	3.5.4-7	F2	In eutrophication, raised nitrate or phosphate concentrations in water cause rapid growth of algae at the surface, an algal bloom.
+AQA	3.5.4-7	F3	An algal bloom blocks light from reaching plants lower in the water, so those plants cannot photosynthesise and die.
+AQA	3.5.4-7	F4	Saprobiotic bacteria decomposing dead plants and algae respire aerobically and use up oxygen dissolved in the water.
+AQA	3.5.4-7	F5	Low dissolved oxygen in eutrophic water kills fish and other aerobic organisms.
+AQA	3.5.4-7	F6	Fertiliser use can reduce species diversity, because species that grow fast with high nitrate levels outcompete other species.
+AQA	3.7.1-6	F1	A genetic diagram labels the parental phenotypes and genotypes, the gametes, the offspring genotypes and the offspring phenotypes, with the key to the allele symbols.
+AQA	3.7.1-6	F2	In a monohybrid cross between two heterozygotes with complete dominance, the offspring show a 3 dominant to 1 recessive phenotype ratio.
+AQA	3.7.1-6	F3	Codominant alleles are both expressed in a heterozygote, so a cross between two heterozygotes gives a 1:2:1 ratio of phenotypes.
+AQA	3.7.1-6	F4	A dihybrid cross between two individuals heterozygous for two unlinked genes gives a 9:3:3:1 phenotypic ratio, because the alleles of the two genes are inherited independently.
+AQA	3.7.1-6	F5	Epistasis is an interaction in which an allele of one gene masks or changes the expression of another gene, altering the expected dihybrid ratio, for example to 9:3:4.
+AQA	3.7.1-6	F6	A gene with multiple alleles has three or more alleles, but each individual carries only two, which can show a dominance order or codominance, as in ABO blood groups.
+AQA	3.7.1-6	F7	Sex-linked genes are carried on the X chromosome, so males, with one X chromosome, show a recessive X-linked phenotype more often than females.
+AQA	3.7.1-6	F8	Two genes on the same autosome are linked and tend to be inherited together, so offspring show mostly parental combinations, with few recombinants formed by crossing over.
+AQA	3.7.1-8	F1	The chi-squared test compares observed numbers of offspring in each phenotype with the numbers expected from a predicted genetic ratio.
+AQA	3.7.1-8	F2	The expected number in each phenotype class is found by multiplying the total number of offspring by that class's share of the expected ratio.
+AQA	3.7.1-8	F3	The null hypothesis of a chi-squared test is that there is no significant difference between the observed and expected numbers, so any difference is due to chance.
+AQA	3.7.1-8	F4	Chi-squared is calculated as the sum, over all phenotype classes, of the squared difference between observed and expected numbers divided by the expected number.
+AQA	3.7.1-8	F5	The degrees of freedom in a chi-squared test of a genetic cross equal the number of phenotype classes minus one.
+AQA	3.7.1-8	F6	The calculated chi-squared value is compared with a critical value from a table at the 0.05 probability level for the appropriate degrees of freedom.
+AQA	3.7.1-8	F7	If the calculated chi-squared value is below the critical value, the difference between observed and expected numbers is not significant and the null hypothesis is accepted.
+AQA	3.7.1-8	F8	If the chi-squared value is above the critical value at the 5% level, the difference is significant, so chance alone does not explain it and the null hypothesis is rejected.
+AQA	3.7.2-3	F1	A gene pool is all the alleles of all the genes present in a population at a given time.
+AQA	3.7.2-3	F2	Allele frequency is the number of copies of one allele in a population divided by the total number of copies of all alleles of that gene.
+AQA	3.7.2-3	F3	Allele frequencies of one gene add up to 1 in a population, and the frequency can be given as a decimal or a percentage.
+AQA	3.7.2-3	F4	Allele frequencies in a gene pool can change from generation to generation, which is evolution.
+AQA	3.7.3-4	F1	Stabilising selection favours individuals with phenotypes near the mean and acts against both extremes, so the mean stays the same and variation falls.
+AQA	3.7.3-4	F2	Stabilising selection happens when the environment is stable, as with human birth mass, where very light and very heavy babies are less likely to survive.
+AQA	3.7.3-4	F3	Directional selection favours individuals with a phenotype at one extreme of the range, so the mean phenotype of the population shifts in that direction.
+AQA	3.7.3-4	F4	Directional selection happens when the environment changes, as when antibiotic use favours resistant bacteria.
+AQA	3.7.3-4	F5	Disruptive selection favours both extreme phenotypes and acts against intermediates, so the population can split into two groups with different phenotypes.
+AQA	3.7.3-4	F6	Disruptive selection operates when the environment has two different conditions or niches, and the population may diverge towards speciation.
+AQA	3.7.3-7	F1	Speciation is the formation of a new species, which happens when populations become reproductively isolated so that their gene pools can no longer mix.
+AQA	3.7.3-7	F2	In allopatric speciation, a population is split by a geographical barrier, such as a river or mountain range, so the separated populations cannot interbreed.
+AQA	3.7.3-7	F3	In allopatric speciation, the separated populations meet different selection pressures, mutations and genetic drift, so their allele frequencies change in different ways.
+AQA	3.7.3-7	F4	Allopatric speciation is complete when the two populations have become so different that they can no longer interbreed to produce fertile offspring, even if they meet again.
+AQA	3.7.3-7	F5	In sympatric speciation, a new species forms within the same area as the parent population, without a geographical barrier.
+AQA	3.7.3-7	F6	Sympatric speciation arises from reproductive isolation by mutation, such as polyploidy, or by differences in courtship behaviour, breeding season or body shape that prevent mating.
+AQA	3.7.3-8	F1	Genetic drift is a random change in allele frequency in a population from one generation to the next, caused by chance in which individuals survive and reproduce.
+AQA	3.7.3-8	F2	Genetic drift has a larger effect on allele frequency in a small population than in a large one, because chance events change a larger proportion of its alleles.
+AQA	3.7.3-8	F3	In a small population, genetic drift can cause an allele to be lost or to become the only allele of its gene, which reduces genetic diversity.
+AQA	3.7.3-8	F4	Genetic drift changes allele frequency without regard to whether an allele gives an advantage, unlike natural selection.
+AQA	3.7.3-8	F5	In a small population, genetic drift can outweigh natural selection, so an allele that gives no advantage can become common.
+AQA	3.7.3-9	F1	Members of one population can differ in phenotype because they carry different alleles of genes, which is genetic variation.
+AQA	3.7.3-9	F2	Mutation produces new alleles, which add to the genetic variation of a population.
+AQA	3.7.3-9	F3	Meiosis produces genetically different gametes by independent segregation of homologous chromosomes and by crossing over between them.
+AQA	3.7.3-9	F4	Random fertilisation, in which any male gamete may fuse with any female gamete, produces new combinations of alleles in offspring.
+AQA	3.7.3-9	F5	Environmental factors such as diet, light or temperature affect how genes are expressed, so individuals with the same genotype can have different phenotypes.
+AQA	3.7.3-9	F6	Characteristics controlled by many genes and affected by the environment show continuous variation across a wide range of phenotypes.
+AQA	3.7.3-10	F1	Genetic drift is a random change in allele frequency caused by chance in which individuals survive, reproduce and pass on their alleles.
+AQA	3.7.3-10	F2	In a small population, few individuals breed, so the alleles passed on are a small random sample of those in the gene pool.
+AQA	3.7.3-10	F3	In a small population, each individual carries a large proportion of the alleles, so the chance death or failure to reproduce of a few individuals changes allele frequencies greatly.
+AQA	3.7.3-10	F4	In a large population, chance gains and losses of an allele in different individuals tend to cancel out, so allele frequencies change little from genetic drift.
+AQA	3.7.3-10	F5	In a small population, an allele can be lost or fixed within a few generations by chance, whereas in a large population the allele would usually persist.
+AQA	3.7.3-10	F6	In a large population, natural selection has a greater effect on allele frequency than genetic drift, whereas in a small population genetic drift can outweigh selection.
+AQA	3.7.3-11	F1	Members of a population vary in phenotype because of mutation, meiosis, random fertilisation and the effects of the environment.
+AQA	3.7.3-11	F2	A change in the environment creates a selection pressure that favours individuals with phenotypes suited to the new conditions.
+AQA	3.7.3-11	F3	Individuals with alleles that give a phenotype suited to the environment are more likely to survive, reproduce and pass those alleles to their offspring.
+AQA	3.7.3-11	F4	Over many generations, natural selection raises the frequency of advantageous alleles and the phenotypes they produce in a population.
+AQA	3.7.3-11	F5	Reproductive isolation, by a geographical barrier or by a mutation or behaviour change that prevents mating, stops gene flow between two populations of a species.
+AQA	3.7.3-11	F6	Isolated populations face different selection pressures and undergo different mutations and genetic drift, so their allele frequencies and phenotypes change in different ways.
+AQA	3.7.3-11	F7	A new species has formed when two isolated populations have become so different that their members can no longer interbreed to produce fertile offspring.
+AQA	3.7.3-12	F1	Evolution is a change in the allele frequencies of a population over time.
+AQA	3.7.3-12	F2	Mutation creates new alleles, which provide the genetic variation on which natural selection and genetic drift act.
+AQA	3.7.3-12	F3	Natural selection acts on genetic variation in a population over many generations, so allele frequencies change and populations become better adapted to their environment.
+AQA	3.7.3-12	F4	Different environments exert different selection pressures, so populations in each environment become adapted to their own conditions and diverge from each other.
+AQA	3.7.3-12	F5	Speciation happens when populations become reproductively isolated and their allele frequencies change in different ways until they can no longer interbreed to produce fertile offspring.
+AQA	3.7.3-12	F6	Repeated speciation from common ancestors over millions of years, in many different environments, has produced the wide variety of species alive today.
+AQA	3.7.4-6	F1	Succession is the change over time in the species that make up a community in an area.
+AQA	3.7.4-6	F2	Primary succession begins on newly exposed ground with no soil, such as bare rock or sand dunes.
+AQA	3.7.4-6	F3	Pioneer species, such as lichens, colonise bare ground first; they are adapted to harsh conditions such as lack of water, few nutrients and extreme temperatures.
+AQA	3.7.4-6	F4	When pioneer species die and decompose, they form a thin soil containing humus, which holds water and nutrients.
+AQA	3.7.4-6	F5	Each community changes the abiotic conditions, making them less hostile, so new species can colonise and may outcompete the species already there.
+AQA	3.7.4-6	F6	As succession proceeds, biodiversity, biomass and soil depth generally increase.
+AQA	3.7.4-6	F7	Succession ends in a climax community, a stable community of species, such as woodland, that stays the same unless conditions change.
+AQA	3.7.4-10	F1	Humans demand natural resources such as food, timber, fuel and water, and meeting those demands can damage ecosystems and reduce biodiversity.
+AQA	3.7.4-10	F2	Overexploitation of a natural resource, such as overfishing or clearing forests, reduces populations and biodiversity and can make the resource run out.
+AQA	3.7.4-10	F3	A natural resource is used sustainably when it is taken no faster than it is replaced, so it remains available for future generations.
+AQA	3.7.4-10	F4	Conservation is the management of ecosystems and their species to keep biodiversity and natural resources while allowing some human use.
+AQA	3.7.4-10	F5	Sustainable practices, such as fishing quotas, minimum net mesh sizes and replanting after felling, let humans use resources while keeping populations of the harvested species stable.
+AQA	3.7.4-10	F6	Balancing demand and conservation involves compromise between economic and social needs, such as jobs and food, and the ecological need to protect species and habitats.

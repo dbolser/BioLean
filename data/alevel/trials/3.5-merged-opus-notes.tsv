@@ -1,0 +1,6 @@
+board	spec_id	dropped
+AQA	3.5.1-4	Dropped Draft A fact 4 (water and mineral ions): not usually treated as limiting factors at this row and partly belongs to other topics. Merged the two limiting-factor definitions and the two graph facts; merged temperature facts from A into B's split form.
+AQA	3.5.4-3	Dropped Draft A fact 4 (respiration releasing carbon dioxide): belongs to the carbon cycle, not this row. Dropped duplicate definitions and ion-release facts from the other draft; A fact 3 listed nitrate, which saprobionts do not release directly.
+AQA	3.5.4-4	Merged the two definitions, the two surface-area facts and the two ion-transfer facts; dropped Draft A fact 4 as a repeat of B fact 5 plus the ion-transfer fact.
+AQA	3.5.4-5	Dropped Draft A fact 5 (plants use nitrate to make amino acids and nucleotides): plant use is not a bacterial process and is covered elsewhere. Dropped repeats between the drafts.
+AQA	3.5.4-7	Dropped Draft A fact 6 (naming eutrophication): points back with 'this process' and the name is now in the algal bloom fact. Dropped Draft B fact 2 (timing of fertiliser application): farm practice beyond the row. Merged repeated leaching, bloom, light and oxygen facts.
