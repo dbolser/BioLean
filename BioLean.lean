@@ -7,3 +7,4 @@ import BioLean.Context
 import BioLean.Evidence
 import BioLean.Derivation
 import BioLean.Rivalry
+import BioLean.ProteinForm
