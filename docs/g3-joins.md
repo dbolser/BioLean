@@ -2630,3 +2630,71 @@ Rerun (cached, so free), for `S` in `friedreich_ataxia`, `adrenoleukodystrophy` 
     uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/$M/JoinStatements.lean \
         BioLean/Lib/Diseases/$M/Joins.lean
     uv run python scripts/coverage/g3.py --disease $S
+
+## G3.15f: Gaucher disease, genes and treatments
+
+**Gaucher disease's lowest share 0 to 4.8 percent; symptoms (7 of 147) now set it.** GBA1 joins (gene 1 of 1), and
+the two substrate reduction drugs join (treatments 0 to 2 of 5). The three enzyme replacement drugs do not: no sound
+quote in 24 papers each. Steps stay 13 of 21. Registered as G3.15e (links file, `JoinEntities.lean` with the five
+drugs, `GaucherDisease.Joins` in `lakefile.toml` and `lean_models.json`). Skeleton steps as main's after PR 142.
+
+**The links** (`"need": 1`):
+
+| link | step | claim | basis |
+|---|---|---|---|
+| GBA1 | 3, impaired sphingolipid catabolism (GO:0030149) | raises | `gene_steps.py links`: curated GO glucosylceramide catabolic process (GO:0006680; IBA, IDA, IMP), sign from GO |
+| imiglucerase, velaglucerase alfa, taliglucerase alfa | 2, glucocerebrosidase deficiency (term GO:0004348, glucosylceramidase activity, read DECREASED) | raises the activity | ChEMBL: glucocerebroside hydrolytic enzyme |
+| eliglustat, miglustat | 17, increased glucosylceramide synthesis | lowers | ChEMBL: ceramide glucosyltransferase inhibitor |
+
+- *GBA1's step.* The `basis` reads right: GBA1's enzyme breaks down glucosylceramide, a sphingolipid. Step 2 (the
+  enzyme's own activity) would be narrower, but `gene_steps.tsv` places genes by GO process only, so it offers steps 3,
+  9 and 14, and the rule takes the process step 3. The generated meaning was made specific (hydrolysis of
+  glucosylceramide or glucosylsphingosine; loss lowering that breakdown; a variant or association alone is not the link).
+- *Treatments by their own mechanism.* Enzyme replacement supplies glucocerebrosidase, so it sits on the step whose
+  term is that activity (`.pos (.activity ...)`). Substrate reduction blocks glucosylceramide synthase, so it lowers
+  step 17, the narrowest step that names glucosylceramide being made (`.neg (.phenotype ...)`). Each target text says
+  the signed claim ("raises glucosylceramidase activity", "lowers increased glucosylceramide synthesis");
+  `tests/test_disease_joins.py` now checks Gaucher with the other two small diseases.
+
+**Search (2026-12-13), pending route.** Haiku queries, extraction and checker (subagents), 12 papers a link; the three
+enzyme replacement links read on to 24 (`--keep-earlier`). Opus rechecked every Haiku-sound quote and kept all 11.
+No quote refutes any link.
+
+| link | papers read | quotes | Haiku sound | Opus kept |
+|---|---|---|---|---|
+| GBA1 | 7 (GO seed papers) | 4 | 1 | 1 paper (GBA1 silencing blocked glucosylceramide degradation, PMID 19279011) |
+| eliglustat | 12 | 8 | 5 | 5 papers |
+| miglustat | 12 | 9 | 5 | 5 papers |
+| imiglucerase | 24 | 2 | 0 | 0 |
+| velaglucerase alfa | 24 | 6 | 0 | 0 |
+| taliglucerase alfa | 24 | 5 | 0 | 0 |
+
+- **Enzyme replacement quotes say what the drug is, not what it does.** The 13 quotes are product descriptions ("a
+  native human β-glucocerebrosidase preparation", "produced in genetically modified carrot cells"), clinical outcomes
+  (Lyso-Gb1 falling) or assay comparisons. Haiku turned each down as not stating that the drug raises GCase activity.
+  Two came close: taliglucerase's mannose residues "enable uptake by Gaucher cells" (PMID 41096096; the meaning names
+  macrophages, not Gaucher cells) and a figure legend of tissue GCase activity after velaglucerase in mice (PMID
+  40340248). The route rechecks only Haiku-sound quotes, so neither was rechecked. Next step in G3.15g.
+- **Substrate reduction quotes are mostly mechanism statements in introductions** ("a specific inhibitor of
+  glucosylceramide synthase"); they name the drug and the inhibited synthesis, which is the link.
+- **GBA1 is thin**: 1 paper, a cell line (MCF-7). Haiku turned down "Silencing GBA1 ... attenuated acid
+  glucocerebrosidase activity" (the readout is ceramide, not glucosylceramide breakdown) and a liposome paper naming
+  "glucosylceramidase" (not one of the names the meaning allows).
+- **Cautions.** No person has checked the marks. Chains do not change (`skeleton_chains.py` rerun, same file).
+
+Rerun (cached, so free), `S=gaucher_disease`, `M=GaucherDisease`:
+
+    L=data/evidence/${S}_join_links.json; D=data/evidence/$S/joins
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model haiku \
+        --checker-model haiku --max-papers 12 --link-workers 2 --rejected $D/rejected.tsv --pending FILE
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model haiku \
+        --checker-model haiku --max-papers 24 --keep-earlier --ids T-imiglucerase,T-velaglucerase,T-taliglucerase \
+        --link-workers 2 --rejected $D/rejected.tsv --pending FILE
+    # $D-opus/haiku-sound.tsv = the rows of $D/marks.tsv with sound = yes
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/$M/JoinStatements.lean \
+        BioLean/Lib/Diseases/$M/Joins.lean
+    uv run python scripts/coverage/g3.py --disease $S
