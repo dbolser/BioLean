@@ -102,7 +102,7 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.checklists["symptoms"].covered == 17  # G3.13c: sleep disturbance, anxiety, fatigue, dyskinesia
     assert pd.checklists["symptoms"].total == 58
     assert pd.checklists["symptoms"].unfiltered_total == 82
-    assert pd.checklists["genes"].covered == 11  # G3.8
+    assert pd.checklists["genes"].covered == 14  # G3.8 (11); G3.17f: FYN, SH3GL2, STK39
     assert pd.checklists["genes"].total == 39  # D12: Open Targets >= 0.7 (38) and SYNJ1, Mendelian below the cut
     # G3.8; 2 of them joined to a symptom only. D13 drops ioflupane (diagnostic agent), D6 atropine (DailyMed only).
     assert pd.checklists["treatments"].covered == 18
@@ -118,18 +118,19 @@ def test_real_repo_g3_baseline() -> None:
 
     assert pd.readouts is not None
     # 12 of program 12, 35 gene and treatment joins (G3.8), 29 symptom (G3.13 to G3.13d; G3.13d +2 one-paper links,
-    # anosmia -1), 11 DisMech step links (G3.16a, b, c; 8 at the bar)
-    assert pd.readouts.statement_count == 87
-    assert pd.readouts.qualifying_link_count == 64  # 49 before G3.13b, 52 before G3.13c, 56 before G3.16a, 58 before G3.16c
+    # anosmia -1), 11 DisMech step links (G3.16a, b, c; 8 at the bar), 5 GO-placed gene joins (G3.17f; 3 at
+    # the bar)
+    assert pd.readouts.statement_count == 92
+    assert pd.readouts.qualifying_link_count == 67  # 49 before G3.13b, 52 before G3.13c, 56 before G3.16a, 58 before G3.16c, 64 before G3.17f
     assert pd.readouts.verdicts == {
         "established": 47,
-        "unsupported": 37,
-        "contested": 3,
+        "unsupported": 41,
+        "contested": 4,
         "refuted": 0,
     }
-    assert pd.readouts.links_with_sound_quote_against == 10  # G3.16c: Ndufs4 knockout spares dopaminergic neurons
+    assert pd.readouts.links_with_sound_quote_against == 11  # G3.16c: Ndufs4 knockout spares dopaminergic neurons; G3.17f: APOE
     assert pd.readouts.human_evidence_count == 55
-    assert pd.readouts.evidence_count == 307
+    assert pd.readouts.evidence_count == 316
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),

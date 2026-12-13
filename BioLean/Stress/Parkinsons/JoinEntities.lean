@@ -74,4 +74,15 @@ def dopaminergicTransmission : Entity .process := ⟨"GO:0001963", "synaptic tra
 def hallucinations : Entity .phenotype := ⟨"HP:0000738", "Hallucinations"⟩
 def dementia : Entity .phenotype := ⟨"HP:0000726", "Dementia"⟩
 
+-- Checklist genes placed on a step by curated GO (scripts/diseases/gene_steps.py links).
+def g_apoe : Entity .gene := ⟨"HGNC:613", "APOE"⟩
+def g_fyn : Entity .gene := ⟨"HGNC:4037", "FYN"⟩
+def g_gak : Entity .gene := ⟨"HGNC:4113", "GAK"⟩
+def g_gpnmb : Entity .gene := ⟨"HGNC:4462", "GPNMB"⟩
+def g_hip1r : Entity .gene := ⟨"HGNC:18415", "HIP1R"⟩
+def g_rab29 : Entity .gene := ⟨"HGNC:9789", "RAB29"⟩
+def g_rit2 : Entity .gene := ⟨"HGNC:10017", "RIT2"⟩
+def g_sh3gl2 : Entity .gene := ⟨"HGNC:10831", "SH3GL2"⟩
+def g_stk39 : Entity .gene := ⟨"HGNC:17717", "STK39"⟩
+
 end BioLean.Stress.Parkinsons

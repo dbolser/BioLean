@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.17f: Parkinson's curated GO-placed genes searched)
+
+- **Parkinson's genes 11 to 14 of 39 (28.2 to 35.9 percent).** FYN, SH3GL2 and STK39 reach 2 papers; RIT2 and APOE
+  have 1 (APOE also 1 against); GAK, GPNMB, HIP1R and RAB29 none. Parkinson's
+  lowest share moves 28.2 to 29.3 percent (now symptoms, 17 of 58).
+- **Reading each basis changed 5 of 10 genes.** FYN's GO sign (lowers H2O2 biosynthesis) is from cardiomyocytes and
+  HIP1R's (raises apoptotic outer-membrane permeabilization) means mitochondrial damage, so both are signed against
+  the GO rule; FYN and SH3GL2 move to a better-fitting step; BST1 is left out (a review TAS with no direction).
+- **The kept quotes are rarely from neurons.** FYN's and STK39's papers are kidney, macrophage and heart work.
+  Details in `docs/g3-joins.md`, "G3.17f".
 ## 2026-12-13 (PR 135, bug: a disordered GO term no longer names its step)
 
 - **21 skeleton steps across 15 diseases are now local phenotypes; no G3 measure moves.** DisMech grounded each with one
