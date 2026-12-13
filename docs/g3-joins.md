@@ -1461,6 +1461,43 @@ Rerun (one command per disease, or all diseases):
     uv run python scripts/diseases/gene_steps.py --large
     uv run python scripts/diseases/gene_steps.py
 
+## G3.16: Parkinson's steps, what GO-CAM and Reactome hold
+
+**Step out (rule 4) first: neither import states any Parkinson's step link, so nothing was joined. Steps stay 6 of 38
+(15.8 percent).** `scripts/diseases/stepout_imports.py parkinsons` writes one row per DisMech link to
+[`stepout_imports.tsv`](../data/evidence/parkinsons/stepout_imports.tsv).
+
+- **GO-CAM** (all 2,175 production human models of GO release 2026-08-05, not only the immune ones PR 36 imported):
+  **0 of 69 DisMech links** have a PMID-cited causal edge from an activity under the agent step's GO terms to one under
+  the target's. A first, loose pass found 3; all were artefacts. LRRK2 GTPase dysregulation and the autophagy-lysosome
+  step share GO's autophagy term, so any autophagy edge matched both (none of the 12 models names LRRK2). The other two
+  cite no PMID (Reactome-derived models). With shared terms excluded, the few hits left join unrelated steps through
+  broad terms (inflammasome pores as "inflammatory response", gephyrin as "vesicle-mediated transport").
+- **Reactome** (release 98 events mapped to GO): events sit under 14 of the 38 steps, but Reactome orders reactions
+  inside a pathway; it states no cause between disease processes, so it can fill no link by construction.
+- **Why:** both describe normal molecular function. The DisMech links are disease-level ("mitochondrial dysfunction
+  raises dopaminergic neuron loss"). The models the task named exist (PINK1 role in mitophagy, PINK1-PRKN and VDAC1,
+  regulation of LRRK2 by TRIM1, SNCA, dopamine biosynthesis) but say what the proteins do, not what their loss does.
+  They bear on gene joins (LRRK2 and FBXO7 are in the model but not covered), not on steps.
+
+**The remainder for paper search.** For each step not covered, the fewest DisMech links to a covered step or a
+checklist symptom (g3.py's frequency filter): **23 links would cover 23 steps**, at most 29 of 38 (76.3 percent). None
+of the 23 has a sound DisMech-cited quote (`dismech/marks.tsv`: 3 sound of 61; 2 on links already covered, 1 on reactive astrogliosis raises oxidative
+stress, which is not on a shortest path).
+
+**9 steps have no path**, so 90 percent (35 of 38) needs more than the DisMech links:
+
+| steps | why | way out |
+|---|---|---|
+| pontine tegmental alpha-synuclein pathology, loss of descending drive, REM sleep atonia loss | end at REM sleep behaviour disorder, not on the checklist | a hand link to sleep disturbance (HP:0002360, covered) |
+| cardiac sympathetic denervation, intermediolateral nucleus loss, deficient norepinephrine release, baroreflex failure | end at neurogenic orthostatic hypotension; orthostatic hypotension is on HPO at 2 of 12, below the frequency bar | a hand link to abnormal autonomic nervous system physiology (HP:0012332, on the checklist) |
+| metabolic dysfunction and weight loss | ends at weight loss, which HPO marks occasional | none in the checklist |
+| postsynaptic D2/D3 occupancy by agonist therapy | a treatment, no downstream link | none; arguably not a disease step |
+
+With the two hand links, the ceiling is 36 of 38 (94.7 percent).
+
+    uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
+
 ## G3.15: skeletons for the 8 small diseases D3 brought in
 
 **Each is its DisMech skeleton, built and registered as G3.12d did** (`SMALL_ADDED`; 31 skeletons, all compile), a
@@ -1491,6 +1528,73 @@ hand-curated and nothing is searched yet, so every share stays 0, as G3.12d's di
 - **Rett syndrome cites no paper on any link**, as sickle cell did: its search has no seeds.
 
 
+## G3.8c: asthma, genes and treatments
+
+**Step out (rule 4).** As for RA and type 2 diabetes: ChEMBL's mechanism of action gives drug to target for all 35
+checklist drugs, the DisMech skeleton (`BioLean/Lib/Diseases/Asthma.lean`, 10 steps, 12 symptoms, 17 genes) gives the
+steps, and `gene_steps.py` (`gene_steps.tsv`, G3.8g) places 31 checklist genes on a step (with GO experimental seed
+papers where available). None gives a quote, so the quotes come from the G3.5 search.
+
+**The links** (`data/evidence/asthma_join_links.json`, 66: all 35 checklist drugs and 31 GO- or DisMech-placed
+checklist genes; entities in `BioLean/Lib/Diseases/Asthma/JoinEntities.lean`). Every link is on a skeleton step (D1,
+D14; no symptom-only joins):
+
+- **Treatments (35):** 12 on step 3, bronchoconstriction (beta-2 agonists, epinephrine, tiotropium, theophylline,
+  montelukast, zileuton, cromolyn, methacholine); 6 biologics on step 2, type 2 immune response / Th2 signaling
+  (omalizumab, mepolizumab, reslizumab, benralizumab, dupilumab, tezepelumab); 17 glucocorticoids on step 1, airway
+  inflammation.
+- **Genes (31):** 17 on step 2 (type 2 immune response: IL4, IL13, IL4R, STAT6, IL5, GATA3, IRF4, TNFSF4, IL33, CD28,
+  FCER1G, PRKCQ, RORA, NOD2, IL6, TBX21, PTPRC), 2 on step 3 (bronchoconstriction: ADORA1, TPCN2), 5 on step 1 (airway
+  inflammation: IL2RA, IL18R1, APOE, SHARPIN, SLC39A8), 3 on step 5 (airway remodeling: SMAD3, PPARG, IL2), 1 on step 6
+  (deacetylation: HDAC7), 3 on step 8 (early-life rhinovirus wheeze: CDHR3, IRF1, TRAF3).
+
+**Search (2026-12-13), pending route:** all 66 links at 12 papers per link (extraction in batches of 2 calls, first check
+in batches of 8, via Flash subagents; started from coordinator WIP `c4cd4ad`). 197 quotes proposed, all found word for
+word; 172 marked sound in the first pass. **Strict recheck** (`data/evidence/asthma/joins-opus/`, Gemini 4 Neon
+subagents) rechecked all 172 and kept **128** (44 turned down, recorded in `data/evidence/asthma/joins/rejected.tsv`).
+111 quotes kept in Lean (one per paper per link) on 39 statements (20 treatments, 19 genes); 27 links meet the 2-paper
+supporting bar.
+
+| | before | after |
+|---|---|---|
+| treatments at the 2-paper bar | 0 of 35 | **17 of 35 (48.6 percent)** |
+| genes at the 2-paper bar | 0 of 124 | **10 of 124 (8.1 percent)** |
+| symptoms | 0 of 8 | 0 of 8 (0.0 percent) |
+| steps | 0 of 10 | 0 of 10 (0.0 percent) |
+| asthma's lowest share | 0 | 0.0 percent (symptoms, steps) |
+
+- **Treatments joined (17):** albuterol, formoterol, salmeterol, epinephrine, tiotropium, theophylline, montelukast,
+  methacholine (bronchoconstriction); all 6 biologics — omalizumab, mepolizumab, reslizumab, benralizumab, dupilumab,
+  tezepelumab (type 2 response); budesonide, dexamethasone phosphoric acid, fluticasone propionate (airway
+  inflammation). **One supporting paper short (3):** dexamethasone (1 for, 1 against), vilanterol (1), methylprednisolone
+  (1). **No sound quote (15):** pirbuterol, zileuton, cromolyn, and 12 glucocorticoids (beclomethasone dipropionate,
+  ciclesonide, flunisolide, fluticasone furoate, hydrocortisone, hydrocortisone hemisuccinate, methylprednisolone
+  hemisuccinate, mometasone furoate, prednisolone, prednisolone phosphoric acid, prednisone, triamcinolone acetonide).
+  As for RA, glucocorticoid esters/salts by exact checklist name rarely appear in mechanistic airway-inflammation
+  sentences.
+- **Genes joined (10):** IL4, STAT6, IL5, GATA3, IRF4, TNFSF4, IL33, RORA, PTPRC (type 2 response); CDHR3 (rhinovirus
+  wheeze). **One supporting paper short (9):** APOE (1 for, 1 against), SHARPIN (2 quotes in 1 paper), IL13, IL4R,
+  PRKCQ, NOD2, IL6, SMAD3, PPARG. **No sound quote (12):** CD28, FCER1G, TBX21, ADORA1, TPCN2, IL2RA, IL18R1, SLC39A8,
+  IL2, HDAC7, IRF1, TRAF3.
+- **Against (4 links, 1 paper each):** dexamethasone (PMID 42389502), dexamethasone phosphate (PMID 42948214), TNFSF4
+  (PMID 42409961), APOE (PMID 41042267).
+- **Steps and symptoms do not move.** DisMech's 22 asthma skeleton links are still unsigned (11 step-to-step, 11 step-to-symptom), so no derivation
+  reaches a symptom yet; signing and searching them (as G3.8i did for type 2 diabetes) is the next lever.
+- **Cautions.** 97 of the 128 kept quotes are from papers dated 2026 and 63 are from reviews (24 human, 32 animal,
+  9 cell). No person has checked the marks.
+
+Rerun (cached, so free):
+
+    L=data/evidence/asthma_join_links.json; D=data/evidence/asthma/joins
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D \
+        --searcher-model haiku --checker-model haiku --max-papers 12 --link-workers 5 \
+        --rejected $D/rejected.tsv --pending FILE \
+        --lean BioLean/Lib/Diseases/Asthma/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/Asthma/JoinStatements.lean \
+        BioLean/Lib/Diseases/Asthma/Joins.lean
+    uv run python scripts/coverage/g3.py --disease asthma
 ## G3.15b: Friedreich ataxia, signed and searched
 
 **Symptoms 0 to 3 of 57 (5.3 percent), steps 0 to 5 of 9 (55.6 percent). Genes (FXN, 0 of 1) and treatments

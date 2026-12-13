@@ -3,6 +3,64 @@
 2026-12-12. Task G2.8. Reactome release 98. Follows the route G2.6 chose (`docs/g2-reactome-probe.md`)
 and the module size C1 measured (`docs/c1-scale-test.md`).
 
+## G2.8b (2026-12-13): polymer units
+
+BioPAX writes Reactome's polymers (K63 polyubiquitin, "BCL10 oligomer", F-actin, 2'-5' oligoadenylate) as bare
+entities with no parts. The content service gives each polymer's `repeatedUnit`; the import now states the polymer
+`has_part` each unit, and the unit's own structure (complex parts, set members, protein forms) as for any entity.
+
+- **Stated in full with a paper: 1,573 to 1,677 of 1,917 (82.1 to 87.5 percent).** 104 of the 105 reactions whose
+  only loss was the polymer unit are now in full; the 105th has no paper. 144 of the 1,677 rest on a ChEBI class
+  (136 before). The share (1,894) and the probe's sample (BioPAX alone, so no units) are unchanged.
+- **33 polymers, 34 units** (peptidoglycan "(GlcNAc+MurNAc)n" has two), all pinned in
+  `data/immunology/reactome_polymers.json` (query/enhanced, 2026-12-13). 26 units are in BioPAX already. 8 are not
+  (SFTPA and SFTPD trimers, the endosomal K63-ubiquitin set, BCAP31, p-FCERI, two peptidoglycan pieces, the GBP
+  complex), so their records and those of their parts BioPAX lacks (26 entities, with PSI-MOD residues and positions
+  from each `ModifiedResidue`) are pinned too and grafted into the BioPAX graph in BioPAX's own shape.
+- **Kind.** A polymer of proteins or complexes is a component, like a complex (`partP`, `partX`); a polymer of
+  chemicals stays a chemical (`partCC`, new helper).
+- **Not stated: the unit count.** Reactome gives a least count for 21 of the 34 units (K63polyUb at least 3, BCL10
+  oligomer at least 2) and no most. The core's `.count` is exact, so it would overstate; "at least n" would need a
+  bound on `count` (a core change). Kept in the pin.
+- Statements 64,368 to 66,408; 112 more proteins (26 accessions, lengths pinned).
+
+Lost now: entity with no id outside Reactome 147 (only loss in 138), range end unknown 77 (75), "required"
+regulation 4 (4). "Polymer unit" is gone: every polymer has a unit.
+
+## G2.8c (2026-12-13): ids for entities without one
+
+The largest loss after G2.8f was "entity with no id outside Reactome" (387 reactions, the only loss in 299). Those
+entities, by what Reactome links them to:
+
+| entities | reactions | what they are | now |
+|---|---:|---|---|
+| 102 bare entities (Reactome's OtherEntity) with a ChEBI class | 319 | "Antigen", "FLUAV dsRNA Stranded", "Unmethylated CpG DNA", "MHC class II epitopes", "Cell surface" | 87 stated `is_a` their ChEBI class; 15 not (below) |
+| 71 drugs with a Guide to Pharmacology ligand id | 47 | kinase inhibitors, antibodies (rituximab, tocilizumab), HCQ | grounded: `IUPHAR.LIGAND:5677` |
+| 61 nucleic acids with a sequence record (NCBI Nucleotide, EMBL, NCBI Gene) | 32 | viral genomes and antigenomes, capped mRNAs, Ig loci | still lost |
+| 7 with nothing usable | 7 | "ss-dsRNA", "circRNA", peginterferon alfa-2a (PubChem only) | still lost |
+
+- **Stated in full with a paper: 1,399 to 1,573 of 1,917 (73.0 to 82.1 percent).** 136 of the 1,573 rest on a
+  bare entity stated only by its ChEBI class (`in_full_with_a_chebi_class` in the summary); without them, 1,437. The
+  share (1,894) and the probe's sample are unchanged: the sample keeps the probe's ids.
+- **Drugs.** A drug is its Guide to Pharmacology ligand id, the id Reactome itself names it by, taken only when none
+  of the probe's ids (UniProt, ChEBI, Ensembl, miRBase) is there. Antibodies are proteins with no UniProt accession,
+  so they are not protein forms.
+- **Bare entities.** They have no id anywhere: Reactome's entity is the class ("an antigen"). Reactome links each to
+  a ChEBI class (a BioPAX relationship cross-reference), which the import states as `isClass x c` (`is_a`), with
+  the reaction's papers. The bare entity keeps its Reactome id. ChEBI labels are pinned in
+  `data/immunology/chebi_labels.tsv` (OLS4, 2026-12-13). Two classes are not taken: "molecular entity"
+  (CHEBI:23367, 14 entities such as "Cell surface", 84 reactions) says nothing and is wrong for a surface; and a
+  class whose nucleic acid clashes with the entity's name ("MV dsRNA intermediate form" is linked to DNA,
+  CHEBI:16991; 29 reactions). Some taken classes are broad ("Unmethylated CpG DNA" is a "nucleobase-containing
+  molecular entity"; "Unsaturated lipid" a "fatty acid anion"); they are Reactome's, stated as Reactome gives them.
+- **Not done: sequence records.** A record does not name one molecule: "hRSV A antigenomic (+)ssRNA" and
+  "Replicated hRSV A genomic (-)ssRNA" share KT992094, and a capped and an uncapped RNA share one record. Grounding
+  both to the record would merge different molecules. They need a nucleic-acid form (record, strand, cap), as D11
+  did for proteins, or RNAcentral ids where they exist.
+
+Lost now: entity with no id outside Reactome 147 (only loss in 125), polymer unit 136 (105), range end unknown 77
+(59), "required" regulation 4 (4). Statements 63,786 to 64,368 (14 reaction modules).
+
 ## G2.8f (2026-12-13): proteins as protein forms
 
 Decision D11 (core form in PR 104). Every protein with a UniProt accession is now a protein form
@@ -55,6 +113,7 @@ unknown 77 (19), "required" regulation 4 (3). Polymer units stay lost: the form 
 | `biopax.zip` (sha256 5ff50502d2a3…) | participants, stoichiometry, compartments of participants, complexes, sets, modified residues (kind and position), fragment ranges, catalysis and its GO function, regulation, pathways and their GO process, paper years |
 | `ReactionPMIDS.txt` | each reaction's own papers (BioPAX mixes in the papers of the curator's summary) |
 | content service, pinned in `data/immunology/reactome_service.json` | what BioPAX drops: the reaction's compartment, candidate set members, "required" regulation, the reaction a human one was inferred from (and its papers), and which bare entities are polymers |
+| content service, pinned in `data/immunology/reactome_polymers.json` | each polymer's repeated unit, and any unit (with its parts) BioPAX lacks (G2.8b) |
 
 Each reaction is a list of claims, as in `BioLean/Examples/ReactomeProbe.lean`: `has_input`,
 `has_output`, `consumes` and `produces` (stoichiometry), `occurs_in` its compartment, `enables` (the
@@ -107,7 +166,7 @@ rows that agree and those that differ.
 **One thing BioPAX drops that the probe did not list: polymers.** Reactome's polymers (K63
 polyubiquitin, "BCL10 oligomer", "MALT1 oligomer") are written in BioPAX as a bare entity with
 no parts, so the repeated unit, its id and its modified residues are lost. 136 reactions have one.
-The content service has the unit (`repeatedUnit`); the import records the loss rather than fetching it.
+The content service has the unit (`repeatedUnit`); since G2.8b the import states it.
 
 ## Build
 

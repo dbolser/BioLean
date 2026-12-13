@@ -11,6 +11,45 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   quotes from 11 to 37. The other 7 G3.15 skeletons may have the same names: check their meanings before searching.
   Details in `docs/g3-joins.md`, "G3.15b".
 
+## 2026-12-13 (G2.17e: step-out and 20-cell validation sample for cells with no function)
+
+- **Cells share 116 to 131 of 576 (20.1 to 22.7 percent; 97 to 111 without mouse evidence); G2 moves with it.**
+- **Step out (rule 4).** Across all 171 cells with lineage, marker and paper but no function (163 CL-marker, 8
+  HuBMAP-only): `cl-full.obo` and `cl-plus.obo` (v2026-11-13) hold **0** `capable_of` (`RO:0002215`),
+  `capable_of_part_of` (`RO:0002216`) or `participates_in` (`RO:0000056`) axioms (only structural/developmental GO
+  relations: `has_plasma_membrane_part`, `output_of`, `has_not_completed`). `go-plus.json.gz` (GO 2026-08-05)
+  references 3 of the 171 (`memory B cell`, `immature B cell`, `B-1b B cell`), and `go-basic.obo` labels match 4
+  (those 3 plus `conventional dendritic cell`), all `"X differentiation"` terms excluded under G2.17f. Ontologies
+  give no free candidate functions; G2.17h's hand-pinned candidate route is required.
+- **20-cell validation sample (rule 5).** Pinned 40 GO processes across 20 cells in `cell_function_candidates.tsv`
+  and ran `cell_quotes.py candidates` + `link_evidence.py` (`--pending` route, Gemini 4 Neon, $0 API; Europe PMC
+  fetching took ~47 min at 5 workers due to transient 500s/timeouts). **15 of 20 cells (75%)** gained a confirmed
+  sound quote (29 quotes kept of 34 first-pass sound; 5 rejected on strict D9/scope audit: 3 species-neutral review
+  quotes on human-specific CL terms `ILC1, human` and `ILC3, human`, 1 lung-only cDC quote, 1 indirect in-vitro
+  co-culture quote): memory B cell, B-1b B cell, splenic metallophillic macrophage (mouse), perivascular macrophage,
+  central memory CD8+ T cell, CD8+ CD28- Treg, conventional dendritic cell, dermal dendritic cell, effector CD8+ T
+  cell, plasmacytoid dendritic cell (human), CD8+ TEMRA, ILC1 (human), group 3 ILC (human), group 2 ILC (human),
+  intermediate monocyte. **5 got none** (central/effector memory CD4+ T cell, effector memory CD8+ T cell, effector
+  CD4+ T cell, IgM memory B cell): papers named broader ("effector memory T cells") or narrower ("Th2") populations.
+- **Model verdict (rule 5).** Cheap/pending-route extraction + strict D9/scope audit is good enough for bulk batches
+  of 20–30 cells (75% yield on named subsets); an Opus batch recheck of the 29 Neon-checked quotes can run from cache.
+
+## 2026-12-13 (G2.8b: Reactome polymer units)
+
+- **Reactions stated in full with a paper: 1,573 to 1,677 of 1,917 (82.1 to 87.5 percent).** Each of Reactome's 33
+  polymers now `has_part` its repeated unit from the content service; BioPAX drops the unit. 8 units are missing from
+  BioPAX altogether and are taken from the content service with their parts. "Polymer unit" is no longer a loss.
+- **Reactome gives a least unit count ("at least 3") for 21 of 34 units and never a most.** The core's count is exact,
+  so the count is not stated (G2.8i). Details in `docs/g2-reactome-import.md`, "G2.8b".
+## 2026-12-13 (G3.16: Parkinson's steps, step out to GO-CAM and Reactome)
+
+- **GO-CAM and Reactome fill none of Parkinson's 69 DisMech step links; steps stay 6 of 38 (15.8 percent).** Both
+  state normal molecular function (PINK1 in mitophagy, LRRK2 regulated by TRIM1, dopamine biosynthesis); the step
+  links are disease-level. Matching steps by GO term needs care: two steps sharing a broad term (autophagy) match on
+  every edge under it. Details in `docs/g3-joins.md`, "G3.16".
+- **90 percent of Parkinson's steps is out of reach on DisMech links alone.** 23 links cover at most 29 of 38 (76.3
+  percent); 9 steps lead only to symptoms off the frequency-filtered checklist. Two hand symptom links raise the
+  ceiling to 36 of 38.
 ## 2026-12-13 (G3.15: skeletons for the 8 small diseases D3 brought in)
 
 - **11 of the 21 small diseases with checklists now have a model** (3 before). Gaucher, Fabry, alpha-mannosidosis,

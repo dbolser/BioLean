@@ -12,3 +12,43 @@ CL:0000882	thymic medullary macrophage	GO:0043652	engulfment of apoptotic cell	r
 CL:0000883	thymic cortical macrophage	GO:0043277	apoptotic cell clearance	review text: thymic macrophages clear apoptotic thymocytes (TODO.md G2.17h)
 CL:0000883	thymic cortical macrophage	GO:0043652	engulfment of apoptotic cell	review text: thymic macrophages phagocytose apoptotic thymocytes
 CL:0000914	immature NK T cell	GO:0032633	interleukin-4 production	review text: immature NKT cells are functional and differ from mature ones in their cytokines (PMID 17454262); stage 1 and 2 NKT cells secrete IL-4 (PMID 22941735)	22941735|17454262
+CL:0000787	memory B cell	GO:0002377	immunoglobulin production	G2.17e sample: memory B cells rapidly produce high-affinity antibodies upon antigen re-encounter	
+CL:0000787	memory B cell	GO:0006959	humoral immune response	G2.17e sample: memory B cells mediate secondary humoral immune responses	
+CL:0000821	B-1b B cell	GO:0002377	immunoglobulin production	G2.17e sample: B-1b B cells produce T-independent IgM antibodies against pathogens	
+CL:0000821	B-1b B cell	GO:0006959	humoral immune response	G2.17e sample: B-1b B cells mediate T-independent humoral immunity	
+CL:0000873	splenic metallophillic macrophage	GO:0006909	phagocytosis	G2.17e sample: splenic metallophilic macrophages capture and phagocytose blood-borne antigens at the marginal sinus	
+CL:0000873	splenic metallophillic macrophage	GO:0032606	type I interferon production	G2.17e sample: splenic metallophilic macrophages produce type I interferons during viral infection	
+CL:0000881	perivascular macrophage	GO:0006909	phagocytosis	G2.17e sample: brain perivascular macrophages phagocytose macromolecules and debris at the blood-brain barrier	
+CL:0000881	perivascular macrophage	GO:0019882	antigen processing and presentation	G2.17e sample: brain perivascular macrophages present antigen to T cells in the perivascular space	
+CL:0000904	central memory CD4-positive, alpha-beta T cell	GO:0032623	interleukin-2 production	G2.17e sample: central memory CD4+ T cells produce IL-2 upon restimulation	
+CL:0000904	central memory CD4-positive, alpha-beta T cell	GO:0042098	T cell proliferation	G2.17e sample: central memory CD4+ T cells undergo rapid proliferation upon antigen re-encounter	
+CL:0000905	effector memory CD4-positive, alpha-beta T cell	GO:0032609	type II interferon production	G2.17e sample: effector memory CD4+ T cells rapidly secrete IFN-gamma upon restimulation	
+CL:0000905	effector memory CD4-positive, alpha-beta T cell	GO:0001816	cytokine production	G2.17e sample: effector memory CD4+ T cells rapidly produce effector cytokines in peripheral tissues	
+CL:0000907	central memory CD8-positive, alpha-beta T cell	GO:0032623	interleukin-2 production	G2.17e sample: central memory CD8+ T cells produce IL-2 upon antigen restimulation	
+CL:0000907	central memory CD8-positive, alpha-beta T cell	GO:0042098	T cell proliferation	G2.17e sample: central memory CD8+ T cells exhibit strong proliferative capacity upon restimulation	
+CL:0000913	effector memory CD8-positive, alpha-beta T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e sample: effector memory CD8+ T cells exert rapid cytotoxic activity against target cells	
+CL:0000913	effector memory CD8-positive, alpha-beta T cell	GO:0032609	type II interferon production	G2.17e sample: effector memory CD8+ T cells rapidly secrete IFN-gamma	
+CL:0000920	CD8-positive, CD28-negative, alpha-beta regulatory T cell	GO:0042130	negative regulation of T cell proliferation	G2.17e sample: CD8+ CD28- regulatory T cells suppress T cell proliferation	
+CL:0000920	CD8-positive, CD28-negative, alpha-beta regulatory T cell	GO:0050777	negative regulation of immune response	G2.17e sample: CD8+ CD28- regulatory T cells suppress immune responses	
+CL:0000971	IgM memory B cell	GO:0002377	immunoglobulin production	G2.17e sample: IgM memory B cells produce IgM antibodies against encapsulated bacteria	
+CL:0000971	IgM memory B cell	GO:0006959	humoral immune response	G2.17e sample: IgM memory B cells mediate humoral immunity against polysaccharides	
+CL:0000990	conventional dendritic cell	GO:0019882	antigen processing and presentation	G2.17e sample: conventional dendritic cells process and present antigen to T cells	
+CL:0000990	conventional dendritic cell	GO:0042110	T cell activation	G2.17e sample: conventional dendritic cells prime and activate naive T cells	
+CL:0001006	dermal dendritic cell	GO:0019882	antigen processing and presentation	G2.17e sample: dermal dendritic cells capture and present skin antigens	
+CL:0001006	dermal dendritic cell	GO:0042110	T cell activation	G2.17e sample: dermal dendritic cells migrate to lymph nodes to activate T cells	
+CL:0001044	effector CD4-positive, alpha-beta T cell	GO:0001816	cytokine production	G2.17e sample: effector CD4+ T cells secrete cytokines to direct immune responses	
+CL:0001044	effector CD4-positive, alpha-beta T cell	GO:0032609	type II interferon production	G2.17e sample: effector CD4+ T cells produce IFN-gamma	
+CL:0001050	effector CD8-positive, alpha-beta T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e sample: effector CD8+ T cells kill virus-infected and tumor target cells	
+CL:0001050	effector CD8-positive, alpha-beta T cell	GO:0032609	type II interferon production	G2.17e sample: effector CD8+ T cells secrete IFN-gamma	
+CL:0001058	plasmacytoid dendritic cell, human	GO:0032606	type I interferon production	G2.17e sample: human plasmacytoid dendritic cells produce large amounts of type I interferon	
+CL:0001058	plasmacytoid dendritic cell, human	GO:0032607	interferon-alpha production	G2.17e sample: human plasmacytoid dendritic cells secrete IFN-alpha upon TLR7/9 stimulation	
+CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	GO:0001913	T cell mediated cytotoxicity	G2.17e sample: CD8+ TEMRA cells exhibit potent cytotoxic effector function	
+CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	GO:0032609	type II interferon production	G2.17e sample: CD8+ TEMRA cells secrete IFN-gamma upon activation	
+CL:0001077	ILC1, human	GO:0032609	type II interferon production	G2.17e sample: human ILC1s produce IFN-gamma in response to IL-12	
+CL:0001077	ILC1, human	GO:0032640	tumor necrosis factor production	G2.17e sample: human ILC1s produce TNF-alpha	
+CL:0001078	group 3 innate lymphoid cell, human	GO:0032626	interleukin-22 production	G2.17e sample: human ILC3s produce IL-22 to maintain mucosal barrier integrity	
+CL:0001078	group 3 innate lymphoid cell, human	GO:0032620	interleukin-17 production	G2.17e sample: human ILC3s produce IL-17	
+CL:0001081	group 2 innate lymphoid cell, human	GO:0032634	interleukin-5 production	G2.17e sample: human ILC2s produce IL-5 in type 2 immune responses	
+CL:0001081	group 2 innate lymphoid cell, human	GO:0032616	interleukin-13 production	G2.17e sample: human ILC2s produce IL-13 in response to alarmins	
+CL:0002393	intermediate monocyte	GO:0019882	antigen processing and presentation	G2.17e sample: intermediate monocytes specialize in antigen presentation via MHC class II	
+CL:0002393	intermediate monocyte	GO:0001816	cytokine production	G2.17e sample: intermediate monocytes produce pro-inflammatory cytokines such as TNF-alpha and IL-1beta	

@@ -3,12 +3,12 @@
  "biopax_sha256": "5ff50502d2a35e42887dae29a1636491faaeec7bea23d4b7371584f1eb7885f3",
  "population": 1917,
  "imported": 1917,
- "statements": 63786,
- "candidate_statements": 1436,
+ "statements": 66408,
+ "candidate_statements": 1472,
  "modules": {
   "entities": 4,
-  "reactions": 13,
-  "entities_defined": 8800
+  "reactions": 14,
+  "entities_defined": 8938
  },
  "reactions_share": {
   "stated_with_paper": 1894,
@@ -16,8 +16,9 @@
   "percent": 98.8,
   "own_human_paper_only": 1788,
   "own_percent": 93.3,
-  "stated_in_full_with_paper": 1399,
-  "full_percent": 73.0,
+  "stated_in_full_with_paper": 1677,
+  "full_percent": 87.5,
+  "in_full_with_a_chebi_class": 144,
   "with_any_paper": 1905
  },
  "paper_source": {
@@ -31,34 +32,32 @@
   "inferred (Bos taurus)": 1
  },
  "verdict": {
-  "full": 1408,
-  "loss": 498,
+  "full": 1687,
+  "loss": 219,
   "none": 11
  },
  "verdict_with_paper": {
-  "full": 1399,
-  "loss": 495,
+  "full": 1677,
+  "loss": 217,
   "none": 11
  },
  "lost": {
-  "entity without id": 387,
-  "polymer unit": 136,
+  "entity without id": 147,
   "range end unknown": 77,
   "requirement": 4
  },
  "lost_only": {
-  "entity without id": 299,
-  "polymer unit": 97,
-  "range end unknown": 19,
-  "requirement": 3
+  "entity without id": 138,
+  "range end unknown": 75,
+  "requirement": 4
  },
  "protein_forms": {
-  "proteins": 4634,
-  "accessions": 2511,
-  "distinct_forms": 3088,
-  "biopax_range": 4447,
-  "range_is_whole_chain": 2115,
-  "range_kept": 2266,
+  "proteins": 4746,
+  "accessions": 2537,
+  "distinct_forms": 3185,
+  "biopax_range": 4559,
+  "range_is_whole_chain": 2147,
+  "range_kept": 2346,
   "range_end_unknown": 66,
   "range_past_uniprot_length": [
    "R-COV-9694648",
@@ -84,7 +83,7 @@
    "R-HSA-983584",
    "R-HSA-997295"
   ],
-  "with_residues": 572,
+  "with_residues": 657,
   "accessions_without_length": [],
   "residues_not_valid": [
    "R-HSA-2173702",
@@ -93,6 +92,13 @@
    "R-HSA-9012548",
    "R-HSA-9638169"
   ]
+ },
+ "polymers": {
+  "polymers": 33,
+  "with_a_unit": 33,
+  "units": 34,
+  "units_biopax_lacks": 8,
+  "entities_from_the_content_service": 26
  },
  "paper_years_missing": [],
  "probe_sample_from_biopax": {

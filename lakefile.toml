@@ -31,6 +31,7 @@ roots = ["BioLean.Lib.GLP1", "BioLean.Examples.Ozempic", "BioLean.Lib.Textbook",
   "BioLean.Lib.Diseases.GaucherDisease", "BioLean.Lib.Diseases.FabryDisease", "BioLean.Lib.Diseases.AlphaMannosidosis", "BioLean.Lib.Diseases.Achondroplasia",
   "BioLean.Lib.Diseases.RettSyndrome", "BioLean.Lib.Diseases.Adrenoleukodystrophy", "BioLean.Lib.Diseases.Cystinosis", "BioLean.Lib.Diseases.FriedreichAtaxia", "BioLean.Lib.Diseases.FriedreichAtaxia.Chains",
   "BioLean.Lib.Diseases.Type2Diabetes", "BioLean.Lib.Diseases.Type2Diabetes.Joins", "BioLean.Lib.Diseases.Type2Diabetes.Chains",
+  "BioLean.Lib.Diseases.Asthma", "BioLean.Lib.Diseases.Asthma.Joins",
   "BioLean.Lib.Immune.GOAnnotations", "BioLean.Lib.Immune.Cells", "BioLean.Lib.Immune.IEI", "BioLean.Lib.Immune.GOCAM",
   "BioLean.Examples.ReactomeProbe", "BioLean.Examples.ReactomeForms", "BioLean.Lib.Immune.Reactome",
   "BioLean.Tests.RO", "BioLean.Tests.Context", "BioLean.Tests.IsA", "BioLean.Tests.ProteinForm"]
