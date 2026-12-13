@@ -1534,3 +1534,71 @@ uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judg
 uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.2 --draws 1 --out data/alevel/judge/written-3.2-opus.tsv --pending $S/o.json
 # each --pending file: model_calls split, one subagent per batch, model_calls fill, rerun until 0 calls wait
 ```
+
+## Claims written to the pinned facts of 3.4, 3.5 and 3.7, and the last rows of 3.2 (tasks G1.13k and G1.13j remainder)
+
+G1.13d, e and g pinned required facts for the 27 heading rows of 3.4, 3.5 and 3.7 (166 facts); their claims stated 25 of
+136 on the 22 rows that had any, and 3.4.3-6 was the only one whole. Four rows of 3.2 were left by G1.13j.
+
+**The 3.2.4 rows were not a selector problem.** G1.13j said 3.2.4-2, -9 and -13 lost claims to a fresh selector run. A
+fresh rerun on the three rows gave the same choices (two of the three prompts were cached, so the same answer came
+back). And a row's own written claims are always shown to the judge (`judge.load_rows`), selected or not: 3.2.4-9's
+judge read "every antibody monomer has exactly 2 heavy chains" and still said F1 missing, because the fact is about
+an antibody. The fix was claims on the fact's own subject (the heavy chains of an antibody are identical; most
+antibodies have exactly 2 binding sites) and retags of claims written for neighbouring rows (11).
+
+**Route.** As G1.13j: 12 Opus writers (2 or 3 rows each, the 4 rows of 3.2 as one) and, per writer, an Opus reviewer
+told to refute each claim. New this time: a preview script (`preview.py` in the run's scratch, not committed) applied a
+draft to a temporary copy of `data/alevel/written/`, rendered the Lean and printed each claim's read-back and the exact
+judge input, so writers saw what the judge would see without a build; it also checked the label rule and alias or
+curie clashes. A merge script folded the 12 drafts in (one alias clash: a local `river` mapped to ENVO's). 825 claims
+and 88 retags; 2 of the 825 failed the build on RO typing (an environmental factor "regulates" gene expression; a
+process passed as a phenotype target) and were restated. Then the selector (fresh on the 30 rows, then the ordinary
+run: 170 rows met a new candidate), the Haiku judge (3 draws, Opus tie-break) and the Opus second judge. One fix round
+for the 7 rows Opus called in part (13 claims, 3 retags: an antigen-binding site has a shape complementary to one
+antigen; offspring differ genetically from each other and from their parents; stabilising selection leaves the mean
+unchanged; both alleles are expressed in a codominant heterozygote; a difference in alleles is genetic variation;
+mutation makes new alleles), and one claim by hand for 3.2.3-6 F5 (a steeper water potential gradient speeds osmosis).
+
+**What reviewers caught.** Universals false at the edges: a cell made by meiosis has no homologous pair (false for an
+autopolyploid); decomposition puts ions into the soil (not in water); ABO genotype fixes blood group (the Bombay
+phenotype); one X-linked recessive allele shows in a male (pseudoautosomal genes, XXY); mycorrhiza is mutualism
+(mycoheterotrophs); a `.less` that read "every drift in a small population exceeds most in a large one" (one
+generation's drift can be near zero); "adaptation is determined by the environment" (alleles determine, the
+environment selects). A label that made its claim false ("two genes on different chromosomes" for unlinked genes). 6
+claims dropped, about 40 restated and about 50 added.
+
+**Result. G1 229 to 259 of 301 (76.1 to 86.0 percent; in part 37 to 23, not at all 17 to 6, no claim 18 to 13).**
+All 27 heading rows of 3.4, 3.5 and 3.7 are whole for Haiku, and 3.2.3-6, 3.2.4-2, -9, -13; facts stated 332 to 480
+of 497 (all 166 of 3.4, 3.5 and 3.7, all 122 of 3.2). The Opus second judge calls 30 of these 31 rows whole (3.4.3-6,
+whole before this task, is in part for Opus: unchanged). Sections 3.5 and 3.7 agree on every row; 3.4 on 43 of 44.
+One row outside the targets moved: 3.1.4.1-9 gained a selected claim and is whole on all 3 draws (it took the
+tie-break before).
+
+3.2.3-6 is whole by the tie-break (Haiku draws in part, in part, whole; Opus whole), so it may flip on a rerun.
+
+| what is left on pinned rows | why |
+|---|---|
+| 3.1.2-4, 3.1.2-8, 3.1.3-6, 3.1.4.1-6, 3.1.4.2-4, 3.1.5.1-6 (one or two facts each) | 3.1's own pinned rows, written by hand in G1.4; never had a G1.13 writer pass (G1.4c) |
+| 3.3.1-1 F1, F3 | a quotient of quantities (G1.9i) |
+| 3.3.2-9, 3.3.2-10 F2, F3 | method and policy: no claim form |
+
+Of the 42 rows not whole, 32 are the unpinned heading rows of 3.6 and 3.8 (G1.13f, h), 9 the rows above, and 1 the
+history-of-ideas row 3.1.4.2-6 (no claim).
+
+**Cost.** API $0: every call through the subagent route. About 3.9 million subagent tokens: 2.0 million for the 26
+writers and reviewers, 0.8 million for about 230 selector calls, 1.1 million for about 140 Haiku draws and about 50
+Opus calls (tie-breaks and second judge).
+
+```bash
+S=$SCRATCH
+# claims: drafts merged into data/alevel/written/*.tsv, then
+uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build ALevel
+uv run python scripts/coverage/select_claims.py run --model haiku --fresh --rows $ROWS --pending $S/sel.json
+uv run python scripts/coverage/select_claims.py run --model haiku --pending $S/sel.json
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending $S/j.json
+for s in 3.1 3.2 3.3 3.4 3.5 3.6 3.7 3.8; do
+  uv run python scripts/coverage/judge.py run --model opus --board AQA --section $s --draws 1 --out data/alevel/judge/written-$s-opus.tsv --pending $S/o$s.json
+done
+# each --pending file: model_calls split, one subagent per batch, model_calls fill, rerun until 0 calls wait
+```
