@@ -81,9 +81,10 @@ pinned by any file. Mark schemes (task G1.7) are the nearest thing to a pinned a
 ## Heading rows and required facts (task G1.13)
 
 **121 of the 301 AQA knowledge rows (40 percent) are headings**: the paraphrase names a topic or
-sets a task and does not state the biology. For 12 of them, all of section 3.1 (biological
-molecules), the expected content is now pinned as 73 required facts, and the judge marks each fact.
-The other 109 heading rows are still judged as before, with the judge supplying the content.
+sets a task and does not state the biology. For 53 of them, sections 3.1 to 3.3, the expected content
+is now pinned as 331 required facts, and the judge marks each fact: 3.1 written by hand (G1.13), 3.2 and
+3.3 by the merge route (G1.13b, G1.13c, below). The other 68 heading rows are still judged as before,
+with the judge supplying the content.
 
 ```bash
 uv run python scripts/coverage/facts.py           # heading rows and pinned facts, by section
@@ -93,14 +94,14 @@ uv run python scripts/coverage/facts.py --list    # every heading row
 | section | knowledge rows | heading rows | with required facts | facts |
 |---|---:|---:|---:|---:|
 | 3.1 biological molecules | 53 | 12 | 12 | 73 |
-| 3.2 cells | 41 | 20 | 0 | |
-| 3.3 exchange | 26 | 21 | 0 | |
+| 3.2 cells | 41 | 20 | 20 | 122 |
+| 3.3 exchange | 26 | 21 | 21 | 136 |
 | 3.4 genetic information | 44 | 10 | 0 | |
 | 3.5 energy transfers | 26 | 5 | 0 | |
 | 3.6 response | 42 | 28 | 0 | |
 | 3.7 genetics, populations | 31 | 12 | 0 | |
 | 3.8 gene expression | 38 | 13 | 0 | |
-| all | 301 | 121 | 12 | 73 |
+| all | 301 | 121 | 53 | 331 |
 
 ### Which rows are headings
 
@@ -349,6 +350,73 @@ for r in 1 2; do
   $W score --model haiku --reverse --draft $T/3.1-atomic-r$r-merged-opus.tsv --out $T/3.1-atomic-r$r-merged-opus-reverse-haiku.tsv
 done
 # -offrow.tsv and -misses.tsv are the readers' labels; -score-haiku2.tsv is the second Haiku pass
+```
+
+### Sections 3.2 and 3.3 by the merge route (tasks G1.13b and G1.13c)
+
+Dan's decision D16 (2026-12-13): write the facts for the 109 heading rows of 3.2 to 3.8 by the G1.13a merge route
+with the v1 prompts, and have a person check 20 rows. This is the first bulk run: 3.2 (20 rows) and 3.3 (21 rows).
+
+**Route.** Sonnet and Opus each write facts for every heading row with the 12 rows of 3.1 as the examples of grain
+(`--examples`), Opus merges the two drafts, the merged list is pinned whole. Then the two Haiku controls, the copy
+test, the claim selector (it reads the facts, so the 41 rows' choices were made again) and the judges. The `claude`
+CLI could not log in, so every call went through the subagent route (`--pending`, now in `write_facts.py` too):
+the script writes the calls, subagents of the asked model (Sonnet, Opus, Haiku) answer them, `fill` caches the
+answers. API spend $0; about 2.5 million subagent tokens, mostly prompt.
+
+| section | rows | Sonnet wrote | Opus wrote | merged | dropped or reworded after reading | pinned | most in a row |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 3.2 | 20 | 125 | 131 | 126 | 4 dropped | 122 (6.1 a row) | 8 |
+| 3.3 | 21 | 136 | 141 | 140 | 4 dropped, 1 reworded | 136 (6.5 a row) | 8 |
+
+3.1's hand-written list has 6.1 facts a row. Every draft, merge note and list is in `data/alevel/trials/` (`3.2-*`,
+`3.3-*`); the pinned facts are in `required_facts.tsv`.
+
+**Checks.**
+
+- Copy test: one fact (lysosomes) shared a run of words with the board's statement and was redacted to "[...]" by
+  the writer; reworded by hand before pinning. Nothing else flagged.
+- An independent Opus reader per section labelled every fact (wrong, off the row, past A-level, leaning on another
+  fact). It flagged 9 of 266; I checked each against the row's paraphrase and agreed. Dropped as off the row:
+  cytokinesis under "what cells look like at each mitotic stage", cytokines and cytotoxic killing under "what
+  antigen-presenting cells do", antigen-antibody complexes under antibody structure, body shape under "how size
+  affects the ratio", and three lines of phloem evidence that are not ringing or tracer results (aphid sap, metabolic
+  inhibitors, sieve plates). Reworded as misleading: "a narrow capillary lumen slows blood" now says it presses red
+  cells against the wall, shortening the diffusion distance. Nothing was past A-level or wrong otherwise.
+- Haiku controls: given the row's own facts as claims, it finds all of them on all 41 new rows; with one fact left
+  out it misses exactly that one on all 41 (`facts-control-haiku.tsv`, `facts-drop-haiku.tsv`, 53 rows with 3.1).
+
+**Result. G1 210 to 202 of 301 (69.8 to 67.1 percent; in part 50 to 38, not at all 10 to 33, no claim 31 to 28).**
+Every plain row is still whole. The 8 rows lost are all heading rows that the judge had called whole when it chose
+the content itself: 3.2.4-4, -5, -7, -8, -9 and -11 (the immune rows G1.12j to l wrote claims for) and 3.3.1-1 and
+-3. Their claims state some of the pinned facts but not all. Of the 34 heading rows of 3.2 and 3.3 with claims, the
+claims state 15 of 217 facts (14 in 3.2, 1 in 3.3): those claims were picked for the old judging, not written to
+these facts. 3 rows gained claims from the selector rerun (3.2.1.3-1, 3.2.4-13, 3.3.4.1-10). 3.2.4-11's draws now
+agree, so 5 rows take the Opus tie-break, not 6.
+
+Opus as second judge (`written-3.2-opus.tsv`, `written-3.3-opus.tsv`, one draw): the same verdict as Haiku on 37 of
+40 judgeable rows of 3.2 and 18 of 20 of 3.3. It calls 3.2.4-8 (what an antibody is) whole where Haiku says in
+part, and is stricter on 3.2.3-6 and 3.2.4-2.
+
+**What it means.** Pinning makes the measure honest, not lower biology: the judge can no longer pass a heading row
+on the part it happened to think of. The rows now need claims written to their facts, the same recipe as G1.12j to l
+but against a fixed list (task G1.13j). The 20 rows for the person check are listed in `TODO.md` under "Blocked on
+Dan".
+
+```bash
+W="uv run python scripts/coverage/write_facts.py"; T=data/alevel/trials; P=/tmp/g1   # any scratch directory
+E="--examples data/alevel/required_facts.tsv"   # with only 3.1 pinned at the time
+$W write --section 3.2 --model claude-sonnet-5-5 $E --out $T/3.2-written-sonnet.tsv --pending $P/ws.json
+$W write --section 3.2 --model claude-opus-5-5 $E --out $T/3.2-written-opus.tsv --pending $P/wo.json
+uv run python -m biolean.model_calls split $P/ws.json $P/b --size 10   # one subagent per batch, then `fill`
+# rerun the same two lines (all cached), then merge the same way:
+$W prune --model claude-opus-5-5 --draft $T/3.2-written-sonnet.tsv $T/3.2-written-opus.tsv --out $T/3.2-merged-opus.tsv --pending $P/m.json
+# copy the merged facts into required_facts.tsv, then the controls, selector and judges, each with --pending:
+J="uv run python scripts/coverage/judge.py run --model haiku --facts-only --control --draws 1"
+$J --out data/alevel/judge/facts-control-haiku.tsv; $J --drop-one --out data/alevel/judge/facts-drop-haiku.tsv
+uv run python scripts/coverage/select_claims.py run --model haiku
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv
+uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.2 --draws 1 --out data/alevel/judge/written-3.2-opus.tsv
 ```
 
 ## Choosing claims with the judge in the loop (task G1.12)
