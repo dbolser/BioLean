@@ -1577,6 +1577,14 @@ tie-break before).
 
 3.2.3-6 is whole by the tie-break (Haiku draws in part, in part, whole; Opus whole), so it may flip on a rerun.
 
+Review fixes (PR 110): 3.5.4-5's claims now use `@saprobiont`, the alias 3.5.4-3 uses (a second alias,
+`@saprobionts`, had split one class in two; dropped). 3.7.1-6's linked-cross claim bounds the expected recombinant
+percentage (0 to 50), not the observed one, which a finite cross can push past 50. The selector reran on these rows
+and on the rows that had their claims as candidates (3.1.1-6, 3.5.4-3, 3.6.4.2-2), plus 3.7.1-8, which met a new
+candidate; all kept their choices. Rejudged the two rows: both stay
+whole for Haiku and Opus, so G1 is unchanged. 3.7.1-6 is now whole by the tie-break (Haiku draws whole, in part,
+whole: one draw read "under 50 percent" as not saying recombinants are few), so it too may flip on a rerun.
+
 | what is left on pinned rows | why |
 |---|---|
 | 3.1.2-4, 3.1.2-8, 3.1.3-6, 3.1.4.1-6, 3.1.4.2-4, 3.1.5.1-6 (one or two facts each) | 3.1's own pinned rows, written by hand in G1.4; never had a G1.13 writer pass (G1.4c) |
@@ -1592,6 +1600,10 @@ Opus calls (tie-breaks and second judge).
 
 ```bash
 S=$SCRATCH
+# the 31 target rows: the 27 heading rows of 3.4, 3.5 and 3.7, and 4 of 3.2 (space-separated: the selector's --rows)
+ROWS="3.2.3-6 3.2.4-2 3.2.4-9 3.2.4-13 3.4.2-2 3.4.2-7 3.4.3-5 3.4.3-6 3.4.3-7 3.4.3-8 3.4.4-3 3.4.4-8 3.4.4-10
+3.4.5-5 3.5.1-4 3.5.4-3 3.5.4-4 3.5.4-5 3.5.4-7 3.7.1-6 3.7.1-8 3.7.2-3 3.7.3-4 3.7.3-7 3.7.3-8 3.7.3-9 3.7.3-10
+3.7.3-11 3.7.3-12 3.7.4-6 3.7.4-10"
 # claims: drafts merged into data/alevel/written/*.tsv, then
 uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build ALevel
 uv run python scripts/coverage/select_claims.py run --model haiku --fresh --rows $ROWS --pending $S/sel.json

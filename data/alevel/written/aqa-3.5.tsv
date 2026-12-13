@@ -372,19 +372,19 @@ aqa-3.5.4-5.k16	3.5.4-5	.quant .most (.rel #partof @root_nodule @legume_root)	Mo
 aqa-3.5.4-5.k18	3.5.4-5	.rel #isa @legume_mutualism @mutualism	The legume-bacteria partnership is a mutualism
 aqa-3.5.4-5.k19	3.5.4-5	.rel #particip @nodule_n_fixer @legume_mutualism	Nodule bacteria take part in that partnership
 aqa-3.5.4-5.k20	3.5.4-5	.quant .most (.rel #particip @fabaceae @legume_mutualism)	Most legumes take part in that partnership
-aqa-3.5.4-5.k21	3.5.4-5	.rel #isa @saprobiotic_bacteria @saprobionts	Saprobiotic bacteria are saprobionts
+aqa-3.5.4-5.k21	3.5.4-5	.rel #isa @saprobiotic_bacteria @saprobiont	Saprobiotic bacteria are saprobionts
 aqa-3.5.4-5.k22	3.5.4-5	.rel #isa @saprobiotic_bacteria @decomposers	Saprobiotic bacteria are decomposers
 aqa-3.5.4-5.k23	3.5.4-5	.rel #acqnut @saprobiotic_bacteria @detritus	Saprobiotic bacteria feed on dead organic matter
-aqa-3.5.4-5.k24	3.5.4-5	.rel #cap @saprobionts @saprobiotic_nutrition	Saprobionts feed saprobiotically
+aqa-3.5.4-5.k24	3.5.4-5	.rel #cap @saprobiont @saprobiotic_nutrition	Saprobionts feed saprobiotically
 aqa-3.5.4-5.k25	3.5.4-5	.rel #part @saprobiotic_nutrition @sap_enzyme_secretion	Saprobiotic feeding includes releasing enzymes
 aqa-3.5.4-5.k26	3.5.4-5	.rel #toend @sap_enzyme_secretion @detritus	The enzymes are released onto dead organic matter
 aqa-3.5.4-5.k27	3.5.4-5	.rel #part @saprobiotic_nutrition @extracellular_digestion	Saprobiotic feeding includes digestion outside the cell
-aqa-3.5.4-5.k28	3.5.4-5	.rel #in (@extracellular_digestion.inCtx { taxon := @saprobionts }) @detritus	In saprobionts that digestion works on dead organic matter
+aqa-3.5.4-5.k28	3.5.4-5	.rel #in (@extracellular_digestion.inCtx { taxon := @saprobiont }) @detritus	In saprobionts that digestion works on dead organic matter
 aqa-3.5.4-5.k29	3.5.4-5	.rel #out @extracellular_digestion @soluble_product	That digestion gives soluble products
 aqa-3.5.4-5.k30	3.5.4-5	.rel #part @saprobiotic_nutrition @sap_absorption	Saprobiotic feeding includes absorbing the products
 aqa-3.5.4-5.k31	3.5.4-5	.rel #in @sap_absorption @soluble_product	What is absorbed is the soluble products
-aqa-3.5.4-5.k32	3.5.4-5	.rel #precedes (@extracellular_digestion.inCtx { taxon := @saprobionts }) @sap_absorption	In saprobionts, digestion comes before absorption
-aqa-3.5.4-5.k33	3.5.4-5	.rel #cap @saprobionts @ammonification	Saprobionts carry out ammonification
+aqa-3.5.4-5.k32	3.5.4-5	.rel #precedes (@extracellular_digestion.inCtx { taxon := @saprobiont }) @sap_absorption	In saprobionts, digestion comes before absorption
+aqa-3.5.4-5.k33	3.5.4-5	.rel #cap @saprobiont @ammonification	Saprobionts carry out ammonification
 aqa-3.5.4-5.k34	3.5.4-5	.rel #break @ammonification @organic_n	Ammonification breaks down organic nitrogen compounds
 aqa-3.5.4-5.k35	3.5.4-5	.rel #in @ammonification @organic_n	Ammonification takes in organic nitrogen compounds
 aqa-3.5.4-5.k36	3.5.4-5	.quant .some (.rel #in @ammonification @protein)	Proteins can be broken down this way

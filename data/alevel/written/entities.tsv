@@ -1775,7 +1775,6 @@ nitrogenous_waste	chemical	BLN:nitrogenous_waste	nitrogenous waste of an organis
 n_fixing_bacteria	taxon	BLN:n_fixing_bacteria	nitrogen-fixing bacteria
 free_n_fixer	taxon	BLN:free_n_fixer	free-living nitrogen-fixing bacteria
 nodule_n_fixer	taxon	BLN:nodule_n_fixer	root-nodule nitrogen-fixing bacteria
-saprobionts	taxon	BLN:saprobionts	saprobionts
 saprobiotic_bacteria	taxon	BLN:saprobiotic_bacteria	saprobiotic bacteria
 nitrifying_bacteria	taxon	BLN:nitrifying_bacteria	nitrifying bacteria
 denitrifying_bacteria	taxon	BLN:denitrifying_bacteria	denitrifying bacteria
@@ -1877,7 +1876,7 @@ linked_cross	process	BLN:linked_cross	cross involving a double heterozygote for 
 linked_cross_offspring	taxon	BLN:linked_cross_offspring	offspring of a cross involving two autosomally linked genes
 parental_combination	phenotype	BLN:parental_combination	parental combination of alleles of two linked genes
 recombinant_combination	phenotype	BLN:recombinant_combination	recombinant combination of alleles of two linked genes
-pct_recombinant_offspring	phenotype	BLN:pct_recombinant_offspring	percentage of recombinant offspring
+pct_recombinant_offspring	phenotype	BLN:pct_recombinant_offspring	expected percentage of recombinant offspring
 euploid_diploid_organism	taxon	BLN:euploid_diploid_organism	euploid diploid organism
 allele_at_autosomal_locus	gene	BLN:allele_at_autosomal_locus	copy of an allele at a given autosomal locus
 ia_io_genotype	gene	BLN:ia_io_genotype	IA IO genotype

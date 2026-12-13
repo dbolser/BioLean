@@ -979,10 +979,10 @@ def aqa_3_7_1_6_k46 : Statement where
   text := "New combinations of linked alleles come from crossing over"
   claim := .rel ⟨.ro, 2354, false⟩ e_BLN_recombinant_combination e_GO_0007131
   evidence := []
-/-- Recombinants make up under half the offspring of a linked cross -/
+/-- Recombinants are expected to make up under half the offspring of a linked cross -/
 def aqa_3_7_1_6_k47 : Statement where
   id := "aqa-3.7.1-6.k47"
-  text := "Recombinants make up under half the offspring of a linked cross"
+  text := "Recombinants are expected to make up under half the offspring of a linked cross"
   claim := .measure e_BLN_linked_cross e_BLN_pct_recombinant_offspring 0 50 "%"
   evidence := []
 /-- A normal diploid individual holds just two alleles at any one autosomal locus -/

@@ -2249,7 +2249,7 @@ def aqa_3_5_4_5_k20 : Statement where
 def aqa_3_5_4_5_k21 : Statement where
   id := "aqa-3.5.4-5.k21"
   text := "Saprobiotic bacteria are saprobionts"
-  claim := .rel Rel.isA e_BLN_saprobiotic_bacteria e_BLN_saprobionts
+  claim := .rel Rel.isA e_BLN_saprobiotic_bacteria e_BLN_saprobiont
   evidence := []
 /-- Saprobiotic bacteria are decomposers -/
 def aqa_3_5_4_5_k22 : Statement where
@@ -2267,7 +2267,7 @@ def aqa_3_5_4_5_k23 : Statement where
 def aqa_3_5_4_5_k24 : Statement where
   id := "aqa-3.5.4-5.k24"
   text := "Saprobionts feed saprobiotically"
-  claim := .rel Rel.capableOf e_BLN_saprobionts e_BLN_saprobiotic_nutrition
+  claim := .rel Rel.capableOf e_BLN_saprobiont e_BLN_saprobiotic_nutrition
   evidence := []
 /-- Saprobiotic feeding includes releasing enzymes -/
 def aqa_3_5_4_5_k25 : Statement where
@@ -2291,7 +2291,7 @@ def aqa_3_5_4_5_k27 : Statement where
 def aqa_3_5_4_5_k28 : Statement where
   id := "aqa-3.5.4-5.k28"
   text := "In saprobionts that digestion works on dead organic matter"
-  claim := .rel Rel.hasInput (e_BLN_extracellular_digestion.inCtx { taxon := e_BLN_saprobionts }) e_ENVO_01001103
+  claim := .rel Rel.hasInput (e_BLN_extracellular_digestion.inCtx { taxon := e_BLN_saprobiont }) e_ENVO_01001103
   evidence := []
 /-- That digestion gives soluble products -/
 def aqa_3_5_4_5_k29 : Statement where
@@ -2315,13 +2315,13 @@ def aqa_3_5_4_5_k31 : Statement where
 def aqa_3_5_4_5_k32 : Statement where
   id := "aqa-3.5.4-5.k32"
   text := "In saprobionts, digestion comes before absorption"
-  claim := .rel Rel.precedes (e_BLN_extracellular_digestion.inCtx { taxon := e_BLN_saprobionts }) e_BLN_sap_absorption
+  claim := .rel Rel.precedes (e_BLN_extracellular_digestion.inCtx { taxon := e_BLN_saprobiont }) e_BLN_sap_absorption
   evidence := []
 /-- Saprobionts carry out ammonification -/
 def aqa_3_5_4_5_k33 : Statement where
   id := "aqa-3.5.4-5.k33"
   text := "Saprobionts carry out ammonification"
-  claim := .rel Rel.capableOf e_BLN_saprobionts e_BLN_ammonification
+  claim := .rel Rel.capableOf e_BLN_saprobiont e_BLN_ammonification
   evidence := []
 /-- Ammonification breaks down organic nitrogen compounds -/
 def aqa_3_5_4_5_k34 : Statement where

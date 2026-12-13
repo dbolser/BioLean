@@ -78,7 +78,7 @@ def test_verdicts_are_fresh_and_cover_every_judgeable_row() -> None:
         assert bool(v["tiebreak"]) == judge.split_on_whole(v["draw_verdicts"].split(";")), k
         assert not v["tiebreak"] or v["verdict"] == v["tiebreak"], k
         assert v["tiebreak_model"] == (judge.TIEBREAK if v["tiebreak"] else ""), k
-    assert sum(bool(verdicts[k]["tiebreak"]) for k in g1_rows) == 10  # G1.13k: 3.2.4-13 now whole on all 3 draws, 3.1.4.1-9's draws agree once the selector rerun changed its input; 12 after G1.13j. G1.13j after G1.13d, e, g: 12 rows split on whole (3.2.2-8, 3.2.3-6, 3.2.4-8, -12, -13, 3.3.2-10, 3.3.4.1-7, 3.3.4.2-1 new; 3.3.1-2 agrees now); 5 after G1.13b: 3.2.4-11's draws agree once its facts are pinned; 6 before; 8 before G1.12k (3 agree on whole, 3.2.4-11 split); 16 before G1.12j: 8 of them now agree on whole
+    assert sum(bool(verdicts[k]["tiebreak"]) for k in g1_rows) == 11  # review of PR 110: 3.7.1-6 split (whole, in part, whole) after its linked-cross claim was restated. G1.13k: 3.2.4-13 now whole on all 3 draws, 3.1.4.1-9's draws agree once the selector rerun changed its input; 12 after G1.13j. G1.13j after G1.13d, e, g: 12 rows split on whole (3.2.2-8, 3.2.3-6, 3.2.4-8, -12, -13, 3.3.2-10, 3.3.4.1-7, 3.3.4.2-1 new; 3.3.1-2 agrees now); 5 after G1.13b: 3.2.4-11's draws agree once its facts are pinned; 6 before; 8 before G1.12k (3 agree on whole, 3.2.4-11 split); 16 before G1.12j: 8 of them now agree on whole
 
 
 def test_vote_takes_the_median_verdict_and_facts_stated_by_a_majority() -> None:
@@ -481,7 +481,7 @@ def test_local_terms_name_things_not_facts() -> None:
     from scripts.alevel import emit_written
 
     ents = emit_written.read_tsv(emit_written.ENTITIES_TSV)
-    assert sum(e["curie"].startswith("BLN:") for e in ents) == 1464 and len(ents) == 2060  # G1.13k: 432 new terms (409 local); 1055 and 1628 before; 1054 and 1627 before the constant region of one class (review of PR 109); 605 and 1032 before G1.13j; 596 and 1009 before G1.12l; 579 and 968 before G1.12k
+    assert sum(e["curie"].startswith("BLN:") for e in ents) == 1463 and len(ents) == 2059  # review of PR 110: the duplicate saprobionts alias dropped. G1.13k: 432 new terms (409 local); 1055 and 1628 before; 1054 and 1627 before the constant region of one class (review of PR 109); 605 and 1032 before G1.13j; 596 and 1009 before G1.12l; 579 and 968 before G1.12k
     for e in ents:
         assert not e["label"].endswith(".") and len(e["label"].split()) <= 12, e
         assert not re.search(r"\b(is|are|has|have|because|so that|therefore|which)\b", e["label"]), e

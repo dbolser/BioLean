@@ -161,7 +161,7 @@ aqa-3.7.1-6.k43	3.7.1-6	.effect @genetic_linkage .pos (.process @joint_inheritan
 aqa-3.7.1-6.k44	3.7.1-6	.quant .most (.rel #char @linked_cross_offspring @parental_combination)	Most offspring of a linked cross carry the parents' allele combinations
 aqa-3.7.1-6.k45	3.7.1-6	.quant .some (.rel #char @linked_cross_offspring @recombinant_combination)	A few offspring carry new combinations
 aqa-3.7.1-6.k46	3.7.1-6	.rel #formed @recombinant_combination @crossing_over	New combinations of linked alleles come from crossing over
-aqa-3.7.1-6.k47	3.7.1-6	.measure @linked_cross @pct_recombinant_offspring 0 50 "%"	Recombinants make up under half the offspring of a linked cross
+aqa-3.7.1-6.k47	3.7.1-6	.measure @linked_cross @pct_recombinant_offspring 0 50 "%"	Recombinants are expected to make up under half the offspring of a linked cross
 aqa-3.7.1-6.k48	3.7.1-6	.count @euploid_diploid_organism @allele_at_autosomal_locus 2	A normal diploid individual holds just two alleles at any one autosomal locus
 aqa-3.7.1-6.k49	3.7.1-6	.rel #char (@ia_allele.refine #partof @ia_io_genotype) @expressed_het	In IA IO, IA shows in the phenotype
 aqa-3.7.1-6.k50	3.7.1-6	.rel #char (@io_allele.refine #partof @ia_io_genotype) @masked_het	In IA IO, IO is hidden by IA
