@@ -1595,3 +1595,56 @@ Rerun (cached, so free):
     uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/Asthma/JoinStatements.lean \
         BioLean/Lib/Diseases/Asthma/Joins.lean
     uv run python scripts/coverage/g3.py --disease asthma
+## G3.15b: Friedreich ataxia, signed and searched
+
+**Symptoms 0 to 3 of 57 (5.3 percent), steps 0 to 5 of 9 (55.6 percent). Genes (FXN, 0 of 1) and treatments
+(omaveloxolone, 0 of 1) stay 0, so the lowest share stays 0.** First of the 8 G3.15 skeletons searched.
+
+**Search.** Pending route, subagents only: Opus queries and extraction (batches of 3 calls), Haiku checker (batches of
+8), Opus recheck of every Haiku-sound quote. `"need": 1`; all 25 links have a DisMech seed. 588 papers read, 108
+quotes (59 papers), all found word for word. Europe PMC was slow (other agents searching too); a run stops after three
+time-outs on one paper, and the HTTP cache lets a rerun resume.
+
+**Compound step names.** DisMech names four steps as pairs ("Frataxin Deficiency and Iron-Sulfur Cluster Assembly
+Defect", "Mitochondrial Bioenergetic Failure and Oxidative Stress", "FXN GAA Repeat Expansion and Epigenetic
+Silencing", "Dentate Nucleus and Spinocerebellar Tract Degeneration"). The generated meaning ("the quote must name
+both") made Haiku ask for all four parts: 81 of 108 quotes were "partly", and the root link (GAA expansion to frataxin
+deficiency) had 0 sound of 18, although many quotes say "GAA expansion ... leading to reduced frataxin". The 14
+meanings that touch these steps now say a quote names such a step if it names either part. Only the checker ran again
+on the 108 quotes (the meaning is also in the query and extraction prompts, so a full rerun would have searched again).
+
+| | Haiku sound | Opus kept | links with a sound quote |
+|---|---|---|---|
+| first meanings | 11 | 9 | 6 |
+| compound steps by either part | 37 | 34 (one against) | 10 (9 supporting) |
+
+- **Joined:** GAA expansion raises frataxin deficiency / Fe-S assembly defect (11 quotes from 9 papers); frataxin
+  deficiency raises bioenergetic failure and oxidative stress (12 quotes from 9 papers); oxidative stress to DRG neuron loss, optic atrophy (a general LHON/DOA statement),
+  beta-cell apoptosis; DRG loss to peripheral neuropathy and impaired proprioception; corticospinal tract degeneration
+  to Babinski sign and spasticity (general statements; the spasticity one is about HSP).
+- **Against:** the one sound quote on muscle weakness says the subclinical mitochondrial myopathy "does not typically
+  lead to weakness; most weakness is related to upper motor neuron issues" (PMID 41447358).
+- **Opus turned down 3** (`rejected.tsv`): beta-cell "death" is not apoptosis in the quote's own words (so diabetes
+  stays unjoined), DRG pooled with peripheral nerves for "overall ataxia severity", and an optic nerve energy statement.
+- **No quote:** ataxia, dysarthria, nystagmus, dysphagia (dentate step reached by none), hypertrophic cardiomyopathy
+  (cardiomyocyte step), scoliosis and pes cavus (skeletal step), areflexia, vibratory sense. Several of these are the
+  counted symptoms DisMech holds; papers state them as features of the disease, not as results of a step.
+- **Genes and treatment need join links** (G3.8's route), as for the first three small diseases.
+- **Sign fix after the search (PR 122 review).** The checker ran with the old signs: the root link and the two
+  cardiomyocyte links read "lowers" in its prompt and in `check/summary.json` and `opus/summary.json`, which are kept
+  as run. All three now read "raises" (`skeleton_links.py`, `NAMED_FOR_FUNCTION`). The root link's kept quotes all say
+  GAA expansion reduces frataxin, which is the corrected claim; the cardiomyocyte links have no sound quote.
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/friedreich_ataxia_links.json \
+        --out data/evidence/friedreich_ataxia/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/friedreich_ataxia/rejected.tsv --link-workers 2 --pending FILE
+    # checker only, on every quote, with the edited meanings
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/friedreich_ataxia_links.json \
+        --quotes data/evidence/friedreich_ataxia/links/marks.tsv --out data/evidence/friedreich_ataxia/check \
+        --checker-model haiku --pending FILE
+    # sound.tsv = the rows of check/marks.tsv with sound = yes; Opus recheck renders the Lean statements
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/friedreich_ataxia_links.json \
+        --quotes data/evidence/friedreich_ataxia/sound.tsv --out data/evidence/friedreich_ataxia/opus \
+        --checker-model opus --lean BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean --pending FILE
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/friedreich_ataxia_links.json \
+        BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean BioLean/Lib/Diseases/FriedreichAtaxia/Chains.lean

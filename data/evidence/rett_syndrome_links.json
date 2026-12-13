@@ -68,14 +68,14 @@
   {
    "id": "dysregulatedNeuronalGeneExpression__reducedSynapseAndDendriticSpineDensity",
    "agent": "Dysregulated Neuronal Gene Expression",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Reduced Synapse and Dendritic Spine Density",
    "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to reduced synapse and dendritic spine density. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_dysregulatedNeuronalGeneExpression_reducedSynapseAndDendriticSpineDensity",
-    "text": "dysregulated neuronal gene expression lowers Reduced Synapse and Dendritic Spine Density",
-    "claim": ".effect s_dysregulatedNeuronalGeneExpression .neg (.phenotype s_reducedSynapseAndDendriticSpineDensity)"
+    "text": "dysregulated neuronal gene expression raises reduced synapse and dendritic spine density",
+    "claim": ".effect s_dysregulatedNeuronalGeneExpression .pos (.phenotype s_reducedSynapseAndDendriticSpineDensity)"
    },
    "need": 1
   },
@@ -96,126 +96,126 @@
   {
    "id": "dysregulatedNeuronalGeneExpression__corticalExcitationInhibitionImbalance",
    "agent": "Dysregulated Neuronal Gene Expression",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Cortical Excitation/Inhibition Imbalance",
    "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to cortical excitation/inhibition imbalance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_dysregulatedNeuronalGeneExpression_corticalExcitationInhibitionImbalance",
-    "text": "dysregulated neuronal gene expression lowers Cortical Excitation/Inhibition Imbalance",
-    "claim": ".effect s_dysregulatedNeuronalGeneExpression .neg (.phenotype s_corticalExcitationInhibitionImbalance)"
+    "text": "dysregulated neuronal gene expression raises cortical excitation/inhibition imbalance",
+    "claim": ".effect s_dysregulatedNeuronalGeneExpression .pos (.phenotype s_corticalExcitationInhibitionImbalance)"
    },
    "need": 1
   },
   {
    "id": "nonCellAutonomousGlialInjuryOfNeurons__reducedSynapseAndDendriticSpineDensity",
    "agent": "Non-Cell-Autonomous Glial Injury of Neurons",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Reduced Synapse and Dendritic Spine Density",
    "meaning": "In Rett syndrome, non-cell-autonomous glial injury of neurons leads to reduced synapse and dendritic spine density. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_nonCellAutonomousGlialInjuryOfNeurons_reducedSynapseAndDendriticSpineDensity",
-    "text": "dendrite morphogenesis raises Reduced Synapse and Dendritic Spine Density",
-    "claim": ".effect s_nonCellAutonomousGlialInjuryOfNeurons .pos (.phenotype s_reducedSynapseAndDendriticSpineDensity)"
+    "text": "dendrite morphogenesis lowers reduced synapse and dendritic spine density",
+    "claim": ".effect s_nonCellAutonomousGlialInjuryOfNeurons .neg (.phenotype s_reducedSynapseAndDendriticSpineDensity)"
    },
    "need": 1
   },
   {
    "id": "corticalExcitationInhibitionImbalance__seizures",
    "agent": "Cortical Excitation/Inhibition Imbalance",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Seizures",
    "meaning": "In Rett syndrome, cortical excitation/inhibition imbalance leads to seizures. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_corticalExcitationInhibitionImbalance_seizures",
-    "text": "Cortical Excitation/Inhibition Imbalance lowers seizure",
-    "claim": ".effect s_corticalExcitationInhibitionImbalance .neg (.phenotype p_seizures)"
+    "text": "cortical excitation/inhibition imbalance raises seizure",
+    "claim": ".effect s_corticalExcitationInhibitionImbalance .pos (.phenotype p_seizures)"
    },
    "need": 1
   },
   {
    "id": "corticalExcitationInhibitionImbalance__gaitAbnormalities",
    "agent": "Cortical Excitation/Inhibition Imbalance",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Gait Abnormalities",
    "meaning": "In Rett syndrome, cortical excitation/inhibition imbalance leads to gait abnormalities. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_corticalExcitationInhibitionImbalance_gaitAbnormalities",
-    "text": "Cortical Excitation/Inhibition Imbalance lowers gait disturbance",
-    "claim": ".effect s_corticalExcitationInhibitionImbalance .neg (.phenotype p_gaitAbnormalities)"
+    "text": "cortical excitation/inhibition imbalance raises gait disturbance",
+    "claim": ".effect s_corticalExcitationInhibitionImbalance .pos (.phenotype p_gaitAbnormalities)"
    },
    "need": 1
   },
   {
    "id": "reducedSynapseAndDendriticSpineDensity__alteredNeuronalCalciumSignalingAndElectrophysiology",
    "agent": "Reduced Synapse and Dendritic Spine Density",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Altered Neuronal Calcium Signaling and Electrophysiology",
    "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to altered neuronal calcium signaling and electrophysiology. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedSynapseAndDendriticSpineDensity_alteredNeuronalCalciumSignalingAndElectrophysiology",
-    "text": "Reduced Synapse and Dendritic Spine Density lowers altered neuronal calcium signaling and electrophysiology",
-    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .neg (.phenotype s_alteredNeuronalCalciumSignalingAndElectrophysiology)"
+    "text": "reduced synapse and dendritic spine density raises altered neuronal calcium signaling and electrophysiology",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .pos (.phenotype s_alteredNeuronalCalciumSignalingAndElectrophysiology)"
    },
    "need": 1
   },
   {
    "id": "reducedSynapseAndDendriticSpineDensity__developmentalRegression",
    "agent": "Reduced Synapse and Dendritic Spine Density",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Developmental Regression",
    "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to developmental regression. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedSynapseAndDendriticSpineDensity_developmentalRegression",
-    "text": "Reduced Synapse and Dendritic Spine Density lowers developmental regression",
-    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .neg (.phenotype p_developmentalRegression)"
+    "text": "reduced synapse and dendritic spine density raises developmental regression",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .pos (.phenotype p_developmentalRegression)"
    },
    "need": 1
   },
   {
    "id": "reducedSynapseAndDendriticSpineDensity__globalDevelopmentalDelay",
    "agent": "Reduced Synapse and Dendritic Spine Density",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Global Developmental Delay",
    "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to global developmental delay. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedSynapseAndDendriticSpineDensity_globalDevelopmentalDelay",
-    "text": "Reduced Synapse and Dendritic Spine Density lowers global developmental delay",
-    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .neg (.phenotype p_globalDevelopmentalDelay)"
+    "text": "reduced synapse and dendritic spine density raises global developmental delay",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .pos (.phenotype p_globalDevelopmentalDelay)"
    },
    "need": 1
   },
   {
    "id": "reducedSynapseAndDendriticSpineDensity__intellectualDisability",
    "agent": "Reduced Synapse and Dendritic Spine Density",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Intellectual Disability",
    "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to intellectual disability. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedSynapseAndDendriticSpineDensity_intellectualDisability",
-    "text": "Reduced Synapse and Dendritic Spine Density lowers intellectual disability",
-    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .neg (.phenotype p_intellectualDisability)"
+    "text": "reduced synapse and dendritic spine density raises intellectual disability",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .pos (.phenotype p_intellectualDisability)"
    },
    "need": 1
   },
   {
    "id": "reducedSynapseAndDendriticSpineDensity__autisticBehavior",
    "agent": "Reduced Synapse and Dendritic Spine Density",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Autistic Behavior",
    "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to autistic behavior. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedSynapseAndDendriticSpineDensity_autisticBehavior",
-    "text": "Reduced Synapse and Dendritic Spine Density lowers autistic behavior",
-    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .neg (.phenotype p_autisticBehavior)"
+    "text": "reduced synapse and dendritic spine density raises autistic behavior",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .pos (.phenotype p_autisticBehavior)"
    },
    "need": 1
   },
@@ -348,28 +348,28 @@
   {
    "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__brainstemRespiratoryCircuitDysregulation",
    "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Brainstem Respiratory Circuit Dysregulation",
    "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to brainstem respiratory circuit dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_brainstemRespiratoryCircuitDysregulation",
-    "text": "altered neuronal calcium signaling and electrophysiology lowers Brainstem Respiratory Circuit Dysregulation",
-    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .neg (.phenotype s_brainstemRespiratoryCircuitDysregulation)"
+    "text": "altered neuronal calcium signaling and electrophysiology raises brainstem respiratory circuit dysregulation",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype s_brainstemRespiratoryCircuitDysregulation)"
    },
    "need": 1
   },
   {
    "id": "brainstemRespiratoryCircuitDysregulation__breathingAbnormalities",
    "agent": "Brainstem Respiratory Circuit Dysregulation",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Breathing Abnormalities",
    "meaning": "In Rett syndrome, brainstem respiratory circuit dysregulation leads to breathing abnormalities. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_brainstemRespiratoryCircuitDysregulation_breathingAbnormalities",
-    "text": "Brainstem Respiratory Circuit Dysregulation lowers abnormal pattern of respiration",
-    "claim": ".effect s_brainstemRespiratoryCircuitDysregulation .neg (.phenotype p_breathingAbnormalities)"
+    "text": "brainstem respiratory circuit dysregulation raises abnormal pattern of respiration",
+    "claim": ".effect s_brainstemRespiratoryCircuitDysregulation .pos (.phenotype p_breathingAbnormalities)"
    },
    "need": 1
   },

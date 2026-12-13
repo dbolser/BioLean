@@ -1,5 +1,5 @@
 {
- "_about": "The 33 DisMech links of sickle cell disease (BioLean/Lib/Diseases/SickleCellDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). Small disease: 1 sound paper a link.",
+ "_about": "The 33 DisMech links of sickle cell disease (BioLean/Lib/Diseases/SickleCellDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
  "context": "sickle cell disease",
  "lean": {
   "imports": [

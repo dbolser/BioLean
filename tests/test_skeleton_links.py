@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -121,8 +122,8 @@ pathophysiology:
       - {term: {id: "GO:0006954", label: inflammatory response}, modifier: INCREASED}
       - {term: {id: "GO:0032640", label: tumor necrosis factor production}, modifier: INCREASED}
     downstream:
-      - target: Fatty Acid Uptake
-  - name: Fatty Acid Uptake
+      - target: Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1
+  - name: Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1
     biological_processes:
       - {term: {id: "GO:0044539", label: long-chain fatty acid import into cell}, modifier: DECREASED}
       - {term: {id: "GO:0008286", label: insulin receptor signaling pathway}}
@@ -142,11 +143,12 @@ def test_a_loss_named_by_the_step_or_abnormal_on_its_term_flips_the_sign():
     assert got == {
         "betaCellDysfunction__chronicHyperglycemia": ".effect s_betaCellDysfunction .pos (.process s_chronicHyperglycemia)",
         "chronicHyperglycemia__retinopathy": ".effect s_chronicHyperglycemia .neg (.phenotype p_retinopathy)",
-        "tissueInflammation__fattyAcidUptake": ".effect s_tissueInflammation .neg (.phenotype s_fattyAcidUptake)",
+        "tissueInflammation__insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1":
+            ".effect s_tissueInflammation .neg (.phenotype s_insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1)",
     }
     # the search text reads in step-name terms: inflammation lowers the uptake the FATP1 step is named for (PR 111)
     effects = {link["id"]: link["effect"] for link in data["links"]}
-    assert effects["tissueInflammation__fattyAcidUptake"] == "lowers"
+    assert effects["tissueInflammation__insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1"] == "lowers"
     assert effects["chronicHyperglycemia__retinopathy"] == "raises"
 
 
@@ -154,3 +156,70 @@ def test_need_follows_the_disease_size():
     assert sl.need("type_2_diabetes") == 2 and sl.need("hemophilia_a") == 1
     data = json.loads((REPO_ROOT / "data" / "evidence" / "type_2_diabetes_links.json").read_text(encoding="utf-8"))
     assert all(link["need"] == 2 for link in data["links"])
+
+
+FRDA = yaml.safe_load(
+    r"""
+name: Toy Ataxia
+disease_term: {term: {id: "MONDO:0000004", label: toy ataxia}}
+pathophysiology:
+  - name: Repeat Expansion and Silencing
+    biological_processes:
+      - {term: {id: "GO:0010468", label: regulation of gene expression}, modifier: DECREASED}
+      - {term: {id: "GO:0006325", label: chromatin organization}, modifier: DYSREGULATED}
+    downstream:
+      - target: Frataxin Deficiency
+  - name: Frataxin Deficiency
+    biological_processes:
+      - {term: {id: "GO:0016226", label: iron-sulfur cluster assembly}, modifier: DECREASED}
+      - {term: {id: "GO:0006119", label: oxidative phosphorylation}, modifier: DECREASED}
+    downstream:
+      - target: Mitochondrial Injury
+  - name: Mitochondrial Injury
+    biological_processes:
+      - {term: {id: "GO:0006119", label: oxidative phosphorylation}, modifier: DECREASED}
+      - {term: {id: "GO:0000423", label: mitophagy}, modifier: DECREASED}
+    downstream:
+      - target: Ataxia
+phenotypes:
+  - name: Ataxia
+    phenotype_term: {term: {id: "HP:0001251", label: Ataxia}}
+"""
+)
+
+
+def test_a_local_step_is_the_disease_state_its_name_says():
+    # PR 122 review: local steps (more than one term, so the entity is the step itself) named for a disease state ("Mitochondrial Injury") whose processes DisMech marks
+    # DECREASED were read as the lost function, so the expansion "lowered" the deficiency and the chain "lowered" ataxia.
+    data = sl.links_file(ds.convert(FRDA, "toy_ataxia", "Toy.yaml"))
+    assert {link["id"]: link["lean"]["text"] for link in data["links"]} == {
+        "repeatExpansionAndSilencing__frataxinDeficiency": "repeat expansion and silencing raises frataxin deficiency",
+        "frataxinDeficiency__mitochondrialInjury": "frataxin deficiency raises mitochondrial injury",
+        "mitochondrialInjury__ataxia": "mitochondrial injury raises ataxia",
+    }
+    assert all(".pos" in link["lean"]["claim"] and link["effect"] == "raises" for link in data["links"])
+
+
+def skeleton_links_files() -> list[Path]:
+    return [p for p in sorted((REPO_ROOT / "data" / "evidence").glob("*_links.json"))
+            if "DisMech links of" in json.loads(p.read_text(encoding="utf-8"))["_about"]]
+
+
+def test_every_skeleton_chain_raises_its_symptom():
+    # Each chain from a root to a symptom, with every link stated, has a positive product of signs: the root's disease
+    # state raises the symptom. The one exception is a root whose Lean entity is the normal function its step loses
+    # (the claim's text names the term, not the step: aHUS's "negative regulation of complement activation"); losing it
+    # raises the symptom, so the product is negative.
+    files = skeleton_links_files()
+    assert len(files) >= 12
+    for path in files:
+        links = json.loads(path.read_text(encoding="utf-8"))["links"]
+        by_name = {link["lean"]["name"]: link for link in links}
+        for name, term in sc.chains(links, set(by_name)):
+            steps = [by_name[x] for x in re.findall(r"lit (\w+)", term)]
+            sign = 1
+            for link in steps:
+                sign *= -1 if ".neg " in link["lean"]["claim"] else 1
+            root = steps[0]
+            as_term = not root["lean"]["text"].lower().startswith(root["agent"].lower())
+            assert sign == (-1 if as_term else 1), (path.name, name, [link["lean"]["text"] for link in steps])

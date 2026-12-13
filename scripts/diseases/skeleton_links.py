@@ -40,23 +40,28 @@ def need(slug: str) -> int:
 
 
 LOSS = re.compile(r"\b(dysfunction|resistance|impaired|deficien\w*|defective|loss|failure)\b", re.I)
+# Local steps whose name is the normal function their disease lowers (DisMech marks its process DECREASED), checked by
+# hand across every pinned DisMech file (PR 122): every other local step is named for the disease state.
+NAMED_FOR_FUNCTION = frozenset({"Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1"})  # type 2 diabetes
 
 
 def flipped(node: Node) -> bool:
     """A step whose entity is the normal function while the step is its loss (or disorder).
 
-    Three ways to tell (G3.12f, G3.8i): DisMech marks the step's own term DECREASED or ABNORMAL ("Impaired
-    Thrombin Generation" is GO's blood coagulation; "Chronic Hyperglycemia" is glucose homeostasis, ABNORMAL);
-    the step's name says a loss its term's label does not ("Beta Cell Dysfunction" is insulin secretion);
-    or a local step named for a function whose process DisMech marks DECREASED and none INCREASED
-    ("Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1")."""
+    For an ontology term, two ways to tell (G3.12f, G3.8i): DisMech marks the step's own term DECREASED or
+    ABNORMAL ("Impaired Thrombin Generation" is GO's blood coagulation; "Chronic Hyperglycemia" is glucose
+    homeostasis, ABNORMAL); or the step's name says a loss its term's label does not ("Beta Cell Dysfunction" is
+    insulin secretion). A local (BIOLEAN) step's entity is its own name, which DisMech writes as the disease
+    state ("Cardiomyocyte Mitochondrial Injury", "FXN GAA Repeat Expansion and Epigenetic Silencing"), so it is
+    flipped only when that name is the normal function the disease loses (`NAMED_FOR_FUNCTION`). Guessing this
+    from a DECREASED process and no loss word misread 14 of 15 such steps (PR 122 review); a new one shows up
+    as a chain whose sign reads wrong (tests/test_skeleton_links.py)."""
     if node.node_kind != "step":
         return False
     base = node.curie.split("&", 1)[0]
     mods = {(curie, modifier) for _, curie, _, modifier in node.annotations}
     if base.startswith("BIOLEAN:"):
-        return (not LOSS.search(node.name) and any(m == "DECREASED" for _, m in mods)
-                and not any(m == "INCREASED" for _, m in mods))
+        return node.name in NAMED_FOR_FUNCTION
     if (base, "DECREASED") in mods or (base, "ABNORMAL") in mods:
         return True
     if (base, "INCREASED") in mods:  # DisMech says the term itself rises ("Neuronal Loss" is cell death, INCREASED)
@@ -66,7 +71,7 @@ def flipped(node: Node) -> bool:
 
 def named_for_function(node: Node) -> bool:
     """A flipped step whose name says the function, not its loss: the claim's sign already reads in name terms."""
-    return flipped(node) and node.curie.startswith("BIOLEAN:") and not LOSS.search(node.name)
+    return flipped(node) and node.curie.startswith("BIOLEAN:")
 
 
 def label_of(node: Node) -> str:
