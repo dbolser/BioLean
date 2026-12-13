@@ -159,6 +159,29 @@ def test_rheumatoid_arthritis_treatment_links_name_checklist_drugs_and_model_ent
         assert f"def {target} :" in src, k["id"]
 
 
+def test_type_2_diabetes_join_links_name_checklist_items_and_model_steps() -> None:
+    """G3.8c: each type 2 diabetes link is one checklist drug or gene, on a skeleton step (D1, D14: no symptom-only joins)."""
+    links = json.loads((REPO_ROOT / "data/evidence/type_2_diabetes_join_links.json").read_text(encoding="utf-8"))["links"]
+    checklists = REPO_ROOT / "data/diseases/checklists/type_2_diabetes"
+    ids = {}
+    for kind, col in (("treatments", "parent_molecule_chembl_id"), ("genes", "hgnc_id"), ("symptoms", "hpo_id")):
+        with (checklists / f"{kind}.tsv").open(encoding="utf-8") as f:
+            ids[kind] = {r[col] for r in csv.DictReader(f, delimiter="\t")}
+    assert {k["checklist"] for k in links} == {"treatments", "genes"}
+    assert len({k["item_id"] for k in links}) == len({k["lean"]["name"] for k in links}) == len(links)
+    lean = REPO_ROOT / "BioLean/Lib/Diseases"
+    src = (lean / "Type2Diabetes.lean").read_text(encoding="utf-8")
+    ents = (lean / "Type2Diabetes/JoinEntities.lean").read_text(encoding="utf-8")
+    steps = src.split("def steps : List Step")[1].split("\ndef ")[0].split("target := .")[1:]
+    step_ents = {s.split()[1].rstrip(",") for s in steps}
+    for k in links:
+        assert k["item_id"] in ids[k["checklist"]], k["id"]
+        agent, _, kind, target = CLAIM.match(k["lean"]["claim"]).groups()
+        prefix = "Entity .chemical := ⟨\"CHEMBL.COMPOUND:" if k["checklist"] == "treatments" else "Entity .gene := ⟨\""
+        assert f'def {agent} : {prefix}{k["item_id"]}"' in ents, k["id"]
+        assert target in step_ents, k["id"]
+
+
 def test_render_step_chains(tmp_path: Path) -> None:
     from render_step_chains import render, stated
 
