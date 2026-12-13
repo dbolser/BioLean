@@ -48,7 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.8c Asthma genes and treatments: Neon, delegated thread, resumed 2026-12-13 11:00 UTC from `t3/asthma-join-links`.
 - G2.17e Candidate functions for marker-defined cells, validation sample: Neon, delegated thread, started 2026-12-13 11:43 UTC.
-- G3.16 Parkinson's steps from GO-CAM and Reactome (step-out): Opus (personal), delegated thread, started 2026-12-13 12:3x UTC.
+- G2.8c Reactome entities with no outside id: Opus (personal), delegated thread, started 2026-12-13 13:0x UTC.
 
 ## Ready
 
@@ -80,10 +80,23 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.15c Symptom links beyond DisMech for the 8** (from G3.15). DisMech holds 10 to 54 of each checklist's HPO terms
   (Gaucher 20 of 147, adrenoleukodystrophy 10 of 92). Step out first: can HPO annotations or Monarch phenotype
   edges place the rest under a skeleton step before any hand-written links (as RA's G3.10b)?
-- **G3.16 Parkinson's steps are now the lowest share** (from PR 102): 6 of 38 (15.8 percent). Symptoms are 17 of 58.
-  Step out first (coordinator, 2026-12-13 12:0x UTC): before any paper search, check what the GO-CAM importer (PR 36)
-  and Reactome already hold for Parkinson's missing steps (PINK1/Parkin mitophagy, LRRK2 kinase, alpha-synuclein
-  aggregation, dopamine synthesis). Count steps each import fills; only the rest go to search.
+- **G3.16a Parkinson's: search the 23 DisMech step links** (bulk; from G3.16). GO-CAM and Reactome state none of
+  them (step-out done, `docs/g3-joins.md` "G3.16"). The links, one per uncovered step's shortest path to a covered
+  step or checklist symptom, are the rows of `data/evidence/parkinsons/stepout_imports.tsv` with `fills_steps` set.
+  Sign and search them as G3.8i did for type 2 diabetes (Haiku search and checker, Opus recheck), then render the
+  chains. Ceiling 29 of 38 steps (76.3 percent).
+- **G3.16b Parkinson's: 2 hand symptom links for 7 steps** (small; from G3.16). 7 steps end only at symptoms off the
+  checklist: REM sleep atonia loss (3 steps, to REM sleep behaviour disorder) and baroreflex failure (4 steps, to
+  neurogenic orthostatic hypotension, which HPO puts below the frequency bar). Hand links to sleep disturbance
+  (HP:0002360) and abnormal autonomic nervous system physiology (HP:0012332), both on the checklist, raise the ceiling
+  to 36 of 38 (94.7 percent). Search them with G3.16a, together with the 5 upstream DisMech links on those chains
+  that G3.16a's `fills_steps` filter leaves out (every link of a chain needs its quotes, `g3.py`):
+  `pontineTegmentalAlphaSynucleinPathology__lossOfDescendingDriveToInhibitoryPremotorNeurons`,
+  `lossOfDescendingDriveToInhibitoryPremotorNeurons__remSleepMuscleAtoniaLoss`,
+  `cardiacAndVascularSympatheticNoradrenergicDenervation__deficientNorepinephrineReleaseOnStanding`,
+  `intermediolateralNucleusPreganglionicNeuronLoss__deficientNorepinephrineReleaseOnStanding`,
+  `deficientNorepinephrineReleaseOnStanding__failureOfBaroreflexMediatedVasoconstriction`
+  (rows of `data/evidence/parkinsons/stepout_imports.tsv`).
 - **G3.17a Type 2 diabetes: search the 42 unlinked curated GO-placed genes** (bulk; from G3.17, PR 114; supersedes
   G3.8k). 43 of 243 checklist genes reach a step by curated GO (28 with experimental PMID seeds; GCK already joined,
   skeleton genes KCNJ11, PPARG, SLC30A8, TCF7L2 all placed). Write join links from `data/diseases/joins/gene_steps.tsv`
@@ -581,6 +594,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 117 (G3.16, Opus 5.5): **GO-CAM and Reactome state none of Parkinson's 69 DisMech step
+  links; steps stay 6 of 38 (15.8 percent).** All 2,175 human GO-CAM models: 0 PMID-cited causal edges between two
+  steps' processes (3 loose matches were shared-term artefacts or cited no paper); Reactome orders reactions and states
+  no cause between processes. Both describe normal function, the links disease. Remainder: 23 links would cover 23
+  steps (ceiling 29 of 38); 9 steps have no path to a checklist symptom, 7 of them fixable by 2 hand links (G3.16a, b).
+  `scripts/diseases/stepout_imports.py`.
 - 2026-12-13 pull request 115 (G3.15, Opus 5.5): **models for the 8 small diseases D3 brought in; 11 of 21 small
   diseases with checklists now have one (3 before).** Gaucher, Fabry, alpha-mannosidosis, achondroplasia, Rett,
   adrenoleukodystrophy, cystinosis, Friedreich ataxia are DisMech skeletons (`SMALL_ADDED`; 31 of 31 compile) with
