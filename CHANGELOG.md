@@ -29,8 +29,8 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   (D16) wrote 166 facts for 3.4, 3.5 and 3.7 (6.1 a row). An independent Opus reader flagged 3 of 167: why farmers
   fertilise is off a row about fertiliser's harm, "mRNA has no hydrogen bonds between its bases" is too absolute, and
   one fact was a fragment left by the copy test; all fixed. Haiku's controls pass on all 27 rows. Every plain row
-  stays whole; 7 heading rows (mRNA and tRNA structure, meiosis, natural selection, gene pool, variation) the judge had
-  passed on content it chose itself now fall short. Claims state 25 of 136 facts on these rows; 3.5's state none.
+  in 3.4, 3.5 and 3.7 stays whole; 7 heading rows (mRNA and tRNA structure, meiosis, natural selection, gene pool, variation) the judge had
+  passed on content it chose itself now fall short. Claims state 25 of 136 facts on the 22 new pinned rows with claims; 3.5's state none.
   Next: claims written to the facts (G1.13k). `docs/g1-judge.md`, "Sections 3.4, 3.5 and 3.7".
 
 ## 2026-12-13 (G1.13b and G1.13c: required facts for sections 3.2 and 3.3)
