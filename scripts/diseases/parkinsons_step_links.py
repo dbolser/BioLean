@@ -78,7 +78,8 @@ TARGET_OF_KIND = {"process": "process", "phenotype": "phenotype", "function": "a
 
 # G3.16b: the two hand links that end the REM sleep and baroreflex chains at a checklist symptom; G3.16e: one hand link
 # that steps over DisMech's intermediate REM step (papers state a sublaterodorsal lesion's outcome, REM sleep without
-# atonia, not the lost projection). A hand link ends at a checklist symptom (`symptom`) or at a skeleton step (`target`).
+# atonia, not the lost projection); G3.13e: raphe neuron loss to the model's serotonergic transmission. A hand link ends
+# at a checklist symptom (`symptom`), a skeleton step (`target`) or a model entity in its normal sense (`entity`).
 HAND = [
     {
         "id": "pontineTegmentalAlphaSynucleinPathology__remSleepMuscleAtoniaLoss",
@@ -95,6 +96,22 @@ HAND = [
                    "is alpha-synuclein (fibril injection). A lesion, ablation, silencing, neuron loss or "
                    "degeneration of the SLD with no alpha-synuclein named is not the link; nor is an imaging or "
                    "post-mortem association with no causal word, or damage to the locus coeruleus alone.",
+    },
+    {
+        # G3.13e: as program 12's nigral neuron loss lowers striatal dopamine; the model's anxiety and fatigue links
+        # start at serotonergic transmission, so this joins DisMech step 11 to them.
+        "id": "serotonergicRapheNeuronLoss__serotonergicTransmission",
+        "source": "s_serotonergicRapheNeuronLoss",
+        "entity": ("serotonergicTransmission", "process", "Serotonergic synaptic transmission"),
+        "meaning": "In Parkinson's disease, loss or degeneration of the serotonergic neurons of the raphe nuclei "
+                   "(dorsal and median raphe; their Lewy pathology) lowers serotonergic transmission: less serotonin "
+                   "or 5-HIAA, fewer serotonin transporter (SERT) sites or less serotonergic innervation in the "
+                   "striatum, cortex, limbic regions or cerebrospinal fluid. The quote must name the raphe neurons "
+                   "(their loss, degeneration or pathology) or the loss of serotonergic neurons, and say that it "
+                   "causes, produces or underlies reduced serotonin, serotonergic transmission, SERT binding or "
+                   "serotonergic innervation (in Parkinson's disease, an animal model, or in general). Reduced SERT "
+                   "binding or serotonin with no word about the neurons' loss is not the link; nor is a drug's effect "
+                   "on serotonin.",
     },
     {
         "id": "remSleepMuscleAtoniaLoss__sleepDisturbance",
@@ -133,6 +150,8 @@ SEEDS = {
     # Colitis and gut inflammation raise enteric alpha-synuclein; gut-seeded fibrils cause gut dysfunction.
     "intestinalInflammationAndBarrierDysfunction__entericAlphaSynucleinSeeding": [
         "37284635", "28651250", "31079293", "31123415", "41654526"],
+    # G3.13e: DisMech's raphe table (step 11's only citation).
+    "serotonergicRapheNeuronLoss__serotonergicTransmission": ["42646502"],
     "entericAlphaSynucleinSeeding__constipation": ["32066981", "30774946", "40835100", "41808195", "31255487",
                                                    "20856865"],
 }
@@ -192,12 +211,17 @@ def main() -> None:
             tnode = nodes[h["target"]]
             ent, tk, tn, tt = end(tnode)
             label, checklist = tnode.name, {}
+        elif "entity" in h:  # a model entity in its normal sense (G3.13e)
+            ent, tk, label = h["entity"]
+            tn, tt, checklist = True, label.lower(), {}
         else:
             (ent, label), tk, tn, checklist = h["symptom"], "phenotype", False, {"checklist": "symptoms"}
             tt = label.lower()
         neg = an != tn
         links.append({
-            "id": h["id"], **checklist, "agent": node.name, "effect": "raises", "target": label,
+            # the names say the disorder, so "raises", except toward a model entity in its normal sense
+            "id": h["id"], **checklist, "agent": node.name,
+            "effect": "lowers" if "entity" in h and neg else "raises", "target": label,
             "meaning": old.get(h["id"], {}).get("meaning") or h["meaning"], "seed_pmids": SEEDS.get(h["id"], []),
             "lean": {"name": "st_" + h["id"].replace("__", "_"),
                      "text": f"{at} {'lowers' if neg else 'raises'} {tt}",
@@ -208,7 +232,8 @@ def main() -> None:
         "_about": "G3.16a, b: Parkinson's DisMech step links on each uncovered step's shortest path to a covered step "
                   "or checklist symptom (stepout_imports.tsv, fills_steps), the 5 upstream links on the REM sleep and "
                   "baroreflex chains, 2 hand links ending those chains at a checklist symptom, and G3.16e's hand link "
-                  "from pontine pathology to REM atonia loss. Written by "
+                  "from pontine pathology to REM atonia loss, and G3.13e's from raphe neuron loss to serotonergic "
+                  "transmission. Written by "
                   "scripts/diseases/parkinsons_step_links.py; `meaning` may be edited by hand. Ends that are model "
                   "steps are the model's entities (BioLean/Stress/Parkinsons/Entities.lean); new steps are in "
                   "StepEntities.lean. Seeds are DisMech's cited PMIDs plus G3.16e's hand-picked ones (SEEDS). 2 sound "

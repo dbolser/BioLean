@@ -1,5 +1,5 @@
 {
- "_about": "G3.16a, b: Parkinson's DisMech step links on each uncovered step's shortest path to a covered step or checklist symptom (stepout_imports.tsv, fills_steps), the 5 upstream links on the REM sleep and baroreflex chains, 2 hand links ending those chains at a checklist symptom, and G3.16e's hand link from pontine pathology to REM atonia loss. Written by scripts/diseases/parkinsons_step_links.py; `meaning` may be edited by hand. Ends that are model steps are the model's entities (BioLean/Stress/Parkinsons/Entities.lean); new steps are in StepEntities.lean. Seeds are DisMech's cited PMIDs plus G3.16e's hand-picked ones (SEEDS). 2 sound papers a link (G3's bar).",
+ "_about": "G3.16a, b: Parkinson's DisMech step links on each uncovered step's shortest path to a covered step or checklist symptom (stepout_imports.tsv, fills_steps), the 5 upstream links on the REM sleep and baroreflex chains, 2 hand links ending those chains at a checklist symptom, and G3.16e's hand link from pontine pathology to REM atonia loss, and G3.13e's from raphe neuron loss to serotonergic transmission. Written by scripts/diseases/parkinsons_step_links.py; `meaning` may be edited by hand. Ends that are model steps are the model's entities (BioLean/Stress/Parkinsons/Entities.lean); new steps are in StepEntities.lean. Seeds are DisMech's cited PMIDs plus G3.16e's hand-picked ones (SEEDS). 2 sound papers a link (G3's bar).",
  "context": "Parkinson's disease",
  "lean": {
   "imports": [
@@ -489,6 +489,22 @@
     "name": "st_pontineTegmentalAlphaSynucleinPathology_remSleepMuscleAtoniaLoss",
     "text": "pontine tegmental alpha-synuclein pathology raises rem sleep muscle atonia loss",
     "claim": ".effect pontineTegmentalAlphaSynucleinPathology .pos (.phenotype remSleepMuscleAtoniaLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "serotonergicRapheNeuronLoss__serotonergicTransmission",
+   "agent": "Serotonergic Raphe Neuron Loss",
+   "effect": "lowers",
+   "target": "Serotonergic synaptic transmission",
+   "meaning": "In Parkinson's disease, loss or degeneration of the serotonergic neurons of the raphe nuclei (dorsal and median raphe; their Lewy pathology) lowers serotonergic transmission: less serotonin or 5-HIAA, fewer serotonin transporter (SERT) sites or less serotonergic innervation in the striatum, cortex, limbic regions or cerebrospinal fluid. The quote must name the raphe neurons (their loss, degeneration or pathology) or the loss of serotonergic neurons, and say that it causes, produces or underlies reduced serotonin, serotonergic transmission, SERT binding or serotonergic innervation (in Parkinson's disease, an animal model, or in general). Reduced SERT binding or serotonin with no word about the neurons' loss is not the link; nor is a drug's effect on serotonin.",
+   "seed_pmids": [
+    "42646502"
+   ],
+   "lean": {
+    "name": "st_serotonergicRapheNeuronLoss_serotonergicTransmission",
+    "text": "serotonergic raphe neuron loss lowers serotonergic synaptic transmission",
+    "claim": ".effect serotonergicRapheNeuronLoss .neg (.process serotonergicTransmission)"
    },
    "need": 2
   },
