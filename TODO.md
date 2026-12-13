@@ -52,6 +52,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.12h aHUS last 9 symptoms and DGKE: Opus, delegated thread, 2026-12-13 07:4x UTC, resumed from `t3/ahus-symptom-coverage`.
 - G3.8f RA's other GO-placed genes: Opus, delegated thread, 2026-12-13 08:0x UTC, resumed from `g3.8f-ra-genes`.
 - G1.13j Claims for the 3.2 and 3.3 heading facts (immune rows first): Opus, delegated thread, 2026-12-13 08:4x UTC.
+- G1.13d, e, g Required facts for 3.4, 3.5 and 3.7 (27 heading rows, merge route): Opus, delegated thread, 2026-12-13 09:xx UTC,
+  branch `t3/g1-genetic-energy-headings`.
 
 ## Ready
 
