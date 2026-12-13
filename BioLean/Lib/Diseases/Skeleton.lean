@@ -28,8 +28,9 @@ structure Candidate where
 /-- How a step got its identifier. -/
 inductive Grounding
   /-- The source gives exactly one process, function or chemical term: the step carries that id,
-  placed in the one cell type and one site the source gives, if any. The term annotates the step;
-  whether it names the step is not checked here. -/
+  placed in the one cell type and one site the source gives, if any. The term annotates the step.
+  When the term is unmarked, or two steps would share it, a person has judged that it names the
+  step (`data/diseases/step_terms.tsv`). -/
   | term
   /-- The source gives no such term: local id. -/
   | noTerm
@@ -40,6 +41,11 @@ inductive Grounding
   the term ("Blood-brain barrier dysfunction" with extracellular matrix organization), so it gets a
   local id and the term stays an annotation. -/
   | undirectedTerm
+  /-- The source gives exactly one such term, but a person judged it a related process (a cause, a
+  consequence, a far broader class) or another step's term, not this step
+  (`data/diseases/step_terms.tsv`): "Dopaminergic Neuron Loss" is not dopamine biosynthesis. Local
+  id; the term stays an annotation. -/
+  | relatedTerm
   deriving DecidableEq, Repr
 
 /-- An ontology term the source attaches to a step, kept as given. `modifier` is the source's

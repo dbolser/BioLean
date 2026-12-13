@@ -44,7 +44,7 @@ def st_redBloodCellSickling_chronicHemolysis : Statement where
 def st_redBloodCellSickling_erythrocyteDehydration : Statement where
   id := "st_redBloodCellSickling_erythrocyteDehydration"
   text := "red blood cell sickling raises erythrocyte dehydration"
-  claim := .effect s_redBloodCellSickling .pos (.process s_erythrocyteDehydration)
+  claim := .effect s_redBloodCellSickling .pos (.phenotype s_erythrocyteDehydration)
   evidence := [
     { pmid := 8326017, year := 1993, kind := .inVitro, polarity := .supports, note := "When homozygous hemoglobin S cells were dehydrated by incubation in the presence of 100 microM CaCl2 and the ionophore A23187, or by exposure to cycles of oxygenation and deoxygenation, CLT effectively inhibited cell dehydration and K+ loss." },
     { pmid := 29910743, year := 2018, kind := .review, polarity := .supports, note := "In sickle cell disease, the K-Cl cotransporter is also activated at low oxygen tensions, causing efflux of K+ and subsequently loss of water by aquaporins (AQ1), while under normal conditions KCC is only active at normal pO2." },

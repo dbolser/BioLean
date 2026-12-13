@@ -36,6 +36,9 @@ from build_disease_data import (  # noqa: E402
 DISEASES_DIR = REPO_ROOT / "data" / "diseases"
 LEAN_DIR = REPO_ROOT / "BioLean" / "Lib" / "Diseases"
 STATS_PATH = DISEASES_DIR / "skeletons.tsv"
+# A person's judgement of each step whose one term is unmarked, or shared with another step: is the term the step
+# (keep) or a related process (local)? G3.4b, G3.15d.
+STEP_TERMS_PATH = DISEASES_DIR / "step_terms.tsv"
 
 # How many small diseases to take from each category, in the order of `small.tsv`.
 SMALL_PICK = {"inborn_error_of_immunity": 4, "alevel": 3, "single_gene_dismech": 3}
@@ -67,7 +70,7 @@ POLARITY = {"SUPPORT": "supports", "REFUTE": "refutes"}
 
 STATS_COLUMNS = [
     "slug", "size", "dismech_file", "module", "steps", "grounded", "local_no_term",
-    "local_several_terms", "local_undirected_term", "shared_ids", "symptoms", "local_symptoms", "genes", "genes_without_id", "links",
+    "local_several_terms", "local_undirected_term", "local_related_term", "shared_ids", "symptoms", "local_symptoms", "genes", "genes_without_id", "links",
     "links_to_step", "links_to_symptom", "links_to_other", "links_unresolved", "candidates",
     "links_without_candidate", "other_refs", "compiles",
 ]
@@ -132,7 +135,7 @@ class Node:
     curie: str
     lean: str  # Lean term of type `Entity kind`
     node_kind: str  # step, symptom, other, unresolved
-    grounding: str = ""  # steps only: term, noTerm, severalTerms, undirectedTerm
+    grounding: str = ""  # steps only: term, noTerm, severalTerms, undirectedTerm, relatedTerm
     annotations: list[tuple[str, str, str, str]] = field(default_factory=list)
     presence: str = ""  # other (biomarker) targets only: DisMech's `presence` (DECREASED: low cortisol)
 
@@ -173,6 +176,7 @@ class Skeleton:
             "local_no_term": ground["noTerm"],
             "local_several_terms": ground["severalTerms"],
             "local_undirected_term": ground["undirectedTerm"],
+            "local_related_term": ground["relatedTerm"],
             "shared_ids": sum(1 for s in self.steps if curies[s.curie] > 1),
             "symptoms": len(self.symptoms),
             "local_symptoms": sum(1 for s in self.symptoms if s.curie.startswith("BIOLEAN:")),
@@ -201,7 +205,18 @@ def undirected(curie: str, annotations: list[tuple[str, str, str, str]]) -> bool
     return bool(mods) and mods <= UNDIRECTED
 
 
-def step_node(step: dict, slug: str, names: Names, local: Names) -> Node:
+def load_step_terms(path: Path = STEP_TERMS_PATH) -> dict[tuple[str, str], tuple[str, str]]:
+    """(slug, step name) to (term, verdict) from `step_terms.tsv`; verdict is keep or local."""
+    with path.open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    bad = [row for row in rows if row["verdict"] not in ("keep", "local") or not row["reason"].strip()]
+    if bad:
+        raise ValueError(f"{path.name}: each row needs verdict keep or local and a reason: {bad}")
+    return {(row["slug"], row["step"]): (row["term"], row["verdict"]) for row in rows}
+
+
+def step_node(step: dict, slug: str, names: Names, local: Names,
+              judged: dict[tuple[str, str], tuple[str, str]]) -> Node:
     annotations: list[tuple[str, str, str, str]] = []
     by_slot: dict[str, list[tuple[str, str]]] = {}
     for slot, value in step.items():
@@ -221,9 +236,14 @@ def step_node(step: dict, slug: str, names: Names, local: Names) -> Node:
 
     name = str(step["name"])
     ident = names.fresh("s_" + camel(name))
-    if len(what) != 1 or undirected(what[0][1], annotations):
+    term, verdict = judged.get((slug, name), ("", ""))
+    if verdict and (len(what) != 1 or what[0][1] != term):
+        raise ValueError(f"{STEP_TERMS_PATH.name}: {slug} step {name!r} is judged on {term}, but DisMech gives "
+                         f"{[w[1] for w in what]}: judge it again")
+    if len(what) != 1 or undirected(what[0][1], annotations) or verdict == "local":
         curie = local.fresh(f"BIOLEAN:{slug}.{snake(name)}")
-        grounding = "undirectedTerm" if len(what) == 1 else "severalTerms" if what else "noTerm"
+        grounding = ("severalTerms" if what else "noTerm") if len(what) != 1 else (
+            "undirectedTerm" if undirected(what[0][1], annotations) else "relatedTerm")
         return Node(ident, name, "phenotype", curie, entity("phenotype", curie, name), "step", grounding, annotations)
 
     kind, curie, label = what[0]
@@ -241,12 +261,26 @@ def step_node(step: dict, slug: str, names: Names, local: Names) -> Node:
     return Node(ident, name, kind, curie, lean, "step", "term", annotations)
 
 
-def convert(doc: dict, slug: str, source_file: str) -> Skeleton:
+def convert(doc: dict, slug: str, source_file: str,
+            judged: dict[tuple[str, str], tuple[str, str]] | None = None) -> Skeleton:
+    """`judged`: `step_terms.tsv` rows (read from the file when not given)."""
     names, local = Names(), Names()  # local: our own CURIEs, so distinct names never share one
     disease = term_of(doc.get("disease_term")) or (f"BIOLEAN:{slug}", str(doc.get("name") or slug))
+    judged = load_step_terms() if judged is None else judged
 
     by_name: dict[str, Node] = {}
-    steps = [step_node(step, slug, names, local) for step in doc.get("pathophysiology") or []]
+    steps = [step_node(step, slug, names, local, judged) for step in doc.get("pathophysiology") or []]
+    # Two steps on one term would make a link between them a claim of the term on itself (G3.15d: Gaucher's
+    # "Impaired Sphingolipid Catabolism raises Glucosylsphingosine Accumulation" read as sphingolipid catabolism
+    # raising itself). A person picks the step the term names, if any; the others become local.
+    on_term: dict[str, list[str]] = {}
+    for node in steps:
+        if node.grounding == "term":
+            on_term.setdefault(node.curie.split("&", 1)[0], []).append(node.name)
+    shared = {curie: names_ for curie, names_ in on_term.items() if len(names_) > 1}
+    if shared:
+        raise ValueError(f"{source_file}: steps share a term: {shared}. Add {STEP_TERMS_PATH.name} rows "
+                         "(keep the one step the term names, if any; local for the rest)")
     for node in steps:
         by_name.setdefault(node.name, node)
 
@@ -392,11 +426,11 @@ def render(sk: Skeleton, source: str) -> str:
         "",
         "-- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.",
         "#guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,",
-        "    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,",
-        "    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==",
+        "    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,",
+        "    skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==",
         f"  ({stats['steps']}, {stats['grounded']}, {stats['local_no_term']}, {stats['local_several_terms']}, "
-        f"{stats['local_undirected_term']}, {stats['shared_ids']}, {stats['symptoms']}, {stats['local_symptoms']}, "
-        f"{stats['genes']})",
+        f"{stats['local_undirected_term']}, {stats['local_related_term']}, {stats['shared_ids']}, {stats['symptoms']}, "
+        f"{stats['local_symptoms']}, {stats['genes']})",
         "#guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,",
         "    skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==",
         f"  ({stats['links']}, {stats['links_to_step']}, {stats['links_to_symptom']}, {stats['links_to_other']}, "
@@ -494,10 +528,11 @@ def main() -> None:
     total = Counter()
     for row in rows:
         total.update({k: v for k, v in row.items() if isinstance(v, int)})
-    local = total["local_no_term"] + total["local_several_terms"] + total["local_undirected_term"]
+    local = sum(total[k] for k in ("local_no_term", "local_several_terms", "local_undirected_term", "local_related_term"))
     print(f"{len(rows)} diseases, {total['steps']} steps, {total['links']} links")
     print(f"steps with a local id: {local} of {total['steps']} ({total['local_no_term']} no term, "
-          f"{total['local_several_terms']} several terms, {total['local_undirected_term']} one undirected term)")
+          f"{total['local_several_terms']} several terms, {total['local_undirected_term']} one undirected term, "
+          f"{total['local_related_term']} one related term)")
     if args.compile:
         print(f"modules that compile: {sum(r['compiles'] == 'yes' for r in rows)} of {len(rows)}")
 

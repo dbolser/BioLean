@@ -16,11 +16,11 @@ def s_mosquitoInoculationAndSporozoiteSkinToLiverMigration : Entity .phenotype :
 def s_cspMediatedHepatocyteInvasionAndHepaticSchizogony : Entity .phenotype := ⟨"BIOLEAN:malaria.csp_mediated_hepatocyte_invasion_and_hepatic_schizogony", "CSP-mediated hepatocyte invasion and hepatic schizogony"⟩
 def s_erythrocyticSchizontRuptureAndMalariaParoxysm : Entity .phenotype := ⟨"BIOLEAN:malaria.erythrocytic_schizont_rupture_and_malaria_paroxysm", "Erythrocytic schizont rupture and malaria paroxysm"⟩
 def s_infectedErythrocyteSequestrationAndCytoadherence : Entity .process := (⟨"GO:0007155", "cell adhesion"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0000178", "blood"⟩ : Entity .anatomy) }
-def s_bloodBrainBarrierDysfunctionInCerebralMalaria : Entity .process := (⟨"GO:0006954", "inflammatory response"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0000955", "brain"⟩ : Entity .anatomy), cellType := some (⟨"CL:0000115", "endothelial cell"⟩ : Entity .cellType) }
-def s_epcrAssociatedEndothelialPathology : Entity .process := (⟨"GO:0006954", "inflammatory response"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000115", "endothelial cell"⟩ : Entity .cellType) }
-def s_cerebrovascularCD8PositiveTCellEngagement : Entity .process := (⟨"GO:0006954", "inflammatory response"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0000955", "brain"⟩ : Entity .anatomy), cellType := some (⟨"CL:0000084", "T cell"⟩ : Entity .cellType) }
-def s_aboDependentRosettingAndSevereMalariaRisk : Entity .process := (⟨"GO:0007155", "cell adhesion"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0000178", "blood"⟩ : Entity .anatomy), cellType := some (⟨"CL:0000232", "erythrocyte"⟩ : Entity .cellType) }
-def s_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia : Entity .process := (⟨"GO:0006909", "phagocytosis"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002106", "spleen"⟩ : Entity .anatomy) }
+def s_bloodBrainBarrierDysfunctionInCerebralMalaria : Entity .phenotype := ⟨"BIOLEAN:malaria.blood_brain_barrier_dysfunction_in_cerebral_malaria", "Blood-brain barrier dysfunction in cerebral malaria"⟩
+def s_epcrAssociatedEndothelialPathology : Entity .phenotype := ⟨"BIOLEAN:malaria.epcr_associated_endothelial_pathology", "EPCR-associated endothelial pathology"⟩
+def s_cerebrovascularCD8PositiveTCellEngagement : Entity .phenotype := ⟨"BIOLEAN:malaria.cerebrovascular_cd8_positive_t_cell_engagement", "Cerebrovascular CD8-positive T-cell engagement"⟩
+def s_aboDependentRosettingAndSevereMalariaRisk : Entity .phenotype := ⟨"BIOLEAN:malaria.abo_dependent_rosetting_and_severe_malaria_risk", "ABO-dependent rosetting and severe malaria risk"⟩
+def s_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia : Entity .phenotype := ⟨"BIOLEAN:malaria.bystander_destruction_of_uninfected_erythrocytes_in_severe_malarial_anemia", "Bystander Destruction of Uninfected Erythrocytes in Severe Malarial Anemia"⟩
 def s_hypnozoitePersistenceAndVivaxRelapse : Entity .phenotype := ⟨"BIOLEAN:malaria.hypnozoite_persistence_and_vivax_relapse", "Hypnozoite persistence and vivax relapse"⟩
 def s_reducedK13AbundanceAndHemoglobinEndocytosis : Entity .process := ⟨"GO:0006897", "endocytosis"⟩
 def s_raisedBaselineParasiteStressResponse : Entity .process := ⟨"GO:0033554", "cellular response to stress"⟩
@@ -59,16 +59,16 @@ def steps : List Step := [
     grounding := .noTerm, annotations := [{ slot := "cell_types", curie := "CL:0000232", label := "erythrocyte" }, { slot := "locations", curie := "UBERON:0000178", label := "blood" }] },
   { name := "Infected erythrocyte sequestration and cytoadherence", target := .process s_infectedErythrocyteSequestrationAndCytoadherence, curie := s_infectedErythrocyteSequestrationAndCytoadherence.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000232", label := "erythrocyte" }, { slot := "cell_types", curie := "CL:0000115", label := "endothelial cell" }, { slot := "biological_processes", curie := "GO:0007155", label := "cell adhesion" }, { slot := "locations", curie := "UBERON:0000178", label := "blood" }] },
-  { name := "Blood-brain barrier dysfunction in cerebral malaria", target := .process s_bloodBrainBarrierDysfunctionInCerebralMalaria, curie := s_bloodBrainBarrierDysfunctionInCerebralMalaria.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000115", label := "endothelial cell" }, { slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }, { slot := "locations", curie := "UBERON:0000955", label := "brain" }] },
-  { name := "EPCR-associated endothelial pathology", target := .process s_epcrAssociatedEndothelialPathology, curie := s_epcrAssociatedEndothelialPathology.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000115", label := "endothelial cell" }, { slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }] },
-  { name := "Cerebrovascular CD8-positive T-cell engagement", target := .process s_cerebrovascularCD8PositiveTCellEngagement, curie := s_cerebrovascularCD8PositiveTCellEngagement.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000084", label := "T cell" }, { slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }, { slot := "locations", curie := "UBERON:0000955", label := "brain" }] },
-  { name := "ABO-dependent rosetting and severe malaria risk", target := .process s_aboDependentRosettingAndSevereMalariaRisk, curie := s_aboDependentRosettingAndSevereMalariaRisk.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000232", label := "erythrocyte" }, { slot := "biological_processes", curie := "GO:0007155", label := "cell adhesion" }, { slot := "locations", curie := "UBERON:0000178", label := "blood" }] },
-  { name := "Bystander Destruction of Uninfected Erythrocytes in Severe Malarial Anemia", target := .process s_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia, curie := s_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000232", label := "erythrocyte" }, { slot := "cell_types", curie := "CL:0000235", label := "macrophage" }, { slot := "biological_processes", curie := "GO:0006909", label := "phagocytosis" }, { slot := "locations", curie := "UBERON:0002106", label := "spleen" }] },
+  { name := "Blood-brain barrier dysfunction in cerebral malaria", target := .phenotype s_bloodBrainBarrierDysfunctionInCerebralMalaria, curie := s_bloodBrainBarrierDysfunctionInCerebralMalaria.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000115", label := "endothelial cell" }, { slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }, { slot := "locations", curie := "UBERON:0000955", label := "brain" }] },
+  { name := "EPCR-associated endothelial pathology", target := .phenotype s_epcrAssociatedEndothelialPathology, curie := s_epcrAssociatedEndothelialPathology.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000115", label := "endothelial cell" }, { slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }] },
+  { name := "Cerebrovascular CD8-positive T-cell engagement", target := .phenotype s_cerebrovascularCD8PositiveTCellEngagement, curie := s_cerebrovascularCD8PositiveTCellEngagement.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000084", label := "T cell" }, { slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }, { slot := "locations", curie := "UBERON:0000955", label := "brain" }] },
+  { name := "ABO-dependent rosetting and severe malaria risk", target := .phenotype s_aboDependentRosettingAndSevereMalariaRisk, curie := s_aboDependentRosettingAndSevereMalariaRisk.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000232", label := "erythrocyte" }, { slot := "biological_processes", curie := "GO:0007155", label := "cell adhesion" }, { slot := "locations", curie := "UBERON:0000178", label := "blood" }] },
+  { name := "Bystander Destruction of Uninfected Erythrocytes in Severe Malarial Anemia", target := .phenotype s_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia, curie := s_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000232", label := "erythrocyte" }, { slot := "cell_types", curie := "CL:0000235", label := "macrophage" }, { slot := "biological_processes", curie := "GO:0006909", label := "phagocytosis" }, { slot := "locations", curie := "UBERON:0002106", label := "spleen" }] },
   { name := "Hypnozoite persistence and vivax relapse", target := .phenotype s_hypnozoitePersistenceAndVivaxRelapse, curie := s_hypnozoitePersistenceAndVivaxRelapse.curie,
     grounding := .noTerm, annotations := [{ slot := "locations", curie := "UBERON:0002107", label := "liver" }] },
   { name := "Reduced K13 Abundance and Hemoglobin Endocytosis", target := .process s_reducedK13AbundanceAndHemoglobinEndocytosis, curie := s_reducedK13AbundanceAndHemoglobinEndocytosis.curie,
@@ -92,8 +92,8 @@ def links : List UnsignedLink := [
   { id := "erythrocyticSchizontRuptureAndMalariaParoxysm__chills", agent := s_erythrocyticSchizontRuptureAndMalariaParoxysm, target := .phenotype p_chills, targetKind := .symptom,
     candidates := [
       { pmid := 21499691, polarity := .supports, snippet := "The rupture of the schizont and release of merozoites give rise to the so-called malaria paroxysms with spiking fever and rigors." }] },
-  { id := "infectedErythrocyteSequestrationAndCytoadherence__bloodBrainBarrierDysfunctionInCerebralMalaria", agent := s_infectedErythrocyteSequestrationAndCytoadherence, target := .process s_bloodBrainBarrierDysfunctionInCerebralMalaria, targetKind := .step },
-  { id := "infectedErythrocyteSequestrationAndCytoadherence__epcrAssociatedEndothelialPathology", agent := s_infectedErythrocyteSequestrationAndCytoadherence, target := .process s_epcrAssociatedEndothelialPathology, targetKind := .step,
+  { id := "infectedErythrocyteSequestrationAndCytoadherence__bloodBrainBarrierDysfunctionInCerebralMalaria", agent := s_infectedErythrocyteSequestrationAndCytoadherence, target := .phenotype s_bloodBrainBarrierDysfunctionInCerebralMalaria, targetKind := .step },
+  { id := "infectedErythrocyteSequestrationAndCytoadherence__epcrAssociatedEndothelialPathology", agent := s_infectedErythrocyteSequestrationAndCytoadherence, target := .phenotype s_epcrAssociatedEndothelialPathology, targetKind := .step,
     candidates := [
       { pmid := 27939609, polarity := .supports, snippet := "The recent discovery that parasite binding to endothelial protein C receptor (EPCR) is associated with severe disease has suggested new mechanisms of pathology" }] },
   { id := "bloodBrainBarrierDysfunctionInCerebralMalaria__coma", agent := s_bloodBrainBarrierDysfunctionInCerebralMalaria, target := .phenotype p_coma, targetKind := .symptom },
@@ -117,9 +117,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
-    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (14, 8, 6, 0, 0, 0, 11, 0, 4)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
+    skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (14, 3, 6, 0, 0, 5, 0, 11, 0, 4)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (15, 9, 6, 0, 0, 4, 11)

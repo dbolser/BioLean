@@ -55,7 +55,7 @@ cystinosis and Friedreich ataxia (91 steps, 359 links; per disease in `skeletons
   alpha-synuclein steps), 3 do not name the step (dopamine biosynthetic process for "Dopaminergic
   Neuron Loss"). One reader, one disease. Choosing the normal term for each step is part of G3.4.
 - **Four steps share an id with another step** of the same disease (two in multiple sclerosis, two
-  in Netherton syndrome): the one term and its context do not tell them apart.
+  in Netherton syndrome): the one term and its context do not tell them apart. (Since G3.4b, `step_terms.tsv` makes all but one of such steps local; no two share an id.)
 
 ## The rules
 
@@ -65,7 +65,11 @@ cystinosis and Friedreich ataxia (91 steps, 359 links; per disease in `skeletons
    of kind phenotype (as program 12 did for basal ganglia circuit dysfunction). A local id too when
    the one term is marked only `DYSREGULATED` or `ABNORMAL` (grounding `.undirectedTerm`): that says the
    process is disordered, not which way it moves, so the step is not the process ("Blood-brain barrier
-   dysfunction" is not extracellular matrix organization; PR 132 review). Every term DisMech gives, with
+   dysfunction" is not extracellular matrix organization; PR 132 review). A local id too (grounding
+   `.relatedTerm`) when a person judged the one term a related process, not the step
+   (`data/diseases/step_terms.tsv`, one row and reason per step, G3.4b): every step whose one term is
+   unmarked has a row, and so does every step whose term another step also takes. Two steps never share
+   a term: `convert` stops until the file says which one, if either, the term names (G3.15d). Every term DisMech gives, with
    its modifier (`DECREASED`, `INCREASED`, ...), stays on the step as an annotation. The modifiers are a
    hint for the signs.
 2. **Link.** `UnsignedLink`: agent, target, DisMech's link type, candidates. `link.signed s` gives

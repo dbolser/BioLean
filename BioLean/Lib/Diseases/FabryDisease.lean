@@ -21,7 +21,7 @@ def s_cardiomyocyteGlycosphingolipidStorage : Entity .phenotype := ⟨"BIOLEAN:f
 def s_myocardialHypertrophicAndFibroticRemodeling : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.myocardial_hypertrophic_and_fibrotic_remodeling", "Myocardial hypertrophic and fibrotic remodeling"⟩
 def s_cardiomyocyteAutophagyImpairmentAndOxidativeStress : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.cardiomyocyte_autophagy_impairment_and_oxidative_stress", "Cardiomyocyte autophagy impairment and oxidative stress"⟩
 def s_atrialCardiomyocyteElectrophysiologicalRemodeling : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.atrial_cardiomyocyte_electrophysiological_remodeling", "Atrial cardiomyocyte electrophysiological remodeling"⟩
-def s_vascularEndothelialGlycosphingolipidStorageAndDysfunction : Entity .process := (⟨"GO:0061756", "leukocyte adhesion to vascular endothelial cell"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0001981", "blood vessel"⟩ : Entity .anatomy) }
+def s_vascularEndothelialGlycosphingolipidStorageAndDysfunction : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.vascular_endothelial_glycosphingolipid_storage_and_dysfunction", "Vascular endothelial glycosphingolipid storage and dysfunction"⟩
 def s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage : Entity .process := (⟨"GO:0160269", "sweat secretion"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0000010", "peripheral nervous system"⟩ : Entity .anatomy) }
 def s_ocularGlycosphingolipidDeposition : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.ocular_glycosphingolipid_deposition", "Ocular glycosphingolipid deposition"⟩
 def s_cutaneousVascularGlycosphingolipidStorage : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.cutaneous_vascular_glycosphingolipid_storage", "Cutaneous vascular glycosphingolipid storage"⟩
@@ -85,8 +85,8 @@ def steps : List Step := [
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000746", label := "cardiac muscle cell" }, { slot := "locations", curie := "UBERON:0000948", label := "heart" }, { slot := "biological_processes", curie := "GO:0006914", label := "autophagy", modifier := "DYSREGULATED" }, { slot := "biological_processes", curie := "GO:0072593", label := "reactive oxygen species metabolic process", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:0006915", label := "apoptotic process", modifier := "INCREASED" }] },
   { name := "Atrial cardiomyocyte electrophysiological remodeling", target := .phenotype s_atrialCardiomyocyteElectrophysiologicalRemodeling, curie := s_atrialCardiomyocyteElectrophysiologicalRemodeling.curie,
     grounding := .undirectedTerm, annotations := [{ slot := "cell_types", curie := "CL:0002129", label := "regular atrial cardiac myocyte" }, { slot := "locations", curie := "UBERON:0002081", label := "cardiac atrium" }, { slot := "biological_processes", curie := "GO:0086001", label := "cardiac muscle cell action potential", modifier := "DYSREGULATED" }] },
-  { name := "Vascular endothelial glycosphingolipid storage and dysfunction", target := .process s_vascularEndothelialGlycosphingolipidStorageAndDysfunction, curie := s_vascularEndothelialGlycosphingolipidStorageAndDysfunction.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000115", label := "endothelial cell" }, { slot := "cell_types", curie := "CL:0000192", label := "smooth muscle cell" }, { slot := "locations", curie := "UBERON:0001981", label := "blood vessel" }, { slot := "biological_processes", curie := "GO:0061756", label := "leukocyte adhesion to vascular endothelial cell" }] },
+  { name := "Vascular endothelial glycosphingolipid storage and dysfunction", target := .phenotype s_vascularEndothelialGlycosphingolipidStorageAndDysfunction, curie := s_vascularEndothelialGlycosphingolipidStorageAndDysfunction.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000115", label := "endothelial cell" }, { slot := "cell_types", curie := "CL:0000192", label := "smooth muscle cell" }, { slot := "locations", curie := "UBERON:0001981", label := "blood vessel" }, { slot := "biological_processes", curie := "GO:0061756", label := "leukocyte adhesion to vascular endothelial cell" }] },
   { name := "Peripheral small-fiber and autonomic glycosphingolipid storage", target := .process s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage, curie := s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000101", label := "sensory neuron" }, { slot := "cell_types", curie := "CL:0000107", label := "autonomic neuron" }, { slot := "locations", curie := "UBERON:0000010", label := "peripheral nervous system" }, { slot := "biological_processes", curie := "GO:0160269", label := "sweat secretion", modifier := "DECREASED" }] },
   { name := "Ocular glycosphingolipid deposition", target := .phenotype s_ocularGlycosphingolipidDeposition, curie := s_ocularGlycosphingolipidDeposition.curie,
@@ -132,7 +132,7 @@ def links : List UnsignedLink := [
   { id := "tissueSpecificGlycosphingolipidStorage__cardiomyocyteGlycosphingolipidStorage", agent := s_tissueSpecificGlycosphingolipidStorage, target := .phenotype s_cardiomyocyteGlycosphingolipidStorage, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 33602475, polarity := .supports, snippet := "Fabry disease (FD) is a rare X-linked inherited lysosomal storage disorder caused by deficient α-galactosidase A activity that leads to an accumulation of globotriasylceramide (Gb3) in affected tissues, including the heart." }] },
-  { id := "tissueSpecificGlycosphingolipidStorage__vascularEndothelialGlycosphingolipidStorageAndDysfunction", agent := s_tissueSpecificGlycosphingolipidStorage, target := .process s_vascularEndothelialGlycosphingolipidStorageAndDysfunction, targetKind := .step, linkType := "DIRECT",
+  { id := "tissueSpecificGlycosphingolipidStorage__vascularEndothelialGlycosphingolipidStorageAndDysfunction", agent := s_tissueSpecificGlycosphingolipidStorage, target := .phenotype s_vascularEndothelialGlycosphingolipidStorageAndDysfunction, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 36334424, polarity := .supports, snippet := "Accumulation of GL3 in the kidney, heart, vasculature, neurons, skin, gastrointestinal tract and auditory system correlates to cellular damage and irreversible organ damage" }] },
   { id := "tissueSpecificGlycosphingolipidStorage__peripheralSmallFiberAndAutonomicGlycosphingolipidStorage", agent := s_tissueSpecificGlycosphingolipidStorage, target := .process s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage, targetKind := .step, linkType := "DIRECT",
@@ -239,7 +239,7 @@ def links : List UnsignedLink := [
   { id := "innateImmuneActivationAndInflammation__renalGlycosphingolipidStorageAndPodocyteInjury", agent := s_innateImmuneActivationAndInflammation, target := .phenotype s_renalGlycosphingolipidStorageAndPodocyteInjury, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 39100494, polarity := .supports, snippet := "Functional analysis of differentially expressed genes showed their involvement in various pathways related to oxidative stress, inflammation, fatty acid metabolism, collagen and extracellular matrix homeostasis, kidney injury, apoptosis, autophagy, and cellular stress response." }] },
-  { id := "innateImmuneActivationAndInflammation__vascularEndothelialGlycosphingolipidStorageAndDysfunction", agent := s_innateImmuneActivationAndInflammation, target := .process s_vascularEndothelialGlycosphingolipidStorageAndDysfunction, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
+  { id := "innateImmuneActivationAndInflammation__vascularEndothelialGlycosphingolipidStorageAndDysfunction", agent := s_innateImmuneActivationAndInflammation, target := .phenotype s_vascularEndothelialGlycosphingolipidStorageAndDysfunction, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 39408658, polarity := .supports, snippet := "are the accumulation of sphingolipids and subsequent inflammatory events, mainly at the endothelial level. The outcomes include different nervous system manifestations as well as multiple organ damage." }] },
   { id := "innateImmuneActivationAndInflammation__fibrosisAndExtracellularMatrixRemodeling", agent := s_innateImmuneActivationAndInflammation, target := .phenotype s_fibrosisAndExtracellularMatrixRemodeling, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
@@ -266,9 +266,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
-    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (18, 3, 7, 7, 1, 0, 24, 0, 1)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
+    skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (18, 2, 7, 7, 1, 1, 0, 24, 0, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (52, 21, 28, 3, 0, 44, 8)

@@ -14,11 +14,11 @@ def serotonergicRapheNeuronLoss : Entity .phenotype := ⟨"BIOLEAN:parkinsons.se
 def posteriorCorticalAndLimbicAtrophy : Entity .phenotype := ⟨"BIOLEAN:parkinsons.posterior_cortical_and_limbic_atrophy", "Posterior Cortical and Limbic Atrophy"⟩
 def lrrk2GTPaseDomainDysregulation : Entity .phenotype := ⟨"BIOLEAN:parkinsons.lrrk2_gtpase_domain_dysregulation", "LRRK2 GTPase Domain Dysregulation"⟩
 def gutMicrobiomeDysbiosis : Entity .phenotype := ⟨"BIOLEAN:parkinsons.gut_microbiome_dysbiosis", "Gut Microbiome Dysbiosis"⟩
-def intestinalInflammationAndBarrierDysfunction : Entity .process := ⟨"GO:0006954", "inflammatory response"⟩
+def intestinalInflammationAndBarrierDysfunction : Entity .phenotype := ⟨"BIOLEAN:parkinsons.intestinal_inflammation_and_barrier_dysfunction", "Intestinal Inflammation and Barrier Dysfunction"⟩
 def intestinalTightJunctionProteinLoss : Entity .process := (⟨"GO:0120193", "tight junction organization"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0002563", "intestinal epithelial cell"⟩ : Entity .cellType) }
-def entericAlphaSynucleinSeeding : Entity .process := (⟨"GO:0070841", "inclusion body assembly"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002005", "enteric nervous system"⟩ : Entity .anatomy), cellType := some (⟨"CL:0007011", "enteric neuron"⟩ : Entity .cellType) }
+def entericAlphaSynucleinSeeding : Entity .phenotype := ⟨"BIOLEAN:parkinsons.enteric_alpha_synuclein_seeding", "Enteric Alpha-Synuclein Seeding"⟩
 def vagalBrainstemAlphaSynucleinPropagation : Entity .phenotype := ⟨"BIOLEAN:parkinsons.vagal_brainstem_alpha_synuclein_propagation", "Vagal-Brainstem Alpha-Synuclein Propagation"⟩
-def centralAlphaSynucleinInitiation : Entity .process := (⟨"GO:0070841", "inclusion body assembly"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000700", "dopaminergic neuron"⟩ : Entity .cellType) }
+def centralAlphaSynucleinInitiation : Entity .phenotype := ⟨"BIOLEAN:parkinsons.central_alpha_synuclein_initiation", "Central Alpha-Synuclein Initiation"⟩
 def nigralCellularSenescence : Entity .process := ⟨"GO:0090398", "cellular senescence"⟩
 def calciumDysregulation : Entity .phenotype := ⟨"BIOLEAN:parkinsons.calcium_dysregulation", "Calcium Dysregulation"⟩
 def endoplasmicReticulumStress : Entity .phenotype := ⟨"BIOLEAN:parkinsons.endoplasmic_reticulum_stress", "Endoplasmic Reticulum Stress"⟩
@@ -26,7 +26,7 @@ def ironAccumulationAndFerroptosis : Entity .phenotype := ⟨"BIOLEAN:parkinsons
 def bloodBrainBarrierDysfunction : Entity .phenotype := ⟨"BIOLEAN:parkinsons.blood_brain_barrier_dysfunction", "Blood-Brain Barrier Dysfunction"⟩
 def pp2aPhosphataseActivationFailure : Entity .function := ⟨"GO:0004722", "protein serine/threonine phosphatase activity"⟩
 def pharyngealPeripheralNerveAlphaSynucleinPathology : Entity .phenotype := ⟨"BIOLEAN:parkinsons.pharyngeal_peripheral_nerve_alpha_synuclein_pathology", "Pharyngeal Peripheral Nerve Alpha-Synuclein Pathology"⟩
-def pontineTegmentalAlphaSynucleinPathology : Entity .process := (⟨"GO:0070841", "inclusion body assembly"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000540", "neuron"⟩ : Entity .cellType) }
+def pontineTegmentalAlphaSynucleinPathology : Entity .phenotype := ⟨"BIOLEAN:parkinsons.pontine_tegmental_alpha_synuclein_pathology", "Pontine Tegmental Alpha-Synuclein Pathology"⟩
 def lossOfDescendingDriveToInhibitoryPremotorNeurons : Entity .phenotype := ⟨"BIOLEAN:parkinsons.loss_of_descending_drive_to_inhibitory_premotor_neurons", "Loss of Descending Drive to Inhibitory Premotor Neurons"⟩
 def remSleepMuscleAtoniaLoss : Entity .phenotype := ⟨"BIOLEAN:parkinsons.rem_sleep_muscle_atonia_loss", "REM Sleep Muscle Atonia Loss"⟩
 def cardiacAndVascularSympatheticNoradrenergicDenervation : Entity .phenotype := ⟨"BIOLEAN:parkinsons.cardiac_and_vascular_sympathetic_noradrenergic_denervation", "Cardiac and Vascular Sympathetic Noradrenergic Denervation"⟩

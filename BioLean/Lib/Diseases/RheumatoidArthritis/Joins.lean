@@ -65,7 +65,7 @@ def join_gene_IL6R_cytokineSignalling : Derivation (.effect g_il6r .pos (.proces
 def join_gene_TYK2_cytokineSignalling : Derivation (.effect g_tyk2 .pos (.process s_jakSTATSignaling)) := lit gene_TYK2_cytokineSignalling
 def join_gene_TNFAIP3_nfkb : Derivation (.effect g_tnfaip3 .neg (.phenotype s_nfBActivation)) := lit gene_TNFAIP3_nfkb
 -- gene_REL_nfkb: no statement, no join.
-def join_gene_PADI4_nets : Derivation (.effect g_padi4 .pos (.process s_neutrophilExtracellularTrapFormation)) := lit gene_PADI4_nets
+def join_gene_PADI4_nets : Derivation (.effect g_padi4 .pos (.phenotype s_neutrophilExtracellularTrapFormation)) := lit gene_PADI4_nets
 def join_gene_PADI2_mucosa : Derivation (.effect g_padi2 .pos (.phenotype s_mucosalOriginsAndDysbiosis)) := lit gene_PADI2_mucosa
 def join_gene_IRF4_bCells : Derivation (.effect g_irf4 .pos (.phenotype s_bCellAndPlasmaCellResponses)) := lit gene_IRF4_bCells
 def join_gene_IL12B_cytokines : Derivation (.effect g_il12b .pos (.process s_inflammatoryCytokineProduction)) := lit gene_IL12B_cytokines
@@ -77,7 +77,7 @@ def join_gene_TNFSF4_cytokines : Derivation (.effect g_tnfsf4 .pos (.process s_i
 def join_gene_CCN4_cytokines : Derivation (.effect g_ccn4 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_CCN4_cytokines
 def join_gene_ICOS_autoimmuneResponse : Derivation (.effect g_icos .pos (.phenotype s_autoimmuneResponse)) := lit gene_ICOS_autoimmuneResponse
 def join_gene_NFKBIA_nfkb : Derivation (.effect g_nfkbia .neg (.phenotype s_nfBActivation)) := lit gene_NFKBIA_nfkb
-def join_gene_EOMES_leukocyteActivation : Derivation (.effect g_eomes .pos (.process s_synovialCellularHeterogeneity)) := lit gene_EOMES_leukocyteActivation
+def join_gene_EOMES_leukocyteActivation : Derivation (.effect g_eomes .pos (.phenotype s_synovialCellularHeterogeneity)) := lit gene_EOMES_leukocyteActivation
 def join_gene_AIRE_autoimmuneResponse : Derivation (.effect g_aire .neg (.phenotype s_autoimmuneResponse)) := lit gene_AIRE_autoimmuneResponse
 def join_gene_CCR6_autoimmuneResponse : Derivation (.effect g_ccr6 .pos (.phenotype s_autoimmuneResponse)) := lit gene_CCR6_autoimmuneResponse
 def join_gene_FCGR2A_cytokines : Derivation (.effect g_fcgr2a .pos (.process s_inflammatoryCytokineProduction)) := lit gene_FCGR2A_cytokines

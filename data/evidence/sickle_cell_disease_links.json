@@ -61,7 +61,7 @@
    "lean": {
     "name": "st_redBloodCellSickling_erythrocyteDehydration",
     "text": "red blood cell sickling raises erythrocyte dehydration",
-    "claim": ".effect s_redBloodCellSickling .pos (.process s_erythrocyteDehydration)"
+    "claim": ".effect s_redBloodCellSickling .pos (.phenotype s_erythrocyteDehydration)"
    },
    "need": 1
   },

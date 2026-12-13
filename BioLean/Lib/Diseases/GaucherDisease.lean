@@ -20,12 +20,12 @@ def s_gaucherCellFormation : Entity .process := (⟨"GO:0042116", "macrophage ac
 def s_visceralReticuloendothelialInfiltration : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.visceral_reticuloendothelial_infiltration", "Visceral Reticuloendothelial Infiltration"⟩
 def s_boneMarrowInfiltration : Entity .process := (⟨"GO:0030097", "hemopoiesis"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002371", "bone marrow"⟩ : Entity .anatomy) }
 def s_macrophageInflammatoryMediatorRelease : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.macrophage_inflammatory_mediator_release", "Macrophage Inflammatory Mediator Release"⟩
-def s_glucosylsphingosineAccumulation : Entity .process := ⟨"GO:0030149", "sphingolipid catabolic process"⟩
+def s_glucosylsphingosineAccumulation : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.glucosylsphingosine_accumulation", "Glucosylsphingosine Accumulation"⟩
 def s_boneRemodelingImbalance : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.bone_remodeling_imbalance", "Bone Remodeling Imbalance"⟩
 def s_neuronalGlycosphingolipidAccumulation : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.neuronal_glycosphingolipid_accumulation", "Neuronal Glycosphingolipid Accumulation"⟩
 def s_neuroinflammation : Entity .process := (⟨"GO:0150076", "neuroinflammatory response"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000129", "microglial cell"⟩ : Entity .cellType) }
 def s_neuronalDysfunctionAndLoss : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.neuronal_dysfunction_and_loss", "Neuronal Dysfunction and Loss"⟩
-def s_gba1AssociatedAlphaSynucleinProteostasis : Entity .process := (⟨"GO:0030149", "sphingolipid catabolic process"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0000955", "brain"⟩ : Entity .anatomy), cellType := some (⟨"CL:0000540", "neuron"⟩ : Entity .cellType) }
+def s_gba1AssociatedAlphaSynucleinProteostasis : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.gba1_associated_alpha_synuclein_proteostasis", "GBA1-Associated Alpha-Synuclein Proteostasis"⟩
 def s_splenicSequestration : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.splenic_sequestration", "Splenic Sequestration"⟩
 def s_complementC5aR1Activation : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.complement_c5ar1_activation", "Complement C5aR1 Activation"⟩
 def s_increasedGlucosylceramideSynthesis : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.increased_glucosylceramide_synthesis", "Increased Glucosylceramide Synthesis"⟩
@@ -88,8 +88,8 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "locations", curie := "UBERON:0002371", label := "bone marrow" }, { slot := "biological_processes", curie := "GO:0030097", label := "hemopoiesis", modifier := "DECREASED" }] },
   { name := "Macrophage Inflammatory Mediator Release", target := .phenotype s_macrophageInflammatoryMediatorRelease, curie := s_macrophageInflammatoryMediatorRelease.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000235", label := "macrophage" }, { slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:0042116", label := "macrophage activation", modifier := "INCREASED" }] },
-  { name := "Glucosylsphingosine Accumulation", target := .process s_glucosylsphingosineAccumulation, curie := s_glucosylsphingosineAccumulation.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0030149", label := "sphingolipid catabolic process", modifier := "DECREASED" }] },
+  { name := "Glucosylsphingosine Accumulation", target := .phenotype s_glucosylsphingosineAccumulation, curie := s_glucosylsphingosineAccumulation.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0030149", label := "sphingolipid catabolic process", modifier := "DECREASED" }] },
   { name := "Bone Remodeling Imbalance", target := .phenotype s_boneRemodelingImbalance, curie := s_boneRemodelingImbalance.curie,
     grounding := .undirectedTerm, annotations := [{ slot := "locations", curie := "UBERON:0002371", label := "bone marrow" }, { slot := "biological_processes", curie := "GO:0046849", label := "bone remodeling", modifier := "DYSREGULATED" }] },
   { name := "Neuronal Glycosphingolipid Accumulation", target := .phenotype s_neuronalGlycosphingolipidAccumulation, curie := s_neuronalGlycosphingolipidAccumulation.curie,
@@ -98,8 +98,8 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000129", label := "microglial cell" }, { slot := "biological_processes", curie := "GO:0150076", label := "neuroinflammatory response", modifier := "INCREASED" }] },
   { name := "Neuronal Dysfunction and Loss", target := .phenotype s_neuronalDysfunctionAndLoss, curie := s_neuronalDysfunctionAndLoss.curie,
     grounding := .noTerm, annotations := [{ slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "locations", curie := "UBERON:0000955", label := "brain" }] },
-  { name := "GBA1-Associated Alpha-Synuclein Proteostasis", target := .process s_gba1AssociatedAlphaSynucleinProteostasis, curie := s_gba1AssociatedAlphaSynucleinProteostasis.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "locations", curie := "UBERON:0000955", label := "brain" }, { slot := "biological_processes", curie := "GO:0030149", label := "sphingolipid catabolic process", modifier := "DECREASED" }] },
+  { name := "GBA1-Associated Alpha-Synuclein Proteostasis", target := .phenotype s_gba1AssociatedAlphaSynucleinProteostasis, curie := s_gba1AssociatedAlphaSynucleinProteostasis.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "locations", curie := "UBERON:0000955", label := "brain" }, { slot := "biological_processes", curie := "GO:0030149", label := "sphingolipid catabolic process", modifier := "DECREASED" }] },
   { name := "Splenic Sequestration", target := .phenotype s_splenicSequestration, curie := s_splenicSequestration.curie,
     grounding := .noTerm, annotations := [] },
   { name := "Complement C5aR1 Activation", target := .phenotype s_complementC5aR1Activation, curie := s_complementC5aR1Activation.curie,
@@ -126,7 +126,7 @@ def links : List UnsignedLink := [
   { id := "glucocerebrosidaseDeficiency__neuronalGlycosphingolipidAccumulation", agent := s_glucocerebrosidaseDeficiency, target := .phenotype s_neuronalGlycosphingolipidAccumulation, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 28218669, polarity := .supports, snippet := "GlcCer turnover in neurons is low and its accumulation is only significant when residual GCase activity is drastically decreased, i.e., only with some types of GBA1 mutations" }] },
-  { id := "glucocerebrosidaseDeficiency__gba1AssociatedAlphaSynucleinProteostasis", agent := s_glucocerebrosidaseDeficiency, target := .process s_gba1AssociatedAlphaSynucleinProteostasis, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
+  { id := "glucocerebrosidaseDeficiency__gba1AssociatedAlphaSynucleinProteostasis", agent := s_glucocerebrosidaseDeficiency, target := .phenotype s_gba1AssociatedAlphaSynucleinProteostasis, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 21700325, polarity := .supports, snippet := "functional loss of GD-linked glucocerebrosidase (GCase) in primary cultures or human iPS neurons compromises lysosomal protein degradation, causes accumulation of α-synuclein (α-syn), and results in neurotoxicity through aggregation-dependent mechanisms." }] },
   { id := "glucocerebrosidaseDeficiency__stromalInflammatorySecretome", agent := s_glucocerebrosidaseDeficiency, target := .phenotype s_stromalInflammatorySecretome, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
@@ -135,7 +135,7 @@ def links : List UnsignedLink := [
   { id := "impairedSphingolipidCatabolism__glucocerebrosideAccumulationInMacrophages", agent := s_impairedSphingolipidCatabolism, target := .phenotype s_glucocerebrosideAccumulationInMacrophages, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 28218669, polarity := .supports, snippet := "It is caused by a deficiency of the lysosomal enzyme, glucocerebrosidase, which leads to an accumulation of its substrate, glucosylceramide, in macrophages." }] },
-  { id := "impairedSphingolipidCatabolism__glucosylsphingosineAccumulation", agent := s_impairedSphingolipidCatabolism, target := .process s_glucosylsphingosineAccumulation, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
+  { id := "impairedSphingolipidCatabolism__glucosylsphingosineAccumulation", agent := s_impairedSphingolipidCatabolism, target := .phenotype s_glucosylsphingosineAccumulation, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 28218669, polarity := .supports, snippet := "GlcCer is also the substrate of an alternative pathway in which a ceramidase transforms it into glucosylsphingosine" },
       { pmid := 35764179, polarity := .supports, snippet := "Reduced GCase activity leads to the accumulation of glucosylceramide (GlcCer), which is deacylated by lysosomal acid ceramidase to a toxic metabolite" }] },
@@ -284,9 +284,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
-    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (21, 7, 12, 1, 1, 2, 28, 1, 1)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
+    skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (21, 5, 12, 1, 1, 2, 0, 28, 1, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (51, 27, 24, 0, 0, 53, 2)

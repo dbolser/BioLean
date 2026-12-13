@@ -1189,7 +1189,7 @@
       "lean": {
         "name": "gene_PADI4_nets",
         "text": "PADI4 raises neutrophil extracellular trap formation",
-        "claim": ".effect g_padi4 .pos (.process s_neutrophilExtracellularTrapFormation)"
+        "claim": ".effect g_padi4 .pos (.phenotype s_neutrophilExtracellularTrapFormation)"
       }
     },
     {
@@ -1430,8 +1430,8 @@
       ],
       "lean": {
         "name": "gene_EOMES_leukocyteActivation",
-        "text": "EOMES raises leukocyte activation",
-        "claim": ".effect g_eomes .pos (.process s_synovialCellularHeterogeneity)"
+        "text": "EOMES raises synovial cellular heterogeneity",
+        "claim": ".effect g_eomes .pos (.phenotype s_synovialCellularHeterogeneity)"
       }
     },
     {

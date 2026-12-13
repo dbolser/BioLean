@@ -12,7 +12,7 @@ open BioLean.Disease
 
 /-! ## Steps -/
 
-def s_dopaminergicNeuronLoss : Entity .process := (⟨"GO:0042416", "dopamine biosynthetic process"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002038", "substantia nigra"⟩ : Entity .anatomy), cellType := some (⟨"CL:0000700", "dopaminergic neuron"⟩ : Entity .cellType) }
+def s_dopaminergicNeuronLoss : Entity .phenotype := ⟨"BIOLEAN:parkinsons.dopaminergic_neuron_loss", "Dopaminergic Neuron Loss"⟩
 def s_striatalDopamineDeficiency : Entity .phenotype := ⟨"BIOLEAN:parkinsons.striatal_dopamine_deficiency", "Striatal Dopamine Deficiency"⟩
 def s_basalGangliaCircuitDysfunction : Entity .phenotype := ⟨"BIOLEAN:parkinsons.basal_ganglia_circuit_dysfunction", "Basal Ganglia Circuit Dysfunction"⟩
 def s_alphaSynucleinAggregation : Entity .process := ⟨"GO:0070841", "inclusion body assembly"⟩
@@ -28,13 +28,13 @@ def s_autophagyLysosomePathwayDysfunction : Entity .phenotype := ⟨"BIOLEAN:par
 def s_lrrk2GTPaseDomainDysregulation : Entity .phenotype := ⟨"BIOLEAN:parkinsons.lrrk2_gtpase_domain_dysregulation", "LRRK2 GTPase Domain Dysregulation"⟩
 def s_gutMicrobiomeDysbiosis : Entity .phenotype := ⟨"BIOLEAN:parkinsons.gut_microbiome_dysbiosis", "Gut Microbiome Dysbiosis"⟩
 def s_intestinalTightJunctionProteinLoss : Entity .process := (⟨"GO:0120193", "tight junction organization"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0002563", "intestinal epithelial cell"⟩ : Entity .cellType) }
-def s_intestinalInflammationAndBarrierDysfunction : Entity .process := ⟨"GO:0006954", "inflammatory response"⟩
-def s_entericAlphaSynucleinSeeding : Entity .process := (⟨"GO:0070841", "inclusion body assembly"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002005", "enteric nervous system"⟩ : Entity .anatomy), cellType := some (⟨"CL:0007011", "enteric neuron"⟩ : Entity .cellType) }
+def s_intestinalInflammationAndBarrierDysfunction : Entity .phenotype := ⟨"BIOLEAN:parkinsons.intestinal_inflammation_and_barrier_dysfunction", "Intestinal Inflammation and Barrier Dysfunction"⟩
+def s_entericAlphaSynucleinSeeding : Entity .phenotype := ⟨"BIOLEAN:parkinsons.enteric_alpha_synuclein_seeding", "Enteric Alpha-Synuclein Seeding"⟩
 def s_vagalBrainstemAlphaSynucleinPropagation : Entity .phenotype := ⟨"BIOLEAN:parkinsons.vagal_brainstem_alpha_synuclein_propagation", "Vagal-Brainstem Alpha-Synuclein Propagation"⟩
-def s_pontineTegmentalAlphaSynucleinPathology : Entity .process := (⟨"GO:0070841", "inclusion body assembly"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000540", "neuron"⟩ : Entity .cellType) }
+def s_pontineTegmentalAlphaSynucleinPathology : Entity .phenotype := ⟨"BIOLEAN:parkinsons.pontine_tegmental_alpha_synuclein_pathology", "Pontine Tegmental Alpha-Synuclein Pathology"⟩
 def s_lossOfDescendingDriveToInhibitoryPremotorNeurons : Entity .phenotype := ⟨"BIOLEAN:parkinsons.loss_of_descending_drive_to_inhibitory_premotor_neurons", "Loss of Descending Drive to Inhibitory Premotor Neurons"⟩
 def s_remSleepMuscleAtoniaLoss : Entity .phenotype := ⟨"BIOLEAN:parkinsons.rem_sleep_muscle_atonia_loss", "REM Sleep Muscle Atonia Loss"⟩
-def s_centralAlphaSynucleinInitiation : Entity .process := (⟨"GO:0070841", "inclusion body assembly"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000700", "dopaminergic neuron"⟩ : Entity .cellType) }
+def s_centralAlphaSynucleinInitiation : Entity .phenotype := ⟨"BIOLEAN:parkinsons.central_alpha_synuclein_initiation", "Central Alpha-Synuclein Initiation"⟩
 def s_nigralCellularSenescence : Entity .process := ⟨"GO:0090398", "cellular senescence"⟩
 def s_oxidativeStress : Entity .phenotype := ⟨"BIOLEAN:parkinsons.oxidative_stress", "Oxidative Stress"⟩
 def s_calciumDysregulation : Entity .phenotype := ⟨"BIOLEAN:parkinsons.calcium_dysregulation", "Calcium Dysregulation"⟩
@@ -42,7 +42,7 @@ def s_endoplasmicReticulumStress : Entity .phenotype := ⟨"BIOLEAN:parkinsons.e
 def s_synapticDysfunction : Entity .phenotype := ⟨"BIOLEAN:parkinsons.synaptic_dysfunction", "Synaptic Dysfunction"⟩
 def s_ironAccumulationAndFerroptosis : Entity .phenotype := ⟨"BIOLEAN:parkinsons.iron_accumulation_and_ferroptosis", "Iron Accumulation and Ferroptosis"⟩
 def s_bloodBrainBarrierDysfunction : Entity .phenotype := ⟨"BIOLEAN:parkinsons.blood_brain_barrier_dysfunction", "Blood-Brain Barrier Dysfunction"⟩
-def s_metabolicDysfunctionAndWeightLoss : Entity .process := ⟨"GO:0008152", "metabolic process"⟩
+def s_metabolicDysfunctionAndWeightLoss : Entity .phenotype := ⟨"BIOLEAN:parkinsons.metabolic_dysfunction_and_weight_loss", "Metabolic Dysfunction and Weight Loss"⟩
 def s_pp2aPhosphataseActivationFailure : Entity .function := ⟨"GO:0004722", "protein serine/threonine phosphatase activity"⟩
 def s_postsynapticD2D3ReceptorOccupancyByAgonistTherapy : Entity .function := (⟨"GO:0001591", "dopamine neurotransmitter receptor activity, coupled via Gi/Go"⟩ : Entity .function).inCtx { anatomy := some (⟨"UBERON:0002435", "striatum"⟩ : Entity .anatomy) }
 def s_pharyngealPeripheralNerveAlphaSynucleinPathology : Entity .phenotype := ⟨"BIOLEAN:parkinsons.pharyngeal_peripheral_nerve_alpha_synuclein_pathology", "Pharyngeal Peripheral Nerve Alpha-Synuclein Pathology"⟩
@@ -107,8 +107,8 @@ def g_epg5 : Entity .gene := ⟨"HGNC:29331", "EPG5"⟩
 /-! ## The skeleton -/
 
 def steps : List Step := [
-  { name := "Dopaminergic Neuron Loss", target := .process s_dopaminergicNeuronLoss, curie := s_dopaminergicNeuronLoss.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000700", label := "dopaminergic neuron" }, { slot := "locations", curie := "UBERON:0002038", label := "substantia nigra" }, { slot := "biological_processes", curie := "GO:0042416", label := "dopamine biosynthetic process" }] },
+  { name := "Dopaminergic Neuron Loss", target := .phenotype s_dopaminergicNeuronLoss, curie := s_dopaminergicNeuronLoss.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000700", label := "dopaminergic neuron" }, { slot := "locations", curie := "UBERON:0002038", label := "substantia nigra" }, { slot := "biological_processes", curie := "GO:0042416", label := "dopamine biosynthetic process" }] },
   { name := "Striatal Dopamine Deficiency", target := .phenotype s_striatalDopamineDeficiency, curie := s_striatalDopamineDeficiency.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:1001474", label := "medium spiny neuron" }, { slot := "biological_processes", curie := "GO:0001963", label := "synaptic transmission, dopaminergic", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0014046", label := "dopamine secretion", modifier := "DECREASED" }, { slot := "locations", curie := "UBERON:0002435", label := "striatum" }] },
   { name := "Basal Ganglia Circuit Dysfunction", target := .phenotype s_basalGangliaCircuitDysfunction, curie := s_basalGangliaCircuitDysfunction.curie,
@@ -139,20 +139,20 @@ def steps : List Step := [
     grounding := .noTerm, annotations := [{ slot := "cell_types", curie := "CL:0000164", label := "enteroendocrine cell" }, { slot := "locations", curie := "UBERON:0000160", label := "intestine" }] },
   { name := "Intestinal Tight Junction Protein Loss", target := .process s_intestinalTightJunctionProteinLoss, curie := s_intestinalTightJunctionProteinLoss.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0002563", label := "intestinal epithelial cell" }, { slot := "biological_processes", curie := "GO:0120193", label := "tight junction organization", modifier := "DECREASED" }, { slot := "cellular_components", curie := "GO:0005923", label := "bicellular tight junction", modifier := "DECREASED" }, { slot := "locations", curie := "UBERON:0001155", label := "colon" }, { slot := "locations", curie := "UBERON:0002116", label := "ileum" }] },
-  { name := "Intestinal Inflammation and Barrier Dysfunction", target := .process s_intestinalInflammationAndBarrierDysfunction, curie := s_intestinalInflammationAndBarrierDysfunction.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }] },
-  { name := "Enteric Alpha-Synuclein Seeding", target := .process s_entericAlphaSynucleinSeeding, curie := s_entericAlphaSynucleinSeeding.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0007011", label := "enteric neuron" }, { slot := "locations", curie := "UBERON:0002005", label := "enteric nervous system" }, { slot := "biological_processes", curie := "GO:0070841", label := "inclusion body assembly" }] },
+  { name := "Intestinal Inflammation and Barrier Dysfunction", target := .phenotype s_intestinalInflammationAndBarrierDysfunction, curie := s_intestinalInflammationAndBarrierDysfunction.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }] },
+  { name := "Enteric Alpha-Synuclein Seeding", target := .phenotype s_entericAlphaSynucleinSeeding, curie := s_entericAlphaSynucleinSeeding.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0007011", label := "enteric neuron" }, { slot := "locations", curie := "UBERON:0002005", label := "enteric nervous system" }, { slot := "biological_processes", curie := "GO:0070841", label := "inclusion body assembly" }] },
   { name := "Vagal-Brainstem Alpha-Synuclein Propagation", target := .phenotype s_vagalBrainstemAlphaSynucleinPropagation, curie := s_vagalBrainstemAlphaSynucleinPropagation.curie,
     grounding := .noTerm, annotations := [{ slot := "locations", curie := "UBERON:0001759", label := "vagus nerve" }, { slot := "locations", curie := "UBERON:0001891", label := "midbrain" }] },
-  { name := "Pontine Tegmental Alpha-Synuclein Pathology", target := .process s_pontineTegmentalAlphaSynucleinPathology, curie := s_pontineTegmentalAlphaSynucleinPathology.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0070841", label := "inclusion body assembly" }, { slot := "cell_types", curie := "CL:0000540", label := "neuron", modifier := "DECREASED" }, { slot := "locations", curie := "UBERON:8440035", label := "sublaterodorsal nucleus" }, { slot := "locations", curie := "UBERON:0000988", label := "pons" }, { slot := "locations", curie := "UBERON:0002298", label := "brainstem" }] },
+  { name := "Pontine Tegmental Alpha-Synuclein Pathology", target := .phenotype s_pontineTegmentalAlphaSynucleinPathology, curie := s_pontineTegmentalAlphaSynucleinPathology.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0070841", label := "inclusion body assembly" }, { slot := "cell_types", curie := "CL:0000540", label := "neuron", modifier := "DECREASED" }, { slot := "locations", curie := "UBERON:8440035", label := "sublaterodorsal nucleus" }, { slot := "locations", curie := "UBERON:0000988", label := "pons" }, { slot := "locations", curie := "UBERON:0002298", label := "brainstem" }] },
   { name := "Loss of Descending Drive to Inhibitory Premotor Neurons", target := .phenotype s_lossOfDescendingDriveToInhibitoryPremotorNeurons, curie := s_lossOfDescendingDriveToInhibitoryPremotorNeurons.curie,
     grounding := .severalTerms, annotations := [{ slot := "biological_processes", curie := "GO:0035249", label := "synaptic transmission, glutamatergic", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0006937", label := "regulation of muscle contraction", modifier := "DECREASED" }, { slot := "locations", curie := "UBERON:0002298", label := "brainstem" }] },
   { name := "REM Sleep Muscle Atonia Loss", target := .phenotype s_remSleepMuscleAtoniaLoss, curie := s_remSleepMuscleAtoniaLoss.curie,
     grounding := .severalTerms, annotations := [{ slot := "biological_processes", curie := "GO:0042747", label := "circadian sleep/wake cycle, REM sleep", modifier := "ABNORMAL" }, { slot := "biological_processes", curie := "GO:0003009", label := "skeletal muscle contraction", modifier := "INCREASED" }] },
-  { name := "Central Alpha-Synuclein Initiation", target := .process s_centralAlphaSynucleinInitiation, curie := s_centralAlphaSynucleinInitiation.curie,
-    grounding := .term, annotations := [{ slot := "locations", curie := "UBERON:0002264", label := "olfactory bulb" }, { slot := "locations", curie := "UBERON:0001876", label := "amygdala" }, { slot := "cell_types", curie := "CL:0000700", label := "dopaminergic neuron" }, { slot := "biological_processes", curie := "GO:0070841", label := "inclusion body assembly" }] },
+  { name := "Central Alpha-Synuclein Initiation", target := .phenotype s_centralAlphaSynucleinInitiation, curie := s_centralAlphaSynucleinInitiation.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "locations", curie := "UBERON:0002264", label := "olfactory bulb" }, { slot := "locations", curie := "UBERON:0001876", label := "amygdala" }, { slot := "cell_types", curie := "CL:0000700", label := "dopaminergic neuron" }, { slot := "biological_processes", curie := "GO:0070841", label := "inclusion body assembly" }] },
   { name := "Nigral Cellular Senescence", target := .process s_nigralCellularSenescence, curie := s_nigralCellularSenescence.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000127", label := "astrocyte" }, { slot := "cell_types", curie := "CL:0000700", label := "dopaminergic neuron" }, { slot := "biological_processes", curie := "GO:0090398", label := "cellular senescence", modifier := "INCREASED" }] },
   { name := "Oxidative Stress", target := .phenotype s_oxidativeStress, curie := s_oxidativeStress.curie,
@@ -167,8 +167,8 @@ def steps : List Step := [
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000700", label := "dopaminergic neuron" }, { slot := "biological_processes", curie := "GO:0006879", label := "intracellular iron ion homeostasis" }, { slot := "biological_processes", curie := "GO:0097707", label := "ferroptosis" }] },
   { name := "Blood-Brain Barrier Dysfunction", target := .phenotype s_bloodBrainBarrierDysfunction, curie := s_bloodBrainBarrierDysfunction.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:2000044", label := "brain microvascular endothelial cell" }, { slot := "cell_types", curie := "CL:0000669", label := "pericyte" }, { slot := "cell_types", curie := "CL:0000127", label := "astrocyte" }, { slot := "biological_processes", curie := "GO:0035633", label := "maintenance of blood-brain barrier" }, { slot := "biological_processes", curie := "GO:0043114", label := "regulation of vascular permeability" }] },
-  { name := "Metabolic Dysfunction and Weight Loss", target := .process s_metabolicDysfunctionAndWeightLoss, curie := s_metabolicDysfunctionAndWeightLoss.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0008152", label := "metabolic process" }] },
+  { name := "Metabolic Dysfunction and Weight Loss", target := .phenotype s_metabolicDysfunctionAndWeightLoss, curie := s_metabolicDysfunctionAndWeightLoss.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0008152", label := "metabolic process" }] },
   { name := "PP2A Phosphatase Activation Failure", target := .activity s_pp2aPhosphataseActivationFailure, curie := s_pp2aPhosphataseActivationFailure.curie,
     grounding := .term, annotations := [{ slot := "genes", curie := "hgnc:9308", label := "PTPA" }, { slot := "molecular_functions", curie := "GO:0004722", label := "protein serine/threonine phosphatase activity", modifier := "DECREASED" }] },
   { name := "Postsynaptic D2/D3 Receptor Occupancy by Agonist Therapy", target := .activity s_postsynapticD2D3ReceptorOccupancyByAgonistTherapy, curie := s_postsynapticD2D3ReceptorOccupancyByAgonistTherapy.curie,
@@ -216,7 +216,7 @@ def links : List UnsignedLink := [
     candidates := [
       { pmid := 42646502, polarity := .supports, snippet := "Glutamate and GABA Dysfunction | Imbalance between excitatory (glutamatergic) and inhibitory (GABAergic) signaling within the regulatory circuits of the basal ganglia, inducing excitotoxic hyperactivity. | Global motor circuit dysfunction: Incoordination, postural instability, and motor blocks (Freezing of gait)." },
       { pmid := 42646502, polarity := .supports, snippet := "FOG increases fall risk and lowers quality of life, often occurring during the “off” phase of dopaminergic medication, suggesting a motor component." }] },
-  { id := "alphaSynucleinAggregation__dopaminergicNeuronLoss", agent := s_alphaSynucleinAggregation, target := .process s_dopaminergicNeuronLoss, targetKind := .step,
+  { id := "alphaSynucleinAggregation__dopaminergicNeuronLoss", agent := s_alphaSynucleinAggregation, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step,
     candidates := [
       { pmid := 38245249, polarity := .supports, snippet := "Biochemical studies, investigation of transplanted neurons in patients with Parkinson's disease, and cell and animal model studies suggest that abnormal aggregation of α-synuclein and spreading of pathology between the gut, brainstem, and higher brain regions probably underlie the development and progression of Parkinson's disease." }] },
   { id := "alphaSynucleinAggregation__neuroinflammation", agent := s_alphaSynucleinAggregation, target := .phenotype s_neuroinflammation, targetKind := .step,
@@ -234,7 +234,7 @@ def links : List UnsignedLink := [
   { id := "alphaSynucleinAggregation__pharyngealPeripheralNerveAlphaSynucleinPathology", agent := s_alphaSynucleinAggregation, target := .phenotype s_pharyngealPeripheralNerveAlphaSynucleinPathology, targetKind := .step,
     candidates := [
       { pmid := 23334595, polarity := .supports, snippet := "Alpha-synuclein aggregates were revealed in nerve X and the pharyngeal branch of nerve X, and immunoreactive intramuscular nerve twigs and axon terminals within the neuromuscular junctions were identified in all of the PD patients but in none of the controls." }] },
-  { id := "mitochondrialDysfunction__dopaminergicNeuronLoss", agent := s_mitochondrialDysfunction, target := .process s_dopaminergicNeuronLoss, targetKind := .step,
+  { id := "mitochondrialDysfunction__dopaminergicNeuronLoss", agent := s_mitochondrialDysfunction, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step,
     candidates := [
       { pmid := 27911343, polarity := .supports, snippet := "For the past 30 years, mitochondrial dysfunction has been hypothesized to play a central role in the pathobiology of this devastating neurodegenerative disease." }] },
   { id := "pgc1alphaTranscriptionalProgramRepression__mitochondrialDysfunction", agent := s_pgc1alphaTranscriptionalProgramRepression, target := .phenotype s_mitochondrialDysfunction, targetKind := .step, linkType := "DIRECT",
@@ -250,10 +250,10 @@ def links : List UnsignedLink := [
   { id := "mapkDysregulation__neuroinflammation", agent := s_mapkDysregulation, target := .phenotype s_neuroinflammation, targetKind := .step,
     candidates := [
       { pmid := 42320726, polarity := .supports, snippet := "detailing how its dysregulation promotes the accumulation of alpha-synuclein and the activation of microglia" }] },
-  { id := "mapkDysregulation__dopaminergicNeuronLoss", agent := s_mapkDysregulation, target := .process s_dopaminergicNeuronLoss, targetKind := .step,
+  { id := "mapkDysregulation__dopaminergicNeuronLoss", agent := s_mapkDysregulation, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step,
     candidates := [
       { pmid := 42320726, polarity := .supports, snippet := "Preclinical evidence strongly supports the use of MAPK inhibitors to mitigate dopaminergic neurotoxicity and reduce proinflammatory cytokine release" }] },
-  { id := "neuroinflammation__dopaminergicNeuronLoss", agent := s_neuroinflammation, target := .process s_dopaminergicNeuronLoss, targetKind := .step,
+  { id := "neuroinflammation__dopaminergicNeuronLoss", agent := s_neuroinflammation, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step,
     candidates := [
       { pmid := 37048085, polarity := .supports, snippet := "Neuroinflammation has emerged as an involving mechanism at the initiation and development of PD." },
       { pmid := 15668962, polarity := .supports, snippet := "In vivo demonstration of parallel changes in microglial activation and corresponding dopaminergic terminal loss in the affected nigrostriatal pathway in early PD supports that neuroinflammatory responses by intrinsic microglia contribute significantly to the progressive degeneration process of the disease" },
@@ -261,7 +261,7 @@ def links : List UnsignedLink := [
   { id := "neuroinflammation__complementC3C3aRActivationInDepression", agent := s_neuroinflammation, target := .phenotype s_complementC3C3aRActivationInDepression, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 42263400, polarity := .supports, snippet := "In MPTP-treated male and female mice, hippocampal complement components (C1Q, C3, C3aR) and downstream signalling (p-STAT3, p-P65) were elevated, accompanied by microglial synapse phagocytosis and depressive-like behaviours." }] },
-  { id := "reactiveAstrogliosis__dopaminergicNeuronLoss", agent := s_reactiveAstrogliosis, target := .process s_dopaminergicNeuronLoss, targetKind := .step,
+  { id := "reactiveAstrogliosis__dopaminergicNeuronLoss", agent := s_reactiveAstrogliosis, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step,
     candidates := [
       { pmid := 42599550, polarity := .supports, snippet := "Activated astrocytes accelerate neuronal degeneration by releasing inflammatory mediators, disrupting glutamate homeostasis, and triggering oxidative stress." }] },
   { id := "reactiveAstrogliosis__neuroinflammation", agent := s_reactiveAstrogliosis, target := .phenotype s_neuroinflammation, targetKind := .step,
@@ -287,19 +287,19 @@ def links : List UnsignedLink := [
   { id := "autophagyLysosomePathwayDysfunction__alphaSynucleinAggregation", agent := s_autophagyLysosomePathwayDysfunction, target := .process s_alphaSynucleinAggregation, targetKind := .step,
     candidates := [
       { pmid := 31761667, polarity := .supports, snippet := "α-synuclein, encoded by the SNCA gene, is degraded mainly by the ALP, and mutations/multiplications in SNCA may lead to impairment of chaperone mediated autophagy or other ALP functions." }] },
-  { id := "autophagyLysosomePathwayDysfunction__dopaminergicNeuronLoss", agent := s_autophagyLysosomePathwayDysfunction, target := .process s_dopaminergicNeuronLoss, targetKind := .step,
+  { id := "autophagyLysosomePathwayDysfunction__dopaminergicNeuronLoss", agent := s_autophagyLysosomePathwayDysfunction, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step,
     candidates := [
       { pmid := 31761667, polarity := .supports, snippet := "In recent years, multiple lines of evidence from human genetic and molecular studies have highlighted the importance of the autophagy lysosomal pathway (ALP) in Parkinson's disease (PD)." }] },
   { id := "lrrk2GTPaseDomainDysregulation__autophagyLysosomePathwayDysfunction", agent := s_lrrk2GTPaseDomainDysregulation, target := .phenotype s_autophagyLysosomePathwayDysfunction, targetKind := .step },
-  { id := "lrrk2GTPaseDomainDysregulation__dopaminergicNeuronLoss", agent := s_lrrk2GTPaseDomainDysregulation, target := .process s_dopaminergicNeuronLoss, targetKind := .step },
-  { id := "gutMicrobiomeDysbiosis__intestinalInflammationAndBarrierDysfunction", agent := s_gutMicrobiomeDysbiosis, target := .process s_intestinalInflammationAndBarrierDysfunction, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
+  { id := "lrrk2GTPaseDomainDysregulation__dopaminergicNeuronLoss", agent := s_lrrk2GTPaseDomainDysregulation, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step },
+  { id := "gutMicrobiomeDysbiosis__intestinalInflammationAndBarrierDysfunction", agent := s_gutMicrobiomeDysbiosis, target := .phenotype s_intestinalInflammationAndBarrierDysfunction, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 33692356, polarity := .supports, snippet := "This dysbiosis might result in a pro-inflammatory status which could be linked to the recurrent gastrointestinal symptoms affecting PD patients." },
       { pmid := 34220443, polarity := .supports, snippet := "A causal relationship has not been established, but gut dysbiosis is prevalent in PD and may lead to intestinal inflammation and barrier dysfunction." }] },
-  { id := "intestinalTightJunctionProteinLoss__intestinalInflammationAndBarrierDysfunction", agent := s_intestinalTightJunctionProteinLoss, target := .process s_intestinalInflammationAndBarrierDysfunction, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
+  { id := "intestinalTightJunctionProteinLoss__intestinalInflammationAndBarrierDysfunction", agent := s_intestinalTightJunctionProteinLoss, target := .phenotype s_intestinalInflammationAndBarrierDysfunction, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 42732868, polarity := .supports, snippet := "6-OHDA lesioning led to increased circulating lipopolysaccharide (LPS) and intestinal fatty acid-binding protein (iFABP), consistent with impaired gut barrier function." }] },
-  { id := "intestinalInflammationAndBarrierDysfunction__entericAlphaSynucleinSeeding", agent := s_intestinalInflammationAndBarrierDysfunction, target := .process s_entericAlphaSynucleinSeeding, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
+  { id := "intestinalInflammationAndBarrierDysfunction__entericAlphaSynucleinSeeding", agent := s_intestinalInflammationAndBarrierDysfunction, target := .phenotype s_entericAlphaSynucleinSeeding, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 34220443, polarity := .supports, snippet := "Gut dysbiosis is common in PD and can result in local inflammatory changes and barrier dysfunction/disruption, which may increase alpha-synuclein expression and facilitate its exposure to amyloidogenic compounds found in the gut, thus possibly contributing to key pathogenic events in PD; prospective evidence is nevertheless scarce" },
       { pmid := 42295088, polarity := .supports, snippet := "Overall, our findings demonstrate that chronic peripheral inflammation synergizes with LRRK2 G2019S to trigger early intestinal inflammation and α-synuclein/tau co-pathology in the absence of overt neurodegeneration." },
@@ -315,7 +315,7 @@ def links : List UnsignedLink := [
     candidates := [
       { pmid := 31255487, polarity := .supports, snippet := "Truncal vagotomy and α-syn deficiency prevented the gut-to-brain spread of α-synucleinopathy and associated neurodegeneration and behavioral deficits." },
       { pmid := 39241780, polarity := .supports, snippet := "Truncal vagotomy and α-Syn deficiency significantly inhibited synucleinopathy or tauopathy spreading." }] },
-  { id := "vagalBrainstemAlphaSynucleinPropagation__pontineTegmentalAlphaSynucleinPathology", agent := s_vagalBrainstemAlphaSynucleinPropagation, target := .process s_pontineTegmentalAlphaSynucleinPathology, targetKind := .step, linkType := "DIRECT",
+  { id := "vagalBrainstemAlphaSynucleinPropagation__pontineTegmentalAlphaSynucleinPathology", agent := s_vagalBrainstemAlphaSynucleinPropagation, target := .phenotype s_pontineTegmentalAlphaSynucleinPathology, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 20187227, polarity := .supports, snippet := "involvement of anterior olfactory nucleus, medulla, and pontine tegmentum occur earlier" }] },
   { id := "pontineTegmentalAlphaSynucleinPathology__lossOfDescendingDriveToInhibitoryPremotorNeurons", agent := s_pontineTegmentalAlphaSynucleinPathology, target := .phenotype s_lossOfDescendingDriveToInhibitoryPremotorNeurons, targetKind := .step, linkType := "DIRECT" },
@@ -329,25 +329,25 @@ def links : List UnsignedLink := [
   { id := "nigralCellularSenescence__neuroinflammation", agent := s_nigralCellularSenescence, target := .phenotype s_neuroinflammation, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 29386135, polarity := .supports, snippet := "Compared to control tissues, Parkinsonian SNpc tissues displayed elevated expression of the senescence marker p16INK4a, and several SASP factors included the protease MMP-3 and the pro-inflammatory cytokines interleukin-6 (IL-6), IL-1α, and IL-8" }] },
-  { id := "nigralCellularSenescence__dopaminergicNeuronLoss", agent := s_nigralCellularSenescence, target := .process s_dopaminergicNeuronLoss, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
+  { id := "nigralCellularSenescence__dopaminergicNeuronLoss", agent := s_nigralCellularSenescence, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 29386135, polarity := .supports, snippet := "In the mouse SNpc, PQ caused a significant decline in a marker of DAergic neurons, tyrosine hydroxylase (TH); co-administration of GCV with PQ prevented this decline" },
       { pmid := 29386135, polarity := .supports, snippet := "Significantly, inducible depletion of in vivo senescence reduces the development of neurodegenerative phenotypes associated with systemic PQ exposure, demonstrating that senescent cells contribute to neurodegeneration in an in vivo neurodegenerative disease model." },
       { pmid := 29386135, polarity := .supports, snippet := "but IL-6 alone was not sufficient to induce significant degeneration of cultured DAergic neurons, suggesting that additional SASP factors may be required" }] },
   { id := "oxidativeStress__mitochondrialDysfunction", agent := s_oxidativeStress, target := .phenotype s_mitochondrialDysfunction, targetKind := .step },
-  { id := "oxidativeStress__dopaminergicNeuronLoss", agent := s_oxidativeStress, target := .process s_dopaminergicNeuronLoss, targetKind := .step },
+  { id := "oxidativeStress__dopaminergicNeuronLoss", agent := s_oxidativeStress, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step },
   { id := "oxidativeStress__alphaSynucleinAggregation", agent := s_oxidativeStress, target := .process s_alphaSynucleinAggregation, targetKind := .step },
   { id := "calciumDysregulation__mitochondrialDysfunction", agent := s_calciumDysregulation, target := .phenotype s_mitochondrialDysfunction, targetKind := .step },
   { id := "calciumDysregulation__oxidativeStress", agent := s_calciumDysregulation, target := .phenotype s_oxidativeStress, targetKind := .step },
-  { id := "calciumDysregulation__dopaminergicNeuronLoss", agent := s_calciumDysregulation, target := .process s_dopaminergicNeuronLoss, targetKind := .step },
+  { id := "calciumDysregulation__dopaminergicNeuronLoss", agent := s_calciumDysregulation, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step },
   { id := "endoplasmicReticulumStress__autophagyLysosomePathwayDysfunction", agent := s_endoplasmicReticulumStress, target := .phenotype s_autophagyLysosomePathwayDysfunction, targetKind := .step },
-  { id := "endoplasmicReticulumStress__dopaminergicNeuronLoss", agent := s_endoplasmicReticulumStress, target := .process s_dopaminergicNeuronLoss, targetKind := .step },
-  { id := "synapticDysfunction__dopaminergicNeuronLoss", agent := s_synapticDysfunction, target := .process s_dopaminergicNeuronLoss, targetKind := .step },
+  { id := "endoplasmicReticulumStress__dopaminergicNeuronLoss", agent := s_endoplasmicReticulumStress, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step },
+  { id := "synapticDysfunction__dopaminergicNeuronLoss", agent := s_synapticDysfunction, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step },
   { id := "synapticDysfunction__alphaSynucleinAggregation", agent := s_synapticDysfunction, target := .process s_alphaSynucleinAggregation, targetKind := .step },
   { id := "ironAccumulationAndFerroptosis__oxidativeStress", agent := s_ironAccumulationAndFerroptosis, target := .phenotype s_oxidativeStress, targetKind := .step },
-  { id := "ironAccumulationAndFerroptosis__dopaminergicNeuronLoss", agent := s_ironAccumulationAndFerroptosis, target := .process s_dopaminergicNeuronLoss, targetKind := .step },
+  { id := "ironAccumulationAndFerroptosis__dopaminergicNeuronLoss", agent := s_ironAccumulationAndFerroptosis, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step },
   { id := "bloodBrainBarrierDysfunction__neuroinflammation", agent := s_bloodBrainBarrierDysfunction, target := .phenotype s_neuroinflammation, targetKind := .step },
-  { id := "bloodBrainBarrierDysfunction__dopaminergicNeuronLoss", agent := s_bloodBrainBarrierDysfunction, target := .process s_dopaminergicNeuronLoss, targetKind := .step },
+  { id := "bloodBrainBarrierDysfunction__dopaminergicNeuronLoss", agent := s_bloodBrainBarrierDysfunction, target := .phenotype s_dopaminergicNeuronLoss, targetKind := .step },
   { id := "metabolicDysfunctionAndWeightLoss__weightLoss", agent := s_metabolicDysfunctionAndWeightLoss, target := .phenotype p_weightLoss, targetKind := .symptom, linkType := "DIRECT",
     candidates := [
       { pmid := 41781031, polarity := .supports, snippet := "Emerging research highlights the role of metabolic regulation, neuroendocrine signaling, pharmacologic treatment, cognitive decline, gastrointestinal dysfunction, and brain stimulation in shaping weight trajectories in PD." }] },
@@ -374,9 +374,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
-    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (38, 13, 7, 17, 1, 0, 22, 0, 25)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
+    skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (38, 7, 7, 17, 1, 6, 0, 22, 0, 25)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (69, 55, 14, 0, 0, 61, 23)

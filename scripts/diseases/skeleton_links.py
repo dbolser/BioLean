@@ -10,7 +10,8 @@ own term: "Impaired Thrombin Generation" is GO's blood coagulation). Such an end
 claim's sign is "raises" with an even number of flipped ends and "lowers" with one.
 
 `meaning` (what the quote must say) is written from the step names; read it and rewrite any that
-read badly. A rerun keeps each link's `meaning` from the existing file, so hand edits survive.
+read badly. A rerun keeps each link's `meaning` and `effect` (the pair the quotes were checked against) from the
+existing file, so hand edits survive and a regrounded step changes only the Lean claim.
 DisMech's cited PMIDs (supporting) are the link's `seed_pmids`; `need` is G3's bar (2 for a large disease, 1
 for a small one).
 
@@ -46,6 +47,9 @@ LOW = re.compile(r"\b(reduced|low|lower|decreased|absent)\b|" + LOSS.pattern, re
 NAMED_FOR_FUNCTION = frozenset({
     "Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1",  # type 2 diabetes
     "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",  # asthma: "exerts protective effects" (G3.8n)
+    # Gaucher: alpha-synuclein turnover, which GCase loss lowers (its term, sphingolipid catabolism, is DECREASED);
+    # local since G3.4b, when a person judged that term another step's (data/diseases/step_terms.tsv)
+    "GBA1-Associated Alpha-Synuclein Proteostasis",
 })
 
 
@@ -56,7 +60,9 @@ def flipped(node: Node) -> bool:
     ("Impaired Thrombin Generation" is GO's blood coagulation); or the step's name says a loss its term's label does
     not ("Beta Cell Dysfunction" is insulin secretion). A term DisMech marks only DYSREGULATED or ABNORMAL gives no
     direction, so its step is local (`dismech_skeleton.UNDIRECTED`): "Chronic Hyperglycemia" is no longer glucose
-    homeostasis lowered, nor "Blood-brain barrier dysfunction" extracellular matrix organization (PR 132 review). A local (BIOLEAN) step's entity is its own name, which DisMech writes as the disease
+    homeostasis lowered, nor "Blood-brain barrier dysfunction" extracellular matrix organization (PR 132 review). Nor is a
+    term a person judged a related process, not the step (`data/diseases/step_terms.tsv`, G3.4b): "Dopaminergic Neuron
+    Loss" is not dopamine biosynthesis lowered. A local (BIOLEAN) step's entity is its own name, which DisMech writes as the disease
     state ("Cardiomyocyte Mitochondrial Injury", "FXN GAA Repeat Expansion and Epigenetic Silencing"), so it is
     flipped only when that name is the normal function the disease loses (`NAMED_FOR_FUNCTION`). Guessing this
     from a DECREASED process and no loss word misread 14 of 15 such steps (PR 122 review); a new one shows up
@@ -119,7 +125,7 @@ def links_file(sk: Skeleton, old: dict[str, dict] | None = None) -> dict:
         links.append({
             "id": link.ident,
             "agent": link.source.name,
-            "effect": named,
+            "effect": old.get(link.ident, {}).get("effect") or named,
             "target": link.target.name,
             "meaning": old.get(link.ident, {}).get("meaning")
             or meaning(disease, link.source.name, link.target.name, named),

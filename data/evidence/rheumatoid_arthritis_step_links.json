@@ -120,7 +120,7 @@
    "lean": {
     "name": "step_periodontal_nets",
     "text": "neutrophil hypercitrullination raises extracellular trap formation",
-    "claim": ".effect s_periodontalNeutrophilHypercitrullinationByLeukotoxinA .pos (.process s_neutrophilExtracellularTrapFormation)"
+    "claim": ".effect s_periodontalNeutrophilHypercitrullinationByLeukotoxinA .pos (.phenotype s_neutrophilExtracellularTrapFormation)"
    },
    "seed_pmids": [
     27974664

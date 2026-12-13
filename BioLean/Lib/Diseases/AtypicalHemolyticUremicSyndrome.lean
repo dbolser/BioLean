@@ -18,7 +18,7 @@ def s_dgkeLossAndProthromboticEndothelialSignaling : Entity .function := (⟨"GO
 def s_alternativeComplementPathwayDysregulation : Entity .phenotype := ⟨"BIOLEAN:atypical_hemolytic_uremic_syndrome.alternative_complement_pathway_dysregulation", "Alternative Complement Pathway Dysregulation"⟩
 def s_macMediatedEndothelialActivation : Entity .process := (⟨"GO:0097278", "complement-dependent cytotoxicity"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0002188", "glomerular endothelial cell"⟩ : Entity .cellType) }
 def s_plateletAggregationAndMicrothrombusFormation : Entity .process := ⟨"GO:0030168", "platelet activation"⟩
-def s_systemicTMAAndExtrarenalOrganInvolvement : Entity .process := ⟨"GO:0007596", "blood coagulation"⟩
+def s_systemicTMAAndExtrarenalOrganInvolvement : Entity .phenotype := ⟨"BIOLEAN:atypical_hemolytic_uremic_syndrome.systemic_tma_and_extrarenal_organ_involvement", "Systemic TMA and Extrarenal Organ Involvement"⟩
 def s_renalMicrovascularThrombosis : Entity .process := ⟨"GO:0007596", "blood coagulation"⟩
 
 /-! ## Symptoms and other link targets -/
@@ -63,8 +63,8 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0002188", label := "glomerular endothelial cell" }, { slot := "biological_processes", curie := "GO:0097278", label := "complement-dependent cytotoxicity", modifier := "INCREASED" }, { slot := "cellular_components", curie := "GO:0005579", label := "membrane attack complex" }] },
   { name := "Platelet Aggregation and Microthrombus Formation", target := .process s_plateletAggregationAndMicrothrombusFormation, curie := s_plateletAggregationAndMicrothrombusFormation.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000233", label := "platelet" }, { slot := "cell_types", curie := "CL:0002188", label := "glomerular endothelial cell" }, { slot := "biological_processes", curie := "GO:0030168", label := "platelet activation", modifier := "INCREASED" }] },
-  { name := "Systemic TMA and Extrarenal Organ Involvement", target := .process s_systemicTMAAndExtrarenalOrganInvolvement, curie := s_systemicTMAAndExtrarenalOrganInvolvement.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0007596", label := "blood coagulation", modifier := "INCREASED" }] },
+  { name := "Systemic TMA and Extrarenal Organ Involvement", target := .phenotype s_systemicTMAAndExtrarenalOrganInvolvement, curie := s_systemicTMAAndExtrarenalOrganInvolvement.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0007596", label := "blood coagulation", modifier := "INCREASED" }] },
   { name := "Renal Microvascular Thrombosis", target := .process s_renalMicrovascularThrombosis, curie := s_renalMicrovascularThrombosis.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0002188", label := "glomerular endothelial cell" }, { slot := "cell_types", curie := "CL:0000232", label := "erythrocyte" }, { slot := "biological_processes", curie := "GO:0007596", label := "blood coagulation", modifier := "INCREASED" }] }
 ]
@@ -86,7 +86,7 @@ def links : List UnsignedLink := [
     candidates := [
       { pmid := 40436118, polarity := .supports, snippet := "These all result in pathologic features of thrombotic microangiopathy (TMA), which cause endothelial damage and organ injury." }] },
   { id := "plateletAggregationAndMicrothrombusFormation__renalMicrovascularThrombosis", agent := s_plateletAggregationAndMicrothrombusFormation, target := .process s_renalMicrovascularThrombosis, targetKind := .step },
-  { id := "plateletAggregationAndMicrothrombusFormation__systemicTMAAndExtrarenalOrganInvolvement", agent := s_plateletAggregationAndMicrothrombusFormation, target := .process s_systemicTMAAndExtrarenalOrganInvolvement, targetKind := .step },
+  { id := "plateletAggregationAndMicrothrombusFormation__systemicTMAAndExtrarenalOrganInvolvement", agent := s_plateletAggregationAndMicrothrombusFormation, target := .phenotype s_systemicTMAAndExtrarenalOrganInvolvement, targetKind := .step },
   { id := "plateletAggregationAndMicrothrombusFormation__thrombocytopenia", agent := s_plateletAggregationAndMicrothrombusFormation, target := .phenotype p_thrombocytopenia, targetKind := .symptom, linkType := "DIRECT",
     candidates := [
       { pmid := 40436118, polarity := .supports, snippet := "TMAs manifest with a microangiopathic hemolytic anaemia, thrombocytopenia, and commonly acute kidney injury" }] },
@@ -119,9 +119,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
-    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (8, 7, 0, 1, 0, 2, 13, 0, 8)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
+    skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (8, 6, 0, 1, 0, 1, 0, 13, 0, 8)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (19, 7, 12, 0, 0, 9, 10)
