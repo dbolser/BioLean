@@ -50,7 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.8f RA's other GO-placed genes: Opus, delegated thread, 2026-12-13 08:0x UTC, resumed from `g3.8f-ra-genes`.
 - G1.13j Claims for the 3.2 and 3.3 heading facts: done in PR 109 (G1 67.1 to 79.4 before PR 107); an Opus child is
   rebasing it on main and rejudging, 2026-12-13 09:1x UTC.
-- G3.12h aHUS last symptoms and DGKE: done in PR 108 (lowest 57.1 to 81.0), rebased, waiting to merge.
 - G3.8i Type 2 diabetes step-to-step links: Opus, delegated thread, 2026-12-13 08:5x UTC, branch `t3/type-2-diabetes-links`.
 
 ## Ready
@@ -286,6 +285,9 @@ Days 6 to 10:
   G3.12e's joins: abnormality of blood (quotes name thrombocytopenia, schistocytes; one is about TTP) and anaemia
   (quote names MAHA) fail a strict reading (aHUS would be 15 of 21). Try haematuria from glomerular injury in any
   glomerular disease; anuria from cortical necrosis. `docs/g3-joins.md`, "G3.12h".
+  Also from Codex on PR 108: the proteinuria join (PMID 43018434) quotes glomerular microangiopathy in general, not
+  aHUS, and `s_renalMicrovascularThrombosis` is grounded as blood coagulation while it stands for renal TMA; check
+  the quote under D5 and whether the step's grounding should be TMA.
 - **G3.12h Genes and treatments for sickle cell and hemophilia A** (bulk, small; from G3.12f). Both lowest shares are 0
   only because genes (HBB, F8) and treatments (7, 19) have no join link; their steps are 7 of 7 and 3 of 6. Use G3.12e's
   recipe (`<slug>_join_links.json`, gene to its first step: HBB raises haemoglobin polymerisation, F8 lowers factor VIII
