@@ -934,6 +934,30 @@
    }
   },
   {
+   "id": "CL_0001073-function",
+   "kind": "cell",
+   "agent": "CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human",
+   "effect": "function",
+   "targets": [
+    "interleukin-22 production",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "An innate lymphoid cell in the human with the phenotype CD34-negative, CD56-positive, CD117-positive. This cell type may include precursors to NK cells and ILC3 cells. Also called: CD34-negative, CD56-positive, CD117-positive ILC; CD34-negative, CD56-positive, CD117-positive ILCP; CD34-negative, CD56-positive, CD117-positive innate lymphoid cell precursor.",
+   "seed_pmids": [],
+   "cell": "CL:0001073",
+   "objects": {
+    "interleukin-22 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032626"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
    "id": "CL_0001075-function",
    "kind": "cell",
    "agent": "KLRG1-positive innate lymphoid cell, human",
@@ -1050,6 +1074,30 @@
     "cytokine production": {
      "rel": "RO:0002215",
      "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0002338-function",
+   "kind": "cell",
+   "agent": "CD56-positive, CD161-positive immature natural killer cell, human",
+   "effect": "function",
+   "targets": [
+    "type II interferon production",
+    "natural killer cell mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "A natural killer cell that is developmentally immature, has the phenotype CD34-negative, CD56-positive, CD117-positive, CD122-positive,and CD161-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002338",
+   "objects": {
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    },
+    "natural killer cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042267"
     }
    }
   },

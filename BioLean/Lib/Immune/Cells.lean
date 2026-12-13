@@ -30,17 +30,17 @@ carry the papers the table's row cites, not the definition's. 74 cells have one 
 CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
-with no definition paper whose quote Haiku found and Opus rechecked: 86 cells have one.
+with no definition paper whose quote Haiku found and Opus rechecked: 84 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 379 with a
-marker, 266 with a function, 198 with all three. The plan's G2 cells layer counts a cell when all
+marker, 264 with a function, 196 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 389 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-177 of 576 (`with_all_paper`); without mouse evidence, 149. -/
+175 of 576 (`with_all_paper`); without mouse evidence, 147. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -2419,7 +2419,7 @@ def cell_CL_0001072 : Cell := Cell.cite [(30193847, 2018), (31201208, 2019)] ⟨
   []⟩
 
 /-- CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human -/
-def cell_CL_0001073 : Cell := Cell.quote quoted_CL_0001073 <| Cell.cite [(30193847, 2018), (31201208, 2019)] ⟨CL_0001073,
+def cell_CL_0001073 : Cell := Cell.cite [(30193847, 2018), (31201208, 2019)] ⟨CL_0001073,
   [isA .subclass CL_0001073 CL_0001072],
   [pmPartP .equivalence CL_0001073 PR_P10721,
    pmPartP .subclass CL_0001073 PR_P13591],
@@ -2974,7 +2974,7 @@ def cell_CL_0002247 : Cell := ⟨CL_0002247,
   []⟩
 
 /-- CD56-positive, CD161-positive immature natural killer cell, human -/
-def cell_CL_0002338 : Cell := Cell.quote quoted_CL_0002338 <| Cell.cite [(12457618, 2002)] ⟨CL_0002338,
+def cell_CL_0002338 : Cell := Cell.cite [(12457618, 2002)] ⟨CL_0002338,
   [isA .subclass CL_0002338 CL_0000823,
    developsFrom .subclass CL_0002338 CL_0002344],
   [pmPartP .subclass CL_0002338 PR_000001024,
@@ -5165,12 +5165,12 @@ def cells : List Cell := [
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
 theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 379 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 266 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 264 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    198 := by decide +kernel
+    196 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 389 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 177 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 149 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 175 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 147 :=
   by decide +kernel
 
 end BioLean.Immune.CL
