@@ -31,17 +31,17 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 107 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 123 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
-Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 388 with a
-marker, 276 with a function, 217 with all three. The plan's G2 cells layer counts a cell when all
+Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 404 with a
+marker, 276 with a function, 233 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 391 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-191 of 576 (`with_all_paper`); without mouse evidence, 159. -/
+207 of 576 (`with_all_paper`); without mouse evidence, 172. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -1020,7 +1020,7 @@ def cell_CL_0000862 : Cell := Cell.cite [(20402419, 2010)] ⟨CL_0000862,
   [capableOfP .subclass CL_0000862 GO_0050777]⟩
 
 /-- M1 macrophage -/
-def cell_CL_0000863 : Cell := Cell.go (go_CL_0000863 ++ mgi_CL_0000863) <| Cell.cite [(19132917, 2009)] ⟨CL_0000863,
+def cell_CL_0000863 : Cell := Cell.quote quoted_CL_0000863 <| Cell.go (go_CL_0000863 ++ mgi_CL_0000863) <| Cell.cite [(19132917, 2009)] ⟨CL_0000863,
   [isA .inferred CL_0000863 CL_0000861,
    developsFrom .subclass CL_0000863 CL_0020017],
   [],
@@ -1288,7 +1288,7 @@ def cell_CL_0000900 : Cell := Cell.quote quoted_CL_0000900 <| Cell.mark hubmap_C
   []⟩
 
 /-- Tr1 cell -/
-def cell_CL_0000901 : Cell := Cell.go mgi_CL_0000901 <| Cell.cite [(16903904, 2006)] ⟨CL_0000901,
+def cell_CL_0000901 : Cell := Cell.quote quoted_CL_0000901 <| Cell.go mgi_CL_0000901 <| Cell.cite [(16903904, 2006)] ⟨CL_0000901,
   [isA .subclass CL_0000901 CL_0000492,
    isA .subclass CL_0000901 CL_0000815],
   [],
@@ -1441,7 +1441,7 @@ def cell_CL_0000920 : Cell := Cell.quote quoted_CL_0000920 <| Cell.cite [(191185
   []⟩
 
 /-- type I NK T cell -/
-def cell_CL_0000921 : Cell := Cell.go gocam_CL_0000921 <| Cell.cite [(15039760, 2004)] ⟨CL_0000921,
+def cell_CL_0000921 : Cell := Cell.quote quoted_CL_0000921 <| Cell.go gocam_CL_0000921 <| Cell.cite [(15039760, 2004)] ⟨CL_0000921,
   [isA .inferred CL_0000921 CL_0000814],
   [],
   [capableOfF .subclass CL_0000921 GO_0043208]⟩
@@ -2239,7 +2239,7 @@ def cell_CL_0001041 : Cell := Cell.cite [(19609979, 2009)] ⟨CL_0001041,
    capableOfP .subclass CL_0001041 GO_0042130]⟩
 
 /-- T-helper 22 cell -/
-def cell_CL_0001042 : Cell := Cell.cite [(19578368, 2009), (19578369, 2009)] ⟨CL_0001042,
+def cell_CL_0001042 : Cell := Cell.quote quoted_CL_0001042 <| Cell.cite [(19578368, 2009), (19578369, 2009)] ⟨CL_0001042,
   [isA .inferred CL_0001042 CL_0000492],
   [],
   [capableOfP .subclass CL_0001042 GO_0032626]⟩
@@ -2388,7 +2388,7 @@ def cell_CL_0001065 : Cell := Cell.cite [(23292121, 2013), (23348417, 2013)] ⟨
    capableOfP .subclass CL_0001065 GO_0045087]⟩
 
 /-- group 1 innate lymphoid cell -/
-def cell_CL_0001067 : Cell := Cell.cite [(23348417, 2013)] ⟨CL_0001067,
+def cell_CL_0001067 : Cell := Cell.quote quoted_CL_0001067 <| Cell.cite [(23348417, 2013)] ⟨CL_0001067,
   [isA .subclass CL_0001067 CL_0001065],
   [],
   [capableOfP .subclass CL_0001067 GO_0032609]⟩
@@ -2400,13 +2400,13 @@ def cell_CL_0001068 : Cell := Cell.cite [(23292121, 2013), (23348417, 2013)] ⟨
   []⟩
 
 /-- group 2 innate lymphoid cell -/
-def cell_CL_0001069 : Cell := Cell.cite [(23292121, 2013), (23562755, 2013)] ⟨CL_0001069,
+def cell_CL_0001069 : Cell := Cell.quote quoted_CL_0001069 <| Cell.cite [(23292121, 2013), (23562755, 2013)] ⟨CL_0001069,
   [isA .subclass CL_0001069 CL_0001065],
   [],
   [capableOfP .subclass CL_0001069 GO_0032634]⟩
 
 /-- group 3 innate lymphoid cell -/
-def cell_CL_0001071 : Cell := Cell.go mgi_CL_0001071 <| Cell.cite [(23292121, 2013), (23348417, 2013)] ⟨CL_0001071,
+def cell_CL_0001071 : Cell := Cell.quote quoted_CL_0001071 <| Cell.go mgi_CL_0001071 <| Cell.cite [(23292121, 2013), (23348417, 2013)] ⟨CL_0001071,
   [isA .subclass CL_0001071 CL_0001065],
   [],
   []⟩
@@ -3619,7 +3619,7 @@ def cell_CL_0002489 : Cell := ⟨CL_0002489,
   []⟩
 
 /-- intraepithelial lymphocyte -/
-def cell_CL_0002496 : Cell := Cell.cite [(29674648, 2018)] ⟨CL_0002496,
+def cell_CL_0002496 : Cell := Cell.quote quoted_CL_0002496 <| Cell.cite [(29674648, 2018)] ⟨CL_0002496,
   [isA .inferred CL_0002496 CL_0002419],
   [],
   [capableOfP .subclass CL_0002496 GO_0002385]⟩
@@ -4042,7 +4042,7 @@ def cell_CL_0011018 : Cell := Cell.go deftext_CL_0011018 <| Cell.cite [(19029905
   []⟩
 
 /-- double negative T regulatory cell -/
-def cell_CL_0011024 : Cell := Cell.cite [(16285891, 2004)] ⟨CL_0011024,
+def cell_CL_0011024 : Cell := Cell.quote quoted_CL_0011024 <| Cell.cite [(16285891, 2004)] ⟨CL_0011024,
   [isA .subclass CL_0011024 CL_0002489],
   [],
   [capableOfP .subclass CL_0011024 GO_0050777]⟩
@@ -4333,7 +4333,7 @@ def cell_CL_4033068 : Cell := Cell.mark hubmap_CL_4033068 <| Cell.cite [(3134889
   [participatesInP .subclass CL_4033068 GO_0022402]⟩
 
 /-- cycling T cell -/
-def cell_CL_4033069 : Cell := Cell.cite [(37291214, 2023)] ⟨CL_4033069,
+def cell_CL_4033069 : Cell := Cell.quote quoted_CL_4033069 <| Cell.cite [(37291214, 2023)] ⟨CL_4033069,
   [isA .subclass CL_4033069 CL_0000084],
   [],
   [participatesInP .subclass CL_4033069 GO_0022402]⟩
@@ -4346,7 +4346,7 @@ def cell_CL_4033070 : Cell := Cell.cite [(32066951, 2020)] ⟨CL_4033070,
   [participatesInP .equivalence CL_4033070 GO_0022402]⟩
 
 /-- cycling natural killer cell -/
-def cell_CL_4033071 : Cell := Cell.cite [(34062119, 2021)] ⟨CL_4033071,
+def cell_CL_4033071 : Cell := Cell.quote quoted_CL_4033071 <| Cell.cite [(34062119, 2021)] ⟨CL_4033071,
   [isA .subclass CL_4033071 CL_0000623],
   [],
   [participatesInP .subclass CL_4033071 GO_0022402]⟩
@@ -4359,7 +4359,7 @@ def cell_CL_4033072 : Cell := Cell.cite [(32066951, 2020)] ⟨CL_4033072,
   [participatesInP .equivalence CL_4033072 GO_0022402]⟩
 
 /-- cycling monocyte -/
-def cell_CL_4033073 : Cell := Cell.cite [(31348891, 2019)] ⟨CL_4033073,
+def cell_CL_4033073 : Cell := Cell.quote quoted_CL_4033073 <| Cell.cite [(31348891, 2019)] ⟨CL_4033073,
   [isA .subclass CL_4033073 CL_0000576,
    isA .subclass CL_4033073 CL_4033078,
    isA .subclass CL_4033073 CL_4033081],
@@ -4367,7 +4367,7 @@ def cell_CL_4033073 : Cell := Cell.cite [(31348891, 2019)] ⟨CL_4033073,
   [participatesInP .equivalence CL_4033073 GO_0022402]⟩
 
 /-- cycling CD8-positive, alpha-beta T cell -/
-def cell_CL_4033074 : Cell := Cell.cite [(34062119, 2021)] ⟨CL_4033074,
+def cell_CL_4033074 : Cell := Cell.quote quoted_CL_4033074 <| Cell.cite [(34062119, 2021)] ⟨CL_4033074,
   [isA .subclass CL_4033074 CL_0000625,
    isA .subclass CL_4033074 CL_4033069],
   [],
@@ -4381,7 +4381,7 @@ def cell_CL_4033075 : Cell := Cell.cite [(34062119, 2021)] ⟨CL_4033075,
   [participatesInP .equivalence CL_4033075 GO_0022402]⟩
 
 /-- cycling macrophage -/
-def cell_CL_4033076 : Cell := Cell.cite [(33208946, 2020)] ⟨CL_4033076,
+def cell_CL_4033076 : Cell := Cell.quote quoted_CL_4033076 <| Cell.cite [(33208946, 2020)] ⟨CL_4033076,
   [isA .subclass CL_4033076 CL_0000235,
    isA .subclass CL_4033076 CL_4033078,
    isA .subclass CL_4033076 CL_4033081],
@@ -4451,7 +4451,7 @@ def cell_CL_4042006 : Cell := Cell.cite [(31061494, 2019)] ⟨CL_4042006,
   []⟩
 
 /-- cycling plasma cell -/
-def cell_CL_4047003 : Cell := Cell.cite [(34497389, 2021)] ⟨CL_4047003,
+def cell_CL_4047003 : Cell := Cell.quote quoted_CL_4047003 <| Cell.cite [(34497389, 2021)] ⟨CL_4047003,
   [isA .subclass CL_4047003 CL_0000786],
   [],
   [participatesInP .subclass CL_4047003 GO_0022402]⟩
@@ -4463,7 +4463,7 @@ def cell_CL_4047053 : Cell := Cell.go deftext_CL_4047053 <| Cell.cite [(33033253
   []⟩
 
 /-- migratory dendritic cell -/
-def cell_CL_4047054 : Cell := Cell.cite [(28845904, 2017), (33681216, 2021), (34302064, 2021)] ⟨CL_4047054,
+def cell_CL_4047054 : Cell := Cell.quote quoted_CL_4047054 <| Cell.cite [(28845904, 2017), (33681216, 2021), (34302064, 2021)] ⟨CL_4047054,
   [isA .subclass CL_4047054 CL_0000451],
   [],
   [capableOfP .subclass CL_4047054 GO_0002407,
@@ -5165,13 +5165,13 @@ def cells : List Cell := [
 /-! The G2 cells share, pinned: the counts the script printed, checked by the kernel. -/
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
-theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 388 := by decide +kernel
+theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 404 := by decide +kernel
 theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 276 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    217 := by decide +kernel
+    233 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 391 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 191 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 159 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 207 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 172 :=
   by decide +kernel
 
 end BioLean.Immune.CL

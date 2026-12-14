@@ -100,7 +100,7 @@ CL:0000845	marginal zone B cell of spleen	2	5	1	0	0	1	0	0	0	9	0	0	0	10933592|209
 CL:0000860	classical monocyte	1	4	3	0	0	0	0	0	0	0	0	0	0	16322748|18303997|20628149|20870168
 CL:0000861	elicited macrophage	2	3	1	0	0	0	0	0	0	0	0	0	0	15771589
 CL:0000862	suppressor macrophage	1	0	1	0	0	0	0	0	0	0	0	0	0	20402419
-CL:0000863	M1 macrophage	2	0	6	8	0	2	0	0	0	0	0	0	0	19132917
+CL:0000863	M1 macrophage	2	0	6	8	0	2	0	0	0	0	0	3	0	19132917
 CL:0000864	tissue-resident macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	19770654
 CL:0000865	gastrointestinal tract (lamina propria) macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000866	thymic macrophage	1	0	1	0	0	0	0	0	0	17	0	0	0	9048205
@@ -135,7 +135,7 @@ CL:0000897	CD4-positive, alpha-beta memory T cell	2	0	0	0	0	0	0	0	0	19	0	0	0
 CL:0000898	naive T cell	1	5	0	0	0	0	0	0	0	0	0	0	1	19100699
 CL:0000899	T-helper 17 cell	1	2	1	0	0	7	0	0	0	16	0	0	0	20303875|20969597|22343568
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	3	6	0	0	0	0	0	0	0	9	0	0	1	22343568
-CL:0000901	Tr1 cell	2	0	2	0	0	1	0	0	0	0	0	0	0	16903904
+CL:0000901	Tr1 cell	2	0	2	0	0	1	0	0	0	0	0	1	0	16903904
 CL:0000902	induced T-regulatory cell	2	1	0	2	2	12	0	0	0	0	0	0	0	19464985
 CL:0000903	natural T-regulatory cell	2	2	0	0	0	0	0	2	0	0	0	0	0	19464985
 CL:0000904	central memory CD4-positive, alpha-beta T cell	1	3	0	0	0	0	0	0	0	0	0	0	1	22343568
@@ -155,7 +155,7 @@ CL:0000917	Tc1 cell	1	2	1	0	0	0	0	0	0	0	0	0	0	22343568|9914231
 CL:0000918	Tc2 cell	2	2	1	0	0	0	0	0	0	0	0	0	0	9914231
 CL:0000919	CD8-positive, CD25-positive, alpha-beta regulatory T cell	2	1	0	0	0	0	0	1	0	0	0	0	0	19118505
 CL:0000920	CD8-positive, CD28-negative, alpha-beta regulatory T cell	2	1	0	0	0	0	0	0	0	0	0	0	1	19118505
-CL:0000921	type I NK T cell	1	0	1	0	2	0	0	0	0	0	0	0	0	15039760
+CL:0000921	type I NK T cell	1	0	1	0	2	0	0	0	0	0	0	3	0	15039760
 CL:0000922	type II NK T cell	1	0	1	0	0	0	0	0	0	0	0	0	0	15039760
 CL:0000923	CD4-positive type I NK T cell	1	1	0	0	0	1	0	0	0	0	0	0	0	17303398
 CL:0000924	CD4-negative, CD8-negative type I NK T cell	1	2	0	0	0	0	0	0	0	0	0	0	2	18997862
@@ -251,7 +251,7 @@ CL:0001018	immature CD8-alpha-low Langerhans cell	2	3	0	0	0	0	0	0	0	0	0	0	0	1808
 CL:0001020	mature CD8-alpha-low Langerhans cell	3	4	0	0	0	0	0	0	0	0	0	0	0	18082389
 CL:0001022	CD115-positive monocyte	4	2	0	0	0	0	0	0	0	0	0	0	1	17952047
 CL:0001041	CD8-positive, CXCR3-positive, alpha-beta regulatory T cell	1	1	3	0	0	0	0	0	0	0	0	0	0	19609979
-CL:0001042	T-helper 22 cell	1	0	1	0	0	0	0	0	0	0	0	0	0	19578368|19578369
+CL:0001042	T-helper 22 cell	1	0	1	0	0	0	0	0	0	0	0	1	0	19578368|19578369
 CL:0001043	activated CD4-positive, alpha-beta T cell, human	1	2	0	0	0	0	0	0	0	0	0	0	1	22343568
 CL:0001044	effector CD4-positive, alpha-beta T cell	2	5	0	0	0	0	0	0	0	0	0	0	1	22343568
 CL:0001045	naive CCR4-positive regulatory T cell	2	2	0	0	0	0	0	0	0	0	0	0	0	22343568
@@ -270,10 +270,10 @@ CL:0001057	myeloid dendritic cell, human	2	2	0	8	0	1	0	0	0	0	0	0	0	22343568|3426
 CL:0001058	plasmacytoid dendritic cell, human	2	4	0	0	0	0	0	0	0	16	0	0	1	22343568|34260151|36470845|37254600|38343094|40095400
 CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	3	3	0	0	0	0	0	0	0	0	0	0	1	15032595|16237082|26883338
 CL:0001065	innate lymphoid cell	1	2	2	0	0	0	0	0	0	0	0	0	0	23292121|23348417
-CL:0001067	group 1 innate lymphoid cell	1	0	1	0	0	0	0	0	0	0	0	0	0	23348417
+CL:0001067	group 1 innate lymphoid cell	1	0	1	0	0	0	0	0	0	0	0	2	0	23348417
 CL:0001068	ILC1	1	0	0	0	0	0	0	0	0	0	0	0	0	23292121|23348417
-CL:0001069	group 2 innate lymphoid cell	1	0	1	0	0	0	0	0	0	0	0	0	0	23292121|23562755
-CL:0001071	group 3 innate lymphoid cell	1	0	0	0	0	1	0	0	0	0	0	0	0	23292121|23348417
+CL:0001069	group 2 innate lymphoid cell	1	0	1	0	0	0	0	0	0	0	0	2	0	23292121|23562755
+CL:0001071	group 3 innate lymphoid cell	1	0	0	0	0	1	0	0	0	0	0	1	0	23292121|23348417
 CL:0001072	CD34-negative, CD117-positive innate lymphoid cell, human	2	2	0	0	0	0	0	0	0	0	0	0	0	30193847|31201208
 CL:0001073	CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human	1	2	0	0	0	0	0	0	0	0	0	0	0	30193847|31201208
 CL:0001074	CD34-positive, CD56-positive, CD117-positive common innate lymphoid precursor, human	1	3	0	0	0	0	0	0	0	0	0	0	0	30193847
@@ -432,7 +432,7 @@ CL:0002477	adipose macrophage	1	3	0	0	0	1	0	0	0	0	0	0	0
 CL:0002478	F4/80-negative adipose macrophage	1	2	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002479	F4/80-positive adipose macrophage	1	2	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002489	double negative thymocyte	1	2	0	0	0	0	0	0	0	0	0	0	0	
-CL:0002496	intraepithelial lymphocyte	1	0	1	0	0	0	0	0	0	0	0	0	0	29674648
+CL:0002496	intraepithelial lymphocyte	1	0	1	0	0	0	0	0	0	0	0	2	0	29674648
 CL:0002505	liver CD103-negative dendritic cell	1	4	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002506	liver CD103-positive dendritic cell	2	4	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002507	langerin-positive lymph node dendritic cell	1	4	0	0	0	0	0	0	0	0	0	0	0	
@@ -492,7 +492,7 @@ CL:0009113	T follicular regulatory cell	1	0	0	0	0	0	0	0	0	8	0	0	2	15578096|26501
 CL:0009114	monocytoid B cell	1	0	0	0	0	0	0	0	0	5	0	0	0	33324003
 CL:0010004	mononuclear cell of bone marrow	2	0	0	8	0	1	0	0	0	0	0	0	0	
 CL:0011018	lymphoid tissue–inducer cell	1	1	0	0	0	0	1	0	0	0	0	0	0	19029905|21601793|27935637|29454785|9354470
-CL:0011024	double negative T regulatory cell	1	0	1	0	0	0	0	0	0	0	0	0	0	16285891
+CL:0011024	double negative T regulatory cell	1	0	1	0	0	0	0	0	0	0	0	1	0	16285891
 CL:0011025	exhausted T cell	1	0	0	0	0	0	0	0	0	0	0	0	0	26544946
 CL:0011031	monocyte-derived dendritic cell	2	0	0	3	0	0	0	0	0	2	0	0	0	30719026|32733468
 CL:0011114	segmented neutrophil of bone marrow	2	0	0	0	0	0	0	0	0	0	0	0	0	11138622|15514007
@@ -537,14 +537,14 @@ CL:4033045	lung migratory dendritic cell	1	0	0	0	0	0	0	0	0	0	0	0	0	34516781
 CL:4033064	uterine resident macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	36113384
 CL:4033065	preplasmablast	2	0	0	0	0	0	0	0	0	0	0	0	0	21918187|30755708|33150420
 CL:4033068	cycling B cell	1	0	1	0	0	0	0	0	0	13	0	0	0	31348891
-CL:4033069	cycling T cell	1	0	1	0	0	0	0	0	0	0	0	0	0	37291214
+CL:4033069	cycling T cell	1	0	1	0	0	0	0	0	0	0	0	1	0	37291214
 CL:4033070	cycling dendritic cell	2	0	1	0	0	0	0	0	0	0	0	0	0	32066951
-CL:4033071	cycling natural killer cell	1	0	1	0	0	0	0	0	0	0	0	0	0	34062119
+CL:4033071	cycling natural killer cell	1	0	1	0	0	0	0	0	0	0	0	1	0	34062119
 CL:4033072	cycling gamma-delta T cell	2	0	1	0	0	0	0	0	0	0	0	0	0	32066951
-CL:4033073	cycling monocyte	3	0	1	0	0	0	0	0	0	0	0	0	0	31348891
-CL:4033074	cycling CD8-positive, alpha-beta T cell	2	0	1	0	0	0	0	0	0	0	0	0	0	34062119
+CL:4033073	cycling monocyte	3	0	1	0	0	0	0	0	0	0	0	2	0	31348891
+CL:4033074	cycling CD8-positive, alpha-beta T cell	2	0	1	0	0	0	0	0	0	0	0	2	0	34062119
 CL:4033075	cycling CD4-positive, alpha-beta T cell	2	0	1	0	0	0	0	0	0	0	0	0	0	34062119
-CL:4033076	cycling macrophage	3	0	1	0	0	0	0	0	0	0	0	0	0	33208946
+CL:4033076	cycling macrophage	3	0	1	0	0	0	0	0	0	0	0	2	0	33208946
 CL:4033077	cycling alveolar macrophage	2	0	1	0	0	0	0	0	0	0	0	0	0	37291214
 CL:4033078	cycling mononuclear phagocyte	1	0	1	0	0	0	0	0	0	0	0	0	0	37468583
 CL:4033086	lipid-associated macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	31257031|34876704|35712121
@@ -555,9 +555,9 @@ CL:4042003	border associated macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	37232741|37626
 CL:4042004	choroid epiplexus macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	31061494|37232741
 CL:4042005	stromal choroid plexus macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	38347231
 CL:4042006	dural macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	31061494
-CL:4047003	cycling plasma cell	1	0	1	0	0	0	0	0	0	0	0	0	0	34497389
+CL:4047003	cycling plasma cell	1	0	1	0	0	0	0	0	0	0	0	2	0	34497389
 CL:4047053	TREM2-positive macrophage	1	1	0	0	0	0	1	0	0	0	0	0	0	33033253|33628208|35746551|36750615|39369473
-CL:4047054	migratory dendritic cell	1	0	2	0	0	0	0	0	0	0	0	0	0	28845904|33681216|34302064
+CL:4047054	migratory dendritic cell	1	0	2	0	0	0	0	0	0	0	0	1	0	28845904|33681216|34302064
 CL:4047060	BAG3-positive monocyte	1	1	0	0	0	0	0	0	0	0	0	0	0	20018251
 CL:4047101	liver-resident natural killer cell	1	0	0	0	0	0	0	0	0	0	0	0	0	26330348|26639736|27798170|31114585|32351704|34230995|35865550
 CL:4052020	lung resident granzyme K-associated CD8 T cell	2	1	0	0	0	0	0	0	0	0	0	0	0	
