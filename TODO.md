@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G3.15o Gaucher turn-downs, Opus check: Opus (personal), started 2026-12-14 04:0x UTC.
-- G3.15u alpha-mannosidosis own sentences for the 9 other-disease joins: Opus 5.5 (branch t3/rerun-alpha-mannosidosis-links), started 2026-12-14 04:31 UTC.
 - G2.18a candidate markers (code): Opus (personal), started 2026-12-14 05:0x UTC.
 
 ## Ready
@@ -115,12 +114,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Opus called 28 of Haiku's 96 turn-downs sound. Friedreich ataxia (37 of 108 quotes), adrenoleukodystrophy (44 of 155), Gaucher (55 of
   206) and Fabry (113 of 300) were rechecked on Haiku-sound quotes only, so about 470 turn-downs wait: run `link_evidence.py check --checker-model opus` on each one's whole
   `links/marks.tsv` into its `opus` folder (cached verdicts stay), then `review --recheck` and `skeleton_chains.py`.
-- **G3.15u Alpha-mannosidosis: its own sentences for the 9 symptoms joined only on other diseases** (small; from
-  G3.15s; do it whether or not Dan takes the proposed D5 line). Macroglossia, atypical behaviour, dysostosis multiplex,
-  hypotonia, frontal bossing, pneumonia, scoliosis, skeletal dysplasia and craniofacial hyperostosis are joined only on
-  sentences about the mucopolysaccharidoses, GM2 gangliosidoses, pycnodysostosis, CVID, Morquio, Paget or CMD
-  (`data/diseases/joins/other_disease_quotes.tsv`). **Next step:** rerun their 9 links with "alpha-mannosidosis" in the
-  query (as G3.15k's rerun), so each can stand on a sentence about this disease or a general one.
+- **G3.15v Alpha-mannosidosis: general storage sentences for the 9 other-disease joins** (small; from G3.15u). Its own
+  papers list its signs but never say what causes them (G3.15u: 221 papers, 11 new quotes, 0 sound), so if Dan takes
+  the proposed D5 line the 9 joins (macroglossia, atypical behaviour, dysostosis multiplex, hypotonia, frontal
+  bossing, pneumonia, scoliosis, skeletal dysplasia, craniofacial hyperostosis) can come back only on general
+  sentences. **Next step:** only after Dan rules on D5: rerun the 9 links with a `query_filter` for lysosomal or
+  glycoprotein storage in general (not a named other disease), Opus extractor and recheck as G3.15u.
 - **G3.15k Alpha-mannosidosis: the 74 unjoined symptoms** (small; from G3.15i). Gene 1 of 1, treatment 1 of 1 and
   steps 5 of 5 since G3.15i, so symptoms (18 of 92, 19.6 percent, G3.15p) set the lowest share. 38 of the 74 are
   mapped to a skeleton link with no sound quote (hearing loss, cataract, intellectual disability, hepatosplenomegaly,
@@ -955,6 +954,11 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-14 pull request 168, open (G3.15u, Opus 5.5): **0 of alpha-mannosidosis's 9 other-disease joins gained a
+  sentence about the disease itself.** The 9 links rerun with every query limited to alpha-mannosidosis papers: 221
+  papers, 11 new quotes, Opus 0 sound; 7 are feature lists that name the sign, not its cause. Symptoms share
+  unchanged: 18 of 92 (19.6 percent) before and after under the current D5 rule, 9 of 92 (9.8 percent) before and
+  after under the proposed one. New `link_evidence.py --search-anyway`. `docs/g3-joins.md` "G3.15u". Next G3.15v.
 - 2026-12-14 (G2.18 cells share route, Fable 5.2; doc only): **90 percent of the 576 cells is out of reach under
   any rule change on the table; the 576 list is the binding rule.** The 387 missing cells split: 100 lack only a
   function, 48 only a marker, 54 marker and function, 9 only a lineage paper, 20 a marker and a paper, 75 are mouse
