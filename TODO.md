@@ -48,6 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G3.16d Parkinson's 15 step links, Opus reread: Opus (personal), started 2026-12-14 01:4x UTC.
+  PR 163 review fixes and merge: Opus (personal), started 2026-12-14 04:0x UTC.
 - G2.17e batch 7 (CL-marker cells): Opus (personal), started 2026-12-14 03:0x UTC.
 - G3.15o Gaucher turn-downs, Opus check: Opus (personal), started 2026-12-14 04:0x UTC.
 
@@ -110,6 +111,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Opus called 28 of Haiku's 96 turn-downs sound. Friedreich ataxia (37 of 108 quotes), adrenoleukodystrophy (44 of 155), Gaucher (55 of
   206) and Fabry (113 of 300) were rechecked on Haiku-sound quotes only, so about 470 turn-downs wait: run `link_evidence.py check --checker-model opus` on each one's whole
   `links/marks.tsv` into its `opus` folder (cached verdicts stay), then `review --recheck` and `skeleton_chains.py`.
+- **G3.15t Seed the small diseases' symptom links from cited annotations** (small; coordinator step-out, 2026-12-14).
+  G3.15k and G3.15n search papers symptom by symptom (about 110 unjoined symptoms in two diseases). HPO's
+  phenotype.hpoa rows with a PMID, and Orphanet product 4 (cites papers per disorder, used in G2), name papers for
+  disease-symptom pairs. Count how many unjoined symptoms of alpha-mannosidosis, achondroplasia, Gaucher and Fabry have
+  such a paper; if more than a handful, add them as seed papers to the reruns before searching.
 - **G3.15s Do quotes about another disease join a symptom?** (tiny check; from the PR 162 landing). Alpha-mannosidosis's
   frontal bossing and thoracolumbar kyphosis joined on quotes about pycnodysostosis, achondroplasia and the
   mucopolysaccharidoses. The meaning allows "in this disease or in general", but a sentence about one other disease
