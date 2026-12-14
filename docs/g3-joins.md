@@ -3587,6 +3587,50 @@ their links (as G3.15q for Fabry).
         data/evidence/alpha_mannosidosis_symptom_links.json \
         BioLean/Lib/Diseases/AlphaMannosidosis/SymptomStatements.lean
 
+## G3.15o: Gaucher disease, the Haiku turn-downs read by Opus
+
+**Gaucher disease's lowest share 4.8 to 6.8 percent (symptoms 7 to 10 of 147); steps 13 to 16 of 21.** Gene 1 of 1
+and treatments 4 of 5 as before. No new search.
+
+- **Opus rechecked all 206 found quotes**, not only the 55 Haiku-sound ones (G3.15m's route): 151 new Opus calls in
+  the same `opus` folder, so the 55 cached verdicts stand. Opus calls 91 sound: 40 of the 55 Haiku-sound and **51 of
+  the 151 Haiku turn-downs** (achondroplasia: 28 of 96). Seizure, global developmental delay and dysphagia join from
+  neuronal dysfunction and loss; macrophage inflammatory mediator release, neuronal glycosphingolipid accumulation and
+  complement C5aR1 activation join as steps.
+- **D5 audit of the 24 newly sound symptom quotes: 22 kept, 2 rejected** (`rejected.tsv`), neither on the checklist:
+  pathologic fractures (PMID 42458565: "elevated fracture risk" in osteoporosis, a risk, not a fracture) and
+  parkinsonism (PMID 41465169: GBA1 loss leads to alpha-synuclein accumulation, but the quote never says that causes
+  PD). The pathologic fracture link is left with no sound quote; parkinsonism keeps its earlier paper.
+- **Quotes about another disease (G3.15s).** No joined Gaucher symptom rests only on such quotes. Seizure rests on one
+  general sentence on epilepsy ("Chronic neuronal loss ... predisposing circuits to synchronized epileptic
+  discharges", PMID 41622484), which goes on to name Lafora disease as an example. Global developmental delay has one
+  general paediatric neurodegeneration quote and one about the mucopolysaccharidoses. Splenic sequestration to
+  thrombocytopenia, which G3.15f found resting on other diseases only, now has the Gaucher review sentence ("These
+  cytopenias are attributed to splenic sequestration and bone marrow infiltration", PMID 28218669); 6 of its 8 sound
+  quotes are still about sarcoidosis, chronic liver disease, portal vein obstruction, Wiskott-Aldrich syndrome and
+  myelofibrosis.
+- **One quote against is sound now.** GCase deficiency to stromal inflammatory secretome: GBA1-knockout osteoblast-model
+  cells secreted no more IL-1β, IL-6, TNF-α or IL-8 (PMID 42866281), against the mesenchymal stromal cell study for it
+  (PMID 19587377). The cells are an osteoblast model, not marrow stromal cells, and only 4 cytokines were measured; it
+  is left standing, so the link reads contested.
+- **Chaining fix** (`skeleton_chains.py`). A chain kept only the longest run of stated links from each root. The new
+  sound link from GCase deficiency to stromal inflammatory secretome stopped that step from being a root, and its
+  shorter run to osteopenia lost to the glucosylsphingosine run, so step 21 dropped out although every link on it is
+  sound. A shorter run is now written too (`..._via_<step>`) when it passes a step no longer run covers (test
+  `test_a_shorter_chain_through_a_new_step_is_kept`). Rerendered for every skeleton: Fabry disease gains step 14
+  (endoplasmic reticulum stress, 14 to 15 of 18; lowest share unchanged at 23.9 percent); the rest are unchanged.
+- **Left:** 137 symptoms. 10 are in the model but not joined (strabismus, oculomotor apraxia, failure to thrive,
+  hydrops fetalis, bone pain, gaze palsy, corneal opacity, ichthyosis, avascular necrosis, fatigue); 117 have no link.
+
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/gaucher_disease_links.json \
+        --quotes data/evidence/gaucher_disease/links/marks.tsv --out data/evidence/gaucher_disease/opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/gaucher_disease_links.json \
+        --out data/evidence/gaucher_disease/links --recheck data/evidence/gaucher_disease/opus \
+        --rejected data/evidence/gaucher_disease/rejected.tsv --lean BioLean/Lib/Diseases/GaucherDisease/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
+        BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean
+
 ## G3.15t: cited papers for the unjoined symptoms of four small diseases
 
 A step-out (TODO rule 4) before G3.15k and G3.15n search symptom by symptom: do the imports already cite papers for
@@ -3635,3 +3679,102 @@ Fabry are not seeded (no rerun planned yet); the same command applies.
     uv run python scripts/diseases/symptom_seed_papers.py measure
     uv run python scripts/diseases/symptom_seed_papers.py seed alpha_mannosidosis
     uv run python scripts/diseases/symptom_seed_papers.py seed achondroplasia
+
+## G3.15s: joins that rest on quotes about another disease
+
+**11 of the 92 joined symptoms of the 9 small diseases with joins rest only on sentences about a different disease;
+9 of them are alpha-mannosidosis's.** A strict reading of D5 would take alpha-mannosidosis's symptoms from 18 to 9
+of 92 (19.6 to 9.8 percent, its lowest share), adrenoleukodystrophy's from 2 to 1 of 92 (2.2 to 1.1) and Friedreich
+ataxia's from 3 to 2 of 57 (5.3 to 3.5). Atypical HUS, the one small disease G3 counts, is untouched (19 of 21).
+
+`scripts/diseases/other_disease_quotes.py` lists the sound quotes on the last link of every qualifying chain into a
+joined symptom (186 quotes) and sorts each one: **this** (the quote or its paper's title names the disease; text
+decides, 115; one more by read), **general** (the symptom's cause in general, or in a class of diseases that holds this one, such as
+the lysosomal storage disorders or thrombotic microangiopathy; 41) or **other** (a sentence about one or more other
+named diseases; 29). The 71 quotes that do not name their disease were read by the lead (Opus 5.5), one verdict
+and reason each, in `data/diseases/joins/other_disease_reads.tsv`; every quote and its verdict is in
+`data/diseases/joins/other_disease_quotes.tsv`. The script then takes every "other" quote off its link and reruns
+`g3.py`'s coverage.
+
+| disease | joined | quotes | this | general | other | joins lost | symptoms share before, after |
+|---|---|---|---|---|---|---|---|
+| atypical HUS | 19 | 37 | 14 | 21 | 2 | 0 | 90.5, 90.5 |
+| sickle cell disease | 11 | 30 | 30 | 0 | 0 | 0 | 39.3, 39.3 |
+| hemophilia A | 2 | 2 | 2 | 0 | 0 | 0 | 8.3, 8.3 |
+| Gaucher disease | 7 | 11 | 6 | 2 | 3 | 0 | 4.8, 4.8 |
+| Fabry disease | 16 | 33 | 24 | 7 | 2 | 0 | 23.9, 23.9 |
+| alpha-mannosidosis | 18 | 32 | 8 | 4 | 20 | 9 | 19.6, 9.8 |
+| achondroplasia | 14 | 35 | 30 | 5 | 0 | 0 | 22.2, 22.2 |
+| adrenoleukodystrophy | 2 | 3 | 1 | 1 | 1 | 1 | 2.2, 1.1 |
+| Friedreich ataxia | 3 | 3 | 1 | 1 | 1 | 1 | 5.3, 3.5 |
+
+- **The 11 joins lost.** Alpha-mannosidosis: macroglossia and dysostosis multiplex (mucopolysaccharidoses, MPS I),
+  atypical behaviour (MPS IIIA), hypotonia (GM2 gangliosidoses), frontal bossing (pycnodysostosis, achondroplasia),
+  pneumonia (common variable immunodeficiency, therapy-induced immunosuppression), scoliosis and skeletal dysplasia
+  (Morquio syndrome), craniofacial hyperostosis (Paget disease of bone, craniometaphyseal dysplasia).
+  Adrenoleukodystrophy: hyperpigmentation of the skin (autoimmune polyglandular syndrome type II). Friedreich ataxia:
+  optic atrophy (LHON and dominant optic atrophy).
+- **Why alpha-mannosidosis.** Its skeletal and immune steps are named for what the disease shares with others, and
+  the search for "storage causes kyphosis" finds the mucopolysaccharidoses, whose storage is glycosaminoglycans,
+  not alpha-mannosidosis's oligosaccharides. Even oligosacchariduria rests partly on beta-mannosidosis (it keeps a
+  quote about alpha-mannosidosis itself).
+- **Joins that survive on a second quote.** Kyphosis, thoracolumbar kyphosis, open bite and hip dysplasia each have
+  an MPS or pycnodysostosis quote and a second whose sentence states the cause with no disease named (for example
+  "vertebral body hypoplasia, wedging, and anterolisthesis ... result in a thoracolumbar kyphosis", from an MPS
+  review). Gaucher's thrombocytopenia, Fabry's heart failure and left ventricular hypertrophy, and aHUS's
+  thrombocytopenia and anuria likewise keep a general quote.
+- **The line is the sentence, not the paper.** Judged by the paper's disease instead (a general sentence in a paper
+  on COVID-19, sepsis or immune TTP counts as other), atypical HUS would fall to 16 of 21 (76.2 percent; it loses
+  thrombocytopenia, decreased factor B and decreased C3, all on general mechanism sentences) and alpha-mannosidosis
+  to 6. That reading throws away sound general statements, so the proposed line reads the sentence.
+- **Cautions.** One reader, no second read; the borderline calls are the deficiency states (factor H or factor I
+  deficiency read as a mechanism, not another disease) and the sentences that name no disease inside a paper on
+  one. No join was changed: the D5 rule is Dan's.
+
+    uv run python scripts/diseases/other_disease_quotes.py            # table and the joins lost
+    uv run python scripts/diseases/other_disease_quotes.py --write    # also rewrite other_disease_quotes.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --unread   # quotes still needing a read (JSON lines)
+
+## G3.15u: alpha-mannosidosis's own sentences for the 9 joins on other diseases
+
+**None found: 0 of the 9 symptoms joined only on sentences about other diseases (G3.15s) gains a sound sentence about
+alpha-mannosidosis.** Symptoms stay 18 of 92 (19.6 percent) under today's D5 and 9 of 92 (9.8 percent) under the
+proposed line, as before.
+
+The 9 links (8 in `alpha_mannosidosis_links.json`, frontal bossing in `alpha_mannosidosis_symptom_links.json`) gain
+`query_filter: ("alpha-mannosidosis" OR "alpha mannosidosis" OR "α-mannosidosis" OR MAN2B1)`, ANDed to every query
+(1,348 Europe PMC papers match it). Frontal bossing's seed papers already settled it (G3.15p), so a new
+`--search-anyway` flag runs the search on a settled link. Pending route, subagents only: 9 Opus query calls, 36 Opus
+extraction calls, 11 Haiku checks, then an Opus recheck of the 11 new quotes (earlier quotes kept, `--keep-earlier`,
+their Opus verdicts cached).
+
+| | papers read | new quotes | new quotes Opus-sound |
+|---|---|---|---|
+| 9 links | 221 (24 a link, 29 for frontal bossing with its seeds) | 11 | 0 |
+
+- **The disease's own papers list its features; they do not say what causes them.** 7 of the 11 new quotes are
+  lists ("Osteo-skeletal abnormalities in alpha-mannosidosis include multiple dysostoses, ... scoliosis", PMID
+  42553539; "craniofacial dysmorphism (macroglossia)", 40427026; "cranial hyperostosis" among first signs, 37791705).
+  Opus turned each down as a feature list with no cause named. That is D5's point working, not a checker miss: a
+  sentence that the disease has a sign does not say the storage step causes it.
+- **The rest:** pneumonia, "may indicate ... phagocytic deficiency", with pneumonia only beside sepsis as a cause of
+  death (35871018); skeletal dysmorphisms "might easily be viewed as the results of excessive undegraded substrates"
+  (33459519, hedged and about lysosomal storage diseases in general, not sound); skeletal abnormalities such as scoliosis
+  "further impair mobility" (39926434: scoliosis as a cause, not an effect); frontal bossing from achondroplasia again (38791606).
+- **Atypical behaviour and hypotonia found no new quote** in 24 filtered papers each.
+- **What this means for D5.** If Dan takes the proposed line, these 9 joins go and the papers on alpha-mannosidosis
+  itself cannot bring them back through the grouping steps; a chain would need a mechanism sentence such papers do
+  not write. The general sentences (`general` in `other_disease_quotes.tsv`) are the route left: a quote on
+  glycoprotein or lysosomal storage in bone or brain in general.
+
+    # after adding query_filter to the 9 links
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alpha_mannosidosis_links.json --ids IDS \
+        --out data/evidence/alpha_mannosidosis/links --searcher-model opus --extractor-model opus --checker-model haiku \
+        --keep-earlier --rejected data/evidence/alpha_mannosidosis/rejected.tsv --link-workers 4 --pending FILE
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alpha_mannosidosis_symptom_links.json \
+        --ids skeletalAndCraniofacialStorageManifestations__frontalBossing --search-anyway \
+        --out data/evidence/alpha_mannosidosis/symptoms --searcher-model opus --extractor-model opus \
+        --checker-model haiku --keep-earlier --rejected data/evidence/alpha_mannosidosis/symptoms-rejected.tsv --pending FILE
+    # then `check --checker-model opus` on each whole marks.tsv into opus/ and symptoms-opus/ (cached verdicts stay),
+    # `review --recheck` and `skeleton_chains.py` as in G3.15p, and
+    uv run python scripts/diseases/other_disease_quotes.py --disease alpha_mannosidosis

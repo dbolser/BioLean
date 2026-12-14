@@ -18,6 +18,35 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   definition says "CD123-positive"). Group 3 innate lymphoid cell's RORC was refused: its human child has a HuBMAP
   RORC row, and CL's definition says "RORgt", which is not a name PR gives RORC.
 
+## 2026-12-14 (G3.15o: Gaucher disease, the Haiku turn-downs read by Opus)
+
+- **Gaucher disease's lowest share 4.8 to 6.8 percent (symptoms 7 to 10 of 147); steps 13 to 16 of 21.** Opus
+  rechecked all 206 quotes with no new search and calls 51 of Haiku's 151 turn-downs sound. Seizure, global
+  developmental delay and dysphagia join; a D5 audit kept 22 of the 24 new symptom quotes.
+- **No joined Gaucher symptom rests only on quotes about another disease** (G3.15s). Splenic sequestration to
+  thrombocytopenia now has a Gaucher quote beside its 6 from other diseases.
+- **Chaining kept only the longest run per root**, so a newly sound link could drop a step from the measure (Gaucher's
+  stromal secretome). Shorter runs through an otherwise uncovered step are now written too; Fabry disease gains step
+  14 (14 to 15 of 18). `docs/g3-joins.md`, "G3.15o".
+
+## 2026-12-14 (G3.15u: alpha-mannosidosis's own sentences)
+
+- **Alpha-mannosidosis papers name its signs but not their causes.** Rerunning the 9 symptom links that rest on
+  other diseases, with every query limited to alpha-mannosidosis papers (221 papers read), found 11 new quotes and
+  Opus called none sound: 7 are feature lists ("abnormalities in alpha-mannosidosis include ... scoliosis"). 0 of the 9
+  now rest on a sentence about the disease itself; the share stays 19.6 percent, or 9.8 under the proposed D5 line.
+  `docs/g3-joins.md`, "G3.15u".
+
+## 2026-12-14 (G3.15s: symptom joins on quotes about another disease)
+
+- **11 of the 92 small-disease symptom joins rest only on sentences about a different disease; 9 are
+  alpha-mannosidosis's** (macroglossia, dysostosis multiplex, frontal bossing and others, on the mucopolysaccharidoses,
+  pycnodysostosis, Paget disease and CVID). Adrenoleukodystrophy and Friedreich ataxia lose 1 each; atypical HUS,
+  Fabry, Gaucher, achondroplasia, sickle cell and hemophilia A none. 29 of the 186 quotes on the last link into a
+  joined symptom are about another disease, 41 general, 116 about the disease itself.
+- **Read the sentence, not the paper.** A paper-level rule would also take 3 of atypical HUS's joins (to 76.2
+  percent) on general mechanism sentences. Proposed D5 line for Dan; no join changed. `docs/g3-joins.md`, "G3.15s".
+
 ## 2026-12-14 (G3.15t: cited papers for unjoined symptoms)
 
 - **HPO and Orphanet cite a paper for 43 of 74 unjoined alpha-mannosidosis symptoms, 36 of 49 achondroplasia, 99 of

@@ -1028,15 +1028,18 @@ def evaluate_disease(
     model_cfg: dict[str, Any] | None,
     repo_root: Path = REPO_ROOT,
     require_olean: bool = False,
+    model: LeanDiseaseModel | None = None,
 ) -> DiseaseCoverage:
+    """Coverage of one disease. `model` is loaded from `model_cfg` unless given (an audit may pass
+    a model with some quotes taken out)."""
     min_quotes = LARGE_MIN_QUOTES if size == "large" else SMALL_MIN_QUOTES
 
-    model: LeanDiseaseModel | None = None
     mappings: dict[tuple[str, str], list[MappingEntry]] = {}
     if model_cfg is not None:
-        model = load_lean_disease_model(
-            model_cfg["lean_modules"], repo_root=repo_root, require_olean=require_olean
-        )
+        if model is None:
+            model = load_lean_disease_model(
+                model_cfg["lean_modules"], repo_root=repo_root, require_olean=require_olean
+            )
         map_rel = model_cfg.get("mapping_file")
         if map_rel:
             mappings = load_term_mappings(repo_root / map_rel)
