@@ -473,7 +473,7 @@ def cmd_pin():
     order = {k['id']: i for i, k in enumerate(links)}
     rows.sort(key=lambda x: (order[f'{x["cell"].replace(":", "_")}-{x["statement"].replace("_", "")}'], x['object'], int(x['pmid'])))
     with open(QUOTES, 'w', newline='', encoding='utf-8') as f:
-        f.write('# G2.16b, G2.16d, G2.17h, G2.18a and G2.18c quotes Haiku and Opus both marked sound (scripts/immunology/cell_quotes.py pin); '
+        f.write('# G2.16b, G2.16d, G2.17h, G2.18a, G2.18c and G2.18d quotes Haiku and Opus both marked sound (scripts/immunology/cell_quotes.py pin); '
                 'species is that of the cells the quote is about\n')
         w = csv.DictWriter(f, fieldnames=QUOTE_COLUMNS, delimiter='\t', lineterminator='\n')
         w.writeheader()
