@@ -13,4 +13,5 @@ parkinsons	25	GO:0072593	normal	oxidative stress
 parkinsons	28	GO:0048488	normal		
 friedreich_ataxia	2		dysfunction	frataxin deficiency and iron-sulfur cluster assembly defect	
 adrenoleukodystrophy	1		dysfunction	ABCD1-mediated peroxisomal fatty acid transport defect	
+achondroplasia	2		normal	FGFR3 signaling (MAPK, ERK, STAT) in growth-plate chondrocytes	
 fabry_disease	1		dysfunction	alpha-galactosidase A deficiency	
