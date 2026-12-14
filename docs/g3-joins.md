@@ -2960,6 +2960,52 @@ Rerun (cached, so free):
         --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.17f"
 
+## G3.17s: Parkinson's, the 21 unjoined genes
+
+**Why each is short (2026-12-14, before any search).** Genes were Parkinson's lowest share, 18 of 39 (46.2 percent;
+D12's Open Targets list at 0.7). Steps (35 of 38) and treatments (18 of 27) are higher, so genes decide whether the
+first large disease can reach 90 percent (36 of 39). "Placed" means a curated (non-IEA) human GO process annotation
+reaches a step (`gene_steps.tsv`, G3.17); the GO processes listed are each gene's curated ones.
+
+| gene | Open Targets score | why short | detail |
+|---|---:|---|---|
+| LRRK2 | 0.93 | placed (step 13), 1 sound paper | G3.8 link, 4 quotes from a small early search, checked by Haiku only |
+| FBXO7 | 0.88 | placed (step 5), 1 for, 1 against | G3.8 link, 3 quotes, Haiku only |
+| VPS13C | 0.82 | placed (step 13), 1 sound paper | G3.8 link, 5 quotes, Haiku only |
+| MAPT | 0.72 | placed by hand (step 1), 1 sound paper | G3.8 link, 6 quotes, Haiku only; GO places it on steps 4, 5, 8, 9, 13, 25 |
+| GAK | 0.76 | placed (step 28), no sound quote | 48 papers and 3 hand seeds (G3.17p, q): its papers say clathrin-mediated endocytosis in general, not at the synapse (G3.17r) |
+| HIP1R | 0.81 | dropped (G3.17q) | its one placement and one paper are BAK-dependent death in 293T cells |
+| BST1 | 0.84 | dropped (G3.17f) | one TAS on superoxide metabolism; curated processes are neutrophil and B-cell work |
+| NR4A2 | 0.77 | no step placement | dopaminergic neuron differentiation (IBA, ISS), negative regulation of apoptotic signalling (IMP); Nurr1 keeps adult midbrain dopamine neurons, so step 1 is credible |
+| TMEM175 | 0.88 | no step placement | lysosomal lumen pH elevation (IDA), K+ and H+ transport; step 13's GO terms do not include lysosomal pH, so step 13 is credible by hand |
+| CTSB | 0.74 | no step placement | proteolysis, protein catabolic process; a lysosomal protease that degrades alpha-synuclein fibrils, so step 13 is credible |
+| ITPKB | 0.82 | no step placement | inositol trisphosphate metabolism (IDA), cellular response to calcium; its loss raises ER-to-mitochondria calcium and alpha-synuclein aggregation, so step 4 is credible |
+| CD38 | 0.73 | no step placement | T and B cell activation (IMP, IDA); GO-CAM near step 7 only; CD38 knockout damps microglial activation, so step 8 is credible but weaker |
+| TMEM163 | 0.76 | no step placement | zinc export (IDA), myelination (IMP); no step on zinc |
+| PACRG | 0.85 | no step placement | one TAS (response to unfolded protein); it shares PRKN's promoter, so its score likely rides on PRKN |
+| DDOST | 0.92 | no step placement | N-linked glycosylation; only a broad term reaches a step; it sits next to PINK1 on 1p36 |
+| SLC2A13 | 0.75 | no step placement | myo-inositol transport; next to LRRK2 on 12q12, likely the same signal |
+| FLG, HRNR | 0.73, 0.71 | no step placement | skin barrier (cornification); no brain role known |
+| SIPA1L2, IGSF9B | 0.76, 0.77 | no step placement | no curated process |
+| ENSG00000288636 | 0.84 | no step placement | no gene symbol, no protein |
+
+None of the 21 is contested (GPNMB, the one contested gene link, joins).
+
+**Step out (rule 4).** No import places any of the 15 unplaced genes on a step.
+- *Reactome and GO-CAM*: G3.17k's `gene_routes.tsv` already ran both for Parkinson's: neither reaches a step for any
+  of the 15 (CD38 only lands near step 7 by a GO-CAM model).
+- *SIGNOR*: its Parkinson's pathway (SIGNOR-PD, 35 relations, fetched 2026-12-14) names none of the 15; its one
+  unjoined gene is LRRK2 (on AKT1 and on SNCA serine 129), not on LRRK2's step.
+- *Curated GO*: as in the table; the credible steps come from what the proteins are known to do, not from GO.
+- *One new step?* No. The 5 credible genes fit steps the model has (1, 4, 8, 13). The other 9 have no
+  Parkinson's mechanism to model: 3 sit next to a joined gene at their locus (PACRG by PRKN, DDOST by PINK1,
+  SLC2A13 by LRRK2), and the rest are skin genes, a zinc exporter or have no known function.
+
+**So the ceiling is about 28 of 39 (71.8 percent), not 90.** 18 joined, the 4 G3.8 links, GAK and the 5 credible
+new links make 28. Reaching 36 of 39 would need 8 of the other 11 (the 9 above and the 2 dropped), which have no
+Parkinson's mechanism. Under D12's Open Targets list at 0.7, Parkinson's cannot reach 90 percent on genes; that is a
+decision for Dan (a higher cut, Open Targets' locus-to-gene score, or one gene per locus).
+
 ## G3.15b: Fabry disease, signed and searched
 
 **Symptoms 0 to 12 of 67 (17.9 percent), steps 0 to 14 of 18 (77.8 percent). Gene (GLA, 0 of 1) and treatments (0
