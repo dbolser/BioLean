@@ -3674,6 +3674,44 @@ treatment 1 of 1 as before. No new search. Same route as Gaucher disease (above)
         BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean BioLean/Lib/Diseases/FriedreichAtaxia/Chains.lean
     uv run python scripts/diseases/other_disease_quotes.py --unread --disease friedreich_ataxia
 
+## G3.15o: adrenoleukodystrophy, the Haiku turn-downs read by Opus
+
+**Adrenoleukodystrophy's lowest share unchanged at 2.2 percent (symptoms 2 of 92); steps unchanged at 3 of 10.**
+19 links now meet the 1-quote bar (17 before), 8 of them established (3 before). Gene 1 of 1 and treatment 1 of 1
+as before. Same route as Gaucher disease above, no new search.
+
+- **Opus rechecked all 155 found quotes**: 111 new Opus calls in the `opus` folder (one answer, which shortened a
+  quoted phrase, was refused by `fill` and asked again), so the 44 cached verdicts stand (36 sound). Opus calls
+  **29 of Haiku's 111 turn-downs sound** (Gaucher: 51 of 151; achondroplasia: 28 of 96), 65 sound in all.
+  Blood-brain barrier dysfunction to microglial and macrophage activation and AMN spinal cord axonopathy to
+  progressive spastic paraplegia reach the bar for the first time.
+- **D5 audit of the 10 newly sound symptom quotes: 10 kept, 0 rejected.** Each names the symptom: adrenal
+  insufficiency (2), hyperpigmentation (2), weight loss (2), anorexia (3) and spastic paraparesis (1). The paraparesis
+  quote sits in a paragraph on AMN: "Neurological symptoms include a progressive ataxic gait and spastic paraparesis
+  and most probably reflect the degeneration of long spinal cord axons" (PMID 30050403). Rejections already in
+  `rejected.tsv` (G3.15b) still apply to the same quotes on other links.
+- **Why the measure does not move.** The new chain (ABCD1 defect, VLCFA, oxidative stress, spinal cord axonopathy,
+  progressive spastic paraplegia) ends at HP:0007020, the skeleton's term. The checklist holds its parent HP:0001258
+  (Spastic paraplegia) and HP:0007199 (Progressive spastic paraparesis, the quote's own word), not HP:0007020, and
+  `g3.py` matches only an exact term or a mapping row; adrenoleukodystrophy has no mapping file. Test rows mapping
+  both to HP:0007020 (not committed) give symptoms 4 of 92 (4.3 percent) and steps 5 of 10 (oxidative stress and
+  spinal cord axonopathy join); HP:0001258 alone gives 3 of 92. Weight loss and anorexia are joined but not on the checklist. Steps 4 to 7 (the
+  cerebral branch) still have no sound link to a checklist symptom.
+- **Quotes about another disease (G3.15s).** 0 of the 2 joined symptoms rest only on such quotes (1 of 2 before):
+  hyperpigmentation, which rested on one APS II sentence, now also has a general one on the signs of adrenal
+  insufficiency (PMID 43090903) and one in an X-ALD paper (PMID 41871978). The 2 unread quotes are both general; read
+  into `data/diseases/joins/other_disease_reads.tsv`.
+
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/adrenoleukodystrophy_links.json \
+        --quotes data/evidence/adrenoleukodystrophy/links/marks.tsv --out data/evidence/adrenoleukodystrophy/opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/adrenoleukodystrophy_links.json \
+        --out data/evidence/adrenoleukodystrophy/links --recheck data/evidence/adrenoleukodystrophy/opus \
+        --rejected data/evidence/adrenoleukodystrophy/rejected.tsv \
+        --lean BioLean/Lib/Diseases/Adrenoleukodystrophy/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/adrenoleukodystrophy_links.json \
+        BioLean/Lib/Diseases/Adrenoleukodystrophy/Statements.lean BioLean/Lib/Diseases/Adrenoleukodystrophy/Chains.lean
+
 ## G3.15o: Fabry disease, the Haiku turn-downs read by Opus
 
 **Fabry disease's lowest share 23.9 to 25.4 percent (symptoms 16 to 17 of 67).** Gene 1 of 1, treatments 4 of 4 and

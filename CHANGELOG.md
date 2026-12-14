@@ -34,6 +34,17 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **Optic atrophy still rests only on sentences about LHON and dominant optic atrophy** (G3.15s), now 2 of them. A
   strict D5 line would take the symptoms share from 7.0 to 5.3 percent. `docs/g3-joins.md`, "G3.15o: Friedreich".
 
+## 2026-12-14 (G3.15o: adrenoleukodystrophy, the Haiku turn-downs read by Opus)
+
+- **Adrenoleukodystrophy's lowest share unchanged at 2.2 percent (symptoms 2 of 92; steps 3 of 10).** Opus
+  rechecked all 155 quotes with no new search and calls 29 of Haiku's 111 turn-downs sound; 19 links meet the bar
+  (17 before). A D5 audit kept all 10 new symptom quotes.
+- **A new chain reaches spastic paraplegia but does not count.** It ends at the skeleton's HP:0007020 (progressive
+  spastic paraplegia); the checklist has HP:0001258 and HP:0007199, and `g3.py` needs an exact term or a mapping row.
+  Mapping both would give symptoms 4 of 92 and steps 5 of 10 (not done; G3.15x).
+- **0 of the 2 joined symptoms rest only on quotes about another disease** (1 before, G3.15s): hyperpigmentation
+  gains a general sentence and one from an X-ALD paper. `docs/g3-joins.md`, "G3.15o: adrenoleukodystrophy".
+
 ## 2026-12-14 (G3.15o: Gaucher disease, the Haiku turn-downs read by Opus)
 
 - **Gaucher disease's lowest share 4.8 to 6.8 percent (symptoms 7 to 10 of 147); steps 13 to 16 of 21.** Opus
