@@ -47,9 +47,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
-- G2.18b markers for marker-only cells, batch 1: Opus (personal), started 2026-12-14 05:3x UTC.
+- G2.18b batch 1 (PR 175) in review: Opus done (cells 191 to 207 of 576); lands after CodeRabbit.
 - G3.17s Parkinson's unjoined genes: Opus (personal), started 2026-12-14 06:3x UTC.
 - G2.18d tissue cells, batch 1: Opus (personal), started 2026-12-14 07:1x UTC.
+- G3.13g Parkinson's short symptom links: Opus (personal), started 2026-12-14 07:3x UTC.
 
 ## Ready
 
