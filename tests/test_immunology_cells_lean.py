@@ -362,6 +362,7 @@ def test_cell_quote_links_are_current():
     subprocess.run([sys.executable, str(QUOTES), 'reviews', '--check'], check=True, capture_output=True)
     subprocess.run([sys.executable, str(QUOTES), 'lineage', '--check'], check=True, capture_output=True)
     subprocess.run([sys.executable, str(QUOTES), 'marker-candidates', '--check'], check=True, capture_output=True)
+    subprocess.run([sys.executable, str(QUOTES), 'candidate-lineage', '--check'], check=True, capture_output=True)
     links = json.loads((DATA / 'cell_quote_links.json').read_text())['links']
     assert all(p.isdigit() for k in links for p in k['seed_pmids'])  # seeds are PMIDs, nothing else
 
