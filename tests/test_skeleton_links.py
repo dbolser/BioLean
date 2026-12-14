@@ -294,3 +294,13 @@ def test_no_skeleton_link_is_a_term_acting_on_itself():
     claims = {link["id"]: link["lean"]["claim"] for link in sl.links_file(sl.load("gaucher_disease"))["links"]}
     assert claims["impairedSphingolipidCatabolism__glucosylsphingosineAccumulation"] == (
         ".effect s_impairedSphingolipidCatabolism .neg (.phenotype s_glucosylsphingosineAccumulation)")
+
+
+def test_a_hand_link_survives_a_rerun():
+    # G3.15m: a link DisMech lacks, marked `"hand": true` in the links file, is kept as it is; an unmarked one is dropped.
+    hand = {"id": "frataxinDeficiency__ataxia", "hand": True, "agent": "Frataxin Deficiency", "effect": "raises",
+            "target": "Ataxia", "meaning": "m", "seed_pmids": [], "lean": {}, "need": 1}
+    stale = hand | {"id": "gone__ataxia", "hand": False}
+    data = sl.links_file(ds.convert(FRDA, "toy_ataxia", "Toy.yaml"), {x["id"]: x for x in (hand, stale)})
+    assert [link["id"] for link in data["links"]][-1] == "frataxinDeficiency__ataxia"
+    assert data["links"][-1] == hand and "gone__ataxia" not in {link["id"] for link in data["links"]}
