@@ -49,13 +49,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G2.18b markers for marker-only cells, batch 1: Opus (personal), started 2026-12-14 05:3x UTC.
 - G2.18c broad immune groupings: Opus (personal), started 2026-12-14 05:5x UTC.
-- G3.15w Gaucher other-disease quotes (and G3.15x survey): Opus 5.5 (personal), started 2026-12-14 06:27 UTC.
 
 ## Ready
-
-- **G3.15w Gaucher disease: sort its 17 unlisted other-disease quotes** (tiny; from PR 171). PR 167 left 17 Gaucher rows out
-  of `data/diseases/joins/other_disease_quotes.tsv`, 7 of them unread. Read the 7 into `other_disease_reads.tsv` (with
-  `quote`), rerun `other_disease_quotes.py --write`, and report any Gaucher join that rests only on other diseases.
 
 - **G3.4d Alpha-mannosidosis's immune step is wider than its term** (tiny; from the PR 152 review). DisMech grounds
   "Immune deficiency and recurrent infections" on GO:0045087 innate immune response (DECREASED), but the step and its
@@ -805,6 +800,14 @@ Any time:
   (Parkinson's mapping file maps steps only). Options: (a) no; (b) yes for ancestors only (HPO's true-path rule: a
   patient with the child term has the parent); (c) as (b) plus near-synonyms such as paraparesis. Coordinator
   recommends (b): symptoms 2 to 3 of 92; (c) gives 4 of 92. Would apply to every skeleton.
+  Survey (G3.15w, `docs/g3-joins.md` "G3.15x survey", hp.obo v2026-12-09, nothing changed): (b) gains 24 checklist
+  terms over 10 diseases; G3's count stays 1. Symptoms: adrenoleukodystrophy 2 to 6 of 92 (2.2 to 6.5; steps 3 to 5,
+  not 2 to 3: spasticity, adrenal physiology and skin pigmentation come in too), Gaucher 10 to 16 of 147 (6.8 to
+  10.9; steps 16 to 17), achondroplasia 18 to 22 of 63 (28.6 to 34.9; steps 9 to 10), Friedreich ataxia 4 to 6 of 57
+  (7.0 to 10.5), rheumatoid arthritis 13 to 15 of 36, sickle cell 11 to 13 of 28, hemophilia A 2 to 3 of 24, atypical
+  HUS 19 to 20 of 21, Fabry 17 to 18 of 67, alpha-mannosidosis 18 to 19 of 92; Parkinson's, Rett, cystinosis none.
+  Catch: 8 of the 24 are broad "abnormality of" groupings (skeletal system, blood, cardiovascular system, movement,
+  and so on) that any one narrow sign joins. A (b2) that skips such grouping terms would keep the other 16.
 
 - **The `claude` CLI login on this machine has expired** (found 2026-12-14 by G2.18a). Scripts that call models
   through the CLI fail ("this login reached its time limit"); agents fall back to answering the calls with subagents
@@ -978,6 +981,13 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-14 main (G3.15w Gaucher disease, Opus 5.5): **no Gaucher join rests only on other-disease quotes; symptoms
+  stay 10 of 147 (6.8 percent) under the strict rule.** Read the 7 unread quotes into `other_disease_reads.tsv`: 4
+  general, 3 other (mucopolysaccharidoses, sarcoidosis, chronic liver disease); 0 unread left in any small disease.
+  The strict rule now removes 10 small-disease joins (alpha-mannosidosis 9, Friedreich ataxia 1). Also surveyed
+  G3.15x option (b): 24 checklist terms gained over 10 diseases, 8 of them broad groupings (see Blocked on Dan).
+  `docs/g3-joins.md`, "G3.15w" and "G3.15x survey".
 
 - 2026-12-14 pull request 173 (G3.15n achondroplasia, Opus 5.5): **achondroplasia lowest share 22.2 to 28.6 percent
   (symptoms 14 to 18 of 63).** 8 hand links where a step fits (9 modelled symptoms had none), then an Opus extractor

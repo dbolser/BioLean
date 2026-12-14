@@ -3956,3 +3956,51 @@ treatment 1 of 1 and steps 9 of 11 as before.
         --link-workers 3 --pending FILE --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean
     # then review --recheck, skeleton_chains.py as in G3.15b, and other_disease_quotes.py --write
     # (only the achondroplasia rows of other_disease_quotes.tsv kept; the Gaucher rows it adds are G3.15w's)
+
+## G3.15w: Gaucher disease, its unread other-disease quotes
+
+`other_disease_quotes.py --unread` listed 7 Gaucher quotes with no read row (of the 17 PR 167 left out of
+`other_disease_quotes.tsv`; the other 10 name Gaucher disease in the text or were read before). Opus 5.5 read each
+sentence into `data/diseases/joins/other_disease_reads.tsv` (reader `opus-5.5 (G3.15w)`):
+
+| symptom | PMID | about | why |
+|---|---|---|---|
+| osteopenia | 42458565 | general | bone loss from an osteoblast-osteoclast imbalance; "this condition" is osteoporosis, read as the phenotype (HP:0000939, a kind of osteopenia), not another disease's own sign. Borderline; osteopenia also has a Gaucher quote, so the call changes nothing |
+| seizure | 41622484 | general | neuronal loss and gliosis drive epileptic discharges; Lafora disease named only as one example |
+| global developmental delay | 39525762 | other (mucopolysaccharidoses) | a class that does not hold Gaucher disease |
+| global developmental delay | 42123674 | general | neurodegeneration in children causes developmental delay, across diseases |
+| thrombocytopenia | 32293205 | other (sarcoidosis) | cytopenias in sarcoidosis |
+| thrombocytopenia | 43175145 | other (chronic liver disease) | sequestration in chronic liver disease |
+| anemia | 42290801 | general | hypersplenism causes cytopenias in general |
+
+Gaucher disease now has 28 listed quotes on its 10 joined symptoms: 16 name it, 6 general, 6 other, 0 unread. **No
+Gaucher join rests only on other-disease quotes**, so under the proposed D5 line (G3.15s) its symptoms stay 10 of 147
+(6.8 percent). Across the small diseases the strict rule still removes 10 joins: alpha-mannosidosis 18 to 9 of 92 and
+Friedreich ataxia 4 to 3 of 57 (adrenoleukodystrophy no longer loses one since G3.15o).
+
+## G3.15x survey: skeleton symptoms on a narrower HPO term than the checklist's
+
+Option (b) of the G3.15x question lets a join to a skeleton symptom count for every checklist term that is its strict
+HPO is_a ancestor (`hp.obo` v2026-12-09, the release of the checklists' `phenotype.hpoa`). The survey added those
+mappings in memory and reran `g3.evaluate_disease`; no file or measure changed. 189 pairs (skeleton term, checklist
+ancestor) across 11 diseases with a symptom checklist and a model; 56 pairs have a child not yet joined.
+
+| disease | symptoms now | under (b) | steps | lowest share | checklist terms gained (via) |
+|---|---|---|---|---|---|
+| adrenoleukodystrophy | 2/92 (2.2) | 6/92 (6.5) | 3 to 5 of 10 | 2.2 to 6.5 | spastic paraplegia and spasticity (progressive spastic paraplegia), abnormality of adrenal physiology (adrenal insufficiency), abnormal skin pigmentation (hyperpigmentation) |
+| Gaucher disease | 10/147 (6.8) | 16/147 (10.9) | 16 to 17 of 21 | 6.8 to 10.9 | spasticity, hypertonia (progressive spasticity), abnormality of the skeletal system, abnormal bone structure (osteopenia), increased circulating immunoglobulin (paraproteinemia), abnormality of movement (myoclonus) |
+| achondroplasia | 18/63 (28.6) | 22/63 (34.9) | 9 to 10 of 11 | 28.6 to 34.9 | kyphosis (thoracolumbar kyphosis), hearing impairment (conductive), disproportionate short stature (short-limb, rhizomelia), abnormal midface morphology (midface retrusion) |
+| Friedreich ataxia | 4/57 (7.0) | 6/57 (10.5) | 6 of 9 | 7.0 to 10.5 | cardiomyopathy, abnormality of the cardiovascular system (hypertrophic cardiomyopathy) |
+| rheumatoid arthritis | 13/36 (36.1) | 15/36 (41.7) | 13 of 16 | 34.7 (genes) | limitation of joint mobility (joint stiffness), autoimmunity (rheumatoid factor positive) |
+| sickle cell disease | 11/28 (39.3) | 13/28 (46.4) | 7 of 7 | 0 (genes, treatments) | renal insufficiency (chronic kidney disease), stroke (ischemic stroke) |
+| hemophilia A | 2/24 (8.3) | 3/24 (12.5) | 3 of 6 | 0 | abnormal bleeding (menorrhagia) |
+| atypical HUS | 19/21 (90.5) | 20/21 (95.2) | 8 of 8 | 90.5 to 95.2 | abnormality of blood and blood-forming tissues (thrombocytopenia) |
+| Fabry disease | 17/67 (25.4) | 18/67 (26.9) | 15 of 18 | 25.4 to 26.9 | mucosal telangiectasiae (conjunctival telangiectasia) |
+| alpha-mannosidosis | 18/92 (19.6) | 19/92 (20.7) | 5 of 5 | 19.6 to 20.7 | abnormal skeletal morphology (macrocephaly; 22 skeleton terms sit under it) |
+| Parkinson's, Rett syndrome, cystinosis | | no gain | | | |
+
+Type 2 diabetes and asthma have no such pair. (b) gains 24 checklist terms in all and G3's count stays at 1 small
+disease. 8 of the 24 are broad "abnormality of" groupings (skeletal system, skeletal morphology, bone structure,
+blood, cardiovascular system, movement, adrenal physiology, skin pigmentation): HPO's true-path rule makes them sound,
+but they are joined by any one narrow sign. The coordinator's estimate for adrenoleukodystrophy under (b), 2 to 3 of
+92, counted only spastic paraplegia; spasticity, adrenal physiology and skin pigmentation also come in.
