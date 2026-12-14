@@ -305,6 +305,512 @@
    }
   },
   {
+   "id": "CL_0000043-marker",
+   "kind": "cell",
+   "agent": "mature basophil",
+   "effect": "marker",
+   "targets": [
+    "HDC",
+    "MS4A2"
+   ],
+   "need": 1,
+   "meaning": "A fully differentiated basophil, a granular leukocyte with an irregularly shaped, pale-staining nucleus that is partially constricted into two lobes, and with cytoplasm that contains coarse granules of variable size. Basophils contain vasoactive amines such as histamine and serotonin, which are released on appropriate stimulation. Also called: mature basophil leucocyte; mature basophil leukocyte.",
+   "seed_pmids": [
+    "18466030",
+    "19231594",
+    "20837449"
+   ],
+   "cell": "CL:0000043",
+   "objects": {
+    "HDC": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:4855"
+    },
+    "MS4A2": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7316"
+    }
+   }
+  },
+  {
+   "id": "CL_0000647-marker",
+   "kind": "cell",
+   "agent": "multinucleated giant cell",
+   "effect": "marker",
+   "targets": [
+    "DCSTAMP",
+    "CD68"
+   ],
+   "need": 1,
+   "meaning": "A phagocytic syncytial cell formed by the fusion of macrophages, occurs in chronic inflammatory responses to persistent microorganism such as M.tuberculosis, component of granulomas. Sometimes used to refer to megakaryocytes. Also called: foreign body giant cell; Langerhans giant cell; macrophage polykaryon; multinucleate giant cell; syncytial giant cell.",
+   "seed_pmids": [
+    "33348900"
+   ],
+   "cell": "CL:0000647",
+   "objects": {
+    "DCSTAMP": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:18549"
+    },
+    "CD68": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1693"
+    }
+   }
+  },
+  {
+   "id": "CL_0000777-marker",
+   "kind": "cell",
+   "agent": "mesangial phagocyte",
+   "effect": "marker",
+   "targets": [
+    "CD68",
+    "HLA-DRA"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage of the renal glomerular mesangium involved in the disposal and degradation of filtration residues, presentation of antigen to T cells and in tissue remodeling.",
+   "seed_pmids": [
+    "1600140",
+    "16146841"
+   ],
+   "cell": "CL:0000777",
+   "objects": {
+    "CD68": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1693"
+    },
+    "HLA-DRA": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:4947"
+    }
+   }
+  },
+  {
+   "id": "CL_0000862-marker",
+   "kind": "cell",
+   "agent": "suppressor macrophage",
+   "effect": "marker",
+   "targets": [
+    "CD274",
+    "IL10"
+   ],
+   "need": 1,
+   "meaning": "A macrophage that suppresses immune responses.",
+   "seed_pmids": [
+    "20402419"
+   ],
+   "cell": "CL:0000862",
+   "objects": {
+    "CD274": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:17635"
+    },
+    "IL10": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:5962"
+    }
+   }
+  },
+  {
+   "id": "CL_0000869-marker",
+   "kind": "cell",
+   "agent": "tonsillar macrophage",
+   "effect": "marker",
+   "targets": [
+    "CD68"
+   ],
+   "need": 1,
+   "meaning": "A gut-associated lymphoid tissue macrophage found in tonsils.",
+   "seed_pmids": [
+    "16048540"
+   ],
+   "cell": "CL:0000869",
+   "objects": {
+    "CD68": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1693"
+    }
+   }
+  },
+  {
+   "id": "CL_0000871-marker",
+   "kind": "cell",
+   "agent": "splenic macrophage",
+   "effect": "marker",
+   "targets": [
+    "VCAM1",
+    "HMOX1"
+   ],
+   "need": 1,
+   "meaning": "A secondary lymphoid organ macrophage found in the spleen.",
+   "seed_pmids": [
+    "15771589",
+    "16322748"
+   ],
+   "cell": "CL:0000871",
+   "objects": {
+    "VCAM1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:12663"
+    },
+    "HMOX1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:5013"
+    }
+   }
+  },
+  {
+   "id": "CL_0000879-marker",
+   "kind": "cell",
+   "agent": "meningeal macrophage",
+   "effect": "marker",
+   "targets": [
+    "MRC1"
+   ],
+   "need": 1,
+   "meaning": "A border associated macrophage that is part of a meninx. This macrophage type is elongated and amoeboid spindle-shaped with limited mobility. This macrophage is highly phagocytic, expresses scavenger receptors, has dynamic protrusions and extends its processes during inflammation. Also called: subdural leptomeningeal macrophage; subdural meningeal macrophage.",
+   "seed_pmids": [
+    "11591794",
+    "24078900",
+    "37232741"
+   ],
+   "cell": "CL:0000879",
+   "objects": {
+    "MRC1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7228"
+    }
+   }
+  },
+  {
+   "id": "CL_0000880-marker",
+   "kind": "cell",
+   "agent": "choroid plexus macrophage",
+   "effect": "marker",
+   "targets": [
+    "MRC1",
+    "CD163"
+   ],
+   "need": 1,
+   "meaning": "A border associated macrophage found at the interface between the blood and the cerebrospinal fluid in the brain. This central nervous system macrophage has a star-like shaped body and expresses scavenger receptors.",
+   "seed_pmids": [
+    "37232741",
+    "9550136"
+   ],
+   "cell": "CL:0000880",
+   "objects": {
+    "MRC1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7228"
+    },
+    "CD163": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1631"
+    }
+   }
+  },
+  {
+   "id": "CL_0000885-marker",
+   "kind": "cell",
+   "agent": "gut-associated lymphoid tissue macrophage",
+   "effect": "marker",
+   "targets": [
+    "CD163"
+   ],
+   "need": 1,
+   "meaning": "A mucosa-associated lymphoid tissue macrophage found in the mucosa-associated lymphoid tissues of the gut.",
+   "seed_pmids": [
+    "19906191"
+   ],
+   "cell": "CL:0000885",
+   "objects": {
+    "CD163": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1631"
+    }
+   }
+  },
+  {
+   "id": "CL_0000886-marker",
+   "kind": "cell",
+   "agent": "nasal and broncial associated lymphoid tissue macrophage",
+   "effect": "marker",
+   "targets": [
+    "CD68"
+   ],
+   "need": 1,
+   "meaning": "A mucosa-associated lymphoid tissue macrophage found in the nasal and bronchial mucosa-associated lymphoid tissues.",
+   "seed_pmids": [
+    "16048540"
+   ],
+   "cell": "CL:0000886",
+   "objects": {
+    "CD68": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1693"
+    }
+   }
+  },
+  {
+   "id": "CL_0000893-marker",
+   "kind": "cell",
+   "agent": "thymocyte",
+   "effect": "marker",
+   "targets": [
+    "DNTT",
+    "RAG2"
+   ],
+   "need": 1,
+   "meaning": "An immature T cell located in the thymus. Also called: thymic lymphocyte.",
+   "seed_pmids": [
+    "12415312"
+   ],
+   "cell": "CL:0000893",
+   "objects": {
+    "DNTT": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:2983"
+    },
+    "RAG2": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:9832"
+    }
+   }
+  },
+  {
+   "id": "CL_0000911-marker",
+   "kind": "cell",
+   "agent": "effector T cell",
+   "effect": "marker",
+   "targets": [
+    "KLRG1",
+    "CX3CR1"
+   ],
+   "need": 1,
+   "meaning": "A differentiated T cell with ability to traffic to peripheral tissues and is capable of mounting a specific immune response. Also called: effector T lymphocyte; effector T-cell; effector T-lymphocyte.",
+   "seed_pmids": [
+    "18395547"
+   ],
+   "cell": "CL:0000911",
+   "objects": {
+    "KLRG1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6380"
+    },
+    "CX3CR1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:2558"
+    }
+   }
+  },
+  {
+   "id": "CL_0000916-marker",
+   "kind": "cell",
+   "agent": "dendritic epidermal T cell",
+   "effect": "marker",
+   "targets": [
+    "THY1",
+    "ITGAE"
+   ],
+   "need": 1,
+   "meaning": "A mature gamma-delta T cell located in the epidermis that regulates wound healing. Also called: dendritic epidermal T lymphocyte; dendritic epidermal T-cell; dendritic epidermal T-lymphocyte; DETC.",
+   "seed_pmids": [
+    "11976459"
+   ],
+   "cell": "CL:0000916",
+   "objects": {
+    "THY1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11801"
+    },
+    "ITGAE": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6147"
+    }
+   }
+  },
+  {
+   "id": "CL_0000922-marker",
+   "kind": "cell",
+   "agent": "type II NK T cell",
+   "effect": "marker",
+   "targets": [
+    "ZBTB16"
+   ],
+   "need": 1,
+   "meaning": "An alpha-beta T cell expressing NK call markers that is CD1d restricted and expresses a diverse TCR repertoire. Type II NKT cells do not become activated by alpha-galactosylceramide when presented by CD1d. Also called: type II NK T lymphocyte; type II NK T-cell; type II NK T-lymphocyte; type II NKT cell.",
+   "seed_pmids": [
+    "15039760"
+   ],
+   "cell": "CL:0000922",
+   "objects": {
+    "ZBTB16": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:12930"
+    }
+   }
+  },
+  {
+   "id": "CL_0000943-marker",
+   "kind": "cell",
+   "agent": "Be1 Cell",
+   "effect": "marker",
+   "targets": [
+    "IFNG",
+    "TBX21"
+   ],
+   "need": 1,
+   "meaning": "A Be cell that facilitates development of T-helper 1 (Th1) phenotype in CD4-positive T cells, and secretes high levels of interleukin-2, tumor necrosis factor-alpha and interferon-gamma. Also called: B effector 1 cell.",
+   "seed_pmids": [
+    "11101868",
+    "20224569"
+   ],
+   "cell": "CL:0000943",
+   "objects": {
+    "IFNG": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:5438"
+    },
+    "TBX21": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11599"
+    }
+   }
+  },
+  {
+   "id": "CL_0000944-marker",
+   "kind": "cell",
+   "agent": "Be2 cell",
+   "effect": "marker",
+   "targets": [
+    "IL4",
+    "IL10"
+   ],
+   "need": 1,
+   "meaning": "A Be cell that facilitates development of T-helper 2 (Th2) phenotype T cells, and secretes high levels of interleukin-2, interleukin-10, interleukin-4, and interleukin-6. Also called: B effector 2 cell.",
+   "seed_pmids": [
+    "11101868",
+    "20224569"
+   ],
+   "cell": "CL:0000944",
+   "objects": {
+    "IL4": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6014"
+    },
+    "IL10": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:5962"
+    }
+   }
+  },
+  {
+   "id": "CL_0000957-marker",
+   "kind": "cell",
+   "agent": "large pre-B-II cell",
+   "effect": "marker",
+   "targets": [
+    "MKI67",
+    "IGHM"
+   ],
+   "need": 1,
+   "meaning": "A large pre-B-II cell is a pre-B-II cell that is proliferating and is Rag1-negative and Rag2-negative. Also called: large pre-BII cell.",
+   "seed_pmids": [
+    "16551251",
+    "18432934",
+    "9785673"
+   ],
+   "cell": "CL:0000957",
+   "objects": {
+    "MKI67": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7107"
+    },
+    "IGHM": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:5541"
+    }
+   }
+  },
+  {
+   "id": "CL_0002127-marker",
+   "kind": "cell",
+   "agent": "innate effector T cell",
+   "effect": "marker",
+   "targets": [
+    "ZBTB16",
+    "KLRB1"
+   ],
+   "need": 1,
+   "meaning": "A T cell with a receptor of limited diversity that is capable of immediate effector functions upon stimulation.",
+   "seed_pmids": [
+    "20581831"
+   ],
+   "cell": "CL:0002127",
+   "objects": {
+    "ZBTB16": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:12930"
+    },
+    "KLRB1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6373"
+    }
+   }
+  },
+  {
+   "id": "CL_0002629-marker",
+   "kind": "cell",
+   "agent": "mature microglial cell",
+   "effect": "marker",
+   "targets": [
+    "HLA-DRA",
+    "TSPO"
+   ],
+   "need": 1,
+   "meaning": "A mature microglial cell that has changed shape to an amoeboid morphology and is capable of cytokine production and antigen presentation. Also called: activated microglia; mature microglia; reactive microglia.",
+   "seed_pmids": [
+    "11517395",
+    "14612429",
+    "15246020",
+    "16177057",
+    "18396103",
+    "20021364"
+   ],
+   "cell": "CL:0002629",
+   "objects": {
+    "HLA-DRA": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:4947"
+    },
+    "TSPO": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1158"
+    }
+   }
+  },
+  {
+   "id": "CL_0000912-marker",
+   "kind": "cell",
+   "agent": "helper T cell",
+   "effect": "marker",
+   "targets": [
+    "IL2"
+   ],
+   "need": 1,
+   "meaning": "A effector T cell that provides help in the form of secreted cytokines to other immune cells. Also called: helper T lymphocyte; helper T-cell; helper T-lymphocyte; T-helper cell.",
+   "seed_pmids": [
+    "18395547"
+   ],
+   "cell": "CL:0000912",
+   "objects": {
+    "IL2": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6001"
+    }
+   }
+  },
+  {
    "id": "CL_0000863-marker",
    "kind": "cell",
    "agent": "M1 macrophage",

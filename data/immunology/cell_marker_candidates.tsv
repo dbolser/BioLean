@@ -16,6 +16,41 @@ CL:0002420	immature T cell	PR:000003457	RAG1	G2.18c: V(D)J recombination-activat
 CL:0017005	lymphoblast	PR:000001945	TFRC	G2.18c: transferrin receptor (CD71), raised as a lymphocyte enlarges after stimulation	
 CL:2000001	peripheral blood mononuclear cell	PR:000001006	PTPRC	G2.18c: CD45, pan-leukocyte, used to gate PBMC	
 CL:2000074	splenocyte	PR:000001006	PTPRC	G2.18c: CD45, pan-leukocyte, used to gate splenocytes	
+# G2.18b batch 2 (its own block, so G2.18d's rows below never touch it): candidates from the CL definition's text first, then reviews
+CL:0000043	mature basophil	HGNC:4855	HDC	CL definition: "contain vasoactive amines such as histamine"; histidine decarboxylase makes it (ENPP3, FCER1A, IL3RA, CCR3 sit on its parent basophil)	
+CL:0000043	mature basophil	HGNC:7316	MS4A2	review: basophils carry the high-affinity IgE receptor; its beta chain (FcepsilonRI-beta) is not a basophil row	
+CL:0000647	multinucleated giant cell	HGNC:18549	DCSTAMP	CL definition: "formed by the fusion of macrophages"; DC-STAMP drives macrophage fusion into giant cells	
+CL:0000647	multinucleated giant cell	HGNC:1693	CD68	review: granuloma giant cells are CD68-positive, as the macrophages they form from	
+CL:0000777	mesangial phagocyte	HGNC:1693	CD68	review: mesangial macrophages are identified by CD68 (ED1 in the rat)	
+CL:0000777	mesangial phagocyte	HGNC:4947	HLA-DRA	CL definition: "presentation of antigen to T cells"; MHC class II (HLA-DR) carries it	
+CL:0000862	suppressor macrophage	HGNC:17635	CD274	review: suppressor macrophages inhibit T cells through PD-L1 (ADGRE1, CD68, ITGAM sit on its parent elicited macrophage)	
+CL:0000862	suppressor macrophage	HGNC:5962	IL10	CL definition: "suppresses immune responses"; IL-10 is the suppressive cytokine these macrophages make	
+CL:0000869	tonsillar macrophage	HGNC:1693	CD68	review: tonsil macrophages are counted by CD68 staining (its parent takes CD163, so D9 keeps the two apart)	
+CL:0000871	splenic macrophage	HGNC:12663	VCAM1	review: splenic macrophages carry VCAM-1 (CD68, CD163, SIGLEC1, MARCO and others sit on its children)	
+CL:0000871	splenic macrophage	HGNC:5013	HMOX1	review: splenic macrophages recycle haem from old red cells with heme oxygenase-1	
+CL:0000879	meningeal macrophage	HGNC:7228	MRC1	CL definition: "expresses scavenger receptors"; meningeal macrophages carry the mannose receptor (CD206) (LYVE1 refused: G2.18d pinned it on its parent border associated macrophage, D9)	
+CL:0000880	choroid plexus macrophage	HGNC:7228	MRC1	CL definition: "expresses scavenger receptors"; choroid plexus macrophages carry the mannose receptor (CD206)	
+CL:0000880	choroid plexus macrophage	HGNC:1631	CD163	CL definition: "expresses scavenger receptors"; CD163 is the haemoglobin scavenger receptor of border macrophages	
+CL:0000885	gut-associated lymphoid tissue macrophage	HGNC:1631	CD163	review: macrophages of Peyer's patches and gut lymphoid follicles are CD163-positive (CD68 is its child tonsillar macrophage's row)	
+CL:0000886	nasal and broncial associated lymphoid tissue macrophage	HGNC:1693	CD68	review: macrophages of nasal and bronchial lymphoid tissue are counted by CD68 staining	
+CL:0000893	thymocyte	HGNC:2983	DNTT	review: terminal deoxynucleotidyl transferase (TdT) marks immature thymocytes (RAG1 sits on its parent; CD1A, CD4, CD8A and others on its children)	
+CL:0000893	thymocyte	HGNC:9832	RAG2	review: thymocytes express RAG2 while they rearrange their T cell receptor genes	
+CL:0000911	effector T cell	HGNC:6380	KLRG1	review: KLRG1 marks short-lived effector T cells (CD3, CD8A, GZMB, PRF1, CCR7 and others sit on its children)	
+CL:0000911	effector T cell	HGNC:2558	CX3CR1	review: CX3CR1 level sorts effector from memory T cells	
+CL:0000916	dendritic epidermal T cell	HGNC:11801	THY1	review: dendritic epidermal T cells were first named as Thy-1-positive dendritic epidermal cells	
+CL:0000916	dendritic epidermal T cell	HGNC:6147	ITGAE	review: dendritic epidermal T cells carry CD103 (integrin alpha-E), as other epithelial T cells	
+CL:0000922	type II NK T cell	HGNC:12930	ZBTB16	review: PLZF drives the innate programme of NKT cells, type II as well as type I (KLRB1, CD161, is its parent mature NK T cell's marker, so D9 takes it off)	
+CL:0000943	Be1 Cell	HGNC:5438	IFNG	CL definition: "secretes high levels of ... interferon-gamma"	
+CL:0000943	Be1 Cell	HGNC:11599	TBX21	review: Be1 cells express T-bet, which their IFN-gamma depends on	
+CL:0000944	Be2 cell	HGNC:6014	IL4	CL definition: "secretes high levels of ... interleukin-4"	
+CL:0000944	Be2 cell	HGNC:5962	IL10	CL definition: "secretes high levels of ... interleukin-10"	
+CL:0000957	large pre-B-II cell	HGNC:7107	MKI67	CL definition: "is proliferating"; Ki-67 is the standard marker of cycling cells (IGLL1, VPREB1 sit on its children, CD34 on its parent)	
+CL:0000957	large pre-B-II cell	HGNC:5541	IGHM	review: large pre-B-II cells carry a rearranged mu heavy chain in the cytoplasm	
+CL:0002127	innate effector T cell	HGNC:12930	ZBTB16	review: PLZF is the transcription factor of innate-like T cells (iNKT, MAIT, some gamma-delta) (KLRG1, CX3CR1 are its parent effector T cell's candidates)	
+CL:0002127	innate effector T cell	HGNC:6373	KLRB1	review: innate-like T cells share high CD161	
+CL:0002629	mature microglial cell	HGNC:4947	HLA-DRA	CL definition: "capable of ... antigen presentation"; activated microglia raise MHC class II (HLA-DR) (ADGRE1, CD68, ITGAM sit on its parent microglial cell)	
+CL:0002629	mature microglial cell	HGNC:1158	TSPO	review: the translocator protein (TSPO) rises in activated microglia and is their PET marker	
+CL:0000912	helper T cell	HGNC:6001	IL2	CL definition: "provides help in the form of secreted cytokines"; IL-2 is the helper T cell's first cytokine (CD4, CD40LG and others are its child T follicular helper cell's HuBMAP rows, so D9 takes them off)	
 CL:0000863	M1 macrophage	HGNC:7873	NOS2	CL definition: "expresses high levels of ... NO"; inducible nitric oxide synthase makes it	
 CL:0000863	M1 macrophage	PR:000001438	CD80	review: CD80 is the usual surface marker of classically activated (M1) macrophages	
 CL:0001042	T-helper 22 cell	HGNC:4474	CCR10	Duhen et al. and Trifari et al. 2009 (definition papers): human Th22 cells are CCR6+CCR4+CCR10+	
