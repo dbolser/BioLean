@@ -30,7 +30,7 @@
    "agent": "PGC-1alpha Transcriptional Program Repression",
    "effect": "raises",
    "target": "Mitochondrial Dysfunction",
-   "meaning": "In Parkinson's disease, pgc-1alpha transcriptional program repression leads to mitochondrial dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Reduced activity or expression of the transcriptional coactivator PGC-1alpha (PPARGC1A), including its repression by PARIS (ZNF746) after loss of parkin, lowers mitochondrial biogenesis and respiratory function in dopaminergic neurons. The quote must name PGC-1alpha (or PPARGC1A) being reduced, repressed, deficient, knocked down or knocked out (or PARIS repressing it), and say that this causes or leads to mitochondrial dysfunction: less mitochondrial biogenesis, mitochondrial mass or mitochondrial DNA, fewer respiratory-chain subunits, or less oxidative phosphorylation, complex I activity, respiration or ATP. Cell and animal studies count (the link in general). That PGC-1alpha target genes are underexpressed in Parkinson's disease, with no mitochondrial outcome named, is not the link.",
    "seed_pmids": [
     "20926834"
    ],
@@ -46,7 +46,7 @@
    "agent": "MAPK Dysregulation",
    "effect": "raises",
    "target": "Alpha-Synuclein Aggregation",
-   "meaning": "In Parkinson's disease, mapk dysregulation leads to alpha-synuclein aggregation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Overactivation of mitogen-activated protein kinase (MAPK) signalling, above all the JNK and p38 cascades (or ERK1/2, or their upstream kinases such as ASK1 or MLK), raises alpha-synuclein accumulation and aggregation. The quote must name a MAPK (JNK, p38, ERK, MAPK, or their activation) and alpha-synuclein aggregation, aggregates, inclusions, oligomers, phosphorylation at serine 129 or accumulation, and say that the kinase activity raises, drives or promotes it, or that inhibiting or deleting the kinase lowers it. Cell and animal studies count (the link in general). Alpha-synuclein activating a MAPK (the reverse direction) is not the link.",
    "seed_pmids": [
     "42320726"
    ],
@@ -62,7 +62,7 @@
    "agent": "Reactive Astrogliosis",
    "effect": "raises",
    "target": "Dopaminergic Neuron Loss",
-   "meaning": "In Parkinson's disease, reactive astrogliosis leads to dopaminergic neuron loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Reactive astrocytes (astrogliosis; A1, neurotoxic or activated astrocytes, including those induced by microglial IL-1alpha, TNF and C1q, or astrocytes carrying Parkinson's gene mutations) kill dopaminergic neurons or raise their loss. The quote must name reactive, activated, A1 or neurotoxic astrocytes (or astrogliosis) and the death, loss or degeneration of dopaminergic (nigral or tyrosine hydroxylase-positive) neurons, and say that the astrocytes cause, drive or contribute to it, or that blocking their reactive conversion protects the neurons. Cell and animal studies count (the link in general). That both are seen in Parkinson's tissue, or that astrocytes react to neuron loss, is not the link.",
    "seed_pmids": [
     "42599550"
    ],
@@ -79,7 +79,7 @@
    "agent": "Complement C3-C3aR Activation in Depression",
    "effect": "raises",
    "target": "Depression",
-   "meaning": "In Parkinson's disease, complement c3-c3ar activation in depression leads to depression. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Complement activation (C1q, C3, its fragment C3a and the C3a receptor C3aR), through microglial engulfment of synapses in the hippocampus or other mood circuits, causes depression or depressive-like behaviour, as in depression in Parkinson's disease and its MPTP model. The quote must name complement (C1q, C3, C3a, C3aR or complement activation) and depression or depressive-like behaviour, and say that the complement activity causes, drives or contributes to it, or that blocking it (a C3aR antagonist, C3 or C3aR deletion) relieves it. Depression models outside Parkinson's disease (chronic stress in rodents) count (the link in general). Raised complement in depressed patients with no causal word is not the link.",
    "seed_pmids": [
     "42263400"
    ],
@@ -96,7 +96,7 @@
    "agent": "Serotonergic Raphe Neuron Loss",
    "effect": "raises",
    "target": "Anxiety",
-   "meaning": "In Parkinson's disease, serotonergic raphe neuron loss leads to anxiety. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Loss or degeneration of the serotonergic neurons of the dorsal and median raphe nuclei, and the loss of serotonergic modulation of limbic circuits (amygdala, hippocampus, prefrontal cortex) it brings, causes or contributes to anxiety. The quote must name the raphe or serotonergic neurons (their loss, degeneration, lesion, dysfunction or Lewy pathology) or reduced serotonergic innervation or serotonin transporter (SERT) binding, and anxiety or anxiety-like behaviour, and say that the first causes, underlies or contributes to the second. Animal lesion studies count (the link in general). A correlation between SERT binding and anxiety scores counts only when the quote calls the loss a cause, substrate or mechanism; listing anxiety among Parkinson's non-motor symptoms is not the link.",
    "seed_pmids": [
     "42646502"
    ],
@@ -113,7 +113,7 @@
    "agent": "Posterior Cortical and Limbic Atrophy",
    "effect": "raises",
    "target": "Hallucinations",
-   "meaning": "In Parkinson's disease, posterior cortical and limbic atrophy leads to hallucinations. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Grey-matter loss in posterior visual-association cortex (occipital lobe, cuneus, precuneus, lingual and fusiform gyri, parietal cortex), in limbic structures (hippocampus, amygdala, cingulate) or in the thalamus underlies the visual hallucinations of Parkinson's disease (Parkinson's psychosis). The quote must name atrophy, grey-matter loss, reduced volume or cortical thinning of one of these regions and hallucinations (or psychosis), and say that the atrophy underlies, contributes to, predisposes to or is a substrate or mechanism of them; a hedged causal claim passes. A plain imaging association ('was associated with', 'correlated with') with no causal word is not the link.",
    "seed_pmids": [
     "42646502"
    ],
@@ -129,7 +129,7 @@
    "agent": "LRRK2 GTPase Domain Dysregulation",
    "effect": "raises",
    "target": "Autophagy-Lysosome Pathway Dysfunction",
-   "meaning": "In Parkinson's disease, lrrk2 gtpase domain dysregulation leads to autophagy-lysosome pathway dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Pathogenic LRRK2 mutations in its ROC-COR GTPase domain (R1441C, R1441G, R1441H, Y1699C), or disturbed LRRK2 GTP binding or hydrolysis, impair autophagy and lysosomes: fewer autophagosome-lysosome fusions, lysosomal enlargement or dysfunction, less chaperone-mediated autophagy or mitophagy, or less clearance of alpha-synuclein. The quote must name LRRK2 with a ROC or COR (GTPase domain) mutation, or its GTPase activity, or pathogenic LRRK2 mutations in general when the quote includes a GTPase-domain variant among them, and a defect in autophagy, lysosomes, chaperone-mediated autophagy or mitophagy, and say that the first causes it. Cell and animal studies count. A quote about the kinase-domain G2019S mutation alone is not the link.",
    "seed_pmids": [],
    "lean": {
     "name": "st_lrrk2GTPaseDomainDysregulation_autophagyLysosomePathwayDysfunction",
@@ -160,7 +160,7 @@
    "agent": "Intestinal Tight Junction Protein Loss",
    "effect": "raises",
    "target": "Intestinal Inflammation and Barrier Dysfunction",
-   "meaning": "In Parkinson's disease, intestinal tight junction protein loss leads to intestinal inflammation and barrier dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Loss of intestinal tight junction proteins (zonula occludens-1 (ZO-1), occludin, claudins) raises intestinal permeability (a leaky gut wall, more circulating lipopolysaccharide or LPS-binding protein, bacterial translocation) and gut inflammation. The quote must name a fall in, or disruption of, tight junction proteins or tight junctions in the gut, and say that it causes, leads to or results in increased intestinal permeability, a weakened or leaky barrier, translocation of bacterial products or intestinal inflammation. In Parkinson's disease, its animal models, or in general (the link in general). A fall in tight junction proteins reported beside raised permeability with no causal word is not the link; nor is inflammation lowering the proteins (the reverse direction).",
    "seed_pmids": [
     "42732868"
    ],
@@ -222,7 +222,7 @@
    "agent": "Vagal-Brainstem Alpha-Synuclein Propagation",
    "effect": "raises",
    "target": "Alpha-Synuclein Aggregation",
-   "meaning": "In Parkinson's disease, vagal-brainstem alpha-synuclein propagation leads to alpha-synuclein aggregation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Alpha-synuclein pathology seeded in the gut wall (or another peripheral site) spreads along the vagus nerve to the dorsal motor nucleus of the vagus and the lower brainstem, and from there rostrally to the midbrain, where it seeds alpha-synuclein aggregation, including in the substantia nigra. The quote must name spread, propagation, transmission or transport of alpha-synuclein (its fibrils, seeds or pathology) along the vagus nerve or from the gut to the brainstem or brain, and say that it causes, seeds or produces alpha-synuclein aggregates, inclusions, Lewy pathology or phosphorylated alpha-synuclein in the brain, or that vagotomy prevents or lowers that brain pathology. Animal studies injecting fibrils into the gut count; a hedged causal claim passes. Saying only that the gut-first or Braak hypothesis has been proposed, with no spread to the brain stated, is not the link.",
    "seed_pmids": [
     "31255487",
     "39241780"
@@ -239,7 +239,7 @@
    "agent": "Central Alpha-Synuclein Initiation",
    "effect": "raises",
    "target": "Alpha-Synuclein Aggregation",
-   "meaning": "In Parkinson's disease, central alpha-synuclein initiation leads to alpha-synuclein aggregation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In the brain-first route of Parkinson's disease, alpha-synuclein pathology starts in the brain (olfactory bulb, anterior olfactory nucleus, amygdala or another central site) and spreads from neuron to neuron through connected regions, seeding aggregation where it arrives, including the substantia nigra. The quote must name alpha-synuclein pathology (aggregates, fibrils, seeds or Lewy pathology) starting in, or injected into, the olfactory bulb, amygdala, striatum or another brain site, and say that it spreads to, seeds or induces alpha-synuclein aggregates, inclusions or Lewy pathology in other brain regions. Animal studies injecting fibrils into the brain count; a hedged causal claim passes. Saying only that brain-first and body-first subtypes exist is not the link.",
    "seed_pmids": [
     "38519273"
    ],
@@ -255,7 +255,7 @@
    "agent": "Nigral Cellular Senescence",
    "effect": "raises",
    "target": "Neuroinflammation",
-   "meaning": "In Parkinson's disease, nigral cellular senescence leads to neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Senescent cells in the brain (astrocytes, microglia or dopaminergic neurons with raised p16INK4a or p21, lost lamin B1, or a senescence-associated secretory phenotype, SASP) release inflammatory factors (IL-6, IL-1, IL-8, MMP-3) and so drive neuroinflammation in Parkinson's disease. The quote must name cellular senescence, senescent cells or the SASP in the brain (or in brain cells in culture), and say that it causes, drives, releases or promotes neuroinflammation, inflammatory cytokines, or microglial or astrocyte activation, or that removing senescent cells (senolytics, p16INK4a-cell depletion) lowers it. Cell and animal studies count (the link in general). Senescence outside the nervous system is not the link.",
    "seed_pmids": [
     "29386135"
    ],
@@ -285,7 +285,7 @@
    "agent": "Calcium Dysregulation",
    "effect": "raises",
    "target": "Dopaminergic Neuron Loss",
-   "meaning": "In Parkinson's disease, calcium dysregulation leads to dopaminergic neuron loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In substantia nigra dopaminergic neurons, calcium entry through L-type Cav1.3 channels during autonomous pacemaking, and disturbed calcium handling in mitochondria, the endoplasmic reticulum or lysosomes, raises their vulnerability and death. The quote must name calcium (Cav1.3 or L-type channel calcium entry, the calcium load of pacemaking, calcium overload, or disturbed calcium homeostasis) and the death, loss, degeneration or selective vulnerability of dopaminergic (nigral or tyrosine hydroxylase-positive) neurons, and say that the first causes, drives or contributes to the second, or that blocking the channel (isradipine, Cav1.3 deletion) protects the neurons. Cell and animal studies count (the link in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_calciumDysregulation_dopaminergicNeuronLoss",
@@ -313,7 +313,7 @@
    "agent": "Synaptic Dysfunction",
    "effect": "raises",
    "target": "Dopaminergic Neuron Loss",
-   "meaning": "In Parkinson's disease, synaptic dysfunction leads to dopaminergic neuron loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Defects in synaptic vesicle recycling at dopaminergic terminals (clathrin-mediated endocytosis: synaptojanin 1 (SYNJ1), auxilin (DNAJC6), endophilin A1 (SH3GL2), intersectin 1; or synaptic vesicle trafficking and dopamine release more widely) start a dying-back degeneration of dopaminergic neurons. The quote must name a synaptic defect (impaired synaptic vesicle recycling, endocytosis or trafficking, terminal or release dysfunction, or a SYNJ1, DNAJC6 or SH3GL2 mutation that impairs them) and the degeneration, loss or death of dopaminergic neurons or of their terminals and axons, and say that the first causes or leads to the second. Cell and animal studies count (the link in general). Synaptic dysfunction with no neuron or terminal loss named is not the link.",
    "seed_pmids": [],
    "lean": {
     "name": "st_synapticDysfunction_dopaminergicNeuronLoss",
@@ -355,7 +355,7 @@
    "agent": "PP2A Phosphatase Activation Failure",
    "effect": "raises",
    "target": "Striatal Dopamine Deficiency",
-   "meaning": "In Parkinson's disease, pp2a phosphatase activation failure leads to striatal dopamine deficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Lost or impaired activity of protein phosphatase 2A (PP2A), from PTPA (PPP2R4) variants that lower PP2A assembly and activation (PARK25), or from reduced PP2A methylation or activity in Parkinson's disease and its models, lowers dopamine in the striatum or dopaminergic function, causing dopamine-responsive parkinsonism. The quote must name loss, reduction or inhibition of PP2A (or of PTPA, LCMT1 or a PP2A subunit) and a fall in striatal dopamine, dopaminergic transmission or dopaminergic neurons, or a levodopa-responsive motor defect, and say that the first causes it, or that restoring PP2A activity restores it. Cell and animal studies count (the link in general). PP2A loss raising alpha-synuclein phosphorylation, with no dopamine or motor outcome named, is not the link.",
    "seed_pmids": [
     "36073231"
    ],
@@ -372,7 +372,7 @@
    "agent": "Pharyngeal Peripheral Nerve Alpha-Synuclein Pathology",
    "effect": "raises",
    "target": "Dysphagia",
-   "meaning": "In Parkinson's disease, pharyngeal peripheral nerve alpha-synuclein pathology leads to dysphagia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Parkinson's disease, alpha-synuclein pathology (Lewy-type aggregates or phosphorylated alpha-synuclein) in the peripheral nerves of the pharynx (pharyngeal branches of the vagus and glossopharyngeal nerves, the pharyngeal plexus, the superior laryngeal nerve, or the nerve terminals in pharyngeal muscle) impairs swallowing. The quote must name alpha-synuclein pathology in pharyngeal or laryngeal sensory or motor nerves (or the upper aerodigestive tract's nerves or muscle innervation), and say that it causes, contributes to or underlies dysphagia or impaired swallowing; a hedged causal claim passes. Finding more pathology in patients with dysphagia, with no causal word, is not the link.",
    "seed_pmids": [
     "23334595",
     "23771215"

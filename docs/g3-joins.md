@@ -1744,6 +1744,50 @@ About 20 subagent calls.
         --lean $M/SymptomStatements.lean --recheck $P/symptoms-opus --rejected $P/symptoms/rejected.tsv
     # same review for steps (steps-opus), then render_joins.py for symptoms and render_step_chains.py as in G3.16a, b
 
+## G3.16d: Parkinson's, Opus rereads the 15 step links G3.16c left
+
+**Steps 21 to 35 of 38 (55.3 to 92.1 percent); symptoms 25 to 27 of 58 (hallucinations, dysphagia). Parkinson's lowest
+share 43.1 to 46.2 percent: genes (18 of 39) are the lowest share again, just below symptoms (27 of 58, 46.6);
+treatments 18 of 27 (66.7) are unchanged.** 14 of the 15 zero-paper links reached the 2-paper bar. The only one that
+did not, intermediolateral nucleus preganglionic neuron loss (step 36), feeds deficient norepinephrine release on
+standing (step 37), already covered, so it moves no measure (its own route stays G3.16f).
+
+**The meanings were the gap.** G3.16c reread 13 of the 30 links and left 15 at 0 papers after 24 Haiku-read papers; each
+still carried `skeleton_links.py`'s one-line meaning ("name both and say the first causes the second"). Haiku had
+proposed almost nothing from them. Each of the 15 was rewritten first to name the two ends in the words papers use and
+to say what counts and what does not (the MAPK link names JNK, p38, ERK and serine-129 aggregation; the senescence link
+names p16/p21, lost lamin B1 and the SASP; the LRRK2 link asks for a ROC/COR GTPase-domain variant, not G2019S alone;
+the pharyngeal link names the pharyngeal and laryngeal nerves and muscle).
+
+**Search.** Pending route, subagents only, as G3.16c: Opus wrote the queries (the new meaning is in the prompt, so the
+cache missed) and read the papers for quotes (`--extractor-model opus --keep-earlier`, batch 4), Haiku checked. All 15
+ran at 24 papers; the 5 still short (hallucinations, LRRK2, synaptic, PP2A, pharyngeal) then ran at 48. **Opus rechecked
+every found quote**, not only the Haiku-sound ones (164 quotes found in a paper across the 15 links; 59 Haiku-sound, 156
+Opus-sound), the alpha-mannosidosis rule. The recheck folder is `steps-opus`; `review --recheck` then wrote the marks,
+summary and Lean. One safety filter stopped two Opus subagent batches mid-run (G3.16c saw the same); their calls stayed
+pending and ran in smaller batches.
+
+**What it shows.**
+- **The one-line meaning, not the papers, was the block.** 14 of 15 links had the evidence in Europe PMC all along; a
+  meaning that names the measure and the mechanism is what lets Opus find and keep it. G3.16c predicted this ("Opus
+  reads more out of the same papers") and G3.16d is the larger test: 14 links from 0 to 2+ papers.
+- **Haiku stays the bottleneck.** Nigral senescence: 21 quotes found, Opus kept 14 sound, Haiku 7; calcium: 15 found,
+  Opus 10. The recheck of every found quote (not Haiku-sound only) is where most of the gain is.
+- **Two links carry a sound quote against as well as for** (LRRK2 autophagy, intestinal tight junction): both still at
+  the bar, recorded as established with a dissent, not refuted.
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    COMMON="--links ${P}_step_links.json --out $P/steps --checker-model haiku --batch 4 --rejected $P/steps/rejected.tsv \
+        --lean $M/StepStatements.lean --link-workers 6 --keep-earlier --extractor-model opus --searcher-model opus --pending FILE"
+    uv run python scripts/evidence/link_evidence.py run $COMMON --ids <the 15>                      # rounds until 0 pending
+    uv run python scripts/evidence/link_evidence.py run $COMMON --ids <the 5 still short> --max-papers 48
+    # recheck every found quote (the 15 links' rows as --quotes, plus the file's other links unchanged) into steps-opus:
+    uv run python scripts/evidence/link_evidence.py check --links ${P}_step_links.json --quotes QUOTES \
+        --out $P/steps-opus --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links ${P}_step_links.json --out $P/steps \
+        --lean $M/StepStatements.lean --recheck $P/steps-opus --rejected $P/steps/rejected.tsv
+    uv run python scripts/diseases/render_step_chains.py ... --through ${P}_step_links.json ... --out $M/Chains.lean
+
 ## G3.16e: Parkinson's REM, baroreflex and gut chains finished
 
 **Steps 13 to 20 of 38 (34.2 to 52.6 percent); symptoms 17 to 19 of 58 (constipation, abnormal autonomic physiology).

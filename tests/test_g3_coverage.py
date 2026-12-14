@@ -99,12 +99,14 @@ def test_real_repo_g3_baseline() -> None:
     # G3.16c raised steps to 13 of 38, so genes (11 of 39) are the lowest share again.
     # G3.13e raised symptoms to 21 of 58, so genes (14 of 39) were the lowest share again; G3.17p raised genes to 16.
     # G3.13f raised symptoms to 25 of 58, so genes (16 of 39) were the lowest share again; G3.17q raised genes to 18,
-    # so symptoms (25 of 58) are the lowest share.
-    assert pd.lowest_share == 25 / 58  # genes 16 / 39 before G3.17q; symptoms 21 / 58 before G3.13f
+    # so symptoms (25 of 58) were the lowest share.
+    # G3.16d: Opus reread the 15 zero-paper step links; 14 gained 2 sound papers, raising steps to 35 of 38 and
+    # symptoms to 27 of 58 (hallucinations, dysphagia), so genes (18 of 39) are the lowest share again.
+    assert pd.lowest_share == 18 / 39  # symptoms 25 / 58 before G3.16d; genes 16 / 39 before G3.17q
 
     # G3.13c: sleep disturbance, anxiety, fatigue, dyskinesia; G3.16e: constipation, autonomic dysfunction;
     # G3.13e: depression (serotonergic route), hyposmia; G3.13f: dementia, micrographia, weak voice, urinary urgency
-    assert pd.checklists["symptoms"].covered == 25  # 21 before G3.13f (Opus read every found quote on 17 links)
+    assert pd.checklists["symptoms"].covered == 27  # G3.16d: +hallucinations, +dysphagia; 25 before (G3.13f)
     assert pd.checklists["symptoms"].total == 58
     assert pd.checklists["symptoms"].unfiltered_total == 82
     assert pd.checklists["genes"].covered == 18  # G3.8 (11); G3.17f: FYN, SH3GL2, STK39; G3.17p: RIT2, APOE; G3.17q: GPNMB, RAB29
@@ -112,18 +114,20 @@ def test_real_repo_g3_baseline() -> None:
     # G3.8; 2 of them joined to a symptom only. D13 drops ioflupane (diagnostic agent), D6 atropine (DailyMed only).
     assert pd.checklists["treatments"].covered == 18
     # A drug stated on a symptom must not make the symptom count as explained by a cause.
-    # Hallucinations has pimavanserin's statement and one paper for alpha-synuclein (G3.13): still uncovered.
-    assert "HP:0000738 (Hallucinations)" in pd.checklists["symptoms"].mapped_uncovered_items
+    # G3.16d covered hallucinations (posterior cortical and limbic atrophy, step 12); mask-like facies stays uncovered.
+    assert "HP:0000298 (Mask-like facies)" in pd.checklists["symptoms"].mapped_uncovered_items
     assert pd.checklists["treatments"].total == 27
     # G3.13c states serotonergic transmission, not step 11 (raphe neuron loss); G3.16a, b add iron accumulation
     # (step 29) and REM atonia loss (step 22), and put 27 more steps in the model (StepEntities.lean)
     # G3.16c: mitochondria, oxidative stress, ER stress, BBB, descending drive; G3.16e: pontine pathology, the gut
     # chain (dysbiosis, intestinal inflammation, enteric seeding), the baroreflex chain (denervation, norepinephrine,
     # baroreflex failure); G3.13e: raphe neuron loss (step 11), by a hand link to serotonergic transmission
-    assert pd.checklists["steps"].covered == 21  # 20 before G3.13e; 19 after the rat paper was rejected; the second PR 137 review fix found a second
-    # paper for the REM link (a 2022 review restating the 2020 fibril study, PMIDs 36362177 and 33170925)
+    # G3.16d: Opus reread the 15 zero-paper links (rewritten meanings naming the nuclei and measure), 24 then 48
+    # papers, rechecking every found quote; 14 reached 2 sound papers (all but #36 intermediolateral neuron loss,
+    # whose target, norepinephrine release on standing, step 37 already covers), raising steps 21 to 35 of 38.
+    assert pd.checklists["steps"].covered == 35  # 21 before G3.16d
     assert pd.checklists["steps"].total == 38
-    assert len(pd.checklists["steps"].mapped_uncovered_items) == 15
+    assert len(pd.checklists["steps"].mapped_uncovered_items) == 1  # #36 only; 15 before G3.16d
 
     assert pd.readouts is not None
     # 12 of program 12, 35 gene and treatment joins (G3.8), 29 symptom (G3.13 to G3.13d; G3.13d +2 one-paper links,
@@ -131,29 +135,22 @@ def test_real_repo_g3_baseline() -> None:
     # the bar; 7 since PR 136's review, which added HIP1R and GPNMB); G3.13e: the raphe and depression links
     # G3.13f: pill-rolling tremor loses its statement (its one quote against says resting tremor; one rule both ways)
     # G3.17q: HIP1R's statement gone (dropped), RAB29's on step 13 added (GAK still has no sound quote)
-    assert pd.readouts.statement_count == 98  # 99 before G3.13f
+    # G3.16d: the 14 rewritten links now at the bar each add a statement (15 statements, 14 new links counted)
+    assert pd.readouts.statement_count == 113  # 98 before G3.16d; 99 before G3.13f
     # 49 before G3.13b, 52 before G3.13c, 56 before G3.16a, 58 before G3.16c, 64 before G3.17f, 67 before G3.16e
-    # 72 after the first PR 137 review fix (REM link's rat paper); 73 again after the second (a REM review paper)
-    # 76 since G3.13e (raphe, depression by serotonin, hyposmia); 78 since G3.17p (RIT2 and APOE at 48 papers a link)
-    # 82 since G3.13f (dementia, micrographia, weak voice, urinary urgency); 84 since G3.17q (GPNMB lowers, RAB29)
-    assert pd.readouts.qualifying_link_count == 84
+    # 76 since G3.13e, 78 since G3.17p, 82 since G3.13f, 84 since G3.17q; 99 since G3.16d (15 links reached the bar)
+    assert pd.readouts.qualifying_link_count == 99
     assert pd.readouts.verdicts == {
-        # 47 before PR 136's review (SH3GL2's third paper); 48 before G3.16e; 52, then 51 in PR 137's review fixes
-        # 54 and 41 in G3.13e until its review fix: the depression link gained 2 sound quotes against (SERT binding)
-        "established": 53,  # 54 in G3.17p until its review: RIT2's cell-culture quote was marked animal; 53 before G3.13e
-        # G3.13f: pill-rolling tremor's statement gone; dementia (3 papers for, 0 against after the PR 147 review) joins
-        "unsupported": 41,  # 42 before G3.17q (HIP1R dropped, GPNMB contested, RAB29 joins); 41 before PR 147's review (dementia was contested); 43 before G3.13f; 40 before G3.13e; 42 in G3.17p before its review (RIT2)
-        "contested": 4,  # G3.17q: GPNMB lowers MAPK, 3 papers for, 6 against; 4 in G3.13f before its review (dementia); 3 before G3.13f; APOE (6 for, 2 against) is unsupported since G3.17p; 4 before it; 5 before PR 137's second review fix (the colitis link lost its quote against)
+        # 47 before PR 136's review; 48 before G3.16e; 53 before G3.13e; 53 after G3.17q
+        "established": 65,  # G3.16d: +12 of the reread links are established (the rest contested or short on human evidence)
+        "unsupported": 44,  # 41 before G3.16d (G3.16d's reread links that fell short of the bar stay unsupported)
+        "contested": 4,  # G3.16d added no contested link; GPNMB (G3.17q) is the standing contested gene
         "refuted": 0,
     }
-    # G3.16c: Ndufs4 knockout spares dopaminergic neurons; G3.17f: APOE, GPNMB. 13 before PR 137's second review fix:
-    # DSS colitis leaving colonic alpha-synuclein unchanged is about levels, no longer against enteric aggregation
-    # G3.13e review fix: higher SERT binding with worse depression, against serotonin_depression
-    # G3.13f: pill-rolling tremor's (resting tremor) is rejected; dementia's 2 (Lewy bodies without dementia) were
-    # rejected in PR 147's review: the meaning says pathology found without the symptom is not the link
-    assert pd.readouts.links_with_sound_quote_against == 12
-    assert pd.readouts.human_evidence_count == 65  # 60 before G3.13f; 59 before G3.13e's review fix; 57 before G3.13e; 55 before PR 137's second review fix
-    assert pd.readouts.evidence_count == 373  # G3.17q: GPNMB +7 (9 papers, was 2), RAB29 +2, HIP1R -1; 365 before; G3.13f +6 (+8 until PR 147's review); G3.17p: APOE +6, RIT2 +2, GPNMB +1; 350 before; 347 before G3.13e's review fix; 337 before G3.13e; 334 before PR 137's second review fix
+    # G3.16d: +1 against (LRRK2 autophagy and intestinal tight junction each gained a sound quote against; one net new)
+    assert pd.readouts.links_with_sound_quote_against == 13  # 12 before G3.16d
+    assert pd.readouts.human_evidence_count == 72  # 65 before G3.16d
+    assert pd.readouts.evidence_count == 445  # G3.16d +72 (the 15 reread links' sound quotes); 373 before
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),
@@ -414,5 +411,5 @@ def test_cli_uv_run_entrypoint() -> None:
     )
     assert proc.returncode == 0
     assert "parkinsons" in proc.stdout
-    assert "43.1% (25/58)" in proc.stdout
-    assert "55.3% (21/38)" in proc.stdout
+    assert "46.6% (27/58)" in proc.stdout
+    assert "92.1% (35/38)" in proc.stdout
