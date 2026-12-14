@@ -87299,6 +87299,12 @@
 "PR:000000001"
 ]
 },
+"PR:000001844": {
+"label": "arginase-1",
+"parents": [
+"PR:000000001"
+]
+},
 "PR:000001852": {
 "label": "cytotoxic T-lymphocyte protein 4",
 "parents": [

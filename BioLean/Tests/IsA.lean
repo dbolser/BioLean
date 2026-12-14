@@ -6,7 +6,7 @@ import BioLean.Taxa
 `BioLean/Ontology/IsA.lean` is the is_a ancestor closure of every CURIE biolib uses. These pin a
 few chains from each ontology, the sibling test that `transport` relies on, and the size of the
 import. Each is_a `decide` takes under a second (Meta and kernel); the whole file builds in about 40
-seconds (13,531 terms, 2026-12-14). Nothing needs `native_decide`.
+seconds (13,532 terms, 2026-12-14). Nothing needs `native_decide`.
 -/
 
 namespace BioLean.IsA.Tests
@@ -64,8 +64,8 @@ example : retired.lookup (0, 7050) = some [(0, 51726)] := by decide    -- alt_id
 example : known (0, 7050) = false := by decide                           -- retired ids are not terms
 
 -- the size of the import, pinned
-theorem terms_count : labels.length = 13531 := by decide +kernel
-theorem edges_count : edges.length = 19476 := by decide +kernel
+theorem terms_count : labels.length = 13532 := by decide +kernel
+theorem edges_count : edges.length = 19477 := by decide +kernel
 -- the search tree is ordered (every term is found) and the closure is closed (every parent is a term)
 #guard labels.all fun (c, _) => known c
 #guard edges.all fun (_, p) => known p

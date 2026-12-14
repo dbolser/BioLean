@@ -5,13 +5,13 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 ## 2026-12-14 (G1.13s: the is_a closure rebuilt on the pinned releases)
 
 - **652 of the 702 non-local A-level curies are now in the is_a closure (459 before), and 3 more are recorded as
-  retired.** `used_curies.json` dated from program 01 (1,534 used); collected again it holds 17,597, 7,232 of them in
-  the ten imported ontologies, so the closure grew from 3,588 terms and 4,897 edges to 13,531 and 19,476. Same pinned
+  retired.** `used_curies.json` dated from program 01 (1,534 used); collected again it holds 17,600, 7,233 of them in
+  the ten imported ontologies, so the closure grew from 3,588 terms and 4,897 edges to 13,532 and 19,477. Same pinned
   releases (GO 2026-07-26 from an old scratchpad copy, the rest from their dated release URLs; every `data-version`
   matches); the old inputs reproduce the old files byte for byte. NCBITaxon is the exception: OLS4 keeps no old release,
   so 735 new taxa come from 2026-11-09 and the version line now says so. The 47 still missing have no imported source
   (ENVO 13, PO 8, TAXRANK 8 and 9 other ontologies) or no numeric id (PR:P01275).
-- **One tree literal of 13,531 nodes overflows Lean's compiler; 16 subtree definitions do not.** `IsA.lean` builds in
+- **One tree literal of 13,532 nodes overflows Lean's compiler; 16 subtree definitions do not.** `IsA.lean` builds in
   53 s (2 GB); the tests' counts are pinned at the new size.
 - **G1 98.0 to 96.7 percent (295 to 291 of 301).** 15 rows' read-backs changed (14 by a label, 1 by a selector
   addition) and were judged again, one call per subagent. Two losses come from the labels: "minisatellite (variable
