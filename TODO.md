@@ -51,6 +51,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G2.17e batch 6 (PR 160) in review: Opus done (cells 185 to 188 of 576); lands when checks pass.
 - G3.16d Parkinson's 15 step links, Opus reread: Opus (personal), started 2026-12-14 01:4x UTC.
+- G3.15m Achondroplasia: the growth trunk and the Haiku turn-downs: Opus 5.5 (personal), started 2026-12-14 03:0x UTC.
 
 ## Ready
 
