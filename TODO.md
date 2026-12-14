@@ -106,7 +106,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   the trunk), and weigh hand links from impaired ossification (as G3.15m's four) where papers name it as the cause;
   then the 35 symptoms with no link. Step 6 (reduced growth) needs a link to a checklist symptom to join.
 - **G3.15o Opus-check the Haiku turn-downs in the other searched skeletons** (small; from G3.15m). In achondroplasia
-  Opus called 28 of Haiku's 96 turn-downs sound; in Gaucher disease 51 of 151 (G3.15o, PR PRNUM: symptoms 7 to 10).
+  Opus called 28 of Haiku's 96 turn-downs sound; in Gaucher disease 51 of 151 (G3.15o, PR 167: symptoms 7 to 10).
   Left: Friedreich ataxia (37 of 108 quotes), adrenoleukodystrophy (44 of 155) and Fabry (113 of 300) were rechecked
   on Haiku-sound quotes only, so about 320 turn-downs wait: run `link_evidence.py check --checker-model opus` on each one's whole
   `links/marks.tsv` into its `opus` folder (cached verdicts stay), then `review --recheck` and `skeleton_chains.py`.
@@ -873,7 +873,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-14 pull request PRNUM (G3.15o Gaucher disease, Opus 5.5): **Gaucher disease lowest share 4.8 to 6.8 percent
+- 2026-12-14 pull request 167 (G3.15o Gaucher disease, Opus 5.5): **Gaucher disease lowest share 4.8 to 6.8 percent
   (symptoms 7 to 10 of 147; steps 13 to 16 of 21).** Opus on all 206 quotes calls 51 of Haiku's 151 turn-downs sound;
   seizure, global developmental delay and dysphagia join; the D5 audit kept 22 of 24 new symptom quotes. No joined
   symptom rests only on quotes about another disease (G3.15s). Fixed `skeleton_chains.py` dropping a step whose only
