@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G3.15o Gaucher turn-downs, Opus check: Opus (personal), started 2026-12-14 04:0x UTC.
-- G3.15s quotes about another disease (symptom joins audit): Opus 5.5 (t3/audit-disease-symptom-joins), started 2026-12-14 05:0x UTC.
 - G2.18 cells share route to 90 percent (deep design): Fable 5.2 (personal), started 2026-12-14 04:4x UTC.
 
 ## Ready
@@ -115,10 +114,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Opus called 28 of Haiku's 96 turn-downs sound. Friedreich ataxia (37 of 108 quotes), adrenoleukodystrophy (44 of 155), Gaucher (55 of
   206) and Fabry (113 of 300) were rechecked on Haiku-sound quotes only, so about 470 turn-downs wait: run `link_evidence.py check --checker-model opus` on each one's whole
   `links/marks.tsv` into its `opus` folder (cached verdicts stay), then `review --recheck` and `skeleton_chains.py`.
-- **G3.15s Do quotes about another disease join a symptom?** (tiny check; from the PR 162 landing). Alpha-mannosidosis's
-  frontal bossing and thoracolumbar kyphosis joined on quotes about pycnodysostosis, achondroplasia and the
-  mucopolysaccharidoses. The meaning allows "in this disease or in general", but a sentence about one other disease
-  is neither. Count how many joins across the small diseases rest only on such quotes, and say whether D5 needs a line.
+- **G3.15u Alpha-mannosidosis: its own sentences for the 9 symptoms joined only on other diseases** (small; from
+  G3.15s; do it whether or not Dan takes the proposed D5 line). Macroglossia, atypical behaviour, dysostosis multiplex,
+  hypotonia, frontal bossing, pneumonia, scoliosis, skeletal dysplasia and craniofacial hyperostosis are joined only on
+  sentences about the mucopolysaccharidoses, GM2 gangliosidoses, pycnodysostosis, CVID, Morquio, Paget or CMD
+  (`data/diseases/joins/other_disease_quotes.tsv`). **Next step:** rerun their 9 links with "alpha-mannosidosis" in the
+  query (as G3.15k's rerun), so each can stand on a sentence about this disease or a general one.
 - **G3.15k Alpha-mannosidosis: the 74 unjoined symptoms** (small; from G3.15i). Gene 1 of 1, treatment 1 of 1 and
   steps 5 of 5 since G3.15i, so symptoms (18 of 92, 19.6 percent, G3.15p) set the lowest share. 38 of the 74 are
   mapped to a skeleton link with no sound quote (hearing loss, cataract, intellectual disability, hepatosplenomegaly,
@@ -754,6 +755,16 @@ Any time:
 
 ## Blocked on Dan
 
+- **For Dan: does a sentence about another disease join a symptom? (G3.15s, D5)** Proposed D5 line: "The quote's
+  sentence must be about this disease, a class of diseases that holds it, or the symptom in general; a sentence about
+  one or more other named diseases does not join (judged by the sentence, not the paper). Such quotes are reported
+  beside the share." It would remove 11 of the 92 small-disease symptom joins: alpha-mannosidosis 18 to 9 of 92 (19.6
+  to 9.8 percent; macroglossia, atypical behaviour, dysostosis multiplex, hypotonia, frontal bossing, pneumonia,
+  scoliosis, skeletal dysplasia, craniofacial hyperostosis), adrenoleukodystrophy 2 to 1 of 92 (2.2 to 1.1;
+  hyperpigmentation of the skin) and Friedreich ataxia 3 to 2 of 57 (5.3 to 3.5; optic atrophy). Atypical HUS, Fabry,
+  Gaucher, achondroplasia, sickle cell and hemophilia A are unchanged. Judging by the paper instead would also cost
+  atypical HUS 3 joins (to 76.2 percent) on sound general sentences, so not that. Recommendation: take the line; the
+  alpha-mannosidosis quotes are about glycosaminoglycan storage, not its own (`docs/g3-joins.md`, "G3.15s").
 - **24 B-cell marker splits no paper names (G2.17e batch 7).** CL splits naive, IgG, unswitched and class-switched
   memory B cells by CD38, B220 and CD24 (CL:0002101 to CL:0002123, CL:0002051, -53, -55), citing only CL's own redesign
   paper (PMID 20123131). No paper names them (0 Europe PMC hits for the exact names), so under D9 they can never gain a
@@ -900,6 +911,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-14 pull request 166, open (G3.15s, Opus 5.5): **11 of the 92 small-disease symptom joins rest only on
+  sentences about another disease; 9 are alpha-mannosidosis's.** 186 quotes on the last link into a joined symptom:
+  116 about the disease itself, 41 general, 29 about other diseases (71 read by Opus, the rest by text). Strict D5
+  would give alpha-mannosidosis 18 to 9 of 92 (19.6 to 9.8 percent), adrenoleukodystrophy 2 to 1, Friedreich ataxia
+  3 to 2; atypical HUS unchanged. Proposed D5 line under Blocked on Dan; next G3.15u.
+  `scripts/diseases/other_disease_quotes.py`, `docs/g3-joins.md` "G3.15s".
 - 2026-12-14 pull request 165 (G2.17e batch 7, Opus 5.5 with Haiku subagents): **cells share 188 to 189 of 576 (32.6
   to 32.8 percent; 156 to 157 without mouse evidence); G2 moves with it.** 16 unpinned cells pinned (33 GO processes);
   Bm4 B cell gains isotype switching (2 human tonsil papers, both kept by Opus); the 15 others found no sound quote in
