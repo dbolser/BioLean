@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.15b cystinosis: Opus (personal), delegated thread, started 2026-12-13 23:52 UTC.
 - G3.15c (PR 158) in review: board conflict and Codex finding fixed by coordinator; lands when checks pass.
 - G1.13r + G1.13p (PR 159) in review: Opus done (G1 97.7 to 98.0 percent); lands when checks pass.
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
@@ -98,7 +97,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   each link's sign**: `skeleton_links.py` now flips a DECREASED biomarker target (PR 132), but the chain-sign test
   only checks links to symptoms. G3.17 placed 7 of the 8 genes on a step by curated GO (all but MECP2), so gene links
   can seed from there. Give every symptom meaning D5's line (the quote names the symptom itself), as Gaucher did.
-  Next step: Rett (cystinosis in progress).
+  Next step: cystinosis, resume from branch `t3/cystinosis-skeleton-search` (signs checked, all 64 meanings written,
+  round 1 queries cached; round 2's Europe PMC fetch was cut off by the 2-hour tool limit, papers cached so a rerun
+  continues). Run the fetch where no 2-hour limit applies, and not alongside another big search. Then Rett.
 - **G3.15m Achondroplasia: the growth trunk and the Haiku turn-downs** (small; from G3.15b achondroplasia, PR 155).
   Lowest share 12.7 percent (symptoms 8 of 63). The FGFR3 trunk is joined down to chondrocyte dysregulation, but
   chondrocyte dysregulation to impaired endochondral ossification (1 quote) and ossification to cranial-base
