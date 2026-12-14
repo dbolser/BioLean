@@ -978,7 +978,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-14 pull request NNN (G3.15n achondroplasia, Opus 5.5): **achondroplasia lowest share 22.2 to 28.6 percent
+- 2026-12-14 pull request 173 (G3.15n achondroplasia, Opus 5.5): **achondroplasia lowest share 22.2 to 28.6 percent
   (symptoms 14 to 18 of 63).** 8 hand links where a step fits (9 modelled symptoms had none), then an Opus extractor
   and checker on 12 symptom links (`--keep-earlier`, 24 papers more, 62 pending calls). Macrocephaly, frontal bossing,
   thoracolumbar kyphosis and anteverted nares join from impaired endochondral ossification; the D5 read kept all 6 new
