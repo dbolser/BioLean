@@ -1,4 +1,5 @@
 """G3.12d: chaining a skeleton disease's stated links into derivations to its symptoms."""
+import json
 import sys
 from pathlib import Path
 
@@ -50,4 +51,15 @@ def test_committed_chains_are_rendered(monkeypatch):
     slug, module = "atypical_hemolytic_uremic_syndrome", "AtypicalHemolyticUremicSyndrome"
     links = Path(f"data/evidence/{slug}_links.json")
     lean = Path(f"BioLean/Lib/Diseases/{module}")
-    assert sc.render(links, lean / "Statements.lean") == (lean / "Chains.lean").read_text(encoding="utf-8")
+    assert sc.render([(links, lean / "Statements.lean")]) == (lean / "Chains.lean").read_text(encoding="utf-8")
+
+
+def test_a_second_links_file_chains_onto_the_first(tmp_path, monkeypatch):
+    """G3.15c: symptom links placed under a skeleton step chain onto the skeleton's own stated links."""
+    monkeypatch.chdir(tmp_path)
+    for name, links, stated in (("A", LINKS[:2], ["a_b", "b_c"]), ("B", [link("c_z", ".effect s_c .pos (.phenotype p_z)")], ["c_z"])):
+        Path(f"{name}.json").write_text(json.dumps({"lean": {"namespace": "N"}, "links": links}))
+        Path(f"{name}.lean").write_text("".join(f"def {x} : Statement where\n" for x in stated))
+    got = sc.render([(Path("A.json"), Path("A.lean")), (Path("B.json"), Path("B.lean"))])
+    assert got.startswith("import A\nimport B\n")
+    assert "def chain_c_z := viaProcess (viaPhenotype (lit a_b) (lit b_c)) (lit c_z)" in got
