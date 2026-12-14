@@ -56,5 +56,10 @@ def join_gene_RIT2_mapkDysregulation : Derivation (.effect g_rit2 .pos (.phenoty
 def join_gene_SH3GL2_synapticDysfunction : Derivation (.effect g_sh3gl2 .pos (.process synapticVesicleCycle)) := lit gene_SH3GL2_synapticDysfunction
 def join_gene_STK39_mapkDysregulation : Derivation (.effect g_stk39 .pos (.phenotype mapkDysregulation)) := lit gene_STK39_mapkDysregulation
 def join_gene_GPNMB_mapkDysregulation : Derivation (.effect g_gpnmb .neg (.phenotype mapkDysregulation)) := lit gene_GPNMB_mapkDysregulation
+def join_gene_NR4A2_nigralNeuronLoss : Derivation (.effect g_nr4a2 .neg (.phenotype nigralNeuronLoss)) := lit gene_NR4A2_nigralNeuronLoss
+def join_gene_TMEM175_autophagyLysosomePathwayDysfunction : Derivation (.effect g_tmem175 .pos (.process autophagy)) := lit gene_TMEM175_autophagyLysosomePathwayDysfunction
+def join_gene_CTSB_autophagyLysosomePathwayDysfunction : Derivation (.effect g_ctsb .pos (.process autophagy)) := lit gene_CTSB_autophagyLysosomePathwayDysfunction
+def join_gene_ITPKB_alphaSynucleinAggregation : Derivation (.effect g_itpkb .neg (.process inclusionAssembly)) := lit gene_ITPKB_alphaSynucleinAggregation
+def join_gene_CD38_neuroinflammation : Derivation (.effect g_cd38 .pos (.process neuroinflammation)) := lit gene_CD38_neuroinflammation
 
 end BioLean.Stress.Parkinsons

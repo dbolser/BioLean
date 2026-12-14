@@ -33,7 +33,14 @@ def gene_LRRK2_autophagy : Statement where
   text := "LRRK2 kinase activity lowers autophagy and lysosomal function"
   claim := .effect g_LRRK2 .neg (.process autophagy)
   evidence := [
-    { pmid := 42745943, year := 2026, kind := .review, polarity := .supports, note := "As further genetic evidence, LRRK2 familial PD mutations have been shown to cause defective autophagic vacuole acidification [103]." }
+    { pmid := 23455607, year := 2013, kind := .inVitro, polarity := .supports, note := "As both LRRK2 and α-syn are degraded by CMA, and pathogenic mutant forms of both impair CMA, we suggest that alterations in this autophagic pathway could play an important role in the pathogenesis of PD7, 8." },
+    { pmid := 30983487, year := 2020, kind := .inVitro, polarity := .supports, note := "LRRK2 mutant MEFs exhibited lower lysosomal degradation than WT indicating lysosomal dysfunction." },
+    { pmid := 32523507, year := 2020, kind := .inVitro, polarity := .supports, note := "LRRK2-G2019S neurons had increased number yet smaller lysosomes that were mis-localised and had less acidic pH. This points to poor lysosomal activity and decreased autophagosome turnover in LRRK2-G2019S neurons and consequently, a significantly decreased autophagic flux." },
+    { pmid := 40899651, year := 2025, kind := .inVitro, polarity := .supports, note := "This study provides the first evidence that inhibition of LRRK2 activity may increase GCase level and its translocation to lysosomes, thereby ameliorating lysosomal function." },
+    { pmid := 42072709, year := 2026, kind := .review, polarity := .supports, note := "Hyperactive LRRK2 has been reported to disrupt autophagic flux, leading to accumulation of damaged organelles and protein aggregates; however, findings vary depending on experimental systems [18,19]." },
+    { pmid := 42629126, year := 2026, kind := .review, polarity := .supports, note := "In astrocytes, LRRK2 mutations disrupt annexin A2-mediated phagocytosis, impair chaperone-mediated autophagy and lysosomal acidification, deplete membrane cholesterol through Rab8A/Rab10 hyperphosphorylation, compromise glutamate transporter surface expression, and promote the secretion of phospho-α-synuclein-enriched extracellular vesicles that are neurotoxic to co-cultured dopaminergic neurons." },
+    { pmid := 42745943, year := 2026, kind := .review, polarity := .supports, note := "As further genetic evidence, LRRK2 familial PD mutations have been shown to cause defective autophagic vacuole acidification [103]." },
+    { pmid := 43089116, year := 2026, kind := .review, polarity := .supports, note := "Another well-studied process affected in PD-linked LRRK2 mutations is the disruption of autophagic processes, which require lysosomal activity [52,91]." }
   ]
 
 def gene_PINK1_oxPhos : Statement where
@@ -110,6 +117,10 @@ def gene_FBXO7_oxPhos : Statement where
   text := "FBXO7 supports mitochondrial respiration"
   claim := .effect g_FBXO7 .pos (.process oxPhos)
   evidence := [
+    { pmid := 36810524, year := 2023, kind := .review, polarity := .supports, note := "In addition, because FBXO7 is a stress-responsive protein, malfunction may lower complex-I’s activity in the electron transport chain, lowering mitochondrial membrane potential and ATP levels while raising cytoplasmic ROS." },
+    { pmid := 40189860, year := 2025, kind := .inVitro, polarity := .supports, note := "The PD‐associated mutations in Fbxo7 also lead to reduced Δψm and increased ROS (Delgado‐Camprubi et al. 2017)." },
+    { pmid := 40563328, year := 2025, kind := .review, polarity := .supports, note := "Mutations in the FBXO7 gene occur at an early onset, autosomal recessive familial PD, causing mitochondrial and proteasomal dysfunction by oxidative damage." },
+    { pmid := 42088060, year := 2026, kind := .review, polarity := .supports, note := "In vitro studies reveal that FBXO7 mutations in SK-N-SH neuroblastoma cells cause cytoplasmic aggregation of both FBXO7 and Parkin. When exposed to oxidative stress, such as H2O2 treatment, mutant FBXO7 aggregation worsens in both mitochondrial and nuclear compartments, leading to impaired mitochondrial function, increased ROS levels, and decreased clearance of damaged mitochondria [104]." },
     { pmid := 42471341, year := 2026, kind := .inVitro, polarity := .refutes, note := "Furthermore, MitoSOX and JC-1 staining results showed that FBXO7 knockdown maintained mitochondrial membrane potential, but decreased mitochondrial ROS levels in HG-treated HK-2 cells (Fig. 6D)." },
     { pmid := 42824211, year := 2026, kind := .review, polarity := .supports, note := "FBXO7 mutations contribute to PARK15 progression by inducing mitochondrial dysfunction, impaired mitophagy, and altered proteasomal activity (9, 12)." }
   ]
@@ -152,7 +163,7 @@ def gene_VPS13C_autophagy : Statement where
   text := "VPS13C supports autophagy and lysosomal function"
   claim := .effect g_VPS13C .pos (.process autophagy)
   evidence := [
-    { pmid := 42093006, year := 2026, kind := .review, polarity := .supports, note := "VPS13C localizes at ER–lysosome contact sites and facilitates lipid transfer, contributing to lysosomal membrane repair. Loss-of-function mutations in VPS13C compromise this protective mechanism." }
+    { pmid := 42393076, year := 2026, kind := .inVitro, polarity := .supports, note := "While our data do not provide ultimate proof that VPS13C is directly responsible for high-volume lipid transport to support lysosomal repair, they unequivocally demonstrate that VPS13C is indispensable for orchestrating a large-scale ER-to-lysosome lipid transfer and acts upstream of OSBP/ORP/ATG2A lipid transport proteins to help preserve lysosome integrity (Fig. 10f)." }
   ]
 
 def gene_MAPT_nigralNeuronLoss : Statement where
@@ -160,7 +171,8 @@ def gene_MAPT_nigralNeuronLoss : Statement where
   text := "MAPT (tau) raises loss of nigral dopaminergic neurons"
   claim := .effect g_MAPT .pos (.phenotype nigralNeuronLoss)
   evidence := [
-    { pmid := 40221462, year := 2025, kind := .mechanistic, polarity := .supports, note := "We found that the distant injection of LB or AD-tau induced nigral TH neuronal loss of 26.5% and 38.4%, respectively." }
+    { pmid := 40221462, year := 2025, kind := .mechanistic, polarity := .supports, note := "We found that the distant injection of LB or AD-tau induced nigral TH neuronal loss of 26.5% and 38.4%, respectively." },
+    { pmid := 42929880, year := 2026, kind := .mechanistic, polarity := .supports, note := "Tau transgenic mice carrying the P301S mutation (and G335D to a lesser extent) exhibit impairments to the nigrostriatal dopaminergic system, including degeneration of neurons in the substantia nigra, reduced striatal dopamine levels, and motor deficits." }
   ]
 
 def drug_levodopa_dopaminergicTransmission : Statement where
@@ -481,6 +493,64 @@ def gene_GPNMB_mapkDysregulation : Statement where
     { pmid := 39643105, year := 2025, kind := .mechanistic, polarity := .supports, note := "Mechanistically, GPNMB positively modulated the PI3K/Akt/GSK3β pathway while negatively regulating p38 MAPK, JNK, and ERK activation." },
     { pmid := 41492208, year := 2026, kind := .inVitro, polarity := .supports, note := "In siGPNMB cells, basal phosphorylation levels of ERK and JNK were already elevated, suggesting that these pathways were in a ‘pre-activated state’ even before stimulation." },
     { pmid := 42970014, year := 2026, kind := .inVitro, polarity := .refutes, note := "Glycoprotein nonmetastatic melanoma protein B overexpression increased the expression of integrins, including integrin beta 1 (ITGB1) and integrin alpha 5 (ITGA5), and activated protein kinase B (AKT) and extracellular signal-regulated kinase (ERK) signaling, as evidenced by elevated phospho-AKT (Ser473) and phospho-ERK 1 and 2 (Thr202/204)." }
+  ]
+
+def gene_NR4A2_nigralNeuronLoss : Statement where
+  id := "gene_NR4A2_nigralNeuronLoss"
+  text := "NR4A2 lowers loss of nigral dopaminergic neurons"
+  claim := .effect g_nr4a2 .neg (.phenotype nigralNeuronLoss)
+  evidence := [
+    { pmid := 20012068, year := 2010, kind := .review, polarity := .supports, note := "Rare mutations in Nurr1 lead to familial Parkinson’s disease, and expression of Nurr1 in astrocytes suppresses production of potentially toxic molecules and protects against loss of dopaminergic neurons [203]." },
+    { pmid := 25815475, year := 2015, kind := .review, polarity := .supports, note := "Conversely, overexpressing Nurr1 using a viral vector rescues a-synuclein mediated degeneration of dopaminergic neurons by restoring GDNF levels [16]." },
+    { pmid := 36555826, year := 2022, kind := .review, polarity := .supports, note := "NURR1 protects dopaminergic neurons from inflammation-induced degeneration, specifically attenuating neuronal death by suppressing the expression of inflammatory genes in microglia and astrocytes." },
+    { pmid := 40353414, year := 2026, kind := .review, polarity := .supports, note := "Nurr1 is necessary for the maturation of progenitors into completely post-mitotic dopaminergic neurons, the formation of ventral mesencephalic dopaminergic neurons, and the survival of these neurons." },
+    { pmid := 41955024, year := 2026, kind := .review, polarity := .supports, note := "Nurr1 and Foxa2 are essential for mDA neuron survival and also mitigate glial inflammation (14–17, 59–62), yet are diminished in toxic PD environments (16–19)." }
+  ]
+
+def gene_TMEM175_autophagyLysosomePathwayDysfunction : Statement where
+  id := "gene_TMEM175_autophagyLysosomePathwayDysfunction"
+  text := "TMEM175 raises autophagy-lysosome pathway function"
+  claim := .effect g_tmem175 .pos (.process autophagy)
+  evidence := [
+    { pmid := 28193887, year := 2017, kind := .inVitro, polarity := .supports, note := "Studies confirmed that TMEM175 deficiency results in unstable lysosomal pH, which led to decreased lysosomal catalytic activity, decreased glucocerebrosidase activity, impaired autophagosome clearance by the lysosome, and decreased mitochondrial respiration." },
+    { pmid := 33990205, year := 2021, kind := .review, polarity := .supports, note := "Besides v-ATPase, knockout of the K+ channel, transmembrane protein 175 (TMEM175), elevated luminal pH in nutrient starvation [339], indicating a relationship between luminal K+ and H+." },
+    { pmid := 35246670, year := 2022, kind := .review, polarity := .supports, note := "Although the function of transmembrane protein 175 (TMEM175) has been recently characterized in neurons, with TMEM175 deficiency decreasing GCase activity and impairing lysosome-dependent clearance of α-synuclein fibrils154, TMEM175 function in glial and immune cells is not well understood." },
+    { pmid := 42612866, year := 2026, kind := .inVitro, polarity := .supports, note := "Under physiological conditions, genetic knockout of TMEM175 impaired mitochondrial respiration, reduced mitochondrial superoxide, and attenuated autophagic clearance." },
+    { pmid := 42685610, year := 2026, kind := .review, polarity := .supports, note := "Consistent with TMEM175 contributing functionally to this feedback loop regardless of the precise ionic mechanism, mouse cells lacking TMEM175 develop hyper-acidic lysosomes (pH ∼4.0) and impaired degradation, phenotypes rescued by partial pH neutralization [35]." },
+    { pmid := 42728995, year := 2026, kind := .review, polarity := .supports, note := "Additionally, knocking out TMEM175 disrupts the fusion of lysosomes with autophagosomes." },
+    { pmid := 42958598, year := 2026, kind := .review, polarity := .supports, note := "TMEM175 is a lysosomal K+ channel essential for maintaining lysosomal membrane potential and pH stability, and its dysfunction has been linked to impaired autophagic degradation and αSyn accumulation in PD [166, 223, 224]." },
+    { pmid := 42958598, year := 2026, kind := .review, polarity := .refutes, note := "TMEM175-selective inhibitors, 2-phenylpyridin-4-ylamine and AP-6, have been shown to increase the level of lysosomal degradative activity [207]." },
+    { pmid := 42969231, year := 2026, kind := .inVitro, polarity := .supports, note := "Genetic and pharmacological restoration of TMEM175 activity and lysosomal acidity in patient-derived cells fully rescued lysosome-dependent clearance of α-synuclein aggregates." }
+  ]
+
+def gene_CTSB_autophagyLysosomePathwayDysfunction : Statement where
+  id := "gene_CTSB_autophagyLysosomePathwayDysfunction"
+  text := "CTSB raises autophagy-lysosome pathway function"
+  claim := .effect g_ctsb .pos (.process autophagy)
+  evidence := [
+    { pmid := 39587654, year := 2024, kind := .inVitro, polarity := .supports, note := "We find that catB inhibition impairs autophagy, reduces glucocerebrosidase (encoded by GBA1) activity, and leads to an accumulation of lysosomal content." },
+    { pmid := 42797720, year := 2026, kind := .mechanistic, polarity := .supports, note := "Cathepsin D (CTSD), an aspartic protease, and cathepsin B (CTSB), a cysteine protease, are lysosomal acidic hydrolases that mediate the degradation of diverse substrates. Their deficiency can lead to disorders in lysosomal biosynthesis and abnormal lysosomal function, thereby contributing to various neurological diseases [39]." }
+  ]
+
+def gene_ITPKB_alphaSynucleinAggregation : Statement where
+  id := "gene_ITPKB_alphaSynucleinAggregation"
+  text := "ITPKB lowers alpha-synuclein aggregation"
+  claim := .effect g_itpkb .neg (.process inclusionAssembly)
+  evidence := [
+    { pmid := 33443159, year := 2021, kind := .inVitro, polarity := .supports, note := "In primary neurons, knockdown or pharmacological inhibition of ITPKB increased levels of phosphorylated, insoluble α-synuclein pathology following treatment with α-synuclein preformed fibrils (PFFs)." },
+    { pmid := 36768321, year := 2023, kind := .mechanistic, polarity := .supports, note := "In addition to this work, we also demonstrated in a recently characterized new C. elegans model for PD (erals1), which is engineered to express human α-synuclein, that the loss of function of Ife-2, the worm ortholog of ITPKB increases the formation of α-synuclein inclusions in the dendrites of adult animals [23]." }
+  ]
+
+def gene_CD38_neuroinflammation : Statement where
+  id := "gene_CD38_neuroinflammation"
+  text := "CD38 raises neuroinflammation"
+  claim := .effect g_cd38 .pos (.process neuroinflammation)
+  evidence := [
+    { pmid := 40543993, year := 2025, kind := .mechanistic, polarity := .supports, note := "Notably, treatment with the selective CD38 inhibitor 78c (10 mg/kg, twice daily for 1 month) effectively mitigated these effects, reducing white matter damage, improving CBF, enhancing the expression of CEC tight junction proteins, and decreasing neuroinflammation and BBB disruption." },
+    { pmid := 41892278, year := 2026, kind := .review, polarity := .supports, note := "CD38 inhibition reverses NAD+ loss, suppresses inflammatory responses, and impedes monocyte recruitment, thereby alleviating CNS inflammation [150]." },
+    { pmid := 42614928, year := 2026, kind := .mechanistic, polarity := .supports, note := "Treatment with an anti-CD38 antibody in 5xFAD mice restored T cell glucose metabolism and mitochondrial mass, improved metabolic fitness and cognitive performance, and attenuated local neuroinflammation by dampening IL-1β-dependent TH17 pathogenic immunity." },
+    { pmid := 42996606, year := 2026, kind := .mechanistic, polarity := .supports, note := "In mouse models of multiple sclerosis, CD38 KO improved outcomes and reduced neuroinflammation in experimental autoimmune encephalomyelitis and a model of demyelination, respectively (Herrmann et al., 2016; Roboon et al., 2019)." },
+    { pmid := 43090433, year := 2026, kind := .mechanistic, polarity := .supports, note := "Likewise, pharmacologic inhibition of CD38 in APP/PS1 mice improved cerebral NAD+ metabolism, reduced amyloid pathology and neuroinflammation, and significantly improved cognitive performance." }
   ]
 
 end BioLean.Stress.Parkinsons

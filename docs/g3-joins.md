@@ -2960,6 +2960,102 @@ Rerun (cached, so free):
         --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.17f"
 
+## G3.17s: Parkinson's, the 21 unjoined genes
+
+**Why each is short (2026-12-14, before any search).** Genes were Parkinson's lowest share, 18 of 39 (46.2 percent;
+D12's Open Targets list at 0.7). Steps (35 of 38) and treatments (18 of 27) are higher, so genes decide whether the
+first large disease can reach 90 percent (36 of 39). "Placed" means a curated (non-IEA) human GO process annotation
+reaches a step (`gene_steps.tsv`, G3.17); the GO processes listed are each gene's curated ones.
+
+| gene | Open Targets score | why short | detail |
+|---|---:|---|---|
+| LRRK2 | 0.93 | placed (step 13), 1 sound paper | G3.8 link, 4 quotes from a small early search, checked by Haiku only |
+| FBXO7 | 0.88 | placed (step 5), 1 for, 1 against | G3.8 link, 3 quotes, Haiku only |
+| VPS13C | 0.82 | placed (step 13), 1 sound paper | G3.8 link, 5 quotes, Haiku only |
+| MAPT | 0.72 | placed by hand (step 1), 1 sound paper | G3.8 link, 6 quotes, Haiku only; GO places it on steps 4, 5, 8, 9, 13, 25 |
+| GAK | 0.76 | placed (step 28), no sound quote | 48 papers and 3 hand seeds (G3.17p, q): its papers say clathrin-mediated endocytosis in general, not at the synapse (G3.17r) |
+| HIP1R | 0.81 | dropped (G3.17q) | its one placement and one paper are BAK-dependent death in 293T cells |
+| BST1 | 0.84 | dropped (G3.17f) | one TAS on superoxide metabolism; curated processes are neutrophil and B-cell work |
+| NR4A2 | 0.77 | no step placement | dopaminergic neuron differentiation (IBA, ISS), negative regulation of apoptotic signalling (IMP); Nurr1 keeps adult midbrain dopamine neurons, so step 1 is credible |
+| TMEM175 | 0.88 | no step placement | lysosomal lumen pH elevation (IDA), K+ and H+ transport; step 13's GO terms do not include lysosomal pH, so step 13 is credible by hand |
+| CTSB | 0.74 | no step placement | proteolysis, protein catabolic process; a lysosomal protease that degrades alpha-synuclein fibrils, so step 13 is credible |
+| ITPKB | 0.82 | no step placement | inositol trisphosphate metabolism (IDA), cellular response to calcium; its loss raises ER-to-mitochondria calcium and alpha-synuclein aggregation, so step 4 is credible |
+| CD38 | 0.73 | no step placement | T and B cell activation (IMP, IDA); GO-CAM near step 7 only; CD38 knockout damps microglial activation, so step 8 is credible but weaker |
+| TMEM163 | 0.76 | no step placement | zinc export (IDA), myelination (IMP); no step on zinc |
+| PACRG | 0.85 | no step placement | one TAS (response to unfolded protein); it shares PRKN's promoter, so its score likely rides on PRKN |
+| DDOST | 0.92 | no step placement | N-linked glycosylation; only a broad term reaches a step; it sits next to PINK1 on 1p36 |
+| SLC2A13 | 0.75 | no step placement | myo-inositol transport; next to LRRK2 on 12q12, likely the same signal |
+| FLG, HRNR | 0.73, 0.71 | no step placement | skin barrier (cornification); no brain role known |
+| SIPA1L2, IGSF9B | 0.76, 0.77 | no step placement | no curated process |
+| ENSG00000288636 | 0.84 | no step placement | no gene symbol, no protein |
+
+None of the 21 is contested (GPNMB, the one contested gene link, joins).
+
+**Step out (rule 4).** No import places any of the 15 unplaced genes on a step.
+- *Reactome and GO-CAM*: G3.17k's `gene_routes.tsv` already ran both for Parkinson's: neither reaches a step for any
+  of the 15 (CD38 only lands near step 7 by a GO-CAM model).
+- *SIGNOR*: its Parkinson's pathway (SIGNOR-PD, 35 relations, fetched 2026-12-14) names none of the 15; its one
+  unjoined gene is LRRK2 (on AKT1 and on SNCA serine 129), not on LRRK2's step.
+- *Curated GO*: as in the table; the credible steps come from what the proteins are known to do, not from GO.
+- *One new step?* No. The 5 credible genes fit steps the model has (1, 4, 8, 13). The other 9 have no
+  Parkinson's mechanism to model: 3 sit next to a joined gene at their locus (PACRG by PRKN, DDOST by PINK1,
+  SLC2A13 by LRRK2), and the rest are skin genes, a zinc exporter or have no known function.
+
+**So the ceiling is about 28 of 39 (71.8 percent), not 90.** 18 joined, the 4 G3.8 links, GAK and the 5 credible
+new links make 28. Reaching 36 of 39 would need 8 of the other 11 (the 9 above and the 2 dropped), which have no
+Parkinson's mechanism. Under D12's Open Targets list at 0.7, Parkinson's cannot reach 90 percent on genes; that is a
+decision for Dan (a higher cut, Open Targets' locus-to-gene score, or one gene per locus).
+
+**The batch: 9 genes, genes 18 to 26 of 39 (46.2 to 66.7 percent).** Parkinson's lowest share moves 46.2 to 46.6
+percent, now set by symptoms (27 of 58). Steps (35 of 38) and treatments (18 of 27) are unchanged.
+
+- *Which 9.* The 4 G3.8 links (LRRK2, FBXO7, VPS13C, MAPT), searched little and checked by Haiku only, and the 5
+  credible unplaced genes, placed by hand with one decision row each (`gene_link_decisions.tsv`; entities in
+  `JoinEntities.lean`): NR4A2 lowers dopaminergic neuron loss (step 1), TMEM175 and CTSB raise autophagy-lysosome
+  function (step 13), ITPKB lowers alpha-synuclein aggregation (step 4), CD38 raises neuroinflammation (step 8). Each
+  meaning says what counts as the step (for CTSB, its protease activity alone does not).
+- *Search (2026-12-14), pending route as G3.17p:* Haiku 5.5 subagents wrote the queries, read up to 48 papers a link
+  (`--keep-earlier`) and checked the quotes (4 rounds; Europe PMC answered 502 and 503 for long stretches, so rounds
+  were slow, not lost). 30 to 47 papers a link, 108 quotes, Haiku called 52 sound. **Opus 5.5 checked all 108** (18
+  of the old quotes first, then 90): 58 sound (56 for, 2 against). Every Opus-sound quote was then read by hand for the
+  gene (or its protein) and the step; none was turned down.
+
+| gene | papers for | against | the quotes, in short |
+|---|---:|---:|---|
+| **LRRK2** | 8 | 0 | mutant MEFs and R1441G knock-in cells: lower lysosomal degradation and CMA (30983487); LRRK2 inhibition improves lysosomal function (40899651); a review of G2019S neurons with less acidic lysosomes and lower autophagic flux (32523507); 4 more reviews |
+| **FBXO7** | 5 | 1 | mutations lower membrane potential and raise ROS (40189860, a citing sentence); a review: mutant FBXO7 aggregates and impairs mitochondrial function in SK-N-SH cells (42088060); 3 more papers. Against: knockdown keeps membrane potential in high-glucose kidney HK-2 cells (42471341) |
+| **MAPT** | 2 | 0 | AD-tau injected into macaques causes nigral TH neuron loss (40221462); P301S tau mice lose substantia nigra neurons (42929880, a citing sentence) |
+| **NR4A2** | 5 | 0 | Nurr1 overexpression rescues alpha-synuclein-driven loss (25815475); reviews: Nurr1 conditional knockout mice lose dopaminergic neurons (36555826), Nurr1 is needed for their survival (40353414, 41955024, 20012068) |
+| **TMEM175** | 8 | 1 | deficiency destabilises lysosomal pH and impairs autophagosome clearance (28193887); restoring TMEM175 rescues lysosomal clearance of alpha-synuclein in patient cells (42969231); knockout blocks autophagosome-lysosome fusion (42728995). Against: selective inhibitors raise lysosomal degradative activity (42958598, the same review also supports) |
+| **CTSB** | 2 | 0 | cathepsin B inhibition impairs autophagy and lowers GCase activity; CTSB knockdown impairs fibril degradation (39587654); deficiency gives abnormal lysosomal function (42797720, a general sentence) |
+| **ITPKB** | 2 | 0 | knockdown or inhibition raises insoluble phospho-alpha-synuclein in primary neurons, "a negative regulator of α-synuclein aggregation" (33443159); loss of lfe-2, the worm ITPKB, raises inclusions (36768321; the quote spells it "Ife-2") |
+| **CD38** | 5 | 0 | inhibition or knockout lowers neuroinflammation in white matter injury (40543993), MS models (42996606), 5xFAD and APP/PS1 mice (42614928, 43090433) and CNS inflammation (41892278) |
+| VPS13C | 1 | 0 | VPS13C is indispensable for ER-to-lysosome lipid transfer that preserves lysosome integrity (42393076), as before; still short |
+
+- **Cautions.** CD38's 5 papers are about stroke, MS and Alzheimer's models, none Parkinson's; the meaning allows
+  neuroinflammation in general. One CD38 quote (42614928-05) names meningeal TH17 immunity and cortical IL-1β, not
+  neuroinflammation; its paper counts by its other quote. MAPT's link reads tau pathology as the gene's product, as
+  G3.8 set it. About half of the 38 supporting papers are reviews; the rest are cell and animal work. No person has checked the marks.
+- **GAK (G3.17r), folded in as a check only.** The primary source of the citing sentence is Egawa 2022 (PMID
+  35883152): the GAK inhibitor SGC-GAK-1 cuts neurite length and synapse number in cultured neurons. That is synapse
+  formation, which the link's meaning does not count as the synaptic vesicle cycle, so GAK stays short.
+- **Chains:** unchanged (the render reproduces main's `Chains.lean`).
+
+Rerun (cached, so free):
+
+    L=data/evidence/parkinsons_join_links.json; D=data/evidence/parkinsons/joins
+    IDS=G-LRRK2,G-FBXO7,G-VPS13C,G-MAPT,G-NR4A2,G-TMEM175,G-CTSB,G-ITPKB,G-CD38
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model haiku --checker-model haiku \
+        --rejected $D/rejected.tsv --pending FILE --lean BioLean/Stress/Parkinsons/JoinStatements.lean \
+        --max-papers 48 --ids $IDS --link-workers 3 --keep-earlier                     # rounds until 0 pending
+    awk -F'\t' 'NR==1 || $2 ~ /^G-(LRRK2|FBXO7|VPS13C|MAPT|NR4A2|TMEM175|CTSB|ITPKB|CD38)$/' $D/marks.tsv > QUOTES
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes QUOTES --ids $IDS \
+        --out OUT --checker-model opus --pending FILE
+    # OUT/marks.tsv's rows replace the 9 links' rows in $D-opus/marks.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
+    # then render_joins.py as in "G3.17f" and render_step_chains.py as in "G3.16a, b"
+
 ## G3.15b: Fabry disease, signed and searched
 
 **Symptoms 0 to 12 of 67 (17.9 percent), steps 0 to 14 of 18 (77.8 percent). Gene (GLA, 0 of 1) and treatments (0
