@@ -12,6 +12,17 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   symptoms. The neurological placements found papers naming the sign but no sentence saying what causes it.
   `docs/g3-joins.md`, "G3.15p".
 
+## 2026-12-14 (PR 161, G3.15m: achondroplasia's growth trunk and the Haiku turn-downs)
+
+- **Achondroplasia's lowest share 12.7 to 22.2 percent (symptoms 8 to 14 of 63); steps 5 to 9 of 11.**
+- **Haiku's "no" is not a verdict.** Opus rechecked all 146 quotes: it calls 28 of Haiku's 96 turn-downs sound (and 37
+  of its 50 yeses). The turn-downs alone join conductive hearing loss and depressed nasal bridge.
+- **The FGFR3 trunk reaches the symptoms.** An Opus rerun of chondrocyte dysregulation to impaired ossification found
+  4 sound papers, so G380R now chains to every symptom below; steps 1 to 4 join.
+- **Four hand links from impaired ossification** (to rhizomelia, limb undergrowth, trident hand, brachydactyly), as
+  G3.16e's pontine link: papers name impaired ossification as the cause, one step above DisMech's reduced growth. All
+  rest on reviews. `docs/g3-joins.md`, "G3.15m".
+
 ## 2026-12-14 (G1.13r, p: textbook actin, the somatic motor neurone)
 
 - **G1 97.7 to 98.0 percent (294 to 295 of 301): 3.6.2.1-1 is whole again.** Its F1 now gives the somatic case
