@@ -13,7 +13,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   rhizomelia or the hand signs as results of reduced bone elongation: they name impaired endochondral ossification,
   one step upstream. Step 11 has no DisMech link, so 10 of 11 steps is the ceiling. `docs/g3-joins.md`, "G3.15b:
   achondroplasia".
-## 2026-12-14 (PR NNN, G2.17e batch 7: 16 more cells pinned, B-cell splits called, fraction E phrase search)
+## 2026-12-14 (PR 165, G2.17e batch 7: 16 more cells pinned, B-cell splits called, fraction E phrase search)
 
 - **Cells share 188 to 189 of 576 (32.6 to 32.8 percent; 156 to 157 without mouse evidence); G2 moves with it.**
   Bm4 B cell (germinal-centre centrocyte) gains isotype switching from 2 human tonsil papers (PMIDs 8624814,
