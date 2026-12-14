@@ -48,3 +48,12 @@ def test_add_seeds_appends_new_papers_once():
     assert ssp.add_seeds(data, {"a": ["1", "2"], "b": ["3"]}) == 2
     assert data["links"] == [{"id": "a", "seed_pmids": ["1", "2"]}, {"id": "b", "seed_pmids": ["3"]}]
     assert ssp.add_seeds(data, {"a": ["2"]}) == 0
+
+
+def test_hand_symptom_links_finds_the_symptom_by_its_lean_target():
+    written = [
+        {"id": "a__p_x", "hand": True, "lean": {"claim": ".effect s_a .pos (.phenotype p_x)"}},
+        {"id": "a__p_y", "lean": {"claim": ".effect s_a .pos (.phenotype p_y)"}},  # not a hand link
+        {"id": "a__s_b", "hand": True, "lean": {"claim": ".effect s_a .pos (.phenotype s_b)"}},  # a step
+    ]
+    assert ssp.hand_symptom_links(written, {"p_x": "HP:1", "p_y": "HP:2"}) == [("HP:1", "a__p_x")]

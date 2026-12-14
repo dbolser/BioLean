@@ -289,4 +289,46 @@ def st_impairedEndochondralOssificationAndChondrodysplasia_brachydactyly : State
     { pmid := 41036481, year := 2025, kind := .review, polarity := .supports, note := "Genetic mutations underlie brachydactyly, with distinct phenotypes arising from disruptions in endochondral bone formation or skeletal patterning." }
   ]
 
+def st_impairedEndochondralOssificationAndChondrodysplasia_macrocephaly : Statement where
+  id := "st_impairedEndochondralOssificationAndChondrodysplasia_macrocephaly"
+  text := "impaired endochondral ossification and chondrodysplasia raises macrocephaly"
+  claim := .effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_macrocephaly)
+  evidence := [
+    { pmid := 10587515, year := 1999, kind := .mechanistic, polarity := .supports, note := "The resulting mutant mice exhibited macrocephaly and shortened limbs due to retarded endochondral bone growth and premature closure of cranial base synchondroses." },
+    { pmid := 42232456, year := 2026, kind := .observational, polarity := .supports, note := "Clinical features include disproportionate short stature, macrocephaly, limb shortening, saddle nose deformity, and trident hand, all attributable to defective endochondral ossification.[2,7]" },
+    { pmid := 42306228, year := 2026, kind := .review, polarity := .supports, note := "Hyperactivation of MAPK/ERK signaling induces cell cycle arrest and premature differentiation of growth plate chondrocytes, thereby impairing endochondral ossification. Experimental models with constitutive activation of MAPK/ERK signaling in chondrocytes closely recapitulate the ACH phenotype, underscoring the central role of this pathway in growth plate failure [8-10]. Clinically, this manifests as shortened long bones with rhizomelic limb disproportion, macrocephaly with frontal bossing, and narrowing of the skull base and spinal canal [2]." }
+  ]
+
+def st_impairedEndochondralOssificationAndChondrodysplasia_frontalBossing : Statement where
+  id := "st_impairedEndochondralOssificationAndChondrodysplasia_frontalBossing"
+  text := "impaired endochondral ossification and chondrodysplasia raises frontal bossing"
+  claim := .effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_frontalBossing)
+  evidence := [
+    { pmid := 42306228, year := 2026, kind := .review, polarity := .supports, note := "Hyperactivation of MAPK/ERK signaling induces cell cycle arrest and premature differentiation of growth plate chondrocytes, thereby impairing endochondral ossification. Experimental models with constitutive activation of MAPK/ERK signaling in chondrocytes closely recapitulate the ACH phenotype, underscoring the central role of this pathway in growth plate failure [8-10]. Clinically, this manifests as shortened long bones with rhizomelic limb disproportion, macrocephaly with frontal bossing, and narrowing of the skull base and spinal canal [2]." }
+  ]
+
+-- st_impairedEndochondralOssificationAndChondrodysplasia_parietalBossing: no sound quote, no statement.
+
+def st_impairedEndochondralOssificationAndChondrodysplasia_thoracolumbarKyphosis : Statement where
+  id := "st_impairedEndochondralOssificationAndChondrodysplasia_thoracolumbarKyphosis"
+  text := "impaired endochondral ossification and chondrodysplasia raises thoracolumbar kyphosis"
+  claim := .effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_thoracolumbarKyphosis)
+  evidence := [
+    { pmid := 41783511, year := 2026, kind := .observational, polarity := .supports, note := "Achondroplasia is a skeletal dysplasia condition caused by reduced endochondral ossification resulting in disproportionate short stature and skeletal deformities, including thoracolumbar kyphosis (TLK) and spinal stenosis." }
+  ]
+
+-- st_impairedEndochondralOssificationAndChondrodysplasia_lumbarHyperlordosis: no sound quote, no statement.
+
+-- st_cranialBaseAndVertebralSynchondrosisDysplasia_antevertedNares: no sound quote, no statement.
+
+-- st_cranialBaseAndVertebralSynchondrosisDysplasia_floppyInfant: no sound quote, no statement.
+
+def st_impairedEndochondralOssificationAndChondrodysplasia_antevertedNares : Statement where
+  id := "st_impairedEndochondralOssificationAndChondrodysplasia_antevertedNares"
+  text := "impaired endochondral ossification and chondrodysplasia raises anteverted nares"
+  claim := .effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_antevertedNares)
+  evidence := [
+    { pmid := 41340868, year := 2025, kind := .observational, polarity := .supports, note := "Achondroplasia is characterized clinically by midface hypoplasia caused by an underdeveloped cranial base due to inhibition of endochondral ossification. This causes a retruded midface appearance, which can contribute to dental malocclusion and sleep apnea in 56% of people with achondroplasia.6 The underdeveloped cartilaginous bones of the midface also result in a concave nasal bridge and a short anteverted nose." }
+  ]
+
 end BioLean.Diseases.Achondroplasia
