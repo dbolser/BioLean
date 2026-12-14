@@ -2,6 +2,36 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-14 (G3.15g: Gaucher disease, the enzyme replacement drugs)
+
+- **Gaucher treatments 2 to 4 of 5 (40 to 80 percent): imiglucerase and velaglucerase alfa join; taliglucerase alfa
+  does not.** Lowest share stays 4.8 percent, set by symptoms (7 of 147). The meanings were widened as Fabry's (G3.15h):
+  a quote may show the drug raising glucocerebrosidase activity or lowering its substrate (glucosylceramide,
+  glucosylsphingosine) or Gaucher cell storage; a description of the product still does not count.
+- **Substrate read-outs carried velaglucerase; an activity measure carried imiglucerase.** Velaglucerase: lyso-Gb1
+  falls on treatment (2 papers). Imiglucerase: monocyte glucocerebrosidase activity up 1.4-fold (p = 0.04), and an
+  introduction saying the therapy breaks down stored glucosylceramide.
+- **One rule for and against.** Opus kept two quotes whose kind it turned down elsewhere (a fall that never names what
+  fell; an in-vitro comparison of products); both were rejected by hand. No quote refutes any of the three drugs.
+- **Taliglucerase's papers describe the product, not its effect.** 22 papers (5 seeded by hand) give carrot-cell
+  production, comparisons with imiglucerase and clinical outcomes; the preclinical paper names it only as prGCD.
+  Details in `docs/g3-joins.md`, "G3.15g".
+
+## 2026-12-13 (G3.15h: Fabry disease, genes and treatments)
+
+- **Fabry disease lowest share 0 to 17.9 percent, now set by symptoms (12 of 67).** GLA (gene 1 of 1) and all 4 drugs
+  (treatments 4 of 4) join on step 1, alpha-galactosidase A deficiency, each with at least 1 sound paper. No sound
+  quote against any link.
+- **Gb3 clearance is how enzyme replacement shows its activity in the literature.** Gaucher's enzyme replacements found
+  no sound quote because their meaning asked for the enzyme's activity (G3.15g). Fabry's meanings also accept Gb3 or
+  lyso-Gb3 falling on the drug, and all 3 enzyme replacements join on such quotes (2, 2 and 1 papers). Product
+  statements ("intended to replace deficient endogenous alpha-galactosidase A") were still turned down. The same
+  widening should work for Gaucher (G3.15g).
+- **Opus rechecked every found quote, not only Haiku's sound ones**, and kept 19 of 32 (Haiku: 14). GLA went from 1 to
+  5 papers on Opus's read (4 after review: one quote never names GLA). One hand rejection kept the rule the same for and against: a single patient's course on
+  agalsidase alfa (lyso-Gb3 "remained elevated") was kept by Opus as a refutation, while the same patient's fall after
+  switching to agalsidase beta was turned down as a time order; both are now out. Details in `docs/g3-joins.md`,
+  "G3.15h".
 ## 2026-12-13 (G2.16f: lineage quotes by phrase search of full texts)
 
 - **Cells share 183 to 185 of 576 (31.8 to 32.1 percent; 152 to 154 without mouse evidence); G2 moves with it.** The 2

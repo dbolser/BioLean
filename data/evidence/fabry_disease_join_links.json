@@ -1,0 +1,115 @@
+{
+  "_about": "G3.15h: one link per Fabry disease checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (as G3.15e, f). The three enzyme replacement therapies (agalsidase alfa, agalsidase beta, pegunigalsidase alfa: recombinant alpha-galactosidase A) and the chaperone migalastat (ChEMBL: GLA stabiliser) all act on step 1, alpha-galactosidase A deficiency, the narrowest step their mechanism names: each lowers the deficiency. After G3.15f/G3.15g (enzyme replacement quotes describe the product, not its activity), the enzyme replacement meanings accept a quote that the drug replaces or restores alpha-galactosidase A activity or clears Gb3 or lyso-Gb3; migalastat's accepts its own mechanism (binding and stabilising amenable variants, raising their activity). GLA from curated GO (gene_steps.py links). Small disease: 1 sound paper a link.",
+  "context": "Fabry disease",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.FabryDisease.JoinEntities"
+    ],
+    "namespace": "BioLean.Diseases.FabryDisease"
+  },
+  "links": [
+    {
+      "id": "T-agalsidase-alfa",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2108214",
+      "item_label": "AGALSIDASE ALFA",
+      "dismech_step": "1",
+      "drug_class": "enzyme replacement therapy (recombinant alpha-galactosidase A)",
+      "chembl_mechanism": "Alpha-galactosidase A replacement (enzyme)",
+      "agent": "Agalsidase alfa",
+      "effect": "lowers",
+      "target": "Alpha-galactosidase A deficiency (step 1)",
+      "meaning": "Agalsidase alfa is a recombinant human alpha-galactosidase A made in a human cell line given as enzyme replacement therapy: it is taken up by cells (through mannose-6-phosphate receptors) and delivered to lysosomes, where it hydrolyses the terminal alpha-galactose of globotriaosylceramide (Gb3), so it lowers the alpha-galactosidase A deficiency that GLA variants cause. The quote itself must name agalsidase alfa (or Replagal) and say that it replaces, supplies, restores or raises alpha-galactosidase A (alpha-Gal A, GLA) enzyme activity (in plasma, leukocytes, cells or tissue), or that it is taken up into cells or lysosomes as active enzyme, or that it clears, lowers or reduces globotriaosylceramide (Gb3, GL-3) or globotriaosylsphingosine (lyso-Gb3) in plasma, urine, cells or tissue (Gb3 clearance is the enzyme's activity read out on its substrate). A quote that only describes what the product is or how it is made, or that only gives renal function (eGFR), proteinuria, cardiac mass, pain scores, dosing, infusion reactions or anti-drug antibodies, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_agalsidaseAlfa_alphaGalactosidaseADeficiency",
+        "text": "agalsidase alfa lowers alpha-galactosidase A deficiency",
+        "claim": ".effect agalsidaseAlfa .neg (.phenotype s_alphaGalactosidaseADeficiency)"
+      }
+    },
+    {
+      "id": "T-agalsidase-beta",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2108888",
+      "item_label": "AGALSIDASE BETA",
+      "dismech_step": "1",
+      "drug_class": "enzyme replacement therapy (recombinant alpha-galactosidase A)",
+      "chembl_mechanism": "Alpha-galactosidase A replacement (enzyme)",
+      "agent": "Agalsidase beta",
+      "effect": "lowers",
+      "target": "Alpha-galactosidase A deficiency (step 1)",
+      "meaning": "Agalsidase beta is a recombinant human alpha-galactosidase A made in Chinese hamster ovary cells given as enzyme replacement therapy: it is taken up by cells (through mannose-6-phosphate receptors) and delivered to lysosomes, where it hydrolyses the terminal alpha-galactose of globotriaosylceramide (Gb3), so it lowers the alpha-galactosidase A deficiency that GLA variants cause. The quote itself must name agalsidase beta (or Fabrazyme) and say that it replaces, supplies, restores or raises alpha-galactosidase A (alpha-Gal A, GLA) enzyme activity (in plasma, leukocytes, cells or tissue), or that it is taken up into cells or lysosomes as active enzyme, or that it clears, lowers or reduces globotriaosylceramide (Gb3, GL-3) or globotriaosylsphingosine (lyso-Gb3) in plasma, urine, cells or tissue (Gb3 clearance is the enzyme's activity read out on its substrate). A quote that only describes what the product is or how it is made, or that only gives renal function (eGFR), proteinuria, cardiac mass, pain scores, dosing, infusion reactions or anti-drug antibodies, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_agalsidaseBeta_alphaGalactosidaseADeficiency",
+        "text": "agalsidase beta lowers alpha-galactosidase A deficiency",
+        "claim": ".effect agalsidaseBeta .neg (.phenotype s_alphaGalactosidaseADeficiency)"
+      }
+    },
+    {
+      "id": "T-pegunigalsidase-alfa",
+      "checklist": "treatments",
+      "item_id": "CHEMBL4297801",
+      "item_label": "PEGUNIGALSIDASE ALFA",
+      "dismech_step": "1",
+      "drug_class": "enzyme replacement therapy (PEGylated recombinant alpha-galactosidase A)",
+      "chembl_mechanism": "Alpha-galactosidase A replacement (enzyme)",
+      "agent": "Pegunigalsidase alfa",
+      "effect": "lowers",
+      "target": "Alpha-galactosidase A deficiency (step 1)",
+      "meaning": "Pegunigalsidase alfa is a recombinant human alpha-galactosidase A (PEGylated and cross-linked, made in plant cells, with a longer half-life) given as enzyme replacement therapy: it is taken up by cells (through mannose-6-phosphate receptors) and delivered to lysosomes, where it hydrolyses the terminal alpha-galactose of globotriaosylceramide (Gb3), so it lowers the alpha-galactosidase A deficiency that GLA variants cause. The quote itself must name pegunigalsidase alfa (or Elfabrio or PRX-102) and say that it replaces, supplies, restores or raises alpha-galactosidase A (alpha-Gal A, GLA) enzyme activity (in plasma, leukocytes, cells or tissue), or that it is taken up into cells or lysosomes as active enzyme, or that it clears, lowers or reduces globotriaosylceramide (Gb3, GL-3) or globotriaosylsphingosine (lyso-Gb3) in plasma, urine, cells or tissue (Gb3 clearance is the enzyme's activity read out on its substrate). A quote that only describes what the product is or how it is made, or that only gives renal function (eGFR), proteinuria, cardiac mass, pain scores, dosing, infusion reactions or anti-drug antibodies, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_pegunigalsidaseAlfa_alphaGalactosidaseADeficiency",
+        "text": "pegunigalsidase alfa lowers alpha-galactosidase A deficiency",
+        "claim": ".effect pegunigalsidaseAlfa .neg (.phenotype s_alphaGalactosidaseADeficiency)"
+      }
+    },
+    {
+      "id": "T-migalastat",
+      "checklist": "treatments",
+      "item_id": "CHEMBL110458",
+      "item_label": "MIGALASTAT",
+      "dismech_step": "1",
+      "drug_class": "pharmacological chaperone (iminosugar, galactose analogue)",
+      "chembl_mechanism": "Alpha-galactosidase A stabiliser",
+      "agent": "Migalastat",
+      "effect": "lowers",
+      "target": "Alpha-galactosidase A deficiency (step 1)",
+      "meaning": "Migalastat (1-deoxygalactonojirimycin, DGJ) is a pharmacological chaperone: it binds the active site of amenable misfolded alpha-galactosidase A variants in the endoplasmic reticulum, stabilises them so they escape ER-associated degradation and traffic to lysosomes, where it dissociates and the enzyme works, so it lowers the alpha-galactosidase A deficiency. The quote itself must name migalastat (or Galafold, DGJ, 1-deoxygalactonojirimycin or AT1001) and say that it binds, stabilises or chaperones alpha-galactosidase A (alpha-Gal A, GLA), or that it raises its activity, folding, trafficking or lysosomal levels (in cells, plasma, leukocytes or tissue, for amenable variants), or that it lowers globotriaosylceramide (Gb3, GL-3) or lyso-Gb3 by doing so. A quote that only gives which variants are amenable (without saying the drug raises their activity), renal function, cardiac mass, dosing or adverse events is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_migalastat_alphaGalactosidaseADeficiency",
+        "text": "migalastat lowers alpha-galactosidase A deficiency",
+        "claim": ".effect migalastat .neg (.phenotype s_alphaGalactosidaseADeficiency)"
+      }
+    },
+    {
+      "id": "G-GLA",
+      "checklist": "genes",
+      "item_id": "HGNC:4296",
+      "item_label": "GLA",
+      "dismech_step": "1",
+      "agent": "GLA (Alpha-galactosidase A)",
+      "effect": "lowers",
+      "target": "Alpha-galactosidase A deficiency (the step Alpha-galactosidase A deficiency)",
+      "meaning": "GLA (alpha-galactosidase A, alpha-Gal A): the lysosomal enzyme that removes the terminal alpha-galactose from globotriaosylceramide (Gb3, GL-3) and related glycosphingolipids; its normal product lowers the step 'alpha-galactosidase A deficiency'. The quote itself must name GLA or alpha-galactosidase A and say that the enzyme hydrolyses or degrades Gb3, lyso-Gb3 or glycosphingolipids with terminal alpha-galactose, or that GLA loss (knockout, knockdown, a loss-of-function variant) lowers alpha-galactosidase A activity or blocks the breakdown of Gb3 so that it accumulates, or that restoring GLA (gene transfer, overexpression) restores the activity or clears Gb3. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that only names a variant, its frequency or genetic association with Fabry disease, without the enzyme's activity or Gb3, is not the link.",
+      "basis": "GO places it on step 1 by glycosylceramide catabolic process (GO:0046477); glycosphingolipid catabolic process (GO:0046479) (IDA; IEA; IMP; ISS; TAS); sign from GO, flipped (the step reads as a dysfunction)",
+      "lean": {
+        "name": "gene_GLA_alphaGalactosidaseADeficiency",
+        "text": "GLA lowers alpha-galactosidase A deficiency",
+        "claim": ".effect g_gla .neg (.phenotype s_alphaGalactosidaseADeficiency)"
+      },
+      "seed_pmids": [
+        "8804427",
+        "10838196"
+      ],
+      "need": 1
+    }
+  ]
+}
