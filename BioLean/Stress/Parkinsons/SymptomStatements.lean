@@ -24,6 +24,7 @@ def circuit_dystonia : Statement where
   text := "basal ganglia circuit dysfunction raises dystonia"
   claim := .effect circuitDysfunction .pos (.phenotype dystonia)
   evidence := [
+    { pmid := 41004649, year := 2025, kind := .review, polarity := .supports, note := "Dystonia is likely mediated by central processing abnormalities in areas such as the basal ganglia, cerebellum, supplementary motor areas and sensorimotor cortex, leading to an abnormal balance between motor activation and inhibition, abnormal plasticity and sensorimotor dysfunction." },
     { pmid := 42581342, year := 2026, kind := .review, polarity := .supports, note := "Its primary pathophysiological cause is dysfunction of the basal ganglia, specifically in circuits that mediate inhibitory control of motor output, such as those involving the putamen, globus pallidus, and supplementary motor areas. When this regulatory system becomes disinhibited, aberrant firing patterns emerge, leading to excessive muscle contractions characteristic of dystonia." }
   ]
 
@@ -101,6 +102,7 @@ def circuit_monotonicSpeech : Statement where
   text := "basal ganglia circuit dysfunction raises monotonic speech"
   claim := .effect circuitDysfunction .pos (.phenotype monotonicSpeech)
   evidence := [
+    { pmid := 41682687, year := 2026, kind := .observational, polarity := .supports, note := "The speech disorder most often associated with PD is hypokinetic dysarthria, caused by basal ganglia dysfunction and affecting respiration, phonation, articulation, and prosody [7,8,9]. Typical features include reduced loudness, monopitch, imprecise consonants, and variable speech rate [7]." },
     { pmid := 43088368, year := 2026, kind := .review, polarity := .supports, note := "Dysarthria in patients with PD stems from the dysfunction of the basal ganglia, which results in abnormal muscle tone of the muscles related to articulation and phonation, making it impossible to precisely regulate sensorimotor function. In PD patients, it is manifested as weak articulation, abnormal prosody, reduced loudness, and a monotonic pitch [36]." }
   ]
 
@@ -189,7 +191,16 @@ def aggregation_hallucinations : Statement where
     { pmid := 42477717, year := 2026, kind := .observational, polarity := .supports, note := "However, pS129-aSyn pathology and LB density in the basal and cortical nucleus, and LB density in the PHA correlated positively with the presence of hallucinations (r ≥ 0.37, FDR-corrected p = 0.008 to p = 0.094)." }
   ]
 
--- aggregation_visualHallucination: no sound quote, no statement.
+def aggregation_visualHallucination : Statement where
+  id := "aggregation_visualHallucination"
+  text := "alpha-synuclein aggregation raises visual hallucination"
+  claim := .effect inclusionAssembly .pos (.phenotype visualHallucination)
+  evidence := [
+    { pmid := 20563819, year := 2010, kind := .review, polarity := .refutes, note := "Most studies failed to correlate Lewy body density with disease duration, early onset, different symptoms at onset, presence or absence of cognitive fluctuations, visual hallucinations, delusions, recurrent falls, severity of parkinsonism or cognitive decline [43–45, 94, 144]." },
+    { pmid := 42477717, year := 2026, kind := .observational, polarity := .supports, note := "Harding and colleagues also showed a positive association between LB density in the basal nucleus and the experience of visual hallucinations in PD patients [22]." },
+    { pmid := 42741404, year := 2026, kind := .observational, polarity := .supports, note := "Clinicopathological studies have revealed correlations between visual hallucinations and Lewy body pathology in neocortical and limbic regions of PD patients and the presence of Alzheimer's disease pathology further increased the risk of visual hallucinations in PD (Jacobson et al., 2014)." },
+    { pmid := 43136440, year := 2026, kind := .observational, polarity := .supports, note := "Component 3 showed a neuropsychiatric-Lewy Body profile, linking sleep disturbances and visual hallucinations with Lewy Body pathology and substantia nigra neuron loss." }
+  ]
 
 def aggregation_cognitiveImpairment : Statement where
   id := "aggregation_cognitiveImpairment"

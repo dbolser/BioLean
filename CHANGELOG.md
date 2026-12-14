@@ -2,6 +2,21 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-14 (G3.13g: Parkinson's, the symptom links still short)
+
+- **Parkinson's symptoms 27 to 30 of 58; lowest share 46.6 to 51.7 percent (symptoms set it).** Dystonia, monotonic
+  speech and visual hallucination join. Two of the three came from quotes already found for another link (a monopitch
+  sentence read for weak voice, a visual hallucination sentence read for hallucinations): check every found quote
+  against every link's symptom before searching.
+- **Visual hallucination is contested.** 3 papers report a correlation with Lewy pathology; a 2010 review says most
+  studies failed to correlate Lewy body density with visual hallucinations.
+- **Two meanings decided.** Levodopa improving "motor symptoms" is not dopa-responsive parkinsonism (a drug mechanism,
+  and a broader target). Nigral gliosis restates neuroinflammation unless a quote names the signal (cytokine,
+  microglial mediator) that produces it. Under both, an all-Opus search found nothing sound.
+- **The 8 left are narrow signs** (pill-rolling tremor, cogwheel rigidity, shuffling gait, mask-like facies, leg
+  dystonia, hypomimic face) or a syndrome plus a drug response. Pill-rolling tremor has 27 found quotes, all saying
+  rest tremor. More search will not close them; the is_a rule under Blocked on Dan would.
+
 ## 2026-12-14 (G2.18b batch 1: markers for the marker-only cells)
 
 - **Cells share 191 to 207 of 576 (33.2 to 35.9 percent; 159 to 172 without mouse).** 16 of 23 group-B cells

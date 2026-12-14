@@ -1569,6 +1569,84 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.13g: Parkinson's, the 11 symptom links still short after G3.13f and G3.16d
+
+**Symptoms 27 to 30 of 58 (46.6 to 51.7 percent): dystonia, monotonic speech and visual hallucination join.**
+Parkinson's lowest share 46.6 to 51.7 percent: G3.17s (landed first) raised genes to 26 of 39, so symptoms set it;
+steps 35 of 38 and treatments 18 of 27 are unchanged. G3.16d had already joined hallucinations and dysphagia, so 11 of G3.13f's 13 were left: 4 with 1
+paper (dystonia, hypomimic face, shuffling gait, monotonic speech) and 7 with none.
+
+**Cheapest first: quotes found on one link that name another's symptom.** A scan of every found quote in
+`data/evidence/` for the 11 symptoms' words gave two new rows (ids `-x0n` in `symptoms/marks.tsv`, Opus-checked with
+`check`, no search):
+- **Monotonic speech, 2nd paper:** 41682687 (read for weak voice): hypokinetic dysarthria "caused by basal ganglia
+  dysfunction", with "monopitch" among its typical features. Same shape as weak voice's accepted quote, so it
+  carries the same caution (the causal sentence is about the dysarthria, and the symptom is listed as a feature).
+- **Visual hallucination, 1st paper:** 42477717's Harding sentence ("a positive association between LB density in
+  the basal nucleus and the experience of visual hallucinations in PD patients"); the meaning accepts correlation.
+- **Against visual hallucination:** 20563819 (rejected on dementia because it says cognitive decline) also names
+  visual hallucinations: "Most studies failed to correlate Lewy body density with ... visual hallucinations". The
+  meaning accepts correlation for, so a failed correlation counts against (PR 141's one reading both ways). Opus and
+  this read both keep it. The link is contested.
+- Shuffling gait's candidate (42873566, rejected on parkinsonism) is already its one paper, so no gain there.
+
+**Two meaning decisions.**
+- **Dopa-responsive parkinsonism: "motor symptoms" that levodopa improves does not count** (42125157 stays out).
+  The meaning already says "a symptom's response to a drug alone is not the link"; "Levodopa improves motor
+  symptoms by restoring dopamine deficiency" is a drug's mechanism, and "motor symptoms" is broader than
+  parkinsonism (it covers dyskinesia, freezing, dysarthria), the D5 rule. The fresh search found 3 more papers of the
+  same kind (DAT binding against bradykinesia, rigidity or "cardinal motor features"); all are rejected by hand
+  (`symptoms/rejected.tsv`). A better shape than more search: the HPO term is parkinsonism plus a treatment
+  response, and the model already holds both (parkinsonism joined, levodopa joined). Counting it from those two
+  would be a rule change for Dan, not a link.
+- **Nigral gliosis is a restatement of neuroinflammation unless the quote names a signal.** Gliosis (reactive
+  astrocytes and microglia) is part of what "neuroinflammation" means, so a quote showing activated glia in the nigra
+  says the step, not the link. The meaning now asks for a named signal (microglial TNF-alpha, IL-1alpha, IL-1beta, C1q,
+  other cytokines, inflammasome, alpha-synuclein acting through microglia) that causes, drives or correlates with
+  nigral or midbrain gliosis, and says the restatement and gliosis from neuron loss alone are not the link. Opus
+  reread its 6 found quotes and 25 papers under it: 0 sound.
+
+**Fresh Opus search on what remained.** Pending route, Opus subagents only: searcher, extractor and checker all
+Opus (no Haiku stage, so no recheck), `--keep-earlier`, batch 4, the 10 links still short (monotonic speech had its 2
+papers from the scan). Most queries were cached from G3.13d's Opus runs, so the round was the reading: 118 Opus
+calls in 5 rounds, 26 subagents (each link 24 to 31 papers from Opus's queries; earlier runs read up to 52). Opus called sound: dystonia 41004649 (new), visual hallucination 42741404 and
+43136440 (new), pill-rolling tremor 42097154, dopa-responsive parkinsonism 3 papers. Read by hand against D5:
+- **Kept: dystonia 41004649** (a Parkinson's clinic review of running-induced dystonia): "Dystonia is likely mediated
+  by central processing abnormalities in areas such as the basal ganglia, cerebellum, supplementary motor areas and
+  sensorimotor cortex". Hedged, about dystonia in general (as its first paper, 42581342, on pain in PD), and the basal
+  ganglia are one of four sites named. It passes the meaning ("underlies", hedges allowed as for constipation), but it
+  is the weakest join here.
+- **Kept: visual hallucination 42741404** ("correlations between visual hallucinations and Lewy body pathology in
+  neocortical and limbic regions of PD patients") **and 43136440** (a conference abstract supplement: a component
+  "linking sleep disturbances and visual hallucinations with Lewy Body pathology"; its cohort is not named in the
+  quote). The link holds 3 papers for, 1 against: contested, at the bar.
+- **Rejected:** pill-rolling tremor 42097154 says "rest tremor" (the G3.13b and f rule); the 3 dopa-responsive papers
+  as above.
+- **Still short (8):** hypomimic face and shuffling gait 1 paper; mask-like facies, cogwheel rigidity, pill-rolling
+  tremor, dopa-responsive parkinsonism, nigral gliosis and leg dystonia 0 (leg dystonia: 25 papers reread by Opus, no quote).
+  Pill-rolling tremor now has 27 found quotes, every one saying rest or Parkinson tremor: the literature does not use
+  the HPO term in a causal sentence.
+
+**Other diseases.** `other_disease_quotes.py` covers the small diseases only. By hand: none of the 6 new quotes is
+about another disease. 41004649 and 42581342 (dystonia) are about dystonia in general, in papers on Parkinson's;
+42477717 is from a Lewy body disease paper but its sentence says PD patients; 43136440's cohort is unstated.
+
+**Read-outs (Parkinson's, on top of G3.17s).** 119 links (118), 110 at the bar (107), 67 established, 48 unsupported, 4
+contested (3); 18 with a sound quote against (17); 488 quotes (482), 76 human (72).
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    # the cross-link rows (ids -x0n) are in $P/symptoms/marks.tsv; their Opus check:
+    uv run python scripts/evidence/link_evidence.py check --links ${P}_symptom_links.json \
+        --ids S-monotonicSpeech,S-visualHallucination --quotes XQ.tsv --out OUT --checker-model opus --pending FILE
+    # monotonic speech's row then appended to $P/symptoms-opus/quotes.tsv and marks.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --keep-earlier --link-workers 6 --pending FILE \
+        --ids S-dystonia,S-hypomimicFace,S-shufflingGait,S-visualHallucination,S-maskLikeFacies,S-cogwheelRigidity,S-pillRollingTremor,S-dopaResponsiveParkinsonism,S-nigralGliosis,S-legDystonia
+    uv run python scripts/evidence/link_evidence.py review --links ${P}_symptom_links.json --out $P/symptoms \
+        --lean $M/SymptomStatements.lean --recheck $P/symptoms-opus --rejected $P/symptoms/rejected.tsv
+    # then render_joins.py for symptoms and render_step_chains.py as in "G3.16a, b"
+
 ## G3.13f: Parkinson's, Opus reads every found quote on the 17 symptom links still short
 
 **Symptoms 21 to 25 of 58 (36.2 to 43.1 percent): dementia, micrographia, weak voice and urinary urgency join.**
