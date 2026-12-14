@@ -2,6 +2,22 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-14 (G2.18a: candidate markers)
+
+- **A cell with no CL marker axiom and no HuBMAP row can now take a marker from a checked quote**, as G2.17h let
+  cells take a function: `data/immunology/cell_marker_candidates.tsv` pins a PR protein or HGNC gene per cell by
+  hand, stated as `cell expresses marker` only once Haiku and Opus pass a quote. The code ceiling (cells with any
+  marker route) is no longer fixed at 379: it is 379 plus the cells pinned (382 with the 3 seeded).
+- **Cells share 189 to 191 of 576 (32.8 to 33.2 percent; 157 to 159 without mouse)**: plasmacytoid dendritic cell
+  (CD123, 4 quotes, 3 human) and M2 macrophage (arginase-1, 7 quotes, 1 human). One search round on two cells: 22
+  quotes, 12 Haiku-sound, 11 kept by Opus (it turned down "Arginase 1-positive M2-like macrophages were detected" as
+  naming a marker-defined subset, not stating the type's marker).
+- **D9 in code: no candidate may be a marker of the cell's CL parent or child**, compared by human gene (so an HGNC
+  id, or a species form of a kin's PR term, counts), from CL, HuBMAP or another candidate row. One exception: the
+  cell's own CL definition names it. Plasmacytoid dendritic cell needs it (its three CL children carry CD123 and its
+  definition says "CD123-positive"). Group 3 innate lymphoid cell's RORC was refused: its human child has a HuBMAP
+  RORC row, and CL's definition says "RORgt", which is not a name PR gives RORC.
+
 ## 2026-12-14 (G3.15t: cited papers for unjoined symptoms)
 
 - **HPO and Orphanet cite a paper for 43 of 74 unjoined alpha-mannosidosis symptoms, 36 of 49 achondroplasia, 99 of
