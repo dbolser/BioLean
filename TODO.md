@@ -829,11 +829,12 @@ Any time:
 - **For Dan: does a sentence about another disease join a symptom? (G3.15s, D5)** Proposed D5 line: "The quote's
   sentence must be about this disease, a class of diseases that holds it, or the symptom in general; a sentence about
   one or more other named diseases does not join (judged by the sentence, not the paper). Such quotes are reported
-  beside the share." It would remove 11 of the 92 small-disease symptom joins: alpha-mannosidosis 18 to 9 of 92 (19.6
-  to 9.8 percent; macroglossia, atypical behaviour, dysostosis multiplex, hypotonia, frontal bossing, pneumonia,
-  scoliosis, skeletal dysplasia, craniofacial hyperostosis), adrenoleukodystrophy 2 to 1 of 92 (2.2 to 1.1;
-  hyperpigmentation of the skin) and Friedreich ataxia 3 to 2 of 57 (5.3 to 3.5; optic atrophy). Atypical HUS, Fabry,
-  Gaucher, achondroplasia, sickle cell and hemophilia A are unchanged. Judging by the paper instead would also cost
+  beside the share." It would now remove 10 small-disease symptom joins (11 when first counted): alpha-mannosidosis
+  18 to 9 of 92 (19.6 to 9.8 percent; macroglossia, atypical behaviour, dysostosis multiplex, hypotonia, frontal
+  bossing, pneumonia, scoliosis, skeletal dysplasia, craniofacial hyperostosis; G3.15u found no own-disease sentence
+  for any of them) and Friedreich ataxia 4 to 3 of 57 (7.0 to 5.3; optic atrophy). Adrenoleukodystrophy no longer
+  loses hyperpigmentation (PR 172 found general quotes); atypical HUS, Fabry, Gaucher (G3.15w), achondroplasia,
+  sickle cell and hemophilia A are unchanged. Judging by the paper instead would also cost
   atypical HUS 3 joins (to 76.2 percent) on sound general sentences, so not that. Recommendation: take the line; the
   alpha-mannosidosis quotes are about glycosaminoglycan storage, not its own (`docs/g3-joins.md`, "G3.15s").
 - **24 B-cell marker splits no paper names (G2.17e batch 7).** CL splits naive, IgG, unswitched and class-switched
