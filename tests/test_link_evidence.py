@@ -328,6 +328,32 @@ def test_kept_seed_quotes_still_settle_a_link(tmp_path: pathlib.Path) -> None:
     assert [r["id"] for r in le.read_tsv(tmp_path / "out" / "marks.tsv")] == ["X1-01", "X1-02"]
 
 
+def test_kept_full_text_seed_quote_still_settles_a_link(tmp_path: pathlib.Path) -> None:
+    """`--keep-earlier`: a kept quote from a seed paper's full text is found again, so it still settles the link
+    (G3.15m: the seed's full text was loaded only after the kept quotes were checked, so they read "not found")."""
+    quote = "In the knockout neurons, lysosome failure raised synuclein aggregation threefold"
+
+    def first(system: str, prompt: str) -> dict:
+        assert system != le.QUERY_SYSTEM
+        return {"quotes": [{"pmid": "111", "quote": quote, "stance": "support"}]}
+
+    def again(system: str, prompt: str) -> dict:
+        if system == le.QUERY_SYSTEM:
+            raise AssertionError("a link its kept full-text seed quote settles is not searched")
+        return {"quotes": []}
+
+    links, epmc = _seeded_links(tmp_path, ["111"]), le.EuropePMC(le.Cache(tmp_path / "cache"), FakeWeb())
+    data = json.loads(links.read_text())
+    data["links"][0]["need"] = 1
+    links.write_text(json.dumps(data))
+    c = FakeModel("checker", checker_answer)
+    le.cmd_run(args(tmp_path, links), FakeModel("searcher", first), c, epmc)
+    summary = le.cmd_run(args(tmp_path, links, keep_earlier=True), FakeModel("searcher", again), c, epmc,
+                         FakeModel("extractor", again))  # fmt: skip
+    assert summary["links"][0]["settled_by_seeds"] is True
+    assert [r["found_in"] for r in le.read_tsv(tmp_path / "out" / "marks.tsv")] == ["full text"]
+
+
 def test_seed_papers_short_of_the_bar_fall_back_to_the_search(tmp_path: pathlib.Path) -> None:
     """One sound seed paper: the search runs, skips the seed paper, and ids continue across both."""
     web = FakeWeb()
