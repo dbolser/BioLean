@@ -420,7 +420,8 @@
     "text": "neurodevelopmental and motor impairment raises atypical behavior",
     "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_atypicalBehavior)"
    },
-   "need": 1
+   "need": 1,
+   "query_filter": "(\"alpha-mannosidosis\" OR \"alpha mannosidosis\" OR \"α-mannosidosis\" OR MAN2B1)"
   },
   {
    "id": "neurodevelopmentalAndMotorImpairment__hallucinations",
@@ -482,7 +483,8 @@
     "text": "neurodevelopmental and motor impairment raises hypotonia",
     "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_infantileFormHypotonia)"
    },
-   "need": 1
+   "need": 1,
+   "query_filter": "(\"alpha-mannosidosis\" OR \"alpha mannosidosis\" OR \"α-mannosidosis\" OR MAN2B1)"
   },
   {
    "id": "neurodevelopmentalAndMotorImpairment__infantileFormShortAttentionSpan",
@@ -728,7 +730,8 @@
     "text": "innate immune response lowers pneumonia",
     "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormPneumonia)"
    },
-   "need": 1
+   "need": 1,
+   "query_filter": "(\"alpha-mannosidosis\" OR \"alpha mannosidosis\" OR \"α-mannosidosis\" OR MAN2B1)"
   },
   {
    "id": "immuneDeficiencyAndRecurrentInfections__infantileFormRecurrentInfections",
@@ -824,7 +827,8 @@
     "text": "skeletal and craniofacial storage manifestations raises skeletal dysplasia",
     "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_skeletalDysplasia)"
    },
-   "need": 1
+   "need": 1,
+   "query_filter": "(\"alpha-mannosidosis\" OR \"alpha mannosidosis\" OR \"α-mannosidosis\" OR MAN2B1)"
   },
   {
    "id": "skeletalAndCraniofacialStorageManifestations__scoliosis",
@@ -840,7 +844,8 @@
     "text": "skeletal and craniofacial storage manifestations raises scoliosis",
     "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_scoliosis)"
    },
-   "need": 1
+   "need": 1,
+   "query_filter": "(\"alpha-mannosidosis\" OR \"alpha mannosidosis\" OR \"α-mannosidosis\" OR MAN2B1)"
   },
   {
    "id": "skeletalAndCraniofacialStorageManifestations__macroglossia",
@@ -854,7 +859,8 @@
     "text": "skeletal and craniofacial storage manifestations raises macroglossia",
     "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_macroglossia)"
    },
-   "need": 1
+   "need": 1,
+   "query_filter": "(\"alpha-mannosidosis\" OR \"alpha mannosidosis\" OR \"α-mannosidosis\" OR MAN2B1)"
   },
   {
    "id": "skeletalAndCraniofacialStorageManifestations__narrowPalate",
@@ -1091,7 +1097,8 @@
     "text": "skeletal and craniofacial storage manifestations raises craniofacial hyperostosis",
     "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_craniofacialHyperostosis)"
    },
-   "need": 1
+   "need": 1,
+   "query_filter": "(\"alpha-mannosidosis\" OR \"alpha mannosidosis\" OR \"α-mannosidosis\" OR MAN2B1)"
   },
   {
    "id": "skeletalAndCraniofacialStorageManifestations__depressedNasalBridge",
@@ -1261,7 +1268,8 @@
     "text": "skeletal and craniofacial storage manifestations raises dysostosis multiplex",
     "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_infantileFormDysostosisMultiplex)"
    },
-   "need": 1
+   "need": 1,
+   "query_filter": "(\"alpha-mannosidosis\" OR \"alpha mannosidosis\" OR \"α-mannosidosis\" OR MAN2B1)"
   },
   {
    "id": "skeletalAndCraniofacialStorageManifestations__infantileFormFacialShapeDeformation",
