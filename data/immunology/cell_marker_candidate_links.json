@@ -305,6 +305,512 @@
    }
   },
   {
+   "id": "CL_0000043-marker",
+   "kind": "cell",
+   "agent": "mature basophil",
+   "effect": "marker",
+   "targets": [
+    "HDC",
+    "MS4A2"
+   ],
+   "need": 1,
+   "meaning": "A fully differentiated basophil, a granular leukocyte with an irregularly shaped, pale-staining nucleus that is partially constricted into two lobes, and with cytoplasm that contains coarse granules of variable size. Basophils contain vasoactive amines such as histamine and serotonin, which are released on appropriate stimulation. Also called: mature basophil leucocyte; mature basophil leukocyte.",
+   "seed_pmids": [
+    "18466030",
+    "19231594",
+    "20837449"
+   ],
+   "cell": "CL:0000043",
+   "objects": {
+    "HDC": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:4855"
+    },
+    "MS4A2": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7316"
+    }
+   }
+  },
+  {
+   "id": "CL_0000647-marker",
+   "kind": "cell",
+   "agent": "multinucleated giant cell",
+   "effect": "marker",
+   "targets": [
+    "DCSTAMP",
+    "CD68"
+   ],
+   "need": 1,
+   "meaning": "A phagocytic syncytial cell formed by the fusion of macrophages, occurs in chronic inflammatory responses to persistent microorganism such as M.tuberculosis, component of granulomas. Sometimes used to refer to megakaryocytes. Also called: foreign body giant cell; Langerhans giant cell; macrophage polykaryon; multinucleate giant cell; syncytial giant cell.",
+   "seed_pmids": [
+    "33348900"
+   ],
+   "cell": "CL:0000647",
+   "objects": {
+    "DCSTAMP": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:18549"
+    },
+    "CD68": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1693"
+    }
+   }
+  },
+  {
+   "id": "CL_0000777-marker",
+   "kind": "cell",
+   "agent": "mesangial phagocyte",
+   "effect": "marker",
+   "targets": [
+    "CD68",
+    "HLA-DRA"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage of the renal glomerular mesangium involved in the disposal and degradation of filtration residues, presentation of antigen to T cells and in tissue remodeling.",
+   "seed_pmids": [
+    "1600140",
+    "16146841"
+   ],
+   "cell": "CL:0000777",
+   "objects": {
+    "CD68": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1693"
+    },
+    "HLA-DRA": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:4947"
+    }
+   }
+  },
+  {
+   "id": "CL_0000862-marker",
+   "kind": "cell",
+   "agent": "suppressor macrophage",
+   "effect": "marker",
+   "targets": [
+    "CD274",
+    "IL10"
+   ],
+   "need": 1,
+   "meaning": "A macrophage that suppresses immune responses.",
+   "seed_pmids": [
+    "20402419"
+   ],
+   "cell": "CL:0000862",
+   "objects": {
+    "CD274": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:17635"
+    },
+    "IL10": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:5962"
+    }
+   }
+  },
+  {
+   "id": "CL_0000869-marker",
+   "kind": "cell",
+   "agent": "tonsillar macrophage",
+   "effect": "marker",
+   "targets": [
+    "CD68"
+   ],
+   "need": 1,
+   "meaning": "A gut-associated lymphoid tissue macrophage found in tonsils.",
+   "seed_pmids": [
+    "16048540"
+   ],
+   "cell": "CL:0000869",
+   "objects": {
+    "CD68": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1693"
+    }
+   }
+  },
+  {
+   "id": "CL_0000871-marker",
+   "kind": "cell",
+   "agent": "splenic macrophage",
+   "effect": "marker",
+   "targets": [
+    "VCAM1",
+    "HMOX1"
+   ],
+   "need": 1,
+   "meaning": "A secondary lymphoid organ macrophage found in the spleen.",
+   "seed_pmids": [
+    "15771589",
+    "16322748"
+   ],
+   "cell": "CL:0000871",
+   "objects": {
+    "VCAM1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:12663"
+    },
+    "HMOX1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:5013"
+    }
+   }
+  },
+  {
+   "id": "CL_0000879-marker",
+   "kind": "cell",
+   "agent": "meningeal macrophage",
+   "effect": "marker",
+   "targets": [
+    "MRC1"
+   ],
+   "need": 1,
+   "meaning": "A border associated macrophage that is part of a meninx. This macrophage type is elongated and amoeboid spindle-shaped with limited mobility. This macrophage is highly phagocytic, expresses scavenger receptors, has dynamic protrusions and extends its processes during inflammation. Also called: subdural leptomeningeal macrophage; subdural meningeal macrophage.",
+   "seed_pmids": [
+    "11591794",
+    "24078900",
+    "37232741"
+   ],
+   "cell": "CL:0000879",
+   "objects": {
+    "MRC1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7228"
+    }
+   }
+  },
+  {
+   "id": "CL_0000880-marker",
+   "kind": "cell",
+   "agent": "choroid plexus macrophage",
+   "effect": "marker",
+   "targets": [
+    "MRC1",
+    "CD163"
+   ],
+   "need": 1,
+   "meaning": "A border associated macrophage found at the interface between the blood and the cerebrospinal fluid in the brain. This central nervous system macrophage has a star-like shaped body and expresses scavenger receptors.",
+   "seed_pmids": [
+    "37232741",
+    "9550136"
+   ],
+   "cell": "CL:0000880",
+   "objects": {
+    "MRC1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7228"
+    },
+    "CD163": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1631"
+    }
+   }
+  },
+  {
+   "id": "CL_0000885-marker",
+   "kind": "cell",
+   "agent": "gut-associated lymphoid tissue macrophage",
+   "effect": "marker",
+   "targets": [
+    "CD163"
+   ],
+   "need": 1,
+   "meaning": "A mucosa-associated lymphoid tissue macrophage found in the mucosa-associated lymphoid tissues of the gut.",
+   "seed_pmids": [
+    "19906191"
+   ],
+   "cell": "CL:0000885",
+   "objects": {
+    "CD163": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1631"
+    }
+   }
+  },
+  {
+   "id": "CL_0000886-marker",
+   "kind": "cell",
+   "agent": "nasal and broncial associated lymphoid tissue macrophage",
+   "effect": "marker",
+   "targets": [
+    "CD68"
+   ],
+   "need": 1,
+   "meaning": "A mucosa-associated lymphoid tissue macrophage found in the nasal and bronchial mucosa-associated lymphoid tissues.",
+   "seed_pmids": [
+    "16048540"
+   ],
+   "cell": "CL:0000886",
+   "objects": {
+    "CD68": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1693"
+    }
+   }
+  },
+  {
+   "id": "CL_0000893-marker",
+   "kind": "cell",
+   "agent": "thymocyte",
+   "effect": "marker",
+   "targets": [
+    "DNTT",
+    "RAG2"
+   ],
+   "need": 1,
+   "meaning": "An immature T cell located in the thymus. Also called: thymic lymphocyte.",
+   "seed_pmids": [
+    "12415312"
+   ],
+   "cell": "CL:0000893",
+   "objects": {
+    "DNTT": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:2983"
+    },
+    "RAG2": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:9832"
+    }
+   }
+  },
+  {
+   "id": "CL_0000911-marker",
+   "kind": "cell",
+   "agent": "effector T cell",
+   "effect": "marker",
+   "targets": [
+    "KLRG1",
+    "CX3CR1"
+   ],
+   "need": 1,
+   "meaning": "A differentiated T cell with ability to traffic to peripheral tissues and is capable of mounting a specific immune response. Also called: effector T lymphocyte; effector T-cell; effector T-lymphocyte.",
+   "seed_pmids": [
+    "18395547"
+   ],
+   "cell": "CL:0000911",
+   "objects": {
+    "KLRG1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6380"
+    },
+    "CX3CR1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:2558"
+    }
+   }
+  },
+  {
+   "id": "CL_0000916-marker",
+   "kind": "cell",
+   "agent": "dendritic epidermal T cell",
+   "effect": "marker",
+   "targets": [
+    "THY1",
+    "ITGAE"
+   ],
+   "need": 1,
+   "meaning": "A mature gamma-delta T cell located in the epidermis that regulates wound healing. Also called: dendritic epidermal T lymphocyte; dendritic epidermal T-cell; dendritic epidermal T-lymphocyte; DETC.",
+   "seed_pmids": [
+    "11976459"
+   ],
+   "cell": "CL:0000916",
+   "objects": {
+    "THY1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11801"
+    },
+    "ITGAE": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6147"
+    }
+   }
+  },
+  {
+   "id": "CL_0000922-marker",
+   "kind": "cell",
+   "agent": "type II NK T cell",
+   "effect": "marker",
+   "targets": [
+    "ZBTB16"
+   ],
+   "need": 1,
+   "meaning": "An alpha-beta T cell expressing NK call markers that is CD1d restricted and expresses a diverse TCR repertoire. Type II NKT cells do not become activated by alpha-galactosylceramide when presented by CD1d. Also called: type II NK T lymphocyte; type II NK T-cell; type II NK T-lymphocyte; type II NKT cell.",
+   "seed_pmids": [
+    "15039760"
+   ],
+   "cell": "CL:0000922",
+   "objects": {
+    "ZBTB16": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:12930"
+    }
+   }
+  },
+  {
+   "id": "CL_0000943-marker",
+   "kind": "cell",
+   "agent": "Be1 Cell",
+   "effect": "marker",
+   "targets": [
+    "IFNG",
+    "TBX21"
+   ],
+   "need": 1,
+   "meaning": "A Be cell that facilitates development of T-helper 1 (Th1) phenotype in CD4-positive T cells, and secretes high levels of interleukin-2, tumor necrosis factor-alpha and interferon-gamma. Also called: B effector 1 cell.",
+   "seed_pmids": [
+    "11101868",
+    "20224569"
+   ],
+   "cell": "CL:0000943",
+   "objects": {
+    "IFNG": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:5438"
+    },
+    "TBX21": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11599"
+    }
+   }
+  },
+  {
+   "id": "CL_0000944-marker",
+   "kind": "cell",
+   "agent": "Be2 cell",
+   "effect": "marker",
+   "targets": [
+    "IL4",
+    "IL10"
+   ],
+   "need": 1,
+   "meaning": "A Be cell that facilitates development of T-helper 2 (Th2) phenotype T cells, and secretes high levels of interleukin-2, interleukin-10, interleukin-4, and interleukin-6. Also called: B effector 2 cell.",
+   "seed_pmids": [
+    "11101868",
+    "20224569"
+   ],
+   "cell": "CL:0000944",
+   "objects": {
+    "IL4": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6014"
+    },
+    "IL10": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:5962"
+    }
+   }
+  },
+  {
+   "id": "CL_0000957-marker",
+   "kind": "cell",
+   "agent": "large pre-B-II cell",
+   "effect": "marker",
+   "targets": [
+    "MKI67",
+    "IGHM"
+   ],
+   "need": 1,
+   "meaning": "A large pre-B-II cell is a pre-B-II cell that is proliferating and is Rag1-negative and Rag2-negative. Also called: large pre-BII cell.",
+   "seed_pmids": [
+    "16551251",
+    "18432934",
+    "9785673"
+   ],
+   "cell": "CL:0000957",
+   "objects": {
+    "MKI67": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7107"
+    },
+    "IGHM": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:5541"
+    }
+   }
+  },
+  {
+   "id": "CL_0002127-marker",
+   "kind": "cell",
+   "agent": "innate effector T cell",
+   "effect": "marker",
+   "targets": [
+    "ZBTB16",
+    "KLRB1"
+   ],
+   "need": 1,
+   "meaning": "A T cell with a receptor of limited diversity that is capable of immediate effector functions upon stimulation.",
+   "seed_pmids": [
+    "20581831"
+   ],
+   "cell": "CL:0002127",
+   "objects": {
+    "ZBTB16": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:12930"
+    },
+    "KLRB1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6373"
+    }
+   }
+  },
+  {
+   "id": "CL_0002629-marker",
+   "kind": "cell",
+   "agent": "mature microglial cell",
+   "effect": "marker",
+   "targets": [
+    "HLA-DRA",
+    "TSPO"
+   ],
+   "need": 1,
+   "meaning": "A mature microglial cell that has changed shape to an amoeboid morphology and is capable of cytokine production and antigen presentation. Also called: activated microglia; mature microglia; reactive microglia.",
+   "seed_pmids": [
+    "11517395",
+    "14612429",
+    "15246020",
+    "16177057",
+    "18396103",
+    "20021364"
+   ],
+   "cell": "CL:0002629",
+   "objects": {
+    "HLA-DRA": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:4947"
+    },
+    "TSPO": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1158"
+    }
+   }
+  },
+  {
+   "id": "CL_0000912-marker",
+   "kind": "cell",
+   "agent": "helper T cell",
+   "effect": "marker",
+   "targets": [
+    "IL2"
+   ],
+   "need": 1,
+   "meaning": "A effector T cell that provides help in the form of secreted cytokines to other immune cells. Also called: helper T lymphocyte; helper T-cell; helper T-lymphocyte; T-helper cell.",
+   "seed_pmids": [
+    "18395547"
+   ],
+   "cell": "CL:0000912",
+   "objects": {
+    "IL2": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6001"
+    }
+   }
+  },
+  {
    "id": "CL_0000863-marker",
    "kind": "cell",
    "agent": "M1 macrophage",
@@ -788,6 +1294,477 @@
     "B3GAT1": {
      "rel": "RO:0002292",
      "curie": "HGNC:921"
+    }
+   }
+  },
+  {
+   "id": "CL_0000779-marker",
+   "kind": "cell",
+   "agent": "multinuclear osteoclast",
+   "effect": "marker",
+   "targets": [
+    "tartrate-resistant acid phosphatase type 5",
+    "cathepsin K"
+   ],
+   "need": 1,
+   "meaning": "A specialized multinuclear osteoclast, forming a syncytium through the fusion of mononuclear precursor cells, associated with the absorption and removal of bone. Also called: multinucleated osteoclast.",
+   "seed_pmids": [
+    "29379067",
+    "12713016",
+    "38903088",
+    "9415452"
+   ],
+   "cell": "CL:0000779",
+   "objects": {
+    "tartrate-resistant acid phosphatase type 5": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001937"
+    },
+    "cathepsin K": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001850"
+    }
+   }
+  },
+  {
+   "id": "CL_0020001-marker",
+   "kind": "cell",
+   "agent": "V1delta gamma-delta T cell",
+   "effect": "marker",
+   "targets": [
+    "CX3C chemokine receptor 1"
+   ],
+   "need": 1,
+   "meaning": "A mature gamma-delta T Cell with T cell receptors consisting of the Vδ1 segment paired with various V gamma chains. This cell is enriched in the gut, skin (Davey et al., 2018) and the female reproductive tract (Wu et al., 2022). It exhibits potent cytotoxic capabilities through perforin/granzyme and death receptor pathways.",
+   "seed_pmids": [
+    "29680462",
+    "25991474",
+    "35637401",
+    "37989744"
+   ],
+   "cell": "CL:0020001",
+   "objects": {
+    "CX3C chemokine receptor 1": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001206"
+    }
+   }
+  },
+  {
+   "id": "CL_0020033-marker",
+   "kind": "cell",
+   "agent": "stem cell memory CD4-positive, alpha-beta T cell",
+   "effect": "marker",
+   "targets": [
+    "FAS",
+    "interleukin-2 receptor subunit beta (CD122)"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive memory alpha-beta T cell with stem-like properties that is long-lived, retains a naïve-like phenotype, and exhibits self-renewal and multipotent differentiation capacity. This cell acts as a stem-like reservoir capable of regenerating central and effector memory T cell subsets. Also called: CD4+ T memory stem cell; CD4+ TSCM cell; CD4-positive TSCM cell; stem cell memory CD4+ alpha-beta T cell; stem cell memory CD4+ T-cell; stem cell memory CD4+ T-lymphocyte; stem cell memory CD4-positive, alpha-beta T lymphocyte; stem cell–like memory CD4+ T cell; stem cell–like memory CD4-positive, alpha-beta T cell.",
+   "seed_pmids": [
+    "21926977",
+    "19525962",
+    "28060797"
+   ],
+   "cell": "CL:0020033",
+   "objects": {
+    "FAS": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11920"
+    },
+    "interleukin-2 receptor subunit beta (CD122)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001381"
+    }
+   }
+  },
+  {
+   "id": "CL_0020034-marker",
+   "kind": "cell",
+   "agent": "stem cell memory CD8-positive, alpha-beta T cell",
+   "effect": "marker",
+   "targets": [
+    "FAS",
+    "interleukin-2 receptor subunit beta (CD122)"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive memory alpha-beta T cell with stem-like properties that is long-lived, retains a naïve-like phenotype, and exhibits self-renewal and multipotent differentiation capacity. This cell acts as a stem-like reservoir capable of regenerating central and effector memory T cell subsets. Also called: CD8+ T memory stem cell; CD8+ TSCM cell; CD8-positive TSCM cell; stem cell memory CD8+ alpha-beta T cell; stem cell memory CD8+ T-cell; stem cell memory CD8+ T-lymphocyte; stem cell memory CD8-positive, alpha-beta T lymphocyte; stem cell–like memory CD8+ T cell; stem cell–like memory CD8-positive, alpha-beta T cell.",
+   "seed_pmids": [
+    "21926977",
+    "19525962",
+    "28060797"
+   ],
+   "cell": "CL:0020034",
+   "objects": {
+    "FAS": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11920"
+    },
+    "interleukin-2 receptor subunit beta (CD122)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001381"
+    }
+   }
+  },
+  {
+   "id": "CL_3000001-marker",
+   "kind": "cell",
+   "agent": "Hofbauer cell",
+   "effect": "marker",
+   "targets": [
+    "scavenger receptor cysteine-rich type 1 protein M130 (CD163)",
+    "FOLR2"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage that is part of the placenta. A Hofbauer cell expresses high levels of growth factors and metalloproteinases that support vasculogenesis, angiogenesis, branching morphogenesis and tissue remodeling. A Hofbauer cell has a fetal origin, is found in the villous stroma, chorion, and amnion, and is present throughout pregnancy. Also called: fetal Hofbauer cell.",
+   "seed_pmids": [
+    "30498493",
+    "35438172",
+    "30429548",
+    "34745147"
+   ],
+   "cell": "CL:3000001",
+   "objects": {
+    "scavenger receptor cysteine-rich type 1 protein M130 (CD163)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001925"
+    },
+    "FOLR2": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:3793"
+    }
+   }
+  },
+  {
+   "id": "CL_4033038-marker",
+   "kind": "cell",
+   "agent": "lung resident memory CD4-positive, alpha-beta T cell",
+   "effect": "marker",
+   "targets": [
+    "integrin alpha-E (CD103)"
+   ],
+   "need": 1,
+   "meaning": "An alpha-beta CD4 T cell that resides in the lung. Also called: lung resident memory CD4 T cell.",
+   "seed_pmids": [
+    "24064670",
+    "31265968"
+   ],
+   "cell": "CL:4033038",
+   "objects": {
+    "integrin alpha-E (CD103)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001010"
+    }
+   }
+  },
+  {
+   "id": "CL_4033039-marker",
+   "kind": "cell",
+   "agent": "lung resident memory CD8-positive, alpha-beta T cell",
+   "effect": "marker",
+   "targets": [
+    "CD69 molecule"
+   ],
+   "need": 1,
+   "meaning": "An alpha-beta CD8 T cell that resides in the lung.",
+   "seed_pmids": [
+    "28418771",
+    "31265968",
+    "31558615"
+   ],
+   "cell": "CL:4033039",
+   "objects": {
+    "CD69 molecule": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001343"
+    }
+   }
+  },
+  {
+   "id": "CL_4033043-marker",
+   "kind": "cell",
+   "agent": "lung interstitial macrophage",
+   "effect": "marker",
+   "targets": [
+    "LYVE1",
+    "integrin alpha-M (CD11b)"
+   ],
+   "need": 1,
+   "meaning": "A macrophage that is part of the lung connective tissue (pulmonary interstitium). This cell performs tissue remodeling and contributes to barrier immunity through antigen presentation.",
+   "seed_pmids": [
+    "35017701",
+    "36211428",
+    "33382972"
+   ],
+   "cell": "CL:4033043",
+   "objects": {
+    "LYVE1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:14687"
+    },
+    "integrin alpha-M (CD11b)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001012"
+    }
+   }
+  },
+  {
+   "id": "CL_4033065-marker",
+   "kind": "cell",
+   "agent": "preplasmablast",
+   "effect": "marker",
+   "targets": [
+    "TNFRSF8",
+    "IL6R"
+   ],
+   "need": 1,
+   "meaning": "A mature B cell that serves as an intermediate stage in the differentiation of naive B cells into a plasmablast. A preplasmablast expresses CD30 and IL-6R and lacks expression of CD20, CD23, CD38 and CD138. Also called: pre-plasmablast; preplasmablastic cell.",
+   "seed_pmids": [
+    "30755708",
+    "21918187",
+    "33150420"
+   ],
+   "cell": "CL:4033065",
+   "objects": {
+    "TNFRSF8": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11923"
+    },
+    "IL6R": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6019"
+    }
+   }
+  },
+  {
+   "id": "CL_4033086-marker",
+   "kind": "cell",
+   "agent": "lipid-associated macrophage",
+   "effect": "marker",
+   "targets": [
+    "LPL",
+    "CD9 molecule"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage that is associated with lipids. This cell responsible of anti-inflammatory functions, lipid accumulation and enhancing phagocytosis (Wculek et al., 2022, Liu et al., 2022). In mice and humans, a lipid-associated macrophage is characterized by the marker Trem2 (Jaitlin et al., 2019).",
+   "seed_pmids": [
+    "35712121",
+    "31257031",
+    "34876704",
+    "37153549",
+    "35021063"
+   ],
+   "cell": "CL:4033086",
+   "objects": {
+    "LPL": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6677"
+    },
+    "CD9 molecule": {
+     "rel": "RO:0002292",
+     "curie": "PR:000005178"
+    }
+   }
+  },
+  {
+   "id": "CL_4033087-marker",
+   "kind": "cell",
+   "agent": "placental resident macrophage",
+   "effect": "marker",
+   "targets": [
+    "CD14 molecule"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage that is part of the placenta. This cell helps preventing immunological rejection of the fetus by modulating the immune environment. A placental resident macrophage has high plasticity to adapt to the changing needs of each phase of pregnancy.",
+   "seed_pmids": [
+    "39007150"
+   ],
+   "cell": "CL:4033087",
+   "objects": {
+    "CD14 molecule": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001889"
+    }
+   }
+  },
+  {
+   "id": "CL_4033088-marker",
+   "kind": "cell",
+   "agent": "decidual resident macrophage",
+   "effect": "marker",
+   "targets": [
+    "CD209 molecule"
+   ],
+   "need": 1,
+   "meaning": "A resident macrophage that is part of the decidua. Some decidual macrophages are derived from maternal blood monocytes that are recruited to the uterus shortly after conception. The main functions of a decidual macrophage are implantation, placental development, immune regulation and vascular remodeling.",
+   "seed_pmids": [
+    "39007150"
+   ],
+   "cell": "CL:4033088",
+   "objects": {
+    "CD209 molecule": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001300"
+    }
+   }
+  },
+  {
+   "id": "CL_4033094-marker",
+   "kind": "cell",
+   "agent": "age-associated B cell",
+   "effect": "marker",
+   "targets": [
+    "integrin alpha-X (CD11c)",
+    "T-box transcription factor TBX21"
+   ],
+   "need": 1,
+   "meaning": "A transcriptionally distinct memory B cell whose presence increases with age, during infections, and in autoimmune diseases. In humans and mice, this cell type can be identified by the expression of T-bet, CD11c, CD11b, and the lack of CD21. An age-associated B cell responds to TLR stimuli, may produce autoantibodies, and participates in antiviral responses and pathogen clearance.",
+   "seed_pmids": [
+    "30873171",
+    "31986068",
+    "35298565",
+    "35798993"
+   ],
+   "cell": "CL:4033094",
+   "objects": {
+    "integrin alpha-X (CD11c)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001013"
+    },
+    "T-box transcription factor TBX21": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001835"
+    }
+   }
+  },
+  {
+   "id": "CL_4042003-marker",
+   "kind": "cell",
+   "agent": "border associated macrophage",
+   "effect": "marker",
+   "targets": [
+    "LYVE1"
+   ],
+   "need": 1,
+   "meaning": "A central nervous system macrophage that is part of a choroid plexus, a meninx and a perivascular space. A border associated macrophage interacts with various components of the CNS vasculature and meninges, it participates in immune surveillance and in the regulation of the blood brain barrier.",
+   "seed_pmids": [
+    "37232741",
+    "37626977",
+    "29426702"
+   ],
+   "cell": "CL:4042003",
+   "objects": {
+    "LYVE1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:14687"
+    }
+   }
+  },
+  {
+   "id": "CL_4047101-marker",
+   "kind": "cell",
+   "agent": "liver-resident natural killer cell",
+   "effect": "marker",
+   "targets": [
+    "integrin alpha-1 (CD49a)",
+    "CXCR6"
+   ],
+   "need": 1,
+   "meaning": "A natural killer cell resident to the liver, located in the hepatic sinusoids. In humans this cell type is distinguished from circulating natural killer cells by CD49a or CD69 gene expression. Liver-resident natural killer cells have also been shown to express CCR5, EOMES, KLRB1, GZMK, and CXCR6 in humans. Also called: he-NK; hepatic natural killer cells; hepatic NK; intrahepatic NK; liver NK cell; liver resident natural killer cell; liver-specific natural killer cell; lr-NK.",
+   "seed_pmids": [
+    "26639736",
+    "31114585",
+    "26330348",
+    "27798170",
+    "32351704",
+    "34230995",
+    "35865550"
+   ],
+   "cell": "CL:4047101",
+   "objects": {
+    "integrin alpha-1 (CD49a)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001007"
+    },
+    "CXCR6": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:16647"
+    }
+   }
+  },
+  {
+   "id": "CL_4052028-marker",
+   "kind": "cell",
+   "agent": "uterine natural killer cell",
+   "effect": "marker",
+   "targets": [
+    "CD9 molecule"
+   ],
+   "need": 1,
+   "meaning": "A natural killer cell that is part of the uterus, specifically within the endometrium during the non-pregnant state and in the decidua during pregnancy. This cell exhibits dynamic changes in frequency throughout the menstrual cycle, with lower levels during menstruation and a significant increase during the mid-secretory phase and early pregnancy.",
+   "seed_pmids": [
+    "35720413",
+    "39198675"
+   ],
+   "cell": "CL:4052028",
+   "objects": {
+    "CD9 molecule": {
+     "rel": "RO:0002292",
+     "curie": "PR:000005178"
+    }
+   }
+  },
+  {
+   "id": "CL_4072015-marker",
+   "kind": "cell",
+   "agent": "monocyte-derived Kupffer cell",
+   "effect": "marker",
+   "targets": [
+    "CLEC4F",
+    "VSIG4"
+   ],
+   "need": 1,
+   "meaning": "A Kupffer cell located within the hepatic sinusoids, derived from circulating bone marrow monocytes that acquire the phenotypic markers and functional properties of resident Kupffer cells through niche-dependent imprinting, typically following depletion of the embryonically derived Kupffer cell population. During liver injury, MoKCs become the dominant Kupffer cell subset, exhibiting enhanced proliferation, resistance to apoptosis, and key roles in tissue repair and fibrosis attenuation.",
+   "seed_pmids": [
+    "26813785",
+    "31561945",
+    "37740916"
+   ],
+   "cell": "CL:4072015",
+   "objects": {
+    "CLEC4F": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:25357"
+    },
+    "VSIG4": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:17032"
+    }
+   }
+  },
+  {
+   "id": "CL_4033042-marker",
+   "kind": "cell",
+   "agent": "metallothionein-positive alveolar macrophage",
+   "effect": "marker",
+   "targets": [
+    "MT2A",
+    "MT1X"
+   ],
+   "need": 1,
+   "meaning": "An alveolar macrophage that expresses metallothionein. Also called: alveolar macrophage metallothionein-positive; alveolar macrophage MT-positive.",
+   "seed_pmids": [
+    "37291214"
+   ],
+   "cell": "CL:4033042",
+   "objects": {
+    "MT2A": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7406"
+    },
+    "MT1X": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7405"
     }
    }
   }

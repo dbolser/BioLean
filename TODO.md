@@ -41,14 +41,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 96.7 percent: 291 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 8 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 762 of them. 4,915 claims on 2,841 terms, 2,139 local, no claim has evidence yet. Of the 10 rows not whole: 3.1.5.1-6 and 3.1.4.2-6 (history of ideas, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.8.2.3-1 (F7 for Haiku, G1.13q), and since the closure rebuild (G1.13s) 3.4.2-7 and 3.8.4.3-2 (ontology labels, G1.13t), 3.3.4.1-7 and 3.4.2-2 (fresh draws, G1.13u); Opus calls 3.8.2.3-1, 3.8.4.3-2 and 3.3.4.1-7 whole. 98.0 percent before G1.13s; 97.7 percent before G1.13p; 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 35.9 percent, set by cells: cells 207 of 576 (35.9; 172 without mouse evidence; 191 before G2.18b batch 1, PR 175; unchanged by G2.18c, PR 174; 189 before G2.18a, PR 169; 188 before G2.17e batch 7, PR 165; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157, 160, 165, 169, 174 and 175 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 1 of 100 small (atypical HUS, G3.12k). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 51.7 percent, now symptoms 30 of 58 (51.7; G3.13g added dystonia, monotonic speech and visual hallucination; 27 after G3.16d, which added hallucinations and dysphagia; 25 after G3.13f, 21 after G3.13e, PR 141; 124 before D4), steps 35 of 38 (92.1; G3.16d reread the 15 zero-paper links, all 15 reached the bar; 21 after G3.13e, 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7), genes 26 of 39 (66.7; G3.17s joined LRRK2, FBXO7, MAPT and 5 hand-placed genes, and finds a ceiling near 28 of 39 under D12; 18 after G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (2 at 0 since G3.15, unsearched). Friedreich ataxia lowest 7.0 percent (symptoms 4 of 57, G3.15o; 3 before; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 6 of 9 (G3.15o; 5 before, G3.15b, PR 122). Adrenoleukodystrophy lowest 2.2 percent (symptoms 2 of 92, unchanged by G3.15o; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 3 of 10 (G3.15b, PR 132; G3.15o's new spastic paraplegia chain ends on a term the checklist lacks, G3.15x). Gaucher disease lowest 6.8 percent (symptoms 10 of 147, G3.15o; 7 before; 0 before G3.15f, PR 146); gene 1 of 1, treatments 4 of 5 (G3.15g; 2 before, G3.15f; taliglucerase alfa unjoined, G3.15l), steps 16 of 21 (G3.15o; 13 before, G3.15b, PR 139). Fabry disease lowest 25.4 percent (symptoms 17 of 67, G3.15o; 16 after G3.15c, 12 before; 0 before G3.15h); gene 1 of 1, treatments 4 of 4 (G3.15h), steps 15 of 18 (G3.15o chaining fix; 14 before, G3.15b, PR 151). Alpha-mannosidosis lowest 19.6 percent (symptoms 18 of 92, G3.15p; 16 before; 0 before G3.15i); gene 1 of 1, treatment 1 of 1 (G3.15i), steps 5 of 5 (G3.15b, PR 152). Achondroplasia lowest 28.6 percent (symptoms 18 of 63, G3.15n; 14 after G3.15m, 8 before, 0 before G3.15b, PR 155); gene 1 of 1, treatment 1 of 1, steps 9 of 11 (G3.15m; 5 before; step 11 has no DisMech link, so 10 is the ceiling). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 39.0 percent, set by processes since G2.18b batch 2 (PR 180): cells 231 of 576 (40.1; 188 without mouse evidence; 217 before G2.18b batch 2; 207 before G2.18d batch 1, PR 179; 191 before G2.18b batch 1, PR 175; unchanged by G2.18c, PR 174; 189 before G2.18a, PR 169; 188 before G2.17e batch 7, PR 165; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157, 160, 165, 169, 174, 175, 179 and 180 |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 1 of 100 small (atypical HUS, G3.12k). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 51.7 percent, now symptoms 30 of 58 (51.7; G3.13g added dystonia, monotonic speech and visual hallucination; 27 after G3.16d, which added hallucinations and dysphagia; 25 after G3.13f, 21 after G3.13e, PR 141; 124 before D4), steps 35 of 38 (92.1; G3.16d reread the 15 zero-paper links, all 15 reached the bar; 21 after G3.13e, 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7), genes 26 of 39 (66.7; G3.17s joined LRRK2, FBXO7, MAPT and 5 hand-placed genes, and finds a ceiling near 28 of 39 under D12; 18 after G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12). Rheumatoid arthritis (second model, DisMech skeleton): lowest 36.1 percent (symptoms 13 of 36, since G3.8r); genes 36 of 72 (50.0; G3.8r hand-placed 9 genes on steps 1, 8, 9 and an Opus recheck joined IL23R and PADI2; 25 before, G3.8f, PR 112; ceiling about 49 of 72 under D12), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (2 at 0 since G3.15, unsearched). Friedreich ataxia lowest 7.0 percent (symptoms 4 of 57, G3.15o; 3 before; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 6 of 9 (G3.15o; 5 before, G3.15b, PR 122). Adrenoleukodystrophy lowest 2.2 percent (symptoms 2 of 92, unchanged by G3.15o; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 3 of 10 (G3.15b, PR 132; G3.15o's new spastic paraplegia chain ends on a term the checklist lacks, G3.15x). Gaucher disease lowest 6.8 percent (symptoms 10 of 147, G3.15o; 7 before; 0 before G3.15f, PR 146); gene 1 of 1, treatments 4 of 5 (G3.15g; 2 before, G3.15f; taliglucerase alfa unjoined, G3.15l), steps 16 of 21 (G3.15o; 13 before, G3.15b, PR 139). Fabry disease lowest 25.4 percent (symptoms 17 of 67, G3.15o; 16 after G3.15c, 12 before; 0 before G3.15h); gene 1 of 1, treatments 4 of 4 (G3.15h), steps 15 of 18 (G3.15o chaining fix; 14 before, G3.15b, PR 151). Alpha-mannosidosis lowest 19.6 percent (symptoms 18 of 92, G3.15p; 16 before; 0 before G3.15i); gene 1 of 1, treatment 1 of 1 (G3.15i), steps 5 of 5 (G3.15b, PR 152). Achondroplasia lowest 28.6 percent (symptoms 18 of 63, G3.15n; 14 after G3.15m, 8 before, 0 before G3.15b, PR 155); gene 1 of 1, treatment 1 of 1, steps 9 of 11 (G3.15m; 5 before; step 11 has no DisMech link, so 10 is the ceiling). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
 
-- G1.13s (PR 177) in review: Opus done; closure 459 to 652 of 702 curies but G1 98.0 to 96.7 percent (ontology labels in read-back). Hold: 3 Attack2 modules unbuilt; rerun collect_entities.py and import_isa.py before merge.
-- G2.18d tissue cells, batch 1: Opus (personal), started 2026-12-14 07:1x UTC.
-- G2.18b batch 2 (28 cells): Opus (personal), started 2026-12-14 08:0x UTC.
+- G1.13s (PR 177) in review: CI passes; the local Attack2 build (3 slow modules CI skips) died at 09:28 UTC with the sign-in change, never finished. Rerun it, then land.
+- G3.13i Parkinson's: unlinked checklist symptoms a step can reach (from G3.13h): Opus (personal), started 2026-12-14 09:0x UTC.
+  STOPPED 09:40 UTC (sign-in change); partial work on branch `t3/parkinsons-unlinked-symptoms`, resume from there.
+- G2.18d short-cell review round + batch 2: Opus (personal), started 2026-12-14 09:1x UTC.
+  STOPPED 09:40 UTC (sign-in change); partial work on branch `t3/g2-18d-cells-batch-two`, resume from there.
 
 ## Ready
 
@@ -404,25 +406,27 @@ Days 1 to 3:
   not conventional DCs by name. Splenic marginal zone macrophage's PMID 3888828 is mouse by its antibody (ER-TR9), not
   by its abstract's words (`cell_function_species.tsv`).
 - **G2.18 tasks: the cells share after the route study** (`docs/g2-cells-route.md`; ranked, each about an hour).
-  Cells set G2 only until they pass processes (39.0 percent = 225 cells, 36 more). Groups A to G are the doc's.
+  Cells passed processes in G2.18b batch 2 (231 of 576, 40.1 percent), so processes (39.0) now set G2; more cells
+  raise G2 only once processes rise too. Groups A to G are the doc's.
   - **G2.18b Markers for the 48 cells that lack only a marker** (bulk, 2 batches; expected gain 20 to 25; after
     G2.18a). Group B: plasmacytoid dendritic cell, M1 and M2 macrophage, Tr1, T-helper 22, helper T cell, the innate
     lymphoid groups, mast cells, 11 cycling cells. Pin one or two markers per cell from the CL definition text (about
     40 percent name one) or a review, seed with the definition's papers, then the G2.16b search and Opus recheck.
     If Dan says yes to "place or state where a marker would stand" (Blocked on Dan), do G2.18e first: 29 of the 48
     then count with no search and this task shrinks to 17 cells.
-    **Next step (G2.18b batch 1):** 18 of the group are done (pDC and M2 in PR 169; 16 in batch 1). Batch 2, 28
-    cells. Never pinned (21): mature basophil, multinucleated giant cell, mesangial phagocyte, suppressor macrophage,
-    tonsillar, splenic, meningeal, choroid plexus, gut- and nasal/bronchial-associated lymphoid tissue macrophages,
-    thymocyte, effector T cell, dendritic epidermal T cell, type II NK T cell, Be1 and Be2 cells, large pre-B-II cell,
-    innate effector T cell, mature microglial cell; helper T cell and mucosal type mast cell are pinnable only past D9
-    (CD4 is a HuBMAP marker of its child T follicular helper cell; tryptase of its parent mast cell, and CL's definition
-    spells it "trypase"), so leave them or ask. Searched, no sound quote (7): mature NK cell (KIR2DL1, CD57), intestinal
-    intraepithelial lymphocyte (CD8A), cycling mononuclear phagocyte, alveolar macrophage, dendritic cell and
-    gamma-delta T cell; cycling CD4 T cell's one quote is on "other" species. Try more papers (`--max-papers 24
-    --keep-earlier`) or the review round for those. D9 forced MKI67 onto one level of each cycling chain and TOP2A onto
-    the next (`cell_marker_candidates.tsv` source column). The search in `data/evidence/immune_cells-markers` took
-    about 2 hours, most of it Europe PMC fetches: batch 2 should start its first `run` early.
+    **Next step (G2.18b, after batch 2, PR 180):** 34 of the 48 are done (pDC and M2 in PR 169, 16 in batch 1, 14 in
+    batch 2). Left, all pinned and searched with no kept quote: mature basophil (HDC, FcepsilonRI-beta: both quotes
+    said basophils in general, rejected as the parent), mesangial phagocyte (CD68, HLA-DR; 3 seed papers, 0 sound),
+    suppressor macrophage (PD-L1, IL-10; the one Haiku-sound quote was a mycobacterial-induced subset), splenic
+    macrophage (VCAM1, HMOX1; quotes on subsets), meningeal macrophage (CD206 only: LYVE1 found a quote but G2.18d
+    pinned LYVE1 on its parent border associated macrophage, so D9 took the row off), gut- and nasal/bronchial-
+    associated lymphoid tissue macrophages (CD163, CD68), innate effector T cell (PLZF, CD161), helper T cell (IL-2;
+    CD4 and CD40LG refused by D9), cycling mononuclear phagocyte, cycling alveolar macrophage, cycling dendritic cell
+    and cycling gamma-delta T cell (their searches run dry at 9 to 32 papers). Mucosal type mast cell is not pinned
+    (tryptase refused by D9). Next: the reviews round (`reviews`-style, `PUB_TYPE:review`, 48 papers) for the 9
+    tissue and T cells, or a second candidate each; the cycling cells need new queries, not more papers. Code gap:
+    D9 missed type II NK T cell's CD161, because its parent's marker is PR "KLRB1-like protein", whose definition names
+    no human gene (`import_cl.marker_gene`); the row was left out by hand.
   - **G2.18c Broad groupings: the lineage quote still missing** (small; from PR 174, gain 0 there). Group E has 22
     cells. 7 have a quoted candidate marker but no lineage paper: T cell, mononuclear phagocyte, myeloid leukocyte,
     mature B cell, immature alpha-beta T cell, memory T cell, immature T cell. The review round (24 papers each) gave
@@ -439,6 +443,21 @@ Days 1 to 3:
   - **G2.18d Tissue cells with a paper but no marker or function** (bulk, 3 batches of 18; expected gain 15; after
     G2.18a). Group C, 54 cells: lung, uterine, placental and brain-border macrophages, osteoclasts, resident memory T
     cells. Pin a candidate marker and a candidate function from the definition's own papers (full text), then search.
+    **Batch 1 done (PR 179): 10 of 18 gained.** Remaining 36 unpinned, mostly with closed-access definition papers:
+    connective tissue type mast cell, band form basophil and eosinophil, mononuclear osteoclast, the 2 odontoclasts,
+    immature NK cell, tissue-resident macrophage, CNS macrophage, MALT macrophage, short lived plasma cell, ILC1,
+    melanophage, epithelioid macrophage, the 2 Vgamma1.1 thymocytes, immature microglial cell, memory Treg, Peyer's
+    patch lymphocyte and follicular dendritic cell, lymph node mantle zone B cell, small intestine lamina propria
+    lymphocyte, germinal center T cell, exhausted T cell, segmented neutrophil of bone marrow, lung parenchyma
+    resident eosinophil, M0 macrophage, kidney resident dendritic cell, hepatic pit cell, peripheral blood lymphocyte,
+    lung migratory dendritic cell, uterine resident macrophage, choroid epiplexus, stromal choroid plexus and dural
+    macrophages, pancreatic islet macrophage. Pinned but short (rows in the G2.18d blocks of both candidate files):
+    stem cell memory CD4 T cell (no function quote) and CD8 T cell (no marker quote), lung resident memory CD8 T cell
+    (CD69 not kept; D9 leaves few markers: CD103 is its child's, CD49a and CXCR6 its parent's), placental resident
+    macrophage (CD14 quotes were about Hofbauer cells; no function quote), multinuclear osteoclast (marker kept; its
+    one function quote was about osteoclasts as a whole), V1delta gamma-delta T cell, metallothionein-positive alveolar
+    macrophage and border associated macrophage (nothing kept). Next: a reviews round (`PUB_TYPE:review`,
+    `--max-papers 48`) for these 8, then batch 2.
   - **G2.18e Place or state axioms where a marker would stand** (code, small; gain 29 at once; only if Dan says
     yes). Import `part_of` and `located_in` to UBERON and the PATO state axioms on the 97 no-marker cells CL defines
     that way, as a fourth group printed on its own line.
@@ -710,11 +729,17 @@ Days 6 to 10:
 - **G3.8k Type 2 diabetes genes after D12** (bulk; from G3.8c). The gene checklist went from 1 to 243 (PR 102).
   KCNJ11, PPARG, SLC30A8 and TCF7L2 are already skeleton entities with no link: write their step links first. The
   rest go by `gene_steps.py` placement (G3.8g, G3.17).
-- **G3.8m Rheumatoid arthritis: IL23R, IL13, MACIR and Opus batch recheck** (bulk, tiny; from G3.8f, PR 112).
-  Symptoms (13 of 36, 36.1 percent) are now RA's lowest share (G3.10h, G3.10e). Of the 30 linked genes, 3 stay below
-  the bar: IL23R (1 paper on step 1, 1 on step 2), IL13 (0 for, 1 against), MACIR (0 for); the other 42 checklist genes
-  have no curated GO step (4 IEA-only: CD226, CLNK, IL2RA, RASGRP1). When Europe PMC is responsive, run `joins-opus`
-  `link_evidence.py check --checker-model opus` on G3.8f's 72 kept sound quotes (reviewed by Gemini 4 Neon in PR 112).
+- **G3.8s RA: the 10 genes with a moderate or one-lab mechanism** (search, small; from G3.8r). TAGAP, UBASH3A and
+  CD226 (step 1), BLK and PLCL2 (step 11), TNFSF15 and CCL21 (step 2), NCF2 (step 10, NET formation), LBH (step 6) and
+  CLNK (step 15, IBA). Hand-place them with decision rows as G3.8r did and run the all-Opus pending route; expect
+  about half to join. NCF2 is contested for RA (Ncf1-deficient rodents get worse arthritis): put it on NET formation
+  only. Ceiling with all 10: 46 of 72 (`docs/g3-joins.md`, "G3.8r").
+- **G3.8t RA: CCR6, IL13 and MACIR, searched and short** (decision, tiny; from G3.8r). CCR6: Opus calls 14 papers sound
+  on Th17 trafficking and disease severity, all out under PR 112's reading of the autoimmune response as T-cell
+  activation; the link's own meaning counts autoimmune inflammation, so either rewrite the meaning to activation or
+  allow it (then CCR6 joins, 2 against). MACIR's one sound quote says silencing lowers IL-6 (the opposite sign):
+  flip the link to raises and rerun, or drop it. IL13: 0 and 0 after 48 papers; drop it (`other`) or move it to
+  step 15.
 - **G3.8g Gene to step for the other large diseases** (bulk; from G3.8d). `gene_steps.py` already ran for all 22
   diseases with genes and steps: asthma 32 of 124 genes reach a step (19 with a seed paper), coronary artery disease 37
   of 154 (27), type 1 diabetes 5 of 31, multiple sclerosis 9 of 15, COPD 5 of 29 (`gene_steps_summary.tsv`). Write
@@ -785,14 +810,13 @@ Days 10 to 14:
   3 are a step or the disease itself (autoimmunity is step 1, abnormal TNF secretion is step 2, the term "Rheumatoid
   arthritis"): decide whether a mapping row may count them (`g3.py` counts a symptom only at the end of a derivation).
   Ceiling is 35 of 45 until the 8 psoriasis rows go (Blocked on Dan).
-- **G3.10g RA's last two step links and PADI2** (bulk, small; from G3.10c). Epigenetic T cell dysregulation raises
+- **G3.10g RA's last two step links** (bulk, small; from G3.10c). Epigenetic T cell dysregulation raises
   the autoimmune response (step 14 to 1) found 4 quotes, none sound; cytokines raise central sensitization (2 to 16)
   has no paper left (all 3 quotes rejected for naming glial, not joint, cytokines; aim queries at joint-derived TNF or
   IL-6 acting on the spinal cord). Read both to 48 papers (Opus
-  extractor, batches of 2). PADI2 (G3.8c, one paper short) is the only gene whose chain runs through step links
-  (mucosa, hypercitrullination, NETs or B cells): one more PADI2 paper gives the first gene chained through a step
-  link (G3.10f made EOMES the first, through cellular heterogeneity and destruction). Steps 9, 14 and 16 still need a
-  symptom link (NF-kB has none); steps 7, 8 and 15 joined in G3.10f. Rerun `render_step_chains.py` after any join.
+  extractor, batches of 2). PADI2 joined in G3.8r (2 papers), so its chain through mucosa, hypercitrullination, NETs
+  or B cells now runs from a gene at the bar. Steps 9, 14 and 16 still need a
+  symptom link (NF-kB has none, so G3.8r's 4 step-9 genes join but chain to no symptom); steps 7, 8 and 15 joined in G3.10f. Rerun `render_step_chains.py` after any join.
 - **C14 One chain renderer for skeleton diseases** (code, small; from G3.10c and G3.12d, merged the same hour).
   `skeleton_chains.py` (G3.12d) writes one chain per symptom link from one links file, along the longest stated run;
   `render_step_chains.py` (G3.10c) joins step, symptom and gene links files and writes every path and every suffix,
@@ -828,6 +852,11 @@ Any time:
 
 ## Blocked on Dan
 
+- **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r).** 36 of 72 joined; about 13 more
+  are credible (G3.8s, t), so the ceiling is about 49 of 72 (68 percent). The other 23 have no known mechanism on an RA
+  step (no known function, DNA repair, cilia, or a neighbour's locus, as ANKRD55 at IL6ST and C1orf141 at IL23R). The
+  options are the Parkinson's item's below. Also one ruling: may the PADI2 link's mucosa include lung parenchyma
+  (its meaning says lung; PR 112 said no)? PADI2 joined in G3.8r on a colon cell line and a review sentence.
 - **Parkinson's genes cannot reach 90 percent under D12 (G3.17s).** 26 of 39 joined; 2 more are placed (G3.17t);
   the other 11 have no Parkinson's mechanism (G3.17u), several riding on a neighbouring joined gene. Options: a higher
   Open Targets cut, Open Targets' locus-to-gene score in place of the overall score, or one gene per locus. Each needs
@@ -1030,12 +1059,33 @@ file (commit before this one) and the docs named there.
   draws (G1.13u). A batched first pass gave different verdicts on 3 rows. Nine stress and example files pinned terms
   as absent that their own literals now bring in; pins updated, and program 01b's D08 (icefish haemoglobin) got worse
   as its E17 predicted (01b-r). `docs/g1-judge.md`, "G1.13s".
+- 2026-12-14 pull request 181 (G3.8r RA unjoined genes, Opus 5.5): **genes 25 to 36 of 72 (34.7 to 50.0 percent); RA's lowest
+  share 34.7 to 36.1, now symptoms.** Tabled why each of the 47 is short; SIGNOR has no RA pathway but its NF-kB and
+  Crohn's pathways name TNFRSF1A, CD40 and IFNGR2. Hand-placed 9 genes (TNFRSF1A, CD40, NFKBIE, TNIP1 on NF-kB; IFNGR2,
+  IFNAR2, SH2B3 on JAK/STAT; IL2RA, BCL2L11 on the autoimmune response), all Opus: all 9 join. G3.8m's Opus recheck of
+  61 old quotes (Haiku 6 sound, Opus 40) joins IL23R and PADI2; the lead turned down 17 (CCR6 recruitment, PADI2
+  outside a mucosa). Ceiling about 49 of 72 under D12. `docs/g3-joins.md`, "G3.8r".
 - 2026-12-14 pull request 178 (G3.13g Parkinson's symptoms, Opus 5.5): **symptoms 27 to 30 of 58; Parkinson's lowest
   share 46.6 to 51.7 percent (symptoms are the lowest).** Dystonia, monotonic speech and visual hallucination join.
   Two quotes read for other links named these symptoms (41682687 monopitch; 42477717 visual hallucinations), then a
   fresh all-Opus search on the 10 others. Visual hallucination is contested (a review says Lewy density fails to
   correlate). Decided: "motor symptoms" levodopa improves is not dopa-responsive parkinsonism; nigral gliosis needs a
   named inflammatory signal, or it restates neuroinflammation. 8 still short (G3.13h).
+- 2026-12-14 pull request 180 (G2.18b batch 2, Opus 5.5): **cells share 217 to 231 of 576 (37.7 to 40.1 percent;
+  179 to 188 without mouse); G2 37.7 to 39.0 percent, now set by processes.** Pinned 35 candidate markers on 20 more
+  group-B cells (own block, own round `immune_cells-markers-g2.18b2`) and reread the 7 searched-before cells to 48
+  papers. Gained: multinucleated giant cell, mature NK cell, tonsillar and choroid plexus macrophages, thymocyte,
+  effector T cell, dendritic epidermal T cell, type II NK T cell, Be1 and Be2 cells, large pre-B-II cell, mature
+  microglial cell, intestinal intraepithelial lymphocyte, cycling CD4 T cell. Haiku called 45 new quotes sound, Opus
+  kept 36, the lead rejected 3 (2 on basophils in general; 1 refused by D9 against G2.18d's new row). All model
+  calls answered by subagents (`--pending`).
+- 2026-12-14 pull request 179 (G2.18d batch 1, Opus 5.5): **cells share 207 to 217 of 576 (35.9 to 37.7 percent;
+  172 to 179 without mouse).** Pinned a candidate marker and function on 18 group-C tissue cells from their
+  open-access definition papers; 10 gained both (Hofbauer, lung interstitial and lipid-associated macrophages,
+  decidual macrophage, monocyte-derived Kupffer cell, lung resident memory CD4 T cell, preplasmablast, age-associated
+  B cell, liver-resident and uterine NK cells). Markers: Haiku 48 sound, Opus kept 32; functions: Haiku 31, Opus 23;
+  the lead rejected 4 (2 child stand-ins, 1 parent stand-in under D9, 1 comparison). D9 refused no row in code.
+  All model calls answered by subagents (`--pending`).
 - 2026-12-14 pull request 175 (G2.18b batch 1, Opus 5.5): **cells share 191 to 207 of 576 (33.2 to 35.9 percent;
   159 to 172 without mouse).** Pinned 26 candidate markers on 22 more group-B cells from CL definitions and reviews;
   searched those and Tr1 (123 quotes, Haiku called 64 sound, Opus kept 51, the lead rejected 1). Gained: Tr1, M1
