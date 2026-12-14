@@ -3222,3 +3222,87 @@ Rerun (cached, so free), `S=alpha_mannosidosis`, `M=AlphaMannosidosis`:
     uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/$M/JoinStatements.lean \
         BioLean/Lib/Diseases/$M/Joins.lean
     uv run python scripts/coverage/g3.py --disease $S
+## G3.15b: achondroplasia, signed and searched, with FGFR3 and vosoritide
+
+**Achondroplasia's lowest share 0 to 12.7 percent, now set by symptoms (8 of 63).** Gene 1 of 1 (FGFR3), treatment 1
+of 1 (vosoritide), steps 0 to 5 of 11. Sixth of the 8 G3.15 skeletons searched (after Friedreich ataxia, PR 122,
+adrenoleukodystrophy, PR 132, Gaucher disease, PR 139, Fabry disease, PR 151, and alpha-mannosidosis, PR 152); the gene
+and drug joins (G3.15e's route) are in the same PR.
+
+**Before the search.**
+
+- *Signs.* All 38 links read "raises" and all read right. Every step is a local entity named for the bad state
+  ("reduced longitudinal growth", "spinal-canal constraint"), so no step flips and no link ends at a biomarker.
+- *Compound names.* Six steps are pairs or carry a rider: the G380R gain-of-function "with impaired receptor
+  down-regulation", "primary cilium shortening and disrupted ciliary signaling", "impaired endochondral ossification
+  and chondrodysplasia", "cranial-base and vertebral synchondrosis dysplasia", "craniofacial and upper-airway
+  restriction", "congenital spinal-canal constraint with superimposed degeneration". Their meanings let a quote name
+  either part, and list the parts in plain words.
+- *Meanings.* All 38 written by hand before the search (each step in plain words); every symptom link says the quote
+  must name the symptom itself (D5).
+
+**Search.** Pending route, subagents only: Opus queries and extraction (batches of 3 calls), Haiku checker (batches of
+8), Opus recheck of every Haiku-sound quote (batches of 3). `"need": 1`; 28 of 38 links have a DisMech seed. 749
+papers read, 146 quotes (70 papers; 119 from full text), all found word for word. Six rounds of answers; Europe PMC
+was slow (three agents searching at once), so a round took 10 to 30 minutes.
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 50 of 146 | 21 of 38 |
+| Opus kept, less 1 hand rejection | 37 of 50 (all supporting) | 17 of 38 |
+
+- **Joined, on chains to a checklist symptom:** cranial-base synchondrosis dysplasia to foramen magnum stenosis (3
+  papers), central sleep apnoea and craniofacial and upper-airway restriction (1 each); that
+  restriction to midface retrusion, obstructive sleep apnoea, middle ear dysfunction (3) and otitis media with
+  effusion; jugular-foramen venous outflow to hydrocephalus; impaired endochondral ossification to bowing of the legs
+  and to the congenital spinal-canal constraint, which raises spinal canal stenosis (8 papers). 8 checklist symptoms.
+- **The trunk is joined but does not reach a symptom.** G380R to prolonged FGFR3 signalling (7 papers), prolonged
+  signalling to chondrocyte dysregulation and to cilium shortening (1 each), endochondral ossification to reduced
+  longitudinal growth (1). The chain breaks at chondrocyte dysregulation to impaired endochondral ossification (1
+  quote, turned down by Opus: it names "longitudinal bone growth retardation", not ossification) and at endochondral
+  ossification to cranial-base synchondrosis dysplasia (10 quotes, 0 sound: the quotes give both as side-by-side
+  results of FGFR3 activation, or name chondrocyte proliferation as the cause). So steps 1 to 4 and 6 are not on a
+  chain from a cause to a symptom.
+- **No sound quote on any growth-to-symptom link:** disproportionate short stature (5 quotes), rhizomelia (4), limb
+  undergrowth (4), brachydactyly, trident hand, delayed gross motor development, short phalanges. Opus turned down the
+  near misses because they name "defective endochondral ossification" or "rhizomelic shortening" as the cause, not
+  reduced bone elongation: papers state these as features of the disease or of impaired ossification, which is one
+  step upstream. Elbow links (contracture, radial head, limited extension) and thoracic hypoplasia: 0 to 2 quotes.
+- **Opus turned down 12** (all applied through `--recheck`). One hand rejection in review (CodeRabbit, PR 155):
+  synchondrosis dysplasia to cervical myelopathy rested on "FMS can cause spinal cord compression", and compression is
+  not myelopathy (a related sign, D5); the meaning's "(cervicomedullary cord compression)" gloss is now "(spinal cord
+  dysfunction, not compression alone)". Cervical myelopathy is not on the checklist, so no share moves. Most name the
+  right end at the wrong step: chondrocyte proliferation and differentiation where the link starts at impaired
+  ossification (4), impaired ossification where it starts at reduced growth (2); one names G380R without chondrocytes;
+  two on spinal stenosis describe the narrow canal without saying it causes stenosis, or name degenerative stenosis in
+  general.
+- **Step 11, CNP-NPR2 counter-regulation, has no DisMech link**, so no chain can cover it; the best the skeleton allows
+  is 10 of 11 steps.
+
+**Joins** (`data/evidence/achondroplasia_join_links.json`, `"need": 1`; registered as G3.15e):
+
+| link | step | claim | basis |
+|---|---|---|---|
+| FGFR3 | 2, prolonged FGFR3 signalling in growth-plate chondrocytes | raises | `gene_steps.py links`: curated GO MAPK cascade, JAK-STAT, positive regulation of ERK1/2 (IMP, TAS); one `gene_link_steps.tsv` row reads step 2 as `normal` |
+| vosoritide | 11, CNP-NPR2 counter-regulation of FGFR3-MAPK signalling | raises | ChEMBL: NPR2 (NPR-B) binding agent; a CNP analogue, so its own mechanism is the step |
+
+- Haiku search and check at 12 papers (FGFR3 reads only its GO seed paper), Opus rechecked and kept all 5 Haiku-sound
+  quotes. Vosoritide 4 papers (binds NPR-B, inhibits FGFR3-driven MAPK); FGFR3 1 paper (an activated FGFR3 construct
+  raises MAPK, STAT1 and STAT3 phosphorylation, PMID 11294897, in vitro).
+- *Cautions.* 3 of vosoritide's 4 papers are dated 2026, 3 are reviews; FGFR3 rests on one cell-line paper. Most kept
+  skeleton quotes are from reviews. No person has checked the marks.
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_links.json \
+        --out data/evidence/achondroplasia/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/achondroplasia/rejected.tsv --link-workers 2 --pending FILE
+    # answer FILE's calls (split, answer, fill) and rerun until 0 pending, before the next command
+    # sound.tsv = the rows of links/marks.tsv with sound = yes (before the recheck)
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/achondroplasia_links.json \
+        --quotes data/evidence/achondroplasia/sound.tsv --out data/evidence/achondroplasia/opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/achondroplasia_links.json \
+        --out data/evidence/achondroplasia/links --recheck data/evidence/achondroplasia/opus \
+        --rejected data/evidence/achondroplasia/rejected.tsv --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json \
+        BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean
+    # joins: as G3.15e with S=achondroplasia, M=Achondroplasia

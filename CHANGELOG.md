@@ -2,6 +2,17 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-14 (PR 155, G3.15b: achondroplasia searched, FGFR3 and vosoritide joined)
+
+- **Achondroplasia's lowest share 0 to 12.7 percent, now set by symptoms (8 of 63).** FGFR3 (gene 1 of 1) joins
+  prolonged FGFR3 signalling (1 paper); vosoritide (treatment 1 of 1) joins CNP-NPR2 counter-regulation (4 papers);
+  steps 0 to 5 of 11. 749 papers, 146 quotes; Haiku 50 sound, Opus kept 38 on 18 of 38 links;
+  a hand rejection in review (spinal cord compression is not cervical myelopathy) leaves 37 on 17.
+- **The skull-base and spinal branches reach the checklist; the growth trunk does not.** Foramen magnum stenosis,
+  sleep apnoea, middle ear dysfunction, hydrocephalus and spinal stenosis join. No paper states short stature,
+  rhizomelia or the hand signs as results of reduced bone elongation: they name impaired endochondral ossification,
+  one step upstream. Step 11 has no DisMech link, so 10 of 11 steps is the ceiling. `docs/g3-joins.md`, "G3.15b:
+  achondroplasia".
 ## 2026-12-14 (G2.17e batch 6: review round on the 17 statements batch 5 missed)
 
 - **Cells share 185 to 188 of 576 (32.1 to 32.6 percent; 154 to 156 without mouse evidence); G2 moves with it.**
@@ -47,6 +58,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   agalsidase alfa (lyso-Gb3 "remained elevated") was kept by Opus as a refutation, while the same patient's fall after
   switching to agalsidase beta was turned down as a time order; both are now out. Details in `docs/g3-joins.md`,
   "G3.15h".
+
 ## 2026-12-13 (G2.16f: lineage quotes by phrase search of full texts)
 
 - **Cells share 183 to 185 of 576 (31.8 to 32.1 percent; 152 to 154 without mouse evidence); G2 moves with it.** The 2

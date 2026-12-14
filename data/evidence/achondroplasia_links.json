@@ -14,7 +14,7 @@
    "agent": "FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
    "effect": "raises",
    "target": "Prolonged FGFR3 signaling in growth-plate chondrocytes",
-   "meaning": "In achondroplasia, fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation leads to prolonged fgfr3 signaling in growth-plate chondrocytes. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, the FGFR3 G380R (p.Gly380Arg) gain-of-function mutation with impaired receptor down-regulation leads to prolonged FGFR3 signalling in growth-plate chondrocytes (sustained or increased FGFR3 activity, or its MAPK/ERK or STAT1 signalling, in chondrocytes). \"FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation\" is one DisMech step with two parts; a quote names it if it names either part (an activating or gain-of-function FGFR3 mutation such as G380R, or impaired FGFR3 down-regulation, degradation, lysosomal targeting or ubiquitination). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "10611230"
    ],
@@ -30,7 +30,7 @@
    "agent": "Prolonged FGFR3 signaling in growth-plate chondrocytes",
    "effect": "raises",
    "target": "Growth-plate chondrocyte dysregulation",
-   "meaning": "In achondroplasia, prolonged fgfr3 signaling in growth-plate chondrocytes leads to growth-plate chondrocyte dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, prolonged FGFR3 signalling in growth-plate chondrocytes (sustained or increased FGFR3 activity, or its MAPK/ERK or STAT1 signalling, in chondrocytes) leads to growth-plate chondrocyte dysregulation (reduced chondrocyte proliferation, or disturbed or premature chondrocyte differentiation or hypertrophy in the growth plate). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "14871928"
    ],
@@ -46,7 +46,7 @@
    "agent": "Prolonged FGFR3 signaling in growth-plate chondrocytes",
    "effect": "raises",
    "target": "Primary cilium shortening and disrupted ciliary signaling",
-   "meaning": "In achondroplasia, prolonged fgfr3 signaling in growth-plate chondrocytes leads to primary cilium shortening and disrupted ciliary signaling. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, prolonged FGFR3 signalling in growth-plate chondrocytes (sustained or increased FGFR3 activity, or its MAPK/ERK or STAT1 signalling, in chondrocytes) leads to primary cilium shortening and disrupted ciliary signalling. \"Primary cilium shortening and disrupted ciliary signaling\" is one DisMech step with two parts; a quote names it if it names either part (shorter or abnormal primary cilia, or disrupted ciliary signalling such as Indian hedgehog/IFT signalling at the cilium). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "29040558"
    ],
@@ -62,7 +62,7 @@
    "agent": "Primary cilium shortening and disrupted ciliary signaling",
    "effect": "raises",
    "target": "Growth-plate chondrocyte dysregulation",
-   "meaning": "In achondroplasia, primary cilium shortening and disrupted ciliary signaling leads to growth-plate chondrocyte dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, primary cilium shortening and disrupted ciliary signalling leads to growth-plate chondrocyte dysregulation (reduced chondrocyte proliferation, or disturbed or premature chondrocyte differentiation or hypertrophy in the growth plate). \"Primary cilium shortening and disrupted ciliary signaling\" is one DisMech step with two parts; a quote names it if it names either part (shorter or abnormal primary cilia, or disrupted ciliary signalling such as Indian hedgehog/IFT signalling at the cilium). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "35078974"
    ],
@@ -78,7 +78,7 @@
    "agent": "Growth-plate chondrocyte dysregulation",
    "effect": "raises",
    "target": "Impaired endochondral ossification and chondrodysplasia",
-   "meaning": "In achondroplasia, growth-plate chondrocyte dysregulation leads to impaired endochondral ossification and chondrodysplasia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, growth-plate chondrocyte dysregulation (reduced chondrocyte proliferation, or disturbed or premature chondrocyte differentiation or hypertrophy in the growth plate) leads to impaired endochondral ossification and chondrodysplasia. \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "14871928",
     "14751560"
@@ -95,7 +95,7 @@
    "agent": "Impaired endochondral ossification and chondrodysplasia",
    "effect": "raises",
    "target": "Reduced longitudinal growth of endochondral bones",
-   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to reduced longitudinal growth of endochondral bones. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "14871928"
    ],
@@ -111,7 +111,7 @@
    "agent": "Impaired endochondral ossification and chondrodysplasia",
    "effect": "raises",
    "target": "Cranial-base and vertebral synchondrosis dysplasia",
-   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to cranial-base and vertebral synchondrosis dysplasia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to cranial-base and vertebral synchondrosis dysplasia. \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). \"Cranial-base and vertebral synchondrosis dysplasia\" is one DisMech step with two parts; a quote names it if it names either part (abnormal or premature closure of skull-base synchondroses such as the spheno-occipital or intra-occipital ones, or abnormal growth of the cranial base, or of the vertebral (neurocentral) synchondroses or vertebral bodies and pedicles). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "18923003"
    ],
@@ -127,7 +127,7 @@
    "agent": "Impaired endochondral ossification and chondrodysplasia",
    "effect": "raises",
    "target": "Congenital spinal-canal constraint with superimposed degeneration",
-   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to congenital spinal-canal constraint with superimposed degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to congenital spinal-canal constraint with superimposed degeneration. \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). \"Congenital spinal-canal constraint with superimposed degeneration\" is one DisMech step with two parts; a quote names it if it names either part (a congenitally narrow spinal canal, short pedicles or reduced interpedicular distance, or degenerative change such as disc bulging or facet hypertrophy on top of it). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "32864841"
    ],
@@ -143,7 +143,7 @@
    "agent": "Impaired endochondral ossification and chondrodysplasia",
    "effect": "raises",
    "target": "Elbow contracture",
-   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to elbow contracture. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to elbow contracture. \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "32864841"
    ],
@@ -159,7 +159,7 @@
    "agent": "Impaired endochondral ossification and chondrodysplasia",
    "effect": "raises",
    "target": "Radial head dislocation",
-   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to radial head dislocation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to radial head dislocation. \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "32864841"
    ],
@@ -175,7 +175,7 @@
    "agent": "Impaired endochondral ossification and chondrodysplasia",
    "effect": "raises",
    "target": "Limited elbow extension",
-   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to limited elbow extension. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to limited elbow extension. \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_impairedEndochondralOssificationAndChondrodysplasia_limitedElbowExtension",
@@ -189,7 +189,7 @@
    "agent": "Impaired endochondral ossification and chondrodysplasia",
    "effect": "raises",
    "target": "Thoracic hypoplasia",
-   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to thoracic hypoplasia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to thoracic hypoplasia (a small chest). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_impairedEndochondralOssificationAndChondrodysplasia_thoracicHypoplasia",
@@ -203,7 +203,7 @@
    "agent": "Impaired endochondral ossification and chondrodysplasia",
    "effect": "raises",
    "target": "Restrictive ventilatory defect",
-   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to restrictive ventilatory defect. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to a restrictive ventilatory defect (restrictive lung disease). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_impairedEndochondralOssificationAndChondrodysplasia_restrictiveVentilatoryDefect",
@@ -217,7 +217,7 @@
    "agent": "Impaired endochondral ossification and chondrodysplasia",
    "effect": "raises",
    "target": "Bowing of the legs",
-   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to bowing of the legs. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to bowing of the legs (genu varum, bowed legs). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "32864841"
    ],
@@ -233,7 +233,7 @@
    "agent": "Reduced longitudinal growth of endochondral bones",
    "effect": "raises",
    "target": "Disproportionate short stature",
-   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to disproportionate short stature. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth) leads to disproportionate (short-limbed) short stature. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "32803853"
    ],
@@ -249,7 +249,7 @@
    "agent": "Reduced longitudinal growth of endochondral bones",
    "effect": "raises",
    "target": "Rhizomelia",
-   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to rhizomelia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth) leads to rhizomelia (rhizomelic shortening of the upper arms and thighs). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "29972438"
    ],
@@ -265,7 +265,7 @@
    "agent": "Reduced longitudinal growth of endochondral bones",
    "effect": "raises",
    "target": "Limb undergrowth",
-   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to limb undergrowth. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth) leads to limb undergrowth (short limbs). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedLongitudinalGrowthOfEndochondralBones_limbUndergrowth",
@@ -279,7 +279,7 @@
    "agent": "Reduced longitudinal growth of endochondral bones",
    "effect": "raises",
    "target": "Brachydactyly",
-   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to brachydactyly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth) leads to brachydactyly (short fingers). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedLongitudinalGrowthOfEndochondralBones_brachydactyly",
@@ -293,7 +293,7 @@
    "agent": "Reduced longitudinal growth of endochondral bones",
    "effect": "raises",
    "target": "Trident hand",
-   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to trident hand. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth) leads to trident hand. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedLongitudinalGrowthOfEndochondralBones_tridentHand",
@@ -307,7 +307,7 @@
    "agent": "Reduced longitudinal growth of endochondral bones",
    "effect": "raises",
    "target": "Short middle phalanx of finger",
-   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to short middle phalanx of finger. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth) leads to short middle phalanges of the fingers. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedLongitudinalGrowthOfEndochondralBones_shortMiddlePhalanxOfFinger",
@@ -321,7 +321,7 @@
    "agent": "Reduced longitudinal growth of endochondral bones",
    "effect": "raises",
    "target": "Short proximal phalanx of finger",
-   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to short proximal phalanx of finger. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth) leads to short proximal phalanges of the fingers. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedLongitudinalGrowthOfEndochondralBones_shortProximalPhalanxOfFinger",
@@ -335,7 +335,7 @@
    "agent": "Reduced longitudinal growth of endochondral bones",
    "effect": "raises",
    "target": "Delayed gross motor development",
-   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones leads to delayed gross motor development. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth) leads to delayed gross motor development (late motor milestones). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedLongitudinalGrowthOfEndochondralBones_delayedGrossMotorDevelopment",
@@ -349,7 +349,7 @@
    "agent": "Cranial-base and vertebral synchondrosis dysplasia",
    "effect": "raises",
    "target": "Foramen magnum stenosis",
-   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to foramen magnum stenosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to foramen magnum stenosis (a small or narrow foramen magnum). \"Cranial-base and vertebral synchondrosis dysplasia\" is one DisMech step with two parts; a quote names it if it names either part (abnormal or premature closure of skull-base synchondroses such as the spheno-occipital or intra-occipital ones, or abnormal growth of the cranial base, or of the vertebral (neurocentral) synchondroses or vertebral bodies and pedicles). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "32883660"
    ],
@@ -365,7 +365,7 @@
    "agent": "Cranial-base and vertebral synchondrosis dysplasia",
    "effect": "raises",
    "target": "Jugular-foramen venous outflow impairment",
-   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to jugular-foramen venous outflow impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to impaired venous outflow through narrowed jugular foramina (jugular foramen stenosis, raised intracranial venous pressure). \"Cranial-base and vertebral synchondrosis dysplasia\" is one DisMech step with two parts; a quote names it if it names either part (abnormal or premature closure of skull-base synchondroses such as the spheno-occipital or intra-occipital ones, or abnormal growth of the cranial base, or of the vertebral (neurocentral) synchondroses or vertebral bodies and pedicles). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "33579320"
    ],
@@ -381,7 +381,7 @@
    "agent": "Cranial-base and vertebral synchondrosis dysplasia",
    "effect": "raises",
    "target": "Craniofacial and upper-airway restriction",
-   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to craniofacial and upper-airway restriction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to craniofacial and upper-airway restriction. \"Cranial-base and vertebral synchondrosis dysplasia\" is one DisMech step with two parts; a quote names it if it names either part (abnormal or premature closure of skull-base synchondroses such as the spheno-occipital or intra-occipital ones, or abnormal growth of the cranial base, or of the vertebral (neurocentral) synchondroses or vertebral bodies and pedicles). \"Craniofacial and upper-airway restriction\" is one DisMech step with two parts; a quote names it if it names either part (a small or hypoplastic midface, maxilla or skull base, or a narrow or restricted upper airway, nasopharynx or Eustachian tube). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "37072824"
    ],
@@ -397,7 +397,7 @@
    "agent": "Cranial-base and vertebral synchondrosis dysplasia",
    "effect": "raises",
    "target": "Depressed nasal bridge",
-   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to depressed nasal bridge. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to a depressed nasal bridge. \"Cranial-base and vertebral synchondrosis dysplasia\" is one DisMech step with two parts; a quote names it if it names either part (abnormal or premature closure of skull-base synchondroses such as the spheno-occipital or intra-occipital ones, or abnormal growth of the cranial base, or of the vertebral (neurocentral) synchondroses or vertebral bodies and pedicles). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "37072824"
    ],
@@ -413,7 +413,7 @@
    "agent": "Cranial-base and vertebral synchondrosis dysplasia",
    "effect": "raises",
    "target": "Cervical myelopathy",
-   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to cervical myelopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to cervical myelopathy (spinal cord dysfunction, not compression alone). \"Cranial-base and vertebral synchondrosis dysplasia\" is one DisMech step with two parts; a quote names it if it names either part (abnormal or premature closure of skull-base synchondroses such as the spheno-occipital or intra-occipital ones, or abnormal growth of the cranial base, or of the vertebral (neurocentral) synchondroses or vertebral bodies and pedicles). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "33579320"
    ],
@@ -429,7 +429,7 @@
    "agent": "Cranial-base and vertebral synchondrosis dysplasia",
    "effect": "raises",
    "target": "Central sleep apnea",
-   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to central sleep apnea. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to central sleep apnoea. \"Cranial-base and vertebral synchondrosis dysplasia\" is one DisMech step with two parts; a quote names it if it names either part (abnormal or premature closure of skull-base synchondroses such as the spheno-occipital or intra-occipital ones, or abnormal growth of the cranial base, or of the vertebral (neurocentral) synchondroses or vertebral bodies and pedicles). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "33579320"
    ],
@@ -445,7 +445,7 @@
    "agent": "Cranial-base and vertebral synchondrosis dysplasia",
    "effect": "raises",
    "target": "Caudal interpedicular narrowing",
-   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to caudal interpedicular narrowing. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to caudal (lumbar) interpedicular narrowing. \"Cranial-base and vertebral synchondrosis dysplasia\" is one DisMech step with two parts; a quote names it if it names either part (abnormal or premature closure of skull-base synchondroses such as the spheno-occipital or intra-occipital ones, or abnormal growth of the cranial base, or of the vertebral (neurocentral) synchondroses or vertebral bodies and pedicles). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "29972438"
    ],
@@ -461,7 +461,7 @@
    "agent": "Jugular-foramen venous outflow impairment",
    "effect": "raises",
    "target": "Hydrocephalus",
-   "meaning": "In achondroplasia, jugular-foramen venous outflow impairment leads to hydrocephalus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, impaired venous outflow through narrowed jugular foramina (jugular foramen stenosis, raised intracranial venous pressure) leads to hydrocephalus (or ventriculomegaly). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "33579320"
    ],
@@ -477,7 +477,7 @@
    "agent": "Craniofacial and upper-airway restriction",
    "effect": "raises",
    "target": "Midface retrusion",
-   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to midface retrusion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to midface retrusion (midface hypoplasia). \"Craniofacial and upper-airway restriction\" is one DisMech step with two parts; a quote names it if it names either part (a small or hypoplastic midface, maxilla or skull base, or a narrow or restricted upper airway, nasopharynx or Eustachian tube). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "37072824"
    ],
@@ -493,7 +493,7 @@
    "agent": "Craniofacial and upper-airway restriction",
    "effect": "raises",
    "target": "Obstructive sleep apnea",
-   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to obstructive sleep apnea. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to obstructive sleep apnoea. \"Craniofacial and upper-airway restriction\" is one DisMech step with two parts; a quote names it if it names either part (a small or hypoplastic midface, maxilla or skull base, or a narrow or restricted upper airway, nasopharynx or Eustachian tube). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "37072824"
    ],
@@ -509,7 +509,7 @@
    "agent": "Craniofacial and upper-airway restriction",
    "effect": "raises",
    "target": "Functional abnormality of the middle ear",
-   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to functional abnormality of the middle ear. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to middle ear dysfunction (Eustachian tube dysfunction). \"Craniofacial and upper-airway restriction\" is one DisMech step with two parts; a quote names it if it names either part (a small or hypoplastic midface, maxilla or skull base, or a narrow or restricted upper airway, nasopharynx or Eustachian tube). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "34736503"
    ],
@@ -525,7 +525,7 @@
    "agent": "Craniofacial and upper-airway restriction",
    "effect": "raises",
    "target": "Otitis media with effusion",
-   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to otitis media with effusion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to otitis media with effusion (middle ear effusion, recurrent otitis media). \"Craniofacial and upper-airway restriction\" is one DisMech step with two parts; a quote names it if it names either part (a small or hypoplastic midface, maxilla or skull base, or a narrow or restricted upper airway, nasopharynx or Eustachian tube). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "34736503"
    ],
@@ -541,7 +541,7 @@
    "agent": "Craniofacial and upper-airway restriction",
    "effect": "raises",
    "target": "Conductive hearing impairment",
-   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to conductive hearing impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to conductive hearing loss. \"Craniofacial and upper-airway restriction\" is one DisMech step with two parts; a quote names it if it names either part (a small or hypoplastic midface, maxilla or skull base, or a narrow or restricted upper airway, nasopharynx or Eustachian tube). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "34736503"
    ],
@@ -557,7 +557,7 @@
    "agent": "Craniofacial and upper-airway restriction",
    "effect": "raises",
    "target": "Delayed speech and language development",
-   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to delayed speech and language development. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to delayed speech and language development. \"Craniofacial and upper-airway restriction\" is one DisMech step with two parts; a quote names it if it names either part (a small or hypoplastic midface, maxilla or skull base, or a narrow or restricted upper airway, nasopharynx or Eustachian tube). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_craniofacialAndUpperAirwayRestriction_delayedSpeechAndLanguageDevelopment",
@@ -571,7 +571,7 @@
    "agent": "Congenital spinal-canal constraint with superimposed degeneration",
    "effect": "raises",
    "target": "Spinal canal stenosis",
-   "meaning": "In achondroplasia, congenital spinal-canal constraint with superimposed degeneration leads to spinal canal stenosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, congenital spinal-canal constraint with superimposed degeneration leads to spinal canal stenosis (spinal stenosis). \"Congenital spinal-canal constraint with superimposed degeneration\" is one DisMech step with two parts; a quote names it if it names either part (a congenitally narrow spinal canal, short pedicles or reduced interpedicular distance, or degenerative change such as disc bulging or facet hypertrophy on top of it). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "32864841"
    ],
@@ -587,7 +587,7 @@
    "agent": "Congenital spinal-canal constraint with superimposed degeneration",
    "effect": "raises",
    "target": "Cervical spinal canal stenosis",
-   "meaning": "In achondroplasia, congenital spinal-canal constraint with superimposed degeneration leads to cervical spinal canal stenosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In achondroplasia, congenital spinal-canal constraint with superimposed degeneration leads to cervical spinal canal stenosis. \"Congenital spinal-canal constraint with superimposed degeneration\" is one DisMech step with two parts; a quote names it if it names either part (a congenitally narrow spinal canal, short pedicles or reduced interpedicular distance, or degenerative change such as disc bulging or facet hypertrophy on top of it). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "32864841"
    ],
