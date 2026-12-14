@@ -123,8 +123,8 @@ def test_real_repo_g3_baseline() -> None:
     # chain (dysbiosis, intestinal inflammation, enteric seeding), the baroreflex chain (denervation, norepinephrine,
     # baroreflex failure); G3.13e: raphe neuron loss (step 11), by a hand link to serotonergic transmission
     # G3.16d: Opus reread the 15 zero-paper links (rewritten meanings naming the nuclei and measure), 24 then 48
-    # papers, rechecking every found quote; 14 reached 2 sound papers (all but #36 intermediolateral neuron loss,
-    # whose target, norepinephrine release on standing, step 37 already covers), raising steps 21 to 35 of 38.
+    # papers, rechecking every found quote; all 15 reached 2 sound papers, raising steps 21 to 35 of 38. #36
+    # (intermediolateral neuron loss, a separate link whose target step 37 already covers) stays at 0 papers.
     assert pd.checklists["steps"].covered == 35  # 21 before G3.16d
     assert pd.checklists["steps"].total == 38
     assert len(pd.checklists["steps"].mapped_uncovered_items) == 1  # #36 only; 15 before G3.16d
@@ -142,15 +142,19 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.readouts.qualifying_link_count == 99
     assert pd.readouts.verdicts == {
         # 47 before PR 136's review; 48 before G3.16e; 53 before G3.13e; 53 after G3.17q
-        "established": 65,  # G3.16d: +12 of the reread links are established (the rest contested or short on human evidence)
-        "unsupported": 44,  # 41 before G3.16d (G3.16d's reread links that fell short of the bar stay unsupported)
+        # G3.16d: +12 of the reread links are established; PR 163's review keeps a paper's sound dissent beside its
+        # support, so LRRK2 autophagy, intestinal tight junction and entacapone fall to unsupported (65 and 44 before)
+        "established": 62,
+        "unsupported": 47,  # 41 before G3.16d (G3.16d's reread links that fell short of the bar stay unsupported)
         "contested": 4,  # G3.16d added no contested link; GPNMB (G3.17q) is the standing contested gene
         "refuted": 0,
     }
-    # G3.16d: +1 against (LRRK2 autophagy and intestinal tight junction each gained a sound quote against; one net new)
-    assert pd.readouts.links_with_sound_quote_against == 13  # 12 before G3.16d
+    # G3.16d: +1 against (PP2A); PR 163's review: +3 (LRRK2 autophagy, intestinal tight junction and entacapone keep
+    # the sound dissent of a paper that also supports them)
+    assert pd.readouts.links_with_sound_quote_against == 16  # 12 before G3.16d
     assert pd.readouts.human_evidence_count == 72  # 65 before G3.16d
-    assert pd.readouts.evidence_count == 445  # G3.16d +72 (the 15 reread links' sound quotes); 373 before
+    # G3.16d +72 (the 15 reread links' sound quotes); PR 163's review: +3 dissents, -1 Slc10a4 quote; 373 before
+    assert pd.readouts.evidence_count == 447
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),

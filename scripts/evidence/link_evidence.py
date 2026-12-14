@@ -931,10 +931,9 @@ def lean_statements(links: list[Link], rows: list[dict[str, str]], lean_cfg: dic
         if not link.lean:
             continue
         good = [r for r in rows if r["link"] == link.id and r["sound"] == "yes" and r["mark"] in ("supports", "refutes")]
-        good.sort(key=lambda r: r["mark"] != "supports")
-        seen: set[str] = set()
-        ev = [r for r in good if not (r["pmid"] in seen or seen.add(r["pmid"]))]
-        ev.sort(key=lambda r: (int(r["year"] or 0), int(r["pmid"])))
+        seen: set[tuple[str, str]] = set()
+        ev = [r for r in good if not ((r["pmid"], r["mark"]) in seen or seen.add((r["pmid"], r["mark"])))]
+        ev.sort(key=lambda r: (int(r["year"] or 0), int(r["pmid"]), r["mark"] != "supports"))
         name = link.lean["name"]
         if not ev:
             out += [f"-- {name}: no sound quote, no statement.", ""]

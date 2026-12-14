@@ -283,6 +283,7 @@ def drug_colesevelam_glucoseHomeostasis : Statement where
   claim := .effect colesevelam .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
     { pmid := 38551029, year := 2024, kind := .observational, polarity := .supports, note := "Colesevelam, a bile acid sequestrant approved for the treatment of hypercholesterolaemia, improves glycaemic control in type 2 diabetes." },
+    { pmid := 38551029, year := 2024, kind := .observational, polarity := .refutes, note := "Single-dose colesevelam had no effect on postprandial concentrations of glucose (P = .786), C-peptide (P = .440), or GLP-1 (P = .729), and exendin(9-39)NH2 administration revealed no GLP-1-mediated effects of colesevelam." },
     { pmid := 40662045, year := 2025, kind := .review, polarity := .supports, note := "Colesevelam is a bile acid sequestrant that has dual benefits in improving lipid and glycemic control. It lowers LDL cholesterol and modestly reduces hemoglobin A1c in type 2 diabetes patients." }
   ]
 
