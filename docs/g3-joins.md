@@ -3249,10 +3249,10 @@ was slow (three agents searching at once), so a round took 10 to 30 minutes.
 | | quotes | links with a sound quote |
 |---|---|---|
 | Haiku sound | 50 of 146 | 21 of 38 |
-| Opus kept | 38 of 50 (all supporting) | 18 of 38 |
+| Opus kept, less 1 hand rejection | 37 of 50 (all supporting) | 17 of 38 |
 
 - **Joined, on chains to a checklist symptom:** cranial-base synchondrosis dysplasia to foramen magnum stenosis (3
-  papers), cervical myelopathy, central sleep apnoea and craniofacial and upper-airway restriction (1 each); that
+  papers), central sleep apnoea and craniofacial and upper-airway restriction (1 each); that
   restriction to midface retrusion, obstructive sleep apnoea, middle ear dysfunction (3) and otitis media with
   effusion; jugular-foramen venous outflow to hydrocephalus; impaired endochondral ossification to bowing of the legs
   and to the congenital spinal-canal constraint, which raises spinal canal stenosis (8 papers). 8 checklist symptoms.
@@ -3268,7 +3268,10 @@ was slow (three agents searching at once), so a round took 10 to 30 minutes.
   near misses because they name "defective endochondral ossification" or "rhizomelic shortening" as the cause, not
   reduced bone elongation: papers state these as features of the disease or of impaired ossification, which is one
   step upstream. Elbow links (contracture, radial head, limited extension) and thoracic hypoplasia: 0 to 2 quotes.
-- **Opus turned down 12** (all applied through `--recheck`; `rejected.tsv` holds no hand rejections). Most name the
+- **Opus turned down 12** (all applied through `--recheck`). One hand rejection in review (CodeRabbit, PR 155):
+  synchondrosis dysplasia to cervical myelopathy rested on "FMS can cause spinal cord compression", and compression is
+  not myelopathy (a related sign, D5); the meaning's "(cervicomedullary cord compression)" gloss is now "(spinal cord
+  dysfunction, not compression alone)". Cervical myelopathy is not on the checklist, so no share moves. Most name the
   right end at the wrong step: chondrocyte proliferation and differentiation where the link starts at impaired
   ossification (4), impaired ossification where it starts at reduced growth (2); one names G380R without chondrocytes;
   two on spinal stenosis describe the narrow canal without saying it causes stenosis, or name degenerative stenosis in
@@ -3286,12 +3289,13 @@ was slow (three agents searching at once), so a round took 10 to 30 minutes.
 - Haiku search and check at 12 papers (FGFR3 reads only its GO seed paper), Opus rechecked and kept all 5 Haiku-sound
   quotes. Vosoritide 4 papers (binds NPR-B, inhibits FGFR3-driven MAPK); FGFR3 1 paper (an activated FGFR3 construct
   raises MAPK, STAT1 and STAT3 phosphorylation, PMID 11294897, in vitro).
-- *Cautions.* 3 of vosoritide's 4 papers are dated 2026, 2 are reviews; FGFR3 rests on one cell-line paper. Most kept
+- *Cautions.* 3 of vosoritide's 4 papers are dated 2026, 3 are reviews; FGFR3 rests on one cell-line paper. Most kept
   skeleton quotes are from reviews. No person has checked the marks.
 
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_links.json \
         --out data/evidence/achondroplasia/links --searcher-model opus --checker-model haiku \
         --rejected data/evidence/achondroplasia/rejected.tsv --link-workers 2 --pending FILE
+    # answer FILE's calls (split, answer, fill) and rerun until 0 pending, before the next command
     # sound.tsv = the rows of links/marks.tsv with sound = yes (before the recheck)
     uv run python scripts/evidence/link_evidence.py check --links data/evidence/achondroplasia_links.json \
         --quotes data/evidence/achondroplasia/sound.tsv --out data/evidence/achondroplasia/opus \

@@ -6,7 +6,8 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 - **Achondroplasia's lowest share 0 to 12.7 percent, now set by symptoms (8 of 63).** FGFR3 (gene 1 of 1) joins
   prolonged FGFR3 signalling (1 paper); vosoritide (treatment 1 of 1) joins CNP-NPR2 counter-regulation (4 papers);
-  steps 0 to 5 of 11. 749 papers, 146 quotes; Haiku 50 sound, Opus kept 38 on 18 of 38 links.
+  steps 0 to 5 of 11. 749 papers, 146 quotes; Haiku 50 sound, Opus kept 38 on 18 of 38 links;
+  a hand rejection in review (spinal cord compression is not cervical myelopathy) leaves 37 on 17.
 - **The skull-base and spinal branches reach the checklist; the growth trunk does not.** Foramen magnum stenosis,
   sleep apnoea, middle ear dysfunction, hydrocephalus and spinal stenosis join. No paper states short stature,
   rhizomelia or the hand signs as results of reduced bone elongation: they name impaired endochondral ossification,
@@ -152,7 +153,6 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   (about 200 KB each, 38 Haiku subagents) as text files with line breaks, which quote matching ignores.
   `model_calls fill` held back 6 answers (5 swapped between calls, 1 naming an object outside its call's list); Opus
   re-answered 4 and Haiku the other 2 in the next round.
-||||||| parent of d3f1cb8 (G3.15b achondroplasia: skeleton links searched, Opus recheck, chains; registered in the build)
 
 ## 2026-12-13 (PR 147, G3.13f: Parkinson's symptoms, Opus reads every found quote)
 

@@ -413,7 +413,7 @@
    "agent": "Cranial-base and vertebral synchondrosis dysplasia",
    "effect": "raises",
    "target": "Cervical myelopathy",
-   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to cervical myelopathy (cervicomedullary cord compression). \"Cranial-base and vertebral synchondrosis dysplasia\" is one DisMech step with two parts; a quote names it if it names either part (abnormal or premature closure of skull-base synchondroses such as the spheno-occipital or intra-occipital ones, or abnormal growth of the cranial base, or of the vertebral (neurocentral) synchondroses or vertebral bodies and pedicles). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to cervical myelopathy (spinal cord dysfunction, not compression alone). \"Cranial-base and vertebral synchondrosis dysplasia\" is one DisMech step with two parts; a quote names it if it names either part (abnormal or premature closure of skull-base synchondroses such as the spheno-occipital or intra-occipital ones, or abnormal growth of the cranial base, or of the vertebral (neurocentral) synchondroses or vertebral bodies and pedicles). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "33579320"
    ],

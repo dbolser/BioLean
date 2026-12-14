@@ -115,13 +115,7 @@ def st_cranialBaseAndVertebralSynchondrosisDysplasia_craniofacialAndUpperAirwayR
 
 -- st_cranialBaseAndVertebralSynchondrosisDysplasia_depressedNasalBridge: no sound quote, no statement.
 
-def st_cranialBaseAndVertebralSynchondrosisDysplasia_cervicalMyelopathy : Statement where
-  id := "st_cranialBaseAndVertebralSynchondrosisDysplasia_cervicalMyelopathy"
-  text := "cranial-base and vertebral synchondrosis dysplasia raises cervical myelopathy"
-  claim := .effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype p_cervicalMyelopathy)
-  evidence := [
-    { pmid := 43044001, year := 2026, kind := .observational, polarity := .supports, note := "Foramen magnum stenosis (FMS) and ventriculomegaly are frequent in achondroplasia due to cranial base hypoplasia. While FMS can cause spinal cord compression, the optimal treatment strategy remains debated." }
-  ]
+-- st_cranialBaseAndVertebralSynchondrosisDysplasia_cervicalMyelopathy: no sound quote, no statement.
 
 def st_cranialBaseAndVertebralSynchondrosisDysplasia_centralSleepApnea : Statement where
   id := "st_cranialBaseAndVertebralSynchondrosisDysplasia_centralSleepApnea"

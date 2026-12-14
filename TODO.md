@@ -102,8 +102,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   synchondrosis dysplasia (10 quotes) have none sound, and no growth-to-symptom link does (short stature, rhizomelia,
   limb undergrowth, hand signs): papers name impaired ossification as the cause, one step upstream. Opus rechecked
   only the 50 Haiku-sound quotes (the alpha-mannosidosis rule, every found quote, came after the search). **Next
-  step:** `link_evidence.py check --checker-model opus` on all 146 found quotes (the 96 Haiku turn-downs as
-  `--quotes`), then `review` and `skeleton_chains.py`; then weigh hand links from impaired endochondral ossification
+  step:** `link_evidence.py check --checker-model opus` on all 146 found quotes (the 50 Haiku-sound and 96
+  turn-downs together as `--quotes`, into the same `opus` folder, so the 50 verdicts stay), then `review --recheck` and `skeleton_chains.py`; then weigh hand links from impaired endochondral ossification
   straight to short stature and rhizomelia (as G3.16e's pontine link). `docs/g3-joins.md`, "G3.15b: achondroplasia".
 - **G3.15k Alpha-mannosidosis: the 76 unjoined symptoms** (small; from G3.15i). Gene 1 of 1, treatment 1 of 1 and
   steps 5 of 5 since G3.15i, so symptoms (16 of 92, 17.4 percent) set the lowest share. 38 of the 76 are mapped to a
@@ -812,7 +812,7 @@ file (commit before this one) and the docs named there.
 - 2026-12-14 pull request 155 (G3.15b achondroplasia with its joins, Opus 5.5): **achondroplasia lowest share 0 to
   12.7 percent** (symptoms 0 to 8 of 63 now set it; gene 0 to 1 of 1, treatment 0 to 1 of 1, steps 0 to 5 of 11). 38
   hand meanings (6 compound steps by either part, D5 on symptoms); signs all right. 749 papers, 146 quotes; Haiku 50
-  sound, Opus kept 38 on 18 links. Skull-base and spinal branches join foramen magnum stenosis, sleep apnoea, middle ear
+  sound, Opus kept 38 on 18 links (37 on 17 after a hand rejection in review). Skull-base and spinal branches join foramen magnum stenosis, sleep apnoea, middle ear
   dysfunction, otitis media, hydrocephalus, midface retrusion, bowed legs and spinal stenosis; the growth trunk reaches
   no symptom (G3.15m). FGFR3 on step 2 by curated GO (1 paper); vosoritide on step 11, CNP-NPR2 (4 papers). Step 11
   has no DisMech link. `docs/g3-joins.md`, "G3.15b: achondroplasia".
