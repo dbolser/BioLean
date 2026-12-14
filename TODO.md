@@ -49,8 +49,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G3.15o adrenoleukodystrophy turn-downs: Opus (personal), started 2026-12-14 05:4x UTC.
 - G2.18b markers for marker-only cells, batch 1: Opus (personal), started 2026-12-14 06:0x UTC.
+- G3.15n achondroplasia unjoined symptoms: Opus (personal), started 2026-12-14 06:3x UTC.
 
 ## Ready
+
+- **G3.15w Gaucher disease: sort its 17 unlisted other-disease quotes** (tiny; from PR 171). PR 167 left 17 Gaucher rows out
+  of `data/diseases/joins/other_disease_quotes.tsv`, 7 of them unread. Read the 7 into `other_disease_reads.tsv` (with
+  `quote`), rerun `other_disease_quotes.py --write`, and report any Gaucher join that rests only on other diseases.
 
 - **G3.4d Alpha-mannosidosis's immune step is wider than its term** (tiny; from the PR 152 review). DisMech grounds
   "Immune deficiency and recurrent infections" on GO:0045087 innate immune response (DECREASED), but the step and its
