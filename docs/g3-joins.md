@@ -3635,3 +3635,58 @@ Fabry are not seeded (no rerun planned yet); the same command applies.
     uv run python scripts/diseases/symptom_seed_papers.py measure
     uv run python scripts/diseases/symptom_seed_papers.py seed alpha_mannosidosis
     uv run python scripts/diseases/symptom_seed_papers.py seed achondroplasia
+
+## G3.15s: joins that rest on quotes about another disease
+
+**11 of the 92 joined symptoms of the 9 small diseases with joins rest only on sentences about a different disease;
+9 of them are alpha-mannosidosis's.** A strict reading of D5 would take alpha-mannosidosis's symptoms from 18 to 9
+of 92 (19.6 to 9.8 percent, its lowest share), adrenoleukodystrophy's from 2 to 1 of 92 (2.2 to 1.1) and Friedreich
+ataxia's from 3 to 2 of 57 (5.3 to 3.5). Atypical HUS, the one small disease G3 counts, is untouched (19 of 21).
+
+`scripts/diseases/other_disease_quotes.py` lists the sound quotes on the last link of every qualifying chain into a
+joined symptom (186 quotes) and sorts each one: **this** (the quote or its paper's title names the disease; text
+decides, 115; one more by read), **general** (the symptom's cause in general, or in a class of diseases that holds this one, such as
+the lysosomal storage disorders or thrombotic microangiopathy; 41) or **other** (a sentence about one or more other
+named diseases; 29). The 71 quotes that do not name their disease were read by the lead (Opus 5.5), one verdict
+and reason each, in `data/diseases/joins/other_disease_reads.tsv`; every quote and its verdict is in
+`data/diseases/joins/other_disease_quotes.tsv`. The script then takes every "other" quote off its link and reruns
+`g3.py`'s coverage.
+
+| disease | joined | quotes | this | general | other | joins lost | symptoms share before, after |
+|---|---|---|---|---|---|---|---|
+| atypical HUS | 19 | 37 | 14 | 21 | 2 | 0 | 90.5, 90.5 |
+| sickle cell disease | 11 | 30 | 30 | 0 | 0 | 0 | 39.3, 39.3 |
+| hemophilia A | 2 | 2 | 2 | 0 | 0 | 0 | 8.3, 8.3 |
+| Gaucher disease | 7 | 11 | 6 | 2 | 3 | 0 | 4.8, 4.8 |
+| Fabry disease | 16 | 33 | 24 | 7 | 2 | 0 | 23.9, 23.9 |
+| alpha-mannosidosis | 18 | 32 | 8 | 4 | 20 | 9 | 19.6, 9.8 |
+| achondroplasia | 14 | 35 | 30 | 5 | 0 | 0 | 22.2, 22.2 |
+| adrenoleukodystrophy | 2 | 3 | 1 | 1 | 1 | 1 | 2.2, 1.1 |
+| Friedreich ataxia | 3 | 3 | 1 | 1 | 1 | 1 | 5.3, 3.5 |
+
+- **The 11 joins lost.** Alpha-mannosidosis: macroglossia and dysostosis multiplex (mucopolysaccharidoses, MPS I),
+  atypical behaviour (MPS IIIA), hypotonia (GM2 gangliosidoses), frontal bossing (pycnodysostosis, achondroplasia),
+  pneumonia (common variable immunodeficiency, therapy-induced immunosuppression), scoliosis and skeletal dysplasia
+  (Morquio syndrome), craniofacial hyperostosis (Paget disease of bone, craniometaphyseal dysplasia).
+  Adrenoleukodystrophy: hyperpigmentation of the skin (autoimmune polyglandular syndrome type II). Friedreich ataxia:
+  optic atrophy (LHON and dominant optic atrophy).
+- **Why alpha-mannosidosis.** Its skeletal and immune steps are named for what the disease shares with others, and
+  the search for "storage causes kyphosis" finds the mucopolysaccharidoses, whose storage is glycosaminoglycans,
+  not alpha-mannosidosis's oligosaccharides. Even oligosacchariduria rests partly on beta-mannosidosis (it keeps a
+  quote about alpha-mannosidosis itself).
+- **Joins that survive on a second quote.** Kyphosis, thoracolumbar kyphosis, open bite and hip dysplasia each have
+  an MPS or pycnodysostosis quote and a second whose sentence states the cause with no disease named (for example
+  "vertebral body hypoplasia, wedging, and anterolisthesis ... result in a thoracolumbar kyphosis", from an MPS
+  review). Gaucher's thrombocytopenia, Fabry's heart failure and left ventricular hypertrophy, and aHUS's
+  thrombocytopenia and anuria likewise keep a general quote.
+- **The line is the sentence, not the paper.** Judged by the paper's disease instead (a general sentence in a paper
+  on COVID-19, sepsis or immune TTP counts as other), atypical HUS would fall to 16 of 21 (76.2 percent; it loses
+  thrombocytopenia, decreased factor B and decreased C3, all on general mechanism sentences) and alpha-mannosidosis
+  to 6. That reading throws away sound general statements, so the proposed line reads the sentence.
+- **Cautions.** One reader, no second read; the borderline calls are the deficiency states (factor H or factor I
+  deficiency read as a mechanism, not another disease) and the sentences that name no disease inside a paper on
+  one. No join was changed: the D5 rule is Dan's.
+
+    uv run python scripts/diseases/other_disease_quotes.py            # table and the joins lost
+    uv run python scripts/diseases/other_disease_quotes.py --write    # also rewrite other_disease_quotes.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --unread   # quotes still needing a read (JSON lines)
