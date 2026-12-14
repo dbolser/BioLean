@@ -42,3 +42,33 @@ CL:4033075	cycling CD4-positive, alpha-beta T cell	HGNC:11989	TOP2A	CL definitio
 CL:0001071	group 3 innate lymphoid cell	HGNC:19100	IL23R	review: ILC3s carry the IL-23 receptor and make IL-22 and IL-17 on IL-23; RORC, KIT and AHR are refused (its human child has HuBMAP rows for them)	
 CL:0000824	mature natural killer cell	HGNC:6329	KIR2DL1	CL definition: "expresses a variety of inhibitory ... receptors that recognize MHC class I"; NK cells gain KIRs as they mature (KLRK1, KLRC1 refused: HuBMAP rows of natural killer cell)	
 CL:0000824	mature natural killer cell	HGNC:921	B3GAT1	review: CD57 marks the most mature NK cells	
+# G2.18d batch 1 (tissue cells with a definition paper but no marker or function): pinned from the CL definition and its open-access papers, read in full text
+CL:0000779	multinuclear osteoclast	PR:000001937	ACP5	G2.18d: tartrate-resistant acid phosphatase (TRAP), the stain that marks multinucleated osteoclasts; CSF1R and RANK (TNFRSF11A) are its parent's markers (D9)	29379067
+CL:0000779	multinuclear osteoclast	PR:000001850	CTSK	G2.18d: cathepsin K, the collagenase multinucleated osteoclasts secrete into the resorption lacuna	29379067
+CL:0020001	V1delta gamma-delta T cell	PR:000001206	CX3CR1	G2.18d: Davey et al. 2018 (PMID 29680462): Vdelta1 effector cells express granzymes, perforin and CX3CR1	29680462
+CL:0020033	stem cell memory CD4-positive, alpha-beta T cell	HGNC:11920	FAS	G2.18d: Gattinoni et al. 2011 (PMID 21926977): CD95 on otherwise naive-like CD4+ and CD8+ T cells identifies T stem cell memory	21926977
+CL:0020033	stem cell memory CD4-positive, alpha-beta T cell	PR:000001381	IL2RB	G2.18d: Gattinoni et al. 2011: CD95+IL-2Rbeta+ naive-like T cells; IL-2Rbeta is CD122	21926977
+CL:0020034	stem cell memory CD8-positive, alpha-beta T cell	HGNC:11920	FAS	G2.18d: Gattinoni et al. 2011 (PMID 21926977), as the CD4 cell	21926977
+CL:0020034	stem cell memory CD8-positive, alpha-beta T cell	PR:000001381	IL2RB	G2.18d: Gattinoni et al. 2011; Gattinoni et al. 2009 (PMID 19525962): CD122-high CD8+ memory stem cells	21926977|19525962
+CL:3000001	Hofbauer cell	PR:000001925	CD163	G2.18d: PMID 30498493: CD163 and CD64 are constitutively expressed in all Hofbauer cell subsets throughout pregnancy	30498493
+CL:3000001	Hofbauer cell	HGNC:3793	FOLR2	G2.18d: PMID 35438172 and Thomas et al. 2021: FOLR2 separates Hofbauer cells from maternal placental macrophages	35438172
+CL:4033038	lung resident memory CD4-positive, alpha-beta T cell	PR:000001010	ITGAE	G2.18d: Turner et al. 2014 (PMID 24064670): lung TRM express CD69, CD11a and CD103; CD69 is its parent's marker (D9)	24064670
+CL:4033039	lung resident memory CD8-positive, alpha-beta T cell	PR:000001343	CD69	G2.18d: PMID 28418771: CD69 retains CD8+ TRM in the lung; CD103 (ITGAE) is its child's marker (D9)	28418771
+CL:4033043	lung interstitial macrophage	HGNC:14687	LYVE1	G2.18d: PMIDs 35017701 and 36211428: LYVE1-high interstitial macrophages sit beside lung vessels and nerves	35017701|36211428
+CL:4033043	lung interstitial macrophage	PR:000001012	ITGAM	G2.18d: PMID 35017701: interstitial macrophages express high CD11b and lack Siglec-F	35017701
+CL:4033065	preplasmablast	HGNC:11923	TNFRSF8	CL definition: "A preplasmablast expresses CD30 and IL-6R"	30755708
+CL:4033065	preplasmablast	HGNC:6019	IL6R	CL definition: "A preplasmablast expresses CD30 and IL-6R"	30755708
+CL:4033086	lipid-associated macrophage	HGNC:6677	LPL	G2.18d: PMID 35712121: lipid-associated macrophages express lipid-metabolism genes (FABP4, FABP5, LPL, LIPA); TREM2 is its parent's marker and the definition says "Trem2" (D9)	35712121|31257031
+CL:4033086	lipid-associated macrophage	PR:000005178	CD9	G2.18d: Jaitin et al. 2019 (PMID 31257031): the Trem2+ lipid-associated macrophage program includes Lpl and Cd9	31257031
+CL:4033087	placental resident macrophage	PR:000001889	CD14	G2.18d: PMID 39007150 (placental macrophage review); its children Hofbauer cell and decidual macrophage carry CD163, FOLR2 and CD209 rows here, so it takes another (D9)	39007150
+CL:4033088	decidual resident macrophage	PR:000001300	CD209	G2.18d: PMID 39007150: decidual macrophages are CD14+ DC-SIGN (CD209)+	39007150
+CL:4033094	age-associated B cell	PR:000001013	ITGAX	CL definition: "identified by the expression of T-bet, CD11c, CD11b, and the lack of CD21"	30873171
+CL:4033094	age-associated B cell	PR:000001835	TBX21	CL definition, as ITGAX	30873171
+CL:4042003	border associated macrophage	HGNC:14687	LYVE1	G2.18d: PMIDs 37232741 and 37626977: border-associated macrophages are LYVE1+ CD206+; CD206's PR term and CD163 sit on its child perivascular macrophage (D9)	37232741|37626977
+CL:4047101	liver-resident natural killer cell	PR:000001007	ITGA1	CL definition: "distinguished from circulating natural killer cells by CD49a or CD69 gene expression"	26639736
+CL:4047101	liver-resident natural killer cell	HGNC:16647	CXCR6	CL definition: "shown to express CCR5, EOMES, KLRB1, GZMK, and CXCR6 in humans"	31114585
+CL:4052028	uterine natural killer cell	PR:000005178	CD9	G2.18d: uterine NK cells are CD56-bright CD9+ CD49a+; CD49a (ITGA1), CD103, CD160 and CD39 are its children's markers (D9)	35720413|39198675
+CL:4072015	monocyte-derived Kupffer cell	HGNC:25357	CLEC4F	G2.18d: Scott et al. 2016 (PMID 26813785): monocyte-derived Kupffer cells gain Clec4F and Tim4 as they take the niche; CD163, CD68, F4/80 and CD11b are its parent's markers (D9)	26813785|31561945
+CL:4072015	monocyte-derived Kupffer cell	HGNC:17032	VSIG4	G2.18d: Bonnardel et al. 2019 (PMID 31561945): monocyte-derived Kupffer cells express VSIG4 and CLEC4F	31561945
+CL:4033042	metallothionein-positive alveolar macrophage	HGNC:7406	MT2A	CL definition: "An alveolar macrophage that expresses metallothionein"	37291214
+CL:4033042	metallothionein-positive alveolar macrophage	HGNC:7405	MT1X	CL definition, as MT2A	37291214
