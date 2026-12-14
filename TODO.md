@@ -48,7 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G3.15o Gaucher turn-downs, Opus check: Opus (personal), started 2026-12-14 04:0x UTC.
-- G2.18 cells share route to 90 percent (deep design): Fable 5.2 (personal), started 2026-12-14 04:4x UTC.
+- G3.15u alpha-mannosidosis own sentences for the 9 other-disease joins: Opus 5.5 (branch t3/rerun-alpha-mannosidosis-links), started 2026-12-14 04:31 UTC.
 
 ## Ready
 
@@ -376,7 +376,38 @@ Days 1 to 3:
   PMID 43105717): are engineered cells the CL cell? Mature cDC's human quote says "mature CD208+ DCs" (PMID 41410751),
   not conventional DCs by name. Splenic marginal zone macrophage's PMID 3888828 is mouse by its antibody (ER-TR9), not
   by its abstract's words (`cell_function_species.tsv`).
+- **G2.18 tasks: the cells share after the route study** (`docs/g2-cells-route.md`; ranked, each about an hour).
+  Cells set G2 only until they pass processes (39.0 percent = 225 cells, 36 more). Groups A to G are the doc's.
+  - **G2.18a Candidate markers** (code, small; gain 0 itself, lifts the ceiling from 379 to 552). A marker can only
+    be a CL axiom or a HuBMAP row today, and 197 cells have neither. Add `data/immunology/cell_marker_candidates.tsv`
+    (cell, HGNC gene or PR protein, source, seed PMIDs) and accept its rows in `import_cl.cell_quotes` and
+    `cell_quotes.py`, exactly as G2.17h did for functions with `cell_function_candidates.tsv`. No row may be a
+    parent's or child's marker (D9). PR with `uv run pytest` and `scripts/dev/lake.sh build`.
+  - **G2.18b Markers for the 48 cells that lack only a marker** (bulk, 2 batches; expected gain 20 to 25; after
+    G2.18a). Group B: plasmacytoid dendritic cell, M1 and M2 macrophage, Tr1, T-helper 22, helper T cell, the innate
+    lymphoid groups, mast cells, 11 cycling cells. Pin one or two markers per cell from the CL definition text (about
+    40 percent name one) or a review, seed with the definition's papers, then the G2.16b search and Opus recheck.
+    If Dan says yes to "place or state where a marker would stand" (Blocked on Dan), do G2.18e first: 29 of the 48
+    then count with no search and this task shrinks to 17 cells.
+  - **G2.18c Broad groupings with a function but no marker or paper** (bulk; expected gain 8; after G2.18a). Group E,
+    20 cells: T cell, lymphocyte, mature B cell, memory T cell, mononuclear phagocyte, PBMC, splenocyte. One candidate
+    marker and one lineage quote each, by the review round (`PUB_TYPE:review`, G2.16d).
+  - **G2.18d Tissue cells with a paper but no marker or function** (bulk, 3 batches of 18; expected gain 15; after
+    G2.18a). Group C, 54 cells: lung, uterine, placental and brain-border macrophages, osteoclasts, resident memory T
+    cells. Pin a candidate marker and a candidate function from the definition's own papers (full text), then search.
+  - **G2.18e Place or state axioms where a marker would stand** (code, small; gain 29 at once; only if Dan says
+    yes). Import `part_of` and `located_in` to UBERON and the PATO state axioms on the 97 no-marker cells CL defines
+    that way, as a fourth group printed on its own line.
+  - **G2.18f `import_cl.py --gaps`** (code, tiny; gain 0). Print the doc's group table (what each missing cell lacks,
+    and whether CL defines it by marker, place, state or part) so each batch can report by group.
+  - **G2.18g Mouse sorting gates, sample first** (bulk; expected gain 8 of 75, likely less). Group F: Ly49 and CD94 NK
+    subsets, MHC-II monocyte splits, langerin and CD103 dendritic cells; CL cites only ImmGen's site. Rule 5: try 10
+    cells; stop if fewer than 2 gain all three quotes.
+  - **Not worth doing:** more search on group A's 66 pinned cells (G2.17e batch 8+: both rounds spent, expected 5 of
+    100); group G's 81 name-only cells (expected 5 for 6 hours); Cell Taxonomy as a marker import (4 of 24 sampled
+    cells had the marker in the cited abstract; licence is academic use only; a fifth of it is CellMarker's rows).
 - **G2.17e The other 92 CL-marker cells with no function in their definition (batch 8+)** (bulk; from G2.17e batch 7).
+  **G2.18 (2026-12-14): stop here; the G2.18 tasks above pay more.**
   **Rule 4 step-out (2026-12-13, Neon):** across all 171 cells with lineage, marker and paper but no function (163
   CL-marker + 8 HuBMAP-only), `cl-full.obo` and `cl-plus.obo` (v2026-11-13) have **0** `capable_of` (`RO:0002215`),
   `capable_of_part_of` (`RO:0002216`) or `participates_in` (`RO:0000056`) axioms; `go-plus.json.gz` references 3 and
@@ -755,6 +786,18 @@ Any time:
 
 ## Blocked on Dan
 
+- **Cells share: 90 percent of the 576 is out of reach; which list? (G2.18, `docs/g2-cells-route.md`)** Today's
+  rules end near 255 cells (44 percent, estimate). Dropping the paper rule gives 208; taking markers and functions
+  from any ancestor and lineage from the name gives 493 (85.6 percent), still under 519. The list is what binds: 359
+  of the 576 are never seen in human single-cell data (mouse sorting gates, CL's own marker splits, "cell X of tissue
+  Y" terms). Options: (a) keep 576 and accept the ceiling, so G2 never reaches 90; (b) measure on the 217 cells seen
+  in human data (CELLxGENE human cell types or HuBMAP tables; 112 count now, 51.6 percent; estimate 74 to 81 percent
+  reachable), with the 576 figure beside; (c) HuBMAP's 84 only (63 now, 75.0 percent). Recommendation: (b).
+- **Cells share: may CL's place or state axiom stand where a marker would? (G2.18)** 97 of the 197 cells with no
+  marker are defined by where they are or what state they are in (meningeal macrophage, cycling T cell), which is
+  what tells them apart. Options: (a) no; (b) yes, same paper rule, printed on its own line: 29 cells count at once
+  (189 to 218) with no search. Recommendation: (b). This also makes the "by name" lineage question below matter
+  more: 102 cells with no lineage paper have a parent their own name states.
 - **For Dan: does a sentence about another disease join a symptom? (G3.15s, D5)** Proposed D5 line: "The quote's
   sentence must be about this disease, a class of diseases that holds it, or the symptom in general; a sentence about
   one or more other named diseases does not join (judged by the sentence, not the paper). Such quotes are reported
@@ -911,6 +954,15 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-14 (G2.18 cells share route, Fable 5.2; doc only): **90 percent of the 576 cells is out of reach under
+  any rule change on the table; the 576 list is the binding rule.** The 387 missing cells split: 100 lack only a
+  function, 48 only a marker, 54 marker and function, 9 only a lineage paper, 20 a marker and a paper, 75 are mouse
+  sorting gates with no function or paper, 81 have a name only. Hard ceiling in code 379 (markers must be a CL axiom
+  or HuBMAP row; 197 cells have neither); no papers needed gives 208; full inheritance plus name lineage gives 493.
+  Sources tested: CL's unused relations (no markers; place or state on 97 cells), Cell Taxonomy (58 of 197 covered,
+  but 4 of 24 sampled cells had the marker in the cited abstract; academic-use licence), CELLxGENE (191 of our cells
+  are human-observed; 217 with HuBMAP). Realistic end near 255 cells (44 percent) for about 25 agent-hours. Two
+  questions for Dan (list; place or state as marker) and tasks G2.18a to g. `docs/g2-cells-route.md`.
 - 2026-12-14 pull request 166, open (G3.15s, Opus 5.5): **11 of the 92 small-disease symptom joins rest only on
   sentences about another disease; 9 are alpha-mannosidosis's.** 186 quotes on the last link into a joined symptom:
   116 about the disease itself, 41 general, 29 about other diseases (71 read by Opus, the rest by text). Strict D5
