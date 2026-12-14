@@ -1001,7 +1001,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-14 PR <PR> (G3.17s Parkinson's unjoined genes, Opus 5.5): **genes 18 to 26 of 39 (46.2 to 66.7 percent);
+- 2026-12-14 PR 176 (G3.17s Parkinson's unjoined genes, Opus 5.5): **genes 18 to 26 of 39 (46.2 to 66.7 percent);
   lowest share 46.2 to 46.6, now symptoms.** Tabled why each of the 21 is short; no import places the 15 unplaced
   genes. Searched 9 genes to 48 papers each (Haiku), Opus checked all 108 quotes: LRRK2, FBXO7, MAPT join, and 5 hand-placed
   genes (NR4A2, TMEM175, CTSB, ITPKB, CD38). VPS13C stays at 1 paper; GAK's neuron paper is synapse formation. Ceiling
