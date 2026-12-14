@@ -2,6 +2,7 @@
  "mode": "run",
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -71,9 +72,9 @@
   {
    "link": "skeletalAndCraniofacialStorageManifestations__frontalBossing",
    "statement": "Skeletal and craniofacial storage manifestations raises Frontal bossing",
-   "papers_read": 6,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
+   "papers_read": 29,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
    "sound_supports": 2,
    "sound_refutes": 0,
    "papers_with_sound_support": 2,
@@ -271,9 +272,12 @@
  ],
  "cost_searcher_usd": 0.0,
  "cost_checker_usd": 0.0,
+ "links_not_run": 15,
  "links_waiting": 0,
+ "pending_calls": 0,
+ "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-6695e5a0-73da9898f26c460b/a77ead9a-dbf3-4442-a64d-a554b33f7f6c/scratchpad/pend-sym.json",
  "sound_quotes": 5,
  "cost_total_usd": 0.0,
- "cost_per_sound_quote_usd": 0.0,
- "checker_cost_per_sound_quote_usd": 0.0
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

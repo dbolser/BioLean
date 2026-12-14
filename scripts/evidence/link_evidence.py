@@ -800,7 +800,9 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
     seed_sound = sound_pmids(rows + [r for r in old if r["pmid"] in {p.pmid for p in seeds}], link.id, "supports")
     settled = len(seed_sound) >= link.need
     papers = list(seeds)
-    if not settled and a.max_papers > 0:  # `--max-papers 0` reads the seed papers only: no query is written
+    # `--max-papers 0` reads the seed papers only: no query is written. `--search-anyway` searches a settled link too,
+    # e.g. with a new `query_filter` for sentences about the disease itself (G3.15u).
+    if (not settled or getattr(a, "search_anyway", False)) and a.max_papers > 0:
         have = {p.pmid for p in seeds}
         found = [p for p in search_papers(link, searcher, epmc, costs, n_queries=a.queries, per_query=a.per_query,
                                           max_papers=a.max_papers, sort=a.sort) if p.pmid not in have]  # fmt: skip
@@ -1225,6 +1227,8 @@ def parser() -> argparse.ArgumentParser:
             s.add_argument("--keep-earlier", action="store_true",
                            help="keep the run links' quotes from the earlier marks.tsv in --out (checked again, "
                                 "cached), so a new extractor or more papers only add quotes")
+            s.add_argument("--search-anyway", action="store_true",
+                           help="search even when the seed papers (or kept quotes from them) already settle the link")
             s.add_argument("--link-workers", type=int, default=1, help="links searched in parallel (default 1)")
             s.add_argument("--rejected", help="TSV (link, pmid, reason, by) of sound marks a reviewer rejected")
             s.add_argument("--recheck", help="a recheck's folder (or marks.tsv), from `check --checker-model opus` on "
