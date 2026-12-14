@@ -849,7 +849,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-14 pull request PRNUM (G3.15c, Fable 5.2 with Opus and Haiku subagents): **Fabry disease symptoms 12 to
+- 2026-12-14 pull request 158 (G3.15c, Fable 5.2 with Opus and Haiku subagents): **Fabry disease symptoms 12 to
   16 of 67 (17.9 to 23.9 percent), its lowest share, with no new search.** Step out: across the 8 small diseases
   DisMech leaves out 456 of 656 checklist symptoms; HPO's is_a hierarchy places 98 under an existing step, anatomy
   (HPO's UBERON definitions against DisMech step locations) 44, either 120; 336 have no import route (Blocked on
