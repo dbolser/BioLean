@@ -1031,7 +1031,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-14 G3.8r (RA unjoined genes, Opus 5.5): **genes 25 to 36 of 72 (34.7 to 50.0 percent); RA's lowest
+- 2026-12-14 pull request 181 (G3.8r RA unjoined genes, Opus 5.5): **genes 25 to 36 of 72 (34.7 to 50.0 percent); RA's lowest
   share 34.7 to 36.1, now symptoms.** Tabled why each of the 47 is short; SIGNOR has no RA pathway but its NF-kB and
   Crohn's pathways name TNFRSF1A, CD40 and IFNGR2. Hand-placed 9 genes (TNFRSF1A, CD40, NFKBIE, TNIP1 on NF-kB; IFNGR2,
   IFNAR2, SH2B3 on JAK/STAT; IL2RA, BCL2L11 on the autoimmune response), all Opus: all 9 join. G3.8m's Opus recheck of
