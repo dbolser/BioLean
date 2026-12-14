@@ -4,3 +4,15 @@ CL:0000784	plasmacytoid dendritic cell	PR:000001865	IL3RA	CL definition: "surfac
 CL:0000890	M2 macrophage	PR:000001844	ARG1	CL definition: "high expression of arginase-1"	
 CL:0000901	Tr1 cell	PR:000001008	ITGA2	Gagliani et al. 2013: co-expression of CD49b and LAG-3 identifies human and mouse Tr1 cells	23624599
 CL:0000901	Tr1 cell	HGNC:6476	LAG3	Gagliani et al. 2013, as ITGA2; LAG-3 has no PR term in cl.obo	23624599
+CL:0000084	T cell	PR:000001839	CD5	G2.18c: pan-T-cell surface glycoprotein; CD3 (the TCR complex the definition names) is refused by D9, CL gives CD3E to the cell's children	
+CL:0000113	mononuclear phagocyte	PR:000002062	CSF1R	G2.18c: the CSF-1 receptor (CD115) defines the mononuclear phagocyte system; CD14 and CD68 are its children's markers (D9)	
+CL:0000145	professional antigen presenting cell	HGNC:7067	CIITA	G2.18c: the MHC class II transactivator, constitutive in professional antigen presenting cells; HLA-DR, CD74, CD80 and CD86 are its children's markers (D9)	
+CL:0000542	lymphocyte	PR:000001006	PTPRC	G2.18c: CD45, bright on lymphocytes; CD3E, CD19 and CD8A are its children's markers (D9)	
+CL:0000766	myeloid leukocyte	PR:000001892	CD33	G2.18c: the myeloid surface antigen CD33; CD14, CD11b and CSF1R are its children's markers (D9)	
+CL:0000785	mature B cell	HGNC:17755	TNFRSF13C	G2.18c: BAFF receptor, gained on maturation; the definition's IgM and IgD are refused by D9 (its children carry IGHM and IGHD, and the definition's "IgD" is not the gene symbol)	
+CL:0000790	immature alpha-beta T cell	HGNC:21290	PTCRA	G2.18c: pre-T-cell receptor alpha, expressed before alpha-beta selection	
+CL:0000813	memory T cell	HGNC:11920	FAS	G2.18c: CD95, on memory and absent from naive T cells; CD45RO is refused by D9 (PTPRC is on its children)	
+CL:0002420	immature T cell	PR:000003457	RAG1	G2.18c: V(D)J recombination-activating protein 1, expressed until T cell selection ends	
+CL:0017005	lymphoblast	PR:000001945	TFRC	G2.18c: transferrin receptor (CD71), raised as a lymphocyte enlarges after stimulation	
+CL:2000001	peripheral blood mononuclear cell	PR:000001006	PTPRC	G2.18c: CD45, pan-leukocyte, used to gate PBMC	
+CL:2000074	splenocyte	PR:000001006	PTPRC	G2.18c: CD45, pan-leukocyte, used to gate splenocytes	

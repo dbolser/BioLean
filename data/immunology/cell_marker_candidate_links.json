@@ -73,6 +73,236 @@
      "curie": "HGNC:6476"
     }
    }
+  },
+  {
+   "id": "CL_0000084-marker",
+   "kind": "cell",
+   "agent": "T cell",
+   "effect": "marker",
+   "targets": [
+    "T-cell surface glycoprotein CD5"
+   ],
+   "need": 1,
+   "meaning": "A type of lymphocyte whose defining characteristic is the expression of a T cell receptor complex. Also called: T lymphocyte; T-cell; T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000084",
+   "objects": {
+    "T-cell surface glycoprotein CD5": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001839"
+    }
+   }
+  },
+  {
+   "id": "CL_0000113-marker",
+   "kind": "cell",
+   "agent": "mononuclear phagocyte",
+   "effect": "marker",
+   "targets": [
+    "macrophage colony-stimulating factor 1 receptor (CD115)"
+   ],
+   "need": 1,
+   "meaning": "A vertebrate phagocyte with a single nucleus.",
+   "seed_pmids": [],
+   "cell": "CL:0000113",
+   "objects": {
+    "macrophage colony-stimulating factor 1 receptor (CD115)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000002062"
+    }
+   }
+  },
+  {
+   "id": "CL_0000145-marker",
+   "kind": "cell",
+   "agent": "professional antigen presenting cell",
+   "effect": "marker",
+   "targets": [
+    "CIITA"
+   ],
+   "need": 1,
+   "meaning": "A cell capable of processing and presenting lipid and protein antigens to T cells in order to initiate an immune response.",
+   "seed_pmids": [],
+   "cell": "CL:0000145",
+   "objects": {
+    "CIITA": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7067"
+    }
+   }
+  },
+  {
+   "id": "CL_0000542-marker",
+   "kind": "cell",
+   "agent": "lymphocyte",
+   "effect": "marker",
+   "targets": [
+    "receptor-type tyrosine-protein phosphatase C"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte is a leukocyte commonly found in the blood and lymph that has the characteristics of a large nucleus, a neutral staining cytoplasm, and prominent heterochromatin.",
+   "seed_pmids": [
+    "18025161"
+   ],
+   "cell": "CL:0000542",
+   "objects": {
+    "receptor-type tyrosine-protein phosphatase C": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001006"
+    }
+   }
+  },
+  {
+   "id": "CL_0000766-marker",
+   "kind": "cell",
+   "agent": "myeloid leukocyte",
+   "effect": "marker",
+   "targets": [
+    "CD33 molecule"
+   ],
+   "need": 1,
+   "meaning": "A cell of the monocyte, granulocyte, or mast cell lineage.",
+   "seed_pmids": [],
+   "cell": "CL:0000766",
+   "objects": {
+    "CD33 molecule": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001892"
+    }
+   }
+  },
+  {
+   "id": "CL_0000785-marker",
+   "kind": "cell",
+   "agent": "mature B cell",
+   "effect": "marker",
+   "targets": [
+    "TNFRSF13C"
+   ],
+   "need": 1,
+   "meaning": "A B cell that is mature, having left the bone marrow. Initially, these cells are IgM-positive and IgD-positive, and they can be activated by antigen. Also called: mature B lymphocyte; mature B-cell; mature B-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000785",
+   "objects": {
+    "TNFRSF13C": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:17755"
+    }
+   }
+  },
+  {
+   "id": "CL_0000790-marker",
+   "kind": "cell",
+   "agent": "immature alpha-beta T cell",
+   "effect": "marker",
+   "targets": [
+    "PTCRA"
+   ],
+   "need": 1,
+   "meaning": "An alpha-beta T cell that has an immature phenotype and has not completed T cell selection. Also called: immature alpha-beta T lymphocyte; immature alpha-beta T-cell; immature alpha-beta T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000790",
+   "objects": {
+    "PTCRA": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:21290"
+    }
+   }
+  },
+  {
+   "id": "CL_0000813-marker",
+   "kind": "cell",
+   "agent": "memory T cell",
+   "effect": "marker",
+   "targets": [
+    "FAS"
+   ],
+   "need": 1,
+   "meaning": "A long-lived, antigen-experienced T cell that has acquired a memory phenotype including distinct surface markers and the ability to differentiate into an effector T cell upon antigen reexposure. Also called: memory T lymphocyte; memory T-cell; memory T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000813",
+   "objects": {
+    "FAS": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11920"
+    }
+   }
+  },
+  {
+   "id": "CL_0002420-marker",
+   "kind": "cell",
+   "agent": "immature T cell",
+   "effect": "marker",
+   "targets": [
+    "V(D)J recombination-activating protein 1"
+   ],
+   "need": 1,
+   "meaning": "A T cell that has not completed T cell selection. Also called: immature T-cell.",
+   "seed_pmids": [],
+   "cell": "CL:0002420",
+   "objects": {
+    "V(D)J recombination-activating protein 1": {
+     "rel": "RO:0002292",
+     "curie": "PR:000003457"
+    }
+   }
+  },
+  {
+   "id": "CL_0017005-marker",
+   "kind": "cell",
+   "agent": "lymphoblast",
+   "effect": "marker",
+   "targets": [
+    "transferrin receptor protein 1 (CD71)"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte that has gotten larger after being stimulated by an antigen.",
+   "seed_pmids": [],
+   "cell": "CL:0017005",
+   "objects": {
+    "transferrin receptor protein 1 (CD71)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001945"
+    }
+   }
+  },
+  {
+   "id": "CL_2000001-marker",
+   "kind": "cell",
+   "agent": "peripheral blood mononuclear cell",
+   "effect": "marker",
+   "targets": [
+    "receptor-type tyrosine-protein phosphatase C"
+   ],
+   "need": 1,
+   "meaning": "A leukocyte with a single non-segmented nucleus in the mature form found in the circulatory pool of blood. Also called: PBMC.",
+   "seed_pmids": [],
+   "cell": "CL:2000001",
+   "objects": {
+    "receptor-type tyrosine-protein phosphatase C": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001006"
+    }
+   }
+  },
+  {
+   "id": "CL_2000074-marker",
+   "kind": "cell",
+   "agent": "splenocyte",
+   "effect": "marker",
+   "targets": [
+    "receptor-type tyrosine-protein phosphatase C"
+   ],
+   "need": 1,
+   "meaning": "Any leukocyte that is part of a spleen.",
+   "seed_pmids": [],
+   "cell": "CL:2000074",
+   "objects": {
+    "receptor-type tyrosine-protein phosphatase C": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001006"
+    }
+   }
   }
  ]
 }
