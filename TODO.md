@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G2.17e batch 7 (CL-marker cells): Opus (personal), started 2026-12-14 03:0x UTC.
 - G3.15o Gaucher turn-downs, Opus check: Opus (personal), started 2026-12-14 04:0x UTC.
+- G3.15t cited-annotation seeds for four small diseases: Opus 5.5 (branch `t3/phenotype-paper-seed-counts`), started 2026-12-14 04:11 UTC.
 
 ## Ready
 
