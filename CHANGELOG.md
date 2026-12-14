@@ -17,6 +17,24 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   dystonia, hypomimic face) or a syndrome plus a drug response. Pill-rolling tremor has 27 found quotes, all saying
   rest tremor. More search will not close them; the is_a rule under Blocked on Dan would.
 
+## 2026-12-14 (G2.18d batch 1: tissue cells with a paper but no marker or function)
+
+- **Cells share 207 to 217 of 576 (35.9 to 37.7 percent; 172 to 179 without mouse).** 18 of the 54 group-C cells
+  (the ones whose CL definition papers are open access) got a candidate marker and a candidate function, pinned from
+  the definition and its papers read in full text. 10 gained both with a checked quote: Hofbauer cell (CD163;
+  angiogenesis), lung resident memory CD4 T cell (CD103; defence against influenza), lung interstitial macrophage
+  (CD11b; antigen presentation, tissue remodelling), preplasmablast (IL-6R; proliferation), lipid-associated
+  macrophage (LPL, CD9; lipid storage), decidual macrophage (DC-SIGN; implantation), age-associated B cell (CD11c,
+  T-bet; antigen presentation, TLR7), liver-resident NK cell (CXCR6, CD49a; cytotoxicity), uterine NK cell (CD9;
+  pregnancy) and monocyte-derived Kupffer cell (CLEC4F; repair).
+- Markers: 90 quotes, Haiku called 48 sound, Opus kept 32. Functions: 68 quotes, Haiku 31, Opus 23. The lead read
+  rejected 4 more: two placental-macrophage CD14 quotes that are about Hofbauer cells, its child (D9); a "lower CLEC4F"
+  comparison; and multinuclear osteoclast's only function quote, which is about osteoclasts as a whole (D9), so that
+  cell does not count.
+- **D9 shapes the pick, not the result here:** the code refused no row, because each was chosen around the kin's
+  markers and functions (CD69 for the CD4 lung resident memory cell is its parent's HuBMAP marker, CD103 is the CD8
+  one's child's, bone resorption is osteoclast's). It leaves the CD8 lung resident memory cell with few markers to try.
+
 ## 2026-12-14 (G2.18b batch 1: markers for the marker-only cells)
 
 - **Cells share 191 to 207 of 576 (33.2 to 35.9 percent; 159 to 172 without mouse).** 16 of 23 group-B cells
