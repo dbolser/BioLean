@@ -56,6 +56,15 @@ def hypometricSaccades : Entity .phenotype := ⟨"HP:0000571", "Hypometric sacca
 def urinaryIncontinence : Entity .phenotype := ⟨"HP:0000020", "Urinary incontinence"⟩
 def nocturia : Entity .phenotype := ⟨"HP:0000017", "Nocturia"⟩
 def neurogenicBladder : Entity .phenotype := ⟨"HP:0000011", "Neurogenic bladder"⟩
+-- G3.13i
+def hyperactiveBladder : Entity .phenotype := ⟨"HP:0005340", "Spastic/hyperactive bladder"⟩
+def gaitImbalance : Entity .phenotype := ⟨"HP:0002141", "Gait imbalance"⟩
+def posturalTremor : Entity .phenotype := ⟨"HP:0002174", "Postural tremor"⟩
+def focalDystonia : Entity .phenotype := ⟨"HP:0004373", "Focal dystonia"⟩
+def neuronLossCNS : Entity .phenotype := ⟨"HP:0002529", "Neuronal loss in central nervous system"⟩
+def corticalAtrophy : Entity .phenotype := ⟨"HP:0002120", "Cerebral cortical atrophy"⟩
+def globalBrainAtrophy : Entity .phenotype := ⟨"HP:0002283", "Global brain atrophy"⟩
+def chronicConstipation : Entity .phenotype := ⟨"HP:0012450", "Chronic constipation"⟩
 
 /-- The cause of anxiety and fatigue here (G3.13c), in its normal sense, as `striatalDopamine` is: the quotes
 measure serotonergic function (transporter binding), not the raphe neuron loss of DisMech's step 11. -/

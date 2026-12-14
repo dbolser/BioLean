@@ -1569,6 +1569,94 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.13i: Parkinson's, links for the checklist symptoms that had none
+
+**Symptoms 30 to 33 of 58 (51.7 to 56.9 percent): spastic/hyperactive bladder, postural tremor and neuronal loss in the
+central nervous system join.** Symptoms still set Parkinson's lowest share (56.9 percent); genes 26 of 39, treatments
+18 of 27 and steps 35 of 38 are unchanged.
+
+**Which of the 20 unlinked symptoms a step can reach** (G3.13c's ceiling call, applied to D4's 58; one reader, Opus 5.5).
+- **Not features of Parkinson's disease (6):** spasticity, hyperreflexia, brisk reflexes, Babinski sign (pyramidal signs),
+  gait ataxia, myoclonus. They come from the atypical monogenic syndromes (Kufor-Rakeb, PLA2G6, CLN12 and others); no
+  step of the model causes them.
+- **Weak, not placed (5):** short attention span, personality changes, diplopia, loss of ambulation, frequent falls.
+  No step has a causal literature that names them (falls: G3.13d read 25 papers on basal ganglia and falls, 0 sound;
+  the papers blame cholinergic loss, which the model lacks).
+- **Placed (9 reachable; 8 linked, 1 left):**
+
+| symptom | link (step) | papers read | sound papers after the D5 read |
+|---|---|---|---|
+| spastic/hyperactive bladder | striatal dopamine lowers it (2) | 4 (seeds) | **2** (41459336, 40783248) |
+| neuronal loss in the CNS | alpha-synuclein aggregation raises it (4) | 9 (seeds) | **4** (all animal or cell) |
+| postural tremor | basal ganglia circuit dysfunction raises it (3) | 27 | **2** (42097154, 22382359) |
+| gait imbalance | basal ganglia circuit (3) | 25 | 0 |
+| focal dystonia | basal ganglia circuit (3) | 25 | 0 |
+| cerebral cortical atrophy | aggregation (4) | 26 | 0 |
+| global brain atrophy | aggregation (4) | 26 | 0 |
+| chronic constipation | enteric alpha-synuclein seeding (18), hand link in `parkinsons_step_links.json` | 31 | 0 (Opus 2, both rejected) |
+
+Short stepped shuffling gait (under shuffling gait, which has 1 paper after 50) was reachable but not linked: no
+better odds than its parent.
+
+**Cheapest first.** A scan of every found Parkinson's quote for the 20 symptoms' words gave the seeds: 4 papers on
+urinary links name detrusor overactivity or overactive bladder (`imported_pmids` on S-hyperactiveBladder), 8 papers
+on other links name alpha-synuclein pathology and neuronal loss (S-neuronLossCNS), and 42097154 names re-emergent
+postural tremor (S-posturalTremor). The bladder and neuronal-loss links were settled by these seeds alone, with no
+search.
+
+**Route.** As G3.13g: pending route, Opus searcher, extractor and checker (no Haiku stage, so the checker is the Opus
+read of every found quote), batch 4; about 85 Opus calls in 5 rounds, answered by 23 subagents. Then each Opus-sound
+quote was read by hand against D5 (the quote names the symptom itself).
+
+**The D5 read.**
+- **Hyperactive bladder: kept, with a caution.** "Detrusor overactivity" and "detrusor hyperactivity" name the
+  bladder's own overactivity, which is what HP:0005340 is (it has no definition or synonyms in HPO). Both quotes are
+  hedged ("evidence has suggested", "the hypothesis most widely proposed ... may cause"), as micrographia's were in
+  G3.13f. 41459336's first sentence also counts for urinary urgency, whose meaning lists detrusor overactivity; the
+  word fits hyperactive bladder better.
+- **Neuronal loss in the CNS: kept.** The meaning counts loss of nigral dopaminergic neurons as neuronal loss in the
+  CNS (HPO's term is defined by place, and Parkinson's neuronal loss is nigral first). 3 of the 4 quotes say
+  dopaminergic neurons (23161999, Lewy pathology "resulted in progressive loss of dopamine neurons in the substantia
+  nigra"; 15791003, cell culture; 41507136); 42459575 says "neuronal death" after fibril injection. No human paper:
+  all are mouse, rat or culture studies. Under G3.15p's stricter reading (a narrower term is out) only 42459575 would
+  stay, and the link would fall to 1 paper; say so if that reading becomes the rule.
+- **Postural tremor: kept.** 42097154 (rejected for pill-rolling tremor in G3.13g because it says rest tremor) names
+  "re-emergent postural components or pure postural" tremor "driven by abnormal pallido-thalamo-cortical (PTC)
+  oscillations". 22382359 (the dimmer-switch review) says striato-pallidal activity explains why Parkinson's tremor
+  is seen "during fixed postural holding (re-emergent tremor)". Both are the dimmer-switch model, in which the basal
+  ganglia trigger the tremor and the cerebellar circuit carries it, as tremor's own support (G3.13).
+- **Chronic constipation: both Opus-sound quotes rejected** (`steps/rejected.tsv`). 25476529 and 35897024 say
+  constipation "often precedes the onset of motor symptoms by years" (or decades): that is early onset, not
+  constipation the quote calls chronic. The meaning I wrote admits "lasting months or years before the motor signs",
+  which is too loose; I left the text unchanged (a new meaning re-asks every extraction call) and rejected by hand.
+  A rerun of this link should first tighten that clause. 41231011 says "Colonic alpha-synuclein is associated with
+  chronic constipation", but colonic alpha-synuclein is not named as aggregates or Lewy pathology (Opus: not sound).
+- **Cerebral cortical atrophy: one candidate unchecked.** 41484352, read for global brain atrophy, says "those with
+  evidence of aggregated alpha-synuclein experienced pronounced neurodegeneration and increased cortical thinning"
+  (a CSF seed amplification assay cohort). It names cortical thinning, so it fits the cortical atrophy link, but it
+  was never checked against it. With it, that link would have 1 paper. The papers read say Alzheimer's
+  co-pathology, not Lewy pathology, drives cortical atrophy (42418450).
+
+**Other diseases.** None of the 8 kept quotes is about another disease; 15791003 and 42459575 are general (culture,
+fibril injection).
+
+**Read-outs (Parkinson's).** 122 links (119), 113 at the bar (110), 68 established (67), 50 unsupported (48), 4
+contested; 18 with a sound quote against; 496 quotes (488), 78 human (76). Chains: 428 step chains, 448 gene chains.
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python scripts/diseases/symptom_seeds.py ${P}_symptom_links.json data/diseases/checklists/parkinsons/symptoms.tsv
+    uv run python scripts/diseases/parkinsons_step_links.py          # adds the chronic constipation hand link
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --link-workers 7 --pending FILE \
+        --ids S-hyperactiveBladder,S-gaitImbalance,S-posturalTremor,S-focalDystonia,S-neuronLossCNS,S-corticalAtrophy,S-globalBrainAtrophy
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_step_links.json --out $P/steps \
+        --rejected $P/steps/rejected.tsv --lean $M/StepStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --pending FILE \
+        --ids entericAlphaSynucleinSeeding__chronicConstipation
+    # rounds until 0 pending; then review (both files, with --recheck $P/symptoms-opus and $P/steps-opus),
+    # render_joins.py and render_step_chains.py as in "G3.13g" and "G3.16a, b"
+
 ## G3.13g: Parkinson's, the 11 symptom links still short after G3.13f and G3.16d
 
 **Symptoms 27 to 30 of 58 (46.6 to 51.7 percent): dystonia, monotonic speech and visual hallucination join.**
