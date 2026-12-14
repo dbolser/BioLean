@@ -139,7 +139,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is out; count it "beside the share"); (6) `review`, then `skeleton_chains.py` with both links files, add the note
   to `lean_models.json`, `scripts/dev/lake.sh build BioLean.Lib.Diseases.<Module>.Chains`, `g3.py --disease <slug>`.
   A cheap model (Sonnet) can orchestrate; the reading stays with Opus. Expect 2 to 4 symptoms a disease (Fabry: 4 of
-  20 placed, 68 model calls; alpha-mannosidosis: 2 of 16, 26 calls, PR NNN; no search).
+  20 placed, 68 model calls; alpha-mannosidosis: 2 of 16, 26 calls, PR 162; no search).
 - **G3.15q Fabry disease: search the 25 placed symptom links still short** (bulk; from G3.15c). 16 placed symptoms
   are unjoined: 10 had a quote-less seed read, 6 had no seed paper (abnormal renal tubule morphology, subcutaneous
   nodule, abnormal aortic valve morphology, arthralgia, mucosal telangiectasiae, telangiectasia of the skin). Run
@@ -864,7 +864,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-14 pull request NNN (G3.15p alpha-mannosidosis, Opus 5.5): **alpha-mannosidosis symptoms 16 to 18 of 92,
+- 2026-12-14 pull request 162 (G3.15p alpha-mannosidosis, Opus 5.5): **alpha-mannosidosis symptoms 16 to 18 of 92,
   lowest share 17.4 to 19.6 percent.** G3.15c's route, no search: 16 placed links, 10 read against 23 earlier quoted
   papers; 8 quotes, Haiku 2 sound, Opus 5, all 5 kept after the D5 audit. Frontal bossing and thoracolumbar kyphosis
   join from the skeletal step, on quotes from other skeletal diseases; neurological placements found no causal
