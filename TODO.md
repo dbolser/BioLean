@@ -41,7 +41,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 97.7 percent: 294 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 5 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 766 of them. 4,914 claims on 2,841 terms, 2,139 local, no claim has evidence yet. Of the 7 rows not whole: 3.1.5.1-6 and 3.1.4.2-6 (history of ideas, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.2.1-1 (somatic-only facts, G1.13p) and 3.8.2.3-1 (F7 for Haiku, G1.13q); Opus calls the last two whole. 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 32.1 percent, set by cells: cells 185 of 576 (32.1; 154 without mouse evidence; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150 and 157 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 32.6 percent, set by cells: cells 188 of 576 (32.6; 156 without mouse evidence; 185 before G2.17e batch 6; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157 and G2.17e batch 6 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 1 of 100 small (atypical HUS, G3.12k). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 43.1 percent (symptoms 25 of 58, G3.13f; 21 after G3.13e, PR 141; 19 before, 17 before G3.16e, PR 137; 124 before D4), genes 18 of 39 (46.2; G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12), steps 21 of 38 (55.3; G3.13e; 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (3 at 0 since G3.15, unsearched). Friedreich ataxia lowest 5.3 percent (symptoms 3 of 57; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 5 of 9 (G3.15b, PR 122). Adrenoleukodystrophy lowest 2.2 percent (symptoms 2 of 92; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 3 of 10 (G3.15b, PR 132). Gaucher disease lowest 4.8 percent (symptoms 7 of 147; 0 before G3.15f, PR 146); gene 1 of 1, treatments 4 of 5 (G3.15g; 2 before, G3.15f; taliglucerase alfa unjoined, G3.15l), steps 13 of 21 (G3.15b, PR 139). Fabry disease lowest 17.9 percent (symptoms 12 of 67; 0 before G3.15h); gene 1 of 1, treatments 4 of 4 (G3.15h), steps 14 of 18 (G3.15b, PR 151). Alpha-mannosidosis lowest 17.4 percent (symptoms 16 of 92; 0 before G3.15i); gene 1 of 1, treatment 1 of 1 (G3.15i), steps 5 of 5 (G3.15b, PR 152). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
@@ -331,7 +331,7 @@ Days 1 to 3:
   PMID 43105717): are engineered cells the CL cell? Mature cDC's human quote says "mature CD208+ DCs" (PMID 41410751),
   not conventional DCs by name. Splenic marginal zone macrophage's PMID 3888828 is mouse by its antibody (ER-TR9), not
   by its abstract's words (`cell_function_species.tsv`).
-- **G2.17e The other 96 CL-marker cells with no function in their definition (batch 6+)** (bulk; from G2.17e batch 5).
+- **G2.17e The other 93 CL-marker cells with no function in their definition (batch 7+)** (bulk; from G2.17e batch 6).
   **Rule 4 step-out (2026-12-13, Neon):** across all 171 cells with lineage, marker and paper but no function (163
   CL-marker + 8 HuBMAP-only), `cl-full.obo` and `cl-plus.obo` (v2026-11-13) have **0** `capable_of` (`RO:0002215`),
   `capable_of_part_of` (`RO:0002216`) or `participates_in` (`RO:0000056`) axioms; `go-plus.json.gz` references 3 and
@@ -345,14 +345,27 @@ Days 1 to 3:
   **Batch 5 lessons:** full-text extraction calls run to 170 KB each; pack them by size (about 200 KB a subagent) as
   text files with the prompt broken into lines, not `model_calls split --size 10`. Europe PMC's cut-off bodies crashed
   two runs until `link_evidence.py` retried them (`NET_ERRORS`).
-  **Next step:** (1) run `link_evidence.py run` (`PUB_TYPE:review --max-papers 48 --per-query 12`, `--pending` route) on
-  the 17 newly missed batch-5 statements in `cell_candidate_review_links.json` (68 queued; the other 51 are cached and
-  rerun free); (2) decide whether the 30 CD38/B220/CD24/IgD B-cell splits are worth pinning at all (one paper,
+  **Batch 6 (step 1 only):** the 17 newly missed batch-5 statements ran the review round (`PUB_TYPE:review
+  --max-papers 48 --per-query 12`); 3 cells gained a function (Bm3-delta B cell, fraction D precursor B cell, DN2b
+  thymocyte). 93 cells remain: 51 pinned without a quote (65 of the 68 review-round statements still unconfirmed), 42
+  unpinned. Basophilic myelocyte's review queries returned no paper at all.
+  **Next step:** (1) decide whether the 30 CD38/B220/CD24/IgD B-cell splits are worth pinning at all (one paper,
   PMID 20123131, defines them; a decision for Dan, like D9), and pin the rest: `preBCR-negative large pre-B-II cell`,
   `CD38-high pre-BCR positive cell`, `CD22-positive, CD38-low small pre-B cell`, `CD38-negative immature B cell`,
   `fraction F mature B cell`, `Bm1`/`Bm4`/`Bm5 B cell`, the metamyelocytes, `CD56-negative, CD161-positive immature
   natural killer cell, human`. Leave `immature NK T cell stage IV, mouse` (CL:0002042, CD44+ DX5-high NK1.1-) until
-  CL's stage numbering is checked (see the CL:0002039 note).
+  CL's stage numbering is checked (see the CL:0002039 note). (2) Fraction E immature B cell's 4 Haiku-sound quotes all
+  say "immature B cells" (its parent; rejected under D9); a phrase search (G2.16f route) for "fraction E" or
+  "Hardy fraction E" with receptor editing may find its own sentence. The batch-6 packers (text batches of about
+  200 KB, calls numbered so a subagent never copies a 64-character key) are worth adding to `biolean/model_calls.py`
+  as `split --bytes`.
+- **G2.7 note from G2.17e batch 6:** the orchestrator (Opus 5.5) answered all 8 recheck calls itself, cached as "opus
+  (orchestrator audit)": 4 kept, 4 rejected. Rejected: fraction E immature B cell's 4 quotes (PMIDs 42794504, 42991441,
+  42488680, 42702918) say "immature B cells", the parent. Worth a second look: Bm3-delta B cell rests on "have
+  accumulated the highest number of somatic mutations" (PMID 8738916, human tonsil), a result of hypermutation rather
+  than the act; fraction D's quote (PMID 30060475) is light-chain VJ rearrangement in "small pre-B cells (Hardy fraction
+  D)", marked mouse from the Hardy staging; DN2b's two quotes name it beside DN3 (PMID 39167073, mouse) or DN2a (PMID
+  36268032, species not stated, in an ILC review).
 - **G2.7 note from G2.17e batch 5:** Opus (this batch's auditor) answered the recheck calls itself: 25 of 30 new
   Haiku-sound quotes kept, 5 rejected in the Opus marks with reasons (immature/T1 B cells side by side; "proliferation is
   limited" for T2; "large pre-BII cells" without pre-BCR; "pre-B lymphocytes"; "immature NK cells" with DX5 unstated),
@@ -800,6 +813,11 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-14 pull request (G2.17e batch 6 step 1, Opus 5.5 with Haiku subagents): **cells share 185 to 188 of 576
+  (32.1 to 32.6 percent; 154 to 156 without mouse evidence); G2 moves with it.** Review search on the 17 statements
+  batch 5 missed: 69 extraction calls (2.7 MB) in 14 size-packed Haiku batches, 8 new Haiku-sound quotes, Opus kept 4:
+  Bm3-delta B cell (somatic hypermutation, human), fraction D precursor B cell (light-chain V(D)J recombination, mouse),
+  DN2b thymocyte (TCR rearrangement, 2 reviews). Fraction E's 4 quotes rejected as its parent. 93 cells remain.
 - 2026-12-14 pull request 156 (G3.15g Gaucher enzyme replacement, Opus 5.5): **Gaucher treatments 2 to 4 of 5**
   (imiglucerase, velaglucerase alfa join; taliglucerase alfa still 0, G3.15l); lowest share stays 4.8 percent
   (symptoms). The meanings now accept the drug restoring glucocerebrosidase activity or lowering glucosylceramide,
