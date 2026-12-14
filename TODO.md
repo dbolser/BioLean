@@ -48,6 +48,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G3.16d Parkinson's 15 step links, Opus reread: Opus (personal), started 2026-12-14 01:4x UTC.
+- G3.15m achondroplasia Opus recheck of 146 quotes: Opus (personal), started 2026-12-14 03:0x UTC.
+- G2.17e batch 7 (CL-marker cells): Opus (personal), started 2026-12-14 03:0x UTC.
+- G3.15p alpha-mannosidosis symptom placement: Opus (personal), started 2026-12-14 03:1x UTC.
 
 ## Ready
 
