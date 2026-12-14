@@ -1,0 +1,5 @@
+id	link	pmid	quote	stance
+CL_0000084-isa-01	CL_0000084-isa	37332039	T lymphocytes (T cells) are the major cell components of the adaptive immune system, responsible for mediating cell-based immune responses to keep the host healthy and prevent various types of diseases.	support
+CL_0000766-isa-01	CL_0000766-isa	42727084	In this mini-review, we evaluate current evidence on the role of myeloid immune cells-mononuclear phagocytes and granulocytes-in nonpathological lung epithelial repair.	support
+CL_0000766-isa-03	CL_0000766-isa	37006298	Nonetheless, based on phenotypical similarities, myeloid cells can be broadly divided into three families: the mononuclear phagocytes (dendritic cells, macrophages and monocytes) (11), polymorphonuclear granulocytes (neutrophils, basophils and eosinophils) (12), and mast cells (13).	support
+CL_0002420-isa-01	CL_0002420-isa	42427480	Thymomas are well known to be frequently associated with abundant immature T cells, which are similar to developing thymocytes in the normal infant thymus, namely CD4+CD8+ double-positive T cells (12,13).	support

@@ -31,13 +31,13 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 100 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 107 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
-Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 381 with a
-marker, 276 with a function, 210 with all three. The plan's G2 cells layer counts a cell when all
+Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 388 with a
+marker, 276 with a function, 217 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 391 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
@@ -154,7 +154,7 @@ def cell_CL_0000043 : Cell := Cell.cite [(18466030, 2008), (19231594, 2009), (20
    capableOfP .subclass CL_0000043 GO_0048295]⟩
 
 /-- T cell -/
-def cell_CL_0000084 : Cell := Cell.go (go_CL_0000084 ++ gocam_CL_0000084 ++ mgi_CL_0000084 ++ logdef_CL_0000084) <| ⟨CL_0000084,
+def cell_CL_0000084 : Cell := Cell.quote quoted_CL_0000084 <| Cell.go (go_CL_0000084 ++ gocam_CL_0000084 ++ mgi_CL_0000084 ++ logdef_CL_0000084) <| ⟨CL_0000084,
   [isA .inferred CL_0000084 CL_0000542,
    developsFrom .subclass CL_0000084 CL_0000827],
   [],
@@ -224,7 +224,7 @@ def cell_CL_0000097 : Cell := Cell.mark hubmap_CL_0000097 <| Cell.go (go_CL_0000
    capableOfP .subclass CL_0000097 GO_0030210]⟩
 
 /-- mononuclear phagocyte -/
-def cell_CL_0000113 : Cell := Cell.go (go_CL_0000113 ++ mgi_CL_0000113) <| ⟨CL_0000113,
+def cell_CL_0000113 : Cell := Cell.quote quoted_CL_0000113 <| Cell.go (go_CL_0000113 ++ mgi_CL_0000113) <| ⟨CL_0000113,
   [isA .inferred CL_0000113 CL_0000518,
    isA .subclass CL_0000113 CL_0000842],
   [],
@@ -484,7 +484,7 @@ def cell_CL_0000738 : Cell := Cell.quote quoted_CL_0000738 <| Cell.mark hubmap_C
   [capableOfP .subclass CL_0000738 GO_0001667]⟩
 
 /-- myeloid leukocyte -/
-def cell_CL_0000766 : Cell := Cell.go logdef_CL_0000766 <| ⟨CL_0000766,
+def cell_CL_0000766 : Cell := Cell.quote quoted_CL_0000766 <| Cell.go logdef_CL_0000766 <| ⟨CL_0000766,
   [isA .inferred CL_0000766 CL_0000738,
    isA .subclass CL_0000766 CL_0000763,
    developsFrom .equivalence CL_0000766 CL_0000049],
@@ -632,7 +632,7 @@ def cell_CL_0000784 : Cell := Cell.quote quoted_CL_0000784 <| Cell.go (gocam_CL_
   [capableOfP .subclass CL_0000784 GO_0032606]⟩
 
 /-- mature B cell -/
-def cell_CL_0000785 : Cell := Cell.go mgi_CL_0000785 <| ⟨CL_0000785,
+def cell_CL_0000785 : Cell := Cell.quote quoted_CL_0000785 <| Cell.go mgi_CL_0000785 <| ⟨CL_0000785,
   [isA .subclass CL_0000785 CL_0000145,
    isA .inferred CL_0000785 CL_0001201,
    developsFrom .subclass CL_0000785 CL_0000818],
@@ -674,7 +674,7 @@ def cell_CL_0000789 : Cell := Cell.quote quoted_CL_0000789 <| Cell.go (go_CL_000
   []⟩
 
 /-- immature alpha-beta T cell -/
-def cell_CL_0000790 : Cell := Cell.go mgi_CL_0000790 <| ⟨CL_0000790,
+def cell_CL_0000790 : Cell := Cell.quote quoted_CL_0000790 <| Cell.go mgi_CL_0000790 <| ⟨CL_0000790,
   [isA .inferred CL_0000790 CL_0000789,
    isA .subclass CL_0000790 CL_0002420],
   [],
@@ -846,7 +846,7 @@ def cell_CL_0000811 : Cell := ⟨CL_0000811,
   []⟩
 
 /-- memory T cell -/
-def cell_CL_0000813 : Cell := Cell.go (go_CL_0000813 ++ mgi_CL_0000813 ++ logdef_CL_0000813) <| ⟨CL_0000813,
+def cell_CL_0000813 : Cell := Cell.quote quoted_CL_0000813 <| Cell.go (go_CL_0000813 ++ mgi_CL_0000813 ++ logdef_CL_0000813) <| ⟨CL_0000813,
   [isA .inferred CL_0000813 CL_0002419],
   [],
   []⟩
@@ -3237,7 +3237,7 @@ def cell_CL_0002419 : Cell := Cell.quote quoted_CL_0002419 <| Cell.go (go_CL_000
   []⟩
 
 /-- immature T cell -/
-def cell_CL_0002420 : Cell := Cell.go (mgi_CL_0002420 ++ logdef_CL_0002420) <| ⟨CL_0002420,
+def cell_CL_0002420 : Cell := Cell.quote quoted_CL_0002420 <| Cell.go (mgi_CL_0002420 ++ logdef_CL_0002420) <| ⟨CL_0002420,
   [isA .inferred CL_0002420 CL_0000084],
   [],
   []⟩
@@ -5165,10 +5165,10 @@ def cells : List Cell := [
 /-! The G2 cells share, pinned: the counts the script printed, checked by the kernel. -/
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
-theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 381 := by decide +kernel
+theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 388 := by decide +kernel
 theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 276 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    210 := by decide +kernel
+    217 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 391 := by decide +kernel
 theorem with_all_paper : (cells.filter Cell.withPaper).length = 191 := by decide +kernel
 theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 159 :=

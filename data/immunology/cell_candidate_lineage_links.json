@@ -1,0 +1,259 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "query_filter": "PUB_TYPE:review",
+ "links": [
+  {
+   "id": "CL_0000084-isa",
+   "kind": "cell",
+   "agent": "T cell",
+   "effect": "is_a",
+   "targets": [
+    "lymphocyte"
+   ],
+   "need": 1,
+   "meaning": "A type of lymphocyte whose defining characteristic is the expression of a T cell receptor complex. Also called: T lymphocyte; T-cell; T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000084",
+   "objects": {
+    "lymphocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000542"
+    }
+   }
+  },
+  {
+   "id": "CL_0000113-isa",
+   "kind": "cell",
+   "agent": "mononuclear phagocyte",
+   "effect": "is_a",
+   "targets": [
+    "phagocyte (sensu Vertebrata)",
+    "mononuclear leukocyte"
+   ],
+   "need": 1,
+   "meaning": "A vertebrate phagocyte with a single nucleus.",
+   "seed_pmids": [],
+   "cell": "CL:0000113",
+   "objects": {
+    "phagocyte (sensu Vertebrata)": {
+     "rel": "is_a",
+     "curie": "CL:0000518"
+    },
+    "mononuclear leukocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000842"
+    }
+   }
+  },
+  {
+   "id": "CL_0000145-isa",
+   "kind": "cell",
+   "agent": "professional antigen presenting cell",
+   "effect": "is_a",
+   "targets": [
+    "leukocyte"
+   ],
+   "need": 1,
+   "meaning": "A cell capable of processing and presenting lipid and protein antigens to T cells in order to initiate an immune response.",
+   "seed_pmids": [],
+   "cell": "CL:0000145",
+   "objects": {
+    "leukocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000738"
+    }
+   }
+  },
+  {
+   "id": "CL_0000542-isa",
+   "kind": "cell",
+   "agent": "lymphocyte",
+   "effect": "is_a",
+   "targets": [
+    "mononuclear leukocyte"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte is a leukocyte commonly found in the blood and lymph that has the characteristics of a large nucleus, a neutral staining cytoplasm, and prominent heterochromatin.",
+   "seed_pmids": [],
+   "cell": "CL:0000542",
+   "objects": {
+    "mononuclear leukocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000842"
+    }
+   }
+  },
+  {
+   "id": "CL_0000766-isa",
+   "kind": "cell",
+   "agent": "myeloid leukocyte",
+   "effect": "is_a",
+   "targets": [
+    "leukocyte",
+    "myeloid cell"
+   ],
+   "need": 1,
+   "meaning": "A cell of the monocyte, granulocyte, or mast cell lineage.",
+   "seed_pmids": [],
+   "cell": "CL:0000766",
+   "objects": {
+    "leukocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000738"
+    },
+    "myeloid cell": {
+     "rel": "is_a",
+     "curie": "CL:0000763"
+    }
+   }
+  },
+  {
+   "id": "CL_0000785-isa",
+   "kind": "cell",
+   "agent": "mature B cell",
+   "effect": "is_a",
+   "targets": [
+    "professional antigen presenting cell",
+    "B cell, CD19-positive"
+   ],
+   "need": 1,
+   "meaning": "A B cell that is mature, having left the bone marrow. Initially, these cells are IgM-positive and IgD-positive, and they can be activated by antigen. Also called: mature B lymphocyte; mature B-cell; mature B-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000785",
+   "objects": {
+    "professional antigen presenting cell": {
+     "rel": "is_a",
+     "curie": "CL:0000145"
+    },
+    "B cell, CD19-positive": {
+     "rel": "is_a",
+     "curie": "CL:0001201"
+    }
+   }
+  },
+  {
+   "id": "CL_0000790-isa",
+   "kind": "cell",
+   "agent": "immature alpha-beta T cell",
+   "effect": "is_a",
+   "targets": [
+    "alpha-beta T cell",
+    "immature T cell"
+   ],
+   "need": 1,
+   "meaning": "An alpha-beta T cell that has an immature phenotype and has not completed T cell selection. Also called: immature alpha-beta T lymphocyte; immature alpha-beta T-cell; immature alpha-beta T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000790",
+   "objects": {
+    "alpha-beta T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000789"
+    },
+    "immature T cell": {
+     "rel": "is_a",
+     "curie": "CL:0002420"
+    }
+   }
+  },
+  {
+   "id": "CL_0000813-isa",
+   "kind": "cell",
+   "agent": "memory T cell",
+   "effect": "is_a",
+   "targets": [
+    "mature T cell"
+   ],
+   "need": 1,
+   "meaning": "A long-lived, antigen-experienced T cell that has acquired a memory phenotype including distinct surface markers and the ability to differentiate into an effector T cell upon antigen reexposure. Also called: memory T lymphocyte; memory T-cell; memory T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000813",
+   "objects": {
+    "mature T cell": {
+     "rel": "is_a",
+     "curie": "CL:0002419"
+    }
+   }
+  },
+  {
+   "id": "CL_0002420-isa",
+   "kind": "cell",
+   "agent": "immature T cell",
+   "effect": "is_a",
+   "targets": [
+    "T cell"
+   ],
+   "need": 1,
+   "meaning": "A T cell that has not completed T cell selection. Also called: immature T-cell.",
+   "seed_pmids": [],
+   "cell": "CL:0002420",
+   "objects": {
+    "T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000084"
+    }
+   }
+  },
+  {
+   "id": "CL_0017005-isa",
+   "kind": "cell",
+   "agent": "lymphoblast",
+   "effect": "is_a",
+   "targets": [
+    "lymphocyte"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte that has gotten larger after being stimulated by an antigen.",
+   "seed_pmids": [],
+   "cell": "CL:0017005",
+   "objects": {
+    "lymphocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000542"
+    }
+   }
+  },
+  {
+   "id": "CL_2000001-isa",
+   "kind": "cell",
+   "agent": "peripheral blood mononuclear cell",
+   "effect": "is_a",
+   "targets": [
+    "circulating cell",
+    "mononuclear leukocyte"
+   ],
+   "need": 1,
+   "meaning": "A leukocyte with a single non-segmented nucleus in the mature form found in the circulatory pool of blood. Also called: PBMC.",
+   "seed_pmids": [],
+   "cell": "CL:2000001",
+   "objects": {
+    "circulating cell": {
+     "rel": "is_a",
+     "curie": "CL:0000080"
+    },
+    "mononuclear leukocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000842"
+    }
+   }
+  },
+  {
+   "id": "CL_2000074-isa",
+   "kind": "cell",
+   "agent": "splenocyte",
+   "effect": "is_a",
+   "targets": [
+    "leukocyte"
+   ],
+   "need": 1,
+   "meaning": "Any leukocyte that is part of a spleen.",
+   "seed_pmids": [],
+   "cell": "CL:2000074",
+   "objects": {
+    "leukocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000738"
+    }
+   }
+  }
+ ]
+}
