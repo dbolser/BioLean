@@ -76,6 +76,8 @@ batch's run into immune_cells-markers never edit one marks file.
 G2.18d pins both a candidate marker and a candidate function for tissue cells with a definition paper but neither
 (group C), in a block of each file; their runs go into immune_cells-markers-g2.18d and immune_cells-functions-g2.18d
 (`--ids` the batch's links, `sound --round g2.18d-markers` and `g2.18d-functions`).
+G2.18b batch 2 pins 20 more marker-only cells (group B) in its own block of the file; their run goes into
+immune_cells-markers-g2.18b2 (`--ids` the block's links, `sound --round g2.18b2`).
 
 Lineage of candidate-marker cells (task G2.18c). A cell with no marker was never in `links`, so one with no definition
 paper has no is_a statement either. `candidate-lineage` writes one for each cell of cell_marker_candidates.tsv with no
@@ -125,7 +127,8 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.18c': EVIDENCE / 'immune_cells-markers-g2.18c',
           'g2.18c-lineage': EVIDENCE / 'immune_cells-lineage-reviews',
           'g2.18d-markers': EVIDENCE / 'immune_cells-markers-g2.18d',
-          'g2.18d-functions': EVIDENCE / 'immune_cells-functions-g2.18d'}  # Opus: the dir + '-opus'
+          'g2.18d-functions': EVIDENCE / 'immune_cells-functions-g2.18d',
+          'g2.18b2': EVIDENCE / 'immune_cells-markers-g2.18b2'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
 CANDIDATE_REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_review_links.json'

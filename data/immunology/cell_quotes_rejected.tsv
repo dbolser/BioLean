@@ -16,3 +16,6 @@ CL_0000779-function	17955494	about osteoclasts in general (its parent), not mult
 CL_4033087-marker	37468587	about Hofbauer cells (placental macrophages defined as Hofbauer cells), its child; a child stand-in (D9)	Opus 5.5 (G2.18d lead read)
 CL_4033087-marker	42344922	about Hofbauer cells (HC identity), its child; a child stand-in (D9)	Opus 5.5 (G2.18d lead read)
 CL_4072015-marker	34741169	says monocyte-derived Kupffer cells have lower CLEC4F than embryonically derived ones; a comparison, not that they carry it	Opus 5.5 (G2.18d lead read)
+CL_0000043-marker	36424895	about basophils as a whole (with mast cells), not the mature basophil: a broader population, the parent basophil	Opus 5.5 (G2.18b batch 2, read of the new marker quotes)
+CL_0000043-marker	9813077	about basophils as a whole (HDC in mast cells and basophils), not the mature basophil: a broader population, the parent basophil	Opus 5.5 (G2.18b batch 2, read of the new marker quotes)
+CL_0000879-marker	37774709	LYVE1 is refused for meningeal macrophage: G2.18d pinned it on its parent border associated macrophage, so the row was taken off (D9)	Opus 5.5 (G2.18b batch 2, rebase on G2.18d)
