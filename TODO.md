@@ -46,9 +46,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G1.13s (PR 177) in review: CI passes; the local Attack2 build (3 slow modules CI skips) died at 09:28 UTC with the sign-in change, never finished. Rerun it, then land.
-- G3.13i Parkinson's: unlinked checklist symptoms a step can reach (from G3.13h): Opus (personal), started 2026-12-14 09:0x UTC.
-  STOPPED 09:40 UTC (sign-in change); partial work on branch `t3/parkinsons-unlinked-symptoms`, resume from there.
+- G1.13s (PR 177) in review: local Attack2 build passed 2026-12-14 (3,282 jobs); merged main again (board, changelog), CI rerunning; lands when green.
+- G3.13i Parkinson's unlinked symptoms: finished as PR 182 (symptoms 30 to 33 of 58), in review; lands when CI is green.
 - G2.18d short-cell review round + batch 2: Opus (personal), started 2026-12-14 09:1x UTC.
   STOPPED 09:40 UTC (sign-in change); partial work on branch `t3/g2-18d-cells-batch-two`, resume from there.
 
