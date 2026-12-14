@@ -1,0 +1,180 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "links": [
+  {
+   "id": "CL_0000236-isa",
+   "kind": "cell",
+   "agent": "B cell",
+   "effect": "is_a",
+   "targets": [
+    "lymphocyte of B lineage"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte of B lineage that is capable of B cell mediated immunity. Also called: B lymphocyte; B-cell; B-lymphocyte.",
+   "seed_pmids": [
+    "32296650",
+    "34408415",
+    "40083548",
+    "40779187"
+   ],
+   "cell": "CL:0000236",
+   "objects": {
+    "lymphocyte of B lineage": {
+     "rel": "is_a",
+     "curie": "CL:0000945"
+    }
+   }
+  },
+  {
+   "id": "CL_0000492-isa",
+   "kind": "cell",
+   "agent": "CD4-positive helper T cell",
+   "effect": "is_a",
+   "targets": [
+    "CD4-positive, alpha-beta T cell"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, alpha-beta T cell that cooperates with other lymphocytes via direct contact or cytokine release to initiate a variety of immune functions. Also called: CD4-positive helper T lymphocyte; CD4-positive helper T-cell; CD4-positive helper T-lymphocyte; CD4-positive T-helper cell.",
+   "seed_pmids": [
+    "29895956",
+    "39891756",
+    "40642056",
+    "41836149"
+   ],
+   "cell": "CL:0000492",
+   "objects": {
+    "CD4-positive, alpha-beta T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000624"
+    }
+   }
+  },
+  {
+   "id": "CL_0000624-isa",
+   "kind": "cell",
+   "agent": "CD4-positive, alpha-beta T cell",
+   "effect": "is_a",
+   "targets": [
+    "mature alpha-beta T cell"
+   ],
+   "need": 1,
+   "meaning": "A mature alpha-beta T cell that expresses an alpha-beta T cell receptor and the CD4 coreceptor. Also called: CD4-positive, alpha-beta T lymphocyte; CD4-positive, alpha-beta T-cell; CD4-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [
+    "39007133"
+   ],
+   "cell": "CL:0000624",
+   "objects": {
+    "mature alpha-beta T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000791"
+    }
+   }
+  },
+  {
+   "id": "CL_0000625-isa",
+   "kind": "cell",
+   "agent": "CD8-positive, alpha-beta T cell",
+   "effect": "is_a",
+   "targets": [
+    "mature alpha-beta T cell"
+   ],
+   "need": 1,
+   "meaning": "A T cell expressing an alpha-beta T cell receptor and the CD8 coreceptor. Also called: CD8-positive, alpha-beta T lymphocyte; CD8-positive, alpha-beta T-cell; CD8-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [
+    "39007133"
+   ],
+   "cell": "CL:0000625",
+   "objects": {
+    "mature alpha-beta T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000791"
+    }
+   }
+  },
+  {
+   "id": "CL_0000738-isa",
+   "kind": "cell",
+   "agent": "leukocyte",
+   "effect": "is_a",
+   "targets": [
+    "motile cell",
+    "eukaryotic cell",
+    "hematopoietic cell",
+    "nucleate cell"
+   ],
+   "need": 1,
+   "meaning": "An achromatic cell of the myeloid or lymphoid lineages capable of ameboid movement, found in blood or other tissue. Also called: leucocyte; WBC; white blood cell.",
+   "seed_pmids": [
+    "29040228",
+    "34099704",
+    "35204339",
+    "41867475"
+   ],
+   "cell": "CL:0000738",
+   "objects": {
+    "motile cell": {
+     "rel": "is_a",
+     "curie": "CL:0000219"
+    },
+    "eukaryotic cell": {
+     "rel": "is_a",
+     "curie": "CL:0000255"
+    },
+    "hematopoietic cell": {
+     "rel": "is_a",
+     "curie": "CL:0000988"
+    },
+    "nucleate cell": {
+     "rel": "is_a",
+     "curie": "CL:0002242"
+    }
+   }
+  },
+  {
+   "id": "CL_0000815-isa",
+   "kind": "cell",
+   "agent": "regulatory T cell",
+   "effect": "is_a",
+   "targets": [
+    "mature T cell"
+   ],
+   "need": 1,
+   "meaning": "A T cell which regulates overall immune responses as well as the responses of other T cell subsets through direct cell-cell contact and cytokine release. Also called: regulatory T lymphocyte; regulatory T-cell; regulatory T-lymphocyte; Treg.",
+   "seed_pmids": [
+    "34440235",
+    "35693802",
+    "37619505",
+    "38129374",
+    "39050796"
+   ],
+   "cell": "CL:0000815",
+   "objects": {
+    "mature T cell": {
+     "rel": "is_a",
+     "curie": "CL:0002419"
+    }
+   }
+  },
+  {
+   "id": "CL_0000817-isa",
+   "kind": "cell",
+   "agent": "precursor B cell",
+   "effect": "is_a",
+   "targets": [
+    "B cell, CD19-positive"
+   ],
+   "need": 1,
+   "meaning": "A precursor B cell is a B cell with the phenotype CD10-positive.",
+   "seed_pmids": [
+    "41373522"
+   ],
+   "cell": "CL:0000817",
+   "objects": {
+    "B cell, CD19-positive": {
+     "rel": "is_a",
+     "curie": "CL:0001201"
+    }
+   }
+  }
+ ]
+}
