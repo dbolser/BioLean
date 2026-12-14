@@ -48,6 +48,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G2.18a candidate markers (code): Opus (personal), started 2026-12-14 05:0x UTC.
+- G3.15o Friedreich ataxia turn-downs: Opus (personal), started 2026-12-14 05:4x UTC.
+- G3.15o adrenoleukodystrophy turn-downs: Opus (personal), started 2026-12-14 05:4x UTC.
 
 ## Ready
 
