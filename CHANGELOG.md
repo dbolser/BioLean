@@ -2,6 +2,25 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-14 (G1.13s: the is_a closure rebuilt on the pinned releases)
+
+- **652 of the 702 non-local A-level curies are now in the is_a closure (459 before), and 3 more are recorded as
+  retired.** `used_curies.json` dated from program 01 (1,534 used); collected again it holds 17,574, 7,209 of them in
+  the ten imported ontologies, so the closure grew from 3,588 terms and 4,897 edges to 13,493 and 19,430. Same pinned
+  releases (GO 2026-07-26 from an old scratchpad copy, the rest from their dated release URLs; every `data-version`
+  matches); the old inputs reproduce the old files byte for byte. NCBITaxon is the exception: OLS4 keeps no old release,
+  so 735 new taxa come from 2026-11-09 and the version line now says so. The 47 still missing have no imported source
+  (ENVO 13, PO 8, TAXRANK 8 and 9 other ontologies) or no numeric id (PR:P01275).
+- **One tree literal of 13,493 nodes overflows Lean's compiler; 16 subtree definitions do not.** `IsA.lean` builds in
+  53 s (2 GB); the tests' counts are pinned at the new size.
+- **G1 97.7 to 96.3 percent (294 to 290 of 301).** 15 rows' read-backs changed (14 by a label, 1 by a selector
+  addition) and were judged again, one call per subagent. Two losses come from the labels: "minisatellite (variable
+  number tandem repeat, VNTR)" now reads "minisatellite", so 3.8.4.3-2 no longer states the general VNTR fact for
+  Haiku, and "pre-mRNA" now reads "protein_coding_primary_transcript", so 3.4.2-7 loses F3 for both judges. 3.3.4.1-7
+  (Haiku only) and 3.4.2-2 are fresh draws on facts the swaps do not touch. Batched calls first gave different
+  verdicts on 3 of the rows, which is why the house rule says one call per subagent. `docs/g1-judge.md`, "G1.13s".
+- **Kimball grounds "bacterium" as NCBITaxon:1869227**, an unclassified taxon literally named "bacterium", not Bacteria;
+  it pulls "unclassified Bacteria" into the closure.
 ## 2026-12-14 (G2.18c: broad groupings, candidate markers and a review lineage round)
 
 - **Cells share unchanged at 191 of 576 (33.2 percent; 159 without mouse).** Seven of the 12 broad groupings pinned

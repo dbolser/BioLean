@@ -12,7 +12,7 @@ links among them.
 Writes data/ontology/isa.json (terms with label, GO namespace, parents; retired used terms; missing ones) and
 BioLean/Ontology/IsA.lean. Standard library only (and `obo.py`).
 Usage: uv run python scripts/ontology/import_isa.py [obo_dir]   (default /tmp/obo; missing OBO files are downloaded)"""
-import os, re, sys, json, time, pathlib, collections, urllib.parse, urllib.error
+import os, re, sys, json, time, pathlib, functools, collections, urllib.parse, urllib.error
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import obo
 
@@ -77,10 +77,16 @@ for pre, fn in FILES.items():
     print(f'{pre}: {len(T)} stanzas in {fn}; closure +{len(terms) - n0} terms', file=sys.stderr)
 
 # NCBITaxon from OLS4, one entity per closure term (label, obsolete, replaced_by, hierarchical parents). The cache
-# records the release it was filled from; delete it to refetch against a newer one.
+# records the release it was filled from, and under `later` any newer release OLS4 served terms fetched since (it keeps
+# no old releases); delete it to refetch every term against the current one.
 OLS = 'https://www.ebi.ac.uk/ols4/api/v2/ontologies/ncbitaxon/entities/'
-cache = (json.load(open(CACHE)) if os.path.exists(CACHE) else
-         {'version': json.load(obo.request('https://www.ebi.ac.uk/ols4/api/ontologies/ncbitaxon'))['version'], 'terms': {}})
+live = functools.cache(lambda: json.load(obo.request('https://www.ebi.ac.uk/ols4/api/ontologies/ncbitaxon'))['version'])
+cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {'version': live(), 'terms': {}}
+
+
+def fetched():
+    """Note the release a term is being fetched from, when it is newer than the cache's."""
+    if live() != cache['version'] and live() not in cache.setdefault('later', []): cache['later'].append(live())
 IRI = 'http://purl.obolibrary.org/obo/'
 curie_of = lambda iri: iri.removeprefix(IRI).replace('_', ':', 1)
 
@@ -99,6 +105,7 @@ def record(d):
 def taxon(c):
     seen = cache['terms']
     if c not in seen:
+        fetched()
         try: seen[c] = record(json.load(obo.request(OLS + quote_iri(c))))
         except urllib.error.HTTPError as e:
             if e.code != 404: raise
@@ -112,6 +119,7 @@ def children(c):
     """The direct NCBI children of `c` (OLS4 hierarchicalChildren, one page); each child is cached as a term too."""
     seen = cache.setdefault('children', {})
     if c not in seen:
+        fetched()
         url = OLS.replace('/entities/', '/classes/') + quote_iri(c) + '/hierarchicalChildren?size=1000'
         d = json.load(obo.request(url))
         assert d['totalPages'] <= 1, f'{c}: more than one page of children'
@@ -139,7 +147,7 @@ for t in TARGETS:
     n0 = len(terms); close([k for k in kids if k not in binned[t]], taxon_term)
     print(f'{t} {taxon(t)["label"]}: {len(kids)} NCBI children, {len(binned[t])} bins left out, '
           f'+{len(terms) - n0} terms', file=sys.stderr)
-versions['NCBITaxon'] = f'OLS4 API ncbitaxon {cache["version"]}'
+versions['NCBITaxon'] = f'OLS4 API ncbitaxon {cache["version"]}' + ''.join(f', later terms {v}' for v in cache.get('later', []))
 
 # encode, check, summarise
 def code(c):
@@ -171,12 +179,19 @@ for c, t in terms.items():
 rows = sorted((code(c), t['label'], [code(p) for p in t['parents']], sorted(map(code, kids[c]))) for c, t in terms.items())
 
 
-def tree(rows, ind):
-    """A balanced search tree literal over sorted rows, one node per line."""
+SPLIT = 4      # subtrees this deep are their own definitions: one 13,000-node literal overflows Lean's compiler
+parts = []     # (name, literal) of the split-off subtrees, emitted before `tree`
+
+
+def tree(rows, ind, depth=0):
+    """A balanced search tree literal over sorted rows, one node per line; subtrees at depth SPLIT become `treeN`."""
     if not rows: return '.leaf'
+    if depth == SPLIT:
+        parts.append((f'tree{len(parts)}', tree(rows, '', depth + 1)))
+        return parts[-1][0]
     m = len(rows) // 2
     k, lab, ps, cs = rows[m]
-    sub = lambda r: tree(r, ind + '  ') if len(r) == 0 else f'({tree(r, ind + "  ")})'
+    sub = lambda r: tree(r, ind + '  ', depth + 1) if len(r) == 0 else f'({tree(r, ind + "  ", depth + 1)})'
     return (f'.node {pair(k)} "{lean_str(lab)}" [{", ".join(map(pair, ps))}] [{", ".join(map(pair, cs))}]\n'
             f'{ind}  {sub(rows[:m])}\n{ind}  {sub(rows[m + 1:])}')
 
@@ -228,7 +243,11 @@ def Tree.toList : Tree → List (Code × String × List Code)
   | .leaf => []
   | .node k lab ps _ l r => l.toList ++ (k, lab, ps) :: r.toList
 ''',
-     'set_option maxRecDepth 100000 in', '/-- The closure. -/', f'def tree : Tree :=\n  {tree(rows, "")}', '']
+     ]
+top = tree(rows, '')
+for name, lit in parts:
+    L += ['set_option maxRecDepth 100000 in', f'/-- A subtree of the closure. -/', f'def {name} : Tree :=\n  {lit}', '']
+L += ['/-- The closure. -/', f'def tree : Tree :=\n  {top}', '']
 rt = [(c, r) for c, r in sorted(retired.items()) if code(c)]
 L += ['/-- Used terms their ontology has retired: obsolete, or merged into another term (an alt_id), with',
       'the `replaced_by` targets (none if the ontology only says `consider`). -/',

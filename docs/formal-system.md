@@ -48,7 +48,8 @@ sections 1 to 5 below describe the core of 2026-11-01 and were not re-checked ag
 - **Entity k**: a CURIE and a label. **Rel**: an RO, BFO or rdfs id plus an inverse flag.
   `Rel.accepts` checks only the BFO sort against RO's domain and range.
 - **Data**: RO has 642 relations, 164 chains (126 on, 38 blocked), 124 inverses, 45 transitive. The
-  is_a closure of used terms has 3,588 terms and 4,897 edges (pinned in `Tests/`).
+  is_a closure of used terms has 13,493 terms and 19,430 edges (pinned in `Tests/`; 3,588 and 4,897
+  before G1.13s).
 - **Context is refinement.** `Entity.refine e r f` is e ⊓ ∃r.f, same kind, curie `e&r=(f)`.
   `Entity.inCtx` applies a `Ctx` in a fixed order, so one context gives one curie.
 - **Ctx** (7 fields): anatomy, cellType, component, stage (GO process), lifeStage (UBERON),
