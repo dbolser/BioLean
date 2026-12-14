@@ -7,9 +7,23 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.GaucherDisease
 
--- drug_imiglucerase_glucosylceramidaseActivity: no sound quote, no statement.
+def drug_imiglucerase_glucosylceramidaseActivity : Statement where
+  id := "drug_imiglucerase_glucosylceramidaseActivity"
+  text := "imiglucerase raises glucosylceramidase activity"
+  claim := .effect imiglucerase .pos (.activity s_glucocerebrosidaseDeficiency)
+  evidence := [
+    { pmid := 30128966, year := 2019, kind := .observational, polarity := .supports, note := "A pharmacokinetic analysis of imiglucerase showed a two-compartment model with a high peak followed by a two-phase exponential decay (fast phase half-life: 0.36 days; slow phase half-life: 9.7 days) leading to a median 1.4-fold increase in glucocerebrosidase intra-monocyte activity from the pre-treatment activity (p = 0.04)." },
+    { pmid := 42244925, year := 2026, kind := .observational, polarity := .supports, note := "The first-line treatment for symptomatic type 1 and type 3 Gaucher disease is enzyme replacement therapy (imiglucerase), whereas none of the enzyme replacement therapies is indicated for type 2 Gaucher disease, since treatment has no impact on the rapid progression of its severe neurological symptoms.6 In type 1 GD, enzyme replacement therapy breaks down the glucosylceramide accumulated in the tissues, thereby improving haematological abnormalities, hepatosplenomegaly and patients' quality of life.7" }
+  ]
 
--- drug_velaglucerase_glucosylceramidaseActivity: no sound quote, no statement.
+def drug_velaglucerase_glucosylceramidaseActivity : Statement where
+  id := "drug_velaglucerase_glucosylceramidaseActivity"
+  text := "velaglucerase alfa raises glucosylceramidase activity"
+  claim := .effect velaglucerase .pos (.activity s_glucocerebrosidaseDeficiency)
+  evidence := [
+    { pmid := 34299318, year := 2021, kind := .observational, polarity := .supports, note := "A steeper and faster decrease of lyso-Gb1 levels was shown in velaglucerase alfa." },
+    { pmid := 41181181, year := 2025, kind := .observational, polarity := .supports, note := "In our study, treatment with velaglucerase alfa determined a rapid decrease in Lyso-Gb1 levels within 6 months of therapy, substantial decreases in chitotriosidase activity, and normalization of spleen and liver sizes with 6 months of treatment in the majority of patients." }
+  ]
 
 -- drug_taliglucerase_glucosylceramidaseActivity: no sound quote, no statement.
 
