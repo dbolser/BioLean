@@ -41,7 +41,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 97.7 percent: 294 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 5 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 766 of them. 4,914 claims on 2,841 terms, 2,139 local, no claim has evidence yet. Of the 7 rows not whole: 3.1.5.1-6 and 3.1.4.2-6 (history of ideas, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.2.1-1 (somatic-only facts, G1.13p) and 3.8.2.3-1 (F7 for Haiku, G1.13q); Opus calls the last two whole. 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 31.8 percent, set by cells: cells 183 of 576 (31.8; 152 without mouse evidence; 175 before G2.17e batch 5; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144 and G2.17e batch 5 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 32.1 percent, set by cells: cells 185 of 576 (32.1; 154 without mouse evidence; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150 and G2.16f |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 1 of 100 small (atypical HUS, G3.12k). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 43.1 percent (symptoms 25 of 58, G3.13f; 21 after G3.13e, PR 141; 19 before, 17 before G3.16e, PR 137; 124 before D4), genes 18 of 39 (46.2; G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12), steps 21 of 38 (55.3; G3.13e; 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (3 at 0 since G3.15, unsearched). Friedreich ataxia lowest 5.3 percent (symptoms 3 of 57; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 5 of 9 (G3.15b, PR 122). Adrenoleukodystrophy lowest 2.2 percent (symptoms 2 of 92; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 3 of 10 (G3.15b, PR 132). Gaucher disease lowest 4.8 percent (symptoms 7 of 147; 0 before G3.15f, PR 146); gene 1 of 1, treatments 2 of 5 (G3.15f; the 3 enzyme replacements unjoined), steps 13 of 21 (G3.15b, PR 139). Fabry disease lowest 0 percent (gene 0 of 1, treatments 0 of 4); symptoms 12 of 67, steps 14 of 18 (G3.15b, PR 151; 0 before). Alpha-mannosidosis lowest 17.4 percent (symptoms 16 of 92; 0 before G3.15i); gene 1 of 1, treatment 1 of 1 (G3.15i), steps 5 of 5 (G3.15b, PR 152). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
@@ -50,7 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.15g Gaucher enzyme replacement drugs: Opus (personal), delegated thread, started 2026-12-13 23:40 UTC.
 - G3.15b cystinosis: Opus (personal), delegated thread, started 2026-12-13 23:52 UTC.
 - G3.15b achondroplasia: Opus (personal), delegated thread, started 2026-12-13 21:5x UTC.
-- G2.16f the 21 cells G2.16e left out: Opus (personal), delegated thread, started 2026-12-13 22:5x UTC.
 
 ## Ready
 
@@ -290,16 +289,27 @@ Days 1 to 3:
   data show the step?
 - **G2.9i Three remaining ambiguous rows** (from G2.9g and G2.13c). POLR3A and SH2B3 fit no available candidate
   by inheritance. TRAF3 awaits the OMIM override decision under Blocked on Dan.
-- **G2.16f The 21 cells G2.16e left out** (deep, small; from G2.16e). 11 lack only a lineage quote: mature eosinophil, B
-  cell, CD4-positive helper T cell, CD4-positive alpha-beta T cell, CD8-positive alpha-beta T cell, mature NK T cell,
-  mature T cell, precursor B cell, activated CD4-positive alpha-beta T cell, leukocyte, regulatory T cell. Two review
-  rounds (G2.16d, G2.16e) found none Opus calls sound: reviews state lineage as subset lists ("T cells are divided into
-  CD4 and CD8"), which Opus reads as partial. Step out first: does a subset list state that each listed subset is a
-  kind of the parent? If Dan says yes, recheck the cached Haiku-sound is_a quotes (`immune_cells-reviews/marks.tsv`)
-  with that reading, for the listed child only (not the parent's is_a, Codex's PR 95 catch). Up to 11 cells. The other
-  10 also lack a marker or function: DN4 thymocyte (pre-TCR, 3 reviews), the 3 CD69 double-positive subsets and
-  Gr1-high myeloid suppressor cell waited on Dan's stand-in question: **D9 (Dan, 2026-12-13) answered it, no stand-in;
-  they need their own quotes.**
+- **G2.16f The 19 cells G2.16e left out, after the phrase search** (deep, small; from G2.16f). 9 lack only a lineage
+  quote: mature eosinophil, B cell, CD4-positive helper T cell, CD4-positive alpha-beta T cell, CD8-positive alpha-beta T
+  cell, mature NK T cell, mature T cell, precursor B cell, activated CD4-positive alpha-beta T cell (leukocyte and
+  regulatory T cell joined in G2.16f). Phrase search of Europe PMC full texts finds the definition sentences open
+  queries missed (`cell_lineage_seeds.tsv`), but the checkers turn most down for a reason that is Dan's call (Blocked on
+  Dan, "parent's qualifier only in the cell's name"). The other 10 also lack a marker or function: DN4 thymocyte
+  (pre-TCR, 3 reviews), the 3 CD69 double-positive subsets, Gr1-high myeloid suppressor cell (D9: no stand-in, they need
+  their own quotes), CD4-positive type I NK T cell secreting IL-4, CD19-positive B cell, bone marrow macrophage, adipose
+  macrophage, mature CD14-positive dermal dendritic cell.
+  **Next step:** if Dan says yes to the Blocked question, rerun the Opus recheck with that reading on the Haiku-unsound
+  seed quotes of `data/evidence/immune_cells-lineage/marks.tsv` (CD4-positive helper T cell: 4; B cell: 3), which needs
+  `confirmed()` to accept a quote Haiku marked unsound when Opus marks it sound under a recorded rule. Either way, phrase
+  search for mature NK T cell ("mature NKT cells" with αβ) and for the 10 cells that lack a marker or function (their
+  defining phenotype as an exact phrase), with the same seed route.
+- **G2.7 note from G2.16f:** regulatory T cell counts on 3 quotes (2 more are about chickens and are left out), all
+  "Tregs are a subset of mature T cells" in so many words; none names CD4, CD25 or Foxp3, so they are about Tregs as a
+  whole (unlike PMID 15032588, rejected in PR 95). PMID 34440235 is a general sentence in a mouse study's introduction,
+  marked species not stated; PMID 38129374 is marked human from its myeloma review's context. Leukocyte's PMID 34099704
+  is an appositive in a mouse paper's introduction ("In leukocytes, specialized motile cells that perform immune
+  surveillance"). All 8 Opus answers were written by the orchestrator (Opus 5.5) as the audit, cached as "opus
+  (orchestrator audit)".
 - **G2.7 note from G2.16b and G2.16d:** sample the 49 stated quotes in `data/immunology/cell_quotes.tsv` (51 less 2
   other species). 19 are about mouse cells, 20 name no species; several state the cell's lineage only through a list of
   subsets ("divided into DN1 to DN4", "T cells are divided into alpha-beta or gamma-delta"). G2.16d's
@@ -677,6 +687,16 @@ Any time:
   not contested or refuted (Parkinson's would lose GPNMB and any other contested join). Recommendation: (b) for
   joins, since the share is meant to say the model explains the item.
 
+- **Cell lineage: may the parent's qualifier come from the cell's own name? (G2.16f)** CL's parents carry a qualifier:
+  B cell is_a "lymphocyte of B lineage"; CD4-positive helper T cell is_a "CD4-positive, alpha-beta T cell". Reviews say
+  "B cells are a type of lymphocyte" (PMIDs 34408415, 40083548, 40779187) and "αβ T cells are divided into CD4+ helper
+  T cells ... and CD8+ cytotoxic T cells" (29895956, 41836149, 40642056). The checker turns these down: the quote gives
+  only "lymphocyte" or "αβ T cells", and "B lineage" or "CD4-positive" comes from the cell's name. Options: (a) keep
+  the rule; (b) accept a quote that states the parent's kind when the rest of the parent is in the cell's own name: B
+  cell and CD4-positive helper T cell join (185 to 187). A sharper case of the same question: mature T cell is_a T cell,
+  mature eosinophil is_a eosinophil and activated CD4-positive alpha-beta T cell is_a CD4-positive alpha-beta T cell are
+  true by the name alone; no paper says them, so under (a) these 3 can never count. Recommendation: (b), and count a
+  name-entailed is_a without a quote, reported beside the share as "by name" (3 more, to 190).
 - **Is the gene checklist too wide for a mechanism model? (G3.17k)** No import fixes type 2 diabetes genes:
   Reactome, GO-CAM and IEA GO together place 3 more of the 207 unlinked genes. The cause is D12's list: 216 of 243
   genes are there by a GWAS locus alone (Open Targets guesses the gene; curated GO places 27, 12.5 percent), 27 by
@@ -786,6 +806,15 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request (G2.16f, Opus 5.5 with Haiku subagents): **cells share 183 to 185 of 576 (31.8 to 32.1
+  percent; 152 to 154 without mouse evidence); G2 moves with it.** Leukocyte ("White blood cells, also called
+  leukocytes, are hematopoietic cells", "leukocytes are nucleated cells", "specialized motile cells"; 3 papers) and
+  regulatory T cell ("Tregs are a subset of mature T cells"; 3 counted, 2 chicken left out) join. Step-out: open review
+  queries never found such sentences, so exact-phrase search of Europe PMC open-access full texts found them (20 seed
+  papers for 7 cells, `cell_lineage_seeds.tsv`; new `cell_quotes.py lineage`, round `g2.16f`). Haiku marked 10 of 31
+  sound; the Opus audit kept 9 (precursor B cell's pro-B and pre-B quote rejected, as in G2.16d). Haiku turned down B
+  cell's and CD4-positive helper T cell's subset sentences because the parent's qualifier is only in the cell's name:
+  a question for Dan (Blocked). No swapped answers held back. 19 of the 21 cells remain.
 - 2026-12-13 pull request 154 (G3.15i alpha-mannosidosis joins, Opus 5.5): **alpha-mannosidosis lowest share 0 to
   17.4 percent** (gene 0 to 1 of 1, treatment 0 to 1 of 1; symptoms 16 of 92 now set it). MAN2B1 raises step 2
   (glycoprotein breakdown; curated GO) on 2 papers; velmanase alfa lowers step 1 (the enzyme deficiency) on 3 papers.

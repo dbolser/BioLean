@@ -56,6 +56,20 @@ and `pin` reads that round too. import_cl.py accepts a quoted function that is a
   uv run python scripts/evidence/link_evidence.py check --links data/immunology/cell_candidate_links.json \\
       --quotes data/evidence/immune_cells-functions/sound.tsv --out data/evidence/immune_cells-functions-opus \\
       --checker-model opus --pending P
+
+Lineage by phrase search (task G2.16f). Two review rounds found no sound is_a quote for 11 cells: open queries return
+papers that use the cell's name, not ones that define it. data/immunology/cell_lineage_seeds.tsv pins, by hand, papers
+whose full text holds a definition-style sentence naming the cell and its CL parent ("Tregs are a subset of mature T
+cells"), found by exact-phrase search of Europe PMC open-access full texts. `lineage` writes the is_a statements of
+those cells that no earlier round confirmed, seeded with those papers only; they run as the first round (a seed round
+that finds nothing falls back to the round's cached search), into data/evidence/immune_cells-lineage:
+  uv run python scripts/immunology/cell_quotes.py lineage        # write data/immunology/cell_lineage_links.json
+  uv run python scripts/evidence/link_evidence.py run --links data/immunology/cell_lineage_links.json \\
+      --out data/evidence/immune_cells-lineage --searcher-model haiku --checker-model haiku --link-workers 7 --pending P
+  uv run python scripts/immunology/cell_quotes.py sound --round g2.16f
+  uv run python scripts/evidence/link_evidence.py check --links data/immunology/cell_lineage_links.json \\
+      --quotes data/evidence/immune_cells-lineage/sound.tsv --out data/evidence/immune_cells-lineage-opus \\
+      --checker-model opus --pending P
 """
 import argparse, collections, csv, json, pathlib, re, sys
 
@@ -72,11 +86,14 @@ REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_quote_review_links.json'
 EVIDENCE = ROOT / 'data' / 'evidence'
 ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cells-reviews',
           'g2.17h': EVIDENCE / 'immune_cells-functions',
-          'g2.17h-reviews': EVIDENCE / 'immune_cells-functions-reviews'}  # Opus: the dir + '-opus'
+          'g2.17h-reviews': EVIDENCE / 'immune_cells-functions-reviews',
+          'g2.16f': EVIDENCE / 'immune_cells-lineage'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
 CANDIDATE_REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_review_links.json'
 REVIEW_FILTER = 'PUB_TYPE:review'
+LINEAGE_SEEDS = ROOT / 'data' / 'immunology' / 'cell_lineage_seeds.tsv'  # G2.16f: (cell, pmid, sentence) by hand
+LINEAGE_LINKS = ROOT / 'data' / 'immunology' / 'cell_lineage_links.json'
 REJECTED = ROOT / 'data' / 'immunology' / 'cell_quotes_rejected.tsv'  # (link, pmid, reason, by): a reviewer's rejections
 SEEDS = 12  # seed papers per statement: two extraction calls of six papers
 # CL relation of a marker -> how the statement reads it
@@ -278,6 +295,30 @@ def cmd_candidate_reviews(check):
     print(f'{len(out)} candidate function statements without a confirmed quote, reviews only')
 
 
+def cmd_lineage(check):
+    """G2.16f: the is_a statements no round has confirmed, seeded only with the papers of LINEAGE_SEEDS, whose
+    sentences were found by phrase search of Europe PMC full texts (definition-style sentences that name the cell
+    and its parent). Same ids as the first round, so `pin` reads them as it reads the reviews round."""
+    links = json.loads(LINKS.read_text(encoding='utf-8'))['links']
+    every = links + json.loads(CANDIDATE_LINKS.read_text(encoding='utf-8'))['links']
+    seeds = collections.defaultdict(list)
+    for r in read_tsv(LINEAGE_SEEDS): seeds[r['cell']].append(r['pmid'])
+    have = set()  # confirmed by an earlier round (not this one, so the file does not change once it has run)
+    for rnd, d in ROUNDS.items():
+        if rnd != 'g2.16f' and (opus_dir(d) / 'marks.tsv').exists():
+            have |= {(r['cell'], r['statement']) for r in confirmed(every, read_tsv(d / 'marks.tsv'),
+                     read_tsv(opus_dir(d) / 'marks.tsv'), rejected_pairs()) if r['species'] in ic.QUOTE_SPECIES}
+    out = [k | {'seed_pmids': list(dict.fromkeys(seeds[k['cell']]))} for k in links
+           if k['effect'] == 'is_a' and k['cell'] in seeds and (k['cell'], 'is_a') not in have]
+    text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'links': out}, indent=1, ensure_ascii=False) + '\n'
+    if check:
+        if not LINEAGE_LINKS.exists() or LINEAGE_LINKS.read_text(encoding='utf-8') != text:
+            sys.exit(f'stale: {LINEAGE_LINKS}; rerun `lineage`')
+    else:
+        LINEAGE_LINKS.write_text(text, encoding='utf-8')
+    print(f'{len(out)} is_a statements, {sum(len(k["seed_pmids"]) for k in out)} seed papers')
+
+
 def cmd_sound(rnd):
     """Haiku's sound quotes of a round, as the `--quotes` file of the Opus recheck."""
     marks, sound = ROUNDS[rnd] / 'marks.tsv', ROUNDS[rnd] / 'sound.tsv'
@@ -335,12 +376,13 @@ def cmd_pin():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('cmd', choices=['links', 'reviews', 'candidates', 'candidate-reviews', 'sound', 'pin'])
+    ap.add_argument('cmd', choices=['links', 'reviews', 'candidates', 'candidate-reviews', 'lineage', 'sound', 'pin'])
     ap.add_argument('--check', action='store_true', help='links, reviews, candidates: fail if the committed links file is stale (offline)')
     ap.add_argument('--round', choices=list(ROUNDS), default='g2.16b', help='sound: which round\'s Haiku marks')
     a = ap.parse_args()
     {'links': lambda: cmd_links(a.check), 'reviews': lambda: cmd_reviews(a.check),
      'candidates': lambda: cmd_candidates(a.check), 'candidate-reviews': lambda: cmd_candidate_reviews(a.check),
+     'lineage': lambda: cmd_lineage(a.check),
      'sound': lambda: cmd_sound(a.round), 'pin': cmd_pin}[a.cmd]()
 
 
