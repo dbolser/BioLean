@@ -2,6 +2,17 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (PR TBD, G3.15b: achondroplasia searched, FGFR3 and vosoritide joined)
+
+- **Achondroplasia's lowest share 0 to 12.7 percent, now set by symptoms (8 of 63).** FGFR3 (gene 1 of 1) joins
+  prolonged FGFR3 signalling (1 paper); vosoritide (treatment 1 of 1) joins CNP-NPR2 counter-regulation (4 papers);
+  steps 0 to 5 of 11. 749 papers, 146 quotes; Haiku 50 sound, Opus kept 38 on 18 of 38 links.
+- **The skull-base and spinal branches reach the checklist; the growth trunk does not.** Foramen magnum stenosis,
+  sleep apnoea, middle ear dysfunction, hydrocephalus and spinal stenosis join. No paper states short stature,
+  rhizomelia or the hand signs as results of reduced bone elongation: they name impaired endochondral ossification,
+  one step upstream. Step 11 has no DisMech link, so 10 of 11 steps is the ceiling. `docs/g3-joins.md`, "G3.15b:
+  achondroplasia".
+
 ## 2026-12-13 (G3.15i: alpha-mannosidosis, gene and treatment)
 
 - **Alpha-mannosidosis lowest share 0 to 17.4 percent; symptoms (16 of 92) now set it.** MAN2B1 raises glycoprotein
@@ -86,6 +97,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   (about 200 KB each, 38 Haiku subagents) as text files with line breaks, which quote matching ignores.
   `model_calls fill` held back 6 answers (5 swapped between calls, 1 naming an object outside its call's list); Opus
   re-answered 4 and Haiku the other 2 in the next round.
+||||||| parent of d3f1cb8 (G3.15b achondroplasia: skeleton links searched, Opus recheck, chains; registered in the build)
 
 ## 2026-12-13 (PR 147, G3.13f: Parkinson's symptoms, Opus reads every found quote)
 
