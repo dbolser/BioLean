@@ -3674,6 +3674,55 @@ treatment 1 of 1 as before. No new search. Same route as Gaucher disease (above)
         BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean BioLean/Lib/Diseases/FriedreichAtaxia/Chains.lean
     uv run python scripts/diseases/other_disease_quotes.py --unread --disease friedreich_ataxia
 
+## G3.15o: Fabry disease, the Haiku turn-downs read by Opus
+
+**Fabry disease's lowest share 23.9 to 25.4 percent (symptoms 16 to 17 of 67).** Gene 1 of 1, treatments 4 of 4 and
+steps 15 of 18 as before. No new search. Same route as Gaucher disease and Friedreich ataxia (above). This also
+closes G3.15r: nausea and vomiting joins on the sentence that already joined nausea and vomiting apart.
+
+- **Opus rechecked all 300 found quotes**: 187 Opus calls (Haiku's turn-downs) answered by Opus subagents in 10
+  batches; the 113 Haiku-sound quotes kept their G3.15b verdicts from the cache. Opus calls 177 sound: 97 of the 113
+  and **80 of Haiku's 187 turn-downs** (Gaucher disease: 51 of 151; Friedreich ataxia: 11 of 71). 54 of the 80 are on
+  step links (36 of them on tissue storage to an organ's storage step), 2 on the renal Gb3 inclusions readout and 24
+  on symptom links.
+- **D5 read of the 24 new symptom quotes, and the 2 on the readout: 20 kept, 6 rejected** (`rejected.tsv`, quote by
+  quote):
+  - chronic kidney disease, PMID 42212514: "progressive kidney damage", a related sign, not kidney disease or failure;
+  - congestive heart failure, PMID 28992817: fibrosis "appears to govern vulnerability to ... heart failure", a risk
+    (as Gaucher disease's fracture risk);
+  - neuropathic pain, PMID 42738907: names "acroparesthesias", a separate, narrower checklist term (HP:0031006);
+  - cataract, PMID 42417999: Gb3 in conjunctival and retinal vessels "leads to vascular tortuosity ... along with lens
+    opacities (Fabry cataract) and angiokeratomas", a list of findings; the storage named is in vessels, not the lens.
+    Keeping it would have joined cataract (18 of 67): a judgement call;
+  - cardiac arrhythmia, PMID 42783044, the sentence "We explore how ...": the review's scope, not a claim (the same
+    paper's "fibrosis-induced arrhythmogenesis" stands);
+  - renal Gb3 inclusions, PMID 42415779: Gb3 storage "promotes ... myelin-like inclusions within lysosomes", with no
+    kidney named.
+- **Nausea and vomiting joins** (HP:0002017; G3.15r): PMID 43005614, "recurrent nausea and vomiting ... are thought to
+  arise from a combination of autonomic neuropathy ... related to glycosphingolipid accumulation of the GI tract".
+  The other kept quotes add papers to symptoms already joined (chronic kidney disease, left ventricular hypertrophy,
+  stroke, transient ischemic attack, hearing impairment, neuropathic pain, heat intolerance, abdominal pain).
+- **Quotes about another disease (G3.15s).** `other_disease_quotes.py --unread` lists no Fabry quote: the 7 new
+  quotes on the last link of a chain into a joined symptom each name Fabry disease (or their paper's title does).
+  `other_disease_quotes.tsv` gains those 7 rows; the script also writes 17 Gaucher rows that PR 167 left out (7
+  unread), which this PR leaves for a Gaucher task.
+- **Left:** 50 symptoms. 22 are in the model but not joined (cataract, corneal opacity, cornea verticillata,
+  acroparesthesia, hematuria and nephropathy among them); 28 have no link. Steps 5 (renal microvascular storage), 9
+  (atrial electrophysiological remodeling) and 15 (mitochondrial dysfunction) are not joined: step 5 has 4 sound
+  quotes in but none on its one link out (to renal inclusions); step 9's link in (from cardiomyocyte storage) has
+  none; step 15 has a sound link in (from podocyte injury) but no sound link out to a symptom.
+
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/fabry_disease_links.json \
+        --quotes data/evidence/fabry_disease/links/marks.tsv --out data/evidence/fabry_disease/opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/fabry_disease_links.json \
+        --out data/evidence/fabry_disease/links --recheck data/evidence/fabry_disease/opus \
+        --rejected data/evidence/fabry_disease/rejected.tsv --lean BioLean/Lib/Diseases/FabryDisease/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/fabry_disease_links.json \
+        BioLean/Lib/Diseases/FabryDisease/Statements.lean BioLean/Lib/Diseases/FabryDisease/Chains.lean \
+        data/evidence/fabry_disease_symptom_links.json BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --unread
+
 ## G3.15t: cited papers for the unjoined symptoms of four small diseases
 
 A step-out (TODO rule 4) before G3.15k and G3.15n search symptom by symptom: do the imports already cite papers for
