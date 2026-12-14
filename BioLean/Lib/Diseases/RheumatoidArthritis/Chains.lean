@@ -2,7 +2,7 @@ import BioLean.Lib.Diseases.RheumatoidArthritis.StepStatements
 import BioLean.Lib.Diseases.RheumatoidArthritis.SymptomStatements
 import BioLean.Lib.Diseases.RheumatoidArthritis.JoinStatements
 
-/-! Rendered by `scripts/diseases/render_step_chains.py` from `data/evidence/rheumatoid_arthritis_step_links.json`, `data/evidence/rheumatoid_arthritis_symptom_links.json` and `data/evidence/rheumatoid_arthritis_join_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/render_step_chains.py` from `data/evidence/rheumatoid_arthritis_step_links.json`, `data/evidence/rheumatoid_arthritis_symptom_links.json`, `data/evidence/rheumatoid_arthritis_join_links.json`. Do not edit by hand.
 Step-to-step statements (task G3.10c) chained onto the symptom and gene joins: one derivation per path
 of stated links that ends at a symptom. -/
 
@@ -31,8 +31,8 @@ def chain_gene_CCN4_cytokines_cytokines_arthritis :=
   viaProcess (lit gene_CCN4_cytokines) (lit cytokines_arthritis)
 def chain_gene_FCGR2A_cytokines_cytokines_arthritis :=
   viaProcess (lit gene_FCGR2A_cytokines) (lit cytokines_arthritis)
-def chain_gene_IL13_cytokines_cytokines_arthritis :=
-  viaProcess (lit gene_IL13_cytokines) (lit cytokines_arthritis)
+def chain_gene_MACIR_cytokines_cytokines_arthritis :=
+  viaProcess (lit gene_MACIR_cytokines) (lit cytokines_arthritis)
 def chain_gene_TRAF3IP2_cytokines_cytokines_arthritis :=
   viaProcess (lit gene_TRAF3IP2_cytokines) (lit cytokines_arthritis)
 def chain_gene_RUNX1_cytokines_cytokines_arthritis :=
@@ -77,8 +77,8 @@ def chain_gene_CCN4_cytokines_cytokines_anemia :=
   viaProcess (lit gene_CCN4_cytokines) (lit cytokines_anemia)
 def chain_gene_FCGR2A_cytokines_cytokines_anemia :=
   viaProcess (lit gene_FCGR2A_cytokines) (lit cytokines_anemia)
-def chain_gene_IL13_cytokines_cytokines_anemia :=
-  viaProcess (lit gene_IL13_cytokines) (lit cytokines_anemia)
+def chain_gene_MACIR_cytokines_cytokines_anemia :=
+  viaProcess (lit gene_MACIR_cytokines) (lit cytokines_anemia)
 def chain_gene_TRAF3IP2_cytokines_cytokines_anemia :=
   viaProcess (lit gene_TRAF3IP2_cytokines) (lit cytokines_anemia)
 def chain_gene_RUNX1_cytokines_cytokines_anemia :=
@@ -107,6 +107,12 @@ def chain_gene_TYK2_cytokineSignalling_jakStat_crp :=
   viaProcess (lit gene_TYK2_cytokineSignalling) (lit jakStat_crp)
 def chain_gene_PTPN2_cytokineSignalling_jakStat_crp :=
   viaProcess (lit gene_PTPN2_cytokineSignalling) (lit jakStat_crp)
+def chain_gene_IFNGR2_cytokineSignalling_jakStat_crp :=
+  viaProcess (lit gene_IFNGR2_cytokineSignalling) (lit jakStat_crp)
+def chain_gene_IFNAR2_cytokineSignalling_jakStat_crp :=
+  viaProcess (lit gene_IFNAR2_cytokineSignalling) (lit jakStat_crp)
+def chain_gene_SH2B3_cytokineSignalling_jakStat_crp :=
+  viaProcess (lit gene_SH2B3_cytokineSignalling) (lit jakStat_crp)
 def chain_gene_IL12B_cytokines_cytokines_crp :=
   viaProcess (lit gene_IL12B_cytokines) (lit cytokines_crp)
 def chain_gene_IL23R_cytokines_cytokines_crp :=
@@ -123,8 +129,8 @@ def chain_gene_CCN4_cytokines_cytokines_crp :=
   viaProcess (lit gene_CCN4_cytokines) (lit cytokines_crp)
 def chain_gene_FCGR2A_cytokines_cytokines_crp :=
   viaProcess (lit gene_FCGR2A_cytokines) (lit cytokines_crp)
-def chain_gene_IL13_cytokines_cytokines_crp :=
-  viaProcess (lit gene_IL13_cytokines) (lit cytokines_crp)
+def chain_gene_MACIR_cytokines_cytokines_crp :=
+  viaProcess (lit gene_MACIR_cytokines) (lit cytokines_crp)
 def chain_gene_TRAF3IP2_cytokines_cytokines_crp :=
   viaProcess (lit gene_TRAF3IP2_cytokines) (lit cytokines_crp)
 def chain_gene_RUNX1_cytokines_cytokines_crp :=
@@ -169,8 +175,8 @@ def chain_gene_CCN4_cytokines_cytokines_jointStiffness :=
   viaProcess (lit gene_CCN4_cytokines) (lit cytokines_jointStiffness)
 def chain_gene_FCGR2A_cytokines_cytokines_jointStiffness :=
   viaProcess (lit gene_FCGR2A_cytokines) (lit cytokines_jointStiffness)
-def chain_gene_IL13_cytokines_cytokines_jointStiffness :=
-  viaProcess (lit gene_IL13_cytokines) (lit cytokines_jointStiffness)
+def chain_gene_MACIR_cytokines_cytokines_jointStiffness :=
+  viaProcess (lit gene_MACIR_cytokines) (lit cytokines_jointStiffness)
 def chain_gene_TRAF3IP2_cytokines_cytokines_jointStiffness :=
   viaProcess (lit gene_TRAF3IP2_cytokines) (lit cytokines_jointStiffness)
 def chain_gene_RUNX1_cytokines_cytokines_jointStiffness :=
@@ -197,8 +203,8 @@ def chain_gene_CCN4_cytokines_cytokines_weightLoss :=
   viaProcess (lit gene_CCN4_cytokines) (lit cytokines_weightLoss)
 def chain_gene_FCGR2A_cytokines_cytokines_weightLoss :=
   viaProcess (lit gene_FCGR2A_cytokines) (lit cytokines_weightLoss)
-def chain_gene_IL13_cytokines_cytokines_weightLoss :=
-  viaProcess (lit gene_IL13_cytokines) (lit cytokines_weightLoss)
+def chain_gene_MACIR_cytokines_cytokines_weightLoss :=
+  viaProcess (lit gene_MACIR_cytokines) (lit cytokines_weightLoss)
 def chain_gene_TRAF3IP2_cytokines_cytokines_weightLoss :=
   viaProcess (lit gene_TRAF3IP2_cytokines) (lit cytokines_weightLoss)
 def chain_gene_RUNX1_cytokines_cytokines_weightLoss :=
@@ -225,8 +231,8 @@ def chain_gene_CCN4_cytokines_cytokines_fever :=
   viaProcess (lit gene_CCN4_cytokines) (lit cytokines_fever)
 def chain_gene_FCGR2A_cytokines_cytokines_fever :=
   viaProcess (lit gene_FCGR2A_cytokines) (lit cytokines_fever)
-def chain_gene_IL13_cytokines_cytokines_fever :=
-  viaProcess (lit gene_IL13_cytokines) (lit cytokines_fever)
+def chain_gene_MACIR_cytokines_cytokines_fever :=
+  viaProcess (lit gene_MACIR_cytokines) (lit cytokines_fever)
 def chain_gene_TRAF3IP2_cytokines_cytokines_fever :=
   viaProcess (lit gene_TRAF3IP2_cytokines) (lit cytokines_fever)
 def chain_gene_RUNX1_cytokines_cytokines_fever :=
@@ -253,8 +259,8 @@ def chain_gene_CCN4_cytokines_cytokines_esr :=
   viaProcess (lit gene_CCN4_cytokines) (lit cytokines_esr)
 def chain_gene_FCGR2A_cytokines_cytokines_esr :=
   viaProcess (lit gene_FCGR2A_cytokines) (lit cytokines_esr)
-def chain_gene_IL13_cytokines_cytokines_esr :=
-  viaProcess (lit gene_IL13_cytokines) (lit cytokines_esr)
+def chain_gene_MACIR_cytokines_cytokines_esr :=
+  viaProcess (lit gene_MACIR_cytokines) (lit cytokines_esr)
 def chain_gene_TRAF3IP2_cytokines_cytokines_esr :=
   viaProcess (lit gene_TRAF3IP2_cytokines) (lit cytokines_esr)
 def chain_gene_RUNX1_cytokines_cytokines_esr :=
@@ -283,6 +289,10 @@ def chain_gene_IL12B_autoimmuneResponse_autoimmune_synovitis :=
   viaPhenotype (lit gene_IL12B_autoimmuneResponse) (lit autoimmune_synovitis)
 def chain_gene_IL23R_autoimmuneResponse_autoimmune_synovitis :=
   viaPhenotype (lit gene_IL23R_autoimmuneResponse) (lit autoimmune_synovitis)
+def chain_gene_IL2RA_autoimmuneResponse_autoimmune_synovitis :=
+  viaPhenotype (lit gene_IL2RA_autoimmuneResponse) (lit autoimmune_synovitis)
+def chain_gene_BCL2L11_autoimmuneResponse_autoimmune_synovitis :=
+  viaPhenotype (lit gene_BCL2L11_autoimmuneResponse) (lit autoimmune_synovitis)
 def chain_step_lactate_hyperplasia_synovium_osteolysis :=
   viaPhenotype (lit step_lactate_hyperplasia) (lit synovium_osteolysis)
 def chain_step_glycolysis_lactate_step_lactate_hyperplasia_synovium_osteolysis :=
