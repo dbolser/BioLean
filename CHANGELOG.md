@@ -13,6 +13,32 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   G3.16e's pontine link: papers name impaired ossification as the cause, one step above DisMech's reduced growth. All
   rest on reviews. `docs/g3-joins.md`, "G3.15m".
 
+## 2026-12-14 (G1.13r, p: textbook actin, the somatic motor neurone)
+
+- **G1 97.7 to 98.0 percent (294 to 295 of 301): 3.6.2.1-1 is whole again.** Its F1 now gives the somatic case
+  (impulses from the central nervous system), and one true claim states it; Haiku finds all 8 facts on 3 of 3 draws,
+  and Opus agrees. Haiku and Opus now agree on every judged row of 3.6.
+- **No ontology we import has a class for actin in general.** PRO 73.1 puts each actin gene class straight under
+  "protein"; GO and ChEBI have none; NCIT does (`NCIT:C16258`) but is not imported. The textbook's 3 actin claims
+  move from human skeletal actin (`PR:P68133`) to the local `BLN:actin` that the A-level claims already use, through a
+  new reground table (`data/textbook/r2_regrounds.tsv`). Their read-back still says "actin", so G1 does not move on it.
+  The is_a closure has not been regenerated since program 01: 244 of the 702 ontology terms the A-level claims use are
+  missing from it. `docs/g1-judge.md`, "Textbook actin and the somatic motor neurone".
+
+## 2026-12-14 (G3.15c: can an import place the symptoms DisMech leaves out?)
+
+- **An import can say where a symptom hangs, not that the link is true.** Across the 8 small diseases DisMech leaves
+  out 456 of 656 checklist symptoms. HPO's is_a hierarchy places 98 under a step that already links to their parent
+  or child; anatomy (HPO's UBERON definitions inside a DisMech step location) places 44; together 120. Each
+  placement is a candidate link that still needs its own quote naming the symptom (D5), so no share moves by import.
+- **336 of the 456 (74 percent) have no import route**, and HPO's cited papers are too few to help (38 papers behind
+  85 terms). MONDO holds each disease's gene and disrupted function, no symptom. Whether the root step may carry
+  these symptoms is a question for Dan.
+- **Papers already read settle some placed links without a search.** Fabry disease: 21 placed links were read
+  against 39 papers the earlier search had quoted that name the symptom; 4 symptoms join (renal insufficiency,
+  nausea, vomiting, paresthesia): symptoms 12 to 16 of 67, lowest share 17.9 to 23.9 percent.
+- **Haiku is not enough as the checker for symptom links.** It marked 1 of 22 quotes sound; Opus 7; 5 stand after
+  a D5 audit. It turns down hedged causes and synonyms HPO itself lists. Details in `docs/g3-joins.md`, "G3.15c".
 ## 2026-12-14 (PR 155, G3.15b: achondroplasia searched, FGFR3 and vosoritide joined)
 
 - **Achondroplasia's lowest share 0 to 12.7 percent, now set by symptoms (8 of 63).** FGFR3 (gene 1 of 1) joins

@@ -1,0 +1,357 @@
+"""G3.15c: place the checklist symptoms a DisMech skeleton lacks under one of its steps, from imports alone.
+
+A small disease's symptoms checklist (HPO) has 46 to 147 terms; its DisMech skeleton names 10 to 54 of them. The
+rest have no link, so no search can join them. This script asks which import could write those links (TODO rule 4),
+before anyone writes them by hand:
+
+  is_a      HPO's own hierarchy: the missing term has an ancestor or a descendant that a skeleton step already links
+            to ("Bone pain" from bone infarction places "Limb pain" there). The new link is its own claim and needs
+            its own quote naming the missing term (D5): the relative only says where to look.
+  anatomy   HPO's logical definitions (the cross-species phenotype pattern uPheno also uses): the term, or its
+            nearest ancestor with one, is defined on an UBERON structure that lies in (is_a or part_of) a step's
+            DisMech `locations` term.
+  papers    HPO's annotation file cites a PubMed id for the term in this disease (`reference` in the checklist).
+
+`measure` prints one line a disease and writes `data/diseases/joins/symptom_placement.tsv`, one row per missing term.
+`links` writes one disease's is_a and anatomy placements as a links file for the evidence search
+(`data/evidence/<slug>_symptom_links.json`, the format of `skeleton_links.py`), one link per placing step, and their
+entities (`BioLean/Lib/Diseases/<Module>/SymptomEntities.lean`). Seed papers need no search: HPO's cited papers, then
+up to 6 of the papers the disease's earlier searches quoted whose title, abstract or open full text names the symptom
+(its HPO label or an exact synonym), those quoted for the placing step's own links first. `link_evidence.py` reads
+seeds before it searches and stops when they give the bar's sound papers; with `--max-papers 0` it reads the seeds
+and never searches. A rerun keeps each link's `meaning`, as `skeleton_links.py` does.
+
+    uv run python scripts/diseases/symptom_placement.py measure
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease
+
+hp-base.obo (the checklist's pinned HPO release) and the DisMech files are read from the disease cache and fetched
+on first use; uberon-basic.obo from the immunology cache (`import_go.UBERON_URL`).
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "coverage"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "immunology"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evidence"))
+import build_lists as bl  # noqa: E402
+import g3  # noqa: E402
+import link_evidence as le  # noqa: E402
+import skeleton_links as sl  # noqa: E402
+from build_disease_data import DEFAULT_CACHE_DIR, HPO_OBO_URL, REPO_ROOT, fetch_to_cache  # noqa: E402
+from dismech_skeleton import LEAN_DIR, Names, Skeleton, camel, entity, module_name  # noqa: E402
+from import_go import UBERON_URL  # noqa: E402
+
+CHECKLISTS = REPO_ROOT / "data" / "diseases" / "checklists"
+OUT = REPO_ROOT / "data" / "diseases" / "joins" / "symptom_placement.tsv"
+# The 8 single-gene diseases D3 brought in (G3.15): the ones whose lowest share symptoms set.
+SLUGS = ("gaucher_disease", "fabry_disease", "alpha_mannosidosis", "achondroplasia", "rett_syndrome",
+         "adrenoleukodystrophy", "cystinosis", "friedreich_ataxia")
+SEEDS = 6  # earlier quoted papers a link reads as seeds: one extraction call (`link_evidence.py --batch`)
+COLUMNS = ["slug", "hpo_id", "label", "isa_relative", "isa_steps", "anatomy", "anatomy_steps", "hpoa_pmids"]
+
+
+class Obo:
+    """The is_a parents of an OBO file's terms, with labels, exact synonyms and, per term, the UBERON ids on its
+    `intersection_of` lines and its `relationship: part_of` parents."""
+
+    def __init__(self, path: Path, prefix: str) -> None:
+        self.label: dict[str, str] = {}
+        self.synonyms: dict[str, list[str]] = defaultdict(list)  # exact ones, a clinician's (not layperson)
+        self.parents: dict[str, set[str]] = defaultdict(set)
+        self.part_of: dict[str, set[str]] = defaultdict(set)
+        self.defined_on: dict[str, set[str]] = defaultdict(set)
+        self._anc: dict[str, frozenset[str]] = {}
+        cur, obsolete = "", set()
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.startswith("["):
+                cur = ""
+            elif line.startswith(f"id: {prefix}:"):
+                cur = line[4:].strip()
+            elif not cur:
+                continue
+            elif line.startswith("name: "):
+                self.label[cur] = line[6:].strip()
+            elif line.startswith("synonym: ") and '" EXACT' in line and "layperson" not in line:
+                self.synonyms[cur].append(line.split('"')[1])
+            elif line.startswith("is_obsolete: true"):
+                obsolete.add(cur)
+            elif line.startswith("is_a: "):
+                self.parents[cur].add(line[6:].split(" ", 1)[0])
+            elif line.startswith("relationship: part_of "):
+                self.part_of[cur].add(line.split(" ")[2])
+            elif line.startswith("intersection_of: "):
+                self.defined_on[cur].update(re.findall(r"\bUBERON:\d+", line.split("!", 1)[0]))
+        for term in obsolete:
+            self.label.pop(term, None)
+
+    def ancestors(self, term: str, part_of: bool = False) -> frozenset[str]:
+        """Every term above `term` by is_a (and part_of when asked); not `term` itself."""
+        key = f"{term}|{part_of}"
+        if key not in self._anc:
+            up = self.parents[term] | (self.part_of[term] if part_of else set())
+            self._anc[key] = frozenset(up).union(*(self.ancestors(p, part_of) for p in up))
+        return self._anc[key]
+
+    def names(self, term: str) -> list[str]:
+        return list(dict.fromkeys([self.label[term], *self.synonyms[term]]))
+
+    def structures(self, term: str) -> set[str]:
+        """The UBERON structures `term` is defined on, or those of its nearest ancestors that have a definition."""
+        if self.defined_on[term]:
+            return set(self.defined_on[term])
+        return set().union(*(self.structures(p) for p in self.parents[term]))
+
+
+def kept_terms(slug: str) -> dict[str, tuple[str, list[str]]]:
+    """HPO id to (label, PubMed ids HPO cites) for the symptoms G3 counts: frequent or more, or no frequency given
+    (`g3.evaluate_disease`'s rule)."""
+    by: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for r in g3.read_tsv(CHECKLISTS / slug / "symptoms.tsv"):
+        by[r["hpo_id"].strip()].append(r)
+    out = {}
+    for hid, rows in by.items():
+        freqs = [r["frequency"].strip() for r in rows if r["frequency"].strip()]
+        if freqs and not any(g3.is_frequent_hpo_value(f) for f in freqs):
+            continue
+        pmids = dict.fromkeys(ref.strip().removeprefix("PMID:") for r in rows for ref in r["reference"].split(";")
+                              if ref.strip().startswith("PMID:"))
+        out[hid] = (rows[0]["hpo_label"].strip(), list(pmids))
+    return out
+
+
+def base(curie: str) -> str:
+    return curie.split("&", 1)[0]
+
+
+def placements(sk: Skeleton, slug: str, hp: Obo, uberon: Obo) -> list[dict]:
+    """One row per checklist term the skeleton has no entity for, with the steps each route places it under."""
+    linked: dict[str, list[str]] = defaultdict(list)  # HPO id of a symptom a step links to -> the steps, in order
+    for link in sk.links:
+        if link.source.node_kind == "step" and link.target.node_kind == "symptom" \
+                and link.source.name not in linked[base(link.target.curie)]:
+            linked[base(link.target.curie)].append(link.source.name)
+    located = {step.name: {c for slot, c, _, _ in step.annotations if slot == "locations" and c.startswith("UBERON:")}
+               for step in sk.steps}
+    in_model = {base(s.curie) for s in sk.symptoms}
+    rows = []
+    for hid, (label, pmids) in sorted(kept_terms(slug).items()):
+        if hid in in_model:
+            continue
+        up = [r for r in linked if r in hp.ancestors(hid)]
+        down = [r for r in linked if hid in hp.ancestors(r)]
+        relatives = sorted(up, key=lambda r: -len(hp.ancestors(r))) + sorted(down)  # nearest ancestor first
+        on = hp.structures(hid)
+        within = {u: uberon.ancestors(u, part_of=True) | {u} for u in on}
+        rows.append({
+            "slug": slug, "hpo_id": hid, "label": label,
+            "isa_relative": "; ".join(f"{r} {hp.label.get(r, '')} ({'parent' if r in up else 'child'})" for r in relatives),
+            "isa_steps": "; ".join(dict.fromkeys(s for r in relatives for s in linked[r])),
+            "anatomy": "; ".join(f"{u} {uberon.label.get(u, '')}" for u in sorted(on)),
+            "anatomy_steps": "; ".join(name for name, locs in located.items()
+                                       if any(locs & seen for seen in within.values())),
+            "hpoa_pmids": "; ".join(pmids),
+        })
+    return rows
+
+
+def ontologies(cache_dir: Path) -> tuple[Obo, Obo]:
+    bl.URL["uberon"] = UBERON_URL
+    return (Obo(fetch_to_cache(HPO_OBO_URL, cache_dir / "hp-base.obo"), "HP"), Obo(bl.fetch("uberon"), "UBERON"))
+
+
+def cmd_measure(a: argparse.Namespace) -> None:
+    hp, uberon = ontologies(a.cache_dir)
+    rows = []
+    print("disease\tchecklist\tin the model\tmissing\tis_a\tanatomy\tis_a or anatomy\tneither\twith an HPO paper (distinct papers)")
+    for slug in a.slugs or SLUGS:
+        sk, kept = sl.load(slug, a.cache_dir), kept_terms(slug)
+        mine = placements(sk, slug, hp, uberon)
+        rows += mine
+        isa, anat = sum(bool(r["isa_steps"]) for r in mine), sum(bool(r["anatomy_steps"]) for r in mine)
+        either = sum(bool(r["isa_steps"] or r["anatomy_steps"]) for r in mine)
+        papers = {p for r in mine for p in r["hpoa_pmids"].split("; ") if p}
+        print(f"{slug}\t{len(kept)}\t{len(kept) - len(mine)}\t{len(mine)}\t{isa}\t{anat}\t{either}\t{len(mine) - either}"
+              f"\t{sum(bool(r['hpoa_pmids']) for r in mine)} ({len(papers)})")
+    if not a.slugs:
+        with OUT.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, COLUMNS, delimiter="\t", lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        print(f"{OUT.relative_to(REPO_ROOT)}: {len(rows)} missing terms")
+
+
+def quoted_papers(slug: str) -> tuple[list[str], dict[str, set[str]]]:
+    """The papers the disease's earlier searches quoted (any mark; skeleton links, then gene and treatment joins), in
+    first-seen order, and for each skeleton step the ones quoted for a link out of it."""
+    evidence = REPO_ROOT / "data" / "evidence"
+    agent = {}
+    if (links := evidence / f"{slug}_links.json").exists():
+        agent = {x["id"]: x["agent"] for x in json.loads(links.read_text(encoding="utf-8"))["links"]}
+    pmids: dict[str, None] = {}
+    for_step: dict[str, set[str]] = defaultdict(set)
+    for sub in ("links", "joins"):
+        if (marks := evidence / slug / sub / "marks.tsv").exists():
+            for r in g3.read_tsv(marks):
+                if r["pmid"].isdigit():
+                    pmids[r["pmid"]] = None
+                    if r["link"] in agent:
+                        for_step[agent[r["link"]]].add(r["pmid"])
+    return list(pmids), for_step
+
+
+def paper_texts(pmids: list[str], epmc: le.EuropePMC) -> dict[str, str]:
+    """Title, abstract and (open access) full-text paragraphs of each paper Europe PMC has, lower case."""
+    out = {}
+    for pmid in pmids:
+        if (hit := epmc.paper(pmid)) is None:
+            continue
+        paper = le.Paper.from_epmc(hit)
+        xml = epmc.full_text(paper.pmcid) if paper.pmcid and paper.open_access else None
+        out[pmid] = "\n".join([paper.title, paper.abstract, *(le.full_text_paragraphs(xml) if xml else [])]).lower()
+    return out
+
+
+def naming(names: list[str], texts: dict[str, str]) -> list[str]:
+    """The papers whose text holds one of `names` as whole words."""
+    found = [re.compile(r"\b" + re.escape(n.lower()) + r"\b") for n in names]
+    return [pmid for pmid, text in texts.items() if any(f.search(text) for f in found)]
+
+
+def step_wording(slug: str, disease: str) -> dict[str, tuple[str, str]]:
+    """Step name to how the skeleton links' meanings (hand-written before each disease's search) word that step as an
+    agent, and their note on a step named for two parts ("a quote names it if it names either part"), so a placed
+    link asks for the step in the words the earlier search was checked against."""
+    path = sl.EVIDENCE_DIR / f"{slug}_links.json"
+    out: dict[str, tuple[str, str]] = {}
+    for link in json.loads(path.read_text(encoding="utf-8"))["links"] if path.exists() else []:
+        said = re.match(rf"In {re.escape(disease)}, (.+?) leads to ", link["meaning"])
+        note = re.search(rf'"{re.escape(link["agent"])}" is one DisMech step.*?\.(?= (?:The quote|"))', link["meaning"])
+        if said and link["agent"] not in out:
+            out[link["agent"]] = (said[1], note[0] + " " if note else "")
+    return out
+
+
+def symptom_meaning(disease: str, step: str, names: list[str], lowers: bool, wording: tuple[str, str] | None) -> str:
+    """What a quote must say, with D5's line: the symptom itself, by its own name or an exact HPO synonym."""
+    # Hand-written wording already names the disease state, so only the bare step name takes "loss of".
+    said, note = wording or (step.lower(), "")
+    lowers = lowers and wording is None
+    symptom = names[0].lower() + (f" (or: {', '.join(names[1:])})" if names[1:] else "")
+    return (f"In {disease}, {'loss of ' * lowers}{said} leads to {symptom}. {note}The quote must name both ends and "
+            f"say that the first causes or raises the second (in this disease or in general). The quote must name "
+            f"{names[0].lower()} itself (or an exact synonym), not a broader, narrower or neighbouring sign.")
+
+
+def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict[str, str],
+                 for_step: dict[str, set[str]], old: dict[str, dict]) -> tuple[dict, str]:
+    """The links file and the entities module for the placements (`rows` of `placements`): one link per step that
+    either route gives a term (is_a's steps first)."""
+    by_name = {s.name: s for s in sk.steps}
+    names = Names()
+    names.used.update(n.ident for n in sk.steps + sk.symptoms + sk.others)
+    names.used.update(g[0] for g in sk.genes)
+    disease = sk.disease[1]
+    wording = step_wording(slug, disease)
+    links, entities = [], []
+    for r in rows:
+        steps = {name: "is_a" for name in r["isa_steps"].split("; ") if name}
+        for name in r["anatomy_steps"].split("; "):
+            if name:
+                steps[name] = "is_a and anatomy" if name in steps else "anatomy"
+        if not steps:
+            continue
+        ident = names.fresh("p_" + camel(r["label"]))
+        entities.append(f"def {ident} : Entity .phenotype := {entity('phenotype', r['hpo_id'], r['label'])}")
+        named_in = naming(hp.names(r["hpo_id"]), texts)
+        for step_name, route in steps.items():
+            step = by_name[step_name]
+            neg, named = sl.flipped(step), "lowers" if sl.named_for_function(step) else "raises"
+            link_id = f"{step.ident[2:]}__{ident[2:]}"
+            cached = sorted(named_in, key=lambda pmid: pmid not in for_step.get(step_name, ()))[:SEEDS]  # the step's own first
+            links.append({
+                "id": link_id,
+                "agent": step.name,
+                "effect": old.get(link_id, {}).get("effect") or named,
+                "target": r["label"],
+                "checklist": "symptoms",
+                "item_id": r["hpo_id"],
+                "placed_by": "; ".join(x for x in (
+                    f"is_a: {r['isa_relative']}" if "is_a" in route else "",
+                    f"anatomy: {r['anatomy']}" if "anatomy" in route else "") if x),
+                "meaning": old.get(link_id, {}).get("meaning")
+                or symptom_meaning(disease, step.name, hp.names(r["hpo_id"]), named == "lowers",
+                                   wording.get(step.name)),
+                "imported_pmids": {"earlier quoted papers that name the symptom": cached},
+                "seed_pmids": list(dict.fromkeys([p for p in r["hpoa_pmids"].split("; ") if p] + cached)),
+                "lean": {
+                    "name": "st_" + link_id.replace("__", "_"),
+                    "text": f"{sl.text_of(step)} {'lowers' if neg else 'raises'} {r['label'].lower()}",
+                    "claim": f".effect {step.ident} .{'neg' if neg else 'pos'} (.phenotype {ident})",
+                },
+                "need": sl.need(slug),
+            })
+    module, ns = f"BioLean.Lib.Diseases.{module_name(slug)}", f"BioLean.Diseases.{module_name(slug)}"
+    data = {
+        "_about": f"{len(links)} links from a step of {disease}'s DisMech skeleton to a checklist symptom DisMech "
+                  "does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to "
+                  "the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's "
+                  "DisMech location). The import only says where to look: each link is its own claim and needs its "
+                  "own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; "
+                  "`meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that "
+                  f"name the symptom. {sl.need(slug)} sound paper(s) a link (G3's bar).",
+        "context": disease,
+        "lean": {"imports": ["BioLean", f"{module}.SymptomEntities"], "namespace": ns},
+        "links": links,
+    }
+    lean = "\n".join([
+        f"import {module}", "",
+        "/-! Checklist symptoms the DisMech skeleton does not name, placed under a step by HPO's is_a hierarchy or by",
+        "anatomy. Rendered by `scripts/diseases/symptom_placement.py links`. Do not edit by hand. -/", "",
+        f"namespace {ns}", "", *entities, "", f"end {ns}", "",
+    ])
+    return data, lean
+
+
+def cmd_links(a: argparse.Namespace) -> None:
+    hp, uberon = ontologies(a.cache_dir)
+    sk = sl.load(a.slug, a.cache_dir)
+    out = sl.EVIDENCE_DIR / f"{a.slug}_symptom_links.json"
+    old = {x["id"]: x for x in json.loads(out.read_text(encoding="utf-8"))["links"]} if out.exists() else {}
+    pmids, for_step = quoted_papers(a.slug)
+    texts = paper_texts(pmids, le.EuropePMC(le.Cache(Path(a.cache))))
+    data, lean = placed_links(sk, a.slug, placements(sk, a.slug, hp, uberon), hp, texts, for_step, old)
+    out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    lean_path = LEAN_DIR / module_name(a.slug) / "SymptomEntities.lean"
+    lean_path.parent.mkdir(parents=True, exist_ok=True)
+    lean_path.write_text(lean, encoding="utf-8")
+    seeded = {x["item_id"] for x in data["links"] if x["seed_pmids"]}
+    print(f"{out.relative_to(REPO_ROOT)}: {len(data['links'])} links for {len({x['item_id'] for x in data['links']})} "
+          f"symptoms; {len(seeded)} symptoms have a seed paper ({len(texts)} of {len(pmids)} earlier quoted papers "
+          f"read); {lean_path.relative_to(REPO_ROOT)}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    m = sub.add_parser("measure", help="count what each import places, for the 8 small diseases (or those named)")
+    m.add_argument("slugs", nargs="*")
+    m.set_defaults(fn=cmd_measure)
+    k = sub.add_parser("links", help="write one disease's placements as a links file and entities")
+    k.add_argument("slug")
+    k.add_argument("--cache", default=str(le.DEFAULT_CACHE), help="the evidence search's cache (Europe PMC answers)")
+    k.set_defaults(fn=cmd_links)
+    a = parser.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

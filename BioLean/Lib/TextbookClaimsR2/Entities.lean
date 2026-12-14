@@ -4,6 +4,7 @@ import BioLean.Ontology
 
 namespace BioLean.Textbook.R2
 
+def e_BLN_actin : Entity .protein := ⟨"BLN:actin", "actin"⟩
 def e_CHEBI_10545 : Entity .chemical := ⟨"CHEBI:10545", "high-energy electrons"⟩
 def e_CHEBI_12777 : Entity .chemical := ⟨"CHEBI:12777", "vitamins A"⟩
 def e_CHEBI_15346 : Entity .chemical := ⟨"CHEBI:15346", "coenzyme A (CoA)"⟩
@@ -658,7 +659,6 @@ def e_PR_P01258 : Entity .protein := ⟨"PR:P01258", "calcitonin"⟩
 def e_PR_P01275 : Entity .protein := ⟨"PR:P01275", "glucagon"⟩
 def e_PR_P06454 : Entity .protein := ⟨"PR:P06454", "thymosin"⟩
 def e_PR_P23219_1 : Entity .protein := ⟨"PR:P23219-1", "cyclooxygenase"⟩
-def e_PR_P68133 : Entity .protein := ⟨"PR:P68133", "actin"⟩
 def e_SO_0000112 : Entity .gene := ⟨"SO:0000112", "primer"⟩
 def e_SO_0000296 : Entity .gene := ⟨"SO:0000296", "origin_of_replication"⟩
 def e_SO_0000624 : Entity .gene := ⟨"SO:0000624", "telomere"⟩

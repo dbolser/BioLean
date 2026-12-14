@@ -1,0 +1,29 @@
+import BioLean.Lib.Diseases.FabryDisease
+
+/-! Checklist symptoms the DisMech skeleton does not name, placed under a step by HPO's is_a hierarchy or by
+anatomy. Rendered by `scripts/diseases/symptom_placement.py links`. Do not edit by hand. -/
+
+namespace BioLean.Diseases.FabryDisease
+
+def p_renalInsufficiency : Entity .phenotype := ⟨"HP:0000083", "Renal insufficiency"⟩
+def p_abnormalRenalTubuleMorphology : Entity .phenotype := ⟨"HP:0000091", "Abnormal renal tubule morphology"⟩
+def p_nephropathy : Entity .phenotype := ⟨"HP:0000112", "Nephropathy"⟩
+def p_hematuria : Entity .phenotype := ⟨"HP:0000790", "Hematuria"⟩
+def p_hyperkeratosis : Entity .phenotype := ⟨"HP:0000962", "Hyperkeratosis"⟩
+def p_angiokeratomaCorporisDiffusum : Entity .phenotype := ⟨"HP:0001071", "Angiokeratoma corporis diffusum"⟩
+def p_subcutaneousNodule : Entity .phenotype := ⟨"HP:0001482", "Subcutaneous nodule"⟩
+def p_abnormalAorticValveMorphology : Entity .phenotype := ⟨"HP:0001646", "Abnormal aortic valve morphology"⟩
+def p_mitralRegurgitation : Entity .phenotype := ⟨"HP:0001653", "Mitral regurgitation"⟩
+def p_vomiting : Entity .phenotype := ⟨"HP:0002013", "Vomiting"⟩
+def p_nausea : Entity .phenotype := ⟨"HP:0002018", "Nausea"⟩
+def p_arthralgia : Entity .phenotype := ⟨"HP:0002829", "Arthralgia"⟩
+def p_myalgia : Entity .phenotype := ⟨"HP:0003326", "Myalgia"⟩
+def p_paresthesia : Entity .phenotype := ⟨"HP:0003401", "Paresthesia"⟩
+def p_abnormalGlycosphingolipidMetabolism : Entity .phenotype := ⟨"HP:0004343", "Abnormal glycosphingolipid metabolism"⟩
+def p_ventricularSeptalHypertrophy : Entity .phenotype := ⟨"HP:0005144", "Ventricular septal hypertrophy"⟩
+def p_abnormalAutonomicNervousSystemPhysiology : Entity .phenotype := ⟨"HP:0012332", "Abnormal autonomic nervous system physiology"⟩
+def p_chronicPain : Entity .phenotype := ⟨"HP:0012532", "Chronic pain"⟩
+def p_mucosalTelangiectasiae : Entity .phenotype := ⟨"HP:0100579", "Mucosal telangiectasiae"⟩
+def p_telangiectasiaOfTheSkin : Entity .phenotype := ⟨"HP:0100585", "Telangiectasia of the skin"⟩
+
+end BioLean.Diseases.FabryDisease

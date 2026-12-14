@@ -3359,3 +3359,117 @@ treatment 1 of 1 as before.
         --rejected data/evidence/achondroplasia/rejected.tsv --recheck data/evidence/achondroplasia/opus \
         --link-workers 2 --pending FILE --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean
     # then review --recheck and skeleton_chains.py as in G3.15b
+
+## G3.15c: the symptoms the 8 skeletons lack, placed by import (Fabry disease first)
+
+**Fabry disease symptoms 12 to 16 of 67 (17.9 to 23.9 percent), which is its lowest share.** No query was written
+and no new paper searched: the 4 new symptoms come from 39 papers the earlier Fabry search had already quoted.
+
+**The question (rule 4).** A symptom counts only on a chain that ends at it, so it first needs a link from a step.
+DisMech names 200 of the 656 checklist symptoms of the 8 small diseases; the other 456 have no link and no search can
+join them. Can an import write those links? `scripts/diseases/symptom_placement.py measure`
+(`data/diseases/joins/symptom_placement.tsv`, one row per missing term):
+
+| disease | checklist | in the model | missing | placed by HPO is_a | placed by anatomy | either | neither | missing terms with an HPO-cited paper (distinct papers) |
+|---|---|---|---|---|---|---|---|---|
+| Gaucher disease | 147 | 20 | 127 | 14 | 4 | 17 | 110 | 21 (9) |
+| Fabry disease | 67 | 19 | 48 | 10 | 13 | 20 | 28 | 5 (4) |
+| alpha-mannosidosis | 92 | 54 | 38 | 14 | 10 | 16 | 22 | 4 (2) |
+| achondroplasia | 63 | 28 | 35 | 9 | 0 | 9 | 26 | 16 (2) |
+| Rett syndrome | 46 | 13 | 33 | 9 | 0 | 9 | 24 | 8 (4) |
+| adrenoleukodystrophy | 92 | 10 | 82 | 10 | 3 | 11 | 71 | 4 (1) |
+| cystinosis | 92 | 44 | 48 | 21 | 9 | 24 | 24 | 25 (15) |
+| Friedreich ataxia | 57 | 12 | 45 | 11 | 5 | 14 | 31 | 2 (1) |
+| all 8 | 656 | 200 | 456 | 98 | 44 | 120 | 336 | 85 (38) |
+
+- **HPO is_a (98 terms).** The missing term has a parent or a child that a skeleton step already links to: "Nausea"
+  and "Vomiting" under the step DisMech gives "Nausea and vomiting"; "Renal insufficiency" under the three steps that
+  lead to "Chronic kidney disease". The step is the relative's step.
+- **Anatomy (44 terms, 22 of them not placed by is_a).** HPO defines the term (or its nearest defined ancestor) on an
+  UBERON structure, the pattern uPheno shares across species, and that structure is_a or part_of a step's DisMech
+  `locations` term: "Hematuria" (kidney) under the renal storage step, "Hyperkeratosis" (epidermis) under the
+  cutaneous one. It only works where steps carry a location: 10 of Fabry's 18 steps do, 6 of Gaucher's 21, none of
+  achondroplasia's 11.
+- **HPO's cited papers are too few to carry a search.** 85 of the 456 missing terms cite a PubMed id, but only 38
+  distinct papers stand behind them, and 5 of the 8 diseases have 1 to 4 papers; the rest of HPO's references are
+  Orphanet and OMIM records. G3.13 already found that such papers list a disease's features and do not say what
+  causes them (0 of 25 Parkinson's links settled). They are kept as seed papers, since reading them is free.
+- **MONDO holds no symptom.** Each disease's entry gives its gene and the molecular function it disrupts (the root
+  step, already in the skeleton) and nothing between a step and a phenotype.
+- **336 terms (74 percent) have no import route.** For Fabry these are signs outside any step's organ ("Diarrhea",
+  "Fatigue", "Anemia", "Short stature", "Cognitive impairment") or organ signs whose step has no location term
+  ("Myocardial infarction", "Atrioventricular block"). They still need a hand-written step, or a decision on whether
+  the root step may carry them (TODO, Blocked on Dan).
+
+**What is sound under the rules.** An import may say *where* a symptom hangs; it may not say that it is *true*. D5
+forbids inheriting a symptom link's evidence along is_a, in either direction, and nothing here does that: a placed
+link is a new claim (step raises this very term) with no evidence, and it counts only when a quote names the step
+and the symptom itself. So is_a and anatomy are sound as routes to *candidate links*, and unsound as joins. The
+placement also names its source in the links file (`placed_by`), so a reader can see which links a person chose and
+which an ontology did.
+
+**Seed papers without a search.** A placed link's seeds are HPO's cited papers, then up to 6 of the papers the
+disease's earlier searches quoted (any mark) whose title, abstract or open full text names the symptom by its HPO
+label or an exact synonym, those quoted for the placing step's own links first. `link_evidence.py` reads seeds before
+it searches; `--max-papers 0` (new) stops there, so a link costs one extraction call and no query. Its `meaning` words
+the step as the earlier search's hand-written meanings did (a step named for two parts is named by either), then
+D5's line.
+
+**Fabry disease, the first run** (most to gain: 20 of its 48 missing symptoms placed, 30 points of share).
+`symptom_placement.py links fabry_disease` wrote 30 links for the 20 symptoms (a symptom gets one link per placing
+step); 21 links, for 14 symptoms, had a seed paper (39 distinct papers; 4 of them HPO's). One meaning edited by hand:
+myocardial remodeling to ventricular septal hypertrophy must name its first end apart from the septal hypertrophy.
+Pending route, subagents only, three rounds: 24 Opus extraction calls, 22 Haiku checks, then an Opus recheck of all
+22 quotes (every quote was found word for word).
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 1 of 22 | 1 of 21 |
+| Opus sound | 7 of 22 | 7 of 21 |
+| kept after the lead's D5 audit | 5 | 5 (4 symptoms) |
+
+- **Joined (4):** renal insufficiency, twice: podocyte injury as a mechanism of progression to kidney failure, and
+  autophagy defects promoting "progressive renal dysfunction" (both PMID 42415779, a 2026 review); nausea and
+  vomiting, each on "recurrent nausea and vomiting ... are thought to arise from a combination of autonomic
+  neuropathy ..." (PMID 43005614), the sentence that joined abdominal pain in G3.15b; paresthesia, on "small-fiber
+  neuropathy, which presents as pain, paresthesia, ..." (42415779). All four chains run back to alpha-galactosidase A
+  deficiency except autophagy to renal insufficiency, which stands alone.
+- **Turned down by hand (2), both D5** (`symptoms-rejected.tsv`): "Angiokeratomas are elicited by accumulation of
+  undegraded glycosphingolipids" names the parent, not angiokeratoma corporis diffusum; "renal involvement results
+  from progressive glycolipid deposition in podocytes ... causing proteinuria, chronic kidney disease" names renal
+  involvement and a narrower term, not nephropathy. **Beside the share, by inheritance: 1** (angiokeratoma corporis
+  diffusum, through angiokeratoma's own quote).
+- **Haiku alone would have found 1 of the 5.** It turned down hedged causes ("thought to arise from"), "presents as"
+  and "kidney failure" for renal insufficiency (HPO lists "Renal failure" as an exact synonym). An Opus read of
+  every quote is needed here, as in PR 152.
+- **No sound quote (16 of the 21 links read):** 6 had quotes: nephropathy (5), chronic pain (3: "associated with",
+  "linked to"), hyperkeratosis, mitral regurgitation and fibrosis to renal insufficiency (features listed side by
+  side, or a time order), and angiokeratoma corporis diffusum (turned down by hand). 10 had seed papers and no quote
+  at all.
+- **Cautions.** The 5 kept quotes come from 2 papers, both dated 2026. Two hedge ("thought to arise from"). "Presents
+  as" is the weakest causal wording kept. "Progressive renal dysfunction" stands for renal insufficiency by HPO's
+  definition of the term (reduced performance of the kidneys), not by its name. PMID 43005614 is rendered as a human
+  study, as in G3.15b, though the sentence is its background. No person has checked the marks.
+- **Found on the way.** G3.15b marked the same sentence unsound for DisMech's own "Nausea and vomiting" link
+  (`...__nauseaAndVomiting-02`), which the quote names word for word; it was never rechecked by Opus (TODO G3.15r).
+
+**What the route is worth.** 4 symptoms for 68 model calls and no search, against 12 symptoms for the 52-link full
+search of G3.15b. Its ceiling is low: 16 placed symptoms stay unjoined (6 with no paper naming them among the earlier
+ones), and they need the ordinary search on their placed links. 21 of Fabry's 28 unplaced symptoms are also named in
+an earlier quoted paper, so the papers are not what is missing for them: a step is.
+
+    uv run python scripts/diseases/symptom_placement.py measure
+    uv run python scripts/diseases/symptom_placement.py links fabry_disease   # then read every meaning
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/fabry_disease_symptom_links.json \
+        --out data/evidence/fabry_disease/symptoms --searcher-model opus --checker-model haiku --max-papers 0 \
+        --lean BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean --pending FILE
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/fabry_disease_symptom_links.json \
+        --quotes data/evidence/fabry_disease/symptoms/marks.tsv --out data/evidence/fabry_disease/symptoms-opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/fabry_disease_symptom_links.json \
+        --out data/evidence/fabry_disease/symptoms --recheck data/evidence/fabry_disease/symptoms-opus \
+        --rejected data/evidence/fabry_disease/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/fabry_disease_links.json \
+        BioLean/Lib/Diseases/FabryDisease/Statements.lean BioLean/Lib/Diseases/FabryDisease/Chains.lean \
+        data/evidence/fabry_disease_symptom_links.json BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean

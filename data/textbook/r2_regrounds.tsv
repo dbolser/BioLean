@@ -1,0 +1,3 @@
+# Round-2 groundings replaced at emit time (scripts/textbook/emit_lean_m2.py), in subject, object and mediator.
+# from	to	kind	label	why
+PR:P68133	BLN:actin	protein	actin	PR:P68133 is human skeletal actin (ACTA1); the textbook means actin in general. PRO 73.1, GO and ChEBI have no general actin class (each PRO actin sits directly under protein), so the A-level local term is shared (G1.13r)

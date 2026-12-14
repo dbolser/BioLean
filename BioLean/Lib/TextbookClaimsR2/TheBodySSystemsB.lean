@@ -1265,7 +1265,7 @@ def the_body_s_systems_m45538_247 : Statement where
 def the_body_s_systems_m45538_248 : Statement where
   id := "the-body-s-systems-m45538-248"
   text := "The primary component of thin filaments is actin"
-  claim := .rel ⟨.bfo, 51, false⟩ e_GO_0005884 e_PR_P68133
+  claim := .rel ⟨.bfo, 51, false⟩ e_GO_0005884 e_BLN_actin
   evidence := [{ pmid := 0, year := 2013, kind := .textbook, note := "The primary component of thin filaments is the protein actin." }]
 /-- Thick and thin filaments alternate within a sarcomere -/
 def the_body_s_systems_m45538_249 : Statement where
@@ -1283,7 +1283,7 @@ def the_body_s_systems_m45538_251 : Statement where
 def the_body_s_systems_m45538_255 : Statement where
   id := "the-body-s-systems-m45538-255"
   text := "The myosin head temporarily binds to an adjacent actin filament"
-  claim := .rel ⟨.ro, 2434, false⟩ e_GO_0016459 e_PR_P68133
+  claim := .rel ⟨.ro, 2434, false⟩ e_GO_0016459 e_BLN_actin
   evidence := [{ pmid := 0, year := 2013, kind := .textbook, note := "The sliding is accomplished when a molecular extension of myosin, called the myosin head, temporarily binds to an actin filament next to it and through a change in conformation, bends, dragging the tw" }]
 /-- ATP provides the energy for contraction -/
 def the_body_s_systems_m45538_263 : Statement where
@@ -1391,7 +1391,7 @@ def the_body_s_systems_m45538_291 : Statement where
 def the_body_s_systems_m45538_292 : Statement where
   id := "the-body-s-systems-m45538-292"
   text := "Myofilaments are composed of actin and myosin"
-  claim := .rel ⟨.bfo, 51, false⟩ e_GO_0036379 e_PR_P68133
+  claim := .rel ⟨.bfo, 51, false⟩ e_GO_0036379 e_BLN_actin
   evidence := [{ pmid := 0, year := 2013, kind := .textbook, note := "Muscle fibers consist of myofilaments composed of the proteins actin and myosin arranged in units called sarcomeres." }]
 /-- Myofilaments are arranged in units called sarcomeres -/
 def the_body_s_systems_m45538_293 : Statement where

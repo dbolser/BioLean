@@ -370,6 +370,18 @@ def test_seed_papers_short_of_the_bar_fall_back_to_the_search(tmp_path: pathlib.
     assert link["papers_read"] == 2
 
 
+def test_max_papers_zero_reads_the_seeds_and_never_searches(tmp_path: pathlib.Path) -> None:
+    """G3.15c: one sound seed paper leaves the link short, but `--max-papers 0` writes no query."""
+    web = FakeWeb()
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    summary = le.cmd_run(args(tmp_path, _seeded_links(tmp_path, ["111"]), max_papers=0), s, c,
+                         le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    link = summary["links"][0]
+    assert link["settled_by_seeds"] is False and link["papers_read"] == 1
+    assert all(system != le.QUERY_SYSTEM for system, _ in s.calls)
+    assert {r["pmid"] for r in le.read_tsv(tmp_path / "out" / "marks.tsv")} == {"111"}
+
+
 def test_a_rejection_counts_before_the_seed_decision(tmp_path: pathlib.Path) -> None:
     web = FakeWeb()
     web.records["333"] = epmc_record("333", "Lysosome failure raised synuclein aggregation in patient neurons today.")
