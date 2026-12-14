@@ -2653,6 +2653,12 @@ def aqa_3_6_2_1_1_f2 : Statement where
   text := "Impulses in a motor neurone usually start from the central nervous system (autonomic ones can start in a ganglion)"
   claim := .quant .most (.rel ⟨.ro, 2338, false⟩ (e_GO_0019226.inCtx { cellType := e_CL_0000100 }) e_UBERON_0001017)
   evidence := []
+/-- Impulses in a somatic motor neurone start from the central nervous system -/
+def aqa_3_6_2_1_1_f46 : Statement where
+  id := "aqa-3.6.2.1-1.f46"
+  text := "Impulses in a somatic motor neurone start from the central nervous system"
+  claim := .rel ⟨.ro, 2338, false⟩ (e_GO_0019226.inCtx { cellType := e_BLN_somatic_motor_neuron }) e_UBERON_0001017
+  evidence := []
 /-- Impulses in a motor neurone go to an effector -/
 def aqa_3_6_2_1_1_f3 : Statement where
   id := "aqa-3.6.2.1-1.f3"

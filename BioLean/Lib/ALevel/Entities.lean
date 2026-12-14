@@ -34,7 +34,6 @@ def e_BLN_absorption_of_green_light : Entity .process := ⟨"BLN:absorption_of_g
 def e_BLN_absorption_of_red_light : Entity .process := ⟨"BLN:absorption_of_red_light", "absorption of red light"⟩
 def e_BLN_absorptive_area : Entity .phenotype := ⟨"BLN:absorptive_area", "surface area for absorbing water and mineral ions"⟩
 def e_BLN_acetyl_coa_formation : Entity .process := ⟨"BLN:acetyl_coa_formation", "joining of an acetyl group to coenzyme A"⟩
-def e_BLN_actin : Entity .protein := ⟨"BLN:actin", "actin"⟩
 def e_BLN_actin_sliding : Entity .process := ⟨"BLN:actin_sliding", "sliding of actin filaments past myosin filaments towards the sarcomere centre"⟩
 def e_BLN_action_potential_in_the_postsynaptic_neurone : Entity .process := ⟨"BLN:action_potential_in_the_postsynaptic_neurone", "action potential in the postsynaptic neurone"⟩
 def e_BLN_activation_energy : Entity .phenotype := ⟨"BLN:activation_energy", "activation energy of the catalysed reaction"⟩

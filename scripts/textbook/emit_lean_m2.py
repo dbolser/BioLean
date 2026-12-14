@@ -5,6 +5,9 @@ import json, glob, re, sys, collections, pathlib
 src, go_obo, out = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
 out.mkdir(parents=True, exist_ok=True)
 skip = {l.split('\t')[0].strip() for l in open('data/textbook/r2_skip.tsv') if l.strip() and not l.startswith('#')} if pathlib.Path('data/textbook/r2_skip.tsv').exists() else set()
+# Groundings replaced in subject, object and mediator: from -> (to, kind, label); `to` may be a local BLN: term.
+reground = {f: (t, k, lab) for f, t, k, lab, *_ in (l.rstrip('\n').split('\t') for l in open('data/textbook/r2_regrounds.tsv')
+                                                     if l.strip() and not l.startswith('#'))}
 go_ns = {}; cur = None
 for line in open(go_obo, encoding='utf-8'):
     if line.startswith('id: GO:'): cur = line[4:].strip()
@@ -14,8 +17,10 @@ PREFIX_KIND = {'CHEBI': 'chemical', 'PR': 'protein', 'UniProt': 'protein', 'UNIP
                'HGNC': 'gene', 'NCBIGene': 'gene', 'SO': 'gene', 'MGI': 'gene', 'HP': 'phenotype', 'MP': 'phenotype',
                'PATO': 'phenotype', 'OBA': 'phenotype', 'MONDO': 'disease', 'DOID': 'disease', 'UBERON': 'anatomy',
                'CL': 'cellType', 'NCBITaxon': 'taxon'}
+LOCAL_KIND = {t: k for t, k, _ in reground.values()}
 def kind_of(c):
     if not c: return None
+    if c in LOCAL_KIND: return LOCAL_KIND[c]
     p = c.split(':')[0]
     return KIND_BY_NS.get(go_ns.get(c)) if p == 'GO' else PREFIX_KIND.get(p)
 ro = {}
@@ -45,6 +50,7 @@ for slug, recs in by_file.items():
             if e.get('curie'): labels.setdefault(e['curie'], e.get('text') or '')
         for ch in (r.get('m2') or {}).get('curie_changes', []) or []:
             if ch.get('to'): labels.setdefault(ch['to'], ch.get('text') or '')
+    for t, _, lab in reground.values(): labels[t] = lab
     for r in recs:
         m2 = r.get('m2')
         if r.get('bin') == 'not_claim' or not m2: continue
@@ -55,7 +61,8 @@ for slug, recs in by_file.items():
             skipped[f'blocker:{m2.get("blocker")}'] += 1; continue
         if m2.get('blocker') == 'context_required':
             skipped['blocker:context_required'] += 1; continue
-        s_, o_ = m2.get('subject'), m2.get('object')
+        rg = lambda c: reground[c][0] if c in reground else c
+        s_, o_ = rg(m2.get('subject')), rg(m2.get('object'))
         ks, ko = kind_of(s_), kind_of(o_)
         if not (s_ and o_) or ks is None or ko is None:
             skipped['unsupported ontology or missing CURIE'] += 1; continue
@@ -70,7 +77,7 @@ for slug, recs in by_file.items():
                 skipped['effect without sign/target'] += 1; continue
             claim = f'.effect {ename(s_)} .{sign} (.{tgt} {ename(o_)})'
             if ctor == 'mediatedBy':
-                md, mt = m2.get('mediator'), m2.get('mediator_target')
+                md, mt = rg(m2.get('mediator')), m2.get('mediator_target')
                 km = kind_of(md)
                 if not md or km is None or mt not in ('activity', 'amount', 'process', 'phenotype', 'site'):
                     skipped['mediatedBy without mediator'] += 1; continue
