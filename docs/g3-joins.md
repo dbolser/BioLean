@@ -3586,3 +3586,52 @@ their links (as G3.15q for Fabry).
         BioLean/Lib/Diseases/AlphaMannosidosis/Statements.lean BioLean/Lib/Diseases/AlphaMannosidosis/Chains.lean \
         data/evidence/alpha_mannosidosis_symptom_links.json \
         BioLean/Lib/Diseases/AlphaMannosidosis/SymptomStatements.lean
+
+## G3.15t: cited papers for the unjoined symptoms of four small diseases
+
+A step-out (TODO rule 4) before G3.15k and G3.15n search symptom by symptom: do the imports already cite papers for
+the unjoined disease-symptom pairs? `scripts/diseases/symptom_seed_papers.py measure` reads two sources for the
+symptoms G3 counts but does not cover:
+
+- **HPO `phenotype.hpoa`** (v2026-12-09, the checklist's `reference` column): a PubMed id cited for this term in this
+  disease. Per pair.
+- **Orphanet product 4** (the G2 import's pinned download, `import_iei.PINS["orpha_pheno"]`): each disorder's HPO
+  terms and the disorder's source papers (mostly GeneReviews and reviews). Cited for the whole set of terms, not per
+  pair, so they are weaker seeds.
+
+| disease | symptoms | unjoined | HPO paper | Orphanet paper | either | distinct papers | unjoined with a link | linked, with a paper not yet read |
+|---|---|---|---|---|---|---|---|---|
+| alpha-mannosidosis | 92 | 74 | 4 | 41 | 43 | 8 | 52 | 41 |
+| achondroplasia | 63 | 49 | 19 | 21 | 36 | 7 | 5 | 5 |
+| Gaucher disease | 147 | 140 | 27 | 89 | 99 | 24 | 10 | 9 |
+| Fabry disease | 67 | 51 | 5 | 39 | 43 | 6 | 22 | 21 |
+
+"Not yet read" means no row in any `marks.tsv` of the disease for that link and paper (a paper read with no quote
+leaves no row, so this overcounts a little). Tables: `data/diseases/joins/symptom_seed_papers.tsv` (one row per
+symptom and source) and `symptom_seed_papers_summary.tsv`.
+
+- **Few papers, many symptoms.** 45 distinct papers in all. One paper often stands for many symptoms: HPO cites
+  16411219 (a case report) for 18 achondroplasia symptoms and 22713811 for 16 Gaucher ones; Orphanet's alpha-mannosidosis
+  source (ORPHA:61) is two papers on Mongolian spots, attached to 22 symptoms they will not mention.
+- **Abstracts only, for most.** `link_evidence.py` reads full text only for open-access papers with a PMCID. None of
+  alpha-mannosidosis's 8 papers has one; achondroplasia has 3 (30606190, 31497119, 31727132), Gaucher 4. The 4
+  GeneReviews chapters (20301570, 20301331, 20301469, 20301446) are read as their abstracts.
+- **Earlier yield.** Of the 15 papers for the two diseases, only 2 were quoted before: 30606190 (achondroplasia review,
+  10 quotes, 2 sound on other links) and 20301570 (alpha-mannosidosis GeneReviews, 2 quotes, none sound).
+- **Achondroplasia's modelled symptoms mostly have no link.** Of the 14 skeleton symptoms not joined (G3.15n), only 5
+  are the target of a DisMech link (limited elbow extension, thoracic hypoplasia, short middle and proximal phalanges,
+  and cervical spinal canal stenosis). Macrocephaly, frontal and parietal bossing, lumbar hyperlordosis, thoracolumbar kyphosis, knee and
+  hip hypermobility, floppy infant and anteverted nares are skeleton entities with no link, so a rerun cannot reach
+  them; and `symptom_placement.py` skips them because they are in the model. They need hand links (as G3.15m's four).
+  31 of achondroplasia's 36 symptoms with a cited paper have no link.
+
+**Wired in.** `symptom_seed_papers.py seed <slug>` appends a disease's unread cited papers to `seed_pmids` of every
+link that targets the symptom, in `<slug>_links.json` and `<slug>_symptom_links.json`; `link_evidence.py run` reads
+seeds before it searches (beyond `--max-papers`), so the reruns need no new flag. Done for alpha-mannosidosis (150
+papers on 43 skeleton links, 8 on 3 placed links) and achondroplasia (26 on 5 links). A rerun of
+`skeleton_links.py` or `symptom_placement.py links` rewrites `seed_pmids`: run `seed` again after one. Gaucher and
+Fabry are not seeded (no rerun planned yet); the same command applies.
+
+    uv run python scripts/diseases/symptom_seed_papers.py measure
+    uv run python scripts/diseases/symptom_seed_papers.py seed alpha_mannosidosis
+    uv run python scripts/diseases/symptom_seed_papers.py seed achondroplasia

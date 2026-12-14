@@ -2,6 +2,17 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-14 (G3.15t: cited papers for unjoined symptoms)
+
+- **HPO and Orphanet cite a paper for 43 of 74 unjoined alpha-mannosidosis symptoms, 36 of 49 achondroplasia, 99 of
+  140 Gaucher and 43 of 51 Fabry**, but from only 45 distinct papers, mostly whole-disease reviews and GeneReviews.
+  Orphanet product 4 cites papers per disorder, not per symptom (it gives 41, 21, 89 and 39); HPO's per-pair
+  citations cover 4, 19, 27 and 5. Added as seeds to the alpha-mannosidosis (46 links) and achondroplasia (5 links)
+  links files; most are read as abstracts only.
+- **Achondroplasia: 9 of the 14 modelled but unjoined symptoms have no link at all** (macrocephaly, bossing,
+  kyphosis, hyperlordosis, hypermobility, floppy infant, anteverted nares), so G3.15n's rerun cannot reach them.
+  `docs/g3-joins.md`, "G3.15t".
+
 ## 2026-12-14 (G3.15p: alpha-mannosidosis, placed symptoms)
 
 - **Alpha-mannosidosis symptoms 16 to 18 of 92 (lowest share 17.4 to 19.6 percent)** by the G3.15c route, no search:
