@@ -12,6 +12,11 @@ step on the chain, once each link holds the bar's sound quotes.
 
     uv run python scripts/diseases/skeleton_chains.py data/evidence/X_links.json \\
         BioLean/Lib/Diseases/X/Statements.lean BioLean/Lib/Diseases/X/Chains.lean
+
+More links files may follow, each with its statements (G3.15c: the symptom links `symptom_placement.py` places under
+a skeleton step): their links chain onto the same steps.
+
+    ... Chains.lean data/evidence/X_symptom_links.json BioLean/Lib/Diseases/X/SymptomStatements.lean
 """
 from __future__ import annotations
 
@@ -74,24 +79,27 @@ def chains(links: list[dict], stated: set[str]) -> list[tuple[str, str]]:
     return out
 
 
-def render(links_path: Path, statements_path: Path) -> str:
-    data = json.loads(links_path.read_text(encoding="utf-8"))
-    stmt_text = statements_path.read_text(encoding="utf-8")
-    module = ".".join(statements_path.with_suffix("").parts)
-    ns = data["lean"]["namespace"]
-    lines = [f"import {module}", "",
-             f"/-! Rendered by `scripts/diseases/skeleton_chains.py` from `{links_path}`. Do not edit by hand.",
+def render(pairs: list[tuple[Path, Path]]) -> str:
+    """`pairs`: (links file, its statements), the skeleton's own first."""
+    data = [json.loads(links.read_text(encoding="utf-8")) for links, _ in pairs]
+    stated = set().union(*(stated_names(statements.read_text(encoding="utf-8")) for _, statements in pairs))
+    ns = data[0]["lean"]["namespace"]
+    lines = [*(f"import {'.'.join(statements.with_suffix('').parts)}" for _, statements in pairs), "",
+             f"/-! Rendered by `scripts/diseases/skeleton_chains.py` from "
+             f"{' and '.join(f'`{links}`' for links, _ in pairs)}. Do not edit by hand.",
              "One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/",
              "", f"namespace {ns}", "open Derivation", ""]
-    for name, t in chains(data["links"], stated_names(stmt_text)):
+    for name, t in chains([link for d in data for link in d["links"]], stated):
         lines.append(f"def chain_{name} := {t}")
     lines += ["", f"end {ns}", ""]
     return "\n".join(lines)
 
 
 def main() -> None:
-    links, statements, out = map(Path, sys.argv[1:4])
-    out.write_text(render(links, statements), encoding="utf-8")
+    links, statements, out, *more = map(Path, sys.argv[1:])
+    if len(more) % 2:
+        raise SystemExit("more links files come in pairs: LINKS STATEMENTS")
+    out.write_text(render([(links, statements), *zip(more[::2], more[1::2])]), encoding="utf-8")
     print(f"{out}: {sum(1 for x in out.read_text().splitlines() if x.startswith('def '))} derivations")
 
 
