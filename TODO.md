@@ -785,7 +785,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-14 pull request (G3.15g Gaucher enzyme replacement, Opus 5.5): **Gaucher treatments 2 to 4 of 5**
+- 2026-12-14 pull request 156 (G3.15g Gaucher enzyme replacement, Opus 5.5): **Gaucher treatments 2 to 4 of 5**
   (imiglucerase, velaglucerase alfa join; taliglucerase alfa still 0, G3.15l); lowest share stays 4.8 percent
   (symptoms). The meanings now accept the drug restoring glucocerebrosidase activity or lowering glucosylceramide,
   lyso-Gb1 or Gaucher cell storage (as G3.15h); Opus rechecked all 26 found quotes; 2 hand rejections keep one rule
