@@ -867,7 +867,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-14 pull request NNN (G3.15m achondroplasia trunk and turn-downs, Opus 5.5): **achondroplasia lowest share
+- 2026-12-14 pull request 161 (G3.15m achondroplasia trunk and turn-downs, Opus 5.5): **achondroplasia lowest share
   12.7 to 22.2 percent** (symptoms 8 to 14 of 63; steps 5 to 9 of 11). Opus on all 146 quotes found 28 of Haiku's 96
   turn-downs sound; an Opus rerun joins chondrocyte dysregulation to impaired ossification (4 papers), so the FGFR3
   trunk reaches the symptoms; 4 hand links from impaired ossification join rhizomelia, limb undergrowth, trident hand

@@ -2,7 +2,7 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
-## 2026-12-14 (PR NNN, G3.15m: achondroplasia's growth trunk and the Haiku turn-downs)
+## 2026-12-14 (PR 161, G3.15m: achondroplasia's growth trunk and the Haiku turn-downs)
 
 - **Achondroplasia's lowest share 12.7 to 22.2 percent (symptoms 8 to 14 of 63); steps 5 to 9 of 11.**
 - **Haiku's "no" is not a verdict.** Opus rechecked all 146 quotes: it calls 28 of Haiku's 96 turn-downs sound (and 37
