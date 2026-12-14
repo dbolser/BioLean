@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G2.18d tissue cells, batch 1: Opus (personal), started 2026-12-14 07:1x UTC.
 - G3.13g Parkinson's short symptom links: Opus (personal), started 2026-12-14 07:3x UTC.
+- G2.18b batch 2 (28 cells): Opus (personal), started 2026-12-14 08:0x UTC.
 
 ## Ready
 
