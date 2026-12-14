@@ -357,5 +357,6 @@ def test_cell_quote_links_are_current():
     if not cached.exists(): pytest.skip('cl.obo not cached; run scripts/immunology/import_cl.py once')
     subprocess.run([sys.executable, str(QUOTES), 'links', '--check'], check=True, capture_output=True)
     subprocess.run([sys.executable, str(QUOTES), 'reviews', '--check'], check=True, capture_output=True)
+    subprocess.run([sys.executable, str(QUOTES), 'lineage', '--check'], check=True, capture_output=True)
     links = json.loads((DATA / 'cell_quote_links.json').read_text())['links']
     assert all(p.isdigit() for k in links for p in k['seed_pmids'])  # seeds are PMIDs, nothing else

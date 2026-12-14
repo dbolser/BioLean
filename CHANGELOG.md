@@ -2,7 +2,7 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
-## 2026-12-13 (PR 155, G3.15b: achondroplasia searched, FGFR3 and vosoritide joined)
+## 2026-12-14 (PR 155, G3.15b: achondroplasia searched, FGFR3 and vosoritide joined)
 
 - **Achondroplasia's lowest share 0 to 12.7 percent, now set by symptoms (8 of 63).** FGFR3 (gene 1 of 1) joins
   prolonged FGFR3 signalling (1 paper); vosoritide (treatment 1 of 1) joins CNP-NPR2 counter-regulation (4 papers);
@@ -12,6 +12,61 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   rhizomelia or the hand signs as results of reduced bone elongation: they name impaired endochondral ossification,
   one step upstream. Step 11 has no DisMech link, so 10 of 11 steps is the ceiling. `docs/g3-joins.md`, "G3.15b:
   achondroplasia".
+
+## 2026-12-14 (G3.15g: Gaucher disease, the enzyme replacement drugs)
+
+- **Gaucher treatments 2 to 4 of 5 (40 to 80 percent): imiglucerase and velaglucerase alfa join; taliglucerase alfa
+  does not.** Lowest share stays 4.8 percent, set by symptoms (7 of 147). The meanings were widened as Fabry's (G3.15h):
+  a quote may show the drug raising glucocerebrosidase activity or lowering its substrate (glucosylceramide,
+  glucosylsphingosine) or Gaucher cell storage; a description of the product still does not count.
+- **Substrate read-outs carried velaglucerase; an activity measure carried imiglucerase.** Velaglucerase: lyso-Gb1
+  falls on treatment (2 papers). Imiglucerase: monocyte glucocerebrosidase activity up 1.4-fold (p = 0.04), and an
+  introduction saying the therapy breaks down stored glucosylceramide.
+- **One rule for and against.** Opus kept two quotes whose kind it turned down elsewhere (a fall that never names what
+  fell; an in-vitro comparison of products); both were rejected by hand. No quote refutes any of the three drugs.
+- **Taliglucerase's papers describe the product, not its effect.** 22 papers (5 seeded by hand) give carrot-cell
+  production, comparisons with imiglucerase and clinical outcomes; the preclinical paper names it only as prGCD.
+  Details in `docs/g3-joins.md`, "G3.15g".
+
+## 2026-12-13 (G3.15h: Fabry disease, genes and treatments)
+
+- **Fabry disease lowest share 0 to 17.9 percent, now set by symptoms (12 of 67).** GLA (gene 1 of 1) and all 4 drugs
+  (treatments 4 of 4) join on step 1, alpha-galactosidase A deficiency, each with at least 1 sound paper. No sound
+  quote against any link.
+- **Gb3 clearance is how enzyme replacement shows its activity in the literature.** Gaucher's enzyme replacements found
+  no sound quote because their meaning asked for the enzyme's activity (G3.15g). Fabry's meanings also accept Gb3 or
+  lyso-Gb3 falling on the drug, and all 3 enzyme replacements join on such quotes (2, 2 and 1 papers). Product
+  statements ("intended to replace deficient endogenous alpha-galactosidase A") were still turned down. The same
+  widening should work for Gaucher (G3.15g).
+- **Opus rechecked every found quote, not only Haiku's sound ones**, and kept 19 of 32 (Haiku: 14). GLA went from 1 to
+  5 papers on Opus's read (4 after review: one quote never names GLA). One hand rejection kept the rule the same for and against: a single patient's course on
+  agalsidase alfa (lyso-Gb3 "remained elevated") was kept by Opus as a refutation, while the same patient's fall after
+  switching to agalsidase beta was turned down as a time order; both are now out. Details in `docs/g3-joins.md`,
+  "G3.15h".
+
+## 2026-12-13 (G2.16f: lineage quotes by phrase search of full texts)
+
+- **Cells share 183 to 185 of 576 (31.8 to 32.1 percent; 152 to 154 without mouse evidence); G2 moves with it.** The 2
+  cells: leukocyte ("White blood cells, also called leukocytes, are hematopoietic cells of the immune system", PMID
+  41867475; "leukocytes are nucleated cells", 29040228; "specialized motile cells", 34099704) and regulatory T cell
+  ("Tregs are a subset of mature T cells", 34440235, 38129374, 39050796; 2 more about chickens left out). Each lacked
+  only a lineage quote.
+- **Why two review rounds missed them.** The searcher's queries find papers that use a cell's name, and those assume its
+  lineage. Exact-phrase search of Europe PMC open-access full texts ("subset of mature T cells", "leukocytes are
+  nucleated") with a sentence filter finds the definition sentences directly: 12 phrase sets, about 670 full texts read,
+  20 seed papers kept by hand for 7 cells (`cell_lineage_seeds.tsv`). `cell_quotes.py lineage` writes those cells'
+  is_a statements seeded with only these papers; they run through the usual route (Haiku extraction and check, Opus
+  recheck), round `g2.16f`.
+- **Haiku against Opus.** Haiku marked 10 of 31 quotes sound; Opus (the orchestrator, as auditor) kept 9 and rejected
+  precursor B cell's "CD19 is expressed on ... pro-B cells and pre-B cells" (children, as G2.16d found). Haiku
+  rejected the subset sentences for B cell ("B cells are a type of lymphocyte") and CD4-positive helper T cell ("αβ T
+  cells are divided into CD4+ helper T cells and CD8+ cytotoxic T cells") because CL's parent carries a qualifier ("of
+  B lineage", "CD4-positive") that only the cell's own name supplies; "mature αβ T cells are classified into two
+  categories based on CD8 and CD4" never names the CD4 or CD8 cell. Whether that qualifier may come from the name is now
+  a question for Dan, with its sharp case: mature T cell, mature eosinophil and activated CD4-positive αβ T cell are
+  their parent by name alone, and no paper states it.
+- Europe PMC hung for 20 to 60 s on about one request in three during the run (full-text fetches); the phrase search
+  took about 40 minutes for 12 phrase sets.
 
 ## 2026-12-13 (G3.15i: alpha-mannosidosis, gene and treatment)
 
