@@ -792,6 +792,91 @@
     "claim": ".effect g_gpnmb .neg (.phenotype mapkDysregulation)"
    },
    "need": 2
+  },
+  {
+   "id": "G-NR4A2",
+   "checklist": "genes",
+   "item_id": "HGNC:7981",
+   "item_label": "NR4A2",
+   "dismech_step": "1",
+   "agent": "NR4A2 (Nurr1, nuclear receptor subfamily 4 group A member 2)",
+   "effect": "lowers",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "NR4A2 (Nurr1): its normal product lowers loss of midbrain dopaminergic neurons (the step Dopaminergic Neuron Loss): it keeps them alive. Loss of nigral or midbrain dopaminergic neurons counts, and so does their degeneration or death; loss of tyrosine hydroxylase or DAT expression alone, without loss of the neurons, does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "placed by hand (G3.17s decision): no curated GO row on a step; GO gives dopaminergic neuron differentiation (IBA, ISS) and negative regulation of apoptotic signalling (IMP); Nurr1 keeps adult midbrain dopamine neurons",
+   "lean": {
+    "name": "gene_NR4A2_nigralNeuronLoss",
+    "text": "NR4A2 lowers loss of nigral dopaminergic neurons",
+    "claim": ".effect g_nr4a2 .neg (.phenotype nigralNeuronLoss)"
+   }
+  },
+  {
+   "id": "G-TMEM175",
+   "checklist": "genes",
+   "item_id": "HGNC:28709",
+   "item_label": "TMEM175",
+   "dismech_step": "13",
+   "agent": "TMEM175 (lysosomal potassium and proton channel)",
+   "effect": "raises",
+   "target": "Autophagy-lysosome pathway function (the step Autophagy-Lysosome Pathway Dysfunction)",
+   "meaning": "TMEM175: its normal product raises autophagy-lysosome pathway function (the step Autophagy-Lysosome Pathway Dysfunction): autophagy, autophagic flux, lysosomal acidification or pH, lysosomal integrity or lysosomal degradation (of alpha-synuclein or other cargo). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "placed by hand (G3.17s decision): GO's lysosomal lumen pH elevation (IDA) is not under a step-13 term; TMEM175 sets lysosomal pH and its loss impairs lysosomal function",
+   "lean": {
+    "name": "gene_TMEM175_autophagyLysosomePathwayDysfunction",
+    "text": "TMEM175 raises autophagy-lysosome pathway function",
+    "claim": ".effect g_tmem175 .pos (.process autophagy)"
+   }
+  },
+  {
+   "id": "G-CTSB",
+   "checklist": "genes",
+   "item_id": "HGNC:2527",
+   "item_label": "CTSB",
+   "dismech_step": "13",
+   "agent": "CTSB (cathepsin B)",
+   "effect": "raises",
+   "target": "Autophagy-lysosome pathway function (the step Autophagy-Lysosome Pathway Dysfunction)",
+   "meaning": "CTSB (cathepsin B): its normal product raises autophagy-lysosome pathway function (the step Autophagy-Lysosome Pathway Dysfunction): autophagy, autophagic flux, lysosomal acidification or pH, lysosomal integrity or lysosomal degradation (of alpha-synuclein or other cargo). Cathepsin B's own protease activity, or its being a lysosomal enzyme, is not the step; the quote must say that changing it changes autophagy or lysosomal function or degradation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "placed by hand (G3.17s decision): GO gives proteolysis and protein catabolic process only; cathepsin B is a lysosomal protease that degrades alpha-synuclein",
+   "lean": {
+    "name": "gene_CTSB_autophagyLysosomePathwayDysfunction",
+    "text": "CTSB raises autophagy-lysosome pathway function",
+    "claim": ".effect g_ctsb .pos (.process autophagy)"
+   }
+  },
+  {
+   "id": "G-ITPKB",
+   "checklist": "genes",
+   "item_id": "HGNC:6179",
+   "item_label": "ITPKB",
+   "dismech_step": "4",
+   "agent": "ITPKB (inositol-trisphosphate 3-kinase B)",
+   "effect": "lowers",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "ITPKB: its normal product lowers alpha-synuclein aggregation (the step Alpha-Synuclein Aggregation): aggregates, fibrils, inclusions or insoluble or phosphorylated (serine 129) alpha-synuclein. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "placed by hand (G3.17s decision): GO gives inositol trisphosphate metabolism (IDA) only; ITPKB limits ER-to-mitochondria calcium release and so alpha-synuclein aggregation",
+   "lean": {
+    "name": "gene_ITPKB_alphaSynucleinAggregation",
+    "text": "ITPKB lowers alpha-synuclein aggregation",
+    "claim": ".effect g_itpkb .neg (.process inclusionAssembly)"
+   }
+  },
+  {
+   "id": "G-CD38",
+   "checklist": "genes",
+   "item_id": "HGNC:1667",
+   "item_label": "CD38",
+   "dismech_step": "8",
+   "agent": "CD38 (ADP-ribosyl cyclase 1)",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "CD38: its normal product raises neuroinflammation (the step Neuroinflammation): microglial or astrocyte activation, or inflammatory cytokines, in the brain. Inflammation outside the nervous system is not the step. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "basis": "placed by hand (G3.17s decision): GO gives T and B cell activation only; CD38 knockout damps microglial and astrocyte activation",
+   "lean": {
+    "name": "gene_CD38_neuroinflammation",
+    "text": "CD38 raises neuroinflammation",
+    "claim": ".effect g_cd38 .pos (.process neuroinflammation)"
+   }
   }
  ]
 }
