@@ -241,7 +241,9 @@ def step_wording(slug: str, disease: str) -> dict[str, tuple[str, str]]:
 
 def symptom_meaning(disease: str, step: str, names: list[str], lowers: bool, wording: tuple[str, str] | None) -> str:
     """What a quote must say, with D5's line: the symptom itself, by its own name or an exact HPO synonym."""
+    # Hand-written wording already names the disease state, so only the bare step name takes "loss of".
     said, note = wording or (step.lower(), "")
+    lowers = lowers and wording is None
     symptom = names[0].lower() + (f" (or: {', '.join(names[1:])})" if names[1:] else "")
     return (f"In {disease}, {'loss of ' * lowers}{said} leads to {symptom}. {note}The quote must name both ends and "
             f"say that the first causes or raises the second (in this disease or in general). The quote must name "
