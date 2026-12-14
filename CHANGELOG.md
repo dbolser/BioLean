@@ -18,6 +18,13 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   definition says "CD123-positive"). Group 3 innate lymphoid cell's RORC was refused: its human child has a HuBMAP
   RORC row, and CL's definition says "RORgt", which is not a name PR gives RORC.
 
+## 2026-12-14 (G3.15o: Fabry disease, the Haiku turn-downs read by Opus)
+
+- **Fabry disease's lowest share 23.9 to 25.4 percent (symptoms 16 to 17 of 67); steps 15 of 18 as before.** Opus
+  rechecked all 300 quotes with no new search and calls 80 of Haiku's 187 turn-downs sound. Nausea and vomiting joins
+  (G3.15r). A D5 read kept 20 of the 26 new symptom and readout quotes; one rejected list sentence would have joined
+  cataract. No Fabry join rests on a sentence about another disease. `docs/g3-joins.md`, "G3.15o: Fabry".
+
 ## 2026-12-14 (G3.15o: Friedreich ataxia, the Haiku turn-downs read by Opus)
 
 - **Friedreich ataxia's lowest share 5.3 to 7.0 percent (symptoms 3 to 4 of 57); steps 5 to 6 of 9.** Opus rechecked
