@@ -87281,6 +87281,12 @@
 "PR:000000001"
 ]
 },
+"PR:000001835": {
+"label": "T-box transcription factor TBX21",
+"parents": [
+"PR:000000001"
+]
+},
 "PR:000001838": {
 "label": "T-cell surface glycoprotein CD1",
 "parents": [
@@ -87487,6 +87493,12 @@
 },
 "PR:000001940": {
 "label": "tissue factor",
+"parents": [
+"PR:000000001"
+]
+},
+"PR:000001941": {
+"label": "trans-acting T-cell-specific transcription factor GATA-3",
 "parents": [
 "PR:000000001"
 ]
