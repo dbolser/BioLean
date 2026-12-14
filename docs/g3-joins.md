@@ -3955,3 +3955,4 @@ treatment 1 of 1 and steps 9 of 11 as before.
         --keep-earlier --rejected data/evidence/achondroplasia/rejected.tsv --recheck data/evidence/achondroplasia/opus \
         --link-workers 3 --pending FILE --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean
     # then review --recheck, skeleton_chains.py as in G3.15b, and other_disease_quotes.py --write
+    # (only the achondroplasia rows of other_disease_quotes.tsv kept; the Gaucher rows it adds are G3.15w's)
