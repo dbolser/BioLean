@@ -810,7 +810,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-14 pull request NNN (G1.13r, p, Opus 5.5): **G1 97.7 to 98.0 percent (294 to 295 of 301); 3.6.2.1-1
+- 2026-12-14 pull request 159 (G1.13r, p, Opus 5.5): **G1 97.7 to 98.0 percent (294 to 295 of 301); 3.6.2.1-1
   whole again.** F1 reworded to the somatic motor neurone and one true claim added for it (impulses start in the CNS);
   3 of 3 Haiku draws find all 8 facts, Opus agrees, controls clean. No imported ontology has a general actin class
   (PRO 73.1 puts each actin gene under protein), so the textbook's 3 `PR:P68133` claims now use the A-level's
