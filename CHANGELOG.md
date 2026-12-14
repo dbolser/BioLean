@@ -2,6 +2,17 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-14 (PR NNN, G3.15m: achondroplasia's growth trunk and the Haiku turn-downs)
+
+- **Achondroplasia's lowest share 12.7 to 22.2 percent (symptoms 8 to 14 of 63); steps 5 to 9 of 11.**
+- **Haiku's "no" is not a verdict.** Opus rechecked all 146 quotes: it calls 28 of Haiku's 96 turn-downs sound (and 37
+  of its 50 yeses). The turn-downs alone join conductive hearing loss and depressed nasal bridge.
+- **The FGFR3 trunk reaches the symptoms.** An Opus rerun of chondrocyte dysregulation to impaired ossification found
+  4 sound papers, so G380R now chains to every symptom below; steps 1 to 4 join.
+- **Four hand links from impaired ossification** (to rhizomelia, limb undergrowth, trident hand, brachydactyly), as
+  G3.16e's pontine link: papers name impaired ossification as the cause, one step above DisMech's reduced growth. All
+  rest on reviews. `docs/g3-joins.md`, "G3.15m".
+
 ## 2026-12-14 (PR 155, G3.15b: achondroplasia searched, FGFR3 and vosoritide joined)
 
 - **Achondroplasia's lowest share 0 to 12.7 percent, now set by symptoms (8 of 63).** FGFR3 (gene 1 of 1) joins
