@@ -46,7 +46,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G1.13s (PR 177) in review: merged with main and closure rerun (2 PR terms added, none removed); coordinator's full build incl. Attack2 running, lands when it passes.
+- G1.13s (PR 177) in review: CI failed only on the pinned import size in `Tests/IsA.lean` (13,532 to 13,534 terms, 19,477 to 19,479 edges after the rerun); repinned 2026-12-14 09:0x UTC, CI rerunning; coordinator's local Attack2 build still running. Lands next run when both pass.
+- G3.13i Parkinson's: unlinked checklist symptoms a step can reach (from G3.13h): Opus (personal), started 2026-12-14 09:0x UTC.
 - G2.18d tissue cells, batch 1: Opus (personal), started 2026-12-14 07:1x UTC.
 - G2.18b batch 2 (28 cells): Opus (personal), started 2026-12-14 08:0x UTC.
 - G3.8r rheumatoid arthritis unjoined genes: Opus (personal), started 2026-12-14 08:1x UTC.
