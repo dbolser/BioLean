@@ -46,7 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G1.13s (PR 177) in review: CI failed only on the pinned import size in `Tests/IsA.lean` (13,532 to 13,534 terms, 19,477 to 19,479 edges after the rerun); repinned 2026-12-14 09:0x UTC, CI rerunning; coordinator's local Attack2 build restarted 09:1x UTC (the server restart killed the first). Lands next run when both pass.
+- G1.13s (PR 177) in review: repinned for CI. Attack2 build (the 3 slow modules) runs detached since 09:2x UTC, log `/home/dan/.t3/worktrees/BioLean/g113s-attack2.log` (last line `ATTACK2 EXIT 0` = pass); two earlier runs were killed by runtime restarts at 3,273 of 3,282. Lands when CI and that log pass.
 - G3.13i Parkinson's: unlinked checklist symptoms a step can reach (from G3.13h): Opus (personal), started 2026-12-14 09:0x UTC.
 - G2.18b batch 2 (28 cells): Opus (personal), started 2026-12-14 08:0x UTC.
 - G3.8r rheumatoid arthritis unjoined genes: Opus (personal), started 2026-12-14 08:1x UTC.
