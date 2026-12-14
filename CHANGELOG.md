@@ -17,6 +17,22 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   production, comparisons with imiglucerase and clinical outcomes; the preclinical paper names it only as prGCD.
   Details in `docs/g3-joins.md`, "G3.15g".
 
+## 2026-12-13 (G3.15h: Fabry disease, genes and treatments)
+
+- **Fabry disease lowest share 0 to 17.9 percent, now set by symptoms (12 of 67).** GLA (gene 1 of 1) and all 4 drugs
+  (treatments 4 of 4) join on step 1, alpha-galactosidase A deficiency, each with at least 1 sound paper. No sound
+  quote against any link.
+- **Gb3 clearance is how enzyme replacement shows its activity in the literature.** Gaucher's enzyme replacements found
+  no sound quote because their meaning asked for the enzyme's activity (G3.15g). Fabry's meanings also accept Gb3 or
+  lyso-Gb3 falling on the drug, and all 3 enzyme replacements join on such quotes (2, 2 and 1 papers). Product
+  statements ("intended to replace deficient endogenous alpha-galactosidase A") were still turned down. The same
+  widening should work for Gaucher (G3.15g).
+- **Opus rechecked every found quote, not only Haiku's sound ones**, and kept 19 of 32 (Haiku: 14). GLA went from 1 to
+  5 papers on Opus's read (4 after review: one quote never names GLA). One hand rejection kept the rule the same for and against: a single patient's course on
+  agalsidase alfa (lyso-Gb3 "remained elevated") was kept by Opus as a refutation, while the same patient's fall after
+  switching to agalsidase beta was turned down as a time order; both are now out. Details in `docs/g3-joins.md`,
+  "G3.15h".
+
 ## 2026-12-13 (G3.15i: alpha-mannosidosis, gene and treatment)
 
 - **Alpha-mannosidosis lowest share 0 to 17.4 percent; symptoms (16 of 92) now set it.** MAN2B1 raises glycoprotein

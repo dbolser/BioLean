@@ -2990,6 +2990,87 @@ Gb3 storage).
     uv run python scripts/diseases/skeleton_chains.py data/evidence/fabry_disease_links.json \
         BioLean/Lib/Diseases/FabryDisease/Statements.lean BioLean/Lib/Diseases/FabryDisease/Chains.lean
 
+## G3.15h: Fabry disease, genes and treatments
+
+**Fabry disease's lowest share 0 to 17.9 percent; symptoms (12 of 67) now set it.** GLA joins (gene 0 to 1 of 1) and
+all four drugs join (treatments 0 to 4 of 4). Steps stay 14 of 18. Registered as G3.15e, f (links file,
+`JoinEntities.lean` with the four drugs, `FabryDisease.Joins` in `lakefile.toml` and `lean_models.json`; the joins test
+covers Fabry). Skeleton and step links as PR 151's.
+
+**The links** (`"need": 1`), all on step 1, alpha-galactosidase A deficiency (a local phenotype; DisMech grounds it by
+alpha-galactosidase activity and glycolipid catabolic process). Each claim lowers the deficiency (`.neg (.phenotype
+s_alphaGalactosidaseADeficiency)`), and each target text says "lowers".
+
+| link | basis |
+|---|---|
+| GLA | `gene_steps.py links`: curated GO glycosylceramide and glycosphingolipid catabolic process (IDA, IMP); one `gene_link_steps.tsv` row reads step 1 as the `dysfunction` of glycolipid catabolism, so the sign flips to lowers |
+| agalsidase alfa, agalsidase beta, pegunigalsidase alfa | recombinant alpha-galactosidase A (enzyme replacement) |
+| migalastat | ChEMBL: GLA stabiliser (pharmacological chaperone of amenable variants) |
+
+- *GLA's `basis` reads right*: the enzyme takes part in the catabolism whose failure step 1 is. Step 2 (Gb3
+  accumulation, GO glycosphingolipid metabolic process) was the other candidate; the rule took step 1, the more specific
+  term. The generated meaning was made specific: the enzyme hydrolyses Gb3; GLA loss lowers the activity or blocks Gb3
+  breakdown; restoring GLA restores it; a variant or association alone is not the link.
+- *Meanings after G3.15f.* Gaucher's enzyme replacement quotes described the product, not its activity (G3.15g). Here
+  each enzyme replacement meaning accepts a quote that the drug replaces or restores alpha-galactosidase A activity, is
+  taken up as active enzyme, **or lowers Gb3 or lyso-Gb3** (the enzyme's activity read out on its substrate), and turns
+  down what the product is, renal or cardiac outcomes, dosing and antibodies. Migalastat's accepts its own mechanism
+  (binds, stabilises or chaperones the enzyme; raises its activity or trafficking) or Gb3 lowered by it.
+
+**Search (2026-12-13), pending route.** Haiku subagents wrote the queries, read the papers (12 a link; GLA its 2 GO
+seeds and search hits) and checked. **Opus then rechecked every found quote** (32, for and against alike, not only
+Haiku's 14 sound), as G3.13f; its marks win (`joins-opus/quotes.tsv`, `marks.tsv`). Two subagent answers were filed
+under the wrong key and refused by `fill`; asked again.
+
+| link | quotes found | Haiku sound | Opus sound | papers for | against |
+|---|---|---|---|---|---|
+| GLA | 10 | 1 | 5 | 4 (1 rejected by hand, below) | 0 |
+| agalsidase alfa | 4 | 2 | 3 (1 against) | 2 | 0 (1 rejected by hand, below) |
+| agalsidase beta | 6 | 3 | 2 | 2 | 0 |
+| pegunigalsidase alfa | 3 | 1 | 1 | 1 | 0 |
+| migalastat | 9 | 7 | 8 | 8 | 0 |
+
+- **Gb3 clearance carried the enzyme replacements.** Every kept enzyme replacement quote is a Gb3 or lyso-Gb3 fall in
+  patients ("treatment with agalsidase beta ... significantly reduces plasma globotriaosylceramide (Gb3) levels",
+  42403387; "sustains GL-3 clearance in capillary endothelial cells", 17409312; lyso-Gb3 down 31 percent on switching to
+  pegunigalsidase alfa, 42631801). Opus turned down the product statements, as in Gaucher: agalsidase beta "is intended
+  to replace deficient endogenous α-galactosidase A" (21092187) and mannose-6-phosphate receptor uptake named without
+  saying the enzyme arrives active (43163472). So G3.15g's second option (widen Gaucher's meaning to substrate read-outs,
+  glucosylceramide or lyso-Gb1) is likely to work there too.
+- **One rule for and against: a hand rejection** (`joins/rejected.tsv`). PMID 42620782 is one boy's course. Opus kept
+  its quote against agalsidase alfa ("Despite continued agalsidase alfa therapy ... plasma Lyso-Gb3 remained elevated")
+  but turned down its quote for agalsidase beta ("after switching to agalsidase beta ... plasma Lyso-Gb3 decreased") as a
+  time order. Both are the same kind of statement about the same patient, so both are out. Cohort results with a test
+  (migalastat: "GLA activity increased significantly after migalastat initiation (P = 0.03)", 42933686) are kept.
+- **Migalastat's refutation was not sound.** Amenable variants that "failed to show a biochemical response" (33721270)
+  names no activity or Gb3; the same bar a quote for must meet.
+- **GLA rests partly on intro sentences.** Of its 4 papers, one is the 1996 cell-free liposome assay (degradation of
+  Gb3 "dependent on the presence of ... alpha-galactosidase", 8804427), one a knockout mouse statement in the
+  introduction of a clinical cohort paper (43005614), one prime-edited cardiomyocytes regaining activity and losing Gb3
+  (43061294); 42824490 is a textbook opening sentence.
+- **PR 153 review (CodeRabbit).** Three study types corrected in `joins/marks.tsv`, so the Lean evidence kind and its
+  weight follow the paper: migalastat's quotes from two reviews (30875019 "Migalastat: A Review in Fabry Disease",
+  33721270 "Fabry Disease: The Current Treatment Landscape") were Haiku's `cell` and are now `review`, as the Opus
+  recheck said (the `apply_recheck` gap under Bugs to fix); the liposome assay (8804427) was `other`, which renders as
+  `.review`, and is now `cell` (in vitro). GLA's fifth paper (43089385, "These variants may disrupt the catalytic
+  center ... leading to reduced α-Gal A activity") is rejected by hand: the quote never names GLA, and it is hedged.
+  43005614 stays `animal`: it is a cohort study, not a review, and the quote reports knockout mice.
+- **Cautions.** No person has checked the marks. Pegunigalsidase alfa has 1 paper (a review citing BRIDGE). Chains do
+  not change (`skeleton_chains.py` rerun, same file).
+
+Rerun (cached, so free), `S=fabry_disease`, `M=FabryDisease`:
+
+    L=data/evidence/${S}_join_links.json; D=data/evidence/$S/joins
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model haiku \
+        --checker-model haiku --max-papers 12 --link-workers 2 --rejected $D/rejected.tsv --pending FILE
+    awk -F'\t' 'NR==1 || $9!="not found"' $D/marks.tsv > $D-opus/quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/quotes.tsv --out $D-opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/$M/JoinStatements.lean \
+        BioLean/Lib/Diseases/$M/Joins.lean
+    uv run python scripts/coverage/g3.py --disease $S
 ## G3.15b: alpha-mannosidosis, signed and searched
 
 **Steps 0 to 5 of 5 (100 percent), symptoms 0 to 16 of 92 (17.4 percent). Gene (MAN2B1, 0 of 1) and treatment
