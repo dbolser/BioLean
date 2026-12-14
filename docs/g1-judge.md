@@ -1764,3 +1764,44 @@ alone, and the new answer kept. From here, one call per subagent.
 
 **Route.** The subagent route only ($0 API; the CLI login had expired). About 60 Haiku and 9 Opus calls, about 1 million
 subagent tokens. Same commands as G1.13f, h.
+
+## Textbook actin and the somatic motor neurone (tasks G1.13r and G1.13p)
+
+**Answer: G1 97.7 to 98.0 percent (294 to 295 of 301).** 3.6.2.1-1 is whole again, on all 3 Haiku draws and for
+Opus; the textbook's actin is now actin in general. Facts stated on the pinned rows 766 to 768 of 780.
+
+**G1.13r.** Round 2 grounded "actin" as `PR:P68133` (human ACTA1, skeletal muscle actin) in 3 claims (thin filaments
+are mostly actin; the myosin head binds actin; myofilaments are made of actin). No ontology we import has a general
+actin class: in PRO 73.1 each actin gene class (alpha skeletal, alpha cardiac, cytoplasmic 1 and 2, aortic smooth)
+sits directly under "protein", with no actin family term above them; GO and ChEBI have none. NCIT has one
+(`NCIT:C16258`), but NCIT is not imported. So the 3 claims now use the local term the A-level claims already had,
+`BLN:actin`: a new table, `data/textbook/r2_regrounds.tsv` (from, to, kind, label, why), is applied by
+`emit_lean_m2.py` to subject, object and mediator. `emit_written.py` reuses a textbook entity by curie, so the two
+libraries now share one actin entity. Only those 3 claims and one entity changed. The read-back of each still says
+"actin" (the old CURIE had no closure label), so no row's input changed: the selector and both judges had 0 calls
+waiting, and G1 did not move. Nothing was added to the is_a closure, which has not been regenerated since program 01:
+244 of the 702 ontology terms in the A-level claims are not in it (G1.13s).
+
+**G1.13p.** F1 now reads "A motor neurone carries impulses to an effector, a muscle or gland; a somatic motor neurone
+carries them from the central nervous system." The controls are clean (all 8 facts found with the facts as claims;
+with F8 left out, exactly F8 missed). With F1 reworded, all 3 Haiku draws still missed it and said why: no claim gave
+the somatic case, only "in most cases" for motor neurones in general. One claim was added, `aqa-3.6.2.1-1.f46`
+(impulses in a somatic motor neurone start from the central nervous system), and the selector chose it. Then all 3
+draws found all 8 facts (F3, the dendrites as extensions, came back too), and Opus calls the row whole. The judges
+now agree on all 42 judged rows of 3.6.
+
+**Route.** The subagent route only ($0 API): 3 Haiku selector calls, 2 control calls, 6 Haiku judge draws and 2 Opus
+calls, one call per subagent. `data/alevel/source/` was fetched and `spec_verbatim.tsv` rebuilt; `spec.tsv` did not
+change.
+
+```bash
+S=$SCRATCH
+uv run python scripts/textbook/emit_lean_m2.py data/textbook/claims_m2 $S/obo/go.obo BioLean/Lib/TextbookClaimsR2  # GO releases/2026-07-26
+uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build
+uv run python scripts/coverage/select_claims.py run --model haiku --pending $S/sel.json
+J="uv run python scripts/coverage/judge.py run --model haiku --facts-only --control --draws 1"
+$J --out data/alevel/judge/facts-control-haiku.tsv --pending $S/fc.json; $J --drop-one --out data/alevel/judge/facts-drop-haiku.tsv --pending $S/fd.json
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending $S/j.json
+uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.6 --draws 1 --out data/alevel/judge/written-3.6-opus.tsv --pending $S/o36.json
+# each --pending file: model_calls split --size 1, one subagent per call, model_calls fill, rerun until 0 calls wait
+```
