@@ -3890,6 +3890,477 @@
      "curie": "GO:0008283"
     }
    }
+  },
+  {
+   "id": "CL_0000779-function",
+   "kind": "cell",
+   "agent": "multinuclear osteoclast",
+   "effect": "function",
+   "targets": [
+    "collagen catabolic process"
+   ],
+   "need": 1,
+   "meaning": "A specialized multinuclear osteoclast, forming a syncytium through the fusion of mononuclear precursor cells, associated with the absorption and removal of bone. Also called: multinucleated osteoclast.",
+   "seed_pmids": [
+    "29379067",
+    "12713016",
+    "38903088",
+    "9415452"
+   ],
+   "cell": "CL:0000779",
+   "objects": {
+    "collagen catabolic process": {
+     "rel": "RO:0002215",
+     "curie": "GO:0030574"
+    }
+   }
+  },
+  {
+   "id": "CL_0020001-function",
+   "kind": "cell",
+   "agent": "V1delta gamma-delta T cell",
+   "effect": "function",
+   "targets": [
+    "T cell mediated cytotoxicity",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A mature gamma-delta T Cell with T cell receptors consisting of the Vδ1 segment paired with various V gamma chains. This cell is enriched in the gut, skin (Davey et al., 2018) and the female reproductive tract (Wu et al., 2022). It exhibits potent cytotoxic capabilities through perforin/granzyme and death receptor pathways.",
+   "seed_pmids": [
+    "37989744",
+    "29680462",
+    "25991474",
+    "35637401"
+   ],
+   "cell": "CL:0020001",
+   "objects": {
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0020033-function",
+   "kind": "cell",
+   "agent": "stem cell memory CD4-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "T cell proliferation",
+    "stem cell population maintenance"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive memory alpha-beta T cell with stem-like properties that is long-lived, retains a naïve-like phenotype, and exhibits self-renewal and multipotent differentiation capacity. This cell acts as a stem-like reservoir capable of regenerating central and effector memory T cell subsets. Also called: CD4+ T memory stem cell; CD4+ TSCM cell; CD4-positive TSCM cell; stem cell memory CD4+ alpha-beta T cell; stem cell memory CD4+ T-cell; stem cell memory CD4+ T-lymphocyte; stem cell memory CD4-positive, alpha-beta T lymphocyte; stem cell–like memory CD4+ T cell; stem cell–like memory CD4-positive, alpha-beta T cell.",
+   "seed_pmids": [
+    "21926977",
+    "19525962",
+    "28060797"
+   ],
+   "cell": "CL:0020033",
+   "objects": {
+    "T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042098"
+    },
+    "stem cell population maintenance": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019827"
+    }
+   }
+  },
+  {
+   "id": "CL_0020034-function",
+   "kind": "cell",
+   "agent": "stem cell memory CD8-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "T cell proliferation",
+    "stem cell population maintenance"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive memory alpha-beta T cell with stem-like properties that is long-lived, retains a naïve-like phenotype, and exhibits self-renewal and multipotent differentiation capacity. This cell acts as a stem-like reservoir capable of regenerating central and effector memory T cell subsets. Also called: CD8+ T memory stem cell; CD8+ TSCM cell; CD8-positive TSCM cell; stem cell memory CD8+ alpha-beta T cell; stem cell memory CD8+ T-cell; stem cell memory CD8+ T-lymphocyte; stem cell memory CD8-positive, alpha-beta T lymphocyte; stem cell–like memory CD8+ T cell; stem cell–like memory CD8-positive, alpha-beta T cell.",
+   "seed_pmids": [
+    "21926977",
+    "19525962",
+    "28060797"
+   ],
+   "cell": "CL:0020034",
+   "objects": {
+    "T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042098"
+    },
+    "stem cell population maintenance": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019827"
+    }
+   }
+  },
+  {
+   "id": "CL_3000001-function",
+   "kind": "cell",
+   "agent": "Hofbauer cell",
+   "effect": "function",
+   "targets": [
+    "angiogenesis"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage that is part of the placenta. A Hofbauer cell expresses high levels of growth factors and metalloproteinases that support vasculogenesis, angiogenesis, branching morphogenesis and tissue remodeling. A Hofbauer cell has a fetal origin, is found in the villous stroma, chorion, and amnion, and is present throughout pregnancy. Also called: fetal Hofbauer cell.",
+   "seed_pmids": [
+    "30498493",
+    "35438172",
+    "30429548",
+    "34745147"
+   ],
+   "cell": "CL:3000001",
+   "objects": {
+    "angiogenesis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001525"
+    }
+   }
+  },
+  {
+   "id": "CL_4033038-function",
+   "kind": "cell",
+   "agent": "lung resident memory CD4-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "defense response to virus"
+   ],
+   "need": 1,
+   "meaning": "An alpha-beta CD4 T cell that resides in the lung. Also called: lung resident memory CD4 T cell.",
+   "seed_pmids": [
+    "24064670",
+    "31265968"
+   ],
+   "cell": "CL:4033038",
+   "objects": {
+    "defense response to virus": {
+     "rel": "RO:0002215",
+     "curie": "GO:0051607"
+    }
+   }
+  },
+  {
+   "id": "CL_4033039-function",
+   "kind": "cell",
+   "agent": "lung resident memory CD8-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "defense response to virus",
+    "T cell mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "An alpha-beta CD8 T cell that resides in the lung.",
+   "seed_pmids": [
+    "28418771",
+    "31265968",
+    "31558615"
+   ],
+   "cell": "CL:4033039",
+   "objects": {
+    "defense response to virus": {
+     "rel": "RO:0002215",
+     "curie": "GO:0051607"
+    },
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    }
+   }
+  },
+  {
+   "id": "CL_4033043-function",
+   "kind": "cell",
+   "agent": "lung interstitial macrophage",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "tissue remodeling"
+   ],
+   "need": 1,
+   "meaning": "A macrophage that is part of the lung connective tissue (pulmonary interstitium). This cell performs tissue remodeling and contributes to barrier immunity through antigen presentation.",
+   "seed_pmids": [
+    "35017701",
+    "36211428",
+    "33382972"
+   ],
+   "cell": "CL:4033043",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "tissue remodeling": {
+     "rel": "RO:0002215",
+     "curie": "GO:0048771"
+    }
+   }
+  },
+  {
+   "id": "CL_4033065-function",
+   "kind": "cell",
+   "agent": "preplasmablast",
+   "effect": "function",
+   "targets": [
+    "B cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "A mature B cell that serves as an intermediate stage in the differentiation of naive B cells into a plasmablast. A preplasmablast expresses CD30 and IL-6R and lacks expression of CD20, CD23, CD38 and CD138. Also called: pre-plasmablast; preplasmablastic cell.",
+   "seed_pmids": [
+    "30755708",
+    "21918187",
+    "33150420"
+   ],
+   "cell": "CL:4033065",
+   "objects": {
+    "B cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042100"
+    }
+   }
+  },
+  {
+   "id": "CL_4033086-function",
+   "kind": "cell",
+   "agent": "lipid-associated macrophage",
+   "effect": "function",
+   "targets": [
+    "lipid storage",
+    "phagocytosis"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage that is associated with lipids. This cell responsible of anti-inflammatory functions, lipid accumulation and enhancing phagocytosis (Wculek et al., 2022, Liu et al., 2022). In mice and humans, a lipid-associated macrophage is characterized by the marker Trem2 (Jaitlin et al., 2019).",
+   "seed_pmids": [
+    "35712121",
+    "31257031",
+    "34876704",
+    "37153549",
+    "35021063"
+   ],
+   "cell": "CL:4033086",
+   "objects": {
+    "lipid storage": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019915"
+    },
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    }
+   }
+  },
+  {
+   "id": "CL_4033087-function",
+   "kind": "cell",
+   "agent": "placental resident macrophage",
+   "effect": "function",
+   "targets": [
+    "maternal process involved in female pregnancy"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage that is part of the placenta. This cell helps preventing immunological rejection of the fetus by modulating the immune environment. A placental resident macrophage has high plasticity to adapt to the changing needs of each phase of pregnancy.",
+   "seed_pmids": [
+    "39007150"
+   ],
+   "cell": "CL:4033087",
+   "objects": {
+    "maternal process involved in female pregnancy": {
+     "rel": "RO:0002215",
+     "curie": "GO:0060135"
+    }
+   }
+  },
+  {
+   "id": "CL_4033088-function",
+   "kind": "cell",
+   "agent": "decidual resident macrophage",
+   "effect": "function",
+   "targets": [
+    "embryo implantation",
+    "maternal placenta development"
+   ],
+   "need": 1,
+   "meaning": "A resident macrophage that is part of the decidua. Some decidual macrophages are derived from maternal blood monocytes that are recruited to the uterus shortly after conception. The main functions of a decidual macrophage are implantation, placental development, immune regulation and vascular remodeling.",
+   "seed_pmids": [
+    "39007150"
+   ],
+   "cell": "CL:4033088",
+   "objects": {
+    "embryo implantation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0007566"
+    },
+    "maternal placenta development": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001893"
+    }
+   }
+  },
+  {
+   "id": "CL_4033094-function",
+   "kind": "cell",
+   "agent": "age-associated B cell",
+   "effect": "function",
+   "targets": [
+    "toll-like receptor 7 signaling pathway",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A transcriptionally distinct memory B cell whose presence increases with age, during infections, and in autoimmune diseases. In humans and mice, this cell type can be identified by the expression of T-bet, CD11c, CD11b, and the lack of CD21. An age-associated B cell responds to TLR stimuli, may produce autoantibodies, and participates in antiviral responses and pathogen clearance.",
+   "seed_pmids": [
+    "30873171",
+    "35298565",
+    "31986068",
+    "35798993"
+   ],
+   "cell": "CL:4033094",
+   "objects": {
+    "toll-like receptor 7 signaling pathway": {
+     "rel": "RO:0002215",
+     "curie": "GO:0034154"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_4042003-function",
+   "kind": "cell",
+   "agent": "border associated macrophage",
+   "effect": "function",
+   "targets": [
+    "regulation of blood-brain barrier permeability"
+   ],
+   "need": 1,
+   "meaning": "A central nervous system macrophage that is part of a choroid plexus, a meninx and a perivascular space. A border associated macrophage interacts with various components of the CNS vasculature and meninges, it participates in immune surveillance and in the regulation of the blood brain barrier.",
+   "seed_pmids": [
+    "37232741",
+    "37626977",
+    "29426702"
+   ],
+   "cell": "CL:4042003",
+   "objects": {
+    "regulation of blood-brain barrier permeability": {
+     "rel": "RO:0002215",
+     "curie": "GO:1905603"
+    }
+   }
+  },
+  {
+   "id": "CL_4047101-function",
+   "kind": "cell",
+   "agent": "liver-resident natural killer cell",
+   "effect": "function",
+   "targets": [
+    "natural killer cell mediated cytotoxicity",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A natural killer cell resident to the liver, located in the hepatic sinusoids. In humans this cell type is distinguished from circulating natural killer cells by CD49a or CD69 gene expression. Liver-resident natural killer cells have also been shown to express CCR5, EOMES, KLRB1, GZMK, and CXCR6 in humans. Also called: he-NK; hepatic natural killer cells; hepatic NK; intrahepatic NK; liver NK cell; liver resident natural killer cell; liver-specific natural killer cell; lr-NK.",
+   "seed_pmids": [
+    "26639736",
+    "31114585",
+    "32351704",
+    "34230995",
+    "26330348",
+    "27798170",
+    "35865550"
+   ],
+   "cell": "CL:4047101",
+   "objects": {
+    "natural killer cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042267"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_4052028-function",
+   "kind": "cell",
+   "agent": "uterine natural killer cell",
+   "effect": "function",
+   "targets": [
+    "angiogenesis",
+    "maternal process involved in female pregnancy"
+   ],
+   "need": 1,
+   "meaning": "A natural killer cell that is part of the uterus, specifically within the endometrium during the non-pregnant state and in the decidua during pregnancy. This cell exhibits dynamic changes in frequency throughout the menstrual cycle, with lower levels during menstruation and a significant increase during the mid-secretory phase and early pregnancy.",
+   "seed_pmids": [
+    "35720413",
+    "39198675"
+   ],
+   "cell": "CL:4052028",
+   "objects": {
+    "angiogenesis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001525"
+    },
+    "maternal process involved in female pregnancy": {
+     "rel": "RO:0002215",
+     "curie": "GO:0060135"
+    }
+   }
+  },
+  {
+   "id": "CL_4072015-function",
+   "kind": "cell",
+   "agent": "monocyte-derived Kupffer cell",
+   "effect": "function",
+   "targets": [
+    "phagocytosis",
+    "wound healing"
+   ],
+   "need": 1,
+   "meaning": "A Kupffer cell located within the hepatic sinusoids, derived from circulating bone marrow monocytes that acquire the phenotypic markers and functional properties of resident Kupffer cells through niche-dependent imprinting, typically following depletion of the embryonically derived Kupffer cell population. During liver injury, MoKCs become the dominant Kupffer cell subset, exhibiting enhanced proliferation, resistance to apoptosis, and key roles in tissue repair and fibrosis attenuation.",
+   "seed_pmids": [
+    "26813785",
+    "31561945",
+    "37740916"
+   ],
+   "cell": "CL:4072015",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "wound healing": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042060"
+    }
+   }
+  },
+  {
+   "id": "CL_4033042-function",
+   "kind": "cell",
+   "agent": "metallothionein-positive alveolar macrophage",
+   "effect": "function",
+   "targets": [
+    "cellular response to zinc ion"
+   ],
+   "need": 1,
+   "meaning": "An alveolar macrophage that expresses metallothionein. Also called: alveolar macrophage metallothionein-positive; alveolar macrophage MT-positive.",
+   "seed_pmids": [
+    "37291214"
+   ],
+   "cell": "CL:4033042",
+   "objects": {
+    "cellular response to zinc ion": {
+     "rel": "RO:0002215",
+     "curie": "GO:0071294"
+    }
+   }
   }
  ]
 }

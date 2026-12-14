@@ -282,3 +282,33 @@ CL:0002056	fraction F mature B cell	GO:0042113	B cell activation	G2.17e batch 7:
 CL:0002056	fraction F mature B cell	GO:0002377	immunoglobulin production	G2.17e batch 7: fraction F B cells secrete antibody after activation	
 CL:0002344	CD56-negative, CD161-positive immature natural killer cell, human	GO:0032626	interleukin-22 production	G2.17e batch 7: stage 3 immature NK cells produce IL-22 rather than IFN-gamma	
 CL:0002344	CD56-negative, CD161-positive immature natural killer cell, human	GO:0008283	cell population proliferation	G2.17e batch 7: stage 3 NK precursors proliferate	
+# G2.18d batch 1 (tissue cells with a definition paper but no marker or function): pinned from the CL definition and its open-access papers, read in full text
+CL:0000779	multinuclear osteoclast	GO:0030574	collagen catabolic process	G2.18d: multinucleated osteoclasts degrade bone collagen with cathepsin K (PMID 29379067); bone resorption is its parent's function (D9)	29379067
+CL:0020001	V1delta gamma-delta T cell	GO:0001913	T cell mediated cytotoxicity	CL definition: "potent cytotoxic capabilities through perforin/granzyme and death receptor pathways" (PMID 37989744)	37989744|29680462
+CL:0020001	V1delta gamma-delta T cell	GO:0032609	type II interferon production	G2.18d: Vdelta1 T cells produce IFN-gamma (PMIDs 29680462, 37989744)	37989744
+CL:0020033	stem cell memory CD4-positive, alpha-beta T cell	GO:0042098	T cell proliferation	CL definition: self-renewal; Gattinoni et al. 2011 (PMID 21926977): enhanced proliferative capacity	21926977
+CL:0020033	stem cell memory CD4-positive, alpha-beta T cell	GO:0019827	stem cell population maintenance	CL definition: "exhibits self-renewal and multipotent differentiation capacity"	21926977
+CL:0020034	stem cell memory CD8-positive, alpha-beta T cell	GO:0042098	T cell proliferation	CL definition, as the CD4 cell; Gattinoni et al. 2009 (PMID 19525962): proliferative capacity exceeding central and effector memory	21926977|19525962
+CL:0020034	stem cell memory CD8-positive, alpha-beta T cell	GO:0019827	stem cell population maintenance	CL definition: "exhibits self-renewal and multipotent differentiation capacity"	21926977|19525962
+CL:3000001	Hofbauer cell	GO:0001525	angiogenesis	CL definition: growth factors "that support vasculogenesis, angiogenesis"; PMID 30498493: Hofbauer cells are pro-angiogenic (VEGF)	30498493|35438172
+CL:4033038	lung resident memory CD4-positive, alpha-beta T cell	GO:0051607	defense response to virus	G2.18d: Turner et al. 2014 (PMID 24064670): lung resident memory CD4 T cells mediated optimal protection to influenza	24064670
+CL:4033039	lung resident memory CD8-positive, alpha-beta T cell	GO:0051607	defense response to virus	G2.18d: PMID 28418771: lung CD8 TRM provide local protection against respiratory virus reinfection	28418771
+CL:4033039	lung resident memory CD8-positive, alpha-beta T cell	GO:0001913	T cell mediated cytotoxicity	G2.18d: lung CD8 TRM kill virus-infected cells (PMID 28418771)	28418771
+CL:4033043	lung interstitial macrophage	GO:0019882	antigen processing and presentation	CL definition: "contributes to barrier immunity through antigen presentation"	35017701|36211428
+CL:4033043	lung interstitial macrophage	GO:0048771	tissue remodeling	CL definition: "This cell performs tissue remodeling"	35017701|36211428
+CL:4033065	preplasmablast	GO:0042100	B cell proliferation	G2.18d: PMID 30755708: EZH2 keeps preplasmablasts in a transitory proliferative state that supports their amplification	30755708
+CL:4033086	lipid-associated macrophage	GO:0019915	lipid storage	CL definition: "lipid accumulation"; PMID 35712121	35712121
+CL:4033086	lipid-associated macrophage	GO:0006909	phagocytosis	CL definition: "enhancing phagocytosis"; PMID 35712121	35712121
+CL:4033087	placental resident macrophage	GO:0060135	maternal process involved in female pregnancy	CL definition: "helps preventing immunological rejection of the fetus"; PMID 39007150	39007150
+CL:4033088	decidual resident macrophage	GO:0007566	embryo implantation	CL definition: "The main functions of a decidual macrophage are implantation, placental development, immune regulation and vascular remodeling"	39007150
+CL:4033088	decidual resident macrophage	GO:0001893	maternal placenta development	CL definition, as embryo implantation	39007150
+CL:4033094	age-associated B cell	GO:0034154	toll-like receptor 7 signaling pathway	CL definition: "responds to TLR stimuli"; age-associated B cells depend on TLR7 (PMID 30873171); immunoglobulin production is a candidate of its parent memory B cell (D9)	30873171|35298565
+CL:4033094	age-associated B cell	GO:0019882	antigen processing and presentation	G2.18d: age-associated B cells are potent antigen presenting cells (PMID 30873171)	30873171
+CL:4042003	border associated macrophage	GO:1905603	regulation of blood-brain barrier permeability	CL definition: "participates in immune surveillance and in the regulation of the blood brain barrier"; phagocytosis and antigen presentation are candidates of its child perivascular macrophage (D9)	37232741|37626977
+CL:4047101	liver-resident natural killer cell	GO:0042267	natural killer cell mediated cytotoxicity	G2.18d: liver-resident NK cells kill (PMIDs 26639736, 31114585); the parent's natural killer cell mediated immunity is a broader term	26639736|31114585
+CL:4047101	liver-resident natural killer cell	GO:0032609	type II interferon production	G2.18d: liver-resident NK cells produce IFN-gamma (PMID 32351704)	32351704|34230995
+CL:4052028	uterine natural killer cell	GO:0001525	angiogenesis	G2.18d: uterine NK cells secrete angiogenic factors (VEGF, PlGF) in the endometrium and decidua (PMID 35720413)	35720413|39198675
+CL:4052028	uterine natural killer cell	GO:0060135	maternal process involved in female pregnancy	G2.18d: uterine NK cells support spiral artery remodelling and trophoblast invasion (PMID 39198675)	39198675
+CL:4072015	monocyte-derived Kupffer cell	GO:0006909	phagocytosis	G2.18d: monocyte-derived Kupffer cells take on resident Kupffer cell functions (PMIDs 26813785, 31561945); erythrocyte clearance is its parent's function (D9)	26813785|31561945
+CL:4072015	monocyte-derived Kupffer cell	GO:0042060	wound healing	CL definition: "key roles in tissue repair and fibrosis attenuation" (PMID 37740916)	37740916
+CL:4033042	metallothionein-positive alveolar macrophage	GO:0071294	cellular response to zinc ion	G2.18d: metallothioneins bind zinc; a long shot, as the HLCA defines the cell only by expression (PMID 37291214)	37291214

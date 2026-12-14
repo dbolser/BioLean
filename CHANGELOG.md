@@ -14,6 +14,22 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   earlier search had quoted for another link, read as seeds.
 - **Chronic constipation fails D5.** "Constipation precedes motor symptoms by years" is early onset, not chronic
   constipation; Opus accepted 2 such quotes and both were rejected by hand.
+## 2026-12-14 (G2.18b batch 2: markers for the rest of the marker-only cells)
+
+- **Cells share 217 to 231 of 576 (37.7 to 40.1 percent; 179 to 188 without mouse). Cells now pass processes (258 of
+  662, 39.0 percent), so G2 rises from 37.7 to 39.0 percent and processes set it.** 14 cells gained a quoted
+  candidate marker: multinucleated giant cell (CD68), mature NK cell (CD57), tonsillar macrophage (CD68), choroid
+  plexus macrophage (CD163, CD206), thymocyte (RAG2), effector T cell (KLRG1, CX3CR1), dendritic epidermal T cell
+  (Thy-1), type II NK T cell (PLZF), Be1 (IFN-gamma) and Be2 cells (IL-4), large pre-B-II cell (cytoplasmic mu chain),
+  mature microglial cell (TSPO, HLA-DR), intestinal intraepithelial lymphocyte (CD8) and cycling CD4 T cell (TOP2A).
+- **Haiku called 45 new quotes sound, Opus kept 36, the lead rejected 3.** Two said "basophils" for the mature
+  basophil (its parent, a broader population); one, meningeal macrophage's LYVE1, lost its row on rebase because
+  G2.18d had pinned LYVE1 on its parent border associated macrophage (D9 across two batches run in parallel).
+- **Rereading to 48 papers helped 3 of 7 cells** (mature NK, intestinal IEL, cycling CD4); 4 cycling cells' searches
+  ran dry at 9 to 32 papers, so more papers cannot help them.
+- **D9 has a gap**: a parent marker given as a PR family term whose definition names no human gene (mature NK T
+  cell's "KLRB1-like protein") is not matched by gene, so type II NK T cell's CD161 passed the code; it was left
+  out by hand.
 
 ## 2026-12-14 (G3.13g: Parkinson's, the symptom links still short)
 
@@ -29,6 +45,24 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **The 8 left are narrow signs** (pill-rolling tremor, cogwheel rigidity, shuffling gait, mask-like facies, leg
   dystonia, hypomimic face) or a syndrome plus a drug response. Pill-rolling tremor has 27 found quotes, all saying
   rest tremor. More search will not close them; the is_a rule under Blocked on Dan would.
+
+## 2026-12-14 (G2.18d batch 1: tissue cells with a paper but no marker or function)
+
+- **Cells share 207 to 217 of 576 (35.9 to 37.7 percent; 172 to 179 without mouse).** 18 of the 54 group-C cells
+  (the ones whose CL definition papers are open access) got a candidate marker and a candidate function, pinned from
+  the definition and its papers read in full text. 10 gained both with a checked quote: Hofbauer cell (CD163;
+  angiogenesis), lung resident memory CD4 T cell (CD103; defence against influenza), lung interstitial macrophage
+  (CD11b; antigen presentation, tissue remodelling), preplasmablast (IL-6R; proliferation), lipid-associated
+  macrophage (LPL, CD9; lipid storage), decidual macrophage (DC-SIGN; implantation), age-associated B cell (CD11c,
+  T-bet; antigen presentation, TLR7), liver-resident NK cell (CXCR6, CD49a; cytotoxicity), uterine NK cell (CD9;
+  pregnancy) and monocyte-derived Kupffer cell (CLEC4F; repair).
+- Markers: 90 quotes, Haiku called 48 sound, Opus kept 32. Functions: 68 quotes, Haiku 31, Opus 23. The lead read
+  rejected 4 more: two placental-macrophage CD14 quotes that are about Hofbauer cells, its child (D9); a "lower CLEC4F"
+  comparison; and multinuclear osteoclast's only function quote, which is about osteoclasts as a whole (D9), so that
+  cell does not count.
+- **D9 shapes the pick, not the result here:** the code refused no row, because each was chosen around the kin's
+  markers and functions (CD69 for the CD4 lung resident memory cell is its parent's HuBMAP marker, CD103 is the CD8
+  one's child's, bone resorption is osteoclast's). It leaves the CD8 lung resident memory cell with few markers to try.
 
 ## 2026-12-14 (G2.18b batch 1: markers for the marker-only cells)
 
