@@ -47,6 +47,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G3.15b cystinosis: Opus (personal), delegated thread, started 2026-12-13 23:52 UTC.
+- G3.15c symptoms via HPO annotations or Monarch (step out): Fable (personal), started 2026-12-14 01:1x UTC.
+- G2.17e batch 6, step (1) (17 missed statements): Opus (personal), started 2026-12-14 01:1x UTC.
 
 ## Ready
 
