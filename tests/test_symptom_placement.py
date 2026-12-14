@@ -1,0 +1,141 @@
+"""G3.15c: placing checklist symptoms a DisMech skeleton lacks under one of its steps, from HPO and UBERON."""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts" / "diseases"))
+import skeleton_chains as sc  # noqa: E402
+import symptom_placement as sp  # noqa: E402
+from dismech_skeleton import Link, Node, Skeleton  # noqa: E402
+
+HP = """\
+[Term]
+id: HP:1
+name: Pain
+synonym: "Ache" EXACT layperson []
+
+[Term]
+id: HP:2
+name: Bone pain
+synonym: "Ostealgia" EXACT []
+is_a: HP:1 ! Pain
+
+[Term]
+id: HP:3
+name: Limb pain
+is_a: HP:1
+
+[Term]
+id: HP:4
+name: Abnormal kidney morphology
+intersection_of: PATO:0000001
+intersection_of: RO:0000052 UBERON:10 ! kidney
+
+[Term]
+id: HP:5
+name: Nephropathy
+is_a: HP:4
+
+[Term]
+id: HP:6
+name: Gone
+is_obsolete: true
+"""
+UBERON = """\
+[Term]
+id: UBERON:10
+name: kidney
+relationship: part_of UBERON:11 ! renal system
+
+[Term]
+id: UBERON:11
+name: renal system
+"""
+
+
+def obos(tmp_path):
+    (tmp_path / "hp.obo").write_text(HP)
+    (tmp_path / "uberon.obo").write_text(UBERON)
+    return sp.Obo(tmp_path / "hp.obo", "HP"), sp.Obo(tmp_path / "uberon.obo", "UBERON")
+
+
+def skeleton():
+    def step(ident, name, *annotations):
+        return Node(ident, name, "phenotype", f"BIOLEAN:x.{ident}", "", "step", "noTerm", list(annotations))
+
+    bone = step("s_boneInfarction", "Bone Infarction")
+    renal = step("s_renalStorage", "Renal Storage", ("locations", "UBERON:11", "renal system", ""))
+    pain = Node("p_bonePain", "Bone pain", "phenotype", "HP:2", "", "symptom")
+    return Skeleton("x", "X.yaml", ("MONDO:1", "X disease"), [bone, renal], [pain], [], [],
+                    [Link("boneInfarction__bonePain", bone, pain, "", [], [])])
+
+
+def test_obo_reads_ancestors_names_and_structures(tmp_path):
+    hp, uberon = obos(tmp_path)
+    assert hp.ancestors("HP:2") == {"HP:1"} and "HP:6" not in hp.label
+    assert hp.names("HP:2") == ["Bone pain", "Ostealgia"] and hp.names("HP:1") == ["Pain"]  # no layperson synonym
+    assert hp.structures("HP:5") == {"UBERON:10"}  # from its nearest defined ancestor
+    assert uberon.ancestors("UBERON:10") == set() and uberon.ancestors("UBERON:10", part_of=True) == {"UBERON:11"}
+
+
+def test_placements_by_is_a_and_by_anatomy(tmp_path, monkeypatch):
+    hp, uberon = obos(tmp_path)
+    kept = {"HP:1": ("Pain", []), "HP:2": ("Bone pain", []), "HP:3": ("Limb pain", ["77"]), "HP:5": ("Nephropathy", [])}
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: kept)
+    rows = {r["hpo_id"]: r for r in sp.placements(skeleton(), "x", hp, uberon)}
+    assert set(rows) == {"HP:1", "HP:3", "HP:5"}  # bone pain is in the model
+    assert rows["HP:1"]["isa_steps"] == "Bone Infarction" and "(child)" in rows["HP:1"]["isa_relative"]
+    assert rows["HP:3"]["isa_steps"] == "" and rows["HP:3"]["hpoa_pmids"] == "77"  # a sibling places nothing
+    assert rows["HP:5"]["anatomy_steps"] == "Renal Storage" and rows["HP:5"]["anatomy"] == "UBERON:10 kidney"
+
+
+def test_naming_wants_whole_words():
+    texts = {"1": "renal insufficiency followed", "2": "adrenal insufficiency followed", "3": "kidney failure"}
+    assert sp.naming(["Renal insufficiency", "Kidney failure"], texts) == ["1", "3"]
+
+
+def test_placed_links_are_chainable_and_seeded(tmp_path, monkeypatch):
+    hp, uberon = obos(tmp_path)
+    kept = {"HP:1": ("Pain", ["77"]), "HP:5": ("Nephropathy", [])}
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: kept)
+    sk = skeleton()
+    texts = {"10": "pain in bone", "11": "pain and nephropathy", "12": "no symptom"}
+    data, lean = sp.placed_links(sk, "x", sp.placements(sk, "x", hp, uberon), hp, texts,
+                                 {"Bone Infarction": {"11"}}, {})
+    pain, kidney = data["links"]
+    assert pain["id"] == "boneInfarction__pain" and pain["item_id"] == "HP:1" and pain["need"] == 1
+    assert pain["seed_pmids"] == ["77", "11", "10"]  # HPO's paper, the step's own quoted paper, then the other
+    assert kidney["agent"] == "Renal Storage" and kidney["seed_pmids"] == ["11"]
+    assert kidney["placed_by"] == "anatomy: UBERON:10 kidney"
+    assert "renal storage leads to nephropathy. The quote" in kidney["meaning"]
+    assert "name nephropathy itself" in kidney["meaning"]
+    assert all(sc.CLAIM.match(x["lean"]["claim"]) for x in data["links"])
+    assert 'def p_pain : Entity .phenotype := ⟨"HP:1", "Pain"⟩' in lean
+    again, _ = sp.placed_links(sk, "x", sp.placements(sk, "x", hp, uberon), hp, texts, {},
+                               {"boneInfarction__pain": {"meaning": "by hand", "effect": "raises"}})
+    assert again["links"][0]["meaning"] == "by hand"
+
+
+def test_committed_symptom_links_name_checklist_terms_on_skeleton_steps():
+    for path in sorted((ROOT / "data" / "evidence").glob("*_symptom_links.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if "symptom_placement.py" not in data.get("_about", ""):
+            continue
+        slug = path.name.removesuffix("_symptom_links.json")
+        kept = sp.kept_terms(slug)
+        for x in data["links"]:
+            assert x["item_id"] in kept and kept[x["item_id"]][0] == x["target"], x["id"]
+            assert sc.CLAIM.match(x["lean"]["claim"]) and x["placed_by"], x["id"]
+            assert x["target"].lower() in x["meaning"], x["id"]  # D5: the meaning names the symptom itself
+
+
+def test_a_placed_link_words_its_step_as_the_earlier_search_did(tmp_path, monkeypatch):
+    monkeypatch.setattr(sp.sl, "EVIDENCE_DIR", tmp_path)
+    note = '"A and B" is one DisMech step with two parts; a quote names it if it names either part (a, or b).'
+    (tmp_path / "x_links.json").write_text(json.dumps({"links": [{"agent": "A and B", "meaning": (
+        f"In X disease, a or b in the kidney leads to proteinuria. {note} The quote must name both ends.")}]}))
+    wording = sp.step_wording("x", "X disease")
+    assert wording == {"A and B": ("a or b in the kidney", note + " ")}
+    got = sp.symptom_meaning("X disease", "A and B", ["Bone pain", "Ostealgia"], False, wording["A and B"])
+    assert got.startswith(f"In X disease, a or b in the kidney leads to bone pain (or: Ostealgia). {note} The quote must")

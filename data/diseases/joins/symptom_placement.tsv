@@ -1,0 +1,457 @@
+slug	hpo_id	label	isa_relative	isa_steps	anatomy	anatomy_steps	hpoa_pmids
+gaucher_disease	HP:0000160	Narrow mouth			UBERON:0000165 mouth		
+gaucher_disease	HP:0000194	Open mouth			UBERON:0000165 mouth		
+gaucher_disease	HP:0000211	Trismus			UBERON:0001684 mandible		
+gaucher_disease	HP:0000218	High palate			UBERON:0001716 secondary palate		
+gaucher_disease	HP:0000225	Gingival bleeding			UBERON:0001828 gingiva; UBERON:0002390 hematopoietic system		
+gaucher_disease	HP:0000232	Everted lower lip vermilion			UBERON:0001835 lower lip		
+gaucher_disease	HP:0000252	Microcephaly			UBERON:0000033 head; UBERON:0001893 telencephalon	Neuronal Glycosphingolipid Accumulation; Neuronal Dysfunction and Loss; GBA1-Associated Alpha-Synuclein Proteostasis	
+gaucher_disease	HP:0000278	Retrognathia			UBERON:0001684 mandible		
+gaucher_disease	HP:0000316	Hypertelorism			UBERON:0010222 anatomical line between pupils		
+gaucher_disease	HP:0000325	Triangular face			UBERON:0001456 face		
+gaucher_disease	HP:0000347	Micrognathia			UBERON:0001684 mandible		
+gaucher_disease	HP:0000358	Posteriorly rotated ears			UBERON:0001691 external ear		
+gaucher_disease	HP:0000369	Low-set ears			UBERON:0001691 external ear		
+gaucher_disease	HP:0000421	Epistaxis			UBERON:0000004 nose; UBERON:0002390 hematopoietic system		
+gaucher_disease	HP:0000463	Anteverted nares			UBERON:0005928 external naris		
+gaucher_disease	HP:0000478	Abnormality of the eye	HP:0000486 Strabismus (child); HP:0000657 Oculomotor apraxia (child); HP:0007817 Horizontal supranuclear gaze palsy (child)	Neuronal Dysfunction and Loss	UBERON:0010230 eyeball of camera-type eye		
+gaucher_disease	HP:0000565	Esotropia	HP:0000486 Strabismus (parent)	Neuronal Dysfunction and Loss	UBERON:0010222 anatomical line between pupils		
+gaucher_disease	HP:0000602	Ophthalmoplegia			UBERON:0001601 extra-ocular muscle		22713811
+gaucher_disease	HP:0000605	Supranuclear gaze palsy	HP:0007817 Horizontal supranuclear gaze palsy (child)	Neuronal Dysfunction and Loss	UBERON:0000019 camera-type eye		
+gaucher_disease	HP:0000623	Supranuclear ophthalmoplegia			UBERON:0001601 extra-ocular muscle		
+gaucher_disease	HP:0000656	Ectropion			UBERON:0001711 eyelid		
+gaucher_disease	HP:0000666	Horizontal nystagmus			UBERON:0000019 camera-type eye		
+gaucher_disease	HP:0000716	Depression			UBERON:0001016 nervous system		
+gaucher_disease	HP:0000726	Dementia			UBERON:0001016 nervous system		
+gaucher_disease	HP:0000737	Irritability			UBERON:0001016 nervous system		
+gaucher_disease	HP:0000741	Apathy			UBERON:0001016 nervous system		
+gaucher_disease	HP:0000822	Hypertension			UBERON:0004535 cardiovascular system		
+gaucher_disease	HP:0000823	Delayed puberty			UBERON:0000949 endocrine system		
+gaucher_disease	HP:0000924	Abnormality of the skeletal system	HP:0000938 Osteopenia (child); HP:0004975 Erlenmeyer flask deformity of the femurs (child)	Bone Remodeling Imbalance	UBERON:0001434 skeletal system		
+gaucher_disease	HP:0000939	Osteoporosis			UBERON:0001474 bone element		
+gaucher_disease	HP:0000953	Hyperpigmentation of the skin			UBERON:0002097 skin of body		
+gaucher_disease	HP:0000962	Hyperkeratosis			UBERON:0002027 stratum corneum of epidermis		
+gaucher_disease	HP:0000967	Petechiae			UBERON:0002049 vasculature; UBERON:0002097 skin of body; UBERON:0002390 hematopoietic system		
+gaucher_disease	HP:0000978	Bruising susceptibility			UBERON:0002049 vasculature; UBERON:0002097 skin of body; UBERON:0002390 hematopoietic system		
+gaucher_disease	HP:0000979	Purpura			UBERON:0002049 vasculature; UBERON:0002097 skin of body; UBERON:0002390 hematopoietic system		
+gaucher_disease	HP:0001081	Cholelithiasis			UBERON:0002110 gallbladder		
+gaucher_disease	HP:0001249	Intellectual disability			UBERON:0001016 nervous system		
+gaucher_disease	HP:0001251	Ataxia			UBERON:0000468 multicellular organism		
+gaucher_disease	HP:0001252	Hypotonia			UBERON:0001630 muscle organ		
+gaucher_disease	HP:0001257	Spasticity	HP:0002191 Progressive spasticity (child)	Neuronal Dysfunction and Loss	UBERON:0001016 nervous system; UBERON:0001630 muscle organ		
+gaucher_disease	HP:0001276	Hypertonia	HP:0002191 Progressive spasticity (child)	Neuronal Dysfunction and Loss	UBERON:0001630 muscle organ		22713811
+gaucher_disease	HP:0001288	Gait disturbance			UBERON:0001016 nervous system		
+gaucher_disease	HP:0001298	Encephalopathy			UBERON:0001016 nervous system		
+gaucher_disease	HP:0001332	Dystonia			UBERON:0001016 nervous system		
+gaucher_disease	HP:0001371	Flexion contracture			UBERON:0000043 tendon		
+gaucher_disease	HP:0001373	Joint dislocation			UBERON:0000982 skeletal joint		
+gaucher_disease	HP:0001433	Hepatosplenomegaly	HP:0001744 Splenomegaly (parent); HP:0002240 Hepatomegaly (parent)	Visceral Reticuloendothelial Infiltration	UBERON:0002106 spleen; UBERON:0002107 liver	Visceral Reticuloendothelial Infiltration	10649495
+gaucher_disease	HP:0001510	Growth delay					
+gaucher_disease	HP:0001511	Fetal growth restriction			UBERON:0000323 late embryo		
+gaucher_disease	HP:0001538	Protuberant abdomen			UBERON:0000916 abdomen		
+gaucher_disease	HP:0001558	Decreased fetal movement			UBERON:0000323 late embryo		8929950
+gaucher_disease	HP:0001561	Polyhydramnios			UBERON:0000173 amniotic fluid		3415310
+gaucher_disease	HP:0001622	Premature birth			UBERON:0000323 late embryo		
+gaucher_disease	HP:0001640	Cardiomegaly			UBERON:0000948 heart		
+gaucher_disease	HP:0001653	Mitral regurgitation			UBERON:0002135 mitral valve		34072542
+gaucher_disease	HP:0001789	Hydrops fetalis			UBERON:0000922 embryo		
+gaucher_disease	HP:0001876	Pancytopenia			UBERON:0002390 hematopoietic system		
+gaucher_disease	HP:0001882	Decreased total leukocyte count			UBERON:0002390 hematopoietic system; UBERON:0002405 immune system		
+gaucher_disease	HP:0001928	Abnormality of coagulation			UBERON:0002390 hematopoietic system		
+gaucher_disease	HP:0001945	Fever					
+gaucher_disease	HP:0001971	Hypersplenism			UBERON:0002106 spleen	Visceral Reticuloendothelial Infiltration	
+gaucher_disease	HP:0002013	Vomiting			UBERON:0001007 digestive system		
+gaucher_disease	HP:0002020	Gastroesophageal reflux			UBERON:0001043 esophagus		22713811
+gaucher_disease	HP:0002027	Abdominal pain			UBERON:0001007 digestive system		
+gaucher_disease	HP:0002039	Anorexia			UBERON:0001007 digestive system		
+gaucher_disease	HP:0002059	Cerebral atrophy			UBERON:0001893 telencephalon	Neuronal Glycosphingolipid Accumulation; Neuronal Dysfunction and Loss; GBA1-Associated Alpha-Synuclein Proteostasis	
+gaucher_disease	HP:0002063	Rigidity			UBERON:0001630 muscle organ		
+gaucher_disease	HP:0002069	Bilateral tonic-clonic seizure	HP:0001250 Seizure (parent)	Neuronal Dysfunction and Loss	UBERON:0001016 nervous system		
+gaucher_disease	HP:0002089	Pulmonary hypoplasia			UBERON:0002048 lung		8929950
+gaucher_disease	HP:0002094	Dyspnea			UBERON:0001004 respiratory system		
+gaucher_disease	HP:0002098	Respiratory distress			UBERON:0001004 respiratory system		
+gaucher_disease	HP:0002100	Recurrent aspiration pneumonia			UBERON:0002048 lung; UBERON:0002405 immune system		22713811
+gaucher_disease	HP:0002104	Apnea			UBERON:0001004 respiratory system		22713811
+gaucher_disease	HP:0002123	Generalized myoclonic seizure	HP:0001250 Seizure (parent)	Neuronal Dysfunction and Loss	UBERON:0001016 nervous system		
+gaucher_disease	HP:0002167	Abnormal speech pattern			UBERON:0001016 nervous system		
+gaucher_disease	HP:0002179	Opisthotonus			UBERON:0001016 nervous system; UBERON:0001630 muscle organ		
+gaucher_disease	HP:0002205	Recurrent respiratory infections			UBERON:0002048 lung; UBERON:0002405 immune system		
+gaucher_disease	HP:0002304	Akinesia			UBERON:0001016 nervous system		
+gaucher_disease	HP:0002313	Spastic paraparesis			UBERON:0001016 nervous system; UBERON:0010709 pelvic complex		
+gaucher_disease	HP:0002344	Progressive neurologic deterioration			UBERON:0001016 nervous system		22713811
+gaucher_disease	HP:0002375	Hypokinesia			UBERON:0001016 nervous system		
+gaucher_disease	HP:0002376	Developmental regression			UBERON:0001016 nervous system		
+gaucher_disease	HP:0002483	Bulbar signs			UBERON:0001016 nervous system		
+gaucher_disease	HP:0002659	Increased susceptibility to fractures	HP:0002756 Pathologic fracture (child)	Bone Remodeling Imbalance	UBERON:0001474 bone element		
+gaucher_disease	HP:0002750	Delayed skeletal maturation			UBERON:0002204 musculoskeletal system		
+gaucher_disease	HP:0002757	Recurrent fractures			UBERON:0001474 bone element		
+gaucher_disease	HP:0002793	Abnormal pattern of respiration			UBERON:0001004 respiratory system		
+gaucher_disease	HP:0002797	Osteolysis			UBERON:0001474 bone element		
+gaucher_disease	HP:0002804	Arthrogryposis multiplex congenita			UBERON:0000043 tendon		8929950
+gaucher_disease	HP:0002829	Arthralgia					
+gaucher_disease	HP:0002908	Conjugated hyperbilirubinemia					
+gaucher_disease	HP:0003196	Short nose			UBERON:0000004 nose		
+gaucher_disease	HP:0003281	Increased circulating ferritin concentration					
+gaucher_disease	HP:0003330	Abnormal bone structure	HP:0000938 Osteopenia (child)	Bone Remodeling Imbalance	UBERON:0001474 bone element		
+gaucher_disease	HP:0003656	Decreased beta-glucocerebrosidase level					
+gaucher_disease	HP:0004325	Decreased body weight	HP:0001508 Failure to thrive (child)	Visceral Reticuloendothelial Infiltration	UBERON:0000468 multicellular organism		10352942
+gaucher_disease	HP:0004380	Aortic valve calcification			UBERON:0002137 aortic valve		
+gaucher_disease	HP:0004382	Mitral valve calcification			UBERON:0002135 mitral valve		1333717
+gaucher_disease	HP:0004934	Vascular calcification			UBERON:0002049 vasculature		
+gaucher_disease	HP:0004963	Calcification of the aorta			UBERON:0000947 aorta		
+gaucher_disease	HP:0005257	Thoracic hypoplasia			UBERON:0001443 chest		
+gaucher_disease	HP:0005280	Depressed nasal bridge			UBERON:0008340 nasal bridge		
+gaucher_disease	HP:0006530	Abnormal pulmonary interstitial morphology			UBERON:0002048 lung		
+gaucher_disease	HP:0007272	Progressive psychomotor deterioration			UBERON:0001016 nervous system		
+gaucher_disease	HP:0007401	Macular atrophy			UBERON:0000053 macula lutea; UBERON:0000966 retina		
+gaucher_disease	HP:0007479	Congenital nonbullous ichthyosiform erythroderma			UBERON:0002097 skin of body		10685993
+gaucher_disease	HP:0007549	Desquamation of skin soon after birth			UBERON:0000323 late embryo; UBERON:0002097 skin of body		
+gaucher_disease	HP:0007759	Opacification of the corneal stroma			UBERON:0001777 substantia propria of cornea		
+gaucher_disease	HP:0007885	Slowed horizontal saccades			UBERON:0000019 camera-type eye		
+gaucher_disease	HP:0007975	Hypometric horizontal saccades			UBERON:0000019 camera-type eye		
+gaucher_disease	HP:0008551	Microtia			UBERON:0001691 external ear		
+gaucher_disease	HP:0008872	Feeding difficulties in infancy			UBERON:0001007 digestive system		
+gaucher_disease	HP:0010307	Stridor			UBERON:0001004 respiratory system		22713811
+gaucher_disease	HP:0010702	Increased circulating immunoglobulin concentration	HP:0031047 Paraproteinemia (child)	Lysolipid-Reactive B-Cell Stimulation	UBERON:0002390 hematopoietic system; UBERON:0002405 immune system		
+gaucher_disease	HP:0010803	Everted upper lip vermilion			UBERON:0001834 upper lip		
+gaucher_disease	HP:0011001	Increased bone mineral density			UBERON:0001474 bone element		
+gaucher_disease	HP:0011590	Double aortic arch			UBERON:0001508 arch of aorta		22713811
+gaucher_disease	HP:0011950	Unusual bronchiolitis			UBERON:0002048 lung; UBERON:0002405 immune system		22713811
+gaucher_disease	HP:0011968	Feeding difficulties			UBERON:0001007 digestive system		22713811
+gaucher_disease	HP:0012735	Cough			UBERON:0001004 respiratory system		22713811
+gaucher_disease	HP:0025425	Laryngospasm			UBERON:0001737 larynx		
+gaucher_disease	HP:0031830	Pinguecula			UBERON:0001811 conjunctiva		
+gaucher_disease	HP:0031956	Elevated circulating aspartate aminotransferase concentration					
+gaucher_disease	HP:0032640	Elevated circulating CCL18 concentration					
+gaucher_disease	HP:0100022	Abnormality of movement	HP:0001336 Myoclonus (child)	Neuronal Dysfunction and Loss	UBERON:0001016 nervous system		
+gaucher_disease	HP:6000213	Elevated circulating angiotensin-converting enzyme concentration					
+gaucher_disease	HP:6001185	Elevated circulating glucosylsphingosine concentration					21868580
+fabry_disease	HP:0000083	Renal insufficiency	HP:0012622 Chronic kidney disease (child)	Renal glycosphingolipid storage and podocyte injury; Autophagy impairment; Fibrosis and extracellular matrix remodeling	UBERON:0002113 kidney	Renal glycosphingolipid storage and podocyte injury	19473999
+fabry_disease	HP:0000091	Abnormal renal tubule morphology			UBERON:0001231 nephron tubule	Renal glycosphingolipid storage and podocyte injury	
+fabry_disease	HP:0000112	Nephropathy			UBERON:0002113 kidney	Renal glycosphingolipid storage and podocyte injury	
+fabry_disease	HP:0000179	Thick lower lip vermilion			UBERON:0001835 lower lip		
+fabry_disease	HP:0000280	Coarse facial features			UBERON:0001456 face		
+fabry_disease	HP:0000648	Optic atrophy			UBERON:0000941 cranial nerve II		
+fabry_disease	HP:0000708	Atypical behavior			UBERON:0001016 nervous system		
+fabry_disease	HP:0000790	Hematuria			UBERON:0001008 renal system; UBERON:0002113 kidney	Renal glycosphingolipid storage and podocyte injury	
+fabry_disease	HP:0000823	Delayed puberty			UBERON:0000949 endocrine system		
+fabry_disease	HP:0000962	Hyperkeratosis			UBERON:0002027 stratum corneum of epidermis	Cutaneous vascular glycosphingolipid storage	
+fabry_disease	HP:0001071	Angiokeratoma corporis diffusum	HP:0001014 Angiokeratoma (parent)	Cutaneous vascular glycosphingolipid storage	UBERON:0002049 vasculature; UBERON:0002097 skin of body	Cutaneous vascular glycosphingolipid storage	8993949
+fabry_disease	HP:0001131	Corneal dystrophy			UBERON:0000964 cornea		
+fabry_disease	HP:0001155	Abnormality of the hand			UBERON:0002398 manus		
+fabry_disease	HP:0001369	Arthritis			UBERON:0000982 skeletal joint		
+fabry_disease	HP:0001482	Subcutaneous nodule			UBERON:0002097 skin of body	Cutaneous vascular glycosphingolipid storage	
+fabry_disease	HP:0001646	Abnormal aortic valve morphology			UBERON:0002137 aortic valve	Cardiomyocyte glycosphingolipid storage; Myocardial hypertrophic and fibrotic remodeling; Cardiomyocyte autophagy impairment and oxidative stress	
+fabry_disease	HP:0001653	Mitral regurgitation			UBERON:0002135 mitral valve	Cardiomyocyte glycosphingolipid storage; Myocardial hypertrophic and fibrotic remodeling; Cardiomyocyte autophagy impairment and oxidative stress; Atrial cardiomyocyte electrophysiological remodeling	
+fabry_disease	HP:0001658	Myocardial infarction			UBERON:0004535 cardiovascular system		
+fabry_disease	HP:0001678	Atrioventricular block			UBERON:0004535 cardiovascular system		
+fabry_disease	HP:0001903	Anemia			UBERON:0002390 hematopoietic system		
+fabry_disease	HP:0002013	Vomiting	HP:0002017 Nausea and vomiting (parent)	Peripheral small-fiber and autonomic glycosphingolipid storage	UBERON:0001007 digestive system		
+fabry_disease	HP:0002014	Diarrhea			UBERON:0001988 feces		
+fabry_disease	HP:0002018	Nausea	HP:0002017 Nausea and vomiting (parent)	Peripheral small-fiber and autonomic glycosphingolipid storage	UBERON:0001007 digestive system		
+fabry_disease	HP:0002024	Malabsorption			UBERON:0001007 digestive system		
+fabry_disease	HP:0002039	Anorexia			UBERON:0001007 digestive system		
+fabry_disease	HP:0002097	Emphysema			UBERON:0002048 lung		
+fabry_disease	HP:0002380	Fasciculations			UBERON:0001016 nervous system		
+fabry_disease	HP:0002829	Arthralgia	HP:0012531 Pain (parent)	Peripheral small-fiber and autonomic glycosphingolipid storage			
+fabry_disease	HP:0003077	Hyperlipidemia					
+fabry_disease	HP:0003119	Abnormal circulating lipid concentration					
+fabry_disease	HP:0003326	Myalgia	HP:0012531 Pain (parent)	Peripheral small-fiber and autonomic glycosphingolipid storage			
+fabry_disease	HP:0003394	Muscle spasm			UBERON:0001630 muscle organ		
+fabry_disease	HP:0003401	Paresthesia	HP:0031006 Acroparesthesia (child)	Peripheral small-fiber and autonomic glycosphingolipid storage	UBERON:0001016 nervous system		
+fabry_disease	HP:0003546	Exercise intolerance					
+fabry_disease	HP:0004322	Short stature			UBERON:0000468 multicellular organism		
+fabry_disease	HP:0004343	Abnormal glycosphingolipid metabolism	HP:0033595 Elevated circulating globotriaosylceramide concentration (child)	Lysosomal Gb3 and lyso-Gb3 accumulation			
+fabry_disease	HP:0005144	Ventricular septal hypertrophy			UBERON:0002094 interventricular septum	Cardiomyocyte glycosphingolipid storage; Myocardial hypertrophic and fibrotic remodeling; Cardiomyocyte autophagy impairment and oxidative stress	19473999
+fabry_disease	HP:0006536	Airway obstruction			UBERON:0001004 respiratory system		
+fabry_disease	HP:0011710	Bundle branch block			UBERON:0004535 cardiovascular system		
+fabry_disease	HP:0012332	Abnormal autonomic nervous system physiology			UBERON:0002410 autonomic nervous system	Peripheral small-fiber and autonomic glycosphingolipid storage	
+fabry_disease	HP:0012378	Fatigue					
+fabry_disease	HP:0012532	Chronic pain	HP:0012531 Pain (parent)	Peripheral small-fiber and autonomic glycosphingolipid storage			
+fabry_disease	HP:0012702	Tenesmus			UBERON:0000059 large intestine		
+fabry_disease	HP:0032567	Lipiduria			UBERON:0001008 renal system		26124059
+fabry_disease	HP:0032568	Urinary mulberry cells			UBERON:0001008 renal system		28593486
+fabry_disease	HP:0100543	Cognitive impairment			UBERON:0001016 nervous system		
+fabry_disease	HP:0100579	Mucosal telangiectasiae	HP:0000524 Conjunctival telangiectasia (child)	Ocular glycosphingolipid deposition	UBERON:0002049 vasculature; UBERON:0002097 skin of body	Cutaneous vascular glycosphingolipid storage	
+fabry_disease	HP:0100585	Telangiectasia of the skin			UBERON:0002049 vasculature; UBERON:0002097 skin of body	Cutaneous vascular glycosphingolipid storage	
+alpha_mannosidosis	HP:0000272	Malar flattening	HP:0011842 Abnormal skeletal morphology (parent)	Skeletal and craniofacial storage manifestations	UBERON:0002500 zygomatic arch	Skeletal and craniofacial storage manifestations	
+alpha_mannosidosis	HP:0000286	Epicanthus			UBERON:0013766 epicanthal fold		
+alpha_mannosidosis	HP:0000294	Low anterior hairline			UBERON:0004104 hairline; UBERON:0008200 forehead		
+alpha_mannosidosis	HP:0000457	Depressed nasal ridge			UBERON:0000004 nose		
+alpha_mannosidosis	HP:0000546	Retinal degeneration			UBERON:0000966 retina		15534274
+alpha_mannosidosis	HP:0000574	Thick eyebrow			UBERON:0010163 eyebrow		
+alpha_mannosidosis	HP:0000639	Nystagmus			UBERON:0000019 camera-type eye		
+alpha_mannosidosis	HP:0000998	Hypertrichosis			UBERON:0001037 strand of hair		
+alpha_mannosidosis	HP:0001257	Spasticity			UBERON:0001016 nervous system; UBERON:0001630 muscle organ		
+alpha_mannosidosis	HP:0001260	Dysarthria			UBERON:0001016 nervous system		
+alpha_mannosidosis	HP:0001272	Cerebellar atrophy			UBERON:0002037 cerebellum	Neurodevelopmental and motor impairment	33317989
+alpha_mannosidosis	HP:0001290	Generalized hypotonia	HP:0001252 Hypotonia (parent)	Neurodevelopmental and motor impairment	UBERON:0001630 muscle organ		
+alpha_mannosidosis	HP:0001347	Hyperreflexia			UBERON:0001016 nervous system		
+alpha_mannosidosis	HP:0001510	Growth delay					
+alpha_mannosidosis	HP:0001547	Abnormal rib cage morphology	HP:0011842 Abnormal skeletal morphology (parent)	Skeletal and craniofacial storage manifestations	UBERON:0003252 thoracic rib cage	Skeletal and craniofacial storage manifestations	
+alpha_mannosidosis	HP:0001922	Vacuolated lymphocytes			UBERON:0002390 hematopoietic system; UBERON:0002405 immune system		
+alpha_mannosidosis	HP:0002007	Frontal bossing	HP:0011842 Abnormal skeletal morphology (parent)	Skeletal and craniofacial storage manifestations	UBERON:0008200 forehead		
+alpha_mannosidosis	HP:0002066	Gait ataxia	HP:0001251 Ataxia (parent)	Neurodevelopmental and motor impairment	UBERON:0000468 multicellular organism; UBERON:0001016 nervous system		
+alpha_mannosidosis	HP:0002070	Limb ataxia	HP:0001251 Ataxia (parent)	Neurodevelopmental and motor impairment	UBERON:0010707 appendage girdle complex		
+alpha_mannosidosis	HP:0002120	Cerebral cortical atrophy			UBERON:0000956 cerebral cortex	Neurodevelopmental and motor impairment	33317989
+alpha_mannosidosis	HP:0002171	Gliosis			UBERON:0001016 nervous system		
+alpha_mannosidosis	HP:0002280	Enlarged cisterna magna	HP:0011842 Abnormal skeletal morphology (parent)	Skeletal and craniofacial storage manifestations	UBERON:0008788 posterior cranial fossa	Skeletal and craniofacial storage manifestations	33317989
+alpha_mannosidosis	HP:0002718	Recurrent bacterial infections	HP:0002719 Recurrent infections (parent)	Immune deficiency and recurrent infections	UBERON:0002405 immune system		
+alpha_mannosidosis	HP:0002980	Femoral bowing	HP:0006487 Bowing of the long bones (parent); HP:0011842 Abnormal skeletal morphology (parent)	Skeletal and craniofacial storage manifestations	UBERON:0000981 femur	Skeletal and craniofacial storage manifestations	
+alpha_mannosidosis	HP:0003302	Spondylolisthesis	HP:0011842 Abnormal skeletal morphology (parent)	Skeletal and craniofacial storage manifestations	UBERON:0001130 vertebral column	Skeletal and craniofacial storage manifestations	
+alpha_mannosidosis	HP:0003487	Babinski sign			UBERON:0001016 nervous system; UBERON:0002707 corticospinal tract		
+alpha_mannosidosis	HP:0004313	Decreased circulating immunoglobulin concentration			UBERON:0002390 hematopoietic system; UBERON:0002405 immune system		
+alpha_mannosidosis	HP:0004570	Increased vertebral height	HP:0011842 Abnormal skeletal morphology (parent)	Skeletal and craniofacial storage manifestations	UBERON:0002412 vertebra	Skeletal and craniofacial storage manifestations	
+alpha_mannosidosis	HP:0005469	Flat occiput	HP:0011842 Abnormal skeletal morphology (parent)	Skeletal and craniofacial storage manifestations	UBERON:0001676 occipital bone	Skeletal and craniofacial storage manifestations	
+alpha_mannosidosis	HP:0005619	Thoracolumbar kyphosis	HP:0002808 Kyphosis (parent); HP:0011842 Abnormal skeletal morphology (parent)	Skeletal and craniofacial storage manifestations	UBERON:0009568 trunk region of vertebral column	Skeletal and craniofacial storage manifestations	
+alpha_mannosidosis	HP:0005978	Type II diabetes mellitus			UBERON:0000949 endocrine system		
+alpha_mannosidosis	HP:0007232	Spinocerebellar tract disease in lower limbs			UBERON:0005413 spinocerebellar tract		
+alpha_mannosidosis	HP:0007256	Abnormal pyramidal sign			UBERON:0002707 corticospinal tract		
+alpha_mannosidosis	HP:0007772	Impaired smooth pursuit			UBERON:0000019 camera-type eye		
+alpha_mannosidosis	HP:0011800	Midface retrusion			UBERON:0004089 midface		
+alpha_mannosidosis	HP:0012448	Delayed myelination			UBERON:0001016 nervous system		
+alpha_mannosidosis	HP:0034712	Decreased circulating alpha-mannosidase activity	HP:0012379 Abnormal circulating enzyme concentration or activity (parent)	MAN2B1 lysosomal alpha-mannosidase deficiency			
+alpha_mannosidosis	HP:4000190	Reduced leukocyte alpha-mannosidase activity					
+achondroplasia	HP:0000272	Malar flattening			UBERON:0002500 zygomatic arch		
+achondroplasia	HP:0000309	Abnormal midface morphology	HP:0011800 Midface retrusion (child)	Craniofacial and upper-airway restriction	UBERON:0004089 midface		
+achondroplasia	HP:0000365	Hearing impairment	HP:0000405 Conductive hearing impairment (child)	Craniofacial and upper-airway restriction	UBERON:0001690 ear		
+achondroplasia	HP:0000403	Recurrent otitis media			UBERON:0001756 middle ear		
+achondroplasia	HP:0000452	Choanal stenosis			UBERON:0010425 internal naris		16411219
+achondroplasia	HP:0000773	Short ribs			UBERON:0002228 rib		16411219
+achondroplasia	HP:0001270	Motor delay	HP:0002194 Delayed gross motor development (child)	Reduced longitudinal growth of endochondral bones	UBERON:0001016 nervous system		
+achondroplasia	HP:0001355	Megalencephaly			UBERON:0001893 telencephalon		
+achondroplasia	HP:0001561	Polyhydramnios			UBERON:0000173 amniotic fluid		16411219
+achondroplasia	HP:0001788	Premature rupture of membranes			UBERON:0000323 late embryo		16411219
+achondroplasia	HP:0002089	Pulmonary hypoplasia			UBERON:0002048 lung		16411219
+achondroplasia	HP:0002098	Respiratory distress			UBERON:0001004 respiratory system		16411219
+achondroplasia	HP:0002512	Brain stem compression			UBERON:0002298 brainstem		
+achondroplasia	HP:0002761	Generalized joint hypermobility			UBERON:0000982 skeletal joint		
+achondroplasia	HP:0002781	Upper airway obstruction			UBERON:0001557 upper respiratory tract		
+achondroplasia	HP:0002808	Kyphosis			UBERON:0001130 vertebral column		
+achondroplasia	HP:0002970	Genu varum	HP:0002979 Bowing of the legs (parent)	Impaired endochondral ossification and chondrodysplasia	UBERON:0003823 hindlimb zeugopod		
+achondroplasia	HP:0002980	Femoral bowing	HP:0002979 Bowing of the legs (parent)	Impaired endochondral ossification and chondrodysplasia	UBERON:0000981 femur		16411219
+achondroplasia	HP:0002986	Radial bowing			UBERON:0001423 radius bone		16411219
+achondroplasia	HP:0003015	Flared metaphysis			UBERON:0001438 metaphysis		16411219
+achondroplasia	HP:0003026	Short long bone			UBERON:0002495 long bone		
+achondroplasia	HP:0003031	Ulnar bowing			UBERON:0001424 ulna		16411219
+achondroplasia	HP:0003093	Limited hip extension			UBERON:0000982 skeletal joint		
+achondroplasia	HP:0003097	Short femur			UBERON:0000981 femur		16411219
+achondroplasia	HP:0003194	Short nasal bridge			UBERON:0001681 nasal bone		
+achondroplasia	HP:0003375	Narrow greater sciatic notch			UBERON:0014411 greater sciatic notch		16411219
+achondroplasia	HP:0003498	Disproportionate short stature	HP:0008873 Disproportionate short-limb short stature (child); HP:0008905 Rhizomelia (child)	Reduced longitudinal growth of endochondral bones	UBERON:0000468 multicellular organism		
+achondroplasia	HP:0004565	Severe platyspondyly			UBERON:0002412 vertebra		16411219
+achondroplasia	HP:0005733	Spinal stenosis with reduced interpedicular distance	HP:0003416 Spinal canal stenosis (parent)	Congenital spinal-canal constraint with superimposed degeneration	UBERON:0002291 central canal of spinal cord		
+achondroplasia	HP:0008414	Lumbar kyphosis in infancy			UBERON:0006074 lumbar region of vertebral column		
+achondroplasia	HP:0008450	Narrow vertebral interpedicular distance	HP:0008457 Caudal interpedicular narrowing (child)	Cranial-base and vertebral synchondrosis dysplasia	UBERON:0010358 arch of centrum of vertebra		16411219
+achondroplasia	HP:0008921	Neonatal short-limb short stature	HP:0008873 Disproportionate short-limb short stature (parent)	Reduced longitudinal growth of endochondral bones	UBERON:0002101 limb		
+achondroplasia	HP:0011968	Feeding difficulties			UBERON:0001007 digestive system		16411219
+achondroplasia	HP:0100864	Short femoral neck			UBERON:0007119 neck of femur		
+achondroplasia	HP:6000920	Craniocervical junction constriction			UBERON:0002413 cervical vertebra		33103849
+rett_syndrome	HP:0000164	Abnormality of the dentition			UBERON:0003672 dentition		
+rett_syndrome	HP:0000253	Progressive microcephaly	HP:0005484 Secondary microcephaly (parent)	Reduced Neuronal Soma Size	UBERON:0000033 head		
+rett_syndrome	HP:0000733	Motor stereotypy	HP:0003763 Bruxism (child); HP:0012171 Stereotypical hand wringing (child)	Altered Neuronal Calcium Signaling and Electrophysiology	UBERON:0001016 nervous system		
+rett_syndrome	HP:0001257	Spasticity			UBERON:0001016 nervous system; UBERON:0001630 muscle organ		
+rett_syndrome	HP:0001332	Dystonia			UBERON:0001016 nervous system		
+rett_syndrome	HP:0001508	Failure to thrive			UBERON:0000468 multicellular organism		
+rett_syndrome	HP:0001510	Growth delay					
+rett_syndrome	HP:0002020	Gastroesophageal reflux			UBERON:0001043 esophagus		39061009
+rett_syndrome	HP:0002066	Gait ataxia	HP:0001288 Gait disturbance (parent)	Cortical Excitation/Inhibition Imbalance; Altered Neuronal Calcium Signaling and Electrophysiology; Variant-Dependent Clinical Severity	UBERON:0000468 multicellular organism; UBERON:0001016 nervous system		
+rett_syndrome	HP:0002067	Bradykinesia			UBERON:0001016 nervous system		
+rett_syndrome	HP:0002078	Truncal ataxia			UBERON:0002100 trunk		
+rett_syndrome	HP:0002104	Apnea	HP:0002793 Abnormal pattern of respiration (parent)	Brainstem Respiratory Circuit Dysregulation	UBERON:0001004 respiratory system		
+rett_syndrome	HP:0002120	Cerebral cortical atrophy			UBERON:0000956 cerebral cortex		
+rett_syndrome	HP:0002187	Profound intellectual disability	HP:0001249 Intellectual disability (parent)	Reduced Synapse and Dendritic Spine Density	UBERON:0001016 nervous system		9792883
+rett_syndrome	HP:0002333	Motor deterioration			UBERON:0001016 nervous system		9792883
+rett_syndrome	HP:0002353	EEG abnormality			UBERON:0001016 nervous system		
+rett_syndrome	HP:0002808	Kyphosis			UBERON:0001130 vertebral column		
+rett_syndrome	HP:0003202	Skeletal muscle atrophy			UBERON:0018254 skeletal musculature		
+rett_syndrome	HP:0003808	Abnormal muscle tone			UBERON:0001630 muscle organ		
+rett_syndrome	HP:0004322	Short stature			UBERON:0000468 multicellular organism		
+rett_syndrome	HP:0004326	Cachexia			UBERON:0000468 multicellular organism		
+rett_syndrome	HP:0004879	Intermittent hyperventilation	HP:0002793 Abnormal pattern of respiration (parent)	Brainstem Respiratory Circuit Dysregulation	UBERON:0001004 respiratory system		9792883
+rett_syndrome	HP:0005135	Abnormal T-wave			UBERON:0004535 cardiovascular system		
+rett_syndrome	HP:0005184	Prolonged QTc interval			UBERON:0004535 cardiovascular system		
+rett_syndrome	HP:0007064	Progressive language deterioration			UBERON:0001016 nervous system		
+rett_syndrome	HP:0010521	Gait apraxia	HP:0001288 Gait disturbance (parent)	Cortical Excitation/Inhibition Imbalance; Altered Neuronal Calcium Signaling and Electrophysiology; Variant-Dependent Clinical Severity	UBERON:0001016 nervous system		
+rett_syndrome	HP:0011968	Feeding difficulties			UBERON:0001007 digestive system		39061009
+rett_syndrome	HP:0025430	High-pitched cry			UBERON:0034681 vocal organ		
+rett_syndrome	HP:0030217	Limb apraxia			UBERON:0001016 nervous system		
+rett_syndrome	HP:0033850	Coldness					
+rett_syndrome	HP:0100023	Hand flapping			UBERON:0001016 nervous system		40608138; 39061009
+rett_syndrome	HP:6001482	Loss of acquired purposeful hand skills	HP:0002376 Developmental regression (parent)	Reduced Synapse and Dendritic Spine Density; Altered Neuronal Calcium Signaling and Electrophysiology; Variant-Dependent Clinical Severity	UBERON:0001016 nervous system		40608138; 25071871
+rett_syndrome	HP:6001483	Loss of acquired spoken language	HP:0002376 Developmental regression (parent)	Reduced Synapse and Dendritic Spine Density; Altered Neuronal Calcium Signaling and Electrophysiology; Variant-Dependent Clinical Severity	UBERON:0001016 nervous system		40608138; 39061009
+adrenoleukodystrophy	HP:0000011	Neurogenic bladder			UBERON:0001255 urinary bladder		
+adrenoleukodystrophy	HP:0000504	Abnormality of vision			UBERON:0000019 camera-type eye		
+adrenoleukodystrophy	HP:0000505	Visual impairment			UBERON:0000019 camera-type eye		
+adrenoleukodystrophy	HP:0000709	Psychosis			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0000718	Aggressive behavior			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0000726	Dementia			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0000734	Disinhibition			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0000752	Hyperactivity			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0000764	Peripheral axonal degeneration			UBERON:0000010 peripheral nervous system		
+adrenoleukodystrophy	HP:0000849	Adrenocortical abnormality			UBERON:0001235 adrenal cortex	Adrenocortical dysfunction	
+adrenoleukodystrophy	HP:0001000	Abnormal skin pigmentation	HP:0000953 Hyperpigmentation of the skin (child)	Adrenocortical dysfunction	UBERON:0002097 skin of body		
+adrenoleukodystrophy	HP:0001123	Visual field defect			UBERON:0000019 camera-type eye		
+adrenoleukodystrophy	HP:0001249	Intellectual disability			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0001257	Spasticity	HP:0007020 Progressive spastic paraplegia (child)	Adrenomyeloneuropathy spinal cord axonopathy	UBERON:0001016 nervous system; UBERON:0001630 muscle organ		
+adrenoleukodystrophy	HP:0001258	Spastic paraplegia	HP:0007020 Progressive spastic paraplegia (child)	Adrenomyeloneuropathy spinal cord axonopathy	UBERON:0001016 nervous system; UBERON:0010709 pelvic complex		
+adrenoleukodystrophy	HP:0001268	Mental deterioration			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0001269	Hemiparesis			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0001271	Polyneuropathy			UBERON:0000010 peripheral nervous system		
+adrenoleukodystrophy	HP:0001283	Bulbar palsy			UBERON:0001016 nervous system; UBERON:0001630 muscle organ		
+adrenoleukodystrophy	HP:0001288	Gait disturbance			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0001328	Specific learning disability			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0001347	Hyperreflexia			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0001350	Slurred speech			UBERON:0000468 multicellular organism		
+adrenoleukodystrophy	HP:0001596	Alopecia			UBERON:0001037 strand of hair		24316281
+adrenoleukodystrophy	HP:0001730	Progressive hearing impairment			UBERON:0001690 ear		
+adrenoleukodystrophy	HP:0001939	Abnormality of metabolism/homeostasis					
+adrenoleukodystrophy	HP:0002064	Spastic gait			UBERON:0001016 nervous system; UBERON:0001630 muscle organ		
+adrenoleukodystrophy	HP:0002070	Limb ataxia			UBERON:0010707 appendage girdle complex		
+adrenoleukodystrophy	HP:0002078	Truncal ataxia			UBERON:0002100 trunk		
+adrenoleukodystrophy	HP:0002143	Abnormal spinal cord morphology			UBERON:0002240 spinal cord		
+adrenoleukodystrophy	HP:0002180	Neurodegeneration			UBERON:0001017 central nervous system		
+adrenoleukodystrophy	HP:0002213	Fine hair			UBERON:0001037 strand of hair		
+adrenoleukodystrophy	HP:0002283	Global brain atrophy			UBERON:0000955 brain; UBERON:0001017 central nervous system		
+adrenoleukodystrophy	HP:0002311	Incoordination			UBERON:0000468 multicellular organism		
+adrenoleukodystrophy	HP:0002312	Clumsiness			UBERON:0000468 multicellular organism		
+adrenoleukodystrophy	HP:0002315	Headache			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0002371	Loss of speech			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0002381	Aphasia			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0002385	Paraparesis			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0002516	Increased intracranial pressure			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0002518	Abnormal periventricular white matter morphology	HP:0002500 Abnormal cerebral white matter morphology (parent)	Inflammatory cerebral demyelination	UBERON:0002437 cerebral hemisphere white matter	Inflammatory cerebral demyelination	
+adrenoleukodystrophy	HP:0002607	Bowel incontinence			UBERON:0000059 large intestine		
+adrenoleukodystrophy	HP:0002839	Urinary bladder sphincter dysfunction			UBERON:0001255 urinary bladder		
+adrenoleukodystrophy	HP:0002936	Distal sensory impairment			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0003154	Increased circulating ACTH level			UBERON:0000949 endocrine system		
+adrenoleukodystrophy	HP:0003455	Elevated circulating long chain fatty acid concentration					
+adrenoleukodystrophy	HP:0003474	Somatic sensory dysfunction			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0003477	Peripheral axonal neuropathy			UBERON:0000010 peripheral nervous system		
+adrenoleukodystrophy	HP:0003487	Babinski sign			UBERON:0001016 nervous system; UBERON:0002707 corticospinal tract		
+adrenoleukodystrophy	HP:0004302	Functional motor deficit			UBERON:0001630 muscle organ		
+adrenoleukodystrophy	HP:0004359	Abnormal circulating fatty acid concentration					
+adrenoleukodystrophy	HP:0006827	Atrophy of the spinal cord			UBERON:0002240 spinal cord		
+adrenoleukodystrophy	HP:0006938	Impaired vibration sensation at ankles			UBERON:0001016 nervous system		24316281
+adrenoleukodystrophy	HP:0007006	Dorsal column degeneration			UBERON:0005373 spinal cord dorsal column		
+adrenoleukodystrophy	HP:0007018	Attention deficit hyperactivity disorder			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0007141	Sensorimotor neuropathy			UBERON:0000010 peripheral nervous system		
+adrenoleukodystrophy	HP:0007162	Diffuse demyelination of the cerebral white matter	HP:0007305 CNS demyelination (parent)	Inflammatory cerebral demyelination	UBERON:0001016 nervous system; UBERON:0001017 central nervous system		
+adrenoleukodystrophy	HP:0007199	Progressive spastic paraparesis			UBERON:0001016 nervous system; UBERON:0010709 pelvic complex		
+adrenoleukodystrophy	HP:0007266	Cerebral dysmyelination	HP:0002500 Abnormal cerebral white matter morphology (parent)	Inflammatory cerebral demyelination	UBERON:0001016 nervous system; UBERON:0001017 central nervous system; UBERON:0002437 cerebral hemisphere white matter	Inflammatory cerebral demyelination	
+adrenoleukodystrophy	HP:0007340	Lower limb muscle weakness			UBERON:0010890 pelvic complex muscle		24316281
+adrenoleukodystrophy	HP:0007372	Atrophy/Degeneration involving the corticospinal tracts			UBERON:0001017 central nervous system; UBERON:0002707 corticospinal tract		
+adrenoleukodystrophy	HP:0008163	Decreased circulating cortisol level			UBERON:0000949 endocrine system		
+adrenoleukodystrophy	HP:0008167	Very long chain fatty acid accumulation					
+adrenoleukodystrophy	HP:0008207	Primary adrenal insufficiency	HP:0000846 Adrenal insufficiency (parent)	Adrenocortical dysfunction	UBERON:0002369 adrenal gland		24316281
+adrenoleukodystrophy	HP:0008768	Abnormal sexual behavior			UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0008969	Leg muscle stiffness			UBERON:0006067 musculature of hindlimb zeugopod		
+adrenoleukodystrophy	HP:0009053	Distal lower limb muscle weakness			UBERON:0001630 muscle organ; UBERON:0010890 pelvic complex muscle		
+adrenoleukodystrophy	HP:0010284	Intra-oral hyperpigmentation			UBERON:0003729 mouth mucosa		
+adrenoleukodystrophy	HP:0011733	Abnormality of adrenal physiology	HP:0000846 Adrenal insufficiency (child)	Adrenocortical dysfunction	UBERON:0002369 adrenal gland		
+adrenoleukodystrophy	HP:0011749	Adrenocorticotropic hormone excess			UBERON:0002196 adenohypophysis		
+adrenoleukodystrophy	HP:0012378	Fatigue					
+adrenoleukodystrophy	HP:0012501	Abnormal brainstem white matter morphology			UBERON:0014891 brainstem white matter		
+adrenoleukodystrophy	HP:0030014	Female sexual dysfunction			UBERON:0000474 female reproductive system		
+adrenoleukodystrophy	HP:0030177	Abnormality of peripheral nervous system electrophysiology			UBERON:0000010 peripheral nervous system; UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0031064	Impaired continence	HP:0000020 Urinary incontinence (child)	Adrenomyeloneuropathy spinal cord axonopathy			
+adrenoleukodystrophy	HP:0031845	Abnormal libido			UBERON:0000990 reproductive system; UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0040078	Axonal degeneration			UBERON:0000010 peripheral nervous system		
+adrenoleukodystrophy	HP:0040307	Male sexual dysfunction			UBERON:0000079 male reproductive system		
+adrenoleukodystrophy	HP:0100291	Delayed somatosensory central conduction time			UBERON:0000010 peripheral nervous system; UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0100639	Erectile dysfunction			UBERON:0000079 male reproductive system		
+adrenoleukodystrophy	HP:0100816	Lip hyperpigmentation	HP:0000953 Hyperpigmentation of the skin (parent)	Adrenocortical dysfunction	UBERON:0001833 lip; UBERON:0002097 skin of body		
+adrenoleukodystrophy	HP:0410263	Brain imaging abnormality			UBERON:0001016 nervous system		
+cystinosis	HP:0000026	Male hypogonadism	HP:0000135 Hypogonadism (parent)	Extrarenal tissue cystine accumulation	UBERON:0000473 testis		12110740
+cystinosis	HP:0000103	Polyuria			UBERON:0002113 kidney	Proximal tubule cell dysfunction and renal Fanconi syndrome; Progressive kidney failure	35997069; 31672123
+cystinosis	HP:0000114	Proximal tubulopathy	HP:0000124 Renal tubular dysfunction (parent)	Proximal tubule cell dysfunction and renal Fanconi syndrome	UBERON:0001231 nephron tubule	Proximal tubule cell dysfunction and renal Fanconi syndrome; Progressive kidney failure	
+cystinosis	HP:0000481	Abnormal cornea morphology	HP:0000585 Band keratopathy (child); HP:0007957 Corneal opacity (child)	Corneal cystine crystal deposition	UBERON:0000964 cornea	Corneal cystine crystal deposition	
+cystinosis	HP:0000495	Recurrent corneal erosions			UBERON:0001772 corneal epithelium		
+cystinosis	HP:0000531	Corneal crystals	HP:0007957 Corneal opacity (parent)	Corneal cystine crystal deposition	UBERON:0001777 substantia propria of cornea	Corneal cystine crystal deposition	10625078; 11001803; 35513889; 24464559; 10444339
+cystinosis	HP:0000580	Pigmentary retinopathy			UBERON:0000966 retina		
+cystinosis	HP:0000618	Blindness	HP:0000505 Visual impairment (parent)	Corneal cystine crystal deposition	UBERON:0000019 camera-type eye		11116719; 20803298
+cystinosis	HP:0000790	Hematuria			UBERON:0001008 renal system; UBERON:0002113 kidney	Proximal tubule cell dysfunction and renal Fanconi syndrome; Progressive kidney failure	35513889
+cystinosis	HP:0000819	Diabetes mellitus	HP:0001952 Glucose intolerance (parent); HP:0100651 Type I diabetes mellitus (child)	Extrarenal tissue cystine accumulation	UBERON:0000949 endocrine system		35997069
+cystinosis	HP:0000897	Rachitic rosary			UBERON:0000975 sternum; UBERON:0002293 costochondral joint		
+cystinosis	HP:0000966	Hypohidrosis			UBERON:0002199 integument		
+cystinosis	HP:0001010	Hypopigmentation of the skin			UBERON:0002097 skin of body		35513889
+cystinosis	HP:0001263	Global developmental delay			UBERON:0001016 nervous system		31672123
+cystinosis	HP:0001507	Growth abnormality	HP:0000823 Delayed puberty (child); HP:0001508 Failure to thrive (child); HP:0001510 Growth delay (child); HP:0004322 Short stature (child)	Extrarenal tissue cystine accumulation; Electrolyte wasting, rickets, and growth failure			
+cystinosis	HP:0001531	Failure to thrive in infancy	HP:0001508 Failure to thrive (parent)	Electrolyte wasting, rickets, and growth failure	UBERON:0000468 multicellular organism		35513889
+cystinosis	HP:0001824	Weight loss			UBERON:0000468 multicellular organism		31672123
+cystinosis	HP:0001941	Acidosis	HP:0001942 Metabolic acidosis (child); HP:0001994 Renal Fanconi syndrome (child)	Electrolyte wasting, rickets, and growth failure; Proximal tubule cell dysfunction and renal Fanconi syndrome	UBERON:0006314 bodily fluid		
+cystinosis	HP:0001969	Abnormal tubulointerstitial morphology			UBERON:0001231 nephron tubule; UBERON:0002113 kidney	Proximal tubule cell dysfunction and renal Fanconi syndrome; Progressive kidney failure	
+cystinosis	HP:0002007	Frontal bossing			UBERON:0008200 forehead		
+cystinosis	HP:0002059	Cerebral atrophy			UBERON:0001893 telencephalon		
+cystinosis	HP:0002344	Progressive neurologic deterioration			UBERON:0001016 nervous system		
+cystinosis	HP:0002857	Genu valgum			UBERON:0001465 knee; UBERON:0003823 hindlimb zeugopod		
+cystinosis	HP:0002909	Generalized aminoaciduria	HP:0003355 Aminoaciduria (parent)	Proximal tubule cell dysfunction and renal Fanconi syndrome	UBERON:0001008 renal system		
+cystinosis	HP:0002917	Hypomagnesemia					35513889
+cystinosis	HP:0002926	Abnormality of thyroid physiology	HP:0000821 Hypothyroidism (child)	Extrarenal tissue cystine accumulation	UBERON:0002046 thyroid gland		
+cystinosis	HP:0003016	Metaphyseal widening			UBERON:0001438 metaphysis		
+cystinosis	HP:0003111	Abnormal circulating electrolyte concentration	HP:0002148 Hypophosphatemia (child); HP:0002900 Hypokalemia (child); HP:0002901 Hypocalcemia (child); HP:0002902 Hyponatremia (child)	Electrolyte wasting, rickets, and growth failure			
+cystinosis	HP:0003126	Low-molecular-weight proteinuria	HP:0000093 Proteinuria (parent)	Proximal tubule cell dysfunction and renal Fanconi syndrome	UBERON:0001008 renal system		31672123
+cystinosis	HP:0003202	Skeletal muscle atrophy			UBERON:0018254 skeletal musculature		
+cystinosis	HP:0003251	Male infertility			UBERON:0000468 multicellular organism		
+cystinosis	HP:0003358	Elevated intracellular cystine					10444339
+cystinosis	HP:0003774	Stage 5 chronic kidney disease	HP:0000083 Renal insufficiency (parent)	Progressive kidney failure	UBERON:0002113 kidney	Proximal tubule cell dysfunction and renal Fanconi syndrome; Progressive kidney failure	35513889
+cystinosis	HP:0004911	Episodic metabolic acidosis	HP:0001942 Metabolic acidosis (parent)	Electrolyte wasting, rickets, and growth failure	UBERON:0006314 bodily fluid		
+cystinosis	HP:0004912	Hypophosphatemic rickets	HP:0002748 Rickets (parent)	Electrolyte wasting, rickets, and growth failure	UBERON:0001474 bone element		35513889; 31672123
+cystinosis	HP:0004918	Hyperchloremic metabolic acidosis	HP:0001942 Metabolic acidosis (parent)	Electrolyte wasting, rickets, and growth failure	UBERON:0006314 bodily fluid		
+cystinosis	HP:0005599	Hypopigmentation of hair			UBERON:0001037 strand of hair		35513889
+cystinosis	HP:0007663	Reduced visual acuity	HP:0000505 Visual impairment (parent)	Corneal cystine crystal deposition	UBERON:0000019 camera-type eye		12110740
+cystinosis	HP:0007814	Retinal pigment epithelial mottling			UBERON:0000966 retina		16603246; 6866439
+cystinosis	HP:0012408	Medullary nephrocalcinosis	HP:0000121 Nephrocalcinosis (parent)	Electrolyte wasting, rickets, and growth failure	UBERON:0008987 renal parenchyma	Proximal tubule cell dysfunction and renal Fanconi syndrome; Progressive kidney failure	31672123
+cystinosis	HP:0030190	Oral motor hypotonia	HP:0001252 Hypotonia (parent)	Extrarenal tissue cystine accumulation	UBERON:0001630 muscle organ		2381441
+cystinosis	HP:0031969	Reduced blood urea nitrogen					35513889
+cystinosis	HP:0032639	Elevated leukocyte cystine					10625078; 24464559
+cystinosis	HP:0100511	Abnormal circulating vitamin D concentration					
+cystinosis	HP:0200026	Ocular pain			UBERON:0000019 camera-type eye		
+cystinosis	HP:6001031	Cystine nephrolithiasis	HP:0000787 Kidney stone (parent)	Electrolyte wasting, rickets, and growth failure	UBERON:0002113 kidney	Proximal tubule cell dysfunction and renal Fanconi syndrome; Progressive kidney failure	32727395
+cystinosis	HP:6001032	Hepatic cystine accumulation			UBERON:0001280 liver parenchyma		32727395
+cystinosis	HP:6001033	Bone marrow cystine accumulation			UBERON:0002390 hematopoietic system		28871612
+friedreich_ataxia	HP:0000012	Urinary urgency			UBERON:0001255 urinary bladder		
+friedreich_ataxia	HP:0000570	Abnormal saccadic eye movements			UBERON:0000019 camera-type eye		
+friedreich_ataxia	HP:0000649	Abnormality of visual evoked potentials			UBERON:0000019 camera-type eye; UBERON:0001016 nervous system		
+friedreich_ataxia	HP:0000763	Sensory neuropathy	HP:0009830 Peripheral neuropathy (parent)	Dorsal Root Ganglion Sensory Neuronopathy	UBERON:0001027 sensory nerve		
+friedreich_ataxia	HP:0001063	Acrocyanosis			UBERON:0002097 skin of body		
+friedreich_ataxia	HP:0001123	Visual field defect			UBERON:0000019 camera-type eye		
+friedreich_ataxia	HP:0001310	Dysmetria	HP:0001251 Ataxia (parent)	Dorsal Root Ganglion Sensory Neuronopathy; Dentate Nucleus and Spinocerebellar Tract Degeneration	UBERON:0000468 multicellular organism		
+friedreich_ataxia	HP:0001315	Diminished deep tendon reflex	HP:0002522 Areflexia of lower limbs (child)	Dorsal Root Ganglion Sensory Neuronopathy	UBERON:0001016 nervous system		
+friedreich_ataxia	HP:0001626	Abnormality of the cardiovascular system	HP:0001639 Hypertrophic cardiomyopathy (child)	Cardiomyocyte Mitochondrial Injury	UBERON:0004535 cardiovascular system		
+friedreich_ataxia	HP:0001635	Congestive heart failure			UBERON:0004535 cardiovascular system		
+friedreich_ataxia	HP:0001638	Cardiomyopathy	HP:0001639 Hypertrophic cardiomyopathy (child)	Cardiomyocyte Mitochondrial Injury	UBERON:0002349 myocardium	Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect; Cardiomyocyte Mitochondrial Injury	
+friedreich_ataxia	HP:0001691	Muscular subvalvular aortic stenosis			UBERON:0005956 outflow part of left ventricle	Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect	
+friedreich_ataxia	HP:0001760	Abnormal foot morphology	HP:0001761 Pes cavus (child)	Progressive Skeletal Deformity	UBERON:0002387 pes		
+friedreich_ataxia	HP:0001762	Talipes equinovarus			UBERON:0002387 pes		
+friedreich_ataxia	HP:0001765	Hammertoe			UBERON:0001466 pedal digit		
+friedreich_ataxia	HP:0001953	Diabetic ketoacidosis	HP:0000819 Diabetes mellitus (parent)	Pancreatic Beta-Cell Apoptosis	UBERON:0000949 endocrine system; UBERON:0006314 bodily fluid		
+friedreich_ataxia	HP:0002037	Inflammation of the large intestine			UBERON:0000059 large intestine; UBERON:0002405 immune system; UBERON:0005409 alimentary part of gastrointestinal system		
+friedreich_ataxia	HP:0002062	Abnormal pyramidal tract morphology			UBERON:0001017 central nervous system		
+friedreich_ataxia	HP:0002066	Gait ataxia	HP:0001251 Ataxia (parent)	Dorsal Root Ganglion Sensory Neuronopathy; Dentate Nucleus and Spinocerebellar Tract Degeneration	UBERON:0000468 multicellular organism; UBERON:0001016 nervous system		
+friedreich_ataxia	HP:0002070	Limb ataxia	HP:0001251 Ataxia (parent)	Dorsal Root Ganglion Sensory Neuronopathy; Dentate Nucleus and Spinocerebellar Tract Degeneration	UBERON:0010707 appendage girdle complex		
+friedreich_ataxia	HP:0002080	Intention tremor			UBERON:0001016 nervous system		
+friedreich_ataxia	HP:0002141	Gait imbalance			UBERON:0001016 nervous system		
+friedreich_ataxia	HP:0002270	Abnormality of the autonomic nervous system			UBERON:0002410 autonomic nervous system		
+friedreich_ataxia	HP:0002311	Incoordination			UBERON:0000468 multicellular organism		
+friedreich_ataxia	HP:0002312	Clumsiness			UBERON:0000468 multicellular organism		
+friedreich_ataxia	HP:0002527	Falls			UBERON:0001016 nervous system		
+friedreich_ataxia	HP:0002839	Urinary bladder sphincter dysfunction			UBERON:0001255 urinary bladder		
+friedreich_ataxia	HP:0003115	Abnormal EKG			UBERON:0004535 cardiovascular system		
+friedreich_ataxia	HP:0003133	Abnormal spinocerebellar tract morphology			UBERON:0005413 spinocerebellar tract		
+friedreich_ataxia	HP:0003134	Abnormality of peripheral nerve conduction			UBERON:0000010 peripheral nervous system; UBERON:0001016 nervous system		
+friedreich_ataxia	HP:0003209	Decreased pyruvate carboxylase activity					
+friedreich_ataxia	HP:0003232	Mitochondrial malic enzyme reduced					
+friedreich_ataxia	HP:0003390	Sensory axonal neuropathy	HP:0009830 Peripheral neuropathy (parent)	Dorsal Root Ganglion Sensory Neuronopathy	UBERON:0000010 peripheral nervous system; UBERON:0001027 sensory nerve		
+friedreich_ataxia	HP:0003394	Muscle spasm			UBERON:0001630 muscle organ		
+friedreich_ataxia	HP:0003448	Decreased sensory nerve conduction velocity			UBERON:0000010 peripheral nervous system; UBERON:0001016 nervous system		6231891
+friedreich_ataxia	HP:0005157	Concentric hypertrophic cardiomyopathy	HP:0001639 Hypertrophic cardiomyopathy (parent)	Cardiomyocyte Mitochondrial Injury	UBERON:0002349 myocardium	Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect; Cardiomyocyte Mitochondrial Injury	
+friedreich_ataxia	HP:0007010	Poor fine motor coordination			UBERON:0000468 multicellular organism		
+friedreich_ataxia	HP:0007078	Decreased amplitude of sensory action potentials			UBERON:0000010 peripheral nervous system; UBERON:0001016 nervous system		6231891
+friedreich_ataxia	HP:0009130	Hand muscle atrophy			UBERON:0004489 musculature of manus		
+friedreich_ataxia	HP:0010873	Cervical spinal cord atrophy			UBERON:0002240 spinal cord	Dentate Nucleus and Spinocerebellar Tract Degeneration	
+friedreich_ataxia	HP:0011397	Abnormal spinal cord dorsal column morphology			UBERON:0005373 spinal cord dorsal column	Dentate Nucleus and Spinocerebellar Tract Degeneration	
+friedreich_ataxia	HP:0011441	Abnormal medulla oblongata morphology			UBERON:0001896 medulla oblongata		
+friedreich_ataxia	HP:0012079	Abnormality of central motor conduction			UBERON:0001016 nervous system		
+friedreich_ataxia	HP:0012452	Restless legs			UBERON:0001016 nervous system		
+friedreich_ataxia	HP:0030183	Impaired visually enhanced vestibulo-ocular reflex			UBERON:0001846 internal ear		

@@ -11,7 +11,8 @@ claim's sign is "raises" with an even number of flipped ends and "lowers" with o
 
 `meaning` (what the quote must say) is written from the step names; read it and rewrite any that
 read badly. A rerun keeps each link's `meaning` and `effect` (the pair the quotes were checked against) from the
-existing file, so hand edits survive and a regrounded step changes only the Lean claim.
+existing file, so hand edits survive and a regrounded step changes only the Lean claim. A link marked `"hand": true`
+(one DisMech lacks, such as G3.15m's impaired ossification straight to short stature) is kept unchanged.
 DisMech's cited PMIDs (supporting) are the link's `seed_pmids`; `need` is G3's bar (2 for a large disease, 1
 for a small one).
 
@@ -137,16 +138,19 @@ def links_file(sk: Skeleton, old: dict[str, dict] | None = None) -> dict:
             },
             "need": need(sk.slug),
         })
+    # hand links (`"hand": true`, G3.15m): a link DisMech lacks, written into the file by hand; kept as they are
+    hand = [x for x in old.values() if x.get("hand") and x["id"] not in {y["id"] for y in links}]
     module = f"BioLean.Lib.Diseases.{module_name(sk.slug)}"
     return {
         "_about": f"The {len(links)} DisMech links of {disease} ({module.replace('.', '/')}.lean), each as DisMech "
                   "states it (agent raises target, by step name) for the search, and as a signed claim on the "
                   "skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). "
                   "Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are "
-                  f"DisMech's own cited PMIDs (rule 4). {need(sk.slug)} sound paper(s) a link (G3's bar).",
+                  f"DisMech's own cited PMIDs (rule 4). {need(sk.slug)} sound paper(s) a link (G3's bar)."
+                  + (f" Then {len(hand)} hand links (`hand`), which DisMech lacks." if hand else ""),
         "context": disease,
         "lean": {"imports": ["BioLean", module], "namespace": f"BioLean.Diseases.{module_name(sk.slug)}"},
-        "links": links,
+        "links": links + hand,
     }
 
 

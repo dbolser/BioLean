@@ -1,0 +1,423 @@
+{
+  "_about": "16 links from a step of alpha-mannosidosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+  "context": "alpha-mannosidosis",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.AlphaMannosidosis.SymptomEntities"
+    ],
+    "namespace": "BioLean.Diseases.AlphaMannosidosis"
+  },
+  "links": [
+    {
+      "id": "skeletalAndCraniofacialStorageManifestations__malarFlattening",
+      "agent": "Skeletal and craniofacial storage manifestations",
+      "effect": "raises",
+      "target": "Malar flattening",
+      "checklist": "symptoms",
+      "item_id": "HP:0000272",
+      "placed_by": "is_a: HP:0011842 Abnormal skeletal morphology (parent); anatomy: UBERON:0002500 zygomatic arch",
+      "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations lead to malar flattening (or: Decreased size of malar bone, Depressed malar region, Flat cheekbone, Malar hypoplasia, Underdevelopment of malar bone). \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name malar flattening itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_skeletalAndCraniofacialStorageManifestations_malarFlattening",
+        "text": "skeletal and craniofacial storage manifestations raises malar flattening",
+        "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_malarFlattening)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neurodevelopmentalAndMotorImpairment__cerebellarAtrophy",
+      "agent": "Neurodevelopmental and motor impairment",
+      "effect": "raises",
+      "target": "Cerebellar atrophy",
+      "checklist": "symptoms",
+      "item_id": "HP:0001272",
+      "placed_by": "anatomy: UBERON:0002037 cerebellum",
+      "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to cerebellar atrophy (or: Atrophic cerebellum). \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebellar atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41614773",
+          "32867370",
+          "41567994",
+          "28955181",
+          "39926434",
+          "39628046"
+        ]
+      },
+      "seed_pmids": [
+        "33317989",
+        "41614773",
+        "32867370",
+        "41567994",
+        "28955181",
+        "39926434",
+        "39628046",
+        "20301570",
+        "27814608",
+        "30792122",
+        "31241255"
+      ],
+      "lean": {
+        "name": "st_neurodevelopmentalAndMotorImpairment_cerebellarAtrophy",
+        "text": "neurodevelopmental and motor impairment raises cerebellar atrophy",
+        "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_cerebellarAtrophy)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neurodevelopmentalAndMotorImpairment__generalizedHypotonia",
+      "agent": "Neurodevelopmental and motor impairment",
+      "effect": "raises",
+      "target": "Generalized hypotonia",
+      "checklist": "symptoms",
+      "item_id": "HP:0001290",
+      "placed_by": "is_a: HP:0001252 Hypotonia (parent)",
+      "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to generalized hypotonia (or: Generalised decreased muscle tone, Generalised hypotonia, Generalised muscular hypotonia, Generalized muscular hypotonia, Hypotonia, generalised, Hypotonia, generalized). \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name generalized hypotonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41614773",
+          "42598262"
+        ]
+      },
+      "seed_pmids": [
+        "41614773",
+        "42598262"
+      ],
+      "lean": {
+        "name": "st_neurodevelopmentalAndMotorImpairment_generalizedHypotonia",
+        "text": "neurodevelopmental and motor impairment raises generalized hypotonia",
+        "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_generalizedHypotonia)"
+      },
+      "need": 1
+    },
+    {
+      "id": "skeletalAndCraniofacialStorageManifestations__abnormalRibCageMorphology",
+      "agent": "Skeletal and craniofacial storage manifestations",
+      "effect": "raises",
+      "target": "Abnormal rib cage morphology",
+      "checklist": "symptoms",
+      "item_id": "HP:0001547",
+      "placed_by": "is_a: HP:0011842 Abnormal skeletal morphology (parent); anatomy: UBERON:0003252 thoracic rib cage",
+      "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations lead to abnormal rib cage morphology. \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal rib cage morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_skeletalAndCraniofacialStorageManifestations_abnormalRibCageMorphology",
+        "text": "skeletal and craniofacial storage manifestations raises abnormal rib cage morphology",
+        "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_abnormalRibCageMorphology)"
+      },
+      "need": 1
+    },
+    {
+      "id": "skeletalAndCraniofacialStorageManifestations__frontalBossing",
+      "agent": "Skeletal and craniofacial storage manifestations",
+      "effect": "raises",
+      "target": "Frontal bossing",
+      "checklist": "symptoms",
+      "item_id": "HP:0002007",
+      "placed_by": "is_a: HP:0011842 Abnormal skeletal morphology (parent)",
+      "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations lead to frontal bossing (or: Frontal protuberance, Skull bossing). \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name frontal bossing itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "19232111",
+          "40881100",
+          "43082607",
+          "38800253",
+          "38592278",
+          "42382681"
+        ]
+      },
+      "seed_pmids": [
+        "19232111",
+        "40881100",
+        "43082607",
+        "38800253",
+        "38592278",
+        "42382681"
+      ],
+      "lean": {
+        "name": "st_skeletalAndCraniofacialStorageManifestations_frontalBossing",
+        "text": "skeletal and craniofacial storage manifestations raises frontal bossing",
+        "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_frontalBossing)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neurodevelopmentalAndMotorImpairment__gaitAtaxia",
+      "agent": "Neurodevelopmental and motor impairment",
+      "effect": "raises",
+      "target": "Gait ataxia",
+      "checklist": "symptoms",
+      "item_id": "HP:0002066",
+      "placed_by": "is_a: HP:0001251 Ataxia (parent)",
+      "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to gait ataxia (or: Ataxia of gait, Ataxic gait). \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait ataxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41334501",
+          "37791705",
+          "38800253"
+        ]
+      },
+      "seed_pmids": [
+        "41334501",
+        "37791705",
+        "38800253"
+      ],
+      "lean": {
+        "name": "st_neurodevelopmentalAndMotorImpairment_gaitAtaxia",
+        "text": "neurodevelopmental and motor impairment raises gait ataxia",
+        "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_gaitAtaxia)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neurodevelopmentalAndMotorImpairment__limbAtaxia",
+      "agent": "Neurodevelopmental and motor impairment",
+      "effect": "raises",
+      "target": "Limb ataxia",
+      "checklist": "symptoms",
+      "item_id": "HP:0002070",
+      "placed_by": "is_a: HP:0001251 Ataxia (parent)",
+      "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to limb ataxia (or: Appendicular ataxia). \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name limb ataxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_neurodevelopmentalAndMotorImpairment_limbAtaxia",
+        "text": "neurodevelopmental and motor impairment raises limb ataxia",
+        "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_limbAtaxia)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neurodevelopmentalAndMotorImpairment__cerebralCorticalAtrophy",
+      "agent": "Neurodevelopmental and motor impairment",
+      "effect": "raises",
+      "target": "Cerebral cortical atrophy",
+      "checklist": "symptoms",
+      "item_id": "HP:0002120",
+      "placed_by": "anatomy: UBERON:0000956 cerebral cortex",
+      "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to cerebral cortical atrophy (or: Cerebral cortex atrophy, Cortical atrophy). \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral cortical atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41614773",
+          "42553539",
+          "37791705",
+          "42004902"
+        ]
+      },
+      "seed_pmids": [
+        "33317989",
+        "41614773",
+        "42553539",
+        "37791705",
+        "42004902",
+        "20301570",
+        "27814608",
+        "30792122",
+        "31241255"
+      ],
+      "lean": {
+        "name": "st_neurodevelopmentalAndMotorImpairment_cerebralCorticalAtrophy",
+        "text": "neurodevelopmental and motor impairment raises cerebral cortical atrophy",
+        "claim": ".effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_cerebralCorticalAtrophy)"
+      },
+      "need": 1
+    },
+    {
+      "id": "skeletalAndCraniofacialStorageManifestations__enlargedCisternaMagna",
+      "agent": "Skeletal and craniofacial storage manifestations",
+      "effect": "raises",
+      "target": "Enlarged cisterna magna",
+      "checklist": "symptoms",
+      "item_id": "HP:0002280",
+      "placed_by": "is_a: HP:0011842 Abnormal skeletal morphology (parent); anatomy: UBERON:0008788 posterior cranial fossa",
+      "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations lead to enlarged cisterna magna (or: Large cisterna magna). \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name enlarged cisterna magna itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "33317989"
+      ],
+      "lean": {
+        "name": "st_skeletalAndCraniofacialStorageManifestations_enlargedCisternaMagna",
+        "text": "skeletal and craniofacial storage manifestations raises enlarged cisterna magna",
+        "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_enlargedCisternaMagna)"
+      },
+      "need": 1
+    },
+    {
+      "id": "immuneDeficiencyAndRecurrentInfections__recurrentBacterialInfections",
+      "agent": "Immune deficiency and recurrent infections",
+      "effect": "raises",
+      "target": "Recurrent bacterial infections",
+      "checklist": "symptoms",
+      "item_id": "HP:0002718",
+      "placed_by": "is_a: HP:0002719 Recurrent infections (parent)",
+      "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to recurrent bacterial infections (or: Frequent pyogenic infections, Recurrent pyogenic infections, Susceptibility to pyogenic infection). \"Immune deficiency and recurrent infections\" is one DisMech step with two parts; a quote names it if it names either part: immune deficiency (impaired immune function, such as low immunoglobulins or antibody response, impaired phagocytosis or leukocyte function, impaired innate immunity) or recurrent infections. Here the target is itself an infection or immune defect, so the first end must be named as immune deficiency or a named immune defect, not as recurrent infections. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent bacterial infections itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "42634803",
+          "30509400"
+        ]
+      },
+      "seed_pmids": [
+        "42634803",
+        "30509400"
+      ],
+      "lean": {
+        "name": "st_immuneDeficiencyAndRecurrentInfections_recurrentBacterialInfections",
+        "text": "innate immune response lowers recurrent bacterial infections",
+        "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_recurrentBacterialInfections)"
+      },
+      "need": 1
+    },
+    {
+      "id": "skeletalAndCraniofacialStorageManifestations__femoralBowing",
+      "agent": "Skeletal and craniofacial storage manifestations",
+      "effect": "raises",
+      "target": "Femoral bowing",
+      "checklist": "symptoms",
+      "item_id": "HP:0002980",
+      "placed_by": "is_a: HP:0006487 Bowing of the long bones (parent); HP:0011842 Abnormal skeletal morphology (parent); anatomy: UBERON:0000981 femur",
+      "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations lead to femoral bowing (or: Bowed femur, Bowed femura, Bowed femurs). \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name femoral bowing itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_skeletalAndCraniofacialStorageManifestations_femoralBowing",
+        "text": "skeletal and craniofacial storage manifestations raises femoral bowing",
+        "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_femoralBowing)"
+      },
+      "need": 1
+    },
+    {
+      "id": "skeletalAndCraniofacialStorageManifestations__spondylolisthesis",
+      "agent": "Skeletal and craniofacial storage manifestations",
+      "effect": "raises",
+      "target": "Spondylolisthesis",
+      "checklist": "symptoms",
+      "item_id": "HP:0003302",
+      "placed_by": "is_a: HP:0011842 Abnormal skeletal morphology (parent); anatomy: UBERON:0001130 vertebral column",
+      "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations lead to spondylolisthesis (or: Spondylolithesis). \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spondylolisthesis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "37791705",
+          "40989062"
+        ]
+      },
+      "seed_pmids": [
+        "37791705",
+        "40989062"
+      ],
+      "lean": {
+        "name": "st_skeletalAndCraniofacialStorageManifestations_spondylolisthesis",
+        "text": "skeletal and craniofacial storage manifestations raises spondylolisthesis",
+        "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_spondylolisthesis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "skeletalAndCraniofacialStorageManifestations__increasedVertebralHeight",
+      "agent": "Skeletal and craniofacial storage manifestations",
+      "effect": "raises",
+      "target": "Increased vertebral height",
+      "checklist": "symptoms",
+      "item_id": "HP:0004570",
+      "placed_by": "is_a: HP:0011842 Abnormal skeletal morphology (parent); anatomy: UBERON:0002412 vertebra",
+      "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations lead to increased vertebral height (or: Tall vertebral bodies). \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name increased vertebral height itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_skeletalAndCraniofacialStorageManifestations_increasedVertebralHeight",
+        "text": "skeletal and craniofacial storage manifestations raises increased vertebral height",
+        "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_increasedVertebralHeight)"
+      },
+      "need": 1
+    },
+    {
+      "id": "skeletalAndCraniofacialStorageManifestations__flatOcciput",
+      "agent": "Skeletal and craniofacial storage manifestations",
+      "effect": "raises",
+      "target": "Flat occiput",
+      "checklist": "symptoms",
+      "item_id": "HP:0005469",
+      "placed_by": "is_a: HP:0011842 Abnormal skeletal morphology (parent); anatomy: UBERON:0001676 occipital bone",
+      "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations lead to flat occiput (or: Flat posterior cranium, Posterior flattening of the skull). \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name flat occiput itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "37791705"
+        ]
+      },
+      "seed_pmids": [
+        "37791705"
+      ],
+      "lean": {
+        "name": "st_skeletalAndCraniofacialStorageManifestations_flatOcciput",
+        "text": "skeletal and craniofacial storage manifestations raises flat occiput",
+        "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_flatOcciput)"
+      },
+      "need": 1
+    },
+    {
+      "id": "skeletalAndCraniofacialStorageManifestations__thoracolumbarKyphosis",
+      "agent": "Skeletal and craniofacial storage manifestations",
+      "effect": "raises",
+      "target": "Thoracolumbar kyphosis",
+      "checklist": "symptoms",
+      "item_id": "HP:0005619",
+      "placed_by": "is_a: HP:0002808 Kyphosis (parent); HP:0011842 Abnormal skeletal morphology (parent); anatomy: UBERON:0009568 trunk region of vertebral column",
+      "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations lead to thoracolumbar kyphosis (or: Thoracolumbar gibbus, Thoracolumbar gibbus deformity). \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name thoracolumbar kyphosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "42997816",
+          "42597981",
+          "40989062",
+          "42004902"
+        ]
+      },
+      "seed_pmids": [
+        "42997816",
+        "42597981",
+        "40989062",
+        "42004902"
+      ],
+      "lean": {
+        "name": "st_skeletalAndCraniofacialStorageManifestations_thoracolumbarKyphosis",
+        "text": "skeletal and craniofacial storage manifestations raises thoracolumbar kyphosis",
+        "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_thoracolumbarKyphosis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "man2b1LysosomalAlphaMannosidaseDeficiency__decreasedCirculatingAlphaMannosidaseActivity",
+      "agent": "MAN2B1 lysosomal alpha-mannosidase deficiency",
+      "effect": "raises",
+      "target": "Decreased circulating alpha-mannosidase activity",
+      "checklist": "symptoms",
+      "item_id": "HP:0034712",
+      "placed_by": "is_a: HP:0012379 Abnormal circulating enzyme concentration or activity (parent)",
+      "meaning": "In alpha-mannosidosis, MAN2B1 lysosomal alpha-mannosidase deficiency (MAN2B1 mutations, or loss of the lysosomal enzyme in cells) leads to decreased circulating alpha-mannosidase activity (low acid alpha-mannosidase activity measured in blood, plasma, serum or leukocytes). The two ends are not the same thing: the first is the genetic or lysosomal defect, the second the low activity a blood test measures. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased circulating alpha-mannosidase activity itself (low or deficient alpha-mannosidase activity in a blood sample), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_man2b1LysosomalAlphaMannosidaseDeficiency_decreasedCirculatingAlphaMannosidaseActivity",
+        "text": "man2b1 lysosomal alpha-mannosidase deficiency raises decreased circulating alpha-mannosidase activity",
+        "claim": ".effect s_man2b1LysosomalAlphaMannosidaseDeficiency .pos (.phenotype p_decreasedCirculatingAlphaMannosidaseActivity)"
+      },
+      "need": 1
+    }
+  ]
+}

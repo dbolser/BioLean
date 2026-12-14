@@ -1744,6 +1744,59 @@ About 20 subagent calls.
         --lean $M/SymptomStatements.lean --recheck $P/symptoms-opus --rejected $P/symptoms/rejected.tsv
     # same review for steps (steps-opus), then render_joins.py for symptoms and render_step_chains.py as in G3.16a, b
 
+## G3.16d: Parkinson's, Opus rereads the 15 step links G3.16c left
+
+**Steps 21 to 35 of 38 (55.3 to 92.1 percent); symptoms 25 to 27 of 58 (hallucinations, dysphagia). Parkinson's lowest
+share 43.1 to 46.2 percent: genes (18 of 39) are the lowest share again, just below symptoms (27 of 58, 46.6);
+treatments 18 of 27 (66.7) are unchanged.** All 15 zero-paper links reached the 2-paper bar and cover 14 more steps.
+Step 36 (intermediolateral nucleus preganglionic neuron loss) is a separate link, not one of the 15: it still has 0
+sound papers in 47 and feeds deficient norepinephrine release on standing (step 37), already covered, so it moves no
+measure (its own route stays G3.16f).
+
+**The meanings were the gap.** G3.16c reread 13 of the 30 links and left 15 at 0 papers after 24 Haiku-read papers; each
+still carried `skeleton_links.py`'s one-line meaning ("name both and say the first causes the second"). Haiku had
+proposed almost nothing from them. Each of the 15 was rewritten first to name the two ends in the words papers use and
+to say what counts and what does not (the MAPK link names JNK, p38, ERK and serine-129 aggregation; the senescence link
+names p16/p21, lost lamin B1 and the SASP; the LRRK2 link asks for a ROC/COR GTPase-domain variant, not G2019S alone;
+the pharyngeal link names the pharyngeal and laryngeal nerves and muscle).
+
+**Search.** Pending route, subagents only, as G3.16c: Opus wrote the queries (the new meaning is in the prompt, so the
+cache missed) and read the papers for quotes (`--extractor-model opus --keep-earlier`, batch 4), Haiku checked. All 15
+ran at 24 papers; the 5 still short (hallucinations, LRRK2, synaptic, PP2A, pharyngeal) then ran at 48. **Opus rechecked
+every found quote**, not only the Haiku-sound ones (164 quotes found in a paper across the 15 links; 59 Haiku-sound, 91
+Opus-sound, 89 after 2 review rejections), the alpha-mannosidosis rule. The recheck folder is `steps-opus`; `review --recheck` then wrote the marks,
+summary and Lean. One safety filter stopped two Opus subagent batches mid-run (G3.16c saw the same); their calls stayed
+pending and ran in smaller batches.
+
+**What it shows.**
+- **The one-line meaning, not the papers, was the block.** All 15 links had the evidence in Europe PMC all along; a
+  meaning that names the measure and the mechanism is what lets Opus find and keep it. G3.16c predicted this ("Opus
+  reads more out of the same papers") and G3.16d is the larger test: 15 links from 0 to 2+ papers.
+- **Haiku stays the bottleneck.** Nigral senescence: 21 quotes found, Opus kept 14 sound, Haiku 7; calcium: 15 found,
+  Opus 10. The recheck of every found quote (not Haiku-sound only) is where most of the gain is.
+- **Three links carry a sound quote against as well as for** (LRRK2 autophagy, intestinal tight junction, PP2A): all
+  still at the bar (the bar counts supporting papers), but their verdicts are unsupported, not established. The LRRK2
+  and tight-junction dissents come from papers that also support the link; the generator used to keep one quote per
+  paper and dropped them. It now keeps one per paper and polarity, as `Statement.distinctEvidence` counts them (PR 163
+  review). That fix also restores entacapone's dissent (PMID 42730819, `JoinStatements.lean`; established to
+  unsupported) and type 2 diabetes's colesevelam dissent (PMID 38551029; stays unsupported). Parkinson's verdicts: 62
+  established, 47 unsupported, 4 contested; 16 links with a sound quote against.
+- **Review rejection (PR 163).** The Slc10a4 quote (PMID 42380609, conditional deletion of a transporter in serotonergic
+  neurons) does not show raphe neuron loss and is rejected in `steps/rejected.tsv`; the raphe-to-anxiety link keeps 5
+  papers.
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    COMMON="--links ${P}_step_links.json --out $P/steps --checker-model haiku --batch 4 --rejected $P/steps/rejected.tsv \
+        --lean $M/StepStatements.lean --link-workers 6 --keep-earlier --extractor-model opus --searcher-model opus --pending FILE"
+    uv run python scripts/evidence/link_evidence.py run $COMMON --ids <the 15>                      # rounds until 0 pending
+    uv run python scripts/evidence/link_evidence.py run $COMMON --ids <the 5 still short> --max-papers 48
+    # recheck every found quote (the 15 links' rows as --quotes, plus the file's other links unchanged) into steps-opus:
+    uv run python scripts/evidence/link_evidence.py check --links ${P}_step_links.json --quotes QUOTES \
+        --out $P/steps-opus --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links ${P}_step_links.json --out $P/steps \
+        --lean $M/StepStatements.lean --recheck $P/steps-opus --rejected $P/steps/rejected.tsv
+    uv run python scripts/diseases/render_step_chains.py ... --through ${P}_step_links.json ... --out $M/Chains.lean
+
 ## G3.16e: Parkinson's REM, baroreflex and gut chains finished
 
 **Steps 13 to 20 of 38 (34.2 to 52.6 percent); symptoms 17 to 19 of 58 (constipation, abnormal autonomic physiology).
@@ -3306,3 +3359,279 @@ was slow (three agents searching at once), so a round took 10 to 30 minutes.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json \
         BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean
     # joins: as G3.15e with S=achondroplasia, M=Achondroplasia
+
+## G3.15m: achondroplasia, the growth trunk and the Haiku turn-downs
+
+**Achondroplasia's lowest share 12.7 to 22.2 percent (symptoms 8 to 14 of 63); steps 5 to 9 of 11.** Gene 1 of 1 and
+treatment 1 of 1 as before.
+
+- **Opus rechecked all 146 found quotes**, not only the 50 Haiku-sound ones (the alpha-mannosidosis rule): 97 new Opus
+  calls, in the same `opus` folder, so the 50 cached verdicts stand. Opus calls 65 sound: 37 of the 50 Haiku-sound and
+  **28 of the 96 Haiku turn-downs**. Haiku is too strict here as it was too loose elsewhere; a Haiku "no" is not a
+  verdict. The turn-downs alone join conductive hearing loss and depressed nasal bridge, and put a sound quote on
+  impaired ossification to synchondrosis dysplasia, to reduced growth, and on cilium shortening to chondrocyte
+  dysregulation.
+- **One hand rejection** (`rejected.tsv`): reduced growth to disproportionate short stature, PMID 27355317, defines
+  mesomelic short stature (forearm and lower-leg shortening), a different form, and states no cause. PMID 42028063
+  still carries the link; short stature is not on the checklist, so no share moves.
+- **The trunk joins.** Chondrocyte dysregulation to impaired endochondral ossification had 1 quote (not sound). Rerun
+  with an Opus extractor and checker (`run --keep-earlier`, 26 papers): 4 papers sound, among them PMID 42650460
+  ("suppressing chondrocyte proliferation and hypertrophic differentiation and thereby impairing endochondral
+  ossification") and PMID 42098082 (Ptpn11-deficient chondrocytes, mouse). So FGFR3 G380R now chains through
+  signalling, chondrocyte dysregulation and ossification to every symptom below it: steps 1 to 4 join. Step 6
+  (reduced longitudinal growth) still has no chain to a checklist symptom; its only sound symptom link ends at short
+  stature, which the checklist lacks.
+- **Four hand links** from impaired endochondral ossification straight to a symptom, as G3.16e's pontine link: papers
+  name impaired ossification as the cause, one step above DisMech's reduced longitudinal growth. Marked `"hand": true`
+  in the links file; `skeleton_links.py` now keeps such links on a rerun. Seeds are the papers whose quotes Opus had
+  turned down on the growth links; each kept quote names the symptom itself (D5):
+
+| hand link | papers | kept quote (D5: names the symptom) |
+|---|---|---|
+| to rhizomelia | 2 | "rhizomelic limb shortening ... This disproportion reflects impaired endochondral ossification" (42651392); "disruption of endochondral ossification results in ... rhizomelic limb shortening" (42028063) |
+| to limb undergrowth | 3 | the same two, and "limb shortening ... all attributable to defective endochondral ossification" (42232456) |
+| to trident hand | 1 | "trident hand, all attributable to defective endochondral ossification" (42232456) |
+| to brachydactyly | 1 | "Genetic mutations underlie brachydactyly, with distinct phenotypes arising from disruptions in endochondral bone formation or skeletal patterning" (41036481) |
+
+- *Cautions.* All four rest on reviews; 42232456 also blames macrocephaly on defective ossification, so it lists
+  features rather than tracing each. The brachydactyly quote is about brachydactyly in general and hedges ("or
+  skeletal patterning"). The short phalanx symptoms are not joined (no quote names them with a cause).
+- **Bug fixed** (`link_evidence.py`): with `--keep-earlier`, earlier quotes from a seed paper were checked before that
+  paper's full text was loaded, so full-text quotes read "not found" and a settled link searched again. Seed full
+  text now loads first (test `test_kept_full_text_seed_quote_still_settles_a_link`).
+- **Left:** 49 symptoms. 14 are in the model but not joined (macrocephaly, frontal and parietal bossing, thoracolumbar
+  kyphosis, lumbar hyperlordosis, cervical spinal canal stenosis, limited elbow extension, thoracic hypoplasia, short
+  phalanges, joint hypermobility, floppy infant, anteverted nares); 35 have no link.
+
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/achondroplasia_links.json \
+        --quotes data/evidence/achondroplasia/links/marks.tsv --out data/evidence/achondroplasia/opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_links.json \
+        --ids growthPlateChondrocyteDysregulation__impairedEndochondralOssificationAndChondrodysplasia,<the 4 hand ids> \
+        --out data/evidence/achondroplasia/links --searcher-model opus --checker-model opus --keep-earlier \
+        --rejected data/evidence/achondroplasia/rejected.tsv --recheck data/evidence/achondroplasia/opus \
+        --link-workers 2 --pending FILE --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean
+    # then review --recheck and skeleton_chains.py as in G3.15b
+
+## G3.15c: the symptoms the 8 skeletons lack, placed by import (Fabry disease first)
+
+**Fabry disease symptoms 12 to 16 of 67 (17.9 to 23.9 percent), which is its lowest share.** No query was written
+and no new paper searched: the 4 new symptoms come from 39 papers the earlier Fabry search had already quoted.
+
+**The question (rule 4).** A symptom counts only on a chain that ends at it, so it first needs a link from a step.
+DisMech names 200 of the 656 checklist symptoms of the 8 small diseases; the other 456 have no link and no search can
+join them. Can an import write those links? `scripts/diseases/symptom_placement.py measure`
+(`data/diseases/joins/symptom_placement.tsv`, one row per missing term):
+
+| disease | checklist | in the model | missing | placed by HPO is_a | placed by anatomy | either | neither | missing terms with an HPO-cited paper (distinct papers) |
+|---|---|---|---|---|---|---|---|---|
+| Gaucher disease | 147 | 20 | 127 | 14 | 4 | 17 | 110 | 21 (9) |
+| Fabry disease | 67 | 19 | 48 | 10 | 13 | 20 | 28 | 5 (4) |
+| alpha-mannosidosis | 92 | 54 | 38 | 14 | 10 | 16 | 22 | 4 (2) |
+| achondroplasia | 63 | 28 | 35 | 9 | 0 | 9 | 26 | 16 (2) |
+| Rett syndrome | 46 | 13 | 33 | 9 | 0 | 9 | 24 | 8 (4) |
+| adrenoleukodystrophy | 92 | 10 | 82 | 10 | 3 | 11 | 71 | 4 (1) |
+| cystinosis | 92 | 44 | 48 | 21 | 9 | 24 | 24 | 25 (15) |
+| Friedreich ataxia | 57 | 12 | 45 | 11 | 5 | 14 | 31 | 2 (1) |
+| all 8 | 656 | 200 | 456 | 98 | 44 | 120 | 336 | 85 (38) |
+
+- **HPO is_a (98 terms).** The missing term has a parent or a child that a skeleton step already links to: "Nausea"
+  and "Vomiting" under the step DisMech gives "Nausea and vomiting"; "Renal insufficiency" under the three steps that
+  lead to "Chronic kidney disease". The step is the relative's step.
+- **Anatomy (44 terms, 22 of them not placed by is_a).** HPO defines the term (or its nearest defined ancestor) on an
+  UBERON structure, the pattern uPheno shares across species, and that structure is_a or part_of a step's DisMech
+  `locations` term: "Hematuria" (kidney) under the renal storage step, "Hyperkeratosis" (epidermis) under the
+  cutaneous one. It only works where steps carry a location: 10 of Fabry's 18 steps do, 6 of Gaucher's 21, none of
+  achondroplasia's 11.
+- **HPO's cited papers are too few to carry a search.** 85 of the 456 missing terms cite a PubMed id, but only 38
+  distinct papers stand behind them, and 5 of the 8 diseases have 1 to 4 papers; the rest of HPO's references are
+  Orphanet and OMIM records. G3.13 already found that such papers list a disease's features and do not say what
+  causes them (0 of 25 Parkinson's links settled). They are kept as seed papers, since reading them is free.
+- **MONDO holds no symptom.** Each disease's entry gives its gene and the molecular function it disrupts (the root
+  step, already in the skeleton) and nothing between a step and a phenotype.
+- **336 terms (74 percent) have no import route.** For Fabry these are signs outside any step's organ ("Diarrhea",
+  "Fatigue", "Anemia", "Short stature", "Cognitive impairment") or organ signs whose step has no location term
+  ("Myocardial infarction", "Atrioventricular block"). They still need a hand-written step, or a decision on whether
+  the root step may carry them (TODO, Blocked on Dan).
+
+**What is sound under the rules.** An import may say *where* a symptom hangs; it may not say that it is *true*. D5
+forbids inheriting a symptom link's evidence along is_a, in either direction, and nothing here does that: a placed
+link is a new claim (step raises this very term) with no evidence, and it counts only when a quote names the step
+and the symptom itself. So is_a and anatomy are sound as routes to *candidate links*, and unsound as joins. The
+placement also names its source in the links file (`placed_by`), so a reader can see which links a person chose and
+which an ontology did.
+
+**Seed papers without a search.** A placed link's seeds are HPO's cited papers, then up to 6 of the papers the
+disease's earlier searches quoted (any mark) whose title, abstract or open full text names the symptom by its HPO
+label or an exact synonym, those quoted for the placing step's own links first. `link_evidence.py` reads seeds before
+it searches; `--max-papers 0` (new) stops there, so a link costs one extraction call and no query. Its `meaning` words
+the step as the earlier search's hand-written meanings did (a step named for two parts is named by either), then
+D5's line.
+
+**Fabry disease, the first run** (most to gain: 20 of its 48 missing symptoms placed, 30 points of share).
+`symptom_placement.py links fabry_disease` wrote 30 links for the 20 symptoms (a symptom gets one link per placing
+step); 21 links, for 14 symptoms, had a seed paper (39 distinct papers; 4 of them HPO's). One meaning edited by hand:
+myocardial remodeling to ventricular septal hypertrophy must name its first end apart from the septal hypertrophy.
+Pending route, subagents only, three rounds: 24 Opus extraction calls, 22 Haiku checks, then an Opus recheck of all
+22 quotes (every quote was found word for word).
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 1 of 22 | 1 of 21 |
+| Opus sound | 7 of 22 | 7 of 21 |
+| kept after the lead's D5 audit | 5 | 5 (4 symptoms) |
+
+- **Joined (4):** renal insufficiency, twice: podocyte injury as a mechanism of progression to kidney failure, and
+  autophagy defects promoting "progressive renal dysfunction" (both PMID 42415779, a 2026 review); nausea and
+  vomiting, each on "recurrent nausea and vomiting ... are thought to arise from a combination of autonomic
+  neuropathy ..." (PMID 43005614), the sentence that joined abdominal pain in G3.15b; paresthesia, on "small-fiber
+  neuropathy, which presents as pain, paresthesia, ..." (42415779). All four chains run back to alpha-galactosidase A
+  deficiency except autophagy to renal insufficiency, which stands alone.
+- **Turned down by hand (2), both D5** (`symptoms-rejected.tsv`): "Angiokeratomas are elicited by accumulation of
+  undegraded glycosphingolipids" names the parent, not angiokeratoma corporis diffusum; "renal involvement results
+  from progressive glycolipid deposition in podocytes ... causing proteinuria, chronic kidney disease" names renal
+  involvement and a narrower term, not nephropathy. **Beside the share, by inheritance: 1** (angiokeratoma corporis
+  diffusum, through angiokeratoma's own quote).
+- **Haiku alone would have found 1 of the 5.** It turned down hedged causes ("thought to arise from"), "presents as"
+  and "kidney failure" for renal insufficiency (HPO lists "Renal failure" as an exact synonym). An Opus read of
+  every quote is needed here, as in PR 152.
+- **No sound quote (16 of the 21 links read):** 6 had quotes: nephropathy (5), chronic pain (3: "associated with",
+  "linked to"), hyperkeratosis, mitral regurgitation and fibrosis to renal insufficiency (features listed side by
+  side, or a time order), and angiokeratoma corporis diffusum (turned down by hand). 10 had seed papers and no quote
+  at all.
+- **Cautions.** The 5 kept quotes come from 2 papers, both dated 2026. Two hedge ("thought to arise from"). "Presents
+  as" is the weakest causal wording kept. "Progressive renal dysfunction" stands for renal insufficiency by HPO's
+  definition of the term (reduced performance of the kidneys), not by its name. PMID 43005614 is rendered as a human
+  study, as in G3.15b, though the sentence is its background. No person has checked the marks.
+- **Found on the way.** G3.15b marked the same sentence unsound for DisMech's own "Nausea and vomiting" link
+  (`...__nauseaAndVomiting-02`), which the quote names word for word; it was never rechecked by Opus (TODO G3.15r).
+
+**What the route is worth.** 4 symptoms for 68 model calls and no search, against 12 symptoms for the 52-link full
+search of G3.15b. Its ceiling is low: 16 placed symptoms stay unjoined (6 with no paper naming them among the earlier
+ones), and they need the ordinary search on their placed links. 21 of Fabry's 28 unplaced symptoms are also named in
+an earlier quoted paper, so the papers are not what is missing for them: a step is.
+
+    uv run python scripts/diseases/symptom_placement.py measure
+    uv run python scripts/diseases/symptom_placement.py links fabry_disease   # then read every meaning
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/fabry_disease_symptom_links.json \
+        --out data/evidence/fabry_disease/symptoms --searcher-model opus --checker-model haiku --max-papers 0 \
+        --lean BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean --pending FILE
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/fabry_disease_symptom_links.json \
+        --quotes data/evidence/fabry_disease/symptoms/marks.tsv --out data/evidence/fabry_disease/symptoms-opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/fabry_disease_symptom_links.json \
+        --out data/evidence/fabry_disease/symptoms --recheck data/evidence/fabry_disease/symptoms-opus \
+        --rejected data/evidence/fabry_disease/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/fabry_disease_links.json \
+        BioLean/Lib/Diseases/FabryDisease/Statements.lean BioLean/Lib/Diseases/FabryDisease/Chains.lean \
+        data/evidence/fabry_disease_symptom_links.json BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean
+
+## G3.15p: alpha-mannosidosis, placed symptoms read from earlier papers
+
+**Alpha-mannosidosis symptoms 16 to 18 of 92 (17.4 to 19.6 percent), which is its lowest share.** The G3.15c route
+on the second disease: no query, no new paper.
+
+`symptom_placement.py links alpha_mannosidosis` wrote 16 links for 16 symptoms (one placing step each); 10 links had
+a seed paper (23 distinct papers, from the 64 the earlier search had quoted). Meanings edited by hand: the 9 links
+from "Skeletal and craniofacial storage manifestations" now read "lead to"; "MAN2B1 deficiency leads to decreased
+circulating alpha-mannosidase activity" named one thing twice, so it now says the first end is the genetic or
+lysosomal defect and the second the low activity a blood test measures (no seed paper, so not read). Pending route,
+subagents only: 10 Opus extraction calls, 8 Haiku checks, then an Opus recheck of all 8 quotes.
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 2 of 8 | 1 of 10 |
+| Opus sound | 5 of 8 | 2 of 10 |
+| kept after the lead's D5 audit | 5 | 2 (2 symptoms) |
+
+- **Joined (2):** frontal bossing, from the skull's sutures closing late or not at all (PMID 42382681, pycnodysostosis)
+  and from achondroplasia's "disproportionate neurocranium ... giving rise to ... frontal bossing" (43082607);
+  thoracolumbar kyphosis, from "defective growth of the anterosuperior vertebral bodies" (40989062, MPS I) and from
+  "vertebral body hypoplasia, wedging, and anterolisthesis" and storage "within bones, joints ... and growth plates"
+  (42997816, a mucopolysaccharidosis review). Both chains start at the skeletal grouping step (`lit`), as all of
+  this disease's skeletal chains do (G3.15j).
+- **Lead's D5 audit: none turned down.** All 5 Opus-sound quotes name the symptom itself, not kyphosis or a skull
+  shape in general. `symptoms-rejected.tsv` is empty.
+- **Haiku alone would have found 1 of the 2 symptoms** (thoracolumbar kyphosis, 2 quotes). It turned down both frontal
+  bossing quotes (one as irrelevant) and called the review's "sequelae can include" sentence irrelevant. Same result as Fabry: the
+  Opus read of every quote is needed.
+- **No sound quote (8 of the 10 links read):** 2 had quotes. Recurrent bacterial infections (leukocyte adhesion
+  deficiency II: infections and the neutrophil defect side by side, no cause) and spondylolisthesis (a count of
+  patients, no cause). 6 had seed papers and no quote: cerebellar atrophy, generalized hypotonia, gait ataxia,
+  cerebral cortical atrophy, enlarged cisterna magna, flat occiput. 6 had no seed paper: malar flattening, abnormal
+  rib cage morphology, limb ataxia, femoral bowing, increased vertebral height, decreased circulating
+  alpha-mannosidase activity.
+- **Cautions.** None of the 5 kept quotes is about alpha-mannosidosis: they come from pycnodysostosis, achondroplasia
+  and the mucopolysaccharidoses, which the meaning allows ("in this disease or in general"). The achondroplasia
+  sentence lists megalencephaly beside the skull among what gives rise to frontal bossing. No person has checked the
+  marks.
+
+**What the route is worth here.** 2 symptoms for 26 model calls and no search (Fabry: 4 for 68). The neurological
+placements found papers but no causal sentence; the 14 placed symptoms still short need the ordinary search on
+their links (as G3.15q for Fabry).
+
+    uv run python scripts/diseases/symptom_placement.py links alpha_mannosidosis   # then read every meaning
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alpha_mannosidosis_symptom_links.json \
+        --out data/evidence/alpha_mannosidosis/symptoms --searcher-model opus --checker-model haiku --max-papers 0 \
+        --lean BioLean/Lib/Diseases/AlphaMannosidosis/SymptomStatements.lean --pending FILE
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alpha_mannosidosis_symptom_links.json \
+        --quotes data/evidence/alpha_mannosidosis/symptoms/marks.tsv \
+        --out data/evidence/alpha_mannosidosis/symptoms-opus --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alpha_mannosidosis_symptom_links.json \
+        --out data/evidence/alpha_mannosidosis/symptoms --recheck data/evidence/alpha_mannosidosis/symptoms-opus \
+        --rejected data/evidence/alpha_mannosidosis/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/AlphaMannosidosis/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/alpha_mannosidosis_links.json \
+        BioLean/Lib/Diseases/AlphaMannosidosis/Statements.lean BioLean/Lib/Diseases/AlphaMannosidosis/Chains.lean \
+        data/evidence/alpha_mannosidosis_symptom_links.json \
+        BioLean/Lib/Diseases/AlphaMannosidosis/SymptomStatements.lean
+
+## G3.15t: cited papers for the unjoined symptoms of four small diseases
+
+A step-out (TODO rule 4) before G3.15k and G3.15n search symptom by symptom: do the imports already cite papers for
+the unjoined disease-symptom pairs? `scripts/diseases/symptom_seed_papers.py measure` reads two sources for the
+symptoms G3 counts but does not cover:
+
+- **HPO `phenotype.hpoa`** (v2026-12-09, the checklist's `reference` column): a PubMed id cited for this term in this
+  disease. Per pair.
+- **Orphanet product 4** (the G2 import's pinned download, `import_iei.PINS["orpha_pheno"]`): each disorder's HPO
+  terms and the disorder's source papers (mostly GeneReviews and reviews). Cited for the whole set of terms, not per
+  pair, so they are weaker seeds.
+
+| disease | symptoms | unjoined | HPO paper | Orphanet paper | either | distinct papers | unjoined with a link | linked, with a paper not yet read |
+|---|---|---|---|---|---|---|---|---|
+| alpha-mannosidosis | 92 | 74 | 4 | 41 | 43 | 8 | 52 | 41 |
+| achondroplasia | 63 | 49 | 19 | 21 | 36 | 7 | 5 | 5 |
+| Gaucher disease | 147 | 140 | 27 | 89 | 99 | 24 | 10 | 9 |
+| Fabry disease | 67 | 51 | 5 | 39 | 43 | 6 | 22 | 21 |
+
+"Not yet read" means no row in any `marks.tsv` of the disease for that link and paper (a paper read with no quote
+leaves no row, so this overcounts a little). Tables: `data/diseases/joins/symptom_seed_papers.tsv` (one row per
+symptom and source) and `symptom_seed_papers_summary.tsv`.
+
+- **Few papers, many symptoms.** 45 distinct papers in all. One paper often stands for many symptoms: HPO cites
+  16411219 (a case report) for 18 achondroplasia symptoms and 22713811 for 16 Gaucher ones; Orphanet's alpha-mannosidosis
+  source (ORPHA:61) is two papers on Mongolian spots, attached to 22 symptoms they will not mention.
+- **Abstracts only, for most.** `link_evidence.py` reads full text only for open-access papers with a PMCID. None of
+  alpha-mannosidosis's 8 papers has one; achondroplasia has 3 (30606190, 31497119, 31727132), Gaucher 4. The 4
+  GeneReviews chapters (20301570, 20301331, 20301469, 20301446) are read as their abstracts.
+- **Earlier yield.** Of the 15 papers for the two diseases, only 2 were quoted before: 30606190 (achondroplasia review,
+  10 quotes, 2 sound on other links) and 20301570 (alpha-mannosidosis GeneReviews, 2 quotes, none sound).
+- **Achondroplasia's modelled symptoms mostly have no link.** Of the 14 skeleton symptoms not joined (G3.15n), only 5
+  are the target of a DisMech link (limited elbow extension, thoracic hypoplasia, short middle and proximal phalanges,
+  and cervical spinal canal stenosis). Macrocephaly, frontal and parietal bossing, lumbar hyperlordosis, thoracolumbar kyphosis, knee and
+  hip hypermobility, floppy infant and anteverted nares are skeleton entities with no link, so a rerun cannot reach
+  them; and `symptom_placement.py` skips them because they are in the model. They need hand links (as G3.15m's four).
+  31 of achondroplasia's 36 symptoms with a cited paper have no link.
+
+**Wired in.** `symptom_seed_papers.py seed <slug>` appends a disease's unread cited papers to `seed_pmids` of every
+link that targets the symptom, in `<slug>_links.json` and `<slug>_symptom_links.json`; `link_evidence.py run` reads
+seeds before it searches (beyond `--max-papers`), so the reruns need no new flag. Done for alpha-mannosidosis (150
+papers on 43 skeleton links, 8 on 3 placed links) and achondroplasia (26 on 5 links). A rerun of
+`skeleton_links.py` or `symptom_placement.py links` rewrites `seed_pmids`: run `seed` again after one. Gaucher and
+Fabry are not seeded (no rerun planned yet); the same command applies.
+
+    uv run python scripts/diseases/symptom_seed_papers.py measure
+    uv run python scripts/diseases/symptom_seed_papers.py seed alpha_mannosidosis
+    uv run python scripts/diseases/symptom_seed_papers.py seed achondroplasia

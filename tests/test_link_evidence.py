@@ -207,6 +207,20 @@ def test_kappa() -> None:
     assert le.kappa([]) is None
 
 
+def test_lean_keeps_a_papers_sound_dissent() -> None:
+    """One quote per paper and polarity: a paper's sound refutation stays beside its support (PR 163 review)."""
+    def row(pmid: str, mark: str, quote: str) -> dict[str, str]:
+        return {"link": "X1", "pmid": pmid, "year": "2020", "study_type": "cell", "mark": mark, "sound": "yes",
+                "quote": quote}  # fmt: skip
+
+    rows = [row("111", "refutes", "against"), row("111", "supports", "for"), row("111", "supports", "for again"),
+            row("222", "supports", "other")]  # fmt: skip
+    lean = le.lean_statements([LINK], rows, {"imports": ["BioLean"]}, "marks.tsv")
+    assert lean.count("pmid := 111") == 2 and lean.count("pmid := 222") == 1
+    assert lean.index('note := "for"') < lean.index('note := "against"') < lean.index("pmid := 222")
+    assert "for again" not in lean
+
+
 def test_links_file_is_valid() -> None:
     links, cfg = le.load_links(ROOT / "data/evidence/parkinsons_links.json")
     known = {r["link"] for r in le.read_tsv(ROOT / "data/stress/12/chain/marks.tsv")}
@@ -328,6 +342,32 @@ def test_kept_seed_quotes_still_settle_a_link(tmp_path: pathlib.Path) -> None:
     assert [r["id"] for r in le.read_tsv(tmp_path / "out" / "marks.tsv")] == ["X1-01", "X1-02"]
 
 
+def test_kept_full_text_seed_quote_still_settles_a_link(tmp_path: pathlib.Path) -> None:
+    """`--keep-earlier`: a kept quote from a seed paper's full text is found again, so it still settles the link
+    (G3.15m: the seed's full text was loaded only after the kept quotes were checked, so they read "not found")."""
+    quote = "In the knockout neurons, lysosome failure raised synuclein aggregation threefold"
+
+    def first(system: str, prompt: str) -> dict:
+        assert system != le.QUERY_SYSTEM
+        return {"quotes": [{"pmid": "111", "quote": quote, "stance": "support"}]}
+
+    def again(system: str, prompt: str) -> dict:
+        if system == le.QUERY_SYSTEM:
+            raise AssertionError("a link its kept full-text seed quote settles is not searched")
+        return {"quotes": []}
+
+    links, epmc = _seeded_links(tmp_path, ["111"]), le.EuropePMC(le.Cache(tmp_path / "cache"), FakeWeb())
+    data = json.loads(links.read_text())
+    data["links"][0]["need"] = 1
+    links.write_text(json.dumps(data))
+    c = FakeModel("checker", checker_answer)
+    le.cmd_run(args(tmp_path, links), FakeModel("searcher", first), c, epmc)
+    summary = le.cmd_run(args(tmp_path, links, keep_earlier=True), FakeModel("searcher", again), c, epmc,
+                         FakeModel("extractor", again))  # fmt: skip
+    assert summary["links"][0]["settled_by_seeds"] is True
+    assert [r["found_in"] for r in le.read_tsv(tmp_path / "out" / "marks.tsv")] == ["full text"]
+
+
 def test_seed_papers_short_of_the_bar_fall_back_to_the_search(tmp_path: pathlib.Path) -> None:
     """One sound seed paper: the search runs, skips the seed paper, and ids continue across both."""
     web = FakeWeb()
@@ -342,6 +382,18 @@ def test_seed_papers_short_of_the_bar_fall_back_to_the_search(tmp_path: pathlib.
     assert len({(r["pmid"], r["quote"]) for r in rows}) == len(rows)  # seed quotes are not proposed twice
     assert {r["pmid"] for r in rows} == {"111", "222"}
     assert link["papers_read"] == 2
+
+
+def test_max_papers_zero_reads_the_seeds_and_never_searches(tmp_path: pathlib.Path) -> None:
+    """G3.15c: one sound seed paper leaves the link short, but `--max-papers 0` writes no query."""
+    web = FakeWeb()
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    summary = le.cmd_run(args(tmp_path, _seeded_links(tmp_path, ["111"]), max_papers=0), s, c,
+                         le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    link = summary["links"][0]
+    assert link["settled_by_seeds"] is False and link["papers_read"] == 1
+    assert all(system != le.QUERY_SYSTEM for system, _ in s.calls)
+    assert {r["pmid"] for r in le.read_tsv(tmp_path / "out" / "marks.tsv")} == {"111"}
 
 
 def test_a_rejection_counts_before_the_seed_decision(tmp_path: pathlib.Path) -> None:

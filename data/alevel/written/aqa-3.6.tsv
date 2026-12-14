@@ -440,6 +440,7 @@ aqa-3.6.1.3-2.f62	3.6.1.3-2	.rel #cap @cv_centre @sns_output	The cardiovascular 
 aqa-3.6.1.3-2.f63	3.6.1.3-2	.effect @baro_impulse_freq .neg (.phenotype @sns_impulse_freq)	Fewer impulses from pressure receptors lead the medulla to send more sympathetic impulses
 aqa-3.6.2.1-1.f1	3.6.2.1-1	.rel #cap @motor_neuron @nerve_impulse_transmission	A motor neurone conducts nerve impulses
 aqa-3.6.2.1-1.f2	3.6.2.1-1	.quant .most (.rel #tostart (@nerve_impulse_transmission.inCtx { cellType := @motor_neuron }) @cns)	Impulses in a motor neurone usually start from the central nervous system (autonomic ones can start in a ganglion)
+aqa-3.6.2.1-1.f46	3.6.2.1-1	.rel #tostart (@nerve_impulse_transmission.inCtx { cellType := @somatic_motor_neuron }) @cns	Impulses in a somatic motor neurone start from the central nervous system
 aqa-3.6.2.1-1.f3	3.6.2.1-1	.rel #toend (@nerve_impulse_transmission.inCtx { cellType := @motor_neuron }) @effector	Impulses in a motor neurone go to an effector
 aqa-3.6.2.1-1.f4	3.6.2.1-1	.rel #isa @skeletal_muscle @effector	A muscle is an effector
 aqa-3.6.2.1-1.f5	3.6.2.1-1	.rel #isa @gland @effector	A gland is an effector
