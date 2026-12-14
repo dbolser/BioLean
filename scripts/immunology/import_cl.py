@@ -109,6 +109,7 @@ ASCTB = ROOT / 'data' / 'immunology' / 'asctb_markers.tsv'
 ASCTB_REFS = ROOT / 'data' / 'immunology' / 'asctb_refs.tsv'
 QUOTES = ROOT / 'data' / 'immunology' / 'cell_quotes.tsv'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
+MARKER_CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_marker_candidates.tsv'  # G2.18a: (cell, PR or HGNC) by hand
 EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search'
 IDCONV = 'https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/'
 OUT_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
@@ -395,16 +396,104 @@ def candidate_functions():
         return {(r['cell'], r['go_id']) for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')}
 
 
+MARKER_REL = 'RO:0002292'  # G2.18a: a candidate marker is stated as `cell expresses marker`, surface or not
+HUMAN_GENE = re.compile(r'translation product of the human (\S+) gene')
+
+
+def marker_gene(curie, terms, symbol=''):
+    """The human gene symbol a marker stands for: an HGNC id's symbol (given), or the gene a PR term's definition
+    names, through its PR is_a parents for a species-specific form (PR:P16871 is_a PR:000001869, IL7R)."""
+    if curie.startswith('HGNC:'): return symbol.upper()
+    seen, todo = set(), [curie]
+    while todo:
+        t = todo.pop()
+        if t in seen or t not in terms: continue
+        seen.add(t)
+        for tag, val in terms[t].get('lines', []):
+            if tag == 'def' and (m := HUMAN_GENE.search(val)): return m[1].upper()
+            if tag == 'is_a' and val.startswith('PR:'): todo.append(val.split()[0])
+    return curie
+
+
+def marker_names(curie, terms, symbol=''):
+    """Words by which a definition may name a marker: its gene symbol, and the label and exact synonyms (CD123) of its
+    PR term and the PR terms above it (a species form's generic term)."""
+    names, seen, todo = {marker_gene(curie, terms, symbol), symbol}, set(), [curie]
+    while todo:
+        t = todo.pop()
+        if t in seen or t not in terms: continue
+        seen.add(t)
+        names.add(terms[t]['name'])
+        for tag, val in terms[t].get('lines', []):
+            if tag == 'synonym' and (m := re.fullmatch(r'"((?:[^"\\]|\\.)*)" EXACT.*', val)): names.add(m[1])
+            if tag == 'is_a' and val.startswith('PR:'): todo.append(val.split()[0])
+    return {n for n in names if n}
+
+
+def candidate_marker_rows(path=MARKER_CANDIDATES):
+    if not path.exists(): return []
+    with open(path, newline='', encoding='utf-8') as f:
+        return list(csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'))
+
+
+def candidate_markers(terms, hub, rows=None):
+    """{(cell, marker): (kind, label)} pinned by hand as candidate markers of cells with none (task G2.18a): a PR
+    protein in cl.obo or an HGNC gene. Each row must be for a cell with no CL marker axiom and no HuBMAP row, and
+    (Dan's D9) must not be a marker of the cell's CL is_a parent or child, by gene, whether from CL, HuBMAP or another
+    candidate row, unless the cell's own CL definition names it (plasmacytoid dendritic cell: "CD123-positive"): then
+    it is CL's statement about the cell, not one borrowed from its kin."""
+    rows = candidate_marker_rows() if rows is None else rows
+    if not rows: return {}
+    parents = collections.defaultdict(set)
+    children = collections.defaultdict(set)
+    for k, st in terms.items():
+        for tag, val in st.get('lines', []):
+            if k.startswith('CL:') and tag == 'is_a':
+                parents[k].add(val.split()[0]); children[val.split()[0]].add(k)
+    cand_genes = collections.defaultdict(set)
+    for r in rows: cand_genes[r['cell']].add(marker_gene(r['marker'], terms, r['marker_label']))
+
+    def genes(k):
+        """Genes of every marker the cell has: CL axioms (present or absent), HuBMAP rows, candidate rows."""
+        out = {marker_gene(o, terms) for r, o, _ in axioms(k, terms) if r in RELS and RELS[r][0] == 'markers'}
+        out |= {marker_gene(g, terms, sym) for g, (sym, _) in hub.get(k, {}).items()}
+        return out | cand_genes[k]
+    out = {}
+    for r in rows:
+        c, m = r['cell'], r['marker']
+        where = f'{MARKER_CANDIDATES.name}: {c} {m}'
+        if c not in terms or terms[c]['name'] != r['label']: sys.exit(f'{where}: CL names the cell {terms.get(c, {}).get("name")!r}')
+        if any(rr in RELS and RELS[rr][0] == 'markers' for rr, _, _ in axioms(c, terms)) or c in hub:
+            sys.exit(f'{where}: the cell has a CL or HuBMAP marker; candidates are for cells with none')
+        if m.startswith('PR:'):
+            if m not in terms or terms[m].get('obsolete'): sys.exit(f'{where}: not a live PR term in cl.obo')
+            kind, lab = 'protein', terms[m]['name']
+        elif re.fullmatch(r'HGNC:\d+', m) and r['marker_label']:
+            kind, lab = 'gene', r['marker_label']
+        else: sys.exit(f'{where}: a marker is a PR protein, or an HGNC gene with its symbol as marker_label')
+        g = marker_gene(m, terms, r['marker_label'])
+        if g != r['marker_label'].upper(): sys.exit(f'{where}: its gene is {g}, not {r["marker_label"]}')
+        kin = sorted(k for k in parents[c] | children[c] if g in genes(k))
+        if kin:
+            text = next((val for tag, val in terms[c].get('lines', []) if tag == 'def'), '')
+            if not any(re.search(rf'(?<!\w){re.escape(n)}(?!\w)', text) for n in marker_names(m, terms, r['marker_label'])):
+                sys.exit(f'{where}: {g} is a marker of its parent or child {", ".join(kin)} and the cell\'s own CL '
+                         'definition does not name it (D9)')
+        out[(c, m)] = (kind, lab)
+    return out
+
+
 def quote_rows():
     if not QUOTES.exists(): return []
     with open(QUOTES, newline='', encoding='utf-8') as f:
         return list(csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'))
 
 
-def cell_quotes(cells, facts):
+def cell_quotes(cells, facts, cand_markers=()):
     """({cell: {(group, rel, object, mouse): [(pmid, quote, species)]}}, rows left out by species) from QUOTES
     (task G2.16b). Each row must restate one of the cell's own CL axioms, or be a candidate function (G2.17h:
-    `capable_of` a GO process pinned in CANDIDATES)."""
+    `capable_of` a GO process pinned in CANDIDATES) or a candidate marker (G2.18a: `expresses` a marker of
+    `cand_markers`, from `candidate_markers`)."""
     if not QUOTES.exists(): return {}, collections.Counter()
     cand = candidate_functions()
     out, left = collections.defaultdict(lambda: collections.defaultdict(list)), collections.Counter()
@@ -412,7 +501,8 @@ def cell_quotes(cells, facts):
         c = r['cell']
         if c not in cells: sys.exit(f'{QUOTES.name}: {c} is not a G2 cell')
         group = {'is_a': 'lineage', 'marker': 'markers', 'function': 'functions'}[r['statement']]
-        candidate = group == 'functions' and r['rel'] == 'RO:0002215' and (c, r['object']) in cand
+        candidate = (group == 'functions' and r['rel'] == 'RO:0002215' and (c, r['object']) in cand
+                     or group == 'markers' and r['rel'] == MARKER_REL and (c, r['object']) in cand_markers)
         if not candidate and not any(x[0] == r['rel'] and x[1] == r['object'] and not x[4] for x in facts[c][group]):
             sys.exit(f'{QUOTES.name}: {c} {r["rel"]} {r["object"]} is neither a CL axiom of the cell nor a candidate')
         if r['species'] not in QUOTE_SPECIES: left[r['species']] += 1; continue
@@ -470,6 +560,11 @@ def build(path, check=False, deftext=True):
         for g, (sym, _) in d.items():
             entities[g] = 'gene'
             if g not in terms: terms[g] = {'name': sym, 'lines': []}
+    cmk = candidate_markers(terms, hub)
+    for r in quote_rows():  # G2.18a: a quoted candidate marker's object is not a CL object either
+        if r['statement'] == 'marker' and (key := (r['cell'], r['object'])) in cmk:
+            entities[r['object']] = cmk[key][0]
+            if r['object'] not in terms: terms[r['object']] = {'name': cmk[key][1], 'lines': []}
     camfn, camlab = import_gocam.cell_functions(check)
     camfn = {c: d for c, d in camfn.items() if c in facts}
     for d in camfn.values():
@@ -887,7 +982,8 @@ carry the papers the table's row cites, not the definition's. {counts["hubmap"]}
 CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
-with no definition paper whose quote Haiku found and Opus rechecked: {counts["quoted"]} cells have one.
+with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: {counts["quoted"]} cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
@@ -1029,10 +1125,16 @@ def main():
     sha = bl.sha256(path)
     (terms, cells, facts, entities, left_out, papers, gofn, go_left, camfn, by_ref, pmid_of, mousefn, mouse_left, deffn,
      srchfn, ldfn, ld_left, hub) = build(path, check)
-    quotes, q_left = cell_quotes(set(cells), facts)
+    cmk = candidate_markers(terms, hub)
+    quotes, q_left = cell_quotes(set(cells), facts, cmk)
     has = {g: {c for c in cells if facts[c][g]} for g in GROUPS}
     cl_mark = set(has['markers'])
     has['markers'] |= hub.keys()
+    # G2.18a: a candidate marker counts only with a checked quote, so a cell's marker may come from a quote alone
+    q_mk = {c for c, d in quotes.items() if any(g == 'markers' and (c, o) in cmk for g, _, o, _ in d)}
+    q_mk_h = {c for c, d in quotes.items() if any(g == 'markers' and (c, o) in cmk and not m for g, _, o, m in d)}
+    has['markers'] |= q_mk
+    marker_route = cl_mark | hub.keys() | {c for c, _ in cmk}
     cl_fn = set(has['functions'])
     before = {c for c in cells if papers[c] and facts[c]['markers'] and not facts[c]['functions'] and c not in gofn}
     q_fn = {c for c, d in quotes.items() if any(g == 'functions' for g, *_ in d)}  # G2.17h's candidates; else CL's
@@ -1057,9 +1159,11 @@ def main():
         statement of the cell; HuBMAP's cite markers, GO's, the definition text's and the searched functions, the quotes their own."""
         extra = ldfn.keys() if ld else set()
         qq = (lambda g, h: quoted(g, h)) if q else (lambda g, h: set())
-        all3 = has['lineage'] & has['markers'] & (cl_fn | gofn.keys() | camfn.keys() | mousefn.keys() | deffn.keys()
+        mk = cl_mark | hub.keys() | (q_mk if q else set())
+        mk_h = cl_mark | hub.keys() | (q_mk_h if q else set())
+        all3 = has['lineage'] & mk & (cl_fn | gofn.keys() | camfn.keys() | mousefn.keys() | deffn.keys()
                                                   | srchfn.keys() | extra | (q_fn if q else set()))
-        no_mouse = has['lineage'] & has['markers'] & (cl_fn | gofn.keys() | camfn.keys() | def_human | extra
+        no_mouse = has['lineage'] & mk_h & (cl_fn | gofn.keys() | camfn.keys() | def_human | extra
                                                       | (q_fn_h if q else set()))
         # a cell's CL and GO-CAM functions carry a paper only through its definition (GO-CAM items may cite only a GO_REF)
         base_fn = {c for c in cl_fn | camfn.keys() if papers[c]} | gofn.keys() | cam_paper | extra
@@ -1175,6 +1279,12 @@ def main():
     still = [c for c in no_def if c not in shared]
     print(f'  with all three, no definition paper and still not in the share: {len(still)} (' +
           ', '.join(terms[c]['name'] for c in still) + ')')
+    q_cm = sum(1 for c, d in quotes.items() for g, _, o, _ in d if g == 'markers' and (c, o) in cmk)
+    print(f'Candidate markers pinned by hand (G2.18a): {len(cmk)} on {len({c for c, _ in cmk})} cells with no CL or '
+          f'HuBMAP marker; {q_cm} with a checked quote, on {len(q_mk)} cells ({len(q_mk_h)} on human or unstated cells)')
+    print(f'  cells with a marker route (a CL marker axiom, a HuBMAP row or a candidate): {len(marker_route)} of {n}; '
+          f'with lineage too, the cells share\'s ceiling: {len(marker_route & has["lineage"])} of {n}, '
+          f'{pct(len(marker_route & has["lineage"]))}')
     print(f'G2 cells share (lineage, markers and functions, each with a paper id): {counts["all_paper"]} of {n}, '
           f'{pct(counts["all_paper"])}; without mouse evidence {counts["all_paper_no_mouse"]}; the papers are not yet '
           'checked against the statements (G2.7)')

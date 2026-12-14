@@ -57,6 +57,20 @@ and `pin` reads that round too. import_cl.py accepts a quoted function that is a
       --quotes data/evidence/immune_cells-functions/sound.tsv --out data/evidence/immune_cells-functions-opus \\
       --checker-model opus --pending P
 
+Candidate markers (task G2.18a). 197 cells have no CL marker axiom and no HuBMAP row, so no quote could give them a
+marker (docs/g2-cells-route.md). data/immunology/cell_marker_candidates.tsv pins, by hand, candidate markers for them
+(a PR protein or an HGNC gene) from the CL definition's text or a paper, never a parent's or child's marker
+(Dan's D9; import_cl.candidate_markers refuses one). `marker-candidates` writes one `marker` statement per cell whose
+objects are those markers (`expresses`), seeded with the rows' papers, then the cell's definition and comment papers;
+they run as the first round, into data/evidence/immune_cells-markers, and `pin` reads that round too:
+  uv run python scripts/immunology/cell_quotes.py marker-candidates  # write data/immunology/cell_marker_candidate_links.json
+  uv run python scripts/evidence/link_evidence.py run --links data/immunology/cell_marker_candidate_links.json \\
+      --out data/evidence/immune_cells-markers --searcher-model haiku --checker-model haiku --link-workers 6 --pending P
+  uv run python scripts/immunology/cell_quotes.py sound --round g2.18a
+  uv run python scripts/evidence/link_evidence.py check --links data/immunology/cell_marker_candidate_links.json \\
+      --quotes data/evidence/immune_cells-markers/sound.tsv --out data/evidence/immune_cells-markers-opus \\
+      --checker-model opus --pending P
+
 Lineage by phrase search (task G2.16f). Two review rounds found no sound is_a quote for 11 cells: open queries return
 papers that use the cell's name, not ones that define it. data/immunology/cell_lineage_seeds.tsv pins, by hand, papers
 whose full text holds a definition-style sentence naming the cell and its CL parent ("Tregs are a subset of mature T
@@ -87,10 +101,12 @@ EVIDENCE = ROOT / 'data' / 'evidence'
 ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cells-reviews',
           'g2.17h': EVIDENCE / 'immune_cells-functions',
           'g2.17h-reviews': EVIDENCE / 'immune_cells-functions-reviews',
-          'g2.16f': EVIDENCE / 'immune_cells-lineage'}  # Opus: the dir + '-opus'
+          'g2.16f': EVIDENCE / 'immune_cells-lineage',
+          'g2.18a': EVIDENCE / 'immune_cells-markers'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
 CANDIDATE_REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_review_links.json'
+MARKER_CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_marker_candidate_links.json'  # G2.18a
 REVIEW_FILTER = 'PUB_TYPE:review'
 LINEAGE_SEEDS = ROOT / 'data' / 'immunology' / 'cell_lineage_seeds.tsv'  # G2.16f: (cell, pmid, sentence) by hand
 LINEAGE_LINKS = ROOT / 'data' / 'immunology' / 'cell_lineage_links.json'
@@ -228,6 +244,40 @@ def cmd_candidates(check):
           f'{sum(len(k["seed_pmids"]) for k in links)} seed papers')
 
 
+def marker_candidate_statements(terms, hub):
+    """One `marker` statement per cell of import_cl.MARKER_CANDIDATES (G2.18a): its objects the cell's candidate
+    markers (`expresses`), its seeds the rows' papers, then the cell's definition and comment papers, at most SEEDS."""
+    cmk = ic.candidate_markers(terms, hub)  # exits on a row D9 or the file's rules refuse
+    by = collections.defaultdict(list)
+    for r in ic.candidate_marker_rows(): by[r['cell']].append(r)
+    links = []
+    for c, rows in by.items():
+        syn = synonyms(terms[c])
+        meaning = definition(terms[c]) + (f' Also called: {"; ".join(syn)}.' if syn else '')
+        own = [p for r in rows for p in (r['seed_pmids'] or '').split('|') if p]
+        kin = [str(p) for p in ic.def_refs(terms[c]) if isinstance(p, int)] + [str(p) for p in comment_pmids(terms[c])]
+        objs = {(label(r['marker'], terms) if r['marker'] in terms else r['marker_label']): r['marker'] for r in rows}
+        assert all((c, m) in cmk for m in objs.values())
+        links.append({'id': f'{c.replace(":", "_")}-marker', 'kind': 'cell', 'agent': terms[c]['name'],
+                      'effect': 'marker', 'targets': list(objs), 'need': 1, 'meaning': meaning,
+                      'seed_pmids': list(dict.fromkeys(own + kin))[:SEEDS], 'cell': c,
+                      'objects': {t: {'rel': ic.MARKER_REL, 'curie': m} for t, m in objs.items()}})
+    return links
+
+
+def cmd_marker_candidates(check):
+    built = ic.build(ic.fetch(check=check), check)
+    links = marker_candidate_statements(built[0], built[17])
+    text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'links': links}, indent=1, ensure_ascii=False) + '\n'
+    if check:
+        if not MARKER_CANDIDATE_LINKS.exists() or MARKER_CANDIDATE_LINKS.read_text(encoding='utf-8') != text:
+            sys.exit(f'stale: {MARKER_CANDIDATE_LINKS}; rerun `marker-candidates`')
+    else:
+        MARKER_CANDIDATE_LINKS.write_text(text, encoding='utf-8')
+    print(f'{len(links)} marker statements on candidate markers, {sum(len(k["targets"]) for k in links)} objects, '
+          f'{sum(len(k["seed_pmids"]) for k in links)} seed papers')
+
+
 def cmd_links(check):
     built = ic.build(ic.fetch(check=check), check)
     links = statements(built)
@@ -300,7 +350,8 @@ def cmd_lineage(check):
     sentences were found by phrase search of Europe PMC full texts (definition-style sentences that name the cell
     and its parent). Same ids as the first round, so `pin` reads them as it reads the reviews round."""
     links = json.loads(LINKS.read_text(encoding='utf-8'))['links']
-    every = links + json.loads(CANDIDATE_LINKS.read_text(encoding='utf-8'))['links']
+    every = links + [k for f in (CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS) if f.exists()
+                     for k in json.loads(f.read_text(encoding='utf-8'))['links']]
     seeds = collections.defaultdict(list)
     for r in read_tsv(LINEAGE_SEEDS): seeds[r['cell']].append(r['pmid'])
     have = set()  # confirmed by an earlier round (not this one, so the file does not change once it has run)
@@ -352,7 +403,10 @@ def confirmed(links, haiku, opus, rejected=()):
 
 
 def cmd_pin():
-    links = [k for f in (LINKS, CANDIDATE_LINKS) if f.exists() for k in json.loads(f.read_text(encoding='utf-8'))['links']]
+    links = [k for f in (LINKS, CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS) if f.exists()
+             for k in json.loads(f.read_text(encoding='utf-8'))['links']]
+    ids = collections.Counter(k['id'] for k in links)
+    if dup := [i for i, n in ids.items() if n > 1]: sys.exit(f'one id in two links files: {dup}')
     rejected = rejected_pairs()
     rows, seen = [], set()
     for d in ROUNDS.values():  # a review round's statements are first-round statements under the same ids
@@ -364,7 +418,7 @@ def cmd_pin():
     order = {k['id']: i for i, k in enumerate(links)}
     rows.sort(key=lambda x: (order[f'{x["cell"].replace(":", "_")}-{x["statement"].replace("_", "")}'], x['object'], int(x['pmid'])))
     with open(QUOTES, 'w', newline='', encoding='utf-8') as f:
-        f.write('# G2.16b, G2.16d and G2.17h quotes Haiku and Opus both marked sound (scripts/immunology/cell_quotes.py pin); '
+        f.write('# G2.16b, G2.16d, G2.17h and G2.18a quotes Haiku and Opus both marked sound (scripts/immunology/cell_quotes.py pin); '
                 'species is that of the cells the quote is about\n')
         w = csv.DictWriter(f, fieldnames=QUOTE_COLUMNS, delimiter='\t', lineterminator='\n')
         w.writeheader()
@@ -376,12 +430,14 @@ def cmd_pin():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('cmd', choices=['links', 'reviews', 'candidates', 'candidate-reviews', 'lineage', 'sound', 'pin'])
+    ap.add_argument('cmd', choices=['links', 'reviews', 'candidates', 'candidate-reviews', 'marker-candidates', 'lineage',
+                                    'sound', 'pin'])
     ap.add_argument('--check', action='store_true', help='links, reviews, candidates: fail if the committed links file is stale (offline)')
     ap.add_argument('--round', choices=list(ROUNDS), default='g2.16b', help='sound: which round\'s Haiku marks')
     a = ap.parse_args()
     {'links': lambda: cmd_links(a.check), 'reviews': lambda: cmd_reviews(a.check),
      'candidates': lambda: cmd_candidates(a.check), 'candidate-reviews': lambda: cmd_candidate_reviews(a.check),
+     'marker-candidates': lambda: cmd_marker_candidates(a.check),
      'lineage': lambda: cmd_lineage(a.check),
      'sound': lambda: cmd_sound(a.round), 'pin': cmd_pin}[a.cmd]()
 

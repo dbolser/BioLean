@@ -21,7 +21,7 @@ def has_function(r):
 
 
 def has_marker(r):
-    return int(r['markers']) > 0 or int(r['hubmap_markers']) > 0
+    return int(r['markers']) > 0 or int(r['hubmap_markers']) > 0 or int(r['quoted_markers']) > 0  # G2.18a candidates
 
 
 def tsv(name):
@@ -301,8 +301,11 @@ def test_checked_quotes():
     # G2.17h: a cell with a definition paper is quoted only for a candidate function pinned by hand
     with open(DATA / 'cell_function_candidates.tsv', newline='', encoding='utf-8') as f:
         cand = {(r['cell'], r['go_id']) for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')}
+    # G2.18a: or for a candidate marker pinned by hand
+    with open(DATA / 'cell_marker_candidates.tsv', newline='', encoding='utf-8') as f:
+        cmk = {(r['cell'], r['marker']) for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')}
     assert all(not stated[r['cell']]['def_pmids'] or (r['statement'] == 'function' and (r['cell'], r['object']) in cand)
-               for r in kept)
+               or (r['statement'] == 'marker' and (r['cell'], r['object']) in cmk) for r in kept)
     used = set(re.findall(r'^def cell_(CL_\d{7}) : Cell := Cell\.quote quoted_(CL_\d{7}) <\|', lean, re.M))
     assert {a for a, b in used if a == b} == {c.replace(':', '_') for c in cells} and all(a == b for a, b in used)
     for r in kept:
@@ -358,5 +361,78 @@ def test_cell_quote_links_are_current():
     subprocess.run([sys.executable, str(QUOTES), 'links', '--check'], check=True, capture_output=True)
     subprocess.run([sys.executable, str(QUOTES), 'reviews', '--check'], check=True, capture_output=True)
     subprocess.run([sys.executable, str(QUOTES), 'lineage', '--check'], check=True, capture_output=True)
+    subprocess.run([sys.executable, str(QUOTES), 'marker-candidates', '--check'], check=True, capture_output=True)
     links = json.loads((DATA / 'cell_quote_links.json').read_text())['links']
     assert all(p.isdigit() for k in links for p in k['seed_pmids'])  # seeds are PMIDs, nothing else
+
+
+def _toy_terms():
+    """A parent, a cell and its child, with PR markers whose definitions name their human genes (G2.18a)."""
+    def t(name, *lines): return {'name': name, 'lines': list(lines)}
+    return {
+        'CL:1': t('parent cell', ('relationship', 'RO:0002104 PR:1')),
+        'CL:2': t('made-up cell', ('is_a', 'CL:1'), ('def', '"A cell that is CD123-positive." [PMID:1]')),
+        'CL:3': t('child cell', ('is_a', 'CL:2'), ('relationship', 'RO:0002104 PR:2')),
+        'PR:1': t('protein one', ('def', '"A translation product of the human ONE gene." []')),
+        'PR:2': t('interleukin-3 receptor', ('def', '"A translation product of the human IL3RA gene." []'),
+                  ('synonym', '"CD123" EXACT []')),
+        'PR:22': t('interleukin-3 receptor (human)', ('is_a', 'PR:2 ! interleukin-3 receptor')),
+        'PR:3': t('protein three', ('def', '"A translation product of the human THREE gene." []')),
+    }
+
+
+def _row(marker, symbol, cell='CL:2', label='made-up cell'):
+    return {'cell': cell, 'label': label, 'marker': marker, 'marker_label': symbol, 'source': 's', 'seed_pmids': ''}
+
+
+def test_candidate_markers_d9():
+    """G2.18a, D9: a candidate marker may not be a marker of the cell's CL parent or child (by gene, so an HGNC id or
+    a species-specific PR form of a kin's PR marker counts too), unless the cell's own CL definition names it."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import import_cl as ic
+    terms = _toy_terms()
+    assert ic.marker_gene('PR:22', terms) == 'IL3RA'  # through its PR parent
+    assert ic.candidate_markers(terms, {}, [_row('PR:3', 'THREE'), _row('HGNC:9', 'NINE')]) == {
+        ('CL:2', 'PR:3'): ('protein', 'protein three'), ('CL:2', 'HGNC:9'): ('gene', 'NINE')}
+    for bad in (_row('PR:1', 'ONE'), _row('HGNC:5', 'ONE')):  # the parent's marker, as PR or as its gene
+        with pytest.raises(SystemExit, match='D9'): ic.candidate_markers(terms, {}, [bad])
+    with pytest.raises(SystemExit, match='D9'):  # a HuBMAP marker of the child, too
+        ic.candidate_markers(terms | {'CL:3': {'name': 'child cell', 'lines': [('is_a', 'CL:2')]}},
+                             {'CL:3': {'HGNC:7': ('THREE', [])}}, [_row('PR:3', 'THREE')])
+    # the child's CD123, but the cell's own definition says "CD123-positive": CL's statement, not a stand-in
+    assert ('CL:2', 'PR:22') in ic.candidate_markers(terms, {}, [_row('PR:22', 'IL3RA')])
+    no_def = terms | {'CL:2': {'name': 'made-up cell', 'lines': [('is_a', 'CL:1')]}}
+    with pytest.raises(SystemExit, match='D9'): ic.candidate_markers(no_def, {}, [_row('PR:2', 'IL3RA')])
+    with pytest.raises(SystemExit, match='CL or HuBMAP marker'):  # candidates are for cells with no marker
+        ic.candidate_markers(terms, {'CL:2': {'HGNC:7': ('X', [])}}, [_row('PR:3', 'THREE')])
+    with pytest.raises(SystemExit, match='not THREE'): ic.candidate_markers(terms, {}, [_row('PR:1', 'THREE')])
+
+
+def test_candidate_marker_quotes_need_a_pinned_candidate():
+    """G2.18a: a quoted `expresses` marker the cell has no CL axiom for is accepted only when it is a pinned candidate."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import import_cl as ic
+    rows = [{'cell': 'CL:2', 'statement': 'marker', 'rel': 'RO:0002292', 'object': 'PR:3', 'species': 'mouse',
+             'pmid': '5', 'quote': 'q'}]
+    facts = {'CL:2': {g: [] for g in ic.GROUPS}}
+    old = ic.quote_rows, ic.QUOTES
+    try:
+        ic.quote_rows, ic.QUOTES = (lambda: rows), SCRIPT  # any existing path
+        got, _ = ic.cell_quotes({'CL:2'}, facts, {('CL:2', 'PR:3'): ('protein', 'p')})
+        assert got == {'CL:2': {('markers', 'RO:0002292', 'PR:3', True): [(5, 'q', 'mouse')]}}
+        with pytest.raises(SystemExit, match='nor a candidate'): ic.cell_quotes({'CL:2'}, facts)
+    finally:
+        ic.quote_rows, ic.QUOTES = old
+
+
+def test_candidate_marker_rows_pass_d9():
+    """The committed candidate markers pass import_cl's rules (D9 among them); skipped without the cached cl.obo."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import import_cl
+    cached = import_cl.bl.CACHE / hashlib.sha256(import_cl.CL_URL.encode()).hexdigest()[:12] / 'cl.obo'
+    if not cached.exists(): pytest.skip('cl.obo not cached; run scripts/immunology/import_cl.py once')
+    terms = import_cl.stanzas(cached)
+    with open(DATA / 'cells.tsv', newline='', encoding='utf-8') as f:
+        cells = {r['id'] for r in csv.DictReader(f, delimiter='\t')}
+    got = import_cl.candidate_markers(terms, import_cl.asctb_markers(cells))
+    assert len(got) == len(import_cl.candidate_marker_rows()) and {c for c, _ in got} <= cells
