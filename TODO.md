@@ -49,7 +49,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G2.17e batch 7 (CL-marker cells): Opus (personal), started 2026-12-14 03:0x UTC.
 - G3.15o Gaucher turn-downs, Opus check: Opus (personal), started 2026-12-14 04:0x UTC.
-- G3.15t cited-annotation seeds for four small diseases: Opus 5.5 (branch `t3/phenotype-paper-seed-counts`), started 2026-12-14 04:11 UTC.
 
 ## Ready
 
@@ -106,15 +105,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step:** rerun those links with an Opus extractor and checker (`run --keep-earlier`, more papers, as G3.15m did for
   the trunk), and weigh hand links from impaired ossification (as G3.15m's four) where papers name it as the cause;
   then the 35 symptoms with no link. Step 6 (reduced growth) needs a link to a checklist symptom to join.
+  Next step (G3.15t, PR 164): use the seeds; the 5 linked symptoms carry HPO and Orphanet papers in
+  `achondroplasia_links.json` (read first, no flag). But only 5 of the 14 have a link: macrocephaly, frontal and
+  parietal bossing, lumbar hyperlordosis, thoracolumbar kyphosis, knee and hip hypermobility, floppy infant and
+  anteverted nares have none, so write hand links for them first, then `symptom_seed_papers.py seed achondroplasia`
+  (31 unlinked symptoms have a cited paper, `data/diseases/joins/symptom_seed_papers.tsv`).
 - **G3.15o Opus-check the Haiku turn-downs in the other searched skeletons** (small; from G3.15m). In achondroplasia
   Opus called 28 of Haiku's 96 turn-downs sound. Friedreich ataxia (37 of 108 quotes), adrenoleukodystrophy (44 of 155), Gaucher (55 of
   206) and Fabry (113 of 300) were rechecked on Haiku-sound quotes only, so about 470 turn-downs wait: run `link_evidence.py check --checker-model opus` on each one's whole
   `links/marks.tsv` into its `opus` folder (cached verdicts stay), then `review --recheck` and `skeleton_chains.py`.
-- **G3.15t Seed the small diseases' symptom links from cited annotations** (small; coordinator step-out, 2026-12-14).
-  G3.15k and G3.15n search papers symptom by symptom (about 110 unjoined symptoms in two diseases). HPO's
-  phenotype.hpoa rows with a PMID, and Orphanet product 4 (cites papers per disorder, used in G2), name papers for
-  disease-symptom pairs. Count how many unjoined symptoms of alpha-mannosidosis, achondroplasia, Gaucher and Fabry have
-  such a paper; if more than a handful, add them as seed papers to the reruns before searching.
 - **G3.15s Do quotes about another disease join a symptom?** (tiny check; from the PR 162 landing). Alpha-mannosidosis's
   frontal bossing and thoracolumbar kyphosis joined on quotes about pycnodysostosis, achondroplasia and the
   mucopolysaccharidoses. The meaning allows "in this disease or in general", but a sentence about one other disease
@@ -126,6 +125,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   seed papers only; 22 have no link. **Next step:** rerun the 38 mapped symptom links and the 14 placed ones at 48 papers
   with an Opus extractor (Opus recheck of every quote, as PR 152; `--keep-earlier` on the placed ones), then add DisMech-style links for the unlinked ones with a
   grouping step as agent.
+  Next step (G3.15t, PR 164): use the seeds; 41 of the 52 linked symptoms now carry 4 to 6 HPO or Orphanet papers
+  in their links files (read before the search, no flag). They are disorder-wide reviews read as abstracts, so expect
+  few joins; rerun `symptom_seed_papers.py seed alpha_mannosidosis` after any `skeleton_links.py` or
+  `symptom_placement.py links` rerun.
 - **G3.15j Alpha-mannosidosis: storage to the three grouping steps** (small; from PR 152). Storage to the
   neurological, immune and skeletal groupings has no sound quote (5, 2, 0 quotes), so 20 of 21 chains start at a
   grouping, not at MAN2B1. The seed review's oligomannoside and IL-2 receptor sentence (PMID 18651971) was turned
@@ -868,6 +871,11 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-14 pull request 164, open (G3.15t cited-annotation seeds, Opus 5.5): **HPO or Orphanet cite a paper for
+  43 of 74 unjoined alpha-mannosidosis symptoms, 36 of 49 achondroplasia, 99 of 140 Gaucher, 43 of 51 Fabry**, from
+  only 45 distinct papers (Orphanet product 4 cites per disorder, not per symptom; HPO's per-pair papers cover 4, 19,
+  27 and 5). Seeded 46 alpha-mannosidosis links and 5 achondroplasia links; 9 of achondroplasia's 14 modelled
+  unjoined symptoms have no link. `scripts/diseases/symptom_seed_papers.py`, `docs/g3-joins.md` "G3.15t".
 - 2026-12-14 pull request 162 (G3.15p alpha-mannosidosis, Opus 5.5): **alpha-mannosidosis symptoms 16 to 18 of 92,
   lowest share 17.4 to 19.6 percent.** G3.15c's route, no search: 16 placed links, 10 read against 23 earlier quoted
   papers; 8 quotes, Haiku 2 sound, Opus 5, all 5 kept after the D5 audit. Frontal bossing and thoracolumbar kyphosis
