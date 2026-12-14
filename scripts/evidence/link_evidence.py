@@ -776,7 +776,7 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
              earlier: list[Candidate] = (), recheck: dict[tuple[str, str, str], dict[str, str]] | None = None,
              ) -> tuple[list[dict[str, str]], Costs, int, dict[str, Any]]:  # fmt: skip
     """Seed papers first (if the link has any); the Europe PMC search only when they leave the link
-    short of 2 sound papers. The recheck's marks, then reviewer rejections, apply before that decision. `extractor` (default: the searcher)
+    short of 2 sound papers, and never with `--max-papers 0` (G3.15c: seeds only). The recheck's marks, then reviewer rejections, apply before that decision. `extractor` (default: the searcher)
     reads the papers for quotes. `earlier` quotes (from an earlier run) are checked again (cached) and kept, so a new
     extractor or more papers only add quotes."""
     costs, seen, extractor = Costs(), list(earlier), extractor or searcher
@@ -798,7 +798,7 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
     seed_sound = sound_pmids(rows + [r for r in old if r["pmid"] in {p.pmid for p in seeds}], link.id, "supports")
     settled = len(seed_sound) >= link.need
     papers = list(seeds)
-    if not settled:
+    if not settled and a.max_papers > 0:  # `--max-papers 0` reads the seed papers only: no query is written
         have = {p.pmid for p in seeds}
         found = [p for p in search_papers(link, searcher, epmc, costs, n_queries=a.queries, per_query=a.per_query,
                                           max_papers=a.max_papers, sort=a.sort) if p.pmid not in have]  # fmt: skip
@@ -1230,7 +1230,7 @@ def parser() -> argparse.ArgumentParser:
                                              "the sound quotes: its mark and sound flag win for each quote it checked")
             s.add_argument("--queries", type=int, default=4, help="queries the searcher writes per link")
             s.add_argument("--per-query", type=int, default=8, help="Europe PMC hits read per query")
-            s.add_argument("--max-papers", type=int, default=24, help="papers read per link")
+            s.add_argument("--max-papers", type=int, default=24, help="papers read per link beyond its seed papers (0: read the seeds only, no search)")
             s.add_argument("--sort", choices=("both", "relevance", "cited"), default="both",
                            help="Europe PMC order: relevance, most cited, or both interleaved (default)")
             s.add_argument("--batch", type=int, default=6, help="papers per extraction call")
