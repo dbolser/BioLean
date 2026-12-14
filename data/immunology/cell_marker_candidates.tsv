@@ -16,3 +16,29 @@ CL:0002420	immature T cell	PR:000003457	RAG1	G2.18c: V(D)J recombination-activat
 CL:0017005	lymphoblast	PR:000001945	TFRC	G2.18c: transferrin receptor (CD71), raised as a lymphocyte enlarges after stimulation	
 CL:2000001	peripheral blood mononuclear cell	PR:000001006	PTPRC	G2.18c: CD45, pan-leukocyte, used to gate PBMC	
 CL:2000074	splenocyte	PR:000001006	PTPRC	G2.18c: CD45, pan-leukocyte, used to gate splenocytes	
+CL:0000863	M1 macrophage	HGNC:7873	NOS2	CL definition: "expresses high levels of ... NO"; inducible nitric oxide synthase makes it	
+CL:0000863	M1 macrophage	PR:000001438	CD80	review: CD80 is the usual surface marker of classically activated (M1) macrophages	
+CL:0001042	T-helper 22 cell	HGNC:4474	CCR10	Duhen et al. and Trifari et al. 2009 (definition papers): human Th22 cells are CCR6+CCR4+CCR10+	
+CL:0001042	T-helper 22 cell	HGNC:348	AHR	Trifari et al. 2009 (definition paper): Th22 differentiation depends on the aryl hydrocarbon receptor	
+CL:0001067	group 1 innate lymphoid cell	PR:000001835	TBX21	Spits et al. 2013 (definition paper): ILC1s depend on and express T-bet	
+CL:0001069	group 2 innate lymphoid cell	PR:000001941	GATA3	Spits et al. 2013 (definition paper): ILC2s depend on and express GATA-3	
+CL:0000921	type I NK T cell	HGNC:12103	TRAV10	CL definition: "expresses specific V-alpha chains"; human type I NKT cells use V-alpha 24 (TRAV10)	
+CL:0000921	type I NK T cell	HGNC:12930	ZBTB16	review: PLZF is the transcription factor that marks and drives NKT cells	
+CL:0002496	intraepithelial lymphocyte	PR:000001010	ITGAE	CL definition: "typically expresses CD103 (integrin alpha-E)"	
+CL:0020035	intestinal intraepithelial lymphocyte	PR:000001084	CD8A	review: most intestinal IELs are CD8-positive (CD8 alpha-alpha or alpha-beta); CD103 is its parent's candidate, so D9 takes it off	
+CL:0011024	double negative T regulatory cell	PR:000001020	CD3E	CL definition: "CD3-positive, CD4-negative, CD8-negative"	
+CL:4047054	migratory dendritic cell	PR:000001203	CCR7	review: CCR7 drives the migration of dendritic cells to lymph nodes and marks migratory DCs	
+CL:4033069	cycling T cell	HGNC:7107	MKI67	CL definition: "that is cycling"; Ki-67 is the standard marker of cycling cells	
+CL:4033071	cycling natural killer cell	HGNC:7107	MKI67	CL definition: "that is cycling"; Ki-67 is the standard marker of cycling cells	
+CL:4047003	cycling plasma cell	HGNC:7107	MKI67	CL definition: "that is cycling"; Ki-67 is the standard marker of cycling cells	
+CL:4033078	cycling mononuclear phagocyte	HGNC:7107	MKI67	CL definition: "that is cycling"; Ki-67 is the standard marker of cycling cells	
+CL:4033077	cycling alveolar macrophage	HGNC:7107	MKI67	CL definition: "that is cycling"; Ki-67 is the standard marker of cycling cells	
+CL:4033070	cycling dendritic cell	HGNC:11989	TOP2A	CL definition: "that is cycling"; TOP2A marks cycling cells in single-cell atlases (MKI67 sits on its cycling parent or child, so D9 takes it off)	
+CL:4033073	cycling monocyte	HGNC:11989	TOP2A	CL definition: "that is cycling"; TOP2A marks cycling cells in single-cell atlases (MKI67 sits on its cycling parent or child, so D9 takes it off)	
+CL:4033076	cycling macrophage	HGNC:11989	TOP2A	CL definition: "that is cycling"; TOP2A marks cycling cells in single-cell atlases (MKI67 sits on its cycling parent or child, so D9 takes it off)	
+CL:4033072	cycling gamma-delta T cell	HGNC:11989	TOP2A	CL definition: "that is cycling"; TOP2A marks cycling cells in single-cell atlases (MKI67 sits on its cycling parent or child, so D9 takes it off)	
+CL:4033074	cycling CD8-positive, alpha-beta T cell	HGNC:11989	TOP2A	CL definition: "that is cycling"; TOP2A marks cycling cells in single-cell atlases (MKI67 sits on its cycling parent or child, so D9 takes it off)	
+CL:4033075	cycling CD4-positive, alpha-beta T cell	HGNC:11989	TOP2A	CL definition: "that is cycling"; TOP2A marks cycling cells in single-cell atlases (MKI67 sits on its cycling parent or child, so D9 takes it off)	
+CL:0001071	group 3 innate lymphoid cell	HGNC:19100	IL23R	review: ILC3s carry the IL-23 receptor and make IL-22 and IL-17 on IL-23; RORC, KIT and AHR are refused (its human child has HuBMAP rows for them)	
+CL:0000824	mature natural killer cell	HGNC:6329	KIR2DL1	CL definition: "expresses a variety of inhibitory ... receptors that recognize MHC class I"; NK cells gain KIRs as they mature (KLRK1, KLRC1 refused: HuBMAP rows of natural killer cell)	
+CL:0000824	mature natural killer cell	HGNC:921	B3GAT1	review: CD57 marks the most mature NK cells	
