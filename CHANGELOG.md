@@ -19,6 +19,17 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   Haiku, and "pre-mRNA" now reads "protein_coding_primary_transcript", so 3.4.2-7 loses F3 for both judges. 3.3.4.1-7
   (Haiku only) and 3.4.2-2 are fresh draws on facts the swaps do not touch. Batched calls first gave different
   verdicts on 3 of the rows, which is why the house rule says one call per subagent. `docs/g1-judge.md`, "G1.13s".
+- **Seven pinned "not in the closure" findings were staleness, not vocabulary gaps.** The stress and prototype files
+  declare the terms they pinned as unknown, so a fresh used-curie list brings them in: all 27 GradeTerms taxa (18 were
+  "a vocabulary gap"), Ectocarpus, the area postrema slip (now reads as inferior cerebellar peduncle), CL:0000595,
+  alpha-D-glucose and glucose phosphate is_a glucose, and GO:0043085, so SchemaGaps D11's union now has its least upper
+  bound. Pins updated with dated notes. The M4 clade fractions moved (cellular organisms' known leaves 71 to 137;
+  Metazoa bracketing 1/512 to 1/768) and every verdict held: clade fraction measures biolib's vocabulary as much as
+  the sample.
+- **One descent case got worse, as program 01b's E17 predicted.** 7 of its 46 missing taxa are now in the closure.
+  With zebrafish known, notothenia, zebrafish and human establish haemoglobin in Actinopterygii, so the false
+  "the icefish has haemoglobin" is established with its loss record withheld (D08-; was unsupported) and contested with
+  it given (D08+; was refuted). No other row of the 30 moved. `docs/programs/01b-descent-sketch.md`, section 6.
 - **Kimball grounds "bacterium" as NCBITaxon:1869227**, an unclassified taxon literally named "bacterium", not Bacteria;
   it pulls "unclassified Bacteria" into the closure.
 ## 2026-12-14 (G2.18c: broad groupings, candidate markers and a review lineage round)

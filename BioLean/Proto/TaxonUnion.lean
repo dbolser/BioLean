@@ -48,8 +48,9 @@ def chlamy       : Entity .taxon := ⟨"NCBITaxon:3055", "Chlamydomonas reinhard
 def euglena      : Entity .taxon := ⟨"NCBITaxon:3038", "Euglena"⟩
 def paramecium   : Entity .taxon := ⟨"NCBITaxon:5884", "Paramecium"⟩
 def ectocarpus   : Entity .taxon := ⟨"NCBITaxon:2880", "Ectocarpus siliculosus"⟩
-/-- Outside the imported closure, like 18 other test members (`BioLean/Stress/GradeTerms.lean`). -/
-theorem ectocarpus_unknown : Taxa.known ectocarpus = false := by decide
+/-- Outside the imported closure when this prototype ran, like 18 other test members (`BioLean/Stress/GradeTerms.lean`);
+known since the closure was rebuilt from every used curie, this file's included (G1.13s, 2026-12-14). -/
+theorem ectocarpus_known : Taxa.known ectocarpus = true := by decide
 def yeast        : Entity .taxon := ⟨"NCBITaxon:4932", "Saccharomyces cerevisiae"⟩
 def arabidopsis  : Entity .taxon := ⟨"NCBITaxon:3702", "Arabidopsis thaliana"⟩
 def human        : Entity .taxon := ⟨"NCBITaxon:9606", "Homo sapiens"⟩
