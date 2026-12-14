@@ -3631,6 +3631,49 @@ and treatments 4 of 5 as before. No new search.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean
 
+## G3.15o: Friedreich ataxia, the Haiku turn-downs read by Opus
+
+**Friedreich ataxia's lowest share 5.3 to 7.0 percent (symptoms 3 to 4 of 57); steps 5 to 6 of 9.** Gene 1 of 1 and
+treatment 1 of 1 as before. No new search. Same route as Gaucher disease (above).
+
+- **Opus rechecked all 108 found quotes**: 82 Opus calls answered by Opus subagents in 9 batches. 71 are Haiku's
+  turn-downs; the other 11 were Opus-checked in G3.15b but their prompts no longer matched the cache (the link
+  meanings are unchanged since then), and all 11 got the same verdict again. Opus calls 45 sound: the 34 it called
+  sound before and **11 of Haiku's 71 turn-downs** (Gaucher disease: 51 of 151; achondroplasia: 28 of 96). 6 of the
+  11 are on step links (GAA expansion to frataxin deficiency; frataxin or Fe-S cluster deficiency to oxidative stress,
+  3; respiratory chain failure or oxidative stress to sensory neuron death, 2), 5 on symptom links.
+- **D5 audit of the 5 newly sound symptom quotes: 3 kept, 2 rejected** (`rejected.tsv`):
+  - kept: hypertrophic cardiomyopathy, 2 quotes from one Friedreich ataxia review (PMID 43008814: the cardiomyopathy
+    "reflects massive proliferation of abnormal mitochondria within the cardiomyocyte"; "these changes produce the
+    hypertrophic cardiomyopathy"). It joins, and step 7 (cardiomyocyte mitochondrial injury) with it. The link into
+    step 7 from oxidative stress still has no sound quote, so the chain starts at step 7.
+  - kept: optic atrophy, PMID 42828162, a sentence on Leber hereditary optic neuropathy (mitochondrial stress in
+    retinal ganglion cells leading to optic nerve atrophy). It says the link, but for another disease (below).
+  - rejected: progressive gait and limb ataxia, PMID 41501569 (spinocerebellar ataxia type 3). The cause is
+    degeneration of "these structures", the dorsal root ganglia pooled with peripheral nerves and anterior horn cells;
+    G3.15b rejected another sentence of this paper for the same pooling.
+  - rejected: scoliosis, PMID 17049077. A hypothesis under debate ("it is proposed") on adolescent idiopathic
+    scoliosis; the vertebral wedging it names is the scoliotic curve itself, not a deformity that causes it.
+- **Quotes about another disease (G3.15s).** `other_disease_quotes.py` listed one unread quote, the new optic atrophy
+  one, read as "other" (LHON) into `data/diseases/joins/other_disease_reads.tsv`. Optic atrophy still rests only on
+  sentences about LHON and dominant optic atrophy, so a strict D5 line would take Friedreich ataxia's symptoms from 4
+  to 3 of 57 (7.0 to 5.3 percent). Hypertrophic cardiomyopathy's quotes name Friedreich ataxia.
+- **Left:** 53 symptoms. 8 are in the model but not joined (nystagmus, ataxia, dysarthria, muscle weakness, pes
+  cavus, impaired vibratory sensation, areflexia of lower limbs, scoliosis); 45 have no link. Steps 5 (dentate
+  nucleus and spinocerebellar tract degeneration), 8 (pancreatic beta-cell apoptosis) and 9 (progressive skeletal
+  deformity) are not joined.
+
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/friedreich_ataxia_links.json \
+        --quotes data/evidence/friedreich_ataxia/links/marks.tsv --out data/evidence/friedreich_ataxia/opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/friedreich_ataxia_links.json \
+        --out data/evidence/friedreich_ataxia/links --recheck data/evidence/friedreich_ataxia/opus \
+        --rejected data/evidence/friedreich_ataxia/rejected.tsv \
+        --lean BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/friedreich_ataxia_links.json \
+        BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean BioLean/Lib/Diseases/FriedreichAtaxia/Chains.lean
+    uv run python scripts/diseases/other_disease_quotes.py --unread --disease friedreich_ataxia
+
 ## G3.15t: cited papers for the unjoined symptoms of four small diseases
 
 A step-out (TODO rule 4) before G3.15k and G3.15n search symptom by symptom: do the imports already cite papers for
