@@ -6,8 +6,8 @@ One derivation per checklist gene, treatment or symptom whose link has a stateme
 namespace BioLean.Diseases.GaucherDisease
 open Derivation
 
--- drug_imiglucerase_glucosylceramidaseActivity: no statement, no join.
--- drug_velaglucerase_glucosylceramidaseActivity: no statement, no join.
+-- drug_imiglucerase_glucosylceramidaseActivity: a treatment stated directly on its target; the statement is the join.
+-- drug_velaglucerase_glucosylceramidaseActivity: a treatment stated directly on its target; the statement is the join.
 -- drug_taliglucerase_glucosylceramidaseActivity: no statement, no join.
 -- drug_eliglustat_increasedGlucosylceramideSynthesis: a treatment stated directly on its target; the statement is the join.
 -- drug_miglustat_increasedGlucosylceramideSynthesis: a treatment stated directly on its target; the statement is the join.

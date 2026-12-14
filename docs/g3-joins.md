@@ -2770,8 +2770,76 @@ Rerun (cached, so free), `S=gaucher_disease`, `M=GaucherDisease`:
     uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model haiku \
         --checker-model haiku --max-papers 24 --keep-earlier --ids T-imiglucerase,T-velaglucerase,T-taliglucerase \
         --link-workers 2 --rejected $D/rejected.tsv --pending FILE
-    # $D-opus/haiku-sound.tsv = the rows of $D/marks.tsv with sound = yes
-    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus \
+    # since G3.15g the quotes file is $D-opus/quotes.tsv (see G3.15g)
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/quotes.tsv --out $D-opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/$M/JoinStatements.lean \
+        BioLean/Lib/Diseases/$M/Joins.lean
+    uv run python scripts/coverage/g3.py --disease $S
+
+## G3.15g: Gaucher disease, the three enzyme replacement drugs
+
+**Gaucher treatments 2 to 4 of 5 (40 to 80 percent): imiglucerase and velaglucerase alfa join; taliglucerase alfa
+still has no sound quote.** Gaucher's lowest share stays 4.8 percent, set by symptoms (7 of 147); gene 1 of 1 and
+steps 13 of 21 are unchanged. Chains do not change (`skeleton_chains.py` rerun, same file).
+
+**The step stays step 2.** The three drugs sit on step 2, glucocerebrosidase deficiency (term GO:0004348,
+glucosylceramidase activity, read DECREASED), with the claim `.pos (.activity s_glucocerebrosidaseDeficiency)` and
+target text "raises glucosylceramidase activity"; claim and text agree. Fabry's G3.15h put its enzyme replacements on
+the same kind of step (its step 1, the enzyme deficiency). A storage step (4, glucocerebroside accumulation in
+macrophages) would fit a substrate quote but not an activity quote; supplying the enzyme is the drug's own mechanism,
+and substrate falling is that activity read out, as G3.15h read Gb3.
+
+**Meanings widened as G3.15h.** Each now accepts a quote that the drug supplies or restores glucocerebrosidase
+activity in patients, cells or tissue; is taken up by macrophages or Gaucher cells and reaches lysosomes as active
+enzyme; or lowers glucosylceramide, glucosylsphingosine (lyso-Gb1) or Gaucher cell storage. It still turns down what
+the product is (source, glycans, sequence, "intended to replace"), and spleen, liver, blood counts, chitotriosidase,
+CCL18, bone, dosing, infusion reactions and antibodies. Taliglucerase got 5 seed papers by hand (Europe PMC: the 2009
+preclinical and phase I study, 19277123; the 6-study and 36-month summaries, 29471850, 27102949, 27174694; bone marrow
+infiltration, 30066229), since its queries reach only 17 papers.
+
+**Search (2026-12-13), pending route.** Haiku subagents wrote new queries, read the papers (24 a link; taliglucerase
+22: 17 found by search, 5 seeds) and checked every quote, the 13 earlier ones again under the new meaning.
+**Opus then rechecked every found quote** (26, for and against alike, not only Haiku's 4 sound), as G3.15h; its marks
+win (`joins-opus/quotes.tsv`, `marks.tsv`).
+
+| link | quotes found | Haiku sound | Opus sound | hand rejected | papers for | against |
+|---|---|---|---|---|---|---|
+| imiglucerase | 5 | 2 | 2 | 0 | 2 | 0 |
+| velaglucerase alfa | 12 | 2 | 3 | 1 | 2 | 0 |
+| taliglucerase alfa | 9 | 0 | 1 | 1 | 0 | 0 |
+
+- **Kept.** Imiglucerase: "a median 1.4-fold increase in glucocerebrosidase intra-monocyte activity from the
+  pre-treatment activity (p = 0.04)" (30128966), and an introduction saying enzyme replacement therapy (imiglucerase)
+  "breaks down the glucosylceramide accumulated in the tissues" (42244925; a textbook sentence, as GLA's in G3.15h).
+  Velaglucerase alfa: lyso-Gb1 falls on treatment (41181181, a single-centre infant series; 34299318, "a steeper and
+  faster decrease of lyso-Gb1 levels").
+- **One rule for and against: two hand rejections** (`joins/rejected.tsv`). Opus kept velaglucerase 39881421
+  ("Decreases ... for velaglucerase alfa-treated patients ... (-32.6 vs. - 8.6 ng/mL)") but turned down imiglucerase
+  27441734 ("marked reduction" of unnamed levels) and taliglucerase 38464899 ("a reduction of 41%"), all because the
+  quote never names what fell; so 39881421 is out too. Opus kept taliglucerase 22654679 (in-vitro activity "toward
+  fluorescent substrate" and macrophage uptake comparable with imiglucerase) but turned down imiglucerase 34299318
+  (in-vitro specific activity) and 41599285 (uptake compared between products), and taliglucerase 29471850 (the same
+  comparison sentence), as product properties; so 22654679 is out too. Velaglucerase keeps 2 papers either way.
+- **Taliglucerase's literature names it in clinical outcomes or production only.** Its quotes are carrot-cell
+  production (5), a bone marrow fat-fraction readout that "indicates clearance of Gaucher cells" (23199589; Opus: the
+  clearance is inferred from imaging), a lyso-Gb1 fall that the sentence does not name, and the product comparisons
+  above. The 2009 preclinical paper calls the drug prGCD, so no quote of it can name taliglucerase.
+- **No sound refutation** for any of the three.
+- **Cautions.** No person has checked the marks. Each joined drug rests on 2 papers, one of them an introduction
+  (imiglucerase) or a small series (velaglucerase).
+
+Rerun (cached, so free), `S=gaucher_disease`, `M=GaucherDisease`, `IDS=T-imiglucerase,T-velaglucerase,T-taliglucerase`:
+
+    L=data/evidence/${S}_join_links.json; D=data/evidence/$S/joins
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model haiku \
+        --checker-model haiku --max-papers 24 --keep-earlier --ids $IDS --link-workers 3 \
+        --rejected $D/rejected.tsv --pending FILE                       # rounds until 0 pending
+    uv run python scripts/evidence/link_evidence.py run ... --max-papers 48 --ids T-taliglucerase ...   # same 22 papers
+    # $D-opus/quotes.tsv = G3.15f's Opus-checked rows of the other links + every found ERT row of $D/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/quotes.tsv --out $D-opus \
         --checker-model opus --pending FILE
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
         --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$M/JoinStatements.lean
