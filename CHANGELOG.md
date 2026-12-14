@@ -2,7 +2,7 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
-## 2026-12-13 (PR TBD, G3.15b: achondroplasia searched, FGFR3 and vosoritide joined)
+## 2026-12-13 (PR 155, G3.15b: achondroplasia searched, FGFR3 and vosoritide joined)
 
 - **Achondroplasia's lowest share 0 to 12.7 percent, now set by symptoms (8 of 63).** FGFR3 (gene 1 of 1) joins
   prolonged FGFR3 signalling (1 paper); vosoritide (treatment 1 of 1) joins CNP-NPR2 counter-regulation (4 papers);
