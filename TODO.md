@@ -42,12 +42,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 97.7 percent: 294 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 5 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 766 of them. 4,914 claims on 2,841 terms, 2,139 local, no claim has evidence yet. Of the 7 rows not whole: 3.1.5.1-6 and 3.1.4.2-6 (history of ideas, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.2.1-1 (somatic-only facts, G1.13p) and 3.8.2.3-1 (F7 for Haiku, G1.13q); Opus calls the last two whole. 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 32.1 percent, set by cells: cells 185 of 576 (32.1; 154 without mouse evidence; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150 and 157 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 1 of 100 small (atypical HUS, G3.12k). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 43.1 percent (symptoms 25 of 58, G3.13f; 21 after G3.13e, PR 141; 19 before, 17 before G3.16e, PR 137; 124 before D4), genes 18 of 39 (46.2; G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12), steps 21 of 38 (55.3; G3.13e; 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (2 at 0 since G3.15, unsearched). Friedreich ataxia lowest 5.3 percent (symptoms 3 of 57; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 5 of 9 (G3.15b, PR 122). Adrenoleukodystrophy lowest 2.2 percent (symptoms 2 of 92; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 3 of 10 (G3.15b, PR 132). Gaucher disease lowest 4.8 percent (symptoms 7 of 147; 0 before G3.15f, PR 146); gene 1 of 1, treatments 4 of 5 (G3.15g; 2 before, G3.15f; taliglucerase alfa unjoined, G3.15l), steps 13 of 21 (G3.15b, PR 139). Fabry disease lowest 17.9 percent (symptoms 12 of 67; 0 before G3.15h); gene 1 of 1, treatments 4 of 4 (G3.15h), steps 14 of 18 (G3.15b, PR 151). Alpha-mannosidosis lowest 17.4 percent (symptoms 16 of 92; 0 before G3.15i); gene 1 of 1, treatment 1 of 1 (G3.15i), steps 5 of 5 (G3.15b, PR 152). Achondroplasia lowest 12.7 percent (symptoms 8 of 63; 0 before G3.15b, PR 155); gene 1 of 1, treatment 1 of 1, steps 5 of 11 (step 11 has no DisMech link, so 10 is the ceiling). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 1 of 100 small (atypical HUS, G3.12k). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 43.1 percent (symptoms 25 of 58, G3.13f; 21 after G3.13e, PR 141; 19 before, 17 before G3.16e, PR 137; 124 before D4), genes 18 of 39 (46.2; G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12), steps 21 of 38 (55.3; G3.13e; 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (2 at 0 since G3.15, unsearched). Friedreich ataxia lowest 5.3 percent (symptoms 3 of 57; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 5 of 9 (G3.15b, PR 122). Adrenoleukodystrophy lowest 2.2 percent (symptoms 2 of 92; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 3 of 10 (G3.15b, PR 132). Gaucher disease lowest 4.8 percent (symptoms 7 of 147; 0 before G3.15f, PR 146); gene 1 of 1, treatments 4 of 5 (G3.15g; 2 before, G3.15f; taliglucerase alfa unjoined, G3.15l), steps 13 of 21 (G3.15b, PR 139). Fabry disease lowest 23.9 percent (symptoms 16 of 67, G3.15c; 12 before; 0 before G3.15h); gene 1 of 1, treatments 4 of 4 (G3.15h), steps 14 of 18 (G3.15b, PR 151). Alpha-mannosidosis lowest 17.4 percent (symptoms 16 of 92; 0 before G3.15i); gene 1 of 1, treatment 1 of 1 (G3.15i), steps 5 of 5 (G3.15b, PR 152). Achondroplasia lowest 12.7 percent (symptoms 8 of 63; 0 before G3.15b, PR 155); gene 1 of 1, treatment 1 of 1, steps 5 of 11 (step 11 has no DisMech link, so 10 is the ceiling). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
 
 - G3.15b cystinosis: Opus (personal), delegated thread, started 2026-12-13 23:52 UTC.
-- G3.15c symptoms via HPO annotations or Monarch (step out): Fable (personal), started 2026-12-14 01:1x UTC.
 - G2.17e batch 6, step (1) (17 missed statements): Opus (personal), started 2026-12-14 01:1x UTC.
 - G3.16d Parkinson's 15 step links, Opus reread: Opus (personal), started 2026-12-14 01:4x UTC.
 
@@ -123,9 +122,34 @@ Each goal needs a measure that a script can compute. The measures below are prop
   names the marker in the sentence, and the 2009 preclinical paper calls it prGCD. **Next step:** decide whether a
   quote may name the drug by its code (prGCD) when the paper says it is taliglucerase, or seed the phase 3 papers
   with lyso-Gb1 results (`docs/g3-joins.md`, "G3.15g").
-- **G3.15c Symptom links beyond DisMech for the 8** (from G3.15). DisMech holds 10 to 54 of each checklist's HPO terms
-  (Gaucher 20 of 147, adrenoleukodystrophy 10 of 92). Step out first: can HPO annotations or Monarch phenotype
-  edges place the rest under a skeleton step before any hand-written links (as RA's G3.10b)?
+- **G3.15p Place and seed-read the missing symptoms of the other 7 small diseases** (bulk; from G3.15c). One disease
+  per PR, in this order: alpha-mannosidosis (16 symptoms placed), Gaucher disease (17), Friedreich ataxia (14),
+  adrenoleukodystrophy (11), achondroplasia (9); then cystinosis (24) and Rett syndrome (9) once their G3.15b search
+  has merged (the seeds are the papers that search quoted; without it only HPO's cited papers seed). Steps, all in
+  `docs/g3-joins.md`, "G3.15c" (commands at its end, with the slug and module changed):
+  (1) `uv run python scripts/diseases/symptom_placement.py links <slug>` (fetches the earlier quoted papers once; Fabry's
+  142 took 25 minutes of Europe PMC); (2) read every `meaning` in `data/evidence/<slug>_symptom_links.json` and fix
+  any that names one thing twice or reads badly (a rerun keeps edits); (3) `link_evidence.py run ... --max-papers 0
+  --pending FILE` and answer the calls with Opus subagents (extraction, batches of 3); (4) skip the Haiku checker's
+  verdicts: run `check --checker-model opus` on every quote (rule 5 sample, Fabry: Haiku alone found 1 of the 5 kept
+  quotes, so Haiku is not good enough here; it still has to answer its calls so the run finishes); (5) the lead reads
+  every Opus-sound quote against D5 and writes `symptoms-rejected.tsv` (a quote naming the parent or a narrower term
+  is out; count it "beside the share"); (6) `review`, then `skeleton_chains.py` with both links files, add the note
+  to `lean_models.json`, `scripts/dev/lake.sh build BioLean.Lib.Diseases.<Module>.Chains`, `g3.py --disease <slug>`.
+  A cheap model (Sonnet) can orchestrate; the reading stays with Opus. Expect about 4 symptoms a disease (Fabry: 4 of
+  20 placed, 68 model calls, no search).
+- **G3.15q Fabry disease: search the 25 placed symptom links still short** (bulk; from G3.15c). 16 placed symptoms
+  are unjoined: 10 had a quote-less seed read, 6 had no seed paper (abnormal renal tubule morphology, subcutaneous
+  nodule, abnormal aortic valve morphology, arthralgia, mucosal telangiectasiae, telangiectasia of the skin). Run
+  the ordinary search on them: the G3.15c `run` command with `--max-papers 24 --keep-earlier` and `--ids` the links
+  with no statement in `SymptomStatements.lean`, then the Opus recheck of every quote and the lead's D5 audit.
+  Ceiling with every placed symptom joined: 32 of 67 (47.8 percent).
+- **G3.15r Fabry disease: "Nausea and vomiting" on the sentence that joined nausea and vomiting** (tiny; from
+  G3.15c). `peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__nauseaAndVomiting-02` (PMID 43005614, "recurrent
+  nausea and vomiting ... are thought to arise from a combination of autonomic neuropathy ...") is Haiku-unsound in
+  `data/evidence/fabry_disease/links/marks.tsv` and was never rechecked; Opus kept the same sentence for abdominal
+  pain (G3.15b), nausea and vomiting (G3.15c). Next step: add it to `fabry_disease/sound.tsv`, rerun the Opus
+  `check` and `review` of G3.15b, then `skeleton_chains.py` with both links files. Symptoms would be 17 of 67.
 - **G3.16d Parkinson's: Opus rereads the 15 step links G3.16c left** (bulk; from G3.16c, PR 129). 15 of the 30
   G3.16a, b links still have 0 papers at 24 Haiku-read papers (PGC-1alpha, MAPK, astrogliosis, complement C3, raphe
   loss, cortical atrophy, LRRK2, tight junctions, vagal propagation, central initiation, senescence, calcium, synaptic
@@ -685,6 +709,21 @@ Any time:
 
 ## Blocked on Dan
 
+- **May a disease's root step carry the symptoms no step explains? (G3.15c)** Across the 8 small diseases, 336 of
+  the 456 checklist symptoms DisMech leaves out have no import route to a step (HPO is_a and anatomy place 120;
+  `docs/g3-joins.md`, "G3.15c"): diarrhoea, fatigue, anaemia and short stature in Fabry disease, for example. 21 of
+  Fabry's 28 such symptoms are named in papers already read, so a step is what is missing, not a paper. Options:
+  (a) no: each needs a hand-written step link, as RA's G3.10b (slow, and often there is no fitting step); (b) yes:
+  a link from the root step (the enzyme deficiency) straight to the symptom, when a quote says the deficiency causes
+  that symptom by name; (c) as (b), but counted and reported apart from the share, as D14 does for drugs joined only
+  to a symptom. Recommendation: (c). The claim is true and sourced, but a one-link chain explains nothing between
+  cause and symptom, so it should not look the same as a symptom the model reaches through its steps. Without (b)
+  or (c) no small disease but atypical HUS can reach 90 percent on symptoms.
+- **Does HPO's definition wording name "the symptom itself"? (G3.15c, D5)** Fabry's renal insufficiency has two
+  quotes: "kidney failure" (HPO lists "Renal failure" as an exact synonym) and "progressive renal dysfunction" (not a
+  synonym, but HPO defines the term as reduced performance of the kidneys). G3.13b kept "cognitive decline" for
+  mental deterioration on the same ground. Both checkers kept it and it is in. Strict reading: drop the autophagy
+  to renal insufficiency link (the symptom stays joined by the other). Recommendation: keep the definition reading.
 - **Should a contested link count toward a G3 share? (G3.17q)** GPNMB has 3 sound papers that it lowers MAPK
   activation and 6 that it raises it; signed either way it passes the 2-paper bar, so the genes share counts it
   whatever the sign. Options: (a) keep the bar as is (papers for only); (b) count a link only when its verdict is
@@ -810,6 +849,16 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-14 pull request PRNUM (G3.15c, Fable 5.2 with Opus and Haiku subagents): **Fabry disease symptoms 12 to
+  16 of 67 (17.9 to 23.9 percent), its lowest share, with no new search.** Step out: across the 8 small diseases
+  DisMech leaves out 456 of 656 checklist symptoms; HPO's is_a hierarchy places 98 under an existing step, anatomy
+  (HPO's UBERON definitions against DisMech step locations) 44, either 120; 336 have no import route (Blocked on
+  Dan); HPO's cited papers are 38 in all, too few to seed a search; MONDO holds no symptom. A placement is a
+  candidate link, never a join: each still needs its own quote naming the symptom (D5). New
+  `scripts/diseases/symptom_placement.py` (`measure`, `links`), `link_evidence.py --max-papers 0` (seed papers only)
+  and `skeleton_chains.py` with a second links file. Fabry: 30 placed links for 20 symptoms, 21 seeded from 39
+  papers the earlier search had quoted; 22 quotes; Haiku 1 sound, Opus 7, 5 kept after a D5 audit (2 name a parent
+  or a narrower term). Joined: renal insufficiency, nausea, vomiting, paresthesia. Next: G3.15p, q, r.
 - 2026-12-14 pull request 155 (G3.15b achondroplasia with its joins, Opus 5.5): **achondroplasia lowest share 0 to
   12.7 percent** (symptoms 0 to 8 of 63 now set it; gene 0 to 1 of 1, treatment 0 to 1 of 1, steps 0 to 5 of 11). 38
   hand meanings (6 compound steps by either part, D5 on symptoms); signs all right. 749 papers, 146 quotes; Haiku 50
