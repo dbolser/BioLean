@@ -102,14 +102,18 @@ def test_real_repo_g3_baseline() -> None:
     # so symptoms (25 of 58) were the lowest share.
     # G3.16d: Opus reread the 15 zero-paper step links; 14 gained 2 sound papers, raising steps to 35 of 38 and
     # symptoms to 27 of 58 (hallucinations, dysphagia), so genes (18 of 39) are the lowest share again.
-    assert pd.lowest_share == 18 / 39  # symptoms 25 / 58 before G3.16d; genes 16 / 39 before G3.17q
+    # G3.17s raised genes to 26 of 39, so symptoms (27 of 58) are the lowest share.
+    # G3.13g raised symptoms to 30 of 58 (dystonia, monotonic speech, visual hallucination); still the lowest share.
+    assert pd.lowest_share == 30 / 58  # 27 / 58 before G3.13g; genes 18 / 39 before G3.17s
 
     # G3.13c: sleep disturbance, anxiety, fatigue, dyskinesia; G3.16e: constipation, autonomic dysfunction;
     # G3.13e: depression (serotonergic route), hyposmia; G3.13f: dementia, micrographia, weak voice, urinary urgency
-    assert pd.checklists["symptoms"].covered == 27  # G3.16d: +hallucinations, +dysphagia; 25 before (G3.13f)
+    # G3.13g: +dystonia, +monotonic speech (41682687, read for weak voice), +visual hallucination (contested)
+    assert pd.checklists["symptoms"].covered == 30  # 27 before G3.13g; G3.16d: +hallucinations, +dysphagia
     assert pd.checklists["symptoms"].total == 58
     assert pd.checklists["symptoms"].unfiltered_total == 82
-    assert pd.checklists["genes"].covered == 18  # G3.8 (11); G3.17f: FYN, SH3GL2, STK39; G3.17p: RIT2, APOE; G3.17q: GPNMB, RAB29
+    assert pd.checklists["genes"].covered == 26  # G3.8 (11); G3.17f: FYN, SH3GL2, STK39; G3.17p: RIT2, APOE; G3.17q: GPNMB, RAB29;
+    # G3.17s: LRRK2, FBXO7, MAPT, NR4A2, TMEM175, CTSB, ITPKB, CD38
     assert pd.checklists["genes"].total == 39  # D12: Open Targets >= 0.7 (38) and SYNJ1, Mendelian below the cut
     # G3.8; 2 of them joined to a symptom only. D13 drops ioflupane (diagnostic agent), D6 atropine (DailyMed only).
     assert pd.checklists["treatments"].covered == 18
@@ -136,25 +140,28 @@ def test_real_repo_g3_baseline() -> None:
     # G3.13f: pill-rolling tremor loses its statement (its one quote against says resting tremor; one rule both ways)
     # G3.17q: HIP1R's statement gone (dropped), RAB29's on step 13 added (GAK still has no sound quote)
     # G3.16d: the 14 rewritten links now at the bar each add a statement (15 statements, 14 new links counted)
-    assert pd.readouts.statement_count == 113  # 98 before G3.16d; 99 before G3.13f
+    # G3.17s: +5 statements (NR4A2, TMEM175, CTSB, ITPKB, CD38); 8 more gene links reach the bar
+    # G3.13g: visual hallucination gains its statement
+    assert pd.readouts.statement_count == 119  # 118 before G3.13g; 113 before G3.17s; 98 before G3.16d; 99 before G3.13f
     # 49 before G3.13b, 52 before G3.13c, 56 before G3.16a, 58 before G3.16c, 64 before G3.17f, 67 before G3.16e
     # 76 since G3.13e, 78 since G3.17p, 82 since G3.13f, 84 since G3.17q; 99 since G3.16d (15 links reached the bar)
-    assert pd.readouts.qualifying_link_count == 99
+    assert pd.readouts.qualifying_link_count == 110  # 107 before G3.13g (dystonia, monotonic speech, visual hallucination); 99 before G3.17s
     assert pd.readouts.verdicts == {
         # 47 before PR 136's review; 48 before G3.16e; 53 before G3.13e; 53 after G3.17q
         # G3.16d: +12 of the reread links are established; PR 163's review keeps a paper's sound dissent beside its
         # support, so LRRK2 autophagy, intestinal tight junction and entacapone fall to unsupported (65 and 44 before)
-        "established": 62,
-        "unsupported": 47,  # 41 before G3.16d (G3.16d's reread links that fell short of the bar stay unsupported)
-        "contested": 4,  # G3.16d added no contested link; GPNMB (G3.17q) is the standing contested gene
+        "established": 67,  # 62 before G3.17s
+        "unsupported": 48,  # 47 before G3.17s; 41 before G3.16d (G3.16d's reread links that fell short of the bar stay unsupported)
+        "contested": 4,  # G3.13g: +visual hallucination (20563819 against); 4 before G3.17s (FBXO7, 1 for and 1 against, now 5 for); GPNMB (G3.17q) stays contested
         "refuted": 0,
     }
     # G3.16d: +1 against (PP2A); PR 163's review: +3 (LRRK2 autophagy, intestinal tight junction and entacapone keep
     # the sound dissent of a paper that also supports them)
-    assert pd.readouts.links_with_sound_quote_against == 16  # 12 before G3.16d
-    assert pd.readouts.human_evidence_count == 72  # 65 before G3.16d
+    assert pd.readouts.links_with_sound_quote_against == 18  # 17 before G3.13g; 16 before G3.17s (+TMEM175); 12 before G3.16d
+    assert pd.readouts.human_evidence_count == 76  # 72 before G3.13g; 65 before G3.16d
     # G3.16d +72 (the 15 reread links' sound quotes); PR 163's review: +3 dissents, -1 Slc10a4 quote; 373 before
-    assert pd.readouts.evidence_count == 447
+    # G3.13g +6 (dystonia 1, monotonic speech 1, visual hallucination 4)
+    assert pd.readouts.evidence_count == 488  # 482 before G3.13g; 447 before G3.17s
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),
@@ -415,5 +422,5 @@ def test_cli_uv_run_entrypoint() -> None:
     )
     assert proc.returncode == 0
     assert "parkinsons" in proc.stdout
-    assert "46.6% (27/58)" in proc.stdout
+    assert "51.7% (30/58)" in proc.stdout
     assert "92.1% (35/38)" in proc.stdout

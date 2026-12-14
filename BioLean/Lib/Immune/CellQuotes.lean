@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-145 statements on 107 cells. No person has checked these marks. -/
+172 statements on 123 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -29,6 +29,7 @@ def qMousePmPartProtein (a : Entity .cellType) (b : Entity .protein) := quoteStm
 def qCapableOfProcess (a : Entity .cellType) (b : Entity .process) := quoteStmt (.rel Rel.capableOf a b)
 def qMouseCapableOfProcess (a : Entity .cellType) (b : Entity .process) := quoteStmt (.rel Rel.capableOf (inMouse a) b)
 def qExpressesGene (a : Entity .cellType) (b : Entity .gene) := quoteStmt (.rel ⟨.ro, 2292, false⟩ a b)
+def qMouseExpressesGene (a : Entity .cellType) (b : Entity .gene) := quoteStmt (.rel ⟨.ro, 2292, false⟩ (inMouse a) b)
 def qExpressesProtein (a : Entity .cellType) (b : Entity .protein) := quoteStmt (.rel ⟨.ro, 2292, false⟩ a b)
 def qMouseExpressesProtein (a : Entity .cellType) (b : Entity .protein) := quoteStmt (.rel ⟨.ro, 2292, false⟩ (inMouse a) b)
 def qIsACellType (a : Entity .cellType) (b : Entity .cellType) := quoteStmt (.rel Rel.isA a b)
@@ -306,6 +307,20 @@ def quoted_CL_0000821 : List Statement × List Statement × List Statement :=
     [quote 16039575 2005 "This resulted from differences in the B-1b subset: the key population found to produce protective PPS-specific antibody in both wild-type and CD19(-/-) mice." "mouse" (some Taxa.mouse),
      quote 35935999 2022 "The B-1b subtype of B-1 cells secrete IgM to OSE, and unlike B-1a cells, are capable of long-lasting IgM memory." "mouse" (some Taxa.mouse)]])
 
+/-- M1 macrophage: lineage, markers, functions -/
+def quoted_CL_0000863 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesGene CL_0000863 HGNC_7873
+    [quote 42614407 2026 "M1 macrophages are characterized by high expression of inflammatory markers, such as IL-1β, tumor necrosis factor alpha (TNF-α), inducible nitric oxide synthase (iNOS), and IL-6, as well as robust NLRP3 inflammasome activity that triggers acute inflammation." "not stated"],
+   qMouseExpressesGene CL_0000863 HGNC_7873
+    [quote 43058749 2026 "M1 macrophages were defined within the F4/80+ CD11b+ gate by the co-expression of CD38 and iNOS. iNOS is a canonical marker of pro-inflammatory macrophages, and CD38 has been shown to strongly associate with iNOS+ M1 populations, supporting its use as a marker of M1-like polarization [31–33]." "mouse" (some Taxa.mouse),
+     quote 43163723 2026 "The mRNA expression levels of Il1β, Il6, and tumor necrosis factor-α (Tnfα), as well as M1 macrophage polarization markers Inos, were significantly upregulated after 2 h of inflammatory stimulation (Fig. 4B and C, Supplementary Fig. 6A and B)." "mouse" (some Taxa.mouse)],
+   qExpressesProtein CL_0000863 PR_000001438
+    [quote 31333642 2019 "From the functional point of view, M1 macrophages are characterized by their ability to kill pathogens and present their antigens to T lymphocytes for initiation of adaptive responses. Thus, they express CD80, CD86, CIITA, major histocompatibility complex class II receptor (MHC-II), cyclooxygenase 2 (COX-2), and inducible nitric oxide synthase (iNOS) and they produce high levels of pro-inflammatory cytokines, such as TNF-α, IL1-β, IL-6, IL-12, and IL-23, and promote TH-1 responses [extensively reviewed in (12, 13)]." "not stated",
+     quote 41310829 2025 "The surface markers of the two are different, the surface markers of M1 are mainly iNOS (inducible nitric oxide synthase) 、CD80、CD86、TNF-α, the surface markers of M2 are mainly Arg1 (Arginase 1),CD163,CD206 [26] (Fig. 2)." "not stated",
+     quote 42495969 2026 "M1 macrophages have cell markers in CD80, CD86, iNOS, and MHC‐II, whereas M2 have CD163, CD206, and Ym1/2." "not stated"]],
+   [])
+
 /-- lymph node macrophage: lineage, markers, functions -/
 def quoted_CL_0000868 : List Statement × List Statement × List Statement :=
   ([],
@@ -376,6 +391,13 @@ def quoted_CL_0000900 : List Statement × List Statement × List Statement :=
     [quote 42311659 2026 "Naive CD8+ T cells are activated, then proliferate and differentiate into effector CD8+ T cells." "not stated",
      quote 42432776 2026 "Homeostatic proliferation of naïve CD8+ T cells is driven by IL-7 together with tonic TCR-self-pMHC signals [73]." "not stated"]])
 
+/-- Tr1 cell: lineage, markers, functions -/
+def quoted_CL_0000901 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesProtein CL_0000901 PR_000001008
+    [quote 23624599 2013 "By gene expression profiling of human Tr1 cell clones, we identified the surface markers CD49b and lymphocyte activation gene 3 (LAG-3) as being stably and selectively coexpressed on mouse and human Tr1 cells." "human"]],
+   [])
+
 /-- central memory CD4-positive, alpha-beta T cell: lineage, markers, functions -/
 def quoted_CL_0000904 : List Statement × List Statement × List Statement :=
   ([],
@@ -403,6 +425,19 @@ def quoted_CL_0000920 : List Statement × List Statement × List Statement :=
    [],
    [qCapableOfProcess CL_0000920 GO_0050777
     [quote 34335631 2021 "Among other mechanisms, CD8+CD28- Tregs were found to exert their function by induction of tolerance in antigen presenting cells (APC) with subsequent inhibition of CD4+ T cells (7)." "not stated"]])
+
+/-- type I NK T cell: lineage, markers, functions -/
+def quoted_CL_0000921 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesGene CL_0000921 HGNC_12103
+    [quote 41000376 2025 "While the definition of NKT cells, whether based on phenotype, function, or both, remains a topic of debate, iNKT cells represent a distinct T cell population characterized by a recurrent, conserved TCR rearrangement (TRAV10-TRAJ18 in humans) paired with a limited Vβ repertoire (mostly encoded by TRBV25-1 in humans)." "human",
+     quote 42910324 2026 "Type I NKT cells (also called invariant NKT [iNKT] cells), the most extensively studied NKT cell subset, recognize lipid antigens presented by CD1d through the invariant alpha chain of their TCR: Vα24-Jα18 paired with Vβ11 in humans and Vα14-Jα18 paired with Vβ8.2, Vβ7, or Vβ2 in mice." "human"],
+   qExpressesGene CL_0000921 HGNC_12930
+    [quote 34910301 2021 "iNKT cells, with the notable exception of some tissue resident subsets, express and are dependent on the prototypical transcription factor for innate-like T cells, PLZF (encoded by Zbtb16) [604, 613]." "not stated"],
+   qMouseExpressesGene CL_0000921 HGNC_12930
+    [quote 18660811 2008 "We show here that iNKT cells specifically expressed the BTB-zinc finger transcriptional regulator PLZF." "mouse" (some Taxa.mouse),
+     quote 25436972 2015 "Invariant natural killer T cells (iNKT cells) are lipid-sensing innate T cells that are restricted by the antigen-presenting molecule CD1d and express the transcription factor PLZF." "mouse" (some Taxa.mouse)]],
+   [])
 
 /-- CD4-negative, CD8-negative type I NK T cell: lineage, markers, functions -/
 def quoted_CL_0000924 : List Statement × List Statement × List Statement :=
@@ -583,6 +618,13 @@ def quoted_CL_0001022 : List Statement × List Statement × List Statement :=
    [qMouseCapableOfProcess CL_0001022 GO_0001816
     [quote 38111515 2023 "We next examined whether CoH CD115+ monocytes had additional functional differences compared with SPF CD115+ monocytes besides TNF-α production." "mouse" (some Taxa.mouse)]])
 
+/-- T-helper 22 cell: lineage, markers, functions -/
+def quoted_CL_0001042 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesGene CL_0001042 HGNC_4474
+    [quote 19578368 2009 "Here we describe a previously uncharacterized IL-22-producing human helper T cell population that coexpressed the chemokine receptor CCR6 and the skin-homing receptors CCR4 and CCR10." "human"]],
+   [])
+
 /-- activated CD4-positive, alpha-beta T cell, human: lineage, markers, functions -/
 def quoted_CL_0001043 : List Statement × List Statement × List Statement :=
   ([],
@@ -641,6 +683,33 @@ def quoted_CL_0001062 : List Statement × List Statement × List Statement :=
    [],
    [qCapableOfProcess CL_0001062 GO_0001913
     [quote 22691956 2012 "Functional analysis showed that CD8 Temra cells have a highly proinflammatory and cytotoxic profile." "human"]])
+
+/-- group 1 innate lymphoid cell: lineage, markers, functions -/
+def quoted_CL_0001067 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesProtein CL_0001067 PR_000001835
+    [quote 30348985 2018 "ILC1 cells include NK cells and other ILCs characterized by expression of T-bet and production of IFN-γ." "not stated",
+     quote 34910301 2021 "ILC1 express T-box transcription factor T-bet (Tbx21) and produce IFN-γ in response to IL-12 and IL-18 or activating receptor engagement, thus contributing to the response against viruses and intracellular pathogens [1244-1247]." "not stated",
+     quote 40158049 2025 "ILC1s exhibited high expression of T-bet, a master regulator of ILC1 encoded by TBX21, whereas ILC3s showed high expression of RORγt, which is encoded by RORC and responsible for the development of ILC3s (Fig." "human"],
+   qMouseExpressesProtein CL_0001067 PR_000001835
+    [quote 34462601 2021 "CD127+ and CD127− ILC1s expressed comparable levels of the surface molecules Cxcr6, CD49a, CD200r, TRAIL as well as the transcription factors T-bet and Hobit, while lacking expression of CD49b, Eomes and Rorγt, defining them as bona-fide ILC1 (Fig. 1e and Extended Data Fig. 1d, e)." "mouse" (some Taxa.mouse)]],
+   [])
+
+/-- group 2 innate lymphoid cell: lineage, markers, functions -/
+def quoted_CL_0001069 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesProtein CL_0001069 PR_000001941
+    [quote 41445394 2026 "Group 2 innate lymphoid cells (ILC2s) are tissue-resident innate lymphocytes characterized by the absence of antigen-specific receptors ( e. g., TCR/BCR) and the expression of lineage markers such as CRTH2, ST2 (IL-33 receptor), and GATA3 (master transcription factor" "not stated"],
+   qMouseExpressesProtein CL_0001069 PR_000001941
+    [quote 42771476 2026 "Compared with vehicle, OVA sensitization/exposure significantly increased lung ILC2 cells (Figure 1B), as well as the percentage of ILC2 cells expressing the cytokines IL-5 and IL-13 and the transcription factor GATA3 (Figure 1D and Supplemental Figure 2A)." "mouse" (some Taxa.mouse)]],
+   [])
+
+/-- group 3 innate lymphoid cell: lineage, markers, functions -/
+def quoted_CL_0001071 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesGene CL_0001071 HGNC_19100
+    [quote 23715173 2014 "Similar to T helper type 17 (Th17) lineage, type 3 innate lymphoid cells (ILCs) express retinoic acid-related orphan receptor γt (Rorγt) and IL-23R and hence, produce Th17-type cytokines." "not stated"]],
+   [])
 
 /-- NKp46-positive innate lymphoid cell, human: lineage, markers, functions -/
 def quoted_CL_0001076 : List Statement × List Statement × List Statement :=
@@ -868,6 +937,18 @@ def quoted_CL_0002476 : List Statement × List Statement × List Statement :=
    [],
    [])
 
+/-- intraepithelial lymphocyte: lineage, markers, functions -/
+def quoted_CL_0002496 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesProtein CL_0002496 PR_000001010
+    [quote 34067987 2021 "Consequently, small intestinal IELs usually are memory T cells that have been lately identified to belong to the pool of tissue-resident memory (TRM) T cells that are characterized by CD69, CD44 and for the vast majority of IELs by CD103 (syn. integrin alpha E, ITGAE) expression on the cell surface [8]." "not stated",
+     quote 41153806 2025 "IELs permanently reside in the epithelial tissue and do not recirculate because of the expression of CD103 [38,39] that binds to E-cadherin [39,40,41]." "human",
+     quote 41153806 2025 "In small intestine mucosa control, IELs exhibited a cytotoxic T-cell phenotype and were CD3+, CD8+, CD103+, TCRβ+, and LAIR1+." "human",
+     quote 42506616 2026 "Once established within the epithelial layer, the epithelial cells that provide the distinct cytokine signals (like IL-15 and TGF-β) necessary to upregulate T-IELs tissue-retention markers like CD103+ and CD69+, in which the conventional T-IELs become resident T-IELs, and are enable with effector functions, such as cytotoxic properties, cytokine response, proliferation and patrol." "not stated"],
+   qMouseExpressesProtein CL_0002496 PR_000001010
+    [quote 34067987 2021 "Moreover, the vast majority of cells within the IEL compartment stained positive for CD69 and CD103 during serial analysis thus confirming the presence and stable phenotype of classic cell surface markers of IELs/TRMs in our co-culture system." "mouse" (some Taxa.mouse)]],
+   [])
+
 /-- CD1a-positive dermal dendritic cell: lineage, markers, functions -/
 def quoted_CL_0002529 : List Statement × List Statement × List Statement :=
   ([],
@@ -914,6 +995,14 @@ def quoted_CL_0009113 : List Statement × List Statement × List Statement :=
    qCapableOfProcess CL_0009113 GO_0002921
     [quote 29769249 2018 "T follicular regulatory (Tfr) cells are a population of CD4 + T cells that express regulatory T cell markers and have been shown to suppress humoral immunity." "human"]])
 
+/-- double negative T regulatory cell: lineage, markers, functions -/
+def quoted_CL_0011024 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesProtein CL_0011024 PR_000001020
+    [quote 40879484 2025 "TCRαβ+ double-negative T (DNT) cells, characterized as CD3+TCRαβ+CD4−CD8−CD56− (human)/NK1.1− (mouse) T lymphocytes, represent a unique subset of T cells that possess immunoregulatory functions within the immune system." "not stated",
+     quote 42993851 2026 "Double-negative regulatory T cells (DNTreg) are unique antigen-specific regulatory T cells, which are characterized as TCRαβ+CD3+ but do not express CD4, CD8, and NK1.1 (or CD56 in human) (11, 12)." "not stated"]],
+   [])
+
 /-- Axl+ dendritic cell, human: lineage, markers, functions -/
 def quoted_CL_0017009 : List Statement × List Statement × List Statement :=
   ([],
@@ -938,6 +1027,72 @@ def quoted_CL_4030058 : List Statement × List Statement × List Statement :=
    qCapableOfProcess CL_4030058 GO_0032602
     [quote 37706196 2023 "TCR+ macrophages can release CCL2 and have a high phagocytosis capacity, playing a role in inflammation and infectious diseases." "not stated"]])
 
+/-- cycling T cell: lineage, markers, functions -/
+def quoted_CL_4033069 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesGene CL_4033069 HGNC_7107
+    [quote 32783921 2020 "With this approach, five populations were annotated as T cells, including naive T cells (CD3+CCR7+GZMA−), activated CD4+ T cells (CD3+CD4+IL7R+), cytotoxic CD8+ T cells (CD3+CD8+GZMA+), mucosal associated invariant T cells (MAIT cells; CD3+SLC4A10+), and cycling T cells (CD3+MKI67+); four populations were annotated as B cells, including naive B cells (MS4A1+IGHG1−), plasma cells (MZB1+IGHG1+), cycling plasma cells (MZB1+IGHG1+MKI67+), and memory B cells (MS4A1+IGHG1+); two were annotated as NK cells (KLRF1+); and one population was labeled DCs (CD1C+LYZ+) and monocytes (LYZ+CD68+) (Figures 1D and S1A)." "human",
+     quote 43107010 2026 "In CRSwNP, predicted interactions between epithelial populations, particularly Epi_basal_3, and ILC2s, Th2 cells, and cycling T cells (expressing T cell markers together with MKI67 and TOP2A) were more frequently identified than in the available CRSsNP or healthy control cells (Fig. 2A and Supplemental Table 4)." "human",
+     quote 43155636 2026 "Subsets were annotated based on canonical marker expression, including naïve/central memory–like CD4⁺ T cells, regulatory T cells, cytotoxic CD8/NK populations, and a proliferative Cycling T-cell cluster defined by high expression of canonical cell-cycle genes such as MKI67 and TOP2A, consistent with prior single-cell studies [30] (Fig. 2B; Supplementary Table S2)." "human"]],
+   [])
+
+/-- cycling natural killer cell: lineage, markers, functions -/
+def quoted_CL_4033071 : List Statement × List Statement × List Statement :=
+  ([],
+   [qMouseExpressesGene CL_4033071 HGNC_7107
+    [quote 38267402 2024 "Unbiased re-clustering of these cells in isolation revealed 8 clusters, of which 6 were defined as NK cells based upon expression of Ncr1, Eomes, Gzmb and the absence of Cd3e and Il7ra, including a cycling NK cell cluster additionally expressing Mki67 and Birc5 (Fig. 1A, B, Supplementary Fig. 1F)." "mouse" (some Taxa.mouse),
+     quote 42331382 2026 "We showed that the four NK cell clusters correspond to cycling NK cells (Mki67, Birc5 and Nusap1) (NK_4), secreting NK cells (Ccl3, Ccl4, Ccl5) (NK_3), cytotoxic NK cells (Gzmd, Gzme, Gzmc) (NK_2) and finally NK cells with no defining features except expression of the classical NK cells markers Eomes and Ncr1 hereafter referred to as resting NK cells (NK_1) (figure 2, B and C; Online supplementary figure S4C)." "mouse" (some Taxa.mouse)]],
+   [])
+
+/-- cycling monocyte: lineage, markers, functions -/
+def quoted_CL_4033073 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesGene CL_4033073 HGNC_11989
+    [quote 33879890 2021 "Proliferating monocytes and DCs expressing MKI67 and TOP2A were increased with disease severity (Fig. 2a,b)." "human",
+     quote 39126040 2024 "Monocytes 3 (or G2/M cells) were enriched by cell markers of the mitotic cycle (HMGB2, TOP2A, BIRC5), cell differentiation and apoptosis (PLP2, EFHD2, and LGALS1), and macrophage function (CAPG)." "human"],
+   qMouseExpressesGene CL_4033073 HGNC_11989
+    [quote 41592119 2026 "Based on canonical monocyte and macrophage markers [22,36], we identified six distinct cell types: proliferating monocytes (Top2a high), classic monocytes (Ccr2 and Ly6c2 high), transitioning monocyte.macrophages (Ccr2, Adgre1, Cd68 high), patrolling monocyte- macrophages (Spn, Itgam high), inflammatory macrophages (Card11 high), and liver resident Kupffer cells (Marco, Clec4f, Folr2, Timd4 high) (Fig 4B and S4 Table)." "mouse" (some Taxa.mouse)]],
+   [])
+
+/-- cycling CD8-positive, alpha-beta T cell: lineage, markers, functions -/
+def quoted_CL_4033074 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesGene CL_4033074 HGNC_11989
+    [quote 33950524 2021 "Notably, the immune repertoires apparent in TNBC and HER2+ breast cancers were most similar, each comprising a proliferative CD8+ T‐cell cluster (TRM‐like in HER2+, and TRM‐ and TEMRA‐like in TNBC) that expressed an extensive module of cell cycle‐associated genes (e.g., MKI67, PCNA, HMGB2, TOP2A, CCNB2, AURKB, CDK1, CENPF, MCM7) (Figs 7A and B, and EV4B)." "human",
+     quote 41373578 2025 "The proliferating CD8+ T cells mostly express (Log2 Fold Change > 1, pct. > 0.5, adj. p-value < 0.05) markers of cell cycle (MKI67, TOP2A, MCM3/5/6/7, MYBL2) and chromatin reorganization (EZH2, LMNB1, LMNB2, UHRF1)." "human"],
+   qMouseExpressesGene CL_4033074 HGNC_11989
+    [quote 40107246 2025 "The cycling CD8+ T cells are a subset that displays both CD8+ T cell markers and proliferative features (expressing Top2a and Mki67), indicating that they are in an active proliferative state." "mouse" (some Taxa.mouse),
+     quote 41505202 2026 "Exhaustion-related genes (Pdcd1, Havcr2, Tigit, and Tox) were enriched in cluster 2, defined as exhausted CD8+ T cells, and cluster 3 was identified as proliferating CD8+ T cells due to the high expression of Mki67 and Top2a (Supplemental Figure 5, H and I)." "mouse" (some Taxa.mouse)]],
+   [])
+
+/-- cycling macrophage: lineage, markers, functions -/
+def quoted_CL_4033076 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesGene CL_4033076 HGNC_11989
+    [quote 42695089 2026 "CXCL10+ macrophages expressed CXCL10 and SLC40A1; MMP+ plaque‐active macrophages were characterized by MMP8, MMP7, and MMP12; CX3CR1+ resident‐like macrophages expressed CX3CR1, DDR2, and IGFBP5; and proliferating macrophages expressed TOP2A, MKI67, ASPM, and UBE2C (Figure 2B)." "human"],
+   qMouseExpressesGene CL_4033076 HGNC_11989
+    [quote 37922341 2023 "Cluster D denotes a population of cycling macrophages, defined by expression of mKi67, Stmn1 and Top2a (Fig. 4G) and aligned with Cluster 2 in the previous analysis." "mouse" (some Taxa.mouse),
+     quote 42372876 2026 "Strikingly, we found that the most dramatic increases in Lipa−/− Apoe−/− mice were in macrophages (Cluster 2) and proliferating macrophages (Cluster 5) which express marker genes related to cell cycle and proliferation, such as Top2a and Stmn1(Fig. 2B, C, and supplemental Fig. S2)." "mouse" (some Taxa.mouse)]],
+   [])
+
+/-- cycling plasma cell: lineage, markers, functions -/
+def quoted_CL_4047003 : List Statement × List Statement × List Statement :=
+  ([],
+   [qExpressesGene CL_4047003 HGNC_7107
+    [quote 37848421 2023 "CD38, MZB1, MKI67, JCHAIN, XPB1 and PRDM1 were highly expressed in B_Plasmablast (Supplementary Fig. 1f-g and Supplementary Table 2), confirming this cell subtype as cycling plasma cell (also known as plasmablast cell)." "human",
+     quote 41394864 2025 "Elevated expression of CD38, MZB1, MKI67, XBP1, and PRDM1 was observed in plasmablasts, confirming their identity as highly proliferative cycling plasma cells." "human",
+     quote 41875497 2026 "On top of these, cycling plasma cells were defined by high levels of MKI67 and PCNA (Fig. 3N).39 CD3, CD68, and CD138 co-staining revealed distinct pericardial immune cell niches, showing CD3+ T cells and CD138+ plasma cells formed a peripheral “cuff” around granuloma-located macrophages (CD68+) (Fig. 3O)." "human"],
+   qMouseExpressesGene CL_4047003 HGNC_7107
+    [quote 41897307 2026 "Plasma cells were defined as IgD−CD138+ cells, and proliferating plasma cells were identified as Ki-67+ within this gate." "mouse" (some Taxa.mouse)]],
+   [])
+
+/-- migratory dendritic cell: lineage, markers, functions -/
+def quoted_CL_4047054 : List Statement × List Statement × List Statement :=
+  ([],
+   [qMouseExpressesProtein CL_4047054 PR_000001203
+    [quote 36946983 2023 "(D) Histograms illustrate the expression of CCR5 on monocytes (top) and CCR7 on migratory DCs (bottom)." "mouse" (some Taxa.mouse)]],
+   [])
+
 /-- uterine natural killer cell 1, human: lineage, markers, functions -/
 def quoted_CL_4052051 : List Statement × List Statement × List Statement :=
   ([],
@@ -947,6 +1102,6 @@ def quoted_CL_4052051 : List Statement × List Statement × List Statement :=
    qCapableOfProcess CL_4052051 GO_0001974
     [quote 34512661 2021 "The interaction between HLA-C and HLA-G molecules with their receptors on dNK1 cells contributes to trophoblast invasiveness, vascular remodeling, and maintenance of a local microenvironment of immune tolerance (16, 17)." "human"]])
 
-#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000084.1 ++ quoted_CL_0000084.2.1 ++ quoted_CL_0000084.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000113.1 ++ quoted_CL_0000113.2.1 ++ quoted_CL_0000113.2.2) ++ (quoted_CL_0000442.1 ++ quoted_CL_0000442.2.1 ++ quoted_CL_0000442.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000560.1 ++ quoted_CL_0000560.2.1 ++ quoted_CL_0000560.2.2) ++ (quoted_CL_0000576.1 ++ quoted_CL_0000576.2.1 ++ quoted_CL_0000576.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000624.1 ++ quoted_CL_0000624.2.1 ++ quoted_CL_0000624.2.2) ++ (quoted_CL_0000738.1 ++ quoted_CL_0000738.2.1 ++ quoted_CL_0000738.2.2) ++ (quoted_CL_0000766.1 ++ quoted_CL_0000766.2.1 ++ quoted_CL_0000766.2.2) ++ (quoted_CL_0000775.1 ++ quoted_CL_0000775.2.1 ++ quoted_CL_0000775.2.2) ++ (quoted_CL_0000784.1 ++ quoted_CL_0000784.2.1 ++ quoted_CL_0000784.2.2) ++ (quoted_CL_0000785.1 ++ quoted_CL_0000785.2.1 ++ quoted_CL_0000785.2.2) ++ (quoted_CL_0000787.1 ++ quoted_CL_0000787.2.1 ++ quoted_CL_0000787.2.2) ++ (quoted_CL_0000788.1 ++ quoted_CL_0000788.2.1 ++ quoted_CL_0000788.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000790.1 ++ quoted_CL_0000790.2.1 ++ quoted_CL_0000790.2.2) ++ (quoted_CL_0000794.1 ++ quoted_CL_0000794.2.1 ++ quoted_CL_0000794.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000813.1 ++ quoted_CL_0000813.2.1 ++ quoted_CL_0000813.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000815.1 ++ quoted_CL_0000815.2.1 ++ quoted_CL_0000815.2.2) ++ (quoted_CL_0000816.1 ++ quoted_CL_0000816.2.1 ++ quoted_CL_0000816.2.2) ++ (quoted_CL_0000821.1 ++ quoted_CL_0000821.2.1 ++ quoted_CL_0000821.2.2) ++ (quoted_CL_0000868.1 ++ quoted_CL_0000868.2.1 ++ quoted_CL_0000868.2.2) ++ (quoted_CL_0000873.1 ++ quoted_CL_0000873.2.1 ++ quoted_CL_0000873.2.2) ++ (quoted_CL_0000881.1 ++ quoted_CL_0000881.2.1 ++ quoted_CL_0000881.2.2) ++ (quoted_CL_0000883.1 ++ quoted_CL_0000883.2.1 ++ quoted_CL_0000883.2.2) ++ (quoted_CL_0000890.1 ++ quoted_CL_0000890.2.1 ++ quoted_CL_0000890.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000898.1 ++ quoted_CL_0000898.2.1 ++ quoted_CL_0000898.2.2) ++ (quoted_CL_0000900.1 ++ quoted_CL_0000900.2.1 ++ quoted_CL_0000900.2.2) ++ (quoted_CL_0000904.1 ++ quoted_CL_0000904.2.1 ++ quoted_CL_0000904.2.2) ++ (quoted_CL_0000907.1 ++ quoted_CL_0000907.2.1 ++ quoted_CL_0000907.2.2) ++ (quoted_CL_0000913.1 ++ quoted_CL_0000913.2.1 ++ quoted_CL_0000913.2.2) ++ (quoted_CL_0000920.1 ++ quoted_CL_0000920.2.1 ++ quoted_CL_0000920.2.2) ++ (quoted_CL_0000924.1 ++ quoted_CL_0000924.2.1 ++ quoted_CL_0000924.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0000941.1 ++ quoted_CL_0000941.2.1 ++ quoted_CL_0000941.2.2) ++ (quoted_CL_0000942.1 ++ quoted_CL_0000942.2.1 ++ quoted_CL_0000942.2.2) ++ (quoted_CL_0000952.1 ++ quoted_CL_0000952.2.1 ++ quoted_CL_0000952.2.2) ++ (quoted_CL_0000955.1 ++ quoted_CL_0000955.2.1 ++ quoted_CL_0000955.2.2) ++ (quoted_CL_0000958.1 ++ quoted_CL_0000958.2.1 ++ quoted_CL_0000958.2.2) ++ (quoted_CL_0000959.1 ++ quoted_CL_0000959.2.1 ++ quoted_CL_0000959.2.2) ++ (quoted_CL_0000963.1 ++ quoted_CL_0000963.2.1 ++ quoted_CL_0000963.2.2) ++ (quoted_CL_0000966.1 ++ quoted_CL_0000966.2.1 ++ quoted_CL_0000966.2.2) ++ (quoted_CL_0000970.1 ++ quoted_CL_0000970.2.1 ++ quoted_CL_0000970.2.2) ++ (quoted_CL_0000971.1 ++ quoted_CL_0000971.2.1 ++ quoted_CL_0000971.2.2) ++ (quoted_CL_0000972.1 ++ quoted_CL_0000972.2.1 ++ quoted_CL_0000972.2.2) ++ (quoted_CL_0000989.1 ++ quoted_CL_0000989.2.1 ++ quoted_CL_0000989.2.2) ++ (quoted_CL_0000990.1 ++ quoted_CL_0000990.2.1 ++ quoted_CL_0000990.2.2) ++ (quoted_CL_0001006.1 ++ quoted_CL_0001006.2.1 ++ quoted_CL_0001006.2.2) ++ (quoted_CL_0001007.1 ++ quoted_CL_0001007.2.1 ++ quoted_CL_0001007.2.2) ++ (quoted_CL_0001009.1 ++ quoted_CL_0001009.2.1 ++ quoted_CL_0001009.2.2) ++ (quoted_CL_0001010.1 ++ quoted_CL_0001010.2.1 ++ quoted_CL_0001010.2.2) ++ (quoted_CL_0001014.1 ++ quoted_CL_0001014.2.1 ++ quoted_CL_0001014.2.2) ++ (quoted_CL_0001017.1 ++ quoted_CL_0001017.2.1 ++ quoted_CL_0001017.2.2) ++ (quoted_CL_0001022.1 ++ quoted_CL_0001022.2.1 ++ quoted_CL_0001022.2.2) ++ (quoted_CL_0001043.1 ++ quoted_CL_0001043.2.1 ++ quoted_CL_0001043.2.2) ++ (quoted_CL_0001044.1 ++ quoted_CL_0001044.2.1 ++ quoted_CL_0001044.2.2) ++ (quoted_CL_0001046.1 ++ quoted_CL_0001046.2.1 ++ quoted_CL_0001046.2.2) ++ (quoted_CL_0001050.1 ++ quoted_CL_0001050.2.1 ++ quoted_CL_0001050.2.2) ++ (quoted_CL_0001054.1 ++ quoted_CL_0001054.2.1 ++ quoted_CL_0001054.2.2) ++ (quoted_CL_0001055.1 ++ quoted_CL_0001055.2.1 ++ quoted_CL_0001055.2.2) ++ (quoted_CL_0001058.1 ++ quoted_CL_0001058.2.1 ++ quoted_CL_0001058.2.2) ++ (quoted_CL_0001062.1 ++ quoted_CL_0001062.2.1 ++ quoted_CL_0001062.2.2) ++ (quoted_CL_0001076.1 ++ quoted_CL_0001076.2.1 ++ quoted_CL_0001076.2.2) ++ (quoted_CL_0001077.1 ++ quoted_CL_0001077.2.1 ++ quoted_CL_0001077.2.2) ++ (quoted_CL_0001078.1 ++ quoted_CL_0001078.2.1 ++ quoted_CL_0001078.2.2) ++ (quoted_CL_0001079.1 ++ quoted_CL_0001079.2.1 ++ quoted_CL_0001079.2.2) ++ (quoted_CL_0001080.1 ++ quoted_CL_0001080.2.1 ++ quoted_CL_0001080.2.2) ++ (quoted_CL_0001081.1 ++ quoted_CL_0001081.2.1 ++ quoted_CL_0001081.2.2) ++ (quoted_CL_0001087.1 ++ quoted_CL_0001087.2.1 ++ quoted_CL_0001087.2.2) ++ (quoted_CL_0001201.1 ++ quoted_CL_0001201.2.1 ++ quoted_CL_0001201.2.2) ++ (quoted_CL_0001204.1 ++ quoted_CL_0001204.2.1 ++ quoted_CL_0001204.2.2) ++ (quoted_CL_0002040.1 ++ quoted_CL_0002040.2.1 ++ quoted_CL_0002040.2.2) ++ (quoted_CL_0002048.1 ++ quoted_CL_0002048.2.1 ++ quoted_CL_0002048.2.2) ++ (quoted_CL_0002052.1 ++ quoted_CL_0002052.2.1 ++ quoted_CL_0002052.2.2) ++ (quoted_CL_0002057.1 ++ quoted_CL_0002057.2.1 ++ quoted_CL_0002057.2.2) ++ (quoted_CL_0002058.1 ++ quoted_CL_0002058.2.1 ++ quoted_CL_0002058.2.2) ++ (quoted_CL_0002059.1 ++ quoted_CL_0002059.2.1 ++ quoted_CL_0002059.2.2) ++ (quoted_CL_0002348.1 ++ quoted_CL_0002348.2.1 ++ quoted_CL_0002348.2.2) ++ (quoted_CL_0002393.1 ++ quoted_CL_0002393.2.1 ++ quoted_CL_0002393.2.2) ++ (quoted_CL_0002395.1 ++ quoted_CL_0002395.2.1 ++ quoted_CL_0002395.2.2) ++ (quoted_CL_0002396.1 ++ quoted_CL_0002396.2.1 ++ quoted_CL_0002396.2.2) ++ (quoted_CL_0002397.1 ++ quoted_CL_0002397.2.1 ++ quoted_CL_0002397.2.2) ++ (quoted_CL_0002400.1 ++ quoted_CL_0002400.2.1 ++ quoted_CL_0002400.2.2) ++ (quoted_CL_0002405.1 ++ quoted_CL_0002405.2.1 ++ quoted_CL_0002405.2.2) ++ (quoted_CL_0002419.1 ++ quoted_CL_0002419.2.1 ++ quoted_CL_0002419.2.2) ++ (quoted_CL_0002420.1 ++ quoted_CL_0002420.2.1 ++ quoted_CL_0002420.2.2) ++ (quoted_CL_0002423.1 ++ quoted_CL_0002423.2.1 ++ quoted_CL_0002423.2.2) ++ (quoted_CL_0002424.1 ++ quoted_CL_0002424.2.1 ++ quoted_CL_0002424.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2) ++ (quoted_CL_0002529.1 ++ quoted_CL_0002529.2.1 ++ quoted_CL_0002529.2.2) ++ (quoted_CL_0009111.1 ++ quoted_CL_0009111.2.1 ++ quoted_CL_0009111.2.2) ++ (quoted_CL_0009112.1 ++ quoted_CL_0009112.2.1 ++ quoted_CL_0009112.2.2) ++ (quoted_CL_0009113.1 ++ quoted_CL_0009113.2.1 ++ quoted_CL_0009113.2.2) ++ (quoted_CL_0017009.1 ++ quoted_CL_0017009.2.1 ++ quoted_CL_0017009.2.2) ++ (quoted_CL_0020031.1 ++ quoted_CL_0020031.2.1 ++ quoted_CL_0020031.2.2) ++ (quoted_CL_4030058.1 ++ quoted_CL_4030058.2.1 ++ quoted_CL_4030058.2.2) ++ (quoted_CL_4052051.1 ++ quoted_CL_4052051.2.1 ++ quoted_CL_4052051.2.2)).all Statement.taxonConsistent
+#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000084.1 ++ quoted_CL_0000084.2.1 ++ quoted_CL_0000084.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000113.1 ++ quoted_CL_0000113.2.1 ++ quoted_CL_0000113.2.2) ++ (quoted_CL_0000442.1 ++ quoted_CL_0000442.2.1 ++ quoted_CL_0000442.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000560.1 ++ quoted_CL_0000560.2.1 ++ quoted_CL_0000560.2.2) ++ (quoted_CL_0000576.1 ++ quoted_CL_0000576.2.1 ++ quoted_CL_0000576.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000624.1 ++ quoted_CL_0000624.2.1 ++ quoted_CL_0000624.2.2) ++ (quoted_CL_0000738.1 ++ quoted_CL_0000738.2.1 ++ quoted_CL_0000738.2.2) ++ (quoted_CL_0000766.1 ++ quoted_CL_0000766.2.1 ++ quoted_CL_0000766.2.2) ++ (quoted_CL_0000775.1 ++ quoted_CL_0000775.2.1 ++ quoted_CL_0000775.2.2) ++ (quoted_CL_0000784.1 ++ quoted_CL_0000784.2.1 ++ quoted_CL_0000784.2.2) ++ (quoted_CL_0000785.1 ++ quoted_CL_0000785.2.1 ++ quoted_CL_0000785.2.2) ++ (quoted_CL_0000787.1 ++ quoted_CL_0000787.2.1 ++ quoted_CL_0000787.2.2) ++ (quoted_CL_0000788.1 ++ quoted_CL_0000788.2.1 ++ quoted_CL_0000788.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000790.1 ++ quoted_CL_0000790.2.1 ++ quoted_CL_0000790.2.2) ++ (quoted_CL_0000794.1 ++ quoted_CL_0000794.2.1 ++ quoted_CL_0000794.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000813.1 ++ quoted_CL_0000813.2.1 ++ quoted_CL_0000813.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000815.1 ++ quoted_CL_0000815.2.1 ++ quoted_CL_0000815.2.2) ++ (quoted_CL_0000816.1 ++ quoted_CL_0000816.2.1 ++ quoted_CL_0000816.2.2) ++ (quoted_CL_0000821.1 ++ quoted_CL_0000821.2.1 ++ quoted_CL_0000821.2.2) ++ (quoted_CL_0000863.1 ++ quoted_CL_0000863.2.1 ++ quoted_CL_0000863.2.2) ++ (quoted_CL_0000868.1 ++ quoted_CL_0000868.2.1 ++ quoted_CL_0000868.2.2) ++ (quoted_CL_0000873.1 ++ quoted_CL_0000873.2.1 ++ quoted_CL_0000873.2.2) ++ (quoted_CL_0000881.1 ++ quoted_CL_0000881.2.1 ++ quoted_CL_0000881.2.2) ++ (quoted_CL_0000883.1 ++ quoted_CL_0000883.2.1 ++ quoted_CL_0000883.2.2) ++ (quoted_CL_0000890.1 ++ quoted_CL_0000890.2.1 ++ quoted_CL_0000890.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000898.1 ++ quoted_CL_0000898.2.1 ++ quoted_CL_0000898.2.2) ++ (quoted_CL_0000900.1 ++ quoted_CL_0000900.2.1 ++ quoted_CL_0000900.2.2) ++ (quoted_CL_0000901.1 ++ quoted_CL_0000901.2.1 ++ quoted_CL_0000901.2.2) ++ (quoted_CL_0000904.1 ++ quoted_CL_0000904.2.1 ++ quoted_CL_0000904.2.2) ++ (quoted_CL_0000907.1 ++ quoted_CL_0000907.2.1 ++ quoted_CL_0000907.2.2) ++ (quoted_CL_0000913.1 ++ quoted_CL_0000913.2.1 ++ quoted_CL_0000913.2.2) ++ (quoted_CL_0000920.1 ++ quoted_CL_0000920.2.1 ++ quoted_CL_0000920.2.2) ++ (quoted_CL_0000921.1 ++ quoted_CL_0000921.2.1 ++ quoted_CL_0000921.2.2) ++ (quoted_CL_0000924.1 ++ quoted_CL_0000924.2.1 ++ quoted_CL_0000924.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0000941.1 ++ quoted_CL_0000941.2.1 ++ quoted_CL_0000941.2.2) ++ (quoted_CL_0000942.1 ++ quoted_CL_0000942.2.1 ++ quoted_CL_0000942.2.2) ++ (quoted_CL_0000952.1 ++ quoted_CL_0000952.2.1 ++ quoted_CL_0000952.2.2) ++ (quoted_CL_0000955.1 ++ quoted_CL_0000955.2.1 ++ quoted_CL_0000955.2.2) ++ (quoted_CL_0000958.1 ++ quoted_CL_0000958.2.1 ++ quoted_CL_0000958.2.2) ++ (quoted_CL_0000959.1 ++ quoted_CL_0000959.2.1 ++ quoted_CL_0000959.2.2) ++ (quoted_CL_0000963.1 ++ quoted_CL_0000963.2.1 ++ quoted_CL_0000963.2.2) ++ (quoted_CL_0000966.1 ++ quoted_CL_0000966.2.1 ++ quoted_CL_0000966.2.2) ++ (quoted_CL_0000970.1 ++ quoted_CL_0000970.2.1 ++ quoted_CL_0000970.2.2) ++ (quoted_CL_0000971.1 ++ quoted_CL_0000971.2.1 ++ quoted_CL_0000971.2.2) ++ (quoted_CL_0000972.1 ++ quoted_CL_0000972.2.1 ++ quoted_CL_0000972.2.2) ++ (quoted_CL_0000989.1 ++ quoted_CL_0000989.2.1 ++ quoted_CL_0000989.2.2) ++ (quoted_CL_0000990.1 ++ quoted_CL_0000990.2.1 ++ quoted_CL_0000990.2.2) ++ (quoted_CL_0001006.1 ++ quoted_CL_0001006.2.1 ++ quoted_CL_0001006.2.2) ++ (quoted_CL_0001007.1 ++ quoted_CL_0001007.2.1 ++ quoted_CL_0001007.2.2) ++ (quoted_CL_0001009.1 ++ quoted_CL_0001009.2.1 ++ quoted_CL_0001009.2.2) ++ (quoted_CL_0001010.1 ++ quoted_CL_0001010.2.1 ++ quoted_CL_0001010.2.2) ++ (quoted_CL_0001014.1 ++ quoted_CL_0001014.2.1 ++ quoted_CL_0001014.2.2) ++ (quoted_CL_0001017.1 ++ quoted_CL_0001017.2.1 ++ quoted_CL_0001017.2.2) ++ (quoted_CL_0001022.1 ++ quoted_CL_0001022.2.1 ++ quoted_CL_0001022.2.2) ++ (quoted_CL_0001042.1 ++ quoted_CL_0001042.2.1 ++ quoted_CL_0001042.2.2) ++ (quoted_CL_0001043.1 ++ quoted_CL_0001043.2.1 ++ quoted_CL_0001043.2.2) ++ (quoted_CL_0001044.1 ++ quoted_CL_0001044.2.1 ++ quoted_CL_0001044.2.2) ++ (quoted_CL_0001046.1 ++ quoted_CL_0001046.2.1 ++ quoted_CL_0001046.2.2) ++ (quoted_CL_0001050.1 ++ quoted_CL_0001050.2.1 ++ quoted_CL_0001050.2.2) ++ (quoted_CL_0001054.1 ++ quoted_CL_0001054.2.1 ++ quoted_CL_0001054.2.2) ++ (quoted_CL_0001055.1 ++ quoted_CL_0001055.2.1 ++ quoted_CL_0001055.2.2) ++ (quoted_CL_0001058.1 ++ quoted_CL_0001058.2.1 ++ quoted_CL_0001058.2.2) ++ (quoted_CL_0001062.1 ++ quoted_CL_0001062.2.1 ++ quoted_CL_0001062.2.2) ++ (quoted_CL_0001067.1 ++ quoted_CL_0001067.2.1 ++ quoted_CL_0001067.2.2) ++ (quoted_CL_0001069.1 ++ quoted_CL_0001069.2.1 ++ quoted_CL_0001069.2.2) ++ (quoted_CL_0001071.1 ++ quoted_CL_0001071.2.1 ++ quoted_CL_0001071.2.2) ++ (quoted_CL_0001076.1 ++ quoted_CL_0001076.2.1 ++ quoted_CL_0001076.2.2) ++ (quoted_CL_0001077.1 ++ quoted_CL_0001077.2.1 ++ quoted_CL_0001077.2.2) ++ (quoted_CL_0001078.1 ++ quoted_CL_0001078.2.1 ++ quoted_CL_0001078.2.2) ++ (quoted_CL_0001079.1 ++ quoted_CL_0001079.2.1 ++ quoted_CL_0001079.2.2) ++ (quoted_CL_0001080.1 ++ quoted_CL_0001080.2.1 ++ quoted_CL_0001080.2.2) ++ (quoted_CL_0001081.1 ++ quoted_CL_0001081.2.1 ++ quoted_CL_0001081.2.2) ++ (quoted_CL_0001087.1 ++ quoted_CL_0001087.2.1 ++ quoted_CL_0001087.2.2) ++ (quoted_CL_0001201.1 ++ quoted_CL_0001201.2.1 ++ quoted_CL_0001201.2.2) ++ (quoted_CL_0001204.1 ++ quoted_CL_0001204.2.1 ++ quoted_CL_0001204.2.2) ++ (quoted_CL_0002040.1 ++ quoted_CL_0002040.2.1 ++ quoted_CL_0002040.2.2) ++ (quoted_CL_0002048.1 ++ quoted_CL_0002048.2.1 ++ quoted_CL_0002048.2.2) ++ (quoted_CL_0002052.1 ++ quoted_CL_0002052.2.1 ++ quoted_CL_0002052.2.2) ++ (quoted_CL_0002057.1 ++ quoted_CL_0002057.2.1 ++ quoted_CL_0002057.2.2) ++ (quoted_CL_0002058.1 ++ quoted_CL_0002058.2.1 ++ quoted_CL_0002058.2.2) ++ (quoted_CL_0002059.1 ++ quoted_CL_0002059.2.1 ++ quoted_CL_0002059.2.2) ++ (quoted_CL_0002348.1 ++ quoted_CL_0002348.2.1 ++ quoted_CL_0002348.2.2) ++ (quoted_CL_0002393.1 ++ quoted_CL_0002393.2.1 ++ quoted_CL_0002393.2.2) ++ (quoted_CL_0002395.1 ++ quoted_CL_0002395.2.1 ++ quoted_CL_0002395.2.2) ++ (quoted_CL_0002396.1 ++ quoted_CL_0002396.2.1 ++ quoted_CL_0002396.2.2) ++ (quoted_CL_0002397.1 ++ quoted_CL_0002397.2.1 ++ quoted_CL_0002397.2.2) ++ (quoted_CL_0002400.1 ++ quoted_CL_0002400.2.1 ++ quoted_CL_0002400.2.2) ++ (quoted_CL_0002405.1 ++ quoted_CL_0002405.2.1 ++ quoted_CL_0002405.2.2) ++ (quoted_CL_0002419.1 ++ quoted_CL_0002419.2.1 ++ quoted_CL_0002419.2.2) ++ (quoted_CL_0002420.1 ++ quoted_CL_0002420.2.1 ++ quoted_CL_0002420.2.2) ++ (quoted_CL_0002423.1 ++ quoted_CL_0002423.2.1 ++ quoted_CL_0002423.2.2) ++ (quoted_CL_0002424.1 ++ quoted_CL_0002424.2.1 ++ quoted_CL_0002424.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2) ++ (quoted_CL_0002496.1 ++ quoted_CL_0002496.2.1 ++ quoted_CL_0002496.2.2) ++ (quoted_CL_0002529.1 ++ quoted_CL_0002529.2.1 ++ quoted_CL_0002529.2.2) ++ (quoted_CL_0009111.1 ++ quoted_CL_0009111.2.1 ++ quoted_CL_0009111.2.2) ++ (quoted_CL_0009112.1 ++ quoted_CL_0009112.2.1 ++ quoted_CL_0009112.2.2) ++ (quoted_CL_0009113.1 ++ quoted_CL_0009113.2.1 ++ quoted_CL_0009113.2.2) ++ (quoted_CL_0011024.1 ++ quoted_CL_0011024.2.1 ++ quoted_CL_0011024.2.2) ++ (quoted_CL_0017009.1 ++ quoted_CL_0017009.2.1 ++ quoted_CL_0017009.2.2) ++ (quoted_CL_0020031.1 ++ quoted_CL_0020031.2.1 ++ quoted_CL_0020031.2.2) ++ (quoted_CL_4030058.1 ++ quoted_CL_4030058.2.1 ++ quoted_CL_4030058.2.2) ++ (quoted_CL_4033069.1 ++ quoted_CL_4033069.2.1 ++ quoted_CL_4033069.2.2) ++ (quoted_CL_4033071.1 ++ quoted_CL_4033071.2.1 ++ quoted_CL_4033071.2.2) ++ (quoted_CL_4033073.1 ++ quoted_CL_4033073.2.1 ++ quoted_CL_4033073.2.2) ++ (quoted_CL_4033074.1 ++ quoted_CL_4033074.2.1 ++ quoted_CL_4033074.2.2) ++ (quoted_CL_4033076.1 ++ quoted_CL_4033076.2.1 ++ quoted_CL_4033076.2.2) ++ (quoted_CL_4047003.1 ++ quoted_CL_4047003.2.1 ++ quoted_CL_4047003.2.2) ++ (quoted_CL_4047054.1 ++ quoted_CL_4047054.2.1 ++ quoted_CL_4047054.2.2) ++ (quoted_CL_4052051.1 ++ quoted_CL_4052051.2.1 ++ quoted_CL_4052051.2.2)).all Statement.taxonConsistent
 
 end BioLean.Immune.CL

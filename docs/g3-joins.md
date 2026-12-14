@@ -1569,6 +1569,84 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.13g: Parkinson's, the 11 symptom links still short after G3.13f and G3.16d
+
+**Symptoms 27 to 30 of 58 (46.6 to 51.7 percent): dystonia, monotonic speech and visual hallucination join.**
+Parkinson's lowest share 46.6 to 51.7 percent: G3.17s (landed first) raised genes to 26 of 39, so symptoms set it;
+steps 35 of 38 and treatments 18 of 27 are unchanged. G3.16d had already joined hallucinations and dysphagia, so 11 of G3.13f's 13 were left: 4 with 1
+paper (dystonia, hypomimic face, shuffling gait, monotonic speech) and 7 with none.
+
+**Cheapest first: quotes found on one link that name another's symptom.** A scan of every found quote in
+`data/evidence/` for the 11 symptoms' words gave two new rows (ids `-x0n` in `symptoms/marks.tsv`, Opus-checked with
+`check`, no search):
+- **Monotonic speech, 2nd paper:** 41682687 (read for weak voice): hypokinetic dysarthria "caused by basal ganglia
+  dysfunction", with "monopitch" among its typical features. Same shape as weak voice's accepted quote, so it
+  carries the same caution (the causal sentence is about the dysarthria, and the symptom is listed as a feature).
+- **Visual hallucination, 1st paper:** 42477717's Harding sentence ("a positive association between LB density in
+  the basal nucleus and the experience of visual hallucinations in PD patients"); the meaning accepts correlation.
+- **Against visual hallucination:** 20563819 (rejected on dementia because it says cognitive decline) also names
+  visual hallucinations: "Most studies failed to correlate Lewy body density with ... visual hallucinations". The
+  meaning accepts correlation for, so a failed correlation counts against (PR 141's one reading both ways). Opus and
+  this read both keep it. The link is contested.
+- Shuffling gait's candidate (42873566, rejected on parkinsonism) is already its one paper, so no gain there.
+
+**Two meaning decisions.**
+- **Dopa-responsive parkinsonism: "motor symptoms" that levodopa improves does not count** (42125157 stays out).
+  The meaning already says "a symptom's response to a drug alone is not the link"; "Levodopa improves motor
+  symptoms by restoring dopamine deficiency" is a drug's mechanism, and "motor symptoms" is broader than
+  parkinsonism (it covers dyskinesia, freezing, dysarthria), the D5 rule. The fresh search found 3 more papers of the
+  same kind (DAT binding against bradykinesia, rigidity or "cardinal motor features"); all are rejected by hand
+  (`symptoms/rejected.tsv`). A better shape than more search: the HPO term is parkinsonism plus a treatment
+  response, and the model already holds both (parkinsonism joined, levodopa joined). Counting it from those two
+  would be a rule change for Dan, not a link.
+- **Nigral gliosis is a restatement of neuroinflammation unless the quote names a signal.** Gliosis (reactive
+  astrocytes and microglia) is part of what "neuroinflammation" means, so a quote showing activated glia in the nigra
+  says the step, not the link. The meaning now asks for a named signal (microglial TNF-alpha, IL-1alpha, IL-1beta, C1q,
+  other cytokines, inflammasome, alpha-synuclein acting through microglia) that causes, drives or correlates with
+  nigral or midbrain gliosis, and says the restatement and gliosis from neuron loss alone are not the link. Opus
+  reread its 6 found quotes and 25 papers under it: 0 sound.
+
+**Fresh Opus search on what remained.** Pending route, Opus subagents only: searcher, extractor and checker all
+Opus (no Haiku stage, so no recheck), `--keep-earlier`, batch 4, the 10 links still short (monotonic speech had its 2
+papers from the scan). Most queries were cached from G3.13d's Opus runs, so the round was the reading: 118 Opus
+calls in 5 rounds, 26 subagents (each link 24 to 31 papers from Opus's queries; earlier runs read up to 52). Opus called sound: dystonia 41004649 (new), visual hallucination 42741404 and
+43136440 (new), pill-rolling tremor 42097154, dopa-responsive parkinsonism 3 papers. Read by hand against D5:
+- **Kept: dystonia 41004649** (a Parkinson's clinic review of running-induced dystonia): "Dystonia is likely mediated
+  by central processing abnormalities in areas such as the basal ganglia, cerebellum, supplementary motor areas and
+  sensorimotor cortex". Hedged, about dystonia in general (as its first paper, 42581342, on pain in PD), and the basal
+  ganglia are one of four sites named. It passes the meaning ("underlies", hedges allowed as for constipation), but it
+  is the weakest join here.
+- **Kept: visual hallucination 42741404** ("correlations between visual hallucinations and Lewy body pathology in
+  neocortical and limbic regions of PD patients") **and 43136440** (a conference abstract supplement: a component
+  "linking sleep disturbances and visual hallucinations with Lewy Body pathology"; its cohort is not named in the
+  quote). The link holds 3 papers for, 1 against: contested, at the bar.
+- **Rejected:** pill-rolling tremor 42097154 says "rest tremor" (the G3.13b and f rule); the 3 dopa-responsive papers
+  as above.
+- **Still short (8):** hypomimic face and shuffling gait 1 paper; mask-like facies, cogwheel rigidity, pill-rolling
+  tremor, dopa-responsive parkinsonism, nigral gliosis and leg dystonia 0 (leg dystonia: 25 papers reread by Opus, no quote).
+  Pill-rolling tremor now has 27 found quotes, every one saying rest or Parkinson tremor: the literature does not use
+  the HPO term in a causal sentence.
+
+**Other diseases.** `other_disease_quotes.py` covers the small diseases only. By hand: none of the 6 new quotes is
+about another disease. 41004649 and 42581342 (dystonia) are about dystonia in general, in papers on Parkinson's;
+42477717 is from a Lewy body disease paper but its sentence says PD patients; 43136440's cohort is unstated.
+
+**Read-outs (Parkinson's, on top of G3.17s).** 119 links (118), 110 at the bar (107), 67 established, 48 unsupported, 4
+contested (3); 18 with a sound quote against (17); 488 quotes (482), 76 human (72).
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    # the cross-link rows (ids -x0n) are in $P/symptoms/marks.tsv; their Opus check:
+    uv run python scripts/evidence/link_evidence.py check --links ${P}_symptom_links.json \
+        --ids S-monotonicSpeech,S-visualHallucination --quotes XQ.tsv --out OUT --checker-model opus --pending FILE
+    # monotonic speech's row then appended to $P/symptoms-opus/quotes.tsv and marks.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --keep-earlier --link-workers 6 --pending FILE \
+        --ids S-dystonia,S-hypomimicFace,S-shufflingGait,S-visualHallucination,S-maskLikeFacies,S-cogwheelRigidity,S-pillRollingTremor,S-dopaResponsiveParkinsonism,S-nigralGliosis,S-legDystonia
+    uv run python scripts/evidence/link_evidence.py review --links ${P}_symptom_links.json --out $P/symptoms \
+        --lean $M/SymptomStatements.lean --recheck $P/symptoms-opus --rejected $P/symptoms/rejected.tsv
+    # then render_joins.py for symptoms and render_step_chains.py as in "G3.16a, b"
+
 ## G3.13f: Parkinson's, Opus reads every found quote on the 17 symptom links still short
 
 **Symptoms 21 to 25 of 58 (36.2 to 43.1 percent): dementia, micrographia, weak voice and urinary urgency join.**
@@ -2959,6 +3037,102 @@ Rerun (cached, so free):
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
         --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.17f"
+
+## G3.17s: Parkinson's, the 21 unjoined genes
+
+**Why each is short (2026-12-14, before any search).** Genes were Parkinson's lowest share, 18 of 39 (46.2 percent;
+D12's Open Targets list at 0.7). Steps (35 of 38) and treatments (18 of 27) are higher, so genes decide whether the
+first large disease can reach 90 percent (36 of 39). "Placed" means a curated (non-IEA) human GO process annotation
+reaches a step (`gene_steps.tsv`, G3.17); the GO processes listed are each gene's curated ones.
+
+| gene | Open Targets score | why short | detail |
+|---|---:|---|---|
+| LRRK2 | 0.93 | placed (step 13), 1 sound paper | G3.8 link, 4 quotes from a small early search, checked by Haiku only |
+| FBXO7 | 0.88 | placed (step 5), 1 for, 1 against | G3.8 link, 3 quotes, Haiku only |
+| VPS13C | 0.82 | placed (step 13), 1 sound paper | G3.8 link, 5 quotes, Haiku only |
+| MAPT | 0.72 | placed by hand (step 1), 1 sound paper | G3.8 link, 6 quotes, Haiku only; GO places it on steps 4, 5, 8, 9, 13, 25 |
+| GAK | 0.76 | placed (step 28), no sound quote | 48 papers and 3 hand seeds (G3.17p, q): its papers say clathrin-mediated endocytosis in general, not at the synapse (G3.17r) |
+| HIP1R | 0.81 | dropped (G3.17q) | its one placement and one paper are BAK-dependent death in 293T cells |
+| BST1 | 0.84 | dropped (G3.17f) | one TAS on superoxide metabolism; curated processes are neutrophil and B-cell work |
+| NR4A2 | 0.77 | no step placement | dopaminergic neuron differentiation (IBA, ISS), negative regulation of apoptotic signalling (IMP); Nurr1 keeps adult midbrain dopamine neurons, so step 1 is credible |
+| TMEM175 | 0.88 | no step placement | lysosomal lumen pH elevation (IDA), K+ and H+ transport; step 13's GO terms do not include lysosomal pH, so step 13 is credible by hand |
+| CTSB | 0.74 | no step placement | proteolysis, protein catabolic process; a lysosomal protease that degrades alpha-synuclein fibrils, so step 13 is credible |
+| ITPKB | 0.82 | no step placement | inositol trisphosphate metabolism (IDA), cellular response to calcium; its loss raises ER-to-mitochondria calcium and alpha-synuclein aggregation, so step 4 is credible |
+| CD38 | 0.73 | no step placement | T and B cell activation (IMP, IDA); GO-CAM near step 7 only; CD38 knockout damps microglial activation, so step 8 is credible but weaker |
+| TMEM163 | 0.76 | no step placement | zinc export (IDA), myelination (IMP); no step on zinc |
+| PACRG | 0.85 | no step placement | one TAS (response to unfolded protein); it shares PRKN's promoter, so its score likely rides on PRKN |
+| DDOST | 0.92 | no step placement | N-linked glycosylation; only a broad term reaches a step; it sits next to PINK1 on 1p36 |
+| SLC2A13 | 0.75 | no step placement | myo-inositol transport; next to LRRK2 on 12q12, likely the same signal |
+| FLG, HRNR | 0.73, 0.71 | no step placement | skin barrier (cornification); no brain role known |
+| SIPA1L2, IGSF9B | 0.76, 0.77 | no step placement | no curated process |
+| ENSG00000288636 | 0.84 | no step placement | no gene symbol, no protein |
+
+None of the 21 is contested (GPNMB, the one contested gene link, joins).
+
+**Step out (rule 4).** No import places any of the 15 unplaced genes on a step.
+- *Reactome and GO-CAM*: G3.17k's `gene_routes.tsv` already ran both for Parkinson's: neither reaches a step for any
+  of the 15 (CD38 only lands near step 7 by a GO-CAM model).
+- *SIGNOR*: its Parkinson's pathway (SIGNOR-PD, 35 relations, fetched 2026-12-14) names none of the 15; its one
+  unjoined gene is LRRK2 (on AKT1 and on SNCA serine 129), not on LRRK2's step.
+- *Curated GO*: as in the table; the credible steps come from what the proteins are known to do, not from GO.
+- *One new step?* No. The 5 credible genes fit steps the model has (1, 4, 8, 13). The other 9 have no
+  Parkinson's mechanism to model: 3 sit next to a joined gene at their locus (PACRG by PRKN, DDOST by PINK1,
+  SLC2A13 by LRRK2), and the rest are skin genes, a zinc exporter or have no known function.
+
+**So the ceiling is about 28 of 39 (71.8 percent), not 90.** 18 joined, the 4 G3.8 links, GAK and the 5 credible
+new links make 28. Reaching 36 of 39 would need 8 of the other 11 (the 9 above and the 2 dropped), which have no
+Parkinson's mechanism. Under D12's Open Targets list at 0.7, Parkinson's cannot reach 90 percent on genes; that is a
+decision for Dan (a higher cut, Open Targets' locus-to-gene score, or one gene per locus).
+
+**The batch: 9 genes, genes 18 to 26 of 39 (46.2 to 66.7 percent).** Parkinson's lowest share moves 46.2 to 46.6
+percent, now set by symptoms (27 of 58). Steps (35 of 38) and treatments (18 of 27) are unchanged.
+
+- *Which 9.* The 4 G3.8 links (LRRK2, FBXO7, VPS13C, MAPT), searched little and checked by Haiku only, and the 5
+  credible unplaced genes, placed by hand with one decision row each (`gene_link_decisions.tsv`; entities in
+  `JoinEntities.lean`): NR4A2 lowers dopaminergic neuron loss (step 1), TMEM175 and CTSB raise autophagy-lysosome
+  function (step 13), ITPKB lowers alpha-synuclein aggregation (step 4), CD38 raises neuroinflammation (step 8). Each
+  meaning says what counts as the step (for CTSB, its protease activity alone does not).
+- *Search (2026-12-14), pending route as G3.17p:* Haiku 5.5 subagents wrote the queries, read up to 48 papers a link
+  (`--keep-earlier`) and checked the quotes (4 rounds; Europe PMC answered 502 and 503 for long stretches, so rounds
+  were slow, not lost). 30 to 47 papers a link, 108 quotes, Haiku called 52 sound. **Opus 5.5 checked all 108** (18
+  of the old quotes first, then 90): 58 sound (56 for, 2 against). Every Opus-sound quote was then read by hand for the
+  gene (or its protein) and the step; none was turned down.
+
+| gene | papers for | against | the quotes, in short |
+|---|---:|---:|---|
+| **LRRK2** | 8 | 0 | mutant MEFs and R1441G knock-in cells: lower lysosomal degradation and CMA (30983487); LRRK2 inhibition improves lysosomal function (40899651); a review of G2019S neurons with less acidic lysosomes and lower autophagic flux (32523507); 4 more reviews |
+| **FBXO7** | 5 | 1 | mutations lower membrane potential and raise ROS (40189860, a citing sentence); a review: mutant FBXO7 aggregates and impairs mitochondrial function in SK-N-SH cells (42088060); 3 more papers. Against: knockdown keeps membrane potential in high-glucose kidney HK-2 cells (42471341) |
+| **MAPT** | 2 | 0 | AD-tau injected into macaques causes nigral TH neuron loss (40221462); P301S tau mice lose substantia nigra neurons (42929880, a citing sentence) |
+| **NR4A2** | 5 | 0 | Nurr1 overexpression rescues alpha-synuclein-driven loss (25815475); reviews: Nurr1 conditional knockout mice lose dopaminergic neurons (36555826), Nurr1 is needed for their survival (40353414, 41955024, 20012068) |
+| **TMEM175** | 8 | 1 | deficiency destabilises lysosomal pH and impairs autophagosome clearance (28193887); restoring TMEM175 rescues lysosomal clearance of alpha-synuclein in patient cells (42969231); knockout blocks autophagosome-lysosome fusion (42728995). Against: selective inhibitors raise lysosomal degradative activity (42958598, the same review also supports) |
+| **CTSB** | 2 | 0 | cathepsin B inhibition impairs autophagy and lowers GCase activity; CTSB knockdown impairs fibril degradation (39587654); deficiency gives abnormal lysosomal function (42797720, a general sentence) |
+| **ITPKB** | 2 | 0 | knockdown or inhibition raises insoluble phospho-alpha-synuclein in primary neurons, "a negative regulator of α-synuclein aggregation" (33443159); loss of lfe-2, the worm ITPKB, raises inclusions (36768321; the quote spells it "Ife-2") |
+| **CD38** | 5 | 0 | inhibition or knockout lowers neuroinflammation in white matter injury (40543993), MS models (42996606), 5xFAD and APP/PS1 mice (42614928, 43090433) and CNS inflammation (41892278) |
+| VPS13C | 1 | 0 | VPS13C is indispensable for ER-to-lysosome lipid transfer that preserves lysosome integrity (42393076), as before; still short |
+
+- **Cautions.** CD38's 5 papers are about stroke, MS and Alzheimer's models, none Parkinson's; the meaning allows
+  neuroinflammation in general. One CD38 quote (42614928-05) names meningeal TH17 immunity and cortical IL-1β, not
+  neuroinflammation; its paper counts by its other quote. MAPT's link reads tau pathology as the gene's product, as
+  G3.8 set it. About half of the 38 supporting papers are reviews; the rest are cell and animal work. No person has checked the marks.
+- **GAK (G3.17r), folded in as a check only.** The primary source of the citing sentence is Egawa 2022 (PMID
+  35883152): the GAK inhibitor SGC-GAK-1 cuts neurite length and synapse number in cultured neurons. That is synapse
+  formation, which the link's meaning does not count as the synaptic vesicle cycle, so GAK stays short.
+- **Chains:** unchanged (the render reproduces main's `Chains.lean`).
+
+Rerun (cached, so free):
+
+    L=data/evidence/parkinsons_join_links.json; D=data/evidence/parkinsons/joins
+    IDS=G-LRRK2,G-FBXO7,G-VPS13C,G-MAPT,G-NR4A2,G-TMEM175,G-CTSB,G-ITPKB,G-CD38
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model haiku --checker-model haiku \
+        --rejected $D/rejected.tsv --pending FILE --lean BioLean/Stress/Parkinsons/JoinStatements.lean \
+        --max-papers 48 --ids $IDS --link-workers 3 --keep-earlier                     # rounds until 0 pending
+    awk -F'\t' 'NR==1 || $2 ~ /^G-(LRRK2|FBXO7|VPS13C|MAPT|NR4A2|TMEM175|CTSB|ITPKB|CD38)$/' $D/marks.tsv > QUOTES
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes QUOTES --ids $IDS \
+        --out OUT --checker-model opus --pending FILE
+    # OUT/marks.tsv's rows replace the 9 links' rows in $D-opus/marks.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
+    # then render_joins.py as in "G3.17f" and render_step_chains.py as in "G3.16a, b"
 
 ## G3.15b: Fabry disease, signed and searched
 

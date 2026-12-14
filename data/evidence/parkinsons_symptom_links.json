@@ -379,7 +379,7 @@
    "agent": "Basal Ganglia Circuit Dysfunction",
    "effect": "raises",
    "target": "Mask-like facies",
-   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes mask-like facies (expressionless face) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes mask-like facies (masked face, facial masking: an expressionless, mask-like face) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
    "lean": {
     "name": "circuit_maskLikeFacies",
     "text": "basal ganglia circuit dysfunction raises mask-like facies",
@@ -885,7 +885,7 @@
    "agent": "Neuroinflammation",
    "effect": "raises",
    "target": "Substantia nigra gliosis",
-   "meaning": "Neuroinflammation (activated microglia and astrocytes, raised inflammatory cytokines in the brain) causes gliosis of the substantia nigra (proliferation of reactive astrocytes and microglia there) in Parkinson's disease. The quote itself must name the inflammation (microglia, astrocytes, cytokines, neuroinflammation) and the symptom, and say that the inflammation causes, underlies or correlates with it.",
+   "meaning": "Neuroinflammation causes gliosis of the substantia nigra in Parkinson's disease or an animal model of it. The cause is an inflammatory signal: activated microglia and what they release (TNF-alpha, IL-1alpha, IL-1beta, complement C1q, other cytokines or chemokines), inflammasome activation, or alpha-synuclein acting through microglial inflammation. The effect is gliosis in the substantia nigra (or ventral midbrain): proliferation or hypertrophy of reactive astrocytes (GFAP astrogliosis) or microglia (microgliosis) there. The quote itself must name the signal and nigral or midbrain gliosis, astrogliosis or microgliosis, and say that the signal causes, drives, induces or correlates with it (blocking the signal and so reducing nigral gliosis counts). A quote that only reports glial activation or neuroinflammation in the nigra, or says the two occur together, restates the step and is not the link; nor is gliosis outside the substantia nigra, or gliosis from neuron loss alone.",
    "lean": {
     "name": "inflammation_nigralGliosis",
     "text": "neuroinflammation raises substantia nigra gliosis",

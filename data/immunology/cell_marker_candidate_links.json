@@ -303,6 +303,493 @@
      "curie": "PR:000001006"
     }
    }
+  },
+  {
+   "id": "CL_0000863-marker",
+   "kind": "cell",
+   "agent": "M1 macrophage",
+   "effect": "marker",
+   "targets": [
+    "NOS2",
+    "CD80 molecule"
+   ],
+   "need": 1,
+   "meaning": "An elicited macrophage that is recruited into the tissues in response to injury and infection as part of an inflammatory response, expresses high levels of pro-inflammatory cytokines, ROS and NO, and shows potent microbicidal activity. Also called: classically activated macrophage; inflammatory macrophage.",
+   "seed_pmids": [
+    "19132917"
+   ],
+   "cell": "CL:0000863",
+   "objects": {
+    "NOS2": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7873"
+    },
+    "CD80 molecule": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001438"
+    }
+   }
+  },
+  {
+   "id": "CL_0001042-marker",
+   "kind": "cell",
+   "agent": "T-helper 22 cell",
+   "effect": "marker",
+   "targets": [
+    "CCR10",
+    "AHR"
+   ],
+   "need": 1,
+   "meaning": "CD4-positive, alpha-beta T cell that produces IL-22. Also called: helper T cell type 22; T(H)-22 cell; Th22 cell; Th22 T cell; Th22 T lymphocyte; Th22 T-cell; Th22 T-lymphocyte.",
+   "seed_pmids": [
+    "19578368",
+    "19578369"
+   ],
+   "cell": "CL:0001042",
+   "objects": {
+    "CCR10": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:4474"
+    },
+    "AHR": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:348"
+    }
+   }
+  },
+  {
+   "id": "CL_0001067-marker",
+   "kind": "cell",
+   "agent": "group 1 innate lymphoid cell",
+   "effect": "marker",
+   "targets": [
+    "T-box transcription factor TBX21"
+   ],
+   "need": 1,
+   "meaning": "An innate lymphoid cell that is capable of producing the type 1 cytokine IFN-gamma, but not Th2 or Th17 cell-associated cytokines.",
+   "seed_pmids": [
+    "23348417"
+   ],
+   "cell": "CL:0001067",
+   "objects": {
+    "T-box transcription factor TBX21": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001835"
+    }
+   }
+  },
+  {
+   "id": "CL_0001069-marker",
+   "kind": "cell",
+   "agent": "group 2 innate lymphoid cell",
+   "effect": "marker",
+   "targets": [
+    "trans-acting T-cell-specific transcription factor GATA-3"
+   ],
+   "need": 1,
+   "meaning": "An innate lymphoid cell that is capable of producing T-helper 2-cell associated cytokines upon stimulation. Also called: ILC2; natural helper cell; nuocyte.",
+   "seed_pmids": [
+    "23292121",
+    "23562755"
+   ],
+   "cell": "CL:0001069",
+   "objects": {
+    "trans-acting T-cell-specific transcription factor GATA-3": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001941"
+    }
+   }
+  },
+  {
+   "id": "CL_0000921-marker",
+   "kind": "cell",
+   "agent": "type I NK T cell",
+   "effect": "marker",
+   "targets": [
+    "TRAV10",
+    "ZBTB16"
+   ],
+   "need": 1,
+   "meaning": "An alpha-beta T cell expressing NK cell markers that is CD1d restricted and expresses specific V-alpha chains. NK T cells of this type recognize the glycolipid alpha-galactosylceramide in the context of CD1d. Also called: classical NK T cell; type I NK T lymphocyte; type I NK T-cell; type I NK T-lymphocyte; type I NKT cell.",
+   "seed_pmids": [
+    "15039760"
+   ],
+   "cell": "CL:0000921",
+   "objects": {
+    "TRAV10": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:12103"
+    },
+    "ZBTB16": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:12930"
+    }
+   }
+  },
+  {
+   "id": "CL_0002496-marker",
+   "kind": "cell",
+   "agent": "intraepithelial lymphocyte",
+   "effect": "marker",
+   "targets": [
+    "integrin alpha-E (CD103)"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident lymphocyte located within the epithelial layer of mucosal tissues, particularly within the gastrointestinal, respiratory, and reproductive tracts. Characterised by permanent residency, this cell typically expresses CD103 (integrin alpha-E), which binds to E-cadherin on epithelial cells, enabling epithelial retention in both mice and humans. Phenotypically, IEL displays an activated, antigen-experienced state characterised by the constitutive expression of cytotoxic molecules (granzyme B, perforin) and innate-like receptors (such as NKG2D), enabling rapid, localised surveillance and immediate response to epithelial stress. Also called: IEL; intraepithelial T cell; intraepithelial T-cell.",
+   "seed_pmids": [
+    "29674648"
+   ],
+   "cell": "CL:0002496",
+   "objects": {
+    "integrin alpha-E (CD103)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001010"
+    }
+   }
+  },
+  {
+   "id": "CL_0020035-marker",
+   "kind": "cell",
+   "agent": "intestinal intraepithelial lymphocyte",
+   "effect": "marker",
+   "targets": [
+    "T-cell surface glycoprotein CD8 alpha chain (CD8a)"
+   ],
+   "need": 1,
+   "meaning": "A T cell that is located in the intestinal epithelium and is capable of a mucosal immune response.",
+   "seed_pmids": [
+    "29674648"
+   ],
+   "cell": "CL:0020035",
+   "objects": {
+    "T-cell surface glycoprotein CD8 alpha chain (CD8a)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001084"
+    }
+   }
+  },
+  {
+   "id": "CL_0011024-marker",
+   "kind": "cell",
+   "agent": "double negative T regulatory cell",
+   "effect": "marker",
+   "targets": [
+    "CD3 epsilon (CD3e)"
+   ],
+   "need": 1,
+   "meaning": "A double negative thymocyte that is CD3-positive, CD4-negative, CD8-negative, that are present in the periphery in very low numbers and predominantly produce INF-gamma, TNF-alpha, and a low amount of TGF-beta, but not IL-2, IL-4, IL-10 or IL-13 upon activation. Also called: CD4-negative, CD8-negative, alpha-beta regulatory T cells; DN Treg; double-negative alpha-beta regulatory T cell.",
+   "seed_pmids": [
+    "16285891"
+   ],
+   "cell": "CL:0011024",
+   "objects": {
+    "CD3 epsilon (CD3e)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001020"
+    }
+   }
+  },
+  {
+   "id": "CL_4047054-marker",
+   "kind": "cell",
+   "agent": "migratory dendritic cell",
+   "effect": "marker",
+   "targets": [
+    "C-C chemokine receptor type 7 (CD197)"
+   ],
+   "need": 1,
+   "meaning": "A dendritic cell capable of capturing antigens in peripheral tissues and migrating through blood or lymphatic vessels to secondary lymphoid organs, where it presents processed antigens to T cells. It expresses MHC class II molecules and lacks lineage markers associated with other leukocyte populations, distinguishing it as a member of the dendritic cell lineage. This cell plays a pivotal role in initiating and regulating adaptive immune responses by linking peripheral antigen capture with T cell activation in lymphoid tissues.",
+   "seed_pmids": [
+    "28845904",
+    "33681216",
+    "34302064"
+   ],
+   "cell": "CL:4047054",
+   "objects": {
+    "C-C chemokine receptor type 7 (CD197)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001203"
+    }
+   }
+  },
+  {
+   "id": "CL_4033069-marker",
+   "kind": "cell",
+   "agent": "cycling T cell",
+   "effect": "marker",
+   "targets": [
+    "MKI67"
+   ],
+   "need": 1,
+   "meaning": "A(n) T cell that is cycling. Also called: proliferating T cell.",
+   "seed_pmids": [
+    "37291214"
+   ],
+   "cell": "CL:4033069",
+   "objects": {
+    "MKI67": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7107"
+    }
+   }
+  },
+  {
+   "id": "CL_4033071-marker",
+   "kind": "cell",
+   "agent": "cycling natural killer cell",
+   "effect": "marker",
+   "targets": [
+    "MKI67"
+   ],
+   "need": 1,
+   "meaning": "A(n) natural killer cell that is cycling. Also called: proliferating natural killer cell.",
+   "seed_pmids": [
+    "34062119"
+   ],
+   "cell": "CL:4033071",
+   "objects": {
+    "MKI67": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7107"
+    }
+   }
+  },
+  {
+   "id": "CL_4047003-marker",
+   "kind": "cell",
+   "agent": "cycling plasma cell",
+   "effect": "marker",
+   "targets": [
+    "MKI67"
+   ],
+   "need": 1,
+   "meaning": "A(n) plasma cell that is cycling. Also called: proliferating plasma cell.",
+   "seed_pmids": [
+    "34497389"
+   ],
+   "cell": "CL:4047003",
+   "objects": {
+    "MKI67": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7107"
+    }
+   }
+  },
+  {
+   "id": "CL_4033078-marker",
+   "kind": "cell",
+   "agent": "cycling mononuclear phagocyte",
+   "effect": "marker",
+   "targets": [
+    "MKI67"
+   ],
+   "need": 1,
+   "meaning": "A(n) mononuclear phagocyte that is cycling. Also called: proliferating mononuclear phagocyte.",
+   "seed_pmids": [
+    "37468583"
+   ],
+   "cell": "CL:4033078",
+   "objects": {
+    "MKI67": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7107"
+    }
+   }
+  },
+  {
+   "id": "CL_4033077-marker",
+   "kind": "cell",
+   "agent": "cycling alveolar macrophage",
+   "effect": "marker",
+   "targets": [
+    "MKI67"
+   ],
+   "need": 1,
+   "meaning": "A(n) alveolar macrophage that is cycling. Also called: proliferating alveolar macrophage.",
+   "seed_pmids": [
+    "37291214"
+   ],
+   "cell": "CL:4033077",
+   "objects": {
+    "MKI67": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7107"
+    }
+   }
+  },
+  {
+   "id": "CL_4033070-marker",
+   "kind": "cell",
+   "agent": "cycling dendritic cell",
+   "effect": "marker",
+   "targets": [
+    "TOP2A"
+   ],
+   "need": 1,
+   "meaning": "A(n) dendritic cell that is cycling. Also called: proliferating dendritic cell.",
+   "seed_pmids": [
+    "32066951"
+   ],
+   "cell": "CL:4033070",
+   "objects": {
+    "TOP2A": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11989"
+    }
+   }
+  },
+  {
+   "id": "CL_4033073-marker",
+   "kind": "cell",
+   "agent": "cycling monocyte",
+   "effect": "marker",
+   "targets": [
+    "TOP2A"
+   ],
+   "need": 1,
+   "meaning": "A(n) monocyte that is cycling. Also called: proliferating monocyte.",
+   "seed_pmids": [
+    "31348891"
+   ],
+   "cell": "CL:4033073",
+   "objects": {
+    "TOP2A": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11989"
+    }
+   }
+  },
+  {
+   "id": "CL_4033076-marker",
+   "kind": "cell",
+   "agent": "cycling macrophage",
+   "effect": "marker",
+   "targets": [
+    "TOP2A"
+   ],
+   "need": 1,
+   "meaning": "A(n) macrophage that is cycling. Also called: proliferating macrophage.",
+   "seed_pmids": [
+    "33208946"
+   ],
+   "cell": "CL:4033076",
+   "objects": {
+    "TOP2A": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11989"
+    }
+   }
+  },
+  {
+   "id": "CL_4033072-marker",
+   "kind": "cell",
+   "agent": "cycling gamma-delta T cell",
+   "effect": "marker",
+   "targets": [
+    "TOP2A"
+   ],
+   "need": 1,
+   "meaning": "A(n) gamma-delta T cell that is cycling. Also called: proliferating gamma-delta T cell.",
+   "seed_pmids": [
+    "32066951"
+   ],
+   "cell": "CL:4033072",
+   "objects": {
+    "TOP2A": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11989"
+    }
+   }
+  },
+  {
+   "id": "CL_4033074-marker",
+   "kind": "cell",
+   "agent": "cycling CD8-positive, alpha-beta T cell",
+   "effect": "marker",
+   "targets": [
+    "TOP2A"
+   ],
+   "need": 1,
+   "meaning": "A(n) CD8-positive, alpha-beta T cell that is cycling. Also called: proliferating CD8-positive, alpha-beta T cell.",
+   "seed_pmids": [
+    "34062119"
+   ],
+   "cell": "CL:4033074",
+   "objects": {
+    "TOP2A": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11989"
+    }
+   }
+  },
+  {
+   "id": "CL_4033075-marker",
+   "kind": "cell",
+   "agent": "cycling CD4-positive, alpha-beta T cell",
+   "effect": "marker",
+   "targets": [
+    "TOP2A"
+   ],
+   "need": 1,
+   "meaning": "A(n) CD4-positive, alpha-beta T cell that is cycling. Also called: proliferating CD4-positive, alpha-beta T cell.",
+   "seed_pmids": [
+    "34062119"
+   ],
+   "cell": "CL:4033075",
+   "objects": {
+    "TOP2A": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11989"
+    }
+   }
+  },
+  {
+   "id": "CL_0001071-marker",
+   "kind": "cell",
+   "agent": "group 3 innate lymphoid cell",
+   "effect": "marker",
+   "targets": [
+    "IL23R"
+   ],
+   "need": 1,
+   "meaning": "An innate lymphoid cell that constituitively expresses RORgt and is capable of expressing IL17A and/or IL-22. Also called: ILC3.",
+   "seed_pmids": [
+    "23292121",
+    "23348417"
+   ],
+   "cell": "CL:0001071",
+   "objects": {
+    "IL23R": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:19100"
+    }
+   }
+  },
+  {
+   "id": "CL_0000824-marker",
+   "kind": "cell",
+   "agent": "mature natural killer cell",
+   "effect": "marker",
+   "targets": [
+    "KIR2DL1",
+    "B3GAT1"
+   ],
+   "need": 1,
+   "meaning": "A natural killer cell that is developmentally mature and expresses a variety of inhibitory and activating receptors that recognize MHC class I and other stress related molecules. Also called: mature NK cell.",
+   "seed_pmids": [
+    "14685782"
+   ],
+   "cell": "CL:0000824",
+   "objects": {
+    "KIR2DL1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6329"
+    },
+    "B3GAT1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:921"
+    }
+   }
   }
  ]
 }

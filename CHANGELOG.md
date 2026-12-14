@@ -32,6 +32,39 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   it given (D08+; was refuted). No other row of the 30 moved. `docs/programs/01b-descent-sketch.md`, section 6.
 - **Kimball grounds "bacterium" as NCBITaxon:1869227**, an unclassified taxon literally named "bacterium", not Bacteria;
   it pulls "unclassified Bacteria" into the closure.
+
+## 2026-12-14 (G3.13g: Parkinson's, the symptom links still short)
+
+- **Parkinson's symptoms 27 to 30 of 58; lowest share 46.6 to 51.7 percent (symptoms set it).** Dystonia, monotonic
+  speech and visual hallucination join. Two of the three came from quotes already found for another link (a monopitch
+  sentence read for weak voice, a visual hallucination sentence read for hallucinations): check every found quote
+  against every link's symptom before searching.
+- **Visual hallucination is contested.** 3 papers report a correlation with Lewy pathology; a 2010 review says most
+  studies failed to correlate Lewy body density with visual hallucinations.
+- **Two meanings decided.** Levodopa improving "motor symptoms" is not dopa-responsive parkinsonism (a drug mechanism,
+  and a broader target). Nigral gliosis restates neuroinflammation unless a quote names the signal (cytokine,
+  microglial mediator) that produces it. Under both, an all-Opus search found nothing sound.
+- **The 8 left are narrow signs** (pill-rolling tremor, cogwheel rigidity, shuffling gait, mask-like facies, leg
+  dystonia, hypomimic face) or a syndrome plus a drug response. Pill-rolling tremor has 27 found quotes, all saying
+  rest tremor. More search will not close them; the is_a rule under Blocked on Dan would.
+
+## 2026-12-14 (G2.18b batch 1: markers for the marker-only cells)
+
+- **Cells share 191 to 207 of 576 (33.2 to 35.9 percent; 159 to 172 without mouse).** 16 of 23 group-B cells
+  searched gained a quoted candidate marker: Tr1 (CD49b), M1 macrophage (iNOS, CD80), T-helper 22 (CCR10), group 1, 2
+  and 3 innate lymphoid cells (T-bet, GATA-3, IL-23R), type I NK T cell (V-alpha 24, PLZF), intraepithelial lymphocyte
+  (CD103), double negative T regulatory cell (CD3), migratory dendritic cell (CCR7), and cycling T, NK, plasma,
+  monocyte, macrophage and CD8 T cells (Ki-67 or TOP2A). 123 quotes, Haiku called 64 sound, Opus kept 51; the lead
+  rejected one more (a Ki-67 share among all alveolar macrophages, not cycling ones).
+- **D9 bites hard on well-known cells**: it refused 7 of 33 rows tried. A cell's textbook marker is often already a
+  HuBMAP or CL marker of its parent or child: helper T cell's CD4 (T follicular helper cell's HuBMAP row), mucosal
+  mast cell's tryptase (mast cell), ILC3's KIT and AHR (its human child), ILC2's ST2 (its mouse child), mature NK
+  cell's NKG2D and NKG2A (natural killer cell). The cycling cells form chains (cycling T cell above cycling CD4, CD8
+  and gamma-delta T cells), so Ki-67 can sit on only one level of a chain; TOP2A took the next.
+- **Single-cell atlas cells are easy to quote, tissue-placed ones are not.** 6 of 10 cycling cells gained a marker
+  from cluster-annotation sentences ("cycling T cells (CD3+MKI67+)"); intestinal intraepithelial lymphocyte, mature NK
+  cell and 4 cycling cells did not.
+
 ## 2026-12-14 (G2.18c: broad groupings, candidate markers and a review lineage round)
 
 - **Cells share unchanged at 191 of 576 (33.2 percent; 159 without mouse).** Seven of the 12 broad groupings pinned
