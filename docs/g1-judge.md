@@ -1838,7 +1838,7 @@ the closure and 3 are retired. 195 newly covered curies, 13 with an ontology lab
 | 3.3.4.1-7 | in part (F2, F8) | whole | not the swap (thin to decreased thickness): close to every cell, the drained fluid |
 | 3.4.2-2 | in part (F3) | in part (F4) | a claim added, nothing removed: fresh draws |
 
-The other 11 are whole for both judges. G1 97.7 to 96.3 percent (294 to 290); facts stated on pinned rows 766 to 760.
+The other 11 are whole for both judges. G1 98.0 to 96.7 percent (295 to 291, on top of G1.13p); facts stated on pinned rows 768 to 762.
 
 **Batching changed verdicts.** The first pass put 14 Haiku calls (and 7 Opus) in one subagent. Asked again one call
 per subagent, 3.3.4.1-7 went from in part to whole for Opus and 3.4.2-7 gained a missing fact; 3.8.4.3-2 went from
