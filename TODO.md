@@ -47,6 +47,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G3.15b cystinosis: Opus (personal), delegated thread, started 2026-12-13 23:52 UTC.
+- G1.13r textbook actin term (and G1.13p if time): Opus (personal), started 2026-12-14 02:0x UTC.
 - G2.17e batch 6, step (1) (17 missed statements): Opus (personal), started 2026-12-14 01:1x UTC.
 - G3.16d Parkinson's 15 step links, Opus reread: Opus (personal), started 2026-12-14 01:4x UTC.
 
