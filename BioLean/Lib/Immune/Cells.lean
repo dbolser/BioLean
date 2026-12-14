@@ -30,17 +30,18 @@ carry the papers the table's row cites, not the definition's. 74 cells have one 
 CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
-with no definition paper whose quote Haiku found and Opus rechecked: 98 cells have one.
+with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 100 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
-Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 379 with a
-marker, 276 with a function, 208 with all three. The plan's G2 cells layer counts a cell when all
+Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 381 with a
+marker, 276 with a function, 210 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 391 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-189 of 576 (`with_all_paper`); without mouse evidence, 157. -/
+191 of 576 (`with_all_paper`); without mouse evidence, 159. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -625,7 +626,7 @@ def cell_CL_0000782 : Cell := Cell.go (go_CL_0000782 ++ mgi_CL_0000782 ++ logdef
   []⟩
 
 /-- plasmacytoid dendritic cell -/
-def cell_CL_0000784 : Cell := Cell.go (gocam_CL_0000784 ++ mgi_CL_0000784 ++ logdef_CL_0000784) <| Cell.cite [(17893202, 2007), (15596797, 2005), (15549123, 2004), (17332250, 2007), (17850486, 2007), (20304825, 2010)] ⟨CL_0000784,
+def cell_CL_0000784 : Cell := Cell.quote quoted_CL_0000784 <| Cell.go (gocam_CL_0000784 ++ mgi_CL_0000784 ++ logdef_CL_0000784) <| Cell.cite [(17893202, 2007), (15596797, 2005), (15549123, 2004), (17332250, 2007), (17850486, 2007), (20304825, 2010)] ⟨CL_0000784,
   [isA .subclass CL_0000784 CL_0000451],
   [],
   [capableOfP .subclass CL_0000784 GO_0032606]⟩
@@ -1214,7 +1215,7 @@ def cell_CL_0000889 : Cell := Cell.cite [(16168663, 2006), (17016554, 2006), (17
   [capableOfP .subclass CL_0000889 GO_0050777]⟩
 
 /-- M2 macrophage -/
-def cell_CL_0000890 : Cell := Cell.go (go_CL_0000890 ++ mgi_CL_0000890) <| Cell.cite [(20510870, 2010)] ⟨CL_0000890,
+def cell_CL_0000890 : Cell := Cell.quote quoted_CL_0000890 <| Cell.go (go_CL_0000890 ++ mgi_CL_0000890) <| Cell.cite [(20510870, 2010)] ⟨CL_0000890,
   [isA .inferred CL_0000890 CL_0000861,
    developsFrom .subclass CL_0000890 CL_0020017],
   [],
@@ -5164,13 +5165,13 @@ def cells : List Cell := [
 /-! The G2 cells share, pinned: the counts the script printed, checked by the kernel. -/
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
-theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 379 := by decide +kernel
+theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 381 := by decide +kernel
 theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 276 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    208 := by decide +kernel
+    210 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 391 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 189 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 157 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 191 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 159 :=
   by decide +kernel
 
 end BioLean.Immune.CL

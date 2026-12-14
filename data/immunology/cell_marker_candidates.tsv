@@ -1,0 +1,6 @@
+# G2.18a: candidate markers for cells with no CL marker axiom and no HuBMAP row (docs/g2-cells-route.md, group B); each row is one allowed object of the cell's `marker` statement in cell_quotes.py (`marker-candidates`), stated as `cell expresses marker` (RO:0002292) only once a checked quote supports it. marker: a PR protein in cl.obo or an HGNC gene; marker_label: its human gene symbol. No row may be a marker of the cell's CL parent or child (D9; import_cl.candidate_markers refuses one unless the cell's own CL definition names it). source: where the candidate comes from. seed_pmids: papers to read first, before the cell's definition papers.
+cell	label	marker	marker_label	source	seed_pmids
+CL:0000784	plasmacytoid dendritic cell	PR:000001865	IL3RA	CL definition: "surface marker expression (CD123-positive)"; its children carry CD123 too, so D9 passes it on the definition alone	
+CL:0000890	M2 macrophage	PR:000001844	ARG1	CL definition: "high expression of arginase-1"	
+CL:0000901	Tr1 cell	PR:000001008	ITGA2	Gagliani et al. 2013: co-expression of CD49b and LAG-3 identifies human and mouse Tr1 cells	23624599
+CL:0000901	Tr1 cell	HGNC:6476	LAG3	Gagliani et al. 2013, as ITGA2; LAG-3 has no PR term in cl.obo	23624599

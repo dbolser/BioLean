@@ -1,0 +1,78 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "links": [
+  {
+   "id": "CL_0000784-marker",
+   "kind": "cell",
+   "agent": "plasmacytoid dendritic cell",
+   "effect": "marker",
+   "targets": [
+    "interleukin-3 receptor class 2 alpha chain (CD123)"
+   ],
+   "need": 1,
+   "meaning": "A dendritic cell type of distinct morphology, localization, and surface marker expression (CD123-positive) from other dendritic cell types and associated with early stage immune responses, particularly the release of physiologically abundant amounts of type I interferons in response to infection. Also called: interferon-producing cell; IPC; lymphoid dendritic cell; pDC; plasmacytoid cell; plasmacytoid monocyte; plasmacytoid T cell; T-associated plasma cell.",
+   "seed_pmids": [
+    "15549123",
+    "17332250",
+    "17850486",
+    "20304825",
+    "33481643"
+   ],
+   "cell": "CL:0000784",
+   "objects": {
+    "interleukin-3 receptor class 2 alpha chain (CD123)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001865"
+    }
+   }
+  },
+  {
+   "id": "CL_0000890-marker",
+   "kind": "cell",
+   "agent": "M2 macrophage",
+   "effect": "marker",
+   "targets": [
+    "arginase-1"
+   ],
+   "need": 1,
+   "meaning": "An elicited macrophage characterized by low production of pro-inflammatory and Th1 polarizing cytokines and high expression of arginase-1, and associated with tissue remodelling. Also called: alternatively activated macrophage.",
+   "seed_pmids": [
+    "20510870"
+   ],
+   "cell": "CL:0000890",
+   "objects": {
+    "arginase-1": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001844"
+    }
+   }
+  },
+  {
+   "id": "CL_0000901-marker",
+   "kind": "cell",
+   "agent": "Tr1 cell",
+   "effect": "marker",
+   "targets": [
+    "integrin alpha-2 (CD49b)",
+    "LAG3"
+   ],
+   "need": 1,
+   "meaning": "CD4-positive alpha-beta T cell with regulatory function that produces IL-10. Also called: T-regulatory T cell type 1; Tr1 T cell; Tr1 T lymphocyte; Tr1 T-cell; Tr1 T-lymphocyte.",
+   "seed_pmids": [
+    "23624599",
+    "16903904"
+   ],
+   "cell": "CL:0000901",
+   "objects": {
+    "integrin alpha-2 (CD49b)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001008"
+    },
+    "LAG3": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6476"
+    }
+   }
+  }
+ ]
+}
