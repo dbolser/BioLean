@@ -40,7 +40,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 97.7 percent: 294 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 5 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 766 of them. 4,914 claims on 2,841 terms, 2,139 local, no claim has evidence yet. Of the 7 rows not whole: 3.1.5.1-6 and 3.1.4.2-6 (history of ideas, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.2.1-1 (somatic-only facts, G1.13p) and 3.8.2.3-1 (F7 for Haiku, G1.13q); Opus calls the last two whole. 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 98.0 percent: 295 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 4 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 768 of them. 4,915 claims on 2,841 terms, 2,139 local, no claim has evidence yet. Of the 6 rows not whole: 3.1.5.1-6 and 3.1.4.2-6 (history of ideas, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l) and 3.8.2.3-1 (F7 for Haiku, G1.13q; Opus calls it whole). 97.7 percent before G1.13p; 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 32.1 percent, set by cells: cells 185 of 576 (32.1; 154 without mouse evidence; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150 and 157 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 1 of 100 small (atypical HUS, G3.12k). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 43.1 percent (symptoms 25 of 58, G3.13f; 21 after G3.13e, PR 141; 19 before, 17 before G3.16e, PR 137; 124 before D4), genes 18 of 39 (46.2; G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12), steps 21 of 38 (55.3; G3.13e; 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (2 at 0 since G3.15, unsearched). Friedreich ataxia lowest 5.3 percent (symptoms 3 of 57; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 5 of 9 (G3.15b, PR 122). Adrenoleukodystrophy lowest 2.2 percent (symptoms 2 of 92; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 3 of 10 (G3.15b, PR 132). Gaucher disease lowest 4.8 percent (symptoms 7 of 147; 0 before G3.15f, PR 146); gene 1 of 1, treatments 4 of 5 (G3.15g; 2 before, G3.15f; taliglucerase alfa unjoined, G3.15l), steps 13 of 21 (G3.15b, PR 139). Fabry disease lowest 17.9 percent (symptoms 12 of 67; 0 before G3.15h); gene 1 of 1, treatments 4 of 4 (G3.15h), steps 14 of 18 (G3.15b, PR 151). Alpha-mannosidosis lowest 17.4 percent (symptoms 16 of 92; 0 before G3.15i); gene 1 of 1, treatment 1 of 1 (G3.15i), steps 5 of 5 (G3.15b, PR 152). Achondroplasia lowest 12.7 percent (symptoms 8 of 63; 0 before G3.15b, PR 155); gene 1 of 1, treatment 1 of 1, steps 5 of 11 (step 11 has no DisMech link, so 10 is the ceiling). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.15b cystinosis: Opus (personal), delegated thread, started 2026-12-13 23:52 UTC.
 - G3.15c (PR 158) in review: Fable done, coordinator lands it when checks pass.
-- G1.13r textbook actin term (and G1.13p if time): Opus (personal), started 2026-12-14 02:0x UTC.
 - G2.17e batch 6, step (1) (17 missed statements): Opus (personal), started 2026-12-14 01:1x UTC.
 - G3.16d Parkinson's 15 step links, Opus reread: Opus (personal), started 2026-12-14 01:4x UTC.
 
@@ -64,17 +63,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "7-Dehydrocholesterol Accumulation" step and its biomarker "serum 7-dehydrocholesterol" are both CHEBI:17759, so their
   DisMech link is an amount raising itself (unsearched). Rheumatoid arthritis's EOMES join now claims "raises synovial
   cellular heterogeneity" while its 3 quotes say leukocyte activation: reread them against the step, or move EOMES.
-- **G1.13p 3.6.2.1-1's facts are about somatic motor neurones** (tiny; from G1.13n, o). The claims now say only what is true
-  (cell body in the CNS, terminals on skeletal muscle: somatic motor neurone; Schwann-cell myelin: peripheral nervous
-  system), and Haiku wants F1 ("carries impulses from the CNS to an effector") unhedged; autonomic motor neurones start in
-  a ganglion. Reword F1 to the somatic case (as F2 now is), rerun the two controls and both judges on the row.
 - **G1.13q 3.8.2.3-1 F7 for Haiku** (tiny; from G1.13n). F7 (often chemotherapy or radiotherapy as well as surgery; more
   likely to return after treatment) was stated in 3 of 3 draws before G1.13n and in none after, with its claims unchanged.
   Claims give the treatments "in some cases" and the return against benign tumours. Opus calls the row whole. Decide
   whether a claim is missing (return after treatment) or leave it as the judge's luck.
-- **G1.13r Textbook actin grounded as human skeletal actin** (small; from G1.13o). `TextbookClaimsR2` grounds "actin" as
-  `PR:P68133` (ACTA1) in 3 claims (`TheBodySSystemsB.lean`). Needs an actin class term in the ontology closure
-  (`scripts/ontology/import_isa.py`), then a re-emit of round 2 and a selector and judge rerun on the rows that use them.
+- **G1.13s The is_a closure misses a third of the A-level ontology terms** (small; from G1.13r). `isa.json` and
+  `used_curies.json` were last made in program 01: 244 of the 702 non-local curies in `data/alevel/written/entities.tsv`
+  (82 GO, 33 ChEBI, 22 UBERON, 17 CL, 14 PATO, 13 ENVO) are not in the closure, so no is_a reasoning reaches them and
+  their read-back uses our label, not the ontology's. Rerun `collect_entities.py` and `import_isa.py` against the pinned
+  releases (GO's `releases/2026-07-26` purl now 404s; a copy sits in an old scratchpad), or decide to move every
+  ontology to new releases in one step and rerun the judges on rows whose read-back changes. Also decide whether actin
+  should be `NCIT:C16258` (NCIT has a general actin class; PRO, GO and ChEBI do not) or stay local (`BLN:actin`).
 - **D-tasks: carry out Dan's 2026-12-13 decisions** (see "Decided (Dan, 2026-12-13)"). Suggested grouping, one PR
   each: (i) done, PR 102; (ii) D1 + D5 + D14
   "beside the share" columns in g3.py; (iii) D7 + D15 + D8 + D10 in the G2 scripts; (iv) D11 protein form in the core
@@ -811,6 +810,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-14 pull request NNN (G1.13r, p, Opus 5.5): **G1 97.7 to 98.0 percent (294 to 295 of 301); 3.6.2.1-1
+  whole again.** F1 reworded to the somatic motor neurone and one true claim added for it (impulses start in the CNS);
+  3 of 3 Haiku draws find all 8 facts, Opus agrees, controls clean. No imported ontology has a general actin class
+  (PRO 73.1 puts each actin gene under protein), so the textbook's 3 `PR:P68133` claims now use the A-level's
+  `BLN:actin` through `data/textbook/r2_regrounds.tsv`; read-backs unchanged, no row moved. Closure gap found (G1.13s).
+  `docs/g1-judge.md`.
 - 2026-12-14 pull request 155 (G3.15b achondroplasia with its joins, Opus 5.5): **achondroplasia lowest share 0 to
   12.7 percent** (symptoms 0 to 8 of 63 now set it; gene 0 to 1 of 1, treatment 0 to 1 of 1, steps 0 to 5 of 11). 38
   hand meanings (6 compound steps by either part, D5 on symptoms); signs all right. 749 papers, 146 quotes; Haiku 50
