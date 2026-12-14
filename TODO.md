@@ -960,7 +960,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-14 pull request (G3.15o Friedreich ataxia, Opus 5.5): **Friedreich ataxia lowest share 5.3 to 7.0 percent
+- 2026-12-14 pull request 170 (G3.15o Friedreich ataxia, Opus 5.5): **Friedreich ataxia lowest share 5.3 to 7.0 percent
   (symptoms 3 to 4 of 57; steps 5 to 6 of 9).** Opus on all 108 quotes calls 11 of Haiku's 71 turn-downs sound;
   hypertrophic cardiomyopathy joins; the D5 audit kept 3 of 5 new symptom quotes (ataxia and scoliosis rejected).
   Optic atrophy still rests only on LHON and dominant optic atrophy sentences (G3.15s). `docs/g3-joins.md`, "G3.15o".
