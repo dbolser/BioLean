@@ -47,7 +47,10 @@
    "effect": "raises",
    "target": "Infantile form abnormal circulating enzyme concentration or activity",
    "meaning": "In alpha-mannosidosis, MAN2B1 lysosomal alpha-mannosidase deficiency leads to abnormal circulating enzyme concentration or activity (here: reduced alpha-mannosidase activity in blood, plasma, serum or blood leukocytes). First end: a quote names it if it names MAN2B1 mutations or pathogenic variants, or deficiency, loss or absence of lysosomal (acid) alpha-mannosidase. DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_man2b1LysosomalAlphaMannosidaseDeficiency_infantileFormAbnormalCirculatingEnzymeConcentrationOrActivity",
     "text": "man2b1 lysosomal alpha-mannosidase deficiency raises abnormal circulating enzyme concentration or activity",
@@ -140,7 +143,9 @@
    "target": "Hearing impairment",
    "meaning": "In alpha-mannosidosis, lysosomal storage of mannose-rich oligosaccharides leads to hearing impairment (hearing loss of any kind, deafness). First end: a quote names it if it names accumulation or storage of (mannose-rich) oligosaccharides or undegraded glycoprotein fragments in lysosomes, cells or tissues, lysosomal storage in this disease, or impaired breakdown of glycoproteins (N-linked glycans). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
-    "18651971"
+    "18651971",
+    "12873889",
+    "23760316"
    ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_hearingImpairment",
@@ -155,7 +160,14 @@
    "effect": "raises",
    "target": "Cataract",
    "meaning": "In alpha-mannosidosis, lysosomal storage of mannose-rich oligosaccharides leads to cataract. First end: a quote names it if it names accumulation or storage of (mannose-rich) oligosaccharides or undegraded glycoprotein fragments in lysosomes, cells or tissues, lysosomal storage in this disease, or impaired breakdown of glycoproteins (N-linked glycans). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "20301570",
+    "23760316",
+    "27814608",
+    "30792122",
+    "31241255"
+   ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_cataract",
     "text": "glycoprotein catabolic process lowers cataract",
@@ -169,7 +181,14 @@
    "effect": "raises",
    "target": "Corneal opacity",
    "meaning": "In alpha-mannosidosis, lysosomal storage of mannose-rich oligosaccharides leads to corneal opacity. First end: a quote names it if it names accumulation or storage of (mannose-rich) oligosaccharides or undegraded glycoprotein fragments in lysosomes, cells or tissues, lysosomal storage in this disease, or impaired breakdown of glycoproteins (N-linked glycans). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "20301570",
+    "23760316",
+    "27814608",
+    "30792122",
+    "31241255"
+   ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_cornealOpacity",
     "text": "glycoprotein catabolic process lowers corneal opacity",
@@ -183,7 +202,14 @@
    "effect": "raises",
    "target": "Infantile form cataract",
    "meaning": "In alpha-mannosidosis, lysosomal storage of mannose-rich oligosaccharides leads to cataract. First end: a quote names it if it names accumulation or storage of (mannose-rich) oligosaccharides or undegraded glycoprotein fragments in lysosomes, cells or tissues, lysosomal storage in this disease, or impaired breakdown of glycoproteins (N-linked glycans). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "20301570",
+    "23760316",
+    "27814608",
+    "30792122",
+    "31241255"
+   ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_infantileFormCataract",
     "text": "glycoprotein catabolic process lowers cataract",
@@ -197,7 +223,11 @@
    "effect": "raises",
    "target": "Infantile form strabismus",
    "meaning": "In alpha-mannosidosis, lysosomal storage of mannose-rich oligosaccharides leads to strabismus. First end: a quote names it if it names accumulation or storage of (mannose-rich) oligosaccharides or undegraded glycoprotein fragments in lysosomes, cells or tissues, lysosomal storage in this disease, or impaired breakdown of glycoproteins (N-linked glycans). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_infantileFormStrabismus",
     "text": "glycoprotein catabolic process lowers strabismus",
@@ -211,7 +241,11 @@
    "effect": "raises",
    "target": "Infantile form hypermetropia",
    "meaning": "In alpha-mannosidosis, lysosomal storage of mannose-rich oligosaccharides leads to hypermetropia. First end: a quote names it if it names accumulation or storage of (mannose-rich) oligosaccharides or undegraded glycoprotein fragments in lysosomes, cells or tissues, lysosomal storage in this disease, or impaired breakdown of glycoproteins (N-linked glycans). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_infantileFormHypermetropia",
     "text": "glycoprotein catabolic process lowers hypermetropia",
@@ -225,7 +259,12 @@
    "effect": "raises",
    "target": "Infantile form myopia",
    "meaning": "In alpha-mannosidosis, lysosomal storage of mannose-rich oligosaccharides leads to myopia. First end: a quote names it if it names accumulation or storage of (mannose-rich) oligosaccharides or undegraded glycoprotein fragments in lysosomes, cells or tissues, lysosomal storage in this disease, or impaired breakdown of glycoproteins (N-linked glycans). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "30792122",
+    "31241255"
+   ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_infantileFormMyopia",
     "text": "glycoprotein catabolic process lowers myopia",
@@ -239,7 +278,10 @@
    "effect": "raises",
    "target": "Splenomegaly",
    "meaning": "In alpha-mannosidosis, lysosomal storage of mannose-rich oligosaccharides leads to splenomegaly. First end: a quote names it if it names accumulation or storage of (mannose-rich) oligosaccharides or undegraded glycoprotein fragments in lysosomes, cells or tissues, lysosomal storage in this disease, or impaired breakdown of glycoproteins (N-linked glycans). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "23760316"
+   ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_splenomegaly",
     "text": "glycoprotein catabolic process lowers splenomegaly",
@@ -253,7 +295,10 @@
    "effect": "raises",
    "target": "Hepatomegaly",
    "meaning": "In alpha-mannosidosis, lysosomal storage of mannose-rich oligosaccharides leads to hepatomegaly. First end: a quote names it if it names accumulation or storage of (mannose-rich) oligosaccharides or undegraded glycoprotein fragments in lysosomes, cells or tissues, lysosomal storage in this disease, or impaired breakdown of glycoproteins (N-linked glycans). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "23760316"
+   ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_hepatomegaly",
     "text": "glycoprotein catabolic process lowers hepatomegaly",
@@ -267,7 +312,12 @@
    "effect": "raises",
    "target": "Infantile form hepatosplenomegaly",
    "meaning": "In alpha-mannosidosis, lysosomal storage of mannose-rich oligosaccharides leads to hepatosplenomegaly. First end: a quote names it if it names accumulation or storage of (mannose-rich) oligosaccharides or undegraded glycoprotein fragments in lysosomes, cells or tissues, lysosomal storage in this disease, or impaired breakdown of glycoproteins (N-linked glycans). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "30792122",
+    "31241255"
+   ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_infantileFormHepatosplenomegaly",
     "text": "glycoprotein catabolic process lowers hepatosplenomegaly",
@@ -281,7 +331,10 @@
    "effect": "raises",
    "target": "Generalized abnormality of skin",
    "meaning": "In alpha-mannosidosis, lysosomal storage of mannose-rich oligosaccharides leads to generalized abnormality of skin. First end: a quote names it if it names accumulation or storage of (mannose-rich) oligosaccharides or undegraded glycoprotein fragments in lysosomes, cells or tissues, lysosomal storage in this disease, or impaired breakdown of glycoproteins (N-linked glycans). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "23760316"
+   ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_generalizedAbnormalityOfSkin",
     "text": "glycoprotein catabolic process lowers generalized abnormality of skin",
@@ -295,7 +348,10 @@
    "effect": "raises",
    "target": "Inguinal hernia",
    "meaning": "In alpha-mannosidosis, lysosomal storage of mannose-rich oligosaccharides leads to inguinal hernia. First end: a quote names it if it names accumulation or storage of (mannose-rich) oligosaccharides or undegraded glycoprotein fragments in lysosomes, cells or tissues, lysosomal storage in this disease, or impaired breakdown of glycoproteins (N-linked glycans). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "23760316"
+   ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_inguinalHernia",
     "text": "glycoprotein catabolic process lowers inguinal hernia",
@@ -310,7 +366,12 @@
    "target": "Intellectual disability",
    "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to intellectual disability. First end: \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
-    "26048034"
+    "26048034",
+    "12873889",
+    "20301570",
+    "23760316",
+    "27814608",
+    "31241255"
    ],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_intellectualDisability",
@@ -395,7 +456,13 @@
    "effect": "raises",
    "target": "Infantile form intellectual disability",
    "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to intellectual disability. First end: \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "20301570",
+    "23760316",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormIntellectualDisability",
     "text": "neurodevelopmental and motor impairment raises intellectual disability",
@@ -423,7 +490,11 @@
    "effect": "raises",
    "target": "Infantile form short attention span",
    "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to short attention span. First end: \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormShortAttentionSpan",
     "text": "neurodevelopmental and motor impairment raises short attention span",
@@ -437,7 +508,12 @@
    "effect": "raises",
    "target": "Infantile form delayed speech and language development",
    "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to delayed speech and language development. First end: \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "30792122",
+    "31241255"
+   ],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormDelayedSpeechAndLanguageDevelopment",
     "text": "neurodevelopmental and motor impairment raises delayed speech and language development",
@@ -465,7 +541,12 @@
    "effect": "raises",
    "target": "Infantile form mild intellectual disability",
    "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to mild intellectual disability. First end: \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "30792122",
+    "31241255"
+   ],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormMildIntellectualDisability",
     "text": "neurodevelopmental and motor impairment raises mild intellectual disability",
@@ -479,7 +560,12 @@
    "effect": "raises",
    "target": "Adult form mild intellectual disability",
    "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to mild intellectual disability. First end: \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "30792122",
+    "31241255"
+   ],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_adultFormMildIntellectualDisability",
     "text": "neurodevelopmental and motor impairment raises mild intellectual disability",
@@ -493,7 +579,11 @@
    "effect": "raises",
    "target": "Infantile form motor delay",
    "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to motor delay. First end: \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormMotorDelay",
     "text": "neurodevelopmental and motor impairment raises motor delay",
@@ -507,7 +597,11 @@
    "effect": "raises",
    "target": "Infantile form specific learning disability",
    "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to specific learning disability. First end: \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormSpecificLearningDisability",
     "text": "neurodevelopmental and motor impairment raises specific learning disability",
@@ -521,7 +615,11 @@
    "effect": "raises",
    "target": "Infantile form myopathy",
    "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to myopathy. First end: \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormMyopathy",
     "text": "neurodevelopmental and motor impairment raises myopathy",
@@ -535,7 +633,12 @@
    "effect": "raises",
    "target": "Asthenia in alpha-mannosidosis subtypes",
    "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to asthenia. First end: \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "30792122",
+    "31241255"
+   ],
    "lean": {
     "name": "st_neurodevelopmentalAndMotorImpairment_astheniaInAlphaMannosidosisSubtypes",
     "text": "neurodevelopmental and motor impairment raises asthenia",
@@ -565,7 +668,10 @@
    "effect": "raises",
    "target": "Chronic otitis media",
    "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to chronic otitis media. First end: \"Immune deficiency and recurrent infections\" is one DisMech step with two parts; a quote names it if it names either part: immune deficiency (impaired immune function, such as low immunoglobulins or antibody response, impaired phagocytosis or leukocyte function, impaired innate immunity) or recurrent infections. Here the target is itself an infection or immune defect, so the first end must be named as immune deficiency or a named immune defect, not as recurrent infections. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "23760316"
+   ],
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_chronicOtitisMedia",
     "text": "innate immune response lowers chronic otitis media",
@@ -579,7 +685,11 @@
    "effect": "raises",
    "target": "Infantile form otitis media",
    "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to otitis media. First end: \"Immune deficiency and recurrent infections\" is one DisMech step with two parts; a quote names it if it names either part: immune deficiency (impaired immune function, such as low immunoglobulins or antibody response, impaired phagocytosis or leukocyte function, impaired innate immunity) or recurrent infections. DisMech lists the symptom under one form of the disease; the quote need not name the form. Here the target is itself an infection or immune defect, so the first end must be named as immune deficiency or a named immune defect, not as recurrent infections. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormOtitisMedia",
     "text": "innate immune response lowers otitis media",
@@ -593,7 +703,12 @@
    "effect": "raises",
    "target": "Infantile form mixed hearing impairment",
    "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to mixed hearing impairment (hearing loss with both conductive and sensorineural parts). First end: \"Immune deficiency and recurrent infections\" is one DisMech step with two parts; a quote names it if it names either part: immune deficiency (impaired immune function, such as low immunoglobulins or antibody response, impaired phagocytosis or leukocyte function, impaired innate immunity) or recurrent infections. DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "30792122",
+    "31241255"
+   ],
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormMixedHearingImpairment",
     "text": "innate immune response lowers mixed hearing impairment",
@@ -663,7 +778,12 @@
    "effect": "raises",
    "target": "Infantile form recurrent gastroenteritis",
    "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to recurrent gastroenteritis. First end: \"Immune deficiency and recurrent infections\" is one DisMech step with two parts; a quote names it if it names either part: immune deficiency (impaired immune function, such as low immunoglobulins or antibody response, impaired phagocytosis or leukocyte function, impaired innate immunity) or recurrent infections. DisMech lists the symptom under one form of the disease; the quote need not name the form. Here the target is itself an infection or immune defect, so the first end must be named as immune deficiency or a named immune defect, not as recurrent infections. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "30792122",
+    "31241255"
+   ],
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormRecurrentGastroenteritis",
     "text": "innate immune response lowers recurrent gastroenteritis",
@@ -678,7 +798,12 @@
    "target": "Coarse facial features",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to coarse facial features. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
-    "26048034"
+    "26048034",
+    "12873889",
+    "20301570",
+    "23760316",
+    "27814608",
+    "31241255"
    ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_coarseFacialFeatures",
@@ -737,7 +862,10 @@
    "effect": "raises",
    "target": "Narrow palate",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to narrow palate. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "23760316"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_narrowPalate",
     "text": "skeletal and craniofacial storage manifestations raises narrow palate",
@@ -751,7 +879,10 @@
    "effect": "raises",
    "target": "Gingival overgrowth",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to gingival overgrowth. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "23760316"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_gingivalOvergrowth",
     "text": "skeletal and craniofacial storage manifestations raises gingival overgrowth",
@@ -793,7 +924,13 @@
    "effect": "raises",
    "target": "Hypertelorism",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to hypertelorism. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "20301570",
+    "23760316",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_hypertelorism",
     "text": "skeletal and craniofacial storage manifestations raises hypertelorism",
@@ -807,7 +944,10 @@
    "effect": "raises",
    "target": "Prominent supraorbital ridges",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to prominent supraorbital ridges. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "23760316"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_prominentSupraorbitalRidges",
     "text": "skeletal and craniofacial storage manifestations raises prominent supraorbital ridges",
@@ -821,7 +961,10 @@
    "effect": "raises",
    "target": "Macrotia",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to macrotia. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "23760316"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_macrotia",
     "text": "skeletal and craniofacial storage manifestations raises macrotia",
@@ -835,7 +978,13 @@
    "effect": "raises",
    "target": "Short neck",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to short neck. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "20301570",
+    "23760316",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_shortNeck",
     "text": "skeletal and craniofacial storage manifestations raises short neck",
@@ -905,7 +1054,10 @@
    "effect": "raises",
    "target": "Delayed skeletal maturation",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to delayed skeletal maturation. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "23760316"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_delayedSkeletalMaturation",
     "text": "skeletal and craniofacial storage manifestations raises delayed skeletal maturation",
@@ -947,7 +1099,13 @@
    "effect": "raises",
    "target": "Depressed nasal bridge",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to depressed nasal bridge. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "20301570",
+    "23760316",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_depressedNasalBridge",
     "text": "skeletal and craniofacial storage manifestations raises depressed nasal bridge",
@@ -961,7 +1119,10 @@
    "effect": "raises",
    "target": "Bowing of the long bones",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to bowing of the long bones. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "23760316"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_bowingOfTheLongBones",
     "text": "skeletal and craniofacial storage manifestations raises bowing of the long bones",
@@ -975,7 +1136,13 @@
    "effect": "raises",
    "target": "Hypoplastic inferior ilia",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to hypoplastic inferior ilia. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "20301570",
+    "23760316",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_hypoplasticInferiorIlia",
     "text": "skeletal and craniofacial storage manifestations raises hypoplastic inferior ilia",
@@ -1017,7 +1184,10 @@
    "effect": "raises",
    "target": "Abnormality of the helix",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to abnormality of the helix. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "23760316"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_abnormalityOfTheHelix",
     "text": "skeletal and craniofacial storage manifestations raises abnormal helix morphology",
@@ -1045,7 +1215,13 @@
    "effect": "raises",
    "target": "Infantile form coarse facial features",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to coarse facial features. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "20301570",
+    "23760316",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormCoarseFacialFeatures",
     "text": "skeletal and craniofacial storage manifestations raises coarse facial features",
@@ -1059,7 +1235,13 @@
    "effect": "raises",
    "target": "Infantile form hypertelorism",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to hypertelorism. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "12873889",
+    "20301570",
+    "23760316",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormHypertelorism",
     "text": "skeletal and craniofacial storage manifestations raises hypertelorism",
@@ -1087,7 +1269,11 @@
    "effect": "raises",
    "target": "Infantile form facial shape deformation",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to facial shape deformation. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormFacialShapeDeformation",
     "text": "skeletal and craniofacial storage manifestations raises facial shape deformation",
@@ -1101,7 +1287,11 @@
    "effect": "raises",
    "target": "Infantile form abnormal skeletal morphology",
    "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to abnormal skeletal morphology. First end: \"Skeletal and craniofacial storage manifestations\" is one DisMech step; a quote names it if it names the disease's skeletal or craniofacial involvement: storage in bone, cartilage or connective tissue, abnormal bone development or remodelling, skeletal abnormalities, or craniofacial changes. DisMech lists the symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301570",
+    "27814608",
+    "31241255"
+   ],
    "lean": {
     "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormAbnormalSkeletalMorphology",
     "text": "skeletal and craniofacial storage manifestations raises abnormal skeletal morphology",
