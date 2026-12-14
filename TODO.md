@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G2.18b markers for marker-only cells, batch 1: Opus (personal), started 2026-12-14 06:0x UTC.
 - G3.15n achondroplasia unjoined symptoms: Opus (personal), started 2026-12-14 06:3x UTC.
+- G2.18c broad immune groupings: Opus (personal), started 2026-12-14 06:5x UTC.
 
 ## Ready
 
@@ -800,6 +801,13 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+
+- **May a join to a narrower HPO term count for its broader checklist term? (G3.15x)** Adrenoleukodystrophy's new
+  chain ends at HP:0007020 (progressive spastic paraplegia); the checklist has its parent HP:0001258 (spastic
+  paraplegia) and HP:0007199 (progressive spastic paraparesis, not an ancestor). No symptom mapping does this today
+  (Parkinson's mapping file maps steps only). Options: (a) no; (b) yes for ancestors only (HPO's true-path rule: a
+  patient with the child term has the parent); (c) as (b) plus near-synonyms such as paraparesis. Coordinator
+  recommends (b): symptoms 2 to 3 of 92; (c) gives 4 of 92. Would apply to every skeleton.
 
 - **The `claude` CLI login on this machine has expired** (found 2026-12-14 by G2.18a). Scripts that call models
   through the CLI fail ("this login reached its time limit"); agents fall back to answering the calls with subagents
