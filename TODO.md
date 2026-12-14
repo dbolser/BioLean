@@ -48,6 +48,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G3.15o adrenoleukodystrophy turn-downs: Opus (personal), started 2026-12-14 05:4x UTC.
+- G2.18b markers for marker-only cells, batch 1: Opus (personal), started 2026-12-14 06:0x UTC.
+- G3.15o Fabry turn-downs: Opus (personal), started 2026-12-14 06:0x UTC.
 
 ## Ready
 
@@ -793,6 +795,11 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+
+- **The `claude` CLI login on this machine has expired** (found 2026-12-14 by G2.18a). Scripts that call models
+  through the CLI fail ("this login reached its time limit"); agents fall back to answering the calls with subagents
+  (`--pending`), which works but is slower. Fix: `claude auth login`, or `claude setup-token` and set
+  `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs.
 
 - **Cells share: 90 percent of the 576 is out of reach; which list? (G2.18, `docs/g2-cells-route.md`)** Today's
   rules end near 255 cells (44 percent, estimate). Dropping the paper rule gives 208; taking markers and functions
