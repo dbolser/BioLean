@@ -18,6 +18,15 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   definition says "CD123-positive"). Group 3 innate lymphoid cell's RORC was refused: its human child has a HuBMAP
   RORC row, and CL's definition says "RORgt", which is not a name PR gives RORC.
 
+## 2026-12-14 (G3.15o: Friedreich ataxia, the Haiku turn-downs read by Opus)
+
+- **Friedreich ataxia's lowest share 5.3 to 7.0 percent (symptoms 3 to 4 of 57); steps 5 to 6 of 9.** Opus rechecked
+  all 108 quotes with no new search and calls 11 of Haiku's 71 turn-downs sound. Hypertrophic cardiomyopathy joins
+  on a Friedreich ataxia review, with step 7 (cardiomyocyte mitochondrial injury); a D5 audit kept 3 of the 5 new
+  symptom quotes (rejected: ataxia from pooled peripheral structures in SCA3; scoliosis from a debated hypothesis).
+- **Optic atrophy still rests only on sentences about LHON and dominant optic atrophy** (G3.15s), now 2 of them. A
+  strict D5 line would take the symptoms share from 7.0 to 5.3 percent. `docs/g3-joins.md`, "G3.15o: Friedreich".
+
 ## 2026-12-14 (G3.15o: Gaucher disease, the Haiku turn-downs read by Opus)
 
 - **Gaucher disease's lowest share 4.8 to 6.8 percent (symptoms 7 to 10 of 147); steps 13 to 16 of 21.** Opus

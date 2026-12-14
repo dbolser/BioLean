@@ -1,7 +1,7 @@
 import BioLean
 import BioLean.Lib.Diseases.FriedreichAtaxia
 
-/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/friedreich_ataxia/opus/marks.tsv`. Do not edit by hand.
+/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/friedreich_ataxia/links/marks.tsv`. Do not edit by hand.
 Only quotes the checker marked sound are used; each note is the quote, found word for word in
 the cited paper. No person has checked these marks. -/
 
@@ -14,7 +14,7 @@ def st_fxnGAARepeatExpansionAndEpigeneticSilencing_frataxinDeficiencyAndIronSulf
   evidence := [
     { pmid := 41919005, year := 2026, kind := .observational, polarity := .supports, note := "Approximately 96% of mutant alleles contain an expanded GAA repeat in intron 1 of the FXN gene, leading to transcriptional silencing and reduced frataxin levels; the length of the shorter GAA repeat predicts age of onset and other markers of clinical severity." },
     { pmid := 41954755, year := 2026, kind := .observational, polarity := .supports, note := "GAA expansions suppress FXN gene transcription, leading to reduced tissue expression of frataxin—a mitochondrial protein essential for iron–sulphur cluster biogenesis—consequently resulting in mitochondrial dysfunction, neurodegeneration, and multisystem clinical manifestations [6]." },
-    { pmid := 42331777, year := 2026, kind := .inVitro, polarity := .supports, note := "These expansions induce the formation of repressive heterochromatin, marked by increased histone methylation and reduced acetylation, which suppresses FXN transcription and leads to markedly reduced frataxin expression [7]." },
+    { pmid := 42331777, year := 2026, kind := .inVitro, polarity := .supports, note := "Friedreich ataxia (FRDA) is a progressive neuromuscular degenerative disorder caused by GAA repeat expansions in the FXN gene, leading to frataxin deficiency and multisystem pathology." },
     { pmid := 42373844, year := 2026, kind := .review, polarity := .supports, note := "It is caused by mutations in the frataxin (FXN) gene, predominantly by GAA triplet-repeat expansions in intron 1 that profoundly limit the amount of functional FXN protein by suppressing transcription [1]." },
     { pmid := 42439571, year := 2026, kind := .observational, polarity := .supports, note := "FRDA is caused by biallelic GAA expansions in the FXN gene in 96% of people, leading to a deficiency of frataxin [1, 2]." },
     { pmid := 42526774, year := 2026, kind := .mechanistic, polarity := .supports, note := "Friedreich ataxia (FRDA) is a neurodegenerative and cardiac disease caused by GAA repeat expansions within the first intron of the FXN gene, leading to reduced frataxin expression." },
@@ -28,7 +28,10 @@ def st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_mitochondrialBioener
   text := "frataxin deficiency and iron-sulfur cluster assembly defect raises mitochondrial bioenergetic failure and oxidative stress"
   claim := .effect s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect .pos (.phenotype s_mitochondrialBioenergeticFailureAndOxidativeStress)
   evidence := [
+    { pmid := 35788564, year := 2023, kind := .review, polarity := .supports, note := "Frataxin deficiency causes mitochondrial iron accumulation, excess production of ROS and increased lipid peroxidation, leading to the development of Friedreich ataxia76." },
     { pmid := 38129330, year := 2023, kind := .mechanistic, polarity := .supports, note := "In the present study, we found that in primary cultures of DRG neurons as well as in DRGs from the FXN I151F mouse model, frataxin deficiency resulted in lower activity and levels of the electron transport complexes, mainly complexes I and II." },
+    { pmid := 39396974, year := 2024, kind := .review, polarity := .supports, note := "Mitochondrial iron accumulation lead by Fe-S cluster deficiency can further induce iron-mediated ROS increasing and subsequent ferroptosis that due to lipid peroxides accumulation.240" },
+    { pmid := 41844496, year := 2026, kind := .review, polarity := .supports, note := "Frataxin is involved in the synthesis of mitochondrial Fe–S clusters and heme iron. This gene defect can lead to mitochondrial iron overload, increased oxidative toxicity damage to mitochondria, and ultimately result in cell death and tissue damage." },
     { pmid := 42331777, year := 2026, kind := .inVitro, polarity := .supports, note := "Deficiency of frataxin disrupts the biogenesis of iron-sulfur clusters and mitochondrial iron homeostasis, leading to mitochondrial dysfunction, oxidative stress, and progressive damage to nervous and cardiovascular tissues [9, 10]." },
     { pmid := 42410955, year := 2026, kind := .review, polarity := .supports, note := "The expanded GAA ultimately leads to decreased frataxin protein levels, and thus to iron accumulation in mitochondria, increased oxidative stress, and cell degeneration." },
     { pmid := 42513621, year := 2026, kind := .review, polarity := .supports, note := "At the cellular level, frataxin deficiency produces mitochondrial dysfunction marked by oxidative stress, reduced adenosine triphosphate (ATP) generation and mitochondrial iron accumulation; recent studies also show downregulation of Nrf2 signaling, weakening antioxidant defenses and accelerating neuronal death [1,2]." },
@@ -44,6 +47,8 @@ def st_mitochondrialBioenergeticFailureAndOxidativeStress_dorsalRootGanglionSens
   text := "mitochondrial bioenergetic failure and oxidative stress raises dorsal root ganglion sensory neuronopathy"
   claim := .effect s_mitochondrialBioenergeticFailureAndOxidativeStress .pos (.process s_dorsalRootGanglionSensoryNeuronopathy)
   evidence := [
+    { pmid := 38129330, year := 2023, kind := .mechanistic, polarity := .supports, note := "Altogether, these results provide data at the molecular level of the consequences of electron transport chain dysfunction, which starts negative feedback, contributing to neuron lethality. This is especially important in sensory neurons which have greater susceptibility to frataxin deficiency compared to other tissues." },
+    { pmid := 42117861, year := 2026, kind := .review, polarity := .supports, note := "The exposure, along with the elevated metabolic activity and restricted regenerative capacity of post-mitotic neuronal cell bodies, makes DRG neurons especially vulnerable to apoptosis [72,73]. The intrinsic route is activated when oxidative stress and energy depletion induce the release of cytochrome c from the outer mitochondrial membrane, leading to apoptosome formation, activation of caspase-9, and subsequent cleavage of effector caspase-3, resulting in irreversible nuclear fragmentation [74,75]." },
     { pmid := 42887212, year := 2026, kind := .mechanistic, polarity := .supports, note := "The analyses identified the DRG as the most severely affected region, exhibiting early and progressive mitochondrial respiratory deficits, increased ROS, mitochondrial iron accumulation, lipid peroxidation, and reduced levels of glutathione peroxidase 4 and nuclear factor erythroid 2-related factor 2 in both neuronal and non-neuronal cells, ultimately resulting in significant neuronal loss." }
   ]
 
@@ -56,7 +61,8 @@ def st_mitochondrialBioenergeticFailureAndOxidativeStress_opticAtrophy : Stateme
   text := "mitochondrial bioenergetic failure and oxidative stress raises optic atrophy"
   claim := .effect s_mitochondrialBioenergeticFailureAndOxidativeStress .pos (.phenotype p_opticAtrophy)
   evidence := [
-    { pmid := 21112411, year := 2011, kind := .review, polarity := .supports, note := "Optic nerve degeneration in LHON and DOA is therefore due to disturbed mitochondrial function and a predominantly complex I respiratory chain defect has been identified using both in vitro and in vivo biochemical assays." }
+    { pmid := 21112411, year := 2011, kind := .review, polarity := .supports, note := "Optic nerve degeneration in LHON and DOA is therefore due to disturbed mitochondrial function and a predominantly complex I respiratory chain defect has been identified using both in vitro and in vivo biochemical assays." },
+    { pmid := 42828162, year := 2026, kind := .review, polarity := .supports, note := "Primary LHON-associated mtDNA mutations, most often affecting complex I subunits, reduce ATP production, increase reactive oxygen species, and induce persistent mitochondrial stress in retinal ganglion cells (RGCs). Damaged mitochondria may release mtDAMPs, particularly mtDNA, while impaired mitophagy may promote their accumulation. These signals can activate cGAS–STING, TLR9, and the NLRP3 inflammasome, leading to NF-κB- and interferon-related signaling, sterile inflammation, glial activation, RGC injury, axonal degeneration, optic nerve atrophy, and progressive central vision loss." }
   ]
 
 def st_mitochondrialBioenergeticFailureAndOxidativeStress_muscleWeakness : Statement where
@@ -127,7 +133,13 @@ def st_corticospinalTractDegeneration_spasticity : Statement where
     { pmid := 42298026, year := 2026, kind := .observational, polarity := .supports, note := "Hereditary spastic paraplegias (HSP) are a large group of neurodegenerative diseases with progressive length-dependent degeneration of the corticospinal tract, leading to spasticity, slowing of movement, and paresis [1]." }
   ]
 
--- st_cardiomyocyteMitochondrialInjury_hypertrophicCardiomyopathy: no sound quote, no statement.
+def st_cardiomyocyteMitochondrialInjury_hypertrophicCardiomyopathy : Statement where
+  id := "st_cardiomyocyteMitochondrialInjury_hypertrophicCardiomyopathy"
+  text := "cardiomyocyte mitochondrial injury raises hypertrophic cardiomyopathy"
+  claim := .effect s_cardiomyocyteMitochondrialInjury .pos (.phenotype p_hypertrophicCardiomyopathy)
+  evidence := [
+    { pmid := 43008814, year := 2026, kind := .review, polarity := .supports, note := "Approximately 60% of patients develop a hypertrophic cardiomyopathy that, unlike the sarcomeric hypertrophic cardiomyopathies, reflects massive proliferation of abnormal mitochondria within the cardiomyocyte rather than overexpression of contractile proteins [95]." }
+  ]
 
 -- st_pancreaticBetaCellApoptosis_diabetesMellitus: no sound quote, no statement.
 
