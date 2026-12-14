@@ -28,7 +28,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   statements ("intended to replace deficient endogenous alpha-galactosidase A") were still turned down. The same
   widening should work for Gaucher (G3.15g).
 - **Opus rechecked every found quote, not only Haiku's sound ones**, and kept 19 of 32 (Haiku: 14). GLA went from 1 to
-  5 papers on Opus's read. One hand rejection kept the rule the same for and against: a single patient's course on
+  5 papers on Opus's read (4 after review: one quote never names GLA). One hand rejection kept the rule the same for and against: a single patient's course on
   agalsidase alfa (lyso-Gb3 "remained elevated") was kept by Opus as a refutation, while the same patient's fall after
   switching to agalsidase beta was turned down as a time order; both are now out. Details in `docs/g3-joins.md`,
   "G3.15h".

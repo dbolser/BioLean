@@ -3024,7 +3024,7 @@ under the wrong key and refused by `fill`; asked again.
 
 | link | quotes found | Haiku sound | Opus sound | papers for | against |
 |---|---|---|---|---|---|
-| GLA | 10 | 1 | 5 | 5 | 0 |
+| GLA | 10 | 1 | 5 | 4 (1 rejected by hand, below) | 0 |
 | agalsidase alfa | 4 | 2 | 3 (1 against) | 2 | 0 (1 rejected by hand, below) |
 | agalsidase beta | 6 | 3 | 2 | 2 | 0 |
 | pegunigalsidase alfa | 3 | 1 | 1 | 1 | 0 |
@@ -3037,17 +3037,24 @@ under the wrong key and refused by `fill`; asked again.
   to replace deficient endogenous α-galactosidase A" (21092187) and mannose-6-phosphate receptor uptake named without
   saying the enzyme arrives active (43163472). So G3.15g's second option (widen Gaucher's meaning to substrate read-outs,
   glucosylceramide or lyso-Gb1) is likely to work there too.
-- **One rule for and against: one hand rejection** (`joins/rejected.tsv`). PMID 42620782 is one boy's course. Opus kept
+- **One rule for and against: a hand rejection** (`joins/rejected.tsv`). PMID 42620782 is one boy's course. Opus kept
   its quote against agalsidase alfa ("Despite continued agalsidase alfa therapy ... plasma Lyso-Gb3 remained elevated")
   but turned down its quote for agalsidase beta ("after switching to agalsidase beta ... plasma Lyso-Gb3 decreased") as a
   time order. Both are the same kind of statement about the same patient, so both are out. Cohort results with a test
   (migalastat: "GLA activity increased significantly after migalastat initiation (P = 0.03)", 42933686) are kept.
 - **Migalastat's refutation was not sound.** Amenable variants that "failed to show a biochemical response" (33721270)
   names no activity or Gb3; the same bar a quote for must meet.
-- **GLA rests partly on intro sentences.** Of its 5 papers, one is the 1996 liposome assay (degradation of Gb3
-  "dependent on the presence of ... alpha-galactosidase", 8804427), one a knockout mouse statement in a review
-  (43005614), one prime-edited cardiomyocytes regaining activity and losing Gb3 (43061294); 42824490 is a textbook
-  opening sentence and 43089385 is hedged ("may disrupt ... leading to reduced α-Gal A activity").
+- **GLA rests partly on intro sentences.** Of its 4 papers, one is the 1996 cell-free liposome assay (degradation of
+  Gb3 "dependent on the presence of ... alpha-galactosidase", 8804427), one a knockout mouse statement in the
+  introduction of a clinical cohort paper (43005614), one prime-edited cardiomyocytes regaining activity and losing Gb3
+  (43061294); 42824490 is a textbook opening sentence.
+- **PR 153 review (CodeRabbit).** Three study types corrected in `joins/marks.tsv`, so the Lean evidence kind and its
+  weight follow the paper: migalastat's quotes from two reviews (30875019 "Migalastat: A Review in Fabry Disease",
+  33721270 "Fabry Disease: The Current Treatment Landscape") were Haiku's `cell` and are now `review`, as the Opus
+  recheck said (the `apply_recheck` gap under Bugs to fix); the liposome assay (8804427) was `other`, which renders as
+  `.review`, and is now `cell` (in vitro). GLA's fifth paper (43089385, "These variants may disrupt the catalytic
+  center ... leading to reduced α-Gal A activity") is rejected by hand: the quote never names GLA, and it is hedged.
+  43005614 stays `animal`: it is a cohort study, not a review, and the quote reports knockout mice.
 - **Cautions.** No person has checked the marks. Pegunigalsidase alfa has 1 paper (a review citing BRIDGE). Chains do
   not change (`skeleton_chains.py` rerun, same file).
 

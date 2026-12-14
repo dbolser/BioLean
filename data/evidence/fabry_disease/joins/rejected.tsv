@@ -1,2 +1,3 @@
 link	pmid	reason	by	quote
 T-agalsidase-alfa	42620782	one patient's course on the drug (lyso-Gb3 "remained elevated" despite therapy), a time order, not a test; the same paper's agalsidase beta quote ("after switching ... lyso-Gb3 decreased") was turned down by Opus for that, so one rule for and against turns this down too	Opus 5.5 review, G3.15h	
+G-GLA	43089385	the quote names "these variants" and reduced alpha-Gal A activity, not GLA: the causal agent is not named in the quote's own words, and the effect is hedged ("may disrupt"); the other 4 GLA papers keep the join	Opus 5.5 review, PR 153	These variants may disrupt the catalytic center or impair protein folding and stability, leading to reduced α-Gal A activity.

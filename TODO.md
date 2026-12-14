@@ -786,11 +786,12 @@ file (commit before this one) and the docs named there.
   lyso-Gb1 or Gaucher cell storage (as G3.15h); Opus rechecked all 26 found quotes; 2 hand rejections keep one rule
   for and against.
 - 2026-12-13 pull request 153 (G3.15h, Opus 5.5): **Fabry disease lowest share 0 to 17.9 percent, now set by
-  symptoms (12 of 67).** GLA and all 4 drugs join on step 1 (alpha-galactosidase A deficiency): GLA 5 papers, migalastat
+  symptoms (12 of 67).** GLA and all 4 drugs join on step 1 (alpha-galactosidase A deficiency): GLA 4 papers, migalastat
   8, agalsidase alfa 2, beta 2, pegunigalsidase alfa 1; none against. Enzyme replacement meanings accepted Gb3 or
   lyso-Gb3 falling on the drug, which carried all three (product statements still turned down, as Gaucher's G3.15g).
   Opus rechecked all 32 found quotes and kept 19 (Haiku 14). One hand rejection kept one rule for and against (a single
-  patient's course). `docs/g3-joins.md`, "G3.15h".
+  patient's course); review fixed 3 study types and rejected a GLA quote that never names GLA. `docs/g3-joins.md`,
+  "G3.15h".
 - 2026-12-13 pull request 154 (G3.15i alpha-mannosidosis joins, Opus 5.5): **alpha-mannosidosis lowest share 0 to
   17.4 percent** (gene 0 to 1 of 1, treatment 0 to 1 of 1; symptoms 16 of 92 now set it). MAN2B1 raises step 2
   (glycoprotein breakdown; curated GO) on 2 papers; velmanase alfa lowers step 1 (the enzyme deficiency) on 3 papers.
@@ -1658,6 +1659,13 @@ file (commit before this one) and the docs named there.
   7). PR 153 fixed one by hand (pegunigalsidase, PMID 42631801, observational to review). Fix: take the recheck's
   `study_type` (and `species`, `object`) even when the verdict agrees, with a test; run `review` on every folder from
   cache and report verdict changes (`g3.py`, G2 readouts).
+
+- **Study type `other` renders as `.review`** (from the PR 153 review). `KIND` in
+  `scripts/evidence/link_evidence.py` (copied from `scripts/stress/parkinsons_render.py`) maps `other` to `review`, so a
+  cell-free assay, case report or guideline gets review weight in `EvidenceModel.standard`. 57 sound quotes in
+  16 marks folders are `other` (most in RA joins 13, Parkinson's joins 11). PR 153 fixed one by hand (8804427, a liposome
+  assay, now `cell`). Fix: give `other` its own kind (or ask the checker for `in_vitro`/`case_report`), then rerender
+  every folder from cache and report belief changes.
 
 The evidence de-duplication bug (a paper that both supports and refutes lost its second
 item) was fixed 2026-12-09; see CHANGELOG.

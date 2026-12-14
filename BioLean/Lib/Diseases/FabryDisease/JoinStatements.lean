@@ -39,9 +39,9 @@ def drug_migalastat_alphaGalactosidaseADeficiency : Statement where
   claim := .effect migalastat .neg (.phenotype s_alphaGalactosidaseADeficiency)
   evidence := [
     { pmid := 27834756, year := 2017, kind := .observational, polarity := .supports, note := "Migalastat, a small-molecule pharmacological chaperone, reversibly binds to the active site of α-Gal. In patients with Fabry disease, migalastat stabilises specific mutant forms of the enzyme and promotes trafficking to lysosomes where α-Gal catabolises accumulated disease substrates.3–8" },
-    { pmid := 30875019, year := 2019, kind := .inVitro, polarity := .supports, note := "In preclinical studies, migalastat increased α-galactosidase A activity in cultured lymphoblasts and fibroblasts derived from patients with Fabry disease [15, 16]." },
+    { pmid := 30875019, year := 2019, kind := .review, polarity := .supports, note := "In preclinical studies, migalastat increased α-galactosidase A activity in cultured lymphoblasts and fibroblasts derived from patients with Fabry disease [15, 16]." },
     { pmid := 31477883, year := 2019, kind := .review, polarity := .supports, note := "The pioneering example of this approach is migalastat, described above, that binds to the active site of α-galactosidase A, which is mutated in FD, and stabilizes the mutant enzyme." },
-    { pmid := 33721270, year := 2021, kind := .inVitro, polarity := .supports, note := "For numerous AGAL protein mutants, the addition of migalastat under cell culture conditions (HEK293T cells) leads to a significantly increased enzymatic activity [41]." },
+    { pmid := 33721270, year := 2021, kind := .review, polarity := .supports, note := "For numerous AGAL protein mutants, the addition of migalastat under cell culture conditions (HEK293T cells) leads to a significantly increased enzymatic activity [41]." },
     { pmid := 42608886, year := 2026, kind := .observational, polarity := .supports, note := "Migalastat (Galafold) is an oral pharmacological chaperone that stabilizes amenable mutant α-galactosidase A." },
     { pmid := 42631801, year := 2026, kind := .review, polarity := .supports, note := "Clinical trials in treatment-naïve individuals with amenable variants showed that migalastat resulted in a significant reduction in left ventricular mass and plasma lyso-GL-3 levels over 18–24 months, like the effects of ERT [61, 62]." },
     { pmid := 42933686, year := 2026, kind := .observational, polarity := .supports, note := "GLA activity increased significantly after migalastat initiation (P = 0.03), with female patients showing a significantly greater increase (P = 0.02)." },
@@ -53,11 +53,10 @@ def gene_GLA_alphaGalactosidaseADeficiency : Statement where
   text := "GLA lowers alpha-galactosidase A deficiency"
   claim := .effect g_gla .neg (.phenotype s_alphaGalactosidaseADeficiency)
   evidence := [
-    { pmid := 8804427, year := 1996, kind := .review, polarity := .supports, note := "The degradation of GbOse3Cer was dependent on the presence of both alpha-galactosidase and sphingolipid activator protein B (SAP-B or saposin B)." },
+    { pmid := 8804427, year := 1996, kind := .inVitro, polarity := .supports, note := "The degradation of GbOse3Cer was dependent on the presence of both alpha-galactosidase and sphingolipid activator protein B (SAP-B or saposin B)." },
     { pmid := 42824490, year := 2026, kind := .review, polarity := .supports, note := "Fabry disease (FD) is an X-linked lysosomal storage disorder caused by pathogenic mutations in the GLA gene, which leads to deficient α-galactosidase A (α-Gal A) activity and progressive globotriaosylceramide (Gb3) deposition." },
     { pmid := 43005614, year := 2026, kind := .mechanistic, polarity := .supports, note := "Experimental GLA knockout mouse models have demonstrated widespread accumulation of Gb3 and lyso‐Gb3 across multiple visceral organs, particularly in highly vascularised tissues, together with progressive vascular dysfunction characterised by impaired endothelial relaxation and altered cellular signalling secondary to endothelial glycosphingolipid storage [29, 30, 31]." },
-    { pmid := 43061294, year := 2026, kind := .inVitro, polarity := .supports, note := "Additionally, CMs derived from hiPSCs corrected by prime editing exhibited GLA protein levels and enzyme activity comparable to those of the isogenic control, with a decrease in Gb3 accumulation." },
-    { pmid := 43089385, year := 2026, kind := .observational, polarity := .supports, note := "These variants may disrupt the catalytic center or impair protein folding and stability, leading to reduced α-Gal A activity." }
+    { pmid := 43061294, year := 2026, kind := .inVitro, polarity := .supports, note := "Additionally, CMs derived from hiPSCs corrected by prime editing exhibited GLA protein levels and enzyme activity comparable to those of the isogenic control, with a decrease in Gb3 accumulation." }
   ]
 
 end BioLean.Diseases.FabryDisease
