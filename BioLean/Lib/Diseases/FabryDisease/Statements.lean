@@ -17,13 +17,14 @@ def st_alphaGalactosidaseADeficiency_lysosomalGb3AndLysoGb3Accumulation : Statem
     { pmid := 33309881, year := 2021, kind := .review, polarity := .supports, note := "Fabry disease is characterized by deficient activity of α-galactosidase A (α-Gal A), resulting in accumulation of glycolipids (globotriaoslyceramide [Gb3] and globotriaosylsphingosine [LysoGb3]) in various tissues." },
     { pmid := 41487523, year := 2025, kind := .review, polarity := .supports, note := "Deficient activity of α-Gal A leads to the accumulation of globotriaosylceramide (Gb3) and other related glycosphingolipids within the lysosomes of different organs and tissues (Hilz et al., 2018), seriously affecting the kidneys, heart and the cerebrovascular system (Clarke, 2007)." },
     { pmid := 42205978, year := 2026, kind := .observational, polarity := .supports, note := "Fabry disease is a rare X-linked lysosomal storage disorder caused by alpha-galactosidase A deficiency, leading to globotriaosylceramide accumulation in multiple organs, including the eye, where corneal verticillata represents a typical sign." },
-    { pmid := 42212514, year := 2026, kind := .inVitro, polarity := .supports, note := "Persistent α-galactosidase A depletion results in sustained intracellular Gb3 accumulation and reduced cell viability, with associated lysosomal storage abnormalities in renal epithelial cells (Schumann et al., 2021; Thomaidis et al., 2009)." },
+    { pmid := 42212514, year := 2026, kind := .review, polarity := .supports, note := "These GLA-deficient cells displayed marked Gb3 accumulation and characteristic multilamellar inclusions within lysosomes, reflecting the typical storage phenotype observed in Fabry disease (Jehn et al., 2021)." },
     { pmid := 42415116, year := 2026, kind := .observational, polarity := .supports, note := "These variants result in reduced or absent α-GAL enzymatic activity, leading to the progressive accumulation of sphingolipids, predominantly globotriaosylceramide (Gb3), within various tissues and body fluids [1]." },
     { pmid := 42614830, year := 2026, kind := .observational, polarity := .supports, note := "Fabry disease (FD) results in the complete absence or partial deficiency of the alpha-galactosidase A enzyme, leading to accumulation of various glycosphingolipids, including globotriaosylceramide (Gb3) and globotriaosyl-sphingosine (Lyso-Gb3), in both plasma and tissue lysosomes [1,2]." },
     { pmid := 42903206, year := 2026, kind := .observational, polarity := .supports, note := "Deficiency of α-GalA leads to progressive accumulation of Gb3 (globotriaosylceramide) and its deacylated derivative, Lyso-Gb3 (globotriaosylsphingosine), in various cell types (3), resulting in a multisystemic disorder characterized by renal, cardiac, and cerebrovascular complications and reduced life expectancy (4)." },
     { pmid := 43005614, year := 2026, kind := .observational, polarity := .supports, note := "The lack of AGAL activity leads to the progressive intracellular accumulation of glycosphingolipids—globotriaosylceramide (Gb3) and its deacylated derivative globotriaosylsphingosine (lyso‐Gb3)—within lysosomes of multiple cell types, including vascular endothelial cells, smooth muscle cells, cardiomyocytes, renal cells and nerve cells [1, 2]." },
     { pmid := 43027371, year := 2026, kind := .observational, polarity := .supports, note := "Fabry disease (FD) is a rare, X-linked, lysosomal storage disease caused by pathogenic variants in the galactosidase alpha (GLA) gene leading to absent or reduced activity of α-galactosidase A (α-Gal A). The direct consequence is a systemic intracellular accumulation of the neutral glycosphingolipid globotriaosylceramide (Gb3) and of its deacylated derivative globotriaosylsphingosine (Lyso-Gb3) [1,2]." },
-    { pmid := 43089385, year := 2026, kind := .observational, polarity := .supports, note := "These variants may disrupt the catalytic center or impair protein folding and stability, leading to reduced α-Gal A activity. This results in accumulation of globotriaosylceramide (Gb3) in multiple tissues, predominantly in vascular endothelial cells, but also in podocytes, cardiomyocytes, vascular smooth muscle cells, and neurons, with elevated plasma levels of its deacylated form, lyso-Gb3 [1,2]." }
+    { pmid := 43089385, year := 2026, kind := .observational, polarity := .supports, note := "These variants may disrupt the catalytic center or impair protein folding and stability, leading to reduced α-Gal A activity. This results in accumulation of globotriaosylceramide (Gb3) in multiple tissues, predominantly in vascular endothelial cells, but also in podocytes, cardiomyocytes, vascular smooth muscle cells, and neurons, with elevated plasma levels of its deacylated form, lyso-Gb3 [1,2]." },
+    { pmid := 43141235, year := 2026, kind := .observational, polarity := .supports, note := "Fabry disease (FD) is a rare X-linked lysosomal storage disorder caused by deficient α-galactosidase A activity, leading to progressive accumulation of globotriaosylceramide in multiple organs.1" }
   ]
 
 def st_alphaGalactosidaseADeficiency_endoplasmicReticulumStressAndUnfoldedProteinResponse : Statement where
@@ -43,9 +44,14 @@ def st_lysosomalGb3AndLysoGb3Accumulation_tissueSpecificGlycosphingolipidStorage
   text := "lysosomal gb3 and lyso-gb3 accumulation raises tissue-specific glycosphingolipid storage"
   claim := .effect s_lysosomalGb3AndLysoGb3Accumulation .pos (.phenotype s_tissueSpecificGlycosphingolipidStorage)
   evidence := [
+    { pmid := 21092187, year := 2010, kind := .review, polarity := .supports, note := "Absent or deficient activity of lysosomal exoglycohydrolase α-galactosidase A (α-D-galactoside galactohydrolase, EC 3.2.1.22; α-gal A) [4,5] results in progressive accumulation of globotriaosylceramide (Gb3 or GL-3; also known as ceramidetrihexoside or CTH) and related glycosphingolipids (galabiosylceramide) within lysosomes which are ubiquitous subcellular organelles [6], in a variety of cell types, including capillary endothelial cells, renal (podocytes, tubular cells, glomerular endothelial, mesangial and intersticial cells), cardiac (cardiomyocytes and fibroblasts) and nerve cells [7]." },
+    { pmid := 36334424, year := 2022, kind := .review, polarity := .supports, note := "Fabry disease (FD) is a rare lysosomal storage disorder, characterized by a reduction in α-galactosidase A enzyme activity and the progressive accumulation of globotriaosylceramide (GL3) and its metabolites in the cells of various organs." },
     { pmid := 42212514, year := 2026, kind := .review, polarity := .supports, note := "In the kidney, the resulting lysosomal accumulation of glycosphingolipids, particularly globotriaosylceramide (Gb3), occurs in key renal cell types, including podocytes, glomerular endothelial cells and tubular epithelial cells, which are illustrated in the anatomical context of the nephron in Fig. 1 (Najafian et al., 2020; Ortiz et al., 2018; Tondel et al., 2015)." },
+    { pmid := 42511866, year := 2026, kind := .observational, polarity := .supports, note := "The enzymatic defect leads to progressive intracellular accumulation of glycosphingolipids, predominantly globotriaosylceramide (Gb3) and its deacylated derivative globotriaosylsphingosine (lyso-Gb3), in a wide range of tissues including vascular endothelial cells, podocytes, cardiomyocytes, neurons, and smooth muscle cells [3,4,5]." },
     { pmid := 42614830, year := 2026, kind := .observational, polarity := .supports, note := "Fabry disease (FD) results in the complete absence or partial deficiency of the alpha-galactosidase A enzyme, leading to accumulation of various glycosphingolipids, including globotriaosylceramide (Gb3) and globotriaosyl-sphingosine (Lyso-Gb3), in both plasma and tissue lysosomes [1,2]." },
     { pmid := 42738907, year := 2026, kind := .review, polarity := .supports, note := "Reduced or absent α-GalA activity impairs the degradation of glycosphingolipids, resulting primarily in lysosomal accumulation of globotriaosylceramide (Gb3) and increased levels of its soluble deacylated derivative, globotriaosylsphingosine (lyso-Gb3), a bioactive metabolite and established biomarker of disease burden [1,2,3]. Progressive substrate accumulation affects multiple cell types, including endothelial cells, cardiomyocytes, podocytes, neurons, and immune cells, ultimately leading to multisystemic tissue injury." },
+    { pmid := 42850619, year := 2026, kind := .observational, polarity := .supports, note := "This enzymatic deficiency results in tissue accumulation of globotriaosylceramide (Gb3), in the vascular endothelium, kidneys, heart, and nervous system." },
+    { pmid := 42997795, year := 2026, kind := .observational, polarity := .supports, note := "Deficiency of this enzyme results in globotriaosylceramide (Gb3) accumulation, a substrate of GLA, in various tissues." },
     { pmid := 43005614, year := 2026, kind := .observational, polarity := .supports, note := "The lack of AGAL activity leads to the progressive intracellular accumulation of glycosphingolipids—globotriaosylceramide (Gb3) and its deacylated derivative globotriaosylsphingosine (lyso‐Gb3)—within lysosomes of multiple cell types, including vascular endothelial cells, smooth muscle cells, cardiomyocytes, renal cells and nerve cells [1, 2]." }
   ]
 
@@ -57,11 +63,39 @@ def st_lysosomalGb3AndLysoGb3Accumulation_innateImmuneActivationAndInflammation 
     { pmid := 39978321, year := 2025, kind := .review, polarity := .supports, note := "It has been demonstrated that intralysosomal accumulation of Gb3 and LysoGb3 triggers an inflammatory response." }
   ]
 
--- st_tissueSpecificGlycosphingolipidStorage_renalGlycosphingolipidStorageAndPodocyteInjury: no sound quote, no statement.
+def st_tissueSpecificGlycosphingolipidStorage_renalGlycosphingolipidStorageAndPodocyteInjury : Statement where
+  id := "st_tissueSpecificGlycosphingolipidStorage_renalGlycosphingolipidStorageAndPodocyteInjury"
+  text := "tissue-specific glycosphingolipid storage raises renal glycosphingolipid storage and podocyte injury"
+  claim := .effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_renalGlycosphingolipidStorageAndPodocyteInjury)
+  evidence := [
+    { pmid := 27129690, year := 2016, kind := .observational, polarity := .supports, note := "Despite normal renal function and urinalysis, renal biopsy showed abnormal structure, with marked accumulation of GL-3 in podocytes, partial effacement of foot processes and irregularly reduced expression of nephrin in the slit diaphragm." }
+  ]
 
--- st_tissueSpecificGlycosphingolipidStorage_renalMicrovascularEndothelialGlycosphingolipidStorage: no sound quote, no statement.
+def st_tissueSpecificGlycosphingolipidStorage_renalMicrovascularEndothelialGlycosphingolipidStorage : Statement where
+  id := "st_tissueSpecificGlycosphingolipidStorage_renalMicrovascularEndothelialGlycosphingolipidStorage"
+  text := "tissue-specific glycosphingolipid storage raises renal microvascular endothelial glycosphingolipid storage"
+  claim := .effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_renalMicrovascularEndothelialGlycosphingolipidStorage)
+  evidence := [
+    { pmid := 21092187, year := 2010, kind := .review, polarity := .supports, note := "In classically affected Fabry patients, renal lesions result from Gb3 deposition in the glomerular endothelial, mesangial, intersticial cells and in podocytes (Figures 3 and 4), which are terminally-differenciated epithelial cells that accumulate numerous myelin-like inclusions in their lysosomes (Figure 5)." },
+    { pmid := 35322595, year := 2022, kind := .inVitro, polarity := .supports, note := "Fabry nephropathy results from an accumulation of Gb3 in renal cells such as podocytes, glomerular endothelial cells, mesangial cells, tubular epithelial cells, and vascular endothelial cells, and it eventually causes end‐stage renal disease." },
+    { pmid := 42212514, year := 2026, kind := .review, polarity := .supports, note := "In the kidney, the resulting lysosomal accumulation of glycosphingolipids, particularly globotriaosylceramide (Gb3), occurs in key renal cell types, including podocytes, glomerular endothelial cells and tubular epithelial cells, which are illustrated in the anatomical context of the nephron in Fig. 1 (Najafian et al., 2020; Ortiz et al., 2018; Tondel et al., 2015)." },
+    { pmid := 42738907, year := 2026, kind := .review, polarity := .supports, note := "Likewise, renal involvement results from progressive glycolipid deposition in podocytes, mesangial cells, glomerular endothelial cells, and tubular epithelial cells, causing proteinuria, chronic kidney disease, and, in untreated patients, end-stage renal disease." }
+  ]
 
--- st_tissueSpecificGlycosphingolipidStorage_cardiomyocyteGlycosphingolipidStorage: no sound quote, no statement.
+def st_tissueSpecificGlycosphingolipidStorage_cardiomyocyteGlycosphingolipidStorage : Statement where
+  id := "st_tissueSpecificGlycosphingolipidStorage_cardiomyocyteGlycosphingolipidStorage"
+  text := "tissue-specific glycosphingolipid storage raises cardiomyocyte glycosphingolipid storage"
+  claim := .effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_cardiomyocyteGlycosphingolipidStorage)
+  evidence := [
+    { pmid := 21092187, year := 2010, kind := .review, polarity := .supports, note := "Absent or deficient activity of lysosomal exoglycohydrolase α-galactosidase A (α-D-galactoside galactohydrolase, EC 3.2.1.22; α-gal A) [4,5] results in progressive accumulation of globotriaosylceramide (Gb3 or GL-3; also known as ceramidetrihexoside or CTH) and related glycosphingolipids (galabiosylceramide) within lysosomes which are ubiquitous subcellular organelles [6], in a variety of cell types, including capillary endothelial cells, renal (podocytes, tubular cells, glomerular endothelial, mesangial and intersticial cells), cardiac (cardiomyocytes and fibroblasts) and nerve cells [7]." },
+    { pmid := 28992817, year := 2017, kind := .review, polarity := .supports, note := "These changes include specific disease pathways related to mainly intracellular disturbances of the cardiomyocyte (e.g., iron overload, or glycosphingolipid accumulation in Anderson-Fabry disease); extracellular disturbances in the myocardial interstitium (e.g., myocardial fibrosis or cardiac amyloidosis from accumulation of collagen or amyloid proteins, respectively); or both (myocardial edema with increased intracellular and/or extracellular water)." },
+    { pmid := 42346158, year := 2026, kind := .review, polarity := .supports, note := "Anderson–Fabry disease (FD) is a rare X-linked lysosomal storage disorder caused by mutations in the GLA gene, resulting in deficiency in the enzyme α-galactosidase A and systemic accumulation of glycosphingolipids, primarily globotriaosylceramide (Gb3) and its deacylated form globotriaosylsphingosine (lyso-Gb3) [18]. Accumulation occurs in virtually all cardiac cell types, including cardiomyocytes, endothelial cells, vascular smooth muscle cells, fibroblasts, and the conduction system, leading to structural and functional abnormalities such as left ventricular hypertrophy, myocardial fibrosis, diastolic dysfunction, arrhythmias, and progressive heart failure [19]." },
+    { pmid := 42511762, year := 2026, kind := .review, polarity := .supports, note := "Deficiency of α-galactosidase A, encoded by the X-linked GLA gene, leads to the accumulation of globotriaosylceramide (Gb3) and its deacylated form, lyso-Gb3, in cardiomyocytes, the conduction system, and the vasculature, resulting in concentric left ventricular hypertrophy, myocardial fibrosis, diastolic dysfunction, and arrhythmias." },
+    { pmid := 42738907, year := 2026, kind := .review, polarity := .supports, note := "Reduced or absent α-GalA activity impairs the degradation of glycosphingolipids, resulting primarily in lysosomal accumulation of globotriaosylceramide (Gb3) and increased levels of its soluble deacylated derivative, globotriaosylsphingosine (lyso-Gb3), a bioactive metabolite and established biomarker of disease burden [1,2,3]. Progressive substrate accumulation affects multiple cell types, including endothelial cells, cardiomyocytes, podocytes, neurons, and immune cells, ultimately leading to multisystemic tissue injury." },
+    { pmid := 42756359, year := 2026, kind := .observational, polarity := .supports, note := "Fabry’s disease (Anderson-Fabry disease) is an X-linked lysosomal storage disorder caused by deficiency of α-galactosidase A, resulting in progressive accumulation of globotriaosylceramide (Gb3) and its derivatives in lysosomes of various cell types, including cardiomyocytes and vascular endothelium1." },
+    { pmid := 43005614, year := 2026, kind := .observational, polarity := .supports, note := "The lack of AGAL activity leads to the progressive intracellular accumulation of glycosphingolipids—globotriaosylceramide (Gb3) and its deacylated derivative globotriaosylsphingosine (lyso‐Gb3)—within lysosomes of multiple cell types, including vascular endothelial cells, smooth muscle cells, cardiomyocytes, renal cells and nerve cells [1, 2]." },
+    { pmid := 43141066, year := 2026, kind := .review, polarity := .supports, note := "Fabry disease (FD) is an X-linked lysosomal storage disorder caused by pathogenic GLA variants that reduce alpha-Gal A activity, causing globotriaosylceramide (Gb3) and globotriaosylsphingosine (lyso-Gb3) to accumulate in cardiomyocytes, endothelial cells, smooth muscle, fibroblasts and the conduction system (1, 2)." }
+  ]
 
 def st_tissueSpecificGlycosphingolipidStorage_vascularEndothelialGlycosphingolipidStorageAndDysfunction : Statement where
   id := "st_tissueSpecificGlycosphingolipidStorage_vascularEndothelialGlycosphingolipidStorageAndDysfunction"
@@ -69,10 +103,17 @@ def st_tissueSpecificGlycosphingolipidStorage_vascularEndothelialGlycosphingolip
   claim := .effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_vascularEndothelialGlycosphingolipidStorageAndDysfunction)
   evidence := [
     { pmid := 21092187, year := 2010, kind := .review, polarity := .supports, note := "Fabry disease (FD, OMIM 301500) [1,2] is a devastating, progressive inborn error of metabolism with, particularly in the early stages, important roles being played by cellular dysfunction and microvascular pathology induced by lysosomal glycosphingolipid deposition [3]." },
+    { pmid := 36334424, year := 2022, kind := .review, polarity := .supports, note := "Accumulation of GL3 in the kidney, heart, vasculature, neurons, skin, gastrointestinal tract and auditory system correlates to cellular damage and irreversible organ damage, as a result of sclerosis, fibrosis, apoptosis, inflammation, and endothelial dysfunction." },
     { pmid := 41827876, year := 2026, kind := .review, polarity := .supports, note := "The accumulation of glycosphingolipids within endothelial and vascular smooth muscle cells promotes endothelial activation, oxidative stress, impaired nitric oxide bioavailability and progressive microvascular dysfunction, ultimately leading to tissue hypoperfusion and organ damage." },
+    { pmid := 42379398, year := 2026, kind := .mechanistic, polarity := .supports, note := "In the human brain, Gb3 deposition is reported predominantly within the endothelium of small cerebral vessels and is associated with cerebrovascular dysfunction, seizures, cognitive impairment, and neuropsychiatric symptoms." },
+    { pmid := 42415779, year := 2026, kind := .review, polarity := .supports, note := "In classically affected individuals, progressive glycosphingolipid accumulation, particularly in the vascular endothelium, leads to manifestations including angiokeratoma, acroparesthesia, gastrointestinal symptoms, and corneal opacities during childhood or adolescence." },
     { pmid := 42450239, year := 2026, kind := .review, polarity := .supports, note := "Interestingly, the endothelial dysfunction observed in FD is primarily due to Gb3 accumulation and not α-galactosidase A deficiency [86]." },
+    { pmid := 42584677, year := 2026, kind := .observational, polarity := .supports, note := "Fabry disease (FD) is a progressive X-linked lysosomal storage disorder characterized by the accumulation of pathological glycosphingolipids in a wide range of cells, leading, among others, to vascular endothelial dysfunction." },
+    { pmid := 42614830, year := 2026, kind := .observational, polarity := .supports, note := "Angiokeratomas are small, dark red or purple skin lesions that appear in the groin, hip, or periumbilical areas due to the lysosomal accumulation of glycosphingolipids in vascular endothelial cells [2,11]." },
     { pmid := 42738907, year := 2026, kind := .review, polarity := .supports, note := "Accumulation of Gb3 in endothelial cells, together with oxidative and inflammatory stress, can impair nitric oxide (NO) bioavailability and disrupt vascular homeostasis, resulting in impaired vasodilation, increased vascular stiffness, and a pro-thrombotic and pro-inflammatory vascular environment." },
-    { pmid := 43089385, year := 2026, kind := .observational, polarity := .supports, note := "Accumulation of Gb3 in endothelial cells, vascular smooth muscle cells and pericytes is thought to cause endothelial dysfunction, impaired nitric oxide-dependent vasoregulation, oxidative stress and a prothrombotic state [25]." }
+    { pmid := 43005614, year := 2026, kind := .observational, polarity := .supports, note := "The lack of AGAL activity leads to the progressive intracellular accumulation of glycosphingolipids—globotriaosylceramide (Gb3) and its deacylated derivative globotriaosylsphingosine (lyso‐Gb3)—within lysosomes of multiple cell types, including vascular endothelial cells, smooth muscle cells, cardiomyocytes, renal cells and nerve cells [1, 2]." },
+    { pmid := 43089385, year := 2026, kind := .observational, polarity := .supports, note := "This results in accumulation of globotriaosylceramide (Gb3) in multiple tissues, predominantly in vascular endothelial cells, but also in podocytes, cardiomyocytes, vascular smooth muscle cells, and neurons, with elevated plasma levels of its deacylated form, lyso-Gb3 [1,2]." },
+    { pmid := 43169453, year := 2026, kind := .observational, polarity := .supports, note := "The alteration of αGAL enzyme induces the progressive accumulation of glycosphingolipids in different parenchymal, causing a multisystem pathology with predominantly cardiac, renal, neural, cutaneous, endothelial, and gastrointestinal involvement [1, 2]." }
   ]
 
 def st_tissueSpecificGlycosphingolipidStorage_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage : Statement where
@@ -81,13 +122,32 @@ def st_tissueSpecificGlycosphingolipidStorage_peripheralSmallFiberAndAutonomicGl
   claim := .effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage)
   evidence := [
     { pmid := 38203231, year := 2023, kind := .review, polarity := .supports, note := "While Gb3 deposits have been observed in ganglion locations, explaining the autonomic and peripheral nervous system involvement [32], no definitive evidence of Gb3 deposits in central neurons has been reported." },
-    { pmid := 41134821, year := 2025, kind := .mechanistic, polarity := .supports, note := "A study in a Fabry mouse model suggested that Gb3 accumulation in DRG impairs neuronal integrity and ion channel function, causing pain and small fiber pathology in Fabry disease [4]." },
+    { pmid := 38613662, year := 2024, kind := .review, polarity := .supports, note := "Additionally, elevated levels of Gb3 are also found in the autonomic ganglia, dorsal root ganglia, renal glomerulus, renal tubule and interstitial cells, cardiac muscle cells, corneal endothelial cells, valvular fibrocytes, cardiac conduction cells, resulting in a range of disease symptoms." },
+    { pmid := 40564187, year := 2025, kind := .observational, polarity := .supports, note := "DRG neurons are one of the earliest sites of glycosphingolipid accumulation and exhibit key pathological features, including endoplasmic reticulum stress, ion channel dysregulation, and ultimately apoptosis [11,12]." },
+    { pmid := 41134821, year := 2025, kind := .mechanistic, polarity := .supports, note := "With impaired α-GAL function, intracellular glycosphingolipids, predominantly globotriaosylceramide (Gb3), accumulate in cells of different organs including in the dorsal root ganglion (DRG) neurons [2–4]." },
+    { pmid := 42415779, year := 2026, kind := .review, polarity := .supports, note := "Accumulation of Gb3 is considered one of the key contributors to peripheral neuropathic pain in FD. Deposits have been documented in the perineurium, endothelial cells of the vasa nervorum, dorsal root ganglia, and Schwann cells, along with associated ion-channel dysfunction within peripheral nerves (167). Pain crises in FD is attributed to Gb3 deposition within pain-sensitive dorsal root ganglion neurons (168)." },
     { pmid := 42725114, year := 2026, kind := .observational, polarity := .supports, note := "In the peripheral nervous system, GL3 deposits in the autonomic and dorsal root ganglia disrupt the function of voltage-gated ion channels and small nerve fibers (Michaud et al., 2020)." }
   ]
 
--- st_tissueSpecificGlycosphingolipidStorage_ocularGlycosphingolipidDeposition: no sound quote, no statement.
+def st_tissueSpecificGlycosphingolipidStorage_ocularGlycosphingolipidDeposition : Statement where
+  id := "st_tissueSpecificGlycosphingolipidStorage_ocularGlycosphingolipidDeposition"
+  text := "tissue-specific glycosphingolipid storage raises ocular glycosphingolipid deposition"
+  claim := .effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_ocularGlycosphingolipidDeposition)
+  evidence := [
+    { pmid := 31939530, year := 2020, kind := .review, polarity := .supports, note := "Gb3 accumulates in lysosomes of different types of cells of the heart, kidneys, skin, eyes, central nervous system, and gastrointestinal system, and may lead to different clinical scenarios." },
+    { pmid := 39768240, year := 2024, kind := .review, polarity := .supports, note := "As a result, there is reduced or absent activity of α-galactosidase A enzyme, leading to the slow and progressive accumulation of glycolipids in plasma and various tissues throughout the body, including smooth muscle and the corneal epithelium." },
+    { pmid := 42417999, year := 2027, kind := .review, polarity := .supports, note := "In the ocular system, deposition of glycosphingolipids in corneal epithelial cells manifests as cornea verticillata, a pathognomonic finding present in more than 80% of patients [1]. Additionally, Gb3 accumulation in conjunctival and retinal vessels leads to vascular tortuosity, observed in up to 90% of cases, along with lens opacities (Fabry cataract) and angiokeratomas [42, 43]." }
+  ]
 
--- st_tissueSpecificGlycosphingolipidStorage_cutaneousVascularGlycosphingolipidStorage: no sound quote, no statement.
+def st_tissueSpecificGlycosphingolipidStorage_cutaneousVascularGlycosphingolipidStorage : Statement where
+  id := "st_tissueSpecificGlycosphingolipidStorage_cutaneousVascularGlycosphingolipidStorage"
+  text := "tissue-specific glycosphingolipid storage raises cutaneous vascular glycosphingolipid storage"
+  claim := .effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_cutaneousVascularGlycosphingolipidStorage)
+  evidence := [
+    { pmid := 11179018, year := 2001, kind := .observational, polarity := .supports, note := "GL-3 deposits were cleared to near normal or were markedly reduced in the vascular endothelium of liver, skin, heart, and kidney, on the basis of light- and electron-microscopic evaluation." },
+    { pmid := 18346516, year := 2008, kind := .observational, polarity := .supports, note := "Before treatment, results of skin biopsies from 12 male patients showed moderate or severe GL-3 accumulation in superficial dermal capillary endothelial cells; with treatment, these cells were completely cleared of GL-3 in week-24 biopsies from all 12 male patients and in all available week-48 biopsies." },
+    { pmid := 42211051, year := 2026, kind := .review, polarity := .supports, note := "Angiokeratomas are acquired benign vascular malformations that arise from Gb3 accumulation in dermal vascular endothelial cells and smooth muscle cells and dermal capillary dilation." }
+  ]
 
 -- st_renalGlycosphingolipidStorageAndPodocyteInjury_autophagyImpairment: no sound quote, no statement.
 
@@ -119,6 +179,8 @@ def st_renalGlycosphingolipidStorageAndPodocyteInjury_chronicKidneyDisease : Sta
   text := "renal glycosphingolipid storage and podocyte injury raises chronic kidney disease"
   claim := .effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_chronicKidneyDisease)
   evidence := [
+    { pmid := 42415779, year := 2026, kind := .review, polarity := .supports, note := "As one of the most severe organ manifestations of FD, renal involvement frequently progresses to kidney failure and represents a major cause of both morbidity and mortality (122). The mechanisms include podocyte injury, microvascular disease, and tubulointerstitial injury (123)." },
+    { pmid := 42596563, year := 2026, kind := .review, polarity := .supports, note := "Progressive accumulation of enzyme metabolic substrates occurs in all renal cell types, leading to renal manifestations such as proteinuria and reduced glomerular filtration rate. These manifestations may gradually progress to chronic kidney diseases (CKD) and ultimately end-stage renal disease (ESRD) [8–10], which became one of the common causes of mortality in Fabry disease prior to the availability of dialysis, kidney transplantation, and enzyme replacement therapy (ERT) [11–13]." },
     { pmid := 42738907, year := 2026, kind := .review, polarity := .supports, note := "Likewise, renal involvement results from progressive glycolipid deposition in podocytes, mesangial cells, glomerular endothelial cells, and tubular epithelial cells, causing proteinuria, chronic kidney disease, and, in untreated patients, end-stage renal disease." }
   ]
 
@@ -131,7 +193,13 @@ def st_renalGlycosphingolipidStorageAndPodocyteInjury_nephroticSyndrome : Statem
     { pmid := 42290669, year := 2026, kind := .observational, polarity := .refutes, note := "Although a kidney biopsy revealed the presence of zebrabodies caused by Gb3 accumulation, podocyte foot process effacement was not prominent and could not explain the nephrotic syndrome phenotype." }
   ]
 
--- st_renalGlycosphingolipidStorageAndPodocyteInjury_renalGlobotriaosylceramideInclusions: no sound quote, no statement.
+def st_renalGlycosphingolipidStorageAndPodocyteInjury_renalGlobotriaosylceramideInclusions : Statement where
+  id := "st_renalGlycosphingolipidStorageAndPodocyteInjury_renalGlobotriaosylceramideInclusions"
+  text := "renal glycosphingolipid storage and podocyte injury raises globotriaosylceramide measurement"
+  claim := .effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype o_renalGlobotriaosylceramideInclusions)
+  evidence := [
+    { pmid := 41759999, year := 2026, kind := .review, polarity := .supports, note := "Renal involvement can be confirmed by electron microscopy, which classically shows deposits of GL-3 that appear primarily as lamellated membrane structures called myeloid or zebra bodies that occur within enlarged secondary lysosomes." }
+  ]
 
 -- st_renalMicrovascularEndothelialGlycosphingolipidStorage_renalGlobotriaosylceramideInclusions: no sound quote, no statement.
 
@@ -146,6 +214,7 @@ def st_cardiomyocyteGlycosphingolipidStorage_myocardialHypertrophicAndFibroticRe
   evidence := [
     { pmid := 33922740, year := 2021, kind := .review, polarity := .supports, note := "GB3 accumulation occurs in virtually all cardiac cells (cardiomyocytes, conduction system cells, fibroblasts, and endothelial and smooth muscle vascular cells), ultimately leading to ventricular hypertrophy and fibrosis, heart failure, valve disease, angina, dysrhythmias, cardiac conduction abnormalities, and sudden death." },
     { pmid := 42346158, year := 2026, kind := .review, polarity := .supports, note := "Accumulation occurs in virtually all cardiac cell types, including cardiomyocytes, endothelial cells, vascular smooth muscle cells, fibroblasts, and the conduction system, leading to structural and functional abnormalities such as left ventricular hypertrophy, myocardial fibrosis, diastolic dysfunction, arrhythmias, and progressive heart failure [19]." },
+    { pmid := 42426782, year := 2026, kind := .review, polarity := .supports, note := "The accumulation of Gb3 in myocytes, vascular endothelial cells and smooth muscle cells, as well as in endocardial, conduction, and valvular tissue, triggers functional impairment in cardiac myocytes, and activates hypertrophic pathways." },
     { pmid := 42511762, year := 2026, kind := .review, polarity := .supports, note := "Deficiency of α-galactosidase A, encoded by the X-linked GLA gene, leads to the accumulation of globotriaosylceramide (Gb3) and its deacylated form, lyso-Gb3, in cardiomyocytes, the conduction system, and the vasculature, resulting in concentric left ventricular hypertrophy, myocardial fibrosis, diastolic dysfunction, and arrhythmias." },
     { pmid := 42738907, year := 2026, kind := .review, polarity := .supports, note := "Glycosphingolipid accumulation within cardiomyocytes, endothelial cells, and cardiac fibroblasts promotes hypertrophic remodeling, microvascular dysfunction, and fibrotic progression, ultimately leading to left ventricular hypertrophy, myocardial fibrosis, conduction abnormalities, arrhythmias, and heart failure [39,53,54]." }
   ]
@@ -168,6 +237,7 @@ def st_cardiomyocyteAutophagyImpairmentAndOxidativeStress_leftVentricularHypertr
   claim := .effect s_cardiomyocyteAutophagyImpairmentAndOxidativeStress .pos (.phenotype p_leftVentricularHypertrophy)
   evidence := [
     { pmid := 41827876, year := 2026, kind := .review, polarity := .supports, note := "This disruption is particularly evident in cardiomyocytes and podocytes, where impaired autophagy contributes to hypertrophy, proteinuria, and organ-specific damage." },
+    { pmid := 42511762, year := 2026, kind := .review, polarity := .supports, note := "At the same time, mitochondrial dysfunction and reactive oxygen species promote the maladaptive signaling pathways that drive this growth [12]. The result, across Fabry, Pompe, and Danon disease alike, is the concentric left ventricular hypertrophy that first brings many of these patients to clinical attention [1]." },
     { pmid := 42666408, year := 2026, kind := .review, polarity := .supports, note := "Mitochondrial dysfunction impairs cardiomyocyte energetics, calcium homeostasis, and redox balance, resulting in a self-perpetuating loop of oxidative stress, defective mitophagy, and cellular damage that directly contributes to cardiac hypertrophy, dilatation, arrhythmia, and failure." },
     { pmid := 42945215, year := 2026, kind := .mechanistic, polarity := .supports, note := "Using a humanized FD mouse model (R301Q-Tg/GLA knockout), embryonic fibroblasts, and neonatal and adult cardiomyocytes, we found impaired mitophagy and mitochondrial respiration, increased reactive oxygen species, and a vicious cycle aggravating lysosomal dysfunction. These defects progressed with age, causing accumulation of dysfunctional mitochondria, energetic failure, apoptosis, cardiac hypertrophy, and diastolic dysfunction." }
   ]
@@ -194,7 +264,8 @@ def st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_stroke : Statem
   claim := .effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .pos (.phenotype p_stroke)
   evidence := [
     { pmid := 21092187, year := 2010, kind := .review, polarity := .supports, note := "Some of the most devastating neurological features of FD are caused by cerebrovascular lesions - the result of multifocal involvement of small blood vessels [110,111]. Cerebrovascular involvement can lead to a wide variety of signs and symptoms, ranging from mild to severe, including headache, vertigo/dizziness, transient ischemic attacks, ischemic strokes (Figure 17) [111-113] and more rarely vascular dementia [114,115]." },
-    { pmid := 42415779, year := 2026, kind := .review, polarity := .supports, note := "In classically affected individuals, progressive glycosphingolipid accumulation, particularly in the vascular endothelium, leads to manifestations including angiokeratoma, acroparesthesia, gastrointestinal symptoms, and corneal opacities during childhood or adolescence. With advancing age, the progressive vascular involvement results in renal insufficiency, cardiac disease, and strokes (6)." }
+    { pmid := 42415779, year := 2026, kind := .review, polarity := .supports, note := "In classically affected individuals, progressive glycosphingolipid accumulation, particularly in the vascular endothelium, leads to manifestations including angiokeratoma, acroparesthesia, gastrointestinal symptoms, and corneal opacities during childhood or adolescence. With advancing age, the progressive vascular involvement results in renal insufficiency, cardiac disease, and strokes (6)." },
+    { pmid := 42738907, year := 2026, kind := .review, polarity := .supports, note := "Small-fiber neuropathy is responsible for the characteristic acroparesthesias frequently observed during childhood, whereas cerebrovascular complications, including transient ischemic attacks and stroke, reflect endothelial dysfunction, chronic neuroinflammation, and microvascular injury." }
   ]
 
 def st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_transientIschemicAttack : Statement where
@@ -202,6 +273,7 @@ def st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_transientIschem
   text := "vascular endothelial glycosphingolipid storage and dysfunction raises transient ischemic attack"
   claim := .effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .pos (.phenotype p_transientIschemicAttack)
   evidence := [
+    { pmid := 21092187, year := 2010, kind := .review, polarity := .supports, note := "Some of the most devastating neurological features of FD are caused by cerebrovascular lesions - the result of multifocal involvement of small blood vessels [110,111]. Cerebrovascular involvement can lead to a wide variety of signs and symptoms, ranging from mild to severe, including headache, vertigo/dizziness, transient ischemic attacks, ischemic strokes (Figure 17) [111-113] and more rarely vascular dementia [114,115]." },
     { pmid := 41402951, year := 2025, kind := .observational, polarity := .supports, note := "It has been hypothesized that FD patients develop a cerebral vasculopathy due to endothelial accumulation of Gb3 [4]. which may lead to an up to 12-fold increased risk of strokes and TIA at a young age, where classical cardiovascular risk factors, heart failure and arrhythmia are still uncommon [5]." }
   ]
 
@@ -230,6 +302,8 @@ def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_neuropathicPain 
   text := "peripheral small-fiber and autonomic glycosphingolipid storage raises pain"
   claim := .effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_neuropathicPain)
   evidence := [
+    { pmid := 40564187, year := 2025, kind := .observational, polarity := .supports, note := "Fabry disease (FD) is a lysosomal storage disorder often associated with early-onset neuropathic pain, attributed to small fibre neuropathy (SFN)." },
+    { pmid := 42004908, year := 2026, kind := .observational, polarity := .supports, note := "Since FD pain manifests much earlier than cardiac or renal symptoms and is assumed to ground on small fiber neuropathy, this approach was considered particularly valuable for accurate stratification of prognosis and potentially also therapeutic guidance." },
     { pmid := 42415779, year := 2026, kind := .review, polarity := .supports, note := "Pain crises in FD is attributed to Gb3 deposition within pain-sensitive dorsal root ganglion neurons (168)." }
   ]
 
@@ -247,6 +321,8 @@ def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_heatIntolerance 
   text := "peripheral small-fiber and autonomic glycosphingolipid storage raises heat intolerance"
   claim := .effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_heatIntolerance)
   evidence := [
+    { pmid := 40052625, year := 2025, kind := .review, polarity := .supports, note := "It may be a result of Gb3 accumulation in sweat glands and/or in their respective vascular and neuronal networks. 12 , 16 , 17 As a result, it may impair a patient's tolerance to heat and exercise." },
+    { pmid := 42415779, year := 2026, kind := .review, polarity := .supports, note := "The neurological manifestations primarily involve small-fiber neuropathy, which presents as pain, paresthesia, impaired thermal perception, and heat intolerance (162)." },
     { pmid := 42725114, year := 2026, kind := .observational, polarity := .supports, note := "Fabry disease primarily affects sensory and autonomic fibers, resulting in burning pain, heat intolerance, and altered sweating due to degeneration of small myelinated Aδ and unmyelinated C fibers, while motor fibers are typically preserved." }
   ]
 
@@ -255,10 +331,18 @@ def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_abdominalPain : 
   text := "peripheral small-fiber and autonomic glycosphingolipid storage raises abdominal pain"
   claim := .effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_abdominalPain)
   evidence := [
+    { pmid := 17919989, year := 2007, kind := .observational, polarity := .supports, note := "Fabry disease is an X-linked deficiency of alpha-galactosidase A, resulting in lysosomal deposition of globotriaosylceramide in nearly all tissues. The disease frequently causes diarrhea and abdominal pain, which are assumed to arise from malfunction of enteric neurons and which mimic diarrhea-predominant irritable bowel syndrome (IBS)." },
+    { pmid := 41388265, year := 2025, kind := .observational, polarity := .supports, note := "Small fiber neuropathy is a recognized complication of Fabry disease and significantly contributes to disease-related morbidity. It is characterized by symptoms such as limb paresthesias, hypohidrosis, abdominal pain, cold hypoesthesia, and diarrhea." },
     { pmid := 43005614, year := 2026, kind := .observational, polarity := .supports, note := "Non‐specific GI symptoms appear early in the disease course and include severe postprandial abdominal pain and intermittent or chronic diarrhoea—particularly after fatty meals—constipation, bloating, recurrent nausea and vomiting, which mimic irritable bowel syndrome (IBS) and are thought to arise from a combination of autonomic neuropathy, smooth muscle dysfunction, vascular insufficiency and tissue inflammation related to glycosphingolipid accumulation of the GI tract [9, 10, 11, 12, 13]." }
   ]
 
--- st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_nauseaAndVomiting: no sound quote, no statement.
+def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_nauseaAndVomiting : Statement where
+  id := "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_nauseaAndVomiting"
+  text := "peripheral small-fiber and autonomic glycosphingolipid storage raises nausea and vomiting"
+  claim := .effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_nauseaAndVomiting)
+  evidence := [
+    { pmid := 43005614, year := 2026, kind := .observational, polarity := .supports, note := "Non‐specific GI symptoms appear early in the disease course and include severe postprandial abdominal pain and intermittent or chronic diarrhoea—particularly after fatty meals—constipation, bloating, recurrent nausea and vomiting, which mimic irritable bowel syndrome (IBS) and are thought to arise from a combination of autonomic neuropathy, smooth muscle dysfunction, vascular insufficiency and tissue inflammation related to glycosphingolipid accumulation of the GI tract [9, 10, 11, 12, 13]." }
+  ]
 
 -- st_ocularGlycosphingolipidDeposition_corneaVerticillata: no sound quote, no statement.
 
@@ -304,7 +388,8 @@ def st_autophagyImpairment_chronicKidneyDisease : Statement where
   text := "autophagy lowers chronic kidney disease"
   claim := .effect s_autophagyImpairment .neg (.phenotype p_chronicKidneyDisease)
   evidence := [
-    { pmid := 34459017, year := 2021, kind := .mechanistic, polarity := .supports, note := "As an example, the Six2 (sine oculis‐related homeobox 2) promoter‐driven expression of Cre recombinase in Atg5fl / fl or Atg7fl / fl mice, which renders the entire nephron incompetent for autophagy, is accompanied by the detrimental remodeling of tubular and glomerular structures and leads to irreversible renal failure (Kawakami et al, 2015)." }
+    { pmid := 34459017, year := 2021, kind := .mechanistic, polarity := .supports, note := "As an example, the Six2 (sine oculis‐related homeobox 2) promoter‐driven expression of Cre recombinase in Atg5fl / fl or Atg7fl / fl mice, which renders the entire nephron incompetent for autophagy, is accompanied by the detrimental remodeling of tubular and glomerular structures and leads to irreversible renal failure (Kawakami et al, 2015)." },
+    { pmid := 42415779, year := 2026, kind := .review, polarity := .supports, note := "In the kidney, glycolipid deposition within podocytes and tubular cells, combined with inflammatory signaling, ER stress, and autophagy defects, promotes proteinuria, tubulointerstitial fibrosis, and progressive renal dysfunction." }
   ]
 
 def st_innateImmuneActivationAndInflammation_renalGlycosphingolipidStorageAndPodocyteInjury : Statement where
@@ -312,6 +397,7 @@ def st_innateImmuneActivationAndInflammation_renalGlycosphingolipidStorageAndPod
   text := "innate immune activation and inflammation raises renal glycosphingolipid storage and podocyte injury"
   claim := .effect s_innateImmuneActivationAndInflammation .pos (.phenotype s_renalGlycosphingolipidStorageAndPodocyteInjury)
   evidence := [
+    { pmid := 41714434, year := 2026, kind := .review, polarity := .supports, note := "Concomitantly, complement activation leads to the formation of the C5b-9 membrane attack complex, which forms a pore in the cell membrane, leading to cell lysis and death [137]. In podocytes, it disrupts cytoskeletal integrity and slit diaphragm function, leading to increased glomerular permeability and proteinuria [140]." },
     { pmid := 41827876, year := 2026, kind := .review, polarity := .supports, note := "Complement deposition within renal tissue has been documented in Fabry nephropathy, where C5b-9 membrane attack complex contributes to podocyte injury and proteinuria, linking complement dysregulation to glomerular dysfunction [18]." },
     { pmid := 41859161, year := 2026, kind := .mechanistic, polarity := .supports, note := "Complement activation, particularly through the membrane attack complex (MAC/C5b-9), drives podocyte damage and proteinuria; the alternative pathway is essential, as demonstrated by the absence of glomerular C5b-9 deposition and albuminuria in factor B-deficient mice (43, 44)." }
   ]
@@ -323,7 +409,10 @@ def st_innateImmuneActivationAndInflammation_vascularEndothelialGlycosphingolipi
   evidence := [
     { pmid := 40806187, year := 2025, kind := .review, polarity := .supports, note := "Another early sign of cardiac involvement is impaired myocardial perfusion, reflecting microvascular dysfunction driven by both storage and inflammation [133,140]." },
     { pmid := 41827876, year := 2026, kind := .review, polarity := .supports, note := "Concurrently, activation of innate immune pathways, particularly the TLR4/NF-κB axis, induces pro-inflammatory cytokine release and endothelial dysfunction, while complement activation and adaptive immune responses contribute to chronic inflammation and fibrosis." },
-    { pmid := 42589505, year := 2026, kind := .observational, polarity := .supports, note := "This endothelial injury is further amplified by the complement-mediated mechanisms described above, with elevated C3a and C5a promoting leukocyte recruitment and worsening vascular damage [11]." }
+    { pmid := 42415779, year := 2026, kind := .review, polarity := .supports, note := "Moreover, Gb3 promotes cyclooxygenase-2 (COX-2) upregulation, enhancing endothelial inflammation and ROS production. This creates a positive feedback loop that further exacerbates endothelial dysfunction." },
+    { pmid := 42450239, year := 2026, kind := .review, polarity := .supports, note := "Aging, inflammation, oxidative stress, impaired autophagy and other factors contribute significantly to ED development." },
+    { pmid := 42589505, year := 2026, kind := .observational, polarity := .supports, note := "This endothelial injury is further amplified by the complement-mediated mechanisms described above, with elevated C3a and C5a promoting leukocyte recruitment and worsening vascular damage [11]." },
+    { pmid := 42738907, year := 2026, kind := .review, polarity := .supports, note := "Accumulation of Gb3 in endothelial cells, together with oxidative and inflammatory stress, can impair nitric oxide (NO) bioavailability and disrupt vascular homeostasis, resulting in impaired vasodilation, increased vascular stiffness, and a pro-thrombotic and pro-inflammatory vascular environment." }
   ]
 
 def st_innateImmuneActivationAndInflammation_fibrosisAndExtracellularMatrixRemodeling : Statement where
@@ -332,6 +421,7 @@ def st_innateImmuneActivationAndInflammation_fibrosisAndExtracellularMatrixRemod
   claim := .effect s_innateImmuneActivationAndInflammation .pos (.phenotype s_fibrosisAndExtracellularMatrixRemodeling)
   evidence := [
     { pmid := 22772564, year := 2012, kind := .review, polarity := .supports, note := "Here we discuss how key components of the innate and adaptive immune response contribute to the pathogenesis of fibrosis." },
+    { pmid := 26982353, year := 2016, kind := .review, polarity := .supports, note := "Disturbances in macrophage function can lead to aberrant repair, such that uncontrolled production of inflammatory mediators and growth factors, deficient generation of anti-inflammatory macrophages, or failed communication between macrophages and epithelial cells, endothelial cells, fibroblasts, and stem or tissue progenitor cells all contribute to a state of persistent injury, and this could lead to the development of pathological fibrosis." },
     { pmid := 41827876, year := 2026, kind := .review, polarity := .supports, note := "Concurrently, activation of innate immune pathways, particularly the TLR4/NF-κB axis, induces pro-inflammatory cytokine release and endothelial dysfunction, while complement activation and adaptive immune responses contribute to chronic inflammation and fibrosis." },
     { pmid := 41997053, year := 2026, kind := .mechanistic, polarity := .supports, note := "These findings suggest that S100A8/A9 may drives M2 macrophage-mediated MMT via the TLR4/NF-κB pathway, thereby promoting renal fibrosis." },
     { pmid := 42346158, year := 2026, kind := .review, polarity := .supports, note := "These stimuli activate innate and adaptive immune cascades, notably the Toll-like receptors, the NF-κB pathway, and the NLRP3 inflammasome. This immune activation establishes a pro-inflammatory microenvironment that promotes fibroblast reprogramming, myocardial edema, and progressive fibrotic or fibro-fatty remodeling." },
@@ -345,7 +435,10 @@ def st_fibrosisAndExtracellularMatrixRemodeling_chronicKidneyDisease : Statement
   text := "fibrosis and extracellular matrix remodeling raises chronic kidney disease"
   claim := .effect s_fibrosisAndExtracellularMatrixRemodeling .pos (.phenotype p_chronicKidneyDisease)
   evidence := [
-    { pmid := 42346120, year := 2026, kind := .review, polarity := .supports, note := "Tubulointerstitial fibrosis (TIF) represents the final common pathway leading to end-stage renal disease (ESRD) in chronic kidney disease (CKD)." }
+    { pmid := 36334424, year := 2022, kind := .review, polarity := .supports, note := "Accumulation of GL3 in the kidney, heart, vasculature, neurons, skin, gastrointestinal tract and auditory system correlates to cellular damage and irreversible organ damage, as a result of sclerosis, fibrosis, apoptosis, inflammation, and endothelial dysfunction. Damage leads to renal dysfunction and end-stage renal disease; myocardial hypertrophy with heart failure and arrhythmias; ischemic stroke; neuropathic pain; skin lesions; intestinal ischemia and dysmotility; and hearing loss." },
+    { pmid := 42278429, year := 2026, kind := .mechanistic, polarity := .supports, note := "Renal fibrosis is the final common pathway for the progression of CKD to end-stage renal disease, which can eventually lead to renal failure." },
+    { pmid := 42346120, year := 2026, kind := .review, polarity := .supports, note := "Tubulointerstitial fibrosis (TIF) represents the final common pathway leading to end-stage renal disease (ESRD) in chronic kidney disease (CKD)." },
+    { pmid := 42757157, year := 2026, kind := .review, polarity := .supports, note := "These mutually reinforcing mechanisms promote maladaptive tubular repair, progressive fibrosis, endothelial dysfunction, and further microvascular rarefaction, resulting in CKD progression and increased susceptibility to recurrent AKI, thereby establishing a self-perpetuating vicious cycle." }
   ]
 
 def st_fibrosisAndExtracellularMatrixRemodeling_leftVentricularHypertrophy : Statement where
@@ -361,6 +454,8 @@ def st_fibrosisAndExtracellularMatrixRemodeling_cardiacArrhythmia : Statement wh
   text := "fibrosis and extracellular matrix remodeling raises arrhythmia"
   claim := .effect s_fibrosisAndExtracellularMatrixRemodeling .pos (.phenotype p_cardiacArrhythmia)
   evidence := [
+    { pmid := 42385210, year := 2026, kind := .observational, polarity := .supports, note := "Third, the patient's age (72 years) represents a potential confounder, as age‐related atrial fibrosis may have contributed to the electrophysiologic substrate for advanced interatrial block." },
+    { pmid := 42783044, year := 2026, kind := .review, polarity := .supports, note := "Patient-specific computational models, or digital twins, offer a promising digital representation of valve–ventricle biomechanics and enable prediction of fibrosis-induced arrhythmogenesis." },
     { pmid := 42872427, year := 2026, kind := .review, polarity := .supports, note := "The pathogenesis of ventricular arrhythmias involves fibrosis of normal conduction pathways as well as alterations in ion channels and increased calcium sensitivity secondary to genetic variants.14,61" },
     { pmid := 42992109, year := 2026, kind := .observational, polarity := .supports, note := "The efficacy of ERT may be limited once significant cardiac fibrosis has developed, as fibrosis is a substrate for VT and poses challenges for management." },
     { pmid := 43105511, year := 2026, kind := .review, polarity := .supports, note := "Myocardial fibrosis is an important structural substrate for VA in DCM. Fibrosis alters the electrophysiological properties of myocardial tissue: collagen deposition increases anisotropy of electrical conduction, causes local conduction slowing, and forms re-entrant circuits, which are classic mechanisms sustaining ventricular tachycardia and fibrillation (46)." }
