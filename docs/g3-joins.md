@@ -3533,3 +3533,47 @@ their links (as G3.15q for Fabry).
         BioLean/Lib/Diseases/AlphaMannosidosis/Statements.lean BioLean/Lib/Diseases/AlphaMannosidosis/Chains.lean \
         data/evidence/alpha_mannosidosis_symptom_links.json \
         BioLean/Lib/Diseases/AlphaMannosidosis/SymptomStatements.lean
+
+## G3.15o: Gaucher disease, the Haiku turn-downs read by Opus
+
+**Gaucher disease's lowest share 4.8 to 6.8 percent (symptoms 7 to 10 of 147); steps 13 to 16 of 21.** Gene 1 of 1
+and treatments 4 of 5 as before. No new search.
+
+- **Opus rechecked all 206 found quotes**, not only the 55 Haiku-sound ones (G3.15m's route): 151 new Opus calls in
+  the same `opus` folder, so the 55 cached verdicts stand. Opus calls 91 sound: 40 of the 55 Haiku-sound and **51 of
+  the 151 Haiku turn-downs** (achondroplasia: 28 of 96). Seizure, global developmental delay and dysphagia join from
+  neuronal dysfunction and loss; macrophage inflammatory mediator release, neuronal glycosphingolipid accumulation and
+  complement C5aR1 activation join as steps.
+- **D5 audit of the 24 newly sound symptom quotes: 22 kept, 2 rejected** (`rejected.tsv`), neither on the checklist:
+  pathologic fractures (PMID 42458565: "elevated fracture risk" in osteoporosis, a risk, not a fracture) and
+  parkinsonism (PMID 41465169: GBA1 loss leads to alpha-synuclein accumulation, but the quote never says that causes
+  PD). The pathologic fracture link is left with no sound quote; parkinsonism keeps its earlier paper.
+- **Quotes about another disease (G3.15s).** No joined Gaucher symptom rests only on such quotes. Seizure rests on one
+  general sentence on epilepsy ("Chronic neuronal loss ... predisposing circuits to synchronized epileptic
+  discharges", PMID 41622484), which goes on to name Lafora disease as an example. Global developmental delay has one
+  general paediatric neurodegeneration quote and one about the mucopolysaccharidoses. Splenic sequestration to
+  thrombocytopenia, which G3.15f found resting on other diseases only, now has the Gaucher review sentence ("These
+  cytopenias are attributed to splenic sequestration and bone marrow infiltration", PMID 28218669); 6 of its 8 sound
+  quotes are still about sarcoidosis, chronic liver disease, portal vein obstruction, Wiskott-Aldrich syndrome and
+  myelofibrosis.
+- **One quote against is sound now.** GCase deficiency to stromal inflammatory secretome: GBA1-knockout osteoblast-model
+  cells secreted no more IL-1β, IL-6, TNF-α or IL-8 (PMID 42866281), against the mesenchymal stromal cell study for it
+  (PMID 19587377). The cells are an osteoblast model, not marrow stromal cells, and only 4 cytokines were measured; it
+  is left standing, so the link reads contested.
+- **Chaining fix** (`skeleton_chains.py`). A chain kept only the longest run of stated links from each root. The new
+  sound link from GCase deficiency to stromal inflammatory secretome stopped that step from being a root, and its
+  shorter run to osteopenia lost to the glucosylsphingosine run, so step 21 dropped out although every link on it is
+  sound. A shorter run is now written too (`..._via_<step>`) when it passes a step no longer run covers (test
+  `test_a_shorter_chain_through_a_new_step_is_kept`). Rerendered for every skeleton: Fabry disease gains step 14
+  (endoplasmic reticulum stress, 14 to 15 of 18; lowest share unchanged at 23.9 percent); the rest are unchanged.
+- **Left:** 137 symptoms. 10 are in the model but not joined (strabismus, oculomotor apraxia, failure to thrive,
+  hydrops fetalis, bone pain, gaze palsy, corneal opacity, ichthyosis, avascular necrosis, fatigue); 117 have no link.
+
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/gaucher_disease_links.json \
+        --quotes data/evidence/gaucher_disease/links/marks.tsv --out data/evidence/gaucher_disease/opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/gaucher_disease_links.json \
+        --out data/evidence/gaucher_disease/links --recheck data/evidence/gaucher_disease/opus \
+        --rejected data/evidence/gaucher_disease/rejected.tsv --lean BioLean/Lib/Diseases/GaucherDisease/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
+        BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean
