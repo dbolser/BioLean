@@ -46,9 +46,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G1.13s (PR 177) in review: Opus done; closure 459 to 652 of 702 curies but G1 98.0 to 96.7 percent (ontology labels in read-back). Hold: 3 Attack2 modules unbuilt; rerun collect_entities.py and import_isa.py before merge.
+- G1.13s (PR 177) in review: merged with main and closure rerun (2 PR terms added, none removed); coordinator's full build incl. Attack2 running, lands when it passes.
 - G2.18d tissue cells, batch 1: Opus (personal), started 2026-12-14 07:1x UTC.
 - G2.18b batch 2 (28 cells): Opus (personal), started 2026-12-14 08:0x UTC.
+- G3.8r rheumatoid arthritis unjoined genes: Opus (personal), started 2026-12-14 08:1x UTC.
 
 ## Ready
 
