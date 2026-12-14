@@ -47,8 +47,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
-- G3.16d Parkinson's 15 step links, Opus reread: Opus (personal), started 2026-12-14 01:4x UTC.
-  PR 163 review fixes and merge: Opus (personal), started 2026-12-14 04:0x UTC.
 - G2.17e batch 7 (CL-marker cells): Opus (personal), started 2026-12-14 03:0x UTC.
 - G3.15o Gaucher turn-downs, Opus check: Opus (personal), started 2026-12-14 04:0x UTC.
 
