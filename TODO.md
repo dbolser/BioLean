@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
 - G3.15o Gaucher turn-downs, Opus check: Opus (personal), started 2026-12-14 04:0x UTC.
 - G3.15u alpha-mannosidosis own sentences for the 9 other-disease joins: Opus 5.5 (branch t3/rerun-alpha-mannosidosis-links), started 2026-12-14 04:31 UTC.
+- G2.18a candidate markers (code): Opus (personal), started 2026-12-14 05:0x UTC.
 
 ## Ready
 
