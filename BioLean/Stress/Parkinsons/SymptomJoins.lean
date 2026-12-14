@@ -45,7 +45,7 @@ def join_dopamine_urinaryUrgency :=
 def join_aggregation_lewyBodies : Derivation (.effect inclusionAssembly .pos (.phenotype lewyBodies)) := lit aggregation_lewyBodies
 def join_aggregation_dementia : Derivation (.effect inclusionAssembly .pos (.phenotype dementia)) := lit aggregation_dementia
 def join_aggregation_hallucinations : Derivation (.effect inclusionAssembly .pos (.phenotype hallucinations)) := lit aggregation_hallucinations
--- aggregation_visualHallucination: no statement, no join.
+def join_aggregation_visualHallucination : Derivation (.effect inclusionAssembly .pos (.phenotype visualHallucination)) := lit aggregation_visualHallucination
 def join_aggregation_cognitiveImpairment : Derivation (.effect inclusionAssembly .pos (.phenotype cognitiveImpairment)) := lit aggregation_cognitiveImpairment
 def join_aggregation_mentalDeterioration : Derivation (.effect inclusionAssembly .pos (.phenotype mentalDeterioration)) := lit aggregation_mentalDeterioration
 def join_aggregation_hyposmia : Derivation (.effect inclusionAssembly .pos (.phenotype hyposmia)) := lit aggregation_hyposmia
