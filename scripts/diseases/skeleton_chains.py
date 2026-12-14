@@ -4,8 +4,9 @@ Reads a links file whose links are a DisMech skeleton's (`data/evidence/<slug>_l
 `lean.name` and `lean.claim` = `.effect AGENT .SIGN (.KIND TARGET)`) and the statements the evidence
 search rendered for it (`scripts/evidence/link_evidence.py run --lean ...`). For each link to a symptom
 (a `p_` entity) that has a statement, it writes one derivation: the link chained onto the longest run of
-stated links that leads to its agent from a step nothing leads to (`viaProcess`, `viaPhenotype`,
-`viaActivity` or `viaAmount` by the kind of the step between). When several such roots reach the link (G3.12e: C3 gain of
+stated links that leads to its agent from a step nothing leads to (`viaProcess`, `viaPhenotype`, `viaActivity` or
+`viaAmount` by the kind of the step between). A shorter run is written too (`..._via_<step>`) when it passes a step no
+longer run covers (G3.15o: Gaucher's stromal secretome branch). When several such roots reach the link (G3.12e: C3 gain of
 function and DGKE loss), it writes one derivation per root, so each root's steps join. A link with no statement breaks
 the chain there, so the derivation starts at the first stated step. `scripts/coverage/g3.py` then counts the symptom, and every
 step on the chain, once each link holds the bar's sound quotes.
@@ -57,25 +58,30 @@ def chains(links: list[dict], stated: set[str]) -> list[tuple[str, str]]:
             raise SystemExit(f"{name}: no chaining rule through a step of kind {kind_of[mid]}")
         return f"{VIA[kind_of[mid]]} ({before}) (lit {name})"
 
-    def roots(agent: str, seen: frozenset[str]) -> dict[str, tuple[int, str | None]]:
-        """For each root (a step no stated link leads into) that reaches `agent`, the longest stated
-        derivation from it ending at `agent` (length, term); `agent` itself when nothing leads in."""
-        best: dict[str, tuple[int, str | None]] = {}
+    def paths(agent: str, seen: frozenset[str]) -> list[tuple[str, tuple[str, ...], str | None]]:
+        """Every stated derivation ending at `agent` from a root (a step no stated link leads into), as (root, the
+        steps it passes through from the root, term); `agent` alone when nothing leads in."""
+        out = []
         for a, _, _, name in into.get(agent, []):
-            if a in seen:
-                continue
-            for root, (n, before) in roots(a, seen | {a}).items():
-                if root not in best or n + 1 > best[root][0]:
-                    best[root] = (n + 1, via(a, before, name))
-        return best or {agent: (0, None)}
+            if a not in seen:
+                out += [(root, (*steps, a), via(a, before, name)) for root, steps, before in paths(a, seen | {a})]
+        return out or [(agent, (), None)]
 
     out = []
     for a, t, _, name in edges:
         if name in stated and t.startswith("p_"):
-            found = roots(a, frozenset({a}))
-            for root, (_, before) in found.items():
-                suffix = f"_from_{root}" if len(found) > 1 else ""
-                out.append((name + suffix, via(a, before, name)))
+            found = paths(a, frozenset({a}))
+            roots = list(dict.fromkeys(root for root, _, _ in found))
+            found.sort(key=lambda p: -len(p[1]))  # stable: link order breaks ties, as before
+            covered: set[str] = set()
+            for root in roots:  # per root the longest derivation, then (G3.15o) any that passes a step none covers
+                for i, (_, steps, before) in enumerate(p for p in found if p[0] == root):
+                    new = [s for s in steps if s not in covered]
+                    if i and not new:
+                        continue
+                    covered |= {root, *steps}
+                    suffix = f"_from_{root}" if len(roots) > 1 else ""
+                    out.append((name + suffix + (f"_via_{new[0]}" if i else ""), via(a, before, name)))
     return out
 
 

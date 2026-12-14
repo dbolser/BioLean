@@ -37,6 +37,14 @@ def test_one_root_keeps_the_longest_chain():
     assert got == {"c_x": "viaProcess (viaPhenotype (lit a_b) (lit b_c)) (lit c_x)"}
 
 
+def test_a_shorter_chain_through_a_new_step_is_kept():
+    """G3.15o: a branch (a to e to c) beside the longest chain (a to b to c) keeps its own derivation, so e joins."""
+    links = LINKS + [link("a_e", ".effect s_a .pos (.phenotype s_e)"), link("e_c", ".effect s_e .pos (.process s_c)")]
+    got = dict(sc.chains(links, {"a_b", "b_c", "a_e", "e_c", "c_x"}))
+    assert got == {"c_x": "viaProcess (viaPhenotype (lit a_b) (lit b_c)) (lit c_x)",
+                   "c_x_via_s_e": "viaProcess (viaPhenotype (lit a_e) (lit e_c)) (lit c_x)"}
+
+
 def test_chemical_step_chains_by_amount():
     links = [link("a_m", ".effect s_a .pos (.amount s_m)"), link("m_x", ".effect s_m .pos (.phenotype p_x)")]
     assert sc.chains(links, {"a_m", "m_x"}) == [("m_x", "viaAmount (lit a_m) (lit m_x)")]
