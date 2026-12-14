@@ -1002,7 +1002,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-14 pull request PRNUM (G3.13g Parkinson's symptoms, Opus 5.5): **symptoms 27 to 30 of 58; Parkinson's lowest
+- 2026-12-14 pull request 178 (G3.13g Parkinson's symptoms, Opus 5.5): **symptoms 27 to 30 of 58; Parkinson's lowest
   share 46.6 to 51.7 percent (symptoms are the lowest).** Dystonia, monotonic speech and visual hallucination join.
   Two quotes read for other links named these symptoms (41682687 monopitch; 42477717 visual hallucinations), then a
   fresh all-Opus search on the 10 others. Visual hallucination is contested (a review says Lewy density fails to
