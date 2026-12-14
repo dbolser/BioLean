@@ -789,6 +789,8 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
     old = []  # earlier quotes, checked first so those from seed papers count toward settling the link
     if earlier:
         have = {p.pmid: p for p in seeds}
+        for p in seeds:  # a seed's full-text quotes are found only once its full text is in (G3.15m)
+            load_full_text(epmc, p, link, a.paragraphs)
         for pmid in dict.fromkeys(c.pmid for c in earlier if c.pmid not in have):
             if (hit := epmc.paper(pmid)) is not None:
                 have[pmid] = Paper.from_epmc(hit)

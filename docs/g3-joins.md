@@ -3307,6 +3307,59 @@ was slow (three agents searching at once), so a round took 10 to 30 minutes.
         BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean
     # joins: as G3.15e with S=achondroplasia, M=Achondroplasia
 
+## G3.15m: achondroplasia, the growth trunk and the Haiku turn-downs
+
+**Achondroplasia's lowest share 12.7 to 22.2 percent (symptoms 8 to 14 of 63); steps 5 to 9 of 11.** Gene 1 of 1 and
+treatment 1 of 1 as before.
+
+- **Opus rechecked all 146 found quotes**, not only the 50 Haiku-sound ones (the alpha-mannosidosis rule): 97 new Opus
+  calls, in the same `opus` folder, so the 50 cached verdicts stand. Opus calls 65 sound: 37 of the 50 Haiku-sound and
+  **28 of the 96 Haiku turn-downs**. Haiku is too strict here as it was too loose elsewhere; a Haiku "no" is not a
+  verdict. The turn-downs alone join conductive hearing loss and depressed nasal bridge, and put a sound quote on
+  impaired ossification to synchondrosis dysplasia, to reduced growth, and on cilium shortening to chondrocyte
+  dysregulation.
+- **One hand rejection** (`rejected.tsv`): reduced growth to disproportionate short stature, PMID 27355317, defines
+  mesomelic short stature (forearm and lower-leg shortening), a different form, and states no cause. PMID 42028063
+  still carries the link; short stature is not on the checklist, so no share moves.
+- **The trunk joins.** Chondrocyte dysregulation to impaired endochondral ossification had 1 quote (not sound). Rerun
+  with an Opus extractor and checker (`run --keep-earlier`, 26 papers): 4 papers sound, among them PMID 42650460
+  ("suppressing chondrocyte proliferation and hypertrophic differentiation and thereby impairing endochondral
+  ossification") and PMID 42098082 (Ptpn11-deficient chondrocytes, mouse). So FGFR3 G380R now chains through
+  signalling, chondrocyte dysregulation and ossification to every symptom below it: steps 1 to 4 join. Step 6
+  (reduced longitudinal growth) still has no chain to a checklist symptom; its only sound symptom link ends at short
+  stature, which the checklist lacks.
+- **Four hand links** from impaired endochondral ossification straight to a symptom, as G3.16e's pontine link: papers
+  name impaired ossification as the cause, one step above DisMech's reduced longitudinal growth. Marked `"hand": true`
+  in the links file; `skeleton_links.py` now keeps such links on a rerun. Seeds are the papers whose quotes Opus had
+  turned down on the growth links; each kept quote names the symptom itself (D5):
+
+| hand link | papers | kept quote (D5: names the symptom) |
+|---|---|---|
+| to rhizomelia | 2 | "rhizomelic limb shortening ... This disproportion reflects impaired endochondral ossification" (42651392); "disruption of endochondral ossification results in ... rhizomelic limb shortening" (42028063) |
+| to limb undergrowth | 3 | the same two, and "limb shortening ... all attributable to defective endochondral ossification" (42232456) |
+| to trident hand | 1 | "trident hand, all attributable to defective endochondral ossification" (42232456) |
+| to brachydactyly | 1 | "Genetic mutations underlie brachydactyly, with distinct phenotypes arising from disruptions in endochondral bone formation or skeletal patterning" (41036481) |
+
+- *Cautions.* All four rest on reviews; 42232456 also blames macrocephaly on defective ossification, so it lists
+  features rather than tracing each. The brachydactyly quote is about brachydactyly in general and hedges ("or
+  skeletal patterning"). The short phalanx symptoms are not joined (no quote names them with a cause).
+- **Bug fixed** (`link_evidence.py`): with `--keep-earlier`, earlier quotes from a seed paper were checked before that
+  paper's full text was loaded, so full-text quotes read "not found" and a settled link searched again. Seed full
+  text now loads first (test `test_kept_full_text_seed_quote_still_settles_a_link`).
+- **Left:** 49 symptoms. 14 are in the model but not joined (macrocephaly, frontal and parietal bossing, thoracolumbar
+  kyphosis, lumbar hyperlordosis, cervical spinal canal stenosis, limited elbow extension, thoracic hypoplasia, short
+  phalanges, joint hypermobility, floppy infant, anteverted nares); 35 have no link.
+
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/achondroplasia_links.json \
+        --quotes data/evidence/achondroplasia/links/marks.tsv --out data/evidence/achondroplasia/opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_links.json \
+        --ids growthPlateChondrocyteDysregulation__impairedEndochondralOssificationAndChondrodysplasia,<the 4 hand ids> \
+        --out data/evidence/achondroplasia/links --searcher-model opus --checker-model opus --keep-earlier \
+        --rejected data/evidence/achondroplasia/rejected.tsv --recheck data/evidence/achondroplasia/opus \
+        --link-workers 2 --pending FILE --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean
+    # then review --recheck and skeleton_chains.py as in G3.15b
+
 ## G3.15c: the symptoms the 8 skeletons lack, placed by import (Fabry disease first)
 
 **Fabry disease symptoms 12 to 16 of 67 (17.9 to 23.9 percent), which is its lowest share.** No query was written
