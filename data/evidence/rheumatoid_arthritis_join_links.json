@@ -1641,6 +1641,159 @@
       "seed_pmids": [
         "42095075"
       ]
+    },
+    {
+      "id": "G-TNFRSF1A",
+      "checklist": "genes",
+      "item_id": "HGNC:11916",
+      "item_label": "TNFRSF1A",
+      "dismech_step": "9",
+      "agent": "TNFRSF1A (TNFR1, TNF receptor 1)",
+      "effect": "raises",
+      "target": "NF-kB Activation",
+      "meaning": "TNFRSF1A (TNFR1): its normal product raises NF-kB activation (the step NF-kB Activation): TNF binding TNFR1 recruits TRADD, RIPK1 and TRAF2 and activates canonical NF-kB. NF-kB activation counts in any cell type: IkB degradation, phosphorylation or nuclear translocation of p65 (RelA), p50, p52 or RelB, NF-kB DNA binding, or NF-kB reporter activity. Cytokine production alone, without NF-kB named, does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "basis": "placed by hand (G3.8r decision): no curated GO row on a step (broad terms only); SIGNOR's NF-kB canonical and TNF-alpha pathways put TNFR1 upstream of NF-kB",
+      "lean": {
+        "name": "gene_TNFRSF1A_nfkb",
+        "text": "TNFRSF1A raises NF-kB activation",
+        "claim": ".effect g_tnfrsf1a .pos (.phenotype s_nfBActivation)"
+      }
+    },
+    {
+      "id": "G-CD40",
+      "checklist": "genes",
+      "item_id": "HGNC:11919",
+      "item_label": "CD40",
+      "dismech_step": "9",
+      "agent": "CD40 (TNFRSF5)",
+      "effect": "raises",
+      "target": "NF-kB Activation",
+      "meaning": "CD40: its normal product raises NF-kB activation (the step NF-kB Activation): CD40 ligation recruits TRAFs and activates canonical and non-canonical NF-kB in B cells, dendritic cells, macrophages and synovial fibroblasts. NF-kB activation counts in any cell type: IkB degradation, phosphorylation or nuclear translocation of p65 (RelA), p50, p52 or RelB, NF-kB DNA binding, or NF-kB reporter activity. Cytokine production alone, without NF-kB named, does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "basis": "placed by hand (G3.8r decision): no curated GO row on a step (broad terms only); SIGNOR's non-canonical NF-kB pathway puts CD40 upstream of NF-kB",
+      "lean": {
+        "name": "gene_CD40_nfkb",
+        "text": "CD40 raises NF-kB activation",
+        "claim": ".effect g_cd40 .pos (.phenotype s_nfBActivation)"
+      }
+    },
+    {
+      "id": "G-NFKBIE",
+      "checklist": "genes",
+      "item_id": "HGNC:7799",
+      "item_label": "NFKBIE",
+      "dismech_step": "9",
+      "agent": "NFKBIE (IkB-epsilon)",
+      "effect": "lowers",
+      "target": "NF-kB Activation",
+      "meaning": "NFKBIE (IkB-epsilon): its normal product lowers NF-kB activation (the step NF-kB Activation): it holds NF-kB dimers in the cytoplasm and ends their activity. NF-kB activation counts in any cell type: IkB degradation, phosphorylation or nuclear translocation of p65 (RelA), p50, p52 or RelB, NF-kB DNA binding, or NF-kB reporter activity. Cytokine production alone, without NF-kB named, does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "basis": "placed by hand (G3.8r decision): no curated GO row on a step; IkB-epsilon is an NF-kB inhibitor like NFKBIA (G3.8d, joined on step 9)",
+      "lean": {
+        "name": "gene_NFKBIE_nfkb",
+        "text": "NFKBIE lowers NF-kB activation",
+        "claim": ".effect g_nfkbie .neg (.phenotype s_nfBActivation)"
+      }
+    },
+    {
+      "id": "G-TNIP1",
+      "checklist": "genes",
+      "item_id": "HGNC:16903",
+      "item_label": "TNIP1",
+      "dismech_step": "9",
+      "agent": "TNIP1 (ABIN-1)",
+      "effect": "lowers",
+      "target": "NF-kB Activation",
+      "meaning": "TNIP1 (ABIN-1): its normal product lowers NF-kB activation (the step NF-kB Activation): with A20 (TNFAIP3) it restrains NF-kB activation by TNF, TLR and IL-1 signalling. NF-kB activation counts in any cell type: IkB degradation, phosphorylation or nuclear translocation of p65 (RelA), p50, p52 or RelB, NF-kB DNA binding, or NF-kB reporter activity. Cytokine production alone, without NF-kB named, does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "basis": "placed by hand (G3.8r decision): no curated GO row on a step (broad terms only); ABIN-1 binds A20 (TNFAIP3, joined on step 9) and inhibits NF-kB",
+      "lean": {
+        "name": "gene_TNIP1_nfkb",
+        "text": "TNIP1 lowers NF-kB activation",
+        "claim": ".effect g_tnip1 .neg (.phenotype s_nfBActivation)"
+      }
+    },
+    {
+      "id": "G-IFNGR2",
+      "checklist": "genes",
+      "item_id": "HGNC:5440",
+      "item_label": "IFNGR2",
+      "dismech_step": "8",
+      "agent": "IFNGR2 (interferon gamma receptor 2)",
+      "effect": "raises",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step)",
+      "meaning": "IFNGR2: its normal product raises cytokine-mediated JAK/STAT signalling (the step JAK/STAT Signaling): the IFN-gamma receptor's second chain carries JAK2 and, with IFNGR1, activates JAK1, JAK2 and STAT1 on IFN-gamma binding. Cytokine-mediated JAK/STAT signalling counts in any cell type: phosphorylation of a JAK or a STAT, STAT nuclear translocation or STAT-dependent gene expression in response to the cytokine. Cytokine production alone does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "basis": "placed by hand (G3.8r decision): no curated GO row on a step (broad terms only); SIGNOR's Crohn's lymphocyte pathway puts IFNGR2 upstream of STAT1",
+      "lean": {
+        "name": "gene_IFNGR2_cytokineSignalling",
+        "text": "IFNGR2 raises cytokine-mediated signalling",
+        "claim": ".effect g_ifngr2 .pos (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "G-IFNAR2",
+      "checklist": "genes",
+      "item_id": "HGNC:5433",
+      "item_label": "IFNAR2",
+      "dismech_step": "8",
+      "agent": "IFNAR2 (interferon alpha and beta receptor 2)",
+      "effect": "raises",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step)",
+      "meaning": "IFNAR2: its normal product raises cytokine-mediated JAK/STAT signalling (the step JAK/STAT Signaling): the type I interferon receptor's second chain carries JAK1 and, with IFNAR1 and TYK2, activates STAT1 and STAT2. Cytokine-mediated JAK/STAT signalling counts in any cell type: phosphorylation of a JAK or a STAT, STAT nuclear translocation or STAT-dependent gene expression in response to the cytokine. Cytokine production alone does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "basis": "placed by hand (G3.8r decision): no curated GO row on a step (broad terms only); the type I interferon receptor signals through JAK1, TYK2 (joined on step 8), STAT1 and STAT2",
+      "lean": {
+        "name": "gene_IFNAR2_cytokineSignalling",
+        "text": "IFNAR2 raises cytokine-mediated signalling",
+        "claim": ".effect g_ifnar2 .pos (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "G-SH2B3",
+      "checklist": "genes",
+      "item_id": "HGNC:29605",
+      "item_label": "SH2B3",
+      "dismech_step": "8",
+      "agent": "SH2B3 (LNK)",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step)",
+      "meaning": "SH2B3 (LNK): its normal product lowers cytokine-mediated JAK/STAT signalling (the step JAK/STAT Signaling): the adaptor binds JAK2 and damps cytokine-driven JAK2 and STAT activation; LNK deficiency raises it. Cytokine-mediated JAK/STAT signalling counts in any cell type: phosphorylation of a JAK or a STAT, STAT nuclear translocation or STAT-dependent gene expression in response to the cytokine. Cytokine production alone does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "basis": "placed by hand (G3.8r decision): no curated GO row on a step (broad terms only); LNK is a negative regulator of JAK2",
+      "lean": {
+        "name": "gene_SH2B3_cytokineSignalling",
+        "text": "SH2B3 lowers cytokine-mediated signalling",
+        "claim": ".effect g_sh2b3 .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "G-IL2RA",
+      "checklist": "genes",
+      "item_id": "HGNC:6008",
+      "item_label": "IL2RA",
+      "dismech_step": "1",
+      "agent": "IL2RA (CD25, IL-2 receptor alpha)",
+      "effect": "lowers",
+      "target": "Autoimmune Response",
+      "meaning": "IL2RA (CD25): its normal product lowers the autoimmune response (the step Autoimmune Response): the high-affinity IL-2 receptor keeps regulatory T cells working; CD25 deficiency in mice and humans gives autoimmunity. The autoimmune response counts as autoimmune disease or inflammation (arthritis, colitis, diabetes, EAE, lupus-like disease), autoreactive T or B cells, autoantibodies, or loss of self-tolerance, in humans or animals. Immune deficiency or infection alone does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "basis": "placed by hand (G3.8r decision): IEA only on step 14 (Reactome IL-2 signalling there too); CD25 is needed for regulatory T cell function and tolerance",
+      "lean": {
+        "name": "gene_IL2RA_autoimmuneResponse",
+        "text": "IL2RA lowers the autoimmune response",
+        "claim": ".effect g_il2ra .neg (.phenotype s_autoimmuneResponse)"
+      }
+    },
+    {
+      "id": "G-BCL2L11",
+      "checklist": "genes",
+      "item_id": "HGNC:994",
+      "item_label": "BCL2L11",
+      "dismech_step": "1",
+      "agent": "BCL2L11 (BIM)",
+      "effect": "lowers",
+      "target": "Autoimmune Response",
+      "meaning": "BCL2L11 (BIM): its normal product lowers the autoimmune response (the step Autoimmune Response): BIM drives apoptosis that deletes autoreactive T and B cells; Bim-deficient mice accumulate them and develop autoimmune disease. The autoimmune response counts as autoimmune disease or inflammation (arthritis, colitis, diabetes, EAE, lupus-like disease), autoreactive T or B cells, autoantibodies, or loss of self-tolerance, in humans or animals. Immune deficiency or infection alone does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "basis": "placed by hand (G3.8r decision): no curated GO row on a step; BIM deletes autoreactive lymphocytes in the thymus and periphery",
+      "lean": {
+        "name": "gene_BCL2L11_autoimmuneResponse",
+        "text": "BCL2L11 lowers the autoimmune response",
+        "claim": ".effect g_bcl2l11 .neg (.phenotype s_autoimmuneResponse)"
+      }
     }
   ]
 }

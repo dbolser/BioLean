@@ -4250,3 +4250,67 @@ IBA placement (CLNK, IL2RA, RASGRP1, CD226), and 38 have no step placement.
 moderate or one-lab mechanism (TAGAP, UBASH3A, CD226, BLK, PLCL2, TNFSF15, CCL21, NCF2, LBH, CLNK) make at most 49 of
 72 (68 percent). The other 23 have no known mechanism on an RA step, so RA, like Parkinson's (G3.17s), cannot reach
 90 percent on genes under D12's Open Targets list at 0.7 (65 of 72 would need 16 of those 23).
+
+**The batch: genes 25 to 36 of 72 (34.7 to 50.0 percent).** RA's lowest share moves 34.7 to 36.1 percent, now set by
+symptoms (13 of 36). Treatments (26 of 33) and steps (13 of 16) are unchanged.
+
+- *Which 11.* The 9 strong hand placements, one decision row each (`gene_link_decisions.tsv`; entities in
+  `JoinEntities.lean`): TNFRSF1A and CD40 raise NF-kB activation, NFKBIE and TNIP1 lower it (step 9); IFNGR2 and
+  IFNAR2 raise cytokine-mediated JAK/STAT signalling, SH2B3 lowers it (step 8); IL2RA and BCL2L11 lower the autoimmune
+  response (step 1). Each meaning says what counts as the step (for step 9, cytokine output without NF-kB named does
+  not). And G3.8m's recheck: Opus checked all 61 earlier quotes of IL23R (both links), IL13, MACIR, PADI2 and CCR6, which
+  joins IL23R and PADI2.
+- *Search (2026-12-14), pending route, all Opus:* the lead wrote the queries (4 a link); Opus 5.5 subagents read up
+  to 48 papers a link (63 extraction calls in batches of 6) and checked every quote (115 calls). One check batch was
+  stopped by a safety classifier and the lead answered its 15 calls. Europe PMC timed out once; the cached rerun
+  went on. 23 to 24 quotes for CD40 and TNFRSF1A, 3 for IFNGR2.
+- *Rule 5 sample (Haiku against Opus), the 61 earlier quotes:* the Haiku checker had called 6 sound, Opus called 40.
+  So Haiku is not good enough as the only checker here either (as G3.15p found).
+- *The lead read every Opus-sound quote for the gene and the step.* All on the 9 new links stand. Of the recheck,
+  17 were turned down (`rejected.tsv`): 11 CCR6 quotes on Th17 trafficking or disease severity, kept out under PR
+  112's reading of the target (T-cell activation or differentiation, not recruitment), and 6 PADI2 quotes on
+  citrullination outside a mucosa (synovial fibroblasts, macrophages, microglia, myelin, a citrullinome, and the
+  smoking paper 18413445, whose citrullinated proteins are in the alveoli, lung parenchyma, as PR 112 ruled).
+
+| gene | step | papers for | against | the quotes, in short |
+|---|---|---:|---:|---|
+| **TNFRSF1A** | 9 | 15 | 0 | TNFR1 variants impair NF-kB activation after TNF (43037062); TNFRSF1A knockdown blocks NF-kB activation in renal tubular cells (42121010); TNFR1 nanobodies block TNF-induced NF-kB reporter activity (43132826); TNF-driven NF-kB in RA synovial fibroblasts (42506979); reviews |
+| **CD40** | 9 | 14 | 0 | mutating CD40's juxtamembrane lysines impairs CD40L-induced NF-kB activation (42458059); NEMO links CD40 to NF-kB in B cells (42533086); CD40L degrades TRAF3 to drive non-canonical NF-kB (41587214); reviews naming CD40 as a non-canonical NF-kB receptor |
+| **NFKBIE** | 9 | 8 | 0 | NFKBIE knockout releases RelA to the nucleus (41986344); IkB-epsilon loss activates NF-kB in CLL cells (38575671); IkB-epsilon-deficient B cells have more NF-kB activation (41545700); reviews |
+| **SH2B3** | 8 | 14 | 1 | Lnk-/- CD8 T cells and cDC1 have more STAT3 phosphorylation (42519390, 41027725); LNK loss raises JAK-STAT signalling in eosinophils (43074785); inactivating SH2B3 mutations in MPN (42161666, 42731102, 43107356); reviews. Against: LNK binds gp130 and drives STAT3 in glioblastoma cells (41858757, the same review also supports) |
+| **IFNAR2** | 8 | 6 | 0 | Ifnar2 knockout cells lose ISRE reporter activation (43041536); reviews: IFNAR1/IFNAR2 activate JAK1, TYK2 and STATs |
+| **BCL2L11** | 1 | 6 | 1 | Bim deficiency predisposes mice to autoimmunity (42935787) and SLE (41492852); BIM is needed to delete autoreactive thymocytes (42941850, 42344906, 41465366, 42023717). Against: BIM-deficient T cells escape deletion yet do not cause autoimmune disease (39824797) |
+| **TNIP1** | 9 | 4 | 1 | TNIP1 with TNFAIP3 inhibits p65 nuclear translocation (41479556); ABIN-1 overexpression inhibits TNF- and IL-1-induced NF-kB (39996775); ABIN-1 alterations give hyperactive NF-kB (41714924); a GWAS review. Against: a citing sentence that TNIP1 activates NF-kB (42714762) |
+| **IL2RA** | 1 | 3 | 0 | loss-of-function IL2RA variants cause early-onset autoimmunity and a breakdown of tolerance (41694357); CD25 deficiency is an IPEX-like syndrome with autoimmunity (43047365); reduced IL-2R signalling impairs Tregs and accelerates type 1 diabetes in NOD mice and humans (42740916) |
+| **IFNGR2** | 8 | 2 | 0 | a truncated IFNGR2 impairs JAK-STAT signalling (42450175); IFNGR2 haploinsufficiency impairs STAT phosphorylation (42183200) |
+| **IL23R** | 2 | 5 | 0 | iNKT cells respond to IL-23 through IL-23R and secrete IL-17 (42112876); IL-23R signalling drives IL-17, IL-22 and IFN-gamma (43032036); IL-23R risk variants raise IL-17 (42539675); IL-23 binding IL-23R on Th17 cells induces IL-17A (41536464); a screen lists IL23R among type III cytokine regulators (42267671). Its autoimmune link has 7 papers too |
+| **PADI2** | 12 | 2 | 0 | exogenous PAD2 raises epithelial protein citrullination in HT29 colon cells (42939670); PAD2 citrullination disrupts mucosal immune homeostasis (42960441, a review) |
+
+- **Still short:** CCR6 (0 for after the PR 112 reading, 2 against), IL13 (its one Haiku refute is unsound to Opus: 0
+  and 0) and MACIR (0 for, 1 against: MACIR silencing lowers IL-6 in macrophages, 43089359, the opposite sign).
+- **Cautions.** PADI2 joins on two weak papers: a colon cell line, not a mucosa in vivo, and a review sentence. The
+  join link meaning names lung as a mucosal site while PR 112 turned down lung parenchyma; that is worth one ruling.
+  Most supporting papers for the 9 new genes are reviews or work outside RA (MPN for SH2B3, CLL for NFKBIE, type 1
+  diabetes and SLE for IL2RA and BCL2L11); the meanings allow any cell type or autoimmune disease. No person has
+  checked the marks.
+- **Chains:** 118 gene chains (113 before), new ones from IFNGR2, IFNAR2 and SH2B3 through JAK/STAT to CRP, and from
+  IL2RA and BCL2L11 through the autoimmune response to synovitis. NF-kB (step 9) still has no symptom link, so the 4
+  step-9 genes join but chain to no symptom. IL13's quote-less chains give way to MACIR's (render order only).
+- **Ceiling.** 36 joined. 10 more have a moderate or one-lab mechanism (TAGAP, UBASH3A, CD226, BLK, PLCL2, TNFSF15,
+  CCL21, NCF2, LBH, CLNK), and CCR6, IL13 and MACIR are searched and short. At most 49 of 72 (68 percent). RA cannot
+  reach 90 percent on genes under D12's Open Targets list at 0.7.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    R=BioLean/Lib/Diseases/RheumatoidArthritis
+    IDS=G-TNFRSF1A,G-CD40,G-NFKBIE,G-TNIP1,G-IFNGR2,G-IFNAR2,G-SH2B3,G-IL2RA,G-BCL2L11
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus --checker-model opus \
+        --rejected $D/rejected.tsv --pending FILE --lean $R/JoinStatements.lean --max-papers 48 --ids $IDS --link-workers 3
+    awk -F'\t' 'NR==1 || $2 ~ /^G-(IL23R|IL23R-autoimmune|IL13|MACIR|PADI2|CCR6)$/' $D/marks.tsv > QUOTES
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes QUOTES \
+        --ids G-IL23R,G-IL23R-autoimmune,G-IL13,G-MACIR,G-PADI2,G-CCR6 --out OUT --checker-model opus --pending FILE
+    # OUT/marks.tsv's rows replace those 6 links' rows in $D-opus/marks.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.8f"

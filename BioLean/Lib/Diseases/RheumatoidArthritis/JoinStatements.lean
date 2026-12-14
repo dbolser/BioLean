@@ -508,7 +508,8 @@ def gene_PADI2_mucosa : Statement where
   text := "PADI2 raises mucosal citrullination"
   claim := .effect g_padi2 .pos (.phenotype s_mucosalOriginsAndDysbiosis)
   evidence := [
-    { pmid := 42939670, year := 2026, kind := .inVitro, polarity := .supports, note := "Exogenous recombinant human PAD2 increased epithelial protein citrullination and altered active β-catenin abundance in HT29 cells." }
+    { pmid := 42939670, year := 2026, kind := .inVitro, polarity := .supports, note := "Exogenous recombinant human PAD2 increased epithelial protein citrullination and altered active β-catenin abundance in HT29 cells." },
+    { pmid := 42960441, year := 2026, kind := .review, polarity := .supports, note := "PAD2-mediated citrullination of marginal zone B and B1 cell-specific protein disrupts mucosal immune homeostasis by affecting IgM and IgA secretion, and local deposition of immune complexes may trigger complement activation, exacerbating tissue damage (80,81)." }
   ]
 
 def gene_IRF4_bCells : Statement where
@@ -534,6 +535,10 @@ def gene_IL23R_cytokines : Statement where
   text := "IL23R raises cytokine production"
   claim := .effect g_il23r .pos (.process s_inflammatoryCytokineProduction)
   evidence := [
+    { pmid := 41536464, year := 2026, kind := .observational, polarity := .supports, note := "In this context, periodontal bacteria are known to stimulate dendritic cells (DCs) present in gingival tissue (GT) to secrete proinflammatory cytokines, such as IL‐23, which binds to its receptor (IL‐23R) expressed on T helper 17 (Th17) cells [4] to induce the synthesis of various cytokines such as IL‐17A and receptor activator of nuclear factor‐κB ligand (RANKL)." },
+    { pmid := 42112876, year := 2026, kind := .review, polarity := .supports, note := "iNKT cells constitutively express the IL‐23R, allowing them to respond to IL‐23 stimulation and secrete IL‐17, thus contributing to the perpetuation of inflammation in axSpA." },
+    { pmid := 42267671, year := 2026, kind := .inVitro, polarity := .supports, note := "In addition to previously known regulators of type III cytokines, including IL-23 receptor components IL23R and IL12Rβ1, the screen identified a large set of new factors that either potentiate or attenuate expression of IL-22 and/or IL-17." },
+    { pmid := 42539675, year := 2026, kind := .review, polarity := .supports, note := "IL-23R risk variants identified in Turkish BD cohorts may lead to enhanced IL-23 signaling, resulting in increased IL-17 production and neutrophil activation." },
     { pmid := 43032036, year := 2026, kind := .review, polarity := .supports, note := "In CD, IL-23, through IL-23R signaling, drives Th17 cell differentiation and expansion, promotes the production of pro-inflammatory factors such as IL-17, IL-22, and IFN-γ, and directly mediates intestinal inflammatory responses (134)." }
   ]
 
@@ -681,15 +686,15 @@ def gene_FCGR2A_cytokines : Statement where
     { pmid := 42871134, year := 2026, kind := .review, polarity := .supports, note := "Mechanistically, FCGR2A signaling drives NLRP3- and ROS-dependent IL-1β production and neutrophil-recruiting chemokines, with responses modulated by FCGR2A genotype (36)." }
   ]
 
-def gene_IL13_cytokines : Statement where
-  id := "gene_IL13_cytokines"
-  text := "IL13 lowers cytokine production"
-  claim := .effect g_il13 .neg (.process s_inflammatoryCytokineProduction)
-  evidence := [
-    { pmid := 42945825, year := 2027, kind := .inVitro, polarity := .refutes, note := "In HNEpCs, IL-13 treatment induced oxidative stress and inflammatory injury, as indicated by reduced cell viability, SOD, and GSH levels, along with elevated ROS, MDA, TNF-α, and IL-6 levels." }
-  ]
+-- gene_IL13_cytokines: no sound quote, no statement.
 
--- gene_MACIR_cytokines: no sound quote, no statement.
+def gene_MACIR_cytokines : Statement where
+  id := "gene_MACIR_cytokines"
+  text := "MACIR lowers cytokine production"
+  claim := .effect g_macir .neg (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 43089359, year := 2026, kind := .review, polarity := .refutes, note := "MACIR also affects the expression of key cytokines in macrophages. Silencing of this gene resulted in reduced expression of multifunctional IL-6 and anti-inflammatory IL-10." }
+  ]
 
 def gene_PTPN2_cytokineSignalling : Statement where
   id := "gene_PTPN2_cytokineSignalling"
@@ -745,7 +750,13 @@ def gene_IL23R_autoimmuneResponse : Statement where
   text := "IL23R raises the autoimmune response"
   claim := .effect g_il23r .pos (.phenotype s_autoimmuneResponse)
   evidence := [
-    { pmid := 43101479, year := 2026, kind := .review, polarity := .supports, note := "There, IL-23R signaling promotes the differentiation of Th17 cells, which express CCR6 and CCR4, enabling their homing to both oral and intestinal mucosa." }
+    { pmid := 40429917, year := 2025, kind := .review, polarity := .supports, note := "The disease-protective Arg381Gln IL-23R variant leads to a loss of function in primary human CD4+ and CD8+ T cells, resulting in decreased cytokine production through the IL-23/Th17 pathway and enhanced microbial clearance" },
+    { pmid := 40685773, year := 2025, kind := .observational, polarity := .supports, note := "GWAS have highlighted the protective effect of the R381Q IL23R variant against IL‐17‐driven diseases, conferred through impaired IL‐23‐mediated TH‐17 responses" },
+    { pmid := 42488849, year := 2026, kind := .review, polarity := .supports, note := "Under homeostatic conditions, IL-21 acts in an autocrine loop to amplify early Th17 differentiation, while myeloid-derived IL-23 acts via IL-23R to lock in the aggressive, non-resolving phenotype characteristic of diseases like MS, EAE, and MUO." },
+    { pmid := 42608893, year := 2026, kind := .review, polarity := .supports, note := "IL‐23 binds to its receptor (IL‐23R) on the membrane of Th17 cells, maintaining clonal expansion and increasing the levels of other proinflammatory cytokines, including TNF‐α, IL‐6, IL‐21, IL‐22, granulocyte‐macrophage colony‐stimulating factor (GM‐CSF), interferon gamma (IFN‐γ), receptor activator of nuclear factor κB ligand (RANKL), and IL‐17." },
+    { pmid := 43011814, year := 2026, kind := .review, polarity := .supports, note := "When IL-23 binds to the IL-23R on Th17 cells, it interacts with the JAK2 and tyrosine kinase 2 (TYK2), resulting in the phosphorylation and activation of STAT3. This promotes the expression of pro-inflammatory cytokines, including IL-17 and IL-22, and reinforces the Th17 transcriptional program" },
+    { pmid := 43101479, year := 2026, kind := .review, polarity := .supports, note := "There, IL-23R signaling promotes the differentiation of Th17 cells, which express CCR6 and CCR4, enabling their homing to both oral and intestinal mucosa." },
+    { pmid := 43117823, year := 2026, kind := .mechanistic, polarity := .supports, note := "More recent single-cell fate-mapping studies have identified a stem-like, homeostatic Th17 reservoir (SLAMF6+) in the intestine that gives rise to encephalitogenic, IFN-γ–producing effectors (CXCR6+) during experimental autoimmune encephalomyelitis in an IL-23R–dependent manner (10)." }
   ]
 
 def gene_REL_cytokines : Statement where
@@ -770,6 +781,144 @@ def gene_ETS1_bCells : Statement where
     { pmid := 40053568, year := 2025, kind := .mechanistic, polarity := .supports, note := "Loss of Ets1 leads to increased B cell differentiation into antibody-secreting plasma cells [20] and forced expression of Ets1 blocks development of plasma cells [7,15,16,21]." },
     { pmid := 40861439, year := 2025, kind := .review, polarity := .supports, note := "ETS1, whose expression is decreased in autoimmune diseases such as lupus, acts as a negative regulator of autoreactive plasma cell differentiation." },
     { pmid := 42095075, year := 2026, kind := .observational, polarity := .supports, note := "In addition, ETS1 has been shown to inhibit plasmacytic differentiation, in part by blocking BLIMP1’s (PRDM1, upregulated in NR, see later in discussion) ability to bind to DNA, which allows for higher expression of its target genes such as PAX5." }
+  ]
+
+def gene_TNFRSF1A_nfkb : Statement where
+  id := "gene_TNFRSF1A_nfkb"
+  text := "TNFRSF1A raises NF-kB activation"
+  claim := .effect g_tnfrsf1a .pos (.phenotype s_nfBActivation)
+  evidence := [
+    { pmid := 29362479, year := 2018, kind := .review, polarity := .supports, note := "Death receptor signaling can also lead to NF-κB activation, generally resulting in cell survival associated with a robust inflammatory response [272, 342]. The ability of some death receptors including TNFR1 to promote NF-κB activation over CASP8 activation appears to depend on the degree of receptor oligomerization (i.e., trimerization vs. higher-order multimerization) [343], the scaffolding (i.e., non-enzymatic) functions of CASP8, and the consequent assembly of TNFR1-like complexes containing RIPK1 and LUBAC [272, 286, 344]." },
+    { pmid := 30948788, year := 2019, kind := .review, polarity := .supports, note := "TNF is one of the most potent physiological inducers of the NF-κB pathway to transactivate genes coding for cytokines and pro-survival factors. This effect is achieved through the TNFRSF1A complex including FADD." },
+    { pmid := 32958760, year := 2020, kind := .review, polarity := .supports, note := "And in most cell types, TNFR1 induces the activation of NF-κB rather than apoptosis." },
+    { pmid := 42118821, year := 2026, kind := .inVitro, polarity := .supports, note := "Tumor necrosis factor (TNF) is a pivotal inflammatory cytokine, and it predominantly signals by binding to TNF receptor 1 (TNFR1), a type I single-spanning transmembrane protein that is thought to exist primarily as monomers and dimers. The binding of trimeric ligands induces the formation of signaling-competent trimers and higher-order oligomers that lead to full activation of downstream NF-κB and MAPK signaling pathways." },
+    { pmid := 42121010, year := 2026, kind := .inVitro, polarity := .supports, note := "When we knocked down TNFRSF1A in mTECs, it blocked H/R-induced NF-κB activation." },
+    { pmid := 42231904, year := 2026, kind := .inVitro, polarity := .supports, note := "Our data refine this model by identifying a key upstream regulator: It is the TNFRSF1A-mediated activation of the canonical NF-κB pathway that drives TNFSF13B (BAFF) transcription." },
+    { pmid := 42412915, year := 2026, kind := .inVitro, polarity := .supports, note := "IFN-γ also enhanced the activation of nuclear factor κB (NF-κB) signaling in a TNFR1-dependent manner in cells deficient in both TBK1 and IKKε." },
+    { pmid := 42505417, year := 2026, kind := .review, polarity := .supports, note := "Upon binding of TNF-α to TNFR1, TNFR1 recruits multiple adaptor proteins to assemble the membrane-associated complex I, a signaling platform composed of TRADD, RIPK1, TRAF2/5, cIAP1/2, and LUBAC [38,126,127]. Under homeostatic conditions, cIAP1 and cIAP2 function as critical E3 ubiquitin ligases that conjugate K63-linked polyubiquitin chains onto RIPK1, thereby stabilizing pro-survival signaling platforms and suppressing aberrant cell death activation. These RIPK1-associated ubiquitin scaffolds facilitate the recruitment of TAK1-binding protein 2/3 (TAB2/3)–transforming growth factor-beta-activated kinase-1 (TAK1) and IκB kinase (IKK) signaling complexes, resulting in canonical NF-κB activation." },
+    { pmid := 42506979, year := 2026, kind := .inVitro, polarity := .supports, note := "In vitro treatment of fibroblast-like synoviocytes with TNF induces upregulation of GLUT-1 and HIF-1α, which depends on TAK1-induced NF-κB activation downstream of TNF receptor 1 (Koedderitzsch et al., 2021)." },
+    { pmid := 42670568, year := 2026, kind := .review, polarity := .supports, note := "TNFR1 signaling also engages NF-κB and p38/JNK–MAPK pathways and is potentiated by FUT10-dependent α-1,3-fucosylation of TNFR1." },
+    { pmid := 42685206, year := 2026, kind := .inVitro, polarity := .supports, note := "TNFR1 signal activation triggers IKK phosphorylation, leading to Nuclear Factor Kappa-Light-Chain-Enhancer of Activated B Cells [NF-κB (p65/p50)] nuclear translocation (41)." },
+    { pmid := 43022585, year := 2026, kind := .review, polarity := .supports, note := "Upon TNFR1 activation, TRADD recruits TRAF2 and RIP-1 (69), activating the IKK complex (70). IKK-mediated phosphorylation and degradation of IκBα releases p65/p50 dimers for nuclear translocation, where they initiate transcription of pro-inflammatory genes (71, 72) (Figure 1)." },
+    { pmid := 43037062, year := 2026, kind := .inVitro, polarity := .supports, note := "Collectively, these data show that TNFR1 variants impair NF-κB signaling in a variant-dependent manner at a steady state and after TNF stimulation." },
+    { pmid := 43048583, year := 2026, kind := .review, polarity := .supports, note := "Cell-based experiments have shown that TNF-α stimulates the NF-κB pathway via TNFR1 (TNFRSF1A, tumor necrosis factor receptor superfamily member 1A), mediating p65 nuclear translocation, which disrupts mitochondrial function in human fat-derived mesenchymal stromal cells (hADSCs), inhibits their chondrocyte differentiation and matrix synthesis, and impairs cartilage self-repair, further exacerbating KOA degeneration.64" },
+    { pmid := 43132826, year := 2026, kind := .inVitro, polarity := .supports, note := "Activation of the TNFR1 associated complex I promote NF-κB and mitogen activated protein kinase (MAPK) signaling through the recruitment of adaptor proteins such as TRADD, TRAF2, RIPK1, and the IKK complex5–7." }
+  ]
+
+def gene_CD40_nfkb : Statement where
+  id := "gene_CD40_nfkb"
+  text := "CD40 raises NF-kB activation"
+  claim := .effect g_cd40 .pos (.phenotype s_nfBActivation)
+  evidence := [
+    { pmid := 23915189, year := 2013, kind := .review, polarity := .supports, note := "An alternative pathway of NF-κB activation, also designated as non-canonical pathway [34] (Figure 2B) originates from different classes of receptors including B-cell activation factor (BAFFR), lymphotoxin β-receptor (LTβR), CD40, receptor activator for nuclear factor kappa B (RANK), TNFR2 and Fn14 [35]." },
+    { pmid := 29158945, year := 2017, kind := .review, polarity := .supports, note := "In contrast to the canonical NF-κB pathway, the noncanonical NF-κB pathway selectively responds to a specific group of stimuli, including ligands of a subset of TNFR superfamily members such as LTβR, BAFFR, CD40 and RANK." },
+    { pmid := 40672954, year := 2025, kind := .review, polarity := .supports, note := "Unlike the canonical NF-κB pathway, which responds to a broad range of inflammatory stimuli, the non-canonical pathway is activated by specific receptors, including BAFFR in B cells, CD40 in dendritic cells, and LTβR in stromal cells, leading to unique downstream effects on immune function." },
+    { pmid := 41669117, year := 2025, kind := .review, polarity := .supports, note := "In B cells, NF-κB activation is induced by BCR engagement and CD40 signaling, supporting survival, proliferation, and antibody production [14, 75, 123, 124]." },
+    { pmid := 41587214, year := 2026, kind := .inVitro, polarity := .supports, note := "LMP1 mimics aspects of signaling by the B-cell co-receptor CD40, whose binding by CD40 ligand stimulates NF-κB, MAP kinase activity." },
+    { pmid := 42167686, year := 2026, kind := .review, polarity := .supports, note := "In contrast, the non-canonical NF-κB pathway is activated by a more restricted set of stimuli, including certain members of the TNF receptor superfamily such as CD40, BAFF-R, and lymphotoxin-β receptor." },
+    { pmid := 42233036, year := 2026, kind := .review, polarity := .supports, note := "Disruption of this PxQxT motif through mutation abolishes the recruitment of TRAF2 and TRAF3 to the CD40 tail, leading to a pronounced impairment in the downstream activation of NF-κB, JNK, and p38 MAPK signaling cascades (27)." },
+    { pmid := 42244042, year := 2026, kind := .review, polarity := .supports, note := "While IKKα contributes to canonical cascades via IκBα phosphorylation (S32/S36) and subsequent proteasomal degradation [51, 123], the NIK/IKKα haα axis is primarily defined as the master regulator of the non‐canonical NF‐κB pathway. This alternate cascade is selectively engaged by specific TNFR superfamily members, such as LTβR, CD40, RANK, and BAFFR." },
+    { pmid := 42344924, year := 2026, kind := .mechanistic, polarity := .supports, note := "While the canonical pathway is primarily known for its role in initiating and amplifying inflammatory responses (16), the noncanonical NF-κB pathway is critical for immune organogenesis, lymphocyte trafficking, and the priming of adaptive immunity (17). This noncanonical pathway is activated by a subset of TNF superfamily receptors, including lymphotoxin-beta receptor (LTβR), B cell activating factor receptor (BAFF-R), CD40, RANK, OX40, and Fn14, which orchestrate signaling across diverse cellular compartments (17)." },
+    { pmid := 42390017, year := 2026, kind := .inVitro, polarity := .supports, note := "The noncanonical NF‐κB pathway is activated by a specific subset of receptors, including lymphotoxin β receptor (LTβR), BAFF receptor, CD40, and TWEAK receptor (Fn14), and primarily signals through RelB:p52 heterodimers (Sun 2017)." },
+    { pmid := 42458059, year := 2026, kind := .inVitro, polarity := .supports, note := "We next tested whether a similar principle applies to CD40, whose juxtamembrane BRS is enriched in lysine rather than arginine residues. Mutation of four conserved lysines in this region strongly impaired CD40L-induced NF-κB activation (Fig. 7E)." },
+    { pmid := 42533086, year := 2026, kind := .mechanistic, polarity := .supports, note := "One of the best-characterized outcomes of CD40 stimulation includes the activation of the NEMO-dependent canonical NF-κB pathway and the NEMO-independent noncanonical NF-κB pathway (Zarnegar et al, 2004)." },
+    { pmid := 42739529, year := 2026, kind := .review, polarity := .supports, note := "In contrast to the rapid and usually transient activation of the canonical pathway, the non-canonical (alternative) NF-κB pathway is activated more slowly and produces a more sustained transcriptional response. It is triggered by selected members of the tumor necrosis factor receptor superfamily, including BAFF receptor (BAFF-R), CD40, lymphotoxin-β receptor (LTβR), and RANK." },
+    { pmid := 42746438, year := 2026, kind := .review, polarity := .supports, note := "The non-canonical NF-κB pathway induces a slower but more sustained signaling response compared with the canonical pathway. It is selectively activated by members of the tumor necrosis factor receptor superfamily, including CD40, receptor activator of NF-κB (RANK), lymphotoxin β receptor (LTβR), and B-cell activating factor receptor (BAFFR) (30)." }
+  ]
+
+def gene_NFKBIE_nfkb : Statement where
+  id := "gene_NFKBIE_nfkb"
+  text := "NFKBIE lowers NF-kB activation"
+  claim := .effect g_nfkbie .neg (.phenotype s_nfBActivation)
+  evidence := [
+    { pmid := 38575671, year := 2024, kind := .inVitro, polarity := .supports, note := "We found that IκBε loss leads to NF-κB pathway activation and promotes both migration and proliferation of CLL cells in a dose-dependent manner." },
+    { pmid := 41545700, year := 2026, kind := .mechanistic, polarity := .supports, note := "Subsequent murine studies showed that IκBε deficiency led to B1 cell expansions in various secondary lymphoid organs at 18 months of age [86], consistent with enhanced NF-κB activation in stimulated IκBε-deficient B cells [86, 87]." },
+    { pmid := 41721839, year := 2026, kind := .review, polarity := .supports, note := "NFKBIE mutations have been demonstrated to reduce the level of IκBε protein (encoded by the NFKBIE gene) and increase nuclear translocation of p50/p65, resulting in sustained activation of the classical NF-κB pathway and CLL cell survival [62]." },
+    { pmid := 41986344, year := 2026, kind := .inVitro, polarity := .supports, note := "To further validate the role of RelA through orthogonal methods, we promoted RelA nuclear translocation by using CRISPR to knockout (KO) NFKBIE, thereby releasing the cytoplasmic retention of RelA (Fig. 5h)." },
+    { pmid := 42244042, year := 2026, kind := .review, polarity := .supports, note := "Mechanistically, classical IκB proteins (IκBα, IκBβ and IκBϵ) inhibit NF‐κB by masking the Nuclear Localization Signal (NLS) of specific subunits (e.g., p65) via ARD‐RHD interactions." },
+    { pmid := 42577866, year := 2026, kind := .mechanistic, polarity := .supports, note := "NF-κB activity and activation dynamics are controlled by three “canonical” IκB proteins, IκBα, -β, and -ε, that bind NF-κB dimers and block their DNA-binding activity; their abundance is diminished by IKK, whose activity is responsive to PAMPs, tissue DAMPs, or inflammatory cytokines." },
+    { pmid := 42938794, year := 2026, kind := .review, polarity := .supports, note := "Constitutive activation of the NF-κB pathway, involved in up to 40% of cHL cases, represents a central oncogenic mechanism and is observed in the majority of cases, resulting from inactivating mutations in negative regulators such as NFKBIA, NFKBIE, TNFAIP3, and CYLD, as well as from genomic gains or amplifications involving positive pathway components including REL and MAP3K14 [40]." },
+    { pmid := 42985206, year := 2026, kind := .mechanistic, polarity := .supports, note := "NFKBIE, also known as NF-κB inhibitor epsilon or IκBε, is an important member of the IκB family. It functions primarily as a negative feedback regulator of immune activation and inflammatory responses by binding to NF-κB complexes and preventing their nuclear translocation." }
+  ]
+
+def gene_TNIP1_nfkb : Statement where
+  id := "gene_TNIP1_nfkb"
+  text := "TNIP1 lowers NF-kB activation"
+  claim := .effect g_tnip1 .neg (.phenotype s_nfBActivation)
+  evidence := [
+    { pmid := 39996775, year := 2025, kind := .review, polarity := .supports, note := "An in vitro overexpression experiment showed that ABIN-1 inhibits TNFα- and IL-1-induced NF-κB activation [118]." },
+    { pmid := 41479556, year := 2026, kind := .observational, polarity := .supports, note := "In vitro, in the nuclear factor kappa-light-chain-enhancer of activated B (NF-κB) signaling pathway, TNIP1 interacts with TNFAIP3 and the inhibitor of kappaB kinase (IKK) complex to inhibit the nuclear translocation of p65." },
+    { pmid := 41714924, year := 2026, kind := .review, polarity := .supports, note := "ABIN-1 interacts with A20, enhancing its inhibitory effects on NF-κB signaling by binding to polyubiquitin chains and facilitating the recruitment of A20 to its targets." },
+    { pmid := 42714762, year := 2026, kind := .mechanistic, polarity := .refutes, note := "TNIP1 has also been shown to activate the nuclear factor kappa B signaling pathway, thus promoting inflammatory processes at the transcriptional level [5, 6]." },
+    { pmid := 42992662, year := 2026, kind := .review, polarity := .supports, note := "Another GWAS locus, TNF‐α‐induced protein 3 interacting protein (TNIP1), encodes a negative regulator of nuclear factor kappa B signaling." }
+  ]
+
+def gene_IFNGR2_cytokineSignalling : Statement where
+  id := "gene_IFNGR2_cytokineSignalling"
+  text := "IFNGR2 raises cytokine-mediated signalling"
+  claim := .effect g_ifngr2 .pos (.process s_jakSTATSignaling)
+  evidence := [
+    { pmid := 42183200, year := 2026, kind := .observational, polarity := .supports, note := "Individuals heterozygous for the IFNGR2 gene have low levels of IFN-γR2 expression on the cell surface, impaired signal transduction and STAT phosphorylation and GAF-DNA binding in EBV-B cells, and exhibit a pathogenic form of haploinsufficiency (55)." },
+    { pmid := 42450175, year := 2026, kind := .inVitro, polarity := .supports, note := "The IFNGR2 truncated receptor impairs JAK-STAT signaling, accounting for the resistance phenotype." }
+  ]
+
+def gene_IFNAR2_cytokineSignalling : Statement where
+  id := "gene_IFNAR2_cytokineSignalling"
+  text := "IFNAR2 raises cytokine-mediated signalling"
+  claim := .effect g_ifnar2 .pos (.process s_jakSTATSignaling)
+  evidence := [
+    { pmid := 41897309, year := 2026, kind := .review, polarity := .supports, note := "IFN-I signals through the heterodimeric IFNAR receptor (IFNAR1/IFNAR2), activating JAK1 and TYK2 and promoting phosphorylation of STAT proteins that regulate transcriptional programs." },
+    { pmid := 42378512, year := 2026, kind := .review, polarity := .supports, note := "Canonical IFN signaling through the JAK-STAT pathway is a central driver of ISG expression and defining how these pathways operate in neurons is helpful to understand how the immune system might operate in the CNS. Type I IFNs initiate this pathway by binding to the heterodimeric IFN-α/β receptor (IFNAR) composed of IFNAR1 and IFNAR2, which are ubiquitously expressed by nearly all cells and associated with the kinases JAK1 and TYK2, respectively." },
+    { pmid := 42563962, year := 2026, kind := .review, polarity := .supports, note := "The intracellular domain of IFNAR1 associates with TYK2, whereas that of IFNAR2 associates with JAK1; upon ligand-induced assembly of the extracellular signaling complex, these kinases initiate phosphorylation cascades dominated by STAT activation (41)." },
+    { pmid := 42798008, year := 2026, kind := .inVitro, polarity := .supports, note := "Upon activation of the cGAS/STING pathway, interferons are secreted into the extracellular space and bind to their cognate receptors, IFNAR1 and IFNAR2, on the cell membrane, thereby triggering the JAK/STAT signaling cascade." },
+    { pmid := 42921037, year := 2026, kind := .review, polarity := .supports, note := "IFN-I binds the IFNAR1/IFNAR2 receptor complex, activates JAK1 and tyrosine kinase 2 (TYK2), and induces phosphorylation of STAT1 and STAT2 (20)." },
+    { pmid := 43041536, year := 2026, kind := .inVitro, polarity := .supports, note := "Accordingly, Ifnar1 or Ifnar2 knockout cells showed significantly reduced ISRE reporter activation stimulated with IFN-α, IFN-β or cGAMP without affecting cell viability (Figures 3A, B)." }
+  ]
+
+def gene_SH2B3_cytokineSignalling : Statement where
+  id := "gene_SH2B3_cytokineSignalling"
+  text := "SH2B3 lowers cytokine-mediated signalling"
+  claim := .effect g_sh2b3 .neg (.process s_jakSTATSignaling)
+  evidence := [
+    { pmid := 34824210, year := 2021, kind := .review, polarity := .supports, note := "Data from biochemical experiments implicate that in response to TPO stimulation, the SH2 domain of Lnk interacts with the phosphorylated tyrosine residue 813 (Y813) of JAK2, which makes JAK2 activation suppressed to constrain the quiescence and self-renewal of HSCs." },
+    { pmid := 41027725, year := 2025, kind := .mechanistic, polarity := .supports, note := "Phosphorylation of STAT3 markedly increased in Lnk−/− cDC1, whereas STAT1 phosphorylation was unchanged (Fig 2D)." },
+    { pmid := 41665690, year := 2026, kind := .review, polarity := .supports, note := "LNK-SH2B3 is an adaptor protein that physiologically binds JAK2 and negatively regulates JAK-STAT signaling [92]." },
+    { pmid := 41858757, year := 2026, kind := .review, polarity := .supports, note := "LNK can inhibit JAK tyrosine kinase activity,16 thereby preventing activation of downstream STAT transcription factors.16" },
+    { pmid := 41858757, year := 2026, kind := .review, polarity := .refutes, note := "However, the authors of the study found that, at least in glioblastoma cells, LNK can interact with the IL-6 receptor subunit gp130, which forms a complex with interleukin 6 receptor (IL-6R), resulting in downstream STAT3 activation (Figure 3).23" },
+    { pmid := 42120370, year := 2026, kind := .review, polarity := .supports, note := "The remaining cases may involve other mutations affecting JAK/STAT (signal transducer and activator of transcription) signaling, either known, such as LNK mutations (lymphocyte adapter protein or SH2B3, a negative regulator of JAK–STAT signaling) [6], or yet to be identified." },
+    { pmid := 42161666, year := 2026, kind := .observational, polarity := .supports, note := "As a negative regulator of JAK2, inactivating mutations in the SH2B3 gene lead to weakened negative regulation of the JAK2/STAT signaling pathway by the SH2B3 protein, thereby causing continuous activation of this pathway and inducing the development of MPN." },
+    { pmid := 42351351, year := 2026, kind := .observational, polarity := .supports, note := "SH2B3 negatively regulates cytokine signaling and cell proliferation by attenuating JAK-STAT pathway activation." },
+    { pmid := 42519390, year := 2026, kind := .mechanistic, polarity := .supports, note := "Upon stimulation with interleukin-8 family chemokines, Lnk-deficient CD8 + T cells exhibited increased activation of STAT3 and ERK signaling pathways." },
+    { pmid := 42731102, year := 2026, kind := .observational, polarity := .supports, note := "The SH2B3 gene, also known as LNK, encodes an adaptor protein that negatively regulates key hematopoietic signaling pathways, including JAK-STAT, MAPK, and PI3K/AKT, thereby maintaining hematopoietic homeostasis." },
+    { pmid := 42807322, year := 2026, kind := .inVitro, polarity := .supports, note := "For instance, SH2B3 suppresses CD8⁺ T cell cytotoxicity in the tumor microenvironment by inhibiting IFN-STAT1 signaling in melanoma cells 36, and SH2B3 overexpression promotes tumor growth but suppresses migration in ovarian cancer through sustained activation of mitotic signaling pathways 37." },
+    { pmid := 43074785, year := 2026, kind := .mechanistic, polarity := .supports, note := "Recent experimental work further showed that hematopoietic and eosinophil-specific LNK deficiency enhanced JAK-STAT signaling, eosinophil activation, extracellular trap formation and arterial thrombosis in mice (41)." },
+    { pmid := 43099562, year := 2026, kind := .review, polarity := .supports, note := "SH2B3 (also known as lymphocythe-adaptor protein – LNK) has a role in the regulation of hemopoiesis in the measure that downregulates JAK/STAT signalling." },
+    { pmid := 43107356, year := 2026, kind := .observational, polarity := .supports, note := "SH2B3 encodes a negative regulator of JAK-STAT signaling, and loss-of-function mutations occur in a subset of myeloproliferative neoplasms (MPNs), conferring a proliferative advantage to hematopoietic progenitors [14]." },
+    { pmid := 43115505, year := 2026, kind := .review, polarity := .supports, note := "SH2B3 also attenuates erythropoietin-dependent JAK2 and STAT activation (19)." }
+  ]
+
+def gene_IL2RA_autoimmuneResponse : Statement where
+  id := "gene_IL2RA_autoimmuneResponse"
+  text := "IL2RA lowers the autoimmune response"
+  claim := .effect g_il2ra .neg (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 41694357, year := 2026, kind := .observational, polarity := .supports, note := "Loss-of-function variants in IL2RA cause a very rare autosomal recessive disorder marked by early-onset autoimmunity and recurrent infections with an IPEX-like presentation." },
+    { pmid := 42740916, year := 2026, kind := .observational, polarity := .supports, note := "Mechanistic studies in humans and NOD mice have shown that IL2RA risk haplotypes or reduced IL-2R signalling impair Treg stability, lower FOXP3 expression, and diminish suppressive capacity, thereby favouring the expansion of pathogenic effector T cells and accelerating T1D development [6,7]." },
+    { pmid := 43047365, year := 2026, kind := .inVitro, polarity := .supports, note := "Notably, disruption of this axis is associated with immunodeficiency, in fact, CD25 (IL2RA) deficiency itself is a primary immunodeficiency causing an IPEX-like syndrome with immune dysregulation, autoimmunity, and infection, confirming that CD25 expression and IL-2 signaling are essential for peripheral tolerance and immune homeostasis (19)." }
+  ]
+
+def gene_BCL2L11_autoimmuneResponse : Statement where
+  id := "gene_BCL2L11_autoimmuneResponse"
+  text := "BCL2L11 lowers the autoimmune response"
+  claim := .effect g_bcl2l11 .neg (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 39824797, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Bcl2l11/BIM-deficient T cells, which escape deletion by TECs yet do not produce autoimmune disease63,67, express anergic phenotypic markers CD73/FR4 in the periphery64, and exhibit impaired TCR signaling91." },
+    { pmid := 41465366, year := 2025, kind := .review, polarity := .supports, note := "For instance, the work of Wang and colleagues demonstrated that inhibiting Bim expression impaired the deletion of autoreactive thymocytes, leading to their escape from apoptosis [51]." },
+    { pmid := 41492852, year := 2026, kind := .mechanistic, polarity := .supports, note := "For Tfh cells, this is somewhat surprising as aberrant miR‐17‐92 expression causes autoimmunity that critically involves Tfh cells [24, 29], and BIM‐deficient mice are prone to the same autoimmune disease, that is SLE [46]." },
+    { pmid := 42023717, year := 2026, kind := .mechanistic, polarity := .supports, note := "The level of BIM correlates with signaling through TCRs, and Bim knock‐out mice have defective thymic negative selection (Erlacher et al. 2006)." },
+    { pmid := 42344906, year := 2026, kind := .review, polarity := .supports, note := "The principal mechanism behind the clonal deletion of thymocytes bearing self-reactive TCRs involves the transduction of a robust TCR-mediated signal upon the recognition of tissue-restricted antigenic peptides, which requires the pro-apoptotic BH3-only Bim protein (112) and its increased association with the anti-apoptotic proteins Bcl-2 and Bcl-xL (113)." },
+    { pmid := 42935787, year := 2026, kind := .mechanistic, polarity := .supports, note := "The proapoptotic BCL2L11/BIM is key in immunity; Bim deficiency skews T-cell development and predisposes to autoimmunity in mice." },
+    { pmid := 42941850, year := 2026, kind := .review, polarity := .supports, note := "Gene knockout studies have demonstrated a requirement for Bim for the deletion of thymocytes bearing autoreactive TCRs [41] and specifically during negative selection [42]." }
   ]
 
 end BioLean.Diseases.RheumatoidArthritis

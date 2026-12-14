@@ -87,4 +87,16 @@ def g_ptpn2 : Entity .gene := ⟨"HGNC:9650", "PTPN2"⟩
 def g_traf3ip2 : Entity .gene := ⟨"HGNC:1343", "TRAF3IP2"⟩
 def g_runx1 : Entity .gene := ⟨"HGNC:10471", "RUNX1"⟩
 
+/-! Checklist genes placed on a step by hand in G3.8r (no curated GO row reaches a step; the step is what the
+protein is known to do, one decision row each in `gene_link_decisions.tsv`; `docs/g3-joins.md`, "G3.8r"). -/
+def g_tnfrsf1a : Entity .gene := ⟨"HGNC:11916", "TNFRSF1A"⟩
+def g_cd40 : Entity .gene := ⟨"HGNC:11919", "CD40"⟩
+def g_nfkbie : Entity .gene := ⟨"HGNC:7799", "NFKBIE"⟩
+def g_tnip1 : Entity .gene := ⟨"HGNC:16903", "TNIP1"⟩
+def g_ifngr2 : Entity .gene := ⟨"HGNC:5440", "IFNGR2"⟩
+def g_ifnar2 : Entity .gene := ⟨"HGNC:5433", "IFNAR2"⟩
+def g_sh2b3 : Entity .gene := ⟨"HGNC:29605", "SH2B3"⟩
+def g_il2ra : Entity .gene := ⟨"HGNC:6008", "IL2RA"⟩
+def g_bcl2l11 : Entity .gene := ⟨"HGNC:994", "BCL2L11"⟩
+
 end BioLean.Diseases.RheumatoidArthritis
