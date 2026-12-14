@@ -25,6 +25,20 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   rhizomelia or the hand signs as results of reduced bone elongation: they name impaired endochondral ossification,
   one step upstream. Step 11 has no DisMech link, so 10 of 11 steps is the ceiling. `docs/g3-joins.md`, "G3.15b:
   achondroplasia".
+## 2026-12-14 (G2.17e batch 6: review round on the 17 statements batch 5 missed)
+
+- **Cells share 185 to 188 of 576 (32.1 to 32.6 percent; 154 to 156 without mouse evidence); G2 moves with it.**
+- **Review search (`PUB_TYPE:review --max-papers 48 --per-query 12`, `--pending` route, $0 API) on 17 statements:
+  3 cells gain a function.** Haiku subagents wrote the queries and read 6 to 48 reviews per statement (basophilic
+  myelocyte: none found); 8 new quotes were Haiku-sound. Opus kept 4: Bm3-delta B cell ("have accumulated the highest
+  number of somatic mutations", human tonsil), fraction D precursor B cell (light-chain V and J rearrangement in "small
+  pre-B cells (Hardy fraction D)") and DN2b thymocyte (TCR gene rearrangement in "DN2b and DN3 stages"; "during DN2a
+  and DN2b developmental phases"). Opus rejected fraction E immature B cell's 4 quotes, which all say "immature B cells",
+  its parent (D9).
+- **Size-packing works without a key in sight.** The 69 extraction calls held 2.7 MB; packed first-fit to about 200 KB
+  as 14 text files with one shared system prompt, lines wrapped at 400 characters, and calls numbered so subagents
+  answer by number rather than copying 64-character keys. `model_calls fill` held back 1 of 132 Haiku answers (a quote
+  not in its own call), which the next round re-asked.
 
 ## 2026-12-14 (G3.15g: Gaucher disease, the enzyme replacement drugs)
 
