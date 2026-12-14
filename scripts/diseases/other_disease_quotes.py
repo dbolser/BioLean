@@ -11,7 +11,8 @@ of every small disease with a model and sorts each into:
 
 Text alone cannot tell "general" from "other", so quotes that do not name the disease take their
 verdict from a read file (`data/diseases/joins/other_disease_reads.tsv`: one row per slug,
-statement and PMID, written by an Opus read). A quote with no read row is reported as unread.
+statement and PMID, written by an Opus read, with the sentence it read in `quote`). A quote with no
+read row, or whose sentence has changed since, is reported as unread.
 
 It then takes every "other" quote off its link, reruns the coverage, and reports per disease the
 joins that rest only on such quotes and the symptoms share before and after.
@@ -171,6 +172,8 @@ def joined_quotes(d: Disease, reads: dict, titles: dict[int, str]) -> list[Quote
                 title = titles.get(ev.pmid, "")
                 text_pass = "this" if names_disease(f"{title} {ev.note}", d.slug, d.name) else ""
                 r = reads.get((d.slug, sname, ev.pmid), {})
+                if r.get("quote", "").strip() != ev.note.strip():
+                    r = {}  # a verdict holds only for the sentence that was read
                 out.append(
                     Quote(d.slug, item, sname, ev.pmid, title, ev.note, text_pass,
                           r.get("about", "").strip(), r.get("other_disease", "").strip(),
@@ -257,6 +260,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--unread", action="store_true", help="print quotes with no verdict as JSON lines")
     ap.add_argument("--disease", help="one slug only")
     args = ap.parse_args(argv)
+    if args.write and args.disease:
+        ap.error("--write regenerates the whole quotes TSV; drop --disease")
 
     reads = load_reads()
     results: list[Result] = []

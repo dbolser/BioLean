@@ -61,8 +61,10 @@ def test_audit_drops_joins_resting_only_on_other_disease_quotes(tmp_path):
         [_ev(2, "MPS storage leads to kyphosis"), _ev(3, "wedged vertebrae result in kyphosis")],
     )
     reads = {
-        ("alpha_mannosidosis", "st_a", 1): {"about": "other", "other_disease": "pycnodysostosis"},
-        ("alpha_mannosidosis", "st_b", 2): {"about": "other", "other_disease": "mucopolysaccharidoses"},
+        ("alpha_mannosidosis", "st_a", 1): {"about": "other", "other_disease": "pycnodysostosis",
+                                                "quote": "pycnodysostosis skull: late suture closure causes frontal bossing"},
+        ("alpha_mannosidosis", "st_b", 2): {"about": "other", "other_disease": "mucopolysaccharidoses",
+                                                "quote": "MPS storage leads to kyphosis"},
     }
     quotes = odq.joined_quotes(d, reads, {3: "Kyphosis in alpha-mannosidosis"})
     assert [(q.statement, q.pmid, q.about) for q in quotes] == [
@@ -89,3 +91,20 @@ def test_committed_reads_are_well_formed():
         assert statement.startswith("st_") and pmid > 0
         assert (row["about"] == "other") == bool(row["other_disease"].strip()), (slug, statement, pmid)
         assert row["reason"].strip()
+
+
+def test_write_with_one_disease_is_refused():
+    with pytest.raises(SystemExit):
+        odq.main(["--write", "--disease", "fabry_disease"])
+
+
+def test_committed_reads_carry_the_sentence_they_read():
+    rows = list(g3.read_tsv(odq.READS_PATH))
+    assert rows and all(r.get("quote", "").strip() for r in rows)
+
+
+def test_a_read_does_not_carry_over_to_a_new_sentence(tmp_path):
+    d = _disease(tmp_path, [_ev(1, "a new sentence on frontal bossing")], [_ev(2, "kyphosis")])
+    reads = {("alpha_mannosidosis", "st_a", 1): {"about": "other", "quote": "the old sentence"}}
+    q = odq.joined_quotes(d, reads, {})[0]
+    assert (q.pmid, q.about) == (1, "")
