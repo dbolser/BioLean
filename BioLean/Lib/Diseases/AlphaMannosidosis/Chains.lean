@@ -1,6 +1,7 @@
 import BioLean.Lib.Diseases.AlphaMannosidosis.Statements
+import BioLean.Lib.Diseases.AlphaMannosidosis.SymptomStatements
 
-/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/alpha_mannosidosis_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/alpha_mannosidosis_links.json` and `data/evidence/alpha_mannosidosis_symptom_links.json`. Do not edit by hand.
 One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
 
 namespace BioLean.Diseases.AlphaMannosidosis
@@ -27,5 +28,7 @@ def chain_st_skeletalAndCraniofacialStorageManifestations_craniofacialHyperostos
 def chain_st_skeletalAndCraniofacialStorageManifestations_openBite := lit st_skeletalAndCraniofacialStorageManifestations_openBite
 def chain_st_skeletalAndCraniofacialStorageManifestations_avascularNecrosis := lit st_skeletalAndCraniofacialStorageManifestations_avascularNecrosis
 def chain_st_skeletalAndCraniofacialStorageManifestations_infantileFormDysostosisMultiplex := lit st_skeletalAndCraniofacialStorageManifestations_infantileFormDysostosisMultiplex
+def chain_st_skeletalAndCraniofacialStorageManifestations_frontalBossing := lit st_skeletalAndCraniofacialStorageManifestations_frontalBossing
+def chain_st_skeletalAndCraniofacialStorageManifestations_thoracolumbarKyphosis := lit st_skeletalAndCraniofacialStorageManifestations_thoracolumbarKyphosis
 
 end BioLean.Diseases.AlphaMannosidosis
