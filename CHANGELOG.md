@@ -71,6 +71,21 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   rhizomelia or the hand signs as results of reduced bone elongation: they name impaired endochondral ossification,
   one step upstream. Step 11 has no DisMech link, so 10 of 11 steps is the ceiling. `docs/g3-joins.md`, "G3.15b:
   achondroplasia".
+## 2026-12-14 (PR 165, G2.17e batch 7: 16 more cells pinned, B-cell splits called, fraction E phrase search)
+
+- **Cells share 188 to 189 of 576 (32.6 to 32.8 percent; 156 to 157 without mouse evidence); G2 moves with it.**
+  Bm4 B cell (germinal-centre centrocyte) gains isotype switching from 2 human tonsil papers (PMIDs 8624814,
+  8738916), Haiku-sound and kept by the Opus recheck.
+- **16 of the 42 unpinned cells pinned (33 GO processes); 15 found nothing.** First round 31 extraction calls
+  (1.1 MB), review round 66 (2.5 MB), all through Haiku subagents on size-packed batches. Metamyelocytes, Bm1, Bm5,
+  fraction F, the mouse DC and Langerhans maturation states and the human NK and ILC precursors appear in papers
+  as gating or staging populations, not as the subject of a sentence about what they do.
+- **The 24 CD38/B220/CD24 B-cell splits are not worth pinning.** Their only paper is CL's own redesign
+  (PMID 20123131) and their exact names have 0 Europe PMC hits, so D9 leaves them unreachable; they cap the cells
+  share at 552 of 576. Put to Dan under "Blocked on Dan".
+- **Fraction E phrase search found no receptor-editing sentence** in 137 open-access full texts.
+- **Rule 4: no import removes the hand work** (CL 0 function axioms, GO-CAM none, ImmPort gating only, IEDB
+  effector cells too broad).
 ## 2026-12-14 (G2.17e batch 6: review round on the 17 statements batch 5 missed)
 
 - **Cells share 185 to 188 of 576 (32.1 to 32.6 percent; 154 to 156 without mouse evidence); G2 moves with it.**

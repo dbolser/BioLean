@@ -41,13 +41,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 98.0 percent: 295 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 4 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 768 of them. 4,915 claims on 2,841 terms, 2,139 local, no claim has evidence yet. Of the 6 rows not whole: 3.1.5.1-6 and 3.1.4.2-6 (history of ideas, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l) and 3.8.2.3-1 (F7 for Haiku, G1.13q; Opus calls it whole). 97.7 percent before G1.13p; 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 32.6 percent, set by cells: cells 188 of 576 (32.6; 156 without mouse evidence; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157 and 160 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 32.8 percent, set by cells: cells 189 of 576 (32.8; 157 without mouse evidence; 188 before G2.17e batch 7, PR 165; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157, 160 and 165 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 1 of 100 small (atypical HUS, G3.12k). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 46.2 percent, now genes 18 of 39 (46.2; G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12), symptoms 27 of 58 (46.6; G3.16d added hallucinations and dysphagia; 25 after G3.13f, 21 after G3.13e, PR 141; 124 before D4), steps 35 of 38 (92.1; G3.16d reread the 15 zero-paper links, all 15 reached the bar; 21 after G3.13e, 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (2 at 0 since G3.15, unsearched). Friedreich ataxia lowest 5.3 percent (symptoms 3 of 57; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 5 of 9 (G3.15b, PR 122). Adrenoleukodystrophy lowest 2.2 percent (symptoms 2 of 92; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 3 of 10 (G3.15b, PR 132). Gaucher disease lowest 4.8 percent (symptoms 7 of 147; 0 before G3.15f, PR 146); gene 1 of 1, treatments 4 of 5 (G3.15g; 2 before, G3.15f; taliglucerase alfa unjoined, G3.15l), steps 13 of 21 (G3.15b, PR 139). Fabry disease lowest 23.9 percent (symptoms 16 of 67, G3.15c; 12 before; 0 before G3.15h); gene 1 of 1, treatments 4 of 4 (G3.15h), steps 14 of 18 (G3.15b, PR 151). Alpha-mannosidosis lowest 19.6 percent (symptoms 18 of 92, G3.15p; 16 before; 0 before G3.15i); gene 1 of 1, treatment 1 of 1 (G3.15i), steps 5 of 5 (G3.15b, PR 152). Achondroplasia lowest 22.2 percent (symptoms 14 of 63, G3.15m; 8 before, 0 before G3.15b, PR 155); gene 1 of 1, treatment 1 of 1, steps 9 of 11 (G3.15m; 5 before; step 11 has no DisMech link, so 10 is the ceiling). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
 
 - G1.13s rebuild the is_a closure on the pinned releases: Opus (personal), started 2026-12-14 02:1x UTC.
-- G2.17e batch 7 (CL-marker cells): Opus (personal), started 2026-12-14 03:0x UTC.
 - G3.15o Gaucher turn-downs, Opus check: Opus (personal), started 2026-12-14 04:0x UTC.
 - G3.15s quotes about another disease (symptom joins audit): Opus 5.5 (t3/audit-disease-symptom-joins), started 2026-12-14 05:0x UTC.
 
@@ -375,7 +374,7 @@ Days 1 to 3:
   PMID 43105717): are engineered cells the CL cell? Mature cDC's human quote says "mature CD208+ DCs" (PMID 41410751),
   not conventional DCs by name. Splenic marginal zone macrophage's PMID 3888828 is mouse by its antibody (ER-TR9), not
   by its abstract's words (`cell_function_species.tsv`).
-- **G2.17e The other 93 CL-marker cells with no function in their definition (batch 7+)** (bulk; from G2.17e batch 6).
+- **G2.17e The other 92 CL-marker cells with no function in their definition (batch 8+)** (bulk; from G2.17e batch 7).
   **Rule 4 step-out (2026-12-13, Neon):** across all 171 cells with lineage, marker and paper but no function (163
   CL-marker + 8 HuBMAP-only), `cl-full.obo` and `cl-plus.obo` (v2026-11-13) have **0** `capable_of` (`RO:0002215`),
   `capable_of_part_of` (`RO:0002216`) or `participates_in` (`RO:0000056`) axioms; `go-plus.json.gz` references 3 and
@@ -393,16 +392,38 @@ Days 1 to 3:
   --max-papers 48 --per-query 12`); 3 cells gained a function (Bm3-delta B cell, fraction D precursor B cell, DN2b
   thymocyte). 93 cells remain: 51 pinned without a quote (65 of the 68 review-round statements still unconfirmed), 42
   unpinned. Basophilic myelocyte's review queries returned no paper at all.
-  **Next step:** (1) decide whether the 30 CD38/B220/CD24/IgD B-cell splits are worth pinning at all (one paper,
-  PMID 20123131, defines them; a decision for Dan, like D9), and pin the rest: `preBCR-negative large pre-B-II cell`,
-  `CD38-high pre-BCR positive cell`, `CD22-positive, CD38-low small pre-B cell`, `CD38-negative immature B cell`,
-  `fraction F mature B cell`, `Bm1`/`Bm4`/`Bm5 B cell`, the metamyelocytes, `CD56-negative, CD161-positive immature
-  natural killer cell, human`. Leave `immature NK T cell stage IV, mouse` (CL:0002042, CD44+ DX5-high NK1.1-) until
-  CL's stage numbering is checked (see the CL:0002039 note). (2) Fraction E immature B cell's 4 Haiku-sound quotes all
-  say "immature B cells" (its parent; rejected under D9); a phrase search (G2.16f route) for "fraction E" or
-  "Hardy fraction E" with receptor editing may find its own sentence. The batch-6 packers (text batches of about
-  200 KB, calls numbered so a subagent never copies a 64-character key) are worth adding to `biolean/model_calls.py`
-  as `split --bytes`.
+  **Batch 7 (PR 165):** 16 of the 42 unpinned cells pinned (33 GO processes: the 3 metamyelocytes, preBCR-negative
+  large pre-B-II, Bm1, Bm4, Bm5, the 3 immature mouse DC subsets, the 3 CD8-alpha-low Langerhans cells, fraction F,
+  the human CD34+ CD56+ CD117+ ILC precursor and CD56- CD161+ immature NK cell). First round (seeds and open search,
+  31 extraction calls, 1.1 MB): 2 Haiku-sound quotes, both Bm4 (isotype switching, PMIDs 8624814 and 8738916, human
+  tonsil), Opus kept both: **Bm4 B cell gains a function**. Review round on the other 15: 66 extraction calls (2.5 MB),
+  2 quotes, 0 Haiku-sound. Most of these cells are named only in staging or gating sentences, not with an act.
+  **Rule 4 step-out (batch 7):** no import removes the hand work. CL has 0 function axioms on these cells (Neon,
+  above); GO-CAM gives them none (import_cl already reads it); ImmPort's cell populations are gating definitions with
+  no function; IEDB records the effector cell of each assay, but not on its query API's search tables, and its effector
+  cells are broad (PBMC, T cell), not marker splits or myelocyte stages (judgement, not counted).
+  **B-cell split call (step 1, Opus, batch 7): not worth pinning.** 24 cells: the 21 CD38/B220/CD24/IgD splits of
+  naive, IgG, unswitched and class-switched memory B cells (CL:0002101 to CL:0002123) and 3 CD38-defined pre-B and
+  immature B cells (CL:0002051, CL:0002053, CL:0002055). PMID 20123131 is CL's own hematopoietic redesign paper, not a
+  study of the cells; exact names get 0 Europe PMC hits ("CD38-negative IgG memory B cell", "CD38-negative unswitched
+  memory", "CD24-negative CD38-negative"), so under D9 no quote can name them. They cap the cells share at 552 of 576
+  unless CL merges them or Dan allows the parent's quote (see Blocked on Dan).
+  **Fraction E phrase search (step 2): nothing.** 137 open-access full texts matching "fraction E" or "Hardy fraction
+  E" with editing or deletion words held 1 sentence naming fraction E with such a word, about surface IgM levels
+  (PMID 38446855), not receptor editing. Fraction E stays without a quote.
+  92 cells remain: 66 pinned without a quote, 26 unpinned (the 24 splits, `immature NK T cell stage IV, mouse`, tonsil
+  centroblast).
+  **Next step:** the pinned 66 have had both rounds; more search on the same pins is unlikely to pay (batch 7: 1 cell
+  from 16). Either (a) re-pin with other GO processes where review text gives one (e.g. Bm1, whose review sentence
+  says "Bm1 and Bm2 can become activated", PMID 33467204, Haiku: side-by-side list), or (b) phrase-search full texts
+  (G2.16f route) per cell for its own name plus a verb, as for fraction E; (b) is cheap and fits Bm1, Bm5, fraction F.
+  Leave the 24 splits to Dan's call. The batch-6 packers are still worth adding to `biolean/model_calls.py` as
+  `split --bytes`.
+- **G2.7 note from G2.17e batch 7:** the orchestrator (Opus 5.5) answered both recheck calls itself, cached as "opus
+  (orchestrator audit)", and kept both. Worth a second look: Bm4's PMID 8624814 quote infers switching from sterile
+  I-gamma, I-alpha and I-epsilon transcripts ("suggesting that isotype switch is triggered"); PMID 8738916 states it
+  ("in which the isotype switching machinery is activated"). Haiku rejected Bm1's only review quote (PMID 33467204,
+  "Bm1 and Bm2 ... can become activated") as a side-by-side list; a reviewer could accept it, as Bm1 is named.
 - **G2.7 note from G2.17e batch 6:** the orchestrator (Opus 5.5) answered all 8 recheck calls itself, cached as "opus
   (orchestrator audit)": 4 kept, 4 rejected. Rejected: fraction E immature B cell's 4 quotes (PMIDs 42794504, 42991441,
   42488680, 42702918) say "immature B cells", the parent. Worth a second look: Bm3-delta B cell rests on "have
@@ -732,6 +753,12 @@ Any time:
 
 ## Blocked on Dan
 
+- **24 B-cell marker splits no paper names (G2.17e batch 7).** CL splits naive, IgG, unswitched and class-switched
+  memory B cells by CD38, B220 and CD24 (CL:0002101 to CL:0002123, CL:0002051, -53, -55), citing only CL's own redesign
+  paper (PMID 20123131). No paper names them (0 Europe PMC hits for the exact names), so under D9 they can never gain a
+  function: the cells share tops out at 552 of 576 (95.8 percent), still above 90. Options: (a) leave them, the
+  ceiling does not block G2 (recommended); (b) take them out of the 576 as curation artefacts; (c) let a quote on the
+  named parent with the same CD38 state count (an exception to D9). Batch 7 left them unpinned under (a).
 - **May a disease's root step carry the symptoms no step explains? (G3.15c)** Across the 8 small diseases, 336 of
   the 456 checklist symptoms DisMech leaves out have no import route to a step (HPO is_a and anatomy place 120;
   `docs/g3-joins.md`, "G3.15c"): diarrhoea, fatigue, anaemia and short stature in Fabry disease, for example. 21 of
@@ -872,7 +899,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-14 pull request 164, open (G3.15t cited-annotation seeds, Opus 5.5): **HPO or Orphanet cite a paper for
+- 2026-12-14 pull request 165 (G2.17e batch 7, Opus 5.5 with Haiku subagents): **cells share 188 to 189 of 576 (32.6
+  to 32.8 percent; 156 to 157 without mouse evidence); G2 moves with it.** 16 unpinned cells pinned (33 GO processes);
+  Bm4 B cell gains isotype switching (2 human tonsil papers, both kept by Opus); the 15 others found no sound quote in
+  either round (97 extraction calls, 3.6 MB). Called the 24 CD38/B220/CD24 B-cell splits not worth pinning (0 hits by
+  name; their one paper is CL's own); the fraction E phrase search found nothing; no import removes the hand work.
+- 2026-12-14 pull request 164 (G3.15t cited-annotation seeds, Opus 5.5): **HPO or Orphanet cite a paper for
   43 of 74 unjoined alpha-mannosidosis symptoms, 36 of 49 achondroplasia, 99 of 140 Gaucher, 43 of 51 Fabry**, from
   only 45 distinct papers (Orphanet product 4 cites per disorder, not per symptom; HPO's per-pair papers cover 4, 19,
   27 and 5). Seeded 46 alpha-mannosidosis links and 5 achondroplasia links; 9 of achondroplasia's 14 modelled
