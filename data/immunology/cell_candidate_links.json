@@ -3453,6 +3453,443 @@
      "curie": "GO:0006959"
     }
    }
+  },
+  {
+   "id": "CL_0000582-function",
+   "kind": "cell",
+   "agent": "neutrophilic metamyelocyte",
+   "effect": "function",
+   "targets": [
+    "phagocytosis",
+    "respiratory burst",
+    "neutrophil chemotaxis"
+   ],
+   "need": 1,
+   "meaning": "A neutrophil precursor in the granulocytic series, being a cell intermediate in development between a myelocyte and the band form neutrophil. The protein synthesis seen in earlier stages decreases or stops; the nucleus becomes indented where the indentation is smaller than half the distance to the farthest nuclear margin; chromatin becomes coarse and clumped; specific granules predominate while primary granules are rare; and the cytoplasm becomes amphophilic like that of a mature granulocyte. This cell type is integrin alpha-M-positive, CD13-negative, CD15-positive, CD16-positive, CD33-positive, CD24-positive, fMLP receptor-negative and has expression of C/EBP-a, C/EBP-e, PU.1 transcription factor, lactotransferrin, myeloperoxidase and neutrophil gelatinase associated lipocalin. Also called: juvenile neutrophil.",
+   "seed_pmids": [
+    "10618520",
+    "12560239",
+    "15514007"
+   ],
+   "cell": "CL:0000582",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "respiratory burst": {
+     "rel": "RO:0002215",
+     "curie": "GO:0045730"
+    },
+    "neutrophil chemotaxis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0030593"
+    }
+   }
+  },
+  {
+   "id": "CL_0000769-function",
+   "kind": "cell",
+   "agent": "basophilic metamyelocyte",
+   "effect": "function",
+   "targets": [
+    "histamine secretion",
+    "basophil degranulation"
+   ],
+   "need": 1,
+   "meaning": "A basophil precursor in the granulocytic series, being a cell intermediate in development between a basophilic myelocyte and a band form basophil. The nucleus becomes indented where the indentation is smaller than half the distance to the farthest nuclear margin; chromatin becomes coarse and clumped; specific granules predominate while primary granules are rare. Markers are CD11b-positive, CD15-positive, CD16-positive, CD24-positive, CD33-positive, and CD13-positive.",
+   "seed_pmids": [
+    "18466030"
+   ],
+   "cell": "CL:0000769",
+   "objects": {
+    "histamine secretion": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001821"
+    },
+    "basophil degranulation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002561"
+    }
+   }
+  },
+  {
+   "id": "CL_0000773-function",
+   "kind": "cell",
+   "agent": "eosinophilic metamyelocyte",
+   "effect": "function",
+   "targets": [
+    "phagocytosis",
+    "eosinophil degranulation"
+   ],
+   "need": 1,
+   "meaning": "A eosinophil precursor in the granulocytic series, being a cell intermediate in development between a eosinophilic myelocyte and a band form eosinophil. The nucleus becomes indented where the indentation is smaller than half the distance to the farthest nuclear margin; chromatin becomes coarse and clumped; specific granules predominate while primary granules are rare. Markers are integrin alpha-M-positive, fucosyltransferase FUT4-positive, low affinity immunoglobulin gamma Fc region receptor III-positive, CD33-positive, CD24-positive and aminopeptidase N-negative.",
+   "seed_pmids": [
+    "19622087"
+   ],
+   "cell": "CL:0000773",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "eosinophil degranulation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0043308"
+    }
+   }
+  },
+  {
+   "id": "CL_0000953-function",
+   "kind": "cell",
+   "agent": "preBCR-negative large pre-B-II cell",
+   "effect": "function",
+   "targets": [
+    "B cell proliferation",
+    "B cell apoptotic process"
+   ],
+   "need": 1,
+   "meaning": "A pre-BCR-negative large pre-B-II cell is a large pre-B-II cell that is pre-B cell receptor-negative, composed of surrogate light chain protein (SL), which is composed of VpreB and Lambda 5/14.1, in complex with immunoglobulin mu heavy chain (IgHmu), on the cell surface, and lack a DNA rearrangement of immunoglobulin light chain genes.",
+   "seed_pmids": [
+    "9785673"
+   ],
+   "cell": "CL:0000953",
+   "objects": {
+    "B cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042100"
+    },
+    "B cell apoptotic process": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001783"
+    }
+   }
+  },
+  {
+   "id": "CL_0000961-function",
+   "kind": "cell",
+   "agent": "Bm1 B cell",
+   "effect": "function",
+   "targets": [
+    "B cell activation",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A follicular B cell that is IgD-positive, CD23-negative, and CD38-negative. This naive cell type is activated in the extrafollicular areas through interaction with interdigitating dendritic cells and antigen-specific CD4-positive T cells. Also called: Bm1 B lymphocyte; Bm1 B-cell; Bm1 B-lymphocyte.",
+   "seed_pmids": [
+    "11564773",
+    "17992590",
+    "18432934",
+    "19350211",
+    "31681331",
+    "8006591"
+   ],
+   "cell": "CL:0000961",
+   "objects": {
+    "B cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042113"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0000966-function",
+   "kind": "cell",
+   "agent": "Bm4 B cell",
+   "effect": "function",
+   "targets": [
+    "B cell selection",
+    "isotype switching"
+   ],
+   "need": 1,
+   "meaning": "A germinal center B cell that has the phenotype CD77-negative, IgD-negative, and CD38-positive. These cells have undergone somatic mutation of the B cell receptor. Also called: Bm4 B lymphocyte; Bm4 B-cell; Bm4 B-lymphocyte.",
+   "seed_pmids": [
+    "11564773",
+    "18432934",
+    "19350211",
+    "31681331",
+    "8006591"
+   ],
+   "cell": "CL:0000966",
+   "objects": {
+    "B cell selection": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002339"
+    },
+    "isotype switching": {
+     "rel": "RO:0002215",
+     "curie": "GO:0045190"
+    }
+   }
+  },
+  {
+   "id": "CL_0000967-function",
+   "kind": "cell",
+   "agent": "Bm5 B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin production",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A memory B cell arising in the germinal center that is IgD-negative and has undergone somatic mutation of the variable region of the immunoglobulin heavy and light chain genes. Also called: Bm5 B lymphocyte; Bm5 B-cell; Bm5 B-lymphocyte.",
+   "seed_pmids": [
+    "11564773",
+    "18432934",
+    "19350211",
+    "31681331",
+    "8006591"
+   ],
+   "cell": "CL:0000967",
+   "objects": {
+    "immunoglobulin production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002377"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0000997-function",
+   "kind": "cell",
+   "agent": "immature CD8-alpha-negative CD11b-positive dendritic cell",
+   "effect": "function",
+   "targets": [
+    "endocytosis",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "Immature CD8-alpha-negative CD11b-positive dendritic cell is a CD8-alpha-negative CD11b-positive dendritic cell that is CD80-low, CD86-low, and MHCII-low.",
+   "seed_pmids": [
+    "19243617"
+   ],
+   "cell": "CL:0000997",
+   "objects": {
+    "endocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006897"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0001001-function",
+   "kind": "cell",
+   "agent": "immature CD8-alpha-negative CD11b-negative dendritic cell",
+   "effect": "function",
+   "targets": [
+    "endocytosis",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "Immature CD8-alpha-negative CD11b-negative dendritic cell is a CD8-alpha-negative CD11b-negative dendritic cell that is CD80-low, CD86-low, and MHCII-low.",
+   "seed_pmids": [
+    "19243617"
+   ],
+   "cell": "CL:0001001",
+   "objects": {
+    "endocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006897"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0001004-function",
+   "kind": "cell",
+   "agent": "immature CD8-alpha-positive CD11b-negative dendritic cell",
+   "effect": "function",
+   "targets": [
+    "phagocytosis",
+    "antigen processing and presentation of exogenous peptide antigen via MHC class I"
+   ],
+   "need": 1,
+   "meaning": "Immature CD8-alpha-positive CD11b-negative dendritic cell is a CD8-alpha-positive CD11b-negative dendritic cell that is CD80-low, CD86-low, and MHCII-low.",
+   "seed_pmids": [
+    "19243617"
+   ],
+   "cell": "CL:0001004",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "antigen processing and presentation of exogenous peptide antigen via MHC class I": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042590"
+    }
+   }
+  },
+  {
+   "id": "CL_0001015-function",
+   "kind": "cell",
+   "agent": "CD8-alpha-low Langerhans cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "dendritic cell migration"
+   ],
+   "need": 1,
+   "meaning": "CD8-alpha-low Langerhans cell is a Langerhans cell that is CD205-high and is CD8-alpha-low.",
+   "seed_pmids": [
+    "19243617"
+   ],
+   "cell": "CL:0001015",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "dendritic cell migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0036336"
+    }
+   }
+  },
+  {
+   "id": "CL_0001018-function",
+   "kind": "cell",
+   "agent": "immature CD8-alpha-low Langerhans cell",
+   "effect": "function",
+   "targets": [
+    "endocytosis",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "Immature CD8-alpha-low Langerhans cell is a CD8-alpha-low Langerhans cell that is CD80-low, CD86-low, and MHCII-low.",
+   "seed_pmids": [
+    "19243617"
+   ],
+   "cell": "CL:0001018",
+   "objects": {
+    "endocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006897"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0001020-function",
+   "kind": "cell",
+   "agent": "mature CD8-alpha-low Langerhans cell",
+   "effect": "function",
+   "targets": [
+    "positive regulation of T cell activation",
+    "dendritic cell migration"
+   ],
+   "need": 1,
+   "meaning": "Mature CD8-alpha-low Langerhans cell is a CD8-alpha-low Langerhans cell that is CD80-high, CD86-high, MHCII-high and is CD83-positive.",
+   "seed_pmids": [
+    "19243617"
+   ],
+   "cell": "CL:0001020",
+   "objects": {
+    "positive regulation of T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0050870"
+    },
+    "dendritic cell migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0036336"
+    }
+   }
+  },
+  {
+   "id": "CL_0001074-function",
+   "kind": "cell",
+   "agent": "CD34-positive, CD56-positive, CD117-positive common innate lymphoid precursor, human",
+   "effect": "function",
+   "targets": [
+    "cell population proliferation",
+    "interleukin-22 production"
+   ],
+   "need": 1,
+   "meaning": "An innate lymphoid cell precursor in the human with the phenotype CD34-positive, CD56-positive, CD117-positive. This cell type may include precursors to NK cells and ILC3 cells. Also called: CD34-positive, CD56-positive, CD117-positive CILP.",
+   "seed_pmids": [
+    "30193847"
+   ],
+   "cell": "CL:0001074",
+   "objects": {
+    "cell population proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0008283"
+    },
+    "interleukin-22 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032626"
+    }
+   }
+  },
+  {
+   "id": "CL_0002056-function",
+   "kind": "cell",
+   "agent": "fraction F mature B cell",
+   "effect": "function",
+   "targets": [
+    "B cell activation",
+    "immunoglobulin production"
+   ],
+   "need": 1,
+   "meaning": "A mature B cell subset originally defined as having being CD45R-positive, IgM-positive, IgD-positive and CD43-negative. Subsequent research demonstrated being CD21-positive and CD23-negative and CD93 negative.",
+   "seed_pmids": [
+    "17582343",
+    "37442242"
+   ],
+   "cell": "CL:0002056",
+   "objects": {
+    "B cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042113"
+    },
+    "immunoglobulin production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002377"
+    }
+   }
+  },
+  {
+   "id": "CL_0002344-function",
+   "kind": "cell",
+   "agent": "CD56-negative, CD161-positive immature natural killer cell, human",
+   "effect": "function",
+   "targets": [
+    "interleukin-22 production",
+    "cell population proliferation"
+   ],
+   "need": 1,
+   "meaning": "A natural killer cell that is developmentally immature, has the phenotype CD34-negative, CD56-negative, CD117-positive, CD122-positive,and CD161-positive.",
+   "seed_pmids": [
+    "12457618"
+   ],
+   "cell": "CL:0002344",
+   "objects": {
+    "interleukin-22 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032626"
+    },
+    "cell population proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0008283"
+    }
+   }
   }
  ]
 }

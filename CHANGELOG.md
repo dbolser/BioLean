@@ -13,6 +13,27 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   stromal secretome). Shorter runs through an otherwise uncovered step are now written too; Fabry disease gains step
   14 (14 to 15 of 18). `docs/g3-joins.md`, "G3.15o".
 
+## 2026-12-14 (G3.15s: symptom joins on quotes about another disease)
+
+- **11 of the 92 small-disease symptom joins rest only on sentences about a different disease; 9 are
+  alpha-mannosidosis's** (macroglossia, dysostosis multiplex, frontal bossing and others, on the mucopolysaccharidoses,
+  pycnodysostosis, Paget disease and CVID). Adrenoleukodystrophy and Friedreich ataxia lose 1 each; atypical HUS,
+  Fabry, Gaucher, achondroplasia, sickle cell and hemophilia A none. 29 of the 186 quotes on the last link into a
+  joined symptom are about another disease, 41 general, 116 about the disease itself.
+- **Read the sentence, not the paper.** A paper-level rule would also take 3 of atypical HUS's joins (to 76.2
+  percent) on general mechanism sentences. Proposed D5 line for Dan; no join changed. `docs/g3-joins.md`, "G3.15s".
+
+## 2026-12-14 (G3.15t: cited papers for unjoined symptoms)
+
+- **HPO and Orphanet cite a paper for 43 of 74 unjoined alpha-mannosidosis symptoms, 36 of 49 achondroplasia, 99 of
+  140 Gaucher and 43 of 51 Fabry**, but from only 45 distinct papers, mostly whole-disease reviews and GeneReviews.
+  Orphanet product 4 cites papers per disorder, not per symptom (it gives 41, 21, 89 and 39); HPO's per-pair
+  citations cover 4, 19, 27 and 5. Added as seeds to the alpha-mannosidosis (46 links) and achondroplasia (5 links)
+  links files; most are read as abstracts only.
+- **Achondroplasia: 9 of the 14 modelled but unjoined symptoms have no link at all** (macrocephaly, bossing,
+  kyphosis, hyperlordosis, hypermobility, floppy infant, anteverted nares), so G3.15n's rerun cannot reach them.
+  `docs/g3-joins.md`, "G3.15t".
+
 ## 2026-12-14 (G3.15p: alpha-mannosidosis, placed symptoms)
 
 - **Alpha-mannosidosis symptoms 16 to 18 of 92 (lowest share 17.4 to 19.6 percent)** by the G3.15c route, no search:
@@ -71,6 +92,21 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   rhizomelia or the hand signs as results of reduced bone elongation: they name impaired endochondral ossification,
   one step upstream. Step 11 has no DisMech link, so 10 of 11 steps is the ceiling. `docs/g3-joins.md`, "G3.15b:
   achondroplasia".
+## 2026-12-14 (PR 165, G2.17e batch 7: 16 more cells pinned, B-cell splits called, fraction E phrase search)
+
+- **Cells share 188 to 189 of 576 (32.6 to 32.8 percent; 156 to 157 without mouse evidence); G2 moves with it.**
+  Bm4 B cell (germinal-centre centrocyte) gains isotype switching from 2 human tonsil papers (PMIDs 8624814,
+  8738916), Haiku-sound and kept by the Opus recheck.
+- **16 of the 42 unpinned cells pinned (33 GO processes); 15 found nothing.** First round 31 extraction calls
+  (1.1 MB), review round 66 (2.5 MB), all through Haiku subagents on size-packed batches. Metamyelocytes, Bm1, Bm5,
+  fraction F, the mouse DC and Langerhans maturation states and the human NK and ILC precursors appear in papers
+  as gating or staging populations, not as the subject of a sentence about what they do.
+- **The 24 CD38/B220/CD24 B-cell splits are not worth pinning.** Their only paper is CL's own redesign
+  (PMID 20123131) and their exact names have 0 Europe PMC hits, so D9 leaves them unreachable; they cap the cells
+  share at 552 of 576. Put to Dan under "Blocked on Dan".
+- **Fraction E phrase search found no receptor-editing sentence** in 137 open-access full texts.
+- **Rule 4: no import removes the hand work** (CL 0 function axioms, GO-CAM none, ImmPort gating only, IEDB
+  effector cells too broad).
 ## 2026-12-14 (G2.17e batch 6: review round on the 17 statements batch 5 missed)
 
 - **Cells share 185 to 188 of 576 (32.1 to 32.6 percent; 154 to 156 without mouse evidence); G2 moves with it.**

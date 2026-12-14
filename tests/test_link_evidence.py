@@ -207,6 +207,20 @@ def test_kappa() -> None:
     assert le.kappa([]) is None
 
 
+def test_lean_keeps_a_papers_sound_dissent() -> None:
+    """One quote per paper and polarity: a paper's sound refutation stays beside its support (PR 163 review)."""
+    def row(pmid: str, mark: str, quote: str) -> dict[str, str]:
+        return {"link": "X1", "pmid": pmid, "year": "2020", "study_type": "cell", "mark": mark, "sound": "yes",
+                "quote": quote}  # fmt: skip
+
+    rows = [row("111", "refutes", "against"), row("111", "supports", "for"), row("111", "supports", "for again"),
+            row("222", "supports", "other")]  # fmt: skip
+    lean = le.lean_statements([LINK], rows, {"imports": ["BioLean"]}, "marks.tsv")
+    assert lean.count("pmid := 111") == 2 and lean.count("pmid := 222") == 1
+    assert lean.index('note := "for"') < lean.index('note := "against"') < lean.index("pmid := 222")
+    assert "for again" not in lean
+
+
 def test_links_file_is_valid() -> None:
     links, cfg = le.load_links(ROOT / "data/evidence/parkinsons_links.json")
     known = {r["link"] for r in le.read_tsv(ROOT / "data/stress/12/chain/marks.tsv")}

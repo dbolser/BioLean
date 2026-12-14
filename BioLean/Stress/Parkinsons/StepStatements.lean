@@ -19,19 +19,84 @@ def st_mitochondrialDysfunction_dopaminergicNeuronLoss : Statement where
     { pmid := 43140329, year := 2026, kind := .inVitro, polarity := .supports, note := "The multifaceted nature of PD means that the death of dopaminergic neurons can be caused by several other processes, which include mitochondrial dysfunction [7]." }
   ]
 
--- st_pgc1alphaTranscriptionalProgramRepression_mitochondrialDysfunction: no sound quote, no statement.
+def st_pgc1alphaTranscriptionalProgramRepression_mitochondrialDysfunction : Statement where
+  id := "st_pgc1alphaTranscriptionalProgramRepression_mitochondrialDysfunction"
+  text := "pgc-1alpha transcriptional program repression lowers oxidative phosphorylation"
+  claim := .effect pgc1alphaTranscriptionalProgramRepression .neg (.process oxPhos)
+  evidence := [
+    { pmid := 41093942, year := 2025, kind := .mechanistic, polarity := .supports, note := "In PD models, PARIS accumulation due to Parkin deficiency leads to mitochondrial dysfunction and neurodegeneration through the suppression of PPARGC1a, which encodes PGC-1α, a master regulator of mitochondrial biogenesis and metabolism16,21." },
+    { pmid := 42387999, year := 2026, kind := .inVitro, polarity := .supports, note := "PGC-1alpha activation restored mitochondrial respiration and reduced oxidative stress, whereas its deficiency aggravated mitochondrial collapse." },
+    { pmid := 42816183, year := 2026, kind := .inVitro, polarity := .supports, note := "PGC-1α deficiency under diabetic conditions led to TCA cycle intermediate accumulation, which enhanced HIF-1α activity and disrupted mitochondrial metabolism." },
+    { pmid := 43036675, year := 2026, kind := .review, polarity := .supports, note := "This miRNA was found to be significantly elevated in the spinal cord and microglia of SOD1 G93A transgenic mice, negatively regulating PGC-1α expression and leading to mitochondrial dysfunction and cellular metabolic dyshomeostasis." }
+  ]
 
--- st_mapkDysregulation_alphaSynucleinAggregation: no sound quote, no statement.
+def st_mapkDysregulation_alphaSynucleinAggregation : Statement where
+  id := "st_mapkDysregulation_alphaSynucleinAggregation"
+  text := "mapk dysregulation raises alpha-synuclein aggregation"
+  claim := .effect mapkDysregulation .pos (.process inclusionAssembly)
+  evidence := [
+    { pmid := 42320726, year := 2026, kind := .review, polarity := .supports, note := "This review explores the molecular landscape of MAPK signaling, detailing how its dysregulation promotes the accumulation of alpha-synuclein and the activation of microglia." },
+    { pmid := 42378827, year := 2026, kind := .review, polarity := .supports, note := "Importantly, pharmacological inhibition of p38 MAPK pathway can change consistent with altered autophagic degradation and reduce PFF-induced α-syn aggregation, which is exacerbated by the L444P GBA mutation." },
+    { pmid := 42618838, year := 2026, kind := .review, polarity := .supports, note := "Secondly, these pathways directly undermine critical astrocytic homeostatic functions; JNK signaling can promote the internalization and degradation of the glutamate transporter EAAT2/GLT-1, leading to excitotoxic glutamate accumulation, while p38 activation disrupts astrocytic metabolism and antioxidant defense mechanisms, leaving neighboring neurons vulnerable to oxidative damage [105, 106]. Furthermore, emerging evidence implicates these kinases in directly exacerbating the α-syn pathology itself, by impairing astrocytic autophagy-lysosomal pathways, thereby allowing toxic aggregates to accumulate, and potentially by modulating the packaging of α-Syn into exosomes for export, thus facilitating the prion-like spread of pathology to healthy cells [107]." }
+  ]
 
--- st_reactiveAstrogliosis_dopaminergicNeuronLoss: no sound quote, no statement.
+def st_reactiveAstrogliosis_dopaminergicNeuronLoss : Statement where
+  id := "st_reactiveAstrogliosis_dopaminergicNeuronLoss"
+  text := "reactive astrogliosis raises dopaminergic neuron loss"
+  claim := .effect reactiveAstrogliosis .pos (.phenotype nigralNeuronLoss)
+  evidence := [
+    { pmid := 33239064, year := 2020, kind := .review, polarity := .supports, note := "NLY01, a glucagon-like peptide-1 receptor agonist, was protective against dopaminergic neuronal loss and abnormal behavioral function in a sporadic PD mouse model [109]. This neuroprotective effect was attributed to the inhibition of the conversion of astrocytes to the neurotoxic phenotype, which was mediated by microglia [109]." },
+    { pmid := 42445617, year := 2026, kind := .review, polarity := .supports, note := "Mechanistically, the loss of AQP4 impairs astrocytic transforming growth factor-β1 (TGF-β1) secretion, decreases this anti-inflammatory cytokine, and further promotes excessive astrocytosis and microgliosis. This ultimately elevates midbrain pro-inflammatory IL-1β and TNF-α levels, aggravates neuroinflammation, and increases dopaminergic neuron loss.118" },
+    { pmid := 42768228, year := 2026, kind := .review, polarity := .supports, note := "Early compensatory hypertrophy transiently boosts trophic factor and antioxidant output [165–167], but chronic α‑synuclein spread, escalating inflammation, and metabolic burden eventually force a switch to a neurotoxic reactive state in which GDNF, BDNF, and TGF‑β production plummets, Wnt/β‑catenin signaling is disrupted, and pro‑inflammatory mediators are released [164, 166–168]. This loss of trophic support dramatically accelerates nigrostriatal degeneration [169]." },
+    { pmid := 42860897, year := 2026, kind := .review, polarity := .supports, note := "In PD mouse models, NLY01 prevents microglial‐mediated conversion of astrocytes to a neurotoxic phenotype [67]. Blockade of neurotoxic astrocyte conversion protects against dopaminergic neuronal loss and behavioral deficits characteristic of PD [67]." },
+    { pmid := 43054204, year := 2026, kind := .mechanistic, polarity := .supports, note := "Autophagy dysfunction and astrocyte activation are considered important factors contributing to dopaminergic neuron death and the progression of Parkinson's disease." }
+  ]
 
--- st_complementC3C3aRActivationInDepression_depression: no sound quote, no statement.
+def st_complementC3C3aRActivationInDepression_depression : Statement where
+  id := "st_complementC3C3aRActivationInDepression_depression"
+  text := "complement c3-c3ar activation in depression raises depression"
+  claim := .effect complementC3C3aRActivationInDepression .pos (.phenotype depression)
+  evidence := [
+    { pmid := 41942771, year := 2026, kind := .mechanistic, polarity := .supports, note := "Genetic ablation of C3 ameliorated chronic social defeat stress (CSDS)-induced increases in NAc BBB permeability and depressive-like behavior, and this amelioration was reversed upon re-expression of hepatic C3." },
+    { pmid := 42263400, year := 2026, kind := .review, polarity := .supports, note := "DPD exhibits distinct sex-specific immune signatures, with convergent complement pathway activation driving microglial synaptic pruning and depressive symptoms." },
+    { pmid := 42558706, year := 2026, kind := .mechanistic, polarity := .supports, note := "Our study reveals that maternal stress increases susceptibility to adolescent social isolation in male-but not female-offspring, manifested as increased anxiety- and depressive-like behaviors. This vulnerability is mediated by the priming of hippocampal dentate gyrus microglia through the complement C3-C3aR signaling pathway, which promotes the aberrant phagocytosis of excitatory synapses and reduces glutamatergic neuronal activity." },
+    { pmid := 43005581, year := 2026, kind := .mechanistic, polarity := .supports, note := "This results in an increased co-localization of complement C3 with synaptic structures within microglia. This promotes excessive engulfment of excitatory synapses by microglia, leading to synaptic dysfunction and reduced cortical functional connectivity in adulthood, thereby inducing depressive-like behaviors in mice (50)." }
+  ]
 
--- st_serotonergicRapheNeuronLoss_anxiety: no sound quote, no statement.
+def st_serotonergicRapheNeuronLoss_anxiety : Statement where
+  id := "st_serotonergicRapheNeuronLoss_anxiety"
+  text := "serotonergic raphe neuron loss raises anxiety"
+  claim := .effect serotonergicRapheNeuronLoss .pos (.phenotype anxiety)
+  evidence := [
+    { pmid := 27538418, year := 2016, kind := .observational, polarity := .supports, note := "Regression analyses also revealed that the severity of apathy was moreover mainly related to specific serotonergic lesions within the right-sided anterior caudate nucleus and the orbitofrontal cortex, while the degree of both depression and anxiety was primarily linked to serotonergic disruption within the bilateral subgenual parts and/or the right dorsal part of the anterior cingulate cortex, without prominent role of the dopaminergic degeneration in the pathogenesis of these three non-motor signs. Altogether, these findings highlight a prominent role of the serotonergic degeneration in the expression of the neuropsychiatric symptoms occurring at the onset of Parkinson's disease." },
+    { pmid := 41601546, year := 2025, kind := .observational, polarity := .supports, note := "Notably, depression and anxiety frequently coexist in Parkinson’s disease patients, with comorbidity rates as high as 14–50% (Landau et al., 2016; Dissanayaka et al., 2010), attributing to the same neurobiological substrate of serotonergic degeneration (Nuti et al., 2004)." },
+    { pmid := 41752351, year := 2026, kind := .review, polarity := .supports, note := "PD is characterized by degeneration of dopaminergic neurons in the substantia nigra, but mood disorders in PD are also linked to degeneration in the mesocorticolimbic dopaminergic pathway, as well as serotonergic neurons in the raphe nuclei and noradrenergic neurons in the locus coeruleus. These changes disrupt mood regulation and contribute to depression and anxiety." },
+    { pmid := 41922490, year := 2026, kind := .review, polarity := .supports, note := "Brainstem serotonin and norepinephrine producing nuclei (dorsal raphe nucleus and locus coeruleus, respectively) are vulnerable to cell loss, tau deposition and α-synuclein pathology early in normal aging, AD and PD [59, 60, 61] This early involvement of brainstem nuclei is thought to contribute to the high prevalence of depression, anxiety, and sleep disturbance, preceding cognitive decline and motor symptom onset [61–65]." },
+    { pmid := 42348768, year := 2026, kind := .observational, polarity := .supports, note := "A number of studies have demonstrated that alterations in raphe nuclei are associated with the pathogenesis of depression and anxiety in PD patients." }
+  ]
 
--- st_posteriorCorticalAndLimbicAtrophy_hallucinations: no sound quote, no statement.
+def st_posteriorCorticalAndLimbicAtrophy_hallucinations : Statement where
+  id := "st_posteriorCorticalAndLimbicAtrophy_hallucinations"
+  text := "posterior cortical and limbic atrophy raises hallucinations"
+  claim := .effect posteriorCorticalAndLimbicAtrophy .pos (.phenotype hallucinations)
+  evidence := [
+    { pmid := 41822613, year := 2026, kind := .observational, polarity := .supports, note := "Previous studies have reported atrophy of the cuneus, lingual gyrus, fusiform gyrus, medial occipital cortex, and inferior parietal lobule in patients with PD who experienced visual hallucinations, suggesting that impairment of the visual information processing network connecting these regions contributes to the development of these hallucinations [6]." },
+    { pmid := 42719585, year := 2026, kind := .observational, polarity := .supports, note := "Atrophy in visual association areas, widely reported in the literature on LBD,68,70 is consistent with the hypothesis that structural damage to these regions may represent a predisposing trait leading to their hyperexcitability67,68,71 in line with the deafferentation-hyperexcitability model of VH,5 and potentially defining the content of the conscious percepts that emerge as hallucinations." }
+  ]
 
--- st_lrrk2GTPaseDomainDysregulation_autophagyLysosomePathwayDysfunction: no sound quote, no statement.
+def st_lrrk2GTPaseDomainDysregulation_autophagyLysosomePathwayDysfunction : Statement where
+  id := "st_lrrk2GTPaseDomainDysregulation_autophagyLysosomePathwayDysfunction"
+  text := "lrrk2 gtpase domain dysregulation lowers autophagy"
+  claim := .effect lrrk2GTPaseDomainDysregulation .neg (.process autophagy)
+  evidence := [
+    { pmid := 19640926, year := 2009, kind := .inVitro, polarity := .supports, note := "Expression of the common R1441C mutation from a genomic DNA construct caused impaired autophagic balance evident by the accumulation of MVBs and large AVs containing incompletely degraded material and increased levels of p62." },
+    { pmid := 21494637, year := 2011, kind := .inVitro, polarity := .supports, note := "At least in vitro, alterations in autophagy have been reported to modulate G2019S LRRK2-induced neurite shortening and the expression of R1441G LRRK2 leads to the accumulation of autophagic vacuoles and multivesicular bodies [23], [46]." },
+    { pmid := 36810524, year := 2023, kind := .review, polarity := .supports, note := "The most common variations of this mutation are G2019S, R1441C, R1441G, and R1441H, which can cause DA neurons to die and degenerate by interfering with a variety of physiological processes, including vesicle transport, cytoskeletal function, protein synthesis, and the lysosomal system." },
+    { pmid := 40440058, year := 2025, kind := .inVitro, polarity := .supports, note := "Basal mitophagy is also decreased in LRRK2 R1441C rat primary cortical neurons and R1441C LRRK2 PD iPSC-derived DA neurons [91]." },
+    { pmid := 40440058, year := 2025, kind := .inVitro, polarity := .refutes, note := "However, basal mitophagy was unchanged in R1441C iPSC-derived cortical neurons [91]." },
+    { pmid := 42958598, year := 2026, kind := .review, polarity := .supports, note := "In PD, the LRRK2-R1441C mutation disrupts the LRRK2–ATP6V1A interaction, causing V-ATPase mislocalization, elevated lysosomal pH, and impaired autophagosome-lysosome fusion [202]." },
+    { pmid := 43004376, year := 2026, kind := .review, polarity := .supports, note := "Both hyperactivation (R1441G, G2019S) and loss-of-function impair autophagic flux." }
+  ]
 
 def st_gutMicrobiomeDysbiosis_intestinalInflammationAndBarrierDysfunction : Statement where
   id := "st_gutMicrobiomeDysbiosis_intestinalInflammationAndBarrierDysfunction"
@@ -43,7 +108,18 @@ def st_gutMicrobiomeDysbiosis_intestinalInflammationAndBarrierDysfunction : Stat
     { pmid := 42943623, year := 2026, kind := .review, polarity := .supports, note := "Microbial imbalance can increase intestinal epithelial permeability, facilitating the translocation of bacterial products such as lipopolysaccharide (LPS) into the circulation, which in turn activates peripheral immune cells, including hepatic Kupffer cells, to release pro-inflammatory cytokines such as interleukin-1β (IL-1β), tumor necrosis factor-α (TNF-α), and IL-6 [35,36]." }
   ]
 
--- st_intestinalTightJunctionProteinLoss_intestinalInflammationAndBarrierDysfunction: no sound quote, no statement.
+def st_intestinalTightJunctionProteinLoss_intestinalInflammationAndBarrierDysfunction : Statement where
+  id := "st_intestinalTightJunctionProteinLoss_intestinalInflammationAndBarrierDysfunction"
+  text := "tight junction organization lowers intestinal inflammation and barrier dysfunction"
+  claim := .effect intestinalTightJunctionProteinLoss .neg (.phenotype intestinalInflammationAndBarrierDysfunction)
+  evidence := [
+    { pmid := 42281745, year := 2026, kind := .review, polarity := .supports, note := "Paracellular permeability is altered by disruption of the tight junction (TJ)–dependent pore, leak, and unrestricted pathways, whereas transcellular permeability is enhanced through increased endocytosis and transcytosis of luminal antigens and macromolecules [10, 11]. As barrier dysfunction progresses, microbial products such as LPS can enter the circulation, thereby promoting local and systemic inflammation [12]." },
+    { pmid := 42281745, year := 2026, kind := .mechanistic, polarity := .refutes, note := "However, occludin knockout cells can develop morphologically normal TJs [30], and occludin knockout mice show no defects in intestinal barrier function [31]." },
+    { pmid := 42865601, year := 2026, kind := .review, polarity := .supports, note := "Abnormal tight junction structure is an important molecular basis of intestinal barrier dysfunction in UC (39)." },
+    { pmid := 42992095, year := 2026, kind := .review, polarity := .supports, note := "Chronic stress, by elevating CRF levels, downregulates NR3C1, leading to decreased expression of tight junction proteins like claudin-1 and occludin while increasing claudin-2, thus enhancing intestinal permeability." },
+    { pmid := 43092515, year := 2026, kind := .inVitro, polarity := .supports, note := "Together, these findings demonstrate that B. acidifaciens secretes serine proteases that contribute to epithelial barrier dysfunction by impairing tight junction integrity." },
+    { pmid := 43151118, year := 2026, kind := .mechanistic, polarity := .supports, note := "Disruption of the mucus layer, loss of tight junction integrity, and excessive epithelial cell turnover collectively compromise the barrier, facilitating translocation of luminal antigens and exacerbating mucosal inflammation (5)." }
+  ]
 
 def st_intestinalInflammationAndBarrierDysfunction_entericAlphaSynucleinSeeding : Statement where
   id := "st_intestinalInflammationAndBarrierDysfunction_entericAlphaSynucleinSeeding"
@@ -68,11 +144,46 @@ def st_entericAlphaSynucleinSeeding_constipation : Statement where
     { pmid := 43030098, year := 2026, kind := .review, polarity := .supports, note := "In PD, constipation is believed to result from a multifactorial process that includes α-synuclein-related pathology within the enteric nervous system, autonomic dysfunction, impaired colonic motility, and alterations in the gut microbiota [52]." }
   ]
 
--- st_vagalBrainstemAlphaSynucleinPropagation_alphaSynucleinAggregation: no sound quote, no statement.
+def st_vagalBrainstemAlphaSynucleinPropagation_alphaSynucleinAggregation : Statement where
+  id := "st_vagalBrainstemAlphaSynucleinPropagation_alphaSynucleinAggregation"
+  text := "vagal-brainstem alpha-synuclein propagation raises alpha-synuclein aggregation"
+  claim := .effect vagalBrainstemAlphaSynucleinPropagation .pos (.process inclusionAssembly)
+  evidence := [
+    { pmid := 31255487, year := 2019, kind := .mechanistic, polarity := .supports, note := "Truncal vagotomy and α-syn deficiency prevented the gut-to-brain spread of α-synucleinopathy and associated neurodegeneration and behavioral deficits." },
+    { pmid := 39241780, year := 2024, kind := .mechanistic, polarity := .supports, note := "Gut pathology was initially observed, and α-Syn or Tau pathology was subsequently propagated into the DMV or NTS and then to other brain regions." },
+    { pmid := 40974538, year := 2026, kind := .mechanistic, polarity := .supports, note := "Vagal afferent degeneration reduces α-Syn accumulation in the dorsal motor nucleus of the vagus and SN while improving motor impairments, highlighting their role in α-Syn transmission and PD pathogenesis." },
+    { pmid := 42921324, year := 2026, kind := .mechanistic, polarity := .supports, note := "Aggregation was not observed in the dorsal motor nucleus of the vagus when vagotomy was performed prior to injecting preformed fibrils." },
+    { pmid := 42940062, year := 2026, kind := .review, polarity := .supports, note := "Furthermore, DSV-induced impairment of the intestinal barrier, or “leaky gut,” allows α-syn aggregates and bacterial products to enter the systemic circulation or the vagal pathway, where they may eventually seed further aggregation in the brain and trigger a vicious circle of neuroinflammation [5,50]." }
+  ]
 
--- st_centralAlphaSynucleinInitiation_alphaSynucleinAggregation: no sound quote, no statement.
+def st_centralAlphaSynucleinInitiation_alphaSynucleinAggregation : Statement where
+  id := "st_centralAlphaSynucleinInitiation_alphaSynucleinAggregation"
+  text := "central alpha-synuclein initiation raises alpha-synuclein aggregation"
+  claim := .effect centralAlphaSynucleinInitiation .pos (.process inclusionAssembly)
+  evidence := [
+    { pmid := 22508839, year := 2012, kind := .mechanistic, polarity := .supports, note := "We show here that in young asymptomatic α-Syn transgenic (Tg) mice, intracerebral injections of brain homogenates derived from older Tg mice exhibiting α-Syn pathology accelerate both the formation of intracellular LB/LN-like inclusions and the onset of neurological symptoms in recipient animals. Pathological α-Syn propagated along major central nervous system (CNS) pathways to regions far beyond injection sites and reduced survival with a highly reproducible interval from injection to death in inoculated animals." },
+    { pmid := 23161999, year := 2012, kind := .mechanistic, polarity := .supports, note := "Here, we found that in wild-type nontransgenic mice, a single intrastriatal inoculation of synthetic α-Syn fibrils led to the cell-to-cell transmission of pathologic α-Syn and Parkinson's-like Lewy pathology in anatomically interconnected regions." },
+    { pmid := 24108358, year := 2013, kind := .mechanistic, polarity := .supports, note := "In addition, Lewy bodies and Lewy neurites have been shown to spread from the brain of patients developing Parkinson’s disease to grafted neuronal cells2122 and the intracerebral injection of brain homogenates within the brain of recipient animals has been shown to lead to insoluble α-syn deposits in the CNS and motor symptoms including bradykinesia and rigidity2324." },
+    { pmid := 41750582, year := 2026, kind := .review, polarity := .supports, note := "The spread of misfolded αSyn to other regions of the nervous system would occur over time following a mechanism similar to that of prions, by which pathological conformers of αSyn act as self-propagating templates that induce misfolding, aggregation, and fibrillation of native, soluble αSyn in recipient neurons, leading to progressive amplification of toxic species and anatomically ordered propagation along vulnerable neuronal networks." },
+    { pmid := 42459575, year := 2026, kind := .review, polarity := .supports, note := "Furthermore, in vivo studies have shown that inoculating seeding-competent alpha-synuclein fibrils into the brain accelerates the spread of pathology and neuronal death.22,23" },
+    { pmid := 42817633, year := 2026, kind := .review, polarity := .supports, note := "In one study, injection of α-synuclein preformed fibrils into mice with already abundant amyloid-β plaques accelerated local synuclein pathology and spread throughout the brain, also inducing hyperphosphorylated tau [32]." },
+    { pmid := 43050164, year := 2027, kind := .mechanistic, polarity := .supports, note := "Here, we describe a protocol for generating a nonhuman primate model of αS propagation by intracerebral injection of synthetic αS preformed fibrils (PFFs) into the common marmose (Callithrix jacchus). This protocol allows phosphorylated αS pathology and its propagation to be detected at 3 months post-injection, providing a valuable nonhuman primate model for studying synucleinopathies." }
+  ]
 
--- st_nigralCellularSenescence_neuroinflammation: no sound quote, no statement.
+def st_nigralCellularSenescence_neuroinflammation : Statement where
+  id := "st_nigralCellularSenescence_neuroinflammation"
+  text := "nigral cellular senescence raises neuroinflammation"
+  claim := .effect nigralCellularSenescence .pos (.process neuroinflammation)
+  evidence := [
+    { pmid := 40584008, year := 2025, kind := .review, polarity := .supports, note := "Senescent cells accumulate with age in the brain, secreting pro-inflammatory factors that promote neuroinflammation, which has been linked to disorders like Alzheimer's and Parkinson's." },
+    { pmid := 41591255, year := 2026, kind := .review, polarity := .supports, note := "Senescent astrocytes release a senescence‐associated secretory phenotype enriched in pro‐inflammatory mediators such as TNF, IL‐6, and IL‐1β, amplifying neuroinflammation and disrupting glial–neuronal communication." },
+    { pmid := 42072300, year := 2026, kind := .review, polarity := .supports, note := "In PD, senescence predominantly affects dopaminergic neurons and astrocytes within the substantia nigra, where it facilitates α-synuclein aggregation and propagation, exacerbates oxidative stress, and amplifies neuroinflammatory cascades that drive progressive dopaminergic cell loss [80,81]." },
+    { pmid := 42609608, year := 2026, kind := .review, polarity := .supports, note := "Senescent cells accumulate in multiple brain cell populations and secrete the senescence-associated secretory phenotype (SASP), promoting chronic neuroinflammation, mitochondrial dysfunction, blood-brain barrier disruption, and progressive neuronal damage." },
+    { pmid := 42639431, year := 2026, kind := .review, polarity := .supports, note := "In this review, we will discuss evidence that cellular senescence in TBI, where damaged cells enter a state of permanent cell-cycle arrest and release pro-inflammatory factors, is a component of the secondary injury cascade, which contributes to both chronic neuroinflammation and long-term neurodegeneration after TBI." },
+    { pmid := 43009540, year := 2026, kind := .review, polarity := .supports, note := "These differences are important for understanding how the senescence-driven SASP contributes to chronic neuroinflammation in ageing brains." },
+    { pmid := 43090433, year := 2026, kind := .review, polarity := .supports, note := "Through SASP signaling and other paracrine mechanisms, senescent neural and vascular cells promote chronic neuroinflammation, impair neuronal metabolic support, alter extracellular matrix composition, and increase the vulnerability of neighboring cells." },
+    { pmid := 43136623, year := 2026, kind := .inVitro, polarity := .supports, note := "Cellular senescence is increasingly recognized as a key driver of neuroinflammation and neurodegeneration in Alzheimer's disease (AD)." }
+  ]
 
 def st_oxidativeStress_dopaminergicNeuronLoss : Statement where
   id := "st_oxidativeStress_dopaminergicNeuronLoss"
@@ -86,7 +197,20 @@ def st_oxidativeStress_dopaminergicNeuronLoss : Statement where
     { pmid := 37373023, year := 2023, kind := .mechanistic, polarity := .supports, note := "The persistent and prolonged activation of proinflammatory cytokines and excessive generation of free oxygen radicals by the microglia and astrocytes results in oxidative stress and neuroinflammation, the key pathogenic events that lead to the loss of dopaminergic neurons and the progression of symptoms of PD [9,10]." }
   ]
 
--- st_calciumDysregulation_dopaminergicNeuronLoss: no sound quote, no statement.
+def st_calciumDysregulation_dopaminergicNeuronLoss : Statement where
+  id := "st_calciumDysregulation_dopaminergicNeuronLoss"
+  text := "calcium dysregulation raises dopaminergic neuron loss"
+  claim := .effect calciumDysregulation .pos (.phenotype nigralNeuronLoss)
+  evidence := [
+    { pmid := 24503004, year := 2014, kind := .review, polarity := .supports, note := "However, in juvenile neurons this activity is maintained by sodium channels and a reversion to juvenile forms of activity can be induced in adult neurons by blockage of the calcium channels by Isradipine. Interestingly, this reversion also protects the SN neurons against treatment with the mitochondrial toxin rotenone, known to cause specific SN neuronal loss and PD-like symptoms in model systems (Chan et al., 2007)." },
+    { pmid := 41507136, year := 2026, kind := .mechanistic, polarity := .supports, note := "For instance, pacemaking activity in DA neurons leads to sustained Ca2+ influx through CaV1.3, an L-type voltage-dependent Ca2+ channel, which renders neurons vulnerable to stress [4]. Blocking CaV1.3 by isradipine, a dihydropyridine blocker approved for hypertension treatment, had a protective effect in animal models of PD, although it failed in a clinical trial [5]." },
+    { pmid := 41791389, year := 2026, kind := .inVitro, polarity := .supports, note := "Ca v 1.3 inhibitors including isradipine and cp-PYT significantly reduced apoptosis and improved mDAN survival in both interferon gamma (IFN-γ)- and tumor necrosis factor alpha (TNF-α)-induced inflammatory models, as well as in the 6-OHDA-induced toxic model in vitro." },
+    { pmid := 42109848, year := 2026, kind := .mechanistic, polarity := .supports, note := "Genetic and pharmacological inhibition of store-operated calcium entry (SOCE) via the Orai channel, as well as blockade of ryanodine receptors, improved stress-induced phenotypes, restored calcium balance, and preserved DAergic neuron integrity." },
+    { pmid := 42449370, year := 2026, kind := .review, polarity := .supports, note := "Detailed anatomical and physiological studies show that these neurons possess remarkably broad axonal arborizations, maintain autonomous pacemaking driven by L-type calcium channels, and exhibit constant oxidative phosphorylation demand [26]. This combination produces chronic mitochondrial and calcium stress, rendering nigral neurons uniquely vulnerable within the broader connectome." },
+    { pmid := 42491041, year := 2026, kind := .review, polarity := .supports, note := "Furthermore, the pacemaking activity of SNc dopaminergic neurons, especially those in the ventral tier, is accompanied by calcium influx through L-type calcium channels CaV1.3, which increases intracellular calcium concentration and may exacerbate the cell death process (Verma and Ravindranath, 2019)." },
+    { pmid := 43017371, year := 2026, kind := .review, polarity := .supports, note := "A recent study by Rademacher et al further confirmed that chronically elevated calcium levels cause a sustained state of overactivity of DA neurons that resulted in prolonged increases in locomotor activity and preferential degeneration of SNc projections[7]." },
+    { pmid := 43023247, year := 2027, kind := .review, polarity := .supports, note := "PINK1 deficiency dysregulates IP3R-mediated Ca2+ release, leading to mitochondrial calcium overload, opening of the mitochondrial permeability transition pore and activation of apoptotic signaling. Collectively, these alterations exacerbate cellular stress and sensitize dopaminergic neurons to degeneration." }
+  ]
 
 def st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction : Statement where
   id := "st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction"
@@ -97,7 +221,15 @@ def st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction : Statemen
     { pmid := 43111542, year := 2026, kind := .inVitro, polarity := .supports, note := "Evidence from other systems shows that sustained ER stress can elevate lysosomal pH by downregulating V-ATPase assembly factors, and IRE1–TRAF2 signaling under prolonged stress has been shown to inhibit autophagic flux and significantly reduce lysosomal cathepsin activity [17, 18]." }
   ]
 
--- st_synapticDysfunction_dopaminergicNeuronLoss: no sound quote, no statement.
+def st_synapticDysfunction_dopaminergicNeuronLoss : Statement where
+  id := "st_synapticDysfunction_dopaminergicNeuronLoss"
+  text := "synaptic vesicle cycle lowers dopaminergic neuron loss"
+  claim := .effect synapticVesicleCycle .neg (.phenotype nigralNeuronLoss)
+  evidence := [
+    { pmid := 38595283, year := 2024, kind := .review, polarity := .supports, note := "This suggests that impaired synaptic vesicle recycling might represent an early feature of Parkinson's disease, followed by axonal degeneration and the eventual loss of dopamine cell bodies in the midbrain via a 'dying back' mechanism." },
+    { pmid := 41148193, year := 2025, kind := .review, polarity := .supports, note := "Thus, dysfunctional LRRK2-mediated synaptic disturbance may trigger a cascade of events that leads to dopaminergic neurodegeneration through multiple, non-mutually exclusive mechanisms." },
+    { pmid := 41935042, year := 2026, kind := .review, polarity := .supports, note := "Mechanistic studies across cellular and animal models demonstrate that loss of auxilin impairs synaptic vesicle endocytosis, disrupts endolysosomal trafficking and autophagy, alters lipid homeostasis, and leads to dopaminergic neuron degeneration, while emerging glial data hint at oligodendrocyte contributions to disease pathogenesis." }
+  ]
 
 def st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss : Statement where
   id := "st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss"
@@ -119,9 +251,25 @@ def st_bloodBrainBarrierDysfunction_neuroinflammation : Statement where
     { pmid := 42873088, year := 2026, kind := .mechanistic, polarity := .supports, note := "Neuroinflammation drives BBB disruption—degrading tight junction proteins, impairing endothelial function, and increasing vascular permeability. This, in turn, facilitates the infiltration of peripheral toxins and immune cells into the brain, further aggravating neuroinflammation and neuronal damage and ultimately forming a “neuroinflammation‐BBB breakdown‐seizure” vicious cycle." }
   ]
 
--- st_pp2aPhosphataseActivationFailure_striatalDopamineDeficiency: no sound quote, no statement.
+def st_pp2aPhosphataseActivationFailure_striatalDopamineDeficiency : Statement where
+  id := "st_pp2aPhosphataseActivationFailure_striatalDopamineDeficiency"
+  text := "protein serine/threonine phosphatase activity raises striatal dopaminergic transmission"
+  claim := .effect pp2aPhosphataseActivationFailure .pos (.process striatalDopamine)
+  evidence := [
+    { pmid := 36073231, year := 2023, kind := .mechanistic, polarity := .supports, note := "PTPA orthologue knock-down in Drosophila neurons induced a significant impairment of locomotion in the climbing test. This defect was age-dependent and fully reversed by L-DOPA treatment." },
+    { pmid := 40057928, year := 2025, kind := .mechanistic, polarity := .supports, note := "The combination of BBR and CAF significantly elevated PP2A levels, resulting in marked reduction of α-syn accumulation as well as motor deficits in ROT-induced mice." },
+    { pmid := 41784673, year := 2026, kind := .review, polarity := .refutes, note := "This data suggests that PKA and PP2A are key proteins in maintaining dopamine homeostasis, while PKCδ indirectly contributes to methamphetamine-induced decreases in dopamine levels and tyrosine hydroxylase phosphorylation by lowering PKA activity and increasing PP2A activity [97–100]." }
+  ]
 
--- st_pharyngealPeripheralNerveAlphaSynucleinPathology_dysphagia: no sound quote, no statement.
+def st_pharyngealPeripheralNerveAlphaSynucleinPathology_dysphagia : Statement where
+  id := "st_pharyngealPeripheralNerveAlphaSynucleinPathology_dysphagia"
+  text := "pharyngeal peripheral nerve alpha-synuclein pathology raises dysphagia"
+  claim := .effect pharyngealPeripheralNerveAlphaSynucleinPathology .pos (.phenotype dysphagia)
+  evidence := [
+    { pmid := 23334595, year := 2013, kind := .observational, polarity := .supports, note := "Notably, PD patients who have had dysphagia had a higher density of α-synuclein aggregates in the pharyngeal nerves than those without dysphagia. These findings indicate that motor involvement of the pharynx in PD is one of the factors leading to oropharyngeal dysphagia commonly seen in PD patients." },
+    { pmid := 41002778, year := 2025, kind := .review, polarity := .supports, note := "In addition, post-mortem studies have shown alpha-synuclein also deposits in pharyngeal nerves and muscles, also indicating a peripheral component in PD dysphagia [46,47]." },
+    { pmid := 40847092, year := 2026, kind := .observational, polarity := .supports, note := "Notably, PD patients with dysphagia had higher density of PAS lesions in the pharyngeal nerves as compared with those without dysphagia. These findings suggest that PAS pathology in the PNS controlling the upper aerodigestive tract contributes, at least in part, to SSV disorders in PD." }
+  ]
 
 -- st_pontineTegmentalAlphaSynucleinPathology_lossOfDescendingDriveToInhibitoryPremotorNeurons: no sound quote, no statement.
 
