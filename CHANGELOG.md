@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-14 (G3.15p: alpha-mannosidosis, placed symptoms)
+
+- **Alpha-mannosidosis symptoms 16 to 18 of 92 (lowest share 17.4 to 19.6 percent)** by the G3.15c route, no search:
+  16 placed links, 10 read against 23 papers the earlier search had quoted. Frontal bossing and thoracolumbar kyphosis
+  join from the skeletal step; all 5 kept quotes come from other skeletal diseases (pycnodysostosis, achondroplasia,
+  the mucopolysaccharidoses), which the meaning allows.
+- **Haiku again too strict as checker:** 2 of 8 quotes sound against Opus's 5; it would have joined 1 of the 2
+  symptoms. The neurological placements found papers naming the sign but no sentence saying what causes it.
+  `docs/g3-joins.md`, "G3.15p".
+
 ## 2026-12-14 (G1.13r, p: textbook actin, the somatic motor neurone)
 
 - **G1 97.7 to 98.0 percent (294 to 295 of 301): 3.6.2.1-1 is whole again.** Its F1 now gives the somatic case
