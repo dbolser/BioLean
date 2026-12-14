@@ -1,5 +1,5 @@
 {
- "_about": "The 38 DisMech links of achondroplasia (BioLean/Lib/Diseases/Achondroplasia.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 4 hand links (`hand`), which DisMech lacks.",
+ "_about": "The 38 DisMech links of achondroplasia (BioLean/Lib/Diseases/Achondroplasia.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 12 hand links (`hand`), which DisMech lacks.",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -696,6 +696,184 @@
     "name": "st_impairedEndochondralOssificationAndChondrodysplasia_brachydactyly",
     "text": "impaired endochondral ossification and chondrodysplasia raises brachydactyly",
     "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_brachydactyly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__macrocephaly",
+   "hand": true,
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Macrocephaly",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to macrocephaly (a large head, including relative macrocephaly). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [
+    "10587515",
+    "42232456",
+    "42306228",
+    "42558209",
+    "16411219",
+    "20301331",
+    "29185944",
+    "30606190",
+    "31497119",
+    "31727132"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_macrocephaly",
+    "text": "impaired endochondral ossification and chondrodysplasia raises macrocephaly",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_macrocephaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__frontalBossing",
+   "hand": true,
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Frontal bossing",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to frontal bossing (a prominent forehead). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [
+    "42306228",
+    "42028063",
+    "16411219",
+    "20301331",
+    "29185944",
+    "30606190",
+    "31497119",
+    "31727132"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_frontalBossing",
+    "text": "impaired endochondral ossification and chondrodysplasia raises frontal bossing",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_frontalBossing)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__parietalBossing",
+   "hand": true,
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Parietal bossing",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to parietal bossing (prominent parietal bones). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [
+    "20301331",
+    "29185944",
+    "30606190",
+    "31497119",
+    "31727132"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_parietalBossing",
+    "text": "impaired endochondral ossification and chondrodysplasia raises parietal bossing",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_parietalBossing)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__thoracolumbarKyphosis",
+   "hand": true,
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Thoracolumbar kyphosis",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to thoracolumbar kyphosis (a forward curve or gibbus at the thoracolumbar junction). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [
+    "41783511",
+    "40900855",
+    "20301331",
+    "29185944",
+    "30606190",
+    "31497119",
+    "31727132"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_thoracolumbarKyphosis",
+    "text": "impaired endochondral ossification and chondrodysplasia raises thoracolumbar kyphosis",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_thoracolumbarKyphosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__lumbarHyperlordosis",
+   "hand": true,
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Lumbar hyperlordosis",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to lumbar hyperlordosis (an exaggerated lumbar lordosis). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [
+    "30606190",
+    "40900855",
+    "20301331",
+    "29185944",
+    "31497119",
+    "31727132"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_lumbarHyperlordosis",
+    "text": "impaired endochondral ossification and chondrodysplasia raises lumbar hyperlordosis",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_lumbarHyperlordosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cranialBaseAndVertebralSynchondrosisDysplasia__antevertedNares",
+   "hand": true,
+   "agent": "Cranial-base and vertebral synchondrosis dysplasia",
+   "effect": "raises",
+   "target": "Anteverted nares",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to anteverted nares (upturned nostrils). \"Cranial-base and vertebral synchondrosis dysplasia\" is one DisMech step with two parts; a quote names it if it names either part (abnormal or premature closure of skull-base synchondroses such as the spheno-occipital or intra-occipital ones, or abnormal growth of the cranial base, or of the vertebral (neurocentral) synchondroses or vertebral bodies and pedicles). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [
+    "42232456",
+    "42170411",
+    "20301331",
+    "29185944",
+    "30606190",
+    "31497119",
+    "31727132"
+   ],
+   "lean": {
+    "name": "st_cranialBaseAndVertebralSynchondrosisDysplasia_antevertedNares",
+    "text": "cranial-base and vertebral synchondrosis dysplasia raises anteverted nares",
+    "claim": ".effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype p_antevertedNares)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cranialBaseAndVertebralSynchondrosisDysplasia__floppyInfant",
+   "hand": true,
+   "agent": "Cranial-base and vertebral synchondrosis dysplasia",
+   "effect": "raises",
+   "target": "Floppy infant",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to a floppy infant (hypotonia in infancy). \"Cranial-base and vertebral synchondrosis dysplasia\" is one DisMech step with two parts; a quote names it if it names either part (abnormal or premature closure of skull-base synchondroses such as the spheno-occipital or intra-occipital ones, or abnormal growth of the cranial base, or of the vertebral (neurocentral) synchondroses or vertebral bodies and pedicles). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [
+    "30606190",
+    "42651392",
+    "20301331",
+    "29185944",
+    "31497119",
+    "31727132"
+   ],
+   "lean": {
+    "name": "st_cranialBaseAndVertebralSynchondrosisDysplasia_floppyInfant",
+    "text": "cranial-base and vertebral synchondrosis dysplasia raises floppy infant",
+    "claim": ".effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype p_floppyInfant)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__antevertedNares",
+   "hand": true,
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Anteverted nares",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to anteverted nares (upturned nostrils, a short upturned nose). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [
+    "41340868"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_antevertedNares",
+    "text": "impaired endochondral ossification and chondrodysplasia raises anteverted nares",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_antevertedNares)"
    },
    "need": 1
   }

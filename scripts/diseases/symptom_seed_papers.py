@@ -78,15 +78,30 @@ def read_pairs(slug: str) -> set[tuple[str, str]]:
             for r in g3.read_tsv(path)}
 
 
+def hand_symptom_links(written: list[dict], symptoms: dict[str, str]) -> list[tuple[str, str]]:
+    """(symptom curie, link id) of the hand links (G3.15m, n) that end at a skeleton symptom. DisMech lacks these
+    links, so the symptom is found by the Lean target of the claim (`... .pos (.phenotype p_x)`)."""
+    out = []
+    for x in written:
+        m = re.search(r"\(\.phenotype (\w+)\)$", x["lean"]["claim"]) if x.get("hand") else None
+        if m and m[1] in symptoms:
+            out.append((symptoms[m[1]], x["id"]))
+    return out
+
+
 def symptom_links(slug: str, cache_dir: Path) -> dict[str, list[tuple[Path, str]]]:
     """HPO id to the (links file, link id) of the links whose target is that symptom."""
     out: dict[str, list[tuple[Path, str]]] = defaultdict(list)
     skeleton = sl.EVIDENCE_DIR / f"{slug}_links.json"
     if skeleton.exists():
-        ids = {x["id"] for x in json.loads(skeleton.read_text(encoding="utf-8"))["links"]}
-        for link in sl.load(slug, cache_dir).links:
+        written = json.loads(skeleton.read_text(encoding="utf-8"))["links"]
+        ids = {x["id"] for x in written}
+        skel = sl.load(slug, cache_dir)
+        for link in skel.links:
             if link.target.node_kind == "symptom" and link.ident in ids:
                 out[sp.base(link.target.curie)].append((skeleton, link.ident))
+        for curie, ident in hand_symptom_links(written, {n.ident: n.curie for n in skel.symptoms}):
+            out[sp.base(curie)].append((skeleton, ident))
     placed = sl.EVIDENCE_DIR / f"{slug}_symptom_links.json"
     if placed.exists():
         for x in json.loads(placed.read_text(encoding="utf-8"))["links"]:

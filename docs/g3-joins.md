@@ -3908,3 +3908,50 @@ their Opus verdicts cached).
     # then `check --checker-model opus` on each whole marks.tsv into opus/ and symptoms-opus/ (cached verdicts stay),
     # `review --recheck` and `skeleton_chains.py` as in G3.15p, and
     uv run python scripts/diseases/other_disease_quotes.py --disease alpha_mannosidosis
+
+## G3.15n: achondroplasia, the modelled symptoms not joined
+
+**Achondroplasia's lowest share 22.2 to 28.6 percent (symptoms 14 to 18 of 63).** Macrocephaly, frontal bossing,
+thoracolumbar kyphosis and anteverted nares join, all from impaired endochondral ossification. Gene 1 of 1,
+treatment 1 of 1 and steps 9 of 11 as before.
+
+- **Hand links first.** 9 of the 14 modelled, unjoined symptoms had no link (G3.15t), so no rerun could reach them.
+  8 hand links (`"hand": true`, as G3.15m's four) where a step fits: impaired endochondral ossification to
+  macrocephaly, frontal bossing, parietal bossing, thoracolumbar kyphosis, lumbar hyperlordosis and anteverted nares;
+  cranial-base and vertebral synchondrosis dysplasia to anteverted nares and floppy infant (hypotonia through foramen
+  magnum compression). Knee and hip hypermobility got none: no step explains joint laxity. Seeds were the papers whose
+  earlier quotes name the sign, plus HPO and Orphanet's cited papers (`symptom_seed_papers.py seed`).
+- **`symptom_seed_papers.py` now sees hand links** (`hand_symptom_links`, matched by the claim's Lean target). Before,
+  it read only DisMech's links, so `seed achondroplasia` added 0 papers to the hand links; after, 35 papers on 12 links.
+- **Search.** The 5 linked symptoms and the 7 new links rerun with an Opus extractor and checker (`run
+  --keep-earlier`, 24 papers beyond the seeds, pending route, Opus subagents): 4 rounds, 62 model calls, 7 to 30
+  papers a link, 11 new quotes. The eighth link (ossification to anteverted nares) was added after the search on a
+  turned-down quote and read on its seed only (`--max-papers 0`).
+
+| link | papers | sound | kept quote (D5: names the symptom) |
+|---|---|---|---|
+| ossification to macrocephaly | 10 | 3 | "mutant mice exhibited macrocephaly and shortened limbs due to retarded endochondral bone growth" (10587515, mouse); "macrocephaly ... all attributable to defective endochondral ossification" (42232456); "thereby impairing endochondral ossification ... Clinically, this manifests as ... macrocephaly with frontal bossing" (42306228) |
+| ossification to frontal bossing | 8 | 1 | 42306228, the same sentence |
+| ossification to thoracolumbar kyphosis | 7 | 1 | "caused by reduced endochondral ossification resulting in ... skeletal deformities, including thoracolumbar kyphosis (TLK)" (41783511) |
+| ossification to anteverted nares (hand, after the search) | 1 | 1 | "midface hypoplasia ... due to inhibition of endochondral ossification ... The underdeveloped cartilaginous bones of the midface also result in a concave nasal bridge and a short anteverted nose" (41340868) |
+
+- **D5 read (lead, Opus 5.5):** all 6 new sound quotes name the symptom itself ("short anteverted nose" is a
+  plain synonym of anteverted nares) and give impaired ossification as the cause; all kept. `other_disease_quotes.py`
+  sorts all 6 as about achondroplasia by text, so none needed a hand read; no join rests on another disease.
+- **Still short.** Parietal bossing and lumbar hyperlordosis (28 and 29 papers, 0 quotes: papers list them, never
+  with a cause). Cervical spinal canal stenosis (29 papers, 6 quotes, 0 sound: the quotes say "spinal stenosis" or
+  "canal encroachment", not cervical; D5). Floppy infant: one quote gives "severe hypotonia" in babies as a sign of
+  foramen magnum stenosis, which the model holds as a symptom, not a step, so no link from it exists. Anteverted nares
+  from the cranial base: Opus turned it down for naming the midface bones, which led to the ossification hand link.
+  Limited elbow extension, short middle and proximal phalanges (28 to 29 papers, 0 quotes) and thoracic hypoplasia
+  (29 papers, 1 quote on Jeune syndrome) found nothing.
+- *Cautions.* Every new join rests on reviews except the mouse paper; 42232456 and 42306228 list features after one
+  cause, as G3.15m noted. One reader.
+
+    uv run python scripts/diseases/symptom_seed_papers.py measure
+    uv run python scripts/diseases/symptom_seed_papers.py seed achondroplasia
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_links.json \
+        --ids <the 12 links> --out data/evidence/achondroplasia/links --searcher-model opus --checker-model opus \
+        --keep-earlier --rejected data/evidence/achondroplasia/rejected.tsv --recheck data/evidence/achondroplasia/opus \
+        --link-workers 3 --pending FILE --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean
+    # then review --recheck, skeleton_chains.py as in G3.15b, and other_disease_quotes.py --write
