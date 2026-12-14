@@ -146,7 +146,8 @@
         "text": "skeletal and craniofacial storage manifestations raises frontal bossing",
         "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_frontalBossing)"
       },
-      "need": 1
+      "need": 1,
+      "query_filter": "(\"alpha-mannosidosis\" OR \"alpha mannosidosis\" OR \"α-mannosidosis\" OR MAN2B1)"
     },
     {
       "id": "neurodevelopmentalAndMotorImpairment__gaitAtaxia",

@@ -3690,3 +3690,47 @@ and reason each, in `data/diseases/joins/other_disease_reads.tsv`; every quote a
     uv run python scripts/diseases/other_disease_quotes.py            # table and the joins lost
     uv run python scripts/diseases/other_disease_quotes.py --write    # also rewrite other_disease_quotes.tsv
     uv run python scripts/diseases/other_disease_quotes.py --unread   # quotes still needing a read (JSON lines)
+
+## G3.15u: alpha-mannosidosis's own sentences for the 9 joins on other diseases
+
+**None found: 0 of the 9 symptoms joined only on sentences about other diseases (G3.15s) gains a sound sentence about
+alpha-mannosidosis.** Symptoms stay 18 of 92 (19.6 percent) under today's D5 and 9 of 92 (9.8 percent) under the
+proposed line, as before.
+
+The 9 links (8 in `alpha_mannosidosis_links.json`, frontal bossing in `alpha_mannosidosis_symptom_links.json`) gain
+`query_filter: ("alpha-mannosidosis" OR "alpha mannosidosis" OR "α-mannosidosis" OR MAN2B1)`, ANDed to every query
+(1,348 Europe PMC papers match it). Frontal bossing's seed papers already settled it (G3.15p), so a new
+`--search-anyway` flag runs the search on a settled link. Pending route, subagents only: 9 Opus query calls, 36 Opus
+extraction calls, 11 Haiku checks, then an Opus recheck of the 11 new quotes (earlier quotes kept, `--keep-earlier`,
+their Opus verdicts cached).
+
+| | papers read | new quotes | new quotes Opus-sound |
+|---|---|---|---|
+| 9 links | 221 (24 a link, 29 for frontal bossing with its seeds) | 11 | 0 |
+
+- **The disease's own papers list its features; they do not say what causes them.** 7 of the 11 new quotes are
+  lists ("Osteo-skeletal abnormalities in alpha-mannosidosis include multiple dysostoses, ... scoliosis", PMID
+  42553539; "craniofacial dysmorphism (macroglossia)", 40427026; "cranial hyperostosis" among first signs, 37791705).
+  Opus turned each down as a feature list with no cause named. That is D5's point working, not a checker miss: a
+  sentence that the disease has a sign does not say the storage step causes it.
+- **The rest:** pneumonia, "may indicate ... phagocytic deficiency", with pneumonia only beside sepsis as a cause of
+  death (35871018); skeletal dysmorphisms "might easily be viewed as the results of excessive undegraded substrates"
+  (33459519, hedged and about lysosomal storage diseases in general, not sound); skeletal abnormalities such as scoliosis
+  "further impair mobility" (39926434: scoliosis as a cause, not an effect); frontal bossing from achondroplasia again (38791606).
+- **Atypical behaviour and hypotonia found no new quote** in 24 filtered papers each.
+- **What this means for D5.** If Dan takes the proposed line, these 9 joins go and the papers on alpha-mannosidosis
+  itself cannot bring them back through the grouping steps; a chain would need a mechanism sentence such papers do
+  not write. The general sentences (`general` in `other_disease_quotes.tsv`) are the route left: a quote on
+  glycoprotein or lysosomal storage in bone or brain in general.
+
+    # after adding query_filter to the 9 links
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alpha_mannosidosis_links.json --ids IDS \
+        --out data/evidence/alpha_mannosidosis/links --searcher-model opus --extractor-model opus --checker-model haiku \
+        --keep-earlier --rejected data/evidence/alpha_mannosidosis/rejected.tsv --link-workers 4 --pending FILE
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alpha_mannosidosis_symptom_links.json \
+        --ids skeletalAndCraniofacialStorageManifestations__frontalBossing --search-anyway \
+        --out data/evidence/alpha_mannosidosis/symptoms --searcher-model opus --extractor-model opus \
+        --checker-model haiku --keep-earlier --rejected data/evidence/alpha_mannosidosis/symptoms-rejected.tsv --pending FILE
+    # then `check --checker-model opus` on each whole marks.tsv into opus/ and symptoms-opus/ (cached verdicts stay),
+    # `review --recheck` and `skeleton_chains.py` as in G3.15p, and
+    uv run python scripts/diseases/other_disease_quotes.py --disease alpha_mannosidosis

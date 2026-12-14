@@ -2,6 +2,14 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-14 (G3.15u: alpha-mannosidosis's own sentences)
+
+- **Alpha-mannosidosis papers name its signs but not their causes.** Rerunning the 9 symptom links that rest on
+  other diseases, with every query limited to alpha-mannosidosis papers (221 papers read), found 11 new quotes and
+  Opus called none sound: 7 are feature lists ("abnormalities in alpha-mannosidosis include ... scoliosis"). 0 of the 9
+  now rest on a sentence about the disease itself; the share stays 19.6 percent, or 9.8 under the proposed D5 line.
+  `docs/g3-joins.md`, "G3.15u".
+
 ## 2026-12-14 (G3.15s: symptom joins on quotes about another disease)
 
 - **11 of the 92 small-disease symptom joins rest only on sentences about a different disease; 9 are
