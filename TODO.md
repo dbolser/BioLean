@@ -1034,7 +1034,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-14 pull request PRNUM (G3.13i Parkinson's unlinked symptoms, Opus 5.5): **symptoms 30 to 33 of 58;
+- 2026-12-14 pull request 182 (G3.13i Parkinson's unlinked symptoms, Opus 5.5): **symptoms 30 to 33 of 58;
   Parkinson's lowest share 51.7 to 56.9 percent (symptoms still the lowest).** Of the 20 symptoms with no link, 9 are
   reachable by a step; 8 got links. Spastic/hyperactive bladder, postural tremor and neuronal loss in the CNS join
   (the first and last on papers earlier searches had quoted, read as seeds). Chronic constipation's 2 Opus-sound
