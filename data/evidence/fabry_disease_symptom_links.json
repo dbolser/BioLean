@@ -1,0 +1,848 @@
+{
+ "_about": "30 links from a step of Fabry disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "Fabry disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.FabryDisease.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.FabryDisease"
+ },
+ "links": [
+  {
+   "id": "renalGlycosphingolipidStorageAndPodocyteInjury__renalInsufficiency",
+   "agent": "Renal glycosphingolipid storage and podocyte injury",
+   "effect": "raises",
+   "target": "Renal insufficiency",
+   "checklist": "symptoms",
+   "item_id": "HP:0000083",
+   "placed_by": "is_a: HP:0012622 Chronic kidney disease (child); anatomy: UBERON:0002113 kidney",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to renal insufficiency. \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name renal insufficiency itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42415779",
+     "23691056",
+     "42430296",
+     "42324896",
+     "18287059",
+     "31939530"
+    ]
+   },
+   "seed_pmids": [
+    "19473999",
+    "42415779",
+    "23691056",
+    "42430296",
+    "42324896",
+    "18287059",
+    "31939530"
+   ],
+   "lean": {
+    "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_renalInsufficiency",
+    "text": "renal glycosphingolipid storage and podocyte injury raises renal insufficiency",
+    "claim": ".effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_renalInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "autophagyImpairment__renalInsufficiency",
+   "agent": "Autophagy impairment",
+   "effect": "raises",
+   "target": "Renal insufficiency",
+   "checklist": "symptoms",
+   "item_id": "HP:0000083",
+   "placed_by": "is_a: HP:0012622 Chronic kidney disease (child)",
+   "meaning": "In Fabry disease, impaired autophagy in podocytes (or the kidney) leads to renal insufficiency. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name renal insufficiency itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42415779",
+     "42324896",
+     "18287059",
+     "31939530",
+     "39768240",
+     "23691056"
+    ]
+   },
+   "seed_pmids": [
+    "19473999",
+    "42415779",
+    "42324896",
+    "18287059",
+    "31939530",
+    "39768240",
+    "23691056"
+   ],
+   "lean": {
+    "name": "st_autophagyImpairment_renalInsufficiency",
+    "text": "autophagy lowers renal insufficiency",
+    "claim": ".effect s_autophagyImpairment .neg (.phenotype p_renalInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fibrosisAndExtracellularMatrixRemodeling__renalInsufficiency",
+   "agent": "Fibrosis and extracellular matrix remodeling",
+   "effect": "raises",
+   "target": "Renal insufficiency",
+   "checklist": "symptoms",
+   "item_id": "HP:0000083",
+   "placed_by": "is_a: HP:0012622 Chronic kidney disease (child)",
+   "meaning": "In Fabry disease, fibrosis and extracellular matrix remodeling leads to renal insufficiency. \"Fibrosis and extracellular matrix remodeling\" is one DisMech step with two parts; a quote names it if it names either part (fibrosis, or extracellular matrix remodeling or deposition, TGF-beta-driven matrix production). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name renal insufficiency itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42430296",
+     "43105511",
+     "42324896",
+     "42415779",
+     "18287059",
+     "31939530"
+    ]
+   },
+   "seed_pmids": [
+    "19473999",
+    "42430296",
+    "43105511",
+    "42324896",
+    "42415779",
+    "18287059",
+    "31939530"
+   ],
+   "lean": {
+    "name": "st_fibrosisAndExtracellularMatrixRemodeling_renalInsufficiency",
+    "text": "fibrosis and extracellular matrix remodeling raises renal insufficiency",
+    "claim": ".effect s_fibrosisAndExtracellularMatrixRemodeling .pos (.phenotype p_renalInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalGlycosphingolipidStorageAndPodocyteInjury__abnormalRenalTubuleMorphology",
+   "agent": "Renal glycosphingolipid storage and podocyte injury",
+   "effect": "raises",
+   "target": "Abnormal renal tubule morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0000091",
+   "placed_by": "anatomy: UBERON:0001231 nephron tubule",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to abnormal renal tubule morphology (or: Abnormality of the renal tubule, Morphologic abnormality of the renal tubules). \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal renal tubule morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_abnormalRenalTubuleMorphology",
+    "text": "renal glycosphingolipid storage and podocyte injury raises abnormal renal tubule morphology",
+    "claim": ".effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_abnormalRenalTubuleMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalGlycosphingolipidStorageAndPodocyteInjury__nephropathy",
+   "agent": "Renal glycosphingolipid storage and podocyte injury",
+   "effect": "raises",
+   "target": "Nephropathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000112",
+   "placed_by": "anatomy: UBERON:0002113 kidney",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to nephropathy. \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name nephropathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42212514",
+     "21092187",
+     "42596563",
+     "42415779",
+     "42738907",
+     "42882495"
+    ]
+   },
+   "seed_pmids": [
+    "42212514",
+    "21092187",
+    "42596563",
+    "42415779",
+    "42738907",
+    "42882495"
+   ],
+   "lean": {
+    "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_nephropathy",
+    "text": "renal glycosphingolipid storage and podocyte injury raises nephropathy",
+    "claim": ".effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_nephropathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalGlycosphingolipidStorageAndPodocyteInjury__hematuria",
+   "agent": "Renal glycosphingolipid storage and podocyte injury",
+   "effect": "raises",
+   "target": "Hematuria",
+   "checklist": "symptoms",
+   "item_id": "HP:0000790",
+   "placed_by": "anatomy: UBERON:0001008 renal system; UBERON:0002113 kidney",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to hematuria. \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hematuria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "23691056",
+     "42290669",
+     "41759999",
+     "25126087",
+     "41531328",
+     "43141235"
+    ]
+   },
+   "seed_pmids": [
+    "23691056",
+    "42290669",
+    "41759999",
+    "25126087",
+    "41531328",
+    "43141235"
+   ],
+   "lean": {
+    "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_hematuria",
+    "text": "renal glycosphingolipid storage and podocyte injury raises hematuria",
+    "claim": ".effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_hematuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cutaneousVascularGlycosphingolipidStorage__hyperkeratosis",
+   "agent": "Cutaneous vascular glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Hyperkeratosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0000962",
+   "placed_by": "anatomy: UBERON:0002027 stratum corneum of epidermis",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in the skin's blood vessels (dermal endothelial cells) leads to hyperkeratosis (or: Epidermal hyperkeratosis). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hyperkeratosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42211051",
+     "40052625"
+    ]
+   },
+   "seed_pmids": [
+    "42211051",
+    "40052625"
+   ],
+   "lean": {
+    "name": "st_cutaneousVascularGlycosphingolipidStorage_hyperkeratosis",
+    "text": "cutaneous vascular glycosphingolipid storage raises hyperkeratosis",
+    "claim": ".effect s_cutaneousVascularGlycosphingolipidStorage .pos (.phenotype p_hyperkeratosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cutaneousVascularGlycosphingolipidStorage__angiokeratomaCorporisDiffusum",
+   "agent": "Cutaneous vascular glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Angiokeratoma corporis diffusum",
+   "checklist": "symptoms",
+   "item_id": "HP:0001071",
+   "placed_by": "is_a: HP:0001014 Angiokeratoma (parent); anatomy: UBERON:0002049 vasculature; UBERON:0002097 skin of body",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in the skin's blood vessels (dermal endothelial cells) leads to angiokeratoma corporis diffusum (or: Fabry syndrome). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name angiokeratoma corporis diffusum itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "19707461",
+     "40052625"
+    ]
+   },
+   "seed_pmids": [
+    "8993949",
+    "19707461",
+    "40052625"
+   ],
+   "lean": {
+    "name": "st_cutaneousVascularGlycosphingolipidStorage_angiokeratomaCorporisDiffusum",
+    "text": "cutaneous vascular glycosphingolipid storage raises angiokeratoma corporis diffusum",
+    "claim": ".effect s_cutaneousVascularGlycosphingolipidStorage .pos (.phenotype p_angiokeratomaCorporisDiffusum)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cutaneousVascularGlycosphingolipidStorage__subcutaneousNodule",
+   "agent": "Cutaneous vascular glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Subcutaneous nodule",
+   "checklist": "symptoms",
+   "item_id": "HP:0001482",
+   "placed_by": "anatomy: UBERON:0002097 skin of body",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in the skin's blood vessels (dermal endothelial cells) leads to subcutaneous nodule. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name subcutaneous nodule itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cutaneousVascularGlycosphingolipidStorage_subcutaneousNodule",
+    "text": "cutaneous vascular glycosphingolipid storage raises subcutaneous nodule",
+    "claim": ".effect s_cutaneousVascularGlycosphingolipidStorage .pos (.phenotype p_subcutaneousNodule)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteGlycosphingolipidStorage__abnormalAorticValveMorphology",
+   "agent": "Cardiomyocyte glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Abnormal aortic valve morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0001646",
+   "placed_by": "anatomy: UBERON:0002137 aortic valve",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in cardiomyocytes (cardiac muscle cells) leads to abnormal aortic valve morphology (or: Abnormality of the aortic valve). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal aortic valve morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cardiomyocyteGlycosphingolipidStorage_abnormalAorticValveMorphology",
+    "text": "cardiomyocyte glycosphingolipid storage raises abnormal aortic valve morphology",
+    "claim": ".effect s_cardiomyocyteGlycosphingolipidStorage .pos (.phenotype p_abnormalAorticValveMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "myocardialHypertrophicAndFibroticRemodeling__abnormalAorticValveMorphology",
+   "agent": "Myocardial hypertrophic and fibrotic remodeling",
+   "effect": "raises",
+   "target": "Abnormal aortic valve morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0001646",
+   "placed_by": "anatomy: UBERON:0002137 aortic valve",
+   "meaning": "In Fabry disease, myocardial hypertrophic and fibrotic remodeling leads to abnormal aortic valve morphology (or: Abnormality of the aortic valve). \"Myocardial hypertrophic and fibrotic remodeling\" is one DisMech step with two parts; a quote names it if it names either part (myocardial or cardiomyocyte hypertrophy, or myocardial fibrotic remodeling). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal aortic valve morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_myocardialHypertrophicAndFibroticRemodeling_abnormalAorticValveMorphology",
+    "text": "myocardial hypertrophic and fibrotic remodeling raises abnormal aortic valve morphology",
+    "claim": ".effect s_myocardialHypertrophicAndFibroticRemodeling .pos (.phenotype p_abnormalAorticValveMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteAutophagyImpairmentAndOxidativeStress__abnormalAorticValveMorphology",
+   "agent": "Cardiomyocyte autophagy impairment and oxidative stress",
+   "effect": "raises",
+   "target": "Abnormal aortic valve morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0001646",
+   "placed_by": "anatomy: UBERON:0002137 aortic valve",
+   "meaning": "In Fabry disease, cardiomyocyte autophagy impairment and oxidative stress leads to abnormal aortic valve morphology (or: Abnormality of the aortic valve). \"Cardiomyocyte autophagy impairment and oxidative stress\" is one DisMech step with two parts; a quote names it if it names either part in cardiomyocytes or the heart (impaired or disordered autophagy, or oxidative stress, reactive oxygen species). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal aortic valve morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cardiomyocyteAutophagyImpairmentAndOxidativeStress_abnormalAorticValveMorphology",
+    "text": "cardiomyocyte autophagy impairment and oxidative stress raises abnormal aortic valve morphology",
+    "claim": ".effect s_cardiomyocyteAutophagyImpairmentAndOxidativeStress .pos (.phenotype p_abnormalAorticValveMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteGlycosphingolipidStorage__mitralRegurgitation",
+   "agent": "Cardiomyocyte glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Mitral regurgitation",
+   "checklist": "symptoms",
+   "item_id": "HP:0001653",
+   "placed_by": "anatomy: UBERON:0002135 mitral valve",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in cardiomyocytes (cardiac muscle cells) leads to mitral regurgitation (or: Mitral incompetence, Mitral insufficiency, Mitral valve insufficiency, Mitral valve regurgitation). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name mitral regurgitation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43089385",
+     "28992817",
+     "19707461",
+     "42395872",
+     "33720773",
+     "42872427"
+    ]
+   },
+   "seed_pmids": [
+    "43089385",
+    "28992817",
+    "19707461",
+    "42395872",
+    "33720773",
+    "42872427"
+   ],
+   "lean": {
+    "name": "st_cardiomyocyteGlycosphingolipidStorage_mitralRegurgitation",
+    "text": "cardiomyocyte glycosphingolipid storage raises mitral regurgitation",
+    "claim": ".effect s_cardiomyocyteGlycosphingolipidStorage .pos (.phenotype p_mitralRegurgitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "myocardialHypertrophicAndFibroticRemodeling__mitralRegurgitation",
+   "agent": "Myocardial hypertrophic and fibrotic remodeling",
+   "effect": "raises",
+   "target": "Mitral regurgitation",
+   "checklist": "symptoms",
+   "item_id": "HP:0001653",
+   "placed_by": "anatomy: UBERON:0002135 mitral valve",
+   "meaning": "In Fabry disease, myocardial hypertrophic and fibrotic remodeling leads to mitral regurgitation (or: Mitral incompetence, Mitral insufficiency, Mitral valve insufficiency, Mitral valve regurgitation). \"Myocardial hypertrophic and fibrotic remodeling\" is one DisMech step with two parts; a quote names it if it names either part (myocardial or cardiomyocyte hypertrophy, or myocardial fibrotic remodeling). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name mitral regurgitation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28992817",
+     "43089385",
+     "19707461",
+     "42395872",
+     "33720773",
+     "42872427"
+    ]
+   },
+   "seed_pmids": [
+    "28992817",
+    "43089385",
+    "19707461",
+    "42395872",
+    "33720773",
+    "42872427"
+   ],
+   "lean": {
+    "name": "st_myocardialHypertrophicAndFibroticRemodeling_mitralRegurgitation",
+    "text": "myocardial hypertrophic and fibrotic remodeling raises mitral regurgitation",
+    "claim": ".effect s_myocardialHypertrophicAndFibroticRemodeling .pos (.phenotype p_mitralRegurgitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteAutophagyImpairmentAndOxidativeStress__mitralRegurgitation",
+   "agent": "Cardiomyocyte autophagy impairment and oxidative stress",
+   "effect": "raises",
+   "target": "Mitral regurgitation",
+   "checklist": "symptoms",
+   "item_id": "HP:0001653",
+   "placed_by": "anatomy: UBERON:0002135 mitral valve",
+   "meaning": "In Fabry disease, cardiomyocyte autophagy impairment and oxidative stress leads to mitral regurgitation (or: Mitral incompetence, Mitral insufficiency, Mitral valve insufficiency, Mitral valve regurgitation). \"Cardiomyocyte autophagy impairment and oxidative stress\" is one DisMech step with two parts; a quote names it if it names either part in cardiomyocytes or the heart (impaired or disordered autophagy, or oxidative stress, reactive oxygen species). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name mitral regurgitation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43089385",
+     "28992817",
+     "19707461",
+     "42395872",
+     "33720773",
+     "42872427"
+    ]
+   },
+   "seed_pmids": [
+    "43089385",
+    "28992817",
+    "19707461",
+    "42395872",
+    "33720773",
+    "42872427"
+   ],
+   "lean": {
+    "name": "st_cardiomyocyteAutophagyImpairmentAndOxidativeStress_mitralRegurgitation",
+    "text": "cardiomyocyte autophagy impairment and oxidative stress raises mitral regurgitation",
+    "claim": ".effect s_cardiomyocyteAutophagyImpairmentAndOxidativeStress .pos (.phenotype p_mitralRegurgitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "atrialCardiomyocyteElectrophysiologicalRemodeling__mitralRegurgitation",
+   "agent": "Atrial cardiomyocyte electrophysiological remodeling",
+   "effect": "raises",
+   "target": "Mitral regurgitation",
+   "checklist": "symptoms",
+   "item_id": "HP:0001653",
+   "placed_by": "anatomy: UBERON:0002135 mitral valve",
+   "meaning": "In Fabry disease, electrophysiological remodeling of atrial cardiomyocytes (altered action potentials, ion channels or conduction in atrial myocytes) leads to mitral regurgitation (or: Mitral incompetence, Mitral insufficiency, Mitral valve insufficiency, Mitral valve regurgitation). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name mitral regurgitation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43089385",
+     "28992817",
+     "19707461",
+     "42395872",
+     "33720773",
+     "42872427"
+    ]
+   },
+   "seed_pmids": [
+    "43089385",
+    "28992817",
+    "19707461",
+    "42395872",
+    "33720773",
+    "42872427"
+   ],
+   "lean": {
+    "name": "st_atrialCardiomyocyteElectrophysiologicalRemodeling_mitralRegurgitation",
+    "text": "atrial cardiomyocyte electrophysiological remodeling raises mitral regurgitation",
+    "claim": ".effect s_atrialCardiomyocyteElectrophysiologicalRemodeling .pos (.phenotype p_mitralRegurgitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__vomiting",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Vomiting",
+   "checklist": "symptoms",
+   "item_id": "HP:0002013",
+   "placed_by": "is_a: HP:0002017 Nausea and vomiting (parent)",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to vomiting (or: Emesis). \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name vomiting itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21092187",
+     "43005614",
+     "42415779",
+     "33309881",
+     "30775256",
+     "38994983"
+    ]
+   },
+   "seed_pmids": [
+    "21092187",
+    "43005614",
+    "42415779",
+    "33309881",
+    "30775256",
+    "38994983"
+   ],
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_vomiting",
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises vomiting",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_vomiting)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__nausea",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Nausea",
+   "checklist": "symptoms",
+   "item_id": "HP:0002018",
+   "placed_by": "is_a: HP:0002017 Nausea and vomiting (parent)",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to nausea. \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name nausea itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21092187",
+     "43005614",
+     "42415779",
+     "42725114",
+     "40052625",
+     "43089385"
+    ]
+   },
+   "seed_pmids": [
+    "21092187",
+    "43005614",
+    "42415779",
+    "42725114",
+    "40052625",
+    "43089385"
+   ],
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_nausea",
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises nausea",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_nausea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__arthralgia",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Arthralgia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002829",
+   "placed_by": "is_a: HP:0012531 Pain (parent)",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to arthralgia (or: Arthralgias). \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name arthralgia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_arthralgia",
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises arthralgia",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_arthralgia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__myalgia",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Myalgia",
+   "checklist": "symptoms",
+   "item_id": "HP:0003326",
+   "placed_by": "is_a: HP:0012531 Pain (parent)",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to myalgia. \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name myalgia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41859161"
+    ]
+   },
+   "seed_pmids": [
+    "41859161"
+   ],
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_myalgia",
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises myalgia",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_myalgia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__paresthesia",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Paresthesia",
+   "checklist": "symptoms",
+   "item_id": "HP:0003401",
+   "placed_by": "is_a: HP:0031006 Acroparesthesia (child)",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to paresthesia (or: Paresthesias). \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name paresthesia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42415779",
+     "42403387",
+     "41388265",
+     "38203231",
+     "38994983",
+     "41531328"
+    ]
+   },
+   "seed_pmids": [
+    "42415779",
+    "42403387",
+    "41388265",
+    "38203231",
+    "38994983",
+    "41531328"
+   ],
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_paresthesia",
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises paresthesia",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_paresthesia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lysosomalGb3AndLysoGb3Accumulation__abnormalGlycosphingolipidMetabolism",
+   "agent": "Lysosomal Gb3 and lyso-Gb3 accumulation",
+   "effect": "raises",
+   "target": "Abnormal glycosphingolipid metabolism",
+   "checklist": "symptoms",
+   "item_id": "HP:0004343",
+   "placed_by": "is_a: HP:0033595 Elevated circulating globotriaosylceramide concentration (child)",
+   "meaning": "In Fabry disease, lysosomal Gb3 and lyso-Gb3 accumulation leads to abnormal glycosphingolipid metabolism (or: Abnormality of glycosphingolipid metabolism). \"Lysosomal Gb3 and lyso-Gb3 accumulation\" is one DisMech step with two parts; a quote names it if it names either part (accumulation of globotriaosylceramide, Gb3, GL-3, CTH, or of its deacylated form lyso-Gb3, or of glycosphingolipids in lysosomes). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal glycosphingolipid metabolism itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42596563"
+    ]
+   },
+   "seed_pmids": [
+    "42596563"
+   ],
+   "lean": {
+    "name": "st_lysosomalGb3AndLysoGb3Accumulation_abnormalGlycosphingolipidMetabolism",
+    "text": "lysosomal gb3 and lyso-gb3 accumulation raises abnormal glycosphingolipid metabolism",
+    "claim": ".effect s_lysosomalGb3AndLysoGb3Accumulation .pos (.phenotype p_abnormalGlycosphingolipidMetabolism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteGlycosphingolipidStorage__ventricularSeptalHypertrophy",
+   "agent": "Cardiomyocyte glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Ventricular septal hypertrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0005144",
+   "placed_by": "anatomy: UBERON:0002094 interventricular septum",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in cardiomyocytes (cardiac muscle cells) leads to ventricular septal hypertrophy (or: Thickened interventricular septum). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name ventricular septal hypertrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42872427"
+    ]
+   },
+   "seed_pmids": [
+    "19473999",
+    "42872427"
+   ],
+   "lean": {
+    "name": "st_cardiomyocyteGlycosphingolipidStorage_ventricularSeptalHypertrophy",
+    "text": "cardiomyocyte glycosphingolipid storage raises ventricular septal hypertrophy",
+    "claim": ".effect s_cardiomyocyteGlycosphingolipidStorage .pos (.phenotype p_ventricularSeptalHypertrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "myocardialHypertrophicAndFibroticRemodeling__ventricularSeptalHypertrophy",
+   "agent": "Myocardial hypertrophic and fibrotic remodeling",
+   "effect": "raises",
+   "target": "Ventricular septal hypertrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0005144",
+   "placed_by": "anatomy: UBERON:0002094 interventricular septum",
+   "meaning": "In Fabry disease, myocardial hypertrophic and fibrotic remodeling leads to ventricular septal hypertrophy (or: Thickened interventricular septum). \"Myocardial hypertrophic and fibrotic remodeling\" is one DisMech step with two parts; a quote names it if it names either part (myocardial or cardiomyocyte hypertrophy, or myocardial fibrotic remodeling). For this link the first end must be named apart from the septal hypertrophy itself (fibrotic remodeling, or hypertrophy of cardiomyocytes as cells), so one hypertrophy is not named twice. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name ventricular septal hypertrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42872427"
+    ]
+   },
+   "seed_pmids": [
+    "19473999",
+    "42872427"
+   ],
+   "lean": {
+    "name": "st_myocardialHypertrophicAndFibroticRemodeling_ventricularSeptalHypertrophy",
+    "text": "myocardial hypertrophic and fibrotic remodeling raises ventricular septal hypertrophy",
+    "claim": ".effect s_myocardialHypertrophicAndFibroticRemodeling .pos (.phenotype p_ventricularSeptalHypertrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteAutophagyImpairmentAndOxidativeStress__ventricularSeptalHypertrophy",
+   "agent": "Cardiomyocyte autophagy impairment and oxidative stress",
+   "effect": "raises",
+   "target": "Ventricular septal hypertrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0005144",
+   "placed_by": "anatomy: UBERON:0002094 interventricular septum",
+   "meaning": "In Fabry disease, cardiomyocyte autophagy impairment and oxidative stress leads to ventricular septal hypertrophy (or: Thickened interventricular septum). \"Cardiomyocyte autophagy impairment and oxidative stress\" is one DisMech step with two parts; a quote names it if it names either part in cardiomyocytes or the heart (impaired or disordered autophagy, or oxidative stress, reactive oxygen species). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name ventricular septal hypertrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42872427"
+    ]
+   },
+   "seed_pmids": [
+    "19473999",
+    "42872427"
+   ],
+   "lean": {
+    "name": "st_cardiomyocyteAutophagyImpairmentAndOxidativeStress_ventricularSeptalHypertrophy",
+    "text": "cardiomyocyte autophagy impairment and oxidative stress raises ventricular septal hypertrophy",
+    "claim": ".effect s_cardiomyocyteAutophagyImpairmentAndOxidativeStress .pos (.phenotype p_ventricularSeptalHypertrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__abnormalAutonomicNervousSystemPhysiology",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Abnormal autonomic nervous system physiology",
+   "checklist": "symptoms",
+   "item_id": "HP:0012332",
+   "placed_by": "anatomy: UBERON:0002410 autonomic nervous system",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to abnormal autonomic nervous system physiology (or: Autonomic dysfunction, Autonomic dysregulation, Dysautonomia). \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal autonomic nervous system physiology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21092187",
+     "43005614",
+     "42415779",
+     "42738907",
+     "42725114",
+     "42909177"
+    ]
+   },
+   "seed_pmids": [
+    "21092187",
+    "43005614",
+    "42415779",
+    "42738907",
+    "42725114",
+    "42909177"
+   ],
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_abnormalAutonomicNervousSystemPhysiology",
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises abnormal autonomic nervous system physiology",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_abnormalAutonomicNervousSystemPhysiology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__chronicPain",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Chronic pain",
+   "checklist": "symptoms",
+   "item_id": "HP:0012532",
+   "placed_by": "is_a: HP:0012531 Pain (parent)",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to chronic pain. \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name chronic pain itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21092187",
+     "42415779",
+     "42725114",
+     "38203231",
+     "42430296",
+     "40806187"
+    ]
+   },
+   "seed_pmids": [
+    "21092187",
+    "42415779",
+    "42725114",
+    "38203231",
+    "42430296",
+    "40806187"
+   ],
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_chronicPain",
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises chronic pain",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_chronicPain)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ocularGlycosphingolipidDeposition__mucosalTelangiectasiae",
+   "agent": "Ocular glycosphingolipid deposition",
+   "effect": "raises",
+   "target": "Mucosal telangiectasiae",
+   "checklist": "symptoms",
+   "item_id": "HP:0100579",
+   "placed_by": "is_a: HP:0000524 Conjunctival telangiectasia (child)",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid deposition in the eye (cornea, lens, conjunctival or retinal vessels) leads to mucosal telangiectasiae. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name mucosal telangiectasiae itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_ocularGlycosphingolipidDeposition_mucosalTelangiectasiae",
+    "text": "ocular glycosphingolipid deposition raises mucosal telangiectasiae",
+    "claim": ".effect s_ocularGlycosphingolipidDeposition .pos (.phenotype p_mucosalTelangiectasiae)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cutaneousVascularGlycosphingolipidStorage__mucosalTelangiectasiae",
+   "agent": "Cutaneous vascular glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Mucosal telangiectasiae",
+   "checklist": "symptoms",
+   "item_id": "HP:0100579",
+   "placed_by": "anatomy: UBERON:0002049 vasculature; UBERON:0002097 skin of body",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in the skin's blood vessels (dermal endothelial cells) leads to mucosal telangiectasiae. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name mucosal telangiectasiae itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cutaneousVascularGlycosphingolipidStorage_mucosalTelangiectasiae",
+    "text": "cutaneous vascular glycosphingolipid storage raises mucosal telangiectasiae",
+    "claim": ".effect s_cutaneousVascularGlycosphingolipidStorage .pos (.phenotype p_mucosalTelangiectasiae)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cutaneousVascularGlycosphingolipidStorage__telangiectasiaOfTheSkin",
+   "agent": "Cutaneous vascular glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Telangiectasia of the skin",
+   "checklist": "symptoms",
+   "item_id": "HP:0100585",
+   "placed_by": "anatomy: UBERON:0002049 vasculature; UBERON:0002097 skin of body",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in the skin's blood vessels (dermal endothelial cells) leads to telangiectasia of the skin (or: Teleangiectasia of the skin). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name telangiectasia of the skin itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cutaneousVascularGlycosphingolipidStorage_telangiectasiaOfTheSkin",
+    "text": "cutaneous vascular glycosphingolipid storage raises telangiectasia of the skin",
+    "claim": ".effect s_cutaneousVascularGlycosphingolipidStorage .pos (.phenotype p_telangiectasiaOfTheSkin)"
+   },
+   "need": 1
+  }
+ ]
+}
