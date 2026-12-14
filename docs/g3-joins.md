@@ -3473,3 +3473,63 @@ an earlier quoted paper, so the papers are not what is missing for them: a step 
     uv run python scripts/diseases/skeleton_chains.py data/evidence/fabry_disease_links.json \
         BioLean/Lib/Diseases/FabryDisease/Statements.lean BioLean/Lib/Diseases/FabryDisease/Chains.lean \
         data/evidence/fabry_disease_symptom_links.json BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean
+
+## G3.15p: alpha-mannosidosis, placed symptoms read from earlier papers
+
+**Alpha-mannosidosis symptoms 16 to 18 of 92 (17.4 to 19.6 percent), which is its lowest share.** The G3.15c route
+on the second disease: no query, no new paper.
+
+`symptom_placement.py links alpha_mannosidosis` wrote 16 links for 16 symptoms (one placing step each); 10 links had
+a seed paper (23 distinct papers, from the 64 the earlier search had quoted). Meanings edited by hand: the 9 links
+from "Skeletal and craniofacial storage manifestations" now read "lead to"; "MAN2B1 deficiency leads to decreased
+circulating alpha-mannosidase activity" named one thing twice, so it now says the first end is the genetic or
+lysosomal defect and the second the low activity a blood test measures (no seed paper, so not read). Pending route,
+subagents only: 10 Opus extraction calls, 8 Haiku checks, then an Opus recheck of all 8 quotes.
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 2 of 8 | 1 of 10 |
+| Opus sound | 5 of 8 | 2 of 10 |
+| kept after the lead's D5 audit | 5 | 2 (2 symptoms) |
+
+- **Joined (2):** frontal bossing, from the skull's sutures closing late or not at all (PMID 42382681, pycnodysostosis)
+  and from achondroplasia's "disproportionate neurocranium ... giving rise to ... frontal bossing" (43082607);
+  thoracolumbar kyphosis, from "defective growth of the anterosuperior vertebral bodies" (40989062, MPS I) and from
+  "vertebral body hypoplasia, wedging, and anterolisthesis" and storage "within bones, joints ... and growth plates"
+  (42997816, a mucopolysaccharidosis review). Both chains start at the skeletal grouping step (`lit`), as all of
+  this disease's skeletal chains do (G3.15j).
+- **Lead's D5 audit: none turned down.** All 5 Opus-sound quotes name the symptom itself, not kyphosis or a skull
+  shape in general. `symptoms-rejected.tsv` is empty.
+- **Haiku alone would have found 1 of the 2 symptoms** (thoracolumbar kyphosis, 2 quotes). It turned down both frontal
+  bossing quotes (one as irrelevant) and called the review's "sequelae can include" sentence irrelevant. Same result as Fabry: the
+  Opus read of every quote is needed.
+- **No sound quote (8 of the 10 links read):** 2 had quotes. Recurrent bacterial infections (leukocyte adhesion
+  deficiency II: infections and the neutrophil defect side by side, no cause) and spondylolisthesis (a count of
+  patients, no cause). 6 had seed papers and no quote: cerebellar atrophy, generalized hypotonia, gait ataxia,
+  cerebral cortical atrophy, enlarged cisterna magna, flat occiput. 6 had no seed paper: malar flattening, abnormal
+  rib cage morphology, limb ataxia, femoral bowing, increased vertebral height, decreased circulating
+  alpha-mannosidase activity.
+- **Cautions.** None of the 5 kept quotes is about alpha-mannosidosis: they come from pycnodysostosis, achondroplasia
+  and the mucopolysaccharidoses, which the meaning allows ("in this disease or in general"). The achondroplasia
+  sentence lists megalencephaly beside the skull among what gives rise to frontal bossing. No person has checked the
+  marks.
+
+**What the route is worth here.** 2 symptoms for 26 model calls and no search (Fabry: 4 for 68). The neurological
+placements found papers but no causal sentence; the 14 placed symptoms still short need the ordinary search on
+their links (as G3.15q for Fabry).
+
+    uv run python scripts/diseases/symptom_placement.py links alpha_mannosidosis   # then read every meaning
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alpha_mannosidosis_symptom_links.json \
+        --out data/evidence/alpha_mannosidosis/symptoms --searcher-model opus --checker-model haiku --max-papers 0 \
+        --lean BioLean/Lib/Diseases/AlphaMannosidosis/SymptomStatements.lean --pending FILE
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alpha_mannosidosis_symptom_links.json \
+        --quotes data/evidence/alpha_mannosidosis/symptoms/marks.tsv \
+        --out data/evidence/alpha_mannosidosis/symptoms-opus --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alpha_mannosidosis_symptom_links.json \
+        --out data/evidence/alpha_mannosidosis/symptoms --recheck data/evidence/alpha_mannosidosis/symptoms-opus \
+        --rejected data/evidence/alpha_mannosidosis/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/AlphaMannosidosis/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/alpha_mannosidosis_links.json \
+        BioLean/Lib/Diseases/AlphaMannosidosis/Statements.lean BioLean/Lib/Diseases/AlphaMannosidosis/Chains.lean \
+        data/evidence/alpha_mannosidosis_symptom_links.json \
+        BioLean/Lib/Diseases/AlphaMannosidosis/SymptomStatements.lean

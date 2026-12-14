@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-14 (G3.15p: alpha-mannosidosis, placed symptoms)
+
+- **Alpha-mannosidosis symptoms 16 to 18 of 92 (lowest share 17.4 to 19.6 percent)** by the G3.15c route, no search:
+  16 placed links, 10 read against 23 papers the earlier search had quoted. Frontal bossing and thoracolumbar kyphosis
+  join from the skeletal step; all 5 kept quotes come from other skeletal diseases (pycnodysostosis, achondroplasia,
+  the mucopolysaccharidoses), which the meaning allows.
+- **Haiku again too strict as checker:** 2 of 8 quotes sound against Opus's 5; it would have joined 1 of the 2
+  symptoms. The neurological placements found papers naming the sign but no sentence saying what causes it.
+  `docs/g3-joins.md`, "G3.15p".
+
 ## 2026-12-14 (PR 161, G3.15m: achondroplasia's growth trunk and the Haiku turn-downs)
 
 - **Achondroplasia's lowest share 12.7 to 22.2 percent (symptoms 8 to 14 of 63); steps 5 to 9 of 11.**
