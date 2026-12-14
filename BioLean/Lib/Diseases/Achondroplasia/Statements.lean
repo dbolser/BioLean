@@ -46,7 +46,16 @@ def st_primaryCiliumShorteningAndDisruptedCiliarySignaling_growthPlateChondrocyt
     { pmid := 40076734, year := 2025, kind := .review, polarity := .supports, note := "The absence of IFT88 in cartilage leads to a decrease in cilia in the growth plate, disrupting chondrocyte differentiation, cartilage resorption, and mineralization [82]." }
   ]
 
--- st_growthPlateChondrocyteDysregulation_impairedEndochondralOssificationAndChondrodysplasia: no sound quote, no statement.
+def st_growthPlateChondrocyteDysregulation_impairedEndochondralOssificationAndChondrodysplasia : Statement where
+  id := "st_growthPlateChondrocyteDysregulation_impairedEndochondralOssificationAndChondrodysplasia"
+  text := "growth-plate chondrocyte dysregulation raises impaired endochondral ossification and chondrodysplasia"
+  claim := .effect s_growthPlateChondrocyteDysregulation .pos (.phenotype s_impairedEndochondralOssificationAndChondrodysplasia)
+  evidence := [
+    { pmid := 42003749, year := 2026, kind := .review, polarity := .supports, note := "Aberrant FGFR3 signaling affects chondrocyte proliferation and alters extracellular matrix synthesis through the MAPK pathway, ultimately leading to structural disruption of the growth plate and limitation of bone growth [108]." },
+    { pmid := 42098082, year := 2026, kind := .review, polarity := .supports, note := "In Ptpn11-deficient hypertrophic chondrocytes, the increased expression of Sox9 inhibited their transdifferentiation into osteoblasts, resulting in impaired endochondral ossification." },
+    { pmid := 42650460, year := 2026, kind := .review, polarity := .supports, note := "Constitutive activation of FGFR3 exaggerates the physiological inhibitory role of this receptor in skeletal development, suppressing chondrocyte proliferation and hypertrophic differentiation and thereby impairing endochondral ossification." },
+    { pmid := 42883818, year := 2026, kind := .review, polarity := .supports, note := "Hyperactive FGFR3 signaling constrains endochondral bone growth by suppressing growth-plate chondrocyte proliferation and hypertrophic differentiation." }
+  ]
 
 def st_impairedEndochondralOssificationAndChondrodysplasia_reducedLongitudinalGrowthOfEndochondralBones : Statement where
   id := "st_impairedEndochondralOssificationAndChondrodysplasia_reducedLongitudinalGrowthOfEndochondralBones"
@@ -244,5 +253,40 @@ def st_congenitalSpinalCanalConstraintWithSuperimposedDegeneration_spinalCanalSt
   ]
 
 -- st_congenitalSpinalCanalConstraintWithSuperimposedDegeneration_cervicalSpinalCanalStenosis: no sound quote, no statement.
+
+def st_impairedEndochondralOssificationAndChondrodysplasia_rhizomelia : Statement where
+  id := "st_impairedEndochondralOssificationAndChondrodysplasia_rhizomelia"
+  text := "impaired endochondral ossification and chondrodysplasia raises rhizomelia"
+  claim := .effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_rhizomelia)
+  evidence := [
+    { pmid := 42028063, year := 2026, kind := .review, polarity := .supports, note := "Therefore, while disruption of endochondral ossification results in several orthopaedic features including spinal stenosis, cervicomedullary compression, and rhizomelic limb shortening, FGFR3 activation may also exert broader effects on osteogenesis." },
+    { pmid := 42651392, year := 2026, kind := .review, polarity := .supports, note := "The most evident feature is rhizomelic limb shortening, present in nearly all patients and increasingly apparent with growth [7,15]. This disproportion reflects impaired endochondral ossification and gives the disorder its characteristic short-limbed phenotype." }
+  ]
+
+def st_impairedEndochondralOssificationAndChondrodysplasia_limbUndergrowth : Statement where
+  id := "st_impairedEndochondralOssificationAndChondrodysplasia_limbUndergrowth"
+  text := "impaired endochondral ossification and chondrodysplasia raises limb undergrowth"
+  claim := .effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_limbUndergrowth)
+  evidence := [
+    { pmid := 42028063, year := 2026, kind := .review, polarity := .supports, note := "Therefore, while disruption of endochondral ossification results in several orthopaedic features including spinal stenosis, cervicomedullary compression, and rhizomelic limb shortening, FGFR3 activation may also exert broader effects on osteogenesis." },
+    { pmid := 42232456, year := 2026, kind := .review, polarity := .supports, note := "Clinical features include disproportionate short stature, macrocephaly, limb shortening, saddle nose deformity, and trident hand, all attributable to defective endochondral ossification.[2,7]" },
+    { pmid := 42651392, year := 2026, kind := .review, polarity := .supports, note := "The most evident feature is rhizomelic limb shortening, present in nearly all patients and increasingly apparent with growth [7,15]. This disproportion reflects impaired endochondral ossification and gives the disorder its characteristic short-limbed phenotype." }
+  ]
+
+def st_impairedEndochondralOssificationAndChondrodysplasia_tridentHand : Statement where
+  id := "st_impairedEndochondralOssificationAndChondrodysplasia_tridentHand"
+  text := "impaired endochondral ossification and chondrodysplasia raises trident hand"
+  claim := .effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_tridentHand)
+  evidence := [
+    { pmid := 42232456, year := 2026, kind := .review, polarity := .supports, note := "Clinical features include disproportionate short stature, macrocephaly, limb shortening, saddle nose deformity, and trident hand, all attributable to defective endochondral ossification.[2,7]" }
+  ]
+
+def st_impairedEndochondralOssificationAndChondrodysplasia_brachydactyly : Statement where
+  id := "st_impairedEndochondralOssificationAndChondrodysplasia_brachydactyly"
+  text := "impaired endochondral ossification and chondrodysplasia raises brachydactyly"
+  claim := .effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_brachydactyly)
+  evidence := [
+    { pmid := 41036481, year := 2025, kind := .review, polarity := .supports, note := "Genetic mutations underlie brachydactyly, with distinct phenotypes arising from disruptions in endochondral bone formation or skeletal patterning." }
+  ]
 
 end BioLean.Diseases.Achondroplasia
