@@ -46,9 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G1.13s (PR 177) in review: local Attack2 build passed 2026-12-14 (3,282 jobs); merged main again (board, changelog), CI rerunning; lands when green.
-- G3.13i Parkinson's unlinked symptoms: finished as PR 182 (symptoms 30 to 33 of 58), in review; lands when CI is green.
-- Landing PRs 177 and 182 (review fixes, merge main into 182): Opus (personal), started 2026-12-16 11:1x UTC.
 - G3.10e RA Felty infection chains: Opus (personal), started 2026-12-16 11:1x UTC.
 - G3.17t Parkinson's VPS13C and GAK: Opus (personal), started 2026-12-16 11:1x UTC.
 - G2.19a+b processes imports (other libraries, any evidence code): Opus (personal), started 2026-12-16 UTC after G2.19 landed.
