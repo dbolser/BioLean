@@ -2,6 +2,21 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G3.10i: rheumatoid arthritis, nodules and raised ESR join; pneumonia and otitis media still short)
+
+- **RA symptoms 19 to 21 of 36 (52.8 to 58.3 percent); genes (56.9) are RA's lowest share again.** Subcutaneous nodules
+  (the autoimmune response, through rheumatoid-factor immune complexes) and raised ESR (plasma cells' immunoglobulins)
+  reach 2 sound papers each. Recurrent pneumonia and chronic otitis media stay 1 short after 120 papers each.
+- **Open-access full texts find general-mechanism sentences that abstracts leave out**, but only for terms the
+  literature explains: the ESR quote sits in an RA paper's discussion. Neutropenia's link to one named ENT or lung
+  infection is stated as a list of infections, not a cause of each.
+- **The landing audit turned down 2 more quotes the checkers kept:** a lung-nodule quote (a neighbouring site, D5) and
+  G3.10h's rejected ESR sentence cut one clause shorter, which both checkers passed again. Rejections key on the quote's
+  text, so a shorter extract of a rejected sentence needs its own row.
+- **Chronic otitis media's one kept quote names an acute middle-ear infection,** the parent term, not the chronic form;
+  strict D5 would take it off. `docs/g3-joins.md`, "G3.10i".
+- `claude -p` now takes its prompt on stdin: a full-text extraction prompt passed Linux's 128 KiB limit on one argument.
+
 ## 2026-12-16 (G2.18c: lineage of the broad groupings by phrase search)
 
 - **Cells share 243 to 246 of 576 (42.2 to 42.7 percent; 196 to 198 without mouse evidence); cells still set G2.**

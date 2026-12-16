@@ -1155,6 +1155,87 @@ Rerun (cached, so free):
         --lean BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean
     # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py
 
+## G3.10i: rheumatoid arthritis, the 4 symptoms one paper short (nodules, raised ESR, pneumonia, otitis media)
+
+**Route.** The standard G3.5 route through the `claude` CLI: Opus 5.5 wrote the queries and read the papers, Haiku 5.5
+checked, and Opus 5.5 rechecked every quote Haiku marked sound (`symptoms-opus/`). The lead (Opus 5.5) read every kept
+quote against D5. Five links got `query_filter: OPEN_ACCESS:y` (`S-recurrentPneumonia`, `S-chronicOtitisMedia`,
+`S-nodule`, `S-noduleAutoimmune`, `S-esrBCells`; `S-nodule` had `PUB_TYPE:review`): open-access papers come with full
+text, whose introductions state the general mechanism that abstracts leave out, and the new filter makes Opus write new
+queries. Nodule seeds from a hand phrase search of Europe PMC (40290798, 40755468, 39070924, 37123690) and one pneumonia
+seed (39768896). Two rounds: 48 papers a link, then 6 queries of 12 hits for the four still short (up to 120 papers).
+
+**A fix on the way.** With full texts, one extraction prompt passed Linux's 128 KiB limit on a single command-line
+argument and the CLI call failed (`Argument list too long`). `biolean/model_calls.py` now sends the prompt on stdin;
+the cache key is unchanged, so every earlier cached reply still matches.
+
+| link | papers read | sound papers before | after |
+|---|---|---|---|
+| `S-esrBCells` plasma cells' immunoglobulins raise the sedimentation rate | 48 | 1 | **2** |
+| `S-noduleAutoimmune` the autoimmune response raises subcutaneous nodules | 104 | 1 | **2** |
+| `S-nodule` B cell and plasma cell responses raise subcutaneous nodules | 69 | 1 | 1 |
+| `S-recurrentPneumonia` neutropenia raises recurrent pneumonia | 120 | 1 | 1 |
+| `S-chronicOtitisMedia` neutropenia raises chronic otitis media | 120 | 1 | 1 |
+
+| | before (main after G3.10h, PR 188) | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 19 of 36 (52.8 percent) | **21 of 36 (58.3 percent)** |
+| genes | 41 of 72 (56.9) | 41 of 72 (56.9) |
+| treatments | 26 of 33 (78.8) | 26 of 33 (78.8) |
+| steps on a derivation to a symptom | 13 of 16 (81.2) | 13 of 16 (81.2) |
+| rheumatoid arthritis's lowest share | 52.8 percent (symptoms) | **56.9 percent (genes)** |
+
+- **Joined (2):**
+  - Raised ESR, 41798660 (an RA cohort from North India on what raises the ESR): "ESR is influenced by erythrocyte
+    aggregation, which is driven primarily by acute-phase reactants such as fibrinogen and immunoglobulins. In
+    inflammatory states, increased plasma protein concentrations promote rouleaux formation and accelerate
+    sedimentation." It names immunoglobulins, the raised rate ("accelerate sedimentation") and the direction, which the
+    G3.10h quote turned down ("determined by") did not. With the dog paper (42991092), 2 papers.
+  - Subcutaneous nodule, 34248985 (184 ACPA-positive RA patients): "Immune complexes containing anti-α501-515cit
+    antibodies and rheumatoid factors might be involved in the development of rheumatoid nodules". It names rheumatoid
+    nodules (RA's subcutaneous nodules, as the kept 42005197 quote does) and the immune complexes. With 42005197, 2 papers.
+- **Lead D5 turn-downs (`symptoms/rejected.tsv`), both kept by Opus:**
+  - `S-noduleAutoimmune`, 39736915: leflunomide nodules in the lung, formed round rheumatoid factor in alveolar
+    macrophages. A neighbouring site, not subcutaneous nodules, as G3.10h's intra-osseous quote.
+  - `S-esrBCells`, 43101519: the G3.10h turn-down cut one sentence shorter ("determined largely by fibrinogen and
+    immunoglobulin concentrations"); Haiku and Opus both passed the shorter form. Same reason: no raised rate, no direction.
+- **Still one paper short (2).** Recurrent pneumonia: 120 papers; the only new quote with both ends, a clozapine review
+  ("neutropenia, sialorrhea and Parkinsonian features may contribute to pneumonia risk", 39768896), Haiku turned down
+  as hedged and one of three factors; a historical Kostmann pedigree (deaths from "sepsis, cellulitis or pneumonia") and
+  a case where pneumonia followed iron overload also failed. Chronic otitis media: 120 papers; every new quote lists otitis
+  media among neutropenia's infections ("predisposed to recurrent sinopulmonary infections, otitis media, ...") or names
+  severe congenital neutropenia only by its abbreviation. A hand phrase search of open-access full texts found nothing
+  better for either.
+- **A D5 question for the otitis link.** HPO's chronic otitis media has only "chronic" synonyms (chronic ear infection,
+  chronic middle ear infection). Its one kept quote (41674730, G3.10e) is an acute mastoid and middle-ear infection
+  during chemotherapy neutropenia: it names otitis media, the parent, not the chronic form. Read strictly, D5 turns it
+  down, and so would every quote the searches have found; the link's meaning ("otitis media (middle-ear infection)")
+  allows the parent. Left as it is; recorded in Ready (G3.10e-next).
+- **Cautions.** The nodule quote is the hedged conclusion of an association study (high anti-fibrin antibody levels go
+  with nodules, OR 2.71, p = 0.044). The ESR quote states general physiology in an RA paper. No person has checked the
+  marks.
+- **Cost:** about $12 of CLI calls as the last run reports them (Opus searching and reading, Haiku checking), plus about
+  $0.4 for the Opus recheck.
+
+Rerun (cached, so free; the pneumonia seed 39768896 was added before the third command only, so the first two
+read one paper more for that link if run again):
+
+    L=data/evidence/rheumatoid_arthritis_symptom_links.json; D=data/evidence/rheumatoid_arthritis/symptoms
+    R=BioLean/Lib/Diseases/RheumatoidArthritis
+    C="--links $L --out $D --checker-model haiku --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean \
+        --searcher-model opus --keep-earlier --link-workers 4"
+    uv run python scripts/evidence/link_evidence.py run $C --max-papers 48 \
+        --ids S-recurrentPneumonia,S-chronicOtitisMedia,S-nodule,S-noduleAutoimmune,S-esrBCells
+    uv run python scripts/evidence/link_evidence.py run $C --max-papers 96 \
+        --ids S-recurrentPneumonia,S-chronicOtitisMedia,S-nodule,S-noduleAutoimmune
+    uv run python scripts/evidence/link_evidence.py run $C --queries 6 --per-query 12 --max-papers 120 \
+        --ids S-recurrentPneumonia,S-chronicOtitisMedia,S-nodule,S-noduleAutoimmune
+    # add the new Haiku-sound rows of $D/marks.tsv to $D-opus/haiku-sound.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv \
+        --lean $R/SymptomStatements.lean
+    # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py
+
 ## G3.12e: atypical HUS, genes, eculizumab and the other symptoms
 
 **aHUS lowest share 0 to 57.1 percent (symptoms, 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8.** All model
