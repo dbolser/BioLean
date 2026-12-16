@@ -2,6 +2,19 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G1.13v: three retired A-level terms and Kimball's "bacterium" re-grounded)
+
+- **Retired terms re-grounded by meaning, not by the ontology's replacement.** CL's replacement for animal cell and
+  somatic cell is CL:0000000 "cell", which drops the word that matters. Animal cell is now cell in Metazoa (CL's own
+  definition of the retired term); somatic cell and mitotic chromosome decondensation (GO retired it as spontaneous,
+  no replacement) are local. Kimball's "bacteria" is Bacteria (NCBITaxon:2), not the unclassified taxon "bacterium",
+  so "unclassified Bacteria" leaves the closure. The A-level read-back no longer says "adult somatic cells" for
+  somatic cells (round 3's label, carried over by curie).
+- **G1 98.0 to 97.7 percent (295 to 294 of 301).** 3 rows judged again; 3.2.1.1-1 goes to in part on 3 of 3 Haiku
+  draws for its hedged claims (granum "in most cases", lysosome inputs "in some cases"), and a control on the old
+  wording does the same: its earlier whole was the draws' luck. Opus calls all 3 whole. Facts stated 768 to 764.
+  `docs/g1-judge.md`, "G1.13v".
+
 ## 2026-12-16 (G1.13t, u: the facts the closure rebuild lost, stated as claims)
 
 - **G1 96.7 to 98.0 percent (291 to 295 of 301).** 3.3.4.1-7, 3.4.2-2, 3.4.2-7 and 3.8.4.3-2 are whole again for
