@@ -4695,6 +4695,58 @@ blood, cardiovascular system, movement, adrenal physiology, skin pigmentation): 
 but they are joined by any one narrow sign. The coordinator's estimate for adrenoleukodystrophy under (b), 2 to 3 of
 92, counted only spastic paraplegia; spasticity, adrenal physiology and skin pigmentation also come in.
 
+## G3.15x: a skeleton symptom whose sound quote names the checklist's term
+
+**Adrenoleukodystrophy's lowest share 2.2 to 3.3 percent (symptoms 2 to 3 of 92; steps 3 to 5 of 10).** Four other
+skeletons gain one symptom each by the same rule: Gaucher disease 6.8 to 7.5 (10 to 11 of 147), achondroplasia
+28.6 to 30.2 (18 to 19 of 63; steps 9 to 10 of 11, its ceiling), Friedreich ataxia 7.0 to 8.8 (4 to 5 of 57),
+cystinosis symptoms 28 to 29 of 92 (lowest stays 0: gene and treatment unjoined). G3's count stays 2 small. No Lean
+file changed: each gain is one row in `data/diseases/mappings/<slug>.tsv` and a `mapping_file` in `lean_models.json`.
+
+**The rule used (not the G3.15x question's option (b)).** A joined skeleton symptom counts for a checklist term when
+the link's sound quote names that term in its own words, as the D5 audit already reads quotes. This does not depend
+on the HPO hierarchy, so it is narrower than (b) (true-path: any ancestor) and needs no ruling from Dan; it can go up
+(spasticity), down (sensory neuropathy) or sideways (diabetes mellitus).
+
+- **Adrenoleukodystrophy: HP:0007199 (progressive spastic paraparesis), not HP:0001258 (spastic paraplegia).** The
+  link (AMN spinal cord axonopathy to the skeleton's HP:0007020, progressive spastic paraplegia) has one sound quote
+  of 5, and it, like the 4 unsound ones, says paraparesis: "Neurological symptoms include a progressive ataxic gait
+  and spastic paraparesis and most probably reflect the degeneration of long spinal cord axons" (PMID 30050403).
+  HPO defines paraparesis as partial and paraplegia as complete loss of lower-limb movement (hp-base v2026-12-09), so
+  HP:0001258 would rest on DisMech's choice of term, not on the quote. HP:0001258 is left to the G3.15x question.
+  The coordinator's test (both terms, 4 of 92) overcounted by that one.
+- **Gaucher disease: HP:0001257 (spasticity)** from HP:0002191 (progressive spasticity): "weakness and spasticity
+  due to involvement of white matter tracts" (PMID 22647656, a general lysosomal storage sentence already read in
+  `other_disease_reads.tsv`). Hypertonia, also an ancestor, is not named.
+- **Achondroplasia: HP:0003498 (disproportionate short stature)** from HP:0008873 (disproportionate short-limb short
+  stature): "... rhizomelic shortening of the limbs, leading to disproportionate short stature" (PMID 42028063).
+  Rhizomelia is named only as a cause, so it is not mapped.
+- **Friedreich ataxia: HP:0000763 (sensory neuropathy)** from HP:0009830 (peripheral neuropathy, not on the
+  checklist): "Progressive destruction of dorsal root ganglia accounts for ... neuropathy of sensory nerves" (PMID
+  23334592). Not sensory axonal neuropathy (HP:0003390): no quote says axonal.
+- **Cystinosis: HP:0000819 (diabetes mellitus)** from HP:0012093 (abnormality of endocrine pancreas physiology, not
+  on the checklist): both sound quotes name it, "Diabetes mellitus (DM) is a prominent complication of cystinosis ...
+  This results from progressive cystine accumulation in beta cells of the pancreas" (PMID 40369127).
+
+**The scan.** Every joined skeleton symptom (a qualifying chain ends on it) whose HPO term is not a kept checklist
+term, against kept checklist terms that are its HPO ancestor, descendant or sibling: 37 such symptoms over 11
+diseases, 17 with a related checklist term. Besides the 5 above:
+
+- already covered by another entity: sickle cell stroke (HP:0001297), Fabry renal insufficiency (HP:0000083);
+- left for the G3.15x question, as the quote names only the narrower term: Gaucher increased circulating
+  immunoglobulin (quotes say monoclonal gammopathy), and the groupings: aHUS abnormality of blood (schistocytosis),
+  alpha-mannosidosis abnormal skeletal morphology (macrocephaly) and recurrent infections (recurrent respiratory
+  infections; its one sound quote is about inborn errors of immunity), Parkinson's gait disturbance (freezing of gait);
+- judgement calls, not mapped: alpha-mannosidosis open bite (HP:0010807; the quote lists "anterior open bite ...
+  and malocclusion" as "the result of both soft tissue infiltration and skeletal abnormalities", a list of findings,
+  as Fabry's cataract quote in G3.15o); achondroplasia recurrent otitis media (HP:0000403; the quote says "recurrent
+  upper airway infections and chronic middle ear effusion", not otitis media);
+- descendants a quote does not name: Fabry pain's (abdominal pain, arthralgia, myalgia, chronic pain), Fabry stroke's
+  transient ischemic attack, achondroplasia's rhizomelia and neonatal short-limb short stature.
+
+The scan was a one-off script over `g3.load_lean_disease_model` and hp-base.obo, not kept; redo it when a skeleton
+gains a symptom chain.
+
 ## G3.8r: rheumatoid arthritis, the 47 unjoined genes
 
 **Why each is short (2026-12-14, before any search).** Genes are RA's lowest share, 25 of 72 (34.7 percent; D12's

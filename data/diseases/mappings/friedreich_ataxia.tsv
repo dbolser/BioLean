@@ -1,0 +1,2 @@
+checklist	item_id	item_label	lean_entity	lean_curie	note
+symptoms	HP:0000763	Sensory neuropathy	p_peripheralNeuropathy		G3.15x; DisMech names this symptom HP:0009830 (Peripheral neuropathy), not on the checklist; its sound quote says "Progressive destruction of dorsal root ganglia accounts for ... neuropathy of sensory nerves" (PMID 23334592), the checklist's narrower term. Not mapped to HP:0003390 (Sensory axonal neuropathy): no quote says axonal
