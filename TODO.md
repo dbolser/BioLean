@@ -46,7 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.12m sickle cell symptoms toward 90 percent (6 no-quote links, jaundice meaning, place and seed the rest): Opus (personal), started 2026-12-16.
+- G3.12m done as PR 195 (sickle cell symptoms 11 to 26 of 28, 92.9 percent; the 90 bar rests on 2 shaky links: iron deficiency anaemia (PNH quote) and chest pain ('presumed')); landing agent auditing them and merging.
 - RA four symptoms one paper short (G3.10e-next + G3.10i): Opus (personal), started 2026-12-16.
 - G2.18d batch 3 reviews round (4 short cells; register ROUNDS + REVIEW_BLOCKS first): Opus (personal), started 2026-12-16.
 - G3.15q Fabry 25 placed symptom links: Opus (personal), started 2026-12-16.
