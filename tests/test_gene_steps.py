@@ -131,12 +131,13 @@ def test_ra_go_placed_gene_links_carry_their_go_seed_papers() -> None:
         if r["slug"] == "rheumatoid_arthritis" and r["pmids"]:
             seeds.setdefault(r["gene"], set()).update(r["pmids"].split("; "))
     go_placed = [k for k in links["links"] if k.get("go_step")]
-    # 10 from G3.8d (all with GO experimental seeds) + 12 from G3.8f (8 new genes + 4 second-step links)
-    assert len(go_placed) == 22
-    g38d = [k for k in go_placed[:10]]
+    # 10 from G3.8d (all with GO experimental seeds) + 12 from G3.8f (8 new genes + 4 second-step links), less EOMES,
+    # which G3.4c moved by hand from step 15 to step 2
+    assert len(go_placed) == 21
+    g38d = [k for k in go_placed[:9]]
     for k in g38d:
         assert set(k["seed_pmids"]) <= seeds[k["item_label"]]
-    for k in go_placed[10:]:
+    for k in go_placed[9:]:
         if k.get("seed_pmids"):
             assert all(p.isdigit() for p in k["seed_pmids"])
 
