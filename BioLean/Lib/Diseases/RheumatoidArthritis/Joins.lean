@@ -81,8 +81,8 @@ def join_gene_EOMES_leukocyteActivation : Derivation (.effect g_eomes .pos (.phe
 def join_gene_AIRE_autoimmuneResponse : Derivation (.effect g_aire .neg (.phenotype s_autoimmuneResponse)) := lit gene_AIRE_autoimmuneResponse
 def join_gene_CCR6_autoimmuneResponse : Derivation (.effect g_ccr6 .pos (.phenotype s_autoimmuneResponse)) := lit gene_CCR6_autoimmuneResponse
 def join_gene_FCGR2A_cytokines : Derivation (.effect g_fcgr2a .pos (.process s_inflammatoryCytokineProduction)) := lit gene_FCGR2A_cytokines
-def join_gene_IL13_cytokines : Derivation (.effect g_il13 .neg (.process s_inflammatoryCytokineProduction)) := lit gene_IL13_cytokines
--- gene_MACIR_cytokines: no statement, no join.
+-- gene_IL13_cytokines: no statement, no join.
+def join_gene_MACIR_cytokines : Derivation (.effect g_macir .neg (.process s_inflammatoryCytokineProduction)) := lit gene_MACIR_cytokines
 def join_gene_PTPN2_cytokineSignalling : Derivation (.effect g_ptpn2 .neg (.process s_jakSTATSignaling)) := lit gene_PTPN2_cytokineSignalling
 def join_gene_TRAF3IP2_cytokines : Derivation (.effect g_traf3ip2 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_TRAF3IP2_cytokines
 def join_gene_RUNX1_cytokines : Derivation (.effect g_runx1 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_RUNX1_cytokines
@@ -90,5 +90,14 @@ def join_gene_IL12B_autoimmuneResponse : Derivation (.effect g_il12b .pos (.phen
 def join_gene_IL23R_autoimmuneResponse : Derivation (.effect g_il23r .pos (.phenotype s_autoimmuneResponse)) := lit gene_IL23R_autoimmuneResponse
 def join_gene_REL_cytokines : Derivation (.effect g_rel .pos (.process s_inflammatoryCytokineProduction)) := lit gene_REL_cytokines
 def join_gene_ETS1_bCells : Derivation (.effect g_ets1 .neg (.phenotype s_bCellAndPlasmaCellResponses)) := lit gene_ETS1_bCells
+def join_gene_TNFRSF1A_nfkb : Derivation (.effect g_tnfrsf1a .pos (.phenotype s_nfBActivation)) := lit gene_TNFRSF1A_nfkb
+def join_gene_CD40_nfkb : Derivation (.effect g_cd40 .pos (.phenotype s_nfBActivation)) := lit gene_CD40_nfkb
+def join_gene_NFKBIE_nfkb : Derivation (.effect g_nfkbie .neg (.phenotype s_nfBActivation)) := lit gene_NFKBIE_nfkb
+def join_gene_TNIP1_nfkb : Derivation (.effect g_tnip1 .neg (.phenotype s_nfBActivation)) := lit gene_TNIP1_nfkb
+def join_gene_IFNGR2_cytokineSignalling : Derivation (.effect g_ifngr2 .pos (.process s_jakSTATSignaling)) := lit gene_IFNGR2_cytokineSignalling
+def join_gene_IFNAR2_cytokineSignalling : Derivation (.effect g_ifnar2 .pos (.process s_jakSTATSignaling)) := lit gene_IFNAR2_cytokineSignalling
+def join_gene_SH2B3_cytokineSignalling : Derivation (.effect g_sh2b3 .neg (.process s_jakSTATSignaling)) := lit gene_SH2B3_cytokineSignalling
+def join_gene_IL2RA_autoimmuneResponse : Derivation (.effect g_il2ra .neg (.phenotype s_autoimmuneResponse)) := lit gene_IL2RA_autoimmuneResponse
+def join_gene_BCL2L11_autoimmuneResponse : Derivation (.effect g_bcl2l11 .neg (.phenotype s_autoimmuneResponse)) := lit gene_BCL2L11_autoimmuneResponse
 
 end BioLean.Diseases.RheumatoidArthritis
