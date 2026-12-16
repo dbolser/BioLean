@@ -104,6 +104,12 @@ def text_of(node: Node) -> str:
     return (node.name if node.node_kind == "step" else label).lower()
 
 
+# Papers a person found by Europe PMC sentence search, read after DisMech's (G3.12n).
+HAND_SEEDS: dict[str, dict[str, list[str]]] = {
+    "sickle_cell_disease": {"vasoOcclusion__chestPain": ["1869989", "1672922", "7637747"]},
+}
+
+
 def meaning(disease: str, agent: str, target: str, effect: str = "raises") -> str:
     if effect == "lowers":
         return (f"In {disease}, {agent.lower()} lowers {target.lower()}. The quote must name both and say that the "
@@ -130,7 +136,8 @@ def links_file(sk: Skeleton, old: dict[str, dict] | None = None) -> dict:
             "target": link.target.name,
             "meaning": old.get(link.ident, {}).get("meaning")
             or meaning(disease, link.source.name, link.target.name, named),
-            "seed_pmids": list(dict.fromkeys(str(p) for p, polarity, _ in link.candidates if polarity == "supports")),
+            "seed_pmids": list(dict.fromkeys([str(p) for p, polarity, _ in link.candidates if polarity == "supports"]
+                                             + HAND_SEEDS.get(sk.slug, {}).get(link.ident, []))),
             "lean": {
                 "name": name,
                 "text": f"{text_of(link.source)} {effect} {text_of(link.target)}",

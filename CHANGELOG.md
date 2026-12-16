@@ -18,6 +18,31 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - The lead rejected the definition paper's own basophil phenotype (PMID 18466030, "basophils in control cases ... CD25
   (dim)") as about basophils as a whole, as for the 3 earlier basophil quotes.
 
+## 2026-12-16 (G1.13t, u: the facts the closure rebuild lost, stated as claims)
+
+- **G1 96.7 to 98.0 percent (291 to 295 of 301).** 3.3.4.1-7, 3.4.2-2, 3.4.2-7 and 3.8.4.3-2 are whole again for
+  both judges after 12 claims state the facts G1.13s's ontology labels and fresh draws lost (minisatellite is a VNTR,
+  the coding strand matches the mRNA, capillary beds lie close to every cell, the lymph drains the fluid that did not
+  return, mRNA carries a sequence of codons, hydrogen bonds hold tRNA's clover leaf). Facts stated 762 to 768 of 780.
+- **When an ontology label drops our word, state the link as a claim, not a label.** VNTR has no term in any pinned
+  ontology (SO keeps it as a synonym of minisatellite), so it is local, `BLN:VNTR`, and the claims say minisatellite
+  is one. 3.4.2-2 F3 stays Haiku's luck: two of three draws still miss it; Opus's tie-break calls it whole.
+  `docs/g1-judge.md`, "G1.13t, u".
+
+## 2026-12-16 (G3.12n: sickle cell disease, 27 of 28 symptoms, counts for G3)
+
+- **Sickle cell symptoms 24 to 27 of 28 (85.7 to 96.4 percent); sickle cell is the 2nd small disease at 90 or more
+  (G3 small 1 to 2 of 100).** Chest pain (sternal infarction named as the cause, 1869989), abdominal pain (sickling
+  named as the usual cause, 20215064 and 4 more) and target cells (sequelae of asplenia, 31696780) joined. Target
+  cells rests on one side sentence of a mouse paper that the two checkers parsed differently; without it, 26 of 28
+  (92.9), still counting.
+- **Iron deficiency anaemia stays unjoined and may be false for sickle cell disease:** the only quotes for it are about
+  other haemolysis (PNH, a runner's foot strikes), and a sickle cell systematic review says haemolysis protects
+  against it.
+- **A person's sentence search of Europe PMC abstracts found in minutes what 29 to 51 searcher-read papers had not**:
+  grep each hit's abstract for sentences holding both the symptom and its cause, then seed those papers. Worth trying
+  first on other one-quote-short links. `docs/g3-joins.md`, "G3.12n".
+
 ## 2026-12-16 (G3.15q: Fabry disease, the 25 placed symptom links searched)
 
 - **Fabry disease's lowest share 25.4 to 28.4 percent (symptoms 17 to 19 of 67).** Nephropathy (from podocyte injury)

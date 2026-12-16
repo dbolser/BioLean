@@ -74,14 +74,18 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0034280": [("Abnormality of the Spleen", "hyposplenism leaves target cells in the blood")],
     },
 }
-# Seeds for a placed link that no earlier quoted paper names by the symptom's label: the papers quoted for the
-# skeleton link whose mechanism it shares (G3.12m).
+# Seeds a person chose: for a placed link that no earlier quoted paper names by the symptom's label, the papers quoted
+# for the skeleton link whose mechanism it shares (G3.12m), which also stand in for `imported_pmids`; or papers found
+# by hand (G3.12n). Every link's hand seeds go after its other seeds.
 HAND_SEEDS: dict[str, dict[str, list[str]]] = {
     "sickle_cell_disease": {  # quoted for hemoglobinPolymerization__redBloodCellSickling, chronicOrganDamage__recurrentInfections
         "hemoglobinPolymerization__increasedRedCellSicklingTendency": ["43087923", "42652065", "40324066", "42621990",
                                                                        "40934727", "38004527"],
         "chronicOrganDamage__recurrentBacterialInfections": ["42411720", "42621990", "41952925", "42756920", "42666996",
                                                              "33353987"],
+        # G3.12n: papers a person found by Europe PMC sentence search, read before any searcher's papers
+        "vasoOcclusion__abdominalPain": ["20215064", "30843001", "31949419", "27039317", "15833695", "18390028"],
+        "abnormalityOfTheSpleen__targetCells": ["31696780", "7281006", "28476929", "31010830"],
     },
 }
 
@@ -309,7 +313,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
             neg, named = sl.flipped(step), "lowers" if sl.named_for_function(step) else "raises"
             link_id = f"{step.ident[2:]}__{ident[2:]}"
             cached = sorted(named_in, key=lambda pmid: pmid not in for_step.get(step_name, ()))[:SEEDS]  # the step's own first
-            cached = cached or HAND_SEEDS.get(slug, {}).get(f"{step.ident[2:]}__{ident[2:]}", [])
+            cached = cached or HAND_SEEDS.get(slug, {}).get(link_id, [])
             links.append({
                 "id": link_id,
                 "agent": step.name,
@@ -325,7 +329,8 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
                 or symptom_meaning(disease, step.name, hp.names(r["hpo_id"]), named == "lowers",
                                    wording.get(step.name)),
                 "imported_pmids": {"earlier quoted papers that name the symptom": cached},
-                "seed_pmids": list(dict.fromkeys([p for p in r["hpoa_pmids"].split("; ") if p] + cached)),
+                "seed_pmids": list(dict.fromkeys([p for p in r["hpoa_pmids"].split("; ") if p] + cached
+                                                 + HAND_SEEDS.get(slug, {}).get(link_id, []))),
                 "lean": {
                     "name": "st_" + link_id.replace("__", "_"),
                     "text": f"{sl.text_of(step)} {'lowers' if neg else 'raises'} {r['label'].lower()}",
