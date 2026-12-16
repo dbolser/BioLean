@@ -1,0 +1,254 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "query_filter": "PUB_TYPE:review",
+ "links": [
+  {
+   "id": "CL_0020001-marker",
+   "kind": "cell",
+   "agent": "V1delta gamma-delta T cell",
+   "effect": "marker",
+   "targets": [
+    "CX3C chemokine receptor 1"
+   ],
+   "need": 1,
+   "meaning": "A mature gamma-delta T Cell with T cell receptors consisting of the Vδ1 segment paired with various V gamma chains. This cell is enriched in the gut, skin (Davey et al., 2018) and the female reproductive tract (Wu et al., 2022). It exhibits potent cytotoxic capabilities through perforin/granzyme and death receptor pathways.",
+   "seed_pmids": [],
+   "cell": "CL:0020001",
+   "objects": {
+    "CX3C chemokine receptor 1": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001206"
+    }
+   }
+  },
+  {
+   "id": "CL_0020034-marker",
+   "kind": "cell",
+   "agent": "stem cell memory CD8-positive, alpha-beta T cell",
+   "effect": "marker",
+   "targets": [
+    "FAS",
+    "interleukin-2 receptor subunit beta (CD122)"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive memory alpha-beta T cell with stem-like properties that is long-lived, retains a naïve-like phenotype, and exhibits self-renewal and multipotent differentiation capacity. This cell acts as a stem-like reservoir capable of regenerating central and effector memory T cell subsets. Also called: CD8+ T memory stem cell; CD8+ TSCM cell; CD8-positive TSCM cell; stem cell memory CD8+ alpha-beta T cell; stem cell memory CD8+ T-cell; stem cell memory CD8+ T-lymphocyte; stem cell memory CD8-positive, alpha-beta T lymphocyte; stem cell–like memory CD8+ T cell; stem cell–like memory CD8-positive, alpha-beta T cell.",
+   "seed_pmids": [],
+   "cell": "CL:0020034",
+   "objects": {
+    "FAS": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11920"
+    },
+    "interleukin-2 receptor subunit beta (CD122)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001381"
+    }
+   }
+  },
+  {
+   "id": "CL_4033039-marker",
+   "kind": "cell",
+   "agent": "lung resident memory CD8-positive, alpha-beta T cell",
+   "effect": "marker",
+   "targets": [
+    "CD69 molecule"
+   ],
+   "need": 1,
+   "meaning": "An alpha-beta CD8 T cell that resides in the lung.",
+   "seed_pmids": [],
+   "cell": "CL:4033039",
+   "objects": {
+    "CD69 molecule": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001343"
+    }
+   }
+  },
+  {
+   "id": "CL_4033087-marker",
+   "kind": "cell",
+   "agent": "placental resident macrophage",
+   "effect": "marker",
+   "targets": [
+    "CD14 molecule"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage that is part of the placenta. This cell helps preventing immunological rejection of the fetus by modulating the immune environment. A placental resident macrophage has high plasticity to adapt to the changing needs of each phase of pregnancy.",
+   "seed_pmids": [],
+   "cell": "CL:4033087",
+   "objects": {
+    "CD14 molecule": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001889"
+    }
+   }
+  },
+  {
+   "id": "CL_4042003-marker",
+   "kind": "cell",
+   "agent": "border associated macrophage",
+   "effect": "marker",
+   "targets": [
+    "LYVE1"
+   ],
+   "need": 1,
+   "meaning": "A central nervous system macrophage that is part of a choroid plexus, a meninx and a perivascular space. A border associated macrophage interacts with various components of the CNS vasculature and meninges, it participates in immune surveillance and in the regulation of the blood brain barrier.",
+   "seed_pmids": [],
+   "cell": "CL:4042003",
+   "objects": {
+    "LYVE1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:14687"
+    }
+   }
+  },
+  {
+   "id": "CL_4033042-marker",
+   "kind": "cell",
+   "agent": "metallothionein-positive alveolar macrophage",
+   "effect": "marker",
+   "targets": [
+    "MT2A",
+    "MT1X"
+   ],
+   "need": 1,
+   "meaning": "An alveolar macrophage that expresses metallothionein. Also called: alveolar macrophage metallothionein-positive; alveolar macrophage MT-positive.",
+   "seed_pmids": [],
+   "cell": "CL:4033042",
+   "objects": {
+    "MT2A": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7406"
+    },
+    "MT1X": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7405"
+    }
+   }
+  },
+  {
+   "id": "CL_0000779-function",
+   "kind": "cell",
+   "agent": "multinuclear osteoclast",
+   "effect": "function",
+   "targets": [
+    "collagen catabolic process"
+   ],
+   "need": 1,
+   "meaning": "A specialized multinuclear osteoclast, forming a syncytium through the fusion of mononuclear precursor cells, associated with the absorption and removal of bone. Also called: multinucleated osteoclast.",
+   "seed_pmids": [],
+   "cell": "CL:0000779",
+   "objects": {
+    "collagen catabolic process": {
+     "rel": "RO:0002215",
+     "curie": "GO:0030574"
+    }
+   }
+  },
+  {
+   "id": "CL_0020001-function",
+   "kind": "cell",
+   "agent": "V1delta gamma-delta T cell",
+   "effect": "function",
+   "targets": [
+    "T cell mediated cytotoxicity",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A mature gamma-delta T Cell with T cell receptors consisting of the Vδ1 segment paired with various V gamma chains. This cell is enriched in the gut, skin (Davey et al., 2018) and the female reproductive tract (Wu et al., 2022). It exhibits potent cytotoxic capabilities through perforin/granzyme and death receptor pathways.",
+   "seed_pmids": [],
+   "cell": "CL:0020001",
+   "objects": {
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0020033-function",
+   "kind": "cell",
+   "agent": "stem cell memory CD4-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "T cell proliferation",
+    "stem cell population maintenance"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive memory alpha-beta T cell with stem-like properties that is long-lived, retains a naïve-like phenotype, and exhibits self-renewal and multipotent differentiation capacity. This cell acts as a stem-like reservoir capable of regenerating central and effector memory T cell subsets. Also called: CD4+ T memory stem cell; CD4+ TSCM cell; CD4-positive TSCM cell; stem cell memory CD4+ alpha-beta T cell; stem cell memory CD4+ T-cell; stem cell memory CD4+ T-lymphocyte; stem cell memory CD4-positive, alpha-beta T lymphocyte; stem cell–like memory CD4+ T cell; stem cell–like memory CD4-positive, alpha-beta T cell.",
+   "seed_pmids": [],
+   "cell": "CL:0020033",
+   "objects": {
+    "T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042098"
+    },
+    "stem cell population maintenance": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019827"
+    }
+   }
+  },
+  {
+   "id": "CL_4033087-function",
+   "kind": "cell",
+   "agent": "placental resident macrophage",
+   "effect": "function",
+   "targets": [
+    "maternal process involved in female pregnancy"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage that is part of the placenta. This cell helps preventing immunological rejection of the fetus by modulating the immune environment. A placental resident macrophage has high plasticity to adapt to the changing needs of each phase of pregnancy.",
+   "seed_pmids": [],
+   "cell": "CL:4033087",
+   "objects": {
+    "maternal process involved in female pregnancy": {
+     "rel": "RO:0002215",
+     "curie": "GO:0060135"
+    }
+   }
+  },
+  {
+   "id": "CL_4042003-function",
+   "kind": "cell",
+   "agent": "border associated macrophage",
+   "effect": "function",
+   "targets": [
+    "regulation of blood-brain barrier permeability"
+   ],
+   "need": 1,
+   "meaning": "A central nervous system macrophage that is part of a choroid plexus, a meninx and a perivascular space. A border associated macrophage interacts with various components of the CNS vasculature and meninges, it participates in immune surveillance and in the regulation of the blood brain barrier.",
+   "seed_pmids": [],
+   "cell": "CL:4042003",
+   "objects": {
+    "regulation of blood-brain barrier permeability": {
+     "rel": "RO:0002215",
+     "curie": "GO:1905603"
+    }
+   }
+  },
+  {
+   "id": "CL_4033042-function",
+   "kind": "cell",
+   "agent": "metallothionein-positive alveolar macrophage",
+   "effect": "function",
+   "targets": [
+    "cellular response to zinc ion"
+   ],
+   "need": 1,
+   "meaning": "An alveolar macrophage that expresses metallothionein. Also called: alveolar macrophage metallothionein-positive; alveolar macrophage MT-positive.",
+   "seed_pmids": [],
+   "cell": "CL:4033042",
+   "objects": {
+    "cellular response to zinc ion": {
+     "rel": "RO:0002215",
+     "curie": "GO:0071294"
+    }
+   }
+  }
+ ]
+}

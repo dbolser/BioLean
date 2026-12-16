@@ -31,17 +31,17 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 151 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 171 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
-Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 430 with a
-marker, 288 with a function, 257 with all three. The plan's G2 cells layer counts a cell when all
+Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 445 with a
+marker, 305 with a function, 269 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
-375 of 576 cells have a definition citing a paper, 391 a paper on their lineage with the checked
+375 of 576 cells have a definition citing a paper, 394 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-231 of 576 (`with_all_paper`); without mouse evidence, 188. -/
+246 of 576 (`with_all_paper`); without mouse evidence, 198. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -292,7 +292,7 @@ def cell_CL_0000453 : Cell := Cell.cite [(18082389, 2008), (17850486, 2007)] ⟨
   [capableOfP .subclass CL_0000453 GO_0002828]⟩
 
 /-- connective tissue type mast cell -/
-def cell_CL_0000484 : Cell := Cell.cite [(19923473, 2009), (9354811, 1997)] ⟨CL_0000484,
+def cell_CL_0000484 : Cell := Cell.quote quoted_CL_0000484 <| Cell.cite [(19923473, 2009), (9354811, 1997)] ⟨CL_0000484,
   [isA .inferred CL_0000484 CL_0000097,
    isA .subclass CL_0000484 CL_0002320],
   [],
@@ -587,7 +587,7 @@ def cell_CL_0000777 : Cell := Cell.cite [(1600140, 1992), (16146841, 2005)] ⟨C
    capableOfP .subclass CL_0000777 GO_0048771]⟩
 
 /-- mononuclear osteoclast -/
-def cell_CL_0000778 : Cell := Cell.cite [(12713016, 2003), (15055519, 2004), (17380158, 2007), (9415452, 1997)] ⟨CL_0000778,
+def cell_CL_0000778 : Cell := Cell.quote quoted_CL_0000778 <| Cell.cite [(12713016, 2003), (15055519, 2004), (17380158, 2007), (9415452, 1997)] ⟨CL_0000778,
   [isA .inferred CL_0000778 CL_0000092,
    isA .subclass CL_0000778 CL_0000113],
   [],
@@ -1032,7 +1032,7 @@ def cell_CL_0000863 : Cell := Cell.quote quoted_CL_0000863 <| Cell.go (go_CL_000
    capableOfP .subclass CL_0000863 GO_0045428]⟩
 
 /-- tissue-resident macrophage -/
-def cell_CL_0000864 : Cell := Cell.cite [(19770654, 2010)] ⟨CL_0000864,
+def cell_CL_0000864 : Cell := Cell.quote quoted_CL_0000864 <| Cell.cite [(19770654, 2010)] ⟨CL_0000864,
   [isA .inferred CL_0000864 CL_0000235],
   [],
   []⟩
@@ -1865,7 +1865,7 @@ def cell_CL_0000974 : Cell := Cell.go deftext_CL_0000974 <| Cell.cite [(16014527
   []⟩
 
 /-- short lived plasma cell -/
-def cell_CL_0000975 : Cell := Cell.cite [(16014527, 2005)] ⟨CL_0000975,
+def cell_CL_0000975 : Cell := Cell.quote quoted_CL_0000975 <| Cell.cite [(16014527, 2005)] ⟨CL_0000975,
   [isA .inferred CL_0000975 CL_0000786],
   [],
   []⟩
@@ -2394,7 +2394,7 @@ def cell_CL_0001067 : Cell := Cell.quote quoted_CL_0001067 <| Cell.cite [(233484
   [capableOfP .subclass CL_0001067 GO_0032609]⟩
 
 /-- ILC1 -/
-def cell_CL_0001068 : Cell := Cell.cite [(23292121, 2013), (23348417, 2013)] ⟨CL_0001068,
+def cell_CL_0001068 : Cell := Cell.quote quoted_CL_0001068 <| Cell.cite [(23292121, 2013), (23348417, 2013)] ⟨CL_0001068,
   [isA .subclass CL_0001068 CL_0001067],
   [],
   []⟩
@@ -2733,7 +2733,7 @@ def cell_CL_0002059 : Cell := Cell.quote quoted_CL_0002059 <| Cell.mark hubmap_C
   []⟩
 
 /-- melanophage -/
-def cell_CL_0002060 : Cell := Cell.cite [(20479296, 2010), (2943821, 1986)] ⟨CL_0002060,
+def cell_CL_0002060 : Cell := Cell.quote quoted_CL_0002060 <| Cell.cite [(20479296, 2010), (2943821, 1986)] ⟨CL_0002060,
   [isA .inferred CL_0002060 CL_0000864],
   [],
   []⟩
@@ -2956,7 +2956,7 @@ def cell_CL_0002128 : Cell := Cell.cite [(19201830, 2009), (22343568, 2012)] ⟨
   [capableOfP .subclass CL_0002128 GO_0032620]⟩
 
 /-- epithelioid macrophage -/
-def cell_CL_0002150 : Cell := Cell.cite [(12673090, 2003)] ⟨CL_0002150,
+def cell_CL_0002150 : Cell := Cell.quote quoted_CL_0002150 <| Cell.cite [(12673090, 2003)] ⟨CL_0002150,
   [isA .subclass CL_0002150 CL_0000235,
    developsFrom .subclass CL_0002150 CL_0000861],
   [],
@@ -3909,7 +3909,7 @@ def cell_CL_0009038 : Cell := ⟨CL_0009038,
   []⟩
 
 /-- lymphocyte of small intestine lamina propria -/
-def cell_CL_0009044 : Cell := Cell.cite [(26551552, 2016)] ⟨CL_0009044,
+def cell_CL_0009044 : Cell := Cell.quote quoted_CL_0009044 <| Cell.cite [(26551552, 2016)] ⟨CL_0009044,
   [isA .subclass CL_0009044 CL_0000542],
   [],
   []⟩
@@ -3963,7 +3963,7 @@ def cell_CL_0009060 : Cell := ⟨CL_0009060,
   []⟩
 
 /-- germinal center T cell -/
-def cell_CL_0009062 : Cell := Cell.cite [(21739669, 2011)] ⟨CL_0009062,
+def cell_CL_0009062 : Cell := Cell.quote quoted_CL_0009062 <| Cell.cite [(21739669, 2011)] ⟨CL_0009062,
   [isA .subclass CL_0009062 CL_0002038],
   [],
   []⟩
@@ -4061,7 +4061,7 @@ def cell_CL_0011031 : Cell := Cell.mark hubmap_CL_0011031 <| Cell.go go_CL_00110
   []⟩
 
 /-- segmented neutrophil of bone marrow -/
-def cell_CL_0011114 : Cell := Cell.cite [(11138622, 2001), (15514007, 2005)] ⟨CL_0011114,
+def cell_CL_0011114 : Cell := Cell.quote quoted_CL_0011114 <| Cell.cite [(11138622, 2001), (15514007, 2005)] ⟨CL_0011114,
   [isA .subclass CL_0011114 CL_0000096,
    isA .subclass CL_0011114 CL_1001610],
   [],
@@ -4088,13 +4088,13 @@ def cell_CL_0017009 : Cell := Cell.quote quoted_CL_0017009 <| Cell.cite [(284283
   []⟩
 
 /-- lung parenchyma resident eosinophil -/
-def cell_CL_0019015 : Cell := Cell.cite [(27548519, 2016)] ⟨CL_0019015,
+def cell_CL_0019015 : Cell := Cell.quote quoted_CL_0019015 <| Cell.cite [(27548519, 2016)] ⟨CL_0019015,
   [isA .subclass CL_0019015 CL_0000774],
   [],
   []⟩
 
 /-- V1delta gamma-delta T cell -/
-def cell_CL_0020001 : Cell := Cell.cite [(25991474, 2015), (29680462, 2018), (35637401, 2022), (37989744, 2023)] ⟨CL_0020001,
+def cell_CL_0020001 : Cell := Cell.quote quoted_CL_0020001 <| Cell.cite [(25991474, 2015), (29680462, 2018), (35637401, 2022), (37989744, 2023)] ⟨CL_0020001,
   [isA .subclass CL_0020001 CL_0000800],
   [],
   []⟩
@@ -4188,7 +4188,7 @@ def cell_CL_1000698 : Cell := ⟨CL_1000698,
   []⟩
 
 /-- kidney resident dendritic cell -/
-def cell_CL_1000699 : Cell := Cell.cite [(25266210, 2014)] ⟨CL_1000699,
+def cell_CL_1000699 : Cell := Cell.quote quoted_CL_1000699 <| Cell.cite [(25266210, 2014)] ⟨CL_1000699,
   [isA .subclass CL_1000699 CL_0001007,
    isA .subclass CL_1000699 CL_1000500],
   [],
@@ -4214,7 +4214,7 @@ def cell_CL_2000006 : Cell := ⟨CL_2000006,
   []⟩
 
 /-- hepatic pit cell -/
-def cell_CL_2000054 : Cell := Cell.cite [(9408963, 1997)] ⟨CL_2000054,
+def cell_CL_2000054 : Cell := Cell.quote quoted_CL_2000054 <| Cell.cite [(9408963, 1997)] ⟨CL_2000054,
   [isA .subclass CL_2000054 CL_4047101],
   [],
   []⟩
@@ -4294,7 +4294,7 @@ def cell_CL_4033041 : Cell := Cell.cite [(37291214, 2023)] ⟨CL_4033041,
   []⟩
 
 /-- metallothionein-positive alveolar macrophage -/
-def cell_CL_4033042 : Cell := Cell.cite [(37291214, 2023)] ⟨CL_4033042,
+def cell_CL_4033042 : Cell := Cell.quote quoted_CL_4033042 <| Cell.cite [(37291214, 2023)] ⟨CL_4033042,
   [isA .subclass CL_4033042 CL_0000583],
   [],
   []⟩
@@ -4308,7 +4308,7 @@ def cell_CL_4033043 : Cell := Cell.quote quoted_CL_4033043 <| Cell.cite [(333829
   []⟩
 
 /-- lung migratory dendritic cell -/
-def cell_CL_4033045 : Cell := Cell.cite [(34516781, 2021)] ⟨CL_4033045,
+def cell_CL_4033045 : Cell := Cell.quote quoted_CL_4033045 <| Cell.cite [(34516781, 2021)] ⟨CL_4033045,
   [isA .subclass CL_4033045 CL_0000451],
   [],
   []⟩
@@ -4408,7 +4408,7 @@ def cell_CL_4033086 : Cell := Cell.quote quoted_CL_4033086 <| Cell.cite [(312570
   []⟩
 
 /-- placental resident macrophage -/
-def cell_CL_4033087 : Cell := Cell.cite [(39007150, 2024)] ⟨CL_4033087,
+def cell_CL_4033087 : Cell := Cell.quote quoted_CL_4033087 <| Cell.cite [(39007150, 2024)] ⟨CL_4033087,
   [isA .subclass CL_4033087 CL_0000864],
   [],
   []⟩
@@ -4427,7 +4427,7 @@ def cell_CL_4033094 : Cell := Cell.quote quoted_CL_4033094 <| Cell.cite [(308731
   []⟩
 
 /-- border associated macrophage -/
-def cell_CL_4042003 : Cell := Cell.cite [(37232741, 2023), (37626977, 2023)] ⟨CL_4042003,
+def cell_CL_4042003 : Cell := Cell.quote quoted_CL_4042003 <| Cell.cite [(37232741, 2023), (37626977, 2023)] ⟨CL_4042003,
   [isA .subclass CL_4042003 CL_0000878],
   [],
   []⟩
@@ -4445,7 +4445,7 @@ def cell_CL_4042005 : Cell := Cell.cite [(38347231, 2024)] ⟨CL_4042005,
   []⟩
 
 /-- dural macrophage -/
-def cell_CL_4042006 : Cell := Cell.cite [(31061494, 2019)] ⟨CL_4042006,
+def cell_CL_4042006 : Cell := Cell.quote quoted_CL_4042006 <| Cell.cite [(31061494, 2019)] ⟨CL_4042006,
   [isA .subclass CL_4042006 CL_4042003],
   [],
   []⟩
@@ -4554,7 +4554,7 @@ def cell_CL_4072015 : Cell := Cell.quote quoted_CL_4072015 <| Cell.cite [(268137
   []⟩
 
 /-- pancreatic islet macrophage -/
-def cell_CL_4082001 : Cell := Cell.cite [(31836875, 2020), (6377311, 1984)] ⟨CL_4082001,
+def cell_CL_4082001 : Cell := Cell.quote quoted_CL_4082001 <| Cell.cite [(31836875, 2020), (6377311, 1984)] ⟨CL_4082001,
   [isA .subclass CL_4082001 CL_0000864],
   [],
   []⟩
@@ -5165,13 +5165,13 @@ def cells : List Cell := [
 /-! The G2 cells share, pinned: the counts the script printed, checked by the kernel. -/
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
-theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 430 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 288 := by decide +kernel
+theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 445 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 305 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    257 := by decide +kernel
-theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 391 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 231 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 188 :=
+    269 := by decide +kernel
+theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 394 := by decide +kernel
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 246 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 198 :=
   by decide +kernel
 
 end BioLean.Immune.CL

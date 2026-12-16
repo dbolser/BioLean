@@ -9,3 +9,10 @@ CL_0000815-isa-03	CL_0000815-isa	37619505	Tregs are a specialized subset of matu
 CL_0000815-isa-04	CL_0000815-isa	38129374	Tregs are a subset of mature T cells with regulatory function, which play an important role in maintaining self-tolerance and regulating the overall immune response to infection or tumor cells.	support
 CL_0000815-isa-05	CL_0000815-isa	39050796	Tregs are a highly differentiated subset of mature T cells that play a key role in maintaining self-immune homeostasis and are closely related to infections, inflammation, immune-related diseases, and tumors.	support
 CL_0000817-isa-01	CL_0000817-isa	33324003	Unlike CD20, CD19 is expressed on bone marrow-resident pro-B cells and pre-B cells as well as some PBs and PCs105 (although the most mature PCs, the LLPCs, many of which reside in the gut, are CD19− (ref.106)).	support
+CL_0000084-isa-01	CL_0000084-isa	31416180	T cells are a type of lymphocyte that grow in the thymus and are responsible for the immunological recognition of pathogens.	support
+CL_0000084-isa-02	CL_0000084-isa	32316260	T cells are a type of lymphocyte that develop in the thymus gland and play a central role in the adaptive immune response.	support
+CL_0000084-isa-03	CL_0000084-isa	33720948	T cells are a subset of lymphocytes that have a central role in adaptive immune response.	support
+CL_0000084-isa-04	CL_0000084-isa	37685653	T cells are a type of lymphocyte that plays a central role in adaptive immunity.	support
+CL_0000113-isa-01	CL_0000113-isa	26124761	The MPS was conceived in the 1960s by van Furth to encompass a family of phagocytic mononuclear leukocytes regarded as functional variations of monocytes (6).	support
+CL_0000785-isa-01	CL_0000785-isa	34206848	In addition to antibody production, mature B cells act as uniquely specialized professional antigen-presenting cells (APC).	support
+CL_0000813-isa-01	CL_0000813-isa	24379987	Based on maturation status, mature T cells are divided into naive cells, effector cells, memory T cells, and exhausted/anergic cells; each subset expresses specific surface molecules, including CCR7, CD45RA, CD70, and CD2714,15.	support

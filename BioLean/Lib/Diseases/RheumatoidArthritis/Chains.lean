@@ -337,5 +337,43 @@ def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia :=
   viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_neutropenia))
 def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia :=
   viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_neutropenia)))
+def chain_step_lactate_hyperplasia_synovium_limitedMobility :=
+  viaPhenotype (lit step_lactate_hyperplasia) (lit synovium_limitedMobility)
+def chain_step_glycolysis_lactate_step_lactate_hyperplasia_synovium_limitedMobility :=
+  viaPhenotype (lit step_glycolysis_lactate) (viaPhenotype (lit step_lactate_hyperplasia) (lit synovium_limitedMobility))
+def chain_step_hypoxia_glycolysis_step_glycolysis_lactate_step_lactate_hyperplasia_synovium_limitedMobility :=
+  viaProcess (lit step_hypoxia_glycolysis) (viaPhenotype (lit step_glycolysis_lactate) (viaPhenotype (lit step_lactate_hyperplasia) (lit synovium_limitedMobility)))
+def chain_gene_PTPN22_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_PTPN22_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_CTLA4_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_CTLA4_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_ETS1_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_ETS1_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_BACH2_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_BACH2_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_ICOS_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_ICOS_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_AIRE_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_AIRE_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_CCR6_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_CCR6_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_IL12B_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_IL12B_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_IL23R_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_IL23R_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_IL2RA_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_IL2RA_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_BCL2L11_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_BCL2L11_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_IRF4_bCells_bCells_esr :=
+  viaPhenotype (lit gene_IRF4_bCells) (lit bCells_esr)
+def chain_gene_ETS1_bCells_bCells_esr :=
+  viaPhenotype (lit gene_ETS1_bCells) (lit bCells_esr)
+def chain_step_periodontal_bCells_bCells_esr :=
+  viaPhenotype (lit step_periodontal_bCells) (lit bCells_esr)
+def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_esr :=
+  viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_esr))
+def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_esr :=
+  viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_esr)))
 
 end BioLean.Diseases.RheumatoidArthritis

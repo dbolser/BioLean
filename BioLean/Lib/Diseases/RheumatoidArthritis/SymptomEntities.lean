@@ -30,4 +30,14 @@ def limitationOfJointMobility : Entity .phenotype := ⟨"HP:0001376", "Limitatio
 def subcutaneousNodule : Entity .phenotype := ⟨"HP:0001482", "Subcutaneous nodule"⟩
 def neutropenia : Entity .phenotype := ⟨"HP:0001875", "Decreased total neutrophil count"⟩
 
+-- G3.10e: the Felty-syndrome infections, reached from the low neutrophil count (a symptom), not from a step.
+def recurrentInfections : Entity .phenotype := ⟨"HP:0002719", "Recurrent infections"⟩
+def recurrentRespiratoryInfections : Entity .phenotype := ⟨"HP:0002205", "Recurrent respiratory infections"⟩
+def recurrentPneumonia : Entity .phenotype := ⟨"HP:0006532", "Recurrent pneumonia"⟩
+def sinusitis : Entity .phenotype := ⟨"HP:0000246", "Sinusitis"⟩
+def chronicOtitisMedia : Entity .phenotype := ⟨"HP:0000389", "Chronic otitis media"⟩
+def recurrentPharyngitis : Entity .phenotype := ⟨"HP:0100776", "Recurrent pharyngitis"⟩
+def rhinitis : Entity .phenotype := ⟨"HP:0012384", "Rhinitis"⟩
+def immunodeficiency : Entity .phenotype := ⟨"HP:0002721", "Immunodeficiency"⟩
+
 end BioLean.Diseases.RheumatoidArthritis

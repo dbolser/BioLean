@@ -363,6 +363,7 @@ def test_cell_quote_links_are_current():
     subprocess.run([sys.executable, str(QUOTES), 'lineage', '--check'], check=True, capture_output=True)
     subprocess.run([sys.executable, str(QUOTES), 'marker-candidates', '--check'], check=True, capture_output=True)
     subprocess.run([sys.executable, str(QUOTES), 'candidate-lineage', '--check'], check=True, capture_output=True)
+    subprocess.run([sys.executable, str(QUOTES), 'block-reviews', '--check'], check=True, capture_output=True)
     links = json.loads((DATA / 'cell_quote_links.json').read_text())['links']
     assert all(p.isdigit() for k in links for p in k['seed_pmids'])  # seeds are PMIDs, nothing else
 
@@ -437,3 +438,13 @@ def test_candidate_marker_rows_pass_d9():
         cells = {r['id'] for r in csv.DictReader(f, delimiter='\t')}
     got = import_cl.candidate_markers(terms, import_cl.asctb_markers(cells))
     assert len(got) == len(import_cl.candidate_marker_rows()) and {c for c, _ in got} <= cells
+
+
+def test_block_cells(tmp_path):
+    """`block_cells` reads the cells of one commented block of a candidate file, up to the next comment line."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import cell_quotes as cq
+    f = tmp_path / 'c.tsv'
+    f.write_text('# head\ncell\tlabel\nCL:1\ta\n# G2.18d batch 1 (x)\nCL:2\tb\nCL:2\tb\nCL:3\tc\n# G2.18d batch 2\nCL:4\td\n')
+    assert cq.block_cells(f, 'G2.18d batch 1') == ['CL:2', 'CL:3']
+    assert cq.block_cells(f, 'G2.18d batch 2') == ['CL:4']
