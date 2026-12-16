@@ -67,12 +67,13 @@ def thiomargarita : Entity .taxon := ⟨"NCBITaxon:2022461", "Candidatus Thiomar
 /-- A fern genus; its sperm have centrioles (Mizukami 1966). Added in review for case C03. -/
 def marsilea     : Entity .taxon := ⟨"NCBITaxon:13815", "Marsilea"⟩
 
-/-- Which members the imported NCBITaxon closure (`BioLean/Ontology/IsA.lean`) knows. The rest need
-the lineage table below: a vocabulary gap, the same for every option. -/
+/-- Which members the imported NCBITaxon closure (`BioLean/Ontology/IsA.lean`) knows. When this program ran, 18 of
+them were outside it and needed the lineage table below. They were missing only because the used-curie list predated
+this file: once the closure was rebuilt from every used curie (G1.13s, 2026-12-14), all 27 are known. -/
 theorem known_members :
-    [ecoli, halo, sulfo, euglena, paramecium, yeast, arabidopsis, human, dmel].all Taxa.known = true ∧
-    [vcholerae, synechocystis, gloeobacter, hvol, thermoplasma, msmithii, pfal, chlamy, tbrucei,
-      epifagus, schmidtea, amphimedon, octopus, scyliorhinus, danio, anolis, thiomargarita, marsilea].all (!Taxa.known ·) = true := by
+    [ecoli, halo, sulfo, euglena, paramecium, yeast, arabidopsis, human, dmel,
+      vcholerae, synechocystis, gloeobacter, hvol, thermoplasma, msmithii, pfal, chlamy, tbrucei,
+      epifagus, schmidtea, amphimedon, octopus, scyliorhinus, danio, anolis, thiomargarita, marsilea].all Taxa.known = true := by
   decide +kernel
 
 /-- NCBI Taxonomy lineages (efetch 2026-10-31, `data/stress/05/lineage.tsv`): member, ancestors. -/

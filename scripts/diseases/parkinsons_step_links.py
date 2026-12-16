@@ -123,6 +123,22 @@ HAND = [
                    "produces or underlies the second. A list of Parkinson's sleep problems alone is not the link.",
     },
     {
+        # G3.13i: the checklist's chronic constipation (HP:0012450, under constipation), from the same step as
+        # constipation; the quote must say chronic.
+        "id": "entericAlphaSynucleinSeeding__chronicConstipation",
+        "source": "s_entericAlphaSynucleinSeeding", "symptom": ("chronicConstipation", "Chronic constipation"),
+        "meaning": "Alpha-synuclein pathology in the enteric nervous system (alpha-synuclein aggregates or "
+                   "inclusions, alpha-synuclein phosphorylated at serine 129, Lewy pathology in enteric neurons, or "
+                   "alpha-synuclein fibrils seeded into the gut wall) disturbs gut motility and causes chronic "
+                   "constipation in Parkinson's disease. The quote must name enteric, intestinal, colonic or gut "
+                   "alpha-synuclein pathology of that kind and chronic constipation (constipation called chronic, "
+                   "long-standing or persistent, or lasting months or years before the motor signs), and say that "
+                   "the first causes, induces, produces or underlies the second. Constipation not "
+                   "called chronic or long-lasting is another checklist term. More alpha-synuclein alone (its "
+                   "expression, levels or overexpression) is not the agent. Animal studies count. A list of "
+                   "Parkinson's gut symptoms is not the link.",
+    },
+    {
         "id": "failureOfBaroreflexMediatedVasoconstriction__autonomicDysfunction",
         "source": "s_failureOfBaroreflexMediatedVasoconstriction",
         "symptom": ("autonomicDysfunction", "Abnormal autonomic nervous system physiology"),
@@ -152,6 +168,9 @@ SEEDS = {
         "37284635", "28651250", "31079293", "31123415", "41654526"],
     # G3.13e: DisMech's raphe table (step 11's only citation).
     "serotonergicRapheNeuronLoss__serotonergicTransmission": ["42646502"],
+    # G3.13i: constipation's seeds, then the two constipation papers that name it as long-lasting or early.
+    "entericAlphaSynucleinSeeding__chronicConstipation": ["32066981", "30774946", "40835100", "41808195", "31255487",
+                                                          "20856865", "43030098", "41207395"],
     "entericAlphaSynucleinSeeding__constipation": ["32066981", "30774946", "40835100", "41808195", "31255487",
                                                    "20856865"],
 }

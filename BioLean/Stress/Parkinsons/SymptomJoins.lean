@@ -70,5 +70,14 @@ def join_circuit_hypometricSaccades :=
 -- dopamine_nocturia: no statement, no join.
 def join_dopamine_neurogenicBladder :=
   viaProcess (lit neuronLoss_dopamine) (lit dopamine_neurogenicBladder)
+def join_dopamine_hyperactiveBladder :=
+  viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)
+-- circuit_gaitImbalance: no statement, no join.
+def join_circuit_posturalTremor :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_posturalTremor)
+-- circuit_focalDystonia: no statement, no join.
+def join_aggregation_neuronLossCNS : Derivation (.effect inclusionAssembly .pos (.phenotype neuronLossCNS)) := lit aggregation_neuronLossCNS
+-- aggregation_corticalAtrophy: no statement, no join.
+-- aggregation_globalBrainAtrophy: no statement, no join.
 
 end BioLean.Stress.Parkinsons

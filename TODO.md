@@ -40,20 +40,45 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 98.0 percent: 295 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 4 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 768 of them. 4,915 claims on 2,841 terms, 2,139 local, no claim has evidence yet. Of the 6 rows not whole: 3.1.5.1-6 and 3.1.4.2-6 (history of ideas, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l) and 3.8.2.3-1 (F7 for Haiku, G1.13q; Opus calls it whole). 97.7 percent before G1.13p; 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 96.7 percent: 291 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 8 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 762 of them. 4,915 claims on 2,841 terms, 2,139 local, no claim has evidence yet. Of the 10 rows not whole: 3.1.5.1-6 and 3.1.4.2-6 (history of ideas, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.8.2.3-1 (F7 for Haiku, G1.13q), and since the closure rebuild (G1.13s) 3.4.2-7 and 3.8.4.3-2 (ontology labels, G1.13t), 3.3.4.1-7 and 3.4.2-2 (fresh draws, G1.13u); Opus calls 3.8.2.3-1, 3.8.4.3-2 and 3.3.4.1-7 whole. 98.0 percent before G1.13s; 97.7 percent before G1.13p; 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 40.1 percent, set by cells since G2.19a, b (PR 183; 39.0 before, set by processes since G2.18b batch 2, PR 180): cells 231 of 576 (40.1; 188 without mouse evidence; 217 before G2.18b batch 2; 207 before G2.18d batch 1, PR 179; 191 before G2.18b batch 1, PR 175; unchanged by G2.18c, PR 174; 189 before G2.18a, PR 169; 188 before G2.17e batch 7, PR 165; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 311 of 662 (47.0; 290 after G2.19a, which counts the cells, Reactome and GO-CAM libraries' statements; 258 before, human experimental GO lines only), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157, 160, 165, 169, 174, 175, 179, 180 and 183 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 1 of 100 small (atypical HUS, G3.12k). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 51.7 percent, now symptoms 30 of 58 (51.7; G3.13g added dystonia, monotonic speech and visual hallucination; 27 after G3.16d, which added hallucinations and dysphagia; 25 after G3.13f, 21 after G3.13e, PR 141; 124 before D4), steps 35 of 38 (92.1; G3.16d reread the 15 zero-paper links, all 15 reached the bar; 21 after G3.13e, 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7), genes 26 of 39 (66.7; G3.17s joined LRRK2, FBXO7, MAPT and 5 hand-placed genes, and finds a ceiling near 28 of 39 under D12; 18 after G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12). Rheumatoid arthritis (second model, DisMech skeleton): lowest 36.1 percent (symptoms 13 of 36, since G3.8r); genes 36 of 72 (50.0; G3.8r hand-placed 9 genes on steps 1, 8, 9 and an Opus recheck joined IL23R and PADI2; 25 before, G3.8f, PR 112; ceiling about 49 of 72 under D12), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (2 at 0 since G3.15, unsearched). Friedreich ataxia lowest 7.0 percent (symptoms 4 of 57, G3.15o; 3 before; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 6 of 9 (G3.15o; 5 before, G3.15b, PR 122). Adrenoleukodystrophy lowest 2.2 percent (symptoms 2 of 92, unchanged by G3.15o; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 3 of 10 (G3.15b, PR 132; G3.15o's new spastic paraplegia chain ends on a term the checklist lacks, G3.15x). Gaucher disease lowest 6.8 percent (symptoms 10 of 147, G3.15o; 7 before; 0 before G3.15f, PR 146); gene 1 of 1, treatments 4 of 5 (G3.15g; 2 before, G3.15f; taliglucerase alfa unjoined, G3.15l), steps 16 of 21 (G3.15o; 13 before, G3.15b, PR 139). Fabry disease lowest 25.4 percent (symptoms 17 of 67, G3.15o; 16 after G3.15c, 12 before; 0 before G3.15h); gene 1 of 1, treatments 4 of 4 (G3.15h), steps 15 of 18 (G3.15o chaining fix; 14 before, G3.15b, PR 151). Alpha-mannosidosis lowest 19.6 percent (symptoms 18 of 92, G3.15p; 16 before; 0 before G3.15i); gene 1 of 1, treatment 1 of 1 (G3.15i), steps 5 of 5 (G3.15b, PR 152). Achondroplasia lowest 28.6 percent (symptoms 18 of 63, G3.15n; 14 after G3.15m, 8 before, 0 before G3.15b, PR 155); gene 1 of 1, treatment 1 of 1, steps 9 of 11 (G3.15m; 5 before; step 11 has no DisMech link, so 10 is the ceiling). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 1 of 100 small (atypical HUS, G3.12k). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 56.9 percent, now symptoms 33 of 58 (56.9; G3.13i added spastic/hyperactive bladder, postural tremor and neuronal loss in the CNS; 30 after G3.13g, which added dystonia, monotonic speech and visual hallucination; 27 after G3.16d, which added hallucinations and dysphagia; 25 after G3.13f, 21 after G3.13e, PR 141; 124 before D4), steps 35 of 38 (92.1; G3.16d reread the 15 zero-paper links, all 15 reached the bar; 21 after G3.13e, 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7), genes 26 of 39 (66.7; G3.17s joined LRRK2, FBXO7, MAPT and 5 hand-placed genes, and finds a ceiling near 28 of 39 under D12; 18 after G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12). Rheumatoid arthritis (second model, DisMech skeleton): lowest 36.1 percent (symptoms 13 of 36, since G3.8r); genes 36 of 72 (50.0; G3.8r hand-placed 9 genes on steps 1, 8, 9 and an Opus recheck joined IL23R and PADI2; 25 before, G3.8f, PR 112; ceiling about 49 of 72 under D12), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (2 at 0 since G3.15, unsearched). Friedreich ataxia lowest 7.0 percent (symptoms 4 of 57, G3.15o; 3 before; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 6 of 9 (G3.15o; 5 before, G3.15b, PR 122). Adrenoleukodystrophy lowest 2.2 percent (symptoms 2 of 92, unchanged by G3.15o; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 3 of 10 (G3.15b, PR 132; G3.15o's new spastic paraplegia chain ends on a term the checklist lacks, G3.15x). Gaucher disease lowest 6.8 percent (symptoms 10 of 147, G3.15o; 7 before; 0 before G3.15f, PR 146); gene 1 of 1, treatments 4 of 5 (G3.15g; 2 before, G3.15f; taliglucerase alfa unjoined, G3.15l), steps 16 of 21 (G3.15o; 13 before, G3.15b, PR 139). Fabry disease lowest 25.4 percent (symptoms 17 of 67, G3.15o; 16 after G3.15c, 12 before; 0 before G3.15h); gene 1 of 1, treatments 4 of 4 (G3.15h), steps 15 of 18 (G3.15o chaining fix; 14 before, G3.15b, PR 151). Alpha-mannosidosis lowest 19.6 percent (symptoms 18 of 92, G3.15p; 16 before; 0 before G3.15i); gene 1 of 1, treatment 1 of 1 (G3.15i), steps 5 of 5 (G3.15b, PR 152). Achondroplasia lowest 28.6 percent (symptoms 18 of 63, G3.15n; 14 after G3.15m, 8 before, 0 before G3.15b, PR 155); gene 1 of 1, treatment 1 of 1, steps 9 of 11 (G3.15m; 5 before; step 11 has no DisMech link, so 10 is the ceiling). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
 
-- G1.13s (PR 177) in review: local Attack2 build passed 2026-12-14 (3,282 jobs); merged main again (board, changelog), CI rerunning; lands when green.
-- G3.13i Parkinson's unlinked symptoms: finished as PR 182 (symptoms 30 to 33 of 58), in review; lands when CI is green.
-- Landing PRs 177 and 182 (review fixes, merge main into 182): Opus (personal), started 2026-12-16 11:1x UTC.
 - G3.10e RA Felty infection chains: Opus (personal), started 2026-12-16 11:1x UTC.
 - G3.17t Parkinson's VPS13C and GAK: Opus (personal), started 2026-12-16 11:1x UTC.
+- G2.19a+b processes imports (other libraries, any evidence code): Opus (personal), started 2026-12-16 UTC after G2.19 landed.
+- G3.13j Parkinson's 5 placed symptoms: Opus (personal), started 2026-12-16 UTC after PR 182 landed.
 
 ## Ready
 
+- **G1.13t Ontology labels drop the A-level word** (tiny; from G1.13s). With the closure rebuilt, SO:0000643 reads back
+  "minisatellite" (was "minisatellite (variable number tandem repeat, VNTR)") and SO:0000120
+  "protein_coding_primary_transcript" (was "pre-mRNA (...)"): 3.8.4.3-2 loses F1 (VNTRs in general) for Haiku and 3.4.2-7
+  loses F3 (coding strand matches mRNA) for both judges. State the missing link as a claim (minisatellite is a VNTR; a
+  local `BLN:VNTR` if no ontology has one) and the coding strand against mRNA, then rerun the selector and both judges on
+  the two rows. 11 more labels changed with no verdict lost (table in `docs/g1-judge.md`, "G1.13s").
+- **G1.13u 3.3.4.1-7 and 3.4.2-2 lost whole on fresh draws** (tiny; from G1.13s). Haiku: 3.3.4.1-7 F2 (capillary beds
+  close to every cell) and F8 (the drained fluid is what did not return), 3.4.2-2 F3 (mRNA carries a sequence of codons);
+  Opus: 3.4.2-2 F4 (the hydrogen bonds hold tRNA's clover-leaf shape). Opus calls 3.3.4.1-7 whole. Write a claim per
+  named fact if none states it, or leave as judge luck; rerun both judges.
+- **G1.13v Re-ground 3 retired A-level terms and Kimball's "bacterium"** (tiny; from G1.13s). `entities.tsv` uses
+  CL:0000548 and CL:0002371 (obsolete, replaced by CL:0000000 cell) and GO:0007083 (obsolete, no replacement); Kimball's
+  `e_NCBITaxon_1869227` "bacterium" is an unclassified taxon of that name, not Bacteria (NCBITaxon:2), and pulls
+  "unclassified Bacteria" into the closure (`Tests/IsA.lean` pins Bacteria's 6 children because of it). Then rerun
+  `collect_entities.py` and `import_isa.py` on the pinned OBO files (`docs/g1-judge.md`, "G1.13s").
+- **01b-r Rescore program 01b after the closure rebuild** (tiny; from G1.13s). D08- (icefish haemoglobin) is now
+  established and D08+ contested (were unsupported and refuted), because zebrafish entered the closure; the tallies in
+  `docs/programs/01b-descent-sketch.md` section 5 are from the original run. Recount (b)+(k), and decide whether a
+  family loss record should beat a generalisation from three relatives (the rule-4 question for D08+).
+- **G1.13x Releases and the ontologies we do not import** (decide; from G1.13s). The closure stays on the pinned
+  releases. Open: move every ontology to new releases in one step (rerun the judges on rows whose read-back changes);
+  46 A-level curies come from ontologies we do not import (ENVO 13, PO 8, TAXRANK 8, OBI 4, GENO 3, OBA 2, PCO 2, 6
+  singletons) and 3 used CL terms are newer than the pinned CL (CL:0020080, CL:0020084, CL:4082001); importing ENVO
+  and PO (21) is two `FILES` lines. Also whether actin should be `NCIT:C16258` (NCIT has a general actin class; PRO,
+  GO and ChEBI do not) or stay local (`BLN:actin`). Every rerun of `collect_entities.py` can move stress pins that
+  assume a term is absent: build `Attack2` and `Diseases` too.
 - **G3.4d Alpha-mannosidosis's immune step is wider than its term** (tiny; from the PR 152 review). DisMech grounds
   "Immune deficiency and recurrent infections" on GO:0045087 innate immune response (DECREASED), but the step and its
   quotes cover T-cell, cellular and humoral immunity. Add a `local` row to `data/diseases/step_terms.tsv` (G3.4b's
@@ -68,13 +93,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   likely to return after treatment) was stated in 3 of 3 draws before G1.13n and in none after, with its claims unchanged.
   Claims give the treatments "in some cases" and the return against benign tumours. Opus calls the row whole. Decide
   whether a claim is missing (return after treatment) or leave it as the judge's luck.
-- **G1.13s The is_a closure misses a third of the A-level ontology terms** (small; from G1.13r). `isa.json` and
-  `used_curies.json` were last made in program 01: 244 of the 702 non-local curies in `data/alevel/written/entities.tsv`
-  (82 GO, 33 ChEBI, 22 UBERON, 17 CL, 14 PATO, 13 ENVO) are not in the closure, so no is_a reasoning reaches them and
-  their read-back uses our label, not the ontology's. Rerun `collect_entities.py` and `import_isa.py` against the pinned
-  releases (GO's `releases/2026-07-26` purl now 404s; a copy sits in an old scratchpad), or decide to move every
-  ontology to new releases in one step and rerun the judges on rows whose read-back changes. Also decide whether actin
-  should be `NCIT:C16258` (NCIT has a general actin class; PRO, GO and ChEBI do not) or stay local (`BLN:actin`).
 - **D-tasks: carry out Dan's 2026-12-13 decisions** (see "Decided (Dan, 2026-12-13)"). Suggested grouping, one PR
   each: (i) done, PR 102; (ii) D1 + D5 + D14
   "beside the share" columns in g3.py; (iii) D7 + D15 + D8 + D10 in the G2 scripts; (iv) D11 protein form in the core
@@ -659,6 +677,22 @@ Days 6 to 10:
   is a rule change, so ask Dan. (2) The narrow signs sit under a joined parent in HPO (pill-rolling under tremor,
   cogwheel under rigidity, shuffling under gait disturbance): the is_a question already under Blocked on Dan. The
   bigger gain is the 20 of the 58 with no link yet (G3.13c's ceiling count says which can be reached).
+- **G3.13j Parkinson's: the 5 symptom links G3.13i placed that found nothing** (small; from G3.13i). Symptoms 33 of 58
+  (56.9 percent) set Parkinson's lowest share. Gait imbalance, focal dystonia, global brain atrophy (25 to 26 papers,
+  0 sound), chronic constipation (31 papers; Opus's 2 said early onset, rejected under D5) and cerebral cortical
+  atrophy (26 papers, 0). Cheapest first: check 41484352's sentence ("aggregated alpha-synuclein ... increased
+  cortical thinning", read for global brain atrophy) against S-corticalAtrophy, as G3.13g's cross-link rows; then
+  read it to 48 papers. Before any chronic constipation rerun, cut the meaning's "lasting months or years before the
+  motor signs" clause (it invites early-onset quotes). Not placed: short stepped shuffling gait (its parent has 1
+  paper), frequent falls, short attention span, personality changes, diplopia, loss of ambulation; 6 more are not
+  Parkinson's features (pyramidal signs, gait ataxia, myoclonus), so the ceiling is near 52 of 58
+  (`docs/g3-joins.md`, "G3.13i").
+- **G3.13k Parkinson's neuronal loss rests on narrower quotes** (tiny; from G3.13i). 3 of its 4 papers say nigral
+  dopaminergic neuron loss, which the meaning counts as neuronal loss in the CNS; G3.15p's note says a narrower term
+  is out. Judged for PR 182 (CodeRabbit): **kept.** HP:0034694 (substantia nigra dopaminergic neuron loss) is not an
+  is_a descendant of the checklist's HP:0002529 and is not a checklist term of its own, so D5's inheritance bar does
+  not bite; a quote naming neuron loss in the substantia nigra (part of the CNS) names the symptom itself. 4 sound
+  quotes stand; symptoms 33 of 58. Open only for Dan to fold the reading into D5's text if he wishes (`docs/g3-joins.md`, "G3.13i").
 - **G3.12l aHUS: abnormality of blood and haematuria** (bulk, small; from G3.12k and the PR 140 review). Haematuria's
   two quotes named glomerular injury, not thrombosis, and were rejected; it needs a quote naming TMA or thrombosis as
   its cause, or a glomerular-injury step with its own supported link. aHUS is at 90.5 percent (19 of 21); the D5 audit took
@@ -1090,12 +1124,26 @@ file (commit before this one) and the docs named there.
   vertebrate's, 29 are not human (fly, plant, bird), 21 have only a regulator stated, and 135 have no annotation in
   any of 20 species. Reactome's pathways give 4, GO-CAM 1. Tasks G2.19a to f in Ready, three questions under Blocked
   on Dan. `docs/g2-processes-route.md`.
+- 2026-12-14 pull request 177 (G1.13s is_a closure rebuilt on the pinned releases, Opus 5.5): **A-level curies in the
+  closure 459 to 652 of 702** (3 more retired; 47 have no imported source). Used curies 1,534 (program 01) to 17,600;
+  closure 3,588 to 13,532 terms, 4,897 to 19,477 edges, split into 16 subtree definitions so Lean compiles it. Same
+  releases (GO 2026-07-26 from a cached copy; old inputs reproduce the old files exactly); 735 NCBITaxon terms come from
+  OLS4's 2026-11-09, as the version line now says. **G1 98.0 to 96.7 percent (295 to 291 of 301)**: 15 rows re-judged
+  one call per subagent; 3.4.2-7 and 3.8.4.3-2 lose a fact to ontology labels (G1.13t), 3.3.4.1-7 and 3.4.2-2 to fresh
+  draws (G1.13u). A batched first pass gave different verdicts on 3 rows. Nine stress and example files pinned terms
+  as absent that their own literals now bring in; pins updated, and program 01b's D08 (icefish haemoglobin) got worse
+  as its E17 predicted (01b-r). `docs/g1-judge.md`, "G1.13s".
 - 2026-12-14 pull request 181 (G3.8r RA unjoined genes, Opus 5.5): **genes 25 to 36 of 72 (34.7 to 50.0 percent); RA's lowest
   share 34.7 to 36.1, now symptoms.** Tabled why each of the 47 is short; SIGNOR has no RA pathway but its NF-kB and
   Crohn's pathways name TNFRSF1A, CD40 and IFNGR2. Hand-placed 9 genes (TNFRSF1A, CD40, NFKBIE, TNIP1 on NF-kB; IFNGR2,
   IFNAR2, SH2B3 on JAK/STAT; IL2RA, BCL2L11 on the autoimmune response), all Opus: all 9 join. G3.8m's Opus recheck of
   61 old quotes (Haiku 6 sound, Opus 40) joins IL23R and PADI2; the lead turned down 17 (CCR6 recruitment, PADI2
   outside a mucosa). Ceiling about 49 of 72 under D12. `docs/g3-joins.md`, "G3.8r".
+- 2026-12-14 pull request 182 (G3.13i Parkinson's unlinked symptoms, Opus 5.5): **symptoms 30 to 33 of 58;
+  Parkinson's lowest share 51.7 to 56.9 percent (symptoms still the lowest).** Of the 20 symptoms with no link, 9 are
+  reachable by a step; 8 got links. Spastic/hyperactive bladder, postural tremor and neuronal loss in the CNS join
+  (the first and last on papers earlier searches had quoted, read as seeds). Chronic constipation's 2 Opus-sound
+  quotes say early onset, not chronic (rejected, D5). 5 still short (G3.13j); neuronal loss's narrower quotes (G3.13k).
 - 2026-12-14 pull request 178 (G3.13g Parkinson's symptoms, Opus 5.5): **symptoms 27 to 30 of 58; Parkinson's lowest
   share 46.6 to 51.7 percent (symptoms are the lowest).** Dystonia, monotonic speech and visual hallucination join.
   Two quotes read for other links named these symptoms (41682687 monopitch; 42477717 visual hallucinations), then a

@@ -202,8 +202,9 @@ example : Claim := .effect e_CHEBI_29108 .pos (.amount (E.ins.inCtx { cellType :
 def S04 := st "S04" "alpha-D-glucose up-regulates quantity GCG" (.effect E.aGlucose .pos (.amount e_PR_P01275))
   [cdb 31693916 2020 "SIGNOR; BTO:0000783; sentence: incretins GIP and GLP-1 are secreted in response to glucose"]
 #guard !meets S04 tbGlucoseLowersGlucagon ∧ !sameClaim S04 tbGlucoseLowersGlucagon
--- OLS4 says alpha-D-glucose is_a glucose; the core's imported is_a closure does not know it
-#guard Ontology.isACurie "CHEBI:17925" "CHEBI:17234" == false
+-- OLS4 says alpha-D-glucose is_a glucose; the core's imported is_a closure did not know it until the closure was
+-- rebuilt from every used curie (G1.13s, 2026-12-14)
+#guard Ontology.isACurie "CHEBI:17925" "CHEBI:17234" == true
 
 /-- S05. GCG up-regulates GCGR (SIGNOR, binding, bare) and GO-CAM glucagon hormone activity
 (enabled_by P01275-PRO_0000011256, read as the precursor) directly positively regulates GCGR. -/
@@ -382,7 +383,7 @@ def R01out := st "R01-out" "D-glucose transmembrane transport has_output Glc [cy
   (.rel Rel.hasOutput E.glcTransport (E.glcp.inCtx { component := e_GO_0005829 }))
   [cdb 1756912 1991 "Reactome R-HSA-8981570"]
 #guard R01in.opinion.verdict == .established ∧ R01in.opinion.belief == 16/17
-#guard Ontology.isACurie "CHEBI:4167" "CHEBI:17234" == false
+#guard Ontology.isACurie "CHEBI:4167" "CHEBI:17234" == true  -- false before G1.13s rebuilt the closure
 
 /-- R02. GLUT2 transports Glc from cytosol to extracellular region (R-HSA-450095, no GO cross-reference):
 the last step of the liver's glucose release. -/

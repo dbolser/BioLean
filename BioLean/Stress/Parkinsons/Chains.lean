@@ -1554,6 +1554,186 @@ def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_do
   viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_neurogenicBladder))
 def chain_st_pp2aPhosphataseActivationFailure_striatalDopamineDeficiency_dopamine_neurogenicBladder :=
   viaProcess (lit st_pp2aPhosphataseActivationFailure_striatalDopamineDeficiency) (lit dopamine_neurogenicBladder)
+def chain_st_lrrk2GTPaseDomainDysregulation_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit st_lrrk2GTPaseDomainDysregulation_autophagyLysosomePathwayDysfunction) (viaProcess (lit autophagy_aggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))))
+def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction) (viaProcess (lit autophagy_aggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))))
+def chain_st_mapkDysregulation_alphaSynucleinAggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit st_mapkDysregulation_alphaSynucleinAggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))))
+def chain_gene_RIT2_mapkDysregulation_st_mapkDysregulation_alphaSynucleinAggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit gene_RIT2_mapkDysregulation) (viaProcess (lit st_mapkDysregulation_alphaSynucleinAggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))))
+def chain_gene_STK39_mapkDysregulation_st_mapkDysregulation_alphaSynucleinAggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit gene_STK39_mapkDysregulation) (viaProcess (lit st_mapkDysregulation_alphaSynucleinAggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))))
+def chain_gene_GPNMB_mapkDysregulation_st_mapkDysregulation_alphaSynucleinAggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit gene_GPNMB_mapkDysregulation) (viaProcess (lit st_mapkDysregulation_alphaSynucleinAggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))))
+def chain_st_vagalBrainstemAlphaSynucleinPropagation_alphaSynucleinAggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit st_vagalBrainstemAlphaSynucleinPropagation_alphaSynucleinAggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))))
+def chain_st_centralAlphaSynucleinInitiation_alphaSynucleinAggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit st_centralAlphaSynucleinInitiation_alphaSynucleinAggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))))
+def chain_st_nigralCellularSenescence_neuroinflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit st_nigralCellularSenescence_neuroinflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_st_bloodBrainBarrierDysfunction_neuroinflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit st_bloodBrainBarrierDysfunction_neuroinflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))
+def chain_gene_PINK1_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit gene_PINK1_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_gene_PRKN_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit gene_PRKN_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_gene_CHCHD2_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit gene_CHCHD2_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))))
+def chain_st_pgc1alphaTranscriptionalProgramRepression_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit st_pgc1alphaTranscriptionalProgramRepression_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_st_reactiveAstrogliosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit st_reactiveAstrogliosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))
+def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))
+def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_st_calciumDysregulation_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit st_calciumDysregulation_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))
+def chain_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))
+def chain_gene_DNAJC6_synapticVesicleCycle_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit gene_DNAJC6_synapticVesicleCycle) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_gene_SYNJ1_synapticVesicleCycle_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit gene_SYNJ1_synapticVesicleCycle) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_gene_SH3GL2_synapticDysfunction_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit gene_SH3GL2_synapticDysfunction) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))
+def chain_gene_PINK1_oxPhos_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit gene_PINK1_oxPhos) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))))
+def chain_gene_PRKN_oxPhos_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit gene_PRKN_oxPhos) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))))
+def chain_gene_CHCHD2_oxPhos_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit gene_CHCHD2_oxPhos) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))))
+def chain_gene_FBXO7_oxPhos_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit gene_FBXO7_oxPhos) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))))
+def chain_gene_PLA2G6_oxPhos_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit gene_PLA2G6_oxPhos) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))))
+def chain_stress_mitochondria_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit stress_mitochondria) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))))
+def chain_gene_PARK7_oxidativeStress_stress_mitochondria_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder)))))
+def chain_st_pgc1alphaTranscriptionalProgramRepression_mitochondrialDysfunction_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaProcess (lit st_pgc1alphaTranscriptionalProgramRepression_mitochondrialDysfunction) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))))
+def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_hyperactiveBladder :=
+  viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (lit dopamine_hyperactiveBladder))
+def chain_st_pp2aPhosphataseActivationFailure_striatalDopamineDeficiency_dopamine_hyperactiveBladder :=
+  viaProcess (lit st_pp2aPhosphataseActivationFailure_striatalDopamineDeficiency) (lit dopamine_hyperactiveBladder)
+def chain_st_lrrk2GTPaseDomainDysregulation_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit st_lrrk2GTPaseDomainDysregulation_autophagyLysosomePathwayDysfunction) (viaProcess (lit autophagy_aggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))))
+def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction) (viaProcess (lit autophagy_aggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))))
+def chain_st_mapkDysregulation_alphaSynucleinAggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit st_mapkDysregulation_alphaSynucleinAggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))))
+def chain_gene_RIT2_mapkDysregulation_st_mapkDysregulation_alphaSynucleinAggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit gene_RIT2_mapkDysregulation) (viaProcess (lit st_mapkDysregulation_alphaSynucleinAggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))))
+def chain_gene_STK39_mapkDysregulation_st_mapkDysregulation_alphaSynucleinAggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit gene_STK39_mapkDysregulation) (viaProcess (lit st_mapkDysregulation_alphaSynucleinAggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))))
+def chain_gene_GPNMB_mapkDysregulation_st_mapkDysregulation_alphaSynucleinAggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit gene_GPNMB_mapkDysregulation) (viaProcess (lit st_mapkDysregulation_alphaSynucleinAggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))))
+def chain_st_vagalBrainstemAlphaSynucleinPropagation_alphaSynucleinAggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit st_vagalBrainstemAlphaSynucleinPropagation_alphaSynucleinAggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))))
+def chain_st_centralAlphaSynucleinInitiation_alphaSynucleinAggregation_aggregation_inflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit st_centralAlphaSynucleinInitiation_alphaSynucleinAggregation) (viaProcess (lit aggregation_inflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))))
+def chain_st_nigralCellularSenescence_neuroinflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit st_nigralCellularSenescence_neuroinflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_st_bloodBrainBarrierDysfunction_neuroinflammation_inflammation_neuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit st_bloodBrainBarrierDysfunction_neuroinflammation) (viaPhenotype (lit inflammation_neuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))
+def chain_gene_PINK1_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit gene_PINK1_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_gene_PRKN_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit gene_PRKN_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_gene_CHCHD2_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit gene_CHCHD2_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_gene_FBXO7_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit gene_FBXO7_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_gene_PLA2G6_oxPhos_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit gene_PLA2G6_oxPhos) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_gene_PARK7_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))))
+def chain_st_pgc1alphaTranscriptionalProgramRepression_mitochondrialDysfunction_st_mitochondrialDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit st_pgc1alphaTranscriptionalProgramRepression_mitochondrialDysfunction) (viaPhenotype (lit st_mitochondrialDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_st_reactiveAstrogliosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit st_reactiveAstrogliosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))
+def chain_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))
+def chain_gene_PARK7_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit gene_PARK7_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_gene_FYN_oxidativeStress_st_oxidativeStress_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaPhenotype (lit st_oxidativeStress_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_st_calciumDysregulation_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit st_calciumDysregulation_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))
+def chain_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))
+def chain_gene_DNAJC6_synapticVesicleCycle_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit gene_DNAJC6_synapticVesicleCycle) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_gene_SYNJ1_synapticVesicleCycle_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit gene_SYNJ1_synapticVesicleCycle) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_gene_SH3GL2_synapticDysfunction_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit gene_SH3GL2_synapticDysfunction) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))
+def chain_gene_PINK1_oxPhos_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit gene_PINK1_oxPhos) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))))
+def chain_gene_PRKN_oxPhos_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit gene_PRKN_oxPhos) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))))
+def chain_gene_CHCHD2_oxPhos_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit gene_CHCHD2_oxPhos) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))))
+def chain_gene_FBXO7_oxPhos_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit gene_FBXO7_oxPhos) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))))
+def chain_gene_PLA2G6_oxPhos_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit gene_PLA2G6_oxPhos) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))))
+def chain_stress_mitochondria_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit stress_mitochondria) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))))
+def chain_gene_PARK7_oxidativeStress_stress_mitochondria_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit gene_PARK7_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))))
+def chain_gene_FYN_oxidativeStress_stress_mitochondria_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit gene_FYN_oxidativeStress) (viaProcess (lit stress_mitochondria) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))))))
+def chain_st_pgc1alphaTranscriptionalProgramRepression_mitochondrialDysfunction_mitochondria_vesicles_st_synapticDysfunction_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit st_pgc1alphaTranscriptionalProgramRepression_mitochondrialDysfunction) (viaProcess (lit mitochondria_vesicles) (viaPhenotype (lit st_synapticDysfunction_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))))
+def chain_st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss_neuronLoss_dopamine_dopamine_circuit_circuit_posturalTremor :=
+  viaPhenotype (lit st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss) (viaProcess (lit neuronLoss_dopamine) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor)))
+def chain_st_pp2aPhosphataseActivationFailure_striatalDopamineDeficiency_dopamine_circuit_circuit_posturalTremor :=
+  viaProcess (lit st_pp2aPhosphataseActivationFailure_striatalDopamineDeficiency) (viaPhenotype (lit dopamine_circuit) (lit circuit_posturalTremor))
+def chain_st_lrrk2GTPaseDomainDysregulation_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_neuronLossCNS :=
+  viaProcess (lit st_lrrk2GTPaseDomainDysregulation_autophagyLysosomePathwayDysfunction) (viaProcess (lit autophagy_aggregation) (lit aggregation_neuronLossCNS))
+def chain_st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction_autophagy_aggregation_aggregation_neuronLossCNS :=
+  viaProcess (lit st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction) (viaProcess (lit autophagy_aggregation) (lit aggregation_neuronLossCNS))
+def chain_st_mapkDysregulation_alphaSynucleinAggregation_aggregation_neuronLossCNS :=
+  viaProcess (lit st_mapkDysregulation_alphaSynucleinAggregation) (lit aggregation_neuronLossCNS)
+def chain_gene_RIT2_mapkDysregulation_st_mapkDysregulation_alphaSynucleinAggregation_aggregation_neuronLossCNS :=
+  viaPhenotype (lit gene_RIT2_mapkDysregulation) (viaProcess (lit st_mapkDysregulation_alphaSynucleinAggregation) (lit aggregation_neuronLossCNS))
+def chain_gene_STK39_mapkDysregulation_st_mapkDysregulation_alphaSynucleinAggregation_aggregation_neuronLossCNS :=
+  viaPhenotype (lit gene_STK39_mapkDysregulation) (viaProcess (lit st_mapkDysregulation_alphaSynucleinAggregation) (lit aggregation_neuronLossCNS))
+def chain_gene_GPNMB_mapkDysregulation_st_mapkDysregulation_alphaSynucleinAggregation_aggregation_neuronLossCNS :=
+  viaPhenotype (lit gene_GPNMB_mapkDysregulation) (viaProcess (lit st_mapkDysregulation_alphaSynucleinAggregation) (lit aggregation_neuronLossCNS))
+def chain_st_vagalBrainstemAlphaSynucleinPropagation_alphaSynucleinAggregation_aggregation_neuronLossCNS :=
+  viaProcess (lit st_vagalBrainstemAlphaSynucleinPropagation_alphaSynucleinAggregation) (lit aggregation_neuronLossCNS)
+def chain_st_centralAlphaSynucleinInitiation_alphaSynucleinAggregation_aggregation_neuronLossCNS :=
+  viaProcess (lit st_centralAlphaSynucleinInitiation_alphaSynucleinAggregation) (lit aggregation_neuronLossCNS)
 def chain_st_complementC3C3aRActivationInDepression_depression :=
   lit st_complementC3C3aRActivationInDepression_depression
 def chain_st_serotonergicRapheNeuronLoss_anxiety :=
