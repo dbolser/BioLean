@@ -331,6 +331,16 @@ Rerun (cached, so free):
 
 Model replies and Europe PMC responses are cached, so a rerun costs nothing and gives the same marks.
 
+**When Europe PMC is down (G3.19).** If Europe PMC still answers 5xx after `urllib_fetch`'s retries, the search
+switches to NCBI E-utilities for the rest of the run: esearch (PubMed relevance order; PubMed has no most-cited
+order, so `--sort cited` also gets relevance) and efetch of titles and abstracts, and PMC efetch for full text.
+Query fields are translated (`TITLE:` to `[ti]`, `ABSTRACT:` to `[tiab]`, `EXT_ID:` to `[uid]`, `PUB_TYPE:review`
+to `review[pt]`, `OPEN_ACCESS:y` to PMC's open-access filter). The answer is cached under the Europe PMC URL in
+Europe PMC's record shape, so check, review and render read it unchanged and a rerun gives the same papers; the
+cache record and each hit carry `"source": "pubmed"` (full texts `"pmc"`). Requests are spaced 0.34 s apart
+(0.11 s with `NCBI_API_KEY` set) under the generic tool name `biolean-evidence`, with no email. To prefer
+Europe PMC again for a search once it is back, delete the cache records whose `source` is `pubmed`.
+
 ## G3.14 Parkinson's pathway in SIGNOR
 
 The [SIGNOR-PD pathway API](https://signor.uniroma2.it/getPathwayData.php?pathway=SIGNOR-PD&relations=only)

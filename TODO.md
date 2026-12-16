@@ -46,17 +46,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.19 PubMed fallback when Europe PMC is down: Opus 5.5, started 2026-12-16 22:1x UTC.
 - G3.15x Adrenoleukodystrophy spastic paraplegia child term: Opus 5.5, started 2026-12-16 22:1x UTC.
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.4d Marked step terms that may not name the step: Opus 5.5, branch t3/g34d-step-terms, started 2026-12-16 23:1x UTC.
 
 ## Ready
 
-- **G3.19 PubMed fallback when Europe PMC is down** (small; step out, from the 2026-12-16 22:0x run). Europe PMC has
-  answered 503 since about 21:00 UTC and blocks every search (G3.12r, G3.15b Rett, G3.15z). `scripts/evidence/link_evidence.py`
-  fetches only from Europe PMC; `scripts/fetch_abstracts.py` already uses NCBI E-utilities. Add an E-utilities fallback
-  (esearch + efetch abstracts) for 5xx after retries, same cache shape, and a test.
+- **G3.19-a Rerun the searches Europe PMC blocked** (small; from G3.19, PR 214). `link_evidence.py run` now falls
+  back to NCBI E-utilities when Europe PMC answers 5xx, so G3.12r (cystic fibrosis, malaria), G3.15b Rett and G3.15z can
+  run now with their usual commands. Expect relevance order only (PubMed has no most-cited sort); hits are cached with
+  `"source": "pubmed"` (`docs/g3-joins.md`, "When Europe PMC is down").
 - **G3.17v Reactome participants as a gene seed for G3.17b, d, e** (step out, tiny check; from the 2026-12-16 21:0x run;
   after G3.12s reports). 86 curated GO-placed genes (coronary artery disease 36, Alzheimer's 28, colorectal cancer 22)
   wait on paper searches. If G3.12s shows Reactome reactions join step ends, check how many of these genes are
@@ -1183,6 +1182,9 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-16 pull request 214 (G3.19, Opus 5.5): **Evidence search falls back to PubMed when Europe PMC is
+  down.** After 5xx past the retries, `link_evidence.py` uses E-utilities (esearch, efetch, PMC full text) for the rest
+  of the run, cached in Europe PMC's shape with the source noted; live smoke gave 5 cystic fibrosis reviews in 1.3 s.
 - 2026-12-16 pull request 213 (G3.4c, Opus 5.5): **A biomarker on a step's own term now takes a local id; EOMES moves to
   RA's cytokine step; no share moves.** `convert` gives a link target outside the steps a local id when its term is a
   step's (DisMech's readouts: Smith-Lemli-Opitz's serum 7-dehydrocholesterol, phenylketonuria's phenylpyruvic acid,
