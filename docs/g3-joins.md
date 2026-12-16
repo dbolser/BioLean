@@ -901,11 +901,14 @@ share from 8.3 percent to roughly the steps level (3/6, 50 percent). The cost is
 "the disease causes the symptom", bypassing the mechanism, where every other disease here keeps the mechanistic chain.
 Options: (a) keep the mechanistic shape, accept 2/24 as honest and sparse; (b) add direct factor-VIII-deficiency ->
 bleed links and search at the disease level; (c) admit acquired-HA quotes for the mechanistic links only (grounds the
-tenase link and the clot, lifts steps 3/6 -> 5/6, but leaves symptoms at 2/24).
+tenase link, lifts steps 3/6 -> 5/6, leaves symptoms at 2/24); (d) as (c), and also admit acquired-HA quotes on
+clot -> bleed links (PMID 42948504 grounds unstable clot -> prolonged bleeding, HP:0001892, which is on the
+checklist, so symptoms would rise above 2/24).
 
 Rerun (cached, so free except new EPMC fetches):
 
-    IDS=intrinsicTenaseDysfunction__impairedThrombinGeneration,$(the 12 unstableFibrinClotFormation__ ids)
+    IDS=$(jq -r '[.links[].id | select(. == "intrinsicTenaseDysfunction__impairedThrombinGeneration"
+        or startswith("unstableFibrinClotFormation__"))] | join(",")' data/evidence/hemophilia_a_links.json)
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/hemophilia_a_links.json \
         --out data/evidence/hemophilia_a/links --ids "$IDS" --searcher-model opus --checker-model haiku \
         --max-papers 16 --queries 4 --rejected data/evidence/hemophilia_a/rejected.tsv \

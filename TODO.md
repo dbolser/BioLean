@@ -902,8 +902,9 @@ Any time:
   bleed link for each bleed and search at the disease level — the abundant "hemophilia A presents with [bleed]"
   statements would then count, plausibly lifting symptoms from 2 to ~11 of 24 (8.3 -> ~45.8 percent) and the lowest
   share to ~50 percent, at the cost of claiming "the disease causes the symptom" and bypassing the mechanism every
-  other disease here keeps; **(c)** admit acquired-HA quotes for the *mechanistic* links only (grounds the tenase link
-  and the clot, lifts steps 3/6 -> 5/6, leaves symptoms 2/24). `docs/g3-joins.md`, "G3.12i".
+  other disease here keeps; **(c)** admit acquired-HA quotes for the *mechanistic* links only (grounds the tenase link,
+  lifts steps 3/6 -> 5/6, leaves symptoms 2/24); **(d)** as (c), plus acquired-HA quotes on clot -> bleed links
+  (PMID 42948504 grounds unstable clot -> prolonged bleeding, a checklist symptom, so symptoms rise above 2/24). `docs/g3-joins.md`, "G3.12i".
 
 - **Should a narrower loss record beat a generalisation from a wider clade? (01b-r, program 01b rule 4)** In program
   01b, today's core fuses the icefish family's haemoglobin loss record with "Euteleostomi has haemoglobin" (from
