@@ -1,5 +1,5 @@
 {
- "_about": "G3.10b: one link per rheumatoid arthritis checklist symptom (HPO term), from the DisMech step that causes it. Hand-written: DisMech's RA file has no step-to-symptom edge (its 32 phenotypes carry free-text notes only, used here as hints) and HPO annotations name no cause. 24 of the 45 counted symptoms have a link; docs/g3-joins.md, 'G3.10b', lists the 21 without one and why. Every join is the statement alone (`lit`): RA's 12 DisMech step-to-step links are unsigned and have no statement yet (G3.10c). G3.10f added a second link for two signs (inflammatory cytokine production raises C-reactive protein; JAK/STAT signalling raises the sedimentation rate), read only reviews (`query_filter`) for the 7 links one paper short, and seeds every one of them with HPO's two RA references. G3.10h added a second step for 4 signs one paper short (synovial hyperplasia limits joint mobility; the autoimmune response forms nodules; cytokines swell joints; plasma cells' immunoglobulins raise the sedimentation rate), and let S-esr read primary papers again (no review filter).",
+ "_about": "G3.10b: one link per rheumatoid arthritis checklist symptom (HPO term), from the DisMech step that causes it. Hand-written: DisMech's RA file has no step-to-symptom edge (its 32 phenotypes carry free-text notes only, used here as hints) and HPO annotations name no cause. 24 of the 45 counted symptoms have a link; docs/g3-joins.md, 'G3.10b', lists the 21 without one and why. Every join is the statement alone (`lit`): RA's 12 DisMech step-to-step links are unsigned and have no statement yet (G3.10c). G3.10f added a second link for two signs (inflammatory cytokine production raises C-reactive protein; JAK/STAT signalling raises the sedimentation rate), read only reviews (`query_filter`) for the 7 links one paper short, and seeds every one of them with HPO's two RA references. G3.10e added 8 symptom-to-symptom links (neutropenia raises each Felty-syndrome infection), chained onto join_bCells_neutropenia by viaPhenotype, so each infection is reached from the model through the low neutrophil count; no step link. G3.10h added a second step for 4 signs one paper short (synovial hyperplasia limits joint mobility; the autoimmune response forms nodules; cytokines swell joints; plasma cells' immunoglobulins raise the sedimentation rate), and let S-esr read primary papers again (no review filter).",
  "context": "rheumatoid arthritis",
  "lean": {
   "imports": [
@@ -496,6 +496,174 @@
     "text": "B cell and plasma cell responses raises a decreased neutrophil count",
     "claim": ".effect s_bCellAndPlasmaCellResponses .pos (.phenotype neutropenia)",
     "entity": "neutropenia"
+   }
+  },
+  {
+   "id": "S-recurrentInfections",
+   "checklist": "symptoms",
+   "item_id": "HP:0002719",
+   "item_label": "Recurrent infections",
+   "dismech_step": "",
+   "agent": "Neutropenia (decreased neutrophil count)",
+   "effect": "raises",
+   "target": "Recurrent infections",
+   "meaning": "In Felty syndrome and rheumatoid arthritis, the low neutrophil count (neutropenia) causes the susceptibility to recurrent (or frequent, repeated) infections: too few neutrophils leaves the host unable to clear the bacteria that cause it. The quote itself must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis, or granulocytopenia) and recurrent (or frequent, repeated) infections, and say that the first causes, drives, predisposes to, raises the risk of or underlies the second. A single named infection (pneumonia, sepsis) counts only if the quote also says infections in general or that they recur. A list of features, a symptom's frequency, or an association alone, is not the link.",
+   "lean": {
+    "name": "neutropenia_recurrentInfections",
+    "text": "a decreased neutrophil count raises recurrent infections",
+    "claim": ".effect neutropenia .pos (.phenotype recurrentInfections)",
+    "entity": "recurrentInfections",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "join_bCells_neutropenia"
+    }
+   }
+  },
+  {
+   "id": "S-recurrentRespiratoryInfections",
+   "checklist": "symptoms",
+   "item_id": "HP:0002205",
+   "item_label": "Recurrent respiratory infections",
+   "dismech_step": "",
+   "agent": "Neutropenia (decreased neutrophil count)",
+   "effect": "raises",
+   "target": "Recurrent respiratory infections",
+   "meaning": "In Felty syndrome and rheumatoid arthritis, the low neutrophil count (neutropenia) causes the susceptibility to respiratory-tract infections (of the lung or airways): too few neutrophils leaves the host unable to clear the bacteria that cause it. The quote itself must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis, or granulocytopenia) and respiratory-tract infections (of the lung or airways), and say that the first causes, drives, predisposes to, raises the risk of or underlies the second. A list of features, a symptom's frequency, or an association alone, is not the link.",
+   "lean": {
+    "name": "neutropenia_recurrentRespiratoryInfections",
+    "text": "a decreased neutrophil count raises recurrent respiratory infections",
+    "claim": ".effect neutropenia .pos (.phenotype recurrentRespiratoryInfections)",
+    "entity": "recurrentRespiratoryInfections",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "join_bCells_neutropenia"
+    }
+   }
+  },
+  {
+   "id": "S-recurrentPneumonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0006532",
+   "item_label": "Recurrent pneumonia",
+   "dismech_step": "",
+   "agent": "Neutropenia (decreased neutrophil count)",
+   "effect": "raises",
+   "target": "Recurrent pneumonia",
+   "meaning": "In Felty syndrome and rheumatoid arthritis, the low neutrophil count (neutropenia) causes the susceptibility to pneumonia (lung infection): too few neutrophils leaves the host unable to clear the bacteria that cause it. The quote itself must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis, or granulocytopenia) and pneumonia (lung infection), and say that the first causes, drives, predisposes to, raises the risk of or underlies the second. A list of features, a symptom's frequency, or an association alone, is not the link.",
+   "lean": {
+    "name": "neutropenia_recurrentPneumonia",
+    "text": "a decreased neutrophil count raises recurrent pneumonia",
+    "claim": ".effect neutropenia .pos (.phenotype recurrentPneumonia)",
+    "entity": "recurrentPneumonia",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "join_bCells_neutropenia"
+    }
+   }
+  },
+  {
+   "id": "S-sinusitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0000246",
+   "item_label": "Sinusitis",
+   "dismech_step": "",
+   "agent": "Neutropenia (decreased neutrophil count)",
+   "effect": "raises",
+   "target": "Sinusitis",
+   "meaning": "In Felty syndrome and rheumatoid arthritis, the low neutrophil count (neutropenia) causes the susceptibility to sinusitis (infection or inflammation of the paranasal sinuses): too few neutrophils leaves the host unable to clear the bacteria that cause it. The quote itself must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis, or granulocytopenia) and sinusitis (infection or inflammation of the paranasal sinuses), and say that the first causes, drives, predisposes to, raises the risk of or underlies the second. A list of features, a symptom's frequency, or an association alone, is not the link.",
+   "lean": {
+    "name": "neutropenia_sinusitis",
+    "text": "a decreased neutrophil count raises sinusitis",
+    "claim": ".effect neutropenia .pos (.phenotype sinusitis)",
+    "entity": "sinusitis",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "join_bCells_neutropenia"
+    }
+   }
+  },
+  {
+   "id": "S-chronicOtitisMedia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000389",
+   "item_label": "Chronic otitis media",
+   "dismech_step": "",
+   "agent": "Neutropenia (decreased neutrophil count)",
+   "effect": "raises",
+   "target": "Chronic otitis media",
+   "meaning": "In Felty syndrome and rheumatoid arthritis, the low neutrophil count (neutropenia) causes the susceptibility to otitis media (middle-ear infection): too few neutrophils leaves the host unable to clear the bacteria that cause it. The quote itself must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis, or granulocytopenia) and otitis media (middle-ear infection), and say that the first causes, drives, predisposes to, raises the risk of or underlies the second. A list of features, a symptom's frequency, or an association alone, is not the link.",
+   "lean": {
+    "name": "neutropenia_chronicOtitisMedia",
+    "text": "a decreased neutrophil count raises chronic otitis media",
+    "claim": ".effect neutropenia .pos (.phenotype chronicOtitisMedia)",
+    "entity": "chronicOtitisMedia",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "join_bCells_neutropenia"
+    }
+   }
+  },
+  {
+   "id": "S-recurrentPharyngitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0100776",
+   "item_label": "Recurrent pharyngitis",
+   "dismech_step": "",
+   "agent": "Neutropenia (decreased neutrophil count)",
+   "effect": "raises",
+   "target": "Recurrent pharyngitis",
+   "meaning": "In Felty syndrome and rheumatoid arthritis, the low neutrophil count (neutropenia) causes the susceptibility to pharyngitis (throat infection), or the oral and pharyngeal ulceration and infection of neutropenia: too few neutrophils leaves the host unable to clear the bacteria that cause it. The quote itself must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis, or granulocytopenia) and pharyngitis (throat infection), or the oral and pharyngeal ulceration and infection of neutropenia, and say that the first causes, drives, predisposes to, raises the risk of or underlies the second. A list of features, a symptom's frequency, or an association alone, is not the link.",
+   "lean": {
+    "name": "neutropenia_recurrentPharyngitis",
+    "text": "a decreased neutrophil count raises recurrent pharyngitis",
+    "claim": ".effect neutropenia .pos (.phenotype recurrentPharyngitis)",
+    "entity": "recurrentPharyngitis",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "join_bCells_neutropenia"
+    }
+   }
+  },
+  {
+   "id": "S-rhinitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0012384",
+   "item_label": "Rhinitis",
+   "dismech_step": "",
+   "agent": "Neutropenia (decreased neutrophil count)",
+   "effect": "raises",
+   "target": "Rhinitis",
+   "meaning": "In Felty syndrome and rheumatoid arthritis, the low neutrophil count (neutropenia) causes the susceptibility to rhinitis (infection or inflammation of the nasal mucosa): too few neutrophils leaves the host unable to clear the bacteria that cause it. The quote itself must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis, or granulocytopenia) and rhinitis (infection or inflammation of the nasal mucosa), and say that the first causes, drives, predisposes to, raises the risk of or underlies the second. A list of features, a symptom's frequency, or an association alone, is not the link.",
+   "lean": {
+    "name": "neutropenia_rhinitis",
+    "text": "a decreased neutrophil count raises rhinitis",
+    "claim": ".effect neutropenia .pos (.phenotype rhinitis)",
+    "entity": "rhinitis",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "join_bCells_neutropenia"
+    }
+   }
+  },
+  {
+   "id": "S-immunodeficiency",
+   "checklist": "symptoms",
+   "item_id": "HP:0002721",
+   "item_label": "Immunodeficiency",
+   "dismech_step": "",
+   "agent": "Neutropenia (decreased neutrophil count)",
+   "effect": "raises",
+   "target": "Immunodeficiency",
+   "meaning": "In Felty syndrome and rheumatoid arthritis, the low neutrophil count (neutropenia) causes the susceptibility to immunodeficiency (an impaired or deficient host defence against infection): too few neutrophils leaves the host unable to clear the bacteria that cause it. The quote itself must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis, or granulocytopenia) and immunodeficiency (an impaired or deficient host defence against infection), and say that the first causes, drives, predisposes to, raises the risk of or underlies the second. The quote must say the neutropenia constitutes or causes an immune deficiency, not merely that infections occur. A list of features, a symptom's frequency, or an association alone, is not the link.",
+   "lean": {
+    "name": "neutropenia_immunodeficiency",
+    "text": "a decreased neutrophil count raises immunodeficiency",
+    "claim": ".effect neutropenia .pos (.phenotype immunodeficiency)",
+    "entity": "immunodeficiency",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "join_bCells_neutropenia"
+    }
    }
   },
   {

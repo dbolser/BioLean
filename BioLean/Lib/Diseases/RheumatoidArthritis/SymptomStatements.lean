@@ -193,6 +193,70 @@ def bCells_neutropenia : Statement where
     { pmid := 39559396, year := 2024, kind := .observational, polarity := .supports, note := "The presence of anti-granulocyte colony-stimulating factor (anti-G-CSF) antibodies may lead to neutropenia in patients with FS." }
   ]
 
+def neutropenia_recurrentInfections : Statement where
+  id := "neutropenia_recurrentInfections"
+  text := "a decreased neutrophil count raises recurrent infections"
+  claim := .effect neutropenia .pos (.phenotype recurrentInfections)
+  evidence := [
+    { pmid := 39768600, year := 2024, kind := .observational, polarity := .supports, note := "The most common complication of neutropenia, whatever the cause, is infection, which can be serious [1,2,3]." },
+    { pmid := 42088197, year := 2026, kind := .observational, polarity := .supports, note := "FS previously had a 5-year mortality of 36% with infections being the most common cause of death due to severe neutropenia (2)." },
+    { pmid := 42292363, year := 2026, kind := .observational, polarity := .supports, note := "Congenital neutropenia refers to a group of rare inherited disorders in which neutrophil development or release is disrupted, predisposing affected children to frequent infections." },
+    { pmid := 42366919, year := 2026, kind := .review, polarity := .supports, note := "Severe chronic neutropenia increases susceptibility to bacterial or fungal infections." },
+    { pmid := 42678914, year := 2026, kind := .observational, polarity := .supports, note := "Neutropenia remained the dominant driver of infection risk; however, immune dysfunction independently increased susceptibility." },
+    { pmid := 43161833, year := 2026, kind := .observational, polarity := .supports, note := "Methimazole (MMI) is a primary pharmacological treatment for autoimmune thyrotoxicosis, but it carries a risk of agranulocytosis-a rare yet severe adverse effect that can lead to life-threatening infections due to profound immunosuppression." },
+    { pmid := 43171216, year := 2026, kind := .review, polarity := .supports, note := "Patients with chronic neutropenia disorders are at significant risk of morbidity and mortality secondary to infection or myeloid malignancy." }
+  ]
+
+def neutropenia_recurrentRespiratoryInfections : Statement where
+  id := "neutropenia_recurrentRespiratoryInfections"
+  text := "a decreased neutrophil count raises recurrent respiratory infections"
+  claim := .effect neutropenia .pos (.phenotype recurrentRespiratoryInfections)
+  evidence := [
+    { pmid := 42418362, year := 2026, kind := .review, polarity := .supports, note := "In paediatrics, neutrophil disorders such as neutropenia can lead to increased susceptibility to infections, particularly in the lungs, skin and gastrointestinal tract." },
+    { pmid := 42483438, year := 2026, kind := .observational, polarity := .supports, note := "This induces the significant destruction of granulocytes leading to increased susceptibility to bacterial and viral infections with the most common to be respiratory tract infections due to the additional involvement of clozapine into the respiratory center of the brain and medulla oblongata" },
+    { pmid := 42526691, year := 2026, kind := .observational, polarity := .supports, note := "Two readily assessable risk factors-systemic glucocorticoid exposure and neutropenia-independently predict LRTI progression across IFV, RSV, and PIV and inform bedside risk stratification." }
+  ]
+
+def neutropenia_recurrentPneumonia : Statement where
+  id := "neutropenia_recurrentPneumonia"
+  text := "a decreased neutrophil count raises recurrent pneumonia"
+  claim := .effect neutropenia .pos (.phenotype recurrentPneumonia)
+  evidence := [
+    { pmid := 40418265, year := 2025, kind := .review, polarity := .supports, note := "Severe neutropenia is defined as an ANC < 500/μL, which significantly raises the likelihood of opportunistic infections, including bacterial and fungal bloodstream infections, pneumonia, and severe mucosal ulcerations." }
+  ]
+
+def neutropenia_sinusitis : Statement where
+  id := "neutropenia_sinusitis"
+  text := "a decreased neutrophil count raises sinusitis"
+  claim := .effect neutropenia .pos (.phenotype sinusitis)
+  evidence := [
+    { pmid := 42220831, year := 2026, kind := .observational, polarity := .supports, note := "Additionally, this case illustrates the severe complications that can arise from transient neutropenia, such as rare, life-threatening fungal infections, even in otherwise healthy individuals. Our patient developed invasive fungal sinusitis caused by Fusarium species, an occurrence much less common than infections caused by Aspergillus or Mucorales [10]." },
+    { pmid := 42783983, year := 2026, kind := .review, polarity := .supports, note := "For example, prolonged neutropenia related to hematological malignancy may allow for inhaled fungal conidia to more readily establish a foothold in sinus cavities or distal airways as the lower relative number of neutrophils leads to lower fungal clearance. This may in part account for a higher rate of sinopulmonary infections." }
+  ]
+
+def neutropenia_chronicOtitisMedia : Statement where
+  id := "neutropenia_chronicOtitisMedia"
+  text := "a decreased neutrophil count raises chronic otitis media"
+  claim := .effect neutropenia .pos (.phenotype chronicOtitisMedia)
+  evidence := [
+    { pmid := 41674730, year := 2026, kind := .observational, polarity := .supports, note := "In our patient, transient chemotherapy-induced neutropenia may have predisposed to the localized infection of the mastoid and middle ear." }
+  ]
+
+-- neutropenia_recurrentPharyngitis: no sound quote, no statement.
+
+-- neutropenia_rhinitis: no sound quote, no statement.
+
+def neutropenia_immunodeficiency : Statement where
+  id := "neutropenia_immunodeficiency"
+  text := "a decreased neutrophil count raises immunodeficiency"
+  claim := .effect neutropenia .pos (.phenotype immunodeficiency)
+  evidence := [
+    { pmid := 17187068, year := 2007, kind := .observational, polarity := .supports, note := "Autosomal recessive severe congenital neutropenia (SCN) constitutes a primary immunodeficiency syndrome associated with increased apoptosis in myeloid cells, yet the underlying genetic defect remains unknown." },
+    { pmid := 42625688, year := 2026, kind := .review, polarity := .supports, note := "However, depleting neutrophils or artificially blocking their recruitment to sites of pathology would clinically recapitulate the fatal condition of leukocyte adhesion deficiency, then lead to a complete breakdown of host defense against bacterial and fungal pathogens and predispos patients to acute, uncontrollable, and life-threatening infections." },
+    { pmid := 42966964, year := 2026, kind := .review, polarity := .supports, note := "These agents provide a clear clinical benefit when neutropenia is the principal cause of impaired host defense, although their utility is less evident when neutrophil dysfunction results from pathological activation rather than insufficient cell numbers." },
+    { pmid := 43022277, year := 2026, kind := .review, polarity := .supports, note := "Quantitative neutrophil deficiency reduces available phagocytic capacity, whereas qualitative phagocyte dysfunction impairs recruitment, bacterial uptake, and intracellular killing." }
+  ]
+
 def synovium_limitedMobility : Statement where
   id := "synovium_limitedMobility"
   text := "synovial hyperplasia raises limitation of joint mobility"

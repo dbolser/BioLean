@@ -32,6 +32,20 @@ def join_synovium_osteolysis : Derivation (.effect s_synovialHyperplasia .pos (.
 def join_destruction_limitedMobility : Derivation (.effect s_cartilageAndBoneDestruction .pos (.phenotype limitationOfJointMobility)) := lit destruction_limitedMobility
 def join_bCells_nodule : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype subcutaneousNodule)) := lit bCells_nodule
 def join_bCells_neutropenia : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype neutropenia)) := lit bCells_neutropenia
+def join_neutropenia_recurrentInfections :=
+  viaPhenotype (join_bCells_neutropenia) (lit neutropenia_recurrentInfections)
+def join_neutropenia_recurrentRespiratoryInfections :=
+  viaPhenotype (join_bCells_neutropenia) (lit neutropenia_recurrentRespiratoryInfections)
+def join_neutropenia_recurrentPneumonia :=
+  viaPhenotype (join_bCells_neutropenia) (lit neutropenia_recurrentPneumonia)
+def join_neutropenia_sinusitis :=
+  viaPhenotype (join_bCells_neutropenia) (lit neutropenia_sinusitis)
+def join_neutropenia_chronicOtitisMedia :=
+  viaPhenotype (join_bCells_neutropenia) (lit neutropenia_chronicOtitisMedia)
+-- neutropenia_recurrentPharyngitis: no statement, no join.
+-- neutropenia_rhinitis: no statement, no join.
+def join_neutropenia_immunodeficiency :=
+  viaPhenotype (join_bCells_neutropenia) (lit neutropenia_immunodeficiency)
 def join_synovium_limitedMobility : Derivation (.effect s_synovialHyperplasia .pos (.phenotype limitationOfJointMobility)) := lit synovium_limitedMobility
 def join_autoimmune_nodule : Derivation (.effect s_autoimmuneResponse .pos (.phenotype subcutaneousNodule)) := lit autoimmune_nodule
 -- cytokines_jointSwelling: no statement, no join.

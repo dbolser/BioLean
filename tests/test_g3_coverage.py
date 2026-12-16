@@ -179,31 +179,33 @@ def test_real_repo_g3_baseline() -> None:
     # links) and synovitis join; on them destruction, cellular heterogeneity, JAK/STAT and the autoimmune response chain.
     # G3.8f adds the remaining 8 curated GO-placed genes and 4 second-step links (9 new genes join: 16 to 25 of 72, after the PR 112 review turned down CCR6 and PADI2 quotes;
     # genes stay the lowest share, just under symptoms 13 of 36). G3.8r hand-places 9 genes (steps 1, 8, 9) and an Opus
-    # recheck joins IL23R and PADI2: genes 25 to 36 of 72, so symptoms (13 of 36) are now the lowest share. G3.10h adds a
-    # second step for the 4 symptoms one paper short and seeds 3 papers found by one link into another: joint swelling,
-    # raised ESR, limited mobility and nodules join (symptoms 13 to 17 of 36, still the lowest share).
+    # recheck joins IL23R and PADI2: genes 25 to 36 of 72, so symptoms (13 of 36) are now the lowest share.
+    # G3.10e chains the 8 Felty infections onto neutropenia (symptom-to-symptom links); 4 join: symptoms 13 to 17 of 36.
+    # G3.10h adds a second step for the 4 symptoms one paper short and seeds 3 papers found by one link into another:
+    # joint swelling, raised ESR, limited mobility and nodules join (symptoms 17 to 21 of 36), so genes are the lowest.
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
-    assert ra.lowest_share == 17 / 36  # symptoms since G3.8r (genes 36 of 72); 13 of 36 before G3.10h
+    assert ra.lowest_share == 36 / 72  # genes since G3.10h; symptoms 17 / 36 before, 13 / 36 before G3.10e
     in_model = {
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
-        "symptoms": (17, 36),  # D6: psoriasis-related JIA's own signs off; 13 before G3.10h
+        "symptoms": (21, 36),  # 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
         "genes": (36, 72),  # 25 before G3.8r
         "treatments": (26, 33),  # D6: 22 drugs resting on a DailyMed label alone off, 7 of them joined
         "steps": (13, 16),
     }
     assert ra.checklists["symptoms"].unfiltered_total == 50
-    assert in_model == {"symptoms": 24, "genes": 39, "treatments": 33, "steps": 16}
+    assert in_model == {"symptoms": 32, "genes": 39, "treatments": 33, "steps": 16}
     assert ra.readouts is not None
     # 16 symptom statements (5 G3.10b, 11 more G3.10d), 46 gene or treatment statements (G3.8c), 10 step statements
     # (G3.10c, all at the bar), 2 symptom statements (G3.10f), plus G3.8d and G3.8f gene/treatment statements (99 in all),
-    # plus G3.8r's 9 hand-placed genes (108), plus G3.10h's 3 second-step symptom statements (111).
+    # plus G3.8r's 9 hand-placed genes (108), plus G3.10e's 6 Felty infections with a sound quote (114), plus G3.10h's
+    # 3 second-step symptom statements (117).
     # Skeleton's `UnsignedLink.statement` is a function, not a link.
-    assert ra.readouts.statement_count == 111  # 108 before G3.10h
-    assert ra.readouts.qualifying_link_count == 98  # 94 before G3.10h
+    assert ra.readouts.statement_count == 117  # 114 before G3.10h, 108 before G3.10e; 99 before G3.8r
+    assert ra.readouts.qualifying_link_count == 102  # 98 before G3.10h, 94 before G3.10e; 82 before G3.8r
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
