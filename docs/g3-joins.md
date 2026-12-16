@@ -5159,6 +5159,56 @@ own words).
     uv run python scripts/diseases/skeleton_chains.py data/evidence/cystinosis_links.json \
         BioLean/Lib/Diseases/Cystinosis/Statements.lean BioLean/Lib/Diseases/Cystinosis/Chains.lean
 
+## G3.15b: Rett syndrome, signed (search stopped: Europe PMC down)
+
+**No share moves yet: symptoms 0 of 46 (13 in the model), gene 0 of 1, treatment 0 of 1, steps 0 of 10.** The
+pre-search checks are done and committed; the paper fetch stopped at 17 of 29 links when Europe PMC began answering
+every request with 503 (2026-12-16, about 21:30 UTC; still down 30 minutes later). Last of the 8 G3.15 skeletons.
+
+**Signs and each step's one term.** Two steps sat on a GO term that is not the step, as Fabry's sweat secretion did.
+Both are now local (`data/diseases/step_terms.tsv`), and the skeleton and links file were regenerated (only Rett
+changed across the 31 skeletons):
+
+- "Non-Cell-Autonomous Glial Injury of Neurons" was GO:0048813 dendrite morphogenesis (DECREASED). The step is
+  MeCP2-deficient glia harming neurons; fewer dendrites is a consequence, and the term is also the spine-density
+  step's, so the glial step's link to it read "dendrite morphogenesis lowers reduced synapse and dendritic spine
+  density".
+- "Reduced Neuronal Soma Size" was GO:0048812 neuron projection morphogenesis (DECREASED) in neurons. A smaller cell
+  body is not axon or dendrite growth, and the loss word flipped its two links ("lowers neuron projection
+  morphogenesis", "neuron projection morphogenesis lowers secondary microcephaly").
+
+All 29 links now read "raises", which matches DisMech for every one (each step is named as the disease state; no
+biomarker target). No Rett step is on an ontology term now: 9 have a local id, 1 has no term.
+
+**Meanings, all 29 by hand.** Each end has a list of what names it. Compound steps let any part name the step:
+"Altered Neuronal Calcium Signaling and Electrophysiology" (calcium signalling or electrophysiology: excitability,
+firing, synaptic transmission or plasticity) and "Reduced Synapse and Dendritic Spine Density" (fewer synapses or
+fewer spines; reduced dendritic branching counts too, since DisMech marks dendrite growth lowered on this step). The
+root names MECP2 mutations or named variants, not MECP2 duplication; the second step names loss of MeCP2 or of its
+function (Mecp2-null cells and mice count). "Variant-Dependent Clinical Severity" is a genotype-phenotype relation,
+so its links need a quote that a particular MECP2 variant or class carries more of the symptom than others (one
+patient's variant does not count). Every symptom meaning carries D5's line; each lists the plain synonyms allowed
+(hand stereotypies for stereotypical hand movements, acquired microcephaly for secondary microcephaly, irregular
+breathing for breathing abnormalities).
+
+**MECP2's step (hand-placed, not yet a link).** G3.17 found no curated GO annotation of MECP2 under a step process:
+every step its GO terms could reach is local. The step it belongs on is 2, "Loss of MeCP2 Epigenetic Regulation":
+MeCP2 binds methylated DNA and recruits co-repressors (DisMech annotates step 2 with epigenetic regulation of gene
+expression, chromatin organization and RNA splicing, all DYSREGULATED). As FXN in G3.15e, the claim is
+`.effect g_mecp2 .neg (.phenotype s_lossOfMeCP2EpigeneticRegulation)` (MeCP2's normal product lowers the step named
+for its loss), from a `gene_link_steps.tsv` row (`rett_syndrome  2    dysfunction  loss of MeCP2 epigenetic
+regulation`). Not step 1: the variants are the gene's own change, so a gene-to-variants link would be circular.
+
+**Search so far.** Opus wrote the 29 query sets ($0.53). The `--pending` fetch then ran alone (no model call made):
+17 links fetched before a search request got HTTP 500, then 503 on every retry; the papers fetched are in the shared
+cache (`~/.cache/biolean/evidence/http`), so a rerun only fetches the 12 links left.
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/rett_syndrome_links.json \
+        --out data/evidence/rett_syndrome/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/rett_syndrome/rejected.tsv --link-workers 3 --workers 4 --pending FILE
+    # until no link fetches; then the same without --pending, then check (Opus, all quotes), review and
+    # skeleton_chains.py as in "G3.15b: cystinosis"
+
 ## G3.12n: sickle cell disease, the 4 symptoms left
 
 **Sickle cell symptoms 24 to 27 of 28 (85.7 to 96.4 percent). Genes, treatments and steps were already full, so sickle

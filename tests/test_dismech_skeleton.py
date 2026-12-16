@@ -180,7 +180,7 @@ def test_every_unmarked_or_shared_term_of_the_pinned_skeletons_is_judged():
                     unjudged.append((slug, step.name))
     assert not unjudged
     assert seen == set(judged)
-    assert sum(v == "local" for _, v in judged.values()) == 30  # 29 before Fabry's peripheral storage step (G3.15b)
+    assert sum(v == "local" for _, v in judged.values()) == 32  # 30 before Rett's glial injury and soma size steps, 29 before Fabry's peripheral storage step (G3.15b)
 
 
 def test_links_are_unsigned_with_candidates(sk):
