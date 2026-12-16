@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.12h done as PR 192 (sickle cell 0 to 39.3; hemophilia A 0 to 8.3; both now set by symptoms); landing agent spot-checking quotes and merging.
 - G3.8s done as PR 191 (RA genes 36 to 41 of 72; lowest back to symptoms 52.8); landing agent auditing contested joins and merging.
 - G2.18d batch 3 done as PR 190 (cells 246 to 252 of 576, G2 43.8); landing agent merging it.
 - G2.18c marker round for the 5 broad cells without a marker: Opus (personal), started 2026-12-16.
