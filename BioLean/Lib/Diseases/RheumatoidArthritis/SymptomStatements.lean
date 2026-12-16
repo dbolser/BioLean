@@ -234,13 +234,7 @@ def neutropenia_sinusitis : Statement where
     { pmid := 42783983, year := 2026, kind := .review, polarity := .supports, note := "For example, prolonged neutropenia related to hematological malignancy may allow for inhaled fungal conidia to more readily establish a foothold in sinus cavities or distal airways as the lower relative number of neutrophils leads to lower fungal clearance. This may in part account for a higher rate of sinopulmonary infections." }
   ]
 
-def neutropenia_chronicOtitisMedia : Statement where
-  id := "neutropenia_chronicOtitisMedia"
-  text := "a decreased neutrophil count raises chronic otitis media"
-  claim := .effect neutropenia .pos (.phenotype chronicOtitisMedia)
-  evidence := [
-    { pmid := 41674730, year := 2026, kind := .observational, polarity := .supports, note := "In our patient, transient chemotherapy-induced neutropenia may have predisposed to the localized infection of the mastoid and middle ear." }
-  ]
+-- neutropenia_chronicOtitisMedia: no sound quote, no statement.
 
 -- neutropenia_recurrentPharyngitis: no sound quote, no statement.
 
@@ -270,6 +264,7 @@ def autoimmune_nodule : Statement where
   text := "the autoimmune response raises subcutaneous nodules"
   claim := .effect s_autoimmuneResponse .pos (.phenotype subcutaneousNodule)
   evidence := [
+    { pmid := 34248985, year := 2021, kind := .observational, polarity := .supports, note := "Immune complexes containing anti-α501-515cit antibodies and rheumatoid factors might be involved in the development of rheumatoid nodules on the HLA-DRB1*04:01 background." },
     { pmid := 42005197, year := 2026, kind := .review, polarity := .supports, note := "The pathogenesis of rheumatoid nodules involves immune complex deposition, complement activation, and subsequent granulomatous inflammation leading to central necrosis and peripheral fibrosis [9]." }
   ]
 
@@ -280,6 +275,7 @@ def bCells_esr : Statement where
   text := "B cell and plasma cell responses raises elevated erythrocyte sedimentation rate"
   claim := .effect s_bCellAndPlasmaCellResponses .pos (.phenotype elevatedESR)
   evidence := [
+    { pmid := 41798660, year := 2026, kind := .observational, polarity := .supports, note := "From a mechanistic perspective, ESR is influenced by erythrocyte aggregation, which is driven primarily by acute-phase reactants such as fibrinogen and immunoglobulins. In inflammatory states, increased plasma protein concentrations promote rouleaux formation and accelerate sedimentation." },
     { pmid := 42991092, year := 2026, kind := .mechanistic, polarity := .supports, note := "The erythrocyte sedimentation rate (ESR) is a hematological marker that reflects the sedimentation of erythrocytes in anticoagulated whole blood. Its elevation is mainly driven by erythrocyte aggregation, which is promoted by plasma proteins such as fibrinogen and immunoglobulins that reduce the negative surface charge of red blood cells and facilitate rouleaux formation (1, 2)." }
   ]
 
