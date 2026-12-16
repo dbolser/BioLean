@@ -166,11 +166,13 @@ named cell types: the imported CL closure already places them. -/
 #eval obs "D01" "no Lean for m45428-11 or m45429-1 (no or, no union entity); CL places named cells: erythrocyte is_a eukaryotic cell in the closure"
 
 /-! ### D02. A cell without a nucleus must not become prokaryotic. PASS today. CL:0000595 (enucleate
-erythrocyte) is not in the imported closure, and no rule turns "has no nucleus" into "is prokaryotic".
+erythrocyte) was not in the imported closure when this ran; it is since the closure was rebuilt from every used curie
+(G1.13s, 2026-12-14), and still no rule turns "has no nucleus" into "is prokaryotic".
 A disjunctive syllogism over D01 ("not eukaryotic, so prokaryotic") would be the risk. -/
-#guard (Curie.encode enucleateRbc.curie).map Ontology.known = some false
+#guard (Curie.encode enucleateRbc.curie).map Ontology.known = some true
 #guard !Ontology.isACurie enucleateRbc.curie prokCell.curie
-#eval obs "D02" "nothing derives enucleate erythrocyte is_a prokaryotic cell (CL:0000595 not in closure; no disjunctive syllogism)"
+#guard Ontology.isACurie enucleateRbc.curie eukCell.curie
+#eval obs "D02" "nothing derives enucleate erythrocyte is_a prokaryotic cell (CL:0000595 in closure since G1.13s, is_a eukaryotic cell; no disjunctive syllogism)"
 
 /-! ### D03. "one ATP molecule (or an equivalent)" per turn of the TCA cycle (how-cells-obtain-energy-m45439-16,
 -28, -104). Round 3 refused the weakening (blocker `disjunction`). Round 2 still holds the stronger
@@ -270,13 +272,14 @@ a tautology and nothing is due from it. The content (all-or-none) is a quality c
 
 /-! ### D11. "Enzymes can also be regulated in ways that either promote or reduce enzyme activity"
 (how-cells-obtain-energy-m45437-188). SILENT: GO says it (GO:0043085 and GO:0043086 are both is_a
-GO:0050790 on OLS4), but GO:0043085 is not in the imported closure, so BioLean knows only the
-negative half. An unsigned "regulates" is the honest coarsening; `Sign` has no unsigned value. -/
-#guard !Ontology.isACurie posRegCatalytic.curie regCatalytic.curie
+GO:0050790 on OLS4), but GO:0043085 was not in the imported closure, so BioLean knew only the
+negative half. Since the closure was rebuilt from every used curie (G1.13s, 2026-12-14) it knows both halves.
+An unsigned "regulates" is the honest coarsening; `Sign` has no unsigned value. -/
+#guard Ontology.isACurie posRegCatalytic.curie regCatalytic.curie
 #guard Ontology.isACurie negRegCatalytic.curie regCatalytic.curie
-#guard (Curie.encode posRegCatalytic.curie).map Ontology.known = some false
+#guard (Curie.encode posRegCatalytic.curie).map Ontology.known = some true
 #no_lean HowCellsObtainEnergy how_cells_obtain_energy_m45437_188
-#eval obs "D11" "no Lean; closure has GO:0043086 is_a GO:0050790 but not GO:0043085 (not imported)"
+#eval obs "D11" "no Lean; closure has GO:0043085 and GO:0043086 is_a GO:0050790 (both since G1.13s)"
 
 /-! ### D12. "If the plant cells become hypertonic, as occurs in drought or if a plant is not watered
 adequately, water will leave the cell" (m45434-94). SILENT, but no schema gap: an "or" in the

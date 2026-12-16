@@ -338,6 +338,12 @@ Exit tests are written before the run.
 | E17 | Import the 46 missing taxa (a data change by the owner of `import_isa.py`) and rerun `Descent.lean` | (c) letters on the 33 cases. Predicted: more FAIL, since better-covered clades establish more | 0.5 |
 | E12 | Lean prototype of (k+n): a bracket rule, a default rule with defeat, `conj`. **Only after E14 passes** (program 01's D3 gate) | a theorem that a narrower claim is never below a broader one, and the 81 rows reproduce the sketch's letters | 3–5 |
 
+**Update 2026-12-14 (G1.13s).** Rebuilding the is_a closure from every used curie brought 7 of the 46 in (zebrafish,
+Giardia, chicken, Epifagus among the instances), a partial E17. As predicted, a case failed harder: D08- (icefish
+haemoglobin, record withheld) went from unsupported to established, and D08+ from refuted to contested, since
+notothenia, zebrafish and human now establish haemoglobin in Actinopterygii. No other row moved. The tallies above are
+from the original run.
+
 ## 7. What would change the decision
 
 Program 01's gate D3 (section 10 there): build (b)+(k) in Lean only if "the sketch is coherent,

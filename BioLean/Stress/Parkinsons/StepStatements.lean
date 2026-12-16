@@ -338,6 +338,8 @@ def st_remSleepMuscleAtoniaLoss_sleepDisturbance : Statement where
     { pmid := 43045430, year := 2027, kind := .review, polarity := .supports, note := "Rapid eye movement (REM) sleep behavior disorder (RBD) is a parasomnia characterized by dream enactment behaviors resulting from loss of normal REM sleep atonia." }
   ]
 
+-- st_entericAlphaSynucleinSeeding_chronicConstipation: no sound quote, no statement.
+
 def st_failureOfBaroreflexMediatedVasoconstriction_autonomicDysfunction : Statement where
   id := "st_failureOfBaroreflexMediatedVasoconstriction_autonomicDysfunction"
   text := "vasoconstriction of artery involved in baroreceptor response to lowering of systemic arterial blood pressure lowers abnormal autonomic nervous system physiology"

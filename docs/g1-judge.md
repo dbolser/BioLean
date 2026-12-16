@@ -1805,3 +1805,61 @@ uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judg
 uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.6 --draws 1 --out data/alevel/judge/written-3.6-opus.tsv --pending $S/o36.json
 # each --pending file: model_calls split --size 1, one subagent per call, model_calls fill, rerun until 0 calls wait
 ```
+
+## G1.13s: the is_a closure rebuilt on the pinned releases
+
+`used_curies.json` and `isa.json` dated from program 01, so 243 of the 702 non-local curies in
+`data/alevel/written/entities.tsv` read back with our label instead of the ontology's. Rerun on the same releases
+(the OBO files' `data-version` lines match `isa.json`'s; GO 2026-07-26 came from an earlier scratchpad), 652 are in
+the closure and 3 are retired. 195 newly covered curies, 13 with an ontology label different from ours:
+
+| curie | our label | ontology label |
+|---|---|---|
+| SO:0000120 | pre-mRNA (protein-coding primary transcript) | protein_coding_primary_transcript |
+| GO:0035194 | RNA interference (regulatory ncRNA-mediated post-transcriptional gene silencing) | regulatory ncRNA-mediated post-transcriptional gene silencing |
+| SO:0000643 | minisatellite (variable number tandem repeat, VNTR) | minisatellite |
+| HP:0002721 | immunodeficiency | Immunodeficiency |
+| PATO:0000592 | thin (decreased thickness) | decreased thickness |
+| HP:0000822 | high blood pressure (hypertension) | Hypertension |
+| HP:0003124 | high blood cholesterol (hypercholesterolaemia) | Hypercholesterolemia |
+| UBERON:0001232 | collecting duct | collecting duct of renal tubule |
+| UBERON:0001230 | Bowman's capsule | glomerular capsule |
+| UBERON:0004639 | afferent arteriole of a glomerulus | renal afferent arteriole |
+| UBERON:0004640 | efferent arteriole of a glomerulus | renal efferent arteriole |
+| UBERON:0005164 | ascending limb of the loop of Henle | ascending limb of loop of Henle |
+| UBERON:0001289 | descending limb of the loop of Henle | descending limb of loop of Henle |
+
+14 G1 rows' read-backs changed: 3.2.4-15, 3.3.4.1-7, 3.3.4.1-10, 3.4.2-4, 3.4.2-5, 3.4.2-7, 3.6.4.3-2, 3.6.4.3-3,
+3.8.2.2-5, 3.8.4.3-1, -2, -3, -4 and -6. The steady selector added 3 claims to 3.8.4.3-4, and on the full run 1
+(`aqa-3.4.2-2.d`, tRNA is single-stranded) to 3.4.2-2, which the shifted retrieval now offered: 15 rows judged again.
+
+| row | Haiku (3 draws) | Opus | cause |
+|---|---|---|---|
+| 3.4.2-7 | in part (F3) | in part (F3, F7) | F3: the coding strand is tied to "protein_coding_primary_transcript", no longer to pre-mRNA |
+| 3.8.4.3-2 | in part (F1) | whole | F1: "minisatellite" no longer reads as VNTR |
+| 3.3.4.1-7 | in part (F2, F8) | whole | not the swap (thin to decreased thickness): close to every cell, the drained fluid |
+| 3.4.2-2 | in part (F3, F7) | in part (F4) | a claim added, nothing removed: fresh draws |
+
+The other 11 are whole for both judges. G1 98.0 to 96.7 percent (295 to 291, on top of G1.13p); facts stated on pinned rows 768 to 762.
+
+**Batching changed verdicts.** The first pass put 14 Haiku calls (and 7 Opus) in one subagent. Asked again one call
+per subagent, 3.3.4.1-7 went from in part to whole for Opus and 3.4.2-7 gained a missing fact; 3.8.4.3-2 went from
+whole to in part for Haiku. Every verdict above is from the single-call pass. One Haiku answer quoted words not in its
+prompt; `fill` refused it and it was asked again.
+
+**Route.** Subagents only ($0 API; the CLI login had expired). 4 selector calls, 45 Haiku and 15 Opus judge calls
+in the kept pass, about 2.3 million subagent tokens with the discarded batched pass.
+
+```bash
+S=$SCRATCH; OBO=$S/obo   # the nine pinned OBO files
+# the 15 rows judged again (comma-separated: judge.py's --rows; the selector takes them space-separated)
+ROWS="3.2.4-15,3.3.4.1-7,3.3.4.1-10,3.4.2-2,3.4.2-4,3.4.2-5,3.4.2-7,3.6.4.3-2,3.6.4.3-3,3.8.2.2-5,3.8.4.3-1,3.8.4.3-2,3.8.4.3-3,3.8.4.3-4,3.8.4.3-6"
+uv run python scripts/ontology/collect_entities.py
+uv run python scripts/ontology/import_isa.py $OBO
+uv run python scripts/coverage/select_claims.py run --model haiku --pending $S/sel.json     # then again with --rows ${ROWS//,/ }
+uv run python scripts/coverage/judge.py run --model haiku --board AQA --rows "$ROWS" --out data/alevel/judge/verdicts.tsv --pending $S/j.json
+for s in 3.2 3.3 3.4 3.6 3.8; do
+  uv run python scripts/coverage/judge.py run --model opus --board AQA --section $s --rows "$ROWS" --draws 1 --out data/alevel/judge/written-$s-opus.tsv --pending $S/o$s.json
+done
+# model_calls split --size 1: one subagent per call
+```

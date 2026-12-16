@@ -566,13 +566,14 @@ def d09 : Claim := .rel Rel.hasPart (organism.inCtx { taxon := endotherm }) (uni
 
 /-! ### D08, D11: a union of processes as an effect target is stateable, but no rule moves an effect to
 a superclass target (the sign may not survive), so nothing follows. The split by condition (D08)
-stays the right encoding. D11 needs GO:0043085 in the imported closure, not a schema change. -/
+stays the right encoding. D11 needed GO:0043085 in the imported closure, not a schema change; the closure rebuilt from
+every used curie (G1.13s, 2026-12-14) holds it, and the union's least upper bound is now accepted. -/
 def d08 : Claim := .effect hypothalamus .pos (.process (unionE vasodilation vasoconstriction))
 #eval proto "D08" "D-c" s!"stated '{d08}'; weaker than the split by condition; nothing derived"
-#guard !Ontology.isACurie posRegCatalytic.curie regCatalytic.curie
-#check_failure (unionLub posRegCatalytic negRegCatalytic regCatalytic)
+#guard Ontology.isACurie posRegCatalytic.curie regCatalytic.curie
+def d11_lub := unionLub posRegCatalytic negRegCatalytic regCatalytic
 #eval proto "D12" "D-a" "no prototype needed: the split into two claims is stateable in today's core (stress file, d12_drought, d12_underwatered)"
-#eval proto "D11" "D-c" "union of GO:0043085 and GO:0043086 stateable; unionLub to GO:0050790 refused: GO:0043085 is not in the imported closure"
+#eval proto "D11" "D-c" "union of GO:0043085 and GO:0043086 stateable; unionLub to GO:0050790 accepted since G1.13s put GO:0043085 in the closure (refused before)"
 
 /-! ### D13. "before the cell enters mitosis or meiosis" as precedes (mitotic ⊔ meiotic division). The is_a
 law now gives "premeiotic DNA replication precedes (mitotic ⊔ meiotic division)": true. The FAIL of
