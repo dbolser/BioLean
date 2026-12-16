@@ -49,6 +49,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.12i hemophilia A bleeding links (and G3.12h-b if time): Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.15b Rett syndrome search: Opus 5.5, started 2026-12-16 20:1x UTC.
+- G3.12s Reactome seed for mechanism links: Opus 5.5, started 2026-12-16 21:1x UTC.
+- G3.15z Cystinosis gene and treatment joins: Opus 5.5, started 2026-12-16 21:1x UTC.
 
 ## Ready
 
@@ -57,6 +59,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   already models with literature references (intrinsic pathway, R-HSA-140837). Before another paper search on such a
   step link, check whether a Reactome reaction (already imported for G2) or a GO-CAM model joins its two ends, and
   whether its cited PMIDs give the 2 sound quotes. If it works, make it a seed source in the G3.5 route.
+- **G3.17v Reactome participants as a gene seed for G3.17b, d, e** (step out, tiny check; from the 2026-12-16 21:0x run;
+  after G3.12s reports). 86 curated GO-placed genes (coronary artery disease 36, Alzheimer's 28, colorectal cancer 22)
+  wait on paper searches. If G3.12s shows Reactome reactions join step ends, check how many of these genes are
+  participants in a reaction that already joins a skeleton step; those take Reactome's cited PMIDs as seed papers
+  instead of an open search. Report the count per disease before any search runs.
 - **G1.13v-a Build Attack2 on the re-grounded closure** (tiny; from PR 206; 01b-E17 also rebuilds Attack2, so check its PR first: it may settle this). PR 206 changed `Ontology/IsA.lean`,
   which Attack2 imports, and merged without an Attack2 build: three tries were killed out of memory (its largest module
   needs about 21 GB; about 19 GB was free with other agents running). No Attack file names a changed term. Run
