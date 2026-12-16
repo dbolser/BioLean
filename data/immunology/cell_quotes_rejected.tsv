@@ -31,3 +31,4 @@ CL_0000113-isa	26124761	names the mononuclear phagocyte system, not the cells, a
 CL_0000542-marker	32395150	"LCA immunoreactive lymphocytes" is a staining label for the lymphocytes excluded from a tumour Ki-67 count, as "CD45+ lymphocytes" is a gating label; it does not say lymphocytes carry CD45	Opus 5.5 (G2.18c round 2, lead read)
 CL_0017005-marker	12003171	hedged ("most likely to be expressed") and about the cycling cells within the lymphoblast fraction in early HIV infection, a subset	Opus 5.5 (G2.18c round 2, lead read)
 CL_0000043-marker	35054974	about basophils as a whole (FcepsilonRI-beta "in mast cells and basophils"), not the mature basophil: a broader population, the parent basophil	Opus 5.5 (G2.18b reviews round, lead read)
+CL_0000043-marker	18466030	about basophils as a whole ("basophils in control cases ... CD25 (dim)"), not the mature basophil: a broader population, the parent basophil	Opus 5.5 (G2.18b round 3, lead read)

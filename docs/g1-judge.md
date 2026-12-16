@@ -1863,3 +1863,42 @@ for s in 3.2 3.3 3.4 3.6 3.8; do
 done
 # model_calls split --size 1: one subagent per call
 ```
+
+## G1.13t, u: the facts G1.13s lost, stated as claims
+
+G1.13s left 4 rows in part (table above). Each missing fact is now a claim of its own; 4 local terms and 12 claims:
+
+| row | fact | new claim (read back) |
+|---|---|---|
+| 3.8.4.3-2 | F1 VNTRs in non-coding DNA, repeat number varies | minisatellite is a variable number tandem repeat (VNTR); VNTR is a tandem_repeat; non-coding DNA has part VNTR; VNTR has characteristic variable number of repeats between individuals; VNTR has characteristic many copies of a base sequence one after another |
+| 3.4.2-7 | F3 coding strand matches mRNA | in most cases: coding strand of DNA has characteristic base sequence of the mRNA, with thymine in place of uracil |
+| 3.4.2-7 | F7 (Opus) table gives each codon's amino acid | genetic code table of mRNA codons has characteristic listing of the amino acid for each mRNA codon |
+| 3.4.2-2 | F3 mRNA carries a sequence of codons | messenger RNA has part sequence of codons on an mRNA |
+| 3.4.2-2 | F4 (Opus) hydrogen bonds hold the clover leaf | clover-leaf shape determined by hydrogen bond between complementary bases (part of transfer RNA) |
+| 3.3.4.1-7 | F2 capillary beds close to every cell | capillary bed has characteristic closeness to every cell of the tissue it supplies |
+| 3.3.4.1-7 | F8 the drained fluid is what did not return | tissue fluid that does not return to the capillaries is a interstitial fluid; drainage of tissue fluid into lymphatic vessels has target start location tissue fluid that does not return to the capillaries |
+
+No pinned ontology has a VNTR class (SO gives VNTR only as a synonym of minisatellite, SO:0000643), so it is local
+(`BLN:VNTR`). The coding strand claim keeps "in most cases": in eukaryotes the coding strand also holds the introns,
+so it matches the mRNA only across the exons (the template-strand claim `aqa-3.4.2-7.k30` is worded the same way).
+
+**Result.** All 4 rows whole again; G1 96.7 to 98.0 percent (291 to 295 of 301); facts stated on pinned rows 762 to
+768 of 780. Haiku (3 draws): 3.4.2-7 and 3.8.4.3-2 whole on 3 of 3; 3.3.4.1-7 (in part, whole, whole) and 3.4.2-2
+(whole, in part, in part: F3 still missed on two draws) split, and Opus's tie-break calls both whole. Opus (one draw)
+calls all 4 whole. The shared VNTR claims also reach 3.8.4.3-1 and -4, re-judged: whole for both judges. The full
+selector rerun found the new claims as candidates for 36 rows and chose them only on the rows they were written for.
+
+**Route.** The `claude` CLI works again, so no subagents: 14 selector, 24 Haiku and 10 Opus calls (3.8.4.3-1 and -4 judged twice: the full selector rerun changed their input), about $0.55. The
+judges need `data/alevel/source/spec_verbatim.tsv` (git-ignored); a new worktree regenerates it with
+`extract_spec.py` after downloading the two PDFs (both SHA-256s matched `data/alevel/README.md`).
+
+```bash
+uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build
+ROWS="3.3.4.1-7,3.4.2-2,3.4.2-7,3.8.4.3-1,3.8.4.3-2,3.8.4.3-4"
+uv run python scripts/coverage/select_claims.py run --model haiku
+uv run python scripts/coverage/judge.py run --model haiku --board AQA --out data/alevel/judge/verdicts.tsv
+for s in 3.3 3.4 3.8; do
+  uv run python scripts/coverage/judge.py run --model opus --board AQA --section $s --rows "$ROWS" --draws 1 --out data/alevel/judge/written-$s-opus.tsv
+done
+uv run python scripts/coverage/g1.py
+```

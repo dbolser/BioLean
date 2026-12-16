@@ -584,6 +584,11 @@ aqa-3.8.4.3-2.f5	3.8.4.3-2	.rel #isa @population_fingerprinting @genetic_fingerp
 aqa-3.8.4.3-2.f6	3.8.4.3-2	.rel #measures @population_fingerprinting @genetic_diversity	It measures the genetic diversity of the population
 aqa-3.8.4.3-2.f7	3.8.4.3-2	.rel #part @population_fingerprinting @fingerprint_comparison	It compares the fingerprints of many individuals
 aqa-3.8.4.3-2.f8	3.8.4.3-2	.effect @genetic_diversity .pos (.phenotype @band_pattern_variety)	Greater genetic diversity shows as more different band patterns
+aqa-3.8.4.3-2.t1	3.8.4.3-1;3.8.4.3-2;3.8.4.3-4	.rel #isa @vntr @vntr_class	A minisatellite is a VNTR (G1.13t)
+aqa-3.8.4.3-2.t2	3.8.4.3-1;3.8.4.3-2;3.8.4.3-4	.rel #isa @vntr_class @tandem_repeat	A VNTR is a tandem repeat
+aqa-3.8.4.3-2.t3	3.8.4.3-2;3.8.4.3-4	.rel #part @noncoding_dna @vntr_class	Non-coding DNA contains VNTRs
+aqa-3.8.4.3-2.t4	3.8.4.3-1;3.8.4.3-2;3.8.4.3-4	.rel #char @vntr_class @variable_repeat_number	The number of repeats at a VNTR varies between individuals
+aqa-3.8.4.3-2.t5	3.8.4.3-2;3.8.4.3-4	.rel #char @vntr_class @many_tandem_copies	A VNTR is a short sequence repeated many times in a row
 aqa-3.8.4.3-3.f1	3.8.4.3-3;3.8.4.3-6	.rel #isa @forensic_fingerprinting @genetic_fingerprinting	Forensic fingerprinting is genetic fingerprinting
 aqa-3.8.4.3-3.f2	3.8.4.3-3;3.8.4.3-6	.rel #part @forensic_fingerprinting @fingerprint_comparison	Forensic fingerprinting compares fingerprints
 aqa-3.8.4.3-3.f3	3.8.4.3-3;3.8.4.3-6	.rel #in @forensic_fingerprinting @crime_scene_dna	It uses DNA from the crime scene

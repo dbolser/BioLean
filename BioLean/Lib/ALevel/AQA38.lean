@@ -3517,6 +3517,36 @@ def aqa_3_8_4_3_2_f8 : Statement where
   text := "Greater genetic diversity shows as more different band patterns"
   claim := .effect e_BLN_genetic_diversity .pos (.phenotype e_BLN_band_pattern_variety)
   evidence := []
+/-- A minisatellite is a VNTR (G1.13t) -/
+def aqa_3_8_4_3_2_t1 : Statement where
+  id := "aqa-3.8.4.3-2.t1"
+  text := "A minisatellite is a VNTR (G1.13t)"
+  claim := .rel Rel.isA e_SO_0000643 e_BLN_VNTR
+  evidence := []
+/-- A VNTR is a tandem repeat -/
+def aqa_3_8_4_3_2_t2 : Statement where
+  id := "aqa-3.8.4.3-2.t2"
+  text := "A VNTR is a tandem repeat"
+  claim := .rel Rel.isA e_BLN_VNTR e_SO_0000705
+  evidence := []
+/-- Non-coding DNA contains VNTRs -/
+def aqa_3_8_4_3_2_t3 : Statement where
+  id := "aqa-3.8.4.3-2.t3"
+  text := "Non-coding DNA contains VNTRs"
+  claim := .rel Rel.hasPart e_BLN_noncoding_dna e_BLN_VNTR
+  evidence := []
+/-- The number of repeats at a VNTR varies between individuals -/
+def aqa_3_8_4_3_2_t4 : Statement where
+  id := "aqa-3.8.4.3-2.t4"
+  text := "The number of repeats at a VNTR varies between individuals"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_VNTR e_BLN_variable_repeat_number
+  evidence := []
+/-- A VNTR is a short sequence repeated many times in a row -/
+def aqa_3_8_4_3_2_t5 : Statement where
+  id := "aqa-3.8.4.3-2.t5"
+  text := "A VNTR is a short sequence repeated many times in a row"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_VNTR e_BLN_many_tandem_copies
+  evidence := []
 /-- Forensic fingerprinting is genetic fingerprinting -/
 def aqa_3_8_4_3_3_f1 : Statement where
   id := "aqa-3.8.4.3-3.f1"
