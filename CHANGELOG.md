@@ -2,6 +2,21 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G2.18c: lineage of the broad groupings by phrase search)
+
+- **Cells share 243 to 246 of 576 (42.2 to 42.7 percent; 196 to 198 without mouse evidence); cells still set G2.**
+  T cell, mature B cell and memory T cell gain a checked is_a quote and count. Their definition
+  sentences sit in the introductions of open-access papers that reviews searches never ranked; exact-phrase search of
+  Europe PMC full texts finds them (9 seed papers in `cell_lineage_seeds.tsv`). Haiku 7 of 8 sound, Opus kept 7; the landing audit rejected
+  mononuclear phagocyte's ("the MPS ... a family of phagocytic mononuclear leukocytes" names the system and restates
+  the cell's name, the G2.16f question). Mature B cell's "act as ... professional antigen-presenting cells" was kept:
+  CL's parent is a class defined by that role.
+- **Europe PMC's phrase search drops stop words** ("are", "as", "of"), so "myeloid leukocytes are" matches every
+  "myeloid leukocytes". Only phrases with 3 or more content words ("T cells are a type of lymphocyte") filter.
+- **Mononuclear phagocyte, myeloid leukocyte, immature T cell and immature alpha-beta T cell have no sentence that is not entailed by the
+  name.** Papers gloss them ("immature T cells (thymocytes)"), they never place them. They wait on Dan's G2.16f
+  question.
+
 ## 2026-12-16 (G2.18d: reviews round and batch 2 of the tissue cells)
 
 - **Cells share 231 to 243 of 576 (40.1 to 42.2 percent; 188 to 196 without mouse evidence).** 4 of the 8 batch-1

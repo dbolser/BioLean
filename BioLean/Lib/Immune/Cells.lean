@@ -39,9 +39,9 @@ not once per statement: that keeps this file quick to build.
 Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 445 with a
 marker, 305 with a function, 269 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
-375 of 576 cells have a definition citing a paper, 391 a paper on their lineage with the checked
+375 of 576 cells have a definition citing a paper, 394 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-243 of 576 (`with_all_paper`); without mouse evidence, 196. -/
+246 of 576 (`with_all_paper`); without mouse evidence, 198. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -5169,9 +5169,9 @@ theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 445 := by d
 theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 305 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
     269 := by decide +kernel
-theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 391 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 243 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 196 :=
+theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 394 := by decide +kernel
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 246 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 198 :=
   by decide +kernel
 
 end BioLean.Immune.CL

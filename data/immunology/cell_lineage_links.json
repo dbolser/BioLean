@@ -175,6 +175,105 @@
      "curie": "CL:0001201"
     }
    }
+  },
+  {
+   "id": "CL_0000084-isa",
+   "kind": "cell",
+   "agent": "T cell",
+   "effect": "is_a",
+   "targets": [
+    "lymphocyte"
+   ],
+   "need": 1,
+   "meaning": "A type of lymphocyte whose defining characteristic is the expression of a T cell receptor complex. Also called: T lymphocyte; T-cell; T-lymphocyte.",
+   "seed_pmids": [
+    "26513405",
+    "31416180",
+    "32316260",
+    "33720948",
+    "37685653"
+   ],
+   "cell": "CL:0000084",
+   "objects": {
+    "lymphocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000542"
+    }
+   }
+  },
+  {
+   "id": "CL_0000113-isa",
+   "kind": "cell",
+   "agent": "mononuclear phagocyte",
+   "effect": "is_a",
+   "targets": [
+    "phagocyte (sensu Vertebrata)",
+    "mononuclear leukocyte"
+   ],
+   "need": 1,
+   "meaning": "A vertebrate phagocyte with a single nucleus.",
+   "seed_pmids": [
+    "26124761"
+   ],
+   "cell": "CL:0000113",
+   "objects": {
+    "phagocyte (sensu Vertebrata)": {
+     "rel": "is_a",
+     "curie": "CL:0000518"
+    },
+    "mononuclear leukocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000842"
+    }
+   }
+  },
+  {
+   "id": "CL_0000785-isa",
+   "kind": "cell",
+   "agent": "mature B cell",
+   "effect": "is_a",
+   "targets": [
+    "professional antigen presenting cell",
+    "B cell, CD19-positive"
+   ],
+   "need": 1,
+   "meaning": "A B cell that is mature, having left the bone marrow. Initially, these cells are IgM-positive and IgD-positive, and they can be activated by antigen. Also called: mature B lymphocyte; mature B-cell; mature B-lymphocyte.",
+   "seed_pmids": [
+    "34206848",
+    "41090762"
+   ],
+   "cell": "CL:0000785",
+   "objects": {
+    "professional antigen presenting cell": {
+     "rel": "is_a",
+     "curie": "CL:0000145"
+    },
+    "B cell, CD19-positive": {
+     "rel": "is_a",
+     "curie": "CL:0001201"
+    }
+   }
+  },
+  {
+   "id": "CL_0000813-isa",
+   "kind": "cell",
+   "agent": "memory T cell",
+   "effect": "is_a",
+   "targets": [
+    "mature T cell"
+   ],
+   "need": 1,
+   "meaning": "A long-lived, antigen-experienced T cell that has acquired a memory phenotype including distinct surface markers and the ability to differentiate into an effector T cell upon antigen reexposure. Also called: memory T lymphocyte; memory T-cell; memory T-lymphocyte.",
+   "seed_pmids": [
+    "24379987"
+   ],
+   "cell": "CL:0000813",
+   "objects": {
+    "mature T cell": {
+     "rel": "is_a",
+     "curie": "CL:0002419"
+    }
+   }
   }
  ]
 }
