@@ -1,0 +1,163 @@
+{
+ "_about": "G3.12h: one link per sickle cell disease checklist gene (HBB) and treatment, joining it to the DisMech skeleton step it acts on (as G3.8 and G3.12e). HBB's product is the beta-globin chain; the sickle allele (Glu6Val, HbS) polymerises on deoxygenation, so HBB is placed on step 1 (Hemoglobin Polymerization) with a raises sign (the sickle product drives the step). Treatments: voxelotor, hydroxyurea and the two gene therapies act on step 1 (they lower HbS polymerisation, directly or by raising HbF/anti-sickling globin); crizanlizumab (anti-P-selectin) on step 4 (Endothelial Activation and Leukocyte Recruitment); L-glutamine on step 6 (Chronic Hemolysis, via oxidative stress); deferiprone (iron chelator) on step 7 (Chronic Organ Damage). Small disease: 1 sound paper a link.",
+ "context": "sickle cell disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.SickleCellDisease.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.SickleCellDisease"
+ },
+ "links": [
+  {
+   "id": "G-HBB",
+   "checklist": "genes",
+   "item_id": "HGNC:4827",
+   "item_label": "HBB",
+   "agent": "HBB",
+   "effect": "raises",
+   "target": "Hemoglobin Polymerization (step 1)",
+   "meaning": "HBB encodes the beta-globin chain of haemoglobin; the sickle allele (Glu6Val) makes sickle haemoglobin (HbS), which on deoxygenation polymerises into rigid fibres. The step is hemoglobin polymerization. Sign convention: the Lean statement is about the gene's product driving the step, so a quote naming HBB, beta-globin or sickle haemoglobin (HbS) and saying that it (or its sickle mutation) polymerises, forms polymers or fibres, or that the HbS mutation causes/drives polymerisation, names the link. A quote that only says sickle cell disease is caused by an HBB mutation, or that HbS polymerisation causes sickling (downstream), without tying HBB/beta-globin/HbS to the act of polymerising, is not the link. Genetic association alone is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "gene_HBB_hemoglobinPolymerization",
+    "text": "HBB raises hemoglobin polymerization",
+    "claim": ".effect g_hbb .pos (.phenotype s_hemoglobinPolymerization)"
+   }
+  },
+  {
+   "id": "T-voxelotor",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4101807",
+   "item_label": "VOXELOTOR",
+   "drug_class": "HbS polymerisation inhibitor",
+   "chembl_mechanism": "Hemoglobin positive modulator",
+   "agent": "voxelotor",
+   "effect": "lowers",
+   "target": "Hemoglobin Polymerization (step 1)",
+   "meaning": "Voxelotor binds the alpha-globin of haemoglobin and stabilises the oxygenated (R) state, raising oxygen affinity so that less deoxy-HbS is available to polymerise. The step is hemoglobin polymerization. A quote names the link if it names voxelotor (or GBT440) and says it inhibits, reduces, delays or prevents HbS polymerisation, or stabilises oxygenated haemoglobin / raises oxygen affinity so that polymerisation is reduced. A quote that only gives haemoglobin rises, trial endpoints, dosing or safety, without the polymerisation mechanism, is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_voxelotor_hemoglobinPolymerization",
+    "text": "voxelotor lowers hemoglobin polymerization",
+    "claim": ".effect voxelotor .neg (.phenotype s_hemoglobinPolymerization)"
+   }
+  },
+  {
+   "id": "T-hydroxyurea",
+   "checklist": "treatments",
+   "item_id": "CHEMBL467",
+   "item_label": "HYDROXYUREA",
+   "drug_class": "fetal haemoglobin inducer",
+   "chembl_mechanism": "Ribonucleotide reductase inhibitor",
+   "agent": "hydroxyurea",
+   "effect": "lowers",
+   "target": "Hemoglobin Polymerization (step 1)",
+   "meaning": "Hydroxyurea raises fetal haemoglobin (HbF) in red cells; HbF does not enter the HbS polymer and dilutes HbS, so less HbS polymerises on deoxygenation. The step is hemoglobin polymerization. A quote names the link if it names hydroxyurea (or hydroxycarbamide) and says it reduces, inhibits or delays HbS polymerisation, or that the HbF it induces reduces/inhibits HbS polymerisation (not merely raises HbF). A quote that only says hydroxyurea raises HbF, reduces crises, or that HbF inhibits polymerisation without naming hydroxyurea as the cause, is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_hydroxyurea_hemoglobinPolymerization",
+    "text": "hydroxyurea lowers hemoglobin polymerization",
+    "claim": ".effect hydroxyurea .neg (.phenotype s_hemoglobinPolymerization)"
+   }
+  },
+  {
+   "id": "T-lovotibeglogene",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4650269",
+   "item_label": "LOVOTIBEGLOGENE AUTOTEMCEL",
+   "drug_class": "gene therapy (anti-sickling beta-globin)",
+   "chembl_mechanism": "HBB exogenous gene",
+   "agent": "lovotibeglogene autotemcel",
+   "effect": "lowers",
+   "target": "Hemoglobin Polymerization (step 1)",
+   "meaning": "Lovotibeglogene autotemcel (lovo-cel, LentiGlobin for SCD) adds a lentiviral beta-A-T87Q globin gene to the patient's haematopoietic stem cells; the HbA-T87Q it produces has anti-sickling activity and does not join the HbS polymer, so less HbS polymerises. The step is hemoglobin polymerization. A quote names the link if it names lovotibeglogene (or lovo-cel, LentiGlobin, bb1111, HbA-T87Q, beta-A-T87Q) and says the therapy or its product has anti-sickling activity, reduces HbS polymerisation, or inhibits/does not enter the polymer. A quote that only reports engraftment, HbA-T87Q levels, or crisis rates without the anti-polymerisation mechanism is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_lovotibeglogene_hemoglobinPolymerization",
+    "text": "lovotibeglogene autotemcel lowers hemoglobin polymerization",
+    "claim": ".effect lovotibeglogeneAutotemcel .neg (.phenotype s_hemoglobinPolymerization)"
+   }
+  },
+  {
+   "id": "T-exagamglogene",
+   "checklist": "treatments",
+   "item_id": "CHEMBL5095474",
+   "item_label": "EXAGAMGLOGENE AUTOTEMCEL",
+   "drug_class": "gene editing (BCL11A enhancer)",
+   "chembl_mechanism": "exogenous gene / CRISPR",
+   "agent": "exagamglogene autotemcel",
+   "effect": "lowers",
+   "target": "Hemoglobin Polymerization (step 1)",
+   "meaning": "Exagamglogene autotemcel (exa-cel, Casgevy, CTX001) uses CRISPR-Cas9 to disrupt the BCL11A erythroid enhancer in the patient's haematopoietic stem cells, de-repressing fetal haemoglobin (HbF); the raised HbF does not enter the HbS polymer, so less HbS polymerises. The step is hemoglobin polymerization. A quote names the link if it names exagamglogene (or exa-cel, Casgevy, CTX001) and says it raises HbF so that HbS polymerisation (or sickling via less polymer) is reduced, or that the induced HbF inhibits/does not join HbS polymer. A quote that only reports HbF levels, editing efficiency or crisis-free rates without the anti-polymerisation mechanism is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_exagamglogene_hemoglobinPolymerization",
+    "text": "exagamglogene autotemcel lowers hemoglobin polymerization",
+    "claim": ".effect exagamglogeneAutotemcel .neg (.phenotype s_hemoglobinPolymerization)"
+   }
+  },
+  {
+   "id": "T-crizanlizumab",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4297734",
+   "item_label": "CRIZANLIZUMAB",
+   "drug_class": "anti-P-selectin monoclonal antibody",
+   "chembl_mechanism": "P-selectin (SELP) blocker",
+   "agent": "crizanlizumab",
+   "effect": "lowers",
+   "target": "Endothelial Activation and Leukocyte Recruitment (step 4)",
+   "meaning": "Crizanlizumab is a monoclonal antibody against P-selectin; it blocks P-selectin on activated endothelium and platelets, so leukocytes, sickle red cells and platelets no longer adhere and aggregate on the vessel wall. The step is endothelial activation and leukocyte recruitment (adhesion of leukocytes/cells to vascular endothelium). A quote names the link if it names crizanlizumab (or SEG101, anti-P-selectin) and says it blocks or inhibits P-selectin and so reduces cell adhesion to the endothelium, leukocyte/red cell/platelet recruitment or adhesive interactions. A quote that only reports crisis-rate reductions, dosing or safety without the adhesion mechanism is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_crizanlizumab_endothelialActivationAndLeukocyteRecruitment",
+    "text": "crizanlizumab lowers endothelial activation and leukocyte recruitment",
+    "claim": ".effect crizanlizumab .neg (.phenotype s_endothelialActivationAndLeukocyteRecruitment)"
+   }
+  },
+  {
+   "id": "T-glutamine",
+   "checklist": "treatments",
+   "item_id": "CHEMBL930",
+   "item_label": "GLUTAMINE",
+   "drug_class": "antioxidant (NAD precursor)",
+   "chembl_mechanism": "amino acid supplement",
+   "agent": "L-glutamine",
+   "effect": "lowers",
+   "target": "Chronic Hemolysis (step 6)",
+   "meaning": "L-glutamine raises the proportion of reduced nicotinamide adenine dinucleotide (NADH/NAD redox potential) in sickle red cells, improving their defence against oxidative stress; less oxidative membrane damage makes the cells less fragile, reducing haemolysis. The step is chronic hemolysis (oxidative stress / nitric oxide metabolism of red cells). A quote names the link if it names L-glutamine (or glutamine) and says it reduces oxidative stress in sickle red cells, raises the NAD redox ratio to protect them, or reduces haemolysis / red-cell fragility. A quote that only reports fewer pain crises or hospitalisations without the oxidative/haemolysis mechanism is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_glutamine_chronicHemolysis",
+    "text": "L-glutamine lowers chronic hemolysis",
+    "claim": ".effect lGlutamine .neg (.phenotype s_chronicHemolysis)"
+   }
+  },
+  {
+   "id": "T-deferiprone",
+   "checklist": "treatments",
+   "item_id": "CHEMBL70927",
+   "item_label": "DEFERIPRONE",
+   "drug_class": "oral iron chelator",
+   "chembl_mechanism": "iron chelator",
+   "agent": "deferiprone",
+   "effect": "lowers",
+   "target": "Chronic Organ Damage (step 7)",
+   "meaning": "Deferiprone is an oral iron chelator that removes the iron that accumulates from repeated red-cell transfusions in sickle cell disease; by lowering tissue iron it reduces iron-mediated organ (heart, liver, endocrine) damage. The step is chronic organ damage. A quote names the link if it names deferiprone and says it chelates/removes iron and so reduces iron overload or iron-mediated organ damage in sickle cell disease (or transfused patients). A quote that only compares chelators, or reports ferritin without the organ-damage link, is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_deferiprone_chronicOrganDamage",
+    "text": "deferiprone lowers chronic organ damage",
+    "claim": ".effect deferiprone .neg (.phenotype s_chronicOrganDamage)"
+   }
+  }
+ ]
+}
