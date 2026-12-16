@@ -2,6 +2,17 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G1.13t, u: the facts the closure rebuild lost, stated as claims)
+
+- **G1 96.7 to 98.0 percent (291 to 295 of 301).** 3.3.4.1-7, 3.4.2-2, 3.4.2-7 and 3.8.4.3-2 are whole again for
+  both judges after 12 claims state the facts G1.13s's ontology labels and fresh draws lost (minisatellite is a VNTR,
+  the coding strand matches the mRNA, capillary beds lie close to every cell, the lymph drains the fluid that did not
+  return, mRNA carries a sequence of codons, hydrogen bonds hold tRNA's clover leaf). Facts stated 762 to 768 of 780.
+- **When an ontology label drops our word, state the link as a claim, not a label.** VNTR has no term in any pinned
+  ontology (SO keeps it as a synonym of minisatellite), so it is local, `BLN:VNTR`, and the claims say minisatellite
+  is one. 3.4.2-2 F3 stays Haiku's luck: two of three draws still miss it; Opus's tie-break calls it whole.
+  `docs/g1-judge.md`, "G1.13t, u".
+
 ## 2026-12-16 (G3.15q: Fabry disease, the 25 placed symptom links searched)
 
 - **Fabry disease's lowest share 25.4 to 28.4 percent (symptoms 17 to 19 of 67).** Nephropathy (from podocyte injury)
