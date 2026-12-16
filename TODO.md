@@ -1141,7 +1141,9 @@ file (commit before this one) and the docs named there.
   and raised ESR (immunoglobulins "promote rouleaux formation and accelerate sedimentation", an RA paper, 41798660)
   reach 2 papers. Standard route via the CLI, open-access full texts, up to 120 papers a link. The lead D5 audit turned
   down 2 checker-kept quotes (lung nodules; G3.10h's rejected ESR sentence cut shorter). Landing audit: the nodule
-  quote is a hedged causal conclusion and passes as hedged causal quotes did in G3.13f and G3.16e; the ESR quote names
+  quote is a hedged causal conclusion about a cohort and passes as hedged causal quotes did in G3.13f and G3.16e
+  (option (b) of the hedge question in Blocked on Dan; under (a) nodules fall back and symptoms are 20 of 36, 55.6
+  percent, RA's lowest); the ESR quote names
   the raised rate and its direction; chronic otitis media's one quote (acute otitis, the parent) is now rejected under
   D5, so otitis has 0 papers and pneumonia 1 (G3.10e-next); the count is unchanged. Main's stdin `claude_cli` (PR 195)
   kept. `docs/g3-joins.md`, "G3.10i".
