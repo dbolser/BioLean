@@ -81376,6 +81376,24 @@
 "NCBITaxon:10114"
 ]
 },
+"NCBITaxon:10139": {
+"label": "Caviidae",
+"parents": [
+"NCBITaxon:33550"
+]
+},
+"NCBITaxon:10140": {
+"label": "Cavia",
+"parents": [
+"NCBITaxon:10139"
+]
+},
+"NCBITaxon:10141": {
+"label": "Cavia porcellus",
+"parents": [
+"NCBITaxon:10140"
+]
+},
 "NCBITaxon:10197": {
 "label": "Ctenophora <comb jellies>",
 "parents": [
@@ -81476,6 +81494,12 @@
 "label": "Kappapapillomavirus 2",
 "parents": [
 "NCBITaxon:325457"
+]
+},
+"NCBITaxon:109802": {
+"label": "Platysporina",
+"parents": [
+"NCBITaxon:35583"
 ]
 },
 "NCBITaxon:11040": {
@@ -81652,6 +81676,36 @@
 "NCBITaxon:3432891"
 ]
 },
+"NCBITaxon:123365": {
+"label": "Neoteleostei",
+"parents": [
+"NCBITaxon:1489388"
+]
+},
+"NCBITaxon:123366": {
+"label": "Eurypterygia",
+"parents": [
+"NCBITaxon:123365"
+]
+},
+"NCBITaxon:123367": {
+"label": "Ctenosquamata",
+"parents": [
+"NCBITaxon:123366"
+]
+},
+"NCBITaxon:123368": {
+"label": "Acanthomorphata",
+"parents": [
+"NCBITaxon:123367"
+]
+},
+"NCBITaxon:123369": {
+"label": "Euacanthomorphacea",
+"parents": [
+"NCBITaxon:123368"
+]
+},
 "NCBITaxon:1236": {
 "label": "Gammaproteobacteria",
 "parents": [
@@ -81692,6 +81746,18 @@
 "label": "Geoplanoidea",
 "parents": [
 "NCBITaxon:1292243"
+]
+},
+"NCBITaxon:1294634": {
+"label": "Crocodylia",
+"parents": [
+"NCBITaxon:8492"
+]
+},
+"NCBITaxon:1294636": {
+"label": "Alligatoridae",
+"parents": [
+"NCBITaxon:1294634"
 ]
 },
 "NCBITaxon:1297": {
@@ -81790,10 +81856,22 @@
 "NCBITaxon:8509"
 ]
 },
+"NCBITaxon:133076": {
+"label": "Aphidinae",
+"parents": [
+"NCBITaxon:27482"
+]
+},
 "NCBITaxon:1338369": {
 "label": "Dipnotetrapodomorpha",
 "parents": [
 "NCBITaxon:8287"
+]
+},
+"NCBITaxon:13442": {
+"label": "Coffea",
+"parents": [
+"NCBITaxon:169640"
 ]
 },
 "NCBITaxon:135617": {
@@ -81886,6 +81964,18 @@
 "NCBITaxon:10197"
 ]
 },
+"NCBITaxon:1423": {
+"label": "Bacillus subtilis",
+"parents": [
+"NCBITaxon:653685"
+]
+},
+"NCBITaxon:142796": {
+"label": "Eumycetozoa",
+"parents": [
+"NCBITaxon:2605435"
+]
+},
 "NCBITaxon:1437010": {
 "label": "Boreoeutheria",
 "parents": [
@@ -81932,6 +82022,12 @@
 "label": "Pithovirus sibericum",
 "parents": [
 "NCBITaxon:3426242"
+]
+},
+"NCBITaxon:1462606": {
+"label": "Glycine subgen. Soja",
+"parents": [
+"NCBITaxon:3846"
 ]
 },
 "NCBITaxon:147100": {
@@ -81988,6 +82084,18 @@
 "NCBITaxon:716545"
 ]
 },
+"NCBITaxon:147538": {
+"label": "Pezizomycotina",
+"parents": [
+"NCBITaxon:716545"
+]
+},
+"NCBITaxon:147550": {
+"label": "Sordariomycetes",
+"parents": [
+"NCBITaxon:715989"
+]
+},
 "NCBITaxon:1485": {
 "label": "Clostridium",
 "parents": [
@@ -81998,6 +82106,54 @@
 "label": "Osteoglossocephalai",
 "parents": [
 "NCBITaxon:32443"
+]
+},
+"NCBITaxon:1489388": {
+"label": "Euteleosteomorpha",
+"parents": [
+"NCBITaxon:186625"
+]
+},
+"NCBITaxon:1489739": {
+"label": "Characoidei",
+"parents": [
+"NCBITaxon:7991"
+]
+},
+"NCBITaxon:1489838": {
+"label": "Paracanthopterygii",
+"parents": [
+"NCBITaxon:123368"
+]
+},
+"NCBITaxon:1489841": {
+"label": "Zeiogadaria",
+"parents": [
+"NCBITaxon:1489838"
+]
+},
+"NCBITaxon:1489843": {
+"label": "Gadariae",
+"parents": [
+"NCBITaxon:1489841"
+]
+},
+"NCBITaxon:1489845": {
+"label": "Gadoidei",
+"parents": [
+"NCBITaxon:8043"
+]
+},
+"NCBITaxon:1489872": {
+"label": "Percomorphaceae",
+"parents": [
+"NCBITaxon:123369"
+]
+},
+"NCBITaxon:1489922": {
+"label": "Eupercaria",
+"parents": [
+"NCBITaxon:1489872"
 ]
 },
 "NCBITaxon:151340": {
@@ -82052,6 +82208,12 @@
 "label": "Treponema pallidum",
 "parents": [
 "NCBITaxon:157"
+]
+},
+"NCBITaxon:163735": {
+"label": "Phaseoleae",
+"parents": [
+"NCBITaxon:2233855"
 ]
 },
 "NCBITaxon:1639119": {
@@ -82118,6 +82280,18 @@
 "label": "Corynebacteriaceae",
 "parents": [
 "NCBITaxon:85007"
+]
+},
+"NCBITaxon:169618": {
+"label": "Ixoroideae",
+"parents": [
+"NCBITaxon:24966"
+]
+},
+"NCBITaxon:169640": {
+"label": "Coffeeae",
+"parents": [
+"NCBITaxon:1968428"
 ]
 },
 "NCBITaxon:1716": {
@@ -82222,6 +82396,12 @@
 "NCBITaxon:2681632"
 ]
 },
+"NCBITaxon:181550": {
+"label": "Trichomonadidae",
+"parents": [
+"NCBITaxon:37104"
+]
+},
 "NCBITaxon:183924": {
 "label": "Thermoprotei",
 "parents": [
@@ -82272,6 +82452,12 @@
 },
 "NCBITaxon:186627": {
 "label": "Cypriniphysae",
+"parents": [
+"NCBITaxon:186626"
+]
+},
+"NCBITaxon:186628": {
+"label": "Characiphysae",
 "parents": [
 "NCBITaxon:186626"
 ]
@@ -82366,6 +82552,12 @@
 "NCBITaxon:91347"
 ]
 },
+"NCBITaxon:192735": {
+"label": "Hemiphractidae",
+"parents": [
+"NCBITaxon:8417"
+]
+},
 "NCBITaxon:1935183": {
 "label": "Promethearchaeati",
 "parents": [
@@ -82376,6 +82568,18 @@
 "label": "Myomorpha",
 "parents": [
 "NCBITaxon:9989"
+]
+},
+"NCBITaxon:1968428": {
+"label": "Bertiereae - Coffeeae clade",
+"parents": [
+"NCBITaxon:1968429"
+]
+},
+"NCBITaxon:1968429": {
+"label": "Gardenieae complex",
+"parents": [
+"NCBITaxon:169618"
 ]
 },
 "NCBITaxon:197562": {
@@ -82438,6 +82642,24 @@
 "NCBITaxon:204428"
 ]
 },
+"NCBITaxon:2049356": {
+"label": "Monocercomonoides exilis",
+"parents": [
+"NCBITaxon:302781"
+]
+},
+"NCBITaxon:2058185": {
+"label": "Dictyosteliaceae",
+"parents": [
+"NCBITaxon:2058949"
+]
+},
+"NCBITaxon:2058949": {
+"label": "Dictyosteliales",
+"parents": [
+"NCBITaxon:33083"
+]
+},
 "NCBITaxon:206351": {
 "label": "Neisseriales",
 "parents": [
@@ -82478,6 +82700,12 @@
 "label": "Mycoplasma",
 "parents": [
 "NCBITaxon:2092"
+]
+},
+"NCBITaxon:2095": {
+"label": "Mycoplasma capricolum",
+"parents": [
+"NCBITaxon:656088"
 ]
 },
 "NCBITaxon:210": {
@@ -82550,6 +82778,36 @@
 "label": "Methanobrevibacter smithii",
 "parents": [
 "NCBITaxon:2172"
+]
+},
+"NCBITaxon:219126": {
+"label": "Tageteae",
+"parents": [
+"NCBITaxon:911341"
+]
+},
+"NCBITaxon:222544": {
+"label": "Sordariomycetidae",
+"parents": [
+"NCBITaxon:147550"
+]
+},
+"NCBITaxon:2231382": {
+"label": "NPAAA clade",
+"parents": [
+"NCBITaxon:2231393"
+]
+},
+"NCBITaxon:2231393": {
+"label": "50 kb inversion clade",
+"parents": [
+"NCBITaxon:3814"
+]
+},
+"NCBITaxon:2233855": {
+"label": "indigoferoid/millettioid clade",
+"parents": [
+"NCBITaxon:2231382"
 ]
 },
 "NCBITaxon:2235": {
@@ -82672,6 +82930,12 @@
 "NCBITaxon:2759"
 ]
 },
+"NCBITaxon:24966": {
+"label": "Rubiaceae",
+"parents": [
+"NCBITaxon:4055"
+]
+},
 "NCBITaxon:2497569": {
 "label": "Negarnaviricota",
 "parents": [
@@ -82718,6 +82982,24 @@
 "label": "Rhodelphea",
 "parents": [
 "NCBITaxon:2759"
+]
+},
+"NCBITaxon:2602916": {
+"label": "Andalucina",
+"parents": [
+"NCBITaxon:556282"
+]
+},
+"NCBITaxon:2604207": {
+"label": "Histionina",
+"parents": [
+"NCBITaxon:556282"
+]
+},
+"NCBITaxon:2605435": {
+"label": "Evosea",
+"parents": [
+"NCBITaxon:554915"
 ]
 },
 "NCBITaxon:2607030": {
@@ -82786,10 +83068,28 @@
 "NCBITaxon:2653789"
 ]
 },
+"NCBITaxon:2662611": {
+"label": "Preaxostyla",
+"parents": [
+"NCBITaxon:2611341"
+]
+},
 "NCBITaxon:2681632": {
 "label": "Elardia",
 "parents": [
 "NCBITaxon:555369"
+]
+},
+"NCBITaxon:2682482": {
+"label": "Mastigamoebida",
+"parents": [
+"NCBITaxon:555406"
+]
+},
+"NCBITaxon:2683624": {
+"label": "Andaluciidae",
+"parents": [
+"NCBITaxon:2602916"
 ]
 },
 "NCBITaxon:2686024": {
@@ -82856,6 +83156,12 @@
 "label": "Trypanosomatida",
 "parents": [
 "NCBITaxon:2704647"
+]
+},
+"NCBITaxon:27065": {
+"label": "Theaceae",
+"parents": [
+"NCBITaxon:41945"
 ]
 },
 "NCBITaxon:271": {
@@ -83032,6 +83338,12 @@
 "NCBITaxon:28256"
 ]
 },
+"NCBITaxon:27482": {
+"label": "Aphididae",
+"parents": [
+"NCBITaxon:33385"
+]
+},
 "NCBITaxon:2759": {
 "label": "Eukaryota",
 "parents": [
@@ -83164,6 +83476,12 @@
 "NCBITaxon:28376"
 ]
 },
+"NCBITaxon:2841271": {
+"label": "Testudinata",
+"parents": [
+"NCBITaxon:1329799"
+]
+},
 "NCBITaxon:2845253": {
 "label": "Treponemataceae",
 "parents": [
@@ -83230,6 +83548,12 @@
 "NCBITaxon:9639"
 ]
 },
+"NCBITaxon:2916678": {
+"label": "Serinales",
+"parents": [
+"NCBITaxon:3239874"
+]
+},
 "NCBITaxon:29197": {
 "label": "Chlorarachniophyceae",
 "parents": [
@@ -83254,6 +83578,18 @@
 "NCBITaxon:2759"
 ]
 },
+"NCBITaxon:302780": {
+"label": "Polymastigidae",
+"parents": [
+"NCBITaxon:66288"
+]
+},
+"NCBITaxon:302781": {
+"label": "Monocercomonoides",
+"parents": [
+"NCBITaxon:302780"
+]
+},
 "NCBITaxon:3028117": {
 "label": "Cyanophyceae",
 "parents": [
@@ -83266,10 +83602,22 @@
 "NCBITaxon:29547"
 ]
 },
+"NCBITaxon:30319": {
+"label": "Pipoidea",
+"parents": [
+"NCBITaxon:8342"
+]
+},
 "NCBITaxon:3035": {
 "label": "Euglenida",
 "parents": [
 "NCBITaxon:33682"
+]
+},
+"NCBITaxon:30367": {
+"label": "Salamandroidea",
+"parents": [
+"NCBITaxon:8293"
 ]
 },
 "NCBITaxon:3038": {
@@ -83404,6 +83752,12 @@
 "NCBITaxon:8825"
 ]
 },
+"NCBITaxon:30806": {
+"label": "Channichthyidae",
+"parents": [
+"NCBITaxon:8205"
+]
+},
 "NCBITaxon:3120456": {
 "label": "Treponematales",
 "parents": [
@@ -83500,6 +83854,12 @@
 "NCBITaxon:32346"
 ]
 },
+"NCBITaxon:3239874": {
+"label": "Pichiomycetes",
+"parents": [
+"NCBITaxon:147537"
+]
+},
 "NCBITaxon:32443": {
 "label": "Teleostei",
 "parents": [
@@ -83566,6 +83926,18 @@
 "NCBITaxon:2285"
 ]
 },
+"NCBITaxon:33083": {
+"label": "Dictyostelia",
+"parents": [
+"NCBITaxon:142796"
+]
+},
+"NCBITaxon:33084": {
+"label": "Endamoebidae",
+"parents": [
+"NCBITaxon:2682482"
+]
+},
 "NCBITaxon:33090": {
 "label": "Viridiplantae",
 "parents": [
@@ -83614,10 +83986,22 @@
 "NCBITaxon:7496"
 ]
 },
+"NCBITaxon:33342": {
+"label": "Paraneoptera",
+"parents": [
+"NCBITaxon:3701061"
+]
+},
 "NCBITaxon:3337": {
 "label": "Pinus",
 "parents": [
 "NCBITaxon:3318"
+]
+},
+"NCBITaxon:33373": {
+"label": "Sternorrhyncha",
+"parents": [
+"NCBITaxon:7524"
 ]
 },
 "NCBITaxon:333750": {
@@ -83630,6 +84014,24 @@
 "label": "Human papillomavirus 16",
 "parents": [
 "NCBITaxon:337041"
+]
+},
+"NCBITaxon:33380": {
+"label": "Aphidomorpha",
+"parents": [
+"NCBITaxon:33373"
+]
+},
+"NCBITaxon:33385": {
+"label": "Aphidoidea",
+"parents": [
+"NCBITaxon:33380"
+]
+},
+"NCBITaxon:33386": {
+"label": "Macrosiphini",
+"parents": [
+"NCBITaxon:133076"
 ]
 },
 "NCBITaxon:33392": {
@@ -83648,6 +84050,12 @@
 "label": "Deuterostomia",
 "parents": [
 "NCBITaxon:33213"
+]
+},
+"NCBITaxon:33550": {
+"label": "Hystricomorpha",
+"parents": [
+"NCBITaxon:9989"
 ]
 },
 "NCBITaxon:33554": {
@@ -83732,6 +84140,18 @@
 "label": "Thermotogati",
 "parents": [
 "NCBITaxon:2"
+]
+},
+"NCBITaxon:3391093": {
+"label": "Acestrorhamphidae",
+"parents": [
+"NCBITaxon:1489739"
+]
+},
+"NCBITaxon:3391113": {
+"label": "Acestrorhamphinae",
+"parents": [
+"NCBITaxon:3391093"
 ]
 },
 "NCBITaxon:3398": {
@@ -83830,6 +84250,12 @@
 "NCBITaxon:11646"
 ]
 },
+"NCBITaxon:34915": {
+"label": "Alligatorinae",
+"parents": [
+"NCBITaxon:1294636"
+]
+},
 "NCBITaxon:35218": {
 "label": "Amoebidae",
 "parents": [
@@ -83854,6 +84280,42 @@
 "NCBITaxon:9845"
 ]
 },
+"NCBITaxon:35581": {
+"label": "Myxozoa",
+"parents": [
+"NCBITaxon:6073"
+]
+},
+"NCBITaxon:35582": {
+"label": "Myxosporea",
+"parents": [
+"NCBITaxon:35581"
+]
+},
+"NCBITaxon:35583": {
+"label": "Bivalvulida",
+"parents": [
+"NCBITaxon:35582"
+]
+},
+"NCBITaxon:35587": {
+"label": "Myxobolidae",
+"parents": [
+"NCBITaxon:109802"
+]
+},
+"NCBITaxon:35588": {
+"label": "Myxobolus",
+"parents": [
+"NCBITaxon:35587"
+]
+},
+"NCBITaxon:35590": {
+"label": "Henneguya",
+"parents": [
+"NCBITaxon:35587"
+]
+},
 "NCBITaxon:3561": {
 "label": "Spinacia",
 "parents": [
@@ -83876,6 +84338,24 @@
 "label": "BOP clade",
 "parents": [
 "NCBITaxon:4479"
+]
+},
+"NCBITaxon:36189": {
+"label": "Chaenocephalus",
+"parents": [
+"NCBITaxon:30806"
+]
+},
+"NCBITaxon:36190": {
+"label": "Chaenocephalus aceratus",
+"parents": [
+"NCBITaxon:36189"
+]
+},
+"NCBITaxon:3693692": {
+"label": "Jakobea",
+"parents": [
+"NCBITaxon:2611352"
 ]
 },
 "NCBITaxon:3694374": {
@@ -83956,6 +84436,12 @@
 "NCBITaxon:3701"
 ]
 },
+"NCBITaxon:37104": {
+"label": "Trichomonadida",
+"parents": [
+"NCBITaxon:5719"
+]
+},
 "NCBITaxon:37567": {
 "label": "Ditrysia",
 "parents": [
@@ -83966,6 +84452,18 @@
 "label": "Carduelinae",
 "parents": [
 "NCBITaxon:9133"
+]
+},
+"NCBITaxon:376911": {
+"label": "Strepsirrhini",
+"parents": [
+"NCBITaxon:9443"
+]
+},
+"NCBITaxon:376912": {
+"label": "Tarsiiformes",
+"parents": [
+"NCBITaxon:376913"
 ]
 },
 "NCBITaxon:376913": {
@@ -83998,6 +84496,12 @@
 "NCBITaxon:72025"
 ]
 },
+"NCBITaxon:3814": {
+"label": "Papilionoideae",
+"parents": [
+"NCBITaxon:3803"
+]
+},
 "NCBITaxon:38254": {
 "label": "Glaucocystophyceae",
 "parents": [
@@ -84014,6 +84518,18 @@
 "label": "Anolidae",
 "parents": [
 "NCBITaxon:8511"
+]
+},
+"NCBITaxon:3846": {
+"label": "Glycine",
+"parents": [
+"NCBITaxon:163735"
+]
+},
+"NCBITaxon:3847": {
+"label": "Glycine max",
+"parents": [
+"NCBITaxon:1462606"
 ]
 },
 "NCBITaxon:38820": {
@@ -84034,6 +84550,12 @@
 "NCBITaxon:2696291"
 ]
 },
+"NCBITaxon:394453": {
+"label": "Gastrotheca guentheri",
+"parents": [
+"NCBITaxon:8419"
+]
+},
 "NCBITaxon:39700": {
 "label": "Trypanozoon",
 "parents": [
@@ -84044,6 +84566,12 @@
 "label": "Amphimedon queenslandica",
 "parents": [
 "NCBITaxon:178513"
+]
+},
+"NCBITaxon:4055": {
+"label": "Gentianales",
+"parents": [
+"NCBITaxon:91888"
 ]
 },
 "NCBITaxon:40674": {
@@ -84068,6 +84596,18 @@
 "label": "Solanum lycopersicum",
 "parents": [
 "NCBITaxon:49274"
+]
+},
+"NCBITaxon:4085": {
+"label": "Nicotiana",
+"parents": [
+"NCBITaxon:424562"
+]
+},
+"NCBITaxon:4097": {
+"label": "Nicotiana tabacum",
+"parents": [
+"NCBITaxon:4085"
 ]
 },
 "NCBITaxon:4107": {
@@ -84124,6 +84664,12 @@
 "NCBITaxon:186623"
 ]
 },
+"NCBITaxon:41666": {
+"label": "Batrachia",
+"parents": [
+"NCBITaxon:8292"
+]
+},
 "NCBITaxon:4169": {
 "label": "Striga",
 "parents": [
@@ -84148,6 +84694,12 @@
 "NCBITaxon:5820"
 ]
 },
+"NCBITaxon:41945": {
+"label": "Ericales",
+"parents": [
+"NCBITaxon:71274"
+]
+},
 "NCBITaxon:4209": {
 "label": "Asterales",
 "parents": [
@@ -84160,16 +84712,40 @@
 "NCBITaxon:4209"
 ]
 },
+"NCBITaxon:4223": {
+"label": "Flaveria",
+"parents": [
+"NCBITaxon:219126"
+]
+},
 "NCBITaxon:422676": {
 "label": "Aconoidasida",
 "parents": [
 "NCBITaxon:5794"
 ]
 },
+"NCBITaxon:4227": {
+"label": "Flaveria trinervia",
+"parents": [
+"NCBITaxon:4223"
+]
+},
 "NCBITaxon:424551": {
 "label": "Solanoideae",
 "parents": [
 "NCBITaxon:4070"
+]
+},
+"NCBITaxon:424554": {
+"label": "Nicotianoideae",
+"parents": [
+"NCBITaxon:4070"
+]
+},
+"NCBITaxon:424562": {
+"label": "Nicotianeae",
+"parents": [
+"NCBITaxon:424554"
 ]
 },
 "NCBITaxon:424574": {
@@ -84244,10 +84820,34 @@
 "NCBITaxon:186822"
 ]
 },
+"NCBITaxon:4441": {
+"label": "Camellia",
+"parents": [
+"NCBITaxon:27065"
+]
+},
+"NCBITaxon:4442": {
+"label": "Camellia sinensis",
+"parents": [
+"NCBITaxon:4441"
+]
+},
 "NCBITaxon:4447": {
 "label": "Liliopsida",
 "parents": [
 "NCBITaxon:1437183"
+]
+},
+"NCBITaxon:444704": {
+"label": "Andalucia",
+"parents": [
+"NCBITaxon:2683624"
+]
+},
+"NCBITaxon:44689": {
+"label": "Dictyostelium discoideum",
+"parents": [
+"NCBITaxon:5782"
 ]
 },
 "NCBITaxon:4479": {
@@ -84364,6 +84964,18 @@
 "NCBITaxon:481"
 ]
 },
+"NCBITaxon:48482": {
+"label": "Reclinomonas",
+"parents": [
+"NCBITaxon:556285"
+]
+},
+"NCBITaxon:48483": {
+"label": "Reclinomonas americana",
+"parents": [
+"NCBITaxon:48482"
+]
+},
 "NCBITaxon:485": {
 "label": "Neisseria gonorrhoeae",
 "parents": [
@@ -84418,6 +85030,12 @@
 "NCBITaxon:4930"
 ]
 },
+"NCBITaxon:49390": {
+"label": "Coffea canephora",
+"parents": [
+"NCBITaxon:13442"
+]
+},
 "NCBITaxon:494514": {
 "label": "Vulpes lagopus",
 "parents": [
@@ -84436,6 +85054,12 @@
 "NCBITaxon:6960"
 ]
 },
+"NCBITaxon:505711": {
+"label": "Andalucia godoyi",
+"parents": [
+"NCBITaxon:444704"
+]
+},
 "NCBITaxon:506": {
 "label": "Alcaligenaceae",
 "parents": [
@@ -84452,6 +85076,30 @@
 "label": "Chlamydiales",
 "parents": [
 "NCBITaxon:204429"
+]
+},
+"NCBITaxon:5139": {
+"label": "Sordariales",
+"parents": [
+"NCBITaxon:222544"
+]
+},
+"NCBITaxon:5140": {
+"label": "Neurospora",
+"parents": [
+"NCBITaxon:5148"
+]
+},
+"NCBITaxon:5141": {
+"label": "Neurospora crassa",
+"parents": [
+"NCBITaxon:5140"
+]
+},
+"NCBITaxon:5148": {
+"label": "Sordariaceae",
+"parents": [
+"NCBITaxon:5139"
 ]
 },
 "NCBITaxon:517": {
@@ -84484,6 +85132,18 @@
 "NCBITaxon:1783272"
 ]
 },
+"NCBITaxon:5475": {
+"label": "Candida",
+"parents": [
+"NCBITaxon:766764"
+]
+},
+"NCBITaxon:5476": {
+"label": "Candida albicans",
+"parents": [
+"NCBITaxon:5475"
+]
+},
 "NCBITaxon:548681": {
 "label": "Herpesvirales",
 "parents": [
@@ -84512,6 +85172,24 @@
 "label": "Tubulinea",
 "parents": [
 "NCBITaxon:554915"
+]
+},
+"NCBITaxon:555406": {
+"label": "Archamoebae",
+"parents": [
+"NCBITaxon:2605435"
+]
+},
+"NCBITaxon:556282": {
+"label": "Jakobida",
+"parents": [
+"NCBITaxon:3693692"
+]
+},
+"NCBITaxon:556285": {
+"label": "Histionidae",
+"parents": [
+"NCBITaxon:2604207"
 ]
 },
 "NCBITaxon:55879": {
@@ -84568,6 +85246,24 @@
 "NCBITaxon:2696291"
 ]
 },
+"NCBITaxon:5719": {
+"label": "Parabasalia",
+"parents": [
+"NCBITaxon:2611341"
+]
+},
+"NCBITaxon:5721": {
+"label": "Trichomonas",
+"parents": [
+"NCBITaxon:181550"
+]
+},
+"NCBITaxon:5722": {
+"label": "Trichomonas vaginalis",
+"parents": [
+"NCBITaxon:5721"
+]
+},
 "NCBITaxon:5738": {
 "label": "Diplomonadida",
 "parents": [
@@ -84598,10 +85294,28 @@
 "NCBITaxon:2696291"
 ]
 },
+"NCBITaxon:5758": {
+"label": "Entamoeba",
+"parents": [
+"NCBITaxon:33084"
+]
+},
+"NCBITaxon:5759": {
+"label": "Entamoeba histolytica",
+"parents": [
+"NCBITaxon:5758"
+]
+},
 "NCBITaxon:5774": {
 "label": "Amoeba",
 "parents": [
 "NCBITaxon:35218"
+]
+},
+"NCBITaxon:5782": {
+"label": "Dictyostelium",
+"parents": [
+"NCBITaxon:2058185"
 ]
 },
 "NCBITaxon:5794": {
@@ -84656,6 +85370,18 @@
 "label": "Paramecium",
 "parents": [
 "NCBITaxon:340080"
+]
+},
+"NCBITaxon:5888": {
+"label": "Paramecium tetraurelia",
+"parents": [
+"NCBITaxon:5884"
+]
+},
+"NCBITaxon:59785": {
+"label": "Myxobolus squamalis",
+"parents": [
+"NCBITaxon:35588"
 ]
 },
 "NCBITaxon:6020": {
@@ -84784,6 +85510,18 @@
 "NCBITaxon:1643685"
 ]
 },
+"NCBITaxon:653685": {
+"label": "Bacillus subtilis group",
+"parents": [
+"NCBITaxon:1386"
+]
+},
+"NCBITaxon:656088": {
+"label": "Mycoplasma mycoides group",
+"parents": [
+"NCBITaxon:2093"
+]
+},
 "NCBITaxon:6605": {
 "label": "Cephalopoda",
 "parents": [
@@ -84800,6 +85538,12 @@
 "label": "Vibrio",
 "parents": [
 "NCBITaxon:641"
+]
+},
+"NCBITaxon:66288": {
+"label": "Oxymonadida",
+"parents": [
+"NCBITaxon:2662611"
 ]
 },
 "NCBITaxon:6638": {
@@ -84904,16 +85648,46 @@
 "NCBITaxon:2"
 ]
 },
+"NCBITaxon:687453": {
+"label": "Platacanthomyidae",
+"parents": [
+"NCBITaxon:337687"
+]
+},
+"NCBITaxon:687454": {
+"label": "Typhlomys",
+"parents": [
+"NCBITaxon:687453"
+]
+},
 "NCBITaxon:68933": {
 "label": "Thermales",
 "parents": [
 "NCBITaxon:188787"
 ]
 },
+"NCBITaxon:69463": {
+"label": "Henneguya salminicola",
+"parents": [
+"NCBITaxon:35590"
+]
+},
 "NCBITaxon:6960": {
 "label": "Hexapoda",
 "parents": [
 "NCBITaxon:3701030"
+]
+},
+"NCBITaxon:7028": {
+"label": "Acyrthosiphon",
+"parents": [
+"NCBITaxon:33386"
+]
+},
+"NCBITaxon:7029": {
+"label": "Acyrthosiphon pisum",
+"parents": [
+"NCBITaxon:7028"
 ]
 },
 "NCBITaxon:7041": {
@@ -85006,10 +85780,22 @@
 "NCBITaxon:41088"
 ]
 },
+"NCBITaxon:715989": {
+"label": "sordariomyceta",
+"parents": [
+"NCBITaxon:716546"
+]
+},
 "NCBITaxon:716545": {
 "label": "saccharomyceta",
 "parents": [
 "NCBITaxon:4890"
+]
+},
+"NCBITaxon:716546": {
+"label": "leotiomyceta",
+"parents": [
+"NCBITaxon:147538"
 ]
 },
 "NCBITaxon:72025": {
@@ -85102,6 +85888,12 @@
 "NCBITaxon:85512"
 ]
 },
+"NCBITaxon:7524": {
+"label": "Hemiptera",
+"parents": [
+"NCBITaxon:33342"
+]
+},
 "NCBITaxon:75546": {
 "label": "Scarabaeoidea",
 "parents": [
@@ -85112,6 +85904,12 @@
 "label": "Rickettsiales",
 "parents": [
 "NCBITaxon:28211"
+]
+},
+"NCBITaxon:766764": {
+"label": "Debaryomycetaceae",
+"parents": [
+"NCBITaxon:2916678"
 ]
 },
 "NCBITaxon:7711": {
@@ -85228,6 +86026,36 @@
 "NCBITaxon:7954"
 ]
 },
+"NCBITaxon:7991": {
+"label": "Characiformes",
+"parents": [
+"NCBITaxon:186628"
+]
+},
+"NCBITaxon:7993": {
+"label": "Astyanax",
+"parents": [
+"NCBITaxon:3391113"
+]
+},
+"NCBITaxon:7994": {
+"label": "Astyanax mexicanus",
+"parents": [
+"NCBITaxon:7993"
+]
+},
+"NCBITaxon:8043": {
+"label": "Gadiformes",
+"parents": [
+"NCBITaxon:1489843"
+]
+},
+"NCBITaxon:8045": {
+"label": "Gadidae",
+"parents": [
+"NCBITaxon:1489845"
+]
+},
 "NCBITaxon:80840": {
 "label": "Burkholderiales",
 "parents": [
@@ -85244,6 +86072,36 @@
 "label": "Chlamydia",
 "parents": [
 "NCBITaxon:1113537"
+]
+},
+"NCBITaxon:8111": {
+"label": "Perciformes",
+"parents": [
+"NCBITaxon:1489922"
+]
+},
+"NCBITaxon:8205": {
+"label": "Notothenioidei",
+"parents": [
+"NCBITaxon:8111"
+]
+},
+"NCBITaxon:8206": {
+"label": "Nototheniidae",
+"parents": [
+"NCBITaxon:8205"
+]
+},
+"NCBITaxon:8207": {
+"label": "Notothenia",
+"parents": [
+"NCBITaxon:8206"
+]
+},
+"NCBITaxon:8208": {
+"label": "Notothenia coriiceps",
+"parents": [
+"NCBITaxon:8207"
 ]
 },
 "NCBITaxon:82162": {
@@ -85294,10 +86152,94 @@
 "NCBITaxon:32523"
 ]
 },
+"NCBITaxon:8293": {
+"label": "Caudata",
+"parents": [
+"NCBITaxon:41666"
+]
+},
+"NCBITaxon:8294": {
+"label": "Ambystomatidae",
+"parents": [
+"NCBITaxon:30367"
+]
+},
+"NCBITaxon:8295": {
+"label": "Ambystoma",
+"parents": [
+"NCBITaxon:8294"
+]
+},
+"NCBITaxon:8296": {
+"label": "Ambystoma mexicanum",
+"parents": [
+"NCBITaxon:8295"
+]
+},
+"NCBITaxon:8342": {
+"label": "Anura",
+"parents": [
+"NCBITaxon:41666"
+]
+},
+"NCBITaxon:8352": {
+"label": "Pipidae",
+"parents": [
+"NCBITaxon:30319"
+]
+},
+"NCBITaxon:8353": {
+"label": "Xenopus <genus>",
+"parents": [
+"NCBITaxon:8360"
+]
+},
 "NCBITaxon:83554": {
 "label": "Chlamydia psittaci",
 "parents": [
 "NCBITaxon:810"
+]
+},
+"NCBITaxon:8360": {
+"label": "Xenopodinae",
+"parents": [
+"NCBITaxon:8352"
+]
+},
+"NCBITaxon:8363": {
+"label": "Silurana",
+"parents": [
+"NCBITaxon:8353"
+]
+},
+"NCBITaxon:8364": {
+"label": "Xenopus tropicalis",
+"parents": [
+"NCBITaxon:8363"
+]
+},
+"NCBITaxon:8416": {
+"label": "Neobatrachia",
+"parents": [
+"NCBITaxon:8342"
+]
+},
+"NCBITaxon:8417": {
+"label": "Hyloidea",
+"parents": [
+"NCBITaxon:8416"
+]
+},
+"NCBITaxon:8419": {
+"label": "Gastrotheca",
+"parents": [
+"NCBITaxon:192735"
+]
+},
+"NCBITaxon:8420": {
+"label": "Gastrotheca riobambae",
+"parents": [
+"NCBITaxon:8419"
 ]
 },
 "NCBITaxon:8457": {
@@ -85306,10 +86248,28 @@
 "NCBITaxon:32524"
 ]
 },
+"NCBITaxon:8459": {
+"label": "Testudines",
+"parents": [
+"NCBITaxon:2841271"
+]
+},
 "NCBITaxon:8492": {
 "label": "Archosauria",
 "parents": [
 "NCBITaxon:1329799"
+]
+},
+"NCBITaxon:8495": {
+"label": "Alligator",
+"parents": [
+"NCBITaxon:34915"
+]
+},
+"NCBITaxon:8496": {
+"label": "Alligator mississippiensis",
+"parents": [
+"NCBITaxon:8495"
 ]
 },
 "NCBITaxon:85007": {
@@ -85558,6 +86518,12 @@
 "NCBITaxon:9256"
 ]
 },
+"NCBITaxon:9258": {
+"label": "Ornithorhynchus anatinus",
+"parents": [
+"NCBITaxon:9257"
+]
+},
 "NCBITaxon:9347": {
 "label": "Eutheria",
 "parents": [
@@ -85580,6 +86546,18 @@
 "label": "Primates",
 "parents": [
 "NCBITaxon:314146"
+]
+},
+"NCBITaxon:9475": {
+"label": "Tarsiidae",
+"parents": [
+"NCBITaxon:376912"
+]
+},
+"NCBITaxon:9476": {
+"label": "Tarsius",
+"parents": [
+"NCBITaxon:9475"
 ]
 },
 "NCBITaxon:952": {
@@ -85616,6 +86594,24 @@
 "label": "Macaca",
 "parents": [
 "NCBITaxon:9528"
+]
+},
+"NCBITaxon:9544": {
+"label": "Macaca mulatta",
+"parents": [
+"NCBITaxon:9539"
+]
+},
+"NCBITaxon:9592": {
+"label": "Gorilla",
+"parents": [
+"NCBITaxon:207598"
+]
+},
+"NCBITaxon:9593": {
+"label": "Gorilla gorilla",
+"parents": [
+"NCBITaxon:9592"
 ]
 },
 "NCBITaxon:9596": {
@@ -85820,6 +86816,12 @@
 "label": "Caprinae",
 "parents": [
 "NCBITaxon:9895"
+]
+},
+"NCBITaxon:9971": {
+"label": "Pholidota",
+"parents": [
+"NCBITaxon:314145"
 ]
 },
 "NCBITaxon:9975": {
