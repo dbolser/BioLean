@@ -85,8 +85,8 @@
    ],
    "lean": {
     "name": "st_mannoseRichOligosaccharideLysosomalStorage_immuneDeficiencyAndRecurrentInfections",
-    "text": "glycoprotein catabolic process raises innate immune response",
-    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .pos (.process s_immuneDeficiencyAndRecurrentInfections)"
+    "text": "glycoprotein catabolic process lowers immune deficiency and recurrent infections",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype s_immuneDeficiencyAndRecurrentInfections)"
    },
    "need": 1
   },
@@ -659,8 +659,8 @@
    ],
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_recurrentRespiratoryInfections",
-    "text": "innate immune response lowers recurrent respiratory infections",
-    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_recurrentRespiratoryInfections)"
+    "text": "immune deficiency and recurrent infections raises recurrent respiratory infections",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_recurrentRespiratoryInfections)"
    },
    "need": 1
   },
@@ -676,8 +676,8 @@
    ],
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_chronicOtitisMedia",
-    "text": "innate immune response lowers chronic otitis media",
-    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_chronicOtitisMedia)"
+    "text": "immune deficiency and recurrent infections raises chronic otitis media",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_chronicOtitisMedia)"
    },
    "need": 1
   },
@@ -694,8 +694,8 @@
    ],
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormOtitisMedia",
-    "text": "innate immune response lowers otitis media",
-    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormOtitisMedia)"
+    "text": "immune deficiency and recurrent infections raises otitis media",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_infantileFormOtitisMedia)"
    },
    "need": 1
   },
@@ -713,8 +713,8 @@
    ],
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormMixedHearingImpairment",
-    "text": "innate immune response lowers mixed hearing impairment",
-    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormMixedHearingImpairment)"
+    "text": "immune deficiency and recurrent infections raises mixed hearing impairment",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_infantileFormMixedHearingImpairment)"
    },
    "need": 1
   },
@@ -727,8 +727,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormPneumonia",
-    "text": "innate immune response lowers pneumonia",
-    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormPneumonia)"
+    "text": "immune deficiency and recurrent infections raises pneumonia",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_infantileFormPneumonia)"
    },
    "need": 1,
    "query_filter": "(\"alpha-mannosidosis\" OR \"alpha mannosidosis\" OR \"α-mannosidosis\" OR MAN2B1)"
@@ -742,8 +742,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormRecurrentInfections",
-    "text": "innate immune response lowers recurrent infections",
-    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormRecurrentInfections)"
+    "text": "immune deficiency and recurrent infections raises recurrent infections",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_infantileFormRecurrentInfections)"
    },
    "need": 1
   },
@@ -756,8 +756,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_adultFormRecurrentInfections",
-    "text": "innate immune response lowers recurrent infections",
-    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_adultFormRecurrentInfections)"
+    "text": "immune deficiency and recurrent infections raises recurrent infections",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_adultFormRecurrentInfections)"
    },
    "need": 1
   },
@@ -770,8 +770,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormImmunodeficiency",
-    "text": "innate immune response lowers immunodeficiency",
-    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormImmunodeficiency)"
+    "text": "immune deficiency and recurrent infections raises immunodeficiency",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_infantileFormImmunodeficiency)"
    },
    "need": 1
   },
@@ -789,8 +789,8 @@
    ],
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormRecurrentGastroenteritis",
-    "text": "innate immune response lowers recurrent gastroenteritis",
-    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormRecurrentGastroenteritis)"
+    "text": "immune deficiency and recurrent infections raises recurrent gastroenteritis",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_infantileFormRecurrentGastroenteritis)"
    },
    "need": 1
   },

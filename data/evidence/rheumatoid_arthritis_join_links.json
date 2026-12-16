@@ -1954,16 +1954,16 @@
    "checklist": "genes",
    "item_id": "HGNC:17438",
    "item_label": "CLNK",
-   "dismech_step": "15",
+   "dismech_step": "1",
    "agent": "CLNK (cytokine-dependent haematopoietic cell linker, MIST)",
    "effect": "raises",
-   "target": "Synovial Cellular Heterogeneity",
-   "meaning": "CLNK (cytokine-dependent haematopoietic cell linker, MIST): its normal product raises synovial cellular heterogeneity (the step Synovial Cellular Heterogeneity, leukocyte activation): CLNK is an SLP-76-family immunoreceptor adaptor that positively regulates mast-cell and lymphocyte activation. Synovial cellular heterogeneity counts as leukocyte activation in the immune response, the expansion or activation of synovial immune-cell subsets, or ectopic or tertiary lymphoid tissue in the synovium. A readout unrelated to immune-cell activation does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
-   "basis": "placed by hand (G3.8s decision): a moderate or one-lab mechanism, no curated GO row on a step; see gene_link_decisions.tsv",
+   "target": "Autoimmune Response (lymphocyte activation)",
+   "meaning": "CLNK (cytokine-dependent haematopoietic cell linker, MIST): its normal product raises the autoimmune response (the step Autoimmune Response, lymphocyte activation): CLNK is an SLP-76-family immunoreceptor adaptor that positively regulates signalling from the B-cell receptor, T-cell receptor and mast-cell Fc epsilon RI. The step counts as activation, proliferation or effector function of T or B lymphocytes (or of mast cells through their immunoreceptor), or an autoimmune response. A readout unrelated to immune-cell activation does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+   "basis": "moved by hand (G3.4e) from step 15 (G3.8s's hand placement as leukocyte activation; local since G3.4b, Synovial Cellular Heterogeneity) to step 1, the lymphocyte activation its adaptor role names; see gene_link_decisions.tsv",
    "lean": {
-    "name": "gene_CLNK_synovialHeterogeneity",
-    "text": "CLNK raises synovial cellular heterogeneity",
-    "claim": ".effect g_clnk .pos (.phenotype s_synovialCellularHeterogeneity)"
+    "name": "gene_CLNK_autoimmuneResponse",
+    "text": "CLNK raises the autoimmune response",
+    "claim": ".effect g_clnk .pos (.phenotype s_autoimmuneResponse)"
    }
   }
  ]
