@@ -46,9 +46,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.10e RA Felty infection chains: Opus (personal), started 2026-12-16 11:1x UTC.
-- G3.13j Parkinson's 5 placed symptoms: Opus (personal), started 2026-12-16 UTC after PR 182 landed.
-  First run stopped by a safety filter (no data lost); retry started 2026-12-16, resumes from worktree t3-e34e3548.
+- G3.10e done as PR 185 (RA symptoms 13 to 17 of 36, lowest 36.1 to 47.2 percent); landing agent merging it.
+- G3.13j done as PR 186 (none of the 5 joined; symptoms stay 33 of 58; cortical atrophy 1 of 2 papers); landing agent merging it.
 - G2.18d review round + batch 2 (cells now set G2 again): Opus (personal), started 2026-12-16.
 
 ## Ready
