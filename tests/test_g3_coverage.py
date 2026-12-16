@@ -209,7 +209,9 @@ def test_real_repo_g3_baseline() -> None:
     # G3.8s adds 9 gene statements with a sound quote (BLK, CCL21, CD226, NCF2, TAGAP, UBASH3A, PLCL2, TNFSF15, LBH;
     # CLNK's one quote is not sound, so no statement), so statement_count 117 -> 126 and qualifying links 100 -> 105
     # (5 of the 10 new links meet the 2-quote bar).
-    assert ra.readouts.statement_count == 126  # 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
+    # G3.10i's landing audit took chronic otitis media's one quote off (acute otitis media, the parent term, D5), so
+    # its statement goes: 126 -> 125.
+    assert ra.readouts.statement_count == 125  # 126 before G3.10i, 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
     assert ra.readouts.qualifying_link_count == 107  # 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
     assert ra.readouts.unsigned_link_count == 12
 

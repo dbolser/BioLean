@@ -1175,7 +1175,7 @@ the cache key is unchanged, so every earlier cached reply still matches.
 | `S-noduleAutoimmune` the autoimmune response raises subcutaneous nodules | 104 | 1 | **2** |
 | `S-nodule` B cell and plasma cell responses raise subcutaneous nodules | 69 | 1 | 1 |
 | `S-recurrentPneumonia` neutropenia raises recurrent pneumonia | 120 | 1 | 1 |
-| `S-chronicOtitisMedia` neutropenia raises chronic otitis media | 120 | 1 | 1 |
+| `S-chronicOtitisMedia` neutropenia raises chronic otitis media | 120 | 1 | 0 (landing audit, D5) |
 
 | | before (main after G3.10h, PR 188) | after |
 |---|---|---|
@@ -1206,11 +1206,19 @@ the cache key is unchanged, so every earlier cached reply still matches.
   media among neutropenia's infections ("predisposed to recurrent sinopulmonary infections, otitis media, ...") or names
   severe congenital neutropenia only by its abbreviation. A hand phrase search of open-access full texts found nothing
   better for either.
-- **A D5 question for the otitis link.** HPO's chronic otitis media has only "chronic" synonyms (chronic ear infection,
-  chronic middle ear infection). Its one kept quote (41674730, G3.10e) is an acute mastoid and middle-ear infection
-  during chemotherapy neutropenia: it names otitis media, the parent, not the chronic form. Read strictly, D5 turns it
-  down, and so would every quote the searches have found; the link's meaning ("otitis media (middle-ear infection)")
-  allows the parent. Left as it is; recorded in Ready (G3.10e-next).
+- **Otitis loses its one quote (landing audit, D5).** HPO's chronic otitis media has only "chronic" synonyms (chronic
+  ear infection, chronic middle ear infection). Its one kept quote (41674730, G3.10e) is an acute mastoid and
+  middle-ear infection during chemotherapy neutropenia: it names otitis media, the parent, not the chronic form. D5
+  turns it down (`symptoms/rejected.tsv`), so the link has no statement (RA statements 126 to 125). The count does not
+  change: otitis was already short. The meaning still says "otitis media (middle-ear infection)" and should be narrowed
+  before any new search.
+- **Landing audit of the two joins.** Nodule (34248985): the abstract's conclusion, after an association (high
+  anti-α505-515cit levels with nodules, OR 2.71, 95 percent interval 1.00 to 7.16, p = 0.044). "Might be involved in
+  the development of" is a hedged causal claim, not a bare correlation, and the meaning ("causes, drives, induces or
+  underlies") takes hedged causal claims as G3.13f (micrographia "likely contributes to") and G3.16e (constipation)
+  did. G2.18d's "may trigger" turn-down was a cell-function statement, a different bar. Kept, with the caution that the
+  evidence under it is thin. ESR (41798660): names immunoglobulins, the raised rate ("accelerate sedimentation") and
+  its direction ("increased plasma protein concentrations promote"); kept.
 - **Cautions.** The nodule quote is the hedged conclusion of an association study (high anti-fibrin antibody levels go
   with nodules, OR 2.71, p = 0.044). The ESR quote states general physiology in an RA paper. No person has checked the
   marks.

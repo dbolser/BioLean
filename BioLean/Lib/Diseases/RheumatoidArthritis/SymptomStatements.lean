@@ -234,13 +234,7 @@ def neutropenia_sinusitis : Statement where
     { pmid := 42783983, year := 2026, kind := .review, polarity := .supports, note := "For example, prolonged neutropenia related to hematological malignancy may allow for inhaled fungal conidia to more readily establish a foothold in sinus cavities or distal airways as the lower relative number of neutrophils leads to lower fungal clearance. This may in part account for a higher rate of sinopulmonary infections." }
   ]
 
-def neutropenia_chronicOtitisMedia : Statement where
-  id := "neutropenia_chronicOtitisMedia"
-  text := "a decreased neutrophil count raises chronic otitis media"
-  claim := .effect neutropenia .pos (.phenotype chronicOtitisMedia)
-  evidence := [
-    { pmid := 41674730, year := 2026, kind := .observational, polarity := .supports, note := "In our patient, transient chemotherapy-induced neutropenia may have predisposed to the localized infection of the mastoid and middle ear." }
-  ]
+-- neutropenia_chronicOtitisMedia: no sound quote, no statement.
 
 -- neutropenia_recurrentPharyngitis: no sound quote, no statement.
 
