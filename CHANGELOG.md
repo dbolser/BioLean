@@ -2,6 +2,39 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G2.18c: lineage of the broad groupings by phrase search)
+
+- **Cells share 243 to 246 of 576 (42.2 to 42.7 percent; 196 to 198 without mouse evidence); cells still set G2.**
+  T cell, mature B cell and memory T cell gain a checked is_a quote and count. Their definition
+  sentences sit in the introductions of open-access papers that reviews searches never ranked; exact-phrase search of
+  Europe PMC full texts finds them (9 seed papers in `cell_lineage_seeds.tsv`). Haiku 7 of 8 sound, Opus kept 7; the landing audit rejected
+  mononuclear phagocyte's ("the MPS ... a family of phagocytic mononuclear leukocytes" names the system and restates
+  the cell's name, the G2.16f question). Mature B cell's "act as ... professional antigen-presenting cells" was kept:
+  CL's parent is a class defined by that role.
+- **Europe PMC's phrase search drops stop words** ("are", "as", "of"), so "myeloid leukocytes are" matches every
+  "myeloid leukocytes". Only phrases with 3 or more content words ("T cells are a type of lymphocyte") filter.
+- **Mononuclear phagocyte, myeloid leukocyte, immature T cell and immature alpha-beta T cell have no sentence that is not entailed by the
+  name.** Papers gloss them ("immature T cells (thymocytes)"), they never place them. They wait on Dan's G2.16f
+  question.
+
+## 2026-12-16 (G2.18d: reviews round and batch 2 of the tissue cells)
+
+- **Cells share 231 to 243 of 576 (40.1 to 42.2 percent; 188 to 196 without mouse evidence).** 4 of the 8 batch-1
+  cells left short gained from a reviews-only reread (48 papers per statement), and 8 of 17 newly pinned group-C cells
+  gained a marker and a function. With PR 183 landed, cells set G2 at 42.2. The new cell functions also state 2
+  processes nothing else did (natural killer cell mediated cytotoxicity directed against tumor cell target, peripheral
+  tolerance induction): processes 311 to 313 of 662 (47.0 to 47.3).
+- **Reviews find what primary papers miss for marker and function, but not D9's problem cases.** The reviews round
+  confirmed FAS on stem cell memory CD8 T cells, CD69 on lung resident memory CD8 T cells, LYVE1 and blood-brain
+  barrier regulation on border associated macrophages, and self-renewal on stem cell memory CD4 T cells. Placental
+  resident macrophage still has no marker: every CD14 quote, primary or review, names Hofbauer cells, its child.
+- **Under D9, the hard cells are the ones whose kin hold the obvious candidates.** Of the 36 unpinned cells, 19 were
+  left for later: CNS macrophage's phagocytosis belongs to its child microglia, tissue-resident macrophage's to its
+  parent macrophage, exhausted T cell's cytokine and cytotoxicity candidates to its CD4 and CD8 children.
+- **Rule 5 sample (Haiku then Opus):** Opus kept 30 of 44, 22 of 39 and 36 of 40 Haiku-sound quotes; the lead
+  rejected 5 more (child or parent stand-ins, a hedge, a "low expression" comparison). The `claude` CLI worked again,
+  so every call ran through it, 5.71 USD in all as the CLI reports it.
+
 ## 2026-12-16 (G3.10h: rheumatoid arthritis, the last 4 symptoms one paper short)
 
 - **RA symptoms 17 to 19 of 36 (47.2 to 52.8 percent); genes (50.0) are now RA's lowest share.** Joint swelling and
@@ -11,6 +44,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   about nodules inside bone (a neighbouring site, D5; the same quote was turned down on another link in G3.10d), and an
   ESR quote that says the rate is "determined by" immunoglobulins without naming a raised rate or a direction. Both stay
   1 paper short. Cytokines to joint swelling found nothing in 48 papers. `docs/g3-joins.md`, "G3.10h".
+
 
 ## 2026-12-16 (G3.10e: rheumatoid arthritis's Felty infections as symptom-to-symptom links)
 
@@ -23,6 +57,7 @@ media), 2 with none (rhinitis, recurrent pharyngitis). The causal literature nam
 infection is thin; the general "neutropenia predisposes to infection" statements are abundant. The 3 unjoined symptoms
 that are a step or the disease itself (autoimmunity = step 1, the term "Rheumatoid arthritis", TNF secretion = step 2)
 need a mapping-row rule to count: question for Dan. `docs/g3-joins.md`, "G3.10e".
+
 ## 2026-12-16 (G2.19a, b: processes from other libraries and other GO evidence codes)
 
 - **Processes share 258 to 311 of 662 (39.0 to 47.0 percent); G2 39.0 to 40.1 percent, set by cells again.** As the
