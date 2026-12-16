@@ -45,10 +45,10 @@ OBS	L3	c=none	from=-	core=none	INEXPRESSIBLE: no GO class for 'mitochondrion or 
 OBS	L3-	c=none	from=-	core=none	INEXPRESSIBLE: no GO class for 'mitochondrion or a related organelle'; Giardia and Trichomonas not imported
 OBS	L4	c=none	from=-	core=refuted b=0.000 d=0.800	jakobids not imported: no generalisation; the human record alone
 OBS	L4-	c=none	from=-	core=none	jakobids not imported: no generalisation
-OBS	L5	c=unsupported b=0.111 d=0.000	from=Mammalia	core=unsupported b=0.111 d=0.000	loss records cannot revise a universal
-OBS	L5-	c=unsupported b=0.111 d=0.000	from=Mammalia	core=unsupported b=0.111 d=0.000	
-OBS	L6	c=established b=0.800 d=0.000	from=Astyanax mexicanus	core=contested b=0.444 d=0.444	surface and cave records on one taxon
-OBS	L6-	c=established b=0.800 d=0.000	from=Astyanax mexicanus	core=established b=0.800 d=0.000	
+OBS	L5	c=unsupported b=0.055 d=0.000	from=Mammalia	core=unsupported b=0.055 d=0.000	loss records cannot revise a universal
+OBS	L5-	c=unsupported b=0.055 d=0.000	from=Mammalia	core=unsupported b=0.055 d=0.000	
+OBS	L6	c=established b=0.888 d=0.000	from=Euteleostomi	core=contested b=0.615 d=0.307	surface and cave records on one taxon
+OBS	L6-	c=established b=0.888 d=0.000	from=Euteleostomi	core=established b=0.888 d=0.000	
 OBS	L7	c=unsupported b=0.222 d=0.000	from=Mammalia	core=unsupported b=0.222 d=0.000	cell in mammals has part nucleus; the enucleate erythrocyte cannot enter
 OBS	L8	c=unsupported b=0.013 d=0.000	from=Vertebrata	core=unsupported b=0.013 d=0.000	
 OBS	L8-	c=unsupported b=0.013 d=0.000	from=Vertebrata	core=unsupported b=0.013 d=0.000	
@@ -85,14 +85,14 @@ OBS	D03-	c=unsupported b=0.098 d=0.000	from=Eukaryota	core=unsupported b=0.098 d
 OBS	D03+	c=unsupported b=0.098 d=0.000	from=Eukaryota	core=unsupported b=0.021 d=0.782	
 OBS	D04-	c=unsupported b=0.000 d=0.000	from=Eukaryota	core=unsupported b=0.000 d=0.000	
 OBS	D04+	c=unsupported b=0.000 d=0.000	from=Eukaryota	core=refuted b=0.000 d=0.800	
-OBS	D05-	c=unsupported b=0.444 d=0.000	from=Euarchontoglires	core=unsupported b=0.444 d=0.000	the human, macaque, guinea pig and Tarsius losses cannot enter
-OBS	D05+	c=unsupported b=0.444 d=0.000	from=Euarchontoglires	core=unsupported b=0.137 d=0.689	
+OBS	D05-	c=unsupported b=0.222 d=0.000	from=Euarchontoglires	core=unsupported b=0.222 d=0.000	the human, macaque, guinea pig and Tarsius losses cannot enter
+OBS	D05+	c=unsupported b=0.222 d=0.000	from=Euarchontoglires	core=unsupported b=0.054 d=0.756	
 OBS	D06-	c=established b=0.888 d=0.000	from=Euarchontoglires	core=established b=0.888 d=0.000	
 OBS	D06+	c=established b=0.888 d=0.000	from=Euarchontoglires	core=contested b=0.615 d=0.307	
 OBS	D07-	c=unsupported b=0.000 d=0.000	from=Amniota	core=unsupported b=0.000 d=0.000	
 OBS	D07+	c=unsupported b=0.000 d=0.000	from=Amniota	core=refuted b=0.000 d=0.800	the Aves loss record reaches Gallus through notRelSub
-OBS	D08-	c=unsupported b=0.000 d=0.000	from=Euteleostomi	core=unsupported b=0.000 d=0.000	
-OBS	D08+	c=unsupported b=0.000 d=0.000	from=Euteleostomi	core=refuted b=0.000 d=0.800	the family loss record reaches the species through notRelSub
+OBS	D08-	c=established b=0.888 d=0.000	from=Euteleostomi	core=established b=0.888 d=0.000	
+OBS	D08+	c=established b=0.888 d=0.000	from=Euteleostomi	core=contested b=0.615 d=0.307	the family loss record reaches the species through notRelSub
 OBS	D09-	c=unsupported b=0.000 d=0.000	from=Pentapetalae	core=unsupported b=0.000 d=0.000	
 OBS	D09+	c=unsupported b=0.000 d=0.000	from=Pentapetalae	core=refuted b=0.000 d=0.800	
 OBS	D10-	c=none	from=-	core=none	stated with RO:0002158 shares ancestor with; no rule derives it from shared presence

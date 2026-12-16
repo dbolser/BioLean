@@ -47,9 +47,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G1.13v re-ground 3 retired A-level terms and Kimball's "bacterium": Opus 5.5 (t3/reground-obsolete-terms), started 2026-12-16.
-- 01b-r Rescore program 01b after the closure rebuild: Opus 5.5 (t3/rescore-01b), started 2026-12-16.
 
 ## Ready
+
+- **01b-E17 Import program 01b's 39 missing taxa and rescore** (small; from 01b-r). 39 of 68 case taxa are outside the
+  imported taxonomy (`outside_import` in `BioLean/Stress/Descent.lean`), notothenia among them. Importing them is a data
+  change to `scripts/ontology/import_isa.py`'s used curies; E17 predicts more FAIL from free narrowing (D08 already
+  moved). Rebuild `Attack2` and `Diseases` too, since a closure change moves stress pins.
+  **Next step:** add the 39 NCBITaxon ids, rerun the import, then `scripts/dev/lake.sh build BioLean.Stress.Descent`,
+  regenerate `data/stress/01b/lean_output.txt` and run `python3 -I scripts/stress/descent_sketch.py check`.
 
 - **G1.13x Releases and the ontologies we do not import** (decide; from G1.13s). The closure stays on the pinned
   releases. Open: move every ontology to new releases in one step (rerun the judges on rows whose read-back changes);
@@ -885,6 +891,15 @@ Any time:
 
 ## Blocked on Dan
 
+- **Should a narrower loss record beat a generalisation from a wider clade? (01b-r, program 01b rule 4)** In program
+  01b, today's core fuses the icefish family's haemoglobin loss record with "Euteleostomi has haemoglobin" (from
+  zebrafish and human) and reads contested, where the truth is refuted. Options: (a) keep fusion (today); (b)
+  specificity: a record on a clade strictly inside the generalisation's clade replaces it. By inspection, not run, (b)
+  turns 7 SILENT rows into PASS (L1, L2, D01+, D03+, D05+, D06+, D08+; 18 to 25 PASS of 85). It needs no retention
+  default, so it is smaller than (k), but it would be the core's first rule that withdraws a conclusion. (c) wait for
+  (k) with defeat (E12, gated on E14). **Recommended: (b), as a prototype outside the core first** (`BioLean/Proto/`,
+  run on the 85 rows), adopting it only if no row turns wrong. `docs/programs/01b-descent-sketch.md` section 5.8.
+
 - **Do hedged quotes count? ("may", "might", "likely", "presumed")** (coordinator, 2026-12-16). No rule
   settles it, so landing agents decide case by case and disagree: G2.18d rejected "may trigger"; G3.13f and G3.16e
   kept hedged general mechanisms; on 2026-12-16 "presumed" (sickle cell chest pain, PR 195) and "likely" (iron
@@ -1127,6 +1142,13 @@ file (commit before this one) and the docs named there.
   10 kept quotes resampled, all pass; the 5 hedges are general mechanisms, none a one-patient guess, so all stay (option b);
   the contested link counts, as GPNMB and TAGAP.
   `docs/g3-joins.md`, "G3.15b: cystinosis".
+- 2026-12-16 pull request 203 (01b-r program 01b rescored after the closure rebuild, Opus 5.5): **today's core on
+  01b's 85 rows: 18 PASS, 8 FAIL, 43 SILENT, 16 INEXPRESSIBLE (19 PASS, 7 FAIL before).** Only D08 (icefish
+  haemoglobin) changed verdict: zebrafish and human establish it in Euteleostomi, free narrowing passes it to the
+  icefish (D08-: SILENT to FAIL), and the family loss record is fused into contested (D08+: PASS to SILENT). L5, L6, D05
+  moved belief only. (b) and (b)+(k) unchanged (26 R, 4 W, 1 C, 2 S on program 01's 33; the sketch uses NCBI lineages).
+  Rule-4 question to Blocked on Dan with a pick; E17 remainder to Ready. `docs/programs/01b-descent-sketch.md` 5.8.
+
 - 2026-12-16 pull request 202 (G3.12j register malaria and cystic fibrosis, Opus 5.5): **13 of 100 small diseases now
   have a model (was 11); both at 0 percent, search next.** Registered the two DisMech skeletons the baseline way (G3.12d,
   G3.15): `lean_models.json` + the default build target, with `data/evidence/{malaria,cystic_fibrosis}_links.json`
