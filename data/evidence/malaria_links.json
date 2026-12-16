@@ -132,7 +132,7 @@
       "agent": "Blood-brain barrier dysfunction in cerebral malaria",
       "effect": "raises",
       "target": "Coma",
-      "meaning": "Sequestration of infected erythrocytes and endothelial activation break down the blood-brain barrier in cerebral malaria, giving coma. The quote must name coma (unarousable coma) itself and say that blood-brain barrier breakdown, sequestration or cerebral malaria causes it. Coma named only as a feature of cerebral malaria, without the cause, is not the link.",
+      "meaning": "Blood-brain barrier breakdown in cerebral malaria gives coma. The quote must name coma (unarousable coma) itself and say that blood-brain barrier breakdown or dysfunction (brain swelling, vascular leak) causes it. A quote naming only cerebral malaria or sequestration as the cause, or coma as a feature of cerebral malaria, is not this link.",
       "seed_pmids": [],
       "lean": {
         "name": "st_bloodBrainBarrierDysfunctionInCerebralMalaria_coma",
@@ -146,7 +146,7 @@
       "agent": "Blood-brain barrier dysfunction in cerebral malaria",
       "effect": "raises",
       "target": "Seizure",
-      "meaning": "Blood-brain barrier dysfunction and cerebral sequestration provoke seizures in cerebral malaria. The quote must name seizures (convulsions) itself and say that blood-brain barrier dysfunction, sequestration or cerebral malaria causes them.",
+      "meaning": "Blood-brain barrier dysfunction in cerebral malaria provokes seizures. The quote must name seizures (convulsions) itself and say that blood-brain barrier breakdown or dysfunction (brain swelling, vascular leak) causes them. A quote naming only cerebral malaria or sequestration as the cause is not this link.",
       "seed_pmids": [],
       "lean": {
         "name": "st_bloodBrainBarrierDysfunctionInCerebralMalaria_seizure",

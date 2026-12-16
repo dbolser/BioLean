@@ -377,7 +377,7 @@
       "agent": "Chronic Bacterial Infection",
       "effect": "raises",
       "target": "Recurrent Respiratory Infections",
-      "meaning": "Chronic airway infection presents clinically as recurrent respiratory infections. The quote must name recurrent (respiratory or pulmonary) infections itself and say that CF airway disease or chronic bacterial infection causes them. A single pathogen's presence, without the recurrent-infection phenotype, is not the link.",
+      "meaning": "Chronic airway infection presents clinically as recurrent respiratory infections. The quote must name recurrent (respiratory or pulmonary) infections itself and say that chronic bacterial airway infection or colonisation causes them. A quote naming only cystic fibrosis or CF airway disease as the cause, or a single pathogen's presence without the recurrent-infection phenotype, is not this link.",
       "seed_pmids": [],
       "lean": {
         "name": "st_chronicBacterialInfection_recurrentRespiratoryInfections",
@@ -499,7 +499,7 @@
       "agent": "Respiratory Failure",
       "effect": "raises",
       "target": "Digital Clubbing",
-      "meaning": "Chronic hypoxaemic lung disease gives digital clubbing. The quote must name (digital) clubbing itself and say that chronic lung disease, hypoxaemia or respiratory failure in cystic fibrosis causes it.",
+      "meaning": "Respiratory failure and hypoxaemia give digital clubbing. The quote must name (digital) clubbing itself and say that respiratory failure, hypoxaemia or advanced (end-stage) lung disease causes it. A quote naming only cystic fibrosis as the cause is not this link.",
       "seed_pmids": [],
       "lean": {
         "name": "st_respiratoryFailure_digitalClubbing",
@@ -733,7 +733,7 @@
       "agent": "Protein-Calorie Malnutrition",
       "effect": "raises",
       "target": "Gastroesophageal Reflux",
-      "meaning": "Cystic fibrosis (cough-raised abdominal pressure, delayed gastric emptying, malnutrition) promotes gastro-oesophageal reflux. The quote must name gastro-oesophageal reflux (GERD) itself and say that cystic fibrosis or its malnutrition/respiratory disease causes it.",
+      "meaning": "Malnutrition in cystic fibrosis is one cause of gastro-oesophageal reflux. The quote must name gastro-oesophageal reflux (GERD) itself and say that malnutrition or poor nutritional status causes or raises it. A quote naming only cystic fibrosis, cough or lung disease as the cause is not this link.",
       "seed_pmids": [],
       "lean": {
         "name": "st_proteinCalorieMalnutrition_gastroesophagealReflux",
@@ -747,7 +747,7 @@
       "agent": "Protein-Calorie Malnutrition",
       "effect": "raises",
       "target": "Delayed Puberty",
-      "meaning": "Chronic malnutrition and lung disease delay puberty. The quote must name delayed puberty itself and say that malnutrition, poor nutritional status or chronic disease in cystic fibrosis causes it.",
+      "meaning": "Chronic malnutrition delays puberty. The quote must name delayed puberty itself and say that malnutrition or poor nutritional status causes it. A quote naming only chronic disease or lung disease as the cause is not this link.",
       "seed_pmids": [],
       "lean": {
         "name": "st_proteinCalorieMalnutrition_delayedPuberty",
@@ -775,7 +775,7 @@
       "agent": "Protein-Calorie Malnutrition",
       "effect": "raises",
       "target": "Short Stature",
-      "meaning": "Chronic malnutrition reduces linear growth. The quote must name short stature (reduced height, stunted or impaired linear growth) itself and say that malnutrition or chronic disease in cystic fibrosis causes it.",
+      "meaning": "Chronic malnutrition reduces linear growth. The quote must name short stature (reduced height, stunted or impaired linear growth) itself and say that malnutrition or poor nutritional status causes it. A quote naming only chronic disease as the cause is not this link.",
       "seed_pmids": [],
       "lean": {
         "name": "st_proteinCalorieMalnutrition_shortStature",
@@ -903,7 +903,7 @@
       "agent": "CF Bone Disease",
       "effect": "raises",
       "target": "Osteoporosis",
-      "meaning": "CF bone disease (vitamin D/K malabsorption, inflammation, hypogonadism) lowers bone mineral density. The quote must name osteoporosis (low bone mineral density, osteopenia) itself and say that CF bone disease, vitamin deficiency or chronic disease in cystic fibrosis causes it.",
+      "meaning": "CF bone disease lowers bone mineral density. The quote must name osteoporosis (low bone mineral density, osteopenia) itself and say that CF bone disease (CF-related bone disease, its bone loss) causes it. A quote naming only chronic disease or cystic fibrosis as the cause is not this link.",
       "seed_pmids": [],
       "lean": {
         "name": "st_cfBoneDisease_osteoporosis",
