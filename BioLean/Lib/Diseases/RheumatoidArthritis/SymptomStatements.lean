@@ -12,6 +12,7 @@ def synovium_jointSwelling : Statement where
   text := "synovial hyperplasia raises joint swelling"
   claim := .effect s_synovialHyperplasia .pos (.phenotype p_jointSwelling)
   evidence := [
+    { pmid := 39396974, year := 2024, kind := .review, polarity := .supports, note := "RA is a multifactorial autoimmune disorder which characterized by the bone and cartilage destruction and synovial hyperplasia, thereby leading to joint pain, swelling and stiffness." },
     { pmid := 42206288, year := 2026, kind := .review, polarity := .supports, note := "As inflammation persists, the synovial membrane proliferates, leading to swelling, tenderness, and progressive loss of joint mobility, and although RA initially targets small joints, larger joints become increasingly involved as the disease advances." }
   ]
 
@@ -170,6 +171,7 @@ def destruction_limitedMobility : Statement where
   text := "cartilage and bone destruction raises limitation of joint mobility"
   claim := .effect s_cartilageAndBoneDestruction .pos (.phenotype limitationOfJointMobility)
   evidence := [
+    { pmid := 18226189, year := 2008, kind := .review, polarity := .supports, note := "Histopathologically, RA is characterized by synovial inflammation, cartilage destruction and erosion of subchondral bone, eventually leading to a substantial loss of joint mobility." },
     { pmid := 42805636, year := 2026, kind := .observational, polarity := .supports, note := "Bone erosion and cartilage damage play a more significant role in determining functional impairment than inflammation in established RA." }
   ]
 
@@ -253,6 +255,32 @@ def neutropenia_immunodeficiency : Statement where
     { pmid := 42625688, year := 2026, kind := .review, polarity := .supports, note := "However, depleting neutrophils or artificially blocking their recruitment to sites of pathology would clinically recapitulate the fatal condition of leukocyte adhesion deficiency, then lead to a complete breakdown of host defense against bacterial and fungal pathogens and predispos patients to acute, uncontrollable, and life-threatening infections." },
     { pmid := 42966964, year := 2026, kind := .review, polarity := .supports, note := "These agents provide a clear clinical benefit when neutropenia is the principal cause of impaired host defense, although their utility is less evident when neutrophil dysfunction results from pathological activation rather than insufficient cell numbers." },
     { pmid := 43022277, year := 2026, kind := .review, polarity := .supports, note := "Quantitative neutrophil deficiency reduces available phagocytic capacity, whereas qualitative phagocyte dysfunction impairs recruitment, bacterial uptake, and intracellular killing." }
+  ]
+
+def synovium_limitedMobility : Statement where
+  id := "synovium_limitedMobility"
+  text := "synovial hyperplasia raises limitation of joint mobility"
+  claim := .effect s_synovialHyperplasia .pos (.phenotype limitationOfJointMobility)
+  evidence := [
+    { pmid := 42206288, year := 2026, kind := .review, polarity := .supports, note := "As inflammation persists, the synovial membrane proliferates, leading to swelling, tenderness, and progressive loss of joint mobility, and although RA initially targets small joints, larger joints become increasingly involved as the disease advances." }
+  ]
+
+def autoimmune_nodule : Statement where
+  id := "autoimmune_nodule"
+  text := "the autoimmune response raises subcutaneous nodules"
+  claim := .effect s_autoimmuneResponse .pos (.phenotype subcutaneousNodule)
+  evidence := [
+    { pmid := 42005197, year := 2026, kind := .review, polarity := .supports, note := "The pathogenesis of rheumatoid nodules involves immune complex deposition, complement activation, and subsequent granulomatous inflammation leading to central necrosis and peripheral fibrosis [9]." }
+  ]
+
+-- cytokines_jointSwelling: no sound quote, no statement.
+
+def bCells_esr : Statement where
+  id := "bCells_esr"
+  text := "B cell and plasma cell responses raises elevated erythrocyte sedimentation rate"
+  claim := .effect s_bCellAndPlasmaCellResponses .pos (.phenotype elevatedESR)
+  evidence := [
+    { pmid := 42991092, year := 2026, kind := .mechanistic, polarity := .supports, note := "The erythrocyte sedimentation rate (ESR) is a hematological marker that reflects the sedimentation of erythrocytes in anticoagulated whole blood. Its elevation is mainly driven by erythrocyte aggregation, which is promoted by plasma proteins such as fibrinogen and immunoglobulins that reduce the negative surface charge of red blood cells and facilitate rouleaux formation (1, 2)." }
   ]
 
 end BioLean.Diseases.RheumatoidArthritis

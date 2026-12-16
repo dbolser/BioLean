@@ -20,6 +20,17 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   rejected 5 more (child or parent stand-ins, a hedge, a "low expression" comparison). The `claude` CLI worked again,
   so every call ran through it, 5.71 USD in all as the CLI reports it.
 
+## 2026-12-16 (G3.10h: rheumatoid arthritis, the last 4 symptoms one paper short)
+
+- **RA symptoms 17 to 19 of 36 (47.2 to 52.8 percent); genes (50.0) are now RA's lowest share.** Joint swelling and
+  limitation of joint mobility reach 2 sound papers, each by seeding a paper that one link's search found into the link
+  its quote states. Second steps for subcutaneous nodules (the autoimmune response, immune complexes) and raised ESR
+  (plasma cells' immunoglobulins) found 2 papers each, but the landing review turned one down on each: a nodule quote
+  about nodules inside bone (a neighbouring site, D5; the same quote was turned down on another link in G3.10d), and an
+  ESR quote that says the rate is "determined by" immunoglobulins without naming a raised rate or a direction. Both stay
+  1 paper short. Cytokines to joint swelling found nothing in 48 papers. `docs/g3-joins.md`, "G3.10h".
+
+
 ## 2026-12-16 (G3.10e: rheumatoid arthritis's Felty infections as symptom-to-symptom links)
 
 RA's lowest share (symptoms) rose from 36.1 to 47.2 percent (13 to 17 of 36). The 8 Felty-syndrome infections follow
