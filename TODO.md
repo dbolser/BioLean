@@ -1117,7 +1117,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-16 (G3.13j Parkinson's, the 5 symptom links G3.13i placed that found nothing, Opus 4.8): **no change:
+- 2026-12-16 pull request 186 (G3.13j Parkinson's, the 5 symptom links G3.13i placed that found nothing, Opus 4.8): **no change:
   symptoms stay 33 of 58 (56.9 percent), Parkinson's lowest share.** Each link read to 48+ papers (gait imbalance 49,
   focal dystonia 49, global brain atrophy 50, cortical atrophy 48, chronic constipation 55), Opus searcher/extractor/
   checker, every found quote read by hand against D5; none reached the 2-paper bar. Cortical atrophy gained its first
