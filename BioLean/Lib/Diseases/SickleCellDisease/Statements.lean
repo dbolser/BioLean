@@ -70,7 +70,13 @@ def st_erythrocyteDehydration_hemoglobinPolymerization : Statement where
     { pmid := 43095377, year := 2026, kind := .inVitro, polarity := .supports, note := "Gardos has long been considered a therapeutic target because K+ and water loss increase intracellular hemoglobin concentration,62,64,66,82-85 thereby promoting hemoglobin S polymerization, sickling, and further dehydration of RBCs." }
   ]
 
--- st_erythrocyteDehydration_chronicHemolysis: no sound quote, no statement.
+def st_erythrocyteDehydration_chronicHemolysis : Statement where
+  id := "st_erythrocyteDehydration_chronicHemolysis"
+  text := "erythrocyte dehydration raises chronic hemolysis"
+  claim := .effect s_erythrocyteDehydration .pos (.phenotype s_chronicHemolysis)
+  evidence := [
+    { pmid := 42145778, year := 2026, kind := .review, polarity := .supports, note := "Excessive activation, as seen in sickle cell disease, leads to pathological dehydration and increased membrane stiffness. This intensifies hemoglobin S polymerization, increases hemolysis, and precipitates 6 events (17)." }
+  ]
 
 def st_endothelialActivationAndLeukocyteRecruitment_vasoOcclusion : Statement where
   id := "st_endothelialActivationAndLeukocyteRecruitment_vasoOcclusion"
@@ -125,7 +131,14 @@ def st_vasoOcclusion_stroke : Statement where
     { pmid := 42562797, year := 2026, kind := .observational, polarity := .supports, note := "Cerebral sickle cell vasculopathy is a very severe and frequent complication in patients with sickle cell anaemia (SCA), leading to ischaemic stroke." }
   ]
 
--- st_vasoOcclusion_priapism: no sound quote, no statement.
+def st_vasoOcclusion_priapism : Statement where
+  id := "st_vasoOcclusion_priapism"
+  text := "vaso-occlusion raises priapism"
+  claim := .effect s_vasoOcclusion .pos (.phenotype p_priapism)
+  evidence := [
+    { pmid := 41665679, year := 2026, kind := .review, polarity := .supports, note := "Priapism is a low-flow vaso-occlusive complication of SCD, affecting approximately 30% to 40% of male patients over their lifetime [55]." },
+    { pmid := 42512120, year := 2026, kind := .review, polarity := .supports, note := "Chronic anemia and elevated metabolic demands impair somatic growth and delay puberty, while priapism, arising from obstructed venous outflow during sickling, represents a significant reproductive health risk for male patients, with risk of erectile dysfunction and fibrosis if episodes go untreated [41,42,43]." }
+  ]
 
 def st_vasoOcclusion_legUlcers : Statement where
   id := "st_vasoOcclusion_legUlcers"
@@ -171,7 +184,13 @@ def st_chronicHemolysis_chronicOrganDamage : Statement where
     { pmid := 42756920, year := 2026, kind := .observational, polarity := .supports, note := "Microvascular occlusion with sickle cells, together with trauma, infection or warm climate, and hemolysis-induced nitric oxide deprivation with consequent vasoconstriction are the mechanisms through which ulcers develop." }
   ]
 
--- st_chronicHemolysis_chronicHemolyticAnemia: no sound quote, no statement.
+def st_chronicHemolysis_chronicHemolyticAnemia : Statement where
+  id := "st_chronicHemolysis_chronicHemolyticAnemia"
+  text := "chronic hemolysis raises chronic hemolytic anemia"
+  claim := .effect s_chronicHemolysis .pos (.phenotype p_chronicHemolyticAnemia)
+  evidence := [
+    { pmid := 20301551, year := 1993, kind := .review, polarity := .supports, note := "Chronic hemolysis can result in varying degrees of anemia, jaundice, cholelithiasis, and delayed growth and sexual maturation as well as activating pathways that contribute to the pathophysiology directly." }
+  ]
 
 def st_chronicHemolysis_endothelialActivationAndLeukocyteRecruitment : Statement where
   id := "st_chronicHemolysis_endothelialActivationAndLeukocyteRecruitment"
@@ -184,7 +203,13 @@ def st_chronicHemolysis_endothelialActivationAndLeukocyteRecruitment : Statement
     { pmid := 42683031, year := 2026, kind := .review, polarity := .supports, note := "Red blood cell breakdown releases damage-associated molecular patterns, including free heme and hemoglobin, which activate innate immune pathways, endothelial cells and coagulation cascades." }
   ]
 
--- st_chronicHemolysis_jaundice: no sound quote, no statement.
+def st_chronicHemolysis_jaundice : Statement where
+  id := "st_chronicHemolysis_jaundice"
+  text := "chronic hemolysis raises jaundice"
+  claim := .effect s_chronicHemolysis .pos (.phenotype p_jaundice)
+  evidence := [
+    { pmid := 20301551, year := 1993, kind := .review, polarity := .supports, note := "Chronic hemolysis can result in varying degrees of anemia, jaundice, cholelithiasis, and delayed growth and sexual maturation as well as activating pathways that contribute to the pathophysiology directly." }
+  ]
 
 def st_chronicHemolysis_pigmentGallstones : Statement where
   id := "st_chronicHemolysis_pigmentGallstones"
@@ -202,7 +227,16 @@ def st_chronicHemolysis_pigmentGallstones : Statement where
     { pmid := 42039864, year := 2026, kind := .observational, polarity := .supports, note := "Patients with sickle cell disease (SCD) frequently develop pigment gallstones due to chronic hemolysis and often require cholecystectomy [6, 7]; however, the disease is not associated with congenital biliary anomalies [8]." }
   ]
 
--- st_chronicHemolysis_reticulocytosis: no sound quote, no statement.
+def st_chronicHemolysis_reticulocytosis : Statement where
+  id := "st_chronicHemolysis_reticulocytosis"
+  text := "chronic hemolysis raises reticulocytosis"
+  claim := .effect s_chronicHemolysis .pos (.phenotype p_reticulocytosis)
+  evidence := [
+    { pmid := 40590713, year := 2025, kind := .mechanistic, polarity := .supports, note := "More importantly, blood transfusion normalized the reticulocyte levels that were elevated by phlebotomy and PHZ-induced hemolysis." },
+    { pmid := 42428213, year := 2026, kind := .observational, polarity := .supports, note := "In the setting of chronic hemolysis and expected compensatory reticulocytosis in SCD, this relative reticulocytopenia raised concern for superimposed bone marrow suppression (Table 1)." },
+    { pmid := 42666633, year := 2026, kind := .observational, polarity := .supports, note := "Third, the laboratory data confirmed active hemolysis with an appropriate marrow response (reticulocytosis peaking at 23.2%) and iron overload, with serum iron exceeding total iron‐binding capacity and markedly elevated ferritin." },
+    { pmid := 42940449, year := 2026, kind := .review, polarity := .supports, note := "Increased reticulocyte counts are usually indicative of a compensatory erythropoiesis response to chronic hemolysis, as in sickle cell disease, hereditary spherocytosis, or glucose-6-phosphate dehydrogenase deficiency, while decreased or inappropriately normal reticulocyte counts are indicative of ineffective erythropoiesis or bone marrow failure, as in β-thalassemia major, congenital dyserythropoietic anemia, and Diamond–Blackfan anemia." }
+  ]
 
 def st_chronicHemolysis_pulmonaryArterialHypertension : Statement where
   id := "st_chronicHemolysis_pulmonaryArterialHypertension"

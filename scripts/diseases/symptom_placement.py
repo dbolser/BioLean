@@ -56,6 +56,34 @@ SLUGS = ("gaucher_disease", "fabry_disease", "alpha_mannosidosis", "achondroplas
          "adrenoleukodystrophy", "cystinosis", "friedreich_ataxia")
 SEEDS = 6  # earlier quoted papers a link reads as seeds: one extraction call (`link_evidence.py --batch`)
 COLUMNS = ["slug", "hpo_id", "label", "isa_relative", "isa_steps", "anatomy", "anatomy_steps", "hpoa_pmids"]
+# G3.12m: terms neither import places, placed by a person: slug -> HPO id -> [(agent, why)]. The agent is a skeleton
+# step or a skeleton symptom, by its DisMech name; a symptom agent chains by `viaPhenotype`, as G3.10e's neutropenia
+# links do. The `why` is the mechanism the placer had in mind; the link still needs its own quote (D5).
+HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
+    "sickle_cell_disease": {
+        "HP:0000790": [("Vaso-Occlusion", "sickling in the hypoxic, hypertonic renal medulla infarcts the papillae "
+                                          "(papillary necrosis), which bleeds")],
+        "HP:0000822": [("Chronic Hemolysis", "free haemoglobin scavenges nitric oxide, raising vascular tone")],
+        "HP:0001640": [("Chronic Hemolytic Anemia", "chronic anaemia raises cardiac output, which enlarges the heart")],
+        "HP:0001891": [("Chronic Hemolysis", "intravascular haemolysis loses iron in the urine")],
+        "HP:0001974": [("Chronic Hemolysis", "haem and haemolysis drive inflammation"),
+                       ("Abnormality of the Spleen", "functional asplenia removes the spleen's clearance of leukocytes")],
+        "HP:0002240": [("Vaso-Occlusion", "sickled cells occlude and pool in the hepatic sinusoids (hepatic "
+                                          "sequestration, sickle hepatopathy)")],
+        "HP:0008346": [("Hemoglobin Polymerization", "HbS polymer is what makes the red cell sickle")],
+        "HP:0034280": [("Abnormality of the Spleen", "hyposplenism leaves target cells in the blood")],
+    },
+}
+# Seeds for a placed link that no earlier quoted paper names by the symptom's label: the papers quoted for the
+# skeleton link whose mechanism it shares (G3.12m).
+HAND_SEEDS: dict[str, dict[str, list[str]]] = {
+    "sickle_cell_disease": {  # quoted for hemoglobinPolymerization__redBloodCellSickling, chronicOrganDamage__recurrentInfections
+        "hemoglobinPolymerization__increasedRedCellSicklingTendency": ["43087923", "42652065", "40324066", "42621990",
+                                                                       "40934727", "38004527"],
+        "chronicOrganDamage__recurrentBacterialInfections": ["42411720", "42621990", "41952925", "42756920", "42666996",
+                                                             "33353987"],
+    },
+}
 
 
 class Obo:
@@ -261,11 +289,16 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
     disease = sk.disease[1]
     wording = step_wording(slug, disease)
     links, entities = [], []
+    hand = HAND.get(slug, {})
+    by_name |= {s.name: s for s in sk.symptoms if any(s.name == a for placed in hand.values() for a, _ in placed)}
     for r in rows:
         steps = {name: "is_a" for name in r["isa_steps"].split("; ") if name}
         for name in r["anatomy_steps"].split("; "):
             if name:
                 steps[name] = "is_a and anatomy" if name in steps else "anatomy"
+        why = {}
+        for name, reason in hand.get(r["hpo_id"], []) if not steps else []:  # a person places only what no import does
+            steps[name], why[name] = "hand", reason
         if not steps:
             continue
         ident = names.fresh("p_" + camel(r["label"]))
@@ -276,6 +309,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
             neg, named = sl.flipped(step), "lowers" if sl.named_for_function(step) else "raises"
             link_id = f"{step.ident[2:]}__{ident[2:]}"
             cached = sorted(named_in, key=lambda pmid: pmid not in for_step.get(step_name, ()))[:SEEDS]  # the step's own first
+            cached = cached or HAND_SEEDS.get(slug, {}).get(f"{step.ident[2:]}__{ident[2:]}", [])
             links.append({
                 "id": link_id,
                 "agent": step.name,
@@ -285,7 +319,8 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
                 "item_id": r["hpo_id"],
                 "placed_by": "; ".join(x for x in (
                     f"is_a: {r['isa_relative']}" if "is_a" in route else "",
-                    f"anatomy: {r['anatomy']}" if "anatomy" in route else "") if x),
+                    f"anatomy: {r['anatomy']}" if "anatomy" in route else "",
+                    f"hand (G3.12m): {why[step_name]}" if route == "hand" else "") if x),
                 "meaning": old.get(link_id, {}).get("meaning")
                 or symptom_meaning(disease, step.name, hp.names(r["hpo_id"]), named == "lowers",
                                    wording.get(step.name)),
@@ -303,7 +338,8 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
         "_about": f"{len(links)} links from a step of {disease}'s DisMech skeleton to a checklist symptom DisMech "
                   "does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to "
                   "the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's "
-                  "DisMech location). The import only says where to look: each link is its own claim and needs its "
+                  "DisMech location)" + (", or by a person where neither does (`hand`, G3.12m)" if hand else "")
+                  + ". The import only says where to look: each link is its own claim and needs its "
                   "own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; "
                   "`meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that "
                   f"name the symptom. {sl.need(slug)} sound paper(s) a link (G3's bar).",
@@ -314,7 +350,8 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
     lean = "\n".join([
         f"import {module}", "",
         "/-! Checklist symptoms the DisMech skeleton does not name, placed under a step by HPO's is_a hierarchy or by",
-        "anatomy. Rendered by `scripts/diseases/symptom_placement.py links`. Do not edit by hand. -/", "",
+        "anatomy" + (" (or by a person, `symptom_placement.HAND`)" if hand else "")
+        + ". Rendered by `scripts/diseases/symptom_placement.py links`. Do not edit by hand. -/", "",
         f"namespace {ns}", "", *entities, "", f"end {ns}", "",
     ])
     return data, lean

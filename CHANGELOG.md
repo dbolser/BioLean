@@ -2,6 +2,44 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G3.15q: Fabry disease, the 25 placed symptom links searched)
+
+- **Fabry disease's lowest share 25.4 to 28.4 percent (symptoms 17 to 19 of 67).** Nephropathy (from podocyte injury)
+  and autonomic dysfunction (from lipid storage in autonomic ganglia) join. A 24-paper search on each of the 25 short
+  links found 18 new quotes; Opus called 6 sound and the lead's D5 read kept 2 (the other 4 named end-stage renal
+  disease, kidney injury, sphingolipid metabolism or neuropathic pain, not the symptom itself). 12 links found no
+  quote: papers list valve, tubule, telangiectasia and joint signs without a cause. `docs/g3-joins.md`, "G3.15q".
+
+## 2026-12-16 (G3.10i: rheumatoid arthritis, nodules and raised ESR join; pneumonia and otitis media still short)
+
+- **RA symptoms 19 to 21 of 36 (52.8 to 58.3 percent); genes (56.9) are RA's lowest share again.** Subcutaneous nodules
+  (the autoimmune response, through rheumatoid-factor immune complexes) and raised ESR (plasma cells' immunoglobulins)
+  reach 2 sound papers each. Recurrent pneumonia and chronic otitis media stay 1 short after 120 papers each.
+- **Open-access full texts find general-mechanism sentences that abstracts leave out**, but only for terms the
+  literature explains: the ESR quote sits in an RA paper's discussion. Neutropenia's link to one named ENT or lung
+  infection is stated as a list of infections, not a cause of each.
+- **The landing audit turned down 2 more quotes the checkers kept:** a lung-nodule quote (a neighbouring site, D5) and
+  G3.10h's rejected ESR sentence cut one clause shorter, which both checkers passed again. Rejections key on the quote's
+  text, so a shorter extract of a rejected sentence needs its own row.
+- **The landing audit took chronic otitis media's one quote off (D5):** it names an acute middle-ear infection, the
+  parent term, not the chronic form. Otitis now has no paper; the count does not change. The hedged nodule quote
+  ("might be involved in the development of rheumatoid nodules") passes as hedged causal quotes did in G3.13f and
+  G3.16e; its evidence is a borderline association (p = 0.044). `docs/g3-joins.md`, "G3.10i".
+- `claude -p` takes its prompt on stdin (also fixed by PR 195; main's version kept).
+
+## 2026-12-16 (G3.12m: sickle cell disease, 24 of 28 symptoms)
+
+- **Sickle cell symptoms 11 to 24 of 28 (39.3 to 85.7 percent); still below the G3 bar (G3 small stays 1 of 100).**
+  The search reached 26 of 28 (92.9), but the landing audit turned down the only quote on 2 links: chest pain (a case
+  report "presumed" a vaso-occlusive crisis, no site named) and iron deficiency anaemia (a PNH case of iron lost in
+  urine; a sickle cell review says haemolysis protects against it).
+- **An Opus check of every quote, not only Haiku's sound ones, joined leukocytosis, which Haiku missed.** The lead's
+  D5 read turned down 2 more Opus-sound quotes (a site neighbouring the chest; end-stage renal disease for renal
+  insufficiency).
+- **Jaundice no longer counts on raised bilirubin**: its meaning now asks for jaundice, icterus or yellowing itself.
+- **`claude -p` with the prompt as an argument fails over 128 KiB** (six full-text papers); `model_calls.claude_cli`
+  sends it on stdin. `docs/g3-joins.md`, "G3.12m".
+
 ## 2026-12-16 (G2.18d: batch 2 reviews round and batch 3 of the tissue cells)
 
 - **Cells share 246 to 252 of 576 (42.7 to 43.8 percent; 198 to 202 without mouse evidence, after G2.18c's PR 189);

@@ -1155,6 +1155,95 @@ Rerun (cached, so free):
         --lean BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean
     # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py
 
+## G3.10i: rheumatoid arthritis, the 4 symptoms one paper short (nodules, raised ESR, pneumonia, otitis media)
+
+**Route.** The standard G3.5 route through the `claude` CLI: Opus 5.5 wrote the queries and read the papers, Haiku 5.5
+checked, and Opus 5.5 rechecked every quote Haiku marked sound (`symptoms-opus/`). The lead (Opus 5.5) read every kept
+quote against D5. Five links got `query_filter: OPEN_ACCESS:y` (`S-recurrentPneumonia`, `S-chronicOtitisMedia`,
+`S-nodule`, `S-noduleAutoimmune`, `S-esrBCells`; `S-nodule` had `PUB_TYPE:review`): open-access papers come with full
+text, whose introductions state the general mechanism that abstracts leave out, and the new filter makes Opus write new
+queries. Nodule seeds from a hand phrase search of Europe PMC (40290798, 40755468, 39070924, 37123690) and one pneumonia
+seed (39768896). Two rounds: 48 papers a link, then 6 queries of 12 hits for the four still short (up to 120 papers).
+
+**A fix on the way.** With full texts, one extraction prompt passed Linux's 128 KiB limit on a single command-line
+argument and the CLI call failed (`Argument list too long`). `biolean/model_calls.py` now sends the prompt on stdin;
+the cache key is unchanged, so every earlier cached reply still matches.
+
+| link | papers read | sound papers before | after |
+|---|---|---|---|
+| `S-esrBCells` plasma cells' immunoglobulins raise the sedimentation rate | 48 | 1 | **2** |
+| `S-noduleAutoimmune` the autoimmune response raises subcutaneous nodules | 104 | 1 | **2** |
+| `S-nodule` B cell and plasma cell responses raise subcutaneous nodules | 69 | 1 | 1 |
+| `S-recurrentPneumonia` neutropenia raises recurrent pneumonia | 120 | 1 | 1 |
+| `S-chronicOtitisMedia` neutropenia raises chronic otitis media | 120 | 1 | 0 (landing audit, D5) |
+
+| | before (main after G3.10h, PR 188) | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 19 of 36 (52.8 percent) | **21 of 36 (58.3 percent)** |
+| genes | 41 of 72 (56.9) | 41 of 72 (56.9) |
+| treatments | 26 of 33 (78.8) | 26 of 33 (78.8) |
+| steps on a derivation to a symptom | 13 of 16 (81.2) | 13 of 16 (81.2) |
+| rheumatoid arthritis's lowest share | 52.8 percent (symptoms) | **56.9 percent (genes)** |
+
+- **Joined (2):**
+  - Raised ESR, 41798660 (an RA cohort from North India on what raises the ESR): "ESR is influenced by erythrocyte
+    aggregation, which is driven primarily by acute-phase reactants such as fibrinogen and immunoglobulins. In
+    inflammatory states, increased plasma protein concentrations promote rouleaux formation and accelerate
+    sedimentation." It names immunoglobulins, the raised rate ("accelerate sedimentation") and the direction, which the
+    G3.10h quote turned down ("determined by") did not. With the dog paper (42991092), 2 papers.
+  - Subcutaneous nodule, 34248985 (184 ACPA-positive RA patients): "Immune complexes containing anti-α501-515cit
+    antibodies and rheumatoid factors might be involved in the development of rheumatoid nodules". It names rheumatoid
+    nodules (RA's subcutaneous nodules, as the kept 42005197 quote does) and the immune complexes. With 42005197, 2 papers.
+- **Lead D5 turn-downs (`symptoms/rejected.tsv`), both kept by Opus:**
+  - `S-noduleAutoimmune`, 39736915: leflunomide nodules in the lung, formed round rheumatoid factor in alveolar
+    macrophages. A neighbouring site, not subcutaneous nodules, as G3.10h's intra-osseous quote.
+  - `S-esrBCells`, 43101519: the G3.10h turn-down cut one sentence shorter ("determined largely by fibrinogen and
+    immunoglobulin concentrations"); Haiku and Opus both passed the shorter form. Same reason: no raised rate, no direction.
+- **Still one paper short (2).** Recurrent pneumonia: 120 papers; the only new quote with both ends, a clozapine review
+  ("neutropenia, sialorrhea and Parkinsonian features may contribute to pneumonia risk", 39768896), Haiku turned down
+  as hedged and one of three factors; a historical Kostmann pedigree (deaths from "sepsis, cellulitis or pneumonia") and
+  a case where pneumonia followed iron overload also failed. Chronic otitis media: 120 papers; every new quote lists otitis
+  media among neutropenia's infections ("predisposed to recurrent sinopulmonary infections, otitis media, ...") or names
+  severe congenital neutropenia only by its abbreviation. A hand phrase search of open-access full texts found nothing
+  better for either.
+- **Otitis loses its one quote (landing audit, D5).** HPO's chronic otitis media has only "chronic" synonyms (chronic
+  ear infection, chronic middle ear infection). Its one kept quote (41674730, G3.10e) is an acute mastoid and
+  middle-ear infection during chemotherapy neutropenia: it names otitis media, the parent, not the chronic form. D5
+  turns it down (`symptoms/rejected.tsv`), so the link has no statement (RA statements 126 to 125). The count does not
+  change: otitis was already short. The meaning still says "otitis media (middle-ear infection)" and should be narrowed
+  before any new search.
+- **Landing audit of the two joins.** Nodule (34248985): the abstract's conclusion, after an association (high
+  anti-α505-515cit levels with nodules, OR 2.71, 95 percent interval 1.00 to 7.16, p = 0.044). "Might be involved in
+  the development of" is a hedged causal claim, not a bare correlation, and the meaning ("causes, drives, induces or
+  underlies") takes hedged causal claims as G3.13f (micrographia "likely contributes to") and G3.16e (constipation)
+  did. G2.18d's "may trigger" turn-down was a cell-function statement, a different bar. Kept, with the caution that the
+  evidence under it is thin. ESR (41798660): names immunoglobulins, the raised rate ("accelerate sedimentation") and
+  its direction ("increased plasma protein concentrations promote"); kept.
+- **Cautions.** The nodule quote is the hedged conclusion of an association study (high anti-fibrin antibody levels go
+  with nodules, OR 2.71, p = 0.044). The ESR quote states general physiology in an RA paper. No person has checked the
+  marks.
+- **Cost:** about $12 of CLI calls as the last run reports them (Opus searching and reading, Haiku checking), plus about
+  $0.4 for the Opus recheck.
+
+Rerun (cached, so free; the pneumonia seed 39768896 was added before the third command only, so the first two
+read one paper more for that link if run again):
+
+    L=data/evidence/rheumatoid_arthritis_symptom_links.json; D=data/evidence/rheumatoid_arthritis/symptoms
+    R=BioLean/Lib/Diseases/RheumatoidArthritis
+    C="--links $L --out $D --checker-model haiku --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean \
+        --searcher-model opus --keep-earlier --link-workers 4"
+    uv run python scripts/evidence/link_evidence.py run $C --max-papers 48 \
+        --ids S-recurrentPneumonia,S-chronicOtitisMedia,S-nodule,S-noduleAutoimmune,S-esrBCells
+    uv run python scripts/evidence/link_evidence.py run $C --max-papers 96 \
+        --ids S-recurrentPneumonia,S-chronicOtitisMedia,S-nodule,S-noduleAutoimmune
+    uv run python scripts/evidence/link_evidence.py run $C --queries 6 --per-query 12 --max-papers 120 \
+        --ids S-recurrentPneumonia,S-chronicOtitisMedia,S-nodule,S-noduleAutoimmune
+    # add the new Haiku-sound rows of $D/marks.tsv to $D-opus/haiku-sound.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv \
+        --lean $R/SymptomStatements.lean
+    # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py
+
 ## G3.12e: atypical HUS, genes, eculizumab and the other symptoms
 
 **aHUS lowest share 0 to 57.1 percent (symptoms, 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8.** All model
@@ -4218,6 +4307,77 @@ closes G3.15r: nausea and vomiting joins on the sentence that already joined nau
         data/evidence/fabry_disease_symptom_links.json BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --unread
 
+## G3.15q: Fabry disease, the 25 placed symptom links searched
+
+**Fabry disease's lowest share 25.4 to 28.4 percent (symptoms 17 to 19 of 67).** Nephropathy and abnormal autonomic
+nervous system physiology join. Gene 1 of 1, treatments 4 of 4 and steps 15 of 18 as before.
+
+The 25 links in `fabry_disease_symptom_links.json` with no statement (G3.15c read them on seed papers only) ran the
+ordinary search through the claude CLI: Opus queries and extraction, Haiku check, 24 papers a link beyond the seeds
+(`--keep-earlier`), then `check --checker-model opus` on every quote. 24 to 30 papers a link, 18 new quotes (30 with
+the 12 earlier ones), about 13 US dollars.
+
+**Two meanings fixed before the search.** Angiokeratoma corporis diffusum listed "Fabry syndrome" as a synonym (HPO's),
+so any sentence naming the disease by its old name could have joined the skin sign; the meaning now asks for the
+lesions called diffuse or widespread. Gb3 accumulation to abnormal glycosphingolipid metabolism now says the enzyme
+defect causing the storage is the reverse direction, and that ceramide or sphingolipids in general are a broader class.
+
+| | quotes on the 25 links | links with a sound quote |
+|---|---|---|
+| Haiku sound | 2 of 30 | 2 |
+| Opus sound | 7 of 30 (6 new) | 6 |
+| kept after the lead's D5 audit | 2 | 2 (2 symptoms) |
+
+- **Joined (2):** nephropathy, "podocyte injury may play a pivotal role in the development and progression of Fabry
+  nephropathy" (PMID 21160462, biopsies of young patients); abnormal autonomic nervous system physiology, "minor fiber
+  damage and accumulation of lipids in the autonomic ganglia in Fabry patients create symptoms and signs compatible
+  with autonomic dysfunction" (38613662, a review; "autonomic dysfunction" is an HPO exact synonym). Both quotes name
+  Fabry disease, so `other_disease_quotes.tsv` sorts them "this" by text.
+- **Turned down by hand (4 new, D5; `symptoms-rejected.tsv`):** fibrosis to renal insufficiency, "progression of renal
+  damage to ESRD" (41234045): end-stage renal disease is a narrower term; nephropathy, "studies have analyzed podocyte
+  damage as a driving factor in kidney injury" (40299366): kidney injury is a neighbouring sign, and the sentence
+  reports what studies examined; abnormal glycosphingolipid metabolism, lower ceramide "may reflect negative feedback"
+  from Gb3 (43144943): names sphingolipid metabolism, the broader class, and guesses; chronic pain, neuropathic pain
+  that "persists throughout life" (40564187): names neuropathic pain, a separate checklist term, not chronic pain.
+  The seventh Opus-sound quote (42738907, renal involvement to chronic kidney disease) was already turned down in
+  G3.15c. Renal insufficiency was joined already, so the first turn-down changes no share.
+- **No quote at all (12 links):** abnormal renal tubule morphology, hematuria, subcutaneous nodule, all 3 aortic valve
+  links, 2 of 4 mitral regurgitation links, 2 of 3 ventricular septal hypertrophy links, arthralgia, both mucosal
+  telangiectasiae links. Papers list these signs (hematuria, valve thickening, septal thickness on MRI) and never say
+  what causes them.
+- **Quotes, none kept (11 links):** the 4 links of the hand turn-downs above, and 7 with no Opus-sound quote:
+  hyperkeratosis, angiokeratoma corporis diffusum ("Angiokeratomas, which cover the whole body, are punctate deposits
+  of capillaries": a description, not a cause), mitral regurgitation from cardiomyocyte storage and from atrial
+  remodeling ("atrial functional MR", 21939832, atrial fibrillation, not Fabry storage), myalgia, ventricular septal
+  hypertrophy from cardiomyocyte storage (sarcomeric HCM by contrast), telangiectasia of the skin.
+- **Haiku alone would have found both joins** this time, and Opus added 4 quotes the lead then turned down: here the Opus
+  recheck widened, and the D5 read narrowed back.
+- **Cautions.** The nephropathy quote hedges ("may play"); the autonomic quote is a review's background sentence with
+  "compatible with". One reader.
+- **Landing audit (PR 198): both joins kept.** *Nephropathy:* the quote hedges, and no rule on hedges is settled
+  (Blocked on Dan). The closest precedent is Fabry's own G3.15c, which kept hedged general mechanisms (TIA, "It has
+  been hypothesized ... which may lead to"; abdominal pain, "thought to arise from") because the meanings do not
+  forbid hedging, as G3.13f and G3.16e did for Parkinson's. This quote is the same kind: the abstract's conclusion
+  ("Hence, ...") about Fabry nephropathy in general, drawn from the authors' own biopsies of 14 young patients, and
+  it names nephropathy itself. It is not G2.18d's rejected "may trigger" (a guess at "an as yet unidentified
+  stimulus") nor PR 195's "presumed" (a working assumption about one patient). The data behind it are correlations
+  (foot process width with age and proteinuria); the sentence itself states the causal role. If Dan rules that a
+  hedge never counts, this join goes and Fabry returns to 18 of 67. *Abnormal autonomic nervous system physiology:*
+  the sentence is word for word in the full text of 38613662 and names "autonomic dysfunction", an exact synonym the
+  meaning lists, with "create" as the cause; no hedge.
+- **Left.** 14 placed symptoms unjoined (32 of 67 is still the ceiling with every placed one joined); a 24-paper search
+  found no causal sentence for 12 of them, so more papers are unlikely to help. 28 checklist symptoms have no link.
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/fabry_disease_symptom_links.json \
+        --ids <the 25 links with no statement> --out data/evidence/fabry_disease/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --keep-earlier --max-papers 24 \
+        --rejected data/evidence/fabry_disease/symptoms-rejected.tsv --link-workers 4 \
+        --lean BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/fabry_disease_symptom_links.json \
+        --quotes data/evidence/fabry_disease/symptoms/marks.tsv --out data/evidence/fabry_disease/symptoms-opus \
+        --checker-model opus --workers 4
+    # then review --recheck and skeleton_chains.py as in G3.15c, and other_disease_quotes.py --write
+
 ## G3.15t: cited papers for the unjoined symptoms of four small diseases
 
 A step-out (TODO rule 4) before G3.15k and G3.15n search symptom by symptom: do the imports already cite papers for
@@ -4787,3 +4947,119 @@ Rerun (cached, so free):
     uv run python scripts/diseases/render_joins.py $L $R/SymptomStatements.lean $R/SymptomJoins.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins
     uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
+
+## G3.12m: sickle cell disease, the last symptoms
+
+**Sickle cell symptoms 11 to 24 of 28 (39.3 to 85.7 percent). Genes 1 of 1, treatments 7 of 7 and steps 7 of 7 were
+already full, so symptoms set the lowest share and sickle cell does not count for G3 yet (G3 small stays 1 of 100).**
+The search reached 26 of 28 (92.9 percent); the landing audit (below) turned down the only quote on chest pain and on
+iron deficiency anaemia.
+
+**Three parts.** (1) The 6 DisMech links G3.12f left with no quote: chest pain, priapism, chronic hemolytic anemia,
+reticulocytosis, jaundice and erythrocyte dehydration to chronic hemolysis (avascular necrosis was already joined, PR
+130). (2) Jaundice's meaning tightened (G3.12i): the quote must name jaundice, icterus or yellowing itself; raised
+bilirubin, hyperbilirubinaemia or bilirubin gallstones alone no longer count. The other five meanings got D5 lines
+too (chest pain listed as a sign of acute chest syndrome does not count; haemolysis or nitric oxide depletion is a
+different route to priapism). (3) The 13 checklist symptoms with no link, placed and seed-read as G3.15c did:
+`symptom_placement.py links sickle_cell_disease` placed 5 by HPO is_a (stroke under ischemic stroke, hemolytic anemia
+under chronic hemolytic anemia, abdominal pain under pain, renal insufficiency under chronic kidney disease, recurrent
+bacterial infections under recurrent infections); the other 8 had no import route, so a person placed them
+(`symptom_placement.HAND`, new, `placed_by: hand (G3.12m): <mechanism>`): hematuria and hepatomegaly on
+vaso-occlusion, hypertension and iron deficiency anemia on chronic hemolysis, increased total leukocyte count on chronic
+hemolysis and on abnormality of the spleen, target cells on abnormality of the spleen, increased red cell sickling
+tendency on hemoglobin polymerization, and cardiomegaly on chronic hemolytic anemia. A link may now start at a
+skeleton symptom; `skeleton_chains.py` chains it by `viaPhenotype` (as G3.10e's neutropenia links). Every meaning was
+written by hand with D5's line. `symptom_seed_papers.py` now takes sickle cell too (`seed` added Orphanet's 5 papers
+to 9 links); 2 links that no earlier paper names by label got the papers of the skeleton link that shares their
+mechanism (`HAND_SEEDS`).
+
+**Route.** The `claude` CLI direct: Opus extraction, Haiku checker, then an Opus check of every found quote (not only
+the Haiku-sound ones), then the lead's D5 read. The 6 DisMech links: `--keep-earlier --max-papers 48` (24 read
+before). The 14 placed links: seeds first (`--max-papers 0`), then `--max-papers 24 --keep-earlier` for the 7 with
+nothing. Model calls cost about $14.
+
+| link | papers read | quotes | Opus sound | kept papers |
+|---|---|---|---|---|
+| jaundice | 4 (seeds settled it) | 5 | 1 | 1 (20301551) |
+| chest pain | 51 | 6 | 2 | 0 (38738097, a case report, turned down at landing) |
+| priapism (not on the 28) | 39 | 8 | 2 | 2 |
+| chronic hemolytic anemia | 4 (seeds) | 4 | 1 | 1 (20301551) |
+| reticulocytosis | 51 | 11 | 4 | 4 |
+| dehydration to chronic hemolysis (step) | 46 | 6 | 1 | 1 (42145778) |
+| renal insufficiency | 3 (seeds) | 2 | 2 | 1 |
+| hematuria | 6 (seeds) | 3 | 3 | 3 |
+| hypertension | 30 | 4 | 3 | 2 |
+| stroke | 6 (seeds) | 3 | 1 | 1 |
+| cardiomegaly (from chronic hemolytic anemia) | 25 | 2 | 2 | 1 |
+| hemolytic anemia | 10 (seeds) | 2 | 2 | 2 |
+| iron deficiency anemia | 32 | 3 | 1 for, 2 against | 0 for (41658679 turned down at landing), 1 against |
+| increased total leukocyte count, from chronic hemolysis | 33 | 1 | 0 | 0 |
+| increased total leukocyte count, from abnormality of the spleen | 33 | 4 | 1 | 1 (39415287) |
+| abdominal pain | 29 | 3 | 0 | 0 |
+| hepatomegaly | 5 (seeds) | 4 | 1 | 1 |
+| recurrent bacterial infections | 6 (seeds) | 5 | 5 | 5 |
+| increased red cell sickling tendency | 6 (seeds) | 8 | 7 | 5 |
+| target cells | 30 | 1 | 0 | 0 |
+
+- **The lead's D5 read turned down 2 Opus-sound quotes.** Chest pain: "Pain arising from thoracic bone infarction
+  (ribs, sternum, and thoracic spine)" (29279787) names pain and an infarct site, never chest pain; thoracic spine pain
+  is back pain (`rejected.tsv`). Renal insufficiency: "End-stage renal disease (glomerulosclerosis) ... are
+  manifestations of ... obstructive vasculopathy" (16267411) names a narrower term (`symptoms-rejected.tsv`). Both
+  links keep another paper.
+- **Opus read every quote, not only Haiku's sound ones, and that joined 2 symptoms Haiku alone would have missed:**
+  chest pain (the case report) and increased total leukocyte count (splenectomy), where Haiku had marked nothing sound.
+  It also found further sound quotes on hematuria (2), hypertension, priapism and recurrent bacterial infections. With
+  Haiku alone sickle cell would have sat at 24 of 28 before the landing audit (23 after). Haiku called 2 quotes sound that Opus turned down (reticulocytosis as a
+  marker of haemolysis, the reverse direction; a drug lowering dense cells and haemolysis side by side).
+- **Iron deficiency anemia was contested (as the search left it; the landing audit below turned the PNH quote down).** For: a PNH case ("recurrent iron-deficiency anemia likely reflected chronic
+  hemoglobin and iron loss through hemoglobinuria", 41658679), which names haemoglobinuria, the urinary product of
+  intravascular haemolysis, not haemolysis itself. Against: a 2025 review on sickle cell disease (40047486) that
+  credits chronic haemolysis, and the iron it frees, with *protecting* against iron deficiency anemia. G3 counts the
+  link (1 paper for, as the small-disease bar asks), and the verdict reads contested. A reader who holds that an
+  other-disease quote not naming haemolysis should not carry the link takes sickle cell to 89.3 percent.
+- **Cautions.** Jaundice and chronic hemolytic anemia rest on one sentence of the GeneReviews sickle cell entry
+  (20301551, "Chronic hemolysis can result in varying degrees of anemia, jaundice, ..."); hemolytic anemia and chronic
+  hemolytic anemia accept "anaemia" when the quote says haemolysis causes it (a haemolytic anaemia by definition).
+  Cardiomegaly's quote is about chronic anaemia in hereditary spherocytosis; leukocytosis's is about splenectomy in
+  general; both are allowed by their meanings ("in sickle cell disease or in general"). Chest pain rested on a case
+  report's "presumed to be secondary to an acute vaso-occlusive crisis". Increased red cell sickling tendency is the
+  checklist's name for what step 2 (red blood cell sickling) is; its link restates step 1 to step 2. No person has
+  checked the marks.
+- **Landing audit (PR 195) turned down 2 single-paper joins** (`rejected.tsv`, `symptoms-rejected.tsv`).
+  *Iron deficiency anaemia:* the one quote is about a PNH patient ("likely reflected chronic hemoglobin and iron loss
+  through hemoglobinuria", 41658679). The link's meaning is set in sickle cell disease and, unlike cardiomegaly's and
+  leukocytosis's, does not add "or in general"; the quote is hedged; and the only sickle cell paper, a systematic
+  review (40047486), says chronic haemolysis protects against iron deficiency anaemia in sickle cell disease. This
+  rests on the meaning as written, not on G3.15s (whether a sentence about another disease may join), which stays
+  open for Dan. *Chest pain:* the one quote is a case report on calvarial infarcts whose team "presumed" the chest pain
+  was "secondary to an acute vaso-occlusive crisis" (38738097). A working assumption about one patient is weaker than
+  the hedged general mechanisms G3.13f and G3.16e kept, and it names no site, while the meaning asks for vaso-occlusion
+  or infarction of the lung, ribs or sternum (the lead had already turned down 29279787 for the site without chest
+  pain). *Kept after reading:* jaundice and chronic haemolytic anaemia rest on one GeneReviews sentence (20301551,
+  "Chronic hemolysis can result in varying degrees of anemia, jaundice, ..."), which names each symptom itself and
+  gives haemolysis as the cause in sickle cell disease.
+- **Not joined (2): abdominal pain and target cells.** Abdominal pain's papers list it among vaso-occlusive pains or
+  in a hepatic crisis case, never as caused by abdominal vaso-occlusion in so many words (29 papers). Target cells'
+  one quote uses them to diagnose hyposplenism (30 papers). The chronic hemolysis to leukocytosis link found nothing
+  (33 papers); leukocytosis is joined through the spleen.
+- **Found on the way.** `claude -p PROMPT` passed the prompt as one argument, so an extraction call over six full-text
+  papers failed with "Argument list too long" (Linux caps one argument at 128 KiB). `biolean/model_calls.claude_cli`
+  now sends it on stdin; cached answers are unchanged (the key is the prompt, not the command).
+
+**Ceiling.** 28 of 28 if abdominal pain, target cells, chest pain and iron deficiency anaemia join (G3.12n). Next: abdominal pain needs a quote such as "mesenteric
+vaso-occlusion causes abdominal pain" (seed reviews of the abdominal crisis, `ABSTRACT:"abdominal crisis" AND sickle`);
+target cells need a hyposplenism or HbSC paper that gives their cause. Either at `--max-papers 48 --keep-earlier`.
+
+    uv run python scripts/diseases/symptom_placement.py links sickle_cell_disease   # keeps hand-written meanings
+    uv run python scripts/diseases/symptom_seed_papers.py measure && uv run python scripts/diseases/symptom_seed_papers.py seed sickle_cell_disease
+    S=sickle_cell_disease D=data/evidence/$S L=BioLean/Lib/Diseases/SickleCellDisease
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/${S}_symptom_links.json --out $D/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --lean $L/SymptomStatements.lean
+    # then --ids (the links still short) --keep-earlier --max-papers 24; the 6 DisMech links: --links ${S}_links.json
+    #   --out $D/links --rejected $D/rejected.tsv --keep-earlier --max-papers 48 --lean $L/Statements.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/${S}_symptom_links.json \
+        --quotes $D/symptoms/marks.tsv --out $D/symptoms-opus --checker-model opus   # every quote, not only Haiku-sound
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/${S}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $L/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $L/Statements.lean $L/Chains.lean \
+        data/evidence/${S}_symptom_links.json $L/SymptomStatements.lean

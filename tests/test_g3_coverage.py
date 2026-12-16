@@ -87,7 +87,7 @@ def test_real_repo_g3_baseline() -> None:
     assert report.large_total == 10
     assert report.small_total == 100
     assert report.large_at_90 == 0
-    assert report.small_at_90 == 1  # atypical HUS (G3.12k)
+    assert report.small_at_90 == 1  # atypical HUS (G3.12k); sickle cell 24 of 28 symptoms (85.7, G3.12m audit)
 
     by_slug = {d.slug: d for d in report.large_diseases}
     pd = by_slug["parkinsons"]
@@ -183,16 +183,17 @@ def test_real_repo_g3_baseline() -> None:
     # G3.10e chains the 8 Felty infections onto neutropenia (symptom-to-symptom links); 4 join: symptoms 13 to 17 of 36.
     # G3.10h adds a second step for the 4 symptoms one paper short and seeds 3 papers found by one link into another:
     # joint swelling and limited mobility join (symptoms 17 to 19 of 36), so genes are the lowest. The landing review
-    # turned down an intra-osseous nodule quote and an ESR quote with no direction, so nodules and ESR stay at 1 paper.
+    # turned down an intra-osseous nodule quote and an ESR quote with no direction, so nodules and ESR stayed at 1 paper.
+    # G3.10i joined both (symptoms 19 to 21 of 36), so genes are the lowest again.
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
-    assert ra.lowest_share == 19 / 36  # symptoms since G3.8s (genes 36->41 of 72); genes 36/72 before, since G3.10h
+    assert ra.lowest_share == 41 / 72  # genes since G3.10i; symptoms 19/36 before, since G3.8s (genes 36->41 of 72)
     in_model = {
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
-        "symptoms": (19, 36),  # 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
+        "symptoms": (21, 36),  # 19 before G3.10i (nodules, ESR), 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
         "genes": (41, 72),  # 36 before G3.8s (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 25 before G3.8r
         "treatments": (26, 33),  # D6: 22 drugs resting on a DailyMed label alone off, 7 of them joined
         "steps": (13, 16),
@@ -208,8 +209,10 @@ def test_real_repo_g3_baseline() -> None:
     # G3.8s adds 9 gene statements with a sound quote (BLK, CCL21, CD226, NCF2, TAGAP, UBASH3A, PLCL2, TNFSF15, LBH;
     # CLNK's one quote is not sound, so no statement), so statement_count 117 -> 126 and qualifying links 100 -> 105
     # (5 of the 10 new links meet the 2-quote bar).
-    assert ra.readouts.statement_count == 126  # 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
-    assert ra.readouts.qualifying_link_count == 105  # 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
+    # G3.10i's landing audit took chronic otitis media's one quote off (acute otitis media, the parent term, D5), so
+    # its statement goes: 126 -> 125.
+    assert ra.readouts.statement_count == 125  # 126 before G3.10i, 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
+    assert ra.readouts.qualifying_link_count == 107  # 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
