@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G2.18d: batch 2 reviews round and batch 3 of the tissue cells)
+
+- **Cells share 243 to 249 of 576 (42.2 to 43.2 percent; 196 to 200 without mouse evidence); G2 is 43.2.** A
+  reviews-only reread completed 3 of batch 2's 9 short cells; 3 of 7 newly pinned group-C cells gained.
+- **Group C is close to spent under D9.** 12 of the last 19 cells have no candidate their parent or child does not
+  already hold (odontoclasts: TRAP and cathepsin K are the osteoclasts'; GO has no tooth resorption term; Peyer's
+  patch follicular dendritic cell: HuBMAP gives its parent every FDC marker; exhausted T cell: PD-1 is its children's).
+- **Rule 5 sample (Haiku then Opus):** Opus kept 7 of 16, 4 of 10 and 12 of 13 Haiku-sound quotes; the lead rejected 3
+  more (a hedge, a child stand-in, a transcript profile).
+
 ## 2026-12-16 (G2.18d: reviews round and batch 2 of the tissue cells)
 
 - **Cells share 231 to 243 of 576 (40.1 to 42.2 percent; 188 to 196 without mouse evidence).** 4 of the 8 batch-1
