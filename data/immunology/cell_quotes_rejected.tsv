@@ -25,3 +25,5 @@ CL_0020001-function	15344594	a hedged hypothesis (a stimulus "may trigger" Vdelt
 CL_0000975-marker	41068254	says short-lived plasma cells show low Mki67 against a proliferating transitional type; a comparison, not that they carry it	Opus 5.5 (G2.18d batch 2, lead read)
 CL_0011114-marker	29982419	about mature neutrophils as a whole, its parent, not the bone marrow reserve of segmented neutrophils (D9)	Opus 5.5 (G2.18d batch 2, lead read)
 CL_0000113-isa	26124761	names the mononuclear phagocyte system, not the cells, and "phagocytic mononuclear leukocytes" restates the cell's own name; name-entailed is_a waits on Dan (G2.16f, Blocked on Dan)	Opus 5.5 (G2.18c landing audit)
+CL_0000542-marker	32395150	"LCA immunoreactive lymphocytes" is a staining label for the lymphocytes excluded from a tumour Ki-67 count, as "CD45+ lymphocytes" is a gating label; it does not say lymphocytes carry CD45	Opus 5.5 (G2.18c round 2, lead read)
+CL_0017005-marker	12003171	hedged ("most likely to be expressed") and about the cycling cells within the lymphoblast fraction in early HIV infection, a subset	Opus 5.5 (G2.18c round 2, lead read)
