@@ -118,7 +118,9 @@
    "agent": "professional antigen presenting cell",
    "effect": "marker",
    "targets": [
-    "CIITA"
+    "CIITA",
+    "HLA-DMA",
+    "HLA-DMB"
    ],
    "need": 1,
    "meaning": "A cell capable of processing and presenting lipid and protein antigens to T cells in order to initiate an immune response.",
@@ -128,6 +130,14 @@
     "CIITA": {
      "rel": "RO:0002292",
      "curie": "HGNC:7067"
+    },
+    "HLA-DMA": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:4934"
+    },
+    "HLA-DMB": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:4935"
     }
    }
   },
@@ -137,7 +147,8 @@
    "agent": "lymphocyte",
    "effect": "marker",
    "targets": [
-    "receptor-type tyrosine-protein phosphatase C"
+    "receptor-type tyrosine-protein phosphatase C",
+    "CD52"
    ],
    "need": 1,
    "meaning": "A lymphocyte is a leukocyte commonly found in the blood and lymph that has the characteristics of a large nucleus, a neutral staining cytoplasm, and prominent heterochromatin.",
@@ -149,6 +160,10 @@
     "receptor-type tyrosine-protein phosphatase C": {
      "rel": "RO:0002292",
      "curie": "PR:000001006"
+    },
+    "CD52": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1804"
     }
    }
   },
@@ -253,7 +268,8 @@
    "agent": "lymphoblast",
    "effect": "marker",
    "targets": [
-    "transferrin receptor protein 1 (CD71)"
+    "transferrin receptor protein 1 (CD71)",
+    "TNFRSF8"
    ],
    "need": 1,
    "meaning": "A lymphocyte that has gotten larger after being stimulated by an antigen.",
@@ -263,6 +279,10 @@
     "transferrin receptor protein 1 (CD71)": {
      "rel": "RO:0002292",
      "curie": "PR:000001945"
+    },
+    "TNFRSF8": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:11923"
     }
    }
   },

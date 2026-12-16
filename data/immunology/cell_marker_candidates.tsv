@@ -16,6 +16,11 @@ CL:0002420	immature T cell	PR:000003457	RAG1	G2.18c: V(D)J recombination-activat
 CL:0017005	lymphoblast	PR:000001945	TFRC	G2.18c: transferrin receptor (CD71), raised as a lymphocyte enlarges after stimulation	
 CL:2000001	peripheral blood mononuclear cell	PR:000001006	PTPRC	G2.18c: CD45, pan-leukocyte, used to gate PBMC	
 CL:2000074	splenocyte	PR:000001006	PTPRC	G2.18c: CD45, pan-leukocyte, used to gate splenocytes	
+# G2.18c round 2 (its own block): a second candidate for the broad groupings whose first found no sound quote in 24 papers (CIITA, CD45, CD71); searched at 48 papers. PBMC and splenocyte keep CD45 only: both are defined by preparation, not by a marker of their own
+CL:0000145	professional antigen presenting cell	HGNC:4934	HLA-DMA	G2.18c round 2: HLA-DM, the chaperone that loads peptide onto MHC class II in professional antigen presenting cells; HLA-DR, CD74, CD40, CD80, CD83 and CD86 are its children's markers (D9)	
+CL:0000145	professional antigen presenting cell	HGNC:4935	HLA-DMB	G2.18c round 2: the HLA-DM beta chain (HLA-DM is a DMA-DMB dimer)	
+CL:0000542	lymphocyte	HGNC:1804	CD52	G2.18c round 2: CD52 (CAMPATH-1 antigen), on nearly all lymphocytes, the target of alemtuzumab	
+CL:0017005	lymphoblast	HGNC:11923	TNFRSF8	G2.18c round 2: CD30, first described as an activation antigen of lymphoblasts	
 # G2.18b batch 2 (its own block, so G2.18d's rows below never touch it): candidates from the CL definition's text first, then reviews
 CL:0000043	mature basophil	HGNC:4855	HDC	CL definition: "contain vasoactive amines such as histamine"; histidine decarboxylase makes it (ENPP3, FCER1A, IL3RA, CCR3 sit on its parent basophil)	
 CL:0000043	mature basophil	HGNC:7316	MS4A2	review: basophils carry the high-affinity IgE receptor; its beta chain (FcepsilonRI-beta) is not a basophil row	

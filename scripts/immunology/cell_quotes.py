@@ -72,7 +72,9 @@ they run as the first round, into data/evidence/immune_cells-markers, and `pin` 
       --checker-model opus --pending P
 G2.18c pinned candidate markers for broad groupings (T cell, lymphocyte, PBMC) in the same file; their search runs
 into data/evidence/immune_cells-markers-g2.18c (`--ids` those cells' links, `sound --round g2.18c`), so it and another
-batch's run into immune_cells-markers never edit one marks file.
+batch's run into immune_cells-markers never edit one marks file. Its round 2 adds a second candidate for the 5 cells
+the first left without a sound quote and reruns them at `--max-papers 48` into immune_cells-markers-g2.18c2
+(`sound --round g2.18c2`).
 G2.18d pins both a candidate marker and a candidate function for tissue cells with a definition paper but neither
 (group C), in a block of each file; their runs go into immune_cells-markers-g2.18d and immune_cells-functions-g2.18d
 (`--ids` the batch's links, `sound --round g2.18d-markers` and `g2.18d-functions`).
@@ -131,6 +133,7 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.16f': EVIDENCE / 'immune_cells-lineage',
           'g2.18a': EVIDENCE / 'immune_cells-markers',
           'g2.18c': EVIDENCE / 'immune_cells-markers-g2.18c',
+          'g2.18c2': EVIDENCE / 'immune_cells-markers-g2.18c2',
           'g2.18c-lineage': EVIDENCE / 'immune_cells-lineage-reviews',
           'g2.18d-markers': EVIDENCE / 'immune_cells-markers-g2.18d',
           'g2.18d-functions': EVIDENCE / 'immune_cells-functions-g2.18d',
