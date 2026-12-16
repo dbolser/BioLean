@@ -46,16 +46,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.19 PubMed fallback when Europe PMC is down: Opus 5.5, started 2026-12-16 22:1x UTC.
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.4d Marked step terms that may not name the step: Opus 5.5, branch t3/g34d-step-terms, started 2026-12-16 23:1x UTC.
 
 ## Ready
 
-- **G3.19 PubMed fallback when Europe PMC is down** (small; step out, from the 2026-12-16 22:0x run). Europe PMC has
-  answered 503 since about 21:00 UTC and blocks every search (G3.12r, G3.15b Rett, G3.15z). `scripts/evidence/link_evidence.py`
-  fetches only from Europe PMC; `scripts/fetch_abstracts.py` already uses NCBI E-utilities. Add an E-utilities fallback
-  (esearch + efetch abstracts) for 5xx after retries, same cache shape, and a test.
+- **G3.19-a Rerun the searches Europe PMC blocked** (small; from G3.19, PR 214). `link_evidence.py run` now falls
+  back to NCBI E-utilities when Europe PMC answers 5xx, so G3.12r (cystic fibrosis, malaria), G3.15b Rett and G3.15z can
+  run now with their usual commands. Expect relevance order only (PubMed has no most-cited sort); hits are cached with
+  `"source": "pubmed"` (`docs/g3-joins.md`, "When Europe PMC is down").
 - **G3.15ab Two judgement-call symptom terms from the G3.15x scan** (tiny; from PR 215). Alpha-mannosidosis open bite
   (HP:0010807; the malocclusion quote lists "anterior open bite" among findings caused by soft tissue and skeletal
   storage, as Fabry's turned-down cataract quote did) and achondroplasia recurrent otitis media (HP:0000403; the
@@ -1189,6 +1188,9 @@ file (commit before this one) and the docs named there.
   28.6 to 30.2 (disproportionate short stature; steps 9 to 10), Friedreich ataxia 7.0 to 8.8 (sensory neuropathy),
   cystinosis symptoms 28 to 29 (diabetes mellitus). G3 count unchanged. `docs/g3-joins.md`, "G3.15x: a skeleton
   symptom whose sound quote names the checklist's term".
+- 2026-12-16 pull request 214 (G3.19, Opus 5.5): **Evidence search falls back to PubMed when Europe PMC is
+  down.** After 5xx past the retries, `link_evidence.py` uses E-utilities (esearch, efetch, PMC full text) for the rest
+  of the run, cached in Europe PMC's shape with the source noted; live smoke gave 5 cystic fibrosis reviews in 1.3 s.
 - 2026-12-16 pull request 213 (G3.4c, Opus 5.5): **A biomarker on a step's own term now takes a local id; EOMES moves to
   RA's cytokine step; no share moves.** `convert` gives a link target outside the steps a local id when its term is a
   step's (DisMech's readouts: Smith-Lemli-Opitz's serum 7-dehydrocholesterol, phenylketonuria's phenylpyruvic acid,
