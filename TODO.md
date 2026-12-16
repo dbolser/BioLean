@@ -1137,7 +1137,9 @@ file (commit before this one) and the docs named there.
   erythrocyte sequelae of asplenia" (31696780, mouse methods sentence; Haiku and Opus split on the parse; the weakest
   join, and without it sickle cell is 26 of 28, 92.9, and still counts). Iron deficiency anaemia: 56 papers, only a
   runner's foot-strike haemolysis for it (turned down, meaning set in sickle cell) and a sickle cell review against it;
-  likely false for sickle cell. About $6. `docs/g3-joins.md`, "G3.12n".
+  likely false for sickle cell. About $6. Landing audit kept all three: the chest pain sentence states the cause
+  plainly (not a guess like PR 195's "presumed"), so it passes D5 and hedge option (b); `HAND_SEEDS` moves no other
+  disease. `docs/g3-joins.md`, "G3.12n".
 
 - 2026-12-16 pull request 198 (G3.15q Fabry symptom search, Opus 5.5): **Fabry disease's lowest share 25.4 to 28.4
   percent (symptoms 17 to 19 of 67).** Nephropathy and autonomic dysfunction join. 25 short links searched at 24 papers

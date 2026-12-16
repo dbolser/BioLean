@@ -5111,6 +5111,17 @@ in `skeleton_links.py` (after DisMech's). The seeds settled chest pain and abdom
   195: the meaning is set in sickle cell disease and does not add "or in general". The sickle cell systematic review
   (40047486) still says chronic haemolysis protects against iron deficiency anaemia. This symptom may simply be false
   for sickle cell disease; it is the 28th and not needed for the bar.
+- **Landing audit (PR 199) kept all three joins; sickle cell stays at 27 of 28.** *Chest pain (1869989):* passes D5
+  and option (b) of the hedge question. It names chest pain and the sternum, and states the cause as the authors'
+  finding ("secondary to acute infarction of the body of the sternum"); the only caution, the bone scan "suggesting"
+  the infarct, is about how the infarct was shown, not a guess at the cause. PR 195's "presumed ... secondary to an
+  acute vaso-occlusive crisis" was a working guess about one patient with no site, so the two differ. *Target cells
+  (31696780):* kept. The methods sentence explains why the smears were read for both signs ("to investigate the presence
+  of target cells or Howell-Jolly bodies, which are erythrocyte sequelae of asplenia"); reading the clause as covering
+  Howell-Jolly bodies alone would leave no reason to look for target cells. Still the weakest join (the paper's results
+  report only Howell-Jolly bodies). *Abdominal pain:* "usually due to sickling" (20215064) and "ischemic duodenal
+  ulceration ... caused by sickling" (18390028) name the cause plainly, with no hedge. The `HAND_SEEDS` change touches
+  only sickle cell (the dict is keyed by disease): `g3.py` on main and on this branch differ only in sickle cell's row.
 - **Found on the way.** Regenerating `sickle_cell_disease_symptom_links.json` with `symptom_placement.py links` now
   reorders and swaps other links' imported seed papers (more quoted papers exist since G3.12m), so this change edits
   only the 3 links' `seed_pmids` in the JSON; the code yields the same seeds for them.
