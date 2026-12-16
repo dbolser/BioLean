@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-226 statements on 151 cells. No person has checked these marks. -/
+230 statements on 151 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -44,7 +44,11 @@ def quoted_CL_0000041 : List Statement × List Statement × List Statement :=
 
 /-- T cell: lineage, markers, functions -/
 def quoted_CL_0000084 : List Statement × List Statement × List Statement :=
-  ([],
+  ([qIsACellType CL_0000084 CL_0000542
+    [quote 31416180 2019 "T cells are a type of lymphocyte that grow in the thymus and are responsible for the immunological recognition of pathogens." "not stated",
+     quote 32316260 2020 "T cells are a type of lymphocyte that develop in the thymus gland and play a central role in the adaptive immune response." "not stated",
+     quote 33720948 2021 "T cells are a subset of lymphocytes that have a central role in adaptive immune response." "not stated",
+     quote 37685653 2023 "T cells are a type of lymphocyte that plays a central role in adaptive immunity." "not stated"]],
    [qExpressesProtein CL_0000084 PR_000001839
     [quote 27765066 2016 "They include, for instance, probe sets mapping to CD3D and CD5 for T cells, CD8B for CD8+ T cells, EOMES and GNLY for cytotoxic lymphocytes, NCR1 (NKp46) and KIR genes for NK cells, CD19, CD79A, and CD79B for B cells, CSF1R for monocytic cells, CD1 molecules for myeloid dendritic cells, FCGR3B and CEACAM3 (CD66b) for neutrophils, VWF (von Willebrand factor) and CDH5 (VE-cadherin) for endothelial cells, and DCN and TAGLN for fibroblasts (Fig. 2c)." "human",
      quote 34867984 2021 "CD5 is a cell surface protein mainly expressed by T lymphocytes and has an inhibitory function in antigen receptor signaling (28, 29)." "not stated",
@@ -64,7 +68,8 @@ def quoted_CL_0000094 : List Statement × List Statement × List Statement :=
 
 /-- mononuclear phagocyte: lineage, markers, functions -/
 def quoted_CL_0000113 : List Statement × List Statement × List Statement :=
-  ([],
+  ([qIsACellType CL_0000113 CL_0000842
+    [quote 26124761 2015 "The MPS was conceived in the 1960s by van Furth to encompass a family of phagocytic mononuclear leukocytes regarded as functional variations of monocytes (6)." "not stated"]],
    [qMouseExpressesProtein CL_0000113 PR_000002062
     [quote 41540750 2026 "Expression of the Csf1r gene in mice is restricted to cells of the mononuclear phagocyte system and placental trophoblasts." "mouse" (some Taxa.mouse)]],
    [])
@@ -173,7 +178,8 @@ def quoted_CL_0000784 : List Statement × List Statement × List Statement :=
 
 /-- mature B cell: lineage, markers, functions -/
 def quoted_CL_0000785 : List Statement × List Statement × List Statement :=
-  ([],
+  ([qIsACellType CL_0000785 CL_0000145
+    [quote 34206848 2021 "In addition to antibody production, mature B cells act as uniquely specialized professional antigen-presenting cells (APC)." "not stated"]],
    [qExpressesGene CL_0000785 HGNC_17755
     [quote 39832454 2025 "Here, we use BAFF ligand based chimeric antigen receptor T (CAR-T) cells targeting BAFFr, BCMA and TACI expressed on mature B cells and plasma cells." "not stated",
      quote 42661578 2026 "BAFF‐R is mainly expressed on B cells, first appearing on immature B cells, then expressed on all B cells following their transition to the periphery (including transitional, mature, marginal zone, naïve, and memory cells), before expression decreases and disappears upon B‐cell differentiation into plasma cells [58, 69, 70, 71]." "not stated",
@@ -274,7 +280,8 @@ def quoted_CL_0000809 : List Statement × List Statement × List Statement :=
 
 /-- memory T cell: lineage, markers, functions -/
 def quoted_CL_0000813 : List Statement × List Statement × List Statement :=
-  ([],
+  ([qIsACellType CL_0000813 CL_0002419
+    [quote 24379987 2013 "Based on maturation status, mature T cells are divided into naive cells, effector cells, memory T cells, and exhausted/anergic cells; each subset expresses specific surface molecules, including CCR7, CD45RA, CD70, and CD2714,15." "not stated"]],
    [qExpressesGene CL_0000813 HGNC_11920
     [quote 21926977 2011 "Expression of CD95 by long-lived memory T cells might seem perplexing because of its well established pro-apoptotic function." "human",
      quote 43050313 2026 "To define the molecular characteristics associated with CD49f expression, memory (CD95+) CD8+ and CD4+ T cells from six healthy donors were sorted into CD49fHi and CD49fLo populations and analyzed using a custom NanoString nCounter® panel encompassing 326 T cell–associated genes (SI Appendix, Fig. S5)." "human"]],

@@ -406,7 +406,8 @@ def cmd_candidate_reviews(check):
 def cmd_lineage(check):
     """G2.16f: the is_a statements no round has confirmed, seeded only with the papers of LINEAGE_SEEDS, whose
     sentences were found by phrase search of Europe PMC full texts (definition-style sentences that name the cell
-    and its parent). Same ids as the first round, so `pin` reads them as it reads the reviews round."""
+    and its parent). Same ids as the first round, so `pin` reads them as it reads the reviews round. Since G2.18c it
+    also seeds the is_a statements of `candidate-lineage` (cells with a candidate marker and no definition paper)."""
     links = json.loads(LINKS.read_text(encoding='utf-8'))['links']
     every = links + [k for f in (CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS, CANDIDATE_LINEAGE_LINKS) if f.exists()
                      for k in json.loads(f.read_text(encoding='utf-8'))['links']]
@@ -417,7 +418,9 @@ def cmd_lineage(check):
         if rnd != 'g2.16f' and (opus_dir(d) / 'marks.tsv').exists():
             have |= {(r['cell'], r['statement']) for r in confirmed(every, read_tsv(d / 'marks.tsv'),
                      read_tsv(opus_dir(d) / 'marks.tsv'), rejected_pairs()) if r['species'] in ic.QUOTE_SPECIES}
-    out = [k | {'seed_pmids': list(dict.fromkeys(seeds[k['cell']]))} for k in links
+    lineage = links + (json.loads(CANDIDATE_LINEAGE_LINKS.read_text(encoding='utf-8'))['links']  # G2.18c's cells too
+                       if CANDIDATE_LINEAGE_LINKS.exists() else [])
+    out = [k | {'seed_pmids': list(dict.fromkeys(seeds[k['cell']]))} for k in lineage
            if k['effect'] == 'is_a' and k['cell'] in seeds and (k['cell'], 'is_a') not in have]
     text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'links': out}, indent=1, ensure_ascii=False) + '\n'
     if check:
