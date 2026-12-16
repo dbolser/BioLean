@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G3.15q Fabry disease: search the 25 placed symptom links still short: Opus 5.5 (branch t3/fabry-symptom-quote-search), started 2026-12-16.
 - G3.12m sickle cell symptoms toward 90 percent (6 no-quote links, jaundice meaning, place and seed the rest): Opus (personal), started 2026-12-16.
 - RA four symptoms one paper short (G3.10e-next + G3.10i): Opus (personal), started 2026-12-16.
 - G2.18d batch 3 reviews round (4 short cells; register ROUNDS + REVIEW_BLOCKS first): Opus (personal), started 2026-12-16.

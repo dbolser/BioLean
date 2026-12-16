@@ -236,7 +236,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0001071",
    "placed_by": "is_a: HP:0001014 Angiokeratoma (parent); anatomy: UBERON:0002049 vasculature; UBERON:0002097 skin of body",
-   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in the skin's blood vessels (dermal endothelial cells) leads to angiokeratoma corporis diffusum (or: Fabry syndrome). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name angiokeratoma corporis diffusum itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in the skin's blood vessels (dermal endothelial cells) leads to angiokeratoma corporis diffusum (widespread angiokeratomas over the trunk, the bathing-trunk area). \"Angiokeratoma corporis diffusum\" is also an old name of Fabry disease itself: a quote that uses it (or \"Fabry syndrome\") as the disease's name does not name the skin sign; it must say the angiokeratomas are diffuse or widespread, or use the term for the lesions. A quote saying only \"angiokeratomas\" names the parent sign, not this one. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name angiokeratoma corporis diffusum itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "19707461",
@@ -625,7 +625,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0004343",
    "placed_by": "is_a: HP:0033595 Elevated circulating globotriaosylceramide concentration (child)",
-   "meaning": "In Fabry disease, lysosomal Gb3 and lyso-Gb3 accumulation leads to abnormal glycosphingolipid metabolism (or: Abnormality of glycosphingolipid metabolism). \"Lysosomal Gb3 and lyso-Gb3 accumulation\" is one DisMech step with two parts; a quote names it if it names either part (accumulation of globotriaosylceramide, Gb3, GL-3, CTH, or of its deacylated form lyso-Gb3, or of glycosphingolipids in lysosomes). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal glycosphingolipid metabolism itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Fabry disease, lysosomal Gb3 and lyso-Gb3 accumulation leads to abnormal glycosphingolipid metabolism (or: Abnormality of glycosphingolipid metabolism). \"Lysosomal Gb3 and lyso-Gb3 accumulation\" is one DisMech step with two parts; a quote names it if it names either part (accumulation of globotriaosylceramide, Gb3, GL-3, CTH, or of its deacylated form lyso-Gb3, or of glycosphingolipids in lysosomes). The enzyme defect causing the accumulation is the reverse direction and does not count: the quote must say that the stored Gb3 or lyso-Gb3 itself disturbs glycosphingolipid metabolism (for example, changes the synthesis or levels of other glycosphingolipids or sphingolipids). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal glycosphingolipid metabolism itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "42596563"
