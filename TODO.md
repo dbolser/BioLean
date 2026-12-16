@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- 01b-E17 import program 01b's 39 missing taxa and rescore: Opus 5.5, started 2026-12-16 19:1x UTC.
 - G3.12i hemophilia A bleeding links (and G3.12h-b if time): Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.15b Rett syndrome search: Opus 5.5, started 2026-12-16 20:1x UTC.
@@ -71,7 +70,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   animal cell on CL:0000548 and somatic cell on CL:0002371, so the closure keeps them as retired, and the stress pins
   in `Stress/GradeTerms.lean`, `AnnotationErrors.lean` and `SchemaGaps.lean` count on that. Decide whether the
   textbook claims follow G1.13v's grounding (cell in Metazoa; local somatic cell) and which stress pins then move.
-- **01b-E17 Import program 01b's 39 missing taxa and rescore** (small; from 01b-r). 39 of 68 case taxa are outside the
+- **01b-E17 Import program 01b's 39 missing taxa and rescore** (small; from 01b-r). **Work done, Attack2 unproven:** branch `t3/import-01b-taxa` (3041a2ae) has the import, the rescore (core 16 PASS, 11 FAIL, 42 SILENT, 16 INEXPRESSIBLE; was 18/8/43/16) and pins 13,701 / 19,646. IsA tests, Descent and Diseases build. Attack2 was OOM-killed 3 times on 2026-12-16 (one lean process at 10 to 16 GB while other agents ran). **Next step:** in a quiet slot (no other agent running), check out that branch, `scripts/dev/lake.sh build Attack2`, fix any moved pin, `uv run pytest -q`, merge main, open the PR. 39 of 68 case taxa are outside the
   imported taxonomy (`outside_import` in `BioLean/Stress/Descent.lean`), notothenia among them. Importing them is a data
   change to `scripts/ontology/import_isa.py`'s used curies; E17 predicts more FAIL from free narrowing (D08 already
   moved). Rebuild `Attack2` and `Diseases` too, since a closure change moves stress pins.
