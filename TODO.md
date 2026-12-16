@@ -50,6 +50,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **G1.13v-a Build Attack2 on the re-grounded closure** (tiny; from PR 206). PR 206 changed `Ontology/IsA.lean`,
+  which Attack2 imports, and merged without an Attack2 build: three tries were killed out of memory (its largest module
+  needs about 21 GB; about 19 GB was free with other agents running). No Attack file names a changed term. Run
+  `scripts/dev/lake.sh build Attack2` alone, with no other agent building; fix any moved stress pin.
 - **G1.13w 3.2.1.1-1's hedges for Haiku** (tiny; from G1.13v). 3 of 3 Haiku draws (and 3 of 3 on the old wording)
   miss F4, F6, F7, F8 because the claims hedge them: "in most cases: chloroplast has part granum", "in some cases" for
   the lysosome's three inputs and free ribosomes, "in most cases" for algal and fungal walls. Opus calls the row whole.
