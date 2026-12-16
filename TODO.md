@@ -47,7 +47,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
-- G3.15z Cystinosis gene and treatment joins: Opus 5.5, started 2026-12-16 21:1x UTC.
 - G3.12g Steps that share an entity: Opus 5.5, started 2026-12-16 22:3x UTC.
 
 ## Ready
@@ -130,11 +129,26 @@ Each goal needs a measure that a script can compute. The measures below are prop
   so rerun until it exits clean), then without `--pending`, Opus recheck of every quote, the lead's D5 read, review,
   `skeleton_chains.py`, `g3.py`. Commands in `docs/g3-joins.md`, "G3.15b: Rett syndrome" and "G3.15b: cystinosis".
 - **G3.15z Cystinosis: gene and treatment joins** (small; from G3.15b cystinosis). Lowest share is 0 only because
-  CTNS and cysteamine have no join link. G3.15e's route (`docs/g3-joins.md`, "G3.15i" for the commands): CTNS on the
-  deficiency or storage step by curated GO; cysteamine is not in the skeleton, so add it to `JoinEntities.lean` and
-  link it to lower lysosomal cystine (its mechanism: it enters lysosomes and forms a mixed disulfide that leaves by the
-  lysine transporter). Add 38393360's unhedged sentence as a quote on the vomiting link (now hedge-only; the sentence is kept on dysphagia and names vomiting too). Also weigh a direct CTNS-deficiency-to-proximal-tubule link: the storage-to-tubule link is
-  contested (PMID 41876818 refutes, a mouse study), and all 19 renal chains pass through it.
+  CTNS and cysteamine have no join link. **Links written, search not run** (2026-12-16, Opus 5.5: Europe PMC answered
+  503 from 21:08 to 21:49 UTC). Branch `t3/cystinosis-gene-treatment-joins` (b3cb8022) has
+  `data/evidence/cystinosis_join_links.json` (CTNS lowers step 1 by curated GO L-cystine transport, 5 GO seed papers,
+  a `gene_link_steps.tsv` row reading step 1 as that transport's failure; cysteamine CHEMBL602 lowers step 2, the
+  lysosomal cystine build-up), the drug in `JoinEntities.lean` (builds) and the joins test (passes). **Next step:**
+  on that branch, `run` the "G3.15i" commands with `S=cystinosis M=Cystinosis`, `--searcher-model opus`,
+  `--max-papers 12`, `--pending FILE` first so Europe PMC is fetched alone; Opus `check` of every quote; `review`;
+  `render_joins.py`; then add `BioLean.Lib.Diseases.Cystinosis.Joins` to `lakefile.toml` and `lean_models.json`, and
+  build only that module. Lowest share before: 0 percent (symptoms 28 of 92 set it once both join).
+- **G3.15z-a Cystinosis: one sentence, two verdicts** (decide, tiny; from G3.15z). The 38393360 sentence ("GI sequelae,
+  such as vomiting, ... dysphagia ... result from disease processes (e.g., kidney disease, cystine crystal
+  accumulation in the GI tract) and side effects of treatments") is already on the vomiting link: Opus turned it down
+  there (a list of causes for a list of symptoms) and passed it on dysphagia, and the lead kept the dysphagia pass.
+  `link_evidence.py` can reject a quote but not pass one, so it was not added. Pick one verdict for both links: pass
+  (needs an accept file beside `rejected.tsv`; vomiting leaves the hedge list) or turn down (add a `rejected.tsv` row;
+  dysphagia joins the hedge list, 6 hedge-only joins).
+- **G3.15z-b Cystinosis: direct CTNS-deficiency-to-proximal-tubule link** (weighed, not added; from G3.15z). It moves no
+  share today: steps are 7 of 7 and the contested storage-to-tubule link counts (as GPNMB and TAGAP). It matters only if
+  Dan rules that a contested link does not count; then it would carry all 19 renal chains, since it holds under both
+  41596280 (storage) and 41876818 (cystinosin's own role in the tubule cells). Add it with the hedge ruling, not before.
 - **G3.15aa Rett syndrome: gene and treatment joins** (small; from G3.15b Rett). MECP2 has no curated-GO placement
   (every step its GO terms reach is local), so place it by hand on step 2, "Loss of MeCP2 Epigenetic Regulation", as
   FXN in G3.15e: a `gene_link_steps.tsv` row (`rett_syndrome`, step 2, reads `dysfunction`), claim `.effect g_mecp2
