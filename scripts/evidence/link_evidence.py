@@ -988,13 +988,22 @@ def load_rejections(path: Path | None) -> dict[tuple[str, ...], str]:
 
 RECHECKED = ("study_type", "says_link", "right_direction", "mark", "sound", "object", "species", "found_in")
 VERDICT = ("mark", "sound", "study_type")  # a recheck that differs in any of these replaces the first checker's row (G3.18a)
+# Folders read as two votes: `cell_quotes.py` and `paper_steps.py` count a quote only when the first checker (this
+# folder) and the recheck (its `-opus` folder) both mark it sound and supporting, and take study type, species and
+# object from the recheck's own row. A recheck merged into the first vote would turn that into "the recheck wins"
+# (one mouse MKI67 quote Haiku read as refuting would count), so neither `review` nor `run` takes `--recheck` on them
+# (G2.20a). Species and object stay out of `VERDICT` for the same reason: only these folders carry them.
+TWO_VOTE = ("immune_cells", "iei-steps")
 
 
-def load_recheck(path: Path | None) -> dict[tuple[str, str, str], dict[str, str]]:
+def load_recheck(path: Path | None, out: Path | None = None) -> dict[tuple[str, str, str], dict[str, str]]:
     """A recheck's marks (a `check` run's folder or marks.tsv), keyed by (link, pmid, quote): only quotes it found in
-    their paper and so checked."""
+    their paper and so checked. Refused for an `out` folder in `TWO_VOTE`."""
     if path is None:
         return {}
+    if out is not None and out.name.startswith(TWO_VOTE):
+        sys.exit(f"{out.name} is a first vote, joined to its recheck by cell_quotes.py or paper_steps.py: "
+                 "do not merge the recheck into it (G2.20a)")
     rows = read_tsv(path / "marks.tsv" if path.is_dir() else path)
     return {(r["link"], r["pmid"], norm(r["quote"])): r for r in rows if r.get("found_in") not in (None, "", "not found")}
 
@@ -1237,7 +1246,7 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     extractor = extractor or searcher
     epmc = epmc or EuropePMC(cache)
     rejected = load_rejections(Path(a.rejected) if getattr(a, "rejected", None) else None)
-    recheck = load_recheck(Path(a.recheck) if getattr(a, "recheck", None) else None)
+    recheck = load_recheck(Path(a.recheck) if getattr(a, "recheck", None) else None, Path(a.out))
     calls = start_pending(a, searcher, checker, extractor)
     prior = earlier_rows(Path(a.out), {k.id for k in links}) if getattr(a, "keep_earlier", False) else []
     rows, per_link, c_s, c_c = [], [], 0.0, 0.0
@@ -1334,7 +1343,7 @@ def cmd_review(a: argparse.Namespace) -> dict[str, Any]:
     out = Path(a.out)
     links, lean_cfg = load_links(Path(a.links))
     rows = read_tsv(out / "marks.tsv")
-    rows = apply_rejections(apply_recheck(rows, load_recheck(Path(a.recheck) if a.recheck else None)),
+    rows = apply_rejections(apply_recheck(rows, load_recheck(Path(a.recheck) if a.recheck else None, out)),
                             load_rejections(Path(a.rejected) if a.rejected else None))  # fmt: skip
     summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
     by_id = {k.id: k for k in links}

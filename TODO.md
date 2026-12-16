@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.15x Adrenoleukodystrophy spastic paraplegia child term: Opus 5.5, started 2026-12-16 22:1x UTC.
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
-- G2.20a Rerun review for immune-cell and inborn-error marks: Opus 5.5, started 2026-12-16 22:5x UTC.
 - G3.4c A step and its biomarker on one term: Opus 5.5, started 2026-12-16 23:0x UTC.
 - G3.4d Marked step terms that may not name the step: Opus 5.5, branch t3/g34d-step-terms, started 2026-12-16 23:1x UTC.
 
@@ -58,12 +57,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   back to NCBI E-utilities when Europe PMC answers 5xx, so G3.12r (cystic fibrosis, malaria), G3.15b Rett and G3.15z can
   run now with their usual commands. Expect relevance order only (PubMed has no most-cited sort); hits are cached with
   `"source": "pubmed"` (`docs/g3-joins.md`, "When Europe PMC is down").
-- **G2.20a Rerun `review` for the immune-cell and inborn-error marks** (small; from G3.18a). Since G3.18a a recheck's
-  study type wins, but the 22 `data/evidence/immune_cells*` and `iei-steps` folders were not rerun: 44 rows (iei 4)
-  keep the first checker's study type. Cells also have 71 rows where Opus reads the species otherwise and 7 the object,
-  with mark and sound unchanged; `VERDICT` leaves those out. Decide whether species and object join `VERDICT` (they set
-  the "without mouse evidence" count and the target a cell link supports, so G2's cells share can move), then rerun
-  with the commands from each round's doc and report what moves.
 - **G3.17v Reactome participants as a gene seed for G3.17b, d, e** (step out, tiny check; from the 2026-12-16 21:0x run;
   after G3.12s reports). 86 curated GO-placed genes (coronary artery disease 36, Alzheimer's 28, colorectal cancer 22)
   wait on paper searches. If G3.12s shows Reactome reactions join step ends, check how many of these genes are
@@ -1196,6 +1189,10 @@ file (commit before this one) and the docs named there.
 - 2026-12-16 pull request 214 (G3.19, Opus 5.5): **Evidence search falls back to PubMed when Europe PMC is
   down.** After 5xx past the retries, `link_evidence.py` uses E-utilities (esearch, efetch, PMC full text) for the rest
   of the run, cached in Europe PMC's shape with the source noted; live smoke gave 5 cystic fibrosis reviews in 1.3 s.
+- 2026-12-16 PR 212 (G2.20a cell and inborn-error marks, Opus 5.5): **no rerun needed, nothing moves; G2 stays 45.3
+  percent.** These folders are the first of two votes; `cell_quotes.py` and `paper_steps.py` already take study type,
+  species and object from Opus's row. A `review --recheck` merge would let Opus alone decide (+1 mouse MKI67 quote), so
+  species and object stay out of `VERDICT` and `link_evidence.py` refuses `--recheck` there. No next step. CHANGELOG.
 - 2026-12-16 pull request 211 (G3.12g, Opus 5.5): **No step shares an entity; a gain or loss stays a sign, not a
   new entity; no measure moves.** The shared ids the task named (aHUS's two thrombosis steps, multiple sclerosis,
   Netherton) were already settled by PR 142's `step_terms.tsv` rows: `shared_ids` is 0 in all 33 skeletons, and a
