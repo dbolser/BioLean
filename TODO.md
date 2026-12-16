@@ -48,6 +48,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.19-a (G3.15z cystinosis joins, then G3.15b Rett search): Opus 5.5, branches t3/cystinosis-gene-treatment-joins and t3/cystinosis-rett-searches, started 2026-12-16 23:2x UTC.
 - G3.19-a (G3.12r part) Cystic fibrosis then malaria evidence search, PubMed fallback: Opus 5.5, branch t3/europe-pmc-search-rerun, started 2026-12-16 23:3x UTC.
+- G3.17v Reactome participants as a gene seed (count per disease, check a sample): Opus 5.5, branch t3/g317v-reactome-gene-seed, started 2026-12-16 23:1x UTC.
+- G3.16f Parkinson's intermediolateral step 36 (decide hand link or postganglionic) and REM seed papers: Opus 5.5, branch t3/g316f-iml-step, started 2026-12-16 23:1x UTC.
 
 ## Ready
 
