@@ -47,7 +47,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G2.18d batch 3 reviews round done as PR 196 (cells 256 to 257, G2 44.6); landing agent merging it.
-- G3.12n sickle cell: 2 more joins to reach 90 percent (24 of 28 now; chest pain, abdominal pain, target cells, iron deficiency last): Opus (personal), started 2026-12-16.
+- G3.12n done as PR 199 (sickle cell symptoms 24 to 27 of 28, 96.4 percent, would count: G3 small 1 to 2 of 100; chest pain + target cells under audit, HAND_SEEDS change to verify); landing agent auditing and merging.
 - G3.15b cystinosis skeleton search (64 links; resume from t3/cystinosis-skeleton-search): Opus (personal), started 2026-12-16.
 
 ## Ready
