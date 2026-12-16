@@ -43,7 +43,7 @@ import skeleton_links as sl  # noqa: E402
 import symptom_placement as sp  # noqa: E402
 from build_disease_data import DEFAULT_CACHE_DIR, REPO_ROOT  # noqa: E402
 
-SLUGS = ("alpha_mannosidosis", "achondroplasia", "gaucher_disease", "fabry_disease")
+SLUGS = ("alpha_mannosidosis", "achondroplasia", "gaucher_disease", "fabry_disease", "sickle_cell_disease")  # G3.12m: + sickle cell
 EVIDENCE = REPO_ROOT / "data" / "evidence"
 OUT = REPO_ROOT / "data" / "diseases" / "joins" / "symptom_seed_papers.tsv"
 SUMMARY = OUT.with_name("symptom_seed_papers_summary.tsv")

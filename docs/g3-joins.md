@@ -4787,3 +4787,119 @@ Rerun (cached, so free):
     uv run python scripts/diseases/render_joins.py $L $R/SymptomStatements.lean $R/SymptomJoins.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins
     uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
+
+## G3.12m: sickle cell disease, the last symptoms
+
+**Sickle cell symptoms 11 to 24 of 28 (39.3 to 85.7 percent). Genes 1 of 1, treatments 7 of 7 and steps 7 of 7 were
+already full, so symptoms set the lowest share and sickle cell does not count for G3 yet (G3 small stays 1 of 100).**
+The search reached 26 of 28 (92.9 percent); the landing audit (below) turned down the only quote on chest pain and on
+iron deficiency anaemia.
+
+**Three parts.** (1) The 6 DisMech links G3.12f left with no quote: chest pain, priapism, chronic hemolytic anemia,
+reticulocytosis, jaundice and erythrocyte dehydration to chronic hemolysis (avascular necrosis was already joined, PR
+130). (2) Jaundice's meaning tightened (G3.12i): the quote must name jaundice, icterus or yellowing itself; raised
+bilirubin, hyperbilirubinaemia or bilirubin gallstones alone no longer count. The other five meanings got D5 lines
+too (chest pain listed as a sign of acute chest syndrome does not count; haemolysis or nitric oxide depletion is a
+different route to priapism). (3) The 13 checklist symptoms with no link, placed and seed-read as G3.15c did:
+`symptom_placement.py links sickle_cell_disease` placed 5 by HPO is_a (stroke under ischemic stroke, hemolytic anemia
+under chronic hemolytic anemia, abdominal pain under pain, renal insufficiency under chronic kidney disease, recurrent
+bacterial infections under recurrent infections); the other 8 had no import route, so a person placed them
+(`symptom_placement.HAND`, new, `placed_by: hand (G3.12m): <mechanism>`): hematuria and hepatomegaly on
+vaso-occlusion, hypertension and iron deficiency anemia on chronic hemolysis, increased total leukocyte count on chronic
+hemolysis and on abnormality of the spleen, target cells on abnormality of the spleen, increased red cell sickling
+tendency on hemoglobin polymerization, and cardiomegaly on chronic hemolytic anemia. A link may now start at a
+skeleton symptom; `skeleton_chains.py` chains it by `viaPhenotype` (as G3.10e's neutropenia links). Every meaning was
+written by hand with D5's line. `symptom_seed_papers.py` now takes sickle cell too (`seed` added Orphanet's 5 papers
+to 9 links); 2 links that no earlier paper names by label got the papers of the skeleton link that shares their
+mechanism (`HAND_SEEDS`).
+
+**Route.** The `claude` CLI direct: Opus extraction, Haiku checker, then an Opus check of every found quote (not only
+the Haiku-sound ones), then the lead's D5 read. The 6 DisMech links: `--keep-earlier --max-papers 48` (24 read
+before). The 14 placed links: seeds first (`--max-papers 0`), then `--max-papers 24 --keep-earlier` for the 7 with
+nothing. Model calls cost about $14.
+
+| link | papers read | quotes | Opus sound | kept papers |
+|---|---|---|---|---|
+| jaundice | 4 (seeds settled it) | 5 | 1 | 1 (20301551) |
+| chest pain | 51 | 6 | 2 | 0 (38738097, a case report, turned down at landing) |
+| priapism (not on the 28) | 39 | 8 | 2 | 2 |
+| chronic hemolytic anemia | 4 (seeds) | 4 | 1 | 1 (20301551) |
+| reticulocytosis | 51 | 11 | 4 | 4 |
+| dehydration to chronic hemolysis (step) | 46 | 6 | 1 | 1 (42145778) |
+| renal insufficiency | 3 (seeds) | 2 | 2 | 1 |
+| hematuria | 6 (seeds) | 3 | 3 | 3 |
+| hypertension | 30 | 4 | 3 | 2 |
+| stroke | 6 (seeds) | 3 | 1 | 1 |
+| cardiomegaly (from chronic hemolytic anemia) | 25 | 2 | 2 | 1 |
+| hemolytic anemia | 10 (seeds) | 2 | 2 | 2 |
+| iron deficiency anemia | 32 | 3 | 1 for, 2 against | 0 for (41658679 turned down at landing), 1 against |
+| increased total leukocyte count, from chronic hemolysis | 33 | 1 | 0 | 0 |
+| increased total leukocyte count, from abnormality of the spleen | 33 | 4 | 1 | 1 (39415287) |
+| abdominal pain | 29 | 3 | 0 | 0 |
+| hepatomegaly | 5 (seeds) | 4 | 1 | 1 |
+| recurrent bacterial infections | 6 (seeds) | 5 | 5 | 5 |
+| increased red cell sickling tendency | 6 (seeds) | 8 | 7 | 5 |
+| target cells | 30 | 1 | 0 | 0 |
+
+- **The lead's D5 read turned down 2 Opus-sound quotes.** Chest pain: "Pain arising from thoracic bone infarction
+  (ribs, sternum, and thoracic spine)" (29279787) names pain and an infarct site, never chest pain; thoracic spine pain
+  is back pain (`rejected.tsv`). Renal insufficiency: "End-stage renal disease (glomerulosclerosis) ... are
+  manifestations of ... obstructive vasculopathy" (16267411) names a narrower term (`symptoms-rejected.tsv`). Both
+  links keep another paper.
+- **Opus read every quote, not only Haiku's sound ones, and that joined 2 symptoms Haiku alone would have missed:**
+  chest pain (the case report) and increased total leukocyte count (splenectomy), where Haiku had marked nothing sound.
+  It also found further sound quotes on hematuria (2), hypertension, priapism and recurrent bacterial infections. With
+  Haiku alone sickle cell would have sat at 24 of 28 before the landing audit (23 after). Haiku called 2 quotes sound that Opus turned down (reticulocytosis as a
+  marker of haemolysis, the reverse direction; a drug lowering dense cells and haemolysis side by side).
+- **Iron deficiency anemia was contested (as the search left it; the landing audit below turned the PNH quote down).** For: a PNH case ("recurrent iron-deficiency anemia likely reflected chronic
+  hemoglobin and iron loss through hemoglobinuria", 41658679), which names haemoglobinuria, the urinary product of
+  intravascular haemolysis, not haemolysis itself. Against: a 2025 review on sickle cell disease (40047486) that
+  credits chronic haemolysis, and the iron it frees, with *protecting* against iron deficiency anemia. G3 counts the
+  link (1 paper for, as the small-disease bar asks), and the verdict reads contested. A reader who holds that an
+  other-disease quote not naming haemolysis should not carry the link takes sickle cell to 89.3 percent.
+- **Cautions.** Jaundice and chronic hemolytic anemia rest on one sentence of the GeneReviews sickle cell entry
+  (20301551, "Chronic hemolysis can result in varying degrees of anemia, jaundice, ..."); hemolytic anemia and chronic
+  hemolytic anemia accept "anaemia" when the quote says haemolysis causes it (a haemolytic anaemia by definition).
+  Cardiomegaly's quote is about chronic anaemia in hereditary spherocytosis; leukocytosis's is about splenectomy in
+  general; both are allowed by their meanings ("in sickle cell disease or in general"). Chest pain rested on a case
+  report's "presumed to be secondary to an acute vaso-occlusive crisis". Increased red cell sickling tendency is the
+  checklist's name for what step 2 (red blood cell sickling) is; its link restates step 1 to step 2. No person has
+  checked the marks.
+- **Landing audit (PR 195) turned down 2 single-paper joins** (`rejected.tsv`, `symptoms-rejected.tsv`).
+  *Iron deficiency anaemia:* the one quote is about a PNH patient ("likely reflected chronic hemoglobin and iron loss
+  through hemoglobinuria", 41658679). The link's meaning is set in sickle cell disease and, unlike cardiomegaly's and
+  leukocytosis's, does not add "or in general"; the quote is hedged; and the only sickle cell paper, a systematic
+  review (40047486), says chronic haemolysis protects against iron deficiency anaemia in sickle cell disease. This
+  rests on the meaning as written, not on G3.15s (whether a sentence about another disease may join), which stays
+  open for Dan. *Chest pain:* the one quote is a case report on calvarial infarcts whose team "presumed" the chest pain
+  was "secondary to an acute vaso-occlusive crisis" (38738097). A working assumption about one patient is weaker than
+  the hedged general mechanisms G3.13f and G3.16e kept, and it names no site, while the meaning asks for vaso-occlusion
+  or infarction of the lung, ribs or sternum (the lead had already turned down 29279787 for the site without chest
+  pain). *Kept after reading:* jaundice and chronic haemolytic anaemia rest on one GeneReviews sentence (20301551,
+  "Chronic hemolysis can result in varying degrees of anemia, jaundice, ..."), which names each symptom itself and
+  gives haemolysis as the cause in sickle cell disease.
+- **Not joined (2): abdominal pain and target cells.** Abdominal pain's papers list it among vaso-occlusive pains or
+  in a hepatic crisis case, never as caused by abdominal vaso-occlusion in so many words (29 papers). Target cells'
+  one quote uses them to diagnose hyposplenism (30 papers). The chronic hemolysis to leukocytosis link found nothing
+  (33 papers); leukocytosis is joined through the spleen.
+- **Found on the way.** `claude -p PROMPT` passed the prompt as one argument, so an extraction call over six full-text
+  papers failed with "Argument list too long" (Linux caps one argument at 128 KiB). `biolean/model_calls.claude_cli`
+  now sends it on stdin; cached answers are unchanged (the key is the prompt, not the command).
+
+**Ceiling.** 28 of 28 if abdominal pain, target cells, chest pain and iron deficiency anaemia join (G3.12n). Next: abdominal pain needs a quote such as "mesenteric
+vaso-occlusion causes abdominal pain" (seed reviews of the abdominal crisis, `ABSTRACT:"abdominal crisis" AND sickle`);
+target cells need a hyposplenism or HbSC paper that gives their cause. Either at `--max-papers 48 --keep-earlier`.
+
+    uv run python scripts/diseases/symptom_placement.py links sickle_cell_disease   # keeps hand-written meanings
+    uv run python scripts/diseases/symptom_seed_papers.py measure && uv run python scripts/diseases/symptom_seed_papers.py seed sickle_cell_disease
+    S=sickle_cell_disease D=data/evidence/$S L=BioLean/Lib/Diseases/SickleCellDisease
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/${S}_symptom_links.json --out $D/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --lean $L/SymptomStatements.lean
+    # then --ids (the links still short) --keep-earlier --max-papers 24; the 6 DisMech links: --links ${S}_links.json
+    #   --out $D/links --rejected $D/rejected.tsv --keep-earlier --max-papers 48 --lean $L/Statements.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/${S}_symptom_links.json \
+        --quotes $D/symptoms/marks.tsv --out $D/symptoms-opus --checker-model opus   # every quote, not only Haiku-sound
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/${S}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $L/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $L/Statements.lean $L/Chains.lean \
+        data/evidence/${S}_symptom_links.json $L/SymptomStatements.lean

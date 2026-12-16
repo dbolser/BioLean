@@ -2,6 +2,19 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G3.12m: sickle cell disease, 24 of 28 symptoms)
+
+- **Sickle cell symptoms 11 to 24 of 28 (39.3 to 85.7 percent); still below the G3 bar (G3 small stays 1 of 100).**
+  The search reached 26 of 28 (92.9), but the landing audit turned down the only quote on 2 links: chest pain (a case
+  report "presumed" a vaso-occlusive crisis, no site named) and iron deficiency anaemia (a PNH case of iron lost in
+  urine; a sickle cell review says haemolysis protects against it).
+- **An Opus check of every quote, not only Haiku's sound ones, joined leukocytosis, which Haiku missed.** The lead's
+  D5 read turned down 2 more Opus-sound quotes (a site neighbouring the chest; end-stage renal disease for renal
+  insufficiency).
+- **Jaundice no longer counts on raised bilirubin**: its meaning now asks for jaundice, icterus or yellowing itself.
+- **`claude -p` with the prompt as an argument fails over 128 KiB** (six full-text papers); `model_calls.claude_cli`
+  sends it on stdin. `docs/g3-joins.md`, "G3.12m".
+
 ## 2026-12-16 (G2.18d: batch 2 reviews round and batch 3 of the tissue cells)
 
 - **Cells share 246 to 252 of 576 (42.7 to 43.8 percent; 198 to 202 without mouse evidence, after G2.18c's PR 189);
