@@ -1888,7 +1888,7 @@ so it matches the mRNA only across the exons (the template-strand claim `aqa-3.4
 calls all 4 whole. The shared VNTR claims also reach 3.8.4.3-1 and -4, re-judged: whole for both judges. The full
 selector rerun found the new claims as candidates for 36 rows and chose them only on the rows they were written for.
 
-**Route.** The `claude` CLI works again, so no subagents: 14 selector, 24 Haiku and 10 Opus calls (3.8.4.3-1 and -4 judged twice: the selector rerun reordered their claims), about $0.55. The
+**Route.** The `claude` CLI works again, so no subagents: 14 selector, 24 Haiku and 10 Opus calls (3.8.4.3-1 and -4 judged twice: the full selector rerun changed their input), about $0.55. The
 judges need `data/alevel/source/spec_verbatim.tsv` (git-ignored); a new worktree regenerates it with
 `extract_spec.py` after downloading the two PDFs (both SHA-256s matched `data/alevel/README.md`).
 
