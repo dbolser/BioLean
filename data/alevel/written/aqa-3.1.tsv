@@ -87,7 +87,7 @@ aqa-3.1.2-8.k	3.1.2-8	.rel #part @amylopectin @a14	Amylopectin has 1,4 glycosidi
 aqa-3.1.2-8.l	3.1.2-8	.rel #part @amylopectin @a16	Amylopectin has 1,6 glycosidic bonds at its branches
 aqa-3.1.2-8.m	3.1.2-8	.rel #part @amylopectin @branch_end	Amylopectin has branch ends
 aqa-3.1.2-8.n	3.1.2-8	.effect @branch_end .pos (.phenotype @release_rate)	More branch ends let enzymes release glucose faster
-aqa-3.1.2-8.o	3.1.2-8	.rel #role (@glycogen.inCtx { cellType := @animal_cell }) @storage_carbohydrate	Glycogen is the storage carbohydrate of animal cells
+aqa-3.1.2-8.o	3.1.2-8	.rel #role (@glycogen.inCtx { cellType := @cell, taxon := @metazoa }) @storage_carbohydrate	Glycogen is the storage carbohydrate of animal cells
 aqa-3.1.2-8.p	3.1.2-8	.rel #part @glycogen @a14	Glycogen has 1,4 glycosidic bonds
 aqa-3.1.2-8.q	3.1.2-8	.rel #part @glycogen @a16	Glycogen has 1,6 glycosidic bonds
 aqa-3.1.2-8.r	3.1.2-8	.less @amylopectin @glycogen @branching	Glycogen is more branched than amylopectin

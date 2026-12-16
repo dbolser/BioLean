@@ -1016,6 +1016,9 @@
 "BLN:PMID-16541076": [
 "lean"
 ],
+"BLN:VNTR": [
+"lean"
+],
 "BLN:X": [
 "lean"
 ],
@@ -2214,6 +2217,9 @@
 "lean"
 ],
 "BLN:codominant": [
+"lean"
+],
+"BLN:codon_aa_lookup": [
 "lean"
 ],
 "BLN:codon_sequence": [
@@ -4778,6 +4784,9 @@
 "BLN:mitochondrion_number": [
 "lean"
 ],
+"BLN:mitotic_decondensation": [
+"lean"
+],
 "BLN:mixed_micelle": [
 "lean"
 ],
@@ -4962,6 +4971,9 @@
 "lean"
 ],
 "BLN:natural_selection": [
+"lean"
+],
+"BLN:near_every_cell": [
 "lean"
 ],
 "BLN:near_optimum": [
@@ -6635,6 +6647,9 @@
 "BLN:solute_speed": [
 "lean"
 ],
+"BLN:somatic_cell": [
+"lean"
+],
 "BLN:somatic_gene_therapy": [
 "lean"
 ],
@@ -7374,6 +7389,9 @@
 "lean"
 ],
 "BLN:unreliable-publication": [
+"lean"
+],
+"BLN:unreturned_tissue_fluid": [
 "lean"
 ],
 "BLN:unsaturated_chain": [
@@ -9804,6 +9822,9 @@
 "lean"
 ],
 "CL:0000501": [
+"lean"
+],
+"CL:0000517": [
 "lean"
 ],
 "CL:0000518": [
@@ -13288,6 +13309,12 @@
 "GO:0001788": [
 "lean"
 ],
+"GO:0001811": [
+"lean"
+],
+"GO:0001814": [
+"lean"
+],
 "GO:0001815": [
 "lean"
 ],
@@ -13336,10 +13363,19 @@
 "GO:0001891": [
 "lean"
 ],
+"GO:0001894": [
+"lean"
+],
 "GO:0001905": [
 "lean"
 ],
 "GO:0001909": [
+"lean"
+],
+"GO:0001910": [
+"lean"
+],
+"GO:0001912": [
 "lean"
 ],
 "GO:0001913": [
@@ -13426,6 +13462,9 @@
 "GO:0002188": [
 "lean"
 ],
+"GO:0002208": [
+"lean"
+],
 "GO:0002215": [
 "lean"
 ],
@@ -13510,6 +13549,9 @@
 "GO:0002291": [
 "lean"
 ],
+"GO:0002295": [
+"lean"
+],
 "GO:0002296": [
 "lean"
 ],
@@ -13523,6 +13565,12 @@
 "lean"
 ],
 "GO:0002312": [
+"lean"
+],
+"GO:0002313": [
+"lean"
+],
+"GO:0002316": [
 "lean"
 ],
 "GO:0002322": [
@@ -13541,6 +13589,9 @@
 "lean"
 ],
 "GO:0002331": [
+"lean"
+],
+"GO:0002336": [
 "lean"
 ],
 "GO:0002339": [
@@ -13564,6 +13615,9 @@
 "GO:0002360": [
 "lean"
 ],
+"GO:0002362": [
+"lean"
+],
 "GO:0002366": [
 "lean"
 ],
@@ -13576,6 +13630,9 @@
 ],
 "GO:0002377": [
 "claims",
+"lean"
+],
+"GO:0002383": [
 "lean"
 ],
 "GO:0002384": [
@@ -13605,6 +13662,9 @@
 "GO:0002419": [
 "lean"
 ],
+"GO:0002420": [
+"lean"
+],
 "GO:0002429": [
 "lean"
 ],
@@ -13621,6 +13681,9 @@
 "lean"
 ],
 "GO:0002435": [
+"lean"
+],
+"GO:0002436": [
 "lean"
 ],
 "GO:0002437": [
@@ -13654,6 +13717,12 @@
 "lean"
 ],
 "GO:0002461": [
+"lean"
+],
+"GO:0002465": [
+"lean"
+],
+"GO:0002467": [
 "lean"
 ],
 "GO:0002468": [
@@ -13710,6 +13779,9 @@
 "GO:0002509": [
 "lean"
 ],
+"GO:0002513": [
+"lean"
+],
 "GO:0002515": [
 "lean"
 ],
@@ -13723,6 +13795,9 @@
 "lean"
 ],
 "GO:0002521": [
+"lean"
+],
+"GO:0002522": [
 "lean"
 ],
 "GO:0002523": [
@@ -13780,6 +13855,9 @@
 "lean"
 ],
 "GO:0002605": [
+"lean"
+],
+"GO:0002622": [
 "lean"
 ],
 "GO:0002625": [
@@ -13842,6 +13920,9 @@
 "GO:0002690": [
 "lean"
 ],
+"GO:0002691": [
+"lean"
+],
 "GO:0002693": [
 "lean"
 ],
@@ -13849,6 +13930,9 @@
 "lean"
 ],
 "GO:0002710": [
+"lean"
+],
+"GO:0002711": [
 "lean"
 ],
 "GO:0002715": [
@@ -13864,6 +13948,9 @@
 "lean"
 ],
 "GO:0002720": [
+"lean"
+],
+"GO:0002721": [
 "lean"
 ],
 "GO:0002724": [
@@ -13900,6 +13987,9 @@
 "lean"
 ],
 "GO:0002757": [
+"lean"
+],
+"GO:0002758": [
 "lean"
 ],
 "GO:0002759": [
@@ -13995,10 +14085,16 @@
 "GO:0002906": [
 "lean"
 ],
+"GO:0002920": [
+"lean"
+],
 "GO:0002921": [
 "lean"
 ],
 "GO:0002922": [
+"lean"
+],
+"GO:0002924": [
 "lean"
 ],
 "GO:0002931": [
@@ -15783,9 +15879,6 @@
 "claims",
 "lean"
 ],
-"GO:0007083": [
-"lean"
-],
 "GO:0007084": [
 "claims",
 "lean"
@@ -15995,6 +16088,9 @@
 "lean"
 ],
 "GO:0007520": [
+"lean"
+],
+"GO:0007566": [
 "lean"
 ],
 "GO:0007568": [
@@ -16822,6 +16918,9 @@
 "GO:0010891": [
 "lean"
 ],
+"GO:0010933": [
+"lean"
+],
 "GO:0010936": [
 "lean"
 ],
@@ -17522,6 +17621,9 @@
 "GO:0019815": [
 "lean"
 ],
+"GO:0019827": [
+"lean"
+],
 "GO:0019835": [
 "claims",
 "lean"
@@ -17539,6 +17641,9 @@
 "lean"
 ],
 "GO:0019882": [
+"lean"
+],
+"GO:0019883": [
 "lean"
 ],
 "GO:0019884": [
@@ -18027,6 +18132,9 @@
 "lean"
 ],
 "GO:0030886": [
+"lean"
+],
+"GO:0030887": [
 "lean"
 ],
 "GO:0030888": [
@@ -18743,19 +18851,31 @@
 "GO:0033007": [
 "lean"
 ],
+"GO:0033025": [
+"lean"
+],
 "GO:0033031": [
 "lean"
 ],
 "GO:0033044": [
 "lean"
 ],
+"GO:0033077": [
+"lean"
+],
 "GO:0033079": [
+"lean"
+],
+"GO:0033081": [
 "lean"
 ],
 "GO:0033085": [
 "lean"
 ],
 "GO:0033088": [
+"lean"
+],
+"GO:0033089": [
 "lean"
 ],
 "GO:0033093": [
@@ -19271,6 +19391,9 @@
 "GO:0035666": [
 "lean"
 ],
+"GO:0035667": [
+"lean"
+],
 "GO:0035669": [
 "lean"
 ],
@@ -19686,6 +19809,9 @@
 "GO:0042056": [
 "lean"
 ],
+"GO:0042060": [
+"lean"
+],
 "GO:0042088": [
 "lean"
 ],
@@ -19941,6 +20067,9 @@
 "GO:0042826": [
 "lean"
 ],
+"GO:0042832": [
+"lean"
+],
 "GO:0042953": [
 "lean"
 ],
@@ -20164,6 +20293,9 @@
 "lean"
 ],
 "GO:0043372": [
+"lean"
+],
+"GO:0043374": [
 "lean"
 ],
 "GO:0043378": [
@@ -20626,6 +20758,9 @@
 "GO:0045630": [
 "lean"
 ],
+"GO:0045637": [
+"lean"
+],
 "GO:0045638": [
 "lean"
 ],
@@ -20868,6 +21003,9 @@
 "lean"
 ],
 "GO:0046638": [
+"lean"
+],
+"GO:0046641": [
 "lean"
 ],
 "GO:0046649": [
@@ -21284,6 +21422,9 @@
 "GO:0050901": [
 "lean"
 ],
+"GO:0050902": [
+"lean"
+],
 "GO:0050904": [
 "lean"
 ],
@@ -21377,6 +21518,9 @@
 ],
 "GO:0051228": [
 "claims",
+"lean"
+],
+"GO:0051249": [
 "lean"
 ],
 "GO:0051251": [
@@ -21710,6 +21854,9 @@
 "lean"
 ],
 "GO:0060261": [
+"lean"
+],
+"GO:0060264": [
 "lean"
 ],
 "GO:0060265": [
@@ -22136,6 +22283,9 @@
 "GO:0070382": [
 "lean"
 ],
+"GO:0070424": [
+"lean"
+],
 "GO:0070427": [
 "lean"
 ],
@@ -22263,6 +22413,9 @@
 "lean"
 ],
 "GO:0070947": [
+"lean"
+],
+"GO:0070948": [
 "lean"
 ],
 "GO:0070972": [
@@ -22585,6 +22738,9 @@
 "GO:0072538": [
 "lean"
 ],
+"GO:0072539": [
+"lean"
+],
 "GO:0072540": [
 "lean"
 ],
@@ -22607,6 +22763,9 @@
 "lean"
 ],
 "GO:0072673": [
+"lean"
+],
+"GO:0072675": [
 "lean"
 ],
 "GO:0072676": [
@@ -22730,6 +22889,9 @@
 "lean"
 ],
 "GO:0090238": [
+"lean"
+],
+"GO:0090264": [
 "lean"
 ],
 "GO:0090265": [
@@ -23929,6 +24091,9 @@
 "GO:1902042": [
 "lean"
 ],
+"GO:1902107": [
+"lean"
+],
 "GO:1902176": [
 "lean"
 ],
@@ -24176,6 +24341,9 @@
 "GO:1903944": [
 "lean"
 ],
+"GO:1903978": [
+"lean"
+],
 "GO:1903979": [
 "lean"
 ],
@@ -24209,7 +24377,13 @@
 "GO:1904115": [
 "lean"
 ],
+"GO:1904139": [
+"lean"
+],
 "GO:1904141": [
+"lean"
+],
+"GO:1904155": [
 "lean"
 ],
 "GO:1904262": [
@@ -24264,6 +24438,9 @@
 "lean"
 ],
 "GO:1904680": [
+"lean"
+],
+"GO:1904692": [
 "lean"
 ],
 "GO:1904706": [
@@ -24375,6 +24552,9 @@
 "lean"
 ],
 "GO:1905564": [
+"lean"
+],
+"GO:1905603": [
 "lean"
 ],
 "GO:1905606": [
@@ -24556,6 +24736,9 @@
 "GO:2000318": [
 "lean"
 ],
+"GO:2000319": [
+"lean"
+],
 "GO:2000320": [
 "lean"
 ],
@@ -24656,6 +24839,9 @@
 "lean"
 ],
 "GO:2000518": [
+"lean"
+],
+"GO:2000521": [
 "lean"
 ],
 "GO:2000524": [
@@ -24832,13 +25018,22 @@
 "HGNC:1052": [
 "lean"
 ],
+"HGNC:10524": [
+"lean"
+],
 "HGNC:10541": [
+"lean"
+],
+"HGNC:1057": [
 "lean"
 ],
 "HGNC:1060": [
 "lean"
 ],
 "HGNC:10618": [
+"lean"
+],
+"HGNC:10620": [
 "lean"
 ],
 "HGNC:10630": [
@@ -24872,6 +25067,9 @@
 "lean"
 ],
 "HGNC:10875": [
+"lean"
+],
+"HGNC:10877": [
 "lean"
 ],
 "HGNC:10909": [
@@ -24920,6 +25118,9 @@
 "lean"
 ],
 "HGNC:11503": [
+"lean"
+],
+"HGNC:1158": [
 "lean"
 ],
 "HGNC:11584": [
@@ -24982,6 +25183,9 @@
 "HGNC:11925": [
 "lean"
 ],
+"HGNC:11931": [
+"lean"
+],
 "HGNC:11934": [
 "lean"
 ],
@@ -25034,6 +25238,9 @@
 "lean"
 ],
 "HGNC:1245": [
+"lean"
+],
+"HGNC:12462": [
 "lean"
 ],
 "HGNC:12513": [
@@ -25168,6 +25375,9 @@
 "HGNC:1464": [
 "lean"
 ],
+"HGNC:14687": [
+"lean"
+],
 "HGNC:1477": [
 "lean"
 ],
@@ -25187,6 +25397,9 @@
 "lean"
 ],
 "HGNC:15514": [
+"lean"
+],
+"HGNC:15669": [
 "lean"
 ],
 "HGNC:15876": [
@@ -25315,6 +25528,9 @@
 "HGNC:1690": [
 "lean"
 ],
+"HGNC:16903": [
+"lean"
+],
 "HGNC:16916": [
 "lean"
 ],
@@ -25328,6 +25544,9 @@
 "lean"
 ],
 "HGNC:16953": [
+"lean"
+],
+"HGNC:16961": [
 "lean"
 ],
 "HGNC:1697": [
@@ -25370,6 +25589,9 @@
 "lean"
 ],
 "HGNC:17362": [
+"lean"
+],
+"HGNC:17438": [
 "lean"
 ],
 "HGNC:17635": [
@@ -25415,6 +25637,9 @@
 "lean"
 ],
 "HGNC:18504": [
+"lean"
+],
+"HGNC:18549": [
 "lean"
 ],
 "HGNC:18590": [
@@ -25499,6 +25724,9 @@
 "lean"
 ],
 "HGNC:2095": [
+"lean"
+],
+"HGNC:2097": [
 "lean"
 ],
 "HGNC:21041": [
@@ -25594,6 +25822,9 @@
 "HGNC:25052": [
 "lean"
 ],
+"HGNC:25132": [
+"lean"
+],
 "HGNC:2518": [
 "lean"
 ],
@@ -25606,6 +25837,9 @@
 "HGNC:2535": [
 "lean"
 ],
+"HGNC:25357": [
+"lean"
+],
 "HGNC:2545": [
 "lean"
 ],
@@ -25613,6 +25847,9 @@
 "lean"
 ],
 "HGNC:25471": [
+"lean"
+],
+"HGNC:2558": [
 "lean"
 ],
 "HGNC:2561": [
@@ -25672,10 +25909,16 @@
 "HGNC:29331": [
 "lean"
 ],
+"HGNC:29532": [
+"lean"
+],
 "HGNC:2959": [
 "lean"
 ],
 "HGNC:29602": [
+"lean"
+],
+"HGNC:29605": [
 "lean"
 ],
 "HGNC:2983": [
@@ -25948,7 +26191,13 @@
 "HGNC:5394": [
 "lean"
 ],
+"HGNC:5433": [
+"lean"
+],
 "HGNC:5438": [
+"lean"
+],
+"HGNC:5440": [
 "lean"
 ],
 "HGNC:5465": [
@@ -26122,6 +26371,9 @@
 "HGNC:6378": [
 "lean"
 ],
+"HGNC:6380": [
+"lean"
+],
 "HGNC:6407": [
 "lean"
 ],
@@ -26221,6 +26473,9 @@
 "HGNC:7316": [
 "lean"
 ],
+"HGNC:7406": [
+"lean"
+],
 "HGNC:7464": [
 "lean"
 ],
@@ -26230,10 +26485,16 @@
 "HGNC:7656": [
 "lean"
 ],
+"HGNC:7661": [
+"lean"
+],
 "HGNC:7717": [
 "lean"
 ],
 "HGNC:7797": [
+"lean"
+],
+"HGNC:7799": [
 "lean"
 ],
 "HGNC:78": [
@@ -26291,6 +26552,9 @@
 "lean"
 ],
 "HGNC:905": [
+"lean"
+],
+"HGNC:9064": [
 "lean"
 ],
 "HGNC:9066": [
@@ -26369,6 +26633,9 @@
 "lean"
 ],
 "HGNC:990": [
+"lean"
+],
+"HGNC:994": [
 "lean"
 ],
 "HGNC:9954": [
@@ -26990,6 +27257,9 @@
 "HP:0001639": [
 "lean"
 ],
+"HP:0001640": [
+"lean"
+],
 "HP:0001643": [
 "lean"
 ],
@@ -27065,6 +27335,9 @@
 "HP:0001876": [
 "lean"
 ],
+"HP:0001878": [
+"lean"
+],
 "HP:0001880": [
 "lean"
 ],
@@ -27075,6 +27348,9 @@
 "lean"
 ],
 "HP:0001890": [
+"lean"
+],
+"HP:0001891": [
 "lean"
 ],
 "HP:0001892": [
@@ -27279,6 +27555,9 @@
 "HP:0002140": [
 "lean"
 ],
+"HP:0002141": [
+"lean"
+],
 "HP:0002148": [
 "lean"
 ],
@@ -27289,6 +27568,9 @@
 "lean"
 ],
 "HP:0002172": [
+"lean"
+],
+"HP:0002174": [
 "lean"
 ],
 "HP:0002180": [
@@ -27332,6 +27614,9 @@
 "lean"
 ],
 "HP:0002280": [
+"lean"
+],
+"HP:0002283": [
 "lean"
 ],
 "HP:0002304": [
@@ -27409,6 +27694,9 @@
 "lean"
 ],
 "HP:0002527": [
+"lean"
+],
+"HP:0002529": [
 "lean"
 ],
 "HP:0002530": [
@@ -27810,6 +28098,9 @@
 "HP:0004349": [
 "lean"
 ],
+"HP:0004373": [
+"lean"
+],
 "HP:0004387": [
 "lean"
 ],
@@ -27920,6 +28211,9 @@
 "lean"
 ],
 "HP:0005339": [
+"lean"
+],
+"HP:0005340": [
 "lean"
 ],
 "HP:0005352": [
@@ -28164,6 +28458,9 @@
 "lean"
 ],
 "HP:0008338": [
+"lean"
+],
+"HP:0008346": [
 "lean"
 ],
 "HP:0008348": [
@@ -28453,6 +28750,9 @@
 "HP:0012379": [
 "lean"
 ],
+"HP:0012384": [
+"lean"
+],
 "HP:0012387": [
 "lean"
 ],
@@ -28463,6 +28763,9 @@
 "lean"
 ],
 "HP:0012424": [
+"lean"
+],
+"HP:0012450": [
 "lean"
 ],
 "HP:0012476": [
@@ -29119,6 +29422,9 @@
 "lean"
 ],
 "HP:0034249": [
+"lean"
+],
+"HP:0034280": [
 "lean"
 ],
 "HP:0034284": [
@@ -31808,9 +32114,6 @@
 "NCBITaxon:186826": [
 "claims"
 ],
-"NCBITaxon:1869227": [
-"lean"
-],
 "NCBITaxon:1891767": [
 "lean"
 ],
@@ -34415,6 +34718,9 @@
 "PR:000001006": [
 "lean"
 ],
+"PR:000001007": [
+"lean"
+],
 "PR:000001008": [
 "lean"
 ],
@@ -34604,6 +34910,9 @@
 "PR:000001844": [
 "lean"
 ],
+"PR:000001850": [
+"lean"
+],
 "PR:000001852": [
 "lean"
 ],
@@ -34671,6 +34980,9 @@
 "lean"
 ],
 "PR:000001935": [
+"lean"
+],
+"PR:000001937": [
 "lean"
 ],
 "PR:000001940": [
@@ -34760,6 +35072,9 @@
 "lean"
 ],
 "PR:000003271": [
+"lean"
+],
+"PR:000003450": [
 "lean"
 ],
 "PR:000003457": [
@@ -35240,6 +35555,9 @@
 "lean"
 ],
 "RNAcentral:URS0000574A2C_9606": [
+"lean"
+],
+"RNAcentral:URS00005A4DCF_9606": [
 "lean"
 ],
 "RNAcentral:URS0000605E00_9606": [
@@ -41032,6 +41350,9 @@
 "UniProtKB:A0A0N9NCU6": [
 "lean"
 ],
+"UniProtKB:A0A5B9": [
+"lean"
+],
 "UniProtKB:A0AV96": [
 "lean"
 ],
@@ -41063,6 +41384,9 @@
 "lean"
 ],
 "UniProtKB:A4D0T7": [
+"lean"
+],
+"UniProtKB:A5LHX3": [
 "lean"
 ],
 "UniProtKB:A6NGB9": [
@@ -41101,6 +41425,9 @@
 "UniProtKB:A7E2V4": [
 "lean"
 ],
+"UniProtKB:A7MCY6": [
+"lean"
+],
 "UniProtKB:A8CG34": [
 "lean"
 ],
@@ -41131,6 +41458,9 @@
 "UniProtKB:B6A8C7": [
 "lean"
 ],
+"UniProtKB:B7Z8K6": [
+"lean"
+],
 "UniProtKB:C0HMA1": [
 "lean"
 ],
@@ -41141,6 +41471,9 @@
 "lean"
 ],
 "UniProtKB:C9JR72": [
+"lean"
+],
+"UniProtKB:D3W0D1": [
 "lean"
 ],
 "UniProtKB:E7GT89": [
@@ -41159,6 +41492,9 @@
 "lean"
 ],
 "UniProtKB:J7TF92": [
+"lean"
+],
+"UniProtKB:K9M1U5": [
 "lean"
 ],
 "UniProtKB:O00115": [
@@ -41189,6 +41525,9 @@
 "lean"
 ],
 "UniProtKB:O00175": [
+"lean"
+],
+"UniProtKB:O00178": [
 "lean"
 ],
 "UniProtKB:O00182": [
@@ -41566,6 +41905,9 @@
 "UniProtKB:O15198": [
 "lean"
 ],
+"UniProtKB:O15204": [
+"lean"
+],
 "UniProtKB:O15205": [
 "lean"
 ],
@@ -41884,6 +42226,9 @@
 "UniProtKB:O60318": [
 "lean"
 ],
+"UniProtKB:O60331": [
+"lean"
+],
 "UniProtKB:O60341": [
 "lean"
 ],
@@ -41897,6 +42242,9 @@
 "lean"
 ],
 "UniProtKB:O60443-PRO_0000442786": [
+"lean"
+],
+"UniProtKB:O60449": [
 "lean"
 ],
 "UniProtKB:O60493": [
@@ -42035,6 +42383,9 @@
 "lean"
 ],
 "UniProtKB:O75197": [
+"lean"
+],
+"UniProtKB:O75326": [
 "lean"
 ],
 "UniProtKB:O75348": [
@@ -42196,6 +42547,9 @@
 "UniProtKB:O94804": [
 "lean"
 ],
+"UniProtKB:O94805": [
+"lean"
+],
 "UniProtKB:O94813": [
 "lean"
 ],
@@ -42313,6 +42667,9 @@
 "UniProtKB:O95399": [
 "lean"
 ],
+"UniProtKB:O95406": [
+"lean"
+],
 "UniProtKB:O95407": [
 "lean"
 ],
@@ -42350,6 +42707,9 @@
 "lean"
 ],
 "UniProtKB:O95670": [
+"lean"
+],
+"UniProtKB:O95696": [
 "lean"
 ],
 "UniProtKB:O95711": [
@@ -42422,6 +42782,9 @@
 "lean"
 ],
 "UniProtKB:O95971": [
+"lean"
+],
+"UniProtKB:O95976": [
 "lean"
 ],
 "UniProtKB:O95977": [
@@ -42937,6 +43300,9 @@
 "UniProtKB:P02679": [
 "lean"
 ],
+"UniProtKB:P02686": [
+"lean"
+],
 "UniProtKB:P02741": [
 "lean"
 ],
@@ -42959,6 +43325,9 @@
 "lean"
 ],
 "UniProtKB:P02751": [
+"lean"
+],
+"UniProtKB:P02760": [
 "lean"
 ],
 "UniProtKB:P02763": [
@@ -43055,6 +43424,12 @@
 "lean"
 ],
 "UniProtKB:P03973": [
+"lean"
+],
+"UniProtKB:P03979": [
+"lean"
+],
+"UniProtKB:P03986": [
 "lean"
 ],
 "UniProtKB:P04003": [
@@ -43225,6 +43600,9 @@
 "UniProtKB:P04949": [
 "lean"
 ],
+"UniProtKB:P05000": [
+"lean"
+],
 "UniProtKB:P05013": [
 "lean"
 ],
@@ -43298,6 +43676,9 @@
 "lean"
 ],
 "UniProtKB:P05231": [
+"lean"
+],
+"UniProtKB:P05305": [
 "lean"
 ],
 "UniProtKB:P05362": [
@@ -43651,6 +44032,9 @@
 "UniProtKB:P09038": [
 "lean"
 ],
+"UniProtKB:P09086": [
+"lean"
+],
 "UniProtKB:P09110": [
 "lean"
 ],
@@ -43787,6 +44171,9 @@
 "lean"
 ],
 "UniProtKB:P0C7T4": [
+"lean"
+],
+"UniProtKB:P0CF51": [
 "lean"
 ],
 "UniProtKB:P0CF74": [
@@ -44024,6 +44411,9 @@
 "lean"
 ],
 "UniProtKB:P10620": [
+"lean"
+],
+"UniProtKB:P10636": [
 "lean"
 ],
 "UniProtKB:P10636-8": [
@@ -44266,6 +44656,9 @@
 "UniProtKB:P13639": [
 "lean"
 ],
+"UniProtKB:P13640": [
+"lean"
+],
 "UniProtKB:P13671": [
 "lean"
 ],
@@ -44458,10 +44851,16 @@
 "UniProtKB:P15531": [
 "lean"
 ],
+"UniProtKB:P15538": [
+"lean"
+],
 "UniProtKB:P15586": [
 "lean"
 ],
 "UniProtKB:P15692": [
+"lean"
+],
+"UniProtKB:P15812": [
 "lean"
 ],
 "UniProtKB:P15813": [
@@ -44569,6 +44968,9 @@
 "UniProtKB:P17020": [
 "lean"
 ],
+"UniProtKB:P17036": [
+"lean"
+],
 "UniProtKB:P17066": [
 "lean"
 ],
@@ -44612,6 +45014,9 @@
 "lean"
 ],
 "UniProtKB:P17655": [
+"lean"
+],
+"UniProtKB:P17676": [
 "lean"
 ],
 "UniProtKB:P17693": [
@@ -45031,10 +45436,16 @@
 "UniProtKB:P22392": [
 "lean"
 ],
+"UniProtKB:P22557": [
+"lean"
+],
 "UniProtKB:P22612": [
 "lean"
 ],
 "UniProtKB:P22626": [
+"lean"
+],
+"UniProtKB:P22670": [
 "lean"
 ],
 "UniProtKB:P22681": [
@@ -45152,6 +45563,9 @@
 "lean"
 ],
 "UniProtKB:P24844": [
+"lean"
+],
+"UniProtKB:P24855": [
 "lean"
 ],
 "UniProtKB:P24928": [
@@ -45523,6 +45937,9 @@
 "UniProtKB:P30519": [
 "lean"
 ],
+"UniProtKB:P30520": [
+"lean"
+],
 "UniProtKB:P30530": [
 "lean"
 ],
@@ -45608,6 +46025,9 @@
 "lean"
 ],
 "UniProtKB:P31994": [
+"lean"
+],
+"UniProtKB:P31995": [
 "lean"
 ],
 "UniProtKB:P31997": [
@@ -45872,6 +46292,9 @@
 "lean"
 ],
 "UniProtKB:P36897": [
+"lean"
+],
+"UniProtKB:P36915": [
 "lean"
 ],
 "UniProtKB:P36941": [
@@ -46241,6 +46664,9 @@
 "lean"
 ],
 "UniProtKB:P46527": [
+"lean"
+],
+"UniProtKB:P46531": [
 "lean"
 ],
 "UniProtKB:P46587": [
@@ -46621,6 +47047,9 @@
 "UniProtKB:P51685": [
 "lean"
 ],
+"UniProtKB:P51686": [
+"lean"
+],
 "UniProtKB:P51692": [
 "lean"
 ],
@@ -46819,6 +47248,15 @@
 "UniProtKB:P55017-3": [
 "lean"
 ],
+"UniProtKB:P55036": [
+"lean"
+],
+"UniProtKB:P55040": [
+"lean"
+],
+"UniProtKB:P55055": [
+"lean"
+],
 "UniProtKB:P55061": [
 "lean"
 ],
@@ -46843,6 +47281,9 @@
 "UniProtKB:P55199": [
 "lean"
 ],
+"UniProtKB:P55201": [
+"lean"
+],
 "UniProtKB:P55210": [
 "lean"
 ],
@@ -46864,6 +47305,9 @@
 "UniProtKB:P55735": [
 "lean"
 ],
+"UniProtKB:P55773": [
+"lean"
+],
 "UniProtKB:P55774": [
 "lean"
 ],
@@ -46877,6 +47321,9 @@
 "lean"
 ],
 "UniProtKB:P55957-4": [
+"lean"
+],
+"UniProtKB:P56202": [
 "lean"
 ],
 "UniProtKB:P56282": [
@@ -46946,6 +47393,9 @@
 "lean"
 ],
 "UniProtKB:P59666": [
+"lean"
+],
+"UniProtKB:P59826": [
 "lean"
 ],
 "UniProtKB:P59827": [
@@ -47383,6 +47833,9 @@
 "UniProtKB:P78344": [
 "lean"
 ],
+"UniProtKB:P78362": [
+"lean"
+],
 "UniProtKB:P78371": [
 "lean"
 ],
@@ -47542,6 +47995,9 @@
 "UniProtKB:Q01113": [
 "lean"
 ],
+"UniProtKB:Q01151": [
+"lean"
+],
 "UniProtKB:Q01196": [
 "lean"
 ],
@@ -47587,6 +48043,9 @@
 "UniProtKB:Q01638-2": [
 "lean"
 ],
+"UniProtKB:Q01650": [
+"lean"
+],
 "UniProtKB:Q01718": [
 "lean"
 ],
@@ -47605,10 +48064,16 @@
 "UniProtKB:Q01970": [
 "lean"
 ],
+"UniProtKB:Q02040": [
+"lean"
+],
 "UniProtKB:Q02078": [
 "lean"
 ],
 "UniProtKB:Q02080": [
+"lean"
+],
+"UniProtKB:Q02086": [
 "lean"
 ],
 "UniProtKB:Q02156": [
@@ -47719,6 +48184,9 @@
 "UniProtKB:Q04864": [
 "lean"
 ],
+"UniProtKB:Q04900": [
+"lean"
+],
 "UniProtKB:Q05086": [
 "lean"
 ],
@@ -47806,6 +48274,9 @@
 "UniProtKB:Q07352": [
 "lean"
 ],
+"UniProtKB:Q07444": [
+"lean"
+],
 "UniProtKB:Q07666": [
 "lean"
 ],
@@ -47837,6 +48308,9 @@
 "lean"
 ],
 "UniProtKB:Q08050": [
+"lean"
+],
+"UniProtKB:Q08116": [
 "lean"
 ],
 "UniProtKB:Q08209": [
@@ -47929,6 +48403,9 @@
 "UniProtKB:Q12846": [
 "lean"
 ],
+"UniProtKB:Q12851": [
+"lean"
+],
 "UniProtKB:Q12888": [
 "lean"
 ],
@@ -47984,6 +48461,9 @@
 "lean"
 ],
 "UniProtKB:Q13049": [
+"lean"
+],
+"UniProtKB:Q13075": [
 "lean"
 ],
 "UniProtKB:Q13077": [
@@ -48253,6 +48733,9 @@
 "UniProtKB:Q13568": [
 "lean"
 ],
+"UniProtKB:Q13571": [
+"lean"
+],
 "UniProtKB:Q13576": [
 "lean"
 ],
@@ -48308,6 +48791,9 @@
 "lean"
 ],
 "UniProtKB:Q13769": [
+"lean"
+],
+"UniProtKB:Q13772": [
 "lean"
 ],
 "UniProtKB:Q13813": [
@@ -48757,6 +49243,9 @@
 "UniProtKB:Q15691": [
 "lean"
 ],
+"UniProtKB:Q15722": [
+"lean"
+],
 "UniProtKB:Q15726-PRO_0000021548": [
 "lean"
 ],
@@ -48859,6 +49348,9 @@
 "UniProtKB:Q16566": [
 "lean"
 ],
+"UniProtKB:Q16568": [
+"lean"
+],
 "UniProtKB:Q16576": [
 "lean"
 ],
@@ -48887,6 +49379,9 @@
 "lean"
 ],
 "UniProtKB:Q16644": [
+"lean"
+],
+"UniProtKB:Q16649": [
 "lean"
 ],
 "UniProtKB:Q16654": [
@@ -49061,6 +49556,9 @@
 "lean"
 ],
 "UniProtKB:Q4G0M1": [
+"lean"
+],
+"UniProtKB:Q4G0T1": [
 "lean"
 ],
 "UniProtKB:Q4JDL3": [
@@ -49363,6 +49861,9 @@
 "UniProtKB:Q68CP4": [
 "lean"
 ],
+"UniProtKB:Q68CP9": [
+"lean"
+],
 "UniProtKB:Q68D85": [
 "lean"
 ],
@@ -49547,6 +50048,9 @@
 "lean"
 ],
 "UniProtKB:Q6UUV7": [
+"lean"
+],
+"UniProtKB:Q6UVW9": [
 "lean"
 ],
 "UniProtKB:Q6UW15": [
@@ -49879,6 +50383,9 @@
 "UniProtKB:Q86U44": [
 "lean"
 ],
+"UniProtKB:Q86U86": [
+"lean"
+],
 "UniProtKB:Q86UK7": [
 "lean"
 ],
@@ -49915,10 +50422,16 @@
 "UniProtKB:Q86WC4": [
 "lean"
 ],
+"UniProtKB:Q86WI1": [
+"lean"
+],
 "UniProtKB:Q86WI3": [
 "lean"
 ],
 "UniProtKB:Q86WJ1-5": [
+"lean"
+],
+"UniProtKB:Q86WN2": [
 "lean"
 ],
 "UniProtKB:Q86WT6": [
@@ -50083,6 +50596,9 @@
 "UniProtKB:Q8IX19": [
 "lean"
 ],
+"UniProtKB:Q8IXA5": [
+"lean"
+],
 "UniProtKB:Q8IXH7": [
 "lean"
 ],
@@ -50185,6 +50701,9 @@
 "UniProtKB:Q8N138": [
 "lean"
 ],
+"UniProtKB:Q8N142": [
+"lean"
+],
 "UniProtKB:Q8N149": [
 "lean"
 ],
@@ -50198,6 +50717,9 @@
 "lean"
 ],
 "UniProtKB:Q8N257": [
+"lean"
+],
+"UniProtKB:Q8N2E6": [
 "lean"
 ],
 "UniProtKB:Q8N2G8": [
@@ -50359,6 +50881,9 @@
 "UniProtKB:Q8NC69": [
 "lean"
 ],
+"UniProtKB:Q8NCG5": [
+"lean"
+],
 "UniProtKB:Q8NCN4": [
 "lean"
 ],
@@ -50369,6 +50894,9 @@
 "lean"
 ],
 "UniProtKB:Q8ND25": [
+"lean"
+],
+"UniProtKB:Q8ND90": [
 "lean"
 ],
 "UniProtKB:Q8NDB2": [
@@ -50572,6 +51100,9 @@
 "UniProtKB:Q8TCT8": [
 "lean"
 ],
+"UniProtKB:Q8TCU6": [
+"lean"
+],
 "UniProtKB:Q8TD07": [
 "lean"
 ],
@@ -50638,6 +51169,9 @@
 "UniProtKB:Q8TEM1": [
 "lean"
 ],
+"UniProtKB:Q8TEV9": [
+"lean"
+],
 "UniProtKB:Q8TEX9": [
 "lean"
 ],
@@ -50678,6 +51212,9 @@
 "lean"
 ],
 "UniProtKB:Q8WTX9": [
+"lean"
+],
+"UniProtKB:Q8WUB8": [
 "lean"
 ],
 "UniProtKB:Q8WUD6": [
@@ -50797,6 +51334,12 @@
 "UniProtKB:Q8WYA6": [
 "lean"
 ],
+"UniProtKB:Q8WYB5": [
+"lean"
+],
+"UniProtKB:Q8WYH8": [
+"lean"
+],
 "UniProtKB:Q8WYN0": [
 "lean"
 ],
@@ -50866,6 +51409,9 @@
 "UniProtKB:Q92583": [
 "lean"
 ],
+"UniProtKB:Q92598": [
+"lean"
+],
 "UniProtKB:Q92608": [
 "lean"
 ],
@@ -50879,6 +51425,9 @@
 "lean"
 ],
 "UniProtKB:Q92621": [
+"lean"
+],
+"UniProtKB:Q92626": [
 "lean"
 ],
 "UniProtKB:Q92630": [
@@ -50926,6 +51475,9 @@
 "UniProtKB:Q92793": [
 "lean"
 ],
+"UniProtKB:Q92794": [
+"lean"
+],
 "UniProtKB:Q92804": [
 "lean"
 ],
@@ -50957,6 +51509,9 @@
 "lean"
 ],
 "UniProtKB:Q92851": [
+"lean"
+],
+"UniProtKB:Q92854": [
 "lean"
 ],
 "UniProtKB:Q92878": [
@@ -51427,6 +51982,9 @@
 "UniProtKB:Q96L50": [
 "lean"
 ],
+"UniProtKB:Q96L92": [
+"lean"
+],
 "UniProtKB:Q96LA6": [
 "lean"
 ],
@@ -51562,6 +52120,9 @@
 "UniProtKB:Q96QP1": [
 "lean"
 ],
+"UniProtKB:Q96QR8": [
+"lean"
+],
 "UniProtKB:Q96QV6": [
 "lean"
 ],
@@ -51610,6 +52171,9 @@
 "UniProtKB:Q96S82": [
 "lean"
 ],
+"UniProtKB:Q96SB4": [
+"lean"
+],
 "UniProtKB:Q96SB8": [
 "lean"
 ],
@@ -51638,6 +52202,9 @@
 "lean"
 ],
 "UniProtKB:Q99062": [
+"lean"
+],
+"UniProtKB:Q99081": [
 "lean"
 ],
 "UniProtKB:Q99102": [
@@ -51691,7 +52258,13 @@
 "UniProtKB:Q99570": [
 "lean"
 ],
+"UniProtKB:Q99571": [
+"lean"
+],
 "UniProtKB:Q99572": [
+"lean"
+],
+"UniProtKB:Q99584": [
 "lean"
 ],
 "UniProtKB:Q99594": [
@@ -51701,6 +52274,9 @@
 "lean"
 ],
 "UniProtKB:Q99608": [
+"lean"
+],
+"UniProtKB:Q99612": [
 "lean"
 ],
 "UniProtKB:Q99613": [
@@ -51797,6 +52373,9 @@
 "lean"
 ],
 "UniProtKB:Q99969": [
+"lean"
+],
+"UniProtKB:Q99985": [
 "lean"
 ],
 "UniProtKB:Q99986": [
@@ -51956,6 +52535,9 @@
 "lean"
 ],
 "UniProtKB:Q9BW27": [
+"lean"
+],
+"UniProtKB:Q9BW61": [
 "lean"
 ],
 "UniProtKB:Q9BWF2": [
@@ -52279,6 +52861,9 @@
 "UniProtKB:Q9H1Y3": [
 "lean"
 ],
+"UniProtKB:Q9H244": [
+"lean"
+],
 "UniProtKB:Q9H257": [
 "lean"
 ],
@@ -52310,6 +52895,9 @@
 "lean"
 ],
 "UniProtKB:Q9H2U1": [
+"lean"
+],
+"UniProtKB:Q9H2X3": [
 "lean"
 ],
 "UniProtKB:Q9H2X6": [
@@ -52423,6 +53011,9 @@
 "UniProtKB:Q9H6R0": [
 "lean"
 ],
+"UniProtKB:Q9H6S1": [
+"lean"
+],
 "UniProtKB:Q9H6X2": [
 "lean"
 ],
@@ -52490,6 +53081,12 @@
 "lean"
 ],
 "UniProtKB:Q9H9S3": [
+"lean"
+],
+"UniProtKB:Q9HAD4": [
+"lean"
+],
+"UniProtKB:Q9HAF1": [
 "lean"
 ],
 "UniProtKB:Q9HAI6": [
@@ -52642,6 +53239,9 @@
 "UniProtKB:Q9NPA2": [
 "lean"
 ],
+"UniProtKB:Q9NPB9": [
+"lean"
+],
 "UniProtKB:Q9NPD3": [
 "lean"
 ],
@@ -52667,6 +53267,9 @@
 "lean"
 ],
 "UniProtKB:Q9NPH9": [
+"lean"
+],
+"UniProtKB:Q9NPI1": [
 "lean"
 ],
 "UniProtKB:Q9NPI8": [
@@ -52715,6 +53318,9 @@
 "lean"
 ],
 "UniProtKB:Q9NQT5": [
+"lean"
+],
+"UniProtKB:Q9NQT8": [
 "lean"
 ],
 "UniProtKB:Q9NQW7": [
@@ -52784,6 +53390,9 @@
 "lean"
 ],
 "UniProtKB:Q9NRZ9": [
+"lean"
+],
+"UniProtKB:Q9NS75": [
 "lean"
 ],
 "UniProtKB:Q9NS87": [
@@ -52966,6 +53575,9 @@
 "UniProtKB:Q9NZC9": [
 "lean"
 ],
+"UniProtKB:Q9NZD8": [
+"lean"
+],
 "UniProtKB:Q9NZF1": [
 "lean"
 ],
@@ -53027,6 +53639,12 @@
 "lean"
 ],
 "UniProtKB:Q9P0U3": [
+"lean"
+],
+"UniProtKB:Q9P0V8": [
+"lean"
+],
+"UniProtKB:Q9P0W0": [
 "lean"
 ],
 "UniProtKB:Q9P1W8": [
@@ -53113,6 +53731,9 @@
 "UniProtKB:Q9UBP6": [
 "lean"
 ],
+"UniProtKB:Q9UBP8": [
+"lean"
+],
 "UniProtKB:Q9UBQ5": [
 "lean"
 ],
@@ -53188,6 +53809,9 @@
 "UniProtKB:Q9UGN5": [
 "lean"
 ],
+"UniProtKB:Q9UGP5": [
+"lean"
+],
 "UniProtKB:Q9UH77": [
 "lean"
 ],
@@ -53216,6 +53840,9 @@
 "lean"
 ],
 "UniProtKB:Q9UHF4": [
+"lean"
+],
+"UniProtKB:Q9UHF5": [
 "lean"
 ],
 "UniProtKB:Q9UHG2-PRO_0000259679": [
@@ -53383,6 +54010,9 @@
 "UniProtKB:Q9UKT9": [
 "lean"
 ],
+"UniProtKB:Q9UKV0": [
+"lean"
+],
 "UniProtKB:Q9UKV3": [
 "lean"
 ],
@@ -53401,6 +54031,9 @@
 "UniProtKB:Q9UKX7": [
 "lean"
 ],
+"UniProtKB:Q9UKZ4": [
+"lean"
+],
 "UniProtKB:Q9UL17": [
 "lean"
 ],
@@ -53414,6 +54047,9 @@
 "lean"
 ],
 "UniProtKB:Q9ULC8": [
+"lean"
+],
+"UniProtKB:Q9ULD4": [
 "lean"
 ],
 "UniProtKB:Q9ULE0": [
@@ -53537,6 +54173,9 @@
 "lean"
 ],
 "UniProtKB:Q9UQC2": [
+"lean"
+],
+"UniProtKB:Q9UQL6": [
 "lean"
 ],
 "UniProtKB:Q9UQM7": [
@@ -53840,6 +54479,9 @@
 "lean"
 ],
 "UniProtKB:Q9Y5Y3": [
+"lean"
+],
+"UniProtKB:Q9Y5Y4": [
 "lean"
 ],
 "UniProtKB:Q9Y5Y7": [

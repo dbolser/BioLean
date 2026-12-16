@@ -52,7 +52,6 @@ membrane	component	GO:0016020	membrane
 plant_cell_wall	component	GO:0009505	plant cell wall
 chromosome	component	GO:0005694	chromosome
 cell	cellType	CL:0000000	cells
-animal_cell	cellType	CL:0000548	Animal cells
 organisms	taxon	NCBITaxon:131567	living organisms
 translation	process	GO:0006412	synthesize proteins
 photosynthesis	process	GO:0015979	photosynthesis
@@ -833,7 +832,7 @@ pluripotent_cell	cellType	CL:0002248	pluripotent stem cell
 multipotent_cell	cellType	CL:0000048	multi fate stem cell
 unipotent_cell	cellType	CL:0000035	single fate stem cell
 ips_cell	cellType	EFO:0004905	induced pluripotent stem cell
-somatic_cell	cellType	CL:0002371	somatic cell
+somatic_cell	cellType	BLN:somatic_cell	somatic cell
 cardiomyocyte	cellType	CL:0000746	cardiac muscle cell
 any_body_cell	cellType	BLN:any_body_cell	cell of any type in the body
 potency_all	phenotype	BLN:potency_all	ability to give rise to every type of body cell
@@ -1174,7 +1173,7 @@ mitotic_spindle_assembly	process	GO:0090307	mitotic spindle assembly
 mitotic_condensation	process	GO:0007076	mitotic chromosome condensation
 mitotic_cohesion	process	GO:0007064	mitotic sister chromatid cohesion
 metaphase_alignment	process	GO:0051310	metaphase chromosome alignment
-mitotic_decondensation	process	GO:0007083	mitotic chromosome decondensation
+mitotic_decondensation	process	BLN:mitotic_decondensation	mitotic chromosome decondensation
 sister_chromatid	component	BLN:sister_chromatid	sister chromatid
 sister_chromatid_identity	phenotype	BLN:sister_chromatid_identity	genetic identity with its sister chromatid
 cell_equator	component	BLN:cell_equator	equator of the cell

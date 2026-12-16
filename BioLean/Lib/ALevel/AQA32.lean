@@ -2093,7 +2093,7 @@ def aqa_3_2_1_1_1_zb : Statement where
 def aqa_3_2_1_1_1_zc : Statement where
   id := "aqa-3.2.1.1-1.zc"
   text := "In animal cells the Golgi cisternae are piled in a stack"
-  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0005794.inCtx { cellType := e_CL_0000548 }) e_BLN_stacked_form
+  claim := .rel ⟨.ro, 53, false⟩ (e_GO_0005794.inCtx { cellType := e_CL_0000000, taxon := e_NCBITaxon_33208 }) e_BLN_stacked_form
   evidence := []
 /-- In plant cells the Golgi cisternae are piled in a stack -/
 def aqa_3_2_1_1_1_zd : Statement where
@@ -2831,13 +2831,13 @@ def aqa_3_2_2_5_u : Statement where
 def aqa_3_2_2_5_v : Statement where
   id := "aqa-3.2.2-5.v"
   text := "Chromosomes decondense in telophase"
-  claim := .rel Rel.happensDuring e_GO_0007083 e_GO_0000093
+  claim := .rel Rel.happensDuring e_BLN_mitotic_decondensation e_GO_0000093
   evidence := []
 /-- Decondensing leaves the chromatids uncoiled -/
 def aqa_3_2_2_5_w : Statement where
   id := "aqa-3.2.2-5.w"
   text := "Decondensing leaves the chromatids uncoiled"
-  claim := .effect e_GO_0007083 .pos (.phenotype e_BLN_uncoiled_state)
+  claim := .effect e_BLN_mitotic_decondensation .pos (.phenotype e_BLN_uncoiled_state)
   evidence := []
 /-- Each set of chromatids is enclosed by a nuclear envelope -/
 def aqa_3_2_2_5_x : Statement where

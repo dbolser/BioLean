@@ -36,7 +36,7 @@ def kimball_18_10_s25_3 : Statement where
 def kimball_18_11_s9_1 : Statement where
   id := "kimball-18.11-s9-1"
   text := "Antibiotics such as streptomycin block protein synthesis in bacteria."
-  claim := .effect (e_CHEBI_17076.inCtx { taxon := e_NCBITaxon_1869227 }) .neg (.process e_GO_0160307)
+  claim := .effect (e_CHEBI_17076.inCtx { taxon := e_NCBITaxon_2 }) .neg (.process e_GO_0160307)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.11%3A_Endosymbiosis sentence 9: A number of antibiotics (e.g., streptomycin) that act by blocking protein synthesis in bacteria also block protein synthesis within mitochondria and chloroplasts." }]
 /-- Antibiotics such as streptomycin block protein synthesis within mitochondria and chloroplasts. [weakening; not expressed: compound_sentence] -/
 def kimball_18_11_s9_2 : Statement where
@@ -48,7 +48,7 @@ def kimball_18_11_s9_2 : Statement where
 def kimball_18_11_s12_1 : Statement where
   id := "kimball-18.11-s12-1"
   text := "Rifampicin inhibits bacterial RNA polymerase."
-  claim := .effect (e_CHEBI_28077.inCtx { taxon := e_NCBITaxon_1869227 }) .neg (.activity e_GO_0003899)
+  claim := .effect (e_CHEBI_28077.inCtx { taxon := e_NCBITaxon_2 }) .neg (.activity e_GO_0003899)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.11%3A_Endosymbiosis sentence 12: The antibiotic rifampicin, which inhibits the RNA polymerase of bacteria, also inhibits the RNA polymerase within mitochondria." }]
 /-- Rifampicin inhibits mitochondrial RNA polymerase. -/
 def kimball_18_11_s12_2 : Statement where

@@ -142,7 +142,6 @@ def e_NCBITaxon_160 : Entity .taxon := ⟨"NCBITaxon:160", "Treponema pallidum"�
 def e_NCBITaxon_1717 : Entity .taxon := ⟨"NCBITaxon:1717", "Corynebacterium diphtheriae"⟩
 def e_NCBITaxon_1769 : Entity .taxon := ⟨"NCBITaxon:1769", "Mycobacterium leprae"⟩
 def e_NCBITaxon_1773 : Entity .taxon := ⟨"NCBITaxon:1773", "Mycobacterium tuberculosis"⟩
-def e_NCBITaxon_1869227 : Entity .taxon := ⟨"NCBITaxon:1869227", "bacterium"⟩
 def e_NCBITaxon_1891767 : Entity .taxon := ⟨"NCBITaxon:1891767", "Betapolyomavirus macacae"⟩
 def e_NCBITaxon_2093 : Entity .taxon := ⟨"NCBITaxon:2093", "Mycoplasma"⟩
 def e_NCBITaxon_210 : Entity .taxon := ⟨"NCBITaxon:210", "Helicobacter pylori"⟩

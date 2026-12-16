@@ -78,7 +78,7 @@ def kimball_17_4A_s94_1 : Statement where
 def kimball_17_4A_s116_2 : Statement where
   id := "kimball-17.4A-s116-2"
   text := "Some fungi, bacteria and protozoans cause opportunistic infections in immunodeficient people, e.g., those with AIDS. [weakening; not expressed: compound_sentence]"
-  claim := .quant .some (.effect (e_NCBITaxon_1869227.inCtx { condition := some (.organism e_MONDO_0012268) }) .pos (.disease e_MONDO_0045035))
+  claim := .quant .some (.effect (e_NCBITaxon_2.inCtx { condition := some (.organism e_MONDO_0012268) }) .pos (.disease e_MONDO_0045035))
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4A%3A_Symbiosis sentence 116: Some fungi, bacteria, and protozoans that live harmlessly in most of us can cause opportunistic infections — that is become parasitic — in immunodeficient people, e.g., those with AIDS." }]
 /-- DDT accumulates in fat tissue. [weakening; not expressed: other] -/
 def kimball_17_4B_s24_1 : Statement where

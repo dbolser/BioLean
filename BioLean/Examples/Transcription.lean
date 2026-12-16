@@ -124,7 +124,8 @@ def eight : List (Entity .taxon) := five ++ [euglena, paramecium, halobacterium]
 /-! ## Five model organisms -/
 
 /-- Cellular organisms: Bacteria and Eukaryota sampled, Archaea not, so 2/3 of 0.952 under
-bracketing, 5 of 137 known leaves under clade fraction (71 before the closure was rebuilt, G1.13s). Unsupported either way. -/
+bracketing, 5 of 136 known leaves under clade fraction (137 before G1.13v took "unclassified Bacteria" and its one
+leaf out; 71 before the closure was rebuilt, G1.13s). Unsupported either way. -/
 def cellular_b := gen cellularOrganisms .bracketing five
 def cellular_c := gen cellularOrganisms .cladeFraction five
 
@@ -132,7 +133,7 @@ theorem cellular_bracketing_value : cellular_b.opinion.belief = 40 / 63 := by de
 theorem cellular_bracketing_reaches : 3 / 5 ≤ cellular_b.opinion.belief := by
   rw [cellular_bracketing_value]; norm_num
 theorem cellular_bracketing_unsupported : cellular_b.verdict = .unsupported := by decide +kernel
-theorem cellular_clade_value : cellular_c.opinion.belief = 100 / 2877 := by decide +kernel
+theorem cellular_clade_value : cellular_c.opinion.belief = 25 / 714 := by decide +kernel
 theorem cellular_clade_unsupported : cellular_c.verdict = .unsupported := by decide +kernel
 
 /-- Eukaryota: yeast, mouse, human and Arabidopsis sit in Opisthokonta and Viridiplantae, 2 of its
@@ -176,7 +177,7 @@ def eukaryota6_c := gen eukaryota .cladeFraction euk6
 theorem cellular8_established : Established (Universal cellularOrganisms) (4 / 5) :=
   ⟨cellular8_b, by decide +kernel⟩
 theorem cellular8_bracketing_value : cellular8_b.opinion.belief = 32 / 33 := by decide +kernel
-theorem cellular8_clade_value : cellular8_c.opinion.belief = 256 / 4521 := by decide +kernel
+theorem cellular8_clade_value : cellular8_c.opinion.belief = 32 / 561 := by decide +kernel
 theorem eukaryota6_bracketing_value : eukaryota6_b.opinion.belief = 16 / 75 := by decide +kernel
 theorem eukaryota6_unsupported : eukaryota6_b.verdict = .unsupported := by decide +kernel
 theorem eukaryota6_clade_value : eukaryota6_c.opinion.belief = 16 / 275 := by decide +kernel

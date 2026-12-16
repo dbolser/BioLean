@@ -346,7 +346,7 @@ aqa-3.2.1.1-1.x	3.2.1.1-1	.quant .some (.rel #part @plant_cell @chloroplast)	Som
 aqa-3.2.1.1-1.y	3.2.1.1-1	.quant .some (.rel #part (@eukaryotic_cell.inCtx { taxon := @algae }) @chloroplast)	Some algal cells have chloroplasts
 aqa-3.2.1.1-1.za	3.2.1.1-1	.rel #part @golgi_apparatus @golgi_cisterna	The Golgi is built of cisternae
 aqa-3.2.1.1-1.zb	3.2.1.1-1	.rel #char @golgi_cisterna @flattened	Each cisterna is a flat sac
-aqa-3.2.1.1-1.zc	3.2.1.1-1	.rel #char (@golgi_apparatus.inCtx { cellType := @animal_cell }) @stacked_form	In animal cells the Golgi cisternae are piled in a stack
+aqa-3.2.1.1-1.zc	3.2.1.1-1	.rel #char (@golgi_apparatus.inCtx { cellType := @cell, taxon := @metazoa }) @stacked_form	In animal cells the Golgi cisternae are piled in a stack
 aqa-3.2.1.1-1.zd	3.2.1.1-1	.rel #char (@golgi_apparatus.inCtx { cellType := @plant_cell }) @stacked_form	In plant cells the Golgi cisternae are piled in a stack
 aqa-3.2.1.1-1.ze	3.2.1.1-1;3.2.1.1-3	.rel #cap @golgi_apparatus @protein_modification	The Golgi modifies proteins
 aqa-3.2.1.1-1.zf	3.2.1.1-1	.rel #cap @golgi_apparatus @lipid_modification	The Golgi modifies lipids
