@@ -46,7 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- RA four symptoms one paper short (G3.10e-next + G3.10i): Opus (personal), started 2026-12-16.
+- RA symptoms (G3.10i) done as PR 197 (ESR + nodule 2nd paper, symptoms 19 to 21 of 36; nodule quote hedged, under audit); landing agent auditing and merging.
 - G2.18d batch 3 reviews round done as PR 196 (cells 256 to 257, G2 44.6); landing agent merging it.
 - G3.15q Fabry 25 placed symptom links: Opus (personal), started 2026-12-16.
 - G3.12n sickle cell: 2 more joins to reach 90 percent (24 of 28 now; chest pain, abdominal pain, target cells, iron deficiency last): Opus (personal), started 2026-12-16.
