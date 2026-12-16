@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G3.10e: rheumatoid arthritis's Felty infections as symptom-to-symptom links)
+
+RA's lowest share (symptoms) rose from 36.1 to 47.2 percent (13 to 17 of 36). The 8 Felty-syndrome infections follow
+from the low neutrophil count (a joined symptom), not from a DisMech step, so each is a symptom-to-symptom link
+*neutropenia raises <infection>* chained onto the neutropenia derivation by `viaPhenotype` (as G3.13 chains Parkinson's
+signs onto a step). All-Opus search through the pending route (CLI login still expired): 4 joined (recurrent infections,
+immunodeficiency, recurrent respiratory infections, sinusitis), 2 one paper short (recurrent pneumonia, chronic otitis
+media), 2 with none (rhinitis, recurrent pharyngitis). The causal literature naming neutropenia and one specific ENT
+infection is thin; the general "neutropenia predisposes to infection" statements are abundant. The 3 unjoined symptoms
+that are a step or the disease itself (autoimmunity = step 1, the term "Rheumatoid arthritis", TNF secretion = step 2)
+need a mapping-row rule to count: question for Dan. `docs/g3-joins.md`, "G3.10e".
+
 ## 2026-12-14 (G2.18b batch 2: markers for the rest of the marker-only cells)
 
 - **Cells share 217 to 231 of 576 (37.7 to 40.1 percent; 179 to 188 without mouse). Cells now pass processes (258 of
