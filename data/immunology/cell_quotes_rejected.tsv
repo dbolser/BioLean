@@ -19,3 +19,8 @@ CL_4072015-marker	34741169	says monocyte-derived Kupffer cells have lower CLEC4F
 CL_0000043-marker	36424895	about basophils as a whole (with mast cells), not the mature basophil: a broader population, the parent basophil	Opus 5.5 (G2.18b batch 2, read of the new marker quotes)
 CL_0000043-marker	9813077	about basophils as a whole (HDC in mast cells and basophils), not the mature basophil: a broader population, the parent basophil	Opus 5.5 (G2.18b batch 2, read of the new marker quotes)
 CL_0000879-marker	37774709	LYVE1 is refused for meningeal macrophage: G2.18d pinned it on its parent border associated macrophage, so the row was taken off (D9)	Opus 5.5 (G2.18b batch 2, rebase on G2.18d)
+CL_4033087-marker	34575844	gives the CD14+ phenotype of Hofbauer cells (HBCs), its child, not of placental resident macrophages as a whole (D9)	Opus 5.5 (G2.18d reviews round, lead read)
+CL_4033087-marker	40052994	about Hofbauer cells, its child, not placental resident macrophages as a whole (D9)	Opus 5.5 (G2.18d reviews round, lead read)
+CL_0020001-function	15344594	a hedged hypothesis (a stimulus "may trigger" Vdelta1 T cells toward cytotoxicity), not a statement that they kill	Opus 5.5 (G2.18d reviews round, lead read)
+CL_0000975-marker	41068254	says short-lived plasma cells show low Mki67 against a proliferating transitional type; a comparison, not that they carry it	Opus 5.5 (G2.18d batch 2, lead read)
+CL_0011114-marker	29982419	about mature neutrophils as a whole, its parent, not the bone marrow reserve of segmented neutrophils (D9)	Opus 5.5 (G2.18d batch 2, lead read)
