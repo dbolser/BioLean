@@ -1001,7 +1001,9 @@ Any time:
   cell and CD4-positive helper T cell join (185 to 187). A sharper case of the same question: mature T cell is_a T cell,
   mature eosinophil is_a eosinophil and activated CD4-positive alpha-beta T cell is_a CD4-positive alpha-beta T cell are
   true by the name alone; no paper says them, so under (a) these 3 can never count. Recommendation: (b), and count a
-  name-entailed is_a without a quote, reported beside the share as "by name" (3 more, to 190).
+  name-entailed is_a without a quote, reported beside the share as "by name" (3 more, to 190). The same question now
+  holds 4 broad groupings (G2.18c, PR 189): immature T cell, immature alpha-beta T cell, myeloid leukocyte and
+  mononuclear phagocyte (its one quote, "a family of phagocytic mononuclear leukocytes", was rejected at landing).
 - **Is the gene checklist too wide for a mechanism model? (G3.17k)** No import fixes type 2 diabetes genes:
   Reactome, GO-CAM and IEA GO together place 3 more of the 207 unlinked genes. The cause is D12's list: 216 of 243
   genes are there by a GWAS locus alone (Open Targets guesses the gene; curated GO places 27, 12.5 percent), 27 by
