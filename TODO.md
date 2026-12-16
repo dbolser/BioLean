@@ -49,7 +49,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G1.13s (PR 177) in review: local Attack2 build passed 2026-12-14 (3,282 jobs); merged main again (board, changelog), CI rerunning; lands when green.
 - G3.13i Parkinson's unlinked symptoms: finished as PR 182 (symptoms 30 to 33 of 58), in review; lands when CI is green.
 - Landing PRs 177 and 182 (review fixes, merge main into 182): Opus (personal), started 2026-12-16 11:1x UTC.
-- G2.19 processes route study (processes now set G2; no task existed): Fable (personal), started 2026-12-16 11:1x UTC.
 - G3.10e RA Felty infection chains: Opus (personal), started 2026-12-16 11:1x UTC.
 - G3.17t Parkinson's VPS13C and GAK: Opus (personal), started 2026-12-16 11:1x UTC.
 
@@ -387,6 +386,42 @@ Days 1 to 3:
   PMID 43105717): are engineered cells the CL cell? Mature cDC's human quote says "mature CD208+ DCs" (PMID 41410751),
   not conventional DCs by name. Splenic marginal zone macrophage's PMID 3888828 is mouse by its antibody (ER-TR9), not
   by its abstract's words (`cell_function_species.tsv`).
+- **G2.19 tasks: the processes share after the route study** (`docs/g2-processes-route.md`; ranked, each about an
+  hour). Processes (258 of 662, 39.0 percent) set G2; cells are at 40.1, so G2 moves past 40.1 only when both rise.
+  Groups 1 to 9 are the doc's. Code tasks: Opus or Sol.
+  - **G2.19a Count the processes other libraries already state** (code; expected gain 32: 258 to 290, 43.8
+    percent; no decision needed). A process also counts when a statement with a paper names it in the cells
+    libraries (16 with a human or unstated-species paper, 12 a CL axiom whose cell has a definition paper, printed on
+    its own line as the cells share counts them), Reactome (4: `isProcess pathway GO` on a reaction with a paper) or
+    GO-CAM (1). The plan's wording already says "gene product or cell". The 12 mouse-context cell statements wait
+    for Dan (below). Put the count in one place that reads the generated tables, not a grep of Lean. Also land the
+    doc's split as `import_go.py --gaps` (the group table; scripts were scratch only).
+  - **G2.19b Import human annotation lines with a paper whatever the evidence code** (code; expected gain 21: to
+    311, 47.0 percent; no decision needed, the cells import takes these codes since G2.14). TAS, NAS, IC and ISS
+    lines that cite a PubMed id (not the PAINT paper 21873635): 1,092 lines on the 662 terms, 601 gene products, 32
+    missing processes before overlap. Keep the ECO code and kind; print the experimental-only share beside. The genes
+    list stays as it is (experimental by definition).
+  - **G2.19c Mouse experiments for processes** (code, about 2 hours; expected gain 89: to 400, 60.4 percent;
+    **after Dan's yes**, Blocked on Dan). MGI's experimental lines with a paper on the 662 terms (2,923 lines, 1,185
+    genes, 1,479 papers), each stated for the mouse gene product in a mouse context as G2.17 did for cells, with the
+    no-mouse share beside. Counts the 12 mouse-context cell statements too. Watch build memory: split modules as
+    `import_go.py` does.
+  - **G2.19d A broader process counts from a narrower one** (code; expected gain 85 after G2.19c, 75 without;
+    **after Dan's yes**, Blocked on Dan). Emit the derived statement in Lean (is_a inheritance and RO's
+    involved_in over part_of chain), carrying the narrower statement's evidence, and count it on its own line.
+    `import_go.py` already prints the figure for today's statements (346).
+  - **G2.19e Drop the 18 non-human terms from the processes list** (code, small; list 662 to 644, about 2 points;
+    **after Dan's yes**, Blocked on Dan). In `build_lists.py`, from go-plus `in taxon` axioms (15 arthropod terms on
+    hemocytes and the lymph gland, 2 plant resistance pathways and the plant hypersensitive response, bursa of
+    Fabricius development). Print the 662 figure beside.
+  - **G2.19f Checked quotes for processes nothing annotates** (bulk, batches of about 20; expected gain 6 to 8 per
+    hour, 55 to 75 in all; after G2.19a). 135 missing processes have no annotation line in any of 20 species
+    (central B cell anergy, tolerance induction in Peyer's patch, monocyte antigen processing and presentation).
+    Start with those whose GO logical definition names one of the 576 cells (118 of the 351 missing after G2.19b):
+    pin the pair in `cell_function_candidates.tsv`, run `cell_quotes.py candidates`; a sound quote counts the
+    process and gives the cell a function. Seed the search with the GO definition's own paper where it cites one
+    (164 do). Rule 5: Haiku with Opus recheck, as G2.17e; sample 10 first, since these terms are rarer in papers than
+    cell names. Then the 21 processes only a regulator is stated for (group 8: NK cell cytokine production).
 - **G2.18 tasks: the cells share after the route study** (`docs/g2-cells-route.md`; ranked, each about an hour).
   Cells passed processes in G2.18b batch 2 (231 of 576, 40.1 percent), so processes (39.0) now set G2; more cells
   raise G2 only once processes rise too. Groups A to G are the doc's.
@@ -865,6 +900,20 @@ Any time:
   (`--pending`), which works but is slower. Fix: `claude auth login`, or `claude setup-token` and set
   `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs.
 
+- **Processes share: three questions (G2.19, `docs/g2-processes-route.md`).** Processes (39.0 percent) set G2.
+  Two tasks that need no decision reach 311 of 662 (47.0); the rest hangs on these.
+  (1) **May mouse evidence count for a process, as D8 allows for cells?** 149 missing processes have a mouse
+  experiment with a paper and no human one. Options: (a) no; (b) only where GO's curators already carried it to the
+  human gene: 363 (54.8); (c) any mouse experiment with a paper, stated in a mouse context, no-mouse number beside:
+  400 (60.4); (d) as (c) plus rat, zebrafish and others: 410 (61.9). Recommendation: (c).
+  (2) **May a process count when a narrower process is stated** (lymphocyte homeostasis from B cell homeostasis)?
+  The same question as G3.15x for symptoms; sound in this direction by GO's own rule, unlike D10's. Options: (a)
+  no; (b) yes, as a statement Lean derives, on its own line: 85 more after (1c), to 485 (73.3); 75 without mouse.
+  Recommendation: (b). Not recommended: counting a process because a gene regulates it (17 more).
+  (3) **Drop the 18 terms GO itself limits to arthropods, plants or birds** (hemocyte differentiation, plant-type
+  hypersensitive response, bursa of Fabricius development)? List 662 to 644. Recommendation: yes.
+  With all three yes: 485 of 644 (75.3 percent) from imports; the rest needs quotes, and my estimate of the end
+  point is 84 to 87 percent, short of 90. 135 of the missing processes have no gene annotated in any species.
 - **Cells share: 90 percent of the 576 is out of reach; which list? (G2.18, `docs/g2-cells-route.md`)** Today's
   rules end near 255 cells (44 percent, estimate). Dropping the paper rule gives 208; taking markers and functions
   from any ancestor and lineage from the name gives 493 (85.6 percent), still under 519. The list is what binds: 359
@@ -1034,6 +1083,13 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-16 (G2.19 processes share route, Fable 5.2; doc only): **imports and rules can take processes from 39 to
+  about 75 percent; 90 is unlikely.** The share counts only human experimental GO lines on the exact term. Of the 404
+  missing: 32 are already stated in Lean by the cells, Reactome or GO-CAM libraries, 21 have a human line with a paper
+  under another code, 67 follow from a narrower stated process, 89 have only a mouse experiment, 10 another
+  vertebrate's, 29 are not human (fly, plant, bird), 21 have only a regulator stated, and 135 have no annotation in
+  any of 20 species. Reactome's pathways give 4, GO-CAM 1. Tasks G2.19a to f in Ready, three questions under Blocked
+  on Dan. `docs/g2-processes-route.md`.
 - 2026-12-14 pull request 181 (G3.8r RA unjoined genes, Opus 5.5): **genes 25 to 36 of 72 (34.7 to 50.0 percent); RA's lowest
   share 34.7 to 36.1, now symptoms.** Tabled why each of the 47 is short; SIGNOR has no RA pathway but its NF-kB and
   Crohn's pathways name TNFRSF1A, CD40 and IFNGR2. Hand-placed 9 genes (TNFRSF1A, CD40, NFKBIE, TNIP1 on NF-kB; IFNGR2,
