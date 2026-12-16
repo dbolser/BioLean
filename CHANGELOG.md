@@ -21,7 +21,11 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   quotes, marks and beliefs. Type 2 diabetes's two links keep their claims (both read "lowers" either way); the other
   three diseases have no links file. Gene placements (`gene_steps.tsv`) read every DisMech annotation, not the
   grounding, so they do not move. `g3.py` prints the same report, text and JSON, before and after.
-||||||| c813fce2
+- **CLNK moves from RA's step 15 to step 1 (G3.4e).** Its meaning still read step 15 as leukocyte activation, the
+  reading G3.4b retired. CLNK is an immunoreceptor adaptor for B-cell, T-cell and mast-cell receptor signalling, so it
+  now claims "raises the autoimmune response" (step 1, lymphocyte activation). Unsearched and with no sound quote
+  before, so no share moves.
+
 ## 2026-12-16 (G3.4c: a biomarker on a step's term; EOMES moved to cytokine production)
 
 - **A link from a step to a biomarker on the same term no longer reads as the step raising itself.** Three skeletons
