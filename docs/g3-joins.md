@@ -5294,6 +5294,48 @@ own words).
     uv run python scripts/diseases/skeleton_chains.py data/evidence/cystinosis_links.json \
         BioLean/Lib/Diseases/Cystinosis/Statements.lean BioLean/Lib/Diseases/Cystinosis/Chains.lean
 
+## G3.15z: cystinosis, gene and treatment
+
+**Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
+cysteamine joins (treatment 0 to 1 of 1). Steps stay 7 of 7. Registered as G3.15i (links file, `JoinEntities.lean`
+with the drug, `Cystinosis.Joins` in `lakefile.toml` and `lean_models.json`; the joins test covers cystinosis).
+
+| link | step | claim | basis |
+|---|---|---|---|
+| CTNS | 1, CTNS lysosomal cystine transporter deficiency | lowers | curated GO L-cystine transport (GO:0015811); `gene_link_steps.tsv` reads step 1 as its failure, so the sign flips |
+| cysteamine (CHEMBL602) | 2, intralysosomal cystine accumulation and lysosomal dysfunction | lowers | ChEMBL: cystine reducing agent |
+
+**Search (2026-12-16), Europe PMC down all run, so every search and fetch went through the PubMed fallback (G3.19;
+relevance order only).** Opus queries and extraction, Haiku checker (`claude` CLI), 12 papers a link beyond seeds
+(CTNS read its 5 GO seed papers and stopped), Opus recheck of every quote, then the lead's read. Cost $0.32 search,
+$0.58 recheck.
+
+| link | papers read | quotes | Haiku sound | Opus sound | kept after the lead's read |
+|---|---|---|---|---|---|
+| cysteamine | 12 | 15 | 12 | 14 | 12 quotes, 7 papers |
+| CTNS | 5 (GO seeds) | 6 | 4 | 5 | 5 quotes, 4 papers |
+
+- **Cysteamine, kept:** "cysteamine depletes lysosomes of cystine by participating in a thiol-disulphide interchange
+  reaction to produce cysteine and cysteine-cysteamine mixed disulphide" (4026796, cystinotic leucocyte fractions),
+  "administration of cysteamine, resulting in depletion of cystine that is trapped inside the lysosomes" (25114580),
+  "a striking decrease in the number of corneal crystals in the cysteamine-treated eye" (3821824, one eye treated, the
+  other the control), and 2088469, 2988568, 31177550, 35203319. Opus turned down the PQLC2 sentence of 23169667 (it
+  names neither cystine nor the lysosome).
+- **The lead turned down two Opus passes** (`joins/rejected.tsv`): 7494398 compares Cystagon with older forms of the
+  same drug, not drug with no drug; 35598215 says only "crystals", and doubts the solution's efficacy in the same breath.
+- **CTNS, kept:** "cystinosin represents a novel H(+)-driven transporter that is responsible for cystine export from
+  lysosomes" (11689434), "cystinosin exports ... cystine from lysosomes and is impaired in cystinosis" (22232659), and
+  15128704, 18337546. Opus turned down 15128704's "impaired transport is the most frequent cause of pathogenicity"
+  (names neither cystine nor the lysosome).
+- **Cautions.** No refuting quote was found, but PubMed's relevance order is not Europe PMC's most-cited order, so a
+  rerun once Europe PMC is back may read other papers. No person has checked the marks. G3.15z-a (one sentence, two
+  verdicts) and G3.15z-b (direct CTNS-to-tubule link) stay open; neither moves a share today.
+
+Rerun (cached, so free), `S=cystinosis`, `M=Cystinosis`, then the G3.15i commands from `run` on:
+
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
+        --checker-model haiku --max-papers 12 --link-workers 2 --rejected $D/rejected.tsv
+
 ## G3.15b: Rett syndrome, signed and searched
 
 **Symptoms 0 to 8 of 46 (17.4 percent), steps 0 to 9 of 10. Gene (MECP2) and treatment (trofinetide, not in the
