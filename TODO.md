@@ -48,8 +48,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G1.13s (PR 177) in review: local Attack2 build passed 2026-12-14 (3,282 jobs); merged main again (board, changelog), CI rerunning; lands when green.
 - G3.13i Parkinson's unlinked symptoms: finished as PR 182 (symptoms 30 to 33 of 58), in review; lands when CI is green.
-- G2.18d short-cell review round + batch 2: Opus (personal), started 2026-12-14 09:1x UTC.
-  STOPPED 09:40 UTC (sign-in change); partial work on branch `t3/g2-18d-cells-batch-two`, resume from there.
+- Landing PRs 177 and 182 (review fixes, merge main into 182): Opus (personal), started 2026-12-16 11:1x UTC.
+- G2.19 processes route study (processes now set G2; no task existed): Fable (personal), started 2026-12-16 11:1x UTC.
+- G3.10e RA Felty infection chains: Opus (personal), started 2026-12-16 11:1x UTC.
+- G3.17t Parkinson's VPS13C and GAK: Opus (personal), started 2026-12-16 11:1x UTC.
 
 ## Ready
 
@@ -436,7 +438,9 @@ Days 1 to 3:
     (CD69 not kept; D9 leaves few markers: CD103 is its child's, CD49a and CXCR6 its parent's), placental resident
     macrophage (CD14 quotes were about Hofbauer cells; no function quote), multinuclear osteoclast (marker kept; its
     one function quote was about osteoclasts as a whole), V1delta gamma-delta T cell, metallothionein-positive alveolar
-    macrophage and border associated macrophage (nothing kept). Next: a reviews round (`PUB_TYPE:review`,
+    macrophage and border associated macrophage (nothing kept). Partial review-round and batch 2 work (stopped
+    2026-12-14 09:40 UTC) is on branch `t3/g2-18d-cells-batch-two`; resume from there. Cells passed processes, so this
+    moves G2 only after processes rise (G2.19). Next: a reviews round (`PUB_TYPE:review`,
     `--max-papers 48`) for these 8, then batch 2.
   - **G2.18e Place or state axioms where a marker would stand** (code, small; gain 29 at once; only if Dan says
     yes). Import `part_of` and `located_in` to UBERON and the PATO state axioms on the 97 no-marker cells CL defines
