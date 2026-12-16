@@ -4598,6 +4598,76 @@ Rerun (cached, so free):
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.8f"
 
+## G3.8s: rheumatoid arthritis, the 10 genes with a moderate or one-lab mechanism
+
+**Genes 36 to 41 of 72 (50.0 to 56.9 percent). RA's lowest share moves from 50.0 percent (genes) to 52.8 percent
+(symptoms, 19 of 36); genes, treatments (26 of 33) and steps (13 of 16) are unchanged otherwise.**
+
+G3.8r's ceiling list named 10 checklist genes with a moderate or one-lab RA mechanism and no curated GO row on a step.
+Each was placed by hand on the step its protein is reported to act on, one decision row in `gene_link_decisions.tsv`
+(entities in `JoinEntities.lean`), sign on the gene's normal product (G3.8's convention):
+
+| gene | step | sign | mechanism placed on |
+|---|---|---|---|
+| TAGAP | 1 Autoimmune Response | raises | a T-cell RhoGAP reported to drive Th17 differentiation |
+| UBASH3A | 1 Autoimmune Response | lowers | STS-2 damps TCR signalling; loss gives autoimmunity |
+| CD226 | 1 Autoimmune Response | raises | DNAM-1 costimulates T and NK cells |
+| BLK | 11 B Cell and Plasma Cell Responses | raises | B-cell-receptor Src kinase |
+| PLCL2 | 11 B Cell and Plasma Cell Responses | lowers | damps B-cell-receptor signalling |
+| TNFSF15 | 2 Inflammatory Cytokine Production | raises | TL1A raises Th1/Th17 cytokine output |
+| CCL21 | 2 Inflammatory Cytokine Production | raises | CCR7 ligand; T-cell homing, ectopic lymphoid tissue |
+| NCF2 | 10 Neutrophil Extracellular Trap Formation | raises | p67phox of the NADPH oxidase NETs need (kept to NET formation; contested for RA elsewhere) |
+| LBH | 6 Synovial Hyperplasia | lowers | restrains FLS cell cycle; knockdown raises proliferation |
+| CLNK | 15 Synovial Cellular Heterogeneity | raises | SLP-76-family immunoreceptor adaptor; no RA step fits well |
+
+**Search (2026-12-16), claude-CLI route (the login works again):** the Opus searcher wrote the queries and the Opus
+extractor read up to 48 papers a link; a Haiku checker marked every quote, then an Opus recheck (`check
+--checker-model opus`) re-marked all 47 matched quotes. The lead read every Opus-sound supporting quote against the
+link's meaning before counting it. Europe PMC was mid-outage (503s) through the run, so some papers fell back to their
+abstract. The Opus recheck kept 38 of 47 sound and is the count below (Haiku had called 35 sound across the ten).
+
+| gene | step | papers | sound-support papers (Opus) | against | joins |
+|---|---|---:|---:|---:|---|
+| **TNFSF15** | 2 | 38 | 11 | 0 | yes; TL1A raises IFN-γ/IL-17/GM-CSF output across IBD, EAE, asthma, GvHD and RA (RA-specific: 40507829) |
+| **UBASH3A** | 1 | 44 | 4 | 0 | yes; Sts-2 loss worsens EAE, CIA and colitis (40707988, 41091129, 37240179, 39679790) |
+| **TAGAP** | 1 | 36 | 2 | 2 | yes, contested; 2 for Th17/EAE and RA (28462950, 39998561) vs 2 gut papers where TAGAP *restrains* Th17 (36704549, 41058702) |
+| **PLCL2** | 11 | 39 | 2 | 0 | yes; PLCL2-null B cells are hyper-proliferative (35126281, 15747061) |
+| **LBH** | 6 | 48 | 2 | 0 | yes; both quotes (42178582, 32849810) name LBH lowering FLS proliferation, both citing the one Ekwall primary |
+| BLK | 11 | 48 | 1 | 2 | no; 1 supporting paper (42336993) says BLK drives BCR activation, but 2 papers say Blk-knockout mice make *more* B-1a cells and anti-dsDNA (42183278, 34638804), the opposite sign |
+| CD226 | 1 | 37 | 1 | 0 | no; 1 paper (39945256, EAE) |
+| CCL21 | 2 | 39 | 1 | 0 | no; 1 RA paper (42840471: CCL21 raises macrophage IL-6/IL-23) |
+| NCF2 | 10 | 48 | 1 | 0 | no; 2 sound quotes but both from one paper (40696520, NCF2 knockdown lowers NETs), so 1 distinct paper |
+| CLNK | 15 | 48 | 0 | 0 | no; its one quote is a bare "positive regulator of immune response signalling", no step named causally |
+
+**Joined (5): TAGAP, UBASH3A, PLCL2, TNFSF15, LBH** — about half, as G3.8r expected. All 5 are in the covered list.
+
+**Cautions (no person has checked the marks).** TAGAP joins at the bar but is genuinely contested: the two supporting
+papers (a Stanford EAE study and an RA review) say TAGAP promotes Th17, while two gut studies say TAGAP deficiency
+*increases* Th17 and worsens colitis — a one-lab split, counted because 2 sound supporting papers meet the bar.
+LBH's two quotes are both review/secondary sentences tracing to the single Ekwall FLS study (the PADI2 caution of
+G3.8r); PLCL2's two likewise rest on one lab's knockout plus a review of it. BLK did not join only because its one
+pro-activation paper is outweighed by two Blk-knockout autoimmunity papers of the opposite sign; a person may want to
+decide whether BLK's step or sign is right (its lupus-like knockout phenotype suggests BLK may *lower*, not raise, B-cell
+autoreactivity). The meanings allow any cell type or autoimmune disease, as G3.8r's did.
+
+**Ceiling.** 41 joined. The 5 short here (BLK, CD226, CCL21, NCF2, CLNK) and CCR6, IL13, MACIR (searched and short,
+G3.8t) leave the realised ceiling near 41 of 72; the other 23 genes have no known mechanism on an RA step (G3.8r), so
+RA still cannot reach 90 percent on genes under D12's Open Targets list at 0.7.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    R=BioLean/Lib/Diseases/RheumatoidArthritis
+    IDS=G-TAGAP,G-UBASH3A,G-CD226,G-BLK,G-PLCL2,G-TNFSF15,G-CCL21,G-NCF2,G-LBH,G-CLNK
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/rejected.tsv --lean $R/JoinStatements.lean --max-papers 48 --ids $IDS --link-workers 3
+    awk -F'\t' 'NR==1 || $2 ~ /^G-(TAGAP|UBASH3A|CD226|BLK|PLCL2|TNFSF15|CCL21|NCF2|LBH|CLNK)$/' $D/marks.tsv > QUOTES
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes QUOTES --ids $IDS \
+        --out $D-opus-g3.8s --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.8s \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.8f"; scripts/dev/lake.sh build the Chains module; g3.py
+
 ## G3.12h: sickle cell disease and hemophilia A, genes and treatments
 
 **Both lowest shares leave 0 percent. Sickle cell disease: genes 0 to 1 of 1, treatments 0 to 7 of 7; lowest 0 to
