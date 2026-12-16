@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.15b Rett syndrome search: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.15z Cystinosis gene and treatment joins: Opus 5.5, started 2026-12-16 21:1x UTC.
+- G3.12u Skeletons for phenylketonuria and cerebrotendinous xanthomatosis: Opus 5.5, started 2026-12-16 21:4x UTC.
 
 ## Ready
 
@@ -718,7 +719,7 @@ Days 6 to 10:
   18 ChEMBL treatments; it is an infection, so most steps act on the parasite (G3.12c pathogen-target gap applies).
   Cystic fibrosis: 59 skeleton links (38 with seeds), CFTR gene, 11 treatments (the CFTR modulators act on CFTR itself).
   Do not overlap with any running search.
-- **G3.12s Skeletons for phenylketonuria and cerebrotendinous xanthomatosis** (code, small; from G3.12j). Both are on
+- **G3.12u Skeletons for phenylketonuria and cerebrotendinous xanthomatosis** (code, small; from G3.12j). Both are on
   the small list but have no DisMech skeleton; add them with `SMALL_ADDED` in `dismech_skeleton.py`, then register as
   G3.12j did malaria and cystic fibrosis. Phenylketonuria has a checklist already (`Phenylketonuria.yaml`, PAH).
 - **G3.12g Steps that share an entity, and loss or gain steps** (code, small; from the G3.12d review). A skeleton
