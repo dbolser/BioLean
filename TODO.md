@@ -460,7 +460,7 @@ Days 1 to 3:
     cell's name (CL_0000113-isa). The other 3 (myeloid leukocyte, immature T cell, immature alpha-beta T cell) have no definition sentence that is not entailed by the name: papers write "immature
     T cells (thymocytes)" or "immature αβ T cells developing in the thymus", never that they are T cells (12 phrases,
     up to 30 papers each). **Next step:** they and mononuclear phagocyte wait on Dan's name-entailed is_a question (G2.16f, Blocked on Dan;
-    rejected quote CL_0002420-isa). Marker round 2 (PR 193 branch `t3/g2-marker-round`): lymphocyte gained CD52 (5 quotes) but
+    rejected quote CL_0002420-isa). Marker round 2 (PR 193, merged): lymphocyte gained CD52 (5 quotes) but
     still lacks a lineage paper (no definition paper; the reviews round found no is_a quote). **Next step:** add lymphocyte to
     the G2.16f phrase search (`cell_lineage_seeds.tsv`: "lymphocytes are a type of white blood cell / mononuclear
     leukocyte"), which would count it. Still no sound marker at 48 papers: professional antigen presenting cell (CIITA,
