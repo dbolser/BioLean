@@ -1804,6 +1804,8 @@ $J --out data/alevel/judge/facts-control-haiku.tsv --pending $S/fc.json; $J --dr
 uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending $S/j.json
 uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.6 --draws 1 --out data/alevel/judge/written-3.6-opus.tsv --pending $S/o36.json
 # each --pending file: model_calls split --size 1, one subagent per call, model_calls fill, rerun until 0 calls wait
+```
+
 ## G1.13s: the is_a closure rebuilt on the pinned releases
 
 `used_curies.json` and `isa.json` dated from program 01, so 243 of the 702 non-local curies in
@@ -1833,10 +1835,10 @@ the closure and 3 are retired. 195 newly covered curies, 13 with an ontology lab
 
 | row | Haiku (3 draws) | Opus | cause |
 |---|---|---|---|
-| 3.4.2-7 | in part (F3, F4) | in part (F3, F7) | F3: the coding strand is tied to "protein_coding_primary_transcript", no longer to pre-mRNA |
+| 3.4.2-7 | in part (F3) | in part (F3, F7) | F3: the coding strand is tied to "protein_coding_primary_transcript", no longer to pre-mRNA |
 | 3.8.4.3-2 | in part (F1) | whole | F1: "minisatellite" no longer reads as VNTR |
 | 3.3.4.1-7 | in part (F2, F8) | whole | not the swap (thin to decreased thickness): close to every cell, the drained fluid |
-| 3.4.2-2 | in part (F3) | in part (F4) | a claim added, nothing removed: fresh draws |
+| 3.4.2-2 | in part (F3, F7) | in part (F4) | a claim added, nothing removed: fresh draws |
 
 The other 11 are whole for both judges. G1 98.0 to 96.7 percent (295 to 291, on top of G1.13p); facts stated on pinned rows 768 to 762.
 
@@ -1850,12 +1852,14 @@ in the kept pass, about 2.3 million subagent tokens with the discarded batched p
 
 ```bash
 S=$SCRATCH; OBO=$S/obo   # the nine pinned OBO files
+# the 15 rows judged again (comma-separated: judge.py's --rows; the selector takes them space-separated)
+ROWS="3.2.4-15,3.3.4.1-7,3.3.4.1-10,3.4.2-2,3.4.2-4,3.4.2-5,3.4.2-7,3.6.4.3-2,3.6.4.3-3,3.8.2.2-5,3.8.4.3-1,3.8.4.3-2,3.8.4.3-3,3.8.4.3-4,3.8.4.3-6"
 uv run python scripts/ontology/collect_entities.py
 uv run python scripts/ontology/import_isa.py $OBO
-uv run python scripts/coverage/select_claims.py run --model haiku --pending $S/sel.json     # then the 14 rows' --rows
-uv run python scripts/coverage/judge.py run --model haiku --board AQA --rows $ROWS --out data/alevel/judge/verdicts.tsv --pending $S/j.json
+uv run python scripts/coverage/select_claims.py run --model haiku --pending $S/sel.json     # then again with --rows ${ROWS//,/ }
+uv run python scripts/coverage/judge.py run --model haiku --board AQA --rows "$ROWS" --out data/alevel/judge/verdicts.tsv --pending $S/j.json
 for s in 3.2 3.3 3.4 3.6 3.8; do
-  uv run python scripts/coverage/judge.py run --model opus --board AQA --section $s --rows $ROWS --draws 1 --out data/alevel/judge/written-$s-opus.tsv --pending $S/o$s.json
+  uv run python scripts/coverage/judge.py run --model opus --board AQA --section $s --rows "$ROWS" --draws 1 --out data/alevel/judge/written-$s-opus.tsv --pending $S/o$s.json
 done
 # model_calls split --size 1: one subagent per call
 ```
