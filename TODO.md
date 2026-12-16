@@ -49,7 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.15b Rett syndrome search: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.15z Cystinosis gene and treatment joins: Opus 5.5, started 2026-12-16 21:1x UTC.
-- G3.12u Skeletons for phenylketonuria and cerebrotendinous xanthomatosis: Opus 5.5, started 2026-12-16 21:4x UTC.
+- G3.18a Recheck study type reaches the marks: Opus 5.5, started 2026-12-16 22:0x UTC.
 
 ## Ready
 
