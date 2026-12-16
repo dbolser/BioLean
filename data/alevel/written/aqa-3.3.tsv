@@ -477,6 +477,9 @@ aqa-3.3.4.1-7.zh	3.3.4.1-7	.rel #toend @lymph_drainage @lymphatic_vessel	It drai
 aqa-3.3.4.1-7.zi	3.3.4.1-7	.rel #derives @lymph @tissue_fluid	Lymph comes from tissue fluid
 aqa-3.3.4.1-7.zj	3.3.4.1-7	.rel #tostart @lymph_return @lymphatic_vessel	Lymph leaves the lymph vessels
 aqa-3.3.4.1-7.zk	3.3.4.1-7	.rel #toend @lymph_return @blood	Lymph rejoins the blood
+aqa-3.3.4.1-7.u1	3.3.4.1-7	.rel #char @capillary_bed @near_every_cell	A capillary bed lies close to every cell of the tissue it supplies (G1.13u)
+aqa-3.3.4.1-7.u2	3.3.4.1-7	.rel #isa @unreturned_tissue_fluid @tissue_fluid	Fluid that does not go back into the capillaries is tissue fluid
+aqa-3.3.4.1-7.u3	3.3.4.1-7	.rel #tostart @lymph_drainage @unreturned_tissue_fluid	Tissue fluid that does not return to the capillaries drains into the lymph vessels
 aqa-3.3.4.1-10.a	3.3.4.1-10	.effect @tobacco_smoking .pos (.disease @cvd)	Smoking raises cardiovascular risk
 aqa-3.3.4.1-10.b	3.3.4.1-10	.effect @hypertension .pos (.disease @cvd)	High blood pressure raises cardiovascular risk
 aqa-3.3.4.1-10.c	3.3.4.1-10	.effect @hypercholesterolemia .pos (.disease @cvd)	High blood cholesterol raises cardiovascular risk

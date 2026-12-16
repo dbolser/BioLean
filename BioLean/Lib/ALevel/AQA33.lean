@@ -2875,6 +2875,24 @@ def aqa_3_3_4_1_7_zk : Statement where
   text := "Lymph rejoins the blood"
   claim := .rel ⟨.ro, 2339, false⟩ e_BLN_lymph_return e_UBERON_0000178
   evidence := []
+/-- A capillary bed lies close to every cell of the tissue it supplies (G1.13u) -/
+def aqa_3_3_4_1_7_u1 : Statement where
+  id := "aqa-3.3.4.1-7.u1"
+  text := "A capillary bed lies close to every cell of the tissue it supplies (G1.13u)"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0013141 e_BLN_near_every_cell
+  evidence := []
+/-- Fluid that does not go back into the capillaries is tissue fluid -/
+def aqa_3_3_4_1_7_u2 : Statement where
+  id := "aqa-3.3.4.1-7.u2"
+  text := "Fluid that does not go back into the capillaries is tissue fluid"
+  claim := .rel Rel.isA e_BLN_unreturned_tissue_fluid e_UBERON_0000913
+  evidence := []
+/-- Tissue fluid that does not return to the capillaries drains into the lymph vessels -/
+def aqa_3_3_4_1_7_u3 : Statement where
+  id := "aqa-3.3.4.1-7.u3"
+  text := "Tissue fluid that does not return to the capillaries drains into the lymph vessels"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_lymph_drainage e_BLN_unreturned_tissue_fluid
+  evidence := []
 /-- Smoking raises cardiovascular risk -/
 def aqa_3_3_4_1_10_a : Statement where
   id := "aqa-3.3.4.1-10.a"
