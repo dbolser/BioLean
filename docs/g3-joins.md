@@ -846,6 +846,79 @@ One Opus batch of 5 was refused once by a safety classifier (as in G3.12d); batc
     uv run python scripts/diseases/skeleton_chains.py data/evidence/hemophilia_a_links.json \
         BioLean/Lib/Diseases/HemophiliaA/Statements.lean BioLean/Lib/Diseases/HemophiliaA/Chains.lean
 
+## G3.12i: hemophilia A's bleeding links, tightened and searched
+
+**No change to the measure: symptoms stay 2 of 24 (8.3 percent). The fresh, tightened clot-level search found
+no sound quote for congenital hemophilia A on any of the 12 "unstable fibrin clot formation" -> bleed links,
+nor on "intrinsic tenase dysfunction -> impaired thrombin generation". The question of a direct
+factor-VIII-deficiency -> bleed link is written up for Dan (below).**
+
+**Step 1, tighten the 12 meanings.** The 12 `unstableFibrinClotFormation__*` meanings used to end "a statement that
+hemarthrosis is the main bleeding manifestation of hemophilia counts" and, for the others, "tie hemophilia A (or
+factor VIII deficiency) to [bleed]" — i.e. a disease-level or hallmark statement counted. Rewritten (G3.12i) so each
+quote must name the clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot
+formation / poor clot stability) **as the cause** of that bleed; a disease-level or hallmark statement no longer
+counts. The meaning drives the searcher's queries, the extractor and the checker, so one edit both steers the search
+to clot-level evidence and tightens the bar.
+
+**Step 3, Reactome / GO-CAM for the tenase link.** The repo's Reactome import is immunology-only (no coagulation
+cascade). Live Reactome has the intrinsic tenase reaction R-HSA-158164 ("factor X -> factor Xa (VIIIa:IXa catalyst)"),
+but it cites one 1990 paper (PMID 2110473, normal FX-activation kinetics) on the **normal** reaction; it does not state
+the loss-of-function claim "tenase dysfunction lowers thrombin generation", and a kinetics paper yields no quote the
+checker can accept. Added 2110473 as a seed only; it gave nothing sound.
+
+**Search (2026-12-16), pending/direct route, subagents' method:** Opus queries + extraction, Haiku checker,
+`--max-papers 16`, then **Opus recheck of every Haiku-sound quote**. 13 links (the 12 bleeds + the tenase link).
+
+| link | papers | quotes | Haiku sound | Opus kept |
+|---|---|---|---|---|
+| intrinsicTenaseDysfunction -> impairedThrombinGeneration | 18 | 8 | 2 | **0** |
+| unstableFibrinClotFormation -> prolongedBleeding | 17 | 3 | 2 | **0** |
+| the other 11 unstableFibrinClotFormation -> bleed links | ~16 each | 0–3 | 0 | 0 |
+
+- **The only two clot-level / mechanism quotes found are from ACQUIRED hemophilia A, so the Opus recheck turns both
+  down.** PMID 42291955 ("Idiopathic Acquired Hemophilia A With High-Titer Factor VIII Inhibitor", a case report):
+  "the intrinsic tenase complex fails to assemble, resulting in a marked deficiency of thrombin production". PMID
+  42948504 ("Refractory Obstetric Hemorrhage ... Acquired Hemophilia", a postpartum case report): "hyperfibrinolysis
+  ... suggesting clot instability and an additional contribution to ongoing clinical bleeding". Acquired hemophilia A
+  is an autoimmune FVIII-inhibitor disorder, a neighbouring condition rather than the inherited hemophilia A
+  (MONDO:0010602) this model is about — the exact standard G3.12f used to reject acquired-HA quotes
+  (`rejected.tsv`). The mechanism is the same (FVIII absent vs neutralised), so Dan may choose to admit acquired-HA
+  quotes for the *mechanistic* links (tenase, clot); he cannot for the *symptom* bar without blurring the two diseases.
+- **The 11 site-specific bleed links (epistaxis, GI, intracranial, oral, muscle, menorrhagia, PPH, dental, surgery,
+  bruising) found no clot-level quote at all.** Papers state the bleed as a manifestation of the disease, not of the
+  clot. This confirms G3.12f: the literature speaks at disease level, not clot level, for these bleeds.
+- Model unchanged: `Statements.lean` and `Chains.lean` are byte-identical to before. `g3.py`: symptoms 2/24, steps
+  3/6, genes 1/1, treatments 17/19; lowest 8.3 percent.
+
+**For Dan (Blocked on Dan): keep the mechanistic clot -> bleed shape, or add direct factor-VIII-deficiency -> bleed
+links?** The DisMech skeleton routes every bleed through "unstable fibrin clot formation" (step 6). No paper grounds
+that step -> bleed step for congenital HA, so only 2 of 24 symptoms count (prolonged aPTT, hemarthrosis — the latter
+through a mouse TAFI study). 11 of 24 symptoms are *reachable* in the model. A direct link from factor VIII deficiency
+(step 1) to each bleed would let the abundant disease-level statements ("hemophilia A presents with [bleed]") count,
+plausibly raising symptoms from 2 to as many as ~11 of 24 (8.3 -> ~45.8 percent) and so lifting hemophilia A's lowest
+share from 8.3 percent to roughly the steps level (3/6, 50 percent). The cost is epistemic: the claim becomes
+"the disease causes the symptom", bypassing the mechanism, where every other disease here keeps the mechanistic chain.
+Options: (a) keep the mechanistic shape, accept 2/24 as honest and sparse; (b) add direct factor-VIII-deficiency ->
+bleed links and search at the disease level; (c) admit acquired-HA quotes for the mechanistic links only (grounds the
+tenase link, lifts steps 3/6 -> 5/6, leaves symptoms at 2/24); (d) as (c), and also admit acquired-HA quotes on
+clot -> bleed links (PMID 42948504 grounds unstable clot -> prolonged bleeding, HP:0001892, which is on the
+checklist, so symptoms would rise above 2/24).
+
+Rerun (cached, so free except new EPMC fetches):
+
+    IDS=$(jq -r '[.links[].id | select(. == "intrinsicTenaseDysfunction__impairedThrombinGeneration"
+        or startswith("unstableFibrinClotFormation__"))] | join(",")' data/evidence/hemophilia_a_links.json)
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/hemophilia_a_links.json \
+        --out data/evidence/hemophilia_a/links --ids "$IDS" --searcher-model opus --checker-model haiku \
+        --max-papers 16 --queries 4 --rejected data/evidence/hemophilia_a/rejected.tsv \
+        --lean BioLean/Lib/Diseases/HemophiliaA/Statements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/hemophilia_a_links.json \
+        --out data/evidence/hemophilia_a/links --rejected data/evidence/hemophilia_a/rejected.tsv \
+        --lean BioLean/Lib/Diseases/HemophiliaA/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/hemophilia_a_links.json \
+        BioLean/Lib/Diseases/HemophiliaA/Statements.lean BioLean/Lib/Diseases/HemophiliaA/Chains.lean
+
 ## G3.10c: rheumatoid arthritis, the DisMech step-to-step links
 
 **Step out (rule 4).** DisMech cites 5 quotes on 4 of its 12 RA links (`data/evidence/rheumatoid_arthritis/dismech/`).
