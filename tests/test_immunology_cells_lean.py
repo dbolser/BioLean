@@ -463,3 +463,15 @@ def test_block_round_gives_each_block_its_own_links_file_and_round():
     files = [cq.block_round(b)[1] for b in cq.REVIEW_BLOCKS]
     assert len(set(files)) == len(files) and all(cq.block_round(b)[0] in cq.ROUNDS for b in cq.REVIEW_BLOCKS)
     with pytest.raises(SystemExit): cq.block_round('batch 2')
+
+
+def test_g2_18b_reviews_round_skips_the_cycling_cells():
+    """G2.18b's reviews round rereads its short tissue and T cells, not the cycling cells REVIEW_SKIP names (their
+    searches ran dry on Ki-67 and TOP2A; they need new queries, not more papers)."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import cell_quotes as cq
+    rnd, path = cq.block_round('G2.18b batch 2')
+    assert (rnd, path) == ('g2.18b2-reviews', DATA / 'cell_g2.18b2_review_links.json')
+    cells = {k['cell'] for k in json.loads(path.read_text(encoding='utf-8'))['links']}
+    assert cells and not cells & cq.REVIEW_SKIP['G2.18b batch 2']
+    assert cq.REVIEW_SKIP['G2.18b batch 2'] <= set(cq.block_cells(cq.ic.MARKER_CANDIDATES, 'G2.18b batch 2'))
