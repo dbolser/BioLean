@@ -12,8 +12,10 @@ The 1364 gene products of the G2 genes list (`data/immunology/genes.tsv`) and th
 statements, from 3598 GAF lines citing 1784 papers.
 
 G2 genes share: 1364 of 1364 gene products have a statement.
-G2 processes share: 258 of 662 immune processes are the process of at least one
-statement (the rest of the statements are about regulation terms, which GO links by `regulates`).
+258 of the 662 immune processes are the process of at least one statement here (the
+rest of the statements are about regulation terms, which GO links by `regulates`). G2 processes share:
+290 of 662, counting also the processes the cells, Reactome and GO-CAM libraries state with a human or
+unstated-species paper (task G2.19a; `import_go.py`).
 2556 of the 2856 statements rest on a single paper. -/
 
 namespace BioLean.Immune.GO

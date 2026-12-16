@@ -1,6 +1,6 @@
 """G2.3: the GO annotation import covers every G2 gene product, its evidence is mapped through the C4 table, and the
 summary it prints agrees with the Lean it generated."""
-import csv, pathlib, re, subprocess, sys
+import collections, csv, pathlib, re, subprocess, sys
 
 import pytest
 
@@ -78,3 +78,21 @@ def test_generated_files_are_current():
         if not (bl.CACHE / bl.hashlib.sha256(bl.URL[key].encode()).hexdigest()[:12] / name).exists():
             pytest.skip(f'{name} not cached; run scripts/immunology/import_go.py once')
     subprocess.run([sys.executable, str(SCRIPT), '--check'], check=True, capture_output=True)
+
+
+def test_other_library_tables_share_one_shape_and_count_as_go_stated_says():
+    """G2.19a: the cells, Reactome and GO-CAM importers write their processes in one shape, and go_stated.tsv's
+    `other_libraries` names exactly the rows with a paper and a human or unstated species."""
+    cols = ['process', 'subject', 'route', 'relation', 'species', 'papers']
+    counted = collections.defaultdict(set)
+    for lib in ('cells', 'reactome', 'gocam'):
+        rows = tsv(f'{lib}_processes.tsv')
+        assert rows and list(rows[0]) == cols
+        for r in rows:
+            assert re.fullmatch(r'GO:\d{7}', r['process']) and all(p.isdigit() for p in filter(None, r['papers'].split('|')))
+            if r['papers'] and r['species'] in ('human', 'unstated'): counted[r['process']].add(f'{lib}:{r["route"]}')
+    procs = [r for r in tsv('go_stated.tsv') if r['list'] == 'processes']
+    assert all(set(r['other_libraries'].split()) == counted.get(r['id'], set()) for r in procs)
+    index = (LEAN / 'GOAnnotations.lean').read_text()
+    share = sum(1 for r in procs if int(r['statements']) or r['other_libraries'])
+    assert re.search(rf'G2 processes share:\s+{share} of {len(procs)},', index)

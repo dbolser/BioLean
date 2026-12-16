@@ -143,8 +143,18 @@ if anything differs. Anatomy labels come from UBERON v2026-06-23 (`uberon-basic.
 - Context: an `occurs_in` cell type (139 statements), anatomy (59) or GO component (8) in the annotation extension
   refines the process. Other extension parts are dropped (counted once per alternative: part_of a GO process 120,
   has_input 69, and 64 others, 9 of them a second filler for one slot); dropping a conjunct only weakens the claim.
-- **Processes share: 258 of 662 (39.0 percent)** have a statement naming them. Another 88 follow from an involved_in
-  statement on a descendant by is_a or part_of (346, 52.3 percent), but are not stated.
+- **Processes share: 290 of 662 (43.8 percent)** since G2.19a. 258 (39.0 percent) have a statement here naming them;
+  32 more are stated with a paper by another library. The cells, Reactome and GO-CAM importers each write the
+  processes they state in one shape (`process, subject, route, relation, species, papers`): `cells_processes.tsv` (a
+  cell capable of or participating in it, by route: CL axiom `cl`, GO annotation `go`, `gocam`, `logdef`, `deftext`,
+  `search`, `quote`, `mouse_go`), `reactome_processes.tsv` (a pathway is_a it, with its reactions' papers) and
+  `gocam_processes.tsv` (a gene product involved in it). A row counts when it has a paper and its species is human or
+  unstated; `go_stated.tsv`'s column `other_libraries` names the routes that count. Of the 32, 12 rest only on a CL
+  axiom, whose paper is its cell's definition's (as the cells share counts them, G2.12); 12 more are stated only in a
+  mouse context and wait for Dan (G2.19c). Another 88 follow from an involved_in statement on a descendant by is_a or
+  part_of (346, 52.3 percent), but are not stated.
+- `import_go.py --gaps` prints the nine groups of `docs/g2-processes-route.md`: what each process lacks, cheapest
+  first. It reads 18 more GAFs of the same GO release (sha256 pinned in the script), MGI's and go-plus.
 - **Genes share: 1,364 of 1,364.** This is true by construction: the genes list was built from these same lines. The
   plan's bar for a gene (function, process and place, each with evidence) is stricter and is not measured here.
 - **One paper:** 2,556 of the 2,856 statements (89.5 percent) cite a single paper; 108 of the 258 stated processes and

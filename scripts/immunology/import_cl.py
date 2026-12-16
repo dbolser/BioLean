@@ -101,6 +101,7 @@ GOPLUS_SHA256 = 'f1e1ed10cbbf86e660e2193ed2b799523d46368079ece0bfed688c40b7c86fc
 RELEASE = 'releases/2026-11-13'
 CELLS = ROOT / 'data' / 'immunology' / 'cells.tsv'
 OUT_TSV = ROOT / 'data' / 'immunology' / 'cells_stated.tsv'
+OUT_PROCESSES = ROOT / 'data' / 'immunology' / 'cells_processes.tsv'  # G2.19a: read by import_go.py
 YEARS = ROOT / 'data' / 'immunology' / 'cells_pmid_years.tsv'
 DEF_REFS = ROOT / 'data' / 'immunology' / 'cells_def_refs.tsv'
 DEF_FNS = ROOT / 'data' / 'immunology' / 'cell_def_functions.tsv'
@@ -1117,6 +1118,46 @@ end BioLean.Immune.CL
     return out.getvalue()
 
 
+PROCESS_COLS = ['process', 'subject', 'route', 'relation', 'species', 'papers']
+
+
+def process_rows(cells, facts, papers, go_terms, gofn, camfn, mousefn, deffn, srchfn, ldfn, quotes):
+    """The rows of cells_processes.tsv (task G2.19a): one per GO process, cell and route that states the cell does the
+    process, with the species of its evidence (human, mouse or unstated) and its papers. `import_go.py` counts a process
+    of the G2 list as stated when a row has a paper and is not mouse. Route `cl` is a CL axiom, whose papers are the
+    ones its cell's definition cites (G2.12), not checked against the statement; the other routes name their own."""
+    out = set()
+    proc = lambda g: go_terms.get(g, {}).get('namespace') == 'biological_process'
+    rel = {'RO:0002215': 'capable_of', 'RO:0000056': 'participates_in'}
+    pm = lambda ps: '|'.join(map(str, sorted(set(ps))))
+    for c in cells:
+        for r, o, *_ in facts[c]['functions']:
+            if proc(o): out.add((o, c, 'cl', rel[r], 'unstated', pm(papers[c])))
+        for route, d, sp in (('go', gofn, 'human'), ('mouse_go', mousefn, 'mouse')):
+            for g, ev in d.get(c, {}).items():
+                if proc(g): out.add((g, c, route, 'capable_of', sp, pm(p for p, *_ in ev)))
+        for (g, _), ev in camfn.get(c, {}).items():
+            ps = [p for _, ref, _ in ev if (p := import_gocam.pmid(ref)) in import_gocam.KNOWN]
+            if proc(g) and ps: out.add((g, c, 'gocam', 'capable_of', 'human', pm(ps)))
+        for (g, helper, _), ev in ldfn.get(c, {}).items():
+            out.add((g, c, 'logdef', 'participates_in' if 'Participates' in helper else 'capable_of', 'human',
+                     pm(p for p, *_ in ev)))
+        for route, d in (('deftext', deffn), ('search', srchfn)):
+            for g, p, _, _, taxon in d.get(c, []): out.add((g, c, route, 'capable_of', taxon, str(p)))
+        for (group, r, o, mouse), ev in quotes.get(c, {}).items():
+            if group == 'functions' and proc(o):
+                sp = 'mouse' if mouse else 'human' if all(s == 'human' for *_, s in ev) else 'unstated'
+                out.add((o, c, 'quote', rel[r], sp, pm(p for p, *_ in ev)))
+    # one row per (process, cell, route, relation, species): papers of duplicate keys merged
+    merged = collections.defaultdict(set)
+    for *k, ps in out: merged[tuple(k)] |= {int(p) for p in ps.split('|') if p}
+    rows = io.StringIO()
+    w = csv.writer(rows, delimiter='\t', lineterminator='\n')
+    w.writerow(PROCESS_COLS)
+    for k in sorted(merged): w.writerow([*k, pm(merged[k])])
+    return rows.getvalue()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--check', action='store_true')
@@ -1202,7 +1243,9 @@ def main():
         w.writerow([c, terms[c]['name']] + [len(facts[c][g]) for g in GROUPS] + [len(gofn.get(c, {})), len(camfn.get(c, {})),
                    len(mousefn.get(c, {})), len(deffn.get(c, [])), len(srchfn.get(c, [])), len(ldfn.get(c, {})), len(hub.get(c, {}))] +
                   [sum(g == gg for gg, *_ in quotes.get(c, {})) for g in GROUPS] + ['|'.join(map(str, papers[c]))])
+    go_terms = bl.ontology(bl.fetch('go'))[0]
     files = {OUT_TSV: rows.getvalue(), OUT_LEAN / 'CellEntities.lean': emit_entities(terms, entities, sha),
+             OUT_PROCESSES: process_rows(cells, facts, papers, go_terms, gofn, camfn, mousefn, deffn, srchfn, ldfn, quotes),
              OUT_LEAN / 'CellGOFunctions.lean': emit_go(terms, cells, entities, gofn, years, camfn, mousefn, deffn, srchfn, ldfn),
              OUT_LEAN / 'CellMarkers.lean': emit_markers(terms, cells, hub, years),
              OUT_LEAN / 'CellQuotes.lean': emit_quotes(terms, cells, entities, quotes, years),
