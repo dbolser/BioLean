@@ -87,7 +87,7 @@ def test_real_repo_g3_baseline() -> None:
     assert report.large_total == 10
     assert report.small_total == 100
     assert report.large_at_90 == 0
-    assert report.small_at_90 == 1  # atypical HUS (G3.12k)
+    assert report.small_at_90 == 2  # atypical HUS (G3.12k), sickle cell disease (G3.12m)
 
     by_slug = {d.slug: d for d in report.large_diseases}
     pd = by_slug["parkinsons"]
@@ -225,7 +225,7 @@ def test_real_repo_g3_baseline() -> None:
 
     rendered = format_report(report)
     assert "no checklist" in rendered
-    assert "G3 headline: 0/10 large diseases at >= 90%, 1/100 small diseases at >= 90%" in rendered
+    assert "G3 headline: 0/10 large diseases at >= 90%, 2/100 small diseases at >= 90%" in rendered
 
 
 def _write_synthetic_repo(

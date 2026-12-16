@@ -98,7 +98,7 @@
    "agent": "Erythrocyte Dehydration",
    "effect": "raises",
    "target": "Chronic Hemolysis",
-   "meaning": "Dense, dehydrated sickle red cells are fragile and are removed early, so dehydration adds to haemolysis. The quote must link dehydrated or dense sickle cells (or the Gardos channel, K-Cl cotransport) to haemolysis or shortened red cell survival.",
+   "meaning": "Dense, dehydrated sickle red cells are fragile and are removed early, so dehydration adds to haemolysis. The quote must say dehydrated or dense sickle red cells (or the Gardos channel, K-Cl cotransport, the loss of potassium and water) cause or add to haemolysis or shorten red cell survival. A drug that lowers dehydration and haemolysis side by side does not state the cause.",
    "seed_pmids": [],
    "lean": {
     "name": "st_erythrocyteDehydration_chronicHemolysis",
@@ -168,8 +168,14 @@
    "agent": "Vaso-Occlusion",
    "effect": "raises",
    "target": "Chest Pain",
-   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) in the lung or ribs gives chest pain. The quote must link vaso-occlusion or infarction to chest pain in sickle cell disease.",
-   "seed_pmids": [],
+   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) in the lung, ribs or sternum gives chest pain. The quote must name chest pain itself (not acute chest syndrome as a whole, nor pain in general) and say vaso-occlusion, sickling or infarction of the lung, ribs or sternum causes it in sickle cell disease. Chest pain listed as a sign of acute chest syndrome, or found beside an infarct, does not state the cause.",
+   "seed_pmids": [
+    "1624972",
+    "3940552",
+    "7296040",
+    "20301551",
+    "29489205"
+   ],
    "lean": {
     "name": "st_vasoOcclusion_chestPain",
     "text": "vaso-occlusion raises chest pain",
@@ -196,7 +202,7 @@
    "agent": "Vaso-Occlusion",
    "effect": "raises",
    "target": "Priapism",
-   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) in the penis traps blood and gives priapism. The quote must link sickling or vaso-occlusion (or haemolysis) to priapism.",
+   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) in the penis blocks venous outflow from the corpora cavernosa and gives priapism. The quote must name priapism itself and say sickled red cells, sickling or vaso-occlusion (blocked outflow, stasis in the corpora) cause it. Haemolysis or nitric oxide depletion alone is a different route and does not count for this link.",
    "seed_pmids": [],
    "lean": {
     "name": "st_vasoOcclusion_priapism",
@@ -280,8 +286,14 @@
    "agent": "Chronic Hemolysis",
    "effect": "raises",
    "target": "Chronic Hemolytic Anemia",
-   "meaning": "Early destruction of sickle red cells gives a chronic haemolytic anaemia. The quote must say haemolysis in sickle cell disease causes (chronic haemolytic) anaemia.",
-   "seed_pmids": [],
+   "meaning": "Early destruction of sickle red cells gives a chronic haemolytic anaemia. The quote must name the anaemia itself (anaemia, chronic or haemolytic anaemia, a low haemoglobin from red cell loss) and say haemolysis or the short red cell life span in sickle cell disease causes it. Naming the disease a haemolytic anaemia as its label, or haemolysis and anaemia side by side, does not state the cause.",
+   "seed_pmids": [
+    "1624972",
+    "3940552",
+    "7296040",
+    "20301551",
+    "29489205"
+   ],
    "lean": {
     "name": "st_chronicHemolysis_chronicHemolyticAnemia",
     "text": "chronic hemolysis raises chronic hemolytic anemia",
@@ -308,8 +320,14 @@
    "agent": "Chronic Hemolysis",
    "effect": "raises",
    "target": "Jaundice",
-   "meaning": "Haem from destroyed red cells becomes bilirubin, so haemolysis gives jaundice. The quote must link haemolysis in sickle cell disease to jaundice or raised (unconjugated) bilirubin.",
-   "seed_pmids": [],
+   "meaning": "Haem from destroyed red cells becomes bilirubin, and enough of it yellows the skin and eyes, so haemolysis gives jaundice. The quote must name jaundice itself (jaundice, icterus, scleral icterus, or yellowing of the skin or eyes) and say haemolysis or red cell destruction in sickle cell disease causes or leads to it. Raised bilirubin, hyperbilirubinaemia or bilirubin gallstones alone do not count: they are a neighbouring sign, not jaundice (D5).",
+   "seed_pmids": [
+    "1624972",
+    "3940552",
+    "7296040",
+    "20301551",
+    "29489205"
+   ],
    "lean": {
     "name": "st_chronicHemolysis_jaundice",
     "text": "chronic hemolysis raises jaundice",
@@ -336,8 +354,14 @@
    "agent": "Chronic Hemolysis",
    "effect": "raises",
    "target": "Reticulocytosis",
-   "meaning": "The marrow replaces destroyed red cells, so haemolysis raises reticulocytes. The quote must link haemolysis in sickle cell disease to a high reticulocyte count.",
-   "seed_pmids": [],
+   "meaning": "The marrow replaces destroyed red cells, so haemolysis raises reticulocytes. The quote must name reticulocytosis or a raised reticulocyte count itself and say it arises from haemolysis (the marrow's compensating response to red cell loss) in sickle cell disease or in haemolysis in general. A reticulocyte count used only as a marker of haemolysis, or correlated with it, does not state the cause.",
+   "seed_pmids": [
+    "1624972",
+    "3940552",
+    "7296040",
+    "20301551",
+    "29489205"
+   ],
    "lean": {
     "name": "st_chronicHemolysis_reticulocytosis",
     "text": "chronic hemolysis raises reticulocytosis",
