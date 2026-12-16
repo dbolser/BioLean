@@ -1569,6 +1569,70 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.13j: Parkinson's, the 5 symptom links G3.13i placed that found nothing
+
+**No change: symptoms stay 33 of 58 (56.9 percent), Parkinson's lowest share.** Each of the five links G3.13i
+placed but could not support was read to 48 or more papers, Opus the searcher, extractor and checker (no Haiku
+stage, so the checker is the Opus read of every found quote); every found quote was then read by hand against D5.
+None reached the 2-paper bar.
+
+- **Cerebral cortical atrophy: 1 paper (was 0).** The cross-link G3.13i flagged is sound: 41484352 (an LRRK2
+  cohort with CSF alpha-synuclein seed amplification) says "those with evidence of aggregated alpha-synuclein
+  experienced pronounced neurodegeneration and increased cortical thinning". It names aggregated alpha-synuclein and
+  cortical thinning, a correlation in patients, which the meaning accepts (the row is `S-corticalAtrophy-x01` in
+  `symptoms/marks.tsv`, checked with `check`, not search). The aggregation is detected in CSF, not in brain tissue, so
+  it is the weaker kind of evidence. The fresh read to 48 papers found 3 more quotes, 0 sound (42298873 gives the
+  agent only as "alpha-synuclein-related degeneration", an example of nonspecific processes; 28592453 and 42418450
+  attribute cortical atrophy to Alzheimer co-pathology, not Lewy pathology). So the link has 1 of the 2 papers it
+  needs.
+- **Global brain atrophy: 0 sound (50 papers).** The best candidate, 42706463, is a transgenic mouse in which "brain
+  atrophy" is "accompanied by" aggregated alpha-synuclein, with the causal clause crediting "alpha-syn expression
+  accelerates tauopathy and structural degeneration" (overexpression, an excluded agent) via tau, and the atrophy not
+  named as global or whole-brain.
+- **Gait imbalance: 0 sound (49 papers).** The best candidate, 28122432, attributes disturbed posture-gait control
+  and falling to cognitive impairment from damage across cerebral cortex, basal ganglia and cerebellum together, not
+  to basal ganglia output, and names posture-gait control and falling, not balance impairment.
+- **Focal dystonia: 0 sound (49 papers).** The best candidate, 8530933, is idiopathic focal hand dystonia (not PD);
+  its causal clause names reduced cortical inhibitory excitability as the factor contributing to the dystonic muscle
+  contraction, with the basal ganglia only as what the cortical changes "reflect" (upstream, not the stated cause).
+- **Chronic constipation: 0 sound (55 papers).** G3.13i's note was followed: the meaning's "lasting months or years
+  before the motor signs" clause was cut (it invited early-onset quotes), in both
+  `scripts/diseases/parkinsons_step_links.py` and `data/evidence/parkinsons_step_links.json`, and the meaning now
+  says constipation that precedes the motor signs is early onset, not chronic. Every one of the 11 found quotes fails:
+  25476529 and 35897024 say the constipation "precedes motor symptoms by years"/"by decades" (early onset); 30774946,
+  41808195 and 41207395 are presymptomatic or list constipation side by side with colonic alpha-synuclein; 20856865
+  and 43030098 are correlation or a multifactorial list and name plain "constipation", not chronic; 41231011 names
+  "chronic constipation" but the agent is "Colonic alpha-synuclein", not named as aggregates or Lewy pathology;
+  40835100 names colonic myenteric pS129-alpha-synuclein causing constipation, but the condition is opioid-induced
+  constipation (OIC), not PD, and not called chronic; 28057070 names only "ENS pathology" and states a research aim;
+  42718434 is a bibliometric review that says enteric alpha-syn neurodegeneration "is linked to" chronic constipation
+  while acknowledging causality is not established.
+
+**Where the pending model calls were answered.** The constipation checks (8 under the tightened meaning, plus 4 on
+the new candidates) and the 7 symptom checks were answered by the orchestrator (Opus 4.8) in the main thread, cached
+as "opus (orchestrator, main thread)", as G2.17e batches 6 and 7 did. The paper extractions (24 symptom calls, 12
+step calls) were answered by Opus subagents in batches of 3, cached as "opus (agent)". No `claude` CLI; Europe PMC
+and model replies cached.
+
+**Ceiling unchanged.** The 13 symptoms still mapped-but-not-covered are the 8 of G3.13g plus these 5; the G3.13i
+ceiling (near 52 of 58) stands. The two routes left for the narrow signs (is_a under a joined parent; counting
+dopa-responsive parkinsonism from parkinsonism + levodopa) are rule changes for Dan, not search.
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python scripts/diseases/parkinsons_step_links.py           # the tightened chronic constipation meaning
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --keep-earlier --max-papers 48 --link-workers 4 --pending FILE \
+        --ids S-gaitImbalance,S-focalDystonia,S-corticalAtrophy,S-globalBrainAtrophy
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_step_links.json --out $P/steps \
+        --rejected $P/steps/rejected.tsv --lean $M/StepStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --keep-earlier --max-papers 48 --pending FILE \
+        --ids entericAlphaSynucleinSeeding__chronicConstipation
+    # the cortical-atrophy cross-link (S-corticalAtrophy-x01) is checked with `check` and appended to symptoms/marks.tsv
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json \
+        $M/SymptomStatements.lean $M/SymptomJoins.lean      # 33 joins, unchanged
+    uv run python scripts/coverage/g3.py --disease parkinsons
+
 ## G3.13i: Parkinson's, links for the checklist symptoms that had none
 
 **Symptoms 30 to 33 of 58 (51.7 to 56.9 percent): spastic/hyperactive bladder, postural tremor and neuronal loss in the

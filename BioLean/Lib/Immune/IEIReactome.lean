@@ -20,12 +20,10 @@ def participatesRX (a : E .protein) (b : E .process) := stmt (.rel ⟨.ro, 56, f
 def UniProtKB_O15360 : Entity .protein := ⟨"UniProtKB:O15360", "FANCA"⟩
 def UniProtKB_P09132 : Entity .protein := ⟨"UniProtKB:P09132", "SRP19"⟩
 def UniProtKB_P09923 : Entity .protein := ⟨"UniProtKB:P09923", "ALPI"⟩
-def UniProtKB_P40306 : Entity .protein := ⟨"UniProtKB:P40306", "PSMB10"⟩
 def UniProtKB_P55895 : Entity .protein := ⟨"UniProtKB:P55895", "RAG2"⟩
 def UniProtKB_Q07011 : Entity .protein := ⟨"UniProtKB:Q07011", "TNFRSF9"⟩
 def UniProtKB_Q6PJF5 : Entity .protein := ⟨"UniProtKB:Q6PJF5", "RHBDF2"⟩
 def UniProtKB_Q92539 : Entity .protein := ⟨"UniProtKB:Q92539", "LPIN2"⟩
-def UniProtKB_Q9HBE5 : Entity .protein := ⟨"UniProtKB:Q9HBE5", "IL21R"⟩
 def UniProtKB_Q9NPI8 : Entity .protein := ⟨"UniProtKB:Q9NPI8", "FANCF"⟩
 def UniProtKB_Q9NRW7 : Entity .protein := ⟨"UniProtKB:Q9NRW7", "VPS45"⟩
 

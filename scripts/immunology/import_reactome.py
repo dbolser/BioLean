@@ -52,6 +52,7 @@ DATA = ROOT / 'data' / 'immunology'
 OUT_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
 SERVICE_PIN = DATA / 'reactome_service.json'
 STATED = DATA / 'reactome_stated.tsv'
+PROCESSES = DATA / 'reactome_processes.tsv'  # G2.19a: read by import_go.py
 SAMPLE = DATA / 'reactome_biopax_sample.tsv'
 LENGTHS = DATA / 'uniprot_lengths.tsv'
 UNIPROT = 'https://rest.uniprot.org/uniprotkb'
@@ -980,6 +981,29 @@ end BioLean.Immune.Reactome
 '''
 
 
+def process_rows(bp, rows, flags, pmids):
+    """The rows of reactome_processes.tsv (task G2.19a), in the columns of import_cl's cells_processes.tsv: one per GO
+    process and pathway that a reaction with a paper states with `isProcess pathway GO` (the pathway's GO xref), its
+    papers the reactions'. Species is human for the reaction's own papers, else the species its papers are inferred
+    from; `import_go.py` counts a process of the G2 list as stated when a row has a paper and is not mouse."""
+    out = collections.defaultdict(set)
+    for row in rows:
+        rid = row['id']
+        rxn = bp.by_stid[rid]
+        own = pmids.get(rid, [])
+        if own: papers = {('human', p) for p in own}
+        else:
+            papers = {(species, p) for src, species, taxon in flags['reactions'][rid]['inferred_from']
+                      if taxon and flags['inferred'].get(src) for p, _ in flags['inferred'][src]}
+        for pw in bp.parents[rxn]:
+            for db, go in bp.xrefs(pw, 'RelationshipXref'):
+                if db != 'GENE ONTOLOGY': continue
+                for sp, p in papers: out[(go, bp.stid(pw), 'pathway', 'is_a', sp)].add(p)
+                if not papers: out[(go, bp.stid(pw), 'pathway', 'is_a', 'human')]
+    return tsv([dict(zip(['process', 'subject', 'route', 'relation', 'species', 'papers'], (*k, '|'.join(map(str, sorted(v))))))
+                for k, v in sorted(out.items())], ['process', 'subject', 'route', 'relation', 'species', 'papers'])
+
+
 def tsv(rows, cols):
     buf = io.StringIO()
     w = csv.DictWriter(buf, cols, delimiter='\t', lineterminator='\n'); w.writeheader(); w.writerows(rows)
@@ -1047,6 +1071,7 @@ def main():
     files[OUT_LEAN / 'Reactome.lean'] = umbrella(len(shards), len(rows), n_st, n_paper, n_share, len(population))
     cols = list(stated[0])
     files[STATED] = tsv(stated, cols)
+    files[PROCESSES] = process_rows(bp, rows, flags, pmids)
     files[SAMPLE] = tsv(sample, list(sample[0]))
     c = collections.Counter
     lost = c(x for s in stated for x in s['lost'].split('; ') if x)
