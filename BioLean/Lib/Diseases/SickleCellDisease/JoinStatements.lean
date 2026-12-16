@@ -73,7 +73,7 @@ def drug_crizanlizumab_endothelialActivationAndLeukocyteRecruitment : Statement 
   text := "crizanlizumab lowers endothelial activation and leukocyte recruitment"
   claim := .effect crizanlizumab .neg (.phenotype s_endothelialActivationAndLeukocyteRecruitment)
   evidence := [
-    { pmid := 39568425, year := 2025, kind := .review, polarity := .supports, note := "Crizanlizumab is a humanized monoclonal antibody that binds to P-selectin (CD62P) on the surface of activated endothelial cells and platelets and blocks its interaction with P-selectin glycoprotein ligand-1, predominantly on leukocytes,8 thereby attenuating cellular recruitment and heterocellular aggregate formation in the vasculature.9" },
+    { pmid := 39568425, year := 2025, kind := .mechanistic, polarity := .supports, note := "Crizanlizumab is a humanized monoclonal antibody that binds to P-selectin (CD62P) on the surface of activated endothelial cells and platelets and blocks its interaction with P-selectin glycoprotein ligand-1, predominantly on leukocytes,8 thereby attenuating cellular recruitment and heterocellular aggregate formation in the vasculature.9" },
     { pmid := 43087923, year := 2026, kind := .review, polarity := .supports, note := "Crizanlizumab (Adakveo) is a monoclonal antibody that binds P-selectin and blocks its interactions with P-selectin glycoprotein ligand 1, thereby disrupting adhesive interactions among sickle erythrocytes, leukocytes, platelets, and the vascular endothelium [71]." }
   ]
 
