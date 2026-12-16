@@ -150,7 +150,7 @@
    "meets_bar": true,
    "cost_searcher_usd": 0.003882,
    "cost_checker_usd": 0.004448,
-   "cost_per_sound_quote_usd": 0.002082,
+   "cost_per_sound_quote_usd": 0.002083,
    "seed_pmids": 5,
    "seed_papers_read": 5,
    "seed_papers_with_sound_support": 4,
@@ -173,6 +173,25 @@
    "seed_pmids": 1,
    "seed_papers_read": 1,
    "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
+  },
+  {
+   "link": "CL_0000542-isa",
+   "statement": "lymphocyte is_a mononuclear leukocyte",
+   "papers_read": 3,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "meets_bar": true,
+   "cost_searcher_usd": 0.002289,
+   "cost_checker_usd": 0.002529,
+   "cost_per_sound_quote_usd": 0.002409,
+   "seed_pmids": 3,
+   "seed_papers_read": 3,
+   "seed_papers_with_sound_support": 2,
    "settled_by_seeds": true
   },
   {
@@ -214,12 +233,12 @@
    "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.009088,
- "cost_checker_usd": 0.009563,
- "links_not_run": 7,
+ "cost_searcher_usd": 0.002289,
+ "cost_checker_usd": 0.002529,
+ "links_not_run": 11,
  "links_waiting": 0,
- "sound_quotes": 17,
- "cost_total_usd": 0.018651,
+ "sound_quotes": 19,
+ "cost_total_usd": 0.004818,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

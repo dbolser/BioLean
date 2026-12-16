@@ -228,6 +228,29 @@
    }
   },
   {
+   "id": "CL_0000542-isa",
+   "kind": "cell",
+   "agent": "lymphocyte",
+   "effect": "is_a",
+   "targets": [
+    "mononuclear leukocyte"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte is a leukocyte commonly found in the blood and lymph that has the characteristics of a large nucleus, a neutral staining cytoplasm, and prominent heterochromatin.",
+   "seed_pmids": [
+    "36679773",
+    "36343283",
+    "40052388"
+   ],
+   "cell": "CL:0000542",
+   "objects": {
+    "mononuclear leukocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000842"
+    }
+   }
+  },
+  {
    "id": "CL_0000785-isa",
    "kind": "cell",
    "agent": "mature B cell",

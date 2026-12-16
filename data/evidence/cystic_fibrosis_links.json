@@ -1,0 +1,916 @@
+{
+  "_about": "The 59 DisMech links of cystic fibrosis (BioLean/Lib/Diseases/CysticFibrosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+  "context": "cystic fibrosis",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.CysticFibrosis"
+    ],
+    "namespace": "BioLean.Diseases.CysticFibrosis"
+  },
+  "links": [
+    {
+      "id": "cftrDysfunction__airwaySurfaceLiquidDepletion",
+      "agent": "CFTR Dysfunction",
+      "effect": "raises",
+      "target": "Airway Surface Liquid Depletion",
+      "meaning": "In cystic fibrosis, cftr dysfunction leads to airway surface liquid depletion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "23878362"
+      ],
+      "lean": {
+        "name": "st_cftrDysfunction_airwaySurfaceLiquidDepletion",
+        "text": "cftr dysfunction raises airway surface liquid depletion",
+        "claim": ".effect s_cftrDysfunction .pos (.phenotype s_airwaySurfaceLiquidDepletion)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cftrDysfunction__airwaySurfaceLiquidAcidification",
+      "agent": "CFTR Dysfunction",
+      "effect": "raises",
+      "target": "Airway Surface Liquid Acidification",
+      "meaning": "In cystic fibrosis, cftr dysfunction leads to airway surface liquid acidification. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "22763554"
+      ],
+      "lean": {
+        "name": "st_cftrDysfunction_airwaySurfaceLiquidAcidification",
+        "text": "cftr dysfunction raises airway surface liquid acidification",
+        "claim": ".effect s_cftrDysfunction .pos (.phenotype s_airwaySurfaceLiquidAcidification)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cftrDysfunction__macrophageCFTRDysfunction",
+      "agent": "CFTR Dysfunction",
+      "effect": "raises",
+      "target": "Macrophage CFTR Dysfunction",
+      "meaning": "In cystic fibrosis, cftr dysfunction leads to macrophage cftr dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "36265882"
+      ],
+      "lean": {
+        "name": "st_cftrDysfunction_macrophageCFTRDysfunction",
+        "text": "cftr dysfunction lowers phagocytosis",
+        "claim": ".effect s_cftrDysfunction .neg (.process s_macrophageCFTRDysfunction)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cftrDysfunction__enacHyperactivityAndSodiumHyperabsorption",
+      "agent": "CFTR Dysfunction",
+      "effect": "raises",
+      "target": "ENaC Hyperactivity and Sodium Hyperabsorption",
+      "meaning": "In cystic fibrosis, cftr dysfunction leads to enac hyperactivity and sodium hyperabsorption. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "23878362"
+      ],
+      "lean": {
+        "name": "st_cftrDysfunction_enacHyperactivityAndSodiumHyperabsorption",
+        "text": "cftr dysfunction raises enac hyperactivity and sodium hyperabsorption",
+        "claim": ".effect s_cftrDysfunction .pos (.process s_enacHyperactivityAndSodiumHyperabsorption)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cftrDysfunction__impairedPancreaticOrganogenesis",
+      "agent": "CFTR Dysfunction",
+      "effect": "raises",
+      "target": "Impaired Pancreatic Organogenesis",
+      "meaning": "In cystic fibrosis, cftr dysfunction leads to impaired pancreatic organogenesis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "42262528"
+      ],
+      "lean": {
+        "name": "st_cftrDysfunction_impairedPancreaticOrganogenesis",
+        "text": "cftr dysfunction lowers pancreas development",
+        "claim": ".effect s_cftrDysfunction .neg (.process s_impairedPancreaticOrganogenesis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cftrDysfunction__pancreaticDuctObstruction",
+      "agent": "CFTR Dysfunction",
+      "effect": "raises",
+      "target": "Pancreatic Duct Obstruction",
+      "meaning": "In cystic fibrosis, cftr dysfunction leads to pancreatic duct obstruction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "33526571"
+      ],
+      "lean": {
+        "name": "st_cftrDysfunction_pancreaticDuctObstruction",
+        "text": "cftr dysfunction lowers bicarbonate transport",
+        "claim": ".effect s_cftrDysfunction .neg (.process s_pancreaticDuctObstruction)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cftrDysfunction__intestinalObstruction",
+      "agent": "CFTR Dysfunction",
+      "effect": "raises",
+      "target": "Intestinal Obstruction",
+      "meaning": "In cystic fibrosis, cftr dysfunction leads to intestinal obstruction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_cftrDysfunction_intestinalObstruction",
+        "text": "cftr dysfunction raises intestinal obstruction",
+        "claim": ".effect s_cftrDysfunction .pos (.phenotype s_intestinalObstruction)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cftrDysfunction__sweatGlandDysfunction",
+      "agent": "CFTR Dysfunction",
+      "effect": "raises",
+      "target": "Sweat Gland Dysfunction",
+      "meaning": "In cystic fibrosis, cftr dysfunction leads to sweat gland dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_cftrDysfunction_sweatGlandDysfunction",
+        "text": "cftr dysfunction lowers chloride transport",
+        "claim": ".effect s_cftrDysfunction .neg (.process s_sweatGlandDysfunction)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cftrDysfunction__vasDeferensAgenesis",
+      "agent": "CFTR Dysfunction",
+      "effect": "raises",
+      "target": "Vas Deferens Agenesis",
+      "meaning": "In cystic fibrosis, cftr dysfunction leads to vas deferens agenesis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "33526571"
+      ],
+      "lean": {
+        "name": "st_cftrDysfunction_vasDeferensAgenesis",
+        "text": "cftr dysfunction raises vas deferens agenesis",
+        "claim": ".effect s_cftrDysfunction .pos (.phenotype s_vasDeferensAgenesis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cftrDysfunction__hepatobiliaryObstruction",
+      "agent": "CFTR Dysfunction",
+      "effect": "raises",
+      "target": "Hepatobiliary Obstruction",
+      "meaning": "In cystic fibrosis, cftr dysfunction leads to hepatobiliary obstruction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_cftrDysfunction_hepatobiliaryObstruction",
+        "text": "cftr dysfunction raises hepatobiliary obstruction",
+        "claim": ".effect s_cftrDysfunction .pos (.phenotype s_hepatobiliaryObstruction)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cftrDysfunction__sinonasalDisease",
+      "agent": "CFTR Dysfunction",
+      "effect": "raises",
+      "target": "Sinonasal Disease",
+      "meaning": "In cystic fibrosis, cftr dysfunction leads to sinonasal disease. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_cftrDysfunction_sinonasalDisease",
+        "text": "cftr dysfunction raises sinonasal disease",
+        "claim": ".effect s_cftrDysfunction .pos (.phenotype s_sinonasalDisease)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cftrDysfunction__reducedFemaleFertility",
+      "agent": "CFTR Dysfunction",
+      "effect": "raises",
+      "target": "Reduced Female Fertility",
+      "meaning": "Loss of CFTR thickens cervical mucus and disturbs the female reproductive tract, reducing fertility. The quote must name reduced female fertility (subfertility in women) itself and say that CFTR dysfunction causes it in cystic fibrosis.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_cftrDysfunction_reducedFemaleFertility",
+        "text": "cftr dysfunction raises female infertility",
+        "claim": ".effect s_cftrDysfunction .pos (.phenotype p_reducedFemaleFertility)"
+      },
+      "need": 1
+    },
+    {
+      "id": "enacHyperactivityAndSodiumHyperabsorption__airwaySurfaceLiquidDepletion",
+      "agent": "ENaC Hyperactivity and Sodium Hyperabsorption",
+      "effect": "raises",
+      "target": "Airway Surface Liquid Depletion",
+      "meaning": "In cystic fibrosis, enac hyperactivity and sodium hyperabsorption leads to airway surface liquid depletion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "23878362"
+      ],
+      "lean": {
+        "name": "st_enacHyperactivityAndSodiumHyperabsorption_airwaySurfaceLiquidDepletion",
+        "text": "enac hyperactivity and sodium hyperabsorption raises airway surface liquid depletion",
+        "claim": ".effect s_enacHyperactivityAndSodiumHyperabsorption .pos (.phenotype s_airwaySurfaceLiquidDepletion)"
+      },
+      "need": 1
+    },
+    {
+      "id": "airwaySurfaceLiquidDepletion__impairedMucociliaryClearance",
+      "agent": "Airway Surface Liquid Depletion",
+      "effect": "raises",
+      "target": "Impaired Mucociliary Clearance",
+      "meaning": "In cystic fibrosis, airway surface liquid depletion leads to impaired mucociliary clearance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "23878362"
+      ],
+      "lean": {
+        "name": "st_airwaySurfaceLiquidDepletion_impairedMucociliaryClearance",
+        "text": "airway surface liquid depletion lowers mucociliary clearance",
+        "claim": ".effect s_airwaySurfaceLiquidDepletion .neg (.process s_impairedMucociliaryClearance)"
+      },
+      "need": 1
+    },
+    {
+      "id": "airwaySurfaceLiquidAcidification__chronicBacterialInfection",
+      "agent": "Airway Surface Liquid Acidification",
+      "effect": "raises",
+      "target": "Chronic Bacterial Infection",
+      "meaning": "In cystic fibrosis, airway surface liquid acidification leads to chronic bacterial infection. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "22763554"
+      ],
+      "lean": {
+        "name": "st_airwaySurfaceLiquidAcidification_chronicBacterialInfection",
+        "text": "airway surface liquid acidification raises chronic bacterial infection",
+        "claim": ".effect s_airwaySurfaceLiquidAcidification .pos (.phenotype s_chronicBacterialInfection)"
+      },
+      "need": 1
+    },
+    {
+      "id": "impairedMucociliaryClearance__mucusPlugging",
+      "agent": "Impaired Mucociliary Clearance",
+      "effect": "raises",
+      "target": "Mucus Plugging",
+      "meaning": "In cystic fibrosis, impaired mucociliary clearance leads to mucus plugging. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "27140670"
+      ],
+      "lean": {
+        "name": "st_impairedMucociliaryClearance_mucusPlugging",
+        "text": "mucociliary clearance lowers mucus plugging",
+        "claim": ".effect s_impairedMucociliaryClearance .neg (.phenotype s_mucusPlugging)"
+      },
+      "need": 1
+    },
+    {
+      "id": "impairedMucociliaryClearance__chronicProductiveCough",
+      "agent": "Impaired Mucociliary Clearance",
+      "effect": "raises",
+      "target": "Chronic Productive Cough",
+      "meaning": "Impaired mucociliary clearance leaves thick airway mucus that is cleared by persistent coughing. The quote must name chronic (productive) cough itself and say that impaired mucociliary clearance or mucus retention in cystic fibrosis causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_impairedMucociliaryClearance_chronicProductiveCough",
+        "text": "mucociliary clearance lowers productive cough",
+        "claim": ".effect s_impairedMucociliaryClearance .neg (.phenotype p_chronicProductiveCough)"
+      },
+      "need": 1
+    },
+    {
+      "id": "mucusPlugging__smallAirwayObstruction",
+      "agent": "Mucus Plugging",
+      "effect": "raises",
+      "target": "Small-Airway Obstruction",
+      "meaning": "In cystic fibrosis, mucus plugging leads to small-airway obstruction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "33526571"
+      ],
+      "lean": {
+        "name": "st_mucusPlugging_smallAirwayObstruction",
+        "text": "mucus plugging raises small-airway obstruction",
+        "claim": ".effect s_mucusPlugging .pos (.phenotype s_smallAirwayObstruction)"
+      },
+      "need": 1
+    },
+    {
+      "id": "mucusPlugging__chronicBacterialInfection",
+      "agent": "Mucus Plugging",
+      "effect": "raises",
+      "target": "Chronic Bacterial Infection",
+      "meaning": "In cystic fibrosis, mucus plugging leads to chronic bacterial infection. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_mucusPlugging_chronicBacterialInfection",
+        "text": "mucus plugging raises chronic bacterial infection",
+        "claim": ".effect s_mucusPlugging .pos (.phenotype s_chronicBacterialInfection)"
+      },
+      "need": 1
+    },
+    {
+      "id": "mucusPlugging__allergicBronchopulmonaryAspergillosis",
+      "agent": "Mucus Plugging",
+      "effect": "raises",
+      "target": "Allergic Bronchopulmonary Aspergillosis",
+      "meaning": "Plugged airway mucus is colonised by Aspergillus, provoking the hypersensitivity of ABPA. The quote must name allergic bronchopulmonary aspergillosis (ABPA) itself and say that mucus plugging or Aspergillus colonisation in cystic fibrosis causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_mucusPlugging_allergicBronchopulmonaryAspergillosis",
+        "text": "mucus plugging raises allergic bronchopulmonary aspergillosis",
+        "claim": ".effect s_mucusPlugging .pos (.phenotype p_allergicBronchopulmonaryAspergillosis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "smallAirwayObstruction__bronchiectasis",
+      "agent": "Small-Airway Obstruction",
+      "effect": "raises",
+      "target": "Bronchiectasis",
+      "meaning": "In cystic fibrosis, small-airway obstruction leads to bronchiectasis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_smallAirwayObstruction_bronchiectasis",
+        "text": "small-airway obstruction raises bronchiectasis",
+        "claim": ".effect s_smallAirwayObstruction .pos (.phenotype s_bronchiectasis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "chronicBacterialInfection__neutrophilicAirwayInflammation",
+      "agent": "Chronic Bacterial Infection",
+      "effect": "raises",
+      "target": "Neutrophilic Airway Inflammation",
+      "meaning": "In cystic fibrosis, chronic bacterial infection leads to neutrophilic airway inflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "23878362",
+        "40769150"
+      ],
+      "lean": {
+        "name": "st_chronicBacterialInfection_neutrophilicAirwayInflammation",
+        "text": "chronic bacterial infection raises neutrophilic airway inflammation",
+        "claim": ".effect s_chronicBacterialInfection .pos (.phenotype s_neutrophilicAirwayInflammation)"
+      },
+      "need": 1
+    },
+    {
+      "id": "chronicBacterialInfection__bronchiectasis",
+      "agent": "Chronic Bacterial Infection",
+      "effect": "raises",
+      "target": "Bronchiectasis",
+      "meaning": "In cystic fibrosis, chronic bacterial infection leads to bronchiectasis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_chronicBacterialInfection_bronchiectasis",
+        "text": "chronic bacterial infection raises bronchiectasis",
+        "claim": ".effect s_chronicBacterialInfection .pos (.phenotype s_bronchiectasis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "chronicBacterialInfection__recurrentRespiratoryInfections",
+      "agent": "Chronic Bacterial Infection",
+      "effect": "raises",
+      "target": "Recurrent Respiratory Infections",
+      "meaning": "Chronic airway infection presents clinically as recurrent respiratory infections. The quote must name recurrent (respiratory or pulmonary) infections itself and say that chronic bacterial airway infection or colonisation causes them. A quote naming only cystic fibrosis or CF airway disease as the cause, or a single pathogen's presence without the recurrent-infection phenotype, is not this link.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_chronicBacterialInfection_recurrentRespiratoryInfections",
+        "text": "chronic bacterial infection raises recurrent respiratory infections",
+        "claim": ".effect s_chronicBacterialInfection .pos (.phenotype p_recurrentRespiratoryInfections)"
+      },
+      "need": 1
+    },
+    {
+      "id": "macrophageCFTRDysfunction__chronicBacterialInfection",
+      "agent": "Macrophage CFTR Dysfunction",
+      "effect": "raises",
+      "target": "Chronic Bacterial Infection",
+      "meaning": "In cystic fibrosis, macrophage cftr dysfunction leads to chronic bacterial infection. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "36265882"
+      ],
+      "lean": {
+        "name": "st_macrophageCFTRDysfunction_chronicBacterialInfection",
+        "text": "phagocytosis lowers chronic bacterial infection",
+        "claim": ".effect s_macrophageCFTRDysfunction .neg (.phenotype s_chronicBacterialInfection)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neutrophilicAirwayInflammation__neutrophilElastaseMediatedTissueInjury",
+      "agent": "Neutrophilic Airway Inflammation",
+      "effect": "raises",
+      "target": "Neutrophil Elastase-Mediated Tissue Injury",
+      "meaning": "In cystic fibrosis, neutrophilic airway inflammation leads to neutrophil elastase-mediated tissue injury. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "29258516"
+      ],
+      "lean": {
+        "name": "st_neutrophilicAirwayInflammation_neutrophilElastaseMediatedTissueInjury",
+        "text": "neutrophilic airway inflammation raises neutrophil elastase-mediated tissue injury",
+        "claim": ".effect s_neutrophilicAirwayInflammation .pos (.phenotype s_neutrophilElastaseMediatedTissueInjury)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neutrophilElastaseMediatedTissueInjury__airwayRemodeling",
+      "agent": "Neutrophil Elastase-Mediated Tissue Injury",
+      "effect": "raises",
+      "target": "Airway Remodeling",
+      "meaning": "In cystic fibrosis, neutrophil elastase-mediated tissue injury leads to airway remodeling. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_neutrophilElastaseMediatedTissueInjury_airwayRemodeling",
+        "text": "neutrophil elastase-mediated tissue injury raises airway remodeling",
+        "claim": ".effect s_neutrophilElastaseMediatedTissueInjury .pos (.phenotype s_airwayRemodeling)"
+      },
+      "need": 1
+    },
+    {
+      "id": "airwayRemodeling__bronchiectasis",
+      "agent": "Airway Remodeling",
+      "effect": "raises",
+      "target": "Bronchiectasis",
+      "meaning": "In cystic fibrosis, airway remodeling leads to bronchiectasis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_airwayRemodeling_bronchiectasis",
+        "text": "airway remodeling raises bronchiectasis",
+        "claim": ".effect s_airwayRemodeling .pos (.phenotype s_bronchiectasis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "bronchiectasis__respiratoryFailure",
+      "agent": "Bronchiectasis",
+      "effect": "raises",
+      "target": "Respiratory Failure",
+      "meaning": "In cystic fibrosis, bronchiectasis leads to respiratory failure. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_bronchiectasis_respiratoryFailure",
+        "text": "bronchiectasis raises respiratory failure",
+        "claim": ".effect s_bronchiectasis .pos (.phenotype s_respiratoryFailure)"
+      },
+      "need": 1
+    },
+    {
+      "id": "bronchiectasis__hemoptysis",
+      "agent": "Bronchiectasis",
+      "effect": "raises",
+      "target": "Hemoptysis",
+      "meaning": "Bronchiectatic airways carry fragile, hypertrophied bronchial arteries that bleed. The quote must name haemoptysis (coughing blood) itself and say that bronchiectasis, airway inflammation or bronchial-artery disease in cystic fibrosis causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_bronchiectasis_hemoptysis",
+        "text": "bronchiectasis raises hemoptysis",
+        "claim": ".effect s_bronchiectasis .pos (.phenotype p_hemoptysis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "bronchiectasis__pneumothorax",
+      "agent": "Bronchiectasis",
+      "effect": "raises",
+      "target": "Pneumothorax",
+      "meaning": "Subpleural bronchiectatic cysts and blebs rupture, giving pneumothorax. The quote must name pneumothorax itself and say that bronchiectasis or cystic/bullous lung disease in cystic fibrosis causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_bronchiectasis_pneumothorax",
+        "text": "bronchiectasis raises pneumothorax",
+        "claim": ".effect s_bronchiectasis .pos (.phenotype p_pneumothorax)"
+      },
+      "need": 1
+    },
+    {
+      "id": "respiratoryFailure__digitalClubbing",
+      "agent": "Respiratory Failure",
+      "effect": "raises",
+      "target": "Digital Clubbing",
+      "meaning": "Respiratory failure and hypoxaemia give digital clubbing. The quote must name (digital) clubbing itself and say that respiratory failure, hypoxaemia or advanced (end-stage) lung disease causes it. A quote naming only cystic fibrosis as the cause is not this link.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_respiratoryFailure_digitalClubbing",
+        "text": "respiratory failure raises clubbing",
+        "claim": ".effect s_respiratoryFailure .pos (.phenotype p_digitalClubbing)"
+      },
+      "need": 1
+    },
+    {
+      "id": "impairedPancreaticOrganogenesis__cfRelatedDiabetes",
+      "agent": "Impaired Pancreatic Organogenesis",
+      "effect": "raises",
+      "target": "CF-Related Diabetes",
+      "meaning": "In cystic fibrosis, impaired pancreatic organogenesis leads to cf-related diabetes. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "42262528"
+      ],
+      "lean": {
+        "name": "st_impairedPancreaticOrganogenesis_cfRelatedDiabetes",
+        "text": "pancreas development lowers cf-related diabetes",
+        "claim": ".effect s_impairedPancreaticOrganogenesis .neg (.phenotype s_cfRelatedDiabetes)"
+      },
+      "need": 1
+    },
+    {
+      "id": "pancreaticDuctObstruction__exocrinePancreaticTissueDestruction",
+      "agent": "Pancreatic Duct Obstruction",
+      "effect": "raises",
+      "target": "Exocrine Pancreatic Tissue Destruction",
+      "meaning": "In cystic fibrosis, pancreatic duct obstruction leads to exocrine pancreatic tissue destruction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "33526571"
+      ],
+      "lean": {
+        "name": "st_pancreaticDuctObstruction_exocrinePancreaticTissueDestruction",
+        "text": "bicarbonate transport lowers exocrine pancreatic tissue destruction",
+        "claim": ".effect s_pancreaticDuctObstruction .neg (.phenotype s_exocrinePancreaticTissueDestruction)"
+      },
+      "need": 1
+    },
+    {
+      "id": "pancreaticDuctObstruction__exocrinePancreaticInsufficiency",
+      "agent": "Pancreatic Duct Obstruction",
+      "effect": "raises",
+      "target": "Exocrine Pancreatic Insufficiency",
+      "meaning": "In cystic fibrosis, pancreatic duct obstruction leads to exocrine pancreatic insufficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_pancreaticDuctObstruction_exocrinePancreaticInsufficiency",
+        "text": "bicarbonate transport lowers exocrine pancreatic insufficiency",
+        "claim": ".effect s_pancreaticDuctObstruction .neg (.phenotype s_exocrinePancreaticInsufficiency)"
+      },
+      "need": 1
+    },
+    {
+      "id": "exocrinePancreaticTissueDestruction__exocrinePancreaticInsufficiency",
+      "agent": "Exocrine Pancreatic Tissue Destruction",
+      "effect": "raises",
+      "target": "Exocrine Pancreatic Insufficiency",
+      "meaning": "In cystic fibrosis, exocrine pancreatic tissue destruction leads to exocrine pancreatic insufficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_exocrinePancreaticTissueDestruction_exocrinePancreaticInsufficiency",
+        "text": "exocrine pancreatic tissue destruction raises exocrine pancreatic insufficiency",
+        "claim": ".effect s_exocrinePancreaticTissueDestruction .pos (.phenotype s_exocrinePancreaticInsufficiency)"
+      },
+      "need": 1
+    },
+    {
+      "id": "exocrinePancreaticTissueDestruction__cfRelatedDiabetes",
+      "agent": "Exocrine Pancreatic Tissue Destruction",
+      "effect": "raises",
+      "target": "CF-Related Diabetes",
+      "meaning": "In cystic fibrosis, exocrine pancreatic tissue destruction leads to cf-related diabetes. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_exocrinePancreaticTissueDestruction_cfRelatedDiabetes",
+        "text": "exocrine pancreatic tissue destruction raises cf-related diabetes",
+        "claim": ".effect s_exocrinePancreaticTissueDestruction .pos (.phenotype s_cfRelatedDiabetes)"
+      },
+      "need": 1
+    },
+    {
+      "id": "exocrinePancreaticInsufficiency__fatMalabsorption",
+      "agent": "Exocrine Pancreatic Insufficiency",
+      "effect": "raises",
+      "target": "Fat Malabsorption",
+      "meaning": "In cystic fibrosis, exocrine pancreatic insufficiency leads to fat malabsorption. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "33526571"
+      ],
+      "lean": {
+        "name": "st_exocrinePancreaticInsufficiency_fatMalabsorption",
+        "text": "exocrine pancreatic insufficiency lowers lipid digestion",
+        "claim": ".effect s_exocrinePancreaticInsufficiency .neg (.process s_fatMalabsorption)"
+      },
+      "need": 1
+    },
+    {
+      "id": "exocrinePancreaticInsufficiency__fatSolubleVitaminDeficiency",
+      "agent": "Exocrine Pancreatic Insufficiency",
+      "effect": "raises",
+      "target": "Fat-Soluble Vitamin Deficiency",
+      "meaning": "In cystic fibrosis, exocrine pancreatic insufficiency leads to fat-soluble vitamin deficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "33526571"
+      ],
+      "lean": {
+        "name": "st_exocrinePancreaticInsufficiency_fatSolubleVitaminDeficiency",
+        "text": "exocrine pancreatic insufficiency raises fat-soluble vitamin deficiency",
+        "claim": ".effect s_exocrinePancreaticInsufficiency .pos (.phenotype s_fatSolubleVitaminDeficiency)"
+      },
+      "need": 1
+    },
+    {
+      "id": "exocrinePancreaticInsufficiency__proteinCalorieMalnutrition",
+      "agent": "Exocrine Pancreatic Insufficiency",
+      "effect": "raises",
+      "target": "Protein-Calorie Malnutrition",
+      "meaning": "In cystic fibrosis, exocrine pancreatic insufficiency leads to protein-calorie malnutrition. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "33526571"
+      ],
+      "lean": {
+        "name": "st_exocrinePancreaticInsufficiency_proteinCalorieMalnutrition",
+        "text": "exocrine pancreatic insufficiency raises protein-calorie malnutrition",
+        "claim": ".effect s_exocrinePancreaticInsufficiency .pos (.phenotype s_proteinCalorieMalnutrition)"
+      },
+      "need": 1
+    },
+    {
+      "id": "fatMalabsorption__fatSolubleVitaminDeficiency",
+      "agent": "Fat Malabsorption",
+      "effect": "raises",
+      "target": "Fat-Soluble Vitamin Deficiency",
+      "meaning": "In cystic fibrosis, fat malabsorption leads to fat-soluble vitamin deficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "33526571"
+      ],
+      "lean": {
+        "name": "st_fatMalabsorption_fatSolubleVitaminDeficiency",
+        "text": "lipid digestion lowers fat-soluble vitamin deficiency",
+        "claim": ".effect s_fatMalabsorption .neg (.phenotype s_fatSolubleVitaminDeficiency)"
+      },
+      "need": 1
+    },
+    {
+      "id": "fatMalabsorption__proteinCalorieMalnutrition",
+      "agent": "Fat Malabsorption",
+      "effect": "raises",
+      "target": "Protein-Calorie Malnutrition",
+      "meaning": "In cystic fibrosis, fat malabsorption leads to protein-calorie malnutrition. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "33178516"
+      ],
+      "lean": {
+        "name": "st_fatMalabsorption_proteinCalorieMalnutrition",
+        "text": "lipid digestion lowers protein-calorie malnutrition",
+        "claim": ".effect s_fatMalabsorption .neg (.phenotype s_proteinCalorieMalnutrition)"
+      },
+      "need": 1
+    },
+    {
+      "id": "fatMalabsorption__steatorrhea",
+      "agent": "Fat Malabsorption",
+      "effect": "raises",
+      "target": "Steatorrhea",
+      "meaning": "Fat malabsorption from pancreatic insufficiency gives bulky, greasy stools. The quote must name steatorrhoea (fatty/greasy stools, raised faecal fat) itself and say that fat malabsorption or exocrine pancreatic insufficiency in cystic fibrosis causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_fatMalabsorption_steatorrhea",
+        "text": "lipid digestion lowers steatorrhea",
+        "claim": ".effect s_fatMalabsorption .neg (.phenotype p_steatorrhea)"
+      },
+      "need": 1
+    },
+    {
+      "id": "fatSolubleVitaminDeficiency__cfBoneDisease",
+      "agent": "Fat-Soluble Vitamin Deficiency",
+      "effect": "raises",
+      "target": "CF Bone Disease",
+      "meaning": "In cystic fibrosis, fat-soluble vitamin deficiency leads to cf bone disease. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "15613415"
+      ],
+      "lean": {
+        "name": "st_fatSolubleVitaminDeficiency_cfBoneDisease",
+        "text": "fat-soluble vitamin deficiency raises cf bone disease",
+        "claim": ".effect s_fatSolubleVitaminDeficiency .pos (.phenotype s_cfBoneDisease)"
+      },
+      "need": 1
+    },
+    {
+      "id": "proteinCalorieMalnutrition__cfBoneDisease",
+      "agent": "Protein-Calorie Malnutrition",
+      "effect": "raises",
+      "target": "CF Bone Disease",
+      "meaning": "In cystic fibrosis, protein-calorie malnutrition leads to cf bone disease. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "33526571"
+      ],
+      "lean": {
+        "name": "st_proteinCalorieMalnutrition_cfBoneDisease",
+        "text": "protein-calorie malnutrition raises cf bone disease",
+        "claim": ".effect s_proteinCalorieMalnutrition .pos (.phenotype s_cfBoneDisease)"
+      },
+      "need": 1
+    },
+    {
+      "id": "proteinCalorieMalnutrition__rectalProlapse",
+      "agent": "Protein-Calorie Malnutrition",
+      "effect": "raises",
+      "target": "Rectal Prolapse",
+      "meaning": "Bulky malabsorptive stools, straining and malnutrition give rectal prolapse. The quote must name rectal prolapse itself and say that malabsorption, bulky stools or malnutrition in cystic fibrosis causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_proteinCalorieMalnutrition_rectalProlapse",
+        "text": "protein-calorie malnutrition raises rectal prolapse",
+        "claim": ".effect s_proteinCalorieMalnutrition .pos (.phenotype p_rectalProlapse)"
+      },
+      "need": 1
+    },
+    {
+      "id": "proteinCalorieMalnutrition__gastroesophagealReflux",
+      "agent": "Protein-Calorie Malnutrition",
+      "effect": "raises",
+      "target": "Gastroesophageal Reflux",
+      "meaning": "Malnutrition in cystic fibrosis is one cause of gastro-oesophageal reflux. The quote must name gastro-oesophageal reflux (GERD) itself and say that malnutrition or poor nutritional status causes or raises it. A quote naming only cystic fibrosis, cough or lung disease as the cause is not this link.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_proteinCalorieMalnutrition_gastroesophagealReflux",
+        "text": "protein-calorie malnutrition raises gastroesophageal reflux",
+        "claim": ".effect s_proteinCalorieMalnutrition .pos (.phenotype p_gastroesophagealReflux)"
+      },
+      "need": 1
+    },
+    {
+      "id": "proteinCalorieMalnutrition__delayedPuberty",
+      "agent": "Protein-Calorie Malnutrition",
+      "effect": "raises",
+      "target": "Delayed Puberty",
+      "meaning": "Chronic malnutrition delays puberty. The quote must name delayed puberty itself and say that malnutrition or poor nutritional status causes it. A quote naming only chronic disease or lung disease as the cause is not this link.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_proteinCalorieMalnutrition_delayedPuberty",
+        "text": "protein-calorie malnutrition raises delayed puberty",
+        "claim": ".effect s_proteinCalorieMalnutrition .pos (.phenotype p_delayedPuberty)"
+      },
+      "need": 1
+    },
+    {
+      "id": "proteinCalorieMalnutrition__failureToThrive",
+      "agent": "Protein-Calorie Malnutrition",
+      "effect": "raises",
+      "target": "Failure to Thrive",
+      "meaning": "Malabsorption and raised energy expenditure give failure to thrive in infancy. The quote must name failure to thrive (poor weight gain or growth) itself and say that malabsorption, pancreatic insufficiency or malnutrition in cystic fibrosis causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_proteinCalorieMalnutrition_failureToThrive",
+        "text": "protein-calorie malnutrition raises failure to thrive",
+        "claim": ".effect s_proteinCalorieMalnutrition .pos (.phenotype p_failureToThrive)"
+      },
+      "need": 1
+    },
+    {
+      "id": "proteinCalorieMalnutrition__shortStature",
+      "agent": "Protein-Calorie Malnutrition",
+      "effect": "raises",
+      "target": "Short Stature",
+      "meaning": "Chronic malnutrition reduces linear growth. The quote must name short stature (reduced height, stunted or impaired linear growth) itself and say that malnutrition or poor nutritional status causes it. A quote naming only chronic disease as the cause is not this link.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_proteinCalorieMalnutrition_shortStature",
+        "text": "protein-calorie malnutrition raises short stature",
+        "claim": ".effect s_proteinCalorieMalnutrition .pos (.phenotype p_shortStature)"
+      },
+      "need": 1
+    },
+    {
+      "id": "intestinalObstruction__meconiumIleus",
+      "agent": "Intestinal Obstruction",
+      "effect": "raises",
+      "target": "Meconium Ileus",
+      "meaning": "Thick, tenacious meconium obstructs the neonatal ileum. The quote must name meconium ileus itself and say that CFTR dysfunction or thick intraluminal meconium in cystic fibrosis causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_intestinalObstruction_meconiumIleus",
+        "text": "intestinal obstruction raises meconium ileus",
+        "claim": ".effect s_intestinalObstruction .pos (.phenotype p_meconiumIleus)"
+      },
+      "need": 1
+    },
+    {
+      "id": "intestinalObstruction__distalIntestinalObstructionSyndrome",
+      "agent": "Intestinal Obstruction",
+      "effect": "raises",
+      "target": "Distal Intestinal Obstruction Syndrome",
+      "meaning": "Thick intestinal contents obstruct the distal ileum and caecum. The quote must name distal intestinal obstruction syndrome (DIOS) itself and say that intraluminal obstruction or thick secretions in cystic fibrosis causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_intestinalObstruction_distalIntestinalObstructionSyndrome",
+        "text": "intestinal obstruction raises intestinal obstruction",
+        "claim": ".effect s_intestinalObstruction .pos (.phenotype p_distalIntestinalObstructionSyndrome)"
+      },
+      "need": 1
+    },
+    {
+      "id": "hepatobiliaryObstruction__focalBiliaryCirrhosis",
+      "agent": "Hepatobiliary Obstruction",
+      "effect": "raises",
+      "target": "Focal Biliary Cirrhosis",
+      "meaning": "Obstruction of intrahepatic bile ducts by thick bile gives focal biliary cirrhosis. The quote must name focal biliary cirrhosis itself and say that hepatobiliary or bile-duct obstruction in cystic fibrosis causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_hepatobiliaryObstruction_focalBiliaryCirrhosis",
+        "text": "hepatobiliary obstruction raises biliary cirrhosis",
+        "claim": ".effect s_hepatobiliaryObstruction .pos (.phenotype p_focalBiliaryCirrhosis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "hepatobiliaryObstruction__portalHypertension",
+      "agent": "Hepatobiliary Obstruction",
+      "effect": "raises",
+      "target": "Portal Hypertension",
+      "meaning": "CF biliary cirrhosis raises portal venous pressure. The quote must name portal hypertension itself and say that CF liver disease, biliary cirrhosis or hepatobiliary obstruction causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_hepatobiliaryObstruction_portalHypertension",
+        "text": "hepatobiliary obstruction raises portal hypertension",
+        "claim": ".effect s_hepatobiliaryObstruction .pos (.phenotype p_portalHypertension)"
+      },
+      "need": 1
+    },
+    {
+      "id": "sweatGlandDysfunction__hyponatremicDehydration",
+      "agent": "Sweat Gland Dysfunction",
+      "effect": "raises",
+      "target": "Hyponatremic Dehydration",
+      "meaning": "In cystic fibrosis, sweat gland dysfunction leads to hyponatremic dehydration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "30986316"
+      ],
+      "lean": {
+        "name": "st_sweatGlandDysfunction_hyponatremicDehydration",
+        "text": "chloride transport lowers hyponatremic dehydration",
+        "claim": ".effect s_sweatGlandDysfunction .neg (.phenotype s_hyponatremicDehydration)"
+      },
+      "need": 1
+    },
+    {
+      "id": "vasDeferensAgenesis__maleInfertility",
+      "agent": "Vas Deferens Agenesis",
+      "effect": "raises",
+      "target": "Male Infertility",
+      "meaning": "Congenital bilateral absence of the vas deferens gives obstructive azoospermia. The quote must name male infertility (azoospermia) itself and say that vas deferens agenesis (CBAVD) in cystic fibrosis causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_vasDeferensAgenesis_maleInfertility",
+        "text": "vas deferens agenesis raises male infertility",
+        "claim": ".effect s_vasDeferensAgenesis .pos (.phenotype p_maleInfertility)"
+      },
+      "need": 1
+    },
+    {
+      "id": "sinonasalDisease__nasalPolyposis",
+      "agent": "Sinonasal Disease",
+      "effect": "raises",
+      "target": "Nasal Polyposis",
+      "meaning": "Chronic sinonasal CFTR disease gives nasal polyps. The quote must name nasal polyposis (nasal polyps) itself and say that sinonasal disease or CFTR dysfunction in cystic fibrosis causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_sinonasalDisease_nasalPolyposis",
+        "text": "sinonasal disease raises nasal polyposis",
+        "claim": ".effect s_sinonasalDisease .pos (.phenotype p_nasalPolyposis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "sinonasalDisease__chronicSinusitis",
+      "agent": "Sinonasal Disease",
+      "effect": "raises",
+      "target": "Chronic Sinusitis",
+      "meaning": "Impaired sinus clearance gives chronic rhinosinusitis. The quote must name chronic sinusitis (chronic rhinosinusitis) itself and say that sinonasal CFTR disease or impaired sinus clearance in cystic fibrosis causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_sinonasalDisease_chronicSinusitis",
+        "text": "sinonasal disease raises chronic sinusitis",
+        "claim": ".effect s_sinonasalDisease .pos (.phenotype p_chronicSinusitis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cfBoneDisease__osteoporosis",
+      "agent": "CF Bone Disease",
+      "effect": "raises",
+      "target": "Osteoporosis",
+      "meaning": "CF bone disease lowers bone mineral density. The quote must name osteoporosis (low bone mineral density, osteopenia) itself and say that CF bone disease (CF-related bone disease, its bone loss) causes it. A quote naming only chronic disease or cystic fibrosis as the cause is not this link.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_cfBoneDisease_osteoporosis",
+        "text": "cf bone disease raises osteoporosis",
+        "claim": ".effect s_cfBoneDisease .pos (.phenotype p_osteoporosis)"
+      },
+      "need": 1
+    }
+  ]
+}

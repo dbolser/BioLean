@@ -1,6 +1,6 @@
 id	label	lineage	markers	functions	go_functions	gocam_functions	mouse_go_functions	def_text_functions	search_functions	logdef_functions	hubmap_markers	quoted_lineage	quoted_markers	quoted_functions	def_pmids
 CL:0000041	mature eosinophil	3	1	3	1	0	0	0	0	0	0	0	1	0	
-CL:0000043	mature basophil	3	0	6	0	0	0	0	0	0	0	0	0	0	18466030|19231594|20837449
+CL:0000043	mature basophil	3	0	6	0	0	0	0	0	0	0	0	1	0	18466030|19231594|20837449
 CL:0000084	T cell	2	0	1	89	16	105	0	0	12	0	1	1	0	
 CL:0000091	Kupffer cell	1	4	1	0	0	5	0	0	0	0	0	0	0	15771589|17105582
 CL:0000092	osteoclast	4	2	1	3	0	28	0	0	0	0	0	0	0	10428500|15055519|17380158
@@ -18,7 +18,7 @@ CL:0000453	Langerhans cell	3	1	1	0	0	0	0	0	0	0	0	0	0	18082389|17850486
 CL:0000484	connective tissue type mast cell	2	0	0	0	0	0	0	0	0	0	0	1	2	19923473|9354811
 CL:0000485	mucosal type mast cell	1	0	1	0	0	0	0	0	0	0	0	0	0	19923473|9354811
 CL:0000492	CD4-positive helper T cell	2	0	1	11	7	3	0	0	0	3	0	0	0	
-CL:0000542	lymphocyte	2	0	0	5	0	11	0	0	4	0	0	1	0	
+CL:0000542	lymphocyte	2	0	0	5	0	11	0	0	4	0	1	1	0	
 CL:0000545	T-helper 1 cell	1	2	1	1	0	3	0	0	1	10	0	0	0	19375293|20303875|22343568
 CL:0000546	T-helper 2 cell	2	2	1	5	0	2	0	0	0	10	0	0	0	19375293|20103781|22343568
 CL:0000560	band form neutrophil	2	5	0	0	0	0	0	0	0	0	0	0	1	10618520|12560239|15514007
@@ -108,7 +108,7 @@ CL:0000867	secondary lymphoid organ macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0
 CL:0000868	lymph node macrophage	1	3	0	0	0	0	0	0	0	0	0	0	1	11971865
 CL:0000869	tonsillar macrophage	1	0	1	0	0	0	0	0	0	0	0	1	0	16048540
 CL:0000870	Peyer's patch macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	
-CL:0000871	splenic macrophage	2	0	1	0	0	0	0	0	0	0	0	0	0	15771589|16322748
+CL:0000871	splenic macrophage	2	0	1	0	0	0	0	0	0	0	0	1	0	15771589|16322748
 CL:0000872	splenic marginal zone macrophage	1	5	0	0	0	0	0	2	0	4	0	0	0	16861066
 CL:0000873	splenic metallophillic macrophage	1	3	0	0	0	0	0	0	0	0	0	0	1	20018690
 CL:0000874	splenic red pulp macrophage	1	7	2	0	0	0	0	0	0	6	0	0	0	19644016
@@ -123,7 +123,7 @@ CL:0000882	thymic medullary macrophage	1	0	0	0	0	0	0	0	0	17	0	0	0	9048205
 CL:0000883	thymic cortical macrophage	1	0	0	0	0	0	0	0	0	11	0	0	2	9048205
 CL:0000884	mucosa-associated lymphoid tissue macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	19906191
 CL:0000885	gut-associated lymphoid tissue macrophage	1	0	1	0	0	0	0	0	0	0	0	0	0	19906191
-CL:0000886	nasal and broncial associated lymphoid tissue macrophage	1	0	1	0	0	0	0	0	0	0	0	0	0	16048540
+CL:0000886	nasal and broncial associated lymphoid tissue macrophage	1	0	1	0	0	0	0	0	0	0	0	1	0	16048540
 CL:0000887	lymph node subcapsular sinus macrophage	1	1	1	0	0	0	0	0	0	9	0	0	0	14668803|17934446|20228797
 CL:0000888	lymph node tingible body macrophage	1	0	2	0	0	0	0	0	0	8	0	0	0	19631584
 CL:0000889	myeloid suppressor cell	1	2	1	0	0	0	0	0	0	0	0	0	0	16168663|17016554|17016559

@@ -15,6 +15,22 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   wording does the same: its earlier whole was the draws' luck. Opus calls all 3 whole. Facts stated 768 to 764.
   `docs/g1-judge.md`, "G1.13v".
 
+## 2026-12-16 (G2.18c lymphocyte lineage and G2.18b round 3: 4 cells gain)
+
+- **Cells share 257 to 261 of 576 (44.6 to 45.3 percent; 207 to 209 without mouse); G2 is 45.3.** Lymphocyte joins on
+  its lineage: exact-phrase search of Europe PMC full texts found "Lymphocytes are mononuclear leukocytes" (PMID
+  36679773, human blood) and "Lymphocytes and monocytes are mononuclear leucocytes" (36343283); Haiku and Opus kept
+  both. Mature basophil (CD25, "Normal mature basophils express CD25 ...", 36537621), splenic macrophage (CHRNA7,
+  "Splenic macrophages express α-7 nicotinic acetylcholine receptors", 40613006) and nasal/bronchial-associated
+  lymphoid tissue macrophage (F4/80, "NALT macrophages (CD11b+F4/80+)", 35196817, mouse) gain a marker.
+- **The 5 cells' CL definition papers have no open full text**, so the second candidates came from phrase search for
+  definition-style sentences ("mature basophils express", "splenic macrophages express", "NALT macrophages") instead.
+  It finds a marker sentence where the cell's own name is common enough in full texts; for gut-associated lymphoid
+  tissue macrophage and mesangial phagocyte it found none that names the cell (papers say "intestinal" or
+  "glomerular" macrophages, the cell's kin or a wider group).
+- The lead rejected the definition paper's own basophil phenotype (PMID 18466030, "basophils in control cases ... CD25
+  (dim)") as about basophils as a whole, as for the 3 earlier basophil quotes.
+
 ## 2026-12-16 (G1.13t, u: the facts the closure rebuild lost, stated as claims)
 
 - **G1 96.7 to 98.0 percent (291 to 295 of 301).** 3.3.4.1-7, 3.4.2-2, 3.4.2-7 and 3.8.4.3-2 are whole again for

@@ -1,0 +1,5 @@
+id	link	pmid	quote	stance
+CL_0000043-marker-01	CL_0000043-marker	36537621	Normal mature basophils express CD25, CD33, CD44, CD123, CD203c, and FcεRI but do not express substantial amounts of CD30, CD34, or CD117 (Florian et al., 2006).	support
+CL_0000043-marker-02	CL_0000043-marker	18466030	Basophils in control cases were all positive for CD9, CD13, CD22, CD25 (dim), CD33, CD36, CD38 (bright), CD45 (dimmer than lymphocytes and brighter than myeloblasts), and CD123 (bright), and were negative for CD19, CD34, CD64, CD117, and HLA-DR.	support
+CL_0000871-marker-01	CL_0000871-marker	40613006	Splenic macrophages express α-7 nicotinic acetylcholine receptors, the activation of which inhibits inflammatory cytokine secretion (Wang et al., 2003).	support
+CL_0000886-marker-01	CL_0000886-marker	35196817	We found that TLR4 expression on cell surface examined by flow cytometry was decreased in NALT CD11c+ monocytes of LPS-pretreated mice compared with that in naive mice, while the expression in NALT macrophages (CD11b+F4/80+) and neutrophils (CD11b+Gr-1+) was comparable in both groups (Fig. 1F and S2A).	support

@@ -1,0 +1,231 @@
+{
+  "_about": "The 15 DisMech links of malaria (BioLean/Lib/Diseases/Malaria.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+  "context": "malaria",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.Malaria"
+    ],
+    "namespace": "BioLean.Diseases.Malaria"
+  },
+  "links": [
+    {
+      "id": "mosquitoInoculationAndSporozoiteSkinToLiverMigration__cspMediatedHepatocyteInvasionAndHepaticSchizogony",
+      "agent": "Mosquito inoculation and sporozoite skin-to-liver migration",
+      "effect": "raises",
+      "target": "CSP-mediated hepatocyte invasion and hepatic schizogony",
+      "meaning": "In malaria, mosquito inoculation and sporozoite skin-to-liver migration leads to csp-mediated hepatocyte invasion and hepatic schizogony. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_mosquitoInoculationAndSporozoiteSkinToLiverMigration_cspMediatedHepatocyteInvasionAndHepaticSchizogony",
+        "text": "mosquito inoculation and sporozoite skin-to-liver migration raises csp-mediated hepatocyte invasion and hepatic schizogony",
+        "claim": ".effect s_mosquitoInoculationAndSporozoiteSkinToLiverMigration .pos (.phenotype s_cspMediatedHepatocyteInvasionAndHepaticSchizogony)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cspMediatedHepatocyteInvasionAndHepaticSchizogony__infectedErythrocyteSequestrationAndCytoadherence",
+      "agent": "CSP-mediated hepatocyte invasion and hepatic schizogony",
+      "effect": "raises",
+      "target": "Infected erythrocyte sequestration and cytoadherence",
+      "meaning": "In malaria, csp-mediated hepatocyte invasion and hepatic schizogony leads to infected erythrocyte sequestration and cytoadherence. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_cspMediatedHepatocyteInvasionAndHepaticSchizogony_infectedErythrocyteSequestrationAndCytoadherence",
+        "text": "csp-mediated hepatocyte invasion and hepatic schizogony raises infected erythrocyte sequestration and cytoadherence",
+        "claim": ".effect s_cspMediatedHepatocyteInvasionAndHepaticSchizogony .pos (.process s_infectedErythrocyteSequestrationAndCytoadherence)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cspMediatedHepatocyteInvasionAndHepaticSchizogony__hypnozoitePersistenceAndVivaxRelapse",
+      "agent": "CSP-mediated hepatocyte invasion and hepatic schizogony",
+      "effect": "raises",
+      "target": "Hypnozoite persistence and vivax relapse",
+      "meaning": "In malaria, csp-mediated hepatocyte invasion and hepatic schizogony leads to hypnozoite persistence and vivax relapse. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_cspMediatedHepatocyteInvasionAndHepaticSchizogony_hypnozoitePersistenceAndVivaxRelapse",
+        "text": "csp-mediated hepatocyte invasion and hepatic schizogony raises hypnozoite persistence and vivax relapse",
+        "claim": ".effect s_cspMediatedHepatocyteInvasionAndHepaticSchizogony .pos (.phenotype s_hypnozoitePersistenceAndVivaxRelapse)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cspMediatedHepatocyteInvasionAndHepaticSchizogony__erythrocyticSchizontRuptureAndMalariaParoxysm",
+      "agent": "CSP-mediated hepatocyte invasion and hepatic schizogony",
+      "effect": "raises",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm",
+      "meaning": "In malaria, csp-mediated hepatocyte invasion and hepatic schizogony leads to erythrocytic schizont rupture and malaria paroxysm. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_cspMediatedHepatocyteInvasionAndHepaticSchizogony_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "csp-mediated hepatocyte invasion and hepatic schizogony raises erythrocytic schizont rupture and malaria paroxysm",
+        "claim": ".effect s_cspMediatedHepatocyteInvasionAndHepaticSchizogony .pos (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      },
+      "need": 1
+    },
+    {
+      "id": "erythrocyticSchizontRuptureAndMalariaParoxysm__fever",
+      "agent": "Erythrocytic schizont rupture and malaria paroxysm",
+      "effect": "raises",
+      "target": "Fever",
+      "meaning": "Rupture of erythrocytic schizonts releases merozoites with pyrogens (haemozoin, GPI toxins) that drive the cytokine surge of the malaria paroxysm. The quote must name fever itself and say that schizont rupture, merozoite release or the parasite's pyrogens cause the fever in malaria. Fever listed only as a malaria symptom, without the cause, is not the link.",
+      "seed_pmids": [
+        "21499691"
+      ],
+      "lean": {
+        "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_fever",
+        "text": "erythrocytic schizont rupture and malaria paroxysm raises fever",
+        "claim": ".effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_fever)"
+      },
+      "need": 1
+    },
+    {
+      "id": "erythrocyticSchizontRuptureAndMalariaParoxysm__chills",
+      "agent": "Erythrocytic schizont rupture and malaria paroxysm",
+      "effect": "raises",
+      "target": "Chills",
+      "meaning": "The malaria paroxysm opens with a cold stage of rigors and chills at schizont rupture. The quote must name chills (or rigors/the cold stage) itself and say that schizont rupture or the paroxysm causes them in malaria.",
+      "seed_pmids": [
+        "21499691"
+      ],
+      "lean": {
+        "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_chills",
+        "text": "erythrocytic schizont rupture and malaria paroxysm raises chills",
+        "claim": ".effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_chills)"
+      },
+      "need": 1
+    },
+    {
+      "id": "infectedErythrocyteSequestrationAndCytoadherence__bloodBrainBarrierDysfunctionInCerebralMalaria",
+      "agent": "Infected erythrocyte sequestration and cytoadherence",
+      "effect": "raises",
+      "target": "Blood-brain barrier dysfunction in cerebral malaria",
+      "meaning": "In malaria, infected erythrocyte sequestration and cytoadherence leads to blood-brain barrier dysfunction in cerebral malaria. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_infectedErythrocyteSequestrationAndCytoadherence_bloodBrainBarrierDysfunctionInCerebralMalaria",
+        "text": "infected erythrocyte sequestration and cytoadherence raises blood-brain barrier dysfunction in cerebral malaria",
+        "claim": ".effect s_infectedErythrocyteSequestrationAndCytoadherence .pos (.phenotype s_bloodBrainBarrierDysfunctionInCerebralMalaria)"
+      },
+      "need": 1
+    },
+    {
+      "id": "infectedErythrocyteSequestrationAndCytoadherence__epcrAssociatedEndothelialPathology",
+      "agent": "Infected erythrocyte sequestration and cytoadherence",
+      "effect": "raises",
+      "target": "EPCR-associated endothelial pathology",
+      "meaning": "In malaria, infected erythrocyte sequestration and cytoadherence leads to epcr-associated endothelial pathology. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "27939609"
+      ],
+      "lean": {
+        "name": "st_infectedErythrocyteSequestrationAndCytoadherence_epcrAssociatedEndothelialPathology",
+        "text": "infected erythrocyte sequestration and cytoadherence raises epcr-associated endothelial pathology",
+        "claim": ".effect s_infectedErythrocyteSequestrationAndCytoadherence .pos (.phenotype s_epcrAssociatedEndothelialPathology)"
+      },
+      "need": 1
+    },
+    {
+      "id": "bloodBrainBarrierDysfunctionInCerebralMalaria__coma",
+      "agent": "Blood-brain barrier dysfunction in cerebral malaria",
+      "effect": "raises",
+      "target": "Coma",
+      "meaning": "Blood-brain barrier breakdown in cerebral malaria gives coma. The quote must name coma (unarousable coma) itself and say that blood-brain barrier breakdown or dysfunction (brain swelling, vascular leak) causes it. A quote naming only cerebral malaria or sequestration as the cause, or coma as a feature of cerebral malaria, is not this link.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_bloodBrainBarrierDysfunctionInCerebralMalaria_coma",
+        "text": "blood-brain barrier dysfunction in cerebral malaria raises coma",
+        "claim": ".effect s_bloodBrainBarrierDysfunctionInCerebralMalaria .pos (.phenotype p_coma)"
+      },
+      "need": 1
+    },
+    {
+      "id": "bloodBrainBarrierDysfunctionInCerebralMalaria__seizure",
+      "agent": "Blood-brain barrier dysfunction in cerebral malaria",
+      "effect": "raises",
+      "target": "Seizure",
+      "meaning": "Blood-brain barrier dysfunction in cerebral malaria provokes seizures. The quote must name seizures (convulsions) itself and say that blood-brain barrier breakdown or dysfunction (brain swelling, vascular leak) causes them. A quote naming only cerebral malaria or sequestration as the cause is not this link.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_bloodBrainBarrierDysfunctionInCerebralMalaria_seizure",
+        "text": "blood-brain barrier dysfunction in cerebral malaria raises seizure",
+        "claim": ".effect s_bloodBrainBarrierDysfunctionInCerebralMalaria .pos (.phenotype p_seizure)"
+      },
+      "need": 1
+    },
+    {
+      "id": "aboDependentRosettingAndSevereMalariaRisk__infectedErythrocyteSequestrationAndCytoadherence",
+      "agent": "ABO-dependent rosetting and severe malaria risk",
+      "effect": "raises",
+      "target": "Infected erythrocyte sequestration and cytoadherence",
+      "meaning": "In malaria, abo-dependent rosetting and severe malaria risk leads to infected erythrocyte sequestration and cytoadherence. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [
+        "37708213"
+      ],
+      "lean": {
+        "name": "st_aboDependentRosettingAndSevereMalariaRisk_infectedErythrocyteSequestrationAndCytoadherence",
+        "text": "abo-dependent rosetting and severe malaria risk raises infected erythrocyte sequestration and cytoadherence",
+        "claim": ".effect s_aboDependentRosettingAndSevereMalariaRisk .pos (.process s_infectedErythrocyteSequestrationAndCytoadherence)"
+      },
+      "need": 1
+    },
+    {
+      "id": "bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia__anemia",
+      "agent": "Bystander Destruction of Uninfected Erythrocytes in Severe Malarial Anemia",
+      "effect": "raises",
+      "target": "Anemia",
+      "meaning": "In severe malaria, uninfected as well as parasitised red cells are destroyed and cleared, giving anaemia. The quote must name anaemia itself (a low haemoglobin, severe malarial anaemia) and say that destruction or clearance of (uninfected) erythrocytes, haemolysis or dyserythropoiesis in malaria causes it. Parasitaemia beside a low haemoglobin, without the causal step, is not the link.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia_anemia",
+        "text": "bystander destruction of uninfected erythrocytes in severe malarial anemia raises anemia",
+        "claim": ".effect s_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia .pos (.phenotype p_anemia)"
+      },
+      "need": 1
+    },
+    {
+      "id": "hypnozoitePersistenceAndVivaxRelapse__relapsingVivaxFeverEpisodes",
+      "agent": "Hypnozoite persistence and vivax relapse",
+      "effect": "raises",
+      "target": "Relapsing vivax fever episodes",
+      "meaning": "Dormant liver hypnozoites reactivate weeks to months later, giving relapsing P. vivax fever episodes. The quote must name the relapse (relapsing vivax fever, a vivax relapse) itself and say that hypnozoite persistence or reactivation causes it.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_hypnozoitePersistenceAndVivaxRelapse_relapsingVivaxFeverEpisodes",
+        "text": "hypnozoite persistence and vivax relapse raises recurrent fever",
+        "claim": ".effect s_hypnozoitePersistenceAndVivaxRelapse .pos (.phenotype p_relapsingVivaxFeverEpisodes)"
+      },
+      "need": 1
+    },
+    {
+      "id": "reducedK13AbundanceAndHemoglobinEndocytosis__artemisininPartialResistance",
+      "agent": "Reduced K13 Abundance and Hemoglobin Endocytosis",
+      "effect": "raises",
+      "target": "Artemisinin Partial Resistance",
+      "meaning": "In malaria, reduced k13 abundance and hemoglobin endocytosis leads to artemisinin partial resistance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_reducedK13AbundanceAndHemoglobinEndocytosis_artemisininPartialResistance",
+        "text": "endocytosis lowers artemisinin partial resistance",
+        "claim": ".effect s_reducedK13AbundanceAndHemoglobinEndocytosis .neg (.phenotype s_artemisininPartialResistance)"
+      },
+      "need": 1
+    },
+    {
+      "id": "raisedBaselineParasiteStressResponse__artemisininPartialResistance",
+      "agent": "Raised Baseline Parasite Stress Response",
+      "effect": "raises",
+      "target": "Artemisinin Partial Resistance",
+      "meaning": "In malaria, raised baseline parasite stress response leads to artemisinin partial resistance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_raisedBaselineParasiteStressResponse_artemisininPartialResistance",
+        "text": "raised baseline parasite stress response raises artemisinin partial resistance",
+        "claim": ".effect s_raisedBaselineParasiteStressResponse .pos (.phenotype s_artemisininPartialResistance)"
+      },
+      "need": 1
+    }
+  ]
+}
