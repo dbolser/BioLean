@@ -33,8 +33,9 @@ Files:
   specified it is incoherent in 5 percent of clade pairs. Program 01's gate D3, written in advance,
   says not to build the Lean prototype on these results. As a predictor it is no better than "agree
   with your relatives" (0.36 precision each).
-- **Today's core, 85 rows: 19 PASS, 7 FAIL, 43 SILENT, 16 INEXPRESSIBLE.** 6 of the 7 failures are
-  free narrowing (rat gallbladder, human CMAH, Epifagus photosynthesis from a textbook sentence).
+- **Today's core, 85 rows: 18 PASS, 8 FAIL, 43 SILENT, 16 INEXPRESSIBLE** (rescored 2026-12-16 after the
+  closure rebuild; 19 PASS, 7 FAIL before). 7 of the 8 failures are free narrowing (rat gallbladder, human CMAH,
+  icefish haemoglobin, Epifagus photosynthesis from a textbook sentence).
   Homology and "no animal has X" can already be stated (RO:0002158 "shares ancestor with"; `notRel`).
   What is missing is rules, not claim shapes.
 - **What matters now.** (k) needs three core changes: an ancestor (bracket) rule, a default rule
@@ -304,18 +305,19 @@ stated, so 25 are scored.
 
 ### 5.7 Today's core (option c)
 
-On all 85 rows: **19 PASS, 7 FAIL, 43 SILENT, 16 INEXPRESSIBLE.**
+On all 85 rows: **18 PASS, 8 FAIL, 43 SILENT, 16 INEXPRESSIBLE** (rescored 2026-12-16, section 5.8; 19 PASS and
+7 FAIL in the original run).
 
 | finding | rows | pin |
 |---|---|---|
-| Free narrowing gives a species what it lost. Mouse and human "establish" Euarchontoglires (biolib knows two children there), then the is_a law passes 8/9 to the rat | RM1, RM2, RM3, RM5, D06- | `rm1_rat_gallbladder`, `d06_human_cmah` |
+| Free narrowing gives a species what it lost. Mouse and human "establish" Euarchontoglires (biolib knows two children there), then the is_a law passes 8/9 to the rat | RM1, RM2, RM3, RM5, D06-, D08- (since G1.13s) | `rm1_rat_gallbladder`, `d06_human_cmah` |
 | The same mechanism is right when nothing changed | RMT1, D15-, TB4 | `d15_mouse_cytb`, `tb4_viscum` |
 | A textbook universal narrows to a plant that lost photosynthesis. Round 3's `most` blocks narrowing (silent) | TB1; TB2, TB3 | `tb1_epifagus`; `#check_failure` |
 | The seventh failure: no population slot, so the surface-fish record speaks for the cave fish | L6- | group pin |
-| Records are fused, not obeyed. With the human CMAH loss entered, `clash` gives contested | D06+ | `d06_clash_contested` |
+| Records are fused, not obeyed. With the human CMAH loss entered, `clash` gives contested | D06+, D08+ (since G1.13s) | `d06_clash_contested` |
 | A weak narrowed generalisation (belief 0.10 to 0.44) pulls a 0.8 loss record below θ | L1, L2, D01+, D03+, D05+ | group pins; L1 `#guard` |
-| The record wins only when nothing else speaks | L4, D02+, D04+, D07+, D08+, D09+, CV1 to CV4, D10+ | group pins |
-| A clade's loss record reaches its members through `notRelSub` | D07+ (Aves), D08+ (icefish family) | `d07_inherited_loss` |
+| The record wins only when nothing else speaks | L4, D02+, D04+, D07+, D09+, CV1 to CV4, D10+ | group pins |
+| A clade's loss record reaches its members through `notRelSub` | D07+ (Aves), D08+ (icefish family; outvoted since G1.13s) | `d07_inherited_loss` |
 | Homology is stateable (RO:0002158) but nothing infers it from shared presence | CV1- to CV4-, CVT1, CVT2, D10- | `homolRow`, `RO.chainOK` pin |
 | "No animal makes carotenoids" is stateable; nothing widens or revises it | H1, H1- | `h1Claim` pin |
 | (c) is incoherent on ribosomes too, not only on transcription | U2 | `u2_cellular_above_eukaryota` |
@@ -324,6 +326,40 @@ On all 85 rows: **19 PASS, 7 FAIL, 43 SILENT, 16 INEXPRESSIBLE.**
 
 Program 01 said "Detection exists. Revision does not." Measured, it is sharper: the core detects a
 recorded loss only as a contested reading, and a universal is never revised by it.
+
+
+### 5.8 Rescore after the closure rebuild (2026-12-16, 01b-r)
+
+G1.13s rebuilt the is_a closure from every used curie, and zebrafish (NCBITaxon:7955) entered it. Only D08's verdicts moved
+(`verdicts` pins in `Descent.lean`; `lean_output.txt` regenerated; `descent_sketch.py check` passes with the new
+numbers).
+
+| row | today's core before | after | mark before | after | why |
+|---|---|---|---|---|---|
+| D08- (record withheld) | unsupported | established (b 0.888) | SILENT | FAIL | notothenia, zebrafish and human establish haemoglobin in Euteleostomi; the is_a law passes it to the icefish |
+| D08+ (family record given) | refuted (d 0.800) | contested (b 0.615, d 0.307) | PASS | SILENT | `clash` fuses the Channichthyidae loss record with that generalisation |
+
+- **Today's core: 18 PASS, 8 FAIL, 43 SILENT, 16 INEXPRESSIBLE** (19 PASS, 7 FAIL before; one row leaves SILENT and
+  one joins it).
+- **Beliefs moved on three more rows, verdicts did not.** L5 0.111 to 0.055 and D05 0.444 to 0.222 (unsupported both
+  times); L6 now narrows from Euteleostomi at 0.888, not from the cave fish's own species at 0.8 (L6- still FAIL, L6
+  still contested).
+- **(b) and (b)+(k) do not move.** The Python sketch walks NCBI lineages (`lineages.tsv`), not `IsA.lean`: (b)+(k)
+  is still 26 R, 4 W, 1 C, 2 S on program 01's 33 cases, and D08- is W, D08+ R, as in the original run.
+- **Program 01's scorecard (5.1) does not move.** D08 is a new case, outside the 33.
+- **E17 predicted this.** More of the taxonomy imported means more clades established from few instances, so more
+  free narrowing. The remaining 39 taxa outside the import will move more rows the same way.
+
+**The rule-4 question.** Should the icefish family's loss record beat a generalisation from three relatives? Section
+2's rule 4 says yes: a record on T, or on a clade containing T, replaces the inference. Today's core says no: `clash`
+fuses them. This is section 5.3's defeat-or-fusion question on one row, with a twist: the record (Channichthyidae) sits
+strictly inside the clade the generalisation came from (Euteleostomi). "The more specific source wins" is the
+standard tie-break for defaults over a hierarchy (specificity in inheritance networks), and it needs no
+retention default, so it is a smaller change than (k). On this set it would also be right everywhere a narrowed
+generalisation now outvotes a narrower record: L1, L2, D01+, D03+, D05+, D06+ and D08+ would read refuted (PASS, not
+SILENT; 18 to 25 PASS), by inspection of the `OBS` lines (each record alone is 4/5 disbelief), not run. It would still be the core's first
+non-monotone rule. Every record here is true by construction, so the set cannot show what specificity costs when a
+narrow record is wrong. Decision for Dan (TODO.md, "Blocked on Dan").
 
 ## 6. Experiments for later
 
@@ -341,8 +377,8 @@ Exit tests are written before the run.
 **Update 2026-12-14 (G1.13s).** Rebuilding the is_a closure from every used curie brought 7 of the 46 in (zebrafish,
 Giardia, chicken, Epifagus among the instances), a partial E17. As predicted, a case failed harder: D08- (icefish
 haemoglobin, record withheld) went from unsupported to established, and D08+ from refuted to contested, since
-notothenia, zebrafish and human now establish haemoglobin in Actinopterygii. No other row moved. The tallies above are
-from the original run.
+notothenia, zebrafish and human now establish haemoglobin in Actinopterygii. No other row moved. Rescored in section
+5.8.
 
 ## 7. What would change the decision
 

@@ -1372,7 +1372,7 @@ EXPECTED = {
     ("sketch", "predict_all", "nearest_S"): 0,
     ("sketch", "kf", "program01"): {"R": 11, "C": 14, "W": 4, "S": 3, "X": 1},
     ("sketch", "kf", "new_plus"): {"C": 9, "R": 4, "S": 1, "X": 1},
-    ("core_marks",): {"PASS": 19, "FAIL": 7, "SILENT": 43, "INEXPRESSIBLE": 16},
+    ("core_marks",): {"PASS": 18, "FAIL": 8, "SILENT": 43, "INEXPRESSIBLE": 16},  # 19, 7 before G1.13s (01b-r)
     ("scorecard", "bk_meas"): {"R": 26, "W": 4, "C": 1, "S": 2},
     ("scorecard", "b_meas"): {"R": 16, "W": 4, "C": 1, "S": 12},
     ("scorecard", "c_meas"): {"R": 3, "W": 5, "S": 25},
