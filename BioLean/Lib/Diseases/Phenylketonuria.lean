@@ -63,7 +63,7 @@ def o_phenylalanineToTyrosineRatio : Entity .phenotype := ⟨"BIOLEAN:phenylketo
 def o_plasmaPrealbumin : Entity .phenotype := ⟨"BIOLEAN:phenylketonuria.biochemical.plasma_prealbumin", "Plasma Prealbumin"⟩
 def o_boneMineralDensityZScore : Entity .phenotype := ⟨"BIOLEAN:phenylketonuria.biochemical.bone_mineral_density_z_score", "Bone Mineral Density Z-score"⟩
 def o_bloodTyrosine : Entity .chemical := ⟨"CHEBI:58315", "L-tyrosine zwitterion"⟩
-def o_phenylpyruvicAcid : Entity .chemical := ⟨"CHEBI:26008", "phenylpyruvate"⟩
+def o_phenylpyruvicAcid : Entity .phenotype := ⟨"BIOLEAN:phenylketonuria.biochemical.phenylpyruvic_acid", "Phenylpyruvic Acid"⟩
 
 /-! ## Genes -/
 
@@ -257,7 +257,7 @@ def links : List UnsignedLink := [
       { pmid := 30570999, polarity := .supports, snippet := "These signs can include musty odor from skin and urine, fair skin, eczema, seizures, tremors, and hyperactivity." }] },
   { id := "phenylketoneAccumulation__phenylalaninuria", agent := s_phenylketoneAccumulation, target := .phenotype p_phenylalaninuria, targetKind := .symptom, linkType := "DIRECT",
     otherRefs := ["ORPHA:716"] },
-  { id := "phenylketoneAccumulation__phenylpyruvicAcid", agent := s_phenylketoneAccumulation, target := .amount o_phenylpyruvicAcid, targetKind := .other, linkType := "DIRECT",
+  { id := "phenylketoneAccumulation__phenylpyruvicAcid", agent := s_phenylketoneAccumulation, target := .phenotype o_phenylpyruvicAcid, targetKind := .other, linkType := "DIRECT",
     candidates := [
       { pmid := 21565303, polarity := .supports, snippet := "The urinary metabolic marker compounds, namely phenylpyruvic acid (PPA), 2-hydroxyphenylacetic acid (oOPAA), 4-hydroxyphenylacetic acid (pOPAA), phenyllactic acid (PLA) and phenylacetic acid (PAA) of phenylketonuric individuals were detected" }] }
 ]

@@ -279,6 +279,20 @@ def test_ids_dismech_gives_are_kept():
     assert link.target.target == ".amount o_serum7DHC"
 
 
+def test_a_biomarker_on_a_steps_term_takes_a_local_id():
+    """G3.4c: a biomarker on a step's own term is that pool measured in a fluid; on the term, the step's link to it
+    would raise itself (Smith-Lemli-Opitz's serum 7-dehydrocholesterol), so it takes a local id."""
+    dhc = {"term": {"id": "CHEBI:17759", "label": "7-dehydrocholesterol"}}
+    doc = {
+        "pathophysiology": [{"name": "7DHC Accumulation", "chemical_entities": [{**dhc, "modifier": "INCREASED"}],
+                             "downstream": [{"target": "Serum 7DHC"}]}],
+        "biochemical": [{"name": "Serum 7DHC", "biomarker_term": dhc}],
+    }
+    (step,), (link,) = (sk := ds.convert(doc, "x", "x.yaml", {})).steps, sk.links
+    assert step.curie == "CHEBI:17759"
+    assert (link.target.kind, link.target.curie) == ("phenotype", "BIOLEAN:x.biochemical.serum_7dhc")
+
+
 def test_genes_without_hgnc_id_are_counted(sk):
     assert sk.stats()["genes_without_id"] == 1
 
