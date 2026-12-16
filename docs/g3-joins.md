@@ -2691,8 +2691,8 @@ Parkinson's (G3.17f): APOE is ready (on step 4 by tau tangle assembly, a weak fi
 the other 9 need step rows: step 5's Lean entity is oxidative phosphorylation (`oxPhos`) but BST1 and FYN reach it
 by reactive oxygen species metabolism, HIP1R and RAB29 by mitochondrion organization; GAK reaches step 28 by synaptic
 vesicle endocytosis (`synapticVesicleCycle`); GPNMB, RIT2 and STK39 (step 7) and SH3GL2 (step 30) are on steps with
-no Lean entity. Coronary artery disease, Alzheimer's, colorectal cancer, MS and type 1 diabetes have no join
-links file yet: register one first (as G3.8c).
+no Lean entity. Coronary artery disease, Alzheimer's, colorectal cancer, MS and type 1 diabetes had no join
+links file yet; since G3.17m the command registers one itself.
 ## G3.8n: asthma, the DisMech links signed and searched
 
 **Steps 0 of 10 and symptoms 0 of 8, unchanged; asthma's lowest share stays 0.** 7 of the 11 step-to-step links now
@@ -5145,3 +5145,25 @@ uv run python scripts/evidence/link_evidence.py review --links data/evidence/${S
 uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $L/Statements.lean $L/Chains.lean \
     data/evidence/${S}_symptom_links.json $L/SymptomStatements.lean
 ```
+
+## G3.17m: a disease's join links file registers itself
+
+**`gene_steps.py links <slug>` no longer stops at a disease with no `data/evidence/<slug>_join_links.json`.** It
+builds what G3.8c, G3.12e and G3.15e wrote by hand from the disease's DisMech skeleton
+(`BioLean/Lib/Diseases/<Slug>.lean`, the slug in CamelCase): an empty links file (`context` from the manifest
+name, `lean.imports` naming `<Slug>.JoinEntities`, the skeleton's namespace) and a `JoinEntities.lean` that
+imports the skeleton (`gene_links.new_links_file`). `--dry-run` writes neither; the first real run writes both,
+with the gene entities. The Lean side (`<Slug>.Joins` in `lakefile.toml` and `data/diseases/lean_models.json`) is
+still added when `render_joins.py` writes `Joins.lean`: registering a model before it has joins would change
+nothing in the measure but would list an empty model. A test checks the rule gives the namespace and imports of
+every file registered by hand (all but Parkinson's, in `BioLean.Stress`); the generated context differs only in
+case for proper-noun diseases (rule: lower the first letter unless the first word has an apostrophe or is all
+capitals, so "Fabry disease" would become "fabry disease"; cosmetic, it only fills the search prompts).
+
+**Dry runs (2026-12-16), links ready / rows to add** (`gene_link_decisions.tsv`, `gene_link_steps.tsv`):
+coronary artery disease 18 / 20, Alzheimer's 4 / 24, colorectal cancer 10 / 12, multiple sclerosis 0 / 9, type 1
+diabetes 0 / 6. Most rows are step readings: the skeleton steps are phenotypes, so each GO term reaching one needs
+`normal`, `dysfunction` or `disorder`.
+
+**Measure unchanged.** `scripts/coverage/g3.py` gives the same report before and after (no data file changes; the
+five stay at 0 percent lowest share, no model registered).

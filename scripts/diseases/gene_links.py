@@ -7,6 +7,9 @@ adds the gene entities the links need to the disease's `JoinEntities.lean`. It i
 
     uv run python scripts/diseases/gene_steps.py links <slug> [--dry-run]
 
+A disease with no links file yet is registered from its DisMech skeleton (`new_links_file`, G3.17m): the first
+real run writes the links file and its `JoinEntities.lean`.
+
 Rules (code, below), then decisions (data):
 
 1. Candidates. A gene with a row in `gene_steps.tsv` for the disease and no gene link yet (by HGNC id). Only
@@ -352,13 +355,52 @@ def add_entities(src: str, namespace: str, entities: list[tuple[str, str, str]])
     return head.rstrip("\n") + "\n" + block + sep + tail
 
 
-def plan_from_repo(slug: str, data: dict, go: Go, protein_names: dict[str, str] | None = None) -> tuple[Plan, Path]:
-    """`plan` with the repository's data for one disease's links file `data`; also the JoinEntities path."""
+def new_links_file(slug: str) -> tuple[dict, str]:
+    """A disease's empty join links file and its `JoinEntities.lean`, from its DisMech skeleton (G3.17m).
+
+    What G3.8c and G3.15e registered by hand: the links file names the skeleton's namespace and a `JoinEntities`
+    module that imports the skeleton. Only for a skeleton at `BioLean/Lib/Diseases/<Slug>.lean`; the Lean side
+    (`Joins` in `lakefile.toml` and `data/diseases/lean_models.json`) waits until `render_joins.py` writes `Joins`.
+    """
+    module = "BioLean.Lib.Diseases." + "".join(w[:1].upper() + w[1:] for w in slug.split("_"))
+    path = module_path(module)
+    if not path.exists():
+        raise SystemExit(f"{path} not found: no DisMech skeleton to register {slug}'s join links on")
+    m = re.search(r"^namespace (\S+)", path.read_text(encoding="utf-8"), re.M)
+    if m is None:
+        raise SystemExit(f"{path} has no namespace")
+    namespace = m[1]
+    name = json.loads((ts.DATA / "manifest.json").read_text(encoding="utf-8"))["checklists"][slug]["name"]
+    first = name.split(" ", 1)[0]
+    context = name if "'" in first or first.isupper() else name[:1].lower() + name[1:]
+    data = {
+        "_about": f"G3.17m: {context}'s join links, registered by `gene_steps.py links` from the DisMech skeleton "
+        f"({module}). One link per checklist gene, treatment or symptom joined to a step.",
+        "context": context,
+        "lean": {"imports": ["BioLean", f"{module}.JoinEntities"], "namespace": namespace},
+        "links": [],
+    }
+    ent_src = (
+        f"import BioLean\nimport {module}\n\n/-!\n# Entities for joining {context}'s checklist items to its model "
+        f"(task G3.17m)\n\nOne entity per linked checklist gene or drug the DisMech skeleton lacks, for\n"
+        f"`data/evidence/{slug}_join_links.json`. Steps, symptoms and the skeleton's genes come from\n"
+        f"`{path.relative_to(ts.ROOT)}`.\n-/\n\nnamespace {namespace}\n\nend {namespace}\n"
+    )
+    return data, ent_src
+
+
+def plan_from_repo(
+    slug: str, data: dict, go: Go, protein_names: dict[str, str] | None = None, ent_src: str | None = None
+) -> tuple[Plan, Path]:
+    """`plan` with the repository's data for one disease's links file `data`; also the JoinEntities path.
+
+    `ent_src` stands in for the JoinEntities file when it is not written yet (a new registration)."""
     ent_module = next((m for m in data["lean"]["imports"] if m.endswith(".JoinEntities")), None)
     if ent_module is None:
         raise SystemExit("the links file names no JoinEntities module in lean.imports")
     ent_path = module_path(ent_module)
-    ent_src = ent_path.read_text(encoding="utf-8")
+    if ent_src is None:
+        ent_src = ent_path.read_text(encoding="utf-8")
     sources = [ent_src] + [module_path(m).read_text(encoding="utf-8") for m in re.findall(r"^import (\S+)", ent_src, re.M)
                            if m != "BioLean" and module_path(m).exists()]  # fmt: skip
     skeleton = next((s for s in sources if "def steps : List Step" in s), None)
@@ -386,12 +428,14 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--links", type=Path, help="Links file (default data/evidence/<slug>_join_links.json).")
     args = ap.parse_args(argv)
     links_path = args.links or ts.ROOT / f"data/evidence/{args.slug}_join_links.json"
-    if not links_path.exists():
-        print(f"{links_path} not found: register the disease's join links first (as G3.8c)", file=sys.stderr)
-        return 2
-    data = json.loads(links_path.read_text(encoding="utf-8"))
+    new_ent_src = None
+    if links_path.exists():
+        data = json.loads(links_path.read_text(encoding="utf-8"))
+    else:
+        data, new_ent_src = new_links_file(args.slug)
+        print(f"{links_path} not found: registering it from the DisMech skeleton (G3.17m)")
     accessions = {r["accession"] for r in ts.read_tsv(ts.JOINS / "gene_steps.tsv") if r["slug"] == args.slug}
-    p, ent_path = plan_from_repo(args.slug, data, Go.load(), protein_names_for(accessions))
+    p, ent_path = plan_from_repo(args.slug, data, Go.load(), protein_names_for(accessions), new_ent_src)
     for k in p.links:
         print(f"{k['id']}\tstep {k['dismech_step']}\t{k['effect']}\t{len(k.get('seed_pmids', []))} seeds\t{k['basis']}")
     for gene, why in p.excluded:
@@ -405,6 +449,9 @@ def main(argv: list[str]) -> int:
         return 0
     data["links"].extend(p.links)
     links_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if new_ent_src is not None and not ent_path.exists():
+        ent_path.parent.mkdir(parents=True, exist_ok=True)
+        ent_path.write_text(new_ent_src, encoding="utf-8")
     if p.entities:
         src = ent_path.read_text(encoding="utf-8")
         ent_path.write_text(add_entities(src, data["lean"]["namespace"], p.entities), encoding="utf-8")
