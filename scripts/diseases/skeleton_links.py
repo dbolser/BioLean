@@ -70,7 +70,7 @@ def flipped(node: Node) -> bool:
     as a chain whose sign reads wrong (tests/test_skeleton_links.py)."""
     if node.node_kind == "other":  # a biomarker DisMech says is low in the disease ("Cortisol", presence DECREASED),
         # unless its name already says so ("Reduced acid alpha-mannosidase activity")
-        return node.presence == "DECREASED" and not LOW.search(node.name)
+        return node.presence.upper() == "DECREASED" and not LOW.search(node.name)
     if node.node_kind != "step":
         return False
     base = node.curie.split("&", 1)[0]
