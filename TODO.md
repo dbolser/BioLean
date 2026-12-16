@@ -1161,7 +1161,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-16 pull request PRNUM (G3.15z, Opus 5.5): **cystinosis lowest share 0 to 31.5 percent, now set by symptoms
+- 2026-12-16 pull request 217 (G3.15z, Opus 5.5): **cystinosis lowest share 0 to 31.5 percent, now set by symptoms
   (29 of 92).** CTNS joins step 1 (5 quotes, 4 papers, GO seeds) and cysteamine joins step 2 (12 quotes, 7
   papers); steps stay 7 of 7. Europe PMC was down all run, so every search and fetch used the PubMed fallback (G3.19).
   Opus rechecked all 21 quotes (19 sound); the lead turned down 2 (a formulation comparison; "crystals" without
