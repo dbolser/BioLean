@@ -48,6 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.15b cystinosis done as PR 204 (symptoms 0 to 28 of 92, steps 7 of 7; lowest stays 0, gene+treatment unjoined; 5 hedged joins + 1 contested step under audit); landing agent merging it.
 - G1.13v re-ground 3 retired A-level terms and Kimball's "bacterium": Opus 5.5 (t3/reground-obsolete-terms), started 2026-12-16.
+- 01b-E17 import program 01b's 39 missing taxa and rescore: Opus 5.5 (t3/import-01b-taxa), started 2026-12-16.
 
 ## Ready
 
