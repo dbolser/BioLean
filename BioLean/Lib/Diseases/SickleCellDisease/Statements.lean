@@ -119,13 +119,7 @@ def st_vasoOcclusion_acuteChestSyndrome : Statement where
     { pmid := 42597301, year := 2026, kind := .observational, polarity := .supports, note := "During vaso-occlusive crises (VOC) the damaged marrow can release larger amounts of fat that may embolize to the lungs and contribute to acute chest syndrome (ACS).8" }
   ]
 
-def st_vasoOcclusion_chestPain : Statement where
-  id := "st_vasoOcclusion_chestPain"
-  text := "vaso-occlusion raises chest pain"
-  claim := .effect s_vasoOcclusion .pos (.phenotype p_chestPain)
-  evidence := [
-    { pmid := 38738097, year := 2024, kind := .observational, polarity := .supports, note := "The patient was subsequently discharged two weeks later upon resolution of his headache and chest pain, which was presumed to be secondary to an acute vaso-occlusive crisis and managed by the primary pediatrics team." }
-  ]
+-- st_vasoOcclusion_chestPain: no sound quote, no statement.
 
 def st_vasoOcclusion_stroke : Statement where
   id := "st_vasoOcclusion_stroke"

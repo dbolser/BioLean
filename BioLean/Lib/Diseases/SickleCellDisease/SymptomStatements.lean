@@ -64,8 +64,7 @@ def st_chronicHemolysis_ironDeficiencyAnemia : Statement where
   text := "chronic hemolysis raises iron deficiency anemia"
   claim := .effect s_chronicHemolysis .pos (.phenotype p_ironDeficiencyAnemia)
   evidence := [
-    { pmid := 40047486, year := 2025, kind := .review, polarity := .refutes, note := "These findings collectively suggest a protective effect against IDA in SCD patients, likely attributed to the chronic hemolysis characteristic of the disease and the availability of iron from lysed red cells." },
-    { pmid := 41658679, year := 2026, kind := .observational, polarity := .supports, note := "The patient’s history of “recurrent iron-deficiency anemia” likely reflected chronic hemoglobin and iron loss through hemoglobinuria, a frequent cause of diagnostic delay in PNH [1-3]." }
+    { pmid := 40047486, year := 2025, kind := .review, polarity := .refutes, note := "These findings collectively suggest a protective effect against IDA in SCD patients, likely attributed to the chronic hemolysis characteristic of the disease and the availability of iron from lysed red cells." }
   ]
 
 -- st_chronicHemolysis_increasedTotalLeukocyteCount: no sound quote, no statement.
