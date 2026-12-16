@@ -100,9 +100,10 @@
     },
     "cystinosis": {
       "lean_modules": [
-        "BioLean.Lib.Diseases.Cystinosis"
+        "BioLean.Lib.Diseases.Cystinosis",
+        "BioLean.Lib.Diseases.Cystinosis.Chains"
       ],
-      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/cystinosis_links.json (skeleton_links.py)."
+      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/cystinosis_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck of every quote, lead's D5 audit; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py)."
     },
     "friedreich_ataxia": {
       "lean_modules": [

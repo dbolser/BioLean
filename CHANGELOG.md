@@ -2,6 +2,22 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G3.15b: cystinosis, signed and searched)
+
+- **Cystinosis: symptoms 0 to 28 of 92 (30.4 percent), steps 0 to 7 of 7; the lowest share stays 0** until CTNS and
+  cysteamine get join links. Ceiling on this skeleton: 44 of 92 symptoms. 64 links, 24 papers each (Opus queries and
+  extraction, Haiku check, Opus recheck of all 262 quotes): Haiku 117 sound, Opus 176, the lead's D5 audit kept 146 on
+  39 links and turned down 30, mostly narrower terms (hypophosphatemic rickets, primary hypothyroidism, end-stage renal
+  disease, low-molecular-weight proteinuria). All 32 chains run from the root.
+- **One step link is contested:** a 2026 mouse study finds the Fanconi syndrome comes from cystinosin's own role in
+  proximal tubule cells, not from cystine storage (PMID 41876818), against a review that says storage harms the cells.
+  All 19 renal chains pass through that link.
+- **5 joins rest only on hedged quotes** (band keratopathy, visual impairment, hepatomegaly, hypogonadism, vomiting);
+  symptoms would be 23 of 92 if a hedge never counts. Running the Europe PMC fetch alone first (`--pending`) took about
+  10 minutes; the cut-off run of 2026-12-14 had raced other searches. `docs/g3-joins.md`, "G3.15b: cystinosis".
+- **Landing audit:** 10 kept quotes reread, all pass. The 5 hedges are general statements, none a guess about one
+  patient, so all stay under option (b). The contested link counts, as GPNMB and TAGAP did (one paper each way).
+
 ## 2026-12-16 (01b-r: program 01b rescored after the closure rebuild)
 
 - **Today's core on program 01b's 85 rows: 18 PASS, 8 FAIL, 43 SILENT, 16 INEXPRESSIBLE (19 PASS, 7 FAIL before).**
