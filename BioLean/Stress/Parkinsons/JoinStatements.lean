@@ -163,6 +163,8 @@ def gene_VPS13C_autophagy : Statement where
   text := "VPS13C supports autophagy and lysosomal function"
   claim := .effect g_VPS13C .pos (.process autophagy)
   evidence := [
+    { pmid := 37001140, year := 2023, kind := .review, polarity := .supports, note := "Knockout of VPS13C in HeLa cells leads to cytosolic mtDNA release that is associated with defective lysosomes (4)." },
+    { pmid := 40211074, year := 2025, kind := .inVitro, polarity := .supports, note := "Moreover, fluorescence intensity analysis of cells incubated with LysoView 633, a probe whose fluorescence correlates inversely with lysosomal pH, revealed decreased acidification in VPS13C-KO cells (Fig. 6b and Extended Data Fig. 9b)." },
     { pmid := 42393076, year := 2026, kind := .inVitro, polarity := .supports, note := "While our data do not provide ultimate proof that VPS13C is directly responsible for high-volume lipid transport to support lysosomal repair, they unequivocally demonstrate that VPS13C is indispensable for orchestrating a large-scale ER-to-lysosome lipid transfer and acts upstream of OSBP/ORP/ATG2A lipid transport proteins to help preserve lysosome integrity (Fig. 10f)." }
   ]
 

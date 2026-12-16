@@ -3132,6 +3132,58 @@ Rerun (cached, so free):
         --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.17f"
 
+## G3.17t: Parkinson's, VPS13C and GAK, placed but one paper short
+
+**Genes 26 to 27 of 39 (66.7 to 69.2 percent): VPS13C joins; GAK still short.** Parkinson's lowest share is
+unchanged at symptoms (33 of 58, 56.9 percent, after G3.13i landed first); steps (35 of 38) and treatments (18 of 27) are unchanged. This is
+the ceiling G3.17s named (about 28 of 39): the gene share cannot carry Parkinson's to 90 percent under D12 (see
+"G3.17u" and Blocked on Dan).
+
+**Route, as G3.17s (G3.5 pending route): Opus extraction, Haiku checker, Opus recheck of every found quote.** Opus
+5.5 subagents wrote the queries and read the papers (`--max-papers 72 --keep-earlier --search-anyway`, so the earlier
+quotes were rechecked and more papers only added quotes); Haiku 5.5 subagents checked; **Opus 5.5 rechecked all 28
+quotes** (19 VPS13C, 9 GAK). VPS13C: 39 papers, 19 quotes; GAK: 45 papers, 9 quotes. Europe PMC answered 502/503 for
+stretches, so the rounds were slow, not lost.
+
+| gene | papers for | against | verdict | the quotes, in short |
+|---|---:|---:|---|---|
+| **VPS13C** | 3 | 0 | **joins** (was 1) | VPS13C-KO HeLa cells show altered lysosome homeostasis — increased, defective and leaky lysosomes — and decreased lysosomal acidification (LysoView 633) (40211074, the De Camilli ER-lysosome-contact paper, cell work); knockout of VPS13C leads to defective lysosomes (37001140, review); VPS13C is indispensable for the ER-to-lysosome lipid transfer that preserves lysosome integrity (42393076, the G3.17s quote, kept) |
+| GAK | 0 | 0 | still short | 45 papers, 9 quotes, none sound. The experimental papers (GAK/auxilin knockout: 18434600, 26345367, 20160091) say clathrin-mediated endocytosis or synaptic-vesicle endocytosis defects in general or for auxilin, not GAK's own effect on the synaptic vesicle cycle; the Parkinson's papers (38595283, 42951886, 34208795, 27508417, 36100231) name GAK only as a GWAS risk locus "involved in" SV recycling — genetic association, not a manipulation of GAK |
+
+- **VPS13C's three papers.** The decisive new evidence is 40211074: in VPS13C-KO cells, lysosomes are defective and
+  leaky and their acidification drops (two sound quotes, one paper). 37001140 (a review) states KO of VPS13C gives
+  defective lysosomes. 42393076 (the lysosome-repair paper G3.17s already had) stays. Opus turned down the other
+  supporting candidates as neighbouring processes, not the target: lysosomal membrane repair / lipid delivery to
+  damaged lysosomes (42284733, 42393076 other quotes, 41517720, 40349217 TFEB biogenesis), a vague "alterations in
+  homeostasis" (40362688), and a no-effect result in a narrow macrolipophagy assay (33288726). The old refutes quote
+  (26942284, silencing gives mitochondrial dysfunction and *more* PINK1/Parkin mitophagy) Opus now marks irrelevant
+  to the autophagy-lysosome target.
+- **GAK: drop or keep?** Its link stays short after 45 papers and 3 hand seeds across G3.17p, q and t. The step-28
+  reading (synaptic vesicle cycle) is credible for GAK's biology — it is the ubiquitous Hsc70 co-chaperone that
+  uncoats clathrin-coated vesicles alongside neuronal auxilin (DNAJC6) — but no quote states that changing GAK itself
+  changes the synaptic vesicle cycle: the knockout papers report general clathrin-mediated-endocytosis loss (and
+  lethality), and the synapse-specific endocytosis defect is auxilin's (20160091), which GAK up-regulation partly
+  compensates. Left as a Next step: either accept a GAK knockout → clathrin-uncoating quote as the vesicle-cycle
+  mechanism (a decision row widening the meaning), or drop GAK (`other`). No person has checked the marks.
+- **Chains:** unchanged (VPS13C's autophagy-lysosome link reaches no symptom chain, as the other step-13 lysosome
+  links do not; the render reproduces main's `Chains.lean`). Readouts, on top of G3.13i: 122 links, 114 at the bar (113 before),
+  evidence 498 (496 before); verdicts unchanged.
+
+Rerun (cached, so free):
+
+    L=data/evidence/parkinsons_join_links.json; D=data/evidence/parkinsons/joins
+    IDS=G-VPS13C,G-GAK
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/rejected.tsv --pending FILE --lean BioLean/Stress/Parkinsons/JoinStatements.lean \
+        --max-papers 72 --ids $IDS --link-workers 2 --keep-earlier --search-anyway            # rounds until 0 pending
+    awk -F'\t' 'NR==1 || $2 ~ /^G-(VPS13C|GAK)$/' $D/marks.tsv > QUOTES
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes QUOTES --ids $IDS \
+        --out OUT --checker-model opus --pending FILE                                          # recheck EVERY quote
+    # OUT/marks.tsv's rows replace the 2 links' rows in $D-opus/marks.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.17s" and "G3.16a, b", and g3.py
+
 ## G3.17s: Parkinson's, the 21 unjoined genes
 
 **Why each is short (2026-12-14, before any search).** Genes were Parkinson's lowest share, 18 of 39 (46.2 percent;
