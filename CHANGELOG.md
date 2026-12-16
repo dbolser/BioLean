@@ -15,6 +15,34 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   wording does the same: its earlier whole was the draws' luck. Opus calls all 3 whole. Facts stated 768 to 764.
   `docs/g1-judge.md`, "G1.13v".
 
+## 2026-12-16 (G3.15b: cystinosis, signed and searched)
+
+- **Cystinosis: symptoms 0 to 28 of 92 (30.4 percent), steps 0 to 7 of 7; the lowest share stays 0** until CTNS and
+  cysteamine get join links. Ceiling on this skeleton: 44 of 92 symptoms. 64 links, 24 papers each (Opus queries and
+  extraction, Haiku check, Opus recheck of all 262 quotes): Haiku 117 sound, Opus 176, the lead's D5 audit kept 146 on
+  39 links and turned down 30, mostly narrower terms (hypophosphatemic rickets, primary hypothyroidism, end-stage renal
+  disease, low-molecular-weight proteinuria). All 32 chains run from the root.
+- **One step link is contested:** a 2026 mouse study finds the Fanconi syndrome comes from cystinosin's own role in
+  proximal tubule cells, not from cystine storage (PMID 41876818), against a review that says storage harms the cells.
+  All 19 renal chains pass through that link.
+- **5 joins rest only on hedged quotes** (band keratopathy, visual impairment, hepatomegaly, hypogonadism, vomiting);
+  symptoms would be 23 of 92 if a hedge never counts. Running the Europe PMC fetch alone first (`--pending`) took about
+  10 minutes; the cut-off run of 2026-12-14 had raced other searches. `docs/g3-joins.md`, "G3.15b: cystinosis".
+- **Landing audit:** 10 kept quotes reread, all pass. The 5 hedges are general statements, none a guess about one
+  patient, so all stay under option (b). The contested link counts, as GPNMB and TAGAP did (one paper each way).
+
+## 2026-12-16 (01b-r: program 01b rescored after the closure rebuild)
+
+- **Today's core on program 01b's 85 rows: 18 PASS, 8 FAIL, 43 SILENT, 16 INEXPRESSIBLE (19 PASS, 7 FAIL before).**
+  Only D08 (icefish haemoglobin) changed verdict: with zebrafish in the is_a closure, zebrafish and human establish
+  haemoglobin in Euteleostomi and free narrowing gives it to the icefish (withheld row: SILENT to FAIL); the
+  family's loss record is then fused into contested (given row: PASS to SILENT). (b) and (b)+(k) do not move (the
+  sketch uses NCBI lineages, not `IsA.lean`); program 01's scorecard does not move.
+- **The rule-4 question is defeat by specificity.** A record on a clade strictly inside the generalisation's clade
+  winning would turn 7 rows (L1, L2, D01+, D03+, D05+, D06+, D08+) from SILENT to PASS, by inspection, not run. It needs
+  no retention default, so it is smaller than (k), but still non-monotone. For Dan. `docs/programs/01b-descent-sketch.md`
+  section 5.8.
+
 ## 2026-12-16 (G2.18c lymphocyte lineage and G2.18b round 3: 4 cells gain)
 
 - **Cells share 257 to 261 of 576 (44.6 to 45.3 percent; 207 to 209 without mouse); G2 is 45.3.** Lymphocyte joins on
