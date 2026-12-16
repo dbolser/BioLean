@@ -46,11 +46,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G3.19 PubMed fallback when Europe PMC is down: Opus 5.5, started 2026-12-16 22:1x UTC.
+- G3.15x Adrenoleukodystrophy spastic paraplegia child term: Opus 5.5, started 2026-12-16 22:1x UTC.
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.4c A step and its biomarker on one term: Opus 5.5, started 2026-12-16 23:0x UTC.
+- G3.4d Marked step terms that may not name the step: Opus 5.5, branch t3/g34d-step-terms, started 2026-12-16 23:1x UTC.
 
 ## Ready
 
+- **G3.19 PubMed fallback when Europe PMC is down** (small; step out, from the 2026-12-16 22:0x run). Europe PMC has
+  answered 503 since about 21:00 UTC and blocks every search (G3.12r, G3.15b Rett, G3.15z). `scripts/evidence/link_evidence.py`
+  fetches only from Europe PMC; `scripts/fetch_abstracts.py` already uses NCBI E-utilities. Add an E-utilities fallback
+  (esearch + efetch abstracts) for 5xx after retries, same cache shape, and a test.
 - **G3.17v Reactome participants as a gene seed for G3.17b, d, e** (step out, tiny check; from the 2026-12-16 21:0x run;
   after G3.12s reports). 86 curated GO-placed genes (coronary artery disease 36, Alzheimer's 28, colorectal cancer 22)
   wait on paper searches. If G3.12s shows Reactome reactions join step ends, check how many of these genes are
