@@ -20,6 +20,18 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   rejected 5 more (child or parent stand-ins, a hedge, a "low expression" comparison). The `claude` CLI worked again,
   so every call ran through it, 5.71 USD in all as the CLI reports it.
 
+## 2026-12-16 (G3.10e: rheumatoid arthritis's Felty infections as symptom-to-symptom links)
+
+RA's lowest share (symptoms) rose from 36.1 to 47.2 percent (13 to 17 of 36). The 8 Felty-syndrome infections follow
+from the low neutrophil count (a joined symptom), not from a DisMech step, so each is a symptom-to-symptom link
+*neutropenia raises <infection>* chained onto the neutropenia derivation by `viaPhenotype` (as G3.13 chains Parkinson's
+signs onto a step). All-Opus search through the pending route (CLI login still expired): 4 joined (recurrent infections,
+immunodeficiency, recurrent respiratory infections, sinusitis), 2 one paper short (recurrent pneumonia, chronic otitis
+media), 2 with none (rhinitis, recurrent pharyngitis). The causal literature naming neutropenia and one specific ENT
+infection is thin; the general "neutropenia predisposes to infection" statements are abundant. The 3 unjoined symptoms
+that are a step or the disease itself (autoimmunity = step 1, the term "Rheumatoid arthritis", TNF secretion = step 2)
+need a mapping-row rule to count: question for Dan. `docs/g3-joins.md`, "G3.10e".
+
 ## 2026-12-16 (G2.19a, b: processes from other libraries and other GO evidence codes)
 
 - **Processes share 258 to 311 of 662 (39.0 to 47.0 percent); G2 39.0 to 40.1 percent, set by cells again.** As the
