@@ -47,10 +47,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
-- G3.15z Cystinosis gene and treatment joins: Opus 5.5, started 2026-12-16 21:1x UTC.
+- G2.20a Rerun review for immune-cell and inborn-error marks: Opus 5.5, started 2026-12-16 22:5x UTC.
 
 ## Ready
 
+- **G2.20a Rerun `review` for the immune-cell and inborn-error marks** (small; from G3.18a). Since G3.18a a recheck's
+  study type wins, but the 22 `data/evidence/immune_cells*` and `iei-steps` folders were not rerun: 44 rows (iei 4)
+  keep the first checker's study type. Cells also have 71 rows where Opus reads the species otherwise and 7 the object,
+  with mark and sound unchanged; `VERDICT` leaves those out. Decide whether species and object join `VERDICT` (they set
+  the "without mouse evidence" count and the target a cell link supports, so G2's cells share can move), then rerun
+  with the commands from each round's doc and report what moves.
 - **G3.17v Reactome participants as a gene seed for G3.17b, d, e** (step out, tiny check; from the 2026-12-16 21:0x run;
   after G3.12s reports). 86 curated GO-placed genes (coronary artery disease 36, Alzheimer's 28, colorectal cancer 22)
   wait on paper searches. If G3.12s shows Reactome reactions join step ends, check how many of these genes are
@@ -137,11 +143,26 @@ Each goal needs a measure that a script can compute. The measures below are prop
   so rerun until it exits clean), then without `--pending`, Opus recheck of every quote, the lead's D5 read, review,
   `skeleton_chains.py`, `g3.py`. Commands in `docs/g3-joins.md`, "G3.15b: Rett syndrome" and "G3.15b: cystinosis".
 - **G3.15z Cystinosis: gene and treatment joins** (small; from G3.15b cystinosis). Lowest share is 0 only because
-  CTNS and cysteamine have no join link. G3.15e's route (`docs/g3-joins.md`, "G3.15i" for the commands): CTNS on the
-  deficiency or storage step by curated GO; cysteamine is not in the skeleton, so add it to `JoinEntities.lean` and
-  link it to lower lysosomal cystine (its mechanism: it enters lysosomes and forms a mixed disulfide that leaves by the
-  lysine transporter). Add 38393360's unhedged sentence as a quote on the vomiting link (now hedge-only; the sentence is kept on dysphagia and names vomiting too). Also weigh a direct CTNS-deficiency-to-proximal-tubule link: the storage-to-tubule link is
-  contested (PMID 41876818 refutes, a mouse study), and all 19 renal chains pass through it.
+  CTNS and cysteamine have no join link. **Links written, search not run** (2026-12-16, Opus 5.5: Europe PMC answered
+  503 from 21:08 to 21:49 UTC). Branch `t3/cystinosis-gene-treatment-joins` (b3cb8022) has
+  `data/evidence/cystinosis_join_links.json` (CTNS lowers step 1 by curated GO L-cystine transport, 5 GO seed papers,
+  a `gene_link_steps.tsv` row reading step 1 as that transport's failure; cysteamine CHEMBL602 lowers step 2, the
+  lysosomal cystine build-up), the drug in `JoinEntities.lean` (builds) and the joins test (passes). **Next step:**
+  on that branch, `run` the "G3.15i" commands with `S=cystinosis M=Cystinosis`, `--searcher-model opus`,
+  `--max-papers 12`, `--pending FILE` first so Europe PMC is fetched alone; Opus `check` of every quote; `review`;
+  `render_joins.py`; then add `BioLean.Lib.Diseases.Cystinosis.Joins` to `lakefile.toml` and `lean_models.json`, and
+  build only that module. Lowest share before: 0 percent (symptoms 28 of 92 set it once both join).
+- **G3.15z-a Cystinosis: one sentence, two verdicts** (decide, tiny; from G3.15z). The 38393360 sentence ("GI sequelae,
+  such as vomiting, ... dysphagia ... result from disease processes (e.g., kidney disease, cystine crystal
+  accumulation in the GI tract) and side effects of treatments") is already on the vomiting link: Opus turned it down
+  there (a list of causes for a list of symptoms) and passed it on dysphagia, and the lead kept the dysphagia pass.
+  `link_evidence.py` can reject a quote but not pass one, so it was not added. Pick one verdict for both links: pass
+  (needs an accept file beside `rejected.tsv`; vomiting leaves the hedge list) or turn down (add a `rejected.tsv` row;
+  dysphagia joins the hedge list, 6 hedge-only joins).
+- **G3.15z-b Cystinosis: direct CTNS-deficiency-to-proximal-tubule link** (weighed, not added; from G3.15z). It moves no
+  share today: steps are 7 of 7 and the contested storage-to-tubule link counts (as GPNMB and TAGAP). It matters only if
+  Dan rules that a contested link does not count; then it would carry all 19 renal chains, since it holds under both
+  41596280 (storage) and 41876818 (cystinosin's own role in the tubule cells). Add it with the hedge ruling, not before.
 - **G3.15aa Rett syndrome: gene and treatment joins** (small; from G3.15b Rett). MECP2 has no curated-GO placement
   (every step its GO terms reach is local), so place it by hand on step 2, "Loss of MeCP2 Epigenetic Regulation", as
   FXN in G3.15e: a `gene_link_steps.tsv` row (`rett_syndrome`, step 2, reads `dysfunction`), claim `.effect g_mecp2
@@ -253,13 +274,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   only through Reactome's top-level "Extracellular matrix organization" and "Hemostasis" (CTRB1, ATP1B1, PDE5A, ...);
   ANGPTL4 by IEA GO only; FBN2 and HTRA1 also by lower Reactome pathways. Expect few to be real. Keep the ones a paper could support, as hand links beside G3.17b's 36. Do not build a
   Reactome gene route: across 9 large diseases it adds 27 genes of 784 (`docs/g3-joins.md`, "G3.17k").
-- **G3.18a Recheck's study type never reaches the marks** (code, small; from the Codex review of PR 129).
-  `apply_recheck` (`scripts/evidence/link_evidence.py`) takes the recheck's fields only when `mark` or `sound`
-  differ, so a recheck that keeps the mark but changes `study_type` is dropped. Example: Parkinson's PMIDs 38744846 and
-  19076434 are `review` by the Opus recheck but render `.mechanistic` (weight 0.7 vs 0.6). PMID 27836549 (GPNMB,
-  `cell` by Opus, `animal` in the marks) was one more instance, fixed by hand in the marks in PR 149. Decide: should `study_type`
-  alone count as a difference? If yes, change it, add a pytest, rerun `review` for every disease, and report which
-  statements' belief changed.
 - **G3.17b Coronary artery disease: search the 36 curated GO-placed genes** (bulk; from G3.17, PR 114). 36 of 154
   checklist genes reach a step by curated GO (27 with experimental PMID seeds, 6 of 6 specific-GO steps reached). Write
   the gene links: `uv run python scripts/diseases/gene_steps.py links coronary_artery_disease --dry-run`, add the decision and step rows it asks for
@@ -1180,6 +1194,10 @@ file (commit before this one) and the docs named there.
   the link's sign (as for genes), and only a new-function gain needs its own (local) id. Scan found a step sharing its
   term with a biomarker in phenylketonuria as well as Smith-Lemli-Opitz (G3.4c), and 5 marked terms that may not
   name their step (G3.4d).
+- 2026-12-16 PR 210 (G3.18a recheck's study type reaches the marks, Opus 5.5): `apply_recheck` now takes a recheck
+  that differs only in study type (`VERDICT`). `review` rerun for all 33 disease statement files: 58 statements change
+  belief (-0.20 to +0.10); 2 cross the 0.8 line, both asthma (formoterol to established, CC16 loss to unsupported). No
+  coverage share moves. Also rendered Parkinson's cortical atrophy's quote G3.13i missed (1 paper). CHANGELOG.
 - 2026-12-16 pull request 208 (G3.12u phenylketonuria and cerebrotendinous xanthomatosis skeletons, Opus 5.5): **15 of
   100 small diseases now have a model (was 13); both at 0 percent, search next (G3.12w).** Added both to `SMALL_ADDED`
   and registered them as G3.12j did. PKU: symptoms 0 of 36 (15 in the model), gene 0 of 1, treatments 0 of 2 (neither

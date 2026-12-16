@@ -89,7 +89,7 @@ def st_ceramideAccumulation_insulinResistance : Statement where
   claim := .effect s_ceramideAccumulation .neg (.process s_insulinResistance)
   evidence := [
     { pmid := 12525490, year := 2003, kind := .inVitro, polarity := .supports, note := "Collectively these results identify ceramide as a necessary and sufficient intermediate linking saturated fats to the inhibition of insulin signaling." },
-    { pmid := 14693694, year := 2004, kind := .inVitro, polarity := .supports, note := "Ceramides, either generated via activation of sphingomyelinase or produced by de novo synthesis, induce insulin resistance in cultured cells by inhibitory effects on insulin signaling." },
+    { pmid := 14693694, year := 2004, kind := .observational, polarity := .supports, note := "Ceramides, either generated via activation of sphingomyelinase or produced by de novo synthesis, induce insulin resistance in cultured cells by inhibitory effects on insulin signaling." },
     { pmid := 21490391, year := 2011, kind := .mechanistic, polarity := .supports, note := "Importantly, increased ceramide production was not required for TLR4-dependent induction of inflammatory cytokines, but it was essential for TLR4-dependent insulin resistance." },
     { pmid := 42514310, year := 2026, kind := .review, polarity := .supports, note := "Experimental evidence indicates that myocardial ceramide accumulation contributes directly to insulin resistance, mitochondrial dysfunction, oxidative stress, and apoptosis." },
     { pmid := 42549109, year := 2026, kind := .review, polarity := .supports, note := "Among the most potent lipotoxic molecules are ceramides, sphingolipids that act as central mediators of both IR and β‐cell apoptosis." },

@@ -845,6 +845,7 @@ def load_rejections(path: Path | None) -> dict[tuple[str, ...], str]:
 
 
 RECHECKED = ("study_type", "says_link", "right_direction", "mark", "sound", "object", "species", "found_in")
+VERDICT = ("mark", "sound", "study_type")  # a recheck that differs in any of these replaces the first checker's row (G3.18a)
 
 
 def load_recheck(path: Path | None) -> dict[tuple[str, str, str], dict[str, str]]:
@@ -858,7 +859,8 @@ def load_recheck(path: Path | None) -> dict[tuple[str, str, str], dict[str, str]
 
 def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str], dict[str, str]]) -> list[dict[str, str]]:
     """The recheck's marks (`RECHECKED`, with where it found the quote) and reason replace the first checker's for every
-    quote it checked and judged otherwise; where it agrees, the first checker's row stands. Run before
+    quote it checked and judged otherwise (`VERDICT`: its mark, sound flag or study type, which sets the evidence's
+    weight); where it agrees, the first checker's row stands. Run before
     `apply_rejections`. A row a reviewer rejected is left as it is. A row an earlier recheck changed takes the current
     recheck's verdict and reason when either differs, so a corrected recheck replaces it, while applying the same
     recheck again (`review`) changes nothing."""
@@ -867,12 +869,13 @@ def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str]
         if not s or r["reason"].startswith("rejected in review"):
             continue
         head = f"recheck ({s.get('checker_model') or 'second checker'}): {s['reason']} "
-        differs = any(r.get(k, "") != s.get(k, "") for k in ("mark", "sound"))
+        differs = any(r.get(k, "") != s.get(k, "") for k in VERDICT)
         stale = r["reason"].startswith("recheck (") and not r["reason"].startswith(head)
         if differs or stale:
             before = "An earlier recheck" if r["reason"].startswith("recheck (") else f"First checker ({r.get('checker_model', '')})"
+            study = f", study {r['study_type']}" if r.get("study_type", "") != s.get("study_type", "") else ""
             r.update({k: s[k] for k in RECHECKED if k in s and k in r},
-                     reason=f"{head}{before} said {r['mark']}, sound {r['sound']}: {r['reason']}")  # fmt: skip
+                     reason=f"{head}{before} said {r['mark']}, sound {r['sound']}{study}: {r['reason']}")  # fmt: skip
     return rows
 
 

@@ -36,7 +36,7 @@ def st_impairedThrombinGeneration_unstableFibrinClotFormation : Statement where
   text := "blood coagulation raises blood coagulation, fibrin clot formation"
   claim := .effect s_impairedThrombinGeneration .pos (.process s_unstableFibrinClotFormation)
   evidence := [
-    { pmid := 29713693, year := 2017, kind := .review, polarity := .supports, note := "added FVIII converted the open and porous fibrin meshwork and low stiffness of HemA clots to a highly branched and dense meshwork with higher stiffness." }
+    { pmid := 29713693, year := 2017, kind := .observational, polarity := .supports, note := "added FVIII converted the open and porous fibrin meshwork and low stiffness of HemA clots to a highly branched and dense meshwork with higher stiffness." }
   ]
 
 def st_impairedThrombinGeneration_defectiveTAFIActivationAndPrematureFibrinolysis : Statement where
@@ -44,7 +44,7 @@ def st_impairedThrombinGeneration_defectiveTAFIActivationAndPrematureFibrinolysi
   text := "blood coagulation lowers defective tafi activation and premature fibrinolysis"
   claim := .effect s_impairedThrombinGeneration .neg (.phenotype s_defectiveTAFIActivationAndPrematureFibrinolysis)
   evidence := [
-    { pmid := 42257489, year := 2026, kind := .observational, polarity := .supports, note := "The activation of thrombin-activatable fibrinolysis inhibitor (TAFI), a transglutaminase, is diminished when thrombin generation is impaired. This may occur in conditions such as hemophilia [6], or with the use of anticoagulants like warfarin or low molecular weight heparin [7], potentially leading to enhanced fibrinolytic activity." },
+    { pmid := 42257489, year := 2026, kind := .review, polarity := .supports, note := "The activation of thrombin-activatable fibrinolysis inhibitor (TAFI), a transglutaminase, is diminished when thrombin generation is impaired. This may occur in conditions such as hemophilia [6], or with the use of anticoagulants like warfarin or low molecular weight heparin [7], potentially leading to enhanced fibrinolytic activity." },
     { pmid := 42780071, year := 2026, kind := .observational, polarity := .supports, note := "This may be explained by reduced thrombin generation in this group, leading to decreased activation of thrombin-activatable fibrinolysis inhibitor (TAFI) and consequently lower TAFI activity available to inhibit plasmin generation" }
   ]
 

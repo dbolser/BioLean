@@ -53,7 +53,7 @@ def step_lactate_destruction : Statement where
   text := "lactate signalling raises cartilage and bone destruction"
   claim := .effect s_lactateMediatedSignalingAndEpigeneticModification .pos (.phenotype s_cartilageAndBoneDestruction)
   evidence := [
-    { pmid := 42246181, year := 2026, kind := .review, polarity := .supports, note := "Lactate is an important indicator of OA progression, and the gradual increase in lactate promotes the progression of OA by enhancing inflammation and degrading the cartilage matrix (17)." },
+    { pmid := 42246181, year := 2026, kind := .mechanistic, polarity := .supports, note := "Lactate is an important indicator of OA progression, and the gradual increase in lactate promotes the progression of OA by enhancing inflammation and degrading the cartilage matrix (17)." },
     { pmid := 42729156, year := 2026, kind := .review, polarity := .supports, note := "Lactylation can therefore disrupt cartilage homeostasis by reducing matrix synthesis and increasing matrix degradation (Lan et al., 2025)." }
   ]
 
