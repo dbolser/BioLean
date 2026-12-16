@@ -47,7 +47,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G3.19-a (G3.12r part) Cystic fibrosis then malaria evidence search, PubMed fallback: Opus 5.5, branch t3/europe-pmc-search-rerun, started 2026-12-16 23:3x UTC.
-- G3.16f Parkinson's intermediolateral step 36 (decide hand link or postganglionic) and REM seed papers: Opus 5.5, branch t3/g316f-iml-step, started 2026-12-16 23:1x UTC.
 
 ## Ready
 
@@ -200,16 +199,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "valvular storage" step, since the aortic and mitral links now start at the myocardium) and a rerun on those links
   only, or (c) the 28 unplaced symptoms (G3.15c, Blocked on Dan: a hand step or the
   root step). Ceiling with every placed symptom joined: 32 of 67 (47.8 percent). `docs/g3-joins.md`, "G3.15q".
-- **G3.16f Parkinson's: intermediolateral neuron loss, the last link on the baroreflex chain** (small; from G3.16e,
-  PR 137). Also the REM hand link rests on one study: its 2 papers are the 2020 mouse fibril study in the
-  sublaterodorsal nucleus (PMID 33170925) and a 2022 review restating it (36362177); seed independent alpha-synuclein
-  papers on that nucleus. Step 36 has one route to a symptom: intermediolateral neuron loss lowers norepinephrine release on standing,
-  0 papers in 47 (papers count the neuron loss, not its effect on release). Step out first: is the step better joined
-  to baroreflex failure directly (a hand link, as G3.16e's pontine one), or is "preganglionic" the wrong level for PD
-  (the lesion is postganglionic)? If the latter, record it and leave step 36.
-  Note (G3.16d): step 36 now has 0 sound papers in 47 even under the rewritten meaning naming the intermediolateral cell
-  column, so the hand link to baroreflex failure (or recording it as postganglionic) is the only route left.
-  Next step: read `steps/marks.tsv` rows for the link (1 quote) and decide before any search.
+- **Parkinson's `Chains.lean` is stale on main** (found in G3.16f, PR 220). Re-rendering from main's own
+  inputs adds 8 cortical-atrophy chains the committed file lacks (RIT2/STK39/GPNMB/MAPK/ER-stress/autophagy ->
+  cerebral cortical atrophy); a statement/link update landed without re-running `render_step_chains.py`. It still
+  compiles (a subset) and does not change g3.py coverage (g3.py recomputes derivations). Next step: re-render and
+  commit (data/doc-only). Minor; could go to `QUALITY.md` instead.
 - **G3.17i Type 2 diabetes: the 8 genes one paper short** (bulk, small; from G3.17a, PR 125). AKT2, INHBB, IRS1, IRS2,
   KCNJ11, PIM3, PPARG, WIPI1 have 1 paper each at 12 papers (INHBB: 1 for, 1 against since the unswap, PR 130; the against is a null result). Rerun those 8 `G-` ids at `--max-papers 24` (Haiku
   pending route, then Opus recheck of new Haiku-sound rows), as G3.8c did for its short treatments. KCNJ11 and
@@ -1154,6 +1148,13 @@ file (commit before this one) and the docs named there.
   feature list for absent speech; one unchanged gene as a "refutation"). Joined: seizures, gait, constipation, sleep,
   regression, scoliosis (10 quotes, 8 genotype-phenotype papers), breathing, hand stereotypies; 16 chains. Last of the
   8 G3.15 skeletons searched. Cost $14.54 search, $4.62 recheck. `docs/g3-joins.md`, "G3.15b: Rett syndrome".
+- 2026-12-16 PR 220 (G3.16f, Opus 5.5): **Step 36 (intermediolateral preganglionic neuron loss) recorded as the
+  wrong level for PD and left, no hand link** - the PD cardiovascular autonomic lesion is postganglionic, and that
+  chain (step 35 -> 37 -> 38) already carries the autonomic-dysfunction symptom; the intermediolateral column is the
+  MSA lesion. **REM hand link gained an independent paper** (PMID 41548850, Yasugaki 2026, Tsukuba/Osaka: G51D
+  fibrils into the pontine tegmentum -> RBD-like behaviour), so it no longer rests on one study; Taguchi 2020
+  (31816026) named both ends but only as an association (not sound). Coverage unchanged: steps 35/38, symptoms
+  33/58, Parkinson's lowest 56.9 percent. `docs/g3-joins.md`, "G3.16f".
 - 2026-12-16 PR 218 (G3.17v, Opus 5.5): **Reactome seeds 19 of the 86 genes, all already curated-GO-placed, so no new
   gene; do not seed G3.17b/d/e from Reactome.** Reactions join a gene's own step for CAD 4, Alzheimer's 7, colorectal 8.
   A 12-abstract sample: a sound gene-to-step quote only where the gene's product is the step (ADAM10, APP, PIK3CA); for
