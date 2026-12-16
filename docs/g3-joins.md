@@ -4218,6 +4218,66 @@ closes G3.15r: nausea and vomiting joins on the sentence that already joined nau
         data/evidence/fabry_disease_symptom_links.json BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --unread
 
+## G3.15q: Fabry disease, the 25 placed symptom links searched
+
+**Fabry disease's lowest share 25.4 to 28.4 percent (symptoms 17 to 19 of 67).** Nephropathy and abnormal autonomic
+nervous system physiology join. Gene 1 of 1, treatments 4 of 4 and steps 15 of 18 as before.
+
+The 25 links in `fabry_disease_symptom_links.json` with no statement (G3.15c read them on seed papers only) ran the
+ordinary search through the claude CLI: Opus queries and extraction, Haiku check, 24 papers a link beyond the seeds
+(`--keep-earlier`), then `check --checker-model opus` on every quote. 24 to 30 papers a link, 18 new quotes (30 with
+the 12 earlier ones), about 13 US dollars.
+
+**Two meanings fixed before the search.** Angiokeratoma corporis diffusum listed "Fabry syndrome" as a synonym (HPO's),
+so any sentence naming the disease by its old name could have joined the skin sign; the meaning now asks for the
+lesions called diffuse or widespread. Gb3 accumulation to abnormal glycosphingolipid metabolism now says the enzyme
+defect causing the storage is the reverse direction, and that ceramide or sphingolipids in general are a broader class.
+
+| | quotes on the 25 links | links with a sound quote |
+|---|---|---|
+| Haiku sound | 2 of 30 | 2 |
+| Opus sound | 7 of 30 (6 new) | 6 |
+| kept after the lead's D5 audit | 2 | 2 (2 symptoms) |
+
+- **Joined (2):** nephropathy, "podocyte injury may play a pivotal role in the development and progression of Fabry
+  nephropathy" (PMID 21160462, biopsies of young patients); abnormal autonomic nervous system physiology, "minor fiber
+  damage and accumulation of lipids in the autonomic ganglia in Fabry patients create symptoms and signs compatible
+  with autonomic dysfunction" (38613662, a review; "autonomic dysfunction" is an HPO exact synonym). Both quotes name
+  Fabry disease, so `other_disease_quotes.tsv` sorts them "this" by text.
+- **Turned down by hand (4 new, D5; `symptoms-rejected.tsv`):** fibrosis to renal insufficiency, "progression of renal
+  damage to ESRD" (41234045): end-stage renal disease is a narrower term; nephropathy, "studies have analyzed podocyte
+  damage as a driving factor in kidney injury" (40299366): kidney injury is a neighbouring sign, and the sentence
+  reports what studies examined; abnormal glycosphingolipid metabolism, lower ceramide "may reflect negative feedback"
+  from Gb3 (43144943): names sphingolipid metabolism, the broader class, and guesses; chronic pain, neuropathic pain
+  that "persists throughout life" (40564187): names neuropathic pain, a separate checklist term, not chronic pain.
+  The seventh Opus-sound quote (42738907, renal involvement to chronic kidney disease) was already turned down in
+  G3.15c. Renal insufficiency was joined already, so the first turn-down changes no share.
+- **No quote at all (12 links):** abnormal renal tubule morphology, hematuria, subcutaneous nodule, all 3 aortic valve
+  links, 2 of 4 mitral regurgitation links, 2 of 3 ventricular septal hypertrophy links, arthralgia, both mucosal
+  telangiectasiae links. Papers list these signs (hematuria, valve thickening, septal thickness on MRI) and never say
+  what causes them.
+- **Quotes, none kept (11 links):** the 4 links of the hand turn-downs above, and 7 with no Opus-sound quote:
+  hyperkeratosis, angiokeratoma corporis diffusum ("Angiokeratomas, which cover the whole body, are punctate deposits
+  of capillaries": a description, not a cause), mitral regurgitation from cardiomyocyte storage and from atrial
+  remodeling ("atrial functional MR", 21939832, atrial fibrillation, not Fabry storage), myalgia, ventricular septal
+  hypertrophy from cardiomyocyte storage (sarcomeric HCM by contrast), telangiectasia of the skin.
+- **Haiku alone would have found both joins** this time, and Opus added 4 quotes the lead then turned down: here the Opus
+  recheck widened, and the D5 read narrowed back.
+- **Cautions.** The nephropathy quote hedges ("may play"); the autonomic quote is a review's background sentence with
+  "compatible with". One reader.
+- **Left.** 14 placed symptoms unjoined (32 of 67 is still the ceiling with every placed one joined); a 24-paper search
+  found no causal sentence for 12 of them, so more papers are unlikely to help. 28 checklist symptoms have no link.
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/fabry_disease_symptom_links.json \
+        --ids <the 25 links with no statement> --out data/evidence/fabry_disease/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --keep-earlier --max-papers 24 \
+        --rejected data/evidence/fabry_disease/symptoms-rejected.tsv --link-workers 4 \
+        --lean BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/fabry_disease_symptom_links.json \
+        --quotes data/evidence/fabry_disease/symptoms/marks.tsv --out data/evidence/fabry_disease/symptoms-opus \
+        --checker-model opus --workers 4
+    # then review --recheck and skeleton_chains.py as in G3.15c, and other_disease_quotes.py --write
+
 ## G3.15t: cited papers for the unjoined symptoms of four small diseases
 
 A step-out (TODO rule 4) before G3.15k and G3.15n search symptom by symptom: do the imports already cite papers for
