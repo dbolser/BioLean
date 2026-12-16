@@ -91,7 +91,8 @@ Sources (rule 4: imported, not hand-written):
             clinical study evidence (ECO:0000180) for a study of patients; ECO:0000304 (an author statement) for a
             review, or a cell or animal paper stating the patients' feature as background; the quote is in the note.
   step      the gene's human experimental GO immune annotations, already in Lean from task G2.3: each row reuses the
-            statements of `BioLean.Immune.GO.gene_UniProtKB_...` for the gene's protein(s) (HGNC UniProt ids).
+            statements of `BioLean.Immune.GO.gene_UniProtKB_...` for the gene's protein(s) (HGNC UniProt ids); since
+            task G2.19b those statements also carry the gene's immune lines of other codes that cite a paper (TAS, NAS).
             Nothing is redefined. A gene with no experimental immune GO annotation takes its other experimental GO
             process annotations instead (task G2.9b), read from the same GAF with G2.3's filter except the immune
             branch, and stated the same way (`import_go.contexts`, `import_go.statement_line`) as

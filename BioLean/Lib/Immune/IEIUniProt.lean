@@ -19,7 +19,6 @@ def UP (pmid year : Nat) : Evidence :=
 /-- `protein` enables (RO:0002327) `function`. -/
 def enablesUP (a : E .protein) (b : E .function) := stmt (.rel ⟨.ro, 2327, false⟩ a b)
 
-def UniProtKB_O00232 : Entity .protein := ⟨"UniProtKB:O00232", "PSMD12"⟩
 def UniProtKB_O14836 : Entity .protein := ⟨"UniProtKB:O14836", "TNFRSF13B"⟩
 def UniProtKB_O15550 : Entity .protein := ⟨"UniProtKB:O15550", "KDM6A"⟩
 def UniProtKB_O43516 : Entity .protein := ⟨"UniProtKB:O43516", "WIPF1"⟩
@@ -28,15 +27,9 @@ def UniProtKB_O76094 : Entity .protein := ⟨"UniProtKB:O76094", "SRP72"⟩
 def UniProtKB_P08240 : Entity .protein := ⟨"UniProtKB:P08240", "SRPRA"⟩
 def UniProtKB_P11912 : Entity .protein := ⟨"UniProtKB:P11912", "CD79A"⟩
 def UniProtKB_P13686 : Entity .protein := ⟨"UniProtKB:P13686", "ACP5"⟩
-def UniProtKB_P15814 : Entity .protein := ⟨"UniProtKB:P15814", "IGLL1"⟩
-def UniProtKB_P40259 : Entity .protein := ⟨"UniProtKB:P40259", "CD79B"⟩
-def UniProtKB_P41273 : Entity .protein := ⟨"UniProtKB:P41273", "TNFSF9"⟩
-def UniProtKB_P43489 : Entity .protein := ⟨"UniProtKB:P43489", "TNFRSF4"⟩
 def UniProtKB_P54819 : Entity .protein := ⟨"UniProtKB:P54819", "AK2"⟩
 def UniProtKB_P78314 : Entity .protein := ⟨"UniProtKB:P78314", "SH3BP2"⟩
 def UniProtKB_Q00597 : Entity .protein := ⟨"UniProtKB:Q00597", "FANCC"⟩
-def UniProtKB_Q02548 : Entity .protein := ⟨"UniProtKB:Q02548", "PAX5"⟩
-def UniProtKB_Q08881 : Entity .protein := ⟨"UniProtKB:Q08881", "ITK"⟩
 def UniProtKB_Q13488 : Entity .protein := ⟨"UniProtKB:Q13488", "TCIRG1"⟩
 def UniProtKB_Q13724 : Entity .protein := ⟨"UniProtKB:Q13724", "MOGS"⟩
 def UniProtKB_Q5F1R6 : Entity .protein := ⟨"UniProtKB:Q5F1R6", "DNAJC21"⟩

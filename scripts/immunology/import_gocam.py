@@ -53,6 +53,7 @@ PILOT = 'gomodel:685de18700002961'  # T cell receptor signaling (Human), source 
 DATA = ROOT / 'data' / 'immunology'
 YEARS = DATA / 'gocam_pmid_years.tsv'
 OUT_TSV = DATA / 'gocam_models.tsv'
+OUT_PROCESSES = DATA / 'gocam_processes.tsv'  # G2.19a: read by import_go.py
 OUT_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
 MODULE = 5000  # statements per module (docs/c1-scale-test.md)
 LITERAL = 500  # statements per list literal: 2,000 of these exceed Lean's default recursion depth
@@ -451,6 +452,20 @@ def cell_functions(check=False):
     return {c: dict(d) for c, d in cellfn.items() if c in cells}, labels(models)
 
 
+def process_rows(merged):
+    """The rows of gocam_processes.tsv (task G2.19a), in the columns of import_cl's cells_processes.tsv: one per GO
+    process and gene product with an `involved_in` statement (its context dropped), with the PMIDs it cites. Models are
+    human (`in_taxon`); `import_go.py` counts a process of the G2 list as stated when a row has a paper."""
+    out = collections.defaultdict(set)
+    for (shape, s, _, o, _, _), ev in merged.items():
+        if shape == 'involvedIn': out[(o, s)] |= {p for _, r, _ in ev if (p := pmid(r)) in KNOWN}
+    t = io.StringIO()
+    w = csv.writer(t, delimiter='\t', lineterminator='\n')
+    w.writerow(['process', 'subject', 'route', 'relation', 'species', 'papers'])
+    for (o, s), ps in sorted(out.items()): w.writerow([o, s, 'gocam', 'involved_in', 'human', '|'.join(map(str, sorted(ps)))])
+    return t.getvalue()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--check', action='store_true')
@@ -503,6 +518,7 @@ end BioLean.Immune.GOCAM
     w.writerow(['model', 'origin', 'title', 'edges', 'pmid_refs', 'statements', 'with_paper'])
     w.writerows(rows)
     files[OUT_TSV] = t.getvalue()
+    files[OUT_PROCESSES] = process_rows(merged)
     if check:
         stale = [str(p.relative_to(ROOT)) for p, s in files.items() if not p.exists() or p.read_text() != s]
         if stale: sys.exit(f'stale, re-run the script: {stale}')

@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G2.19a, b: processes from other libraries and other GO evidence codes)
+
+- **Processes share 258 to 311 of 662 (39.0 to 47.0 percent); G2 39.0 to 40.1 percent, set by cells again.** As the
+  route study predicted, to the process. 32 processes came from statements already in Lean in other libraries (20 with
+  their own papers, 12 by a CL axiom with its cell's definition paper) and 21 from human GO lines filed as author
+  statements or by similarity (NAS, TAS, ISS, IC) with a paper.
+- **The author-statement lines are a third of what GO says with a paper about the immune branch** (1,434 of 5,032
+  lines) and carry 377 gene products with no experiment at all. They are kept apart from the genes list and keep their
+  own GO code and evidence kind, so a reader can drop them.
+- **The route study's split is now code** (`import_go.py --gaps`) and reproduces its nine groups exactly from pinned
+  files. Cells and processes now sit 7 points apart, so cells set G2 until G2.18's cell tasks land.
+
 ## 2026-12-14 (G1.13s: the is_a closure rebuilt on the pinned releases)
 
 - **652 of the 702 non-local A-level curies are now in the is_a closure (459 before), and 3 more are recorded as
