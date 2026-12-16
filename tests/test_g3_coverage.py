@@ -114,8 +114,8 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.checklists["symptoms"].covered == 33  # 30 before G3.13i; 27 before G3.13g; G3.16d: +hallucinations, +dysphagia
     assert pd.checklists["symptoms"].total == 58
     assert pd.checklists["symptoms"].unfiltered_total == 82
-    assert pd.checklists["genes"].covered == 26  # G3.8 (11); G3.17f: FYN, SH3GL2, STK39; G3.17p: RIT2, APOE; G3.17q: GPNMB, RAB29;
-    # G3.17s: LRRK2, FBXO7, MAPT, NR4A2, TMEM175, CTSB, ITPKB, CD38
+    assert pd.checklists["genes"].covered == 27  # G3.8 (11); G3.17f: FYN, SH3GL2, STK39; G3.17p: RIT2, APOE; G3.17q: GPNMB, RAB29;
+    # G3.17s: LRRK2, FBXO7, MAPT, NR4A2, TMEM175, CTSB, ITPKB, CD38; G3.17t: VPS13C (3 papers; GAK still short)
     assert pd.checklists["genes"].total == 39  # D12: Open Targets >= 0.7 (38) and SYNJ1, Mendelian below the cut
     # G3.8; 2 of them joined to a symptom only. D13 drops ioflupane (diagnostic agent), D6 atropine (DailyMed only).
     assert pd.checklists["treatments"].covered == 18
@@ -148,7 +148,7 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.readouts.statement_count == 122  # 119 before G3.13i; 118 before G3.13g; 113 before G3.17s; 98 before G3.16d; 99 before G3.13f
     # 49 before G3.13b, 52 before G3.13c, 56 before G3.16a, 58 before G3.16c, 64 before G3.17f, 67 before G3.16e
     # 76 since G3.13e, 78 since G3.17p, 82 since G3.13f, 84 since G3.17q; 99 since G3.16d (15 links reached the bar)
-    assert pd.readouts.qualifying_link_count == 113  # 110 before G3.13i; 107 before G3.13g (dystonia, monotonic speech, visual hallucination); 99 before G3.17s
+    assert pd.readouts.qualifying_link_count == 114  # G3.17t: VPS13C reaches the 2-paper bar; 113 before; 110 before G3.13i; 107 before G3.13g (dystonia, monotonic speech, visual hallucination); 99 before G3.17s
     assert pd.readouts.verdicts == {
         # 47 before PR 136's review; 48 before G3.16e; 53 before G3.13e; 53 after G3.17q
         # G3.16d: +12 of the reread links are established; PR 163's review keeps a paper's sound dissent beside its
@@ -164,8 +164,8 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.readouts.human_evidence_count == 78  # 76 before G3.13i; 72 before G3.13g; 65 before G3.16d
     # G3.16d +72 (the 15 reread links' sound quotes); PR 163's review: +3 dissents, -1 Slc10a4 quote; 373 before
     # G3.13g +6 (dystonia 1, monotonic speech 1, visual hallucination 4)
-    # G3.13i +8 (hyperactive bladder 2, postural tremor 2, neuronal loss 4)
-    assert pd.readouts.evidence_count == 496  # 488 before G3.13i; 482 before G3.13g; 447 before G3.17s
+    # G3.13i +8 (hyperactive bladder 2, postural tremor 2, neuronal loss 4); G3.17t +2 VPS13C sound supports (37001140, 40211074)
+    assert pd.readouts.evidence_count == 498  # 496 before G3.17t; 488 before G3.13i; 482 before G3.13g; 447 before G3.17s
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),
