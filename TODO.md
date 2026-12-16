@@ -48,16 +48,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.15b cystinosis done as PR 204 (symptoms 0 to 28 of 92, steps 7 of 7; lowest stays 0, gene+treatment unjoined; 5 hedged joins + 1 contested step under audit); landing agent merging it.
 - G1.13v re-ground 3 retired A-level terms and Kimball's "bacterium": Opus 5.5 (t3/reground-obsolete-terms), started 2026-12-16.
-- 01b-E17 import program 01b's 39 missing taxa and rescore: Opus 5.5 (t3/import-01b-taxa), started 2026-12-16.
 
 ## Ready
-
-- **01b-E17 Import program 01b's 39 missing taxa and rescore** (small; from 01b-r). 39 of 68 case taxa are outside the
-  imported taxonomy (`outside_import` in `BioLean/Stress/Descent.lean`), notothenia among them. Importing them is a data
-  change to `scripts/ontology/import_isa.py`'s used curies; E17 predicts more FAIL from free narrowing (D08 already
-  moved). Rebuild `Attack2` and `Diseases` too, since a closure change moves stress pins.
-  **Next step:** add the 39 NCBITaxon ids, rerun the import, then `scripts/dev/lake.sh build BioLean.Stress.Descent`,
-  regenerate `data/stress/01b/lean_output.txt` and run `python3 -I scripts/stress/descent_sketch.py check`.
 
 - **G1.13x Releases and the ontologies we do not import** (decide; from G1.13s). The closure stays on the pinned
   releases. Open: move every ontology to new releases in one step (rerun the judges on rows whose read-back changes);
@@ -65,7 +57,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   singletons) and 3 used CL terms are newer than the pinned CL (CL:0020080, CL:0020084, CL:4082001); importing ENVO
   and PO (21) is two `FILES` lines. Also whether actin should be `NCIT:C16258` (NCIT has a general actin class; PRO,
   GO and ChEBI do not) or stay local (`BLN:actin`). Every rerun of `collect_entities.py` can move stress pins that
-  assume a term is absent: build `Attack2` and `Diseases` too.
+  assume a term is absent: build `Attack2` and `Diseases` too. A full rerun today adds 216 curies not yet in
+  `used_curies.json` (01b-E17 added only program 01b's case taxa, by hand, to keep its rescore clean).
 - **G3.4d Alpha-mannosidosis's immune step is wider than its term** (tiny; from the PR 152 review). DisMech grounds
   "Immune deficiency and recurrent infections" on GO:0045087 innate immune response (DECREASED), but the step and its
   quotes cover T-cell, cellular and humoral immunity. Add a `local` row to `data/diseases/step_terms.tsv` (G3.4b's
@@ -890,10 +883,10 @@ Any time:
   01b, today's core fuses the icefish family's haemoglobin loss record with "Euteleostomi has haemoglobin" (from
   zebrafish and human) and reads contested, where the truth is refuted. Options: (a) keep fusion (today); (b)
   specificity: a record on a clade strictly inside the generalisation's clade replaces it. By inspection, not run, (b)
-  turns 7 SILENT rows into PASS (L1, L2, D01+, D03+, D05+, D06+, D08+; 18 to 25 PASS of 85). It needs no retention
+  turns 12 SILENT rows into PASS (L1, L2, L4, D01+ to D09+; 16 to 28 PASS of 85, after 01b-E17; 7 rows before it). It needs no retention
   default, so it is smaller than (k), but it would be the core's first rule that withdraws a conclusion. (c) wait for
   (k) with defeat (E12, gated on E14). **Recommended: (b), as a prototype outside the core first** (`BioLean/Proto/`,
-  run on the 85 rows), adopting it only if no row turns wrong. `docs/programs/01b-descent-sketch.md` section 5.8.
+  run on the 85 rows), adopting it only if no row turns wrong. `docs/programs/01b-descent-sketch.md` sections 5.8, 5.9.
 
 - **Do hedged quotes count? ("may", "might", "likely", "presumed")** (coordinator, 2026-12-16). No rule
   settles it, so landing agents decide case by case and disagree: G2.18d rejected "may trigger"; G3.13f and G3.16e
@@ -1127,6 +1120,16 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-16 pull request PRNUM (01b-E17 program 01b's case taxa imported and rescored, Opus 5.5): **today's core on
+  01b's 85 rows: 16 PASS, 11 FAIL, 42 SILENT, 16 INEXPRESSIBLE (18, 8, 43, 16 before). E17's prediction held.** The 39
+  missing case taxa are in the is_a closure (13,534 to 13,701 terms, all new ones NCBITaxon). Free narrowing gives
+  yeast complex I, the chimpanzee vitamin C synthesis and the chicken teeth (D03-, D05-, D07-: SILENT to FAIL); five
+  loss records that refuted are now fused below θ (L4, D02+, D04+, D07+, D09+: PASS to SILENT); three true rows gain
+  (LT1, LT3, D14-: SILENT to PASS). Program 01's 33 cases improve: (c) 5 R, 5 W, 23 S (3 R, 25 S before). Rows now
+  narrow from the target itself (anchors dropped, no number moved). Transcription clade fractions and the is_a size
+  pin moved; Attack2 and Diseases built unchanged. Rule-4 question updated (12 rows, 16 to 28 PASS).
+  `docs/programs/01b-descent-sketch.md` 5.9.
 
 - 2026-12-16 pull request 203 (01b-r program 01b rescored after the closure rebuild, Opus 5.5): **today's core on
   01b's 85 rows: 18 PASS, 8 FAIL, 43 SILENT, 16 INEXPRESSIBLE (19 PASS, 7 FAIL before).** Only D08 (icefish
