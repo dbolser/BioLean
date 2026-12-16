@@ -1183,7 +1183,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-16 pull request PRNUM (G3.4c, Opus 5.5): **A biomarker on a step's own term now takes a local id; EOMES moves to
+- 2026-12-16 pull request 213 (G3.4c, Opus 5.5): **A biomarker on a step's own term now takes a local id; EOMES moves to
   RA's cytokine step; no share moves.** `convert` gives a link target outside the steps a local id when its term is a
   step's (DisMech's readouts: Smith-Lemli-Opitz's serum 7-dehydrocholesterol, phenylketonuria's phenylpyruvic acid,
   and, found by the scan, cerebrotendinous xanthomatosis's plasma cholestanol, which shared the ocular step's term).
