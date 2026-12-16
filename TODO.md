@@ -121,16 +121,28 @@ Each goal needs a measure that a script can compute. The measures below are prop
   each link's sign**: `skeleton_links.py` now flips a DECREASED biomarker target (PR 132), but the chain-sign test
   only checks links to symptoms. G3.17 placed 7 of the 8 genes on a step by curated GO (all but MECP2), so gene links
   can seed from there. Give every symptom meaning D5's line (the quote names the symptom itself), as Gaucher did.
-  **Next step:** Rett syndrome (29 links, no seeds): check signs and step terms, write every meaning by hand, then
-  search. Run the Europe PMC fetch alone first (`run ... --pending FILE`: it fetches every paper and records the model
-  calls without making them; about 10 minutes for cystinosis's 64 links), then the same command without `--pending`
-  to make the calls through the `claude` CLI. Commands in `docs/g3-joins.md`, "G3.15b: cystinosis".
+  **Rett, part done (PR 209, Opus 5.5, 2026-12-16):** signs and step terms checked (glial injury and soma size made
+  local: they sat on dendrite and projection morphogenesis and flipped 3 links; all 29 now raise), all 29 meanings
+  written by hand, Opus's 29 query sets cached ($0.53). The `--pending` fetch stopped at 17 of 29 links: Europe PMC
+  answered 503 to every request from about 21:30 UTC. **Next step:** check Europe PMC is up (`curl -s -o /dev/null
+  -w "%{http_code}" "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=rett&format=json"` gives 200), then
+  rerun the `--pending` fetch (the 17 fetched links come from the shared cache; a 500 or 503 after retries ends the run,
+  so rerun until it exits clean), then without `--pending`, Opus recheck of every quote, the lead's D5 read, review,
+  `skeleton_chains.py`, `g3.py`. Commands in `docs/g3-joins.md`, "G3.15b: Rett syndrome" and "G3.15b: cystinosis".
 - **G3.15z Cystinosis: gene and treatment joins** (small; from G3.15b cystinosis). Lowest share is 0 only because
   CTNS and cysteamine have no join link. G3.15e's route (`docs/g3-joins.md`, "G3.15i" for the commands): CTNS on the
   deficiency or storage step by curated GO; cysteamine is not in the skeleton, so add it to `JoinEntities.lean` and
   link it to lower lysosomal cystine (its mechanism: it enters lysosomes and forms a mixed disulfide that leaves by the
   lysine transporter). Add 38393360's unhedged sentence as a quote on the vomiting link (now hedge-only; the sentence is kept on dysphagia and names vomiting too). Also weigh a direct CTNS-deficiency-to-proximal-tubule link: the storage-to-tubule link is
   contested (PMID 41876818 refutes, a mouse study), and all 19 renal chains pass through it.
+- **G3.15aa Rett syndrome: gene and treatment joins** (small; from G3.15b Rett). MECP2 has no curated-GO placement
+  (every step its GO terms reach is local), so place it by hand on step 2, "Loss of MeCP2 Epigenetic Regulation", as
+  FXN in G3.15e: a `gene_link_steps.tsv` row (`rett_syndrome`, step 2, reads `dysfunction`), claim `.effect g_mecp2
+  .neg (.phenotype s_lossOfMeCP2EpigeneticRegulation)`; not step 1 (the variants are the gene's own change).
+  Trofinetide (CHEMBL197084, FDA 2023) is not in the skeleton: add it to `JoinEntities.lean` and weigh its step
+  (an IGF-1 tripeptide analogue; reported to restore synapse and spine density in Mecp2 mice, so step 6). Route and
+  commands: `docs/g3-joins.md`, "G3.15i" and "G3.17m" (`gene_steps.py links rett_syndrome`). Can run before the
+  Rett search finishes.
 - **G3.15y Achondroplasia: the 10 modelled symptoms still short** (small; from G3.15n). Lowest share 28.6 percent
   (symptoms 18 of 63). Parietal bossing, lumbar hyperlordosis, cervical spinal canal stenosis, limited elbow
   extension, thoracic hypoplasia, short middle and proximal phalanges, floppy infant: Opus read 24 papers more on each
