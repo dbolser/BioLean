@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.12i hemophilia A bleeding links (and G3.12h-b if time): Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.15b Rett syndrome search: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.12s Reactome seed for mechanism links: Opus 5.5, started 2026-12-16 21:1x UTC.
@@ -1162,7 +1161,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-16 pull request TBD (G3.12i hemophilia A's bleeding links, Opus 5.5): **no measure change — symptoms stay
+- 2026-12-16 PR 207 (G3.12i hemophilia A's bleeding links, Opus 5.5): **no measure change — symptoms stay
   2 of 24 (8.3 percent), the honest result.** Tightened the 12 "unstable fibrin clot formation" -> bleed meanings so a
   disease-level or hallmark statement no longer counts (the meaning drives queries, extraction and the checker). A
   fresh clot-level search (Opus queries + extraction, Haiku checker, **Opus recheck of every found quote**; 13 links,
