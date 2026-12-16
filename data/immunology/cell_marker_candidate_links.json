@@ -2172,6 +2172,175 @@
      "curie": "HGNC:1610"
     }
    }
+  },
+  {
+   "id": "CL_0000878-marker",
+   "kind": "cell",
+   "agent": "central nervous system macrophage",
+   "effect": "marker",
+   "targets": [
+    "CX3C chemokine receptor 1"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage found in the central nervous system. Also called: CNS macrophage.",
+   "seed_pmids": [
+    "27135602",
+    "38347231",
+    "16322748"
+   ],
+   "cell": "CL:0000878",
+   "objects": {
+    "CX3C chemokine receptor 1": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001206"
+    }
+   }
+  },
+  {
+   "id": "CL_0002412-marker",
+   "kind": "cell",
+   "agent": "Vgamma1.1-positive, Vdelta6.3-positive thymocyte",
+   "effect": "marker",
+   "targets": [
+    "ZBTB16"
+   ],
+   "need": 1,
+   "meaning": "A gamma-delta receptor that expresses Vgamma1.1-Vdelta6.3 chains in the T-cell receptor. Also called: Vg1.1+Vd6.3+ T cell.",
+   "seed_pmids": [
+    "19617548",
+    "20174563",
+    "36926655",
+    "32979762",
+    "35757696"
+   ],
+   "cell": "CL:0002412",
+   "objects": {
+    "ZBTB16": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:12930"
+    }
+   }
+  },
+  {
+   "id": "CL_0009014-marker",
+   "kind": "cell",
+   "agent": "Peyer's patch lymphocyte",
+   "effect": "marker",
+   "targets": [
+    "integrin beta-7",
+    "L-selectin"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte that is part of a Peyer's patch. These cells have a major role in driving the immune response to antigens sampled from the intestinal lumen, and in regulating the formation of follicle-associated epithelium and M cells in Peyer's patches by converting interstitial enterocytes into M cells. Also called: Peyer's patch resident lymphocyte.",
+   "seed_pmids": [
+    "15674203",
+    "12840763",
+    "23525039",
+    "9252325"
+   ],
+   "cell": "CL:0009014",
+   "objects": {
+    "integrin beta-7": {
+     "rel": "RO:0002292",
+     "curie": "PR:000009143"
+    },
+    "L-selectin": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001318"
+    }
+   }
+  },
+  {
+   "id": "CL_4030030-marker",
+   "kind": "cell",
+   "agent": "peripheral blood lymphocyte",
+   "effect": "marker",
+   "targets": [
+    "receptor-type tyrosine-protein phosphatase C"
+   ],
+   "need": 1,
+   "meaning": "A blood lymphocyte located in the flowing, circulating blood of the body.",
+   "seed_pmids": [
+    "31092833"
+   ],
+   "cell": "CL:4030030",
+   "objects": {
+    "receptor-type tyrosine-protein phosphatase C": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001006"
+    }
+   }
+  },
+  {
+   "id": "CL_4033064-marker",
+   "kind": "cell",
+   "agent": "uterine resident macrophage",
+   "effect": "marker",
+   "targets": [
+    "macrosialin (CD68)",
+    "scavenger receptor cysteine-rich type 1 protein M130 (CD163)"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage that is part of the uterus.",
+   "seed_pmids": [
+    "36113384",
+    "42651830"
+   ],
+   "cell": "CL:4033064",
+   "objects": {
+    "macrosialin (CD68)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000002064"
+    },
+    "scavenger receptor cysteine-rich type 1 protein M130 (CD163)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001925"
+    }
+   }
+  },
+  {
+   "id": "CL_4042004-marker",
+   "kind": "cell",
+   "agent": "choroid epiplexus macrophage",
+   "effect": "marker",
+   "targets": [
+    "SALL1"
+   ],
+   "need": 1,
+   "meaning": "A choroid plexus macrophage that is part of the apical surface of some choroid plexus epithelium. This macrophage has a star-like shaped body. Also called: Kolmer’s cell.",
+   "seed_pmids": [
+    "37232741",
+    "31061494"
+   ],
+   "cell": "CL:4042004",
+   "objects": {
+    "SALL1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:10524"
+    }
+   }
+  },
+  {
+   "id": "CL_4042005-marker",
+   "kind": "cell",
+   "agent": "stromal choroid plexus macrophage",
+   "effect": "marker",
+   "targets": [
+    "C-C chemokine receptor type 2 (CD192)"
+   ],
+   "need": 1,
+   "meaning": "A choroid plexus macrophage that is part of a choroid plexus stroma.",
+   "seed_pmids": [
+    "37232741",
+    "38347231"
+   ],
+   "cell": "CL:4042005",
+   "objects": {
+    "C-C chemokine receptor type 2 (CD192)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001199"
+    }
+   }
   }
  ]
 }
