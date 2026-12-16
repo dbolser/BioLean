@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.12h sickle cell and hemophilia A genes and treatments: Opus (personal), started 2026-12-16.
 - G3.8s RA 10 moderate-mechanism genes: Opus (personal), started 2026-12-16.
 - G2.18d batch 2 reviews round + batch 3 (block-reviews takes a block name first): Opus (personal), started 2026-12-16.
+- G2.18c marker round for the 5 broad cells without a marker: Opus (personal), started 2026-12-16.
 
 ## Ready
 
