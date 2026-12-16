@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-272 statements on 171 cells. No person has checked these marks. -/
+271 statements on 171 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -68,8 +68,7 @@ def quoted_CL_0000094 : List Statement × List Statement × List Statement :=
 
 /-- mononuclear phagocyte: lineage, markers, functions -/
 def quoted_CL_0000113 : List Statement × List Statement × List Statement :=
-  ([qIsACellType CL_0000113 CL_0000842
-    [quote 26124761 2015 "The MPS was conceived in the 1960s by van Furth to encompass a family of phagocytic mononuclear leukocytes regarded as functional variations of monocytes (6)." "not stated"]],
+  ([],
    [qMouseExpressesProtein CL_0000113 PR_000002062
     [quote 41540750 2026 "Expression of the Csf1r gene in mice is restricted to cells of the mononuclear phagocyte system and placental trophoblasts." "mouse" (some Taxa.mouse)]],
    [])
