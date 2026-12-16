@@ -854,7 +854,7 @@ Days 10 to 14:
   a different oral site). All read to 48 papers already (all-Opus pending route). **Next step:** try the ordinary search
   with a wider `query_filter` or primary-case queries for neutropenic pneumonia and neutropenic middle-ear/ENT infection,
   Opus extractor and checker, lead D5 audit (`docs/g3-joins.md`, "G3.10e"); these ENT terms have thin causal literature,
-  so expect little. Ceiling with every Felty infection joined would be symptoms 25 of 36 (69.4 percent; 19 joined since G3.10h); the 3 step/disease
+  so expect little. Ceiling with every Felty infection joined would be symptoms 23 of 36 (63.9 percent; 19 joined since G3.10h); the 3 step/disease
   symptoms (below, Blocked on Dan) would add up to 2 more of the counted 36.
 - **G3.10g RA's last two step links** (bulk, small; from G3.10c). Epigenetic T cell dysregulation raises
   the autoimmune response (step 14 to 1) found 4 quotes, none sound; cytokines raise central sensitization (2 to 16)
