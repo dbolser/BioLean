@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.19 PubMed fallback when Europe PMC is down: Opus 5.5, started 2026-12-16 22:1x UTC.
 - G3.15x Adrenoleukodystrophy spastic paraplegia child term: Opus 5.5, started 2026-12-16 22:1x UTC.
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G2.20a Rerun review for immune-cell and inborn-error marks: Opus 5.5, started 2026-12-16 22:5x UTC.
@@ -55,10 +54,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
-- **G3.19 PubMed fallback when Europe PMC is down** (small; step out, from the 2026-12-16 22:0x run). Europe PMC has
-  answered 503 since about 21:00 UTC and blocks every search (G3.12r, G3.15b Rett, G3.15z). `scripts/evidence/link_evidence.py`
-  fetches only from Europe PMC; `scripts/fetch_abstracts.py` already uses NCBI E-utilities. Add an E-utilities fallback
-  (esearch + efetch abstracts) for 5xx after retries, same cache shape, and a test.
+- **G3.19-a Rerun the searches Europe PMC blocked** (small; from G3.19, PR 214). `link_evidence.py run` now falls
+  back to NCBI E-utilities when Europe PMC answers 5xx, so G3.12r (cystic fibrosis, malaria), G3.15b Rett and G3.15z can
+  run now with their usual commands. Expect relevance order only (PubMed has no most-cited sort); hits are cached with
+  `"source": "pubmed"` (`docs/g3-joins.md`, "When Europe PMC is down").
 - **G2.20a Rerun `review` for the immune-cell and inborn-error marks** (small; from G3.18a). Since G3.18a a recheck's
   study type wins, but the 22 `data/evidence/immune_cells*` and `iei-steps` folders were not rerun: 44 rows (iei 4)
   keep the first checker's study type. Cells also have 71 rows where Opus reads the species otherwise and 7 the object,
@@ -1194,6 +1193,9 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-16 pull request 214 (G3.19, Opus 5.5): **Evidence search falls back to PubMed when Europe PMC is
+  down.** After 5xx past the retries, `link_evidence.py` uses E-utilities (esearch, efetch, PMC full text) for the rest
+  of the run, cached in Europe PMC's shape with the source noted; live smoke gave 5 cystic fibrosis reviews in 1.3 s.
 - 2026-12-16 pull request 211 (G3.12g, Opus 5.5): **No step shares an entity; a gain or loss stays a sign, not a
   new entity; no measure moves.** The shared ids the task named (aHUS's two thrombosis steps, multiple sclerosis,
   Netherton) were already settled by PR 142's `step_terms.tsv` rows: `shared_ids` is 0 in all 33 skeletons, and a
