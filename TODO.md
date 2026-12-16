@@ -49,7 +49,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.8s done as PR 191 (RA genes 36 to 41 of 72; lowest back to symptoms 52.8); landing agent auditing contested joins and merging.
 - G2.18d batch 3 done as PR 190 (cells 246 to 252 of 576, G2 43.8); landing agent merging it.
 - G3.12m sickle cell symptoms toward 90 percent (6 no-quote links, jaundice meaning, place and seed the rest): Opus (personal), started 2026-12-16.
-- G2.18c marker round for the 5 broad cells without a marker: Opus (personal), started 2026-12-16.
 
 ## Ready
 
@@ -460,9 +459,13 @@ Days 1 to 3:
     cell's name (CL_0000113-isa). The other 3 (myeloid leukocyte, immature T cell, immature alpha-beta T cell) have no definition sentence that is not entailed by the name: papers write "immature
     T cells (thymocytes)" or "immature αβ T cells developing in the thymus", never that they are T cells (12 phrases,
     up to 30 papers each). **Next step:** they and mononuclear phagocyte wait on Dan's name-entailed is_a question (G2.16f, Blocked on Dan;
-    rejected quote CL_0002420-isa). Still without a sound marker in 24 papers: professional antigen presenting cell
-    (CIITA), lymphocyte, PBMC and splenocyte (CD45), lymphoblast (CD71); try a second candidate or `--max-papers 48`
-    (not run in PR 189). Not pinned: 6 cells whose function is only CL's own, with no paper (odontoclast, the 3
+    rejected quote CL_0002420-isa). Marker round 2 (PR 193 branch `t3/g2-marker-round`): lymphocyte gained CD52 (5 quotes) but
+    still lacks a lineage paper (no definition paper; the reviews round found no is_a quote). **Next step:** add lymphocyte to
+    the G2.16f phrase search (`cell_lineage_seeds.tsv`: "lymphocytes are a type of white blood cell / mononuclear
+    leukocyte"), which would count it. Still no sound marker at 48 papers: professional antigen presenting cell (CIITA,
+    HLA-DM; the search runs dry at 20 papers), PBMC and splenocyte (CD45: quotes only use "CD45+ splenocytes" as a gating
+    label), lymphoblast (CD71, CD30: one hedged CD30 quote rejected). All 4 also lack a lineage paper, so a marker alone
+    would not count them; PBMC and splenocyte are defined by how they are prepared, so leave them. Not pinned: 6 cells whose function is only CL's own, with no paper (odontoclast, the 3
     intraepithelial T cells, CD8 Treg, double-positive blast); mononuclear leukocyte (lymphocyte holds CD45, and D9
     blocks a child's marker), bone marrow mononuclear cell, fetal thymocyte, resting double-positive thymocyte.
   - **G2.18d Tissue cells with a paper but no marker or function** (bulk, 3 batches of 18; expected gain 15; after
@@ -1123,6 +1126,14 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-16 pull request 193 (G2.18c marker round 2, Opus 5.5): **cells share unchanged at 246 of 576 (42.7
+  percent; 198 without mouse).** Second candidates pinned (HLA-DM for professional antigen presenting cell, CD52 for
+  lymphocyte, CD30 for lymphoblast; PBMC and splenocyte kept CD45) and all 5 searched at 48 papers
+  (`immune_cells-markers-g2.18c2`). Haiku marked 15 of 37 quotes sound, Opus kept 7, the lead read 5: lymphocyte now
+  has a quoted marker (CD52) but no lineage paper, so it does not count yet. Rejected: "LCA immunoreactive lymphocytes"
+  (a staining label) and lymphoblast's "CD30 is most likely to be expressed" (hedged, a cycling subset). Found on the
+  way: `cell_quotes.py candidate-reviews --check` is already stale on main.
 
 - 2026-12-16 pull request 192 (G3.12h sickle cell disease and hemophilia A genes and treatments, Opus 5.5): **both
   lowest shares leave 0 percent. Sickle cell: genes 0 to 1 of 1, treatments 0 to 7 of 7; lowest 0 to 39.3 percent (now
