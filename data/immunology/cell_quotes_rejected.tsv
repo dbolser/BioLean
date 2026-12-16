@@ -27,3 +27,4 @@ CL_0011114-marker	29982419	about mature neutrophils as a whole, its parent, not 
 CL_0000878-function	19417758	hedged: CNS-resident macrophages "likely play" a role in the inflammatory cascade	Opus 5.5 (G2.18d batch 3, lead read)
 CL_0000878-function	24329535	about microglia, its child, not CNS macrophages as a whole (D9)	Opus 5.5 (G2.18d batch 3, lead read)
 CL_0000878-function	39890825	transcript profiles "consistent with" immune responses, not that the cells mount one	Opus 5.5 (G2.18d batch 3, lead read)
+CL_0000113-isa	26124761	names the mononuclear phagocyte system, not the cells, and "phagocytic mononuclear leukocytes" restates the cell's own name; name-entailed is_a waits on Dan (G2.16f, Blocked on Dan)	Opus 5.5 (G2.18c landing audit)
