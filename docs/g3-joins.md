@@ -4524,3 +4524,60 @@ Rerun (cached, so free):
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.8f"
+
+## G3.12h: sickle cell disease and hemophilia A, genes and treatments
+
+**Both lowest shares leave 0 percent. Sickle cell disease: genes 0 to 1 of 1, treatments 0 to 7 of 7; lowest 0 to
+39.3 percent (now set by symptoms, 11 of 28). Hemophilia A: genes 0 to 1 of 1, treatments 0 to 17 of 19 (89.5
+percent); lowest 0 to 8.3 percent (now set by symptoms, 2 of 24).** G3.12f had signed and searched the DisMech step
+links for both; their genes (HBB, F8) and treatments (7, 19) had no join link, so both lowest shares sat at 0. This
+task adds G3.8/G3.12e join links: one per checklist gene and treatment, joining it to the skeleton step it acts on.
+
+Route as G3.12e: the `claude` CLI directly (it works again), Opus the searcher and extractor (queries + reads 24
+papers a link), Haiku the checker, then Opus rechecks every Haiku-sound quote. Drug entities carry their ChEMBL
+compound id as `CHEMBL.COMPOUND:<id>` in `JoinEntities.lean`; the coverage script matches a drug by that id and a
+gene by its HGNC id. Gene links follow G3.8's sign convention (the statement is about the gene's normal product).
+Small disease: 1 sound paper a link.
+
+| | links | papers | Haiku sound | Opus kept | links joined |
+|---|---|---|---|---|---|
+| sickle cell (1 gene, 7 drugs) | 8 | 24 each | 39 | 39 | 8 of 8 |
+| hemophilia A (1 gene, 19 drugs) | 20 | 24 each | 71 | 69 | 18 of 20 |
+
+- **Sickle cell** (`data/evidence/sickle_cell_disease_join_links.json`, `JoinStatements.lean`, `Joins.lean`,
+  `JoinEntities.lean`). HBB on step 1 (its sickle product, HbS, polymerises): raises hemoglobin polymerization, 10
+  papers. Treatments, all joined: voxelotor, hydroxyurea, lovotibeglogene autotemcel and exagamglogene autotemcel
+  lower hemoglobin polymerization (step 1; voxelotor stabilises oxy-Hb, hydroxyurea and exa-cel raise HbF, lovo-cel
+  adds anti-sickling βA-T87Q); crizanlizumab lowers endothelial activation and leukocyte recruitment (step 4,
+  anti-P-selectin); L-glutamine lowers chronic hemolysis (step 6, oxidative stress); deferiprone lowers chronic organ
+  damage (step 7, iron chelation). Opus kept all 39 Haiku-sound quotes.
+- **Hemophilia A** (`data/evidence/hemophilia_a_join_links.json`, same four files). F8 on step 1: lowers factor VIII
+  deficiency (its product is factor VIII), 2 papers. Treatments by mechanism: the 14 factor VIII replacement,
+  stabilising (von Willebrand factor) and gene-therapy (valoctocogene roxaparvovec) products lower factor VIII
+  deficiency (step 1); emicizumab lowers intrinsic tenase dysfunction (step 5, it bridges FIXa and FX for the missing
+  FVIIIa); eptacog alfa, eptacog beta and marstacimab raise thrombin generation (step 3, bypassing/rebalancing agents);
+  tranexamic acid lowers defective TAFI activation and premature fibrinolysis (step 4, antifibrinolytic).
+- **Two hemophilia A treatments not joined.** Octocog alfa (full-length recombinant factor VIII) found no Haiku-sound
+  quote in 24 papers: its papers name Advate/Kogenate and bleed rates, not "octocog alfa is a factor VIII". Eptacog
+  beta (activated) had one Haiku-sound quote that Opus turned down (it named rFVIIa in general, not eptacog beta). So
+  treatments reach 17 of 19; both are reachable with a wider search (see Next step). Opus also dropped 1 of 3 human
+  coagulation factor VIII quotes, which still has 2.
+- **Cautions.** The gene sign convention makes F8 read "F8 lowers factor viii deficiency" and the replacement drugs
+  "X lowers factor viii deficiency". The step-3 entity is GO:0007596 blood coagulation, so the bypassing agents read
+  "X raises thrombin generation". No person has checked these marks.
+
+Rerun (cached, so free):
+
+    for S in sickle_cell_disease hemophilia_a; do
+      D=data/evidence/$S; L=data/evidence/${S}_join_links.json
+      LEAN=BioLean/Lib/Diseases/$( [ $S = sickle_cell_disease ] && echo SickleCellDisease || echo HemophiliaA )
+      uv run python scripts/evidence/link_evidence.py run --links $L --out $D/joins --rejected $D/joins/rejected.tsv \
+          --searcher-model opus --extractor-model opus --checker-model haiku --keep-earlier --max-papers 24 \
+          --link-workers 4 --lean $LEAN/JoinStatements.lean
+      uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/joins/haiku-sound.tsv \
+          --out $D/joins-opus --checker-model opus       # haiku-sound.tsv: the sound=yes rows of $D/joins/marks.tsv
+      uv run python scripts/evidence/link_evidence.py review --links $L --out $D/joins --recheck $D/joins-opus \
+          --rejected $D/joins/rejected.tsv --lean $LEAN/JoinStatements.lean
+      uv run python scripts/diseases/render_joins.py $L $LEAN/JoinStatements.lean $LEAN/Joins.lean
+      uv run python scripts/coverage/g3.py --disease $S
+    done
