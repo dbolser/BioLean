@@ -2,6 +2,22 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G2.18d: reviews round and batch 2 of the tissue cells)
+
+- **Cells share 231 to 243 of 576 (40.1 to 42.2 percent; 188 to 196 without mouse evidence).** 4 of the 8 batch-1
+  cells left short gained from a reviews-only reread (48 papers per statement), and 8 of 17 newly pinned group-C cells
+  gained a marker and a function. Once PR 183 lands (processes 47.0), cells set G2 at 42.2.
+- **Reviews find what primary papers miss for marker and function, but not D9's problem cases.** The reviews round
+  confirmed FAS on stem cell memory CD8 T cells, CD69 on lung resident memory CD8 T cells, LYVE1 and blood-brain
+  barrier regulation on border associated macrophages, and self-renewal on stem cell memory CD4 T cells. Placental
+  resident macrophage still has no marker: every CD14 quote, primary or review, names Hofbauer cells, its child.
+- **Under D9, the hard cells are the ones whose kin hold the obvious candidates.** Of the 36 unpinned cells, 19 were
+  left for later: CNS macrophage's phagocytosis belongs to its child microglia, tissue-resident macrophage's to its
+  parent macrophage, exhausted T cell's cytokine and cytotoxicity candidates to its CD4 and CD8 children.
+- **Rule 5 sample (Haiku then Opus):** Opus kept 30 of 44, 22 of 39 and 36 of 40 Haiku-sound quotes; the lead
+  rejected 5 more (child or parent stand-ins, a hedge, a "low expression" comparison). The `claude` CLI worked again,
+  so every call ran through it, 5.71 USD in all as the CLI reports it.
+
 ## 2026-12-14 (G1.13s: the is_a closure rebuilt on the pinned releases)
 
 - **652 of the 702 non-local A-level curies are now in the is_a closure (459 before), and 3 more are recorded as
