@@ -48,7 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - RA symptoms (G3.10i) done as PR 197 (ESR + nodule 2nd paper, symptoms 19 to 21 of 36; nodule quote hedged, under audit); landing agent auditing and merging.
 - G2.18d batch 3 reviews round done as PR 196 (cells 256 to 257, G2 44.6); landing agent merging it.
-- G3.15q Fabry 25 placed symptom links: Opus (personal), started 2026-12-16.
+- G3.15q done as PR 198 (Fabry symptoms 17 to 19 of 67, lowest 28.4; nephropathy quote hedged, under audit); landing agent merging it.
 - G3.12n sickle cell: 2 more joins to reach 90 percent (24 of 28 now; chest pain, abdominal pain, target cells, iron deficiency last): Opus (personal), started 2026-12-16.
 
 ## Ready
@@ -906,6 +906,13 @@ Any time:
 
 ## Blocked on Dan
 
+- **Do hedged quotes count? ("may", "might", "likely", "presumed")** (coordinator, 2026-12-16). No rule
+  settles it, so landing agents decide case by case and disagree: G2.18d rejected "may trigger"; G3.13f and G3.16e
+  kept hedged general mechanisms; on 2026-12-16 "presumed" (sickle cell chest pain, PR 195) and "likely" (iron
+  deficiency, PR 195) were turned down, "might be involved" (RA nodule, PR 197) and "may play a pivotal role" (Fabry
+  nephropathy, PR 198) went to audit. Options: (a) a hedge never counts; (b) a hedged general mechanism counts but a
+  hedged guess about one patient does not; (c) a hedge counts as half a paper. One ruling makes every landing
+  consistent and may move the RA, Fabry and sickle cell numbers.
 - **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r, G3.8s).** 41 of 72 joined; G3.8s
   searched the 10 moderate/one-lab genes and 5 joined (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 5 stayed short, so the
   realised ceiling is about 41 of 72 (56.9 percent), plus CCR6 and MACIR if G3.8t's ruling allows them. The other 23 have no known mechanism on an RA
