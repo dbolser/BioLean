@@ -2,6 +2,22 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G3.12m: sickle cell disease reaches the G3 bar)
+
+- **Sickle cell symptoms 11 to 26 of 28 (39.3 to 92.9 percent); with genes, treatments and steps already full it is
+  the second small disease to count (G3 small 1 to 2 of 100).** 4 of the 6 DisMech links G3.12f left empty joined
+  (jaundice, chest pain, chronic hemolytic anemia, reticulocytosis; priapism too, off the checklist), and 11 of the 13
+  checklist symptoms with no link joined once placed under a step: 5 by HPO is_a, 6 of 8 placed by hand.
+- **One join is contested and carries the bar.** Iron deficiency anemia has 1 paper for (a PNH case: iron lost
+  through haemoglobinuria) and 1 against (a sickle cell review: haemolysis frees iron and protects against it).
+  Without it sickle cell is at 89.3 percent.
+- **An Opus check of every quote, not only Haiku's sound ones, joined 2 symptoms Haiku missed** (chest pain,
+  leukocytosis); Haiku alone gives 24 of 28. The lead's D5 read turned down 2 more Opus-sound quotes (a site
+  neighbouring the chest; end-stage renal disease for renal insufficiency).
+- **Jaundice no longer counts on raised bilirubin**: its meaning now asks for jaundice, icterus or yellowing itself.
+- **`claude -p` with the prompt as an argument fails over 128 KiB** (six full-text papers); `model_calls.claude_cli`
+  sends it on stdin. `docs/g3-joins.md`, "G3.12m".
+
 ## 2026-12-16 (G2.18c: lineage of the broad groupings by phrase search)
 
 - **Cells share 243 to 246 of 576 (42.2 to 42.7 percent; 196 to 198 without mouse evidence); cells still set G2.**
