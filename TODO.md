@@ -46,11 +46,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G3.19 PubMed fallback when Europe PMC is down: Opus 5.5, started 2026-12-16 22:1x UTC.
+- G3.15x Adrenoleukodystrophy spastic paraplegia child term: Opus 5.5, started 2026-12-16 22:1x UTC.
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G2.20a Rerun review for immune-cell and inborn-error marks: Opus 5.5, started 2026-12-16 22:5x UTC.
+- G3.4d Marked step terms that may not name the step: Opus 5.5, branch t3/g34d-step-terms, started 2026-12-16 23:1x UTC.
 
 ## Ready
 
+- **G3.19 PubMed fallback when Europe PMC is down** (small; step out, from the 2026-12-16 22:0x run). Europe PMC has
+  answered 503 since about 21:00 UTC and blocks every search (G3.12r, G3.15b Rett, G3.15z). `scripts/evidence/link_evidence.py`
+  fetches only from Europe PMC; `scripts/fetch_abstracts.py` already uses NCBI E-utilities. Add an E-utilities fallback
+  (esearch + efetch abstracts) for 5xx after retries, same cache shape, and a test.
 - **G2.20a Rerun `review` for the immune-cell and inborn-error marks** (small; from G3.18a). Since G3.18a a recheck's
   study type wins, but the 22 `data/evidence/immune_cells*` and `iei-steps` folders were not rerun: 44 rows (iei 4)
   keep the first checker's study type. Cells also have 71 rows where Opus reads the species otherwise and 7 the object,
