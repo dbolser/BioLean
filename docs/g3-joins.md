@@ -5063,3 +5063,83 @@ target cells need a hyposplenism or HbSC paper that gives their cause. Either at
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $L/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $L/Statements.lean $L/Chains.lean \
         data/evidence/${S}_symptom_links.json $L/SymptomStatements.lean
+
+## G3.15b: cystinosis, signed and searched
+
+**Symptoms 0 to 28 of 92 (30.4 percent), steps 0 to 7 of 7. Gene (CTNS, 0 of 1) and treatment (cysteamine, 0 of 1,
+not in the model) stay 0, so the lowest share stays 0.** Seventh of the 8 G3.15 skeletons searched; Rett syndrome is
+the last. Ceiling for symptoms on this skeleton: 44 of 92 (the checklist symptoms the model has a link to).
+
+**Before the search** (PR branch `t3/cystinosis-skeleton-search`, 2026-12-14). Signs and each step's one term checked,
+no change. All 64 meanings written by hand: the compound steps ("Proximal tubule cell dysfunction and renal Fanconi
+syndrome", "Electrolyte wasting, rickets, and growth failure", "Intralysosomal cystine accumulation and lysosomal
+dysfunction") let any part name the step, with the list and same-words rules of PR 152, and where the target repeats
+part of the step's name (renal Fanconi syndrome, renal tubular dysfunction, renal insufficiency) the meaning names
+which part must carry the first end. Every symptom meaning carries D5's line.
+
+**Search.** Opus queries and extraction, Haiku checker, through the `claude` CLI (not subagents); `"need": 1`; 7 links
+have a DisMech seed. The first run (2026-12-14) cached round 1's queries but its Europe PMC reads ran past the 2-hour
+tool limit. This run fetched Europe PMC alone first (`--pending`, so no model call raced it; about 10 minutes, a few
+503s retried), then ran the 235 waiting model calls. 24 papers a link, 262 quotes (211 from full text). Cost: search
+$34.46, Opus recheck $7.95.
+
+| | quotes sound | links with a sound supporting quote |
+|---|---|---|
+| Haiku | 117 of 262 | 39 of 64 |
+| Opus recheck of all 262 | 176 (175 supporting, 1 refuting) | 42 of 64 |
+| after the lead's D5 audit | 146 | 39 of 64 |
+
+Opus kept 108 of Haiku's 117, dropped 9 and passed 68 that Haiku turned down. **The lead read all 176 and turned down
+30** (`rejected.tsv`), most under D5: a narrower term (hypophosphatemic rickets, disproportionate short stature,
+primary hypothyroidism, primary hypogonadism, renal tubular acidosis, medullary nephrocalcinosis, end-stage renal
+disease, low-molecular-weight or tubular proteinuria, albuminuria, reduced visual acuity); a sentence that does not
+name the symptom (nephrogenic diabetes insipidus from "impairs the urinary concentrating mechanism", feeding
+difficulties in a management sentence); one-patient readings (a case's low carnitine "compatible with" renal loss, one
+case's osteomalacia); and a study-aim sentence. Three links lost their only quotes: feeding difficulties, nephrogenic
+diabetes insipidus and renal tubular dysfunction (whose one quote named proximal tubule dysfunction, the first end's
+own words).
+
+- **Joined (28 checklist symptoms):** renal Fanconi syndrome, proteinuria, glycosuria, aminoaciduria,
+  hyperphosphaturia, polydipsia, dehydration (proximal tubule step); rickets, osteomalacia, short stature, growth delay,
+  hypophosphatemia, hypokalemia, hyponatremia, metabolic acidosis, nephrocalcinosis, kidney stone (electrolyte wasting
+  step); renal insufficiency (progressive kidney failure); photophobia, corneal opacity, band keratopathy, visual
+  impairment (corneal crystals); hypothyroidism, hypogonadism, myopathy, hepatomegaly, dysphagia, vomiting (extrarenal
+  storage). Also stated but not on the checklist: malabsorption, portal hypertension, abnormal endocrine pancreas
+  (impaired insulin secretion, as the meaning allows for a grouping term), low carnitine, renal tubular solute wasting.
+- **All 7 steps are stated** and all 6 step-to-step links have a sound quote, so `skeleton_chains.py` derives 32 chains, every
+  one from the root (CTNS deficiency).
+- **One link is contested.** Lysosomal cystine storage to proximal tubule dysfunction has a sound supporting review
+  (PMID 41596280) and a sound refuting mouse study: "the renal FS in cystinosis is due to cystinosin-specific function
+  in the PTCs, and not due to the toxic impact of the cystine storage" (PMID 41876818, 2026). All 19 renal chains pass
+  through this link. The refutation says cystinosin loss causes the tubulopathy by another route, so a direct link
+  from CTNS deficiency to the proximal tubule step would hold under both papers; not added here.
+- **Hedged quotes (flagged for Dan's open hedge question).** 5 checklist joins rest only on hedged quotes: band
+  keratopathy ("can lead to", 41102237), visual impairment ("potential vision loss", 41102237), hepatomegaly
+  ("presumed to be the cause", 38393360), hypogonadism ("presumed to be related to", 34944047) and vomiting ("potential
+  underlying mechanisms include", 43016260). All are hedged general mechanisms, kept under today's practice (option
+  b); a ruling that a hedge never counts (option a) makes symptoms 23 of 92 (25.0 percent). Malabsorption and low
+  carnitine (not on the checklist) also rest on hedges. Myopathy rests on a treatment sentence (cysteamine "depletes
+  the muscle parenchyma of cystine hereby reducing myopathy", 27102039).
+- **Most renal and bone joins rest on other diseases.** The electrolyte wasting links are stated mostly for
+  hypophosphatemic rickets, tumour-induced osteomalacia, renal tubular acidosis and Fanconi syndromes of other causes;
+  the meanings allow "in general", as for the earlier diseases. The corneal and extrarenal links are stated for
+  cystinosis.
+- **Not reached** (checklist symptoms in the model with no sound quote): nephropathy, renal tubular dysfunction,
+  retinopathy, delayed puberty, muscle weakness, failure to thrive, splenomegaly, constipation, hypocalcemia, elevated
+  alkaline phosphatase, myopathic EMG, nephrogenic diabetes insipidus, feeding difficulties, aciduria, fatigue, type 1
+  diabetes. Hypocalcemia's one Haiku-sound quote was turned down by Opus. The biomarker link to elevated leukocyte
+  cystine (not on the checklist) has no sound quote.
+- **Cautions.** 76 of the 146 kept quotes are from reviews, 52 human, 6 animal, 6 cell. No person has checked the marks.
+- **Gene and treatment need join links** (G3.15e's route): CTNS, and cysteamine, which the skeleton does not name.
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/cystinosis_links.json \
+        --out data/evidence/cystinosis/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/cystinosis/rejected.tsv --link-workers 3 --workers 4 [--pending FILE]
+    # all-quotes.tsv = links/marks.tsv as the search wrote it (every quote, not only Haiku-sound ones)
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/cystinosis_links.json \
+        --quotes data/evidence/cystinosis/all-quotes.tsv --out data/evidence/cystinosis/opus --checker-model opus --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/cystinosis_links.json \
+        --out data/evidence/cystinosis/links --recheck data/evidence/cystinosis/opus \
+        --rejected data/evidence/cystinosis/rejected.tsv --lean BioLean/Lib/Diseases/Cystinosis/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/cystinosis_links.json \
+        BioLean/Lib/Diseases/Cystinosis/Statements.lean BioLean/Lib/Diseases/Cystinosis/Chains.lean
