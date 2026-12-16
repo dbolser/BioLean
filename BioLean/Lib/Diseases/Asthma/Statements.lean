@@ -23,7 +23,7 @@ def st_type2ImmuneResponseTh2Signaling_airwayInflammation : Statement where
   evidence := [
     { pmid := 42226044, year := 2026, kind := .mechanistic, polarity := .supports, note := "Upon activation, ILC2 cells not only proliferate rapidly but also secrete higher levels of Th2 cytokines, including IL-13 and IL-5, which are essential for progression of allergic airway inflammation and asthma pathogenesis" },
     { pmid := 42539630, year := 2026, kind := .review, polarity := .supports, note := "Pathogenic Th2 (pTh2) cells play a pivotal role in the initiation and persistence of airway inflammation, with their pathogenic effects largely mediated by the secretion of multiple type 2 cytokines." },
-    { pmid := 42660929, year := 2026, kind := .review, polarity := .supports, note := "Th2 cells are crucial for eosinophilic airway inflammation and AHR via the release of type 2 cytokines, while Tfh2 cells activate B cells to produce antigen-specific IgE" },
+    { pmid := 42660929, year := 2026, kind := .mechanistic, polarity := .supports, note := "Th2 cells are crucial for eosinophilic airway inflammation and AHR via the release of type 2 cytokines, while Tfh2 cells activate B cells to produce antigen-specific IgE" },
     { pmid := 42845222, year := 2026, kind := .review, polarity := .supports, note := "In type 2 inflammation, activation of ILC2s and Th2 cells promotes IL-4, IL-5, and IL-13 production, leading to immunoglobulin E (IgE) production, eosinophil activation, mucus hypersecretion, and airway inflammation." }
   ]
 
@@ -35,7 +35,7 @@ def st_type2ImmuneResponseTh2Signaling_mucusOverproduction : Statement where
     { pmid := 30069044, year := 2018, kind := .inVitro, polarity := .supports, note := "Indeed, Il-13-induced mucous metaplasia in cultured epithelia resulted in greater goblet cell differentiation in distal epithelium (Fig. 2a and Extended Data Fig. 4b)." },
     { pmid := 41868652, year := 2026, kind := .review, polarity := .supports, note := "Growing evidence indicates that Th2 cytokines upregulate mucin gene expression in goblet cells, playing an important role in airway goblet cell metaplasia and hyperplasia (12)." },
     { pmid := 41989656, year := 2026, kind := .review, polarity := .supports, note := "IL-4 and IL-13 induce goblet cell metaplasia and mucus hypersecretion, while IL-13 further impairs mucociliary clearance and epithelial barrier integrity [26–28]." },
-    { pmid := 42718812, year := 2026, kind := .review, polarity := .supports, note := "Other Th2 cytokines, IL-5 and IL-9, also promote GCM and mucin expression (22)." },
+    { pmid := 42718812, year := 2026, kind := .mechanistic, polarity := .supports, note := "Other Th2 cytokines, IL-5 and IL-9, also promote GCM and mucin expression (22)." },
     { pmid := 42963782, year := 2026, kind := .review, polarity := .supports, note := "Concurrently, IL-13 potently induces goblet cell metaplasia, promoting the overexpression of the mucin MUC5AC through activation of the NOTCH2-SPDEF signaling pathway, which leads to mucus plug formation and airway obstruction [25, 49, 73]." },
     { pmid := 43141638, year := 2026, kind := .observational, polarity := .supports, note := "Considering the central role of IL-4/IL-13 signalling in driving MUC5AC hypersecretion and goblet cell metaplasia, treatment was switched to dupilumab (dual IL-4/IL-13 blockade)." }
   ]
@@ -79,7 +79,7 @@ def st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_type2ImmuneResponseTh
   text := "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers type 2 immune response / th2 signaling"
   claim := .effect s_sirt1MediatedNADSignalingAndProtectiveDeacetylation .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
   evidence := [
-    { pmid := 42181267, year := 2026, kind := .mechanistic, polarity := .supports, note := "In CD4+ T cells, SIRT1 functions as a critical suppressor of Th2 responses, as T cell-specific SIRT1 knockout mice exhibit exacerbated allergic inflammation with increased Th2 cell differentiation and cytokine production through the AMPK-mTORC2-SOCS5 axis, which normally restrains IL-4-STAT6-GATA3 signaling." }
+    { pmid := 42181267, year := 2026, kind := .review, polarity := .supports, note := "In CD4+ T cells, SIRT1 functions as a critical suppressor of Th2 responses, as T cell-specific SIRT1 knockout mice exhibit exacerbated allergic inflammation with increased Th2 cell differentiation and cytokine production through the AMPK-mTORC2-SOCS5 axis, which normally restrains IL-4-STAT6-GATA3 signaling." }
   ]
 
 -- st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_mucusOverproduction: no sound quote, no statement.
@@ -106,7 +106,7 @@ def st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_type2Im
   text := "reduced club cell secretoglobin (cc16/scgb1a1) anti-inflammatory protection raises type 2 immune response / th2 signaling"
   claim := .effect s_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
   evidence := [
-    { pmid := 15356574, year := 2004, kind := .mechanistic, polarity := .supports, note := "Results In vitro, a significant, dose-dependent suppressive effect of CC10 was found on T(H)2 cytokine expression, but not IFN-gamma, in splenocytes of antigen-sensitized mice." },
+    { pmid := 15356574, year := 2004, kind := .inVitro, polarity := .supports, note := "Results In vitro, a significant, dose-dependent suppressive effect of CC10 was found on T(H)2 cytokine expression, but not IFN-gamma, in splenocytes of antigen-sensitized mice." },
     { pmid := 41914302, year := 2026, kind := .mechanistic, polarity := .supports, note := "Notably, these protective effects were largely abrogated in CC10-deficient mice, which displayed heightened airway inflammation, mucus hypersecretion, and enhanced Th2 responses." }
   ]
 
@@ -116,8 +116,8 @@ def st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_airwayR
   claim := .effect s_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection .pos (.process s_airwayRemodeling)
   evidence := [
     { pmid := 30543455, year := 2019, kind := .mechanistic, polarity := .supports, note := "As compared with wild-type mice, CC16 -/- mice had significantly elevated gene expression of procollagen type I, procollagen type III, and α-smooth muscle actin, areas of pronounced collagen deposition and significantly enhanced smooth muscle thickness." },
-    { pmid := 42154955, year := 2026, kind := .review, polarity := .supports, note := "Club cell secretory protein (CC16) is the most abundant protein found in the lung and exerts key anti-inflammatory and antioxidant functions contributing to protection against airway remodeling." },
-    { pmid := 42440671, year := 2026, kind := .inVitro, polarity := .supports, note := "Studies across these models demonstrate that CC16 deficiency disrupts airway physiology, promotes structural remodeling, and enhances inflammation." }
+    { pmid := 42154955, year := 2026, kind := .inVitro, polarity := .supports, note := "Club cell secretory protein (CC16) is the most abundant protein found in the lung and exerts key anti-inflammatory and antioxidant functions contributing to protection against airway remodeling." },
+    { pmid := 42440671, year := 2026, kind := .review, polarity := .supports, note := "Studies across these models demonstrate that CC16 deficiency disrupts airway physiology, promotes structural remodeling, and enhances inflammation." }
   ]
 
 def st_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception_type2ImmuneResponseTh2Signaling : Statement where

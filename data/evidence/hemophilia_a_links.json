@@ -1,299 +1,300 @@
 {
- "_about": "The 19 DisMech links of hemophilia A (BioLean/Lib/Diseases/HemophiliaA.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
- "context": "hemophilia A",
- "lean": {
-  "imports": [
-   "BioLean",
-   "BioLean.Lib.Diseases.HemophiliaA"
-  ],
-  "namespace": "BioLean.Diseases.HemophiliaA"
- },
- "links": [
-  {
-   "id": "factorVIIIDeficiency__intrinsicTenaseDysfunction",
-   "agent": "Factor VIII Deficiency",
-   "effect": "raises",
-   "target": "Intrinsic Tenase Dysfunction",
-   "meaning": "Without factor VIII (FVIIIa is the cofactor of factor IXa), the intrinsic tenase complex cannot form or activate factor X properly in hemophilia A. The quote must name factor VIII deficiency (or its absence, or hemophilia A) and say it impairs the intrinsic tenase (FVIIIa-FIXa) or factor X activation by it.",
-   "seed_pmids": [
-    "19563500"
-   ],
-   "lean": {
-    "name": "st_factorVIIIDeficiency_intrinsicTenaseDysfunction",
-    "text": "factor viii deficiency raises intrinsic tenase dysfunction",
-    "claim": ".effect s_factorVIIIDeficiency .pos (.phenotype s_intrinsicTenaseDysfunction)"
-   },
-   "need": 1
+  "_about": "The 19 DisMech links of hemophilia A (BioLean/Lib/Diseases/HemophiliaA.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). G3.12i tightened the 12 'unstable fibrin clot formation' -> bleed meanings: a disease-level or hallmark statement (hemophilia A causes bleed X) no longer counts; the quote must name the clot-level defect as the cause.",
+  "context": "hemophilia A",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.HemophiliaA"
+    ],
+    "namespace": "BioLean.Diseases.HemophiliaA"
   },
-  {
-   "id": "factorVIIIDeficiency__prolongedAPTT",
-   "agent": "Factor VIII Deficiency",
-   "effect": "raises",
-   "target": "Prolonged aPTT",
-   "meaning": "Factor VIII deficiency prolongs the activated partial thromboplastin time (APTT, which tests the intrinsic pathway). The quote must link low factor VIII (or hemophilia A) to a prolonged APTT.",
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_factorVIIIDeficiency_prolongedAPTT",
-    "text": "factor viii deficiency raises prolonged partial thromboplastin time",
-    "claim": ".effect s_factorVIIIDeficiency .pos (.phenotype p_prolongedAPTT)"
-   },
-   "need": 1
-  },
-  {
-   "id": "alloimmuneFVIIIInhibitorResponse__fviiiInhibitorDevelopment",
-   "agent": "Alloimmune FVIII Inhibitor Response",
-   "effect": "raises",
-   "target": "FVIII Inhibitor Development",
-   "meaning": "In hemophilia A treated with factor VIII, an alloimmune (antibody) response to the infused FVIII produces neutralising anti-FVIII antibodies, called inhibitors. The quote must say an immune response to therapeutic FVIII produces inhibitors (anti-FVIII antibodies).",
-   "seed_pmids": [
-    "29482894"
-   ],
-   "lean": {
-    "name": "st_alloimmuneFVIIIInhibitorResponse_fviiiInhibitorDevelopment",
-    "text": "alloimmune fviii inhibitor response raises anti-factor viii antibody positivity",
-    "claim": ".effect s_alloimmuneFVIIIInhibitorResponse .pos (.phenotype p_fviiiInhibitorDevelopment)"
-   },
-   "need": 1
-  },
-  {
-   "id": "impairedThrombinGeneration__unstableFibrinClotFormation",
-   "agent": "Impaired Thrombin Generation",
-   "effect": "raises",
-   "target": "Unstable Fibrin Clot Formation",
-   "meaning": "Low thrombin generation in hemophilia A gives a weak fibrin clot: thin fibres, a loose or porous meshwork, low stiffness, or easy lysis. The quote must tie reduced thrombin generation (or missing FVIII) to an abnormal, weaker or less stable fibrin clot.",
-   "seed_pmids": [
-    "29713693"
-   ],
-   "lean": {
-    "name": "st_impairedThrombinGeneration_unstableFibrinClotFormation",
-    "text": "blood coagulation raises blood coagulation, fibrin clot formation",
-    "claim": ".effect s_impairedThrombinGeneration .pos (.process s_unstableFibrinClotFormation)"
-   },
-   "need": 1
-  },
-  {
-   "id": "impairedThrombinGeneration__defectiveTAFIActivationAndPrematureFibrinolysis",
-   "agent": "Impaired Thrombin Generation",
-   "effect": "raises",
-   "target": "Defective TAFI Activation and Premature Fibrinolysis",
-   "meaning": "Thrombin (with thrombomodulin) activates TAFI, which slows fibrinolysis; low thrombin in hemophilia A leaves TAFI unactivated, so clots lyse early. The quote must link reduced thrombin generation (or FVIII deficiency) to defective TAFI activation or to premature or enhanced fibrinolysis.",
-   "seed_pmids": [
-    "30026184"
-   ],
-   "lean": {
-    "name": "st_impairedThrombinGeneration_defectiveTAFIActivationAndPrematureFibrinolysis",
-    "text": "blood coagulation lowers defective tafi activation and premature fibrinolysis",
-    "claim": ".effect s_impairedThrombinGeneration .neg (.phenotype s_defectiveTAFIActivationAndPrematureFibrinolysis)"
-   },
-   "need": 1
-  },
-  {
-   "id": "defectiveTAFIActivationAndPrematureFibrinolysis__hemarthrosis",
-   "agent": "Defective TAFI Activation and Premature Fibrinolysis",
-   "effect": "raises",
-   "target": "Hemarthrosis",
-   "meaning": "Without activated TAFI, joint clots dissolve early, so joints bleed more in hemophilia. The quote must link TAFI deficiency, defective TAFI activation or excess fibrinolysis to joint bleeding (hemarthrosis), or say antifibrinolytics or TAFI reduce joint bleeding.",
-   "seed_pmids": [
-    "30026184"
-   ],
-   "lean": {
-    "name": "st_defectiveTAFIActivationAndPrematureFibrinolysis_hemarthrosis",
-    "text": "defective tafi activation and premature fibrinolysis raises joint hemorrhage",
-    "claim": ".effect s_defectiveTAFIActivationAndPrematureFibrinolysis .pos (.phenotype p_hemarthrosis)"
-   },
-   "need": 1
-  },
-  {
-   "id": "intrinsicTenaseDysfunction__impairedThrombinGeneration",
-   "agent": "Intrinsic Tenase Dysfunction",
-   "effect": "raises",
-   "target": "Impaired Thrombin Generation",
-   "meaning": "The intrinsic tenase (FVIIIa-FIXa) makes the factor Xa that drives the burst of thrombin generation; when it fails, thrombin generation is low. The quote must say a defective intrinsic tenase (or absent FVIII/FIX activity in tenase) reduces thrombin generation or its propagation phase.",
-   "seed_pmids": [
-    "19563500"
-   ],
-   "lean": {
-    "name": "st_intrinsicTenaseDysfunction_impairedThrombinGeneration",
-    "text": "intrinsic tenase dysfunction lowers blood coagulation",
-    "claim": ".effect s_intrinsicTenaseDysfunction .neg (.process s_impairedThrombinGeneration)"
-   },
-   "need": 1
-  },
-  {
-   "id": "unstableFibrinClotFormation__hemarthrosis",
-   "agent": "Unstable Fibrin Clot Formation",
-   "effect": "raises",
-   "target": "Hemarthrosis",
-   "meaning": "In hemophilia A the impaired clot cannot stop bleeding into joints, so hemarthrosis is its hallmark. The quote must tie hemophilia A's clotting defect (factor VIII deficiency, poor clot formation) to joint bleeding; a statement that hemarthrosis is the main bleeding manifestation of hemophilia counts.",
-   "seed_pmids": [
-    "34197690"
-   ],
-   "lean": {
-    "name": "st_unstableFibrinClotFormation_hemarthrosis",
-    "text": "blood coagulation, fibrin clot formation lowers joint hemorrhage",
-    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_hemarthrosis)"
-   },
-   "need": 1
-  },
-  {
-   "id": "unstableFibrinClotFormation__prolongedBleeding",
-   "agent": "Unstable Fibrin Clot Formation",
-   "effect": "raises",
-   "target": "Prolonged Bleeding",
-   "meaning": "The weak clot of hemophilia A lets bleeding go on: spontaneous or prolonged bleeding after trauma. The quote must tie hemophilia A's clotting defect to excessive, prolonged or spontaneous bleeding.",
-   "seed_pmids": [
-    "27890816"
-   ],
-   "lean": {
-    "name": "st_unstableFibrinClotFormation_prolongedBleeding",
-    "text": "blood coagulation, fibrin clot formation lowers abnormal bleeding",
-    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_prolongedBleeding)"
-   },
-   "need": 1
-  },
-  {
-   "id": "unstableFibrinClotFormation__easyBruising",
-   "agent": "Unstable Fibrin Clot Formation",
-   "effect": "raises",
-   "target": "Easy Bruising",
-   "meaning": "The weak clot of hemophilia A shows as easy bruising. The quote must tie hemophilia A (or its factor VIII deficiency) to easy bruising or ecchymoses.",
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_unstableFibrinClotFormation_easyBruising",
-    "text": "blood coagulation, fibrin clot formation lowers bruising susceptibility",
-    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_easyBruising)"
-   },
-   "need": 1
-  },
-  {
-   "id": "unstableFibrinClotFormation__muscleHematomas",
-   "agent": "Unstable Fibrin Clot Formation",
-   "effect": "raises",
-   "target": "Muscle Hematomas",
-   "meaning": "The weak clot of hemophilia A lets bleeding into muscle form haematomas. The quote must tie hemophilia A (or factor VIII deficiency) to muscle bleeds or intramuscular haematomas.",
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_unstableFibrinClotFormation_muscleHematomas",
-    "text": "blood coagulation, fibrin clot formation lowers intramuscular hematoma",
-    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_muscleHematomas)"
-   },
-   "need": 1
-  },
-  {
-   "id": "unstableFibrinClotFormation__prolongedBleedingAfterDentalExtraction",
-   "agent": "Unstable Fibrin Clot Formation",
-   "effect": "raises",
-   "target": "Prolonged Bleeding After Dental Extraction",
-   "meaning": "The weak clot of hemophilia A gives prolonged bleeding after tooth extraction. The quote must tie hemophilia A (or factor VIII deficiency) to prolonged or excessive bleeding after dental extraction.",
-   "seed_pmids": [
-    "20301578"
-   ],
-   "lean": {
-    "name": "st_unstableFibrinClotFormation_prolongedBleedingAfterDentalExtraction",
-    "text": "blood coagulation, fibrin clot formation lowers prolonged bleeding after dental extraction",
-    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_prolongedBleedingAfterDentalExtraction)"
-   },
-   "need": 1
-  },
-  {
-   "id": "unstableFibrinClotFormation__prolongedBleedingAfterSurgery",
-   "agent": "Unstable Fibrin Clot Formation",
-   "effect": "raises",
-   "target": "Prolonged Bleeding After Surgery",
-   "meaning": "The weak clot of hemophilia A gives prolonged bleeding after surgery. The quote must tie hemophilia A (or factor VIII deficiency) to prolonged or excessive bleeding after surgery or invasive procedures.",
-   "seed_pmids": [
-    "20301578"
-   ],
-   "lean": {
-    "name": "st_unstableFibrinClotFormation_prolongedBleedingAfterSurgery",
-    "text": "blood coagulation, fibrin clot formation lowers prolonged bleeding after surgery",
-    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_prolongedBleedingAfterSurgery)"
-   },
-   "need": 1
-  },
-  {
-   "id": "unstableFibrinClotFormation__intracranialHemorrhage",
-   "agent": "Unstable Fibrin Clot Formation",
-   "effect": "raises",
-   "target": "Intracranial Hemorrhage",
-   "meaning": "The weak clot of hemophilia A allows intracranial haemorrhage, its most dangerous bleed. The quote must tie hemophilia A (or factor VIII deficiency) to intracranial haemorrhage (as a manifestation or a risk).",
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_unstableFibrinClotFormation_intracranialHemorrhage",
-    "text": "blood coagulation, fibrin clot formation lowers intracranial hemorrhage",
-    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_intracranialHemorrhage)"
-   },
-   "need": 1
-  },
-  {
-   "id": "unstableFibrinClotFormation__oralCavityBleeding",
-   "agent": "Unstable Fibrin Clot Formation",
-   "effect": "raises",
-   "target": "Oral Cavity Bleeding",
-   "meaning": "The weak clot of hemophilia A gives bleeding in the mouth (gums, tongue, frenulum). The quote must tie hemophilia A (or factor VIII deficiency) to oral or mouth bleeding.",
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_unstableFibrinClotFormation_oralCavityBleeding",
-    "text": "blood coagulation, fibrin clot formation lowers oral cavity bleeding",
-    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_oralCavityBleeding)"
-   },
-   "need": 1
-  },
-  {
-   "id": "unstableFibrinClotFormation__menorrhagia",
-   "agent": "Unstable Fibrin Clot Formation",
-   "effect": "raises",
-   "target": "Menorrhagia",
-   "meaning": "In women and girls with hemophilia A (carriers with low factor VIII included), the weak clot gives heavy menstrual bleeding. The quote must tie low factor VIII or hemophilia A to heavy menstrual bleeding (menorrhagia).",
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_unstableFibrinClotFormation_menorrhagia",
-    "text": "blood coagulation, fibrin clot formation lowers menorrhagia",
-    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_menorrhagia)"
-   },
-   "need": 1
-  },
-  {
-   "id": "unstableFibrinClotFormation__postPartumHemorrhage",
-   "agent": "Unstable Fibrin Clot Formation",
-   "effect": "raises",
-   "target": "Post-partum Hemorrhage",
-   "meaning": "In women with hemophilia A or carriers with low factor VIII, the weak clot raises postpartum haemorrhage. The quote must tie low factor VIII, hemophilia A or carrier status to postpartum haemorrhage.",
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_unstableFibrinClotFormation_postPartumHemorrhage",
-    "text": "blood coagulation, fibrin clot formation lowers post-partum hemorrhage",
-    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_postPartumHemorrhage)"
-   },
-   "need": 1
-  },
-  {
-   "id": "unstableFibrinClotFormation__epistaxis",
-   "agent": "Unstable Fibrin Clot Formation",
-   "effect": "raises",
-   "target": "Epistaxis",
-   "meaning": "The weak clot of hemophilia A gives nosebleeds. The quote must tie hemophilia A (or factor VIII deficiency) to epistaxis.",
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_unstableFibrinClotFormation_epistaxis",
-    "text": "blood coagulation, fibrin clot formation lowers epistaxis",
-    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_epistaxis)"
-   },
-   "need": 1
-  },
-  {
-   "id": "unstableFibrinClotFormation__gastrointestinalHemorrhage",
-   "agent": "Unstable Fibrin Clot Formation",
-   "effect": "raises",
-   "target": "Gastrointestinal Hemorrhage",
-   "meaning": "The weak clot of hemophilia A allows gastrointestinal bleeding. The quote must tie hemophilia A (or factor VIII deficiency) to gastrointestinal haemorrhage.",
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_unstableFibrinClotFormation_gastrointestinalHemorrhage",
-    "text": "blood coagulation, fibrin clot formation lowers gastrointestinal hemorrhage",
-    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_gastrointestinalHemorrhage)"
-   },
-   "need": 1
-  }
- ]
+  "links": [
+    {
+      "id": "factorVIIIDeficiency__intrinsicTenaseDysfunction",
+      "agent": "Factor VIII Deficiency",
+      "effect": "raises",
+      "target": "Intrinsic Tenase Dysfunction",
+      "meaning": "Without factor VIII (FVIIIa is the cofactor of factor IXa), the intrinsic tenase complex cannot form or activate factor X properly in hemophilia A. The quote must name factor VIII deficiency (or its absence, or hemophilia A) and say it impairs the intrinsic tenase (FVIIIa-FIXa) or factor X activation by it.",
+      "seed_pmids": [
+        "19563500"
+      ],
+      "lean": {
+        "name": "st_factorVIIIDeficiency_intrinsicTenaseDysfunction",
+        "text": "factor viii deficiency raises intrinsic tenase dysfunction",
+        "claim": ".effect s_factorVIIIDeficiency .pos (.phenotype s_intrinsicTenaseDysfunction)"
+      },
+      "need": 1
+    },
+    {
+      "id": "factorVIIIDeficiency__prolongedAPTT",
+      "agent": "Factor VIII Deficiency",
+      "effect": "raises",
+      "target": "Prolonged aPTT",
+      "meaning": "Factor VIII deficiency prolongs the activated partial thromboplastin time (APTT, which tests the intrinsic pathway). The quote must link low factor VIII (or hemophilia A) to a prolonged APTT.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_factorVIIIDeficiency_prolongedAPTT",
+        "text": "factor viii deficiency raises prolonged partial thromboplastin time",
+        "claim": ".effect s_factorVIIIDeficiency .pos (.phenotype p_prolongedAPTT)"
+      },
+      "need": 1
+    },
+    {
+      "id": "alloimmuneFVIIIInhibitorResponse__fviiiInhibitorDevelopment",
+      "agent": "Alloimmune FVIII Inhibitor Response",
+      "effect": "raises",
+      "target": "FVIII Inhibitor Development",
+      "meaning": "In hemophilia A treated with factor VIII, an alloimmune (antibody) response to the infused FVIII produces neutralising anti-FVIII antibodies, called inhibitors. The quote must say an immune response to therapeutic FVIII produces inhibitors (anti-FVIII antibodies).",
+      "seed_pmids": [
+        "29482894"
+      ],
+      "lean": {
+        "name": "st_alloimmuneFVIIIInhibitorResponse_fviiiInhibitorDevelopment",
+        "text": "alloimmune fviii inhibitor response raises anti-factor viii antibody positivity",
+        "claim": ".effect s_alloimmuneFVIIIInhibitorResponse .pos (.phenotype p_fviiiInhibitorDevelopment)"
+      },
+      "need": 1
+    },
+    {
+      "id": "impairedThrombinGeneration__unstableFibrinClotFormation",
+      "agent": "Impaired Thrombin Generation",
+      "effect": "raises",
+      "target": "Unstable Fibrin Clot Formation",
+      "meaning": "Low thrombin generation in hemophilia A gives a weak fibrin clot: thin fibres, a loose or porous meshwork, low stiffness, or easy lysis. The quote must tie reduced thrombin generation (or missing FVIII) to an abnormal, weaker or less stable fibrin clot.",
+      "seed_pmids": [
+        "29713693"
+      ],
+      "lean": {
+        "name": "st_impairedThrombinGeneration_unstableFibrinClotFormation",
+        "text": "blood coagulation raises blood coagulation, fibrin clot formation",
+        "claim": ".effect s_impairedThrombinGeneration .pos (.process s_unstableFibrinClotFormation)"
+      },
+      "need": 1
+    },
+    {
+      "id": "impairedThrombinGeneration__defectiveTAFIActivationAndPrematureFibrinolysis",
+      "agent": "Impaired Thrombin Generation",
+      "effect": "raises",
+      "target": "Defective TAFI Activation and Premature Fibrinolysis",
+      "meaning": "Thrombin (with thrombomodulin) activates TAFI, which slows fibrinolysis; low thrombin in hemophilia A leaves TAFI unactivated, so clots lyse early. The quote must link reduced thrombin generation (or FVIII deficiency) to defective TAFI activation or to premature or enhanced fibrinolysis.",
+      "seed_pmids": [
+        "30026184"
+      ],
+      "lean": {
+        "name": "st_impairedThrombinGeneration_defectiveTAFIActivationAndPrematureFibrinolysis",
+        "text": "blood coagulation lowers defective tafi activation and premature fibrinolysis",
+        "claim": ".effect s_impairedThrombinGeneration .neg (.phenotype s_defectiveTAFIActivationAndPrematureFibrinolysis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "defectiveTAFIActivationAndPrematureFibrinolysis__hemarthrosis",
+      "agent": "Defective TAFI Activation and Premature Fibrinolysis",
+      "effect": "raises",
+      "target": "Hemarthrosis",
+      "meaning": "Without activated TAFI, joint clots dissolve early, so joints bleed more in hemophilia. The quote must link TAFI deficiency, defective TAFI activation or excess fibrinolysis to joint bleeding (hemarthrosis), or say antifibrinolytics or TAFI reduce joint bleeding.",
+      "seed_pmids": [
+        "30026184"
+      ],
+      "lean": {
+        "name": "st_defectiveTAFIActivationAndPrematureFibrinolysis_hemarthrosis",
+        "text": "defective tafi activation and premature fibrinolysis raises joint hemorrhage",
+        "claim": ".effect s_defectiveTAFIActivationAndPrematureFibrinolysis .pos (.phenotype p_hemarthrosis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "intrinsicTenaseDysfunction__impairedThrombinGeneration",
+      "agent": "Intrinsic Tenase Dysfunction",
+      "effect": "raises",
+      "target": "Impaired Thrombin Generation",
+      "meaning": "The intrinsic tenase (FVIIIa-FIXa) makes the factor Xa that drives the burst of thrombin generation; when it fails, thrombin generation is low. The quote must say a defective intrinsic tenase (or absent FVIII/FIX activity in tenase) reduces thrombin generation or its propagation phase.",
+      "seed_pmids": [
+        "19563500",
+        "2110473"
+      ],
+      "lean": {
+        "name": "st_intrinsicTenaseDysfunction_impairedThrombinGeneration",
+        "text": "intrinsic tenase dysfunction lowers blood coagulation",
+        "claim": ".effect s_intrinsicTenaseDysfunction .neg (.process s_impairedThrombinGeneration)"
+      },
+      "need": 1
+    },
+    {
+      "id": "unstableFibrinClotFormation__hemarthrosis",
+      "agent": "Unstable Fibrin Clot Formation",
+      "effect": "raises",
+      "target": "Hemarthrosis",
+      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of joint bleeding (hemarthrosis). A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by joint bleeding (hemarthrosis) — a disease-level or hallmark statement that does not name the clot — does NOT count.",
+      "seed_pmids": [
+        "34197690"
+      ],
+      "lean": {
+        "name": "st_unstableFibrinClotFormation_hemarthrosis",
+        "text": "blood coagulation, fibrin clot formation lowers joint hemorrhage",
+        "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_hemarthrosis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "unstableFibrinClotFormation__prolongedBleeding",
+      "agent": "Unstable Fibrin Clot Formation",
+      "effect": "raises",
+      "target": "Prolonged Bleeding",
+      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of prolonged or spontaneous bleeding. A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by prolonged or spontaneous bleeding — a disease-level or hallmark statement that does not name the clot — does NOT count.",
+      "seed_pmids": [
+        "27890816"
+      ],
+      "lean": {
+        "name": "st_unstableFibrinClotFormation_prolongedBleeding",
+        "text": "blood coagulation, fibrin clot formation lowers abnormal bleeding",
+        "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_prolongedBleeding)"
+      },
+      "need": 1
+    },
+    {
+      "id": "unstableFibrinClotFormation__easyBruising",
+      "agent": "Unstable Fibrin Clot Formation",
+      "effect": "raises",
+      "target": "Easy Bruising",
+      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of easy bruising or ecchymoses. A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by easy bruising or ecchymoses — a disease-level or hallmark statement that does not name the clot — does NOT count.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_unstableFibrinClotFormation_easyBruising",
+        "text": "blood coagulation, fibrin clot formation lowers bruising susceptibility",
+        "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_easyBruising)"
+      },
+      "need": 1
+    },
+    {
+      "id": "unstableFibrinClotFormation__muscleHematomas",
+      "agent": "Unstable Fibrin Clot Formation",
+      "effect": "raises",
+      "target": "Muscle Hematomas",
+      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of muscle bleeds or intramuscular haematomas. A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by muscle bleeds or intramuscular haematomas — a disease-level or hallmark statement that does not name the clot — does NOT count.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_unstableFibrinClotFormation_muscleHematomas",
+        "text": "blood coagulation, fibrin clot formation lowers intramuscular hematoma",
+        "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_muscleHematomas)"
+      },
+      "need": 1
+    },
+    {
+      "id": "unstableFibrinClotFormation__prolongedBleedingAfterDentalExtraction",
+      "agent": "Unstable Fibrin Clot Formation",
+      "effect": "raises",
+      "target": "Prolonged Bleeding After Dental Extraction",
+      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of prolonged bleeding after tooth extraction. A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by prolonged bleeding after tooth extraction — a disease-level or hallmark statement that does not name the clot — does NOT count.",
+      "seed_pmids": [
+        "20301578"
+      ],
+      "lean": {
+        "name": "st_unstableFibrinClotFormation_prolongedBleedingAfterDentalExtraction",
+        "text": "blood coagulation, fibrin clot formation lowers prolonged bleeding after dental extraction",
+        "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_prolongedBleedingAfterDentalExtraction)"
+      },
+      "need": 1
+    },
+    {
+      "id": "unstableFibrinClotFormation__prolongedBleedingAfterSurgery",
+      "agent": "Unstable Fibrin Clot Formation",
+      "effect": "raises",
+      "target": "Prolonged Bleeding After Surgery",
+      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of prolonged bleeding after surgery or an invasive procedure. A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by prolonged bleeding after surgery or an invasive procedure — a disease-level or hallmark statement that does not name the clot — does NOT count.",
+      "seed_pmids": [
+        "20301578"
+      ],
+      "lean": {
+        "name": "st_unstableFibrinClotFormation_prolongedBleedingAfterSurgery",
+        "text": "blood coagulation, fibrin clot formation lowers prolonged bleeding after surgery",
+        "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_prolongedBleedingAfterSurgery)"
+      },
+      "need": 1
+    },
+    {
+      "id": "unstableFibrinClotFormation__intracranialHemorrhage",
+      "agent": "Unstable Fibrin Clot Formation",
+      "effect": "raises",
+      "target": "Intracranial Hemorrhage",
+      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of intracranial haemorrhage. A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by intracranial haemorrhage — a disease-level or hallmark statement that does not name the clot — does NOT count.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_unstableFibrinClotFormation_intracranialHemorrhage",
+        "text": "blood coagulation, fibrin clot formation lowers intracranial hemorrhage",
+        "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_intracranialHemorrhage)"
+      },
+      "need": 1
+    },
+    {
+      "id": "unstableFibrinClotFormation__oralCavityBleeding",
+      "agent": "Unstable Fibrin Clot Formation",
+      "effect": "raises",
+      "target": "Oral Cavity Bleeding",
+      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of oral or mouth bleeding (gums, tongue, frenulum). A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by oral or mouth bleeding (gums, tongue, frenulum) — a disease-level or hallmark statement that does not name the clot — does NOT count.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_unstableFibrinClotFormation_oralCavityBleeding",
+        "text": "blood coagulation, fibrin clot formation lowers oral cavity bleeding",
+        "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_oralCavityBleeding)"
+      },
+      "need": 1
+    },
+    {
+      "id": "unstableFibrinClotFormation__menorrhagia",
+      "agent": "Unstable Fibrin Clot Formation",
+      "effect": "raises",
+      "target": "Menorrhagia",
+      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of heavy menstrual bleeding (menorrhagia). A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by heavy menstrual bleeding (menorrhagia) — a disease-level or hallmark statement that does not name the clot — does NOT count.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_unstableFibrinClotFormation_menorrhagia",
+        "text": "blood coagulation, fibrin clot formation lowers menorrhagia",
+        "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_menorrhagia)"
+      },
+      "need": 1
+    },
+    {
+      "id": "unstableFibrinClotFormation__postPartumHemorrhage",
+      "agent": "Unstable Fibrin Clot Formation",
+      "effect": "raises",
+      "target": "Post-partum Hemorrhage",
+      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of postpartum haemorrhage. A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by postpartum haemorrhage — a disease-level or hallmark statement that does not name the clot — does NOT count.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_unstableFibrinClotFormation_postPartumHemorrhage",
+        "text": "blood coagulation, fibrin clot formation lowers post-partum hemorrhage",
+        "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_postPartumHemorrhage)"
+      },
+      "need": 1
+    },
+    {
+      "id": "unstableFibrinClotFormation__epistaxis",
+      "agent": "Unstable Fibrin Clot Formation",
+      "effect": "raises",
+      "target": "Epistaxis",
+      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of nosebleeds (epistaxis). A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by nosebleeds (epistaxis) — a disease-level or hallmark statement that does not name the clot — does NOT count.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_unstableFibrinClotFormation_epistaxis",
+        "text": "blood coagulation, fibrin clot formation lowers epistaxis",
+        "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_epistaxis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "unstableFibrinClotFormation__gastrointestinalHemorrhage",
+      "agent": "Unstable Fibrin Clot Formation",
+      "effect": "raises",
+      "target": "Gastrointestinal Hemorrhage",
+      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of gastrointestinal haemorrhage. A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by gastrointestinal haemorrhage — a disease-level or hallmark statement that does not name the clot — does NOT count.",
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_unstableFibrinClotFormation_gastrointestinalHemorrhage",
+        "text": "blood coagulation, fibrin clot formation lowers gastrointestinal hemorrhage",
+        "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_gastrointestinalHemorrhage)"
+      },
+      "need": 1
+    }
+  ]
 }

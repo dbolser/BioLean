@@ -1,0 +1,2 @@
+checklist	item_id	item_label	lean_entity	lean_curie	note
+symptoms	HP:0001257	Spasticity	p_spasticity		G3.15x; DisMech names this symptom HP:0002191 (Progressive spasticity), a child of Spasticity; its sound quote says "weakness and spasticity due to involvement of white matter tracts" (PMID 22647656, a general sentence on lysosomal storage disorders, read in other_disease_reads.tsv). Not mapped to HP:0001276 (Hypertonia), a grouping no quote names

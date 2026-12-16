@@ -1,0 +1,841 @@
+{
+ "_about": "The 53 DisMech links of phenylketonuria (BioLean/Lib/Diseases/Phenylketonuria.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "phenylketonuria",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Phenylketonuria"
+  ],
+  "namespace": "BioLean.Diseases.Phenylketonuria"
+ },
+ "links": [
+  {
+   "id": "biallelicPAHPathogenicVariantBurden__nearCompletePAHActivityLoss",
+   "agent": "Biallelic PAH Pathogenic Variant Burden",
+   "effect": "raises",
+   "target": "Near-Complete PAH Activity Loss",
+   "meaning": "In phenylketonuria, biallelic pah pathogenic variant burden leads to near-complete pah activity loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21555948"
+   ],
+   "lean": {
+    "name": "st_biallelicPAHPathogenicVariantBurden_nearCompletePAHActivityLoss",
+    "text": "biallelic pah pathogenic variant burden raises near-complete pah activity loss",
+    "claim": ".effect s_biallelicPAHPathogenicVariantBurden .pos (.phenotype s_nearCompletePAHActivityLoss)"
+   },
+   "need": 1
+  },
+  {
+   "id": "biallelicPAHPathogenicVariantBurden__residualPAHActivityAndBH4Responsiveness",
+   "agent": "Biallelic PAH Pathogenic Variant Burden",
+   "effect": "raises",
+   "target": "Residual PAH Activity and BH4 Responsiveness",
+   "meaning": "In phenylketonuria, biallelic pah pathogenic variant burden leads to residual pah activity and bh4 responsiveness. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35854334"
+   ],
+   "lean": {
+    "name": "st_biallelicPAHPathogenicVariantBurden_residualPAHActivityAndBH4Responsiveness",
+    "text": "biallelic pah pathogenic variant burden raises residual pah activity and bh4 responsiveness",
+    "claim": ".effect s_biallelicPAHPathogenicVariantBurden .pos (.phenotype s_residualPAHActivityAndBH4Responsiveness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "nearCompletePAHActivityLoss__hepaticPAHEnzymeDeficiency",
+   "agent": "Near-Complete PAH Activity Loss",
+   "effect": "raises",
+   "target": "Hepatic PAH Enzyme Deficiency",
+   "meaning": "In phenylketonuria, near-complete pah activity loss leads to hepatic pah enzyme deficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21555948"
+   ],
+   "lean": {
+    "name": "st_nearCompletePAHActivityLoss_hepaticPAHEnzymeDeficiency",
+    "text": "near-complete pah activity loss raises hepatic pah enzyme deficiency",
+    "claim": ".effect s_nearCompletePAHActivityLoss .pos (.phenotype s_hepaticPAHEnzymeDeficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "residualPAHActivityAndBH4Responsiveness__hepaticPAHEnzymeDeficiency",
+   "agent": "Residual PAH Activity and BH4 Responsiveness",
+   "effect": "raises",
+   "target": "Hepatic PAH Enzyme Deficiency",
+   "meaning": "In phenylketonuria, residual pah activity and bh4 responsiveness leads to hepatic pah enzyme deficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35854334"
+   ],
+   "lean": {
+    "name": "st_residualPAHActivityAndBH4Responsiveness_hepaticPAHEnzymeDeficiency",
+    "text": "residual pah activity and bh4 responsiveness raises hepatic pah enzyme deficiency",
+    "claim": ".effect s_residualPAHActivityAndBH4Responsiveness .pos (.phenotype s_hepaticPAHEnzymeDeficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hepaticPAHEnzymeDeficiency__hyperphenylalaninemia",
+   "agent": "Hepatic PAH Enzyme Deficiency",
+   "effect": "raises",
+   "target": "Hyperphenylalaninemia",
+   "meaning": "In phenylketonuria, hepatic pah enzyme deficiency leads to hyperphenylalaninemia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "24385074"
+   ],
+   "lean": {
+    "name": "st_hepaticPAHEnzymeDeficiency_hyperphenylalaninemia",
+    "text": "hepatic pah enzyme deficiency raises hyperphenylalaninemia",
+    "claim": ".effect s_hepaticPAHEnzymeDeficiency .pos (.phenotype s_hyperphenylalaninemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hepaticPAHEnzymeDeficiency__relativeTyrosineDeficiency",
+   "agent": "Hepatic PAH Enzyme Deficiency",
+   "effect": "raises",
+   "target": "Relative Tyrosine Deficiency",
+   "meaning": "In phenylketonuria, hepatic pah enzyme deficiency leads to relative tyrosine deficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "29025426"
+   ],
+   "lean": {
+    "name": "st_hepaticPAHEnzymeDeficiency_relativeTyrosineDeficiency",
+    "text": "hepatic pah enzyme deficiency raises relative tyrosine deficiency",
+    "claim": ".effect s_hepaticPAHEnzymeDeficiency .pos (.phenotype s_relativeTyrosineDeficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__bloodPhenylalanine",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Blood Phenylalanine",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to blood phenylalanine. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "24385074"
+   ],
+   "lean": {
+    "name": "st_hyperphenylalaninemia_bloodPhenylalanine",
+    "text": "hyperphenylalaninemia raises l-phenylalanine zwitterion",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.amount o_bloodPhenylalanine)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__phenylalanineToTyrosineRatio",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Phenylalanine to Tyrosine Ratio",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to phenylalanine to tyrosine ratio. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21216643"
+   ],
+   "lean": {
+    "name": "st_hyperphenylalaninemia_phenylalanineToTyrosineRatio",
+    "text": "hyperphenylalaninemia raises phenylalanine to tyrosine ratio",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype o_phenylalanineToTyrosineRatio)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__competitiveLargeNeutralAminoAcidTransportAtTheBloodBrainBarrier",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Competitive Large Neutral Amino Acid Transport at the Blood-Brain Barrier",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to competitive large neutral amino acid transport at the blood-brain barrier. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "987768"
+   ],
+   "lean": {
+    "name": "st_hyperphenylalaninemia_competitiveLargeNeutralAminoAcidTransportAtTheBloodBrainBarrier",
+    "text": "hyperphenylalaninemia raises competitive large neutral amino acid transport at the blood-brain barrier",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype s_competitiveLargeNeutralAminoAcidTransportAtTheBloodBrainBarrier)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__brainPhenylalanineToxicity",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Brain Phenylalanine Toxicity",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to brain phenylalanine toxicity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34017006"
+   ],
+   "lean": {
+    "name": "st_hyperphenylalaninemia_brainPhenylalanineToxicity",
+    "text": "hyperphenylalaninemia raises brain phenylalanine toxicity",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype s_brainPhenylalanineToxicity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__phenylketoneAccumulation",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Phenylketone Accumulation",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to phenylketone accumulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21565303"
+   ],
+   "lean": {
+    "name": "st_hyperphenylalaninemia_phenylketoneAccumulation",
+    "text": "hyperphenylalaninemia raises phenylketone accumulation",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.amount s_phenylketoneAccumulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__proteinInsufficiencyDuringDietaryTherapy",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Protein Insufficiency During Dietary Therapy",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to protein insufficiency during dietary therapy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35854334",
+    "12183721"
+   ],
+   "lean": {
+    "name": "st_hyperphenylalaninemia_proteinInsufficiencyDuringDietaryTherapy",
+    "text": "hyperphenylalaninemia raises protein insufficiency during dietary therapy",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype s_proteinInsufficiencyDuringDietaryTherapy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__reducedBoneMineralDensityInPKU",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Reduced Bone Mineral Density in PKU",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to reduced bone mineral density in pku. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39267130"
+   ],
+   "lean": {
+    "name": "st_hyperphenylalaninemia_reducedBoneMineralDensityInPKU",
+    "text": "hyperphenylalaninemia lowers bone mineralization",
+    "claim": ".effect s_hyperphenylalaninemia .neg (.process s_reducedBoneMineralDensityInPKU)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__maternalHyperphenylalaninemiaTeratogenicity",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Maternal Hyperphenylalaninemia Teratogenicity",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to maternal hyperphenylalaninemia teratogenicity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "10636975"
+   ],
+   "lean": {
+    "name": "st_hyperphenylalaninemia_maternalHyperphenylalaninemiaTeratogenicity",
+    "text": "hyperphenylalaninemia raises maternal hyperphenylalaninemia teratogenicity",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype s_maternalHyperphenylalaninemiaTeratogenicity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proteinInsufficiencyDuringDietaryTherapy__growthDelay",
+   "agent": "Protein Insufficiency During Dietary Therapy",
+   "effect": "raises",
+   "target": "Growth Delay",
+   "meaning": "Too little natural protein or poor intake on the phenylalanine-restricted diet slows growth. The quote must name growth delay (poor growth, short stature, low height or weight for age) itself and say that protein insufficiency, low protein intake or poor nutritional status on the PKU diet causes it. A quote naming only PKU or the diet without protein intake or nutrition as the cause is not this link.",
+   "seed_pmids": [
+    "12183721"
+   ],
+   "lean": {
+    "name": "st_proteinInsufficiencyDuringDietaryTherapy_growthDelay",
+    "text": "protein insufficiency during dietary therapy raises growth delay",
+    "claim": ".effect s_proteinInsufficiencyDuringDietaryTherapy .pos (.phenotype p_growthDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proteinInsufficiencyDuringDietaryTherapy__plasmaPrealbumin",
+   "agent": "Protein Insufficiency During Dietary Therapy",
+   "effect": "lowers",
+   "target": "Plasma Prealbumin",
+   "meaning": "In phenylketonuria, protein insufficiency during dietary therapy lowers plasma prealbumin. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general).",
+   "seed_pmids": [
+    "12183721"
+   ],
+   "lean": {
+    "name": "st_proteinInsufficiencyDuringDietaryTherapy_plasmaPrealbumin",
+    "text": "protein insufficiency during dietary therapy lowers Plasma Prealbumin",
+    "claim": ".effect s_proteinInsufficiencyDuringDietaryTherapy .neg (.phenotype o_plasmaPrealbumin)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedBoneMineralDensityInPKU__osteopenia",
+   "agent": "Reduced Bone Mineral Density in PKU",
+   "effect": "raises",
+   "target": "Osteopenia",
+   "meaning": "Lowered bone mineralization in treated PKU gives low bone mass. The quote must name osteopenia (or low bone mineral density, osteoporosis) itself and say that reduced bone mineralization or bone loss in PKU causes it. A quote naming only phenylketonuria or high phenylalanine as the cause is not this link.",
+   "seed_pmids": [
+    "25758373"
+   ],
+   "lean": {
+    "name": "st_reducedBoneMineralDensityInPKU_osteopenia",
+    "text": "bone mineralization lowers osteopenia",
+    "claim": ".effect s_reducedBoneMineralDensityInPKU .neg (.phenotype p_osteopenia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedBoneMineralDensityInPKU__boneMineralDensityZScore",
+   "agent": "Reduced Bone Mineral Density in PKU",
+   "effect": "lowers",
+   "target": "Bone Mineral Density Z-score",
+   "meaning": "In phenylketonuria, reduced bone mineral density in pku lowers bone mineral density z-score. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general).",
+   "seed_pmids": [
+    "39267130"
+   ],
+   "lean": {
+    "name": "st_reducedBoneMineralDensityInPKU_boneMineralDensityZScore",
+    "text": "bone mineralization raises Bone Mineral Density Z-score",
+    "claim": ".effect s_reducedBoneMineralDensityInPKU .pos (.phenotype o_boneMineralDensityZScore)"
+   },
+   "need": 1
+  },
+  {
+   "id": "maternalHyperphenylalaninemiaTeratogenicity__abnormalCardiovascularSystemMorphology",
+   "agent": "Maternal Hyperphenylalaninemia Teratogenicity",
+   "effect": "raises",
+   "target": "Abnormal Cardiovascular System Morphology",
+   "meaning": "High phenylalanine in a pregnant woman is teratogenic to the fetal heart. The quote must name congenital heart disease (heart defects, abnormal cardiovascular morphology) in the offspring itself and say that maternal hyperphenylalaninaemia or maternal PKU causes it. A quote about the affected child's own PKU is not this link.",
+   "seed_pmids": [
+    "10636975",
+    "12193940"
+   ],
+   "lean": {
+    "name": "st_maternalHyperphenylalaninemiaTeratogenicity_abnormalCardiovascularSystemMorphology",
+    "text": "maternal hyperphenylalaninemia teratogenicity raises abnormal cardiovascular system morphology",
+    "claim": ".effect s_maternalHyperphenylalaninemiaTeratogenicity .pos (.phenotype p_abnormalCardiovascularSystemMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "relativeTyrosineDeficiency__bloodTyrosine",
+   "agent": "Relative Tyrosine Deficiency",
+   "effect": "lowers",
+   "target": "Blood Tyrosine",
+   "meaning": "In phenylketonuria, relative tyrosine deficiency lowers blood tyrosine. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general).",
+   "seed_pmids": [
+    "30570999"
+   ],
+   "lean": {
+    "name": "st_relativeTyrosineDeficiency_bloodTyrosine",
+    "text": "relative tyrosine deficiency lowers L-tyrosine zwitterion",
+    "claim": ".effect s_relativeTyrosineDeficiency .neg (.amount o_bloodTyrosine)"
+   },
+   "need": 1
+  },
+  {
+   "id": "relativeTyrosineDeficiency__phenylalanineToTyrosineRatio",
+   "agent": "Relative Tyrosine Deficiency",
+   "effect": "raises",
+   "target": "Phenylalanine to Tyrosine Ratio",
+   "meaning": "In phenylketonuria, relative tyrosine deficiency leads to phenylalanine to tyrosine ratio. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21216643"
+   ],
+   "lean": {
+    "name": "st_relativeTyrosineDeficiency_phenylalanineToTyrosineRatio",
+    "text": "relative tyrosine deficiency raises phenylalanine to tyrosine ratio",
+    "claim": ".effect s_relativeTyrosineDeficiency .pos (.phenotype o_phenylalanineToTyrosineRatio)"
+   },
+   "need": 1
+  },
+  {
+   "id": "relativeTyrosineDeficiency__impairedMelaninBiosynthesis",
+   "agent": "Relative Tyrosine Deficiency",
+   "effect": "raises",
+   "target": "Impaired Melanin Biosynthesis",
+   "meaning": "In phenylketonuria, relative tyrosine deficiency leads to impaired melanin biosynthesis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35854334"
+   ],
+   "lean": {
+    "name": "st_relativeTyrosineDeficiency_impairedMelaninBiosynthesis",
+    "text": "relative tyrosine deficiency raises impaired melanin biosynthesis",
+    "claim": ".effect s_relativeTyrosineDeficiency .pos (.phenotype s_impairedMelaninBiosynthesis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "relativeTyrosineDeficiency__reducedDopamineBiosynthesis",
+   "agent": "Relative Tyrosine Deficiency",
+   "effect": "raises",
+   "target": "Reduced Dopamine Biosynthesis",
+   "meaning": "In phenylketonuria, relative tyrosine deficiency leads to reduced dopamine biosynthesis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "6119011"
+   ],
+   "lean": {
+    "name": "st_relativeTyrosineDeficiency_reducedDopamineBiosynthesis",
+    "text": "relative tyrosine deficiency lowers dopamine biosynthetic process",
+    "claim": ".effect s_relativeTyrosineDeficiency .neg (.process s_reducedDopamineBiosynthesis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "competitiveLargeNeutralAminoAcidTransportAtTheBloodBrainBarrier__reducedSerotoninBiosynthesis",
+   "agent": "Competitive Large Neutral Amino Acid Transport at the Blood-Brain Barrier",
+   "effect": "raises",
+   "target": "Reduced Serotonin Biosynthesis",
+   "meaning": "In phenylketonuria, competitive large neutral amino acid transport at the blood-brain barrier leads to reduced serotonin biosynthesis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "6119011"
+   ],
+   "lean": {
+    "name": "st_competitiveLargeNeutralAminoAcidTransportAtTheBloodBrainBarrier_reducedSerotoninBiosynthesis",
+    "text": "competitive large neutral amino acid transport at the blood-brain barrier lowers serotonin biosynthetic process",
+    "claim": ".effect s_competitiveLargeNeutralAminoAcidTransportAtTheBloodBrainBarrier .neg (.process s_reducedSerotoninBiosynthesis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "competitiveLargeNeutralAminoAcidTransportAtTheBloodBrainBarrier__reducedDopamineBiosynthesis",
+   "agent": "Competitive Large Neutral Amino Acid Transport at the Blood-Brain Barrier",
+   "effect": "raises",
+   "target": "Reduced Dopamine Biosynthesis",
+   "meaning": "In phenylketonuria, competitive large neutral amino acid transport at the blood-brain barrier leads to reduced dopamine biosynthesis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "6119011"
+   ],
+   "lean": {
+    "name": "st_competitiveLargeNeutralAminoAcidTransportAtTheBloodBrainBarrier_reducedDopamineBiosynthesis",
+    "text": "competitive large neutral amino acid transport at the blood-brain barrier lowers dopamine biosynthetic process",
+    "claim": ".effect s_competitiveLargeNeutralAminoAcidTransportAtTheBloodBrainBarrier .neg (.process s_reducedDopamineBiosynthesis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedSerotoninBiosynthesis__neurocognitiveDysfunction",
+   "agent": "Reduced Serotonin Biosynthesis",
+   "effect": "raises",
+   "target": "Neurocognitive Dysfunction",
+   "meaning": "In phenylketonuria, reduced serotonin biosynthesis leads to neurocognitive dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34017006"
+   ],
+   "lean": {
+    "name": "st_reducedSerotoninBiosynthesis_neurocognitiveDysfunction",
+    "text": "serotonin biosynthetic process lowers neurocognitive dysfunction",
+    "claim": ".effect s_reducedSerotoninBiosynthesis .neg (.phenotype s_neurocognitiveDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedDopamineBiosynthesis__neurocognitiveDysfunction",
+   "agent": "Reduced Dopamine Biosynthesis",
+   "effect": "raises",
+   "target": "Neurocognitive Dysfunction",
+   "meaning": "In phenylketonuria, reduced dopamine biosynthesis leads to neurocognitive dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34017006"
+   ],
+   "lean": {
+    "name": "st_reducedDopamineBiosynthesis_neurocognitiveDysfunction",
+    "text": "dopamine biosynthetic process lowers neurocognitive dysfunction",
+    "claim": ".effect s_reducedDopamineBiosynthesis .neg (.phenotype s_neurocognitiveDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedDopamineBiosynthesis__hypertonia",
+   "agent": "Reduced Dopamine Biosynthesis",
+   "effect": "raises",
+   "target": "Hypertonia",
+   "meaning": "Too little brain dopamine (tyrosine short, its transport blocked) raises muscle tone. The quote must name hypertonia (increased muscle tone, rigidity) itself and say that low brain dopamine or reduced dopamine synthesis causes it. A quote naming only phenylketonuria or high phenylalanine in general as the cause is not this link.",
+   "seed_pmids": [
+    "2516176"
+   ],
+   "lean": {
+    "name": "st_reducedDopamineBiosynthesis_hypertonia",
+    "text": "dopamine biosynthetic process lowers hypertonia",
+    "claim": ".effect s_reducedDopamineBiosynthesis .neg (.phenotype p_hypertonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainPhenylalanineToxicity__whiteMatterAndSubcorticalStructuralInjury",
+   "agent": "Brain Phenylalanine Toxicity",
+   "effect": "raises",
+   "target": "White Matter and Subcortical Structural Injury",
+   "meaning": "In phenylketonuria, brain phenylalanine toxicity leads to white matter and subcortical structural injury. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37265600"
+   ],
+   "lean": {
+    "name": "st_brainPhenylalanineToxicity_whiteMatterAndSubcorticalStructuralInjury",
+    "text": "brain phenylalanine toxicity raises white matter and subcortical structural injury",
+    "claim": ".effect s_brainPhenylalanineToxicity .pos (.phenotype s_whiteMatterAndSubcorticalStructuralInjury)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainPhenylalanineToxicity__microcephaly",
+   "agent": "Brain Phenylalanine Toxicity",
+   "effect": "raises",
+   "target": "Microcephaly",
+   "meaning": "High brain phenylalanine impairs brain growth. The quote must name microcephaly (small head circumference) itself and say that high brain or blood phenylalanine (untreated or poorly controlled PKU, phenylalanine neurotoxicity) causes it. A quote about maternal PKU and the child's microcephaly belongs to the maternal link, not this one.",
+   "seed_pmids": [
+    "35854334"
+   ],
+   "lean": {
+    "name": "st_brainPhenylalanineToxicity_microcephaly",
+    "text": "brain phenylalanine toxicity raises microcephaly",
+    "claim": ".effect s_brainPhenylalanineToxicity .pos (.phenotype p_microcephaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainPhenylalanineToxicity__neurocognitiveDysfunction",
+   "agent": "Brain Phenylalanine Toxicity",
+   "effect": "raises",
+   "target": "Neurocognitive Dysfunction",
+   "meaning": "In phenylketonuria, brain phenylalanine toxicity leads to neurocognitive dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34017006"
+   ],
+   "lean": {
+    "name": "st_brainPhenylalanineToxicity_neurocognitiveDysfunction",
+    "text": "brain phenylalanine toxicity raises neurocognitive dysfunction",
+    "claim": ".effect s_brainPhenylalanineToxicity .pos (.phenotype s_neurocognitiveDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainPhenylalanineToxicity__encephalopathy",
+   "agent": "Brain Phenylalanine Toxicity",
+   "effect": "raises",
+   "target": "Encephalopathy",
+   "meaning": "High brain phenylalanine is toxic to the brain. The quote must name encephalopathy itself and say that high brain or blood phenylalanine or phenylalanine neurotoxicity causes it. A quote naming only phenylketonuria as the cause is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_brainPhenylalanineToxicity_encephalopathy",
+    "text": "brain phenylalanine toxicity raises encephalopathy",
+    "claim": ".effect s_brainPhenylalanineToxicity .pos (.phenotype p_encephalopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainPhenylalanineToxicity__eegAbnormality",
+   "agent": "Brain Phenylalanine Toxicity",
+   "effect": "raises",
+   "target": "EEG Abnormality",
+   "meaning": "High brain phenylalanine disturbs cortical electrical activity. The quote must name an EEG abnormality (abnormal electroencephalogram) itself and say that high brain or blood phenylalanine or phenylalanine neurotoxicity causes it. A quote naming only PKU as the cause is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_brainPhenylalanineToxicity_eegAbnormality",
+    "text": "brain phenylalanine toxicity raises eeg abnormality",
+    "claim": ".effect s_brainPhenylalanineToxicity .pos (.phenotype p_eegAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainPhenylalanineToxicity__tremor",
+   "agent": "Brain Phenylalanine Toxicity",
+   "effect": "raises",
+   "target": "Tremor",
+   "meaning": "High brain phenylalanine gives tremor. The quote must name tremor itself and say that high brain or blood phenylalanine or phenylalanine neurotoxicity causes it. A quote naming only PKU as the cause is not this link.",
+   "seed_pmids": [
+    "30570999"
+   ],
+   "lean": {
+    "name": "st_brainPhenylalanineToxicity_tremor",
+    "text": "brain phenylalanine toxicity raises tremor",
+    "claim": ".effect s_brainPhenylalanineToxicity .pos (.phenotype p_tremor)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainPhenylalanineToxicity__ataxia",
+   "agent": "Brain Phenylalanine Toxicity",
+   "effect": "raises",
+   "target": "Ataxia",
+   "meaning": "High brain phenylalanine gives ataxia. The quote must name ataxia itself and say that high brain or blood phenylalanine or phenylalanine neurotoxicity causes it. A quote naming only PKU as the cause is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_brainPhenylalanineToxicity_ataxia",
+    "text": "brain phenylalanine toxicity raises ataxia",
+    "claim": ".effect s_brainPhenylalanineToxicity .pos (.phenotype p_ataxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "whiteMatterAndSubcorticalStructuralInjury__neurocognitiveDysfunction",
+   "agent": "White Matter and Subcortical Structural Injury",
+   "effect": "raises",
+   "target": "Neurocognitive Dysfunction",
+   "meaning": "In phenylketonuria, white matter and subcortical structural injury leads to neurocognitive dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37265600"
+   ],
+   "lean": {
+    "name": "st_whiteMatterAndSubcorticalStructuralInjury_neurocognitiveDysfunction",
+    "text": "white matter and subcortical structural injury raises neurocognitive dysfunction",
+    "claim": ".effect s_whiteMatterAndSubcorticalStructuralInjury .pos (.phenotype s_neurocognitiveDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "whiteMatterAndSubcorticalStructuralInjury__abnormalCerebralWhiteMatterMorphology",
+   "agent": "White Matter and Subcortical Structural Injury",
+   "effect": "raises",
+   "target": "Abnormal Cerebral White Matter Morphology",
+   "meaning": "Phenylalanine injures myelin and white matter, seen on MRI. The quote must name abnormal cerebral white matter (white matter lesions, hypomyelination or demyelination, white matter hyperintensities) itself and say that white matter injury, myelin damage or high phenylalanine acting on oligodendrocytes or myelin causes it. A quote naming only PKU as the cause is not this link.",
+   "seed_pmids": [
+    "37265600"
+   ],
+   "lean": {
+    "name": "st_whiteMatterAndSubcorticalStructuralInjury_abnormalCerebralWhiteMatterMorphology",
+    "text": "white matter and subcortical structural injury raises abnormal cerebral white matter morphology",
+    "claim": ".effect s_whiteMatterAndSubcorticalStructuralInjury .pos (.phenotype p_abnormalCerebralWhiteMatterMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "whiteMatterAndSubcorticalStructuralInjury__lowerLimbSpasticity",
+   "agent": "White Matter and Subcortical Structural Injury",
+   "effect": "raises",
+   "target": "Lower Limb Spasticity",
+   "meaning": "White matter injury of the motor tracts gives leg spasticity. The quote must name lower limb spasticity (spastic paraparesis, leg spasticity) itself and say that white matter injury, demyelination or leukoencephalopathy in PKU causes it. A quote naming only PKU or high phenylalanine as the cause is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_whiteMatterAndSubcorticalStructuralInjury_lowerLimbSpasticity",
+    "text": "white matter and subcortical structural injury raises lower limb spasticity",
+    "claim": ".effect s_whiteMatterAndSubcorticalStructuralInjury .pos (.phenotype p_lowerLimbSpasticity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "whiteMatterAndSubcorticalStructuralInjury__cerebralVisualImpairment",
+   "agent": "White Matter and Subcortical Structural Injury",
+   "effect": "raises",
+   "target": "Cerebral Visual Impairment",
+   "meaning": "White matter injury of the visual pathways impairs vision. The quote must name visual impairment of cerebral origin (cerebral or cortical visual impairment, visual pathway dysfunction, abnormal visual evoked potentials) itself and say that white matter injury or demyelination of the visual pathways in PKU causes it. A quote naming only PKU or high phenylalanine as the cause is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_whiteMatterAndSubcorticalStructuralInjury_cerebralVisualImpairment",
+    "text": "white matter and subcortical structural injury raises cerebral visual impairment",
+    "claim": ".effect s_whiteMatterAndSubcorticalStructuralInjury .pos (.phenotype p_cerebralVisualImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__intellectualDisability",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Intellectual Disability",
+   "meaning": "Neurocognitive damage from phenylalanine in early life gives intellectual disability. The quote must name intellectual disability (mental retardation, low IQ) itself and say that brain or neurocognitive damage from high phenylalanine (untreated or late-treated PKU) causes it. A quote naming only PKU or its genotype as the cause is not this link.",
+   "seed_pmids": [
+    "34017006"
+   ],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_intellectualDisability",
+    "text": "neurocognitive dysfunction raises intellectual disability",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_intellectualDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__seizures",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Seizures",
+   "meaning": "Brain dysfunction in untreated PKU gives seizures. The quote must name seizures (epilepsy, convulsions) itself and say that brain or neurocognitive damage from high phenylalanine (untreated or late-treated PKU) causes it. A quote naming only PKU or its genotype as the cause is not this link.",
+   "seed_pmids": [
+    "34017006"
+   ],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_seizures",
+    "text": "neurocognitive dysfunction raises seizure",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_seizures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__globalDevelopmentalDelay",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Global Developmental Delay",
+   "meaning": "Brain dysfunction from high phenylalanine in infancy delays development. The quote must name developmental delay (global developmental delay) itself and say that high phenylalanine or brain or neurocognitive damage in infancy causes it. A quote naming only PKU or its genotype as the cause is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_globalDevelopmentalDelay",
+    "text": "neurocognitive dysfunction raises global developmental delay",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_globalDevelopmentalDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__specificLearningDisability",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Specific Learning Disability",
+   "meaning": "Executive and cognitive deficits from phenylalanine give learning difficulties. The quote must name learning disability (learning difficulties, school problems) itself and say that high phenylalanine or executive or neurocognitive dysfunction in PKU causes it. A quote naming only PKU or its genotype as the cause is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_specificLearningDisability",
+    "text": "neurocognitive dysfunction raises specific learning disability",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_specificLearningDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__shortAttentionSpan",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Short Attention Span",
+   "meaning": "Executive and dopaminergic deficits from phenylalanine give inattention. The quote must name short attention span (attention deficit, inattention, ADHD symptoms) itself and say that high phenylalanine or executive or neurocognitive dysfunction in PKU causes it. A quote naming only PKU or its genotype as the cause is not this link.",
+   "seed_pmids": [
+    "37265600"
+   ],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_shortAttentionSpan",
+    "text": "neurocognitive dysfunction raises short attention span",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_shortAttentionSpan)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__atypicalBehavior",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Atypical Behavior",
+   "meaning": "Brain dysfunction from phenylalanine gives behavioural problems. The quote must name atypical or abnormal behaviour (behavioural problems, hyperactivity, aggression, autistic features) itself and say that high phenylalanine or brain or neurocognitive dysfunction in PKU causes it. A quote naming only PKU or its genotype as the cause is not this link.",
+   "seed_pmids": [
+    "34017006"
+   ],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_atypicalBehavior",
+    "text": "neurocognitive dysfunction raises atypical behavior",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_atypicalBehavior)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__anxiety",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Anxiety",
+   "meaning": "Brain dysfunction from phenylalanine gives anxiety. The quote must name anxiety itself and say that high phenylalanine or brain or neurocognitive dysfunction in PKU causes it. A quote naming only PKU or its genotype as the cause is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_anxiety",
+    "text": "neurocognitive dysfunction raises anxiety",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_anxiety)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__depression",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Depression",
+   "meaning": "Brain dysfunction from phenylalanine, with low serotonin and dopamine, gives depression. The quote must name depression (depressive symptoms, low mood) itself and say that high phenylalanine or brain, monoamine or neurocognitive dysfunction in PKU causes it. A quote naming only PKU or its genotype as the cause is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_depression",
+    "text": "neurocognitive dysfunction raises depression",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_depression)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__dementia",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Dementia",
+   "meaning": "Phenylalanine-driven brain damage can progress to cognitive decline in adults. The quote must name dementia (or progressive cognitive decline, late-onset neurological deterioration) itself and say that high phenylalanine or brain or white matter damage in PKU causes it. A quote naming only PKU or its genotype as the cause is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_dementia",
+    "text": "neurocognitive dysfunction raises dementia",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_dementia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMelaninBiosynthesis__hypopigmentation",
+   "agent": "Impaired Melanin Biosynthesis",
+   "effect": "raises",
+   "target": "Hypopigmentation",
+   "meaning": "Too little tyrosine, and phenylalanine inhibiting tyrosinase, lowers melanin. The quote must name hypopigmentation (fair skin, light or blond hair, blue eyes) itself and say that reduced melanin synthesis, low tyrosine or tyrosinase inhibition causes it. A quote naming only PKU as the cause is not this link.",
+   "seed_pmids": [
+    "35854334"
+   ],
+   "lean": {
+    "name": "st_impairedMelaninBiosynthesis_hypopigmentation",
+    "text": "impaired melanin biosynthesis raises hypopigmentation of the skin",
+    "claim": ".effect s_impairedMelaninBiosynthesis .pos (.phenotype p_hypopigmentation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "phenylketoneAccumulation__mustyOdor",
+   "agent": "Phenylketone Accumulation",
+   "effect": "raises",
+   "target": "Musty Odor",
+   "meaning": "Phenylacetate and other phenylketones give a musty odour. The quote must name musty or mousy odour (of urine, sweat or breath) itself and say that phenylacetate, phenylpyruvate or phenylketones causes it. A quote naming only PKU or high phenylalanine as the cause is not this link.",
+   "seed_pmids": [
+    "30570999"
+   ],
+   "lean": {
+    "name": "st_phenylketoneAccumulation_mustyOdor",
+    "text": "phenylketone accumulation raises musty odor",
+    "claim": ".effect s_phenylketoneAccumulation .pos (.phenotype p_mustyOdor)"
+   },
+   "need": 1
+  },
+  {
+   "id": "phenylketoneAccumulation__eczema",
+   "agent": "Phenylketone Accumulation",
+   "effect": "raises",
+   "target": "Eczema",
+   "meaning": "Phenylketones and their metabolites are linked to eczema in untreated PKU. The quote must name eczema (or dermatitis) itself and say that phenylketones, phenylalanine metabolites or high phenylalanine causes it. A quote naming only PKU as the cause is not this link.",
+   "seed_pmids": [
+    "30570999"
+   ],
+   "lean": {
+    "name": "st_phenylketoneAccumulation_eczema",
+    "text": "phenylketone accumulation raises eczematoid dermatitis",
+    "claim": ".effect s_phenylketoneAccumulation .pos (.phenotype p_eczema)"
+   },
+   "need": 1
+  },
+  {
+   "id": "phenylketoneAccumulation__phenylalaninuria",
+   "agent": "Phenylketone Accumulation",
+   "effect": "raises",
+   "target": "Phenylalaninuria",
+   "meaning": "High phenylalanine and its ketones spill into the urine. The quote must name phenylalanine or phenylketones in the urine (phenylalaninuria, phenylketonuria as a finding) itself and say that high blood phenylalanine or phenylketone accumulation causes it. A quote naming only the disease as the cause is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_phenylketoneAccumulation_phenylalaninuria",
+    "text": "phenylketone accumulation raises phenylalaninuria",
+    "claim": ".effect s_phenylketoneAccumulation .pos (.phenotype p_phenylalaninuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "phenylketoneAccumulation__phenylpyruvicAcid",
+   "agent": "Phenylketone Accumulation",
+   "effect": "raises",
+   "target": "Phenylpyruvic Acid",
+   "meaning": "In phenylketonuria, phenylketone accumulation leads to phenylpyruvic acid. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21565303"
+   ],
+   "lean": {
+    "name": "st_phenylketoneAccumulation_phenylpyruvicAcid",
+    "text": "phenylketone accumulation raises phenylpyruvic acid",
+    "claim": ".effect s_phenylketoneAccumulation .pos (.phenotype o_phenylpyruvicAcid)"
+   },
+   "need": 1
+  }
+ ]
+}

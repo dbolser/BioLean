@@ -375,7 +375,13 @@ def aggregation_neuronLossCNS : Statement where
     { pmid := 42459575, year := 2026, kind := .mechanistic, polarity := .supports, note := "Furthermore, in vivo studies have shown that inoculating seeding-competent alpha-synuclein fibrils into the brain accelerates the spread of pathology and neuronal death." }
   ]
 
--- aggregation_corticalAtrophy: no sound quote, no statement.
+def aggregation_corticalAtrophy : Statement where
+  id := "aggregation_corticalAtrophy"
+  text := "alpha-synuclein aggregation raises cerebral cortical atrophy"
+  claim := .effect inclusionAssembly .pos (.phenotype corticalAtrophy)
+  evidence := [
+    { pmid := 41484352, year := 2026, kind := .observational, polarity := .supports, note := "We find that those with evidence of aggregated alpha-synuclein experienced pronounced neurodegeneration and increased cortical thinning, possibly defining another aggressive PD subtype." }
+  ]
 
 -- aggregation_globalBrainAtrophy: no sound quote, no statement.
 

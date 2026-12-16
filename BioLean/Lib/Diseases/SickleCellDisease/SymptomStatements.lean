@@ -39,7 +39,7 @@ def st_vasoOcclusion_stroke_2 : Statement where
   text := "vaso-occlusion raises stroke"
   claim := .effect s_vasoOcclusion .pos (.phenotype p_stroke_2)
   evidence := [
-    { pmid := 37331373, year := 2023, kind := .review, polarity := .supports, note := "Sickle cell disease causes malformed, sickle-shaped red blood cells that occlude capillaries and prevent tissue oxygen delivery, leading to acute and chronic pain, severe anaemia, kidney dysfunction, acute chest syndrome, stroke and other cardiovascular diseases, increased susceptibility to infectious diseases (including malaria), pregnancy complications, and maternal mortality." }
+    { pmid := 37331373, year := 2023, kind := .observational, polarity := .supports, note := "Sickle cell disease causes malformed, sickle-shaped red blood cells that occlude capillaries and prevent tissue oxygen delivery, leading to acute and chronic pain, severe anaemia, kidney dysfunction, acute chest syndrome, stroke and other cardiovascular diseases, increased susceptibility to infectious diseases (including malaria), pregnancy complications, and maternal mortality." }
   ]
 
 def st_chronicHemolyticAnemia_cardiomegaly : Statement where
@@ -115,8 +115,8 @@ def st_hemoglobinPolymerization_increasedRedCellSicklingTendency : Statement whe
   claim := .effect s_hemoglobinPolymerization .pos (.phenotype p_increasedRedCellSicklingTendency)
   evidence := [
     { pmid := 38004527, year := 2023, kind := .review, polarity := .supports, note := "At low oxygen (O2) tensions, this mutation causes HbS to polymerize into rigid insoluble fibers, primarily by hydrophobic interaction between HbS molecules, resulting in sickling of erythrocytes or red blood cells (RBCs) [3,4,5,6,7,8,9,10]." },
-    { pmid := 40324066, year := 2025, kind := .review, polarity := .supports, note := "HbS polymerizes upon deoxygenation, resulting in sickle-shaped red blood cells (RBCs)." },
-    { pmid := 40934727, year := 2026, kind := .review, polarity := .supports, note := "Polymerization of deoxygenated sickle hemoglobin (HbS) leads to rigid sickle shaped red blood cells (RBC), the primary cause of SCD pathobiology and multiple comorbidities including organ damage and pain." },
+    { pmid := 40324066, year := 2025, kind := .mechanistic, polarity := .supports, note := "HbS polymerizes upon deoxygenation, resulting in sickle-shaped red blood cells (RBCs)." },
+    { pmid := 40934727, year := 2026, kind := .inVitro, polarity := .supports, note := "Polymerization of deoxygenated sickle hemoglobin (HbS) leads to rigid sickle shaped red blood cells (RBC), the primary cause of SCD pathobiology and multiple comorbidities including organ damage and pain." },
     { pmid := 42621990, year := 2026, kind := .review, polarity := .supports, note := "During deoxygenation, HbS polymerises, resulting in dehydration of the red cells, damage to the membrane, loss of cell deformability and the typical sickled appearance of the cells." },
     { pmid := 42652065, year := 2026, kind := .review, polarity := .supports, note := "Sickle cell disease (SCD) is a monogenic hemoglobinopathy in which hemoglobin S (HbS) polymerizes on deoxygenation, leading to sickling of red blood cells (RBCs) and driving the acute vaso-occlusive crisis (VOC)." }
   ]

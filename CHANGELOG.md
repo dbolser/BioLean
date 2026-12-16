@@ -2,6 +2,57 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G3.4c: a biomarker on a step's term; EOMES moved to cytokine production)
+
+- **A link from a step to a biomarker on the same term no longer reads as the step raising itself.** Three skeletons
+  had one: Smith-Lemli-Opitz (7-dehydrocholesterol accumulation to serum 7-dehydrocholesterol), phenylketonuria
+  (phenylketone accumulation to phenylpyruvic acid, both phenylpyruvate) and, found by the scan, cerebrotendinous
+  xanthomatosis (plasma and tissue cholestanol, on the term its ocular deposition step also takes). `convert` now
+  gives such a biomarker a local id (DisMech calls each a readout of the step: the pool measured in serum, urine or
+  plasma). No link was searched, so no measure moves. Rule 4 in `docs/disease-skeletons.md`.
+- **EOMES's 3 sound quotes say IFN-gamma production, not synovial cellular heterogeneity.** Reread on disk (no
+  search): siRNA knockdown in human CD8 T cells lowers IFN-gamma (17566017), EOMES knockout NK cells make less
+  IFN-gamma and TNF (37279078), and a review says EOMES directly regulates perforin and IFN-gamma (42553973). Since
+  G3.4b step 15 is the synovium's cell make-up, which none of them names, so EOMES moves by hand to step 2,
+  inflammatory cytokine production, which all three state. The one quote against (EOMES lowers CD226 and so CD8
+  T-cell activation, 42757465) names no cytokine and is turned down for the new link. RA's shares do not move (EOMES
+  stays joined at 3 papers; step 15 still joins through cartilage and bone destruction); EOMES's statement goes from
+  unsupported to established, and its 2 chains through step 15 become 7 through cytokine production.
+## 2026-12-16 (G2.20a: the cell and inborn-error marks need no review rerun)
+
+- **Nothing moves, and the rerun G3.18a asked for would have been wrong.** The 22 `immune_cells*` and `iei-steps`
+  folders are the first of two votes: `cell_quotes.py pin` and `paper_steps.py` count a quote only when Haiku's row
+  and Opus's row (the `-opus` folder) both mark it sound and supporting, and take study type, species and object from
+  Opus's own row. So Opus already sets everything G3.18a found "left behind" (study type 44 rows, species 71, object
+  7). A `review --recheck` merge would make Opus alone decide: it would add one quote (short-lived plasma cell
+  carries MKI67, a mouse paper Haiku read as refuting). Species and object stay out of `VERDICT`; `link_evidence.py`
+  now refuses `--recheck` on these folders. Rerun offline: `pin` and `paper_steps.py` leave their files unchanged
+  (507 confirmed cell quotes; 28 inborn-error quotes), `import_cl.py --check` and `import_iei.py --check` pass. G2
+  stays 45.3 percent (cells 261 of 576, 209 without mouse evidence; inborn errors 466 of 559).
+
+## 2026-12-16 (G3.18a: the recheck's study type reaches the marks)
+
+- **A recheck that keeps the mark but reads the study type otherwise now wins** (`apply_recheck`, `VERDICT`). Before,
+  the first checker's study type stood, and with it the evidence weight (review 0.6, animal 0.7, human or cell 0.5).
+  Opus is the better reader, so its study type counts. `review` rerun for all 33 disease statement files (no search,
+  no model call): 58 statements change belief, by -0.200 to +0.100; 2 cross the 0.8 "established" line, both asthma:
+  formoterol lowers bronchoconstriction rises to established (0.778 to 0.829) and CC16 loss raises Th2 signalling
+  falls to unsupported (0.824 to 0.769). No coverage share moves: sound flags and marks are unchanged. Parkinson's
+  human evidence 79 to 84. The run also rendered one quote G3.13i left out (Parkinson's cortical atrophy, 1 paper).
+  Immune-cell and inborn-error step marks have the same gap (study type 44 rows; for cells also species 71 and object 7,
+  which the fix leaves out) and were not rerun: G2.20a.
+
+## 2026-12-16 (G3.15b: Rett syndrome, signed; search stopped by a Europe PMC outage)
+
+- **Two Rett steps were on a GO term that is not the step**, as Fabry's sweat secretion was: glial injury of
+  neurons on dendrite morphogenesis, and reduced neuronal soma size on neuron projection morphogenesis. Both are
+  local now (`step_terms.tsv`); the three links they flipped read "raises" again, as DisMech states them. All 29
+  meanings are written by hand (compound steps by part, D5 on every symptom).
+- **MECP2 goes on step 2 (loss of MeCP2 epigenetic regulation) by hand**, as FXN in Friedreich ataxia: curated GO
+  reaches no Rett step, since every step its terms touch is local.
+- The paper fetch stopped at 17 of 29 links: Europe PMC answered 503 to every request from about 21:30 UTC. No
+  share moved. `docs/g3-joins.md`, "G3.15b: Rett syndrome".
+
 ## 2026-12-16 (G1.13v: three retired A-level terms and Kimball's "bacterium" re-grounded)
 
 - **Retired terms re-grounded by meaning, not by the ontology's replacement.** CL's replacement for animal cell and

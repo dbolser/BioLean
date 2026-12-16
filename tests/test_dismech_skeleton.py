@@ -180,7 +180,8 @@ def test_every_unmarked_or_shared_term_of_the_pinned_skeletons_is_judged():
                     unjudged.append((slug, step.name))
     assert not unjudged
     assert seen == set(judged)
-    assert sum(v == "local" for _, v in judged.values()) == 30  # 29 before Fabry's peripheral storage step (G3.15b)
+    # 33 since Rett's glial injury and soma size steps (G3.15b); 31 since phenylketonuria's protein insufficiency step (G3.12u); 30 since Fabry's peripheral storage step (G3.15b)
+    assert sum(v == "local" for _, v in judged.values()) == 33
 
 
 def test_links_are_unsigned_with_candidates(sk):
@@ -226,11 +227,11 @@ def test_module_name_never_starts_with_a_digit():
     assert ds.module_name("22q11_2_deletion") == "D22q112Deletion"
 
 
-def test_pinned_thirty_one():
-    picked = ds.pinned_diseases()
-    assert len(picked) == 31 and len({p[0] for p in picked}) == 31 and len({p[2] for p in picked}) == 31
+def test_pinned_thirty_three():
+    picked = ds.pinned_diseases()  # 31 before phenylketonuria and cerebrotendinous xanthomatosis (G3.12u)
+    assert len(picked) == 33 and len({p[0] for p in picked}) == 33 and len({p[2] for p in picked}) == 33
     assert sum(p[1] == "large" for p in picked) == 10
-    assert [p[0] for p in picked[-11:]] == list(ds.SMALL_ADDED)
+    assert [p[0] for p in picked[-13:]] == list(ds.SMALL_ADDED)
 
 
 def test_stats_table_matches_modules():
@@ -276,6 +277,20 @@ def test_ids_dismech_gives_are_kept():
     (link,) = sk.links
     assert (link.target.node_kind, link.target.kind, link.target.curie) == ("other", "chemical", "CHEBI:17759")
     assert link.target.target == ".amount o_serum7DHC"
+
+
+def test_a_biomarker_on_a_steps_term_takes_a_local_id():
+    """G3.4c: a biomarker on a step's own term is that pool measured in a fluid; on the term, the step's link to it
+    would raise itself (Smith-Lemli-Opitz's serum 7-dehydrocholesterol), so it takes a local id."""
+    dhc = {"term": {"id": "CHEBI:17759", "label": "7-dehydrocholesterol"}}
+    doc = {
+        "pathophysiology": [{"name": "7DHC Accumulation", "chemical_entities": [{**dhc, "modifier": "INCREASED"}],
+                             "downstream": [{"target": "Serum 7DHC"}]}],
+        "biochemical": [{"name": "Serum 7DHC", "biomarker_term": dhc}],
+    }
+    (step,), (link,) = (sk := ds.convert(doc, "x", "x.yaml", {})).steps, sk.links
+    assert step.curie == "CHEBI:17759"
+    assert (link.target.kind, link.target.curie) == ("phenotype", "BIOLEAN:x.biochemical.serum_7dhc")
 
 
 def test_genes_without_hgnc_id_are_counted(sk):

@@ -167,7 +167,7 @@ def st_renalGlycosphingolipidStorageAndPodocyteInjury_proteinuria : Statement wh
   evidence := [
     { pmid := 32792490, year := 2020, kind := .review, polarity := .supports, note := "Podocytopathies are kidney diseases in which direct or indirect podocyte injury drives proteinuria or nephrotic syndrome." },
     { pmid := 36932062, year := 2023, kind := .review, polarity := .supports, note := "Podocyte injury is responsible for proteinuria." },
-    { pmid := 40045253, year := 2025, kind := .mechanistic, polarity := .supports, note := "While lower levels of attrition (~ 20%) result in persistent albuminuria without scarring, evidence from genetically generated glomerulosclerosis rodent models indicated that podocyte loss surpassing a threshold of 40% causes irreversible disease development and progression [21]." },
+    { pmid := 40045253, year := 2025, kind := .review, polarity := .supports, note := "While lower levels of attrition (~ 20%) result in persistent albuminuria without scarring, evidence from genetically generated glomerulosclerosis rodent models indicated that podocyte loss surpassing a threshold of 40% causes irreversible disease development and progression [21]." },
     { pmid := 41463452, year := 2025, kind := .review, polarity := .supports, note := "Podocyte damage and loss can result in proteinuria; thus, alleviating podocyte injury may reduce proteinuria development and exert a protective effect on renal function [14]." },
     { pmid := 42212514, year := 2026, kind := .review, polarity := .supports, note := "Podocyte injury contributes to proteinuria." },
     { pmid := 42430296, year := 2026, kind := .review, polarity := .supports, note := "As terminally differentiated cells with negligible regenerative capacity in adult kidneys, podocytes accumulate Gb3 more extensively than other renal cell types, resulting in podocyte foot process effacement and podocyte loss to urine [16, 41, 61, 83, 84]. The urinary loss of podocytes compromises glomerular filtration selectivity and causes albuminuria/proteinuria, leading to glomerulosclerosis and fibrosis [18, 85]." },
@@ -388,7 +388,7 @@ def st_autophagyImpairment_chronicKidneyDisease : Statement where
   text := "autophagy lowers chronic kidney disease"
   claim := .effect s_autophagyImpairment .neg (.phenotype p_chronicKidneyDisease)
   evidence := [
-    { pmid := 34459017, year := 2021, kind := .mechanistic, polarity := .supports, note := "As an example, the Six2 (sine oculis‐related homeobox 2) promoter‐driven expression of Cre recombinase in Atg5fl / fl or Atg7fl / fl mice, which renders the entire nephron incompetent for autophagy, is accompanied by the detrimental remodeling of tubular and glomerular structures and leads to irreversible renal failure (Kawakami et al, 2015)." },
+    { pmid := 34459017, year := 2021, kind := .review, polarity := .supports, note := "As an example, the Six2 (sine oculis‐related homeobox 2) promoter‐driven expression of Cre recombinase in Atg5fl / fl or Atg7fl / fl mice, which renders the entire nephron incompetent for autophagy, is accompanied by the detrimental remodeling of tubular and glomerular structures and leads to irreversible renal failure (Kawakami et al, 2015)." },
     { pmid := 42415779, year := 2026, kind := .review, polarity := .supports, note := "In the kidney, glycolipid deposition within podocytes and tubular cells, combined with inflammatory signaling, ER stress, and autophagy defects, promotes proteinuria, tubulointerstitial fibrosis, and progressive renal dysfunction." }
   ]
 
@@ -399,7 +399,7 @@ def st_innateImmuneActivationAndInflammation_renalGlycosphingolipidStorageAndPod
   evidence := [
     { pmid := 41714434, year := 2026, kind := .review, polarity := .supports, note := "Concomitantly, complement activation leads to the formation of the C5b-9 membrane attack complex, which forms a pore in the cell membrane, leading to cell lysis and death [137]. In podocytes, it disrupts cytoskeletal integrity and slit diaphragm function, leading to increased glomerular permeability and proteinuria [140]." },
     { pmid := 41827876, year := 2026, kind := .review, polarity := .supports, note := "Complement deposition within renal tissue has been documented in Fabry nephropathy, where C5b-9 membrane attack complex contributes to podocyte injury and proteinuria, linking complement dysregulation to glomerular dysfunction [18]." },
-    { pmid := 41859161, year := 2026, kind := .mechanistic, polarity := .supports, note := "Complement activation, particularly through the membrane attack complex (MAC/C5b-9), drives podocyte damage and proteinuria; the alternative pathway is essential, as demonstrated by the absence of glomerular C5b-9 deposition and albuminuria in factor B-deficient mice (43, 44)." }
+    { pmid := 41859161, year := 2026, kind := .review, polarity := .supports, note := "Complement activation, particularly through the membrane attack complex (MAC/C5b-9), drives podocyte damage and proteinuria; the alternative pathway is essential, as demonstrated by the absence of glomerular C5b-9 deposition and albuminuria in factor B-deficient mice (43, 44)." }
   ]
 
 def st_innateImmuneActivationAndInflammation_vascularEndothelialGlycosphingolipidStorageAndDysfunction : Statement where
@@ -437,7 +437,7 @@ def st_fibrosisAndExtracellularMatrixRemodeling_chronicKidneyDisease : Statement
   evidence := [
     { pmid := 36334424, year := 2022, kind := .review, polarity := .supports, note := "Accumulation of GL3 in the kidney, heart, vasculature, neurons, skin, gastrointestinal tract and auditory system correlates to cellular damage and irreversible organ damage, as a result of sclerosis, fibrosis, apoptosis, inflammation, and endothelial dysfunction. Damage leads to renal dysfunction and end-stage renal disease; myocardial hypertrophy with heart failure and arrhythmias; ischemic stroke; neuropathic pain; skin lesions; intestinal ischemia and dysmotility; and hearing loss." },
     { pmid := 42278429, year := 2026, kind := .mechanistic, polarity := .supports, note := "Renal fibrosis is the final common pathway for the progression of CKD to end-stage renal disease, which can eventually lead to renal failure." },
-    { pmid := 42346120, year := 2026, kind := .review, polarity := .supports, note := "Tubulointerstitial fibrosis (TIF) represents the final common pathway leading to end-stage renal disease (ESRD) in chronic kidney disease (CKD)." },
+    { pmid := 42346120, year := 2026, kind := .mechanistic, polarity := .supports, note := "Tubulointerstitial fibrosis (TIF) represents the final common pathway leading to end-stage renal disease (ESRD) in chronic kidney disease (CKD)." },
     { pmid := 42757157, year := 2026, kind := .review, polarity := .supports, note := "These mutually reinforcing mechanisms promote maladaptive tubular repair, progressive fibrosis, endothelial dysfunction, and further microvascular rarefaction, resulting in CKD progression and increased susceptibility to recurrent AKI, thereby establishing a self-perpetuating vicious cycle." }
   ]
 

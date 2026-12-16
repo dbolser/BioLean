@@ -80,7 +80,7 @@ def drug_semaglutide_glp1Receptor : Statement where
   claim := .effect semaglutide .pos (.activity s_glp1ReceptorEngagementIncretinMimeticTarget)
   evidence := [
     { pmid := 42792729, year := 2026, kind := .inVitro, polarity := .supports, note := "Semaglutide induced cAMP accumulation in M0- and M1-like macrophages derived from both cell lines. This response was significantly attenuated by GLP-1R antagonist exendin(9-39), supporting the presence of functional GLP-1R signaling." },
-    { pmid := 42794805, year := 2026, kind := .mechanistic, polarity := .supports, note := "Semaglutide improved steatosis, fibrosis, and immune remodeling in mouse models resistant to GLP-1RA-induced weight loss, whereas endothelial Glp1r deletion or hepatic endothelial Glp1r knockdown substantially attenuated these hepatic benefits despite preserved systemic weight reduction." },
+    { pmid := 42794805, year := 2026, kind := .review, polarity := .supports, note := "Semaglutide improved steatosis, fibrosis, and immune remodeling in mouse models resistant to GLP-1RA-induced weight loss, whereas endothelial Glp1r deletion or hepatic endothelial Glp1r knockdown substantially attenuated these hepatic benefits despite preserved systemic weight reduction." },
     { pmid := 42941702, year := 2026, kind := .review, polarity := .supports, note := "More recently, ex vivo experiments using isolated human ventricular cardiomyocytes reported that semaglutide reduced late sodium current and diastolic sarcoplasmic reticulum calcium leak while improving calcium transients and contractility. These effects were attenuated by GLP-1R antagonism, providing experimental evidence for a direct myocardial action, although such findings should not be interpreted as resolving the broader controversy surrounding GLP-1R localization in human ventricular tissue [63]." },
     { pmid := 43009698, year := 2026, kind := .review, polarity := .supports, note := "Although exenatide, liraglutide, dulaglutide, and semaglutide all engage the canonical GLP-1R–Gαs–cAMP–PKA/Epac pathway, differences in ligand architecture, binding kinetics, β-arrestin recruitment, receptor trafficking, and signal persistence may produce distinct patterns of desensitisation and downstream biological activity [219, 220]." }
   ]
@@ -234,7 +234,7 @@ def drug_insulinIcodec_insulinSignalling : Statement where
   evidence := [
     { pmid := 34413118, year := 2021, kind := .inVitro, polarity := .supports, note := "In vitro cell-based studies showed that insulin icodec activates the same dose-dependent IR-mediated signaling and metabolic responses as native human insulin (HI)." },
     { pmid := 37308751, year := 2023, kind := .observational, polarity := .supports, note := "Activation of insulin receptor-mediated signalling by icodec and the subsequent metabolic response is similar to that of native human insulin [10]." },
-    { pmid := 38224978, year := 2024, kind := .inVitro, polarity := .supports, note := "In cell-based assays, icodec was a full agonist for the IR with a balanced mitogenic-to-metabolic potency ratio comparable to insulin as monitored by signaling (phosphorylation of IR, AKT/PKB, extracellular signal-regulated kinase), metabolic activity (lipogenesis and glycogen synthesis), and mitogenic activity (DNA synthesis)." }
+    { pmid := 38224978, year := 2024, kind := .review, polarity := .supports, note := "In cell-based assays, icodec was a full agonist for the IR with a balanced mitogenic-to-metabolic potency ratio comparable to insulin as monitored by signaling (phosphorylation of IR, AKT/PKB, extracellular signal-regulated kinase), metabolic activity (lipogenesis and glycogen synthesis), and mitogenic activity (DNA synthesis)." }
   ]
 
 def drug_rosiglitazone_insulinSignalling : Statement where
@@ -314,7 +314,7 @@ def gene_ADCY5_insulinSecretion : Statement where
   text := "ADCY5 raises insulin secretion by beta cells"
   claim := .effect g_adcy5 .pos (.process s_betaCellDysfunction)
   evidence := [
-    { pmid := 24740569, year := 2014, kind := .observational, polarity := .supports, note := "Next, we demonstrate that ADCY5 is indispensable for coupling glucose, but not GLP-1, to insulin secretion in human islets." },
+    { pmid := 24740569, year := 2014, kind := .inVitro, polarity := .supports, note := "Next, we demonstrate that ADCY5 is indispensable for coupling glucose, but not GLP-1, to insulin secretion in human islets." },
     { pmid := 42934248, year := 2026, kind := .review, polarity := .supports, note := "ADCY5 variants reduce cAMP generation in β-cells downstream of GLP-1R and glucose sensing, attenuating PKA-mediated amplification of insulin exocytosis" }
   ]
 
@@ -450,7 +450,7 @@ def gene_PIM3_insulinSecretion : Statement where
   text := "PIM3 lowers insulin secretion by beta cells"
   claim := .effect g_pim3 .neg (.process s_betaCellDysfunction)
   evidence := [
-    { pmid := 21099329, year := 2010, kind := .mechanistic, polarity := .supports, note := "Perturbation of Pim3 function resulted in enhanced glucose-stimulated insulin secretion, both in MIN6 cells and in isolated islets from Pim3-/- mice, where the augmentation was specifically seen in the second phase of secretion." }
+    { pmid := 21099329, year := 2010, kind := .inVitro, polarity := .supports, note := "Perturbation of Pim3 function resulted in enhanced glucose-stimulated insulin secretion, both in MIN6 cells and in isolated islets from Pim3-/- mice, where the augmentation was specifically seen in the second phase of secretion." }
   ]
 
 -- gene_PNPLA3_adiposeInflammation: no sound quote, no statement.
@@ -489,11 +489,11 @@ def gene_TCF7L2_insulinSecretion : Statement where
   text := "TCF7L2 raises insulin secretion by beta cells"
   claim := .effect g_tcf7l2 .pos (.process s_betaCellDysfunction)
   evidence := [
-    { pmid := 17671651, year := 2007, kind := .observational, polarity := .refutes, note := "Overexpression of TCF7L2 in human islets reduced glucose-stimulated insulin secretion." },
+    { pmid := 17671651, year := 2007, kind := .inVitro, polarity := .refutes, note := "Overexpression of TCF7L2 in human islets reduced glucose-stimulated insulin secretion." },
     { pmid := 19386626, year := 2009, kind := .inVitro, polarity := .supports, note := "Also, insulin secretion stimulated by glucose, GLP-1 and GIP, but not KCl or cyclic adenosine monophosphate (cAMP) was impaired in siTCF7L2-treated isolated human islets." },
-    { pmid := 42091853, year := 2026, kind := .observational, polarity := .supports, note := "Experimental knockdown of TCF7L2 in human islets results in downregulation of GLP-1R and GIP-R; this knockdown also impairs insulin secretion in response to GLP-1 or GIP stimulation, although basal and non-incretin-stimulated secretion remains intact [72]." },
+    { pmid := 42091853, year := 2026, kind := .review, polarity := .supports, note := "Experimental knockdown of TCF7L2 in human islets results in downregulation of GLP-1R and GIP-R; this knockdown also impairs insulin secretion in response to GLP-1 or GIP stimulation, although basal and non-incretin-stimulated secretion remains intact [72]." },
     { pmid := 42223623, year := 2026, kind := .review, polarity := .supports, note := "TCF7L2 risk alleles reduce incretin potentiation of insulin secretion after oral nutrient exposure, which blunts early postprandial insulin release." },
-    { pmid := 42934248, year := 2026, kind := .observational, polarity := .supports, note := "Reduced insulin exocytosis in human pancreatic beta-cells from donors with T2D-associated gene variants in TCF7L2, ADRA2A, KCNJ11, and KCNQ1 was demonstrated by electrophysiological characterisation of 14 susceptibility loci, with TCF7L2 variants specifically reducing depolarisation-evoked exocytosis via downregulation of vesicle fusion machinery including Munc18-1 and ZnT869,70." }
+    { pmid := 42934248, year := 2026, kind := .review, polarity := .supports, note := "Reduced insulin exocytosis in human pancreatic beta-cells from donors with T2D-associated gene variants in TCF7L2, ADRA2A, KCNJ11, and KCNQ1 was demonstrated by electrophysiological characterisation of 14 susceptibility loci, with TCF7L2 variants specifically reducing depolarisation-evoked exocytosis via downregulation of vesicle fusion machinery including Munc18-1 and ZnT869,70." }
   ]
 
 def gene_VPS13C_mitochondrialDysfunction : Statement where
