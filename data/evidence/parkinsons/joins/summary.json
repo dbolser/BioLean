@@ -1,7 +1,8 @@
 {
  "mode": "run",
  "prompt_version": "g3.5-v2",
- "searcher_model": "haiku",
+ "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -189,16 +190,16 @@
   {
    "link": "G-VPS13C",
    "statement": "Loss of VPS13C function raises Autophagy-Lysosome Pathway Dysfunction",
-   "papers_read": 30,
-   "quotes_proposed": 10,
-   "quotes_found_in_paper": 10,
-   "sound_supports": 1,
+   "papers_read": 39,
+   "quotes_proposed": 19,
+   "quotes_found_in_paper": 19,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.007225,
-   "cost_per_sound_quote_usd": 0.007225
+   "cost_per_sound_quote_usd": 0.002408
   },
   {
    "link": "G-MAPT",
@@ -571,9 +572,9 @@
   {
    "link": "G-GAK",
    "statement": "GAK (Cyclin-G-associated kinase) raises Synaptic vesicle cycle (the step Synaptic Dysfunction)",
-   "papers_read": 38,
-   "quotes_proposed": 7,
-   "quotes_found_in_paper": 7,
+   "papers_read": 45,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
@@ -736,13 +737,13 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.024325,
- "links_not_run": 42,
+ "cost_checker_usd": 0.007225,
+ "links_not_run": 49,
  "links_waiting": 0,
  "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-e0c94542-14d996c318748ded/5dce227f-fd2e-4b14-9c9b-f1f642cfd82f/scratchpad/p.json",
- "sound_quotes": 231,
- "cost_total_usd": 0.024325,
+ "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-8f1e419a-0e4307564982f9e1/f16733df-57be-4861-a9fa-26ec36b47f05/scratchpad/p5.json",
+ "sound_quotes": 233,
+ "cost_total_usd": 0.007225,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
