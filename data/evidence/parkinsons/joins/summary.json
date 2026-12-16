@@ -193,13 +193,13 @@
    "papers_read": 39,
    "quotes_proposed": 19,
    "quotes_found_in_paper": 19,
-   "sound_supports": 4,
+   "sound_supports": 3,
    "sound_refutes": 0,
    "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.007225,
-   "cost_per_sound_quote_usd": 0.001806
+   "cost_per_sound_quote_usd": 0.002408
   },
   {
    "link": "G-MAPT",
@@ -742,7 +742,7 @@
  "links_waiting": 0,
  "pending_calls": 0,
  "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-8f1e419a-0e4307564982f9e1/f16733df-57be-4861-a9fa-26ec36b47f05/scratchpad/p5.json",
- "sound_quotes": 234,
+ "sound_quotes": 233,
  "cost_total_usd": 0.007225,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
