@@ -1127,7 +1127,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-16 pull request PRNUM (G3.12m sickle cell symptoms, Opus 5.5): **sickle cell symptoms 11 to 26 of 28 (39.3 to
+- 2026-12-16 pull request 195 (G3.12m sickle cell symptoms, Opus 5.5): **sickle cell symptoms 11 to 26 of 28 (39.3 to
   92.9 percent), so sickle cell counts; G3 small 1 to 2 of 100.** 4 of the 6 empty DisMech links joined (jaundice,
   chest pain, chronic hemolytic anemia, reticulocytosis; also priapism, off the checklist, and dehydration to
   haemolysis); jaundice's meaning no longer lets raised bilirubin count. The 13 unlinked checklist symptoms placed (5
