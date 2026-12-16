@@ -552,7 +552,7 @@ CL:4033087	placental resident macrophage	1	0	0	0	0	0	0	0	0	0	0	0	2	39007150
 CL:4033088	decidual resident macrophage	2	0	0	0	0	0	0	0	0	0	0	1	1	39007150
 CL:4033094	age-associated B cell	1	0	0	0	0	0	0	0	0	0	0	2	2	30873171|31986068|35298565|35798993
 CL:4042003	border associated macrophage	1	0	0	0	0	0	0	0	0	0	0	2	1	37232741|37626977
-CL:4042004	choroid epiplexus macrophage	1	0	0	0	0	0	0	0	0	0	0	0	1	31061494|37232741
+CL:4042004	choroid epiplexus macrophage	1	0	0	0	0	0	0	0	0	0	0	2	1	31061494|37232741
 CL:4042005	stromal choroid plexus macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	38347231
 CL:4042006	dural macrophage	1	0	0	0	0	0	0	0	0	0	0	2	1	31061494
 CL:4047003	cycling plasma cell	1	0	1	0	0	0	0	0	0	0	0	2	0	34497389

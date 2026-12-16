@@ -1,0 +1,7 @@
+id	link	pmid	quote	stance
+CL_4042004-marker-01	CL_4042004-marker	40324381	Fate mapping using Sall1CreER mice revealed the presence of Sall1+ macrophages on the apical surface of the CP epithelium.	support
+CL_4042004-marker-02	CL_4042004-marker	40324381	Remarkably, these SALL1+P2RY12+ epiplexus macrophages do not express typical BAM markers, such as Ms4a7 or Cybb, and do not adhere to the MHCIIlow or MHCIIhi states as they are CD206−LYVE1−MHCII−5 (Figure 2A).	support
+CL_4042004-marker-03	CL_4042004-marker	41245146	Single-cell sequencing shows that steady-state epiplexus BAMs express core microglia gene signatures, like Sall1 and P2ry12 (Van Hove et al., 2019).	support
+CL_4042004-marker-04	CL_4042004-marker	39496482	Most adult cpMs share signature genes with adult BAMs and are Sall1 negative, except for epiplexus cells, which have a microglial transcriptome signature, including Sall1, P2ry12, and Slc2a5 [17, 18, 20].	support
+CL_4042004-marker-05	CL_4042004-marker	39925814	Nevertheless, one study reported that Kolmer cells co-express BAM genes (such as Lyz2, Apoe, but low levels of Mrc1), along with several microglia signature genes (Trem2, Hexb, Tmem119, P2ry12, Siglech, Slc2a5, Sparc and Sall1).	support
+CL_4042004-marker-06	CL_4042004-marker	38481312	SIGLEC-H and SALL1 have also been identified as microglia-specific markers [91, 98, 99]. However, it is notable that the cpepiΜΦ, a subset of choroid plexus macrophages originating from embryonic precursors, also express these markers and display a microglial transcriptome signature [49].	support

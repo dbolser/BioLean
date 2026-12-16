@@ -1,0 +1,125 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "query_filter": "PUB_TYPE:review",
+ "links": [
+  {
+   "id": "CL_0009014-marker",
+   "kind": "cell",
+   "agent": "Peyer's patch lymphocyte",
+   "effect": "marker",
+   "targets": [
+    "integrin beta-7",
+    "L-selectin"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte that is part of a Peyer's patch. These cells have a major role in driving the immune response to antigens sampled from the intestinal lumen, and in regulating the formation of follicle-associated epithelium and M cells in Peyer's patches by converting interstitial enterocytes into M cells. Also called: Peyer's patch resident lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0009014",
+   "objects": {
+    "integrin beta-7": {
+     "rel": "RO:0002292",
+     "curie": "PR:000009143"
+    },
+    "L-selectin": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001318"
+    }
+   }
+  },
+  {
+   "id": "CL_4030030-marker",
+   "kind": "cell",
+   "agent": "peripheral blood lymphocyte",
+   "effect": "marker",
+   "targets": [
+    "receptor-type tyrosine-protein phosphatase C"
+   ],
+   "need": 1,
+   "meaning": "A blood lymphocyte located in the flowing, circulating blood of the body.",
+   "seed_pmids": [],
+   "cell": "CL:4030030",
+   "objects": {
+    "receptor-type tyrosine-protein phosphatase C": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001006"
+    }
+   }
+  },
+  {
+   "id": "CL_4042004-marker",
+   "kind": "cell",
+   "agent": "choroid epiplexus macrophage",
+   "effect": "marker",
+   "targets": [
+    "SALL1"
+   ],
+   "need": 1,
+   "meaning": "A choroid plexus macrophage that is part of the apical surface of some choroid plexus epithelium. This macrophage has a star-like shaped body. Also called: Kolmer’s cell.",
+   "seed_pmids": [],
+   "cell": "CL:4042004",
+   "objects": {
+    "SALL1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:10524"
+    }
+   }
+  },
+  {
+   "id": "CL_4042005-marker",
+   "kind": "cell",
+   "agent": "stromal choroid plexus macrophage",
+   "effect": "marker",
+   "targets": [
+    "C-C chemokine receptor type 2 (CD192)"
+   ],
+   "need": 1,
+   "meaning": "A choroid plexus macrophage that is part of a choroid plexus stroma.",
+   "seed_pmids": [],
+   "cell": "CL:4042005",
+   "objects": {
+    "C-C chemokine receptor type 2 (CD192)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001199"
+    }
+   }
+  },
+  {
+   "id": "CL_0009014-function",
+   "kind": "cell",
+   "agent": "Peyer's patch lymphocyte",
+   "effect": "function",
+   "targets": [
+    "immune response in gut-associated lymphoid tissue"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte that is part of a Peyer's patch. These cells have a major role in driving the immune response to antigens sampled from the intestinal lumen, and in regulating the formation of follicle-associated epithelium and M cells in Peyer's patches by converting interstitial enterocytes into M cells. Also called: Peyer's patch resident lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0009014",
+   "objects": {
+    "immune response in gut-associated lymphoid tissue": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002387"
+    }
+   }
+  },
+  {
+   "id": "CL_4042005-function",
+   "kind": "cell",
+   "agent": "stromal choroid plexus macrophage",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A choroid plexus macrophage that is part of a choroid plexus stroma.",
+   "seed_pmids": [],
+   "cell": "CL:4042005",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  }
+ ]
+}
