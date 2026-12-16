@@ -31,17 +31,17 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 177 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 181 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
-Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 450 with a
-marker, 312 with a function, 275 with all three. The plan's G2 cells layer counts a cell when all
+Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 454 with a
+marker, 312 with a function, 279 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 394 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-252 of 576 (`with_all_paper`); without mouse evidence, 202. -/
+256 of 576 (`with_all_paper`); without mouse evidence, 206. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -1014,7 +1014,7 @@ def cell_CL_0000861 : Cell := Cell.cite [(15771589, 2005)] ⟨CL_0000861,
   [participatesInP .subclass CL_0000861 GO_0006954]⟩
 
 /-- suppressor macrophage -/
-def cell_CL_0000862 : Cell := Cell.cite [(20402419, 2010)] ⟨CL_0000862,
+def cell_CL_0000862 : Cell := Cell.quote quoted_CL_0000862 <| Cell.cite [(20402419, 2010)] ⟨CL_0000862,
   [isA .inferred CL_0000862 CL_0000861],
   [],
   [capableOfP .subclass CL_0000862 GO_0050777]⟩
@@ -1144,7 +1144,7 @@ def cell_CL_0000878 : Cell := Cell.quote quoted_CL_0000878 <| Cell.cite [(163227
   []⟩
 
 /-- meningeal macrophage -/
-def cell_CL_0000879 : Cell := Cell.cite [(11591794, 2001), (24078900, 2012), (37232741, 2023)] ⟨CL_0000879,
+def cell_CL_0000879 : Cell := Cell.quote quoted_CL_0000879 <| Cell.cite [(11591794, 2001), (24078900, 2012), (37232741, 2023)] ⟨CL_0000879,
   [isA .subclass CL_0000879 CL_4042003],
   [],
   [capableOfF .subclass CL_0000879 GO_0005044]⟩
@@ -1375,7 +1375,7 @@ def cell_CL_0000911 : Cell := Cell.quote quoted_CL_0000911 <| Cell.go mgi_CL_000
   []⟩
 
 /-- helper T cell -/
-def cell_CL_0000912 : Cell := Cell.go mgi_CL_0000912 <| Cell.cite [(18395547, 2008)] ⟨CL_0000912,
+def cell_CL_0000912 : Cell := Cell.quote quoted_CL_0000912 <| Cell.go mgi_CL_0000912 <| Cell.cite [(18395547, 2008)] ⟨CL_0000912,
   [isA .inferred CL_0000912 CL_0000911],
   [],
   [capableOfP .subclass CL_0000912 GO_0001816]⟩
@@ -2942,7 +2942,7 @@ def cell_CL_0002126 : Cell := Cell.cite [(19270712, 2009)] ⟨CL_0002126,
   []⟩
 
 /-- innate effector T cell -/
-def cell_CL_0002127 : Cell := Cell.cite [(20581831, 2010)] ⟨CL_0002127,
+def cell_CL_0002127 : Cell := Cell.quote quoted_CL_0002127 <| Cell.cite [(20581831, 2010)] ⟨CL_0002127,
   [isA .inferred CL_0002127 CL_0000911],
   [],
   [capableOfP .subclass CL_0002127 GO_0045087]⟩
@@ -5165,13 +5165,13 @@ def cells : List Cell := [
 /-! The G2 cells share, pinned: the counts the script printed, checked by the kernel. -/
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
-theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 450 := by decide +kernel
+theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 454 := by decide +kernel
 theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 312 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    275 := by decide +kernel
+    279 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 394 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 252 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 202 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 256 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 206 :=
   by decide +kernel
 
 end BioLean.Immune.CL
