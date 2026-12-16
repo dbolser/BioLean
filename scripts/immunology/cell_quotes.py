@@ -84,7 +84,7 @@ G2.18d batch 2 pins 17 more group-C cells in a block of each file; their runs go
 immune_cells-functions-g2.18d2 (`--ids` the batch's links, `sound --round g2.18d2-markers` and `g2.18d2-functions`).
 G2.18d batch 3 pins 7 of the 19 group-C cells left after batch 2 the same way, into immune_cells-markers-g2.18d3 and
 immune_cells-functions-g2.18d3 (`sound --round g2.18d3-markers` and `g2.18d3-functions`).
-`block-reviews --block B` rereads one batch's short cells: the candidate statements of the `# B` blocks that no other
+`block-reviews --block B` rereads one batch's short cells (G2.18b batch 2's too, less its cycling cells, REVIEW_SKIP): the candidate statements of the `# B` blocks that no other
 round confirmed, unseeded and limited to reviews. Batch 1 runs into immune_cells-g2.18d-reviews (`sound --round
 g2.18d-reviews`), batch N > 1 into immune_cells-g2.18dN-reviews (`--round g2.18dN-reviews`), each with its own links
 file (`--max-papers 48 --per-query 12`):
@@ -148,13 +148,17 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.18d2-reviews': EVIDENCE / 'immune_cells-g2.18d2-reviews',
           'g2.18d3-markers': EVIDENCE / 'immune_cells-markers-g2.18d3',
           'g2.18d3-functions': EVIDENCE / 'immune_cells-functions-g2.18d3',
-          'g2.18d3-reviews': EVIDENCE / 'immune_cells-g2.18d3-reviews'}  # Opus: the dir + '-opus'
+          'g2.18d3-reviews': EVIDENCE / 'immune_cells-g2.18d3-reviews',
+          'g2.18b2-reviews': EVIDENCE / 'immune_cells-g2.18b2-reviews'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
 CANDIDATE_REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_review_links.json'
 MARKER_CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_marker_candidate_links.json'  # G2.18a
 CANDIDATE_LINEAGE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_lineage_links.json'  # G2.18c
-REVIEW_BLOCKS = ('G2.18d batch 1', 'G2.18d batch 2', 'G2.18d batch 3')  # blocks of both candidate files whose short cells `block-reviews` rereads
+REVIEW_BLOCKS = ('G2.18d batch 1', 'G2.18d batch 2', 'G2.18b batch 2', 'G2.18d batch 3')  # blocks of both candidate files whose short cells `block-reviews` rereads
+# cells a block's reviews round leaves out: the cycling cells' searches ran dry at 9 to 32 papers on Ki-67 and TOP2A;
+# they need new queries, not more papers (G2.18b)
+REVIEW_SKIP = {'G2.18b batch 2': {'CL:4033078', 'CL:4033077', 'CL:4033070', 'CL:4033072'}}
 REVIEW_FILTER = 'PUB_TYPE:review'
 LINEAGE_SEEDS = ROOT / 'data' / 'immunology' / 'cell_lineage_seeds.tsv'  # G2.16f: (cell, pmid, sentence) by hand
 LINEAGE_LINKS = ROOT / 'data' / 'immunology' / 'cell_lineage_links.json'
@@ -450,7 +454,7 @@ def cmd_block_reviews(block, check):
     this, out_file = block_round(block)
     if this not in ROUNDS: sys.exit(f'add round {this} to ROUNDS first')
     links = [k for f in (MARKER_CANDIDATE_LINKS, CANDIDATE_LINKS) for k in json.loads(f.read_text(encoding='utf-8'))['links']]
-    cells = set(block_cells(ic.MARKER_CANDIDATES, block)) | set(block_cells(CANDIDATES, block))
+    cells = (set(block_cells(ic.MARKER_CANDIDATES, block)) | set(block_cells(CANDIDATES, block))) - REVIEW_SKIP.get(block, set())
     every = [k for f in (LINKS, CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS, CANDIDATE_LINEAGE_LINKS) if f.exists()
              for k in json.loads(f.read_text(encoding='utf-8'))['links']]
     have = set()  # not this round's own confirmations, so the file does not change once it has run
