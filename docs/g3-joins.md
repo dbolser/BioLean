@@ -5336,11 +5336,44 @@ Rerun (cached, so free), `S=cystinosis`, `M=Cystinosis`, then the G3.15i command
     uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
         --checker-model haiku --max-papers 12 --link-workers 2 --rejected $D/rejected.tsv
 
-## G3.15b: Rett syndrome, signed (search stopped: Europe PMC down)
+## G3.15b: Rett syndrome, signed and searched
 
-**No share moves yet: symptoms 0 of 46 (13 in the model), gene 0 of 1, treatment 0 of 1, steps 0 of 10.** The
-pre-search checks are done and committed; the paper fetch stopped at 17 of 29 links when Europe PMC began answering
-every request with 503 (2026-12-16, about 21:30 UTC; still down 30 minutes later). Last of the 8 G3.15 skeletons.
+**Symptoms 0 to 8 of 46 (17.4 percent), steps 0 to 9 of 10. Gene (MECP2) and treatment (trofinetide, not in the
+model) stay 0, so the lowest share stays 0 (G3.15aa).** Last of the 8 G3.15 skeletons. The first fetch stopped at 17
+of 29 links when Europe PMC went down (2026-12-16, about 21:30 UTC); G3.19-a finished it the same night through the
+PubMed fallback (G3.19), so most of the 12 later links were searched in PubMed relevance order.
+
+**Search (2026-12-16, 23:4x UTC).** Opus queries and extraction, Haiku checker (`claude` CLI), 24 papers a link,
+`"need": 1`, no seeds. 148 quotes. Cost: search $14.54 (Opus's 29 query sets, $0.53, cached from PR 209), Opus
+recheck about $4.6.
+
+| | quotes sound | |
+|---|---|---|
+| Haiku | 67 of 148 | |
+| Opus recheck of all 148 | 86 (85 supporting, 1 refuting) | |
+| after the lead's read | 84 | 2 turned down (`rejected.tsv`) |
+
+- **Turned down by the lead:** loss of spoken language's only quote (24605086, a list of the disease's features
+  that names no electrophysiology cause), and the one refuting quote on MeCP2 loss to gene expression (42949966:
+  one gene, KCC2, unchanged at the mRNA level is not evidence against dysregulated gene expression).
+- **Joined (8 checklist symptoms):** seizures, gait disturbance, constipation, sleep disturbance, developmental
+  regression, scoliosis, abnormal breathing pattern, hand stereotypies. Steps: all but reduced neuronal soma size
+  (2 quotes, 0 sound). `skeleton_chains.py` derives 16 chains.
+- **Strong:** scoliosis by variant (10 quotes, 8 human genotype-phenotype papers: R294X and R306C milder, R168X,
+  R255X, R270X and large deletions worse), breathing by brainstem dysfunction (8 quotes, 6 papers, including the
+  Kölliker-Fuse GABA studies 26507912 and 34077559), and the four trunk links (MECP2 variants to loss of MeCP2 function,
+  loss to gene expression, to glial injury, gene expression to E/I imbalance; 7 to 12 quotes each).
+- **Weak, kept (flag for a person):** constipation rests on opiates' suppression of enteric motor neuron excitability
+  (21181441; "in general", not Rett, and the enteric not the central nervous system). Gait rests on a Parkinson's
+  review ("impaired inhibitory control ... may contribute to gait and postural instability", 42349894). Seizures,
+  sleep disturbance and regression by electrophysiology rest on hedged general mechanisms ("may", "proposed as"),
+  kept under today's practice (option b of the hedge question). Hand stereotypies rest on "E/I imbalance is ...
+  fundamental to diverse RTT neurological symptoms, including stereotypic hand movements" (35250460): E/I imbalance
+  is read as abnormal network activity, the electrophysiology step's own allowance.
+- **Not reached:** autistic behaviour, global developmental delay, absent speech, bruxism, secondary microcephaly
+  (the soma-size step has no sound quote, so microcephaly has no chain either).
+- **Cautions.** No person has checked the marks. Links searched after the outage used PubMed relevance order, not
+  Europe PMC's most-cited order.
 
 **Signs and each step's one term.** Two steps sat on a GO term that is not the step, as Fabry's sweat secretion did.
 Both are now local (`data/diseases/step_terms.tsv`), and the skeleton and links file were regenerated (only Rett
@@ -5383,8 +5416,14 @@ cache (`~/.cache/biolean/evidence/http`), so a rerun only fetches the 12 links l
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/rett_syndrome_links.json \
         --out data/evidence/rett_syndrome/links --searcher-model opus --checker-model haiku \
         --rejected data/evidence/rett_syndrome/rejected.tsv --link-workers 3 --workers 4 --pending FILE
-    # until no link fetches; then the same without --pending, then check (Opus, all quotes), review and
-    # skeleton_chains.py as in "G3.15b: cystinosis"
+    # until no link fetches; then the same without --pending, then:
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/rett_syndrome_links.json \
+        --quotes data/evidence/rett_syndrome/all-quotes.tsv --out data/evidence/rett_syndrome/opus --checker-model opus --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/rett_syndrome_links.json \
+        --out data/evidence/rett_syndrome/links --recheck data/evidence/rett_syndrome/opus \
+        --rejected data/evidence/rett_syndrome/rejected.tsv --lean BioLean/Lib/Diseases/RettSyndrome/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/rett_syndrome_links.json \
+        BioLean/Lib/Diseases/RettSyndrome/Statements.lean BioLean/Lib/Diseases/RettSyndrome/Chains.lean
 
 ## G3.12n: sickle cell disease, the 4 symptoms left
 
