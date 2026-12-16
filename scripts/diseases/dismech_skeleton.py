@@ -331,6 +331,11 @@ def convert(doc: dict, slug: str, source_file: str,
             if target is None:
                 section, term, presence = elsewhere.get(name, (None, None, ""))
                 node_kind = "other" if section else "unresolved"
+                # A biomarker on a step's own term is that pool measured in a fluid (serum 7-dehydrocholesterol,
+                # urinary phenylpyruvate): on the term, a link to it would be the step raising itself, or a second
+                # node for another step's entity (G3.4c). It takes a local id; DisMech's term stays in its name.
+                if term and term[0] in on_term:
+                    term = None
                 if term:
                     (curie, label), kind = term, KIND_OF_PREFIX.get(term[0].split(":")[0], "phenotype")
                 else:
