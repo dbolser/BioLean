@@ -646,7 +646,10 @@ Days 6 to 10:
   (`docs/g3-joins.md`, "G3.13i").
 - **G3.13k Parkinson's neuronal loss rests on narrower quotes** (tiny; from G3.13i). 3 of its 4 papers say nigral
   dopaminergic neuron loss, which the meaning counts as neuronal loss in the CNS; G3.15p's note says a narrower term
-  is out. If that reading is the rule, the link falls to 1 paper (42459575): decide which reading D5 means.
+  is out. Judged for PR 182 (CodeRabbit): **kept.** HP:0034694 (substantia nigra dopaminergic neuron loss) is not an
+  is_a descendant of the checklist's HP:0002529 and is not a checklist term of its own, so D5's inheritance bar does
+  not bite; a quote naming neuron loss in the substantia nigra (part of the CNS) names the symptom itself. 4 sound
+  quotes stand; symptoms 33 of 58. Open only for Dan to fold the reading into D5's text if he wishes (`docs/g3-joins.md`, "G3.13i").
 - **G3.12l aHUS: abnormality of blood and haematuria** (bulk, small; from G3.12k and the PR 140 review). Haematuria's
   two quotes named glomerular injury, not thrombosis, and were rejected; it needs a quote naming TMA or thrombosis as
   its cause, or a glomerular-injury step with its own supported link. aHUS is at 90.5 percent (19 of 21); the D5 audit took

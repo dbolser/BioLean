@@ -1619,7 +1619,13 @@ quote was read by hand against D5 (the quote names the symptom itself).
   dopaminergic neurons (23161999, Lewy pathology "resulted in progressive loss of dopamine neurons in the substantia
   nigra"; 15791003, cell culture; 41507136); 42459575 says "neuronal death" after fibril injection. No human paper:
   all are mouse, rat or culture studies. Under G3.15p's stricter reading (a narrower term is out) only 42459575 would
-  stay, and the link would fall to 1 paper; say so if that reading becomes the rule.
+  stay, and the link would fall to 1 paper; say so if that reading becomes the rule. **D5 judged for PR 182 (G3.13k):
+  kept.** G3.15p's "narrower term is out" is tied to HPO's is_a hierarchy, and HP:0034694 (substantia nigra
+  dopaminergic neuron loss) is not an is_a descendant of the checklist's HP:0002529 (its HPO ancestors are all in the
+  morphology branch; HP:0002529 has no HPO children), nor is it a Parkinson's checklist term of its own. So D5's
+  inheritance bar does not bite here: the substantia nigra is in the CNS, so a quote naming neuron loss there names
+  the symptom itself, and nigral dopaminergic loss is the canonical CNS neuronal loss of Parkinson's. 4 sound quotes
+  stand, above the 2-paper bar; symptoms stay 33 of 58. Dan may still fold the reading into D5's text.
 - **Postural tremor: kept.** 42097154 (rejected for pill-rolling tremor in G3.13g because it says rest tremor) names
   "re-emergent postural components or pure postural" tremor "driven by abnormal pallido-thalamo-cortical (PTC)
   oscillations". 22382359 (the dimmer-switch review) says striato-pallidal activity explains why Parkinson's tremor

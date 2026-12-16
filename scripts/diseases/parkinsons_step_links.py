@@ -133,7 +133,7 @@ HAND = [
                    "constipation in Parkinson's disease. The quote must name enteric, intestinal, colonic or gut "
                    "alpha-synuclein pathology of that kind and chronic constipation (constipation called chronic, "
                    "long-standing or persistent, or lasting months or years before the motor signs), and say that "
-                   "the first causes, induces, produces, underlies or correlates with the second. Constipation not "
+                   "the first causes, induces, produces or underlies the second. Constipation not "
                    "called chronic or long-lasting is another checklist term. More alpha-synuclein alone (its "
                    "expression, levels or overexpression) is not the agent. Animal studies count. A list of "
                    "Parkinson's gut symptoms is not the link.",
