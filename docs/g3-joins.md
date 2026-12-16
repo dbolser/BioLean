@@ -1082,6 +1082,79 @@ Rerun (cached, so free):
 
 The G3.10b and G3.10d commands above no longer run free for these 7 links: their `query_filter` changes the
 searcher's prompt.
+## G3.10h: rheumatoid arthritis, the last 4 symptoms one paper short
+
+**Route.** The `claude` CLI ran again, so no pending route: Opus 5.5 wrote the queries and read the papers, Haiku 5.5
+checked, and Opus 5.5 rechecked every quote Haiku marked sound (`symptoms-opus/`). The main thread (Opus) read every
+kept quote too.
+
+**Second steps, as the quotes pointed** (`data/evidence/rheumatoid_arthritis_symptom_links.json`, no review filter):
+
+| link | step | papers read | sound papers |
+|---|---|---|---|
+| `S-limitedMobilitySynovium` synovial hyperplasia raises limitation of joint mobility | 6 | 49 | 1 |
+| `S-noduleAutoimmune` the autoimmune response raises subcutaneous nodules | 1 | 24 | 1 (2 before the landing review) |
+| `S-jointSwellingCytokines` inflammatory cytokine production raises joint swelling | 2 | 48 | 0 |
+| `S-esrBCells` B cell and plasma cell responses raise the sedimentation rate (immunoglobulins, rouleaux) | 11 | 24 | 1 (2 before the landing review) |
+
+`S-esr` (cytokines) lost its review filter and read primary papers: 51 papers in all, no new sound quote (its cached
+queries ran out of new papers). ESR's own quotes name fibrinogen and immunoglobulins as what sets the rate, so the
+plasma cell step was the second step to try, not IL-6 again.
+
+**Papers found by one link, seeded into another.** Two quotes Haiku turned down for the synovium-to-mobility link state
+another link's claim, and one nodule quote names immune complexes, which the plasma cell link accepts. Each paper was
+added to that link's `seed_pmids` and read with `--max-papers 0`:
+- 39396974 to `S-jointSwelling`: "destruction and synovial hyperplasia, thereby leading to joint pain, swelling and
+  stiffness". **Joint swelling joins at 2 papers.**
+- 18226189 to `S-limitedMobility`: "synovial inflammation, cartilage destruction and erosion of subchondral bone,
+  eventually leading to a substantial loss of joint mobility". **Limitation of joint mobility joins at 2 papers.**
+- 40787476 to `S-nodule`: Haiku marked it not sound for the plasma cell link (it names no B cell); it stays at 1.
+
+| | before (main after G3.10e, PR 185) | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 17 of 36 (47.2 percent) | **19 of 36 (52.8 percent)** |
+| genes | 36 of 72 (50.0) | 36 of 72 (50.0) |
+| treatments | 26 of 33 (78.8) | 26 of 33 (78.8) |
+| steps on a derivation to a symptom | 13 of 16 (81.2) | 13 of 16 (81.2) |
+| rheumatoid arthritis's lowest share | 47.2 percent (symptoms) | **50.0 percent (genes)** |
+
+Without G3.10e's 4 Felty infections the same joins take symptoms from 13 to 15. `Chains.lean` rerendered: 51 step chains, 132 gene chains (8 through a step link).
+
+- **Opus's recheck kept all 7 of Haiku's new sound quotes; the landing review (Opus 5.5) turned down 2**, in
+  `symptoms/rejected.tsv`, so nodules and raised ESR stay one paper short:
+  - `S-noduleAutoimmune`, 40787476: "Intra-osseous rheumatoid nodules result from immune complex-mediated tissue
+    necrosis." Nodules inside bone are a neighbouring site, not subcutaneous nodules (D5); G3.10d turned the same quote
+    down on `S-nodule` for the same reason.
+  - `S-esrBCells`, 43101519: the ESR is "determined largely by fibrinogen and immunoglobulin concentrations". It names
+    the rate, not a raised rate, and "determined by" gives no direction, so the quote does not state the link's raise.
+  - Kept: the dog paper's quote (42991092), "Its elevation is mainly driven by erythrocyte aggregation, which is
+    promoted by ... immunoglobulins". It names the raised rate and the direction; G3 has no human-only rule for
+    symptom quotes (animal papers count as mechanistic, as for Parkinson's neuronal loss), and the sentence is general
+    physiology citing earlier work, not a canine finding.
+- **Cautions.** Both ESR quotes state the physiology in general: one is from a paper on dogs with kidney disease, the
+  other from a review of ESR and CRP discordance in rheumatic diseases; neither names B or plasma cells, only the
+  immunoglobulins they make. One nodule quote is about intra-osseous nodules, and both nodule quotes name immune
+  complexes, which the plasma cell link also claims; the T cell (Th1 granuloma) quote from 2003 was marked not sound.
+  The swelling and mobility quotes list RA's lesions together and say they lead to the symptom. 6 of the 7 quotes are
+  from papers dated 2025 or 2026 (18226189 is from 2008). No person has checked the marks.
+- **Cost:** about $5 of CLI calls (Opus searching and reading, Haiku checking; $4.86 in the first three runs) plus $0.20 for the Opus recheck.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_symptom_links.json; D=data/evidence/rheumatoid_arthritis/symptoms
+    C="--links $L --out $D --checker-model haiku --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean --searcher-model opus --keep-earlier"
+    uv run python scripts/evidence/link_evidence.py run $C --max-papers 24 \
+        --ids S-limitedMobilitySynovium,S-noduleAutoimmune,S-jointSwellingCytokines,S-esrBCells,S-esr
+    uv run python scripts/evidence/link_evidence.py run $C --max-papers 48 --ids S-limitedMobilitySynovium,S-jointSwellingCytokines
+    uv run python scripts/evidence/link_evidence.py run $C --max-papers 72 --ids S-esr
+    uv run python scripts/evidence/link_evidence.py run $C --max-papers 0 --ids S-jointSwelling,S-limitedMobility,S-nodule
+    # add the new Haiku-sound rows of $D/marks.tsv to $D-opus/haiku-sound.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean
+    # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py
+
 ## G3.12e: atypical HUS, genes, eculizumab and the other symptoms
 
 **aHUS lowest share 0 to 57.1 percent (symptoms, 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8.** All model
@@ -4524,3 +4597,67 @@ Rerun (cached, so free):
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.8f"
+
+## G3.10e: rheumatoid arthritis, the Felty-syndrome infections as symptom-to-symptom links
+
+**The idea.** 8 of RA's unjoined checklist symptoms are the infections of Felty syndrome (recurrent infections,
+respiratory infections, pneumonia, sinusitis, otitis media, pharyngitis, rhinitis, immunodeficiency). None follows from
+a DisMech step; all follow from the low neutrophil count, which is itself a symptom joined since G3.10d (B cell and
+plasma cell responses raise a decreased neutrophil count, 3 papers). So each is a symptom-to-symptom link
+*neutropenia raises <infection>*, chained onto the neutropenia derivation by `viaPhenotype`, exactly as G3.13 chains
+Parkinson's signs onto a step derivation:
+
+    def join_neutropenia_recurrentInfections :=
+      viaPhenotype (join_bCells_neutropenia) (lit neutropenia_recurrentInfections)
+
+so `scripts/coverage/g3.py` reaches the infection from the model (B cells to neutropenia to the infection) and counts
+it when both links hold 2 sound quotes. Entities in `SymptomEntities.lean`; the 8 links are in
+`data/evidence/rheumatoid_arthritis_symptom_links.json` with `lean.via = {rule: viaPhenotype, from: join_bCells_neutropenia}`
+and no `dismech_step`. No core change, no new rule.
+
+**Search (2026-12-16), pending route, all Opus** (the `claude` CLI login is still expired, Blocked on Dan): the lead
+wrote the queries (4 to 6 a link, for and against), Opus subagents read the papers for quotes (batches of 4) and checked
+every matched quote (the checker, not Haiku, since G3.15p showed Haiku alone is not good enough), and the lead read every
+Opus-sound quote against D5. 24 papers a link first, then papers 25 to 48 for the 6 still short. The meaning (D5): the
+quote must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis or
+granulocytopenia) and the infection itself, and say the first causes, predisposes to or underlies the second.
+
+| | before (G3.8r) | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 13 of 36 (36.1 percent) | **17 of 36 (47.2 percent)** |
+| rheumatoid arthritis's lowest share | 36.1 percent (symptoms) | **47.2 percent (symptoms)** |
+
+- **Joined (4):** recurrent infections (7 papers: severe/chronic/congenital neutropenia and agranulocytosis all named as
+  predisposing to frequent or recurrent infection), immunodeficiency (4 papers: neutropenia named as the principal cause
+  of impaired host defence, or as constituting a primary immunodeficiency), recurrent respiratory infections (3: neutropenia
+  raises lung/lower-respiratory-tract infection), sinusitis (2: prolonged neutropenia lowers fungal clearance in the sinus
+  cavities; a case of neutropenia with invasive fungal sinusitis). Genes (36 of 72), treatments (26 of 33) and steps
+  (13 of 16) are unchanged, so symptoms set the lowest share.
+- **One paper short (2):** recurrent pneumonia (1: severe neutropenia raises the likelihood of pneumonia among opportunistic
+  infections) and chronic otitis media (1: chemotherapy-induced neutropenia predisposed to mastoid and middle-ear infection).
+- **None (2):** rhinitis (0 sound; the one neutropenia paper names fungal sinusitis, a neighbouring site) and recurrent
+  pharyngitis (0 after the lead turned down the one quote, which names gingival ulceration, a different oral site, not the
+  throat).
+- **Lead turn-downs (`symptoms/rejected.tsv`):** pharyngitis 41709350 (gingival ulceration, not pharyngitis) and sinusitis
+  41523889 (a logistic-regression odds ratio for recalcitrant acute rhinosinusitis, an association, not a causal statement).
+- **Cautions.** Nearly all kept quotes are from 2026 reviews or case reports, and the causal literature tying neutropenia to
+  one named infection is thin for the narrower ENT terms. The quotes draw on severe chronic, congenital and drug-induced
+  neutropenia as well as Felty syndrome: the meaning allows neutropenia of any cause, since the neutropenia-to-infection
+  step is the same biology. No person has checked the marks.
+- **The other 3 unjoined symptoms (a step or the disease itself), not touched here:** autoimmunity (HP:0002960, = step 1
+  Autoimmune Response), the term "Rheumatoid arthritis" (HP:0001370), and abnormality of tumour necrosis factor secretion
+  (step 2; not in the counted 36). g3.py counts a symptom only at the end of a derivation, so a model node or the disease
+  label cannot be counted without a mapping-row rule. Question left under Blocked on Dan.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_symptom_links.json; D=data/evidence/rheumatoid_arthritis/symptoms
+    R=BioLean/Lib/Diseases/RheumatoidArthritis
+    IDS=S-recurrentInfections,S-recurrentRespiratoryInfections,S-recurrentPneumonia,S-sinusitis,S-chronicOtitisMedia,S-recurrentPharyngitis,S-rhinitis,S-immunodeficiency
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus --checker-model opus \
+        --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean --max-papers 48 --keep-earlier --ids $IDS --link-workers 3
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --rejected $D/rejected.tsv \
+        --lean $R/SymptomStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/SymptomStatements.lean $R/SymptomJoins.lean
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins
+    uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis

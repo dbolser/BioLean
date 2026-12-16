@@ -1767,6 +1767,411 @@
      "curie": "HGNC:7405"
     }
    }
+  },
+  {
+   "id": "CL_0000484-marker",
+   "kind": "cell",
+   "agent": "connective tissue type mast cell",
+   "effect": "marker",
+   "targets": [
+    "CMA1"
+   ],
+   "need": 1,
+   "meaning": "Mast cell subtype whose granules contain both the serine proteases tryptase and chymase. These cells are primarily found in connective tissue, such as the peritoneal cavity, skin, and intestinal submucosa. Their development is T-cell independent. Also called: MC(TC); MCTC; TC mast cells.",
+   "seed_pmids": [
+    "27135604",
+    "26779180",
+    "19923473",
+    "9354811"
+   ],
+   "cell": "CL:0000484",
+   "objects": {
+    "CMA1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:2097"
+    }
+   }
+  },
+  {
+   "id": "CL_0000778-marker",
+   "kind": "cell",
+   "agent": "mononuclear osteoclast",
+   "effect": "marker",
+   "targets": [
+    "DCSTAMP"
+   ],
+   "need": 1,
+   "meaning": "A specialized mononuclear osteoclast associated with the absorption and removal of bone, precursor of multinuclear osteoclasts.",
+   "seed_pmids": [
+    "16061724",
+    "32784443",
+    "12713016",
+    "15055519",
+    "17380158",
+    "9415452"
+   ],
+   "cell": "CL:0000778",
+   "objects": {
+    "DCSTAMP": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:18549"
+    }
+   }
+  },
+  {
+   "id": "CL_0001068-marker",
+   "kind": "cell",
+   "agent": "ILC1",
+   "effect": "marker",
+   "targets": [
+    "integrin alpha-1 (CD49a)"
+   ],
+   "need": 1,
+   "meaning": "A group 1 innate lymphoid cell that is non-cytotoxic.",
+   "seed_pmids": [
+    "27785129",
+    "31134050",
+    "23292121",
+    "23348417"
+   ],
+   "cell": "CL:0001068",
+   "objects": {
+    "integrin alpha-1 (CD49a)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001007"
+    }
+   }
+  },
+  {
+   "id": "CL_0002678-marker",
+   "kind": "cell",
+   "agent": "memory regulatory T cell",
+   "effect": "marker",
+   "targets": [
+    "CD44 molecule",
+    "inducible T-cell costimulator (CD278)"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, CD25-positive alpha-beta regulatory T cell that has encountered antigen.",
+   "seed_pmids": [
+    "22121024",
+    "31924477",
+    "21739668"
+   ],
+   "cell": "CL:0002678",
+   "objects": {
+    "CD44 molecule": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001307"
+    },
+    "inducible T-cell costimulator (CD278)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001860"
+    }
+   }
+  },
+  {
+   "id": "CL_0009062-marker",
+   "kind": "cell",
+   "agent": "germinal center T cell",
+   "effect": "marker",
+   "targets": [
+    "B-cell lymphoma 6 protein"
+   ],
+   "need": 1,
+   "meaning": "A specialized type of CD4 positive T cell, the follicular helper T cell (TFH cell), that upregulates CXCR5 expression to enable its follicular localization. These specialised T cells reside in the germinal center of the lymph node. Also called: lymph node germinal center T follicular helper cell; T follicular helper cell of germinal center of lymph node; T follicular helper cell of lymph node germinal center.",
+   "seed_pmids": [
+    "32877699",
+    "28637884",
+    "21739669"
+   ],
+   "cell": "CL:0009062",
+   "objects": {
+    "B-cell lymphoma 6 protein": {
+     "rel": "RO:0002292",
+     "curie": "PR:000003450"
+    }
+   }
+  },
+  {
+   "id": "CL_0011114-marker",
+   "kind": "cell",
+   "agent": "segmented neutrophil of bone marrow",
+   "effect": "marker",
+   "targets": [
+    "integrin alpha-M (CD11b)"
+   ],
+   "need": 1,
+   "meaning": "A segmented neutrophilic cell of the bone marrow reserve pool that expresses CD11b (integrin alpha-M) and high levels of CD16 (low affinity immunoglobulin gamma Fc region receptor III) on its cell surface.",
+   "seed_pmids": [
+    "32719519",
+    "11138622",
+    "15514007"
+   ],
+   "cell": "CL:0011114",
+   "objects": {
+    "integrin alpha-M (CD11b)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001012"
+    }
+   }
+  },
+  {
+   "id": "CL_0019015-marker",
+   "kind": "cell",
+   "agent": "lung parenchyma resident eosinophil",
+   "effect": "marker",
+   "targets": [
+    "L-selectin",
+    "SIGLEC8"
+   ],
+   "need": 1,
+   "meaning": "An eosinophil with a ring-shaped nucleus that is resident in the lung parenchyma. In mouse, lung parenchyma resident eosinophils are IL-5-independent Siglec-F(intermediate) CD62L+ CD101(low). In human, they are Siglec-8+ CD62L+ IL-3R(low). Also called: lung-resident eosinophil; rEos.",
+   "seed_pmids": [
+    "27548519"
+   ],
+   "cell": "CL:0019015",
+   "objects": {
+    "L-selectin": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001318"
+    },
+    "SIGLEC8": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:10877"
+    }
+   }
+  },
+  {
+   "id": "CL_4033045-marker",
+   "kind": "cell",
+   "agent": "lung migratory dendritic cell",
+   "effect": "marker",
+   "targets": [
+    "C-C chemokine receptor type 7 (CD197)"
+   ],
+   "need": 1,
+   "meaning": "A dendritic cell that captures antigens in a lung and migrates to a lymph node or to the spleen to activate T cells.",
+   "seed_pmids": [
+    "34516781"
+   ],
+   "cell": "CL:4033045",
+   "objects": {
+    "C-C chemokine receptor type 7 (CD197)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001203"
+    }
+   }
+  },
+  {
+   "id": "CL_1000699-marker",
+   "kind": "cell",
+   "agent": "kidney resident dendritic cell",
+   "effect": "marker",
+   "targets": [
+    "CX3C chemokine receptor 1"
+   ],
+   "need": 1,
+   "meaning": "A resident-dendritic cell that is part of a kidney.",
+   "seed_pmids": [
+    "25266210"
+   ],
+   "cell": "CL:1000699",
+   "objects": {
+    "CX3C chemokine receptor 1": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001206"
+    }
+   }
+  },
+  {
+   "id": "CL_2000054-marker",
+   "kind": "cell",
+   "agent": "hepatic pit cell",
+   "effect": "marker",
+   "targets": [
+    "granzyme B",
+    "T-cell surface glycoprotein CD8 alpha chain (CD8a)"
+   ],
+   "need": 1,
+   "meaning": "A large, granular, liver specific natural killer cell that adheres to the endothelial cells of the hepatic sinusoid.",
+   "seed_pmids": [
+    "9408963"
+   ],
+   "cell": "CL:2000054",
+   "objects": {
+    "granzyme B": {
+     "rel": "RO:0002292",
+     "curie": "PR:000003499"
+    },
+    "T-cell surface glycoprotein CD8 alpha chain (CD8a)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001084"
+    }
+   }
+  },
+  {
+   "id": "CL_4042006-marker",
+   "kind": "cell",
+   "agent": "dural macrophage",
+   "effect": "marker",
+   "targets": [
+    "macrophage mannose receptor 1 (CD206)"
+   ],
+   "need": 1,
+   "meaning": "A border associated macrophage which is part of a dura matter. This macrophage phagocytoses intruding pathogens and foreign molecules detected in the bloodstream or in the cerebrospinal fluid. This cell has an amoeboid body with dynamic protrusions in homeostasis.",
+   "seed_pmids": [
+    "31061494",
+    "29731353"
+   ],
+   "cell": "CL:4042006",
+   "objects": {
+    "macrophage mannose receptor 1 (CD206)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000002972"
+    }
+   }
+  },
+  {
+   "id": "CL_4082001-marker",
+   "kind": "cell",
+   "agent": "pancreatic islet macrophage",
+   "effect": "marker",
+   "targets": [
+    "integrin alpha-X (CD11c)"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage that is located on the pancreatic islet.",
+   "seed_pmids": [
+    "31836875",
+    "6377311"
+   ],
+   "cell": "CL:4082001",
+   "objects": {
+    "integrin alpha-X (CD11c)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001013"
+    }
+   }
+  },
+  {
+   "id": "CL_0002150-marker",
+   "kind": "cell",
+   "agent": "epithelioid macrophage",
+   "effect": "marker",
+   "targets": [
+    "cadherin-1 (CD324)"
+   ],
+   "need": 1,
+   "meaning": "Epithelioid macrophage is an activated macrophage that resembles an epithelial cell with finely granular, pale eosinophilic cytoplasm and central, ovoid nucleus (oval or elongate). This cell type is able to merge into one another to form aggregates. The presence of such aggregates may characterize some pathologic conditions, mainly granulomatous inflammation. Also called: epithelioid histocyte; epitheloid macrophage.",
+   "seed_pmids": [
+    "35320930",
+    "39717773",
+    "12673090"
+   ],
+   "cell": "CL:0002150",
+   "objects": {
+    "cadherin-1 (CD324)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001447"
+    }
+   }
+  },
+  {
+   "id": "CL_0002060-marker",
+   "kind": "cell",
+   "agent": "melanophage",
+   "effect": "marker",
+   "targets": [
+    "macrosialin (CD68)"
+   ],
+   "need": 1,
+   "meaning": "A melanin-containing macrophage that obtains the pigment by phagocytosis of melanosomes.",
+   "seed_pmids": [
+    "28229253",
+    "20479296",
+    "2943821"
+   ],
+   "cell": "CL:0002060",
+   "objects": {
+    "macrosialin (CD68)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000002064"
+    }
+   }
+  },
+  {
+   "id": "CL_0000864-marker",
+   "kind": "cell",
+   "agent": "tissue-resident macrophage",
+   "effect": "marker",
+   "targets": [
+    "TIMD4"
+   ],
+   "need": 1,
+   "meaning": "A macrophage constitutively resident in a particular tissue under non-inflammatory conditions, and capable of phagocytosing a variety of extracellular particulate material, including immune complexes, microorganisms, and dead cells. Also called: fixed macrophage; resting histiocyte.",
+   "seed_pmids": [
+    "29286292",
+    "26813785",
+    "19770654"
+   ],
+   "cell": "CL:0000864",
+   "objects": {
+    "TIMD4": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:25132"
+    }
+   }
+  },
+  {
+   "id": "CL_0000975-marker",
+   "kind": "cell",
+   "agent": "short lived plasma cell",
+   "effect": "marker",
+   "targets": [
+    "MKI67"
+   ],
+   "need": 1,
+   "meaning": "A fully differentiated plasma cell that lives for months.",
+   "seed_pmids": [
+    "31024553",
+    "29556239",
+    "16014527"
+   ],
+   "cell": "CL:0000975",
+   "objects": {
+    "MKI67": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7107"
+    }
+   }
+  },
+  {
+   "id": "CL_0009044-marker",
+   "kind": "cell",
+   "agent": "lymphocyte of small intestine lamina propria",
+   "effect": "marker",
+   "targets": [
+    "integrin beta-7",
+    "CCR9"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte that resides in the lamina propria of the small intestine. Lamina propria leukocytes and intraepithelial lymphocytes are the effector compartments of the gut mucosal immune system. Lymphocytes circulate through gut associated lymphoid tissues until recruitment by intestinal antigens. They are involved in the gut immune response. Also called: gastrointestinal tract (lamina propria) lymphocyte of small intestine; lamina propria lymphocyte of small intestine; small intestine lamina propria lymphocyte.",
+   "seed_pmids": [
+    "10544196",
+    "26551552"
+   ],
+   "cell": "CL:0009044",
+   "objects": {
+    "integrin beta-7": {
+     "rel": "RO:0002292",
+     "curie": "PR:000009143"
+    },
+    "CCR9": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1610"
+    }
+   }
   }
  ]
 }
