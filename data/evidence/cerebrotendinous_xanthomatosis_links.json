@@ -1,0 +1,975 @@
+{
+ "_about": "The 65 DisMech links of cerebrotendinous xanthomatosis (BioLean/Lib/Diseases/CerebrotendinousXanthomatosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "cerebrotendinous xanthomatosis",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.CerebrotendinousXanthomatosis"
+  ],
+  "namespace": "BioLean.Diseases.CerebrotendinousXanthomatosis"
+ },
+ "links": [
+  {
+   "id": "cyp27a1Sterol27HydroxylaseDeficiency__chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis",
+   "agent": "CYP27A1 sterol 27-hydroxylase deficiency",
+   "effect": "raises",
+   "target": "Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis",
+   "meaning": "In cerebrotendinous xanthomatosis, cyp27a1 sterol 27-hydroxylase deficiency leads to chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "4031069"
+   ],
+   "lean": {
+    "name": "st_cyp27a1Sterol27HydroxylaseDeficiency_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis",
+    "text": "cyp27a1 sterol 27-hydroxylase deficiency raises chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis",
+    "claim": ".effect s_cyp27a1Sterol27HydroxylaseDeficiency .pos (.phenotype s_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cyp27a1Sterol27HydroxylaseDeficiency__abnormalEnzymeCoenzymeActivity",
+   "agent": "CYP27A1 sterol 27-hydroxylase deficiency",
+   "effect": "raises",
+   "target": "Abnormal enzyme/coenzyme activity",
+   "meaning": "CYP27A1 mutations reduce sterol 27-hydroxylase activity. The quote must name reduced or absent sterol 27-hydroxylase (CYP27A1) enzyme activity itself and say that CYP27A1 mutations or deficiency causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "4031069"
+   ],
+   "lean": {
+    "name": "st_cyp27a1Sterol27HydroxylaseDeficiency_abnormalEnzymeCoenzymeActivity",
+    "text": "cyp27a1 sterol 27-hydroxylase deficiency raises abnormal circulating enzyme concentration or activity",
+    "claim": ".effect s_cyp27a1Sterol27HydroxylaseDeficiency .pos (.phenotype p_abnormalEnzymeCoenzymeActivity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis__cholestanolAndBileAlcoholAccumulation",
+   "agent": "Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis",
+   "effect": "raises",
+   "target": "Cholestanol and bile alcohol accumulation",
+   "meaning": "In cerebrotendinous xanthomatosis, chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis leads to cholestanol and bile alcohol accumulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20494109"
+   ],
+   "lean": {
+    "name": "st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_cholestanolAndBileAlcoholAccumulation",
+    "text": "chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis raises cholestanol and bile alcohol accumulation",
+    "claim": ".effect s_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis .pos (.phenotype s_cholestanolAndBileAlcoholAccumulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis__chenodeoxycholicAcid",
+   "agent": "Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis",
+   "effect": "lowers",
+   "target": "Chenodeoxycholic acid",
+   "meaning": "In cerebrotendinous xanthomatosis, chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis lowers chenodeoxycholic acid. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_chenodeoxycholicAcid",
+    "text": "chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis lowers chenodeoxycholic acid",
+    "claim": ".effect s_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis .neg (.amount o_chenodeoxycholicAcid)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis__prolongedNeonatalJaundice",
+   "agent": "Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis",
+   "effect": "raises",
+   "target": "Prolonged neonatal jaundice",
+   "meaning": "Bile acid synthesis defects with low chenodeoxycholic acid give neonatal cholestasis. The quote must name prolonged neonatal jaundice (or neonatal cholestasis) itself and say that low chenodeoxycholic acid, a bile acid synthesis defect or accumulating bile acid precursors causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_prolongedNeonatalJaundice",
+    "text": "chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis raises prolonged neonatal jaundice",
+    "claim": ".effect s_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis .pos (.phenotype p_prolongedNeonatalJaundice)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cholestanolAndBileAlcoholAccumulation__plasmaAndTissueCholestanol",
+   "agent": "Cholestanol and bile alcohol accumulation",
+   "effect": "raises",
+   "target": "Plasma and tissue cholestanol",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to plasma and tissue cholestanol. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_cholestanolAndBileAlcoholAccumulation_plasmaAndTissueCholestanol",
+    "text": "cholestanol and bile alcohol accumulation raises (5alpha)-cholestan-3beta-ol",
+    "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.amount o_plasmaAndTissueCholestanol)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cholestanolAndBileAlcoholAccumulation__bileAlcoholsAndGlyconjugates",
+   "agent": "Cholestanol and bile alcohol accumulation",
+   "effect": "raises",
+   "target": "Bile alcohols and glyconjugates",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to bile alcohols and glyconjugates. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_cholestanolAndBileAlcoholAccumulation_bileAlcoholsAndGlyconjugates",
+    "text": "cholestanol and bile alcohol accumulation raises bile alcohol",
+    "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.amount o_bileAlcoholsAndGlyconjugates)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cholestanolAndBileAlcoholAccumulation__sterolDepositionInTendons",
+   "agent": "Cholestanol and bile alcohol accumulation",
+   "effect": "raises",
+   "target": "Sterol deposition in tendons",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to sterol deposition in tendons. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "23759795"
+   ],
+   "lean": {
+    "name": "st_cholestanolAndBileAlcoholAccumulation_sterolDepositionInTendons",
+    "text": "cholestanol and bile alcohol accumulation raises sterol deposition in tendons",
+    "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.process s_sterolDepositionInTendons)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cholestanolAndBileAlcoholAccumulation__cnsSterolDepositionAndWhiteMatterInjury",
+   "agent": "Cholestanol and bile alcohol accumulation",
+   "effect": "raises",
+   "target": "CNS sterol deposition and white-matter injury",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to cns sterol deposition and white-matter injury. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "23759795"
+   ],
+   "lean": {
+    "name": "st_cholestanolAndBileAlcoholAccumulation_cnsSterolDepositionAndWhiteMatterInjury",
+    "text": "cholestanol and bile alcohol accumulation raises cns sterol deposition and white-matter injury",
+    "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype s_cnsSterolDepositionAndWhiteMatterInjury)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cholestanolAndBileAlcoholAccumulation__peripheralNerveInvolvement",
+   "agent": "Cholestanol and bile alcohol accumulation",
+   "effect": "raises",
+   "target": "Peripheral nerve involvement",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to peripheral nerve involvement. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "33313117"
+   ],
+   "lean": {
+    "name": "st_cholestanolAndBileAlcoholAccumulation_peripheralNerveInvolvement",
+    "text": "cholestanol and bile alcohol accumulation lowers transmission of nerve impulse",
+    "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .neg (.process s_peripheralNerveInvolvement)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cholestanolAndBileAlcoholAccumulation__ocularCholestanolDepositionAndCataractogenesis",
+   "agent": "Cholestanol and bile alcohol accumulation",
+   "effect": "raises",
+   "target": "Ocular cholestanol deposition and cataractogenesis",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to ocular cholestanol deposition and cataractogenesis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cholestanolAndBileAlcoholAccumulation_ocularCholestanolDepositionAndCataractogenesis",
+    "text": "cholestanol and bile alcohol accumulation raises ocular cholestanol deposition and cataractogenesis",
+    "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.amount s_ocularCholestanolDepositionAndCataractogenesis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cholestanolAndBileAlcoholAccumulation__skeletalBoneDensityAndAppendicularInvolvement",
+   "agent": "Cholestanol and bile alcohol accumulation",
+   "effect": "raises",
+   "target": "Skeletal, bone-density, and appendicular involvement",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to skeletal, bone-density, and appendicular involvement. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_cholestanolAndBileAlcoholAccumulation_skeletalBoneDensityAndAppendicularInvolvement",
+    "text": "cholestanol and bile alcohol accumulation raises skeletal, bone-density, and appendicular involvement",
+    "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype s_skeletalBoneDensityAndAppendicularInvolvement)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cholestanolAndBileAlcoholAccumulation__chronicDiarrhea",
+   "agent": "Cholestanol and bile alcohol accumulation",
+   "effect": "raises",
+   "target": "Chronic diarrhea",
+   "meaning": "Low bile acids and excess bile alcohols give chronic diarrhoea from infancy. The quote must name chronic diarrhoea itself and say that low chenodeoxycholic acid, bile acid deficiency or excess bile alcohols causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_cholestanolAndBileAlcoholAccumulation_chronicDiarrhea",
+    "text": "cholestanol and bile alcohol accumulation raises chronic diarrhea",
+    "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_chronicDiarrhea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sterolDepositionInTendons__tendonXanthomatosis",
+   "agent": "Sterol deposition in tendons",
+   "effect": "raises",
+   "target": "Tendon xanthomatosis",
+   "meaning": "Cholestanol and cholesterol deposit in tendons as xanthomas. The quote must name tendon xanthomas itself and say that cholestanol or cholesterol (sterol) deposition in tendons causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_sterolDepositionInTendons_tendonXanthomatosis",
+    "text": "sterol deposition in tendons raises tendon xanthomatosis",
+    "claim": ".effect s_sterolDepositionInTendons .pos (.phenotype p_tendonXanthomatosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sterolDepositionInTendons__abnormalityOfTheAchillesTendon",
+   "agent": "Sterol deposition in tendons",
+   "effect": "raises",
+   "target": "Abnormality of the Achilles tendon",
+   "meaning": "Sterol deposits enlarge the Achilles tendon. The quote must name Achilles tendon xanthoma or thickening itself and say that cholestanol or cholesterol (sterol) deposition causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_sterolDepositionInTendons_abnormalityOfTheAchillesTendon",
+    "text": "sterol deposition in tendons raises abnormal achilles tendon morphology",
+    "claim": ".effect s_sterolDepositionInTendons .pos (.phenotype p_abnormalityOfTheAchillesTendon)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalBoneDensityAndAppendicularInvolvement__osteoporosis",
+   "agent": "Skeletal, bone-density, and appendicular involvement",
+   "effect": "raises",
+   "target": "Osteoporosis",
+   "meaning": "Bile acid deficiency and sterol accumulation lower bone mass. The quote must name osteoporosis (or osteopenia, low bone mineral density, fractures) itself and say that low bile acids, reduced vitamin D absorption or metabolism, or cholestanol accumulation causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalBoneDensityAndAppendicularInvolvement_osteoporosis",
+    "text": "skeletal, bone-density, and appendicular involvement raises osteoporosis",
+    "claim": ".effect s_skeletalBoneDensityAndAppendicularInvolvement .pos (.phenotype p_osteoporosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalBoneDensityAndAppendicularInvolvement__abnormalFingerMorphology",
+   "agent": "Skeletal, bone-density, and appendicular involvement",
+   "effect": "raises",
+   "target": "Abnormal finger morphology",
+   "meaning": "Xanthomas form on the finger and hand tendons. The quote must name xanthomas or deformity of the fingers or hand tendons itself and say that cholestanol or sterol deposition causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalBoneDensityAndAppendicularInvolvement_abnormalFingerMorphology",
+    "text": "skeletal, bone-density, and appendicular involvement raises abnormal finger morphology",
+    "claim": ".effect s_skeletalBoneDensityAndAppendicularInvolvement .pos (.phenotype p_abnormalFingerMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalBoneDensityAndAppendicularInvolvement__abnormalTibiaMorphology",
+   "agent": "Skeletal, bone-density, and appendicular involvement",
+   "effect": "raises",
+   "target": "Abnormal tibia morphology",
+   "meaning": "Sterol deposits form over the tibia (tibial tuberosity xanthomas). The quote must name a tibial xanthoma or abnormal tibia itself and say that cholestanol or sterol deposition causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalBoneDensityAndAppendicularInvolvement_abnormalTibiaMorphology",
+    "text": "skeletal, bone-density, and appendicular involvement raises abnormal tibia morphology",
+    "claim": ".effect s_skeletalBoneDensityAndAppendicularInvolvement .pos (.phenotype p_abnormalTibiaMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalBoneDensityAndAppendicularInvolvement__abnormalityOfThePlantarSkinOfFoot",
+   "agent": "Skeletal, bone-density, and appendicular involvement",
+   "effect": "raises",
+   "target": "Abnormality of the plantar skin of foot",
+   "meaning": "Sterol deposits form under the foot. The quote must name plantar xanthomas or an abnormality of the sole of the foot itself and say that cholestanol or sterol deposition causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalBoneDensityAndAppendicularInvolvement_abnormalityOfThePlantarSkinOfFoot",
+    "text": "skeletal, bone-density, and appendicular involvement raises abnormality of the plantar skin of foot",
+    "claim": ".effect s_skeletalBoneDensityAndAppendicularInvolvement .pos (.phenotype p_abnormalityOfThePlantarSkinOfFoot)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsSterolDepositionAndWhiteMatterInjury__cerebellarCorticospinalAndBulbarPathwayDysfunction",
+   "agent": "CNS sterol deposition and white-matter injury",
+   "effect": "raises",
+   "target": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to cerebellar, corticospinal, and bulbar pathway dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "33313117"
+   ],
+   "lean": {
+    "name": "st_cnsSterolDepositionAndWhiteMatterInjury_cerebellarCorticospinalAndBulbarPathwayDysfunction",
+    "text": "cns sterol deposition and white-matter injury raises cerebellar, corticospinal, and bulbar pathway dysfunction",
+    "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype s_cerebellarCorticospinalAndBulbarPathwayDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsSterolDepositionAndWhiteMatterInjury__extrapyramidalAndNeuropsychiatricInvolvement",
+   "agent": "CNS sterol deposition and white-matter injury",
+   "effect": "raises",
+   "target": "Extrapyramidal and neuropsychiatric involvement",
+   "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to extrapyramidal and neuropsychiatric involvement. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_cnsSterolDepositionAndWhiteMatterInjury_extrapyramidalAndNeuropsychiatricInvolvement",
+    "text": "cns sterol deposition and white-matter injury raises extrapyramidal and neuropsychiatric involvement",
+    "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype s_extrapyramidalAndNeuropsychiatricInvolvement)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsSterolDepositionAndWhiteMatterInjury__ctxNeuronalAxonopathy",
+   "agent": "CNS sterol deposition and white-matter injury",
+   "effect": "raises",
+   "target": "CTX neuronal axonopathy",
+   "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to ctx neuronal axonopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cnsSterolDepositionAndWhiteMatterInjury_ctxNeuronalAxonopathy",
+    "text": "cns sterol deposition and white-matter injury raises ctx neuronal axonopathy",
+    "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype s_ctxNeuronalAxonopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsSterolDepositionAndWhiteMatterInjury__cognitiveImpairment",
+   "agent": "CNS sterol deposition and white-matter injury",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "meaning": "Cholestanol in the brain damages white matter and cognition. The quote must name cognitive impairment (cognitive decline, dementia) itself and say that cholestanol or sterol deposition in the brain, or white matter injury (leukoencephalopathy, demyelination) in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_cnsSterolDepositionAndWhiteMatterInjury_cognitiveImpairment",
+    "text": "cns sterol deposition and white-matter injury raises cognitive impairment",
+    "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsSterolDepositionAndWhiteMatterInjury__ataxia",
+   "agent": "CNS sterol deposition and white-matter injury",
+   "effect": "raises",
+   "target": "Ataxia",
+   "meaning": "Cholestanol deposition and white matter injury give ataxia. The quote must name ataxia (cerebellar ataxia) itself and say that cholestanol or sterol deposition in the brain, or white matter injury (leukoencephalopathy, demyelination) in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "33313117"
+   ],
+   "lean": {
+    "name": "st_cnsSterolDepositionAndWhiteMatterInjury_ataxia",
+    "text": "cns sterol deposition and white-matter injury raises ataxia",
+    "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_ataxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsSterolDepositionAndWhiteMatterInjury__spasticity",
+   "agent": "CNS sterol deposition and white-matter injury",
+   "effect": "raises",
+   "target": "Spasticity",
+   "meaning": "Cholestanol deposition and white matter injury give spasticity. The quote must name spasticity (spastic paraparesis) itself and say that cholestanol or sterol deposition in the brain, or white matter injury (leukoencephalopathy, demyelination) in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_cnsSterolDepositionAndWhiteMatterInjury_spasticity",
+    "text": "cns sterol deposition and white-matter injury raises spasticity",
+    "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_spasticity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsSterolDepositionAndWhiteMatterInjury__seizure",
+   "agent": "CNS sterol deposition and white-matter injury",
+   "effect": "raises",
+   "target": "Seizure",
+   "meaning": "Brain sterol deposition gives seizures. The quote must name seizures (epilepsy) itself and say that cholestanol or sterol deposition in the brain, or white matter injury (leukoencephalopathy, demyelination) in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_cnsSterolDepositionAndWhiteMatterInjury_seizure",
+    "text": "cns sterol deposition and white-matter injury raises seizure",
+    "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_seizure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsSterolDepositionAndWhiteMatterInjury__hyperintensityOfCerebralWhiteMatterOnMRI",
+   "agent": "CNS sterol deposition and white-matter injury",
+   "effect": "raises",
+   "target": "Hyperintensity of cerebral white matter on MRI",
+   "meaning": "Sterol deposition and demyelination show as white matter hyperintensity. The quote must name white matter (or dentate nucleus) hyperintensity on MRI itself and say that cholestanol or sterol deposition in the brain, or white matter injury (leukoencephalopathy, demyelination) in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "33313117"
+   ],
+   "lean": {
+    "name": "st_cnsSterolDepositionAndWhiteMatterInjury_hyperintensityOfCerebralWhiteMatterOnMRI",
+    "text": "cns sterol deposition and white-matter injury raises hyperintensity of cerebral white matter on mri",
+    "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_hyperintensityOfCerebralWhiteMatterOnMRI)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsSterolDepositionAndWhiteMatterInjury__abnormalAuditoryEvokedPotentials",
+   "agent": "CNS sterol deposition and white-matter injury",
+   "effect": "raises",
+   "target": "Abnormal auditory evoked potentials",
+   "meaning": "Brainstem white matter injury slows auditory evoked responses. The quote must name abnormal brainstem auditory evoked potentials itself and say that cholestanol or sterol deposition in the brain, or white matter injury (leukoencephalopathy, demyelination) in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cnsSterolDepositionAndWhiteMatterInjury_abnormalAuditoryEvokedPotentials",
+    "text": "cns sterol deposition and white-matter injury raises abnormal auditory evoked potentials",
+    "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_abnormalAuditoryEvokedPotentials)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsSterolDepositionAndWhiteMatterInjury__abnormalityOfSomatosensoryEvokedPotentials",
+   "agent": "CNS sterol deposition and white-matter injury",
+   "effect": "raises",
+   "target": "Abnormality of somatosensory evoked potentials",
+   "meaning": "Central white matter injury slows somatosensory evoked responses. The quote must name abnormal somatosensory evoked potentials itself and say that cholestanol or sterol deposition in the brain, or white matter injury (leukoencephalopathy, demyelination) in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cnsSterolDepositionAndWhiteMatterInjury_abnormalityOfSomatosensoryEvokedPotentials",
+    "text": "cns sterol deposition and white-matter injury raises abnormality of somatosensory evoked potentials",
+    "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_abnormalityOfSomatosensoryEvokedPotentials)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ocularCholestanolDepositionAndCataractogenesis__juvenileCataract",
+   "agent": "Ocular cholestanol deposition and cataractogenesis",
+   "effect": "raises",
+   "target": "Juvenile cataract",
+   "meaning": "Cholestanol deposited in the lens gives early cataract. The quote must name juvenile or early-onset cataract itself and say that cholestanol or sterol deposition in the eye or lens, or optic nerve involvement, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_ocularCholestanolDepositionAndCataractogenesis_juvenileCataract",
+    "text": "ocular cholestanol deposition and cataractogenesis raises juvenile cataract",
+    "claim": ".effect s_ocularCholestanolDepositionAndCataractogenesis .pos (.phenotype p_juvenileCataract)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ocularCholestanolDepositionAndCataractogenesis__visualImpairment",
+   "agent": "Ocular cholestanol deposition and cataractogenesis",
+   "effect": "raises",
+   "target": "Visual impairment",
+   "meaning": "Cataract and optic nerve involvement impair vision. The quote must name visual impairment (reduced visual acuity) itself and say that cholestanol or sterol deposition in the eye or lens, or optic nerve involvement, in CTX, or cataract causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_ocularCholestanolDepositionAndCataractogenesis_visualImpairment",
+    "text": "ocular cholestanol deposition and cataractogenesis raises visual impairment",
+    "claim": ".effect s_ocularCholestanolDepositionAndCataractogenesis .pos (.phenotype p_visualImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ocularCholestanolDepositionAndCataractogenesis__opticNeuropathy",
+   "agent": "Ocular cholestanol deposition and cataractogenesis",
+   "effect": "raises",
+   "target": "Optic neuropathy",
+   "meaning": "Sterol deposition reaches the optic nerve. The quote must name optic neuropathy itself and say that cholestanol or sterol deposition in the eye or lens, or optic nerve involvement, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_ocularCholestanolDepositionAndCataractogenesis_opticNeuropathy",
+    "text": "ocular cholestanol deposition and cataractogenesis raises optic neuropathy",
+    "claim": ".effect s_ocularCholestanolDepositionAndCataractogenesis .pos (.phenotype p_opticNeuropathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ocularCholestanolDepositionAndCataractogenesis__opticDiscPallor",
+   "agent": "Ocular cholestanol deposition and cataractogenesis",
+   "effect": "raises",
+   "target": "Optic disc pallor",
+   "meaning": "Optic nerve damage shows as a pale disc. The quote must name optic disc pallor (or optic atrophy) itself and say that cholestanol or sterol deposition in the eye or lens, or optic nerve involvement, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_ocularCholestanolDepositionAndCataractogenesis_opticDiscPallor",
+    "text": "ocular cholestanol deposition and cataractogenesis raises optic disc pallor",
+    "claim": ".effect s_ocularCholestanolDepositionAndCataractogenesis .pos (.phenotype p_opticDiscPallor)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ocularCholestanolDepositionAndCataractogenesis__abnormalityOfVisualEvokedPotentials",
+   "agent": "Ocular cholestanol deposition and cataractogenesis",
+   "effect": "raises",
+   "target": "Abnormality of visual evoked potentials",
+   "meaning": "Optic pathway damage slows visual evoked responses. The quote must name abnormal visual evoked potentials itself and say that cholestanol or sterol deposition in the eye or lens, or optic nerve involvement, in CTX, or white matter injury of the visual pathways causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_ocularCholestanolDepositionAndCataractogenesis_abnormalityOfVisualEvokedPotentials",
+    "text": "ocular cholestanol deposition and cataractogenesis raises abnormality of visual evoked potentials",
+    "claim": ".effect s_ocularCholestanolDepositionAndCataractogenesis .pos (.phenotype p_abnormalityOfVisualEvokedPotentials)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ocularCholestanolDepositionAndCataractogenesis__abnormalRetinalVascularMorphology",
+   "agent": "Ocular cholestanol deposition and cataractogenesis",
+   "effect": "raises",
+   "target": "Abnormal retinal vascular morphology",
+   "meaning": "Retinal vessels change in CTX (sclerosis, cholesterol-like deposits). The quote must name abnormal retinal vessels (retinal vessel sclerosis, cholesterol-like deposits along vessels) itself and say that cholestanol or sterol deposition in the eye or lens, or optic nerve involvement, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_ocularCholestanolDepositionAndCataractogenesis_abnormalRetinalVascularMorphology",
+    "text": "ocular cholestanol deposition and cataractogenesis raises abnormal retinal vascular morphology",
+    "claim": ".effect s_ocularCholestanolDepositionAndCataractogenesis .pos (.phenotype p_abnormalRetinalVascularMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__ataxia",
+   "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "effect": "raises",
+   "target": "Ataxia",
+   "meaning": "Cerebellar and dentate damage gives ataxia. The quote must name ataxia (cerebellar ataxia) itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "33313117"
+   ],
+   "lean": {
+    "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_ataxia",
+    "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises ataxia",
+    "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_ataxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__nystagmus",
+   "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "effect": "raises",
+   "target": "Nystagmus",
+   "meaning": "Cerebellar and brainstem damage gives nystagmus. The quote must name nystagmus itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_nystagmus",
+    "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises nystagmus",
+    "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_nystagmus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__gaitDisturbance",
+   "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "effect": "raises",
+   "target": "Gait disturbance",
+   "meaning": "Cerebellar and pyramidal damage disturbs gait. The quote must name gait disturbance (gait difficulty, unsteady or spastic gait) itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_gaitDisturbance",
+    "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises gait disturbance",
+    "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_gaitDisturbance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__dysarthria",
+   "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "effect": "raises",
+   "target": "Dysarthria",
+   "meaning": "Cerebellar and bulbar damage gives slurred speech. The quote must name dysarthria itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_dysarthria",
+    "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises dysarthria",
+    "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_dysarthria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__spasticity",
+   "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "effect": "raises",
+   "target": "Spasticity",
+   "meaning": "Corticospinal tract damage gives spasticity. The quote must name spasticity (spastic paraparesis) itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_spasticity",
+    "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises spasticity",
+    "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_spasticity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__hyperreflexia",
+   "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "effect": "raises",
+   "target": "Hyperreflexia",
+   "meaning": "Corticospinal tract damage raises tendon reflexes. The quote must name hyperreflexia (brisk reflexes) itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_hyperreflexia",
+    "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises hyperreflexia",
+    "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_hyperreflexia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__abnormalPyramidalSign",
+   "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "effect": "raises",
+   "target": "Abnormal pyramidal sign",
+   "meaning": "Corticospinal tract damage gives pyramidal signs. The quote must name pyramidal signs itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_abnormalPyramidalSign",
+    "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises abnormal pyramidal sign",
+    "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_abnormalPyramidalSign)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__babinskiSign",
+   "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "effect": "raises",
+   "target": "Babinski sign",
+   "meaning": "Corticospinal tract damage gives an extensor plantar response. The quote must name a Babinski sign (extensor plantar response) itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_babinskiSign",
+    "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises babinski sign",
+    "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_babinskiSign)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__paraparesis",
+   "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "effect": "raises",
+   "target": "Paraparesis",
+   "meaning": "Corticospinal tract damage weakens the legs. The quote must name paraparesis (spastic paraparesis, leg weakness) itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_paraparesis",
+    "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises paraparesis",
+    "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_paraparesis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__abnormalCerebellumMorphology",
+   "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "effect": "raises",
+   "target": "Abnormal cerebellum morphology",
+   "meaning": "Sterol deposition damages the cerebellum, seen on imaging. The quote must name abnormal cerebellum (cerebellar lesions, atrophy or hyperintensity) itself and say that cholestanol or sterol deposition in the brain, or white matter injury (leukoencephalopathy, demyelination) in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_abnormalCerebellumMorphology",
+    "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises abnormal cerebellum morphology",
+    "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_abnormalCerebellumMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__abnormalityOfTheDentateNucleus",
+   "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "effect": "raises",
+   "target": "Abnormality of the dentate nucleus",
+   "meaning": "Sterol deposition targets the dentate nuclei. The quote must name dentate nucleus lesions or hyperintensity itself and say that cholestanol or sterol deposition in the brain, or white matter injury (leukoencephalopathy, demyelination) in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_abnormalityOfTheDentateNucleus",
+    "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises abnormal dentate nucleus morphology",
+    "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_abnormalityOfTheDentateNucleus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__abnormalCerebellarPeduncleMorphology",
+   "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "effect": "raises",
+   "target": "Abnormal cerebellar peduncle morphology",
+   "meaning": "Sterol deposition reaches the cerebellar peduncles. The quote must name cerebellar peduncle lesions or hyperintensity itself and say that cholestanol or sterol deposition in the brain, or white matter injury (leukoencephalopathy, demyelination) in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_abnormalCerebellarPeduncleMorphology",
+    "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises abnormal cerebellar peduncle morphology",
+    "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_abnormalCerebellarPeduncleMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__abnormalMotorEvokedPotentials",
+   "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+   "effect": "raises",
+   "target": "Abnormal motor evoked potentials",
+   "meaning": "Corticospinal tract damage slows motor evoked responses. The quote must name abnormal motor evoked potentials (prolonged central motor conduction) itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_abnormalMotorEvokedPotentials",
+    "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises abnormal motor evoked potentials",
+    "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_abnormalMotorEvokedPotentials)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrapyramidalAndNeuropsychiatricInvolvement__dystonia",
+   "agent": "Extrapyramidal and neuropsychiatric involvement",
+   "effect": "raises",
+   "target": "Dystonia",
+   "meaning": "Basal ganglia involvement gives dystonia. The quote must name dystonia itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_dystonia",
+    "text": "extrapyramidal and neuropsychiatric involvement raises dystonia",
+    "claim": ".effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_dystonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrapyramidalAndNeuropsychiatricInvolvement__parkinsonism",
+   "agent": "Extrapyramidal and neuropsychiatric involvement",
+   "effect": "raises",
+   "target": "Parkinsonism",
+   "meaning": "Basal ganglia and nigrostriatal involvement gives parkinsonism. The quote must name parkinsonism itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_parkinsonism",
+    "text": "extrapyramidal and neuropsychiatric involvement raises parkinsonism",
+    "claim": ".effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_parkinsonism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrapyramidalAndNeuropsychiatricInvolvement__abnormalityOfExtrapyramidalMotorFunction",
+   "agent": "Extrapyramidal and neuropsychiatric involvement",
+   "effect": "raises",
+   "target": "Abnormality of extrapyramidal motor function",
+   "meaning": "Basal ganglia involvement gives extrapyramidal signs. The quote must name extrapyramidal signs or movement disorder itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_abnormalityOfExtrapyramidalMotorFunction",
+    "text": "extrapyramidal and neuropsychiatric involvement raises abnormality of extrapyramidal motor function",
+    "claim": ".effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_abnormalityOfExtrapyramidalMotorFunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrapyramidalAndNeuropsychiatricInvolvement__abnormalGlobusPallidusMorphology",
+   "agent": "Extrapyramidal and neuropsychiatric involvement",
+   "effect": "raises",
+   "target": "Abnormal globus pallidus morphology",
+   "meaning": "Sterol deposition reaches the globus pallidus. The quote must name globus pallidus lesions or abnormality itself and say that cholestanol or sterol deposition in the brain, or white matter injury (leukoencephalopathy, demyelination) in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_abnormalGlobusPallidusMorphology",
+    "text": "extrapyramidal and neuropsychiatric involvement raises abnormal globus pallidus morphology",
+    "claim": ".effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_abnormalGlobusPallidusMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrapyramidalAndNeuropsychiatricInvolvement__orofacialDyskinesia",
+   "agent": "Extrapyramidal and neuropsychiatric involvement",
+   "effect": "raises",
+   "target": "Orofacial dyskinesia",
+   "meaning": "Basal ganglia involvement gives orofacial dyskinesia. The quote must name orofacial dyskinesia itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_orofacialDyskinesia",
+    "text": "extrapyramidal and neuropsychiatric involvement raises orofacial dyskinesia",
+    "claim": ".effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_orofacialDyskinesia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrapyramidalAndNeuropsychiatricInvolvement__atypicalBehavior",
+   "agent": "Extrapyramidal and neuropsychiatric involvement",
+   "effect": "raises",
+   "target": "Atypical behavior",
+   "meaning": "Brain involvement gives behavioural change. The quote must name behavioural or psychiatric problems (behavioural change, aggression, agitation, psychosis) itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_atypicalBehavior",
+    "text": "extrapyramidal and neuropsychiatric involvement raises atypical behavior",
+    "claim": ".effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_atypicalBehavior)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrapyramidalAndNeuropsychiatricInvolvement__depression",
+   "agent": "Extrapyramidal and neuropsychiatric involvement",
+   "effect": "raises",
+   "target": "Depression",
+   "meaning": "Brain involvement gives depression. The quote must name depression itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_depression",
+    "text": "extrapyramidal and neuropsychiatric involvement raises depression",
+    "claim": ".effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_depression)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrapyramidalAndNeuropsychiatricInvolvement__cognitiveImpairment",
+   "agent": "Extrapyramidal and neuropsychiatric involvement",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "meaning": "Brain involvement gives cognitive decline. The quote must name cognitive impairment (cognitive decline, dementia) itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "20301583"
+   ],
+   "lean": {
+    "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_cognitiveImpairment",
+    "text": "extrapyramidal and neuropsychiatric involvement raises cognitive impairment",
+    "claim": ".effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrapyramidalAndNeuropsychiatricInvolvement__intellectualDisability",
+   "agent": "Extrapyramidal and neuropsychiatric involvement",
+   "effect": "raises",
+   "target": "Intellectual disability",
+   "meaning": "Brain involvement from childhood gives intellectual disability. The quote must name intellectual disability (mental retardation, low IQ) itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_intellectualDisability",
+    "text": "extrapyramidal and neuropsychiatric involvement raises intellectual disability",
+    "claim": ".effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_intellectualDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrapyramidalAndNeuropsychiatricInvolvement__neurodevelopmentalDelay",
+   "agent": "Extrapyramidal and neuropsychiatric involvement",
+   "effect": "raises",
+   "target": "Neurodevelopmental delay",
+   "meaning": "Brain involvement in childhood delays development. The quote must name developmental delay (psychomotor delay) itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_neurodevelopmentalDelay",
+    "text": "extrapyramidal and neuropsychiatric involvement raises neurodevelopmental delay",
+    "claim": ".effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_neurodevelopmentalDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrapyramidalAndNeuropsychiatricInvolvement__specificLearningDisability",
+   "agent": "Extrapyramidal and neuropsychiatric involvement",
+   "effect": "raises",
+   "target": "Specific learning disability",
+   "meaning": "Brain involvement in childhood gives learning difficulties. The quote must name learning disability (learning difficulties, poor school performance) itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_specificLearningDisability",
+    "text": "extrapyramidal and neuropsychiatric involvement raises specific learning disability",
+    "claim": ".effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_specificLearningDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrapyramidalAndNeuropsychiatricInvolvement__progressivePsychomotorDeterioration",
+   "agent": "Extrapyramidal and neuropsychiatric involvement",
+   "effect": "raises",
+   "target": "Progressive psychomotor deterioration",
+   "meaning": "Progressive brain involvement gives psychomotor decline. The quote must name progressive psychomotor deterioration (neurological decline, regression) itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_progressivePsychomotorDeterioration",
+    "text": "extrapyramidal and neuropsychiatric involvement raises progressive psychomotor deterioration",
+    "claim": ".effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_progressivePsychomotorDeterioration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralNerveInvolvement__peripheralNeuropathy",
+   "agent": "Peripheral nerve involvement",
+   "effect": "raises",
+   "target": "Peripheral neuropathy",
+   "meaning": "Sterol accumulation damages peripheral nerves. The quote must name peripheral neuropathy (polyneuropathy) itself and say that cholestanol or sterol accumulation in peripheral nerve, or axonal or demyelinating nerve damage in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "33313117"
+   ],
+   "lean": {
+    "name": "st_peripheralNerveInvolvement_peripheralNeuropathy",
+    "text": "transmission of nerve impulse lowers peripheral neuropathy",
+    "claim": ".effect s_peripheralNerveInvolvement .neg (.phenotype p_peripheralNeuropathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralNerveInvolvement__decreasedNerveConductionVelocity",
+   "agent": "Peripheral nerve involvement",
+   "effect": "raises",
+   "target": "Decreased nerve conduction velocity",
+   "meaning": "Demyelinating nerve damage slows conduction. The quote must name decreased nerve conduction velocity (slowed nerve conduction) itself and say that peripheral neuropathy, axonal or demyelinating nerve damage in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_peripheralNerveInvolvement_decreasedNerveConductionVelocity",
+    "text": "transmission of nerve impulse lowers decreased nerve conduction velocity",
+    "claim": ".effect s_peripheralNerveInvolvement .neg (.phenotype p_decreasedNerveConductionVelocity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralNerveInvolvement__distalAmyotrophy",
+   "agent": "Peripheral nerve involvement",
+   "effect": "raises",
+   "target": "Distal amyotrophy",
+   "meaning": "Axonal neuropathy wastes distal muscles. The quote must name distal muscle wasting (distal amyotrophy, atrophy) itself and say that peripheral neuropathy, axonal or demyelinating nerve damage, or slowed nerve conduction in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_peripheralNerveInvolvement_distalAmyotrophy",
+    "text": "transmission of nerve impulse lowers distal amyotrophy",
+    "claim": ".effect s_peripheralNerveInvolvement .neg (.phenotype p_distalAmyotrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralNerveInvolvement__pesCavus",
+   "agent": "Peripheral nerve involvement",
+   "effect": "raises",
+   "target": "Pes cavus",
+   "meaning": "Long-standing neuropathy deforms the foot. The quote must name pes cavus itself and say that peripheral neuropathy, axonal or demyelinating nerve damage, or slowed nerve conduction in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_peripheralNerveInvolvement_pesCavus",
+    "text": "transmission of nerve impulse lowers pes cavus",
+    "claim": ".effect s_peripheralNerveInvolvement .neg (.phenotype p_pesCavus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralNerveInvolvement__gaitDisturbance",
+   "agent": "Peripheral nerve involvement",
+   "effect": "raises",
+   "target": "Gait disturbance",
+   "meaning": "Neuropathy disturbs gait. The quote must name gait disturbance (gait difficulty, steppage gait) itself and say that peripheral neuropathy, axonal or demyelinating nerve damage, or slowed nerve conduction in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_peripheralNerveInvolvement_gaitDisturbance",
+    "text": "transmission of nerve impulse lowers gait disturbance",
+    "claim": ".effect s_peripheralNerveInvolvement .neg (.phenotype p_gaitDisturbance)"
+   },
+   "need": 1
+  }
+ ]
+}

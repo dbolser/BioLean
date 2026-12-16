@@ -132,6 +132,18 @@
         "BioLean.Lib.Diseases.CysticFibrosis"
       ],
       "notes": "G3.12j baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A, and G3.15 did for rett syndrome and cystinosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/cystic_fibrosis_links.json (skeleton_links.py); its symptom-link meanings carry D5 (the quote must name the symptom itself). The symptom, step, gene and treatment searches are the next step."
+    },
+    "phenylketonuria": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.Phenylketonuria"
+      ],
+      "notes": "G3.12u baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12j did for malaria and cystic fibrosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/phenylketonuria_links.json (skeleton_links.py); its symptom-link meanings carry D5 (the quote must name the symptom itself). The symptom, step, gene and treatment searches are the next step."
+    },
+    "cerebrotendinous_xanthomatosis": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.CerebrotendinousXanthomatosis"
+      ],
+      "notes": "G3.12u baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12j did for malaria and cystic fibrosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/cerebrotendinous_xanthomatosis_links.json (skeleton_links.py); its symptom-link meanings carry D5 (the quote must name the symptom itself). The symptom, step, gene and treatment searches are the next step."
     }
   }
 }
