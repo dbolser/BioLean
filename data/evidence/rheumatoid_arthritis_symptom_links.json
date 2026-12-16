@@ -477,9 +477,13 @@
    "seed_pmids": [
     "28723028",
     "27156434",
-    "40787476"
+    "40787476",
+    "40290798",
+    "40755468",
+    "39070924",
+    "37123690"
    ],
-   "query_filter": "PUB_TYPE:review"
+   "query_filter": "OPEN_ACCESS:y"
   },
   {
    "id": "S-neutropenia",
@@ -559,7 +563,11 @@
      "rule": "viaPhenotype",
      "from": "join_bCells_neutropenia"
     }
-   }
+   },
+   "query_filter": "OPEN_ACCESS:y",
+   "seed_pmids": [
+    "39768896"
+   ]
   },
   {
    "id": "S-sinusitis",
@@ -601,7 +609,8 @@
      "rule": "viaPhenotype",
      "from": "join_bCells_neutropenia"
     }
-   }
+   },
+   "query_filter": "OPEN_ACCESS:y"
   },
   {
    "id": "S-recurrentPharyngitis",
@@ -703,8 +712,13 @@
     "entity": "subcutaneousNodule"
    },
    "seed_pmids": [
-    "42005197"
-   ]
+    "42005197",
+    "40290798",
+    "40755468",
+    "39070924",
+    "37123690"
+   ],
+   "query_filter": "OPEN_ACCESS:y"
   },
   {
    "id": "S-jointSwellingCytokines",
@@ -738,7 +752,8 @@
     "text": "B cell and plasma cell responses raises elevated erythrocyte sedimentation rate",
     "claim": ".effect s_bCellAndPlasmaCellResponses .pos (.phenotype elevatedESR)",
     "entity": "elevatedESR"
-   }
+   },
+   "query_filter": "OPEN_ACCESS:y"
   }
  ]
 }
