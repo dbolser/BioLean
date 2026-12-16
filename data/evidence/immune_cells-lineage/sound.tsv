@@ -14,5 +14,7 @@ CL_0000084-isa-02	CL_0000084-isa	32316260	T cells are a type of lymphocyte that 
 CL_0000084-isa-03	CL_0000084-isa	33720948	T cells are a subset of lymphocytes that have a central role in adaptive immune response.	support
 CL_0000084-isa-04	CL_0000084-isa	37685653	T cells are a type of lymphocyte that plays a central role in adaptive immunity.	support
 CL_0000113-isa-01	CL_0000113-isa	26124761	The MPS was conceived in the 1960s by van Furth to encompass a family of phagocytic mononuclear leukocytes regarded as functional variations of monocytes (6).	support
+CL_0000542-isa-01	CL_0000542-isa	36679773	Lymphocytes are mononuclear leukocytes constituting about 20–45% of total leukocytes in human peripheral blood [20].	support
+CL_0000542-isa-02	CL_0000542-isa	36343283	Lymphocytes and monocytes are mononuclear leucocytes that are involved in both innate and adaptive immune response system.	support
 CL_0000785-isa-01	CL_0000785-isa	34206848	In addition to antibody production, mature B cells act as uniquely specialized professional antigen-presenting cells (APC).	support
 CL_0000813-isa-01	CL_0000813-isa	24379987	Based on maturation status, mature T cells are divided into naive cells, effector cells, memory T cells, and exhausted/anergic cells; each subset expresses specific surface molecules, including CCR7, CD45RA, CD70, and CD2714,15.	support

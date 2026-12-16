@@ -140,6 +140,21 @@
    "cost_per_sound_quote_usd": 0.042271
   },
   {
+   "link": "CL_0000542-isa",
+   "statement": "lymphocyte is_a mononuclear leukocyte",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "meets_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.059992,
+   "cost_per_sound_quote_usd": 0.029996
+  },
+  {
    "link": "CL_0000785-isa",
    "statement": "mature B cell is_a professional antigen presenting cell; B cell, CD19-positive",
    "papers_read": null,
@@ -171,10 +186,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.235874,
+ "cost_checker_usd": 0.295866,
  "links_waiting": 0,
- "sound_quotes": 16,
- "cost_total_usd": 0.235874,
- "cost_per_sound_quote_usd": 0.014742,
- "checker_cost_per_sound_quote_usd": 0.014742
+ "sound_quotes": 18,
+ "cost_total_usd": 0.295866,
+ "cost_per_sound_quote_usd": 0.016437,
+ "checker_cost_per_sound_quote_usd": 0.016437
 }
