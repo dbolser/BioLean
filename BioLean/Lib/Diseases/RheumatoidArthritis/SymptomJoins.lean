@@ -32,5 +32,9 @@ def join_synovium_osteolysis : Derivation (.effect s_synovialHyperplasia .pos (.
 def join_destruction_limitedMobility : Derivation (.effect s_cartilageAndBoneDestruction .pos (.phenotype limitationOfJointMobility)) := lit destruction_limitedMobility
 def join_bCells_nodule : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype subcutaneousNodule)) := lit bCells_nodule
 def join_bCells_neutropenia : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype neutropenia)) := lit bCells_neutropenia
+def join_synovium_limitedMobility : Derivation (.effect s_synovialHyperplasia .pos (.phenotype limitationOfJointMobility)) := lit synovium_limitedMobility
+def join_autoimmune_nodule : Derivation (.effect s_autoimmuneResponse .pos (.phenotype subcutaneousNodule)) := lit autoimmune_nodule
+-- cytokines_jointSwelling: no statement, no join.
+def join_bCells_esr : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype elevatedESR)) := lit bCells_esr
 
 end BioLean.Diseases.RheumatoidArthritis

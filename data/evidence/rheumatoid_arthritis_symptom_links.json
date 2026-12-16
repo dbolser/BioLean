@@ -1,5 +1,5 @@
 {
- "_about": "G3.10b: one link per rheumatoid arthritis checklist symptom (HPO term), from the DisMech step that causes it. Hand-written: DisMech's RA file has no step-to-symptom edge (its 32 phenotypes carry free-text notes only, used here as hints) and HPO annotations name no cause. 24 of the 45 counted symptoms have a link; docs/g3-joins.md, 'G3.10b', lists the 21 without one and why. Every join is the statement alone (`lit`): RA's 12 DisMech step-to-step links are unsigned and have no statement yet (G3.10c). G3.10f added a second link for two signs (inflammatory cytokine production raises C-reactive protein; JAK/STAT signalling raises the sedimentation rate), read only reviews (`query_filter`) for the 7 links one paper short, and seeds every one of them with HPO's two RA references.",
+ "_about": "G3.10b: one link per rheumatoid arthritis checklist symptom (HPO term), from the DisMech step that causes it. Hand-written: DisMech's RA file has no step-to-symptom edge (its 32 phenotypes carry free-text notes only, used here as hints) and HPO annotations name no cause. 24 of the 45 counted symptoms have a link; docs/g3-joins.md, 'G3.10b', lists the 21 without one and why. Every join is the statement alone (`lit`): RA's 12 DisMech step-to-step links are unsigned and have no statement yet (G3.10c). G3.10f added a second link for two signs (inflammatory cytokine production raises C-reactive protein; JAK/STAT signalling raises the sedimentation rate), read only reviews (`query_filter`) for the 7 links one paper short, and seeds every one of them with HPO's two RA references. G3.10h added a second step for 4 signs one paper short (synovial hyperplasia limits joint mobility; the autoimmune response forms nodules; cytokines swell joints; plasma cells' immunoglobulins raise the sedimentation rate), and let S-esr read primary papers again (no review filter).",
  "context": "rheumatoid arthritis",
  "lean": {
   "imports": [
@@ -27,7 +27,8 @@
    },
    "seed_pmids": [
     "28723028",
-    "27156434"
+    "27156434",
+    "39396974"
    ],
    "query_filter": "PUB_TYPE:review"
   },
@@ -320,8 +321,7 @@
    "seed_pmids": [
     "28723028",
     "27156434"
-   ],
-   "query_filter": "PUB_TYPE:review"
+   ]
   },
   {
    "id": "S-esrJakStat",
@@ -453,7 +453,8 @@
    },
    "seed_pmids": [
     "28723028",
-    "27156434"
+    "27156434",
+    "18226189"
    ],
    "query_filter": "PUB_TYPE:review"
   },
@@ -475,7 +476,8 @@
    },
    "seed_pmids": [
     "28723028",
-    "27156434"
+    "27156434",
+    "40787476"
    ],
    "query_filter": "PUB_TYPE:review"
   },
@@ -494,6 +496,80 @@
     "text": "B cell and plasma cell responses raises a decreased neutrophil count",
     "claim": ".effect s_bCellAndPlasmaCellResponses .pos (.phenotype neutropenia)",
     "entity": "neutropenia"
+   }
+  },
+  {
+   "id": "S-limitedMobilitySynovium",
+   "checklist": "symptoms",
+   "item_id": "HP:0001376",
+   "item_label": "Limitation of joint mobility",
+   "dismech_step": "6",
+   "agent": "Synovial Hyperplasia",
+   "effect": "raises",
+   "target": "Limitation of joint mobility",
+   "meaning": "Proliferating, inflamed synovium (synovial hyperplasia or pannus, with effusion and pain) restricts joint movement (limited range of motion, loss of joint mobility, functional disability) in rheumatoid arthritis. The quote itself must name synovial hyperplasia (synovial proliferation or hypertrophy, pannus, or thickened inflamed synovium) and the loss of joint movement, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "synovium_limitedMobility",
+    "text": "synovial hyperplasia raises limitation of joint mobility",
+    "claim": ".effect s_synovialHyperplasia .pos (.phenotype limitationOfJointMobility)",
+    "entity": "limitationOfJointMobility"
+   },
+   "seed_pmids": [
+    "42206288"
+   ]
+  },
+  {
+   "id": "S-noduleAutoimmune",
+   "checklist": "symptoms",
+   "item_id": "HP:0001482",
+   "item_label": "Subcutaneous nodule",
+   "dismech_step": "1",
+   "agent": "Autoimmune Response",
+   "effect": "raises",
+   "target": "Subcutaneous nodule",
+   "meaning": "The autoimmune response of rheumatoid arthritis (activated T cells, macrophages and the immune complexes they recruit) forms the granulomas of rheumatoid (subcutaneous) nodules. The quote itself must name the autoimmune or immune response (T cells, macrophages, immune complexes, or autoimmune granulomatous inflammation) and rheumatoid or subcutaneous nodules, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "autoimmune_nodule",
+    "text": "the autoimmune response raises subcutaneous nodules",
+    "claim": ".effect s_autoimmuneResponse .pos (.phenotype subcutaneousNodule)",
+    "entity": "subcutaneousNodule"
+   },
+   "seed_pmids": [
+    "42005197"
+   ]
+  },
+  {
+   "id": "S-jointSwellingCytokines",
+   "checklist": "symptoms",
+   "item_id": "HP:0001386",
+   "item_label": "Joint swelling",
+   "dismech_step": "2",
+   "agent": "Inflammatory Cytokine Production",
+   "effect": "raises",
+   "target": "Joint swelling",
+   "meaning": "Inflammatory cytokines (TNF, IL-1, IL-6) made in the synovium raise vascular permeability, effusion and synovial inflammation, which swell the joints in rheumatoid arthritis. The quote itself must name inflammatory cytokines (TNF, IL-1, IL-6 or pro-inflammatory cytokines as a group) or their production and joint swelling (swollen joints, joint effusion or oedema), and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "cytokines_jointSwelling",
+    "text": "inflammatory cytokine production raises joint swelling",
+    "claim": ".effect s_inflammatoryCytokineProduction .pos (.phenotype p_jointSwelling)",
+    "entity": "p_jointSwelling"
+   }
+  },
+  {
+   "id": "S-esrBCells",
+   "checklist": "symptoms",
+   "item_id": "HP:0003565",
+   "item_label": "Elevated erythrocyte sedimentation rate",
+   "dismech_step": "11",
+   "agent": "B Cell and Plasma Cell Responses",
+   "effect": "raises",
+   "target": "Elevated erythrocyte sedimentation rate",
+   "meaning": "Plasma cells raise the serum immunoglobulins (hypergammaglobulinaemia, rheumatoid factor, immune complexes), which make red cells stack (rouleaux) and so raise the erythrocyte sedimentation rate. The quote itself must name B cells or plasma cells, or the immunoglobulins, antibodies, rheumatoid factor or immune complexes they make, and the erythrocyte sedimentation rate, and say that the first raises, causes or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "bCells_esr",
+    "text": "B cell and plasma cell responses raises elevated erythrocyte sedimentation rate",
+    "claim": ".effect s_bCellAndPlasmaCellResponses .pos (.phenotype elevatedESR)",
+    "entity": "elevatedESR"
    }
   }
  ]

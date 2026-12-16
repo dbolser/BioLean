@@ -1082,6 +1082,70 @@ Rerun (cached, so free):
 
 The G3.10b and G3.10d commands above no longer run free for these 7 links: their `query_filter` changes the
 searcher's prompt.
+## G3.10h: rheumatoid arthritis, the last 4 symptoms one paper short
+
+**Route.** The `claude` CLI ran again, so no pending route: Opus 5.5 wrote the queries and read the papers, Haiku 5.5
+checked, and Opus 5.5 rechecked every quote Haiku marked sound (`symptoms-opus/`). The main thread (Opus) read every
+kept quote too.
+
+**Second steps, as the quotes pointed** (`data/evidence/rheumatoid_arthritis_symptom_links.json`, no review filter):
+
+| link | step | papers read | sound papers |
+|---|---|---|---|
+| `S-limitedMobilitySynovium` synovial hyperplasia raises limitation of joint mobility | 6 | 49 | 1 |
+| `S-noduleAutoimmune` the autoimmune response raises subcutaneous nodules | 1 | 24 | **2** |
+| `S-jointSwellingCytokines` inflammatory cytokine production raises joint swelling | 2 | 48 | 0 |
+| `S-esrBCells` B cell and plasma cell responses raise the sedimentation rate (immunoglobulins, rouleaux) | 11 | 24 | **2** |
+
+`S-esr` (cytokines) lost its review filter and read primary papers: 51 papers in all, no new sound quote (its cached
+queries ran out of new papers). ESR's own quotes name fibrinogen and immunoglobulins as what sets the rate, so the
+plasma cell step is the second step that worked, not IL-6 again.
+
+**Papers found by one link, seeded into another.** Two quotes Haiku turned down for the synovium-to-mobility link state
+another link's claim, and one nodule quote names immune complexes, which the plasma cell link accepts. Each paper was
+added to that link's `seed_pmids` and read with `--max-papers 0`:
+- 39396974 to `S-jointSwelling`: "destruction and synovial hyperplasia, thereby leading to joint pain, swelling and
+  stiffness". **Joint swelling joins at 2 papers.**
+- 18226189 to `S-limitedMobility`: "synovial inflammation, cartilage destruction and erosion of subchondral bone,
+  eventually leading to a substantial loss of joint mobility". **Limitation of joint mobility joins at 2 papers.**
+- 40787476 to `S-nodule`: Haiku marked it not sound for the plasma cell link (it names no B cell); it stays at 1.
+
+| | before (main after G3.10f, G3.8r) | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 13 of 36 (36.1 percent) | **17 of 36 (47.2 percent)** |
+| genes | 36 of 72 (50.0) | 36 of 72 (50.0) |
+| treatments | 26 of 33 (78.8) | 26 of 33 (78.8) |
+| steps on a derivation to a symptom | 13 of 16 (81.2) | 13 of 16 (81.2) |
+| rheumatoid arthritis's lowest share | 36.1 percent (symptoms) | **47.2 percent (symptoms)** |
+
+With G3.10e (PR 185, 4 Felty infections) both land at 21 of 36 symptoms (58.3 percent), and genes (50.0) become the
+lowest share. `Chains.lean` rerendered: 51 step chains, 132 gene chains (8 through a step link).
+
+- **Opus kept all 7 of Haiku's new sound quotes.**
+- **Cautions.** Both ESR quotes state the physiology in general: one is from a paper on dogs with kidney disease, the
+  other from a review of ESR and CRP discordance in rheumatic diseases; neither names B or plasma cells, only the
+  immunoglobulins they make. One nodule quote is about intra-osseous nodules, and both nodule quotes name immune
+  complexes, which the plasma cell link also claims; the T cell (Th1 granuloma) quote from 2003 was marked not sound.
+  The swelling and mobility quotes list RA's lesions together and say they lead to the symptom. 6 of the 7 quotes are
+  from papers dated 2025 or 2026 (18226189 is from 2008). No person has checked the marks.
+- **Cost:** about $5 of CLI calls (Opus searching and reading, Haiku checking; $4.86 in the first three runs) plus $0.20 for the Opus recheck.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_symptom_links.json; D=data/evidence/rheumatoid_arthritis/symptoms
+    C="--links $L --out $D --checker-model haiku --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean --searcher-model opus --keep-earlier"
+    uv run python scripts/evidence/link_evidence.py run $C --max-papers 24 \
+        --ids S-limitedMobilitySynovium,S-noduleAutoimmune,S-jointSwellingCytokines,S-esrBCells,S-esr
+    uv run python scripts/evidence/link_evidence.py run $C --max-papers 48 --ids S-limitedMobilitySynovium,S-jointSwellingCytokines
+    uv run python scripts/evidence/link_evidence.py run $C --max-papers 72 --ids S-esr
+    uv run python scripts/evidence/link_evidence.py run $C --max-papers 0 --ids S-jointSwelling,S-limitedMobility,S-nodule
+    # add the new Haiku-sound rows of $D/marks.tsv to $D-opus/haiku-sound.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean
+    # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py
+
 ## G3.12e: atypical HUS, genes, eculizumab and the other symptoms
 
 **aHUS lowest share 0 to 57.1 percent (symptoms, 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8.** All model

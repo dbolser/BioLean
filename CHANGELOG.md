@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G3.10h: rheumatoid arthritis, the last 4 symptoms one paper short)
+
+- **RA symptoms 13 to 17 of 36 (36.1 to 47.2 percent); still RA's lowest share.** Joint swelling, raised ESR,
+  limitation of joint mobility and subcutaneous nodules each reach 2 sound papers. Two by a second step where the quotes
+  pointed (the autoimmune response forms nodules through immune complexes; plasma cells' immunoglobulins raise the
+  sedimentation rate), two by seeding a paper that one link's search found into the link its quote states. A second
+  IL-6 route for ESR did not help: ESR's mechanism quotes name fibrinogen and immunoglobulins, not cytokines. Cytokines
+  to joint swelling found nothing in 48 papers. Opus rechecked and kept all 7 new quotes; both ESR quotes state general
+  physiology (one in dogs). `docs/g3-joins.md`, "G3.10h".
+
 ## 2026-12-14 (G1.13s: the is_a closure rebuilt on the pinned releases)
 
 - **652 of the 702 non-local A-level curies are now in the is_a closure (459 before), and 3 more are recorded as

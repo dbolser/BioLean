@@ -12,6 +12,7 @@ def synovium_jointSwelling : Statement where
   text := "synovial hyperplasia raises joint swelling"
   claim := .effect s_synovialHyperplasia .pos (.phenotype p_jointSwelling)
   evidence := [
+    { pmid := 39396974, year := 2024, kind := .review, polarity := .supports, note := "RA is a multifactorial autoimmune disorder which characterized by the bone and cartilage destruction and synovial hyperplasia, thereby leading to joint pain, swelling and stiffness." },
     { pmid := 42206288, year := 2026, kind := .review, polarity := .supports, note := "As inflammation persists, the synovial membrane proliferates, leading to swelling, tenderness, and progressive loss of joint mobility, and although RA initially targets small joints, larger joints become increasingly involved as the disease advances." }
   ]
 
@@ -170,6 +171,7 @@ def destruction_limitedMobility : Statement where
   text := "cartilage and bone destruction raises limitation of joint mobility"
   claim := .effect s_cartilageAndBoneDestruction .pos (.phenotype limitationOfJointMobility)
   evidence := [
+    { pmid := 18226189, year := 2008, kind := .review, polarity := .supports, note := "Histopathologically, RA is characterized by synovial inflammation, cartilage destruction and erosion of subchondral bone, eventually leading to a substantial loss of joint mobility." },
     { pmid := 42805636, year := 2026, kind := .observational, polarity := .supports, note := "Bone erosion and cartilage damage play a more significant role in determining functional impairment than inflammation in established RA." }
   ]
 
@@ -189,6 +191,34 @@ def bCells_neutropenia : Statement where
     { pmid := 16207350, year := 2005, kind := .review, polarity := .supports, note := "Antineutrophil antibodies are well recognized causes of neutropenia, producing both quantitative and qualitative defects in neutrophils and increased risk for infection." },
     { pmid := 39221434, year := 2024, kind := .observational, polarity := .supports, note := "Autoimmune neutropenia (AIN) is a disorder characterized by the presence of autoantibodies directed against neutrophils, thereby resulting in increased neutrophil destruction. Further, it is caused by the production of antineutrophil antibodies [1]." },
     { pmid := 39559396, year := 2024, kind := .observational, polarity := .supports, note := "The presence of anti-granulocyte colony-stimulating factor (anti-G-CSF) antibodies may lead to neutropenia in patients with FS." }
+  ]
+
+def synovium_limitedMobility : Statement where
+  id := "synovium_limitedMobility"
+  text := "synovial hyperplasia raises limitation of joint mobility"
+  claim := .effect s_synovialHyperplasia .pos (.phenotype limitationOfJointMobility)
+  evidence := [
+    { pmid := 42206288, year := 2026, kind := .review, polarity := .supports, note := "As inflammation persists, the synovial membrane proliferates, leading to swelling, tenderness, and progressive loss of joint mobility, and although RA initially targets small joints, larger joints become increasingly involved as the disease advances." }
+  ]
+
+def autoimmune_nodule : Statement where
+  id := "autoimmune_nodule"
+  text := "the autoimmune response raises subcutaneous nodules"
+  claim := .effect s_autoimmuneResponse .pos (.phenotype subcutaneousNodule)
+  evidence := [
+    { pmid := 40787476, year := 2025, kind := .observational, polarity := .supports, note := "Intra-osseous rheumatoid nodules result from immune complex-mediated tissue necrosis." },
+    { pmid := 42005197, year := 2026, kind := .review, polarity := .supports, note := "The pathogenesis of rheumatoid nodules involves immune complex deposition, complement activation, and subsequent granulomatous inflammation leading to central necrosis and peripheral fibrosis [9]." }
+  ]
+
+-- cytokines_jointSwelling: no sound quote, no statement.
+
+def bCells_esr : Statement where
+  id := "bCells_esr"
+  text := "B cell and plasma cell responses raises elevated erythrocyte sedimentation rate"
+  claim := .effect s_bCellAndPlasmaCellResponses .pos (.phenotype elevatedESR)
+  evidence := [
+    { pmid := 42991092, year := 2026, kind := .mechanistic, polarity := .supports, note := "The erythrocyte sedimentation rate (ESR) is a hematological marker that reflects the sedimentation of erythrocytes in anticoagulated whole blood. Its elevation is mainly driven by erythrocyte aggregation, which is promoted by plasma proteins such as fibrinogen and immunoglobulins that reduce the negative surface charge of red blood cells and facilitate rouleaux formation (1, 2)." },
+    { pmid := 43101519, year := 2026, kind := .review, polarity := .supports, note := "The ESR is not a protein measurement at all. It is the sedimentation velocity of erythrocytes in plasma, determined largely by fibrinogen and immunoglobulin concentrations and modified by anything that alters red cell number, shape, or plasma viscosity." }
   ]
 
 end BioLean.Diseases.RheumatoidArthritis
