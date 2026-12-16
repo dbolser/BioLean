@@ -58,3 +58,28 @@ def test_type_2_diabetes_numbers() -> None:
 def test_gene_level_flag_follows_the_sources() -> None:
     for r in read(JOINS / "gene_sources.tsv"):
         assert (r["gene_level"] == "yes") == bool(set(r["sources"].split("; ")) & gsrc.GENE_LEVEL), r["gene"]
+
+
+# G3.17v: Reactome reactions as gene seeds
+
+
+def test_reaction_pmids_keeps_human_numeric_pairs() -> None:
+    import reactome_gene_seed as rgs  # noqa: E402
+
+    lines = ["R-HSA-1\t111\n", "R-HSA-1\t222\n", "R-RNO-9\t333\n", "R-HSA-2\t-\n", "junk\n"]
+    rgs.bl.fetch = lambda key: type("P", (), {"open": lambda self, encoding=None: iter(lines)})()  # type: ignore
+    out = rgs.reaction_pmids()
+    assert out == {"R-HSA-1": ["111", "222"]}  # mouse rows and the '-' placeholder dropped
+
+
+def test_reactome_to_go_maps_events_to_current_go_ids() -> None:
+    import reactome_gene_seed as rgs  # noqa: E402
+
+    lines = [
+        "! header\n",
+        "Reactome:R-HSA-1 > GO:some function ; GO:0000001\n",
+        "Reactome:R-HSA-1 > GO:other ; GO:0000002\n",
+    ]
+    rgs.bl.fetch = lambda key: type("P", (), {"open": lambda self, encoding=None: iter(lines)})()  # type: ignore
+    out = rgs.reactome_to_go({"GO:0000001": "GO:0000003"})
+    assert out == {"R-HSA-1": {"GO:0000003", "GO:0000002"}}  # alias applied, both GO ids kept
