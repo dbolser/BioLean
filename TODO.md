@@ -470,7 +470,7 @@ Days 1 to 3:
     **Batch 1 done (PR 179): 10 of 18 gained. Reviews round and batch 2 done (PR 187): 4 of batch 1's 8 short cells
     and 8 of batch 2's 17 gained. Batch 2 reviews round and batch 3 done (PR 190): 3 of batch 2's 9 short cells and 3
     of batch 3's 7 gained.** `block-reviews --block "G2.18d batch N"` now writes each batch its own links file and
-    round (`cell_g2.18dN_review_links.json`, `g2.18dN-reviews`; add the round to `ROUNDS` first).
+    round (`cell_g2.18dN_review_links.json`, `g2.18dN-reviews`; add the round to `ROUNDS` and the block to `REVIEW_BLOCKS` first).
     **Next step:** a reviews round for batch 3's 4 short cells (`--block "G2.18d batch 3"`, round `g2.18d3-reviews`):
     Peyer's patch lymphocyte (ITGB7, SELL; no function quote), peripheral blood lymphocyte (function kept; no Opus-kept
     CD45 quote), choroid epiplexus macrophage (phagocytosis kept; no SALL1 quote) and stromal choroid plexus macrophage
