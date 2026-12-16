@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G2.20a Rerun review for immune-cell and inborn-error marks: Opus 5.5, started 2026-12-16 22:5x UTC.
-- G3.4c A step and its biomarker on one term: Opus 5.5, started 2026-12-16 23:0x UTC.
 
 ## Ready
 
@@ -102,13 +101,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   formation, type 2 diabetes's "Diacylglycerol Accumulation" on DAG-dependent kinase activity and "Islet Amyloid
   Polypeptide Oligomer Proteotoxicity" on protein homooligomerization, colorectal cancer's "Liver Tropism" on cell
   migration, Chediak-Higashi's "Accelerated Phase" on phagocytosis.
-- **G3.4c A step and its biomarker on one term; EOMES's reading** (tiny; from G3.4b). Smith-Lemli-Opitz's
-  "7-Dehydrocholesterol Accumulation" step and its biomarker "serum 7-dehydrocholesterol" are both CHEBI:17759, so their
-  DisMech link is an amount raising itself (unsearched). Phenylketonuria has a second (G3.12g's scan): step "Phenylketone
-  Accumulation" and biomarker "Phenylpyruvic Acid" are both CHEBI:26008, and its links file asks for a quote on
-  "phenylketone accumulation raises phenylpyruvate" (search G3.12w; settle this first). Consider making `convert` stop on
-  any step that shares its term with a link target, as it does for two steps. Rheumatoid arthritis's EOMES join now claims "raises synovial
-  cellular heterogeneity" while its 3 quotes say leukocyte activation: reread them against the step, or move EOMES.
+- **G3.4e CLNK's reading of RA's step 15** (tiny; from G3.4c). CLNK (G3.8s, hand-placed, 0 sound quotes) still
+  claims "raises synovial cellular heterogeneity" while its meaning lets leukocyte activation count, the reading
+  G3.4b retired and G3.4c took off EOMES. Rewrite the meaning to the synovium's cell make-up, or place CLNK on a
+  step its function names (mast-cell and lymphocyte activation: step 1 or 2), before any new CLNK search.
 - **G1.13q 3.8.2.3-1 F7 for Haiku** (tiny; from G1.13n). F7 (often chemotherapy or radiotherapy as well as surgery; more
   likely to return after treatment) was stated in 3 of 3 draws before G1.13n and in none after, with its claims unchanged.
   Claims give the treatments "in some cases" and the return against benign tumours. Opus calls the row whole. Decide
@@ -1187,6 +1183,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-16 pull request PRNUM (G3.4c, Opus 5.5): **A biomarker on a step's own term now takes a local id; EOMES moves to
+  RA's cytokine step; no share moves.** `convert` gives a link target outside the steps a local id when its term is a
+  step's (DisMech's readouts: Smith-Lemli-Opitz's serum 7-dehydrocholesterol, phenylketonuria's phenylpyruvic acid,
+  and, found by the scan, cerebrotendinous xanthomatosis's plasma cholestanol, which shared the ocular step's term).
+  None was searched. EOMES's 3 sound quotes all say IFN-gamma production, so it moves by hand from step 15 to step 2;
+  the one quote against names no cytokine and is turned down. EOMES's statement: unsupported to established.
 - 2026-12-16 pull request 211 (G3.12g, Opus 5.5): **No step shares an entity; a gain or loss stays a sign, not a
   new entity; no measure moves.** The shared ids the task named (aHUS's two thrombosis steps, multiple sclerosis,
   Netherton) were already settled by PR 142's `step_terms.tsv` rows: `shared_ids` is 0 in all 33 skeletons, and a
