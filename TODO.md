@@ -46,7 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.10h done as PR 188 (RA symptoms 17 to 21 of 36; lowest 47.2 to 50.0 percent, now genes); coordinator lands it.
+- G3.10h done as PR 188 (RA symptoms 17 to 21 of 36; lowest 50.0, now genes); landing agent auditing quotes and merging.
 - G2.18d done as PR 187 (cells 231 to 243 of 576, 42.2 percent); landing agent merging it.
 - G2.18c broad groupings lineage phrase search: Opus (personal), started 2026-12-16.
 - G3.12h sickle cell and hemophilia A genes and treatments: Opus (personal), started 2026-12-16.
