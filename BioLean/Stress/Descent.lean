@@ -615,8 +615,8 @@ def verdicts (os : List Obs) : List (String × Option Verdict × Option Verdict)
   ("D06+", some .established, some .contested),
   ("D07-", some .unsupported, some .unsupported),
   ("D07+", some .unsupported, some .refuted),
-  -- D08 moved when zebrafish entered the closure (G1.13s; E17 in part): notothenia, zebrafish and human now establish
-  -- haemoglobin in Actinopterygii and the is_a law passes it to the icefish, so the withheld row is wrong as
+  -- D08 moved when zebrafish entered the closure (G1.13s; E17 in part): zebrafish and human now establish
+  -- haemoglobin in Euteleostomi (notothenia is not imported) and the is_a law passes it to the icefish, so the withheld row is wrong as
   -- established and the family loss record is fused into contested. Before: unsupported, and (unsupported, refuted).
   ("D08-", some .established, some .established),
   ("D08+", some .established, some .contested),

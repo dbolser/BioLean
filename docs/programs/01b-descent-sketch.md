@@ -336,7 +336,7 @@ numbers).
 
 | row | today's core before | after | mark before | after | why |
 |---|---|---|---|---|---|
-| D08- (record withheld) | unsupported | established (b 0.888) | SILENT | FAIL | notothenia, zebrafish and human establish haemoglobin in Euteleostomi; the is_a law passes it to the icefish |
+| D08- (record withheld) | unsupported | established (b 0.888) | SILENT | FAIL | zebrafish and human establish haemoglobin in Euteleostomi (notothenia is outside the import, `outside_import`); the is_a law passes it to the icefish |
 | D08+ (family record given) | refuted (d 0.800) | contested (b 0.615, d 0.307) | PASS | SILENT | `clash` fuses the Channichthyidae loss record with that generalisation |
 
 - **Today's core: 18 PASS, 8 FAIL, 43 SILENT, 16 INEXPRESSIBLE** (19 PASS, 7 FAIL before; one row leaves SILENT and
@@ -350,7 +350,7 @@ numbers).
 - **E17 predicted this.** More of the taxonomy imported means more clades established from few instances, so more
   free narrowing. The remaining 39 taxa outside the import will move more rows the same way.
 
-**The rule-4 question.** Should the icefish family's loss record beat a generalisation from three relatives? Section
+**The rule-4 question.** Should the icefish family's loss record beat a generalisation from its relatives (zebrafish and human count; notothenia, the third, is not imported)? Section
 2's rule 4 says yes: a record on T, or on a clade containing T, replaces the inference. Today's core says no: `clash`
 fuses them. This is section 5.3's defeat-or-fusion question on one row, with a twist: the record (Channichthyidae) sits
 strictly inside the clade the generalisation came from (Euteleostomi). "The more specific source wins" is the
@@ -377,7 +377,7 @@ Exit tests are written before the run.
 **Update 2026-12-14 (G1.13s).** Rebuilding the is_a closure from every used curie brought 7 of the 46 in (zebrafish,
 Giardia, chicken, Epifagus among the instances), a partial E17. As predicted, a case failed harder: D08- (icefish
 haemoglobin, record withheld) went from unsupported to established, and D08+ from refuted to contested, since
-notothenia, zebrafish and human now establish haemoglobin in Actinopterygii. No other row moved. Rescored in section
+zebrafish and human now establish haemoglobin in Euteleostomi (notothenia is outside the import). No other verdict moved. Rescored in section
 5.8.
 
 ## 7. What would change the decision
