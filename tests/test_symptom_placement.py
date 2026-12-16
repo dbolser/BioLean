@@ -124,11 +124,12 @@ def test_hand_placements_fill_only_what_no_import_places(tmp_path, monkeypatch):
     monkeypatch.setattr(sp, "kept_terms", lambda slug: kept)
     monkeypatch.setattr(sp, "HAND", {"x": {"HP:1": [("Renal Storage", "ignored: is_a places it")],
                                            "HP:3": [("Bone pain", "limb bone pain")]}})
-    monkeypatch.setattr(sp, "HAND_SEEDS", {"x": {"bonePain__limbPain": ["99"]}})
+    monkeypatch.setattr(sp, "HAND_SEEDS", {"x": {"bonePain__limbPain": ["99"], "boneInfarction__pain": ["98"]}})
     sk = skeleton()
     data, lean = sp.placed_links(sk, "x", sp.placements(sk, "x", hp, uberon), hp, {}, {}, {})
     by = {x["item_id"]: x for x in data["links"]}
     assert by["HP:1"]["agent"] == "Bone Infarction" and by["HP:1"]["placed_by"].startswith("is_a:")
+    assert by["HP:1"]["seed_pmids"] == ["98"]  # hand seeds reach an imported placement too (G3.12n)
     limb = by["HP:3"]
     assert limb["agent"] == "Bone pain" and limb["placed_by"] == "hand (G3.12m): limb bone pain"
     assert limb["lean"]["claim"] == ".effect p_bonePain .pos (.phenotype p_limbPain)" and limb["seed_pmids"] == ["99"]

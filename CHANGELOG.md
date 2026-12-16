@@ -2,6 +2,20 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G3.12n: sickle cell disease, 27 of 28 symptoms, counts for G3)
+
+- **Sickle cell symptoms 24 to 27 of 28 (85.7 to 96.4 percent); sickle cell is the 2nd small disease at 90 or more
+  (G3 small 1 to 2 of 100).** Chest pain (sternal infarction named as the cause, 1869989), abdominal pain (sickling
+  named as the usual cause, 20215064 and 4 more) and target cells (sequelae of asplenia, 31696780) joined. Target
+  cells rests on one side sentence of a mouse paper that the two checkers parsed differently; without it, 26 of 28
+  (92.9), still counting.
+- **Iron deficiency anaemia stays unjoined and may be false for sickle cell disease:** the only quotes for it are about
+  other haemolysis (PNH, a runner's foot strikes), and a sickle cell systematic review says haemolysis protects
+  against it.
+- **A person's sentence search of Europe PMC abstracts found in minutes what 29 to 51 searcher-read papers had not**:
+  grep each hit's abstract for sentences holding both the symptom and its cause, then seed those papers. Worth trying
+  first on other one-quote-short links. `docs/g3-joins.md`, "G3.12n".
+
 ## 2026-12-16 (G3.15q: Fabry disease, the 25 placed symptom links searched)
 
 - **Fabry disease's lowest share 25.4 to 28.4 percent (symptoms 17 to 19 of 67).** Nephropathy (from podocyte injury)

@@ -5063,3 +5063,85 @@ target cells need a hyposplenism or HbSC paper that gives their cause. Either at
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $L/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $L/Statements.lean $L/Chains.lean \
         data/evidence/${S}_symptom_links.json $L/SymptomStatements.lean
+
+## G3.12n: sickle cell disease, the 4 symptoms left
+
+**Sickle cell symptoms 24 to 27 of 28 (85.7 to 96.4 percent). Genes, treatments and steps were already full, so sickle
+cell now counts for G3: small diseases at 90 or more go from 1 to 2 of 100 (atypical HUS and sickle cell).** Chest
+pain, abdominal pain and target cells joined; iron deficiency anaemia did not. Without target cells, the weakest of the
+three (below), sickle cell would sit at 26 of 28 (92.9) and still count.
+
+**Route.** The G3.5 route by the `claude` CLI: Opus queries and reads, Haiku checks, Opus checks every quote, then the
+lead's D5 read. New this time: the lead first searched Europe PMC abstracts sentence by sentence for each symptom and
+its cause (e.g. `ABSTRACT:"chest pain" AND ABSTRACT:(rib OR sternal OR ...) AND ABSTRACT:sickle`, grepping sentences
+that hold both) and added the papers found as hand seeds, read before any searcher's papers: `HAND_SEEDS` in
+`symptom_placement.py` (now added to every link's seeds, not only those with no imported paper) and a new `HAND_SEEDS`
+in `skeleton_links.py` (after DisMech's). The seeds settled chest pain and abdominal pain at once (`--max-papers 0
+--keep-earlier`); target cells and iron deficiency anaemia were then searched to 48 more papers (`--search-anyway
+--keep-earlier`). Model calls cost about $6.
+
+| link | papers read | quotes | Opus sound | kept after the D5 read |
+|---|---|---|---|---|
+| chest pain (DisMech link) | 7 seeds this time (51 before) | 8 | 3 | 1 (1869989; 29279787 and 38738097 stay turned down from G3.12m) |
+| abdominal pain | 12 seeds this time (29 before) | 11 | 6 | 5 papers (15833695, 18390028, 20215064, 30843001, 31949419) |
+| target cells | 58 | 3 | 1 | 1 (31696780) |
+| iron deficiency anaemia | 56 | 5 | 3 for, 2 against | 0 for; 1 against (40047486) |
+
+- **Chest pain: "presented with severe chest pain secondary to acute infarction of the body of the sternum ... with no
+  evidence of acute chest syndrome"** (1869989, a 1991 case report in sickle cell anaemia). It names chest pain itself,
+  names the site the meaning asks for (the sternum), and states the cause without a hedge, unlike the "presumed" case
+  report turned down in PR 195. Caution: the abstract's bone scan only "suggests" the sternal infarct; the sentence
+  quoted states it plainly. Turned down by both checkers: Bellet 1995 (7637747, "thoracic bone infarction is common in
+  patients ... hospitalized with acute chest pain", a co-occurrence) and Rucknagel 1991 (1672922, "rib infarcts ...
+  cause bone pain", hedged, and bone pain not chest pain).
+- **Abdominal pain: "Abdominal pain is very common in SCD and is usually due to sickling"** (20215064, a review of the
+  gut and liver in sickle cell disease), with "These episodes are often attributed to micro-vessel occlusion and
+  infarcts of mesentery and abdominal viscera" (15833695, a review) and "sickling process may cause acute and chronic
+  abdominal pain due to vaso-occlusive crisis" (30843001). The lead turned down one Opus-sound quote: 20215064's "right-sided
+  abdominal pain" (a narrower sign, D5); the same paper's general sentence carries the link.
+- **Target cells: "target cells or Howell-Jolly bodies, which are erythrocyte sequelae of asplenia"** (31696780, a
+  methods sentence in a mouse tissue-engineered spleen study). The meaning allows a general quote ("in sickle cell
+  disease or in general"), and "sequelae" says asplenia causes them. Haiku read the "which" as about Howell-Jolly
+  bodies alone; Opus read it as both (the plural "are" fits either). The lead kept it: the natural reading of "X or Y,
+  which are" covers both, and both are textbook post-splenectomy findings. It is the weakest of the three joins: a
+  side sentence, mouse paper, and a parse that the two checkers split on. A reader who turns it down puts sickle cell
+  at 26 of 28 (92.9), which still counts.
+- **Iron deficiency anaemia stays unjoined, as G3.12m expected.** The only new "for" quotes are about foot-strike
+  haemolysis in one endurance runner (42830765, hedged "may"), turned down for the same reason as the PNH case in PR
+  195: the meaning is set in sickle cell disease and does not add "or in general". The sickle cell systematic review
+  (40047486) still says chronic haemolysis protects against iron deficiency anaemia. This symptom may simply be false
+  for sickle cell disease; it is the 28th and not needed for the bar.
+- **Landing audit (PR 199) kept all three joins; sickle cell stays at 27 of 28.** *Chest pain (1869989):* passes D5
+  and option (b) of the hedge question. It names chest pain and the sternum, and states the cause as the authors'
+  finding ("secondary to acute infarction of the body of the sternum"); the only caution, the bone scan "suggesting"
+  the infarct, is about how the infarct was shown, not a guess at the cause. PR 195's "presumed ... secondary to an
+  acute vaso-occlusive crisis" was a working guess about one patient with no site, so the two differ. *Target cells
+  (31696780):* kept. The methods sentence explains why the smears were read for both signs ("to investigate the presence
+  of target cells or Howell-Jolly bodies, which are erythrocyte sequelae of asplenia"); reading the clause as covering
+  Howell-Jolly bodies alone would leave no reason to look for target cells. Still the weakest join (the paper's results
+  report only Howell-Jolly bodies). *Abdominal pain:* "usually due to sickling" (20215064) and "ischemic duodenal
+  ulceration ... caused by sickling" (18390028) name the cause plainly, with no hedge. The `HAND_SEEDS` change touches
+  only sickle cell (the dict is keyed by disease): `g3.py` on main and on this branch differ only in sickle cell's row.
+- **Found on the way.** Regenerating `sickle_cell_disease_symptom_links.json` with `symptom_placement.py links` now
+  reorders and swaps other links' imported seed papers (more quoted papers exist since G3.12m), so this change edits
+  only the 3 links' `seed_pmids` in the JSON; the code yields the same seeds for them.
+
+```shell
+S=sickle_cell_disease D=data/evidence/$S L=BioLean/Lib/Diseases/SickleCellDisease
+uv run python scripts/evidence/link_evidence.py run --links data/evidence/${S}_symptom_links.json \
+    --ids vasoOcclusion__abdominalPain,abnormalityOfTheSpleen__targetCells --out $D/symptoms --searcher-model opus \
+    --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier --lean $L/SymptomStatements.lean
+uv run python scripts/evidence/link_evidence.py run --links data/evidence/${S}_links.json --ids vasoOcclusion__chestPain \
+    --out $D/links --rejected $D/rejected.tsv --searcher-model opus --extractor-model opus --checker-model haiku \
+    --max-papers 0 --keep-earlier --lean $L/Statements.lean
+# then target cells and iron deficiency anaemia: --max-papers 48 --keep-earlier --search-anyway
+uv run python scripts/evidence/link_evidence.py check --links data/evidence/${S}_symptom_links.json \
+    --quotes $D/symptoms/marks.tsv --out $D/symptoms-opus --checker-model opus
+# links: --quotes = $D/opus/marks.tsv plus the new chest pain rows, --out $D/opus
+uv run python scripts/evidence/link_evidence.py review --links data/evidence/${S}_symptom_links.json --out $D/symptoms \
+    --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $L/SymptomStatements.lean
+uv run python scripts/evidence/link_evidence.py review --links data/evidence/${S}_links.json --out $D/links \
+    --recheck $D/opus --rejected $D/rejected.tsv --lean $L/Statements.lean
+uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $L/Statements.lean $L/Chains.lean \
+    data/evidence/${S}_symptom_links.json $L/SymptomStatements.lean
+```
