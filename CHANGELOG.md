@@ -10,6 +10,23 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   disease, kidney injury, sphingolipid metabolism or neuropathic pain, not the symptom itself). 12 links found no
   quote: papers list valve, tubule, telangiectasia and joint signs without a cause. `docs/g3-joins.md`, "G3.15q".
 
+## 2026-12-16 (G3.10i: rheumatoid arthritis, nodules and raised ESR join; pneumonia and otitis media still short)
+
+- **RA symptoms 19 to 21 of 36 (52.8 to 58.3 percent); genes (56.9) are RA's lowest share again.** Subcutaneous nodules
+  (the autoimmune response, through rheumatoid-factor immune complexes) and raised ESR (plasma cells' immunoglobulins)
+  reach 2 sound papers each. Recurrent pneumonia and chronic otitis media stay 1 short after 120 papers each.
+- **Open-access full texts find general-mechanism sentences that abstracts leave out**, but only for terms the
+  literature explains: the ESR quote sits in an RA paper's discussion. Neutropenia's link to one named ENT or lung
+  infection is stated as a list of infections, not a cause of each.
+- **The landing audit turned down 2 more quotes the checkers kept:** a lung-nodule quote (a neighbouring site, D5) and
+  G3.10h's rejected ESR sentence cut one clause shorter, which both checkers passed again. Rejections key on the quote's
+  text, so a shorter extract of a rejected sentence needs its own row.
+- **The landing audit took chronic otitis media's one quote off (D5):** it names an acute middle-ear infection, the
+  parent term, not the chronic form. Otitis now has no paper; the count does not change. The hedged nodule quote
+  ("might be involved in the development of rheumatoid nodules") passes as hedged causal quotes did in G3.13f and
+  G3.16e; its evidence is a borderline association (p = 0.044). `docs/g3-joins.md`, "G3.10i".
+- `claude -p` takes its prompt on stdin (also fixed by PR 195; main's version kept).
+
 ## 2026-12-16 (G3.12m: sickle cell disease, 24 of 28 symptoms)
 
 - **Sickle cell symptoms 11 to 24 of 28 (39.3 to 85.7 percent); still below the G3 bar (G3 small stays 1 of 100).**

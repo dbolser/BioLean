@@ -40,8 +40,7 @@ def join_neutropenia_recurrentPneumonia :=
   viaPhenotype (join_bCells_neutropenia) (lit neutropenia_recurrentPneumonia)
 def join_neutropenia_sinusitis :=
   viaPhenotype (join_bCells_neutropenia) (lit neutropenia_sinusitis)
-def join_neutropenia_chronicOtitisMedia :=
-  viaPhenotype (join_bCells_neutropenia) (lit neutropenia_chronicOtitisMedia)
+-- neutropenia_chronicOtitisMedia: no statement, no join.
 -- neutropenia_recurrentPharyngitis: no statement, no join.
 -- neutropenia_rhinitis: no statement, no join.
 def join_neutropenia_immunodeficiency :=
