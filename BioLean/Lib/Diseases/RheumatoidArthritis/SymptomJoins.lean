@@ -46,5 +46,9 @@ def join_neutropenia_chronicOtitisMedia :=
 -- neutropenia_rhinitis: no statement, no join.
 def join_neutropenia_immunodeficiency :=
   viaPhenotype (join_bCells_neutropenia) (lit neutropenia_immunodeficiency)
+def join_synovium_limitedMobility : Derivation (.effect s_synovialHyperplasia .pos (.phenotype limitationOfJointMobility)) := lit synovium_limitedMobility
+def join_autoimmune_nodule : Derivation (.effect s_autoimmuneResponse .pos (.phenotype subcutaneousNodule)) := lit autoimmune_nodule
+-- cytokines_jointSwelling: no statement, no join.
+def join_bCells_esr : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype elevatedESR)) := lit bCells_esr
 
 end BioLean.Diseases.RheumatoidArthritis
