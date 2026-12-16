@@ -251,6 +251,8 @@ aqa-3.4.2-2.k12	3.4.2-2	.count @trna @aa_attachment_site 1	A tRNA has one place 
 aqa-3.4.2-2.k13	3.4.2-2	.rel #partof @aa_attachment_site @trna_3_end	That place lies at the 3' end of the tRNA
 aqa-3.4.2-2.k14	3.4.2-2	.rel #char @trna @one_aa_specific	Each tRNA takes only one kind of amino acid
 aqa-3.4.2-2.k15	3.4.2-2	.rel #isa @trna @polynucleotide	A tRNA molecule is a polynucleotide
+aqa-3.4.2-2.u1	3.4.2-2	.rel #part @mrna @codon_sequence	mRNA carries a sequence of codons (G1.13u)
+aqa-3.4.2-2.u2	3.4.2-2	.rel #detby @cloverleaf (@base_pair_hbond.refine #partof @trna)	Hydrogen bonds between a tRNA's paired bases hold its clover-leaf shape (G1.13u)
 aqa-3.4.2-7.k01	3.4.2-7	.rel #char @genetic_code @triplet_reading	The code is read three bases at a time
 aqa-3.4.2-7.k02	3.4.2-7	.cardinality @codon 64	There are 64 possible codons
 aqa-3.4.2-7.k03	3.4.2-7	.rel #isa @sense_codon @codon	A sense codon is a codon
@@ -282,6 +284,8 @@ aqa-3.4.2-7.k28	3.4.2-7	.rel #part @code_table @amino_acid	A code table gives am
 aqa-3.4.2-7.k29	3.4.2-7;3.4.2-2	.rel #char (@mrna.inCtx { cellType := @prokaryotic_cell }) @comp_template	A bacterial mRNA pairs base for base with the template strand
 aqa-3.4.2-7.k30	3.4.2-7;3.4.2-2	.quant .most (.rel #char @mrna @comp_template)	mRNA usually matches the template strand by base pairing (in eukaryotes only the exons, and not the added tail)
 aqa-3.4.2-7.k31	3.4.2-7	.rel #char @coding_strand @pre_mrna_like_sequence	The coding strand reads like the primary transcript but with T where the transcript has U
+aqa-3.4.2-7.t1	3.4.2-7	.quant .most (.rel #char @coding_strand @mrna_like_sequence)	The coding strand usually reads like the mRNA with T for U (in eukaryotes only across the exons) (G1.13t)
+aqa-3.4.2-7.t2	3.4.2-7	.rel #char @code_table @codon_aa_lookup	A code table gives the amino acid for each mRNA codon
 aqa-3.4.3-5.k01	3.4.3-5	.rel #isa @premeiotic_replication @dna_replication	Premeiotic DNA replication is a kind of DNA copying
 aqa-3.4.3-5.k02	3.4.3-5	.rel #precedes @premeiotic_replication @meiosis_i	The DNA is copied before the first meiotic division
 aqa-3.4.3-5.k03	3.4.3-5	.rel #partof @premeiotic_replication @meiosis	DNA copying before meiosis belongs to the meiotic cycle

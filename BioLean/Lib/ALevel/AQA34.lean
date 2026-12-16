@@ -1519,6 +1519,18 @@ def aqa_3_4_2_2_k15 : Statement where
   text := "A tRNA molecule is a polynucleotide"
   claim := .rel Rel.isA e_CHEBI_17843 e_CHEBI_15986
   evidence := []
+/-- mRNA carries a sequence of codons (G1.13u) -/
+def aqa_3_4_2_2_u1 : Statement where
+  id := "aqa-3.4.2-2.u1"
+  text := "mRNA carries a sequence of codons (G1.13u)"
+  claim := .rel Rel.hasPart e_CHEBI_33699 e_BLN_codon_sequence
+  evidence := []
+/-- Hydrogen bonds between a tRNA's paired bases hold its clover-leaf shape (G1.13u) -/
+def aqa_3_4_2_2_u2 : Statement where
+  id := "aqa-3.4.2-2.u2"
+  text := "Hydrogen bonds between a tRNA's paired bases hold its clover-leaf shape (G1.13u)"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_cloverleaf (e_BLN_base_pair_hbond.refine Rel.partOf e_CHEBI_17843)
+  evidence := []
 /-- The code is read three bases at a time -/
 def aqa_3_4_2_7_k01 : Statement where
   id := "aqa-3.4.2-7.k01"
@@ -1704,6 +1716,18 @@ def aqa_3_4_2_7_k31 : Statement where
   id := "aqa-3.4.2-7.k31"
   text := "The coding strand reads like the primary transcript but with T where the transcript has U"
   claim := .rel ⟨.ro, 53, false⟩ e_BLN_coding_strand e_BLN_pre_mrna_like_sequence
+  evidence := []
+/-- The coding strand usually reads like the mRNA with T for U (in eukaryotes only across the exons) (G1.13t) -/
+def aqa_3_4_2_7_t1 : Statement where
+  id := "aqa-3.4.2-7.t1"
+  text := "The coding strand usually reads like the mRNA with T for U (in eukaryotes only across the exons) (G1.13t)"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_coding_strand e_BLN_mrna_like_sequence)
+  evidence := []
+/-- A code table gives the amino acid for each mRNA codon -/
+def aqa_3_4_2_7_t2 : Statement where
+  id := "aqa-3.4.2-7.t2"
+  text := "A code table gives the amino acid for each mRNA codon"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_code_table e_BLN_codon_aa_lookup
   evidence := []
 /-- Premeiotic DNA replication is a kind of DNA copying -/
 def aqa_3_4_3_5_k01 : Statement where

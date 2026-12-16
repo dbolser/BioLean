@@ -2840,3 +2840,7 @@ interchain_hbond	chemical	BLN:interchain_hbond	hydrogen bond between neighbourin
 long_chain	phenotype	BLN:long_chain	long chain length
 dissolved_solute	chemical	BLN:dissolved_solute	solute dissolved in the cell's water
 somatic_motor_neuron	cellType	BLN:somatic_motor_neuron	somatic motor neuron
+vntr_class	gene	BLN:VNTR	variable number tandem repeat (VNTR)
+near_every_cell	phenotype	BLN:near_every_cell	closeness to every cell of the tissue it supplies
+unreturned_tissue_fluid	anatomy	BLN:unreturned_tissue_fluid	tissue fluid that does not return to the capillaries
+codon_aa_lookup	phenotype	BLN:codon_aa_lookup	listing of the amino acid for each mRNA codon
