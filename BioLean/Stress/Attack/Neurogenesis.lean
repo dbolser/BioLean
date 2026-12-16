@@ -587,12 +587,13 @@ theorem shape :
 
 /-! TAXON. Every item sits on a claim about its own taxon; a rat paper filed on the human claim is
 caught by the core's lint; rat and human are siblings, so only `transport` could carry one to the
-other, never fusion. The macaque genus is not in the imported taxonomy. The lint parses curies, which
+other, never fusion. The macaque genus was not in the imported taxonomy; it is since the closure was rebuilt from every
+used curie (G1.13s, 2026-12-14). The lint parses curies, which
 the kernel does not reduce, so these are `#guard`s, as in `Stress/AnnotationErrors.lean`. -/
 #guard rat.taxonConsistent && mac.taxonConsistent && noMac.taxonConsistent && hum.taxonConsistent
   && noHum.taxonConsistent && hum1.taxonConsistent && mac1.taxonConsistent && hum1Low.taxonConsistent
 #guard !misfiled.taxonConsistent
-#guard Taxa.siblings Taxa.rat Taxa.human && !Taxa.known macaque
+#guard Taxa.siblings Taxa.rat Taxa.human && Taxa.known macaque
 
 /-! ## 6. Today's core: no attacks (encoding A's statements, read with `Statement.opinionAt`) -/
 

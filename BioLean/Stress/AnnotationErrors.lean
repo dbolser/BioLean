@@ -133,12 +133,14 @@ example : (Curie.encode "PR:000009054").bind Ontology.label? = some "preproinsul
 example : (Curie.encode "PR:000050339").map Ontology.known = some false := by decide   -- not imported
 
 /-! ### R5. The area postrema digit slip (UBERON:0002163 is the inferior cerebellar peduncle). SILENT.
-Fixed in `Lib/Entities.lean`. Restated as a mutant: Lean accepts any anatomy curie. The id is no longer
-used anywhere, so it is outside the imported closure (`known` is false), the only trace in the core. -/
+Fixed in `Lib/Entities.lean`. Restated as a mutant: Lean accepts any anatomy curie. The id was then used nowhere else,
+so it was outside the imported closure (`known` false), the only trace in the core. Since the closure was rebuilt from
+every used curie (G1.13s, 2026-12-14) this mutant's own literal brings it in, so not even that trace is left. -/
 
 example : Lib.areaPostrema.curie = "UBERON:0002162" := by decide                  -- the fix
 def areaPostremaSlip : Entity .anatomy := ⟨"UBERON:0002163", "area postrema"⟩     -- the old error
-example : (Curie.encode areaPostremaSlip.curie).map Ontology.known = some false := by decide
+example : (Curie.encode areaPostremaSlip.curie).map Ontology.known = some true := by decide
+example : (Curie.encode areaPostremaSlip.curie).bind Ontology.label? = some "inferior cerebellar peduncle" := by decide
 example : (Curie.encode "UBERON:0002162").bind Ontology.label? = some "area postrema" := by decide
 
 /-! ### R6. Obsolete CL:0002371 somatic cell (molbio-m45475-71). SILENT in the core.

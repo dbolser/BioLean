@@ -248,12 +248,14 @@ def neurospora := tx 5141 "Neurospora crassa"
 def myxobolus := tx 59785 "Myxobolus squamalis"
 def axolotl := tx 8296 "Ambystoma mexicanum"
 
-/-- Each positive instance the import lacks is refused by `admissible`, so it counts for nothing. -/
+/-- Each positive instance the import lacks is refused by `admissible`, so it counts for nothing. Zebrafish, Giardia,
+chicken and Epifagus were in this list until the closure was rebuilt from every used curie (G1.13s, 2026-12-14). -/
 theorem outside_import :
-    [platypus, zebrafish, dicty, reclinomonas, andalucia, strepsirrhini, gorilla, alligator, notothenia,
-      tobacco, candida, neurospora, myxobolus, axolotl, giardia, trichomonas, entamoeba, henneguya,
-      soybean, chicken, icefish, epifagus, typhlomys, gastrotheca, astyanax].all (!Taxa.known ·) := by
+    [platypus, dicty, reclinomonas, andalucia, strepsirrhini, gorilla, alligator, notothenia,
+      tobacco, candida, neurospora, myxobolus, axolotl, trichomonas, entamoeba, henneguya,
+      soybean, icefish, typhlomys, gastrotheca, astyanax].all (!Taxa.known ·) := by
   decide +kernel
+theorem inside_since_g1_13s : [zebrafish, giardia, chicken, epifagus].all Taxa.known := by decide +kernel
 
 theorem anchors_inside :
     [metamonada, actinopterygii, amoebozoa, cnidaria, rosids, neognathae, asterids, muroidea, amphibia,
@@ -613,8 +615,11 @@ def verdicts (os : List Obs) : List (String × Option Verdict × Option Verdict)
   ("D06+", some .established, some .contested),
   ("D07-", some .unsupported, some .unsupported),
   ("D07+", some .unsupported, some .refuted),
-  ("D08-", some .unsupported, some .unsupported),
-  ("D08+", some .unsupported, some .refuted),
+  -- D08 moved when zebrafish entered the closure (G1.13s; E17 in part): notothenia, zebrafish and human now establish
+  -- haemoglobin in Actinopterygii and the is_a law passes it to the icefish, so the withheld row is wrong as
+  -- established and the family loss record is fused into contested. Before: unsupported, and (unsupported, refuted).
+  ("D08-", some .established, some .established),
+  ("D08+", some .established, some .contested),
   ("D09-", some .unsupported, some .unsupported),
   ("D09+", some .unsupported, some .refuted),
   ("D10-", none, none),
@@ -690,13 +695,13 @@ theorem d07_inherited_loss :
 #guard (mito.row "L1" giardia metamonada euk4 (loss := some (.lit (mito.lossRec giardia 14614504 2003)))).core.map
   (fun o => decide (o.disbelief < 4 / 5) && decide (0 < o.belief)) == some true
 
-/-- The 68 case taxa (`data/stress/01b/lineages.tsv`): 46 are outside the imported hierarchy. -/
+/-- The 68 case taxa (`data/stress/01b/lineages.tsv`): 39 are outside the imported hierarchy (46 before G1.13s). -/
 def caseTaxa : List Nat := [562, 1423, 2095, 2759, 3702, 3847, 4097, 4177, 4227, 4442, 4577, 4932, 5141,
   5476, 5722, 5741, 5759, 5888, 6029, 6606, 7029, 7742, 7955, 7994, 8045, 8205, 8208, 8296, 8364, 8420,
   8459, 8496, 8782, 9031, 9258, 9397, 9443, 9476, 9544, 9593, 9598, 9606, 9722, 9761, 9913, 9971, 10090,
   10116, 10141, 28890, 30806, 33208, 36190, 40674, 44689, 48483, 49390, 59785, 69463, 131567, 314146,
   330779, 376911, 376913, 394453, 505711, 687454, 2049356]
 #guard caseTaxa.length == 68
-#guard ((caseTaxa.map fun n => tx n "").filter (!Taxa.known ·)).length == 46
+#guard ((caseTaxa.map fun n => tx n "").filter (!Taxa.known ·)).length == 39
 
 end BioLean.Stress.Descent
