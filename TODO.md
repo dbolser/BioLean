@@ -1123,7 +1123,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-16 pull request PRNUM (G3.17m join links registered from the skeleton, Opus 5.5): **`gene_steps.py links
+- 2026-12-16 pull request 205 (G3.17m join links registered from the skeleton, Opus 5.5): **`gene_steps.py links
   <slug>` now registers a disease with no join links file itself**, from its DisMech skeleton
   (`BioLean/Lib/Diseases/<Slug>.lean`): the links file and `JoinEntities.lean`, written on the first real run,
   nothing on `--dry-run`. Lean registration (`Joins` in `lakefile.toml`, `lean_models.json`) still comes with
