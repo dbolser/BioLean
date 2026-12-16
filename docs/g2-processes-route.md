@@ -4,6 +4,9 @@ Written 2026-12-16 against GO release 2026-08-05 and main at 981566b3 (processes
 Counts marked "measured" come from the pinned downloads and the generated Lean libraries; counts marked "estimate"
 are judgement from the yields of the cell batches.
 
+**Landed 2026-12-16 (PR 183):** routes a and b, 311 of 662 (47.0 percent), as predicted. `import_go.py --gaps` prints
+the table of section 2.
+
 ## The answer
 
 **Imports and rules take the share from 39 to about 75 percent. The last 15 points need checked quotes, and I

@@ -6,7 +6,9 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 - **Cells share 231 to 243 of 576 (40.1 to 42.2 percent; 188 to 196 without mouse evidence).** 4 of the 8 batch-1
   cells left short gained from a reviews-only reread (48 papers per statement), and 8 of 17 newly pinned group-C cells
-  gained a marker and a function. Once PR 183 lands (processes 47.0), cells set G2 at 42.2.
+  gained a marker and a function. With PR 183 landed, cells set G2 at 42.2. The new cell functions also state 2
+  processes nothing else did (natural killer cell mediated cytotoxicity directed against tumor cell target, peripheral
+  tolerance induction): processes 311 to 313 of 662 (47.0 to 47.3).
 - **Reviews find what primary papers miss for marker and function, but not D9's problem cases.** The reviews round
   confirmed FAS on stem cell memory CD8 T cells, CD69 on lung resident memory CD8 T cells, LYVE1 and blood-brain
   barrier regulation on border associated macrophages, and self-renewal on stem cell memory CD4 T cells. Placental
@@ -17,6 +19,18 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **Rule 5 sample (Haiku then Opus):** Opus kept 30 of 44, 22 of 39 and 36 of 40 Haiku-sound quotes; the lead
   rejected 5 more (child or parent stand-ins, a hedge, a "low expression" comparison). The `claude` CLI worked again,
   so every call ran through it, 5.71 USD in all as the CLI reports it.
+
+## 2026-12-16 (G2.19a, b: processes from other libraries and other GO evidence codes)
+
+- **Processes share 258 to 311 of 662 (39.0 to 47.0 percent); G2 39.0 to 40.1 percent, set by cells again.** As the
+  route study predicted, to the process. 32 processes came from statements already in Lean in other libraries (20 with
+  their own papers, 12 by a CL axiom with its cell's definition paper) and 21 from human GO lines filed as author
+  statements or by similarity (NAS, TAS, ISS, IC) with a paper.
+- **The author-statement lines are a third of what GO says with a paper about the immune branch** (1,434 of 5,032
+  lines) and carry 377 gene products with no experiment at all. They are kept apart from the genes list and keep their
+  own GO code and evidence kind, so a reader can drop them.
+- **The route study's split is now code** (`import_go.py --gaps`) and reproduces its nine groups exactly from pinned
+  files. Cells and processes now sit 7 points apart, so cells set G2 until G2.18's cell tasks land.
 
 ## 2026-12-14 (G1.13s: the is_a closure rebuilt on the pinned releases)
 
