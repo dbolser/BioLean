@@ -270,7 +270,6 @@ def autoimmune_nodule : Statement where
   text := "the autoimmune response raises subcutaneous nodules"
   claim := .effect s_autoimmuneResponse .pos (.phenotype subcutaneousNodule)
   evidence := [
-    { pmid := 40787476, year := 2025, kind := .observational, polarity := .supports, note := "Intra-osseous rheumatoid nodules result from immune complex-mediated tissue necrosis." },
     { pmid := 42005197, year := 2026, kind := .review, polarity := .supports, note := "The pathogenesis of rheumatoid nodules involves immune complex deposition, complement activation, and subsequent granulomatous inflammation leading to central necrosis and peripheral fibrosis [9]." }
   ]
 
@@ -281,8 +280,7 @@ def bCells_esr : Statement where
   text := "B cell and plasma cell responses raises elevated erythrocyte sedimentation rate"
   claim := .effect s_bCellAndPlasmaCellResponses .pos (.phenotype elevatedESR)
   evidence := [
-    { pmid := 42991092, year := 2026, kind := .mechanistic, polarity := .supports, note := "The erythrocyte sedimentation rate (ESR) is a hematological marker that reflects the sedimentation of erythrocytes in anticoagulated whole blood. Its elevation is mainly driven by erythrocyte aggregation, which is promoted by plasma proteins such as fibrinogen and immunoglobulins that reduce the negative surface charge of red blood cells and facilitate rouleaux formation (1, 2)." },
-    { pmid := 43101519, year := 2026, kind := .review, polarity := .supports, note := "The ESR is not a protein measurement at all. It is the sedimentation velocity of erythrocytes in plasma, determined largely by fibrinogen and immunoglobulin concentrations and modified by anything that alters red cell number, shape, or plasma viscosity." }
+    { pmid := 42991092, year := 2026, kind := .mechanistic, polarity := .supports, note := "The erythrocyte sedimentation rate (ESR) is a hematological marker that reflects the sedimentation of erythrocytes in anticoagulated whole blood. Its elevation is mainly driven by erythrocyte aggregation, which is promoted by plasma proteins such as fibrinogen and immunoglobulins that reduce the negative surface charge of red blood cells and facilitate rouleaux formation (1, 2)." }
   ]
 
 end BioLean.Diseases.RheumatoidArthritis

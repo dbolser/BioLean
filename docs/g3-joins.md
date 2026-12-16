@@ -1093,13 +1093,13 @@ kept quote too.
 | link | step | papers read | sound papers |
 |---|---|---|---|
 | `S-limitedMobilitySynovium` synovial hyperplasia raises limitation of joint mobility | 6 | 49 | 1 |
-| `S-noduleAutoimmune` the autoimmune response raises subcutaneous nodules | 1 | 24 | **2** |
+| `S-noduleAutoimmune` the autoimmune response raises subcutaneous nodules | 1 | 24 | 1 (2 before the landing review) |
 | `S-jointSwellingCytokines` inflammatory cytokine production raises joint swelling | 2 | 48 | 0 |
-| `S-esrBCells` B cell and plasma cell responses raise the sedimentation rate (immunoglobulins, rouleaux) | 11 | 24 | **2** |
+| `S-esrBCells` B cell and plasma cell responses raise the sedimentation rate (immunoglobulins, rouleaux) | 11 | 24 | 1 (2 before the landing review) |
 
 `S-esr` (cytokines) lost its review filter and read primary papers: 51 papers in all, no new sound quote (its cached
 queries ran out of new papers). ESR's own quotes name fibrinogen and immunoglobulins as what sets the rate, so the
-plasma cell step is the second step that worked, not IL-6 again.
+plasma cell step was the second step to try, not IL-6 again.
 
 **Papers found by one link, seeded into another.** Two quotes Haiku turned down for the synovium-to-mobility link state
 another link's claim, and one nodule quote names immune complexes, which the plasma cell link accepts. Each paper was
@@ -1112,15 +1112,25 @@ added to that link's `seed_pmids` and read with `--max-papers 0`:
 
 | | before (main after G3.10e, PR 185) | after |
 |---|---|---|
-| symptoms at the 2-paper bar | 17 of 36 (47.2 percent) | **21 of 36 (58.3 percent)** |
+| symptoms at the 2-paper bar | 17 of 36 (47.2 percent) | **19 of 36 (52.8 percent)** |
 | genes | 36 of 72 (50.0) | 36 of 72 (50.0) |
 | treatments | 26 of 33 (78.8) | 26 of 33 (78.8) |
 | steps on a derivation to a symptom | 13 of 16 (81.2) | 13 of 16 (81.2) |
 | rheumatoid arthritis's lowest share | 47.2 percent (symptoms) | **50.0 percent (genes)** |
 
-Without G3.10e's 4 Felty infections the same 4 joins take symptoms from 13 to 17. `Chains.lean` rerendered: 51 step chains, 132 gene chains (8 through a step link).
+Without G3.10e's 4 Felty infections the same joins take symptoms from 13 to 15. `Chains.lean` rerendered: 51 step chains, 132 gene chains (8 through a step link).
 
-- **Opus kept all 7 of Haiku's new sound quotes.**
+- **Opus's recheck kept all 7 of Haiku's new sound quotes; the landing review (Opus 5.5) turned down 2**, in
+  `symptoms/rejected.tsv`, so nodules and raised ESR stay one paper short:
+  - `S-noduleAutoimmune`, 40787476: "Intra-osseous rheumatoid nodules result from immune complex-mediated tissue
+    necrosis." Nodules inside bone are a neighbouring site, not subcutaneous nodules (D5); G3.10d turned the same quote
+    down on `S-nodule` for the same reason.
+  - `S-esrBCells`, 43101519: the ESR is "determined largely by fibrinogen and immunoglobulin concentrations". It names
+    the rate, not a raised rate, and "determined by" gives no direction, so the quote does not state the link's raise.
+  - Kept: the dog paper's quote (42991092), "Its elevation is mainly driven by erythrocyte aggregation, which is
+    promoted by ... immunoglobulins". It names the raised rate and the direction; G3 has no human-only rule for
+    symptom quotes (animal papers count as mechanistic, as for Parkinson's neuronal loss), and the sentence is general
+    physiology citing earlier work, not a canine finding.
 - **Cautions.** Both ESR quotes state the physiology in general: one is from a paper on dogs with kidney disease, the
   other from a review of ESR and CRP discordance in rheumatic diseases; neither names B or plasma cells, only the
   immunoglobulins they make. One nodule quote is about intra-osseous nodules, and both nodule quotes name immune

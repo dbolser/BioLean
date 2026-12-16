@@ -4,13 +4,13 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-16 (G3.10h: rheumatoid arthritis, the last 4 symptoms one paper short)
 
-- **RA symptoms 17 to 21 of 36 (47.2 to 58.3 percent); genes (50.0) are now RA's lowest share.** Joint swelling, raised ESR,
-  limitation of joint mobility and subcutaneous nodules each reach 2 sound papers. Two by a second step where the quotes
-  pointed (the autoimmune response forms nodules through immune complexes; plasma cells' immunoglobulins raise the
-  sedimentation rate), two by seeding a paper that one link's search found into the link its quote states. A second
-  IL-6 route for ESR did not help: ESR's mechanism quotes name fibrinogen and immunoglobulins, not cytokines. Cytokines
-  to joint swelling found nothing in 48 papers. Opus rechecked and kept all 7 new quotes; both ESR quotes state general
-  physiology (one in dogs). `docs/g3-joins.md`, "G3.10h".
+- **RA symptoms 17 to 19 of 36 (47.2 to 52.8 percent); genes (50.0) are now RA's lowest share.** Joint swelling and
+  limitation of joint mobility reach 2 sound papers, each by seeding a paper that one link's search found into the link
+  its quote states. Second steps for subcutaneous nodules (the autoimmune response, immune complexes) and raised ESR
+  (plasma cells' immunoglobulins) found 2 papers each, but the landing review turned one down on each: a nodule quote
+  about nodules inside bone (a neighbouring site, D5; the same quote was turned down on another link in G3.10d), and an
+  ESR quote that says the rate is "determined by" immunoglobulins without naming a raised rate or a direction. Both stay
+  1 paper short. Cytokines to joint swelling found nothing in 48 papers. `docs/g3-joins.md`, "G3.10h".
 
 ## 2026-12-16 (G3.10e: rheumatoid arthritis's Felty infections as symptom-to-symptom links)
 
