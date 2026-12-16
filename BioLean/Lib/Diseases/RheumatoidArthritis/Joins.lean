@@ -99,5 +99,15 @@ def join_gene_IFNAR2_cytokineSignalling : Derivation (.effect g_ifnar2 .pos (.pr
 def join_gene_SH2B3_cytokineSignalling : Derivation (.effect g_sh2b3 .neg (.process s_jakSTATSignaling)) := lit gene_SH2B3_cytokineSignalling
 def join_gene_IL2RA_autoimmuneResponse : Derivation (.effect g_il2ra .neg (.phenotype s_autoimmuneResponse)) := lit gene_IL2RA_autoimmuneResponse
 def join_gene_BCL2L11_autoimmuneResponse : Derivation (.effect g_bcl2l11 .neg (.phenotype s_autoimmuneResponse)) := lit gene_BCL2L11_autoimmuneResponse
+def join_gene_TAGAP_autoimmuneResponse : Derivation (.effect g_tagap .pos (.phenotype s_autoimmuneResponse)) := lit gene_TAGAP_autoimmuneResponse
+def join_gene_UBASH3A_autoimmuneResponse : Derivation (.effect g_ubash3a .neg (.phenotype s_autoimmuneResponse)) := lit gene_UBASH3A_autoimmuneResponse
+def join_gene_CD226_autoimmuneResponse : Derivation (.effect g_cd226 .pos (.phenotype s_autoimmuneResponse)) := lit gene_CD226_autoimmuneResponse
+def join_gene_BLK_bCellResponses : Derivation (.effect g_blk .pos (.phenotype s_bCellAndPlasmaCellResponses)) := lit gene_BLK_bCellResponses
+def join_gene_PLCL2_bCellResponses : Derivation (.effect g_plcl2 .neg (.phenotype s_bCellAndPlasmaCellResponses)) := lit gene_PLCL2_bCellResponses
+def join_gene_TNFSF15_cytokineProduction : Derivation (.effect g_tnfsf15 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_TNFSF15_cytokineProduction
+def join_gene_CCL21_cytokineProduction : Derivation (.effect g_ccl21 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_CCL21_cytokineProduction
+def join_gene_NCF2_netFormation : Derivation (.effect g_ncf2 .pos (.phenotype s_neutrophilExtracellularTrapFormation)) := lit gene_NCF2_netFormation
+def join_gene_LBH_synovialHyperplasia : Derivation (.effect g_lbh .neg (.phenotype s_synovialHyperplasia)) := lit gene_LBH_synovialHyperplasia
+-- gene_CLNK_synovialHeterogeneity: no statement, no join.
 
 end BioLean.Diseases.RheumatoidArthritis

@@ -1,0 +1,11 @@
+id	link	pmid	quote	stance
+CL_0000878-marker-01	CL_0000878-marker	38347231	Besides their ontogeny, microglia and CAMs share some transcriptomic signatures including the expression of ionized calcium-binding adaptor molecule (Iba) 1, fractalkine receptor (Cx3cr1), and colony-stimulating factor (Csf) 1 receptor.	support
+CL_0002412-marker-01	CL_0002412-marker	20174563	"These Vgamma1.1+Vdelta6.3+ T cells have multiple characteristics associated with ""innate"" lymphocytes such as natural killer T (NKT) cells including an activated phenotype, expression of the transcription factor PLZF, and rapid production of IFNg and interleukin-4."	support
+CL_0009014-marker-06	CL_0009014-marker	11920560	A large proportion of neonatal Peyer's patch lymphocytes in wild-type mice were beta7 and beta1 integrin low and both populations increased in response to MMTV infection.	oppose
+CL_4030030-marker-03	CL_4030030-marker	42760831	(A) Frequencies of immune cell populations gated from CD45+ lymphocytes in blood.	support
+CL_4030030-marker-04	CL_4030030-marker	43017225	Identified lymphocytes from WBC (CD45+) firstly, then identified T cells (CD3+), B cells (CD19+), NK cells (CD16+CD56+), and NKT cells (CD3+CD16+CD56+) sequentially.	support
+CL_4033064-marker-03	CL_4033064-marker	31681264	Either CD14 or CD68 is generally used as a marker to identify uterine macrophages (8).	support
+CL_4033064-marker-05	CL_4033064-marker	40761381	Increased CD163 expression was detected in ovarian and uterine macrophages of PCOS mice, alongside elevated inflammatory cytokines.	support
+CL_4033064-marker-07	CL_4033064-marker	25505471	This complex process depends on a coordinated crosstalk between decidual stromal cells, uterine NK cells, and CD14+/CD68+ macrophages (59–62).	support
+CL_4033064-marker-08	CL_4033064-marker	25071761	Although they express many markers of M2 macrophages, such as CD206, CD163, and DC-sign (100–102), they appeared not to be typical M2 macrophages, since they are not induced by Th2 cytokines, such as IL4, but by M-CSF and IL-10 (102).	support
+CL_4033064-marker-10	CL_4033064-marker	41225972	Among immune subsets, monocytes (CD14+) represented the largest population, followed by T cells (CD3+) and macrophages (CD68+).	support
