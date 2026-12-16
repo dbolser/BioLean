@@ -85,6 +85,9 @@
 "NCBITaxon:9254"
 ]
 },
+"later": [
+"2026-11-09"
+],
 "terms": {
 "NCBITaxon:1": {
 "label": "root",
@@ -140,6 +143,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:10197": {
+"label": "Ctenophora <comb jellies>",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6072"
+],
+"replaced_by": []
+},
 "NCBITaxon:10239": {
 "label": "Viruses",
 "obsolete": false,
@@ -180,11 +191,131 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:10293": {
+"label": "Alphaherpesvirinae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3044472"
+],
+"replaced_by": []
+},
+"NCBITaxon:10294": {
+"label": "Simplexvirus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:10293"
+],
+"replaced_by": []
+},
+"NCBITaxon:10298": {
+"label": "Human alphaherpesvirus 1",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3050292"
+],
+"replaced_by": []
+},
+"NCBITaxon:10374": {
+"label": "Gammaherpesvirinae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3044472"
+],
+"replaced_by": []
+},
+"NCBITaxon:10375": {
+"label": "Lymphocryptovirus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:10374"
+],
+"replaced_by": []
+},
+"NCBITaxon:10376": {
+"label": "human gammaherpesvirus 4",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3050299"
+],
+"replaced_by": []
+},
+"NCBITaxon:104431": {
+"label": "Obtectomera",
+"obsolete": false,
+"parents": [
+"NCBITaxon:37567"
+],
+"replaced_by": []
+},
+"NCBITaxon:10508": {
+"label": "Adenoviridae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732559"
+],
+"replaced_by": []
+},
+"NCBITaxon:10509": {
+"label": "Mastadenovirus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:10508"
+],
+"replaced_by": []
+},
+"NCBITaxon:10535": {
+"label": "unidentified adenovirus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:346173"
+],
+"replaced_by": []
+},
+"NCBITaxon:10623": {
+"label": "Kappapapillomavirus 2",
+"obsolete": false,
+"parents": [
+"NCBITaxon:325457"
+],
+"replaced_by": []
+},
 "NCBITaxon:1092586": {
 "label": "environmental samples <mammals>",
 "obsolete": false,
 "parents": [
 "NCBITaxon:40674"
+],
+"replaced_by": []
+},
+"NCBITaxon:11040": {
+"label": "Rubivirus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2560066"
+],
+"replaced_by": []
+},
+"NCBITaxon:11041": {
+"label": "Rubella virus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2846071"
+],
+"replaced_by": []
+},
+"NCBITaxon:1113537": {
+"label": "Chlamydia/Chlamydophila group",
+"obsolete": false,
+"parents": [
+"NCBITaxon:809"
+],
+"replaced_by": []
+},
+"NCBITaxon:11157": {
+"label": "Mononegavirales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2497574"
 ],
 "replaced_by": []
 },
@@ -196,11 +327,59 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:1118153": {
+"label": "Halomonas sp. GFAJ-1",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2609666"
+],
+"replaced_by": []
+},
+"NCBITaxon:112252": {
+"label": "Fungi incertae sedis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:4751"
+],
+"replaced_by": []
+},
+"NCBITaxon:11266": {
+"label": "Filoviridae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:11157"
+],
+"replaced_by": []
+},
 "NCBITaxon:1131320": {
 "label": "Euglenaceae",
 "obsolete": false,
 "parents": [
 "NCBITaxon:86650"
+],
+"replaced_by": []
+},
+"NCBITaxon:1142": {
+"label": "Synechocystis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1890428"
+],
+"replaced_by": []
+},
+"NCBITaxon:114292": {
+"label": "typhus group",
+"obsolete": false,
+"parents": [
+"NCBITaxon:780"
+],
+"replaced_by": []
+},
+"NCBITaxon:1148": {
+"label": "Synechocystis sp. PCC 6803",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2640012"
 ],
 "replaced_by": []
 },
@@ -220,6 +399,22 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:11676": {
+"label": "Human immunodeficiency virus 1",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3418650"
+],
+"replaced_by": []
+},
+"NCBITaxon:11709": {
+"label": "Human immunodeficiency virus 2",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3418651"
+],
+"replaced_by": []
+},
 "NCBITaxon:117570": {
 "label": "Teleostomi",
 "obsolete": false,
@@ -236,11 +431,43 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:11886": {
+"label": "Rous sarcoma virus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3426270"
+],
+"replaced_by": []
+},
 "NCBITaxon:118883": {
 "label": "Sulfolobaceae",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2281"
+],
+"replaced_by": []
+},
+"NCBITaxon:119089": {
+"label": "Chromadorea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6231"
+],
+"replaced_by": []
+},
+"NCBITaxon:119195": {
+"label": "Galeoidea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:119197"
+],
+"replaced_by": []
+},
+"NCBITaxon:119197": {
+"label": "Galeomorphii",
+"obsolete": false,
+"parents": [
+"NCBITaxon:119203"
 ],
 "replaced_by": []
 },
@@ -268,11 +495,27 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:12234": {
+"label": "Tobamovirus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:675071"
+],
+"replaced_by": []
+},
 "NCBITaxon:1224": {
 "label": "Pseudomonadota",
 "obsolete": false,
 "parents": [
 "NCBITaxon:3379134"
+],
+"replaced_by": []
+},
+"NCBITaxon:12242": {
+"label": "Tobacco mosaic virus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3432891"
 ],
 "replaced_by": []
 },
@@ -300,6 +543,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:1279": {
+"label": "Staphylococcus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:90964"
+],
+"replaced_by": []
+},
 "NCBITaxon:127916": {
 "label": "Ichthyosporea",
 "obsolete": false,
@@ -308,11 +559,99 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:1292243": {
+"label": "Continenticola",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6159"
+],
+"replaced_by": []
+},
+"NCBITaxon:1292253": {
+"label": "Geoplanoidea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1292243"
+],
+"replaced_by": []
+},
+"NCBITaxon:1297": {
+"label": "Deinococcota",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3384194"
+],
+"replaced_by": []
+},
+"NCBITaxon:1300": {
+"label": "Streptococcaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:186826"
+],
+"replaced_by": []
+},
+"NCBITaxon:1301": {
+"label": "Streptococcus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1300"
+],
+"replaced_by": []
+},
+"NCBITaxon:1304792": {
+"label": "Tenebrionidae incertae sedis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:7065"
+],
+"replaced_by": []
+},
+"NCBITaxon:1307775": {
+"label": "Anserineae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1307796"
+],
+"replaced_by": []
+},
+"NCBITaxon:1307796": {
+"label": "Chenopodioideae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3563"
+],
+"replaced_by": []
+},
+"NCBITaxon:131213": {
+"label": "Chlorokybophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:35493"
+],
+"replaced_by": []
+},
+"NCBITaxon:131220": {
+"label": "Klebsormidiophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:35493"
+],
+"replaced_by": []
+},
 "NCBITaxon:131221": {
 "label": "Streptophytina",
 "obsolete": false,
 "parents": [
 "NCBITaxon:35493"
+],
+"replaced_by": []
+},
+"NCBITaxon:1313": {
+"label": "Streptococcus pneumoniae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1301"
 ],
 "replaced_by": []
 },
@@ -332,11 +671,139 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:1329911": {
+"label": "Toxicofera",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1329912"
+],
+"replaced_by": []
+},
+"NCBITaxon:1329912": {
+"label": "Episquamata",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1329950"
+],
+"replaced_by": []
+},
+"NCBITaxon:1329950": {
+"label": "Unidentata",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1329961"
+],
+"replaced_by": []
+},
+"NCBITaxon:1329961": {
+"label": "Bifurcata",
+"obsolete": false,
+"parents": [
+"NCBITaxon:8509"
+],
+"replaced_by": []
+},
 "NCBITaxon:1338369": {
 "label": "Dipnotetrapodomorpha",
 "obsolete": false,
 "parents": [
 "NCBITaxon:8287"
+],
+"replaced_by": []
+},
+"NCBITaxon:135617": {
+"label": "Thiotrichaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:72273"
+],
+"replaced_by": []
+},
+"NCBITaxon:135619": {
+"label": "Oceanospirillales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1236"
+],
+"replaced_by": []
+},
+"NCBITaxon:135623": {
+"label": "Vibrionales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1236"
+],
+"replaced_by": []
+},
+"NCBITaxon:135625": {
+"label": "Pasteurellales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1236"
+],
+"replaced_by": []
+},
+"NCBITaxon:136": {
+"label": "Spirochaetales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:203692"
+],
+"replaced_by": []
+},
+"NCBITaxon:136419": {
+"label": "Cercozoa",
+"obsolete": false,
+"parents": [
+"NCBITaxon:543769"
+],
+"replaced_by": []
+},
+"NCBITaxon:13814": {
+"label": "Marsileaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:74353"
+],
+"replaced_by": []
+},
+"NCBITaxon:13815": {
+"label": "Marsilea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:13814"
+],
+"replaced_by": []
+},
+"NCBITaxon:1385": {
+"label": "Caryophanales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:91061"
+],
+"replaced_by": []
+},
+"NCBITaxon:1386": {
+"label": "Bacillus <firmicutes>",
+"obsolete": false,
+"parents": [
+"NCBITaxon:186817"
+],
+"replaced_by": []
+},
+"NCBITaxon:139": {
+"label": "Borreliella burgdorferi",
+"obsolete": false,
+"parents": [
+"NCBITaxon:64895"
+],
+"replaced_by": []
+},
+"NCBITaxon:1392": {
+"label": "Bacillus anthracis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:86661"
 ],
 "replaced_by": []
 },
@@ -353,6 +820,14 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:2759"
+],
+"replaced_by": []
+},
+"NCBITaxon:140493": {
+"label": "Tentaculata",
+"obsolete": false,
+"parents": [
+"NCBITaxon:10197"
 ],
 "replaced_by": []
 },
@@ -412,11 +887,43 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:1446379": {
+"label": "Cupressales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2821351"
+],
+"replaced_by": []
+},
 "NCBITaxon:1446380": {
 "label": "Pinales",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2821352"
+],
+"replaced_by": []
+},
+"NCBITaxon:1450746": {
+"label": "Pithovirus sibericum",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3426242"
+],
+"replaced_by": []
+},
+"NCBITaxon:147100": {
+"label": "Rhabditophora",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6157"
+],
+"replaced_by": []
+},
+"NCBITaxon:147367": {
+"label": "Oryzoideae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:359160"
 ],
 "replaced_by": []
 },
@@ -428,11 +935,43 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:147369": {
+"label": "Panicoideae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:147370"
+],
+"replaced_by": []
+},
+"NCBITaxon:147370": {
+"label": "PACMAD clade",
+"obsolete": false,
+"parents": [
+"NCBITaxon:4479"
+],
+"replaced_by": []
+},
+"NCBITaxon:147380": {
+"label": "Oryzeae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:147367"
+],
+"replaced_by": []
+},
 "NCBITaxon:147389": {
 "label": "Triticeae",
 "obsolete": false,
 "parents": [
 "NCBITaxon:1648038"
+],
+"replaced_by": []
+},
+"NCBITaxon:147429": {
+"label": "Andropogoneae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1648033"
 ],
 "replaced_by": []
 },
@@ -452,11 +991,131 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:1489341": {
+"label": "Osteoglossocephalai",
+"obsolete": false,
+"parents": [
+"NCBITaxon:32443"
+],
+"replaced_by": []
+},
+"NCBITaxon:151340": {
+"label": "Papillomaviridae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732533"
+],
+"replaced_by": []
+},
+"NCBITaxon:151341": {
+"label": "Polyomaviridae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732532"
+],
+"replaced_by": []
+},
+"NCBITaxon:1521262": {
+"label": "Polypodiidae <ferns>",
+"obsolete": false,
+"parents": [
+"NCBITaxon:241806"
+],
+"replaced_by": []
+},
+"NCBITaxon:1523891": {
+"label": "Haemorhous",
+"obsolete": false,
+"parents": [
+"NCBITaxon:37599"
+],
+"replaced_by": []
+},
+"NCBITaxon:153057": {
+"label": "Alpharetrovirus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:327045"
+],
+"replaced_by": []
+},
+"NCBITaxon:1549675": {
+"label": "Galloanserae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:8825"
+],
+"replaced_by": []
+},
+"NCBITaxon:157": {
+"label": "Treponema",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2845253"
+],
+"replaced_by": []
+},
+"NCBITaxon:1570291": {
+"label": "Ebola virus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3052462"
+],
+"replaced_by": []
+},
+"NCBITaxon:160": {
+"label": "Treponema pallidum",
+"obsolete": false,
+"parents": [
+"NCBITaxon:157"
+],
+"replaced_by": []
+},
+"NCBITaxon:1639119": {
+"label": "Plasmodiidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:5819"
+],
+"replaced_by": []
+},
+"NCBITaxon:1643685": {
+"label": "Borreliaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:136"
+],
+"replaced_by": []
+},
+"NCBITaxon:1644056": {
+"label": "Haloferacaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2235"
+],
+"replaced_by": []
+},
 "NCBITaxon:1648017": {
 "label": "Hordeinae",
 "obsolete": false,
 "parents": [
 "NCBITaxon:147389"
+],
+"replaced_by": []
+},
+"NCBITaxon:1648021": {
+"label": "Oryzinae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:147380"
+],
+"replaced_by": []
+},
+"NCBITaxon:1648029": {
+"label": "Tripsacinae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:147429"
 ],
 "replaced_by": []
 },
@@ -468,6 +1127,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:1648033": {
+"label": "Andropogonodae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:147369"
+],
+"replaced_by": []
+},
 "NCBITaxon:1648038": {
 "label": "Triticodae",
 "obsolete": false,
@@ -476,11 +1143,107 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:1649845": {
+"label": "Yersinia pseudotuberculosis complex",
+"obsolete": false,
+"parents": [
+"NCBITaxon:629"
+],
+"replaced_by": []
+},
+"NCBITaxon:1653": {
+"label": "Corynebacteriaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:85007"
+],
+"replaced_by": []
+},
+"NCBITaxon:1716": {
+"label": "Corynebacterium",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1653"
+],
+"replaced_by": []
+},
+"NCBITaxon:1717": {
+"label": "Corynebacterium diphtheriae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1716"
+],
+"replaced_by": []
+},
+"NCBITaxon:175121": {
+"label": "Passeroidea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9126"
+],
+"replaced_by": []
+},
+"NCBITaxon:1760": {
+"label": "Actinomycetes",
+"obsolete": false,
+"parents": [
+"NCBITaxon:201174"
+],
+"replaced_by": []
+},
+"NCBITaxon:1762": {
+"label": "Mycobacteriaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:85007"
+],
+"replaced_by": []
+},
+"NCBITaxon:1763": {
+"label": "Mycobacterium",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1762"
+],
+"replaced_by": []
+},
 "NCBITaxon:1767183": {
 "label": "unclassified Metazoa",
 "obsolete": false,
 "parents": [
 "NCBITaxon:33208"
+],
+"replaced_by": []
+},
+"NCBITaxon:1769": {
+"label": "Mycobacterium leprae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1763"
+],
+"replaced_by": []
+},
+"NCBITaxon:1773": {
+"label": "Mycobacterium tuberculosis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:77643"
+],
+"replaced_by": []
+},
+"NCBITaxon:1779146": {
+"label": "Heteroscleromorpha",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6042"
+],
+"replaced_by": []
+},
+"NCBITaxon:1783257": {
+"label": "PVC group",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3379134"
 ],
 "replaced_by": []
 },
@@ -508,11 +1271,35 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:178475": {
+"label": "Niphatidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6049"
+],
+"replaced_by": []
+},
+"NCBITaxon:178513": {
+"label": "Amphimedon",
+"obsolete": false,
+"parents": [
+"NCBITaxon:178475"
+],
+"replaced_by": []
+},
 "NCBITaxon:1798711": {
 "label": "Cyanobacteriota/Melainabacteria group",
 "obsolete": false,
 "parents": [
 "NCBITaxon:1783272"
+],
+"replaced_by": []
+},
+"NCBITaxon:180229": {
+"label": "Euamoebida",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2681632"
 ],
 "replaced_by": []
 },
@@ -524,11 +1311,75 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:183925": {
+"label": "Methanobacteria",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2283794"
+],
+"replaced_by": []
+},
 "NCBITaxon:183963": {
 "label": "Halobacteria",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2290931"
+],
+"replaced_by": []
+},
+"NCBITaxon:183967": {
+"label": "Thermoplasmata",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2283796"
+],
+"replaced_by": []
+},
+"NCBITaxon:184922": {
+"label": "Giardia lamblia ATCC 50803",
+"obsolete": false,
+"parents": [
+"NCBITaxon:5741"
+],
+"replaced_by": []
+},
+"NCBITaxon:186623": {
+"label": "Actinopteri",
+"obsolete": false,
+"parents": [
+"NCBITaxon:7898"
+],
+"replaced_by": []
+},
+"NCBITaxon:186625": {
+"label": "Clupeocephala",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1489341"
+],
+"replaced_by": []
+},
+"NCBITaxon:186626": {
+"label": "Otophysi",
+"obsolete": false,
+"parents": [
+"NCBITaxon:32519"
+],
+"replaced_by": []
+},
+"NCBITaxon:186627": {
+"label": "Cypriniphysae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:186626"
+],
+"replaced_by": []
+},
+"NCBITaxon:186634": {
+"label": "Otomorpha",
+"obsolete": false,
+"parents": [
+"NCBITaxon:186625"
 ],
 "replaced_by": []
 },
@@ -548,11 +1399,99 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:186817": {
+"label": "Bacillaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1385"
+],
+"replaced_by": []
+},
+"NCBITaxon:186822": {
+"label": "Paenibacillaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1385"
+],
+"replaced_by": []
+},
 "NCBITaxon:186826": {
 "label": "Lactobacillales",
 "obsolete": false,
 "parents": [
 "NCBITaxon:91061"
+],
+"replaced_by": []
+},
+"NCBITaxon:1869227": {
+"label": "bacterium",
+"obsolete": false,
+"parents": [
+"NCBITaxon:49928"
+],
+"replaced_by": []
+},
+"NCBITaxon:188786": {
+"label": "Thermaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:68933"
+],
+"replaced_by": []
+},
+"NCBITaxon:188787": {
+"label": "Deinococci",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1297"
+],
+"replaced_by": []
+},
+"NCBITaxon:1890422": {
+"label": "Gloeobacteraceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:307595"
+],
+"replaced_by": []
+},
+"NCBITaxon:1890424": {
+"label": "Synechococcales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3028117"
+],
+"replaced_by": []
+},
+"NCBITaxon:1890428": {
+"label": "Merismopediaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1890424"
+],
+"replaced_by": []
+},
+"NCBITaxon:1891714": {
+"label": "Betapolyomavirus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:151341"
+],
+"replaced_by": []
+},
+"NCBITaxon:1891767": {
+"label": "Betapolyomavirus macacae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1891714"
+],
+"replaced_by": []
+},
+"NCBITaxon:1903411": {
+"label": "Yersiniaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:91347"
 ],
 "replaced_by": []
 },
@@ -604,6 +1543,78 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:201174": {
+"label": "Actinomycetota",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1783272"
+],
+"replaced_by": []
+},
+"NCBITaxon:2022461": {
+"label": "Candidatus Thiomargarita sp. Lot2",
+"obsolete": false,
+"parents": [
+"NCBITaxon:90372"
+],
+"replaced_by": []
+},
+"NCBITaxon:2023203": {
+"label": "Pithoviridae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3421325"
+],
+"replaced_by": []
+},
+"NCBITaxon:203691": {
+"label": "Spirochaetota",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3379134"
+],
+"replaced_by": []
+},
+"NCBITaxon:203692": {
+"label": "Spirochaetia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:203691"
+],
+"replaced_by": []
+},
+"NCBITaxon:204428": {
+"label": "Chlamydiota",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1783257"
+],
+"replaced_by": []
+},
+"NCBITaxon:204429": {
+"label": "Chlamydiia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:204428"
+],
+"replaced_by": []
+},
+"NCBITaxon:206351": {
+"label": "Neisseriales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:28216"
+],
+"replaced_by": []
+},
+"NCBITaxon:207245": {
+"label": "Fornicata",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2611341"
+],
+"replaced_by": []
+},
 "NCBITaxon:207598": {
 "label": "Homininae",
 "obsolete": false,
@@ -612,11 +1623,59 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:2085": {
+"label": "Mycoplasmatales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:31969"
+],
+"replaced_by": []
+},
+"NCBITaxon:209": {
+"label": "Helicobacter",
+"obsolete": false,
+"parents": [
+"NCBITaxon:72293"
+],
+"replaced_by": []
+},
+"NCBITaxon:2092": {
+"label": "Mycoplasmataceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2085"
+],
+"replaced_by": []
+},
+"NCBITaxon:2093": {
+"label": "Mycoplasma",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2092"
+],
+"replaced_by": []
+},
+"NCBITaxon:210": {
+"label": "Helicobacter pylori",
+"obsolete": false,
+"parents": [
+"NCBITaxon:209"
+],
+"replaced_by": []
+},
 "NCBITaxon:212041": {
 "label": "environmental samples <animals,kingdom Metazoa>",
 "obsolete": false,
 "parents": [
 "NCBITaxon:33208"
+],
+"replaced_by": []
+},
+"NCBITaxon:213849": {
+"label": "Campylobacterales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3031852"
 ],
 "replaced_by": []
 },
@@ -636,11 +1695,67 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:2158": {
+"label": "Methanobacteriales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:183925"
+],
+"replaced_by": []
+},
+"NCBITaxon:2159": {
+"label": "Methanobacteriaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2158"
+],
+"replaced_by": []
+},
+"NCBITaxon:216769": {
+"label": "Buchnereae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:91896"
+],
+"replaced_by": []
+},
+"NCBITaxon:216770": {
+"label": "Orobancheae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:91896"
+],
+"replaced_by": []
+},
 "NCBITaxon:2169561": {
 "label": "Ortervirales",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2732514"
+],
+"replaced_by": []
+},
+"NCBITaxon:2169595": {
+"label": "Firstpapillomavirinae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:151340"
+],
+"replaced_by": []
+},
+"NCBITaxon:2172": {
+"label": "Methanobrevibacter",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2159"
+],
+"replaced_by": []
+},
+"NCBITaxon:2173": {
+"label": "Methanobrevibacter smithii",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2172"
 ],
 "replaced_by": []
 },
@@ -676,11 +1791,43 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:2246": {
+"label": "Haloferax volcanii",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2251"
+],
+"replaced_by": []
+},
+"NCBITaxon:2251": {
+"label": "Haloferax",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1644056"
+],
+"replaced_by": []
+},
 "NCBITaxon:2281": {
 "label": "Sulfolobales",
 "obsolete": false,
 "parents": [
 "NCBITaxon:183924"
+],
+"replaced_by": []
+},
+"NCBITaxon:2283794": {
+"label": "Methanomada group",
+"obsolete": false,
+"parents": [
+"NCBITaxon:28890"
+],
+"replaced_by": []
+},
+"NCBITaxon:2283796": {
+"label": "Thermoplasmatota",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3366610"
 ],
 "replaced_by": []
 },
@@ -708,11 +1855,67 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:2301": {
+"label": "Thermoplasmatales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:183967"
+],
+"replaced_by": []
+},
+"NCBITaxon:2301116": {
+"label": "Rhabditina",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6236"
+],
+"replaced_by": []
+},
+"NCBITaxon:2301119": {
+"label": "Rhabditomorpha",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2301116"
+],
+"replaced_by": []
+},
+"NCBITaxon:2302": {
+"label": "Thermoplasma",
+"obsolete": false,
+"parents": [
+"NCBITaxon:46659"
+],
+"replaced_by": []
+},
+"NCBITaxon:2303": {
+"label": "Thermoplasma acidophilum",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2302"
+],
+"replaced_by": []
+},
 "NCBITaxon:2323": {
 "label": "Bacteria incertae sedis",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2"
+],
+"replaced_by": []
+},
+"NCBITaxon:235220": {
+"label": "Nosema whitei",
+"obsolete": false,
+"parents": [
+"NCBITaxon:27977"
+],
+"replaced_by": []
+},
+"NCBITaxon:241806": {
+"label": "Polypodiopsida",
+"obsolete": false,
+"parents": [
+"NCBITaxon:78536"
 ],
 "replaced_by": []
 },
@@ -724,11 +1927,51 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:2497569": {
+"label": "Negarnaviricota",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732396"
+],
+"replaced_by": []
+},
+"NCBITaxon:2497570": {
+"label": "Haploviricotina",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2497569"
+],
+"replaced_by": []
+},
+"NCBITaxon:2497574": {
+"label": "Monjiviricetes",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2497570"
+],
+"replaced_by": []
+},
 "NCBITaxon:2559587": {
 "label": "Riboviria",
 "obsolete": false,
 "parents": [
 "NCBITaxon:10239"
+],
+"replaced_by": []
+},
+"NCBITaxon:2560066": {
+"label": "Matonaviridae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732543"
+],
+"replaced_by": []
+},
+"NCBITaxon:25611": {
+"label": "Sequoia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3367"
 ],
 "replaced_by": []
 },
@@ -772,6 +2015,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:2609666": {
+"label": "unclassified Halomonas",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2745"
+],
+"replaced_by": []
+},
 "NCBITaxon:2611341": {
 "label": "Metamonada",
 "obsolete": false,
@@ -788,6 +2039,30 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:262": {
+"label": "Francisella",
+"obsolete": false,
+"parents": [
+"NCBITaxon:34064"
+],
+"replaced_by": []
+},
+"NCBITaxon:263": {
+"label": "Francisella tularensis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:262"
+],
+"replaced_by": []
+},
+"NCBITaxon:2640012": {
+"label": "unclassified Synechocystis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1142"
+],
+"replaced_by": []
+},
 "NCBITaxon:2653789": {
 "label": "Whippomorpha",
 "obsolete": false,
@@ -801,6 +2076,14 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:2653789"
+],
+"replaced_by": []
+},
+"NCBITaxon:2681632": {
+"label": "Elardia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:555369"
 ],
 "replaced_by": []
 },
@@ -836,6 +2119,22 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:2692248": {
+"label": "core chlorophytes",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3041"
+],
+"replaced_by": []
+},
+"NCBITaxon:2696291": {
+"label": "Ochrophyta",
+"obsolete": false,
+"parents": [
+"NCBITaxon:33634"
+],
+"replaced_by": []
+},
 "NCBITaxon:2697495": {
 "label": "Spiralia",
 "obsolete": false,
@@ -860,11 +2159,131 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:270": {
+"label": "Thermus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:188786"
+],
+"replaced_by": []
+},
 "NCBITaxon:2704141": {
 "label": "Euglenophyceae",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2570567"
+],
+"replaced_by": []
+},
+"NCBITaxon:2704647": {
+"label": "Metakinetoplastina",
+"obsolete": false,
+"parents": [
+"NCBITaxon:5653"
+],
+"replaced_by": []
+},
+"NCBITaxon:2704949": {
+"label": "Trypanosomatida",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2704647"
+],
+"replaced_by": []
+},
+"NCBITaxon:271": {
+"label": "Thermus aquaticus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:270"
+],
+"replaced_by": []
+},
+"NCBITaxon:2731341": {
+"label": "Duplodnaviria",
+"obsolete": false,
+"parents": [
+"NCBITaxon:10239"
+],
+"replaced_by": []
+},
+"NCBITaxon:2731342": {
+"label": "Floreoviria",
+"obsolete": false,
+"parents": [
+"NCBITaxon:10239"
+],
+"replaced_by": []
+},
+"NCBITaxon:2731360": {
+"label": "Heunggongvirae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2731341"
+],
+"replaced_by": []
+},
+"NCBITaxon:2731361": {
+"label": "Peploviricota",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2731360"
+],
+"replaced_by": []
+},
+"NCBITaxon:2731363": {
+"label": "Herviviricetes",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2731361"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732004": {
+"label": "Varidnaviria",
+"obsolete": false,
+"parents": [
+"NCBITaxon:10239"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732005": {
+"label": "Bamfordvirae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732004"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732007": {
+"label": "Nucleocytoviricota",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732005"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732008": {
+"label": "Preplasmiviricota",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732005"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732092": {
+"label": "Shotokuvirae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2731342"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732396": {
+"label": "Orthornavirae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2559587"
 ],
 "replaced_by": []
 },
@@ -876,6 +2295,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:2732406": {
+"label": "Kitrinoviricota",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732396"
+],
+"replaced_by": []
+},
 "NCBITaxon:2732409": {
 "label": "Artverviricota",
 "obsolete": false,
@@ -884,11 +2311,115 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:2732415": {
+"label": "Cossaviricota",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732092"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732421": {
+"label": "Papovaviricetes",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732415"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732461": {
+"label": "Alsuviricetes",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732406"
+],
+"replaced_by": []
+},
 "NCBITaxon:2732514": {
 "label": "Revtraviricetes",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2732409"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732523": {
+"label": "Megaviricetes",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732007"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732532": {
+"label": "Sepolyvirales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732421"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732533": {
+"label": "Zurhausenvirales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732421"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732543": {
+"label": "Hepelivirales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732461"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732544": {
+"label": "Martellivirales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732461"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732555": {
+"label": "Pimascovirales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732523"
+],
+"replaced_by": []
+},
+"NCBITaxon:2732559": {
+"label": "Rowavirales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3412727"
+],
+"replaced_by": []
+},
+"NCBITaxon:2743709": {
+"label": "Danionidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:30727"
+],
+"replaced_by": []
+},
+"NCBITaxon:2743711": {
+"label": "Danioninae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2743709"
+],
+"replaced_by": []
+},
+"NCBITaxon:2745": {
+"label": "Halomonas",
+"obsolete": false,
+"parents": [
+"NCBITaxon:28256"
 ],
 "replaced_by": []
 },
@@ -916,6 +2447,46 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:27921": {
+"label": "Lobata",
+"obsolete": false,
+"parents": [
+"NCBITaxon:140493"
+],
+"replaced_by": []
+},
+"NCBITaxon:27922": {
+"label": "Mnemiopsis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:51105"
+],
+"replaced_by": []
+},
+"NCBITaxon:27923": {
+"label": "Mnemiopsis leidyi",
+"obsolete": false,
+"parents": [
+"NCBITaxon:27922"
+],
+"replaced_by": []
+},
+"NCBITaxon:27974": {
+"label": "Nosematidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6032"
+],
+"replaced_by": []
+},
+"NCBITaxon:27977": {
+"label": "Nosema",
+"obsolete": false,
+"parents": [
+"NCBITaxon:27974"
+],
+"replaced_by": []
+},
 "NCBITaxon:28009": {
 "label": "Choanoflagellata",
 "obsolete": false,
@@ -932,11 +2503,163 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:2812636": {
+"label": "CS clade",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3166"
+],
+"replaced_by": []
+},
+"NCBITaxon:28211": {
+"label": "Alphaproteobacteria",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1224"
+],
+"replaced_by": []
+},
+"NCBITaxon:2821351": {
+"label": "Conifers II",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3313"
+],
+"replaced_by": []
+},
 "NCBITaxon:2821352": {
 "label": "Conifers I",
 "obsolete": false,
 "parents": [
 "NCBITaxon:3313"
+],
+"replaced_by": []
+},
+"NCBITaxon:28216": {
+"label": "Betaproteobacteria",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1224"
+],
+"replaced_by": []
+},
+"NCBITaxon:2825": {
+"label": "Chrysophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2696291"
+],
+"replaced_by": []
+},
+"NCBITaxon:28256": {
+"label": "Halomonadaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:135619"
+],
+"replaced_by": []
+},
+"NCBITaxon:2830": {
+"label": "Haptophyta",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2608109"
+],
+"replaced_by": []
+},
+"NCBITaxon:2833": {
+"label": "Xanthophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:569578"
+],
+"replaced_by": []
+},
+"NCBITaxon:2836": {
+"label": "Bacillariophyta",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2696291"
+],
+"replaced_by": []
+},
+"NCBITaxon:28376": {
+"label": "Anolis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3843548"
+],
+"replaced_by": []
+},
+"NCBITaxon:28377": {
+"label": "Anolis carolinensis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:28376"
+],
+"replaced_by": []
+},
+"NCBITaxon:2845253": {
+"label": "Treponemataceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3120456"
+],
+"replaced_by": []
+},
+"NCBITaxon:2846071": {
+"label": "Rubivirus rubellae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:11040"
+],
+"replaced_by": []
+},
+"NCBITaxon:2864": {
+"label": "Dinophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:33630"
+],
+"replaced_by": []
+},
+"NCBITaxon:2870": {
+"label": "Phaeophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:569578"
+],
+"replaced_by": []
+},
+"NCBITaxon:2877": {
+"label": "Ectocarpales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2870"
+],
+"replaced_by": []
+},
+"NCBITaxon:2878": {
+"label": "Ectocarpaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2877"
+],
+"replaced_by": []
+},
+"NCBITaxon:2879": {
+"label": "Ectocarpus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2878"
+],
+"replaced_by": []
+},
+"NCBITaxon:2880": {
+"label": "Ectocarpus siliculosus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2879"
 ],
 "replaced_by": []
 },
@@ -964,6 +2687,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:29197": {
+"label": "Chlorarachniophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:136419"
+],
+"replaced_by": []
+},
 "NCBITaxon:29294": {
 "label": "Archaea incertae sedis",
 "obsolete": false,
@@ -977,6 +2708,14 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:2"
+],
+"replaced_by": []
+},
+"NCBITaxon:29547": {
+"label": "Campylobacterota",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3379134"
 ],
 "replaced_by": []
 },
@@ -996,11 +2735,27 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:3028117": {
+"label": "Cyanophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1117"
+],
+"replaced_by": []
+},
 "NCBITaxon:3031715": {
 "label": "Candidatus Deferrimicrobiota",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2"
+],
+"replaced_by": []
+},
+"NCBITaxon:3031852": {
+"label": "Epsilonproteobacteria",
+"obsolete": false,
+"parents": [
+"NCBITaxon:29547"
 ],
 "replaced_by": []
 },
@@ -1044,11 +2799,123 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:3042": {
+"label": "Chlamydomonadales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2812636"
+],
+"replaced_by": []
+},
+"NCBITaxon:30427": {
+"label": "Haemorhous mexicanus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1523891"
+],
+"replaced_by": []
+},
+"NCBITaxon:3044472": {
+"label": "Orthoherpesviridae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:548681"
+],
+"replaced_by": []
+},
+"NCBITaxon:3044781": {
+"label": "Orthoebolavirus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:11266"
+],
+"replaced_by": []
+},
+"NCBITaxon:304573": {
+"label": "Coleochaetophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:131221"
+],
+"replaced_by": []
+},
+"NCBITaxon:304574": {
+"label": "Charophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:131221"
+],
+"replaced_by": []
+},
+"NCBITaxon:30483": {
+"label": "Carcharhiniformes",
+"obsolete": false,
+"parents": [
+"NCBITaxon:119195"
+],
+"replaced_by": []
+},
+"NCBITaxon:3050292": {
+"label": "Simplexvirus humanalpha1",
+"obsolete": false,
+"parents": [
+"NCBITaxon:10294"
+],
+"replaced_by": []
+},
+"NCBITaxon:3050299": {
+"label": "Lymphocryptovirus humangamma4",
+"obsolete": false,
+"parents": [
+"NCBITaxon:10375"
+],
+"replaced_by": []
+},
+"NCBITaxon:3051": {
+"label": "Chlamydomonadaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3042"
+],
+"replaced_by": []
+},
+"NCBITaxon:3052": {
+"label": "Chlamydomonas",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3051"
+],
+"replaced_by": []
+},
+"NCBITaxon:3052462": {
+"label": "Orthoebolavirus zairense",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3044781"
+],
+"replaced_by": []
+},
+"NCBITaxon:3055": {
+"label": "Chlamydomonas reinhardtii",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3052"
+],
+"replaced_by": []
+},
 "NCBITaxon:3071909": {
 "label": "Candidatus Moduliflexota",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2"
+],
+"replaced_by": []
+},
+"NCBITaxon:30727": {
+"label": "Cyprinoidei",
+"obsolete": false,
+"parents": [
+"NCBITaxon:7952"
 ],
 "replaced_by": []
 },
@@ -1084,11 +2951,35 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:307595": {
+"label": "Gloeobacterales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3028117"
+],
+"replaced_by": []
+},
 "NCBITaxon:3078114": {
 "label": "Neoaves",
 "obsolete": false,
 "parents": [
 "NCBITaxon:8825"
+],
+"replaced_by": []
+},
+"NCBITaxon:3120456": {
+"label": "Treponematales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:203692"
+],
+"replaced_by": []
+},
+"NCBITaxon:31262": {
+"label": "Dugesiidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1292253"
 ],
 "replaced_by": []
 },
@@ -1124,6 +3015,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:314294": {
+"label": "Cercopithecoidea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9526"
+],
+"replaced_by": []
+},
 "NCBITaxon:314295": {
 "label": "Hominoidea",
 "obsolete": false,
@@ -1132,11 +3031,35 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:3153073": {
+"label": "Alphapithovirus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3424857"
+],
+"replaced_by": []
+},
+"NCBITaxon:3166": {
+"label": "Chlorophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2692248"
+],
+"replaced_by": []
+},
 "NCBITaxon:3193": {
 "label": "Embryophyta",
 "obsolete": false,
 "parents": [
 "NCBITaxon:131221"
+],
+"replaced_by": []
+},
+"NCBITaxon:31969": {
+"label": "Mollicutes",
+"obsolete": false,
+"parents": [
+"NCBITaxon:544448"
 ],
 "replaced_by": []
 },
@@ -1180,6 +3103,22 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:32443": {
+"label": "Teleostei",
+"obsolete": false,
+"parents": [
+"NCBITaxon:41665"
+],
+"replaced_by": []
+},
+"NCBITaxon:32519": {
+"label": "Ostariophysi",
+"obsolete": false,
+"parents": [
+"NCBITaxon:186634"
+],
+"replaced_by": []
+},
 "NCBITaxon:32523": {
 "label": "Tetrapoda",
 "obsolete": false,
@@ -1204,6 +3143,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:325457": {
+"label": "Kappapapillomavirus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2169595"
+],
+"replaced_by": []
+},
 "NCBITaxon:32561": {
 "label": "Sauria",
 "obsolete": false,
@@ -1217,6 +3164,22 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:11632"
+],
+"replaced_by": []
+},
+"NCBITaxon:33071": {
+"label": "Gloeobacter",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1890422"
+],
+"replaced_by": []
+},
+"NCBITaxon:33072": {
+"label": "Gloeobacter violaceus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:33071"
 ],
 "replaced_by": []
 },
@@ -1300,6 +3263,22 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:333750": {
+"label": "Alphapapillomavirus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2169595"
+],
+"replaced_by": []
+},
+"NCBITaxon:333760": {
+"label": "Human papillomavirus 16",
+"obsolete": false,
+"parents": [
+"NCBITaxon:337041"
+],
+"replaced_by": []
+},
 "NCBITaxon:33392": {
 "label": "Endopterygota",
 "obsolete": false,
@@ -1340,6 +3319,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:33634": {
+"label": "Stramenopiles",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2698737"
+],
+"replaced_by": []
+},
 "NCBITaxon:3366610": {
 "label": "Methanobacteriati",
 "obsolete": false,
@@ -1348,11 +3335,27 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:3367": {
+"label": "Cupressaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1446379"
+],
+"replaced_by": []
+},
 "NCBITaxon:33682": {
 "label": "Euglenozoa",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2611352"
+],
+"replaced_by": []
+},
+"NCBITaxon:337041": {
+"label": "Alphapapillomavirus 9",
+"obsolete": false,
+"parents": [
+"NCBITaxon:333750"
 ],
 "replaced_by": []
 },
@@ -1420,11 +3423,107 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:33988": {
+"label": "Rickettsieae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:775"
+],
+"replaced_by": []
+},
 "NCBITaxon:340080": {
 "label": "Parameciidae",
 "obsolete": false,
 "parents": [
 "NCBITaxon:33825"
+],
+"replaced_by": []
+},
+"NCBITaxon:34064": {
+"label": "Francisellaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:72273"
+],
+"replaced_by": []
+},
+"NCBITaxon:3412694": {
+"label": "Polisuviricotina",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732008"
+],
+"replaced_by": []
+},
+"NCBITaxon:3412727": {
+"label": "Pharingeaviricetes",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3412694"
+],
+"replaced_by": []
+},
+"NCBITaxon:3418650": {
+"label": "Lentivirus humimdef1",
+"obsolete": false,
+"parents": [
+"NCBITaxon:11646"
+],
+"replaced_by": []
+},
+"NCBITaxon:3418651": {
+"label": "Lentivirus humimdef2",
+"obsolete": false,
+"parents": [
+"NCBITaxon:11646"
+],
+"replaced_by": []
+},
+"NCBITaxon:3421325": {
+"label": "Ocovirineae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732555"
+],
+"replaced_by": []
+},
+"NCBITaxon:3424857": {
+"label": "Orthopithovirinae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2023203"
+],
+"replaced_by": []
+},
+"NCBITaxon:3426242": {
+"label": "Alphapithovirus siberiense",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3153073"
+],
+"replaced_by": []
+},
+"NCBITaxon:3426270": {
+"label": "Alpharetrovirus avirousar",
+"obsolete": false,
+"parents": [
+"NCBITaxon:153057"
+],
+"replaced_by": []
+},
+"NCBITaxon:3432891": {
+"label": "Tobamovirus tabaci",
+"obsolete": false,
+"parents": [
+"NCBITaxon:12234"
+],
+"replaced_by": []
+},
+"NCBITaxon:346173": {
+"label": "unclassified Mastadenovirus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:10509"
 ],
 "replaced_by": []
 },
@@ -1444,6 +3543,22 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:35218": {
+"label": "Amoebidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:180229"
+],
+"replaced_by": []
+},
+"NCBITaxon:3524": {
+"label": "Caryophyllales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1437201"
+],
+"replaced_by": []
+},
 "NCBITaxon:35493": {
 "label": "Streptophyta",
 "obsolete": false,
@@ -1457,6 +3572,30 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:9845"
+],
+"replaced_by": []
+},
+"NCBITaxon:3561": {
+"label": "Spinacia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1307775"
+],
+"replaced_by": []
+},
+"NCBITaxon:3562": {
+"label": "Spinacia oleracea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3561"
+],
+"replaced_by": []
+},
+"NCBITaxon:3563": {
+"label": "Amaranthaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3524"
 ],
 "replaced_by": []
 },
@@ -1556,11 +3695,35 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:3701064": {
+"label": "Neuropteroidea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3701062"
+],
+"replaced_by": []
+},
 "NCBITaxon:3702": {
 "label": "Arabidopsis thaliana",
 "obsolete": false,
 "parents": [
 "NCBITaxon:3701"
+],
+"replaced_by": []
+},
+"NCBITaxon:37567": {
+"label": "Ditrysia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:41197"
+],
+"replaced_by": []
+},
+"NCBITaxon:37599": {
+"label": "Carduelinae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9133"
 ],
 "replaced_by": []
 },
@@ -1596,11 +3759,35 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:3803": {
+"label": "Fabaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:72025"
+],
+"replaced_by": []
+},
 "NCBITaxon:38254": {
 "label": "Glaucocystophyceae",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2759"
+],
+"replaced_by": []
+},
+"NCBITaxon:38410": {
+"label": "Raphidophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2696291"
+],
+"replaced_by": []
+},
+"NCBITaxon:3843548": {
+"label": "Anolidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:8511"
 ],
 "replaced_by": []
 },
@@ -1620,11 +3807,163 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:39119": {
+"label": "Dictyochophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2696291"
+],
+"replaced_by": []
+},
+"NCBITaxon:39700": {
+"label": "Trypanozoon",
+"obsolete": false,
+"parents": [
+"NCBITaxon:5690"
+],
+"replaced_by": []
+},
+"NCBITaxon:400682": {
+"label": "Amphimedon queenslandica",
+"obsolete": false,
+"parents": [
+"NCBITaxon:178513"
+],
+"replaced_by": []
+},
 "NCBITaxon:40674": {
 "label": "Mammalia",
 "obsolete": false,
 "parents": [
 "NCBITaxon:32524"
+],
+"replaced_by": []
+},
+"NCBITaxon:4069": {
+"label": "Solanales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:91888"
+],
+"replaced_by": []
+},
+"NCBITaxon:4070": {
+"label": "Solanaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:4069"
+],
+"replaced_by": []
+},
+"NCBITaxon:4081": {
+"label": "Solanum lycopersicum",
+"obsolete": false,
+"parents": [
+"NCBITaxon:49274"
+],
+"replaced_by": []
+},
+"NCBITaxon:4107": {
+"label": "Solanum",
+"obsolete": false,
+"parents": [
+"NCBITaxon:424574"
+],
+"replaced_by": []
+},
+"NCBITaxon:41084": {
+"label": "Polyphaga <beetles>",
+"obsolete": false,
+"parents": [
+"NCBITaxon:7041"
+],
+"replaced_by": []
+},
+"NCBITaxon:41086": {
+"label": "Scarabaeiformia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:41084"
+],
+"replaced_by": []
+},
+"NCBITaxon:41088": {
+"label": "Cucujiformia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:41084"
+],
+"replaced_by": []
+},
+"NCBITaxon:41191": {
+"label": "Glossata",
+"obsolete": false,
+"parents": [
+"NCBITaxon:7088"
+],
+"replaced_by": []
+},
+"NCBITaxon:41196": {
+"label": "Neolepidoptera",
+"obsolete": false,
+"parents": [
+"NCBITaxon:41191"
+],
+"replaced_by": []
+},
+"NCBITaxon:41197": {
+"label": "Heteroneura",
+"obsolete": false,
+"parents": [
+"NCBITaxon:41196"
+],
+"replaced_by": []
+},
+"NCBITaxon:4143": {
+"label": "Lamiales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:91888"
+],
+"replaced_by": []
+},
+"NCBITaxon:41665": {
+"label": "Neopterygii",
+"obsolete": false,
+"parents": [
+"NCBITaxon:186623"
+],
+"replaced_by": []
+},
+"NCBITaxon:4169": {
+"label": "Striga",
+"obsolete": false,
+"parents": [
+"NCBITaxon:216769"
+],
+"replaced_by": []
+},
+"NCBITaxon:4176": {
+"label": "Epifagus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:216770"
+],
+"replaced_by": []
+},
+"NCBITaxon:4177": {
+"label": "Epifagus virginiana",
+"obsolete": false,
+"parents": [
+"NCBITaxon:4176"
+],
+"replaced_by": []
+},
+"NCBITaxon:418107": {
+"label": "Laverania",
+"obsolete": false,
+"parents": [
+"NCBITaxon:5820"
 ],
 "replaced_by": []
 },
@@ -1644,11 +3983,35 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:422676": {
+"label": "Aconoidasida",
+"obsolete": false,
+"parents": [
+"NCBITaxon:5794"
+],
+"replaced_by": []
+},
 "NCBITaxon:42452": {
 "label": "unclassified eukaryotes",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2759"
+],
+"replaced_by": []
+},
+"NCBITaxon:424551": {
+"label": "Solanoideae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:4070"
+],
+"replaced_by": []
+},
+"NCBITaxon:424574": {
+"label": "Solaneae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:424551"
 ],
 "replaced_by": []
 },
@@ -1740,6 +4103,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:44249": {
+"label": "Paenibacillus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:186822"
+],
+"replaced_by": []
+},
 "NCBITaxon:4447": {
 "label": "Liliopsida",
 "obsolete": false,
@@ -1780,6 +4151,22 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:4527": {
+"label": "Oryza",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1648021"
+],
+"replaced_by": []
+},
+"NCBITaxon:4530": {
+"label": "Oryza sativa",
+"obsolete": false,
+"parents": [
+"NCBITaxon:4527"
+],
+"replaced_by": []
+},
 "NCBITaxon:4549": {
 "label": "Secale",
 "obsolete": false,
@@ -1801,6 +4188,30 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:1648030"
+],
+"replaced_by": []
+},
+"NCBITaxon:4575": {
+"label": "Zea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1648029"
+],
+"replaced_by": []
+},
+"NCBITaxon:4577": {
+"label": "Zea mays",
+"obsolete": false,
+"parents": [
+"NCBITaxon:4575"
+],
+"replaced_by": []
+},
+"NCBITaxon:46659": {
+"label": "Thermoplasmataceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2301"
 ],
 "replaced_by": []
 },
@@ -1844,6 +4255,22 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:481": {
+"label": "Neisseriaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:206351"
+],
+"replaced_by": []
+},
+"NCBITaxon:482": {
+"label": "Neisseria",
+"obsolete": false,
+"parents": [
+"NCBITaxon:481"
+],
+"replaced_by": []
+},
 "NCBITaxon:48479": {
 "label": "environmental samples <bacteria,domain Bacteria>",
 "obsolete": false,
@@ -1852,11 +4279,27 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:485": {
+"label": "Neisseria gonorrhoeae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:482"
+],
+"replaced_by": []
+},
 "NCBITaxon:48510": {
 "label": "environmental samples <archaea,domain Archaea>",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2157"
+],
+"replaced_by": []
+},
+"NCBITaxon:487": {
+"label": "Neisseria meningitidis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:482"
 ],
 "replaced_by": []
 },
@@ -1889,6 +4332,14 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:4892"
+],
+"replaced_by": []
+},
+"NCBITaxon:49274": {
+"label": "Solanum subgen. Lycopersicon",
+"obsolete": false,
+"parents": [
+"NCBITaxon:4107"
 ],
 "replaced_by": []
 },
@@ -1932,11 +4383,83 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:506": {
+"label": "Alcaligenaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:80840"
+],
+"replaced_by": []
+},
+"NCBITaxon:51105": {
+"label": "Bolinopsidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:27921"
+],
+"replaced_by": []
+},
+"NCBITaxon:51291": {
+"label": "Chlamydiales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:204429"
+],
+"replaced_by": []
+},
+"NCBITaxon:517": {
+"label": "Bordetella",
+"obsolete": false,
+"parents": [
+"NCBITaxon:506"
+],
+"replaced_by": []
+},
+"NCBITaxon:520": {
+"label": "Bordetella pertussis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:517"
+],
+"replaced_by": []
+},
 "NCBITaxon:543": {
 "label": "Enterobacteriaceae",
 "obsolete": false,
 "parents": [
 "NCBITaxon:91347"
+],
+"replaced_by": []
+},
+"NCBITaxon:543769": {
+"label": "Rhizaria",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2698737"
+],
+"replaced_by": []
+},
+"NCBITaxon:544448": {
+"label": "Mycoplasmatota",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1783272"
+],
+"replaced_by": []
+},
+"NCBITaxon:548681": {
+"label": "Herpesvirales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2731363"
+],
+"replaced_by": []
+},
+"NCBITaxon:55270": {
+"label": "Schmidtea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:31262"
 ],
 "replaced_by": []
 },
@@ -1956,6 +4479,30 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:555369": {
+"label": "Tubulinea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:554915"
+],
+"replaced_by": []
+},
+"NCBITaxon:55879": {
+"label": "Rhabditoidea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2301119"
+],
+"replaced_by": []
+},
+"NCBITaxon:55885": {
+"label": "Peloderinae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6243"
+],
+"replaced_by": []
+},
 "NCBITaxon:561": {
 "label": "Escherichia",
 "obsolete": false,
@@ -1969,6 +4516,102 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:561"
+],
+"replaced_by": []
+},
+"NCBITaxon:5653": {
+"label": "Kinetoplastea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:33682"
+],
+"replaced_by": []
+},
+"NCBITaxon:5654": {
+"label": "Trypanosomatidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2704949"
+],
+"replaced_by": []
+},
+"NCBITaxon:5690": {
+"label": "Trypanosoma",
+"obsolete": false,
+"parents": [
+"NCBITaxon:5654"
+],
+"replaced_by": []
+},
+"NCBITaxon:5691": {
+"label": "Trypanosoma brucei",
+"obsolete": false,
+"parents": [
+"NCBITaxon:39700"
+],
+"replaced_by": []
+},
+"NCBITaxon:569578": {
+"label": "PX clade",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2696291"
+],
+"replaced_by": []
+},
+"NCBITaxon:5738": {
+"label": "Diplomonadida",
+"obsolete": false,
+"parents": [
+"NCBITaxon:207245"
+],
+"replaced_by": []
+},
+"NCBITaxon:5739": {
+"label": "Hexamitidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:5738"
+],
+"replaced_by": []
+},
+"NCBITaxon:5740": {
+"label": "Giardia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:68459"
+],
+"replaced_by": []
+},
+"NCBITaxon:5741": {
+"label": "Giardia duodenalis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:5740"
+],
+"replaced_by": []
+},
+"NCBITaxon:5747": {
+"label": "Eustigmatophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2696291"
+],
+"replaced_by": []
+},
+"NCBITaxon:5774": {
+"label": "Amoeba",
+"obsolete": false,
+"parents": [
+"NCBITaxon:35218"
+],
+"replaced_by": []
+},
+"NCBITaxon:5794": {
+"label": "Apicomplexa",
+"obsolete": false,
+"parents": [
+"NCBITaxon:33630"
 ],
 "replaced_by": []
 },
@@ -1996,6 +4639,30 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:5819": {
+"label": "Haemosporida",
+"obsolete": false,
+"parents": [
+"NCBITaxon:422676"
+],
+"replaced_by": []
+},
+"NCBITaxon:5820": {
+"label": "Plasmodium <genus>",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1639119"
+],
+"replaced_by": []
+},
+"NCBITaxon:5833": {
+"label": "Plasmodium falciparum",
+"obsolete": false,
+"parents": [
+"NCBITaxon:418107"
+],
+"replaced_by": []
+},
 "NCBITaxon:5878": {
 "label": "Ciliophora",
 "obsolete": false,
@@ -2020,11 +4687,43 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:6029": {
+"label": "Microsporidia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:112252"
+],
+"replaced_by": []
+},
+"NCBITaxon:6032": {
+"label": "Apansporoblastina",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6029"
+],
+"replaced_by": []
+},
 "NCBITaxon:6040": {
 "label": "Porifera",
 "obsolete": false,
 "parents": [
 "NCBITaxon:33208"
+],
+"replaced_by": []
+},
+"NCBITaxon:6042": {
+"label": "Demospongiae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6040"
+],
+"replaced_by": []
+},
+"NCBITaxon:6049": {
+"label": "Haplosclerida",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1779146"
 ],
 "replaced_by": []
 },
@@ -2060,6 +4759,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:6159": {
+"label": "Tricladida",
+"obsolete": false,
+"parents": [
+"NCBITaxon:147100"
+],
+"replaced_by": []
+},
 "NCBITaxon:61964": {
 "label": "environmental samples <eukaryotes,domain Eukaryota>",
 "obsolete": false,
@@ -2068,11 +4775,91 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:6231": {
+"label": "Nematoda",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1206794"
+],
+"replaced_by": []
+},
+"NCBITaxon:6236": {
+"label": "Rhabditida",
+"obsolete": false,
+"parents": [
+"NCBITaxon:119089"
+],
+"replaced_by": []
+},
+"NCBITaxon:6237": {
+"label": "Caenorhabditis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:55885"
+],
+"replaced_by": []
+},
+"NCBITaxon:6239": {
+"label": "Caenorhabditis elegans",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6237"
+],
+"replaced_by": []
+},
+"NCBITaxon:6243": {
+"label": "Rhabditidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:55879"
+],
+"replaced_by": []
+},
+"NCBITaxon:629": {
+"label": "Yersinia <enterobacteria>",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1903411"
+],
+"replaced_by": []
+},
+"NCBITaxon:632": {
+"label": "Yersinia pestis",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1649845"
+],
+"replaced_by": []
+},
+"NCBITaxon:6340": {
+"label": "Annelida",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1206795"
+],
+"replaced_by": []
+},
+"NCBITaxon:641": {
+"label": "Vibrionaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:135623"
+],
+"replaced_by": []
+},
 "NCBITaxon:6447": {
 "label": "Mollusca",
 "obsolete": false,
 "parents": [
 "NCBITaxon:1206795"
+],
+"replaced_by": []
+},
+"NCBITaxon:64895": {
+"label": "Borreliella",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1643685"
 ],
 "replaced_by": []
 },
@@ -2092,6 +4879,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:662": {
+"label": "Vibrio",
+"obsolete": false,
+"parents": [
+"NCBITaxon:641"
+],
+"replaced_by": []
+},
 "NCBITaxon:6638": {
 "label": "Octopoda",
 "obsolete": false,
@@ -2105,6 +4900,14 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:6647"
+],
+"replaced_by": []
+},
+"NCBITaxon:6645": {
+"label": "Octopus vulgaris",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6643"
 ],
 "replaced_by": []
 },
@@ -2129,6 +4932,14 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:88770"
+],
+"replaced_by": []
+},
+"NCBITaxon:666": {
+"label": "Vibrio cholerae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:662"
 ],
 "replaced_by": []
 },
@@ -2180,11 +4991,43 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:6724": {
+"label": "Astacoidea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:6712"
+],
+"replaced_by": []
+},
+"NCBITaxon:675071": {
+"label": "Virgaviridae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2732544"
+],
+"replaced_by": []
+},
+"NCBITaxon:68459": {
+"label": "Giardiinae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:5739"
+],
+"replaced_by": []
+},
 "NCBITaxon:68525": {
 "label": "delta/epsilon subdivisions",
 "obsolete": false,
 "parents": [
 "NCBITaxon:2"
+],
+"replaced_by": []
+},
+"NCBITaxon:68933": {
+"label": "Thermales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:188787"
 ],
 "replaced_by": []
 },
@@ -2196,11 +5039,83 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:7041": {
+"label": "Coleoptera",
+"obsolete": false,
+"parents": [
+"NCBITaxon:3701064"
+],
+"replaced_by": []
+},
+"NCBITaxon:7055": {
+"label": "Scarabaeidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:75546"
+],
+"replaced_by": []
+},
+"NCBITaxon:7062": {
+"label": "Rutelinae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:7055"
+],
+"replaced_by": []
+},
+"NCBITaxon:7063": {
+"label": "Popillia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:7062"
+],
+"replaced_by": []
+},
+"NCBITaxon:7064": {
+"label": "Popillia japonica",
+"obsolete": false,
+"parents": [
+"NCBITaxon:7063"
+],
+"replaced_by": []
+},
+"NCBITaxon:7065": {
+"label": "Tenebrionidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:71527"
+],
+"replaced_by": []
+},
+"NCBITaxon:7069": {
+"label": "Tribolium <beetles>",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1304792"
+],
+"replaced_by": []
+},
+"NCBITaxon:7070": {
+"label": "Tribolium castaneum",
+"obsolete": false,
+"parents": [
+"NCBITaxon:7069"
+],
+"replaced_by": []
+},
 "NCBITaxon:7088": {
 "label": "Lepidoptera",
 "obsolete": false,
 "parents": [
 "NCBITaxon:85604"
+],
+"replaced_by": []
+},
+"NCBITaxon:712": {
+"label": "Pasteurellaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:135625"
 ],
 "replaced_by": []
 },
@@ -2236,11 +5151,27 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:71527": {
+"label": "Tenebrionoidea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:41088"
+],
+"replaced_by": []
+},
 "NCBITaxon:716545": {
 "label": "saccharomyceta",
 "obsolete": false,
 "parents": [
 "NCBITaxon:4890"
+],
+"replaced_by": []
+},
+"NCBITaxon:72025": {
+"label": "Fabales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:91835"
 ],
 "replaced_by": []
 },
@@ -2284,6 +5215,38 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:72273": {
+"label": "Thiotrichales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1236"
+],
+"replaced_by": []
+},
+"NCBITaxon:72293": {
+"label": "Helicobacteraceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:213849"
+],
+"replaced_by": []
+},
+"NCBITaxon:724": {
+"label": "Haemophilus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:712"
+],
+"replaced_by": []
+},
+"NCBITaxon:727": {
+"label": "Haemophilus influenzae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:724"
+],
+"replaced_by": []
+},
 "NCBITaxon:7399": {
 "label": "Hymenoptera",
 "obsolete": false,
@@ -2308,11 +5271,35 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:74353": {
+"label": "Salviniales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1521262"
+],
+"replaced_by": []
+},
 "NCBITaxon:7496": {
 "label": "Pterygota <insects>",
 "obsolete": false,
 "parents": [
 "NCBITaxon:85512"
+],
+"replaced_by": []
+},
+"NCBITaxon:75546": {
+"label": "Scarabaeoidea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:41086"
+],
+"replaced_by": []
+},
+"NCBITaxon:766": {
+"label": "Rickettsiales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:28211"
 ],
 "replaced_by": []
 },
@@ -2329,6 +5316,22 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:89593"
+],
+"replaced_by": []
+},
+"NCBITaxon:775": {
+"label": "Rickettsiaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:766"
+],
+"replaced_by": []
+},
+"NCBITaxon:77643": {
+"label": "Mycobacterium tuberculosis complex",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1763"
 ],
 "replaced_by": []
 },
@@ -2356,6 +5359,54 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:780": {
+"label": "Rickettsia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:33988"
+],
+"replaced_by": []
+},
+"NCBITaxon:78057": {
+"label": "Paenibacillus popilliae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:44249"
+],
+"replaced_by": []
+},
+"NCBITaxon:782": {
+"label": "Rickettsia prowazekii",
+"obsolete": false,
+"parents": [
+"NCBITaxon:114292"
+],
+"replaced_by": []
+},
+"NCBITaxon:7826": {
+"label": "Scyliorhinidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:30483"
+],
+"replaced_by": []
+},
+"NCBITaxon:7829": {
+"label": "Scyliorhinus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:7826"
+],
+"replaced_by": []
+},
+"NCBITaxon:7830": {
+"label": "Scyliorhinus canicula",
+"obsolete": false,
+"parents": [
+"NCBITaxon:7829"
+],
+"replaced_by": []
+},
 "NCBITaxon:78536": {
 "label": "Euphyllophyta",
 "obsolete": false,
@@ -2369,6 +5420,110 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:117571"
+],
+"replaced_by": []
+},
+"NCBITaxon:79327": {
+"label": "Schmidtea mediterranea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:55270"
+],
+"replaced_by": []
+},
+"NCBITaxon:7952": {
+"label": "Cypriniformes",
+"obsolete": false,
+"parents": [
+"NCBITaxon:186627"
+],
+"replaced_by": []
+},
+"NCBITaxon:7954": {
+"label": "Danio",
+"obsolete": false,
+"parents": [
+"NCBITaxon:2743711"
+],
+"replaced_by": []
+},
+"NCBITaxon:7955": {
+"label": "Danio rerio",
+"obsolete": false,
+"parents": [
+"NCBITaxon:7954"
+],
+"replaced_by": []
+},
+"NCBITaxon:80840": {
+"label": "Burkholderiales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:28216"
+],
+"replaced_by": []
+},
+"NCBITaxon:809": {
+"label": "Chlamydiaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:51291"
+],
+"replaced_by": []
+},
+"NCBITaxon:810": {
+"label": "Chlamydia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1113537"
+],
+"replaced_by": []
+},
+"NCBITaxon:82162": {
+"label": "Phaeothamniophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:569578"
+],
+"replaced_by": []
+},
+"NCBITaxon:82592": {
+"label": "Geometroidea",
+"obsolete": false,
+"parents": [
+"NCBITaxon:104431"
+],
+"replaced_by": []
+},
+"NCBITaxon:82593": {
+"label": "Geometridae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:82592"
+],
+"replaced_by": []
+},
+"NCBITaxon:82594": {
+"label": "Biston",
+"obsolete": false,
+"parents": [
+"NCBITaxon:82596"
+],
+"replaced_by": []
+},
+"NCBITaxon:82595": {
+"label": "Biston betularia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:82594"
+],
+"replaced_by": []
+},
+"NCBITaxon:82596": {
+"label": "Ennominae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:82593"
 ],
 "replaced_by": []
 },
@@ -2388,6 +5543,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:83554": {
+"label": "Chlamydia psittaci",
+"obsolete": false,
+"parents": [
+"NCBITaxon:810"
+],
+"replaced_by": []
+},
 "NCBITaxon:8457": {
 "label": "Sauropsida",
 "obsolete": false,
@@ -2401,6 +5564,38 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:1329799"
+],
+"replaced_by": []
+},
+"NCBITaxon:85007": {
+"label": "Mycobacteriales",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1760"
+],
+"replaced_by": []
+},
+"NCBITaxon:8504": {
+"label": "Lepidosauria",
+"obsolete": false,
+"parents": [
+"NCBITaxon:32561"
+],
+"replaced_by": []
+},
+"NCBITaxon:8509": {
+"label": "Squamata",
+"obsolete": false,
+"parents": [
+"NCBITaxon:8504"
+],
+"replaced_by": []
+},
+"NCBITaxon:8511": {
+"label": "Iguania",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1329911"
 ],
 "replaced_by": []
 },
@@ -2420,6 +5615,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:8570": {
+"label": "Serpentes",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1329911"
+],
+"replaced_by": []
+},
 "NCBITaxon:862507": {
 "label": "Mus <subgenus>",
 "obsolete": false,
@@ -2433,6 +5636,14 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:2704141"
+],
+"replaced_by": []
+},
+"NCBITaxon:86661": {
+"label": "Bacillus cereus group",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1386"
 ],
 "replaced_by": []
 },
@@ -2476,6 +5687,62 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:8976": {
+"label": "Galliformes",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1549675"
+],
+"replaced_by": []
+},
+"NCBITaxon:9005": {
+"label": "Phasianidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:8976"
+],
+"replaced_by": []
+},
+"NCBITaxon:9030": {
+"label": "Gallus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9072"
+],
+"replaced_by": []
+},
+"NCBITaxon:9031": {
+"label": "Gallus gallus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9030"
+],
+"replaced_by": []
+},
+"NCBITaxon:90372": {
+"label": "Thiomargarita",
+"obsolete": false,
+"parents": [
+"NCBITaxon:135617"
+],
+"replaced_by": []
+},
+"NCBITaxon:9072": {
+"label": "Phasianinae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9005"
+],
+"replaced_by": []
+},
+"NCBITaxon:90964": {
+"label": "Staphylococcaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:1385"
+],
+"replaced_by": []
+},
 "NCBITaxon:91061": {
 "label": "Bacilli",
 "obsolete": false,
@@ -2497,6 +5764,14 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:3073809"
+],
+"replaced_by": []
+},
+"NCBITaxon:9133": {
+"label": "Fringillidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:175121"
 ],
 "replaced_by": []
 },
@@ -2524,6 +5799,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:91835": {
+"label": "fabids",
+"obsolete": false,
+"parents": [
+"NCBITaxon:71275"
+],
+"replaced_by": []
+},
 "NCBITaxon:91836": {
 "label": "malvids",
 "obsolete": false,
@@ -2537,6 +5820,22 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:71274"
+],
+"replaced_by": []
+},
+"NCBITaxon:91888": {
+"label": "lamiids",
+"obsolete": false,
+"parents": [
+"NCBITaxon:71274"
+],
+"replaced_by": []
+},
+"NCBITaxon:91896": {
+"label": "Orobanchaceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:4143"
 ],
 "replaced_by": []
 },
@@ -2572,6 +5871,30 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:9255": {
+"label": "Monotremata",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9254"
+],
+"replaced_by": []
+},
+"NCBITaxon:9256": {
+"label": "Ornithorhynchidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9255"
+],
+"replaced_by": []
+},
+"NCBITaxon:9257": {
+"label": "Ornithorhynchus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9256"
+],
+"replaced_by": []
+},
 "NCBITaxon:9347": {
 "label": "Eutheria",
 "obsolete": false,
@@ -2596,6 +5919,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:942": {
+"label": "Anaplasmataceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:766"
+],
+"replaced_by": []
+},
 "NCBITaxon:9443": {
 "label": "Primates",
 "obsolete": false,
@@ -2604,11 +5935,51 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:952": {
+"label": "Wolbachieae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:942"
+],
+"replaced_by": []
+},
 "NCBITaxon:9526": {
 "label": "Catarrhini",
 "obsolete": false,
 "parents": [
 "NCBITaxon:314293"
+],
+"replaced_by": []
+},
+"NCBITaxon:9527": {
+"label": "Cercopithecidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:314294"
+],
+"replaced_by": []
+},
+"NCBITaxon:9528": {
+"label": "Cercopithecinae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9527"
+],
+"replaced_by": []
+},
+"NCBITaxon:953": {
+"label": "Wolbachia",
+"obsolete": false,
+"parents": [
+"NCBITaxon:952"
+],
+"replaced_by": []
+},
+"NCBITaxon:9539": {
+"label": "Macaca",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9528"
 ],
 "replaced_by": []
 },
@@ -2700,6 +6071,14 @@
 ],
 "replaced_by": []
 },
+"NCBITaxon:96475": {
+"label": "Mesostigmatophyceae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:35493"
+],
+"replaced_by": []
+},
 "NCBITaxon:9681": {
 "label": "Felidae",
 "obsolete": false,
@@ -2769,6 +6148,14 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:9722"
+],
+"replaced_by": []
+},
+"NCBITaxon:9761": {
+"label": "Mysticeti",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9721"
 ],
 "replaced_by": []
 },
@@ -2865,6 +6252,38 @@
 "obsolete": false,
 "parents": [
 "NCBITaxon:9895"
+],
+"replaced_by": []
+},
+"NCBITaxon:9975": {
+"label": "Lagomorpha",
+"obsolete": false,
+"parents": [
+"NCBITaxon:314147"
+],
+"replaced_by": []
+},
+"NCBITaxon:9979": {
+"label": "Leporidae",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9975"
+],
+"replaced_by": []
+},
+"NCBITaxon:9984": {
+"label": "Oryctolagus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9979"
+],
+"replaced_by": []
+},
+"NCBITaxon:9986": {
+"label": "Oryctolagus cuniculus",
+"obsolete": false,
+"parents": [
+"NCBITaxon:9984"
 ],
 "replaced_by": []
 },

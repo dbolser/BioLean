@@ -17,18 +17,20 @@ independent; that caveat applies to every fusion below. Euglena, Paramecium and 
 experimental annotation at all (`docs/programs/01-universals-and-descent.md`, section 2).
 
 The numbers (from `table` below; each instance at belief 4/5, and only the sampled taxa under the
-target enter). Children are NCBI's (`Ontology.targets`, bins left out); leaves are biolib's.
+target enter). Children are NCBI's (`Ontology.targets`, bins left out); leaves are biolib's, so the clade fractions
+move whenever biolib uses a new taxon (G1.13s rebuilt the closure from every used curie: 71 known cellular leaves
+before, 137 now; every verdict held).
 
 | target | sampled | children covered / NCBI | bracketing | leaves covered / known | clade fraction | b, bracketing | b, clade fraction |
 |---|---:|---|---:|---|---:|---:|---:|
 | *five model organisms* | | | | | | | |
-| cellular organisms | 5 | 2 / 3 | 2/3 | 5 / 71 | 5/71 | 0.634 | 0.067 |
-| Eukaryota | 4 | 2 / 18 | 1/9 | 4 / 60 | 1/15 | 0.104 | 0.062 |
-| Opisthokonta | 3 | 2 / 6 | 1/3 | 3 / 36 | 1/12 | 0.307 | 0.076 |
-| Metazoa | 2 | 1 / 2 | 1/512 | 2 / 31 | 2/31 | 0.001 | 0.057 |
+| cellular organisms | 5 | 2 / 3 | 2/3 | 5 / 137 | 5/137 | 0.634 | 0.034 |
+| Eukaryota | 4 | 2 / 18 | 1/9 | 4 / 99 | 4/99 | 0.104 | 0.038 |
+| Opisthokonta | 3 | 2 / 6 | 1/3 | 3 / 49 | 3/49 | 0.307 | 0.056 |
+| Metazoa | 2 | 1 / 2 | 1/768 | 2 / 43 | 2/43 | 0.001 | 0.041 |
 | *plus Euglena, Paramecium, Halobacterium* | | | | | | | |
-| cellular organisms | 8 | 3 / 3 | 1 | 8 / 71 | 8/71 | 0.969 | 0.109 |
-| Eukaryota | 6 | 4 / 18 | 2/9 | 6 / 60 | 1/10 | 0.213 | 0.096 |
+| cellular organisms | 8 | 3 / 3 | 1 | 8 / 137 | 8/137 | 0.969 | 0.056 |
+| Eukaryota | 6 | 4 / 18 | 2/9 | 6 / 99 | 2/33 | 0.213 | 0.058 |
 
 (Opisthokonta and Metazoa do not move: the three added taxa are not opisthokonts.)
 
@@ -38,8 +40,8 @@ established Opisthokonta; against NCBI's 18 and 6 they give 1/9 and 1/3. Bracket
 clade (belief 4/5) only once at least four fifths of its children are sampled, more when instances
 are few: all 3 for cellular organisms, 5 or 6 of 6 for Opisthokonta, 15 of 18 for Eukaryota. A
 sample in one child never gets there (at most `1 / #children`); the recursion turns the old cliff
-(mouse and human gave Metazoa 0) into a steep slope (1/512, halving at each of nine two-child splits
-down to Euarchontoglires, where Glires and Primates bracket). The top-level ratio counts a sampled
+(mouse and human gave Metazoa 0) into a steep slope (1/768: halving at eight two-child splits and a third at one
+three-child split down to Euarchontoglires, where Glires and Primates bracket). The top-level ratio counts a sampled
 child as covered however thinly, so a broad target can beat a narrow one inside it: with all eight,
 cellular organisms is established at 0.97 while Eukaryota sits at 0.21 (`cellular_above_eukaryota`).
 -/
@@ -122,7 +124,7 @@ def eight : List (Entity .taxon) := five ++ [euglena, paramecium, halobacterium]
 /-! ## Five model organisms -/
 
 /-- Cellular organisms: Bacteria and Eukaryota sampled, Archaea not, so 2/3 of 0.952 under
-bracketing, 5 of 71 known leaves under clade fraction. Unsupported either way. -/
+bracketing, 5 of 137 known leaves under clade fraction (71 before the closure was rebuilt, G1.13s). Unsupported either way. -/
 def cellular_b := gen cellularOrganisms .bracketing five
 def cellular_c := gen cellularOrganisms .cladeFraction five
 
@@ -130,7 +132,7 @@ theorem cellular_bracketing_value : cellular_b.opinion.belief = 40 / 63 := by de
 theorem cellular_bracketing_reaches : 3 / 5 ≤ cellular_b.opinion.belief := by
   rw [cellular_bracketing_value]; norm_num
 theorem cellular_bracketing_unsupported : cellular_b.verdict = .unsupported := by decide +kernel
-theorem cellular_clade_value : cellular_c.opinion.belief = 100 / 1491 := by decide +kernel
+theorem cellular_clade_value : cellular_c.opinion.belief = 100 / 2877 := by decide +kernel
 theorem cellular_clade_unsupported : cellular_c.verdict = .unsupported := by decide +kernel
 
 /-- Eukaryota: yeast, mouse, human and Arabidopsis sit in Opisthokonta and Viridiplantae, 2 of its
@@ -142,7 +144,7 @@ def eukaryota_c := gen eukaryota .cladeFraction euk4
 theorem eukaryota_bracketing_value : eukaryota_b.opinion.belief = 16 / 153 := by decide +kernel
 theorem eukaryota_bracketing_short : eukaryota_b.opinion.belief < 1 / 9 := by
   rw [eukaryota_bracketing_value]; norm_num
-theorem eukaryota_clade_value : eukaryota_c.opinion.belief = 16 / 255 := by decide +kernel
+theorem eukaryota_clade_value : eukaryota_c.opinion.belief = 64 / 1683 := by decide +kernel
 
 /-- Opisthokonta: Fungi (yeast) and Metazoa (mouse, human) of 6 NCBI children; Choanoflagellata,
 Ichthyosporea, Filasterea and Rotosphaerida are unsampled. So 1/3 of 0.923: no longer established. -/
@@ -151,14 +153,15 @@ def opisthokonta_c := gen opisthokonta .cladeFraction [yeast, mouse, human]
 
 theorem opisthokonta_bracketing_value : opisthokonta_b.opinion.belief = 4 / 13 := by decide +kernel
 theorem opisthokonta_unsupported : opisthokonta_b.verdict = .unsupported := by decide +kernel
-theorem opisthokonta_clade_value : opisthokonta_c.opinion.belief = 1 / 13 := by decide +kernel
+theorem opisthokonta_clade_value : opisthokonta_c.opinion.belief = 36 / 637 := by decide +kernel
 
 /-- Metazoa: mouse and human both sit under Eumetazoa, so nothing is bracketed at Metazoa (Porifera
 unsampled). Bracketing follows the one sampled lineage down to the first split it brackets,
-Euarchontoglires, halving at nine two-child splits on the way: 1/512 of 0.889, where it was 0. -/
+Euarchontoglires, halving at eight two-child splits and dividing by 3 at one three-child split on the way (all
+nine two-child before G1.13s added a known child): 1/768 of 0.889, where it was 0. -/
 def metazoa_b := gen metazoa .bracketing [mouse, human]
 
-theorem metazoa_bracketing_value : metazoa_b.opinion.belief = 1 / 576 := by decide +kernel
+theorem metazoa_bracketing_value : metazoa_b.opinion.belief = 1 / 864 := by decide +kernel
 theorem metazoa_bracketing_pos : 0 < metazoa_b.opinion.belief := by
   rw [metazoa_bracketing_value]; norm_num
 
@@ -173,10 +176,10 @@ def eukaryota6_c := gen eukaryota .cladeFraction euk6
 theorem cellular8_established : Established (Universal cellularOrganisms) (4 / 5) :=
   ⟨cellular8_b, by decide +kernel⟩
 theorem cellular8_bracketing_value : cellular8_b.opinion.belief = 32 / 33 := by decide +kernel
-theorem cellular8_clade_value : cellular8_c.opinion.belief = 256 / 2343 := by decide +kernel
+theorem cellular8_clade_value : cellular8_c.opinion.belief = 256 / 4521 := by decide +kernel
 theorem eukaryota6_bracketing_value : eukaryota6_b.opinion.belief = 16 / 75 := by decide +kernel
 theorem eukaryota6_unsupported : eukaryota6_b.verdict = .unsupported := by decide +kernel
-theorem eukaryota6_clade_value : eukaryota6_c.opinion.belief = 12 / 125 := by decide +kernel
+theorem eukaryota6_clade_value : eukaryota6_c.opinion.belief = 16 / 275 := by decide +kernel
 
 /-! ## Experimental instances only (program 01, E1)
 
