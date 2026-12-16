@@ -4265,6 +4265,17 @@ defect causing the storage is the reverse direction, and that ceramide or sphing
   recheck widened, and the D5 read narrowed back.
 - **Cautions.** The nephropathy quote hedges ("may play"); the autonomic quote is a review's background sentence with
   "compatible with". One reader.
+- **Landing audit (PR 198): both joins kept.** *Nephropathy:* the quote hedges, and no rule on hedges is settled
+  (Blocked on Dan). The closest precedent is Fabry's own G3.15c, which kept hedged general mechanisms (TIA, "It has
+  been hypothesized ... which may lead to"; abdominal pain, "thought to arise from") because the meanings do not
+  forbid hedging, as G3.13f and G3.16e did for Parkinson's. This quote is the same kind: the abstract's conclusion
+  ("Hence, ...") about Fabry nephropathy in general, drawn from the authors' own biopsies of 14 young patients, and
+  it names nephropathy itself. It is not G2.18d's rejected "may trigger" (a guess at "an as yet unidentified
+  stimulus") nor PR 195's "presumed" (a working assumption about one patient). The data behind it are correlations
+  (foot process width with age and proteinuria); the sentence itself states the causal role. If Dan rules that a
+  hedge never counts, this join goes and Fabry returns to 18 of 67. *Abnormal autonomic nervous system physiology:*
+  the sentence is word for word in the full text of 38613662 and names "autonomic dysfunction", an exact synonym the
+  meaning lists, with "create" as the cause; no hedge.
 - **Left.** 14 placed symptoms unjoined (32 of 67 is still the ceiling with every placed one joined); a 24-paper search
   found no causal sentence for 12 of them, so more papers are unlikely to help. 28 checklist symptoms have no link.
 

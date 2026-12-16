@@ -46,7 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- RA four symptoms one paper short (G3.10e-next + G3.10i): Opus (personal), started 2026-12-16.
+- RA symptoms (G3.10i) done as PR 197 (ESR + nodule 2nd paper, symptoms 19 to 21 of 36; nodule quote hedged, under audit); landing agent auditing and merging.
 - G2.18d batch 3 reviews round done as PR 196 (cells 256 to 257, G2 44.6); landing agent merging it.
 - G3.12n sickle cell: 2 more joins to reach 90 percent (24 of 28 now; chest pain, abdominal pain, target cells, iron deficiency last): Opus (personal), started 2026-12-16.
 
@@ -907,6 +907,13 @@ Any time:
 
 ## Blocked on Dan
 
+- **Do hedged quotes count? ("may", "might", "likely", "presumed")** (coordinator, 2026-12-16). No rule
+  settles it, so landing agents decide case by case and disagree: G2.18d rejected "may trigger"; G3.13f and G3.16e
+  kept hedged general mechanisms; on 2026-12-16 "presumed" (sickle cell chest pain, PR 195) and "likely" (iron
+  deficiency, PR 195) were turned down, "might be involved" (RA nodule, PR 197) and "may play a pivotal role" (Fabry
+  nephropathy, PR 198) went to audit. Options: (a) a hedge never counts; (b) a hedged general mechanism counts but a
+  hedged guess about one patient does not; (c) a hedge counts as half a paper. One ruling makes every landing
+  consistent and may move the RA, Fabry and sickle cell numbers.
 - **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r, G3.8s).** 41 of 72 joined; G3.8s
   searched the 10 moderate/one-lab genes and 5 joined (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 5 stayed short, so the
   realised ceiling is about 41 of 72 (56.9 percent), plus CCR6 and MACIR if G3.8t's ruling allows them. The other 23 have no known mechanism on an RA
@@ -1137,7 +1144,9 @@ file (commit before this one) and the docs named there.
   each (Opus queries and extraction, Haiku check, Opus recheck of all 30 quotes): Haiku 2 sound, Opus 7, the lead's D5
   read kept 2 and turned down 4 new (end-stage renal disease, kidney injury, sphingolipid metabolism, neuropathic pain:
   each a narrower, neighbouring or broader term). 12 links found no quote. Two meanings fixed first (angiokeratoma
-  corporis diffusum is also the disease's old name). `docs/g3-joins.md`, "G3.15q".
+  corporis diffusum is also the disease's old name). Landing audit kept the hedged nephropathy quote ("may play a
+  pivotal role", 21160462) on Fabry's own G3.15c precedent (hedged general mechanisms kept), so it rests on Dan's
+  hedge ruling. `docs/g3-joins.md`, "G3.15q".
 - 2026-12-16 pull request 195 (G3.12m sickle cell symptoms, Opus 5.5): **sickle cell symptoms 11 to 24 of 28 (39.3 to
   85.7 percent), so sickle cell does not count yet; G3 small stays 1 of 100.** The search reached 26 of 28 (92.9);
   the landing audit turned down 2 single-paper joins. Chest pain: a case report only "presumed" the pain came from a
