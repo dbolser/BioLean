@@ -49,13 +49,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.15b cystinosis skeleton search (64 links; resume from t3/cystinosis-skeleton-search): Opus (personal), started 2026-12-16.
 - G1.13v re-ground 3 retired A-level terms and Kimball's "bacterium": Opus 5.5 (t3/reground-obsolete-terms), started 2026-12-16.
 - G3.12j Register more small disease models (malaria, cystic fibrosis; cholera blocked by D3): Opus 5.5 (t3/register-small-disease-models), started 2026-12-16.
+- 01b-r Rescore program 01b after the closure rebuild: Opus 5.5 (t3/rescore-01b), started 2026-12-16.
 
 ## Ready
 
-- **01b-r Rescore program 01b after the closure rebuild** (tiny; from G1.13s). D08- (icefish haemoglobin) is now
-  established and D08+ contested (were unsupported and refuted), because zebrafish entered the closure; the tallies in
-  `docs/programs/01b-descent-sketch.md` section 5 are from the original run. Recount (b)+(k), and decide whether a
-  family loss record should beat a generalisation from three relatives (the rule-4 question for D08+).
 - **G1.13x Releases and the ontologies we do not import** (decide; from G1.13s). The closure stays on the pinned
   releases. Open: move every ontology to new releases in one step (rerun the judges on rows whose read-back changes);
   46 A-level curies come from ontologies we do not import (ENVO 13, PO 8, TAXRANK 8, OBI 4, GENO 3, OBA 2, PCO 2, 6
@@ -111,11 +108,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is worth adding; else place the 35 unlinked symptoms (G3.15p, achondroplasia) and seed them
   (`symptom_seed_papers.py seed achondroplasia`; 24 unlinked symptoms have a cited paper). Step 6 (reduced growth)
   still needs a link to a checklist symptom to join.
-- **G3.15o Opus-check the Haiku turn-downs in the other searched skeletons** (small; from G3.15m). In achondroplasia
-  Opus called 28 of Haiku's 96 turn-downs sound; in Gaucher disease 51 of 151 (G3.15o, PR 167: symptoms 7 to 10);
-  in Friedreich ataxia 11 of 71 (G3.15o: symptoms 3 to 4, steps 5 to 6); in Fabry disease 80 of 187 (G3.15o:
-  symptoms 16 to 17); in adrenoleukodystrophy 29 of 111 (G3.15o: symptoms stay 2 of 92, see G3.15x). All four
-  searched skeletons are now rechecked; done.
 - **G3.15s Do quotes about another disease join a symptom?** (tiny check; from the PR 162 landing). Alpha-mannosidosis's
   frontal bossing and thoracolumbar kyphosis joined on quotes about pycnodysostosis, achondroplasia and the
   mucopolysaccharidoses. The meaning allows "in this disease or in general", but a sentence about one other disease
@@ -1114,6 +1106,8 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-16 G3.15o closed (coordinator board tidy): Opus has rechecked the Haiku turn-downs in all four searched
+  skeletons (achondroplasia, Gaucher, Friedreich ataxia, Fabry, adrenoleukodystrophy); the item said done but sat in Ready.
 - 2026-12-16 pull request 201 (G2.18c lymphocyte lineage and G2.18b round 3, Opus 5.5): **cells share 257 to 261 of
   576 (44.6 to 45.3 percent; 207 to 209 without mouse), so G2 is 45.3.** Lymphocyte added to `cell_lineage_seeds.tsv`
   from exact-phrase search of Europe PMC full texts ("lymphocytes are mononuclear leukocytes" and 5 more phrases): 2 of 3
