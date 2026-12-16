@@ -60,8 +60,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_lossOfMeCP2EpigeneticRegulation_nonCellAutonomousGlialInjuryOfNeurons",
-    "text": "loss of mecp2 epigenetic regulation lowers dendrite morphogenesis",
-    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .neg (.process s_nonCellAutonomousGlialInjuryOfNeurons)"
+    "text": "loss of mecp2 epigenetic regulation raises non-cell-autonomous glial injury of neurons",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype s_nonCellAutonomousGlialInjuryOfNeurons)"
    },
    "need": 1
   },
@@ -88,8 +88,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_dysregulatedNeuronalGeneExpression_reducedNeuronalSomaSize",
-    "text": "dysregulated neuronal gene expression lowers neuron projection morphogenesis",
-    "claim": ".effect s_dysregulatedNeuronalGeneExpression .neg (.process s_reducedNeuronalSomaSize)"
+    "text": "dysregulated neuronal gene expression raises reduced neuronal soma size",
+    "claim": ".effect s_dysregulatedNeuronalGeneExpression .pos (.phenotype s_reducedNeuronalSomaSize)"
    },
    "need": 1
   },
@@ -116,8 +116,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_nonCellAutonomousGlialInjuryOfNeurons_reducedSynapseAndDendriticSpineDensity",
-    "text": "dendrite morphogenesis lowers reduced synapse and dendritic spine density",
-    "claim": ".effect s_nonCellAutonomousGlialInjuryOfNeurons .neg (.phenotype s_reducedSynapseAndDendriticSpineDensity)"
+    "text": "non-cell-autonomous glial injury of neurons raises reduced synapse and dendritic spine density",
+    "claim": ".effect s_nonCellAutonomousGlialInjuryOfNeurons .pos (.phenotype s_reducedSynapseAndDendriticSpineDensity)"
    },
    "need": 1
   },
@@ -228,8 +228,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedNeuronalSomaSize_secondaryMicrocephaly",
-    "text": "neuron projection morphogenesis lowers secondary microcephaly",
-    "claim": ".effect s_reducedNeuronalSomaSize .neg (.phenotype p_secondaryMicrocephaly)"
+    "text": "reduced neuronal soma size raises secondary microcephaly",
+    "claim": ".effect s_reducedNeuronalSomaSize .pos (.phenotype p_secondaryMicrocephaly)"
    },
    "need": 1
   },

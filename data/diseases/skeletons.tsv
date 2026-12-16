@@ -26,7 +26,7 @@ gaucher_disease	small	Gaucher_Disease.yaml	BioLean.Lib.Diseases.GaucherDisease	2
 fabry_disease	small	Fabry_Disease.yaml	BioLean.Lib.Diseases.FabryDisease	18	1	7	7	1	2	0	24	0	1	0	52	21	28	3	0	44	8	8	yes
 alpha_mannosidosis	small	Alpha_Mannosidosis.yaml	BioLean.Lib.Diseases.AlphaMannosidosis	5	2	0	1	2	0	0	71	0	1	0	77	4	71	2	0	11	66	66	yes
 achondroplasia	small	Achondroplasia.yaml	BioLean.Lib.Diseases.Achondroplasia	11	0	5	6	0	0	0	43	0	1	0	38	10	28	0	0	32	10	15	yes
-rett_syndrome	small	Rett_Syndrome.yaml	BioLean.Lib.Diseases.RettSyndrome	10	2	1	5	2	0	0	14	0	2	0	29	10	19	0	0	0	29	0	yes
+rett_syndrome	small	Rett_Syndrome.yaml	BioLean.Lib.Diseases.RettSyndrome	10	0	1	5	2	2	0	14	0	2	0	29	10	19	0	0	0	29	0	not_run
 adrenoleukodystrophy	small	adrenoleukodystrophy.yaml	BioLean.Lib.Diseases.Adrenoleukodystrophy	10	3	2	4	1	0	0	15	0	1	0	23	11	9	3	0	19	4	0	yes
 cystinosis	small	Cystinosis.yaml	BioLean.Lib.Diseases.Cystinosis	7	1	2	3	0	1	0	57	0	1	0	64	6	56	2	0	7	57	57	yes
 friedreich_ataxia	small	Friedreich_Ataxia.yaml	BioLean.Lib.Diseases.FriedreichAtaxia	9	1	3	5	0	0	0	17	0	1	0	25	8	17	0	0	25	0	0	yes
