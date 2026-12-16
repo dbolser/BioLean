@@ -58,8 +58,7 @@ cystinosis and Friedreich ataxia (91 steps, 359 links; per disease in `skeletons
   syndrome), and by G3.15d eight (aHUS's renal and extrarenal thrombosis steps, both blood coagulation, and Gaucher's
   too): the one term and its context did not tell them apart. Since G3.15d, `step_terms.tsv` keeps the term on at
   most one of them and makes the rest local; `shared_ids` is 0 in every skeleton, and the tests hold it there.
-  A step can still share its term with a biomarker it links to (Smith-Lemli-Opitz's 7-dehydrocholesterol,
-  phenylketonuria's phenylpyruvate): G3.4c.
+  Nor does a step share its term with a biomarker (G3.4c): rule 4.
 
 ## The rules
 
@@ -99,7 +98,12 @@ cystinosis and Friedreich ataxia (91 steps, 359 links; per disease in `skeletons
    in the file (2 links, to `biochemical` entries), else it is marked unresolved (none in these 20).
    Any ontology id DisMech gives a symptom or other target is kept: HP for all symptoms but one
    (a MONDO id in cystic fibrosis), ChEBI for the two biochemical targets, which become chemical
-   amounts. A local id only where DisMech gives none.
+   amounts. A local id only where DisMech gives none, or where the target's term is a step's (G3.4c). DisMech
+   marks such a biomarker a `READOUT_OF` the step: the same pool measured in a fluid (Smith-Lemli-Opitz's serum
+   7-dehydrocholesterol, phenylketonuria's urinary phenylpyruvic acid, cerebrotendinous xanthomatosis's plasma and
+   tissue cholestanol). On the term, the step's link to it would be the step raising itself (or, in
+   cerebrotendinous xanthomatosis, a second node for the ocular deposition step's entity), so it takes
+   `BIOLEAN:<disease>.biochemical.<name>`, of kind phenotype. These three are the only cases in the 33 skeletons.
 5. **Genes.** DisMech's `genetic` entries with an HGNC id become gene entities. The 10 without
    one (haplotypes such as HLA-DQ2, loci such as 9p21, an MSI-high state) are counted and left out. No link uses them
    yet: DisMech does not link genes to steps as links.
