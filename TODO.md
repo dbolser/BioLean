@@ -910,8 +910,8 @@ Any time:
 - **Do hedged quotes count? ("may", "might", "likely", "presumed")** (coordinator, 2026-12-16). No rule
   settles it, so landing agents decide case by case and disagree: G2.18d rejected "may trigger"; G3.13f and G3.16e
   kept hedged general mechanisms; on 2026-12-16 "presumed" (sickle cell chest pain, PR 195) and "likely" (iron
-  deficiency, PR 195) were turned down, "might be involved" (RA nodule, PR 197) and "may play a pivotal role" (Fabry
-  nephropathy, PR 198) went to audit. Options: (a) a hedge never counts; (b) a hedged general mechanism counts but a
+  deficiency, PR 195) were turned down, "might be involved" (RA nodule, PR 197) went to audit; "may play a pivotal role"
+  (Fabry nephropathy, PR 198) was kept on G3.15c's precedent (a hedged general mechanism; option (a) takes it off). Options: (a) a hedge never counts; (b) a hedged general mechanism counts but a
   hedged guess about one patient does not; (c) a hedge counts as half a paper. One ruling makes every landing
   consistent and may move the RA, Fabry and sickle cell numbers.
 - **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r, G3.8s).** 41 of 72 joined; G3.8s
