@@ -48,14 +48,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.15b cystinosis skeleton search (64 links; resume from t3/cystinosis-skeleton-search): Opus (personal), started 2026-12-16.
 - G2.18c lymphocyte lineage phrase search + G2.18b leftovers (5 cells, second marker from a definition paper): Opus 5.5 (t3/lymphocyte-marker-search), started 2026-12-16.
+- G1.13v re-ground 3 retired A-level terms and Kimball's "bacterium": Opus 5.5 (t3/reground-obsolete-terms), started 2026-12-16.
 
 ## Ready
 
-- **G1.13v Re-ground 3 retired A-level terms and Kimball's "bacterium"** (tiny; from G1.13s). `entities.tsv` uses
-  CL:0000548 and CL:0002371 (obsolete, replaced by CL:0000000 cell) and GO:0007083 (obsolete, no replacement); Kimball's
-  `e_NCBITaxon_1869227` "bacterium" is an unclassified taxon of that name, not Bacteria (NCBITaxon:2), and pulls
-  "unclassified Bacteria" into the closure (`Tests/IsA.lean` pins Bacteria's 6 children because of it). Then rerun
-  `collect_entities.py` and `import_isa.py` on the pinned OBO files (`docs/g1-judge.md`, "G1.13s").
 - **01b-r Rescore program 01b after the closure rebuild** (tiny; from G1.13s). D08- (icefish haemoglobin) is now
   established and D08+ contested (were unsupported and refuted), because zebrafish entered the closure; the tallies in
   `docs/programs/01b-descent-sketch.md` section 5 are from the original run. Recount (b)+(k), and decide whether a
