@@ -47,6 +47,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G3.19-a (G3.15z cystinosis joins, then G3.15b Rett search): Opus 5.5, branches t3/cystinosis-gene-treatment-joins and t3/cystinosis-rett-searches, started 2026-12-16 23:2x UTC.
+- G3.19-a (G3.12r part) Cystic fibrosis then malaria evidence search, PubMed fallback: Opus 5.5, branch t3/europe-pmc-search-rerun, started 2026-12-16 23:3x UTC.
 - G3.4d Marked step terms that may not name the step: Opus 5.5, branch t3/g34d-step-terms, started 2026-12-16 23:1x UTC.
 
 ## Ready
