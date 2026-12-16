@@ -1,9 +1,12 @@
-"""Import the human experimental GO annotations of the immune branch into Lean, and print the G2 processes and genes
-shares (task G2.3; plan docs/plan-2026-12-goals.md section 2.3).
+"""Import the human GO annotations of the immune branch that cite a paper into Lean, and print the G2 processes and
+genes shares (task G2.3; plan docs/plan-2026-12-goals.md section 2.3).
 
-Rows: the lines of the pinned human GAF (GO release 2026-08-05) that build_lists.py counted for the genes list: a
-UniProtKB protein or RNAcentral miRNA, taxon 9606, an experimental evidence code, no NOT, and a GO process inside
-immune system process by GO's regulates closure. Each line becomes `gene product <relation> process`:
+Rows: the lines of the pinned human GAF (GO release 2026-08-05) on a UniProtKB protein or RNAcentral miRNA, taxon
+9606, no NOT, and a GO process inside immune system process by GO's regulates closure, with either an experimental
+evidence code (the lines build_lists.py counted for the genes list) or, since task G2.19b, any other code with a PubMed
+id that is not the PAINT paper (TAS, NAS, IC, ISS: a curator's statement from a paper, not an experiment). Their gene
+products outside the genes list are emitted on their own (`others`); the genes list stays experimental by definition.
+Each line becomes `gene product <relation> process`:
 
   relation   the GAF qualifier: involved_in (RO:0002331) or one of the acts_upstream_of family (RO:0002263,
              RO:0002264, RO:0004032 to RO:0004035). These RO relations declare no domain or range.
@@ -135,11 +138,12 @@ def contexts(ext, go_terms, dropped):
 
 
 def read(go_path, gaf_path):
-    """Statements {(gene, qualifier, GO id, context): {(pmid, code)}}, gene info, GO terms and counts."""
+    """Statements {(gene, qualifier, GO id, context): {(pmid, code)}}, gene info, GO terms and counts (lines by
+    whether experimental)."""
     terms, alt, down, reg = bl.ontology(go_path)
     both = {k: down[k] | reg[k] for k in down.keys() | reg.keys()}
     full = bl.closure(bl.PROCESS_ROOT, both) & terms.keys()
-    stmts, genes, dropped, lines = collections.defaultdict(set), {}, collections.Counter(), 0
+    stmts, genes, dropped, lines = collections.defaultdict(set), {}, collections.Counter(), collections.Counter()
     with gzip.open(gaf_path, 'rt', encoding='utf-8') as f:
         for line in f:
             if line.startswith('!'): continue
@@ -147,16 +151,18 @@ def read(go_path, gaf_path):
             db, acc, symbol, qual, go, ref, code, typ, taxon = c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[11], c[12]
             go = alt.get(go, go)
             # the same filter as build_lists.gene_list, so the genes here are the 1,364 of genes.tsv
-            if code not in bl.EXPERIMENTAL or 'NOT' in qual.split('|') or go not in full: continue
+            if 'NOT' in qual.split('|') or go not in full: continue
             if (db, typ) not in bl.GENE_TYPES or taxon.split('|')[0] != 'taxon:9606': continue
+            pmids = papers_of(ref)
+            if code in bl.EXPERIMENTAL:
+                if len(pmids) != 1: sys.exit(f'expected one PMID, got {ref!r}')
+            elif not pmids: continue  # G2.19b: another code counts only with a paper
             if qual not in QUALS: sys.exit(f'unknown GAF qualifier {qual!r}')
-            pmids = [r for r in ref.split('|') if r.startswith('PMID:')]
-            if len(pmids) != 1: sys.exit(f'expected one PMID, got {ref!r}')
-            lines += 1
+            lines[code in bl.EXPERIMENTAL] += 1
             gene = f'{db}:{acc}'
             genes.setdefault(gene, (symbol, typ))
             for ctx in contexts(c[15] if len(c) > 15 else '', terms, dropped):
-                stmts[(gene, qual, go, ctx)].add((int(pmids[0][5:]), code))
+                stmts[(gene, qual, go, ctx)] |= {(p, code) for p in pmids}
     return stmts, genes, terms, down, dropped, lines
 
 
@@ -362,40 +368,49 @@ def statement_line(key, ev, genes, years_):
 
 
 def emit_part(i, gene_ids, by_gene, genes, years_, sha):
+    """Statement module `i` (a number, or 'Others' for the gene products outside the genes list) of `gene_ids`."""
     out = io.StringIO()
     out.write('import BioLean.Lib.Immune.GOEntities\nimport BioLean.Lib.Immune.GOHelpers\n\n')
     n = sum(len(by_gene[g]) for g in gene_ids)
-    out.write(HEADER.format(what=f'statements, part {i}', release=bl.GO_RELEASE, sha=sha[:12], doc=(
+    what = f'statements, part {i}' if isinstance(i, int) else 'statements of gene products outside the genes list'
+    extra = '' if isinstance(i, int) else (' None of them has an experimental line, so none is on the G2 genes list; '
+                                           'their lines cite a paper under another code (task G2.19b).')
+    out.write(HEADER.format(what=what, release=bl.GO_RELEASE, sha=sha[:12], doc=(
         f'{len(gene_ids)} gene products and their {n} statements. Each is `gene product <relation> process`, the process '
-        'refined by any cell, anatomy or component the annotation names, with one evidence item per paper and GO code.')))
+        'refined by any cell, anatomy or component the annotation names, with one evidence item per paper and GO code.'
+        + extra)))
     out.write('\nnamespace BioLean.Immune.GO\nopen BioLean\n\n')
     for g in gene_ids:
         out.write(f'/-- {genes[g][0]} -/\ndef gene_{lean_name(g)} : Gene := ⟨{lean_str(g)}, [\n  ')
         out.write(',\n  '.join(statement_line(k, by_gene[g][k], genes, years_) for k in sorted(by_gene[g])))
         out.write(']⟩\n\n')
-    out.write(f'def part{i} : List Gene := [\n  ' + ',\n  '.join(f'gene_{lean_name(g)}' for g in gene_ids) + ']\n\n')
+    name = f'part{i}' if isinstance(i, int) else i.lower()
+    out.write(f'def {name} : List Gene := [\n  ' + ',\n  '.join(f'gene_{lean_name(g)}' for g in gene_ids) + ']\n\n')
     out.write('end BioLean.Immune.GO\n')
     return out.getvalue()
 
 
 def emit_index(nparts, counts, sha):
     out = io.StringIO()
-    out.write(''.join(f'import BioLean.Lib.Immune.GOAnnotations{i}\n' for i in range(1, nparts + 1)) + '\n')
-    out.write(HEADER.format(what='index', release=bl.GO_RELEASE, sha=sha[:12], doc=f'''The {counts["genes"]} gene products of the G2 genes list (`data/immunology/genes.tsv`) and their {counts["statements"]}
-statements, from {counts["lines"]} GAF lines citing {counts["pmids"]} papers.
+    out.write(''.join(f'import BioLean.Lib.Immune.GOAnnotations{i}\n' for i in [*range(1, nparts + 1), 'Others']) + '\n')
+    out.write(HEADER.format(what='index', release=bl.GO_RELEASE, sha=sha[:12], doc=f'''The {counts["genes"]} gene products of the G2 genes list (`data/immunology/genes.tsv`), {counts["others"]} more stated only by
+lines of a non-experimental code with a paper (`others`, task G2.19b), and their {counts["statements"]} statements, from
+{counts["lines"]} GAF lines ({counts["lines_exp"]} experimental) citing {counts["pmids"]} papers.
 
 G2 genes share: {counts["genes_stated"]} of {counts["genes_list"]} gene products have a statement.
 {counts["proc_stated"]} of the {counts["proc_list"]} immune processes are the process of at least one statement here (the
 rest of the statements are about regulation terms, which GO links by `regulates`). G2 processes share:
 {counts["proc_share"]} of {counts["proc_list"]}, counting also the processes the cells, Reactome and GO-CAM libraries state with a human or
-unstated-species paper (task G2.19a; `import_go.py`).
+unstated-species paper (task G2.19a; `import_go.py`). Counting only statements here with an experimental line:
+{counts["proc_exp"]} processes.
 {counts["single"]} of the {counts["statements"]} statements rest on a single paper.'''))
     out.write('\nnamespace BioLean.Immune.GO\nopen BioLean\n\n')
     out.write('/-- Every imported gene product, in the order of the G2 genes list. -/\ndef genes : List Gene :=\n  '
               + ' ++ '.join(f'part{i}' for i in range(1, nparts + 1)) + '\n\n')
-    out.write('def statements : List Statement := genes.flatMap (·.statements)\n\n')
+    out.write('def statements : List Statement := (genes ++ others).flatMap (·.statements)\n\n')
     out.write(f'''/-! The counts the script printed, checked by the kernel. -/
 theorem genes_length : genes.length = {counts["genes"]} := by decide +kernel
+theorem others_length : others.length = {counts["others"]} := by decide +kernel
 theorem with_statements : (genes.filter (!·.statements.isEmpty)).length = {counts["genes_stated"]} := by decide +kernel
 theorem statements_length : statements.length = {counts["statements"]} := by decide +kernel
 
@@ -430,7 +445,10 @@ def main():
         gene_list = [r['id'] for r in csv.DictReader(f, delimiter='\t')]
     with open(DATA / 'processes.tsv', newline='', encoding='utf-8') as f:
         proc_list = [(r['id'], r['label']) for r in csv.DictReader(f, delimiter='\t')]
-    if set(genes) != set(gene_list): sys.exit('the GAF gene products differ from data/immunology/genes.tsv')
+    exp = lambda ev: any(code in bl.EXPERIMENTAL for _, code in ev)
+    if {k[0] for k, ev in stmts.items() if exp(ev)} != set(gene_list):
+        sys.exit('the GAF gene products with an experimental line differ from data/immunology/genes.tsv')
+    others = sorted(set(genes) - set(gene_list))  # G2.19b: gene products stated only by lines of another code
 
     by_gene = collections.defaultdict(dict)
     ents, used = {}, {'codes': set(), 'helpers': set()}
@@ -459,8 +477,11 @@ def main():
     for pid, label in proc_list:
         w.writerow(['processes', pid, label, len(proc_keys[pid]), papers(proc_keys[pid]), ' '.join(routes[pid])])
     for g in gene_list: w.writerow(['genes', g, genes[g][0], len(gene_keys[g]), papers(gene_keys[g]), ''])
+    for g in others: w.writerow(['other gene products', g, genes[g][0], len(gene_keys[g]), papers(gene_keys[g]), ''])
 
-    counts = dict(genes=len(gene_list), genes_list=len(gene_list), statements=len(stmts), lines=lines,
+    counts = dict(genes=len(gene_list), genes_list=len(gene_list), others=len(others), statements=len(stmts),
+                  lines=sum(lines.values()), lines_exp=lines[True],
+                  proc_exp=sum(1 for p, _ in proc_list if any(exp(stmts[k]) for k in proc_keys[p])),
                   pmids=len({p for ev in stmts.values() for p, _ in ev}),
                   genes_stated=sum(1 for g in gene_list if gene_keys[g]), proc_list=len(proc_list),
                   proc_stated=sum(1 for p, _ in proc_list if proc_keys[p]),
@@ -471,7 +492,7 @@ def main():
     files = {OUT_TSV: rows.getvalue(), OUT_LEAN / 'GOEntities.lean': emit_entities(ents, sha),
              OUT_LEAN / 'GOHelpers.lean': emit_helpers(used, sha),
              OUT_LEAN / 'GOAnnotations.lean': emit_index(len(chunks), counts, sha)}
-    for i, ids in enumerate(chunks, 1):
+    for i, ids in [*enumerate(chunks, 1), ('Others', others)]:
         files[OUT_LEAN / f'GOAnnotations{i}.lean'] = emit_part(i, ids, by_gene, genes, years_, sha)
     if check:
         stale = [str(p.relative_to(ROOT)) for p, s in files.items() if not p.exists() or p.read_text() != s]
@@ -483,11 +504,16 @@ def main():
     pct = lambda a, b: f'{a} of {b}, {100 * a / b:.1f} percent'
     one_paper = lambda keys_by: sum(1 for ks in keys_by.values() if ks and papers(ks) == 1)
     proc_in = {p: proc_keys[p] for p, _ in proc_list}
-    print(f'GO release {bl.GO_RELEASE}: {lines} GAF lines, {counts["statements"]} statements, '
-          f'{counts["pmids"]} papers, {len(ents)} entities, {len(chunks)} statement modules')
+    print(f'GO release {bl.GO_RELEASE}: {counts["lines"]} GAF lines ({counts["lines_exp"]} experimental), '
+          f'{counts["statements"]} statements, {counts["pmids"]} papers, {len(ents)} entities, {len(chunks) + 1} statement '
+          f'modules; {len(others)} gene products outside the genes list (no experimental line)')
     print(f'G2 processes share (an immune process with a statement with a human or unstated-species paper, here or in the '
           f'cells, Reactome or GO-CAM libraries): {pct(counts["proc_share"], len(proc_list))}')
-    print(f'  stated here (human GO annotation lines): {pct(counts["proc_stated"], len(proc_list))}')
+    exp_share = sum(1 for p, _ in proc_list if routes[p] or any(exp(stmts[k]) for k in proc_keys[p]))
+    print(f'  beside it, with only experimental GO lines here (before G2.19b): {pct(exp_share, len(proc_list))}')
+    print(f'  stated here (human GO annotation lines with a paper): {pct(counts["proc_stated"], len(proc_list))}; '
+          f'with an experimental line: {counts["proc_exp"]}; evidence items by GO code: '
+          + ', '.join(f'{c} {n}' for c, n in collections.Counter(code for ev in stmts.values() for _, code in ev).most_common()))
     only = lambda pred: sum(1 for p, _ in proc_list if not proc_keys[p] and pred(p))
     for lib in OTHER:
         print(f'  only in the {lib} library: {only(lambda p: any(r.startswith(lib + ":") for r in routes[p]))}')

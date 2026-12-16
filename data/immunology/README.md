@@ -130,35 +130,41 @@ functions 73.** Column `logdef_functions` of `cells_stated.tsv` counts them.
 
 ## GO annotations stated in Lean (task G2.3)
 
-`scripts/immunology/import_go.py` turns the GAF lines behind the genes list into Lean
-(`BioLean/Lib/Immune/GO*.lean`, in the default build) and writes `go_stated.tsv`: per process of the 662 and per gene
-product of the 1,364, how many statements name it and how many distinct papers they cite. `go_pmid_years.tsv` pins the
-publication year of each of the 1,784 papers (PubMed esummary, fetched once; the issue year, so a paper online
+`scripts/immunology/import_go.py` turns the GAF lines behind the genes list, and since G2.19b the immune lines of
+other codes that cite a paper, into Lean (`BioLean/Lib/Immune/GO*.lean`, in the default build) and writes
+`go_stated.tsv`: per process of the 662 and per gene product, how many statements name it and how many distinct papers
+they cite. `go_pmid_years.tsv` pins the publication year of each of the 2,395 papers (PubMed esummary, fetched once; the issue year, so a paper online
 before print can carry the next year); `--check` regenerates offline and fails
 if anything differs. Anatomy labels come from UBERON v2026-06-23 (`uberon-basic.obo`, sha256 pinned in the script).
 
-- 3,598 GAF lines become 2,856 statements `gene product <relation> process`: involved in 2,756, acts upstream of or
-  within 65, acts upstream of 30, acts upstream of with positive effect 5. Lines that give the same claim share one
+- 5,032 GAF lines (3,598 experimental) become 3,999 statements `gene product <relation> process`: involved in 3,892,
+  acts upstream of or within 66, acts upstream of 36, acts upstream of with positive effect 5. Lines that give the same claim share one
   statement; each paper and GO code is one evidence item with the ECO id and kind from `biolean.evidence.lookup`.
-- Context: an `occurs_in` cell type (139 statements), anatomy (59) or GO component (8) in the annotation extension
-  refines the process. Other extension parts are dropped (counted once per alternative: part_of a GO process 120,
-  has_input 69, and 64 others, 9 of them a second filler for one slot); dropping a conjunct only weakens the claim.
-- **Processes share: 290 of 662 (43.8 percent)** since G2.19a. 258 (39.0 percent) have a statement here naming them;
-  32 more are stated with a paper by another library. The cells, Reactome and GO-CAM importers each write the
+- Context: an `occurs_in` cell type (148 statements), anatomy (65) or GO component (10) in the annotation extension
+  refines the process. Other extension parts are dropped (counted once per alternative: part_of a GO process 140,
+  has_input 73, and 67 others, 9 of them a second filler for one slot); dropping a conjunct only weakens the claim.
+- **Processes share: 311 of 662 (47.0 percent)** since G2.19b; 290 after G2.19a, 258 (39.0 percent) before. 290 have
+  a statement here naming them (258 with an experimental line); 21 more are stated with a paper only by another
+  library (32 before G2.19b). The cells, Reactome and GO-CAM importers each write the
   processes they state in one shape (`process, subject, route, relation, species, papers`): `cells_processes.tsv` (a
   cell capable of or participating in it, by route: CL axiom `cl`, GO annotation `go`, `gocam`, `logdef`, `deftext`,
   `search`, `quote`, `mouse_go`), `reactome_processes.tsv` (a pathway is_a it, with its reactions' papers) and
   `gocam_processes.tsv` (a gene product involved in it). A row counts when it has a paper and its species is human or
-  unstated; `go_stated.tsv`'s column `other_libraries` names the routes that count. Of the 32, 12 rest only on a CL
-  axiom, whose paper is its cell's definition's (as the cells share counts them, G2.12); 12 more are stated only in a
-  mouse context and wait for Dan (G2.19c). Another 88 follow from an involved_in statement on a descendant by is_a or
-  part_of (346, 52.3 percent), but are not stated.
+  unstated; `go_stated.tsv`'s column `other_libraries` names the routes that count. Of the 21, 11 rest only on a CL
+  axiom, whose paper is its cell's definition's (as the cells share counts them, G2.12); 10 more are stated only in a
+  mouse context and wait for Dan (G2.19c). Stated here or following from an involved_in statement here on a
+  descendant by is_a or part_of: 366 (55.3 percent); the derived ones are not stated (G2.19d).
+- **Other evidence codes (G2.19b):** a human line on the immune branch under a non-experimental code counts when it
+  cites a PubMed id other than the PAINT paper (21873635): 1,434 lines (NAS 893, TAS 425, ISS 63, IC 53). They join
+  the statements above with their own GO code, ECO id and kind; 377 gene products with no experimental line are stated
+  on their own (`GOAnnotationsOthers.lean`, rows `other gene products` in `go_stated.tsv`) and stay off the genes
+  list. They add 21 processes: **311 of 662 (47.0 percent)**; with experimental lines only, 290.
 - `import_go.py --gaps` prints the nine groups of `docs/g2-processes-route.md`: what each process lacks, cheapest
   first. It reads 18 more GAFs of the same GO release (sha256 pinned in the script), MGI's and go-plus.
 - **Genes share: 1,364 of 1,364.** This is true by construction: the genes list was built from these same lines. The
   plan's bar for a gene (function, process and place, each with evidence) is stricter and is not measured here.
-- **One paper:** 2,556 of the 2,856 statements (89.5 percent) cite a single paper; 108 of the 258 stated processes and
-  857 of the 1,364 gene products rest on one paper. Task C2 (one record must not establish a claim) moves these.
+- **One paper:** 3,564 of the 3,999 statements (89.1 percent) cite a single paper; 115 of the 290 stated processes and
+  1,042 of the 1,364 gene products rest on one paper. Task C2 (one record must not establish a claim) moves these.
 
 ## Inborn errors of immunity in Lean (task G2.9)
 
@@ -254,7 +260,8 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   `EP` (a study of patients, ECO:0000180) or `EPR` (an author statement, ECO:0000304: a review, or a cell or animal
   paper stating the patients' feature as background), one per paper, the year Europe PMC gives, the quote in the note.
 - **Step:** reused, not redefined: the row's `steps` are `BioLean.Immune.GO.gene_UniProtKB_...statements`, the gene's
-  experimental GO immune annotations from task G2.3 (262 rows). A gene with none takes its other experimental GO
+  experimental GO immune annotations from task G2.3 (262 rows; since G2.19b these statements also carry the gene's
+  immune lines of other codes that cite a paper). A gene with none takes its other experimental GO
   process annotations (task G2.9b, 223 rows, 2 of them RNA genes since G2.13b): the same GAF and filter without the
   immune branch, stated the same way as `GO.other_UniProtKB_...` (`IEISteps*.lean`; 217 gene products, 1,146
   statements, 835 papers). Their new terms and

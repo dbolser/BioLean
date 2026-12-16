@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).parents[1]
 DATA = ROOT / 'data' / 'immunology'
 LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
 SCRIPT = ROOT / 'scripts' / 'immunology' / 'import_go.py'
-PARTS = sorted(LEAN.glob('GOAnnotations[0-9]*.lean'))
+PARTS = sorted(LEAN.glob('GOAnnotations[0-9]*.lean')) + [LEAN / 'GOAnnotationsOthers.lean']
 STMT = re.compile(r'^  (\w+?)([PR]) (\w+) (\(?GO_\d{7}[^\[]*) \[(.*)\]', re.M)
 
 
@@ -26,16 +26,21 @@ def statements():
 
 
 def test_every_g2_gene_is_imported_in_list_order():
+    """The G2 genes in list order, then (G2.19b) the gene products with no experimental line, none on the list."""
     ids = [r['id'] for r in tsv('genes.tsv')]
     defined = [m for p in PARTS for m in re.findall(r'^def gene_(\S+) : Gene := ⟨"([^"]+)"', p.read_text(), re.M)]
-    assert [curie for _, curie in defined] == ids
+    others = [r['id'] for r in tsv('go_stated.tsv') if r['list'] == 'other gene products']
+    assert [curie for _, curie in defined] == ids + others
+    assert others == sorted(others) and not set(others) & set(ids)
     assert all(name == re.sub(r'\W', '_', curie) for name, curie in defined)
+    index = (LEAN / 'GOAnnotations.lean').read_text()
+    assert re.search(rf'theorem others_length : others.length = {len(others)} ', index)
 
 
 def test_summary_tsv_matches_the_lean():
     stmts = statements()
     rows = tsv('go_stated.tsv')
-    assert sum(int(r['statements']) for r in rows if r['list'] == 'genes') == len(stmts)
+    assert sum(int(r['statements']) for r in rows if r['list'] != 'processes') == len(stmts)
     stated = {re.search(r'GO_(\d{7})', o)[1] for _, _, o, _ in stmts}
     procs = [r for r in rows if r['list'] == 'processes']
     assert [r['id'] for r in procs] == [r['id'] for r in tsv('processes.tsv')]
@@ -96,3 +101,17 @@ def test_other_library_tables_share_one_shape_and_count_as_go_stated_says():
     index = (LEAN / 'GOAnnotations.lean').read_text()
     share = sum(1 for r in procs if int(r['statements']) or r['other_libraries'])
     assert re.search(rf'G2 processes share:\s+{share} of {len(procs)},', index)
+
+
+def test_other_codes_cite_a_paper_and_others_have_no_experiment():
+    """G2.19b: an evidence item under a non-experimental code cites a paper that is not PAINT's, and a gene product
+    outside the genes list has only such items."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import build_lists as bl
+    stmts = statements()
+    others = {re.sub(r'\W', '_', r['id']) for r in tsv('go_stated.tsv') if r['list'] == 'other gene products'}
+    assert others
+    for _, subject, _, ev in stmts:
+        for code, pmid, _ in ev:
+            if code not in bl.EXPERIMENTAL: assert int(pmid) not in (0, 21873635)
+        if subject in others: assert all(code not in bl.EXPERIMENTAL for code, _, _ in ev)

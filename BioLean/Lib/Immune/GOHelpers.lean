@@ -18,6 +18,10 @@ def release : String := "GO release 2026-08-05"
 def EXP (pmid year : Nat) : Evidence :=
   { pmid, year, kind := .inVitro, eco := some "ECO:0000269", note := s!"GO EXP, {release}" }
 
+/-- GO IC: curator inference used in manual assertion (ECO:0000305). -/
+def IC (pmid year : Nat) : Evidence :=
+  { pmid, year, kind := .curatedDb, eco := some "ECO:0000305", note := s!"GO IC, {release}" }
+
 /-- GO IDA: direct assay evidence used in manual assertion (ECO:0000314). -/
 def IDA (pmid year : Nat) : Evidence :=
   { pmid, year, kind := .inVitro, eco := some "ECO:0000314", note := s!"GO IDA, {release}" }
@@ -37,6 +41,18 @@ def IMP (pmid year : Nat) : Evidence :=
 /-- GO IPI: physical interaction evidence used in manual assertion (ECO:0000353). -/
 def IPI (pmid year : Nat) : Evidence :=
   { pmid, year, kind := .inVitro, eco := some "ECO:0000353", note := s!"GO IPI, {release}" }
+
+/-- GO ISS: sequence similarity evidence used in manual assertion (ECO:0000250). -/
+def ISS (pmid year : Nat) : Evidence :=
+  { pmid, year, kind := .crossSpecies, eco := some "ECO:0000250", note := s!"GO ISS, {release}" }
+
+/-- GO NAS: author statement without traceable support used in manual assertion (ECO:0000303). -/
+def NAS (pmid year : Nat) : Evidence :=
+  { pmid, year, kind := .hypothesis, eco := some "ECO:0000303", note := s!"GO NAS, {release}" }
+
+/-- GO TAS: author statement supported by traceable reference used in manual assertion (ECO:0000304). -/
+def TAS (pmid year : Nat) : Evidence :=
+  { pmid, year, kind := .review, eco := some "ECO:0000304", note := s!"GO TAS, {release}" }
 
 def stmt (c : Claim) (ev : List Evidence) : Statement :=
   { id := s!"GO:{c}", text := toString c, claim := c, evidence := ev }
