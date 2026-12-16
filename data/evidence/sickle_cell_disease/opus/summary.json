@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-189e373a-edc548635250cef0/321f4f51-f358-44ed-8e54-53d1b0287ee5/scratchpad/links_recheck_quotes.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-ee52509a-da737288aa90fb31/46a27e7d-e368-4588-b1d5-89dc10dfe331/scratchpad/links_q.tsv",
  "links": [
   {
    "link": "hemoglobinPolymerization__redBloodCellSickling",
@@ -162,15 +162,15 @@
    "link": "vasoOcclusion__chestPain",
    "statement": "Vaso-Occlusion raises Chest Pain",
    "papers_read": null,
-   "quotes_proposed": 6,
-   "quotes_found_in_paper": 6,
-   "sound_supports": 2,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
+   "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.170179,
-   "cost_per_sound_quote_usd": 0.085089
+   "cost_checker_usd": 0.209958,
+   "cost_per_sound_quote_usd": 0.069986
   },
   {
    "link": "vasoOcclusion__stroke",
@@ -468,10 +468,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.159824,
+ "cost_checker_usd": 1.199603,
  "links_waiting": 0,
- "sound_quotes": 108,
- "cost_total_usd": 1.159824,
- "cost_per_sound_quote_usd": 0.010739,
- "checker_cost_per_sound_quote_usd": 0.010739
+ "sound_quotes": 109,
+ "cost_total_usd": 1.199603,
+ "cost_per_sound_quote_usd": 0.011006,
+ "checker_cost_per_sound_quote_usd": 0.011006
 }
