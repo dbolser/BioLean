@@ -47,10 +47,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - 01b-E17 import program 01b's 39 missing taxa and rescore: Opus 5.5, started 2026-12-16 19:1x UTC.
+- G3.12i hemophilia A bleeding links (and G3.12h-b if time): Opus 5.5, started 2026-12-16 20:1x UTC.
+- G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
+- G3.15b Rett syndrome search: Opus 5.5, started 2026-12-16 20:1x UTC.
 
 ## Ready
 
-- **G1.13v-a Build Attack2 on the re-grounded closure** (tiny; from PR 206). PR 206 changed `Ontology/IsA.lean`,
+- **G3.12s Mechanism links from Reactome's cited reactions** (step out, small; from the 2026-12-16 20:1x run). Steps
+  like hemophilia A's "intrinsic tenase dysfunction lowers thrombin generation" are textbook coagulation that Reactome
+  already models with literature references (intrinsic pathway, R-HSA-140837). Before another paper search on such a
+  step link, check whether a Reactome reaction (already imported for G2) or a GO-CAM model joins its two ends, and
+  whether its cited PMIDs give the 2 sound quotes. If it works, make it a seed source in the G3.5 route.
+- **G1.13v-a Build Attack2 on the re-grounded closure** (tiny; from PR 206; 01b-E17 also rebuilds Attack2, so check its PR first: it may settle this). PR 206 changed `Ontology/IsA.lean`,
   which Attack2 imports, and merged without an Attack2 build: three tries were killed out of memory (its largest module
   needs about 21 GB; about 19 GB was free with other agents running). No Attack file names a changed term. Run
   `scripts/dev/lake.sh build Attack2` alone, with no other agent building; fix any moved stress pin.
