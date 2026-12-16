@@ -921,4 +921,98 @@ def gene_BCL2L11_autoimmuneResponse : Statement where
     { pmid := 42941850, year := 2026, kind := .review, polarity := .supports, note := "Gene knockout studies have demonstrated a requirement for Bim for the deletion of thymocytes bearing autoreactive TCRs [41] and specifically during negative selection [42]." }
   ]
 
+def gene_TAGAP_autoimmuneResponse : Statement where
+  id := "gene_TAGAP_autoimmuneResponse"
+  text := "TAGAP raises the autoimmune response"
+  claim := .effect g_tagap .pos (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 28462950, year := 2017, kind := .mechanistic, polarity := .supports, note := "We found that TAGAP was required for T H 17 differentiation in vitro and that the loss of TAGAP in mice ameliorated the clinical features of experimental autoimmune encephalomyelitis, indicating that TAGAP is critical for disease progression." },
+    { pmid := 36704549, year := 2022, kind := .mechanistic, polarity := .refutes, note := "Here, we report that TAGAP-deficient mice are susceptible to DSS-induced colitis, and this is due to significantly increased abundance of IL-17A-and IFN-γ-producing colitogenic CD4+ T cells in the gut." },
+    { pmid := 39998561, year := 2025, kind := .review, polarity := .supports, note := "In rheumatoid arthritis, overexpressed TAGAP could disrupt the balance between Th17 and regulatory T (Treg) cells transformation, promoting Th17 cell differentiation, releasing more inflammatory factors, and exacerbating the progression of rheumatoid arthritis [23]." },
+    { pmid := 41058702, year := 2025, kind := .mechanistic, polarity := .refutes, note := "TAGAP deficiency led to significantly increased Th17 cell accumulation due to reduced apoptosis in the murine small intestine and exacerbated chronic intestinal inflammation." }
+  ]
+
+def gene_UBASH3A_autoimmuneResponse : Statement where
+  id := "gene_UBASH3A_autoimmuneResponse"
+  text := "UBASH3A lowers the autoimmune response"
+  claim := .effect g_ubash3a .neg (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 37240179, year := 2023, kind := .mechanistic, polarity := .supports, note := "Further, using an alternative autoimmune model, collagen-induced arthritis, Okabe et al. demonstrated that Sts-2-/- mice were significantly more susceptible to autoimmune induction than wild-type or Sts-1-/- animals, a finding that correlated with the observation of increased numbers of IL-2-producing splenic CD4+ T cells in Sts-2-/- vs. WT or Sts-1-/--challenged animals [26]." },
+    { pmid := 39679790, year := 2025, kind := .mechanistic, polarity := .supports, note := "Although UBASH3a is known to suppress T cell activation and proliferation in vitro and in autoimmune diabetes (62), UBASH3a regulation has not been explored in studies focusing on CD6." },
+    { pmid := 40707988, year := 2025, kind := .review, polarity := .supports, note := "Considering that UBASH3A plays a role in the suppression of autoimmune responses through the negative regulation of the T cell receptor (TCR) signaling pathway, in addition to its function in predicting tumor prognosis, the expression levels of UBASH3A may also serve as indicators of chemosensitivity and the likelihood of response to immunotherapy." },
+    { pmid := 41091129, year := 2026, kind := .mechanistic, polarity := .supports, note := "Concordant with a role in suppressing T cell functions, Ubash3a deletion in mice led to exacerbated experimental autoimmune encephalomyelitis (Carpino et al., 2004), and deletion of the UBASH3A gene in primary human CD8+ T lymphocytes led to increased cell proliferation (Shifrut et al., 2018)." }
+  ]
+
+def gene_CD226_autoimmuneResponse : Statement where
+  id := "gene_CD226_autoimmuneResponse"
+  text := "CD226 raises the autoimmune response"
+  claim := .effect g_cd226 .pos (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 39945256, year := 2026, kind := .mechanistic, polarity := .supports, note := "The expression of CD4+CD226+ cells is up-regulated in a mouse model of autoimmune encephalomyelitis (EAE), and blocking CD226 by anti-CD226 monoclonal antibodies can delay the onset of EAE. At the same time, mice with CD226 knocked out had reduced infiltration of Th17 cells in the central nervous system and increased Treg cells, thus reducing the occurrence of EAE [79]." }
+  ]
+
+def gene_BLK_bCellResponses : Statement where
+  id := "gene_BLK_bCellResponses"
+  text := "BLK raises B cell and plasma cell responses"
+  claim := .effect g_blk .pos (.phenotype s_bCellAndPlasmaCellResponses)
+  evidence := [
+    { pmid := 34638804, year := 2021, kind := .mechanistic, polarity := .refutes, note := "B lymphoid tyrosine kinase (Blk) knockout mice, which exhibit defective BCR signaling, have increased numbers of splenic B-1a cells, which differentiate into CD138+ IgG-secreting B1-a cells that produce anti-dsDNA IgG antibodies [47]." },
+    { pmid := 42183278, year := 2026, kind := .review, polarity := .refutes, note := "pSjD patients carrying BLK risk alleles may evade self-reactive B cell clearance by reducing BLK expression, resulting in B cell overproliferation, activation, and immune dysregulation (18)." },
+    { pmid := 42336993, year := 2026, kind := .review, polarity := .supports, note := "As a key initiating kinase in B-cell receptor signaling, BLK promotes B-cell activation and development40." }
+  ]
+
+def gene_PLCL2_bCellResponses : Statement where
+  id := "gene_PLCL2_bCellResponses"
+  text := "PLCL2 lowers B cell and plasma cell responses"
+  claim := .effect g_plcl2 .neg (.phenotype s_bCellAndPlasmaCellResponses)
+  evidence := [
+    { pmid := 15747061, year := 2005, kind := .review, polarity := .supports, note := "When PLC-L2 is absent, B cells exhibit a hyper-reactive phenotype which strongly suggests that the physiological role of PLC-L2 is to negatively regulate BCR signaling and immune responses." },
+    { pmid := 35126281, year := 2021, kind := .mechanistic, polarity := .supports, note := "Experimental data showed (27) that (a) in PLCL2-deficient mice, mature B cells were hyperproliferative in response to B-cell receptor cross-linking and had a more intense T-cell-independent antigen reaction and that (b) in PLCL2-deficient B cells, calcium influx accumulation in nuclei was increased, and extracellular signal-regulated kinase movement was reinforced." }
+  ]
+
+def gene_TNFSF15_cytokineProduction : Statement where
+  id := "gene_TNFSF15_cytokineProduction"
+  text := "TNFSF15 raises inflammatory cytokine production"
+  claim := .effect g_tnfsf15 .pos (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 18411337, year := 2008, kind := .inVitro, polarity := .supports, note := "Under conditions of suboptimal anti-CD3/CD28 stimulation, TL1A increases IL-2–driven proliferation and IFN-γ and GM-CSF production by human PB T cells, and in vivo administration of recombinant TL1A enhances mouse graft-versus-host reactions (20)." },
+    { pmid := 18598698, year := 2008, kind := .mechanistic, polarity := .supports, note := "TL1A up-regulated both IFN-gamma production from T(H)1 cells and IL-17 production from T(H)17 cells in GALT CD4(+) T cells." },
+    { pmid := 26000334, year := 2015, kind := .review, polarity := .supports, note := "Another possibility based on TL1a signaling via DR3 (TNFSFR15) and its capacity to induce IL-1β via the NLRP3 inflammasome is that IL-1β production is a necessary antecedent of the TH1 response." },
+    { pmid := 31886308, year := 2019, kind := .review, polarity := .supports, note := "Lamina propria CD14+ macrophages in Crohn's disease patients produce a higher level of TL1A, and TL1A promotes alloantigen-induced IL-17 and IFN-γ production from T cells [129]." },
+    { pmid := 40507829, year := 2025, kind := .review, polarity := .supports, note := "The TL1A-DR3 interaction acts as a co-stimulatory signal that boosts T-cell receptor activation and drives the secretion of key pro-inflammatory mediators, including interferon-γ, interleuchin-17, and TNF-α [26,27,28]." },
+    { pmid := 41867469, year := 2026, kind := .mechanistic, polarity := .supports, note := "In the absence of TL1A, DSS-induced colitis led to reduced production of Th1 (IL-12, IFN-γ, TNF-α) and Th17 (IL-23, IL-1β, IL-6, IL-17a) cytokines.53" },
+    { pmid := 41970030, year := 2026, kind := .mechanistic, polarity := .supports, note := "Crucially, myeloid-cell-specific genetic deletion of Tnfsf15 attenuated airway inflammation, eosinophil infiltration, and type 2 cytokine production, establishing macrophage-derived TL1A as an independent contributor to asthma pathogenesis." },
+    { pmid := 42166713, year := 2026, kind := .review, polarity := .supports, note := "Sustained TL1A expression led to intestinal immune hyperactivation and spontaneous inflammation, characterized by an overexpressed T-cell phenotype and an increased expression of gut-homing receptors (CCR9 and CCR10), Foxp3+ Treg cells, and Th1/Th17 cytokine activity.12–16 Furthermore, TL1A signaling also influenced the severity and anatomical distribution of mucosal inflammation. Transgenic models demonstrated increased IL-17 production, while T-cell transfer models increased interferon-γ (IFN-γ) expression, indicating pathway-specific modulation of effector responses." },
+    { pmid := 42660189, year := 2026, kind := .review, polarity := .supports, note := "Engagement of DR3 by TL1A activates multiple downstream signaling cascades, including NF-κB, MAPK (ERK, JNK, and p38), and PI3K/Akt pathways.23,34 These signals promote T-cell activation, proliferation, and cytokine production, synergizing with T-cell receptor engagement to amplify Th1, Th2, and Th17 responses and drive production of IFN-γ, IL-17, and TNF (Figure 2A).34,35" },
+    { pmid := 42894862, year := 2026, kind := .review, polarity := .supports, note := "TL1A is highly upregulated in inflamed intestinal tissues of IBD patients and signals through DR3 to activate NF-κB and MAPK signaling, promoting T cell co-stimulation, inflammatory cytokine secretion, and intestinal fibrosis." },
+    { pmid := 43121089, year := 2026, kind := .review, polarity := .supports, note := "In particular, TL1A-driven activation of ILC3s can promote GM-CSF production, emergency granulopoiesis, and recruitment of inflammatory neutrophils to the colon; this neutrophil signature was reduced in UC patients receiving anti-TL1A therapy, suggesting that TL1A blockade may normalize both mucosal and systemic inflammatory circuits." }
+  ]
+
+def gene_CCL21_cytokineProduction : Statement where
+  id := "gene_CCL21_cytokineProduction"
+  text := "CCL21 raises inflammatory cytokine production"
+  claim := .effect g_ccl21 .pos (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 42840471, year := 2026, kind := .review, polarity := .supports, note := "In RA, pro-inflammatory macrophages respond to the chemokine CCL21 by upregulating their secretion of IL-6 and IL-23, which in turn promotes the polarization of naive T cells toward the Th17 phenotype (111)." }
+  ]
+
+def gene_NCF2_netFormation : Statement where
+  id := "gene_NCF2_netFormation"
+  text := "NCF2 raises neutrophil extracellular trap formation"
+  claim := .effect g_ncf2 .pos (.phenotype s_neutrophilExtracellularTrapFormation)
+  evidence := [
+    { pmid := 40696520, year := 2025, kind := .inVitro, polarity := .supports, note := "Knockdown of NCF2 reduced NETs formation in neutrophil-like cells and alleviated NETs-induced osteoblast differentiation impairment." }
+  ]
+
+def gene_LBH_synovialHyperplasia : Statement where
+  id := "gene_LBH_synovialHyperplasia"
+  text := "LBH lowers synovial hyperplasia"
+  claim := .effect g_lbh .neg (.phenotype s_synovialHyperplasia)
+  evidence := [
+    { pmid := 32849810, year := 2020, kind := .review, polarity := .supports, note := "In addition, limb bud and heart development (LBH) is a transcription regulator of the cell cycle and is involved in the control of cell growth and proliferation. The activity of LBH decreases by enhanced methylation, which may contribute to synovial hyperplasia by initiating the cell cycle (Ekwall et al., 2015; Hammaker et al., 2016)." },
+    { pmid := 42178582, year := 2026, kind := .inVitro, polarity := .supports, note := "Ekwall AK and colleagues reported that LBH deficiency increased fibroblast-like synoviocyte proliferation; conversely, LBH overexpression significantly inhibited cell growth [12]." }
+  ]
+
+-- gene_CLNK_synovialHeterogeneity: no sound quote, no statement.
+
 end BioLean.Diseases.RheumatoidArthritis
