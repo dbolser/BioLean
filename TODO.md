@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.19-a (G3.15z cystinosis joins, then G3.15b Rett search): Opus 5.5, branches t3/cystinosis-gene-treatment-joins and t3/cystinosis-rett-searches, started 2026-12-16 23:2x UTC.
 - G3.19-a (G3.12r part) Cystic fibrosis then malaria evidence search, PubMed fallback: Opus 5.5, branch t3/europe-pmc-search-rerun, started 2026-12-16 23:3x UTC.
-- G3.17v Reactome participants as a gene seed (count per disease, check a sample): Opus 5.5, branch t3/g317v-reactome-gene-seed, started 2026-12-16 23:1x UTC.
 - G3.16f Parkinson's intermediolateral step 36 (decide hand link or postganglionic) and REM seed papers: Opus 5.5, branch t3/g316f-iml-step, started 2026-12-16 23:1x UTC.
 
 ## Ready
@@ -62,12 +61,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   storage, as Fabry's turned-down cataract quote did) and achondroplasia recurrent otitis media (HP:0000403; the
   quote says "chronic middle ear effusion"). Read each against D5; map only if the quote names the term
   (`docs/g3-joins.md`, "G3.15x: a skeleton symptom whose sound quote names the checklist's term").
-- **G3.17v Reactome participants as a gene seed for G3.17b, d, e** (step out, tiny check; from the 2026-12-16 21:0x run;
-  after G3.12s reports). 86 curated GO-placed genes (coronary artery disease 36, Alzheimer's 28, colorectal cancer 22)
-  wait on paper searches. If G3.12s shows Reactome reactions join step ends, check how many of these genes are
-  participants in a reaction that already joins a skeleton step; those take Reactome's cited PMIDs as seed papers
-  instead of an open search. Report the count per disease before any search runs. (G3.12s in Done: Reactome's
-  reactions did not give step-to-step links a quote; gene-to-step joins are a different reading, check a sample first.)
+- **G3.17b/d/e: run the three gene searches as open searches, not Reactome-seeded** (bulk; from G3.17v, PR 218). G3.17v
+  settled the seed question: Reactome reactions seed only 19 of the 86 genes, all already curated-GO-placed, and a sample
+  shows the cited PMIDs give a sound gene-to-step quote only where the gene's product is the step (ADAM10, APP, PIK3CA),
+  which an open search finds anyway. So search G3.17b (CAD 36), G3.17d (Alzheimer's 28) and G3.17e (colorectal 22) with
+  the normal Europe PMC/PubMed route per G3.17l; for those 3-4 gene-defines-step cases drop the Reactome PMIDs
+  (`data/diseases/joins/reactome_gene_seeds.tsv`) into the query, no more. Do not build a Reactome gene seed route.
 - **G1.13v-a Build Attack2 on the re-grounded closure** (tiny; from PR 206; 01b-E17 also rebuilds Attack2, so check its PR first: it may settle this). PR 206 changed `Ontology/IsA.lean`,
   which Attack2 imports, and merged without an Attack2 build: three tries were killed out of memory (its largest module
   needs about 21 GB; about 19 GB was free with other agents running). No Attack file names a changed term. Run
@@ -1163,6 +1162,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-16 PR 218 (G3.17v, Opus 5.5): **Reactome seeds 19 of the 86 genes, all already curated-GO-placed, so no new
+  gene; do not seed G3.17b/d/e from Reactome.** Reactions join a gene's own step for CAD 4, Alzheimer's 7, colorectal 8.
+  A 12-abstract sample: a sound gene-to-step quote only where the gene's product is the step (ADAM10, APP, PIK3CA); for
+  pathway-component genes (CR1, APC, COL4A1, PLG…) the cited papers are generic biochemistry or gene structure, no
+  disease context. New `scripts/diseases/reactome_gene_seed.py`, `data/diseases/joins/reactome_gene_seeds.tsv`;
+  `docs/g3-joins.md`, "G3.17v". The open searches move to Ready.
 - 2026-12-16 pull request 217 (G3.15z, Opus 5.5): **cystinosis lowest share 0 to 31.5 percent, now set by symptoms
   (29 of 92).** CTNS joins step 1 (5 quotes, 4 papers, GO seeds) and cysteamine joins step 2 (12 quotes, 7
   papers); steps stay 7 of 7. Europe PMC was down all run, so every search and fetch used the PubMed fallback (G3.19).
