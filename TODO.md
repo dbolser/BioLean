@@ -51,6 +51,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - Landing PRs 177 and 182 (review fixes, merge main into 182): Opus (personal), started 2026-12-16 11:1x UTC.
 - G3.10e RA Felty infection chains: Opus (personal), started 2026-12-16 11:1x UTC.
 - G3.17t Parkinson's VPS13C and GAK: Opus (personal), started 2026-12-16 11:1x UTC.
+- G2.19a+b processes imports (other libraries, any evidence code): Opus (personal), started 2026-12-16 UTC after G2.19 landed.
 
 ## Ready
 
