@@ -1,0 +1,353 @@
+{
+ "_about": "G3.12h: one link per hemophilia A checklist gene (F8) and treatment, joining it to the DisMech skeleton step it acts on (as G3.8 and G3.12e). F8 and the 14 factor VIII replacement/stabilising/gene-therapy products act on step 1 (Factor VIII Deficiency); emicizumab (FVIII-mimetic bispecific antibody) on step 5 (Intrinsic Tenase Dysfunction); the bypassing/rebalancing agents eptacog alfa, eptacog beta and marstacimab on step 3 (Impaired Thrombin Generation, blood coagulation); tranexamic acid (antifibrinolytic) on step 4 (Defective TAFI Activation and Premature Fibrinolysis). Small disease: 1 sound paper a link.",
+ "context": "hemophilia A",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.HemophiliaA.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.HemophiliaA"
+ },
+ "links": [
+  {
+   "id": "G-F8",
+   "checklist": "genes",
+   "item_id": "HGNC:3546",
+   "item_label": "F8",
+   "agent": "g_f8",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "F8 encodes coagulation factor VIII; its loss-of-function mutations (or absence) cause the factor VIII deficiency that defines hemophilia A. The step is factor VIII deficiency. Sign convention: the Lean statement is about the gene's normal product, so a quote naming F8 (or coagulation factor VIII / FVIII) and saying that F8 encodes factor VIII and that its deficiency, absence or mutation causes factor VIII deficiency (or that F8 mutations cause loss of factor VIII) names the link. Genetic association with hemophilia A alone is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "gene_F8",
+    "text": "F8 lowers factor viii deficiency",
+    "claim": ".effect g_f8 .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-antihemophilicFactorPegylated",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4594584",
+   "item_label": "ANTIHEMOPHILIC FACTOR, PEGYLATED",
+   "agent": "antihemophilicFactorPegylated",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Antihemophilic factor, pegylated is a factor VIII product used to replace the missing clotting factor VIII in hemophilia A; by supplying factor VIII activity it corrects the factor VIII deficiency. It is a pegylated (extended-half-life) recombinant factor VIII. The step is factor VIII deficiency. A quote names the link if it names the drug (or a stated synonym) and says it is a factor VIII / recombinant or plasma-derived factor VIII / replaces or supplies factor VIII / provides factor VIII activity / raises plasma factor VIII in hemophilia A. A quote that only reports half-life, pharmacokinetics, bleed rates or dosing without saying it supplies or replaces factor VIII is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_antihemophilicFactorPegylated",
+    "text": "antihemophilic factor, pegylated lowers factor viii deficiency",
+    "claim": ".effect antihemophilicFactorPegylated .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-damoctocogAlfaPegol",
+   "checklist": "treatments",
+   "item_id": "CHEMBL5315069",
+   "item_label": "DAMOCTOCOG ALFA PEGOL",
+   "agent": "damoctocogAlfaPegol",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Damoctocog alfa pegol is a factor VIII product used to replace the missing clotting factor VIII in hemophilia A; by supplying factor VIII activity it corrects the factor VIII deficiency. It is a site-specifically pegylated B-domain-deleted recombinant factor VIII (BAY 94-9027, Jivi). The step is factor VIII deficiency. A quote names the link if it names the drug (or a stated synonym) and says it is a factor VIII / recombinant or plasma-derived factor VIII / replaces or supplies factor VIII / provides factor VIII activity / raises plasma factor VIII in hemophilia A. A quote that only reports half-life, pharmacokinetics, bleed rates or dosing without saying it supplies or replaces factor VIII is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_damoctocogAlfaPegol",
+    "text": "damoctocog alfa pegol lowers factor viii deficiency",
+    "claim": ".effect damoctocogAlfaPegol .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-efanesoctocogAlfa",
+   "checklist": "treatments",
+   "item_id": "CHEMBL5095275",
+   "item_label": "EFANESOCTOCOG ALFA",
+   "agent": "efanesoctocogAlfa",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Efanesoctocog alfa is a factor VIII product used to replace the missing clotting factor VIII in hemophilia A; by supplying factor VIII activity it corrects the factor VIII deficiency. It is a recombinant factor VIII Fc-von Willebrand factor-XTEN fusion protein (Altuviiio, BIVV001). The step is factor VIII deficiency. A quote names the link if it names the drug (or a stated synonym) and says it is a factor VIII / recombinant or plasma-derived factor VIII / replaces or supplies factor VIII / provides factor VIII activity / raises plasma factor VIII in hemophilia A. A quote that only reports half-life, pharmacokinetics, bleed rates or dosing without saying it supplies or replaces factor VIII is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_efanesoctocogAlfa",
+    "text": "efanesoctocog alfa lowers factor viii deficiency",
+    "claim": ".effect efanesoctocogAlfa .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-efmoroctocogAlfa",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4297945",
+   "item_label": "EFMOROCTOCOG ALFA",
+   "agent": "efmoroctocogAlfa",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Efmoroctocog alfa is a factor VIII product used to replace the missing clotting factor VIII in hemophilia A; by supplying factor VIII activity it corrects the factor VIII deficiency. It is a recombinant factor VIII Fc-fusion protein (rFVIIIFc, Eloctate/Elocta). The step is factor VIII deficiency. A quote names the link if it names the drug (or a stated synonym) and says it is a factor VIII / recombinant or plasma-derived factor VIII / replaces or supplies factor VIII / provides factor VIII activity / raises plasma factor VIII in hemophilia A. A quote that only reports half-life, pharmacokinetics, bleed rates or dosing without saying it supplies or replaces factor VIII is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_efmoroctocogAlfa",
+    "text": "efmoroctocog alfa lowers factor viii deficiency",
+    "claim": ".effect efmoroctocogAlfa .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-humanCoagulationFactorVIII",
+   "checklist": "treatments",
+   "item_id": "CHEMBL2108175",
+   "item_label": "HUMAN COAGULATION FACTOR VIII",
+   "agent": "humanCoagulationFactorVIII",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Human coagulation factor viii is a factor VIII product used to replace the missing clotting factor VIII in hemophilia A; by supplying factor VIII activity it corrects the factor VIII deficiency. It is human coagulation factor VIII (plasma-derived or recombinant). The step is factor VIII deficiency. A quote names the link if it names the drug (or a stated synonym) and says it is a factor VIII / recombinant or plasma-derived factor VIII / replaces or supplies factor VIII / provides factor VIII activity / raises plasma factor VIII in hemophilia A. A quote that only reports half-life, pharmacokinetics, bleed rates or dosing without saying it supplies or replaces factor VIII is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_humanCoagulationFactorVIII",
+    "text": "human coagulation factor VIII lowers factor viii deficiency",
+    "claim": ".effect humanCoagulationFactorVIII .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-lonoctocogAlfa",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4594603",
+   "item_label": "LONOCTOCOG ALFA",
+   "agent": "lonoctocogAlfa",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Lonoctocog alfa is a factor VIII product used to replace the missing clotting factor VIII in hemophilia A; by supplying factor VIII activity it corrects the factor VIII deficiency. It is a single-chain recombinant factor VIII (rVIII-SingleChain, Afstyla). The step is factor VIII deficiency. A quote names the link if it names the drug (or a stated synonym) and says it is a factor VIII / recombinant or plasma-derived factor VIII / replaces or supplies factor VIII / provides factor VIII activity / raises plasma factor VIII in hemophilia A. A quote that only reports half-life, pharmacokinetics, bleed rates or dosing without saying it supplies or replaces factor VIII is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_lonoctocogAlfa",
+    "text": "lonoctocog alfa lowers factor viii deficiency",
+    "claim": ".effect lonoctocogAlfa .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-moroctocogAlfa",
+   "checklist": "treatments",
+   "item_id": "CHEMBL2109137",
+   "item_label": "MOROCTOCOG ALFA",
+   "agent": "moroctocogAlfa",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Moroctocog alfa is a factor VIII product used to replace the missing clotting factor VIII in hemophilia A; by supplying factor VIII activity it corrects the factor VIII deficiency. It is a B-domain-deleted recombinant factor VIII (ReFacto/Xyntha). The step is factor VIII deficiency. A quote names the link if it names the drug (or a stated synonym) and says it is a factor VIII / recombinant or plasma-derived factor VIII / replaces or supplies factor VIII / provides factor VIII activity / raises plasma factor VIII in hemophilia A. A quote that only reports half-life, pharmacokinetics, bleed rates or dosing without saying it supplies or replaces factor VIII is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_moroctocogAlfa",
+    "text": "moroctocog alfa lowers factor viii deficiency",
+    "claim": ".effect moroctocogAlfa .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-octocogAlfa",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4297873",
+   "item_label": "OCTOCOG ALFA",
+   "agent": "octocogAlfa",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Octocog alfa is a factor VIII product used to replace the missing clotting factor VIII in hemophilia A; by supplying factor VIII activity it corrects the factor VIII deficiency. It is a full-length recombinant factor VIII (Advate/Kogenate/Kovaltry). The step is factor VIII deficiency. A quote names the link if it names the drug (or a stated synonym) and says it is a factor VIII / recombinant or plasma-derived factor VIII / replaces or supplies factor VIII / provides factor VIII activity / raises plasma factor VIII in hemophilia A. A quote that only reports half-life, pharmacokinetics, bleed rates or dosing without saying it supplies or replaces factor VIII is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_octocogAlfa",
+    "text": "octocog alfa lowers factor viii deficiency",
+    "claim": ".effect octocogAlfa .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-simoctocogAlfa",
+   "checklist": "treatments",
+   "item_id": "CHEMBL2108319",
+   "item_label": "SIMOCTOCOG ALFA",
+   "agent": "simoctocogAlfa",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Simoctocog alfa is a factor VIII product used to replace the missing clotting factor VIII in hemophilia A; by supplying factor VIII activity it corrects the factor VIII deficiency. It is a human-cell-line B-domain-deleted recombinant factor VIII (Nuwiq). The step is factor VIII deficiency. A quote names the link if it names the drug (or a stated synonym) and says it is a factor VIII / recombinant or plasma-derived factor VIII / replaces or supplies factor VIII / provides factor VIII activity / raises plasma factor VIII in hemophilia A. A quote that only reports half-life, pharmacokinetics, bleed rates or dosing without saying it supplies or replaces factor VIII is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_simoctocogAlfa",
+    "text": "simoctocog alfa lowers factor viii deficiency",
+    "claim": ".effect simoctocogAlfa .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-susoctocogAlfa",
+   "checklist": "treatments",
+   "item_id": "CHEMBL5315075",
+   "item_label": "SUSOCTOCOG ALFA",
+   "agent": "susoctocogAlfa",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Susoctocog alfa is a factor VIII product used to replace the missing clotting factor VIII in hemophilia A; by supplying factor VIII activity it corrects the factor VIII deficiency. It is a recombinant porcine-sequence B-domain-deleted factor VIII (Obizur), used for acquired hemophilia A. The step is factor VIII deficiency. A quote names the link if it names the drug (or a stated synonym) and says it is a factor VIII / recombinant or plasma-derived factor VIII / replaces or supplies factor VIII / provides factor VIII activity / raises plasma factor VIII in hemophilia A. A quote that only reports half-life, pharmacokinetics, bleed rates or dosing without saying it supplies or replaces factor VIII is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_susoctocogAlfa",
+    "text": "susoctocog alfa lowers factor viii deficiency",
+    "claim": ".effect susoctocogAlfa .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-turoctocogAlfa",
+   "checklist": "treatments",
+   "item_id": "CHEMBL2108286",
+   "item_label": "TUROCTOCOG ALFA",
+   "agent": "turoctocogAlfa",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Turoctocog alfa is a factor VIII product used to replace the missing clotting factor VIII in hemophilia A; by supplying factor VIII activity it corrects the factor VIII deficiency. It is a B-domain-truncated recombinant factor VIII (NovoEight/Zonovate). The step is factor VIII deficiency. A quote names the link if it names the drug (or a stated synonym) and says it is a factor VIII / recombinant or plasma-derived factor VIII / replaces or supplies factor VIII / provides factor VIII activity / raises plasma factor VIII in hemophilia A. A quote that only reports half-life, pharmacokinetics, bleed rates or dosing without saying it supplies or replaces factor VIII is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_turoctocogAlfa",
+    "text": "turoctocog alfa lowers factor viii deficiency",
+    "claim": ".effect turoctocogAlfa .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-turoctocogAlfaPegol",
+   "checklist": "treatments",
+   "item_id": "CHEMBL5315071",
+   "item_label": "TUROCTOCOG ALFA PEGOL",
+   "agent": "turoctocogAlfaPegol",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Turoctocog alfa pegol is a factor VIII product used to replace the missing clotting factor VIII in hemophilia A; by supplying factor VIII activity it corrects the factor VIII deficiency. It is a glycopegylated extended-half-life recombinant factor VIII (N8-GP, Esperoct). The step is factor VIII deficiency. A quote names the link if it names the drug (or a stated synonym) and says it is a factor VIII / recombinant or plasma-derived factor VIII / replaces or supplies factor VIII / provides factor VIII activity / raises plasma factor VIII in hemophilia A. A quote that only reports half-life, pharmacokinetics, bleed rates or dosing without saying it supplies or replaces factor VIII is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_turoctocogAlfaPegol",
+    "text": "turoctocog alfa pegol lowers factor viii deficiency",
+    "claim": ".effect turoctocogAlfaPegol .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-valoctocogeneRoxaparvovec",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4297579",
+   "item_label": "VALOCTOCOGENE ROXAPARVOVEC",
+   "agent": "valoctocogeneRoxaparvovec",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Valoctocogene roxaparvovec (Roctavian, AAV5-hFVIII-SQ) is an adeno-associated virus (AAV5) gene therapy that delivers a B-domain-deleted factor VIII (F8) coding sequence to hepatocytes, so the patient produces their own factor VIII, correcting the deficiency. The step is factor VIII deficiency. A quote names the link if it names valoctocogene (or Roctavian, AAV5-hFVIII-SQ, BMN 270) and says it delivers the F8 gene / drives expression of factor VIII / makes the patient produce endogenous factor VIII / raises factor VIII activity. A quote that only reports bleed rates, durability or dosing without the factor VIII expression mechanism is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_valoctocogeneRoxaparvovec",
+    "text": "valoctocogene roxaparvovec lowers factor viii deficiency",
+    "claim": ".effect valoctocogeneRoxaparvovec .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-vonWillebrandFactorHuman",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4298126",
+   "item_label": "VON WILLEBRAND FACTOR HUMAN",
+   "agent": "vonWillebrandFactorHuman",
+   "effect": "lowers",
+   "target": "s_factorVIIIDeficiency",
+   "meaning": "Von Willebrand factor (human) is the plasma carrier protein that binds coagulation factor VIII and protects it from premature clearance; a VWF-containing concentrate binds and stabilises circulating factor VIII, raising and prolonging its level. The step is factor VIII deficiency. A quote names the link if it names von Willebrand factor (VWF) and says it binds, carries, stabilises or prolongs the half-life of factor VIII, or raises/maintains factor VIII levels. A quote that only concerns von Willebrand disease platelet adhesion, without the factor VIII stabilisation, is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_vonWillebrandFactorHuman",
+    "text": "von Willebrand factor (human) lowers factor viii deficiency",
+    "claim": ".effect vonWillebrandFactorHuman .neg (.phenotype s_factorVIIIDeficiency)"
+   }
+  },
+  {
+   "id": "T-emicizumab",
+   "checklist": "treatments",
+   "item_id": "CHEMBL3833393",
+   "item_label": "EMICIZUMAB",
+   "agent": "emicizumab",
+   "effect": "lowers",
+   "target": "s_intrinsicTenaseDysfunction",
+   "meaning": "Emicizumab is a bispecific monoclonal antibody that bridges activated factor IX (FIXa) and factor X (FX), mimicking the cofactor function of activated factor VIII in the intrinsic tenase complex, so factor X is activated despite the absence of factor VIII. The step is intrinsic tenase dysfunction. A quote names the link if it names emicizumab (or ACE910, Hemlibra) and says it bridges FIXa and FX / mimics or substitutes for factor VIIIa (cofactor) function / restores the (intrinsic) tenase complex / promotes FIXa-mediated factor X activation. A quote that only reports bleed-rate reductions or dosing without the tenase/cofactor mechanism is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_emicizumab",
+    "text": "emicizumab lowers intrinsic tenase dysfunction",
+    "claim": ".effect emicizumab .neg (.phenotype s_intrinsicTenaseDysfunction)"
+   }
+  },
+  {
+   "id": "T-eptacogAlfaActivated",
+   "checklist": "treatments",
+   "item_id": "CHEMBL2108334",
+   "item_label": "EPTACOG ALFA (ACTIVATED)",
+   "agent": "eptacogAlfaActivated",
+   "effect": "raises",
+   "target": "s_impairedThrombinGeneration",
+   "meaning": "Eptacog alfa (activated) is recombinant activated factor VII (rFVIIa); at pharmacological doses it activates factor X directly on the surface of activated platelets, generating a burst of thrombin independently of factors VIII and IX (bypassing the missing intrinsic tenase). The step is impaired thrombin generation (blood coagulation). A quote names the link if it names eptacog alfa (or recombinant activated factor VII, rFVIIa, NovoSeven) and says it generates or restores thrombin (generation) or activates factor X on platelets, bypassing factor VIII or IX. A quote that only reports haemostatic efficacy or dosing without the thrombin-generation mechanism is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_eptacogAlfaActivated",
+    "text": "eptacog alfa (activated) raises thrombin generation",
+    "claim": ".effect eptacogAlfaActivated .pos (.process s_impairedThrombinGeneration)"
+   }
+  },
+  {
+   "id": "T-eptacogBetaActivated",
+   "checklist": "treatments",
+   "item_id": "CHEMBL5315078",
+   "item_label": "EPTACOG BETA (ACTIVATED)",
+   "agent": "eptacogBetaActivated",
+   "effect": "raises",
+   "target": "s_impairedThrombinGeneration",
+   "meaning": "Eptacog beta (activated) is a recombinant activated factor VII (rFVIIa, Sevenfact/Cevenfacta); at pharmacological doses it activates factor X on activated platelets, generating a burst of thrombin independently of factors VIII and IX (bypassing agent). The step is impaired thrombin generation (blood coagulation). A quote names the link if it names eptacog beta (or recombinant activated factor VII, rFVIIa, Sevenfact, Cevenfacta) and says it generates or restores thrombin (generation) or activates factor X on platelets, bypassing factor VIII or IX. A quote that only reports efficacy or dosing without the thrombin-generation mechanism is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_eptacogBetaActivated",
+    "text": "eptacog beta (activated) raises thrombin generation",
+    "claim": ".effect eptacogBetaActivated .pos (.process s_impairedThrombinGeneration)"
+   }
+  },
+  {
+   "id": "T-marstacimab",
+   "checklist": "treatments",
+   "item_id": "CHEMBL3990039",
+   "item_label": "MARSTACIMAB",
+   "agent": "marstacimab",
+   "effect": "raises",
+   "target": "s_impairedThrombinGeneration",
+   "meaning": "Marstacimab is a monoclonal antibody against tissue factor pathway inhibitor (TFPI); by blocking TFPI it releases the tissue-factor / factor Xa pathway and restores thrombin generation in hemophilia A (a rebalancing, non-factor-replacement therapy). The step is impaired thrombin generation (blood coagulation). A quote names the link if it names marstacimab and says it inhibits or blocks TFPI and so increases or restores thrombin generation (or factor Xa / tissue-factor-pathway activity / coagulation). A quote that only reports bleed rates or dosing without the TFPI / thrombin-generation mechanism is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_marstacimab",
+    "text": "marstacimab raises thrombin generation",
+    "claim": ".effect marstacimab .pos (.process s_impairedThrombinGeneration)"
+   }
+  },
+  {
+   "id": "T-tranexamicAcid",
+   "checklist": "treatments",
+   "item_id": "CHEMBL877",
+   "item_label": "TRANEXAMIC ACID",
+   "agent": "tranexamicAcid",
+   "effect": "lowers",
+   "target": "s_defectiveTAFIActivationAndPrematureFibrinolysis",
+   "meaning": "Tranexamic acid is an antifibrinolytic that blocks the lysine-binding sites of plasminogen, preventing its conversion to plasmin and so inhibiting fibrinolysis; in hemophilia A it stabilises the clot against premature breakdown. The step is defective TAFI activation and premature fibrinolysis. A quote names the link if it names tranexamic acid and says it inhibits fibrinolysis / plasminogen activation / plasmin, or stabilises the clot against (premature) lysis. A quote that only reports its use for mucosal bleeding or dosing without the antifibrinolytic mechanism is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_tranexamicAcid",
+    "text": "tranexamic acid lowers defective tafi activation and premature fibrinolysis",
+    "claim": ".effect tranexamicAcid .neg (.phenotype s_defectiveTAFIActivationAndPrematureFibrinolysis)"
+   }
+  }
+ ]
+}
