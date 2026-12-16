@@ -1420,19 +1420,20 @@
    "checklist": "genes",
    "item_id": "HGNC:3372",
    "item_label": "EOMES",
-   "go_step": "15",
+   "dismech_step": "2",
    "agent": "EOMES (eomesodermin)",
    "effect": "raises",
-   "target": "Synovial Cellular Heterogeneity (leukocyte activation)",
-   "meaning": "The transcription factor eomesodermin drives the effector differentiation and activation of CD8 T cells and NK cells (cytotoxic function, IFN-gamma). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+   "target": "Inflammatory Cytokine Production (synovial cytokines)",
+   "meaning": "The transcription factor eomesodermin drives IFN-gamma (and other effector cytokine) production by CD8 T cells and NK cells. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
    "seed_pmids": [
     "17566017"
    ],
    "lean": {
-    "name": "gene_EOMES_leukocyteActivation",
-    "text": "EOMES raises synovial cellular heterogeneity",
-    "claim": ".effect g_eomes .pos (.phenotype s_synovialCellularHeterogeneity)"
-   }
+    "name": "gene_EOMES_cytokines",
+    "text": "EOMES raises cytokine production",
+    "claim": ".effect g_eomes .pos (.process s_inflammatoryCytokineProduction)"
+   },
+   "basis": "moved by hand (G3.4c) from step 15 (GO's leukocyte activation; local since G3.4b, Synovial Cellular Heterogeneity) to step 2: its 3 sound quotes say EOMES raises IFN-gamma production; see gene_link_decisions.tsv"
   },
   {
    "id": "G-AIRE",

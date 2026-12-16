@@ -48,8 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.19 PubMed fallback when Europe PMC is down: Opus 5.5, started 2026-12-16 22:1x UTC.
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
-- G2.20a Rerun review for immune-cell and inborn-error marks: Opus 5.5, started 2026-12-16 22:5x UTC.
-- G3.4c A step and its biomarker on one term: Opus 5.5, started 2026-12-16 23:0x UTC.
 - G3.4d Marked step terms that may not name the step: Opus 5.5, branch t3/g34d-step-terms, started 2026-12-16 23:1x UTC.
 
 ## Ready
@@ -58,17 +56,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   answered 503 since about 21:00 UTC and blocks every search (G3.12r, G3.15b Rett, G3.15z). `scripts/evidence/link_evidence.py`
   fetches only from Europe PMC; `scripts/fetch_abstracts.py` already uses NCBI E-utilities. Add an E-utilities fallback
   (esearch + efetch abstracts) for 5xx after retries, same cache shape, and a test.
-- **G3.15y Two judgement-call symptom terms from the G3.15x scan** (tiny; from PR 215). Alpha-mannosidosis open bite
+- **G3.15ab Two judgement-call symptom terms from the G3.15x scan** (tiny; from PR 215). Alpha-mannosidosis open bite
   (HP:0010807; the malocclusion quote lists "anterior open bite" among findings caused by soft tissue and skeletal
   storage, as Fabry's turned-down cataract quote did) and achondroplasia recurrent otitis media (HP:0000403; the
   quote says "chronic middle ear effusion"). Read each against D5; map only if the quote names the term
   (`docs/g3-joins.md`, "G3.15x: a skeleton symptom whose sound quote names the checklist's term").
-- **G2.20a Rerun `review` for the immune-cell and inborn-error marks** (small; from G3.18a). Since G3.18a a recheck's
-  study type wins, but the 22 `data/evidence/immune_cells*` and `iei-steps` folders were not rerun: 44 rows (iei 4)
-  keep the first checker's study type. Cells also have 71 rows where Opus reads the species otherwise and 7 the object,
-  with mark and sound unchanged; `VERDICT` leaves those out. Decide whether species and object join `VERDICT` (they set
-  the "without mouse evidence" count and the target a cell link supports, so G2's cells share can move), then rerun
-  with the commands from each round's doc and report what moves.
 - **G3.17v Reactome participants as a gene seed for G3.17b, d, e** (step out, tiny check; from the 2026-12-16 21:0x run;
   after G3.12s reports). 86 curated GO-placed genes (coronary artery disease 36, Alzheimer's 28, colorectal cancer 22)
   wait on paper searches. If G3.12s shows Reactome reactions join step ends, check how many of these genes are
@@ -113,13 +105,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   formation, type 2 diabetes's "Diacylglycerol Accumulation" on DAG-dependent kinase activity and "Islet Amyloid
   Polypeptide Oligomer Proteotoxicity" on protein homooligomerization, colorectal cancer's "Liver Tropism" on cell
   migration, Chediak-Higashi's "Accelerated Phase" on phagocytosis.
-- **G3.4c A step and its biomarker on one term; EOMES's reading** (tiny; from G3.4b). Smith-Lemli-Opitz's
-  "7-Dehydrocholesterol Accumulation" step and its biomarker "serum 7-dehydrocholesterol" are both CHEBI:17759, so their
-  DisMech link is an amount raising itself (unsearched). Phenylketonuria has a second (G3.12g's scan): step "Phenylketone
-  Accumulation" and biomarker "Phenylpyruvic Acid" are both CHEBI:26008, and its links file asks for a quote on
-  "phenylketone accumulation raises phenylpyruvate" (search G3.12w; settle this first). Consider making `convert` stop on
-  any step that shares its term with a link target, as it does for two steps. Rheumatoid arthritis's EOMES join now claims "raises synovial
-  cellular heterogeneity" while its 3 quotes say leukocyte activation: reread them against the step, or move EOMES.
+- **G3.4e CLNK's reading of RA's step 15** (tiny; from G3.4c). CLNK (G3.8s, hand-placed, 0 sound quotes) still
+  claims "raises synovial cellular heterogeneity" while its meaning lets leukocyte activation count, the reading
+  G3.4b retired and G3.4c took off EOMES. Rewrite the meaning to the synovium's cell make-up, or place CLNK on a
+  step its function names (mast-cell and lymphocyte activation: step 1 or 2), before any new CLNK search.
 - **G1.13q 3.8.2.3-1 F7 for Haiku** (tiny; from G1.13n). F7 (often chemotherapy or radiotherapy as well as surgery; more
   likely to return after treatment) was stated in 3 of 3 draws before G1.13n and in none after, with its claims unchanged.
   Claims give the treatments "in some cases" and the return against benign tumours. Opus calls the row whole. Decide
@@ -1200,6 +1189,16 @@ file (commit before this one) and the docs named there.
   28.6 to 30.2 (disproportionate short stature; steps 9 to 10), Friedreich ataxia 7.0 to 8.8 (sensory neuropathy),
   cystinosis symptoms 28 to 29 (diabetes mellitus). G3 count unchanged. `docs/g3-joins.md`, "G3.15x: a skeleton
   symptom whose sound quote names the checklist's term".
+- 2026-12-16 pull request 213 (G3.4c, Opus 5.5): **A biomarker on a step's own term now takes a local id; EOMES moves to
+  RA's cytokine step; no share moves.** `convert` gives a link target outside the steps a local id when its term is a
+  step's (DisMech's readouts: Smith-Lemli-Opitz's serum 7-dehydrocholesterol, phenylketonuria's phenylpyruvic acid,
+  and, found by the scan, cerebrotendinous xanthomatosis's plasma cholestanol, which shared the ocular step's term).
+  None was searched. EOMES's 3 sound quotes all say IFN-gamma production, so it moves by hand from step 15 to step 2;
+  the one quote against names no cytokine and is turned down. EOMES's statement: unsupported to established.
+- 2026-12-16 PR 212 (G2.20a cell and inborn-error marks, Opus 5.5): **no rerun needed, nothing moves; G2 stays 45.3
+  percent.** These folders are the first of two votes; `cell_quotes.py` and `paper_steps.py` already take study type,
+  species and object from Opus's row. A `review --recheck` merge would let Opus alone decide (+1 mouse MKI67 quote), so
+  species and object stay out of `VERDICT` and `link_evidence.py` refuses `--recheck` there. No next step. CHANGELOG.
 - 2026-12-16 pull request 211 (G3.12g, Opus 5.5): **No step shares an entity; a gain or loss stays a sign, not a
   new entity; no measure moves.** The shared ids the task named (aHUS's two thrombosis steps, multiple sclerosis,
   Netherton) were already settled by PR 142's `step_terms.tsv` rows: `shared_ids` is 0 in all 33 skeletons, and a

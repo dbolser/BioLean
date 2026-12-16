@@ -75,7 +75,7 @@ def p_abnormalFingerMorphology : Entity .phenotype := ⟨"HP:0001167", "Abnormal
 def p_abnormalTibiaMorphology : Entity .phenotype := ⟨"HP:0002992", "Abnormal tibia morphology"⟩
 def p_abnormalityOfThePlantarSkinOfFoot : Entity .phenotype := ⟨"HP:0100872", "Abnormality of the plantar skin of foot"⟩
 def o_chenodeoxycholicAcid : Entity .chemical := ⟨"CHEBI:16755", "chenodeoxycholic acid"⟩
-def o_plasmaAndTissueCholestanol : Entity .chemical := ⟨"CHEBI:86570", "(5alpha)-cholestan-3beta-ol"⟩
+def o_plasmaAndTissueCholestanol : Entity .phenotype := ⟨"BIOLEAN:cerebrotendinous_xanthomatosis.biochemical.plasma_and_tissue_cholestanol", "Plasma and tissue cholestanol"⟩
 def o_bileAlcoholsAndGlyconjugates : Entity .chemical := ⟨"CHEBI:50420", "bile alcohol"⟩
 
 /-! ## Genes -/
@@ -125,7 +125,7 @@ def links : List UnsignedLink := [
   { id := "chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis__prolongedNeonatalJaundice", agent := s_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis, target := .phenotype p_prolongedNeonatalJaundice, targetKind := .symptom, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 20301583, polarity := .supports, snippet := "Chronic diarrhea from infancy and/or neonatal cholestasis may be the earliest clinical manifestation." }] },
-  { id := "cholestanolAndBileAlcoholAccumulation__plasmaAndTissueCholestanol", agent := s_cholestanolAndBileAlcoholAccumulation, target := .amount o_plasmaAndTissueCholestanol, targetKind := .other, linkType := "DIRECT",
+  { id := "cholestanolAndBileAlcoholAccumulation__plasmaAndTissueCholestanol", agent := s_cholestanolAndBileAlcoholAccumulation, target := .phenotype o_plasmaAndTissueCholestanol, targetKind := .other, linkType := "DIRECT",
     candidates := [
       { pmid := 20301583, polarity := .supports, snippet := "high plasma and tissue cholestanol concentration" }] },
   { id := "cholestanolAndBileAlcoholAccumulation__bileAlcoholsAndGlyconjugates", agent := s_cholestanolAndBileAlcoholAccumulation, target := .amount o_bileAlcoholsAndGlyconjugates, targetKind := .other, linkType := "DIRECT",

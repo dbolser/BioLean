@@ -100,8 +100,8 @@
    ],
    "lean": {
     "name": "st_cholestanolAndBileAlcoholAccumulation_plasmaAndTissueCholestanol",
-    "text": "cholestanol and bile alcohol accumulation raises (5alpha)-cholestan-3beta-ol",
-    "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.amount o_plasmaAndTissueCholestanol)"
+    "text": "cholestanol and bile alcohol accumulation raises plasma and tissue cholestanol",
+    "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype o_plasmaAndTissueCholestanol)"
    },
    "need": 1
   },

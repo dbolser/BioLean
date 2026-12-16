@@ -637,15 +637,14 @@ def gene_NFKBIA_nfkb : Statement where
     { pmid := 42754648, year := 2026, kind := .inVitro, polarity := .supports, note := "In HEI-OC1 cells, overexpression of NFKBIA suppressed the NLRP3 inflammasome and the pro-inflammatory NF-κB/IL-6/STAT3 axis." }
   ]
 
-def gene_EOMES_leukocyteActivation : Statement where
-  id := "gene_EOMES_leukocyteActivation"
-  text := "EOMES raises synovial cellular heterogeneity"
-  claim := .effect g_eomes .pos (.phenotype s_synovialCellularHeterogeneity)
+def gene_EOMES_cytokines : Statement where
+  id := "gene_EOMES_cytokines"
+  text := "EOMES raises cytokine production"
+  claim := .effect g_eomes .pos (.process s_inflammatoryCytokineProduction)
   evidence := [
     { pmid := 17566017, year := 2007, kind := .inVitro, polarity := .supports, note := "Whereas overexpression of this factor induced perforin but not granzyme expression, siRNA mediated suppression of eomesodermin expression led to significantly reduced IFN-gamma production, perforin levels and cytolytic activity of CD8 T cells." },
     { pmid := 37279078, year := 2023, kind := .mechanistic, polarity := .supports, note := "ΔT-BET and ΔEOMES single-KO NK cells had significantly impaired IFN-γ and TNF production in response to cytokine stimulation compared with WT NK cells (Figure 3, F and G)." },
-    { pmid := 42553973, year := 2026, kind := .review, polarity := .supports, note := "Analysis of 88 human colorectal tumor specimens demonstrated a significant inverse correlation between Eomes expression and the presence of lymph node metastases (p < 0.02); mechanistically, Eomes was found to control cytolytic activity through direct regulation of perforin and IFN-γ production in tumor-infiltrating CD8+ T cells (Atreya et al., 2007; Rahim et al., 2023)." },
-    { pmid := 42757465, year := 2026, kind := .review, polarity := .refutes, note := "Eomes has also been shown to downregulate the co-stimulatory molecule CD226, which further limits the activation and proliferation of CD8+ T cells." }
+    { pmid := 42553973, year := 2026, kind := .review, polarity := .supports, note := "Analysis of 88 human colorectal tumor specimens demonstrated a significant inverse correlation between Eomes expression and the presence of lymph node metastases (p < 0.02); mechanistically, Eomes was found to control cytolytic activity through direct regulation of perforin and IFN-γ production in tumor-infiltrating CD8+ T cells (Atreya et al., 2007; Rahim et al., 2023)." }
   ]
 
 def gene_AIRE_autoimmuneResponse : Statement where
