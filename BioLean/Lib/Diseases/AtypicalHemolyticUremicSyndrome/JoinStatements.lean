@@ -47,7 +47,7 @@ def gene_THBD_lossOfSurfaceComplementRegulation : Statement where
   evidence := [
     { pmid := 19625716, year := 2009, kind := .review, polarity := .supports, note := "In vitro, thrombomodulin binds to C3b and factor H (CFH) and negatively regulates complement by accelerating factor I-mediated inactivation of C3b in the presence of cofactors, CFH or C4b binding protein." },
     { pmid := 24161035, year := 2013, kind := .review, polarity := .supports, note := "THBD enhances CFI-mediated inactivation of C3b on the cell surface in the presence of the cofactor CFH." },
-    { pmid := 41613109, year := 2025, kind := .inVitro, polarity := .supports, note := "In addition, cultured cells expressing THBD variants had decreased capacity to inactivate C3b and to activate procarboxypeptidase B and thus were less protected from activated complement (51)." }
+    { pmid := 41613109, year := 2025, kind := .review, polarity := .supports, note := "In addition, cultured cells expressing THBD variants had decreased capacity to inactivate C3b and to activate procarboxypeptidase B and thus were less protected from activated complement (51)." }
   ]
 
 def gene_CFB_gainOfFunctionC3ConvertaseActivity : Statement where
@@ -58,7 +58,7 @@ def gene_CFB_gainOfFunctionC3ConvertaseActivity : Statement where
     { pmid := 21902819, year := 2011, kind := .review, polarity := .supports, note := "On a foreign surface, such as a bacterium, C3b binds CFB, which is then cleaved by Factor D to form the C3 convertase C3bBb." },
     { pmid := 41613109, year := 2025, kind := .review, polarity := .supports, note := "Although early studies did not establish an association between CFB variants and CM-HUS (47), subsequent research identified a subset of patients harboring gain-of-function mutations in CFB. These variants enhance the formation and stability of the C3bBb convertase and/or confer resistance to inactivation by complement regulators (44)." },
     { pmid := 41663882, year := 2026, kind := .observational, polarity := .supports, note := "Upon interaction with hydrolyzed C3, FB is cleaved by FD into the Ba (noncatalytic) and Bb (catalytic) fragments to generate the AP C3 convertase C3bBb." },
-    { pmid := 41984992, year := 2026, kind := .review, polarity := .supports, note := "Cfb assembles with C3b to form the alternative pathway C3 convertase C3bBb [25]." },
+    { pmid := 41984992, year := 2026, kind := .mechanistic, polarity := .supports, note := "Cfb assembles with C3b to form the alternative pathway C3 convertase C3bBb [25]." },
     { pmid := 43163781, year := 2026, kind := .review, polarity := .supports, note := "Hydrolysed C3 (C3(H20)) binds factor B, which is subsequently cleaved by factor D—activated from its inactive precursor pro-factor D by mannose-binding lectin associated serine protease 3 (MASP-3)—to generate Bb, leading to the formation of the AP C3 convertase (C3bBb)." }
   ]
 
@@ -96,7 +96,7 @@ def drug_eculizumab_macMediatedEndothelialActivation : Statement where
     { pmid := 42939591, year := 2026, kind := .review, polarity := .supports, note := "By using C5 inhibitors such as eculizumab, C5 cleavage can be blocked, thereby inhibiting the generation of downstream C5a and C5b-9." },
     { pmid := 42941491, year := 2026, kind := .observational, polarity := .supports, note := "Given that terminal complement pathway activation mediates microvascular injury, eculizumab therapy was initiated to selectively inhibit C5 cleavage, thereby blocking complement-mediated endothelial damage and arresting the progression of thrombotic microangiopathy [6,7]." },
     { pmid := 42973488, year := 2026, kind := .observational, polarity := .supports, note := "Eculizumab changed outcomes by specifically blocking C5 cleavage and preventing terminal complement complex formation (14, 15)." },
-    { pmid := 43036910, year := 2026, kind := .review, polarity := .supports, note := "Eculizumab, the first approved C5 inhibitor for PNH, exerts its effect by preventing C5 cleavage; it blocks the generation of both C5a and C5b [12]." },
+    { pmid := 43036910, year := 2026, kind := .inVitro, polarity := .supports, note := "Eculizumab, the first approved C5 inhibitor for PNH, exerts its effect by preventing C5 cleavage; it blocks the generation of both C5a and C5b [12]." },
     { pmid := 43088961, year := 2026, kind := .observational, polarity := .supports, note := "Eculizumab, an anti-C5 monoclonal antibody, inhibits terminal complement activation, thereby preventing further endothelial injury and promoting hematologic and, in some patients, renal recovery [5,6]." },
     { pmid := 43163781, year := 2026, kind := .review, polarity := .supports, note := "Eculizumab/ravulizumab is a humanized monoclonal antibody that binds to C5, preventing its proteolytic cleavage into C5a and C5b." }
   ]

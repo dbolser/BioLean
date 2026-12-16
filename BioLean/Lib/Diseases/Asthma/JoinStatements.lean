@@ -23,8 +23,8 @@ def drug_formoterol_bronchoconstriction : Statement where
   text := "formoterol lowers bronchoconstriction"
   claim := .effect formoterol .neg (.process s_bronchoconstriction)
   evidence := [
-    { pmid := 40286598, year := 2025, kind := .observational, polarity := .supports, note := "In clinic, long acting B2AR agonists (LABAs) such as formoterol are used in the treatment of asthma as potent bronchodilators but with adverse side effects including the development of tolerance and airway hyperresponsiveness upon chronic administration." },
-    { pmid := 42665812, year := 2026, kind := .inVitro, polarity := .supports, note := "IL-33, but not TSLP, enhances carbachol (Cch)-induced contraction and attenuates formoterol (Form)-induced relaxation of airways in human precision cut lung slices (hPCLS)." },
+    { pmid := 40286598, year := 2025, kind := .mechanistic, polarity := .supports, note := "In clinic, long acting B2AR agonists (LABAs) such as formoterol are used in the treatment of asthma as potent bronchodilators but with adverse side effects including the development of tolerance and airway hyperresponsiveness upon chronic administration." },
+    { pmid := 42665812, year := 2026, kind := .observational, polarity := .supports, note := "IL-33, but not TSLP, enhances carbachol (Cch)-induced contraction and attenuates formoterol (Form)-induced relaxation of airways in human precision cut lung slices (hPCLS)." },
     { pmid := 42773542, year := 2026, kind := .review, polarity := .supports, note := "Short‐acting beta‐2 agonists (SABAs) provide rapid symptom relief, while long‐acting beta‐2 agonists (LABAs), including formoterol, salmeterol, and indacaterol, provide prolonged bronchodilation and are a key component of maintenance therapy [41]." }
   ]
 

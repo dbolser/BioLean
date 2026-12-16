@@ -232,7 +232,7 @@ def st_complementDysregulation_decreasedFactorB : Statement where
   text := "alternative complement pathway dysregulation raises decreased circulating factor B"
   claim := .effect s_alternativeComplementPathwayDysregulation .pos (.phenotype p_decreasedFactorB)
   evidence := [
-    { pmid := 42325578, year := 2026, kind := .review, polarity := .supports, note := "The main inhibitor of this spontaneous self-amplifying activation of the AP is FH, the loss of which in deficient patients or rodent models leads to uncontrolled complement AP activation, complete consumption of C3 and FB from serum, and severe inflammatory pathology as a consequence, which especially targets kidney glomeruli and is thought to be due to a relative absence of other complement inhibitors at this anatomical site." }
+    { pmid := 42325578, year := 2026, kind := .mechanistic, polarity := .supports, note := "The main inhibitor of this spontaneous self-amplifying activation of the AP is FH, the loss of which in deficient patients or rodent models leads to uncontrolled complement AP activation, complete consumption of C3 and FB from serum, and severe inflammatory pathology as a consequence, which especially targets kidney glomeruli and is thought to be due to a relative absence of other complement inhibitors at this anatomical site." }
   ]
 
 def st_lossOfRegulation_complementAbnormality : Statement where

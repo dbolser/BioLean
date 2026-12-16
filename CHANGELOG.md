@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G3.18a: the recheck's study type reaches the marks)
+
+- **A recheck that keeps the mark but reads the study type otherwise now wins** (`apply_recheck`, `VERDICT`). Before,
+  the first checker's study type stood, and with it the evidence weight (review 0.6, animal 0.7, human or cell 0.5).
+  Opus is the better reader, so its study type counts. `review` rerun for all 33 disease statement files (no search,
+  no model call): 58 statements change belief, by -0.200 to +0.100; 2 cross the 0.8 "established" line, both asthma:
+  formoterol lowers bronchoconstriction rises to established (0.778 to 0.829) and CC16 loss raises Th2 signalling
+  falls to unsupported (0.824 to 0.769). No coverage share moves: sound flags and marks are unchanged. Parkinson's
+  human evidence 79 to 84. The run also rendered one quote G3.13i left out (Parkinson's cortical atrophy, 1 paper).
+  Immune-cell and inborn-error step marks have the same gap (study type 44 rows; for cells also species 71 and object 7,
+  which the fix leaves out) and were not rerun: G2.20a.
+
 ## 2026-12-16 (G1.13v: three retired A-level terms and Kimball's "bacterium" re-grounded)
 
 - **Retired terms re-grounded by meaning, not by the ontology's replacement.** CL's replacement for animal cell and

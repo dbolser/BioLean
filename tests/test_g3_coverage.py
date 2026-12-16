@@ -162,7 +162,8 @@ def test_real_repo_g3_baseline() -> None:
     # G3.16d: +1 against (PP2A); PR 163's review: +3 (LRRK2 autophagy, intestinal tight junction and entacapone keep
     # the sound dissent of a paper that also supports them)
     assert pd.readouts.links_with_sound_quote_against == 18  # 17 before G3.13g; 16 before G3.17s (+TMEM175); 12 before G3.16d
-    assert pd.readouts.human_evidence_count == 79  # G3.18a: +1 cortical atrophy; 78 before; 76 before G3.13i; 72 before G3.13g; 65 before G3.16d
+    # G3.18a: Opus's study types reach the marks: 42824211, 42263400, 42572736, 42905881, 42921079 now human (+5)
+    assert pd.readouts.human_evidence_count == 84  # 79 before G3.18a's recheck fix; +1 cortical atrophy; 78 before; 76 before G3.13i; 72 before G3.13g; 65 before G3.16d
     # G3.16d +72 (the 15 reread links' sound quotes); PR 163's review: +3 dissents, -1 Slc10a4 quote; 373 before
     # G3.13g +6 (dystonia 1, monotonic speech 1, visual hallucination 4)
     # G3.13i +8 (hyperactive bladder 2, postural tremor 2, neuronal loss 4); G3.17t +2 VPS13C sound supports (37001140, 40211074)
