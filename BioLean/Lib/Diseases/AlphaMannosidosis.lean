@@ -15,7 +15,7 @@ open BioLean.Disease
 def s_man2b1LysosomalAlphaMannosidaseDeficiency : Entity .phenotype := ⟨"BIOLEAN:alpha_mannosidosis.man2b1_lysosomal_alpha_mannosidase_deficiency", "MAN2B1 lysosomal alpha-mannosidase deficiency"⟩
 def s_mannoseRichOligosaccharideLysosomalStorage : Entity .process := ⟨"GO:0006516", "glycoprotein catabolic process"⟩
 def s_neurodevelopmentalAndMotorImpairment : Entity .phenotype := ⟨"BIOLEAN:alpha_mannosidosis.neurodevelopmental_and_motor_impairment", "Neurodevelopmental and motor impairment"⟩
-def s_immuneDeficiencyAndRecurrentInfections : Entity .process := ⟨"GO:0045087", "innate immune response"⟩
+def s_immuneDeficiencyAndRecurrentInfections : Entity .phenotype := ⟨"BIOLEAN:alpha_mannosidosis.immune_deficiency_and_recurrent_infections", "Immune deficiency and recurrent infections"⟩
 def s_skeletalAndCraniofacialStorageManifestations : Entity .phenotype := ⟨"BIOLEAN:alpha_mannosidosis.skeletal_and_craniofacial_storage_manifestations", "Skeletal and craniofacial storage manifestations"⟩
 
 /-! ## Symptoms and other link targets -/
@@ -107,8 +107,8 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0006516", label := "glycoprotein catabolic process", modifier := "DECREASED" }, { slot := "cellular_components", curie := "GO:0005764", label := "lysosome" }] },
   { name := "Neurodevelopmental and motor impairment", target := .phenotype s_neurodevelopmentalAndMotorImpairment, curie := s_neurodevelopmentalAndMotorImpairment.curie,
     grounding := .undirectedTerm, annotations := [{ slot := "locations", curie := "UBERON:0000955", label := "brain" }, { slot := "biological_processes", curie := "GO:0007417", label := "central nervous system development", modifier := "ABNORMAL" }] },
-  { name := "Immune deficiency and recurrent infections", target := .process s_immuneDeficiencyAndRecurrentInfections, curie := s_immuneDeficiencyAndRecurrentInfections.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0045087", label := "innate immune response", modifier := "DECREASED" }] },
+  { name := "Immune deficiency and recurrent infections", target := .phenotype s_immuneDeficiencyAndRecurrentInfections, curie := s_immuneDeficiencyAndRecurrentInfections.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0045087", label := "innate immune response", modifier := "DECREASED" }] },
   { name := "Skeletal and craniofacial storage manifestations", target := .phenotype s_skeletalAndCraniofacialStorageManifestations, curie := s_skeletalAndCraniofacialStorageManifestations.curie,
     grounding := .undirectedTerm, annotations := [{ slot := "locations", curie := "UBERON:0001434", label := "skeletal system" }, { slot := "biological_processes", curie := "GO:0001501", label := "skeletal system development", modifier := "ABNORMAL" }] }
 ]
@@ -125,7 +125,7 @@ def links : List UnsignedLink := [
   { id := "mannoseRichOligosaccharideLysosomalStorage__neurodevelopmentalAndMotorImpairment", agent := s_mannoseRichOligosaccharideLysosomalStorage, target := .phenotype s_neurodevelopmentalAndMotorImpairment, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 26048034, polarity := .supports, snippet := "Symptoms include intellectual disabilities, hearing impairment, motor function disturbances, facial coarsening and musculoskeletal abnormalities." }] },
-  { id := "mannoseRichOligosaccharideLysosomalStorage__immuneDeficiencyAndRecurrentInfections", agent := s_mannoseRichOligosaccharideLysosomalStorage, target := .process s_immuneDeficiencyAndRecurrentInfections, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
+  { id := "mannoseRichOligosaccharideLysosomalStorage__immuneDeficiencyAndRecurrentInfections", agent := s_mannoseRichOligosaccharideLysosomalStorage, target := .phenotype s_immuneDeficiencyAndRecurrentInfections, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 18651971, polarity := .supports, snippet := "Main features are immune deficiency (manifested by recurrent infections, especially in the first decade of life)," }] },
   { id := "mannoseRichOligosaccharideLysosomalStorage__skeletalAndCraniofacialStorageManifestations", agent := s_mannoseRichOligosaccharideLysosomalStorage, target := .phenotype s_skeletalAndCraniofacialStorageManifestations, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
@@ -293,7 +293,7 @@ def skeleton : Skeleton where
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
     skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
     skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (5, 2, 0, 1, 2, 0, 0, 71, 0, 1)
+  (5, 1, 0, 1, 2, 1, 0, 71, 0, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (77, 4, 71, 2, 0, 11, 66)

@@ -17,7 +17,7 @@ def s_melanosomeDysfunctionAndPartialAlbinism : Entity .phenotype := ⟨"BIOLEAN
 def s_leukocyteDysfunctionAndImpairedCytotoxicity : Entity .phenotype := ⟨"BIOLEAN:chediak_higashi_syndrome.leukocyte_dysfunction_and_impaired_cytotoxicity", "Leukocyte Dysfunction and Impaired Cytotoxicity"⟩
 def s_plateletDenseGranuleDeficiencyAndBleeding : Entity .process := (⟨"GO:0045055", "regulated exocytosis"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000233", "platelet"⟩ : Entity .cellType) }
 def s_progressiveNeurodegeneration : Entity .phenotype := ⟨"BIOLEAN:chediak_higashi_syndrome.progressive_neurodegeneration", "Progressive Neurodegeneration"⟩
-def s_acceleratedPhaseHLHLikeLymphoproliferation : Entity .process := ⟨"GO:0006909", "phagocytosis"⟩
+def s_acceleratedPhaseHLHLikeLymphoproliferation : Entity .phenotype := ⟨"BIOLEAN:chediak_higashi_syndrome.accelerated_phase_hlh_like_lymphoproliferation", "Accelerated Phase (HLH-like Lymphoproliferation)"⟩
 
 /-! ## Symptoms and other link targets -/
 
@@ -55,8 +55,8 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000233", label := "platelet" }, { slot := "biological_processes", curie := "GO:0045055", label := "regulated exocytosis", modifier := "DECREASED" }] },
   { name := "Progressive Neurodegeneration", target := .phenotype s_progressiveNeurodegeneration, curie := s_progressiveNeurodegeneration.curie,
     grounding := .undirectedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "biological_processes", curie := "GO:0007040", label := "lysosome organization", modifier := "ABNORMAL" }] },
-  { name := "Accelerated Phase (HLH-like Lymphoproliferation)", target := .process s_acceleratedPhaseHLHLikeLymphoproliferation, curie := s_acceleratedPhaseHLHLikeLymphoproliferation.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000235", label := "macrophage" }, { slot := "cell_types", curie := "CL:0000910", label := "cytotoxic T cell" }, { slot := "biological_processes", curie := "GO:0006909", label := "phagocytosis", modifier := "INCREASED" }] }
+  { name := "Accelerated Phase (HLH-like Lymphoproliferation)", target := .phenotype s_acceleratedPhaseHLHLikeLymphoproliferation, curie := s_acceleratedPhaseHLHLikeLymphoproliferation.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000235", label := "macrophage" }, { slot := "cell_types", curie := "CL:0000910", label := "cytotoxic T cell" }, { slot := "biological_processes", curie := "GO:0006909", label := "phagocytosis", modifier := "INCREASED" }] }
 ]
 
 def links : List UnsignedLink := [
@@ -92,7 +92,7 @@ def links : List UnsignedLink := [
     candidates := [
       { pmid := 38774881, polarity := .supports, snippet := "Chiang et al. reported that enlarged granules failed to polarize to the immune synapse and release their cytotoxic cargo (61)." },
       { pmid := 38774881, polarity := .supports, snippet := "Defective natural killer (NK) cell function is a common feature of CHS." }] },
-  { id := "leukocyteDysfunctionAndImpairedCytotoxicity__acceleratedPhaseHLHLikeLymphoproliferation", agent := s_leukocyteDysfunctionAndImpairedCytotoxicity, target := .process s_acceleratedPhaseHLHLikeLymphoproliferation, targetKind := .step },
+  { id := "leukocyteDysfunctionAndImpairedCytotoxicity__acceleratedPhaseHLHLikeLymphoproliferation", agent := s_leukocyteDysfunctionAndImpairedCytotoxicity, target := .phenotype s_acceleratedPhaseHLHLikeLymphoproliferation, targetKind := .step },
   { id := "plateletDenseGranuleDeficiencyAndBleeding__mildBleedingTendency", agent := s_plateletDenseGranuleDeficiencyAndBleeding, target := .phenotype p_mildBleedingTendency, targetKind := .symptom, linkType := "DIRECT",
     candidates := [
       { pmid := 20301751, polarity := .supports, snippet := "Chediak-Higashi syndrome (CHS) is characterized by partial oculocutaneous albinism (OCA), immunodeficiency, a mild bleeding tendency" }] },
@@ -130,7 +130,7 @@ def skeleton : Skeleton where
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
     skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
     skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (6, 2, 0, 3, 1, 0, 0, 16, 0, 1)
+  (6, 1, 0, 3, 1, 1, 0, 16, 0, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (20, 5, 15, 0, 0, 21, 5)

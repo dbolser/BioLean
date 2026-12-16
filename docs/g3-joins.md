@@ -5294,11 +5294,86 @@ own words).
     uv run python scripts/diseases/skeleton_chains.py data/evidence/cystinosis_links.json \
         BioLean/Lib/Diseases/Cystinosis/Statements.lean BioLean/Lib/Diseases/Cystinosis/Chains.lean
 
-## G3.15b: Rett syndrome, signed (search stopped: Europe PMC down)
+## G3.15z: cystinosis, gene and treatment
 
-**No share moves yet: symptoms 0 of 46 (13 in the model), gene 0 of 1, treatment 0 of 1, steps 0 of 10.** The
-pre-search checks are done and committed; the paper fetch stopped at 17 of 29 links when Europe PMC began answering
-every request with 503 (2026-12-16, about 21:30 UTC; still down 30 minutes later). Last of the 8 G3.15 skeletons.
+**Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
+cysteamine joins (treatment 0 to 1 of 1). Steps stay 7 of 7. Registered as G3.15i (links file, `JoinEntities.lean`
+with the drug, `Cystinosis.Joins` in `lakefile.toml` and `lean_models.json`; the joins test covers cystinosis).
+
+| link | step | claim | basis |
+|---|---|---|---|
+| CTNS | 1, CTNS lysosomal cystine transporter deficiency | lowers | curated GO L-cystine transport (GO:0015811); `gene_link_steps.tsv` reads step 1 as its failure, so the sign flips |
+| cysteamine (CHEMBL602) | 2, intralysosomal cystine accumulation and lysosomal dysfunction | lowers | ChEMBL: cystine reducing agent |
+
+**Search (2026-12-16), Europe PMC down all run, so every search and fetch went through the PubMed fallback (G3.19;
+relevance order only).** Opus queries and extraction, Haiku checker (`claude` CLI), 12 papers a link beyond seeds
+(CTNS read its 5 GO seed papers and stopped), Opus recheck of every quote, then the lead's read. Cost $0.32 search,
+$0.58 recheck.
+
+| link | papers read | quotes | Haiku sound | Opus sound | kept after the lead's read |
+|---|---|---|---|---|---|
+| cysteamine | 12 | 15 | 12 | 14 | 12 quotes, 7 papers |
+| CTNS | 5 (GO seeds) | 6 | 4 | 5 | 5 quotes, 4 papers |
+
+- **Cysteamine, kept:** "cysteamine depletes lysosomes of cystine by participating in a thiol-disulphide interchange
+  reaction to produce cysteine and cysteine-cysteamine mixed disulphide" (4026796, cystinotic leucocyte fractions),
+  "administration of cysteamine, resulting in depletion of cystine that is trapped inside the lysosomes" (25114580),
+  "a striking decrease in the number of corneal crystals in the cysteamine-treated eye" (3821824, one eye treated, the
+  other the control), and 2088469, 2988568, 31177550, 35203319. Opus turned down the PQLC2 sentence of 23169667 (it
+  names neither cystine nor the lysosome).
+- **The lead turned down two Opus passes** (`joins/rejected.tsv`): 7494398 compares Cystagon with older forms of the
+  same drug, not drug with no drug; 35598215 says only "crystals", and doubts the solution's efficacy in the same breath.
+- **CTNS, kept:** "cystinosin represents a novel H(+)-driven transporter that is responsible for cystine export from
+  lysosomes" (11689434), "cystinosin exports ... cystine from lysosomes and is impaired in cystinosis" (22232659), and
+  15128704, 18337546. Opus turned down 15128704's "impaired transport is the most frequent cause of pathogenicity"
+  (names neither cystine nor the lysosome).
+- **Cautions.** No refuting quote was found, but PubMed's relevance order is not Europe PMC's most-cited order, so a
+  rerun once Europe PMC is back may read other papers. No person has checked the marks. G3.15z-a (one sentence, two
+  verdicts) and G3.15z-b (direct CTNS-to-tubule link) stay open; neither moves a share today.
+
+Rerun (cached, so free), `S=cystinosis`, `M=Cystinosis`, then the G3.15i commands from `run` on:
+
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
+        --checker-model haiku --max-papers 12 --link-workers 2 --rejected $D/rejected.tsv
+
+## G3.15b: Rett syndrome, signed and searched
+
+**Symptoms 0 to 8 of 46 (17.4 percent), steps 0 to 9 of 10. Gene (MECP2) and treatment (trofinetide, not in the
+model) stay 0, so the lowest share stays 0 (G3.15aa).** Last of the 8 G3.15 skeletons. The first fetch stopped at 17
+of 29 links when Europe PMC went down (2026-12-16, about 21:30 UTC); G3.19-a finished it the same night through the
+PubMed fallback (G3.19), so most of the 12 later links were searched in PubMed relevance order.
+
+**Search (2026-12-16, 23:4x UTC).** Opus queries and extraction, Haiku checker (`claude` CLI), 24 papers a link,
+`"need": 1`, no seeds. 148 quotes. Cost: search $14.54 (Opus's 29 query sets, $0.53, cached from PR 209), Opus
+recheck about $4.6.
+
+| | quotes sound | |
+|---|---|---|
+| Haiku | 67 of 148 | |
+| Opus recheck of all 148 | 86 (85 supporting, 1 refuting) | |
+| after the lead's read | 84 | 2 turned down (`rejected.tsv`) |
+
+- **Turned down by the lead:** loss of spoken language's only quote (24605086, a list of the disease's features
+  that names no electrophysiology cause), and the one refuting quote on MeCP2 loss to gene expression (42949966:
+  one gene, KCC2, unchanged at the mRNA level is not evidence against dysregulated gene expression).
+- **Joined (8 checklist symptoms):** seizures, gait disturbance, constipation, sleep disturbance, developmental
+  regression, scoliosis, abnormal breathing pattern, hand stereotypies. Steps: all but reduced neuronal soma size
+  (2 quotes, 0 sound). `skeleton_chains.py` derives 16 chains.
+- **Strong:** scoliosis by variant (10 quotes, 8 human genotype-phenotype papers: R294X and R306C milder, R168X,
+  R255X, R270X and large deletions worse), breathing by brainstem dysfunction (8 quotes, 6 papers, including the
+  Kölliker-Fuse GABA studies 26507912 and 34077559), and the four trunk links (MECP2 variants to loss of MeCP2 function,
+  loss to gene expression, to glial injury, gene expression to E/I imbalance; 7 to 12 quotes each).
+- **Weak, kept (flag for a person):** constipation rests on opiates' suppression of enteric motor neuron excitability
+  (21181441; "in general", not Rett, and the enteric not the central nervous system). Gait rests on a Parkinson's
+  review ("impaired inhibitory control ... may contribute to gait and postural instability", 42349894). Seizures,
+  sleep disturbance and regression by electrophysiology rest on hedged general mechanisms ("may", "proposed as"),
+  kept under today's practice (option b of the hedge question). Hand stereotypies rest on "E/I imbalance is ...
+  fundamental to diverse RTT neurological symptoms, including stereotypic hand movements" (35250460): E/I imbalance
+  is read as abnormal network activity, the electrophysiology step's own allowance.
+- **Not reached:** autistic behaviour, global developmental delay, absent speech, bruxism, secondary microcephaly
+  (the soma-size step has no sound quote, so microcephaly has no chain either).
+- **Cautions.** No person has checked the marks. Links searched after the outage used PubMed relevance order, not
+  Europe PMC's most-cited order.
 
 **Signs and each step's one term.** Two steps sat on a GO term that is not the step, as Fabry's sweat secretion did.
 Both are now local (`data/diseases/step_terms.tsv`), and the skeleton and links file were regenerated (only Rett
@@ -5341,8 +5416,64 @@ cache (`~/.cache/biolean/evidence/http`), so a rerun only fetches the 12 links l
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/rett_syndrome_links.json \
         --out data/evidence/rett_syndrome/links --searcher-model opus --checker-model haiku \
         --rejected data/evidence/rett_syndrome/rejected.tsv --link-workers 3 --workers 4 --pending FILE
-    # until no link fetches; then the same without --pending, then check (Opus, all quotes), review and
-    # skeleton_chains.py as in "G3.15b: cystinosis"
+    # until no link fetches; then the same without --pending, then:
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/rett_syndrome_links.json \
+        --quotes data/evidence/rett_syndrome/all-quotes.tsv --out data/evidence/rett_syndrome/opus --checker-model opus --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/rett_syndrome_links.json \
+        --out data/evidence/rett_syndrome/links --recheck data/evidence/rett_syndrome/opus \
+        --rejected data/evidence/rett_syndrome/rejected.tsv --lean BioLean/Lib/Diseases/RettSyndrome/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/rett_syndrome_links.json \
+        BioLean/Lib/Diseases/RettSyndrome/Statements.lean BioLean/Lib/Diseases/RettSyndrome/Chains.lean
+
+## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
+
+**Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
+treatments stay 0, so the lowest share stays 0. Malaria symptoms 0 to 2 of 15 (13.3 percent), steps 0 to 2 of 14 (14.3
+percent); gene (ABO) and 18 treatments stay 0, so the lowest share stays 0.** The G3.12r searches, paused by Europe
+PMC's outage (`## When Europe PMC is down (G3.19)`). Europe PMC answered 503 to every query for the whole run, so every
+paper came from the NCBI E-utilities fallback (PR 214). Route: Opus 5.5 queries and extraction, Haiku 5.5 checker,
+`--link-workers 2–3`, then an Opus recheck of every quote (`check --checker-model opus` on `all-quotes.tsv`, the full
+`marks.tsv`), then `review --recheck` and the lead's D5 audit.
+
+- **Cystic fibrosis** (59 links). Haiku marked 109 of 484 quotes sound on 46 links; the Opus recheck kept 155 of 484
+  on 46 links; the lead's D5 audit turned down 2 (a strain-recurrence statistic on the recurrent-infection link; a
+  study-methods sentence on the vas-deferens link), neither link losing its join, leaving 153. **Symptoms joined (5):**
+  failure to thrive (EPI → poor weight gain), recurrent respiratory infections (chronic bacterial infection),
+  focal biliary cirrhosis (hepatobiliary obstruction), male infertility (CBAVD/vas deferens agenesis), chronic
+  sinusitis (sinonasal disease). 15 of 29 steps have a sound step-to-step quote; `skeleton_chains.py` derives 18
+  chains. 8 checklist symptoms are in the model; the 3 not reached are exocrine pancreatic insufficiency, malabsorption
+  and bronchiectasis (their step-to-symptom links found no quote naming the symptom as caused by that step). Cost:
+  search $25.51, recheck $12.92.
+- **Malaria** (15 links). Haiku marked 53 of 200 sound; the Opus recheck kept 81 on 12 links; no D5 turn-down.
+  **Symptoms joined (2):** anaemia (bystander destruction of uninfected erythrocytes in severe malarial anaemia; many
+  human and review quotes) and fever (erythrocytic schizont rupture, the malaria paroxysm). 2 of 14 steps have a sound
+  step-to-step quote. **One contested link:** ABO-dependent rosetting → infected-erythrocyte sequestration has a sound
+  refuting quote (PMID 38259428, on placental rosetting reducing microvascular contact) alongside its support; kept and
+  labelled contested, as G3.17q and G3.8s. Malaria is an infection, so most steps act on the parasite (the G3.12c
+  pathogen-target gap); the hypnozoite-relapse link is heavily supported but its target (relapsing vivax fever) is not
+  a checklist HPO term. Cost: search $9.35, recheck $6.60.
+- **Gene and treatments need join links** (G3.12r-a): CFTR and ABO, and the CF modulators / antimalarials, are not in
+  the DisMech skeleton, so they join by `JoinEntities.lean` / `JoinStatements.lean` as G3.15z did for cysteamine. Until
+  then both lowest shares stay 0.
+- **Cautions.** No person has checked the marks. Many kept quotes are from reviews. Europe PMC full text was often
+  unavailable (500s) during the outage, so some papers were read from the abstract only.
+
+Rerun (cached, so free except new NCBI fetches; `--pending FILE` if the `claude` CLI cannot run):
+
+    for D in cystic_fibrosis malaria; do
+      uv run python scripts/evidence/link_evidence.py run --links data/evidence/${D}_links.json \
+        --out data/evidence/$D/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/$D/rejected.tsv --link-workers 3 --workers 4
+      cp data/evidence/$D/links/marks.tsv data/evidence/$D/all-quotes.tsv
+      uv run python scripts/evidence/link_evidence.py check --links data/evidence/${D}_links.json \
+        --quotes data/evidence/$D/all-quotes.tsv --out data/evidence/$D/opus --checker-model opus --workers 4
+    done
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/cystic_fibrosis_links.json \
+        --out data/evidence/cystic_fibrosis/links --recheck data/evidence/cystic_fibrosis/opus \
+        --rejected data/evidence/cystic_fibrosis/rejected.tsv --lean BioLean/Lib/Diseases/CysticFibrosis/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/cystic_fibrosis_links.json \
+        BioLean/Lib/Diseases/CysticFibrosis/Statements.lean BioLean/Lib/Diseases/CysticFibrosis/Chains.lean
+    # same review + chains for malaria with its paths
 
 ## G3.12n: sickle cell disease, the 4 symptoms left
 
@@ -5512,3 +5643,13 @@ Result: RA's shares do not move; EOMES's statement goes from unsupported to esta
         --joins $L $R/JoinStatements.lean --out $R/Chains.lean
 
 CLNK sits on step 15 the same way (G3.8s, "leukocyte activation", not joined): G3.4e.
+
+## G3.4e: CLNK moved to the autoimmune response (RA)
+
+CLNK sat on step 15 by G3.8s's hand placement, its meaning still reading the step as leukocyte activation, the reading
+G3.4b retired. CLNK (MIST) is an SLP-76-family adaptor for B-cell receptor, T-cell and mast-cell Fc epsilon RI
+signalling; GO places it by mast-cell degranulation (IBA, step 15's old term) and by NK-cell cytokine production (IEA
+only, step 2). Neither names an RA step well; lymphocyte activation is step 1, Autoimmune Response, where the T-cell
+activation links already sit. CLNK moves by hand to step 1 (`gene_link_decisions.tsv`, `dismech_step` 1), meaning
+rewritten to lymphocyte (or mast-cell immunoreceptor) activation. No search: CLNK had no sound quote, so nothing
+moves. Its cached marks were checked against the old meaning; a new search should recheck them. Rerun as G3.4c.

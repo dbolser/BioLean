@@ -42,37 +42,29 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 97.7 percent: 294 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 5 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 764 of them. 4,927 claims on 2,844 terms, 2,145 local, no claim has evidence yet. Of the 7 rows not whole: 3.2.1.1-1 (hedged claims for Haiku, G1.13v; Opus whole), 3.1.5.1-6 and 3.1.4.2-6 (history of ideas, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l) and 3.8.2.3-1 (F7 for Haiku, G1.13q); Opus calls 3.8.2.3-1 whole. 98.0 percent before G1.13v (PR 206), which re-grounded 3 retired terms and judged 3 rows again; 96.7 percent before G1.13t, u (PR 200), which stated the facts the closure rebuild lost; 98.0 percent before G1.13s; 97.7 percent before G1.13p; 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 45.3 percent, set by cells since G2.19a, b (PR 183; 44.6 before G2.18c lymphocyte and G2.18b round 3, PR 201; 44.4 before G2.18d batch 3 reviews, PR 196; 43.8 before G2.18b reviews round, PR 194; 42.7 before G2.18d batch 2 reviews and batch 3, PR 190; 42.2 before G2.18c phrase search, PR 189; 40.1 before G2.18d reviews round and batch 2, PR 187; 39.0 before G2.19a, b, set by processes since G2.18b batch 2, PR 180): cells 261 of 576 (45.3; 209 without mouse evidence; 257 before G2.18c lymphocyte and G2.18b round 3, PR 201; 256 before G2.18d batch 3 reviews, PR 196; 252 before G2.18b reviews round, PR 194; unchanged by G2.18c marker round 2, PR 193; 246 before G2.18d batch 2 reviews and batch 3, PR 190; 243 before G2.18c phrase search, PR 189; 231 before G2.18d reviews round and batch 2, PR 187; 217 before G2.18b batch 2; 207 before G2.18d batch 1, PR 179; 191 before G2.18b batch 1, PR 175; unchanged by G2.18c reviews, PR 174; 189 before G2.18a, PR 169; 188 before G2.17e batch 7, PR 165; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 314 of 662 (47.4; 313 before G2.18d batch 3, PR 190; 311 before G2.18d's cell functions, PR 187; 290 after G2.19a, which counts the cells, Reactome and GO-CAM libraries' statements; 258 before, human experimental GO lines only), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157, 160, 165, 169, 174, 175, 179, 180, 183, 187, 189, 190, 193, 194, 196 and 201 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 56.9 percent, now symptoms 33 of 58 (56.9; G3.13i added spastic/hyperactive bladder, postural tremor and neuronal loss in the CNS; 30 after G3.13g, which added dystonia, monotonic speech and visual hallucination; 27 after G3.16d, which added hallucinations and dysphagia; 25 after G3.13f, 21 after G3.13e, PR 141; 124 before D4), steps 35 of 38 (92.1; G3.16d reread the 15 zero-paper links, all 15 reached the bar; 21 after G3.13e, 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7), genes 27 of 39 (69.2; G3.17t joined VPS13C at 3 papers, GAK still short; 26 after G3.17s, which joined LRRK2, FBXO7, MAPT and 5 hand-placed genes and finds a ceiling near 28 of 39 under D12; 18 after G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12). Rheumatoid arthritis (second model, DisMech skeleton): lowest 56.9 percent (genes, since G3.10i raised symptoms above them; 52.8 before, symptoms); symptoms 21 of 36 (58.3; G3.10i joined subcutaneous nodules and raised ESR, PR 197; 19 after G3.10h joined joint swelling and limited mobility, PR 188; 17 after G3.10e joined 4 Felty infections by symptom-to-symptom links off the low neutrophil count, PR 185; 13 before, G3.8r); genes 41 of 72 (56.9; G3.8s hand-placed the 10 moderate/one-lab genes and 5 joined: TAGAP, UBASH3A, PLCL2, TNFSF15, LBH, Opus recheck; 36 before, G3.8r, which hand-placed 9 genes on steps 1, 8, 9 and joined IL23R and PADI2; 25 before, G3.8f, PR 112; realised ceiling about 41 of 72 under D12), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 15 have a model (5 at 0: rett since G3.15, unsearched; cystic fibrosis and malaria searched in G3.19-a but lowest still 0, gene and treatments unjoined (G3.12r-a); phenylketonuria and cerebrotendinous xanthomatosis since G3.12u, search in G3.12w; all five links files carry D5 symptom meanings). Cystic fibrosis symptoms 0 to 5 of 21, steps 0 to 15 of 29 (G3.19-a). Malaria symptoms 0 to 2 of 15, steps 0 to 2 of 14 (G3.19-a). Cholera has a skeleton but D3 swapped it off the small list (an infection: no Mendelian gene, no Open Targets record), so it is not registered. Friedreich ataxia lowest 8.8 percent (symptoms 5 of 57, G3.15x maps peripheral neuropathy to the quote's sensory neuropathy, PR 215; 4 after G3.15o; 3 before; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 6 of 9 (G3.15o; 5 before, G3.15b, PR 122). Adrenoleukodystrophy lowest 3.3 percent (symptoms 3 of 92, G3.15x, PR 215: the spastic paraplegia chain counts for progressive spastic paraparesis, its quote's word, not for spastic paraplegia; 2 before; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 5 of 10 (G3.15x; 3 before, G3.15b, PR 132). Gaucher disease lowest 7.5 percent (symptoms 11 of 147, G3.15x adds spasticity, PR 215; 10 after G3.15o; 7 before; 0 before G3.15f, PR 146); gene 1 of 1, treatments 4 of 5 (G3.15g; 2 before, G3.15f; taliglucerase alfa unjoined, G3.15l), steps 16 of 21 (G3.15o; 13 before, G3.15b, PR 139). Fabry disease lowest 28.4 percent (symptoms 19 of 67, G3.15q; 17 after G3.15o, 16 after G3.15c, 12 before; 0 before G3.15h); gene 1 of 1, treatments 4 of 4 (G3.15h), steps 15 of 18 (G3.15o chaining fix; 14 before, G3.15b, PR 151). Alpha-mannosidosis lowest 19.6 percent (symptoms 18 of 92, G3.15p; 16 before; 0 before G3.15i); gene 1 of 1, treatment 1 of 1 (G3.15i), steps 5 of 5 (G3.15b, PR 152). Achondroplasia lowest 30.2 percent (symptoms 19 of 63, G3.15x adds disproportionate short stature, PR 215; 18 after G3.15n; 14 after G3.15m, 8 before, 0 before G3.15b, PR 155); gene 1 of 1, treatment 1 of 1, steps 10 of 11 (G3.15x; 9 after G3.15m; 5 before; step 11 has no DisMech link, so 10 is the ceiling). Cystinosis lowest 0 percent (gene CTNS and treatment cysteamine 0 of 1, no join links yet); symptoms 29 of 92 (31.5; G3.15x adds diabetes mellitus, PR 215; 28 before, 30.4; 23 if hedged quotes never count; ceiling 44 in the model), steps 0 to 7 of 7 (G3.15b, PR 204; the storage-to-tubule step link is contested, 1 paper each way, PMID 41876818 against). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 96.4 percent, counts (symptoms 27 of 28, G3.12n joined chest pain, abdominal pain and target cells; 26 of 28, still counting, if target cells' one mouse-paper quote is turned down; iron deficiency anaemia unjoined, likely false for sickle cell; 24 before, G3.12m, PR 195; 11 before that, 10 before PR 130); genes 1 of 1, treatments 7 of 7 (G3.12h; 39.3 percent lowest before G3.12m, 0 before G3.12h), steps 7 of 7. Hemophilia A lowest 8.3 percent since G3.12h (0 before; genes 0 to 1 of 1, treatments 0 to 17 of 19, joined by G3.12h; octocog alfa and eptacog beta unjoined, G3.12h-b); symptoms 2 of 24, steps 3 of 6; lowest now set by symptoms (G3.12i tightened the 12 clot -> bleed meanings and searched clot-level: no sound quote for congenital HA on any clot -> bleed link or the tenase link; the better-shape question is Blocked on Dan). Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 56.9 percent, now symptoms 33 of 58 (56.9; G3.13i added spastic/hyperactive bladder, postural tremor and neuronal loss in the CNS; 30 after G3.13g, which added dystonia, monotonic speech and visual hallucination; 27 after G3.16d, which added hallucinations and dysphagia; 25 after G3.13f, 21 after G3.13e, PR 141; 124 before D4), steps 35 of 38 (92.1; G3.16d reread the 15 zero-paper links, all 15 reached the bar; 21 after G3.13e, 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7), genes 27 of 39 (69.2; G3.17t joined VPS13C at 3 papers, GAK still short; 26 after G3.17s, which joined LRRK2, FBXO7, MAPT and 5 hand-placed genes and finds a ceiling near 28 of 39 under D12; 18 after G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12). Rheumatoid arthritis (second model, DisMech skeleton): lowest 56.9 percent (genes, since G3.10i raised symptoms above them; 52.8 before, symptoms); symptoms 21 of 36 (58.3; G3.10i joined subcutaneous nodules and raised ESR, PR 197; 19 after G3.10h joined joint swelling and limited mobility, PR 188; 17 after G3.10e joined 4 Felty infections by symptom-to-symptom links off the low neutrophil count, PR 185; 13 before, G3.8r); genes 41 of 72 (56.9; G3.8s hand-placed the 10 moderate/one-lab genes and 5 joined: TAGAP, UBASH3A, PLCL2, TNFSF15, LBH, Opus recheck; 36 before, G3.8r, which hand-placed 9 genes on steps 1, 8, 9 and joined IL23R and PADI2; 25 before, G3.8f, PR 112; realised ceiling about 41 of 72 under D12), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 15 have a model (4 at 0: cystic fibrosis and malaria searched in G3.19-a but lowest still 0, gene and treatments unjoined (G3.12r-a); phenylketonuria and cerebrotendinous xanthomatosis since G3.12u, search in G3.12w; three links files carry D5 symptom meanings). Cystic fibrosis symptoms 0 to 5 of 21, steps 0 to 15 of 29 (G3.19-a). Malaria symptoms 0 to 2 of 15 (anaemia, fever), steps 0 to 2 of 14 (G3.19-a). Cholera has a skeleton but D3 swapped it off the small list (an infection: no Mendelian gene, no Open Targets record), so it is not registered. Friedreich ataxia lowest 8.8 percent (symptoms 5 of 57, G3.15x maps peripheral neuropathy to the quote's sensory neuropathy, PR 215; 4 after G3.15o; 3 before; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 6 of 9 (G3.15o; 5 before, G3.15b, PR 122). Adrenoleukodystrophy lowest 3.3 percent (symptoms 3 of 92, G3.15x, PR 215: the spastic paraplegia chain counts for progressive spastic paraparesis, its quote's word, not for spastic paraplegia; 2 before; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 5 of 10 (G3.15x; 3 before, G3.15b, PR 132). Gaucher disease lowest 7.5 percent (symptoms 11 of 147, G3.15x adds spasticity, PR 215; 10 after G3.15o; 7 before; 0 before G3.15f, PR 146); gene 1 of 1, treatments 4 of 5 (G3.15g; 2 before, G3.15f; taliglucerase alfa unjoined, G3.15l), steps 16 of 21 (G3.15o; 13 before, G3.15b, PR 139). Fabry disease lowest 28.4 percent (symptoms 19 of 67, G3.15q; 17 after G3.15o, 16 after G3.15c, 12 before; 0 before G3.15h); gene 1 of 1, treatments 4 of 4 (G3.15h), steps 15 of 18 (G3.15o chaining fix; 14 before, G3.15b, PR 151). Alpha-mannosidosis lowest 19.6 percent (symptoms 18 of 92, G3.15p; 16 before; 0 before G3.15i); gene 1 of 1, treatment 1 of 1 (G3.15i), steps 5 of 5 (G3.15b, PR 152). Achondroplasia lowest 30.2 percent (symptoms 19 of 63, G3.15x adds disproportionate short stature, PR 215; 18 after G3.15n; 14 after G3.15m, 8 before, 0 before G3.15b, PR 155); gene 1 of 1, treatment 1 of 1, steps 10 of 11 (G3.15x; 9 after G3.15m; 5 before; step 11 has no DisMech link, so 10 is the ceiling). Cystinosis lowest 31.5 percent, set by symptoms since G3.15z (0 before: CTNS and cysteamine unjoined); gene 1 of 1, treatment 1 of 1 (G3.15z, PubMed fallback); symptoms 29 of 92 (31.5; G3.15x adds diabetes mellitus, PR 215; 28 before, 30.4; 23 if hedged quotes never count; ceiling 44 in the model), steps 0 to 7 of 7 (G3.15b, PR 204; the storage-to-tubule step link is contested, 1 paper each way, PMID 41876818 against). Rett syndrome lowest 0 percent (MECP2 and trofinetide unjoined, G3.15aa); symptoms 8 of 46 (17.4; G3.15b, PR 219; 13 in the model), steps 9 of 10 (reduced neuronal soma size has no sound quote). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 96.4 percent, counts (symptoms 27 of 28, G3.12n joined chest pain, abdominal pain and target cells; 26 of 28, still counting, if target cells' one mouse-paper quote is turned down; iron deficiency anaemia unjoined, likely false for sickle cell; 24 before, G3.12m, PR 195; 11 before that, 10 before PR 130); genes 1 of 1, treatments 7 of 7 (G3.12h; 39.3 percent lowest before G3.12m, 0 before G3.12h), steps 7 of 7. Hemophilia A lowest 8.3 percent since G3.12h (0 before; genes 0 to 1 of 1, treatments 0 to 17 of 19, joined by G3.12h; octocog alfa and eptacog beta unjoined, G3.12h-b); symptoms 2 of 24, steps 3 of 6; lowest now set by symptoms (G3.12i tightened the 12 clot -> bleed meanings and searched clot-level: no sound quote for congenital HA on any clot -> bleed link or the tenase link; the better-shape question is Blocked on Dan). Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
 
-- G3.19-a (G3.15z cystinosis joins, then G3.15b Rett search): Opus 5.5, branches t3/cystinosis-gene-treatment-joins and t3/cystinosis-rett-searches, started 2026-12-16 23:2x UTC.
-- G3.4d Marked step terms that may not name the step: Opus 5.5, branch t3/g34d-step-terms, started 2026-12-16 23:1x UTC.
-
 ## Ready
 
-- **G3.19-a Rerun the searches Europe PMC blocked** (small; from G3.19, PR 214). `link_evidence.py run` now falls
-  back to NCBI E-utilities when Europe PMC answers 5xx; G3.12r's cystic fibrosis and malaria are done (above). Left:
-  G3.15b Rett and G3.15z cystinosis joins (another agent's branches, see In progress) and G3.12w (PKU, CTX). Run with
-  the usual commands; relevance order only (PubMed has no most-cited sort); hits cache with `"source": "pubmed"`
-  (`docs/g3-joins.md`, "When Europe PMC is down"). Europe PMC was still answering 503 at 2026-12-16 ~01:00 UTC, so the
-  fallback is still needed; to prefer Europe PMC again once it is back, delete the cache records whose `source` is
-  `pubmed`.
 - **G3.12r-a Search the cystic fibrosis and malaria genes and treatments** (bulk; from G3.19-a, this run). The symptom
   and step searches joined the skeleton links; the gene (CFTR, ABO) and treatments (CF 11, malaria 18) are not in the
   skeleton, so they need join links by `JoinEntities.lean` / `JoinStatements.lean`, as G3.12w plans for PKU/CTX and
-  G3.15z does for cysteamine. Until then both lowest shares stay 0. One disease per PR.
+  G3.15z did for cysteamine. Until then both lowest shares stay 0. One disease per PR. Europe PMC was still 503 at
+  2026-12-16 ~01:00 UTC; the PubMed fallback is still needed (to prefer Europe PMC again once it is back, delete the
+  cache records whose `source` is `pubmed`).
 - **G3.15ab Two judgement-call symptom terms from the G3.15x scan** (tiny; from PR 215). Alpha-mannosidosis open bite
   (HP:0010807; the malocclusion quote lists "anterior open bite" among findings caused by soft tissue and skeletal
   storage, as Fabry's turned-down cataract quote did) and achondroplasia recurrent otitis media (HP:0000403; the
   quote says "chronic middle ear effusion"). Read each against D5; map only if the quote names the term
   (`docs/g3-joins.md`, "G3.15x: a skeleton symptom whose sound quote names the checklist's term").
-- **G3.17v Reactome participants as a gene seed for G3.17b, d, e** (step out, tiny check; from the 2026-12-16 21:0x run;
-  after G3.12s reports). 86 curated GO-placed genes (coronary artery disease 36, Alzheimer's 28, colorectal cancer 22)
-  wait on paper searches. If G3.12s shows Reactome reactions join step ends, check how many of these genes are
-  participants in a reaction that already joins a skeleton step; those take Reactome's cited PMIDs as seed papers
-  instead of an open search. Report the count per disease before any search runs. (G3.12s in Done: Reactome's
-  reactions did not give step-to-step links a quote; gene-to-step joins are a different reading, check a sample first.)
+- **G3.17b/d/e: run the three gene searches as open searches, not Reactome-seeded** (bulk; from G3.17v, PR 218). G3.17v
+  settled the seed question: Reactome reactions seed only 19 of the 86 genes, all already curated-GO-placed, and a sample
+  shows the cited PMIDs give a sound gene-to-step quote only where the gene's product is the step (ADAM10, APP, PIK3CA),
+  which an open search finds anyway. So search G3.17b (CAD 36), G3.17d (Alzheimer's 28) and G3.17e (colorectal 22) with
+  the normal Europe PMC/PubMed route per G3.17l; for those 3-4 gene-defines-step cases drop the Reactome PMIDs
+  (`data/diseases/joins/reactome_gene_seeds.tsv`) into the query, no more. Do not build a Reactome gene seed route.
 - **G1.13v-a Build Attack2 on the re-grounded closure** (tiny; from PR 206; 01b-E17 also rebuilds Attack2, so check its PR first: it may settle this). PR 206 changed `Ontology/IsA.lean`,
   which Attack2 imports, and merged without an Attack2 build: three tries were killed out of memory (its largest module
   needs about 21 GB; about 19 GB was free with other agents running). No Attack file names a changed term. Run
@@ -100,21 +92,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   and PO (21) is two `FILES` lines. Also whether actin should be `NCIT:C16258` (NCIT has a general actin class; PRO,
   GO and ChEBI do not) or stay local (`BLN:actin`). Every rerun of `collect_entities.py` can move stress pins that
   assume a term is absent: build `Attack2` and `Diseases` too.
-- **G3.4d Alpha-mannosidosis's immune step is wider than its term** (tiny; from the PR 152 review). DisMech grounds
-  "Immune deficiency and recurrent infections" on GO:0045087 innate immune response (DECREASED), but the step and its
-  quotes cover T-cell, cellular and humoral immunity. Add a `local` row to `data/diseases/step_terms.tsv` (G3.4b's
-  table; check it accepts a DECREASED-marked term, else extend the rule), regenerate the skeleton and statements from
-  cache as PR 142 did, and report any measure change. Do it after G3.15i (alpha-mannosidosis joins) lands, since both
-  touch the same files. Also scan other skeletons for steps whose one marked term is narrower than the step.
-  G3.12g read the 82 grounded steps whose term DisMech marks INCREASED, DECREASED or GAIN_OF_FUNCTION (G3.4b read only
-  unmarked ones); candidates: Alzheimer's "Selective Vulnerability of RORB+ Entorhinal Excitatory ..." on amyloid fibril
-  formation, type 2 diabetes's "Diacylglycerol Accumulation" on DAG-dependent kinase activity and "Islet Amyloid
-  Polypeptide Oligomer Proteotoxicity" on protein homooligomerization, colorectal cancer's "Liver Tropism" on cell
-  migration, Chediak-Higashi's "Accelerated Phase" on phagocytosis.
-- **G3.4e CLNK's reading of RA's step 15** (tiny; from G3.4c). CLNK (G3.8s, hand-placed, 0 sound quotes) still
-  claims "raises synovial cellular heterogeneity" while its meaning lets leukocyte activation count, the reading
-  G3.4b retired and G3.4c took off EOMES. Rewrite the meaning to the synovium's cell make-up, or place CLNK on a
-  step its function names (mast-cell and lymphocyte activation: step 1 or 2), before any new CLNK search.
 - **G1.13q 3.8.2.3-1 F7 for Haiku** (tiny; from G1.13n). F7 (often chemotherapy or radiotherapy as well as surgery; more
   likely to return after treatment) was stated in 3 of 3 draws before G1.13n and in none after, with its claims unchanged.
   Claims give the treatments "in some cases" and the return against benign tumours. Opus calls the row whole. Decide
@@ -130,35 +107,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Left in, to weigh: anal canal tumours and pseudomyxoma under colorectal cancer, idiopathic bronchiectasis and diffuse
   panbronchiolitis under COPD, Felty syndrome under RA. MONDO alone cannot pick them: a second MONDO parent outside the
   disease finds 4 of Parkinson's 8 and flags Felty and rheumatoid vasculitis.
-- **G3.15b Search the 8 new small skeletons** (bulk; from G3.15, PR 115). Run the G3.5 search (pending route, Opus
-  queries and extraction in batches of 3, Haiku checker, Opus recheck, `"need": 1`) on
-  `data/evidence/<slug>_links.json` for Rett (29, no seeds); then `skeleton_chains.py`. Friedreich ataxia (PR 122), adrenoleukodystrophy
-  (PR 132), Gaucher disease (PR 139), Fabry disease (PR 151), alpha-mannosidosis (PR 152), achondroplasia (PR 155, with its joins) and cystinosis (PR 204) done. **Opus
-  rechecks every found quote**, not only Haiku-sound ones (alpha-mannosidosis: 24 Haiku-sound, 43 Opus-sound). **Also check each step's one term**: Fabry's
-  peripheral storage step was GO's sweat secretion, so its symptom links read "sweat secretion lowers pain" (made local
-  in `step_terms.tsv`); `step_terms.tsv` judges only unmarked terms unless a row is added. One disease per PR. **First check the meanings of links on compound step names** ("X and Y"):
-  PR 122 let either part name the step, or the checker asks for all parts (`docs/g3-joins.md`, "G3.15b"). **Also read
-  each link's sign**: `skeleton_links.py` now flips a DECREASED biomarker target (PR 132), but the chain-sign test
-  only checks links to symptoms. G3.17 placed 7 of the 8 genes on a step by curated GO (all but MECP2), so gene links
-  can seed from there. Give every symptom meaning D5's line (the quote names the symptom itself), as Gaucher did.
-  **Rett, part done (PR 209, Opus 5.5, 2026-12-16):** signs and step terms checked (glial injury and soma size made
-  local: they sat on dendrite and projection morphogenesis and flipped 3 links; all 29 now raise), all 29 meanings
-  written by hand, Opus's 29 query sets cached ($0.53). The `--pending` fetch stopped at 17 of 29 links: Europe PMC
-  answered 503 to every request from about 21:30 UTC. **Next step:** check Europe PMC is up (`curl -s -o /dev/null
-  -w "%{http_code}" "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=rett&format=json"` gives 200), then
-  rerun the `--pending` fetch (the 17 fetched links come from the shared cache; a 500 or 503 after retries ends the run,
-  so rerun until it exits clean), then without `--pending`, Opus recheck of every quote, the lead's D5 read, review,
-  `skeleton_chains.py`, `g3.py`. Commands in `docs/g3-joins.md`, "G3.15b: Rett syndrome" and "G3.15b: cystinosis".
-- **G3.15z Cystinosis: gene and treatment joins** (small; from G3.15b cystinosis). Lowest share is 0 only because
-  CTNS and cysteamine have no join link. **Links written, search not run** (2026-12-16, Opus 5.5: Europe PMC answered
-  503 from 21:08 to 21:49 UTC). Branch `t3/cystinosis-gene-treatment-joins` (b3cb8022) has
-  `data/evidence/cystinosis_join_links.json` (CTNS lowers step 1 by curated GO L-cystine transport, 5 GO seed papers,
-  a `gene_link_steps.tsv` row reading step 1 as that transport's failure; cysteamine CHEMBL602 lowers step 2, the
-  lysosomal cystine build-up), the drug in `JoinEntities.lean` (builds) and the joins test (passes). **Next step:**
-  on that branch, `run` the "G3.15i" commands with `S=cystinosis M=Cystinosis`, `--searcher-model opus`,
-  `--max-papers 12`, `--pending FILE` first so Europe PMC is fetched alone; Opus `check` of every quote; `review`;
-  `render_joins.py`; then add `BioLean.Lib.Diseases.Cystinosis.Joins` to `lakefile.toml` and `lean_models.json`, and
-  build only that module. Lowest share before: 0 percent (symptoms 28 of 92 set it once both join).
 - **G3.15z-a Cystinosis: one sentence, two verdicts** (decide, tiny; from G3.15z). The 38393360 sentence ("GI sequelae,
   such as vomiting, ... dysphagia ... result from disease processes (e.g., kidney disease, cystine crystal
   accumulation in the GI tract) and side effects of treatments") is already on the vomiting link: Opus turned it down
@@ -170,14 +118,20 @@ Each goal needs a measure that a script can compute. The measures below are prop
   share today: steps are 7 of 7 and the contested storage-to-tubule link counts (as GPNMB and TAGAP). It matters only if
   Dan rules that a contested link does not count; then it would carry all 19 renal chains, since it holds under both
   41596280 (storage) and 41876818 (cystinosin's own role in the tubule cells). Add it with the hedge ruling, not before.
+- **G3.15ac Rett syndrome: the 5 modelled symptoms and 1 step still short** (small; from G3.15b Rett, PR 219).
+  Autistic behaviour, global developmental delay, absent speech (its one quote, a feature list, was turned down),
+  bruxism and secondary microcephaly have no sound quote; reduced neuronal soma size (2 quotes, 0 sound) blocks the
+  microcephaly chain. Try hand seeds (G3.12n's `HAND_SEEDS`) and Europe PMC's most-cited order once it is back. Also
+  have a person reread 4 weak joins: constipation (opiates' enteric excitability, 21181441), gait (a Parkinson's review,
+  42349894), and the hedged seizure and sleep quotes (`docs/g3-joins.md`, "G3.15b: Rett syndrome").
 - **G3.15aa Rett syndrome: gene and treatment joins** (small; from G3.15b Rett). MECP2 has no curated-GO placement
   (every step its GO terms reach is local), so place it by hand on step 2, "Loss of MeCP2 Epigenetic Regulation", as
   FXN in G3.15e: a `gene_link_steps.tsv` row (`rett_syndrome`, step 2, reads `dysfunction`), claim `.effect g_mecp2
   .neg (.phenotype s_lossOfMeCP2EpigeneticRegulation)`; not step 1 (the variants are the gene's own change).
   Trofinetide (CHEMBL197084, FDA 2023) is not in the skeleton: add it to `JoinEntities.lean` and weigh its step
   (an IGF-1 tripeptide analogue; reported to restore synapse and spine density in Mecp2 mice, so step 6). Route and
-  commands: `docs/g3-joins.md`, "G3.15i" and "G3.17m" (`gene_steps.py links rett_syndrome`). Can run before the
-  Rett search finishes.
+  commands: `docs/g3-joins.md`, "G3.15i" and "G3.17m" (`gene_steps.py links rett_syndrome`). Rett's search is done
+  (PR 219), so its gene and drug lift the lowest share from 0 to 17.4 percent (symptoms then set it).
 - **G3.15y Achondroplasia: the 10 modelled symptoms still short** (small; from G3.15n). Lowest share 28.6 percent
   (symptoms 18 of 63). Parietal bossing, lumbar hyperlordosis, cervical spinal canal stenosis, limited elbow
   extension, thoracic hypoplasia, short middle and proximal phalanges, floppy infant: Opus read 24 papers more on each
@@ -245,16 +199,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "valvular storage" step, since the aortic and mitral links now start at the myocardium) and a rerun on those links
   only, or (c) the 28 unplaced symptoms (G3.15c, Blocked on Dan: a hand step or the
   root step). Ceiling with every placed symptom joined: 32 of 67 (47.8 percent). `docs/g3-joins.md`, "G3.15q".
-- **G3.16f Parkinson's: intermediolateral neuron loss, the last link on the baroreflex chain** (small; from G3.16e,
-  PR 137). Also the REM hand link rests on one study: its 2 papers are the 2020 mouse fibril study in the
-  sublaterodorsal nucleus (PMID 33170925) and a 2022 review restating it (36362177); seed independent alpha-synuclein
-  papers on that nucleus. Step 36 has one route to a symptom: intermediolateral neuron loss lowers norepinephrine release on standing,
-  0 papers in 47 (papers count the neuron loss, not its effect on release). Step out first: is the step better joined
-  to baroreflex failure directly (a hand link, as G3.16e's pontine one), or is "preganglionic" the wrong level for PD
-  (the lesion is postganglionic)? If the latter, record it and leave step 36.
-  Note (G3.16d): step 36 now has 0 sound papers in 47 even under the rewritten meaning naming the intermediolateral cell
-  column, so the hand link to baroreflex failure (or recording it as postganglionic) is the only route left.
-  Next step: read `steps/marks.tsv` rows for the link (1 quote) and decide before any search.
+- **Parkinson's `Chains.lean` is stale on main** (found in G3.16f, PR 220). Re-rendering from main's own
+  inputs adds 8 cortical-atrophy chains the committed file lacks (RIT2/STK39/GPNMB/MAPK/ER-stress/autophagy ->
+  cerebral cortical atrophy); a statement/link update landed without re-running `render_step_chains.py`. It still
+  compiles (a subset) and does not change g3.py coverage (g3.py recomputes derivations). Next step: re-render and
+  commit (data/doc-only). Minor; could go to `QUALITY.md` instead.
 - **G3.17i Type 2 diabetes: the 8 genes one paper short** (bulk, small; from G3.17a, PR 125). AKT2, INHBB, IRS1, IRS2,
   KCNJ11, PIM3, PPARG, WIPI1 have 1 paper each at 12 papers (INHBB: 1 for, 1 against since the unswap, PR 130; the against is a null result). Rerun those 8 `G-` ids at `--max-papers 24` (Haiku
   pending route, then Opus recheck of new Haiku-sound rows), as G3.8c did for its short treatments. KCNJ11 and
@@ -1201,7 +1150,42 @@ file (commit before this one) and the docs named there.
   15 links, 81 Opus-kept quotes, 12 at the bar, 1 contested (ABO rosetting, kept and labelled). Opus extraction,
   Haiku check, Opus recheck of every quote, lead's D5 audit (2 CF quotes turned down, no join lost). Cost ~$54
   (CF search $25.51 + recheck $12.92; malaria search $9.35 + recheck $6.60). `uv run pytest` 496 passed; the two new
-  `*.Chains` targets build.
+  `*.Chains` targets build. `docs/g3-joins.md`, "G3.19-a".
+- 2026-12-16 pull request 219 (G3.15b Rett, Opus 5.5): **Rett syndrome symptoms 0 to 8 of 46 (17.4 percent), steps
+  0 to 9 of 10; lowest share stays 0** (MECP2 and trofinetide unjoined, G3.15aa). The fetch stopped by Europe PMC's
+  outage finished through the PubMed fallback. 148 quotes; Opus rechecked all (86 sound), the lead turned down 2 (a
+  feature list for absent speech; one unchanged gene as a "refutation"). Joined: seizures, gait, constipation, sleep,
+  regression, scoliosis (10 quotes, 8 genotype-phenotype papers), breathing, hand stereotypies; 16 chains. Last of the
+  8 G3.15 skeletons searched. Cost $14.54 search, $4.62 recheck. `docs/g3-joins.md`, "G3.15b: Rett syndrome".
+- 2026-12-16 PR 220 (G3.16f, Opus 5.5): **Step 36 (intermediolateral preganglionic neuron loss) recorded as the
+  wrong level for PD and left, no hand link** - the PD cardiovascular autonomic lesion is postganglionic, and that
+  chain (step 35 -> 37 -> 38) already carries the autonomic-dysfunction symptom; the intermediolateral column is the
+  MSA lesion. **REM hand link gained an independent paper** (PMID 41548850, Yasugaki 2026, Tsukuba/Osaka: G51D
+  fibrils into the pontine tegmentum -> RBD-like behaviour), so it no longer rests on one study; Taguchi 2020
+  (31816026) named both ends but only as an association (not sound). Coverage unchanged: steps 35/38, symptoms
+  33/58, Parkinson's lowest 56.9 percent. `docs/g3-joins.md`, "G3.16f".
+- 2026-12-16 PR 218 (G3.17v, Opus 5.5): **Reactome seeds 19 of the 86 genes, all already curated-GO-placed, so no new
+  gene; do not seed G3.17b/d/e from Reactome.** Reactions join a gene's own step for CAD 4, Alzheimer's 7, colorectal 8.
+  A 12-abstract sample: a sound gene-to-step quote only where the gene's product is the step (ADAM10, APP, PIK3CA); for
+  pathway-component genes (CR1, APC, COL4A1, PLG…) the cited papers are generic biochemistry or gene structure, no
+  disease context. New `scripts/diseases/reactome_gene_seed.py`, `data/diseases/joins/reactome_gene_seeds.tsv`;
+  `docs/g3-joins.md`, "G3.17v". The open searches move to Ready.
+- 2026-12-16 pull request 217 (G3.15z, Opus 5.5): **cystinosis lowest share 0 to 31.5 percent, now set by symptoms
+  (29 of 92).** CTNS joins step 1 (5 quotes, 4 papers, GO seeds) and cysteamine joins step 2 (12 quotes, 7
+  papers); steps stay 7 of 7. Europe PMC was down all run, so every search and fetch used the PubMed fallback (G3.19).
+  Opus rechecked all 21 quotes (19 sound); the lead turned down 2 (a formulation comparison; "crystals" without
+  cystine). G3 count unchanged. `docs/g3-joins.md`, "G3.15z: cystinosis, gene and treatment".
+- 2026-12-16 pull request PENDING (G3.4d and G3.4e, Opus 5.5): **6 marked step terms that do not name their step are
+  now local; CLNK moves from RA's step 15 to step 1; no G3 share moves.** G3.12g's scan found 6 steps whose one
+  INCREASED/DECREASED/GAIN_OF_FUNCTION term is a part, cause or consequence, not the step: alpha-mannosidosis's immune
+  deficiency (innate immune response), Alzheimer's RORB+ vulnerability (amyloid fibril formation), type 2 diabetes's
+  DAG accumulation (DAG-dependent kinase activity) and hIAPP oligomers (protein homooligomerization, the new-toxic-
+  species exception), colorectal cancer's liver tropism (cell migration), Chediak-Higashi's accelerated phase
+  (phagocytosis). Each gets a `local` row in `step_terms.tsv` (the converter needs no change; a `local` row works on
+  a marked term). Alpha-mannosidosis's immune claims now read "immune deficiency raises X" (10 skeleton + 1 symptom
+  link, 5 statements re-rendered from cache, same quotes). CLNK (G3.4e, folded in) moved off step 15 to step 1, the
+  lymphocyte activation its adaptor role names; unsearched, no sound quote, so no join moves. All 82 marked grounded
+  steps now read; scan done. `g3.py` identical, 499 tests pass, touched Lean builds.
 - 2026-12-16 pull request 215 (G3.15x, Opus 5.5): **adrenoleukodystrophy lowest share 2.2 to 3.3 percent (symptoms 2
   to 3 of 92, steps 3 to 5 of 10).** A skeleton symptom now counts for the checklist term its sound quote names:
   the spastic paraplegia chain's quote says "spastic paraparesis", so it maps to HP:0007199, not HP:0001258 (HPO:

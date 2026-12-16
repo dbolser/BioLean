@@ -88,9 +88,10 @@
     },
     "rett_syndrome": {
       "lean_modules": [
-        "BioLean.Lib.Diseases.RettSyndrome"
+        "BioLean.Lib.Diseases.RettSyndrome",
+        "BioLean.Lib.Diseases.RettSyndrome.Chains"
       ],
-      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/rett_syndrome_links.json (skeleton_links.py)."
+      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/rett_syndrome_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck of every quote, lead's D5 read; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py)."
     },
     "adrenoleukodystrophy": {
       "lean_modules": [
@@ -104,10 +105,11 @@
     "cystinosis": {
       "lean_modules": [
         "BioLean.Lib.Diseases.Cystinosis",
-        "BioLean.Lib.Diseases.Cystinosis.Chains"
+        "BioLean.Lib.Diseases.Cystinosis.Chains",
+        "BioLean.Lib.Diseases.Cystinosis.Joins"
       ],
       "mapping_file": "data/diseases/mappings/cystinosis.tsv",
-      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/cystinosis_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck of every quote, lead's D5 audit; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.15x adds the mapping file: the skeleton symptom HP:0012093 (abnormality of endocrine pancreas physiology) counts for the checklist's HP:0000819 (diabetes mellitus), the words its sound quotes use."
+      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/cystinosis_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck of every quote, lead's D5 audit; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.15x adds the mapping file: the skeleton symptom HP:0012093 (abnormality of endocrine pancreas physiology) counts for the checklist's HP:0000819 (diabetes mellitus), the words its sound quotes use. G3.15z adds BioLean.Lib.Diseases.Cystinosis.Joins: CTNS and cysteamine on the step each acts on (data/evidence/cystinosis_join_links.json; cysteamine in JoinEntities.lean, as G3.15i did for velmanase alfa)."
     },
     "friedreich_ataxia": {
       "lean_modules": [

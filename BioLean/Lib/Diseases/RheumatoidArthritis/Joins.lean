@@ -108,6 +108,6 @@ def join_gene_TNFSF15_cytokineProduction : Derivation (.effect g_tnfsf15 .pos (.
 def join_gene_CCL21_cytokineProduction : Derivation (.effect g_ccl21 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_CCL21_cytokineProduction
 def join_gene_NCF2_netFormation : Derivation (.effect g_ncf2 .pos (.phenotype s_neutrophilExtracellularTrapFormation)) := lit gene_NCF2_netFormation
 def join_gene_LBH_synovialHyperplasia : Derivation (.effect g_lbh .neg (.phenotype s_synovialHyperplasia)) := lit gene_LBH_synovialHyperplasia
--- gene_CLNK_synovialHeterogeneity: no statement, no join.
+-- gene_CLNK_autoimmuneResponse: no statement, no join.
 
 end BioLean.Diseases.RheumatoidArthritis

@@ -275,8 +275,8 @@
       ],
       "lean": {
         "name": "st_immuneDeficiencyAndRecurrentInfections_recurrentBacterialInfections",
-        "text": "innate immune response lowers recurrent bacterial infections",
-        "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_recurrentBacterialInfections)"
+        "text": "immune deficiency and recurrent infections raises recurrent bacterial infections",
+        "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_recurrentBacterialInfections)"
       },
       "need": 1
     },
