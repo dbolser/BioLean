@@ -120,7 +120,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   each link's sign**: `skeleton_links.py` now flips a DECREASED biomarker target (PR 132), but the chain-sign test
   only checks links to symptoms. G3.17 placed 7 of the 8 genes on a step by curated GO (all but MECP2), so gene links
   can seed from there. Give every symptom meaning D5's line (the quote names the symptom itself), as Gaucher did.
-  **Rett, part done (PR TBD, Opus 5.5, 2026-12-16):** signs and step terms checked (glial injury and soma size made
+  **Rett, part done (PR 209, Opus 5.5, 2026-12-16):** signs and step terms checked (glial injury and soma size made
   local: they sat on dendrite and projection morphogenesis and flipped 3 links; all 29 now raise), all 29 meanings
   written by hand, Opus's 29 query sets cached ($0.53). The `--pending` fetch stopped at 17 of 29 links: Europe PMC
   answered 503 to every request from about 21:30 UTC. **Next step:** check Europe PMC is up (`curl -s -o /dev/null
