@@ -331,6 +331,16 @@ Rerun (cached, so free):
 
 Model replies and Europe PMC responses are cached, so a rerun costs nothing and gives the same marks.
 
+**When Europe PMC is down (G3.19).** If Europe PMC still answers 5xx after `urllib_fetch`'s retries, the search
+switches to NCBI E-utilities for the rest of the run: esearch (PubMed relevance order; PubMed has no most-cited
+order, so `--sort cited` also gets relevance) and efetch of titles and abstracts, and PMC efetch for full text.
+Query fields are translated (`TITLE:` to `[ti]`, `ABSTRACT:` to `[tiab]`, `EXT_ID:` to `[uid]`, `PUB_TYPE:review`
+to `review[pt]`, `OPEN_ACCESS:y` to PMC's open-access filter). The answer is cached under the Europe PMC URL in
+Europe PMC's record shape, so check, review and render read it unchanged and a rerun gives the same papers; the
+cache record and each hit carry `"source": "pubmed"` (full texts `"pmc"`). Requests are spaced 0.34 s apart
+(0.11 s with `NCBI_API_KEY` set) under the generic tool name `biolean-evidence`, with no email. To prefer
+Europe PMC again for a search once it is back, delete the cache records whose `source` is `pubmed`.
+
 ## G3.14 Parkinson's pathway in SIGNOR
 
 The [SIGNOR-PD pathway API](https://signor.uniroma2.it/getPathwayData.php?pathway=SIGNOR-PD&relations=only)
@@ -5422,3 +5432,31 @@ of 12 papers; 4 of them state normal tenase function and the checker rightly tur
 **Decision.** Not added as a seed source: on the one link that fit, the reactions' papers state the reaction, not
 the link in its direction, and few other open links fit at all. Reactome's papers might still serve gene-to-step
 joins (G3.17v), where "the protein does this reaction" is closer to what the link says; that is its own check.
+
+## G3.4c: EOMES moved to cytokine production (RA)
+
+Since G3.4b, RA's step 15 ("Synovial Cellular Heterogeneity") is local: the cell make-up of the synovium, not GO's
+leukocyte activation, which is how GO placed EOMES (CD8 T cell differentiation, IMP 17566017). Its claim read "EOMES
+raises synovial cellular heterogeneity" while its quotes said something else. Reread on disk, no search: the 3 sound
+quotes (17566017 siRNA in human CD8 T cells; 37279078 EOMES knockout NK cells; 42553973 a review) each say EOMES
+raises IFN-gamma production, which is step 2, inflammatory cytokine production, and none names the synovium's cells.
+EOMES moves by hand to step 2 (`gene_link_decisions.tsv` row, `dismech_step` 2 in the links file, as G3.8s's hand
+placements). The one sound quote against (42757465: EOMES lowers CD226, limiting CD8 T-cell activation and
+proliferation) names no cytokine, so it is turned down for the moved link (`joins/rejected.tsv`). Not passed, though
+it now reads on the step: 14605368 (ectopic Eomes gives effector CD8 T cells IFN-gamma, perforin and granzyme B,
+marked partly); `link_evidence.py` cannot pass a quote, and EOMES has 3 papers already.
+
+Result: RA's shares do not move; EOMES's statement goes from unsupported to established (`g3.py`: established 56 to
+57); its 2 chains through step 15 become 7 through cytokine production. Rerun (cached, no model call):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    R=BioLean/Lib/Diseases/RheumatoidArthritis
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --rejected $D/rejected.tsv \
+        --lean $R/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py \
+        --steps data/evidence/rheumatoid_arthritis_step_links.json $R/StepStatements.lean \
+        --symptoms data/evidence/rheumatoid_arthritis_symptom_links.json $R/SymptomStatements.lean \
+        --joins $L $R/JoinStatements.lean --out $R/Chains.lean
+
+CLNK sits on step 15 the same way (G3.8s, "leukocyte activation", not joined): G3.4e.

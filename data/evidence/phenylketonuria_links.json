@@ -832,8 +832,8 @@
    ],
    "lean": {
     "name": "st_phenylketoneAccumulation_phenylpyruvicAcid",
-    "text": "phenylketone accumulation raises phenylpyruvate",
-    "claim": ".effect s_phenylketoneAccumulation .pos (.amount o_phenylpyruvicAcid)"
+    "text": "phenylketone accumulation raises phenylpyruvic acid",
+    "claim": ".effect s_phenylketoneAccumulation .pos (.phenotype o_phenylpyruvicAcid)"
    },
    "need": 1
   }
