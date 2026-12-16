@@ -85,6 +85,12 @@ def test_text_seeds_and_need():
     assert "toy bleeding" in one["meaning"] and "factor deficiency" in one["meaning"]
 
 
+def test_hand_seeds_follow_dismech_seeds(monkeypatch):
+    """G3.12n: papers a person found are read after DisMech's, once each."""
+    monkeypatch.setattr(sl, "HAND_SEEDS", {"toy_bleeding": {"factorDeficiency__impairedClotting": ["111", "222"]}})
+    assert links()["factorDeficiency__impairedClotting"]["seed_pmids"] == ["111", "222"]
+
+
 def test_hand_written_meaning_survives_a_rerun():
     sk = ds.convert(DOC, "toy_bleeding", "Toy.yaml")
     old = {"weakClot__bleeds": {"meaning": "by hand"}}

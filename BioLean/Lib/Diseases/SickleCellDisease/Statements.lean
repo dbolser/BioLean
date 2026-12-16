@@ -119,7 +119,13 @@ def st_vasoOcclusion_acuteChestSyndrome : Statement where
     { pmid := 42597301, year := 2026, kind := .observational, polarity := .supports, note := "During vaso-occlusive crises (VOC) the damaged marrow can release larger amounts of fat that may embolize to the lungs and contribute to acute chest syndrome (ACS).8" }
   ]
 
--- st_vasoOcclusion_chestPain: no sound quote, no statement.
+def st_vasoOcclusion_chestPain : Statement where
+  id := "st_vasoOcclusion_chestPain"
+  text := "vaso-occlusion raises chest pain"
+  claim := .effect s_vasoOcclusion .pos (.phenotype p_chestPain)
+  evidence := [
+    { pmid := 1869989, year := 1991, kind := .observational, polarity := .supports, note := "This article describes a 28-yr-old black man with sickle cell anemia who presented with severe chest pain secondary to acute infarction of the body of the sternum, hypoventilation, and hypoxemia with no evidence of acute chest syndrome." }
+  ]
 
 def st_vasoOcclusion_stroke : Statement where
   id := "st_vasoOcclusion_stroke"

@@ -77,7 +77,17 @@ def st_abnormalityOfTheSpleen_increasedTotalLeukocyteCount : Statement where
     { pmid := 39415287, year := 2024, kind := .observational, polarity := .supports, note := "However, post-splenectomy patients commonly exhibit the physiological responses of leukocytosis and thrombocytosis, raising concerns for complications like infection." }
   ]
 
--- st_vasoOcclusion_abdominalPain: no sound quote, no statement.
+def st_vasoOcclusion_abdominalPain : Statement where
+  id := "st_vasoOcclusion_abdominalPain"
+  text := "vaso-occlusion raises abdominal pain"
+  claim := .effect s_vasoOcclusion .pos (.phenotype p_abdominalPain)
+  evidence := [
+    { pmid := 15833695, year := 2005, kind := .review, polarity := .supports, note := "Abdominal pain is an important component of vaso-occlusive painful crises. It often represents a substantial diagnostic challenge in this population of patients. These episodes are often attributed to micro-vessel occlusion and infarcts of mesentery and abdominal viscera." },
+    { pmid := 18390028, year := 2008, kind := .observational, polarity := .supports, note := "Abdominal pain, a common complaint in sickle cell disease, can be due to an uncommon etiology, ischemic duodenal ulceration. This is due to primary mucosal infarction caused by sickling, leading to poor healing of infarcted areas." },
+    { pmid := 20215064, year := 2010, kind := .review, polarity := .supports, note := "Abdominal pain is very common in SCD and is usually due to sickling, which resolves with supportive care." },
+    { pmid := 30843001, year := 2019, kind := .review, polarity := .supports, note := "Over the course of SCD, sickling process may cause acute and chronic abdominal pain due to vaso-occlusive crisis, bone pain often in long bones due to bone marrow infarction, chronic hemolytic anemia, splenic sequestration with rapid enlargement of the spleen, delayed sexual maturation and cholelithiasis, with important inter-indivuidual variability." },
+    { pmid := 31949419, year := 2019, kind := .observational, polarity := .supports, note := "The common causes of abdominal pain include bone marrow hyperplasia, mesenteric and retroperitoneal lymphadenitis, ischemia and infarction of the abdominal organs such as the spleen, liver, small intestine, colon, and pancreas." }
+  ]
 
 def st_vasoOcclusion_hepatomegaly : Statement where
   id := "st_vasoOcclusion_hepatomegaly"
@@ -111,6 +121,12 @@ def st_hemoglobinPolymerization_increasedRedCellSicklingTendency : Statement whe
     { pmid := 42652065, year := 2026, kind := .review, polarity := .supports, note := "Sickle cell disease (SCD) is a monogenic hemoglobinopathy in which hemoglobin S (HbS) polymerizes on deoxygenation, leading to sickling of red blood cells (RBCs) and driving the acute vaso-occlusive crisis (VOC)." }
   ]
 
--- st_abnormalityOfTheSpleen_targetCells: no sound quote, no statement.
+def st_abnormalityOfTheSpleen_targetCells : Statement where
+  id := "st_abnormalityOfTheSpleen_targetCells"
+  text := "abnormality of the spleen raises target cells"
+  claim := .effect p_abnormalityOfTheSpleen .pos (.phenotype p_targetCells)
+  evidence := [
+    { pmid := 31696780, year := 2020, kind := .mechanistic, polarity := .supports, note := "Explants were evaluated and blood smears were obtained to investigate the presence of target cells or Howell-Jolly bodies, which are erythrocyte sequelae of asplenia." }
+  ]
 
 end BioLean.Diseases.SickleCellDisease
