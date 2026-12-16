@@ -1160,7 +1160,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-16 pull request PRNUM (G3.12u phenylketonuria and cerebrotendinous xanthomatosis skeletons, Opus 5.5): **15 of
+- 2026-12-16 pull request 208 (G3.12u phenylketonuria and cerebrotendinous xanthomatosis skeletons, Opus 5.5): **15 of
   100 small diseases now have a model (was 13); both at 0 percent, search next (G3.12w).** Added both to `SMALL_ADDED`
   and registered them as G3.12j did. PKU: symptoms 0 of 36 (15 in the model), gene 0 of 1, treatments 0 of 2 (neither
   in the model), steps 0 of 17. CTX: symptoms 0 of 67 (44 in the model), gene 0 of 1, treatment 0 of 1 (not in the
