@@ -49,9 +49,10 @@ class Pending(Exception):
 
 
 def claude_cli(model: str, system: str, prompt: str, schema: dict[str, Any], timeout: int = 900) -> Reply:
-    """One `claude -p` call with no tools and no settings: the structured output, its cost in USD and the model used."""
+    """One `claude -p` call with no tools and no settings: the structured output, its cost in USD and the model used.
+    The prompt goes on stdin: a full-text prompt passes Linux's 128 KiB limit on one argument."""
     cmd = [
-        "claude", "-p", prompt,
+        "claude", "-p",
         "--model", model,
         "--system-prompt", system,
         "--tools", "",
@@ -60,7 +61,8 @@ def claude_cli(model: str, system: str, prompt: str, schema: dict[str, Any], tim
         "--output-format", "json",
         "--json-schema", json.dumps(schema),
     ]  # fmt: skip
-    proc = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=timeout, cwd=tempfile.gettempdir())
+    proc = subprocess.run(cmd, input=prompt, check=False, capture_output=True, text=True, timeout=timeout,
+                          cwd=tempfile.gettempdir())
     if proc.returncode != 0:
         # The CLI reports failures such as an expired login in its JSON result on stdout, not stderr.
         raise RuntimeError(f"claude exited {proc.returncode}: {(proc.stderr or proc.stdout)[-500:]}")
