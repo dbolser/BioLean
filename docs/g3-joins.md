@@ -4524,3 +4524,67 @@ Rerun (cached, so free):
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.8f"
+
+## G3.10e: rheumatoid arthritis, the Felty-syndrome infections as symptom-to-symptom links
+
+**The idea.** 8 of RA's unjoined checklist symptoms are the infections of Felty syndrome (recurrent infections,
+respiratory infections, pneumonia, sinusitis, otitis media, pharyngitis, rhinitis, immunodeficiency). None follows from
+a DisMech step; all follow from the low neutrophil count, which is itself a symptom joined since G3.10d (B cell and
+plasma cell responses raise a decreased neutrophil count, 3 papers). So each is a symptom-to-symptom link
+*neutropenia raises <infection>*, chained onto the neutropenia derivation by `viaPhenotype`, exactly as G3.13 chains
+Parkinson's signs onto a step derivation:
+
+    def join_neutropenia_recurrentInfections :=
+      viaPhenotype (join_bCells_neutropenia) (lit neutropenia_recurrentInfections)
+
+so `scripts/coverage/g3.py` reaches the infection from the model (B cells to neutropenia to the infection) and counts
+it when both links hold 2 sound quotes. Entities in `SymptomEntities.lean`; the 8 links are in
+`data/evidence/rheumatoid_arthritis_symptom_links.json` with `lean.via = {rule: viaPhenotype, from: join_bCells_neutropenia}`
+and no `dismech_step`. No core change, no new rule.
+
+**Search (2026-12-16), pending route, all Opus** (the `claude` CLI login is still expired, Blocked on Dan): the lead
+wrote the queries (4 to 6 a link, for and against), Opus subagents read the papers for quotes (batches of 4) and checked
+every matched quote (the checker, not Haiku, since G3.15p showed Haiku alone is not good enough), and the lead read every
+Opus-sound quote against D5. 24 papers a link first, then papers 25 to 48 for the 6 still short. The meaning (D5): the
+quote must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis or
+granulocytopenia) and the infection itself, and say the first causes, predisposes to or underlies the second.
+
+| | before (G3.8r) | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 13 of 36 (36.1 percent) | **17 of 36 (47.2 percent)** |
+| rheumatoid arthritis's lowest share | 36.1 percent (symptoms) | **47.2 percent (symptoms)** |
+
+- **Joined (4):** recurrent infections (7 papers: severe/chronic/congenital neutropenia and agranulocytosis all named as
+  predisposing to frequent or recurrent infection), immunodeficiency (4 papers: neutropenia named as the principal cause
+  of impaired host defence, or as constituting a primary immunodeficiency), recurrent respiratory infections (3: neutropenia
+  raises lung/lower-respiratory-tract infection), sinusitis (2: prolonged neutropenia lowers fungal clearance in the sinus
+  cavities; a case of neutropenia with invasive fungal sinusitis). Genes (36 of 72), treatments (26 of 33) and steps
+  (13 of 16) are unchanged, so symptoms set the lowest share.
+- **One paper short (2):** recurrent pneumonia (1: severe neutropenia raises the likelihood of pneumonia among opportunistic
+  infections) and chronic otitis media (1: chemotherapy-induced neutropenia predisposed to mastoid and middle-ear infection).
+- **None (2):** rhinitis (0 sound; the one neutropenia paper names fungal sinusitis, a neighbouring site) and recurrent
+  pharyngitis (0 after the lead turned down the one quote, which names gingival ulceration, a different oral site, not the
+  throat).
+- **Lead turn-downs (`symptoms/rejected.tsv`):** pharyngitis 41709350 (gingival ulceration, not pharyngitis) and sinusitis
+  41523889 (a logistic-regression odds ratio for recalcitrant acute rhinosinusitis, an association, not a causal statement).
+- **Cautions.** Nearly all kept quotes are from 2026 reviews or case reports, and the causal literature tying neutropenia to
+  one named infection is thin for the narrower ENT terms. The quotes draw on severe chronic, congenital and drug-induced
+  neutropenia as well as Felty syndrome: the meaning allows neutropenia of any cause, since the neutropenia-to-infection
+  step is the same biology. No person has checked the marks.
+- **The other 3 unjoined symptoms (a step or the disease itself), not touched here:** autoimmunity (HP:0002960, = step 1
+  Autoimmune Response), the term "Rheumatoid arthritis" (HP:0001370), and abnormality of tumour necrosis factor secretion
+  (step 2; not in the counted 36). g3.py counts a symptom only at the end of a derivation, so a model node or the disease
+  label cannot be counted without a mapping-row rule. Question left under Blocked on Dan.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_symptom_links.json; D=data/evidence/rheumatoid_arthritis/symptoms
+    R=BioLean/Lib/Diseases/RheumatoidArthritis
+    IDS=S-recurrentInfections,S-recurrentRespiratoryInfections,S-recurrentPneumonia,S-sinusitis,S-chronicOtitisMedia,S-recurrentPharyngitis,S-rhinitis,S-immunodeficiency
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus --checker-model opus \
+        --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean --max-papers 48 --keep-earlier --ids $IDS --link-workers 3
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --rejected $D/rejected.tsv \
+        --lean $R/SymptomStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/SymptomStatements.lean $R/SymptomJoins.lean
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins
+    uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
