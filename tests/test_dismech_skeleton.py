@@ -180,7 +180,8 @@ def test_every_unmarked_or_shared_term_of_the_pinned_skeletons_is_judged():
                     unjudged.append((slug, step.name))
     assert not unjudged
     assert seen == set(judged)
-    assert sum(v == "local" for _, v in judged.values()) == 30  # 29 before Fabry's peripheral storage step (G3.15b)
+    # 33 since Rett's glial injury and soma size steps (G3.15b); 31 since phenylketonuria's protein insufficiency step (G3.12u); 30 since Fabry's peripheral storage step (G3.15b)
+    assert sum(v == "local" for _, v in judged.values()) == 33
 
 
 def test_links_are_unsigned_with_candidates(sk):
@@ -226,11 +227,11 @@ def test_module_name_never_starts_with_a_digit():
     assert ds.module_name("22q11_2_deletion") == "D22q112Deletion"
 
 
-def test_pinned_thirty_one():
-    picked = ds.pinned_diseases()
-    assert len(picked) == 31 and len({p[0] for p in picked}) == 31 and len({p[2] for p in picked}) == 31
+def test_pinned_thirty_three():
+    picked = ds.pinned_diseases()  # 31 before phenylketonuria and cerebrotendinous xanthomatosis (G3.12u)
+    assert len(picked) == 33 and len({p[0] for p in picked}) == 33 and len({p[2] for p in picked}) == 33
     assert sum(p[1] == "large" for p in picked) == 10
-    assert [p[0] for p in picked[-11:]] == list(ds.SMALL_ADDED)
+    assert [p[0] for p in picked[-13:]] == list(ds.SMALL_ADDED)
 
 
 def test_stats_table_matches_modules():

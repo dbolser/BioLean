@@ -14,7 +14,7 @@
    "agent": "MECP2 Pathogenic Variants",
    "effect": "raises",
    "target": "Loss of MeCP2 Epigenetic Regulation",
-   "meaning": "In Rett syndrome, mecp2 pathogenic variants leads to loss of mecp2 epigenetic regulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, MECP2 pathogenic variants leads to loss of MeCP2 epigenetic regulation. First end: a quote names it if it names mutations, pathogenic variants or deletions in MECP2 (the MECP2 gene), or a named MECP2 variant (such as R168X, R255X, R294X, R133C, T158M, R306C or a C-terminal truncation); MECP2 duplication does not count. Second end: a quote names it if it names loss, deficiency or absence of MeCP2 protein or of its function (MeCP2-null or Mecp2-deficient cells or mice count), or impaired MeCP2 binding to methylated DNA, recruitment of co-repressors (NCoR/SMRT), chromatin organisation, transcriptional regulation or RNA splicing. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends.",
    "seed_pmids": [],
    "lean": {
     "name": "st_mecp2PathogenicVariants_lossOfMeCP2EpigeneticRegulation",
@@ -28,7 +28,7 @@
    "agent": "MECP2 Pathogenic Variants",
    "effect": "raises",
    "target": "Variant-Dependent Clinical Severity",
-   "meaning": "In Rett syndrome, mecp2 pathogenic variants leads to variant-dependent clinical severity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, MECP2 pathogenic variants leads to variant-dependent clinical severity. First end: a quote names it if it names mutations, pathogenic variants or deletions in MECP2 (the MECP2 gene), or a named MECP2 variant (such as R168X, R255X, R294X, R133C, T158M, R306C or a C-terminal truncation); MECP2 duplication does not count. Second end: this step is a genotype-phenotype relation: a quote names it if it names a particular MECP2 variant or class of variants (such as R168X, R255X, R270X, large deletions, early truncations against R133C, R294X, R306C or late truncations) giving a more or less severe disease. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. Here the quote must say that which MECP2 variant a person carries changes how severe the disease is.",
    "seed_pmids": [],
    "lean": {
     "name": "st_mecp2PathogenicVariants_variantDependentClinicalSeverity",
@@ -42,7 +42,7 @@
    "agent": "Loss of MeCP2 Epigenetic Regulation",
    "effect": "raises",
    "target": "Dysregulated Neuronal Gene Expression",
-   "meaning": "In Rett syndrome, loss of mecp2 epigenetic regulation leads to dysregulated neuronal gene expression. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, loss of MeCP2 epigenetic regulation leads to dysregulated neuronal gene expression. First end: a quote names it if it names loss, deficiency or absence of MeCP2 protein or of its function (MeCP2-null or Mecp2-deficient cells or mice count), or impaired MeCP2 binding to methylated DNA, recruitment of co-repressors (NCoR/SMRT), chromatin organisation, transcriptional regulation or RNA splicing. Second end: a quote names it if it names altered, dysregulated or misregulated expression of genes (up or down; one named gene such as BDNF counts) in neurons or in the brain, or altered transcription in neurons. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends.",
    "seed_pmids": [],
    "lean": {
     "name": "st_lossOfMeCP2EpigeneticRegulation_dysregulatedNeuronalGeneExpression",
@@ -56,12 +56,12 @@
    "agent": "Loss of MeCP2 Epigenetic Regulation",
    "effect": "raises",
    "target": "Non-Cell-Autonomous Glial Injury of Neurons",
-   "meaning": "In Rett syndrome, loss of mecp2 epigenetic regulation leads to non-cell-autonomous glial injury of neurons. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, loss of MeCP2 epigenetic regulation leads to non-cell-autonomous glial injury of neurons. First end: a quote names it if it names loss, deficiency or absence of MeCP2 protein or of its function (MeCP2-null or Mecp2-deficient cells or mice count), or impaired MeCP2 binding to methylated DNA, recruitment of co-repressors (NCoR/SMRT), chromatin organisation, transcriptional regulation or RNA splicing. Second end: a quote names it if it names MeCP2-deficient (or mutant) glia, astrocytes, microglia or oligodendrocytes harming neurons or failing to support them (non-cell-autonomous effects of glia on neurons; toxic or missing glial factors). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends.",
    "seed_pmids": [],
    "lean": {
     "name": "st_lossOfMeCP2EpigeneticRegulation_nonCellAutonomousGlialInjuryOfNeurons",
-    "text": "loss of mecp2 epigenetic regulation lowers dendrite morphogenesis",
-    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .neg (.process s_nonCellAutonomousGlialInjuryOfNeurons)"
+    "text": "loss of mecp2 epigenetic regulation raises non-cell-autonomous glial injury of neurons",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype s_nonCellAutonomousGlialInjuryOfNeurons)"
    },
    "need": 1
   },
@@ -70,7 +70,7 @@
    "agent": "Dysregulated Neuronal Gene Expression",
    "effect": "raises",
    "target": "Reduced Synapse and Dendritic Spine Density",
-   "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to reduced synapse and dendritic spine density. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to reduced synapse and dendritic spine density. First end: a quote names it if it names altered, dysregulated or misregulated expression of genes (up or down; one named gene such as BDNF counts) in neurons or in the brain, or altered transcription in neurons. Second end: \"Reduced Synapse and Dendritic Spine Density\" is one DisMech step with two parts; a quote names it if it names any part: fewer synapses or reduced synapse density, or fewer dendritic spines or reduced spine density. DisMech also marks dendrite growth lowered here, so reduced dendritic branching, length or complexity counts too. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends.",
    "seed_pmids": [],
    "lean": {
     "name": "st_dysregulatedNeuronalGeneExpression_reducedSynapseAndDendriticSpineDensity",
@@ -84,12 +84,12 @@
    "agent": "Dysregulated Neuronal Gene Expression",
    "effect": "raises",
    "target": "Reduced Neuronal Soma Size",
-   "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to reduced neuronal soma size. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to reduced neuronal soma size. First end: a quote names it if it names altered, dysregulated or misregulated expression of genes (up or down; one named gene such as BDNF counts) in neurons or in the brain, or altered transcription in neurons. Second end: a quote names it if it names smaller neuronal cell bodies (reduced soma, cell body or nuclear size of neurons; small, densely packed neurons). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends.",
    "seed_pmids": [],
    "lean": {
     "name": "st_dysregulatedNeuronalGeneExpression_reducedNeuronalSomaSize",
-    "text": "dysregulated neuronal gene expression lowers neuron projection morphogenesis",
-    "claim": ".effect s_dysregulatedNeuronalGeneExpression .neg (.process s_reducedNeuronalSomaSize)"
+    "text": "dysregulated neuronal gene expression raises reduced neuronal soma size",
+    "claim": ".effect s_dysregulatedNeuronalGeneExpression .pos (.phenotype s_reducedNeuronalSomaSize)"
    },
    "need": 1
   },
@@ -98,7 +98,7 @@
    "agent": "Dysregulated Neuronal Gene Expression",
    "effect": "raises",
    "target": "Cortical Excitation/Inhibition Imbalance",
-   "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to cortical excitation/inhibition imbalance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to cortical excitation/inhibition imbalance. First end: a quote names it if it names altered, dysregulated or misregulated expression of genes (up or down; one named gene such as BDNF counts) in neurons or in the brain, or altered transcription in neurons. Second end: a quote names it if it names an imbalance between excitation and inhibition (E/I imbalance) in the cortex or in neural circuits, reduced GABAergic inhibition, or hyperexcitable cortical or neural networks. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends.",
    "seed_pmids": [],
    "lean": {
     "name": "st_dysregulatedNeuronalGeneExpression_corticalExcitationInhibitionImbalance",
@@ -112,12 +112,12 @@
    "agent": "Non-Cell-Autonomous Glial Injury of Neurons",
    "effect": "raises",
    "target": "Reduced Synapse and Dendritic Spine Density",
-   "meaning": "In Rett syndrome, non-cell-autonomous glial injury of neurons leads to reduced synapse and dendritic spine density. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, non-cell-autonomous glial injury of neurons leads to reduced synapse and dendritic spine density. First end: a quote names it if it names MeCP2-deficient (or mutant) glia, astrocytes, microglia or oligodendrocytes harming neurons or failing to support them (non-cell-autonomous effects of glia on neurons; toxic or missing glial factors). Second end: \"Reduced Synapse and Dendritic Spine Density\" is one DisMech step with two parts; a quote names it if it names any part: fewer synapses or reduced synapse density, or fewer dendritic spines or reduced spine density. DisMech also marks dendrite growth lowered here, so reduced dendritic branching, length or complexity counts too. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends.",
    "seed_pmids": [],
    "lean": {
     "name": "st_nonCellAutonomousGlialInjuryOfNeurons_reducedSynapseAndDendriticSpineDensity",
-    "text": "dendrite morphogenesis lowers reduced synapse and dendritic spine density",
-    "claim": ".effect s_nonCellAutonomousGlialInjuryOfNeurons .neg (.phenotype s_reducedSynapseAndDendriticSpineDensity)"
+    "text": "non-cell-autonomous glial injury of neurons raises reduced synapse and dendritic spine density",
+    "claim": ".effect s_nonCellAutonomousGlialInjuryOfNeurons .pos (.phenotype s_reducedSynapseAndDendriticSpineDensity)"
    },
    "need": 1
   },
@@ -126,7 +126,7 @@
    "agent": "Cortical Excitation/Inhibition Imbalance",
    "effect": "raises",
    "target": "Seizures",
-   "meaning": "In Rett syndrome, cortical excitation/inhibition imbalance leads to seizures. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, cortical excitation/inhibition imbalance leads to seizures (epilepsy, epileptic seizures). First end: a quote names it if it names an imbalance between excitation and inhibition (E/I imbalance) in the cortex or in neural circuits, reduced GABAergic inhibition, or hyperexcitable cortical or neural networks. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_corticalExcitationInhibitionImbalance_seizures",
@@ -140,7 +140,7 @@
    "agent": "Cortical Excitation/Inhibition Imbalance",
    "effect": "raises",
    "target": "Gait Abnormalities",
-   "meaning": "In Rett syndrome, cortical excitation/inhibition imbalance leads to gait abnormalities. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, cortical excitation/inhibition imbalance leads to gait disturbance (abnormal gait, gait abnormalities, walking difficulties). First end: a quote names it if it names an imbalance between excitation and inhibition (E/I imbalance) in the cortex or in neural circuits, reduced GABAergic inhibition, or hyperexcitable cortical or neural networks. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_corticalExcitationInhibitionImbalance_gaitAbnormalities",
@@ -154,7 +154,7 @@
    "agent": "Reduced Synapse and Dendritic Spine Density",
    "effect": "raises",
    "target": "Altered Neuronal Calcium Signaling and Electrophysiology",
-   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to altered neuronal calcium signaling and electrophysiology. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to altered neuronal calcium signalling and electrophysiology. First end: \"Reduced Synapse and Dendritic Spine Density\" is one DisMech step with two parts; a quote names it if it names any part: fewer synapses or reduced synapse density, or fewer dendritic spines or reduced spine density. DisMech also marks dendrite growth lowered here, so reduced dendritic branching, length or complexity counts too. Second end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends.",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedSynapseAndDendriticSpineDensity_alteredNeuronalCalciumSignalingAndElectrophysiology",
@@ -168,7 +168,7 @@
    "agent": "Reduced Synapse and Dendritic Spine Density",
    "effect": "raises",
    "target": "Developmental Regression",
-   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to developmental regression. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to developmental regression (regression, loss of acquired skills). First end: \"Reduced Synapse and Dendritic Spine Density\" is one DisMech step with two parts; a quote names it if it names any part: fewer synapses or reduced synapse density, or fewer dendritic spines or reduced spine density. DisMech also marks dendrite growth lowered here, so reduced dendritic branching, length or complexity counts too. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedSynapseAndDendriticSpineDensity_developmentalRegression",
@@ -182,7 +182,7 @@
    "agent": "Reduced Synapse and Dendritic Spine Density",
    "effect": "raises",
    "target": "Global Developmental Delay",
-   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to global developmental delay. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to global developmental delay (developmental delay). First end: \"Reduced Synapse and Dendritic Spine Density\" is one DisMech step with two parts; a quote names it if it names any part: fewer synapses or reduced synapse density, or fewer dendritic spines or reduced spine density. DisMech also marks dendrite growth lowered here, so reduced dendritic branching, length or complexity counts too. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedSynapseAndDendriticSpineDensity_globalDevelopmentalDelay",
@@ -196,7 +196,7 @@
    "agent": "Reduced Synapse and Dendritic Spine Density",
    "effect": "raises",
    "target": "Intellectual Disability",
-   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to intellectual disability. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to intellectual disability (mental retardation, severe cognitive impairment). First end: \"Reduced Synapse and Dendritic Spine Density\" is one DisMech step with two parts; a quote names it if it names any part: fewer synapses or reduced synapse density, or fewer dendritic spines or reduced spine density. DisMech also marks dendrite growth lowered here, so reduced dendritic branching, length or complexity counts too. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedSynapseAndDendriticSpineDensity_intellectualDisability",
@@ -210,7 +210,7 @@
    "agent": "Reduced Synapse and Dendritic Spine Density",
    "effect": "raises",
    "target": "Autistic Behavior",
-   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to autistic behavior. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to autistic behaviour (autistic features, autism-like or autistic-like behaviour). First end: \"Reduced Synapse and Dendritic Spine Density\" is one DisMech step with two parts; a quote names it if it names any part: fewer synapses or reduced synapse density, or fewer dendritic spines or reduced spine density. DisMech also marks dendrite growth lowered here, so reduced dendritic branching, length or complexity counts too. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedSynapseAndDendriticSpineDensity_autisticBehavior",
@@ -224,12 +224,12 @@
    "agent": "Reduced Neuronal Soma Size",
    "effect": "raises",
    "target": "Secondary Microcephaly",
-   "meaning": "In Rett syndrome, reduced neuronal soma size leads to secondary microcephaly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, reduced neuronal soma size leads to secondary microcephaly (acquired or postnatal microcephaly, deceleration of head growth). First end: a quote names it if it names smaller neuronal cell bodies (reduced soma, cell body or nuclear size of neurons; small, densely packed neurons). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_reducedNeuronalSomaSize_secondaryMicrocephaly",
-    "text": "neuron projection morphogenesis lowers secondary microcephaly",
-    "claim": ".effect s_reducedNeuronalSomaSize .neg (.phenotype p_secondaryMicrocephaly)"
+    "text": "reduced neuronal soma size raises secondary microcephaly",
+    "claim": ".effect s_reducedNeuronalSomaSize .pos (.phenotype p_secondaryMicrocephaly)"
    },
    "need": 1
   },
@@ -238,7 +238,7 @@
    "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
    "effect": "raises",
    "target": "Seizures",
-   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to seizures. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to seizures (epilepsy, epileptic seizures). First end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_seizures",
@@ -252,7 +252,7 @@
    "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
    "effect": "raises",
    "target": "Gait Abnormalities",
-   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to gait abnormalities. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to gait disturbance (abnormal gait, gait abnormalities, walking difficulties). First end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_gaitAbnormalities",
@@ -266,7 +266,7 @@
    "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
    "effect": "raises",
    "target": "Stereotypical Hand Movements",
-   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to stereotypical hand movements. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to stereotypical hand movements (hand stereotypies, hand wringing, hand washing or hand clapping movements). First end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_stereotypicalHandMovements",
@@ -280,7 +280,7 @@
    "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
    "effect": "raises",
    "target": "Developmental Regression",
-   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to developmental regression. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to developmental regression (regression, loss of acquired skills). First end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_developmentalRegression",
@@ -294,7 +294,7 @@
    "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
    "effect": "raises",
    "target": "Loss of Spoken Language",
-   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to loss of spoken language. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to loss of spoken language (absent speech, loss of speech, lack of verbal language). First end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_lossOfSpokenLanguage",
@@ -308,7 +308,7 @@
    "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
    "effect": "raises",
    "target": "Bruxism",
-   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to bruxism. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to bruxism (teeth grinding). First end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_bruxism",
@@ -322,7 +322,7 @@
    "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
    "effect": "raises",
    "target": "Sleep Disturbance",
-   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to sleep disturbance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to sleep disturbance (sleep problems, disturbed or disrupted sleep). First end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_sleepDisturbance",
@@ -336,7 +336,7 @@
    "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
    "effect": "raises",
    "target": "Constipation",
-   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to constipation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to constipation. First end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_constipation",
@@ -350,7 +350,7 @@
    "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
    "effect": "raises",
    "target": "Brainstem Respiratory Circuit Dysregulation",
-   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to brainstem respiratory circuit dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to brainstem respiratory circuit dysregulation. First end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). Second end: a quote names it if it names abnormal function of the brainstem (medullary or pontine) networks or neurons that control breathing, such as the preBötzinger complex, the respiratory rhythm generator, or reduced inhibition in brainstem respiratory circuits. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends.",
    "seed_pmids": [],
    "lean": {
     "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_brainstemRespiratoryCircuitDysregulation",
@@ -364,7 +364,7 @@
    "agent": "Brainstem Respiratory Circuit Dysregulation",
    "effect": "raises",
    "target": "Breathing Abnormalities",
-   "meaning": "In Rett syndrome, brainstem respiratory circuit dysregulation leads to breathing abnormalities. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, brainstem respiratory circuit dysregulation leads to breathing abnormalities (abnormal or irregular breathing pattern, disordered breathing, respiratory dysrhythmia). First end: a quote names it if it names abnormal function of the brainstem (medullary or pontine) networks or neurons that control breathing, such as the preBötzinger complex, the respiratory rhythm generator, or reduced inhibition in brainstem respiratory circuits. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_brainstemRespiratoryCircuitDysregulation_breathingAbnormalities",
@@ -378,7 +378,7 @@
    "agent": "Variant-Dependent Clinical Severity",
    "effect": "raises",
    "target": "Gait Abnormalities",
-   "meaning": "In Rett syndrome, variant-dependent clinical severity leads to gait abnormalities. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, variant-dependent clinical severity leads to gait disturbance (abnormal gait, gait abnormalities, walking difficulties). First end: this step is a genotype-phenotype relation: a quote names it if it names a particular MECP2 variant or class of variants (such as R168X, R255X, R270X, large deletions, early truncations against R133C, R294X, R306C or late truncations) giving a more or less severe disease. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign. Here the quote must say that a particular MECP2 variant or variant class carries more (or more severe) of the symptom than other variants; a genotype-phenotype correlation counts, a variant seen in one patient does not.",
    "seed_pmids": [],
    "lean": {
     "name": "st_variantDependentClinicalSeverity_gaitAbnormalities",
@@ -392,7 +392,7 @@
    "agent": "Variant-Dependent Clinical Severity",
    "effect": "raises",
    "target": "Developmental Regression",
-   "meaning": "In Rett syndrome, variant-dependent clinical severity leads to developmental regression. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, variant-dependent clinical severity leads to developmental regression (regression, loss of acquired skills). First end: this step is a genotype-phenotype relation: a quote names it if it names a particular MECP2 variant or class of variants (such as R168X, R255X, R270X, large deletions, early truncations against R133C, R294X, R306C or late truncations) giving a more or less severe disease. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign. Here the quote must say that a particular MECP2 variant or variant class carries more (or more severe) of the symptom than other variants; a genotype-phenotype correlation counts, a variant seen in one patient does not.",
    "seed_pmids": [],
    "lean": {
     "name": "st_variantDependentClinicalSeverity_developmentalRegression",
@@ -406,7 +406,7 @@
    "agent": "Variant-Dependent Clinical Severity",
    "effect": "raises",
    "target": "Scoliosis",
-   "meaning": "In Rett syndrome, variant-dependent clinical severity leads to scoliosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Rett syndrome, variant-dependent clinical severity leads to scoliosis. First end: this step is a genotype-phenotype relation: a quote names it if it names a particular MECP2 variant or class of variants (such as R168X, R255X, R270X, large deletions, early truncations against R133C, R294X, R306C or late truncations) giving a more or less severe disease. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign. Here the quote must say that a particular MECP2 variant or variant class carries more (or more severe) of the symptom than other variants; a genotype-phenotype correlation counts, a variant seen in one patient does not.",
    "seed_pmids": [],
    "lean": {
     "name": "st_variantDependentClinicalSeverity_scoliosis",

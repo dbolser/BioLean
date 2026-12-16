@@ -14,6 +14,17 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   Immune-cell and inborn-error step marks have the same gap (study type 44 rows; for cells also species 71 and object 7,
   which the fix leaves out) and were not rerun: G2.20a.
 
+## 2026-12-16 (G3.15b: Rett syndrome, signed; search stopped by a Europe PMC outage)
+
+- **Two Rett steps were on a GO term that is not the step**, as Fabry's sweat secretion was: glial injury of
+  neurons on dendrite morphogenesis, and reduced neuronal soma size on neuron projection morphogenesis. Both are
+  local now (`step_terms.tsv`); the three links they flipped read "raises" again, as DisMech states them. All 29
+  meanings are written by hand (compound steps by part, D5 on every symptom).
+- **MECP2 goes on step 2 (loss of MeCP2 epigenetic regulation) by hand**, as FXN in Friedreich ataxia: curated GO
+  reaches no Rett step, since every step its terms touch is local.
+- The paper fetch stopped at 17 of 29 links: Europe PMC answered 503 to every request from about 21:30 UTC. No
+  share moved. `docs/g3-joins.md`, "G3.15b: Rett syndrome".
+
 ## 2026-12-16 (G1.13v: three retired A-level terms and Kimball's "bacterium" re-grounded)
 
 - **Retired terms re-grounded by meaning, not by the ontology's replacement.** CL's replacement for animal cell and
