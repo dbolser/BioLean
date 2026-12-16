@@ -2,6 +2,26 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G3.4d: six marked step terms that do not name their step)
+
+- **6 more steps are local; no G3 share moves.** G3.12g read the 82 steps whose one term DisMech marks INCREASED,
+  DECREASED or GAIN_OF_FUNCTION and listed 6 where the term may not be the step. All 6 are a part, cause or consequence
+  of the step, so each has a `local` row in `data/diseases/step_terms.tsv` (6 rows, a reason each; local
+  `.relatedTerm` steps 33 to 39 of 430): alpha-mannosidosis's "Immune deficiency and recurrent infections" (innate
+  immune response; its quotes also cover T-cell and humoral immunity), Alzheimer's "Selective Vulnerability of RORB+
+  Entorhinal Excitatory Neurons" (amyloid fibril formation, which is neither the vulnerability nor tau tangles), type 2
+  diabetes's "Diacylglycerol Accumulation" (DAG-dependent kinase activity, its effect) and "Islet Amyloid Polypeptide
+  Oligomer Proteotoxicity" (protein homooligomerization: a new toxic species, G3.12g's exception), colorectal
+  cancer's "Liver Tropism and Hepatic Colonization" (cell migration) and Chediak-Higashi's "Accelerated Phase"
+  (phagocytosis). The converter needed no change: a `local` row works on a marked term.
+- **Alpha-mannosidosis's immune claims now read the right way round.** "innate immune response lowers recurrent
+  respiratory infections" is now "immune deficiency and recurrent infections raises recurrent respiratory infections":
+  the same sign in effect, stated on the step. 10 skeleton links and 1 symptom-placement link change claim; 5
+  searched statements re-rendered from cache (`link_evidence.py review`, no search, no model call) with the same
+  quotes, marks and beliefs. Type 2 diabetes's two links keep their claims (both read "lowers" either way); the other
+  three diseases have no links file. Gene placements (`gene_steps.tsv`) read every DisMech annotation, not the
+  grounding, so they do not move. `g3.py` prints the same report, text and JSON, before and after.
+
 ## 2026-12-16 (G3.18a: the recheck's study type reaches the marks)
 
 - **A recheck that keeps the mark but reads the study type otherwise now wins** (`apply_recheck`, `VERDICT`). Before,

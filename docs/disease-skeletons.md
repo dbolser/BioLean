@@ -85,8 +85,12 @@ cystinosis and Friedreich ataxia (91 steps, 359 links; per disease in `skeletons
    the same process in another disease. The rule fails only for a gain that is a new function rather than more of
    the normal one (a toxic aggregate, a new enzyme activity); such a step does not name the normal term and gets a
    local id by a `step_terms.tsv` row. Of the 82 grounded steps so marked (43 `DECREASED`, 38 `INCREASED`, 1
-   `GAIN_OF_FUNCTION`), none needed one for aHUS; a few elsewhere look like a term narrower or other than the step
-   (G3.4d).
+   `GAIN_OF_FUNCTION`), none needed one for aHUS. G3.4d made 6 local, each a term that is a part, cause or
+   consequence of the step rather than the step: alpha-mannosidosis's immune deficiency (innate immune response; its
+   quotes cover T-cell and humoral immunity too), Alzheimer's RORB+ entorhinal vulnerability (amyloid fibril
+   formation), type 2 diabetes's diacylglycerol accumulation (DAG-dependent kinase activity) and hIAPP toxic oligomers
+   (protein homooligomerization, the new-function case), colorectal cancer's liver tropism (cell migration) and
+   Chediak-Higashi's accelerated phase (phagocytosis).
 2. **Link.** `UnsignedLink`: agent, target, DisMech's link type, candidates. `link.signed s` gives
    the claim once a sign is chosen; `link.statement s text evidence` gives a statement from checked
    evidence. Proved: with no evidence the opinion is vacuous, whatever DisMech cites.

@@ -127,8 +127,8 @@ def st_neurodevelopmentalAndMotorImpairment_ataxiaInAlphaMannosidosisSubtypes : 
 
 def st_immuneDeficiencyAndRecurrentInfections_recurrentRespiratoryInfections : Statement where
   id := "st_immuneDeficiencyAndRecurrentInfections_recurrentRespiratoryInfections"
-  text := "innate immune response lowers recurrent respiratory infections"
-  claim := .effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_recurrentRespiratoryInfections)
+  text := "immune deficiency and recurrent infections raises recurrent respiratory infections"
+  claim := .effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_recurrentRespiratoryInfections)
   evidence := [
     { pmid := 41784637, year := 2026, kind := .observational, polarity := .supports, note := "In our cohort, the most common clinical features in patients diagnosed with IEI were recurrent pneumonia, skin infections, and otitis/sinusitis with bronchiolitis. Similarly, Verma et al. reported that recurrent or persistent lower respiratory tract infections were the most frequent presentation among 27 pediatric IEI cases [13]." }
   ]
@@ -141,8 +141,8 @@ def st_immuneDeficiencyAndRecurrentInfections_recurrentRespiratoryInfections : S
 
 def st_immuneDeficiencyAndRecurrentInfections_infantileFormPneumonia : Statement where
   id := "st_immuneDeficiencyAndRecurrentInfections_infantileFormPneumonia"
-  text := "innate immune response lowers pneumonia"
-  claim := .effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormPneumonia)
+  text := "immune deficiency and recurrent infections raises pneumonia"
+  claim := .effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_infantileFormPneumonia)
   evidence := [
     { pmid := 42634803, year := 2026, kind := .observational, polarity := .supports, note := "This case illustrates that recurrent pneumonia associated with persistent generalized lymphadenopathy may represent the initial presentation of CVID, even in patients without a previous history of immunodeficiency." },
     { pmid := 43071285, year := 2026, kind := .review, polarity := .supports, note := "Patients with aggressive cancer and complex autoimmune disorders and those who undergo extended organ replacement treatments now develop therapy-induced immunosuppression, which will lead to higher risks of severe bacterial pneumonia, opportunistic infections, invasive fungal infections, and viral reactivation disorders [7]." }
@@ -150,8 +150,8 @@ def st_immuneDeficiencyAndRecurrentInfections_infantileFormPneumonia : Statement
 
 def st_immuneDeficiencyAndRecurrentInfections_infantileFormRecurrentInfections : Statement where
   id := "st_immuneDeficiencyAndRecurrentInfections_infantileFormRecurrentInfections"
-  text := "innate immune response lowers recurrent infections"
-  claim := .effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormRecurrentInfections)
+  text := "immune deficiency and recurrent infections raises recurrent infections"
+  claim := .effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_infantileFormRecurrentInfections)
   evidence := [
     { pmid := 18651971, year := 2008, kind := .review, polarity := .supports, note := "Main features are immune deficiency (manifested by recurrent infections, especially in the first decade of life), skeletal abnormalities (mild-to-moderate dysostosis multiplex, scoliosis and deformation of the sternum), hearing impairment (moderate-to-severe sensorineural hearing loss), gradual impairment of mental functions and speech, and often, periods of psychosis." },
     { pmid := 42482083, year := 2026, kind := .review, polarity := .supports, note := "AM is characterized by nonspecific, multisystemic manifestations, including sensorineural hearing loss and frequent infections due to an underlying immune deficiency." }
@@ -159,8 +159,8 @@ def st_immuneDeficiencyAndRecurrentInfections_infantileFormRecurrentInfections :
 
 def st_immuneDeficiencyAndRecurrentInfections_adultFormRecurrentInfections : Statement where
   id := "st_immuneDeficiencyAndRecurrentInfections_adultFormRecurrentInfections"
-  text := "innate immune response lowers recurrent infections"
-  claim := .effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_adultFormRecurrentInfections)
+  text := "immune deficiency and recurrent infections raises recurrent infections"
+  claim := .effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_adultFormRecurrentInfections)
   evidence := [
     { pmid := 18651971, year := 2008, kind := .review, polarity := .supports, note := "Main features are immune deficiency (manifested by recurrent infections, especially in the first decade of life), skeletal abnormalities (mild-to-moderate dysostosis multiplex, scoliosis and deformation of the sternum), hearing impairment (moderate-to-severe sensorineural hearing loss), gradual impairment of mental functions and speech, and often, periods of psychosis." },
     { pmid := 42482083, year := 2026, kind := .review, polarity := .supports, note := "AM is characterized by nonspecific, multisystemic manifestations, including sensorineural hearing loss and frequent infections due to an underlying immune deficiency." }
@@ -168,8 +168,8 @@ def st_immuneDeficiencyAndRecurrentInfections_adultFormRecurrentInfections : Sta
 
 def st_immuneDeficiencyAndRecurrentInfections_infantileFormImmunodeficiency : Statement where
   id := "st_immuneDeficiencyAndRecurrentInfections_infantileFormImmunodeficiency"
-  text := "innate immune response lowers immunodeficiency"
-  claim := .effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormImmunodeficiency)
+  text := "immune deficiency and recurrent infections raises immunodeficiency"
+  claim := .effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_infantileFormImmunodeficiency)
   evidence := [
     { pmid := 39628046, year := 2024, kind := .review, polarity := .supports, note := "Patients afflicted with α-mannosidosis typically exhibit immunocompromised states, characterised by impaired leukocyte chemotaxis, diminished phagocytic capabilities and disruptions within the IL-2 signalling pathway [41]." },
     { pmid := 43081529, year := 2026, kind := .observational, polarity := .supports, note := "Severe Combined Immunodeficiency (SCID) is a heterogeneous group of rare genetic disorders characterized by profound defects in T-cell development and function, resulting in severe impairment of both cellular and humoral immunity." }
