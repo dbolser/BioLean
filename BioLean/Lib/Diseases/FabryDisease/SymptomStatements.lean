@@ -27,7 +27,13 @@ def st_autophagyImpairment_renalInsufficiency : Statement where
 
 -- st_renalGlycosphingolipidStorageAndPodocyteInjury_abnormalRenalTubuleMorphology: no sound quote, no statement.
 
--- st_renalGlycosphingolipidStorageAndPodocyteInjury_nephropathy: no sound quote, no statement.
+def st_renalGlycosphingolipidStorageAndPodocyteInjury_nephropathy : Statement where
+  id := "st_renalGlycosphingolipidStorageAndPodocyteInjury_nephropathy"
+  text := "renal glycosphingolipid storage and podocyte injury raises nephropathy"
+  claim := .effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_nephropathy)
+  evidence := [
+    { pmid := 21160462, year := 2011, kind := .observational, polarity := .supports, note := "Hence, podocyte injury may play a pivotal role in the development and progression of Fabry nephropathy." }
+  ]
 
 -- st_renalGlycosphingolipidStorageAndPodocyteInjury_hematuria: no sound quote, no statement.
 
@@ -87,7 +93,13 @@ def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_paresthesia : St
 
 -- st_cardiomyocyteAutophagyImpairmentAndOxidativeStress_ventricularSeptalHypertrophy: no sound quote, no statement.
 
--- st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_abnormalAutonomicNervousSystemPhysiology: no sound quote, no statement.
+def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_abnormalAutonomicNervousSystemPhysiology : Statement where
+  id := "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_abnormalAutonomicNervousSystemPhysiology"
+  text := "peripheral small-fiber and autonomic glycosphingolipid storage raises abnormal autonomic nervous system physiology"
+  claim := .effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_abnormalAutonomicNervousSystemPhysiology)
+  evidence := [
+    { pmid := 38613662, year := 2024, kind := .review, polarity := .supports, note := "These complaints have frequently been explained by autonomic failure: as multiple studies have shown, minor fiber damage[34] and accumulation of lipids in the autonomic ganglia in Fabry patients create symptoms and signs compatible with autonomic dysfunction [35]." }
+  ]
 
 -- st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_chronicPain: no sound quote, no statement.
 

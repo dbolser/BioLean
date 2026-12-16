@@ -2,6 +2,14 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-16 (G3.15q: Fabry disease, the 25 placed symptom links searched)
+
+- **Fabry disease's lowest share 25.4 to 28.4 percent (symptoms 17 to 19 of 67).** Nephropathy (from podocyte injury)
+  and autonomic dysfunction (from lipid storage in autonomic ganglia) join. A 24-paper search on each of the 25 short
+  links found 18 new quotes; Opus called 6 sound and the lead's D5 read kept 2 (the other 4 named end-stage renal
+  disease, kidney injury, sphingolipid metabolism or neuropathic pain, not the symptom itself). 12 links found no
+  quote: papers list valve, tubule, telangiectasia and joint signs without a cause. `docs/g3-joins.md`, "G3.15q".
+
 ## 2026-12-16 (G3.10i: rheumatoid arthritis, nodules and raised ESR join; pneumonia and otitis media still short)
 
 - **RA symptoms 19 to 21 of 36 (52.8 to 58.3 percent); genes (56.9) are RA's lowest share again.** Subcutaneous nodules
