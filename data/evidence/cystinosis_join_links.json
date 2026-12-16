@@ -1,0 +1,58 @@
+{
+  "_about": "G3.15z: one link per cystinosis checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (G3.15e's route). CTNS from curated GO (gene_steps.py links; gene_link_steps.tsv reads step 1 as the dysfunction of L-cystine transport, so the GO sign flips: CTNS lowers the deficiency). Cysteamine (ChEMBL: cystine reducing agent) is not in the skeleton; it lowers step 2, intralysosomal cystine accumulation, by entering lysosomes and forming cysteine and a cysteine-cysteamine mixed disulfide that leave by the lysine (cationic amino acid) transporter. Small disease: 1 sound paper a link.",
+  "context": "cystinosis",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.Cystinosis.JoinEntities"
+    ],
+    "namespace": "BioLean.Diseases.Cystinosis"
+  },
+  "links": [
+    {
+      "id": "T-cysteamine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL602",
+      "item_label": "CYSTEAMINE",
+      "dismech_step": "2",
+      "drug_class": "cystine-depleting aminothiol (oral and eye-drop forms)",
+      "chembl_mechanism": "Cystine reducing agent",
+      "agent": "Cysteamine",
+      "effect": "lowers",
+      "target": "Intralysosomal cystine accumulation and lysosomal dysfunction (step 2)",
+      "meaning": "Cysteamine (mercaptamine; Cystagon, Procysbi, Cystadrops, Cystaran) is an aminothiol that enters lysosomes and reacts with cystine to form cysteine and a cysteine-cysteamine mixed disulfide, which leave the lysosome by the lysine (cationic amino acid, PQLC2) transporter, so cystine stored in lysosomes falls. The step is compound: its first part, intralysosomal cystine accumulation, is the part the drug acts on. The quote itself must name cysteamine (or mercaptamine, or one of its brands) and say that it lowers, depletes, reduces or clears cystine in lysosomes, cells, leukocytes (white blood cell or granulocyte cystine), tissues or corneal crystals; or that it forms the mixed disulfide that leaves the lysosome. A quote that only gives dosing, side effects, adherence, formulation, or a clinical outcome (kidney function, growth, survival) without the cystine is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_cysteamine_intralysosomalCystineAccumulationAndLysosomalDysfunction",
+        "text": "cysteamine lowers intralysosomal cystine accumulation (depletes lysosomal cystine)",
+        "claim": ".effect cysteamine .neg (.phenotype s_intralysosomalCystineAccumulationAndLysosomalDysfunction)"
+      }
+    },
+    {
+      "id": "G-CTNS",
+      "checklist": "genes",
+      "item_id": "HGNC:2518",
+      "item_label": "CTNS",
+      "dismech_step": "1",
+      "agent": "CTNS (Cystinosin)",
+      "effect": "lowers",
+      "target": "Lysosomal cystine transporter deficiency (the step CTNS lysosomal cystine transporter deficiency)",
+      "meaning": "CTNS (cystinosin): the lysosomal membrane protein that carries cystine out of the lysosome (a cystine/proton symporter); its normal product lowers lysosomal cystine transporter deficiency (step 1, the loss of that export). The quote itself must name CTNS or cystinosin and say that it transports or exports cystine out of lysosomes (cystine efflux, cystine transport, cystine/H+ symport); or that its loss, knockout or a loss-of-function variant abolishes or lowers lysosomal cystine transport or efflux; or that restoring or expressing it restores that transport. Cystine accumulating in lysosomes counts only when the quote ties it to the failed export by CTNS or cystinosin. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that only names a CTNS variant or deletion, the gene's location or structure, or genetic association with cystinosis, without the transport, is not the link.",
+      "basis": "GO places it on step 1 by L-cystine transport (GO:0015811) (IDA; IMP; NAS); sign from GO, flipped (the step reads as a dysfunction)",
+      "lean": {
+        "name": "gene_CTNS_ctnsLysosomalCystineTransporterDeficiency",
+        "text": "CTNS lowers lysosomal cystine transporter deficiency (its normal product exports cystine from lysosomes)",
+        "claim": ".effect g_ctns .neg (.phenotype s_ctnsLysosomalCystineTransporterDeficiency)"
+      },
+      "seed_pmids": [
+        "7112129",
+        "11689434",
+        "15128704",
+        "18337546",
+        "22232659"
+      ],
+      "need": 1
+    }
+  ]
+}
