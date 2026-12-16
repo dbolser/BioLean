@@ -37,7 +37,7 @@ Usage: uv run python scripts/immunology/import_go.py [--check] [--gaps]
   --check   regenerate in memory and fail if the committed files differ; offline, it stops if a download is not cached.
   --gaps    print what each process missing from the human GO experimental count lacks, in the nine groups of
             docs/g2-processes-route.md, cheapest first. Reads 18 more GAFs of the same release (pinned below; downloaded
-            once), MGI's GAF and go-plus (pinned in import_cl.py). Writes nothing.
+            once unless --check), MGI's GAF and go-plus (pinned in import_cl.py). Writes nothing: run a plain import first.
 """
 import argparse, collections, csv, gzip, io, json, pathlib, re, sys, time, urllib.parse, urllib.request
 
@@ -174,7 +174,7 @@ def years(pmids, offline, path=YEARS, unknown_ok=False):
         with open(path, newline='', encoding='utf-8') as f:
             have = {int(r['pmid']): int(r['year']) for r in csv.DictReader(f, delimiter='\t')}
     missing = sorted(set(pmids) - have.keys())
-    if missing and offline: sys.exit(f'{len(missing)} PMIDs have no pinned year; run without --check')
+    if missing and offline: sys.exit(f'{len(missing)} PMIDs have no pinned year; run a plain import first (no --check, no --gaps)')
     for i in range(0, len(missing), 200):
         batch = missing[i:i + 200]
         body = urllib.parse.urlencode({'db': 'pubmed', 'id': ','.join(map(str, batch)), 'retmode': 'json',
@@ -222,7 +222,7 @@ def papers_of(ref):
     return {int(r[5:]) for r in ref.split('|') if r.startswith('PMID:') and r[5:].isdigit()} - {PAINT}
 
 
-def gaps(proc_list, stmts, terms, alt, down, reg, other):
+def gaps(proc_list, stmts, terms, alt, down, reg, other, check=False):
     """Print the nine groups of docs/g2-processes-route.md (task G2.19a): each process not stated by a human
     experimental GO line on its exact term, put in the first group that reaches it, cheapest first."""
     import import_cl  # here, not at the top: import_cl imports this module
@@ -238,15 +238,15 @@ def gaps(proc_list, stmts, terms, alt, down, reg, other):
         if g in missing and c[6] not in bl.EXPERIMENTAL and 'NOT' not in c[3].split('|') and papers_of(c[5]) \
                 and (c[0], c[11]) in bl.GENE_TYPES and c[12].split('|')[0] == 'taxon:9606': human_other.add(g)
     species = collections.defaultdict(set)  # GO id -> species codes with an experimental line citing a paper
-    files = {n: import_cl.fetch(f'https://release.geneontology.org/{bl.GO_RELEASE}/annotations/gaf/{n}.gaf.gz', sha)
+    files = {n: import_cl.fetch(f'https://release.geneontology.org/{bl.GO_RELEASE}/annotations/gaf/{n}.gaf.gz', sha, check)
              for n, sha in SPECIES_GAFS.items()}
-    files['MOUSE-mod'] = import_cl.fetch(import_cl.MOUSE_GAF_URL, import_cl.MOUSE_GAF_SHA256)
+    files['MOUSE-mod'] = import_cl.fetch(import_cl.MOUSE_GAF_URL, import_cl.MOUSE_GAF_SHA256, check)
     for name, path in sorted(files.items()):
         for c in gaf_lines(path):
             g = alt.get(c[4], c[4])
             if g in missing and c[6] in bl.EXPERIMENTAL and 'NOT' not in c[3].split('|') and papers_of(c[5]):
                 species[g].add(name.split('-')[0])
-    with gzip.open(import_cl.fetch(import_cl.GOPLUS_URL, import_cl.GOPLUS_SHA256), 'rt', encoding='utf-8') as f:
+    with gzip.open(import_cl.fetch(import_cl.GOPLUS_URL, import_cl.GOPLUS_SHA256, check), 'rt', encoding='utf-8') as f:
         gp = json.load(f)['graphs'][0]
     cur = lambda iri: iri.rsplit('/', 1)[-1].replace('_', ':', 1)
     limit = collections.defaultdict(set)  # GO id -> (only in?, NCBITaxon number)
@@ -438,7 +438,7 @@ def main():
     for key, p in (('go', go_path), ('gaf', gaf_path), ('cl', cl_path)):
         if bl.sha256(p) != pinned[bl.URL[key]]: sys.exit(f'{p}: sha256 differs from data/immunology/manifest.json')
     stmts, genes, terms, down, dropped, lines = read(go_path, gaf_path)
-    years_ = years({p for ev in stmts.values() for p, _ in ev}, check)
+    years_ = years({p for ev in stmts.values() for p, _ in ev}, check or args.gaps)  # --gaps writes nothing
     labels = {t['id']: t['name'] for p in (cl_path, uberon_path) for t in bl.obo.terms(p) if t['id'][:3] in ('CL:', 'UBE')}
 
     with open(DATA / 'genes.tsv', newline='', encoding='utf-8') as f:
@@ -497,7 +497,7 @@ def main():
     if check:
         stale = [str(p.relative_to(ROOT)) for p, s in files.items() if not p.exists() or p.read_text() != s]
         if stale: sys.exit(f'stale, re-run the script: {stale}')
-    else:
+    elif not args.gaps:  # --gaps only reports
         OUT_LEAN.mkdir(parents=True, exist_ok=True)
         for p, s in files.items(): p.write_text(s)
 
@@ -538,7 +538,7 @@ def main():
     print('extension parts dropped (once per alternative):', ', '.join(f'{r} {n}' for r, n in dropped.most_common()))
     if args.gaps:
         _, alt, _, reg = bl.ontology(go_path)
-        gaps(proc_list, stmts, terms, alt, down, reg, other)
+        gaps(proc_list, stmts, terms, alt, down, reg, other, check)
 
 
 if __name__ == '__main__':
