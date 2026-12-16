@@ -48,6 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.15b cystinosis skeleton search (64 links; resume from t3/cystinosis-skeleton-search): Opus (personal), started 2026-12-16.
 - G1.13v re-ground 3 retired A-level terms and Kimball's "bacterium": Opus 5.5 (t3/reground-obsolete-terms), started 2026-12-16.
+- G3.12j Register more small disease models (malaria, cystic fibrosis; cholera blocked by D3): Opus 5.5 (t3/register-small-disease-models), started 2026-12-16.
 
 ## Ready
 
