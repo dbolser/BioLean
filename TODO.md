@@ -446,7 +446,8 @@ Days 1 to 3:
     rejected quote CL_0002420-isa). Lymphocyte is done: CD52 (PR 193) and, by the G2.16f phrase search, "Lymphocytes
     are mononuclear leukocytes" (PMIDs 36679773, 36343283; PR 201). Still no sound marker at 48 papers: professional antigen presenting cell (CIITA,
     HLA-DM; the search runs dry at 20 papers), PBMC and splenocyte (CD45: quotes only use "CD45+ splenocytes" as a gating
-    label), lymphoblast (CD71, CD30: one hedged CD30 quote rejected). All 4 also lack a lineage paper, so a marker alone
+    label; a prefix like that picks a subset, whereas a phenotype in brackets after the name, "NALT macrophages
+    (CD11b+F4/80+)" or "memory (CD95+) ... T cells", describes the whole cell type and counts: PR 201 landing), lymphoblast (CD71, CD30: one hedged CD30 quote rejected). All 4 also lack a lineage paper, so a marker alone
     would not count them; PBMC and splenocyte are defined by how they are prepared, so leave them. Not pinned: 6 cells whose function is only CL's own, with no paper (odontoclast, the 3
     intraepithelial T cells, CD8 Treg, double-positive blast); mononuclear leukocyte (lymphocyte holds CD45, and D9
     blocks a child's marker), bone marrow mononuclear cell, fetal thymocyte, resting double-positive thymocyte.
