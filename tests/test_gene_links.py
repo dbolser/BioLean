@@ -154,3 +154,29 @@ def test_links_carry_the_disease_bar() -> None:
     """G3.15d: a small disease's gene links need 1 sound paper; `link_evidence.py` reads a missing `need` as 2."""
     assert gl.sound_papers_needed("type_2_diabetes") == 2
     assert gl.sound_papers_needed("friedreich_ataxia") == 1
+
+
+@pytest.mark.parametrize(
+    "slug", ["coronary_artery_disease", "alzheimers", "colorectal_cancer", "multiple_sclerosis", "type_1_diabetes"]
+)
+def test_registers_a_disease_from_its_skeleton(slug: str) -> None:
+    """G3.17m: a disease with no join links file gets one from its DisMech skeleton, as G3.8c wrote by hand."""
+    data, ent_src = gl.new_links_file(slug)
+    ns = data["lean"]["namespace"]
+    ent_module = data["lean"]["imports"][1]
+    assert data["links"] == [] and ent_module.endswith(".JoinEntities")
+    assert f"import {ent_module.removesuffix('.JoinEntities')}\n" in ent_src
+    skeleton = gl.module_path(ent_module.removesuffix(".JoinEntities")).read_text(encoding="utf-8")
+    names = [r["name"] for r in gl.ts.read_tsv(gl.ts.DATA / "checklists" / slug / "steps.tsv")]
+    assert [n for n, _ in gl.skeleton_steps(skeleton)] == names
+    assert "def g : Entity .gene" in gl.add_entities(ent_src, ns, [("g", "HGNC:1", "G")])
+
+
+def test_registration_matches_the_hand_registered_files() -> None:
+    """The files G3.8c, G3.12e and G3.15e registered by hand name the namespace and imports the rule gives."""
+    for path in sorted((REPO_ROOT / "data/evidence").glob("*_join_links.json")):
+        slug = path.name.removesuffix("_join_links.json")
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not data["lean"]["namespace"].startswith("BioLean.Diseases."):
+            continue  # Parkinson's lives in BioLean.Stress
+        assert gl.new_links_file(slug)[0]["lean"] == data["lean"], slug
