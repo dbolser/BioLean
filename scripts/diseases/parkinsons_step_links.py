@@ -154,7 +154,12 @@ HAND = [
 # G3.16e: seed papers chosen by hand (on top of DisMech's), for links one paper short after G3.16c.
 SEEDS = {
     "pontineTegmentalAlphaSynucleinPathology__remSleepMuscleAtoniaLoss": [
-        "33170925", "41548850", "28394031", "28007991", "16688184", "36362177"],
+        "33170925", "41548850", "28394031", "28007991", "16688184", "36362177",
+        # G3.16f: independent of the Soochow/Shen group. 31816026 (Taguchi 2020, Kyoto): A53T SNCA BAC
+        # transgenic mice show REM sleep without atonia and phosphorylated alpha-synuclein in the
+        # sublaterodorsal tegmental nucleus. 39095359 (2024): alpha-synuclein PFF into the SLD of GBA
+        # L444P mice (same group as Shen, so a second model, not an independent group).
+        "31816026", "39095359"],
     # Goldstein's group: cardiac 18F-dopamine or MIBG denervation and plasma norepinephrine in PD with OH.
     "cardiacAndVascularSympatheticNoradrenergicDenervation__deficientNorepinephrineReleaseOnStanding": [
         "11971094", "10979878", "18661549", "16216982", "21762927", "9041100", "25638582"],
@@ -162,6 +167,10 @@ SEEDS = {
         "33710459", "36507976", "43007525", "16216982", "21762927", "11971094"],
     "failureOfBaroreflexMediatedVasoconstriction__autonomicDysfunction": [
         "33710459", "21762927", "43007525", "36507976", "16216982"],
+    # G3.16f: step 36 is the wrong level for PD. The PD cardiovascular autonomic lesion is postganglionic
+    # (cardiac sympathetic denervation, MIBG/fluorodopamine); the intermediolateral column (preganglionic) is
+    # spared in PD and is the MSA lesion. The baroreflex chain reaches the symptom by the postganglionic route
+    # (step 35), so this link is left unsupported (0 sound in 47 papers), not given a hand link.
     "intermediolateralNucleusPreganglionicNeuronLoss__deficientNorepinephrineReleaseOnStanding": ["27061071"],
     # Colitis and gut inflammation raise enteric alpha-synuclein; gut-seeded fibrils cause gut dysfunction.
     "intestinalInflammationAndBarrierDysfunction__entericAlphaSynucleinSeeding": [

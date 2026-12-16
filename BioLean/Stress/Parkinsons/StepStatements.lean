@@ -313,7 +313,8 @@ def st_pontineTegmentalAlphaSynucleinPathology_remSleepMuscleAtoniaLoss : Statem
   claim := .effect pontineTegmentalAlphaSynucleinPathology .pos (.phenotype remSleepMuscleAtoniaLoss)
   evidence := [
     { pmid := 33170925, year := 2020, kind := .mechanistic, polarity := .supports, note := "As a result, we recapitulated RBD-like behaviours in the mice and further showed that the α-synucleinopathy and neuron degeneration identified within the sublaterodorsal tegmental nucleus acted as the neuropathological substrates." },
-    { pmid := 36362177, year := 2022, kind := .mechanistic, polarity := .supports, note := "A recent study has demonstrated that inoculation of α-syn PFFs into the sublaterodorsal (SLD) tegmental nucleus induced selective apoptosis of SLD neurons, leading to stationary RWA phenotypes during 3 mpi [13]." }
+    { pmid := 36362177, year := 2022, kind := .mechanistic, polarity := .supports, note := "A recent study has demonstrated that inoculation of α-syn PFFs into the sublaterodorsal (SLD) tegmental nucleus induced selective apoptosis of SLD neurons, leading to stationary RWA phenotypes during 3 mpi [13]." },
+    { pmid := 41548850, year := 2026, kind := .mechanistic, polarity := .supports, note := "We microinjected G51D mutant α-syn fibrils into the pontine tegmental area of the brainstem in mice, a region critically involved in REM sleep regulation, and evaluated the effects on sleep architecture, pathologic progression, and motor function. Our results revealed that microinjection of G51D fibrils into the brainstem induces more extensive pathologic changes compared with wild-type fibrils and leads to the sequential emergence of RBD-like behaviors, motor deficits, and dopaminergic neuronal loss." }
   ]
 
 def st_serotonergicRapheNeuronLoss_serotonergicTransmission : Statement where
