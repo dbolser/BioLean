@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.4d Marked step terms that may not name the step: Opus 5.5, branch t3/g34d-step-terms, started 2026-12-16 23:1x UTC.
 
 ## Ready
@@ -744,6 +743,11 @@ Days 6 to 10:
   18 ChEMBL treatments; it is an infection, so most steps act on the parasite (G3.12c pathogen-target gap applies).
   Cystic fibrosis: 59 skeleton links (38 with seeds), CFTR gene, 11 treatments (the CFTR modulators act on CFTR itself).
   Do not overlap with any running search.
+  **Next step (2026-12-16, cystic fibrosis started):** Europe PMC's search answered 503 to every query from about 20:55
+  to at least 22:20 UTC. Cystic fibrosis signs, step terms and all 21 symptom meanings' D5 lines are checked, no change.
+  Round 1's 59 Opus query calls are answered and cached in `~/.cache/biolean/evidence` ($1.12). Check Europe PMC answers
+  200, then resume with the G3.15b cystinosis commands (`--out data/evidence/cystic_fibrosis/links`, `--pending FILE`),
+  answering each pending round through the `claude` CLI. Rett (G3.15b) and G3.12w wait on the same outage.
 - **G3.12w Evidence search for phenylketonuria and cerebrotendinous xanthomatosis** (bulk; from G3.12u). Both are
   registered skeleton models (all four shares 0); their links files carry D5 symptom meanings and checked signs. Not
   searched in G3.12u: Europe PMC returned 503 that night. Run the G3.12r pipeline (Opus extraction, Haiku check, Opus
