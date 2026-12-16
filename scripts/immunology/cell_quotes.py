@@ -89,6 +89,7 @@ round confirmed, unseeded and limited to reviews. Batch 1 runs into immune_cells
 g2.18d-reviews`), batch N > 1 into immune_cells-g2.18dN-reviews (`--round g2.18dN-reviews`), each with its own links
 file (`--max-papers 48 --per-query 12`):
   uv run python scripts/immunology/cell_quotes.py block-reviews --block "G2.18d batch 2"  # cell_g2.18d2_review_links.json
+  uv run python scripts/immunology/cell_quotes.py block-reviews --block "G2.18d batch 3"  # cell_g2.18d3_review_links.json
 
 Lineage of candidate-marker cells (task G2.18c). A cell with no marker was never in `links`, so one with no definition
 paper has no is_a statement either. `candidate-lineage` writes one for each cell of cell_marker_candidates.tsv with no
@@ -147,13 +148,14 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.18d2-reviews': EVIDENCE / 'immune_cells-g2.18d2-reviews',
           'g2.18d3-markers': EVIDENCE / 'immune_cells-markers-g2.18d3',
           'g2.18d3-functions': EVIDENCE / 'immune_cells-functions-g2.18d3',
+          'g2.18d3-reviews': EVIDENCE / 'immune_cells-g2.18d3-reviews',
           'g2.18b2-reviews': EVIDENCE / 'immune_cells-g2.18b2-reviews'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
 CANDIDATE_REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_review_links.json'
 MARKER_CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_marker_candidate_links.json'  # G2.18a
 CANDIDATE_LINEAGE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_lineage_links.json'  # G2.18c
-REVIEW_BLOCKS = ('G2.18d batch 1', 'G2.18d batch 2', 'G2.18b batch 2')  # blocks of both candidate files whose short cells `block-reviews` rereads
+REVIEW_BLOCKS = ('G2.18d batch 1', 'G2.18d batch 2', 'G2.18b batch 2', 'G2.18d batch 3')  # blocks of both candidate files whose short cells `block-reviews` rereads
 # cells a block's reviews round leaves out: the cycling cells' searches ran dry at 9 to 32 papers on Ki-67 and TOP2A;
 # they need new queries, not more papers (G2.18b)
 REVIEW_SKIP = {'G2.18b batch 2': {'CL:4033078', 'CL:4033077', 'CL:4033070', 'CL:4033072'}}

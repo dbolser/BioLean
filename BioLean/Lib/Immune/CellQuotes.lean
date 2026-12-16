@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-291 statements on 182 cells. No person has checked these marks. -/
+293 statements on 182 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -1601,7 +1601,13 @@ def quoted_CL_4042003 : List Statement × List Statement × List Statement :=
 /-- choroid epiplexus macrophage: lineage, markers, functions -/
 def quoted_CL_4042004 : List Statement × List Statement × List Statement :=
   ([],
-   [],
+   [qExpressesGene CL_4042004 HGNC_10524
+    [quote 38481312 2024 "SIGLEC-H and SALL1 have also been identified as microglia-specific markers [91, 98, 99]. However, it is notable that the cpepiΜΦ, a subset of choroid plexus macrophages originating from embryonic precursors, also express these markers and display a microglial transcriptome signature [49]." "not stated",
+     quote 39496482 2024 "Most adult cpMs share signature genes with adult BAMs and are Sall1 negative, except for epiplexus cells, which have a microglial transcriptome signature, including Sall1, P2ry12, and Slc2a5 [17, 18, 20]." "not stated"],
+   qMouseExpressesGene CL_4042004 HGNC_10524
+    [quote 39925814 2025 "Nevertheless, one study reported that Kolmer cells co-express BAM genes (such as Lyz2, Apoe, but low levels of Mrc1), along with several microglia signature genes (Trem2, Hexb, Tmem119, P2ry12, Siglech, Slc2a5, Sparc and Sall1)." "mouse" (some Taxa.mouse),
+     quote 40324381 2025 "Fate mapping using Sall1CreER mice revealed the presence of Sall1+ macrophages on the apical surface of the CP epithelium." "mouse" (some Taxa.mouse),
+     quote 41245146 2025 "Single-cell sequencing shows that steady-state epiplexus BAMs express core microglia gene signatures, like Sall1 and P2ry12 (Van Hove et al., 2019)." "mouse" (some Taxa.mouse)]],
    [qCapableOfProcess CL_4042004 GO_0006909
     [quote 38347231 2024 "In fact, studies using injections of the tracer ferritin directly into the CSF have shown the phagocytic capacity of PvMΦ and epiplexus cpMΦ [15, 33, 53, 73]." "not stated"]])
 
