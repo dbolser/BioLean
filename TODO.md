@@ -48,16 +48,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.12g Steps that share an entity: Opus 5.5, started 2026-12-16 22:3x UTC.
-- G2.20a Rerun review for immune-cell and inborn-error marks: Opus 5.5, started 2026-12-16 22:5x UTC.
 
 ## Ready
 
-- **G2.20a Rerun `review` for the immune-cell and inborn-error marks** (small; from G3.18a). Since G3.18a a recheck's
-  study type wins, but the 22 `data/evidence/immune_cells*` and `iei-steps` folders were not rerun: 44 rows (iei 4)
-  keep the first checker's study type. Cells also have 71 rows where Opus reads the species otherwise and 7 the object,
-  with mark and sound unchanged; `VERDICT` leaves those out. Decide whether species and object join `VERDICT` (they set
-  the "without mouse evidence" count and the target a cell link supports, so G2's cells share can move), then rerun
-  with the commands from each round's doc and report what moves.
 - **G3.17v Reactome participants as a gene seed for G3.17b, d, e** (step out, tiny check; from the 2026-12-16 21:0x run;
   after G3.12s reports). 86 curated GO-placed genes (coronary artery disease 36, Alzheimer's 28, colorectal cancer 22)
   wait on paper searches. If G3.12s shows Reactome reactions join step ends, check how many of these genes are
@@ -1186,6 +1179,10 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-16 PR TBD (G2.20a cell and inborn-error marks, Opus 5.5): **no rerun needed, nothing moves; G2 stays 45.3
+  percent.** These folders are the first of two votes; `cell_quotes.py` and `paper_steps.py` already take study type,
+  species and object from Opus's row. A `review --recheck` merge would let Opus alone decide (+1 mouse MKI67 quote), so
+  species and object stay out of `VERDICT` and `link_evidence.py` refuses `--recheck` there. No next step. CHANGELOG.
 - 2026-12-16 PR 210 (G3.18a recheck's study type reaches the marks, Opus 5.5): `apply_recheck` now takes a recheck
   that differs only in study type (`VERDICT`). `review` rerun for all 33 disease statement files: 58 statements change
   belief (-0.20 to +0.10); 2 cross the 0.8 line, both asthma (formoterol to established, CC16 loss to unsupported). No

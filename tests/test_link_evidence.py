@@ -934,3 +934,14 @@ def test_recheck_study_type_alone_reaches_the_lean_kind() -> None:
     assert rows[0]["reason"] == "recheck (opus): a review First checker (haiku) said supports, sound yes, study animal: ok"
     assert le.apply_recheck([dict(rows[0])], recheck) == rows
     assert le.KIND[rows[0]["study_type"]] != le.KIND[first["study_type"]]
+
+
+def test_a_two_vote_folder_takes_no_recheck(tmp_path: pathlib.Path) -> None:
+    """G2.20a: the cell and inborn-error marks are the first of two votes, joined to the recheck by cell_quotes.py and
+    paper_steps.py; merging the recheck into them would let the recheck alone decide."""
+    re = tmp_path / "immune_cells-markers-opus"
+    le.write_marks(re / "marks.tsv", [])
+    for name in ("immune_cells", "immune_cells-markers", "iei-steps"):
+        with pytest.raises(SystemExit, match="first vote"):
+            le.load_recheck(re, tmp_path / name)
+    assert le.load_recheck(re, tmp_path / "asthma") == {}
