@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.12m sickle cell symptoms toward 90 percent (6 no-quote links, jaundice meaning, place and seed the rest): Opus (personal), started 2026-12-16.
 - RA four symptoms one paper short (G3.10e-next + G3.10i): Opus (personal), started 2026-12-16.
 - G2.18d batch 3 reviews round (4 short cells; register ROUNDS + REVIEW_BLOCKS first): Opus (personal), started 2026-12-16.
+- G3.15q Fabry 25 placed symptom links: Opus (personal), started 2026-12-16.
 - G2.18b reviews round for the 9 short tissue and T cells (PUB_TYPE:review, 48 papers; or second candidate markers): Opus 5.5 (branch t3/review-short-tissue-tcells-markers), started 2026-12-16.
 
 ## Ready
