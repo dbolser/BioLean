@@ -2,6 +2,7 @@
  "mode": "run",
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -91,16 +92,16 @@
   {
    "link": "erythrocyteDehydration__chronicHemolysis",
    "statement": "Erythrocyte Dehydration raises Chronic Hemolysis",
-   "papers_read": 24,
-   "quotes_proposed": 4,
-   "quotes_found_in_paper": 4,
-   "sound_supports": 0,
+   "papers_read": 46,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null
+   "cost_searcher_usd": 0.766495,
+   "cost_checker_usd": 0.008109,
+   "cost_per_sound_quote_usd": 0.774604
   },
   {
    "link": "endothelialActivationAndLeukocyteRecruitment__vasoOcclusion",
@@ -161,16 +162,20 @@
   {
    "link": "vasoOcclusion__chestPain",
    "statement": "Vaso-Occlusion raises Chest Pain",
-   "papers_read": 24,
-   "quotes_proposed": 3,
-   "quotes_found_in_paper": 3,
+   "papers_read": 51,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null
+   "cost_searcher_usd": 1.057425,
+   "cost_checker_usd": 0.007418,
+   "cost_per_sound_quote_usd": null,
+   "seed_pmids": 5,
+   "seed_papers_read": 4,
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
   },
   {
    "link": "vasoOcclusion__stroke",
@@ -189,16 +194,16 @@
   {
    "link": "vasoOcclusion__priapism",
    "statement": "Vaso-Occlusion raises Priapism",
-   "papers_read": 24,
-   "quotes_proposed": 5,
-   "quotes_found_in_paper": 5,
-   "sound_supports": 0,
+   "papers_read": 39,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.591947,
+   "cost_checker_usd": 0.008597,
+   "cost_per_sound_quote_usd": 0.300272
   },
   {
    "link": "vasoOcclusion__legUlcers",
@@ -273,16 +278,20 @@
   {
    "link": "chronicHemolysis__chronicHemolyticAnemia",
    "statement": "Chronic Hemolysis raises Chronic Hemolytic Anemia",
-   "papers_read": 24,
-   "quotes_proposed": 3,
-   "quotes_found_in_paper": 3,
-   "sound_supports": 0,
+   "papers_read": 4,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null
+   "cost_searcher_usd": 0.04808,
+   "cost_checker_usd": 0.005194,
+   "cost_per_sound_quote_usd": 0.053274,
+   "seed_pmids": 5,
+   "seed_papers_read": 4,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "chronicHemolysis__endothelialActivationAndLeukocyteRecruitment",
@@ -301,16 +310,20 @@
   {
    "link": "chronicHemolysis__jaundice",
    "statement": "Chronic Hemolysis raises Jaundice",
-   "papers_read": 24,
-   "quotes_proposed": 4,
-   "quotes_found_in_paper": 4,
-   "sound_supports": 0,
+   "papers_read": 4,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null
+   "cost_searcher_usd": 0.04477,
+   "cost_checker_usd": 0.005088,
+   "cost_per_sound_quote_usd": 0.049858,
+   "seed_pmids": 5,
+   "seed_papers_read": 4,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "chronicHemolysis__pigmentGallstones",
@@ -329,16 +342,20 @@
   {
    "link": "chronicHemolysis__reticulocytosis",
    "statement": "Chronic Hemolysis raises Reticulocytosis",
-   "papers_read": 24,
-   "quotes_proposed": 6,
-   "quotes_found_in_paper": 6,
-   "sound_supports": 0,
+   "papers_read": 51,
+   "quotes_proposed": 11,
+   "quotes_found_in_paper": 11,
+   "sound_supports": 4,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.814451,
+   "cost_checker_usd": 0.014411,
+   "cost_per_sound_quote_usd": 0.207215,
+   "seed_pmids": 5,
+   "seed_papers_read": 4,
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
   },
   {
    "link": "chronicHemolysis__pulmonaryArterialHypertension",
@@ -467,14 +484,12 @@
    "cost_per_sound_quote_usd": 0.0
   }
  ],
- "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.0,
- "links_not_run": 31,
+ "cost_searcher_usd": 3.323167,
+ "cost_checker_usd": 0.048817,
+ "links_not_run": 27,
  "links_waiting": 0,
- "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-43d95f56-fd9590ddb232cf38/4a849d97-fff2-445d-82d5-3ca99eaf9f99/scratchpad/scd-p1.json",
- "sound_quotes": 97,
- "cost_total_usd": 0.0,
+ "sound_quotes": 106,
+ "cost_total_usd": 3.371984,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
