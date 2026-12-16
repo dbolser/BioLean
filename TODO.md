@@ -48,6 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.8s done as PR 191 (RA genes 36 to 41 of 72; lowest back to symptoms 52.8); landing agent auditing contested joins and merging.
 - G2.18d batch 3 done as PR 190 (cells 246 to 252 of 576, G2 43.8); landing agent merging it.
+- G3.12m sickle cell symptoms toward 90 percent (6 no-quote links, jaundice meaning, place and seed the rest): Opus (personal), started 2026-12-16.
 - G2.18c marker round for the 5 broad cells without a marker: Opus (personal), started 2026-12-16.
 
 ## Ready
