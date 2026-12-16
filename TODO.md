@@ -1132,7 +1132,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-16 pull request PRNUM (G3.15q Fabry symptom search, Opus 5.5): **Fabry disease's lowest share 25.4 to 28.4
+- 2026-12-16 pull request 198 (G3.15q Fabry symptom search, Opus 5.5): **Fabry disease's lowest share 25.4 to 28.4
   percent (symptoms 17 to 19 of 67).** Nephropathy and autonomic dysfunction join. 25 short links searched at 24 papers
   each (Opus queries and extraction, Haiku check, Opus recheck of all 30 quotes): Haiku 2 sound, Opus 7, the lead's D5
   read kept 2 and turned down 4 new (end-stage renal disease, kidney injury, sphingolipid metabolism, neuropathic pain:
