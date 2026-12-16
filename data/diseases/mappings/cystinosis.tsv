@@ -1,0 +1,2 @@
+checklist	item_id	item_label	lean_entity	lean_curie	note
+symptoms	HP:0000819	Diabetes mellitus	p_abnormalityOfEndocrinePancreasPhysiology		G3.15x; DisMech names this symptom HP:0012093 (Abnormality of endocrine pancreas physiology), not on the checklist; both sound quotes name diabetes: "Diabetes mellitus (DM) is a prominent complication of cystinosis ... This results from progressive cystine accumulation in beta cells of the pancreas" (PMID 40369127)

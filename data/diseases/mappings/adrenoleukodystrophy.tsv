@@ -1,0 +1,2 @@
+checklist	item_id	item_label	lean_entity	lean_curie	note
+symptoms	HP:0007199	Progressive spastic paraparesis	p_progressiveSpasticParaplegiaAMN		G3.15x; DisMech names this symptom HP:0007020 (Progressive spastic paraplegia), but its one sound quote says paraparesis: "a progressive ataxic gait and spastic paraparesis ... reflect the degeneration of long spinal cord axons" (PMID 30050403). HPO: paraparesis is partial loss of lower-limb movement, paraplegia complete loss. Not mapped to HP:0001258 (Spastic paraplegia): no quote says complete loss
