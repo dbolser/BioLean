@@ -4598,6 +4598,76 @@ Rerun (cached, so free):
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.8f"
 
+## G3.8s: rheumatoid arthritis, the 10 genes with a moderate or one-lab mechanism
+
+**Genes 36 to 41 of 72 (50.0 to 56.9 percent). RA's lowest share moves from 50.0 percent (genes) to 52.8 percent
+(symptoms, 19 of 36); genes, treatments (26 of 33) and steps (13 of 16) are unchanged otherwise.**
+
+G3.8r's ceiling list named 10 checklist genes with a moderate or one-lab RA mechanism and no curated GO row on a step.
+Each was placed by hand on the step its protein is reported to act on, one decision row in `gene_link_decisions.tsv`
+(entities in `JoinEntities.lean`), sign on the gene's normal product (G3.8's convention):
+
+| gene | step | sign | mechanism placed on |
+|---|---|---|---|
+| TAGAP | 1 Autoimmune Response | raises | a T-cell RhoGAP reported to drive Th17 differentiation |
+| UBASH3A | 1 Autoimmune Response | lowers | STS-2 damps TCR signalling; loss gives autoimmunity |
+| CD226 | 1 Autoimmune Response | raises | DNAM-1 costimulates T and NK cells |
+| BLK | 11 B Cell and Plasma Cell Responses | raises | B-cell-receptor Src kinase |
+| PLCL2 | 11 B Cell and Plasma Cell Responses | lowers | damps B-cell-receptor signalling |
+| TNFSF15 | 2 Inflammatory Cytokine Production | raises | TL1A raises Th1/Th17 cytokine output |
+| CCL21 | 2 Inflammatory Cytokine Production | raises | CCR7 ligand; T-cell homing, ectopic lymphoid tissue |
+| NCF2 | 10 Neutrophil Extracellular Trap Formation | raises | p67phox of the NADPH oxidase NETs need (kept to NET formation; contested for RA elsewhere) |
+| LBH | 6 Synovial Hyperplasia | lowers | restrains FLS cell cycle; knockdown raises proliferation |
+| CLNK | 15 Synovial Cellular Heterogeneity | raises | SLP-76-family immunoreceptor adaptor; no RA step fits well |
+
+**Search (2026-12-16), claude-CLI route (the login works again):** the Opus searcher wrote the queries and the Opus
+extractor read up to 48 papers a link; a Haiku checker marked every quote, then an Opus recheck (`check
+--checker-model opus`) re-marked all 47 matched quotes. The lead read every Opus-sound supporting quote against the
+link's meaning before counting it. Europe PMC was mid-outage (503s) through the run, so some papers fell back to their
+abstract. The Opus recheck kept 38 of 47 sound and is the count below (Haiku had called 35 sound across the ten).
+
+| gene | step | papers | sound-support papers (Opus) | against | joins |
+|---|---|---:|---:|---:|---|
+| **TNFSF15** | 2 | 38 | 11 | 0 | yes; TL1A raises IFN-γ/IL-17/GM-CSF output across IBD, EAE, asthma, GvHD and RA (RA-specific: 40507829) |
+| **UBASH3A** | 1 | 44 | 4 | 0 | yes; Sts-2 loss worsens EAE, CIA and colitis (40707988, 41091129, 37240179, 39679790) |
+| **TAGAP** | 1 | 36 | 2 | 2 | yes, contested; 2 for Th17/EAE and RA (28462950, 39998561) vs 2 gut papers where TAGAP *restrains* Th17 (36704549, 41058702) |
+| **PLCL2** | 11 | 39 | 2 | 0 | yes; PLCL2-null B cells are hyper-proliferative (35126281, 15747061) |
+| **LBH** | 6 | 48 | 2 | 0 | yes; both quotes (42178582, 32849810) name LBH lowering FLS proliferation, both citing the one Ekwall primary |
+| BLK | 11 | 48 | 1 | 2 | no; 1 supporting paper (42336993) says BLK drives BCR activation, but 2 papers say Blk-knockout mice make *more* B-1a cells and anti-dsDNA (42183278, 34638804), the opposite sign |
+| CD226 | 1 | 37 | 1 | 0 | no; 1 paper (39945256, EAE) |
+| CCL21 | 2 | 39 | 1 | 0 | no; 1 RA paper (42840471: CCL21 raises macrophage IL-6/IL-23) |
+| NCF2 | 10 | 48 | 1 | 0 | no; 2 sound quotes but both from one paper (40696520, NCF2 knockdown lowers NETs), so 1 distinct paper |
+| CLNK | 15 | 48 | 0 | 0 | no; its one quote is a bare "positive regulator of immune response signalling", no step named causally |
+
+**Joined (5): TAGAP, UBASH3A, PLCL2, TNFSF15, LBH** — about half, as G3.8r expected. All 5 are in the covered list.
+
+**Cautions (no person has checked the marks).** TAGAP joins at the bar but is genuinely contested: the two supporting
+papers (a Stanford EAE study and an RA review) say TAGAP promotes Th17, while two gut studies say TAGAP deficiency
+*increases* Th17 and worsens colitis — a one-lab split, counted because 2 sound supporting papers meet the bar.
+LBH's two quotes are both review/secondary sentences tracing to the single Ekwall FLS study (the PADI2 caution of
+G3.8r); PLCL2's two likewise rest on one lab's knockout plus a review of it. BLK did not join only because its one
+pro-activation paper is outweighed by two Blk-knockout autoimmunity papers of the opposite sign; a person may want to
+decide whether BLK's step or sign is right (its lupus-like knockout phenotype suggests BLK may *lower*, not raise, B-cell
+autoreactivity). The meanings allow any cell type or autoimmune disease, as G3.8r's did.
+
+**Ceiling.** 41 joined. The 5 short here (BLK, CD226, CCL21, NCF2, CLNK) and CCR6, IL13, MACIR (searched and short,
+G3.8t) leave the realised ceiling near 41 of 72; the other 23 genes have no known mechanism on an RA step (G3.8r), so
+RA still cannot reach 90 percent on genes under D12's Open Targets list at 0.7.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    R=BioLean/Lib/Diseases/RheumatoidArthritis
+    IDS=G-TAGAP,G-UBASH3A,G-CD226,G-BLK,G-PLCL2,G-TNFSF15,G-CCL21,G-NCF2,G-LBH,G-CLNK
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/rejected.tsv --lean $R/JoinStatements.lean --max-papers 48 --ids $IDS --link-workers 3
+    awk -F'\t' 'NR==1 || $2 ~ /^G-(TAGAP|UBASH3A|CD226|BLK|PLCL2|TNFSF15|CCL21|NCF2|LBH|CLNK)$/' $D/marks.tsv > QUOTES
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes QUOTES --ids $IDS \
+        --out $D-opus-g3.8s --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.8s \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.8f"; scripts/dev/lake.sh build the Chains module; g3.py
+
 ## G3.12h: sickle cell disease and hemophilia A, genes and treatments
 
 **Both lowest shares leave 0 percent. Sickle cell disease: genes 0 to 1 of 1, treatments 0 to 7 of 7; lowest 0 to
@@ -4720,10 +4790,10 @@ Rerun (cached, so free):
 
 ## G3.12m: sickle cell disease, the last symptoms
 
-**Sickle cell symptoms 11 to 26 of 28 (39.3 to 92.9 percent). Genes 1 of 1, treatments 7 of 7 and steps 7 of 7 were
-already full, so sickle cell is the second small disease to count for G3 (G3 small: 1 to 2 of 100).** One of the 15
-joins is contested (iron deficiency anemia, below); without it sickle cell sits at 25 of 28, 89.3 percent, just under
-the bar.
+**Sickle cell symptoms 11 to 24 of 28 (39.3 to 85.7 percent). Genes 1 of 1, treatments 7 of 7 and steps 7 of 7 were
+already full, so symptoms set the lowest share and sickle cell does not count for G3 yet (G3 small stays 1 of 100).**
+The search reached 26 of 28 (92.9 percent); the landing audit (below) turned down the only quote on chest pain and on
+iron deficiency anaemia.
 
 **Three parts.** (1) The 6 DisMech links G3.12f left with no quote: chest pain, priapism, chronic hemolytic anemia,
 reticulocytosis, jaundice and erythrocyte dehydration to chronic hemolysis (avascular necrosis was already joined, PR
@@ -4751,7 +4821,7 @@ nothing. Model calls cost about $14.
 | link | papers read | quotes | Opus sound | kept papers |
 |---|---|---|---|---|
 | jaundice | 4 (seeds settled it) | 5 | 1 | 1 (20301551) |
-| chest pain | 51 | 6 | 2 | 1 (38738097, a case report) |
+| chest pain | 51 | 6 | 2 | 0 (38738097, a case report, turned down at landing) |
 | priapism (not on the 28) | 39 | 8 | 2 | 2 |
 | chronic hemolytic anemia | 4 (seeds) | 4 | 1 | 1 (20301551) |
 | reticulocytosis | 51 | 11 | 4 | 4 |
@@ -4762,7 +4832,7 @@ nothing. Model calls cost about $14.
 | stroke | 6 (seeds) | 3 | 1 | 1 |
 | cardiomegaly (from chronic hemolytic anemia) | 25 | 2 | 2 | 1 |
 | hemolytic anemia | 10 (seeds) | 2 | 2 | 2 |
-| iron deficiency anemia | 32 | 3 | 1 for, 2 against | 1 for, 1 against |
+| iron deficiency anemia | 32 | 3 | 1 for, 2 against | 0 for (41658679 turned down at landing), 1 against |
 | increased total leukocyte count, from chronic hemolysis | 33 | 1 | 0 | 0 |
 | increased total leukocyte count, from abnormality of the spleen | 33 | 4 | 1 | 1 (39415287) |
 | abdominal pain | 29 | 3 | 0 | 0 |
@@ -4779,9 +4849,9 @@ nothing. Model calls cost about $14.
 - **Opus read every quote, not only Haiku's sound ones, and that joined 2 symptoms Haiku alone would have missed:**
   chest pain (the case report) and increased total leukocyte count (splenectomy), where Haiku had marked nothing sound.
   It also found further sound quotes on hematuria (2), hypertension, priapism and recurrent bacterial infections. With
-  Haiku alone sickle cell would sit at 24 of 28. Haiku called 2 quotes sound that Opus turned down (reticulocytosis as a
+  Haiku alone sickle cell would have sat at 24 of 28 before the landing audit (23 after). Haiku called 2 quotes sound that Opus turned down (reticulocytosis as a
   marker of haemolysis, the reverse direction; a drug lowering dense cells and haemolysis side by side).
-- **Iron deficiency anemia is contested.** For: a PNH case ("recurrent iron-deficiency anemia likely reflected chronic
+- **Iron deficiency anemia was contested (as the search left it; the landing audit below turned the PNH quote down).** For: a PNH case ("recurrent iron-deficiency anemia likely reflected chronic
   hemoglobin and iron loss through hemoglobinuria", 41658679), which names haemoglobinuria, the urinary product of
   intravascular haemolysis, not haemolysis itself. Against: a 2025 review on sickle cell disease (40047486) that
   credits chronic haemolysis, and the iron it frees, with *protecting* against iron deficiency anemia. G3 counts the
@@ -4791,10 +4861,23 @@ nothing. Model calls cost about $14.
   (20301551, "Chronic hemolysis can result in varying degrees of anemia, jaundice, ..."); hemolytic anemia and chronic
   hemolytic anemia accept "anaemia" when the quote says haemolysis causes it (a haemolytic anaemia by definition).
   Cardiomegaly's quote is about chronic anaemia in hereditary spherocytosis; leukocytosis's is about splenectomy in
-  general; both are allowed by their meanings ("in sickle cell disease or in general"). Chest pain rests on a case
+  general; both are allowed by their meanings ("in sickle cell disease or in general"). Chest pain rested on a case
   report's "presumed to be secondary to an acute vaso-occlusive crisis". Increased red cell sickling tendency is the
   checklist's name for what step 2 (red blood cell sickling) is; its link restates step 1 to step 2. No person has
   checked the marks.
+- **Landing audit (PR 195) turned down 2 single-paper joins** (`rejected.tsv`, `symptoms-rejected.tsv`).
+  *Iron deficiency anaemia:* the one quote is about a PNH patient ("likely reflected chronic hemoglobin and iron loss
+  through hemoglobinuria", 41658679). The link's meaning is set in sickle cell disease and, unlike cardiomegaly's and
+  leukocytosis's, does not add "or in general"; the quote is hedged; and the only sickle cell paper, a systematic
+  review (40047486), says chronic haemolysis protects against iron deficiency anaemia in sickle cell disease. This
+  rests on the meaning as written, not on G3.15s (whether a sentence about another disease may join), which stays
+  open for Dan. *Chest pain:* the one quote is a case report on calvarial infarcts whose team "presumed" the chest pain
+  was "secondary to an acute vaso-occlusive crisis" (38738097). A working assumption about one patient is weaker than
+  the hedged general mechanisms G3.13f and G3.16e kept, and it names no site, while the meaning asks for vaso-occlusion
+  or infarction of the lung, ribs or sternum (the lead had already turned down 29279787 for the site without chest
+  pain). *Kept after reading:* jaundice and chronic haemolytic anaemia rest on one GeneReviews sentence (20301551,
+  "Chronic hemolysis can result in varying degrees of anemia, jaundice, ..."), which names each symptom itself and
+  gives haemolysis as the cause in sickle cell disease.
 - **Not joined (2): abdominal pain and target cells.** Abdominal pain's papers list it among vaso-occlusive pains or
   in a hepatic crisis case, never as caused by abdominal vaso-occlusion in so many words (29 papers). Target cells'
   one quote uses them to diagnose hyposplenism (30 papers). The chronic hemolysis to leukocytosis link found nothing
@@ -4803,7 +4886,7 @@ nothing. Model calls cost about $14.
   papers failed with "Argument list too long" (Linux caps one argument at 128 KiB). `biolean/model_calls.claude_cli`
   now sends it on stdin; cached answers are unchanged (the key is the prompt, not the command).
 
-**Ceiling.** 28 of 28 if abdominal pain and target cells join. Next: abdominal pain needs a quote such as "mesenteric
+**Ceiling.** 28 of 28 if abdominal pain, target cells, chest pain and iron deficiency anaemia join (G3.12n). Next: abdominal pain needs a quote such as "mesenteric
 vaso-occlusion causes abdominal pain" (seed reviews of the abdominal crisis, `ABSTRACT:"abdominal crisis" AND sickle`);
 target cells need a hyposplenism or HbSC paper that gives their cause. Either at `--max-papers 48 --keep-earlier`.
 

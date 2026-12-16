@@ -87,7 +87,7 @@ def test_real_repo_g3_baseline() -> None:
     assert report.large_total == 10
     assert report.small_total == 100
     assert report.large_at_90 == 0
-    assert report.small_at_90 == 2  # atypical HUS (G3.12k), sickle cell disease (G3.12m)
+    assert report.small_at_90 == 1  # atypical HUS (G3.12k); sickle cell 24 of 28 symptoms (85.7, G3.12m audit)
 
     by_slug = {d.slug: d for d in report.large_diseases}
     pd = by_slug["parkinsons"]
@@ -187,26 +187,29 @@ def test_real_repo_g3_baseline() -> None:
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
-    assert ra.lowest_share == 36 / 72  # genes since G3.10h; symptoms 17 / 36 before, 13 / 36 before G3.10e
+    assert ra.lowest_share == 19 / 36  # symptoms since G3.8s (genes 36->41 of 72); genes 36/72 before, since G3.10h
     in_model = {
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
         "symptoms": (19, 36),  # 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
-        "genes": (36, 72),  # 25 before G3.8r
+        "genes": (41, 72),  # 36 before G3.8s (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 25 before G3.8r
         "treatments": (26, 33),  # D6: 22 drugs resting on a DailyMed label alone off, 7 of them joined
         "steps": (13, 16),
     }
     assert ra.checklists["symptoms"].unfiltered_total == 50
-    assert in_model == {"symptoms": 32, "genes": 39, "treatments": 33, "steps": 16}
+    assert in_model == {"symptoms": 32, "genes": 49, "treatments": 33, "steps": 16}  # genes 39 before G3.8s placed 10
     assert ra.readouts is not None
     # 16 symptom statements (5 G3.10b, 11 more G3.10d), 46 gene or treatment statements (G3.8c), 10 step statements
     # (G3.10c, all at the bar), 2 symptom statements (G3.10f), plus G3.8d and G3.8f gene/treatment statements (99 in all),
     # plus G3.8r's 9 hand-placed genes (108), plus G3.10e's 6 Felty infections with a sound quote (114), plus G3.10h's
     # 3 second-step symptom statements (117).
     # Skeleton's `UnsignedLink.statement` is a function, not a link.
-    assert ra.readouts.statement_count == 117  # 114 before G3.10h, 108 before G3.10e; 99 before G3.8r
-    assert ra.readouts.qualifying_link_count == 100  # 98 before G3.10h, 94 before G3.10e; 82 before G3.8r
+    # G3.8s adds 9 gene statements with a sound quote (BLK, CCL21, CD226, NCF2, TAGAP, UBASH3A, PLCL2, TNFSF15, LBH;
+    # CLNK's one quote is not sound, so no statement), so statement_count 117 -> 126 and qualifying links 100 -> 105
+    # (5 of the 10 new links meet the 2-quote bar).
+    assert ra.readouts.statement_count == 126  # 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
+    assert ra.readouts.qualifying_link_count == 105  # 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
@@ -225,7 +228,7 @@ def test_real_repo_g3_baseline() -> None:
 
     rendered = format_report(report)
     assert "no checklist" in rendered
-    assert "G3 headline: 0/10 large diseases at >= 90%, 2/100 small diseases at >= 90%" in rendered
+    assert "G3 headline: 0/10 large diseases at >= 90%, 1/100 small diseases at >= 90%" in rendered
 
 
 def _write_synthetic_repo(

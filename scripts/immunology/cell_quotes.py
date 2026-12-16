@@ -72,7 +72,9 @@ they run as the first round, into data/evidence/immune_cells-markers, and `pin` 
       --checker-model opus --pending P
 G2.18c pinned candidate markers for broad groupings (T cell, lymphocyte, PBMC) in the same file; their search runs
 into data/evidence/immune_cells-markers-g2.18c (`--ids` those cells' links, `sound --round g2.18c`), so it and another
-batch's run into immune_cells-markers never edit one marks file.
+batch's run into immune_cells-markers never edit one marks file. Its round 2 adds a second candidate for the 5 cells
+the first left without a sound quote and reruns them at `--max-papers 48` into immune_cells-markers-g2.18c2
+(`sound --round g2.18c2`).
 G2.18d pins both a candidate marker and a candidate function for tissue cells with a definition paper but neither
 (group C), in a block of each file; their runs go into immune_cells-markers-g2.18d and immune_cells-functions-g2.18d
 (`--ids` the batch's links, `sound --round g2.18d-markers` and `g2.18d-functions`).
@@ -80,10 +82,13 @@ G2.18b batch 2 pins 20 more marker-only cells (group B) in its own block of the 
 immune_cells-markers-g2.18b2 (`--ids` the block's links, `sound --round g2.18b2`).
 G2.18d batch 2 pins 17 more group-C cells in a block of each file; their runs go into immune_cells-markers-g2.18d2 and
 immune_cells-functions-g2.18d2 (`--ids` the batch's links, `sound --round g2.18d2-markers` and `g2.18d2-functions`).
-`block-reviews` rereads batch 1's short cells: the candidate statements of the `# G2.18d batch 1` blocks that no other
-round confirmed, unseeded and limited to reviews, into immune_cells-g2.18d-reviews (`--max-papers 48 --per-query 12`,
-`sound --round g2.18d-reviews`):
-  uv run python scripts/immunology/cell_quotes.py block-reviews  # write data/immunology/cell_g2.18d_review_links.json
+G2.18d batch 3 pins 7 of the 19 group-C cells left after batch 2 the same way, into immune_cells-markers-g2.18d3 and
+immune_cells-functions-g2.18d3 (`sound --round g2.18d3-markers` and `g2.18d3-functions`).
+`block-reviews --block B` rereads one batch's short cells: the candidate statements of the `# B` blocks that no other
+round confirmed, unseeded and limited to reviews. Batch 1 runs into immune_cells-g2.18d-reviews (`sound --round
+g2.18d-reviews`), batch N > 1 into immune_cells-g2.18dN-reviews (`--round g2.18dN-reviews`), each with its own links
+file (`--max-papers 48 --per-query 12`):
+  uv run python scripts/immunology/cell_quotes.py block-reviews --block "G2.18d batch 2"  # cell_g2.18d2_review_links.json
 
 Lineage of candidate-marker cells (task G2.18c). A cell with no marker was never in `links`, so one with no definition
 paper has no is_a statement either. `candidate-lineage` writes one for each cell of cell_marker_candidates.tsv with no
@@ -131,20 +136,23 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.16f': EVIDENCE / 'immune_cells-lineage',
           'g2.18a': EVIDENCE / 'immune_cells-markers',
           'g2.18c': EVIDENCE / 'immune_cells-markers-g2.18c',
+          'g2.18c2': EVIDENCE / 'immune_cells-markers-g2.18c2',
           'g2.18c-lineage': EVIDENCE / 'immune_cells-lineage-reviews',
           'g2.18d-markers': EVIDENCE / 'immune_cells-markers-g2.18d',
           'g2.18d-functions': EVIDENCE / 'immune_cells-functions-g2.18d',
           'g2.18b2': EVIDENCE / 'immune_cells-markers-g2.18b2',
           'g2.18d-reviews': EVIDENCE / 'immune_cells-g2.18d-reviews',
           'g2.18d2-markers': EVIDENCE / 'immune_cells-markers-g2.18d2',
-          'g2.18d2-functions': EVIDENCE / 'immune_cells-functions-g2.18d2'}  # Opus: the dir + '-opus'
+          'g2.18d2-functions': EVIDENCE / 'immune_cells-functions-g2.18d2',
+          'g2.18d2-reviews': EVIDENCE / 'immune_cells-g2.18d2-reviews',
+          'g2.18d3-markers': EVIDENCE / 'immune_cells-markers-g2.18d3',
+          'g2.18d3-functions': EVIDENCE / 'immune_cells-functions-g2.18d3'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
 CANDIDATE_REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_review_links.json'
 MARKER_CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_marker_candidate_links.json'  # G2.18a
 CANDIDATE_LINEAGE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_lineage_links.json'  # G2.18c
-BLOCK_REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_g2.18d_review_links.json'  # G2.18d: batch 1's short cells
-BLOCK_REVIEW = 'G2.18d batch 1'  # the block of both candidate files whose unconfirmed statements the round rereads
+REVIEW_BLOCKS = ('G2.18d batch 1', 'G2.18d batch 2')  # blocks of both candidate files whose short cells `block-reviews` rereads
 REVIEW_FILTER = 'PUB_TYPE:review'
 LINEAGE_SEEDS = ROOT / 'data' / 'immunology' / 'cell_lineage_seeds.tsv'  # G2.16f: (cell, pmid, sentence) by hand
 LINEAGE_LINKS = ROOT / 'data' / 'immunology' / 'cell_lineage_links.json'
@@ -424,28 +432,40 @@ def block_cells(path, block):
     return list(dict.fromkeys(out))
 
 
-def cmd_block_reviews(check):
-    """G2.18d: the candidate marker and function statements of BLOCK_REVIEW's cells that no other round confirmed,
-    unseeded, every query limited to reviews (G2.16d's round), into data/evidence/immune_cells-g2.18d-reviews."""
+def block_round(block):
+    """A block's reviews round and links file: 'G2.18d batch 1' -> g2.18d-reviews, cell_g2.18d_review_links.json;
+    batch N > 1 -> g2.18dN-reviews, cell_g2.18dN_review_links.json (each batch its own file, so no round overwrites
+    another's)."""
+    m = re.fullmatch(r'(G\d+\.\d+[a-z]*) batch (\d+)', block)
+    if not m: sys.exit(f'not a block name: {block!r} (want e.g. "G2.18d batch 2")')
+    slug = m[1].lower() + ('' if m[2] == '1' else m[2])
+    return f'{slug}-reviews', ROOT / 'data' / 'immunology' / f'cell_{slug}_review_links.json'
+
+
+def cmd_block_reviews(block, check):
+    """G2.18d: the candidate marker and function statements of `block`'s cells that no other round confirmed,
+    unseeded, every query limited to reviews (G2.16d's round), into the round's directory (block_round)."""
+    this, out_file = block_round(block)
+    if this not in ROUNDS: sys.exit(f'add round {this} to ROUNDS first')
     links = [k for f in (MARKER_CANDIDATE_LINKS, CANDIDATE_LINKS) for k in json.loads(f.read_text(encoding='utf-8'))['links']]
-    cells = set(block_cells(ic.MARKER_CANDIDATES, BLOCK_REVIEW)) | set(block_cells(CANDIDATES, BLOCK_REVIEW))
+    cells = set(block_cells(ic.MARKER_CANDIDATES, block)) | set(block_cells(CANDIDATES, block))
     every = [k for f in (LINKS, CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS, CANDIDATE_LINEAGE_LINKS) if f.exists()
              for k in json.loads(f.read_text(encoding='utf-8'))['links']]
     have = set()  # not this round's own confirmations, so the file does not change once it has run
     for rnd, d in ROUNDS.items():
-        if rnd != 'g2.18d-reviews' and (opus_dir(d) / 'marks.tsv').exists():
+        if rnd != this and (opus_dir(d) / 'marks.tsv').exists():
             have |= {(r['cell'], r['statement']) for r in confirmed(every, read_tsv(d / 'marks.tsv'),
                      read_tsv(opus_dir(d) / 'marks.tsv'), rejected_pairs()) if r['species'] in ic.QUOTE_SPECIES}
     out = [k | {'seed_pmids': []} for k in links if k['cell'] in cells and (k['cell'], k['effect']) not in have]
     text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'query_filter': REVIEW_FILTER, 'links': out},
                       indent=1, ensure_ascii=False) + '\n'
     if check:
-        if not BLOCK_REVIEW_LINKS.exists() or BLOCK_REVIEW_LINKS.read_text(encoding='utf-8') != text:
-            sys.exit(f'stale: {BLOCK_REVIEW_LINKS}; rerun `block-reviews`')
+        if not out_file.exists() or out_file.read_text(encoding='utf-8') != text:
+            sys.exit(f'stale: {out_file}; rerun `block-reviews --block "{block}"`')
     else:
-        BLOCK_REVIEW_LINKS.write_text(text, encoding='utf-8')
+        out_file.write_text(text, encoding='utf-8')
     by = collections.Counter(k['effect'] for k in out)
-    print(f'{len(out)} statements of {BLOCK_REVIEW} without a confirmed quote ({", ".join(f"{k} {v}" for k, v in sorted(by.items()))}), '
+    print(f'{len(out)} statements of {block} without a confirmed quote ({", ".join(f"{k} {v}" for k, v in sorted(by.items()))}), '
           f'{len({k["cell"] for k in out})} cells, reviews only')
 
 
@@ -541,13 +561,15 @@ def main():
                                     'candidate-lineage', 'block-reviews', 'sound', 'pin'])
     ap.add_argument('--check', action='store_true', help='links, reviews, candidates: fail if the committed links file is stale (offline)')
     ap.add_argument('--round', choices=list(ROUNDS), default='g2.16b', help='sound: which round\'s Haiku marks')
+    ap.add_argument('--block', choices=REVIEW_BLOCKS, default=REVIEW_BLOCKS[0],
+                    help='block-reviews: which block of the candidate files; its links file and round follow from it')
     a = ap.parse_args()
     {'links': lambda: cmd_links(a.check), 'reviews': lambda: cmd_reviews(a.check),
      'candidates': lambda: cmd_candidates(a.check), 'candidate-reviews': lambda: cmd_candidate_reviews(a.check),
      'marker-candidates': lambda: cmd_marker_candidates(a.check),
      'lineage': lambda: cmd_lineage(a.check),
      'candidate-lineage': lambda: cmd_candidate_lineage(a.check),
-     'block-reviews': lambda: cmd_block_reviews(a.check),
+     'block-reviews': lambda: cmd_block_reviews(a.block, a.check),
      'sound': lambda: cmd_sound(a.round), 'pin': cmd_pin}[a.cmd]()
 
 

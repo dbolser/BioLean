@@ -9,6 +9,8 @@ of stated links that ends at a symptom. -/
 namespace BioLean.Diseases.RheumatoidArthritis
 open Derivation
 
+def chain_gene_LBH_synovialHyperplasia_synovium_jointSwelling :=
+  viaPhenotype (lit gene_LBH_synovialHyperplasia) (lit synovium_jointSwelling)
 def chain_step_lactate_hyperplasia_synovium_jointSwelling :=
   viaPhenotype (lit step_lactate_hyperplasia) (lit synovium_jointSwelling)
 def chain_step_glycolysis_lactate_step_lactate_hyperplasia_synovium_jointSwelling :=
@@ -39,6 +41,10 @@ def chain_gene_RUNX1_cytokines_cytokines_arthritis :=
   viaProcess (lit gene_RUNX1_cytokines) (lit cytokines_arthritis)
 def chain_gene_REL_cytokines_cytokines_arthritis :=
   viaProcess (lit gene_REL_cytokines) (lit cytokines_arthritis)
+def chain_gene_TNFSF15_cytokineProduction_cytokines_arthritis :=
+  viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_arthritis)
+def chain_gene_CCL21_cytokineProduction_cytokines_arthritis :=
+  viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_arthritis)
 def chain_step_glycolysis_cytokines_cytokines_arthritis :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_arthritis)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_arthritis :=
@@ -51,6 +57,8 @@ def chain_step_hypoxia_glycolysis_step_glycolysis_lactate_step_lactate_destructi
   viaProcess (lit step_hypoxia_glycolysis) (viaPhenotype (lit step_glycolysis_lactate) (viaPhenotype (lit step_lactate_destruction) (lit destruction_jointDeformity)))
 def chain_step_hyperplasia_destruction_destruction_jointDeformity :=
   viaPhenotype (lit step_hyperplasia_destruction) (lit destruction_jointDeformity)
+def chain_gene_LBH_synovialHyperplasia_step_hyperplasia_destruction_destruction_jointDeformity :=
+  viaPhenotype (lit gene_LBH_synovialHyperplasia) (viaPhenotype (lit step_hyperplasia_destruction) (lit destruction_jointDeformity))
 def chain_step_lactate_hyperplasia_step_hyperplasia_destruction_destruction_jointDeformity :=
   viaPhenotype (lit step_lactate_hyperplasia) (viaPhenotype (lit step_hyperplasia_destruction) (lit destruction_jointDeformity))
 def chain_step_glycolysis_lactate_step_lactate_hyperplasia_step_hyperplasia_destruction_destruction_jointDeformity :=
@@ -85,6 +93,10 @@ def chain_gene_RUNX1_cytokines_cytokines_anemia :=
   viaProcess (lit gene_RUNX1_cytokines) (lit cytokines_anemia)
 def chain_gene_REL_cytokines_cytokines_anemia :=
   viaProcess (lit gene_REL_cytokines) (lit cytokines_anemia)
+def chain_gene_TNFSF15_cytokineProduction_cytokines_anemia :=
+  viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_anemia)
+def chain_gene_CCL21_cytokineProduction_cytokines_anemia :=
+  viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_anemia)
 def chain_step_glycolysis_cytokines_cytokines_anemia :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_anemia)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_anemia :=
@@ -93,6 +105,10 @@ def chain_gene_IRF4_bCells_bCells_vasculitis :=
   viaPhenotype (lit gene_IRF4_bCells) (lit bCells_vasculitis)
 def chain_gene_ETS1_bCells_bCells_vasculitis :=
   viaPhenotype (lit gene_ETS1_bCells) (lit bCells_vasculitis)
+def chain_gene_BLK_bCellResponses_bCells_vasculitis :=
+  viaPhenotype (lit gene_BLK_bCellResponses) (lit bCells_vasculitis)
+def chain_gene_PLCL2_bCellResponses_bCells_vasculitis :=
+  viaPhenotype (lit gene_PLCL2_bCellResponses) (lit bCells_vasculitis)
 def chain_step_periodontal_bCells_bCells_vasculitis :=
   viaPhenotype (lit step_periodontal_bCells) (lit bCells_vasculitis)
 def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_vasculitis :=
@@ -137,12 +153,18 @@ def chain_gene_RUNX1_cytokines_cytokines_crp :=
   viaProcess (lit gene_RUNX1_cytokines) (lit cytokines_crp)
 def chain_gene_REL_cytokines_cytokines_crp :=
   viaProcess (lit gene_REL_cytokines) (lit cytokines_crp)
+def chain_gene_TNFSF15_cytokineProduction_cytokines_crp :=
+  viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_crp)
+def chain_gene_CCL21_cytokineProduction_cytokines_crp :=
+  viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_crp)
 def chain_step_glycolysis_cytokines_cytokines_crp :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_crp)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_crp :=
   viaProcess (lit step_hypoxia_glycolysis) (viaProcess (lit step_glycolysis_cytokines) (lit cytokines_crp))
 def chain_gene_PADI4_nets_nets_acpa :=
   viaPhenotype (lit gene_PADI4_nets) (lit nets_acpa)
+def chain_gene_NCF2_netFormation_nets_acpa :=
+  viaPhenotype (lit gene_NCF2_netFormation) (lit nets_acpa)
 def chain_step_periodontal_nets_nets_acpa :=
   viaPhenotype (lit step_periodontal_nets) (lit nets_acpa)
 def chain_step_mucosa_periodontal_step_periodontal_nets_nets_acpa :=
@@ -153,6 +175,10 @@ def chain_gene_IRF4_bCells_bCells_rf :=
   viaPhenotype (lit gene_IRF4_bCells) (lit bCells_rf)
 def chain_gene_ETS1_bCells_bCells_rf :=
   viaPhenotype (lit gene_ETS1_bCells) (lit bCells_rf)
+def chain_gene_BLK_bCellResponses_bCells_rf :=
+  viaPhenotype (lit gene_BLK_bCellResponses) (lit bCells_rf)
+def chain_gene_PLCL2_bCellResponses_bCells_rf :=
+  viaPhenotype (lit gene_PLCL2_bCellResponses) (lit bCells_rf)
 def chain_step_periodontal_bCells_bCells_rf :=
   viaPhenotype (lit step_periodontal_bCells) (lit bCells_rf)
 def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_rf :=
@@ -183,6 +209,10 @@ def chain_gene_RUNX1_cytokines_cytokines_jointStiffness :=
   viaProcess (lit gene_RUNX1_cytokines) (lit cytokines_jointStiffness)
 def chain_gene_REL_cytokines_cytokines_jointStiffness :=
   viaProcess (lit gene_REL_cytokines) (lit cytokines_jointStiffness)
+def chain_gene_TNFSF15_cytokineProduction_cytokines_jointStiffness :=
+  viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_jointStiffness)
+def chain_gene_CCL21_cytokineProduction_cytokines_jointStiffness :=
+  viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_jointStiffness)
 def chain_step_glycolysis_cytokines_cytokines_jointStiffness :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_jointStiffness)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_jointStiffness :=
@@ -211,6 +241,10 @@ def chain_gene_RUNX1_cytokines_cytokines_weightLoss :=
   viaProcess (lit gene_RUNX1_cytokines) (lit cytokines_weightLoss)
 def chain_gene_REL_cytokines_cytokines_weightLoss :=
   viaProcess (lit gene_REL_cytokines) (lit cytokines_weightLoss)
+def chain_gene_TNFSF15_cytokineProduction_cytokines_weightLoss :=
+  viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_weightLoss)
+def chain_gene_CCL21_cytokineProduction_cytokines_weightLoss :=
+  viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_weightLoss)
 def chain_step_glycolysis_cytokines_cytokines_weightLoss :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_weightLoss)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_weightLoss :=
@@ -239,6 +273,10 @@ def chain_gene_RUNX1_cytokines_cytokines_fever :=
   viaProcess (lit gene_RUNX1_cytokines) (lit cytokines_fever)
 def chain_gene_REL_cytokines_cytokines_fever :=
   viaProcess (lit gene_REL_cytokines) (lit cytokines_fever)
+def chain_gene_TNFSF15_cytokineProduction_cytokines_fever :=
+  viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_fever)
+def chain_gene_CCL21_cytokineProduction_cytokines_fever :=
+  viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_fever)
 def chain_step_glycolysis_cytokines_cytokines_fever :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_fever)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_fever :=
@@ -267,6 +305,10 @@ def chain_gene_RUNX1_cytokines_cytokines_esr :=
   viaProcess (lit gene_RUNX1_cytokines) (lit cytokines_esr)
 def chain_gene_REL_cytokines_cytokines_esr :=
   viaProcess (lit gene_REL_cytokines) (lit cytokines_esr)
+def chain_gene_TNFSF15_cytokineProduction_cytokines_esr :=
+  viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_esr)
+def chain_gene_CCL21_cytokineProduction_cytokines_esr :=
+  viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_esr)
 def chain_step_glycolysis_cytokines_cytokines_esr :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_esr)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_esr :=
@@ -293,6 +335,14 @@ def chain_gene_IL2RA_autoimmuneResponse_autoimmune_synovitis :=
   viaPhenotype (lit gene_IL2RA_autoimmuneResponse) (lit autoimmune_synovitis)
 def chain_gene_BCL2L11_autoimmuneResponse_autoimmune_synovitis :=
   viaPhenotype (lit gene_BCL2L11_autoimmuneResponse) (lit autoimmune_synovitis)
+def chain_gene_TAGAP_autoimmuneResponse_autoimmune_synovitis :=
+  viaPhenotype (lit gene_TAGAP_autoimmuneResponse) (lit autoimmune_synovitis)
+def chain_gene_UBASH3A_autoimmuneResponse_autoimmune_synovitis :=
+  viaPhenotype (lit gene_UBASH3A_autoimmuneResponse) (lit autoimmune_synovitis)
+def chain_gene_CD226_autoimmuneResponse_autoimmune_synovitis :=
+  viaPhenotype (lit gene_CD226_autoimmuneResponse) (lit autoimmune_synovitis)
+def chain_gene_LBH_synovialHyperplasia_synovium_osteolysis :=
+  viaPhenotype (lit gene_LBH_synovialHyperplasia) (lit synovium_osteolysis)
 def chain_step_lactate_hyperplasia_synovium_osteolysis :=
   viaPhenotype (lit step_lactate_hyperplasia) (lit synovium_osteolysis)
 def chain_step_glycolysis_lactate_step_lactate_hyperplasia_synovium_osteolysis :=
@@ -307,6 +357,8 @@ def chain_step_hypoxia_glycolysis_step_glycolysis_lactate_step_lactate_destructi
   viaProcess (lit step_hypoxia_glycolysis) (viaPhenotype (lit step_glycolysis_lactate) (viaPhenotype (lit step_lactate_destruction) (lit destruction_limitedMobility)))
 def chain_step_hyperplasia_destruction_destruction_limitedMobility :=
   viaPhenotype (lit step_hyperplasia_destruction) (lit destruction_limitedMobility)
+def chain_gene_LBH_synovialHyperplasia_step_hyperplasia_destruction_destruction_limitedMobility :=
+  viaPhenotype (lit gene_LBH_synovialHyperplasia) (viaPhenotype (lit step_hyperplasia_destruction) (lit destruction_limitedMobility))
 def chain_step_lactate_hyperplasia_step_hyperplasia_destruction_destruction_limitedMobility :=
   viaPhenotype (lit step_lactate_hyperplasia) (viaPhenotype (lit step_hyperplasia_destruction) (lit destruction_limitedMobility))
 def chain_step_glycolysis_lactate_step_lactate_hyperplasia_step_hyperplasia_destruction_destruction_limitedMobility :=
@@ -321,6 +373,10 @@ def chain_gene_IRF4_bCells_bCells_nodule :=
   viaPhenotype (lit gene_IRF4_bCells) (lit bCells_nodule)
 def chain_gene_ETS1_bCells_bCells_nodule :=
   viaPhenotype (lit gene_ETS1_bCells) (lit bCells_nodule)
+def chain_gene_BLK_bCellResponses_bCells_nodule :=
+  viaPhenotype (lit gene_BLK_bCellResponses) (lit bCells_nodule)
+def chain_gene_PLCL2_bCellResponses_bCells_nodule :=
+  viaPhenotype (lit gene_PLCL2_bCellResponses) (lit bCells_nodule)
 def chain_step_periodontal_bCells_bCells_nodule :=
   viaPhenotype (lit step_periodontal_bCells) (lit bCells_nodule)
 def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_nodule :=
@@ -331,12 +387,18 @@ def chain_gene_IRF4_bCells_bCells_neutropenia :=
   viaPhenotype (lit gene_IRF4_bCells) (lit bCells_neutropenia)
 def chain_gene_ETS1_bCells_bCells_neutropenia :=
   viaPhenotype (lit gene_ETS1_bCells) (lit bCells_neutropenia)
+def chain_gene_BLK_bCellResponses_bCells_neutropenia :=
+  viaPhenotype (lit gene_BLK_bCellResponses) (lit bCells_neutropenia)
+def chain_gene_PLCL2_bCellResponses_bCells_neutropenia :=
+  viaPhenotype (lit gene_PLCL2_bCellResponses) (lit bCells_neutropenia)
 def chain_step_periodontal_bCells_bCells_neutropenia :=
   viaPhenotype (lit step_periodontal_bCells) (lit bCells_neutropenia)
 def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia :=
   viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_neutropenia))
 def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia :=
   viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_neutropenia)))
+def chain_gene_LBH_synovialHyperplasia_synovium_limitedMobility :=
+  viaPhenotype (lit gene_LBH_synovialHyperplasia) (lit synovium_limitedMobility)
 def chain_step_lactate_hyperplasia_synovium_limitedMobility :=
   viaPhenotype (lit step_lactate_hyperplasia) (lit synovium_limitedMobility)
 def chain_step_glycolysis_lactate_step_lactate_hyperplasia_synovium_limitedMobility :=
@@ -365,10 +427,20 @@ def chain_gene_IL2RA_autoimmuneResponse_autoimmune_nodule :=
   viaPhenotype (lit gene_IL2RA_autoimmuneResponse) (lit autoimmune_nodule)
 def chain_gene_BCL2L11_autoimmuneResponse_autoimmune_nodule :=
   viaPhenotype (lit gene_BCL2L11_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_TAGAP_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_TAGAP_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_UBASH3A_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_UBASH3A_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_CD226_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_CD226_autoimmuneResponse) (lit autoimmune_nodule)
 def chain_gene_IRF4_bCells_bCells_esr :=
   viaPhenotype (lit gene_IRF4_bCells) (lit bCells_esr)
 def chain_gene_ETS1_bCells_bCells_esr :=
   viaPhenotype (lit gene_ETS1_bCells) (lit bCells_esr)
+def chain_gene_BLK_bCellResponses_bCells_esr :=
+  viaPhenotype (lit gene_BLK_bCellResponses) (lit bCells_esr)
+def chain_gene_PLCL2_bCellResponses_bCells_esr :=
+  viaPhenotype (lit gene_PLCL2_bCellResponses) (lit bCells_esr)
 def chain_step_periodontal_bCells_bCells_esr :=
   viaPhenotype (lit step_periodontal_bCells) (lit bCells_esr)
 def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_esr :=
