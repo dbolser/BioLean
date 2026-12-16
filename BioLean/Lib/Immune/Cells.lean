@@ -31,17 +31,17 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 171 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 177 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
-Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 445 with a
-marker, 305 with a function, 269 with all three. The plan's G2 cells layer counts a cell when all
+Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 450 with a
+marker, 312 with a function, 275 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 391 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-243 of 576 (`with_all_paper`); without mouse evidence, 196. -/
+249 of 576 (`with_all_paper`); without mouse evidence, 200. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -1137,7 +1137,7 @@ def cell_CL_0000877 : Cell := Cell.mark hubmap_CL_0000877 <| Cell.cite [(1963158
   [capableOfP .subclass CL_0000877 GO_0043277]⟩
 
 /-- central nervous system macrophage -/
-def cell_CL_0000878 : Cell := Cell.cite [(16322748, 2005)] ⟨CL_0000878,
+def cell_CL_0000878 : Cell := Cell.quote quoted_CL_0000878 <| Cell.cite [(16322748, 2005)] ⟨CL_0000878,
   [isA .inferred CL_0000878 CL_0000864,
    isA .subclass CL_0000878 CL_0002319],
   [],
@@ -3201,7 +3201,7 @@ def cell_CL_0002411 : Cell := Cell.cite [(32979762, 2020), (35757696, 2022)] ⟨
   []⟩
 
 /-- Vgamma1.1-positive, Vdelta6.3-positive thymocyte -/
-def cell_CL_0002412 : Cell := Cell.cite [(32979762, 2020), (35757696, 2022)] ⟨CL_0002412,
+def cell_CL_0002412 : Cell := Cell.quote quoted_CL_0002412 <| Cell.cite [(32979762, 2020), (35757696, 2022)] ⟨CL_0002412,
   [isA .subclass CL_0002412 CL_0002405],
   [],
   []⟩
@@ -3808,7 +3808,7 @@ def cell_CL_0002677 : Cell := Cell.mark hubmap_CL_0002677 <| ⟨CL_0002677,
   []⟩
 
 /-- memory regulatory T cell -/
-def cell_CL_0002678 : Cell := Cell.cite [(21739668, 2011)] ⟨CL_0002678,
+def cell_CL_0002678 : Cell := Cell.quote quoted_CL_0002678 <| Cell.cite [(21739668, 2011)] ⟨CL_0002678,
   [isA .subclass CL_0002678 CL_0000792,
    isA .subclass CL_0002678 CL_0000897],
   [],
@@ -4258,7 +4258,7 @@ def cell_CL_4030029 : Cell := ⟨CL_4030029,
   []⟩
 
 /-- peripheral blood lymphocyte -/
-def cell_CL_4030030 : Cell := Cell.cite [(31092833, 2019)] ⟨CL_4030030,
+def cell_CL_4030030 : Cell := Cell.quote quoted_CL_4030030 <| Cell.cite [(31092833, 2019)] ⟨CL_4030030,
   [isA .subclass CL_4030030 CL_4030029],
   [],
   []⟩
@@ -4314,7 +4314,7 @@ def cell_CL_4033045 : Cell := Cell.quote quoted_CL_4033045 <| Cell.cite [(345167
   []⟩
 
 /-- uterine resident macrophage -/
-def cell_CL_4033064 : Cell := Cell.cite [(36113384, 2022)] ⟨CL_4033064,
+def cell_CL_4033064 : Cell := Cell.quote quoted_CL_4033064 <| Cell.cite [(36113384, 2022)] ⟨CL_4033064,
   [isA .subclass CL_4033064 CL_0000864],
   [],
   []⟩
@@ -4433,7 +4433,7 @@ def cell_CL_4042003 : Cell := Cell.quote quoted_CL_4042003 <| Cell.cite [(372327
   []⟩
 
 /-- choroid epiplexus macrophage -/
-def cell_CL_4042004 : Cell := Cell.cite [(31061494, 2019), (37232741, 2023)] ⟨CL_4042004,
+def cell_CL_4042004 : Cell := Cell.quote quoted_CL_4042004 <| Cell.cite [(31061494, 2019), (37232741, 2023)] ⟨CL_4042004,
   [isA .subclass CL_4042004 CL_0000880],
   [],
   []⟩
@@ -5165,13 +5165,13 @@ def cells : List Cell := [
 /-! The G2 cells share, pinned: the counts the script printed, checked by the kernel. -/
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
-theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 445 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 305 := by decide +kernel
+theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 450 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 312 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    269 := by decide +kernel
+    275 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 391 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 243 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 196 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 249 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 200 :=
   by decide +kernel
 
 end BioLean.Immune.CL

@@ -140,7 +140,7 @@ processes	GO:0002373	plasmacytoid dendritic cell cytokine production	0	0
 processes	GO:0002376	immune system process	16	2	
 processes	GO:0002377	immunoglobulin production	0	0	cells:quote cells:search gocam:gocam
 processes	GO:0002381	immunoglobulin production involved in immunoglobulin-mediated immune response	0	0	
-processes	GO:0002383	immune response in brain or nervous system	0	0	
+processes	GO:0002383	immune response in brain or nervous system	0	0	cells:quote
 processes	GO:0002384	hepatic immune response	2	2	
 processes	GO:0002385	mucosal immune response	0	0	cells:cl
 processes	GO:0002387	immune response in gut-associated lymphoid tissue	2	1	cells:cl
@@ -526,7 +526,7 @@ processes	GO:0046631	alpha-beta T cell activation	8	2	cells:logdef
 processes	GO:0046632	alpha-beta T cell differentiation	1	1	
 processes	GO:0046633	alpha-beta T cell proliferation	0	0	
 processes	GO:0046649	lymphocyte activation	1	1	cells:logdef
-processes	GO:0046651	lymphocyte proliferation	0	0	cells:cl
+processes	GO:0046651	lymphocyte proliferation	0	0	cells:cl cells:quote
 processes	GO:0046968	peptide antigen transport	3	3	
 processes	GO:0048002	antigen processing and presentation of peptide antigen	1	1	
 processes	GO:0048003	antigen processing and presentation of lipid antigen via MHC class Ib	0	0	
