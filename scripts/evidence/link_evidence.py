@@ -87,6 +87,7 @@ from biolean.model_calls import ModelCalls, Pending, Reply, claude_cli
 
 ROOT = Path(__file__).resolve().parents[2]
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 DEFAULT_CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "biolean" / "evidence"
 PROMPT_VERSION = "g3.5-v2"  # v2: stricter checker (both ends in the quote's own words)
 CACHE_VERSION = "g3.5-v1"  # part of every cache key; the prompts themselves are in the key too
@@ -242,17 +243,130 @@ def urllib_fetch(url: str, tries: int = 8, other_tries: int = 3, sleep: Callable
             others += 1
             if last or others >= other_tries:
                 raise
-        print(f"Europe PMC: no answer ({url[:80]}); retry {attempt + 1} in {wait:.0f} s", file=sys.stderr)
+        print(f"No answer ({url[:80]}); retry {attempt + 1} in {wait:.0f} s", file=sys.stderr)
         sleep(wait)
     raise AssertionError("unreachable: the last attempt returns or raises")
 
 
-class EuropePMC:
-    """The Europe PMC REST calls the search needs, cached."""
+def is_down(e: Exception) -> bool:
+    """A server error (5xx) that outlasted `urllib_fetch`'s retries: the server is down, not the record missing."""
+    return isinstance(e, urllib.error.HTTPError) and e.code >= 500
 
-    def __init__(self, cache: Cache, fetch: Fetch = urllib_fetch):
+
+_EPMC_FIELD = re.compile(r'\b([A-Z_]+):("[^"]*"|\([^()]*\)|[^\s()]+)')
+_PUBMED_TAG = {"TITLE": "ti", "ABSTRACT": "tiab", "TITLE_ABS": "tiab", "AUTH": "au", "MESH": "mh", "EXT_ID": "uid"}
+
+
+def pubmed_query(query: str) -> str:
+    """A Europe PMC query in PubMed's syntax. TITLE:x becomes x[ti], ABSTRACT:x x[tiab] (PubMed has no
+    abstract-only field), EXT_ID:n n[uid], PUB_TYPE:review review[pt], OPEN_ACCESS:y PMC's open-access filter.
+    A field PubMed lacks, or one on a bracketed group, loses its prefix and searches all fields."""
+    def one(m: re.Match[str]) -> str:
+        name, value = m.group(1), m.group(2)
+        if name == "PUB_TYPE":
+            return f"{value}[pt]"
+        if name == "OPEN_ACCESS":
+            return '"pubmed pmc open access"[filter]' if value.strip('"').lower() in ("y", "yes") else "ALL[sb]"
+        if name in _PUBMED_TAG and not value.startswith("("):
+            return f"{value}[{_PUBMED_TAG[name]}]"
+        return value
+    return _EPMC_FIELD.sub(one, query)
+
+
+class RateLimit:
+    """At most one call per `interval` seconds across all threads."""
+
+    def __init__(self, interval: float, sleep: Callable[[float], None] = time.sleep,
+                 clock: Callable[[], float] = time.monotonic):  # fmt: skip
+        self.interval, self.sleep, self.clock = interval, sleep, clock
+        self.lock, self.next = threading.Lock(), 0.0
+
+    def wait(self) -> None:
+        with self.lock:
+            now = self.clock()
+            if now < self.next:
+                self.sleep(self.next - now)
+                now = self.next
+            self.next = now + self.interval
+
+
+class PubMed:
+    """NCBI E-utilities (esearch, then efetch of titles and abstracts), giving records in Europe PMC's `core`
+    shape plus `"source": "pubmed"`. NCBI allows 3 requests a second without a key, 10 with one
+    (`NCBI_API_KEY` in the environment). The tool name is generic and no email is sent."""
+
+    TOOL = "biolean-evidence"
+
+    def __init__(self, fetch: Fetch = urllib_fetch, api_key: str | None = None, limit: RateLimit | None = None):
+        self.fetch = fetch
+        self.api_key = api_key if api_key is not None else os.environ.get("NCBI_API_KEY", "")
+        self.limit = limit or RateLimit(0.11 if self.api_key else 0.34)
+
+    def url(self, tool: str, **params: Any) -> str:
+        params["tool"] = self.TOOL
+        if self.api_key:
+            params["api_key"] = self.api_key
+        return f"{EUTILS}/{tool}.fcgi?" + urllib.parse.urlencode(params)
+
+    def get(self, url: str) -> str | None:
+        self.limit.wait()
+        return self.fetch(url)
+
+    def search(self, query: str, n: int) -> tuple[list[dict[str, Any]], list[str]]:
+        """The first `n` PubMed hits with an abstract, in PubMed's relevance order, and the URLs asked.
+        PubMed has no most-cited order, so Europe PMC's "CITED desc" also gets relevance order."""
+        term = f"({pubmed_query(query)}) AND hasabstract"
+        s_url = self.url("esearch", db="pubmed", term=term, retmax=n, sort="relevance", retmode="json")
+        body = self.get(s_url)
+        ids = json.loads(body)["esearchresult"].get("idlist", []) if body else []
+        if not ids:
+            return [], [s_url]
+        f_url = self.url("efetch", db="pubmed", id=",".join(ids), retmode="xml")
+        body = self.get(f_url)
+        recs = {r["pmid"]: r for r in pubmed_records(body)} if body else {}
+        return [recs[i] for i in ids if i in recs], [s_url, f_url]
+
+    def full_text(self, pmcid: str) -> str | None:
+        """PMC's full-text XML (JATS, as Europe PMC's). Articles PMC may not redistribute come without a body."""
+        return self.get(self.url("efetch", db="pmc", id=pmcid.removeprefix("PMC"), retmode="xml"))
+
+
+def pubmed_records(xml: str) -> list[dict[str, Any]]:
+    """PubMed efetch XML as Europe PMC `core` records: pmid, pmcid, pubYear, title, abstractText, isOpenAccess
+    ("Y" when PMC holds the paper: PMC's XML then has a body, or not, and an empty body reads as no full text)."""
+    out = []
+    for art in ET.fromstring(xml).iter("PubmedArticle"):
+        text = lambda el: " ".join("".join(el.itertext()).split()) if el is not None else ""  # noqa: E731
+        parts = []
+        for a in art.findall(".//Abstract/AbstractText"):
+            label = a.get("Label")
+            parts.append(f"{label}: {text(a)}" if label else text(a))
+        pmcid = next((i.text or "" for i in art.findall("PubmedData/ArticleIdList/ArticleId")
+                      if i.get("IdType") == "pmc"), "")  # fmt: skip
+        date = art.find(".//Article/Journal/JournalIssue/PubDate")
+        year = (date.findtext("Year") or (date.findtext("MedlineDate") or "")[:4]) if date is not None else ""
+        out.append({"pmid": art.findtext("MedlineCitation/PMID") or "", "pmcid": pmcid, "pubYear": year,
+                    "title": text(art.find(".//Article/ArticleTitle")), "abstractText": " ".join(parts),
+                    "isOpenAccess": "Y" if pmcid else "N", "source": "pubmed"})  # fmt: skip
+    return out
+
+
+class EuropePMC:
+    """The Europe PMC REST calls the search needs, cached. When Europe PMC answers 5xx after its retries,
+    searches and full texts come from NCBI (`PubMed`) for the rest of the run. The answer is cached under the
+    Europe PMC URL in Europe PMC's shape, with `"source": "pubmed"` on the cache record and on each hit, so a
+    rerun gives the same papers and later steps read it unchanged."""
+
+    def __init__(self, cache: Cache, fetch: Fetch = urllib_fetch, pubmed: PubMed | None = None):
         self.cache, self.fetch = cache, fetch
+        self.pubmed = pubmed or PubMed(fetch)
+        self.down = False  # Europe PMC failed with 5xx in this run: ask NCBI straight away
         self.failed: set[str] = set()  # full texts the server failed to serve in this run: not asked again
+
+    def _went_down(self, e: Exception) -> None:
+        if not self.down:
+            print(f"Europe PMC is down ({e}); using NCBI E-utilities for the rest of this run", file=sys.stderr)
+        self.down = True
 
     def _get(self, url: str) -> str | None:
         key = _key(url)
@@ -270,8 +384,23 @@ class EuropePMC:
         if sort:
             params["sort"] = sort
         url = f"{EPMC}/search?" + urllib.parse.urlencode(params)
-        body = self._get(url)
+        hit = self.cache.get("http", _key(url))
+        if hit is None and self.down:
+            return self._from_pubmed(url, query, n)
+        try:
+            body = self._get(url)
+        except NET_ERRORS as e:  # HTTPError is a URLError
+            if not is_down(e):
+                raise
+            self._went_down(e)
+            return self._from_pubmed(url, query, n)
         return json.loads(body)["resultList"]["result"] if body else []
+
+    def _from_pubmed(self, url: str, query: str, n: int) -> list[dict[str, Any]]:
+        hits, via = self.pubmed.search(query, n)
+        body = json.dumps({"resultList": {"result": hits}})
+        self.cache.put("http", _key(url), {"url": url, "body": body, "source": "pubmed", "via": via})
+        return hits
 
     def paper(self, pmid: str) -> dict[str, Any] | None:
         hits = self.search(f"EXT_ID:{pmid}", 1)
@@ -284,12 +413,25 @@ class EuropePMC:
         if pmcid in self.failed:  # another worker may have cached it since: read the cache, never the server
             hit = self.cache.get("http", _key(url))
             return hit["body"] if hit is not None else None
+        if not self.down:
+            try:
+                return self._get(url)
+            except NET_ERRORS as e:  # HTTPError is a URLError
+                if not (isinstance(e, urllib.error.HTTPError) and e.code in BUSY):  # a 500 is this one paper
+                    self.failed.add(pmcid)
+                    print(f"Europe PMC: no full text for {pmcid} ({e}); using the abstract", file=sys.stderr)
+                    return None
+                self._went_down(e)
+        elif (hit := self.cache.get("http", _key(url))) is not None:
+            return hit["body"]
         try:
-            return self._get(url)
-        except NET_ERRORS as e:  # HTTPError is a URLError
+            body = self.pubmed.full_text(pmcid)
+        except NET_ERRORS as e:
             self.failed.add(pmcid)
-            print(f"Europe PMC: no full text for {pmcid} ({e}); using the abstract", file=sys.stderr)
+            print(f"PMC: no full text for {pmcid} ({e}); using the abstract", file=sys.stderr)
             return None
+        self.cache.put("http", _key(url), {"url": url, "body": body, "source": "pmc"})
+        return body
 
 
 class Model(Protocol):
