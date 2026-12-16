@@ -18,6 +18,17 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   T-cell activation, 42757465) names no cytokine and is turned down for the new link. RA's shares do not move (EOMES
   stays joined at 3 papers; step 15 still joins through cartilage and bone destruction); EOMES's statement goes from
   unsupported to established, and its 2 chains through step 15 become 7 through cytokine production.
+## 2026-12-16 (G2.20a: the cell and inborn-error marks need no review rerun)
+
+- **Nothing moves, and the rerun G3.18a asked for would have been wrong.** The 22 `immune_cells*` and `iei-steps`
+  folders are the first of two votes: `cell_quotes.py pin` and `paper_steps.py` count a quote only when Haiku's row
+  and Opus's row (the `-opus` folder) both mark it sound and supporting, and take study type, species and object from
+  Opus's own row. So Opus already sets everything G3.18a found "left behind" (study type 44 rows, species 71, object
+  7). A `review --recheck` merge would make Opus alone decide: it would add one quote (short-lived plasma cell
+  carries MKI67, a mouse paper Haiku read as refuting). Species and object stay out of `VERDICT`; `link_evidence.py`
+  now refuses `--recheck` on these folders. Rerun offline: `pin` and `paper_steps.py` leave their files unchanged
+  (507 confirmed cell quotes; 28 inborn-error quotes), `import_cl.py --check` and `import_iei.py --check` pass. G2
+  stays 45.3 percent (cells 261 of 576, 209 without mouse evidence; inborn errors 466 of 559).
 
 ## 2026-12-16 (G3.18a: the recheck's study type reaches the marks)
 
