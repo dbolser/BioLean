@@ -283,6 +283,16 @@ def test_a_biomarker_dismech_says_is_low_flips_the_sign():
     }
 
 
+def test_dismech_presence_is_read_in_any_case():
+    # G3.12u: phenylketonuria and cerebrotendinous xanthomatosis write "Decreased", not "DECREASED", so "relative
+    # tyrosine deficiency raises blood tyrosine" until the flip ignored case.
+    toy = yaml.safe_load(yaml.safe_dump(ALD).replace("DECREASED", "Decreased").replace("INCREASED", "Elevated"))
+    data = sl.links_file(ds.convert(toy, "toy_adrenal", "Toy.yaml"))
+    got = {link["id"]: link["effect"] for link in data["links"]}
+    assert got["adrenocorticalDysfunction__cortisol"] == "lowers"
+    assert got["adrenocorticalDysfunction__acth"] == "raises"
+
+
 def test_no_skeleton_link_is_a_term_acting_on_itself():
     # G3.15d: Gaucher's "Impaired Sphingolipid Catabolism raises Glucosylsphingosine Accumulation" was a claim of
     # sphingolipid catabolism on itself, both steps grounded on GO:0030149. Since G3.4b no two steps share a term, so
