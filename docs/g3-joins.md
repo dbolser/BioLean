@@ -5129,6 +5129,21 @@ own words).
   alkaline phosphatase, myopathic EMG, nephrogenic diabetes insipidus, feeding difficulties, aciduria, fatigue, type 1
   diabetes. Hypocalcemia's one Haiku-sound quote was turned down by Opus. The biomarker link to elevated leukocyte
   cystine (not on the checklist) has no sound quote.
+- **Landing audit (PR 204, a second reader).** A sample of 10 kept quotes reread against D5: all 10 pass (the
+  three step links CTNS to storage, storage to corneal crystals and tubule dysfunction to solute wasting; photophobia,
+  hypokalemia twice, nephrocalcinosis, and two tubule-to-wasting step quotes). *Hedges, under option (b):* all 5
+  hedge-only joins are general statements about cystinosis or its mechanism, none a guess about one patient, so all
+  5 stay. Band keratopathy ("corneal crystal accumulation can lead to ... band-shaped keratopathy") and visual
+  impairment ("potential vision loss if untreated") are general clinical statements in 41102237. Hepatomegaly's
+  "presumed to be the cause of hepatomegaly ... in cystinosis" (38393360) is a review's reading of several case reports
+  and cohorts, not of one case, unlike PR 195's "presumed" chest pain. Hypogonadism's "now presumed to be related to
+  inflammation and fibrosis caused by cystine deposition" (34944047) is a field-wide view. Vomiting's "potential
+  underlying mechanisms include ... cystine crystal deposition" (43016260) is the weakest: one of four listed causes.
+  38393360's unhedged sentence ("GI sequelae, such as vomiting ... result from ... cystine crystal accumulation in the
+  GI tract"), already kept for dysphagia, names vomiting too, so a quote row on the vomiting link would take it off
+  the hedge list (G3.15z). *Contested link:* kept and counted, as G3.17q did for GPNMB and G3.8s (PR 191) for TAGAP:
+  the statement carries both papers (supports 41596280, refutes 41876818), the link stays at the bar, and it is
+  labelled contested here and on the board. Symptoms stay 28 of 92, steps 7 of 7.
 - **Cautions.** 76 of the 146 kept quotes are from reviews, 52 human, 6 animal, 6 cell. No person has checked the marks.
 - **Gene and treatment need join links** (G3.15e's route): CTNS, and cysteamine, which the skeleton does not name.
 
