@@ -48,21 +48,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.15b Rett syndrome search: Opus 5.5, started 2026-12-16 20:1x UTC.
-- G3.12s Reactome seed for mechanism links: Opus 5.5, started 2026-12-16 21:1x UTC.
 - G3.15z Cystinosis gene and treatment joins: Opus 5.5, started 2026-12-16 21:1x UTC.
 
 ## Ready
 
-- **G3.12s Mechanism links from Reactome's cited reactions** (step out, small; from the 2026-12-16 20:1x run). Steps
-  like hemophilia A's "intrinsic tenase dysfunction lowers thrombin generation" are textbook coagulation that Reactome
-  already models with literature references (intrinsic pathway, R-HSA-140837). Before another paper search on such a
-  step link, check whether a Reactome reaction (already imported for G2) or a GO-CAM model joins its two ends, and
-  whether its cited PMIDs give the 2 sound quotes. If it works, make it a seed source in the G3.5 route.
 - **G3.17v Reactome participants as a gene seed for G3.17b, d, e** (step out, tiny check; from the 2026-12-16 21:0x run;
   after G3.12s reports). 86 curated GO-placed genes (coronary artery disease 36, Alzheimer's 28, colorectal cancer 22)
   wait on paper searches. If G3.12s shows Reactome reactions join step ends, check how many of these genes are
   participants in a reaction that already joins a skeleton step; those take Reactome's cited PMIDs as seed papers
-  instead of an open search. Report the count per disease before any search runs.
+  instead of an open search. Report the count per disease before any search runs. (G3.12s in Done: Reactome's
+  reactions did not give step-to-step links a quote; gene-to-step joins are a different reading, check a sample first.)
 - **G1.13v-a Build Attack2 on the re-grounded closure** (tiny; from PR 206; 01b-E17 also rebuilds Attack2, so check its PR first: it may settle this). PR 206 changed `Ontology/IsA.lean`,
   which Attack2 imports, and merged without an Attack2 build: three tries were killed out of memory (its largest module
   needs about 21 GB; about 19 GB was free with other agents running). No Attack file names a changed term. Run
@@ -1161,6 +1156,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-16 no pull request (G3.12s Reactome's cited reactions as seeds for mechanism links, Opus 5.5): **closed, no
+  gain.** The G2 Reactome import holds only immune branches (no coagulation); live Reactome states hemophilia A's
+  tenase-to-thrombin step as two reactions, and its disease module stops at FXa. 22 cited abstracts read by hand
+  (Europe PMC down): no sound quote, only normal-function biochemistry or variant kinetics ending at FXa. Nearly all
+  open step links in 13 models run tissue to symptom, outside Reactome; its molecular links already joined.
+  `docs/g3-joins.md`, "G3.12s". G3.12i's fresh search of the same link (next line) also found none, so no follow-up search. Note: the Ready item "G3.12s Skeletons for phenylketonuria ..." shares this id.
 - 2026-12-16 PR 207 (G3.12i hemophilia A's bleeding links, Opus 5.5): **no measure change — symptoms stay
   2 of 24 (8.3 percent), the honest result.** Tightened the 12 "unstable fibrin clot formation" -> bleed meanings so a
   disease-level or hallmark statement no longer counts (the meaning drives queries, extraction and the checker). A

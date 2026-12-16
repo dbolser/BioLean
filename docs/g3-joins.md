@@ -5335,3 +5335,40 @@ diabetes 0 / 6. Most rows are step readings: the skeleton steps are phenotypes, 
 
 **Measure unchanged.** `scripts/coverage/g3.py` gives the same report before and after (no data file changes; the
 five stay at 0 percent lowest share, no model registered).
+
+## G3.12s: Reactome's cited reactions as seeds for mechanism links (closed, no gain)
+
+**Question.** Can a Reactome reaction (or GO-CAM model) that joins a step link's two ends give the link its
+sound quote from the reaction's cited papers, before any open paper search? Tried on hemophilia A's one open
+mechanism link, "intrinsic tenase dysfunction lowers thrombin generation" (0 sound quotes after G3.12f's search
+of 12 papers; 4 of them state normal tenase function and the checker rightly turned them down).
+
+**Findings (2026-12-16).**
+
+1. **Not imported.** The G2 Reactome import (`data/immunology/reactions.tsv`, 1,917 reactions) holds only the three
+   immune branches (R-HSA-168249, -1280215, -1280218); no hemostasis reaction. The imported GO-CAM models
+   (`gocam_models.tsv`) hold one coagulation model (thrombin-thrombomodulin activating protein C), not the tenase.
+2. **No single reaction joins the two ends.** Live Reactome states the step as two reactions: factor X to Xa by
+   VIIIa:IXa (R-HSA-158164) and prothrombin to thrombin by Va:Xa (R-HSA-140664). Its disease module "Defective
+   factor VIII causes hemophilia A" (R-HSA-9662001) stops at FXa: "FVIIIa variant:FIXa does not convert FX to the
+   active FXa" (R-HSA-9668365). Reactome states molecular conversions, not "dysfunction lowers generation".
+3. **The cited papers give no sound quote.** 22 PMIDs from those reactions, the hemophilia A module and the
+   "Amplification and propagation of coagulation cascade" pathway (R-HSA-9769743), abstracts read by hand from
+   PubMed (Europe PMC returned 503 all evening, so `link_evidence.py` could not run). None says a defective
+   tenase lowers thrombin generation. They are of two kinds: normal-function biochemistry (prothrombinase
+   assembly, FXa binding sites on FVa, the cell-based model's "large amounts of thrombin are generated on the
+   platelet surface"), which the checker turns down as G3.12f's run did; and hemophilia A variant kinetics
+   ("The catalytic activities of the factor Xase complex composed of the hemophilia A-associated FVIII species
+   were markedly reduced", PMID 12091341), which ends at FXa, so it speaks to the factor VIII deficiency to
+   tenase link (already joined) and not this one. The one abstract that names thrombin generation in the defect
+   direction (StatPearls, 29261993) names factor VIII deficiency, not the tenase, and G3.12f already turned it down.
+4. **Few open links have Reactome's shape.** Of the unjoined step links in 13 disease models scanned (hemophilia A,
+   Gaucher, Fabry, achondroplasia, adrenoleukodystrophy, Friedreich ataxia, cystinosis, alpha-mannosidosis,
+   aHUS, asthma, Parkinson's steps, rheumatoid arthritis steps, type 2 diabetes), nearly all run from a tissue or
+   organ state to a symptom ("reduced longitudinal growth of endochondral bones raises rhizomelia"); Reactome
+   models none of these. The molecular links it does model (enzyme deficiency to substrate storage in Gaucher,
+   Fabry, alpha-mannosidosis; complement in aHUS) already joined by open search.
+
+**Decision.** Not added as a seed source: on the one link that fit, the reactions' papers state the reaction, not
+the link in its direction, and few other open links fit at all. Reactome's papers might still serve gene-to-step
+joins (G3.17v), where "the protein does this reaction" is closer to what the link says; that is its own check.
