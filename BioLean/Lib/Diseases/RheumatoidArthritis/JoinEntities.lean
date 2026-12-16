@@ -99,4 +99,18 @@ def g_sh2b3 : Entity .gene := ⟨"HGNC:29605", "SH2B3"⟩
 def g_il2ra : Entity .gene := ⟨"HGNC:6008", "IL2RA"⟩
 def g_bcl2l11 : Entity .gene := ⟨"HGNC:994", "BCL2L11"⟩
 
+/-! Checklist genes with a moderate or one-lab mechanism, placed on a step by hand in G3.8s (no curated GO row
+reaches a step; the step is what the protein is reported to do, one decision row each in `gene_link_decisions.tsv`;
+`docs/g3-joins.md`, "G3.8s"). -/
+def g_tagap : Entity .gene := ⟨"HGNC:15669", "TAGAP"⟩
+def g_ubash3a : Entity .gene := ⟨"HGNC:12462", "UBASH3A"⟩
+def g_cd226 : Entity .gene := ⟨"HGNC:16961", "CD226"⟩
+def g_blk : Entity .gene := ⟨"HGNC:1057", "BLK"⟩
+def g_plcl2 : Entity .gene := ⟨"HGNC:9064", "PLCL2"⟩
+def g_tnfsf15 : Entity .gene := ⟨"HGNC:11931", "TNFSF15"⟩
+def g_ccl21 : Entity .gene := ⟨"HGNC:10620", "CCL21"⟩
+def g_ncf2 : Entity .gene := ⟨"HGNC:7661", "NCF2"⟩
+def g_lbh : Entity .gene := ⟨"HGNC:29532", "LBH"⟩
+def g_clnk : Entity .gene := ⟨"HGNC:17438", "CLNK"⟩
+
 end BioLean.Diseases.RheumatoidArthritis
