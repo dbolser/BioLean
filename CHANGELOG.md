@@ -32,6 +32,18 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   it given (D08+; was refuted). No other row of the 30 moved. `docs/programs/01b-descent-sketch.md`, section 6.
 - **Kimball grounds "bacterium" as NCBITaxon:1869227**, an unclassified taxon literally named "bacterium", not Bacteria;
   it pulls "unclassified Bacteria" into the closure.
+## 2026-12-14 (G3.13i: Parkinson's, links for the symptoms that had none)
+
+- **Parkinson's symptoms 30 to 33 of 58; lowest share 51.7 to 56.9 percent (symptoms still set it).** Of the 20
+  checklist symptoms with no link, 6 are not features of Parkinson's (pyramidal signs, ataxia, myoclonus), 5 have no
+  step with a literature that names them, and 9 are reachable. 8 got a link; 3 joined: spastic/hyperactive bladder
+  (striatal dopamine loss causes detrusor overactivity, 2 hedged papers), postural tremor (basal ganglia output, 2
+  reviews of the dimmer-switch model) and neuronal loss in the CNS (alpha-synuclein aggregation, 4 animal or cell
+  papers).
+- **Quotes already found settle links before any search.** The bladder and neuronal-loss links joined on papers an
+  earlier search had quoted for another link, read as seeds.
+- **Chronic constipation fails D5.** "Constipation precedes motor symptoms by years" is early onset, not chronic
+  constipation; Opus accepted 2 such quotes and both were rejected by hand.
 ## 2026-12-14 (G2.18b batch 2: markers for the rest of the marker-only cells)
 
 - **Cells share 217 to 231 of 576 (37.7 to 40.1 percent; 179 to 188 without mouse). Cells now pass processes (258 of

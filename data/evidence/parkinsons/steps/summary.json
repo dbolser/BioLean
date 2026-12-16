@@ -3,7 +3,7 @@
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
  "extractor_model": "opus",
- "checker_model": "haiku",
+ "checker_model": "opus",
  "links": [
   {
    "link": "mitochondrialDysfunction__dopaminergicNeuronLoss",
@@ -506,6 +506,24 @@
    "cost_per_sound_quote_usd": 0.0
   },
   {
+   "link": "entericAlphaSynucleinSeeding__chronicConstipation",
+   "statement": "Enteric Alpha-Synuclein Seeding raises Chronic constipation",
+   "papers_read": 31,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.0,
+   "cost_per_sound_quote_usd": null,
+   "seed_pmids": 8,
+   "seed_papers_read": 8,
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
+  },
+  {
    "link": "failureOfBaroreflexMediatedVasoconstriction__autonomicDysfunction",
    "statement": "Failure of Baroreflex-Mediated Vasoconstriction raises Abnormal autonomic nervous system physiology",
    "papers_read": 53,
@@ -526,10 +544,10 @@
  ],
  "cost_searcher_usd": 0.0,
  "cost_checker_usd": 0.0,
- "links_not_run": 27,
+ "links_not_run": 32,
  "links_waiting": 0,
  "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-5ad22666-287e7dcae3711e0b/eeb7b33a-c0e0-413b-bff0-d6305d5eb7c1/scratchpad/pending-r11.json",
+ "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-630f04bc-56ee3f882041c63d/5e0e2ebf-02fe-4a86-9977-07be9ad598c8/scratchpad/pending_step.jsonl",
  "sound_quotes": 148,
  "cost_total_usd": 0.0,
  "cost_per_sound_quote_usd": null,
