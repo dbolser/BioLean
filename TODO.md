@@ -483,9 +483,11 @@ Days 1 to 3:
     cell, hepatic pit cell, tissue-resident macrophage and short lived plasma cell (function kept, no marker: the
     plasma cell's one Ki-67 quote says low), epithelioid macrophage (function kept; its E-cadherin quote is about
     zebrafish), dural macrophage, segmented neutrophil of bone marrow and small intestine lamina propria lymphocyte
-    (marker kept, no function). **Next step:** a reviews round for batch 2's 9 short cells (`block-reviews` with
-    `BLOCK_REVIEW = 'G2.18d batch 2'` and a new round dir), then batch 3 from the 19 unpinned; each cell gained now
-    raises G2.
+    (marker kept, no function). **Next step:** a reviews round for batch 2's 9 short cells. First make `block-reviews` take
+    the block name and derive its links file and round from it (batch 2: `cell_g2.18d2_review_links.json`, round
+    `g2.18d2-reviews`): today `BLOCK_REVIEW_LINKS` and the round `g2.18d-reviews` are fixed, so changing only
+    `BLOCK_REVIEW` would overwrite batch 1's links file and break its `--check` test. Then batch 3 from the 19
+    unpinned; each cell gained now raises G2.
   - **G2.18e Place or state axioms where a marker would stand** (code, small; gain 29 at once; only if Dan says
     yes). Import `part_of` and `located_in` to UBERON and the PATO state axioms on the 97 no-marker cells CL defines
     that way, as a fourth group printed on its own line.
