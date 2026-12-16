@@ -26098,7 +26098,7 @@
   "m3": {
    "ctor": "effect",
    "quant": "some",
-   "subject": "NCBITaxon:1869227",
+   "subject": "NCBITaxon:2",
    "relation": null,
    "object": "MONDO:0045035",
    "sign": "pos",
@@ -26124,8 +26124,8 @@
    "blocker": "compound_sentence",
    "terms": [
     {
-     "curie": "NCBITaxon:1869227",
-     "label": "bacterium"
+     "curie": "NCBITaxon:2",
+     "label": "Bacteria"
     },
     {
      "curie": "MONDO:0045035",

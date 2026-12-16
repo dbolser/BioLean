@@ -14216,7 +14216,7 @@
    "unit": null,
    "quality": null,
    "context": {
-    "taxon": "NCBITaxon:1869227",
+    "taxon": "NCBITaxon:2",
     "anatomy": null,
     "cellType": null,
     "component": null,
@@ -14226,8 +14226,8 @@
    "blocker": "ungrounded_entity",
    "terms": [
     {
-     "curie": "NCBITaxon:1869227",
-     "label": "bacterium"
+     "curie": "NCBITaxon:2",
+     "label": "Bacteria"
     }
    ],
    "curie_changes": []
@@ -16623,7 +16623,7 @@
    "unit": null,
    "quality": null,
    "context": {
-    "taxon": "NCBITaxon:1869227",
+    "taxon": "NCBITaxon:2",
     "anatomy": null,
     "cellType": null,
     "component": null,
@@ -16641,8 +16641,8 @@
      "label": "protein biosynthetic process"
     },
     {
-     "curie": "NCBITaxon:1869227",
-     "label": "bacterium"
+     "curie": "NCBITaxon:2",
+     "label": "Bacteria"
     }
    ],
    "curie_changes": []
@@ -16854,7 +16854,7 @@
    "unit": null,
    "quality": null,
    "context": {
-    "taxon": "NCBITaxon:1869227",
+    "taxon": "NCBITaxon:2",
     "anatomy": null,
     "cellType": null,
     "component": null,
@@ -16872,8 +16872,8 @@
      "label": "DNA-directed RNA polymerase activity"
     },
     {
-     "curie": "NCBITaxon:1869227",
-     "label": "bacterium"
+     "curie": "NCBITaxon:2",
+     "label": "Bacteria"
     }
    ],
    "curie_changes": []

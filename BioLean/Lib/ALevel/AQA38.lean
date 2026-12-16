@@ -329,19 +329,19 @@ def aqa_3_8_2_1_7_a : Statement where
 def aqa_3_8_2_1_7_b : Statement where
   id := "aqa-3.8.2.1-7.b"
   text := "iPS cells are made from somatic cells"
-  claim := .rel ⟨.ro, 1000, false⟩ e_EFO_0004905 e_CL_0002371
+  claim := .rel ⟨.ro, 1000, false⟩ e_EFO_0004905 e_BLN_somatic_cell
   evidence := []
 /-- Some iPS cells are made from adult somatic cells -/
 def aqa_3_8_2_1_7_b2 : Statement where
   id := "aqa-3.8.2.1-7.b2"
   text := "Some iPS cells are made from adult somatic cells"
-  claim := .quant .some (.rel ⟨.ro, 1000, false⟩ e_EFO_0004905 (e_CL_0002371.inCtx { lifeStage := e_UBERON_0000113 }))
+  claim := .quant .some (.rel ⟨.ro, 1000, false⟩ e_EFO_0004905 (e_BLN_somatic_cell.inCtx { lifeStage := e_UBERON_0000113 }))
   evidence := []
 /-- Reprogramming starts from an adult somatic cell -/
 def aqa_3_8_2_1_7_c : Statement where
   id := "aqa-3.8.2.1-7.c"
   text := "Reprogramming starts from an adult somatic cell"
-  claim := .quant .some (.rel Rel.hasInput e_BLN_reprogramming (e_CL_0002371.inCtx { lifeStage := e_UBERON_0000113 }))
+  claim := .quant .some (.rel Rel.hasInput e_BLN_reprogramming (e_BLN_somatic_cell.inCtx { lifeStage := e_UBERON_0000113 }))
   evidence := []
 /-- Reprogramming makes an iPS cell -/
 def aqa_3_8_2_1_7_d : Statement where
