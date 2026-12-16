@@ -46,7 +46,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G1.13t + G1.13u restore the 4 rows lost in G1.13s (branch t3/g1-13tu-missing-facts): Opus 5.5 (sub-agent), started 2026-12-16.
 - G3.15b cystinosis skeleton search (64 links; resume from t3/cystinosis-skeleton-search): Opus (personal), started 2026-12-16.
+- G2.18c lymphocyte lineage phrase search + G2.18b leftovers (5 cells, second marker from a definition paper): Opus 5.5 (t3/lymphocyte-marker-search), started 2026-12-16.
 
 ## Ready
 
