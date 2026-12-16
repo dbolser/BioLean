@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.10h RA 4 symptoms one paper short: Opus (personal), started 2026-12-16.
 - G2.18d done as PR 187 (cells 231 to 243 of 576, 42.2 percent); landing agent merging it.
 - G2.18c broad groupings lineage phrase search: Opus (personal), started 2026-12-16.
+- G3.12h sickle cell and hemophilia A genes and treatments: Opus (personal), started 2026-12-16.
 
 ## Ready
 
