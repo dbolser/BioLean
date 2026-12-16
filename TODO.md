@@ -47,7 +47,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
-- G3.12g Steps that share an entity: Opus 5.5, started 2026-12-16 22:3x UTC.
+- G3.4c A step and its biomarker on one term: Opus 5.5, started 2026-12-16 23:0x UTC.
 
 ## Ready
 
@@ -90,9 +90,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   table; check it accepts a DECREASED-marked term, else extend the rule), regenerate the skeleton and statements from
   cache as PR 142 did, and report any measure change. Do it after G3.15i (alpha-mannosidosis joins) lands, since both
   touch the same files. Also scan other skeletons for steps whose one marked term is narrower than the step.
+  G3.12g read the 82 grounded steps whose term DisMech marks INCREASED, DECREASED or GAIN_OF_FUNCTION (G3.4b read only
+  unmarked ones); candidates: Alzheimer's "Selective Vulnerability of RORB+ Entorhinal Excitatory ..." on amyloid fibril
+  formation, type 2 diabetes's "Diacylglycerol Accumulation" on DAG-dependent kinase activity and "Islet Amyloid
+  Polypeptide Oligomer Proteotoxicity" on protein homooligomerization, colorectal cancer's "Liver Tropism" on cell
+  migration, Chediak-Higashi's "Accelerated Phase" on phagocytosis.
 - **G3.4c A step and its biomarker on one term; EOMES's reading** (tiny; from G3.4b). Smith-Lemli-Opitz's
   "7-Dehydrocholesterol Accumulation" step and its biomarker "serum 7-dehydrocholesterol" are both CHEBI:17759, so their
-  DisMech link is an amount raising itself (unsearched). Rheumatoid arthritis's EOMES join now claims "raises synovial
+  DisMech link is an amount raising itself (unsearched). Phenylketonuria has a second (G3.12g's scan): step "Phenylketone
+  Accumulation" and biomarker "Phenylpyruvic Acid" are both CHEBI:26008, and its links file asks for a quote on
+  "phenylketone accumulation raises phenylpyruvate" (search G3.12w; settle this first). Consider making `convert` stop on
+  any step that shares its term with a link target, as it does for two steps. Rheumatoid arthritis's EOMES join now claims "raises synovial
   cellular heterogeneity" while its 3 quotes say leukocyte activation: reread them against the step, or move EOMES.
 - **G1.13q 3.8.2.3-1 F7 for Haiku** (tiny; from G1.13n). F7 (often chemotherapy or radiotherapy as well as surgery; more
   likely to return after treatment) was stated in 3 of 3 draws before G1.13n and in none after, with its claims unchanged.
@@ -744,13 +752,6 @@ Days 6 to 10:
   symptoms in the model. CTX: 65 links (26 with seeds), 44 of 67 symptoms in the model. Also join the genes (PAH,
   CYP27A1, by curated GO as G3.15e) and the treatments, none in the skeleton (PKU: sapropterin, pegvaliase; CTX:
   chenodiol), by `JoinEntities.lean` as G3.15z does cysteamine. One disease per PR.
-- **G3.12g Steps that share an entity, and loss or gain steps** (code, small; from the G3.12d review). A skeleton
-  step is its one GO term, so aHUS's renal and extrarenal thrombosis steps are the same Lean entity (GO:0007596,
-  blood coagulation; also 2 in multiple sclerosis and 2 in Netherton syndrome, `shared_ids`). Claims then cannot tell
-  them apart, and Lean could derive across them; `skeleton_chains.py` chains by statement name, so no current
-  derivation does. Give a shared-id step a local id (or its own context) in `dismech_skeleton.py`. Weigh too whether
-  a step whose term carries INCREASED or DECREASED (C3 gain of function, DGKE loss) needs its own entity, not the
-  normal process (`docs/disease-skeletons.md`, "What the numbers mean").
 - **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
   HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
   organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine
@@ -1183,6 +1184,14 @@ file (commit before this one) and the docs named there.
   percent.** These folders are the first of two votes; `cell_quotes.py` and `paper_steps.py` already take study type,
   species and object from Opus's row. A `review --recheck` merge would let Opus alone decide (+1 mouse MKI67 quote), so
   species and object stay out of `VERDICT` and `link_evidence.py` refuses `--recheck` there. No next step. CHANGELOG.
+- 2026-12-16 pull request 211 (G3.12g, Opus 5.5): **No step shares an entity; a gain or loss stays a sign, not a
+  new entity; no measure moves.** The shared ids the task named (aHUS's two thrombosis steps, multiple sclerosis,
+  Netherton) were already settled by PR 142's `step_terms.tsv` rows: `shared_ids` is 0 in all 33 skeletons, and a
+  rerun of `dismech_skeleton.py` changes no file. Decision, in `docs/disease-skeletons.md` rule 1: a step whose term
+  DisMech marks INCREASED, DECREASED or GAIN_OF_FUNCTION (82 grounded steps) is the normal process, the direction is
+  the link's sign (as for genes), and only a new-function gain needs its own (local) id. Scan found a step sharing its
+  term with a biomarker in phenylketonuria as well as Smith-Lemli-Opitz (G3.4c), and 5 marked terms that may not
+  name their step (G3.4d).
 - 2026-12-16 PR 210 (G3.18a recheck's study type reaches the marks, Opus 5.5): `apply_recheck` now takes a recheck
   that differs only in study type (`VERDICT`). `review` rerun for all 33 disease statement files: 58 statements change
   belief (-0.20 to +0.10); 2 cross the 0.8 line, both asthma (formoterol to established, CC16 loss to unsupported). No

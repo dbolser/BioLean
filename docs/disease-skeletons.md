@@ -54,8 +54,12 @@ cystinosis and Friedreich ataxia (91 steps, 359 links; per disease in `skeletons
   on Standing"), 4 are the right process without the protein (inclusion body assembly for four
   alpha-synuclein steps), 3 do not name the step (dopamine biosynthetic process for "Dopaminergic
   Neuron Loss"). One reader, one disease. Choosing the normal term for each step is part of G3.4.
-- **Four steps share an id with another step** of the same disease (two in multiple sclerosis, two
-  in Netherton syndrome): the one term and its context do not tell them apart. (Since G3.4b, `step_terms.tsv` makes all but one of such steps local; no two share an id.)
+- **No two steps share an id.** In the first run four did (two in multiple sclerosis, two in Netherton
+  syndrome), and by G3.15d eight (aHUS's renal and extrarenal thrombosis steps, both blood coagulation, and Gaucher's
+  too): the one term and its context did not tell them apart. Since G3.15d, `step_terms.tsv` keeps the term on at
+  most one of them and makes the rest local; `shared_ids` is 0 in every skeleton, and the tests hold it there.
+  A step can still share its term with a biomarker it links to (Smith-Lemli-Opitz's 7-dehydrocholesterol,
+  phenylketonuria's phenylpyruvate): G3.4c.
 
 ## The rules
 
@@ -72,6 +76,17 @@ cystinosis and Friedreich ataxia (91 steps, 359 links; per disease in `skeletons
    a term: `convert` stops until the file says which one, if either, the term names (G3.15d). Every term DisMech gives, with
    its modifier (`DECREASED`, `INCREASED`, ...), stays on the step as an annotation. The modifiers are a
    hint for the signs.
+   **A gain or a loss is a sign, not an entity (G3.12g).** A step whose one term DisMech marks `INCREASED`,
+   `DECREASED` or `GAIN_OF_FUNCTION` is the normal process or activity, not a disease-only copy of it: C3 gain of
+   function is alternative pathway complement activation, DGKE loss is diacylglycerol kinase activity in glomerular
+   endothelium. The direction goes into the sign of each link (`skeleton_links.py`, `flipped`), as for genes
+   (`docs/g3-joins.md`: the statement is about the gene's normal product). A separate entity would cut the step off
+   from what acts on the normal process: a drug that blocks complement activation, a gene placed on the term by GO,
+   the same process in another disease. The rule fails only for a gain that is a new function rather than more of
+   the normal one (a toxic aggregate, a new enzyme activity); such a step does not name the normal term and gets a
+   local id by a `step_terms.tsv` row. Of the 82 grounded steps so marked (43 `DECREASED`, 38 `INCREASED`, 1
+   `GAIN_OF_FUNCTION`), none needed one for aHUS; a few elsewhere look like a term narrower or other than the step
+   (G3.4d).
 2. **Link.** `UnsignedLink`: agent, target, DisMech's link type, candidates. `link.signed s` gives
    the claim once a sign is chosen; `link.statement s text evidence` gives a statement from checked
    evidence. Proved: with no evidence the opinion is vacuous, whatever DisMech cites.
