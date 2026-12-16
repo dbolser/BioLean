@@ -4361,6 +4361,393 @@
      "curie": "GO:0071294"
     }
    }
+  },
+  {
+   "id": "CL_0000484-function",
+   "kind": "cell",
+   "agent": "connective tissue type mast cell",
+   "effect": "function",
+   "targets": [
+    "mast cell degranulation"
+   ],
+   "need": 1,
+   "meaning": "Mast cell subtype whose granules contain both the serine proteases tryptase and chymase. These cells are primarily found in connective tissue, such as the peritoneal cavity, skin, and intestinal submucosa. Their development is T-cell independent. Also called: MC(TC); MCTC; TC mast cells.",
+   "seed_pmids": [
+    "25517090",
+    "26779180",
+    "19923473",
+    "9354811"
+   ],
+   "cell": "CL:0000484",
+   "objects": {
+    "mast cell degranulation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0043303"
+    }
+   }
+  },
+  {
+   "id": "CL_0000778-function",
+   "kind": "cell",
+   "agent": "mononuclear osteoclast",
+   "effect": "function",
+   "targets": [
+    "osteoclast fusion"
+   ],
+   "need": 1,
+   "meaning": "A specialized mononuclear osteoclast associated with the absorption and removal of bone, precursor of multinuclear osteoclasts.",
+   "seed_pmids": [
+    "32784443",
+    "16061724",
+    "12713016",
+    "15055519",
+    "17380158",
+    "9415452"
+   ],
+   "cell": "CL:0000778",
+   "objects": {
+    "osteoclast fusion": {
+     "rel": "RO:0002215",
+     "curie": "GO:0072675"
+    }
+   }
+  },
+  {
+   "id": "CL_0001068-function",
+   "kind": "cell",
+   "agent": "ILC1",
+   "effect": "function",
+   "targets": [
+    "defense response to protozoan"
+   ],
+   "need": 1,
+   "meaning": "A group 1 innate lymphoid cell that is non-cytotoxic.",
+   "seed_pmids": [
+    "31393266",
+    "27785129",
+    "23292121",
+    "23348417"
+   ],
+   "cell": "CL:0001068",
+   "objects": {
+    "defense response to protozoan": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042832"
+    }
+   }
+  },
+  {
+   "id": "CL_0002678-function",
+   "kind": "cell",
+   "agent": "memory regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "negative regulation of inflammatory response"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, CD25-positive alpha-beta regulatory T cell that has encountered antigen.",
+   "seed_pmids": [
+    "22121024",
+    "21739668"
+   ],
+   "cell": "CL:0002678",
+   "objects": {
+    "negative regulation of inflammatory response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0050728"
+    }
+   }
+  },
+  {
+   "id": "CL_0009062-function",
+   "kind": "cell",
+   "agent": "germinal center T cell",
+   "effect": "function",
+   "targets": [
+    "germinal center formation"
+   ],
+   "need": 1,
+   "meaning": "A specialized type of CD4 positive T cell, the follicular helper T cell (TFH cell), that upregulates CXCR5 expression to enable its follicular localization. These specialised T cells reside in the germinal center of the lymph node. Also called: lymph node germinal center T follicular helper cell; T follicular helper cell of germinal center of lymph node; T follicular helper cell of lymph node germinal center.",
+   "seed_pmids": [
+    "32877699",
+    "21739669"
+   ],
+   "cell": "CL:0009062",
+   "objects": {
+    "germinal center formation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002467"
+    }
+   }
+  },
+  {
+   "id": "CL_0011114-function",
+   "kind": "cell",
+   "agent": "segmented neutrophil of bone marrow",
+   "effect": "function",
+   "targets": [
+    "neutrophil migration",
+    "phagocytosis"
+   ],
+   "need": 1,
+   "meaning": "A segmented neutrophilic cell of the bone marrow reserve pool that expresses CD11b (integrin alpha-M) and high levels of CD16 (low affinity immunoglobulin gamma Fc region receptor III) on its cell surface.",
+   "seed_pmids": [
+    "32719519",
+    "11138622",
+    "15514007"
+   ],
+   "cell": "CL:0011114",
+   "objects": {
+    "neutrophil migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:1990266"
+    },
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    }
+   }
+  },
+  {
+   "id": "CL_0019015-function",
+   "kind": "cell",
+   "agent": "lung parenchyma resident eosinophil",
+   "effect": "function",
+   "targets": [
+    "negative regulation of type 2 immune response"
+   ],
+   "need": 1,
+   "meaning": "An eosinophil with a ring-shaped nucleus that is resident in the lung parenchyma. In mouse, lung parenchyma resident eosinophils are IL-5-independent Siglec-F(intermediate) CD62L+ CD101(low). In human, they are Siglec-8+ CD62L+ IL-3R(low). Also called: lung-resident eosinophil; rEos.",
+   "seed_pmids": [
+    "27548519"
+   ],
+   "cell": "CL:0019015",
+   "objects": {
+    "negative regulation of type 2 immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002829"
+    }
+   }
+  },
+  {
+   "id": "CL_4033045-function",
+   "kind": "cell",
+   "agent": "lung migratory dendritic cell",
+   "effect": "function",
+   "targets": [
+    "dendritic cell migration"
+   ],
+   "need": 1,
+   "meaning": "A dendritic cell that captures antigens in a lung and migrates to a lymph node or to the spleen to activate T cells.",
+   "seed_pmids": [
+    "34516781"
+   ],
+   "cell": "CL:4033045",
+   "objects": {
+    "dendritic cell migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0036336"
+    }
+   }
+  },
+  {
+   "id": "CL_1000699-function",
+   "kind": "cell",
+   "agent": "kidney resident dendritic cell",
+   "effect": "function",
+   "targets": [
+    "peripheral tolerance induction"
+   ],
+   "need": 1,
+   "meaning": "A resident-dendritic cell that is part of a kidney.",
+   "seed_pmids": [
+    "25266210"
+   ],
+   "cell": "CL:1000699",
+   "objects": {
+    "peripheral tolerance induction": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002465"
+    }
+   }
+  },
+  {
+   "id": "CL_2000054-function",
+   "kind": "cell",
+   "agent": "hepatic pit cell",
+   "effect": "function",
+   "targets": [
+    "natural killer cell mediated cytotoxicity directed against tumor cell target"
+   ],
+   "need": 1,
+   "meaning": "A large, granular, liver specific natural killer cell that adheres to the endothelial cells of the hepatic sinusoid.",
+   "seed_pmids": [
+    "9408963"
+   ],
+   "cell": "CL:2000054",
+   "objects": {
+    "natural killer cell mediated cytotoxicity directed against tumor cell target": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002420"
+    }
+   }
+  },
+  {
+   "id": "CL_4042006-function",
+   "kind": "cell",
+   "agent": "dural macrophage",
+   "effect": "function",
+   "targets": [
+    "phagocytosis"
+   ],
+   "need": 1,
+   "meaning": "A border associated macrophage which is part of a dura matter. This macrophage phagocytoses intruding pathogens and foreign molecules detected in the bloodstream or in the cerebrospinal fluid. This cell has an amoeboid body with dynamic protrusions in homeostasis.",
+   "seed_pmids": [
+    "31061494",
+    "29731353"
+   ],
+   "cell": "CL:4042006",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    }
+   }
+  },
+  {
+   "id": "CL_4082001-function",
+   "kind": "cell",
+   "agent": "pancreatic islet macrophage",
+   "effect": "function",
+   "targets": [
+    "positive regulation of type B pancreatic cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage that is located on the pancreatic islet.",
+   "seed_pmids": [
+    "31836875",
+    "6377311"
+   ],
+   "cell": "CL:4082001",
+   "objects": {
+    "positive regulation of type B pancreatic cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:1904692"
+    }
+   }
+  },
+  {
+   "id": "CL_0002150-function",
+   "kind": "cell",
+   "agent": "epithelioid macrophage",
+   "effect": "function",
+   "targets": [
+    "granuloma formation"
+   ],
+   "need": 1,
+   "meaning": "Epithelioid macrophage is an activated macrophage that resembles an epithelial cell with finely granular, pale eosinophilic cytoplasm and central, ovoid nucleus (oval or elongate). This cell type is able to merge into one another to form aggregates. The presence of such aggregates may characterize some pathologic conditions, mainly granulomatous inflammation. Also called: epithelioid histocyte; epitheloid macrophage.",
+   "seed_pmids": [
+    "35320930",
+    "39717773",
+    "12673090"
+   ],
+   "cell": "CL:0002150",
+   "objects": {
+    "granuloma formation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002432"
+    }
+   }
+  },
+  {
+   "id": "CL_0002060-function",
+   "kind": "cell",
+   "agent": "melanophage",
+   "effect": "function",
+   "targets": [
+    "phagocytosis"
+   ],
+   "need": 1,
+   "meaning": "A melanin-containing macrophage that obtains the pigment by phagocytosis of melanosomes.",
+   "seed_pmids": [
+    "28229253",
+    "20479296",
+    "2943821"
+   ],
+   "cell": "CL:0002060",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    }
+   }
+  },
+  {
+   "id": "CL_0000864-function",
+   "kind": "cell",
+   "agent": "tissue-resident macrophage",
+   "effect": "function",
+   "targets": [
+    "tissue homeostasis"
+   ],
+   "need": 1,
+   "meaning": "A macrophage constitutively resident in a particular tissue under non-inflammatory conditions, and capable of phagocytosing a variety of extracellular particulate material, including immune complexes, microorganisms, and dead cells. Also called: fixed macrophage; resting histiocyte.",
+   "seed_pmids": [
+    "29286292",
+    "19770654"
+   ],
+   "cell": "CL:0000864",
+   "objects": {
+    "tissue homeostasis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001894"
+    }
+   }
+  },
+  {
+   "id": "CL_0000975-function",
+   "kind": "cell",
+   "agent": "short lived plasma cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin production"
+   ],
+   "need": 1,
+   "meaning": "A fully differentiated plasma cell that lives for months.",
+   "seed_pmids": [
+    "31024553",
+    "29556239",
+    "16014527"
+   ],
+   "cell": "CL:0000975",
+   "objects": {
+    "immunoglobulin production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002377"
+    }
+   }
+  },
+  {
+   "id": "CL_0009044-function",
+   "kind": "cell",
+   "agent": "lymphocyte of small intestine lamina propria",
+   "effect": "function",
+   "targets": [
+    "mucosal immune response"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte that resides in the lamina propria of the small intestine. Lamina propria leukocytes and intraepithelial lymphocytes are the effector compartments of the gut mucosal immune system. Lymphocytes circulate through gut associated lymphoid tissues until recruitment by intestinal antigens. They are involved in the gut immune response. Also called: gastrointestinal tract (lamina propria) lymphocyte of small intestine; lamina propria lymphocyte of small intestine; small intestine lamina propria lymphocyte.",
+   "seed_pmids": [
+    "26551552",
+    "10544196"
+   ],
+   "cell": "CL:0009044",
+   "objects": {
+    "mucosal immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002385"
+    }
+   }
   }
  ]
 }

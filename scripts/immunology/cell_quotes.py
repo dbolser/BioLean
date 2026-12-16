@@ -78,6 +78,12 @@ G2.18d pins both a candidate marker and a candidate function for tissue cells wi
 (`--ids` the batch's links, `sound --round g2.18d-markers` and `g2.18d-functions`).
 G2.18b batch 2 pins 20 more marker-only cells (group B) in its own block of the file; their run goes into
 immune_cells-markers-g2.18b2 (`--ids` the block's links, `sound --round g2.18b2`).
+G2.18d batch 2 pins 17 more group-C cells in a block of each file; their runs go into immune_cells-markers-g2.18d2 and
+immune_cells-functions-g2.18d2 (`--ids` the batch's links, `sound --round g2.18d2-markers` and `g2.18d2-functions`).
+`block-reviews` rereads batch 1's short cells: the candidate statements of the `# G2.18d batch 1` blocks that no other
+round confirmed, unseeded and limited to reviews, into immune_cells-g2.18d-reviews (`--max-papers 48 --per-query 12`,
+`sound --round g2.18d-reviews`):
+  uv run python scripts/immunology/cell_quotes.py block-reviews  # write data/immunology/cell_g2.18d_review_links.json
 
 Lineage of candidate-marker cells (task G2.18c). A cell with no marker was never in `links`, so one with no definition
 paper has no is_a statement either. `candidate-lineage` writes one for each cell of cell_marker_candidates.tsv with no
@@ -128,12 +134,17 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.18c-lineage': EVIDENCE / 'immune_cells-lineage-reviews',
           'g2.18d-markers': EVIDENCE / 'immune_cells-markers-g2.18d',
           'g2.18d-functions': EVIDENCE / 'immune_cells-functions-g2.18d',
-          'g2.18b2': EVIDENCE / 'immune_cells-markers-g2.18b2'}  # Opus: the dir + '-opus'
+          'g2.18b2': EVIDENCE / 'immune_cells-markers-g2.18b2',
+          'g2.18d-reviews': EVIDENCE / 'immune_cells-g2.18d-reviews',
+          'g2.18d2-markers': EVIDENCE / 'immune_cells-markers-g2.18d2',
+          'g2.18d2-functions': EVIDENCE / 'immune_cells-functions-g2.18d2'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
 CANDIDATE_REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_review_links.json'
 MARKER_CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_marker_candidate_links.json'  # G2.18a
 CANDIDATE_LINEAGE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_lineage_links.json'  # G2.18c
+BLOCK_REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_g2.18d_review_links.json'  # G2.18d: batch 1's short cells
+BLOCK_REVIEW = 'G2.18d batch 1'  # the block of both candidate files whose unconfirmed statements the round rereads
 REVIEW_FILTER = 'PUB_TYPE:review'
 LINEAGE_SEEDS = ROOT / 'data' / 'immunology' / 'cell_lineage_seeds.tsv'  # G2.16f: (cell, pmid, sentence) by hand
 LINEAGE_LINKS = ROOT / 'data' / 'immunology' / 'cell_lineage_links.json'
@@ -403,6 +414,41 @@ def cmd_candidate_reviews(check):
     print(f'{len(out)} candidate function statements without a confirmed quote, reviews only')
 
 
+def block_cells(path, block):
+    """The cells of the rows under the comment line `# {block}` of a candidate file, up to the next comment line."""
+    out, inside = [], False
+    with open(path, encoding='utf-8') as f:
+        for line in f:
+            if line.startswith('#'): inside = line[1:].strip().startswith(block); continue
+            if inside: out.append(line.split('\t', 1)[0])
+    return list(dict.fromkeys(out))
+
+
+def cmd_block_reviews(check):
+    """G2.18d: the candidate marker and function statements of BLOCK_REVIEW's cells that no other round confirmed,
+    unseeded, every query limited to reviews (G2.16d's round), into data/evidence/immune_cells-g2.18d-reviews."""
+    links = [k for f in (MARKER_CANDIDATE_LINKS, CANDIDATE_LINKS) for k in json.loads(f.read_text(encoding='utf-8'))['links']]
+    cells = set(block_cells(ic.MARKER_CANDIDATES, BLOCK_REVIEW)) | set(block_cells(CANDIDATES, BLOCK_REVIEW))
+    every = [k for f in (LINKS, CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS, CANDIDATE_LINEAGE_LINKS) if f.exists()
+             for k in json.loads(f.read_text(encoding='utf-8'))['links']]
+    have = set()  # not this round's own confirmations, so the file does not change once it has run
+    for rnd, d in ROUNDS.items():
+        if rnd != 'g2.18d-reviews' and (opus_dir(d) / 'marks.tsv').exists():
+            have |= {(r['cell'], r['statement']) for r in confirmed(every, read_tsv(d / 'marks.tsv'),
+                     read_tsv(opus_dir(d) / 'marks.tsv'), rejected_pairs()) if r['species'] in ic.QUOTE_SPECIES}
+    out = [k | {'seed_pmids': []} for k in links if k['cell'] in cells and (k['cell'], k['effect']) not in have]
+    text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'query_filter': REVIEW_FILTER, 'links': out},
+                      indent=1, ensure_ascii=False) + '\n'
+    if check:
+        if not BLOCK_REVIEW_LINKS.exists() or BLOCK_REVIEW_LINKS.read_text(encoding='utf-8') != text:
+            sys.exit(f'stale: {BLOCK_REVIEW_LINKS}; rerun `block-reviews`')
+    else:
+        BLOCK_REVIEW_LINKS.write_text(text, encoding='utf-8')
+    by = collections.Counter(k['effect'] for k in out)
+    print(f'{len(out)} statements of {BLOCK_REVIEW} without a confirmed quote ({", ".join(f"{k} {v}" for k, v in sorted(by.items()))}), '
+          f'{len({k["cell"] for k in out})} cells, reviews only')
+
+
 def cmd_lineage(check):
     """G2.16f: the is_a statements no round has confirmed, seeded only with the papers of LINEAGE_SEEDS, whose
     sentences were found by phrase search of Europe PMC full texts (definition-style sentences that name the cell
@@ -476,7 +522,7 @@ def cmd_pin():
     order = {k['id']: i for i, k in enumerate(links)}
     rows.sort(key=lambda x: (order[f'{x["cell"].replace(":", "_")}-{x["statement"].replace("_", "")}'], x['object'], int(x['pmid'])))
     with open(QUOTES, 'w', newline='', encoding='utf-8') as f:
-        f.write('# G2.16b, G2.16d, G2.17h, G2.18a, G2.18c and G2.18d quotes Haiku and Opus both marked sound (scripts/immunology/cell_quotes.py pin); '
+        f.write('# G2.16b, G2.16d, G2.17h, G2.18a, G2.18b, G2.18c and G2.18d quotes Haiku and Opus both marked sound (scripts/immunology/cell_quotes.py pin); '
                 'species is that of the cells the quote is about\n')
         w = csv.DictWriter(f, fieldnames=QUOTE_COLUMNS, delimiter='\t', lineterminator='\n')
         w.writeheader()
@@ -489,7 +535,7 @@ def cmd_pin():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('cmd', choices=['links', 'reviews', 'candidates', 'candidate-reviews', 'marker-candidates', 'lineage',
-                                    'candidate-lineage', 'sound', 'pin'])
+                                    'candidate-lineage', 'block-reviews', 'sound', 'pin'])
     ap.add_argument('--check', action='store_true', help='links, reviews, candidates: fail if the committed links file is stale (offline)')
     ap.add_argument('--round', choices=list(ROUNDS), default='g2.16b', help='sound: which round\'s Haiku marks')
     a = ap.parse_args()
@@ -498,6 +544,7 @@ def main():
      'marker-candidates': lambda: cmd_marker_candidates(a.check),
      'lineage': lambda: cmd_lineage(a.check),
      'candidate-lineage': lambda: cmd_candidate_lineage(a.check),
+     'block-reviews': lambda: cmd_block_reviews(a.check),
      'sound': lambda: cmd_sound(a.round), 'pin': cmd_pin}[a.cmd]()
 
 

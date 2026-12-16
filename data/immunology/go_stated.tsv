@@ -166,7 +166,7 @@ processes	GO:0002415	immunoglobulin transcytosis in epithelial cells mediated by
 processes	GO:0002417	B cell antigen processing and presentation mediated by B cell receptor uptake of antigen	0	0	
 processes	GO:0002418	immune response to tumor cell	2	2	
 processes	GO:0002419	T cell mediated cytotoxicity directed against tumor cell target	3	4	
-processes	GO:0002420	natural killer cell mediated cytotoxicity directed against tumor cell target	0	0	
+processes	GO:0002420	natural killer cell mediated cytotoxicity directed against tumor cell target	0	0	cells:quote
 processes	GO:0002421	B cell antigen processing and presentation following pinocytosis	0	0	
 processes	GO:0002423	natural killer cell mediated immune response to tumor cell	0	0	
 processes	GO:0002424	T cell mediated immune response to tumor cell	0	0	
@@ -177,7 +177,7 @@ processes	GO:0002428	antigen processing and presentation of peptide antigen via 
 processes	GO:0002429	immune response-activating cell surface receptor signaling pathway	3	2	
 processes	GO:0002430	complement receptor mediated signaling pathway	7	8	cells:go gocam:gocam
 processes	GO:0002431	Fc receptor mediated stimulatory signaling pathway	0	0	
-processes	GO:0002432	granuloma formation	0	0	cells:cl
+processes	GO:0002432	granuloma formation	0	0	cells:cl cells:quote
 processes	GO:0002434	immune complex clearance	1	1	
 processes	GO:0002435	immune complex clearance by erythrocytes	1	1	
 processes	GO:0002436	immune complex clearance by monocytes and macrophages	1	1	
@@ -207,9 +207,9 @@ processes	GO:0002461	tolerance induction dependent upon immune response	1	1
 processes	GO:0002462	tolerance induction to nonself antigen	0	0	
 processes	GO:0002463	central tolerance induction to nonself antigen	0	0	
 processes	GO:0002464	peripheral tolerance induction to nonself antigen	0	0	
-processes	GO:0002465	peripheral tolerance induction	0	0	
+processes	GO:0002465	peripheral tolerance induction	0	0	cells:quote
 processes	GO:0002466	peripheral tolerance induction to self antigen	0	0	
-processes	GO:0002467	germinal center formation	2	2	
+processes	GO:0002467	germinal center formation	2	2	cells:quote
 processes	GO:0002468	dendritic cell antigen processing and presentation	0	0	cells:cl
 processes	GO:0002469	myeloid dendritic cell antigen processing and presentation	3	3	cells:logdef
 processes	GO:0002470	plasmacytoid dendritic cell antigen processing and presentation	1	2	cells:logdef
@@ -448,7 +448,7 @@ processes	GO:0036037	CD8-positive, alpha-beta T cell activation	3	9	cells:logdef
 processes	GO:0036145	dendritic cell homeostasis	3	1	cells:logdef
 processes	GO:0036230	granulocyte activation	0	0	
 processes	GO:0036262	granulysin production	0	0	
-processes	GO:0036336	dendritic cell migration	2	1	cells:logdef gocam:gocam
+processes	GO:0036336	dendritic cell migration	2	1	cells:logdef cells:quote gocam:gocam
 processes	GO:0038096	Fc-gamma receptor signaling pathway involved in phagocytosis	3	1	reactome:pathway
 processes	GO:0038097	positive regulation of mast cell activation by Fc-epsilon receptor signaling pathway	0	0	
 processes	GO:0038123	toll-like receptor TLR1:TLR2 signaling pathway	3	2	gocam:gocam reactome:pathway
@@ -481,7 +481,7 @@ processes	GO:0043131	erythrocyte enucleation	0	0
 processes	GO:0043152	induction of bacterial agglutination	4	5	
 processes	GO:0043249	erythrocyte maturation	3	3	
 processes	GO:0043299	leukocyte degranulation	1	1	cells:logdef
-processes	GO:0043303	mast cell degranulation	12	12	
+processes	GO:0043303	mast cell degranulation	12	12	cells:quote
 processes	GO:0043307	eosinophil activation	0	0	
 processes	GO:0043308	eosinophil degranulation	5	4	cells:logdef
 processes	GO:0043312	neutrophil degranulation	4	4	cells:logdef reactome:pathway

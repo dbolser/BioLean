@@ -41,12 +41,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 96.7 percent: 291 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 8 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 762 of them. 4,915 claims on 2,841 terms, 2,139 local, no claim has evidence yet. Of the 10 rows not whole: 3.1.5.1-6 and 3.1.4.2-6 (history of ideas, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.8.2.3-1 (F7 for Haiku, G1.13q), and since the closure rebuild (G1.13s) 3.4.2-7 and 3.8.4.3-2 (ontology labels, G1.13t), 3.3.4.1-7 and 3.4.2-2 (fresh draws, G1.13u); Opus calls 3.8.2.3-1, 3.8.4.3-2 and 3.3.4.1-7 whole. 98.0 percent before G1.13s; 97.7 percent before G1.13p; 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 40.1 percent, set by cells since G2.19a, b (PR 183; 39.0 before, set by processes since G2.18b batch 2, PR 180): cells 231 of 576 (40.1; 188 without mouse evidence; 217 before G2.18b batch 2; 207 before G2.18d batch 1, PR 179; 191 before G2.18b batch 1, PR 175; unchanged by G2.18c, PR 174; 189 before G2.18a, PR 169; 188 before G2.17e batch 7, PR 165; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 311 of 662 (47.0; 290 after G2.19a, which counts the cells, Reactome and GO-CAM libraries' statements; 258 before, human experimental GO lines only), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157, 160, 165, 169, 174, 175, 179, 180 and 183 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 42.2 percent, set by cells since G2.19a, b (PR 183; 40.1 before G2.18d reviews round and batch 2, PR 187; 39.0 before G2.19a, b, set by processes since G2.18b batch 2, PR 180): cells 243 of 576 (42.2; 196 without mouse evidence; 231 before G2.18d reviews round and batch 2, PR 187; 217 before G2.18b batch 2; 207 before G2.18d batch 1, PR 179; 191 before G2.18b batch 1, PR 175; unchanged by G2.18c, PR 174; 189 before G2.18a, PR 169; 188 before G2.17e batch 7, PR 165; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 313 of 662 (47.3; 311 before G2.18d's cell functions, PR 187; 290 after G2.19a, which counts the cells, Reactome and GO-CAM libraries' statements; 258 before, human experimental GO lines only), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157, 160, 165, 169, 174, 175, 179, 180, 183 and 187 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 1 of 100 small (atypical HUS, G3.12k). Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 56.9 percent, now symptoms 33 of 58 (56.9; G3.13i added spastic/hyperactive bladder, postural tremor and neuronal loss in the CNS; 30 after G3.13g, which added dystonia, monotonic speech and visual hallucination; 27 after G3.16d, which added hallucinations and dysphagia; 25 after G3.13f, 21 after G3.13e, PR 141; 124 before D4), steps 35 of 38 (92.1; G3.16d reread the 15 zero-paper links, all 15 reached the bar; 21 after G3.13e, 20 after G3.16e, PR 137; 13 before), treatments 18 of 27 (66.7), genes 27 of 39 (69.2; G3.17t joined VPS13C at 3 papers, GAK still short; 26 after G3.17s, which joined LRRK2, FBXO7, MAPT and 5 hand-placed genes and finds a ceiling near 28 of 39 under D12; 18 after G3.17q, GPNMB contested; 16 after G3.17p, 14 after G3.17f, 11 before; Open Targets at 0.7, D12). Rheumatoid arthritis (second model, DisMech skeleton): lowest 50.0 percent (genes, since G3.10h); symptoms 19 of 36 (52.8; G3.10h joined joint swelling and limited mobility, PR 188; 17 after G3.10e joined 4 Felty infections by symptom-to-symptom links off the low neutrophil count, PR 185; 13 before, G3.8r); genes 36 of 72 (50.0; G3.8r hand-placed 9 genes on steps 1, 8, 9 and an Opus recheck joined IL23R and PADI2; 25 before, G3.8f, PR 112; ceiling about 49 of 72 under D12), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (2 at 0 since G3.15, unsearched). Friedreich ataxia lowest 7.0 percent (symptoms 4 of 57, G3.15o; 3 before; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 6 of 9 (G3.15o; 5 before, G3.15b, PR 122). Adrenoleukodystrophy lowest 2.2 percent (symptoms 2 of 92, unchanged by G3.15o; 0 before G3.15e, PR 143); gene 1 of 1, treatment 1 of 1 (G3.15e), steps 3 of 10 (G3.15b, PR 132; G3.15o's new spastic paraplegia chain ends on a term the checklist lacks, G3.15x). Gaucher disease lowest 6.8 percent (symptoms 10 of 147, G3.15o; 7 before; 0 before G3.15f, PR 146); gene 1 of 1, treatments 4 of 5 (G3.15g; 2 before, G3.15f; taliglucerase alfa unjoined, G3.15l), steps 16 of 21 (G3.15o; 13 before, G3.15b, PR 139). Fabry disease lowest 25.4 percent (symptoms 17 of 67, G3.15o; 16 after G3.15c, 12 before; 0 before G3.15h); gene 1 of 1, treatments 4 of 4 (G3.15h), steps 15 of 18 (G3.15o chaining fix; 14 before, G3.15b, PR 151). Alpha-mannosidosis lowest 19.6 percent (symptoms 18 of 92, G3.15p; 16 before; 0 before G3.15i); gene 1 of 1, treatment 1 of 1 (G3.15i), steps 5 of 5 (G3.15b, PR 152). Achondroplasia lowest 28.6 percent (symptoms 18 of 63, G3.15n; 14 after G3.15m, 8 before, 0 before G3.15b, PR 155); gene 1 of 1, treatment 1 of 1, steps 9 of 11 (G3.15m; 5 before; step 11 has no DisMech link, so 10 is the ceiling). Atypical HUS lowest 90.5 percent, counts (symptoms 19 of 21 after a D5 audit took 2 off and 4 joined, G3.12k; 17 before); genes 7 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
 
-- G2.18d done as PR 187 (cells 231 to 243 of 576, 42.2 percent); landing agent merging it.
 - G2.18c broad groupings lineage phrase search: Opus (personal), started 2026-12-16.
 - G3.12h sickle cell and hemophilia A genes and treatments: Opus (personal), started 2026-12-16.
 - G3.8s RA 10 moderate-mechanism genes: Opus (personal), started 2026-12-16.
@@ -407,7 +406,7 @@ Days 1 to 3:
   not conventional DCs by name. Splenic marginal zone macrophage's PMID 3888828 is mouse by its antibody (ER-TR9), not
   by its abstract's words (`cell_function_species.tsv`).
 - **G2.19 tasks: the processes share after the route study** (`docs/g2-processes-route.md`; ranked, each about an
-  hour). G2.19a, b landed (PR 183): processes 311 of 662 (47.0 percent), so cells (40.1) set G2 again, and the G2.18
+  hour). G2.19a, b landed (PR 183): processes 311 of 662 (47.0 percent; 313 since PR 187's cell functions), so cells (40.1; 42.2 since PR 187) set G2 again, and the G2.18
   cell tasks move G2 now. `import_go.py --gaps` prints the groups; after G2.19b the narrower-process and regulation
   rules also see the new statements, so groups 4, 5, 8 and 9 are 70, 86, 24 and 132 (the doc's 67, 89, 21, 135).
   Code tasks: Opus or Sol.
@@ -433,8 +432,8 @@ Days 1 to 3:
     (164 do). Rule 5: Haiku with Opus recheck, as G2.17e; sample 10 first, since these terms are rarer in papers than
     cell names. Then the 21 processes only a regulator is stated for (group 8: NK cell cytokine production).
 - **G2.18 tasks: the cells share after the route study** (`docs/g2-cells-route.md`; ranked, each about an hour).
-  Cells passed processes in G2.18b batch 2 (231 of 576, 40.1 percent), so processes (39.0) now set G2; more cells
-  raise G2 only once processes rise too. Groups A to G are the doc's.
+  Cells are at 243 of 576 (42.2 percent) since G2.18d batch 2 (PR 187); with PR 183 landed (processes 47.0) cells
+  set G2, so each cell gained raises G2. Groups A to G are the doc's.
   - **G2.18b Markers for the 48 cells that lack only a marker** (bulk, 2 batches; expected gain 20 to 25; after
     G2.18a). Group B: plasmacytoid dendritic cell, M1 and M2 macrophage, Tr1, T-helper 22, helper T cell, the innate
     lymphoid groups, mast cells, 11 cycling cells. Pin one or two markers per cell from the CL definition text (about
@@ -470,23 +469,25 @@ Days 1 to 3:
   - **G2.18d Tissue cells with a paper but no marker or function** (bulk, 3 batches of 18; expected gain 15; after
     G2.18a). Group C, 54 cells: lung, uterine, placental and brain-border macrophages, osteoclasts, resident memory T
     cells. Pin a candidate marker and a candidate function from the definition's own papers (full text), then search.
-    **Batch 1 done (PR 179): 10 of 18 gained.** Remaining 36 unpinned, mostly with closed-access definition papers:
-    connective tissue type mast cell, band form basophil and eosinophil, mononuclear osteoclast, the 2 odontoclasts,
-    immature NK cell, tissue-resident macrophage, CNS macrophage, MALT macrophage, short lived plasma cell, ILC1,
-    melanophage, epithelioid macrophage, the 2 Vgamma1.1 thymocytes, immature microglial cell, memory Treg, Peyer's
-    patch lymphocyte and follicular dendritic cell, lymph node mantle zone B cell, small intestine lamina propria
-    lymphocyte, germinal center T cell, exhausted T cell, segmented neutrophil of bone marrow, lung parenchyma
-    resident eosinophil, M0 macrophage, kidney resident dendritic cell, hepatic pit cell, peripheral blood lymphocyte,
-    lung migratory dendritic cell, uterine resident macrophage, choroid epiplexus, stromal choroid plexus and dural
-    macrophages, pancreatic islet macrophage. Pinned but short (rows in the G2.18d blocks of both candidate files):
-    stem cell memory CD4 T cell (no function quote) and CD8 T cell (no marker quote), lung resident memory CD8 T cell
-    (CD69 not kept; D9 leaves few markers: CD103 is its child's, CD49a and CXCR6 its parent's), placental resident
-    macrophage (CD14 quotes were about Hofbauer cells; no function quote), multinuclear osteoclast (marker kept; its
-    one function quote was about osteoclasts as a whole), V1delta gamma-delta T cell, metallothionein-positive alveolar
-    macrophage and border associated macrophage (nothing kept). Partial review-round and batch 2 work (stopped
-    2026-12-14 09:40 UTC) is on branch `t3/g2-18d-cells-batch-two`; resume from there. Cells passed processes, so this
-    moves G2 only after processes rise (G2.19). Next: a reviews round (`PUB_TYPE:review`,
-    `--max-papers 48`) for these 8, then batch 2.
+    **Batch 1 done (PR 179): 10 of 18 gained. Reviews round and batch 2 done (PR 187): 4 of batch 1's 8 short cells
+    and 8 of batch 2's 17 gained.** Remaining 19 unpinned, which need hard choices under D9 (their parents or
+    children hold the obvious markers and functions): band form basophil and eosinophil, the 2 odontoclasts, immature
+    NK cell, CNS macrophage (phagocytosis is its child microglia's), MALT macrophage, the 2 Vgamma1.1 thymocytes,
+    immature microglial cell, Peyer's patch lymphocyte and follicular dendritic cell, lymph node mantle zone B cell,
+    exhausted T cell (every candidate function is a child's), M0 macrophage, peripheral blood lymphocyte, uterine
+    resident macrophage, choroid epiplexus and stromal choroid plexus macrophages. Pinned but short (rows in the
+    G2.18d blocks of both candidate files): from batch 1, V1delta gamma-delta T cell (no CX3CR1 quote), placental
+    resident macrophage (CD14 quotes again about Hofbauer cells, its child), metallothionein-positive alveolar
+    macrophage (no zinc-response quote), multinuclear osteoclast (no collagen catabolism quote; the reviews round
+    rereads only statements no round confirmed); from batch 2, memory Treg (nothing kept), kidney resident dendritic
+    cell, hepatic pit cell, tissue-resident macrophage and short lived plasma cell (function kept, no marker: the
+    plasma cell's one Ki-67 quote says low), epithelioid macrophage (function kept; its E-cadherin quote is about
+    zebrafish), dural macrophage, segmented neutrophil of bone marrow and small intestine lamina propria lymphocyte
+    (marker kept, no function). **Next step:** a reviews round for batch 2's 9 short cells. First make `block-reviews` take
+    the block name and derive its links file and round from it (batch 2: `cell_g2.18d2_review_links.json`, round
+    `g2.18d2-reviews`): today `BLOCK_REVIEW_LINKS` and the round `g2.18d-reviews` are fixed, so changing only
+    `BLOCK_REVIEW` would overwrite batch 1's links file and break its `--check` test. Then batch 3 from the 19
+    unpinned; each cell gained now raises G2.
   - **G2.18e Place or state axioms where a marker would stand** (code, small; gain 29 at once; only if Dan says
     yes). Import `part_of` and `located_in` to UBERON and the PATO state axioms on the 97 no-marker cells CL defines
     that way, as a fourth group printed on its own line.
@@ -926,10 +927,11 @@ Any time:
 - **The `claude` CLI login on this machine has expired** (found 2026-12-14 by G2.18a). Scripts that call models
   through the CLI fail ("this login reached its time limit"); agents fall back to answering the calls with subagents
   (`--pending`), which works but is slower. Fix: `claude auth login`, or `claude setup-token` and set
-  `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs.
+  `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs. **Works again on 2026-12-16:** G2.18d's reviews round and batch 2
+  (PR 187) ran every model call through the CLI; check with `claude -p --model haiku "say ok"` before using `--pending`.
 
 - **Processes share: three questions (G2.19, `docs/g2-processes-route.md`).** The two tasks that need no decision
-  landed (G2.19a, b, PR 183): 311 of 662 (47.0); cells (40.1) set G2 now. The rest hangs on these.
+  landed (G2.19a, b, PR 183): 311 of 662 (47.0); cells (42.2, PR 187) set G2 now. The rest hangs on these.
   (1) **May mouse evidence count for a process, as D8 allows for cells?** 149 missing processes have a mouse
   experiment with a paper and no human one. Options: (a) no; (b) only where GO's curators already carried it to the
   human gene: 363 (54.8); (c) any mouse experiment with a paper, stated in a mouse context, no-mouse number beside:
@@ -1119,6 +1121,16 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-16 pull request 187 (G2.18d reviews round and batch 2, Opus 5.5): **cells share 231 to 243 of 576 (40.1 to
+  42.2 percent; 188 to 196 without mouse).** Reviews round (`block-reviews`: batch 1's 12 unconfirmed statements on
+  its 8 short cells, unseeded, reviews only, 48 papers): 4 gained (stem cell memory CD4 and CD8 T cells, lung resident
+  memory CD8 T cell, border associated macrophage). Batch 2 pinned 21 markers and 18 functions on 17 more group-C
+  cells; 8 gained (connective tissue type mast cell, mononuclear osteoclast, ILC1, germinal center T cell, lung
+  parenchyma resident eosinophil, lung migratory dendritic cell, pancreatic islet macrophage, melanophage). Haiku
+  sound, Opus kept: reviews 44 to 30, batch 2 markers 39 to 22, functions 40 to 36; the lead rejected 5 more (2 CD14
+  quotes about Hofbauer cells, 1 hedged "may trigger", 1 Ki-67 "low expression", 1 on mature neutrophils in general).
+  D9 refused no row in code. The `claude` CLI works again, so no call went through `--pending`.
 
 - 2026-12-16 pull request 188 (G3.10h RA, the 4 symptoms one paper short, Opus 5.5): **symptoms 17 to 19 of 36
   (47.2 to 52.8 percent), so genes (50.0) are now RA's lowest share.** Joint swelling and limited mobility joined by seeding
