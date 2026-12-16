@@ -1172,7 +1172,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-16 pull request PRNUM (G3.12g, Opus 5.5): **No step shares an entity; a gain or loss stays a sign, not a
+- 2026-12-16 pull request 211 (G3.12g, Opus 5.5): **No step shares an entity; a gain or loss stays a sign, not a
   new entity; no measure moves.** The shared ids the task named (aHUS's two thrombosis steps, multiple sclerosis,
   Netherton) were already settled by PR 142's `step_terms.tsv` rows: `shared_ids` is 0 in all 33 skeletons, and a
   rerun of `dismech_skeleton.py` changes no file. Decision, in `docs/disease-skeletons.md` rule 1: a step whose term
