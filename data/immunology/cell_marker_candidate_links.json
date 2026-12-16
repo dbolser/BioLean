@@ -331,11 +331,15 @@
    "effect": "marker",
    "targets": [
     "HDC",
-    "MS4A2"
+    "MS4A2",
+    "CRLF2",
+    "IL2RA"
    ],
    "need": 1,
    "meaning": "A fully differentiated basophil, a granular leukocyte with an irregularly shaped, pale-staining nucleus that is partially constricted into two lobes, and with cytoplasm that contains coarse granules of variable size. Basophils contain vasoactive amines such as histamine and serotonin, which are released on appropriate stimulation. Also called: mature basophil leucocyte; mature basophil leukocyte.",
    "seed_pmids": [
+    "35572064",
+    "36537621",
     "18466030",
     "19231594",
     "20837449"
@@ -349,6 +353,14 @@
     "MS4A2": {
      "rel": "RO:0002292",
      "curie": "HGNC:7316"
+    },
+    "CRLF2": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:14281"
+    },
+    "IL2RA": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6008"
     }
    }
   },
@@ -385,11 +397,13 @@
    "effect": "marker",
    "targets": [
     "CD68",
-    "HLA-DRA"
+    "HLA-DRA",
+    "LAMP2"
    ],
    "need": 1,
    "meaning": "A tissue-resident macrophage of the renal glomerular mesangium involved in the disposal and degradation of filtration residues, presentation of antigen to T cells and in tissue remodeling.",
    "seed_pmids": [
+    "21170388",
     "1600140",
     "16146841"
    ],
@@ -402,6 +416,10 @@
     "HLA-DRA": {
      "rel": "RO:0002292",
      "curie": "HGNC:4947"
+    },
+    "LAMP2": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6501"
     }
    }
   },
@@ -459,11 +477,15 @@
    "effect": "marker",
    "targets": [
     "VCAM1",
-    "HMOX1"
+    "HMOX1",
+    "CHRNA7",
+    "FFAR4"
    ],
    "need": 1,
    "meaning": "A secondary lymphoid organ macrophage found in the spleen.",
    "seed_pmids": [
+    "40613006",
+    "28183801",
     "15771589",
     "16322748"
    ],
@@ -476,6 +498,14 @@
     "HMOX1": {
      "rel": "RO:0002292",
      "curie": "HGNC:5013"
+    },
+    "CHRNA7": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1960"
+    },
+    "FFAR4": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:19061"
     }
    }
   },
@@ -535,11 +565,14 @@
    "agent": "gut-associated lymphoid tissue macrophage",
    "effect": "marker",
    "targets": [
-    "CD163"
+    "CD163",
+    "CLEC7A"
    ],
    "need": 1,
    "meaning": "A mucosa-associated lymphoid tissue macrophage found in the mucosa-associated lymphoid tissues of the gut.",
    "seed_pmids": [
+    "36839807",
+    "33425491",
     "19906191"
    ],
    "cell": "CL:0000885",
@@ -547,6 +580,10 @@
     "CD163": {
      "rel": "RO:0002292",
      "curie": "HGNC:1631"
+    },
+    "CLEC7A": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:14558"
     }
    }
   },
@@ -556,11 +593,14 @@
    "agent": "nasal and broncial associated lymphoid tissue macrophage",
    "effect": "marker",
    "targets": [
-    "CD68"
+    "CD68",
+    "ADGRE1"
    ],
    "need": 1,
    "meaning": "A mucosa-associated lymphoid tissue macrophage found in the nasal and bronchial mucosa-associated lymphoid tissues.",
    "seed_pmids": [
+    "35196817",
+    "1396454",
     "16048540"
    ],
    "cell": "CL:0000886",
@@ -568,6 +608,10 @@
     "CD68": {
      "rel": "RO:0002292",
      "curie": "HGNC:1693"
+    },
+    "ADGRE1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:3336"
     }
    }
   },
