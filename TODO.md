@@ -48,6 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.12r evidence search, cystic fibrosis first: Opus 5.5, started 2026-12-16 20:1x UTC.
 - G3.15z Cystinosis gene and treatment joins: Opus 5.5, started 2026-12-16 21:1x UTC.
+- G3.12g Steps that share an entity: Opus 5.5, started 2026-12-16 22:3x UTC.
 
 ## Ready
 
