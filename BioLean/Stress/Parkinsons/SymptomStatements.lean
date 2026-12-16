@@ -342,4 +342,41 @@ def dopamine_neurogenicBladder : Statement where
     { pmid := 41459336, year := 2025, kind := .observational, polarity := .supports, note := "Although the exact pathophysiology remains unclear, evidence has suggested that degeneration of the nigrostriatal dopaminergic system impairs the inhibitory control of the micturition reflex, resulting in detrusor overactivity (Sakakibara et al., 2014; Qin et al., 2021). Functional neuroimaging studies have demonstrated reduced dopamine transporter activity in patients with PD who have lower urinary tract symptoms, further supporting this mechanism (Qin et al., 2021)." }
   ]
 
+def dopamine_hyperactiveBladder : Statement where
+  id := "dopamine_hyperactiveBladder"
+  text := "striatal dopamine signalling lowers spastic/hyperactive bladder"
+  claim := .effect striatalDopamine .neg (.phenotype hyperactiveBladder)
+  evidence := [
+    { pmid := 40783248, year := 2025, kind := .observational, polarity := .supports, note := "The hypothesis most widely proposed to explain neurogenic bladder symptoms in PD is that cell loss in the substantia nigra may cause detrusor hyperactivity due to a loss in the D1 receptor-mediated tonic inhibition of the micturition reflex, although other causes including anti-parkinsonian medication cortical effects have been considered.1" },
+    { pmid := 41459336, year := 2025, kind := .observational, polarity := .supports, note := "Although the exact pathophysiology remains unclear, evidence has suggested that degeneration of the nigrostriatal dopaminergic system impairs the inhibitory control of the micturition reflex, resulting in detrusor overactivity (Sakakibara et al., 2014; Qin et al., 2021)." }
+  ]
+
+-- circuit_gaitImbalance: no sound quote, no statement.
+
+def circuit_posturalTremor : Statement where
+  id := "circuit_posturalTremor"
+  text := "basal ganglia circuit dysfunction raises postural tremor"
+  claim := .effect circuitDysfunction .pos (.phenotype posturalTremor)
+  evidence := [
+    { pmid := 22382359, year := 2012, kind := .review, polarity := .supports, note := "We have suggested a new ‘dimmer-switch model’ of parkinsonian tremor (Helmich et al., 2011b): depletion of pallidal dopamine (and possibly serotonin) causes pathological activity in the striato-pallidal circuit that triggers—through the motor cortex—tremor-related activity in the cerebello-thalamo-cortical circuit. This striato-pallidal activity can only emerge under motorically static conditions when the basal ganglia are not involved in voluntary motor behaviour, explaining why classical Parkinson's disease tremor is seen both at rest and during fixed postural holding (re-emergent tremor)." },
+    { pmid := 42097154, year := 2026, kind := .review, polarity := .supports, note := "Parkinson's disease tremor typically presents as a unilateral 4 to 6 Hz rest tremor, with re-emergent postural components or pure postural in some, driven by abnormal pallido-thalamo-cortical (PTC) oscillations and modulated by cerebellar inputs." }
+  ]
+
+-- circuit_focalDystonia: no sound quote, no statement.
+
+def aggregation_neuronLossCNS : Statement where
+  id := "aggregation_neuronLossCNS"
+  text := "alpha-synuclein aggregation raises neuronal loss in central nervous system"
+  claim := .effect inclusionAssembly .pos (.phenotype neuronLossCNS)
+  evidence := [
+    { pmid := 15791003, year := 2005, kind := .inVitro, polarity := .supports, note := "The results demonstrated that in a primary mesencephalic neuron-glia culture system, extracellular aggregated human alpha-synuclein indeed activated microglia; microglial activation enhanced dopaminergic neurodegeneration induced by aggregated alpha-synuclein." },
+    { pmid := 23161999, year := 2012, kind := .mechanistic, polarity := .supports, note := "Lewy pathology accumulation resulted in progressive loss of dopamine neurons in the substantia nigra pars compacta, but not in the adjacent ventral tegmental area, and was accompanied by reduced dopamine levels culminating in motor deficits." },
+    { pmid := 41507136, year := 2026, kind := .mechanistic, polarity := .supports, note := "As a pathological hallmark of Parkinson's disease (PD), a-synucleinopathy induces various cellular damages, including calcium overload, mitochondrial and autophagic dysfunction, ultimately resulting in dopaminergic neuron death." },
+    { pmid := 42459575, year := 2026, kind := .mechanistic, polarity := .supports, note := "Furthermore, in vivo studies have shown that inoculating seeding-competent alpha-synuclein fibrils into the brain accelerates the spread of pathology and neuronal death." }
+  ]
+
+-- aggregation_corticalAtrophy: no sound quote, no statement.
+
+-- aggregation_globalBrainAtrophy: no sound quote, no statement.
+
 end BioLean.Stress.Parkinsons

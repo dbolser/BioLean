@@ -1,5 +1,5 @@
 {
- "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first. G3.13c adds sleep disturbance (aggregation, step 4), anxiety and fatigue (DisMech's raphe step 11 for anxiety, stated in Lean as lowered serotonergic synaptic transmission, which is what the quotes measure, as striatal dopamine is for step 2; step 11 itself is not joined) and dyskinesia (levodopa: a treatment-to-symptom link, as dyskinesia in Parkinson's is mostly levodopa-induced). G3.13d adds falls, axial, limb and leg dystonia and hypometric saccades (basal ganglia circuit, step 3) and urinary incontinence, nocturia and neurogenic bladder (striatal dopamine, step 2, as urinary urgency), and gives hyposmia, anosmia and constipation 'imported_pmids': DisMech's papers and the papers earlier searches quoted for them, read before any new search (scripts/diseases/symptom_seeds.py merges them after HPO's). G3.13e adds depression by the serotonergic route (S-depressionSerotonin, DisMech step 11).",
+ "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first. G3.13c adds sleep disturbance (aggregation, step 4), anxiety and fatigue (DisMech's raphe step 11 for anxiety, stated in Lean as lowered serotonergic synaptic transmission, which is what the quotes measure, as striatal dopamine is for step 2; step 11 itself is not joined) and dyskinesia (levodopa: a treatment-to-symptom link, as dyskinesia in Parkinson's is mostly levodopa-induced). G3.13d adds falls, axial, limb and leg dystonia and hypometric saccades (basal ganglia circuit, step 3) and urinary incontinence, nocturia and neurogenic bladder (striatal dopamine, step 2, as urinary urgency), and gives hyposmia, anosmia and constipation 'imported_pmids': DisMech's papers and the papers earlier searches quoted for them, read before any new search (scripts/diseases/symptom_seeds.py merges them after HPO's). G3.13e adds depression by the serotonergic route (S-depressionSerotonin, DisMech step 11). G3.13i adds links for checklist symptoms with none: spastic/hyperactive bladder (striatal dopamine, step 2), gait imbalance, postural tremor and focal dystonia (basal ganglia circuit, step 3), neuronal loss in the CNS, cerebral cortical atrophy and global brain atrophy (alpha-synuclein aggregation, step 4); chronic constipation is a hand link in parkinsons_step_links.json (enteric alpha-synuclein seeding, as constipation).",
  "context": "Parkinson's disease",
  "lean": {
   "imports": [
@@ -1221,6 +1221,202 @@
     }
    },
    "seed_pmids": []
+  },
+  {
+   "id": "S-hyperactiveBladder",
+   "checklist": "symptoms",
+   "item_id": "HP:0005340",
+   "item_label": "Spastic/hyperactive bladder",
+   "dismech_step": "2",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Spastic/hyperactive bladder",
+   "meaning": "Loss of dopamine in the striatum (nigrostriatal dopaminergic denervation, and so loss of the D1-mediated tonic inhibition of the micturition reflex) causes a hyperactive bladder (overactive bladder, detrusor overactivity or hyperactivity, uninhibited bladder contractions) in Parkinson's disease. The quote itself must name striatal, nigrostriatal or basal ganglia dopamine (its loss, deficiency or denervation, or loss of the substantia nigra's dopaminergic cells, e.g. on dopamine transporter imaging) and a hyperactive or overactive bladder or detrusor overactivity, and say that the loss causes, underlies or correlates with it. Urgency, frequency or nocturia named alone are other checklist terms; a symptom's response to a drug alone, or a list of bladder symptoms with no cause, is not the link.",
+   "lean": {
+    "name": "dopamine_hyperactiveBladder",
+    "text": "striatal dopamine signalling lowers spastic/hyperactive bladder",
+    "claim": ".effect striatalDopamine .neg (.phenotype hyperactiveBladder)",
+    "entity": "hyperactiveBladder",
+    "via": {
+     "rule": "viaProcess",
+     "from": "lit neuronLoss_dopamine"
+    }
+   },
+   "seed_pmids": [
+    "41459336",
+    "40783248",
+    "41947851",
+    "42228195"
+   ],
+   "imported_pmids": {
+    "earlier search (papers quoted for urinary urgency, nocturia or neurogenic bladder naming detrusor overactivity or overactive bladder, G3.13d, f)": [
+     "41459336",
+     "40783248",
+     "41947851",
+     "42228195"
+    ]
+   }
+  },
+  {
+   "id": "S-gaitImbalance",
+   "checklist": "symptoms",
+   "item_id": "HP:0002141",
+   "item_label": "Gait imbalance",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Gait imbalance",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus, brainstem and cortex, exaggerated beta oscillations) causes gait imbalance (impaired balance while walking) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and impaired balance (imbalance, balance impairment or loss of balance, in gait or posture), and say that the first causes, drives or underlies the second. Postural instability named alone is another checklist term. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_gaitImbalance",
+    "text": "basal ganglia circuit dysfunction raises gait imbalance",
+    "claim": ".effect circuitDysfunction .pos (.phenotype gaitImbalance)",
+    "entity": "gaitImbalance",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "25085748"
+   ]
+  },
+  {
+   "id": "S-posturalTremor",
+   "checklist": "symptoms",
+   "item_id": "HP:0002174",
+   "item_label": "Postural tremor",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Postural tremor",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus, brainstem and cortex, exaggerated beta oscillations) causes postural tremor (tremor while a limb is held in a fixed position, including re-emergent tremor) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and postural or re-emergent tremor, and say that the first causes, drives or underlies the second. Rest tremor, or tremor with no posture named, is not this symptom. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_posturalTremor",
+    "text": "basal ganglia circuit dysfunction raises postural tremor",
+    "claim": ".effect circuitDysfunction .pos (.phenotype posturalTremor)",
+    "entity": "posturalTremor",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "11222808",
+    "11462174",
+    "42097154"
+   ],
+   "imported_pmids": {
+    "earlier search (paper quoted for pill-rolling tremor naming re-emergent postural tremor, G3.13g)": [
+     "42097154"
+    ]
+   }
+  },
+  {
+   "id": "S-focalDystonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0004373",
+   "item_label": "Focal dystonia",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Focal dystonia",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus, brainstem and cortex, exaggerated beta oscillations) causes focal dystonia (dystonia of one body part: foot or toe dystonia, blepharospasm, cervical dystonia, writer's cramp) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and focal dystonia (or dystonia named in one body part), and say that the first causes, drives or underlies the second. Dystonia with no body part named is another checklist term. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_focalDystonia",
+    "text": "basal ganglia circuit dysfunction raises focal dystonia",
+    "claim": ".effect circuitDysfunction .pos (.phenotype focalDystonia)",
+    "entity": "focalDystonia",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "11222808"
+   ]
+  },
+  {
+   "id": "S-neuronLossCNS",
+   "checklist": "symptoms",
+   "item_id": "HP:0002529",
+   "item_label": "Neuronal loss in central nervous system",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Neuronal loss in central nervous system",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites, alpha-synuclein aggregates, inclusions or fibrils) causes neuronal loss in the central nervous system (death or loss of neurons in the substantia nigra, brainstem, limbic system or cortex) in Parkinson's disease. The quote itself must name alpha-synuclein aggregation or Lewy pathology and the loss, death or degeneration of neurons in the brain or spinal cord (loss of nigral dopaminergic neurons counts, being neuronal loss in the CNS), and say that the pathology causes, drives, underlies or correlates with it. Animal and cell studies count when the neurons are central. Alpha-synuclein levels, expression or overexpression alone is not the agent. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_neuronLossCNS",
+    "text": "alpha-synuclein aggregation raises neuronal loss in central nervous system",
+    "claim": ".effect inclusionAssembly .pos (.phenotype neuronLossCNS)",
+    "entity": "neuronLossCNS"
+   },
+   "seed_pmids": [
+    "26942284",
+    "39241780",
+    "42459575",
+    "31255487",
+    "23161999",
+    "42419222",
+    "42942875",
+    "15791003",
+    "41507136"
+   ],
+   "imported_pmids": {
+    "earlier search (papers quoted on other Parkinson's links that name alpha-synuclein pathology and neuronal loss, G3.16, G3.8)": [
+     "39241780",
+     "42459575",
+     "31255487",
+     "23161999",
+     "42419222",
+     "42942875",
+     "15791003",
+     "41507136"
+    ]
+   }
+  },
+  {
+   "id": "S-corticalAtrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002120",
+   "item_label": "Cerebral cortical atrophy",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Cerebral cortical atrophy",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites, alpha-synuclein aggregates, inclusions or fibrils) causes cerebral cortical atrophy (cortical thinning, cortical grey-matter loss) in Parkinson's disease. The quote itself must name alpha-synuclein aggregation or Lewy pathology and atrophy, thinning or grey-matter volume loss of the cerebral cortex or a cortical region, and say that the pathology causes, drives, underlies or correlates with it. Atrophy of subcortical structures only (hippocampus, striatum, thalamus) or of the whole brain is another term. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_corticalAtrophy",
+    "text": "alpha-synuclein aggregation raises cerebral cortical atrophy",
+    "claim": ".effect inclusionAssembly .pos (.phenotype corticalAtrophy)",
+    "entity": "corticalAtrophy"
+   },
+   "seed_pmids": [
+    "23804577",
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-globalBrainAtrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002283",
+   "item_label": "Global brain atrophy",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Global brain atrophy",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites, alpha-synuclein aggregates, inclusions or fibrils) causes global brain atrophy (diffuse loss of brain volume, with enlarged ventricles) in Parkinson's disease. The quote itself must name alpha-synuclein aggregation or Lewy pathology and atrophy or volume loss of the whole brain (global, diffuse or generalised brain atrophy, whole-brain volume loss, or ventricular enlargement), and say that the pathology causes, drives, underlies or correlates with it. Atrophy of one region only is another term. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_globalBrainAtrophy",
+    "text": "alpha-synuclein aggregation raises global brain atrophy",
+    "claim": ".effect inclusionAssembly .pos (.phenotype globalBrainAtrophy)",
+    "entity": "globalBrainAtrophy"
+   },
+   "seed_pmids": [
+    "23526723",
+    "18570303"
+   ]
   }
  ]
 }
