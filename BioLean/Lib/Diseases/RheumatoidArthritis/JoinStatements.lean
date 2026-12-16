@@ -1012,6 +1012,6 @@ def gene_LBH_synovialHyperplasia : Statement where
     { pmid := 42178582, year := 2026, kind := .review, polarity := .supports, note := "Ekwall AK and colleagues reported that LBH deficiency increased fibroblast-like synoviocyte proliferation; conversely, LBH overexpression significantly inhibited cell growth [12]." }
   ]
 
--- gene_CLNK_synovialHeterogeneity: no sound quote, no statement.
+-- gene_CLNK_autoimmuneResponse: no sound quote, no statement.
 
 end BioLean.Diseases.RheumatoidArthritis

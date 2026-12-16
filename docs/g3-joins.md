@@ -5512,3 +5512,13 @@ Result: RA's shares do not move; EOMES's statement goes from unsupported to esta
         --joins $L $R/JoinStatements.lean --out $R/Chains.lean
 
 CLNK sits on step 15 the same way (G3.8s, "leukocyte activation", not joined): G3.4e.
+
+## G3.4e: CLNK moved to the autoimmune response (RA)
+
+CLNK sat on step 15 by G3.8s's hand placement, its meaning still reading the step as leukocyte activation, the reading
+G3.4b retired. CLNK (MIST) is an SLP-76-family adaptor for B-cell receptor, T-cell and mast-cell Fc epsilon RI
+signalling; GO places it by mast-cell degranulation (IBA, step 15's old term) and by NK-cell cytokine production (IEA
+only, step 2). Neither names an RA step well; lymphocyte activation is step 1, Autoimmune Response, where the T-cell
+activation links already sit. CLNK moves by hand to step 1 (`gene_link_decisions.tsv`, `dismech_step` 1), meaning
+rewritten to lymphocyte (or mast-cell immunoreceptor) activation. No search: CLNK had no sound quote, so nothing
+moves. Its cached marks were checked against the old meaning; a new search should recheck them. Rerun as G3.4c.
