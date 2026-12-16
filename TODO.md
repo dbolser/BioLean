@@ -1142,7 +1142,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-16 PR TBD (G3.19-a, the G3.12r part, Opus 5.5): **cystic fibrosis and malaria searched (PubMed fallback,
+- 2026-12-16 pull request 221 (G3.19-a, the G3.12r part, Opus 5.5): **cystic fibrosis and malaria searched (PubMed fallback,
   Europe PMC was down the whole run).** Cystic fibrosis: symptoms 0 to 5 of 21 (failure to thrive, recurrent
   respiratory infections, focal biliary cirrhosis, male infertility, chronic sinusitis), steps 0 to 15 of 29; gene
   (CFTR) and 11 treatments stay 0, so lowest stays 0. 59 links, 153 Opus-kept quotes, 46 links at the bar. Malaria:
