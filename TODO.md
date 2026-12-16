@@ -2188,6 +2188,9 @@ file (commit before this one) and the docs named there.
 
 ## Bugs to fix
 
+- **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
+  Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
+  inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).
 - **The recheck's study type is lost when it agrees on the verdict** (from the PR 153 review). `apply_recheck` takes
   the recheck's fields only when mark or sound differ, so a quote Opus keeps keeps Haiku's `study_type`, and the Lean
   evidence kind (and its weight in `EvidenceModel.standard`) follows Haiku. 64 sound quotes in 15 folders have a
