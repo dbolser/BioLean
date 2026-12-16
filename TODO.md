@@ -1118,7 +1118,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-16 pull request PRNUM (G3.15b cystinosis, Opus 5.5): **cystinosis symptoms 0 to 28 of 92 (30.4 percent),
+- 2026-12-16 pull request 204 (G3.15b cystinosis, Opus 5.5): **cystinosis symptoms 0 to 28 of 92 (30.4 percent),
   steps 0 to 7 of 7; lowest share stays 0** (CTNS and cysteamine unjoined, G3.15z). Ceiling on this skeleton 44 of 92
   symptoms. 64 links at 24 papers (Opus queries and extraction, Haiku check, Opus recheck of all 262 quotes): Haiku 117
   sound, Opus 176, the lead's D5 audit kept 146 on 39 links, turned down 30 (narrower terms, one-patient readings,
