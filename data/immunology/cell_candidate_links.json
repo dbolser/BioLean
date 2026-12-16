@@ -4748,6 +4748,164 @@
      "curie": "GO:0002385"
     }
    }
+  },
+  {
+   "id": "CL_0000878-function",
+   "kind": "cell",
+   "agent": "central nervous system macrophage",
+   "effect": "function",
+   "targets": [
+    "immune response in brain or nervous system"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage found in the central nervous system. Also called: CNS macrophage.",
+   "seed_pmids": [
+    "27135602",
+    "38347231",
+    "16322748"
+   ],
+   "cell": "CL:0000878",
+   "objects": {
+    "immune response in brain or nervous system": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002383"
+    }
+   }
+  },
+  {
+   "id": "CL_0002412-function",
+   "kind": "cell",
+   "agent": "Vgamma1.1-positive, Vdelta6.3-positive thymocyte",
+   "effect": "function",
+   "targets": [
+    "interleukin-4 production"
+   ],
+   "need": 1,
+   "meaning": "A gamma-delta receptor that expresses Vgamma1.1-Vdelta6.3 chains in the T-cell receptor. Also called: Vg1.1+Vd6.3+ T cell.",
+   "seed_pmids": [
+    "19617548",
+    "20174563",
+    "36926655",
+    "32979762",
+    "35757696"
+   ],
+   "cell": "CL:0002412",
+   "objects": {
+    "interleukin-4 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032633"
+    }
+   }
+  },
+  {
+   "id": "CL_0009014-function",
+   "kind": "cell",
+   "agent": "Peyer's patch lymphocyte",
+   "effect": "function",
+   "targets": [
+    "immune response in gut-associated lymphoid tissue"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte that is part of a Peyer's patch. These cells have a major role in driving the immune response to antigens sampled from the intestinal lumen, and in regulating the formation of follicle-associated epithelium and M cells in Peyer's patches by converting interstitial enterocytes into M cells. Also called: Peyer's patch resident lymphocyte.",
+   "seed_pmids": [
+    "23525039",
+    "9252325"
+   ],
+   "cell": "CL:0009014",
+   "objects": {
+    "immune response in gut-associated lymphoid tissue": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002387"
+    }
+   }
+  },
+  {
+   "id": "CL_4030030-function",
+   "kind": "cell",
+   "agent": "peripheral blood lymphocyte",
+   "effect": "function",
+   "targets": [
+    "lymphocyte proliferation"
+   ],
+   "need": 1,
+   "meaning": "A blood lymphocyte located in the flowing, circulating blood of the body.",
+   "seed_pmids": [
+    "31092833"
+   ],
+   "cell": "CL:4030030",
+   "objects": {
+    "lymphocyte proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0046651"
+    }
+   }
+  },
+  {
+   "id": "CL_4033064-function",
+   "kind": "cell",
+   "agent": "uterine resident macrophage",
+   "effect": "function",
+   "targets": [
+    "tissue remodeling"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage that is part of the uterus.",
+   "seed_pmids": [
+    "36113384",
+    "42651830"
+   ],
+   "cell": "CL:4033064",
+   "objects": {
+    "tissue remodeling": {
+     "rel": "RO:0002215",
+     "curie": "GO:0048771"
+    }
+   }
+  },
+  {
+   "id": "CL_4042004-function",
+   "kind": "cell",
+   "agent": "choroid epiplexus macrophage",
+   "effect": "function",
+   "targets": [
+    "phagocytosis"
+   ],
+   "need": 1,
+   "meaning": "A choroid plexus macrophage that is part of the apical surface of some choroid plexus epithelium. This macrophage has a star-like shaped body. Also called: Kolmer’s cell.",
+   "seed_pmids": [
+    "38347231",
+    "37232741",
+    "31061494"
+   ],
+   "cell": "CL:4042004",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    }
+   }
+  },
+  {
+   "id": "CL_4042005-function",
+   "kind": "cell",
+   "agent": "stromal choroid plexus macrophage",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A choroid plexus macrophage that is part of a choroid plexus stroma.",
+   "seed_pmids": [
+    "37232741",
+    "38347231"
+   ],
+   "cell": "CL:4042005",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
   }
  ]
 }

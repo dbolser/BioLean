@@ -117,6 +117,27 @@ def test_placed_links_are_chainable_and_seeded(tmp_path, monkeypatch):
     assert again["links"][0]["meaning"] == "by hand"
 
 
+def test_hand_placements_fill_only_what_no_import_places(tmp_path, monkeypatch):
+    """G3.12m: a person places a term no import does, under a step or a skeleton symptom (chained by viaPhenotype)."""
+    hp, uberon = obos(tmp_path)
+    kept = {"HP:1": ("Pain", []), "HP:3": ("Limb pain", [])}
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: kept)
+    monkeypatch.setattr(sp, "HAND", {"x": {"HP:1": [("Renal Storage", "ignored: is_a places it")],
+                                           "HP:3": [("Bone pain", "limb bone pain")]}})
+    monkeypatch.setattr(sp, "HAND_SEEDS", {"x": {"bonePain__limbPain": ["99"]}})
+    sk = skeleton()
+    data, lean = sp.placed_links(sk, "x", sp.placements(sk, "x", hp, uberon), hp, {}, {}, {})
+    by = {x["item_id"]: x for x in data["links"]}
+    assert by["HP:1"]["agent"] == "Bone Infarction" and by["HP:1"]["placed_by"].startswith("is_a:")
+    limb = by["HP:3"]
+    assert limb["agent"] == "Bone pain" and limb["placed_by"] == "hand (G3.12m): limb bone pain"
+    assert limb["lean"]["claim"] == ".effect p_bonePain .pos (.phenotype p_limbPain)" and limb["seed_pmids"] == ["99"]
+    assert "by a person" in data["_about"] and "by a person" in lean
+    assert sc.chains(data["links"] + [{"id": "b", "lean": {"name": "st_b", "claim":
+                     ".effect s_boneInfarction .pos (.phenotype p_bonePain)"}}], {"st_b", limb["lean"]["name"]})[0] == (
+        limb["lean"]["name"], f"viaPhenotype (lit st_b) (lit {limb['lean']['name']})")
+
+
 def test_committed_symptom_links_name_checklist_terms_on_skeleton_steps():
     for path in sorted((ROOT / "data" / "evidence").glob("*_symptom_links.json")):
         data = json.loads(path.read_text(encoding="utf-8"))

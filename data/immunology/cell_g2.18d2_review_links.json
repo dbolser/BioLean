@@ -1,0 +1,211 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "query_filter": "PUB_TYPE:review",
+ "links": [
+  {
+   "id": "CL_0002678-marker",
+   "kind": "cell",
+   "agent": "memory regulatory T cell",
+   "effect": "marker",
+   "targets": [
+    "CD44 molecule",
+    "inducible T-cell costimulator (CD278)"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, CD25-positive alpha-beta regulatory T cell that has encountered antigen.",
+   "seed_pmids": [],
+   "cell": "CL:0002678",
+   "objects": {
+    "CD44 molecule": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001307"
+    },
+    "inducible T-cell costimulator (CD278)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001860"
+    }
+   }
+  },
+  {
+   "id": "CL_1000699-marker",
+   "kind": "cell",
+   "agent": "kidney resident dendritic cell",
+   "effect": "marker",
+   "targets": [
+    "CX3C chemokine receptor 1"
+   ],
+   "need": 1,
+   "meaning": "A resident-dendritic cell that is part of a kidney.",
+   "seed_pmids": [],
+   "cell": "CL:1000699",
+   "objects": {
+    "CX3C chemokine receptor 1": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001206"
+    }
+   }
+  },
+  {
+   "id": "CL_2000054-marker",
+   "kind": "cell",
+   "agent": "hepatic pit cell",
+   "effect": "marker",
+   "targets": [
+    "granzyme B",
+    "T-cell surface glycoprotein CD8 alpha chain (CD8a)"
+   ],
+   "need": 1,
+   "meaning": "A large, granular, liver specific natural killer cell that adheres to the endothelial cells of the hepatic sinusoid.",
+   "seed_pmids": [],
+   "cell": "CL:2000054",
+   "objects": {
+    "granzyme B": {
+     "rel": "RO:0002292",
+     "curie": "PR:000003499"
+    },
+    "T-cell surface glycoprotein CD8 alpha chain (CD8a)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001084"
+    }
+   }
+  },
+  {
+   "id": "CL_0002150-marker",
+   "kind": "cell",
+   "agent": "epithelioid macrophage",
+   "effect": "marker",
+   "targets": [
+    "cadherin-1 (CD324)"
+   ],
+   "need": 1,
+   "meaning": "Epithelioid macrophage is an activated macrophage that resembles an epithelial cell with finely granular, pale eosinophilic cytoplasm and central, ovoid nucleus (oval or elongate). This cell type is able to merge into one another to form aggregates. The presence of such aggregates may characterize some pathologic conditions, mainly granulomatous inflammation. Also called: epithelioid histocyte; epitheloid macrophage.",
+   "seed_pmids": [],
+   "cell": "CL:0002150",
+   "objects": {
+    "cadherin-1 (CD324)": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001447"
+    }
+   }
+  },
+  {
+   "id": "CL_0000864-marker",
+   "kind": "cell",
+   "agent": "tissue-resident macrophage",
+   "effect": "marker",
+   "targets": [
+    "TIMD4"
+   ],
+   "need": 1,
+   "meaning": "A macrophage constitutively resident in a particular tissue under non-inflammatory conditions, and capable of phagocytosing a variety of extracellular particulate material, including immune complexes, microorganisms, and dead cells. Also called: fixed macrophage; resting histiocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000864",
+   "objects": {
+    "TIMD4": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:25132"
+    }
+   }
+  },
+  {
+   "id": "CL_0000975-marker",
+   "kind": "cell",
+   "agent": "short lived plasma cell",
+   "effect": "marker",
+   "targets": [
+    "MKI67"
+   ],
+   "need": 1,
+   "meaning": "A fully differentiated plasma cell that lives for months.",
+   "seed_pmids": [],
+   "cell": "CL:0000975",
+   "objects": {
+    "MKI67": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:7107"
+    }
+   }
+  },
+  {
+   "id": "CL_0002678-function",
+   "kind": "cell",
+   "agent": "memory regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "negative regulation of inflammatory response"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, CD25-positive alpha-beta regulatory T cell that has encountered antigen.",
+   "seed_pmids": [],
+   "cell": "CL:0002678",
+   "objects": {
+    "negative regulation of inflammatory response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0050728"
+    }
+   }
+  },
+  {
+   "id": "CL_0011114-function",
+   "kind": "cell",
+   "agent": "segmented neutrophil of bone marrow",
+   "effect": "function",
+   "targets": [
+    "neutrophil migration",
+    "phagocytosis"
+   ],
+   "need": 1,
+   "meaning": "A segmented neutrophilic cell of the bone marrow reserve pool that expresses CD11b (integrin alpha-M) and high levels of CD16 (low affinity immunoglobulin gamma Fc region receptor III) on its cell surface.",
+   "seed_pmids": [],
+   "cell": "CL:0011114",
+   "objects": {
+    "neutrophil migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:1990266"
+    },
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    }
+   }
+  },
+  {
+   "id": "CL_4042006-function",
+   "kind": "cell",
+   "agent": "dural macrophage",
+   "effect": "function",
+   "targets": [
+    "phagocytosis"
+   ],
+   "need": 1,
+   "meaning": "A border associated macrophage which is part of a dura matter. This macrophage phagocytoses intruding pathogens and foreign molecules detected in the bloodstream or in the cerebrospinal fluid. This cell has an amoeboid body with dynamic protrusions in homeostasis.",
+   "seed_pmids": [],
+   "cell": "CL:4042006",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    }
+   }
+  },
+  {
+   "id": "CL_0009044-function",
+   "kind": "cell",
+   "agent": "lymphocyte of small intestine lamina propria",
+   "effect": "function",
+   "targets": [
+    "mucosal immune response"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte that resides in the lamina propria of the small intestine. Lamina propria leukocytes and intraepithelial lymphocytes are the effector compartments of the gut mucosal immune system. Lymphocytes circulate through gut associated lymphoid tissues until recruitment by intestinal antigens. They are involved in the gut immune response. Also called: gastrointestinal tract (lamina propria) lymphocyte of small intestine; lamina propria lymphocyte of small intestine; small intestine lamina propria lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0009044",
+   "objects": {
+    "mucosal immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002385"
+    }
+   }
+  }
+ ]
+}

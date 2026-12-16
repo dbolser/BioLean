@@ -233,3 +233,11 @@ fabry_disease	HP:0100543	Cognitive impairment	Orphanet product 4	20301469	ORPHA:
 fabry_disease	HP:0100579	Mucosal telangiectasiae	Orphanet product 4	20301469	ORPHA:324	2	20301469
 fabry_disease	HP:0100585	Telangiectasia of the skin	Orphanet product 4	20301469	ORPHA:324	1	20301469
 fabry_disease	HP:0500008	Cornea verticillata	Orphanet product 4	20301469	ORPHA:324	1	20301469
+sickle_cell_disease	HP:0000952	Jaundice	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	1	1624972; 3940552; 7296040; 20301551; 29489205
+sickle_cell_disease	HP:0001878	Hemolytic anemia	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	1	1624972; 3940552; 7296040; 20301551; 29489205
+sickle_cell_disease	HP:0001891	Iron deficiency anemia	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	1	1624972; 3940552; 7296040; 20301551; 29489205
+sickle_cell_disease	HP:0001923	Reticulocytosis	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	1	1624972; 3940552; 7296040; 20301551; 29489205
+sickle_cell_disease	HP:0001974	Increased total leukocyte count	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	2	1624972; 3940552; 7296040; 20301551; 29489205
+sickle_cell_disease	HP:0004870	Chronic hemolytic anemia	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	1	1624972; 3940552; 7296040; 20301551; 29489205
+sickle_cell_disease	HP:0034280	Target cells	HPO phenotype.hpoa	27372866	sickle_cell_disease (term and disease)	1	27372866
+sickle_cell_disease	HP:0100749	Chest pain	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	1	1624972; 3940552; 7296040; 20301551; 29489205

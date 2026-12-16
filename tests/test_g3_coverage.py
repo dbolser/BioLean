@@ -87,7 +87,7 @@ def test_real_repo_g3_baseline() -> None:
     assert report.large_total == 10
     assert report.small_total == 100
     assert report.large_at_90 == 0
-    assert report.small_at_90 == 1  # atypical HUS (G3.12k)
+    assert report.small_at_90 == 1  # atypical HUS (G3.12k); sickle cell 24 of 28 symptoms (85.7, G3.12m audit)
 
     by_slug = {d.slug: d for d in report.large_diseases}
     pd = by_slug["parkinsons"]

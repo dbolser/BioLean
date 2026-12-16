@@ -50,7 +50,8 @@ class Pending(Exception):
 
 def claude_cli(model: str, system: str, prompt: str, schema: dict[str, Any], timeout: int = 900) -> Reply:
     """One `claude -p` call with no tools and no settings: the structured output, its cost in USD and the model used.
-    The prompt goes on stdin: a full-text prompt passes Linux's 128 KiB limit on one argument."""
+
+    The prompt goes on stdin: as an argument, one over 128 KiB (six full-text papers) fails with E2BIG (G3.12m)."""
     cmd = [
         "claude", "-p",
         "--model", model,

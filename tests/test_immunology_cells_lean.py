@@ -363,7 +363,10 @@ def test_cell_quote_links_are_current():
     subprocess.run([sys.executable, str(QUOTES), 'lineage', '--check'], check=True, capture_output=True)
     subprocess.run([sys.executable, str(QUOTES), 'marker-candidates', '--check'], check=True, capture_output=True)
     subprocess.run([sys.executable, str(QUOTES), 'candidate-lineage', '--check'], check=True, capture_output=True)
-    subprocess.run([sys.executable, str(QUOTES), 'block-reviews', '--check'], check=True, capture_output=True)
+    sys.path.insert(0, str(QUOTES.parent))
+    import cell_quotes as cq
+    for block in cq.REVIEW_BLOCKS:
+        subprocess.run([sys.executable, str(QUOTES), 'block-reviews', '--block', block, '--check'], check=True, capture_output=True)
     links = json.loads((DATA / 'cell_quote_links.json').read_text())['links']
     assert all(p.isdigit() for k in links for p in k['seed_pmids'])  # seeds are PMIDs, nothing else
 
@@ -448,3 +451,27 @@ def test_block_cells(tmp_path):
     f.write_text('# head\ncell\tlabel\nCL:1\ta\n# G2.18d batch 1 (x)\nCL:2\tb\nCL:2\tb\nCL:3\tc\n# G2.18d batch 2\nCL:4\td\n')
     assert cq.block_cells(f, 'G2.18d batch 1') == ['CL:2', 'CL:3']
     assert cq.block_cells(f, 'G2.18d batch 2') == ['CL:4']
+
+
+def test_block_round_gives_each_block_its_own_links_file_and_round():
+    """`block-reviews --block`: batch 1 keeps its round and links file; batch 2 gets its own, so a second run never
+    overwrites the first's (G2.18d); every review block's round is a known round."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import cell_quotes as cq
+    assert cq.block_round('G2.18d batch 1') == ('g2.18d-reviews', DATA / 'cell_g2.18d_review_links.json')
+    assert cq.block_round('G2.18d batch 2') == ('g2.18d2-reviews', DATA / 'cell_g2.18d2_review_links.json')
+    files = [cq.block_round(b)[1] for b in cq.REVIEW_BLOCKS]
+    assert len(set(files)) == len(files) and all(cq.block_round(b)[0] in cq.ROUNDS for b in cq.REVIEW_BLOCKS)
+    with pytest.raises(SystemExit): cq.block_round('batch 2')
+
+
+def test_g2_18b_reviews_round_skips_the_cycling_cells():
+    """G2.18b's reviews round rereads its short tissue and T cells, not the cycling cells REVIEW_SKIP names (their
+    searches ran dry on Ki-67 and TOP2A; they need new queries, not more papers)."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import cell_quotes as cq
+    rnd, path = cq.block_round('G2.18b batch 2')
+    assert (rnd, path) == ('g2.18b2-reviews', DATA / 'cell_g2.18b2_review_links.json')
+    cells = {k['cell'] for k in json.loads(path.read_text(encoding='utf-8'))['links']}
+    assert cells and not cells & cq.REVIEW_SKIP['G2.18b batch 2']
+    assert cq.REVIEW_SKIP['G2.18b batch 2'] <= set(cq.block_cells(cq.ic.MARKER_CANDIDATES, 'G2.18b batch 2'))

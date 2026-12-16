@@ -1,0 +1,490 @@
+{
+ "_about": "14 links from a step of sickle cell disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "sickle cell disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.SickleCellDisease.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.SickleCellDisease"
+ },
+ "links": [
+  {
+   "id": "chronicOrganDamage__renalInsufficiency",
+   "agent": "Chronic Organ Damage",
+   "effect": "raises",
+   "target": "Renal insufficiency",
+   "checklist": "symptoms",
+   "item_id": "HP:0000083",
+   "placed_by": "is_a: HP:0012622 Chronic kidney disease (child)",
+   "meaning": "In sickle cell disease, chronic organ damage (sickle nephropathy: repeated vaso-occlusion, ischaemia and haemolysis injuring the kidney) leads to renal insufficiency. The quote must name renal insufficiency itself (renal or kidney failure, renal insufficiency, loss or decline of kidney function or of glomerular filtration) and say sickle nephropathy, sickle cell kidney damage, or sickling, vaso-occlusion or ischaemia in the kidney causes it. Chronic kidney disease or albuminuria alone names a narrower or neighbouring term. The quote must name renal insufficiency itself, not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43072248",
+     "41665679",
+     "16267411"
+    ]
+   },
+   "seed_pmids": [
+    "43072248",
+    "41665679",
+    "16267411"
+   ],
+   "lean": {
+    "name": "st_chronicOrganDamage_renalInsufficiency",
+    "text": "chronic organ damage raises renal insufficiency",
+    "claim": ".effect s_chronicOrganDamage .pos (.phenotype p_renalInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__hematuria",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Hematuria",
+   "checklist": "symptoms",
+   "item_id": "HP:0000790",
+   "placed_by": "hand (G3.12m): sickling in the hypoxic, hypertonic renal medulla infarcts the papillae (papillary necrosis), which bleeds",
+   "meaning": "In sickle cell disease, vaso-occlusion (sickling in the hypoxic, hypertonic renal medulla, infarcting the vasa recta and papillae) leads to haematuria. The quote must name haematuria (blood in the urine) itself and say sickling, vaso-occlusion, medullary or papillary infarction, or papillary necrosis in sickle cell disease or trait causes it. The quote must name haematuria itself (HPO: hematuria), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42795956",
+     "42512120",
+     "30252273",
+     "41665679",
+     "42649757",
+     "42046099"
+    ]
+   },
+   "seed_pmids": [
+    "42795956",
+    "42512120",
+    "30252273",
+    "41665679",
+    "42649757",
+    "42046099"
+   ],
+   "lean": {
+    "name": "st_vasoOcclusion_hematuria",
+    "text": "vaso-occlusion raises hematuria",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype p_hematuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicHemolysis__hypertension",
+   "agent": "Chronic Hemolysis",
+   "effect": "raises",
+   "target": "Hypertension",
+   "checklist": "symptoms",
+   "item_id": "HP:0000822",
+   "placed_by": "hand (G3.12m): free haemoglobin scavenges nitric oxide, raising vascular tone",
+   "meaning": "In sickle cell disease, chronic haemolysis (free haemoglobin scavenging nitric oxide, endothelial dysfunction) raises systemic blood pressure. The quote must name systemic hypertension or raised blood pressure itself and say haemolysis (or free haemoglobin, haem, nitric oxide scavenging by them) causes or raises it. Pulmonary hypertension is a different sign and does not count. The quote must name systemic hypertension itself, not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42621990",
+     "42121947",
+     "41744769",
+     "42063764",
+     "17084951",
+     "28248201"
+    ]
+   },
+   "seed_pmids": [
+    "42621990",
+    "42121947",
+    "41744769",
+    "42063764",
+    "17084951",
+    "28248201"
+   ],
+   "lean": {
+    "name": "st_chronicHemolysis_hypertension",
+    "text": "chronic hemolysis raises hypertension",
+    "claim": ".effect s_chronicHemolysis .pos (.phenotype p_hypertension)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__stroke_2",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Stroke",
+   "checklist": "symptoms",
+   "item_id": "HP:0001297",
+   "placed_by": "is_a: HP:0002140 Ischemic stroke (child)",
+   "meaning": "In sickle cell disease, vaso-occlusion (sickled red cells and adherent leukocytes blocking cerebral vessels, with a large-vessel vasculopathy) leads to stroke. The quote must name stroke itself (stroke, cerebrovascular accident) and say sickling, vaso-occlusion, or sickle cerebral vasculopathy or arterial occlusion causes it. A quote that names only ischaemic or only haemorrhagic stroke, or silent cerebral infarcts, names a narrower or neighbouring term. The quote must name stroke itself, not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42621990",
+     "42429950",
+     "37331373",
+     "42998182",
+     "33072979",
+     "42116985"
+    ]
+   },
+   "seed_pmids": [
+    "42621990",
+    "42429950",
+    "37331373",
+    "42998182",
+    "33072979",
+    "42116985"
+   ],
+   "lean": {
+    "name": "st_vasoOcclusion_stroke_2",
+    "text": "vaso-occlusion raises stroke",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype p_stroke_2)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicHemolyticAnemia__cardiomegaly",
+   "agent": "Chronic Hemolytic Anemia",
+   "effect": "raises",
+   "target": "Cardiomegaly",
+   "checklist": "symptoms",
+   "item_id": "HP:0001640",
+   "placed_by": "hand (G3.12m): chronic anaemia raises cardiac output, which enlarges the heart",
+   "meaning": "In sickle cell disease, chronic haemolytic anaemia (a high cardiac output to make up for low oxygen-carrying capacity) leads to cardiomegaly. The quote must name cardiomegaly itself (an enlarged heart, cardiac enlargement) and say chronic anaemia (or the high output it demands) causes it, in sickle cell disease or in general. Left ventricular dilatation or hypertrophy alone is a neighbouring sign. The quote must name cardiomegaly itself, not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42206270"
+    ]
+   },
+   "seed_pmids": [
+    "42206270"
+   ],
+   "lean": {
+    "name": "st_chronicHemolyticAnemia_cardiomegaly",
+    "text": "chronic hemolytic anemia raises cardiomegaly",
+    "claim": ".effect p_chronicHemolyticAnemia .pos (.phenotype p_cardiomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicHemolysis__hemolyticAnemia",
+   "agent": "Chronic Hemolysis",
+   "effect": "raises",
+   "target": "Hemolytic anemia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001878",
+   "placed_by": "is_a: HP:0004870 Chronic hemolytic anemia (child)",
+   "meaning": "In sickle cell disease, early destruction of sickle red cells (chronic haemolysis) leads to haemolytic anaemia. The quote must name the anaemia (haemolytic anaemia, or anaemia the quote says comes from haemolysis) and say haemolysis or red cell destruction causes it. Naming the disease a haemolytic anaemia as its label, or listing haemolysis and anaemia side by side, does not state the cause. The quote must name the anaemia itself (HPO: hemolytic anemia), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42621990",
+     "41744769",
+     "42756920",
+     "42794599",
+     "42428213",
+     "42683031"
+    ]
+   },
+   "seed_pmids": [
+    "42621990",
+    "41744769",
+    "42756920",
+    "42794599",
+    "42428213",
+    "42683031",
+    "1624972",
+    "3940552",
+    "7296040",
+    "20301551",
+    "29489205"
+   ],
+   "lean": {
+    "name": "st_chronicHemolysis_hemolyticAnemia",
+    "text": "chronic hemolysis raises hemolytic anemia",
+    "claim": ".effect s_chronicHemolysis .pos (.phenotype p_hemolyticAnemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicHemolysis__ironDeficiencyAnemia",
+   "agent": "Chronic Hemolysis",
+   "effect": "raises",
+   "target": "Iron deficiency anemia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001891",
+   "placed_by": "hand (G3.12m): intravascular haemolysis loses iron in the urine",
+   "meaning": "In sickle cell disease, chronic intravascular haemolysis loses iron in the urine (haemoglobinuria, haemosiderinuria), which can lead to iron deficiency anaemia. The quote must name iron deficiency anaemia (or iron deficiency with anaemia) itself and say haemolysis, or urinary iron loss from it, causes it. Low ferritin or iron deficiency without anaemia is a neighbouring sign; iron deficiency from diet or blood loss is a different cause. The quote must name iron deficiency anaemia itself (HPO: iron deficiency anemia), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42428213",
+     "42291950",
+     "40502501",
+     "42018765",
+     "42940449"
+    ]
+   },
+   "seed_pmids": [
+    "42428213",
+    "42291950",
+    "40502501",
+    "42018765",
+    "42940449",
+    "1624972",
+    "3940552",
+    "7296040",
+    "20301551",
+    "29489205"
+   ],
+   "lean": {
+    "name": "st_chronicHemolysis_ironDeficiencyAnemia",
+    "text": "chronic hemolysis raises iron deficiency anemia",
+    "claim": ".effect s_chronicHemolysis .pos (.phenotype p_ironDeficiencyAnemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicHemolysis__increasedTotalLeukocyteCount",
+   "agent": "Chronic Hemolysis",
+   "effect": "raises",
+   "target": "Increased total leukocyte count",
+   "checklist": "symptoms",
+   "item_id": "HP:0001974",
+   "placed_by": "hand (G3.12m): haem and haemolysis drive inflammation",
+   "meaning": "In sickle cell disease, chronic haemolysis (free haem acting as an inflammatory danger signal) raises the white cell count. The quote must name leukocytosis or a raised white blood cell (leukocyte) count itself and say haemolysis, free haem or free haemoglobin causes or raises it. A raised neutrophil count alone is a narrower sign; a white count only correlated with haemolysis markers does not state the cause. The quote must name the raised white cell count itself (HPO: increased total leukocyte count), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42621990",
+     "42428213",
+     "41798428",
+     "42776914",
+     "40324066",
+     "42206270"
+    ]
+   },
+   "seed_pmids": [
+    "42621990",
+    "42428213",
+    "41798428",
+    "42776914",
+    "40324066",
+    "42206270",
+    "1624972",
+    "3940552",
+    "7296040",
+    "20301551",
+    "29489205"
+   ],
+   "lean": {
+    "name": "st_chronicHemolysis_increasedTotalLeukocyteCount",
+    "text": "chronic hemolysis raises increased total leukocyte count",
+    "claim": ".effect s_chronicHemolysis .pos (.phenotype p_increasedTotalLeukocyteCount)"
+   },
+   "need": 1
+  },
+  {
+   "id": "abnormalityOfTheSpleen__increasedTotalLeukocyteCount",
+   "agent": "Abnormality of the Spleen",
+   "effect": "raises",
+   "target": "Increased total leukocyte count",
+   "checklist": "symptoms",
+   "item_id": "HP:0001974",
+   "placed_by": "hand (G3.12m): functional asplenia removes the spleen's clearance of leukocytes",
+   "meaning": "In sickle cell disease, splenic damage (functional asplenia, autosplenectomy, hyposplenism) raises the white cell count. The quote must name leukocytosis or a raised white blood cell (leukocyte) count itself and say asplenia, splenectomy, hyposplenism or splenic dysfunction causes it (in sickle cell disease or in general). A raised neutrophil or lymphocyte count alone is a narrower sign. The quote must name the raised white cell count itself (HPO: increased total leukocyte count), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40324066",
+     "42621990",
+     "42206270",
+     "39698332",
+     "42429950",
+     "41305410"
+    ]
+   },
+   "seed_pmids": [
+    "40324066",
+    "42621990",
+    "42206270",
+    "39698332",
+    "42429950",
+    "41305410",
+    "1624972",
+    "3940552",
+    "7296040",
+    "20301551",
+    "29489205"
+   ],
+   "lean": {
+    "name": "st_abnormalityOfTheSpleen_increasedTotalLeukocyteCount",
+    "text": "abnormality of the spleen raises increased total leukocyte count",
+    "claim": ".effect p_abnormalityOfTheSpleen .pos (.phenotype p_increasedTotalLeukocyteCount)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__abdominalPain",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Abdominal pain",
+   "checklist": "symptoms",
+   "item_id": "HP:0002027",
+   "placed_by": "is_a: HP:0012531 Pain (parent)",
+   "meaning": "In sickle cell disease, vaso-occlusion (sickled red cells blocking small vessels of the mesentery, bowel, liver or spleen) leads to abdominal pain. The quote must name abdominal pain itself (abdominal pain, a painful abdominal crisis) and say vaso-occlusion, sickling or infarction in the abdomen causes it. Pain crises in general, or pain at another site, do not count. The quote must name abdominal pain itself, not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42564257",
+     "42206270",
+     "22570746",
+     "41798428",
+     "40502501",
+     "40225473"
+    ]
+   },
+   "seed_pmids": [
+    "42564257",
+    "42206270",
+    "22570746",
+    "41798428",
+    "40502501",
+    "40225473"
+   ],
+   "lean": {
+    "name": "st_vasoOcclusion_abdominalPain",
+    "text": "vaso-occlusion raises abdominal pain",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype p_abdominalPain)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__hepatomegaly",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Hepatomegaly",
+   "checklist": "symptoms",
+   "item_id": "HP:0002240",
+   "placed_by": "hand (G3.12m): sickled cells occlude and pool in the hepatic sinusoids (hepatic sequestration, sickle hepatopathy)",
+   "meaning": "In sickle cell disease, vaso-occlusion (sickled cells occluding and pooling in the hepatic sinusoids: acute hepatic sequestration, sickle hepatic crisis, sickle cell hepatopathy) leads to hepatomegaly. The quote must name hepatomegaly itself (an enlarged or enlarging liver) and say sickling, sinusoidal obstruction, vaso-occlusion or hepatic sequestration of sickled cells causes it. Liver injury or raised liver enzymes alone is a neighbouring sign. The quote must name hepatomegaly itself, not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40324066",
+     "42206270",
+     "42039864",
+     "41798428",
+     "41665679"
+    ]
+   },
+   "seed_pmids": [
+    "40324066",
+    "42206270",
+    "42039864",
+    "41798428",
+    "41665679"
+   ],
+   "lean": {
+    "name": "st_vasoOcclusion_hepatomegaly",
+    "text": "vaso-occlusion raises hepatomegaly",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype p_hepatomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicOrganDamage__recurrentBacterialInfections",
+   "agent": "Chronic Organ Damage",
+   "effect": "raises",
+   "target": "Recurrent bacterial infections",
+   "checklist": "symptoms",
+   "item_id": "HP:0002718",
+   "placed_by": "is_a: HP:0002719 Recurrent infections (parent)",
+   "meaning": "In sickle cell disease, splenic damage (functional asplenia, autosplenectomy) leaves people open to bacterial infection, mainly by encapsulated bacteria (pneumococcus, Haemophilus, Salmonella). The quote must name bacterial infections (bacterial, pneumococcal, encapsulated-organism or pyogenic infections, invasive bacterial infection or bacterial sepsis, or a raised susceptibility to them) and say functional asplenia, splenic dysfunction or autosplenectomy in sickle cell disease causes or predisposes to them. Infection in general, with no bacteria named, is the broader term. The quote must name bacterial infection itself (HPO: recurrent bacterial infections), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42411720",
+     "42621990",
+     "41952925",
+     "42756920",
+     "42666996",
+     "33353987"
+    ]
+   },
+   "seed_pmids": [
+    "42411720",
+    "42621990",
+    "41952925",
+    "42756920",
+    "42666996",
+    "33353987"
+   ],
+   "lean": {
+    "name": "st_chronicOrganDamage_recurrentBacterialInfections",
+    "text": "chronic organ damage raises recurrent bacterial infections",
+    "claim": ".effect s_chronicOrganDamage .pos (.phenotype p_recurrentBacterialInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hemoglobinPolymerization__increasedRedCellSicklingTendency",
+   "agent": "Hemoglobin Polymerization",
+   "effect": "raises",
+   "target": "Increased red cell sickling tendency",
+   "checklist": "symptoms",
+   "item_id": "HP:0008346",
+   "placed_by": "hand (G3.12m): HbS polymer is what makes the red cell sickle",
+   "meaning": "In sickle cell disease, deoxygenated haemoglobin S polymerises, and the polymer is what makes the red cell sickle. The quote must say HbS polymerisation (polymer or fibre formation) causes red cells to sickle (sickling, sickle-shaped or sickled cells, sickle deformation). Rigidity or a fall in deformability alone is a neighbouring sign. The quote must name sickling itself (HPO: increased red cell sickling tendency), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43087923",
+     "42652065",
+     "40324066",
+     "42621990",
+     "40934727",
+     "38004527"
+    ]
+   },
+   "seed_pmids": [
+    "43087923",
+    "42652065",
+    "40324066",
+    "42621990",
+    "40934727",
+    "38004527"
+   ],
+   "lean": {
+    "name": "st_hemoglobinPolymerization_increasedRedCellSicklingTendency",
+    "text": "hemoglobin polymerization raises increased red cell sickling tendency",
+    "claim": ".effect s_hemoglobinPolymerization .pos (.phenotype p_increasedRedCellSicklingTendency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "abnormalityOfTheSpleen__targetCells",
+   "agent": "Abnormality of the Spleen",
+   "effect": "raises",
+   "target": "Target cells",
+   "checklist": "symptoms",
+   "item_id": "HP:0034280",
+   "placed_by": "hand (G3.12m): hyposplenism leaves target cells in the blood",
+   "meaning": "In sickle cell disease, splenic damage (functional asplenia, hyposplenism, autosplenectomy) leaves red cells unremodelled, so target cells (codocytes) appear in the blood. The quote must name target cells (codocytes) themselves and say asplenia, hyposplenism, splenectomy or splenic dysfunction causes them (in sickle cell disease or in general). Target cells listed beside hyposplenism, with no cause, do not count. The quote must name target cells itself, not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42884091",
+     "27558841",
+     "33462432",
+     "42291950",
+     "42018765",
+     "42940449"
+    ]
+   },
+   "seed_pmids": [
+    "27372866",
+    "42884091",
+    "27558841",
+    "33462432",
+    "42291950",
+    "42018765",
+    "42940449"
+   ],
+   "lean": {
+    "name": "st_abnormalityOfTheSpleen_targetCells",
+    "text": "abnormality of the spleen raises target cells",
+    "claim": ".effect p_abnormalityOfTheSpleen .pos (.phenotype p_targetCells)"
+   },
+   "need": 1
+  }
+ ]
+}
