@@ -46,7 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G2.18c broad groupings lineage phrase search: Opus (personal), started 2026-12-16.
+- G2.18c done as PR 189 (cells 243 to 247 of 576, G2 42.9); landing agent auditing quotes and merging.
 - G3.12h sickle cell and hemophilia A genes and treatments: Opus (personal), started 2026-12-16.
 - G3.8s RA 10 moderate-mechanism genes: Opus (personal), started 2026-12-16.
 - G2.18d batch 2 reviews round + batch 3 (block-reviews takes a block name first): Opus (personal), started 2026-12-16.
