@@ -5126,20 +5126,22 @@ in `skeleton_links.py` (after DisMech's). The seeds settled chest pain and abdom
   reorders and swaps other links' imported seed papers (more quoted papers exist since G3.12m), so this change edits
   only the 3 links' `seed_pmids` in the JSON; the code yields the same seeds for them.
 
-    S=sickle_cell_disease D=data/evidence/$S L=BioLean/Lib/Diseases/SickleCellDisease
-    uv run python scripts/evidence/link_evidence.py run --links data/evidence/${S}_symptom_links.json \
-        --ids vasoOcclusion__abdominalPain,abnormalityOfTheSpleen__targetCells --out $D/symptoms --searcher-model opus \
-        --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier --lean $L/SymptomStatements.lean
-    uv run python scripts/evidence/link_evidence.py run --links data/evidence/${S}_links.json --ids vasoOcclusion__chestPain \
-        --out $D/links --rejected $D/rejected.tsv --searcher-model opus --extractor-model opus --checker-model haiku \
-        --max-papers 0 --keep-earlier --lean $L/Statements.lean
-    # then target cells and iron deficiency anaemia: --max-papers 48 --keep-earlier --search-anyway
-    uv run python scripts/evidence/link_evidence.py check --links data/evidence/${S}_symptom_links.json \
-        --quotes $D/symptoms/marks.tsv --out $D/symptoms-opus --checker-model opus
-    # links: --quotes = $D/opus/marks.tsv plus the new chest pain rows, --out $D/opus
-    uv run python scripts/evidence/link_evidence.py review --links data/evidence/${S}_symptom_links.json --out $D/symptoms \
-        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $L/SymptomStatements.lean
-    uv run python scripts/evidence/link_evidence.py review --links data/evidence/${S}_links.json --out $D/links \
-        --recheck $D/opus --rejected $D/rejected.tsv --lean $L/Statements.lean
-    uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $L/Statements.lean $L/Chains.lean \
-        data/evidence/${S}_symptom_links.json $L/SymptomStatements.lean
+```shell
+S=sickle_cell_disease D=data/evidence/$S L=BioLean/Lib/Diseases/SickleCellDisease
+uv run python scripts/evidence/link_evidence.py run --links data/evidence/${S}_symptom_links.json \
+    --ids vasoOcclusion__abdominalPain,abnormalityOfTheSpleen__targetCells --out $D/symptoms --searcher-model opus \
+    --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier --lean $L/SymptomStatements.lean
+uv run python scripts/evidence/link_evidence.py run --links data/evidence/${S}_links.json --ids vasoOcclusion__chestPain \
+    --out $D/links --rejected $D/rejected.tsv --searcher-model opus --extractor-model opus --checker-model haiku \
+    --max-papers 0 --keep-earlier --lean $L/Statements.lean
+# then target cells and iron deficiency anaemia: --max-papers 48 --keep-earlier --search-anyway
+uv run python scripts/evidence/link_evidence.py check --links data/evidence/${S}_symptom_links.json \
+    --quotes $D/symptoms/marks.tsv --out $D/symptoms-opus --checker-model opus
+# links: --quotes = $D/opus/marks.tsv plus the new chest pain rows, --out $D/opus
+uv run python scripts/evidence/link_evidence.py review --links data/evidence/${S}_symptom_links.json --out $D/symptoms \
+    --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $L/SymptomStatements.lean
+uv run python scripts/evidence/link_evidence.py review --links data/evidence/${S}_links.json --out $D/links \
+    --recheck $D/opus --rejected $D/rejected.tsv --lean $L/Statements.lean
+uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $L/Statements.lean $L/Chains.lean \
+    data/evidence/${S}_symptom_links.json $L/SymptomStatements.lean
+```
