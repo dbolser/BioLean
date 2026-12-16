@@ -48,6 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.12n done as PR 199 (sickle cell symptoms 24 to 27 of 28, 96.4 percent, would count: G3 small 1 to 2 of 100; chest pain + target cells under audit, HAND_SEEDS change to verify); landing agent auditing and merging.
 - G3.15b cystinosis skeleton search (64 links; resume from t3/cystinosis-skeleton-search): Opus (personal), started 2026-12-16.
+- G2.18c lymphocyte lineage phrase search + G2.18b leftovers (5 cells, second marker from a definition paper): Opus 5.5 (t3/lymphocyte-marker-search), started 2026-12-16.
 
 ## Ready
 
