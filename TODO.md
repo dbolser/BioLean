@@ -1121,7 +1121,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-16 pull request (G3.12n sickle cell, the 4 symptoms left, Opus 5.5): **sickle cell symptoms 24 to 27 of 28
+- 2026-12-16 pull request 199 (G3.12n sickle cell, the 4 symptoms left, Opus 5.5): **sickle cell symptoms 24 to 27 of 28
   (85.7 to 96.4 percent), so sickle cell now counts at 90; G3 small 1 to 2 of 100.** Hand search of Europe PMC
   abstracts, sentence by sentence, gave seeds (`HAND_SEEDS`, now in `symptom_placement.py` for every link and new in
   `skeleton_links.py`); Opus read, Haiku and Opus checked every quote, lead's D5 read. Chest pain: "severe chest pain
