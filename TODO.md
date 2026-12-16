@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.4d Marked step terms that may not name the step: Opus 5.5, branch t3/g34d-step-terms, started 2026-12-16 23:1x UTC.
 
 ## Ready
 
@@ -92,21 +91,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   and PO (21) is two `FILES` lines. Also whether actin should be `NCIT:C16258` (NCIT has a general actin class; PRO,
   GO and ChEBI do not) or stay local (`BLN:actin`). Every rerun of `collect_entities.py` can move stress pins that
   assume a term is absent: build `Attack2` and `Diseases` too.
-- **G3.4d Alpha-mannosidosis's immune step is wider than its term** (tiny; from the PR 152 review). DisMech grounds
-  "Immune deficiency and recurrent infections" on GO:0045087 innate immune response (DECREASED), but the step and its
-  quotes cover T-cell, cellular and humoral immunity. Add a `local` row to `data/diseases/step_terms.tsv` (G3.4b's
-  table; check it accepts a DECREASED-marked term, else extend the rule), regenerate the skeleton and statements from
-  cache as PR 142 did, and report any measure change. Do it after G3.15i (alpha-mannosidosis joins) lands, since both
-  touch the same files. Also scan other skeletons for steps whose one marked term is narrower than the step.
-  G3.12g read the 82 grounded steps whose term DisMech marks INCREASED, DECREASED or GAIN_OF_FUNCTION (G3.4b read only
-  unmarked ones); candidates: Alzheimer's "Selective Vulnerability of RORB+ Entorhinal Excitatory ..." on amyloid fibril
-  formation, type 2 diabetes's "Diacylglycerol Accumulation" on DAG-dependent kinase activity and "Islet Amyloid
-  Polypeptide Oligomer Proteotoxicity" on protein homooligomerization, colorectal cancer's "Liver Tropism" on cell
-  migration, Chediak-Higashi's "Accelerated Phase" on phagocytosis.
-- **G3.4e CLNK's reading of RA's step 15** (tiny; from G3.4c). CLNK (G3.8s, hand-placed, 0 sound quotes) still
-  claims "raises synovial cellular heterogeneity" while its meaning lets leukocyte activation count, the reading
-  G3.4b retired and G3.4c took off EOMES. Rewrite the meaning to the synovium's cell make-up, or place CLNK on a
-  step its function names (mast-cell and lymphocyte activation: step 1 or 2), before any new CLNK search.
 - **G1.13q 3.8.2.3-1 F7 for Haiku** (tiny; from G1.13n). F7 (often chemotherapy or radiotherapy as well as surgery; more
   likely to return after treatment) was stated in 3 of 3 draws before G1.13n and in none after, with its claims unchanged.
   Claims give the treatments "in some cases" and the return against benign tumours. Opus calls the row whole. Decide
@@ -1184,6 +1168,18 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-16 pull request PENDING (G3.4d and G3.4e, Opus 5.5): **6 marked step terms that do not name their step are
+  now local; CLNK moves from RA's step 15 to step 1; no G3 share moves.** G3.12g's scan found 6 steps whose one
+  INCREASED/DECREASED/GAIN_OF_FUNCTION term is a part, cause or consequence, not the step: alpha-mannosidosis's immune
+  deficiency (innate immune response), Alzheimer's RORB+ vulnerability (amyloid fibril formation), type 2 diabetes's
+  DAG accumulation (DAG-dependent kinase activity) and hIAPP oligomers (protein homooligomerization, the new-toxic-
+  species exception), colorectal cancer's liver tropism (cell migration), Chediak-Higashi's accelerated phase
+  (phagocytosis). Each gets a `local` row in `step_terms.tsv` (the converter needs no change; a `local` row works on
+  a marked term). Alpha-mannosidosis's immune claims now read "immune deficiency raises X" (10 skeleton + 1 symptom
+  link, 5 statements re-rendered from cache, same quotes). CLNK (G3.4e, folded in) moved off step 15 to step 1, the
+  lymphocyte activation its adaptor role names; unsearched, no sound quote, so no join moves. All 82 marked grounded
+  steps now read; scan done. `g3.py` identical, 499 tests pass, touched Lean builds.
 
 - 2026-12-16 pull request 215 (G3.15x, Opus 5.5): **adrenoleukodystrophy lowest share 2.2 to 3.3 percent (symptoms 2
   to 3 of 92, steps 3 to 5 of 10).** A skeleton symptom now counts for the checklist term its sound quote names:
