@@ -47,6 +47,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G3.10e done as PR 185 (RA symptoms 13 to 17 of 36, lowest 36.1 to 47.2 percent); landing agent merging it.
+- G3.10h RA 4 symptoms one paper short: Opus (personal), started 2026-12-16.
 - G2.18d review round + batch 2 (cells now set G2 again): Opus (personal), started 2026-12-16.
 
 ## Ready
