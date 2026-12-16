@@ -49,7 +49,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.10e RA Felty infection chains: Opus (personal), started 2026-12-16 11:1x UTC.
 - G3.17t Parkinson's VPS13C and GAK: Opus (personal), started 2026-12-16 11:1x UTC.
 - G2.19a+b processes imports (other libraries, any evidence code): Opus (personal), started 2026-12-16 UTC after G2.19 landed.
-- G3.13j Parkinson's 5 placed symptoms: Opus (personal), started 2026-12-16 UTC after PR 182 landed.
 
 ## Ready
 
@@ -687,16 +686,15 @@ Days 6 to 10:
   is a rule change, so ask Dan. (2) The narrow signs sit under a joined parent in HPO (pill-rolling under tremor,
   cogwheel under rigidity, shuffling under gait disturbance): the is_a question already under Blocked on Dan. The
   bigger gain is the 20 of the 58 with no link yet (G3.13c's ceiling count says which can be reached).
-- **G3.13j Parkinson's: the 5 symptom links G3.13i placed that found nothing** (small; from G3.13i). Symptoms 33 of 58
-  (56.9 percent) set Parkinson's lowest share. Gait imbalance, focal dystonia, global brain atrophy (25 to 26 papers,
-  0 sound), chronic constipation (31 papers; Opus's 2 said early onset, rejected under D5) and cerebral cortical
-  atrophy (26 papers, 0). Cheapest first: check 41484352's sentence ("aggregated alpha-synuclein ... increased
-  cortical thinning", read for global brain atrophy) against S-corticalAtrophy, as G3.13g's cross-link rows; then
-  read it to 48 papers. Before any chronic constipation rerun, cut the meaning's "lasting months or years before the
-  motor signs" clause (it invites early-onset quotes). Not placed: short stepped shuffling gait (its parent has 1
-  paper), frequent falls, short attention span, personality changes, diplopia, loss of ambulation; 6 more are not
-  Parkinson's features (pyramidal signs, gait ataxia, myoclonus), so the ceiling is near 52 of 58
-  (`docs/g3-joins.md`, "G3.13i").
+- **G3.13m Parkinson's cerebral cortical atrophy needs its 2nd paper** (tiny; from G3.13j). Done in G3.13j: all five
+  symptom links read to 48+ papers, 0 reached the 2-paper bar; cortical atrophy gained 1 sound paper (41484352, CSF
+  alpha-synuclein aggregation and cortical thinning, the cross-link `S-corticalAtrophy-x01` in `symptoms/marks.tsv`).
+  It sits at 1 of 2. The 48 papers read say Alzheimer co-pathology, not Lewy pathology, drives cortical atrophy, so a
+  2nd sound quote (Lewy or alpha-synuclein aggregation causing cortical thinning in PD) is unlikely without new
+  literature; leave it unless a later run surfaces one. Gait imbalance, focal dystonia, global brain atrophy and
+  chronic constipation are exhausted (0 sound at 49 to 55 papers). Ceiling near 52 of 58 stands. The two routes for
+  the narrow signs (is_a under a joined parent; dopa-responsive parkinsonism from parkinsonism + levodopa) are rule
+  changes under Blocked on Dan (`docs/g3-joins.md`, "G3.13j").
 - **G3.13k Parkinson's neuronal loss rests on narrower quotes** (tiny; from G3.13i). 3 of its 4 papers say nigral
   dopaminergic neuron loss, which the meaning counts as neuronal loss in the CNS; G3.15p's note says a narrower term
   is out. Judged for PR 182 (CodeRabbit): **kept.** HP:0034694 (substantia nigra dopaminergic neuron loss) is not an
@@ -1116,6 +1114,16 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-16 (G3.13j Parkinson's, the 5 symptom links G3.13i placed that found nothing, Opus 4.8): **no change:
+  symptoms stay 33 of 58 (56.9 percent), Parkinson's lowest share.** Each link read to 48+ papers (gait imbalance 49,
+  focal dystonia 49, global brain atrophy 50, cortical atrophy 48, chronic constipation 55), Opus searcher/extractor/
+  checker, every found quote read by hand against D5; none reached the 2-paper bar. Cortical atrophy gained its first
+  sound paper (the cross-link 41484352, CSF alpha-synuclein aggregation and cortical thinning) and now sits at 1 of 2.
+  The chronic constipation meaning was tightened (cut "lasting months or years before the motor signs"; precedes motor
+  signs = early onset, not chronic) in script and JSON. Model calls: the 19 checks answered by the orchestrator in the
+  main thread ("opus (orchestrator, main thread)"), the 36 extractions by Opus subagents in batches of 3
+  ("opus (agent)"). `docs/g3-joins.md`, "G3.13j".
 
 - 2026-12-16 (G2.19 processes share route, Fable 5.2; doc only): **imports and rules can take processes from 39 to
   about 75 percent; 90 is unlikely.** The share counts only human experimental GO lines on the exact term. Of the 404
