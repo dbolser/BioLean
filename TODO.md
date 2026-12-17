@@ -1204,6 +1204,15 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-17 pull request 254 (G3.21a-h, Opus 5.5): **colorectal lowest 1.9 -> 5.6%: symptoms 1 -> 3 of 54, steps 2 ->
+  5 of 13.** Lit the signed APC->WNT/RAS->EMT chain (steps 2, 4, 6 counted nothing before: no checklist symptom hung
+  off EMT). Added lymphadenopathy (HP:0002716, very frequent) off the EMT step -- lymph node metastasis is the read-out
+  of invasive dissemination -- in a new `ColorectalCancer/SymptomEntities.lean` (the DisMech skeleton lacks it) and
+  linked it in `colorectal_cancer_links.json`; 4 sound papers on a Europe PMC rerun, so the chain
+  `APC loss -> WNT/RAS -> EMT -> lymphadenopathy` runs and g3.py counts steps #2, #4, #6 and the symptom. Weight loss
+  reran on Europe PMC and joins off step 1 (3 papers, two CRC-cachexia). Abdominal pain and fatigue still find no sound
+  quote (presenting-symptom lists, G3.21a-j). `lake.sh build` ok; `pytest -q` 529 passed, 4 skipped. `docs/g3-joins.md`
+  "G3.21a-h". No person has checked the marks.
 - 2026-12-17 pull request 250 (G3.21a-d-c, Fable 5.2): **Alzheimer's symptoms 5 -> 6 of 43, lowest share 11.6 -> 13.7
   percent, now set by genes (7 of 51); steps 15 -> 16 of 31.** Step out answered: HPO anatomy cannot place the
   behavioural signs (all defined on the whole nervous system; no step has a limbic or frontal location). Built
