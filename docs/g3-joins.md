@@ -5402,6 +5402,56 @@ own words).
     uv run python scripts/diseases/skeleton_chains.py data/evidence/cystinosis_links.json \
         BioLean/Lib/Diseases/Cystinosis/Statements.lean BioLean/Lib/Diseases/Cystinosis/Chains.lean
 
+## G3.12r-a: cystic fibrosis, gene and treatments
+
+**Cystic fibrosis's lowest share 0 to 23.8 percent; symptoms (5 of 21) now set it.** CFTR joins (gene 0 to 1 of 1)
+and 10 of the 11 drugs join (treatments 0 to 10 of 11; azithromycin has only a refuting quote). Steps stay 15 of 29.
+Registered as G3.15z (links file, `JoinEntities.lean` with the 11 drugs, `CysticFibrosis.Joins` in `lakefile.toml`
+and `lean_models.json`; the joins test covers cystic fibrosis).
+
+| link | step | claim | basis |
+|---|---|---|---|
+| CFTR | 16, pancreatic duct obstruction (bicarbonate transport in pancreatic duct cells) | raises | `gene_steps.py links`: curated GO bicarbonate transport (IDA), sign from GO; the rule picks the most specific process step |
+| ivacaftor, lumacaftor, tezacaftor | 1, CFTR dysfunction | lowers | ChEMBL: CFTR potentiator / stabiliser |
+| dornase alfa, acetylcysteine | 6, mucus plugging | lowers | ChEMBL: DNA hydrolytic enzyme; mucolytic thiol |
+| mannitol | 3, airway surface liquid depletion | lowers | osmotic agent (ChEMBL: unknown) |
+| tobramycin, aztreonam, colistimethate, levofloxacin, azithromycin | 8, chronic bacterial infection | lowers | ChEMBL: bacterial ribosome, PBP, membrane, gyrase inhibitors |
+
+**Search (2026-12-17), Europe PMC still 503, so every search went through the PubMed fallback (G3.19).** Opus queries
+and extraction, Haiku checker, 12 papers a link (CFTR also read its 2 GO seeds), Opus recheck of all 61 quotes. Cost
+$3.53 search, about $1.7 recheck. No quote was turned down by the lead.
+
+| link | quotes | Opus sound | papers kept |
+|---|---|---|---|
+| CFTR | 9 | 6 | 4 |
+| ivacaftor | 12 | 12 | 9 |
+| lumacaftor | 9 | 7 | 6 |
+| tezacaftor | 3 | 3 | 2 |
+| dornase alfa | 7 | 5 | 5 |
+| acetylcysteine | 7 | 3 | 2 for, 1 against (contested) |
+| mannitol | 4 | 3 | 2 |
+| tobramycin | 2 | 2 | 2 |
+| aztreonam | 2 | 1 | 1 |
+| colistimethate | 1 | 1 | 1 |
+| levofloxacin | 4 | 3 | 3 |
+| azithromycin | 1 | 1 | 0 for, 1 against |
+
+- **Azithromycin unjoined.** The one sound quote is the Cochrane review's null result on eradication (37268599: "Adding
+  azithromycin may make no difference to the number of participants eradicating P aeruginosa"). Its accepted role in
+  CF is anti-inflammatory and anti-virulence, which step 8 reads only through Pseudomonas virulence; step 10
+  (neutrophilic airway inflammation) may be the better step (G3.12r-b).
+- **Weak passes, kept, for a person to check.** Acetylcysteine's two supporting quotes are not from CF (burn casts,
+  29461292; COVID-19 aspirates with bromelain, 35272139) and its refuting quote is intubated adults (30409442).
+  Colistimethate's only quote credits nebulised colistin given with oral ciprofloxacin (16023416, a review).
+  Lumacaftor's and tezacaftor's quotes are mostly background sentences from modulator papers, not their own results.
+- **Cautions.** PubMed relevance order, not Europe PMC's most-cited order; rerun once Europe PMC is back. No person has
+  checked the marks.
+
+Rerun (cached, so free), `S=cystic_fibrosis`, `M=CysticFibrosis`, then the G3.15i commands from `run` on:
+
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
+        --checker-model haiku --max-papers 12 --link-workers 4 --rejected $D/rejected.tsv
+
 ## G3.15z: cystinosis, gene and treatment
 
 **Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
