@@ -98,6 +98,14 @@ definition names a G2 cell (docs/g2-processes-route.md, route f): the definition
 definition's papers. The cell may already have functions; a sound quote counts the process for the processes share.
 Batch N's run goes into immune_cells-functions-g2.19f (`--ids` the block's links, `sound --round g2.19f`).
 
+Mouse sorting gates (task G2.18g). Group-F cells have a CL marker axiom but no function and no paper (their CL
+definitions cite only ImmGen's site), so `links` never lists them. The `# G2.18g sample` block of
+cell_function_candidates.tsv pins a candidate function for 10 of them; `gates` writes their is_a and CL marker
+statements, seeded as `links` seeds, and `candidates` their function statements. They run into
+data/evidence/immune_cells-gates and immune_cells-functions-g2.18g (`--ids` the block's function links;
+`sound --round g2.18g` and `g2.18g-functions`):
+  uv run python scripts/immunology/cell_quotes.py gates          # write data/immunology/cell_gate_links.json
+
 Lineage of candidate-marker cells (task G2.18c). A cell with no marker was never in `links`, so one with no definition
 paper has no is_a statement either. `candidate-lineage` writes one for each cell of cell_marker_candidates.tsv with no
 definition paper and none in `links`, unseeded and limited to reviews (G2.16d's round), into
@@ -158,12 +166,17 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.18d3-reviews': EVIDENCE / 'immune_cells-g2.18d3-reviews',
           'g2.18b2-reviews': EVIDENCE / 'immune_cells-g2.18b2-reviews',
           'g2.18b3': EVIDENCE / 'immune_cells-markers-g2.18b3',
-          'g2.19f': EVIDENCE / 'immune_cells-functions-g2.19f'}  # Opus: the dir + '-opus'
+          'g2.19f': EVIDENCE / 'immune_cells-functions-g2.19f',
+          'g2.18g': EVIDENCE / 'immune_cells-gates',
+          'g2.18g-functions': EVIDENCE / 'immune_cells-functions-g2.18g'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
 CANDIDATE_REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_review_links.json'
 MARKER_CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_marker_candidate_links.json'  # G2.18a
 CANDIDATE_LINEAGE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_lineage_links.json'  # G2.18c
+GATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_gate_links.json'  # G2.18g: is_a and marker of group-F cells
+GATE_BLOCK = 'G2.18g sample'  # the block of CANDIDATES whose cells `gates` writes
+ALL_LINKS = (LINKS, CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS, CANDIDATE_LINEAGE_LINKS, GATE_LINKS)  # every links file `pin` reads
 REVIEW_BLOCKS = ('G2.18d batch 1', 'G2.18d batch 2', 'G2.18b batch 2', 'G2.18d batch 3')  # blocks of both candidate files whose short cells `block-reviews` rereads
 # cells a block's reviews round leaves out: the cycling cells' searches ran dry at 9 to 32 papers on Ki-67 and TOP2A;
 # they need new queries, not more papers (G2.18b)
@@ -238,15 +251,16 @@ def seeds(c, what, built, children):
     return [str(p) for p in list(dict.fromkeys(order))[:SEEDS]]
 
 
-def statements(built):
-    """The links file's statements: one per cell and missing piece, with its objects and seed papers."""
+def statements(built, need_of=None):
+    """The links file's statements: one per cell and missing piece, with its objects and seed papers. `need_of`
+    ({cell: pieces}) defaults to `todo`'s cells."""
     terms, cells, facts = built[0], built[1], built[2]
     children = collections.defaultdict(list)
     for k, st in terms.items():
         for tag, val in st.get('lines', []):
             if tag == 'is_a' and k.startswith('CL:'): children[val.split()[0]].append(k)
     links = []
-    for c, need in todo(built).items():
+    for c, need in (todo(built) if need_of is None else need_of).items():
         syn = synonyms(terms[c])
         meaning = definition(terms[c]) + (f' Also called: {"; ".join(syn)}.' if syn else '')
         for what in need:
@@ -464,7 +478,7 @@ def cmd_block_reviews(block, check):
     if this not in ROUNDS: sys.exit(f'add round {this} to ROUNDS first')
     links = [k for f in (MARKER_CANDIDATE_LINKS, CANDIDATE_LINKS) for k in json.loads(f.read_text(encoding='utf-8'))['links']]
     cells = (set(block_cells(ic.MARKER_CANDIDATES, block)) | set(block_cells(CANDIDATES, block))) - REVIEW_SKIP.get(block, set())
-    every = [k for f in (LINKS, CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS, CANDIDATE_LINEAGE_LINKS) if f.exists()
+    every = [k for f in ALL_LINKS if f.exists()
              for k in json.loads(f.read_text(encoding='utf-8'))['links']]
     have = set()  # not this round's own confirmations, so the file does not change once it has run
     for rnd, d in ROUNDS.items():
@@ -484,13 +498,38 @@ def cmd_block_reviews(block, check):
           f'{len({k["cell"] for k in out})} cells, reviews only')
 
 
+def gate_statements(built):
+    """G2.18g: the is_a and CL marker statements of the cells of CANDIDATES' GATE_BLOCK (group F, mouse sorting gates:
+    a CL marker axiom but no function and no paper, so `todo` never lists them); their function statements are the
+    block's rows, written by `candidates`."""
+    cells = block_cells(CANDIDATES, GATE_BLOCK)
+    if not cells: sys.exit(f'no rows under "# {GATE_BLOCK}" in {CANDIDATES.name}')
+    terms, facts, papers = built[0], built[2], built[5]
+    for c in cells:
+        if papers[c] or not (facts[c]['lineage'] and facts[c]['markers']):
+            sys.exit(f'{c}: not a group-F cell (it has a definition paper, or no CL lineage or marker)')
+    return statements(built, {c: ['is_a', 'marker'] for c in cells})
+
+
+def cmd_gates(check):
+    built = ic.build(ic.fetch(check=check), check)
+    links = gate_statements(built)
+    text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'links': links}, indent=1, ensure_ascii=False) + '\n'
+    if check:
+        if not GATE_LINKS.exists() or GATE_LINKS.read_text(encoding='utf-8') != text: sys.exit(f'stale: {GATE_LINKS}; rerun `gates`')
+    else:
+        GATE_LINKS.write_text(text, encoding='utf-8')
+    print(f'{len({k["cell"] for k in links})} group-F cells, {len(links)} is_a and marker statements, '
+          f'{sum(len(k["seed_pmids"]) for k in links)} seed papers')
+
+
 def cmd_lineage(check):
     """G2.16f: the is_a statements no round has confirmed, seeded only with the papers of LINEAGE_SEEDS, whose
     sentences were found by phrase search of Europe PMC full texts (definition-style sentences that name the cell
     and its parent). Same ids as the first round, so `pin` reads them as it reads the reviews round. Since G2.18c it
     also seeds the is_a statements of `candidate-lineage` (cells with a candidate marker and no definition paper)."""
     links = json.loads(LINKS.read_text(encoding='utf-8'))['links']
-    every = links + [k for f in (CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS, CANDIDATE_LINEAGE_LINKS) if f.exists()
+    every = links + [k for f in ALL_LINKS[1:] if f.exists()
                      for k in json.loads(f.read_text(encoding='utf-8'))['links']]
     seeds = collections.defaultdict(list)
     for r in read_tsv(LINEAGE_SEEDS): seeds[r['cell']].append(r['pmid'])
@@ -545,7 +584,7 @@ def confirmed(links, haiku, opus, rejected=()):
 
 
 def cmd_pin():
-    links = [k for f in (LINKS, CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS, CANDIDATE_LINEAGE_LINKS) if f.exists()
+    links = [k for f in ALL_LINKS if f.exists()
              for k in json.loads(f.read_text(encoding='utf-8'))['links']]
     ids = collections.Counter(k['id'] for k in links)
     if dup := [i for i, n in ids.items() if n > 1]: sys.exit(f'one id in two links files: {dup}')
@@ -560,7 +599,7 @@ def cmd_pin():
     order = {k['id']: i for i, k in enumerate(links)}
     rows.sort(key=lambda x: (order[f'{x["cell"].replace(":", "_")}-{x["statement"].replace("_", "")}'], x['object'], int(x['pmid'])))
     with open(QUOTES, 'w', newline='', encoding='utf-8') as f:
-        f.write('# G2.16b, G2.16d, G2.17h, G2.18a, G2.18b, G2.18c and G2.18d quotes Haiku and Opus both marked sound (scripts/immunology/cell_quotes.py pin); '
+        f.write('# G2.16b, G2.16d, G2.17h, G2.18a, G2.18b, G2.18c, G2.18d and G2.18g quotes Haiku and Opus both marked sound (scripts/immunology/cell_quotes.py pin); '
                 'species is that of the cells the quote is about\n')
         w = csv.DictWriter(f, fieldnames=QUOTE_COLUMNS, delimiter='\t', lineterminator='\n')
         w.writeheader()
@@ -573,7 +612,7 @@ def cmd_pin():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('cmd', choices=['links', 'reviews', 'candidates', 'candidate-reviews', 'marker-candidates', 'lineage',
-                                    'candidate-lineage', 'block-reviews', 'sound', 'pin'])
+                                    'candidate-lineage', 'block-reviews', 'gates', 'sound', 'pin'])
     ap.add_argument('--check', action='store_true', help='links, reviews, candidates: fail if the committed links file is stale (offline)')
     ap.add_argument('--round', choices=list(ROUNDS), default='g2.16b', help='sound: which round\'s Haiku marks')
     ap.add_argument('--block', choices=REVIEW_BLOCKS, default=REVIEW_BLOCKS[0],
@@ -585,6 +624,7 @@ def main():
      'lineage': lambda: cmd_lineage(a.check),
      'candidate-lineage': lambda: cmd_candidate_lineage(a.check),
      'block-reviews': lambda: cmd_block_reviews(a.block, a.check),
+     'gates': lambda: cmd_gates(a.check),
      'sound': lambda: cmd_sound(a.round), 'pin': cmd_pin}[a.cmd]()
 
 
