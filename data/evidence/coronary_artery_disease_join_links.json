@@ -260,7 +260,12 @@
       "seed_pmids": [
         "18160688",
         "19949034",
-        "23065703"
+        "23065703",
+        "16272566",
+        "16563355",
+        "18599485",
+        "19729652",
+        "22842973"
       ],
       "need": 2
     },
@@ -280,7 +285,14 @@
         "text": "COL4A2 raises extracellular matrix organization",
         "claim": ".effect g_col4a2 .pos (.process s_advancedAtheromaWithNecroticCoreAndFibrousCap)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "16272566",
+        "16563355",
+        "18599485",
+        "19729652",
+        "22842973"
+      ]
     },
     {
       "id": "G-DAB2IP",
@@ -483,7 +495,13 @@
         "text": "LOXL4 raises extracellular matrix organization",
         "claim": ".effect g_loxl4 .pos (.process s_advancedAtheromaWithNecroticCoreAndFibrousCap)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "41816",
+        "5246001",
+        "8636146",
+        "11313359"
+      ]
     },
     {
       "id": "G-LPL",
