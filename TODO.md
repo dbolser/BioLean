@@ -55,12 +55,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.22-b Do later versions of one review count once?** (decision, tiny; from G3.22). PubMed links Cochrane updates
   by `UpdateIn` as it does preprints. G3.22 pinned one pair by hand (CD008482, cystic fibrosis) and collapses only
   preprints automatically. Should every `UpdateIn` pair count as one paper? Check how many links it would touch first.
-- **G3.23 Step out: import sentence-level gene-disease co-mentions instead of searching gene by gene** (small, try
-  first; coordinator step-out, 2026-12-17). The G3.17 gene searches (Alzheimer's 28, colorectal 22, type 2 diabetes 14,
-  MS 9, T1D 5) each query papers one gene at a time. Europe PMC's Annotations API (text-mined gene and disease
-  mentions with the sentence) and JensenLab DISEASES (text-mining scores with PMIDs) could hand each search its seed
-  sentences in one bulk pull. Sample 10 genes already judged by hand (Parkinson's, RA): how many sound quotes would the
-  import have found? Adopt only if it finds at least half. Europe PMC may still be 503; DISEASES is a flat download.
 - **G3.21 Register the coronary artery disease, Alzheimer's and colorectal cancer models in `lean_models.json`** (tiny;
   from PRs 224, 228 and colorectal's PR). `g3.py` shows all three at 0 percent because none is registered, so their
   joined genes (CAD SH2B3; Alzheimer's 10 of 51; colorectal BMP2, ERBB2, FBXO11, PIK3CA, SH2B3 = 5 of 55) are counted
@@ -73,12 +67,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   lists the substrate as the target, so the drug-to-gene link must come from ChEMBL's biotherapeutic component
   (UniProt). Worth doing only when the next batch of small diseases has such drugs; check
   `data/diseases/small_treatments.tsv` first. Bypassing agents (eptacog, emicizumab) are not this class.
-- **G3.12r-a Search the cystic fibrosis gene and treatments** (bulk; from G3.19-a, this run). The symptom
-  and step searches joined the skeleton links; the gene (CFTR) and treatments (CF 11) are not in the
-  skeleton, so they need join links by `JoinEntities.lean` / `JoinStatements.lean`, as G3.12w plans for PKU/CTX and
-  G3.15z did for cysteamine. **Cystic fibrosis done (PR 223); malaria done (PR 225).** One disease per PR. Europe PMC was still 503 at
-  2026-12-16 ~01:00 UTC; the PubMed fallback is still needed (to prefer Europe PMC again once it is back, delete the
-  cache records whose `source` is `pubmed`).
 - **G3.12r-b Cystic fibrosis: azithromycin's step, and three weak passes** (tiny; from PR 223). Azithromycin has only
   a refuting quote on step 8 (Cochrane 37268599, no difference in clearing Pseudomonas); its accepted CF role is
   anti-inflammatory, so weigh moving it to step 10 (neutrophilic airway inflammation) and search again. A person should
@@ -267,16 +255,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.17c Asthma: the 2 curated GO-placed genes not yet linked** (tiny; from G3.17, PR 114). G3.8c (PR 121) already
   linked 29 of the 31; left: TNFRSF11A (ready, but GO puts it on step 5 by bone resorption: check the fit) and RUNX1
   (needs a sign: bare "regulation of connective tissue replacement"). `uv run python scripts/diseases/gene_steps.py links asthma --dry-run`, add the decision and step rows it asks for
-  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
-  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
-- **G3.17d Alzheimer's disease: search the 28 curated GO-placed genes** (bulk; from G3.17, PR 114). D12 raised genes 5
-  to 51; 28 reach a step by curated GO (26 with experimental PMID seeds, 19 of 27 specific-GO steps reached). Write the
-  gene links: `uv run python scripts/diseases/gene_steps.py links alzheimers --dry-run`, add the decision and step rows it asks for
-  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
-  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
-- **G3.17e Colorectal cancer: search the 22 curated GO-placed genes** (bulk; from G3.17, PR 114). D12 raised genes 7 to
-  55; 22 reach a step by curated GO (18 with experimental PMID seeds, 6 of 8 specific-GO steps reached, including APC on
-  Wnt signalling). `uv run python scripts/diseases/gene_steps.py links colorectal_cancer --dry-run`, add the decision and step rows it asks for
   (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
   `--dry-run` (`docs/g3-joins.md`, "G3.17l").
 - **G3.17t-next GAK: decide step 28 or drop** (decision, tiny; from G3.17t). VPS13C joined (G3.17t, PR 184: genes 27
@@ -1188,6 +1166,12 @@ file (commit before this one) and the docs named there.
   DC: lineage and marker), 6 got one or none. Every miss is a lineage or marker that only the gate's name states.
   Processes unchanged at 314. Cost about $2.40.
 
+- 2026-12-17 doc-only, straight to main (G3.23, Fable 5.2): **text-mined gene-disease sentences cannot seed the gene
+  searches; not adopted (bar was half).** Europe PMC's Annotations API found 0 of 35 kept quotes for the 10 sampled
+  genes and 1 of 337 for all Parkinson's and RA genes: its gene-disease sentences stop at 2024 (74 percent of kept
+  quotes are from 2025 or later) and only 24 of 337 kept quotes name the disease at all (a join quote names gene and
+  step). JensenLab DISEASES has no sentences; its paper lists hold 16 of 35 (132 of 337) kept papers among a median
+  of about 850 unranked papers a gene. No next step: the per-gene search stays. `docs/g3-joins.md`, "G3.23".
 - 2026-12-17 pull request 230 (G3.22, Opus 5.5): **the join bar counts each supporting paper once; no merged count
   moves.** A preprint and its article are one paper (`data/evidence/paper_versions.tsv`, from PubMed's `UpdateIn`
   links); tests pin PR 228's GRN and CD33 cases. Audit: Parkinson's 27, RA 41, T2D 14, asthma 10, CAD 1 genes hold;
