@@ -265,10 +265,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   PNPLA3, PTPN22, IL12B need adipose inflammation; FBXW7, WIPI1 on mitochondrial dysfunction); HNF4A, MTNR1B, WFS1
   and NKX6-1 are strong biology that 12 papers missed. Try 24 to 48 papers or a second step (HNF4A, NKX6-1, WFS1 on
   beta-cell insulin secretion, step 5) before dropping. The gene ceiling is 36 of 243 (14.8 percent) by curated GO.
-- **G3.17n Type 2 diabetes: link the 3 genes the other routes place** (tiny; from G3.17k). SLC2A2 and HNF1B (IEA
-  GO) and GLP1R (Reactome and GO-CAM) reach steps 5 and 11 (insulin secretion, incretin axis); curated GO misses them.
-  `gene_steps.py links` takes curated rows only, so add them as hand links (as G3.8c's), then search at 12 papers.
-  Ceiling moves from 36 to 39 of 243. `data/diseases/joins/gene_routes.tsv` has the steps per route.
 - **G3.17o Coronary artery disease: read the 17 genes the other routes newly place** (tiny; from G3.17k). 14 come
   only through Reactome's top-level "Extracellular matrix organization" and "Hemostasis" (CTRB1, ATP1B1, PDE5A, ...);
   ANGPTL4 by IEA GO only; FBN2 and HTRA1 also by lower Reactome pathways. Expect few to be real. Keep the ones a paper could support, as hand links beside G3.17b's 36. Do not build a
