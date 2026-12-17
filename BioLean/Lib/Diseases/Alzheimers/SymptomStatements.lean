@@ -7,6 +7,18 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.Alzheimers
 
+-- st_neurofibrillaryTangleFormation_agitation: no sound quote, no statement.
+
+-- st_corticalAndEntorhinalNeuronalLoss_agitation: no sound quote, no statement.
+
+-- st_basalForebrainCholinergicNeuronDegeneration_agitation: no sound quote, no statement.
+
+-- st_neurofibrillaryTangleFormation_agitationAndAggression: no sound quote, no statement.
+
+-- st_corticalAndEntorhinalNeuronalLoss_agitationAndAggression: no sound quote, no statement.
+
+-- st_basalForebrainCholinergicNeuronDegeneration_agitationAndAggression: no sound quote, no statement.
+
 -- st_corticalAndEntorhinalNeuronalLoss_dementia: no sound quote, no statement.
 
 def st_synapticDysfunction_dementia : Statement where
@@ -16,6 +28,68 @@ def st_synapticDysfunction_dementia : Statement where
   evidence := [
     { pmid := 40164724, year := 2025, kind := .observational, polarity := .supports, note := "Overall, our findings underscore CSF YWHAG:NPTX2 as a robust prognostic biomarker for cognitive resilience versus AD onset and progression, highlight the potential of plasma proteomics in replacing CSF measurement and further implicate synapse dysfunction as a core driver of AD dementia." }
   ]
+
+-- st_neurofibrillaryTangleFormation_disinhibition: no sound quote, no statement.
+
+-- st_corticalAndEntorhinalNeuronalLoss_disinhibition: no sound quote, no statement.
+
+-- st_basalForebrainCholinergicNeuronDegeneration_disinhibition: no sound quote, no statement.
+
+def st_neurofibrillaryTangleFormation_hallucinations : Statement where
+  id := "st_neurofibrillaryTangleFormation_hallucinations"
+  text := "neurofibrillary tangle formation raises hallucinations"
+  claim := .effect s_neurofibrillaryTangleFormation .pos (.phenotype p_hallucinations)
+  evidence := [
+    { pmid := 41696647, year := 2026, kind := .observational, polarity := .refutes, note := "In the Translational Biomarkers in Aging and Dementia (TRIAD) cohort, hallucinations and delusions were not associated with tau PET burden in composite Braak stages after adjusting for clinical severity." }
+  ]
+
+-- st_corticalAndEntorhinalNeuronalLoss_hallucinations: no sound quote, no statement.
+
+-- st_basalForebrainCholinergicNeuronDegeneration_hallucinations: no sound quote, no statement.
+
+def st_neurofibrillaryTangleFormation_apathy : Statement where
+  id := "st_neurofibrillaryTangleFormation_apathy"
+  text := "neurofibrillary tangle formation raises apathy"
+  claim := .effect s_neurofibrillaryTangleFormation .pos (.phenotype p_apathy)
+  evidence := [
+    { pmid := 42404296, year := 2026, kind := .review, polarity := .supports, note := "Molecular imaging studies confirm that structural degeneration of the locus coeruleus, dopaminergic presynaptic transmission dysfunction, and synergistic pathological accumulation of amyloid-beta and Tau proteins in the motivational circuit collectively constitute the neurobiological basis of apathy." },
+    { pmid := 43140365, year := 2026, kind := .observational, polarity := .supports, note := "Recent studies also suggest that amyloid and tau deposition in these regions may occur independent of cognitive decline and contribute to the onset of apathy in preclinical and prodromal stages (Chen et al. 2021; Stella et al. 2014)." }
+  ]
+
+def st_corticalAndEntorhinalNeuronalLoss_apathy : Statement where
+  id := "st_corticalAndEntorhinalNeuronalLoss_apathy"
+  text := "cortical and entorhinal neuronal loss raises apathy"
+  claim := .effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_apathy)
+  evidence := [
+    { pmid := 42952837, year := 2026, kind := .observational, polarity := .supports, note := "In AD, orbitofrontal cortex tau deposition induces local neurotoxicity and cortical atrophy, significantly contributing to apathy (Kitamura et al., 2018)." }
+  ]
+
+def st_basalForebrainCholinergicNeuronDegeneration_apathy : Statement where
+  id := "st_basalForebrainCholinergicNeuronDegeneration_apathy"
+  text := "synaptic transmission, cholinergic lowers apathy"
+  claim := .effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_apathy)
+  evidence := [
+    { pmid := 40117894, year := 2025, kind := .observational, polarity := .supports, note := "Conclusion Our findings highlighted that BF cholinergic degeneration driven by Ch4 atrophy may be involved in the pathogenesis of apathy in PD patients without dementia or depression." },
+    { pmid := 42404296, year := 2026, kind := .review, polarity := .supports, note := "Structural impairment of the basal forebrain cholinergic projection system affects the attentional arousal in the cerebral cortex, which is an important neuroanatomical basis for cognitive apathy." }
+  ]
+
+-- st_neurofibrillaryTangleFormation_personalityChanges: no sound quote, no statement.
+
+-- st_corticalAndEntorhinalNeuronalLoss_personalityChanges: no sound quote, no statement.
+
+-- st_basalForebrainCholinergicNeuronDegeneration_personalityChanges: no sound quote, no statement.
+
+def st_neurofibrillaryTangleFormation_confusion : Statement where
+  id := "st_neurofibrillaryTangleFormation_confusion"
+  text := "neurofibrillary tangle formation raises confusion"
+  claim := .effect s_neurofibrillaryTangleFormation .pos (.phenotype p_confusion)
+  evidence := [
+    { pmid := 30605407, year := 2019, kind := .review, polarity := .supports, note := "In a somewhat narrow diagnostic lens, Alzheimer disease (AD) has been considered a brain-specific disease characterized by the presence of Aβ (β-amyloid) plaques and tau neural fibrillary tangles and neural inflammation; these pathologies lead to neuronal death and consequently clinical symptoms, such as memory loss, confusion, and impaired cognitive function." }
+  ]
+
+-- st_corticalAndEntorhinalNeuronalLoss_confusion: no sound quote, no statement.
+
+-- st_basalForebrainCholinergicNeuronDegeneration_confusion: no sound quote, no statement.
 
 -- st_interneuronDysfunctionAndNetworkHypersynchrony_myoclonus: no sound quote, no statement.
 
@@ -29,6 +103,16 @@ def st_synapticDysfunction_dementia : Statement where
 
 -- st_intercellularTauTransmissionViaExtracellularVesicles_neurofibrillaryTangles: no sound quote, no statement.
 
+def st_neurofibrillaryTangleFormation_apraxia : Statement where
+  id := "st_neurofibrillaryTangleFormation_apraxia"
+  text := "neurofibrillary tangle formation raises apraxia"
+  claim := .effect s_neurofibrillaryTangleFormation .pos (.phenotype p_apraxia)
+  evidence := [
+    { pmid := 17028557, year := 2006, kind := .review, polarity := .supports, note := "On the other hand, AD is also characterized by another inescapable degenerating process: tauopathy, an intraneuronal aggregation of tau proteins into neurofibrillary tangles. Remarkably enough, progression of tauopathy in neocortical areas fully explains the progressive clinical deficits of AD, from memory loss to aphasia, apraxia, agnosia." }
+  ]
+
+-- st_corticalAndEntorhinalNeuronalLoss_apraxia: no sound quote, no statement.
+
 def st_interneuronDysfunctionAndNetworkHypersynchrony_generalizedOnsetSeizure : Statement where
   id := "st_interneuronDysfunctionAndNetworkHypersynchrony_generalizedOnsetSeizure"
   text := "interneuron dysfunction and network hypersynchrony raises generalized-onset seizure"
@@ -36,6 +120,18 @@ def st_interneuronDysfunctionAndNetworkHypersynchrony_generalizedOnsetSeizure : 
   evidence := [
     { pmid := 38791587, year := 2024, kind := .review, polarity := .supports, note := "Nevertheless, from the preceding discussion of recent research into the cellular and molecular mechanisms underlying CAE (an example of a genetic, generalized onset epilepsy) and TLE (the most common type of focal epilepsy) there is compelling evidence for dysfunctional GABAergic signaling, and specifically impaired PV+ interneuron function, in the initiation and generation of seizures in CAE and TLE." }
   ]
+
+def st_neurofibrillaryTangleFormation_languageImpairment : Statement where
+  id := "st_neurofibrillaryTangleFormation_languageImpairment"
+  text := "neurofibrillary tangle formation raises language impairment"
+  claim := .effect s_neurofibrillaryTangleFormation .pos (.phenotype p_languageImpairment)
+  evidence := [
+    { pmid := 43079857, year := 2026, kind := .observational, polarity := .supports, note := "Associations with cognition were region- and domain specific: higher tau and lower synaptic density were linked to lower performance in language, executive, memory, and visuospatial functioning. Post hoc mediation analysis revealed that the effects of tau on language and executive function were mediated by synaptic density." }
+  ]
+
+-- st_corticalAndEntorhinalNeuronalLoss_languageImpairment: no sound quote, no statement.
+
+-- st_basalForebrainCholinergicNeuronDegeneration_languageImpairment: no sound quote, no statement.
 
 -- st_corticalStructuralConnectivityDegeneration_babinskiSign: no sound quote, no statement.
 
@@ -54,6 +150,18 @@ def st_glymphaticClearanceFailure_depositsImmunoreactiveToBetaAmyloidProtein : S
 
 -- st_brainNGlycanHyperglycosylation_cerebralCortexWithSpongiformChanges: no sound quote, no statement.
 
+def st_neurofibrillaryTangleFormation_sleepWakeCycleDisturbance : Statement where
+  id := "st_neurofibrillaryTangleFormation_sleepWakeCycleDisturbance"
+  text := "neurofibrillary tangle formation raises sleep-wake cycle disturbance"
+  claim := .effect s_neurofibrillaryTangleFormation .pos (.phenotype p_sleepWakeCycleDisturbance)
+  evidence := [
+    { pmid := 42694129, year := 2026, kind := .review, polarity := .supports, note := "Early in AD, tauopathy in the hypothalamus leads to loss of wake-promoting orexinergic and histaminergic neuron populations, with orexinergic neuron loss preceding even LC tauopathy. However, sleep-promoting MCH neurons display resilience to tau pathology thereby upsetting the intricate sleep-wake balance1,76,127." }
+  ]
+
+-- st_corticalAndEntorhinalNeuronalLoss_sleepWakeCycleDisturbance: no sound quote, no statement.
+
+-- st_basalForebrainCholinergicNeuronDegeneration_sleepWakeCycleDisturbance: no sound quote, no statement.
+
 -- st_corticalStructuralConnectivityDegeneration_temporalCorticalAtrophy: no sound quote, no statement.
 
 -- st_corticalAndEntorhinalNeuronalLoss_temporalCorticalAtrophy: no sound quote, no statement.
@@ -71,6 +179,12 @@ def st_glymphaticClearanceFailure_cerebralAmyloidAngiopathy : Statement where
     { pmid := 34456336, year := 2021, kind := .review, polarity := .supports, note := "Failure of perivascular drainage of Aβ and increased Aβ deposition in arterial walls has two detrimental downstream effects: (a) microbleeds due to rupture of Aβ-laden arteries, namely cerebral amyloid angiopathy that has high comorbidity with AD, and (b) AD itself where the failure of elimination of ISF, Aβ, and other soluble metabolites from the brain alters homeostasis and the neuronal micro-environment, and is associated with synaptic decline and cognitive-functional impairment." },
     { pmid := 41087750, year := 2025, kind := .observational, polarity := .supports, note := "CAA, especially, is a common small-vessel disease and leading cause of hemorrhagic stroke and dementia in older individuals, which is characterized by the accumulation of amyloid-β in the vessel wall, possibly because of impaired CSF-mediated amyloid-β clearance15,18." }
   ]
+
+-- st_neurofibrillaryTangleFormation_abnormalSocialBehavior: no sound quote, no statement.
+
+-- st_corticalAndEntorhinalNeuronalLoss_abnormalSocialBehavior: no sound quote, no statement.
+
+-- st_basalForebrainCholinergicNeuronDegeneration_abnormalSocialBehavior: no sound quote, no statement.
 
 -- st_synapticDysfunction_parietalHypometabolismInFDGPET: no sound quote, no statement.
 

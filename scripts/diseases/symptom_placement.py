@@ -11,6 +11,8 @@ before anyone writes them by hand:
             nearest ancestor with one, is defined on an UBERON structure that lies in (is_a or part_of) a step's
             DisMech `locations` term.
   papers    HPO's annotation file cites a PubMed id for the term in this disease (`reference` in the checklist).
+  hand      where no import places a term, a person does: one term (`HAND`, G3.12m) or a whole HPO branch under a
+            shared step (`HAND_BRANCH`, G3.21a-d-c). A skeleton symptom no link reaches is placed the same way.
 
 `measure` prints one line a disease and writes `data/diseases/joins/symptom_placement.tsv`, one row per missing term.
 `links` writes one disease's is_a and anatomy placements as a links file for the evidence search
@@ -92,7 +94,29 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                               "myoclonus")],
         "HP:0012662": [("Synaptic Dysfunction", "FDG uptake reports synaptic activity, so synaptic failure lowers "
                                                 "parietal glucose metabolism")],
+        # G3.21a-d-c: HPO files dysarthria under mental function, but it is a motor sign: left for the motor group.
+        "HP:0001260": [],
+        # DisMech links tangle formation to aphasia and agnosia; apraxia is the third of that cortical triad.
+        "HP:0002186": [("Neurofibrillary Tangle Formation", "tangle burden in parietal association cortex gives "
+                                                            "apraxia, as DisMech says for aphasia and agnosia"),
+                       ("Cortical and Entorhinal Neuronal Loss", "parietal cortical neuron loss gives apraxia")],
     },
+}
+# G3.21a-d-c: one placement for a whole HPO branch: slug -> [(HPO root, agent, why)]. Every checklist term at or under
+# the root that no import and no `HAND` entry places goes under the agent, so a few shared steps stand in for one hand
+# entry a term (an empty `HAND` entry keeps a term out). Each link is still its own claim with its own quote (D5).
+HAND_BRANCH: dict[str, list[tuple[str, str, str]]] = {
+    # Alzheimer's behavioural and psychiatric signs. HPO defines them on the whole nervous system and no DisMech step
+    # has a limbic or frontal location, so anatomy cannot place them; three steps carry them in the literature.
+    "alzheimers": [
+        ("HP:0011446", "Neurofibrillary Tangle Formation", "tangle burden in frontal, cingulate and limbic cortex "
+                                                           "tracks agitation, apathy and psychosis"),
+        ("HP:0011446", "Cortical and Entorhinal Neuronal Loss", "loss of frontal and limbic cortical neurons gives "
+                                                                "the behavioural and psychiatric signs"),
+        ("HP:0011446", "Basal Forebrain Cholinergic Neuron Degeneration", "the cholinergic deficit gives "
+                                                                          "neuropsychiatric signs, which "
+                                                                          "cholinesterase inhibitors ease"),
+    ],
 }
 # Seeds a person chose: for a placed link that no earlier quoted paper names by the symptom's label, the papers quoted
 # for the skeleton link whose mechanism it shares (G3.12m), which also stand in for `imported_pmids`; or papers found
@@ -183,8 +207,18 @@ def base(curie: str) -> str:
     return curie.split("&", 1)[0]
 
 
+def hand_placed(slug: str, hid: str, hp: Obo) -> list[tuple[str, str]]:
+    """Where a person placed `hid`: its own `HAND` entry, else the `HAND_BRANCH` entries whose root it is or is under,
+    as (agent, how it was placed and why)."""
+    if hid in HAND.get(slug, {}):
+        return [(agent, f"hand (G3.12m): {why}") for agent, why in HAND[slug][hid]]
+    return [(agent, f"hand, HPO branch {root} {hp.label.get(root, '')} (G3.21a-d-c): {why}")
+            for root, agent, why in HAND_BRANCH.get(slug, []) if root == hid or root in hp.ancestors(hid)]
+
+
 def placements(sk: Skeleton, slug: str, hp: Obo, uberon: Obo) -> list[dict]:
-    """One row per checklist term the skeleton has no entity for, with the steps each route places it under."""
+    """One row per checklist term the skeleton has no entity for, or names as a symptom no link reaches (G3.21a-d-c:
+    DisMech lists some phenotypes without saying what causes them), with the steps each route places it under."""
     linked: dict[str, list[str]] = defaultdict(list)  # HPO id of a symptom a step links to -> the steps, in order
     for link in sk.links:
         if link.source.node_kind == "step" and link.target.node_kind == "symptom" \
@@ -192,7 +226,8 @@ def placements(sk: Skeleton, slug: str, hp: Obo, uberon: Obo) -> list[dict]:
             linked[base(link.target.curie)].append(link.source.name)
     located = {step.name: {c for slot, c, _, _ in step.annotations if slot == "locations" and c.startswith("UBERON:")}
                for step in sk.steps}
-    in_model = {base(s.curie) for s in sk.symptoms}
+    reached = {base(link.target.curie) for link in sk.links}
+    in_model = {base(s.curie) for s in sk.symptoms} & reached
     rows = []
     for hid, (label, pmids) in sorted(kept_terms(slug).items()):
         if hid in in_model:
@@ -313,20 +348,23 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
     disease = sk.disease[1]
     wording = step_wording(slug, disease)
     links, entities = [], []
-    hand = HAND.get(slug, {})
-    by_name |= {s.name: s for s in sk.symptoms if any(s.name == a for placed in hand.values() for a, _ in placed)}
+    hand = slug in HAND or slug in HAND_BRANCH
+    agents = {a for placed in HAND.get(slug, {}).values() for a, _ in placed} | {a for _, a, _ in HAND_BRANCH.get(slug, [])}
+    by_name |= {s.name: s for s in sk.symptoms if s.name in agents}
+    own = {base(s.curie): s.ident for s in sk.symptoms}  # a skeleton symptom no link reaches keeps its entity
     for r in rows:
         steps = {name: "is_a" for name in r["isa_steps"].split("; ") if name}
         for name in r["anatomy_steps"].split("; "):
             if name:
                 steps[name] = "is_a and anatomy" if name in steps else "anatomy"
         why = {}
-        for name, reason in hand.get(r["hpo_id"], []) if not steps else []:  # a person places only what no import does
+        for name, reason in hand_placed(slug, r["hpo_id"], hp) if not steps else []:  # only what no import places
             steps[name], why[name] = "hand", reason
         if not steps:
             continue
-        ident = names.fresh("p_" + camel(r["label"]))
-        entities.append(f"def {ident} : Entity .phenotype := {entity('phenotype', r['hpo_id'], r['label'])}")
+        ident = own.get(r["hpo_id"]) or names.fresh("p_" + camel(r["label"]))
+        if r["hpo_id"] not in own:
+            entities.append(f"def {ident} : Entity .phenotype := {entity('phenotype', r['hpo_id'], r['label'])}")
         named_in = naming(hp.names(r["hpo_id"]), texts)
         for step_name, route in steps.items():
             step = by_name[step_name]
@@ -344,7 +382,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
                 "placed_by": "; ".join(x for x in (
                     f"is_a: {r['isa_relative']}" if "is_a" in route else "",
                     f"anatomy: {r['anatomy']}" if "anatomy" in route else "",
-                    f"hand (G3.12m): {why[step_name]}" if route == "hand" else "") if x),
+                    why[step_name] if route == "hand" else "") if x),
                 "meaning": old.get(link_id, {}).get("meaning")
                 or symptom_meaning(disease, step.name, hp.names(r["hpo_id"]), named == "lowers",
                                    wording.get(step.name)),
