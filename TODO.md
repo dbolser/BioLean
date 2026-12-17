@@ -1202,7 +1202,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-17 pull request PR_PLACEHOLDER (G3.21a-f, Opus 4.8): **colorectal drug/step searches rerun on Europe PMC:
+- 2026-12-17 pull request 257 (G3.21a-f, Opus 4.8): **colorectal drug/step searches rerun on Europe PMC:
   treatments 2 -> 6 of 16 (37.5%), genes 5 -> 7 of 55 (12.7%, a stale-render fix), lowest unchanged at 5.6%
   (symptoms).** PR 239's drug/step and PR 229's gene searches ran on the PubMed fallback (Europe PMC down); reran the
   drugs and the 10 step links with `run --refetch-pubmed` (G3.24). All four named drugs now cross the 2-paper bar
