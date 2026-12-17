@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.15ad-a Place+search malaria/Fabry/cystinosis skeleton symptoms** — Opus child, started 2026-12-17 ~19:55 UTC.
 - **G3.21a-f Colorectal drug/step/gene rerun on Europe PMC** — Opus child, started 2026-12-17 ~19:05 UTC.
 
 ## Ready
@@ -84,6 +83,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **C16 Split or shrink `Attack2.Neurogenesis`** (code, small; from C15, PR 243). With `lake.sh attack2` the module now
   builds alone (30 min, 17.3 GiB peak), but even alone it left only ~2 GiB free on this 30 GB machine (the rest of the
   box held ~11 GB). Split the module or cut its memory before the machine gets busier.
+- **C18-a Next evidence run: watch the extra full-text fetches** (tiny; from C18, PR 258). `run` now asks for the full
+  text of every paper with a PMCID, not only open access ones, so expect more fetches (some refused, then the
+  abstract) and one cache miss per link whose papers gained full text. On the next `--keep-earlier` rerun, check that
+  kept full-text quotes stay found.
 - **C17 `link_evidence.py check` is not cached for a reviewed marks file** (code, tiny; from G3.21a-d-c, PR 250).
   Rechecking `symptoms/marks.tsv` (124 quotes) with Opus cost $3.53 and changed 5 of PR 246's verdicts although those
   quotes were rechecked before. Find what differs in the prompt (likely the stance column after review) and key the
@@ -1218,6 +1221,9 @@ file (commit before this one) and the docs named there.
   the cache in PR 250's recheck (not the stance column; rebuilding the 29 prompts from PubMed hits PR 246's cache
   29 of 29). Fix: `CachedModel` also stores each check under (link text, PMID, quote), which is used when the prompt
   misses, so an unchanged quote is free and keeps its first mark. `pytest -q` 532 passed, 4 skipped.
+- 2026-12-17 pull request 258 (C18, Opus 5.5): **`run` reads full text for any paper in PMC, as `check` does.**
+  `load_full_text` and `symptom_placement.paper_texts` gated on Europe PMC's `isOpenAccess`, which is "N" for PMC
+  author manuscripts, so `run` lost 15 full-text quotes; now gated on `pmcid`, `Paper.open_access` removed, one test.
 - 2026-12-17 pull request 253 (C16, Opus 5.5): **`Attack2.Neurogenesis` peak memory 17.3 GiB -> 6.0 GiB, every
   theorem kept.** Each of its 67 theorems checked alone: the peak was one `decide +kernel` over a whole list (`one_out_S2`
   18.4 GiB alone, five more above 9), not the module's size, so splitting the module would not have helped. New tactic
