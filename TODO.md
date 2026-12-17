@@ -46,12 +46,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **C15** Build Attack2's heavy modules one at a time (Opus child, coordinator, started 2026-12-17 14:15 UTC).
 - **G3.24** Full-text fallback through NCBI's PMC BioC API (Opus child, coordinator, started 2026-12-17 12:40 UTC).
 - **G3.21a (colorectal)** Sign and search colorectal cancer's skeleton links (Opus child, coordinator, started 2026-12-17 11:55 UTC).
 
 ## Ready
 
-- **C12 Build Attack2's heavy modules one at a time** (code, tiny; from 01b-E17, PR 238). `lake.sh` caps threads per
+- **C15 Build Attack2's heavy modules one at a time** (renamed from C12: id already used) (code, tiny; from 01b-E17, PR 238). `lake.sh` caps threads per
   lean, not how many lean processes Lake runs: in 01b-E17's Attack2 build, Neurogenesis (peak 18.9 GB) ran beside
   Rediscovery and Weights10a (5 to 7 GB), filled the 8 GB swap and left about 5 GB free on a 30 GB machine. Add a
   mode to `scripts/dev/lake.sh` (or a `scripts/dev/attack2.sh`) that builds `Attack2`'s imports first, then each
