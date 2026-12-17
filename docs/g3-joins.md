@@ -6235,6 +6235,44 @@ response).
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
 
+## G3.17d-a: Alzheimer's rerun on Europe PMC full text
+
+**Genes 10 -> 7 at the 2-paper bar.** Europe PMC answered 200 again (down the whole G3.17d run, PubMed abstracts
+only), so the `source: pubmed` cache records for the 28 links were deleted and the same pipeline rerun from cache,
+reading full-text paragraphs. 27 of 28 links read 12-19 Europe PMC papers with full text; the Opus recheck and review
+ran as in G3.17d. The full-text read did **not** lift the floor: it lowered the joined count, because full text gave
+Opus the variant-direction context the abstracts hid, and because Europe PMC's search ranking returned a different
+paper set from PubMed's esearch (so this is not a same-papers comparison).
+
+| | genes |
+|---|---|
+| **Joined, 2+ supporting papers (7):** | SORL1 (5), ABCA7 (4), ADAM10 (4), PSEN1 (4), BIN1 (3), PICALM (2), PSEN2 (2) |
+| **One supporting paper:** | ABI3 (1), APH1B (1), GRN (2 quotes, both PMID 37974165 = one paper) |
+| **Sound refute(s), no support:** | CD33 (1 refute), TREM2 (2 refutes) |
+| **No sound quote (the rest):** | ABCA1, ACE, APOE, APP, CASS4, CD2AP, CLU, CR1, CTSH, HFE, IL34, MME, NECTIN2, PLCG2, PTK2B, TSPOAP1 |
+
+**Moves from G3.17d (abstracts).** Newly joined: PSEN2 (1 -> 2 papers, γ-secretase). Dropped below the bar: MME
+(2 -> 0; 17 full-text papers read, no sound quote), PLCG2 (3 -> 0; its P522R/S707Y/M28L quotes name variants whose
+gain/loss direction the abstracts omitted, so Opus rejected them: S707Y is a gain-of-function that *lowers* cytokines,
+the opposite of the link), ABI3 (3 -> 1), APH1B (3 -> 1). GRN still 1 paper (both sound quotes on the published
+article 37974165, the preprint 36865171 rejected as before). CD33 is no longer "contested": its one sound quote is a
+refute. 28 sound supporting + 5 refuting quotes after the Opus recheck (40 + 4 in G3.17d). No person has checked the
+marks. Like CAD, the Alzheimer's model is not wired into `g3.py`'s `lean_models.json` yet (G3.21).
+
+**ACE and TSPOAP1 reread (the two signs resting on a bare step-3 GO term + a decision).** ACE: 12 full-text papers
+read, the one quote found is about ACE *inhibitors* (pharmacology, neuroprotective by attenuating Ang II), not the
+gene's own product, so it is not sound; no literature quote confirms or flips the sign, which stays the reasoned
+decision (ACE raises synaptic dysfunction via angiotensin II; contested as ACE also degrades Aβ). TSPOAP1: its
+full-text refetch could **not** be completed — Europe PMC returned HTTP 500/503 for the TSPOAP1 search throughout the
+rerun and the targeted refetch timed out, so TSPOAP1 stayed on its one seed abstract (0 sound quotes). Its sign is
+unchanged and its full-text reread is still open (a cached rerun when Europe PMC is healthy would finish it).
+
+**Europe PMC was intermittently up.** It flapped 200/503 under load (a concurrent immunology search shared the IP) and
+gave occasional hard 500s on search. Two 500s tripped the pipeline's "down" fallback mid-run, so the rerun was
+repeated until every link but TSPOAP1 had read full text; the `source: pubmed` records a fallback re-wrote were purged
+again on the next pass (a one-line `Cache.get` patch deletes a `source: pubmed` http record on read, which also scopes
+the deletion to exactly the URLs the Alzheimer's rerun requests). Cost ~$2.0 (haiku search + Opus recheck).
+
 ## G3.22: the join bar counts distinct supporting papers, once per paper
 
 PR 228's Codex review found two ways a gene passed the 2-paper bar wrongly: a bioRxiv preprint and its published
