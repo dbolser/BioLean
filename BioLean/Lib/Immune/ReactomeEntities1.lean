@@ -569,11 +569,11 @@ def R_ALL_8850361 : E .chemical := at_ (⟨"CHEBI:59235", "alpha-mycolic acid"�
 /-- phosphoantigens (pAgs) -/
 def R_ALL_8851032 : E .chemical := at_ (⟨"Reactome:R-ALL-8851032", "phosphoantigens (pAgs)"⟩ : E .chemical) GO_0005576
 /-- Activated T Cell surface -/
-def R_ALL_8851965 : E .chemical := at_ (⟨"Reactome:R-ALL-8851965", "Activated T Cell surface"⟩ : E .chemical) GO_0005886
+def R_ALL_8851965 : E .component := at_ (⟨"Reactome:R-ALL-8851965", "Activated T Cell surface"⟩ : E .component) GO_0005886
 /-- Resting T Cell surface -/
-def R_ALL_8851976 : E .chemical := at_ (⟨"Reactome:R-ALL-8851976", "Resting T Cell surface"⟩ : E .chemical) GO_0005886
+def R_ALL_8851976 : E .component := at_ (⟨"Reactome:R-ALL-8851976", "Resting T Cell surface"⟩ : E .component) GO_0005886
 /-- Immune Cell surface -/
-def R_ALL_8851998 : E .chemical := at_ (⟨"Reactome:R-ALL-8851998", "Immune Cell surface"⟩ : E .chemical) GO_0005886
+def R_ALL_8851998 : E .component := at_ (⟨"Reactome:R-ALL-8851998", "Immune Cell surface"⟩ : E .component) GO_0005886
 /-- ferriheme -/
 def R_ALL_8855485 : E .chemical := at_ (⟨"CHEBI:55376", "ferriheme b(1-)"⟩ : E .chemical) GO_0005576
 /-- OSCN- -/
@@ -585,7 +585,7 @@ def R_ALL_8862290 : E .chemical := at_ (⟨"CHEBI:55478", "beta-GlcNAc-(1->4)-Mu
 /-- Peptidoglycan -/
 def R_ALL_8862291 : E .chemical := at_ (⟨"Reactome:R-ALL-8862291", "Peptidoglycan"⟩ : E .chemical) GO_0009274
 /-- Microbial cell surface -/
-def R_ALL_8879165 : E .chemical := at_ (⟨"Reactome:R-ALL-8879165", "Microbial cell surface"⟩ : E .chemical) GO_0005886
+def R_ALL_8879165 : E .component := at_ (⟨"Reactome:R-ALL-8879165", "Microbial cell surface"⟩ : E .component) GO_0005886
 /-- Anionic phospholipids:microbial cell surface -/
 def R_ALL_8931784 : E .component := at_ (cplx "R-ALL-8931784" "Anionic phospholipids:microbial cell surface") GO_0005886
 /-- ADP -/
@@ -843,7 +843,7 @@ def R_ALL_9833830 : E .chemical := at_ (⟨"Reactome:R-ALL-9833830", "dsRNA dupl
 /-- snoRNA -/
 def R_ALL_9833832 : E .chemical := at_ (⟨"Reactome:R-ALL-9833832", "snoRNA"⟩ : E .chemical) GO_0005829
 /-- Cell surface -/
-def R_ALL_983438 : E .chemical := at_ (⟨"Reactome:R-ALL-983438", "Cell surface"⟩ : E .chemical) GO_0005886
+def R_ALL_983438 : E .component := at_ (⟨"Reactome:R-ALL-983438", "Cell surface"⟩ : E .component) GO_0005886
 /-- heparin -/
 def R_ALL_9835132 : E .chemical := at_ (⟨"IUPHAR.LIGAND:4214", "heparin"⟩ : E .chemical) GO_0005829
 /-- Antigen -/

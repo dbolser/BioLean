@@ -1,0 +1,19 @@
+stid	name	class	label	reason
+R-MVI-9013943	MV dsRNA intermediate form	CHEBI:67208	double-stranded RNA	measles virus replicates as RNA (no DNA stage); Reactome links it to deoxyribonucleic acid (CHEBI:16991), a slip
+R-ALL-983438	Cell surface	GO:0009986	cell surface	a part of a cell, not a molecule; Reactome links it to molecular entity
+R-ALL-8879165	Microbial cell surface	GO:0009986	cell surface	a part of a microbe's cell, not a molecule; the microbe is in the name only
+R-ALL-8851965	Activated T Cell surface	GO:0009986	cell surface	a part of a cell; which cell (activated T cell) is in the name only
+R-ALL-8851976	Resting T Cell surface	GO:0009986	cell surface	a part of a cell; which cell (resting T cell) is in the name only
+R-ALL-8851998	Immune Cell surface	GO:0009986	cell surface	a part of a cell; which cell (an immune cell) is in the name only
+R-ALL-168948	Ligand recognized by TLR10	CHEBI:23367	molecular entity	TLR10 is an orphan receptor: no ligand is known, so "a molecule" is all Reactome can say; the binding is the reaction's own claim
+R-ALL-166718	Bacterial mannose surface pattern	CHEBI:167559	glycan	mannose-rich carbohydrate on a microbe's surface; mannan (CHEBI:28808) would claim a homopolysaccharide, which LPS O-antigens are not
+R-ALL-983035	antigenic substrate	CHEBI:36080	protein	Reactome's other name: "misfolded or infective protein"
+R-ALL-983123	K48polyUb-antigenic substrate	CHEBI:36080	protein	the substrate after polyubiquitination, still a protein; the K48 chain is in the name only
+R-ALL-1236726	Exogenous Particulate antigen (Ag)	CHEBI:59132	antigen	a particle (microbe, bead) taken up by phagocytosis, not one molecule; ChEBI's antigen is any substance that stimulates an immune response
+R-ALL-1236714	Exogenous Particulate antigen (Ag)	CHEBI:59132	antigen	as above, in the phagocytic vesicle
+R-ALL-1236716	Exogenous Particulate antigen (Ag)	CHEBI:59132	antigen	as above, in the phagolysosome
+R-ALL-1236713	partially digested Ag	CHEBI:15841	polypeptide	the product of partial proteolysis in the phagolysosome
+R-ALL-1236718	partially digested Ag	CHEBI:15841	polypeptide	as above, after escape to the cytosol, where the proteasome cuts it
+R-ALL-1236918	K48polyUb-partially digested Ag	CHEBI:15841	polypeptide	the proteasome's substrate; the K48 chain is in the name only
+R-ALL-2213225	unfolded antigen	CHEBI:194424	unfolded protein	a protein antigen unfolded in the lysosome before its disulphide bonds are reduced
+R-ALL-8851032	phosphoantigens (pAgs)	CHEBI:59544	phosphoantigen	ChEBI has the class (prenyl pyrophosphates such as HMBPP that BTN3A1 binds)
