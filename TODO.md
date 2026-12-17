@@ -72,12 +72,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   lists the substrate as the target, so the drug-to-gene link must come from ChEMBL's biotherapeutic component
   (UniProt). Worth doing only when the next batch of small diseases has such drugs; check
   `data/diseases/small_treatments.tsv` first. Bypassing agents (eptacog, emicizumab) are not this class.
-- **G3.12r-a Search the cystic fibrosis gene and treatments** (bulk; from G3.19-a, this run). The symptom
-  and step searches joined the skeleton links; the gene (CFTR) and treatments (CF 11) are not in the
-  skeleton, so they need join links by `JoinEntities.lean` / `JoinStatements.lean`, as G3.12w plans for PKU/CTX and
-  G3.15z did for cysteamine. **Cystic fibrosis done (PR 223); malaria done (PR 225).** One disease per PR. Europe PMC was still 503 at
-  2026-12-16 ~01:00 UTC; the PubMed fallback is still needed (to prefer Europe PMC again once it is back, delete the
-  cache records whose `source` is `pubmed`).
 - **G3.12r-b Cystic fibrosis: azithromycin's step, and three weak passes** (tiny; from PR 223). Azithromycin has only
   a refuting quote on step 8 (Cochrane 37268599, no difference in clearing Pseudomonas); its accepted CF role is
   anti-inflammatory, so weigh moving it to step 10 (neutrophilic airway inflammation) and search again. A person should
@@ -266,16 +260,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.17c Asthma: the 2 curated GO-placed genes not yet linked** (tiny; from G3.17, PR 114). G3.8c (PR 121) already
   linked 29 of the 31; left: TNFRSF11A (ready, but GO puts it on step 5 by bone resorption: check the fit) and RUNX1
   (needs a sign: bare "regulation of connective tissue replacement"). `uv run python scripts/diseases/gene_steps.py links asthma --dry-run`, add the decision and step rows it asks for
-  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
-  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
-- **G3.17d Alzheimer's disease: search the 28 curated GO-placed genes** (bulk; from G3.17, PR 114). D12 raised genes 5
-  to 51; 28 reach a step by curated GO (26 with experimental PMID seeds, 19 of 27 specific-GO steps reached). Write the
-  gene links: `uv run python scripts/diseases/gene_steps.py links alzheimers --dry-run`, add the decision and step rows it asks for
-  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
-  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
-- **G3.17e Colorectal cancer: search the 22 curated GO-placed genes** (bulk; from G3.17, PR 114). D12 raised genes 7 to
-  55; 22 reach a step by curated GO (18 with experimental PMID seeds, 6 of 8 specific-GO steps reached, including APC on
-  Wnt signalling). `uv run python scripts/diseases/gene_steps.py links colorectal_cancer --dry-run`, add the decision and step rows it asks for
   (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
   `--dry-run` (`docs/g3-joins.md`, "G3.17l").
 - **G3.17t-next GAK: decide step 28 or drop** (decision, tiny; from G3.17t). VPS13C joined (G3.17t, PR 184: genes 27
