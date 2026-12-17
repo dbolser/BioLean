@@ -46,7 +46,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.17d-a** Alzheimer's gene search on full text (Opus child, started 2026-12-17 09:50 UTC; Europe PMC timed out from here at 10:50, so it may stall).
+- **01b-E17** Import program 01b's taxa and rescore, prove Attack2 (Opus child, coordinator, started 2026-12-17 11:55 UTC; the only Lean builder this hour).
+- **G3.21a (Alzheimer's)** Sign and search Alzheimer's skeleton links (Opus child, coordinator, started 2026-12-17 11:55 UTC).
+- **G3.21a (colorectal)** Sign and search colorectal cancer's skeleton links (Opus child, coordinator, started 2026-12-17 11:55 UTC).
+- **G3.17n + G3.22-a** Type 2 diabetes: link SLC2A2, HNF1B, GLP1R; rerun paper_versions after PR 235 (Opus child, coordinator, started 2026-12-17 11:55 UTC).
 
 ## Ready
 
