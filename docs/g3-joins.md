@@ -6457,6 +6457,36 @@ repeated until every link but TSPOAP1 had read full text; the `source: pubmed` r
 again on the next pass (a one-line `Cache.get` patch deletes a `source: pubmed` http record on read, which also scopes
 the deletion to exactly the URLs the Alzheimer's rerun requests). Cost ~$2.0 (haiku search + Opus recheck).
 
+## G3.17d-b: TSPOAP1's full-text reread
+
+**TSPOAP1 still has no sound quote, so Alzheimer's genes stay 7 of 51; its step-3 sign (lowers synaptic
+dysfunction) stands.** G3.17d-a could not refetch TSPOAP1 (Europe PMC 500/503 on its search). This run used the G3.24
+fallback instead of waiting: searches on Europe PMC, full texts from PMC when Europe PMC's full text times out, and
+`run --refetch-pubmed` so no cache record needed deleting. Haiku searcher and checker at 12 papers. PR (G3.17d-b).
+
+**What was read.** 13 papers (the seed abstract plus 12 from the search, up from 1); 10 of them in full text. The
+other 3 (the seed 33539324, a 2012 active-zone review and a GWAS meta-analysis) are not open access, so abstracts
+only. Most search hits are Alzheimer's GWAS and risk-locus reviews that name TSPOAP1 as a locus, which the link's
+meaning rules out (genetic association alone is not the link).
+
+**Quotes.** Haiku proposed 2 and turned both down, so the Opus recheck had nothing to check:
+
+- 33539324 (seed, abstract): complete loss of RIMBP1 (TSPOAP1's product) in mice reduces neurotransmission and
+  cerebellar synapse numbers. Right direction, but it reports synapse numbers, not synaptic dysfunction, and the
+  neurotransmission claim is prior knowledge, not a finding.
+- 41745588 (zebrafish, full text): TSPOAP1 "facilitates vesicle priming". Background citing others, not a result.
+
+**Sign reread.** Both quotes point the same way as the decision (the normal product supports transmitter release, so
+it lowers synaptic dysfunction); neither is sound, and no quote points the other way. The sign stays the reasoned
+decision from G3.17d. As the full-text lesson says, the abstract floor was provisional: here full text neither raised
+nor lowered it. No person has checked the marks. Cost $0.02.
+
+    D=data/evidence/alzheimers/joins
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model haiku --checker-model haiku \
+        --max-papers 12 --links data/evidence/alzheimers_join_links.json --out $D --rejected $D/rejected.tsv \
+        --ids G-TSPOAP1 --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    # no Haiku-sound quote, so no Opus check; review and render as G3.17d leave the Lean files unchanged
+
 ## G3.22: the join bar counts distinct supporting papers, once per paper
 
 PR 228's Codex review found two ways a gene passed the 2-paper bar wrongly: a bioRxiv preprint and its published
