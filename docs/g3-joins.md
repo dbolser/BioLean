@@ -2405,6 +2405,60 @@ these marks as it does the recheck's. This is the check G3.16c asked for ("Haiku
 held 3 answers back as possibly swapped, round after round. Asking them to copy quoted words character for character
 (α stays α) cleared it.
 
+## G3.16f: the intermediolateral step decided, the REM link given an independent paper
+
+Two leftovers from G3.16e, the baroreflex and REM chains. Coverage is unchanged (steps 35 of 38, symptoms 33 of 58,
+Parkinson's lowest 56.9 percent): both touch links that already met the bar.
+
+**Step 36 (intermediolateral nucleus preganglionic neuron loss) is the wrong level for Parkinson's; recorded and left,
+no hand link.** Step out first (rule 4): the question was whether to give step 36 a hand link to baroreflex failure,
+as G3.16e did for the pontine/REM link. The answer is no, on the biology. In Parkinson's the cardiovascular
+autonomic lesion is **postganglionic** (cardiac sympathetic denervation on 123I-MIBG / 18F-dopamine, Lewy pathology in
+postganglionic sympathetic neurons and ganglia); the intermediolateral cell column (preganglionic) is relatively
+spared in PD and is the lesion site in **multiple system atrophy** (where cardiac MIBG is typically normal). The model
+already carries the baroreflex chain to the autonomic-dysfunction symptom (HP:0012332) by the postganglionic route:
+step 35 (cardiac and vascular sympathetic noradrenergic denervation) → step 37 (deficient norepinephrine release on
+standing) → step 38 (baroreflex failure) → symptom, every link at the bar. Adding a hand link from step 36 would
+assert the MSA mechanism as PD's (wrong) and change no coverage (the symptom is already covered). So step 36 stays
+unsupported — g3.py shows it as "mapped but not covered", the one baroreflex step left. The single quote found in 47
+papers (PMID 40719373) names the IML among five central sites with "pathological changes", not neuron loss, and does
+not mention standing; it stays not sound.
+
+**REM hand link (pontine tegmental alpha-synuclein pathology → REM atonia loss): now has an independent paper, so it
+no longer rests on one study.** G3.16e left it on Shen 2020 (PMID 33170925, SLD fibril injection in mice) and a 2022
+paper restating that experiment (PMID 36362177, an A53T BAC-SNCA striatal-inoculation study whose intro quote restates
+Shen; the G3.16e note loosely called it "a review"). Two independent alpha-synuclein SLD seeds were added to
+`SEEDS` in `parkinsons_step_links.py`:
+- **PMID 41548850 (Yasugaki et al. 2026, *Neurosci Res*; Tsukuba WPI-IIIS / Osaka — a group independent of Shen's
+  Soochow lab): sound.** G51D mutant α-syn fibrils microinjected into the pontine tegmental area → sequential
+  emergence of RBD-like behaviours, motor deficits and dopaminergic loss. Opus: names both ends, right direction,
+  verbatim from the abstract. This is the independent confirmation G3.16f sought. (Its first quote, "into the
+  brainstem" without the pontine/SLD word, was turned down; the renderer keeps the SLD-naming one.)
+- **PMID 31816026 (Taguchi et al. 2020, *Brain*; Kyoto, independent): not sound.** A53T SNCA BAC transgenic mice show
+  REM sleep without atonia and phosphorylated α-synuclein in the sublaterodorsal tegmental nucleus, but the sentence
+  ties the two only with "Consistent with this observation" — an association, not a causal statement, which the
+  meaning (no causal word → not the link) turns down. A near-miss worth recording: the independent biology is there,
+  the abstract just does not phrase it causally.
+- **PMID 39095359 (GBA L444P SLD fibril model, 2024): not sound.** Same Soochow group as Shen (so a second model, not
+  an independent group), and its quotes name sleep fragmentation / a model, not α-syn SLD pathology causing atonia
+  loss.
+
+The REM link now has 3 sound papers (33170925, 36362177, 41548850), one of them independent. Still a thin literature:
+a wild-type-mouse SLD-seeding preprint (not in PubMed) reports no sleep-architecture change, a contrary finding to
+keep in view.
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python scripts/diseases/parkinsons_step_links.py        # adds 31816026, 39095359 to the REM link's SEEDS
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_step_links.json --out $P/steps \
+        --checker-model haiku --batch 4 --rejected $P/steps/rejected.tsv --lean $M/StepStatements.lean --keep-earlier \
+        --extractor-model opus --searcher-model opus \
+        --ids pontineTegmentalAlphaSynucleinPathology__remSleepMuscleAtoniaLoss
+    # Opus recheck of this link's found rows (sound + turn-downs) into a temp dir, then merge its rows into
+    # $P/steps-opus/marks.tsv (replace this link's rows), then:
+    uv run python scripts/evidence/link_evidence.py review --links ${P}_step_links.json --out $P/steps \
+        --lean $M/StepStatements.lean --recheck $P/steps-opus --rejected $P/steps/rejected.tsv
+    # then render_step_chains.py as in "G3.16a, b", scripts/dev/lake.sh build the StepStatements module, and g3.py
+
 ## G3.16c: Parkinson's step links reread by Opus
 
 **Steps 8 to 13 of 38 (21.1 to 34.2 percent). Steps are no longer Parkinson's lowest share: genes are (11 of 39,

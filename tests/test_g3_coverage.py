@@ -167,7 +167,7 @@ def test_real_repo_g3_baseline() -> None:
     # G3.16d +72 (the 15 reread links' sound quotes); PR 163's review: +3 dissents, -1 Slc10a4 quote; 373 before
     # G3.13g +6 (dystonia 1, monotonic speech 1, visual hallucination 4)
     # G3.13i +8 (hyperactive bladder 2, postural tremor 2, neuronal loss 4); G3.17t +2 VPS13C sound supports (37001140, 40211074)
-    assert pd.readouts.evidence_count == 499  # G3.18a: +1 cortical atrophy; 498 before; 496 before G3.17t; 488 before G3.13i; 482 before G3.13g; 447 before G3.17s
+    assert pd.readouts.evidence_count == 500  # G3.16f: +1 independent REM paper (41548850); 499 before: G3.18a +1 cortical atrophy; 498 before; 496 before G3.17t; 488 before G3.13i; 482 before G3.13g; 447 before G3.17s
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),

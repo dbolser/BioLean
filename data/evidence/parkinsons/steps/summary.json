@@ -3,7 +3,7 @@
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
  "extractor_model": "opus",
- "checker_model": "opus",
+ "checker_model": "haiku",
  "links": [
   {
    "link": "mitochondrialDysfunction__dopaminergicNeuronLoss",
@@ -476,19 +476,19 @@
   {
    "link": "pontineTegmentalAlphaSynucleinPathology__remSleepMuscleAtoniaLoss",
    "statement": "Pontine Tegmental Alpha-Synuclein Pathology raises REM Sleep Muscle Atonia Loss",
-   "papers_read": 6,
-   "quotes_proposed": 8,
-   "quotes_found_in_paper": 8,
-   "sound_supports": 2,
+   "papers_read": 8,
+   "quotes_proposed": 14,
+   "quotes_found_in_paper": 14,
+   "sound_supports": 4,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
+   "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": 0.0,
-   "seed_pmids": 6,
-   "seed_papers_read": 6,
-   "seed_papers_with_sound_support": 2,
+   "cost_searcher_usd": 0.435729,
+   "cost_checker_usd": 0.008798,
+   "cost_per_sound_quote_usd": 0.111132,
+   "seed_pmids": 8,
+   "seed_papers_read": 8,
+   "seed_papers_with_sound_support": 3,
    "settled_by_seeds": true
   },
   {
@@ -542,14 +542,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.0,
+ "cost_searcher_usd": 0.435729,
+ "cost_checker_usd": 0.008798,
  "links_not_run": 32,
  "links_waiting": 0,
- "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-fcde6d5c-51df55b257f78c1d/1cf2b3d6-5019-4cbb-bf5b-f57ba55d8832/scratchpad/p_step.json",
- "sound_quotes": 148,
- "cost_total_usd": 0.0,
+ "sound_quotes": 150,
+ "cost_total_usd": 0.444527,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
