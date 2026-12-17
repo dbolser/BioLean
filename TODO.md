@@ -48,7 +48,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.21a (CAD)** Sign and search CAD's skeleton links, join its 2 drugs (Opus child, coordinator, started 2026-12-17).
+- **G3.21a CAD skeleton links** — Opus child, started 2026-12-17 15:50 UTC; PR 249 open.
+- **G3.21a-d-b Alzheimer's Europe PMC rerun** — Opus child, started 2026-12-17 15:50 UTC.
+- **G3.21a-d-c Alzheimer's shared symptom steps** — Fable child, started 2026-12-17 ~16:55 UTC (trying the step-out first).
+- **C16 Split Attack2.Neurogenesis** — Opus child, started 2026-12-17 ~16:55 UTC.
 
 ## Ready
 
