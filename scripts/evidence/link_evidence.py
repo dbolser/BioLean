@@ -250,8 +250,12 @@ def urllib_fetch(url: str, tries: int = 8, other_tries: int = 3, sleep: Callable
 
 
 def is_down(e: Exception) -> bool:
-    """A server error (5xx) that outlasted `urllib_fetch`'s retries: the server is down, not the record missing."""
-    return isinstance(e, urllib.error.HTTPError) and e.code >= 500
+    """Europe PMC failed in a way that outlasted `urllib_fetch`'s retries, so switch to NCBI for the rest of the
+    run: a server error (5xx), or a persistent connection failure (timeout, dropped connection) that is not an
+    HTTP status at all. A non-5xx HTTPError (e.g. 404) is the record missing, not the server down, so it re-raises."""
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code >= 500
+    return isinstance(e, NET_ERRORS)
 
 
 _EPMC_FIELD = re.compile(r'\b([A-Z_]+):("[^"]*"|\([^()]*\)|[^\s()]+)')
