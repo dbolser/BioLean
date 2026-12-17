@@ -1,0 +1,707 @@
+{
+ "_about": "26 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "Gaucher disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.GaucherDisease.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.GaucherDisease"
+ },
+ "links": [
+  {
+   "id": "neuronalGlycosphingolipidAccumulation__microcephaly",
+   "agent": "Neuronal Glycosphingolipid Accumulation",
+   "effect": "raises",
+   "target": "Microcephaly",
+   "checklist": "symptoms",
+   "item_id": "HP:0000252",
+   "placed_by": "anatomy: UBERON:0000033 head; UBERON:0001893 telencephalon",
+   "meaning": "In Gaucher disease, neuronal glycosphingolipid accumulation leads to microcephaly (or: Abnormally small cranium, Decreased size of cranium, small cranium). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name microcephaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31464647",
+     "28933363"
+    ]
+   },
+   "seed_pmids": [
+    "31464647",
+    "28933363"
+   ],
+   "lean": {
+    "name": "st_neuronalGlycosphingolipidAccumulation_microcephaly",
+    "text": "neuronal glycosphingolipid accumulation raises microcephaly",
+    "claim": ".effect s_neuronalGlycosphingolipidAccumulation .pos (.phenotype p_microcephaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__microcephaly",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Microcephaly",
+   "checklist": "symptoms",
+   "item_id": "HP:0000252",
+   "placed_by": "anatomy: UBERON:0000033 head; UBERON:0001893 telencephalon",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to microcephaly (or: Abnormally small cranium, Decreased size of cranium, small cranium). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name microcephaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28933363",
+     "31464647"
+    ]
+   },
+   "seed_pmids": [
+    "28933363",
+    "31464647"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_microcephaly",
+    "text": "neuronal dysfunction and loss raises microcephaly",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_microcephaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gba1AssociatedAlphaSynucleinProteostasis__microcephaly",
+   "agent": "GBA1-Associated Alpha-Synuclein Proteostasis",
+   "effect": "lowers",
+   "target": "Microcephaly",
+   "checklist": "symptoms",
+   "item_id": "HP:0000252",
+   "placed_by": "anatomy: UBERON:0000033 head; UBERON:0001893 telencephalon",
+   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to microcephaly (or: Abnormally small cranium, Decreased size of cranium, small cranium). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name microcephaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31464647",
+     "28933363"
+    ]
+   },
+   "seed_pmids": [
+    "31464647",
+    "28933363"
+   ],
+   "lean": {
+    "name": "st_gba1AssociatedAlphaSynucleinProteostasis_microcephaly",
+    "text": "GBA1-Associated Alpha-Synuclein Proteostasis lowers microcephaly",
+    "claim": ".effect s_gba1AssociatedAlphaSynucleinProteostasis .neg (.phenotype p_microcephaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__abnormalityOfTheEye",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Abnormality of the eye",
+   "checklist": "symptoms",
+   "item_id": "HP:0000478",
+   "placed_by": "is_a: HP:0000486 Strabismus (child); HP:0000657 Oculomotor apraxia (child); HP:0007817 Horizontal supranuclear gaze palsy (child)",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to abnormality of the eye. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of the eye itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_abnormalityOfTheEye",
+    "text": "neuronal dysfunction and loss raises abnormality of the eye",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_abnormalityOfTheEye)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__esotropia",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Esotropia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000565",
+   "placed_by": "is_a: HP:0000486 Strabismus (parent)",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to esotropia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name esotropia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38553911"
+    ]
+   },
+   "seed_pmids": [
+    "38553911"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_esotropia",
+    "text": "neuronal dysfunction and loss raises esotropia",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_esotropia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__supranuclearGazePalsy",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Supranuclear gaze palsy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000605",
+   "placed_by": "is_a: HP:0007817 Horizontal supranuclear gaze palsy (child)",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to supranuclear gaze palsy (or: Supranuclear gaze paralysis). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name supranuclear gaze palsy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28933363",
+     "20525256"
+    ]
+   },
+   "seed_pmids": [
+    "28933363",
+    "20525256"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_supranuclearGazePalsy",
+    "text": "neuronal dysfunction and loss raises supranuclear gaze palsy",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_supranuclearGazePalsy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneRemodelingImbalance__abnormalityOfTheSkeletalSystem",
+   "agent": "Bone Remodeling Imbalance",
+   "effect": "raises",
+   "target": "Abnormality of the skeletal system",
+   "checklist": "symptoms",
+   "item_id": "HP:0000924",
+   "placed_by": "is_a: HP:0000938 Osteopenia (child); HP:0004975 Erlenmeyer flask deformity of the femurs (child)",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to abnormality of the skeletal system. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of the skeletal system itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_boneRemodelingImbalance_abnormalityOfTheSkeletalSystem",
+    "text": "bone remodeling imbalance raises abnormality of the skeletal system",
+    "claim": ".effect s_boneRemodelingImbalance .pos (.phenotype p_abnormalityOfTheSkeletalSystem)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__spasticity_2",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Spasticity",
+   "checklist": "symptoms",
+   "item_id": "HP:0001257",
+   "placed_by": "is_a: HP:0002191 Progressive spasticity (child)",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to spasticity (or: Muscle spasticity, Muscular spasticity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spasticity itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42278317",
+     "22647656",
+     "28933363",
+     "38553911",
+     "42123674",
+     "39525762"
+    ]
+   },
+   "seed_pmids": [
+    "42278317",
+    "22647656",
+    "28933363",
+    "38553911",
+    "42123674",
+    "39525762"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_spasticity_2",
+    "text": "neuronal dysfunction and loss raises spasticity",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_spasticity_2)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__hypertonia",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Hypertonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001276",
+   "placed_by": "is_a: HP:0002191 Progressive spasticity (child)",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to hypertonia (or: Hypertonicity, Increased muscle tone). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypertonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28933363",
+     "39525762",
+     "28218669",
+     "41146229",
+     "42992142"
+    ]
+   },
+   "seed_pmids": [
+    "22713811",
+    "28933363",
+    "39525762",
+    "28218669",
+    "41146229",
+    "42992142"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_hypertonia",
+    "text": "neuronal dysfunction and loss raises hypertonia",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_hypertonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "visceralReticuloendothelialInfiltration__hepatosplenomegaly",
+   "agent": "Visceral Reticuloendothelial Infiltration",
+   "effect": "raises",
+   "target": "Hepatosplenomegaly",
+   "checklist": "symptoms",
+   "item_id": "HP:0001433",
+   "placed_by": "is_a: HP:0001744 Splenomegaly (parent); HP:0002240 Hepatomegaly (parent); anatomy: UBERON:0002106 spleen; UBERON:0002107 liver",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to hepatosplenomegaly. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hepatosplenomegaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "42450239",
+     "43058190",
+     "41465169",
+     "41199336",
+     "12434014"
+    ]
+   },
+   "seed_pmids": [
+    "10649495",
+    "28218669",
+    "42450239",
+    "43058190",
+    "41465169",
+    "41199336",
+    "12434014"
+   ],
+   "lean": {
+    "name": "st_visceralReticuloendothelialInfiltration_hepatosplenomegaly",
+    "text": "visceral reticuloendothelial infiltration raises hepatosplenomegaly",
+    "claim": ".effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_hepatosplenomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "visceralReticuloendothelialInfiltration__nonimmuneHydropsFetalis",
+   "agent": "Visceral Reticuloendothelial Infiltration",
+   "effect": "raises",
+   "target": "Nonimmune hydrops fetalis",
+   "checklist": "symptoms",
+   "item_id": "HP:0001790",
+   "placed_by": "hand (G3.12m): massive hepatosplenomegaly and liver failure in perinatal-lethal Gaucher disease",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to nonimmune hydrops fetalis (or: Hydrops fetalis, non-immune, Hydrops fetalis, nonimmune, Non-immune fetal hydrops, Non-immune foetal hydrops, Nonimmune hydrops). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name nonimmune hydrops fetalis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41199336"
+    ]
+   },
+   "seed_pmids": [
+    "8929950",
+    "41199336"
+   ],
+   "lean": {
+    "name": "st_visceralReticuloendothelialInfiltration_nonimmuneHydropsFetalis",
+    "text": "visceral reticuloendothelial infiltration raises nonimmune hydrops fetalis",
+    "claim": ".effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_nonimmuneHydropsFetalis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glucocerebrosidaseDeficiency__nonimmuneHydropsFetalis",
+   "agent": "Glucocerebrosidase Deficiency",
+   "effect": "raises",
+   "target": "Nonimmune hydrops fetalis",
+   "checklist": "symptoms",
+   "item_id": "HP:0001790",
+   "placed_by": "hand (G3.12m): near-total enzyme loss gives the perinatal-lethal form",
+   "meaning": "In Gaucher disease, glucocerebrosidase deficiency leads to nonimmune hydrops fetalis (or: Hydrops fetalis, non-immune, Hydrops fetalis, nonimmune, Non-immune fetal hydrops, Non-immune foetal hydrops, Nonimmune hydrops). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name nonimmune hydrops fetalis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41199336"
+    ]
+   },
+   "seed_pmids": [
+    "8929950",
+    "41199336"
+   ],
+   "lean": {
+    "name": "st_glucocerebrosidaseDeficiency_nonimmuneHydropsFetalis",
+    "text": "glucosylceramidase activity lowers nonimmune hydrops fetalis",
+    "claim": ".effect s_glucocerebrosidaseDeficiency .neg (.phenotype p_nonimmuneHydropsFetalis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "visceralReticuloendothelialInfiltration__hypersplenism",
+   "agent": "Visceral Reticuloendothelial Infiltration",
+   "effect": "raises",
+   "target": "Hypersplenism",
+   "checklist": "symptoms",
+   "item_id": "HP:0001971",
+   "placed_by": "anatomy: UBERON:0002106 spleen",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to hypersplenism. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypersplenism itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42159762",
+     "42794692",
+     "31233632",
+     "40919116",
+     "42290801",
+     "19787828"
+    ]
+   },
+   "seed_pmids": [
+    "42159762",
+    "42794692",
+    "31233632",
+    "40919116",
+    "42290801",
+    "19787828"
+   ],
+   "lean": {
+    "name": "st_visceralReticuloendothelialInfiltration_hypersplenism",
+    "text": "visceral reticuloendothelial infiltration raises hypersplenism",
+    "claim": ".effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_hypersplenism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalGlycosphingolipidAccumulation__cerebralAtrophy",
+   "agent": "Neuronal Glycosphingolipid Accumulation",
+   "effect": "raises",
+   "target": "Cerebral atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002059",
+   "placed_by": "anatomy: UBERON:0001893 telencephalon",
+   "meaning": "In Gaucher disease, neuronal glycosphingolipid accumulation leads to cerebral atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "20525256"
+    ]
+   },
+   "seed_pmids": [
+    "20525256"
+   ],
+   "lean": {
+    "name": "st_neuronalGlycosphingolipidAccumulation_cerebralAtrophy",
+    "text": "neuronal glycosphingolipid accumulation raises cerebral atrophy",
+    "claim": ".effect s_neuronalGlycosphingolipidAccumulation .pos (.phenotype p_cerebralAtrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__cerebralAtrophy",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Cerebral atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002059",
+   "placed_by": "anatomy: UBERON:0001893 telencephalon",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to cerebral atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "20525256"
+    ]
+   },
+   "seed_pmids": [
+    "20525256"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_cerebralAtrophy",
+    "text": "neuronal dysfunction and loss raises cerebral atrophy",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_cerebralAtrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gba1AssociatedAlphaSynucleinProteostasis__cerebralAtrophy",
+   "agent": "GBA1-Associated Alpha-Synuclein Proteostasis",
+   "effect": "lowers",
+   "target": "Cerebral atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002059",
+   "placed_by": "anatomy: UBERON:0001893 telencephalon",
+   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to cerebral atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "20525256"
+    ]
+   },
+   "seed_pmids": [
+    "20525256"
+   ],
+   "lean": {
+    "name": "st_gba1AssociatedAlphaSynucleinProteostasis_cerebralAtrophy",
+    "text": "GBA1-Associated Alpha-Synuclein Proteostasis lowers cerebral atrophy",
+    "claim": ".effect s_gba1AssociatedAlphaSynucleinProteostasis .neg (.phenotype p_cerebralAtrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__bilateralTonicClonicSeizure",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Bilateral tonic-clonic seizure",
+   "checklist": "symptoms",
+   "item_id": "HP:0002069",
+   "placed_by": "is_a: HP:0001250 Seizure (parent)",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to bilateral tonic-clonic seizure (or: Bilateral convulsive seizures, Generalised convulsion, Generalised tonic-clonic seizure (without specification of onset), Generalized convulsion, Generalized tonic-clonic seizure (without specification of onset), Grand mal, Seizures, tonic-clonic, Tonic-clonic convulsion, Tonic-clonic convulsions). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bilateral tonic-clonic seizure itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_bilateralTonicClonicSeizure",
+    "text": "neuronal dysfunction and loss raises bilateral tonic-clonic seizure",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_bilateralTonicClonicSeizure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__generalizedMyoclonicSeizure",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Generalized myoclonic seizure",
+   "checklist": "symptoms",
+   "item_id": "HP:0002123",
+   "placed_by": "is_a: HP:0001250 Seizure (parent)",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to generalized myoclonic seizure (or: Generalised epileptic myoclonus, Generalised myoclonic seizure, Generalised myoclonic seizures, Generalized epileptic myoclonus, Generalized myoclonic seizures, Myoclonus seizures). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name generalized myoclonic seizure itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41146229"
+    ]
+   },
+   "seed_pmids": [
+    "41146229"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_generalizedMyoclonicSeizure",
+    "text": "neuronal dysfunction and loss raises generalized myoclonic seizure",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_generalizedMyoclonicSeizure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneRemodelingImbalance__increasedSusceptibilityToFractures",
+   "agent": "Bone Remodeling Imbalance",
+   "effect": "raises",
+   "target": "Increased susceptibility to fractures",
+   "checklist": "symptoms",
+   "item_id": "HP:0002659",
+   "placed_by": "is_a: HP:0002756 Pathologic fracture (child)",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to increased susceptibility to fractures. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name increased susceptibility to fractures itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_boneRemodelingImbalance_increasedSusceptibilityToFractures",
+    "text": "bone remodeling imbalance raises increased susceptibility to fractures",
+    "claim": ".effect s_boneRemodelingImbalance .pos (.phenotype p_increasedSusceptibilityToFractures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneRemodelingImbalance__abnormalBoneStructure",
+   "agent": "Bone Remodeling Imbalance",
+   "effect": "raises",
+   "target": "Abnormal bone structure",
+   "checklist": "symptoms",
+   "item_id": "HP:0003330",
+   "placed_by": "is_a: HP:0000938 Osteopenia (child)",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to abnormal bone structure. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal bone structure itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_boneRemodelingImbalance_abnormalBoneStructure",
+    "text": "bone remodeling imbalance raises abnormal bone structure",
+    "claim": ".effect s_boneRemodelingImbalance .pos (.phenotype p_abnormalBoneStructure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "visceralReticuloendothelialInfiltration__decreasedBodyWeight",
+   "agent": "Visceral Reticuloendothelial Infiltration",
+   "effect": "raises",
+   "target": "Decreased body weight",
+   "checklist": "symptoms",
+   "item_id": "HP:0004325",
+   "placed_by": "is_a: HP:0001508 Failure to thrive (child)",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to decreased body weight. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased body weight itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "10352942"
+   ],
+   "lean": {
+    "name": "st_visceralReticuloendothelialInfiltration_decreasedBodyWeight",
+    "text": "visceral reticuloendothelial infiltration raises decreased body weight",
+    "claim": ".effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_decreasedBodyWeight)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glucocerebrosidaseDeficiency__cornealOpacity",
+   "agent": "Glucocerebrosidase Deficiency",
+   "effect": "raises",
+   "target": "Corneal opacity",
+   "checklist": "symptoms",
+   "item_id": "HP:0007957",
+   "placed_by": "hand (G3.12m): corneal opacities of type 3c (D409H) Gaucher disease",
+   "meaning": "In Gaucher disease, glucocerebrosidase deficiency leads to corneal opacity (or: Corneal clouding, Corneal opacities, Reduction of corneal clarity, Scarring or clouding of the cornea of the eye). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name corneal opacity itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "39767201",
+     "22647656",
+     "39525762",
+     "41146229",
+     "41181181"
+    ]
+   },
+   "seed_pmids": [
+    "39767201",
+    "22647656",
+    "39525762",
+    "41146229",
+    "41181181"
+   ],
+   "lean": {
+    "name": "st_glucocerebrosidaseDeficiency_cornealOpacity",
+    "text": "glucosylceramidase activity lowers corneal opacity",
+    "claim": ".effect s_glucocerebrosidaseDeficiency .neg (.phenotype p_cornealOpacity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glucocerebrosidaseDeficiency__ichthyosis",
+   "agent": "Glucocerebrosidase Deficiency",
+   "effect": "raises",
+   "target": "Ichthyosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0008064",
+   "placed_by": "hand (G3.12m): epidermal glucocerebrosidase makes the ceramides of the skin's barrier; its loss gives collodion skin, ichthyosis",
+   "meaning": "In Gaucher disease, glucocerebrosidase deficiency leads to ichthyosis (or: Ichthyosiform abnormality of the skin, Ichthyotic skin). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name ichthyosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "41199336",
+     "42857171",
+     "39767201",
+     "28933363",
+     "41146229"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "41199336",
+    "42857171",
+    "39767201",
+    "28933363",
+    "41146229",
+    "41399042",
+    "8163674",
+    "8473508",
+    "18245815",
+    "8825398",
+    "21982627"
+   ],
+   "lean": {
+    "name": "st_glucocerebrosidaseDeficiency_ichthyosis",
+    "text": "glucosylceramidase activity lowers ichthyosis",
+    "claim": ".effect s_glucocerebrosidaseDeficiency .neg (.phenotype p_ichthyosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedSphingolipidCatabolism__ichthyosis",
+   "agent": "Impaired Sphingolipid Catabolism",
+   "effect": "raises",
+   "target": "Ichthyosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0008064",
+   "placed_by": "hand (G3.12m): glucosylceramide left in the stratum corneum breaks the permeability barrier",
+   "meaning": "In Gaucher disease, impaired sphingolipid catabolism leads to ichthyosis (or: Ichthyosiform abnormality of the skin, Ichthyotic skin). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name ichthyosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "42857171",
+     "41199336",
+     "39767201",
+     "28933363",
+     "41146229"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "42857171",
+    "41199336",
+    "39767201",
+    "28933363",
+    "41146229",
+    "41399042",
+    "8163674",
+    "8473508",
+    "18245815",
+    "8825398",
+    "21982627"
+   ],
+   "lean": {
+    "name": "st_impairedSphingolipidCatabolism_ichthyosis",
+    "text": "sphingolipid catabolic process lowers ichthyosis",
+    "claim": ".effect s_impairedSphingolipidCatabolism .neg (.phenotype p_ichthyosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lysolipidReactiveBCellStimulation__increasedCirculatingImmunoglobulinConcentration",
+   "agent": "Lysolipid-Reactive B-Cell Stimulation",
+   "effect": "raises",
+   "target": "Increased circulating immunoglobulin concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:0010702",
+   "placed_by": "is_a: HP:0031047 Paraproteinemia (child)",
+   "meaning": "In Gaucher disease, lysolipid-reactive b-cell stimulation leads to increased circulating immunoglobulin concentration (or: Elevated immunoglobulin levels, Hypergammaglobulinaemia, Hypergammaglobulinemia, Increased gamma globulin, Increased immunoglobulin level, Increased serum gamma globulin, Raised immunoglobulin levels). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name increased circulating immunoglobulin concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "42159762",
+     "25499455",
+     "39463025"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "42159762",
+    "25499455",
+    "39463025"
+   ],
+   "lean": {
+    "name": "st_lysolipidReactiveBCellStimulation_increasedCirculatingImmunoglobulinConcentration",
+    "text": "lysolipid-reactive b-cell stimulation raises increased circulating immunoglobulin concentration",
+    "claim": ".effect s_lysolipidReactiveBCellStimulation .pos (.phenotype p_increasedCirculatingImmunoglobulinConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__abnormalityOfMovement",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Abnormality of movement",
+   "checklist": "symptoms",
+   "item_id": "HP:0100022",
+   "placed_by": "is_a: HP:0001336 Myoclonus (child)",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to abnormality of movement. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of movement itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_abnormalityOfMovement",
+    "text": "neuronal dysfunction and loss raises abnormality of movement",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_abnormalityOfMovement)"
+   },
+   "need": 1
+  }
+ ]
+}
