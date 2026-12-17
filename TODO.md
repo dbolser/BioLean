@@ -965,10 +965,10 @@ Any time:
   01b, today's core fuses the icefish family's haemoglobin loss record with "Euteleostomi has haemoglobin" (from
   zebrafish and human) and reads contested, where the truth is refuted. Options: (a) keep fusion (today); (b)
   specificity: a record on a clade strictly inside the generalisation's clade replaces it. By inspection, not run, (b)
-  turns 7 SILENT rows into PASS (L1, L2, D01+, D03+, D05+, D06+, D08+; 18 to 25 PASS of 85). It needs no retention
+  turns 12 SILENT rows into PASS (L1, L2, L4, D01+ to D09+; 16 to 28 PASS of 85, after 01b-E17; 7 rows before it). It needs no retention
   default, so it is smaller than (k), but it would be the core's first rule that withdraws a conclusion. (c) wait for
   (k) with defeat (E12, gated on E14). **Recommended: (b), as a prototype outside the core first** (`BioLean/Proto/`,
-  run on the 85 rows), adopting it only if no row turns wrong. `docs/programs/01b-descent-sketch.md` section 5.8.
+  run on the 85 rows), adopting it only if no row turns wrong. `docs/programs/01b-descent-sketch.md` sections 5.8, 5.9.
 
 - **Do hedged quotes count? ("may", "might", "likely", "presumed")** (coordinator, 2026-12-16). No rule
   settles it, so landing agents decide case by case and disagree: G2.18d rejected "may trigger"; G3.13f and G3.16e

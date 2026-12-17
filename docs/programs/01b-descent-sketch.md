@@ -33,9 +33,10 @@ Files:
   specified it is incoherent in 5 percent of clade pairs. Program 01's gate D3, written in advance,
   says not to build the Lean prototype on these results. As a predictor it is no better than "agree
   with your relatives" (0.36 precision each).
-- **Today's core, 85 rows: 18 PASS, 8 FAIL, 43 SILENT, 16 INEXPRESSIBLE** (rescored 2026-12-16 after the
-  closure rebuild; 19 PASS, 7 FAIL before). 7 of the 8 failures are free narrowing (rat gallbladder, human CMAH,
-  icefish haemoglobin, Epifagus photosynthesis from a textbook sentence).
+- **Today's core, 85 rows: 16 PASS, 11 FAIL, 42 SILENT, 16 INEXPRESSIBLE** (rescored 2026-12-16 with every case
+  taxon imported, E17; 18 PASS, 8 FAIL after the closure rebuild; 19 PASS, 7 FAIL in the original run). 10 of the 11
+  failures are free narrowing (rat gallbladder, human CMAH, icefish haemoglobin, chimpanzee vitamin C, chicken teeth,
+  yeast complex I, Epifagus photosynthesis from a textbook sentence).
   Homology and "no animal has X" can already be stated (RO:0002158 "shares ancestor with"; `notRel`).
   What is missing is rules, not claim shapes.
 - **What matters now.** (k) needs three core changes: an ancestor (bracket) rule, a default rule
@@ -187,10 +188,12 @@ Same rule as program 01 section 8. Cannot-state counts as S.
 
 | | (b) predicted | (b) measured | (b)+(k) predicted | (b)+(k) measured | (c) predicted | (c) measured |
 |---|---:|---:|---:|---:|---:|---:|
-| R | 14 | 16 | 26 | 26 | 4 | 3 |
+| R | 14 | 16 | 26 | 26 | 4 | 5 |
 | W | 4 | 4 | 4 | 4 | 6 | 5 |
 | C or ? | 1 | 1 | 1 | 1 | 1 | 0 |
-| S | 14 | 12 | 2 | 2 | 22 | 25 |
+| S | 14 | 12 | 2 | 2 | 22 | 23 |
+
+(c) measured was 3 R and 25 S until E17 imported every case taxon (section 5.9): LT1 and LT3 moved from S to R.
 
 Cells that moved (`scorecard.tsv`):
 
@@ -305,8 +308,9 @@ stated, so 25 are scored.
 
 ### 5.7 Today's core (option c)
 
-On all 85 rows: **18 PASS, 8 FAIL, 43 SILENT, 16 INEXPRESSIBLE** (rescored 2026-12-16, section 5.8; 19 PASS and
-7 FAIL in the original run).
+On all 85 rows: **16 PASS, 11 FAIL, 42 SILENT, 16 INEXPRESSIBLE** (rescored 2026-12-16 with every case taxon imported,
+section 5.9; 18 PASS, 8 FAIL after the closure rebuild, section 5.8; 19 PASS and 7 FAIL in the original run). The
+table below is from the original run; section 5.9 lists the rows E17 moved.
 
 | finding | rows | pin |
 |---|---|---|
@@ -321,7 +325,7 @@ On all 85 rows: **18 PASS, 8 FAIL, 43 SILENT, 16 INEXPRESSIBLE** (rescored 2026-
 | Homology is stateable (RO:0002158) but nothing infers it from shared presence | CV1- to CV4-, CVT1, CVT2, D10- | `homolRow`, `RO.chainOK` pin |
 | "No animal makes carotenoids" is stateable; nothing widens or revises it | H1, H1- | `h1Claim` pin |
 | (c) is incoherent on ribosomes too, not only on transcription | U2 | `u2_cellular_above_eukaryota` |
-| 46 of the 68 case taxa are outside the imported taxonomy, so `admissible` refuses them as instances | many | `outside_import`, `caseTaxa` |
+| 46 of the 68 case taxa were outside the imported taxonomy, so `admissible` refused them as instances (all 68 imported since E17, section 5.9) | many | `inside_since_e17`, `caseTaxa` |
 | Cannot be stated: genetic codes (9 rows), "mitochondrion or a related organelle" (2), an ancestor that never had X (2), populations (3) | the 16 INEXPRESSIBLE rows | `kindName`, `shape`, `ctxFields` |
 
 Program 01 said "Detection exists. Revision does not." Measured, it is sharper: the core detects a
@@ -336,7 +340,7 @@ numbers).
 
 | row | today's core before | after | mark before | after | why |
 |---|---|---|---|---|---|
-| D08- (record withheld) | unsupported | established (b 0.888) | SILENT | FAIL | zebrafish and human establish haemoglobin in Euteleostomi (notothenia is outside the import, `outside_import`); the is_a law passes it to the icefish |
+| D08- (record withheld) | unsupported | established (b 0.888) | SILENT | FAIL | zebrafish and human establish haemoglobin in Euteleostomi (notothenia was outside the import until E17); the is_a law passes it to the icefish |
 | D08+ (family record given) | refuted (d 0.800) | contested (b 0.615, d 0.307) | PASS | SILENT | `clash` fuses the Channichthyidae loss record with that generalisation |
 
 - **Today's core: 18 PASS, 8 FAIL, 43 SILENT, 16 INEXPRESSIBLE** (19 PASS, 7 FAIL before; one row leaves SILENT and
@@ -348,7 +352,7 @@ numbers).
   is still 26 R, 4 W, 1 C, 2 S on program 01's 33 cases, and D08- is W, D08+ R, as in the original run.
 - **Program 01's scorecard (5.1) does not move.** D08 is a new case, outside the 33.
 - **E17 predicted this.** More of the taxonomy imported means more clades established from few instances, so more
-  free narrowing. The remaining 39 taxa outside the import will move more rows the same way.
+  free narrowing. The remaining 39 taxa outside the import will move more rows the same way (they did: section 5.9).
 
 **The rule-4 question.** Should the icefish family's loss record beat a generalisation from its relatives (zebrafish and human count; notothenia, the third, is not imported)? Section
 2's rule 4 says yes: a record on T, or on a clade containing T, replaces the inference. Today's core says no: `clash`
@@ -359,7 +363,45 @@ retention default, so it is a smaller change than (k). On this set it would also
 generalisation now outvotes a narrower record: L1, L2, D01+, D03+, D05+, D06+ and D08+ would read refuted (PASS, not
 SILENT; 18 to 25 PASS), by inspection of the `OBS` lines (each record alone is 4/5 disbelief), not run. It would still be the core's first
 non-monotone rule. Every record here is true by construction, so the set cannot show what specificity costs when a
-narrow record is wrong. Decision for Dan (TODO.md, "Blocked on Dan").
+narrow record is wrong. Decision for Dan (TODO.md, "Blocked on Dan"). After E17 the same rule would turn 12 rows to PASS (section 5.9).
+
+### 5.9 Every case taxon imported (2026-12-16, E17)
+
+The 39 case taxa still outside the is_a closure are imported (`collect_entities.py` now reads
+`data/stress/01b/lineages.tsv`; `import_isa.py` rerun on the pinned releases: 13,591 to 13,758 terms after G1.13v, 13,534 to 13,701 before it; all new ones
+NCBITaxon, no existing term changed). Every case taxon is known (`caseTaxa` pin), so `Descent.lean` narrows from the
+target itself; the anchors (nearest imported ancestors) are gone. Dropping them changed no number. `lean_output.txt`
+regenerated; `descent_sketch.py check` passes with the new numbers.
+
+- **Today's core: 16 PASS, 11 FAIL, 42 SILENT, 16 INEXPRESSIBLE** (18, 8, 43, 16 before). E17's prediction held:
+  3 more FAIL, all from free narrowing, and 5 loss records that used to refute are now outvoted.
+- **Program 01's scorecard, (c) measured: 5 R, 5 W, 23 S** (3 R, 25 S before). LT1 and LT3 are now right. E17's exit
+  test asked for the (c) letters on the 33 cases: better, not worse, there; the new failures are all in the 01b rows.
+- (b) and (b)+(k) do not move (the sketch reads NCBI lineages, not `IsA.lean`).
+
+| row | today's core before | after | mark before | after | why |
+|---|---|---|---|---|---|
+| LT1 | unsupported (0.461) | established (0.941) | SILENT | PASS | the platypus counts: mouse, human, cow and platypus bracket Mammalia |
+| LT3 | unsupported (0.000) | established (0.888) | SILENT | PASS | Strepsirrhini counts: with rat it establishes Euarchontoglires; narrowed to the mouse |
+| D14- | unsupported (0.000) | established (0.888) | SILENT | PASS | the axolotl counts: with human it establishes Tetrapoda; narrowed to the frog that re-evolved teeth |
+| D03- | unsupported (0.098) | established (0.888) | SILENT | FAIL | Candida and Neurospora establish saccharomyceta; yeast gets complex I, which it lost |
+| D05- | unsupported (0.222) | established (0.900) | SILENT | FAIL | Strepsirrhini, mouse and rat establish Euarchontoglires; the chimpanzee gets vitamin C synthesis |
+| D07- | unsupported (0.000) | established (0.888) | SILENT | FAIL | the alligator and human establish Amniota; the chicken gets teeth |
+| L4 | refuted (d 0.800) | unsupported (b 0.005, d 0.795) | PASS | SILENT | the jakobids and human generalise to Eukaryota (0.024); `clash` pulls the human loss record just below θ |
+| D02+ | refuted (d 0.800) | unsupported (b 0.225, d 0.619) | PASS | SILENT | Myxobolus and human give Eumetazoa 0.592, fused with the Henneguya record |
+| D04+ | refuted (d 0.800) | unsupported (b 0.021, d 0.782) | PASS | SILENT | human and Dictyostelium give Eukaryota 0.098, fused with the soybean record |
+| D07+ | refuted (d 0.800) | contested (b 0.615, d 0.307) | PASS | SILENT | the Amniota generalisation fused with the Aves loss record |
+| D09+ | refuted (d 0.800) | unsupported (b 0.225, d 0.619) | PASS | SILENT | tobacco and Arabidopsis give Pentapetalae 0.592, fused with the Epifagus record |
+| D03+, D05+ | unsupported | contested | SILENT | SILENT | the new generalisations fused with the records |
+
+Beliefs moved on more rows, verdicts did not: L5 0.055 to 0.230, L8 0.013 to 0.461 (notothenia counts), D01 0.104 to
+0.158, D02- 0 to 0.592, D04- 0 to 0.098, D09- 0 to 0.592, D11 0.592 to 0.444 and D12- 0.296 to 0.222 (Laurasiatheria
+and Boreoeutheria gain known children, so bracketing falls), D06 and D08 0.888 to 0.900, D14+ 0.800 to 0.888 (now
+narrowed from Tetrapoda, above its own record). L4- now has a generalisation (0.024) where it had none; still SILENT.
+
+**Rule 4 again.** With a "more specific source wins" rule, every row where a narrowed generalisation now outvotes a
+narrower loss record would read refuted: L1, L2, L4, D01+ to D09+ (12 rows), so 16 to 28 PASS, by inspection of the
+`OBS` lines, not run. E17 made the specificity question bigger, not different.
 
 ## 6. Experiments for later
 
@@ -371,7 +413,7 @@ Exit tests are written before the run.
 | E10b | Are the losses machine-readable? For the 13 losses and code changes in 5.2, look for a record in a gene-loss resource (TOGA, Kirilenko 2023; Sharma 2018), GO NOT annotations, UBERON never-in | if 9 or more of 13 have a record a script can read, Dan's premise holds for these kinds; if 4 or fewer, (k) rests on hand curation | 1–2 |
 | E11 | Rat against mouse hold-out (program 01), now on the sketch | (b)+(k) precision on hidden species, where all three species are recorded, beats "nearest relatives" by at least 0.1 | 2–3 |
 | E16 | Convergence records at scale: Bgee and HOM rows for the six convergence cases | if fewer than half have a record, convergence defeat rests on hand curation | 1 |
-| E17 | Import the 46 missing taxa (a data change by the owner of `import_isa.py`) and rerun `Descent.lean` | (c) letters on the 33 cases. Predicted: more FAIL, since better-covered clades establish more | 0.5 |
+| E17 | Import the 46 missing taxa (a data change by the owner of `import_isa.py`) and rerun `Descent.lean` | (c) letters on the 33 cases. Predicted: more FAIL, since better-covered clades establish more. **Done 2026-12-16 (section 5.9): 3 more FAIL, all in the 01b rows; the 33 cases gain 2 R** | 0.5 |
 | E12 | Lean prototype of (k+n): a bracket rule, a default rule with defeat, `conj`. **Only after E14 passes** (program 01's D3 gate) | a theorem that a narrower claim is never below a broader one, and the 81 rows reproduce the sketch's letters | 3–5 |
 
 **Update 2026-12-14 (G1.13s).** Rebuilding the is_a closure from every used curie brought 7 of the 46 in (zebrafish,
