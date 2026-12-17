@@ -6915,6 +6915,36 @@ HNF1B's one paper is a real full-text count at 12 papers a link, not a floor. Li
     uv run python scripts/evidence/link_evidence.py review --links data/evidence/type_2_diabetes_join_links.json \
         --out $D --recheck ${D}-opus --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
 
+## G3.17n-b: type 2 diabetes, HNF1B joined by hand seeds (genes 16 to 17 of 243)
+
+**Type 2 diabetes genes 16 to 17 of 243 (6.6 to 7.0 percent); HNF1B reaches the 2-paper bar as a contested join.**
+The lowest share rises with it, 6.6 to 7.0 percent. G3.17n-a showed a wider search alone would not lift HNF1B (Opus
+over 24 papers a link still returned 1 supporting paper), so this round added hand seeds from the Hnf1b beta-cell
+literature, then ran Opus as searcher, extractor and checker, then a separate Opus review.
+
+**The four sound papers (2 for, 2 against), after review.** Supporting: PMID 15142986 (2004), a selective Hnf1b
+knockout in beta-cells whose islets showed reduced glucose-stimulated insulin release and named Hnf1b as necessary
+for glucose sensing; and PMID 42934248 (2026), a review stating HNF1B loss of function impairs beta-cell
+differentiation and insulin secretion. Against: PMID 33527355 (2021), a MODY5 mouse whose isolated islets secreted
+insulin normally and which reports Hnf1b is not expressed in beta-cells (it attributes the defect to developmental
+loss of islet mass through Neurog3); and PMID 16837621 (2006), where forcing extra wild-type HNF1B into a beta-cell
+line cut insulin secretion. The join rests on one strong primary paper (15142986) plus a review, so it clears the
+bar but is genuinely contested.
+
+**Rejected in review.** PMID 16837621's abstract also carries a background sentence restating MODY5 as caused by
+"impairing insulin secretory responses". The Opus review declined to count it as an independent third supporting
+paper: it is background in the introduction of an overexpression paper whose own result points the other way (row
+09: inducing WT HNF1beta inhibited insulin secretion in INS-1 cells). Recorded in
+`data/evidence/type_2_diabetes/joins/rejected.tsv`. The two opposing papers were left counting against (a mild
+partial-loss mouse and a toxic-overexpression cell line), so HNF1B is marked contested, not established.
+
+    D=data/evidence/type_2_diabetes/joins
+    uv run python scripts/evidence/link_evidence.py run --ids G-HNF1B \
+        --links data/evidence/type_2_diabetes_join_links.json --out $D --searcher-model opus --checker-model opus \
+        --max-papers 24 --keep-earlier --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/type_2_diabetes_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
+
 ## G3.21a-d-c: Alzheimer's disease, the behavioural and psychiatric signs under three shared steps
 
 **Alzheimer's symptoms 5 to 6 of 43 (11.6 to 14.0 percent): apathy joins. The lowest share moves 11.6 to 13.7 percent
