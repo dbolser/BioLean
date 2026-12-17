@@ -470,14 +470,42 @@
    "cost_searcher_usd": 0.746849,
    "cost_checker_usd": 0.005521,
    "cost_per_sound_quote_usd": 0.25079
+  },
+  {
+   "link": "T-panitumumab-pi3k",
+   "statement": "panitumumab lowers Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress, step 11)",
+   "papers_read": 24,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.868864,
+   "cost_checker_usd": 0.003626,
+   "cost_per_sound_quote_usd": 0.436245
+  },
+  {
+   "link": "T-cetuximab-pi3k",
+   "statement": "cetuximab lowers Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress, step 11)",
+   "papers_read": 24,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 1,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.677619,
+   "cost_checker_usd": 0.005684,
+   "cost_per_sound_quote_usd": 0.341651
   }
  ],
- "cost_searcher_usd": 2.714082,
- "cost_checker_usd": 0.049982,
- "links_not_run": 25,
+ "cost_searcher_usd": 1.546483,
+ "cost_checker_usd": 0.00931,
+ "links_not_run": 29,
  "links_waiting": 0,
- "sound_quotes": 76,
- "cost_total_usd": 2.764064,
+ "sound_quotes": 80,
+ "cost_total_usd": 1.555793,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

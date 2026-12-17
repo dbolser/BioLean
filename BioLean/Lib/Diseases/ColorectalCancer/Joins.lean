@@ -35,5 +35,7 @@ def join_gene_TGFBR2_angiogenicRemodeling : Derivation (.effect g_tgfbr2 .pos (.
 -- drug_cetuximab_wntAndRASPathwayCooperation: a treatment stated directly on its target; the statement is the join.
 -- drug_panitumumab_wntAndRASPathwayCooperation: a treatment stated directly on its target; the statement is the join.
 -- drug_encorafenib_wntAndRASPathwayCooperation: a treatment stated directly on its target; the statement is the join.
+-- drug_panitumumab_pi3kAktMTORActivationUnderChemotherapeuticStress: a treatment stated directly on its target; the statement is the join.
+-- drug_cetuximab_pi3kAktMTORActivationUnderChemotherapeuticStress: a treatment stated directly on its target; the statement is the join.
 
 end BioLean.Diseases.ColorectalCancer
