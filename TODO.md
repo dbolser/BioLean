@@ -48,6 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- C16-a decide_each for other heavy proofs (Opus, coordinator 2026-12-17 23:15 UTC)
 - G3.21a-d-g Alzheimer's one-paper-short links (Opus, coordinator 2026-12-17 22:30 UTC)
 - G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
 - G3.21a-l colorectal symptoms off obstruction/anaemia (Opus, coordinator 2026-12-17 22:00 UTC)
