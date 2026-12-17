@@ -48,18 +48,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-d-b** Alzheimer's symptom search rerun on Europe PMC (Opus child, coordinator, started 2026-12-17).
 - **G3.17d-b** TSPOAP1 full-text reread (Opus child, coordinator, started 2026-12-17 15:55 UTC).
 - **G3.17n-a** T2D HNF1B full-text rerun (Opus child, coordinator, started 2026-12-17 15:55 UTC).
 - **G3.21a-e** Colorectal: join symptoms so steps and symptoms leave 0 (Opus child, coordinator, started 2026-12-17 15:05 UTC).
 
 ## Ready
 
-- **G3.21a-d-b Alzheimer's: rerun the symptom search on Europe PMC** (small; from G3.21a-d, PR 246). PR 246 ran on the
-  PubMed fallback (Europe PMC down from this machine), so the yield is a floor and the order was relevance, not
-  most-cited. Three links are one paper short of the bar and may cross on Europe PMC: Synaptic Dysfunction -> dementia,
-  Interneuron Dysfunction -> generalized-onset seizure, Autophagy-Lysosomal Dysfunction -> senile plaques (the last
-  names "senile plaques" word for word, 39259382). Delete the `source: pubmed` cache records (or `--refetch-pubmed`,
-  G3.24) and rerun the symptom links.
 - **G3.21a-d-c Alzheimer's: place and search the remaining ~28 checklist symptoms** (bulk; from G3.21a-d, PR 246).
   PR 246 did the highest-yield batch (15 symptoms placed, 4 joined). 28 checklist symptoms still have no link at all
   and need a hand step (or a `symptom_placement.HAND` entry) before any search can reach them: the behavioural/
