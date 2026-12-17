@@ -53,12 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
-- **G3.21a-d-b Alzheimer's: rerun the symptom search on Europe PMC** (small; from G3.21a-d, PR 246). PR 246 ran on the
-  PubMed fallback (Europe PMC down from this machine), so the yield is a floor and the order was relevance, not
-  most-cited. Three links are one paper short of the bar and may cross on Europe PMC: Synaptic Dysfunction -> dementia,
-  Interneuron Dysfunction -> generalized-onset seizure, Autophagy-Lysosomal Dysfunction -> senile plaques (the last
-  names "senile plaques" word for word, 39259382). Delete the `source: pubmed` cache records (or `--refetch-pubmed`,
-  G3.24) and rerun the symptom links.
 - **G3.21a-d-d Alzheimer's: place and search the motor signs** (small to medium; from G3.21a-d-c, PR 250). Still
   unplaced: parkinsonism, dystonia, abnormality of extrapyramidal motor function, hypertonia, spastic tetraparesis,
   lower limb hyperreflexia, long-tract sign, dysarthria, dysphagia, gait disturbance, optic ataxia, impairment of
