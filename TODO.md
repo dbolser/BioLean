@@ -23,7 +23,7 @@ between agents. Keep each item to one or two lines with a pointer to where the d
    validation sample shows the cheap model is good enough. Record the sample result here.
 6. **One Lean build at a time on this machine; run every lake command as `scripts/dev/lake.sh`**
    (e.g. `scripts/dev/lake.sh build`, `scripts/dev/lake.sh env lean F.lean`). A single `lean` process
-   can take 7 to 21 GB (20.8 GB measured on `Attack2.Neurogenesis`, C8), and parallel builds have
+   can take 7 to 21 GB (20.8 GB measured on `Attack2.Neurogenesis`, C8; 6.2 GB since C16), and parallel builds have
    killed agents three times (out of memory), so the script waits for `/tmp/biolean-lake.lock`. It
    also links main's `.lake/packages` into a new worktree and turns on Lake's shared artifact cache,
    so a new worktree compiles only the modules its change touches (and what imports them); modules
@@ -48,7 +48,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **C16 Split Attack2.Neurogenesis** — Opus child, started 2026-12-17 ~16:55 UTC.
+- **C17 Cache link_evidence check for reviewed marks** — Opus child, started 2026-12-17 ~19:55 UTC.
+- **G3.15ad-a Place+search malaria/Fabry/cystinosis skeleton symptoms** — Opus child, started 2026-12-17 ~19:55 UTC.
+- **G3.21a-f Colorectal drug/step/gene rerun on Europe PMC** — Opus child, started 2026-12-17 ~19:05 UTC.
 
 ## Ready
 
@@ -83,9 +85,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Rechecking `symptoms/marks.tsv` (124 quotes) with Opus cost $3.53 and changed 5 of PR 246's verdicts although those
   quotes were rechecked before. Find what differs in the prompt (likely the stance column after review) and key the
   cache so an unchanged quote is free and keeps its verdict.
-- **C16 Split or shrink `Attack2.Neurogenesis`** (code, small; from C15, PR 243). With `lake.sh attack2` the module now
-  builds alone (30 min, 17.3 GiB peak), but even alone it left only ~2 GiB free on this 30 GB machine (the rest of the
-  box held ~11 GB). Split the module or cut its memory before the machine gets busier.
+- **C16-a `decide_each` for the other heavy proofs** (code, small; from C16). C16 cut `Attack2.Neurogenesis` from 17.3
+  to 6.0 GiB by splitting one `decide +kernel` per list into one per entry (`decide_each`, in that module). If another
+  module still peaks high (`Attack.Neurogenesis` 10.0 GB, C15), measure each theorem alone as C16 did (every other proof
+  `sorry`), then move `decide_each` to a shared file and use it there. The split cost 5 minutes on Neurogenesis
+  (30 -> 35 min, repeated shared work); coarser entries on its light theorems might win some back.
 
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
   their articles from PubMed for every PMID in our evidence. Done for PRs 228, 229 and 236 (no new pair; 3,991 PMIDs
@@ -1208,6 +1212,11 @@ file (commit before this one) and the docs named there.
 - 2026-12-17 pull request 258 (C18, Opus 5.5): **`run` reads full text for any paper in PMC, as `check` does.**
   `load_full_text` and `symptom_placement.paper_texts` gated on Europe PMC's `isOpenAccess`, which is "N" for PMC
   author manuscripts, so `run` lost 15 full-text quotes; now gated on `pmcid`, `Paper.open_access` removed, one test.
+- 2026-12-17 pull request 253 (C16, Opus 5.5): **`Attack2.Neurogenesis` peak memory 17.3 GiB -> 6.0 GiB, every
+  theorem kept.** Each of its 67 theorems checked alone: the peak was one `decide +kernel` over a whole list (`one_out_S2`
+  18.4 GiB alone, five more above 9), not the module's size, so splitting the module would not have helped. New tactic
+  `decide_each` proves such a list one entry per kernel check; used on the 20 heaviest. `lake.sh build`, `/usr/bin/time
+  -v`: 30:03 and 18,192,472 kB before, 35:10 and 6,248,744 kB after (CHANGELOG).
 - 2026-12-17 pull request 256 (G3.21a-d-d, Opus 5.5): **Alzheimer's symptoms 6 -> 7 of 43, steps 16 -> 17 of 31;
   lowest unchanged (genes 13.7%).** Hand-placed the 10 motor signs (14 links; `HAND`, one entry a term, since HPO's
   motor branches miss hypertonia and catch optic ataxia) and searched on Europe PMC with an Opus recheck. Gait
