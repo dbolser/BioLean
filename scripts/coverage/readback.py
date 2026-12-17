@@ -305,6 +305,21 @@ def _sign(tok: str) -> str:
     return {".pos": "increases", ".neg": "decreases"}[tok]
 
 
+def render_formula(f: list, bracket: bool = False) -> str:
+    """`Formula`: `(.of e_X)`, `(.add a b)` or `(.sub a b)`. The right-hand side of a difference is
+    bracketed when it is itself a sum or difference, so "I minus (F plus R)" cannot be misread."""
+    if len(f) == 1 and isinstance(f[0], list):
+        return render_formula(f[0], bracket)
+    head, args = f[0], f[1:]
+    if head == ".of":
+        return render_entity(args[0])
+    word = {".add": "plus", ".sub": "minus"}.get(head)
+    if word is None or len(args) != 2:
+        raise ValueError(f"not a formula: {f}")
+    out = f"{render_formula(args[0])} {word} {render_formula(args[1], bracket=head == '.sub')}"
+    return f"({out})" if bracket else out
+
+
 def render_claim(tree: list) -> str:
     if len(tree) == 1 and isinstance(tree[0], list):
         return render_claim(tree[0])
@@ -360,6 +375,8 @@ def render_claim(tree: list) -> str:
                 f"{render_entity(args[0])} keeps {render_target(args[1])} near a set point "
                 f"by negative feedback"
             )
+        case ".equation":
+            return f"{render_entity(args[0])} equals {render_formula(args[1])}"
         case ".quant":
             # The quantifier weakens the inner claim's "every"; elsewhere it qualifies the whole claim.
             word = {".some": "some", ".most": "most"}[args[0]]
