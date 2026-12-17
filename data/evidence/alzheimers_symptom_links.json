@@ -1,5 +1,5 @@
 {
- "_about": "61 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
+ "_about": "75 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
  "context": "Alzheimer disease",
  "lean": {
   "imports": [
@@ -624,6 +624,170 @@
    "need": 2
   },
   {
+   "id": "corticalStructuralConnectivityDegeneration__dysarthria",
+   "agent": "Cortical Structural Connectivity Degeneration",
+   "effect": "raises",
+   "target": "Dysarthria",
+   "checklist": "symptoms",
+   "item_id": "HP:0001260",
+   "placed_by": "hand (G3.12m): corticobulbar white matter loss gives dysarthria",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to dysarthria (or: Dysarthric speech). \"Cortical Structural Connectivity Degeneration\" is one DisMech step: a quote names it if it names degeneration, damage or loss of integrity of white matter tracts (the corticospinal, corticobulbar or other long tracts included), or loss of structural connectivity between brain regions. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dysarthria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34566627",
+     "37434208"
+    ]
+   },
+   "seed_pmids": [
+    "34566627",
+    "37434208"
+   ],
+   "lean": {
+    "name": "st_corticalStructuralConnectivityDegeneration_dysarthria",
+    "text": "cortical structural connectivity degeneration raises dysarthria",
+    "claim": ".effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_dysarthria)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__dysarthria",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Dysarthria",
+   "checklist": "symptoms",
+   "item_id": "HP:0001260",
+   "placed_by": "hand (G3.12m): brainstem and motor cortex tau gives dysarthria",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to dysarthria (or: Dysarthric speech). \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region (substantia nigra, striatum, brainstem, motor cortex included). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dysarthria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34566627",
+     "37434208"
+    ]
+   },
+   "seed_pmids": [
+    "34566627",
+    "37434208"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_dysarthria",
+    "text": "neurofibrillary tangle formation raises dysarthria",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_dysarthria)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__hypertonia",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Hypertonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001276",
+   "placed_by": "hand (G3.12m): nigral tangles give rigidity",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to hypertonia (or: Hypertonicity, Increased muscle tone). \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region (substantia nigra, striatum, brainstem, motor cortex included). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypertonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_hypertonia",
+    "text": "neurofibrillary tangle formation raises hypertonia",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_hypertonia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "amyloidPlaqueFormation__spasticTetraparesis",
+   "agent": "Amyloid Plaque Formation",
+   "effect": "raises",
+   "target": "Spastic tetraparesis",
+   "checklist": "symptoms",
+   "item_id": "HP:0001285",
+   "placed_by": "hand (G3.12m): cotton-wool plaques in motor cortex and corticospinal tract (PSEN1) give spastic paraparesis",
+   "meaning": "In Alzheimer disease, amyloid plaque formation leads to spastic tetraparesis (or: Spastic quadriparesis). \"Amyloid Plaque Formation\" is one DisMech step: a quote names it if it names amyloid(-beta) plaques or deposits, cotton-wool plaques included. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spastic tetraparesis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_amyloidPlaqueFormation_spasticTetraparesis",
+    "text": "amyloid plaque formation raises spastic tetraparesis",
+    "claim": ".effect s_amyloidPlaqueFormation .pos (.phenotype p_spasticTetraparesis)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalStructuralConnectivityDegeneration__spasticTetraparesis",
+   "agent": "Cortical Structural Connectivity Degeneration",
+   "effect": "raises",
+   "target": "Spastic tetraparesis",
+   "checklist": "symptoms",
+   "item_id": "HP:0001285",
+   "placed_by": "hand (G3.12m): corticospinal tract degeneration gives spastic weakness",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to spastic tetraparesis (or: Spastic quadriparesis). \"Cortical Structural Connectivity Degeneration\" is one DisMech step: a quote names it if it names degeneration, damage or loss of integrity of white matter tracts (the corticospinal, corticobulbar or other long tracts included), or loss of structural connectivity between brain regions. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spastic tetraparesis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_corticalStructuralConnectivityDegeneration_spasticTetraparesis",
+    "text": "cortical structural connectivity degeneration raises spastic tetraparesis",
+    "claim": ".effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_spasticTetraparesis)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalStructuralConnectivityDegeneration__gaitDisturbance",
+   "agent": "Cortical Structural Connectivity Degeneration",
+   "effect": "raises",
+   "target": "Gait disturbance",
+   "checklist": "symptoms",
+   "item_id": "HP:0001288",
+   "placed_by": "hand (G3.12m): white matter tract damage slows and disturbs gait",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to gait disturbance (or: Gait abnormalities, Gait difficulties, Gait disturbances, Walking disability). \"Cortical Structural Connectivity Degeneration\" is one DisMech step: a quote names it if it names degeneration, damage or loss of integrity of white matter tracts (the corticospinal, corticobulbar or other long tracts included), or loss of structural connectivity between brain regions. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait disturbance itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34566627",
+     "28412305"
+    ]
+   },
+   "seed_pmids": [
+    "34566627",
+    "28412305"
+   ],
+   "lean": {
+    "name": "st_corticalStructuralConnectivityDegeneration_gaitDisturbance",
+    "text": "cortical structural connectivity degeneration raises gait disturbance",
+    "claim": ".effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_gaitDisturbance)"
+   },
+   "need": 2
+  },
+  {
+   "id": "vascularDysfunction__gaitDisturbance",
+   "agent": "Vascular Dysfunction",
+   "effect": "raises",
+   "target": "Gait disturbance",
+   "checklist": "symptoms",
+   "item_id": "HP:0001288",
+   "placed_by": "hand (G3.12m): small vessel disease and white matter hyperintensities disturb gait",
+   "meaning": "In Alzheimer disease, vascular dysfunction leads to gait disturbance (or: Gait abnormalities, Gait difficulties, Gait disturbances, Walking disability). \"Vascular Dysfunction\" is one DisMech step: a quote names it if it names cerebral small vessel disease, cerebrovascular damage, cerebral hypoperfusion, or white matter hyperintensities attributed to vascular disease. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait disturbance itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34566627",
+     "28412305"
+    ]
+   },
+   "seed_pmids": [
+    "34566627",
+    "28412305"
+   ],
+   "lean": {
+    "name": "st_vascularDysfunction_gaitDisturbance",
+    "text": "vascular dysfunction raises gait disturbance",
+    "claim": ".effect s_vascularDysfunction .pos (.phenotype p_gaitDisturbance)"
+   },
+   "need": 2
+  },
+  {
    "id": "neurofibrillaryTangleFormation__confusion",
    "agent": "Neurofibrillary Tangle Formation",
    "effect": "raises",
@@ -729,6 +893,70 @@
    "need": 2
   },
   {
+   "id": "neurofibrillaryTangleFormation__parkinsonism",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Parkinsonism",
+   "checklist": "symptoms",
+   "item_id": "HP:0001300",
+   "placed_by": "hand (G3.12m): nigral and striatal tangles give parkinsonism",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to parkinsonism. \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region (substantia nigra, striatum, brainstem, motor cortex included). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name parkinsonism itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "23948895",
+     "24493463",
+     "37452321",
+     "36293539",
+     "33168089",
+     "39996748"
+    ]
+   },
+   "seed_pmids": [
+    "23948895",
+    "24493463",
+    "37452321",
+    "36293539",
+    "33168089",
+    "39996748"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_parkinsonism",
+    "text": "neurofibrillary tangle formation raises parkinsonism",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_parkinsonism)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__dystonia",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Dystonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001332",
+   "placed_by": "hand (G3.12m): basal ganglia tau pathology gives dystonia",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to dystonia (or: Dystonic movements). \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region (substantia nigra, striatum, brainstem, motor cortex included). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dystonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31209121",
+     "38552851",
+     "34417930",
+     "33539324"
+    ]
+   },
+   "seed_pmids": [
+    "31209121",
+    "38552851",
+    "34417930",
+    "33539324"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_dystonia",
+    "text": "neurofibrillary tangle formation raises dystonia",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_dystonia)"
+   },
+   "need": 2
+  },
+  {
    "id": "interneuronDysfunctionAndNetworkHypersynchrony__myoclonus",
    "agent": "Interneuron Dysfunction and Network Hypersynchrony",
    "effect": "raises",
@@ -752,6 +980,50 @@
     "name": "st_interneuronDysfunctionAndNetworkHypersynchrony_myoclonus",
     "text": "interneuron dysfunction and network hypersynchrony raises myoclonus",
     "claim": ".effect s_interneuronDysfunctionAndNetworkHypersynchrony .pos (.phenotype p_myoclonus)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__dysphagia",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Dysphagia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002015",
+   "placed_by": "hand (G3.12m): loss of cortical swallowing network neurons (insula, sensorimotor cortex) gives dysphagia",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to dysphagia (or: Difficulty swallowing). \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular, sensorimotor). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dysphagia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "37434208"
+    ]
+   },
+   "seed_pmids": [
+    "37434208"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_dysphagia",
+    "text": "cortical and entorhinal neuronal loss raises dysphagia",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_dysphagia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__abnormalityOfExtrapyramidalMotorFunction",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Abnormality of extrapyramidal motor function",
+   "checklist": "symptoms",
+   "item_id": "HP:0002071",
+   "placed_by": "hand (G3.12m): nigral and striatal tangles give extrapyramidal signs",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to abnormality of extrapyramidal motor function (or: Extrapyramidal dysfunction, Extrapyramidal signs, Extrapyramidal symptoms, Extrapyramidal syndrome, Extrapyramidal tract signs). \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region (substantia nigra, striatum, brainstem, motor cortex included). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of extrapyramidal motor function itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_abnormalityOfExtrapyramidalMotorFunction",
+    "text": "neurofibrillary tangle formation raises abnormality of extrapyramidal motor function",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_abnormalityOfExtrapyramidalMotorFunction)"
    },
    "need": 2
   },
@@ -995,6 +1267,66 @@
     "name": "st_interneuronDysfunctionAndNetworkHypersynchrony_generalizedOnsetSeizure",
     "text": "interneuron dysfunction and network hypersynchrony raises generalized-onset seizure",
     "claim": ".effect s_interneuronDysfunctionAndNetworkHypersynchrony .pos (.phenotype p_generalizedOnsetSeizure)"
+   },
+   "need": 2
+  },
+  {
+   "id": "amyloidPlaqueFormation__lowerLimbHyperreflexia",
+   "agent": "Amyloid Plaque Formation",
+   "effect": "raises",
+   "target": "Lower limb hyperreflexia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002395",
+   "placed_by": "hand (G3.12m): cotton-wool plaques (PSEN1) give pyramidal signs",
+   "meaning": "In Alzheimer disease, amyloid plaque formation leads to lower limb hyperreflexia (or: Brisk lower extremity reflexes, Hyperreflexia in lower limbs, Hyperreflexia in the lower limbs, Increased deep tendon reflexes in the lower limbs, Leg hyperreflexia). \"Amyloid Plaque Formation\" is one DisMech step: a quote names it if it names amyloid(-beta) plaques or deposits, cotton-wool plaques included. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name lower limb hyperreflexia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_amyloidPlaqueFormation_lowerLimbHyperreflexia",
+    "text": "amyloid plaque formation raises lower limb hyperreflexia",
+    "claim": ".effect s_amyloidPlaqueFormation .pos (.phenotype p_lowerLimbHyperreflexia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalStructuralConnectivityDegeneration__lowerLimbHyperreflexia",
+   "agent": "Cortical Structural Connectivity Degeneration",
+   "effect": "raises",
+   "target": "Lower limb hyperreflexia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002395",
+   "placed_by": "hand (G3.12m): corticospinal tract degeneration gives hyperreflexia",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to lower limb hyperreflexia (or: Brisk lower extremity reflexes, Hyperreflexia in lower limbs, Hyperreflexia in the lower limbs, Increased deep tendon reflexes in the lower limbs, Leg hyperreflexia). \"Cortical Structural Connectivity Degeneration\" is one DisMech step: a quote names it if it names degeneration, damage or loss of integrity of white matter tracts (the corticospinal, corticobulbar or other long tracts included), or loss of structural connectivity between brain regions. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name lower limb hyperreflexia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_corticalStructuralConnectivityDegeneration_lowerLimbHyperreflexia",
+    "text": "cortical structural connectivity degeneration raises lower limb hyperreflexia",
+    "claim": ".effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_lowerLimbHyperreflexia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalStructuralConnectivityDegeneration__longTractSign",
+   "agent": "Cortical Structural Connectivity Degeneration",
+   "effect": "raises",
+   "target": "Long-tract sign",
+   "checklist": "symptoms",
+   "item_id": "HP:0002423",
+   "placed_by": "hand (G3.12m): long-tract (corticospinal) degeneration",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to long-tract sign (or: Long tract signs, Long-tract signs). \"Cortical Structural Connectivity Degeneration\" is one DisMech step: a quote names it if it names degeneration, damage or loss of integrity of white matter tracts (the corticospinal, corticobulbar or other long tracts included), or loss of structural connectivity between brain regions. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name long-tract sign itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_corticalStructuralConnectivityDegeneration_longTractSign",
+    "text": "cortical structural connectivity degeneration raises long-tract sign",
+    "claim": ".effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_longTractSign)"
    },
    "need": 2
   },

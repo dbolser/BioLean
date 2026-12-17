@@ -1,0 +1,20 @@
+import BioLean.Lib.Diseases.Adrenoleukodystrophy
+
+/-! Checklist symptoms the DisMech skeleton does not name, placed under a step by HPO's is_a hierarchy or by
+anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/diseases/symptom_placement.py links`. Do not edit by hand. -/
+
+namespace BioLean.Diseases.Adrenoleukodystrophy
+
+def p_adrenocorticalAbnormality : Entity .phenotype := ⟨"HP:0000849", "Adrenocortical abnormality"⟩
+def p_abnormalSkinPigmentation : Entity .phenotype := ⟨"HP:0001000", "Abnormal skin pigmentation"⟩
+def p_spasticity : Entity .phenotype := ⟨"HP:0001257", "Spasticity"⟩
+def p_spasticParaplegia : Entity .phenotype := ⟨"HP:0001258", "Spastic paraplegia"⟩
+def p_abnormalPeriventricularWhiteMatterMorphology : Entity .phenotype := ⟨"HP:0002518", "Abnormal periventricular white matter morphology"⟩
+def p_diffuseDemyelinationOfTheCerebralWhiteMatter : Entity .phenotype := ⟨"HP:0007162", "Diffuse demyelination of the cerebral white matter"⟩
+def p_cerebralDysmyelination : Entity .phenotype := ⟨"HP:0007266", "Cerebral dysmyelination"⟩
+def p_primaryAdrenalInsufficiency : Entity .phenotype := ⟨"HP:0008207", "Primary adrenal insufficiency"⟩
+def p_abnormalityOfAdrenalPhysiology : Entity .phenotype := ⟨"HP:0011733", "Abnormality of adrenal physiology"⟩
+def p_impairedContinence : Entity .phenotype := ⟨"HP:0031064", "Impaired continence"⟩
+def p_lipHyperpigmentation : Entity .phenotype := ⟨"HP:0100816", "Lip hyperpigmentation"⟩
+
+end BioLean.Diseases.Adrenoleukodystrophy

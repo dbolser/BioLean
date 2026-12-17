@@ -94,12 +94,60 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                               "myoclonus")],
         "HP:0012662": [("Synaptic Dysfunction", "FDG uptake reports synaptic activity, so synaptic failure lowers "
                                                 "parietal glucose metabolism")],
-        # G3.21a-d-c: HPO files dysarthria under mental function, but it is a motor sign: left for the motor group.
-        "HP:0001260": [],
+        # G3.21a-d-d: the motor signs. No skeleton step is in the basal ganglia or corticospinal tract, and HPO has no
+        # one branch for them (dystonia is not under extrapyramidal function), so each term has its own entry.
+        # Extrapyramidal signs: tau tangles and neuron loss in the substantia nigra and striatum.
+        "HP:0001300": [("Neurofibrillary Tangle Formation", "nigral and striatal tangles give parkinsonism")],
+        "HP:0002071": [("Neurofibrillary Tangle Formation", "nigral and striatal tangles give extrapyramidal signs")],
+        "HP:0001332": [("Neurofibrillary Tangle Formation", "basal ganglia tau pathology gives dystonia")],
+        "HP:0001276": [("Neurofibrillary Tangle Formation", "nigral tangles give rigidity")],
+        # Pyramidal signs: PSEN1 variants with cotton-wool plaques give spastic paraparesis, and corticospinal tract
+        # (white matter) degeneration gives spasticity and brisk reflexes.
+        "HP:0001285": [("Amyloid Plaque Formation", "cotton-wool plaques in motor cortex and corticospinal tract "
+                                                    "(PSEN1) give spastic paraparesis"),
+                       ("Cortical Structural Connectivity Degeneration", "corticospinal tract degeneration gives "
+                                                                         "spastic weakness")],
+        "HP:0002395": [("Amyloid Plaque Formation", "cotton-wool plaques (PSEN1) give pyramidal signs"),
+                       ("Cortical Structural Connectivity Degeneration", "corticospinal tract degeneration gives "
+                                                                         "hyperreflexia")],
+        "HP:0002423": [("Cortical Structural Connectivity Degeneration", "long-tract (corticospinal) degeneration")],
+        # HPO files dysarthria under mental function, but it is a motor sign (G3.21a-d-c kept it out of that branch).
+        "HP:0001260": [("Cortical Structural Connectivity Degeneration", "corticobulbar white matter loss gives "
+                                                                         "dysarthria"),
+                       ("Neurofibrillary Tangle Formation", "brainstem and motor cortex tau gives dysarthria")],
+        "HP:0002015": [("Cortical and Entorhinal Neuronal Loss", "loss of cortical swallowing network neurons "
+                                                                 "(insula, sensorimotor cortex) gives dysphagia")],
+        "HP:0001288": [("Cortical Structural Connectivity Degeneration", "white matter tract damage slows and "
+                                                                         "disturbs gait"),
+                       ("Vascular Dysfunction", "small vessel disease and white matter hyperintensities disturb "
+                                                "gait")],
         # DisMech links tangle formation to aphasia and agnosia; apraxia is the third of that cortical triad.
         "HP:0002186": [("Neurofibrillary Tangle Formation", "tangle burden in parietal association cortex gives "
                                                             "apraxia, as DisMech says for aphasia and agnosia"),
                        ("Cortical and Entorhinal Neuronal Loss", "parietal cortical neuron loss gives apraxia")],
+    },
+    # G3.15ad: skeleton symptoms DisMech names with no link into them, and neither import places.
+    "adrenoleukodystrophy": {
+        "HP:0000572": [("Inflammatory cerebral demyelination", "parieto-occipital lesions take the optic radiations "
+                                                               "and visual cortex")],
+        "HP:0000708": [("Inflammatory cerebral demyelination", "the first signs of childhood cerebral ALD are "
+                                                               "behavioural, from white matter lesions")],
+        "HP:0100543": [("Inflammatory cerebral demyelination", "cerebral white matter loss gives cognitive decline")],
+        "HP:0002196": [("Adrenomyeloneuropathy spinal cord axonopathy", "AMN is a myelopathy: long-tract axon loss "
+                                                                        "in the spinal cord")],
+        "HP:0009830": [("Adrenomyeloneuropathy spinal cord axonopathy", "the AMN axonopathy reaches the peripheral "
+                                                                        "nerves too"),
+                       ("Very long-chain fatty acid accumulation", "VLCFA in nerve and Schwann cells injures axons")],
+    },
+    "gaucher_disease": {
+        "HP:0001790": [("Visceral Reticuloendothelial Infiltration", "massive hepatosplenomegaly and liver failure "
+                                                                     "in perinatal-lethal Gaucher disease"),
+                       ("Glucocerebrosidase Deficiency", "near-total enzyme loss gives the perinatal-lethal form")],
+        "HP:0007957": [("Glucocerebrosidase Deficiency", "corneal opacities of type 3c (D409H) Gaucher disease")],
+        "HP:0008064": [("Glucocerebrosidase Deficiency", "epidermal glucocerebrosidase makes the ceramides of the "
+                                                         "skin's barrier; its loss gives collodion skin, ichthyosis"),
+                       ("Impaired Sphingolipid Catabolism", "glucosylceramide left in the stratum corneum breaks "
+                                                            "the permeability barrier")],
     },
 }
 # G3.21a-d-c: one placement for a whole HPO branch: slug -> [(HPO root, agent, why)]. Every checklist term at or under
@@ -130,6 +178,12 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         # G3.12n: papers a person found by Europe PMC sentence search, read before any searcher's papers
         "vasoOcclusion__abdominalPain": ["20215064", "30843001", "31949419", "27039317", "15833695", "18390028"],
         "abnormalityOfTheSpleen__targetCells": ["31696780", "7281006", "28476929", "31010830"],
+    },
+    # G3.15ad: the epidermal-barrier papers (Holleran 1993, 1994 and later) and the review whose quote names enzyme
+    # deficiency, found by Europe PMC search after the first read turned that quote down for the catabolism link.
+    "gaucher_disease": {
+        link: ["41399042", "8163674", "8473508", "18245815", "8825398", "21982627"]
+        for link in ("glucocerebrosidaseDeficiency__ichthyosis", "impairedSphingolipidCatabolism__ichthyosis")
     },
 }
 
@@ -216,9 +270,28 @@ def hand_placed(slug: str, hid: str, hp: Obo) -> list[tuple[str, str]]:
             for root, agent, why in HAND_BRANCH.get(slug, []) if root == hid or root in hp.ancestors(hid)]
 
 
+def hand_symptom_links(written: list[dict], symptoms: dict[str, str]) -> list[tuple[str, str]]:
+    """(symptom curie, link id) of the hand links (G3.15m, n) in a skeleton links file that end at a skeleton symptom.
+    DisMech lacks these links, so the symptom is found by the Lean target of the claim (`... .pos (.phenotype p_x)`)."""
+    out = []
+    for x in written:
+        m = re.search(r"\(\.phenotype (\w+)\)$", x["lean"]["claim"]) if x.get("hand") else None
+        if m and m[1] in symptoms:
+            out.append((symptoms[m[1]], x["id"]))
+    return out
+
+
+def hand_reached(sk: Skeleton, slug: str) -> set[str]:
+    """HPO ids of the skeleton symptoms a hand link in `<slug>_links.json` reaches (G3.15ad: achondroplasia's 7)."""
+    path = sl.EVIDENCE_DIR / f"{slug}_links.json"
+    written = json.loads(path.read_text(encoding="utf-8"))["links"] if path.exists() else []
+    return {base(curie) for curie, _ in hand_symptom_links(written, {s.ident: s.curie for s in sk.symptoms})}
+
+
 def placements(sk: Skeleton, slug: str, hp: Obo, uberon: Obo) -> list[dict]:
     """One row per checklist term the skeleton has no entity for, or names as a symptom no link reaches (G3.21a-d-c:
-    DisMech lists some phenotypes without saying what causes them), with the steps each route places it under."""
+    DisMech lists some phenotypes without saying what causes them; a hand link in the skeleton links file counts as
+    one, G3.15ad), with the steps each route places it under."""
     linked: dict[str, list[str]] = defaultdict(list)  # HPO id of a symptom a step links to -> the steps, in order
     for link in sk.links:
         if link.source.node_kind == "step" and link.target.node_kind == "symptom" \
@@ -226,7 +299,7 @@ def placements(sk: Skeleton, slug: str, hp: Obo, uberon: Obo) -> list[dict]:
             linked[base(link.target.curie)].append(link.source.name)
     located = {step.name: {c for slot, c, _, _ in step.annotations if slot == "locations" and c.startswith("UBERON:")}
                for step in sk.steps}
-    reached = {base(link.target.curie) for link in sk.links}
+    reached = {base(link.target.curie) for link in sk.links} | hand_reached(sk, slug)
     in_model = {base(s.curie) for s in sk.symptoms} & reached
     rows = []
     for hid, (label, pmids) in sorted(kept_terms(slug).items()):

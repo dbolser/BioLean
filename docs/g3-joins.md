@@ -7115,6 +7115,93 @@ Rerun (cached):
         BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean \
         data/evidence/alzheimers_symptom_links.json BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
 
+## G3.15ad: skeleton symptoms with no link in, placed by hand (adrenoleukodystrophy, Gaucher disease)
+
+**Adrenoleukodystrophy symptoms 3 to 5 of 92 (3.3 to 5.4 percent) and steps 5 to 9 of 10; Gaucher disease symptoms
+11 to 12 of 147 (7.5 to 8.2 percent).** Both lowest shares are still set by symptoms. Atypical behavior and peripheral
+neuropathy join adrenoleukodystrophy; ichthyosis joins Gaucher disease. The four cerebral steps of adrenoleukodystrophy
+(astrocyte dysfunction, blood-brain barrier, microglia, inflammatory cerebral demyelination) now lie on a derivation to
+a symptom, so its steps rise with it.
+
+**The list was smaller than the board said.** G3.21a-d-c counted skeleton symptoms no DisMech link reaches. It did not
+see hand links in `<slug>_links.json`, so achondroplasia's 7 hand links of G3.15n (macrocephaly, frontal and parietal
+bossing, kyphosis, hyperlordosis, anteverted nares, floppy infant) were counted again. `placements` now counts a hand
+link as reaching its symptom (`hand_reached`; `hand_symptom_links` moved here from `symptom_seed_papers.py`). The
+corrected counts: achondroplasia 2 (knee and hip joint hypermobility, which G3.15n left because no step explains joint
+laxity), adrenoleukodystrophy 5, Gaucher 3, cystic fibrosis 3, malaria 3, Fabry 1, cystinosis 1.
+
+**Step out (TODO rule 4): can an import place them? No.** Neither HPO's is_a hierarchy nor anatomy places any of the 8
+(adrenoleukodystrophy and Gaucher), since the skeleton links no relative of theirs and their steps carry few UBERON
+locations. HPO's annotations cite no paper that says a mechanism. So a person placed them (`symptom_placement.HAND`):
+
+| symptom | placed under |
+|---|---|
+| visual loss, atypical behavior, cognitive impairment (ALD) | inflammatory cerebral demyelination |
+| myelopathy (ALD) | adrenomyeloneuropathy spinal cord axonopathy |
+| peripheral neuropathy (ALD) | the same, and very long-chain fatty acid accumulation |
+| nonimmune hydrops fetalis (Gaucher) | visceral reticuloendothelial infiltration, and glucocerebrosidase deficiency |
+| corneal opacity (Gaucher) | glucocerebrosidase deficiency |
+| ichthyosis (Gaucher) | glucocerebrosidase deficiency, and impaired sphingolipid catabolism |
+
+`symptom_placement.py links` also wrote the HPO-import placements of both diseases into the same files (ALD 11
+symptoms, Gaucher 17). They were not searched here; they are G3.15p's.
+
+**Search (2026-12-17), Europe PMC up.** Only the 11 hand links: Opus queries and extraction, Haiku checker, 12
+papers a link beyond seeds, then an Opus recheck of every quote (`symptoms-opus`), then `review --recheck`. The
+Opus recheck turned down the catabolism link's one quote because it names glucocerebrosidase deficiency, the other
+link's agent. So both ichthyosis links got hand seeds (`HAND_SEEDS`: that review, 41399042, and the epidermal-barrier
+papers 8163674, 8473508, 18245815, 8825398, 21982627) and were read again on seeds only (`--keep-earlier --max-papers
+0`, Opus checker). Cost $2.24 + $1.77 search, $0.62 recheck, $0.64 seed reread.
+
+| | links | quotes | Haiku sound | Opus sound | joined |
+|---|---|---|---|---|---|
+| adrenoleukodystrophy | 6 | 17 | 2 | 2 | 2 |
+| Gaucher disease | 5 | 9 (first round 5) | 1 | 1 | 1 |
+
+- **Joined.**
+  - Atypical behavior ← inflammatory cerebral demyelination: "lesions in the frontal white matter can produce severe
+    symptoms (especially behavioral), while the Loes score is still low" (22889154, X-ALD guidelines).
+  - Peripheral neuropathy ← very long-chain fatty acid accumulation: "increased VLCFA in gangliosides of lipid rafts
+    causing altered axonal Kv1 channels in Schwann cells leading to peripheral neuropathy" (31909500, a review of the
+    Abcd1 mouse work).
+  - Ichthyosis ← glucocerebrosidase deficiency: "deficiency or severely diminished activity of glucocerebrosidase
+    abolishes ceramide generation in the stratum corneum, leading to ichthyosiform skin changes" (41399042, an atopic
+    dermatitis review citing Gaucher type 2).
+- **No sound quote.** Visual loss, cognitive impairment, myelopathy, AMN → peripheral neuropathy, hydrops, corneal
+  opacity, catabolism → ichthyosis. The papers list these as features of the disease form ("CALD presents with ...
+  vision loss"), never as caused by the step. Holleran's 1994 abstract (8163674) puts the enzyme's job and the
+  ichthyosis side by side without saying one causes the other.
+- **D5 read (lead, Opus 5.5).** All 3 sound quotes name the symptom or an exact HPO synonym ("behavioral" symptoms;
+  "ichthyosiform skin changes", HPO's "Ichthyosiform abnormality of the skin"). All kept.
+- **Cautions.** No person has checked the marks. Each join rests on one review; the neuropathy one is mouse work.
+- **Not done.** Cystic fibrosis's 3 (bronchiectasis, exocrine pancreatic insufficiency, malabsorption) are skeleton
+  steps as well as checklist symptoms: a placed link from the step leading into them would repeat a step link. The
+  better shape may be to count a step whose term is the checklist symptom as that symptom (a `g3.py` mapping), not a
+  new link. Malaria (thrombocytopenia, headache, myalgia), Fabry (decreased alpha-galactosidase A activity, a lab
+  value) and cystinosis (raised alkaline phosphatase) were not reached.
+
+Rerun (cached):
+
+    uv run python scripts/diseases/symptom_placement.py links adrenoleukodystrophy   # and gaucher_disease
+    D=data/evidence/<slug>; NEW=<the link ids whose placed_by starts "hand">
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/<slug>_symptom_links.json --ids $NEW \
+        --out $D/symptoms --lean BioLean/Lib/Diseases/<Module>/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 12 \
+        --link-workers 3 --workers 2
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/<slug>_symptom_links.json --ids $NEW \
+        --quotes $D/symptoms-opus/all-quotes.tsv --out $D/symptoms-opus --checker-model opus --workers 4
+    # Gaucher only: the two ichthyosis links again on their hand seeds
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/gaucher_disease_symptom_links.json \
+        --ids glucocerebrosidaseDeficiency__ichthyosis,impairedSphingolipidCatabolism__ichthyosis --keep-earlier \
+        --max-papers 0 --out $D/symptoms --searcher-model opus --extractor-model opus --checker-model opus \
+        --rejected $D/symptoms-rejected.tsv --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/<slug>_symptom_links.json \
+        --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/<Module>/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/<slug>_links.json \
+        BioLean/Lib/Diseases/<Module>/Statements.lean BioLean/Lib/Diseases/<Module>/Chains.lean \
+        data/evidence/<slug>_symptom_links.json BioLean/Lib/Diseases/<Module>/SymptomStatements.lean
 ## G3.21a-d-b: Alzheimer's symptom search rerun on Europe PMC
 
 **No change in coverage: symptoms stay 6 of 43 (14.0 percent, after G3.21a-d-c joined apathy), steps 16 of 31, and
@@ -7172,3 +7259,86 @@ folder, so `symptoms-opus-combined` is rebuilt from it and G3.21a-d-c's `symptom
         --ids $IDS --quotes data/evidence/alzheimers/symptoms-all-quotes.tsv \
         --out data/evidence/alzheimers/symptoms-opus --checker-model opus --workers 3
     # then the combined folder, review and skeleton_chains.py exactly as in G3.21a-d-c
+
+## G3.21a-d-d: Alzheimer's disease, the motor signs placed and searched
+
+**Alzheimer's symptoms 6 to 7 of 43 (14.0 to 16.3 percent): gait disturbance joins. Steps 16 to 17 of 31 (Vascular
+Dysfunction now lights). The lowest share stays genes, 7 of 51 (13.7 percent).** 14 links were placed by hand for the
+10 motor signs and searched on Europe PMC; 2 reach the 2-paper bar, both to gait disturbance. The extrapyramidal and
+pyramidal signs found no quote at all: 0 quotes proposed from 12 to 18 papers a link.
+
+**Placing (`symptom_placement.HAND`, one entry a term).** No skeleton step is in the basal ganglia or corticospinal
+tract, and HPO's motor branches do not hold the group (dystonia is not under extrapyramidal function, hypertonia is
+under neither HP:0011442 nor HP:0100022), so a `HAND_BRANCH` row would have caught optic ataxia and missed hypertonia.
+Each term has its own entry instead:
+
+| symptom | placed under | why |
+|---|---|---|
+| parkinsonism, extrapyramidal motor function, dystonia, hypertonia | Neurofibrillary Tangle Formation | nigral, striatal and brainstem tau |
+| spastic tetraparesis, lower limb hyperreflexia | Amyloid Plaque Formation; Cortical Structural Connectivity Degeneration | cotton-wool plaques (PSEN1); corticospinal tract degeneration |
+| long-tract sign | Cortical Structural Connectivity Degeneration | corticospinal tract |
+| dysarthria | Cortical Structural Connectivity Degeneration; Neurofibrillary Tangle Formation | corticobulbar tract; brainstem and motor cortex tau |
+| dysphagia | Cortical and Entorhinal Neuronal Loss | cortical swallowing network |
+| gait disturbance | Cortical Structural Connectivity Degeneration; Vascular Dysfunction | white matter tracts; small vessel disease |
+
+Each meaning carries a note on what names the step: white matter tract damage (corticospinal, corticobulbar, long
+tracts) for connectivity degeneration; cerebral small vessel disease, hypoperfusion or vascular white matter
+hyperintensities for vascular dysfunction; cotton-wool plaques for plaque formation. The symptom must still be named
+itself (D5). `symptom_placement.py links` rewrites every link's seeds, so the 61 committed links were restored as
+committed and only the 14 new ones added.
+
+**Search (2026-12-17), Europe PMC up.** Opus 5.5 queries and extraction, Haiku 5.5 checker, 12 papers a link,
+`"need": 2`; then 12 more papers (`--max-papers 24 --keep-earlier --search-anyway`) for the two links one paper short;
+then an Opus recheck of every new quote (`symptoms-opus-motor`, appended to `symptoms-opus-combined`); then `review`.
+Search $3.97 + $1.24, Opus recheck about $1.
+
+| | quotes | sound (Opus) | links with a sound supporting quote | links at the 2-paper bar |
+|---|---|---|---|---|
+| 14 new links | 18 | 9 | 3 | 2 |
+
+- **Joined: gait disturbance (HP:0001288), 2 links at the bar.**
+  - Vascular Dysfunction → gait disturbance, 4 papers: 21156660 ("Cerebral small vessel disease ... is thought to
+    disrupt white matter tracts that connect important motor regions, hence resulting in gait disturbances"; the
+    paper's own finding, in the same abstract, is that white matter disruption "is involved in gait disturbances"),
+    42543199 (white matter hyperintensities and lacunar infarcts "impair neural connectivity in motor and executive
+    control circuits ... Such disruptions manifest clinically as slower gait"), 42999661 ("Gait disturbance is a
+    prominent motor manifestation of CSVD") and 34566627 (gait disturbance among cSVD's "most common symptoms").
+  - Cortical Structural Connectivity Degeneration → gait disturbance, 2 papers: 42999661 (the CSVD gait pattern's
+    "underlying pathology involves vascular damage to subcortical white matter") and 42568133 ("Disruption of these
+    tracts produces domain-specific syndromes: ... anterior limb of the internal capsule contributes to dysexecutive
+    symptoms and gait impairment").
+- **Stated, one paper short:** Cortical Structural Connectivity Degeneration → dysarthria (42471326, two quotes:
+  corticobulbar tract damage "causing chronic dysarthria", lesions from stroke, injury or neurodegenerative disorders).
+  24 papers read.
+- **No quote (11 links):** every link to parkinsonism, extrapyramidal motor function, dystonia, hypertonia, spastic
+  tetraparesis, lower limb hyperreflexia, long-tract sign and dysphagia, and tangles → dysarthria. As PR 250 found
+  for the behavioural signs, papers report these as correlates ("associated with nigral tangles") or as clinical
+  features of PSEN1 families, not as effects of a step; and the PSEN1 papers say spastic *paraparesis*, which D5 does
+  not count for tetraparesis.
+- **Cautions.** No person has checked the marks. The gait quotes are about cerebral small vessel disease in older
+  people in general, not Alzheimer's: the meaning allows that ("in this disease or in general"), and small vessel
+  disease is the common vascular co-pathology of Alzheimer's, but it is not the amyloid-driven vascular dysfunction
+  the skeleton's chain into this step describes. Two of the four vascular papers (34566627, 42999661) list gait
+  disturbance as a manifestation of the vessel disease rather than state a mechanism; the other two state one.
+  42999661 counts for both links.
+- **Not done.** Optic ataxia and impairment of activities of daily living are still unplaced. Three checklist terms
+  are not symptoms a step can cause (Alzheimer disease itself, neurodevelopmental abnormality, decreased circulating
+  GABA).
+
+Rerun (cached):
+
+    uv run python scripts/diseases/symptom_placement.py links alzheimers   # then restore the 61 earlier links
+    D=data/evidence/alzheimers; NEW=<the 14 link ids whose item_id is one of the 10 motor signs>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_symptom_links.json \
+        --ids $NEW --out $D/symptoms --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 12 --link-workers 4 --workers 2
+    uv run python scripts/evidence/link_evidence.py run --ids corticalStructuralConnectivityDegeneration__dysarthria,corticalStructuralConnectivityDegeneration__gaitDisturbance \
+        --max-papers 24 --keep-earlier --search-anyway ...   # the rest as above
+    # $D/symptoms-opus-motor/all-quotes.tsv: the new links' rows of $D/symptoms/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_symptom_links.json \
+        --ids $NEW --quotes $D/symptoms-opus-motor/all-quotes.tsv --out $D/symptoms-opus-motor \
+        --checker-model opus --workers 4
+    (cat $D/symptoms-opus/marks.tsv; tail -n +2 $D/symptoms-opus-neuropsych/marks.tsv; \
+        tail -n +2 $D/symptoms-opus-motor/marks.tsv) > $D/symptoms-opus-combined/marks.tsv
+    # then review and skeleton_chains.py exactly as in G3.21a-d-c

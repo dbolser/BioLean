@@ -79,6 +79,42 @@ def st_basalForebrainCholinergicNeuronDegeneration_apathy : Statement where
 
 -- st_basalForebrainCholinergicNeuronDegeneration_personalityChanges: no sound quote, no statement.
 
+def st_corticalStructuralConnectivityDegeneration_dysarthria : Statement where
+  id := "st_corticalStructuralConnectivityDegeneration_dysarthria"
+  text := "cortical structural connectivity degeneration raises dysarthria"
+  claim := .effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_dysarthria)
+  evidence := [
+    { pmid := 42471326, year := 2026, kind := .observational, polarity := .supports, note := "Speech and swallowing are complex motor sequences driven by cortico-bulbar communication between motor cortex and cranial muscles. Damage to these pathways impairs strength and control of orofacial muscles, causing chronic dysarthria and dysphagia that increase social isolation, aspiration risks, and mortality." }
+  ]
+
+-- st_neurofibrillaryTangleFormation_dysarthria: no sound quote, no statement.
+
+-- st_neurofibrillaryTangleFormation_hypertonia: no sound quote, no statement.
+
+-- st_amyloidPlaqueFormation_spasticTetraparesis: no sound quote, no statement.
+
+-- st_corticalStructuralConnectivityDegeneration_spasticTetraparesis: no sound quote, no statement.
+
+def st_corticalStructuralConnectivityDegeneration_gaitDisturbance : Statement where
+  id := "st_corticalStructuralConnectivityDegeneration_gaitDisturbance"
+  text := "cortical structural connectivity degeneration raises gait disturbance"
+  claim := .effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_gaitDisturbance)
+  evidence := [
+    { pmid := 42568133, year := 2026, kind := .review, polarity := .supports, note := "Disruption of these tracts produces domain-specific syndromes: cingulum and ATR lesions lead to attentional and executive deficits; anterior limb of the internal capsule contributes to dysexecutive symptoms and gait impairment; fornix damage results in episodic memory loss; uncinate involvement causes behavioral and affective symptoms; SLF, IFOF, and ILF disruption impairs integration of executive, visuospatial, and semantic processing; corpus callosum lesions produce interhemispheric disconnection; and arcuate injury leads to language impairment." },
+    { pmid := 42999661, year := 2026, kind := .review, polarity := .supports, note := "The characteristic gait pattern in CSVD includes reduced walking speed, shortened stride length, widened base of support, increased stride-to-stride variability, impaired dual-task walking (the “walk-talk” phenomenon), and difficulty turning.6,24,57 These features overlap with those of “vascular parkinsonism” or “lower-body parkinsonism,” but the underlying pathology involves vascular damage to subcortical white matter and basal ganglia rather than nigrostriatal dopaminergic degeneration.24" }
+  ]
+
+def st_vascularDysfunction_gaitDisturbance : Statement where
+  id := "st_vascularDysfunction_gaitDisturbance"
+  text := "vascular dysfunction raises gait disturbance"
+  claim := .effect s_vascularDysfunction .pos (.phenotype p_gaitDisturbance)
+  evidence := [
+    { pmid := 21156660, year := 2011, kind := .observational, polarity := .supports, note := "Cerebral small vessel disease, including white matter lesions and lacunars infarcts, is thought to disrupt white matter tracts that connect important motor regions, hence resulting in gait disturbances." },
+    { pmid := 34566627, year := 2021, kind := .review, polarity := .supports, note := "cSVD refers to various and complex pathological and etiological processes. Therefore, the clinical manifestations depend on both the cause of the pathology and the affected brain territory. Among the most common symptoms are stroke-related manifestations, progressive cognitive deterioration, VaD, gait disturbance, sphincter dysfunction, and psychiatric disorders (van der Flier et al., 2005; Pantoni, 2010; Del Bene et al., 2013; Li et al., 2018; de Laat et al., 2011)." },
+    { pmid := 42543199, year := 2026, kind := .review, polarity := .supports, note := "The same vascular pathologies are associated with gait disturbances [65]. Atherosclerosis, white matter hyperintensities, and lacunar infarcts cause chronic cerebral hypoperfusion and impair neural connectivity in motor and executive control circuits [66, 67]. Such disruptions manifest clinically as slower gait, reduced stride length, and impaired balance, even in cognitively normal older adults." },
+    { pmid := 42999661, year := 2026, kind := .review, polarity := .supports, note := "Gait disturbance is a prominent motor manifestation of CSVD with significant clinical consequences." }
+  ]
+
 def st_neurofibrillaryTangleFormation_confusion : Statement where
   id := "st_neurofibrillaryTangleFormation_confusion"
   text := "neurofibrillary tangle formation raises confusion"
@@ -91,7 +127,15 @@ def st_neurofibrillaryTangleFormation_confusion : Statement where
 
 -- st_basalForebrainCholinergicNeuronDegeneration_confusion: no sound quote, no statement.
 
+-- st_neurofibrillaryTangleFormation_parkinsonism: no sound quote, no statement.
+
+-- st_neurofibrillaryTangleFormation_dystonia: no sound quote, no statement.
+
 -- st_interneuronDysfunctionAndNetworkHypersynchrony_myoclonus: no sound quote, no statement.
+
+-- st_corticalAndEntorhinalNeuronalLoss_dysphagia: no sound quote, no statement.
+
+-- st_neurofibrillaryTangleFormation_abnormalityOfExtrapyramidalMotorFunction: no sound quote, no statement.
 
 -- st_corticalStructuralConnectivityDegeneration_cerebralCorticalAtrophy: no sound quote, no statement.
 
@@ -126,6 +170,12 @@ def st_interneuronDysfunctionAndNetworkHypersynchrony_generalizedOnsetSeizure : 
   evidence := [
     { pmid := 38791587, year := 2024, kind := .review, polarity := .supports, note := "Nevertheless, from the preceding discussion of recent research into the cellular and molecular mechanisms underlying CAE (an example of a genetic, generalized onset epilepsy) and TLE (the most common type of focal epilepsy) there is compelling evidence for dysfunctional GABAergic signaling, and specifically impaired PV+ interneuron function, in the initiation and generation of seizures in CAE and TLE." }
   ]
+
+-- st_amyloidPlaqueFormation_lowerLimbHyperreflexia: no sound quote, no statement.
+
+-- st_corticalStructuralConnectivityDegeneration_lowerLimbHyperreflexia: no sound quote, no statement.
+
+-- st_corticalStructuralConnectivityDegeneration_longTractSign: no sound quote, no statement.
 
 def st_neurofibrillaryTangleFormation_languageImpairment : Statement where
   id := "st_neurofibrillaryTangleFormation_languageImpairment"
