@@ -294,7 +294,7 @@ def shape : Claim → String
   | .countBetween .. => "countBetween" | .cardinality .. => "cardinality" | .measure .. => "measure"
   | .atLeastMeasure .. => "atLeastMeasure" | .less .. => "less" | .produces .. => "produces"
   | .consumes .. => "consumes" | .yield .. => "yield" | .homeostasis .. => "homeostasis"
-  | .quant _ c => s!"quant {shape c}"
+  | .equation .. => "equation" | .quant _ c => s!"quant {shape c}"
 
 /-- `generalize` widens only a positive predicate: "no animal makes carotenoids" (H1) cannot be
 generalised from instances. -/

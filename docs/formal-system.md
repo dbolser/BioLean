@@ -14,7 +14,7 @@ sections 1 to 5 below describe the core of 2026-11-01 and were not re-checked ag
 
 - **What I did.** Read the core, the prototypes, the stress files and the program docs. Wrote
   down the core, what is outside it, the decisions and every proposed change.
-- **The core today:** 11 kinds, 17 `Claim` constructors, 5 targets, 13 evidence kinds, 18
+- **The core today:** 11 kinds, 17 `Claim` constructors (18 since G1.9i added `equation`, 2026-12-17), 5 targets, 13 evidence kinds, 18
   `Derivation` rules, 9 opinion operators, `Rivalry`, two coverage measures. No program changed a
   rule or type; program 01's E1 re-ran the is_a import (adds Sulfolobus).
 - **58 extensions proposed, none adopted.** All six `BioLean/Proto` and eleven `BioLean/Stress`
@@ -76,6 +76,7 @@ sections 1 to 5 below describe the core of 2026-11-01 and were not re-checked ag
 | `consumes p m n` | uses n |
 | `yield p m n` | nets n |
 | `homeostasis r held` | r holds held near a set point; no sign, no arms, no check |
+| `equation q f` | quantity q equals formula f: a named quantity, a sum or a difference (`Formula`); no product or quotient yet (G1.9i, 2026-12-17) |
 | `quant q c` | some c, or most c |
 
 **Target** (5): `activity` (protein or GO function), `amount` (any kind: a hole, program 06),
