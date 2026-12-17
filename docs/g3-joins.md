@@ -5812,6 +5812,60 @@ activation links already sit. CLNK moves by hand to step 1 (`gene_link_decisions
 rewritten to lymphocyte (or mast-cell immunoreceptor) activation. No search: CLNK had no sound quote, so nothing
 moves. Its cached marks were checked against the old meaning; a new search should recheck them. Rerun as G3.4c.
 
+## G3.12r-a: malaria, the gene and treatments joined
+
+**Malaria's lowest share 0 to 13.3 percent; symptoms (2 of 15) now set it.** The checklist gene ABO joins (genes 0 to
+1 of 1, 100 percent) and 13 of the 18 checklist antimalarials join (treatments 0 to 13 of 18, 72.2 percent); steps stay
+2 of 14 and symptoms 2 of 15, so symptoms are now the floor. Registered as `Malaria.Joins` (`JoinEntities.lean` with
+the 18 drugs, `Joins` in `lakefile.toml` and `lean_models.json`; the small-disease joins test covers malaria). The
+malaria half of G3.12r-a; cystic fibrosis was a separate agent.
+
+| link | step | claim | basis |
+|---|---|---|---|
+| ABO | 8, ABO-dependent rosetting and severe malaria risk | raises | the A/B antigen the gene's glycosyltransferase builds is the rosetting receptor; non-O groups form larger rosettes, O is protective |
+| 16 blood schizonticides | 3, erythrocytic schizont rupture and malaria paroxysm | lowers | each kills the asexual intraerythrocytic (blood-stage) parasite, so erythrocytic schizogony and the febrile paroxysm fall |
+| primaquine, tafenoquine | 10, hypnozoite persistence and vivax relapse | lowers | 8-aminoquinolines kill the dormant liver-stage hypnozoite (radical cure), preventing P. vivax/ovale relapse |
+
+**Search (2026-12-17), Europe PMC 503 all run, so every search and fetch went through the PubMed fallback (G3.19).**
+Opus 5.5 queries and extraction, Haiku 5.5 checker (`claude` CLI), 12 papers a link beyond seeds, `"need": 1` (small
+disease), then an Opus recheck of every quote (`check --checker-model opus` on `all-quotes.tsv`), then `review
+--recheck`. Cost: search $5.61, recheck $2.79. 52 sound quotes.
+
+- **ABO (gene), kept:** "Rosetting iRBCs show a 'preference' for uninfected A or B RBCs, and form larger, more stable
+  rosettes than with O RBCs ... The protection against severe malaria associated with blood group O" (37708213, 2023
+  review). One sound paper (the bar for a small disease).
+- **Joined treatments (13):** amodiaquine, chloroquine, halofantrine, lumefantrine, mefloquine (4-aminoquinolines /
+  aryl-amino-alcohols, haem/hemozoin), artemisinin, artemether, artenimol, artesunate (endoperoxides), atovaquone
+  (cytochrome bc1), doxycycline (apicoplast), and primaquine, tafenoquine (8-aminoquinolines, hypnozoites). Examples:
+  "Artemisinin derivatives ... are effective at killing all asexual blood stages of P. falciparum" (31210357);
+  "Doxycycline is a slow-acting blood schizontocidal agent" (26555664); "Complete inhibition of trophozoite and
+  schizont maturation occurred in the wells containing 400 ng/ml of artesunate" (24663013); "Tafenoquine is an
+  alternative anti-relapse treatment for vivax malaria" (33306921).
+- **Not reached (5 treatments):** hydroxychloroquine (no quote found — it is not a first-line antimalarial in modern
+  use), quinine (the two quotes were about haem morphology and sequestration catalysis, not killing the blood-stage
+  parasite), proguanil (quotes named only its metabolite cycloguanil's DHFR action, not proguanil killing the
+  parasite), pyrimethamine (one quote, an anticancer/antibacterial DHFR aside), artemotil (one quote, not sound). These
+  are search misses under PubMed's relevance order, not modelling gaps; a rerun once Europe PMC is back may find
+  parasite-killing quotes for quinine, proguanil and pyrimethamine.
+- **Cautions.** No person has checked the marks. Many kept quotes are from reviews. PubMed's relevance order is not
+  Europe PMC's most-cited order, so a rerun once Europe PMC is back may read other papers (to prefer Europe PMC again,
+  delete the cache records whose `source` is `pubmed`).
+
+Rerun (cached, so free except new NCBI fetches), then the review and render:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/malaria_join_links.json \
+        --out data/evidence/malaria/joins --lean BioLean/Lib/Diseases/Malaria/JoinStatements.lean \
+        --searcher-model opus --checker-model haiku --rejected data/evidence/malaria/joins/rejected.tsv \
+        --max-papers 12 --link-workers 3
+    cp data/evidence/malaria/joins/marks.tsv data/evidence/malaria/joins/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/malaria_join_links.json \
+        --quotes data/evidence/malaria/joins/all-quotes.tsv --out data/evidence/malaria/joins-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/malaria_join_links.json \
+        --out data/evidence/malaria/joins --recheck data/evidence/malaria/joins-opus \
+        --rejected data/evidence/malaria/joins/rejected.tsv --lean BioLean/Lib/Diseases/Malaria/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/malaria_join_links.json \
+        BioLean/Lib/Diseases/Malaria/JoinStatements.lean BioLean/Lib/Diseases/Malaria/Joins.lean
+
 ## G3.17b: coronary artery disease, the 36 curated GO-placed genes searched
 
 **Genes 1 of 36 at the 2-paper bar (SH2B3).** Open Europe PMC/PubMed search (not Reactome-seeded, per G3.17v/PR 218),
