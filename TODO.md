@@ -48,6 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G3.21a-d-g Alzheimer's one-paper-short links (Opus, coordinator 2026-12-17 22:30 UTC)
 - G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
 - G3.21a-l colorectal symptoms off obstruction/anaemia (Opus, coordinator 2026-12-17 22:00 UTC)
 - G3.21a-g anti-EGFR on colorectal PI3K/Akt step 11 (Opus, coordinator 2026-12-17 22:00 UTC)
