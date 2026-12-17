@@ -339,7 +339,7 @@ processes	GO:0016068	type I hypersensitivity	2	1
 processes	GO:0016445	somatic diversification of immunoglobulins	2	1	
 processes	GO:0016446	somatic hypermutation of immunoglobulin genes	5	5	cells:cl cells:quote reactome:pathway
 processes	GO:0016447	somatic recombination of immunoglobulin gene segments	0	0	
-processes	GO:0019724	B cell mediated immunity	2	2	cells:logdef
+processes	GO:0019724	B cell mediated immunity	2	2	cells:logdef cells:quote
 processes	GO:0019730	antimicrobial humoral response	5	5	reactome:pathway
 processes	GO:0019731	antibacterial humoral response	44	21	
 processes	GO:0019732	antifungal humoral response	12	9	
