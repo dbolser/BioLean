@@ -6,5 +6,9 @@ One derivation per stated link to a symptom and per first stated step (root) tha
 namespace BioLean.Diseases.ColorectalCancer
 open Derivation
 
+def chain_st_liverTropismAndHepaticColonization_jaundice := lit st_liverTropismAndHepaticColonization_jaundice
+def chain_st_adenomaCarcinomaSequence_hematochezia := viaPhenotype (lit st_gucy2cTumorSuppressiveAxisSilencing_adenomaCarcinomaSequence) (lit st_adenomaCarcinomaSequence_hematochezia)
+def chain_st_adenomaCarcinomaSequence_anemia := viaPhenotype (lit st_gucy2cTumorSuppressiveAxisSilencing_adenomaCarcinomaSequence) (lit st_adenomaCarcinomaSequence_anemia)
+def chain_st_adenomaCarcinomaSequence_weightLoss := viaPhenotype (lit st_gucy2cTumorSuppressiveAxisSilencing_adenomaCarcinomaSequence) (lit st_adenomaCarcinomaSequence_weightLoss)
 
 end BioLean.Diseases.ColorectalCancer
