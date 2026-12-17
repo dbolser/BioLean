@@ -48,6 +48,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - **G3.12r-a CF** (cystic fibrosis only: CFTR and 11 treatments joined and searched): Opus 5.5, branch
   `t3/cystic-fibrosis-genes-treatments`, 2026-12-17. Malaria is another agent's.
+- **G3.15aa Rett syndrome: gene and treatment joins** (MECP2 by hand on step 2, trofinetide): Opus 5.5, branch
+  `t3/rett-gene-treatment-joins`, 2026-12-17.
 
 ## Ready
 
@@ -133,14 +135,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   microcephaly chain. Try hand seeds (G3.12n's `HAND_SEEDS`) and Europe PMC's most-cited order once it is back. Also
   have a person reread 4 weak joins: constipation (opiates' enteric excitability, 21181441), gait (a Parkinson's review,
   42349894), and the hedged seizure and sleep quotes (`docs/g3-joins.md`, "G3.15b: Rett syndrome").
-- **G3.15aa Rett syndrome: gene and treatment joins** (small; from G3.15b Rett). MECP2 has no curated-GO placement
-  (every step its GO terms reach is local), so place it by hand on step 2, "Loss of MeCP2 Epigenetic Regulation", as
-  FXN in G3.15e: a `gene_link_steps.tsv` row (`rett_syndrome`, step 2, reads `dysfunction`), claim `.effect g_mecp2
-  .neg (.phenotype s_lossOfMeCP2EpigeneticRegulation)`; not step 1 (the variants are the gene's own change).
-  Trofinetide (CHEMBL197084, FDA 2023) is not in the skeleton: add it to `JoinEntities.lean` and weigh its step
-  (an IGF-1 tripeptide analogue; reported to restore synapse and spine density in Mecp2 mice, so step 6). Route and
-  commands: `docs/g3-joins.md`, "G3.15i" and "G3.17m" (`gene_steps.py links rett_syndrome`). Rett's search is done
-  (PR 219), so its gene and drug lift the lowest share from 0 to 17.4 percent (symptoms then set it).
 - **G3.15y Achondroplasia: the 10 modelled symptoms still short** (small; from G3.15n). Lowest share 28.6 percent
   (symptoms 18 of 63). Parietal bossing, lumbar hyperlordosis, cervical spinal canal stenosis, limited elbow
   extension, thoracic hypoplasia, short middle and proximal phalanges, floppy infant: Opus read 24 papers more on each
