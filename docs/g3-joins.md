@@ -6067,6 +6067,24 @@ dedupes by PMID. The off-tissue reliance of the marginal 2-paper joins (BMP2 myo
 lymphocyte/glioma) is a separate quality concern already queued as the full-text rerun G3.17e-a, not one of these two
 bugs.
 
+**BMP2's second paper challenged (PR 229 Codex P2), kept, 2026-12-17.** A reviewer argued PMID 15110716 is unsound for
+this link: it describes embryonic endocardial cells forming cardiac-cushion mesenchyme and invading a collagen gel (a
+developmental endothelial-to-mesenchymal transition), not the colorectal model's cancer-cell dissemination, and if
+dropped BMP2 falls to 1 supporting + 1 refuting and fails the bar (4 of 55). Decided on the project's rule for
+off-tissue papers (the three-part soundness test in `link_evidence.py`, which gates on mechanism and direction, not
+tissue or disease; off-tissue cell and animal quotes count, as ERBB2's mammary and PIK3CA's lymphocyte/glioma joins
+do). The kept quote names BMP-2 and the step: adding BMP-2 drove a marker-switch EMT (endothelial PECAM-1 lost,
+mesenchymal SM alpha-actin gained) *with invasion into collagen gels*, a gain-of-function in the stated direction. The
+step is GO:0001837 (epithelial to mesenchymal transition); cardiac-cushion EndMT is its GO is-a child
+(GO:0003198, EMT involved in endocardial cushion formation), so the phenotype is a subtype of the link's step, not a
+neighbouring one — unlike this paper's *other* quote (cushion-cell *formation*), which was turned down for naming only
+cell formation, not EMT or invasion. So 15110716 legitimately states the EMT-invasion mechanism and stays; **BMP2
+keeps its two supporting papers, colorectal stays 5 of 55.** Honest caveat (unchanged): BMP2's join is genuinely
+contested *within colorectal cancer* — its one in-CRC support (19639199, CT26, BMP2 siRNA prevents invasion) is opposed
+by one in-CRC sound refute (40288441, HCT116/HT29/CT26, BMP2 overexpression reverses invasion), so the directional
+claim is tie-broken by the off-tissue cardiac paper. That off-tissue reliance is the quality concern already queued for
+the full-text rerun G3.17e-a, not a soundness failure under the rule.
+
     uv run python scripts/diseases/gene_steps.py links colorectal_cancer   # writes links file + JoinEntities.lean
     D=data/evidence/colorectal_cancer/joins
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/colorectal_cancer_join_links.json \
