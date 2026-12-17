@@ -6013,6 +6013,91 @@ No person has checked the marks.
     uv run python scripts/diseases/render_joins.py data/evidence/coronary_artery_disease_join_links.json \
         BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean BioLean/Lib/Diseases/CoronaryArteryDisease/Joins.lean
 
+## G3.17e: colorectal cancer, the 22 curated GO-placed genes searched
+
+**Genes 5 of 22 at the 2-paper bar (BMP2, ERBB2, FBXO11, PIK3CA, SH2B3), so genes 0 -> 5 of 55.** Open Europe
+PMC/PubMed search (not Reactome-seeded, per G3.17v/PR 218), Haiku searcher and checker at 12 papers a link, then an
+Opus recheck of every Haiku-sound quote. PR for G3.17e. Colorectal's model had no joins before this (symptoms, steps
+and treatments all 0), so the lowest share stays 0; the gene checklist goes 0 -> 5 of 55.
+
+**Sign curation (read every basis, G3.17l).** Step rows for the two phenotype steps whose Lean entity is not a GO term:
+step 4 (WNT and RAS Pathway Cooperation, via GO:0016055 Wnt and GO:0000165 MAPK) and step 6 (EMT-Linked Invasive
+Dissemination, via GO:0001837 EMT) both read as *normal* (active pathway raises the step), so APC and DUSP10 (negative
+regulation) lower step 4, the rest raise. Steps 8 (angiogenesis), 9 and 11 (PI3K/AKT) are GO-term entities, so the GO
+sign carries. Three decision rows: AMER1 lowers (WTX destruction-complex tumour suppressor; GO annotates both
+directions of canonical Wnt), CTNNB1 moved to step 4 (beta-catenin is the central WNT effector; GO's step-8
+angiogenesis placement is secondary and mixed in sign), SMAD4 lowers (a colorectal tumour suppressor whose loss drives
+invasion, though GO reads it as taking part in TGF-beta-induced EMT).
+
+**Caveat: PubMed abstracts only.** Europe PMC answered 503 for the whole run, so the search fell back to NCBI
+E-utilities and read abstracts with no full-text paragraphs. Yield is a floor; the cached rerun on Europe PMC full
+text is the next step (delete the `source: pubmed` cache records and rerun). Two concurrent gene searches (this one and
+Alzheimer's G3.17d) exhausted the unauthenticated NCBI 3-req/s limit twice (429s); the run finished at
+`--link-workers 1`, resuming the cached links.
+
+**Result.** 298 papers read, 19 sound supporting + 5 sound refuting quotes after the Opus recheck.
+
+| | genes |
+|---|---|
+| **Joined, 2+ supporting papers (5):** | FBXO11 (lowers EMT invasion: FBXO11 degrades Snail/ZEB1, 3 papers), SH2B3 (lowers PI3K/AKT: LNK binds SHP2 and represses PI3K-AKT, 3 papers, 1 off-tissue refute), BMP2 (raises EMT-linked invasion, 2 papers, 1 refute), ERBB2 (raises PI3K/AKT, 2), PIK3CA (raises PI3K/AKT: activating His1047Arg, 2) |
+| **One supporting paper (short of the bar):** | APC (lowers WNT/RAS cooperation), FGFR3 (raises PI3K/AKT), TGFBR2 (raises angiogenesis) |
+| **Sound refutation, GO/decision sign opposite to the disease-level evidence:** | SMAD4 (1 CRC-supporting lowers vs 2 off-tissue TGF-beta-EMT papers where SMAD4 knockdown reduces invasion), BMP4 (BMP4 inhibits tumour angiogenesis via TSP1 in CRC, so it lowers, not raises) |
+| **No sound quote (the rest):** | AMER1, AXIN2, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, NRAS, PTGER4, SMAD7 |
+
+**Reactome seeds add nothing an open search does not find (G3.17v confirmed).** For the gene-defines-step cases the
+Reactome PMIDs (`reactome_gene_seeds.tsv`) were dropped into the query: PIK3CA (PI3K is step 11) and CTNNB1
+(beta-catenin is step 4). NRAS also defines the RAS branch of step 4, but its 150 Reactome reaction PMIDs are the
+generic RAS-cycle biochemistry G3.17v flagged, so they were not dropped in. PIK3CA joined on search papers, not its
+seeds (`seed_papers_with_sound_support` 0); CTNNB1 read 37 papers (seeds + search) and found no sound quote.
+
+SMAD4 and BMP4 are worth a reread (as CAD's CDH13/FTO/SCARB1): the GO or decision sign runs opposite to the
+whole-disease direction the papers report. Like CAD (G3.17b), these large-disease gene joins are not yet wired into
+g3.py's `lean_models.json` registry, so the G3 headline measure does not count them yet. No person has checked the
+marks.
+
+**Audit against PR 228's two counting bugs (G3.22), 2026-12-17.** PR 228 (Alzheimer's, same pipeline) over-counted two
+genes: GRN joined on a bioRxiv preprint PMID plus its published-article PMID (one paper counted twice), and CD33 joined
+on one supporting + one refuting sound quote counted as two supports. All 5 of colorectal's joined genes were checked
+against both classes. **None fails; the count stands at 5.** The qualifying supporting PMIDs are all distinct papers
+with distinct PMCIDs, none a preprint/published pair (BMP2 15110716 + 19639199; ERBB2 23200669 + 34663410; PIK3CA
+23275335 + 33318517; FBXO11 25827072 + 39309441 + 39409891; SH2B3 22028877 + 27430239 + 35589677). Every counted quote
+is genuinely `mark=supports` on reread; the refuting quotes (BMP2 40288441, SH2B3 24704825) sit in `sound_refutes` and
+are excluded from `papers_with_sound_support`, which the counting code (`link_evidence.py` `sound_pmids(..., "supports")`)
+dedupes by PMID. The off-tissue reliance of the marginal 2-paper joins (BMP2 myocardial, ERBB2 mammary, PIK3CA
+lymphocyte/glioma) is a separate quality concern already queued as the full-text rerun G3.17e-a, not one of these two
+bugs.
+
+**BMP2's second paper challenged (PR 229 Codex P2), kept, 2026-12-17.** A reviewer argued PMID 15110716 is unsound for
+this link: it describes embryonic endocardial cells forming cardiac-cushion mesenchyme and invading a collagen gel (a
+developmental endothelial-to-mesenchymal transition), not the colorectal model's cancer-cell dissemination, and if
+dropped BMP2 falls to 1 supporting + 1 refuting and fails the bar (4 of 55). Decided on the project's rule for
+off-tissue papers (the three-part soundness test in `link_evidence.py`, which gates on mechanism and direction, not
+tissue or disease; off-tissue cell and animal quotes count, as ERBB2's mammary and PIK3CA's lymphocyte/glioma joins
+do). The kept quote names BMP-2 and the step: adding BMP-2 drove a marker-switch EMT (endothelial PECAM-1 lost,
+mesenchymal SM alpha-actin gained) *with invasion into collagen gels*, a gain-of-function in the stated direction. The
+step is GO:0001837 (epithelial to mesenchymal transition); cardiac-cushion EndMT is its GO is-a child
+(GO:0003198, EMT involved in endocardial cushion formation), so the phenotype is a subtype of the link's step, not a
+neighbouring one — unlike this paper's *other* quote (cushion-cell *formation*), which was turned down for naming only
+cell formation, not EMT or invasion. So 15110716 legitimately states the EMT-invasion mechanism and stays; **BMP2
+keeps its two supporting papers, colorectal stays 5 of 55.** Honest caveat (unchanged): BMP2's join is genuinely
+contested *within colorectal cancer* — its one in-CRC support (19639199, CT26, BMP2 siRNA prevents invasion) is opposed
+by one in-CRC sound refute (40288441, HCT116/HT29/CT26, BMP2 overexpression reverses invasion), so the directional
+claim is tie-broken by the off-tissue cardiac paper. That off-tissue reliance is the quality concern already queued for
+the full-text rerun G3.17e-a, not a soundness failure under the rule.
+
+    uv run python scripts/diseases/gene_steps.py links colorectal_cancer   # writes links file + JoinEntities.lean
+    D=data/evidence/colorectal_cancer/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/colorectal_cancer_join_links.json \
+        --out $D --searcher-model haiku --checker-model haiku --max-papers 12 --link-workers 1 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    awk -F'\t' 'NR==1{for(i=1;i<=NF;i++) if($i=="sound") c=i; print; next} $c=="yes"' $D/marks.tsv > ${D}-opus/haiku-sound.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/colorectal_cancer_join_links.json \
+        --quotes ${D}-opus/haiku-sound.tsv --out ${D}-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/colorectal_cancer_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 ## G3.20: does the ChEMBL target route pick the step a person picked?
 
 **Step out before more hand joins (rule 4).** Each disease's treatments are joined to a step by a person reading the

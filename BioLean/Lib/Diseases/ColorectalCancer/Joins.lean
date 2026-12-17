@@ -1,0 +1,32 @@
+import BioLean.Lib.Diseases.ColorectalCancer.JoinStatements
+
+/-! Rendered by `scripts/diseases/render_joins.py` from `data/evidence/colorectal_cancer_join_links.json`. Do not edit by hand.
+One derivation per checklist gene, treatment or symptom whose link has a statement (tasks G3.8, G3.13). -/
+
+namespace BioLean.Diseases.ColorectalCancer
+open Derivation
+
+-- gene_AMER1_wntAndRASPathwayCooperation: no statement, no join.
+def join_gene_APC_wntAndRASPathwayCooperation : Derivation (.effect g_apc .neg (.phenotype s_wntAndRASPathwayCooperation)) := lit gene_APC_wntAndRASPathwayCooperation
+-- gene_AXIN2_emtLinkedInvasiveDissemination: no statement, no join.
+def join_gene_BMP2_emtLinkedInvasiveDissemination : Derivation (.effect g_bmp2 .pos (.phenotype s_emtLinkedInvasiveDissemination)) := lit gene_BMP2_emtLinkedInvasiveDissemination
+def join_gene_BMP4_angiogenicRemodeling : Derivation (.effect g_bmp4 .pos (.process s_angiogenicRemodeling)) := lit gene_BMP4_angiogenicRemodeling
+-- gene_BRAF_wntAndRASPathwayCooperation: no statement, no join.
+-- gene_BRCA1_angiogenicRemodeling: no statement, no join.
+-- gene_CTNNB1_wntAndRASPathwayCooperation: no statement, no join.
+-- gene_DUSP10_wntAndRASPathwayCooperation: no statement, no join.
+-- gene_EP300_wntAndRASPathwayCooperation: no statement, no join.
+def join_gene_ERBB2_pi3kAktMTORActivationUnderChemotherapeuticStress : Derivation (.effect g_erbb2 .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)) := lit gene_ERBB2_pi3kAktMTORActivationUnderChemotherapeuticStress
+def join_gene_FBXO11_emtLinkedInvasiveDissemination : Derivation (.effect g_fbxo11 .neg (.phenotype s_emtLinkedInvasiveDissemination)) := lit gene_FBXO11_emtLinkedInvasiveDissemination
+-- gene_FGFR2_angiogenicRemodeling: no statement, no join.
+def join_gene_FGFR3_pi3kAktMTORActivationUnderChemotherapeuticStress : Derivation (.effect g_fgfr3 .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)) := lit gene_FGFR3_pi3kAktMTORActivationUnderChemotherapeuticStress
+-- gene_FLCN_pi3kAktMTORActivationUnderChemotherapeuticStress: no statement, no join.
+-- gene_NRAS_wntAndRASPathwayCooperation: no statement, no join.
+def join_gene_PIK3CA_pi3kAktMTORActivationUnderChemotherapeuticStress : Derivation (.effect g_pik3ca .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)) := lit gene_PIK3CA_pi3kAktMTORActivationUnderChemotherapeuticStress
+-- gene_PTGER4_wntAndRASPathwayCooperation: no statement, no join.
+def join_gene_SH2B3_pi3kAktMTORActivationUnderChemotherapeuticStress : Derivation (.effect g_sh2b3 .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)) := lit gene_SH2B3_pi3kAktMTORActivationUnderChemotherapeuticStress
+def join_gene_SMAD4_emtLinkedInvasiveDissemination : Derivation (.effect g_smad4 .neg (.phenotype s_emtLinkedInvasiveDissemination)) := lit gene_SMAD4_emtLinkedInvasiveDissemination
+-- gene_SMAD7_seedAndSoilMicroenvironmentSupport: no statement, no join.
+def join_gene_TGFBR2_angiogenicRemodeling : Derivation (.effect g_tgfbr2 .pos (.process s_angiogenicRemodeling)) := lit gene_TGFBR2_angiogenicRemodeling
+
+end BioLean.Diseases.ColorectalCancer
