@@ -46,14 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.23 Step out: import sentence-level gene-disease co-mentions instead of searching gene by gene** (small, try
-  first; coordinator step-out, 2026-12-17). The G3.17 gene searches (Alzheimer's 28, colorectal 22, type 2 diabetes 14,
-  MS 9, T1D 5) each query papers one gene at a time. Europe PMC's Annotations API (text-mined gene and disease
-  mentions with the sentence) and JensenLab DISEASES (text-mining scores with PMIDs) could hand each search its seed
-  sentences in one bulk pull. Sample 10 genes already judged by hand (Parkinson's, RA): how many sound quotes would the
-  import have found? Adopt only if it finds at least half. Europe PMC may still be 503; DISEASES is a flat download.
-  **Claimed:** Fable 5.2, branch `t3/g3-23-gene-disease-sentence-import`, 2026-12-17.
-
 ## Ready
 
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
@@ -1163,6 +1155,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-17 doc-only, straight to main (G3.23, Fable 5.2): **text-mined gene-disease sentences cannot seed the gene
+  searches; not adopted (bar was half).** Europe PMC's Annotations API found 0 of 35 kept quotes for the 10 sampled
+  genes and 1 of 337 for all Parkinson's and RA genes: its gene-disease sentences stop at 2024 (74 percent of kept
+  quotes are from 2025 or later) and only 24 of 337 kept quotes name the disease at all (a join quote names gene and
+  step). JensenLab DISEASES has no sentences; its paper lists hold 16 of 35 (132 of 337) kept papers among a median
+  of about 850 unranked papers a gene. No next step: the per-gene search stays. `docs/g3-joins.md`, "G3.23".
 - 2026-12-17 pull request 230 (G3.22, Opus 5.5): **the join bar counts each supporting paper once; no merged count
   moves.** A preprint and its article are one paper (`data/evidence/paper_versions.tsv`, from PubMed's `UpdateIn`
   links); tests pin PR 228's GRN and CD33 cases. Audit: Parkinson's 27, RA 41, T2D 14, asthma 10, CAD 1 genes hold;
