@@ -161,3 +161,27 @@ def test_a_placed_link_words_its_step_as_the_earlier_search_did(tmp_path, monkey
     assert wording == {"A and B": ("a or b in the kidney", note + " ")}
     got = sp.symptom_meaning("X disease", "A and B", ["Bone pain", "Ostealgia"], False, wording["A and B"])
     assert got.startswith(f"In X disease, a or b in the kidney leads to bone pain (or: Ostealgia). {note} The quote must")
+
+
+def test_a_branch_placement_stands_in_for_one_hand_entry_a_term(tmp_path, monkeypatch):
+    """G3.21a-d-c: one `HAND_BRANCH` row places every checklist term under an HPO root; a term's own `HAND` entry wins
+    (an empty one keeps it out), and a skeleton symptom no link reaches is placed on its own entity."""
+    hp, uberon = obos(tmp_path)
+    kept = {"HP:1": ("Pain", []), "HP:3": ("Limb pain", []), "HP:5": ("Nephropathy", [])}
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: kept)
+    monkeypatch.setattr(sp, "HAND", {"x": {}})
+    monkeypatch.setattr(sp, "HAND_BRANCH", {"x": [("HP:1", "Renal Storage", "ignored for pain: is_a places it"),
+                                                  ("HP:4", "Bone Infarction", "ignored: anatomy places it")]})
+    sk = skeleton()
+    sk.symptoms.append(Node("p_limbAche", "Limb ache", "phenotype", "HP:3", "", "symptom"))  # named, but no link
+    rows = sp.placements(sk, "x", hp, uberon)
+    assert {r["hpo_id"] for r in rows} == {"HP:1", "HP:3", "HP:5"}
+    data, lean = sp.placed_links(sk, "x", rows, hp, {}, {}, {})
+    by = {x["item_id"]: x for x in data["links"]}
+    assert by["HP:1"]["agent"] == "Bone Infarction" and by["HP:5"]["agent"] == "Renal Storage"  # the imports' steps
+    limb = by["HP:3"]
+    assert limb["agent"] == "Renal Storage" and limb["placed_by"].startswith("hand, HPO branch HP:1 Pain (G3.21a-d-c)")
+    assert limb["lean"]["claim"].endswith("(.phenotype p_limbAche)") and "p_limbAche" not in lean and "p_pain" in lean
+    monkeypatch.setattr(sp, "HAND", {"x": {"HP:3": []}})
+    data, _ = sp.placed_links(sk, "x", rows, hp, {}, {}, {})
+    assert "HP:3" not in {x["item_id"] for x in data["links"]}

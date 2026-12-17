@@ -1,5 +1,5 @@
 {
- "_about": "29 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
+ "_about": "61 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
  "context": "Alzheimer disease",
  "lean": {
   "imports": [
@@ -9,6 +9,177 @@
   "namespace": "BioLean.Diseases.Alzheimers"
  },
  "links": [
+  {
+   "id": "neurofibrillaryTangleFormation__agitation",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Agitation",
+   "checklist": "symptoms",
+   "item_id": "HP:0000713",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): tangle burden in frontal, cingulate and limbic cortex tracks agitation, apathy and psychosis",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to agitation (or: Psychomotor agitation). \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name agitation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34116706",
+     "40537787",
+     "38561809",
+     "34566627",
+     "19742193",
+     "32423764"
+    ]
+   },
+   "seed_pmids": [
+    "34116706",
+    "40537787",
+    "38561809",
+    "34566627",
+    "19742193",
+    "32423764"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_agitation",
+    "text": "neurofibrillary tangle formation raises agitation",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_agitation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__agitation",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Agitation",
+   "checklist": "symptoms",
+   "item_id": "HP:0000713",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): loss of frontal and limbic cortical neurons gives the behavioural and psychiatric signs",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to agitation (or: Psychomotor agitation). \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name agitation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34116706",
+     "40537787",
+     "38561809",
+     "34566627",
+     "19742193",
+     "32423764"
+    ]
+   },
+   "seed_pmids": [
+    "34116706",
+    "40537787",
+    "38561809",
+    "34566627",
+    "19742193",
+    "32423764"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_agitation",
+    "text": "cortical and entorhinal neuronal loss raises agitation",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_agitation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__agitation",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Agitation",
+   "checklist": "symptoms",
+   "item_id": "HP:0000713",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): the cholinergic deficit gives neuropsychiatric signs, which cholinesterase inhibitors ease",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to agitation (or: Psychomotor agitation). \"Basal Forebrain Cholinergic Neuron Degeneration\" is one DisMech step: a quote names it if it names degeneration or loss of basal forebrain (nucleus basalis of Meynert) cholinergic neurons, or the loss of cholinergic innervation it is (cholinergic denervation or deficit). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name agitation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34116706",
+     "40537787",
+     "38561809",
+     "34566627",
+     "19742193",
+     "32423764"
+    ]
+   },
+   "seed_pmids": [
+    "34116706",
+    "40537787",
+    "38561809",
+    "34566627",
+    "19742193",
+    "32423764"
+   ],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_agitation",
+    "text": "synaptic transmission, cholinergic lowers agitation",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_agitation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__agitationAndAggression",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Aggressive behavior",
+   "checklist": "symptoms",
+   "item_id": "HP:0000718",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): tangle burden in frontal, cingulate and limbic cortex tracks agitation, apathy and psychosis",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to aggressive behavior (or: aggression). \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name aggressive behavior itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30104866",
+    "12925374"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_agitationAndAggression",
+    "text": "neurofibrillary tangle formation raises aggressive behavior",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_agitationAndAggression)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__agitationAndAggression",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Aggressive behavior",
+   "checklist": "symptoms",
+   "item_id": "HP:0000718",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): loss of frontal and limbic cortical neurons gives the behavioural and psychiatric signs",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to aggressive behavior (or: aggression). \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name aggressive behavior itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30104866",
+    "12925374"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_agitationAndAggression",
+    "text": "cortical and entorhinal neuronal loss raises aggressive behavior",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_agitationAndAggression)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__agitationAndAggression",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Aggressive behavior",
+   "checklist": "symptoms",
+   "item_id": "HP:0000718",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): the cholinergic deficit gives neuropsychiatric signs, which cholinesterase inhibitors ease",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to aggressive behavior (or: aggression). \"Basal Forebrain Cholinergic Neuron Degeneration\" is one DisMech step: a quote names it if it names degeneration or loss of basal forebrain (nucleus basalis of Meynert) cholinergic neurons, or the loss of cholinergic innervation it is (cholinergic denervation or deficit). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name aggressive behavior itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30104866",
+    "12925374"
+   ],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_agitationAndAggression",
+    "text": "synaptic transmission, cholinergic lowers aggressive behavior",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_agitationAndAggression)"
+   },
+   "need": 2
+  },
   {
    "id": "corticalAndEntorhinalNeuronalLoss__dementia",
    "agent": "Cortical and Entorhinal Neuronal Loss",
@@ -80,6 +251,480 @@
     "name": "st_synapticDysfunction_dementia",
     "text": "synaptic dysfunction raises dementia",
     "claim": ".effect s_synapticDysfunction .pos (.phenotype p_dementia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__disinhibition",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Disinhibition",
+   "checklist": "symptoms",
+   "item_id": "HP:0000734",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): tangle burden in frontal, cingulate and limbic cortex tracks agitation, apathy and psychosis",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to disinhibition (or: Impulse control disorders, Lack of self-control). \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name disinhibition itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34566627",
+     "37258678",
+     "38791587"
+    ]
+   },
+   "seed_pmids": [
+    "34566627",
+    "37258678",
+    "38791587"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_disinhibition",
+    "text": "neurofibrillary tangle formation raises disinhibition",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_disinhibition)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__disinhibition",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Disinhibition",
+   "checklist": "symptoms",
+   "item_id": "HP:0000734",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): loss of frontal and limbic cortical neurons gives the behavioural and psychiatric signs",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to disinhibition (or: Impulse control disorders, Lack of self-control). \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name disinhibition itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34566627",
+     "37258678",
+     "38791587"
+    ]
+   },
+   "seed_pmids": [
+    "34566627",
+    "37258678",
+    "38791587"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_disinhibition",
+    "text": "cortical and entorhinal neuronal loss raises disinhibition",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_disinhibition)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__disinhibition",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Disinhibition",
+   "checklist": "symptoms",
+   "item_id": "HP:0000734",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): the cholinergic deficit gives neuropsychiatric signs, which cholinesterase inhibitors ease",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to disinhibition (or: Impulse control disorders, Lack of self-control). \"Basal Forebrain Cholinergic Neuron Degeneration\" is one DisMech step: a quote names it if it names degeneration or loss of basal forebrain (nucleus basalis of Meynert) cholinergic neurons, or the loss of cholinergic innervation it is (cholinergic denervation or deficit). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name disinhibition itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34566627",
+     "37258678",
+     "38791587"
+    ]
+   },
+   "seed_pmids": [
+    "34566627",
+    "37258678",
+    "38791587"
+   ],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_disinhibition",
+    "text": "synaptic transmission, cholinergic lowers disinhibition",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_disinhibition)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__hallucinations",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Hallucinations",
+   "checklist": "symptoms",
+   "item_id": "HP:0000738",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): tangle burden in frontal, cingulate and limbic cortex tracks agitation, apathy and psychosis",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to hallucinations. \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hallucinations itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38561809",
+     "34566627",
+     "41156633",
+     "32329686",
+     "37235660",
+     "42742642"
+    ]
+   },
+   "seed_pmids": [
+    "38561809",
+    "34566627",
+    "41156633",
+    "32329686",
+    "37235660",
+    "42742642"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_hallucinations",
+    "text": "neurofibrillary tangle formation raises hallucinations",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_hallucinations)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__hallucinations",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Hallucinations",
+   "checklist": "symptoms",
+   "item_id": "HP:0000738",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): loss of frontal and limbic cortical neurons gives the behavioural and psychiatric signs",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to hallucinations. \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hallucinations itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38561809",
+     "34566627",
+     "41156633",
+     "32329686",
+     "37235660",
+     "42742642"
+    ]
+   },
+   "seed_pmids": [
+    "38561809",
+    "34566627",
+    "41156633",
+    "32329686",
+    "37235660",
+    "42742642"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_hallucinations",
+    "text": "cortical and entorhinal neuronal loss raises hallucinations",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_hallucinations)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__hallucinations",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Hallucinations",
+   "checklist": "symptoms",
+   "item_id": "HP:0000738",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): the cholinergic deficit gives neuropsychiatric signs, which cholinesterase inhibitors ease",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to hallucinations. \"Basal Forebrain Cholinergic Neuron Degeneration\" is one DisMech step: a quote names it if it names degeneration or loss of basal forebrain (nucleus basalis of Meynert) cholinergic neurons, or the loss of cholinergic innervation it is (cholinergic denervation or deficit). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hallucinations itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38561809",
+     "34566627",
+     "41156633",
+     "32329686",
+     "37235660",
+     "42742642"
+    ]
+   },
+   "seed_pmids": [
+    "38561809",
+    "34566627",
+    "41156633",
+    "32329686",
+    "37235660",
+    "42742642"
+   ],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_hallucinations",
+    "text": "synaptic transmission, cholinergic lowers hallucinations",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_hallucinations)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__apathy",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Apathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000741",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): tangle burden in frontal, cingulate and limbic cortex tracks agitation, apathy and psychosis",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to apathy (or: Lack of feeling, emotion, interest, motivation, initiation, State of indifference). \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name apathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43099619",
+     "34566627",
+     "39747869",
+     "39766362"
+    ]
+   },
+   "seed_pmids": [
+    "30104866",
+    "43099619",
+    "34566627",
+    "39747869",
+    "39766362"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_apathy",
+    "text": "neurofibrillary tangle formation raises apathy",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_apathy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__apathy",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Apathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000741",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): loss of frontal and limbic cortical neurons gives the behavioural and psychiatric signs",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to apathy (or: Lack of feeling, emotion, interest, motivation, initiation, State of indifference). \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name apathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43099619",
+     "34566627",
+     "39747869",
+     "39766362"
+    ]
+   },
+   "seed_pmids": [
+    "30104866",
+    "43099619",
+    "34566627",
+    "39747869",
+    "39766362"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_apathy",
+    "text": "cortical and entorhinal neuronal loss raises apathy",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_apathy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__apathy",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Apathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000741",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): the cholinergic deficit gives neuropsychiatric signs, which cholinesterase inhibitors ease",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to apathy (or: Lack of feeling, emotion, interest, motivation, initiation, State of indifference). \"Basal Forebrain Cholinergic Neuron Degeneration\" is one DisMech step: a quote names it if it names degeneration or loss of basal forebrain (nucleus basalis of Meynert) cholinergic neurons, or the loss of cholinergic innervation it is (cholinergic denervation or deficit). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name apathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43099619",
+     "34566627",
+     "39747869",
+     "39766362"
+    ]
+   },
+   "seed_pmids": [
+    "30104866",
+    "43099619",
+    "34566627",
+    "39747869",
+    "39766362"
+   ],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_apathy",
+    "text": "synaptic transmission, cholinergic lowers apathy",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_apathy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__personalityChanges",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Personality changes",
+   "checklist": "symptoms",
+   "item_id": "HP:0000751",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): tangle burden in frontal, cingulate and limbic cortex tracks agitation, apathy and psychosis",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to personality changes. \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name personality changes itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38561809",
+     "37434208",
+     "39273625",
+     "30800052"
+    ]
+   },
+   "seed_pmids": [
+    "38561809",
+    "37434208",
+    "39273625",
+    "30800052"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_personalityChanges",
+    "text": "neurofibrillary tangle formation raises personality changes",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_personalityChanges)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__personalityChanges",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Personality changes",
+   "checklist": "symptoms",
+   "item_id": "HP:0000751",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): loss of frontal and limbic cortical neurons gives the behavioural and psychiatric signs",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to personality changes. \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name personality changes itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38561809",
+     "37434208",
+     "39273625",
+     "30800052"
+    ]
+   },
+   "seed_pmids": [
+    "38561809",
+    "37434208",
+    "39273625",
+    "30800052"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_personalityChanges",
+    "text": "cortical and entorhinal neuronal loss raises personality changes",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_personalityChanges)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__personalityChanges",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Personality changes",
+   "checklist": "symptoms",
+   "item_id": "HP:0000751",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): the cholinergic deficit gives neuropsychiatric signs, which cholinesterase inhibitors ease",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to personality changes. \"Basal Forebrain Cholinergic Neuron Degeneration\" is one DisMech step: a quote names it if it names degeneration or loss of basal forebrain (nucleus basalis of Meynert) cholinergic neurons, or the loss of cholinergic innervation it is (cholinergic denervation or deficit). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name personality changes itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38561809",
+     "37434208",
+     "39273625",
+     "30800052"
+    ]
+   },
+   "seed_pmids": [
+    "38561809",
+    "37434208",
+    "39273625",
+    "30800052"
+   ],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_personalityChanges",
+    "text": "synaptic transmission, cholinergic lowers personality changes",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_personalityChanges)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__confusion",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Confusion",
+   "checklist": "symptoms",
+   "item_id": "HP:0001289",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): tangle burden in frontal, cingulate and limbic cortex tracks agitation, apathy and psychosis",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to confusion. \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name confusion itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43099619",
+     "38561809",
+     "34566627",
+     "30605407",
+     "37734269",
+     "37204119"
+    ]
+   },
+   "seed_pmids": [
+    "12925374",
+    "43099619",
+    "38561809",
+    "34566627",
+    "30605407",
+    "37734269",
+    "37204119"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_confusion",
+    "text": "neurofibrillary tangle formation raises confusion",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_confusion)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__confusion",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Confusion",
+   "checklist": "symptoms",
+   "item_id": "HP:0001289",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): loss of frontal and limbic cortical neurons gives the behavioural and psychiatric signs",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to confusion. \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name confusion itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43099619",
+     "38561809",
+     "34566627",
+     "30605407",
+     "37734269",
+     "37204119"
+    ]
+   },
+   "seed_pmids": [
+    "12925374",
+    "43099619",
+    "38561809",
+    "34566627",
+    "30605407",
+    "37734269",
+    "37204119"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_confusion",
+    "text": "cortical and entorhinal neuronal loss raises confusion",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_confusion)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__confusion",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Confusion",
+   "checklist": "symptoms",
+   "item_id": "HP:0001289",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): the cholinergic deficit gives neuropsychiatric signs, which cholinesterase inhibitors ease",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to confusion. \"Basal Forebrain Cholinergic Neuron Degeneration\" is one DisMech step: a quote names it if it names degeneration or loss of basal forebrain (nucleus basalis of Meynert) cholinergic neurons, or the loss of cholinergic innervation it is (cholinergic denervation or deficit). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name confusion itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43099619",
+     "38561809",
+     "34566627",
+     "30605407",
+     "37734269",
+     "37204119"
+    ]
+   },
+   "seed_pmids": [
+    "12925374",
+    "43099619",
+    "38561809",
+    "34566627",
+    "30605407",
+    "37734269",
+    "37204119"
+   ],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_confusion",
+    "text": "synaptic transmission, cholinergic lowers confusion",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_confusion)"
    },
    "need": 2
   },
@@ -268,6 +913,64 @@
    "need": 2
   },
   {
+   "id": "neurofibrillaryTangleFormation__apraxia",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Apraxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002186",
+   "placed_by": "hand (G3.12m): tangle burden in parietal association cortex gives apraxia, as DisMech says for aphasia and agnosia",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to apraxia. \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name apraxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "17028557",
+     "31209121",
+     "37434208"
+    ]
+   },
+   "seed_pmids": [
+    "9007102",
+    "17028557",
+    "31209121",
+    "37434208"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_apraxia",
+    "text": "neurofibrillary tangle formation raises apraxia",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_apraxia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__apraxia",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Apraxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002186",
+   "placed_by": "hand (G3.12m): parietal cortical neuron loss gives apraxia",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to apraxia. \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name apraxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "17028557",
+     "31209121",
+     "37434208"
+    ]
+   },
+   "seed_pmids": [
+    "9007102",
+    "17028557",
+    "31209121",
+    "37434208"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_apraxia",
+    "text": "cortical and entorhinal neuronal loss raises apraxia",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_apraxia)"
+   },
+   "need": 2
+  },
+  {
    "id": "interneuronDysfunctionAndNetworkHypersynchrony__generalizedOnsetSeizure",
    "agent": "Interneuron Dysfunction and Network Hypersynchrony",
    "effect": "raises",
@@ -292,6 +995,90 @@
     "name": "st_interneuronDysfunctionAndNetworkHypersynchrony_generalizedOnsetSeizure",
     "text": "interneuron dysfunction and network hypersynchrony raises generalized-onset seizure",
     "claim": ".effect s_interneuronDysfunctionAndNetworkHypersynchrony .pos (.phenotype p_generalizedOnsetSeizure)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__languageImpairment",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Language impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0002463",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): tangle burden in frontal, cingulate and limbic cortex tracks agitation, apathy and psychosis",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to language impairment (or: Language disorder). \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name language impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31209121",
+     "39273625",
+     "33669097"
+    ]
+   },
+   "seed_pmids": [
+    "31209121",
+    "39273625",
+    "33669097"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_languageImpairment",
+    "text": "neurofibrillary tangle formation raises language impairment",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_languageImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__languageImpairment",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Language impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0002463",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): loss of frontal and limbic cortical neurons gives the behavioural and psychiatric signs",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to language impairment (or: Language disorder). \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name language impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31209121",
+     "39273625",
+     "33669097"
+    ]
+   },
+   "seed_pmids": [
+    "31209121",
+    "39273625",
+    "33669097"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_languageImpairment",
+    "text": "cortical and entorhinal neuronal loss raises language impairment",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_languageImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__languageImpairment",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Language impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0002463",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): the cholinergic deficit gives neuropsychiatric signs, which cholinesterase inhibitors ease",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to language impairment (or: Language disorder). \"Basal Forebrain Cholinergic Neuron Degeneration\" is one DisMech step: a quote names it if it names degeneration or loss of basal forebrain (nucleus basalis of Meynert) cholinergic neurons, or the loss of cholinergic innervation it is (cholinergic denervation or deficit). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name language impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31209121",
+     "39273625",
+     "33669097"
+    ]
+   },
+   "seed_pmids": [
+    "31209121",
+    "39273625",
+    "33669097"
+   ],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_languageImpairment",
+    "text": "synaptic transmission, cholinergic lowers language impairment",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_languageImpairment)"
    },
    "need": 2
   },
@@ -396,6 +1183,66 @@
    "need": 2
   },
   {
+   "id": "neurofibrillaryTangleFormation__sleepWakeCycleDisturbance",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Sleep-wake cycle disturbance",
+   "checklist": "symptoms",
+   "item_id": "HP:0006979",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): tangle burden in frontal, cingulate and limbic cortex tracks agitation, apathy and psychosis",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to sleep-wake cycle disturbance (or: Internal-clock disorders, Sleep phase disturbance, Sleep-wake cycle disorders, Sleep-wake mistiming). \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name sleep-wake cycle disturbance itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_sleepWakeCycleDisturbance",
+    "text": "neurofibrillary tangle formation raises sleep-wake cycle disturbance",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_sleepWakeCycleDisturbance)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__sleepWakeCycleDisturbance",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Sleep-wake cycle disturbance",
+   "checklist": "symptoms",
+   "item_id": "HP:0006979",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): loss of frontal and limbic cortical neurons gives the behavioural and psychiatric signs",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to sleep-wake cycle disturbance (or: Internal-clock disorders, Sleep phase disturbance, Sleep-wake cycle disorders, Sleep-wake mistiming). \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name sleep-wake cycle disturbance itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_sleepWakeCycleDisturbance",
+    "text": "cortical and entorhinal neuronal loss raises sleep-wake cycle disturbance",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_sleepWakeCycleDisturbance)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__sleepWakeCycleDisturbance",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Sleep-wake cycle disturbance",
+   "checklist": "symptoms",
+   "item_id": "HP:0006979",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): the cholinergic deficit gives neuropsychiatric signs, which cholinesterase inhibitors ease",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to sleep-wake cycle disturbance (or: Internal-clock disorders, Sleep phase disturbance, Sleep-wake cycle disorders, Sleep-wake mistiming). \"Basal Forebrain Cholinergic Neuron Degeneration\" is one DisMech step: a quote names it if it names degeneration or loss of basal forebrain (nucleus basalis of Meynert) cholinergic neurons, or the loss of cholinergic innervation it is (cholinergic denervation or deficit). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name sleep-wake cycle disturbance itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_sleepWakeCycleDisturbance",
+    "text": "synaptic transmission, cholinergic lowers sleep-wake cycle disturbance",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_sleepWakeCycleDisturbance)"
+   },
+   "need": 2
+  },
+  {
    "id": "corticalStructuralConnectivityDegeneration__temporalCorticalAtrophy",
    "agent": "Cortical Structural Connectivity Degeneration",
    "effect": "raises",
@@ -493,6 +1340,78 @@
     "name": "st_glymphaticClearanceFailure_cerebralAmyloidAngiopathy",
     "text": "glymphatic clearance failure raises cerebral amyloid angiopathy",
     "claim": ".effect s_glymphaticClearanceFailure .pos (.phenotype p_cerebralAmyloidAngiopathy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__abnormalSocialBehavior",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Abnormal social behavior",
+   "checklist": "symptoms",
+   "item_id": "HP:0012433",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): tangle burden in frontal, cingulate and limbic cortex tracks agitation, apathy and psychosis",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to abnormal social behavior (or: Abnormal social interactions). \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal social behavior itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "32329686"
+    ]
+   },
+   "seed_pmids": [
+    "32329686"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_abnormalSocialBehavior",
+    "text": "neurofibrillary tangle formation raises abnormal social behavior",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_abnormalSocialBehavior)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__abnormalSocialBehavior",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Abnormal social behavior",
+   "checklist": "symptoms",
+   "item_id": "HP:0012433",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): loss of frontal and limbic cortical neurons gives the behavioural and psychiatric signs",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to abnormal social behavior (or: Abnormal social interactions). \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal social behavior itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "32329686"
+    ]
+   },
+   "seed_pmids": [
+    "32329686"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_abnormalSocialBehavior",
+    "text": "cortical and entorhinal neuronal loss raises abnormal social behavior",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_abnormalSocialBehavior)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__abnormalSocialBehavior",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Abnormal social behavior",
+   "checklist": "symptoms",
+   "item_id": "HP:0012433",
+   "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): the cholinergic deficit gives neuropsychiatric signs, which cholinesterase inhibitors ease",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to abnormal social behavior (or: Abnormal social interactions). \"Basal Forebrain Cholinergic Neuron Degeneration\" is one DisMech step: a quote names it if it names degeneration or loss of basal forebrain (nucleus basalis of Meynert) cholinergic neurons, or the loss of cholinergic innervation it is (cholinergic denervation or deficit). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal social behavior itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "32329686"
+    ]
+   },
+   "seed_pmids": [
+    "32329686"
+   ],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_abnormalSocialBehavior",
+    "text": "synaptic transmission, cholinergic lowers abnormal social behavior",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_abnormalSocialBehavior)"
    },
    "need": 2
   },

@@ -6152,6 +6152,67 @@ the full-text rerun G3.17e-a, not a soundness failure under the rule.
     uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.21a: coronary artery disease, signed and searched, two drugs joined
+
+**CAD lowest share 0 to 2.6 percent; genes (4 of 154) now set it.** The last of the three G3.21 skeletons searched
+(colorectal and Alzheimer's were its siblings). Unlike colorectal, CAD's DisMech skeleton carries its own
+step-to-symptom links (3 of them: angina, dyspnoea, myocardial infarction), as cystic fibrosis's did, so one symptom
+joins and the 0 floor on symptoms, steps and treatments lifts at once. Now symptoms 1 of 13 (7.7), steps 1 of 7
+(14.3), treatments 1 of 2 (50), genes 4 of 154 (2.6, from G3.17b/b-a); lowest 2.6, set by genes.
+
+**Route (as G3.19-a / the colorectal sibling): the 8 DisMech links signed by `skeleton_links.py`, searched by the G3.5
+route — Opus queries and extraction, Haiku check, 12 papers a link, then an Opus recheck of every quote
+(`check --checker-model opus` on `all-quotes.tsv`), then `review --recheck`.** Europe PMC was reachable but its
+full-text service timed out repeatedly; the search fallback read PMC's copies, and the Opus rechecks were run with
+`BIOLEAN_EPMC_DOWN=1` to go straight to NCBI. Haiku was harsh (3 sound across 8 links); the Opus recheck lifted 4
+links to a sound quote, 3 of them to the 2-paper bar.
+
+| step link | sound papers (Opus) | at bar |
+|---|---|---|
+| coronary endothelial injury / LDL retention → monocyte recruitment & foam cell formation | 4 | yes |
+| monocyte recruitment & foam cell formation → atherosclerotic plaque formation | 2 | yes |
+| plaque rupture & thrombosis → **myocardial infarction** (symptom) | 2 | yes |
+| advanced atheroma → plaque rupture & thrombosis | 1 | no |
+| endothelial dysfunction → coronary endothelial injury; atherosclerotic plaque → advanced atheroma; advanced atheroma → angina; advanced atheroma → dyspnoea | 0 | no |
+
+- **One symptom, one step counted: myocardial infarction, via plaque rupture and thrombosis.** `g3.py` counts a step
+  only on a derivation whose every link is at the bar and that reaches a joined symptom. The only such chain is the
+  single link plaque rupture → MI (2 papers: 43163701, 42934820). Its upstream link (advanced atheroma → plaque
+  rupture) has one sound paper, below the bar, so `skeleton_chains.py` writes both the structural chain and the
+  bar-aware run rooted at plaque rupture; only the latter counts. The at-bar pair
+  coronary-injury → monocyte → plaque formation is a dead-end (the link out of plaque formation scored 0), so those
+  steps reach no symptom and do not count. The angina and dyspnoea links found no sound quote (dyspnoea found no quote
+  at all), so neither joins.
+- **One drug joined, one turned down. Treatments 0 to 1 of 2.** Rivaroxaban (factor Xa inhibitor,
+  `chembl_target_steps.tsv`) joins on the plaque-rupture / thrombosis step (GO blood coagulation): 2 papers
+  (43170065 a STEMI pilot-trial sentence, 42177743 a factor-Xa-mechanism review). **Bempedoic acid (ATP-citrate lyase
+  inhibitor) was hand-placed on the subendothelial-LDL-retention step, as cystic fibrosis's mannitol was, but its 4
+  retained quotes all report a fall in *circulating* LDL-C, not reduced LDL retention or lesion lipid in the artery
+  wall** (CodeRabbit, PR 249). Because the step is subendothelial LDL retention and circulating level is an upstream
+  node (levels are not wall accumulation), the 4 quotes are turned down (`joins/rejected.tsv`) and bempedoic acid is
+  unjoined, as colorectal's panitumumab was for naming the wrong node. Lowering circulating LDL does lower retention by
+  the response-to-retention mechanism, so whether an LDL-C-lowering drug should count on this step (directly, or via a
+  separate LDL-C → retention link) is a policy question, left as a next step (G3.21a-i). The lowest share is unchanged
+  either way: genes (2.6) sit below treatments.
+- **Cautions.** No person has checked the marks. Rivaroxaban's two quotes are a STEMI pilot-trial sentence and a
+  factor-Xa-mechanism review. Europe PMC full text was largely unavailable, so some papers were read from the abstract
+  only. Costs: step search ~$2.6, step recheck ~$1.4, drug search ~$0.55, drug recheck ~$0.5.
+
+Rerun (cached, so free except new NCBI fetches), `S=coronary_artery_disease`, `D=data/evidence/$S`:
+
+    # step links
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --link-workers 3 --max-papers 12
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    BIOLEAN_EPMC_DOWN=1 uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CoronaryArteryDisease/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/CoronaryArteryDisease/Statements.lean BioLean/Lib/Diseases/CoronaryArteryDisease/Chains.lean
+    # drug joins (--ids T-rivaroxaban,T-bempedoicAcid), then check/review over $D/joins, then render_joins
+
 ## G3.21a: colorectal cancer, the step links signed and two drugs joined (PubMed fallback)
 
 **Colorectal cancer treatments 0 to 2 of 16 (12.5 percent). Steps stay 0 of 13 and symptoms 0 of 54, so the lowest
@@ -6801,3 +6862,90 @@ HNF1B's one paper is a real full-text count at 12 papers a link, not a floor. Li
         --max-papers 12 --link-workers 3 --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
     uv run python scripts/evidence/link_evidence.py review --links data/evidence/type_2_diabetes_join_links.json \
         --out $D --recheck ${D}-opus --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
+
+## G3.21a-d-c: Alzheimer's disease, the behavioural and psychiatric signs under three shared steps
+
+**Alzheimer's symptoms 5 to 6 of 43 (11.6 to 14.0 percent): apathy joins. The lowest share moves 11.6 to 13.7 percent
+and is now set by genes (7 of 51).** Steps 15 to 16 of 31. 32 links were placed and searched for 11 symptoms; 2
+reach the 2-paper bar, both to apathy. The other 10 symptoms stay unjoined: the papers report these signs as
+correlates of regional pathology ("associated with") and rarely say the step causes them.
+
+**Step out (TODO rule 4): can HPO anatomy place them under a regional step? No.** HPO defines every one of these
+signs on the whole nervous system (UBERON:0001016), and no DisMech step of this skeleton has a limbic, frontal,
+basal ganglia or corticospinal location, so the anatomy route has nothing to match. HPO's is_a branches do not
+group them cleanly either (agitation is not under atypical behaviour; dystonia is not under extrapyramidal
+function). One branch does carry most of the group: **abnormality of mental function (HP:0011446)**.
+
+**What was built instead (`symptom_placement.HAND_BRANCH`).** One row places every checklist term under an HPO
+root on one step, where no import and no per-term `HAND` entry already places it. Three rows stand in for 10 hand
+entries: HP:0011446 under Neurofibrillary Tangle Formation, Cortical and Entorhinal Neuronal Loss, and Basal
+Forebrain Cholinergic Neuron Degeneration. A term's own `HAND` entry wins (dysarthria, which HPO files under mental
+function but is a motor sign, is kept out with an empty entry). Apraxia has its own entry (tangles, cortical neuron
+loss), beside DisMech's tangle links to aphasia and agnosia.
+
+**A gap found and closed.** Four checklist symptoms are named in the DisMech skeleton with no link into them
+(apathy, hallucinations, aggressive behaviour, apraxia), so no search could reach them and the placement script
+skipped them as "in the model". `placements` now treats a skeleton symptom no link reaches as unplaced and puts the
+new link on its existing entity. Other diseases have the same gap (achondroplasia 9 checklist symptoms,
+adrenoleukodystrophy 5, Gaucher 3, cystic fibrosis 3, malaria 3, Fabry 1, cystinosis 1); their files were not rerun.
+
+**Meanings.** Each new link's meaning says what names the step, since the papers name regions: tangles are "tangle
+(tau) pathology, burden or density, in any brain region"; cortical neuron loss is "loss or degeneration of neurons,
+or atrophy, of the entorhinal cortex or any other named cortical region"; cholinergic degeneration is "loss of basal
+forebrain (nucleus basalis) cholinergic neurons, or the loss of cholinergic innervation". The symptom must still be
+named itself (D5).
+
+**Search (2026-12-17), Europe PMC up.** Opus 5.5 queries and extraction, Haiku 5.5 checker, 12 papers a link
+beyond seeds, `"need": 2`; then 12 more papers (`--max-papers 24 --keep-earlier --search-anyway`) for the six links
+one paper short; then an Opus recheck of every new quote (`symptoms-opus-neuropsych`, joined to PR 246's
+`symptoms-opus` in `symptoms-opus-combined`); then `review`. Search $11.83 + $3.86, Opus recheck of the new quotes $0.94, plus $3.53 for a discarded recheck: a
+first recheck of all 124 quotes was not cached for PR 246's quotes and changed 5 of their verdicts (one would have
+unjoined senile plaques), so PR 246's recheck folder is kept as committed and only the new quotes were rechecked.
+
+| | quotes | sound | links with a sound supporting quote | links at the 2-paper bar |
+|---|---|---|---|---|
+| 32 new links | 33 | 11 | 7 | 2 |
+
+- **Joined: apathy (HP:0000741), 2 links at the bar.**
+  - Neurofibrillary Tangle Formation → apathy: 42404296 (review: "accumulation of amyloid-beta and Tau proteins in
+    the motivational circuit collectively constitute the neurobiological basis of apathy") and 43140365 ("amyloid
+    and tau deposition in these regions may ... contribute to the onset of apathy").
+  - Basal Forebrain Cholinergic Neuron Degeneration → apathy: 42404296 ("structural impairment of the basal
+    forebrain cholinergic projection system ... neuroanatomical basis for cognitive apathy") and 40117894 ("BF
+    cholinergic degeneration driven by Ch4 atrophy may be involved in the pathogenesis of apathy", in Parkinson's
+    disease patients).
+- **Stated, one paper short (5 links):** cortical neuron loss → apathy (42952837); tangles → confusion (30605407),
+  → apraxia (17028557), → language impairment (43079857), → sleep-wake cycle disturbance (42694129, two quotes).
+- **Refuted, 1 paper:** tangles → hallucinations (41696647: hallucinations "were not associated with tau PET burden"
+  after adjusting for severity).
+- **No sound quote (24 links):** every link to agitation, aggressive behaviour, disinhibition, personality changes
+  and abnormal social behaviour, and the rest.
+- **Cautions.** No person has checked the marks. Both apathy links are weak: three of the four quotes are hedged
+  ("may contribute", "may be involved") or from one review, one is from Parkinson's disease, and the tangle quotes
+  name tau deposition together with amyloid. Apathy holds only while such quotes count.
+- **Not done.** The motor signs (parkinsonism, dystonia, extrapyramidal function, hypertonia, spastic tetraparesis,
+  lower limb hyperreflexia, long-tract sign, dysarthria, dysphagia, gait disturbance) and optic ataxia, impairment
+  of activities of daily living are still unplaced. Three checklist terms are not symptoms a step can cause
+  (Alzheimer disease itself, neurodevelopmental abnormality, decreased circulating GABA).
+
+Rerun (cached):
+
+    uv run python scripts/diseases/symptom_placement.py links alzheimers   # rewrites every link's seeds; the 29
+        # links of G3.21a-d were kept as committed, and the new meanings carry a hand-written note on each step
+    D=data/evidence/alzheimers; NEW=<the 32 link ids placed by "hand, HPO branch" or to apraxia>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_symptom_links.json \
+        --ids $NEW --out $D/symptoms --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 12 --link-workers 4 --workers 2
+    # $D/symptoms-opus-neuropsych/all-quotes.tsv: the new links' rows of $D/symptoms/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_symptom_links.json \
+        --ids $NEW --quotes $D/symptoms-opus-neuropsych/all-quotes.tsv --out $D/symptoms-opus-neuropsych \
+        --checker-model opus --workers 4
+    (cat $D/symptoms-opus/marks.tsv; tail -n +2 $D/symptoms-opus-neuropsych/marks.tsv) \
+        > $D/symptoms-opus-combined/marks.tsv
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_symptom_links.json \
+        --out $D/symptoms --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/alzheimers_links.json \
+        BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean \
+        data/evidence/alzheimers_symptom_links.json BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
