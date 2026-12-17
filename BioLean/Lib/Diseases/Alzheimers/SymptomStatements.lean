@@ -221,7 +221,6 @@ def st_neurofibrillaryTangleFormation_sleepWakeCycleDisturbance : Statement wher
   evidence := [
     { pmid := 31416793, year := 2019, kind := .observational, polarity := .supports, note := "Our findings do not rebuke the bidirectional role of β-amyloid and sleep disturbances in AD but argue that AD-tau driven degeneration of the arousal system should be included in the models explaining sleep-wake disturbances in AD and considered when designing a clinical intervention." },
     { pmid := 34500400, year := 2021, kind := .review, polarity := .supports, note := "It opens the possibility that sleep disruption caused by early tau-driven degeneration have downstream effects that exacerbate the accumulation of Aβ plaques suggesting that even symptomatic treatment of AD-tau-related sleep cycle disturbances could delay AD progression." },
-    { pmid := 42565246, year := 2026, kind := .mechanistic, polarity := .supports, note := "5-HT Tau and non5HT Tau further disrupt sleep-wake orchestration and exhibit sex-dependent alterations that coincide with changes in delta wave power." },
     { pmid := 42694129, year := 2026, kind := .review, polarity := .supports, note := "Early in AD, tauopathy in the hypothalamus leads to loss of wake-promoting orexinergic and histaminergic neuron populations, with orexinergic neuron loss preceding even LC tauopathy. However, sleep-promoting MCH neurons display resilience to tau pathology thereby upsetting the intricate sleep-wake balance1,76,127." }
   ]
 
