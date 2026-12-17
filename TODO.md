@@ -51,7 +51,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
 - G3.21a-l colorectal symptoms off obstruction/anaemia (Opus, coordinator 2026-12-17 22:00 UTC)
 - G3.21a-g anti-EGFR on colorectal PI3K/Akt step 11 (Opus, coordinator 2026-12-17 22:00 UTC)
-- G3.21a-d-h Alzheimer's sleep-wake tangle quote (Opus, coordinator 2026-12-17 22:00 UTC)
 
 ## Ready
 
@@ -68,7 +67,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   12 to 18 papers each. Route if worth it: `HAND_SEEDS` of clinicopathological papers (nigral tangles and
   extrapyramidal signs; PSEN1 cotton-wool plaques, though those say spastic paraparesis, which D5 does not count for
   tetraparesis). Optic ataxia and impairment of activities of daily living are still unplaced.
-- **G3.21a-d-h Alzheimer's: the sleep-wake tangle quote names only `5-HT Tau`/`non5HT Tau`** (tiny; from G3.21a-d-e, PR 262, CodeRabbit). PMID 42565246's quote does not itself say those experimental labels mean tangle pathology (the definition is only in the abstract), so it fails link_evidence's self-contained-agent rule. The link keeps 3 other sound papers, so the join is unaffected. Reject or lengthen that one quote through the evidence workflow and re-render.
 - **G3.21a-d-g Alzheimer's: language impairment and confusion still one paper short; four more short links** (tiny;
   from G3.21a-d-e, PR 262). Tangles -> language impairment has 1 paper (43079857) after 5 hand seeds (Mesulam 2008
   and 2014, tau PET in PPA): the papers say tangles are "more intense in the language-dominant hemisphere" or track
@@ -1239,6 +1237,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-17 pull request PRNUM (G3.21a-d-h, Opus 5.5): **Alzheimer's sleep-wake tangle quote rejected; no coverage
+  change.** PMID 42565246's quote names only the groups "5-HT Tau and non5HT Tau", not tau pathology, so it went to
+  `symptoms-rejected.tsv` (not lengthened: the neighbouring sentences use the same labels). Tangles ->
+  sleep-wake cycle disturbance keeps 3 papers (31416793, 34500400, 42694129) and its join; symptoms 9 of 43, steps 18
+  of 31; `g3.py` human evidence 29/210 -> 29/209. `lake.sh build` ok; `pytest` 535 passed, 4 skipped.
+  `docs/g3-joins.md` G3.21a-d-h.
 - 2026-12-17 pull request 263 (G3.21a-j, Opus 4.8): **colorectal abdominal pain and fatigue re-anchored
   mechanistically: symptoms 3 -> 6 of 54, lowest share 5.6 -> 11.1% (still symptoms).** The direct step-1 links for
   abdominal pain and fatigue found 0 sound quotes through two reruns because every quote only listed them among CRC's
