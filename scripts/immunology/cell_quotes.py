@@ -93,6 +93,10 @@ g2.18d-reviews`), batch N > 1 into immune_cells-g2.18dN-reviews (`--round g2.18d
 file (`--max-papers 48 --per-query 12`):
   uv run python scripts/immunology/cell_quotes.py block-reviews --block "G2.18d batch 2"  # cell_g2.18d2_review_links.json
   uv run python scripts/immunology/cell_quotes.py block-reviews --block "G2.18d batch 3"  # cell_g2.18d3_review_links.json
+G2.19f pins, in its own block of cell_function_candidates.tsv, processes no GO annotation line states whose GO logical
+definition names a G2 cell (docs/g2-processes-route.md, route f): the definition's cell and process, seeded with the GO
+definition's papers. The cell may already have functions; a sound quote counts the process for the processes share.
+Batch N's run goes into immune_cells-functions-g2.19f (`--ids` the block's links, `sound --round g2.19f`).
 
 Mouse sorting gates (task G2.18g). Group-F cells have a CL marker axiom but no function and no paper (their CL
 definitions cite only ImmGen's site), so `links` never lists them. The `# G2.18g sample` block of
@@ -162,6 +166,7 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.18d3-reviews': EVIDENCE / 'immune_cells-g2.18d3-reviews',
           'g2.18b2-reviews': EVIDENCE / 'immune_cells-g2.18b2-reviews',
           'g2.18b3': EVIDENCE / 'immune_cells-markers-g2.18b3',
+          'g2.19f': EVIDENCE / 'immune_cells-functions-g2.19f',
           'g2.18g': EVIDENCE / 'immune_cells-gates',
           'g2.18g-functions': EVIDENCE / 'immune_cells-functions-g2.18g'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
