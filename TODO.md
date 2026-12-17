@@ -49,7 +49,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - **G3.17d-b** TSPOAP1 full-text reread (Opus child, coordinator, started 2026-12-17 15:55 UTC).
-- **G3.21a-e** Colorectal: join symptoms so steps and symptoms leave 0 (Opus child, coordinator, started 2026-12-17 15:05 UTC).
 
 ## Ready
 
@@ -99,13 +98,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   drugs, as G3.19-a and G3.12r-a did for malaria and cystic fibrosis. Steps first: they gate symptom chains.
   Alzheimer's done (PR 240, steps/symptoms signed; drugs joined in G3.21a-b, PR 241); colorectal done (PR 239, step
   links signed + 2 drugs joined; CAD remains, still Ready).
-- **G3.21a-e Colorectal: join symptoms so steps and symptoms leave 0 (the floor)** (from G3.21a, PR 239). Colorectal's
-  lowest share is still 0: treatments 2 of 16 and genes 5 of 55, but steps 0 of 13 and symptoms 0 of 54. The
-  `Colon_Adenocarcinoma.yaml` skeleton is a metastasis/chemoresistance model with **no step-to-symptom link**, so the 3
-  signed step links (APC loss -> WNT/RAS, GUCY2C -> adenoma-carcinoma, WNT/RAS -> EMT) count nothing until a symptom
-  hangs off a step (`g3.py` gates steps on symptom chains). Hand-write step -> symptom links for the 6 skeleton symptoms
-  as rheumatoid arthritis did (`rheumatoid_arthritis_symptom_links.json` + `render_step_chains.py`), e.g. jaundice <-
-  Liver Tropism, anaemia/hematochezia <- Angiogenic Remodeling, and search them; only then do steps and symptoms rise.
+- **G3.21a-h Colorectal: the APC->WNT/RAS->EMT chain is still dark; lift weight loss, abdominal pain, fatigue** (small; from G3.21a-e, PR 245). The 3 signed step links (steps 2, 4, 6) still count nothing: no *checklist* symptom hangs off EMT-Linked Invasive Dissemination with a sound quote (abdominal pain, placed on EMT first, found 0 sound quotes, so it was re-anchored to the carcinoma). Find a counted symptom caused by invasion/metastasis (or add such a checklist symptom). Weight loss has 1 sound paper (needs 2), abdominal pain and fatigue 0, on the PubMed fallback; the Europe PMC rerun (G3.21a-f) may lift them. Jaundice (2 quotes, 1 paper) and anaemia (2 papers) joined in the model but count for nothing until a frequent-or-more checklist symptom is added for them.
 - **G3.21a-f Colorectal: rerun the drug/step/gene searches on Europe PMC** (small; from G3.21a, PR 239). PR 239 ran on
   the PubMed fallback (Europe PMC was down), so the yield is a floor and the order was relevance, not most-cited.
   Bevacizumab (the first-line anti-VEGF drug), cetuximab, encorafenib and regorafenib each found one sound paper and
@@ -1204,6 +1197,7 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+- 2026-12-17 pull request 245 (G3.21a-e colorectal step->symptom links, Opus 4.8): **colorectal lowest 0 -> 1.9%: steps 0 -> 2 of 13, symptoms 0 -> 1 of 54.** The DisMech skeleton had no step-to-symptom link, so its signed step links counted nothing. Hand-wrote one step->symptom link per skeleton symptom in `colorectal_cancer_links.json` and searched (G3.5 route, PubMed fallback, Europe PMC down, floor). Hematochezia joined (4 papers) off the Adenoma-Carcinoma Sequence step, so `skeleton_chains.py` runs its chain and `g3.py` counts steps #1 and #3 (via GUCY2C->adenoma) and the symptom. Anaemia (2 papers) and jaundice (2 quotes, 1 paper) are the skeleton's but not frequent-or-more checklist symptoms (read-outs); weight loss (1 paper), abdominal pain and fatigue (0) fell short. The signed APC->WNT/RAS->EMT chain still counts nothing (no checklist symptom off EMT; G3.21a-h). `uv run pytest -q` 526 passed, 4 skipped. `docs/g3-joins.md` "G3.21a-e". Next: G3.21a-f (Europe PMC rerun), -g (PI3K step), -h (EMT chain).
 - 2026-12-17 no pull request, doc-only (G3.17n-a, Opus 5.5): **T2D genes 16 of 243 -> 16; HNF1B did not join
   (still 1 supporting paper).** The "PubMed floor" premise was wrong: PR 236's HNF1B, SLC2A2 and GLP1R searches were
   already Europe PMC answers (no `source: pubmed` cache record) and their quotes come from full text. `run
