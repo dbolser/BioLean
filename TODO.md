@@ -47,9 +47,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - **G3.15aa Rett syndrome: gene and treatment joins** (MECP2 by hand on step 2, trofinetide): Opus 5.5, branch
-  `t3/rett-gene-treatment-joins`, 2026-12-17.
+  `t3/rett-gene-treatment-joins`, 2026-12-17. Agent finished; PR 222 open, waiting on its Lean build, then merge.
 - **G3.12r-a malaria** (ABO and 18 treatments as join links, search, quotes): Opus 5.5, branch
-  `t3/add-malaria-gene-treatments`, 2026-12-17. Cystic fibrosis is a separate agent's half.
+  `t3/add-malaria-gene-treatments`, 2026-12-17. Agent finished; PR 225 open, waiting on its Lean build, then merge.
 
 ## Ready
 
