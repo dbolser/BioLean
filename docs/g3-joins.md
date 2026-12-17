@@ -5811,3 +5811,47 @@ only, step 2). Neither names an RA step well; lymphocyte activation is step 1, A
 activation links already sit. CLNK moves by hand to step 1 (`gene_link_decisions.tsv`, `dismech_step` 1), meaning
 rewritten to lymphocyte (or mast-cell immunoreceptor) activation. No search: CLNK had no sound quote, so nothing
 moves. Its cached marks were checked against the old meaning; a new search should recheck them. Rerun as G3.4c.
+
+## G3.17b: coronary artery disease, the 36 curated GO-placed genes searched
+
+**Genes 1 of 36 at the 2-paper bar (SH2B3).** Open Europe PMC/PubMed search (not Reactome-seeded, per G3.17v/PR 218),
+Haiku searcher and checker at 12 papers a link, then an Opus recheck of every Haiku-sound quote. PR 224.
+
+**Sign curation (read every basis, G3.17l).** 18 of the 36 genes needed a step or decision row; the other 18 took the
+GO sign as is. Step 2 (subendothelial LDL retention) reads as a *dysfunction*, so a gene that takes part in cholesterol
+homeostasis lowers it by default (LDLR, ABCA1, ABCG5, ABCG8, APOA5); decision rows flip the pro-atherogenic genes to
+raises (PCSK9 degrades LDLR; CETP, APOC3, LIPC, LIPG). Step 3 (macrophage foam cell formation) reads *normal*, so its
+genes raise it (APOB, LPL, FTO); SCARB1 and DAB2IP flipped to lowers (reverse cholesterol transport; protective). Step
+4 (plaque formation) takes GO's "positive regulation of smooth muscle cell proliferation" as raises (CDH13, PHB1).
+CELA2A on step 6 signed raises by decision (bare "regulation of platelet aggregation").
+
+**Caveat: PubMed abstracts only.** Europe PMC answered 503 for the whole run, so the search fell back to NCBI
+E-utilities and read abstracts with no full-text paragraphs. Yield is a floor; the cached rerun on Europe PMC full text
+is G3.17b-a.
+
+**Result.** 425 papers read, 13 sound quotes after the Opus recheck.
+
+| | genes |
+|---|---|
+| **Joined, 2 supporting papers (1):** | SH2B3 (LNK deficiency accelerates arterial thrombosis and NETosis in hypercholesterolaemia, PMIDs 27430239, 34846914; its normal product lowers coagulation, matching GO's negative regulation of platelet aggregation) |
+| **One supporting paper:** | APOE (apoE stimulates NO synthase), FN1, HGFAC (coagulation), LPL (foam cells; a second quote turned down by Opus) |
+| **Sound refutation, GO sign opposite to the disease-level evidence:** | CDH13 (2 papers: CDH13 loss is atherogenic, so it lowers plaque, not raises), FTO (4), SCARB1 (1) |
+| **No sound quote (the rest):** | ABCA1, ABCG5, ABCG8, ADAMTS7, APOA5, APOB, APOC3, CELA2A, CETP, COL4A1, COL4A2, DAB2IP, FURIN, IL6R, LDLR, LIPC, LIPG, LOXL4, PCSK9, PHB1, PLG, PPARG, SERPINH1, SMAD3, ST3GAL4, SVEP1, TGFB1, UBASH3B |
+
+The three refutations are worth a reread (G3.17b-a): the GO/mechanistic sign (CDH13 raises SMC proliferation; FTO
+raises lipid storage; SCARB1 via cholesterol storage) runs opposite to the whole-disease direction the papers report.
+No person has checked the marks.
+
+    uv run python scripts/diseases/gene_steps.py links coronary_artery_disease   # writes links file + JoinEntities.lean
+    D=data/evidence/coronary_artery_disease/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/coronary_artery_disease_join_links.json \
+        --out $D --searcher-model haiku --checker-model haiku --max-papers 12 --link-workers 5 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+    awk -F'\t' 'NR==1{for(i=1;i<=NF;i++) if($i=="sound") c=i; print; next} $c=="yes"' $D/marks.tsv > ${D}-opus/haiku-sound.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/coronary_artery_disease_join_links.json \
+        --quotes ${D}-opus/haiku-sound.tsv --out ${D}-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/coronary_artery_disease_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/coronary_artery_disease_join_links.json \
+        BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean BioLean/Lib/Diseases/CoronaryArteryDisease/Joins.lean
