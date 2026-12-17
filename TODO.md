@@ -46,6 +46,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15ac Rett syndrome: the 5 modelled symptoms and 1 step still short**: Opus 5.5, branch
+  `t3/rett-lowest-share-fix` (on PR 222's branch), 2026-12-17.
 - **G3.17d Alzheimer's disease: the 28 GO-placed genes, open search** (half of G3.17d/e; colorectal is a
   separate agent's): Opus 5.5, branch `t3/alzheimers-open-gene-search`, 2026-12-17.
 - **G3.15aa Rett syndrome: gene and treatment joins** (MECP2 by hand on step 2, trofinetide): Opus 5.5, branch
