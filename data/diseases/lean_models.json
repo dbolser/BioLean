@@ -138,9 +138,10 @@
     "cystic_fibrosis": {
       "lean_modules": [
         "BioLean.Lib.Diseases.CysticFibrosis",
-        "BioLean.Lib.Diseases.CysticFibrosis.Chains"
+        "BioLean.Lib.Diseases.CysticFibrosis.Chains",
+        "BioLean.Lib.Diseases.CysticFibrosis.Joins"
       ],
-      "notes": "G3.12j baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A, and G3.15 did for rett syndrome and cystinosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.19-a adds statements from the G3.5 search on the signed links (data/evidence/cystic_fibrosis_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck of every quote; 1 sound paper a link; papers from PubMed while Europe PMC was down) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py)."
+      "notes": "G3.12j baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A, and G3.15 did for rett syndrome and cystinosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.19-a adds statements from the G3.5 search on the signed links (data/evidence/cystic_fibrosis_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck of every quote; 1 sound paper a link; papers from PubMed while Europe PMC was down) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.12r-a adds BioLean.Lib.Diseases.CysticFibrosis.Joins: CFTR and the 11 checklist drugs on the step each acts on (data/evidence/cystic_fibrosis_join_links.json; the drugs in JoinEntities.lean, as G3.15z did for cysteamine)."
     },
     "phenylketonuria": {
       "lean_modules": [
