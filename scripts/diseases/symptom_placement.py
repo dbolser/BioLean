@@ -368,13 +368,13 @@ def quoted_papers(slug: str) -> tuple[list[str], dict[str, set[str]]]:
 
 
 def paper_texts(pmids: list[str], epmc: le.EuropePMC) -> dict[str, str]:
-    """Title, abstract and (open access) full-text paragraphs of each paper Europe PMC has, lower case."""
+    """Title, abstract and (in PMC) full-text paragraphs of each paper Europe PMC has, lower case."""
     out = {}
     for pmid in pmids:
         if (hit := epmc.paper(pmid)) is None:
             continue
         paper = le.Paper.from_epmc(hit)
-        xml = epmc.full_text(paper.pmcid) if paper.pmcid and paper.open_access else None
+        xml = epmc.full_text(paper.pmcid) if paper.pmcid else None
         out[pmid] = "\n".join([paper.title, paper.abstract, *(le.full_text_paragraphs(xml) if xml else [])]).lower()
     return out
 

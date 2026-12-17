@@ -127,6 +127,19 @@ def test_full_text_paragraphs_and_pick() -> None:
     assert le.full_text_paragraphs("not xml") == []
 
 
+def test_full_text_is_read_for_a_pmc_author_manuscript(tmp_path: pathlib.Path) -> None:
+    """Europe PMC marks PMC author manuscripts isOpenAccess "N" (31827267/PMC7268202) but serves their full text:
+    `run` must read it, as `check` does (C18). A paper with no PMCID is never asked for."""
+    web = FakeWeb()
+    epmc = le.EuropePMC(le.Cache(tmp_path), web)
+    manuscript = le.Paper.from_epmc(epmc_record("111", ABSTRACT_1, oa=True) | {"isOpenAccess": "N"})
+    le.load_full_text(epmc, manuscript, LINK, 3)
+    assert manuscript.full_text and "threefold" in manuscript.full_text[0]
+    no_pmc = le.Paper.from_epmc(epmc_record("222", ABSTRACT_2))
+    le.load_full_text(epmc, no_pmc, LINK, 3)
+    assert no_pmc.full_text == [] and sum("fullTextXML" in u for u in web.calls) == 1
+
+
 def test_run_end_to_end(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
     web = FakeWeb()
     s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
