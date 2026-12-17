@@ -587,7 +587,7 @@
    "agent": "cetuximab",
    "effect": "lowers",
    "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation, step 4)",
-   "meaning": "cetuximab is a anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK). The quote itself must name cetuximab and say it lowers RAS/MAPK (ERK) or EGFR-driven downstream signalling, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only clinical outcome, KRAS/BRAF mutation status as a biomarker, dosing, safety or pharmacokinetics, without an effect on RAS/MAPK or EGFR signalling, is not the link.",
+   "meaning": "cetuximab is a anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK). The quote itself must name cetuximab and say it lowers RAS/MAPK (RAS-RAF-MEK-ERK) signalling, or EGFR/BRAF activation of that cascade, in colorectal cancer or in general (cells, tissue, models or patients). A quote about PI3K/Akt/mTOR only does NOT count: the skeleton models that as a separate step (PI3K/Akt/mTOR Activation, step 11). A quote that gives only clinical outcome, mutation status as a biomarker, dosing, safety or pharmacokinetics is not the link either.",
    "seed_pmids": [],
    "need": 2,
    "lean": {
@@ -607,7 +607,7 @@
    "agent": "panitumumab",
    "effect": "lowers",
    "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation, step 4)",
-   "meaning": "panitumumab is a anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK). The quote itself must name panitumumab and say it lowers RAS/MAPK (ERK) or EGFR-driven downstream signalling, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only clinical outcome, KRAS/BRAF mutation status as a biomarker, dosing, safety or pharmacokinetics, without an effect on RAS/MAPK or EGFR signalling, is not the link.",
+   "meaning": "panitumumab is a anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK). The quote itself must name panitumumab and say it lowers RAS/MAPK (RAS-RAF-MEK-ERK) signalling, or EGFR/BRAF activation of that cascade, in colorectal cancer or in general (cells, tissue, models or patients). A quote about PI3K/Akt/mTOR only does NOT count: the skeleton models that as a separate step (PI3K/Akt/mTOR Activation, step 11). A quote that gives only clinical outcome, mutation status as a biomarker, dosing, safety or pharmacokinetics is not the link either.",
    "seed_pmids": [],
    "need": 2,
    "lean": {
@@ -627,7 +627,7 @@
    "agent": "encorafenib",
    "effect": "lowers",
    "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation, step 4)",
-   "meaning": "encorafenib is a BRAF (V600E) kinase inhibitor (blocks mutant BRAF in the RAS/MAPK cascade). The quote itself must name encorafenib and say it lowers RAS/MAPK (ERK) or EGFR-driven downstream signalling, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only clinical outcome, KRAS/BRAF mutation status as a biomarker, dosing, safety or pharmacokinetics, without an effect on RAS/MAPK or EGFR signalling, is not the link.",
+   "meaning": "encorafenib is a BRAF (V600E) kinase inhibitor (blocks mutant BRAF in the RAS/MAPK cascade). The quote itself must name encorafenib and say it lowers RAS/MAPK (RAS-RAF-MEK-ERK) signalling, or EGFR/BRAF activation of that cascade, in colorectal cancer or in general (cells, tissue, models or patients). A quote about PI3K/Akt/mTOR only does NOT count: the skeleton models that as a separate step (PI3K/Akt/mTOR Activation, step 11). A quote that gives only clinical outcome, mutation status as a biomarker, dosing, safety or pharmacokinetics is not the link either.",
    "seed_pmids": [],
    "need": 2,
    "lean": {

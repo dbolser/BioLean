@@ -6100,9 +6100,9 @@ the full-text rerun G3.17e-a, not a soundness failure under the rule.
     uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
-## G3.21a: colorectal cancer, the step links signed and three drugs joined (PubMed fallback)
+## G3.21a: colorectal cancer, the step links signed and two drugs joined (PubMed fallback)
 
-**Colorectal cancer treatments 0 to 3 of 16 (18.8 percent). Steps stay 0 of 13 and symptoms 0 of 54, so the lowest
+**Colorectal cancer treatments 0 to 2 of 16 (12.5 percent). Steps stay 0 of 13 and symptoms 0 of 54, so the lowest
 share stays 0.** The DisMech skeleton for colon adenocarcinoma is a metastasis/chemoresistance model with only 10
 step-to-step links and no step-to-symptom link, so signing the step links alone moves no measured share: `g3.py`
 counts a step only when it lies on a stated chain **to a symptom**, and no symptom is joined yet (unlike cystic
@@ -6134,18 +6134,23 @@ symptom link is stated, so there is no step-to-symptom chain, so no step counts 
 
 **Drug joins (7 checklist drugs placed on a step by ChEMBL mechanism, `data/diseases/joins/chembl_target_steps.tsv`;
 entities in `JoinEntities.lean`, links in `colorectal_cancer_join_links.json`).** Anti-angiogenics (VEGF/VEGFR) on the
-angiogenesis step (lower it), anti-EGFR and BRAF inhibitors on the WNT/RAS step (lower it). Three reach the 2-paper bar:
+angiogenesis step (lower it), anti-EGFR and BRAF inhibitors on the WNT/RAS step (lower it). Two reach the 2-paper bar:
 
 | drug | step | sound papers | joined? |
 |---|---|---|---|
 | aflibercept | Angiogenic Remodeling | 3 | yes |
 | fruquintinib | Angiogenic Remodeling | 3 | yes |
-| panitumumab | WNT and RAS Pathway Cooperation | 2 | yes |
+| panitumumab | WNT and RAS Pathway Cooperation | 1 | no (see below) |
 | bevacizumab | Angiogenic Remodeling | 1 | no (search miss) |
 | regorafenib | Angiogenic Remodeling | 1 | no |
 | cetuximab | WNT and RAS Pathway Cooperation | 1 | no |
 | encorafenib | WNT and RAS Pathway Cooperation | 1 | no |
 
+- **Panitumumab: one sound paper after a review finding, so unjoined.** Its second quote (PMID 34916492) named only
+  PI3K/Akt inhibition. The skeleton models PI3K/Akt/mTOR as a *separate* step (11), so a PI3K-only quote is not
+  evidence for the WNT/RAS step (4) this claim targets (Codex P2, PR 239). The quote is turned down in
+  `joins/rejected.tsv` and the three WNT/RAS drug meanings now require a RAS-RAF-MEK-ERK (not PI3K-only) statement,
+  leaving panitumumab with one sound paper (43091971); joining it on the PI3K/Akt step instead is a Next step (G3.21a-b).
 - **Bevacizumab unjoined, a search miss, not a modelling gap.** PubMed's relevance order returned mostly
   clinical-outcome papers (survival, response rate), which the meaning excludes; the one mechanistic anti-angiogenic
   quote is below the bar. The standard first-line anti-VEGF drug in colorectal cancer; a rerun on Europe PMC's
