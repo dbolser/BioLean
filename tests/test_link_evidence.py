@@ -921,3 +921,27 @@ def test_review_applies_a_recheck_to_written_marks_without_a_model(tmp_path: pat
     le.cmd_review(ns)
     row = le.read_tsv(out / "marks.tsv")[0]
     assert (row["sound"], row["found_in"]) == ("yes", "full text (recheck)")
+
+
+def test_recheck_study_type_alone_reaches_the_lean_kind() -> None:
+    """A recheck that keeps the mark but reads the study type otherwise wins (G3.18a: Parkinson's 38744846, `review` by
+    Opus, rendered `.mechanistic` from the first checker's `animal`); applying it again changes nothing."""
+    first = {"link": "X1", "pmid": "111", "quote": "Q.", "mark": "supports", "sound": "yes", "study_type": "animal",
+             "says_link": "yes", "right_direction": "yes", "found_in": "abstract", "reason": "ok", "checker_model": "haiku"}
+    recheck = {("X1", "111", "Q."): first | {"study_type": "review", "reason": "a review", "checker_model": "opus"}}
+    rows = le.apply_recheck([dict(first)], recheck)
+    assert rows[0]["study_type"] == "review"
+    assert rows[0]["reason"] == "recheck (opus): a review First checker (haiku) said supports, sound yes, study animal: ok"
+    assert le.apply_recheck([dict(rows[0])], recheck) == rows
+    assert le.KIND[rows[0]["study_type"]] != le.KIND[first["study_type"]]
+
+
+def test_a_two_vote_folder_takes_no_recheck(tmp_path: pathlib.Path) -> None:
+    """G2.20a: the cell and inborn-error marks are the first of two votes, joined to the recheck by cell_quotes.py and
+    paper_steps.py; merging the recheck into them would let the recheck alone decide."""
+    re = tmp_path / "immune_cells-markers-opus"
+    le.write_marks(re / "marks.tsv", [])
+    for name in ("immune_cells", "immune_cells-markers", "iei-steps"):
+        with pytest.raises(SystemExit, match="first vote"):
+            le.load_recheck(re, tmp_path / name)
+    assert le.load_recheck(re, tmp_path / "asthma") == {}

@@ -11673,6 +11673,13 @@
 "CL:1100001"
 ]
 },
+"CL:0000517": {
+"label": "macrophage derived foam cell",
+"parents": [
+"CL:0000255",
+"CL:0000891"
+]
+},
 "CL:0000518": {
 "label": "phagocyte (sensu Vertebrata)",
 "parents": [
@@ -12703,6 +12710,12 @@
 "label": "M2 macrophage",
 "parents": [
 "CL:0000861"
+]
+},
+"CL:0000891": {
+"label": "foam cell",
+"parents": [
+"CL:0000000"
 ]
 },
 "CL:0000893": {
@@ -17344,6 +17357,13 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0001562": {
+"label": "response to protozoan",
+"parents": [
+"GO:0051707"
+],
+"namespace": "biological_process"
+},
 "GO:0001567": {
 "label": "cholesterol 25-hydroxylase activity",
 "parents": [
@@ -17733,6 +17753,14 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0001797": {
+"label": "negative regulation of type IIa hypersensitivity",
+"parents": [
+"GO:0001796",
+"GO:0002893"
+],
+"namespace": "biological_process"
+},
 "GO:0001798": {
 "label": "positive regulation of type IIa hypersensitivity",
 "parents": [
@@ -17741,11 +17769,37 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0001810": {
+"label": "regulation of type I hypersensitivity",
+"parents": [
+"GO:0002883",
+"GO:0002889"
+],
+"namespace": "biological_process"
+},
+"GO:0001811": {
+"label": "negative regulation of type I hypersensitivity",
+"parents": [
+"GO:0001810",
+"GO:0002884",
+"GO:0002890"
+],
+"namespace": "biological_process"
+},
 "GO:0001813": {
 "label": "regulation of antibody-dependent cellular cytotoxicity",
 "parents": [
 "GO:0001796",
 "GO:0001910"
+],
+"namespace": "biological_process"
+},
+"GO:0001814": {
+"label": "negative regulation of antibody-dependent cellular cytotoxicity",
+"parents": [
+"GO:0001797",
+"GO:0001813",
+"GO:0001911"
 ],
 "namespace": "biological_process"
 },
@@ -18703,6 +18757,21 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0002313": {
+"label": "mature B cell differentiation involved in immune response",
+"parents": [
+"GO:0002312",
+"GO:0002335"
+],
+"namespace": "biological_process"
+},
+"GO:0002316": {
+"label": "follicular B cell differentiation",
+"parents": [
+"GO:0002313"
+],
+"namespace": "biological_process"
+},
 "GO:0002322": {
 "label": "B cell proliferation involved in immune response",
 "parents": [
@@ -18744,6 +18813,20 @@
 "label": "pre-B cell allelic exclusion",
 "parents": [
 "GO:0010468"
+],
+"namespace": "biological_process"
+},
+"GO:0002335": {
+"label": "mature B cell differentiation",
+"parents": [
+"GO:0030183"
+],
+"namespace": "biological_process"
+},
+"GO:0002336": {
+"label": "B-1 B cell lineage commitment",
+"parents": [
+"GO:0002326"
 ],
 "namespace": "biological_process"
 },
@@ -18803,6 +18886,13 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0002362": {
+"label": "CD4-positive, CD25-positive, alpha-beta regulatory T cell lineage commitment",
+"parents": [
+"GO:0043373"
+],
+"namespace": "biological_process"
+},
 "GO:0002363": {
 "label": "alpha-beta T cell lineage commitment",
 "parents": [
@@ -18845,6 +18935,13 @@
 "label": "immunoglobulin production",
 "parents": [
 "GO:0002440"
+],
+"namespace": "biological_process"
+},
+"GO:0002383": {
+"label": "immune response in brain or nervous system",
+"parents": [
+"GO:0002251"
 ],
 "namespace": "biological_process"
 },
@@ -18922,6 +19019,22 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0002420": {
+"label": "natural killer cell mediated cytotoxicity directed against tumor cell target",
+"parents": [
+"GO:0002423",
+"GO:0042267"
+],
+"namespace": "biological_process"
+},
+"GO:0002423": {
+"label": "natural killer cell mediated immune response to tumor cell",
+"parents": [
+"GO:0002228",
+"GO:0002418"
+],
+"namespace": "biological_process"
+},
 "GO:0002424": {
 "label": "T cell mediated immune response to tumor cell",
 "parents": [
@@ -18976,6 +19089,13 @@
 },
 "GO:0002435": {
 "label": "immune complex clearance by erythrocytes",
+"parents": [
+"GO:0002434"
+],
+"namespace": "biological_process"
+},
+"GO:0002436": {
+"label": "immune complex clearance by monocytes and macrophages",
 "parents": [
 "GO:0002434"
 ],
@@ -19130,6 +19250,14 @@
 "label": "peripheral tolerance induction",
 "parents": [
 "GO:0002461"
+],
+"namespace": "biological_process"
+},
+"GO:0002467": {
+"label": "germinal center formation",
+"parents": [
+"GO:0002460",
+"GO:0048646"
 ],
 "namespace": "biological_process"
 },
@@ -19365,6 +19493,14 @@
 "label": "leukocyte differentiation",
 "parents": [
 "GO:0030154"
+],
+"namespace": "biological_process"
+},
+"GO:0002522": {
+"label": "leukocyte migration involved in immune response",
+"parents": [
+"GO:0002252",
+"GO:0050900"
 ],
 "namespace": "biological_process"
 },
@@ -19633,6 +19769,14 @@
 "parents": [
 "GO:0002578",
 "GO:0002604"
+],
+"namespace": "biological_process"
+},
+"GO:0002622": {
+"label": "regulation of B cell antigen processing and presentation",
+"parents": [
+"GO:0002577",
+"GO:0002712"
 ],
 "namespace": "biological_process"
 },
@@ -20113,6 +20257,14 @@
 "parents": [
 "GO:0001819",
 "GO:0002702",
+"GO:0002718"
+],
+"namespace": "biological_process"
+},
+"GO:0002721": {
+"label": "regulation of B cell cytokine production",
+"parents": [
+"GO:0002712",
 "GO:0002718"
 ],
 "namespace": "biological_process"
@@ -20767,6 +20919,14 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0002884": {
+"label": "negative regulation of hypersensitivity",
+"parents": [
+"GO:0002865",
+"GO:0002883"
+],
+"namespace": "biological_process"
+},
 "GO:0002885": {
 "label": "positive regulation of hypersensitivity",
 "parents": [
@@ -20827,6 +20987,16 @@
 "GO:0002883",
 "GO:0002886",
 "GO:0002889"
+],
+"namespace": "biological_process"
+},
+"GO:0002893": {
+"label": "negative regulation of type II hypersensitivity",
+"parents": [
+"GO:0002884",
+"GO:0002887",
+"GO:0002890",
+"GO:0002892"
 ],
 "namespace": "biological_process"
 },
@@ -26909,6 +27079,13 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0007566": {
+"label": "embryo implantation",
+"parents": [
+"GO:0022414"
+],
+"namespace": "biological_process"
+},
 "GO:0007584": {
 "label": "response to nutrient",
 "parents": [
@@ -30509,6 +30686,21 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0010932": {
+"label": "regulation of macrophage tolerance induction",
+"parents": [
+"GO:0002643"
+],
+"namespace": "biological_process"
+},
+"GO:0010933": {
+"label": "positive regulation of macrophage tolerance induction",
+"parents": [
+"GO:0002645",
+"GO:0010932"
+],
+"namespace": "biological_process"
+},
 "GO:0010935": {
 "label": "regulation of macrophage cytokine production",
 "parents": [
@@ -33978,6 +34170,14 @@
 ],
 "namespace": "cellular_component"
 },
+"GO:0019827": {
+"label": "stem cell population maintenance",
+"parents": [
+"GO:0032501",
+"GO:0098727"
+],
+"namespace": "biological_process"
+},
 "GO:0019829": {
 "label": "ATPase-coupled monoatomic cation transmembrane transporter activity",
 "parents": [
@@ -35955,6 +36155,14 @@
 "label": "negative regulation of myeloid dendritic cell activation",
 "parents": [
 "GO:0002695",
+"GO:0030885"
+],
+"namespace": "biological_process"
+},
+"GO:0030887": {
+"label": "positive regulation of myeloid dendritic cell activation",
+"parents": [
+"GO:0002696",
 "GO:0030885"
 ],
 "namespace": "biological_process"
@@ -38900,6 +39108,15 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0033025": {
+"label": "regulation of mast cell apoptotic process",
+"parents": [
+"GO:0002682",
+"GO:0033032",
+"GO:2000106"
+],
+"namespace": "biological_process"
+},
 "GO:0033028": {
 "label": "myeloid cell apoptotic process",
 "parents": [
@@ -39002,6 +39219,13 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0033077": {
+"label": "T cell differentiation in thymus",
+"parents": [
+"GO:0030217"
+],
+"namespace": "biological_process"
+},
 "GO:0033079": {
 "label": "immature T cell proliferation",
 "parents": [
@@ -39052,6 +39276,14 @@
 "GO:0033084",
 "GO:0033085",
 "GO:0033087"
+],
+"namespace": "biological_process"
+},
+"GO:0033089": {
+"label": "positive regulation of T cell differentiation in thymus",
+"parents": [
+"GO:0033081",
+"GO:0045582"
 ],
 "namespace": "biological_process"
 },
@@ -41176,6 +41408,14 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0035667": {
+"label": "TRIF-dependent toll-like receptor 4 signaling pathway",
+"parents": [
+"GO:0034142",
+"GO:0035666"
+],
+"namespace": "biological_process"
+},
 "GO:0035668": {
 "label": "TRAM-dependent toll-like receptor signaling pathway",
 "parents": [
@@ -42452,6 +42692,13 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0042060": {
+"label": "wound healing",
+"parents": [
+"GO:0009611"
+],
+"namespace": "biological_process"
+},
 "GO:0042088": {
 "label": "T-helper 1 type immune response",
 "parents": [
@@ -43360,6 +43607,14 @@
 "GO:0019899"
 ],
 "namespace": "molecular_function"
+},
+"GO:0042832": {
+"label": "defense response to protozoan",
+"parents": [
+"GO:0001562",
+"GO:0098542"
+],
+"namespace": "biological_process"
 },
 "GO:0042867": {
 "label": "pyruvate catabolic process",
@@ -49427,6 +49682,13 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0050902": {
+"label": "leukocyte adhesive activation",
+"parents": [
+"GO:0045321"
+],
+"namespace": "biological_process"
+},
 "GO:0050904": {
 "label": "diapedesis",
 "parents": [
@@ -52206,6 +52468,13 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0061469": {
+"label": "regulation of type B pancreatic cell proliferation",
+"parents": [
+"GO:0050678"
+],
+"namespace": "biological_process"
+},
 "GO:0061470": {
 "label": "T follicular helper cell differentiation",
 "parents": [
@@ -53942,6 +54211,14 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0070948": {
+"label": "regulation of neutrophil mediated cytotoxicity",
+"parents": [
+"GO:0001910",
+"GO:0002886"
+],
+"namespace": "biological_process"
+},
 "GO:0070972": {
 "label": "protein localization to endoplasmic reticulum",
 "parents": [
@@ -55305,6 +55582,15 @@
 ],
 "namespace": "biological_process"
 },
+"GO:0072539": {
+"label": "T-helper 17 cell differentiation",
+"parents": [
+"GO:0002287",
+"GO:0002292",
+"GO:0042093"
+],
+"namespace": "biological_process"
+},
 "GO:0072540": {
 "label": "T-helper 17 cell lineage commitment",
 "parents": [
@@ -55420,6 +55706,13 @@
 "parents": [
 "GO:0097581",
 "GO:0120039"
+],
+"namespace": "biological_process"
+},
+"GO:0072675": {
+"label": "osteoclast fusion",
+"parents": [
+"GO:0000768"
 ],
 "namespace": "biological_process"
 },
@@ -63265,6 +63558,13 @@
 ],
 "namespace": "biological_process"
 },
+"GO:1904155": {
+"label": "DN2 thymocyte differentiation",
+"parents": [
+"GO:0033077"
+],
+"namespace": "biological_process"
+},
 "GO:1904262": {
 "label": "negative regulation of TORC1 signaling",
 "parents": [
@@ -63508,6 +63808,14 @@
 "GO:0022857"
 ],
 "namespace": "molecular_function"
+},
+"GO:1904692": {
+"label": "positive regulation of type B pancreatic cell proliferation",
+"parents": [
+"GO:0050679",
+"GO:0061469"
+],
+"namespace": "biological_process"
 },
 "GO:1904705": {
 "label": "regulation of vascular associated smooth muscle cell proliferation",
@@ -64024,6 +64332,13 @@
 "parents": [
 "GO:0001938",
 "GO:1905562"
+],
+"namespace": "biological_process"
+},
+"GO:1905603": {
+"label": "regulation of blood-brain barrier permeability",
+"parents": [
+"GO:0043114"
 ],
 "namespace": "biological_process"
 },
@@ -65314,6 +65629,21 @@
 "parents": [
 "GO:2000515",
 "GO:2000517"
+],
+"namespace": "biological_process"
+},
+"GO:2000520": {
+"label": "regulation of immunological synapse formation",
+"parents": [
+"GO:0051249"
+],
+"namespace": "biological_process"
+},
+"GO:2000521": {
+"label": "negative regulation of immunological synapse formation",
+"parents": [
+"GO:0051250",
+"GO:2000520"
 ],
 "namespace": "biological_process"
 },
@@ -68076,6 +68406,12 @@
 "HP:0001638"
 ]
 },
+"HP:0001640": {
+"label": "Cardiomegaly",
+"parents": [
+"HP:0001627"
+]
+},
 "HP:0001643": {
 "label": "Patent ductus arteriosus",
 "parents": [
@@ -68378,6 +68714,12 @@
 "HP:5210419"
 ]
 },
+"HP:0001891": {
+"label": "Iron deficiency anemia",
+"parents": [
+"HP:0001931"
+]
+},
 "HP:0001892": {
 "label": "Abnormal bleeding",
 "parents": [
@@ -68450,6 +68792,12 @@
 "label": "Abnormality of coagulation",
 "parents": [
 "HP:0001871"
+]
+},
+"HP:0001931": {
+"label": "Hypochromic anemia",
+"parents": [
+"HP:0010972"
 ]
 },
 "HP:0001933": {
@@ -68931,6 +69279,12 @@
 "HP:0025722"
 ]
 },
+"HP:0002141": {
+"label": "Gait imbalance",
+"parents": [
+"HP:0001288"
+]
+},
 "HP:0002143": {
 "label": "Abnormal spinal cord morphology",
 "parents": [
@@ -68978,6 +69332,12 @@
 "label": "Postural instability",
 "parents": [
 "HP:0100022"
+]
+},
+"HP:0002174": {
+"label": "Postural tremor",
+"parents": [
+"HP:0002345"
 ]
 },
 "HP:0002180": {
@@ -69099,6 +69459,13 @@
 "label": "Enlarged cisterna magna",
 "parents": [
 "HP:0005445"
+]
+},
+"HP:0002283": {
+"label": "Global brain atrophy",
+"parents": [
+"HP:0002977",
+"HP:0012444"
 ]
 },
 "HP:0002304": {
@@ -69299,6 +69666,12 @@
 "label": "Falls",
 "parents": [
 "HP:0001288"
+]
+},
+"HP:0002529": {
+"label": "Neuronal loss in central nervous system",
+"parents": [
+"HP:0007367"
 ]
 },
 "HP:0002530": {
@@ -70640,6 +71013,12 @@
 "HP:0011446"
 ]
 },
+"HP:0004373": {
+"label": "Focal dystonia",
+"parents": [
+"HP:0001332"
+]
+},
 "HP:0004375": {
 "label": "Neoplasm of the nervous system",
 "parents": [
@@ -71000,6 +71379,12 @@
 "label": "Abnormality of complement system",
 "parents": [
 "HP:0005368"
+]
+},
+"HP:0005340": {
+"label": "Spastic/hyperactive bladder",
+"parents": [
+"HP:0000009"
 ]
 },
 "HP:0005346": {
@@ -71722,6 +72107,12 @@
 "label": "Partial functional complement factor D deficiency",
 "parents": [
 "HP:0004431"
+]
+},
+"HP:0008346": {
+"label": "Increased red cell sickling tendency",
+"parents": [
+"HP:0011895"
 ]
 },
 "HP:0008348": {
@@ -73279,6 +73670,12 @@
 "label": "Abnormal myelination",
 "parents": [
 "HP:0012639"
+]
+},
+"HP:0012450": {
+"label": "Chronic constipation",
+"parents": [
+"HP:0002019"
 ]
 },
 "HP:0012475": {
@@ -75733,6 +76130,12 @@
 "label": "Gastrointestinal ulcer",
 "parents": [
 "HP:0012718"
+]
+},
+"HP:0034280": {
+"label": "Target cells",
+"parents": [
+"HP:0004447"
 ]
 },
 "HP:0034284": {
@@ -82498,12 +82901,6 @@
 "NCBITaxon:91061"
 ]
 },
-"NCBITaxon:1869227": {
-"label": "bacterium",
-"parents": [
-"NCBITaxon:49928"
-]
-},
 "NCBITaxon:188786": {
 "label": "Thermaceae",
 "parents": [
@@ -85040,12 +85437,6 @@
 "label": "Vulpes lagopus",
 "parents": [
 "NCBITaxon:9625"
-]
-},
-"NCBITaxon:49928": {
-"label": "unclassified Bacteria",
-"parents": [
-"NCBITaxon:2"
 ]
 },
 "NCBITaxon:50557": {
@@ -88313,6 +88704,12 @@
 "PR:000000001"
 ]
 },
+"PR:000001850": {
+"label": "cathepsin K",
+"parents": [
+"PR:000040662"
+]
+},
 "PR:000001852": {
 "label": "cytotoxic T-lymphocyte protein 4",
 "parents": [
@@ -88483,6 +88880,12 @@
 },
 "PR:000001935": {
 "label": "syndecan-1",
+"parents": [
+"PR:000000001"
+]
+},
+"PR:000001937": {
+"label": "tartrate-resistant acid phosphatase type 5",
 "parents": [
 "PR:000000001"
 ]
@@ -88695,6 +89098,12 @@
 "label": "cyclin-dependent kinase 1",
 "parents": [
 "PR:000003270"
+]
+},
+"PR:000003450": {
+"label": "B-cell lymphoma 6 protein",
+"parents": [
+"PR:000000001"
 ]
 },
 "PR:000003457": {
@@ -89333,6 +89742,12 @@
 "label": "alpha-amylase 1",
 "parents": [
 "PR:000000001"
+]
+},
+"PR:000040662": {
+"label": "cathepsin-like protease",
+"parents": [
+"PR:000036194"
 ]
 },
 "PR:000041244": {
@@ -94806,11 +95221,6 @@
 "replaced_by": [
 "GO:0051726"
 ],
-"consider": []
-},
-"GO:0007083": {
-"why": "obsolete",
-"replaced_by": [],
 "consider": []
 },
 "GO:0007568": {

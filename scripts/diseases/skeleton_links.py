@@ -70,7 +70,7 @@ def flipped(node: Node) -> bool:
     as a chain whose sign reads wrong (tests/test_skeleton_links.py)."""
     if node.node_kind == "other":  # a biomarker DisMech says is low in the disease ("Cortisol", presence DECREASED),
         # unless its name already says so ("Reduced acid alpha-mannosidase activity")
-        return node.presence == "DECREASED" and not LOW.search(node.name)
+        return node.presence.upper() == "DECREASED" and not LOW.search(node.name)
     if node.node_kind != "step":
         return False
     base = node.curie.split("&", 1)[0]
@@ -107,6 +107,13 @@ def text_of(node: Node) -> str:
 # Papers a person found by Europe PMC sentence search, read after DisMech's (G3.12n).
 HAND_SEEDS: dict[str, dict[str, list[str]]] = {
     "sickle_cell_disease": {"vasoOcclusion__chestPain": ["1869989", "1672922", "7637747"]},
+    # PubMed abstract sentence search (Europe PMC down), G3.15ac
+    "rett_syndrome": {
+        "reducedSynapseAndDendriticSpineDensity__autisticBehavior": ["41742408", "34781058", "32332993", "33550075", "23483716"],
+        "alteredNeuronalCalciumSignalingAndElectrophysiology__bruxism": ["38829611", "11874505", "25889171", "26022906", "23794697"],
+        "dysregulatedNeuronalGeneExpression__reducedNeuronalSomaSize": ["16446138", "27781091"],
+        "reducedNeuronalSomaSize__secondaryMicrocephaly": ["25792865", "42360756"],
+    },
 }
 
 

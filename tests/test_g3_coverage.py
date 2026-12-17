@@ -145,7 +145,8 @@ def test_real_repo_g3_baseline() -> None:
     # G3.17s: +5 statements (NR4A2, TMEM175, CTSB, ITPKB, CD38); 8 more gene links reach the bar
     # G3.13g: visual hallucination gains its statement
     # G3.13i: +3 statements (the three new symptom links that found a sound quote)
-    assert pd.readouts.statement_count == 122  # 119 before G3.13i; 118 before G3.13g; 113 before G3.17s; 98 before G3.16d; 99 before G3.13f
+    # G3.18a: cortical atrophy's sound quote (G3.13i) rendered at last; 1 paper, below the bar
+    assert pd.readouts.statement_count == 123  # 122 before G3.18a; 119 before G3.13i; 118 before G3.13g; 113 before G3.17s; 98 before G3.16d; 99 before G3.13f
     # 49 before G3.13b, 52 before G3.13c, 56 before G3.16a, 58 before G3.16c, 64 before G3.17f, 67 before G3.16e
     # 76 since G3.13e, 78 since G3.17p, 82 since G3.13f, 84 since G3.17q; 99 since G3.16d (15 links reached the bar)
     assert pd.readouts.qualifying_link_count == 114  # G3.17t: VPS13C reaches the 2-paper bar; 113 before; 110 before G3.13i; 107 before G3.13g (dystonia, monotonic speech, visual hallucination); 99 before G3.17s
@@ -154,18 +155,19 @@ def test_real_repo_g3_baseline() -> None:
         # G3.16d: +12 of the reread links are established; PR 163's review keeps a paper's sound dissent beside its
         # support, so LRRK2 autophagy, intestinal tight junction and entacapone fall to unsupported (65 and 44 before)
         "established": 68,  # G3.13i: +neuronal loss; 62 before G3.17s
-        "unsupported": 50,  # G3.13i: +hyperactive bladder, +postural tremor; 47 before G3.17s; 41 before G3.16d (G3.16d's reread links that fell short of the bar stay unsupported)
+        "unsupported": 51,  # G3.18a: +cortical atrophy (1 paper, rendered at last); 50 before. G3.13i: +hyperactive bladder, +postural tremor; 47 before G3.17s; 41 before G3.16d (G3.16d's reread links that fell short of the bar stay unsupported)
         "contested": 4,  # G3.13g: +visual hallucination (20563819 against); 4 before G3.17s (FBXO7, 1 for and 1 against, now 5 for); GPNMB (G3.17q) stays contested
         "refuted": 0,
     }
     # G3.16d: +1 against (PP2A); PR 163's review: +3 (LRRK2 autophagy, intestinal tight junction and entacapone keep
     # the sound dissent of a paper that also supports them)
     assert pd.readouts.links_with_sound_quote_against == 18  # 17 before G3.13g; 16 before G3.17s (+TMEM175); 12 before G3.16d
-    assert pd.readouts.human_evidence_count == 78  # 76 before G3.13i; 72 before G3.13g; 65 before G3.16d
+    # G3.18a: Opus's study types reach the marks: 42824211, 42263400, 42572736, 42905881, 42921079 now human (+5)
+    assert pd.readouts.human_evidence_count == 84  # 79 before G3.18a's recheck fix; +1 cortical atrophy; 78 before; 76 before G3.13i; 72 before G3.13g; 65 before G3.16d
     # G3.16d +72 (the 15 reread links' sound quotes); PR 163's review: +3 dissents, -1 Slc10a4 quote; 373 before
     # G3.13g +6 (dystonia 1, monotonic speech 1, visual hallucination 4)
     # G3.13i +8 (hyperactive bladder 2, postural tremor 2, neuronal loss 4); G3.17t +2 VPS13C sound supports (37001140, 40211074)
-    assert pd.readouts.evidence_count == 498  # 496 before G3.17t; 488 before G3.13i; 482 before G3.13g; 447 before G3.17s
+    assert pd.readouts.evidence_count == 500  # G3.16f: +1 independent REM paper (41548850); 499 before: G3.18a +1 cortical atrophy; 498 before; 496 before G3.17t; 488 before G3.13i; 482 before G3.13g; 447 before G3.17s
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),

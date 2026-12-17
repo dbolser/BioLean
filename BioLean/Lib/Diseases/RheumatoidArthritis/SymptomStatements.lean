@@ -22,8 +22,8 @@ def cytokines_arthritis : Statement where
   claim := .effect s_inflammatoryCytokineProduction .pos (.phenotype p_erosiveArthritis)
   evidence := [
     { pmid := 20193003, year := 2010, kind := .review, polarity := .supports, note := "Fibroblast-like synoviocytes (FLS) in the synovial intimal lining also play a key role by producing cytokines that perpetuate inflammation and proteases that contribute to cartilage destruction." },
-    { pmid := 42941807, year := 2026, kind := .mechanistic, polarity := .supports, note := "The original Tg197 model demonstrated TNF-α’s central role: constitutive expression of human TNF-α caused spontaneous chronic inflammatory polyarthritis, while a TNF-neutralizing antibody prevented disease development [18]." },
-    { pmid := 42983569, year := 2026, kind := .review, polarity := .supports, note := "In addition to promoting bone erosion, these pro-inflammatory cytokines directly aggravate joint inflammation by activating synovial fibroblasts, macrophages, and infiltrating immune cells, leading to synovial hyperplasia, pannus formation, and persistent inflammatory responses within the joint microenvironment [7]." },
+    { pmid := 42941807, year := 2026, kind := .review, polarity := .supports, note := "The original Tg197 model demonstrated TNF-α’s central role: constitutive expression of human TNF-α caused spontaneous chronic inflammatory polyarthritis, while a TNF-neutralizing antibody prevented disease development [18]." },
+    { pmid := 42983569, year := 2026, kind := .mechanistic, polarity := .supports, note := "In addition to promoting bone erosion, these pro-inflammatory cytokines directly aggravate joint inflammation by activating synovial fibroblasts, macrophages, and infiltrating immune cells, leading to synovial hyperplasia, pannus formation, and persistent inflammatory responses within the joint microenvironment [7]." },
     { pmid := 43093595, year := 2026, kind := .review, polarity := .supports, note := "These findings suggest that IL-17A-dependent macrophage dysregulation maintains synovitis through the production of inflammatory cytokines, modification of macrophage–synoviocyte interaction and inhibition of inflammation resolution." }
   ]
 
@@ -180,7 +180,7 @@ def bCells_nodule : Statement where
   text := "B cell and plasma cell responses raises subcutaneous nodules"
   claim := .effect s_bCellAndPlasmaCellResponses .pos (.phenotype subcutaneousNodule)
   evidence := [
-    { pmid := 42005197, year := 2026, kind := .observational, polarity := .supports, note := "The pathogenesis of rheumatoid nodules involves immune complex deposition, complement activation, and subsequent granulomatous inflammation leading to central necrosis and peripheral fibrosis [9]." }
+    { pmid := 42005197, year := 2026, kind := .review, polarity := .supports, note := "The pathogenesis of rheumatoid nodules involves immune complex deposition, complement activation, and subsequent granulomatous inflammation leading to central necrosis and peripheral fibrosis [9]." }
   ]
 
 def bCells_neutropenia : Statement where
@@ -265,7 +265,7 @@ def autoimmune_nodule : Statement where
   claim := .effect s_autoimmuneResponse .pos (.phenotype subcutaneousNodule)
   evidence := [
     { pmid := 34248985, year := 2021, kind := .observational, polarity := .supports, note := "Immune complexes containing anti-α501-515cit antibodies and rheumatoid factors might be involved in the development of rheumatoid nodules on the HLA-DRB1*04:01 background." },
-    { pmid := 42005197, year := 2026, kind := .review, polarity := .supports, note := "The pathogenesis of rheumatoid nodules involves immune complex deposition, complement activation, and subsequent granulomatous inflammation leading to central necrosis and peripheral fibrosis [9]." }
+    { pmid := 42005197, year := 2026, kind := .observational, polarity := .supports, note := "The pathogenesis of rheumatoid nodules involves immune complex deposition, complement activation, and subsequent granulomatous inflammation leading to central necrosis and peripheral fibrosis [9]." }
   ]
 
 -- cytokines_jointSwelling: no sound quote, no statement.

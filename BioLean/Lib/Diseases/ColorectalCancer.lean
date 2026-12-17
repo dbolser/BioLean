@@ -16,7 +16,7 @@ def s_adenomaCarcinomaSequence : Entity .phenotype := ⟨"BIOLEAN:colorectal_can
 def s_apcLossInIntestinalStemCells : Entity .phenotype := ⟨"BIOLEAN:colorectal_cancer.apc_loss_in_intestinal_stem_cells", "APC Loss in Intestinal Stem Cells"⟩
 def s_gucy2cTumorSuppressiveAxisSilencing : Entity .process := ⟨"GO:0007168", "receptor guanylyl cyclase signaling pathway"⟩
 def s_wntAndRASPathwayCooperation : Entity .phenotype := ⟨"BIOLEAN:colorectal_cancer.wnt_and_ras_pathway_cooperation", "WNT and RAS Pathway Cooperation"⟩
-def s_liverTropismAndHepaticColonization : Entity .process := ⟨"GO:0016477", "cell migration"⟩
+def s_liverTropismAndHepaticColonization : Entity .phenotype := ⟨"BIOLEAN:colorectal_cancer.liver_tropism_and_hepatic_colonization", "Liver Tropism and Hepatic Colonization"⟩
 def s_emtLinkedInvasiveDissemination : Entity .phenotype := ⟨"BIOLEAN:colorectal_cancer.emt_linked_invasive_dissemination", "EMT-Linked Invasive Dissemination"⟩
 def s_anoikisEscape : Entity .phenotype := ⟨"BIOLEAN:colorectal_cancer.anoikis_escape", "Anoikis Escape"⟩
 def s_angiogenicRemodeling : Entity .process := ⟨"GO:0001525", "angiogenesis"⟩
@@ -52,8 +52,8 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0007168", label := "receptor guanylyl cyclase signaling pathway", modifier := "DECREASED" }] },
   { name := "WNT and RAS Pathway Cooperation", target := .phenotype s_wntAndRASPathwayCooperation, curie := s_wntAndRASPathwayCooperation.curie,
     grounding := .severalTerms, annotations := [{ slot := "biological_processes", curie := "GO:0016055", label := "Wnt signaling pathway", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:0000165", label := "MAPK cascade", modifier := "INCREASED" }] },
-  { name := "Liver Tropism and Hepatic Colonization", target := .process s_liverTropismAndHepaticColonization, curie := s_liverTropismAndHepaticColonization.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0016477", label := "cell migration", modifier := "INCREASED" }] },
+  { name := "Liver Tropism and Hepatic Colonization", target := .phenotype s_liverTropismAndHepaticColonization, curie := s_liverTropismAndHepaticColonization.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0016477", label := "cell migration", modifier := "INCREASED" }] },
   { name := "EMT-Linked Invasive Dissemination", target := .phenotype s_emtLinkedInvasiveDissemination, curie := s_emtLinkedInvasiveDissemination.curie,
     grounding := .severalTerms, annotations := [{ slot := "biological_processes", curie := "GO:0001837", label := "epithelial to mesenchymal transition", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:0030335", label := "positive regulation of cell migration", modifier := "INCREASED" }] },
   { name := "Anoikis Escape", target := .phenotype s_anoikisEscape, curie := s_anoikisEscape.curie,
@@ -79,7 +79,7 @@ def links : List UnsignedLink := [
   { id := "liverTropismAndHepaticColonization__seedAndSoilMicroenvironmentSupport", agent := s_liverTropismAndHepaticColonization, target := .process s_seedAndSoilMicroenvironmentSupport, targetKind := .step },
   { id := "liverTropismAndHepaticColonization__angiogenicRemodeling", agent := s_liverTropismAndHepaticColonization, target := .process s_angiogenicRemodeling, targetKind := .step },
   { id := "emtLinkedInvasiveDissemination__anoikisEscape", agent := s_emtLinkedInvasiveDissemination, target := .phenotype s_anoikisEscape, targetKind := .step },
-  { id := "anoikisEscape__liverTropismAndHepaticColonization", agent := s_anoikisEscape, target := .process s_liverTropismAndHepaticColonization, targetKind := .step },
+  { id := "anoikisEscape__liverTropismAndHepaticColonization", agent := s_anoikisEscape, target := .phenotype s_liverTropismAndHepaticColonization, targetKind := .step },
   { id := "pdlim4UpregulationAfterChemotherapy__pi3kAktMTORActivationUnderChemotherapeuticStress", agent := s_pdlim4UpregulationAfterChemotherapy, target := .process s_pi3kAktMTORActivationUnderChemotherapeuticStress, targetKind := .step },
   { id := "pi3kAktMTORActivationUnderChemotherapeuticStress__sphingomyelinAccumulation", agent := s_pi3kAktMTORActivationUnderChemotherapeuticStress, target := .process s_sphingomyelinAccumulation, targetKind := .step },
   { id := "sphingomyelinAccumulation__chemoresistantCancerStemCellPhenotype", agent := s_sphingomyelinAccumulation, target := .phenotype s_chemoresistantCancerStemCellPhenotype, targetKind := .step }
@@ -97,7 +97,7 @@ def skeleton : Skeleton where
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
     skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
     skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (13, 6, 4, 3, 0, 0, 0, 6, 0, 3)
+  (13, 5, 4, 3, 0, 1, 0, 6, 0, 3)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (10, 10, 0, 0, 0, 0, 10)

@@ -20,8 +20,8 @@ def s_betaCellDysfunction : Entity .process := (⟨"GO:0030073", "insulin secret
 def s_hepaticGlucoseOverproduction : Entity .process := (⟨"GO:0006094", "gluconeogenesis"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000182", "hepatocyte"⟩ : Entity .cellType) }
 def s_mitochondrialDysfunctionAndOxidativeStress : Entity .phenotype := ⟨"BIOLEAN:type_2_diabetes.mitochondrial_dysfunction_and_oxidative_stress", "Mitochondrial Dysfunction and Oxidative Stress"⟩
 def s_ceramideAccumulation : Entity .process := ⟨"GO:0046513", "ceramide biosynthetic process"⟩
-def s_diacylglycerolAccumulation : Entity .function := (⟨"GO:0004697", "diacylglycerol-dependent serine/threonine kinase activity"⟩ : Entity .function).inCtx { cellType := some (⟨"CL:0000188", "cell of skeletal muscle"⟩ : Entity .cellType) }
-def s_isletAmyloidPolypeptideOligomerProteotoxicity : Entity .process := (⟨"GO:0051260", "protein homooligomerization"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000169", "type B pancreatic cell"⟩ : Entity .cellType) }
+def s_diacylglycerolAccumulation : Entity .phenotype := ⟨"BIOLEAN:type_2_diabetes.diacylglycerol_accumulation", "Diacylglycerol Accumulation"⟩
+def s_isletAmyloidPolypeptideOligomerProteotoxicity : Entity .phenotype := ⟨"BIOLEAN:type_2_diabetes.islet_amyloid_polypeptide_oligomer_proteotoxicity", "Islet Amyloid Polypeptide Oligomer Proteotoxicity"⟩
 def s_incretinAxisDysfunction : Entity .phenotype := ⟨"BIOLEAN:type_2_diabetes.incretin_axis_dysfunction", "Incretin Axis Dysfunction"⟩
 def s_chronicHyperglycemia : Entity .phenotype := ⟨"BIOLEAN:type_2_diabetes.chronic_hyperglycemia", "Chronic Hyperglycemia"⟩
 def s_glp1ReceptorEngagementIncretinMimeticTarget : Entity .function := ⟨"GO:0044508", "glucagon-like peptide 1 receptor activity"⟩
@@ -67,10 +67,10 @@ def steps : List Step := [
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000169", label := "type B pancreatic cell" }, { slot := "cell_types", curie := "CL:0000188", label := "cell of skeletal muscle" }, { slot := "biological_processes", curie := "GO:0006979", label := "response to oxidative stress" }, { slot := "biological_processes", curie := "GO:0000422", label := "autophagy of mitochondrion" }] },
   { name := "Ceramide Accumulation", target := .process s_ceramideAccumulation, curie := s_ceramideAccumulation.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000188", label := "cell of skeletal muscle" }, { slot := "cell_types", curie := "CL:0000169", label := "type B pancreatic cell" }, { slot := "biological_processes", curie := "GO:0046513", label := "ceramide biosynthetic process", modifier := "INCREASED" }] },
-  { name := "Diacylglycerol Accumulation", target := .activity s_diacylglycerolAccumulation, curie := s_diacylglycerolAccumulation.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000188", label := "cell of skeletal muscle" }, { slot := "molecular_functions", curie := "GO:0004697", label := "diacylglycerol-dependent serine/threonine kinase activity", modifier := "INCREASED" }] },
-  { name := "Islet Amyloid Polypeptide Oligomer Proteotoxicity", target := .process s_isletAmyloidPolypeptideOligomerProteotoxicity, curie := s_isletAmyloidPolypeptideOligomerProteotoxicity.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000169", label := "type B pancreatic cell" }, { slot := "biological_processes", curie := "GO:0051260", label := "protein homooligomerization", modifier := "INCREASED" }] },
+  { name := "Diacylglycerol Accumulation", target := .phenotype s_diacylglycerolAccumulation, curie := s_diacylglycerolAccumulation.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000188", label := "cell of skeletal muscle" }, { slot := "molecular_functions", curie := "GO:0004697", label := "diacylglycerol-dependent serine/threonine kinase activity", modifier := "INCREASED" }] },
+  { name := "Islet Amyloid Polypeptide Oligomer Proteotoxicity", target := .phenotype s_isletAmyloidPolypeptideOligomerProteotoxicity, curie := s_isletAmyloidPolypeptideOligomerProteotoxicity.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000169", label := "type B pancreatic cell" }, { slot := "biological_processes", curie := "GO:0051260", label := "protein homooligomerization", modifier := "INCREASED" }] },
   { name := "Incretin Axis Dysfunction", target := .phenotype s_incretinAxisDysfunction, curie := s_incretinAxisDysfunction.curie,
     grounding := .severalTerms, annotations := [{ slot := "genes", curie := "hgnc:11641", label := "TCF7L2" }, { slot := "cell_types", curie := "CL:0000169", label := "type B pancreatic cell" }, { slot := "cell_types", curie := "CL:0000164", label := "enteroendocrine cell" }, { slot := "biological_processes", curie := "GO:0141156", label := "cAMP/PKA signal transduction" }, { slot := "biological_processes", curie := "GO:0050796", label := "regulation of insulin secretion" }] },
   { name := "Chronic Hyperglycemia", target := .phenotype s_chronicHyperglycemia, curie := s_chronicHyperglycemia.curie,
@@ -139,7 +139,7 @@ def skeleton : Skeleton where
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
     skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
     skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (13, 7, 0, 5, 1, 0, 0, 10, 0, 6)
+  (13, 5, 0, 5, 1, 2, 0, 10, 0, 6)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (14, 10, 4, 0, 0, 17, 0)

@@ -3,7 +3,7 @@
 One entity per step, one unsigned link per DisMech link, DisMech's cited PMIDs as candidates.
 The Lean types are in `BioLean/Lib/Diseases/Skeleton.lean`; the rules are in `docs/disease-skeletons.md`.
 
-    uv run python scripts/diseases/dismech_skeleton.py             # the 31 pinned diseases
+    uv run python scripts/diseases/dismech_skeleton.py             # the 33 pinned diseases
     uv run python scripts/diseases/dismech_skeleton.py --compile   # and compile each module
     uv run python scripts/diseases/dismech_skeleton.py --file X.yaml --slug x --out X.lean
 
@@ -43,10 +43,11 @@ STEP_TERMS_PATH = DISEASES_DIR / "step_terms.tsv"
 # How many small diseases to take from each category, in the order of `small.tsv`.
 SMALL_PICK = {"inborn_error_of_immunity": 4, "alevel": 3, "single_gene_dismech": 3}
 # Small diseases added by name after that pick: the nearest of G3.12b's complete checklists (G3.12d),
-# then the 8 single-gene diseases Dan's D3 swapped in (G3.15).
+# then the 8 single-gene diseases Dan's D3 swapped in (G3.15), then two more on the small list with a DisMech file (G3.12u).
 SMALL_ADDED = ("atypical_hemolytic_uremic_syndrome", "sickle_cell_disease", "hemophilia_a",
                "gaucher_disease", "fabry_disease", "alpha_mannosidosis", "achondroplasia", "rett_syndrome",
-               "adrenoleukodystrophy", "cystinosis", "friedreich_ataxia")
+               "adrenoleukodystrophy", "cystinosis", "friedreich_ataxia",
+               "phenylketonuria", "cerebrotendinous_xanthomatosis")
 # D3 (Dan, 2026-12-13) took cholera off the small list; its G3.3 skeleton stays, picked where it was.
 SWAPPED_OUT_SKELETONS = ({"slug": "cholera", "category": "alevel", "dismech_file": "Cholera.yaml"},)
 
@@ -330,6 +331,11 @@ def convert(doc: dict, slug: str, source_file: str,
             if target is None:
                 section, term, presence = elsewhere.get(name, (None, None, ""))
                 node_kind = "other" if section else "unresolved"
+                # A biomarker on a step's own term is that pool measured in a fluid (serum 7-dehydrocholesterol,
+                # urinary phenylpyruvate): on the term, a link to it would be the step raising itself, or a second
+                # node for another step's entity (G3.4c). It takes a local id; DisMech's term stays in its name.
+                if term and term[0] in on_term:
+                    term = None
                 if term:
                     (curie, label), kind = term, KIND_OF_PREFIX.get(term[0].split(":")[0], "phenotype")
                 else:
@@ -447,7 +453,7 @@ def render(sk: Skeleton, source: str) -> str:
 
 
 def pinned_diseases() -> list[tuple[str, str, str]]:
-    """(slug, size, DisMech file) for the 31 diseases: every large one with a file, ten small by category
+    """(slug, size, DisMech file) for the 33 diseases: every large one with a file, ten small by category
     from `small.tsv`, then the `SMALL_ADDED` ones."""
     picked: list[tuple[str, str, str]] = []
     with (DISEASES_DIR / "large.tsv").open(encoding="utf-8") as fh:

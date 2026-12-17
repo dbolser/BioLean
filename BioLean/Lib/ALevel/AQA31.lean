@@ -539,7 +539,7 @@ def aqa_3_1_2_8_n : Statement where
 def aqa_3_1_2_8_o : Statement where
   id := "aqa-3.1.2-8.o"
   text := "Glycogen is the storage carbohydrate of animal cells"
-  claim := .rel ⟨.ro, 87, false⟩ (e_CHEBI_28087.inCtx { cellType := e_CL_0000548 }) e_BLN_storage_carbohydrate
+  claim := .rel ⟨.ro, 87, false⟩ (e_CHEBI_28087.inCtx { cellType := e_CL_0000000, taxon := e_NCBITaxon_33208 }) e_BLN_storage_carbohydrate
   evidence := []
 /-- Glycogen has 1,4 glycosidic bonds -/
 def aqa_3_1_2_8_p : Statement where

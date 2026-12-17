@@ -2,10 +2,170 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-17 (G2.8h: classes for Reactome's last bare entities)
+
+- **Reactome reactions stated in full with a paper: 1,677 to 1,779 of 1,917 (87.5 to 92.8 percent).** The 15 bare
+  entities G2.8c could not class now have a class chosen by hand, with a reason each: "MV dsRNA intermediate form",
+  which Reactome links to DNA, is double-stranded RNA (29 reactions; a report to Reactome is drafted); five cell
+  surfaces are GO's cell surface and so components, not molecules; the antigens are protein, polypeptide, unfolded
+  protein, glycan, antigen or phosphoantigen; the unknown TLR10 ligand stays "molecular entity", which is all that is
+  known. 110 reactions lose "entity with no id", 102 become lossless. 37 such reactions remain (viral RNAs with a
+  shared sequence record; a proposal is written). `docs/g2-reactome-import.md`, "G2.8h".
+
+## 2026-12-17 (G2.18g: mouse sorting gates, sample of 10)
+
+- **0 of 10 group-F cells gained all three quotes; the cells share stays 261 of 576.** These are ImmGen's mouse
+  sorting gates (Ly49 and CD94 NK subsets, MHC-II monocyte splits, langerin and CD103 dendritic cells). Papers write
+  about them, but only under the gate's name: "Ly49H(+)NK1.1(+) NK cells" or "Ly6C+MHCII+ monocytes" says nothing
+  the name does not already say, so Opus turns down the lineage and marker quotes. Functions were easier (5 of 10 cells
+  got one). Four cells got two of three. By rule 5 the other 59 group-F cells are left alone. They could only count
+  if a name-entailed lineage and marker were allowed (G2.16f, Blocked on Dan).
+
+## 2026-12-17 (G3.22: the join bar counts each supporting paper once)
+
+- **No merged gene count moves.** The counters already took supports only; a preprint and its article now count as
+  one paper (`data/evidence/paper_versions.tsv`, filled from PubMed's preprint `UpdateIn` links). Of 3,783 PMIDs in
+  the evidence, 6 are preprints and none sits beside its own article on a link. Seven gene links in RA, type 2
+  diabetes, asthma and CAD reach 2 papers only if a refute is counted; none is claimed joined. Detail:
+  `docs/g3-joins.md`, "G3.22".
+
+## 2026-12-17 (G3.17d: Alzheimer's 28 GO-placed genes, open search)
+
+- **Alzheimer's genes 0 to 10 of 51 at the 2-paper bar.** ADAM10, ABCA7, BIN1, SORL1, PICALM, ABI3, APH1B, PLCG2, MME
+  and PSEN1 join (300 papers, PubMed abstracts only since Europe PMC was down, Opus recheck; 44 sound quotes, 40
+  supporting and 4 refuting). PSEN2 and GRN have one paper each, CD33 one paper each way, 15 genes none. The first
+  write-up said 12: it counted CD33 (one supporting, one refuting) and GRN, whose two papers are one article and its
+  own bioRxiv preprint (36865171 turned down as a duplicate of 37974165). No person has checked the marks.
+  `docs/g3-joins.md`, "G3.17d".
+
+## 2026-12-17 (G3.15ac: Rett syndrome, autistic behaviour and absent speech)
+
+- **Rett syndrome's lowest share 17.4 to 21.7 percent (symptoms 8 to 10 of 46).** Hand seeds from a PubMed sentence
+  search (Europe PMC down) joined autistic behaviour (spine loss leads to autism-like behaviour, 34781058, 33550075)
+  and gave the soma-size step's incoming link 2 sound papers (16446138, 27781091). A G3.15b turn-down of absent
+  speech's one quote (24605086) was wrong: its second sentence names impaired synaptic plasticity and network
+  dysfunction as the cause, so it is undone. Bruxism, global developmental delay and secondary microcephaly stay
+  short, and step 7 with microcephaly. Detail: `docs/g3-joins.md`, "G3.15ac".
+
+## 2026-12-17 (G3.20: ChEMBL targets do not pick a treatment's step)
+
+- **The automatic route agrees with the hand pick for 2 of 10 sampled treatments (bar: 8), and for 36 of 175 over every
+  hand-joined treatment that names a step.** The route is ChEMBL's target and action, joined to steps through GO
+  (`chembl_target_steps.tsv`, `gene_steps.tsv`). It fails because GO annotates the target's own process, not the disease
+  event the drug changes (96 drugs: no step reached, or another step), because a target reaches a median of 4 steps with
+  nothing to rank them (21), because the target is in a pathogen or is not a protein (28), and because ChEMBL has no
+  mechanism (13). Not built; `data/diseases/joins/treatment_step_check.tsv` stays as a hint. `docs/g3-joins.md`,
+  "G3.20".
+
+## 2026-12-16 (G3.4d: six marked step terms that do not name their step)
+
+- **6 more steps are local; no G3 share moves.** G3.12g read the 82 steps whose one term DisMech marks INCREASED,
+  DECREASED or GAIN_OF_FUNCTION and listed 6 where the term may not be the step. All 6 are a part, cause or consequence
+  of the step, so each has a `local` row in `data/diseases/step_terms.tsv` (6 rows, a reason each; local
+  `.relatedTerm` steps 33 to 39 of 430): alpha-mannosidosis's "Immune deficiency and recurrent infections" (innate
+  immune response; its quotes also cover T-cell and humoral immunity), Alzheimer's "Selective Vulnerability of RORB+
+  Entorhinal Excitatory Neurons" (amyloid fibril formation, which is neither the vulnerability nor tau tangles), type 2
+  diabetes's "Diacylglycerol Accumulation" (DAG-dependent kinase activity, its effect) and "Islet Amyloid Polypeptide
+  Oligomer Proteotoxicity" (protein homooligomerization: a new toxic species, G3.12g's exception), colorectal
+  cancer's "Liver Tropism and Hepatic Colonization" (cell migration) and Chediak-Higashi's "Accelerated Phase"
+  (phagocytosis). The converter needed no change: a `local` row works on a marked term.
+- **Alpha-mannosidosis's immune claims now read the right way round.** "innate immune response lowers recurrent
+  respiratory infections" is now "immune deficiency and recurrent infections raises recurrent respiratory infections":
+  the same sign in effect, stated on the step. 10 skeleton links and 1 symptom-placement link change claim; 5
+  searched statements re-rendered from cache (`link_evidence.py review`, no search, no model call) with the same
+  quotes, marks and beliefs. Type 2 diabetes's two links keep their claims (both read "lowers" either way); the other
+  three diseases have no links file. Gene placements (`gene_steps.tsv`) read every DisMech annotation, not the
+  grounding, so they do not move. `g3.py` prints the same report, text and JSON, before and after.
+- **CLNK moves from RA's step 15 to step 1 (G3.4e).** Its meaning still read step 15 as leukocyte activation, the
+  reading G3.4b retired. CLNK is an immunoreceptor adaptor for B-cell, T-cell and mast-cell receptor signalling, so it
+  now claims "raises the autoimmune response" (step 1, lymphocyte activation). Unsearched and with no sound quote
+  before, so no share moves.
+
+## 2026-12-16 (G3.4c: a biomarker on a step's term; EOMES moved to cytokine production)
+
+- **A link from a step to a biomarker on the same term no longer reads as the step raising itself.** Three skeletons
+  had one: Smith-Lemli-Opitz (7-dehydrocholesterol accumulation to serum 7-dehydrocholesterol), phenylketonuria
+  (phenylketone accumulation to phenylpyruvic acid, both phenylpyruvate) and, found by the scan, cerebrotendinous
+  xanthomatosis (plasma and tissue cholestanol, on the term its ocular deposition step also takes). `convert` now
+  gives such a biomarker a local id (DisMech calls each a readout of the step: the pool measured in serum, urine or
+  plasma). No link was searched, so no measure moves. Rule 4 in `docs/disease-skeletons.md`.
+- **EOMES's 3 sound quotes say IFN-gamma production, not synovial cellular heterogeneity.** Reread on disk (no
+  search): siRNA knockdown in human CD8 T cells lowers IFN-gamma (17566017), EOMES knockout NK cells make less
+  IFN-gamma and TNF (37279078), and a review says EOMES directly regulates perforin and IFN-gamma (42553973). Since
+  G3.4b step 15 is the synovium's cell make-up, which none of them names, so EOMES moves by hand to step 2,
+  inflammatory cytokine production, which all three state. The one quote against (EOMES lowers CD226 and so CD8
+  T-cell activation, 42757465) names no cytokine and is turned down for the new link. RA's shares do not move (EOMES
+  stays joined at 3 papers; step 15 still joins through cartilage and bone destruction); EOMES's statement goes from
+  unsupported to established, and its 2 chains through step 15 become 7 through cytokine production.
+
+## 2026-12-16 (G2.20a: the cell and inborn-error marks need no review rerun)
+
+- **Nothing moves, and the rerun G3.18a asked for would have been wrong.** The 22 `immune_cells*` and `iei-steps`
+  folders are the first of two votes: `cell_quotes.py pin` and `paper_steps.py` count a quote only when Haiku's row
+  and Opus's row (the `-opus` folder) both mark it sound and supporting, and take study type, species and object from
+  Opus's own row. So Opus already sets everything G3.18a found "left behind" (study type 44 rows, species 71, object
+  7). A `review --recheck` merge would make Opus alone decide: it would add one quote (short-lived plasma cell
+  carries MKI67, a mouse paper Haiku read as refuting). Species and object stay out of `VERDICT`; `link_evidence.py`
+  now refuses `--recheck` on these folders. Rerun offline: `pin` and `paper_steps.py` leave their files unchanged
+  (507 confirmed cell quotes; 28 inborn-error quotes), `import_cl.py --check` and `import_iei.py --check` pass. G2
+  stays 45.3 percent (cells 261 of 576, 209 without mouse evidence; inborn errors 466 of 559).
+
+## 2026-12-16 (G3.18a: the recheck's study type reaches the marks)
+
+- **A recheck that keeps the mark but reads the study type otherwise now wins** (`apply_recheck`, `VERDICT`). Before,
+  the first checker's study type stood, and with it the evidence weight (review 0.6, animal 0.7, human or cell 0.5).
+  Opus is the better reader, so its study type counts. `review` rerun for all 33 disease statement files (no search,
+  no model call): 58 statements change belief, by -0.200 to +0.100; 2 cross the 0.8 "established" line, both asthma:
+  formoterol lowers bronchoconstriction rises to established (0.778 to 0.829) and CC16 loss raises Th2 signalling
+  falls to unsupported (0.824 to 0.769). No coverage share moves: sound flags and marks are unchanged. Parkinson's
+  human evidence 79 to 84. The run also rendered one quote G3.13i left out (Parkinson's cortical atrophy, 1 paper).
+  Immune-cell and inborn-error step marks have the same gap (study type 44 rows; for cells also species 71 and object 7,
+  which the fix leaves out) and were not rerun: G2.20a.
+
+## 2026-12-16 (G3.15b: Rett syndrome, signed; search stopped by a Europe PMC outage)
+
+- **Two Rett steps were on a GO term that is not the step**, as Fabry's sweat secretion was: glial injury of
+  neurons on dendrite morphogenesis, and reduced neuronal soma size on neuron projection morphogenesis. Both are
+  local now (`step_terms.tsv`); the three links they flipped read "raises" again, as DisMech states them. All 29
+  meanings are written by hand (compound steps by part, D5 on every symptom).
+- **MECP2 goes on step 2 (loss of MeCP2 epigenetic regulation) by hand**, as FXN in Friedreich ataxia: curated GO
+  reaches no Rett step, since every step its terms touch is local.
+- The paper fetch stopped at 17 of 29 links: Europe PMC answered 503 to every request from about 21:30 UTC. No
+  share moved. `docs/g3-joins.md`, "G3.15b: Rett syndrome".
+
+## 2026-12-16 (G1.13v: three retired A-level terms and Kimball's "bacterium" re-grounded)
+
+- **Retired terms re-grounded by meaning, not by the ontology's replacement.** CL's replacement for animal cell and
+  somatic cell is CL:0000000 "cell", which drops the word that matters. Animal cell is now cell in Metazoa (CL's own
+  definition of the retired term); somatic cell and mitotic chromosome decondensation (GO retired it as spontaneous,
+  no replacement) are local. Kimball's "bacteria" is Bacteria (NCBITaxon:2), not the unclassified taxon "bacterium",
+  so "unclassified Bacteria" leaves the closure. The A-level read-back no longer says "adult somatic cells" for
+  somatic cells (round 3's label, carried over by curie).
+- **G1 98.0 to 97.7 percent (295 to 294 of 301).** 3 rows judged again; 3.2.1.1-1 goes to in part on 3 of 3 Haiku
+  draws for its hedged claims (granum "in most cases", lysosome inputs "in some cases"), and a control on the old
+  wording does the same: its earlier whole was the draws' luck. Opus calls all 3 whole. Facts stated 768 to 764.
+  `docs/g1-judge.md`, "G1.13v".
+
+## 2026-12-16 (G3.15b: cystinosis, signed and searched)
+
+- **Cystinosis: symptoms 0 to 28 of 92 (30.4 percent), steps 0 to 7 of 7; the lowest share stays 0** until CTNS and
+  cysteamine get join links. Ceiling on this skeleton: 44 of 92 symptoms. 64 links, 24 papers each (Opus queries and
+  extraction, Haiku check, Opus recheck of all 262 quotes): Haiku 117 sound, Opus 176, the lead's D5 audit kept 146 on
+  39 links and turned down 30, mostly narrower terms (hypophosphatemic rickets, primary hypothyroidism, end-stage renal
+  disease, low-molecular-weight proteinuria). All 32 chains run from the root.
+- **One step link is contested:** a 2026 mouse study finds the Fanconi syndrome comes from cystinosin's own role in
+  proximal tubule cells, not from cystine storage (PMID 41876818), against a review that says storage harms the cells.
+  All 19 renal chains pass through that link.
+- **5 joins rest only on hedged quotes** (band keratopathy, visual impairment, hepatomegaly, hypogonadism, vomiting);
+  symptoms would be 23 of 92 if a hedge never counts. Running the Europe PMC fetch alone first (`--pending`) took about
+  10 minutes; the cut-off run of 2026-12-14 had raced other searches. `docs/g3-joins.md`, "G3.15b: cystinosis".
+- **Landing audit:** 10 kept quotes reread, all pass. The 5 hedges are general statements, none a guess about one
+  patient, so all stay under option (b). The contested link counts, as GPNMB and TAGAP did (one paper each way).
+
 ## 2026-12-16 (01b-E17: program 01b's case taxa imported and rescored)
 
 - **Today's core on program 01b's 85 rows: 16 PASS, 11 FAIL, 42 SILENT, 16 INEXPRESSIBLE (18 PASS, 8 FAIL, 43
-  SILENT before).** The 39 case taxa still outside the is_a closure are imported (13,534 to 13,701 terms, all new ones
+  SILENT before).** The 39 case taxa still outside the is_a closure are imported (13,591 to 13,758 terms, all new ones
   NCBITaxon). E17's prediction held: free narrowing gives three more species what they lost (yeast complex I,
   chimpanzee vitamin C synthesis, chicken teeth: SILENT to FAIL), and five loss records that used to refute are now
   fused with a narrowed generalisation below θ (L4, D02+, D04+, D07+, D09+: PASS to SILENT). Three true rows gain
@@ -17,7 +177,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - Every case taxon is imported, so `Descent.lean` narrows from the target itself; the anchor stand-ins are gone and
   no number moved by dropping them. `collect_entities.py` now reads the case taxa from
   `data/stress/01b/lineages.tsv`. The clade fractions in `Examples/Transcription.lean` moved again (known cellular
-  leaves 137 to 167); every verdict held.
+  leaves 136 to 166); every verdict held.
 
 ## 2026-12-16 (01b-r: program 01b rescored after the closure rebuild)
 

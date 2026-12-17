@@ -1902,3 +1902,63 @@ for s in 3.3 3.4 3.8; do
 done
 uv run python scripts/coverage/g1.py
 ```
+
+## G1.13v: three retired terms and Kimball's "bacterium" re-grounded
+
+G1.13s found 3 A-level curies retired in the pinned releases, and Kimball grounding "bacteria" on NCBITaxon:1869227,
+an unclassified taxon named "bacterium" that pulled "unclassified Bacteria" into the closure.
+
+| alias | was | now | why |
+|---|---|---|---|
+| `animal_cell` | CL:0000548 (obsolete, replaced by CL:0000000 cell) | the 2 claims say `cellType := @cell, taxon := @metazoa` | CL's own definition of the retired term: "a native cell that is part of some Metazoa". CL:0000000 alone drops "animal" |
+| `somatic_cell` | CL:0002371 (obsolete, replaced by CL:0000000) | `BLN:somatic_cell` | "cell" loses the row's point (iPS cells come from body cells, not germ cells); `Examples/Quantity.lean` said the same |
+| `mitotic_decondensation` | GO:0007083 (obsolete, no replacement) | `BLN:mitotic_decondensation` | GO retired it as a spontaneous process; no live GO term is close (the only "chromatin decondensation" synonym is on negative regulation of heterochromatin formation) |
+| Kimball `bacterium` | NCBITaxon:1869227 | NCBITaxon:2 Bacteria | the 4 records (3 compile) mean bacteria in general |
+
+The A-level rows used the textbook rounds' entities for these curies, so the read-back had said "Animal cells" and
+"adult somatic cells" (round 3's label, wrong for 3.8.2.1-7.b). The textbook rounds still use CL:0000548 and
+CL:0002371, so the closure keeps 11 retired terms (12 before: GO:0007083 left).
+
+`collect_entities.py` and `import_isa.py` reran on the pinned releases (`data-version` lines match `isa.json`; GO, SO
+and PR are still the current releases, the rest were fetched from their release paths, ChEBI from `archive/rel256`).
+The closure is 13,591 terms and 19,568 edges (13,534 and 19,479): 59 terms come in with 216 curies other pull requests
+have used since G1.13s (G2's immunology, 108 of them UniProtKB), and "bacterium" and "unclassified Bacteria" leave.
+Bacteria has 5 children now (`Tests/IsA.lean`). No term label changed. One stress pin moved: cellular organisms
+have 136 known leaves, not 137, so `Examples/Transcription.lean`'s clade fractions are 25/714 and 32/561 (100/2877
+and 256/4521); both stay unsupported.
+
+8 read-backs changed: the 5 A-level claims above and the 3 Kimball statements ("bacterium" to "Bacteria"; Opus's
+read-back check calls all 3 sound). The steady selector offered the Kimball AIDS statement to 3.2.4-15 as a new
+candidate; Haiku did not choose it, so 3.2.4-15's input is unchanged. 3 rows judged again:
+
+| row | Haiku (3 draws) | Opus | note |
+|---|---|---|---|
+| 3.1.2-8 | whole, in part, in part: split; tie-break whole | whole | F4 missed by 2 draws |
+| 3.2.1.1-1 | in part (F4, F6, F7, F8) on 3 of 3 | whole | not the re-grounding: see below |
+| 3.8.2.1-7 | whole on 3 of 3 | whole | |
+
+**3.2.1.1-1 is Haiku reading hedges, not the new term.** All 3 draws say the hedged claims ("in most cases: chloroplast
+has part granum", "in some cases" for the lysosome's inputs, free ribosomes, algal and fungal walls) say less than the
+facts; none names the Golgi claim that changed. A control, 3 fresh Haiku draws on the old wording ("in a Animal cells"),
+also gives in part 3 of 3 for the same hedges. Its saved verdict before was whole on 3 of 3 draws. So that verdict was the luck of the draws, and the change only made
+the row be judged again.
+
+**Result.** G1 98.0 to 97.7 percent (295 to 294 of 301); facts stated on pinned rows 768 to 764 of 780.
+
+**Route.** Subagents only ($0 API), one call each: 1 selector call, 9 Haiku and 3 Opus judge calls, 3 Haiku control
+draws (not saved: they are not verdicts) and 1 Opus call for Kimball's read-back check (`kimball_lean.py check` has no pending route; its own functions
+built the prompt and saved the verdicts).
+
+```bash
+S=$SCRATCH; OBO=$S/obo   # the nine pinned OBO files
+uv run python scripts/alevel/emit_written.py && uv run python scripts/textbook/kimball_lean.py emit
+uv run python scripts/ontology/collect_entities.py && uv run python scripts/ontology/import_isa.py $OBO
+ROWS="3.1.2-8,3.2.1.1-1,3.8.2.1-7"
+uv run python scripts/coverage/select_claims.py run --model haiku --pending $S/sel.json
+uv run python scripts/coverage/judge.py run --model haiku --board AQA --out data/alevel/judge/verdicts.tsv --pending $S/j.json
+for s in 3.1 3.2 3.8; do
+  uv run python scripts/coverage/judge.py run --model opus --board AQA --section $s --rows "$ROWS" --draws 1 --out data/alevel/judge/written-$s-opus.tsv --pending $S/o$s.json
+done
+# model_calls split --size 1: one subagent per call; model_calls fill; rerun until 0 calls wait
+uv run python scripts/coverage/g1.py
+```

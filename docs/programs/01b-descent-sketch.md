@@ -368,7 +368,7 @@ narrow record is wrong. Decision for Dan (TODO.md, "Blocked on Dan"). After E17 
 ### 5.9 Every case taxon imported (2026-12-16, E17)
 
 The 39 case taxa still outside the is_a closure are imported (`collect_entities.py` now reads
-`data/stress/01b/lineages.tsv`; `import_isa.py` rerun on the pinned releases: 13,534 to 13,701 terms, all new ones
+`data/stress/01b/lineages.tsv`; `import_isa.py` rerun on the pinned releases: 13,591 to 13,758 terms after G1.13v, 13,534 to 13,701 before it; all new ones
 NCBITaxon, no existing term changed). Every case taxon is known (`caseTaxa` pin), so `Descent.lean` narrows from the
 target itself; the anchors (nearest imported ancestors) are gone. Dropping them changed no number. `lean_output.txt`
 regenerated; `descent_sketch.py check` passes with the new numbers.

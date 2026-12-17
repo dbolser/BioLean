@@ -67,6 +67,7 @@ exists, and that is the honest reading. Only the denominator changes.
 | GenCC/ClinGen | gene to disease, validity class | already the checklist; says nothing about steps |
 | DisMech | 69 step-to-step links; G3.11 found 3 of its 61 quotes sound | names of steps |
 | Open Targets | gene and drug to disease scores | no step |
+| Europe PMC gene-disease sentences, JensenLab DISEASES | text-mined sentences (Europe PMC) or paper lists (JensenLab) where a gene and a disease are named together | no step; found 1 of 337 kept gene quotes (G3.23) |
 
 None states gene to step or drug to step with a quote, so the quotes come from the evidence search
 (`scripts/evidence/link_evidence.py`, Sonnet searches and extracts, Haiku checks, prompt v2). Each
@@ -330,6 +331,16 @@ Rerun (cached, so free):
     uv run python scripts/coverage/g3.py --disease parkinsons
 
 Model replies and Europe PMC responses are cached, so a rerun costs nothing and gives the same marks.
+
+**When Europe PMC is down (G3.19).** If Europe PMC still answers 5xx after `urllib_fetch`'s retries, the search
+switches to NCBI E-utilities for the rest of the run: esearch (PubMed relevance order; PubMed has no most-cited
+order, so `--sort cited` also gets relevance) and efetch of titles and abstracts, and PMC efetch for full text.
+Query fields are translated (`TITLE:` to `[ti]`, `ABSTRACT:` to `[tiab]`, `EXT_ID:` to `[uid]`, `PUB_TYPE:review`
+to `review[pt]`, `OPEN_ACCESS:y` to PMC's open-access filter). The answer is cached under the Europe PMC URL in
+Europe PMC's record shape, so check, review and render read it unchanged and a rerun gives the same papers; the
+cache record and each hit carry `"source": "pubmed"` (full texts `"pmc"`). Requests are spaced 0.34 s apart
+(0.11 s with `NCBI_API_KEY` set) under the generic tool name `biolean-evidence`, with no email. To prefer
+Europe PMC again for a search once it is back, delete the cache records whose `source` is `pubmed`.
 
 ## G3.14 Parkinson's pathway in SIGNOR
 
@@ -843,6 +854,79 @@ One Opus batch of 5 was refused once by a safety classifier (as in G3.12d); batc
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/hemophilia_a_links.json \
         --out data/evidence/hemophilia_a/links --searcher-model opus --checker-model haiku \
         --rejected data/evidence/hemophilia_a/rejected.tsv --lean BioLean/Lib/Diseases/HemophiliaA/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/hemophilia_a_links.json \
+        BioLean/Lib/Diseases/HemophiliaA/Statements.lean BioLean/Lib/Diseases/HemophiliaA/Chains.lean
+
+## G3.12i: hemophilia A's bleeding links, tightened and searched
+
+**No change to the measure: symptoms stay 2 of 24 (8.3 percent). The fresh, tightened clot-level search found
+no sound quote for congenital hemophilia A on any of the 12 "unstable fibrin clot formation" -> bleed links,
+nor on "intrinsic tenase dysfunction -> impaired thrombin generation". The question of a direct
+factor-VIII-deficiency -> bleed link is written up for Dan (below).**
+
+**Step 1, tighten the 12 meanings.** The 12 `unstableFibrinClotFormation__*` meanings used to end "a statement that
+hemarthrosis is the main bleeding manifestation of hemophilia counts" and, for the others, "tie hemophilia A (or
+factor VIII deficiency) to [bleed]" — i.e. a disease-level or hallmark statement counted. Rewritten (G3.12i) so each
+quote must name the clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot
+formation / poor clot stability) **as the cause** of that bleed; a disease-level or hallmark statement no longer
+counts. The meaning drives the searcher's queries, the extractor and the checker, so one edit both steers the search
+to clot-level evidence and tightens the bar.
+
+**Step 3, Reactome / GO-CAM for the tenase link.** The repo's Reactome import is immunology-only (no coagulation
+cascade). Live Reactome has the intrinsic tenase reaction R-HSA-158164 ("factor X -> factor Xa (VIIIa:IXa catalyst)"),
+but it cites one 1990 paper (PMID 2110473, normal FX-activation kinetics) on the **normal** reaction; it does not state
+the loss-of-function claim "tenase dysfunction lowers thrombin generation", and a kinetics paper yields no quote the
+checker can accept. Added 2110473 as a seed only; it gave nothing sound.
+
+**Search (2026-12-16), pending/direct route, subagents' method:** Opus queries + extraction, Haiku checker,
+`--max-papers 16`, then **Opus recheck of every Haiku-sound quote**. 13 links (the 12 bleeds + the tenase link).
+
+| link | papers | quotes | Haiku sound | Opus kept |
+|---|---|---|---|---|
+| intrinsicTenaseDysfunction -> impairedThrombinGeneration | 18 | 8 | 2 | **0** |
+| unstableFibrinClotFormation -> prolongedBleeding | 17 | 3 | 2 | **0** |
+| the other 11 unstableFibrinClotFormation -> bleed links | ~16 each | 0–3 | 0 | 0 |
+
+- **The only two clot-level / mechanism quotes found are from ACQUIRED hemophilia A, so the Opus recheck turns both
+  down.** PMID 42291955 ("Idiopathic Acquired Hemophilia A With High-Titer Factor VIII Inhibitor", a case report):
+  "the intrinsic tenase complex fails to assemble, resulting in a marked deficiency of thrombin production". PMID
+  42948504 ("Refractory Obstetric Hemorrhage ... Acquired Hemophilia", a postpartum case report): "hyperfibrinolysis
+  ... suggesting clot instability and an additional contribution to ongoing clinical bleeding". Acquired hemophilia A
+  is an autoimmune FVIII-inhibitor disorder, a neighbouring condition rather than the inherited hemophilia A
+  (MONDO:0010602) this model is about — the exact standard G3.12f used to reject acquired-HA quotes
+  (`rejected.tsv`). The mechanism is the same (FVIII absent vs neutralised), so Dan may choose to admit acquired-HA
+  quotes for the *mechanistic* links (tenase, clot); he cannot for the *symptom* bar without blurring the two diseases.
+- **The 11 site-specific bleed links (epistaxis, GI, intracranial, oral, muscle, menorrhagia, PPH, dental, surgery,
+  bruising) found no clot-level quote at all.** Papers state the bleed as a manifestation of the disease, not of the
+  clot. This confirms G3.12f: the literature speaks at disease level, not clot level, for these bleeds.
+- Model unchanged: `Statements.lean` and `Chains.lean` are byte-identical to before. `g3.py`: symptoms 2/24, steps
+  3/6, genes 1/1, treatments 17/19; lowest 8.3 percent.
+
+**For Dan (Blocked on Dan): keep the mechanistic clot -> bleed shape, or add direct factor-VIII-deficiency -> bleed
+links?** The DisMech skeleton routes every bleed through "unstable fibrin clot formation" (step 6). No paper grounds
+that step -> bleed step for congenital HA, so only 2 of 24 symptoms count (prolonged aPTT, hemarthrosis — the latter
+through a mouse TAFI study). 11 of 24 symptoms are *reachable* in the model. A direct link from factor VIII deficiency
+(step 1) to each bleed would let the abundant disease-level statements ("hemophilia A presents with [bleed]") count,
+plausibly raising symptoms from 2 to as many as ~11 of 24 (8.3 -> ~45.8 percent) and so lifting hemophilia A's lowest
+share from 8.3 percent to roughly the steps level (3/6, 50 percent). The cost is epistemic: the claim becomes
+"the disease causes the symptom", bypassing the mechanism, where every other disease here keeps the mechanistic chain.
+Options: (a) keep the mechanistic shape, accept 2/24 as honest and sparse; (b) add direct factor-VIII-deficiency ->
+bleed links and search at the disease level; (c) admit acquired-HA quotes for the mechanistic links only (grounds the
+tenase link, lifts steps 3/6 -> 5/6, leaves symptoms at 2/24); (d) as (c), and also admit acquired-HA quotes on
+clot -> bleed links (PMID 42948504 grounds unstable clot -> prolonged bleeding, HP:0001892, which is on the
+checklist, so symptoms would rise above 2/24).
+
+Rerun (cached, so free except new EPMC fetches):
+
+    IDS=$(jq -r '[.links[].id | select(. == "intrinsicTenaseDysfunction__impairedThrombinGeneration"
+        or startswith("unstableFibrinClotFormation__"))] | join(",")' data/evidence/hemophilia_a_links.json)
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/hemophilia_a_links.json \
+        --out data/evidence/hemophilia_a/links --ids "$IDS" --searcher-model opus --checker-model haiku \
+        --max-papers 16 --queries 4 --rejected data/evidence/hemophilia_a/rejected.tsv \
+        --lean BioLean/Lib/Diseases/HemophiliaA/Statements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/hemophilia_a_links.json \
+        --out data/evidence/hemophilia_a/links --rejected data/evidence/hemophilia_a/rejected.tsv \
+        --lean BioLean/Lib/Diseases/HemophiliaA/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/hemophilia_a_links.json \
         BioLean/Lib/Diseases/HemophiliaA/Statements.lean BioLean/Lib/Diseases/HemophiliaA/Chains.lean
 
@@ -2322,6 +2406,60 @@ these marks as it does the recheck's. This is the check G3.16c asked for ("Haiku
 held 3 answers back as possibly swapped, round after round. Asking them to copy quoted words character for character
 (α stays α) cleared it.
 
+## G3.16f: the intermediolateral step decided, the REM link given an independent paper
+
+Two leftovers from G3.16e, the baroreflex and REM chains. Coverage is unchanged (steps 35 of 38, symptoms 33 of 58,
+Parkinson's lowest 56.9 percent): both touch links that already met the bar.
+
+**Step 36 (intermediolateral nucleus preganglionic neuron loss) is the wrong level for Parkinson's; recorded and left,
+no hand link.** Step out first (rule 4): the question was whether to give step 36 a hand link to baroreflex failure,
+as G3.16e did for the pontine/REM link. The answer is no, on the biology. In Parkinson's the cardiovascular
+autonomic lesion is **postganglionic** (cardiac sympathetic denervation on 123I-MIBG / 18F-dopamine, Lewy pathology in
+postganglionic sympathetic neurons and ganglia); the intermediolateral cell column (preganglionic) is relatively
+spared in PD and is the lesion site in **multiple system atrophy** (where cardiac MIBG is typically normal). The model
+already carries the baroreflex chain to the autonomic-dysfunction symptom (HP:0012332) by the postganglionic route:
+step 35 (cardiac and vascular sympathetic noradrenergic denervation) → step 37 (deficient norepinephrine release on
+standing) → step 38 (baroreflex failure) → symptom, every link at the bar. Adding a hand link from step 36 would
+assert the MSA mechanism as PD's (wrong) and change no coverage (the symptom is already covered). So step 36 stays
+unsupported — g3.py shows it as "mapped but not covered", the one baroreflex step left. The single quote found in 47
+papers (PMID 40719373) names the IML among five central sites with "pathological changes", not neuron loss, and does
+not mention standing; it stays not sound.
+
+**REM hand link (pontine tegmental alpha-synuclein pathology → REM atonia loss): now has an independent paper, so it
+no longer rests on one study.** G3.16e left it on Shen 2020 (PMID 33170925, SLD fibril injection in mice) and a 2022
+paper restating that experiment (PMID 36362177, an A53T BAC-SNCA striatal-inoculation study whose intro quote restates
+Shen; the G3.16e note loosely called it "a review"). Two independent alpha-synuclein SLD seeds were added to
+`SEEDS` in `parkinsons_step_links.py`:
+- **PMID 41548850 (Yasugaki et al. 2026, *Neurosci Res*; Tsukuba WPI-IIIS / Osaka — a group independent of Shen's
+  Soochow lab): sound.** G51D mutant α-syn fibrils microinjected into the pontine tegmental area → sequential
+  emergence of RBD-like behaviours, motor deficits and dopaminergic loss. Opus: names both ends, right direction,
+  verbatim from the abstract. This is the independent confirmation G3.16f sought. (Its first quote, "into the
+  brainstem" without the pontine/SLD word, was turned down; the renderer keeps the SLD-naming one.)
+- **PMID 31816026 (Taguchi et al. 2020, *Brain*; Kyoto, independent): not sound.** A53T SNCA BAC transgenic mice show
+  REM sleep without atonia and phosphorylated α-synuclein in the sublaterodorsal tegmental nucleus, but the sentence
+  ties the two only with "Consistent with this observation" — an association, not a causal statement, which the
+  meaning (no causal word → not the link) turns down. A near-miss worth recording: the independent biology is there,
+  the abstract just does not phrase it causally.
+- **PMID 39095359 (GBA L444P SLD fibril model, 2024): not sound.** Same Soochow group as Shen (so a second model, not
+  an independent group), and its quotes name sleep fragmentation / a model, not α-syn SLD pathology causing atonia
+  loss.
+
+The REM link now has 3 sound papers (33170925, 36362177, 41548850), one of them independent. Still a thin literature:
+a wild-type-mouse SLD-seeding preprint (not in PubMed) reports no sleep-architecture change, a contrary finding to
+keep in view.
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python scripts/diseases/parkinsons_step_links.py        # adds 31816026, 39095359 to the REM link's SEEDS
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_step_links.json --out $P/steps \
+        --checker-model haiku --batch 4 --rejected $P/steps/rejected.tsv --lean $M/StepStatements.lean --keep-earlier \
+        --extractor-model opus --searcher-model opus \
+        --ids pontineTegmentalAlphaSynucleinPathology__remSleepMuscleAtoniaLoss
+    # Opus recheck of this link's found rows (sound + turn-downs) into a temp dir, then merge its rows into
+    # $P/steps-opus/marks.tsv (replace this link's rows), then:
+    uv run python scripts/evidence/link_evidence.py review --links ${P}_step_links.json --out $P/steps \
+        --lean $M/StepStatements.lean --recheck $P/steps-opus --rejected $P/steps/rejected.tsv
+    # then render_step_chains.py as in "G3.16a, b", scripts/dev/lake.sh build the StepStatements module, and g3.py
+
 ## G3.16c: Parkinson's step links reread by Opus
 
 **Steps 8 to 13 of 38 (21.1 to 34.2 percent). Steps are no longer Parkinson's lowest share: genes are (11 of 39,
@@ -2691,8 +2829,8 @@ Parkinson's (G3.17f): APOE is ready (on step 4 by tau tangle assembly, a weak fi
 the other 9 need step rows: step 5's Lean entity is oxidative phosphorylation (`oxPhos`) but BST1 and FYN reach it
 by reactive oxygen species metabolism, HIP1R and RAB29 by mitochondrion organization; GAK reaches step 28 by synaptic
 vesicle endocytosis (`synapticVesicleCycle`); GPNMB, RIT2 and STK39 (step 7) and SH3GL2 (step 30) are on steps with
-no Lean entity. Coronary artery disease, Alzheimer's, colorectal cancer, MS and type 1 diabetes have no join
-links file yet: register one first (as G3.8c).
+no Lean entity. Coronary artery disease, Alzheimer's, colorectal cancer, MS and type 1 diabetes had no join
+links file yet; since G3.17m the command registers one itself.
 ## G3.8n: asthma, the DisMech links signed and searched
 
 **Steps 0 of 10 and symptoms 0 of 8, unchanged; asthma's lowest share stays 0.** 7 of the 11 step-to-step links now
@@ -2890,6 +3028,60 @@ place 216 locus genes, and a mechanism model should not be scored on mechanisms 
     uv run python scripts/diseases/gene_routes.py                             # offline after the first run
     uv run python scripts/diseases/gene_routes.py type_2_diabetes --terms 40  # processes of the unplaced genes
     uv run python scripts/diseases/gene_sources.py                            # Open Targets, needs the network
+
+## G3.17v: Reactome participants as a gene seed for G3.17b, d, e
+
+**Step out before the bulk searches (rule 4). Reactome seeds 19 of the 86 genes, and the seeds are weak: a sound
+quote comes only for the handful of genes whose product *is* the step, which any search finds anyway.** Do not seed
+G3.17b/d/e from Reactome. No search was run for this check.
+
+The 86 curated GO-placed genes of G3.17b (coronary artery disease, 36), G3.17d (Alzheimer's, 28) and G3.17e
+(colorectal cancer, 22) wait on paper searches. The idea: if a gene's protein takes part in a Reactome reaction that
+already joins the skeleton step the gene is placed on, the reaction's cited papers could seed the search instead of an
+open query. `scripts/diseases/reactome_gene_seed.py` counts them. GO's `reactome2go` maps every human Reactome
+*reaction* to a molecular function only (6,591 of 6,591 lines, GO release 2026-07-26), never a process, so a reaction
+reaches a step only through a lowest-level pathway that contains it and maps to a process reaching the step (the same
+`is_a`/`part_of`, one `regulates` step and 1 percent breadth cut as `gene_steps.py`). The reaction's PubMed references
+come from the pinned release's `ReactionPMIDS.txt`; a pathway's reactions from Reactome's content service.
+
+**Counts, before any search (`data/diseases/joins/reactome_gene_seeds.tsv`):**
+
+| disease | placed genes | seeded (reaction on the same step) | with a cited PMID | distinct seed PMIDs |
+|---|---:|---:|---:|---:|
+| Coronary artery disease | 36 | **4** (COL4A1, COL4A2, LOXL4, PLG) | 4 | 36 |
+| Alzheimer's disease | 28 | **7** (ADAM10, APH1B, APOE, APP, CLU, CR1, SORL1) | 7 | 52 |
+| Colorectal cancer | 22 | **8** (AMER1, APC, AXIN2, CTNNB1, DUSP10, ERBB2, NRAS, PIK3CA) | 8 | 189 |
+| **All three** | **86** | **19** | **19** | |
+
+Every one of the 19 is a gene curated GO already places (by construction: the reaction reaches the step through the
+same GO process route), so Reactome places **no gene the search queue does not already hold**. It only offers
+alternative seed papers for 19 of the 86.
+
+**Sample quote check (12 cited abstracts across the three diseases, read by hand).** Gene-to-step, in the disease, is
+the bar (the links need a quote that the gene's product changes the step's process). The seeds split in two:
+
+- **Sound, where the gene's product is the step.** ADAM10 (PMID 10097139, 20676056: alpha-secretase cleavage of APP
+  "precludes the formation of the amyloidogenic peptides") and APP (25523424: APP processed by BACE1/γ-secretase to
+  generate Aβ) on Amyloid Plaque Formation; PIK3CA (19805105: the His1047Arg mutant, "one of the two most frequently
+  mutated oncogenes in human cancers", is activating) on PI3K/Akt/mTOR activation. These read soundly — but the gene
+  defines the step, so an open search finds the same papers.
+- **Not sound, where the gene is a pathway component.** CR1 (293688, 1386357) and CLU (8345200) sit on
+  Complement-Mediated Microglial Synapse Elimination through "Regulation of Complement cascade", but the papers are
+  complement-regulation biochemistry in erythrocytes and liposomes with no synapse or Alzheimer's context. APC
+  (10421629, 17318175) and DUSP10 (22569528) reach the Wnt/RAS step through generic Wnt-complex and ERK-cascade
+  reactions; the DUSP10 seed is a general ERK1/2 review that is not even about DUSP10. COL4A1 (19729652: "A sulfilimine
+  bond identified in collagen IV") and LOXL4 (5246001) reach Atherosclerotic Plaque Formation through collagen-fibril
+  biochemistry with no atherosclerosis. PLG's top seed on Plaque Rupture and Thrombosis (2318848) characterises the
+  plasminogen *gene's* exon structure, not any mechanism.
+
+This is the G3.12s pattern read for genes: Reactome states normal molecular function, so its PMIDs seed a disease
+mechanism link only when the molecule's normal function is the step itself. For the pathway-component genes — the
+majority, and the ones a seed would most help — the cited papers would not pass the quote bar. **Recommendation:
+G3.17b/d/e run an open search as planned; do not route their seeds through Reactome.** For the three or four
+gene-defines-step cases, the Reactome PMIDs are worth dropping into the query, no more.
+
+    uv run python scripts/diseases/reactome_gene_seed.py            # offline after the first run (content service cached)
+    uv run python scripts/diseases/reactome_gene_seed.py alzheimers
 
 ## G3.17f: Parkinson's, the 10 new curated GO-placed genes
 
@@ -4622,6 +4814,58 @@ blood, cardiovascular system, movement, adrenal physiology, skin pigmentation): 
 but they are joined by any one narrow sign. The coordinator's estimate for adrenoleukodystrophy under (b), 2 to 3 of
 92, counted only spastic paraplegia; spasticity, adrenal physiology and skin pigmentation also come in.
 
+## G3.15x: a skeleton symptom whose sound quote names the checklist's term
+
+**Adrenoleukodystrophy's lowest share 2.2 to 3.3 percent (symptoms 2 to 3 of 92; steps 3 to 5 of 10).** Four other
+skeletons gain one symptom each by the same rule: Gaucher disease 6.8 to 7.5 (10 to 11 of 147), achondroplasia
+28.6 to 30.2 (18 to 19 of 63; steps 9 to 10 of 11, its ceiling), Friedreich ataxia 7.0 to 8.8 (4 to 5 of 57),
+cystinosis symptoms 28 to 29 of 92 (lowest stays 0: gene and treatment unjoined). G3's count stays 2 small. No Lean
+file changed: each gain is one row in `data/diseases/mappings/<slug>.tsv` and a `mapping_file` in `lean_models.json`.
+
+**The rule used (not the G3.15x question's option (b)).** A joined skeleton symptom counts for a checklist term when
+the link's sound quote names that term in its own words, as the D5 audit already reads quotes. This does not depend
+on the HPO hierarchy, so it is narrower than (b) (true-path: any ancestor) and needs no ruling from Dan; it can go up
+(spasticity), down (sensory neuropathy) or sideways (diabetes mellitus).
+
+- **Adrenoleukodystrophy: HP:0007199 (progressive spastic paraparesis), not HP:0001258 (spastic paraplegia).** The
+  link (AMN spinal cord axonopathy to the skeleton's HP:0007020, progressive spastic paraplegia) has one sound quote
+  of 5, and it, like the 4 unsound ones, says paraparesis: "Neurological symptoms include a progressive ataxic gait
+  and spastic paraparesis and most probably reflect the degeneration of long spinal cord axons" (PMID 30050403).
+  HPO defines paraparesis as partial and paraplegia as complete loss of lower-limb movement (hp-base v2026-12-09), so
+  HP:0001258 would rest on DisMech's choice of term, not on the quote. HP:0001258 is left to the G3.15x question.
+  The coordinator's test (both terms, 4 of 92) overcounted by that one.
+- **Gaucher disease: HP:0001257 (spasticity)** from HP:0002191 (progressive spasticity): "weakness and spasticity
+  due to involvement of white matter tracts" (PMID 22647656, a general lysosomal storage sentence already read in
+  `other_disease_reads.tsv`). Hypertonia, also an ancestor, is not named.
+- **Achondroplasia: HP:0003498 (disproportionate short stature)** from HP:0008873 (disproportionate short-limb short
+  stature): "... rhizomelic shortening of the limbs, leading to disproportionate short stature" (PMID 42028063).
+  Rhizomelia is named only as a cause, so it is not mapped.
+- **Friedreich ataxia: HP:0000763 (sensory neuropathy)** from HP:0009830 (peripheral neuropathy, not on the
+  checklist): "Progressive destruction of dorsal root ganglia accounts for ... neuropathy of sensory nerves" (PMID
+  23334592). Not sensory axonal neuropathy (HP:0003390): no quote says axonal.
+- **Cystinosis: HP:0000819 (diabetes mellitus)** from HP:0012093 (abnormality of endocrine pancreas physiology, not
+  on the checklist): both sound quotes name it, "Diabetes mellitus (DM) is a prominent complication of cystinosis ...
+  This results from progressive cystine accumulation in beta cells of the pancreas" (PMID 40369127).
+
+**The scan.** Every joined skeleton symptom (a qualifying chain ends on it) whose HPO term is not a kept checklist
+term, against kept checklist terms that are its HPO ancestor, descendant or sibling: 37 such symptoms over 11
+diseases, 17 with a related checklist term. Besides the 5 above:
+
+- already covered by another entity: sickle cell stroke (HP:0001297), Fabry renal insufficiency (HP:0000083);
+- left for the G3.15x question, as the quote names only the narrower term: Gaucher increased circulating
+  immunoglobulin (quotes say monoclonal gammopathy), and the groupings: aHUS abnormality of blood (schistocytosis),
+  alpha-mannosidosis abnormal skeletal morphology (macrocephaly) and recurrent infections (recurrent respiratory
+  infections; its one sound quote is about inborn errors of immunity), Parkinson's gait disturbance (freezing of gait);
+- judgement calls, not mapped: alpha-mannosidosis open bite (HP:0010807; the quote lists "anterior open bite ...
+  and malocclusion" as "the result of both soft tissue infiltration and skeletal abnormalities", a list of findings,
+  as Fabry's cataract quote in G3.15o); achondroplasia recurrent otitis media (HP:0000403; the quote says "recurrent
+  upper airway infections and chronic middle ear effusion", not otitis media);
+- descendants a quote does not name: Fabry pain's (abdominal pain, arthralgia, myalgia, chronic pain), Fabry stroke's
+  transient ischemic attack, achondroplasia's rhizomelia and neonatal short-limb short stature.
+
+The scan was a one-off script over `g3.load_lean_disease_model` and hp-base.obo, not kept; redo it when a skeleton
+gains a symptom chain.
+
 ## G3.8r: rheumatoid arthritis, the 47 unjoined genes
 
 **Why each is short (2026-12-14, before any search).** Genes are RA's lowest share, 25 of 72 (34.7 percent; D12's
@@ -5064,6 +5308,435 @@ target cells need a hyposplenism or HbSC paper that gives their cause. Either at
     uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $L/Statements.lean $L/Chains.lean \
         data/evidence/${S}_symptom_links.json $L/SymptomStatements.lean
 
+## G3.15b: cystinosis, signed and searched
+
+**Symptoms 0 to 28 of 92 (30.4 percent), steps 0 to 7 of 7. Gene (CTNS, 0 of 1) and treatment (cysteamine, 0 of 1,
+not in the model) stay 0, so the lowest share stays 0.** Seventh of the 8 G3.15 skeletons searched; Rett syndrome is
+the last. Ceiling for symptoms on this skeleton: 44 of 92 (the checklist symptoms the model has a link to).
+
+**Before the search** (PR branch `t3/cystinosis-skeleton-search`, 2026-12-14). Signs and each step's one term checked,
+no change. All 64 meanings written by hand: the compound steps ("Proximal tubule cell dysfunction and renal Fanconi
+syndrome", "Electrolyte wasting, rickets, and growth failure", "Intralysosomal cystine accumulation and lysosomal
+dysfunction") let any part name the step, with the list and same-words rules of PR 152, and where the target repeats
+part of the step's name (renal Fanconi syndrome, renal tubular dysfunction, renal insufficiency) the meaning names
+which part must carry the first end. Every symptom meaning carries D5's line.
+
+**Search.** Opus queries and extraction, Haiku checker, through the `claude` CLI (not subagents); `"need": 1`; 7 links
+have a DisMech seed. The first run (2026-12-14) cached round 1's queries but its Europe PMC reads ran past the 2-hour
+tool limit. This run fetched Europe PMC alone first (`--pending`, so no model call raced it; about 10 minutes, a few
+503s retried), then ran the 235 waiting model calls. 24 papers a link, 262 quotes (211 from full text). Cost: search
+$34.46, Opus recheck $7.95.
+
+| | quotes sound | links with a sound supporting quote |
+|---|---|---|
+| Haiku | 117 of 262 | 39 of 64 |
+| Opus recheck of all 262 | 176 (175 supporting, 1 refuting) | 42 of 64 |
+| after the lead's D5 audit | 146 | 39 of 64 |
+
+Opus kept 108 of Haiku's 117, dropped 9 and passed 68 that Haiku turned down. **The lead read all 176 and turned down
+30** (`rejected.tsv`), most under D5: a narrower term (hypophosphatemic rickets, disproportionate short stature,
+primary hypothyroidism, primary hypogonadism, renal tubular acidosis, medullary nephrocalcinosis, end-stage renal
+disease, low-molecular-weight or tubular proteinuria, albuminuria, reduced visual acuity); a sentence that does not
+name the symptom (nephrogenic diabetes insipidus from "impairs the urinary concentrating mechanism", feeding
+difficulties in a management sentence); one-patient readings (a case's low carnitine "compatible with" renal loss, one
+case's osteomalacia); and a study-aim sentence. Three links lost their only quotes: feeding difficulties, nephrogenic
+diabetes insipidus and renal tubular dysfunction (whose one quote named proximal tubule dysfunction, the first end's
+own words).
+
+- **Joined (28 checklist symptoms):** renal Fanconi syndrome, proteinuria, glycosuria, aminoaciduria,
+  hyperphosphaturia, polydipsia, dehydration (proximal tubule step); rickets, osteomalacia, short stature, growth delay,
+  hypophosphatemia, hypokalemia, hyponatremia, metabolic acidosis, nephrocalcinosis, kidney stone (electrolyte wasting
+  step); renal insufficiency (progressive kidney failure); photophobia, corneal opacity, band keratopathy, visual
+  impairment (corneal crystals); hypothyroidism, hypogonadism, myopathy, hepatomegaly, dysphagia, vomiting (extrarenal
+  storage). Also stated but not on the checklist: malabsorption, portal hypertension, abnormal endocrine pancreas
+  (impaired insulin secretion, as the meaning allows for a grouping term), low carnitine, renal tubular solute wasting.
+- **All 7 steps are stated** and all 6 step-to-step links have a sound quote, so `skeleton_chains.py` derives 32 chains, every
+  one from the root (CTNS deficiency).
+- **One link is contested.** Lysosomal cystine storage to proximal tubule dysfunction has a sound supporting review
+  (PMID 41596280) and a sound refuting mouse study: "the renal FS in cystinosis is due to cystinosin-specific function
+  in the PTCs, and not due to the toxic impact of the cystine storage" (PMID 41876818, 2026). All 19 renal chains pass
+  through this link. The refutation says cystinosin loss causes the tubulopathy by another route, so a direct link
+  from CTNS deficiency to the proximal tubule step would hold under both papers; not added here.
+- **Hedged quotes (flagged for Dan's open hedge question).** 5 checklist joins rest only on hedged quotes: band
+  keratopathy ("can lead to", 41102237), visual impairment ("potential vision loss", 41102237), hepatomegaly
+  ("presumed to be the cause", 38393360), hypogonadism ("presumed to be related to", 34944047) and vomiting ("potential
+  underlying mechanisms include", 43016260). All are hedged general mechanisms, kept under today's practice (option
+  b); a ruling that a hedge never counts (option a) makes symptoms 23 of 92 (25.0 percent). Malabsorption and low
+  carnitine (not on the checklist) also rest on hedges. Myopathy rests on a treatment sentence (cysteamine "depletes
+  the muscle parenchyma of cystine hereby reducing myopathy", 27102039).
+- **Most renal and bone joins rest on other diseases.** The electrolyte wasting links are stated mostly for
+  hypophosphatemic rickets, tumour-induced osteomalacia, renal tubular acidosis and Fanconi syndromes of other causes;
+  the meanings allow "in general", as for the earlier diseases. The corneal and extrarenal links are stated for
+  cystinosis.
+- **Not reached** (checklist symptoms in the model with no sound quote): nephropathy, renal tubular dysfunction,
+  retinopathy, delayed puberty, muscle weakness, failure to thrive, splenomegaly, constipation, hypocalcemia, elevated
+  alkaline phosphatase, myopathic EMG, nephrogenic diabetes insipidus, feeding difficulties, aciduria, fatigue, type 1
+  diabetes. Hypocalcemia's one Haiku-sound quote was turned down by Opus. The biomarker link to elevated leukocyte
+  cystine (not on the checklist) has no sound quote.
+- **Landing audit (PR 204, a second reader).** A sample of 10 kept quotes reread against D5: all 10 pass (the
+  three step links CTNS to storage, storage to corneal crystals and tubule dysfunction to solute wasting; photophobia,
+  hypokalemia twice, nephrocalcinosis, and two tubule-to-wasting step quotes). *Hedges, under option (b):* all 5
+  hedge-only joins are general statements about cystinosis or its mechanism, none a guess about one patient, so all
+  5 stay. Band keratopathy ("corneal crystal accumulation can lead to ... band-shaped keratopathy") and visual
+  impairment ("potential vision loss if untreated") are general clinical statements in 41102237. Hepatomegaly's
+  "presumed to be the cause of hepatomegaly ... in cystinosis" (38393360) is a review's reading of several case reports
+  and cohorts, not of one case, unlike PR 195's "presumed" chest pain. Hypogonadism's "now presumed to be related to
+  inflammation and fibrosis caused by cystine deposition" (34944047) is a field-wide view. Vomiting's "potential
+  underlying mechanisms include ... cystine crystal deposition" (43016260) is the weakest: one of four listed causes.
+  38393360's unhedged sentence ("GI sequelae, such as vomiting ... result from ... cystine crystal accumulation in the
+  GI tract"), already kept for dysphagia, names vomiting too, so a quote row on the vomiting link would take it off
+  the hedge list (G3.15z). *Contested link:* kept and counted, as G3.17q did for GPNMB and G3.8s (PR 191) for TAGAP:
+  the statement carries both papers (supports 41596280, refutes 41876818), the link stays at the bar, and it is
+  labelled contested here and on the board. Symptoms stay 28 of 92, steps 7 of 7.
+- **Cautions.** 76 of the 146 kept quotes are from reviews, 52 human, 6 animal, 6 cell. No person has checked the marks.
+- **Gene and treatment need join links** (G3.15e's route): CTNS, and cysteamine, which the skeleton does not name.
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/cystinosis_links.json \
+        --out data/evidence/cystinosis/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/cystinosis/rejected.tsv --link-workers 3 --workers 4 [--pending FILE]
+    # all-quotes.tsv = links/marks.tsv as the search wrote it (every quote, not only Haiku-sound ones)
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/cystinosis_links.json \
+        --quotes data/evidence/cystinosis/all-quotes.tsv --out data/evidence/cystinosis/opus --checker-model opus --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/cystinosis_links.json \
+        --out data/evidence/cystinosis/links --recheck data/evidence/cystinosis/opus \
+        --rejected data/evidence/cystinosis/rejected.tsv --lean BioLean/Lib/Diseases/Cystinosis/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/cystinosis_links.json \
+        BioLean/Lib/Diseases/Cystinosis/Statements.lean BioLean/Lib/Diseases/Cystinosis/Chains.lean
+
+## G3.12r-a: cystic fibrosis, gene and treatments
+
+**Cystic fibrosis's lowest share 0 to 23.8 percent; symptoms (5 of 21) now set it.** CFTR joins (gene 0 to 1 of 1)
+and 10 of the 11 drugs join (treatments 0 to 10 of 11; azithromycin has only a refuting quote). Steps stay 15 of 29.
+Registered as G3.15z (links file, `JoinEntities.lean` with the 11 drugs, `CysticFibrosis.Joins` in `lakefile.toml`
+and `lean_models.json`; the joins test covers cystic fibrosis).
+
+| link | step | claim | basis |
+|---|---|---|---|
+| CFTR | 16, pancreatic duct obstruction (bicarbonate transport in pancreatic duct cells) | raises | `gene_steps.py links`: curated GO bicarbonate transport (IDA), sign from GO; the rule picks the most specific process step |
+| ivacaftor, lumacaftor, tezacaftor | 1, CFTR dysfunction | lowers | ChEMBL: CFTR potentiator / stabiliser |
+| dornase alfa, acetylcysteine | 6, mucus plugging | lowers | ChEMBL: DNA hydrolytic enzyme; mucolytic thiol |
+| mannitol | 3, airway surface liquid depletion | lowers | osmotic agent (ChEMBL: unknown) |
+| tobramycin, aztreonam, colistimethate, levofloxacin, azithromycin | 8, chronic bacterial infection | lowers | ChEMBL: bacterial ribosome, PBP, membrane, gyrase inhibitors |
+
+**Search (2026-12-17), Europe PMC still 503, so every search went through the PubMed fallback (G3.19).** Opus queries
+and extraction, Haiku checker, 12 papers a link (CFTR also read its 2 GO seeds), Opus recheck of all 61 quotes. Cost
+$3.53 search, about $1.7 recheck. No quote was turned down by the lead.
+
+| link | quotes | Opus sound | papers kept |
+|---|---|---|---|
+| CFTR | 9 | 6 | 4 |
+| ivacaftor | 12 | 12 | 9 |
+| lumacaftor | 9 | 7 | 6 |
+| tezacaftor | 3 | 3 | 2 |
+| dornase alfa | 7 | 5 | 5 |
+| acetylcysteine | 7 | 3 | 2 for, 1 against (contested) |
+| mannitol | 4 | 3 | 2 |
+| tobramycin | 2 | 2 | 2 |
+| aztreonam | 2 | 1 | 1 |
+| colistimethate | 1 | 1 | 1 |
+| levofloxacin | 4 | 3 | 3 |
+| azithromycin | 1 | 1 | 0 for, 1 against |
+
+- **Azithromycin unjoined.** The one sound quote is the Cochrane review's null result on eradication (37268599: "Adding
+  azithromycin may make no difference to the number of participants eradicating P aeruginosa"). Its accepted role in
+  CF is anti-inflammatory and anti-virulence, which step 8 reads only through Pseudomonas virulence; step 10
+  (neutrophilic airway inflammation) may be the better step (G3.12r-b).
+- **Weak passes, kept, for a person to check.** Acetylcysteine's two supporting quotes are not from CF (burn casts,
+  29461292; COVID-19 aspirates with bromelain, 35272139) and its refuting quote is intubated adults (30409442).
+  Colistimethate's only quote credits nebulised colistin given with oral ciprofloxacin (16023416, a review).
+  Lumacaftor's and tezacaftor's quotes are mostly background sentences from modulator papers, not their own results.
+- **Cautions.** PubMed relevance order, not Europe PMC's most-cited order; rerun once Europe PMC is back. No person has
+  checked the marks.
+
+Rerun (cached, so free), `S=cystic_fibrosis`, `M=CysticFibrosis`, then the G3.15i commands from `run` on:
+
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
+        --checker-model haiku --max-papers 12 --link-workers 4 --rejected $D/rejected.tsv
+
+## G3.15z: cystinosis, gene and treatment
+
+**Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
+cysteamine joins (treatment 0 to 1 of 1). Steps stay 7 of 7. Registered as G3.15i (links file, `JoinEntities.lean`
+with the drug, `Cystinosis.Joins` in `lakefile.toml` and `lean_models.json`; the joins test covers cystinosis).
+
+| link | step | claim | basis |
+|---|---|---|---|
+| CTNS | 1, CTNS lysosomal cystine transporter deficiency | lowers | curated GO L-cystine transport (GO:0015811); `gene_link_steps.tsv` reads step 1 as its failure, so the sign flips |
+| cysteamine (CHEMBL602) | 2, intralysosomal cystine accumulation and lysosomal dysfunction | lowers | ChEMBL: cystine reducing agent |
+
+**Search (2026-12-16), Europe PMC down all run, so every search and fetch went through the PubMed fallback (G3.19;
+relevance order only).** Opus queries and extraction, Haiku checker (`claude` CLI), 12 papers a link beyond seeds
+(CTNS read its 5 GO seed papers and stopped), Opus recheck of every quote, then the lead's read. Cost $0.32 search,
+$0.58 recheck.
+
+| link | papers read | quotes | Haiku sound | Opus sound | kept after the lead's read |
+|---|---|---|---|---|---|
+| cysteamine | 12 | 15 | 12 | 14 | 12 quotes, 7 papers |
+| CTNS | 5 (GO seeds) | 6 | 4 | 5 | 5 quotes, 4 papers |
+
+- **Cysteamine, kept:** "cysteamine depletes lysosomes of cystine by participating in a thiol-disulphide interchange
+  reaction to produce cysteine and cysteine-cysteamine mixed disulphide" (4026796, cystinotic leucocyte fractions),
+  "administration of cysteamine, resulting in depletion of cystine that is trapped inside the lysosomes" (25114580),
+  "a striking decrease in the number of corneal crystals in the cysteamine-treated eye" (3821824, one eye treated, the
+  other the control), and 2088469, 2988568, 31177550, 35203319. Opus turned down the PQLC2 sentence of 23169667 (it
+  names neither cystine nor the lysosome).
+- **The lead turned down two Opus passes** (`joins/rejected.tsv`): 7494398 compares Cystagon with older forms of the
+  same drug, not drug with no drug; 35598215 says only "crystals", and doubts the solution's efficacy in the same breath.
+- **CTNS, kept:** "cystinosin represents a novel H(+)-driven transporter that is responsible for cystine export from
+  lysosomes" (11689434), "cystinosin exports ... cystine from lysosomes and is impaired in cystinosis" (22232659), and
+  15128704, 18337546. Opus turned down 15128704's "impaired transport is the most frequent cause of pathogenicity"
+  (names neither cystine nor the lysosome).
+- **Cautions.** No refuting quote was found, but PubMed's relevance order is not Europe PMC's most-cited order, so a
+  rerun once Europe PMC is back may read other papers. No person has checked the marks. G3.15z-a (one sentence, two
+  verdicts) and G3.15z-b (direct CTNS-to-tubule link) stay open; neither moves a share today.
+
+Rerun (cached, so free), `S=cystinosis`, `M=Cystinosis`, then the G3.15i commands from `run` on:
+
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
+        --checker-model haiku --max-papers 12 --link-workers 2 --rejected $D/rejected.tsv
+
+## G3.15b: Rett syndrome, signed and searched
+
+**Symptoms 0 to 8 of 46 (17.4 percent), steps 0 to 9 of 10. Gene (MECP2) and treatment (trofinetide, not in the
+model) stay 0, so the lowest share stays 0 (G3.15aa).** Last of the 8 G3.15 skeletons. The first fetch stopped at 17
+of 29 links when Europe PMC went down (2026-12-16, about 21:30 UTC); G3.19-a finished it the same night through the
+PubMed fallback (G3.19), so most of the 12 later links were searched in PubMed relevance order.
+
+**Search (2026-12-16, 23:4x UTC).** Opus queries and extraction, Haiku checker (`claude` CLI), 24 papers a link,
+`"need": 1`, no seeds. 148 quotes. Cost: search $14.54 (Opus's 29 query sets, $0.53, cached from PR 209), Opus
+recheck about $4.6.
+
+| | quotes sound | |
+|---|---|---|
+| Haiku | 67 of 148 | |
+| Opus recheck of all 148 | 86 (85 supporting, 1 refuting) | |
+| after the lead's read | 84 | 2 turned down (`rejected.tsv`) |
+
+- **Turned down by the lead:** loss of spoken language's only quote (24605086, a list of the disease's features
+  that names no electrophysiology cause), and the one refuting quote on MeCP2 loss to gene expression (42949966:
+  one gene, KCC2, unchanged at the mRNA level is not evidence against dysregulated gene expression).
+- **Joined (8 checklist symptoms):** seizures, gait disturbance, constipation, sleep disturbance, developmental
+  regression, scoliosis, abnormal breathing pattern, hand stereotypies. Steps: all but reduced neuronal soma size
+  (2 quotes, 0 sound). `skeleton_chains.py` derives 16 chains.
+- **Strong:** scoliosis by variant (10 quotes, 8 human genotype-phenotype papers: R294X and R306C milder, R168X,
+  R255X, R270X and large deletions worse), breathing by brainstem dysfunction (8 quotes, 6 papers, including the
+  Kölliker-Fuse GABA studies 26507912 and 34077559), and the four trunk links (MECP2 variants to loss of MeCP2 function,
+  loss to gene expression, to glial injury, gene expression to E/I imbalance; 7 to 12 quotes each).
+- **Weak, kept (flag for a person):** constipation rests on opiates' suppression of enteric motor neuron excitability
+  (21181441; "in general", not Rett, and the enteric not the central nervous system). Gait rests on a Parkinson's
+  review ("impaired inhibitory control ... may contribute to gait and postural instability", 42349894). Seizures,
+  sleep disturbance and regression by electrophysiology rest on hedged general mechanisms ("may", "proposed as"),
+  kept under today's practice (option b of the hedge question). Hand stereotypies rest on "E/I imbalance is ...
+  fundamental to diverse RTT neurological symptoms, including stereotypic hand movements" (35250460): E/I imbalance
+  is read as abnormal network activity, the electrophysiology step's own allowance.
+- **Not reached:** autistic behaviour, global developmental delay, absent speech, bruxism, secondary microcephaly
+  (the soma-size step has no sound quote, so microcephaly has no chain either).
+- **Cautions.** No person has checked the marks. Links searched after the outage used PubMed relevance order, not
+  Europe PMC's most-cited order.
+
+**Signs and each step's one term.** Two steps sat on a GO term that is not the step, as Fabry's sweat secretion did.
+Both are now local (`data/diseases/step_terms.tsv`), and the skeleton and links file were regenerated (only Rett
+changed across the 31 skeletons):
+
+- "Non-Cell-Autonomous Glial Injury of Neurons" was GO:0048813 dendrite morphogenesis (DECREASED). The step is
+  MeCP2-deficient glia harming neurons; fewer dendrites is a consequence, and the term is also the spine-density
+  step's, so the glial step's link to it read "dendrite morphogenesis lowers reduced synapse and dendritic spine
+  density".
+- "Reduced Neuronal Soma Size" was GO:0048812 neuron projection morphogenesis (DECREASED) in neurons. A smaller cell
+  body is not axon or dendrite growth, and the loss word flipped its two links ("lowers neuron projection
+  morphogenesis", "neuron projection morphogenesis lowers secondary microcephaly").
+
+All 29 links now read "raises", which matches DisMech for every one (each step is named as the disease state; no
+biomarker target). No Rett step is on an ontology term now: 9 have a local id, 1 has no term.
+
+**Meanings, all 29 by hand.** Each end has a list of what names it. Compound steps let any part name the step:
+"Altered Neuronal Calcium Signaling and Electrophysiology" (calcium signalling or electrophysiology: excitability,
+firing, synaptic transmission or plasticity) and "Reduced Synapse and Dendritic Spine Density" (fewer synapses or
+fewer spines; reduced dendritic branching counts too, since DisMech marks dendrite growth lowered on this step). The
+root names MECP2 mutations or named variants, not MECP2 duplication; the second step names loss of MeCP2 or of its
+function (Mecp2-null cells and mice count). "Variant-Dependent Clinical Severity" is a genotype-phenotype relation,
+so its links need a quote that a particular MECP2 variant or class carries more of the symptom than others (one
+patient's variant does not count). Every symptom meaning carries D5's line; each lists the plain synonyms allowed
+(hand stereotypies for stereotypical hand movements, acquired microcephaly for secondary microcephaly, irregular
+breathing for breathing abnormalities).
+
+**MECP2's step (hand-placed, not yet a link).** G3.17 found no curated GO annotation of MECP2 under a step process:
+every step its GO terms could reach is local. The step it belongs on is 2, "Loss of MeCP2 Epigenetic Regulation":
+MeCP2 binds methylated DNA and recruits co-repressors (DisMech annotates step 2 with epigenetic regulation of gene
+expression, chromatin organization and RNA splicing, all DYSREGULATED). As FXN in G3.15e, the claim is
+`.effect g_mecp2 .neg (.phenotype s_lossOfMeCP2EpigeneticRegulation)` (MeCP2's normal product lowers the step named
+for its loss), from a `gene_link_steps.tsv` row (`rett_syndrome  2    dysfunction  loss of MeCP2 epigenetic
+regulation`). Not step 1: the variants are the gene's own change, so a gene-to-variants link would be circular.
+
+**Search so far.** Opus wrote the 29 query sets ($0.53). The `--pending` fetch then ran alone (no model call made):
+17 links fetched before a search request got HTTP 500, then 503 on every retry; the papers fetched are in the shared
+cache (`~/.cache/biolean/evidence/http`), so a rerun only fetches the 12 links left.
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/rett_syndrome_links.json \
+        --out data/evidence/rett_syndrome/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/rett_syndrome/rejected.tsv --link-workers 3 --workers 4 --pending FILE
+    # until no link fetches; then the same without --pending, then:
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/rett_syndrome_links.json \
+        --quotes data/evidence/rett_syndrome/all-quotes.tsv --out data/evidence/rett_syndrome/opus --checker-model opus --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/rett_syndrome_links.json \
+        --out data/evidence/rett_syndrome/links --recheck data/evidence/rett_syndrome/opus \
+        --rejected data/evidence/rett_syndrome/rejected.tsv --lean BioLean/Lib/Diseases/RettSyndrome/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/rett_syndrome_links.json \
+        BioLean/Lib/Diseases/RettSyndrome/Statements.lean BioLean/Lib/Diseases/RettSyndrome/Chains.lean
+
+## G3.15aa: Rett syndrome, gene and treatment
+
+**Rett syndrome's lowest share 0 to 17.4 percent; symptoms (8 of 46) now set it.** MECP2 joins (gene 0 to 1 of 1) and
+trofinetide joins (treatment 0 to 1 of 1). Steps stay 9 of 10. Registered by G3.17m's `new_links_file` (links file
+and `JoinEntities.lean`, with the drug added by hand), `RettSyndrome.Joins` in `lakefile.toml` and
+`lean_models.json`; the joins test covers Rett syndrome.
+
+| link | step | claim | basis |
+|---|---|---|---|
+| MECP2 | 2, loss of MeCP2 epigenetic regulation | lowers | by hand: no curated-GO row places MECP2 (every step its GO terms reach is local); `gene_link_steps.tsv` reads step 2 as the dysfunction, so the sign flips |
+| trofinetide (CHEMBL197084) | 6, reduced synapse and dendritic spine density | lowers | ChEMBL gives no mechanism; a glypromate (IGF-1 N-terminal tripeptide) analogue said to restore synapses and dendrites |
+
+- *MECP2's step.* Step 2's annotations (epigenetic regulation of gene expression, chromatin organization, RNA
+  splicing, all DYSREGULATED) are what MeCP2 does; step 1 (the variants) is the gene's own change, so not there.
+  `gene_steps.py links rett_syndrome` adds nothing (no `gene_steps.tsv` row), so the link is written by hand, as FXN's
+  meaning was made specific in G3.15e: a quote must name the protein binding methylated DNA, recruiting a
+  co-repressor, or regulating chromatin, transcription or splicing (or its loss abolishing that); a variant alone is
+  not the link, and MECP2 duplication is another disease.
+- *Trofinetide's meaning* requires the drug's name (not glypromate or IGF-1) and a synapse, spine or dendrite
+  outcome; a clinical score (RSBQ, CGI-I), dosing or side effects alone is not the link.
+
+**Search (2026-12-17), Europe PMC down (503) all run, so the PubMed fallback (G3.19).** Opus queries and extraction,
+Haiku checker (`claude` CLI), no seeds; MECP2 12 papers, trofinetide 12 then read to 36 (24 found). Opus rechecked
+every quote, then the lead's read. Cost $1.40 search, $1.18 recheck.
+
+| link | papers read | quotes | Haiku sound | Opus sound | kept after the lead's read |
+|---|---|---|---|---|---|
+| MECP2 | 12 | 17 | 11 | 16 | 16 quotes, 11 papers |
+| trofinetide | 24 | 4 | 3 | 2 | 1 quote, 1 paper |
+
+- **MECP2, kept:** "MeCP2 selectively binds CpG dinucleotides ... and mediates transcriptional repression through
+  interaction with histone deacetylase and the corepressor SIN3A" (10508514), "MeCP2 acts as a molecular 'bridge'
+  between methylated DNA and the co-repressor complex NCoR" (38719804), "When a mutation occurs in the MBD, such as
+  R106W, R133C, and T158M, MECP2 loses its DNA-binding ability and thus cannot regulate gene expression" (40943197),
+  and 8 more. Opus turned down "the biogenesis of heterochromatin compartments does not involve or require MeCP2"
+  (38719804): one chromatin role ruled out, not the regulation the step names.
+- **Trofinetide rests on one review citing the sponsor:** "According to the sponsor (Acadia Pharmaceuticals and Neuren
+  Pharmaceuticals), Trofinetide improves ... morphology (increased branching of dendrites)" (37568516). The lead
+  turned down Opus's second pass, "restores dendritic morphology" (39020317, `joins/rejected.tsv`): the same vague
+  phrase Opus itself turned down in 30918097, under "potential mechanisms have been suggested". The 24 papers read
+  are clinical (trials, approval, diarrhoea); none is a primary mouse study naming trofinetide or NNZ-2566.
+- **Cautions.** The trofinetide join is weak: one secondary source, and the sponsor's word. The primary papers it
+  cites (its refs 35 to 38) or NNZ-2566's preclinical work would make it sound. PubMed's relevance order is not
+  Europe PMC's most-cited order. No person has checked the marks. Chains do not change.
+
+Rerun (cached, so free), `S=rett_syndrome`, `M=RettSyndrome`, then the G3.15i commands from `check` on:
+
+    L=data/evidence/${S}_join_links.json; D=data/evidence/$S/joins
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
+        --checker-model haiku --max-papers 12 --link-workers 2 --rejected $D/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
+        --checker-model haiku --max-papers 36 --ids T-trofinetide --rejected $D/rejected.tsv
+
+## G3.15ac: Rett syndrome, the 5 short symptoms and the soma-size step
+
+**Rett syndrome's lowest share 17.4 to 21.7 percent (symptoms 8 to 10 of 46).** Autistic behaviour and absent speech
+join; global developmental delay, bruxism and secondary microcephaly stay short, and so does step 7 (reduced neuronal
+soma size). That step's incoming link now has 2 sound papers, but the step counts only on a chain to a symptom, and its
+one symptom is microcephaly. Gene, treatment and steps (9 of 10) do not move. 20 chains (16 before).
+
+**Route.** Europe PMC still 503 (2026-12-17), so the lead searched PubMed abstracts sentence by sentence (esearch,
+relevance order, up to 200 abstracts a query; a sentence kept when it names both ends) and added the papers found as
+hand seeds (`HAND_SEEDS["rett_syndrome"]` in `skeleton_links.py`, and the 4 links' `seed_pmids`). Seeds read first
+(`--max-papers 0 --keep-earlier`), then bruxism, microcephaly and developmental delay searched to 24 more papers
+(`--search-anyway`, PubMed fallback). Opus extraction, Haiku checker, Opus recheck of every new sound quote, then the
+lead's D5 read. Model calls about $1.30.
+
+| link | seeds | papers read | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| spine density -> autistic behaviour | 5 | 5 | 2 | 2 | 2 (34781058, 33550075) |
+| gene expression -> soma size | 2 | 2 | 2 | 2 | 2 (16446138, 27781091) |
+| soma size -> secondary microcephaly | 2 | 26 | 0 | | 0 |
+| electrophysiology -> bruxism | 5 | 25 | 0 | | 0 |
+| spine density -> global developmental delay | 0 | 24 | 0 | | 0 |
+| electrophysiology -> absent speech | | | | 1 (G3.15b) | 1 (24605086, turn-down undone) |
+
+- **Autistic behaviour:** "prenatal DEHP exposure induces Nischarin expression, causes dendritic spine loss, and
+  finally leads to autism-like behavior in mouse offspring" (34781058), with the hedged "reduced dendritic length and
+  complexity of branching pattern, and spine density ..., which may contribute to autistic-like behaviors" (33550075).
+  Both are general (toxicant mouse and rat models), which the meaning allows. Turned down by the checkers: 41742408
+  (microglial synaptic pruning leading to autistic-like behaviours; pruning is the process, not reduced density) and
+  32332993 (social behavioural abnormalities, not named as autistic).
+- **Absent speech: the G3.15b turn-down is undone.** 24605086's quote is two sentences: the disease's features,
+  loss of speech among them, then "These symptoms result from an impaired synaptic maturation and plasticity as well
+  as a general dysfunction of MeCP2-deficient neuronal networks". The turn-down read only the first ("names no change
+  in neuronal signalling or electrophysiology as the cause"); the second names synaptic plasticity and network
+  dysfunction, the electrophysiology step's own allowances, as the cause. Opus called it sound in G3.15b. It is one
+  cause for a list of symptoms, not a list of causes for a list (cystinosis's 38393360, G3.15z-a). Removed from
+  `rejected.tsv`; since `review` leaves a rejected row as it is, the link was rerun from cache with `--recheck`.
+- **Soma size, step 7's incoming link:** "loss of BDNF caused smaller brain size, smaller CA2 neurons" (16446138, Bdnf
+  conditional mutant mice, studied for Rett-relevant pathology; the meaning counts one named gene such as BDNF) and
+  "downregulation of rictor and alteration of the mTOR signaling pathway in the Mecp2 A140V brain represents a key
+  element linking MeCP2 mutation to reduced neuronal size" (27781091; Opus notes the downregulation may be of protein,
+  not mRNA).
+- **Not reached.** Microcephaly: the only quote (25792865, Git1 null mice) says neuronal cell bodies were smaller and
+  that "Git1 might be associated with secondary microcephaly", not that the small soma causes it. Rett-specific
+  abstracts list small neurons and small brains side by side (9452924, 12112730) without a cause. Bruxism: every
+  abstract sentence ties it to "central neurotransmission" or arousal, mostly hedged; none to excitability or synaptic
+  transmission as the meaning names them. Global developmental delay: no abstract names fewer synapses or spines as
+  its cause; Rett's early development is near normal, so the symptom may fit the disease poorly.
+- **Cautions.** No person has checked the marks. Both autism quotes and both soma quotes come from models that are
+  not Rett (toxicants, Bdnf mutants), allowed by "in this disease or in general". PubMed abstracts only.
+
+## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
+
+**Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
+treatments stay 0, so the lowest share stays 0. Malaria symptoms 0 to 2 of 15 (13.3 percent), steps 0 to 2 of 14 (14.3
+percent); gene (ABO) and 18 treatments stay 0, so the lowest share stays 0.** The G3.12r searches, paused by Europe
+PMC's outage (`## When Europe PMC is down (G3.19)`). Europe PMC answered 503 to every query for the whole run, so every
+paper came from the NCBI E-utilities fallback (PR 214). Route: Opus 5.5 queries and extraction, Haiku 5.5 checker,
+`--link-workers 2–3`, then an Opus recheck of every quote (`check --checker-model opus` on `all-quotes.tsv`, the full
+`marks.tsv`), then `review --recheck` and the lead's D5 audit.
+
+- **Cystic fibrosis** (59 links). Haiku marked 109 of 484 quotes sound on 46 links; the Opus recheck kept 155 of 484
+  on 46 links; the lead's D5 audit turned down 2 (a strain-recurrence statistic on the recurrent-infection link; a
+  study-methods sentence on the vas-deferens link), neither link losing its join, leaving 153. **Symptoms joined (5):**
+  failure to thrive (EPI → poor weight gain), recurrent respiratory infections (chronic bacterial infection),
+  focal biliary cirrhosis (hepatobiliary obstruction), male infertility (CBAVD/vas deferens agenesis), chronic
+  sinusitis (sinonasal disease). 15 of 29 steps have a sound step-to-step quote; `skeleton_chains.py` derives 18
+  chains. 8 checklist symptoms are in the model; the 3 not reached are exocrine pancreatic insufficiency, malabsorption
+  and bronchiectasis (their step-to-symptom links found no quote naming the symptom as caused by that step). Cost:
+  search $25.51, recheck $12.92.
+- **Malaria** (15 links). Haiku marked 53 of 200 sound; the Opus recheck kept 81 on 12 links; no D5 turn-down.
+  **Symptoms joined (2):** anaemia (bystander destruction of uninfected erythrocytes in severe malarial anaemia; many
+  human and review quotes) and fever (erythrocytic schizont rupture, the malaria paroxysm). 2 of 14 steps have a sound
+  step-to-step quote. **One contested link:** ABO-dependent rosetting → infected-erythrocyte sequestration has a sound
+  refuting quote (PMID 38259428, on placental rosetting reducing microvascular contact) alongside its support; kept and
+  labelled contested, as G3.17q and G3.8s. Malaria is an infection, so most steps act on the parasite (the G3.12c
+  pathogen-target gap); the hypnozoite-relapse link is heavily supported but its target (relapsing vivax fever) is not
+  a checklist HPO term. Cost: search $9.35, recheck $6.60.
+- **Gene and treatments need join links** (G3.12r-a): CFTR and ABO, and the CF modulators / antimalarials, are not in
+  the DisMech skeleton, so they join by `JoinEntities.lean` / `JoinStatements.lean` as G3.15z did for cysteamine. Until
+  then both lowest shares stay 0.
+- **Cautions.** No person has checked the marks. Many kept quotes are from reviews. Europe PMC full text was often
+  unavailable (500s) during the outage, so some papers were read from the abstract only.
+
+Rerun (cached, so free except new NCBI fetches; `--pending FILE` if the `claude` CLI cannot run):
+
+    for D in cystic_fibrosis malaria; do
+      uv run python scripts/evidence/link_evidence.py run --links data/evidence/${D}_links.json \
+        --out data/evidence/$D/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/$D/rejected.tsv --link-workers 3 --workers 4
+      cp data/evidence/$D/links/marks.tsv data/evidence/$D/all-quotes.tsv
+      uv run python scripts/evidence/link_evidence.py check --links data/evidence/${D}_links.json \
+        --quotes data/evidence/$D/all-quotes.tsv --out data/evidence/$D/opus --checker-model opus --workers 4
+    done
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/cystic_fibrosis_links.json \
+        --out data/evidence/cystic_fibrosis/links --recheck data/evidence/cystic_fibrosis/opus \
+        --rejected data/evidence/cystic_fibrosis/rejected.tsv --lean BioLean/Lib/Diseases/CysticFibrosis/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/cystic_fibrosis_links.json \
+        BioLean/Lib/Diseases/CysticFibrosis/Statements.lean BioLean/Lib/Diseases/CysticFibrosis/Chains.lean
+    # same review + chains for malaria with its paths
+
 ## G3.12n: sickle cell disease, the 4 symptoms left
 
 **Sickle cell symptoms 24 to 27 of 28 (85.7 to 96.4 percent). Genes, treatments and steps were already full, so sickle
@@ -5145,3 +5818,558 @@ uv run python scripts/evidence/link_evidence.py review --links data/evidence/${S
 uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $L/Statements.lean $L/Chains.lean \
     data/evidence/${S}_symptom_links.json $L/SymptomStatements.lean
 ```
+
+## G3.17m: a disease's join links file registers itself
+
+**`gene_steps.py links <slug>` no longer stops at a disease with no `data/evidence/<slug>_join_links.json`.** It
+builds what G3.8c, G3.12e and G3.15e wrote by hand from the disease's DisMech skeleton
+(`BioLean/Lib/Diseases/<Slug>.lean`, the slug in CamelCase): an empty links file (`context` from the manifest
+name, `lean.imports` naming `<Slug>.JoinEntities`, the skeleton's namespace) and a `JoinEntities.lean` that
+imports the skeleton (`gene_links.new_links_file`). `--dry-run` writes neither; the first real run writes both,
+with the gene entities. The Lean side (`<Slug>.Joins` in `lakefile.toml` and `data/diseases/lean_models.json`) is
+still added when `render_joins.py` writes `Joins.lean`: registering a model before it has joins would change
+nothing in the measure but would list an empty model. A test checks the rule gives the namespace and imports of
+every file registered by hand (all but Parkinson's, in `BioLean.Stress`); the generated context differs only in
+case for proper-noun diseases (rule: lower the first letter unless the first word has an apostrophe or is all
+capitals, so "Fabry disease" would become "fabry disease"; cosmetic, it only fills the search prompts).
+
+**Dry runs (2026-12-16), links ready / rows to add** (`gene_link_decisions.tsv`, `gene_link_steps.tsv`):
+coronary artery disease 18 / 20, Alzheimer's 4 / 24, colorectal cancer 10 / 12, multiple sclerosis 0 / 9, type 1
+diabetes 0 / 6. Most rows are step readings: the skeleton steps are phenotypes, so each GO term reaching one needs
+`normal`, `dysfunction` or `disorder`.
+
+**Measure unchanged.** `scripts/coverage/g3.py` gives the same report before and after (no data file changes; the
+five stay at 0 percent lowest share, no model registered).
+
+## G3.12s: Reactome's cited reactions as seeds for mechanism links (closed, no gain)
+
+**Question.** Can a Reactome reaction (or GO-CAM model) that joins a step link's two ends give the link its
+sound quote from the reaction's cited papers, before any open paper search? Tried on hemophilia A's one open
+mechanism link, "intrinsic tenase dysfunction lowers thrombin generation" (0 sound quotes after G3.12f's search
+of 12 papers; 4 of them state normal tenase function and the checker rightly turned them down).
+
+**Findings (2026-12-16).**
+
+1. **Not imported.** The G2 Reactome import (`data/immunology/reactions.tsv`, 1,917 reactions) holds only the three
+   immune branches (R-HSA-168249, -1280215, -1280218); no hemostasis reaction. The imported GO-CAM models
+   (`gocam_models.tsv`) hold one coagulation model (thrombin-thrombomodulin activating protein C), not the tenase.
+2. **No single reaction joins the two ends.** Live Reactome states the step as two reactions: factor X to Xa by
+   VIIIa:IXa (R-HSA-158164) and prothrombin to thrombin by Va:Xa (R-HSA-140664). Its disease module "Defective
+   factor VIII causes hemophilia A" (R-HSA-9662001) stops at FXa: "FVIIIa variant:FIXa does not convert FX to the
+   active FXa" (R-HSA-9668365). Reactome states molecular conversions, not "dysfunction lowers generation".
+3. **The cited papers give no sound quote.** 22 PMIDs from those reactions, the hemophilia A module and the
+   "Amplification and propagation of coagulation cascade" pathway (R-HSA-9769743), abstracts read by hand from
+   PubMed (Europe PMC returned 503 all evening, so `link_evidence.py` could not run). None says a defective
+   tenase lowers thrombin generation. They are of two kinds: normal-function biochemistry (prothrombinase
+   assembly, FXa binding sites on FVa, the cell-based model's "large amounts of thrombin are generated on the
+   platelet surface"), which the checker turns down as G3.12f's run did; and hemophilia A variant kinetics
+   ("The catalytic activities of the factor Xase complex composed of the hemophilia A-associated FVIII species
+   were markedly reduced", PMID 12091341), which ends at FXa, so it speaks to the factor VIII deficiency to
+   tenase link (already joined) and not this one. The one abstract that names thrombin generation in the defect
+   direction (StatPearls, 29261993) names factor VIII deficiency, not the tenase, and G3.12f already turned it down.
+4. **Few open links have Reactome's shape.** Of the unjoined step links in 13 disease models scanned (hemophilia A,
+   Gaucher, Fabry, achondroplasia, adrenoleukodystrophy, Friedreich ataxia, cystinosis, alpha-mannosidosis,
+   aHUS, asthma, Parkinson's steps, rheumatoid arthritis steps, type 2 diabetes), nearly all run from a tissue or
+   organ state to a symptom ("reduced longitudinal growth of endochondral bones raises rhizomelia"); Reactome
+   models none of these. The molecular links it does model (enzyme deficiency to substrate storage in Gaucher,
+   Fabry, alpha-mannosidosis; complement in aHUS) already joined by open search.
+
+**Decision.** Not added as a seed source: on the one link that fit, the reactions' papers state the reaction, not
+the link in its direction, and few other open links fit at all. Reactome's papers might still serve gene-to-step
+joins (G3.17v), where "the protein does this reaction" is closer to what the link says; that is its own check.
+
+## G3.4c: EOMES moved to cytokine production (RA)
+
+Since G3.4b, RA's step 15 ("Synovial Cellular Heterogeneity") is local: the cell make-up of the synovium, not GO's
+leukocyte activation, which is how GO placed EOMES (CD8 T cell differentiation, IMP 17566017). Its claim read "EOMES
+raises synovial cellular heterogeneity" while its quotes said something else. Reread on disk, no search: the 3 sound
+quotes (17566017 siRNA in human CD8 T cells; 37279078 EOMES knockout NK cells; 42553973 a review) each say EOMES
+raises IFN-gamma production, which is step 2, inflammatory cytokine production, and none names the synovium's cells.
+EOMES moves by hand to step 2 (`gene_link_decisions.tsv` row, `dismech_step` 2 in the links file, as G3.8s's hand
+placements). The one sound quote against (42757465: EOMES lowers CD226, limiting CD8 T-cell activation and
+proliferation) names no cytokine, so it is turned down for the moved link (`joins/rejected.tsv`). Not passed, though
+it now reads on the step: 14605368 (ectopic Eomes gives effector CD8 T cells IFN-gamma, perforin and granzyme B,
+marked partly); `link_evidence.py` cannot pass a quote, and EOMES has 3 papers already.
+
+Result: RA's shares do not move; EOMES's statement goes from unsupported to established (`g3.py`: established 56 to
+57); its 2 chains through step 15 become 7 through cytokine production. Rerun (cached, no model call):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    R=BioLean/Lib/Diseases/RheumatoidArthritis
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --rejected $D/rejected.tsv \
+        --lean $R/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py \
+        --steps data/evidence/rheumatoid_arthritis_step_links.json $R/StepStatements.lean \
+        --symptoms data/evidence/rheumatoid_arthritis_symptom_links.json $R/SymptomStatements.lean \
+        --joins $L $R/JoinStatements.lean --out $R/Chains.lean
+
+CLNK sits on step 15 the same way (G3.8s, "leukocyte activation", not joined): G3.4e.
+
+## G3.4e: CLNK moved to the autoimmune response (RA)
+
+CLNK sat on step 15 by G3.8s's hand placement, its meaning still reading the step as leukocyte activation, the reading
+G3.4b retired. CLNK (MIST) is an SLP-76-family adaptor for B-cell receptor, T-cell and mast-cell Fc epsilon RI
+signalling; GO places it by mast-cell degranulation (IBA, step 15's old term) and by NK-cell cytokine production (IEA
+only, step 2). Neither names an RA step well; lymphocyte activation is step 1, Autoimmune Response, where the T-cell
+activation links already sit. CLNK moves by hand to step 1 (`gene_link_decisions.tsv`, `dismech_step` 1), meaning
+rewritten to lymphocyte (or mast-cell immunoreceptor) activation. No search: CLNK had no sound quote, so nothing
+moves. Its cached marks were checked against the old meaning; a new search should recheck them. Rerun as G3.4c.
+
+## G3.12r-a: malaria, the gene and treatments joined
+
+**Malaria's lowest share 0 to 13.3 percent; symptoms (2 of 15) now set it.** The checklist gene ABO joins (genes 0 to
+1 of 1, 100 percent) and 13 of the 18 checklist antimalarials join (treatments 0 to 13 of 18, 72.2 percent); steps stay
+2 of 14 and symptoms 2 of 15, so symptoms are now the floor. Registered as `Malaria.Joins` (`JoinEntities.lean` with
+the 18 drugs, `Joins` in `lakefile.toml` and `lean_models.json`; the small-disease joins test covers malaria). The
+malaria half of G3.12r-a; cystic fibrosis was a separate agent.
+
+| link | step | claim | basis |
+|---|---|---|---|
+| ABO | 8, ABO-dependent rosetting and severe malaria risk | raises | the A/B antigen the gene's glycosyltransferase builds is the rosetting receptor; non-O groups form larger rosettes, O is protective |
+| 16 blood schizonticides | 3, erythrocytic schizont rupture and malaria paroxysm | lowers | each kills the asexual intraerythrocytic (blood-stage) parasite, so erythrocytic schizogony and the febrile paroxysm fall |
+| primaquine, tafenoquine | 10, hypnozoite persistence and vivax relapse | lowers | 8-aminoquinolines kill the dormant liver-stage hypnozoite (radical cure), preventing P. vivax/ovale relapse |
+
+**Search (2026-12-17), Europe PMC 503 all run, so every search and fetch went through the PubMed fallback (G3.19).**
+Opus 5.5 queries and extraction, Haiku 5.5 checker (`claude` CLI), 12 papers a link beyond seeds, `"need": 1` (small
+disease), then an Opus recheck of every quote (`check --checker-model opus` on `all-quotes.tsv`), then `review
+--recheck`. Cost: search $5.61, recheck $2.79. 52 sound quotes.
+
+- **ABO (gene), kept:** "Rosetting iRBCs show a 'preference' for uninfected A or B RBCs, and form larger, more stable
+  rosettes than with O RBCs ... The protection against severe malaria associated with blood group O" (37708213, 2023
+  review). One sound paper (the bar for a small disease).
+- **Joined treatments (13):** amodiaquine, chloroquine, halofantrine, lumefantrine, mefloquine (4-aminoquinolines /
+  aryl-amino-alcohols, haem/hemozoin), artemisinin, artemether, artenimol, artesunate (endoperoxides), atovaquone
+  (cytochrome bc1), doxycycline (apicoplast), and primaquine, tafenoquine (8-aminoquinolines, hypnozoites). Examples:
+  "Artemisinin derivatives ... are effective at killing all asexual blood stages of P. falciparum" (31210357);
+  "Doxycycline is a slow-acting blood schizontocidal agent" (26555664); "Complete inhibition of trophozoite and
+  schizont maturation occurred in the wells containing 400 ng/ml of artesunate" (24663013); "Tafenoquine is an
+  alternative anti-relapse treatment for vivax malaria" (33306921).
+- **Not reached (5 treatments):** hydroxychloroquine (no quote found — it is not a first-line antimalarial in modern
+  use), quinine (the two quotes were about haem morphology and sequestration catalysis, not killing the blood-stage
+  parasite), proguanil (quotes named only its metabolite cycloguanil's DHFR action, not proguanil killing the
+  parasite), pyrimethamine (one quote, an anticancer/antibacterial DHFR aside), artemotil (one quote, not sound). These
+  are search misses under PubMed's relevance order, not modelling gaps; a rerun once Europe PMC is back may find
+  parasite-killing quotes for quinine, proguanil and pyrimethamine.
+- **Cautions.** No person has checked the marks. Many kept quotes are from reviews. PubMed's relevance order is not
+  Europe PMC's most-cited order, so a rerun once Europe PMC is back may read other papers (to prefer Europe PMC again,
+  delete the cache records whose `source` is `pubmed`).
+
+Rerun (cached, so free except new NCBI fetches), then the review and render:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/malaria_join_links.json \
+        --out data/evidence/malaria/joins --lean BioLean/Lib/Diseases/Malaria/JoinStatements.lean \
+        --searcher-model opus --checker-model haiku --rejected data/evidence/malaria/joins/rejected.tsv \
+        --max-papers 12 --link-workers 3
+    cp data/evidence/malaria/joins/marks.tsv data/evidence/malaria/joins/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/malaria_join_links.json \
+        --quotes data/evidence/malaria/joins/all-quotes.tsv --out data/evidence/malaria/joins-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/malaria_join_links.json \
+        --out data/evidence/malaria/joins --recheck data/evidence/malaria/joins-opus \
+        --rejected data/evidence/malaria/joins/rejected.tsv --lean BioLean/Lib/Diseases/Malaria/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/malaria_join_links.json \
+        BioLean/Lib/Diseases/Malaria/JoinStatements.lean BioLean/Lib/Diseases/Malaria/Joins.lean
+
+## G3.17b: coronary artery disease, the 36 curated GO-placed genes searched
+
+**Genes 1 of 36 at the 2-paper bar (SH2B3).** Open Europe PMC/PubMed search (not Reactome-seeded, per G3.17v/PR 218),
+Haiku searcher and checker at 12 papers a link, then an Opus recheck of every Haiku-sound quote. PR 224.
+
+**Sign curation (read every basis, G3.17l).** 18 of the 36 genes needed a step or decision row; the other 18 took the
+GO sign as is. Step 2 (subendothelial LDL retention) reads as a *dysfunction*, so a gene that takes part in cholesterol
+homeostasis lowers it by default (LDLR, ABCA1, ABCG5, ABCG8, APOA5); decision rows flip the pro-atherogenic genes to
+raises (PCSK9 degrades LDLR; CETP, APOC3, LIPC, LIPG). Step 3 (macrophage foam cell formation) reads *normal*, so its
+genes raise it (APOB, LPL, FTO); SCARB1 and DAB2IP flipped to lowers (reverse cholesterol transport; protective). Step
+4 (plaque formation) takes GO's "positive regulation of smooth muscle cell proliferation" as raises (CDH13, PHB1).
+CELA2A on step 6 signed raises by decision (bare "regulation of platelet aggregation").
+
+**Caveat: PubMed abstracts only.** Europe PMC answered 503 for the whole run, so the search fell back to NCBI
+E-utilities and read abstracts with no full-text paragraphs. Yield is a floor; the cached rerun on Europe PMC full text
+is G3.17b-a.
+
+**Result.** 425 papers read, 13 sound quotes after the Opus recheck.
+
+| | genes |
+|---|---|
+| **Joined, 2 supporting papers (1):** | SH2B3 (LNK deficiency accelerates arterial thrombosis and NETosis in hypercholesterolaemia, PMIDs 27430239, 34846914; its normal product lowers coagulation, matching GO's negative regulation of platelet aggregation) |
+| **One supporting paper:** | APOE (apoE stimulates NO synthase), FN1, HGFAC (coagulation), LPL (foam cells; a second quote turned down by Opus) |
+| **Sound refutation, GO sign opposite to the disease-level evidence:** | CDH13 (2 papers: CDH13 loss is atherogenic, so it lowers plaque, not raises), FTO (4), SCARB1 (1) |
+| **No sound quote (the rest):** | ABCA1, ABCG5, ABCG8, ADAMTS7, APOA5, APOB, APOC3, CELA2A, CETP, COL4A1, COL4A2, DAB2IP, FURIN, IL6R, LDLR, LIPC, LIPG, LOXL4, PCSK9, PHB1, PLG, PPARG, SERPINH1, SMAD3, ST3GAL4, SVEP1, TGFB1, UBASH3B |
+
+The three refutations are worth a reread (G3.17b-a): the GO/mechanistic sign (CDH13 raises SMC proliferation; FTO
+raises lipid storage; SCARB1 via cholesterol storage) runs opposite to the whole-disease direction the papers report.
+No person has checked the marks.
+
+    uv run python scripts/diseases/gene_steps.py links coronary_artery_disease   # writes links file + JoinEntities.lean
+    D=data/evidence/coronary_artery_disease/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/coronary_artery_disease_join_links.json \
+        --out $D --searcher-model haiku --checker-model haiku --max-papers 12 --link-workers 5 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+    awk -F'\t' 'NR==1{for(i=1;i<=NF;i++) if($i=="sound") c=i; print; next} $c=="yes"' $D/marks.tsv > ${D}-opus/haiku-sound.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/coronary_artery_disease_join_links.json \
+        --quotes ${D}-opus/haiku-sound.tsv --out ${D}-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/coronary_artery_disease_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/coronary_artery_disease_join_links.json \
+        BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean BioLean/Lib/Diseases/CoronaryArteryDisease/Joins.lean
+
+## G3.17e: colorectal cancer, the 22 curated GO-placed genes searched
+
+**Genes 5 of 22 at the 2-paper bar (BMP2, ERBB2, FBXO11, PIK3CA, SH2B3), so genes 0 -> 5 of 55.** Open Europe
+PMC/PubMed search (not Reactome-seeded, per G3.17v/PR 218), Haiku searcher and checker at 12 papers a link, then an
+Opus recheck of every Haiku-sound quote. PR for G3.17e. Colorectal's model had no joins before this (symptoms, steps
+and treatments all 0), so the lowest share stays 0; the gene checklist goes 0 -> 5 of 55.
+
+**Sign curation (read every basis, G3.17l).** Step rows for the two phenotype steps whose Lean entity is not a GO term:
+step 4 (WNT and RAS Pathway Cooperation, via GO:0016055 Wnt and GO:0000165 MAPK) and step 6 (EMT-Linked Invasive
+Dissemination, via GO:0001837 EMT) both read as *normal* (active pathway raises the step), so APC and DUSP10 (negative
+regulation) lower step 4, the rest raise. Steps 8 (angiogenesis), 9 and 11 (PI3K/AKT) are GO-term entities, so the GO
+sign carries. Three decision rows: AMER1 lowers (WTX destruction-complex tumour suppressor; GO annotates both
+directions of canonical Wnt), CTNNB1 moved to step 4 (beta-catenin is the central WNT effector; GO's step-8
+angiogenesis placement is secondary and mixed in sign), SMAD4 lowers (a colorectal tumour suppressor whose loss drives
+invasion, though GO reads it as taking part in TGF-beta-induced EMT).
+
+**Caveat: PubMed abstracts only.** Europe PMC answered 503 for the whole run, so the search fell back to NCBI
+E-utilities and read abstracts with no full-text paragraphs. Yield is a floor; the cached rerun on Europe PMC full
+text is the next step (delete the `source: pubmed` cache records and rerun). Two concurrent gene searches (this one and
+Alzheimer's G3.17d) exhausted the unauthenticated NCBI 3-req/s limit twice (429s); the run finished at
+`--link-workers 1`, resuming the cached links.
+
+**Result.** 298 papers read, 19 sound supporting + 5 sound refuting quotes after the Opus recheck.
+
+| | genes |
+|---|---|
+| **Joined, 2+ supporting papers (5):** | FBXO11 (lowers EMT invasion: FBXO11 degrades Snail/ZEB1, 3 papers), SH2B3 (lowers PI3K/AKT: LNK binds SHP2 and represses PI3K-AKT, 3 papers, 1 off-tissue refute), BMP2 (raises EMT-linked invasion, 2 papers, 1 refute), ERBB2 (raises PI3K/AKT, 2), PIK3CA (raises PI3K/AKT: activating His1047Arg, 2) |
+| **One supporting paper (short of the bar):** | APC (lowers WNT/RAS cooperation), FGFR3 (raises PI3K/AKT), TGFBR2 (raises angiogenesis) |
+| **Sound refutation, GO/decision sign opposite to the disease-level evidence:** | SMAD4 (1 CRC-supporting lowers vs 2 off-tissue TGF-beta-EMT papers where SMAD4 knockdown reduces invasion), BMP4 (BMP4 inhibits tumour angiogenesis via TSP1 in CRC, so it lowers, not raises) |
+| **No sound quote (the rest):** | AMER1, AXIN2, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, NRAS, PTGER4, SMAD7 |
+
+**Reactome seeds add nothing an open search does not find (G3.17v confirmed).** For the gene-defines-step cases the
+Reactome PMIDs (`reactome_gene_seeds.tsv`) were dropped into the query: PIK3CA (PI3K is step 11) and CTNNB1
+(beta-catenin is step 4). NRAS also defines the RAS branch of step 4, but its 150 Reactome reaction PMIDs are the
+generic RAS-cycle biochemistry G3.17v flagged, so they were not dropped in. PIK3CA joined on search papers, not its
+seeds (`seed_papers_with_sound_support` 0); CTNNB1 read 37 papers (seeds + search) and found no sound quote.
+
+SMAD4 and BMP4 are worth a reread (as CAD's CDH13/FTO/SCARB1): the GO or decision sign runs opposite to the
+whole-disease direction the papers report. Like CAD (G3.17b), these large-disease gene joins are not yet wired into
+g3.py's `lean_models.json` registry, so the G3 headline measure does not count them yet. No person has checked the
+marks.
+
+**Audit against PR 228's two counting bugs (G3.22), 2026-12-17.** PR 228 (Alzheimer's, same pipeline) over-counted two
+genes: GRN joined on a bioRxiv preprint PMID plus its published-article PMID (one paper counted twice), and CD33 joined
+on one supporting + one refuting sound quote counted as two supports. All 5 of colorectal's joined genes were checked
+against both classes. **None fails; the count stands at 5.** The qualifying supporting PMIDs are all distinct papers
+with distinct PMCIDs, none a preprint/published pair (BMP2 15110716 + 19639199; ERBB2 23200669 + 34663410; PIK3CA
+23275335 + 33318517; FBXO11 25827072 + 39309441 + 39409891; SH2B3 22028877 + 27430239 + 35589677). Every counted quote
+is genuinely `mark=supports` on reread; the refuting quotes (BMP2 40288441, SH2B3 24704825) sit in `sound_refutes` and
+are excluded from `papers_with_sound_support`, which the counting code (`link_evidence.py` `sound_pmids(..., "supports")`)
+dedupes by PMID. The off-tissue reliance of the marginal 2-paper joins (BMP2 myocardial, ERBB2 mammary, PIK3CA
+lymphocyte/glioma) is a separate quality concern already queued as the full-text rerun G3.17e-a, not one of these two
+bugs.
+
+**BMP2's second paper challenged (PR 229 Codex P2), kept, 2026-12-17.** A reviewer argued PMID 15110716 is unsound for
+this link: it describes embryonic endocardial cells forming cardiac-cushion mesenchyme and invading a collagen gel (a
+developmental endothelial-to-mesenchymal transition), not the colorectal model's cancer-cell dissemination, and if
+dropped BMP2 falls to 1 supporting + 1 refuting and fails the bar (4 of 55). Decided on the project's rule for
+off-tissue papers (the three-part soundness test in `link_evidence.py`, which gates on mechanism and direction, not
+tissue or disease; off-tissue cell and animal quotes count, as ERBB2's mammary and PIK3CA's lymphocyte/glioma joins
+do). The kept quote names BMP-2 and the step: adding BMP-2 drove a marker-switch EMT (endothelial PECAM-1 lost,
+mesenchymal SM alpha-actin gained) *with invasion into collagen gels*, a gain-of-function in the stated direction. The
+step is GO:0001837 (epithelial to mesenchymal transition); cardiac-cushion EndMT is its GO is-a child
+(GO:0003198, EMT involved in endocardial cushion formation), so the phenotype is a subtype of the link's step, not a
+neighbouring one — unlike this paper's *other* quote (cushion-cell *formation*), which was turned down for naming only
+cell formation, not EMT or invasion. So 15110716 legitimately states the EMT-invasion mechanism and stays; **BMP2
+keeps its two supporting papers, colorectal stays 5 of 55.** Honest caveat (unchanged): BMP2's join is genuinely
+contested *within colorectal cancer* — its one in-CRC support (19639199, CT26, BMP2 siRNA prevents invasion) is opposed
+by one in-CRC sound refute (40288441, HCT116/HT29/CT26, BMP2 overexpression reverses invasion), so the directional
+claim is tie-broken by the off-tissue cardiac paper. That off-tissue reliance is the quality concern already queued for
+the full-text rerun G3.17e-a, not a soundness failure under the rule.
+
+    uv run python scripts/diseases/gene_steps.py links colorectal_cancer   # writes links file + JoinEntities.lean
+    D=data/evidence/colorectal_cancer/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/colorectal_cancer_join_links.json \
+        --out $D --searcher-model haiku --checker-model haiku --max-papers 12 --link-workers 1 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    awk -F'\t' 'NR==1{for(i=1;i<=NF;i++) if($i=="sound") c=i; print; next} $c=="yes"' $D/marks.tsv > ${D}-opus/haiku-sound.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/colorectal_cancer_join_links.json \
+        --quotes ${D}-opus/haiku-sound.tsv --out ${D}-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/colorectal_cancer_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+## G3.20: does the ChEMBL target route pick the step a person picked?
+
+**Step out before more hand joins (rule 4).** Each disease's treatments are joined to a step by a person reading the
+drug's mechanism. G3.12 already imports ChEMBL's mechanism of action (target and action) and joins a human target
+protein to the steps whose GO process it works in (`chembl_target_steps.tsv`); G3.17 places checklist genes the same
+way (`gene_steps.tsv`). G3.20 asks whether that route could replace the hand pick, leaving the evidence search only to
+confirm. **It cannot: 2 of the 10 sampled treatments agree, against the bar of 8.**
+
+**The test.** `scripts/diseases/treatment_step_check.py` reads every treatment link in the join link files, takes the
+step the person chose, and compares it with the route's first pick: the step reached by `part` before `regulates`,
+curated annotation before IEA-only, then the narrowest step process (G3.12's proposed first guess). It writes one row
+per link to `data/diseases/joins/treatment_step_check.tsv`.
+
+**The sample of 10** (the two drugs the board named, the three kinds of cystic fibrosis drug, two malaria drugs with
+different targets, and one each from three other diseases):
+
+| disease | drug | ChEMBL target, action | hand step | route's first pick (all steps reached) | result |
+|---|---|---|---|---|---|
+| Cystinosis | cysteamine | cystine (a small molecule), reducing agent | 2 | none | fails: the target is not a protein |
+| Rett syndrome | trofinetide | none ("Unknown") | 6 | none | fails: no mechanism in ChEMBL |
+| Cystic fibrosis | ivacaftor | CFTR, positive modulator | 1 | 1 (1, 4, 16, 25) | **agrees** |
+| Cystic fibrosis | tobramycin | bacterial ribosome (*Pseudomonas*), inhibitor | 8 | none | fails: the target is in a bacterium |
+| Cystic fibrosis | dornase alfa | DNA, hydrolytic enzyme | 6 | none | fails: the target is not a protein |
+| Malaria | chloroquine | ferriprotoporphyrin IX (*Plasmodium*), inhibitor | 3 | none | fails: the target is in the parasite |
+| Malaria | atovaquone | cytochrome b (*Plasmodium*), inhibitor | 3 | none | fails: the target is in the parasite |
+| Atypical HUS | eculizumab | C5, inhibitor | 5 | 2 (2, 4) | fails: another step |
+| Fabry disease | migalastat | GLA, stabiliser | 1 | 1 (1, 2) | **agrees** |
+| Parkinson's | levodopa | DRD3, agonist | 2 | 26 (2, 21, 26) | fails: the hand step is reached but is not the first pick |
+
+Counting a hit whenever the hand step is anywhere among the steps reached gives 3 of 10. The malaria and Rett links
+are read from their open pull requests (225 and 222); the other seven diseases are on main.
+
+**All hand-joined treatments, to check the sample is fair.** 194 links in 15 diseases on main; 213 with malaria (18)
+and Rett (1):
+
+| result | meaning | on main (194) | with malaria and Rett (213) |
+|---|---|---:|---:|
+| `agree` | the first pick is the hand step | 36 | 36 |
+| `in_set` | the hand step is reached, but is not the first pick | 21 | 21 |
+| `other_step` | steps are reached, none of them the hand step | 39 | 39 |
+| `no_go_route` | a human protein target, and no GO or Reactome line puts it in a step's process | 55 | 57 |
+| `pathogen_target` | every target is in a parasite or bacterium | 5 | 16 |
+| `non_protein_target` | the target is a substrate, DNA or a gene | 12 | 12 |
+| `no_mechanism` | ChEMBL has no mechanism with a target | 7 | 13 |
+| `hand_not_a_step` | the hand link is on a symptom (19 rheumatoid arthritis drugs), nothing to compare | 19 | 19 |
+
+Of the 175 links on main that name a step, the first pick agrees for 36 (20.6 percent), and the hand step is somewhere
+among the steps reached for 57 (32.6 percent). Even those 36 overstate the route: 15 are factor VIII and similar products for
+hemophilia A (one drug class, one step), and 13 are asthma drugs whose hand picks were made from the
+same ChEMBL mechanisms (G3.8c), so they are not an independent check.
+
+**Why it fails, in order of size.**
+
+1. **GO does not put the target in the step (57 drugs, plus 39 on another step).** The step is a disease event and
+   the target is where the drug binds; GO annotates the protein's own process. Rasagiline's target MAO-B is annotated to
+   dopamine catabolism, which is not under the dopamine transmission step. Eculizumab's C5 is annotated to complement
+   activation (steps 2 and 4), and the person chose the membrane attack complex step that C5 cleavage leads to.
+   Metformin's targets are respiratory chain subunits, and the person chose hepatic glucose output.
+2. **A target reaches several steps and nothing ranks them (21 drugs).** A drug with a route reaches a median of 4
+   steps. The narrowest process is right for 36 and wrong for 21 where the hand step was available.
+3. **The target is not a human protein (28 drugs).** Antimalarials and antibiotics act on the pathogen; enzyme
+   replacement drugs are listed with their substrate as the target (agalsidase: globotriaosylceramide); cysteamine
+   acts on cystine. No GO line for a human protein can place these.
+4. **ChEMBL has no mechanism (13 drugs)**: trofinetide, the artemisinins, primaquine, mannitol, acetylcysteine.
+5. **The action gives the sign on the target, not on the step.** Ivacaftor is a positive modulator of CFTR and the hand
+   link says it lowers "CFTR Dysfunction"; turning one into the other needs the step read as a loss or a gain, which is
+   the same hand reading `gene_link_steps.tsv` already records for genes.
+
+**Where the route does work.** When the target is the disease's own GO-placed checklist gene (31 drugs: CFTR
+modulators, migalastat, factor VIII products, anti-IL-5 and anti-IL-4R antibodies, sulfonylureas), the hand step is among
+the gene's placed steps for 24. That is the case a person also finds easiest, so it saves little.
+
+**Decision.** Do not build the route as a replacement for the hand pick. The step pick is a minute of reading per drug
+class; the cost of a treatment join is the quote search, which this route does not shorten. `treatment_step_check.tsv`
+stays as a hint for the next disease: read its `route_steps` column before choosing a step, and expect it to be empty or
+on another step for four drugs in five.
+
+Rerun (after `chembl_mechanisms.py`, `target_steps.py` and `gene_steps.py`):
+
+    uv run python scripts/diseases/treatment_step_check.py
+## G3.17d: Alzheimer's disease, the 28 curated GO-placed genes searched
+
+**Genes 10 of 51 at the 2-paper bar.** Open Europe PMC/PubMed search (not Reactome-seeded, per G3.17v/PR 218),
+Haiku searcher and checker at 12 papers a link, then an Opus recheck of every Haiku-sound quote. PR for G3.17d.
+
+**Sign curation (read every basis, G3.17l).** 9 step rows (`gene_link_steps.tsv`) say how each step's GO term reads
+on its Lean entity: amyloid plaque formation (1), neurofibrillary tangle formation (2), neuroinflammation (5),
+intercellular tau transmission (12) and the adaptive T-cell response (14) read *normal* (the GO term is the
+pathological process itself, so the GO sign carries); vascular dysfunction (8), neuronal acidification failure (19)
+and oligodendrocyte/myelin dysfunction (23) read *dysfunction* (the gene's normal clearance/support process opposes
+the step, so the sign flips). 4 decision rows (`gene_link_decisions.tsv`): ABCA7 flipped to *lowers* (GO's bare
+"amyloid-beta formation" part would read raises, but ABCA7 loss raises Aβ and its product promotes clearance); PLCG2
+moved from step 1 to step 5 (its microglial neuroinflammation role, not amyloid); ACE (*raises*) and TSPOAP1
+(*lowers*) signed on step 3, where GO gives only bare "regulation of".
+
+**Caveat: PubMed abstracts only.** Europe PMC answered 503 for the whole run, so the search fell back to NCBI
+E-utilities and read abstracts with no full-text paragraphs. Yield is a floor; the cached rerun on Europe PMC full
+text is G3.17d-a.
+
+**Result.** 300 papers read, 44 sound quotes after the Opus recheck and one turn-down (40 supporting, 4 refuting:
+CD33 39088031, PICALM 36552756 and 39596030, PLCG2 34607960). 10 genes reach the 2-paper bar; CD33, GRN and PSEN2 have one supporting paper each; the other 15 searched genes have no
+sound quote.
+
+**Correction (Codex review of PR 228): 10, not 12.** The first write-up counted CD33 and GRN by hand. CD33's two
+sound quotes are one supporting (33539598, knockout raises IL1B/IL8) and one refuting (39088031, knockdown suppresses
+pro-inflammatory cytokines): one paper each way, so it is contested, not joined, and `summary.json` never marked it
+as meeting the bar. GRN's two supporting papers are one paper: 36865171 is the bioRxiv preprint of 37974165 (same
+title, authors and result). The preprint is turned down in `joins/rejected.tsv` (counted once, as the published
+article), so GRN has 1 paper. No general preprint rule was added: a title-match rule over every `marks.tsv` finds
+only this pair, a 2015/2017 pair of versions of one Cochrane review (cystic fibrosis vitamin K, 25879106 and
+28829533) and a false match (two different conference abstracts titled "Abstract supplement").
+
+| | genes |
+|---|---|
+| **Joined, 2+ supporting papers (10):** | ADAM10 (7, α-secretase precludes amyloidogenic processing), ABCA7 (6, loss raises BACE1/Aβ), BIN1 (5), SORL1 (5, SORLA retains APP, lowers Aβ), PICALM (4), ABI3 (3, raises cellular senescence), APH1B (3, γ-secretase subunit), PLCG2 (3, microglial inflammation), MME (2, neprilysin clears vascular Aβ), PSEN1 (2, γ-secretase) |
+| **One supporting paper:** | PSEN2 (γ-secretase), GRN (supports lysosomal acidification; its second paper is the first's preprint) |
+| **Contested, one paper each way:** | CD33 (knockout raises cytokines, 33539598; knockdown lowers them, 39088031) |
+| **No sound quote (the rest):** | ABCA1, ACE, APOE, APP, CASS4, CD2AP, CLU, CR1, CTSH, HFE, IL34, NECTIN2, PTK2B, TREM2, TSPOAP1 |
+
+No person has checked the marks. The dysfunction-flip signs read correctly in the quotes (ABCA7 loss raises Aβ; PGRN
+loss leaves lysosomes less acidic; neprilysin reduces vascular Aβ accumulation; PLCG2 loss impairs the microglial
+response).
+
+    uv run python scripts/diseases/gene_steps.py links alzheimers   # writes links file + JoinEntities.lean
+    D=data/evidence/alzheimers/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --out $D --searcher-model haiku --checker-model haiku --max-papers 12 --link-workers 2 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    awk -F'\t' 'NR==1{for(i=1;i<=NF;i++) if($i=="sound") c=i; print; next} $c=="yes"' $D/marks.tsv > ${D}-opus/haiku-sound.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_join_links.json \
+        --quotes ${D}-opus/haiku-sound.tsv --out ${D}-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.17d-a: Alzheimer's rerun on Europe PMC full text
+
+**Genes 10 -> 7 at the 2-paper bar.** Europe PMC answered 200 again (down the whole G3.17d run, PubMed abstracts
+only), so the `source: pubmed` cache records for the 28 links were deleted and the same pipeline rerun from cache,
+reading full-text paragraphs. 27 of 28 links read 12-19 Europe PMC papers with full text; the Opus recheck and review
+ran as in G3.17d. The full-text read did **not** lift the floor: it lowered the joined count, because full text gave
+Opus the variant-direction context the abstracts hid, and because Europe PMC's search ranking returned a different
+paper set from PubMed's esearch (so this is not a same-papers comparison).
+
+| | genes |
+|---|---|
+| **Joined, 2+ supporting papers (7):** | SORL1 (5), ABCA7 (4), ADAM10 (4), PSEN1 (4), BIN1 (3), PICALM (2), PSEN2 (2) |
+| **One supporting paper:** | ABI3 (1), APH1B (1), GRN (2 quotes, both PMID 37974165 = one paper) |
+| **Sound refute(s), no support:** | CD33 (1 refute), TREM2 (2 refutes) |
+| **No sound quote (the rest):** | ABCA1, ACE, APOE, APP, CASS4, CD2AP, CLU, CR1, CTSH, HFE, IL34, MME, NECTIN2, PLCG2, PTK2B, TSPOAP1 |
+
+**Moves from G3.17d (abstracts).** Newly joined: PSEN2 (1 -> 2 papers, γ-secretase). Dropped below the bar: MME
+(2 -> 0; 17 full-text papers read, no sound quote), PLCG2 (3 -> 0; its P522R/S707Y/M28L quotes name variants whose
+gain/loss direction the abstracts omitted, so Opus rejected them: S707Y is a gain-of-function that *lowers* cytokines,
+the opposite of the link), ABI3 (3 -> 1), APH1B (3 -> 1). GRN still 1 paper (both sound quotes on the published
+article 37974165, the preprint 36865171 rejected as before). CD33 is no longer "contested": its one sound quote is a
+refute. 28 sound supporting + 5 refuting quotes after the Opus recheck (40 + 4 in G3.17d). No person has checked the
+marks. Like CAD, the Alzheimer's model is not wired into `g3.py`'s `lean_models.json` yet (G3.21).
+
+**ACE and TSPOAP1 reread (the two signs resting on a bare step-3 GO term + a decision).** ACE: 12 full-text papers
+read, the one quote found is about ACE *inhibitors* (pharmacology, neuroprotective by attenuating Ang II), not the
+gene's own product, so it is not sound; no literature quote confirms or flips the sign, which stays the reasoned
+decision (ACE raises synaptic dysfunction via angiotensin II; contested as ACE also degrades Aβ). TSPOAP1: its
+full-text refetch could **not** be completed — Europe PMC returned HTTP 500/503 for the TSPOAP1 search throughout the
+rerun and the targeted refetch timed out, so TSPOAP1 stayed on its one seed abstract (0 sound quotes). Its sign is
+unchanged and its full-text reread is still open (a cached rerun when Europe PMC is healthy would finish it).
+
+**Europe PMC was intermittently up.** It flapped 200/503 under load (a concurrent immunology search shared the IP) and
+gave occasional hard 500s on search. Two 500s tripped the pipeline's "down" fallback mid-run, so the rerun was
+repeated until every link but TSPOAP1 had read full text; the `source: pubmed` records a fallback re-wrote were purged
+again on the next pass (a one-line `Cache.get` patch deletes a `source: pubmed` http record on read, which also scopes
+the deletion to exactly the URLs the Alzheimer's rerun requests). Cost ~$2.0 (haiku search + Opus recheck).
+
+## G3.22: the join bar counts distinct supporting papers, once per paper
+
+PR 228's Codex review found two ways a gene passed the 2-paper bar wrongly: a bioRxiv preprint and its published
+article counted as two papers (GRN, PMIDs 36865171 and 37974165), and one supporting plus one refuting paper counted
+as two supports (CD33, a hand count in the write-up).
+
+- **Refutes.** `g3.py` (`sound_support_pmids`) and `link_evidence.py` (`sound_pmids`, `papers_with_sound_support`)
+  already counted only supporting quotes; the CD33 error was in prose. Tests now pin this
+  (`tests/test_paper_versions.py`). When you state a count, take `papers_with_sound_support` or `meets_g3_large_bar`
+  from `summary.json`, never `sound_supports` (quotes) or supports plus refutes.
+- **Versions of one paper.** `data/evidence/paper_versions.tsv` maps a preprint to its article (verdict `same`) or
+  records a same-title pair as two papers (`different`). Both counters map PMIDs through it, and the Lean renderer
+  keeps one quote per paper. `scripts/evidence/paper_versions.py` refills the `same` rows from PubMed (publication type
+  Preprint, `UpdateIn` link) for every PMID in sound marks rows and Lean sources (3,783), and a test fails while two
+  PMIDs with one title sit undecided among a link's sound supports.
+
+Audit of the merged gene searches (gene join statements in Lean; bar 2):
+
+| disease | gene statements | at bar | at bar if refutes counted | preprint pairs |
+|---|---|---|---|---|
+| Parkinson's | 27 | 27 | 27 | 0 |
+| rheumatoid arthritis | 50 | 42 | 45 (BLK, CCR6, IL12B's cytokine link) | 0 |
+| type 2 diabetes | 22 | 14 | 15 (INHBB) | 0 |
+| asthma | 19 | 10 | 11 (APOE) | 0 |
+| coronary artery disease | 7 | 1 (SH2B3) | 3 (CDH13, FTO) | 0 |
+
+No merged count changes: none of the would-be joins is claimed joined (IL12B joins RA by its autoimmune-response
+link). Only 6 preprints are in the evidence at all; one has a published version (39314969 to 40095061, type 1
+diabetes; the article is not in our evidence) and CAD's CDH13 refute 40894025 has none. The only `g3.py` change is
+cystic fibrosis's evidence count (174 to 173): two versions of the Cochrane review CD008482 (25879106, 28829533) on
+one link now count once; no share moves.
+
+    uv run python scripts/evidence/paper_versions.py           # refresh from PubMed, list undecided title twins
+    uv run python scripts/evidence/paper_versions.py --check   # no network
+
+## G3.23: text-mined gene-disease sentences as seeds for the gene searches (closed, not adopted)
+
+**Question (rule 4).** The gene searches query papers one gene at a time. Could a bulk pull of text-mined sentences
+that name a gene and the disease together hand each search its seed sentences? Bar set beforehand: adopt only if the
+import finds at least half of the quotes already judged sound by hand.
+
+**Answer (2026-12-17): no. Europe PMC's sentences find 0 of 35 kept quotes for the 10 sampled genes and 1 of 337 for
+all genes; JensenLab gives papers only, and finds the paper for 16 of 35 (132 of 337).**
+
+**Ground truth.** Every supporting quote kept in Lean on a gene statement: Parkinson's 106 quotes on 27 gene links
+(`BioLean/Stress/Parkinsons/JoinStatements.lean`), rheumatoid arthritis 231 quotes on 48 gene links (45 genes;
+`BioLean/Lib/Diseases/RheumatoidArthritis/JoinStatements.lean`); 337 quotes from 327 papers. The sample of 10 is
+the first 5 genes of each join links file: SNCA, GBA1, LRRK2, PINK1, PRKN and PTPN22, CTLA4, ETS1, BACH2, STAT4
+(35 quotes, 33 papers). All genes were also run, since it costs one call per 8 papers.
+
+**Europe PMC Annotations API** (`annotations_api/annotationsByRelationship?firstEntity=GENE&secondEntity=DISEASE`,
+type "Gene Disease Relationship", from Open Targets and DisGeNET; whole sentences with the PMID). Each kept
+quote's paper was asked for its gene-disease sentences (`annotationsByArticleIds`), which reads the same index as
+paging the whole pull. "Paper found" means the paper has a sentence tagged with the gene (HGNC symbol, alias,
+Ensembl, UniProt or NCBI id) and the disease. "Quote found" means such a sentence lies in the kept quote, or the
+quote in it.
+
+| | kept quotes | paper found | quote found |
+|---|---|---|---|
+| 10 sampled genes | 35 | 4 | **0** |
+| Parkinson's, all 27 genes | 106 | 16 | 1 (RAB29, PMID 29125462) |
+| rheumatoid arthritis, all 45 genes | 231 | 3 | 0 |
+| both | 337 | 19 | **1** |
+
+Why it fails:
+
+1. **The sentences stop at 2024.** Not one of the 250 kept quotes from a paper dated 2025 or later has any
+   gene-disease sentence in Europe PMC (the papers do carry plain gene and disease name tags). That is 74 percent
+   of the kept quotes; the searches favour recent open-access reviews.
+2. **It is the wrong sentence.** A join quote must name the gene and the *step* and say one changes the other.
+   Only 24 of the 337 kept quotes name the disease at all. Among the 87 quotes from papers up to 2024, 69 sit in a
+   paper with some gene-disease sentence, 48 with one naming the right gene, 19 with the right gene and disease,
+   and still only 1 sentence is the quote (10 if any disease counts). A typical mined sentence says the gene is
+   associated with the disease, which the link's meaning rules out.
+3. **The bulk pull is not bulk.** The endpoint gives at most 8 papers a page (20 answers HTTP 400) and matches the
+   words as written: "Parkinson disease" and "Parkinson's disease" return different papers, "PD" and ontology ids
+   return none.
+
+**JensenLab DISEASES** (files dated 2026-12-14). The flat download (`human_disease_textmining_filtered.tsv`) has
+gene, disease, two scores and a web link: no PMIDs and no sentences. It lists 20 of Parkinson's 28 checklist genes
+and 2 of rheumatoid arthritis's 49. PMIDs are in the mention files (`human_textmining_mentions.tsv`, 0.55 GB, by
+STRING protein id; `disease_textmining_mentions.tsv`, 4.2 GB, by Disease Ontology id). Intersecting a gene's papers
+with the disease's (DOID:14330, DOID:7148) gives papers that name both somewhere, with no sentence and no order:
+
+| | kept quotes | paper names gene and disease |
+|---|---|---|
+| 10 sampled genes | 35 | 16 (46 percent) |
+| Parkinson's | 106 | 66 |
+| rheumatoid arthritis | 231 | 66 |
+| both | 337 | 132 (39 percent) |
+
+Below the bar, and what it returns cannot seed a search: the median gene shares 876 papers with Parkinson's (112 to
+36,634 for SNCA) and 824 with rheumatoid arthritis (12 to 8,961 for CTLA4). Rheumatoid arthritis is the telling
+case: only 82 of its 231 kept quotes come from a paper that names rheumatoid arthritis anywhere, because the
+quotes are about what the gene does in T cells, B cells or cytokine signalling, in any disease or none.
+
+**Decision.** Not adopted, no importer written. Gene-disease co-mention is the checklist's relation (already
+imported from Open Targets), not the join's. The join is gene to step, and the per-gene search already asks for
+that. The measuring scripts were throwaway (not committed); the method above is enough to repeat them.

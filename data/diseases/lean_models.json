@@ -58,7 +58,8 @@
         "BioLean.Lib.Diseases.GaucherDisease.Chains",
         "BioLean.Lib.Diseases.GaucherDisease.Joins"
       ],
-      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/gaucher_disease_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.15f adds BioLean.Lib.Diseases.GaucherDisease.Joins: one statement for the checklist gene and for each of the 5 checklist drugs on the step each acts on (data/evidence/gaucher_disease_join_links.json; entities in JoinEntities.lean)."
+      "mapping_file": "data/diseases/mappings/gaucher_disease.tsv",
+      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/gaucher_disease_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.15f adds BioLean.Lib.Diseases.GaucherDisease.Joins: one statement for the checklist gene and for each of the 5 checklist drugs on the step each acts on (data/evidence/gaucher_disease_join_links.json; entities in JoinEntities.lean). G3.15x adds the mapping file: the skeleton symptom HP:0002191 (progressive spasticity) counts for the checklist's HP:0001257 (spasticity), the word its sound quote uses."
     },
     "fabry_disease": {
       "lean_modules": [
@@ -82,13 +83,16 @@
         "BioLean.Lib.Diseases.Achondroplasia.Chains",
         "BioLean.Lib.Diseases.Achondroplasia.Joins"
       ],
-      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/achondroplasia_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link), one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py), and BioLean.Lib.Diseases.Achondroplasia.Joins: FGFR3 and vosoritide on the step each acts on (data/evidence/achondroplasia_join_links.json; entities in JoinEntities.lean)."
+      "mapping_file": "data/diseases/mappings/achondroplasia.tsv",
+      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/achondroplasia_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link), one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py), and BioLean.Lib.Diseases.Achondroplasia.Joins: FGFR3 and vosoritide on the step each acts on (data/evidence/achondroplasia_join_links.json; entities in JoinEntities.lean). G3.15x adds the mapping file: the skeleton symptom HP:0008873 (disproportionate short-limb short stature) counts for the checklist's HP:0003498 (disproportionate short stature), the words its sound quote uses."
     },
     "rett_syndrome": {
       "lean_modules": [
-        "BioLean.Lib.Diseases.RettSyndrome"
+        "BioLean.Lib.Diseases.RettSyndrome",
+        "BioLean.Lib.Diseases.RettSyndrome.Chains",
+        "BioLean.Lib.Diseases.RettSyndrome.Joins"
       ],
-      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/rett_syndrome_links.json (skeleton_links.py)."
+      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/rett_syndrome_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck of every quote, lead's D5 read; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.15aa adds BioLean.Lib.Diseases.RettSyndrome.Joins: MECP2 placed by hand on step 2 (loss of MeCP2 epigenetic regulation, no curated-GO placement) and trofinetide on step 6 (reduced synapse and dendritic spine density) (data/evidence/rett_syndrome_join_links.json; trofinetide in JoinEntities.lean, as G3.15z did for cysteamine)."
     },
     "adrenoleukodystrophy": {
       "lean_modules": [
@@ -96,13 +100,17 @@
         "BioLean.Lib.Diseases.Adrenoleukodystrophy.Chains",
         "BioLean.Lib.Diseases.Adrenoleukodystrophy.Joins"
       ],
-      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/adrenoleukodystrophy_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.15d adds BioLean.Lib.Diseases.Adrenoleukodystrophy.Joins: one statement for the checklist gene and for elivaldogene autotemcel on the step each acts on (data/evidence/adrenoleukodystrophy_join_links.json; entities in JoinEntities.lean)."
+      "mapping_file": "data/diseases/mappings/adrenoleukodystrophy.tsv",
+      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/adrenoleukodystrophy_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.15d adds BioLean.Lib.Diseases.Adrenoleukodystrophy.Joins: one statement for the checklist gene and for elivaldogene autotemcel on the step each acts on (data/evidence/adrenoleukodystrophy_join_links.json; entities in JoinEntities.lean). G3.15x adds the mapping file: the skeleton symptom HP:0007020 (progressive spastic paraplegia) counts for the checklist's HP:0007199 (progressive spastic paraparesis), the word its sound quote uses; not for HP:0001258 (spastic paraplegia, complete loss)."
     },
     "cystinosis": {
       "lean_modules": [
-        "BioLean.Lib.Diseases.Cystinosis"
+        "BioLean.Lib.Diseases.Cystinosis",
+        "BioLean.Lib.Diseases.Cystinosis.Chains",
+        "BioLean.Lib.Diseases.Cystinosis.Joins"
       ],
-      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/cystinosis_links.json (skeleton_links.py)."
+      "mapping_file": "data/diseases/mappings/cystinosis.tsv",
+      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/cystinosis_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck of every quote, lead's D5 audit; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.15x adds the mapping file: the skeleton symptom HP:0012093 (abnormality of endocrine pancreas physiology) counts for the checklist's HP:0000819 (diabetes mellitus), the words its sound quotes use. G3.15z adds BioLean.Lib.Diseases.Cystinosis.Joins: CTNS and cysteamine on the step each acts on (data/evidence/cystinosis_join_links.json; cysteamine in JoinEntities.lean, as G3.15i did for velmanase alfa)."
     },
     "friedreich_ataxia": {
       "lean_modules": [
@@ -110,7 +118,8 @@
         "BioLean.Lib.Diseases.FriedreichAtaxia.Chains",
         "BioLean.Lib.Diseases.FriedreichAtaxia.Joins"
       ],
-      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/friedreich_ataxia_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.15d adds BioLean.Lib.Diseases.FriedreichAtaxia.Joins: one statement for the checklist gene and for omaveloxolone on the step each acts on (data/evidence/friedreich_ataxia_join_links.json; entities in JoinEntities.lean)."
+      "mapping_file": "data/diseases/mappings/friedreich_ataxia.tsv",
+      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/friedreich_ataxia_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.15d adds BioLean.Lib.Diseases.FriedreichAtaxia.Joins: one statement for the checklist gene and for omaveloxolone on the step each acts on (data/evidence/friedreich_ataxia_join_links.json; entities in JoinEntities.lean). G3.15x adds the mapping file: the skeleton symptom HP:0009830 (peripheral neuropathy) counts for the checklist's HP:0000763 (sensory neuropathy), the words its sound quote uses."
     },
     "asthma": {
       "lean_modules": [
@@ -122,15 +131,52 @@
     },
     "malaria": {
       "lean_modules": [
-        "BioLean.Lib.Diseases.Malaria"
+        "BioLean.Lib.Diseases.Malaria",
+        "BioLean.Lib.Diseases.Malaria.Chains",
+        "BioLean.Lib.Diseases.Malaria.Joins"
       ],
-      "notes": "G3.12j baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A, and G3.15 did for rett syndrome and cystinosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/malaria_links.json (skeleton_links.py); its symptom-link meanings carry D5 (the quote must name the symptom itself). The symptom, step, gene and treatment searches are the next step."
+      "notes": "G3.12j baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A, and G3.15 did for rett syndrome and cystinosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.19-a adds statements from the G3.5 search on the signed links (data/evidence/malaria_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck of every quote; 1 sound paper a link; papers from PubMed while Europe PMC was down) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.12r-a adds BioLean.Lib.Diseases.Malaria.Joins: the checklist gene ABO (on step 8, ABO-dependent rosetting) and the 18 checklist antimalarials (16 blood schizonticides on step 3, erythrocytic schizont rupture; primaquine and tafenoquine on step 10, hypnozoite persistence) each on the step its mechanism acts on (data/evidence/malaria_join_links.json; the 18 drugs in JoinEntities.lean, as G3.15z did for cysteamine; PubMed fallback, Europe PMC down)."
     },
     "cystic_fibrosis": {
       "lean_modules": [
-        "BioLean.Lib.Diseases.CysticFibrosis"
+        "BioLean.Lib.Diseases.CysticFibrosis",
+        "BioLean.Lib.Diseases.CysticFibrosis.Chains",
+        "BioLean.Lib.Diseases.CysticFibrosis.Joins"
       ],
-      "notes": "G3.12j baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A, and G3.15 did for rett syndrome and cystinosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/cystic_fibrosis_links.json (skeleton_links.py); its symptom-link meanings carry D5 (the quote must name the symptom itself). The symptom, step, gene and treatment searches are the next step."
+      "notes": "G3.12j baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A, and G3.15 did for rett syndrome and cystinosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.19-a adds statements from the G3.5 search on the signed links (data/evidence/cystic_fibrosis_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck of every quote; 1 sound paper a link; papers from PubMed while Europe PMC was down) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.12r-a adds BioLean.Lib.Diseases.CysticFibrosis.Joins: CFTR and the 11 checklist drugs on the step each acts on (data/evidence/cystic_fibrosis_join_links.json; the drugs in JoinEntities.lean, as G3.15z did for cysteamine)."
+    },
+    "phenylketonuria": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.Phenylketonuria"
+      ],
+      "notes": "G3.12u baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12j did for malaria and cystic fibrosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/phenylketonuria_links.json (skeleton_links.py); its symptom-link meanings carry D5 (the quote must name the symptom itself). The symptom, step, gene and treatment searches are the next step."
+    },
+    "cerebrotendinous_xanthomatosis": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.CerebrotendinousXanthomatosis"
+      ],
+      "notes": "G3.12u baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12j did for malaria and cystic fibrosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/cerebrotendinous_xanthomatosis_links.json (skeleton_links.py); its symptom-link meanings carry D5 (the quote must name the symptom itself). The symptom, step, gene and treatment searches are the next step."
+    },
+    "coronary_artery_disease": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.CoronaryArteryDisease",
+        "BioLean.Lib.Diseases.CoronaryArteryDisease.Joins"
+      ],
+      "notes": "G3.3 baseline: the DisMech skeleton from `Coronary_Artery_Disease.yaml` (dismech_skeleton.py). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no step statements yet: its links are unsigned. G3.17b (PR 224): the curated-GO-placed checklist genes searched as an open search; SH2B3 joins, each on the step it acts on (data/evidence/coronary_artery_disease_join_links.json; Joins imports JoinEntities and JoinStatements). Registered by G3.21."
+    },
+    "alzheimers": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.Alzheimers",
+        "BioLean.Lib.Diseases.Alzheimers.Joins"
+      ],
+      "notes": "G3.3 baseline: the DisMech skeleton from `Alzheimer_Disease.yaml` (dismech_skeleton.py). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no step statements yet: its links are unsigned. G3.17d (PR 228): the 28 curated-GO-placed checklist genes searched as an open search; 10 join, each on the step it acts on (data/evidence/alzheimers_join_links.json; Joins imports JoinEntities and JoinStatements). Registered by G3.21."
+    },
+    "colorectal_cancer": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.ColorectalCancer",
+        "BioLean.Lib.Diseases.ColorectalCancer.Joins"
+      ],
+      "notes": "G3.3 baseline: the DisMech skeleton from `Colon_Adenocarcinoma.yaml` (dismech_skeleton.py). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no step statements yet: its links are unsigned. G3.17e (PR 229): the 22 curated-GO-placed checklist genes searched as an open search; 5 join, each on the step it acts on (data/evidence/colorectal_cancer_join_links.json; Joins imports JoinEntities and JoinStatements). Registered by G3.21."
     }
   }
 }

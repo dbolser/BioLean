@@ -64,8 +64,8 @@ example : retired.lookup (0, 7050) = some [(0, 51726)] := by decide    -- alt_id
 example : known (0, 7050) = false := by decide                           -- retired ids are not terms
 
 -- the size of the import, pinned
-theorem terms_count : labels.length = 13701 := by decide +kernel
-theorem edges_count : edges.length = 19646 := by decide +kernel
+theorem terms_count : labels.length = 13758 := by decide +kernel
+theorem edges_count : edges.length = 19735 := by decide +kernel
 -- the search tree is ordered (every term is found) and the closure is closed (every parent is a term)
 #guard labels.all fun (c, _) => known c
 #guard edges.all fun (_, p) => known p
@@ -73,11 +73,13 @@ theorem edges_count : edges.length = 19646 := by decide +kernel
 #guard edges.all fun (c, p) => (children p).contains c
 #guard (labels.map fun (c, _) => (children c).length).sum == edges.length
 example : children (4, 131567) = [(4, 2), (4, 2157), (4, 2759)] := by decide +kernel  -- Bacteria, Archaea, Eukaryota
--- the generalisation targets carry all their NCBI children, bins left out: Eukaryota 18 of 21. A bin comes back as the
--- ancestor of a used term: Bacteria's 6th is "unclassified Bacteria", above Kimball's NCBITaxon:1869227 "bacterium"
+-- the generalisation targets carry all their NCBI children, bins left out: Eukaryota 18 of 21. A bin would come back
+-- as the ancestor of a used term ("unclassified Bacteria" did, above Kimball's "bacterium", until G1.13v grounded it
+-- on Bacteria)
 #guard targets.all known
-#guard (targets.map (children · |>.length)) == [3, 18, 6, 2, 6, 4, 3, 2]
+#guard (targets.map (children · |>.length)) == [3, 18, 6, 2, 5, 4, 3, 2]
 #guard !(children (4, 2759)).contains (4, 42452)                       -- unclassified eukaryotes
+#guard !(children (4, 2)).contains (4, 49928)                          -- unclassified Bacteria
 #guard retired.all fun (c, rs) => !known c && rs.all known
 
 end BioLean.IsA.Tests

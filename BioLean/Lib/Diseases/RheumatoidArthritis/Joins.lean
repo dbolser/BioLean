@@ -77,7 +77,7 @@ def join_gene_TNFSF4_cytokines : Derivation (.effect g_tnfsf4 .pos (.process s_i
 def join_gene_CCN4_cytokines : Derivation (.effect g_ccn4 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_CCN4_cytokines
 def join_gene_ICOS_autoimmuneResponse : Derivation (.effect g_icos .pos (.phenotype s_autoimmuneResponse)) := lit gene_ICOS_autoimmuneResponse
 def join_gene_NFKBIA_nfkb : Derivation (.effect g_nfkbia .neg (.phenotype s_nfBActivation)) := lit gene_NFKBIA_nfkb
-def join_gene_EOMES_leukocyteActivation : Derivation (.effect g_eomes .pos (.phenotype s_synovialCellularHeterogeneity)) := lit gene_EOMES_leukocyteActivation
+def join_gene_EOMES_cytokines : Derivation (.effect g_eomes .pos (.process s_inflammatoryCytokineProduction)) := lit gene_EOMES_cytokines
 def join_gene_AIRE_autoimmuneResponse : Derivation (.effect g_aire .neg (.phenotype s_autoimmuneResponse)) := lit gene_AIRE_autoimmuneResponse
 def join_gene_CCR6_autoimmuneResponse : Derivation (.effect g_ccr6 .pos (.phenotype s_autoimmuneResponse)) := lit gene_CCR6_autoimmuneResponse
 def join_gene_FCGR2A_cytokines : Derivation (.effect g_fcgr2a .pos (.process s_inflammatoryCytokineProduction)) := lit gene_FCGR2A_cytokines
@@ -108,6 +108,6 @@ def join_gene_TNFSF15_cytokineProduction : Derivation (.effect g_tnfsf15 .pos (.
 def join_gene_CCL21_cytokineProduction : Derivation (.effect g_ccl21 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_CCL21_cytokineProduction
 def join_gene_NCF2_netFormation : Derivation (.effect g_ncf2 .pos (.phenotype s_neutrophilExtracellularTrapFormation)) := lit gene_NCF2_netFormation
 def join_gene_LBH_synovialHyperplasia : Derivation (.effect g_lbh .neg (.phenotype s_synovialHyperplasia)) := lit gene_LBH_synovialHyperplasia
--- gene_CLNK_synovialHeterogeneity: no statement, no join.
+-- gene_CLNK_autoimmuneResponse: no statement, no join.
 
 end BioLean.Diseases.RheumatoidArthritis

@@ -1121,12 +1121,12 @@
   },
   {
    "link": "G-EOMES",
-   "statement": "EOMES (eomesodermin) raises Synovial Cellular Heterogeneity (leukocyte activation)",
+   "statement": "EOMES (eomesodermin) raises Inflammatory Cytokine Production (synovial cytokines)",
    "papers_read": 49,
    "quotes_proposed": 22,
    "quotes_found_in_paper": 22,
    "sound_supports": 3,
-   "sound_refutes": 1,
+   "sound_refutes": 0,
    "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
@@ -1575,7 +1575,7 @@
   },
   {
    "link": "G-CLNK",
-   "statement": "CLNK (cytokine-dependent haematopoietic cell linker, MIST) raises Synovial Cellular Heterogeneity",
+   "statement": "CLNK (cytokine-dependent haematopoietic cell linker, MIST) raises Autoimmune Response (lymphocyte activation)",
    "papers_read": 48,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
@@ -1592,7 +1592,7 @@
  "cost_checker_usd": 0.063826,
  "links_not_run": 93,
  "links_waiting": 0,
- "sound_quotes": 420,
+ "sound_quotes": 419,
  "cost_total_usd": 10.908934,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
