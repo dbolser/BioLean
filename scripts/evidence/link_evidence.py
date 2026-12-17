@@ -368,7 +368,9 @@ class EuropePMC:
                  refetch_pubmed: bool = False):  # fmt: skip
         self.cache, self.fetch, self.refetch_pubmed = cache, fetch, refetch_pubmed
         self.pubmed = pubmed or PubMed(fetch)
-        self.down = False  # Europe PMC's search failed with 5xx or no answer in this run: ask NCBI straight away
+        # Europe PMC's search failed with 5xx or no answer in this run: ask NCBI straight away. `BIOLEAN_EPMC_DOWN=1`
+        # starts down, so the whole run goes to NCBI from the first query without waiting out the retries.
+        self.down = os.environ.get("BIOLEAN_EPMC_DOWN", "") == "1"
         self.text_down = False  # Europe PMC's full texts were busy or silent in this run: read PMC's copies instead
         self.failed: set[str] = set()  # full texts the server failed to serve in this run: not asked again
 

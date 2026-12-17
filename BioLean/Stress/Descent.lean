@@ -25,9 +25,9 @@ What each row reports (one `OBS` line each, read by `descent_sketch.py table`):
 
 Each positive instance and record is one curated item (`curatedDb`, 4/5), the weight the Python
 sketch uses. A taxon outside the imported hierarchy cannot be a sampled instance (`admissible`
-refuses it), so for those targets narrowing starts at the nearest imported ancestor (the anchor,
-taken from `data/stress/01b/lineages.tsv`); the is_a step is an NCBI Taxonomy statement
-(`ontologyAxiom`, 9/10). `BLN:` objects are stand-ins where no ontology term exists.
+refuses it); since 01b-E17 every case taxon is imported (`caseTaxa`), so narrowing starts at the
+target itself (before, at its nearest imported ancestor, an "anchor"). The is_a step is an NCBI
+Taxonomy statement (`ontologyAxiom`, 9/10). `BLN:` objects are stand-ins where no ontology term exists.
 
 Homology needs no new claim shape. RO:0002158 "shares ancestor with" (VBO's homologous_to) is in
 the core's RO table, so "X in A is homologous to X in B" is a `rel` claim and a convergence record
@@ -114,17 +114,17 @@ def up : Nat → Code → List Code
   | 0, c => [c]
   | n + 1, c => c :: (Ontology.parents c).flatMap (up n)
 
-/-- The anchor and its imported ancestors: the clades `generalize` may target. -/
-def ancestors (anchor : Entity .taxon) : List (Entity .taxon) :=
-  match Curie.encode anchor.curie with
+/-- A taxon and its imported ancestors: the clades `generalize` may target. -/
+def ancestors (S : Entity .taxon) : List (Entity .taxon) :=
+  match Curie.encode S.curie with
   | some c => if Ontology.known c then (up Ontology.maxDepth c).map ofCode else []
   | none => []
 
 /-- Option (c), the generalisation half: for every imported clade T above S that admits the
 positive instances lying in it, generalise to T and narrow to S; keep the most believed. -/
-def Trait.best (x : Trait ks k) (S anchor : Entity .taxon) (pos : List (Entity .taxon)) :
+def Trait.best (x : Trait ks k) (S : Entity .taxon) (pos : List (Entity .taxon)) :
     Option (Entity .taxon × Derivation (x.claim S)) :=
-  (ancestors anchor).foldl (fun acc T =>
+  (ancestors S).foldl (fun acc T =>
     let taxa := pos.filter fun t => t != S && Taxa.isA t.curie T.curie
     if h : admissible T taxa = true then
       let d := x.narrow S T (x.gen T taxa h)
@@ -135,9 +135,9 @@ def Trait.best (x : Trait ks k) (S anchor : Entity .taxon) (pos : List (Entity .
 
 /-- Option (c) on "S has the trait": the best narrowed generalisation, or S's own positive
 record if that is stronger. Returns the clade generalised from (S itself for a record). -/
-def Trait.yes (x : Trait ks k) (S anchor : Entity .taxon) (pos : List (Entity .taxon)) (ownHas : Bool) :
+def Trait.yes (x : Trait ks k) (S : Entity .taxon) (pos : List (Entity .taxon)) (ownHas : Bool) :
     Option (Entity .taxon × Derivation (x.claim S)) :=
-  let b := x.best S anchor pos
+  let b := x.best S pos
   if ownHas then
     let l : Derivation (x.claim S) := .lit (x.inst S)
     match b with
@@ -179,10 +179,10 @@ def verdictOf : Option Opinion → Option Verdict := Option.map (·.verdict)
 def inexpressible (id why : String) : Obs := { id, c := none, core := none, note := s!"INEXPRESSIBLE: {why}" }
 
 /-- Option (c) and today's core for "S has the trait", with an optional loss record. -/
-def Trait.row (x : Trait ks k) (id : String) (S anchor : Entity .taxon) (pos : List (Entity .taxon))
+def Trait.row (x : Trait ks k) (id : String) (S : Entity .taxon) (pos : List (Entity .taxon))
     (ownHas : Bool := false) (loss : Option (Derivation (.notRel x.r (x.at S) x.obj x.h)) := none)
     (note : String := "") : Obs :=
-  let y := x.yes S anchor pos ownHas
+  let y := x.yes S pos ownHas
   { id, note, c := y.map fun (T, d) => (T.label, d.opinion),
     core := match loss with
       | some no => some (readWith y no)
@@ -208,31 +208,22 @@ def bats := tx 9397 "Chiroptera"
 def toothedWhales := tx 9722 "Odontoceti"
 def aves := tx 8782 "Aves"
 def boreo := tx 1437010 "Boreoeutheria"
--- targets outside the imported hierarchy, with their nearest imported ancestor (anchor)
+-- targets that were outside the imported hierarchy before 01b-E17
 def giardia := tx 5741 "Giardia duodenalis"
 def trichomonas := tx 5722 "Trichomonas vaginalis"
-def metamonada := tx 2611341 "Metamonada"
 def astyanax := tx 7994 "Astyanax mexicanus"
-def actinopterygii := tx 7898 "Actinopterygii"
 def entamoeba := tx 5759 "Entamoeba histolytica"
-def amoebozoa := tx 554915 "Amoebozoa"
 def henneguya := tx 69463 "Henneguya salminicola"
-def cnidaria := tx 6073 "Cnidaria"
 def soybean := tx 3847 "Glycine max"
-def rosids := tx 71275 "rosids"
 def chicken := tx 9031 "Gallus gallus"
-def neognathae := tx 8825 "Neognathae"
 def icefish := tx 36190 "Chaenocephalus aceratus"
 def channichthyidae := tx 30806 "Channichthyidae"
 def epifagus := tx 4177 "Epifagus virginiana"
-def asterids := tx 71274 "asterids"
 def typhlomys := tx 687454 "Typhlomys"
-def muroidea := tx 337687 "Muroidea"
 def gastrotheca := tx 394453 "Gastrotheca guentheri"
-def amphibia := tx 8292 "Amphibia"
 def viscum := tx 3972 "Viscum album"
 def mysticeti := tx 9761 "Mysticeti"
--- positive instances outside the imported hierarchy: they cannot be sampled
+-- positive instances that were outside the imported hierarchy before 01b-E17, so could not be sampled
 def platypus := tx 9258 "Ornithorhynchus anatinus"
 def zebrafish := tx 7955 "Danio rerio"
 def dicty := tx 44689 "Dictyostelium discoideum"
@@ -248,19 +239,16 @@ def neurospora := tx 5141 "Neurospora crassa"
 def myxobolus := tx 59785 "Myxobolus squamalis"
 def axolotl := tx 8296 "Ambystoma mexicanum"
 
-/-- Each positive instance the import lacks is refused by `admissible`, so it counts for nothing. Zebrafish, Giardia,
-chicken and Epifagus were in this list until the closure was rebuilt from every used curie (G1.13s, 2026-12-14). -/
-theorem outside_import :
+/-- A positive instance the import lacks is refused by `admissible`, so it counts for nothing. These 21 were outside
+the import until program 01b's case taxa were imported (01b-E17, 2026-12-16); zebrafish, Giardia, chicken and Epifagus
+came in earlier, when the closure was rebuilt from every used curie (G1.13s, 2026-12-14). -/
+theorem inside_since_e17 :
     [platypus, dicty, reclinomonas, andalucia, strepsirrhini, gorilla, alligator, notothenia,
       tobacco, candida, neurospora, myxobolus, axolotl, trichomonas, entamoeba, henneguya,
-      soybean, icefish, typhlomys, gastrotheca, astyanax].all (!Taxa.known ·) := by
+      soybean, icefish, typhlomys, gastrotheca, astyanax].all Taxa.known := by
   decide +kernel
 theorem inside_since_g1_13s : [zebrafish, giardia, chicken, epifagus].all Taxa.known := by decide +kernel
 
-theorem anchors_inside :
-    [metamonada, actinopterygii, amoebozoa, cnidaria, rosids, neognathae, asterids, muroidea, amphibia,
-      aves, boreo].all Taxa.known := by
-  decide +kernel
 
 def cellE : Entity .cellType := ⟨"CL:0000000", "cell"⟩
 def tCell : Entity .cellType := ⟨"CL:0000084", "T cell (activated: state not expressed)"⟩
@@ -391,7 +379,7 @@ def rowsU : List Obs := [
   { id := "U1", c := some ("cellular organisms", TranscriptionExample.cellularE_b.opinion),
     core := some TranscriptionExample.cellularE_b.opinion, note := "Examples/Transcription.lean cellularE_b (E1)" },
   ribosome.uni "U2" cellularOrganisms [ecoli, methanogens, yeast, human, arab],
-  lactation.uni "LT1" mammalia [mouse, human, cow, platypus] (note := "platypus not imported") ]
+  lactation.uni "LT1" mammalia [mouse, human, cow, platypus] (note := "platypus counts since 01b-E17") ]
 
 def rowsO : List Obs := [
   -- program 01, override (O); the "-" row withholds the change record
@@ -403,20 +391,20 @@ def rowsO : List Obs := [
   inexpressible "N3-" "no term for a codon assignment (kindName)",
   inexpressible "N4" "no term for a codon assignment (kindName)",
   inexpressible "N4-" "no term for a codon assignment (kindName)",
-  mito.row "L1" giardia metamonada euk4 (loss := some (.lit (mito.lossRec giardia 14614504 2003))),
-  mito.row "L1-" giardia metamonada euk4,
-  mito.row "L2" trichomonas metamonada euk4 (loss := some (.lit (mito.lossRec trichomonas 8790385 1996))),
-  mito.row "L2-" trichomonas metamonada euk4,
-  inexpressible "L3" "no GO class for 'mitochondrion or a related organelle'; Giardia and Trichomonas not imported",
-  inexpressible "L3-" "no GO class for 'mitochondrion or a related organelle'; Giardia and Trichomonas not imported",
-  mtRpo.row "L4" human human [reclinomonas, andalucia] (loss := some (.lit (mtRpo.lossRec human 7219534 1981)))
-    (note := "jakobids not imported: no generalisation; the human record alone"),
-  mtRpo.row "L4-" human human [reclinomonas, andalucia] (note := "jakobids not imported: no generalisation"),
+  mito.row "L1" giardia euk4 (loss := some (.lit (mito.lossRec giardia 14614504 2003))),
+  mito.row "L1-" giardia euk4,
+  mito.row "L2" trichomonas euk4 (loss := some (.lit (mito.lossRec trichomonas 8790385 1996))),
+  mito.row "L2-" trichomonas euk4,
+  inexpressible "L3" "no GO class for 'mitochondrion or a related organelle'",
+  inexpressible "L3-" "no GO class for 'mitochondrion or a related organelle'",
+  mtRpo.row "L4" human [reclinomonas, andalucia] (loss := some (.lit (mtRpo.lossRec human 7219534 1981)))
+    (note := "jakobids imported since 01b-E17: human and the jakobids generalise to Eukaryota"),
+  mtRpo.row "L4-" human [reclinomonas, andalucia] (note := "jakobids imported since 01b-E17"),
   vitc.uni "L5" mammalia [mouse, rat, strepsirrhini] (note := "loss records cannot revise a universal"),
   vitc.uni "L5-" mammalia [mouse, rat, strepsirrhini],
-  eye.row "L6" astyanax actinopterygii [zebrafish, human] (ownHas := true)
+  eye.row "L6" astyanax [zebrafish, human] (ownHas := true)
     (loss := some (.lit (eye.lossRec astyanax 10915628 2000))) (note := "surface and cave records on one taxon"),
-  eye.row "L6-" astyanax actinopterygii [zebrafish, human] (ownHas := true),
+  eye.row "L6-" astyanax [zebrafish, human] (ownHas := true),
   nucleus.uni "L7" mammalia [mouse, human] (note := "cell in mammals has part nucleus; the enucleate erythrocyte cannot enter"),
   haem.uni "L8" vertebrata [human, mouse, notothenia],
   haem.uni "L8-" vertebrata [human, mouse, notothenia],
@@ -439,51 +427,51 @@ def rowsO : List Obs := [
 def rowsP : List Obs := [
   -- program 01, predict (P)
   inexpressible "NT1" "no term for a nuclear genetic code (kindName)",
-  actin.row "LT2" giardia metamonada [yeast, human, arab],
-  vitc.row "LT3" mouse mouse [rat, strepsirrhini],
+  actin.row "LT2" giardia [yeast, human, arab],
+  vitc.row "LT3" mouse [rat, strepsirrhini],
   homolRow "CVT1" cameraEye human mouse none,
   homolRow "CVT2" forelimb bats mouse none,
-  liver.row "RMT1" mouse mouse [rat, human],
-  gallbladder.row "RM1" rat rat [mouse, human],
-  mhc2.row "RM2" mouse mouse [rat, human],
-  cd4.row "RM3" mouse mouse [rat, human],
-  vomit.row "RM4" rat rat [human] (note := "the mouse and guinea pig absences cannot enter"),
-  sinusoid.row "RM5" mouse mouse [rat, human] ]
+  liver.row "RMT1" mouse [rat, human],
+  gallbladder.row "RM1" rat [mouse, human],
+  mhc2.row "RM2" mouse [rat, human],
+  cd4.row "RM3" mouse [rat, human],
+  vomit.row "RM4" rat [human] (note := "the mouse and guinea pig absences cannot enter"),
+  sinusoid.row "RM5" mouse [rat, human] ]
 
 def rowsD : List Obs := [
   -- 01b: "-" own record withheld, "+" given
-  mito.row "D01-" entamoeba amoebozoa (euk4 ++ [dicty]),
-  mito.row "D01+" entamoeba amoebozoa (euk4 ++ [dicty]) (loss := some (.lit (mito.lossRec entamoeba 7604025 1995))),
-  mtdna.row "D02-" henneguya cnidaria [myxobolus, human],
-  mtdna.row "D02+" henneguya cnidaria [myxobolus, human] (loss := some (.lit (mtdna.lossRec henneguya 32094163 2020))),
-  complex1.row "D03-" yeast yeast [candida, neurospora, human, arab],
-  complex1.row "D03+" yeast yeast [candida, neurospora, human, arab] (loss := some (.lit (complex1.lossRec yeast 28801230 2018))),
-  mtCox2.row "D04-" soybean rosids [human, dicty],
-  mtCox2.row "D04+" soybean rosids [human, dicty] (loss := some (.lit (mtCox2.lossRec soybean 1382979 1992))),
-  vitc.row "D05-" chimp chimp [mouse, rat, strepsirrhini] (note := "the human, macaque, guinea pig and Tarsius losses cannot enter"),
-  vitc.row "D05+" chimp chimp [mouse, rat, strepsirrhini] (loss := some (.lit (vitc.lossRec chimp 10572964 1999))),
-  cmah.row "D06-" human human [chimp, gorilla, mouse],
-  cmah.row "D06+" human human [chimp, gorilla, mouse] (loss := some (.lit (cmah.lossRec human 9751737 1998))),
-  tooth.row "D07-" chicken neognathae [alligator, human],
-  tooth.row "D07+" chicken neognathae [alligator, human] (loss := some (tooth.lossTo chicken aves 25504730 2014))
+  mito.row "D01-" entamoeba (euk4 ++ [dicty]),
+  mito.row "D01+" entamoeba (euk4 ++ [dicty]) (loss := some (.lit (mito.lossRec entamoeba 7604025 1995))),
+  mtdna.row "D02-" henneguya [myxobolus, human],
+  mtdna.row "D02+" henneguya [myxobolus, human] (loss := some (.lit (mtdna.lossRec henneguya 32094163 2020))),
+  complex1.row "D03-" yeast [candida, neurospora, human, arab],
+  complex1.row "D03+" yeast [candida, neurospora, human, arab] (loss := some (.lit (complex1.lossRec yeast 28801230 2018))),
+  mtCox2.row "D04-" soybean [human, dicty],
+  mtCox2.row "D04+" soybean [human, dicty] (loss := some (.lit (mtCox2.lossRec soybean 1382979 1992))),
+  vitc.row "D05-" chimp [mouse, rat, strepsirrhini] (note := "the human, macaque, guinea pig and Tarsius losses cannot enter"),
+  vitc.row "D05+" chimp [mouse, rat, strepsirrhini] (loss := some (.lit (vitc.lossRec chimp 10572964 1999))),
+  cmah.row "D06-" human [chimp, gorilla, mouse],
+  cmah.row "D06+" human [chimp, gorilla, mouse] (loss := some (.lit (cmah.lossRec human 9751737 1998))),
+  tooth.row "D07-" chicken [alligator, human],
+  tooth.row "D07+" chicken [alligator, human] (loss := some (tooth.lossTo chicken aves 25504730 2014))
     (note := "the Aves loss record reaches Gallus through notRelSub"),
-  haem.row "D08-" icefish actinopterygii [notothenia, zebrafish, human],
-  haem.row "D08+" icefish actinopterygii [notothenia, zebrafish, human]
+  haem.row "D08-" icefish [notothenia, zebrafish, human],
+  haem.row "D08+" icefish [notothenia, zebrafish, human]
     (loss := some (haem.lossTo icefish channichthyidae 7892183 1995)) (note := "the family loss record reaches the species through notRelSub"),
-  photo.row "D09-" epifagus asterids [tobacco, arab],
-  photo.row "D09+" epifagus asterids [tobacco, arab] (loss := some (.lit (photo.lossRec epifagus 1332054 1992))),
+  photo.row "D09-" epifagus [tobacco, arab],
+  photo.row "D09+" epifagus [tobacco, arab] (loss := some (.lit (photo.lossRec epifagus 1332054 1992))),
   homolRow "D10-" caffeine coffea camellia none,
   homolRow "D10+" caffeine coffea camellia (some (25190796, 2014)),
-  echo.row "D11-" cow cow [bats, toothedWhales],
-  echo.row "D11+" cow cow [bats, toothedWhales]
+  echo.row "D11-" cow [bats, toothedWhales],
+  echo.row "D11+" cow [bats, toothedWhales]
     (note := "the convergence record can be stated (convRec) but no rule carries it to cattle"),
-  echo.row "D12-" typhlomys muroidea [bats, toothedWhales],
-  echo.row "D12+" typhlomys muroidea [bats, toothedWhales] (ownHas := true),
+  echo.row "D12-" typhlomys [bats, toothedWhales],
+  echo.row "D12+" typhlomys [bats, toothedWhales] (ownHas := true),
   inexpressible "D13-" "no population slot (ctxFields)", inexpressible "D13+" "no population slot (ctxFields)",
-  mandTooth.row "D14-" gastrotheca amphibia [axolotl, human] (note := "the frog absences cannot enter"),
-  mandTooth.row "D14+" gastrotheca amphibia [axolotl, human] (ownHas := true),
-  mtCytb.row "D15-" mouse mouse [human, cow],
-  mtCytb.row "D15+" mouse mouse [human, cow] (ownHas := true) ]
+  mandTooth.row "D14-" gastrotheca [axolotl, human] (note := "the frog absences cannot enter"),
+  mandTooth.row "D14+" gastrotheca [axolotl, human] (ownHas := true),
+  mtCytb.row "D15-" mouse [human, cow],
+  mtCytb.row "D15+" mouse [human, cow] (ownHas := true) ]
 
 /-! ## Textbook routes (today's core, real sentences)
 
@@ -546,7 +534,8 @@ def verdicts (os : List Obs) : List (String × Option Verdict × Option Verdict)
 #guard verdicts rowsU == [
   ("U1", some .established, some .established),
   ("U2", some .established, some .established),
-  ("LT1", some .unsupported, some .unsupported)]
+  -- 01b-E17: the platypus now counts, so mouse, human, cow and platypus bracket Mammalia (0.461 to 0.941). Right.
+  ("LT1", some .established, some .established)]
 
 #guard verdicts rowsO == [
   ("N1", none, none),
@@ -563,8 +552,10 @@ def verdicts (os : List Obs) : List (String × Option Verdict × Option Verdict)
   ("L2-", some .unsupported, some .unsupported),
   ("L3", none, none),
   ("L3-", none, none),
-  ("L4", none, some .refuted),
-  ("L4-", none, none),
+  -- 01b-E17: the jakobids now count, so human and the jakobids generalise to Eukaryota (b 0.024), and `clash` with
+  -- the human loss record drops it below θ (d 0.795). Before: no generalisation, the record alone refuted it.
+  ("L4", some .unsupported, some .unsupported),
+  ("L4-", some .unsupported, some .unsupported),
   ("L5", some .unsupported, some .unsupported),
   ("L5-", some .unsupported, some .unsupported),
   ("L6", some .established, some .contested),
@@ -590,7 +581,9 @@ def verdicts (os : List Obs) : List (String × Option Verdict × Option Verdict)
 #guard verdicts rowsP == [
   ("NT1", none, none),
   ("LT2", some .unsupported, some .unsupported),
-  ("LT3", some .unsupported, some .unsupported),
+  -- 01b-E17: Strepsirrhini now counts, so rat and Strepsirrhini establish Euarchontoglires (0.888) and narrowing gives
+  -- the mouse vitamin C synthesis. Right. Before: (unsupported, unsupported).
+  ("LT3", some .established, some .established),
   ("CVT1", none, none),
   ("CVT2", none, none),
   ("RMT1", some .established, some .established),
@@ -604,24 +597,34 @@ def verdicts (os : List Obs) : List (String × Option Verdict × Option Verdict)
   ("D01-", some .unsupported, some .unsupported),
   ("D01+", some .unsupported, some .unsupported),
   ("D02-", some .unsupported, some .unsupported),
-  ("D02+", some .unsupported, some .refuted),
-  ("D03-", some .unsupported, some .unsupported),
-  ("D03+", some .unsupported, some .unsupported),
+  -- 01b-E17: Myxobolus now counts; with human it gives Eumetazoa 0.592, which `clash` fuses with the Henneguya loss
+  -- record (d 0.619, below θ). Before: refuted. D04+ and D09+ move the same way (Glycine and Epifagus records outvoted
+  -- by narrowed generalisations from Eukaryota and Pentapetalae).
+  ("D02+", some .unsupported, some .unsupported),
+  -- 01b-E17: Candida and Neurospora now count and establish saccharomyceta (0.888); narrowing gives yeast complex I,
+  -- which it lost (D03-, wrong); the yeast record is fused into contested (D03+). Before: unsupported both.
+  ("D03-", some .established, some .established),
+  ("D03+", some .established, some .contested),
   ("D04-", some .unsupported, some .unsupported),
-  ("D04+", some .unsupported, some .refuted),
-  ("D05-", some .unsupported, some .unsupported),
-  ("D05+", some .unsupported, some .unsupported),
+  ("D04+", some .unsupported, some .unsupported),
+  -- 01b-E17: Strepsirrhini now counts; with mouse and rat it establishes Euarchontoglires (0.900), so the chimpanzee
+  -- gets vitamin C synthesis (wrong); with its record, contested. Before: unsupported both.
+  ("D05-", some .established, some .established),
+  ("D05+", some .established, some .contested),
   ("D06-", some .established, some .established),
   ("D06+", some .established, some .contested),
-  ("D07-", some .unsupported, some .unsupported),
-  ("D07+", some .unsupported, some .refuted),
-  -- D08 moved when zebrafish entered the closure (G1.13s; E17 in part): zebrafish and human now establish
-  -- haemoglobin in Euteleostomi (notothenia is not imported) and the is_a law passes it to the icefish, so the withheld row is wrong as
+  -- 01b-E17: the alligator now counts; with human it establishes Amniota (0.888), so the chicken gets teeth (wrong);
+  -- the Aves loss record, reaching Gallus through notRelSub, is fused into contested. Before: (unsupported, refuted).
+  ("D07-", some .established, some .established),
+  ("D07+", some .established, some .contested),
+  -- D08 moved when zebrafish entered the closure (G1.13s; E17 in part): zebrafish and human establish
+  -- haemoglobin in Euteleostomi and the is_a law passes it to the icefish, so the withheld row is wrong as
   -- established and the family loss record is fused into contested. Before: unsupported, and (unsupported, refuted).
+  -- 01b-E17 adds notothenia: belief 0.888 to 0.900, verdicts unchanged.
   ("D08-", some .established, some .established),
   ("D08+", some .established, some .contested),
   ("D09-", some .unsupported, some .unsupported),
-  ("D09+", some .unsupported, some .refuted),
+  ("D09+", some .unsupported, some .unsupported),
   ("D10-", none, none),
   ("D10+", none, some .refuted),
   ("D11-", some .unsupported, some .unsupported),
@@ -630,7 +633,9 @@ def verdicts (os : List Obs) : List (String × Option Verdict × Option Verdict)
   ("D12+", some .established, some .established),
   ("D13-", none, none),
   ("D13+", none, none),
-  ("D14-", some .unsupported, some .unsupported),
+  -- 01b-E17: the axolotl now counts; with human it establishes Tetrapoda (0.888), so the frog gets lower-jaw teeth
+  -- (right: Gastrotheca re-evolved them). Before: unsupported. D14+ now narrows at 0.888 over its own record's 0.8.
+  ("D14-", some .established, some .established),
   ("D14+", some .established, some .established),
   ("D15-", some .established, some .established),
   ("D15+", some .established, some .established)]
@@ -692,16 +697,17 @@ theorem d07_inherited_loss :
 #guard (Derivation.lit (mito.lossRec giardia 14614504 2003)).opinion.belief == 4 / 5
 -- ...and fused through `clash` with the weak narrowed generalisation from Eukaryota (belief about
 -- 0.10), it drops below θ: unsupported, not refuted.
-#guard (mito.row "L1" giardia metamonada euk4 (loss := some (.lit (mito.lossRec giardia 14614504 2003)))).core.map
+#guard (mito.row "L1" giardia euk4 (loss := some (.lit (mito.lossRec giardia 14614504 2003)))).core.map
   (fun o => decide (o.disbelief < 4 / 5) && decide (0 < o.belief)) == some true
 
-/-- The 68 case taxa (`data/stress/01b/lineages.tsv`): 39 are outside the imported hierarchy (46 before G1.13s). -/
+/-- The 68 case taxa (`data/stress/01b/lineages.tsv`): all are in the imported hierarchy since 01b-E17 (39 outside
+before it, 46 before G1.13s). -/
 def caseTaxa : List Nat := [562, 1423, 2095, 2759, 3702, 3847, 4097, 4177, 4227, 4442, 4577, 4932, 5141,
   5476, 5722, 5741, 5759, 5888, 6029, 6606, 7029, 7742, 7955, 7994, 8045, 8205, 8208, 8296, 8364, 8420,
   8459, 8496, 8782, 9031, 9258, 9397, 9443, 9476, 9544, 9593, 9598, 9606, 9722, 9761, 9913, 9971, 10090,
   10116, 10141, 28890, 30806, 33208, 36190, 40674, 44689, 48483, 49390, 59785, 69463, 131567, 314146,
   330779, 376911, 376913, 394453, 505711, 687454, 2049356]
 #guard caseTaxa.length == 68
-#guard ((caseTaxa.map fun n => tx n "").filter (!Taxa.known ·)).length == 39
+#guard caseTaxa.all fun n => Taxa.known (tx n "")
 
 end BioLean.Stress.Descent

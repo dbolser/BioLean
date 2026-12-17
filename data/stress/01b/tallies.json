@@ -1,15 +1,15 @@
 {
  "core_marks": {
-  "PASS": 18,
-  "SILENT": 43,
+  "PASS": 16,
   "INEXPRESSIBLE": 16,
-  "FAIL": 8
+  "SILENT": 42,
+  "FAIL": 11
  },
  "by_group": {
   "p01|mark": {
-   "PASS": 8,
-   "SILENT": 13,
+   "PASS": 9,
    "INEXPRESSIBLE": 8,
+   "SILENT": 12,
    "FAIL": 4
   },
   "p01|mark_b": {
@@ -40,10 +40,10 @@
    "PASS": 1
   },
   "new withheld|mark": {
-   "SILENT": 11,
-   "FAIL": 2,
+   "SILENT": 7,
+   "FAIL": 5,
    "INEXPRESSIBLE": 1,
-   "PASS": 1
+   "PASS": 2
   },
   "new withheld|mark_b": {
    "SILENT": 11,
@@ -58,8 +58,8 @@
    "INEXPRESSIBLE": 1
   },
   "new given|mark": {
-   "SILENT": 6,
-   "PASS": 8,
+   "SILENT": 10,
+   "PASS": 4,
    "INEXPRESSIBLE": 1
   },
   "new given|mark_b": {
@@ -116,8 +116,8 @@
    "?": 1
   },
   "c_meas": {
-   "R": 3,
-   "S": 25,
+   "R": 5,
+   "S": 23,
    "W": 5
   }
  },
