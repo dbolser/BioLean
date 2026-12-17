@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.17d-b** TSPOAP1 full-text reread (Opus child, coordinator, started 2026-12-17 15:55 UTC).
 
 ## Ready
 
@@ -75,18 +74,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.17n-b Type 2 diabetes: widen HNF1B's search** (tiny, optional; from G3.17n-a). HNF1B has 1 sound full-text
   paper at 12 papers a link (not a floor). Rerun `--ids G-HNF1B --max-papers 24 --keep-earlier`, or seed the Hnf1b
   beta-cell knockout papers by hand, then the Opus check and review. Joining it moves T2D genes 16 -> 17 of 243.
-- **G3.17d-b TSPOAP1's full-text reread (and the full-text lesson)** (tiny; from G3.17d-a, PR 235). G3.17d-a could not
-  refetch TSPOAP1: Europe PMC answered 500/503 for its search throughout, so it stayed on its one seed abstract (0
-  sound quotes). Once Europe PMC is healthy, delete TSPOAP1's `source: pubmed` cache record and rerun from cache
-  (`--ids G-TSPOAP1`), then reread the step-3 sign. Broader lesson for the other rerun siblings (CAD G3.17b-a,
-  colorectal G3.17e-a): full text can *lower* a gene count, not only raise it, because Opus sees variant directions the
-  abstracts hide and the Europe PMC paper set differs from PubMed's — treat the abstract floors as provisional, not
-  lower bounds.
-
-  **Runs now on the G3.24 fallback** (searches on Europe PMC, full text from PMC when Europe PMC's full text times out): `D=data/evidence/alzheimers/joins; uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model haiku --checker-model haiku --max-papers 12 --links data/evidence/alzheimers_join_links.json --out $D --rejected $D/rejected.tsv --ids G-TSPOAP1`, then the Opus check, review and render steps of its `docs/g3-joins.md` section. No cache records need deleting.
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
   their articles from PubMed for every PMID in our evidence. Done for PRs 228, 229 and 236 (no new pair; 3,991 PMIDs
-  after G3.17n, G3.22-a). Next run: after G3.17d-b, b-a or e-a merges (`uv run python scripts/evidence/paper_versions.py`,
+  after G3.17n, G3.22-a). Next run: after G3.17b-a or e-a merges (G3.17d-b added no sound PMID) (`uv run python scripts/evidence/paper_versions.py`,
   commit new rows, rerun `g3.py`).
 - **G3.22-b Do later versions of one review count once?** (decision, tiny; from G3.22). PubMed links Cochrane updates
   by `UpdateIn` as it does preprints. G3.22 pinned one pair by hand (CD008482, cystic fibrosis) and collapses only
@@ -1197,6 +1187,13 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+- 2026-12-17 pull request 248 (G3.17d-b, Opus 5.5): **TSPOAP1 still 0 sound quotes; Alzheimer's genes 7 -> 7 of 51.**
+  Reran its search on the G3.24 fallback (`run --refetch-pubmed`): 13 papers (was 1), 10 in full text, 3 not open
+  access. Haiku proposed 2 quotes and turned both down (seed: RIMBP1 loss cuts synapse numbers, not synaptic
+  dysfunction; a zebrafish paper's background line), so no Opus check. Most hits are GWAS/risk-locus papers. Step-3
+  sign (lowers synaptic dysfunction) stands: no quote points against. Full text neither raised nor lowered this floor.
+  No new sound PMID, so G3.22-a has nothing to add for it. 528 pytest pass; g3.py Alzheimer's unchanged (lowest 11.6
+  percent). Codex out of credits, CodeRabbit rate-limited, Gemini silent 30 min: no findings. `docs/g3-joins.md` "G3.17d-b".
 - 2026-12-17 pull request 245 (G3.21a-e colorectal step->symptom links, Opus 4.8): **colorectal lowest 0 -> 1.9%: steps 0 -> 2 of 13, symptoms 0 -> 1 of 54.** The DisMech skeleton had no step-to-symptom link, so its signed step links counted nothing. Hand-wrote one step->symptom link per skeleton symptom in `colorectal_cancer_links.json` and searched (G3.5 route, PubMed fallback, Europe PMC down, floor). Hematochezia joined (4 papers) off the Adenoma-Carcinoma Sequence step, so `skeleton_chains.py` runs its chain and `g3.py` counts steps #1 and #3 (via GUCY2C->adenoma) and the symptom. Anaemia (2 papers) and jaundice (2 quotes, 1 paper) are the skeleton's but not frequent-or-more checklist symptoms (read-outs); weight loss (1 paper), abdominal pain and fatigue (0) fell short. The signed APC->WNT/RAS->EMT chain still counts nothing (no checklist symptom off EMT; G3.21a-h). `uv run pytest -q` 526 passed, 4 skipped. `docs/g3-joins.md` "G3.21a-e". Next: G3.21a-f (Europe PMC rerun), -g (PI3K step), -h (EMT chain).
 - 2026-12-17 no pull request, doc-only (G3.17n-a, Opus 5.5): **T2D genes 16 of 243 -> 16; HNF1B did not join
   (still 1 supporting paper).** The "PubMed floor" premise was wrong: PR 236's HNF1B, SLC2A2 and GLP1R searches were
