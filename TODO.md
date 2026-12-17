@@ -51,6 +51,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **G3.21 Register the coronary artery disease and Alzheimer's models in `lean_models.json`** (tiny; from PRs 224,
+  228). `g3.py` shows both at 0 percent because neither model is registered, so their joined genes (CAD SH2B3 and
+  others; Alzheimer's 12 of 51) are counted only by hand. Register both, rerun `g3.py`, put the real lowest shares on
+  the G3 goal line. Do after PR 228 (and colorectal's PR) merge.
 - **G3.20a Replacement products take the deficient gene's step** (small, low priority; from G3.20). The one class where
   a rule matched every hand pick: a drug that supplies the disease gene's own product (enzyme replacement, clotting
   factor, gene therapy; ChEMBL action EXOGENOUS PROTEIN, HYDROLYTIC ENZYME or EXOGENOUS GENE) sits on the gene's
