@@ -29,7 +29,9 @@ between agents. Keep each item to one or two lines with a pointer to where the d
    so a new worktree compiles only the modules its change touches (and what imports them); modules
    any checkout has built are hard-linked in. A change to a core file is still slow: editing
    `Evidence.lean` took 9 min 37 s to rebuild (C11b), so prove such changes once. For the program 11 and 11b
-   studies, run `scripts/dev/lake.sh build Attack2` when you touch them, `Proto.AttackRules`, or what they import.
+   studies, run `scripts/dev/lake.sh attack2` (not `build Attack2`) when you touch them, `Proto.AttackRules`, or
+   what they import: it builds their imports, then each Attack2 module in its own lake call, because Lake runs
+   independent modules side by side and Neurogenesis (19 GB) beside two others nearly filled memory (01b-E17, C15).
 7. Findings go in `CHANGELOG.md`; direction in `ROADMAP.md`; code debt in `QUALITY.md`.
 
 ## Goals (Dan, 2026-12-11)
