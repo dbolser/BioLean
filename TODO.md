@@ -67,6 +67,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   depression, sleep disturbance), the motor signs (parkinsonism, dystonia, dysarthria, gait disturbance, spastic
   tetraparesis), and the cognitive subtypes (apraxia, aphasia, agnosia — some are in the skeleton at 1 paper). Each
   needs a mechanistic step-to-symptom link a person can defend.
+  **Step out (coordinator, 2026-12-17):** before 28 hand links, try one shared step. The 9 neuropsychiatric signs
+  and the 4 motor signs may each hang off one defended regional step (limbic/frontal neuron loss; basal ganglia or
+  corticospinal involvement) placed by HPO anatomy in `symptom_placement.py`, so 2 to 3 new steps replace most hand links.
 - **C16 Split or shrink `Attack2.Neurogenesis`** (code, small; from C15, PR 243). With `lake.sh attack2` the module now
   builds alone (30 min, 17.3 GiB peak), but even alone it left only ~2 GiB free on this 30 GB machine (the rest of the
   box held ~11 GB). Split the module or cut its memory before the machine gets busier.
