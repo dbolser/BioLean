@@ -3,6 +3,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "diseases"))
 import skeleton_chains as sc  # noqa: E402
 
@@ -54,9 +56,10 @@ def test_symptom_link_alone():
     assert sc.chains(LINKS, {"c_x"}) == [("c_x", "lit c_x")]
 
 
-def test_committed_chains_are_rendered(monkeypatch):
+@pytest.mark.parametrize("slug, module", [("atypical_hemolytic_uremic_syndrome", "AtypicalHemolyticUremicSyndrome"),
+                                          ("alzheimers", "Alzheimers")])  # Alzheimer's: runs at the bar, G3.21a-c
+def test_committed_chains_are_rendered(monkeypatch, slug, module):
     monkeypatch.chdir(Path(__file__).resolve().parents[1])  # the header names repo-relative paths
-    slug, module = "atypical_hemolytic_uremic_syndrome", "AtypicalHemolyticUremicSyndrome"
     links = Path(f"data/evidence/{slug}_links.json")
     lean = Path(f"BioLean/Lib/Diseases/{module}")
     assert sc.render([(links, lean / "Statements.lean")]) == (lean / "Chains.lean").read_text(encoding="utf-8")
@@ -71,3 +74,36 @@ def test_a_second_links_file_chains_onto_the_first(tmp_path, monkeypatch):
     got = sc.render([(Path("A.json"), Path("A.lean")), (Path("B.json"), Path("B.lean"))])
     assert got.startswith("import A\nimport B\n")
     assert "def chain_c_z := viaProcess (viaPhenotype (lit a_b) (lit b_c)) (lit c_z)" in got
+
+
+def test_a_run_at_the_bar_is_written_beside_a_longer_one_below_it():
+    """G3.21a-c: on a cycle (a to b to c to a) the longest run to the symptom starts at r, through r_a below the bar,
+    and fails g3.py whole; the run from a, every link at the bar, is written too."""
+    links = [link("r_a", ".effect s_r .pos (.process s_a)"), link("a_b", ".effect s_a .pos (.process s_b)"),
+             link("b_c", ".effect s_b .pos (.process s_c)"), link("c_a", ".effect s_c .pos (.process s_a)"),
+             link("c_x", ".effect s_c .pos (.phenotype p_x)")]
+    for x in links:
+        x["need"] = 2
+    stated = {x["lean"]["name"] for x in links}
+    papers = {"r_a": 1, "a_b": 2, "b_c": 3, "c_a": 2, "c_x": 2}
+    run = "viaProcess (viaProcess (lit a_b) (lit b_c)) (lit c_x)"
+    assert dict(sc.chains(links, stated, papers)) == {
+        "c_x": "viaProcess (viaProcess (viaProcess (lit r_a) (lit a_b)) (lit b_c)) (lit c_x)",
+        "c_x_bar_from_s_a": run}
+    # Every link at the bar: the longest run already counts, so nothing is added.
+    assert sc.chains(links, stated, {**papers, "r_a": 2}) == sc.chains(links, stated)
+    # The symptom link below the bar: no run can count, so nothing is added.
+    assert sc.chains(links, stated, {**papers, "c_x": 1}) == sc.chains(links, stated)
+
+
+def test_sound_papers_counts_as_g3_does():
+    src = """def st_a : Statement where
+  id := "a"
+  text := "a"
+  claim := .effect s_a .pos (.process s_b)
+  evidence := [{ pmid := 1, year := 2000, kind := .review, polarity := .supports, note := "q" },
+    { pmid := 1, year := 2000, kind := .review, polarity := .supports, note := "q2" },
+    { pmid := 2, year := 2000, kind := .textMined, polarity := .supports, note := "q" },
+    { pmid := 3, year := 2000, kind := .review, polarity := .refutes, note := "q" }]
+"""
+    assert sc.sound_papers(src) == {"st_a": 1}

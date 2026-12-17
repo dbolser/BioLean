@@ -48,9 +48,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-d** Raise Alzheimer's symptoms (now the floor at 1 of 43): place unjoined symptoms on the step chains, search, chain (Opus child, coordinator, started 2026-12-17 14:50 UTC).
+- **G3.21a-e** Colorectal: join symptoms so steps and symptoms leave 0 (Opus child, coordinator, started 2026-12-17 15:05 UTC).
+- **G3.17b-a** CAD gene search rerun on full text, reread 3 contested signs (Opus child, coordinator, started 2026-12-17 14:40 UTC).
 - **C15** Build Attack2's heavy modules one at a time (Opus child, coordinator, started 2026-12-17 14:15 UTC).
-- **G3.24** Full-text fallback through NCBI's PMC BioC API (Opus child, coordinator, started 2026-12-17 12:40 UTC).
-- **G3.21a (colorectal)** Sign and search colorectal cancer's skeleton links (Opus child, coordinator, started 2026-12-17 11:55 UTC).
 
 ## Ready
 
@@ -67,6 +68,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   papers may firm them up). The gene ceiling is now 39 of 243; no further gene reaches a step without new steps or
   looser placement (G3.17j, G3.17k).
 
+  **Runs now on the G3.24 fallback** (searches on Europe PMC, full text from PMC when Europe PMC's full text times out): `D=data/evidence/type_2_diabetes/joins; uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model haiku --checker-model haiku --max-papers 12 --links data/evidence/type_2_diabetes_join_links.json --out $D --rejected $D/rejected.tsv --ids G-HNF1B,G-SLC2A2,G-GLP1R`, then the Opus check, review and render steps of its `docs/g3-joins.md` section. No cache records need deleting.
 - **G3.17d-b TSPOAP1's full-text reread (and the full-text lesson)** (tiny; from G3.17d-a, PR 235). G3.17d-a could not
   refetch TSPOAP1: Europe PMC answered 500/503 for its search throughout, so it stayed on its one seed abstract (0
   sound quotes). Once Europe PMC is healthy, delete TSPOAP1's `source: pubmed` cache record and rerun from cache
@@ -75,12 +77,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   abstracts hide and the Europe PMC paper set differs from PubMed's — treat the abstract floors as provisional, not
   lower bounds.
 
-- **G3.24 Full-text fallback through NCBI's PMC BioC API when Europe PMC is down** (code, small; step-out from the
-  2026-12-17 12:00 run). Europe PMC has timed out from this machine since 2026-12-17 10:50, which blocks G3.17b-a,
-  G3.17d-b, G3.17e-a and G3.12r-b. NCBI serves open-access full text as BioC JSON
-  (`https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/<PMCID>/unicode`) and PubTator3 serves
-  annotated full text; add one as a second full-text source in the search cache (`source: pmc_bioc`), so a rerun no
-  longer waits on one service. Check first whether the search script already has a source abstraction.
+  **Runs now on the G3.24 fallback** (searches on Europe PMC, full text from PMC when Europe PMC's full text times out): `D=data/evidence/alzheimers/joins; uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model haiku --checker-model haiku --max-papers 12 --links data/evidence/alzheimers_join_links.json --out $D --rejected $D/rejected.tsv --ids G-TSPOAP1`, then the Opus check, review and render steps of its `docs/g3-joins.md` section. No cache records need deleting.
+- **G3.24-a A connection reset mid-read skips the retries and the fallback** (tiny; from G3.24's Carbon review, F1).
+  `urllib_fetch` catches `NET_ERRORS` (URLError, TimeoutError, HTTPException), but a TCP reset or TLS drop during
+  `r.read()` raises a bare `ConnectionError` or `ssl.SSLError`, which neither retries nor falls back to NCBI. Add both
+  to `NET_ERRORS` (`scripts/evidence/link_evidence.py`) with a test.
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
   their articles from PubMed for every PMID in our evidence. Done for PRs 228, 229 and 236 (no new pair; 3,991 PMIDs
   after G3.17n, G3.22-a). Next run: after G3.17d-b, b-a or e-a merges (`uv run python scripts/evidence/paper_versions.py`,
@@ -93,13 +94,24 @@ Each goal needs a measure that a script can compute. The measures below are prop
   statement and no treatment is joined (CAD 13 symptoms, 7 steps, 2 drugs; Alzheimer's 43, 31, 7; colorectal 54, 13,
   16). Sign the DisMech links (`skeleton_links.py`), run the G3.5 search and chain (`skeleton_chains.py`), and join the
   drugs, as G3.19-a and G3.12r-a did for malaria and cystic fibrosis. Steps first: they gate symptom chains.
-  Alzheimer's done (PR 240, steps/symptoms signed; drugs joined in G3.21a-b, PR 241); CAD and colorectal remain.
-- **G3.21a-d Raise Alzheimer's symptoms (now the floor at 1 of 43)** (from G3.21a-b, PR 241). With the 7 treatments
-  joined, Alzheimer's lowest share is 2.3 percent, set by symptoms (1 of 43; only memory loss joined, G3.21a). Steps
-  read 15 of 31 since G3.21a-c (PR 242), so the step chains are there to hang symptoms on. DisMech gives only 10
-  symptom links (memory loss, agnosia, aphasia, seizures); 2 are at the bar (both memory loss), agnosia and seizures
-  hold 1 paper each, aphasia and N-glycan -> memory loss have no statement. So most of the 43 need placed symptom
-  links (`symptom_placement.py`, as G3.15c did for Fabry) and a search, then `skeleton_chains.py` with both files.
+  Alzheimer's done (PR 240, steps/symptoms signed; drugs joined in G3.21a-b, PR 241); colorectal done (PR 239, step
+  links signed + 2 drugs joined; CAD remains, still Ready).
+- **G3.21a-e Colorectal: join symptoms so steps and symptoms leave 0 (the floor)** (from G3.21a, PR 239). Colorectal's
+  lowest share is still 0: treatments 2 of 16 and genes 5 of 55, but steps 0 of 13 and symptoms 0 of 54. The
+  `Colon_Adenocarcinoma.yaml` skeleton is a metastasis/chemoresistance model with **no step-to-symptom link**, so the 3
+  signed step links (APC loss -> WNT/RAS, GUCY2C -> adenoma-carcinoma, WNT/RAS -> EMT) count nothing until a symptom
+  hangs off a step (`g3.py` gates steps on symptom chains). Hand-write step -> symptom links for the 6 skeleton symptoms
+  as rheumatoid arthritis did (`rheumatoid_arthritis_symptom_links.json` + `render_step_chains.py`), e.g. jaundice <-
+  Liver Tropism, anaemia/hematochezia <- Angiogenic Remodeling, and search them; only then do steps and symptoms rise.
+- **G3.21a-f Colorectal: rerun the drug/step/gene searches on Europe PMC** (small; from G3.21a, PR 239). PR 239 ran on
+  the PubMed fallback (Europe PMC was down), so the yield is a floor and the order was relevance, not most-cited.
+  Bevacizumab (the first-line anti-VEGF drug), cetuximab, encorafenib and regorafenib each found one sound paper and
+  likely cross the 2-paper bar on Europe PMC. The PDLIM4-after-chemotherapy -> PI3K/Akt/mTOR step link is unsearched
+  (its queries hung). Delete the `source: pubmed` cache records (or `run --refetch-pubmed`, G3.24) and rerun.
+- **G3.21a-g Colorectal: join anti-EGFR drugs on the PI3K/Akt step (11)** (tiny; from G3.21a, PR 239). Panitumumab's
+  second quote was turned down because it named only PI3K/Akt, which the skeleton models as step 11, not the WNT/RAS
+  step (4) it was placed on. Anti-EGFR antibodies act on both; add a PI3K/Akt join link for panitumumab (and cetuximab)
+  on step 11, where that quote counts.
 - **G3.20a Replacement products take the deficient gene's step** (small, low priority; from G3.20). The one class where
   a rule matched every hand pick: a drug that supplies the disease gene's own product (enzyme replacement, clotting
   factor, gene therapy; ChEMBL action EXOGENOUS PROTEIN, HYDROLYTIC ENZYME or EXOGENOUS GENE) sits on the gene's
@@ -112,6 +124,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   anti-inflammatory, so weigh moving it to step 10 (neutrophilic airway inflammation) and search again. A person should
   read acetylcysteine's quotes (none from CF; 1 against, from intubated adults, so the link is contested) and
   colistimethate's one quote (colistin with ciprofloxacin, a review). Rerun once Europe PMC is back.
+  **Runs now on the G3.24 fallback** (searches on Europe PMC, full text from PMC when Europe PMC's full text times out): `D=data/evidence/cystic_fibrosis/joins; uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model opus --checker-model haiku --max-papers 12 --links data/evidence/cystic_fibrosis_join_links.json --out $D --rejected $D/rejected.tsv --ids T-azithromycin,T-acetylcysteine,T-colistimethate`, then the Opus check, review and render steps of its `docs/g3-joins.md` section. No cache records need deleting.
 - **G3.15ab Two judgement-call symptom terms from the G3.15x scan** (tiny; from PR 215). Alpha-mannosidosis open bite
   (HP:0010807; the malocclusion quote lists "anterior open bite" among findings caused by soft tissue and skeletal
   storage, as Fabry's turned-down cataract quote did) and achondroplasia recurrent otitis media (HP:0000403; the
@@ -124,11 +137,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   off-tissue TGF-beta-EMT papers say SMAD4 knockdown reduces invasion; 1 CRC-supporting) and BMP4 (GO says raises
   angiogenesis, but BMP4 inhibits tumour angiogenesis via TSP1 in CRC); reread each `basis` and flip the decision/step
   row if the disease-level direction is settled. APC, FGFR3, TGFBR2 are one paper short. SH2B3 has 1 off-tissue refute.
+  **Runs now on the G3.24 fallback** (searches on Europe PMC, full text from PMC when Europe PMC's full text times out): `D=data/evidence/colorectal_cancer/joins; uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model haiku --checker-model haiku --max-papers 12 --links data/evidence/colorectal_cancer_join_links.json --out $D --rejected $D/rejected.tsv`, then the Opus check, review and render steps of its `docs/g3-joins.md` section. No cache records need deleting.
 - **G3.17b-a Rerun CAD's gene search on Europe PMC full text, and reread 3 contested signs** (tiny; from PR 224).
   PR 224 ran on PubMed abstracts only (Europe PMC down), so yield is a floor: only SH2B3 reached the 2-paper bar (36
   searched). Once Europe PMC is back, delete the `source: pubmed` cache records and rerun from cache (free). Three signs
   the literature refuted (sound refutes): CDH13 (loss is atherogenic, so it lowers plaque, not raises), FTO (4 papers)
   and SCARB1 (1); reread each `basis` and flip the decision row if the disease-level direction is settled.
+  **Runs now on the G3.24 fallback** (searches on Europe PMC, full text from PMC when Europe PMC's full text times out): `D=data/evidence/coronary_artery_disease/joins; uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model haiku --checker-model haiku --max-papers 12 --links data/evidence/coronary_artery_disease_join_links.json --out $D --rejected $D/rejected.tsv`, then the Opus check, review and render steps of its `docs/g3-joins.md` section. No cache records need deleting.
 - **G1.13w 3.2.1.1-1's hedges for Haiku** (tiny; from G1.13v). 3 of 3 Haiku draws (and 3 of 3 on the old wording)
   miss F4, F6, F7, F8 because the claims hedge them: "in most cases: chloroplast has part granum", "in some cases" for
   the lysosome's three inputs and free ribosomes, "in most cases" for algal and fungal walls. Opus calls the row whole.
@@ -1193,6 +1208,21 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-17 pull request 239 (G3.21a colorectal, Opus 4.8): **colorectal treatments 0 -> 2 of 16 (12.5 percent);
+  steps and symptoms stay 0, so the lowest share stays 0.** Signed the 10 DisMech step links and searched them (G3.5
+  route, PubMed fallback): 3 reach the 2-paper bar (APC loss -> WNT/RAS, GUCY2C -> adenoma-carcinoma, WNT/RAS -> EMT),
+  rendered to `Statements.lean`. But the skeleton has no step-to-symptom link, so `g3.py` counts 0 steps until a symptom
+  is joined (G3.21a-e). Joined 2 drugs on the angiogenesis step (aflibercept, fruquintinib); panitumumab fell to the
+  Codex/CodeRabbit review (its 2nd quote was PI3K-only -> step 11, not the WNT/RAS step; G3.21a-g), bevacizumab/
+  cetuximab/encorafenib/regorafenib found one sound paper each (PubMed search misses, G3.21a-f). Genes unchanged at
+  5/55. `docs/g3-joins.md` "G3.21a". Next: G3.21a-e (symptoms), -f (Europe PMC rerun), -g (PI3K step).
+- 2026-12-17 pull request 237 (G3.24 Europe PMC timeout fallback, Opus 5.5): **the block was a timeout, not a
+  missing source.** Europe PMC's search answered (about 17 s) while its full text timed out; the NCBI fallback fired
+  only on 5xx, so each paper waited about 3 minutes and was read from its abstract. A timeout now counts as down, full
+  texts fall back to PMC on their own (searches stay on Europe PMC), and `run --refetch-pubmed` reruns searches cached
+  from the PubMed fallback. BioC not added: same open-access set as PMC efetch (0 of 8 bodiless PMC papers had a BioC
+  copy). `uv run pytest -q` 523 passed; live PMC fetch of PMC3531190, 40 paragraphs. Sol unavailable (Codex out of
+  credits); Carbon's 3 nits fixed. `docs/g3-joins.md`, "G3.24".
 - 2026-12-17 pull request 242 (G3.21a-c skeleton_chains.py writes runs at the bar, Opus 5.5): **Alzheimer's steps 1 to
   15 of 31; no other disease moves.** The structurally longest run went through a link below the 2-paper bar and
   failed whole; the script now also chains over the links at the bar alone (sound papers counted by g3.py's parser)

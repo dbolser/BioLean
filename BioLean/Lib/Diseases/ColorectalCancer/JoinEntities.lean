@@ -33,4 +33,14 @@ def g_smad4 : Entity .gene := ⟨"HGNC:6770", "SMAD4"⟩
 def g_smad7 : Entity .gene := ⟨"HGNC:6773", "SMAD7"⟩
 def g_tgfbr2 : Entity .gene := ⟨"HGNC:11773", "TGFBR2"⟩
 
+-- Checklist treatments placed on a step by ChEMBL mechanism (data/diseases/joins/chembl_target_steps.tsv, G3.21a).
+-- Anti-angiogenics (VEGF/VEGFR) on the angiogenesis step; anti-EGFR and BRAF inhibitors on the WNT/RAS step.
+def bevacizumab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201583", "bevacizumab"⟩
+def aflibercept : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1742982", "aflibercept"⟩
+def fruquintinib : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL4303214", "fruquintinib"⟩
+def regorafenib : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1946170", "regorafenib"⟩
+def cetuximab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201577", "cetuximab"⟩
+def panitumumab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201827", "panitumumab"⟩
+def encorafenib : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL3301612", "encorafenib"⟩
+
 end BioLean.Diseases.ColorectalCancer

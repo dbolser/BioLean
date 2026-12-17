@@ -122,4 +122,57 @@ def gene_TGFBR2_angiogenicRemodeling : Statement where
     { pmid := 25333263, year := 2014, kind := .mechanistic, polarity := .supports, note := "By conditional knockout of TGF-β Receptor II (TβRII) and overexpression of a dominant negative Smad3 in prostate stromal cells in LNCaP DRS xenograft model, we have demonstrated that Smad3-mediated TGF-β signaling in prostate stroma promotes prostate tumor growth and angiogenesis [16, 18] and this stromal TGF-β action is partially mediated by Connective Tissue Growth Factor (CTGF) and Fibroblast Growth Factor 2 (FGF-2) signaling [17, 18]." }
   ]
 
+-- drug_bevacizumab_angiogenicRemodeling: no sound quote, no statement.
+
+def drug_aflibercept_angiogenicRemodeling : Statement where
+  id := "drug_aflibercept_angiogenicRemodeling"
+  text := "aflibercept lowers tumour angiogenesis (VEGF trap (decoy receptor binding VEGF-A, VEGF-B and PlGF))"
+  claim := .effect aflibercept .neg (.process s_angiogenicRemodeling)
+  evidence := [
+    { pmid := 42060355, year := 2026, kind := .review, polarity := .supports, note := "Intravitreal Aflibercept has been safe and effective, showing favorable functional and anatomical outcomes in AMD, DME, RVO, and myopic CNVM. Its mechanism of action: It binds to VEGF-A, VEGF-B, and PlGF and inhibits pathological angiogenesis, endothelial proliferation, and neovascularization." },
+    { pmid := 42511923, year := 2026, kind := .review, polarity := .supports, note := "The anti-EMT, anti-MMP, and anti-Wnt phytochemicals act on molecular nodes that are exploited by current and emerging mCRC-targeted agents: bevacizumab and aflibercept (which restrict not only angiogenesis but also VEGF-driven invasion of liver sinusoids), regorafenib (which blocks PDGFRβ on stromal pericytes and TIE-2 on endothelial cells, both critical for the EMT–stromal interface), and the developmental Wnt/β-catenin and TGF-β inhibitors entering clinical trials in mCRC." }
+  ]
+
+def drug_fruquintinib_angiogenicRemodeling : Statement where
+  id := "drug_fruquintinib_angiogenicRemodeling"
+  text := "fruquintinib lowers tumour angiogenesis (VEGFR-1/2/3 tyrosine-kinase inhibitor)"
+  claim := .effect fruquintinib .neg (.process s_angiogenicRemodeling)
+  evidence := [
+    { pmid := 42533327, year := 2026, kind := .inVitro, polarity := .supports, note := "Fruquintinib inhibited tube formation in both HUVECs and HDLECs." },
+    { pmid := 42765734, year := 2026, kind := .review, polarity := .supports, note := "Separate assays confirmed that fruquintinib is able to inhibit endothelial cell proliferation in human umbilical vein endothelial cells (HUVECs) and human lymphatic endothelial cells, as well as tubule formation in HUVECs [1]." },
+    { pmid := 43016036, year := 2026, kind := .review, polarity := .supports, note := "Fruquintinib is a selective, oral inhibitor of vascular endothelial growth factor receptors (‐1, ‐2, and ‐3), which restricts tumor growth and progression through inhibition of angiogenesis [1]." }
+  ]
+
+def drug_regorafenib_angiogenicRemodeling : Statement where
+  id := "drug_regorafenib_angiogenicRemodeling"
+  text := "regorafenib lowers tumour angiogenesis (multikinase inhibitor with anti-angiogenic VEGFR-1/2/3 activity)"
+  claim := .effect regorafenib .neg (.process s_angiogenicRemodeling)
+  evidence := [
+    { pmid := 42538573, year := 2026, kind := .mechanistic, polarity := .supports, note := "Similar patterns have been observed with direct anti-angiogenic agents: in a VEGFR2-targeted CEUS study monitoring regorafenib, WiAUC was significantly lower in treated tumors compared to controls, with CD31 staining showing > 60% lower CD31 expression [36]." }
+  ]
+
+def drug_cetuximab_wntAndRASPathwayCooperation : Statement where
+  id := "drug_cetuximab_wntAndRASPathwayCooperation"
+  text := "cetuximab lowers WNT and RAS/MAPK pathway cooperation (anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK))"
+  claim := .effect cetuximab .neg (.phenotype s_wntAndRASPathwayCooperation)
+  evidence := [
+    { pmid := 43091971, year := 2026, kind := .review, polarity := .supports, note := "Anti-EGFR monoclonal antibodies, cetuximab and panitumumab, represent one of the earliest successful applications of precision medicine in mCRC [2,22]. These agents bind to the extracellular domain of EGFR and prevent ligand-induced receptor activation and downstream signaling through the RAS-RAF-MEK-ERK and PI3K-AKT-mTOR pathways [96]." }
+  ]
+
+def drug_panitumumab_wntAndRASPathwayCooperation : Statement where
+  id := "drug_panitumumab_wntAndRASPathwayCooperation"
+  text := "panitumumab lowers WNT and RAS/MAPK pathway cooperation (anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK))"
+  claim := .effect panitumumab .neg (.phenotype s_wntAndRASPathwayCooperation)
+  evidence := [
+    { pmid := 43091971, year := 2026, kind := .review, polarity := .supports, note := "Anti-EGFR monoclonal antibodies, cetuximab and panitumumab, represent one of the earliest successful applications of precision medicine in mCRC [2,22]. These agents bind to the extracellular domain of EGFR and prevent ligand-induced receptor activation and downstream signaling through the RAS-RAF-MEK-ERK and PI3K-AKT-mTOR pathways [96]." }
+  ]
+
+def drug_encorafenib_wntAndRASPathwayCooperation : Statement where
+  id := "drug_encorafenib_wntAndRASPathwayCooperation"
+  text := "encorafenib lowers WNT and RAS/MAPK pathway cooperation (BRAF (V600E) kinase inhibitor (blocks mutant BRAF in the RAS/MAPK cascade))"
+  claim := .effect encorafenib .neg (.phenotype s_wntAndRASPathwayCooperation)
+  evidence := [
+    { pmid := 43091971, year := 2026, kind := .review, polarity := .refutes, note := "Selective BRAF inhibitors such as encorafenib, vemurafenib, and dabrafenib have revolutionized the treatment of BRAF-mutant melanoma. However, single-agent BRAF inhibition has demonstrated limited efficacy in mCRC due to rapid compensatory activation of EGFR-mediated RAS-RAF-MEK-ERK signaling, resulting in adaptive pathway reactivation and therapeutic resistance [141,142,143]." }
+  ]
+
 end BioLean.Diseases.ColorectalCancer

@@ -1,0 +1,153 @@
+{
+ "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar).",
+ "context": "colon adenocarcinoma",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.ColorectalCancer"
+  ],
+  "namespace": "BioLean.Diseases.ColorectalCancer"
+ },
+ "links": [
+  {
+   "id": "apcLossInIntestinalStemCells__wntAndRASPathwayCooperation",
+   "agent": "APC Loss in Intestinal Stem Cells",
+   "effect": "raises",
+   "target": "WNT and RAS Pathway Cooperation",
+   "meaning": "In colon adenocarcinoma, loss of APC in intestinal stem cells drives constitutive WNT pathway activation that cooperates with RAS/MAPK signalling. The quote must name APC loss (or inactivation) and WNT (and ideally RAS) activation, and say the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_apcLossInIntestinalStemCells_wntAndRASPathwayCooperation",
+    "text": "apc loss in intestinal stem cells raises wnt and ras pathway cooperation",
+    "claim": ".effect s_apcLossInIntestinalStemCells .pos (.phenotype s_wntAndRASPathwayCooperation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "gucy2cTumorSuppressiveAxisSilencing__adenomaCarcinomaSequence",
+   "agent": "GUCY2C Tumor-Suppressive Axis Silencing",
+   "effect": "raises",
+   "target": "Adenoma-Carcinoma Sequence",
+   "meaning": "In colon adenocarcinoma, silencing or loss of the GUCY2C tumour-suppressive axis promotes the adenoma-to-carcinoma sequence (tumour initiation/progression). The quote must name GUCY2C (guanylyl cyclase C) silencing/loss and adenoma-carcinoma progression, and say the first causes or raises the second.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_gucy2cTumorSuppressiveAxisSilencing_adenomaCarcinomaSequence",
+    "text": "receptor guanylyl cyclase signaling pathway lowers adenoma-carcinoma sequence",
+    "claim": ".effect s_gucy2cTumorSuppressiveAxisSilencing .neg (.phenotype s_adenomaCarcinomaSequence)"
+   },
+   "need": 2
+  },
+  {
+   "id": "wntAndRASPathwayCooperation__emtLinkedInvasiveDissemination",
+   "agent": "WNT and RAS Pathway Cooperation",
+   "effect": "raises",
+   "target": "EMT-Linked Invasive Dissemination",
+   "meaning": "In colon adenocarcinoma, cooperating WNT and RAS/MAPK signalling promotes epithelial-to-mesenchymal transition (EMT) and invasive dissemination. The quote must name WNT and/or RAS activation and EMT/invasion, and say the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_wntAndRASPathwayCooperation_emtLinkedInvasiveDissemination",
+    "text": "wnt and ras pathway cooperation raises emt-linked invasive dissemination",
+    "claim": ".effect s_wntAndRASPathwayCooperation .pos (.phenotype s_emtLinkedInvasiveDissemination)"
+   },
+   "need": 2
+  },
+  {
+   "id": "liverTropismAndHepaticColonization__seedAndSoilMicroenvironmentSupport",
+   "agent": "Liver Tropism and Hepatic Colonization",
+   "effect": "raises",
+   "target": "Seed-and-Soil Microenvironment Support",
+   "meaning": "In colon adenocarcinoma, liver tropism and hepatic colonisation by tumour cells is supported by a permissive 'seed-and-soil' microenvironment (immune-suppressive hepatic niche). The quote must name hepatic colonisation/metastasis and a supportive liver microenvironment, and say the first causes or raises the second.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_liverTropismAndHepaticColonization_seedAndSoilMicroenvironmentSupport",
+    "text": "liver tropism and hepatic colonization raises seed-and-soil microenvironment support",
+    "claim": ".effect s_liverTropismAndHepaticColonization .pos (.process s_seedAndSoilMicroenvironmentSupport)"
+   },
+   "need": 2
+  },
+  {
+   "id": "liverTropismAndHepaticColonization__angiogenicRemodeling",
+   "agent": "Liver Tropism and Hepatic Colonization",
+   "effect": "raises",
+   "target": "Angiogenic Remodeling",
+   "meaning": "In colon adenocarcinoma, liver tropism and hepatic colonisation drives angiogenic remodelling (angiogenesis) at the metastatic site. The quote must name hepatic colonisation/metastasis and angiogenesis, and say the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_liverTropismAndHepaticColonization_angiogenicRemodeling",
+    "text": "liver tropism and hepatic colonization raises angiogenic remodeling",
+    "claim": ".effect s_liverTropismAndHepaticColonization .pos (.process s_angiogenicRemodeling)"
+   },
+   "need": 2
+  },
+  {
+   "id": "emtLinkedInvasiveDissemination__anoikisEscape",
+   "agent": "EMT-Linked Invasive Dissemination",
+   "effect": "raises",
+   "target": "Anoikis Escape",
+   "meaning": "In colon adenocarcinoma, EMT-linked invasive dissemination confers escape from anoikis (anchorage-independent survival). The quote must name EMT/invasion and anoikis resistance/escape, and say the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_emtLinkedInvasiveDissemination_anoikisEscape",
+    "text": "emt-linked invasive dissemination raises anoikis escape",
+    "claim": ".effect s_emtLinkedInvasiveDissemination .pos (.phenotype s_anoikisEscape)"
+   },
+   "need": 2
+  },
+  {
+   "id": "anoikisEscape__liverTropismAndHepaticColonization",
+   "agent": "Anoikis Escape",
+   "effect": "raises",
+   "target": "Liver Tropism and Hepatic Colonization",
+   "meaning": "In colon adenocarcinoma, escape from anoikis (anchorage-independent survival of circulating tumour cells) enables liver tropism and hepatic colonisation. The quote must name anoikis resistance/escape and hepatic colonisation/metastasis, and say the first causes or raises the second.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_anoikisEscape_liverTropismAndHepaticColonization",
+    "text": "anoikis escape raises liver tropism and hepatic colonization",
+    "claim": ".effect s_anoikisEscape .pos (.phenotype s_liverTropismAndHepaticColonization)"
+   },
+   "need": 2
+  },
+  {
+   "id": "pdlim4UpregulationAfterChemotherapy__pi3kAktMTORActivationUnderChemotherapeuticStress",
+   "agent": "PDLIM4 Upregulation After Chemotherapy",
+   "effect": "raises",
+   "target": "PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress",
+   "meaning": "In colon adenocarcinoma, PDLIM4 upregulation after chemotherapy activates PI3K/Akt/mTOR signalling. The quote must name PDLIM4 (upregulation/induction) and PI3K/Akt/mTOR activation, and say the first causes or raises the second.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_pdlim4UpregulationAfterChemotherapy_pi3kAktMTORActivationUnderChemotherapeuticStress",
+    "text": "pdlim4 upregulation after chemotherapy raises pi3k/akt/mtor activation under chemotherapeutic stress",
+    "claim": ".effect s_pdlim4UpregulationAfterChemotherapy .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
+   },
+   "need": 2
+  },
+  {
+   "id": "pi3kAktMTORActivationUnderChemotherapeuticStress__sphingomyelinAccumulation",
+   "agent": "PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress",
+   "effect": "raises",
+   "target": "Sphingomyelin Accumulation",
+   "meaning": "In colon adenocarcinoma, PI3K/Akt/mTOR activation under chemotherapeutic stress raises sphingomyelin accumulation. The quote must name PI3K/Akt/mTOR activity and sphingomyelin (biosynthesis/accumulation), and say the first causes or raises the second.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_pi3kAktMTORActivationUnderChemotherapeuticStress_sphingomyelinAccumulation",
+    "text": "pi3k/akt/mtor activation under chemotherapeutic stress raises sphingomyelin accumulation",
+    "claim": ".effect s_pi3kAktMTORActivationUnderChemotherapeuticStress .pos (.process s_sphingomyelinAccumulation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "sphingomyelinAccumulation__chemoresistantCancerStemCellPhenotype",
+   "agent": "Sphingomyelin Accumulation",
+   "effect": "raises",
+   "target": "Chemoresistant Cancer Stem Cell Phenotype",
+   "meaning": "In colon adenocarcinoma, sphingomyelin accumulation promotes a chemoresistant cancer stem cell phenotype. The quote must name sphingomyelin and a chemoresistant/stem-like phenotype, and say the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_sphingomyelinAccumulation_chemoresistantCancerStemCellPhenotype",
+    "text": "sphingomyelin accumulation raises chemoresistant cancer stem cell phenotype",
+    "claim": ".effect s_sphingomyelinAccumulation .pos (.phenotype s_chemoresistantCancerStemCellPhenotype)"
+   },
+   "need": 2
+  }
+ ]
+}

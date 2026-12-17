@@ -340,7 +340,18 @@ to `review[pt]`, `OPEN_ACCESS:y` to PMC's open-access filter). The answer is cac
 Europe PMC's record shape, so check, review and render read it unchanged and a rerun gives the same papers; the
 cache record and each hit carry `"source": "pubmed"` (full texts `"pmc"`). Requests are spaced 0.34 s apart
 (0.11 s with `NCBI_API_KEY` set) under the generic tool name `biolean-evidence`, with no email. To prefer
-Europe PMC again for a search once it is back, delete the cache records whose `source` is `pubmed`.
+Europe PMC again for a search once it is back, run with `--refetch-pubmed` (G3.24).
+
+**When Europe PMC is silent (G3.24).** A timeout or a dropped connection after the retries counts as down, as a 5xx
+does. Full texts fall back on their own: when Europe PMC's full text is busy or silent, the rest of the run reads PMC's
+copy (efetch, `"source": "pmc"`) while searches stay on Europe PMC; a 500 for one paper asks PMC for that paper only.
+On 2026-12-17 Europe PMC's search answered in about 17 s while its full text timed out, so before this each paper
+waited about 3 minutes and was read from its abstract. NCBI's BioC API (`pmcoa.cgi/BioC_json`) was tried as a second
+full-text source and not added: it serves the PMC open-access set that efetch already gives, and none of 8 sampled
+papers whose PMC copy has no body had a BioC copy. `--refetch-pubmed` (on `run`) asks Europe PMC again for each search
+whose cached answer came from the PubMed fallback; Europe PMC's answer replaces the record, and if it is still down
+the PubMed record stands. A PMC copy with no body (PMC may not redistribute it) is not cached. This replaces
+deleting `source: pubmed` records by hand (G3.17d-a). The new papers need new model calls, so such a rerun is not free.
 
 ## G3.14 Parkinson's pathway in SIGNOR
 
@@ -6099,6 +6110,84 @@ the full-text rerun G3.17e-a, not a soundness failure under the rule.
         --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
+## G3.21a: colorectal cancer, the step links signed and two drugs joined (PubMed fallback)
+
+**Colorectal cancer treatments 0 to 2 of 16 (12.5 percent). Steps stay 0 of 13 and symptoms 0 of 54, so the lowest
+share stays 0.** The DisMech skeleton for colon adenocarcinoma is a metastasis/chemoresistance model with only 10
+step-to-step links and no step-to-symptom link, so signing the step links alone moves no measured share: `g3.py`
+counts a step only when it lies on a stated chain **to a symptom**, and no symptom is joined yet (unlike cystic
+fibrosis, whose skeleton carried its own symptom links, G3.19-a). The step statements are the gating infrastructure
+("steps first"); the measured win this slice is the drugs.
+
+**Europe PMC was down from this machine the whole run — not 503s this time but connection timeouts, which the
+`link_evidence.py` fallback did not treat as "down" (it only flipped on a 5xx HTTP status).** `is_down` now also
+treats a persistent non-HTTP network failure (timeout, dropped connection) as down, so searches switch to the NCBI
+E-utilities fallback on a timeout as well as on a 5xx. Every paper this run therefore came from PubMed (relevance
+order, not Europe PMC's most-cited order), so the yield is a floor: a rerun once Europe PMC is back may read other
+papers (delete the `source: pubmed` cache records to prefer Europe PMC again).
+
+**Step links (10 DisMech links signed by `skeleton_links.py`, searched by the G3.5 route: Opus queries and
+extraction, Haiku check, Opus recheck of every quote; `BioLean/Lib/Diseases/ColorectalCancer/Statements.lean`).**
+Three links reach the 2-paper bar, joining 3 steps:
+
+| link | sound papers | note |
+|---|---|---|
+| APC loss → WNT and RAS pathway cooperation | 3 | APC loss drives constitutive WNT/β-catenin, the background KRAS acts on |
+| GUCY2C silencing → adenoma-carcinoma sequence | 2 | GUCY2C loss accelerates tumorigenesis in APC-mutant mice |
+| WNT and RAS cooperation → EMT-linked invasive dissemination | 2 | WNT-driven EMT raises invasion/metastasis |
+
+Below the bar after the Opus recheck: EMT → anoikis escape (1), liver tropism → seed-and-soil (1), PI3K/Akt/mTOR →
+sphingomyelin (1); anoikis → liver tropism (0), sphingomyelin → chemoresistant CSC (0), liver tropism → angiogenesis
+(0, no quote found). The PDLIM4-after-chemotherapy → PI3K/Akt/mTOR link was left unsearched (its Europe PMC queries
+hung on the outage; a chemoresistance side branch whose neighbours all scored 0, G3.21a-a). `Chains.lean` is empty: no
+symptom link is stated, so there is no step-to-symptom chain, so no step counts yet. Cost: search ~$3.6, recheck ~$1.4.
+
+**Drug joins (7 checklist drugs placed on a step by ChEMBL mechanism, `data/diseases/joins/chembl_target_steps.tsv`;
+entities in `JoinEntities.lean`, links in `colorectal_cancer_join_links.json`).** Anti-angiogenics (VEGF/VEGFR) on the
+angiogenesis step (lower it), anti-EGFR and BRAF inhibitors on the WNT/RAS step (lower it). Two reach the 2-paper bar:
+
+| drug | step | sound papers | joined? |
+|---|---|---|---|
+| aflibercept | Angiogenic Remodeling | 3 | yes |
+| fruquintinib | Angiogenic Remodeling | 3 | yes |
+| panitumumab | WNT and RAS Pathway Cooperation | 1 | no (see below) |
+| bevacizumab | Angiogenic Remodeling | 1 | no (search miss) |
+| regorafenib | Angiogenic Remodeling | 1 | no |
+| cetuximab | WNT and RAS Pathway Cooperation | 1 | no |
+| encorafenib | WNT and RAS Pathway Cooperation | 0 supporting (1 refuting) | no |
+
+- **Panitumumab: one sound paper after a review finding, so unjoined.** Its second quote (PMID 34916492) named only
+  PI3K/Akt inhibition. The skeleton models PI3K/Akt/mTOR as a *separate* step (11), so a PI3K-only quote is not
+  evidence for the WNT/RAS step (4) this claim targets (Codex P2, PR 239). The quote is turned down in
+  `joins/rejected.tsv` and the three WNT/RAS drug meanings now require a RAS-RAF-MEK-ERK (not PI3K-only) statement,
+  leaving panitumumab with one sound paper (43091971); joining it on the PI3K/Akt step instead is a Next step (G3.21a-b).
+- **Bevacizumab unjoined, a search miss, not a modelling gap.** PubMed's relevance order returned mostly
+  clinical-outcome papers (survival, response rate), which the meaning excludes; the one mechanistic anti-angiogenic
+  quote is below the bar. The standard first-line anti-VEGF drug in colorectal cancer; a rerun on Europe PMC's
+  most-cited order should reach it. Same for cetuximab and regorafenib (one sound each). Encorafenib's one quote is a
+  *refutation* (single-agent BRAF inhibition reactivates EGFR-driven RAS/MAPK in mCRC), not a supporting paper, so it
+  has zero supporting papers and needs two to qualify.
+- **Weak passes, kept, for a person to check.** Aflibercept's 2 of 3 papers are intravitreal/retinal (AMD, DME), not
+  colorectal; the meaning allowed the general anti-VEGF mechanism ("in colorectal cancer or in general"), and one
+  paper (42511923) is colorectal-specific. Panitumumab and fruquintinib are solid (CRC and endothelial-assay quotes).
+- **Cautions.** No person has checked the marks. Many kept quotes are reviews. PubMed relevance order, not Europe PMC's.
+
+Rerun (cached, so free except new NCBI fetches), `S=colorectal_cancer`, `D=data/evidence/$S`:
+
+    # step links
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --link-workers 3 --max-papers 12
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/all-quotes.tsv \
+        --out $D/opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+    # drug joins: --ids the 7 drugs, then check/review over $D/joins with the recheck, then render_joins (as G3.17e)
+
 ## G3.20: does the ChEMBL target route pick the step a person picked?
 
 **Step out before more hand joins (rule 4).** Each disease's treatments are joined to a step by a person reading the
