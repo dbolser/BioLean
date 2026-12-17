@@ -6730,3 +6730,21 @@ Rerun (cached, so free except new NCBI fetches):
     uv run python scripts/diseases/skeleton_chains.py data/evidence/alzheimers_links.json \
         BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean \
         data/evidence/alzheimers_symptom_links.json BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
+
+## G3.17n-a: type 2 diabetes, HNF1B rerun (no change; the floor premise was wrong)
+
+**Genes stay 16 of 243; HNF1B stays one paper short (1 supporting, needs 2).** G3.17n (PR 236) was logged as a PubMed
+fallback run, so HNF1B's single paper was read as a floor. The cache says otherwise: every search for the three G3.17n
+links is a Europe PMC answer (no record carries `source: pubmed`), and their sound quotes come from full-text
+paragraphs (HNF1B's one, PMID 42934248, is full text). So `run --refetch-pubmed` had nothing to refetch and reproduced
+every mark from cache: HNF1B 1, SLC2A2 5 for / 1 against, GLP1R 3. After the Opus recheck is reapplied (`review
+--recheck`), `marks.tsv` and `JoinStatements.lean` are byte-identical to main, so nothing is committed but this note.
+HNF1B's one paper is a real full-text count at 12 papers a link, not a floor. Lifting it would take a wider search
+(`--max-papers` above 12) or hand seeds (the Hnf1b beta-cell knockout literature), a method change, not a rerun.
+
+    D=data/evidence/type_2_diabetes/joins
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --ids G-HNF1B,G-SLC2A2,G-GLP1R \
+        --links data/evidence/type_2_diabetes_join_links.json --out $D --searcher-model haiku --checker-model haiku \
+        --max-papers 12 --link-workers 3 --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/type_2_diabetes_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
