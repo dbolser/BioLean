@@ -65,6 +65,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   12 to 18 papers each. Route if worth it: `HAND_SEEDS` of clinicopathological papers (nigral tangles and
   extrapyramidal signs; PSEN1 cotton-wool plaques, though those say spastic paraparesis, which D5 does not count for
   tetraparesis). Optic ataxia and impairment of activities of daily living are still unplaced.
+- **G3.21a-d-h Alzheimer's: the sleep-wake tangle quote names only `5-HT Tau`/`non5HT Tau`** (tiny; from G3.21a-d-e, PR 262, CodeRabbit). PMID 42565246's quote does not itself say those experimental labels mean tangle pathology (the definition is only in the abstract), so it fails link_evidence's self-contained-agent rule. The link keeps 3 other sound papers, so the join is unaffected. Reject or lengthen that one quote through the evidence workflow and re-render.
 - **G3.21a-d-g Alzheimer's: language impairment and confusion still one paper short; four more short links** (tiny;
   from G3.21a-d-e, PR 262). Tangles -> language impairment has 1 paper (43079857) after 5 hand seeds (Mesulam 2008
   and 2014, tau PET in PPA): the papers say tangles are "more intense in the language-dominant hemisphere" or track
