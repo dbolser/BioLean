@@ -1,0 +1,52 @@
+{
+  "_about": "G3.15aa: one link per Rett syndrome checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (G3.15e's route; files registered by G3.17m's `new_links_file`). MECP2 has no curated-GO placement (every step its GO terms reach is local), so it is placed by hand on step 2, loss of MeCP2 epigenetic regulation, as the step's failure (gene_link_steps.tsv reads `dysfunction`), not on step 1 (the variants are the gene's own change). Trofinetide (CHEMBL197084; ChEMBL gives no mechanism) is not in the skeleton; a synthetic analogue of glypromate (glycine-proline-glutamate, the N-terminal tripeptide of IGF-1), reported to restore synapse and dendritic spine density in Mecp2-deficient mice, so it lowers step 6. Small disease: 1 sound paper a link.",
+  "context": "Rett syndrome",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.RettSyndrome.JoinEntities"
+    ],
+    "namespace": "BioLean.Diseases.RettSyndrome"
+  },
+  "links": [
+    {
+      "id": "T-trofinetide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL197084",
+      "item_label": "TROFINETIDE",
+      "dismech_step": "6",
+      "drug_class": "synthetic analogue of glypromate (glycine-proline-glutamate, the N-terminal tripeptide of IGF-1); oral solution (Daybue)",
+      "chembl_mechanism": "Unknown",
+      "agent": "Trofinetide",
+      "effect": "lowers",
+      "target": "Reduced synapse and dendritic spine density (step 6)",
+      "meaning": "Trofinetide (NNZ-2566, Daybue) is a synthetic analogue of glypromate, the tripeptide glycine-proline-glutamate (GPE) cleaved from the N-terminus of IGF-1; it is thought to act on synapse maturation, dendritic spines and neuroinflammation. The step is compound: fewer synapses or reduced synapse density, or fewer dendritic spines or reduced spine density; reduced dendritic branching, length or complexity counts too. The quote itself must name trofinetide (or NNZ-2566 or Daybue) and say that it raises, restores, rescues or normalises synapse number or density, dendritic spine number or density, dendritic branching or length, or synaptic maturation (for example raises PSD-95 or synaptic proteins); in Rett syndrome, in Mecp2-deficient cells or animals, or in another model of synapse loss. A quote about glypromate or IGF-1 that does not name trofinetide is not the link. A quote that gives only a clinical outcome (Rett Syndrome Behaviour Questionnaire, Clinical Global Impression, CGI-I), dosing, diarrhoea or other side effects, or approval, without the synapses, spines or dendrites, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_trofinetide_reducedSynapseAndDendriticSpineDensity",
+        "text": "trofinetide lowers reduced synapse and dendritic spine density (reported to increase dendritic branching)",
+        "claim": ".effect trofinetide .neg (.phenotype s_reducedSynapseAndDendriticSpineDensity)"
+      }
+    },
+    {
+      "id": "G-MECP2",
+      "checklist": "genes",
+      "item_id": "HGNC:6990",
+      "item_label": "MECP2",
+      "dismech_step": "2",
+      "agent": "MECP2 (methyl-CpG binding protein 2)",
+      "effect": "lowers",
+      "target": "Loss of MeCP2 epigenetic regulation (the step Loss of MeCP2 Epigenetic Regulation)",
+      "meaning": "MECP2 (MeCP2, methyl-CpG binding protein 2): a nuclear protein that binds methylated DNA (methyl-CpG, and methyl-CpA in neurons) and regulates transcription, mainly by recruiting co-repressor complexes (NCoR/SMRT, Sin3A and histone deacetylases); it also shapes chromatin and takes part in RNA splicing. Its normal product lowers loss of MeCP2 epigenetic regulation (step 2, the failure of that regulation). The quote itself must name MECP2 or MeCP2 and say that it binds methylated DNA, recruits a co-repressor or histone deacetylase, represses or regulates transcription or gene expression, organises or compacts chromatin, or regulates RNA splicing; or that its loss (knockout, Mecp2-null or deficient cells or mice, a loss-of-function variant) abolishes or lowers that binding, recruitment or regulation; or that restoring or re-expressing it restores that regulation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that only names a MECP2 variant, the gene's location or structure, genetic association with Rett syndrome, or a clinical feature, without the protein's regulation of DNA, chromatin, transcription or splicing, is not the link; MECP2 duplication syndrome is a different disease.",
+      "basis": "Hand placement (G3.15aa): no curated-GO row places MECP2 on a step (every step its GO terms reach is local); step 2's annotations are epigenetic regulation of gene expression, regulation of gene expression, chromatin organization and RNA splicing, all DYSREGULATED, which MeCP2 does; gene_link_steps.tsv reads step 2 as their dysfunction, so the sign flips",
+      "lean": {
+        "name": "gene_MECP2_lossOfMeCP2EpigeneticRegulation",
+        "text": "MECP2 lowers loss of MeCP2 epigenetic regulation (its normal product regulates chromatin and transcription by binding methylated DNA)",
+        "claim": ".effect g_mecp2 .neg (.phenotype s_lossOfMeCP2EpigeneticRegulation)"
+      },
+      "seed_pmids": [],
+      "need": 1
+    }
+  ]
+}
