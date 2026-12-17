@@ -6025,6 +6025,47 @@ No person has checked the marks.
     uv run python scripts/diseases/render_joins.py data/evidence/coronary_artery_disease_join_links.json \
         BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean BioLean/Lib/Diseases/CoronaryArteryDisease/Joins.lean
 
+## G3.17b-a: CAD rerun on Europe PMC full text, and two signs flipped
+
+**Genes 1 -> 4 of 154 at the 2-paper bar (SH2B3, LPL, CDH13, FTO).** Europe PMC was healthy, so the whole G3.17b
+search was rerun on full text with `run --refetch-pubmed` (searches on Europe PMC, full texts from PMC when Europe
+PMC's full text timed out mid-run, as it did here; G3.24). Haiku searcher and checker at 12 papers a link, Opus recheck
+of every Haiku-sound quote, same review. PR (G3.17b-a).
+
+**Full text alone moved one gene, both ways.** LPL rose from 1 to 2 supporting papers (foam-cell formation; PMIDs
+10377176, 12573449), so it joined. SCARB1's one abstract-era refute did not survive the full-text search (0 sound
+quotes now), as the full-text lesson (G3.17d-a, G3.17d-b) warned a floor can fall as well as rise. SH2B3 stayed joined
+(now 4 papers). APOE stayed at one supporting paper.
+
+**Two contested signs flipped where the disease-level direction is settled (the point of the reread).** G3.17b read
+three genes as GO-signed against the whole-disease evidence; full text settles two of them, so their decision rows are
+flipped (`gene_link_decisions.tsv`) and the links regenerated:
+
+- **CDH13: raises -> lowers plaque formation.** Three knockout papers agree T-cadherin deficiency *enhances*
+  atherogenesis and plaque (PMIDs 28062540, 42871922, 41645736), so the normal product lowers plaque; GO's "positive
+  regulation of smooth muscle cell proliferation" names a molecular function, not the net disease effect. Joined,
+  3 supporting / 1 against (the one against, from 41645736, is the same SMC/calcium-signalling mechanism GO encodes, so
+  the gene stays mechanistically contested while its disease-level direction is settled).
+- **FTO: raises -> lowers foam cell formation.** Three papers agree FTO-catalysed m6A demethylation *lowers* macrophage
+  lipid uptake and foam-cell formation (reduced PPARgamma, raised cholesterol efflux; PMIDs 28253220, 35005107,
+  42889010). G3.17b's abstract-level reasoning (FTO knockdown lowers foam cells, so the gene raises them) was backwards.
+  Joined, 3 supporting / 0 against.
+- **SCARB1: unchanged (lowers).** Its reasoned decision (SR-BI mediates reverse cholesterol transport; deficiency
+  worsens atherosclerosis) is the settled direction and is now unrefuted, so no flip.
+
+Flipping the sign makes the link's own fresh search (the searcher re-queries for the corrected direction) return the
+supporting papers the old framing counted as refutations, so these are not the same papers with their stance inverted
+by hand. No person has checked the marks. g3.py reads CAD genes 4 of 154 (established 2, the two single-against/short
+links unsupported); `uv run pytest -q` 526 passed; the Diseases `CoronaryArteryDisease.Joins` module builds.
+
+    # flip CDH13 and FTO in data/diseases/joins/gene_link_decisions.tsv, drop their two links from the json, then:
+    uv run python scripts/diseases/gene_steps.py links coronary_artery_disease   # regenerates the two flipped links
+    D=data/evidence/coronary_artery_disease/joins
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --links data/evidence/coronary_artery_disease_join_links.json \
+        --out $D --searcher-model haiku --checker-model haiku --max-papers 12 --link-workers 5 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+    # then the same haiku-sound, Opus check, review and render steps as G3.17b above
+
 ## G3.17e: colorectal cancer, the 22 curated GO-placed genes searched
 
 **Genes 5 of 22 at the 2-paper bar (BMP2, ERBB2, FBXO11, PIK3CA, SH2B3), so genes 0 -> 5 of 55.** Open Europe

@@ -179,27 +179,6 @@
       "need": 2
     },
     {
-      "id": "G-CDH13",
-      "checklist": "genes",
-      "item_id": "HGNC:1753",
-      "item_label": "CDH13",
-      "dismech_step": "4",
-      "agent": "CDH13 (Cadherin-13)",
-      "effect": "raises",
-      "target": "Atherosclerotic Plaque Formation (the step Atherosclerotic Plaque Formation)",
-      "meaning": "CDH13 (Cadherin-13): its normal product raises atherosclerotic Plaque Formation (the step Atherosclerotic Plaque Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
-      "basis": "GO places it on step 4 by positive regulation of smooth muscle cell proliferation (GO:0048661) (IMP); sign from GO",
-      "lean": {
-        "name": "gene_CDH13_atheroscleroticPlaqueFormation",
-        "text": "CDH13 raises atherosclerotic Plaque Formation",
-        "claim": ".effect g_cdh13 .pos (.phenotype s_atheroscleroticPlaqueFormation)"
-      },
-      "seed_pmids": [
-        "15364621"
-      ],
-      "need": 2
-    },
-    {
       "id": "G-CELA2A",
       "checklist": "genes",
       "item_id": "HGNC:24609",
@@ -333,27 +312,6 @@
       },
       "seed_pmids": [
         "3997886"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-FTO",
-      "checklist": "genes",
-      "item_id": "HGNC:24678",
-      "item_label": "FTO",
-      "dismech_step": "3",
-      "agent": "FTO (Alpha-ketoglutarate-dependent dioxygenase FTO)",
-      "effect": "raises",
-      "target": "Macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation)",
-      "meaning": "FTO (Alpha-ketoglutarate-dependent dioxygenase FTO): its normal product raises macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
-      "basis": "GO places it on step 3 by regulation of lipid storage (GO:0010883) (IBA; IEA; IMP); sign from decision: G3.17b: FTO (m6A demethylase) promotes macrophage inflammation and lipid accumulation; FTO knockdown lowers foam cell formation, so its normal product raises it (GO gives only bare regulation of lipid storage)",
-      "lean": {
-        "name": "gene_FTO_monocyteRecruitmentAndMacrophageFoamCellFormation",
-        "text": "FTO raises macrophage foam cell formation",
-        "claim": ".effect g_fto .pos (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)"
-      },
-      "seed_pmids": [
-        "26287746"
       ],
       "need": 2
     },
@@ -760,6 +718,48 @@
         "text": "UBASH3B raises blood coagulation",
         "claim": ".effect g_ubash3b .pos (.process s_plaqueRuptureAndThrombosis)"
       },
+      "need": 2
+    },
+    {
+      "id": "G-CDH13",
+      "checklist": "genes",
+      "item_id": "HGNC:1753",
+      "item_label": "CDH13",
+      "dismech_step": "4",
+      "agent": "CDH13 (Cadherin-13)",
+      "effect": "lowers",
+      "target": "Atherosclerotic Plaque Formation (the step Atherosclerotic Plaque Formation)",
+      "meaning": "CDH13 (Cadherin-13): its normal product lowers atherosclerotic Plaque Formation (the step Atherosclerotic Plaque Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 4 by positive regulation of smooth muscle cell proliferation (GO:0048661) (IMP); sign from decision: G3.17b-a: flipped from raises (GO sign, positive regulation of smooth muscle cell proliferation GO:0048661). Three full-text papers agree T-cadherin (CDH13) deficiency enhances atherogenesis and plaque area (PMIDs 41645736, 41668227, 42871922), so its normal product lowers atherosclerotic plaque formation; GO's SMC-proliferation function does not capture the net disease-level effect",
+      "lean": {
+        "name": "gene_CDH13_atheroscleroticPlaqueFormation",
+        "text": "CDH13 lowers atherosclerotic Plaque Formation",
+        "claim": ".effect g_cdh13 .neg (.phenotype s_atheroscleroticPlaqueFormation)"
+      },
+      "seed_pmids": [
+        "15364621"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-FTO",
+      "checklist": "genes",
+      "item_id": "HGNC:24678",
+      "item_label": "FTO",
+      "dismech_step": "3",
+      "agent": "FTO (Alpha-ketoglutarate-dependent dioxygenase FTO)",
+      "effect": "lowers",
+      "target": "Macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation)",
+      "meaning": "FTO (Alpha-ketoglutarate-dependent dioxygenase FTO): its normal product lowers macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 3 by regulation of lipid storage (GO:0010883) (IBA; IEA; IMP); sign from decision: G3.17b-a: flipped from raises (G3.17b). Three full-text papers agree FTO-catalysed m6A demethylation lowers macrophage lipid uptake and foam cell formation (via reduced PPARgamma and raised cholesterol efflux; PMIDs 42277600, 35005107, 42889010), so its normal product lowers foam cell formation; G3.17b's abstract-level reading (FTO raises it) was backwards (GO gives only bare regulation of lipid storage)",
+      "lean": {
+        "name": "gene_FTO_monocyteRecruitmentAndMacrophageFoamCellFormation",
+        "text": "FTO lowers macrophage foam cell formation",
+        "claim": ".effect g_fto .neg (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)"
+      },
+      "seed_pmids": [
+        "26287746"
+      ],
       "need": 2
     }
   ]
