@@ -2,6 +2,14 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-17 (G3.22: the join bar counts each supporting paper once)
+
+- **No merged gene count moves.** The counters already took supports only; a preprint and its article now count as
+  one paper (`data/evidence/paper_versions.tsv`, filled from PubMed's preprint `UpdateIn` links). Of 3,783 PMIDs in
+  the evidence, 6 are preprints and none sits beside its own article on a link. Seven gene links in RA, type 2
+  diabetes, asthma and CAD reach 2 papers only if a refute is counted; none is claimed joined. Detail:
+  `docs/g3-joins.md`, "G3.22".
+
 ## 2026-12-17 (G3.15ac: Rett syndrome, autistic behaviour and absent speech)
 
 - **Rett syndrome's lowest share 17.4 to 21.7 percent (symptoms 8 to 10 of 46).** Hand seeds from a PubMed sentence

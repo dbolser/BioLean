@@ -6093,3 +6093,38 @@ on another step for four drugs in five.
 Rerun (after `chembl_mechanisms.py`, `target_steps.py` and `gene_steps.py`):
 
     uv run python scripts/diseases/treatment_step_check.py
+
+## G3.22: the join bar counts distinct supporting papers, once per paper
+
+PR 228's Codex review found two ways a gene passed the 2-paper bar wrongly: a bioRxiv preprint and its published
+article counted as two papers (GRN, PMIDs 36865171 and 37974165), and one supporting plus one refuting paper counted
+as two supports (CD33, a hand count in the write-up).
+
+- **Refutes.** `g3.py` (`sound_support_pmids`) and `link_evidence.py` (`sound_pmids`, `papers_with_sound_support`)
+  already counted only supporting quotes; the CD33 error was in prose. Tests now pin this
+  (`tests/test_paper_versions.py`). When you state a count, take `papers_with_sound_support` or `meets_g3_large_bar`
+  from `summary.json`, never `sound_supports` (quotes) or supports plus refutes.
+- **Versions of one paper.** `data/evidence/paper_versions.tsv` maps a preprint to its article (verdict `same`) or
+  records a same-title pair as two papers (`different`). Both counters map PMIDs through it, and the Lean renderer
+  keeps one quote per paper. `scripts/evidence/paper_versions.py` refills the `same` rows from PubMed (publication type
+  Preprint, `UpdateIn` link) for every PMID in sound marks rows and Lean sources (3,783), and a test fails while two
+  PMIDs with one title sit undecided among a link's sound supports.
+
+Audit of the merged gene searches (gene join statements in Lean; bar 2):
+
+| disease | gene statements | at bar | at bar if refutes counted | preprint pairs |
+|---|---|---|---|---|
+| Parkinson's | 27 | 27 | 27 | 0 |
+| rheumatoid arthritis | 50 | 42 | 45 (BLK, CCR6, IL12B's cytokine link) | 0 |
+| type 2 diabetes | 22 | 14 | 15 (INHBB) | 0 |
+| asthma | 19 | 10 | 11 (APOE) | 0 |
+| coronary artery disease | 7 | 1 (SH2B3) | 3 (CDH13, FTO) | 0 |
+
+No merged count changes: none of the would-be joins is claimed joined (IL12B joins RA by its autoimmune-response
+link). Only 6 preprints are in the evidence at all; one has a published version (39314969 to 40095061, type 1
+diabetes; the article is not in our evidence) and CAD's CDH13 refute 40894025 has none. The only `g3.py` change is
+cystic fibrosis's evidence count (174 to 173): two versions of the Cochrane review CD008482 (25879106, 28829533) on
+one link now count once; no share moves.
+
+    uv run python scripts/evidence/paper_versions.py           # refresh from PubMed, list undecided title twins
+    uv run python scripts/evidence/paper_versions.py --check   # no network
