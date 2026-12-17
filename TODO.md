@@ -61,6 +61,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   abstracts hide and the Europe PMC paper set differs from PubMed's — treat the abstract floors as provisional, not
   lower bounds.
 
+- **G3.24 Full-text fallback through NCBI's PMC BioC API when Europe PMC is down** (code, small; step-out from the
+  2026-12-17 12:00 run). Europe PMC has timed out from this machine since 2026-12-17 10:50, which blocks G3.17b-a,
+  G3.17d-b, G3.17e-a and G3.12r-b. NCBI serves open-access full text as BioC JSON
+  (`https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/<PMCID>/unicode`) and PubTator3 serves
+  annotated full text; add one as a second full-text source in the search cache (`source: pmc_bioc`), so a rerun no
+  longer waits on one service. Check first whether the search script already has a source abstraction.
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
   their articles from PubMed for every PMID in our evidence. Done for PRs 228 and 229 (no new pair; 3,886 PMIDs, G3.21). Next
   run: after G3.17d-a, b-a or e-a merges (`uv run python scripts/evidence/paper_versions.py`, commit new rows, rerun `g3.py`).
