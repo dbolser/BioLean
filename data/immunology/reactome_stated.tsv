@@ -1,6 +1,6 @@
 id	type	name	statements	candidate_statements	papers	paper_source	inferred_from	verdict	lost	n_inputs	n_outputs	catalyst_functions	regulators	pathways	ungrounded	classed	polymers
-R-HSA-1006143	Reaction	CD46 binds C3b	15	0	2	own		loss	entity without id	2	1		0	R-HSA-977606	PhysicalEntity:Cell surface		
-R-HSA-1006169	Reaction	Factor H binds host cell surface markers	13	0	1	own		loss	entity without id	2	1		0	R-HSA-977606	PhysicalEntity:Cell surface		
+R-HSA-1006143	Reaction	CD46 binds C3b	16	0	2	own		full		2	1		0	R-HSA-977606		Cell surface	
+R-HSA-1006169	Reaction	Factor H binds host cell surface markers	14	0	1	own		full		2	1		0	R-HSA-977606		Cell surface	
 R-HSA-1015699	Reaction	ISGF3 binds the ISRE promoter elements in IFN-stimulated genes	64	0	4	own		full		2	1		0	R-HSA-909733			
 R-HSA-1015702	BlackBoxEvent	Expression of IFN-induced genes	126	0	16	own		full		1	27		1	R-HSA-909733			
 R-HSA-1028812	BlackBoxEvent	Expression of interferon-beta	15	0	2	own		full		1	1		1	R-HSA-918233			
@@ -84,29 +84,29 @@ R-HSA-1222491	Reaction	Lactoferrin scavenges iron ions	14	0	1	own		full		3	1		0	
 R-HSA-1222512	Reaction	Nitric oxide oxidizes to nitrosyl ion	7	0	2	own		full		2	2		0	R-HSA-1222556			
 R-HSA-1222516	Reaction	Intraphagosomal pH is lowered to 5 by V-ATPase	55	0	1	own		full		1	1	GO:0015078	0	R-HSA-1222556			
 R-HSA-1222662	BlackBoxEvent	Nitric oxide enters the bacterium	5	0	1	own		full		1	1		0	R-HSA-1222556			
-R-HSA-1222685	Reaction	Cathelicidin LL-37 binds to bacterial cell wall	10	0	2	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
+R-HSA-1222685	Reaction	Cathelicidin LL-37 binds to bacterial cell wall	11	0	2	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
 R-HSA-1222686	Reaction	Nitric oxide diffuses into the phagosome	6	0	3	own		full		1	1		0	R-HSA-1222556			
-R-HSA-1236935	BlackBoxEvent	Proteasomal cleavage of substrate (26S proteasome catalyst)	99	0	3	inferred (Gallus gallus)	R-NUL-1236945	loss	entity without id	1	3	GO:0004175	0	R-HSA-1236974	PhysicalEntity:K48polyUb-partially digested Ag		
-R-HSA-1236938	BlackBoxEvent	Partial proteolysis of antigen in phagolysosomes	8	0	1	own		none	entity without id	1	1	GO:0016787	0	R-HSA-1236973	PhysicalEntity:Exogenous Particulate antigen (Ag); PhysicalEntity:partially digested Ag	Unknown hydrolase	
+R-HSA-1236935	BlackBoxEvent	Proteasomal cleavage of substrate (26S proteasome catalyst)	100	0	3	inferred (Gallus gallus)	R-NUL-1236945	full		1	3	GO:0004175	0	R-HSA-1236974		K48polyUb-partially digested Ag	
+R-HSA-1236938	BlackBoxEvent	Partial proteolysis of antigen in phagolysosomes	10	0	1	own		none		1	1	GO:0016787	0	R-HSA-1236973		Exogenous Particulate antigen (Ag); Unknown hydrolase; partially digested Ag	
 R-HSA-1236939	Reaction	Interaction of exogenous soluble antigen with its corresponding receptor	19	2	5	inferred (Gallus gallus)	R-NUL-1236951	full		2	1		0	R-HSA-1236978			
 R-HSA-1236940	Reaction	Exogenous soluble antigen targeted to more stable early endosome	19	2	1	own		full		1	2		0	R-HSA-1236978			
 R-HSA-1236941	Reaction	Internalization of receptor bound antigen into clathrin coted vesicles	31	4	3	own		full		1	1		0	R-HSA-1236978			
 R-HSA-1236943	Reaction	Loading of antigen peptide onto MHC class I molecule	26	0	3	own		full		2	1		0	R-HSA-1236977			
-R-HSA-1236947	Reaction	Egress of internalized antigen to the cytosol via sec61	15	0	3	inferred (Gallus gallus)	R-NUL-1236959	none	entity without id	1	1	GO:0022857	0	R-HSA-1236974	PhysicalEntity:partially digested Ag		
+R-HSA-1236947	Reaction	Egress of internalized antigen to the cytosol via sec61	17	0	3	inferred (Gallus gallus)	R-NUL-1236959	none		1	1	GO:0022857	0	R-HSA-1236974		partially digested Ag	
 R-HSA-1236948	Reaction	Antigen processing by cathepsin S in endosoytic vesicle	14	2	2	inferred (Gallus gallus)	R-NUL-1236960	full		1	2	GO:0004197	0	R-HSA-1236977			
 R-HSA-1236949	Reaction	Translocation of antigenic peptides back to phagosomes via TAP	19	0	4	inferred (Gallus gallus)	R-NUL-1236944	full		3	3	GO:0015433	0	R-HSA-1236974		oligopeptide fragment	
 R-HSA-1236954	Reaction	Trimming of peptides by IRAP in endocytic vesicles	28	0	2	own		full		1	2	GO:0004177	0	R-HSA-1236977			
 R-HSA-1236955	Reaction	Movement of clathrin coated vesicles into early endosome	30	4	2	own		full		1	1		0	R-HSA-1236978			
-R-HSA-1236956	Reaction	Engulfment of particulate antigen into phagocytic vesicle	24	0	2	own		loss	entity without id	1	2		0	R-HSA-1236973	PhysicalEntity:Exogenous Particulate antigen (Ag)		
-R-HSA-1236958	Reaction	Interaction of particulate antigens with dendritic cell receptors	16	0	4	own		loss	entity without id	2	1		0	R-HSA-1236973	PhysicalEntity:Exogenous Particulate antigen (Ag)		
-R-HSA-1236963	BlackBoxEvent	Maturation of phagosome into phagolysosome	6	0	2	own		none	entity without id	1	1		0	R-HSA-1236973	PhysicalEntity:Exogenous Particulate antigen (Ag)		
+R-HSA-1236956	Reaction	Engulfment of particulate antigen into phagocytic vesicle	26	0	2	own		full		1	2		0	R-HSA-1236973		Exogenous Particulate antigen (Ag)	
+R-HSA-1236958	Reaction	Interaction of particulate antigens with dendritic cell receptors	17	0	4	own		full		2	1		0	R-HSA-1236973		Exogenous Particulate antigen (Ag)	
+R-HSA-1236963	BlackBoxEvent	Maturation of phagosome into phagolysosome	8	0	2	own		none		1	1		0	R-HSA-1236973		Exogenous Particulate antigen (Ag)	
 R-HSA-1236964	BlackBoxEvent	Translocation of peptide bound MHC class I complex to cell surface	45	0	2	own		full		1	1		0	R-HSA-1236977		Antigen	
 R-HSA-1236965	BlackBoxEvent	Export of peptide loaded MHC class I complex to PM	46	0	1	own		full		1	1		0	R-HSA-1236974		Antigen; oligopeptide fragment	
 R-HSA-1236967	Reaction	Alkalization of the phagosomal lumen by NOX2	21	0	6	own		full		2	3	GO:0016175	0	R-HSA-1236973			
 R-HSA-1236968	BlackBoxEvent	Egress of internalized antigen into cytosol from early endosome	6	0	7	own		full		1	1		0	R-HSA-1236978			
 R-HSA-1236970	BlackBoxEvent	Proteasomal clevage of exogenous antigen (26S proteasome catalyst)	70	0	2	own		full		1	2	GO:0004175	0	R-HSA-1236978			
 R-HSA-1236971	BlackBoxEvent	Peptide loading on MHC class I in phagosome	31	0	3	inferred (Gallus gallus)	R-NUL-1236962	full		2	1		0	R-HSA-1236974		oligopeptide fragment	
-R-HSA-1236972	BlackBoxEvent	Escape of antigens from phagosome to cytosol	6	0	2	own		none	entity without id	1	1		0	R-HSA-1236973	PhysicalEntity:partially digested Ag		
+R-HSA-1236972	BlackBoxEvent	Escape of antigens from phagosome to cytosol	8	0	2	own		none		1	1		0	R-HSA-1236973		partially digested Ag	
 R-HSA-1247960	Reaction	Activation of p38 MAPK	21	8	1	own		full		2	2	GO:0004708	0	R-HSA-168638			
 R-HSA-1250253	Reaction	TXNIP is released from oxidized thioredoxin	10	0	1	inferred (Mus musculus)	R-MMU-1250256	full		1	2		0	R-HSA-844456 R-HSA-9660826			
 R-HSA-1250264	Reaction	TXNIP binds reduced thioredoxin	10	0	1	own		full		2	1		0	R-HSA-844456 R-HSA-9660826			
@@ -169,12 +169,12 @@ R-HSA-166284	Reaction	Second phosphorylation of IRAK1 by IRAK4 bound to activate
 R-HSA-166286	Reaction	Multiple IRAK1 autophosphorylation steps	105	0	1	own		full		2	2	GO:0004674	0	R-HSA-166058			
 R-HSA-166362	Reaction	Dissociation of hp-IRAK1:TRAF6 from the activated TLR:oligo-Myd88:TIRAP:p-IRAK4 complex	101	0	2	own		full		1	2		1	R-HSA-166058			
 R-HSA-166363	Reaction	TRAF6 binds to hp- IRAK1	98	0	4	own		full		2	1		0	R-HSA-166058			
-R-HSA-166721	Reaction	MBL binds to repetitive carbohydrate structures on the surfaces of viruses, bacteria, fungi, and protozoa	27	0	4	own		loss	entity without id	3	1		0	R-HSA-166662	PhysicalEntity:Bacterial mannose surface pattern		
-R-HSA-166726	Reaction	Activation of MASPs	157	0	1	own		loss	entity without id	1	1		0	R-HSA-166662	PhysicalEntity:Bacterial mannose surface pattern; Rna:MN908947.3		
-R-HSA-166753	Reaction	Conversion of C4 into C4a and C4b	336	0	3	own		loss	range end unknown; entity without id	1	2	GO:0004252	0	R-HSA-166663	PhysicalEntity:Bacterial mannose surface pattern; Rna:MN908947.3	Antigen	
-R-HSA-166792	Reaction	Conversion of C2 into C2a and C2b	308	0	4	own		loss	range end unknown; entity without id	1	2	GO:0004252	0	R-HSA-166663	PhysicalEntity:Bacterial mannose surface pattern; Rna:MN908947.3	Antigen	
-R-HSA-166795	Reaction	Formation of Classical C3 convertase (C4b:C2a complex)	26	0	1	own		loss	entity without id	2	1		0	R-HSA-166663	PhysicalEntity:Cell surface		
-R-HSA-166817	Reaction	Cleavage of C3 by C3 convertases	61	0	1	own		loss	entity without id	1	2	GO:0004252	0	R-HSA-174577	PhysicalEntity:Cell surface		
+R-HSA-166721	Reaction	MBL binds to repetitive carbohydrate structures on the surfaces of viruses, bacteria, fungi, and protozoa	28	0	4	own		full		3	1		0	R-HSA-166662		Bacterial mannose surface pattern	
+R-HSA-166726	Reaction	Activation of MASPs	158	0	1	own		loss	entity without id	1	1		0	R-HSA-166662	Rna:MN908947.3	Bacterial mannose surface pattern	
+R-HSA-166753	Reaction	Conversion of C4 into C4a and C4b	337	0	3	own		loss	range end unknown; entity without id	1	2	GO:0004252	0	R-HSA-166663	Rna:MN908947.3	Antigen; Bacterial mannose surface pattern	
+R-HSA-166792	Reaction	Conversion of C2 into C2a and C2b	309	0	4	own		loss	range end unknown; entity without id	1	2	GO:0004252	0	R-HSA-166663	Rna:MN908947.3	Antigen; Bacterial mannose surface pattern	
+R-HSA-166795	Reaction	Formation of Classical C3 convertase (C4b:C2a complex)	27	0	1	own		full		2	1		0	R-HSA-166663		Cell surface	
+R-HSA-166817	Reaction	Cleavage of C3 by C3 convertases	62	0	1	own		full		1	2	GO:0004252	0	R-HSA-174577		Cell surface	
 R-HSA-166869	Reaction	TRAF6 binds MEKK1	14	0	2	own		loss	requirement	2	1		1	R-HSA-975871 R-HSA-975138 R-HSA-166058			
 R-HSA-1671687	BlackBoxEvent	PRLR activation	29	0	1	own		full		1	1		0	R-HSA-1170546			
 R-HSA-1671691	Reaction	PRLR-bound STAT5 is phosphorylated	39	0	1	inferred (Rattus norvegicus)	R-RNO-1671699	full		2	2	GO:0004713	0	R-HSA-1170546			
@@ -205,16 +205,16 @@ R-HSA-168405	Reaction	Activated NOD oligomer recruites RIP2 (RICK)	20	0	3	own		f
 R-HSA-168412	Reaction	MDP elicits a NOD2 response	8	0	2	own		full		2	1		0	R-HSA-168638			
 R-HSA-168440	Reaction	Formation of Activated Protein 1 (AP-1) complex. ATF2/c-JUN heterodimer.	7	0	1	own		full		2	1		0	R-HSA-450341			
 R-HSA-168896	Reaction	NS1 binds PKR	13	0	6	own		full		2	1		0	R-HSA-9833482 R-HSA-169131			
-R-HSA-168909	Reaction	RIG-I/MDA5 interacts with IPS-1	40	0	4	own		loss	entity without id	2	1		2	R-HSA-168928	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
+R-HSA-168909	Reaction	RIG-I/MDA5 interacts with IPS-1	41	0	4	own		full		2	1		2	R-HSA-168928		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
 R-HSA-168910	Reaction	RIP1 facilitates IKK complex phosphorylation	46	0	4	own		full		2	2		2	R-HSA-1810476		FLUAV dsRNA Stranded; HCMV dsDNA; HSV2 dsDNA; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-168915	Reaction	K63-linked ubiquitination of RIP1 bound to the activated TLR complex	107	1	2	own		full		2	1	GO:0004842	0	R-HSA-937041			
 R-HSA-168921	Reaction	TRIF:activated TLR3/TLR4 complex recruits RIP1	32	0	2	own		full		2	1		2	R-HSA-937041			
 R-HSA-168929	Reaction	Viral dsRNA:TLR3 recruits TRIF (TICAM1)	25	0	3	own		full		2	1		0	R-HSA-168164		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-168930	Reaction	Viral dsRNA:TLR3:TRIF complex recruits RIP1	29	0	2	own		full		2	1		1	R-HSA-168927		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-168933	Reaction	Dimerization of phosphorylated IRF3/IRF7	16	0	2	own		full		1	1		0	R-HSA-9013973 R-HSA-936964			
-R-HSA-168934	Reaction	MAVS interacts with RIPK1 and FADD	37	0	1	own		loss	entity without id	3	1		0	R-HSA-933543	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
+R-HSA-168934	Reaction	MAVS interacts with RIPK1 and FADD	38	0	1	own		full		3	1		0	R-HSA-933543		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
 R-HSA-168935	Reaction	dsRNA binds to RIG-I	31	0	2	own		full		3	1		2	R-HSA-168928		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RV RNA	
-R-HSA-168947	BlackBoxEvent	Ligand binds to TLR10	13	0	1	own		loss	entity without id	2	1		0	R-HSA-168142	PhysicalEntity:Ligand recognized by TLR10		
+R-HSA-168947	BlackBoxEvent	Ligand binds to TLR10	14	0	1	own		full		2	1		0	R-HSA-168142		Ligand recognized by TLR10	
 R-HSA-168950	Reaction	TLR6:TLR2 is recruited to ligand:CD14:CD36	23	0	7	own		full		2	1		0	R-HSA-168188			
 R-HSA-168951	Reaction	TLR1:TLR2 is recruited to ligand:CD14	33	0	3	own		full		2	1		1	R-HSA-168179			
 R-HSA-169680	Reaction	IP3 binds to the IP3 receptor, opening the endoplasmic reticulum Ca2+ channel	35	0	3	inferred (Rattus norvegicus)	R-RNO-182052	full		2	1	GO:0099604	0	R-HSA-422356 R-HSA-983695 R-HSA-9992296 R-HSA-2029485 R-HSA-2871809 R-HSA-5607763 R-HSA-5218921 R-HSA-112043 R-HSA-4086398 R-HSA-1489509 R-HSA-9664323			
@@ -222,8 +222,8 @@ R-HSA-169683	Reaction	IP3R:I(1,4,5)P3 tetramer transports Ca2+ from ER lumen to 
 R-HSA-169719	Reaction	Secreted CD14 binds LPS	12	0	1	own		full		2	2		0	R-HSA-166020			
 R-HSA-173626	Reaction	Activation of C1r	190	0	1	own		loss	range end unknown	1	1	GO:0004252	1	R-HSA-173623		Antigen	
 R-HSA-173631	Reaction	Activation of C1s	181	0	1	own		loss	range end unknown	1	1	GO:0004252	0	R-HSA-173623		Antigen	
-R-HSA-173636	Reaction	Formation of classic pathway C5 convertase	33	0	1	own		loss	entity without id	2	1		0	R-HSA-174577	PhysicalEntity:Cell surface		
-R-HSA-173680	Reaction	Activation of C5	55	0	0	none		loss	entity without id	1	2	GO:0004252	0	R-HSA-174577	PhysicalEntity:Cell surface		
+R-HSA-173636	Reaction	Formation of classic pathway C5 convertase	34	0	1	own		full		2	1		0	R-HSA-174577		Cell surface	
+R-HSA-173680	Reaction	Activation of C5	56	0	0	none		full		1	2	GO:0004252	0	R-HSA-174577		Cell surface	
 R-HSA-173705	Reaction	C5b binds C6	12	0	1	own		full		2	1		0	R-HSA-166665			
 R-HSA-173709	Reaction	C7 binds C5b:C6	33	0	1	own		full		2	1		1	R-HSA-166665			
 R-HSA-173720	Reaction	C5b:C6:C7 translocates to the plasma membrane	33	0	1	own		full		1	1		1	R-HSA-166665			
@@ -232,15 +232,15 @@ R-HSA-173725	Reaction	C9 binds C5b:C6:C7:C8	42	0	1	own		full		2	1		1	R-HSA-16666
 R-HSA-173739	Reaction	Spontaneous hydrolysis of C3 thioester	13	0	1	own		full		2	1		0	R-HSA-173736			
 R-HSA-173740	Reaction	Factor B binds to C3(H2O)	13	0	1	own		full		2	1		0	R-HSA-173736			
 R-HSA-173745	Reaction	Factor D cleaves C3(H2O)-bound Factor B	23	1	3	own		full		1	2	GO:0004252	0	R-HSA-173736			
-R-HSA-173754	Reaction	Properdin stabilizes C3b:Bb bound to cell surfaces	20	0	3	own		loss	entity without id	2	1		0	R-HSA-173736	PhysicalEntity:Cell surface		
-R-HSA-174551	Reaction	Formation of alternative pathway C5 convertase	27	0	2	own		loss	entity without id	2	2	GO:0004252	0	R-HSA-173736	PhysicalEntity:Cell surface		
+R-HSA-173754	Reaction	Properdin stabilizes C3b:Bb bound to cell surfaces	21	0	3	own		full		2	1		0	R-HSA-173736		Cell surface	
+R-HSA-174551	Reaction	Formation of alternative pathway C5 convertase	28	0	2	own		full		2	2	GO:0004252	0	R-HSA-173736		Cell surface	
 R-HSA-177671	Reaction	Dimerized phospho-IRF3/IRF7 is transported to the nucleus	21	0	1	own		full		1	1		0	R-HSA-9013973 R-HSA-936964			
 R-HSA-177690	Reaction	Activated TLR3:TRIF:K63pUb-TRAF6 recruits TAK1complex	105	0	4	own		full		3	1		0	R-HSA-9014325		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-177692	Reaction	Activation of recruited TAK1 within the activated TLR3 complex	81	0	5	own		full		2	2	GO:0008349	0	R-HSA-9014325		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-177694	Reaction	Viral dsRNA:TLR3:TICAM1 complex recruits TRAF6	26	0	3	own		full		2	1		0	R-HSA-9014325		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-1810457	Reaction	ZBP1(DAI) recruits RIP1 and RIP3	17	0	2	own		full		3	1		0	R-HSA-1810476		HCMV dsDNA; HSV2 dsDNA	
-R-HSA-183122	Reaction	Factor D cleaves C3b-bound Factor B	27	1	2	own		loss	entity without id	1	2	GO:0004252	0	R-HSA-173736	PhysicalEntity:Cell surface		
-R-HSA-183126	Reaction	Factor B binds to surface-associated C3b	16	0	2	own		loss	entity without id	2	1		0	R-HSA-173736	PhysicalEntity:Cell surface		
+R-HSA-183122	Reaction	Factor D cleaves C3b-bound Factor B	28	1	2	own		full		1	2	GO:0004252	0	R-HSA-173736		Cell surface	
+R-HSA-183126	Reaction	Factor B binds to surface-associated C3b	17	0	2	own		full		2	1		0	R-HSA-173736		Cell surface	
 R-HSA-183130	Reaction	C3(H2O):Factor Bb cleaves C3 to C3b and C3a	22	0	1	own		full		1	2	GO:0004252	0	R-HSA-173736			
 R-HSA-1834939	Reaction	STING recruits TBK1 and IRF3	65	0	11	own		full		3	1		9	R-HSA-3270619		HBV dsDNA; HSV1 dsDNA; L. monocytogenes dsDNA; VV dsDNA; viral minus strand DNA with sticky 3' end; viral plus strand DNA with sticky 3' end	
 R-HSA-1834951	Reaction	IFI16 binds cytosolic dsDNA	19	0	3	own		full		2	1		0	R-HSA-1834941		HSV1 dsDNA; L. monocytogenes dsDNA; VV dsDNA; viral minus strand DNA with sticky 3' end; viral plus strand DNA with sticky 3' end	
@@ -394,7 +394,7 @@ R-HSA-2130619	BlackBoxEvent	TGN-lysosomal vesicle coat assembly	66	2	8	own		full
 R-HSA-2130627	BlackBoxEvent	MHC class II antigen internalization	8	0	4	own		none		1	1		0	R-HSA-2132295		Antigen	
 R-HSA-2130640	Reaction	Recruitment of clathrin coated vesicle by Ii	50	0	3	own		full		2	1		0	R-HSA-2132295			
 R-HSA-2130641	Reaction	Translocation of TGN-lysosome vesicle to lysosome	66	2	7	own		full		2	4	GO:0003924	0	R-HSA-2132295			
-R-HSA-2130706	Reaction	MHC class II antigen processing	35	7	5	own		none	entity without id	1	1	GO:0004197	0	R-HSA-2132295 R-HSA-9979719	PhysicalEntity:unfolded antigen	MHC class II epitopes	
+R-HSA-2130706	Reaction	MHC class II antigen processing	36	7	5	own		none		1	1	GO:0004197	0	R-HSA-2132295 R-HSA-9979719		MHC class II epitopes; unfolded antigen	
 R-HSA-2130725	BlackBoxEvent	Internalization of MHC II:Ii clathrin coated vesicle	106	3	4	own		full		4	3	GO:0003924	0	R-HSA-2132295			
 R-HSA-2130731	Reaction	Formation of COPII vesicle	83	0	2	own		full		2	1		0	R-HSA-2132295			
 R-HSA-213406	Reaction	Disassociation of PLC-gamma1 from LAT	9	0	1	own		full		1	2		0	R-HSA-202433			
@@ -414,7 +414,7 @@ R-HSA-2213017	BlackBoxEvent	Auto-ubiquitination of TRAF3	61	0	1	own		full		2	1	G
 R-HSA-2213235	BlackBoxEvent	Trafficking of nonameric complex in the endocytic pathway	64	0	1	own		full		1	1		0	R-HSA-2132295			
 R-HSA-2213236	Reaction	TGN-lysosome vesicle uncoating and release of nonameric complex to lysosome	100	0	2	own		full		1	3		0	R-HSA-2132295			
 R-HSA-2213239	Reaction	Formation of MHC II alpha beta heterodimer	30	0	4	own		full		2	1		0	R-HSA-2132295			
-R-HSA-2213240	Reaction	Reduction of disulphide bonds in MHC II antigens	11	0	2	own		none	entity without id	1	1	GO:0016667	0	R-HSA-2132295 R-HSA-9979719	PhysicalEntity:unfolded antigen	Antigen	
+R-HSA-2213240	Reaction	Reduction of disulphide bonds in MHC II antigens	12	0	2	own		none		1	1	GO:0016667	0	R-HSA-2132295 R-HSA-9979719		Antigen; unfolded antigen	
 R-HSA-2213241	Reaction	Formation of nonameric complex	41	0	3	own		full		2	1		0	R-HSA-2132295			
 R-HSA-2213243	Reaction	Fusion of COPII vesicle with Golgi complex	83	0	2	own		full		1	2		0	R-HSA-2132295			
 R-HSA-2213244	Reaction	Loading of antigenic peptides	51	0	5	own		full		2	2		0	R-HSA-2132295 R-HSA-9979719		MHC class II epitopes	
@@ -862,7 +862,7 @@ R-HSA-6788628	BlackBoxEvent	p-Y-STATs dissociate	26	0	1	own		full		1	2		0	R-HSA-
 R-HSA-6788974	Reaction	Hypochlorous acid and nitrite react to nitryl chloride (NO2Cl)	7	0	2	own		full		3	2		0	R-HSA-8941413			
 R-HSA-6788975	Reaction	Superoxide anion dismutates to H2O2	7	0	3	own		full		2	1		0	R-HSA-1222556			
 R-HSA-6788999	BlackBoxEvent	HV1-mediated H+ transfer	11	0	4	own		full		1	1	GO:0022843	0	R-HSA-1222556			
-R-HSA-6789031	Reaction	Membrane-bound myeloperoxidase (MPO) produces hypochlorous acid (HOCl)	21	0	2	own		loss	entity without id	3	2	GO:0004601	0	R-HSA-8941413	PhysicalEntity:Cell surface		
+R-HSA-6789031	Reaction	Membrane-bound myeloperoxidase (MPO) produces hypochlorous acid (HOCl)	22	0	2	own		full		3	2	GO:0004601	0	R-HSA-8941413		Cell surface	
 R-HSA-6789042	Reaction	Hydroxyl-initiated lipid peroxidation	11	0	2	own		full		2	3		0	R-HSA-1222556		Lipid radical; Lipid-OOH; Unsaturated lipid	
 R-HSA-6789072	Reaction	PGLYRP1 binds bacterial peptidoglycan	14	0	2	own		full		2	1		1	R-HSA-6803157			
 R-HSA-6789077	BlackBoxEvent	Hydrogen peroxide enters the bacterium	6	0	2	own		full		1	1		0	R-HSA-1222556			
@@ -870,7 +870,7 @@ R-HSA-6789092	Reaction	NOX2 generates superoxide anion from oxygen	27	0	2	own		f
 R-HSA-6789109	Reaction	Superoxide anion reacts with Fe-S cluster	14	0	0	none		full		3	3		0	R-HSA-1222556			
 R-HSA-6789114	Reaction	Hydroxyl radical reacts with the base and sugar moiety of DNA	11	0	2	own		full		2	2		0	R-HSA-1222556			
 R-HSA-6789126	Reaction	Myeloperoxidase (MPO) produces hypochlorous acid (HOCl)	18	0	5	own		full		3	2	GO:0004601	0	R-HSA-8941413			
-R-HSA-6789136	BlackBoxEvent	Myeloperoxidase (MPO) binds to the bacterial cell surface	18	0	4	own		loss	entity without id	2	1		0	R-HSA-8941413	PhysicalEntity:Cell surface		
+R-HSA-6789136	BlackBoxEvent	Myeloperoxidase (MPO) binds to the bacterial cell surface	19	0	4	own		full		2	1		0	R-HSA-8941413		Cell surface	
 R-HSA-6789160	Reaction	Hydrogen peroxide and Fe2+ react to hydroxyl, hydroxide and Fe3+	8	0	1	own		full		2	3		0	R-HSA-1222556			
 R-HSA-6789185	Reaction	Chloride ion and N-acyl group react to chloramide	14	0	2	own		full		2	2		0	R-HSA-8941413			
 R-HSA-6789208	BlackBoxEvent	HOCl-induced glycosaminoglycan fragmentation	12	0	2	own		full		1	2		1	R-HSA-8941413			
@@ -913,15 +913,15 @@ R-HSA-6799981	Reaction	PGLYRP2 binds bacterial peptidoglycan	13	0	3	own		full		2
 R-HSA-6800426	Reaction	Exocytosis of ficolin-rich granule membrane proteins	190	0	1	own		full		1	1		0	R-HSA-6798695			
 R-HSA-6800434	Reaction	Exocytosis of ficolin-rich granule lumen proteins	407	0	1	own		full		1	1		0	R-HSA-6798695			
 R-HSA-6801687	BlackBoxEvent	PRTN3 cleaves CAMP(31-170) to generate CAMP(134-170)	10	0	1	own		full		1	1	GO:0004252	0	R-HSA-6803157			
-R-HSA-6801762	Reaction	REG3A oligomerize to form a pore complex	16	0	1	own		loss	entity without id	1	1		1	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
+R-HSA-6801762	Reaction	REG3A oligomerize to form a pore complex	17	0	1	own		full		1	1		1	R-HSA-6803157		Microbial cell surface	
 R-HSA-6801766	BlackBoxEvent	Trypsin cleaves REG3A or REG3G to generate REG3A,G(38-175)	24	0	2	own		full		1	2	GO:0008236	0	R-HSA-6803157			
-R-HSA-6801776	Reaction	REG3A binds bacterial phospholipids	12	0	1	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
+R-HSA-6801776	Reaction	REG3A binds bacterial phospholipids	13	0	1	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
 R-HSA-6801808	Reaction	REG3A,REG3G binds bacterial peptidoglycan	14	0	2	own		full		2	1		0	R-HSA-6803157			
 R-HSA-6802999	BlackBoxEvent	DCD is processed into DCD(63-110)	9	0	3	own		full		1	2		0	R-HSA-6803157			
-R-HSA-6803047	Reaction	DCD peptide binds bacterial membrane phospholipids	15	0	4	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
+R-HSA-6803047	Reaction	DCD peptide binds bacterial membrane phospholipids	16	0	4	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
 R-HSA-6803060	BlackBoxEvent	DCD(63-110) is processed to DCD(63-109)	10	0	3	own		full		1	1	GO:0008233	0	R-HSA-6803157		unknown peptidase	
 R-HSA-6803063	Reaction	RNASEs bind bacterial LPS, PGN	23	1	7	own		full		2	1		0	R-HSA-6803157			
-R-HSA-6803104	Reaction	DCD forms oligomeric complex	20	0	3	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
+R-HSA-6803104	Reaction	DCD forms oligomeric complex	21	0	3	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
 R-HSA-6803545	Reaction	ATP7A transports cytosolic Cu2+ to phagosomal lumen	17	0	3	own		full		3	4	GO:0140581	0	R-HSA-6803544			
 R-HSA-6803978	Reaction	S-nitrosylation of cysteine residues in proteins by N2O3	9	0	3	own		full		2	2		0	R-HSA-1222556		Peptidyl-Cys-SH; Peptidyl-Cys-SNO	
 R-HSA-6803988	BlackBoxEvent	N2O3 enters bacteria	5	0	4	own		full		1	1		0	R-HSA-1222556			
@@ -935,19 +935,19 @@ R-HSA-6804100	Reaction	HMGB1 binds LPS	8	0	3	own		full		2	1		0	R-HSA-5686938
 R-HSA-6804527	Reaction	INTL1 binds bacterial glycans	18	0	2	own		full		2	1		0	R-HSA-6803157			
 R-HSA-6805943	Reaction	S100A1 binds TLR4:LY96	16	0	2	own		full		2	1		0	R-HSA-5686938			
 R-HSA-6805981	BlackBoxEvent	HMGB1 release from cells	25	0	4	own		full		1	1		2	R-HSA-5620971 R-HSA-5686938			
-R-HSA-6806732	Reaction	GNLY binds the bacterial cell surface	12	0	2	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
-R-HSA-6807144	Reaction	HTN1,HTN3 or HTN5 binds the bacterial anionic surface	19	0	3	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
+R-HSA-6806732	Reaction	GNLY binds the bacterial cell surface	13	0	2	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
+R-HSA-6807144	Reaction	HTN1,HTN3 or HTN5 binds the bacterial anionic surface	20	0	3	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
 R-HSA-6807565	BlackBoxEvent	GNLY is transferred to the phagosome	9	0	1	own		full		1	1		0	R-HSA-6803157			
-R-HSA-6807578	Reaction	GNLY binds the bacterial cell surface in the phagosome	12	0	2	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
+R-HSA-6807578	Reaction	GNLY binds the bacterial cell surface in the phagosome	13	0	2	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
 R-HSA-6807581	Reaction	HTN5, (HTN1, HTN3) binds fungal SSA1/SSA2	18	2	2	own		full		2	1		0	R-HSA-6803157			
 R-HSA-6807585	Reaction	BPI binds LPS on the bacterial surface	10	0	3	own		full		2	1		0	R-HSA-6803157			
-R-HSA-6808566	Reaction	CHGA-derived peptide binds the bacterial cell surface	15	0	2	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
+R-HSA-6808566	Reaction	CHGA-derived peptide binds the bacterial cell surface	16	0	2	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
 R-HSA-6809140	BlackBoxEvent	IL35 binds IL-12RB2:IL6ST receptor	25	1	2	own		full		3	1		0	R-HSA-8984722			
-R-HSA-6809521	Reaction	BPIF binds bacteria	21	2	3	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
-R-HSA-6810643	Reaction	EPPIN protein complex binds bacteria	19	0	2	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
+R-HSA-6809521	Reaction	BPIF binds bacteria	22	2	3	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
+R-HSA-6810643	Reaction	EPPIN protein complex binds bacteria	20	0	2	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
 R-HSA-6810724	Reaction	PI3 binds the bacterial surface	13	0	3	own		full		2	1		0	R-HSA-6803157			
-R-HSA-6813626	Reaction	LEAP2 binds bacteria	12	0	2	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
-R-HSA-6813659	Reaction	ELANE, CTSG or PRTN3 binds bacteria	15	0	3	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
+R-HSA-6813626	Reaction	LEAP2 binds bacteria	13	0	2	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
+R-HSA-6813659	Reaction	ELANE, CTSG or PRTN3 binds bacteria	16	0	3	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
 R-HSA-688136	Reaction	TNFAIP3 (A20) deubiquitinates RIP2	59	0	1	own		full		1	2	GO:0061578	0	R-HSA-5689896 R-HSA-168638			
 R-HSA-688137	Reaction	RIP2 is K63 polyubiquitinated	67	3	1	own		full		2	1	GO:0019787	0	R-HSA-168638			
 R-HSA-688985	Reaction	K63 polyubiquitinated RIP2 associates with the TAK1 complex	29	0	1	own		full		2	1		0	R-HSA-168638			
@@ -1014,17 +1014,17 @@ R-HSA-8848395	Reaction	IL18:IL18R1 binds IL18RAP	20	0	1	own		full		2	1		1	R-HSA-
 R-HSA-8850326	Reaction	TCR binds self-lipid-based antigen via CD1	62	0	4	own		full		2	1		0	R-HSA-198933			
 R-HSA-8850356	Reaction	TCR binds microbial lipid-based antigen via CD1	67	0	5	own		full		2	1		0	R-HSA-198933			
 R-HSA-8851018	Reaction	BTN2A1 binds DC-SIGN	8	0	1	own		full		2	1		0	R-HSA-8851680			
-R-HSA-8851038	Reaction	BTN3A1 binds prenylated phosphoantigens	14	1	2	own		loss	entity without id	2	1		0	R-HSA-8851680	PhysicalEntity:phosphoantigens (pAgs)		
+R-HSA-8851038	Reaction	BTN3A1 binds prenylated phosphoantigens	15	1	2	own		full		2	1		0	R-HSA-8851680		phosphoantigens (pAgs)	
 R-HSA-8851044	Reaction	BTN1A1 binds xanthine oxidoreductase (XDH)	9	0	2	own		full		2	1		0	R-HSA-8851680			
-R-HSA-8851436	Reaction	CFHR dimers bind C3b	34	1	1	own		loss	entity without id	2	1		0	R-HSA-977606	PhysicalEntity:Cell surface		
-R-HSA-8851979	Reaction	BTNL9 binds immune cell surfaces	8	0	1	own		loss	entity without id	2	1		0	R-HSA-8851680	PhysicalEntity:Immune Cell surface		
-R-HSA-8851988	Reaction	BTN2A2 binds T cell surface	8	0	1	own		loss	entity without id	2	1		0	R-HSA-8851680	PhysicalEntity:Activated T Cell surface		
-R-HSA-8852010	Reaction	BTNL2 binds activated T cells surface	7	0	1	own		loss	entity without id	2	1		0	R-HSA-8851680	PhysicalEntity:Activated T Cell surface		
-R-HSA-8852013	Reaction	BTNL8 binds resting T cell surface	8	0	1	own		loss	entity without id	2	1		0	R-HSA-8851680	PhysicalEntity:Resting T Cell surface		
+R-HSA-8851436	Reaction	CFHR dimers bind C3b	35	1	1	own		full		2	1		0	R-HSA-977606		Cell surface	
+R-HSA-8851979	Reaction	BTNL9 binds immune cell surfaces	9	0	1	own		full		2	1		0	R-HSA-8851680		Immune Cell surface	
+R-HSA-8851988	Reaction	BTN2A2 binds T cell surface	9	0	1	own		full		2	1		0	R-HSA-8851680		Activated T Cell surface	
+R-HSA-8852010	Reaction	BTNL2 binds activated T cells surface	8	0	1	own		full		2	1		0	R-HSA-8851680		Activated T Cell surface	
+R-HSA-8852013	Reaction	BTNL8 binds resting T cell surface	9	0	1	own		full		2	1		0	R-HSA-8851680		Resting T Cell surface	
 R-HSA-8852200	Reaction	Inactivation of LCK by LYP	72	0	2	own		full		2	2	GO:0004725	0	R-HSA-202427		MHC class II epitopes	
 R-HSA-8852266	Reaction	C1-Inh binds Antigen: antibody: C1 complex activated C1r, C1s	177	0	1	own		loss	range end unknown	2	1		0	R-HSA-977606		Antigen	
 R-HSA-8852481	Reaction	Antigen:IgG:C1Q:2xActivated C1R:SERPING1:2xActivated C1S:SERPING1 dissociates	180	0	1	own		loss	range end unknown	1	4		0	R-HSA-977606		Antigen	
-R-HSA-8852509	Reaction	CL-LK binds carbohydrates on target cell surface	27	0	1	own		loss	entity without id	3	1		0	R-HSA-166662	PhysicalEntity:Bacterial mannose surface pattern		
+R-HSA-8852509	Reaction	CL-LK binds carbohydrates on target cell surface	28	0	1	own		full		3	1		0	R-HSA-166662		Bacterial mannose surface pattern	
 R-HSA-8852580	Reaction	Clusterin binds C5b-C7, C8, C9	31	0	1	own		full		2	1		0	R-HSA-977606			
 R-HSA-8852716	Reaction	Thrombin, ELANE cleave C5	25	1	1	own		full		1	2	GO:0004252	0	R-HSA-977606			
 R-HSA-8852809	Reaction	CPN, CPB2 cleave C3a, C5a	24	0	2	own		full		1	1	GO:0004181	0	R-HSA-977606			
@@ -1044,7 +1044,7 @@ R-HSA-8862084	Reaction	PILRA,PILRB bind CD99	13	0	1	own		full		2	1		0	R-HSA-1989
 R-HSA-8862090	Reaction	PILRA binds PIANP	17	0	3	own		full		2	1		0	R-HSA-198933			
 R-HSA-8862300	Reaction	LYZ binds bacterial peptidoglycan	10	0	2	own		full		2	1		0	R-HSA-6803157			
 R-HSA-8862320	BlackBoxEvent	LYZ hydrolyzes peptidoglycans in the bacterial cell wall	15	0	2	own		full		2	2	GO:0003796	0	R-HSA-6803157			
-R-HSA-8862771	Reaction	PLA2G2A binds bacterial phospholipids	14	0	1	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
+R-HSA-8862771	Reaction	PLA2G2A binds bacterial phospholipids	15	0	1	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
 R-HSA-8863858	Reaction	SEC22B, CALR, STX4, TAP and TAPBP bind	20	0	1	own		full		5	1		0	R-HSA-1236974			
 R-HSA-8863895	Reaction	IKKB phosphorylates SNAP23	95	0	3	own		full		2	2	GO:0004674	1	R-HSA-1236974			
 R-HSA-8863914	Reaction	Transport of SEC22B, TAP and PLC from ER to ERGIC	23	0	2	own		full		4	4		0	R-HSA-1236974			
@@ -1069,7 +1069,7 @@ R-HSA-8942052	Reaction	Superoxide and nitric oxide react to peroxynitrite in the
 R-HSA-8942075	Reaction	Peroxynitrite and carbon dioxide react to nitrosoperoxycarbonate	6	0	1	own		full		2	1		0	R-HSA-1222556			
 R-HSA-8948015	Reaction	hp-IRAK1:3xTRAF6 binds UBE2N:UBE2V1:K63-polyUb	48	0	1	own		full		2	1		0	R-HSA-9020702			
 R-HSA-8948018	BlackBoxEvent	UBE2N:UBE2V1 dissociates from hp-IRAK1:3xK63-polyUb-TRAF6:3xUBE2N:UBE2V1	20	0	1	own		full		1	2		0	R-HSA-9020702			
-R-HSA-8948027	Reaction	RNASEs bind bacterial phospholipids	19	1	7	own		loss	entity without id	2	1		0	R-HSA-6803157	PhysicalEntity:Microbial cell surface		
+R-HSA-8948027	Reaction	RNASEs bind bacterial phospholipids	20	1	7	own		full		2	1		0	R-HSA-6803157		Microbial cell surface	
 R-HSA-8948063	BlackBoxEvent	hp-IRAK1:p-Pellino, IRAK4:p-Pellino bind UBE2N:UBE2V1	55	1	1	own		full		2	1		0	R-HSA-9020702			
 R-HSA-8948066	BlackBoxEvent	K63polyUb-IRAK1 dissociates	17	1	1	own		full		1	3		0	R-HSA-9020702			
 R-HSA-8948180	Reaction	Peroxynitrite oxidizes Cys residues	9	0	1	own		full		2	2		0	R-HSA-1222556		Peptidyl-Cys-SH; Peptidyl-Cys-SOH	
@@ -1155,7 +1155,7 @@ R-HSA-8950771	BlackBoxEvent	Expression of SOD1	9	0	1	own		full		1	1		1	R-HSA-895
 R-HSA-8950778	Reaction	p-Y693-STAT4 dimerizes	8	0	1	own		full		1	1		0	R-HSA-9020591			
 R-HSA-8950780	Reaction	p-Y705-STAT3 binds p-Y693-STAT4	8	0	2	own		full		2	1		0	R-HSA-9020933			
 R-HSA-8950782	Reaction	p-STAT1 binds p-STAT3	8	0	2	own		full		2	1		0	R-HSA-9020956			
-R-HSA-8951486	Reaction	CD46 binds C4b	25	0	2	own		loss	entity without id	2	1		0	R-HSA-977606	PhysicalEntity:Cell surface		
+R-HSA-8951486	Reaction	CD46 binds C4b	26	0	2	own		full		2	1		0	R-HSA-977606		Cell surface	
 R-HSA-8951498	Reaction	Dissociation of Arf1:GDP, AP-1 Clathrin coated nonameric complex	86	2	8	own		full		1	3		0	R-HSA-2132295			
 R-HSA-8951499	Reaction	Loading of antigenic peptides on to class I MHC	39	0	5	own		full		2	1		0	R-HSA-983170			
 R-HSA-8951500	Reaction	Dissociation of CANX from nonameric complex	45	0	3	own		full		1	2		0	R-HSA-2132295			
@@ -1358,40 +1358,40 @@ R-HSA-913446	Reaction	Interleukin-5 is a homodimer	9	0	1	own		full		1	1		0	R-HSA
 R-HSA-913451	Reaction	IL3RB is phosphorylated on Ser-585	59	0	2	own		full		1	1	GO:0004691	0	R-HSA-512988			
 R-HSA-913456	Reaction	Interleukin-5 receptor alpha subunit binds Interleukin-5	13	0	1	own		full		2	1		0	R-HSA-512988			
 R-HSA-913529	Reaction	Translocation of p-STAT1:p-STAT1 dimer to nucleus	14	0	1	own		full		1	3		0	R-HSA-909733			
-R-HSA-913725	Reaction	dsRNA binds to MDA5	15	0	3	own		loss	entity without id	2	2		0	R-HSA-168928	PhysicalEntity:MV dsRNA intermediate form	FLUAV dsRNA Stranded; RSV dsRNA	
+R-HSA-913725	Reaction	dsRNA binds to MDA5	16	0	3	own		full		2	2		0	R-HSA-168928		FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA	
 R-HSA-913993	Reaction	14-3-3 proteins beta and zeta bind and inhibit Rap1Gap2	10	0	1	own		full		2	1		1	R-HSA-392517			
 R-HSA-913996	Reaction	PKA/PKG phosphorylate Rap1GAP2	17	0	1	own		full		2	2	GO:0004674	0	R-HSA-392517			
 R-HSA-914022	Reaction	SHP2 can recruit GRB2	8	0	2	inferred (Mus musculus)	R-MMU-914067	full		2	1		0	R-HSA-512988			
 R-HSA-914036	Reaction	SHP1 and SHP2 dephosphorylate Y628 of IL3RB	63	0	1	own		full		1	1	GO:0004725	0	R-HSA-512988			
 R-HSA-914182	Reaction	14-3-3 zeta binding allows recruitment of PI3K	55	2	1	own		full		2	1		0	R-HSA-512988			
 R-HSA-918224	Reaction	DDX58 is K63 polyubiquitinated	69	0	5	own		full		3	1	GO:0004842	1	R-HSA-168928 R-HSA-9705671		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RV RNA	
-R-HSA-918225	Reaction	TBK1/IKK epsilon complex interacts with MAVS bound TRAF3	47	0	2	own		loss	entity without id	2	2		1	R-HSA-918233 R-HSA-9705671	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-918227	Reaction	Recruitment of TRAF3 to MAVS	35	0	3	own		loss	entity without id	2	1		0	R-HSA-918233	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-918229	Reaction	Phosphorylation and release of IRF3/IRF7	55	0	5	own		loss	entity without id	2	3	GO:0004674	0	R-HSA-918233	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-918230	Reaction	Recruitment of TRAF6/TRAF2 to MAVS	40	0	2	own		loss	entity without id	2	1		0	R-HSA-933541	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-918232	Reaction	Recruitment of IRF3,IRF7	47	0	3	own		loss	entity without id	2	1		0	R-HSA-918233	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
+R-HSA-918225	Reaction	TBK1/IKK epsilon complex interacts with MAVS bound TRAF3	48	0	2	own		full		2	2		1	R-HSA-918233 R-HSA-9705671		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-918227	Reaction	Recruitment of TRAF3 to MAVS	36	0	3	own		full		2	1		0	R-HSA-918233		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-918229	Reaction	Phosphorylation and release of IRF3/IRF7	56	0	5	own		full		2	3	GO:0004674	0	R-HSA-918233		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-918230	Reaction	Recruitment of TRAF6/TRAF2 to MAVS	41	0	2	own		full		2	1		0	R-HSA-933541		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-918232	Reaction	Recruitment of IRF3,IRF7	48	0	3	own		full		2	1		0	R-HSA-918233		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
 R-HSA-919404	Reaction	Phosphorylated STAT5 is released	22	0	1	own		full		1	2		0	R-HSA-9020558			
 R-HSA-921155	Reaction	p-STAT5 dissociates from the receptor complex	51	0	1	own		full		1	2		0	R-HSA-512988			
-R-HSA-933523	Reaction	Dimerzation of procaspase-8, procaspase-10	48	0	5	own		loss	entity without id	2	1		0	R-HSA-933543	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-933525	Reaction	Phosphorylation and release of IRF7	56	0	1	own		loss	entity without id	2	3	GO:0004674	0	R-HSA-933541	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-933526	Reaction	Recruitment of caspase-8 and -10 to FADD complex	40	0	6	own		loss	entity without id	2	1		0	R-HSA-933543	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-933527	Reaction	Recruitment of TBK1/IKK epsilon complex to TANK:TRAF6	47	0	3	own		loss	entity without id	2	2		0	R-HSA-933541	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-933528	Reaction	Interaction of MEKK1 with TRAF6	41	0	1	inferred (Mus musculus)	R-MMU-933534	loss	entity without id	2	1		0	R-HSA-933542	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-933530	Reaction	Activation of IKK by MEKK1	52	0	4	own		loss	entity without id	2	2	GO:0004709	0	R-HSA-933542	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
+R-HSA-933523	Reaction	Dimerzation of procaspase-8, procaspase-10	49	0	5	own		full		2	1		0	R-HSA-933543		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-933525	Reaction	Phosphorylation and release of IRF7	57	0	1	own		full		2	3	GO:0004674	0	R-HSA-933541		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-933526	Reaction	Recruitment of caspase-8 and -10 to FADD complex	41	0	6	own		full		2	1		0	R-HSA-933543		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-933527	Reaction	Recruitment of TBK1/IKK epsilon complex to TANK:TRAF6	48	0	3	own		full		2	2		0	R-HSA-933541		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-933528	Reaction	Interaction of MEKK1 with TRAF6	42	0	1	inferred (Mus musculus)	R-MMU-933534	full		2	1		0	R-HSA-933542		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-933530	Reaction	Activation of IKK by MEKK1	53	0	4	own		full		2	2	GO:0004709	0	R-HSA-933542		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
 R-HSA-933531	Reaction	Translocation of p-IRF7:p-IRF7 to nucleus	9	0	2	own		full		1	1		0	R-HSA-975110 R-HSA-933541			
-R-HSA-933532	Reaction	Processing of caspases	68	0	5	own		loss	entity without id	1	6	GO:0004197	0	R-HSA-933543	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
+R-HSA-933532	Reaction	Processing of caspases	69	0	5	own		full		1	6	GO:0004197	0	R-HSA-933543		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
 R-HSA-933533	Reaction	Dimerization of p-IRF7	8	0	2	own		full		1	1		0	R-HSA-975110 R-HSA-933541			
 R-HSA-933536	Reaction	p-IRF7 dimer interacts with coactivator CBP/p300	12	0	1	own		full		2	1		0	R-HSA-933541			
-R-HSA-933537	Reaction	Recruitment of TANK to TRAF6	40	0	3	own		loss	entity without id	2	1		0	R-HSA-933541	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-933538	Reaction	Recruitment of IRF7 to TRAF6	50	0	2	own		loss	entity without id	2	1		0	R-HSA-933541	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-933539	Reaction	Recruitment of IKK complex	47	0	1	own		loss	entity without id	2	1		0	R-HSA-933543	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-936378	Reaction	Inhibition of DDX58/IFIH1 signaling by ATG5:ATG12:MAVS	38	0	1	inferred (Mus musculus)	R-MMU-936387	loss	entity without id	2	1		0	R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
+R-HSA-933537	Reaction	Recruitment of TANK to TRAF6	41	0	3	own		full		2	1		0	R-HSA-933541		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-933538	Reaction	Recruitment of IRF7 to TRAF6	51	0	2	own		full		2	1		0	R-HSA-933541		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-933539	Reaction	Recruitment of IKK complex	48	0	1	own		full		2	1		0	R-HSA-933543		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-936378	Reaction	Inhibition of DDX58/IFIH1 signaling by ATG5:ATG12:MAVS	39	0	1	inferred (Mus musculus)	R-MMU-936387	full		2	1		0	R-HSA-936440		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
 R-HSA-936380	Reaction	Interaction of PIN1 with p-IRF3	10	0	3	own		full		2	1		0	R-HSA-936440			
-R-HSA-936381	Reaction	OTUD5 deubiquitinates TRAF3	71	0	1	own		loss	entity without id	2	2	GO:0061578	0	R-HSA-5689896 R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
+R-HSA-936381	Reaction	OTUD5 deubiquitinates TRAF3	72	0	1	own		full		2	2	GO:0061578	0	R-HSA-5689896 R-HSA-936440		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
 R-HSA-936390	BlackBoxEvent	CYLD mediated deubiquitination of DDX58 (RIG-I)	37	0	2	own		full		1	2	GO:0061578	0	R-HSA-5689880 R-HSA-936440			
 R-HSA-936412	BlackBoxEvent	RNF125 mediated ubiquitination of DDX58, IFIH1 and MAVS	23	4	1	inferred (Mus musculus)	R-NUL-936401	full		1	3	GO:0004842	0	R-HSA-936440			
 R-HSA-936462	BlackBoxEvent	PIN1 mediated IRF3 degradation	17	0	3	own		full		1	1	GO:0061630	1	R-HSA-936440 R-HSA-1169408		unknown ligase	
-R-HSA-936475	BlackBoxEvent	Negative regulation of DDX58/IFIH1 signaling by RNF216	67	0	1	own		loss	entity without id	2	2	GO:0061630	0	R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
+R-HSA-936475	BlackBoxEvent	Negative regulation of DDX58/IFIH1 signaling by RNF216	68	0	1	own		full		2	2	GO:0061630	0	R-HSA-936440		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
 R-HSA-936563	Reaction	ISGylation of DDX58	14	0	1	own		full		2	1		0	R-HSA-936440			
 R-HSA-936564	Reaction	NLRX1 inhibits MAVS-DDX58 interaction	9	0	1	own		full		2	1		0	R-HSA-936440			
 R-HSA-936942	BlackBoxEvent	Auto ubiquitination of oligo-TRAF6 bound to p-IRAK2	45	0	1	own		full		2	1	GO:0004842	0	R-HSA-937042			
@@ -1413,7 +1413,7 @@ R-HSA-937059	Reaction	Phosphorylation of IRAK2 bound to the activated IRAK4:MyD8
 R-HSA-937075	Reaction	Phosphorylated TAK1 leaves activated TLR receptor complex	77	0	2	own		full		1	2		0	R-HSA-937072			
 R-HSA-937079	Reaction	MyD88 oligomerization within the complex of activated TLR:MAL:MyD88	93	0	3	own		full		2	1		0	R-HSA-166058			
 R-HSA-937337	Reaction	TAX1BP1:A20 inhibit TBK1/IKKi K63-polyubiquitination	12	0	1	own		full		2	1		0	R-HSA-936440			
-R-HSA-937343	Reaction	NLRC5 interacts with DDX58/IFIH1	33	0	1	own		loss	entity without id	2	1		0	R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
+R-HSA-937343	Reaction	NLRC5 interacts with DDX58/IFIH1	34	0	1	own		full		2	1		0	R-HSA-936440		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
 R-HSA-939265	Reaction	Activation of Rap1 by membrane-associated GEFs	20	0	4	own		full		2	2	GO:0005085	0	R-HSA-354192 R-HSA-392517			
 R-HSA-9603905	BlackBoxEvent	Expression of NLRP3 gene	14	0	2	own		full		1	1		1	R-HSA-844456 R-HSA-9660826			
 R-HSA-9604480	Reaction	NFkB complex translocates from the cytosol to the nucleus	24	0	4	own		full		1	1		1	R-HSA-1810476 R-HSA-3134963		Unmethylated CpG DNA	
@@ -1526,10 +1526,10 @@ R-HSA-9699575	BlackBoxEvent	FOXO3-dependent CDKN1B gene expression	7	0	8	own		fu
 R-HSA-9699578	Reaction	Active FLT3 phosphorylates CDKN1B	17	0	3	own		full		2	2	GO:0004713	0	R-HSA-9607240			
 R-HSA-9699579	Reaction	AKT phosphorylates FOXO3 downstream of FLT3	15	2	6	own		full		2	2	GO:0004674	0	R-HSA-9607240			
 R-HSA-9699581	BlackBoxEvent	AKT-phosphorylated FOXO3 translocates to cytosol	8	0	4	own		full		1	1		0	R-HSA-9607240			
-R-HSA-9705137	Reaction	TBK1 or IKBKE forms homodimers	46	0	3	own		loss	entity without id	2	1		0	R-HSA-918233	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-9705145	Reaction	TBK1, IKBKE form homodimers	51	0	3	own		loss	entity without id	2	1		0	R-HSA-933541	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-9705320	Reaction	TBK1, IKBKE are autophosphorylated at Ser172	58	0	3	own		loss	entity without id	2	2	GO:0004674	1	R-HSA-918233 R-HSA-9705671	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-9705323	Reaction	Phosphorylation of TBK1/IKBKE	56	0	3	own		loss	entity without id	1	1	GO:0004674	0	R-HSA-933541	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
+R-HSA-9705137	Reaction	TBK1 or IKBKE forms homodimers	47	0	3	own		full		2	1		0	R-HSA-918233		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-9705145	Reaction	TBK1, IKBKE form homodimers	52	0	3	own		full		2	1		0	R-HSA-933541		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-9705320	Reaction	TBK1, IKBKE are autophosphorylated at Ser172	59	0	3	own		full		2	2	GO:0004674	1	R-HSA-918233 R-HSA-9705671		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-9705323	Reaction	Phosphorylation of TBK1/IKBKE	57	0	3	own		full		1	1	GO:0004674	0	R-HSA-933541		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
 R-HSA-9705458	BlackBoxEvent	p-Y-STAT1,3,5 dimer enhances expression of SOCS3	20	0	6	inferred (Mus musculus)	R-MMU-9705464	full		1	1		1	R-HSA-9705462			
 R-HSA-9705461	Reaction	p-Y-STAT1,3,5 dimer binds SOCS1 gene	19	0	3	inferred (Mus musculus)	R-MMU-9705472	full		2	1		0	R-HSA-9705462			
 R-HSA-9705465	Reaction	p-Y-STAT1,3,5 dimer binds SOCS3 gene	19	0	4	inferred (Mus musculus)	R-MMU-9705459	full		2	1		0	R-HSA-9705462			
@@ -1609,45 +1609,45 @@ R-HSA-975185	Reaction	IRAK2 induces TRAF6 oligomerization initiated from endosom
 R-HSA-975188	Reaction	TRAF6 interacts with IRF7 upon TLR7/8 or 9 activation	55	0	3	own		full		2	1		0	R-HSA-975110		HIV1 GU-rich ssRNA; Influenza GU-rich ssRNA; SARS-CoV-1 GU-rich ssRNA; SARS-CoV-2 GU-rich ssRNA; Unmethylated CpG DNA	
 R-HSA-9757951	BlackBoxEvent	CASP8 cleaves N4BP1 at D424, D490	17	0	1	own		full		1	1	GO:0008234	0	R-HSA-9758274			
 R-HSA-9757954	Reaction	N4BP1 binds IKBKG	14	0	1	own		full		2	1		1	R-HSA-9758274			
-R-HSA-975852	Reaction	IRAK1/or IRAK2 binds to the activated IRAK4 :oligo MyD88:activated TLR5 or 10 complex	33	0	3	own		loss	entity without id	2	1		0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
-R-HSA-975853	Reaction	Multiple IRAK1 autophosphorylation within the complex p-IRAK4:oligo MyD88:activated TLR	36	0	1	own		loss	entity without id	2	2	GO:0004674	0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
-R-HSA-975857	Reaction	TRAF6 binds to hp- IRAK1 or p-IRAK2	34	0	4	own		loss	entity without id	2	1		0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
+R-HSA-975852	Reaction	IRAK1/or IRAK2 binds to the activated IRAK4 :oligo MyD88:activated TLR5 or 10 complex	34	0	3	own		full		2	1		0	R-HSA-975871		Ligand recognized by TLR10	
+R-HSA-975853	Reaction	Multiple IRAK1 autophosphorylation within the complex p-IRAK4:oligo MyD88:activated TLR	37	0	1	own		full		2	2	GO:0004674	0	R-HSA-975871		Ligand recognized by TLR10	
+R-HSA-975857	Reaction	TRAF6 binds to hp- IRAK1 or p-IRAK2	35	0	4	own		full		2	1		0	R-HSA-975871		Ligand recognized by TLR10	
 R-HSA-9758604	BlackBoxEvent	Ubiquitination of IKBKG by TRAF6	151	0	2	own		full		3	2	GO:0004842	1	R-HSA-445989			
-R-HSA-975861	Reaction	Phosphorylation of IRAK2 bound to the activated IRAK4:MyD88 oligomerl:activated TLR5 or 10 complex	36	0	1	own		loss	entity without id	2	2	GO:0004674	0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
-R-HSA-975865	Reaction	IRAK4 autophosphorylation within the complex activated TLR:MyD88	33	0	2	own		loss	entity without id	2	2	GO:0004674	0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
-R-HSA-975866	Reaction	MyD88 forms a complex with the activated TLR receptor	23	0	2	own		loss	entity without id	2	1		0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
-R-HSA-975873	Reaction	IRAK4 binds to MyD88 bound to the activated TLR5 or 10 receptor	26	0	2	own		loss	entity without id	2	1		0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
-R-HSA-975874	Reaction	Second phosphorylation of IRAK1 by IRAK4 bound to MyD88:activated TLR complex	36	0	1	own		loss	entity without id	2	2	GO:0004674	0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
-R-HSA-975878	Reaction	First phosphorylation of IRAK1 by IRAK4 bound to MyD88:activated TLR	36	0	2	own		loss	entity without id	2	2	GO:0004674	0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
-R-HSA-975879	Reaction	Dissociation of hp-IRAK1:TRAF6 or IRAK2:TRAF6-oligomer from the activated TLR5 or 10:oligo-Myd88:p-IRAK4 complex	39	0	2	own		loss	entity without id	1	2		0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
-R-HSA-975880	Reaction	MyD88 oligomerization within the complex of activated TLR:MyD88	27	0	2	own		loss	entity without id	2	1		0	R-HSA-975871	PhysicalEntity:Ligand recognized by TLR10		
+R-HSA-975861	Reaction	Phosphorylation of IRAK2 bound to the activated IRAK4:MyD88 oligomerl:activated TLR5 or 10 complex	37	0	1	own		full		2	2	GO:0004674	0	R-HSA-975871		Ligand recognized by TLR10	
+R-HSA-975865	Reaction	IRAK4 autophosphorylation within the complex activated TLR:MyD88	34	0	2	own		full		2	2	GO:0004674	0	R-HSA-975871		Ligand recognized by TLR10	
+R-HSA-975866	Reaction	MyD88 forms a complex with the activated TLR receptor	24	0	2	own		full		2	1		0	R-HSA-975871		Ligand recognized by TLR10	
+R-HSA-975873	Reaction	IRAK4 binds to MyD88 bound to the activated TLR5 or 10 receptor	27	0	2	own		full		2	1		0	R-HSA-975871		Ligand recognized by TLR10	
+R-HSA-975874	Reaction	Second phosphorylation of IRAK1 by IRAK4 bound to MyD88:activated TLR complex	37	0	1	own		full		2	2	GO:0004674	0	R-HSA-975871		Ligand recognized by TLR10	
+R-HSA-975878	Reaction	First phosphorylation of IRAK1 by IRAK4 bound to MyD88:activated TLR	37	0	2	own		full		2	2	GO:0004674	0	R-HSA-975871		Ligand recognized by TLR10	
+R-HSA-975879	Reaction	Dissociation of hp-IRAK1:TRAF6 or IRAK2:TRAF6-oligomer from the activated TLR5 or 10:oligo-Myd88:p-IRAK4 complex	40	0	2	own		full		1	2		0	R-HSA-975871		Ligand recognized by TLR10	
+R-HSA-975880	Reaction	MyD88 oligomerization within the complex of activated TLR:MyD88	28	0	2	own		full		2	1		0	R-HSA-975871		Ligand recognized by TLR10	
 R-HSA-9761344	Reaction	USP18 binds IKBKG within IKK complex	10	0	1	own		full		2	1		0	R-HSA-9758274			
 R-HSA-976743	Reaction	Factor I inactivates plasma Factor H-bound C3b	29	0	1	own		full		1	4	GO:0004252	0	R-HSA-977606			
 R-HSA-976768	Reaction	Factor H binds to C3b	13	0	2	own		full		2	1		0	R-HSA-977606			
 R-HSA-976801	Reaction	Complement factor I complex formation	10	0	2	own		full		2	1		0	R-HSA-977606			
 R-HSA-976810	Reaction	Complement factor I binds to extracellular Factor H:C3b	19	0	1	own		full		2	1		0	R-HSA-977606			
 R-HSA-976991	Reaction	Prolactin receptor ligands bind the prolactin receptor	41	0	1	own		full		2	1		1	R-HSA-1170546			
-R-HSA-977359	Reaction	Complement factor I binds to membrane-associated Factor H:C3b	25	1	1	own		loss	entity without id	2	1		0	R-HSA-977606	PhysicalEntity:Cell surface		
-R-HSA-977363	Reaction	Factor H binds to C3bBb	27	1	2	own		loss	entity without id	2	1		1	R-HSA-977606	PhysicalEntity:Cell surface		
-R-HSA-977371	Reaction	Factor I inactivates Factor H-boundC3b	40	1	2	own		loss	entity without id	1	2	GO:0004252	0	R-HSA-977606	PhysicalEntity:Cell surface		
-R-HSA-977375	Reaction	CR1 binds C3bBb/C4bC2a	43	0	1	own		loss	entity without id	2	1		0	R-HSA-977606	PhysicalEntity:Cell surface		
+R-HSA-977359	Reaction	Complement factor I binds to membrane-associated Factor H:C3b	26	1	1	own		full		2	1		0	R-HSA-977606		Cell surface	
+R-HSA-977363	Reaction	Factor H binds to C3bBb	28	1	2	own		full		2	1		1	R-HSA-977606		Cell surface	
+R-HSA-977371	Reaction	Factor I inactivates Factor H-boundC3b	41	1	2	own		full		1	2	GO:0004252	0	R-HSA-977606		Cell surface	
+R-HSA-977375	Reaction	CR1 binds C3bBb/C4bC2a	44	0	1	own		full		2	1		0	R-HSA-977606		Cell surface	
 R-HSA-9773803	Reaction	Active IKBKB phosphorylates NF-kappa-B inhibitor	29	0	3	own		full		2	3	GO:0004674	1	R-HSA-445989			
-R-HSA-977602	Reaction	Complement factor I binds to MCP, CR1:C4b, C3b	49	0	2	own		loss	entity without id	2	1		0	R-HSA-977606	PhysicalEntity:Cell surface		
-R-HSA-977605	Reaction	Factor H displaces Bb	26	1	1	own		loss	entity without id	1	2		0	R-HSA-977606	PhysicalEntity:Cell surface		
-R-HSA-977615	Reaction	Factor I inactivates MCP/CR1-bound C4b/C3b	87	0	3	own		loss	entity without id	1	4	GO:0004252	0	R-HSA-977606	PhysicalEntity:Cell surface		
-R-HSA-977619	Reaction	CD55 (DAF) promotes C3bBb/C4bC2a dissociation	48	0	2	own		loss	entity without id	1	4		0	R-HSA-977606	PhysicalEntity:Cell surface		
+R-HSA-977602	Reaction	Complement factor I binds to MCP, CR1:C4b, C3b	50	0	2	own		full		2	1		0	R-HSA-977606		Cell surface	
+R-HSA-977605	Reaction	Factor H displaces Bb	27	1	1	own		full		1	2		0	R-HSA-977606		Cell surface	
+R-HSA-977615	Reaction	Factor I inactivates MCP/CR1-bound C4b/C3b	88	0	3	own		full		1	4	GO:0004252	0	R-HSA-977606		Cell surface	
+R-HSA-977619	Reaction	CD55 (DAF) promotes C3bBb/C4bC2a dissociation	49	0	2	own		full		1	4		0	R-HSA-977606		Cell surface	
 R-HSA-977626	Reaction	C4b-binding protein binds C4b	30	0	3	own		full		2	1		0	R-HSA-977606			
-R-HSA-977629	Reaction	Displacement of C2a/Bb by CR1	48	0	3	own		loss	entity without id	1	4		0	R-HSA-977606	PhysicalEntity:Cell surface		
-R-HSA-981535	Reaction	CD55 (DAF) binds C3bBb, C4bC2a	43	0	3	own		loss	entity without id	2	1		0	R-HSA-977606	PhysicalEntity:Cell surface		
-R-HSA-981539	Reaction	C3b binds to cell surface	13	0	1	own		loss	entity without id	2	1		0	R-HSA-173736	PhysicalEntity:Cell surface		
-R-HSA-981621	Reaction	C3 convertases spontaneously dissociate	62	0	2	own		loss	entity without id	1	7		0	R-HSA-977606	PhysicalEntity:Cell surface		
+R-HSA-977629	Reaction	Displacement of C2a/Bb by CR1	49	0	3	own		full		1	4		0	R-HSA-977606		Cell surface	
+R-HSA-981535	Reaction	CD55 (DAF) binds C3bBb, C4bC2a	44	0	3	own		full		2	1		0	R-HSA-977606		Cell surface	
+R-HSA-981539	Reaction	C3b binds to cell surface	14	0	1	own		full		2	1		0	R-HSA-173736		Cell surface	
+R-HSA-981621	Reaction	C3 convertases spontaneously dissociate	63	0	2	own		full		1	7		0	R-HSA-977606		Cell surface	
 R-HSA-981637	Reaction	Complement factor I inactivates C4BP-bound C4b	57	0	1	own		full		1	4		0	R-HSA-977606			
-R-HSA-981648	BlackBoxEvent	C4b binding protein binds C4bC2a	34	0	1	own		loss	entity without id	2	1		0	R-HSA-977606	PhysicalEntity:Cell surface		
+R-HSA-981648	BlackBoxEvent	C4b binding protein binds C4bC2a	35	0	1	own		full		2	1		0	R-HSA-977606		Cell surface	
 R-HSA-981658	Reaction	Complement factor I binds C4BP	35	0	2	own		full		2	1		0	R-HSA-977606			
 R-HSA-981665	Reaction	C4b binding protein binds Protein S	15	0	1	own		full		2	1		0	R-HSA-977606			
-R-HSA-981680	BlackBoxEvent	C4b binding protein displaces C2a	48	0	1	own		loss	entity without id	1	2		0	R-HSA-977606	PhysicalEntity:Cell surface		
-R-HSA-981713	Reaction	C4b binds to cell surface	33	0	2	own		loss	entity without id	2	1		0	R-HSA-166663	PhysicalEntity:Cell surface		
-R-HSA-981728	Reaction	Factor H binds to membrane-associated C3b	25	1	1	own		loss	entity without id	2	1		1	R-HSA-977606	PhysicalEntity:Cell surface		
+R-HSA-981680	BlackBoxEvent	C4b binding protein displaces C2a	49	0	1	own		full		1	2		0	R-HSA-977606		Cell surface	
+R-HSA-981713	Reaction	C4b binds to cell surface	34	0	2	own		full		2	1		0	R-HSA-166663		Cell surface	
+R-HSA-981728	Reaction	Factor H binds to membrane-associated C3b	26	1	1	own		full		2	1		1	R-HSA-977606		Cell surface	
 R-HSA-9817983	Reaction	CSF1 dimer,IL34 dimer:p-Y561-CSF1R dimer:SFK binds CBL	30	0	3	inferred (Mus musculus)	R-MMU-9817994	full		2	1		0	R-HSA-9680350			
 R-HSA-9818010	Reaction	CSF1 dimer,IL34 dimer:p-Y561-CSF1R dimer binds SRC family kinases FYN,HCK,SRC,YES1	28	0	3	inferred (Mus musculus)	R-MMU-9818009	full		2	1		0	R-HSA-9680350			
 R-HSA-9823904	BlackBoxEvent	TBK1 is ubiquitinated within TBK1:K63polyUb-TANK:K63polyUb-TRAF3:TRIF:activated TLR4	66	0	4	own		full		2	1		0	R-HSA-9824878			
@@ -1673,18 +1673,18 @@ R-HSA-9828209	Reaction	OPTN binds TBK1 within the activated TLR3 complex	34	0	2	
 R-HSA-9830706	Reaction	IKKε (IKBKE) is phosphorylated within the activated TLR3 complex	40	0	4	own		full		2	2		0	R-HSA-9013973		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-9830710	BlackBoxEvent	IKKε (IKBKE) is ubiquitinated within the activated TLR3 complex	65	0	2	own		full		2	1		0	R-HSA-9828211		FLUAV dsRNA Stranded; Rotavirus dsRNA; viral double-stranded RNA	
 R-HSA-983138	Reaction	Transport of MHC heterotrimer to ER exit site	31	0	4	own		full		1	2		0	R-HSA-983170			
-R-HSA-983140	Reaction	Transfer of Ub from E2 to substrate and release of E2	363	115	3	own		loss	entity without id	2	4	GO:0004842	0	R-HSA-983168	PhysicalEntity:antigenic substrate		
+R-HSA-983140	Reaction	Transfer of Ub from E2 to substrate and release of E2	364	115	3	own		full		2	4	GO:0004842	0	R-HSA-983168		antigenic substrate	
 R-HSA-983142	Reaction	Formation of peptide loading complex (PLC)	40	0	6	own		full		5	1		0	R-HSA-983170			
 R-HSA-983144	Reaction	Transport of Antigen peptide in to ER	17	0	4	own		full		3	3	GO:0015433	0	R-HSA-983170			
 R-HSA-983145	Reaction	Binding of newly synthesized MHC class I heavy chain (HC) with calnexin	26	1	6	own		full		2	1		0	R-HSA-983170			
 R-HSA-983146	Reaction	Interaction of beta-2-microglobulin (B2M) chain with  class I HC	34	1	3	own		full		2	2		0	R-HSA-983170			
-R-HSA-983147	Reaction	Release of E3 from polyubiquitinated substrate	283	83	3	own		loss	entity without id	1	2		0	R-HSA-983168	PhysicalEntity:K48polyUb-antigenic substrate		
+R-HSA-983147	Reaction	Release of E3 from polyubiquitinated substrate	284	83	3	own		full		1	2		0	R-HSA-983168		K48polyUb-antigenic substrate	
 R-HSA-983148	Reaction	Interaction of Erp57 with MHC class I HC	29	1	2	inferred (Mus musculus)	R-MMU-983160	full		2	1		0	R-HSA-983170			
-R-HSA-983150	BlackBoxEvent	Proteasomal cleavage of substrate	100	0	6	own		loss	entity without id	1	4	GO:0004175	0	R-HSA-983168	PhysicalEntity:K48polyUb-antigenic substrate		
+R-HSA-983150	BlackBoxEvent	Proteasomal cleavage of substrate	101	0	6	own		full		1	4	GO:0004175	0	R-HSA-983168		K48polyUb-antigenic substrate	
 R-HSA-983152	Reaction	Transfer of ubiquitin from E1 to E2	89	38	3	own		full		2	2	GO:0043130	0	R-HSA-983168			
 R-HSA-983153	Reaction	E1 mediated ubiquitin activation	51	6	3	own		full		4	4	GO:0004842	0	R-HSA-983168			
-R-HSA-983156	BlackBoxEvent	Polyubiquitination of substrate	365	115	4	own		loss	entity without id	3	4	GO:0004842	0	R-HSA-983168	PhysicalEntity:K48polyUb-antigenic substrate; PhysicalEntity:antigenic substrate		
-R-HSA-983157	Reaction	Interaction of E3 with substrate and E2-Ub complex	355	115	4	own		loss	entity without id	3	1		0	R-HSA-983168	PhysicalEntity:antigenic substrate		
+R-HSA-983156	BlackBoxEvent	Polyubiquitination of substrate	367	115	4	own		full		3	4	GO:0004842	0	R-HSA-983168		K48polyUb-antigenic substrate; antigenic substrate	
+R-HSA-983157	Reaction	Interaction of E3 with substrate and E2-Ub complex	356	115	4	own		full		3	1		0	R-HSA-983168		antigenic substrate	
 R-HSA-983158	BlackBoxEvent	Trimming of peptides in ER	9	0	3	own		full		1	2	GO:0004175	0	R-HSA-983170			
 R-HSA-983161	Reaction	Dissociation of the Antigenic peptide:MHC:B2M peptide loading complex	47	0	5	own		full		1	5		0	R-HSA-983170			
 R-HSA-983162	BlackBoxEvent	Trimming of N-ter extended precursor fragments by cytosolic aminopeptidases	13	0	5	own		full		1	2	GO:0004177	0	R-HSA-983168			
@@ -1751,8 +1751,8 @@ R-HSA-9860278	BlackBoxEvent	p-S446-IRF5 dimer translocates to the nucleus	10	0	1
 R-HSA-9860290	Reaction	TASL recruits IRF5	11	0	1	own		full		2	1		0	R-HSA-9860276			
 R-HSA-9860292	Reaction	Activated IKBKB phosphorylates IRF5	16	0	3	own		full		1	2	GO:0004674	0	R-HSA-9860276			
 R-HSA-9860295	Reaction	SLC15A4 binds TASL	13	0	3	own		full		2	1		0	R-HSA-9860276			
-R-HSA-990526	BlackBoxEvent	Recruitment of ITCH and K48 ubiquitination of MAVS	73	0	1	own		loss	entity without id	3	1	GO:0061630	0	R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
-R-HSA-990528	Reaction	Interaction of PCBP2 with MAVS	36	0	1	own		loss	entity without id	2	1		0	R-HSA-936440	PhysicalEntity:MV dsRNA intermediate form	5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RSV dsRNA; RV RNA	
+R-HSA-990526	BlackBoxEvent	Recruitment of ITCH and K48 ubiquitination of MAVS	74	0	1	own		full		3	1	GO:0061630	0	R-HSA-936440		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
+R-HSA-990528	Reaction	Interaction of PCBP2 with MAVS	37	0	1	own		full		2	1		0	R-HSA-936440		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA; RV RNA	
 R-HSA-9909046	Reaction	kallikrein:KNG1:(C1QBP,C1QBP:KRT1, PLAUR:KRT1):FXII -> FXIIa + kallikrein:KNG1:(C1QBP, C1QBP:KRT1, PLAUR:KRT1)	36	0	6	own		full		1	2	GO:0004252	0	R-HSA-9970672			
 R-HSA-9909048	Reaction	FXII:KLKB1:KNG1:(C1QBP,C1QBP:KRT1, PLAUR:KRT1) -> FXII:kallikrein:KNG1:(C1QBP, C1QBP:KRT1, PLAUR:KRT1)	39	0	6	own		full		1	1	GO:0004252	0	R-HSA-9970672			
 R-HSA-9909510	Reaction	FKBP5 binds CHUK:IKBKB:IKBKG	18	0	2	own		full		2	1		1	R-HSA-9909505			
@@ -1775,13 +1775,13 @@ R-HSA-9909646	Reaction	MLL1,MLL3 complex binding to CD274 gene chromatin	84	26	2
 R-HSA-9909652	Reaction	NFE2L2 binding to CD274 gene	14	2	3	own		full		2	1		0	R-HSA-9909649			
 R-HSA-9909654	Reaction	YAP1/TAZ binding to CD274 gene	16	0	3	own		full		3	1		0	R-HSA-9909649			
 R-HSA-9909657	Reaction	STAT1 dimer binding to CD274 gene	12	3	2	own		full		2	1		0	R-HSA-9909649			
-R-HSA-9912636	BlackBoxEvent	Proteasomal cleavage of intracellular substrate (PA28-alpha-beta-20S proteasome catalyst)	43	0	1	own		loss	entity without id	2	3	GO:0004175	0	R-HSA-9912633	PhysicalEntity:antigenic substrate		
-R-HSA-9912655	BlackBoxEvent	Proteasomal cleavage of intracellular substrate (immunoproteasome catalyst)	44	0	5	own		loss	entity without id	2	3	GO:0004175	0	R-HSA-9912633	PhysicalEntity:antigenic substrate		
+R-HSA-9912636	BlackBoxEvent	Proteasomal cleavage of intracellular substrate (PA28-alpha-beta-20S proteasome catalyst)	44	0	1	own		full		2	3	GO:0004175	0	R-HSA-9912633		antigenic substrate	
+R-HSA-9912655	BlackBoxEvent	Proteasomal cleavage of intracellular substrate (immunoproteasome catalyst)	45	0	5	own		full		2	3	GO:0004175	0	R-HSA-9912633		antigenic substrate	
 R-HSA-9912747	BlackBoxEvent	Proteasomal clevage of exogenous antigen (immunoproteasome catalyst)	44	0	2	own		full		2	3	GO:0004175	0	R-HSA-1236978			
-R-HSA-9912751	BlackBoxEvent	Proteasomal cleavage of partially digested antigen (immunoproteasome catalyst)	44	0	2	own		loss	entity without id	2	3	GO:0004175	0	R-HSA-1236974	PhysicalEntity:partially digested Ag		
+R-HSA-9912751	BlackBoxEvent	Proteasomal cleavage of partially digested antigen (immunoproteasome catalyst)	45	0	2	own		full		2	3	GO:0004175	0	R-HSA-1236974		partially digested Ag	
 R-HSA-9921802	Reaction	IFI6 binds BiP	20	0	1	own		full		2	1		0	R-HSA-9909505			
 R-HSA-9921830	Reaction	IFI6 binds RIG-I	23	0	2	own		full		2	1		0	R-HSA-9909505		5'-ppp poly-U/UC RNA variants; FLUAV dsRNA Stranded; RV RNA	
-R-HSA-9924831	Reaction	IFI27 binds MDA5	16	0	0	none		loss	entity without id	2	1		0	R-HSA-9909505	PhysicalEntity:MV dsRNA intermediate form	FLUAV dsRNA Stranded; RSV dsRNA	
+R-HSA-9924831	Reaction	IFI27 binds MDA5	17	0	0	none		full		2	1		0	R-HSA-9909505		FLUAV dsRNA Stranded; MV dsRNA intermediate form; RSV dsRNA	
 R-HSA-9924908	Reaction	CD274 mRNA binds miR-93 RISC	25	1	2	own		full		2	1		0	R-HSA-9909620			
 R-HSA-9924921	Reaction	CD274 mRNA binds miR-34 RISC	28	0	2	own		full		2	1		0	R-HSA-9909620			
 R-HSA-9924968	Reaction	CD274 mRNA binds miR-429 RISC	25	1	2	own		full		2	1		0	R-HSA-9909620			
