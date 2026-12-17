@@ -48,10 +48,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - **G3.21a-b** Join Alzheimer's 7 checklist drugs (Opus child, coordinator, started 2026-12-17 13:10 UTC).
 - **G3.24** Full-text fallback through NCBI's PMC BioC API (Opus child, coordinator, started 2026-12-17 12:40 UTC).
-- **01b-E17** Import program 01b's taxa and rescore, prove Attack2 (Opus child, coordinator, started 2026-12-17 11:55 UTC; the only Lean builder this hour).
 - **G3.21a (colorectal)** Sign and search colorectal cancer's skeleton links (Opus child, coordinator, started 2026-12-17 11:55 UTC).
 
 ## Ready
+
+- **C12 Build Attack2's heavy modules one at a time** (code, tiny; from 01b-E17, PR 238). `lake.sh` caps threads per
+  lean, not how many lean processes Lake runs: in 01b-E17's Attack2 build, Neurogenesis (peak 18.9 GB) ran beside
+  Rediscovery and Weights10a (5 to 7 GB), filled the 8 GB swap and left about 5 GB free on a 30 GB machine. Add a
+  mode to `scripts/dev/lake.sh` (or a `scripts/dev/attack2.sh`) that builds `Attack2`'s imports first, then each
+  `Attack2.*` module alone, so one big module never shares memory with another.
 
 - **G3.17n-a Type 2 diabetes: HNF1B is one paper short (PubMed floor)** (tiny; from G3.17n, PR 236). Europe PMC was
   down from this machine, so the 12-paper search used the PubMed fallback only and the yield is a floor: HNF1B found
@@ -131,10 +136,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   searched). Once Europe PMC is back, delete the `source: pubmed` cache records and rerun from cache (free). Three signs
   the literature refuted (sound refutes): CDH13 (loss is atherogenic, so it lowers plaque, not raises), FTO (4 papers)
   and SCARB1 (1); reread each `basis` and flip the decision row if the disease-level direction is settled.
-- **G1.13v-a Build Attack2 on the re-grounded closure** (tiny; from PR 206; 01b-E17 also rebuilds Attack2, so check its PR first: it may settle this). PR 206 changed `Ontology/IsA.lean`,
-  which Attack2 imports, and merged without an Attack2 build: three tries were killed out of memory (its largest module
-  needs about 21 GB; about 19 GB was free with other agents running). No Attack file names a changed term. Run
-  `scripts/dev/lake.sh build Attack2` alone, with no other agent building; fix any moved stress pin.
 - **G1.13w 3.2.1.1-1's hedges for Haiku** (tiny; from G1.13v). 3 of 3 Haiku draws (and 3 of 3 on the old wording)
   miss F4, F6, F7, F8 because the claims hedge them: "in most cases: chloroplast has part granum", "in some cases" for
   the lysosome's three inputs and free ribosomes, "in most cases" for algal and fungal walls. Opus calls the row whole.
@@ -144,12 +145,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   animal cell on CL:0000548 and somatic cell on CL:0002371, so the closure keeps them as retired, and the stress pins
   in `Stress/GradeTerms.lean`, `AnnotationErrors.lean` and `SchemaGaps.lean` count on that. Decide whether the
   textbook claims follow G1.13v's grounding (cell in Metazoa; local somatic cell) and which stress pins then move.
-- **01b-E17 Import program 01b's 39 missing taxa and rescore** (small; from 01b-r). **Work done, Attack2 unproven:** branch `t3/import-01b-taxa` (3041a2ae) has the import, the rescore (core 16 PASS, 11 FAIL, 42 SILENT, 16 INEXPRESSIBLE; was 18/8/43/16) and pins 13,701 / 19,646. IsA tests, Descent and Diseases build. Attack2 was OOM-killed 3 times on 2026-12-16 (one lean process at 10 to 16 GB while other agents ran). **Next step:** in a quiet slot (no other agent running), check out that branch, `scripts/dev/lake.sh build Attack2`, fix any moved pin, `uv run pytest -q`, merge main, open the PR. 39 of 68 case taxa are outside the
-  imported taxonomy (`outside_import` in `BioLean/Stress/Descent.lean`), notothenia among them. Importing them is a data
-  change to `scripts/ontology/import_isa.py`'s used curies; E17 predicts more FAIL from free narrowing (D08 already
-  moved). Rebuild `Attack2` and `Diseases` too, since a closure change moves stress pins.
-  **Next step:** add the 39 NCBITaxon ids, rerun the import, then `scripts/dev/lake.sh build BioLean.Stress.Descent`,
-  regenerate `data/stress/01b/lean_output.txt` and run `python3 -I scripts/stress/descent_sketch.py check`.
 
 - **G1.13x Releases and the ontologies we do not import** (decide; from G1.13s). The closure stays on the pinned
   releases. Open: move every ontology to new releases in one step (rerun the judges on rows whose read-back changes);
@@ -1204,6 +1199,15 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-17 pull request 238 (01b-E17 program 01b's case taxa imported and rescored, Attack2 proven, Opus 5.5): **today's
+  core on 01b's 85 rows: 16 PASS, 11 FAIL, 42 SILENT, 16 INEXPRESSIBLE (18, 8, 43, 16 before); program 01's 33 cases
+  (c) 5 R, 5 W, 23 S (3 R, 25 S before).** The 39 missing case taxa are in the is_a closure: 13,758 terms, 19,735
+  edges (13,591 and 19,568 on main; merged with G1.13v as the exact union, `IsA.lean` re-emitted, no refetch).
+  Transcription clade fractions 50/1743 and 128/2739 (166 known cellular leaves); every verdict held. `Attack2` built
+  alone (63 min; peak single lean 18.9 GB on Neurogenesis, 28.5 min; Lake ran 2 lean at once and filled the 8 GB swap,
+  about 5 GB left free), so it also settles G1.13v-a. Default build, pytest (517) and `descent_sketch.py check` pass;
+  `lean_output.txt` unchanged. `docs/programs/01b-descent-sketch.md` 5.9.
 
 - 2026-12-17 pull request 240 (G3.21a, the Alzheimer's half, Opus): **Alzheimer's skeleton signed and searched (PubMed
   fallback): symptoms 0 -> 1 of 43 (memory loss), steps 0 -> 1 of 31.** Genes stay 7 of 51 (G3.17d) and the 7 drugs
