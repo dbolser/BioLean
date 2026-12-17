@@ -74,6 +74,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (`https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/<PMCID>/unicode`) and PubTator3 serves
   annotated full text; add one as a second full-text source in the search cache (`source: pmc_bioc`), so a rerun no
   longer waits on one service. Check first whether the search script already has a source abstraction.
+- **G3.24-a A connection reset mid-read skips the retries and the fallback** (tiny; from G3.24's Carbon review, F1).
+  `urllib_fetch` catches `NET_ERRORS` (URLError, TimeoutError, HTTPException), but a TCP reset or TLS drop during
+  `r.read()` raises a bare `ConnectionError` or `ssl.SSLError`, which neither retries nor falls back to NCBI. Add both
+  to `NET_ERRORS` (`scripts/evidence/link_evidence.py`) with a test.
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
   their articles from PubMed for every PMID in our evidence. Done for PRs 228, 229 and 236 (no new pair; 3,991 PMIDs
   after G3.17n, G3.22-a). Next run: after G3.17d-b, b-a or e-a merges (`uv run python scripts/evidence/paper_versions.py`,

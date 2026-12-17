@@ -350,8 +350,8 @@ waited about 3 minutes and was read from its abstract. NCBI's BioC API (`pmcoa.c
 full-text source and not added: it serves the PMC open-access set that efetch already gives, and none of 8 sampled
 papers whose PMC copy has no body had a BioC copy. `--refetch-pubmed` (on `run`) asks Europe PMC again for each search
 whose cached answer came from the PubMed fallback; Europe PMC's answer replaces the record, and if it is still down
-the search falls back again. This replaces deleting `source: pubmed` records by hand (G3.17d-a). The new papers need
-new model calls, so such a rerun is not free.
+the PubMed record stands. A PMC copy with no body (PMC may not redistribute it) is not cached. This replaces
+deleting `source: pubmed` records by hand (G3.17d-a). The new papers need new model calls, so such a rerun is not free.
 
 ## G3.14 Parkinson's pathway in SIGNOR
 

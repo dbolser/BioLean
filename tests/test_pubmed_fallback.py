@@ -165,7 +165,7 @@ def test_a_search_timeout_falls_back_to_pubmed() -> None:
 def test_is_down() -> None:
     http = lambda code: urllib.error.HTTPError("u", code, "", None, None)  # type: ignore[arg-type]  # noqa: E731
     assert le.is_down(http(500)) and le.is_down(http(503)) and le.is_down(TimeoutError())
-    assert le.is_down(urllib.error.URLError("refused")) and not le.is_down(http(403)) and not le.is_down(ValueError())
+    assert le.is_down(http(429)) and le.is_down(urllib.error.URLError("refused")) and not le.is_down(http(403)) and not le.is_down(ValueError())
 
 
 def test_refetch_pubmed_asks_europe_pmc_again_and_replaces_the_record(tmp_path: pathlib.Path) -> None:
@@ -175,9 +175,23 @@ def test_refetch_pubmed_asks_europe_pmc_again_and_replaces_the_record(tmp_path: 
     assert le.EuropePMC(cache, up).search("x", 5) != []  # by default the PubMed answer stays
     assert le.EuropePMC(cache, up, refetch_pubmed=True).search("x", 5) == []
     assert len(up.calls) == 1 and le.EuropePMC(cache, up).search("x", 5) == []  # replaced: no source, no call
-    # While Europe PMC is still down, the search falls back once more; after that the PubMed record is read.
+    # While Europe PMC is still down, the PubMed record stands and PubMed is not asked again.
     le.EuropePMC(cache, down, le.PubMed(down, api_key="", limit=no_wait())).search("y", 5)
     n = len(down.calls)
     again = le.EuropePMC(cache, down, le.PubMed(down, api_key="", limit=no_wait()), refetch_pubmed=True)
     assert [h["pmid"] for h in again.search("y", 5)] == ["111", "222"] and again.down
-    assert [h["pmid"] for h in again.search("y", 5)] == ["111", "222"] and len(down.calls) == n + 3  # 1 EPMC + 2 NCBI
+    assert [h["pmid"] for h in again.search("y", 5)] == ["111", "222"] and len(down.calls) == n + 1  # Europe PMC only
+
+
+def test_a_pmc_copy_without_a_body_is_not_cached(tmp_path: pathlib.Path) -> None:
+    web, cache = Web(), le.Cache(tmp_path)
+    web_nobody = lambda u: "<pmc-articleset><article><front/></article></pmc-articleset>" if "db=pmc" in u else web(u)  # noqa: E731
+    epmc = le.EuropePMC(cache, web_nobody, le.PubMed(web_nobody, api_key="", limit=no_wait()))
+    assert epmc.full_text("PMC5") is None and cache.get("http", le._key(f"{le.EPMC}/PMC5/fullTextXML")) is None
+
+
+def test_a_persistent_429_falls_back_to_pubmed() -> None:
+    web = Web()
+    busy = lambda u: (_ for _ in ()).throw(urllib.error.HTTPError(u, 429, "", None, None)) if u.startswith(le.EPMC) else web(u)  # noqa: E731
+    epmc = le.EuropePMC(le.Cache(None), busy, le.PubMed(web, api_key="", limit=no_wait()))
+    assert [h["pmid"] for h in epmc.search("x", 5)] == ["111", "222"] and epmc.down

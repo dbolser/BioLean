@@ -251,9 +251,9 @@ def urllib_fetch(url: str, tries: int = 8, other_tries: int = 3, sleep: Callable
 
 def is_down(e: Exception) -> bool:
     """A failure that outlasted `urllib_fetch`'s retries and says the server cannot answer, not that the record is
-    missing: a server error (5xx), or no answer at all (a timeout, a refused or dropped connection; G3.24)."""
+    missing: a server error (5xx) or busy (429), or no answer at all (a timeout, a refused or dropped connection; G3.24)."""
     if isinstance(e, urllib.error.HTTPError):
-        return e.code >= 500
+        return e.code >= 500 or e.code in BUSY
     return isinstance(e, NET_ERRORS)
 
 
@@ -406,7 +406,7 @@ class EuropePMC:
             if not is_down(e):
                 raise
             self._went_down(e)
-            return self._from_pubmed(url, query, n)
+            return self.search(query, n, sort)  # now down: a PubMed answer cached earlier stands, else PubMed is asked
         return json.loads(body)["resultList"]["result"] if body else []
 
     def _from_pubmed(self, url: str, query: str, n: int) -> list[dict[str, Any]]:
@@ -447,6 +447,9 @@ class EuropePMC:
         except NET_ERRORS as e:
             self.failed.add(pmcid)
             print(f"PMC: no full text for {pmcid} ({e}); using the abstract", file=sys.stderr)
+            return None
+        if not body or "<body" not in body:  # PMC may not redistribute it: not cached, so a later run asks again
+            self.failed.add(pmcid)
             return None
         self.cache.put("http", _key(url), {"url": url, "body": body, "source": "pmc"})
         return body
