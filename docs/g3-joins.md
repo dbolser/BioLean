@@ -5855,3 +5855,84 @@ No person has checked the marks.
         --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/coronary_artery_disease_join_links.json \
         BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean BioLean/Lib/Diseases/CoronaryArteryDisease/Joins.lean
+
+## G3.20: does the ChEMBL target route pick the step a person picked?
+
+**Step out before more hand joins (rule 4).** Each disease's treatments are joined to a step by a person reading the
+drug's mechanism. G3.12 already imports ChEMBL's mechanism of action (target and action) and joins a human target
+protein to the steps whose GO process it works in (`chembl_target_steps.tsv`); G3.17 places checklist genes the same
+way (`gene_steps.tsv`). G3.20 asks whether that route could replace the hand pick, leaving the evidence search only to
+confirm. **It cannot: 2 of the 10 sampled treatments agree, against the bar of 8.**
+
+**The test.** `scripts/diseases/treatment_step_check.py` reads every treatment link in the join link files, takes the
+step the person chose, and compares it with the route's first pick: the step reached by `part` before `regulates`,
+curated annotation before IEA-only, then the narrowest step process (G3.12's proposed first guess). It writes one row
+per link to `data/diseases/joins/treatment_step_check.tsv`.
+
+**The sample of 10** (the two drugs the board named, the three kinds of cystic fibrosis drug, two malaria drugs with
+different targets, and one each from three other diseases):
+
+| disease | drug | ChEMBL target, action | hand step | route's first pick (all steps reached) | result |
+|---|---|---|---|---|---|
+| Cystinosis | cysteamine | cystine (a small molecule), reducing agent | 2 | none | fails: the target is not a protein |
+| Rett syndrome | trofinetide | none ("Unknown") | 6 | none | fails: no mechanism in ChEMBL |
+| Cystic fibrosis | ivacaftor | CFTR, positive modulator | 1 | 1 (1, 4, 16, 25) | **agrees** |
+| Cystic fibrosis | tobramycin | bacterial ribosome (*Pseudomonas*), inhibitor | 8 | none | fails: the target is in a bacterium |
+| Cystic fibrosis | dornase alfa | DNA, hydrolytic enzyme | 6 | none | fails: the target is not a protein |
+| Malaria | chloroquine | ferriprotoporphyrin IX (*Plasmodium*), inhibitor | 3 | none | fails: the target is in the parasite |
+| Malaria | atovaquone | cytochrome b (*Plasmodium*), inhibitor | 3 | none | fails: the target is in the parasite |
+| Atypical HUS | eculizumab | C5, inhibitor | 5 | 2 (2, 4) | fails: another step |
+| Fabry disease | migalastat | GLA, stabiliser | 1 | 1 (1, 2) | **agrees** |
+| Parkinson's | levodopa | DRD3, agonist | 2 | 26 (2, 21, 26) | fails: the hand step is reached but is not the first pick |
+
+Counting a hit whenever the hand step is anywhere among the steps reached gives 3 of 10. The malaria and Rett links
+are read from their open pull requests (225 and 222); the other seven diseases are on main.
+
+**All hand-joined treatments, to check the sample is fair.** 194 links in 15 diseases on main; 213 with malaria (18)
+and Rett (1):
+
+| result | meaning | on main (194) | with malaria and Rett (213) |
+|---|---|---:|---:|
+| `agree` | the first pick is the hand step | 36 | 36 |
+| `in_set` | the hand step is reached, but is not the first pick | 21 | 21 |
+| `other_step` | steps are reached, none of them the hand step | 39 | 39 |
+| `no_go_route` | a human protein target, and no GO or Reactome line puts it in a step's process | 55 | 57 |
+| `pathogen_target` | every target is in a parasite or bacterium | 5 | 16 |
+| `non_protein_target` | the target is a substrate, DNA or a gene | 12 | 12 |
+| `no_mechanism` | ChEMBL has no mechanism with a target | 7 | 13 |
+| `hand_not_a_step` | the hand link is on a symptom (19 rheumatoid arthritis drugs), nothing to compare | 19 | 19 |
+
+Of the 175 links on main that name a step, the first pick agrees for 36 (20.6 percent), and the hand step is somewhere
+among the steps reached for 57 (32.6 percent). Even those 36 overstate the route: 15 are factor VIII and similar products for
+hemophilia A (one drug class, one step), and 13 are asthma drugs whose hand picks were made from the
+same ChEMBL mechanisms (G3.8c), so they are not an independent check.
+
+**Why it fails, in order of size.**
+
+1. **GO does not put the target in the step (57 drugs, plus 39 on another step).** The step is a disease event and
+   the target is where the drug binds; GO annotates the protein's own process. Rasagiline's target MAO-B is annotated to
+   dopamine catabolism, which is not under the dopamine transmission step. Eculizumab's C5 is annotated to complement
+   activation (steps 2 and 4), and the person chose the membrane attack complex step that C5 cleavage leads to.
+   Metformin's targets are respiratory chain subunits, and the person chose hepatic glucose output.
+2. **A target reaches several steps and nothing ranks them (21 drugs).** A drug with a route reaches a median of 4
+   steps. The narrowest process is right for 36 and wrong for 21 where the hand step was available.
+3. **The target is not a human protein (28 drugs).** Antimalarials and antibiotics act on the pathogen; enzyme
+   replacement drugs are listed with their substrate as the target (agalsidase: globotriaosylceramide); cysteamine
+   acts on cystine. No GO line for a human protein can place these.
+4. **ChEMBL has no mechanism (13 drugs)**: trofinetide, the artemisinins, primaquine, mannitol, acetylcysteine.
+5. **The action gives the sign on the target, not on the step.** Ivacaftor is a positive modulator of CFTR and the hand
+   link says it lowers "CFTR Dysfunction"; turning one into the other needs the step read as a loss or a gain, which is
+   the same hand reading `gene_link_steps.tsv` already records for genes.
+
+**Where the route does work.** When the target is the disease's own GO-placed checklist gene (31 drugs: CFTR
+modulators, migalastat, factor VIII products, anti-IL-5 and anti-IL-4R antibodies, sulfonylureas), the hand step is among
+the gene's placed steps for 24. That is the case a person also finds easiest, so it saves little.
+
+**Decision.** Do not build the route as a replacement for the hand pick. The step pick is a minute of reading per drug
+class; the cost of a treatment join is the quote search, which this route does not shorten. `treatment_step_check.tsv`
+stays as a hint for the next disease: read its `route_steps` column before choosing a step, and expect it to be empty or
+on another step for four drugs in five.
+
+Rerun (after `chembl_mechanisms.py`, `target_steps.py` and `gene_steps.py`):
+
+    uv run python scripts/diseases/treatment_step_check.py

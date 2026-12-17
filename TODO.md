@@ -54,11 +54,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `t3/rett-gene-treatment-joins`, 2026-12-17. Agent finished; PR 222 open, waiting on its Lean build, then merge.
 - **G3.12r-a malaria** (ABO and 18 treatments as join links, search, quotes): Opus 5.5, branch
   `t3/add-malaria-gene-treatments`, 2026-12-17. Agent finished; PR 225 open, waiting on its Lean build, then merge.
-- **G3.20 Treatment-to-step links from ChEMBL mechanisms instead of hand search** (sample of 10 hand-joined
-  treatments against target + action + GO placement): Fable 5.2, branch `t3/chembl-treatment-step-links`, 2026-12-17.
 
 ## Ready
 
+- **G3.20a Replacement products take the deficient gene's step** (small, low priority; from G3.20). The one class where
+  a rule matched every hand pick: a drug that supplies the disease gene's own product (enzyme replacement, clotting
+  factor, gene therapy; ChEMBL action EXOGENOUS PROTEIN, HYDROLYTIC ENZYME or EXOGENOUS GENE) sits on the gene's
+  deficiency step (Fabry 3, Gaucher 3, alpha-mannosidosis 1, adrenoleukodystrophy 1, hemophilia A factor VIII 12). ChEMBL
+  lists the substrate as the target, so the drug-to-gene link must come from ChEMBL's biotherapeutic component
+  (UniProt). Worth doing only when the next batch of small diseases has such drugs; check
+  `data/diseases/small_treatments.tsv` first. Bypassing agents (eptacog, emicizumab) are not this class.
 - **G3.12r-a Search the cystic fibrosis and malaria genes and treatments** (bulk; from G3.19-a, this run). The symptom
   and step searches joined the skeleton links; the gene (CFTR, ABO) and treatments (CF 11, malaria 18) are not in the
   skeleton, so they need join links by `JoinEntities.lean` / `JoinStatements.lean`, as G3.12w plans for PKU/CTX and
@@ -1150,6 +1155,13 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-17 (G3.20, Fable 5.2): **the ChEMBL target route does not pick the hand step: 2 of 10 sampled treatments
+  agree (bar 8), 36 of 175 over every hand-joined treatment that names a step. Not built.** Sample: ivacaftor and
+  migalastat agree; cysteamine, dornase alfa (target not a protein), trofinetide (no mechanism), tobramycin, chloroquine,
+  atovaquone (pathogen target), eculizumab (another step), levodopa (hand step reached, not first pick) do not. Main
+  cause: GO annotates the target's own process, not the disease event (96 drugs); a target reaches a median of 4 steps
+  (21); 28 targets are not human proteins; 13 have no mechanism. New `scripts/diseases/treatment_step_check.py` writes
+  `data/diseases/joins/treatment_step_check.tsv` (a hint column, not a picker). `docs/g3-joins.md`, "G3.20".
 - 2026-12-17 pull request 223 (G3.12r-a, the cystic fibrosis half, Opus 5.5): **cystic fibrosis lowest share 0 to 23.8
   percent, now set by symptoms (5 of 21).** CFTR joins step 16 (pancreatic ductal bicarbonate, curated GO; 4 papers),
   gene 1 of 1; treatments 0 to 10 of 11 (modulators on step 1, mucolytics on 6, mannitol on 3, antibiotics on 8).
