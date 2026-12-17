@@ -47,6 +47,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - **G3.17d-a** Alzheimer's gene search on full text (Opus child, started 2026-12-17 09:50 UTC; Europe PMC timed out from here at 10:50, so it may stall).
+- **G3.21, G3.22-a** Register CAD, Alzheimer's, colorectal in `lean_models.json`; rerun `paper_versions.py` (Opus 5.5 child, branch t3/g3-21-register-disease-models, 2026-12-17).
 
 ## Ready
 
