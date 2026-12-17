@@ -363,6 +363,8 @@ def test_cell_quote_links_are_current():
     subprocess.run([sys.executable, str(QUOTES), 'lineage', '--check'], check=True, capture_output=True)
     subprocess.run([sys.executable, str(QUOTES), 'marker-candidates', '--check'], check=True, capture_output=True)
     subprocess.run([sys.executable, str(QUOTES), 'candidate-lineage', '--check'], check=True, capture_output=True)
+    subprocess.run([sys.executable, str(QUOTES), 'candidates', '--check'], check=True, capture_output=True)
+    subprocess.run([sys.executable, str(QUOTES), 'gates', '--check'], check=True, capture_output=True)
     sys.path.insert(0, str(QUOTES.parent))
     import cell_quotes as cq
     for block in cq.REVIEW_BLOCKS:
@@ -475,3 +477,18 @@ def test_g2_18b_reviews_round_skips_the_cycling_cells():
     cells = {k['cell'] for k in json.loads(path.read_text(encoding='utf-8'))['links']}
     assert cells and not cells & cq.REVIEW_SKIP['G2.18b batch 2']
     assert cq.REVIEW_SKIP['G2.18b batch 2'] <= set(cq.block_cells(cq.ic.MARKER_CANDIDATES, 'G2.18b batch 2'))
+
+
+def test_gate_links_pair_each_sample_cell_with_its_candidate_function():
+    """G2.18g: every cell of the sample block has an is_a and a marker statement in the gate links and a function
+    statement in the candidate links; no two kin cells of the block share a candidate GO process (D9)."""
+    sys.path.insert(0, str(QUOTES.parent))
+    import cell_quotes as cq
+    cells = cq.block_cells(cq.CANDIDATES, cq.GATE_BLOCK)
+    gates = json.loads(cq.GATE_LINKS.read_text())['links']
+    fns = {k['cell'] for k in json.loads(cq.CANDIDATE_LINKS.read_text())['links']}
+    assert len(cells) == 10 and {(k['cell'], k['effect']) for k in gates} == {(c, e) for c in cells for e in ('is_a', 'marker')}
+    assert set(cells) <= fns
+    rows = {(r['cell'], r['go_id']) for r in cq.candidate_rows() if r['cell'] in cells}
+    parents = {(k['cell'], o['curie']) for k in gates if k['effect'] == 'is_a' for o in k['objects'].values()}
+    assert not [(c, p, g) for c, p in parents for cc, g in rows if cc == c and (p, g) in rows]

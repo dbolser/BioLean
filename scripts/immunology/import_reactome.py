@@ -26,6 +26,8 @@ inferred from another species' reaction takes that reaction's papers, marked wit
 is stated with its paper as a `hypothesis` (weight 0), as the probe proposed.
 A drug with only a Guide to Pharmacology ligand id is that id, and a bare entity (Reactome's OtherEntity, "Antigen")
 is stated `is_a` the ChEBI class Reactome links it to, labels pinned in data/immunology/chebi_labels.tsv (G2.8c).
+Where that link is vetoed or wrong, the class is chosen by hand in data/immunology/reactome_bare_classes.tsv, with
+the reason (G2.8h): a cell surface is GO's cell surface, so a component, and "MV dsRNA intermediate form" is dsRNA.
 A polymer (K63 polyubiquitin, "BCL10 oligomer"), which BioPAX writes as a bare entity, `has_part` its repeated unit,
 taken from the content service and pinned in data/immunology/reactome_polymers.json with any unit (and its parts) that
 BioPAX lacks; those are grafted into the BioPAX graph, so the rest of the import treats them like any entity (G2.8b).
@@ -84,6 +86,10 @@ DRUG = {'Guide to Pharmacology - Ligands': 'IUPHAR.LIGAND'}
 # anywhere; Reactome links it to a ChEBI class, which the import states as `is_a`. Not taken: "molecular entity", which
 # says nothing (and is wrong for "Cell surface"), and a class whose nucleic acid clashes with the entity's name.
 CHEBI_VETO = {'CHEBI:23367'}
+# G2.8h: the class of a bare entity chosen by hand where Reactome's link is vetoed or wrong, with the reason: a cell
+# surface is GO's cell surface (a component, not a molecule), "MV dsRNA intermediate form" is double-stranded RNA (Reactome
+# links it to DNA). An empty class keeps the entity lost. It replaces every ChEBI class Reactome links that entity to.
+BARE_CLASSES = DATA / 'reactome_bare_classes.tsv'
 CHEBI_LABELS = DATA / 'chebi_labels.tsv'
 POLYMER_PIN = DATA / 'reactome_polymers.json'
 # G2.8b: the BioPAX class of a content service entity grafted into the graph; a set takes its members' class.
@@ -523,6 +529,7 @@ class Model:
         """A polymer is a component, like a complex, unless all its units are chemicals (2'-5' oligoadenylate)."""
         bp = self.bp
         if k in bp.units: return 'chemical' if all(self.kind(u) == 'chemical' for u in bp.units[k]) else 'component'
+        if any(c.startswith('GO:') for c in chebi_class(bp, k, self.chebi)): return 'component'   # G2.8h: a cell surface
         return SET_KIND[bp.cls(k)] if bp.members(k) else KIND[bp.cls(k)]
 
     def loc(self, k):
@@ -584,15 +591,30 @@ class Model:
             claims.append(f'fragmentOf {me} ⟨{lean_str(acc)}, {lean_str(sym)}⟩')
         else:
             for c in chebi_class(bp, k, self.chebi):
-                self.classes[c] = self.chebi[c]
-                claims.append(f'isClass {me} {lean_name(c)}')
+                if c.startswith('GO:'):   # G2.8h: a cell surface is a component
+                    self.compartments[c] = self.chebi[c]
+                    claims.append(f'isClassX {me} {lean_name(c)}')
+                else:
+                    self.classes[c] = self.chebi[c]
+                    claims.append(f'isClass {me} {lean_name(c)}')
 
 
 # --- one reaction ------------------------------------------------------------------------------------------------
 
+@functools.cache
+def bare_classes():
+    """{Reactome stable id: (class curie or '', label)} chosen by hand (G2.8h)."""
+    with open(BARE_CLASSES, newline='', encoding='utf-8') as f:
+        return {r['stid']: (r['class'], r['label']) for r in csv.DictReader(f, delimiter='\t')}
+
+
 def chebi_class(bp, k, labels):
-    """The ChEBI classes bare entity k is stated to be (G2.8c), after the veto: not "molecular entity", and not a DNA
-    class for an entity named as RNA or the reverse (Reactome links "MV dsRNA intermediate form" to DNA)."""
+    """The classes bare entity k is stated to be: the hand-chosen one if there is one (G2.8h), else Reactome's ChEBI
+    classes (G2.8c) after the veto: not "molecular entity", and not a DNA class for an entity named as RNA or the
+    reverse."""
+    if bp.bare(k) and bp.stid(k) in bare_classes():
+        c = bare_classes()[bp.stid(k)][0]
+        return [c] if c else []
     name = bp.label(k)
     def clash(c):
         lab = labels.get(c, '')
@@ -847,6 +869,9 @@ def helpers_module():
              '/-- A bare entity Reactome knows only by name ("Antigen", "viral double-stranded RNA") is a member of the',
              'ChEBI class Reactome links it to (G2.8c). -/',
              'def isClass (x c : E .chemical) : Claim := .rel Rel.isA x c',
+             '/-- A bare entity that is a part of a cell ("Cell surface") is a member of the GO component class chosen',
+             'for it by hand (G2.8h), and is itself a component. -/',
+             'def isClassX (x c : E .component) : Claim := .rel Rel.isA x c',
              '/-- A polymer of chemicals (2\'-5\' oligoadenylate, peptidoglycan) has_part its repeated unit (G2.8b); a',
              'polymer of proteins or complexes is a component and uses `partP`, `partX`. -/',
              'def partCC (x u : E .chemical) : Claim := .rel Rel.hasPart x u',
@@ -1050,6 +1075,7 @@ def main():
     prots = {k for k in leaves if bp.cls(k) == 'Protein' and not bp.members(k) and uniprot(bp.reference(k))}
     lengths = uniprot_lengths({bp.reference(k)[0] for k in prots}, offline)
     chebi = chebi_labels({c for k in leaves for c in bp.chebi_classes(k)}, offline)
+    chebi.update({c: label for c, label in bare_classes().values() if c})   # G2.8h: labels of the hand-chosen classes
     model = Model(bp, terms, lengths, flags['sets'], chebi)
     blocks, stated = [], []
     for row in rows:

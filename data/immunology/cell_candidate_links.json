@@ -4906,6 +4906,231 @@
      "curie": "GO:0019882"
     }
    }
+  },
+  {
+   "id": "CL_0002444-function",
+   "kind": "cell",
+   "agent": "Ly49H-positive natural killer cell, mouse",
+   "effect": "function",
+   "targets": [
+    "defense response to virus",
+    "natural killer cell mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "A NK1.1-positive T cell that is Ly49H-positive. Also called: LyH49H-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002444",
+   "objects": {
+    "defense response to virus": {
+     "rel": "RO:0002215",
+     "curie": "GO:0051607"
+    },
+    "natural killer cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042267"
+    }
+   }
+  },
+  {
+   "id": "CL_0002440-function",
+   "kind": "cell",
+   "agent": "Ly49D-positive natural killer cell, mouse",
+   "effect": "function",
+   "targets": [
+    "natural killer cell mediated cytotoxicity",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A NK1.1-positive T cell that is Ly49D-positive. Also called: NK.49D+.Sp.",
+   "seed_pmids": [],
+   "cell": "CL:0002440",
+   "objects": {
+    "natural killer cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042267"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0002441-function",
+   "kind": "cell",
+   "agent": "CD94-positive natural killer cell, mouse",
+   "effect": "function",
+   "targets": [
+    "natural killer cell mediated cytotoxicity",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A NK1.1-positive T cell that is CD94-positive. Also called: NK.94+.Sp.",
+   "seed_pmids": [],
+   "cell": "CL:0002441",
+   "objects": {
+    "natural killer cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042267"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0002443-function",
+   "kind": "cell",
+   "agent": "Ly49CI-positive natural killer cell, mouse",
+   "effect": "function",
+   "targets": [
+    "natural killer cell mediated cytotoxicity",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A NK1.1-positive T cell that is Ly49Cl-positive. Also called: Ly49I-positive NK cell; NK.49Cl+.Sp.",
+   "seed_pmids": [],
+   "cell": "CL:0002443",
+   "objects": {
+    "natural killer cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042267"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0002457-function",
+   "kind": "cell",
+   "agent": "epidermal Langerhans cell",
+   "effect": "function",
+   "targets": [
+    "dendritic cell migration",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A Langerhans cell that is in the epidermis and is CD45-positive, MHCII-positive, and CD11b-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002457",
+   "objects": {
+    "dendritic cell migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0036336"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0002461-function",
+   "kind": "cell",
+   "agent": "CD103-positive dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation of exogenous peptide antigen via MHC class I",
+    "regulatory T cell differentiation"
+   ],
+   "need": 1,
+   "meaning": "A conventional dendritic cell that is CD103-positive. This cell type is usually found in non-lymphoid tissue.",
+   "seed_pmids": [],
+   "cell": "CL:0002461",
+   "objects": {
+    "antigen processing and presentation of exogenous peptide antigen via MHC class I": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042590"
+    },
+    "regulatory T cell differentiation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0045066"
+    }
+   }
+  },
+  {
+   "id": "CL_0002458-function",
+   "kind": "cell",
+   "agent": "langerin-positive dermal dendritic cell",
+   "effect": "function",
+   "targets": [
+    "dendritic cell migration",
+    "positive regulation of CD8-positive, alpha-beta T cell activation"
+   ],
+   "need": 1,
+   "meaning": "A dermal dendritic cell that is langerin-positive and CD103-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002458",
+   "objects": {
+    "dendritic cell migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0036336"
+    },
+    "positive regulation of CD8-positive, alpha-beta T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:2001187"
+    }
+   }
+  },
+  {
+   "id": "CL_0002470-function",
+   "kind": "cell",
+   "agent": "MHC-II-positive classical monocyte",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "Gr1-high monocyte that has a MHC-II receptor complex. Also called: Mo.6c+II.",
+   "seed_pmids": [],
+   "cell": "CL:0002470",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0002468-function",
+   "kind": "cell",
+   "agent": "Gr1-low myeloid suppressor cell",
+   "effect": "function",
+   "targets": [
+    "negative regulation of T cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "A myeloid suppressor cell that is Gr1-low and CD11c-positive. Also called: MDS.Gr1lo.",
+   "seed_pmids": [],
+   "cell": "CL:0002468",
+   "objects": {
+    "negative regulation of T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042130"
+    }
+   }
+  },
+  {
+   "id": "CL_0002507-function",
+   "kind": "cell",
+   "agent": "langerin-positive lymph node dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation of exogenous peptide antigen via MHC class I"
+   ],
+   "need": 1,
+   "meaning": "A dendritic cell originating in the dermis and isolated from skin draining lymph nodes that is langerin-positive, MHC-II-positive, and CD4-negative and CD8a-negative.",
+   "seed_pmids": [],
+   "cell": "CL:0002507",
+   "objects": {
+    "antigen processing and presentation of exogenous peptide antigen via MHC class I": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042590"
+    }
+   }
   }
  ]
 }

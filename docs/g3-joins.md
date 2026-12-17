@@ -67,6 +67,7 @@ exists, and that is the honest reading. Only the denominator changes.
 | GenCC/ClinGen | gene to disease, validity class | already the checklist; says nothing about steps |
 | DisMech | 69 step-to-step links; G3.11 found 3 of its 61 quotes sound | names of steps |
 | Open Targets | gene and drug to disease scores | no step |
+| Europe PMC gene-disease sentences, JensenLab DISEASES | text-mined sentences (Europe PMC) or paper lists (JensenLab) where a gene and a disease are named together | no step; found 1 of 337 kept gene quotes (G3.23) |
 
 None states gene to step or drug to step with a quote, so the quotes come from the evidence search
 (`scripts/evidence/link_evidence.py`, Sonnet searches and extracts, Haiku checks, prompt v2). Each
@@ -6307,3 +6308,68 @@ one link now count once; no share moves.
 
     uv run python scripts/evidence/paper_versions.py           # refresh from PubMed, list undecided title twins
     uv run python scripts/evidence/paper_versions.py --check   # no network
+
+## G3.23: text-mined gene-disease sentences as seeds for the gene searches (closed, not adopted)
+
+**Question (rule 4).** The gene searches query papers one gene at a time. Could a bulk pull of text-mined sentences
+that name a gene and the disease together hand each search its seed sentences? Bar set beforehand: adopt only if the
+import finds at least half of the quotes already judged sound by hand.
+
+**Answer (2026-12-17): no. Europe PMC's sentences find 0 of 35 kept quotes for the 10 sampled genes and 1 of 337 for
+all genes; JensenLab gives papers only, and finds the paper for 16 of 35 (132 of 337).**
+
+**Ground truth.** Every supporting quote kept in Lean on a gene statement: Parkinson's 106 quotes on 27 gene links
+(`BioLean/Stress/Parkinsons/JoinStatements.lean`), rheumatoid arthritis 231 quotes on 48 gene links (45 genes;
+`BioLean/Lib/Diseases/RheumatoidArthritis/JoinStatements.lean`); 337 quotes from 327 papers. The sample of 10 is
+the first 5 genes of each join links file: SNCA, GBA1, LRRK2, PINK1, PRKN and PTPN22, CTLA4, ETS1, BACH2, STAT4
+(35 quotes, 33 papers). All genes were also run, since it costs one call per 8 papers.
+
+**Europe PMC Annotations API** (`annotations_api/annotationsByRelationship?firstEntity=GENE&secondEntity=DISEASE`,
+type "Gene Disease Relationship", from Open Targets and DisGeNET; whole sentences with the PMID). Each kept
+quote's paper was asked for its gene-disease sentences (`annotationsByArticleIds`), which reads the same index as
+paging the whole pull. "Paper found" means the paper has a sentence tagged with the gene (HGNC symbol, alias,
+Ensembl, UniProt or NCBI id) and the disease. "Quote found" means such a sentence lies in the kept quote, or the
+quote in it.
+
+| | kept quotes | paper found | quote found |
+|---|---|---|---|
+| 10 sampled genes | 35 | 4 | **0** |
+| Parkinson's, all 27 genes | 106 | 16 | 1 (RAB29, PMID 29125462) |
+| rheumatoid arthritis, all 45 genes | 231 | 3 | 0 |
+| both | 337 | 19 | **1** |
+
+Why it fails:
+
+1. **The sentences stop at 2024.** Not one of the 250 kept quotes from a paper dated 2025 or later has any
+   gene-disease sentence in Europe PMC (the papers do carry plain gene and disease name tags). That is 74 percent
+   of the kept quotes; the searches favour recent open-access reviews.
+2. **It is the wrong sentence.** A join quote must name the gene and the *step* and say one changes the other.
+   Only 24 of the 337 kept quotes name the disease at all. Among the 87 quotes from papers up to 2024, 69 sit in a
+   paper with some gene-disease sentence, 48 with one naming the right gene, 19 with the right gene and disease,
+   and still only 1 sentence is the quote (10 if any disease counts). A typical mined sentence says the gene is
+   associated with the disease, which the link's meaning rules out.
+3. **The bulk pull is not bulk.** The endpoint gives at most 8 papers a page (20 answers HTTP 400) and matches the
+   words as written: "Parkinson disease" and "Parkinson's disease" return different papers, "PD" and ontology ids
+   return none.
+
+**JensenLab DISEASES** (files dated 2026-12-14). The flat download (`human_disease_textmining_filtered.tsv`) has
+gene, disease, two scores and a web link: no PMIDs and no sentences. It lists 20 of Parkinson's 28 checklist genes
+and 2 of rheumatoid arthritis's 49. PMIDs are in the mention files (`human_textmining_mentions.tsv`, 0.55 GB, by
+STRING protein id; `disease_textmining_mentions.tsv`, 4.2 GB, by Disease Ontology id). Intersecting a gene's papers
+with the disease's (DOID:14330, DOID:7148) gives papers that name both somewhere, with no sentence and no order:
+
+| | kept quotes | paper names gene and disease |
+|---|---|---|
+| 10 sampled genes | 35 | 16 (46 percent) |
+| Parkinson's | 106 | 66 |
+| rheumatoid arthritis | 231 | 66 |
+| both | 337 | 132 (39 percent) |
+
+Below the bar, and what it returns cannot seed a search: the median gene shares 876 papers with Parkinson's (112 to
+36,634 for SNCA) and 824 with rheumatoid arthritis (12 to 8,961 for CTLA4). Rheumatoid arthritis is the telling
+case: only 82 of its 231 kept quotes come from a paper that names rheumatoid arthritis anywhere, because the
+quotes are about what the gene does in T cells, B cells or cytokine signalling, in any disease or none.
+
+**Decision.** Not adopted, no importer written. Gene-disease co-mention is the checklist's relation (already
+imported from Open Targets), not the join's. The join is gene to step, and the per-gene search already asks for
+that. The measuring scripts were throwaway (not committed); the method above is enough to repeat them.

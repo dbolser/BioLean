@@ -31,15 +31,15 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 185 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 191 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 459 with a
-marker, 312 with a function, 284 with all three. The plan's G2 cells layer counts a cell when all
+marker, 317 with a function, 289 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
-375 of 576 cells have a definition citing a paper, 395 a paper on their lineage with the checked
+375 of 576 cells have a definition citing a paper, 397 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
 261 of 576 (`with_all_paper`); without mouse evidence, 209. -/
 
@@ -3368,7 +3368,7 @@ def cell_CL_0002440 : Cell := ⟨CL_0002440,
   []⟩
 
 /-- CD94-positive natural killer cell, mouse -/
-def cell_CL_0002441 : Cell := ⟨CL_0002441,
+def cell_CL_0002441 : Cell := Cell.quote quoted_CL_0002441 <| ⟨CL_0002441,
   [isA .subclass CL_0002441 CL_0002438],
   [pmPartP .subclass CL_0002441 PR_000001402],
   []⟩
@@ -3381,13 +3381,13 @@ def cell_CL_0002442 : Cell := ⟨CL_0002442,
   []⟩
 
 /-- Ly49CI-positive natural killer cell, mouse -/
-def cell_CL_0002443 : Cell := ⟨CL_0002443,
+def cell_CL_0002443 : Cell := Cell.quote quoted_CL_0002443 <| ⟨CL_0002443,
   [isA .subclass CL_0002443 CL_0002438],
   [pmPartP .subclass CL_0002443 PR_000009618],
   []⟩
 
 /-- Ly49H-positive natural killer cell, mouse -/
-def cell_CL_0002444 : Cell := ⟨CL_0002444,
+def cell_CL_0002444 : Cell := Cell.quote quoted_CL_0002444 <| ⟨CL_0002444,
   [isA .subclass CL_0002444 CL_0002438],
   [pmPartP .subclass CL_0002444 PR_000009623],
   []⟩
@@ -3446,7 +3446,7 @@ def cell_CL_0002456 : Cell := ⟨CL_0002456,
   []⟩
 
 /-- epidermal Langerhans cell -/
-def cell_CL_0002457 : Cell := ⟨CL_0002457,
+def cell_CL_0002457 : Cell := Cell.quote quoted_CL_0002457 <| ⟨CL_0002457,
   [isA .inferred CL_0002457 CL_0000453,
    isA .subclass CL_0002457 CL_0002465],
   [pmPartC .subclass CL_0002457 GO_0042613,
@@ -3455,7 +3455,7 @@ def cell_CL_0002457 : Cell := ⟨CL_0002457,
   []⟩
 
 /-- langerin-positive dermal dendritic cell -/
-def cell_CL_0002458 : Cell := ⟨CL_0002458,
+def cell_CL_0002458 : Cell := Cell.quote quoted_CL_0002458 <| ⟨CL_0002458,
   [isA .inferred CL_0002458 CL_0001006,
    isA .subclass CL_0002458 CL_0002461],
   [pmPartP .equivalence CL_0002458 PR_000001010],
@@ -3475,7 +3475,7 @@ def cell_CL_0002460 : Cell := Cell.mark hubmap_CL_0002460 <| Cell.cite [(1927362
   []⟩
 
 /-- CD103-positive dendritic cell -/
-def cell_CL_0002461 : Cell := ⟨CL_0002461,
+def cell_CL_0002461 : Cell := Cell.quote quoted_CL_0002461 <| ⟨CL_0002461,
   [isA .subclass CL_0002461 CL_0000766,
    isA .inferred CL_0002461 CL_0000990,
    developsFrom .subclass CL_0002461 CL_0002010],
@@ -5166,10 +5166,10 @@ def cells : List Cell := [
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
 theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 459 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 312 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 317 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    284 := by decide +kernel
-theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 395 := by decide +kernel
+    289 := by decide +kernel
+theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 397 := by decide +kernel
 theorem with_all_paper : (cells.filter Cell.withPaper).length = 261 := by decide +kernel
 theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 209 :=
   by decide +kernel

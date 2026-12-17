@@ -1,0 +1,434 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "links": [
+  {
+   "id": "CL_0002444-isa",
+   "kind": "cell",
+   "agent": "Ly49H-positive natural killer cell, mouse",
+   "effect": "is_a",
+   "targets": [
+    "NK1.1-positive natural killer cell, mouse"
+   ],
+   "need": 1,
+   "meaning": "A NK1.1-positive T cell that is Ly49H-positive. Also called: LyH49H-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002444",
+   "objects": {
+    "NK1.1-positive natural killer cell, mouse": {
+     "rel": "is_a",
+     "curie": "CL:0002438"
+    }
+   }
+  },
+  {
+   "id": "CL_0002444-marker",
+   "kind": "cell",
+   "agent": "Ly49H-positive natural killer cell, mouse",
+   "effect": "marker",
+   "targets": [
+    "killer cell lectin-like receptor 8"
+   ],
+   "need": 1,
+   "meaning": "A NK1.1-positive T cell that is Ly49H-positive. Also called: LyH49H-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002444",
+   "objects": {
+    "killer cell lectin-like receptor 8": {
+     "rel": "RO:0002104",
+     "curie": "PR:000009623"
+    }
+   }
+  },
+  {
+   "id": "CL_0002440-isa",
+   "kind": "cell",
+   "agent": "Ly49D-positive natural killer cell, mouse",
+   "effect": "is_a",
+   "targets": [
+    "NK1.1-positive natural killer cell, mouse"
+   ],
+   "need": 1,
+   "meaning": "A NK1.1-positive T cell that is Ly49D-positive. Also called: NK.49D+.Sp.",
+   "seed_pmids": [],
+   "cell": "CL:0002440",
+   "objects": {
+    "NK1.1-positive natural killer cell, mouse": {
+     "rel": "is_a",
+     "curie": "CL:0002438"
+    }
+   }
+  },
+  {
+   "id": "CL_0002440-marker",
+   "kind": "cell",
+   "agent": "Ly49D-positive natural killer cell, mouse",
+   "effect": "marker",
+   "targets": [
+    "killer cell lectin-like receptor 4"
+   ],
+   "need": 1,
+   "meaning": "A NK1.1-positive T cell that is Ly49D-positive. Also called: NK.49D+.Sp.",
+   "seed_pmids": [],
+   "cell": "CL:0002440",
+   "objects": {
+    "killer cell lectin-like receptor 4": {
+     "rel": "RO:0002104",
+     "curie": "PR:000009619"
+    }
+   }
+  },
+  {
+   "id": "CL_0002441-isa",
+   "kind": "cell",
+   "agent": "CD94-positive natural killer cell, mouse",
+   "effect": "is_a",
+   "targets": [
+    "NK1.1-positive natural killer cell, mouse"
+   ],
+   "need": 1,
+   "meaning": "A NK1.1-positive T cell that is CD94-positive. Also called: NK.94+.Sp.",
+   "seed_pmids": [],
+   "cell": "CL:0002441",
+   "objects": {
+    "NK1.1-positive natural killer cell, mouse": {
+     "rel": "is_a",
+     "curie": "CL:0002438"
+    }
+   }
+  },
+  {
+   "id": "CL_0002441-marker",
+   "kind": "cell",
+   "agent": "CD94-positive natural killer cell, mouse",
+   "effect": "marker",
+   "targets": [
+    "killer cell lectin-like receptor subfamily D member 1"
+   ],
+   "need": 1,
+   "meaning": "A NK1.1-positive T cell that is CD94-positive. Also called: NK.94+.Sp.",
+   "seed_pmids": [],
+   "cell": "CL:0002441",
+   "objects": {
+    "killer cell lectin-like receptor subfamily D member 1": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001402"
+    }
+   }
+  },
+  {
+   "id": "CL_0002443-isa",
+   "kind": "cell",
+   "agent": "Ly49CI-positive natural killer cell, mouse",
+   "effect": "is_a",
+   "targets": [
+    "NK1.1-positive natural killer cell, mouse"
+   ],
+   "need": 1,
+   "meaning": "A NK1.1-positive T cell that is Ly49Cl-positive. Also called: Ly49I-positive NK cell; NK.49Cl+.Sp.",
+   "seed_pmids": [],
+   "cell": "CL:0002443",
+   "objects": {
+    "NK1.1-positive natural killer cell, mouse": {
+     "rel": "is_a",
+     "curie": "CL:0002438"
+    }
+   }
+  },
+  {
+   "id": "CL_0002443-marker",
+   "kind": "cell",
+   "agent": "Ly49CI-positive natural killer cell, mouse",
+   "effect": "marker",
+   "targets": [
+    "killer cell lectin-like receptor 3"
+   ],
+   "need": 1,
+   "meaning": "A NK1.1-positive T cell that is Ly49Cl-positive. Also called: Ly49I-positive NK cell; NK.49Cl+.Sp.",
+   "seed_pmids": [],
+   "cell": "CL:0002443",
+   "objects": {
+    "killer cell lectin-like receptor 3": {
+     "rel": "RO:0002104",
+     "curie": "PR:000009618"
+    }
+   }
+  },
+  {
+   "id": "CL_0002457-isa",
+   "kind": "cell",
+   "agent": "epidermal Langerhans cell",
+   "effect": "is_a",
+   "targets": [
+    "Langerhans cell",
+    "CD11b-positive dendritic cell"
+   ],
+   "need": 1,
+   "meaning": "A Langerhans cell that is in the epidermis and is CD45-positive, MHCII-positive, and CD11b-positive.",
+   "seed_pmids": [
+    "17850486"
+   ],
+   "cell": "CL:0002457",
+   "objects": {
+    "Langerhans cell": {
+     "rel": "is_a",
+     "curie": "CL:0000453"
+    },
+    "CD11b-positive dendritic cell": {
+     "rel": "is_a",
+     "curie": "CL:0002465"
+    }
+   }
+  },
+  {
+   "id": "CL_0002457-marker",
+   "kind": "cell",
+   "agent": "epidermal Langerhans cell",
+   "effect": "marker",
+   "targets": [
+    "MHC class II protein complex",
+    "integrin alpha-M (CD11b)",
+    "receptor-type tyrosine-protein phosphatase C isoform CD45RABC"
+   ],
+   "need": 1,
+   "meaning": "A Langerhans cell that is in the epidermis and is CD45-positive, MHCII-positive, and CD11b-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002457",
+   "objects": {
+    "MHC class II protein complex": {
+     "rel": "RO:0002104",
+     "curie": "GO:0042613"
+    },
+    "integrin alpha-M (CD11b)": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001012"
+    },
+    "receptor-type tyrosine-protein phosphatase C isoform CD45RABC": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001014"
+    }
+   }
+  },
+  {
+   "id": "CL_0002461-isa",
+   "kind": "cell",
+   "agent": "CD103-positive dendritic cell",
+   "effect": "is_a",
+   "targets": [
+    "myeloid leukocyte",
+    "conventional dendritic cell"
+   ],
+   "need": 1,
+   "meaning": "A conventional dendritic cell that is CD103-positive. This cell type is usually found in non-lymphoid tissue.",
+   "seed_pmids": [
+    "17850486"
+   ],
+   "cell": "CL:0002461",
+   "objects": {
+    "myeloid leukocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000766"
+    },
+    "conventional dendritic cell": {
+     "rel": "is_a",
+     "curie": "CL:0000990"
+    }
+   }
+  },
+  {
+   "id": "CL_0002461-marker",
+   "kind": "cell",
+   "agent": "CD103-positive dendritic cell",
+   "effect": "marker",
+   "targets": [
+    "integrin alpha-E (CD103)"
+   ],
+   "need": 1,
+   "meaning": "A conventional dendritic cell that is CD103-positive. This cell type is usually found in non-lymphoid tissue.",
+   "seed_pmids": [],
+   "cell": "CL:0002461",
+   "objects": {
+    "integrin alpha-E (CD103)": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001010"
+    }
+   }
+  },
+  {
+   "id": "CL_0002458-isa",
+   "kind": "cell",
+   "agent": "langerin-positive dermal dendritic cell",
+   "effect": "is_a",
+   "targets": [
+    "dermal dendritic cell",
+    "CD103-positive dendritic cell"
+   ],
+   "need": 1,
+   "meaning": "A dermal dendritic cell that is langerin-positive and CD103-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002458",
+   "objects": {
+    "dermal dendritic cell": {
+     "rel": "is_a",
+     "curie": "CL:0001006"
+    },
+    "CD103-positive dendritic cell": {
+     "rel": "is_a",
+     "curie": "CL:0002461"
+    }
+   }
+  },
+  {
+   "id": "CL_0002458-marker",
+   "kind": "cell",
+   "agent": "langerin-positive dermal dendritic cell",
+   "effect": "marker",
+   "targets": [
+    "integrin alpha-E (CD103)"
+   ],
+   "need": 1,
+   "meaning": "A dermal dendritic cell that is langerin-positive and CD103-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002458",
+   "objects": {
+    "integrin alpha-E (CD103)": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001010"
+    }
+   }
+  },
+  {
+   "id": "CL_0002470-isa",
+   "kind": "cell",
+   "agent": "MHC-II-positive classical monocyte",
+   "effect": "is_a",
+   "targets": [
+    "Gr1-high classical monocyte"
+   ],
+   "need": 1,
+   "meaning": "Gr1-high monocyte that has a MHC-II receptor complex. Also called: Mo.6c+II.",
+   "seed_pmids": [
+    "20628149",
+    "27098205",
+    "8890901"
+   ],
+   "cell": "CL:0002470",
+   "objects": {
+    "Gr1-high classical monocyte": {
+     "rel": "is_a",
+     "curie": "CL:0002395"
+    }
+   }
+  },
+  {
+   "id": "CL_0002470-marker",
+   "kind": "cell",
+   "agent": "MHC-II-positive classical monocyte",
+   "effect": "marker",
+   "targets": [
+    "MHC class II protein complex"
+   ],
+   "need": 1,
+   "meaning": "Gr1-high monocyte that has a MHC-II receptor complex. Also called: Mo.6c+II.",
+   "seed_pmids": [],
+   "cell": "CL:0002470",
+   "objects": {
+    "MHC class II protein complex": {
+     "rel": "RO:0002104",
+     "curie": "GO:0042613"
+    }
+   }
+  },
+  {
+   "id": "CL_0002468-isa",
+   "kind": "cell",
+   "agent": "Gr1-low myeloid suppressor cell",
+   "effect": "is_a",
+   "targets": [
+    "myeloid suppressor cell"
+   ],
+   "need": 1,
+   "meaning": "A myeloid suppressor cell that is Gr1-low and CD11c-positive. Also called: MDS.Gr1lo.",
+   "seed_pmids": [
+    "16168663",
+    "17016554",
+    "17016559"
+   ],
+   "cell": "CL:0002468",
+   "objects": {
+    "myeloid suppressor cell": {
+     "rel": "is_a",
+     "curie": "CL:0000889"
+    }
+   }
+  },
+  {
+   "id": "CL_0002468-marker",
+   "kind": "cell",
+   "agent": "Gr1-low myeloid suppressor cell",
+   "effect": "marker",
+   "targets": [
+    "integrin alpha-X (CD11c)",
+    "low amounts of lymphocyte antigen 6C2 on the cell surface"
+   ],
+   "need": 1,
+   "meaning": "A myeloid suppressor cell that is Gr1-low and CD11c-positive. Also called: MDS.Gr1lo.",
+   "seed_pmids": [],
+   "cell": "CL:0002468",
+   "objects": {
+    "integrin alpha-X (CD11c)": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001013"
+    },
+    "low amounts of lymphocyte antigen 6C2 on the cell surface": {
+     "rel": "RO:0015016",
+     "curie": "PR:000002980"
+    }
+   }
+  },
+  {
+   "id": "CL_0002507-isa",
+   "kind": "cell",
+   "agent": "langerin-positive lymph node dendritic cell",
+   "effect": "is_a",
+   "targets": [
+    "conventional dendritic cell"
+   ],
+   "need": 1,
+   "meaning": "A dendritic cell originating in the dermis and isolated from skin draining lymph nodes that is langerin-positive, MHC-II-positive, and CD4-negative and CD8a-negative.",
+   "seed_pmids": [
+    "17850486"
+   ],
+   "cell": "CL:0002507",
+   "objects": {
+    "conventional dendritic cell": {
+     "rel": "is_a",
+     "curie": "CL:0000990"
+    }
+   }
+  },
+  {
+   "id": "CL_0002507-marker",
+   "kind": "cell",
+   "agent": "langerin-positive lymph node dendritic cell",
+   "effect": "marker",
+   "targets": [
+    "MHC class II protein complex",
+    "C-type lectin domain family 4 member K (CD207)"
+   ],
+   "need": 1,
+   "meaning": "A dendritic cell originating in the dermis and isolated from skin draining lymph nodes that is langerin-positive, MHC-II-positive, and CD4-negative and CD8a-negative.",
+   "seed_pmids": [],
+   "cell": "CL:0002507",
+   "objects": {
+    "MHC class II protein complex": {
+     "rel": "RO:0002104",
+     "curie": "GO:0042613"
+    },
+    "C-type lectin domain family 4 member K (CD207)": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001293"
+    }
+   }
+  }
+ ]
+}
