@@ -46,9 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.17e Colorectal cancer: the 22 GO-placed genes, open search** (half of G3.17d/e; Alzheimer's is a
-  separate agent's): Opus 4.8, branch `t3/colorectal-gene-searches`, 2026-12-17.
-
 ## Ready
 
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
@@ -63,10 +60,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   mentions with the sentence) and JensenLab DISEASES (text-mining scores with PMIDs) could hand each search its seed
   sentences in one bulk pull. Sample 10 genes already judged by hand (Parkinson's, RA): how many sound quotes would the
   import have found? Adopt only if it finds at least half. Europe PMC may still be 503; DISEASES is a flat download.
-- **G3.21 Register the coronary artery disease and Alzheimer's models in `lean_models.json`** (tiny; from PRs 224,
-  228). `g3.py` shows both at 0 percent because neither model is registered, so their joined genes (CAD SH2B3 and
-  others; Alzheimer's 10 of 51) are counted only by hand. Register both, rerun `g3.py`, put the real lowest shares on
-  the G3 goal line. Do after PR 228 (and colorectal's PR) merge.
+- **G3.21 Register the coronary artery disease, Alzheimer's and colorectal cancer models in `lean_models.json`** (tiny;
+  from PRs 224, 228 and colorectal's PR). `g3.py` shows all three at 0 percent because none is registered, so their
+  joined genes (CAD SH2B3; Alzheimer's 10 of 51; colorectal BMP2, ERBB2, FBXO11, PIK3CA, SH2B3 = 5 of 55) are counted
+  only by hand. Add each disease's three join modules to `lean_models.json` and to BioLeanLib's roots (as
+  Type2Diabetes/Asthma are), rerun `g3.py`, put the real lowest shares on the G3 goal line. Do after those PRs merge.
 - **G3.20a Replacement products take the deficient gene's step** (small, low priority; from G3.20). The one class where
   a rule matched every hand pick: a drug that supplies the disease gene's own product (enzyme replacement, clotting
   factor, gene therapy; ChEMBL action EXOGENOUS PROTEIN, HYDROLYTIC ENZYME or EXOGENOUS GENE) sits on the gene's
@@ -90,12 +88,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   storage, as Fabry's turned-down cataract quote did) and achondroplasia recurrent otitis media (HP:0000403; the
   quote says "chronic middle ear effusion"). Read each against D5; map only if the quote names the term
   (`docs/g3-joins.md`, "G3.15x: a skeleton symptom whose sound quote names the checklist's term").
-- **G3.17e Colorectal cancer: the 22 GO-placed genes, open search** (bulk; from G3.17v, PR 218; **Alzheimer's half
-  G3.17d done, PR for G3.17d**). Search colorectal's 22 with the normal Europe PMC/PubMed route per G3.17l; for the
-  3-4 gene-defines-step cases drop the Reactome PMIDs (`reactome_gene_seeds.tsv`) into the query, no more. Do not
-  build a Reactome gene seed route. Europe PMC was 503 through 2026-12-17, so the PubMed-abstract fallback runs (no
-  full-text paragraphs, lower yield); prefer a cached rerun once Europe PMC is back. As G3.17b, write the step/decision
-  rows and read every `basis` before the search. (In progress on `t3/colorectal-gene-searches`.)
+- **G3.17e-a Rerun colorectal's gene search on Europe PMC full text, and reread SMAD4 and BMP4** (tiny; from this
+  run's PR). The run was PubMed abstracts only (Europe PMC down), so yield is a floor: 5 of 22 reached the 2-paper bar
+  (BMP2, ERBB2, FBXO11, PIK3CA, SH2B3; 298 papers). Once Europe PMC is back, delete the `source: pubmed` cache records
+  and rerun from cache (free). Two signs the literature refuted: SMAD4 (signed lowers as a CRC tumour suppressor, but 2
+  off-tissue TGF-beta-EMT papers say SMAD4 knockdown reduces invasion; 1 CRC-supporting) and BMP4 (GO says raises
+  angiogenesis, but BMP4 inhibits tumour angiogenesis via TSP1 in CRC); reread each `basis` and flip the decision/step
+  row if the disease-level direction is settled. APC, FGFR3, TGFBR2 are one paper short. SH2B3 has 1 off-tissue refute.
 - **G3.17d-a Rerun Alzheimer's gene search on Europe PMC full text** (tiny; from PR for G3.17d). The G3.17d run read
   PubMed abstracts only (Europe PMC down the whole run), so yield is a floor: 10 of 28 searched genes reached the
   2-paper bar, 44 sound quotes from 300 papers. Once Europe PMC is back, delete the `source: pubmed` cache records and
@@ -1183,6 +1182,15 @@ file (commit before this one) and the docs named there.
   links); tests pin PR 228's GRN and CD33 cases. Audit: Parkinson's 27, RA 41, T2D 14, asthma 10, CAD 1 genes hold;
   6 of 3,783 PMIDs are preprints, none beside its article; 7 gene links pass only if a refute counts, none claimed.
   `docs/g3-joins.md`, "G3.22".
+- 2026-12-17 pull request 229 (G3.17e, Opus 4.8): **colorectal cancer's 22 curated-GO-placed genes searched as an open search;
+  5 join (genes 0 -> 5 of 55).** BMP2 (raises EMT-linked invasion), ERBB2 and PIK3CA (raise PI3K/AKT), FBXO11 (lowers
+  EMT invasion), SH2B3 (lowers PI3K/AKT) reach the 2-paper bar. Colorectal's model had no joins before, so the lowest
+  share stays 0 (symptoms, steps, treatments all 0). Europe PMC was down, so PubMed abstracts only: yield is a floor,
+  rerun on full text is G3.17e-a. 298 papers, 19 sound supporting + 5 refuting after the Opus recheck. Step rows for
+  steps 4 and 6 (phenotype entities), 3 decision rows (AMER1, CTNNB1, SMAD4). PIK3CA joined on search papers not its
+  Reactome seeds (G3.17v confirmed). SMAD4 and BMP4 contested (sign opposite to the disease-level evidence); APC,
+  FGFR3, TGFBR2 one paper short. Like CAD, not yet wired into g3.py (G3.21). `scripts/dev/lake.sh build Diseases`
+  and `uv run pytest -q` (500 passed) green. No person has checked the marks. `docs/g3-joins.md` "G3.17e".
 - 2026-12-17 PR for G3.17d (Opus 5.5): **Alzheimer's 28 curated-GO-placed genes searched as an open search; 10 join
   at the 2-paper bar (genes 0 to 10 of 51).** ADAM10, ABCA7, BIN1, SORL1, PICALM, ABI3, APH1B, PLCG2, MME, PSEN1.
   PSEN2 and GRN one paper (GRN's second was its own preprint, turned down); CD33 contested (1 paper each way); 15 genes
