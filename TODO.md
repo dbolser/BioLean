@@ -1237,7 +1237,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-17 pull request PRNUM (G3.21a-d-h, Opus 5.5): **Alzheimer's sleep-wake tangle quote rejected; no coverage
+- 2026-12-17 pull request 265 (G3.21a-d-h, Opus 5.5): **Alzheimer's sleep-wake tangle quote rejected; no coverage
   change.** PMID 42565246's quote names only the groups "5-HT Tau and non5HT Tau", not tau pathology, so it went to
   `symptoms-rejected.tsv` (not lengthened: the neighbouring sentences use the same labels). Tangles ->
   sleep-wake cycle disturbance keeps 3 papers (31416793, 34500400, 42694129) and its join; symptoms 9 of 43, steps 18
