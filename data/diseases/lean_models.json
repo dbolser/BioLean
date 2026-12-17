@@ -156,6 +156,27 @@
         "BioLean.Lib.Diseases.CerebrotendinousXanthomatosis"
       ],
       "notes": "G3.12u baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12j did for malaria and cystic fibrosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/cerebrotendinous_xanthomatosis_links.json (skeleton_links.py); its symptom-link meanings carry D5 (the quote must name the symptom itself). The symptom, step, gene and treatment searches are the next step."
+    },
+    "coronary_artery_disease": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.CoronaryArteryDisease",
+        "BioLean.Lib.Diseases.CoronaryArteryDisease.Joins"
+      ],
+      "notes": "G3.3 baseline: the DisMech skeleton from `Coronary_Artery_Disease.yaml` (dismech_skeleton.py). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no step statements yet: its links are unsigned. G3.17b (PR 224): the curated-GO-placed checklist genes searched as an open search; SH2B3 joins, each on the step it acts on (data/evidence/coronary_artery_disease_join_links.json; Joins imports JoinEntities and JoinStatements). Registered by G3.21."
+    },
+    "alzheimers": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.Alzheimers",
+        "BioLean.Lib.Diseases.Alzheimers.Joins"
+      ],
+      "notes": "G3.3 baseline: the DisMech skeleton from `Alzheimer_Disease.yaml` (dismech_skeleton.py). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no step statements yet: its links are unsigned. G3.17d (PR 228): the 28 curated-GO-placed checklist genes searched as an open search; 10 join, each on the step it acts on (data/evidence/alzheimers_join_links.json; Joins imports JoinEntities and JoinStatements). Registered by G3.21."
+    },
+    "colorectal_cancer": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.ColorectalCancer",
+        "BioLean.Lib.Diseases.ColorectalCancer.Joins"
+      ],
+      "notes": "G3.3 baseline: the DisMech skeleton from `Colon_Adenocarcinoma.yaml` (dismech_skeleton.py). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no step statements yet: its links are unsigned. G3.17e (PR 229): the 22 curated-GO-placed checklist genes searched as an open search; 5 join, each on the step it acts on (data/evidence/colorectal_cancer_join_links.json; Joins imports JoinEntities and JoinStatements). Registered by G3.21."
     }
   }
 }
