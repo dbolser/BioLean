@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-17 (G3.21a-c: chains choose runs at the bar)
+
+- **Alzheimer's steps 1 to 15 of 31; no other disease moves.** `skeleton_chains.py` chose each chain's run by
+  structure alone, so on Alzheimer's dense, cyclic skeleton the longest run passed a link below the 2-paper bar and
+  failed whole. It now also chains over the links at the bar alone (sound papers counted as `g3.py` counts them) and
+  writes such a run where it reaches a step no written run at the bar reaches: 8 new derivations, all into memory loss
+  (for example amyloid plaque -> neuroinflammation -> vascular dysfunction -> synaptic dysfunction -> memory loss).
+  The other 13 skeleton diseases' Chains files are unchanged byte for byte. Symptoms stay 1 of 43: memory loss is
+  still the only symptom link at the bar.
+
 ## 2026-12-17 (G2.8h: classes for Reactome's last bare entities)
 
 - **Reactome reactions stated in full with a paper: 1,677 to 1,779 of 1,917 (87.5 to 92.8 percent).** The 15 bare
