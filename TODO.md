@@ -46,6 +46,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.17d-a Rerun Alzheimer's gene search on Europe PMC full text** (Opus 5.5, branch
+  `t3/alzheimers-europepmc-fulltext-rerun`, 2026-12-17). Europe PMC answered 200 again; deleting the
+  `source: pubmed` cache records and rerunning from cache so full-text paragraphs are read.
+
 ## Ready
 
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
