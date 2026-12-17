@@ -13,6 +13,10 @@ def st_apcLossInIntestinalStemCells_wntAndRASPathwayCooperation : Statement wher
   text := "apc loss in intestinal stem cells raises wnt and ras pathway cooperation"
   claim := .effect s_apcLossInIntestinalStemCells .pos (.phenotype s_wntAndRASPathwayCooperation)
   evidence := [
+    { pmid := 27617575, year := 2017, kind := .review, polarity := .supports, note := "Loss of APC is the main driver of Wnt signaling in colorectal cancer and its important role was further highlighted by several recent studies." },
+    { pmid := 34980884, year := 2022, kind := .review, polarity := .supports, note := "The APC protein is located in the cytoplasm, and mutations in this protein cause Wnt pathway activation in human cancers." },
+    { pmid := 42147347, year := 2026, kind := .review, polarity := .supports, note := "APC loss activates Wnt/β-catenin signaling; KRAS/BRAF mutations activate the RAS–RAF–MEK–ERK (MAPK) cascade; PIK3CA mutations activate PI3K–AKT–mTOR signaling; and TP53 loss impairs DNA-damage response and apoptosis." },
+    { pmid := 42681653, year := 2026, kind := .review, polarity := .supports, note := "APC inactivation inhibits low-density lipoprotein (LDL) uptake by activating the β-catenin-proprotein convertase subtilisin/kexin type 9 (PCSK9) signaling axis, while simultaneously enhancing the mevalonate metabolic pathway, thereby promoting the production of isoprenoid metabolites as intermediate products. The resulting accumulation of geranylgeranyl pyrophosphate (GGPP) promotes the localization of KRAS to the cell membrane, thereby maintaining sustained activation of the KRAS signaling pathway and ultimately driving CRC cell proliferation [123]." },
     { pmid := 42782784, year := 2026, kind := .review, polarity := .supports, note := "In conventional adenomas, APC loss establishes a permissive, WNT-driven stem-like background upon which additional alterations act cumulatively." },
     { pmid := 42782861, year := 2026, kind := .review, polarity := .supports, note := "However, mutations in APC disrupt the pathway regulation, resulting in β-catenin accumulation and therefore hyperactivation of Wnt signalling." },
     { pmid := 42919442, year := 2026, kind := .review, polarity := .supports, note := "APC loss establishes constitutive Wnt/β-catenin signaling in CRC, creating a background on which oncogenic KRAS can accelerate plasticity and progression [83, 89]." }
@@ -23,6 +27,7 @@ def st_gucy2cTumorSuppressiveAxisSilencing_adenomaCarcinomaSequence : Statement 
   text := "receptor guanylyl cyclase signaling pathway lowers adenoma-carcinoma sequence"
   claim := .effect s_gucy2cTumorSuppressiveAxisSilencing .neg (.phenotype s_adenomaCarcinomaSequence)
   evidence := [
+    { pmid := 37927469, year := 2023, kind := .review, polarity := .supports, note := "In CRC, the GN and GU expression is lost due to abnormal APC-β-catenin-TCF transcriptional regulation in the early phase of tumor formation. This impairs the GC-C signaling axis and disrupts intestinal homeostasis, contributing to tumor initiation." },
     { pmid := 41960141, year := 2025, kind := .review, polarity := .supports, note := "Silencing GUCY2C is a universal characteristic of colorectal tumorigenesis, which contributes to the promotion of crypt hyperplasia, acceleration of the cell cycle, induction of DNA damage, and higher susceptibility to tumor development." },
     { pmid := 42502958, year := 2026, kind := .review, polarity := .supports, note := "Deficiency in GUCY2C signaling accelerates tumorigenesis in the context of APC mutations in mice by enhancing proliferation and reducing genomic stability." }
   ]
@@ -32,8 +37,12 @@ def st_wntAndRASPathwayCooperation_emtLinkedInvasiveDissemination : Statement wh
   text := "wnt and ras pathway cooperation raises emt-linked invasive dissemination"
   claim := .effect s_wntAndRASPathwayCooperation .pos (.phenotype s_emtLinkedInvasiveDissemination)
   evidence := [
+    { pmid := 41899428, year := 2026, kind := .review, polarity := .supports, note := "In addition, Wnt signaling is activated by RHBDD1, inducing phosphorylated 0-catenin that enhances EMT and stemness by upregulating ZEB1 [100]." },
+    { pmid := 42147347, year := 2026, kind := .review, polarity := .supports, note := "Research has shown that CAFs in CRC cells release exosomes that increase miR-92a-3p levels, thereby stimulating activation of the Wnt/β-catenin pathway (Lin et al., 2024), preventing mitochondrial apoptosis while promoting CRC stemness, epithelial-mesenchymal transition (EMT), and resistance to 5-fluorouracil (5-FU) and oxaliplatin (Hu J. L. et al., 2019)." },
     { pmid := 42613325, year := 2026, kind := .review, polarity := .supports, note := "By promoting EMT, WNT signaling enhances the invasive capacity of cancer cells, facilitating local tissue infiltration and distant metastasis." },
-    { pmid := 43141547, year := 2026, kind := .inVitro, polarity := .supports, note := "Moreover, Wnt-driven transcriptional programs play a pivotal role in promoting the epithelial-mesenchymal transition (EMT), which facilitates tumor invasion, metastasis, and resistance to therapy [12]. The crosstalk between the Wnt pathway and other signaling cascades, such as the PI3K/Akt, MAPK/ERK, and TGF-β pathways, further amplifies its oncogenic effects in CRC [13]." }
+    { pmid := 43115001, year := 2026, kind := .review, polarity := .supports, note := "The increase in CRNDE half‐life induces the Ras/mitogen‐activated protein kinase signaling pathway, which is crucial in enhancing proliferation, metastasis, and invasion of cancer cells, as well as predicting poor prognosis in CRC [36]." },
+    { pmid := 43141547, year := 2026, kind := .inVitro, polarity := .supports, note := "Moreover, Wnt-driven transcriptional programs play a pivotal role in promoting the epithelial-mesenchymal transition (EMT), which facilitates tumor invasion, metastasis, and resistance to therapy [12]. The crosstalk between the Wnt pathway and other signaling cascades, such as the PI3K/Akt, MAPK/ERK, and TGF-β pathways, further amplifies its oncogenic effects in CRC [13]." },
+    { pmid := 43176646, year := 2026, kind := .review, polarity := .supports, note := "Collectively, these epigenetic regulators such as G9a/H3K9me2 and CALR, together with syndecan-2-mediated activation of Wnt/β-catenin signaling, converge on transcriptional and chromatin-level silencing of CDH1, thereby coupling Wnt/β-catenin pathway activity to E-cadherin loss and EMT progression in cancer cells (Table 1)." }
   ]
 
 def st_liverTropismAndHepaticColonization_seedAndSoilMicroenvironmentSupport : Statement where
@@ -51,10 +60,19 @@ def st_emtLinkedInvasiveDissemination_anoikisEscape : Statement where
   text := "emt-linked invasive dissemination raises anoikis escape"
   claim := .effect s_emtLinkedInvasiveDissemination .pos (.phenotype s_anoikisEscape)
   evidence := [
-    { pmid := 42157790, year := 2026, kind := .review, polarity := .supports, note := "Furthermore, EMT may contribute to the acquisition of anoikis resistance by altering the biochemical composition and mechanical properties of the ECM." }
+    { pmid := 27878502, year := 2016, kind := .review, polarity := .supports, note := "Re-activation of the EMT during cancer promotes disease progression and enhances the metastatic phenotype by bestowing upon previously benign carcinoma cell traits such as migration, invasion, resistance to anoikis, chemoresistance and tumour-initiating potential." },
+    { pmid := 41847133, year := 2026, kind := .review, polarity := .supports, note := "Tumor cells with p-EMT state can be better adapted to stress situations, such as anoikis (Fonseca et al., 2023)." },
+    { pmid := 42157790, year := 2026, kind := .review, polarity := .supports, note := "Furthermore, EMT may contribute to the acquisition of anoikis resistance by altering the biochemical composition and mechanical properties of the ECM." },
+    { pmid := 42350656, year := 2026, kind := .inVitro, polarity := .supports, note := "Tumor cells can resist anoikis through multiple pathways, such as enhanced PIK3-AKT and NF-κB signaling [7, 8], increased intracellular oxidative stress levels [9], and activation of epithelial-mesenchymal transition (EMT) [10, 11], ultimately leading to anoikis resistance and promoting metastasis." }
   ]
 
--- st_anoikisEscape_liverTropismAndHepaticColonization: no sound quote, no statement.
+def st_anoikisEscape_liverTropismAndHepaticColonization : Statement where
+  id := "st_anoikisEscape_liverTropismAndHepaticColonization"
+  text := "anoikis escape raises liver tropism and hepatic colonization"
+  claim := .effect s_anoikisEscape .pos (.phenotype s_liverTropismAndHepaticColonization)
+  evidence := [
+    { pmid := 41380489, year := 2026, kind := .mechanistic, polarity := .supports, note := "Our study demonstrates that INHBB drives CRC liver metastasis by upregulating the TGF-β/Smad2/3/Smad4 pathway and anoikis resistance, highlighting its potential as a therapeutic target and prognostic biomarker for metastatic CRC." }
+  ]
 
 -- st_pdlim4UpregulationAfterChemotherapy_pi3kAktMTORActivationUnderChemotherapeuticStress: no sound quote, no statement.
 
@@ -66,7 +84,13 @@ def st_pi3kAktMTORActivationUnderChemotherapeuticStress_sphingomyelinAccumulatio
     { pmid := 42436219, year := 2026, kind := .inVitro, polarity := .supports, note := "Constitutively active PI3K/Akt/mTOR signaling drives lipid metabolism reprogramming, promoting chemoresistance. Thus, we propose that PDLIM4 regulates SM accumulation via PI3K/Akt/mTOR activation, thereby modulating CSCs' stemness and chemoresistance in CRC." }
   ]
 
--- st_sphingomyelinAccumulation_chemoresistantCancerStemCellPhenotype: no sound quote, no statement.
+def st_sphingomyelinAccumulation_chemoresistantCancerStemCellPhenotype : Statement where
+  id := "st_sphingomyelinAccumulation_chemoresistantCancerStemCellPhenotype"
+  text := "sphingomyelin accumulation raises chemoresistant cancer stem cell phenotype"
+  claim := .effect s_sphingomyelinAccumulation .pos (.phenotype s_chemoresistantCancerStemCellPhenotype)
+  evidence := [
+    { pmid := 38285090, year := 2024, kind := .inVitro, polarity := .supports, note := "Our results also suggested that overexpression of SMS2 increased the content of SM in breast cancer cells. This alteration significantly enhanced the resistance of breast cancer cells toward ADR both in vitro and vivo, while the intracellular accumulation of ADR was decreased. SMS2 downregulation lessened the content of SM and sensitized the cells to ADR treatment." }
+  ]
 
 def st_liverTropismAndHepaticColonization_jaundice : Statement where
   id := "st_liverTropismAndHepaticColonization_jaundice"

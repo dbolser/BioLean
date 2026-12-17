@@ -6395,6 +6395,84 @@ Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`:
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
 
+## G3.21a-f: colorectal cancer, the drug and step searches rerun on Europe PMC
+
+**Colorectal cancer treatments 2 -> 6 of 16 (12.5 -> 37.5 percent); genes 5 -> 7 of 55 (a stale-render fix,
+below); steps 5 of 13 and symptoms 3 of 54 unchanged, so the lowest share stays 5.6 percent (symptoms).** PR 239's
+drug and step searches (G3.21a) and PR 229's gene searches (G3.17e) all ran on the PubMed fallback with Europe PMC
+down, so their yield was a floor in PubMed's relevance order, not Europe PMC's most-cited order. This slice reran them
+with `run --refetch-pubmed` (G3.24), which asks Europe PMC again for each search whose cached answer came from the
+PubMed fallback. Europe PMC's search answered fast throughout; its full-text service 500'd for most papers, so the
+rest of the run read PMC's copy or the abstract (G3.24). Same G3.5 route: Opus queries and extraction, Haiku check,
+then an Opus recheck of every quote. Another agent's Alzheimer's search ran against Europe PMC at the same time, which
+is why the full-text service struggled.
+
+**Drug joins: all four likely crossers reach the 2-paper bar now (`JoinStatements.lean`, `Joins.lean`).** On PubMed
+each had one sound paper (bevacizumab, cetuximab, regorafenib) or a lone refutation (encorafenib); on Europe PMC's
+most-cited order, after the Opus recheck:
+
+| drug | step | sound papers (PubMed, G3.21a) | sound papers (Europe PMC) | joined? |
+|---|---|---|---|---|
+| bevacizumab | Angiogenic Remodeling | 1 | 8 | yes |
+| regorafenib | Angiogenic Remodeling | 1 | 6 | yes |
+| cetuximab | WNT and RAS Pathway Cooperation | 1 | 4 | yes |
+| encorafenib | WNT and RAS Pathway Cooperation | 0 (1 refuting) | 2 | yes |
+
+Treatments 2 -> 6 of 16 (aflibercept and fruquintinib already joined, G3.21a). Encorafenib's two sound papers are
+BRAF-inhibitor-in-BRAF-mutant-mCRC mechanism quotes; the PubMed-order refutation (single-agent BRAF reactivates EGFR)
+is one sound paper against, so the link is contested-but-supported (2 for). No person has checked the marks.
+
+**Step links: the signed chain deepened, but no new step counts, and the PDLIM4 branch is confirmed weak.** After the
+Opus recheck the chain links are far above the bar (distinct sound papers): APC loss -> WNT/RAS 7 (was 3), WNT/RAS ->
+EMT 6 (was 2), GUCY2C -> adenoma-carcinoma 3 (was 2). EMT -> anoikis escape lifted 1 -> 4, crossing the bar, but its
+next link anoikis -> liver tropism stays at 1 and no checklist symptom hangs off anoikis, so the chain dead-ends and
+lights no new step. The **PDLIM4-after-chemotherapy -> PI3K/Akt/mTOR** link, left unsearched on the outage (its
+queries had hung, G3.21a), now searched 24 Europe PMC papers and found **0 sound quotes**; its neighbours
+PI3K/Akt/mTOR -> sphingomyelin and sphingomyelin -> chemoresistant CSC also stay at 1. The chemoresistance side branch
+is genuinely unsupported, not merely unsearched. `Chains.lean` holds the same 5 derivations as before (the
+GUCY2C -> adenoma -> hematochezia and APC -> WNT/RAS -> EMT -> lymphadenopathy chains), so steps stay 5 of 13.
+
+**Genes 5 -> 7 of 55 is a stale-render correction, not new evidence.** The gene marks are byte-for-byte the same as
+PR 229's; `run --refetch-pubmed` was not run for them this slice (the gene searches should still be rerun on Europe PMC
+full text, G3.17e-a). Re-rendering `JoinStatements.lean` from the committed marks exposed that the committed Lean was
+stale: PR 239's CodeRabbit-review commit (2abded28) edited `joins/marks.tsv` (the named-drug rejection rule) but left
+`JoinStatements.lean` not regenerated, so `gene_AXIN2`, `gene_BRCA1` and `gene_FGFR2` were written as "no sound quote,
+no statement" although the marks held sound quotes. Rendering from the committed marks alone reproduces the three
+statements, confirming the artifact was stale. AXIN2 reaches the 2-paper bar (2 papers); BRCA1 and FGFR2 have one
+sound paper each, so they get a statement but do not count. g3.py now reads genes 7 of 55 (AXIN2, BMP2, ERBB2, FBXO11,
+PIK3CA, SH2B3, SMAD4, TGFBR2 at the bar; one contested), the true state of PR 229's evidence.
+
+**Cautions.** No person has checked the marks. Europe PMC full text was down for most papers, so many quotes were read
+from PMC or the abstract. The gene full-text rerun (G3.17e-a) is still open. Cost: drug search ~$1.3, drug recheck
+~$2.8; step search ~$3.0, step recheck ~$5. The lowest share (symptoms, 5.6 percent) did not move — the drug and gene
+gains are above the floor.
+
+Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`:
+
+    # drug joins
+    DRUGS=T-bevacizumab,T-cetuximab,T-encorafenib,T-regorafenib
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --links ${D}_join_links.json --ids "$DRUGS" \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/joins/rejected.tsv --link-workers 2 --max-papers 24
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_join_links.json --ids "$DRUGS" \
+        --quotes $D/joins/marks.tsv --out $D/joins-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_join_links.json --out $D/joins \
+        --recheck $D/joins-opus --rejected $D/joins/rejected.tsv \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+    # step links (10 DisMech step-to-step links)
+    STEPS=apcLossInIntestinalStemCells__wntAndRASPathwayCooperation,gucy2cTumorSuppressiveAxisSilencing__adenomaCarcinomaSequence,wntAndRASPathwayCooperation__emtLinkedInvasiveDissemination,liverTropismAndHepaticColonization__seedAndSoilMicroenvironmentSupport,liverTropismAndHepaticColonization__angiogenicRemodeling,emtLinkedInvasiveDissemination__anoikisEscape,anoikisEscape__liverTropismAndHepaticColonization,pdlim4UpregulationAfterChemotherapy__pi3kAktMTORActivationUnderChemotherapeuticStress,pi3kAktMTORActivationUnderChemotherapeuticStress__sphingomyelinAccumulation,sphingomyelinAccumulation__chemoresistantCancerStemCellPhenotype
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --links ${D}_links.json --ids "$STEPS" \
+        --out $D/links --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --link-workers 2 --max-papers 24
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids "$STEPS" \
+        --quotes $D/links/marks.tsv --out $D/opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+
 ## G3.20: does the ChEMBL target route pick the step a person picked?
 
 **Step out before more hand joins (rule 4).** Each disease's treatments are joined to a step by a person reading the
