@@ -1219,7 +1219,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-17 pull request PENDING (G3.21a-j, Opus 4.8): **colorectal abdominal pain and fatigue re-anchored
+- 2026-12-17 pull request 263 (G3.21a-j, Opus 4.8): **colorectal abdominal pain and fatigue re-anchored
   mechanistically: symptoms 3 -> 6 of 54, lowest share 5.6 -> 11.1% (still symptoms).** The direct step-1 links for
   abdominal pain and fatigue found 0 sound quotes through two reruns because every quote only listed them among CRC's
   presenting symptoms. Added a mechanistic intermediate node (intestinal/bowel obstruction, HP:0005214) and re-anchored:
