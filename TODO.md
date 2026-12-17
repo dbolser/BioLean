@@ -1157,7 +1157,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-17 (G3.20, Fable 5.2): **the ChEMBL target route does not pick the hand step: 2 of 10 sampled treatments
+- 2026-12-17 pull request 226 (G3.20, Fable 5.2): **the ChEMBL target route does not pick the hand step: 2 of 10 sampled treatments
   agree (bar 8), 36 of 175 over every hand-joined treatment that names a step. Not built.** Sample: ivacaftor and
   migalastat agree; cysteamine, dornase alfa (target not a protein), trofinetide (no mechanism), tobramycin, chloroquine,
   atovaquone (pathogen target), eculizumab (another step), levodopa (hand step reached, not first pick) do not. Main
