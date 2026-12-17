@@ -1,0 +1,468 @@
+{
+ "_about": "17 links from a step of adrenoleukodystrophy's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "adrenoleukodystrophy",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Adrenoleukodystrophy.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.Adrenoleukodystrophy"
+ },
+ "links": [
+  {
+   "id": "inflammatoryCerebralDemyelination__visualLoss",
+   "agent": "Inflammatory cerebral demyelination",
+   "effect": "raises",
+   "target": "Visual loss",
+   "checklist": "symptoms",
+   "item_id": "HP:0000572",
+   "placed_by": "hand (G3.12m): parieto-occipital lesions take the optic radiations and visual cortex",
+   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination (the cerebral form's inflammatory lesion) leads to visual loss. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name visual loss itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "26686055",
+     "30467211"
+    ]
+   },
+   "seed_pmids": [
+    "26686055",
+    "30467211"
+   ],
+   "lean": {
+    "name": "st_inflammatoryCerebralDemyelination_visualLoss",
+    "text": "inflammatory cerebral demyelination raises visual loss",
+    "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_visualLoss)"
+   },
+   "need": 1
+  },
+  {
+   "id": "inflammatoryCerebralDemyelination__behavioralAbnormality",
+   "agent": "Inflammatory cerebral demyelination",
+   "effect": "raises",
+   "target": "Atypical behavior",
+   "checklist": "symptoms",
+   "item_id": "HP:0000708",
+   "placed_by": "hand (G3.12m): the first signs of childhood cerebral ALD are behavioural, from white matter lesions",
+   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination (the cerebral form's inflammatory lesion) leads to atypical behavior (or: Behavioral symptoms, Behavioural abnormality, Behavioural changes, Behavioural disorders, Behavioural disturbances, Behavioural problems, Behavioural symptoms). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name atypical behavior itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40428412",
+     "41667276",
+     "41094371",
+     "39810751"
+    ]
+   },
+   "seed_pmids": [
+    "40428412",
+    "41667276",
+    "41094371",
+    "39810751"
+   ],
+   "lean": {
+    "name": "st_inflammatoryCerebralDemyelination_behavioralAbnormality",
+    "text": "inflammatory cerebral demyelination raises atypical behavior",
+    "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_behavioralAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenocorticalDysfunction__adrenocorticalAbnormality",
+   "agent": "Adrenocortical dysfunction",
+   "effect": "raises",
+   "target": "Adrenocortical abnormality",
+   "checklist": "symptoms",
+   "item_id": "HP:0000849",
+   "placed_by": "anatomy: UBERON:0001235 adrenal cortex",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to adrenocortical abnormality. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name adrenocortical abnormality itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_adrenocorticalDysfunction_adrenocorticalAbnormality",
+    "text": "adrenocortical dysfunction raises adrenocortical abnormality",
+    "claim": ".effect s_adrenocorticalDysfunction .pos (.phenotype p_adrenocorticalAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenocorticalDysfunction__abnormalSkinPigmentation",
+   "agent": "Adrenocortical dysfunction",
+   "effect": "raises",
+   "target": "Abnormal skin pigmentation",
+   "checklist": "symptoms",
+   "item_id": "HP:0001000",
+   "placed_by": "is_a: HP:0000953 Hyperpigmentation of the skin (child)",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to abnormal skin pigmentation. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal skin pigmentation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_adrenocorticalDysfunction_abnormalSkinPigmentation",
+    "text": "adrenocortical dysfunction raises abnormal skin pigmentation",
+    "claim": ".effect s_adrenocorticalDysfunction .pos (.phenotype p_abnormalSkinPigmentation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenomyeloneuropathySpinalCordAxonopathy__spasticity",
+   "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "effect": "raises",
+   "target": "Spasticity",
+   "checklist": "symptoms",
+   "item_id": "HP:0001257",
+   "placed_by": "is_a: HP:0007020 Progressive spastic paraplegia (child)",
+   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to spasticity (or: Muscle spasticity, Muscular spasticity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spasticity itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "22889154",
+     "43090903",
+     "30050403",
+     "30467211",
+     "41871978",
+     "41704776"
+    ]
+   },
+   "seed_pmids": [
+    "22889154",
+    "43090903",
+    "30050403",
+    "30467211",
+    "41871978",
+    "41704776"
+   ],
+   "lean": {
+    "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_spasticity",
+    "text": "adrenomyeloneuropathy spinal cord axonopathy raises spasticity",
+    "claim": ".effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_spasticity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenomyeloneuropathySpinalCordAxonopathy__spasticParaplegia",
+   "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "effect": "raises",
+   "target": "Spastic paraplegia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001258",
+   "placed_by": "is_a: HP:0007020 Progressive spastic paraplegia (child)",
+   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to spastic paraplegia (or: Spastic paraplegia, lower limb). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spastic paraplegia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "22889154",
+     "30050403",
+     "30467211",
+     "42469918",
+     "41871978",
+     "42040386"
+    ]
+   },
+   "seed_pmids": [
+    "22889154",
+    "30050403",
+    "30467211",
+    "42469918",
+    "41871978",
+    "42040386"
+   ],
+   "lean": {
+    "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_spasticParaplegia",
+    "text": "adrenomyeloneuropathy spinal cord axonopathy raises spastic paraplegia",
+    "claim": ".effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_spasticParaplegia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenomyeloneuropathySpinalCordAxonopathy__progressiveMyelopathy",
+   "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "effect": "raises",
+   "target": "Myelopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002196",
+   "placed_by": "hand (G3.12m): AMN is a myelopathy: long-tract axon loss in the spinal cord",
+   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to myelopathy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name myelopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "22889154",
+     "41139997",
+     "42469918",
+     "40868148",
+     "26686055",
+     "41373793"
+    ]
+   },
+   "seed_pmids": [
+    "22889154",
+    "41139997",
+    "42469918",
+    "40868148",
+    "26686055",
+    "41373793"
+   ],
+   "lean": {
+    "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_progressiveMyelopathy",
+    "text": "adrenomyeloneuropathy spinal cord axonopathy raises myelopathy",
+    "claim": ".effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_progressiveMyelopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "inflammatoryCerebralDemyelination__abnormalPeriventricularWhiteMatterMorphology",
+   "agent": "Inflammatory cerebral demyelination",
+   "effect": "raises",
+   "target": "Abnormal periventricular white matter morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0002518",
+   "placed_by": "is_a: HP:0002500 Abnormal cerebral white matter morphology (parent); anatomy: UBERON:0002437 cerebral hemisphere white matter",
+   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination (the cerebral form's inflammatory lesion) leads to abnormal periventricular white matter morphology (or: Abnormality of the periventricular white matter). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal periventricular white matter morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_inflammatoryCerebralDemyelination_abnormalPeriventricularWhiteMatterMorphology",
+    "text": "inflammatory cerebral demyelination raises abnormal periventricular white matter morphology",
+    "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_abnormalPeriventricularWhiteMatterMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "inflammatoryCerebralDemyelination__diffuseDemyelinationOfTheCerebralWhiteMatter",
+   "agent": "Inflammatory cerebral demyelination",
+   "effect": "raises",
+   "target": "Diffuse demyelination of the cerebral white matter",
+   "checklist": "symptoms",
+   "item_id": "HP:0007162",
+   "placed_by": "is_a: HP:0007305 CNS demyelination (parent)",
+   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination (the cerebral form's inflammatory lesion) leads to diffuse demyelination of the cerebral white matter. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name diffuse demyelination of the cerebral white matter itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_inflammatoryCerebralDemyelination_diffuseDemyelinationOfTheCerebralWhiteMatter",
+    "text": "inflammatory cerebral demyelination raises diffuse demyelination of the cerebral white matter",
+    "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_diffuseDemyelinationOfTheCerebralWhiteMatter)"
+   },
+   "need": 1
+  },
+  {
+   "id": "inflammatoryCerebralDemyelination__cerebralDysmyelination",
+   "agent": "Inflammatory cerebral demyelination",
+   "effect": "raises",
+   "target": "Cerebral dysmyelination",
+   "checklist": "symptoms",
+   "item_id": "HP:0007266",
+   "placed_by": "is_a: HP:0002500 Abnormal cerebral white matter morphology (parent); anatomy: UBERON:0001016 nervous system; UBERON:0001017 central nervous system; UBERON:0002437 cerebral hemisphere white matter",
+   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination (the cerebral form's inflammatory lesion) leads to cerebral dysmyelination (or: Areas of dysmyelination on MRI, Dysmyelination of the brain). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral dysmyelination itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_inflammatoryCerebralDemyelination_cerebralDysmyelination",
+    "text": "inflammatory cerebral demyelination raises cerebral dysmyelination",
+    "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_cerebralDysmyelination)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenocorticalDysfunction__primaryAdrenalInsufficiency",
+   "agent": "Adrenocortical dysfunction",
+   "effect": "raises",
+   "target": "Primary adrenal insufficiency",
+   "checklist": "symptoms",
+   "item_id": "HP:0008207",
+   "placed_by": "is_a: HP:0000846 Adrenal insufficiency (parent)",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to primary adrenal insufficiency (or: Adrenocortical insufficiency, Primary adrenocortical failure). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name primary adrenal insufficiency itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42112257",
+     "22889154",
+     "43090903",
+     "42996728",
+     "32101828",
+     "42105168"
+    ]
+   },
+   "seed_pmids": [
+    "24316281",
+    "42112257",
+    "22889154",
+    "43090903",
+    "42996728",
+    "32101828",
+    "42105168"
+   ],
+   "lean": {
+    "name": "st_adrenocorticalDysfunction_primaryAdrenalInsufficiency",
+    "text": "adrenocortical dysfunction raises primary adrenal insufficiency",
+    "claim": ".effect s_adrenocorticalDysfunction .pos (.phenotype p_primaryAdrenalInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenomyeloneuropathySpinalCordAxonopathy__peripheralNeuropathy",
+   "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "effect": "raises",
+   "target": "Peripheral neuropathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0009830",
+   "placed_by": "hand (G3.12m): the AMN axonopathy reaches the peripheral nerves too",
+   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to peripheral neuropathy (or: Peripheral nerve damage, Peripheral neuritis). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name peripheral neuropathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "22889154",
+     "42310927",
+     "30050403",
+     "30467211",
+     "42036046",
+     "41871978"
+    ]
+   },
+   "seed_pmids": [
+    "22889154",
+    "42310927",
+    "30050403",
+    "30467211",
+    "42036046",
+    "41871978"
+   ],
+   "lean": {
+    "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_peripheralNeuropathy",
+    "text": "adrenomyeloneuropathy spinal cord axonopathy raises peripheral neuropathy",
+    "claim": ".effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_peripheralNeuropathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "veryLongChainFattyAcidAccumulation__peripheralNeuropathy",
+   "agent": "Very long-chain fatty acid accumulation",
+   "effect": "raises",
+   "target": "Peripheral neuropathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0009830",
+   "placed_by": "hand (G3.12m): VLCFA in nerve and Schwann cells injures axons",
+   "meaning": "In adrenoleukodystrophy, very long-chain fatty acid accumulation leads to peripheral neuropathy (or: Peripheral nerve damage, Peripheral neuritis). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name peripheral neuropathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "22889154",
+     "41871978",
+     "42310927",
+     "41667276",
+     "24316281",
+     "31909500"
+    ]
+   },
+   "seed_pmids": [
+    "22889154",
+    "41871978",
+    "42310927",
+    "41667276",
+    "24316281",
+    "31909500"
+   ],
+   "lean": {
+    "name": "st_veryLongChainFattyAcidAccumulation_peripheralNeuropathy",
+    "text": "very long-chain fatty acid accumulation raises peripheral neuropathy",
+    "claim": ".effect s_veryLongChainFattyAcidAccumulation .pos (.phenotype p_peripheralNeuropathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenocorticalDysfunction__abnormalityOfAdrenalPhysiology",
+   "agent": "Adrenocortical dysfunction",
+   "effect": "raises",
+   "target": "Abnormality of adrenal physiology",
+   "checklist": "symptoms",
+   "item_id": "HP:0011733",
+   "placed_by": "is_a: HP:0000846 Adrenal insufficiency (child)",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to abnormality of adrenal physiology. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of adrenal physiology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_adrenocorticalDysfunction_abnormalityOfAdrenalPhysiology",
+    "text": "adrenocortical dysfunction raises abnormality of adrenal physiology",
+    "claim": ".effect s_adrenocorticalDysfunction .pos (.phenotype p_abnormalityOfAdrenalPhysiology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenomyeloneuropathySpinalCordAxonopathy__impairedContinence",
+   "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "effect": "raises",
+   "target": "Impaired continence",
+   "checklist": "symptoms",
+   "item_id": "HP:0031064",
+   "placed_by": "is_a: HP:0000020 Urinary incontinence (child)",
+   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to impaired continence. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name impaired continence itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_impairedContinence",
+    "text": "adrenomyeloneuropathy spinal cord axonopathy raises impaired continence",
+    "claim": ".effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_impairedContinence)"
+   },
+   "need": 1
+  },
+  {
+   "id": "inflammatoryCerebralDemyelination__cognitiveImpairment",
+   "agent": "Inflammatory cerebral demyelination",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "placed_by": "hand (G3.12m): cerebral white matter loss gives cognitive decline",
+   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination (the cerebral form's inflammatory lesion) leads to cognitive impairment. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cognitive impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40744926",
+     "34943935",
+     "42469918",
+     "41667276",
+     "41704776",
+     "43090903"
+    ]
+   },
+   "seed_pmids": [
+    "40744926",
+    "34943935",
+    "42469918",
+    "41667276",
+    "41704776",
+    "43090903"
+   ],
+   "lean": {
+    "name": "st_inflammatoryCerebralDemyelination_cognitiveImpairment",
+    "text": "inflammatory cerebral demyelination raises cognitive impairment",
+    "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenocorticalDysfunction__lipHyperpigmentation",
+   "agent": "Adrenocortical dysfunction",
+   "effect": "raises",
+   "target": "Lip hyperpigmentation",
+   "checklist": "symptoms",
+   "item_id": "HP:0100816",
+   "placed_by": "is_a: HP:0000953 Hyperpigmentation of the skin (parent)",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to lip hyperpigmentation (or: Hyperpigmentation of lip vermillion). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name lip hyperpigmentation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_adrenocorticalDysfunction_lipHyperpigmentation",
+    "text": "adrenocortical dysfunction raises lip hyperpigmentation",
+    "claim": ".effect s_adrenocorticalDysfunction .pos (.phenotype p_lipHyperpigmentation)"
+   },
+   "need": 1
+  }
+ ]
+}
