@@ -108,6 +108,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `colorectal_cancer_join_links.json` with the `G-*` ids. Genes read 7 of 55 now (AXIN2, BMP2, ERBB2, FBXO11, PIK3CA,
   SH2B3, SMAD4, TGFBR2 at the bar; one contested). The off-tissue reliance flagged in G3.17e (e.g. SMAD4, BMP2) is the
   quality concern a full-text rerun would settle. Not free (new model calls for new papers).
+- **G3.21a-k Colorectal: encorafenib shows no opposition after the rerun** (tiny; from G3.21a-f, PR 257, Opus review).
+  On the Europe PMC rerun the single-agent-BRAF-resistance paper (43091971) that refuted encorafenib on PubMed is now
+  read as irrelevant to the encorafenib->WNT/RAS link and supports cetuximab instead, so encorafenib joins with 2
+  supports and 0 refutes. That understates the well-documented monotherapy failure in mCRC (the BEACON rationale for
+  encorafenib + cetuximab). A person checking the marks should weigh restoring a refuting entry.
 - **G3.21a-g Colorectal: join anti-EGFR drugs on the PI3K/Akt step (11)** (tiny; from G3.21a, PR 239). Panitumumab's
   second quote was turned down because it named only PI3K/Akt, which the skeleton models as step 11, not the WNT/RAS
   step (4) it was placed on. Anti-EGFR antibodies act on both; add a PI3K/Akt join link for panitumumab (and cetuximab)

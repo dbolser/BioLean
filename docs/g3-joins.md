@@ -6419,8 +6419,13 @@ most-cited order, after the Opus recheck:
 | encorafenib | WNT and RAS Pathway Cooperation | 0 (1 refuting) | 2 | yes |
 
 Treatments 2 -> 6 of 16 (aflibercept and fruquintinib already joined, G3.21a). Encorafenib's two sound papers are
-BRAF-inhibitor-in-BRAF-mutant-mCRC mechanism quotes; the PubMed-order refutation (single-agent BRAF reactivates EGFR)
-is one sound paper against, so the link is contested-but-supported (2 for). No person has checked the marks.
+BRAF-inhibitor-in-BRAF-mutant-mCRC mechanism quotes, both supporting (0 refuting). The PubMed-order refutation that
+sank it in G3.21a (43091971, single-agent BRAF inhibition reactivates EGFR-driven RAS/MAPK) is now read as *irrelevant*
+to this encorafenib link (a general BRAF-inhibitor sentence, not an encorafenib-specific effect on the step) and
+instead supports **cetuximab** (anti-EGFR blockade prevents that reactivation). So the encorafenib derivation shows no
+opposition, which understates the well-documented failure of single-agent BRAF inhibition in mCRC (the BEACON
+rationale for the encorafenib + cetuximab combination); a person checking the marks should weigh restoring a refuting
+entry for the monotherapy-resistance finding. No person has checked the marks.
 
 **Step links: the signed chain deepened, but no new step counts, and the PDLIM4 branch is confirmed weak.** After the
 Opus recheck the chain links are far above the bar (distinct sound papers): APC loss -> WNT/RAS 7 (was 3), WNT/RAS ->
