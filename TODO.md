@@ -51,6 +51,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.17d-b** TSPOAP1 full-text reread (Opus child, coordinator, started 2026-12-17 15:55 UTC).
 - **G3.17n-a** T2D HNF1B full-text rerun (Opus child, coordinator, started 2026-12-17 15:55 UTC).
 - **G3.21a-e** Colorectal: join symptoms so steps and symptoms leave 0 (Opus child, coordinator, started 2026-12-17 15:05 UTC).
+- **G3.21a (CAD)** Sign and search CAD's skeleton links, join its 2 drugs (Opus child, coordinator, started 2026-12-17).
 
 ## Ready
 
