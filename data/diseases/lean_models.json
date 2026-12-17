@@ -160,9 +160,11 @@
   "coronary_artery_disease": {
    "lean_modules": [
     "BioLean.Lib.Diseases.CoronaryArteryDisease",
-    "BioLean.Lib.Diseases.CoronaryArteryDisease.Joins"
+    "BioLean.Lib.Diseases.CoronaryArteryDisease.Joins",
+    "BioLean.Lib.Diseases.CoronaryArteryDisease.Statements",
+    "BioLean.Lib.Diseases.CoronaryArteryDisease.Chains"
    ],
-   "notes": "G3.3 baseline: the DisMech skeleton from `Coronary_Artery_Disease.yaml` (dismech_skeleton.py). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no step statements yet: its links are unsigned. G3.17b (PR 224): the curated-GO-placed checklist genes searched as an open search; SH2B3 joins, each on the step it acts on (data/evidence/coronary_artery_disease_join_links.json; Joins imports JoinEntities and JoinStatements). Registered by G3.21."
+   "notes": "G3.3 baseline: the DisMech skeleton from `Coronary_Artery_Disease.yaml` (dismech_skeleton.py). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. G3.17b (PR 224) / G3.17b-a (PR 244): the curated-GO-placed checklist genes searched as an open search; 4 join (SH2B3, LPL, CDH13, FTO), each on the step it acts on (data/evidence/coronary_artery_disease_join_links.json; Joins imports JoinEntities and JoinStatements). Registered by G3.21. G3.21a (CAD): the 8 DisMech links signed (data/evidence/coronary_artery_disease_links.json, scripts/diseases/skeleton_links.py) and searched by the G3.5 route (Opus extraction, Haiku check, Opus recheck of every quote); 3 step-to-step/-symptom links reach the 2-paper bar, and the chain plaque rupture and thrombosis -> myocardial infarction counts 1 step and 1 symptom (Statements, Chains). Joins also gains 1 treatment (rivaroxaban on the thrombosis step); bempedoic acid was placed on the LDL-retention step but turned down (its quotes report circulating LDL-C lowering, not wall retention; G3.21a-i)."
   },
   "alzheimers": {
    "lean_modules": [

@@ -118,4 +118,15 @@ def gene_FTO_monocyteRecruitmentAndMacrophageFoamCellFormation : Statement where
     { pmid := 42889010, year := 2026, kind := .review, polarity := .supports, note := "FTO-mediated demethylation inhibits lipid uptake by macrophages by reducing PPARγ protein expression and promotes cholesterol efflux through AMPK phosphorylation, thereby suppressing foam cell formation and the development of atherosclerosis (Yang Z. et al., 2022)." }
   ]
 
+def drug_rivaroxaban_plaqueRuptureAndThrombosis : Statement where
+  id := "drug_rivaroxaban_plaqueRuptureAndThrombosis"
+  text := "rivaroxaban lowers blood coagulation (direct factor Xa inhibitor)"
+  claim := .effect rivaroxaban .neg (.process s_plaqueRuptureAndThrombosis)
+  evidence := [
+    { pmid := 42177743, year := 2026, kind := .observational, polarity := .supports, note := "Direct oral anticoagulants, including factor Xa inhibitors such as rivaroxaban, selectively inhibit factor Xa activity, preventing thrombin generation and subsequent fibrin formation [16]." },
+    { pmid := 43170065, year := 2026, kind := .observational, polarity := .supports, note := "Beyond secondary prevention, a recent randomized pilot trial in patients with STEMI and a large coronary thrombus burden managed with deferred stenting showed that adding low-dose rivaroxaban to dual antiplatelet therapy for five to seven days significantly reduced the thrombus burden assessed by optical coherence tomography [13]." }
+  ]
+
+-- drug_bempedoicAcid_coronaryEndothelialInjuryAndSubendothelialLDLRetention: no sound quote, no statement.
+
 end BioLean.Diseases.CoronaryArteryDisease
