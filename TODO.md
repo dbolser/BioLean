@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.24** Full-text fallback through NCBI's PMC BioC API (Opus child, coordinator, started 2026-12-17 12:40 UTC).
 - **01b-E17** Import program 01b's taxa and rescore, prove Attack2 (Opus child, coordinator, started 2026-12-17 11:55 UTC; the only Lean builder this hour).
 - **G3.21a (Alzheimer's)** Sign and search Alzheimer's skeleton links (Opus child, coordinator, started 2026-12-17 11:55 UTC).
 - **G3.21a (colorectal)** Sign and search colorectal cancer's skeleton links (Opus child, coordinator, started 2026-12-17 11:55 UTC).
