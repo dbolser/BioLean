@@ -34,5 +34,12 @@ def join_gene_PSEN2_amyloidPlaqueFormation : Derivation (.effect g_psen2 .pos (.
 def join_gene_SORL1_amyloidPlaqueFormation : Derivation (.effect g_sorl1 .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_SORL1_amyloidPlaqueFormation
 def join_gene_TREM2_vascularDysfunction : Derivation (.effect g_trem2 .neg (.phenotype s_vascularDysfunction)) := lit gene_TREM2_vascularDysfunction
 -- gene_TSPOAP1_synapticDysfunction: no statement, no join.
+-- drug_aducanumab_amyloidPlaqueFormation: a treatment stated directly on its target; the statement is the join.
+-- drug_donanemab_amyloidPlaqueFormation: a treatment stated directly on its target; the statement is the join.
+-- drug_lecanemab_amyloidPlaqueFormation: a treatment stated directly on its target; the statement is the join.
+-- drug_donepezil_basalForebrainCholinergicNeuronDegeneration: a treatment stated directly on its target; the statement is the join.
+-- drug_galantamine_basalForebrainCholinergicNeuronDegeneration: a treatment stated directly on its target; the statement is the join.
+-- drug_rivastigmine_basalForebrainCholinergicNeuronDegeneration: a treatment stated directly on its target; the statement is the join.
+-- drug_memantine_synapticDysfunction: a treatment stated directly on its target; the statement is the join.
 
 end BioLean.Diseases.Alzheimers
