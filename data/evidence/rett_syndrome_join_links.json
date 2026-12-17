@@ -25,7 +25,7 @@
       "need": 1,
       "lean": {
         "name": "drug_trofinetide_reducedSynapseAndDendriticSpineDensity",
-        "text": "trofinetide lowers reduced synapse and dendritic spine density (restores synapses and dendritic spines)",
+        "text": "trofinetide lowers reduced synapse and dendritic spine density (reported to increase dendritic branching)",
         "claim": ".effect trofinetide .neg (.phenotype s_reducedSynapseAndDendriticSpineDensity)"
       }
     },

@@ -9,7 +9,7 @@ namespace BioLean.Diseases.RettSyndrome
 
 def drug_trofinetide_reducedSynapseAndDendriticSpineDensity : Statement where
   id := "drug_trofinetide_reducedSynapseAndDendriticSpineDensity"
-  text := "trofinetide lowers reduced synapse and dendritic spine density (restores synapses and dendritic spines)"
+  text := "trofinetide lowers reduced synapse and dendritic spine density (reported to increase dendritic branching)"
   claim := .effect trofinetide .neg (.phenotype s_reducedSynapseAndDendriticSpineDensity)
   evidence := [
     { pmid := 37568516, year := 2023, kind := .review, polarity := .supports, note := "According to the sponsor (Acadia Pharmaceuticals and Neuren Pharmaceuticals), Trofinetide improves neuronal and synaptic functioning (synaptic plasticity signals) and morphology (increased branching of dendrites) [35,36,37,38]." }
