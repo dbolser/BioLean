@@ -7031,3 +7031,61 @@ Rerun (cached):
     uv run python scripts/diseases/skeleton_chains.py data/evidence/alzheimers_links.json \
         BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean \
         data/evidence/alzheimers_symptom_links.json BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
+
+## G3.21a-d-b: Alzheimer's symptom search rerun on Europe PMC
+
+**No change in coverage: symptoms stay 6 of 43 (14.0 percent, after G3.21a-d-c joined apathy), steps 16 of 31, and
+the lowest share stays genes (7 of 51, 13.7 percent).** Europe PMC answered again (search about 10 s; its full text still timed out mid-run, so the G3.24 fallback
+read PMC's copies), so the 29 symptom links of G3.21a-d were searched again with `run --refetch-pubmed`: Europe PMC's
+relevance and most-cited orders in place of PubMed's relevance order. Europe PMC deepened the links that had already
+joined but brought no new symptom to the bar.
+
+**Kept, not replaced.** Europe PMC's search returned a mostly different paper set from PubMed's. Taken alone it would
+have lowered symptoms to 3 of 43 (beta-amyloid deposits 2 to 0 papers, senile plaques 2 to 1), because PR 246's papers
+were not read again, not because anything refuted them. So the run used `--keep-earlier --search-anyway`: PR 246's
+quotes stay and the Europe PMC papers add to them (160 quotes), then the Opus recheck of every quote (`check` without
+`BIOLEAN_EPMC_DOWN`) and `review` as in G3.21a-d. 45 quotes count after the review (29 before).
+
+| link | papers with a sound supporting quote, PR 246 | now |
+|---|---|---|
+| Synaptic Dysfunction -> dementia | 1 | 1 (a second, 7566338, rejected: below) |
+| Interneuron Dysfunction -> generalized-onset seizure | 1 | 1 (its quote is about childhood absence epilepsy) |
+| Autophagy-Lysosomal Dysfunction -> senile plaques | 1 | 1, and 1 refuting (42745943: Atg7 deletion lowered plaque burden) |
+| Brain N-Glycan Hyperglycosylation -> cognitive impairment | 1 | 1 (a second, 42680959, rejected: below) |
+| Glymphatic Clearance Failure -> cerebral amyloid angiopathy | 5 | 7 |
+| Glymphatic Clearance Failure -> senile plaques | 2 | 2 (33432186 now unsound on Europe PMC's text; 42683218 new), 1 refuting |
+| Synaptic Dysfunction -> cognitive impairment | 4 | 7 |
+| Interneuron Dysfunction -> cognitive impairment | 5 | 7 |
+| Mitochondrial Quality-Control Failure -> cognitive impairment | 2 | 3 |
+
+None of the three links the board watched crossed the bar. Opus marked two quotes sound that would have lifted two
+links to 2 papers; the Gemini Carbon review read them against their papers, and both are rejected in
+`symptoms-rejected.tsv`, with a third the Sol review caught:
+
+- **7566338** (dementia): "It has been suggested that the physical basis for dementia is structural or functional
+  loss of synapses" is the background hypothesis the paper sets out to test; the study found stronger correlates
+  ("synaptic markers may not be the best structural correlate of dementia"), so the sentence is not its finding.
+- **42329679** (refuting cortical neuron loss -> cerebral cortical atrophy; Sol review): it is about temporal lobe
+  epilepsy, where atrophy may arise without neuron loss; that does not refute that neuron loss causes atrophy.
+- **42680959** (cognitive impairment): the Alzheimer's hyperglycosylation clause only cites Hawkinson 2026
+  (42265388, already the link's one paper), and "result in cognitive dysfunction" cites papers on congenital
+  *hypo*glycosylation; the quote names neither brain nor N-glycan.
+
+Lesson: Opus marks a hedged background sentence or a citation of another paper as sound; a lead reading the
+abstract around the quote catches it. **Cautions.** No person has checked the marks. Cost: search $11.0 (Opus);
+Opus recheck $4.60 in all, about $1.7 for the new quotes and $0.9 for 30 kept quotes whose Europe PMC text differed
+from PubMed's, so their cached check missed (C17). This recheck of all 160 quotes replaces PR 246's `symptoms-opus`
+folder, so `symptoms-opus-combined` is rebuilt from it and G3.21a-d-c's `symptoms-opus-neuropsych`.
+
+    D=data/evidence/alzheimers/symptoms
+    IDS=$(jq -r '[.links[].link]|join(",")' data/evidence/alzheimers/symptoms-opus/summary.json)  # the 29 links
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --keep-earlier --search-anyway --ids $IDS \
+        --links data/evidence/alzheimers_symptom_links.json --out $D \
+        --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected data/evidence/alzheimers/symptoms-rejected.tsv --max-papers 12 \
+        --link-workers 2 --workers 2
+    # symptoms-all-quotes.tsv: the 29 links' rows of $D/marks.tsv (the run was made before G3.21a-d-c's 32 links)
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_symptom_links.json \
+        --ids $IDS --quotes data/evidence/alzheimers/symptoms-all-quotes.tsv \
+        --out data/evidence/alzheimers/symptoms-opus --checker-model opus --workers 3
+    # then the combined folder, review and skeleton_chains.py exactly as in G3.21a-d-c
