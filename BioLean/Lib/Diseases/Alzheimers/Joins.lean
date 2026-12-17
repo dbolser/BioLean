@@ -24,15 +24,15 @@ def join_gene_CD33_neuroinflammation : Derivation (.effect g_cd33 .neg (.phenoty
 def join_gene_GRN_neuronalEndosomalLysosomalAcidificationFailure : Derivation (.effect g_grn .neg (.phenotype s_neuronalEndosomalLysosomalAcidificationFailure)) := lit gene_GRN_neuronalEndosomalLysosomalAcidificationFailure
 -- gene_HFE_neuroinflammation: no statement, no join.
 -- gene_IL34_neurofibrillaryTangleFormation: no statement, no join.
-def join_gene_MME_vascularDysfunction : Derivation (.effect g_mme .neg (.phenotype s_vascularDysfunction)) := lit gene_MME_vascularDysfunction
+-- gene_MME_vascularDysfunction: no statement, no join.
 -- gene_NECTIN2_adaptiveImmuneTCellResponseToTauPathology: no statement, no join.
 def join_gene_PICALM_amyloidPlaqueFormation : Derivation (.effect g_picalm .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_PICALM_amyloidPlaqueFormation
-def join_gene_PLCG2_neuroinflammation : Derivation (.effect g_plcg2 .pos (.phenotype s_neuroinflammation)) := lit gene_PLCG2_neuroinflammation
+-- gene_PLCG2_neuroinflammation: no statement, no join.
 def join_gene_PSEN1_amyloidPlaqueFormation : Derivation (.effect g_psen1 .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_PSEN1_amyloidPlaqueFormation
 def join_gene_PSEN2_amyloidPlaqueFormation : Derivation (.effect g_psen2 .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_PSEN2_amyloidPlaqueFormation
 -- gene_PTK2B_neurofibrillaryTangleFormation: no statement, no join.
 def join_gene_SORL1_amyloidPlaqueFormation : Derivation (.effect g_sorl1 .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_SORL1_amyloidPlaqueFormation
--- gene_TREM2_vascularDysfunction: no statement, no join.
+def join_gene_TREM2_vascularDysfunction : Derivation (.effect g_trem2 .neg (.phenotype s_vascularDysfunction)) := lit gene_TREM2_vascularDysfunction
 -- gene_TSPOAP1_synapticDysfunction: no statement, no join.
 
 end BioLean.Diseases.Alzheimers

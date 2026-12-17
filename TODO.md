@@ -50,6 +50,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **G3.17d-b TSPOAP1's full-text reread (and the full-text lesson)** (tiny; from G3.17d-a, PR 235). G3.17d-a could not
+  refetch TSPOAP1: Europe PMC answered 500/503 for its search throughout, so it stayed on its one seed abstract (0
+  sound quotes). Once Europe PMC is healthy, delete TSPOAP1's `source: pubmed` cache record and rerun from cache
+  (`--ids G-TSPOAP1`), then reread the step-3 sign. Broader lesson for the other rerun siblings (CAD G3.17b-a,
+  colorectal G3.17e-a): full text can *lower* a gene count, not only raise it, because Opus sees variant directions the
+  abstracts hide and the Europe PMC paper set differs from PubMed's — treat the abstract floors as provisional, not
+  lower bounds.
+
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
   their articles from PubMed for every PMID in our evidence. Done for PRs 228 and 229 (no new pair; 3,886 PMIDs, G3.21). Next
   run: after G3.17d-a, b-a or e-a merges (`uv run python scripts/evidence/paper_versions.py`, commit new rows, rerun `g3.py`).
@@ -85,11 +93,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   off-tissue TGF-beta-EMT papers say SMAD4 knockdown reduces invasion; 1 CRC-supporting) and BMP4 (GO says raises
   angiogenesis, but BMP4 inhibits tumour angiogenesis via TSP1 in CRC); reread each `basis` and flip the decision/step
   row if the disease-level direction is settled. APC, FGFR3, TGFBR2 are one paper short. SH2B3 has 1 off-tissue refute.
-- **G3.17d-a Rerun Alzheimer's gene search on Europe PMC full text** (tiny; from PR for G3.17d). The G3.17d run read
-  PubMed abstracts only (Europe PMC down the whole run), so yield is a floor: 10 of 28 searched genes reached the
-  2-paper bar, 44 sound quotes from 300 papers. Once Europe PMC is back, delete the `source: pubmed` cache records and
-  rerun from cache (free); full-text paragraphs may lift PSEN2 and GRN (1 paper each), CD33 (contested) and the 15 genes with no quote. Also worth a
-  reread: ACE and TSPOAP1 signs on step 3 rest on a bare GO term plus a decision (`docs/g3-joins.md`, "G3.17d").
 - **G3.17b-a Rerun CAD's gene search on Europe PMC full text, and reread 3 contested signs** (tiny; from PR 224).
   PR 224 ran on PubMed abstracts only (Europe PMC down), so yield is a floor: only SH2B3 reached the 2-paper bar (36
   searched). Once Europe PMC is back, delete the `source: pubmed` cache records and rerun from cache (free). Three signs
@@ -1172,6 +1175,17 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-17 pull request 235 (G3.17d-a, Opus 5.5): **Alzheimer's rerun on Europe PMC full text; genes 10 -> 7 at the
+  2-paper bar.** Europe PMC was 200 again, so the `source: pubmed` cache records were deleted and the pipeline rerun
+  from cache reading full-text paragraphs (27 of 28 links read 12-19 full-text papers). Full text did not lift the
+  floor: it lowered it (full text gave Opus the variant-direction context abstracts hid; Europe PMC's ranking returned
+  a different paper set from PubMed's). Joined (7): SORL1, ABCA7, ADAM10, PSEN1, BIN1, PICALM, PSEN2. PSEN2 newly
+  joined (1 -> 2 papers); MME, PLCG2, ABI3, APH1B dropped below the bar; CD33 now a refute, GRN still 1 paper. ACE
+  reread: its only full-text quote is about ACE inhibitors, not the gene, so the sign stays the reasoned decision.
+  TSPOAP1's full-text refetch could not complete (Europe PMC 500/503 throughout), so it stayed on its one abstract;
+  its reread is still open (G3.17d-b). `g3.py` (registered by PR 233) now counts Alzheimer's genes 7 of 51. `uv run pytest -q` 516 passed; Diseases builds.
+  `docs/g3-joins.md` "G3.17d-a".
 
 - 2026-12-17 pull request 231 (G2.19f batch 1, Opus 5.5): **processes 314 to 336 of 662 (47.4 to 50.8 percent); G2
   unchanged at 45.3, set by cells (261; the 18 cells already had functions; 210 without mouse, 209 before).** 24
