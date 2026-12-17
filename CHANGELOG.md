@@ -2,6 +2,25 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-17 (G3.15ac: Rett syndrome, autistic behaviour and absent speech)
+
+- **Rett syndrome's lowest share 17.4 to 21.7 percent (symptoms 8 to 10 of 46).** Hand seeds from a PubMed sentence
+  search (Europe PMC down) joined autistic behaviour (spine loss leads to autism-like behaviour, 34781058, 33550075)
+  and gave the soma-size step's incoming link 2 sound papers (16446138, 27781091). A G3.15b turn-down of absent
+  speech's one quote (24605086) was wrong: its second sentence names impaired synaptic plasticity and network
+  dysfunction as the cause, so it is undone. Bruxism, global developmental delay and secondary microcephaly stay
+  short, and step 7 with microcephaly. Detail: `docs/g3-joins.md`, "G3.15ac".
+
+## 2026-12-17 (G3.20: ChEMBL targets do not pick a treatment's step)
+
+- **The automatic route agrees with the hand pick for 2 of 10 sampled treatments (bar: 8), and for 36 of 175 over every
+  hand-joined treatment that names a step.** The route is ChEMBL's target and action, joined to steps through GO
+  (`chembl_target_steps.tsv`, `gene_steps.tsv`). It fails because GO annotates the target's own process, not the disease
+  event the drug changes (96 drugs: no step reached, or another step), because a target reaches a median of 4 steps with
+  nothing to rank them (21), because the target is in a pathogen or is not a protein (28), and because ChEMBL has no
+  mechanism (13). Not built; `data/diseases/joins/treatment_step_check.tsv` stays as a hint. `docs/g3-joins.md`,
+  "G3.20".
+
 ## 2026-12-16 (G3.4d: six marked step terms that do not name their step)
 
 - **6 more steps are local; no G3 share moves.** G3.12g read the 82 steps whose one term DisMech marks INCREASED,

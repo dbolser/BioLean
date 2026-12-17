@@ -5583,6 +5583,109 @@ cache (`~/.cache/biolean/evidence/http`), so a rerun only fetches the 12 links l
     uv run python scripts/diseases/skeleton_chains.py data/evidence/rett_syndrome_links.json \
         BioLean/Lib/Diseases/RettSyndrome/Statements.lean BioLean/Lib/Diseases/RettSyndrome/Chains.lean
 
+## G3.15aa: Rett syndrome, gene and treatment
+
+**Rett syndrome's lowest share 0 to 17.4 percent; symptoms (8 of 46) now set it.** MECP2 joins (gene 0 to 1 of 1) and
+trofinetide joins (treatment 0 to 1 of 1). Steps stay 9 of 10. Registered by G3.17m's `new_links_file` (links file
+and `JoinEntities.lean`, with the drug added by hand), `RettSyndrome.Joins` in `lakefile.toml` and
+`lean_models.json`; the joins test covers Rett syndrome.
+
+| link | step | claim | basis |
+|---|---|---|---|
+| MECP2 | 2, loss of MeCP2 epigenetic regulation | lowers | by hand: no curated-GO row places MECP2 (every step its GO terms reach is local); `gene_link_steps.tsv` reads step 2 as the dysfunction, so the sign flips |
+| trofinetide (CHEMBL197084) | 6, reduced synapse and dendritic spine density | lowers | ChEMBL gives no mechanism; a glypromate (IGF-1 N-terminal tripeptide) analogue said to restore synapses and dendrites |
+
+- *MECP2's step.* Step 2's annotations (epigenetic regulation of gene expression, chromatin organization, RNA
+  splicing, all DYSREGULATED) are what MeCP2 does; step 1 (the variants) is the gene's own change, so not there.
+  `gene_steps.py links rett_syndrome` adds nothing (no `gene_steps.tsv` row), so the link is written by hand, as FXN's
+  meaning was made specific in G3.15e: a quote must name the protein binding methylated DNA, recruiting a
+  co-repressor, or regulating chromatin, transcription or splicing (or its loss abolishing that); a variant alone is
+  not the link, and MECP2 duplication is another disease.
+- *Trofinetide's meaning* requires the drug's name (not glypromate or IGF-1) and a synapse, spine or dendrite
+  outcome; a clinical score (RSBQ, CGI-I), dosing or side effects alone is not the link.
+
+**Search (2026-12-17), Europe PMC down (503) all run, so the PubMed fallback (G3.19).** Opus queries and extraction,
+Haiku checker (`claude` CLI), no seeds; MECP2 12 papers, trofinetide 12 then read to 36 (24 found). Opus rechecked
+every quote, then the lead's read. Cost $1.40 search, $1.18 recheck.
+
+| link | papers read | quotes | Haiku sound | Opus sound | kept after the lead's read |
+|---|---|---|---|---|---|
+| MECP2 | 12 | 17 | 11 | 16 | 16 quotes, 11 papers |
+| trofinetide | 24 | 4 | 3 | 2 | 1 quote, 1 paper |
+
+- **MECP2, kept:** "MeCP2 selectively binds CpG dinucleotides ... and mediates transcriptional repression through
+  interaction with histone deacetylase and the corepressor SIN3A" (10508514), "MeCP2 acts as a molecular 'bridge'
+  between methylated DNA and the co-repressor complex NCoR" (38719804), "When a mutation occurs in the MBD, such as
+  R106W, R133C, and T158M, MECP2 loses its DNA-binding ability and thus cannot regulate gene expression" (40943197),
+  and 8 more. Opus turned down "the biogenesis of heterochromatin compartments does not involve or require MeCP2"
+  (38719804): one chromatin role ruled out, not the regulation the step names.
+- **Trofinetide rests on one review citing the sponsor:** "According to the sponsor (Acadia Pharmaceuticals and Neuren
+  Pharmaceuticals), Trofinetide improves ... morphology (increased branching of dendrites)" (37568516). The lead
+  turned down Opus's second pass, "restores dendritic morphology" (39020317, `joins/rejected.tsv`): the same vague
+  phrase Opus itself turned down in 30918097, under "potential mechanisms have been suggested". The 24 papers read
+  are clinical (trials, approval, diarrhoea); none is a primary mouse study naming trofinetide or NNZ-2566.
+- **Cautions.** The trofinetide join is weak: one secondary source, and the sponsor's word. The primary papers it
+  cites (its refs 35 to 38) or NNZ-2566's preclinical work would make it sound. PubMed's relevance order is not
+  Europe PMC's most-cited order. No person has checked the marks. Chains do not change.
+
+Rerun (cached, so free), `S=rett_syndrome`, `M=RettSyndrome`, then the G3.15i commands from `check` on:
+
+    L=data/evidence/${S}_join_links.json; D=data/evidence/$S/joins
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
+        --checker-model haiku --max-papers 12 --link-workers 2 --rejected $D/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
+        --checker-model haiku --max-papers 36 --ids T-trofinetide --rejected $D/rejected.tsv
+
+## G3.15ac: Rett syndrome, the 5 short symptoms and the soma-size step
+
+**Rett syndrome's lowest share 17.4 to 21.7 percent (symptoms 8 to 10 of 46).** Autistic behaviour and absent speech
+join; global developmental delay, bruxism and secondary microcephaly stay short, and so does step 7 (reduced neuronal
+soma size). That step's incoming link now has 2 sound papers, but the step counts only on a chain to a symptom, and its
+one symptom is microcephaly. Gene, treatment and steps (9 of 10) do not move. 20 chains (16 before).
+
+**Route.** Europe PMC still 503 (2026-12-17), so the lead searched PubMed abstracts sentence by sentence (esearch,
+relevance order, up to 200 abstracts a query; a sentence kept when it names both ends) and added the papers found as
+hand seeds (`HAND_SEEDS["rett_syndrome"]` in `skeleton_links.py`, and the 4 links' `seed_pmids`). Seeds read first
+(`--max-papers 0 --keep-earlier`), then bruxism, microcephaly and developmental delay searched to 24 more papers
+(`--search-anyway`, PubMed fallback). Opus extraction, Haiku checker, Opus recheck of every new sound quote, then the
+lead's D5 read. Model calls about $1.30.
+
+| link | seeds | papers read | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| spine density -> autistic behaviour | 5 | 5 | 2 | 2 | 2 (34781058, 33550075) |
+| gene expression -> soma size | 2 | 2 | 2 | 2 | 2 (16446138, 27781091) |
+| soma size -> secondary microcephaly | 2 | 26 | 0 | | 0 |
+| electrophysiology -> bruxism | 5 | 25 | 0 | | 0 |
+| spine density -> global developmental delay | 0 | 24 | 0 | | 0 |
+| electrophysiology -> absent speech | | | | 1 (G3.15b) | 1 (24605086, turn-down undone) |
+
+- **Autistic behaviour:** "prenatal DEHP exposure induces Nischarin expression, causes dendritic spine loss, and
+  finally leads to autism-like behavior in mouse offspring" (34781058), with the hedged "reduced dendritic length and
+  complexity of branching pattern, and spine density ..., which may contribute to autistic-like behaviors" (33550075).
+  Both are general (toxicant mouse and rat models), which the meaning allows. Turned down by the checkers: 41742408
+  (microglial synaptic pruning leading to autistic-like behaviours; pruning is the process, not reduced density) and
+  32332993 (social behavioural abnormalities, not named as autistic).
+- **Absent speech: the G3.15b turn-down is undone.** 24605086's quote is two sentences: the disease's features,
+  loss of speech among them, then "These symptoms result from an impaired synaptic maturation and plasticity as well
+  as a general dysfunction of MeCP2-deficient neuronal networks". The turn-down read only the first ("names no change
+  in neuronal signalling or electrophysiology as the cause"); the second names synaptic plasticity and network
+  dysfunction, the electrophysiology step's own allowances, as the cause. Opus called it sound in G3.15b. It is one
+  cause for a list of symptoms, not a list of causes for a list (cystinosis's 38393360, G3.15z-a). Removed from
+  `rejected.tsv`; since `review` leaves a rejected row as it is, the link was rerun from cache with `--recheck`.
+- **Soma size, step 7's incoming link:** "loss of BDNF caused smaller brain size, smaller CA2 neurons" (16446138, Bdnf
+  conditional mutant mice, studied for Rett-relevant pathology; the meaning counts one named gene such as BDNF) and
+  "downregulation of rictor and alteration of the mTOR signaling pathway in the Mecp2 A140V brain represents a key
+  element linking MeCP2 mutation to reduced neuronal size" (27781091; Opus notes the downregulation may be of protein,
+  not mRNA).
+- **Not reached.** Microcephaly: the only quote (25792865, Git1 null mice) says neuronal cell bodies were smaller and
+  that "Git1 might be associated with secondary microcephaly", not that the small soma causes it. Rett-specific
+  abstracts list small neurons and small brains side by side (9452924, 12112730) without a cause. Bruxism: every
+  abstract sentence ties it to "central neurotransmission" or arousal, mostly hedged; none to excitability or synaptic
+  transmission as the meaning names them. Global developmental delay: no abstract names fewer synapses or spines as
+  its cause; Rett's early development is near normal, so the symptom may fit the disease poorly.
+- **Cautions.** No person has checked the marks. Both autism quotes and both soma quotes come from models that are
+  not Rett (toxicants, Bdnf mutants), allowed by "in this disease or in general". PubMed abstracts only.
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
@@ -5812,6 +5915,60 @@ activation links already sit. CLNK moves by hand to step 1 (`gene_link_decisions
 rewritten to lymphocyte (or mast-cell immunoreceptor) activation. No search: CLNK had no sound quote, so nothing
 moves. Its cached marks were checked against the old meaning; a new search should recheck them. Rerun as G3.4c.
 
+## G3.12r-a: malaria, the gene and treatments joined
+
+**Malaria's lowest share 0 to 13.3 percent; symptoms (2 of 15) now set it.** The checklist gene ABO joins (genes 0 to
+1 of 1, 100 percent) and 13 of the 18 checklist antimalarials join (treatments 0 to 13 of 18, 72.2 percent); steps stay
+2 of 14 and symptoms 2 of 15, so symptoms are now the floor. Registered as `Malaria.Joins` (`JoinEntities.lean` with
+the 18 drugs, `Joins` in `lakefile.toml` and `lean_models.json`; the small-disease joins test covers malaria). The
+malaria half of G3.12r-a; cystic fibrosis was a separate agent.
+
+| link | step | claim | basis |
+|---|---|---|---|
+| ABO | 8, ABO-dependent rosetting and severe malaria risk | raises | the A/B antigen the gene's glycosyltransferase builds is the rosetting receptor; non-O groups form larger rosettes, O is protective |
+| 16 blood schizonticides | 3, erythrocytic schizont rupture and malaria paroxysm | lowers | each kills the asexual intraerythrocytic (blood-stage) parasite, so erythrocytic schizogony and the febrile paroxysm fall |
+| primaquine, tafenoquine | 10, hypnozoite persistence and vivax relapse | lowers | 8-aminoquinolines kill the dormant liver-stage hypnozoite (radical cure), preventing P. vivax/ovale relapse |
+
+**Search (2026-12-17), Europe PMC 503 all run, so every search and fetch went through the PubMed fallback (G3.19).**
+Opus 5.5 queries and extraction, Haiku 5.5 checker (`claude` CLI), 12 papers a link beyond seeds, `"need": 1` (small
+disease), then an Opus recheck of every quote (`check --checker-model opus` on `all-quotes.tsv`), then `review
+--recheck`. Cost: search $5.61, recheck $2.79. 52 sound quotes.
+
+- **ABO (gene), kept:** "Rosetting iRBCs show a 'preference' for uninfected A or B RBCs, and form larger, more stable
+  rosettes than with O RBCs ... The protection against severe malaria associated with blood group O" (37708213, 2023
+  review). One sound paper (the bar for a small disease).
+- **Joined treatments (13):** amodiaquine, chloroquine, halofantrine, lumefantrine, mefloquine (4-aminoquinolines /
+  aryl-amino-alcohols, haem/hemozoin), artemisinin, artemether, artenimol, artesunate (endoperoxides), atovaquone
+  (cytochrome bc1), doxycycline (apicoplast), and primaquine, tafenoquine (8-aminoquinolines, hypnozoites). Examples:
+  "Artemisinin derivatives ... are effective at killing all asexual blood stages of P. falciparum" (31210357);
+  "Doxycycline is a slow-acting blood schizontocidal agent" (26555664); "Complete inhibition of trophozoite and
+  schizont maturation occurred in the wells containing 400 ng/ml of artesunate" (24663013); "Tafenoquine is an
+  alternative anti-relapse treatment for vivax malaria" (33306921).
+- **Not reached (5 treatments):** hydroxychloroquine (no quote found — it is not a first-line antimalarial in modern
+  use), quinine (the two quotes were about haem morphology and sequestration catalysis, not killing the blood-stage
+  parasite), proguanil (quotes named only its metabolite cycloguanil's DHFR action, not proguanil killing the
+  parasite), pyrimethamine (one quote, an anticancer/antibacterial DHFR aside), artemotil (one quote, not sound). These
+  are search misses under PubMed's relevance order, not modelling gaps; a rerun once Europe PMC is back may find
+  parasite-killing quotes for quinine, proguanil and pyrimethamine.
+- **Cautions.** No person has checked the marks. Many kept quotes are from reviews. PubMed's relevance order is not
+  Europe PMC's most-cited order, so a rerun once Europe PMC is back may read other papers (to prefer Europe PMC again,
+  delete the cache records whose `source` is `pubmed`).
+
+Rerun (cached, so free except new NCBI fetches), then the review and render:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/malaria_join_links.json \
+        --out data/evidence/malaria/joins --lean BioLean/Lib/Diseases/Malaria/JoinStatements.lean \
+        --searcher-model opus --checker-model haiku --rejected data/evidence/malaria/joins/rejected.tsv \
+        --max-papers 12 --link-workers 3
+    cp data/evidence/malaria/joins/marks.tsv data/evidence/malaria/joins/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/malaria_join_links.json \
+        --quotes data/evidence/malaria/joins/all-quotes.tsv --out data/evidence/malaria/joins-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/malaria_join_links.json \
+        --out data/evidence/malaria/joins --recheck data/evidence/malaria/joins-opus \
+        --rejected data/evidence/malaria/joins/rejected.tsv --lean BioLean/Lib/Diseases/Malaria/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/malaria_join_links.json \
+        BioLean/Lib/Diseases/Malaria/JoinStatements.lean BioLean/Lib/Diseases/Malaria/Joins.lean
+
 ## G3.17b: coronary artery disease, the 36 curated GO-placed genes searched
 
 **Genes 1 of 36 at the 2-paper bar (SH2B3).** Open Europe PMC/PubMed search (not Reactome-seeded, per G3.17v/PR 218),
@@ -5911,3 +6068,83 @@ marks.
         --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+## G3.20: does the ChEMBL target route pick the step a person picked?
+
+**Step out before more hand joins (rule 4).** Each disease's treatments are joined to a step by a person reading the
+drug's mechanism. G3.12 already imports ChEMBL's mechanism of action (target and action) and joins a human target
+protein to the steps whose GO process it works in (`chembl_target_steps.tsv`); G3.17 places checklist genes the same
+way (`gene_steps.tsv`). G3.20 asks whether that route could replace the hand pick, leaving the evidence search only to
+confirm. **It cannot: 2 of the 10 sampled treatments agree, against the bar of 8.**
+
+**The test.** `scripts/diseases/treatment_step_check.py` reads every treatment link in the join link files, takes the
+step the person chose, and compares it with the route's first pick: the step reached by `part` before `regulates`,
+curated annotation before IEA-only, then the narrowest step process (G3.12's proposed first guess). It writes one row
+per link to `data/diseases/joins/treatment_step_check.tsv`.
+
+**The sample of 10** (the two drugs the board named, the three kinds of cystic fibrosis drug, two malaria drugs with
+different targets, and one each from three other diseases):
+
+| disease | drug | ChEMBL target, action | hand step | route's first pick (all steps reached) | result |
+|---|---|---|---|---|---|
+| Cystinosis | cysteamine | cystine (a small molecule), reducing agent | 2 | none | fails: the target is not a protein |
+| Rett syndrome | trofinetide | none ("Unknown") | 6 | none | fails: no mechanism in ChEMBL |
+| Cystic fibrosis | ivacaftor | CFTR, positive modulator | 1 | 1 (1, 4, 16, 25) | **agrees** |
+| Cystic fibrosis | tobramycin | bacterial ribosome (*Pseudomonas*), inhibitor | 8 | none | fails: the target is in a bacterium |
+| Cystic fibrosis | dornase alfa | DNA, hydrolytic enzyme | 6 | none | fails: the target is not a protein |
+| Malaria | chloroquine | ferriprotoporphyrin IX (*Plasmodium*), inhibitor | 3 | none | fails: the target is in the parasite |
+| Malaria | atovaquone | cytochrome b (*Plasmodium*), inhibitor | 3 | none | fails: the target is in the parasite |
+| Atypical HUS | eculizumab | C5, inhibitor | 5 | 2 (2, 4) | fails: another step |
+| Fabry disease | migalastat | GLA, stabiliser | 1 | 1 (1, 2) | **agrees** |
+| Parkinson's | levodopa | DRD3, agonist | 2 | 26 (2, 21, 26) | fails: the hand step is reached but is not the first pick |
+
+Counting a hit whenever the hand step is anywhere among the steps reached gives 3 of 10. The malaria and Rett links
+are read from their open pull requests (225 and 222); the other seven diseases are on main.
+
+**All hand-joined treatments, to check the sample is fair.** 194 links in 15 diseases on main; 213 with malaria (18)
+and Rett (1):
+
+| result | meaning | on main (194) | with malaria and Rett (213) |
+|---|---|---:|---:|
+| `agree` | the first pick is the hand step | 36 | 36 |
+| `in_set` | the hand step is reached, but is not the first pick | 21 | 21 |
+| `other_step` | steps are reached, none of them the hand step | 39 | 39 |
+| `no_go_route` | a human protein target, and no GO or Reactome line puts it in a step's process | 55 | 57 |
+| `pathogen_target` | every target is in a parasite or bacterium | 5 | 16 |
+| `non_protein_target` | the target is a substrate, DNA or a gene | 12 | 12 |
+| `no_mechanism` | ChEMBL has no mechanism with a target | 7 | 13 |
+| `hand_not_a_step` | the hand link is on a symptom (19 rheumatoid arthritis drugs), nothing to compare | 19 | 19 |
+
+Of the 175 links on main that name a step, the first pick agrees for 36 (20.6 percent), and the hand step is somewhere
+among the steps reached for 57 (32.6 percent). Even those 36 overstate the route: 15 are factor VIII and similar products for
+hemophilia A (one drug class, one step), and 13 are asthma drugs whose hand picks were made from the
+same ChEMBL mechanisms (G3.8c), so they are not an independent check.
+
+**Why it fails, in order of size.**
+
+1. **GO does not put the target in the step (57 drugs, plus 39 on another step).** The step is a disease event and
+   the target is where the drug binds; GO annotates the protein's own process. Rasagiline's target MAO-B is annotated to
+   dopamine catabolism, which is not under the dopamine transmission step. Eculizumab's C5 is annotated to complement
+   activation (steps 2 and 4), and the person chose the membrane attack complex step that C5 cleavage leads to.
+   Metformin's targets are respiratory chain subunits, and the person chose hepatic glucose output.
+2. **A target reaches several steps and nothing ranks them (21 drugs).** A drug with a route reaches a median of 4
+   steps. The narrowest process is right for 36 and wrong for 21 where the hand step was available.
+3. **The target is not a human protein (28 drugs).** Antimalarials and antibiotics act on the pathogen; enzyme
+   replacement drugs are listed with their substrate as the target (agalsidase: globotriaosylceramide); cysteamine
+   acts on cystine. No GO line for a human protein can place these.
+4. **ChEMBL has no mechanism (13 drugs)**: trofinetide, the artemisinins, primaquine, mannitol, acetylcysteine.
+5. **The action gives the sign on the target, not on the step.** Ivacaftor is a positive modulator of CFTR and the hand
+   link says it lowers "CFTR Dysfunction"; turning one into the other needs the step read as a loss or a gain, which is
+   the same hand reading `gene_link_steps.tsv` already records for genes.
+
+**Where the route does work.** When the target is the disease's own GO-placed checklist gene (31 drugs: CFTR
+modulators, migalastat, factor VIII products, anti-IL-5 and anti-IL-4R antibodies, sulfonylureas), the hand step is among
+the gene's placed steps for 24. That is the case a person also finds easiest, so it saves little.
+
+**Decision.** Do not build the route as a replacement for the hand pick. The step pick is a minute of reading per drug
+class; the cost of a treatment join is the quote search, which this route does not shorten. `treatment_step_check.tsv`
+stays as a hint for the next disease: read its `route_steps` column before choosing a step, and expect it to be empty or
+on another step for four drugs in five.
+
+Rerun (after `chembl_mechanisms.py`, `target_steps.py` and `gene_steps.py`):
+
+    uv run python scripts/diseases/treatment_step_check.py

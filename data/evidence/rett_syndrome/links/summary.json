@@ -2,6 +2,7 @@
  "mode": "run",
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -77,16 +78,20 @@
   {
    "link": "dysregulatedNeuronalGeneExpression__reducedNeuronalSomaSize",
    "statement": "Dysregulated Neuronal Gene Expression raises Reduced Neuronal Soma Size",
-   "papers_read": 24,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
-   "sound_supports": 0,
+   "papers_read": 2,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.608617,
-   "cost_checker_usd": 0.002912,
-   "cost_per_sound_quote_usd": null
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.069718,
+   "cost_checker_usd": 0.006735,
+   "cost_per_sound_quote_usd": 0.038227,
+   "seed_pmids": 2,
+   "seed_papers_read": 2,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
   },
   {
    "link": "dysregulatedNeuronalGeneExpression__corticalExcitationInhibitionImbalance",
@@ -203,30 +208,38 @@
   {
    "link": "reducedSynapseAndDendriticSpineDensity__autisticBehavior",
    "statement": "Reduced Synapse and Dendritic Spine Density raises Autistic Behavior",
-   "papers_read": 24,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
-   "sound_supports": 0,
+   "papers_read": 5,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.504851,
-   "cost_checker_usd": 0.002828,
-   "cost_per_sound_quote_usd": null
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.132102,
+   "cost_checker_usd": 0.008307,
+   "cost_per_sound_quote_usd": 0.070205,
+   "seed_pmids": 5,
+   "seed_papers_read": 5,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
   },
   {
    "link": "reducedNeuronalSomaSize__secondaryMicrocephaly",
    "statement": "Reduced Neuronal Soma Size raises Secondary Microcephaly",
-   "papers_read": 24,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
+   "papers_read": 26,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.410518,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null
+   "cost_searcher_usd": 0.452477,
+   "cost_checker_usd": 0.001363,
+   "cost_per_sound_quote_usd": null,
+   "seed_pmids": 2,
+   "seed_papers_read": 2,
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
   },
   {
    "link": "alteredNeuronalCalciumSignalingAndElectrophysiology__seizures",
@@ -287,30 +300,34 @@
   {
    "link": "alteredNeuronalCalciumSignalingAndElectrophysiology__lossOfSpokenLanguage",
    "statement": "Altered Neuronal Calcium Signaling and Electrophysiology raises Loss of Spoken Language",
-   "papers_read": 23,
+   "papers_read": 0,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
-   "sound_supports": 0,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.492776,
+   "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.001495,
-   "cost_per_sound_quote_usd": null
+   "cost_per_sound_quote_usd": 0.001495
   },
   {
    "link": "alteredNeuronalCalciumSignalingAndElectrophysiology__bruxism",
    "statement": "Altered Neuronal Calcium Signaling and Electrophysiology raises Bruxism",
-   "papers_read": 20,
+   "papers_read": 25,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.188847,
+   "cost_searcher_usd": 0.256967,
    "cost_checker_usd": 0.001289,
-   "cost_per_sound_quote_usd": null
+   "cost_per_sound_quote_usd": null,
+   "seed_pmids": 5,
+   "seed_papers_read": 5,
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
   },
   {
    "link": "alteredNeuronalCalciumSignalingAndElectrophysiology__sleepDisturbance",
@@ -411,11 +428,12 @@
    "cost_per_sound_quote_usd": 0.040353
   }
  ],
- "cost_searcher_usd": 14.539126,
- "cost_checker_usd": 0.214162,
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.001495,
+ "links_not_run": 28,
  "links_waiting": 0,
- "sound_quotes": 84,
- "cost_total_usd": 14.753288,
- "cost_per_sound_quote_usd": 0.175634,
- "checker_cost_per_sound_quote_usd": 0.00255
+ "sound_quotes": 89,
+ "cost_total_usd": 0.001495,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }
