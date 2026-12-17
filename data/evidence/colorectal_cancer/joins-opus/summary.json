@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/colorectal_cancer/joins-opus/haiku-sound.tsv",
+ "quotes_from": "data/evidence/colorectal_cancer/joins/all-quotes.tsv",
  "links": [
   {
    "link": "G-AMER1",
@@ -29,8 +29,8 @@
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.095983,
-   "cost_per_sound_quote_usd": 0.095983
+   "cost_checker_usd": 0.133254,
+   "cost_per_sound_quote_usd": 0.133254
   },
   {
    "link": "G-AXIN2",
@@ -43,7 +43,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
+   "cost_checker_usd": 0.170685,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -57,8 +57,8 @@
    "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.177509,
-   "cost_per_sound_quote_usd": 0.05917
+   "cost_checker_usd": 0.651746,
+   "cost_per_sound_quote_usd": 0.217249
   },
   {
    "link": "G-BMP4",
@@ -85,7 +85,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
+   "cost_checker_usd": 0.197406,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -99,7 +99,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
+   "cost_checker_usd": 0.123414,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -113,7 +113,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
+   "cost_checker_usd": 0.115943,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -127,7 +127,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
+   "cost_checker_usd": 0.09269,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -141,7 +141,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
+   "cost_checker_usd": 0.027117,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -155,8 +155,8 @@
    "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.054518,
-   "cost_per_sound_quote_usd": 0.027259
+   "cost_checker_usd": 0.146739,
+   "cost_per_sound_quote_usd": 0.07337
   },
   {
    "link": "G-FBXO11",
@@ -169,8 +169,8 @@
    "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.243755,
-   "cost_per_sound_quote_usd": 0.060939
+   "cost_checker_usd": 0.520898,
+   "cost_per_sound_quote_usd": 0.130224
   },
   {
    "link": "G-FGFR2",
@@ -183,7 +183,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
+   "cost_checker_usd": 0.062202,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -197,8 +197,8 @@
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.036172,
-   "cost_per_sound_quote_usd": 0.036172
+   "cost_checker_usd": 0.129363,
+   "cost_per_sound_quote_usd": 0.129363
   },
   {
    "link": "G-FLCN",
@@ -211,7 +211,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
+   "cost_checker_usd": 0.153069,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -225,7 +225,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
+   "cost_checker_usd": 0.124902,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -239,8 +239,8 @@
    "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.124893,
-   "cost_per_sound_quote_usd": 0.041631
+   "cost_checker_usd": 0.243089,
+   "cost_per_sound_quote_usd": 0.08103
   },
   {
    "link": "G-PTGER4",
@@ -267,8 +267,8 @@
    "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.158325,
-   "cost_per_sound_quote_usd": 0.031665
+   "cost_checker_usd": 0.273448,
+   "cost_per_sound_quote_usd": 0.05469
   },
   {
    "link": "G-SMAD4",
@@ -281,8 +281,8 @@
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.145072,
-   "cost_per_sound_quote_usd": 0.048357
+   "cost_checker_usd": 0.225395,
+   "cost_per_sound_quote_usd": 0.075132
   },
   {
    "link": "G-SMAD7",
@@ -309,15 +309,113 @@
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.036396,
-   "cost_per_sound_quote_usd": 0.036396
+   "cost_checker_usd": 0.223741,
+   "cost_per_sound_quote_usd": 0.223741
+  },
+  {
+   "link": "T-bevacizumab",
+   "statement": "bevacizumab lowers Angiogenic remodeling / tumour angiogenesis (the step Angiogenic Remodeling, step 8)",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.028766,
+   "cost_per_sound_quote_usd": 0.028766
+  },
+  {
+   "link": "T-aflibercept",
+   "statement": "aflibercept lowers Angiogenic remodeling / tumour angiogenesis (the step Angiogenic Remodeling, step 8)",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.121204,
+   "cost_per_sound_quote_usd": 0.030301
+  },
+  {
+   "link": "T-fruquintinib",
+   "statement": "fruquintinib lowers Angiogenic remodeling / tumour angiogenesis (the step Angiogenic Remodeling, step 8)",
+   "papers_read": null,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.221014,
+   "cost_per_sound_quote_usd": 0.044203
+  },
+  {
+   "link": "T-regorafenib",
+   "statement": "regorafenib lowers Angiogenic remodeling / tumour angiogenesis (the step Angiogenic Remodeling, step 8)",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.101501,
+   "cost_per_sound_quote_usd": 0.101501
+  },
+  {
+   "link": "T-cetuximab",
+   "statement": "cetuximab lowers Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation, step 4)",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.100448,
+   "cost_per_sound_quote_usd": 0.100448
+  },
+  {
+   "link": "T-panitumumab",
+   "statement": "panitumumab lowers Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation, step 4)",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.090608,
+   "cost_per_sound_quote_usd": 0.045304
+  },
+  {
+   "link": "T-encorafenib",
+   "statement": "encorafenib lowers Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation, step 4)",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 0,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.040039,
+   "cost_per_sound_quote_usd": 0.040039
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.127011,
+ "cost_checker_usd": 4.373069,
  "links_waiting": 0,
- "sound_quotes": 24,
- "cost_total_usd": 1.127011,
- "cost_per_sound_quote_usd": 0.046959,
- "checker_cost_per_sound_quote_usd": 0.046959
+ "sound_quotes": 39,
+ "cost_total_usd": 4.373069,
+ "cost_per_sound_quote_usd": 0.11213,
+ "checker_cost_per_sound_quote_usd": 0.11213
 }
