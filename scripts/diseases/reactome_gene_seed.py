@@ -29,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gene_routes as gr  # noqa: E402
 import target_steps as ts  # noqa: E402
+from gene_steps import merge_by_slug  # noqa: E402
 
 bl = ts.bl
 bl.URL.setdefault("reactome_pmids", f"https://download.reactome.org/{bl.REACTOME_RELEASE}/ReactionPMIDS.txt")
@@ -135,7 +136,8 @@ def main(argv: list[str]) -> int:
         same_cited = {r["gene"] for r in d_rows if r["match"] == "same_step" and r["pmids"]}
         other = {r["gene"] for r in d_rows} - same
         print(f"{slug}\t{len({r['gene'] for r in mine})}\t{len(same)}\t{len(same_cited)}\t{len(other)}")
-    ts.write_tsv(args.out, COLUMNS, rows)
+    existing = ts.read_tsv(args.out) if args.out.exists() else []
+    ts.write_tsv(args.out, COLUMNS, merge_by_slug(existing, rows, args.slugs))  # a subset run keeps other diseases
     return 0
 
 
