@@ -53,7 +53,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - **G3.21 Register the coronary artery disease and Alzheimer's models in `lean_models.json`** (tiny; from PRs 224,
   228). `g3.py` shows both at 0 percent because neither model is registered, so their joined genes (CAD SH2B3 and
-  others; Alzheimer's 12 of 51) are counted only by hand. Register both, rerun `g3.py`, put the real lowest shares on
+  others; Alzheimer's 10 of 51) are counted only by hand. Register both, rerun `g3.py`, put the real lowest shares on
   the G3 goal line. Do after PR 228 (and colorectal's PR) merge.
 - **G3.20a Replacement products take the deficient gene's step** (small, low priority; from G3.20). The one class where
   a rule matched every hand pick: a drug that supplies the disease gene's own product (enzyme replacement, clotting
@@ -85,9 +85,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   full-text paragraphs, lower yield); prefer a cached rerun once Europe PMC is back. As G3.17b, write the step/decision
   rows and read every `basis` before the search. (In progress on `t3/colorectal-gene-searches`.)
 - **G3.17d-a Rerun Alzheimer's gene search on Europe PMC full text** (tiny; from PR for G3.17d). The G3.17d run read
-  PubMed abstracts only (Europe PMC down the whole run), so yield is a floor: 12 of 28 searched genes reached the
-  2-paper bar, 45 sound quotes from 300 papers. Once Europe PMC is back, delete the `source: pubmed` cache records and
-  rerun from cache (free); full-text paragraphs may lift PSEN2 (1 paper) and the 15 genes with no quote. Also worth a
+  PubMed abstracts only (Europe PMC down the whole run), so yield is a floor: 10 of 28 searched genes reached the
+  2-paper bar, 44 sound quotes from 300 papers. Once Europe PMC is back, delete the `source: pubmed` cache records and
+  rerun from cache (free); full-text paragraphs may lift PSEN2 and GRN (1 paper each), CD33 (contested) and the 15 genes with no quote. Also worth a
   reread: ACE and TSPOAP1 signs on step 3 rest on a bare GO term plus a decision (`docs/g3-joins.md`, "G3.17d").
 - **G3.17b-a Rerun CAD's gene search on Europe PMC full text, and reread 3 contested signs** (tiny; from PR 224).
   PR 224 ran on PubMed abstracts only (Europe PMC down), so yield is a floor: only SH2B3 reached the 2-paper bar (36
@@ -1166,9 +1166,10 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-17 PR for G3.17d (Opus 5.5): **Alzheimer's 28 curated-GO-placed genes searched as an open search; 12 join
-  at the 2-paper bar (genes 0 to 12 of 51).** ADAM10, ABCA7, BIN1, SORL1, PICALM, ABI3, APH1B, PLCG2, CD33, GRN, MME,
-  PSEN1. PSEN2 one paper; 15 genes no sound quote. 300 papers, 45 sound quotes (all supporting), Opus recheck; no
+- 2026-12-17 PR for G3.17d (Opus 5.5): **Alzheimer's 28 curated-GO-placed genes searched as an open search; 10 join
+  at the 2-paper bar (genes 0 to 10 of 51).** ADAM10, ABCA7, BIN1, SORL1, PICALM, ABI3, APH1B, PLCG2, MME, PSEN1.
+  PSEN2 and GRN one paper (GRN's second was its own preprint, turned down); CD33 contested (1 paper each way); 15 genes
+  no sound quote. 300 papers, 44 sound quotes (40 supporting, 4 refuting), Opus recheck; no
   person has checked the marks. 9 step rows + 4 decision rows signed the links (read every basis, G3.17l): ABCA7
   flipped to lowers, PLCG2 moved to step 5, ACE/TSPOAP1 signed on the bare step-3 GO term. Europe PMC was down, so
   PubMed abstracts only (no full text): yield is a floor, rerun is G3.17d-a. g3.py still shows 0 (the Alzheimer's

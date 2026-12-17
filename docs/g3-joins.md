@@ -6095,7 +6095,7 @@ Rerun (after `chembl_mechanisms.py`, `target_steps.py` and `gene_steps.py`):
     uv run python scripts/diseases/treatment_step_check.py
 ## G3.17d: Alzheimer's disease, the 28 curated GO-placed genes searched
 
-**Genes 12 of 51 at the 2-paper bar.** Open Europe PMC/PubMed search (not Reactome-seeded, per G3.17v/PR 218),
+**Genes 10 of 51 at the 2-paper bar.** Open Europe PMC/PubMed search (not Reactome-seeded, per G3.17v/PR 218),
 Haiku searcher and checker at 12 papers a link, then an Opus recheck of every Haiku-sound quote. PR for G3.17d.
 
 **Sign curation (read every basis, G3.17l).** 9 step rows (`gene_link_steps.tsv`) say how each step's GO term reads
@@ -6112,13 +6112,24 @@ moved from step 1 to step 5 (its microglial neuroinflammation role, not amyloid)
 E-utilities and read abstracts with no full-text paragraphs. Yield is a floor; the cached rerun on Europe PMC full
 text is G3.17d-a.
 
-**Result.** 300 papers read, 45 sound quotes after the Opus recheck (all supporting; no sound refutation). 12 genes
-reach the 2-paper bar; PSEN2 has one supporting paper; the other 15 searched genes have no sound quote.
+**Result.** 300 papers read, 44 sound quotes after the Opus recheck and one turn-down (40 supporting, 4 refuting:
+CD33 39088031, PICALM 36552756 and 39596030, PLCG2 34607960). 10 genes reach the 2-paper bar; CD33, GRN and PSEN2 have one supporting paper each; the other 15 searched genes have no
+sound quote.
+
+**Correction (Codex review of PR 228): 10, not 12.** The first write-up counted CD33 and GRN by hand. CD33's two
+sound quotes are one supporting (33539598, knockout raises IL1B/IL8) and one refuting (39088031, knockdown suppresses
+pro-inflammatory cytokines): one paper each way, so it is contested, not joined, and `summary.json` never marked it
+as meeting the bar. GRN's two supporting papers are one paper: 36865171 is the bioRxiv preprint of 37974165 (same
+title, authors and result). The preprint is turned down in `joins/rejected.tsv` (counted once, as the published
+article), so GRN has 1 paper. No general preprint rule was added: a title-match rule over every `marks.tsv` finds
+only this pair, a 2015/2017 pair of versions of one Cochrane review (cystic fibrosis vitamin K, 25879106 and
+28829533) and a false match (two different conference abstracts titled "Abstract supplement").
 
 | | genes |
 |---|---|
-| **Joined, 2+ supporting papers (12):** | ADAM10 (7, α-secretase precludes amyloidogenic processing), ABCA7 (6, loss raises BACE1/Aβ), BIN1 (5), SORL1 (5, SORLA retains APP, lowers Aβ), PICALM (4), ABI3 (3, raises cellular senescence), APH1B (3, γ-secretase subunit), PLCG2 (3, microglial inflammation), CD33 (2, inhibitory receptor lowers cytokines), GRN (2, supports lysosomal acidification), MME (2, neprilysin clears vascular Aβ), PSEN1 (2, γ-secretase) |
-| **One supporting paper:** | PSEN2 (γ-secretase) |
+| **Joined, 2+ supporting papers (10):** | ADAM10 (7, α-secretase precludes amyloidogenic processing), ABCA7 (6, loss raises BACE1/Aβ), BIN1 (5), SORL1 (5, SORLA retains APP, lowers Aβ), PICALM (4), ABI3 (3, raises cellular senescence), APH1B (3, γ-secretase subunit), PLCG2 (3, microglial inflammation), MME (2, neprilysin clears vascular Aβ), PSEN1 (2, γ-secretase) |
+| **One supporting paper:** | PSEN2 (γ-secretase), GRN (supports lysosomal acidification; its second paper is the first's preprint) |
+| **Contested, one paper each way:** | CD33 (knockout raises cytokines, 33539598; knockdown lowers them, 39088031) |
 | **No sound quote (the rest):** | ABCA1, ACE, APOE, APP, CASS4, CD2AP, CLU, CR1, CTSH, HFE, IL34, NECTIN2, PTK2B, TREM2, TSPOAP1 |
 
 No person has checked the marks. The dysfunction-flip signs read correctly in the quotes (ABCA7 loss raises Aβ; PGRN

@@ -91,7 +91,6 @@ def gene_GRN_neuronalEndosomalLysosomalAcidificationFailure : Statement where
   text := "GRN lowers neuronal endosomal-lysosomal acidification failure"
   claim := .effect g_grn .neg (.phenotype s_neuronalEndosomalLysosomalAcidificationFailure)
   evidence := [
-    { pmid := 36865171, year := 2023, kind := .inVitro, polarity := .supports, note := "Using fluorescence microscopy, we confirmed that PGRN-deficient lysosomes are less acidic and have decreased cathepsin B activity compared to WT lysosomes." },
     { pmid := 37974165, year := 2023, kind := .inVitro, polarity := .supports, note := "Using fluorescence microscopy, we confirmed that PGRN-deficient lysosomes are less acidic and have decreased cathepsin B enzymatic activity compared to WT lysosomes." }
   ]
 
