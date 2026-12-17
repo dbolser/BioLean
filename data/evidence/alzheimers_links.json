@@ -1,0 +1,933 @@
+{
+ "_about": "The 57 DisMech links of Alzheimer disease (BioLean/Lib/Diseases/Alzheimers.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar).",
+ "context": "Alzheimer disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Alzheimers"
+  ],
+  "namespace": "BioLean.Diseases.Alzheimers"
+ },
+ "links": [
+  {
+   "id": "amyloidPlaqueFormation__neurofibrillaryTangleFormation",
+   "agent": "Amyloid Plaque Formation",
+   "effect": "raises",
+   "target": "Neurofibrillary Tangle Formation",
+   "meaning": "In Alzheimer disease, amyloid plaque formation leads to neurofibrillary tangle formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "25941885"
+   ],
+   "lean": {
+    "name": "st_amyloidPlaqueFormation_neurofibrillaryTangleFormation",
+    "text": "amyloid plaque formation raises neurofibrillary tangle formation",
+    "claim": ".effect s_amyloidPlaqueFormation .pos (.phenotype s_neurofibrillaryTangleFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "amyloidPlaqueFormation__synapticDysfunction",
+   "agent": "Amyloid Plaque Formation",
+   "effect": "raises",
+   "target": "Synaptic Dysfunction",
+   "meaning": "In Alzheimer disease, amyloid plaque formation leads to synaptic dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "22351073"
+   ],
+   "lean": {
+    "name": "st_amyloidPlaqueFormation_synapticDysfunction",
+    "text": "amyloid plaque formation raises synaptic dysfunction",
+    "claim": ".effect s_amyloidPlaqueFormation .pos (.phenotype s_synapticDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "amyloidPlaqueFormation__neuroinflammation",
+   "agent": "Amyloid Plaque Formation",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "In Alzheimer disease, amyloid plaque formation leads to neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "23930978"
+   ],
+   "lean": {
+    "name": "st_amyloidPlaqueFormation_neuroinflammation",
+    "text": "amyloid plaque formation raises neuroinflammation",
+    "claim": ".effect s_amyloidPlaqueFormation .pos (.phenotype s_neuroinflammation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__synapticDysfunction",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Synaptic Dysfunction",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to synaptic dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "27662312"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_synapticDysfunction",
+    "text": "neurofibrillary tangle formation raises synaptic dysfunction",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype s_synapticDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__necroptoticNeuronalDeath",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Necroptotic Neuronal Death",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to necroptotic neuronal death. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35971179"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_necroptoticNeuronalDeath",
+    "text": "neurofibrillary tangle formation raises necroptotic neuronal death",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.process s_necroptoticNeuronalDeath)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__intercellularTauTransmissionViaExtracellularVesicles",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Intercellular Tau Transmission via Extracellular Vesicles",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to intercellular tau transmission via extracellular vesicles. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42372723"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_intercellularTauTransmissionViaExtracellularVesicles",
+    "text": "neurofibrillary tangle formation raises intercellular tau transmission via extracellular vesicles",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype s_intercellularTauTransmissionViaExtracellularVesicles)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__agnosia",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Agnosia",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to agnosia. The quote must name agnosia (failure to recognise objects, faces or sounds despite intact senses) itself, not a broader or neighbouring term (D5), and say that neurofibrillary tangle formation causes or contributes to it (in Alzheimer disease or in general).",
+   "seed_pmids": [
+    "26962052"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_agnosia",
+    "text": "neurofibrillary tangle formation raises disturbed sensory perception",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_agnosia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__aphasia",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Aphasia",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to aphasia. The quote must name aphasia (language impairment) itself, not a broader or neighbouring term (D5), and say that neurofibrillary tangle formation causes or contributes to it (in Alzheimer disease or in general).",
+   "seed_pmids": [
+    "26962052"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_aphasia",
+    "text": "neurofibrillary tangle formation raises aphasia",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_aphasia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__corticalAndEntorhinalNeuronalLoss",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Cortical and Entorhinal Neuronal Loss",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to cortical and entorhinal neuronal loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "9005861",
+    "8699259"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_corticalAndEntorhinalNeuronalLoss",
+    "text": "neurofibrillary tangle formation raises cortical and entorhinal neuronal loss",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.process s_corticalAndEntorhinalNeuronalLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__basalForebrainCholinergicNeuronDegeneration",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to basal forebrain cholinergic neuron degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "27811848"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_basalForebrainCholinergicNeuronDegeneration",
+    "text": "neurofibrillary tangle formation lowers synaptic transmission, cholinergic",
+    "claim": ".effect s_neurofibrillaryTangleFormation .neg (.process s_basalForebrainCholinergicNeuronDegeneration)"
+   },
+   "need": 2
+  },
+  {
+   "id": "synapticDysfunction__corticalStructuralConnectivityDegeneration",
+   "agent": "Synaptic Dysfunction",
+   "effect": "raises",
+   "target": "Cortical Structural Connectivity Degeneration",
+   "meaning": "In Alzheimer disease, synaptic dysfunction leads to cortical structural connectivity degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "23380151"
+   ],
+   "lean": {
+    "name": "st_synapticDysfunction_corticalStructuralConnectivityDegeneration",
+    "text": "synaptic dysfunction raises cortical structural connectivity degeneration",
+    "claim": ".effect s_synapticDysfunction .pos (.phenotype s_corticalStructuralConnectivityDegeneration)"
+   },
+   "need": 2
+  },
+  {
+   "id": "synapticDysfunction__memoryLoss",
+   "agent": "Synaptic Dysfunction",
+   "effect": "raises",
+   "target": "Memory Loss",
+   "meaning": "In Alzheimer disease, synaptic dysfunction leads to memory loss. The quote must name memory loss or memory impairment (episodic memory decline counts; \"cognitive decline\" or \"dementia\" alone does not) itself, not a broader or neighbouring term (D5), and say that synaptic dysfunction causes or contributes to it (in Alzheimer disease or in general).",
+   "seed_pmids": [
+    "27662312"
+   ],
+   "lean": {
+    "name": "st_synapticDysfunction_memoryLoss",
+    "text": "synaptic dysfunction raises memory impairment",
+    "claim": ".effect s_synapticDysfunction .pos (.phenotype p_memoryLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalStructuralConnectivityDegeneration__memoryLoss",
+   "agent": "Cortical Structural Connectivity Degeneration",
+   "effect": "raises",
+   "target": "Memory Loss",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to memory loss. The quote must name memory loss or memory impairment (episodic memory decline counts; \"cognitive decline\" or \"dementia\" alone does not) itself, not a broader or neighbouring term (D5), and say that cortical structural connectivity degeneration causes or contributes to it (in Alzheimer disease or in general).",
+   "seed_pmids": [
+    "23294972"
+   ],
+   "lean": {
+    "name": "st_corticalStructuralConnectivityDegeneration_memoryLoss",
+    "text": "cortical structural connectivity degeneration raises memory impairment",
+    "claim": ".effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_memoryLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neuroinflammation__amyloidPlaqueFormation",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Amyloid Plaque Formation",
+   "meaning": "In Alzheimer disease, neuroinflammation leads to amyloid plaque formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "29293211"
+   ],
+   "lean": {
+    "name": "st_neuroinflammation_amyloidPlaqueFormation",
+    "text": "neuroinflammation raises amyloid plaque formation",
+    "claim": ".effect s_neuroinflammation .pos (.phenotype s_amyloidPlaqueFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neuroinflammation__neurofibrillaryTangleFormation",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Neurofibrillary Tangle Formation",
+   "meaning": "In Alzheimer disease, neuroinflammation leads to neurofibrillary tangle formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34100905"
+   ],
+   "lean": {
+    "name": "st_neuroinflammation_neurofibrillaryTangleFormation",
+    "text": "neuroinflammation raises neurofibrillary tangle formation",
+    "claim": ".effect s_neuroinflammation .pos (.phenotype s_neurofibrillaryTangleFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neuroinflammation__oxidativeStress",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Oxidative Stress",
+   "meaning": "In Alzheimer disease, neuroinflammation leads to oxidative stress. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21546088"
+   ],
+   "lean": {
+    "name": "st_neuroinflammation_oxidativeStress",
+    "text": "neuroinflammation raises oxidative stress",
+    "claim": ".effect s_neuroinflammation .pos (.phenotype s_oxidativeStress)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neuroinflammation__vascularDysfunction",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Vascular Dysfunction",
+   "meaning": "In Alzheimer disease, neuroinflammation leads to vascular dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36293539"
+   ],
+   "lean": {
+    "name": "st_neuroinflammation_vascularDysfunction",
+    "text": "neuroinflammation raises vascular dysfunction",
+    "claim": ".effect s_neuroinflammation .pos (.phenotype s_vascularDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neuroinflammation__senescentCellAccumulation",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Senescent Cell Accumulation",
+   "meaning": "In Alzheimer disease, neuroinflammation leads to senescent cell accumulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "23770676"
+   ],
+   "lean": {
+    "name": "st_neuroinflammation_senescentCellAccumulation",
+    "text": "neuroinflammation raises senescent cell accumulation",
+    "claim": ".effect s_neuroinflammation .pos (.process s_senescentCellAccumulation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "oxidativeStress__synapticDysfunction",
+   "agent": "Oxidative Stress",
+   "effect": "raises",
+   "target": "Synaptic Dysfunction",
+   "meaning": "In Alzheimer disease, oxidative stress leads to synaptic dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34416493"
+   ],
+   "lean": {
+    "name": "st_oxidativeStress_synapticDysfunction",
+    "text": "oxidative stress raises synaptic dysfunction",
+    "claim": ".effect s_oxidativeStress .pos (.phenotype s_synapticDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "mitochondrialQualityControlFailure__amyloidPlaqueFormation",
+   "agent": "Mitochondrial Quality-Control Failure",
+   "effect": "raises",
+   "target": "Amyloid Plaque Formation",
+   "meaning": "In Alzheimer disease, mitochondrial quality-control failure leads to amyloid plaque formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "30742114"
+   ],
+   "lean": {
+    "name": "st_mitochondrialQualityControlFailure_amyloidPlaqueFormation",
+    "text": "autophagy of mitochondrion lowers amyloid plaque formation",
+    "claim": ".effect s_mitochondrialQualityControlFailure .neg (.phenotype s_amyloidPlaqueFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "mitochondrialQualityControlFailure__neurofibrillaryTangleFormation",
+   "agent": "Mitochondrial Quality-Control Failure",
+   "effect": "raises",
+   "target": "Neurofibrillary Tangle Formation",
+   "meaning": "In Alzheimer disease, mitochondrial quality-control failure leads to neurofibrillary tangle formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "30742114"
+   ],
+   "lean": {
+    "name": "st_mitochondrialQualityControlFailure_neurofibrillaryTangleFormation",
+    "text": "autophagy of mitochondrion lowers neurofibrillary tangle formation",
+    "claim": ".effect s_mitochondrialQualityControlFailure .neg (.phenotype s_neurofibrillaryTangleFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "mitochondrialQualityControlFailure__memoryLoss",
+   "agent": "Mitochondrial Quality-Control Failure",
+   "effect": "raises",
+   "target": "Memory Loss",
+   "meaning": "In Alzheimer disease, mitochondrial quality-control failure leads to memory loss. The quote must name memory loss or memory impairment (episodic memory decline counts; \"cognitive decline\" or \"dementia\" alone does not) itself, not a broader or neighbouring term (D5), and say that mitochondrial quality-control failure causes or contributes to it (in Alzheimer disease or in general).",
+   "seed_pmids": [
+    "30742114"
+   ],
+   "lean": {
+    "name": "st_mitochondrialQualityControlFailure_memoryLoss",
+    "text": "autophagy of mitochondrion lowers memory impairment",
+    "claim": ".effect s_mitochondrialQualityControlFailure .neg (.phenotype p_memoryLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "mitochondrialQualityControlFailure__neuroinflammation",
+   "agent": "Mitochondrial Quality-Control Failure",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "In Alzheimer disease, mitochondrial quality-control failure leads to neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21151103",
+    "30742114"
+   ],
+   "lean": {
+    "name": "st_mitochondrialQualityControlFailure_neuroinflammation",
+    "text": "autophagy of mitochondrion lowers neuroinflammation",
+    "claim": ".effect s_mitochondrialQualityControlFailure .neg (.phenotype s_neuroinflammation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "vascularDysfunction__amyloidPlaqueFormation",
+   "agent": "Vascular Dysfunction",
+   "effect": "raises",
+   "target": "Amyloid Plaque Formation",
+   "meaning": "In Alzheimer disease, vascular dysfunction leads to amyloid plaque formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28902142"
+   ],
+   "lean": {
+    "name": "st_vascularDysfunction_amyloidPlaqueFormation",
+    "text": "vascular dysfunction raises amyloid plaque formation",
+    "claim": ".effect s_vascularDysfunction .pos (.phenotype s_amyloidPlaqueFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "vascularDysfunction__synapticDysfunction",
+   "agent": "Vascular Dysfunction",
+   "effect": "raises",
+   "target": "Synaptic Dysfunction",
+   "meaning": "In Alzheimer disease, vascular dysfunction leads to synaptic dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36293539"
+   ],
+   "lean": {
+    "name": "st_vascularDysfunction_synapticDysfunction",
+    "text": "vascular dysfunction raises synaptic dysfunction",
+    "claim": ".effect s_vascularDysfunction .pos (.phenotype s_synapticDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "glymphaticClearanceFailure__amyloidPlaqueFormation",
+   "agent": "Glymphatic Clearance Failure",
+   "effect": "raises",
+   "target": "Amyloid Plaque Formation",
+   "meaning": "In Alzheimer disease, glymphatic clearance failure leads to amyloid plaque formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28899014",
+    "29632177"
+   ],
+   "lean": {
+    "name": "st_glymphaticClearanceFailure_amyloidPlaqueFormation",
+    "text": "glymphatic clearance failure raises amyloid plaque formation",
+    "claim": ".effect s_glymphaticClearanceFailure .pos (.phenotype s_amyloidPlaqueFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "autophagyLysosomalDysfunction__amyloidPlaqueFormation",
+   "agent": "Autophagy-Lysosomal Dysfunction",
+   "effect": "raises",
+   "target": "Amyloid Plaque Formation",
+   "meaning": "In Alzheimer disease, autophagy-lysosomal dysfunction leads to amyloid plaque formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "18497889"
+   ],
+   "lean": {
+    "name": "st_autophagyLysosomalDysfunction_amyloidPlaqueFormation",
+    "text": "autophagy-lysosomal dysfunction raises amyloid plaque formation",
+    "claim": ".effect s_autophagyLysosomalDysfunction .pos (.phenotype s_amyloidPlaqueFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "autophagyLysosomalDysfunction__neurofibrillaryTangleFormation",
+   "agent": "Autophagy-Lysosomal Dysfunction",
+   "effect": "raises",
+   "target": "Neurofibrillary Tangle Formation",
+   "meaning": "In Alzheimer disease, autophagy-lysosomal dysfunction leads to neurofibrillary tangle formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "22998728"
+   ],
+   "lean": {
+    "name": "st_autophagyLysosomalDysfunction_neurofibrillaryTangleFormation",
+    "text": "autophagy-lysosomal dysfunction raises neurofibrillary tangle formation",
+    "claim": ".effect s_autophagyLysosomalDysfunction .pos (.phenotype s_neurofibrillaryTangleFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "hsv1ReactivationInRORBGlutamatergicNeurons__synapticDysfunction",
+   "agent": "HSV-1 Reactivation in RORB+ Glutamatergic Neurons",
+   "effect": "raises",
+   "target": "Synaptic Dysfunction",
+   "meaning": "In Alzheimer disease, hsv-1 reactivation in rorb+ glutamatergic neurons leads to synaptic dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42094473"
+   ],
+   "lean": {
+    "name": "st_hsv1ReactivationInRORBGlutamatergicNeurons_synapticDysfunction",
+    "text": "hsv-1 reactivation in rorb+ glutamatergic neurons raises synaptic dysfunction",
+    "claim": ".effect s_hsv1ReactivationInRORBGlutamatergicNeurons .pos (.phenotype s_synapticDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "intercellularTauTransmissionViaExtracellularVesicles__neurofibrillaryTangleFormation",
+   "agent": "Intercellular Tau Transmission via Extracellular Vesicles",
+   "effect": "raises",
+   "target": "Neurofibrillary Tangle Formation",
+   "meaning": "In Alzheimer disease, intercellular tau transmission via extracellular vesicles leads to neurofibrillary tangle formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42372723"
+   ],
+   "lean": {
+    "name": "st_intercellularTauTransmissionViaExtracellularVesicles_neurofibrillaryTangleFormation",
+    "text": "intercellular tau transmission via extracellular vesicles raises neurofibrillary tangle formation",
+    "claim": ".effect s_intercellularTauTransmissionViaExtracellularVesicles .pos (.phenotype s_neurofibrillaryTangleFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "parp1MediatedParthanatos__neuroinflammation",
+   "agent": "PARP1-Mediated Parthanatos",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "In Alzheimer disease, parp1-mediated parthanatos leads to neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42413719"
+   ],
+   "lean": {
+    "name": "st_parp1MediatedParthanatos_neuroinflammation",
+    "text": "parp1-mediated parthanatos raises neuroinflammation",
+    "claim": ".effect s_parp1MediatedParthanatos .pos (.phenotype s_neuroinflammation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "parp1MediatedParthanatos__oxidativeStress",
+   "agent": "PARP1-Mediated Parthanatos",
+   "effect": "raises",
+   "target": "Oxidative Stress",
+   "meaning": "In Alzheimer disease, parp1-mediated parthanatos leads to oxidative stress. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42413719"
+   ],
+   "lean": {
+    "name": "st_parp1MediatedParthanatos_oxidativeStress",
+    "text": "parp1-mediated parthanatos raises oxidative stress",
+    "claim": ".effect s_parp1MediatedParthanatos .pos (.phenotype s_oxidativeStress)"
+   },
+   "need": 2
+  },
+  {
+   "id": "parp1MediatedParthanatos__mitochondrialQualityControlFailure",
+   "agent": "PARP1-Mediated Parthanatos",
+   "effect": "raises",
+   "target": "Mitochondrial Quality-Control Failure",
+   "meaning": "In Alzheimer disease, parp1-mediated parthanatos leads to mitochondrial quality-control failure. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42413719"
+   ],
+   "lean": {
+    "name": "st_parp1MediatedParthanatos_mitochondrialQualityControlFailure",
+    "text": "parp1-mediated parthanatos lowers autophagy of mitochondrion",
+    "claim": ".effect s_parp1MediatedParthanatos .neg (.process s_mitochondrialQualityControlFailure)"
+   },
+   "need": 2
+  },
+  {
+   "id": "adaptiveImmuneTCellResponseToTauPathology__synapticDysfunction",
+   "agent": "Adaptive Immune T Cell Response to Tau Pathology",
+   "effect": "raises",
+   "target": "Synaptic Dysfunction",
+   "meaning": "In Alzheimer disease, adaptive immune t cell response to tau pathology leads to synaptic dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36890231"
+   ],
+   "lean": {
+    "name": "st_adaptiveImmuneTCellResponseToTauPathology_synapticDysfunction",
+    "text": "adaptive immune t cell response to tau pathology raises synaptic dysfunction",
+    "claim": ".effect s_adaptiveImmuneTCellResponseToTauPathology .pos (.phenotype s_synapticDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "muscarinicM1ReceptorSignalingLoss__amyloidPlaqueFormation",
+   "agent": "Muscarinic M1 Receptor Signaling Loss",
+   "effect": "raises",
+   "target": "Amyloid Plaque Formation",
+   "meaning": "In Alzheimer disease, muscarinic m1 receptor signaling loss leads to amyloid plaque formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "16504943",
+    "21704011"
+   ],
+   "lean": {
+    "name": "st_muscarinicM1ReceptorSignalingLoss_amyloidPlaqueFormation",
+    "text": "muscarinic m1 receptor signaling loss raises amyloid plaque formation",
+    "claim": ".effect s_muscarinicM1ReceptorSignalingLoss .pos (.phenotype s_amyloidPlaqueFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "muscarinicM1ReceptorSignalingLoss__neurofibrillaryTangleFormation",
+   "agent": "Muscarinic M1 Receptor Signaling Loss",
+   "effect": "raises",
+   "target": "Neurofibrillary Tangle Formation",
+   "meaning": "In Alzheimer disease, muscarinic m1 receptor signaling loss leads to neurofibrillary tangle formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21704011"
+   ],
+   "lean": {
+    "name": "st_muscarinicM1ReceptorSignalingLoss_neurofibrillaryTangleFormation",
+    "text": "muscarinic m1 receptor signaling loss raises neurofibrillary tangle formation",
+    "claim": ".effect s_muscarinicM1ReceptorSignalingLoss .pos (.phenotype s_neurofibrillaryTangleFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__muscarinicM1ReceptorSignalingLoss",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Muscarinic M1 Receptor Signaling Loss",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to muscarinic m1 receptor signaling loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "7058341"
+   ],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_muscarinicM1ReceptorSignalingLoss",
+    "text": "synaptic transmission, cholinergic lowers muscarinic m1 receptor signaling loss",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype s_muscarinicM1ReceptorSignalingLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__corticalAndEntorhinalNeuronalLoss",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Cortical and Entorhinal Neuronal Loss",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to cortical and entorhinal neuronal loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "27811848"
+   ],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_corticalAndEntorhinalNeuronalLoss",
+    "text": "synaptic transmission, cholinergic lowers cortical and entorhinal neuronal loss",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.process s_corticalAndEntorhinalNeuronalLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__memoryLoss",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Memory Loss",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to memory loss. The quote must name memory loss or memory impairment (episodic memory decline counts; \"cognitive decline\" or \"dementia\" alone does not) itself, not a broader or neighbouring term (D5), and say that basal forebrain cholinergic neuron degeneration causes or contributes to it (in Alzheimer disease or in general).",
+   "seed_pmids": [
+    "7046051",
+    "27811848"
+   ],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_memoryLoss",
+    "text": "synaptic transmission, cholinergic lowers memory impairment",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_memoryLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__memoryLoss",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Memory Loss",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to memory loss. The quote must name memory loss or memory impairment (episodic memory decline counts; \"cognitive decline\" or \"dementia\" alone does not) itself, not a broader or neighbouring term (D5), and say that cortical and entorhinal neuronal loss causes or contributes to it (in Alzheimer disease or in general).",
+   "seed_pmids": [
+    "9005861",
+    "8699259"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_memoryLoss",
+    "text": "cortical and entorhinal neuronal loss raises memory impairment",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_memoryLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "complementMediatedMicroglialSynapseElimination__synapticDysfunction",
+   "agent": "Complement-Mediated Microglial Synapse Elimination",
+   "effect": "raises",
+   "target": "Synaptic Dysfunction",
+   "meaning": "In Alzheimer disease, complement-mediated microglial synapse elimination leads to synaptic dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "27033548"
+   ],
+   "lean": {
+    "name": "st_complementMediatedMicroglialSynapseElimination_synapticDysfunction",
+    "text": "complement-mediated microglial synapse elimination raises synaptic dysfunction",
+    "claim": ".effect s_complementMediatedMicroglialSynapseElimination .pos (.phenotype s_synapticDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neuronalEndosomalLysosomalAcidificationFailure__amyloidPlaqueFormation",
+   "agent": "Neuronal Endosomal-Lysosomal Acidification Failure",
+   "effect": "raises",
+   "target": "Amyloid Plaque Formation",
+   "meaning": "In Alzheimer disease, neuronal endosomal-lysosomal acidification failure leads to amyloid plaque formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35654956"
+   ],
+   "lean": {
+    "name": "st_neuronalEndosomalLysosomalAcidificationFailure_amyloidPlaqueFormation",
+    "text": "neuronal endosomal-lysosomal acidification failure raises amyloid plaque formation",
+    "claim": ".effect s_neuronalEndosomalLysosomalAcidificationFailure .pos (.phenotype s_amyloidPlaqueFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neuronalEndosomalLysosomalAcidificationFailure__autophagyLysosomalDysfunction",
+   "agent": "Neuronal Endosomal-Lysosomal Acidification Failure",
+   "effect": "raises",
+   "target": "Autophagy-Lysosomal Dysfunction",
+   "meaning": "In Alzheimer disease, neuronal endosomal-lysosomal acidification failure leads to autophagy-lysosomal dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37494443"
+   ],
+   "lean": {
+    "name": "st_neuronalEndosomalLysosomalAcidificationFailure_autophagyLysosomalDysfunction",
+    "text": "neuronal endosomal-lysosomal acidification failure raises autophagy-lysosomal dysfunction",
+    "claim": ".effect s_neuronalEndosomalLysosomalAcidificationFailure .pos (.phenotype s_autophagyLysosomalDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "selectiveVulnerabilityOfRORBEntorhinalExcitatoryNeurons__neurofibrillaryTangleFormation",
+   "agent": "Selective Vulnerability of RORB+ Entorhinal Excitatory Neurons",
+   "effect": "raises",
+   "target": "Neurofibrillary Tangle Formation",
+   "meaning": "In Alzheimer disease, selective vulnerability of rorb+ entorhinal excitatory neurons leads to neurofibrillary tangle formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "33432193"
+   ],
+   "lean": {
+    "name": "st_selectiveVulnerabilityOfRORBEntorhinalExcitatoryNeurons_neurofibrillaryTangleFormation",
+    "text": "selective vulnerability of rorb+ entorhinal excitatory neurons raises neurofibrillary tangle formation",
+    "claim": ".effect s_selectiveVulnerabilityOfRORBEntorhinalExcitatoryNeurons .pos (.phenotype s_neurofibrillaryTangleFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "necroptoticNeuronalDeath__neuroinflammation",
+   "agent": "Necroptotic Neuronal Death",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "In Alzheimer disease, necroptotic neuronal death leads to neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28758999"
+   ],
+   "lean": {
+    "name": "st_necroptoticNeuronalDeath_neuroinflammation",
+    "text": "necroptotic neuronal death raises neuroinflammation",
+    "claim": ".effect s_necroptoticNeuronalDeath .pos (.phenotype s_neuroinflammation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "necroptoticNeuronalDeath__corticalAndEntorhinalNeuronalLoss",
+   "agent": "Necroptotic Neuronal Death",
+   "effect": "raises",
+   "target": "Cortical and Entorhinal Neuronal Loss",
+   "meaning": "In Alzheimer disease, necroptotic neuronal death leads to cortical and entorhinal neuronal loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28758999"
+   ],
+   "lean": {
+    "name": "st_necroptoticNeuronalDeath_corticalAndEntorhinalNeuronalLoss",
+    "text": "necroptotic neuronal death raises cortical and entorhinal neuronal loss",
+    "claim": ".effect s_necroptoticNeuronalDeath .pos (.process s_corticalAndEntorhinalNeuronalLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "senescentCellAccumulation__neurofibrillaryTangleFormation",
+   "agent": "Senescent Cell Accumulation",
+   "effect": "raises",
+   "target": "Neurofibrillary Tangle Formation",
+   "meaning": "In Alzheimer disease, senescent cell accumulation leads to neurofibrillary tangle formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "30232451"
+   ],
+   "lean": {
+    "name": "st_senescentCellAccumulation_neurofibrillaryTangleFormation",
+    "text": "senescent cell accumulation raises neurofibrillary tangle formation",
+    "claim": ".effect s_senescentCellAccumulation .pos (.phenotype s_neurofibrillaryTangleFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "senescentCellAccumulation__neuroinflammation",
+   "agent": "Senescent Cell Accumulation",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "In Alzheimer disease, senescent cell accumulation leads to neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "30936558"
+   ],
+   "lean": {
+    "name": "st_senescentCellAccumulation_neuroinflammation",
+    "text": "senescent cell accumulation raises neuroinflammation",
+    "claim": ".effect s_senescentCellAccumulation .pos (.phenotype s_neuroinflammation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "oligodendrocyteAndMyelinDysfunction__amyloidPlaqueFormation",
+   "agent": "Oligodendrocyte and Myelin Dysfunction",
+   "effect": "raises",
+   "target": "Amyloid Plaque Formation",
+   "meaning": "In Alzheimer disease, oligodendrocyte and myelin dysfunction leads to amyloid plaque formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37258678"
+   ],
+   "lean": {
+    "name": "st_oligodendrocyteAndMyelinDysfunction_amyloidPlaqueFormation",
+    "text": "oligodendrocyte and myelin dysfunction raises amyloid plaque formation",
+    "claim": ".effect s_oligodendrocyteAndMyelinDysfunction .pos (.phenotype s_amyloidPlaqueFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "microglialLipidDropletAccumulation__neurofibrillaryTangleFormation",
+   "agent": "Microglial Lipid Droplet Accumulation",
+   "effect": "raises",
+   "target": "Neurofibrillary Tangle Formation",
+   "meaning": "In Alzheimer disease, microglial lipid droplet accumulation leads to neurofibrillary tangle formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "38480892"
+   ],
+   "lean": {
+    "name": "st_microglialLipidDropletAccumulation_neurofibrillaryTangleFormation",
+    "text": "microglial lipid droplet accumulation raises neurofibrillary tangle formation",
+    "claim": ".effect s_microglialLipidDropletAccumulation .pos (.phenotype s_neurofibrillaryTangleFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "microglialLipidDropletAccumulation__neuroinflammation",
+   "agent": "Microglial Lipid Droplet Accumulation",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "In Alzheimer disease, microglial lipid droplet accumulation leads to neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "31959936"
+   ],
+   "lean": {
+    "name": "st_microglialLipidDropletAccumulation_neuroinflammation",
+    "text": "microglial lipid droplet accumulation raises neuroinflammation",
+    "claim": ".effect s_microglialLipidDropletAccumulation .pos (.phenotype s_neuroinflammation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "interneuronDysfunctionAndNetworkHypersynchrony__memoryLoss",
+   "agent": "Interneuron Dysfunction and Network Hypersynchrony",
+   "effect": "raises",
+   "target": "Memory Loss",
+   "meaning": "In Alzheimer disease, interneuron dysfunction and network hypersynchrony leads to memory loss. The quote must name memory loss or memory impairment (episodic memory decline counts; \"cognitive decline\" or \"dementia\" alone does not) itself, not a broader or neighbouring term (D5), and say that interneuron dysfunction and network hypersynchrony causes or contributes to it (in Alzheimer disease or in general).",
+   "seed_pmids": [
+    "22541439",
+    "27696483"
+   ],
+   "lean": {
+    "name": "st_interneuronDysfunctionAndNetworkHypersynchrony_memoryLoss",
+    "text": "interneuron dysfunction and network hypersynchrony raises memory impairment",
+    "claim": ".effect s_interneuronDysfunctionAndNetworkHypersynchrony .pos (.phenotype p_memoryLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "interneuronDysfunctionAndNetworkHypersynchrony__seizures",
+   "agent": "Interneuron Dysfunction and Network Hypersynchrony",
+   "effect": "raises",
+   "target": "Seizures",
+   "meaning": "In Alzheimer disease, interneuron dysfunction and network hypersynchrony leads to seizures. The quote must name seizures or epileptic activity in people (subclinical epileptiform discharges alone do not) itself, not a broader or neighbouring term (D5), and say that interneuron dysfunction and network hypersynchrony causes or contributes to it (in Alzheimer disease or in general).",
+   "seed_pmids": [
+    "22541439",
+    "27696483"
+   ],
+   "lean": {
+    "name": "st_interneuronDysfunctionAndNetworkHypersynchrony_seizures",
+    "text": "interneuron dysfunction and network hypersynchrony raises seizure",
+    "claim": ".effect s_interneuronDysfunctionAndNetworkHypersynchrony .pos (.phenotype p_seizures)"
+   },
+   "need": 2
+  },
+  {
+   "id": "tauInducedNucleocytoplasmicTransportFailure__neurofibrillaryTangleFormation",
+   "agent": "Tau-Induced Nucleocytoplasmic Transport Failure",
+   "effect": "raises",
+   "target": "Neurofibrillary Tangle Formation",
+   "meaning": "In Alzheimer disease, tau-induced nucleocytoplasmic transport failure leads to neurofibrillary tangle formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "30189209"
+   ],
+   "lean": {
+    "name": "st_tauInducedNucleocytoplasmicTransportFailure_neurofibrillaryTangleFormation",
+    "text": "nucleocytoplasmic transport lowers neurofibrillary tangle formation",
+    "claim": ".effect s_tauInducedNucleocytoplasmicTransportFailure .neg (.phenotype s_neurofibrillaryTangleFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "scarna13NuclearNcRNAUpregulation__neurofibrillaryTangleFormation",
+   "agent": "scaRNA13 Nuclear ncRNA Upregulation",
+   "effect": "raises",
+   "target": "Neurofibrillary Tangle Formation",
+   "meaning": "In Alzheimer disease, scarna13 nuclear ncrna upregulation leads to neurofibrillary tangle formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42432296"
+   ],
+   "lean": {
+    "name": "st_scarna13NuclearNcRNAUpregulation_neurofibrillaryTangleFormation",
+    "text": "scarna13 nuclear ncrna upregulation raises neurofibrillary tangle formation",
+    "claim": ".effect s_scarna13NuclearNcRNAUpregulation .pos (.phenotype s_neurofibrillaryTangleFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "brainNGlycanHyperglycosylation__memoryLoss",
+   "agent": "Brain N-Glycan Hyperglycosylation",
+   "effect": "raises",
+   "target": "Memory Loss",
+   "meaning": "In Alzheimer disease, brain n-glycan hyperglycosylation leads to memory loss. The quote must name memory loss or memory impairment (episodic memory decline counts; \"cognitive decline\" or \"dementia\" alone does not) itself, not a broader or neighbouring term (D5), and say that brain n-glycan hyperglycosylation causes or contributes to it (in Alzheimer disease or in general).",
+   "seed_pmids": [
+    "42265388"
+   ],
+   "lean": {
+    "name": "st_brainNGlycanHyperglycosylation_memoryLoss",
+    "text": "brain n-glycan hyperglycosylation raises memory impairment",
+    "claim": ".effect s_brainNGlycanHyperglycosylation .pos (.phenotype p_memoryLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "microMKKS63MicroproteinDepletion__microglialOxidativePhosphorylationFailure",
+   "agent": "Micro-MKKS63 Microprotein Depletion",
+   "effect": "raises",
+   "target": "Microglial Oxidative Phosphorylation Failure",
+   "meaning": "In Alzheimer disease, micro-mkks63 microprotein depletion leads to microglial oxidative phosphorylation failure. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42736449"
+   ],
+   "lean": {
+    "name": "st_microMKKS63MicroproteinDepletion_microglialOxidativePhosphorylationFailure",
+    "text": "micro-mkks63 microprotein depletion raises microglial oxidative phosphorylation failure",
+    "claim": ".effect s_microMKKS63MicroproteinDepletion .pos (.phenotype s_microglialOxidativePhosphorylationFailure)"
+   },
+   "need": 2
+  }
+ ]
+}

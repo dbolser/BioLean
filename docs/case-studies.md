@@ -124,8 +124,9 @@ Recursing into that child turns the old cliff into a steep slope: mouse plus hum
 and now give 1/768 (1/512 before G1.13s added a known three-child split). A sharp edge remains at the top level, where a sampled child counts as covered
 however thinly it is sampled. So with all eight instances, "in cellular organisms" is established
 (0.97) while "in Eukaryota", which it entails, sits at 0.21 (`cellular_above_eukaryota`). Clade
-fraction stays near 0.05 throughout (near 0.1 before G1.13s rebuilt the closure), because 43 of biolib's 137 known
-cellular leaves are animals (31 of 71 before): it measures biolib's vocabulary as much as the sample.
+fraction stays near 0.05 throughout (near 0.1 before G1.13s rebuilt the closure), because 60 of biolib's 167 known
+cellular leaves are animals (43 of 137 before program 01b's case taxa were imported, 31 of 71 before G1.13s): it
+measures biolib's vocabulary as much as the sample.
 
 ## Consolidated
 

@@ -2,7 +2,7 @@
 case	truth	b_predicted	b_measured	bk_predicted	bk_measured	c_predicted	c_measured
 U1	True	S	S	R	R	R	R
 U2	True	S	S	R	R	R	R
-LT1	True	S	S	R	R	S	S
+LT1	True	S	S	R	R	S	R
 N1	False	S	R	S	R	S	X
 N2	False	R	R	R	R	S	X
 N3	False	R	R	R	R	S	X
@@ -24,7 +24,7 @@ H1	False	R	R	R	R	S	S
 A1	False	R	R	R	R	S	X
 NT1	True	S	S	R	R	R	X
 LT2	True	S	S	R	R	S	S
-LT3	True	S	S	R	S	S	S
+LT3	True	S	S	R	S	S	R
 CVT1	True	R	R	R	R	S	S
 CVT2	True	R	R	R	R	S	S
 RMT1	True	S	S	R	R	R	R

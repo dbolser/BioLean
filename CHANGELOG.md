@@ -162,6 +162,23 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **Landing audit:** 10 kept quotes reread, all pass. The 5 hedges are general statements, none a guess about one
   patient, so all stay under option (b). The contested link counts, as GPNMB and TAGAP did (one paper each way).
 
+## 2026-12-16 (01b-E17: program 01b's case taxa imported and rescored)
+
+- **Today's core on program 01b's 85 rows: 16 PASS, 11 FAIL, 42 SILENT, 16 INEXPRESSIBLE (18 PASS, 8 FAIL, 43
+  SILENT before).** The 39 case taxa still outside the is_a closure are imported (13,591 to 13,758 terms, all new ones
+  NCBITaxon). E17's prediction held: free narrowing gives three more species what they lost (yeast complex I,
+  chimpanzee vitamin C synthesis, chicken teeth: SILENT to FAIL), and five loss records that used to refute are now
+  fused with a narrowed generalisation below θ (L4, D02+, D04+, D07+, D09+: PASS to SILENT). Three true rows gain
+  (LT1 lactation with the platypus, LT3 mouse vitamin C, D14- frog teeth: SILENT to PASS).
+- **Program 01's 33 cases get better, not worse: (c) measured 5 R, 5 W, 23 S (3 R, 25 S before).** The new
+  failures are all in the 01b rows built from known losses.
+- **The specificity question grows.** "The more specific source wins" would now turn 12 rows to PASS (16 to 28), by
+  inspection, not run. `docs/programs/01b-descent-sketch.md` section 5.9.
+- Every case taxon is imported, so `Descent.lean` narrows from the target itself; the anchor stand-ins are gone and
+  no number moved by dropping them. `collect_entities.py` now reads the case taxa from
+  `data/stress/01b/lineages.tsv`. The clade fractions in `Examples/Transcription.lean` moved again (known cellular
+  leaves 136 to 166); every verdict held.
+
 ## 2026-12-16 (01b-r: program 01b rescored after the closure rebuild)
 
 - **Today's core on program 01b's 85 rows: 18 PASS, 8 FAIL, 43 SILENT, 16 INEXPRESSIBLE (19 PASS, 7 FAIL before).**

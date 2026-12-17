@@ -365,7 +365,10 @@ class EuropePMC:
     def __init__(self, cache: Cache, fetch: Fetch = urllib_fetch, pubmed: PubMed | None = None):
         self.cache, self.fetch = cache, fetch
         self.pubmed = pubmed or PubMed(fetch)
-        self.down = False  # Europe PMC failed with 5xx in this run: ask NCBI straight away
+        # Europe PMC failed with 5xx in this run: ask NCBI straight away. `BIOLEAN_EPMC_DOWN=1` starts down, for
+        # a machine where Europe PMC times out rather than answering 5xx (a timeout is not `is_down`, so the
+        # automatic fallback never fires): the whole run then goes to NCBI from the first query.
+        self.down = os.environ.get("BIOLEAN_EPMC_DOWN", "") == "1"
         self.failed: set[str] = set()  # full texts the server failed to serve in this run: not asked again
 
     def _went_down(self, e: Exception) -> None:
