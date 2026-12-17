@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - C16-a decide_each for other heavy proofs (Opus, coordinator 2026-12-17 23:15 UTC)
 - G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
+- G3.17e-a colorectal gene full-text rerun (Opus, coordinator 2026-12-17 23:00 UTC)
+- G2.9h symptoms from case reports for inborn errors with no disease (Opus, coordinator 2026-12-17 23:00 UTC)
 
 ## Ready
 
@@ -108,12 +110,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Dan). The straight presenting-symptom lists that D5 rejects for CRC (and the ones Alzheimer's hits) would count if a
   disease could "present with" a symptom without a stated mechanism. Same question as the hemophilia item under Blocked
   on Dan; leave for Dan.
-- **G3.17e-a Colorectal: rerun the 55 gene searches on Europe PMC full text** (small; from G3.17e, PR 229, re-raised
-  by G3.21a-f). PR 229's gene searches ran on the PubMed fallback (abstracts only, Europe PMC down), so the yield is a
-  floor. G3.21a-f reran only the drugs and step links; the genes still want `run --refetch-pubmed` on
-  `colorectal_cancer_join_links.json` with the `G-*` ids. Genes read 7 of 55 now (AXIN2, BMP2, ERBB2, FBXO11, PIK3CA,
-  SH2B3, SMAD4, TGFBR2 at the bar; one contested). The off-tissue reliance flagged in G3.17e (e.g. SMAD4, BMP2) is the
-  quality concern a full-text rerun would settle. Not free (new model calls for new papers).
 - **G3.21a-k Colorectal: encorafenib shows no opposition after the rerun** (tiny; from G3.21a-f, PR 257, Opus review).
   On the Europe PMC rerun the single-agent-BRAF-resistance paper (43091971) that refuted encorafenib on PubMed is now
   read as irrelevant to the encorafenib->WNT/RAS link and supports cetuximab instead, so encorafenib joins with 2
@@ -151,7 +147,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   and rerun from cache (free). Two signs the literature refuted: SMAD4 (signed lowers as a CRC tumour suppressor, but 2
   off-tissue TGF-beta-EMT papers say SMAD4 knockdown reduces invasion; 1 CRC-supporting) and BMP4 (GO says raises
   angiogenesis, but BMP4 inhibits tumour angiogenesis via TSP1 in CRC); reread each `basis` and flip the decision/step
-  row if the disease-level direction is settled. APC, FGFR3, TGFBR2 are one paper short. SH2B3 has 1 off-tissue refute.
+  row if the disease-level direction is settled. (Merged duplicate: genes read 7 of 55 since G3.21a-f; SMAD4 and BMP2 lean on off-tissue papers.) APC, FGFR3, TGFBR2 are one paper short. SH2B3 has 1 off-tissue refute.
   **Runs now on the G3.24 fallback** (searches on Europe PMC, full text from PMC when Europe PMC's full text times out): `D=data/evidence/colorectal_cancer/joins; uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model haiku --checker-model haiku --max-papers 12 --links data/evidence/colorectal_cancer_join_links.json --out $D --rejected $D/rejected.tsv`, then the Opus check, review and render steps of its `docs/g3-joins.md` section. No cache records need deleting.
 - **G1.13w 3.2.1.1-1's hedges for Haiku** (tiny; from G1.13v). 3 of 3 Haiku draws (and 3 of 3 on the old wording)
   miss F4, F6, F7, F8 because the claims hedge them: "in most cases: chloroplast has part granum", "in some cases" for
