@@ -80,10 +80,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   marks author manuscripts in PMC "N" (e.g. 31827267/PMC7268202). So `run --refetch-pubmed --keep-earlier` turned 15
   kept full-text quotes to "not found"; `check` (which fetches any PMCID) recovered them. Gate on `pmcid` (or
   `inPMC`) as `check` does, with a test.
-- **C17 `link_evidence.py check` is not cached for a reviewed marks file** (code, tiny; from G3.21a-d-c, PR 250).
-  Rechecking `symptoms/marks.tsv` (124 quotes) with Opus cost $3.53 and changed 5 of PR 246's verdicts although those
-  quotes were rechecked before. Find what differs in the prompt (likely the stance column after review) and key the
-  cache so an unchanged quote is free and keeps its verdict.
 - **C16 Split or shrink `Attack2.Neurogenesis`** (code, small; from C15, PR 243). With `lake.sh attack2` the module now
   builds alone (30 min, 17.3 GiB peak), but even alone it left only ~2 GiB free on this 30 GB machine (the rest of the
   box held ~11 GB). Split the module or cut its memory before the machine gets busier.
@@ -1206,6 +1202,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-17 pull request 259 (C17, Opus 5.5): **`link_evidence.py` checks are now cached by link, PMID and quote.**
+  Cause: the checker's prompt includes the paper's abstract, and PR 251's `--refetch-pubmed` swapped PR 246's PubMed
+  records for Europe PMC ones ("BACKGROUND:" -> "Background", "Ca2+" -> "Ca 2+"), so 29 of PR 246's 103 quotes missed
+  the cache in PR 250's recheck (not the stance column; rebuilding the 29 prompts from PubMed hits PR 246's cache
+  29 of 29). Fix: `CachedModel` also stores each check under (link text, PMID, quote), which is used when the prompt
+  misses, so an unchanged quote is free and keeps its first mark. `pytest -q` 532 passed, 4 skipped.
 - 2026-12-17 pull request 256 (G3.21a-d-d, Opus 5.5): **Alzheimer's symptoms 6 -> 7 of 43, steps 16 -> 17 of 31;
   lowest unchanged (genes 13.7%).** Hand-placed the 10 motor signs (14 links; `HAND`, one entry a term, since HPO's
   motor branches miss hypertonia and catch optic ataxia) and searched on Europe PMC with an Opus recheck. Gait
