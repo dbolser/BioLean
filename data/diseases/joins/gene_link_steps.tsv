@@ -21,3 +21,12 @@ coronary_artery_disease	2	GO:0042632	dysfunction	subendothelial LDL cholesterol 
 coronary_artery_disease	3	GO:0019915	normal	macrophage foam cell formation	
 coronary_artery_disease	3	GO:0090077	normal	macrophage foam cell formation	
 coronary_artery_disease	4	GO:0048661	normal		
+alzheimers	1		normal	amyloid-beta formation	
+alzheimers	2		normal	tau phosphorylation and neurofibrillary tangle assembly	
+alzheimers	3			synaptic dysfunction	
+alzheimers	5		normal	neuroinflammatory cytokine production	
+alzheimers	8		dysfunction	vascular amyloid-beta accumulation	
+alzheimers	12		normal	tau secretion via extracellular vesicles	
+alzheimers	14		normal	T cell response to tau pathology	
+alzheimers	19		dysfunction	neuronal endosomal-lysosomal acidification failure	
+alzheimers	23		dysfunction	oligodendrocyte and myelin dysfunction	
