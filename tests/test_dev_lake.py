@@ -73,3 +73,26 @@ def test_existing_packages_and_main_checkout_left_alone(tmp_path):
     _, err = run(wt, bin_, "build")
     assert not (wt / ".lake" / "packages").is_symlink()
     assert "linked" not in err
+
+
+def test_attack2_builds_imports_then_one_module_per_call(tmp_path):
+    """`lake.sh attack2` on this repo: outside imports in one call, then each Attack2 module alone, in import order."""
+    repo = SCRIPT.parents[2]
+    out, _ = run(repo, fake_bin(tmp_path), "attack2")
+    calls = [line.removeprefix("args=build ").split() for line in out.splitlines() if line.startswith("args=")]
+    assert out.count("lock=/tmp/test.lock") == len(calls)
+
+    files = [repo / "BioLean/Proto/AttackRules.lean", *sorted((repo / "BioLean/Stress").glob("Attack*/*.lean"))]
+    imports = {
+        ".".join(f.relative_to(repo).with_suffix("").parts): {
+            line.split()[1] for line in f.read_text().splitlines() if line.startswith("import ")
+        }
+        for f in files
+    }
+    outside = set().union(*imports.values()) - imports.keys()
+    assert set(calls[0]) == outside
+    assert all(len(c) == 1 for c in calls[1:])
+    order = [c[0] for c in calls[1:]]
+    assert sorted(order) == sorted(imports)
+    for i, m in enumerate(order):
+        assert imports[m] & imports.keys() <= set(order[:i]), m

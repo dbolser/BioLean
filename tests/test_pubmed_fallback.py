@@ -195,3 +195,33 @@ def test_a_persistent_429_falls_back_to_pubmed() -> None:
     busy = lambda u: (_ for _ in ()).throw(urllib.error.HTTPError(u, 429, "", None, None)) if u.startswith(le.EPMC) else web(u)  # noqa: E731
     epmc = le.EuropePMC(le.Cache(None), busy, le.PubMed(web, api_key="", limit=no_wait()))
     assert [h["pmid"] for h in epmc.search("x", 5)] == ["111", "222"] and epmc.down
+
+
+def test_a_reset_mid_read_retries_then_falls_back_to_pubmed() -> None:
+    """G3.24-a: a TCP reset or TLS drop during read() is a bare ConnectionError or ssl.SSLError, not a URLError."""
+    import ssl
+
+    for err in (ConnectionResetError(104, "Connection reset by peer"), ssl.SSLError("record layer failure")):
+        class Dropped:
+            def __enter__(self) -> "Dropped":
+                return self
+
+            def __exit__(self, *a: object) -> None:
+                pass
+
+            def read(self) -> bytes:
+                raise err
+
+        opened: list[str] = []
+        waits: list[float] = []
+
+        def epmc_fetch(url: str) -> str | None:
+            return le.urllib_fetch(url, sleep=waits.append,
+                                   open_url=lambda req, timeout: opened.append(req.full_url) or Dropped())  # noqa: ARG005
+
+        web = Web()
+        epmc = le.EuropePMC(le.Cache(None), lambda u: epmc_fetch(u) if u.startswith(le.EPMC) else web(u),
+                            le.PubMed(web, api_key="", limit=no_wait()))  # fmt: skip
+        assert [h["pmid"] for h in epmc.search("x", 5)] == ["111", "222"] and epmc.down
+        assert len(opened) == 3 and waits == [1.0, 2.0]  # other_tries, then the fallback
+        assert le.is_down(err)
