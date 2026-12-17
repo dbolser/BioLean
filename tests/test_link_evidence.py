@@ -56,7 +56,7 @@ class FakeModel:
     def __init__(self, name: str, answer) -> None:
         self.name, self.answer, self.calls = name, answer, []
 
-    def __call__(self, system: str, prompt: str, schema: dict) -> le.Reply:
+    def __call__(self, system: str, prompt: str, schema: dict, same_as=None) -> le.Reply:
         self.calls.append((system, prompt))
         return le.Reply(self.answer(system, prompt), 0.01, f"fake-{self.name}")
 
@@ -125,6 +125,19 @@ def test_full_text_paragraphs_and_pick() -> None:
     assert len(paras) == 2  # "Short." dropped
     assert le.pick_paragraphs(paras, LINK, 3) == [paras[0]]  # the weather paragraph names neither end
     assert le.full_text_paragraphs("not xml") == []
+
+
+def test_full_text_is_read_for_a_pmc_author_manuscript(tmp_path: pathlib.Path) -> None:
+    """Europe PMC marks PMC author manuscripts isOpenAccess "N" (31827267/PMC7268202) but serves their full text:
+    `run` must read it, as `check` does (C18). A paper with no PMCID is never asked for."""
+    web = FakeWeb()
+    epmc = le.EuropePMC(le.Cache(tmp_path), web)
+    manuscript = le.Paper.from_epmc(epmc_record("111", ABSTRACT_1, oa=True) | {"isOpenAccess": "N"})
+    le.load_full_text(epmc, manuscript, LINK, 3)
+    assert manuscript.full_text and "threefold" in manuscript.full_text[0]
+    no_pmc = le.Paper.from_epmc(epmc_record("222", ABSTRACT_2))
+    le.load_full_text(epmc, no_pmc, LINK, 3)
+    assert no_pmc.full_text == [] and sum("fullTextXML" in u for u in web.calls) == 1
 
 
 def test_run_end_to_end(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
@@ -445,7 +458,7 @@ class NoCLI:
     def __init__(self, name: str) -> None:
         self.name = name
 
-    def __call__(self, system: str, prompt: str, schema: dict) -> le.Reply:
+    def __call__(self, system: str, prompt: str, schema: dict, same_as=None) -> le.Reply:
         raise AssertionError(f"{self.name} called")
 
 
@@ -559,6 +572,47 @@ def test_a_run_on_some_ids_keeps_the_other_links(tmp_path: pathlib.Path) -> None
     assert summary["links_not_run"] == 1 and summary["cost_per_sound_quote_usd"] is None
     lean = (tmp_path / "Out.lean").read_text()
     assert "def lys_agg : Statement where" in lean and "def lys_dop : Statement where" in lean
+
+
+def test_check_keeps_its_mark_when_the_paper_text_changes(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
+    """C17: a paper's record moved from the PubMed fallback ("BACKGROUND: ...") to Europe PMC ("Background ..."), so the
+    checker's prompt changed and a recheck of unchanged quotes was paid for again. Same link, PMID and quote: cached."""
+    known = tmp_path / "known.tsv"
+    known.write_text("id\tlink\tpmid\tstance\tquote\n"
+                     "K1\tX1\t222\toppose\tLysosomal failure did not change synuclein aggregation in mice.\n")
+    cache = le.Cache(tmp_path / "cache")
+    a = args(tmp_path, links_file, quotes=str(known), lean=None, pending=None)
+    c = FakeModel("c", checker_answer)
+    le.cmd_check(a, le.CachedModel(c, cache), le.EuropePMC(cache, FakeWeb()))
+    first = le.read_tsv(tmp_path / "out" / "marks.tsv")
+    assert len(c.calls) == 1 and first[0]["mark"] == "refutes"
+
+    later = le.Cache(tmp_path / "cache")
+    for f in (later.root / "http").rglob("*.json"):  # the paper's record now carries other text
+        f.unlink()
+    web = FakeWeb()
+    web.records["222"] = epmc_record("222", "BACKGROUND: " + ABSTRACT_2)
+    le.cmd_check(a, le.CachedModel(NoCLI("c"), later), le.EuropePMC(later, web))  # NoCLI: no model call
+    assert le.read_tsv(tmp_path / "out" / "marks.tsv") == first
+
+    # the link's meaning is part of the question: change it and the checker is asked again
+    d = json.loads(links_file.read_text())
+    d["links"][0]["meaning"] = "aggregation in dopamine neurons only"
+    links_file.write_text(json.dumps(d))
+    pend = tmp_path / "pending.json"
+    a.pending = str(pend)
+    calls = le.model_calls(later)
+    assert le.cmd_check(a, le.CachedModel(NoCLI("c"), later, calls), le.EuropePMC(later, web))["pending_calls"] == 1
+
+
+def test_same_as_keeps_the_first_answer(tmp_path: pathlib.Path) -> None:
+    cache = le.Cache(tmp_path / "cache")
+    first = le.CachedModel(FakeModel("c", lambda s, p: {"n": p}), cache)("sys", "p1", {}, same_as=["q"])
+    assert le.CachedModel(NoCLI("c"), cache)("sys", "p2", {}, same_as=["q"]).output == {"n": "p1"} == first.output
+    other = FakeModel("c", lambda s, p: {"n": p})
+    assert le.CachedModel(other, cache)("sys", "p3", {}, same_as=["other"]).output == {"n": "p3"}
+    assert le.CachedModel(other, cache)("sys", "p4", {}).output == {"n": "p4"}  # no same_as: prompt key only
+    assert len(other.calls) == 2
 
 
 def test_pending_check_mode(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:

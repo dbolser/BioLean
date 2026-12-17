@@ -19,7 +19,8 @@ One link in (agent, effect, target, disease context); sourced quotes and their m
 
 Models run through the `claude` CLI (`claude -p`, no tools), which reports the cost of each call.
 Any object with the `Model` call signature can stand in (the tests use fakes). Europe PMC responses
-and model replies are cached on disk, so a rerun costs nothing and gives the same marks.
+and model replies are cached on disk, so a rerun costs nothing and gives the same marks. A checked quote is also cached
+by its link, PMID and quote, so it stays free with the same mark when its paper's record changes text (C17).
 
 When the CLI cannot run, `run` and `check` take `--pending FILE`: uncached model calls go to FILE
 instead (biolean/model_calls.py: `split` it for subagents, `fill` their answers, rerun). A link
@@ -461,9 +462,12 @@ class EuropePMC:
 
 
 class Model(Protocol):
+    """`same_as` (optional) names what the call asks, apart from the prompt's wording: a cached model answers a call
+    with the same `same_as` from disk even when the prompt has changed. Other models ignore it."""
+
     name: str
 
-    def __call__(self, system: str, prompt: str, schema: dict[str, Any]) -> Reply: ...
+    def __call__(self, system: str, prompt: str, schema: dict[str, Any], same_as: Any = None) -> Reply: ...
 
 
 class ClaudeCLI:
@@ -472,7 +476,7 @@ class ClaudeCLI:
     def __init__(self, name: str, timeout: int = 900):
         self.name, self.timeout = name, timeout
 
-    def __call__(self, system: str, prompt: str, schema: dict[str, Any]) -> Reply:
+    def __call__(self, system: str, prompt: str, schema: dict[str, Any], same_as: Any = None) -> Reply:
         return claude_cli(self.name, system, prompt, schema, self.timeout)
 
 
@@ -487,16 +491,28 @@ def model_calls(cache: Cache) -> ModelCalls | None:
 
 class CachedModel:
     """Wraps a model; a repeated (model, system, prompt, schema) is answered from disk at its first cost. Models that
-    share `calls` share one pending list: in pending mode an uncached call is recorded and raises `Pending`."""
+    share `calls` share one pending list: in pending mode an uncached call is recorded and raises `Pending`.
+
+    A call with `same_as` is also filed under (model, system, same_as, schema), in namespace "same". When its prompt
+    is not cached, the answer filed there stands, so a call whose prompt text changed while what it asks did not is
+    free and gives the first answer (C17: a paper's record moved from the PubMed fallback to Europe PMC, its abstract
+    read "Background" for "BACKGROUND:", and 29 checked quotes were asked again). An exact prompt hit still wins."""
 
     def __init__(self, inner: Model, cache: Cache, calls: ModelCalls | None = None):
-        self.inner, self.name = inner, inner.name
+        self.inner, self.name, self.cache = inner, inner.name, cache
         self.calls = calls or model_calls(cache)
 
-    def __call__(self, system: str, prompt: str, schema: dict[str, Any]) -> Reply:
+    def __call__(self, system: str, prompt: str, schema: dict[str, Any], same_as: Any = None) -> Reply:
         if self.calls is None:
             return self.inner(system, prompt, schema)
-        return self.calls(self.name, system, prompt, schema, run=lambda _m, s, p, sc: self.inner(s, p, sc))
+        same = None if same_as is None or self.cache.root is None else _key([self.name, CACHE_VERSION, system, same_as, schema])
+        if same is not None and not self.calls.path(self.name, system, prompt, schema).exists():
+            if (hit := self.cache.get("same", same)) is not None:
+                return Reply(hit["output"], hit["cost"], hit["model"])
+        r = self.calls(self.name, system, prompt, schema, run=lambda _m, s, p, sc: self.inner(s, p, sc))
+        if same is not None and self.cache.get("same", same) is None:  # the first answer stays
+            self.cache.put("same", same, {"output": r.output, "cost": r.cost, "model": r.model})
+        return r
 
 
 # ---------------------------------------------------------------------------
@@ -578,14 +594,12 @@ class Paper:
     year: str
     title: str
     abstract: str
-    open_access: bool
     full_text: list[str] = field(default_factory=list)  # selected paragraphs only
 
     @classmethod
     def from_epmc(cls, r: dict[str, Any]) -> Paper:
         return cls(pmid=str(r.get("pmid", "")), pmcid=r.get("pmcid", "") or "", year=str(r.get("pubYear", "")),
-                   title=plain(r.get("title", "")), abstract=plain(r.get("abstractText", "")),
-                   open_access=r.get("isOpenAccess") == "Y")  # fmt: skip
+                   title=plain(r.get("title", "")), abstract=plain(r.get("abstractText", "")))  # fmt: skip
 
     def sections(self) -> dict[str, list[str]]:
         s = {"abstract": [self.abstract]}
@@ -605,7 +619,9 @@ class Paper:
 
 
 def load_full_text(epmc: EuropePMC, paper: Paper, link: Link, k: int) -> None:
-    if paper.pmcid and paper.open_access and not paper.full_text:
+    """Any paper in PMC, as `check` does: Europe PMC marks PMC author manuscripts `isOpenAccess` "N" but serves their
+    full text (C18)."""
+    if paper.pmcid and not paper.full_text:
         xml = epmc.full_text(paper.pmcid)
         if xml:
             paper.full_text = pick_paragraphs(full_text_paragraphs(xml), link, k)
@@ -872,7 +888,9 @@ def check_quote(link: Link, paper: Paper | None, cand: Candidate, checker: Model
     if not where:
         row.update(mark="irrelevant", sound="no", reason="quote not found word for word in the paper's text")
         return row
-    r = checker(systems(link)[2], check_prompt(link, paper, cand.quote), check_schema(link))
+    # the same link, paper and quote ask the same question, whatever text the paper's record now carries (C17)
+    r = checker(systems(link)[2], check_prompt(link, paper, cand.quote), check_schema(link),
+                same_as=["check", link_text(link), paper.pmid, cand.quote])
     o = r.output
     if o["mark"] not in MARKS or o["study_type"] not in STUDY_TYPES:
         raise RuntimeError(f"bad checker output {o!r}")

@@ -1,0 +1,33 @@
+import BioLean.Lib.Diseases.Cystinosis
+
+/-! Checklist symptoms the DisMech skeleton does not name, placed under a step by HPO's is_a hierarchy or by
+anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/diseases/symptom_placement.py links`. Do not edit by hand. -/
+
+namespace BioLean.Diseases.Cystinosis
+
+def p_maleHypogonadism : Entity .phenotype := ⟨"HP:0000026", "Male hypogonadism"⟩
+def p_polyuria : Entity .phenotype := ⟨"HP:0000103", "Polyuria"⟩
+def p_proximalTubulopathy : Entity .phenotype := ⟨"HP:0000114", "Proximal tubulopathy"⟩
+def p_abnormalCorneaMorphology : Entity .phenotype := ⟨"HP:0000481", "Abnormal cornea morphology"⟩
+def p_cornealCrystals : Entity .phenotype := ⟨"HP:0000531", "Corneal crystals"⟩
+def p_blindness : Entity .phenotype := ⟨"HP:0000618", "Blindness"⟩
+def p_hematuria : Entity .phenotype := ⟨"HP:0000790", "Hematuria"⟩
+def p_diabetesMellitus : Entity .phenotype := ⟨"HP:0000819", "Diabetes mellitus"⟩
+def p_growthAbnormality : Entity .phenotype := ⟨"HP:0001507", "Growth abnormality"⟩
+def p_failureToThriveInInfancy : Entity .phenotype := ⟨"HP:0001531", "Failure to thrive in infancy"⟩
+def p_acidosis : Entity .phenotype := ⟨"HP:0001941", "Acidosis"⟩
+def p_abnormalTubulointerstitialMorphology : Entity .phenotype := ⟨"HP:0001969", "Abnormal tubulointerstitial morphology"⟩
+def p_generalizedAminoaciduria : Entity .phenotype := ⟨"HP:0002909", "Generalized aminoaciduria"⟩
+def p_abnormalityOfThyroidPhysiology : Entity .phenotype := ⟨"HP:0002926", "Abnormality of thyroid physiology"⟩
+def p_abnormalCirculatingElectrolyteConcentration : Entity .phenotype := ⟨"HP:0003111", "Abnormal circulating electrolyte concentration"⟩
+def p_lowMolecularWeightProteinuria : Entity .phenotype := ⟨"HP:0003126", "Low-molecular-weight proteinuria"⟩
+def p_stage5ChronicKidneyDisease : Entity .phenotype := ⟨"HP:0003774", "Stage 5 chronic kidney disease"⟩
+def p_episodicMetabolicAcidosis : Entity .phenotype := ⟨"HP:0004911", "Episodic metabolic acidosis"⟩
+def p_hypophosphatemicRickets : Entity .phenotype := ⟨"HP:0004912", "Hypophosphatemic rickets"⟩
+def p_hyperchloremicMetabolicAcidosis : Entity .phenotype := ⟨"HP:0004918", "Hyperchloremic metabolic acidosis"⟩
+def p_reducedVisualAcuity : Entity .phenotype := ⟨"HP:0007663", "Reduced visual acuity"⟩
+def p_medullaryNephrocalcinosis : Entity .phenotype := ⟨"HP:0012408", "Medullary nephrocalcinosis"⟩
+def p_oralMotorHypotonia : Entity .phenotype := ⟨"HP:0030190", "Oral motor hypotonia"⟩
+def p_cystineNephrolithiasis : Entity .phenotype := ⟨"HP:6001031", "Cystine nephrolithiasis"⟩
+
+end BioLean.Diseases.Cystinosis

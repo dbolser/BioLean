@@ -7202,6 +7202,65 @@ Rerun (cached):
     uv run python scripts/diseases/skeleton_chains.py data/evidence/<slug>_links.json \
         BioLean/Lib/Diseases/<Module>/Statements.lean BioLean/Lib/Diseases/<Module>/Chains.lean \
         data/evidence/<slug>_symptom_links.json BioLean/Lib/Diseases/<Module>/SymptomStatements.lean
+
+## G3.15ad-a: the last skeleton symptoms with no link in (malaria, Fabry, cystinosis)
+
+**Cystinosis symptoms 29 to 30 of 92 (31.5 to 32.6 percent), still the lowest: raised circulating alkaline
+phosphatase joins. Malaria unchanged (symptoms 2 of 15): its three found no sound quote. Fabry skipped.** G3.15ad
+placed and searched the skeleton symptoms with no link in for adrenoleukodystrophy and Gaucher; these three diseases
+were its leftovers. Each symptom was placed by hand (`symptom_placement.HAND`) under the step whose mechanism reaches
+it, `symptom_placement.py links` wrote the links file, and only the ids whose `placed_by` starts "hand" were searched
+(Opus queries and extraction, Haiku checker, 12 papers a link, then an Opus recheck of every quote, then
+`review --recheck`, as G3.15ad). Small-disease bar: 1 sound paper.
+
+| disease | symptom (HPO) | placed under | result |
+|---|---|---|---|
+| cystinosis | elevated circulating alkaline phosphatase (HP:0003155) | Electrolyte wasting, rickets, and growth failure | **joined** (1 paper, 2 sound quotes) |
+| malaria | headache (HP:0002315) | Erythrocytic schizont rupture and malaria paroxysm | 0 quotes proposed |
+| malaria | myalgia (HP:0003326) | Erythrocytic schizont rupture and malaria paroxysm | 0 quotes proposed |
+| malaria | thrombocytopenia (HP:0001873) | Erythrocytic schizont rupture and malaria paroxysm | 1 quote, unsound (Haiku and Opus) |
+| Fabry | reduced alpha-galactosidase A enzymatic activity (HP:0034864) | — | **skipped** (no sensible step) |
+
+- **Cystinosis joined.** Raised circulating alkaline phosphatase ← the electrolyte-wasting/rickets step. Both sound
+  quotes are PMID 42647288 (a 2026 cystinosis case report): "The extensive skeletal remodeling driven by chronic
+  phosphate wasting triggers a robust osteoblast response, which explains the isolated elevation of serum alkaline
+  phosphatase", and the same paper's phosphate wasting "precipitated secondary osteomalacia, evidenced ... by an
+  isolated ALP elevation (265 U/L)". Both name the step (phosphate wasting) and the symptom (ALP elevation) and say
+  the first raises the second. D5 read: the quotes name elevated serum alkaline phosphatase itself; kept.
+- **Malaria, no join.** Headache and myalgia proposed no quote at all from 18 and 12 papers; the one thrombocytopenia
+  quote was unsound to both the Haiku pass and the Opus recheck. The paroxysm (fever/cytokine burst) is the clinical
+  setting of these symptoms, but the papers read report them as features of malaria, not as caused by schizont
+  rupture. The import placements the `links` run also wrote for malaria (anaemia, reduced consciousness) and
+  cystinosis (34 more) were not searched; they are G3.15p's.
+- **Fabry skipped (judgement).** Its one symptom with no link in, reduced alpha-galactosidase A enzymatic activity, is
+  the disease's primary biochemical defect — literally the first skeleton step, "Alpha-galactosidase A deficiency",
+  driven by the GLA gene (already joined, 1 of 1). No downstream step *produces* it; a placed link from that step to
+  this symptom would restate the step (the same shape as cystic fibrosis's G3.15ad-b, where a checklist symptom is a
+  skeleton step). So no `HAND` row and no search. A gene-level link (GLA to the enzyme deficiency) is the only sensible
+  shape, and the `HAND` mechanism places under steps, not genes; left for a future gene-level placement if wanted.
+- **Cautions.** No person has checked the marks. The cystinosis join rests on a single 2026 case report.
+- **Cost.** Malaria search $1.07, recheck $0.02; cystinosis search $0.44, recheck $0.07. About $1.60 in all.
+- **Not placed.** Achondroplasia's knee and hip joint hypermobility stay unplaced (no step explains joint laxity,
+  G3.15n).
+
+Rerun (cached), per disease (`<slug>` malaria or cystinosis, `<Module>` Malaria or Cystinosis):
+
+    uv run python scripts/diseases/symptom_placement.py links <slug>
+    D=data/evidence/<slug>; NEW=<the link ids whose placed_by starts "hand">
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/<slug>_symptom_links.json --ids $NEW \
+        --out $D/symptoms --lean BioLean/Lib/Diseases/<Module>/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 12 \
+        --link-workers 3 --workers 2
+    mkdir -p $D/symptoms-opus; cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/<slug>_symptom_links.json --ids $NEW \
+        --quotes $D/symptoms-opus/all-quotes.tsv --out $D/symptoms-opus --checker-model opus --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/<slug>_symptom_links.json \
+        --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/<Module>/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/<slug>_links.json \
+        BioLean/Lib/Diseases/<Module>/Statements.lean BioLean/Lib/Diseases/<Module>/Chains.lean \
+        data/evidence/<slug>_symptom_links.json BioLean/Lib/Diseases/<Module>/SymptomStatements.lean
+
 ## G3.21a-d-b: Alzheimer's symptom search rerun on Europe PMC
 
 **No change in coverage: symptoms stay 6 of 43 (14.0 percent, after G3.21a-d-c joined apathy), steps 16 of 31, and

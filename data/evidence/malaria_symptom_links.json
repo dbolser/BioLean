@@ -1,0 +1,155 @@
+{
+ "_about": "5 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "malaria",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Malaria.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.Malaria"
+ },
+ "links": [
+  {
+   "id": "bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia__abnormalityOfBloodAndBloodFormingTissues",
+   "agent": "Bystander Destruction of Uninfected Erythrocytes in Severe Malarial Anemia",
+   "effect": "raises",
+   "target": "Abnormality of blood and blood-forming tissues",
+   "checklist": "symptoms",
+   "item_id": "HP:0001871",
+   "placed_by": "is_a: HP:0001903 Anemia (child)",
+   "meaning": "In malaria, bystander destruction of uninfected erythrocytes in severe malarial anemia leads to abnormality of blood and blood-forming tissues (or: Abnormality of the haematopoietic system, Abnormality of the hematopoietic system, Haematological abnormality, Hematological abnormality). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of blood and blood-forming tissues itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia_abnormalityOfBloodAndBloodFormingTissues",
+    "text": "bystander destruction of uninfected erythrocytes in severe malarial anemia raises abnormality of blood and blood-forming tissues",
+    "claim": ".effect s_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia .pos (.phenotype p_abnormalityOfBloodAndBloodFormingTissues)"
+   },
+   "need": 1
+  },
+  {
+   "id": "erythrocyticSchizontRuptureAndMalariaParoxysm__thrombocytopenia",
+   "agent": "Erythrocytic schizont rupture and malaria paroxysm",
+   "effect": "raises",
+   "target": "Thrombocytopenia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001873",
+   "placed_by": "hand (G3.12m): blood-stage infection activates and consumes platelets, lowering the count",
+   "meaning": "In malaria, erythrocytic schizont rupture and malaria paroxysm leads to thrombocytopenia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name thrombocytopenia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "30610112",
+     "33485788",
+     "35699901",
+     "35715862",
+     "27939609",
+     "24099998"
+    ]
+   },
+   "seed_pmids": [
+    "30610112",
+    "33485788",
+    "35699901",
+    "35715862",
+    "27939609",
+    "24099998"
+   ],
+   "lean": {
+    "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_thrombocytopenia",
+    "text": "erythrocytic schizont rupture and malaria paroxysm raises thrombocytopenia",
+    "claim": ".effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_thrombocytopenia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "erythrocyticSchizontRuptureAndMalariaParoxysm__headache",
+   "agent": "Erythrocytic schizont rupture and malaria paroxysm",
+   "effect": "raises",
+   "target": "Headache",
+   "checklist": "symptoms",
+   "item_id": "HP:0002315",
+   "placed_by": "hand (G3.12m): the inflammatory cytokine burst at schizont rupture gives headache",
+   "meaning": "In malaria, erythrocytic schizont rupture and malaria paroxysm leads to headache. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name headache itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "37728713",
+     "35699901",
+     "22110393",
+     "1372221",
+     "41023197",
+     "29802605"
+    ]
+   },
+   "seed_pmids": [
+    "37728713",
+    "35699901",
+    "22110393",
+    "1372221",
+    "41023197",
+    "29802605"
+   ],
+   "lean": {
+    "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_headache",
+    "text": "erythrocytic schizont rupture and malaria paroxysm raises headache",
+    "claim": ".effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_headache)"
+   },
+   "need": 1
+  },
+  {
+   "id": "erythrocyticSchizontRuptureAndMalariaParoxysm__myalgia",
+   "agent": "Erythrocytic schizont rupture and malaria paroxysm",
+   "effect": "raises",
+   "target": "Myalgia",
+   "checklist": "symptoms",
+   "item_id": "HP:0003326",
+   "placed_by": "hand (G3.12m): the inflammatory cytokine burst at schizont rupture gives myalgia",
+   "meaning": "In malaria, erythrocytic schizont rupture and malaria paroxysm leads to myalgia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name myalgia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_myalgia",
+    "text": "erythrocytic schizont rupture and malaria paroxysm raises myalgia",
+    "claim": ".effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_myalgia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "bloodBrainBarrierDysfunctionInCerebralMalaria__reducedConsciousness",
+   "agent": "Blood-brain barrier dysfunction in cerebral malaria",
+   "effect": "raises",
+   "target": "Reduced consciousness",
+   "checklist": "symptoms",
+   "item_id": "HP:0004372",
+   "placed_by": "is_a: HP:0001259 Coma (child)",
+   "meaning": "In malaria, blood-brain barrier dysfunction in cerebral malaria leads to reduced consciousness (or: Impaired consciousness). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name reduced consciousness itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41060528",
+     "35715862",
+     "32703204",
+     "27939609",
+     "30340592",
+     "32324369"
+    ]
+   },
+   "seed_pmids": [
+    "41060528",
+    "35715862",
+    "32703204",
+    "27939609",
+    "30340592",
+    "32324369"
+   ],
+   "lean": {
+    "name": "st_bloodBrainBarrierDysfunctionInCerebralMalaria_reducedConsciousness",
+    "text": "blood-brain barrier dysfunction in cerebral malaria raises reduced consciousness",
+    "claim": ".effect s_bloodBrainBarrierDysfunctionInCerebralMalaria .pos (.phenotype p_reducedConsciousness)"
+   },
+   "need": 1
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 import BioLean.Lib.Diseases.Cystinosis.Statements
+import BioLean.Lib.Diseases.Cystinosis.SymptomStatements
 
-/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/cystinosis_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/cystinosis_links.json` and `data/evidence/cystinosis_symptom_links.json`. Do not edit by hand.
 One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
 
 namespace BioLean.Diseases.Cystinosis
@@ -38,5 +39,6 @@ def chain_st_extrarenalTissueCystineAccumulation_vomiting := viaPhenotype (viaPh
 def chain_st_extrarenalTissueCystineAccumulation_malabsorption := viaPhenotype (viaPhenotype (lit st_ctnsLysosomalCystineTransporterDeficiency_intralysosomalCystineAccumulationAndLysosomalDysfunction) (lit st_intralysosomalCystineAccumulationAndLysosomalDysfunction_extrarenalTissueCystineAccumulation)) (lit st_extrarenalTissueCystineAccumulation_malabsorption)
 def chain_st_extrarenalTissueCystineAccumulation_hepatomegaly := viaPhenotype (viaPhenotype (lit st_ctnsLysosomalCystineTransporterDeficiency_intralysosomalCystineAccumulationAndLysosomalDysfunction) (lit st_intralysosomalCystineAccumulationAndLysosomalDysfunction_extrarenalTissueCystineAccumulation)) (lit st_extrarenalTissueCystineAccumulation_hepatomegaly)
 def chain_st_extrarenalTissueCystineAccumulation_portalHypertension := viaPhenotype (viaPhenotype (lit st_ctnsLysosomalCystineTransporterDeficiency_intralysosomalCystineAccumulationAndLysosomalDysfunction) (lit st_intralysosomalCystineAccumulationAndLysosomalDysfunction_extrarenalTissueCystineAccumulation)) (lit st_extrarenalTissueCystineAccumulation_portalHypertension)
+def chain_st_electrolyteWastingRicketsAndGrowthFailure_elevatedCirculatingAlkalinePhosphataseConcentration := viaPhenotype (viaPhenotype (viaPhenotype (lit st_ctnsLysosomalCystineTransporterDeficiency_intralysosomalCystineAccumulationAndLysosomalDysfunction) (lit st_intralysosomalCystineAccumulationAndLysosomalDysfunction_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome)) (lit st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_electrolyteWastingRicketsAndGrowthFailure)) (lit st_electrolyteWastingRicketsAndGrowthFailure_elevatedCirculatingAlkalinePhosphataseConcentration)
 
 end BioLean.Diseases.Cystinosis

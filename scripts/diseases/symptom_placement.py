@@ -149,6 +149,24 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                        ("Impaired Sphingolipid Catabolism", "glucosylceramide left in the stratum corneum breaks "
                                                             "the permeability barrier")],
     },
+    # G3.15ad-a: malaria's three blood-stage symptoms with no link in. Headache and myalgia are systemic symptoms of
+    # the paroxysm (the TNF/cytokine burst at schizont rupture); thrombocytopenia is a blood-stage consequence
+    # (platelet activation, consumption and splenic sequestration driven by the asexual parasitaemia).
+    "malaria": {
+        "HP:0002315": [("Erythrocytic schizont rupture and malaria paroxysm", "the inflammatory cytokine burst at "
+                                                                              "schizont rupture gives headache")],
+        "HP:0003326": [("Erythrocytic schizont rupture and malaria paroxysm", "the inflammatory cytokine burst at "
+                                                                              "schizont rupture gives myalgia")],
+        "HP:0001873": [("Erythrocytic schizont rupture and malaria paroxysm", "blood-stage infection activates and "
+                                                                              "consumes platelets, lowering the count")],
+    },
+    # G3.15ad-a: cystinosis's raised circulating alkaline phosphatase. The renal Fanconi syndrome wastes phosphate,
+    # which gives hypophosphataemic rickets; raised bone ALP is the marker of that bone turnover.
+    "cystinosis": {
+        "HP:0003155": [("Electrolyte wasting, rickets, and growth failure", "phosphate wasting gives hypophosphataemic "
+                                                                            "rickets, which raises bone alkaline "
+                                                                            "phosphatase")],
+    },
 }
 # G3.21a-d-c: one placement for a whole HPO branch: slug -> [(HPO root, agent, why)]. Every checklist term at or under
 # the root that no import and no `HAND` entry places goes under the agent, so a few shared steps stand in for one hand
@@ -368,13 +386,13 @@ def quoted_papers(slug: str) -> tuple[list[str], dict[str, set[str]]]:
 
 
 def paper_texts(pmids: list[str], epmc: le.EuropePMC) -> dict[str, str]:
-    """Title, abstract and (open access) full-text paragraphs of each paper Europe PMC has, lower case."""
+    """Title, abstract and (in PMC) full-text paragraphs of each paper Europe PMC has, lower case."""
     out = {}
     for pmid in pmids:
         if (hit := epmc.paper(pmid)) is None:
             continue
         paper = le.Paper.from_epmc(hit)
-        xml = epmc.full_text(paper.pmcid) if paper.pmcid and paper.open_access else None
+        xml = epmc.full_text(paper.pmcid) if paper.pmcid else None
         out[pmid] = "\n".join([paper.title, paper.abstract, *(le.full_text_paragraphs(xml) if xml else [])]).lower()
     return out
 
