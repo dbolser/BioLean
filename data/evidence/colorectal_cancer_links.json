@@ -1,5 +1,5 @@
 {
- "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). Of the 6, 4 are counted checklist symptoms (hematochezia, abdominal pain, weight loss, fatigue); anaemia and jaundice are the skeleton's but not in the frequent-or-more checklist, so they are read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky).",
+ "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky).",
  "context": "colon adenocarcinoma",
  "lean": {
   "imports": [
@@ -165,16 +165,44 @@
    "need": 2
   },
   {
-   "id": "adenomaCarcinomaSequence__abdominalPain",
+   "id": "adenomaCarcinomaSequence__intestinalObstruction",
    "agent": "Adenoma-Carcinoma Sequence",
    "effect": "raises",
-   "target": "Abdominal pain",
-   "meaning": "In colon adenocarcinoma, the colorectal carcinoma causes abdominal pain (abdominal or crampy pain, by local growth, obstruction or invasion of the bowel wall). The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the colorectal cancer: it causes, produces, leads to, results in, presents with/as, manifests as, or is due to the symptom. A mere association (a 'recognised feature', 'associated with', an epidemiological risk, a red-flag used for triage) or a side-by-side list of findings is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
+   "target": "Intestinal obstruction",
+   "meaning": "In colon adenocarcinoma, the colorectal carcinoma causes intestinal (bowel) obstruction by growing into and occluding the bowel lumen. The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the obstruction to the tumour: the cancer causes, produces, leads to or results in, or presents with/manifests as, the obstruction, or the obstruction is due to the tumour (an obstructing colorectal cancer, malignant bowel/colonic/large-bowel obstruction caused by the tumour). A mere association, an epidemiological risk, or a side-by-side list is not the link. D5: the quote must name intestinal/bowel/colonic/large-bowel obstruction itself (or occlusion of the bowel lumen), not a broader or narrower sign.",
    "seed_pmids": [],
    "lean": {
-    "name": "st_adenomaCarcinomaSequence_abdominalPain",
-    "text": "adenoma-carcinoma sequence raises abdominal pain",
-    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_abdominalPain)"
+    "name": "st_adenomaCarcinomaSequence_intestinalObstruction",
+    "text": "adenoma-carcinoma sequence raises intestinal obstruction",
+    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_intestinalObstruction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "intestinalObstruction__abdominalPain",
+   "agent": "Intestinal obstruction",
+   "effect": "raises",
+   "target": "Abdominal pain",
+   "meaning": "In colon adenocarcinoma, malignant bowel (intestinal/colonic/large-bowel) obstruction causes abdominal pain (abdominal, crampy or colicky pain, from the obstructed and distended bowel). The agent is the intestinal obstruction the tumour produces. The quote must name bowel/intestinal/colonic/large-bowel obstruction and abdominal pain (or crampy/colicky abdominal pain) and attribute the pain to the obstruction: the obstruction causes, produces, leads to or results in, or presents with/manifests as, the pain, or the pain is due to/caused by the obstruction. A bare side-by-side list of presenting symptoms, or a mere association, is not the link. The obstruction need not be colorectal-cancer-specific, since the obstruction-to-pain biology is the same; a malignant/neoplastic bowel obstruction is preferred. D5: the quote must name abdominal pain itself (or crampy/colicky abdominal pain), not a broader or narrower sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_intestinalObstruction_abdominalPain",
+    "text": "intestinal obstruction raises abdominal pain",
+    "claim": ".effect p_intestinalObstruction .pos (.phenotype p_abdominalPain)"
+   },
+   "need": 2
+  },
+  {
+   "id": "intestinalObstruction__constipation",
+   "agent": "Intestinal obstruction",
+   "effect": "raises",
+   "target": "Constipation",
+   "meaning": "In colon adenocarcinoma, malignant bowel (intestinal/colonic/large-bowel) obstruction causes constipation (a change in bowel habit towards constipation, obstipation, reduced or absent passage of stool and flatus). The agent is the intestinal obstruction the tumour produces. The quote must name bowel/intestinal/colonic/large-bowel obstruction and constipation (constipation, obstipation, a change in bowel habit to constipation, inability to pass stool/flatus) and attribute the constipation to the obstruction: the obstruction causes, produces, leads to or results in, or presents with/manifests as, the constipation, or the constipation is due to the obstruction. A bare side-by-side list, or a mere association, is not the link. The obstruction need not be colorectal-cancer-specific, since the obstruction-to-constipation biology is the same; a malignant/neoplastic bowel obstruction is preferred. D5: the quote must name constipation itself (or obstipation / inability to pass stool), not a broader or narrower sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_intestinalObstruction_constipation",
+    "text": "intestinal obstruction raises constipation",
+    "claim": ".effect p_intestinalObstruction .pos (.phenotype p_constipation)"
    },
    "need": 2
   },
@@ -221,16 +249,16 @@
    "need": 2
   },
   {
-   "id": "adenomaCarcinomaSequence__fatigue",
-   "agent": "Adenoma-Carcinoma Sequence",
+   "id": "anemia__fatigue",
+   "agent": "Anemia",
    "effect": "raises",
    "target": "Fatigue",
-   "meaning": "In colon adenocarcinoma, the colorectal carcinoma causes fatigue (cancer-related fatigue, tiredness), whether directly or through tumour-driven anaemia. The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the colorectal cancer: it causes, produces, leads to, results in, presents with/as, manifests as, or is due to the symptom. A mere association (a 'recognised feature', 'associated with', an epidemiological risk, a red-flag used for triage) or a side-by-side list of findings is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
+   "meaning": "In colon adenocarcinoma, cancer-related anaemia (iron-deficiency anaemia from the carcinoma's chronic occult blood loss, or anaemia of chronic disease) causes fatigue. The agent is the anaemia the tumour produces (this model joins it off step 1 as 'chronic occult blood loss from the colorectal carcinoma causes iron-deficiency anaemia'). The quote must name anaemia (anemia, a low/reduced/decreased haemoglobin, iron-deficiency anaemia) and fatigue (fatigue, tiredness, asthenia, weakness) and attribute the fatigue to the anaemia: the anaemia causes, produces, leads to, results in or underlies the fatigue, or the fatigue is due to, caused by or secondary to the anaemia. A bare side-by-side list of symptoms, or a mere association, is not the link. Anaemia of any cause counts, since the anaemia-to-fatigue biology is the same (as the neutropenia-to-infection links, G3.10e). D5: the quote must name fatigue itself (or tiredness/asthenia/weakness), not a broader malaise.",
    "seed_pmids": [],
    "lean": {
-    "name": "st_adenomaCarcinomaSequence_fatigue",
-    "text": "adenoma-carcinoma sequence raises fatigue",
-    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_fatigue)"
+    "name": "st_anemia_fatigue",
+    "text": "anemia raises fatigue",
+    "claim": ".effect p_anemia .pos (.phenotype p_fatigue)"
    },
    "need": 2
   },

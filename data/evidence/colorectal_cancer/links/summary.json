@@ -160,18 +160,46 @@
    "cost_per_sound_quote_usd": 0.118682
   },
   {
-   "link": "adenomaCarcinomaSequence__abdominalPain",
-   "statement": "Adenoma-Carcinoma Sequence raises Abdominal pain",
-   "papers_read": 12,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
-   "sound_supports": 0,
+   "link": "adenomaCarcinomaSequence__intestinalObstruction",
+   "statement": "Adenoma-Carcinoma Sequence raises Intestinal obstruction",
+   "papers_read": 24,
+   "quotes_proposed": 15,
+   "quotes_found_in_paper": 15,
+   "sound_supports": 14,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.221382,
-   "cost_checker_usd": 0.001914,
-   "cost_per_sound_quote_usd": null
+   "papers_with_sound_support": 10,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.52679,
+   "cost_checker_usd": 0.019365,
+   "cost_per_sound_quote_usd": 0.039011
+  },
+  {
+   "link": "intestinalObstruction__abdominalPain",
+   "statement": "Intestinal obstruction raises Abdominal pain",
+   "papers_read": 24,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.509495,
+   "cost_checker_usd": 0.004517,
+   "cost_per_sound_quote_usd": 0.257006
+  },
+  {
+   "link": "intestinalObstruction__constipation",
+   "statement": "Intestinal obstruction raises Constipation",
+   "papers_read": 24,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.542539,
+   "cost_checker_usd": 0.003927,
+   "cost_per_sound_quote_usd": 0.182155
   },
   {
    "link": "adenomaCarcinomaSequence__hematochezia",
@@ -216,18 +244,18 @@
    "cost_per_sound_quote_usd": 0.185703
   },
   {
-   "link": "adenomaCarcinomaSequence__fatigue",
-   "statement": "Adenoma-Carcinoma Sequence raises Fatigue",
-   "papers_read": 12,
+   "link": "anemia__fatigue",
+   "statement": "Anemia raises Fatigue",
+   "papers_read": 24,
    "quotes_proposed": 3,
    "quotes_found_in_paper": 3,
-   "sound_supports": 0,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.240079,
-   "cost_checker_usd": 0.003333,
-   "cost_per_sound_quote_usd": null
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.442056,
+   "cost_checker_usd": 0.004273,
+   "cost_per_sound_quote_usd": 0.148776
   },
   {
    "link": "emtLinkedInvasiveDissemination__lymphadenopathy",
@@ -244,12 +272,12 @@
    "cost_per_sound_quote_usd": 0.385441
   }
  ],
- "cost_searcher_usd": 7.074122,
- "cost_checker_usd": 0.122566,
- "links_not_run": 7,
+ "cost_searcher_usd": 2.020879,
+ "cost_checker_usd": 0.032082,
+ "links_not_run": 15,
  "links_waiting": 0,
- "sound_quotes": 42,
- "cost_total_usd": 7.196688,
+ "sound_quotes": 64,
+ "cost_total_usd": 2.052961,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

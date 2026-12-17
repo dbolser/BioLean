@@ -13,10 +13,20 @@ holds the DisMech symptom entities.
 G3.21a-h adds lymphadenopathy (HP:0002716, very frequent in the checklist) to light the dark
 `APC -> WNT/RAS -> EMT` chain: EMT-linked invasive dissemination spreads tumour to regional lymph nodes, so
 lymphadenopathy hangs off the EMT step (`s_emtLinkedInvasiveDissemination`).
+
+G3.21a-j re-anchors the two symptoms the direct step-1 link could never reach (abdominal pain, fatigue), because
+every quote merely listed them among CRC's presenting symptoms rather than stating a cause (G3.21a-h). It adds a
+mechanistic intermediate node — intestinal (bowel) obstruction — so abdominal pain hangs off the obstruction the
+tumour causes, not off the tumour directly; fatigue hangs off the carcinoma's anaemia (`p_anemia`, already joined off
+step 1 by chronic occult blood loss); and change-of-bowel-habit constipation hangs off the same obstruction. Intestinal
+obstruction is occasional (not frequent-or-more) in the checklist, so it is a chaining intermediate only, counted as
+neither a symptom nor a step. Constipation (HP:0002019) is frequent-or-more.
 -/
 
 namespace BioLean.Diseases.ColorectalCancer
 
 def p_lymphadenopathy : Entity .phenotype := ⟨"HP:0002716", "Lymphadenopathy"⟩
+def p_intestinalObstruction : Entity .phenotype := ⟨"HP:0005214", "Intestinal obstruction"⟩
+def p_constipation : Entity .phenotype := ⟨"HP:0002019", "Constipation"⟩
 
 end BioLean.Diseases.ColorectalCancer

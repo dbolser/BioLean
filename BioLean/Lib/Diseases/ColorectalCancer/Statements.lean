@@ -100,7 +100,41 @@ def st_liverTropismAndHepaticColonization_jaundice : Statement where
     { pmid := 42981239, year := 2026, kind := .observational, polarity := .supports, note := "Patients who develop jaundice due to colorectal liver metastases (CLM) are typically managed with best supportive care, which is associated with a poor median overall survival of approximately 1 to 2 months [1,2]." }
   ]
 
--- st_adenomaCarcinomaSequence_abdominalPain: no sound quote, no statement.
+def st_adenomaCarcinomaSequence_intestinalObstruction : Statement where
+  id := "st_adenomaCarcinomaSequence_intestinalObstruction"
+  text := "adenoma-carcinoma sequence raises intestinal obstruction"
+  claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_intestinalObstruction)
+  evidence := [
+    { pmid := 30123315, year := 2018, kind := .review, polarity := .supports, note := "Obstruction and perforation due to colorectal cancer represent challenging matters in terms of diagnosis, life-saving strategies, obstruction resolution and oncologic challenge." },
+    { pmid := 38946096, year := 2024, kind := .observational, polarity := .supports, note := "It is estimated that between 10% and 20% of patients present with bowel obstruction [2, 3]. Historically, obstructing CRC has been primarily managed with emergency surgery and the Hartmann procedure." },
+    { pmid := 40932970, year := 2025, kind := .observational, polarity := .supports, note := "Upon exploratory laparotomy, the content was discovered to be an obstructed sigmoid colon due to a sigmoid colon neoplasm." },
+    { pmid := 40966674, year := 2025, kind := .observational, polarity := .supports, note := "CReST2 was designed to determine which stent design, covered or uncovered, is the more efficacious (in terms of stent patency and complications) and better in improving the quality of life (QoL) in patients with bowel obstruction arising from colorectal cancer in the palliative setting." },
+    { pmid := 41294698, year := 2025, kind := .observational, polarity := .supports, note := "The occurrence of intestinal obstruction attributable to colorectal cancer is observed in approximately 10–29% of patients presenting with an emergency condition [3]." },
+    { pmid := 28722918, year := 2026, kind := .review, polarity := .supports, note := "Obstruction is often the first sign of colorectal cancer, particularly left-sided cancer. LBO occurs in about 8% to 13% of patients with colon cancer, and obstruction accounts for most emergency admissions for colorectal cancer." },
+    { pmid := 42426861, year := 2026, kind := .observational, polarity := .supports, note := "Colorectal cancer (CRC) is one of the leading causes of cancer-related mortality worldwide [1]. Approximately 20% of patients present with stage IV disease at initial diagnosis, and 8–29% of these patients develop malignant large bowel obstruction (MLBO), a life-threatening surgical emergency requiring immediate intervention [2, 3]." },
+    { pmid := 42528659, year := 2026, kind := .observational, polarity := .supports, note := "Malignant colonic obstruction is a common and serious complication of advanced colon cancer, often requiring urgent intervention (6–8)." },
+    { pmid := 42892709, year := 2026, kind := .observational, polarity := .supports, note := "We report the case of an adolescent with MSI-H-associated CRC presenting with acute intestinal obstruction." },
+    { pmid := 43011943, year := 2026, kind := .observational, polarity := .supports, note := "The sensitivity of CT for detecting colorectal cancer as the cause of a large bowl obstruction is 91–95% and specificity is 91–99% in the context of mechanical obstruction with most false positives due to benign strictures or mass-like lesions such as diverticulosis or fecal impaction." }
+  ]
+
+def st_intestinalObstruction_abdominalPain : Statement where
+  id := "st_intestinalObstruction_abdominalPain"
+  text := "intestinal obstruction raises abdominal pain"
+  claim := .effect p_intestinalObstruction .pos (.phenotype p_abdominalPain)
+  evidence := [
+    { pmid := 43011943, year := 2026, kind := .observational, polarity := .supports, note := "It is essential for emergency medicine physicians to recognize LBO with associated stercoral colitis as a cause of abdominal pain in a patient with a history of colon cancer and partial colectomy." },
+    { pmid := 43164049, year := 2026, kind := .observational, polarity := .supports, note := "Small bowel obstruction (SBO) is a common cause of abdominal pain, nausea, bloating, and obstipation and is responsible for approximately 300,000 hospital admissions annually in the United States of America [1]." }
+  ]
+
+def st_intestinalObstruction_constipation : Statement where
+  id := "st_intestinalObstruction_constipation"
+  text := "intestinal obstruction raises constipation"
+  claim := .effect p_intestinalObstruction .pos (.phenotype p_constipation)
+  evidence := [
+    { pmid := 22904637, year := 2012, kind := .review, polarity := .supports, note := "The prevalence of symptoms in consolidated MBO are nausea 100%, vomiting 87%–100%, colic pain 72%–80%, pain due to distension 56%–90%, and the absence of stools or emission of gases in the previous 72 hours in 85%–93%." },
+    { pmid := 41809330, year := 2026, kind := .review, polarity := .supports, note := "Large bowel obstruction usually presents with abdominal pain, distention, and obstipation[14,26]. The majority of these cases (> 50%) are due to neoplasms, most often CRC, but a significant proportion of cases arise from other causes." },
+    { pmid := 43005857, year := 2026, kind := .observational, polarity := .supports, note := "Our interpretation is that because the patient was unable to tolerate even liquids due to complete duodenal obstruction, and because the sigmoid mass did not cause complete colonic obstruction, the typical clinical manifestations of large-bowel obstruction, such as abdominal distension and constipation, did not become apparent." }
+  ]
 
 def st_adenomaCarcinomaSequence_hematochezia : Statement where
   id := "st_adenomaCarcinomaSequence_hematochezia"
@@ -132,7 +166,15 @@ def st_adenomaCarcinomaSequence_weightLoss : Statement where
     { pmid := 42958135, year := 2026, kind := .observational, polarity := .supports, note := "The study cohort comprised nine pediatric colorectal cancer patients (5 females and 4 males) with a median age of 13 years (range: 11–15 years). The median symptom duration prior to diagnosis was 4 weeks, ranging from 1 to 20 weeks. The most common presenting symptom was abdominal pain (n = 9), followed by weight loss (n = 3), intestinal obstruction (n = 2), and vomiting (n = 2)." }
   ]
 
--- st_adenomaCarcinomaSequence_fatigue: no sound quote, no statement.
+def st_anemia_fatigue : Statement where
+  id := "st_anemia_fatigue"
+  text := "anemia raises fatigue"
+  claim := .effect p_anemia .pos (.phenotype p_fatigue)
+  evidence := [
+    { pmid := 42496447, year := 2026, kind := .review, polarity := .supports, note := "Beyond physiological consequences, anemia contributes significantly to fatigue, exercise intolerance, cognitive dysfunction, and reduced quality of life." },
+    { pmid := 42648243, year := 2026, kind := .review, polarity := .supports, note := "Biomarkers such as C-reactive protein (CRP), IL-6, and interferons may contribute to central fatigue by inducing anemia and cachexia [[34], [35], [36], [37], [38]]." },
+    { pmid := 43016689, year := 2026, kind := .review, polarity := .supports, note := "Anemia-related fatigue, dyspnea, and cognitive dysfunction impair daily function and quality of life, and fatigue has been recognized as one of the most distressing symptoms in oncology (10)." }
+  ]
 
 def st_emtLinkedInvasiveDissemination_lymphadenopathy : Statement where
   id := "st_emtLinkedInvasiveDissemination_lymphadenopathy"

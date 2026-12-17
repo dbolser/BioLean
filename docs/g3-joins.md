@@ -6478,6 +6478,79 @@ Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`:
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
 
+## G3.21a-j: colorectal cancer, abdominal pain and fatigue re-anchored mechanistically
+
+**Colorectal cancer lowest share 5.6 -> 11.1 percent: symptoms 3 -> 6 of 54.** G3.21a-e and -h hung abdominal pain
+and fatigue straight off step 1 (the carcinoma itself), and both found 0 sound quotes through two Europe PMC reruns:
+every quote merely listed them among CRC's presenting symptoms (a side-by-side count), never stating that the tumour
+causes them, so the D5/causal meaning rejected all. The fix is to re-anchor them on the mechanism that actually
+produces them, which the literature *does* state causally.
+
+**A mechanistic intermediate node.** Abdominal pain in CRC comes from the bowel obstruction the tumour causes, not
+from the tumour directly; fatigue comes from the tumour's anaemia (chronic occult blood loss -> iron deficiency), which
+the model already joins off step 1. So:
+
+- **abdominal pain:** add an intermediate phenotype **intestinal (bowel) obstruction** (HP:0005214, in
+  `SymptomEntities.lean`) and two links, `Adenoma-Carcinoma Sequence -> Intestinal obstruction` (the tumour causes the
+  obstruction) and `Intestinal obstruction -> Abdominal pain` (the obstruction causes the pain). Chain:
+  `GUCY2C silencing -> adenoma-carcinoma sequence -> intestinal obstruction -> abdominal pain`.
+- **fatigue:** add `Anemia -> Fatigue` (the anaemia causes the fatigue), chained onto the anaemia link already at the
+  bar. Chain: `GUCY2C silencing -> adenoma-carcinoma sequence -> anaemia -> fatigue`.
+- **change in bowel habit (constipation):** add `Intestinal obstruction -> Constipation` off the same obstruction node,
+  since the task asked whether the other frequent-or-more symptoms reach the same way.
+
+Intestinal obstruction is *occasional* in the checklist (HP:0005214 only under Pseudomyxoma peritonei), so it is a
+chaining intermediate, counted as neither a symptom nor a step. Abdominal pain, fatigue and constipation are all
+frequent-or-more (HP:0040281/282), so each counts. The links start at a skeleton symptom / intermediate node;
+`skeleton_chains.py` chains them by `viaPhenotype`, as G3.10e's neutropenia-to-infection links and G3.12m's sickle-cell
+symptom-to-symptom links do. No core or script change; the old direct `Adenoma-Carcinoma Sequence -> abdominal pain`
+and `-> fatigue` links are removed and replaced.
+
+| link | agent | sound papers (Opus-rechecked) | counted? |
+|---|---|---|---|
+| Adenoma-Carcinoma Sequence -> intestinal obstruction | tumour (step #1) | 10 | intermediate (not a checklist symptom) |
+| Intestinal obstruction -> abdominal pain | obstruction | 2 | yes (lights abdominal pain) |
+| Intestinal obstruction -> constipation | obstruction | 3 | yes (lights constipation) |
+| Anaemia -> fatigue | anaemia (joined off step #1) | 3 | yes (lights fatigue) |
+
+**What counts.** All four reach the 2-paper bar (0 refuting). Abdominal pain's chain runs
+`GUCY2C -> adenoma-carcinoma sequence -> intestinal obstruction -> abdominal pain` (every link at the bar: 3, 10, 2);
+constipation's runs through the same obstruction node (10, 3); fatigue's runs
+`GUCY2C -> adenoma-carcinoma sequence -> anaemia -> fatigue` (3, 2, 3). Symptoms 3 -> 6 of 54 (weight loss,
+hematochezia, lymphadenopathy, **abdominal pain, fatigue, constipation**). Steps stay 5 of 13: the new chains run
+through steps already lit (adenoma-carcinoma sequence #1, GUCY2C #3), and the intermediate node and anaemia are not
+steps. Genes (7 of 55) and treatments (6 of 16) unchanged, so symptoms still set the lowest share, now 11.1 percent.
+
+**The quotes are causal, not presenting-symptom lists.** The obstruction quotes attribute the obstruction to the
+tumour ("obstructing CRC", "intestinal obstruction attributable to colorectal cancer", "malignant large bowel
+obstruction"); the pain/constipation quotes attribute the symptom to the obstruction ("recognize LBO ... as a cause of
+abdominal pain", "SBO is a common cause of abdominal pain ... and obstipation", "typical clinical manifestations of
+large-bowel obstruction, such as abdominal distension and constipation"); the fatigue quotes attribute the fatigue to
+the anaemia ("anemia contributes significantly to fatigue", "anemia-related fatigue"). As with G3.10e, the
+obstruction-to-pain, obstruction-to-constipation and anaemia-to-fatigue meanings allow the mechanism of any cause
+(the biology is the same); the chain's earlier CRC-specific links anchor it to colorectal cancer.
+
+**Cautions.** No person has checked the marks. Haiku's first pass was harsh on fatigue (1 sound, the Opus recheck
+lifted it to 3) and abdominal pain (2); the obstruction link was strong from the start (10). Europe PMC's full-text
+service 500'd for most papers, so many quotes were read from PMC's copy or the abstract (G3.24). Cost: search ~$2.0,
+Opus recheck ~$0.7. Jaundice (2 quotes, 1 paper) and anaemia (2 papers) still join in the model but count for nothing,
+since neither is a frequent-or-more checklist symptom. A disease-level "presents with" rule would let the straight
+presenting-symptom lists count, but that is a pending Dan decision (Blocked on Dan, hemophilia item); not implemented.
+
+Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`:
+
+    IDS=adenomaCarcinomaSequence__intestinalObstruction,intestinalObstruction__abdominalPain,intestinalObstruction__constipation,anemia__fatigue
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --links ${D}_links.json --ids "$IDS" --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --link-workers 2 --max-papers 24
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids "$IDS" \
+        --quotes $D/links/marks.tsv --out $D/opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+
 ## G3.20: does the ChEMBL target route pick the step a person picked?
 
 **Step out before more hand joins (rule 4).** Each disease's treatments are joined to a step by a person reading the
