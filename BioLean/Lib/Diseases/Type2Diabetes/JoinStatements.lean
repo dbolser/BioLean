@@ -515,4 +515,35 @@ def gene_WIPI1_mitochondrialDysfunction : Statement where
     { pmid := 39961409, year := 2025, kind := .mechanistic, polarity := .supports, note := "WIPI1 knockdown led to mitochondrial dysfunction, characterized by loss of membrane potential and reduced respiratory capacity." }
   ]
 
+def gene_SLC2A2_insulinSecretion : Statement where
+  id := "gene_SLC2A2_insulinSecretion"
+  text := "SLC2A2 raises insulin secretion by beta cells"
+  claim := .effect g_slc2a2 .pos (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 20081858, year := 2010, kind := .observational, polarity := .supports, note := "SLC2A2 encodes the GLUT2 transporter responsible for transport of glucose into β cells and triggering the glucose-mediated insulin secretion cascade." },
+    { pmid := 25421524, year := 2015, kind := .review, polarity := .supports, note := "In pancreatic beta cells, GLUT2 is required for glucose-stimulated insulin secretion." },
+    { pmid := 36979475, year := 2023, kind := .mechanistic, polarity := .refutes, note := "We report that both male and female β- Glut2 KD mice have normal glucose-stimulated insulin secretion." },
+    { pmid := 42220722, year := 2026, kind := .review, polarity := .supports, note := "GLUT2 deficiency models disrupt glucose sensing in beta-cells and other metabolic tissues, resulting in impaired insulin secretion and disordered glucose metabolism [2,12]." },
+    { pmid := 42733620, year := 2026, kind := .mechanistic, polarity := .supports, note := "Consistent with this role, Slc2a2−/− mice develop hyperglycemia and hypoinsulinemia [2], providing direct evidence that GLUT2 plays the essential role in glucose sensing and insulin secretion in β-cells." },
+    { pmid := 42835153, year := 2026, kind := .review, polarity := .supports, note := "Constitutive Slc2a2/Glut2 loss impaired rapid glucose-stimulated insulin secretion and the biosynthetic response to insulin demand." }
+  ]
+
+def gene_HNF1B_insulinSecretion : Statement where
+  id := "gene_HNF1B_insulinSecretion"
+  text := "HNF1B raises insulin secretion by beta cells"
+  claim := .effect g_hnf1b .pos (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 42934248, year := 2026, kind := .review, polarity := .supports, note := "HNF1B LoF disrupts pancreatic transcriptional programme, impairing β-cell differentiation and insulin secretion; insulin therapy typically required138" }
+  ]
+
+def gene_GLP1R_incretinAxis : Statement where
+  id := "gene_GLP1R_incretinAxis"
+  text := "GLP1R lowers incretin axis dysfunction"
+  claim := .effect g_glp1r .neg (.phenotype s_incretinAxisDysfunction)
+  evidence := [
+    { pmid := 31767182, year := 2019, kind := .review, polarity := .supports, note := "The molecular mechanism underlying the diminished insulinotropic response of the GLP-1R KO mice to orally administered glucose likely reflects loss of GLP-1R-dependent augmentation of insulin secretion." },
+    { pmid := 42741173, year := 2026, kind := .review, polarity := .supports, note := "Circulating GLP-1 enhances glucose-dependent insulin secretion, slows gastric emptying to regulate nutrient absorption, and promotes satiety, collectively contributing to weight loss and glycemic control (25, 26, 27). These actions are mediated through the GLP1R, a class B G protein–coupled receptor that activates diverse intracellular signaling cascades, including cAMP (cyclic adenosine monophosphate), protein kinase A, and PI3K (phosphoinositide 3-kinase) pathways (25,26)." },
+    { pmid := 42941884, year := 2026, kind := .inVitro, polarity := .supports, note := "GLP-1, secreted by intestinal L-cells, potentiates insulin secretion through the β-cell GLP-1 receptor (GLP-1R), a Gs-coupled receptor, in a glucose-dependent manner, minimizing hypoglycemia risk, which is an advantage over glucose-independent insulin secretagogues and approaches that modulate insulin sensitivity or signaling without addressing insulin secretion itself." }
+  ]
+
 end BioLean.Diseases.Type2Diabetes
