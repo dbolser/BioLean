@@ -53,6 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **G3.23 Step out: import sentence-level gene-disease co-mentions instead of searching gene by gene** (small, try
+  first; coordinator step-out, 2026-12-17). The G3.17 gene searches (Alzheimer's 28, colorectal 22, type 2 diabetes 14,
+  MS 9, T1D 5) each query papers one gene at a time. Europe PMC's Annotations API (text-mined gene and disease
+  mentions with the sentence) and JensenLab DISEASES (text-mining scores with PMIDs) could hand each search its seed
+  sentences in one bulk pull. Sample 10 genes already judged by hand (Parkinson's, RA): how many sound quotes would the
+  import have found? Adopt only if it finds at least half. Europe PMC may still be 503; DISEASES is a flat download.
 - **G3.22 Guard the join bar against two counting bugs** (small; from PR 228 Codex review, 2026-12-17). Codex caught
   two ways a gene passed the 2-sound-paper bar wrongly: (a) a bioRxiv preprint PMID and its published-article PMID
   counted as two distinct papers (GRN); (b) one supporting + one refuting sound quote counted as two supports (CD33).
