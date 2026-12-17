@@ -50,6 +50,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - **G3.21a-d-b Alzheimer's Europe PMC rerun** — Opus child, started 2026-12-17 15:50 UTC.
 - **C16 Split Attack2.Neurogenesis** — Opus child, started 2026-12-17 ~16:55 UTC.
+- **G3.17n-b T2D: widen HNF1B's search** — Opus 5.5 child, branch t3/hnf1b-t2d-widen-search, started 2026-12-17.
 
 ## Ready
 
@@ -83,9 +84,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   builds alone (30 min, 17.3 GiB peak), but even alone it left only ~2 GiB free on this 30 GB machine (the rest of the
   box held ~11 GB). Split the module or cut its memory before the machine gets busier.
 
-- **G3.17n-b Type 2 diabetes: widen HNF1B's search** (tiny, optional; from G3.17n-a). HNF1B has 1 sound full-text
-  paper at 12 papers a link (not a floor). Rerun `--ids G-HNF1B --max-papers 24 --keep-earlier`, or seed the Hnf1b
-  beta-cell knockout papers by hand, then the Opus check and review. Joining it moves T2D genes 16 -> 17 of 243.
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
   their articles from PubMed for every PMID in our evidence. Done for PRs 228, 229 and 236 (no new pair; 3,991 PMIDs
   after G3.17n, G3.22-a). Next run: after G3.17b-a or e-a merges (G3.17d-b added no sound PMID) (`uv run python scripts/evidence/paper_versions.py`,
