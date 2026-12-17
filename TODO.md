@@ -52,15 +52,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `t3/rett-gene-treatment-joins`, 2026-12-17. Agent finished; PR 222 open, waiting on its Lean build, then merge.
 - **G3.12r-a malaria** (ABO and 18 treatments as join links, search, quotes): Opus 5.5, branch
   `t3/add-malaria-gene-treatments`, 2026-12-17. Agent finished; PR 225 open, waiting on its Lean build, then merge.
+- **G3.20 Treatment-to-step links from ChEMBL mechanisms instead of hand search** (sample of 10 hand-joined
+  treatments against target + action + GO placement): Fable 5.2, branch `t3/chembl-treatment-step-links`, 2026-12-17.
 
 ## Ready
 
-- **G3.20 Treatment-to-step links from ChEMBL mechanisms instead of hand search** (small, step-out; from the
-  2026-12-17 coordinator run). Each disease's treatments are joined by hand (cysteamine, trofinetide, CF's 11, malaria's
-  18). ChEMBL's `drug_mechanism` gives each drug's target (UniProt) and action (inhibitor, agonist...), and
-  `drug_indication` keys drugs to MONDO/EFO. Sample 10 joined treatments: does target + action + the curated-GO gene
-  placement (`gene_steps.tsv`) pick the same step a person picked? If 8 of 10 or more, build the route and let
-  evidence search only confirm. Record the sample on the board.
 - **G3.12r-a Search the cystic fibrosis and malaria genes and treatments** (bulk; from G3.19-a, this run). The symptom
   and step searches joined the skeleton links; the gene (CFTR, ABO) and treatments (CF 11, malaria 18) are not in the
   skeleton, so they need join links by `JoinEntities.lean` / `JoinStatements.lean`, as G3.12w plans for PKU/CTX and
