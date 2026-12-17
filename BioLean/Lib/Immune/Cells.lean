@@ -31,7 +31,7 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 191 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 203 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
@@ -41,7 +41,7 @@ marker, 317 with a function, 289 with all three. The plan's G2 cells layer count
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 397 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-261 of 576 (`with_all_paper`); without mouse evidence, 209. -/
+261 of 576 (`with_all_paper`); without mouse evidence, 210. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -207,7 +207,7 @@ def cell_CL_0000096 : Cell := Cell.go go_CL_0000096 <| Cell.cite [(11138776, 200
    capableOfP .subclass CL_0000096 GO_0032637]⟩
 
 /-- mast cell -/
-def cell_CL_0000097 : Cell := Cell.mark hubmap_CL_0000097 <| Cell.go (go_CL_0000097 ++ gocam_CL_0000097 ++ mgi_CL_0000097 ++ logdef_CL_0000097) <| Cell.cite [(16330751, 2005), (18483499, 2008), (15153310, 2004), (16455980, 2006), (19671378, 2009), (21236338, 2012), (9354811, 1997)] ⟨CL_0000097,
+def cell_CL_0000097 : Cell := Cell.quote quoted_CL_0000097 <| Cell.mark hubmap_CL_0000097 <| Cell.go (go_CL_0000097 ++ gocam_CL_0000097 ++ mgi_CL_0000097 ++ logdef_CL_0000097) <| Cell.cite [(16330751, 2005), (18483499, 2008), (15153310, 2004), (16455980, 2006), (19671378, 2009), (21236338, 2012), (9354811, 1997)] ⟨CL_0000097,
   [isA .inferred CL_0000097 CL_0000766,
    isA .subclass CL_0000097 CL_0002274,
    developsFrom .subclass CL_0000097 CL_0000831],
@@ -231,7 +231,7 @@ def cell_CL_0000113 : Cell := Cell.quote quoted_CL_0000113 <| Cell.go (go_CL_000
   []⟩
 
 /-- microglial cell -/
-def cell_CL_0000129 : Cell := Cell.go (go_CL_0000129 ++ gocam_CL_0000129 ++ mgi_CL_0000129 ++ logdef_CL_0000129) <| Cell.cite [(11517395, 2001), (12430718, 2002), (14561199, 2002), (14612429, 2004), (16177057, 2005), (19461673, 2009), (2089275, 1990)] ⟨CL_0000129,
+def cell_CL_0000129 : Cell := Cell.quote quoted_CL_0000129 <| Cell.go (go_CL_0000129 ++ gocam_CL_0000129 ++ mgi_CL_0000129 ++ logdef_CL_0000129) <| Cell.cite [(11517395, 2001), (12430718, 2002), (14561199, 2002), (14612429, 2004), (16177057, 2005), (19461673, 2009), (2089275, 1990)] ⟨CL_0000129,
   [isA .subclass CL_0000129 CL_0000125,
    isA .subclass CL_0000129 CL_0000878,
    developsFrom .subclass CL_0000129 CL_0000222],
@@ -247,7 +247,7 @@ def cell_CL_0000145 : Cell := Cell.go (go_CL_0000145 ++ gocam_CL_0000145) <| ⟨
   [capableOfP .subclass CL_0000145 GO_0002504]⟩
 
 /-- macrophage -/
-def cell_CL_0000235 : Cell := Cell.mark hubmap_CL_0000235 <| Cell.go (go_CL_0000235 ++ gocam_CL_0000235 ++ mgi_CL_0000235 ++ logdef_CL_0000235) <| Cell.cite [(16213494, 2005), (1919437, 1991)] ⟨CL_0000235,
+def cell_CL_0000235 : Cell := Cell.quote quoted_CL_0000235 <| Cell.mark hubmap_CL_0000235 <| Cell.go (go_CL_0000235 ++ gocam_CL_0000235 ++ mgi_CL_0000235 ++ logdef_CL_0000235) <| Cell.cite [(16213494, 2005), (1919437, 1991)] ⟨CL_0000235,
   [isA .subclass CL_0000235 CL_0000113,
    isA .subclass CL_0000235 CL_0000145,
    isA .inferred CL_0000235 CL_0000766,
@@ -258,7 +258,7 @@ def cell_CL_0000235 : Cell := Cell.mark hubmap_CL_0000235 <| Cell.go (go_CL_0000
    capableOfP .subclass CL_0000235 GO_0031268]⟩
 
 /-- B cell -/
-def cell_CL_0000236 : Cell := Cell.mark hubmap_CL_0000236 <| Cell.go (go_CL_0000236 ++ gocam_CL_0000236 ++ mgi_CL_0000236 ++ logdef_CL_0000236) <| ⟨CL_0000236,
+def cell_CL_0000236 : Cell := Cell.quote quoted_CL_0000236 <| Cell.mark hubmap_CL_0000236 <| Cell.go (go_CL_0000236 ++ gocam_CL_0000236 ++ mgi_CL_0000236 ++ logdef_CL_0000236) <| ⟨CL_0000236,
   [isA .inferred CL_0000236 CL_0000945],
   [],
   [capableOfP .subclass CL_0000236 GO_0019724]⟩
@@ -284,7 +284,7 @@ def cell_CL_0000451 : Cell := Cell.quote quoted_CL_0000451 <| Cell.mark hubmap_C
    capableOfP .subclass CL_0000451 GO_0045580]⟩
 
 /-- Langerhans cell -/
-def cell_CL_0000453 : Cell := Cell.cite [(18082389, 2008), (17850486, 2007)] ⟨CL_0000453,
+def cell_CL_0000453 : Cell := Cell.quote quoted_CL_0000453 <| Cell.cite [(18082389, 2008), (17850486, 2007)] ⟨CL_0000453,
   [isA .subclass CL_0000453 CL_0000766,
    isA .inferred CL_0000453 CL_0000990,
    developsFrom .subclass CL_0000453 CL_0000763],
@@ -319,14 +319,14 @@ def cell_CL_0000542 : Cell := Cell.quote quoted_CL_0000542 <| Cell.go (go_CL_000
   []⟩
 
 /-- T-helper 1 cell -/
-def cell_CL_0000545 : Cell := Cell.mark hubmap_CL_0000545 <| Cell.go (go_CL_0000545 ++ mgi_CL_0000545 ++ logdef_CL_0000545) <| Cell.cite [(19375293, 2009), (20303875, 2010), (22343568, 2012)] ⟨CL_0000545,
+def cell_CL_0000545 : Cell := Cell.quote quoted_CL_0000545 <| Cell.mark hubmap_CL_0000545 <| Cell.go (go_CL_0000545 ++ mgi_CL_0000545 ++ logdef_CL_0000545) <| Cell.cite [(19375293, 2009), (20303875, 2010), (22343568, 2012)] ⟨CL_0000545,
   [isA .inferred CL_0000545 CL_0000492],
   [pmPartP .subclass CL_0000545 PR_000001207,
    noPmPartP .subclass CL_0000545 PR_000001202],
   [capableOfP .subclass CL_0000545 GO_0032609]⟩
 
 /-- T-helper 2 cell -/
-def cell_CL_0000546 : Cell := Cell.mark hubmap_CL_0000546 <| Cell.go (go_CL_0000546 ++ mgi_CL_0000546) <| Cell.cite [(19375293, 2009), (20103781, 2010), (22343568, 2012)] ⟨CL_0000546,
+def cell_CL_0000546 : Cell := Cell.quote quoted_CL_0000546 <| Cell.mark hubmap_CL_0000546 <| Cell.go (go_CL_0000546 ++ mgi_CL_0000546) <| Cell.cite [(19375293, 2009), (20103781, 2010), (22343568, 2012)] ⟨CL_0000546,
   [isA .inferred CL_0000546 CL_0000492,
    isA .subclass CL_0000546 CL_0001051],
   [noPmPartP .equivalence CL_0000546 PR_000001202,
@@ -440,7 +440,7 @@ def cell_CL_0000614 : Cell := Cell.cite [(18466030, 2008)] ⟨CL_0000614,
   []⟩
 
 /-- natural killer cell -/
-def cell_CL_0000623 : Cell := Cell.mark hubmap_CL_0000623 <| Cell.go (go_CL_0000623 ++ gocam_CL_0000623 ++ mgi_CL_0000623 ++ logdef_CL_0000623) <| Cell.cite [(15771571, 2005)] ⟨CL_0000623,
+def cell_CL_0000623 : Cell := Cell.quote quoted_CL_0000623 <| Cell.mark hubmap_CL_0000623 <| Cell.go (go_CL_0000623 ++ gocam_CL_0000623 ++ mgi_CL_0000623 ++ logdef_CL_0000623) <| Cell.cite [(15771571, 2005)] ⟨CL_0000623,
   [isA .subclass CL_0000623 CL_0001067,
    developsFrom .subclass CL_0000623 CL_0000825],
   [noPmPartP .equivalence CL_0000623 PR_000001002,
@@ -492,7 +492,7 @@ def cell_CL_0000766 : Cell := Cell.quote quoted_CL_0000766 <| Cell.go logdef_CL_
   []⟩
 
 /-- basophil -/
-def cell_CL_0000767 : Cell := Cell.go (mgi_CL_0000767 ++ logdef_CL_0000767) <| Cell.cite [(19114669, 2009), (11927641, 2002), (19741522, 2010), (21236338, 2012), (9933081, 1999)] ⟨CL_0000767,
+def cell_CL_0000767 : Cell := Cell.quote quoted_CL_0000767 <| Cell.go (mgi_CL_0000767 ++ logdef_CL_0000767) <| Cell.cite [(19114669, 2009), (11927641, 2002), (19741522, 2010), (21236338, 2012), (9933081, 1999)] ⟨CL_0000767,
   [isA .inferred CL_0000767 CL_0000094],
   [pmPartP .subclass CL_0000767 PR_000001344,
    pmPartP .subclass CL_0000767 PR_000001950,
@@ -529,7 +529,7 @@ def cell_CL_0000770 : Cell := Cell.cite [(18466030, 2008)] ⟨CL_0000770,
   []⟩
 
 /-- eosinophil -/
-def cell_CL_0000771 : Cell := Cell.mark hubmap_CL_0000771 <| Cell.go (go_CL_0000771 ++ gocam_CL_0000771 ++ mgi_CL_0000771 ++ logdef_CL_0000771) <| Cell.cite [(19114669, 2009), (10914487, 2000), (1662676, 1991)] ⟨CL_0000771,
+def cell_CL_0000771 : Cell := Cell.quote quoted_CL_0000771 <| Cell.mark hubmap_CL_0000771 <| Cell.go (go_CL_0000771 ++ gocam_CL_0000771 ++ mgi_CL_0000771 ++ logdef_CL_0000771) <| Cell.cite [(19114669, 2009), (10914487, 2000), (1662676, 1991)] ⟨CL_0000771,
   [isA .inferred CL_0000771 CL_0000094],
   [pmPartP .subclass CL_0000771 PR_000001254,
    pmPartP .subclass CL_0000771 PR_000001255,
@@ -618,7 +618,7 @@ def cell_CL_0000781 : Cell := Cell.cite [(9415452, 1997)] ⟨CL_0000781,
   []⟩
 
 /-- myeloid dendritic cell -/
-def cell_CL_0000782 : Cell := Cell.go (go_CL_0000782 ++ mgi_CL_0000782 ++ logdef_CL_0000782) <| Cell.cite [(10449155, 1999), (17332250, 2007), (9521319, 1998)] ⟨CL_0000782,
+def cell_CL_0000782 : Cell := Cell.quote quoted_CL_0000782 <| Cell.go (go_CL_0000782 ++ mgi_CL_0000782 ++ logdef_CL_0000782) <| Cell.cite [(10449155, 1999), (17332250, 2007), (9521319, 1998)] ⟨CL_0000782,
   [isA .subclass CL_0000782 CL_0000766,
    isA .inferred CL_0000782 CL_0000990,
    developsFrom .subclass CL_0000782 CL_0000763],
@@ -1268,7 +1268,7 @@ def cell_CL_0000898 : Cell := Cell.quote quoted_CL_0000898 <| Cell.cite [(191006
   []⟩
 
 /-- T-helper 17 cell -/
-def cell_CL_0000899 : Cell := Cell.mark hubmap_CL_0000899 <| Cell.go mgi_CL_0000899 <| Cell.cite [(20303875, 2010), (20969597, 2010), (22343568, 2012)] ⟨CL_0000899,
+def cell_CL_0000899 : Cell := Cell.quote quoted_CL_0000899 <| Cell.mark hubmap_CL_0000899 <| Cell.go mgi_CL_0000899 <| Cell.cite [(20303875, 2010), (20969597, 2010), (22343568, 2012)] ⟨CL_0000899,
   [isA .inferred CL_0000899 CL_0000492],
   [pmPartP .subclass CL_0000899 PR_000001202,
    noPmPartP .subclass CL_0000899 PR_000001207],
@@ -5171,7 +5171,7 @@ theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmp
     289 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 397 := by decide +kernel
 theorem with_all_paper : (cells.filter Cell.withPaper).length = 261 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 209 :=
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 210 :=
   by decide +kernel
 
 end BioLean.Immune.CL
