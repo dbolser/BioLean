@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-d** Raise Alzheimer's symptoms (now the floor at 1 of 43): place unjoined symptoms on the step chains, search, chain (Opus child, coordinator, started 2026-12-17 14:50 UTC).
 - **G3.21a-e** Colorectal: join symptoms so steps and symptoms leave 0 (Opus child, coordinator, started 2026-12-17 15:05 UTC).
 - **G3.17b-a** CAD gene search rerun on full text, reread 3 contested signs (Opus child, coordinator, started 2026-12-17 14:40 UTC).
 - **C15** Build Attack2's heavy modules one at a time (Opus child, coordinator, started 2026-12-17 14:15 UTC).
@@ -109,12 +110,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   second quote was turned down because it named only PI3K/Akt, which the skeleton models as step 11, not the WNT/RAS
   step (4) it was placed on. Anti-EGFR antibodies act on both; add a PI3K/Akt join link for panitumumab (and cetuximab)
   on step 11, where that quote counts.
-- **G3.21a-d Raise Alzheimer's symptoms (now the floor at 1 of 43)** (from G3.21a-b, PR 241). With the 7 treatments
-  joined, Alzheimer's lowest share is 2.3 percent, set by symptoms (1 of 43; only memory loss joined, G3.21a). Steps
-  read 15 of 31 since G3.21a-c (PR 242), so the step chains are there to hang symptoms on. DisMech gives only 10
-  symptom links (memory loss, agnosia, aphasia, seizures); 2 are at the bar (both memory loss), agnosia and seizures
-  hold 1 paper each, aphasia and N-glycan -> memory loss have no statement. So most of the 43 need placed symptom
-  links (`symptom_placement.py`, as G3.15c did for Fabry) and a search, then `skeleton_chains.py` with both files.
 - **G3.20a Replacement products take the deficient gene's step** (small, low priority; from G3.20). The one class where
   a rule matched every hand pick: a drug that supplies the disease gene's own product (enzyme replacement, clotting
   factor, gene therapy; ChEMBL action EXOGENOUS PROTEIN, HYDROLYTIC ENZYME or EXOGENOUS GENE) sits on the gene's
