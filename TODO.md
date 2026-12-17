@@ -50,6 +50,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - **G3.21a-d-b Alzheimer's Europe PMC rerun** — Opus child, started 2026-12-17 15:50 UTC.
 - **C16 Split Attack2.Neurogenesis** — Opus child, started 2026-12-17 ~16:55 UTC.
+- **G3.15ad Place skeleton symptoms with no link** — Opus child (t3/f8c9aa19), started 2026-12-17.
 
 ## Ready
 
