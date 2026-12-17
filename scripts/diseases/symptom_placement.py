@@ -210,8 +210,16 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "corticalAndEntorhinalNeuronalLoss__apathy": ["23890751", "20872914", "23793818", "21709610", "41505203"],
         "neurofibrillaryTangleFormation__apraxia": ["39626130", "37039061", "30305323"],
         "neurofibrillaryTangleFormation__languageImpairment": ["18412267", "28241163", "29451323", "24574501",
-                                                               "26833938"],
+                                                               "26833938",
+                                                               # G3.21a-d-g: Europe PMC proximity search, below
+                                                               "38710339", "40423231", "42719511", "41816928"],
         "neurofibrillaryTangleFormation__sleepWakeCycleDisturbance": ["31416793", "34500400", "42712109", "42565246"],
+        # G3.21a-d-g: papers a person found by Europe PMC full-text proximity search ("tangles confusion"~10 and the
+        # like), each holding a sentence that names both ends and a causal verb, for the links one paper short.
+        "neurofibrillaryTangleFormation__confusion": ["39474414", "20721342"],
+        "synapticDysfunction__dementia": ["20533377", "31362787", "39688618", "26365177", "38542104", "42351821"],
+        "interneuronDysfunctionAndNetworkHypersynchrony__generalizedOnsetSeizure": ["42690681", "35234610"],
+        "autophagyLysosomalDysfunction__senilePlaques": ["36618946", "36681681", "39030577", "37132525", "40164781"],
     },
 }
 

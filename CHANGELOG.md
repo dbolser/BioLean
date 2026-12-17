@@ -30,6 +30,16 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   the granulocytic ones, Ly6G-positive and Ly6C-low ("G-MDSCs, which can be identified as CD11b+Gr-1hi or
   CD11b+Ly6G+Ly6Clow", 37058540; also 33430105, 33643317). No sentence supports the axiom, so no marker seed was
   pinned.
+## 2026-12-17 (G3.21a-d-g: Alzheimer's links one paper short, read on Europe PMC sentence-search seeds)
+
+- **Alzheimer's symptoms 9 -> 12 of 43 (dementia, confusion, generalized-onset seizure); steps unchanged (18 of 31);
+  lowest share unchanged (genes, 13.7 percent).** Europe PMC's full-text index takes proximity queries
+  (`"tangles confusion"~10`), which act as a sentence search: kept sentences naming both ends and a causal word, a
+  person picked 19 seed papers for 5 links, and reading only those seeds brought 4 of 6 links to the 2-paper bar for
+  about $2. Title search (G3.21a-d-e) found papers that report association; proximity search finds the causal
+  sentence directly, though mostly in review background, often hedged or citing another paper. Language impairment
+  (every hit is an association) and N-glycan hyperglycosylation (one paper in the field) stay short.
+  `docs/g3-joins.md`, "G3.21a-d-g".
 ## 2026-12-17 (G3.21a-d-e: Alzheimer's links one paper short, read on hand seeds)
 
 - **Alzheimer's symptoms 7 -> 9 of 43 (apraxia, sleep-wake cycle disturbance); steps 17 -> 18 of 31; lowest share
