@@ -46,6 +46,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.23 Step out: import sentence-level gene-disease co-mentions instead of searching gene by gene** (small, try
+  first; coordinator step-out, 2026-12-17). The G3.17 gene searches (Alzheimer's 28, colorectal 22, type 2 diabetes 14,
+  MS 9, T1D 5) each query papers one gene at a time. Europe PMC's Annotations API (text-mined gene and disease
+  mentions with the sentence) and JensenLab DISEASES (text-mining scores with PMIDs) could hand each search its seed
+  sentences in one bulk pull. Sample 10 genes already judged by hand (Parkinson's, RA): how many sound quotes would the
+  import have found? Adopt only if it finds at least half. Europe PMC may still be 503; DISEASES is a flat download.
+  **Claimed:** Fable 5.2, branch `t3/g3-23-gene-disease-sentence-import`, 2026-12-17.
+
 ## Ready
 
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
@@ -54,12 +62,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.22-b Do later versions of one review count once?** (decision, tiny; from G3.22). PubMed links Cochrane updates
   by `UpdateIn` as it does preprints. G3.22 pinned one pair by hand (CD008482, cystic fibrosis) and collapses only
   preprints automatically. Should every `UpdateIn` pair count as one paper? Check how many links it would touch first.
-- **G3.23 Step out: import sentence-level gene-disease co-mentions instead of searching gene by gene** (small, try
-  first; coordinator step-out, 2026-12-17). The G3.17 gene searches (Alzheimer's 28, colorectal 22, type 2 diabetes 14,
-  MS 9, T1D 5) each query papers one gene at a time. Europe PMC's Annotations API (text-mined gene and disease
-  mentions with the sentence) and JensenLab DISEASES (text-mining scores with PMIDs) could hand each search its seed
-  sentences in one bulk pull. Sample 10 genes already judged by hand (Parkinson's, RA): how many sound quotes would the
-  import have found? Adopt only if it finds at least half. Europe PMC may still be 503; DISEASES is a flat download.
 - **G3.21 Register the coronary artery disease, Alzheimer's and colorectal cancer models in `lean_models.json`** (tiny;
   from PRs 224, 228 and colorectal's PR). `g3.py` shows all three at 0 percent because none is registered, so their
   joined genes (CAD SH2B3; Alzheimer's 10 of 51; colorectal BMP2, ERBB2, FBXO11, PIK3CA, SH2B3 = 5 of 55) are counted
