@@ -69,7 +69,7 @@ def test_records_have_europe_pmc_shape() -> None:
                  "isOpenAccess": "Y", "source": "pubmed"}  # fmt: skip
     assert recs[0]["pmcid"] == "" and recs[0]["pubYear"] == "2019" and recs[0]["title"] == "Second paper"
     p = le.Paper.from_epmc(r)
-    assert (p.pmid, p.pmcid, p.year, p.open_access) == ("111", "PMC111", "2020", True)
+    assert (p.pmid, p.pmcid, p.year) == ("111", "PMC111", "2020")
 
 
 def test_europe_pmc_down_falls_back_to_pubmed_and_caches_it(tmp_path: pathlib.Path) -> None:

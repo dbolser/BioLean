@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **C17 Cache link_evidence check for reviewed marks** — Opus child, started 2026-12-17 ~19:55 UTC.
 - **G3.21a-f Colorectal drug/step/gene rerun on Europe PMC** — Opus child, started 2026-12-17 ~19:05 UTC.
 
 ## Ready
@@ -76,11 +75,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Bronchiectasis, exocrine pancreatic insufficiency and malabsorption are DisMech steps and named skeleton symptoms,
   with no link into the symptom. A placed link from the step leading into them would repeat a step link. Option:
   have `g3.py` count a step whose term is the checklist symptom as that symptom once a derivation reaches it.
-- **C18 `load_full_text` skips PMC author manuscripts on Europe PMC** (code, tiny; from G3.21a-d-b, PR 251). It reads
-  full text only when `isOpenAccess == "Y"`; the PubMed fallback sets "Y" whenever there is a PMCID, but Europe PMC
-  marks author manuscripts in PMC "N" (e.g. 31827267/PMC7268202). So `run --refetch-pubmed --keep-earlier` turned 15
-  kept full-text quotes to "not found"; `check` (which fetches any PMCID) recovered them. Gate on `pmcid` (or
-  `inPMC`) as `check` does, with a test.
+- **C18-a Next evidence run: watch the extra full-text fetches** (tiny; from C18, PR 258). `run` now asks for the full
+  text of every paper with a PMCID, not only open access ones, so expect more fetches (some refused, then the
+  abstract) and one cache miss per link whose papers gained full text. On the next `--keep-earlier` rerun, check that
+  kept full-text quotes stay found.
 - **C17 `link_evidence.py check` is not cached for a reviewed marks file** (code, tiny; from G3.21a-d-c, PR 250).
   Rechecking `symptoms/marks.tsv` (124 quotes) with Opus cost $3.53 and changed 5 of PR 246's verdicts although those
   quotes were rechecked before. Find what differs in the prompt (likely the stance column after review) and key the
@@ -1218,6 +1216,9 @@ file (commit before this one) and the docs named there.
   Fabry's one symptom (reduced alpha-galactosidase A activity) is the first skeleton step itself, a GLA readout with no
   step that produces it, so skipped (leftover G3.15ad-a-fabry). Achondroplasia's knee/hip hypermobility stay unplaced.
   About $1.60. `docs/g3-joins.md`, "G3.15ad-a".
+- 2026-12-17 pull request 258 (C18, Opus 5.5): **`run` reads full text for any paper in PMC, as `check` does.**
+  `load_full_text` and `symptom_placement.paper_texts` gated on Europe PMC's `isOpenAccess`, which is "N" for PMC
+  author manuscripts, so `run` lost 15 full-text quotes; now gated on `pmcid`, `Paper.open_access` removed, one test.
 - 2026-12-17 pull request 253 (C16, Opus 5.5): **`Attack2.Neurogenesis` peak memory 17.3 GiB -> 6.0 GiB, every
   theorem kept.** Each of its 67 theorems checked alone: the peak was one `decide +kernel` over a whole list (`one_out_S2`
   18.4 GiB alone, five more above 9), not the module's size, so splitting the module would not have helped. New tactic
