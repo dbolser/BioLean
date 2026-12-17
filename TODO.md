@@ -48,9 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - **G3.17d Alzheimer's disease: the 28 GO-placed genes, open search** (half of G3.17d/e; colorectal is a
   separate agent's): Opus 5.5, branch `t3/alzheimers-open-gene-search`, 2026-12-17.
-- **G3.17e Colorectal cancer: the 22 GO-placed genes, open search** (half of G3.17d/e; Alzheimer's is a
-  separate agent's): Opus 4.8, branch `t3/colorectal-gene-searches`, 2026-12-17.
-
 ## Ready
 
 - **G3.21 Register the coronary artery disease and Alzheimer's models in `lean_models.json`** (tiny; from PRs 224,
@@ -80,12 +77,24 @@ Each goal needs a measure that a script can compute. The measures below are prop
   storage, as Fabry's turned-down cataract quote did) and achondroplasia recurrent otitis media (HP:0000403; the
   quote says "chronic middle ear effusion"). Read each against D5; map only if the quote names the term
   (`docs/g3-joins.md`, "G3.15x: a skeleton symptom whose sound quote names the checklist's term").
-- **G3.17d/e: run the two remaining gene searches as open searches, not Reactome-seeded** (bulk; from G3.17v, PR 218;
-  G3.17b done, PR 224). Search G3.17d (Alzheimer's 28) and G3.17e (colorectal 22) with the normal Europe PMC/PubMed
+- **G3.17d: run Alzheimer's gene search as an open search, not Reactome-seeded** (bulk; from G3.17v, PR 218;
+  G3.17b done PR 224, G3.17e colorectal done this run). Search G3.17d (Alzheimer's 28) with the normal Europe PMC/PubMed
   route per G3.17l; for the 3-4 gene-defines-step cases drop the Reactome PMIDs (`reactome_gene_seeds.tsv`) into the
   query, no more. Do not build a Reactome gene seed route. Europe PMC was 503 through 2026-12-17, so the PubMed-abstract
   fallback runs (no full-text paragraphs, lower yield); prefer a cached rerun once Europe PMC is back (delete the
   `source: pubmed` cache records). As G3.17b, write the step/decision rows and read every `basis` before the search.
+- **G3.17e-a Rerun colorectal's gene search on Europe PMC full text, and reread SMAD4 and BMP4** (tiny; from this
+  run's PR). The run was PubMed abstracts only (Europe PMC down), so yield is a floor: 5 of 22 reached the 2-paper bar
+  (BMP2, ERBB2, FBXO11, PIK3CA, SH2B3; 298 papers). Once Europe PMC is back, delete the `source: pubmed` cache records
+  and rerun from cache (free). Two signs the literature refuted: SMAD4 (signed lowers as a CRC tumour suppressor, but 2
+  off-tissue TGF-beta-EMT papers say SMAD4 knockdown reduces invasion; 1 CRC-supporting) and BMP4 (GO says raises
+  angiogenesis, but BMP4 inhibits tumour angiogenesis via TSP1 in CRC); reread each `basis` and flip the decision/step
+  row if the disease-level direction is settled. APC, FGFR3, TGFBR2 are one paper short. SH2B3 has 1 off-tissue refute.
+- **G3.17-wire Count CAD, colorectal (and Alzheimer's) gene joins in the G3 measure** (tiny; from this run and PR 224).
+  These large-disease join modules (`BioLean.Lib.Diseases.CoronaryArteryDisease.{JoinEntities,JoinStatements,Joins}`,
+  `...ColorectalCancer...`) build under the `Diseases` glob but are not in `data/diseases/lean_models.json` or a default
+  build target, so `g3.py` reports their genes as 0. Add each disease's three modules to `lean_models.json` and to
+  BioLeanLib's roots (as Type2Diabetes/Asthma are), then `g3.py` counts the joins (CAD 1, colorectal 5).
 - **G3.17b-a Rerun CAD's gene search on Europe PMC full text, and reread 3 contested signs** (tiny; from PR 224).
   PR 224 ran on PubMed abstracts only (Europe PMC down), so yield is a floor: only SH2B3 reached the 2-paper bar (36
   searched). Once Europe PMC is back, delete the `source: pubmed` cache records and rerun from cache (free). Three signs
@@ -1163,6 +1172,15 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-17 PR TBD (G3.17e, Opus 4.8): **colorectal cancer's 22 curated-GO-placed genes searched as an open search;
+  5 join (genes 0 -> 5 of 55).** BMP2 (raises EMT-linked invasion), ERBB2 and PIK3CA (raise PI3K/AKT), FBXO11 (lowers
+  EMT invasion), SH2B3 (lowers PI3K/AKT) reach the 2-paper bar. Colorectal's model had no joins before, so the lowest
+  share stays 0 (symptoms, steps, treatments all 0). Europe PMC was down, so PubMed abstracts only: yield is a floor,
+  rerun on full text is G3.17e-a. 298 papers, 19 sound supporting + 5 refuting after the Opus recheck. Step rows for
+  steps 4 and 6 (phenotype entities), 3 decision rows (AMER1, CTNNB1, SMAD4). PIK3CA joined on search papers not its
+  Reactome seeds (G3.17v confirmed). SMAD4 and BMP4 contested (sign opposite to the disease-level evidence); APC,
+  FGFR3, TGFBR2 one paper short. Like CAD, not yet wired into g3.py (G3.17-wire). `scripts/dev/lake.sh build Diseases`
+  and `uv run pytest -q` (500 passed) green. No person has checked the marks. `docs/g3-joins.md` "G3.17e".
 - 2026-12-17 pull request 227 (G3.15ac, Opus 5.5): **Rett syndrome lowest share 17.4 to 21.7 percent (symptoms 8
   to 10 of 46).** PubMed abstract sentence search (Europe PMC 503) gave hand seeds; autistic behaviour joined (spine
   loss leads to autism-like behaviour, 34781058, 33550075), and the soma-size step's incoming link is sound (16446138,
