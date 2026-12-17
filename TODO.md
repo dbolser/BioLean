@@ -50,10 +50,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   separate agent's): Opus 5.5, branch `t3/alzheimers-open-gene-search`, 2026-12-17.
 ## Ready
 
-- **G3.21 Register the coronary artery disease and Alzheimer's models in `lean_models.json`** (tiny; from PRs 224,
-  228). `g3.py` shows both at 0 percent because neither model is registered, so their joined genes (CAD SH2B3 and
-  others; Alzheimer's 12 of 51) are counted only by hand. Register both, rerun `g3.py`, put the real lowest shares on
-  the G3 goal line. Do after PR 228 (and colorectal's PR) merge.
+- **G3.21 Register the coronary artery disease, Alzheimer's and colorectal cancer models in `lean_models.json`** (tiny;
+  from PRs 224, 228 and colorectal's PR). `g3.py` shows all three at 0 percent because none is registered, so their
+  joined genes (CAD SH2B3; Alzheimer's 12 of 51; colorectal BMP2, ERBB2, FBXO11, PIK3CA, SH2B3 = 5 of 55) are counted
+  only by hand. Add each disease's three join modules to `lean_models.json` and to BioLeanLib's roots (as
+  Type2Diabetes/Asthma are), rerun `g3.py`, put the real lowest shares on the G3 goal line. Do after those PRs merge.
 - **G3.20a Replacement products take the deficient gene's step** (small, low priority; from G3.20). The one class where
   a rule matched every hand pick: a drug that supplies the disease gene's own product (enzyme replacement, clotting
   factor, gene therapy; ChEMBL action EXOGENOUS PROTEIN, HYDROLYTIC ENZYME or EXOGENOUS GENE) sits on the gene's
@@ -90,11 +91,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   off-tissue TGF-beta-EMT papers say SMAD4 knockdown reduces invasion; 1 CRC-supporting) and BMP4 (GO says raises
   angiogenesis, but BMP4 inhibits tumour angiogenesis via TSP1 in CRC); reread each `basis` and flip the decision/step
   row if the disease-level direction is settled. APC, FGFR3, TGFBR2 are one paper short. SH2B3 has 1 off-tissue refute.
-- **G3.17-wire Count CAD, colorectal (and Alzheimer's) gene joins in the G3 measure** (tiny; from this run and PR 224).
-  These large-disease join modules (`BioLean.Lib.Diseases.CoronaryArteryDisease.{JoinEntities,JoinStatements,Joins}`,
-  `...ColorectalCancer...`) build under the `Diseases` glob but are not in `data/diseases/lean_models.json` or a default
-  build target, so `g3.py` reports their genes as 0. Add each disease's three modules to `lean_models.json` and to
-  BioLeanLib's roots (as Type2Diabetes/Asthma are), then `g3.py` counts the joins (CAD 1, colorectal 5).
 - **G3.17b-a Rerun CAD's gene search on Europe PMC full text, and reread 3 contested signs** (tiny; from PR 224).
   PR 224 ran on PubMed abstracts only (Europe PMC down), so yield is a floor: only SH2B3 reached the 2-paper bar (36
   searched). Once Europe PMC is back, delete the `source: pubmed` cache records and rerun from cache (free). Three signs
@@ -1179,7 +1175,7 @@ file (commit before this one) and the docs named there.
   rerun on full text is G3.17e-a. 298 papers, 19 sound supporting + 5 refuting after the Opus recheck. Step rows for
   steps 4 and 6 (phenotype entities), 3 decision rows (AMER1, CTNNB1, SMAD4). PIK3CA joined on search papers not its
   Reactome seeds (G3.17v confirmed). SMAD4 and BMP4 contested (sign opposite to the disease-level evidence); APC,
-  FGFR3, TGFBR2 one paper short. Like CAD, not yet wired into g3.py (G3.17-wire). `scripts/dev/lake.sh build Diseases`
+  FGFR3, TGFBR2 one paper short. Like CAD, not yet wired into g3.py (G3.21). `scripts/dev/lake.sh build Diseases`
   and `uv run pytest -q` (500 passed) green. No person has checked the marks. `docs/g3-joins.md` "G3.17e".
 - 2026-12-17 pull request 227 (G3.15ac, Opus 5.5): **Rett syndrome lowest share 17.4 to 21.7 percent (symptoms 8
   to 10 of 46).** PubMed abstract sentence search (Europe PMC 503) gave hand seeds; autistic behaviour joined (spine
