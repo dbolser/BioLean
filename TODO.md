@@ -46,6 +46,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.12r-a CF** (cystic fibrosis only: CFTR and 11 treatments joined and searched): Opus 5.5, branch
+  `t3/cystic-fibrosis-genes-treatments`, 2026-12-17. Malaria is another agent's.
+
 ## Ready
 
 - **G3.12r-a Search the cystic fibrosis and malaria genes and treatments** (bulk; from G3.19-a, this run). The symptom
