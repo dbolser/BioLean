@@ -7176,3 +7176,86 @@ folder, so `symptoms-opus-combined` is rebuilt from it and G3.21a-d-c's `symptom
         --ids $IDS --quotes data/evidence/alzheimers/symptoms-all-quotes.tsv \
         --out data/evidence/alzheimers/symptoms-opus --checker-model opus --workers 3
     # then the combined folder, review and skeleton_chains.py exactly as in G3.21a-d-c
+
+## G3.21a-d-d: Alzheimer's disease, the motor signs placed and searched
+
+**Alzheimer's symptoms 6 to 7 of 43 (14.0 to 16.3 percent): gait disturbance joins. Steps 16 to 17 of 31 (Vascular
+Dysfunction now lights). The lowest share stays genes, 7 of 51 (13.7 percent).** 14 links were placed by hand for the
+10 motor signs and searched on Europe PMC; 2 reach the 2-paper bar, both to gait disturbance. The extrapyramidal and
+pyramidal signs found no quote at all: 0 quotes proposed from 12 to 18 papers a link.
+
+**Placing (`symptom_placement.HAND`, one entry a term).** No skeleton step is in the basal ganglia or corticospinal
+tract, and HPO's motor branches do not hold the group (dystonia is not under extrapyramidal function, hypertonia is
+under neither HP:0011442 nor HP:0100022), so a `HAND_BRANCH` row would have caught optic ataxia and missed hypertonia.
+Each term has its own entry instead:
+
+| symptom | placed under | why |
+|---|---|---|
+| parkinsonism, extrapyramidal motor function, dystonia, hypertonia | Neurofibrillary Tangle Formation | nigral, striatal and brainstem tau |
+| spastic tetraparesis, lower limb hyperreflexia | Amyloid Plaque Formation; Cortical Structural Connectivity Degeneration | cotton-wool plaques (PSEN1); corticospinal tract degeneration |
+| long-tract sign | Cortical Structural Connectivity Degeneration | corticospinal tract |
+| dysarthria | Cortical Structural Connectivity Degeneration; Neurofibrillary Tangle Formation | corticobulbar tract; brainstem and motor cortex tau |
+| dysphagia | Cortical and Entorhinal Neuronal Loss | cortical swallowing network |
+| gait disturbance | Cortical Structural Connectivity Degeneration; Vascular Dysfunction | white matter tracts; small vessel disease |
+
+Each meaning carries a note on what names the step: white matter tract damage (corticospinal, corticobulbar, long
+tracts) for connectivity degeneration; cerebral small vessel disease, hypoperfusion or vascular white matter
+hyperintensities for vascular dysfunction; cotton-wool plaques for plaque formation. The symptom must still be named
+itself (D5). `symptom_placement.py links` rewrites every link's seeds, so the 61 committed links were restored as
+committed and only the 14 new ones added.
+
+**Search (2026-12-17), Europe PMC up.** Opus 5.5 queries and extraction, Haiku 5.5 checker, 12 papers a link,
+`"need": 2`; then 12 more papers (`--max-papers 24 --keep-earlier --search-anyway`) for the two links one paper short;
+then an Opus recheck of every new quote (`symptoms-opus-motor`, appended to `symptoms-opus-combined`); then `review`.
+Search $3.97 + $1.24, Opus recheck about $1.
+
+| | quotes | sound (Opus) | links with a sound supporting quote | links at the 2-paper bar |
+|---|---|---|---|---|
+| 14 new links | 18 | 9 | 3 | 2 |
+
+- **Joined: gait disturbance (HP:0001288), 2 links at the bar.**
+  - Vascular Dysfunction → gait disturbance, 4 papers: 21156660 ("Cerebral small vessel disease ... is thought to
+    disrupt white matter tracts that connect important motor regions, hence resulting in gait disturbances"; the
+    paper's own finding, in the same abstract, is that white matter disruption "is involved in gait disturbances"),
+    42543199 (white matter hyperintensities and lacunar infarcts "impair neural connectivity in motor and executive
+    control circuits ... Such disruptions manifest clinically as slower gait"), 42999661 ("Gait disturbance is a
+    prominent motor manifestation of CSVD") and 34566627 (gait disturbance among cSVD's "most common symptoms").
+  - Cortical Structural Connectivity Degeneration → gait disturbance, 2 papers: 42999661 (the CSVD gait pattern's
+    "underlying pathology involves vascular damage to subcortical white matter") and 42568133 ("Disruption of these
+    tracts produces domain-specific syndromes: ... anterior limb of the internal capsule contributes to dysexecutive
+    symptoms and gait impairment").
+- **Stated, one paper short:** Cortical Structural Connectivity Degeneration → dysarthria (42471326, two quotes:
+  corticobulbar tract damage "causing chronic dysarthria", lesions from stroke, injury or neurodegenerative disorders).
+  24 papers read.
+- **No quote (11 links):** every link to parkinsonism, extrapyramidal motor function, dystonia, hypertonia, spastic
+  tetraparesis, lower limb hyperreflexia, long-tract sign and dysphagia, and tangles → dysarthria. As PR 250 found
+  for the behavioural signs, papers report these as correlates ("associated with nigral tangles") or as clinical
+  features of PSEN1 families, not as effects of a step; and the PSEN1 papers say spastic *paraparesis*, which D5 does
+  not count for tetraparesis.
+- **Cautions.** No person has checked the marks. The gait quotes are about cerebral small vessel disease in older
+  people in general, not Alzheimer's: the meaning allows that ("in this disease or in general"), and small vessel
+  disease is the common vascular co-pathology of Alzheimer's, but it is not the amyloid-driven vascular dysfunction
+  the skeleton's chain into this step describes. Two of the four vascular papers (34566627, 42999661) list gait
+  disturbance as a manifestation of the vessel disease rather than state a mechanism; the other two state one.
+  42999661 counts for both links.
+- **Not done.** Optic ataxia and impairment of activities of daily living are still unplaced. Three checklist terms
+  are not symptoms a step can cause (Alzheimer disease itself, neurodevelopmental abnormality, decreased circulating
+  GABA).
+
+Rerun (cached):
+
+    uv run python scripts/diseases/symptom_placement.py links alzheimers   # then restore the 61 earlier links
+    D=data/evidence/alzheimers; NEW=<the 14 link ids whose item_id is one of the 10 motor signs>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_symptom_links.json \
+        --ids $NEW --out $D/symptoms --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 12 --link-workers 4 --workers 2
+    uv run python scripts/evidence/link_evidence.py run --ids corticalStructuralConnectivityDegeneration__dysarthria,corticalStructuralConnectivityDegeneration__gaitDisturbance \
+        --max-papers 24 --keep-earlier --search-anyway ...   # the rest as above
+    # $D/symptoms-opus-motor/all-quotes.tsv: the new links' rows of $D/symptoms/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_symptom_links.json \
+        --ids $NEW --quotes $D/symptoms-opus-motor/all-quotes.tsv --out $D/symptoms-opus-motor \
+        --checker-model opus --workers 4
+    (cat $D/symptoms-opus/marks.tsv; tail -n +2 $D/symptoms-opus-neuropsych/marks.tsv; \
+        tail -n +2 $D/symptoms-opus-motor/marks.tsv) > $D/symptoms-opus-combined/marks.tsv
+    # then review and skeleton_chains.py exactly as in G3.21a-d-c

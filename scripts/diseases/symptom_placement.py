@@ -94,8 +94,33 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                               "myoclonus")],
         "HP:0012662": [("Synaptic Dysfunction", "FDG uptake reports synaptic activity, so synaptic failure lowers "
                                                 "parietal glucose metabolism")],
-        # G3.21a-d-c: HPO files dysarthria under mental function, but it is a motor sign: left for the motor group.
-        "HP:0001260": [],
+        # G3.21a-d-d: the motor signs. No skeleton step is in the basal ganglia or corticospinal tract, and HPO has no
+        # one branch for them (dystonia is not under extrapyramidal function), so each term has its own entry.
+        # Extrapyramidal signs: tau tangles and neuron loss in the substantia nigra and striatum.
+        "HP:0001300": [("Neurofibrillary Tangle Formation", "nigral and striatal tangles give parkinsonism")],
+        "HP:0002071": [("Neurofibrillary Tangle Formation", "nigral and striatal tangles give extrapyramidal signs")],
+        "HP:0001332": [("Neurofibrillary Tangle Formation", "basal ganglia tau pathology gives dystonia")],
+        "HP:0001276": [("Neurofibrillary Tangle Formation", "nigral tangles give rigidity")],
+        # Pyramidal signs: PSEN1 variants with cotton-wool plaques give spastic paraparesis, and corticospinal tract
+        # (white matter) degeneration gives spasticity and brisk reflexes.
+        "HP:0001285": [("Amyloid Plaque Formation", "cotton-wool plaques in motor cortex and corticospinal tract "
+                                                    "(PSEN1) give spastic paraparesis"),
+                       ("Cortical Structural Connectivity Degeneration", "corticospinal tract degeneration gives "
+                                                                         "spastic weakness")],
+        "HP:0002395": [("Amyloid Plaque Formation", "cotton-wool plaques (PSEN1) give pyramidal signs"),
+                       ("Cortical Structural Connectivity Degeneration", "corticospinal tract degeneration gives "
+                                                                         "hyperreflexia")],
+        "HP:0002423": [("Cortical Structural Connectivity Degeneration", "long-tract (corticospinal) degeneration")],
+        # HPO files dysarthria under mental function, but it is a motor sign (G3.21a-d-c kept it out of that branch).
+        "HP:0001260": [("Cortical Structural Connectivity Degeneration", "corticobulbar white matter loss gives "
+                                                                         "dysarthria"),
+                       ("Neurofibrillary Tangle Formation", "brainstem and motor cortex tau gives dysarthria")],
+        "HP:0002015": [("Cortical and Entorhinal Neuronal Loss", "loss of cortical swallowing network neurons "
+                                                                 "(insula, sensorimotor cortex) gives dysphagia")],
+        "HP:0001288": [("Cortical Structural Connectivity Degeneration", "white matter tract damage slows and "
+                                                                         "disturbs gait"),
+                       ("Vascular Dysfunction", "small vessel disease and white matter hyperintensities disturb "
+                                                "gait")],
         # DisMech links tangle formation to aphasia and agnosia; apraxia is the third of that cortical triad.
         "HP:0002186": [("Neurofibrillary Tangle Formation", "tangle burden in parietal association cortex gives "
                                                             "apraxia, as DisMech says for aphasia and agnosia"),
