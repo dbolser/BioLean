@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G2.8h** Reactome's last entities without id, groups (c) and (a) (Opus 5.5, branch t3/g2-8h-reactome-missing-ids, started 2026-12-17).
 - **G3.17d-a** Alzheimer's gene search on full text (Opus child, started 2026-12-17 09:50 UTC; Europe PMC timed out from here at 10:50, so it may stall).
 
 ## Ready
