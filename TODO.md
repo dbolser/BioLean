@@ -48,6 +48,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
+- G3.21a-l colorectal symptoms off obstruction/anaemia (Opus, coordinator 2026-12-17 22:00 UTC)
+- G3.21a-g anti-EGFR on colorectal PI3K/Akt step 11 (Opus, coordinator 2026-12-17 22:00 UTC)
+- G3.21a-d-h Alzheimer's sleep-wake tangle quote (Opus, coordinator 2026-12-17 22:00 UTC)
+
 ## Ready
 
 - **G3.15ad-c Phenylketonuria: a mapping row for hyperphenylalaninemia** (tiny; from G3.15ad-b, PR 261). The checklist
