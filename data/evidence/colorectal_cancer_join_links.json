@@ -1,500 +1,640 @@
 {
-  "_about": "G3.17m: colorectal cancer's join links, registered by `gene_steps.py links` from the DisMech skeleton (BioLean.Lib.Diseases.ColorectalCancer). One link per checklist gene, treatment or symptom joined to a step.",
-  "context": "colorectal cancer",
-  "lean": {
-    "imports": [
-      "BioLean",
-      "BioLean.Lib.Diseases.ColorectalCancer.JoinEntities"
-    ],
-    "namespace": "BioLean.Diseases.ColorectalCancer"
+ "_about": "G3.17m: colorectal cancer's join links, registered by `gene_steps.py links` from the DisMech skeleton (BioLean.Lib.Diseases.ColorectalCancer). One link per checklist gene, treatment or symptom joined to a step.",
+ "context": "colorectal cancer",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.ColorectalCancer.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.ColorectalCancer"
+ },
+ "links": [
+  {
+   "id": "G-AMER1",
+   "checklist": "genes",
+   "item_id": "HGNC:26837",
+   "item_label": "AMER1",
+   "dismech_step": "4",
+   "agent": "AMER1 (APC membrane recruitment protein 1)",
+   "effect": "lowers",
+   "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
+   "meaning": "AMER1 (APC membrane recruitment protein 1): its normal product lowers cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 4 by regulation of canonical Wnt signaling pathway (GO:0060828); negative regulation of canonical Wnt signaling pathway (GO:0090090); positive regulation of canonical Wnt signaling pathway (GO:0090263) (IBA; IGI; IMP); sign from decision: G3.17e: AMER1 (WTX) is part of the beta-catenin destruction complex and negatively regulates canonical WNT signalling; its loss activates WNT, so its normal product lowers WNT and RAS pathway cooperation (GO annotates both positive and negative regulation of canonical Wnt)",
+   "lean": {
+    "name": "gene_AMER1_wntAndRASPathwayCooperation",
+    "text": "AMER1 lowers cooperative WNT and RAS/MAPK pathway activation",
+    "claim": ".effect g_amer1 .neg (.phenotype s_wntAndRASPathwayCooperation)"
+   },
+   "seed_pmids": [
+    "17510365",
+    "17925383",
+    "21304492",
+    "21498506"
+   ],
+   "need": 2
   },
-  "links": [
-    {
-      "id": "G-AMER1",
-      "checklist": "genes",
-      "item_id": "HGNC:26837",
-      "item_label": "AMER1",
-      "dismech_step": "4",
-      "agent": "AMER1 (APC membrane recruitment protein 1)",
-      "effect": "lowers",
-      "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
-      "meaning": "AMER1 (APC membrane recruitment protein 1): its normal product lowers cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 4 by regulation of canonical Wnt signaling pathway (GO:0060828); negative regulation of canonical Wnt signaling pathway (GO:0090090); positive regulation of canonical Wnt signaling pathway (GO:0090263) (IBA; IGI; IMP); sign from decision: G3.17e: AMER1 (WTX) is part of the beta-catenin destruction complex and negatively regulates canonical WNT signalling; its loss activates WNT, so its normal product lowers WNT and RAS pathway cooperation (GO annotates both positive and negative regulation of canonical Wnt)",
-      "lean": {
-        "name": "gene_AMER1_wntAndRASPathwayCooperation",
-        "text": "AMER1 lowers cooperative WNT and RAS/MAPK pathway activation",
-        "claim": ".effect g_amer1 .neg (.phenotype s_wntAndRASPathwayCooperation)"
-      },
-      "seed_pmids": [
-        "17510365",
-        "17925383",
-        "21304492",
-        "21498506"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-APC",
-      "checklist": "genes",
-      "item_id": "HGNC:583",
-      "item_label": "APC",
-      "dismech_step": "4",
-      "agent": "APC (Adenomatous polyposis coli protein)",
-      "effect": "lowers",
-      "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
-      "meaning": "APC (Adenomatous polyposis coli protein): its normal product lowers cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 4 by negative regulation of Wnt signaling pathway (GO:0030178); negative regulation of canonical Wnt signaling pathway (GO:0090090) (IBA; IC; IEA; IGI; IMP; NAS); sign from GO",
-      "lean": {
-        "name": "gene_APC_wntAndRASPathwayCooperation",
-        "text": "APC lowers cooperative WNT and RAS/MAPK pathway activation",
-        "claim": ".effect g_apc .neg (.phenotype s_wntAndRASPathwayCooperation)"
-      },
-      "seed_pmids": [
-        "10656683",
-        "12952940",
-        "21471006",
-        "30374053"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-AXIN2",
-      "checklist": "genes",
-      "item_id": "HGNC:904",
-      "item_label": "AXIN2",
-      "dismech_step": "6",
-      "agent": "AXIN2 (Axin-2)",
-      "effect": "raises",
-      "target": "EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination)",
-      "meaning": "AXIN2 (Axin-2): its normal product raises EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 6 by positive regulation of epithelial to mesenchymal transition (GO:0010718) (IMP); sign from GO",
-      "lean": {
-        "name": "gene_AXIN2_emtLinkedInvasiveDissemination",
-        "text": "AXIN2 raises EMT-linked invasive dissemination",
-        "claim": ".effect g_axin2 .pos (.phenotype s_emtLinkedInvasiveDissemination)"
-      },
-      "seed_pmids": [
-        "17072303"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-BMP2",
-      "checklist": "genes",
-      "item_id": "HGNC:1069",
-      "item_label": "BMP2",
-      "dismech_step": "6",
-      "agent": "BMP2 (Bone morphogenetic protein 2)",
-      "effect": "raises",
-      "target": "EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination)",
-      "meaning": "BMP2 (Bone morphogenetic protein 2): its normal product raises EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 6 by epithelial to mesenchymal transition (GO:0001837); cardiac epithelial to mesenchymal transition (GO:0060317) (IDA; IEA; ISS); sign from GO",
-      "lean": {
-        "name": "gene_BMP2_emtLinkedInvasiveDissemination",
-        "text": "BMP2 raises EMT-linked invasive dissemination",
-        "claim": ".effect g_bmp2 .pos (.phenotype s_emtLinkedInvasiveDissemination)"
-      },
-      "seed_pmids": [
-        "15110716",
-        "18184661"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-BMP4",
-      "checklist": "genes",
-      "item_id": "HGNC:1071",
-      "item_label": "BMP4",
-      "dismech_step": "8",
-      "agent": "BMP4 (Bone morphogenetic protein 4)",
-      "effect": "raises",
-      "target": "Angiogenesis (the step Angiogenic Remodeling)",
-      "meaning": "BMP4 (Bone morphogenetic protein 4): its normal product raises angiogenesis (the step Angiogenic Remodeling). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 8 by blood vessel endothelial cell proliferation involved in sprouting angiogenesis (GO:0002043); glomerular capillary formation (GO:0072104) (IDA; IEA; ISS); sign from GO",
-      "lean": {
-        "name": "gene_BMP4_angiogenicRemodeling",
-        "text": "BMP4 raises angiogenesis",
-        "claim": ".effect g_bmp4 .pos (.process s_angiogenicRemodeling)"
-      },
-      "seed_pmids": [
-        "18787191"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-BRAF",
-      "checklist": "genes",
-      "item_id": "HGNC:1097",
-      "item_label": "BRAF",
-      "dismech_step": "4",
-      "agent": "BRAF (Serine/threonine-protein kinase B-raf)",
-      "effect": "raises",
-      "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
-      "meaning": "BRAF (Serine/threonine-protein kinase B-raf): its normal product raises cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 4 by MAPK cascade (GO:0000165) (IBA; IDA); sign from GO",
-      "lean": {
-        "name": "gene_BRAF_wntAndRASPathwayCooperation",
-        "text": "BRAF raises cooperative WNT and RAS/MAPK pathway activation",
-        "claim": ".effect g_braf .pos (.phenotype s_wntAndRASPathwayCooperation)"
-      },
-      "seed_pmids": [
-        "18567582",
-        "29433126"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-BRCA1",
-      "checklist": "genes",
-      "item_id": "HGNC:1100",
-      "item_label": "BRCA1",
-      "dismech_step": "8",
-      "agent": "BRCA1 (Breast cancer type 1 susceptibility protein)",
-      "effect": "raises",
-      "target": "Angiogenesis (the step Angiogenic Remodeling)",
-      "meaning": "BRCA1 (Breast cancer type 1 susceptibility protein): its normal product raises angiogenesis (the step Angiogenic Remodeling). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 8 by positive regulation of angiogenesis (GO:0045766) (IMP); sign from GO",
-      "lean": {
-        "name": "gene_BRCA1_angiogenicRemodeling",
-        "text": "BRCA1 raises angiogenesis",
-        "claim": ".effect g_brca1 .pos (.process s_angiogenicRemodeling)"
-      },
-      "seed_pmids": [
-        "23415688"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-CTNNB1",
-      "checklist": "genes",
-      "item_id": "HGNC:2514",
-      "item_label": "CTNNB1",
-      "dismech_step": "4",
-      "agent": "CTNNB1 (Catenin beta-1)",
-      "effect": "raises",
-      "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
-      "meaning": "CTNNB1 (Catenin beta-1): its normal product raises cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 4 by canonical Wnt signaling pathway (GO:0060070) (IBA; IDA; IEA; IGI; IMP; ISS; TAS); sign from GO",
-      "lean": {
-        "name": "gene_CTNNB1_wntAndRASPathwayCooperation",
-        "text": "CTNNB1 raises cooperative WNT and RAS/MAPK pathway activation",
-        "claim": ".effect g_ctnnb1 .pos (.phenotype s_wntAndRASPathwayCooperation)"
-      },
-      "seed_pmids": [
-        "10644691",
-        "11751639",
-        "12154096",
-        "12937339",
-        "17072303",
-        "18193033",
-        "19187541",
-        "24023731",
-        "27846906",
-        "12556497",
-        "23256519",
-        "23904219",
-        "10421629",
-        "17318175",
-        "17529994",
-        "17569865",
-        "18339531",
-        "19107203",
-        "21183070",
-        "21183076",
-        "21252990",
-        "9482734",
-        "10581160",
-        "10698523",
-        "17143292",
-        "19061640",
-        "19619488"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-DUSP10",
-      "checklist": "genes",
-      "item_id": "HGNC:3065",
-      "item_label": "DUSP10",
-      "dismech_step": "4",
-      "agent": "DUSP10 (Dual specificity protein phosphatase 10)",
-      "effect": "lowers",
-      "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
-      "meaning": "DUSP10 (Dual specificity protein phosphatase 10): its normal product lowers cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 4 by negative regulation of JNK cascade (GO:0046329); negative regulation of ERK1 and ERK2 cascade (GO:0070373); negative regulation of p38MAPK cascade (GO:1903753) (IBA; IDA; IEA; ISS; NAS); sign from GO",
-      "lean": {
-        "name": "gene_DUSP10_wntAndRASPathwayCooperation",
-        "text": "DUSP10 lowers cooperative WNT and RAS/MAPK pathway activation",
-        "claim": ".effect g_dusp10 .neg (.phenotype s_wntAndRASPathwayCooperation)"
-      },
-      "seed_pmids": [
-        "10391943"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-EP300",
-      "checklist": "genes",
-      "item_id": "HGNC:3373",
-      "item_label": "EP300",
-      "dismech_step": "4",
-      "agent": "EP300 (Histone acetyltransferase p300)",
-      "effect": "raises",
-      "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
-      "meaning": "EP300 (Histone acetyltransferase p300): its normal product raises cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 4 by canonical Wnt signaling pathway (GO:0060070) (IDA); sign from GO",
-      "lean": {
-        "name": "gene_EP300_wntAndRASPathwayCooperation",
-        "text": "EP300 raises cooperative WNT and RAS/MAPK pathway activation",
-        "claim": ".effect g_ep300 .pos (.phenotype s_wntAndRASPathwayCooperation)"
-      },
-      "seed_pmids": [
-        "12408825"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-ERBB2",
-      "checklist": "genes",
-      "item_id": "HGNC:3430",
-      "item_label": "ERBB2",
-      "dismech_step": "11",
-      "agent": "ERBB2 (Receptor tyrosine-protein kinase erbB-2)",
-      "effect": "raises",
-      "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress)",
-      "meaning": "ERBB2 (Receptor tyrosine-protein kinase erbB-2): its normal product raises phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 11 by phosphatidylinositol 3-kinase/protein kinase B signal transduction (GO:0043491) (IDA); sign from GO",
-      "lean": {
-        "name": "gene_ERBB2_pi3kAktMTORActivationUnderChemotherapeuticStress",
-        "text": "ERBB2 raises phosphatidylinositol 3-kinase/protein kinase B signal transduction",
-        "claim": ".effect g_erbb2 .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
-      },
-      "seed_pmids": [
-        "7556068"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-FBXO11",
-      "checklist": "genes",
-      "item_id": "HGNC:13590",
-      "item_label": "FBXO11",
-      "dismech_step": "6",
-      "agent": "FBXO11 (F-box only protein 11)",
-      "effect": "lowers",
-      "target": "EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination)",
-      "meaning": "FBXO11 (F-box only protein 11): its normal product lowers EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 6 by negative regulation of epithelial to mesenchymal transition (GO:0010719) (IDA); sign from GO",
-      "lean": {
-        "name": "gene_FBXO11_emtLinkedInvasiveDissemination",
-        "text": "FBXO11 lowers EMT-linked invasive dissemination",
-        "claim": ".effect g_fbxo11 .neg (.phenotype s_emtLinkedInvasiveDissemination)"
-      },
-      "seed_pmids": [
-        "25827072"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-FGFR2",
-      "checklist": "genes",
-      "item_id": "HGNC:3689",
-      "item_label": "FGFR2",
-      "dismech_step": "8",
-      "agent": "FGFR2 (Fibroblast growth factor receptor 2)",
-      "effect": "raises",
-      "target": "Angiogenesis (the step Angiogenic Remodeling)",
-      "meaning": "FGFR2 (Fibroblast growth factor receptor 2): its normal product raises angiogenesis (the step Angiogenic Remodeling). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 8 by angiogenesis (GO:0001525) (IBA; ISS); sign from GO",
-      "lean": {
-        "name": "gene_FGFR2_angiogenicRemodeling",
-        "text": "FGFR2 raises angiogenesis",
-        "claim": ".effect g_fgfr2 .pos (.process s_angiogenicRemodeling)"
-      },
-      "need": 2
-    },
-    {
-      "id": "G-FGFR3",
-      "checklist": "genes",
-      "item_id": "HGNC:3690",
-      "item_label": "FGFR3",
-      "dismech_step": "11",
-      "agent": "FGFR3 (Fibroblast growth factor receptor 3)",
-      "effect": "raises",
-      "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress)",
-      "meaning": "FGFR3 (Fibroblast growth factor receptor 3): its normal product raises phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 11 by positive regulation of phosphatidylinositol 3-kinase/protein kinase B signal transduction (GO:0051897) (IMP; TAS); sign from GO",
-      "lean": {
-        "name": "gene_FGFR3_pi3kAktMTORActivationUnderChemotherapeuticStress",
-        "text": "FGFR3 raises phosphatidylinositol 3-kinase/protein kinase B signal transduction",
-        "claim": ".effect g_fgfr3 .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
-      },
-      "seed_pmids": [
-        "11294897"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-FLCN",
-      "checklist": "genes",
-      "item_id": "HGNC:27310",
-      "item_label": "FLCN",
-      "dismech_step": "11",
-      "agent": "FLCN (Folliculin)",
-      "effect": "lowers",
-      "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress)",
-      "meaning": "FLCN (Folliculin): its normal product lowers phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 11 by negative regulation of phosphatidylinositol 3-kinase/protein kinase B signal transduction (GO:0051898) (ISS); sign from GO",
-      "lean": {
-        "name": "gene_FLCN_pi3kAktMTORActivationUnderChemotherapeuticStress",
-        "text": "FLCN lowers phosphatidylinositol 3-kinase/protein kinase B signal transduction",
-        "claim": ".effect g_flcn .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
-      },
-      "need": 2
-    },
-    {
-      "id": "G-NRAS",
-      "checklist": "genes",
-      "item_id": "HGNC:7989",
-      "item_label": "NRAS",
-      "dismech_step": "4",
-      "agent": "NRAS (GTPase NRas)",
-      "effect": "raises",
-      "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
-      "meaning": "NRAS (GTPase NRas): its normal product raises cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 4 by MAPK cascade (GO:0000165) (IEA; TAS); sign from GO",
-      "lean": {
-        "name": "gene_NRAS_wntAndRASPathwayCooperation",
-        "text": "NRAS raises cooperative WNT and RAS/MAPK pathway activation",
-        "claim": ".effect g_nras .pos (.phenotype s_wntAndRASPathwayCooperation)"
-      },
-      "need": 2
-    },
-    {
-      "id": "G-PIK3CA",
-      "checklist": "genes",
-      "item_id": "HGNC:8975",
-      "item_label": "PIK3CA",
-      "dismech_step": "11",
-      "agent": "PIK3CA (Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit alpha isoform)",
-      "effect": "raises",
-      "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress)",
-      "meaning": "PIK3CA (Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit alpha isoform): its normal product raises phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 11 by phosphatidylinositol 3-kinase/protein kinase B signal transduction (GO:0043491) (IBA; IEA; IGI; ISS); sign from GO",
-      "lean": {
-        "name": "gene_PIK3CA_pi3kAktMTORActivationUnderChemotherapeuticStress",
-        "text": "PIK3CA raises phosphatidylinositol 3-kinase/protein kinase B signal transduction",
-        "claim": ".effect g_pik3ca .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
-      },
-      "seed_pmids": [
-        "30496354",
-        "7744773",
-        "8645157",
-        "11803464",
-        "19805105",
-        "21827948",
-        "11147812",
-        "11598010",
-        "12506011",
-        "15149544",
-        "10194437",
-        "10455108"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-PTGER4",
-      "checklist": "genes",
-      "item_id": "HGNC:9596",
-      "item_label": "PTGER4",
-      "dismech_step": "4",
-      "agent": "PTGER4 (Prostaglandin E2 receptor EP4 subtype)",
-      "effect": "raises",
-      "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
-      "meaning": "PTGER4 (Prostaglandin E2 receptor EP4 subtype): its normal product raises cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 4 by JNK cascade (GO:0007254); ERK1 and ERK2 cascade (GO:0070371) (ISS); sign from GO",
-      "lean": {
-        "name": "gene_PTGER4_wntAndRASPathwayCooperation",
-        "text": "PTGER4 raises cooperative WNT and RAS/MAPK pathway activation",
-        "claim": ".effect g_ptger4 .pos (.phenotype s_wntAndRASPathwayCooperation)"
-      },
-      "need": 2
-    },
-    {
-      "id": "G-SH2B3",
-      "checklist": "genes",
-      "item_id": "HGNC:29605",
-      "item_label": "SH2B3",
-      "dismech_step": "11",
-      "agent": "SH2B3 (SH2B adapter protein 3)",
-      "effect": "lowers",
-      "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress)",
-      "meaning": "SH2B3 (SH2B adapter protein 3): its normal product lowers phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 11 by negative regulation of phosphatidylinositol 3-kinase/protein kinase B signal transduction (GO:0051898) (IEA; ISS); sign from GO",
-      "lean": {
-        "name": "gene_SH2B3_pi3kAktMTORActivationUnderChemotherapeuticStress",
-        "text": "SH2B3 lowers phosphatidylinositol 3-kinase/protein kinase B signal transduction",
-        "claim": ".effect g_sh2b3 .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
-      },
-      "need": 2
-    },
-    {
-      "id": "G-SMAD4",
-      "checklist": "genes",
-      "item_id": "HGNC:6770",
-      "item_label": "SMAD4",
-      "dismech_step": "6",
-      "agent": "SMAD4 (SMAD family member 4)",
-      "effect": "lowers",
-      "target": "EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination)",
-      "meaning": "SMAD4 (SMAD family member 4): its normal product lowers EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 6 by epithelial to mesenchymal transition (GO:0001837); epithelial to mesenchymal transition involved in endocardial cushion formation (GO:0003198) (IEA; IGI; IMP); sign from decision: G3.17e: SMAD4 is a colorectal tumour suppressor; its loss drives invasion and metastasis, so its normal product lowers invasive dissemination (GO places it as taking part in TGF-beta-induced EMT, which would read raises)",
-      "lean": {
-        "name": "gene_SMAD4_emtLinkedInvasiveDissemination",
-        "text": "SMAD4 lowers EMT-linked invasive dissemination",
-        "claim": ".effect g_smad4 .neg (.phenotype s_emtLinkedInvasiveDissemination)"
-      },
-      "seed_pmids": [
-        "23221074",
-        "30741461"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-SMAD7",
-      "checklist": "genes",
-      "item_id": "HGNC:6773",
-      "item_label": "SMAD7",
-      "dismech_step": "9",
-      "agent": "SMAD7 (SMAD family member 7)",
-      "effect": "lowers",
-      "target": "Negative regulation of immune response (the step Seed-and-Soil Microenvironment Support)",
-      "meaning": "SMAD7 (SMAD family member 7): its normal product lowers negative regulation of immune response (the step Seed-and-Soil Microenvironment Support). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 9 by negative regulation of T cell cytokine production (GO:0002725); negative regulation of T-helper 17 type immune response (GO:2000317); negative regulation of T-helper 17 cell differentiation (GO:2000320) (IEA; ISS); sign from GO",
-      "lean": {
-        "name": "gene_SMAD7_seedAndSoilMicroenvironmentSupport",
-        "text": "SMAD7 lowers negative regulation of immune response",
-        "claim": ".effect g_smad7 .neg (.process s_seedAndSoilMicroenvironmentSupport)"
-      },
-      "need": 2
-    },
-    {
-      "id": "G-TGFBR2",
-      "checklist": "genes",
-      "item_id": "HGNC:11773",
-      "item_label": "TGFBR2",
-      "dismech_step": "8",
-      "agent": "TGFBR2 (TGF-beta receptor type-2)",
-      "effect": "raises",
-      "target": "Angiogenesis (the step Angiogenic Remodeling)",
-      "meaning": "TGFBR2 (TGF-beta receptor type-2): its normal product raises angiogenesis (the step Angiogenic Remodeling). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 8 by branching involved in blood vessel morphogenesis (GO:0001569) (ISS); sign from GO",
-      "lean": {
-        "name": "gene_TGFBR2_angiogenicRemodeling",
-        "text": "TGFBR2 raises angiogenesis",
-        "claim": ".effect g_tgfbr2 .pos (.process s_angiogenicRemodeling)"
-      },
-      "need": 2
-    }
-  ]
+  {
+   "id": "G-APC",
+   "checklist": "genes",
+   "item_id": "HGNC:583",
+   "item_label": "APC",
+   "dismech_step": "4",
+   "agent": "APC (Adenomatous polyposis coli protein)",
+   "effect": "lowers",
+   "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
+   "meaning": "APC (Adenomatous polyposis coli protein): its normal product lowers cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 4 by negative regulation of Wnt signaling pathway (GO:0030178); negative regulation of canonical Wnt signaling pathway (GO:0090090) (IBA; IC; IEA; IGI; IMP; NAS); sign from GO",
+   "lean": {
+    "name": "gene_APC_wntAndRASPathwayCooperation",
+    "text": "APC lowers cooperative WNT and RAS/MAPK pathway activation",
+    "claim": ".effect g_apc .neg (.phenotype s_wntAndRASPathwayCooperation)"
+   },
+   "seed_pmids": [
+    "10656683",
+    "12952940",
+    "21471006",
+    "30374053"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-AXIN2",
+   "checklist": "genes",
+   "item_id": "HGNC:904",
+   "item_label": "AXIN2",
+   "dismech_step": "6",
+   "agent": "AXIN2 (Axin-2)",
+   "effect": "raises",
+   "target": "EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination)",
+   "meaning": "AXIN2 (Axin-2): its normal product raises EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 6 by positive regulation of epithelial to mesenchymal transition (GO:0010718) (IMP); sign from GO",
+   "lean": {
+    "name": "gene_AXIN2_emtLinkedInvasiveDissemination",
+    "text": "AXIN2 raises EMT-linked invasive dissemination",
+    "claim": ".effect g_axin2 .pos (.phenotype s_emtLinkedInvasiveDissemination)"
+   },
+   "seed_pmids": [
+    "17072303"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-BMP2",
+   "checklist": "genes",
+   "item_id": "HGNC:1069",
+   "item_label": "BMP2",
+   "dismech_step": "6",
+   "agent": "BMP2 (Bone morphogenetic protein 2)",
+   "effect": "raises",
+   "target": "EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination)",
+   "meaning": "BMP2 (Bone morphogenetic protein 2): its normal product raises EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 6 by epithelial to mesenchymal transition (GO:0001837); cardiac epithelial to mesenchymal transition (GO:0060317) (IDA; IEA; ISS); sign from GO",
+   "lean": {
+    "name": "gene_BMP2_emtLinkedInvasiveDissemination",
+    "text": "BMP2 raises EMT-linked invasive dissemination",
+    "claim": ".effect g_bmp2 .pos (.phenotype s_emtLinkedInvasiveDissemination)"
+   },
+   "seed_pmids": [
+    "15110716",
+    "18184661"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-BMP4",
+   "checklist": "genes",
+   "item_id": "HGNC:1071",
+   "item_label": "BMP4",
+   "dismech_step": "8",
+   "agent": "BMP4 (Bone morphogenetic protein 4)",
+   "effect": "raises",
+   "target": "Angiogenesis (the step Angiogenic Remodeling)",
+   "meaning": "BMP4 (Bone morphogenetic protein 4): its normal product raises angiogenesis (the step Angiogenic Remodeling). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 8 by blood vessel endothelial cell proliferation involved in sprouting angiogenesis (GO:0002043); glomerular capillary formation (GO:0072104) (IDA; IEA; ISS); sign from GO",
+   "lean": {
+    "name": "gene_BMP4_angiogenicRemodeling",
+    "text": "BMP4 raises angiogenesis",
+    "claim": ".effect g_bmp4 .pos (.process s_angiogenicRemodeling)"
+   },
+   "seed_pmids": [
+    "18787191"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-BRAF",
+   "checklist": "genes",
+   "item_id": "HGNC:1097",
+   "item_label": "BRAF",
+   "dismech_step": "4",
+   "agent": "BRAF (Serine/threonine-protein kinase B-raf)",
+   "effect": "raises",
+   "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
+   "meaning": "BRAF (Serine/threonine-protein kinase B-raf): its normal product raises cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 4 by MAPK cascade (GO:0000165) (IBA; IDA); sign from GO",
+   "lean": {
+    "name": "gene_BRAF_wntAndRASPathwayCooperation",
+    "text": "BRAF raises cooperative WNT and RAS/MAPK pathway activation",
+    "claim": ".effect g_braf .pos (.phenotype s_wntAndRASPathwayCooperation)"
+   },
+   "seed_pmids": [
+    "18567582",
+    "29433126"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-BRCA1",
+   "checklist": "genes",
+   "item_id": "HGNC:1100",
+   "item_label": "BRCA1",
+   "dismech_step": "8",
+   "agent": "BRCA1 (Breast cancer type 1 susceptibility protein)",
+   "effect": "raises",
+   "target": "Angiogenesis (the step Angiogenic Remodeling)",
+   "meaning": "BRCA1 (Breast cancer type 1 susceptibility protein): its normal product raises angiogenesis (the step Angiogenic Remodeling). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 8 by positive regulation of angiogenesis (GO:0045766) (IMP); sign from GO",
+   "lean": {
+    "name": "gene_BRCA1_angiogenicRemodeling",
+    "text": "BRCA1 raises angiogenesis",
+    "claim": ".effect g_brca1 .pos (.process s_angiogenicRemodeling)"
+   },
+   "seed_pmids": [
+    "23415688"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-CTNNB1",
+   "checklist": "genes",
+   "item_id": "HGNC:2514",
+   "item_label": "CTNNB1",
+   "dismech_step": "4",
+   "agent": "CTNNB1 (Catenin beta-1)",
+   "effect": "raises",
+   "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
+   "meaning": "CTNNB1 (Catenin beta-1): its normal product raises cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 4 by canonical Wnt signaling pathway (GO:0060070) (IBA; IDA; IEA; IGI; IMP; ISS; TAS); sign from GO",
+   "lean": {
+    "name": "gene_CTNNB1_wntAndRASPathwayCooperation",
+    "text": "CTNNB1 raises cooperative WNT and RAS/MAPK pathway activation",
+    "claim": ".effect g_ctnnb1 .pos (.phenotype s_wntAndRASPathwayCooperation)"
+   },
+   "seed_pmids": [
+    "10644691",
+    "11751639",
+    "12154096",
+    "12937339",
+    "17072303",
+    "18193033",
+    "19187541",
+    "24023731",
+    "27846906",
+    "12556497",
+    "23256519",
+    "23904219",
+    "10421629",
+    "17318175",
+    "17529994",
+    "17569865",
+    "18339531",
+    "19107203",
+    "21183070",
+    "21183076",
+    "21252990",
+    "9482734",
+    "10581160",
+    "10698523",
+    "17143292",
+    "19061640",
+    "19619488"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-DUSP10",
+   "checklist": "genes",
+   "item_id": "HGNC:3065",
+   "item_label": "DUSP10",
+   "dismech_step": "4",
+   "agent": "DUSP10 (Dual specificity protein phosphatase 10)",
+   "effect": "lowers",
+   "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
+   "meaning": "DUSP10 (Dual specificity protein phosphatase 10): its normal product lowers cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 4 by negative regulation of JNK cascade (GO:0046329); negative regulation of ERK1 and ERK2 cascade (GO:0070373); negative regulation of p38MAPK cascade (GO:1903753) (IBA; IDA; IEA; ISS; NAS); sign from GO",
+   "lean": {
+    "name": "gene_DUSP10_wntAndRASPathwayCooperation",
+    "text": "DUSP10 lowers cooperative WNT and RAS/MAPK pathway activation",
+    "claim": ".effect g_dusp10 .neg (.phenotype s_wntAndRASPathwayCooperation)"
+   },
+   "seed_pmids": [
+    "10391943"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-EP300",
+   "checklist": "genes",
+   "item_id": "HGNC:3373",
+   "item_label": "EP300",
+   "dismech_step": "4",
+   "agent": "EP300 (Histone acetyltransferase p300)",
+   "effect": "raises",
+   "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
+   "meaning": "EP300 (Histone acetyltransferase p300): its normal product raises cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 4 by canonical Wnt signaling pathway (GO:0060070) (IDA); sign from GO",
+   "lean": {
+    "name": "gene_EP300_wntAndRASPathwayCooperation",
+    "text": "EP300 raises cooperative WNT and RAS/MAPK pathway activation",
+    "claim": ".effect g_ep300 .pos (.phenotype s_wntAndRASPathwayCooperation)"
+   },
+   "seed_pmids": [
+    "12408825"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-ERBB2",
+   "checklist": "genes",
+   "item_id": "HGNC:3430",
+   "item_label": "ERBB2",
+   "dismech_step": "11",
+   "agent": "ERBB2 (Receptor tyrosine-protein kinase erbB-2)",
+   "effect": "raises",
+   "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress)",
+   "meaning": "ERBB2 (Receptor tyrosine-protein kinase erbB-2): its normal product raises phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 11 by phosphatidylinositol 3-kinase/protein kinase B signal transduction (GO:0043491) (IDA); sign from GO",
+   "lean": {
+    "name": "gene_ERBB2_pi3kAktMTORActivationUnderChemotherapeuticStress",
+    "text": "ERBB2 raises phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "claim": ".effect g_erbb2 .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
+   },
+   "seed_pmids": [
+    "7556068"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-FBXO11",
+   "checklist": "genes",
+   "item_id": "HGNC:13590",
+   "item_label": "FBXO11",
+   "dismech_step": "6",
+   "agent": "FBXO11 (F-box only protein 11)",
+   "effect": "lowers",
+   "target": "EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination)",
+   "meaning": "FBXO11 (F-box only protein 11): its normal product lowers EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 6 by negative regulation of epithelial to mesenchymal transition (GO:0010719) (IDA); sign from GO",
+   "lean": {
+    "name": "gene_FBXO11_emtLinkedInvasiveDissemination",
+    "text": "FBXO11 lowers EMT-linked invasive dissemination",
+    "claim": ".effect g_fbxo11 .neg (.phenotype s_emtLinkedInvasiveDissemination)"
+   },
+   "seed_pmids": [
+    "25827072"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-FGFR2",
+   "checklist": "genes",
+   "item_id": "HGNC:3689",
+   "item_label": "FGFR2",
+   "dismech_step": "8",
+   "agent": "FGFR2 (Fibroblast growth factor receptor 2)",
+   "effect": "raises",
+   "target": "Angiogenesis (the step Angiogenic Remodeling)",
+   "meaning": "FGFR2 (Fibroblast growth factor receptor 2): its normal product raises angiogenesis (the step Angiogenic Remodeling). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 8 by angiogenesis (GO:0001525) (IBA; ISS); sign from GO",
+   "lean": {
+    "name": "gene_FGFR2_angiogenicRemodeling",
+    "text": "FGFR2 raises angiogenesis",
+    "claim": ".effect g_fgfr2 .pos (.process s_angiogenicRemodeling)"
+   },
+   "need": 2
+  },
+  {
+   "id": "G-FGFR3",
+   "checklist": "genes",
+   "item_id": "HGNC:3690",
+   "item_label": "FGFR3",
+   "dismech_step": "11",
+   "agent": "FGFR3 (Fibroblast growth factor receptor 3)",
+   "effect": "raises",
+   "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress)",
+   "meaning": "FGFR3 (Fibroblast growth factor receptor 3): its normal product raises phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 11 by positive regulation of phosphatidylinositol 3-kinase/protein kinase B signal transduction (GO:0051897) (IMP; TAS); sign from GO",
+   "lean": {
+    "name": "gene_FGFR3_pi3kAktMTORActivationUnderChemotherapeuticStress",
+    "text": "FGFR3 raises phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "claim": ".effect g_fgfr3 .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
+   },
+   "seed_pmids": [
+    "11294897"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-FLCN",
+   "checklist": "genes",
+   "item_id": "HGNC:27310",
+   "item_label": "FLCN",
+   "dismech_step": "11",
+   "agent": "FLCN (Folliculin)",
+   "effect": "lowers",
+   "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress)",
+   "meaning": "FLCN (Folliculin): its normal product lowers phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 11 by negative regulation of phosphatidylinositol 3-kinase/protein kinase B signal transduction (GO:0051898) (ISS); sign from GO",
+   "lean": {
+    "name": "gene_FLCN_pi3kAktMTORActivationUnderChemotherapeuticStress",
+    "text": "FLCN lowers phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "claim": ".effect g_flcn .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
+   },
+   "need": 2
+  },
+  {
+   "id": "G-NRAS",
+   "checklist": "genes",
+   "item_id": "HGNC:7989",
+   "item_label": "NRAS",
+   "dismech_step": "4",
+   "agent": "NRAS (GTPase NRas)",
+   "effect": "raises",
+   "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
+   "meaning": "NRAS (GTPase NRas): its normal product raises cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 4 by MAPK cascade (GO:0000165) (IEA; TAS); sign from GO",
+   "lean": {
+    "name": "gene_NRAS_wntAndRASPathwayCooperation",
+    "text": "NRAS raises cooperative WNT and RAS/MAPK pathway activation",
+    "claim": ".effect g_nras .pos (.phenotype s_wntAndRASPathwayCooperation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "G-PIK3CA",
+   "checklist": "genes",
+   "item_id": "HGNC:8975",
+   "item_label": "PIK3CA",
+   "dismech_step": "11",
+   "agent": "PIK3CA (Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit alpha isoform)",
+   "effect": "raises",
+   "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress)",
+   "meaning": "PIK3CA (Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit alpha isoform): its normal product raises phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 11 by phosphatidylinositol 3-kinase/protein kinase B signal transduction (GO:0043491) (IBA; IEA; IGI; ISS); sign from GO",
+   "lean": {
+    "name": "gene_PIK3CA_pi3kAktMTORActivationUnderChemotherapeuticStress",
+    "text": "PIK3CA raises phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "claim": ".effect g_pik3ca .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
+   },
+   "seed_pmids": [
+    "30496354",
+    "7744773",
+    "8645157",
+    "11803464",
+    "19805105",
+    "21827948",
+    "11147812",
+    "11598010",
+    "12506011",
+    "15149544",
+    "10194437",
+    "10455108"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-PTGER4",
+   "checklist": "genes",
+   "item_id": "HGNC:9596",
+   "item_label": "PTGER4",
+   "dismech_step": "4",
+   "agent": "PTGER4 (Prostaglandin E2 receptor EP4 subtype)",
+   "effect": "raises",
+   "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation)",
+   "meaning": "PTGER4 (Prostaglandin E2 receptor EP4 subtype): its normal product raises cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 4 by JNK cascade (GO:0007254); ERK1 and ERK2 cascade (GO:0070371) (ISS); sign from GO",
+   "lean": {
+    "name": "gene_PTGER4_wntAndRASPathwayCooperation",
+    "text": "PTGER4 raises cooperative WNT and RAS/MAPK pathway activation",
+    "claim": ".effect g_ptger4 .pos (.phenotype s_wntAndRASPathwayCooperation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "G-SH2B3",
+   "checklist": "genes",
+   "item_id": "HGNC:29605",
+   "item_label": "SH2B3",
+   "dismech_step": "11",
+   "agent": "SH2B3 (SH2B adapter protein 3)",
+   "effect": "lowers",
+   "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress)",
+   "meaning": "SH2B3 (SH2B adapter protein 3): its normal product lowers phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 11 by negative regulation of phosphatidylinositol 3-kinase/protein kinase B signal transduction (GO:0051898) (IEA; ISS); sign from GO",
+   "lean": {
+    "name": "gene_SH2B3_pi3kAktMTORActivationUnderChemotherapeuticStress",
+    "text": "SH2B3 lowers phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "claim": ".effect g_sh2b3 .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
+   },
+   "need": 2
+  },
+  {
+   "id": "G-SMAD4",
+   "checklist": "genes",
+   "item_id": "HGNC:6770",
+   "item_label": "SMAD4",
+   "dismech_step": "6",
+   "agent": "SMAD4 (SMAD family member 4)",
+   "effect": "lowers",
+   "target": "EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination)",
+   "meaning": "SMAD4 (SMAD family member 4): its normal product lowers EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 6 by epithelial to mesenchymal transition (GO:0001837); epithelial to mesenchymal transition involved in endocardial cushion formation (GO:0003198) (IEA; IGI; IMP); sign from decision: G3.17e: SMAD4 is a colorectal tumour suppressor; its loss drives invasion and metastasis, so its normal product lowers invasive dissemination (GO places it as taking part in TGF-beta-induced EMT, which would read raises)",
+   "lean": {
+    "name": "gene_SMAD4_emtLinkedInvasiveDissemination",
+    "text": "SMAD4 lowers EMT-linked invasive dissemination",
+    "claim": ".effect g_smad4 .neg (.phenotype s_emtLinkedInvasiveDissemination)"
+   },
+   "seed_pmids": [
+    "23221074",
+    "30741461"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-SMAD7",
+   "checklist": "genes",
+   "item_id": "HGNC:6773",
+   "item_label": "SMAD7",
+   "dismech_step": "9",
+   "agent": "SMAD7 (SMAD family member 7)",
+   "effect": "lowers",
+   "target": "Negative regulation of immune response (the step Seed-and-Soil Microenvironment Support)",
+   "meaning": "SMAD7 (SMAD family member 7): its normal product lowers negative regulation of immune response (the step Seed-and-Soil Microenvironment Support). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 9 by negative regulation of T cell cytokine production (GO:0002725); negative regulation of T-helper 17 type immune response (GO:2000317); negative regulation of T-helper 17 cell differentiation (GO:2000320) (IEA; ISS); sign from GO",
+   "lean": {
+    "name": "gene_SMAD7_seedAndSoilMicroenvironmentSupport",
+    "text": "SMAD7 lowers negative regulation of immune response",
+    "claim": ".effect g_smad7 .neg (.process s_seedAndSoilMicroenvironmentSupport)"
+   },
+   "need": 2
+  },
+  {
+   "id": "G-TGFBR2",
+   "checklist": "genes",
+   "item_id": "HGNC:11773",
+   "item_label": "TGFBR2",
+   "dismech_step": "8",
+   "agent": "TGFBR2 (TGF-beta receptor type-2)",
+   "effect": "raises",
+   "target": "Angiogenesis (the step Angiogenic Remodeling)",
+   "meaning": "TGFBR2 (TGF-beta receptor type-2): its normal product raises angiogenesis (the step Angiogenic Remodeling). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+   "basis": "GO places it on step 8 by branching involved in blood vessel morphogenesis (GO:0001569) (ISS); sign from GO",
+   "lean": {
+    "name": "gene_TGFBR2_angiogenicRemodeling",
+    "text": "TGFBR2 raises angiogenesis",
+    "claim": ".effect g_tgfbr2 .pos (.process s_angiogenicRemodeling)"
+   },
+   "need": 2
+  },
+  {
+   "id": "T-bevacizumab",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201583",
+   "item_label": "BEVACIZUMAB",
+   "dismech_step": "8",
+   "drug_class": "VEGF-A inhibitor (monoclonal antibody that binds VEGF-A)",
+   "chembl_mechanism": "VEGF-A inhibitor (monoclonal antibody that binds VEGF-A)",
+   "agent": "bevacizumab",
+   "effect": "lowers",
+   "target": "Angiogenic remodeling / tumour angiogenesis (the step Angiogenic Remodeling, step 8)",
+   "meaning": "bevacizumab is an anti-angiogenic VEGF-A inhibitor (monoclonal antibody that binds VEGF-A). The quote itself must name bevacizumab (or the drug it is, e.g. anti-VEGF) and say it lowers angiogenesis, tumour vascularisation, microvessel density, endothelial proliferation or new blood-vessel formation, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only overall survival, progression-free survival, response rate, dosing, safety or pharmacokinetics, without an anti-angiogenic effect, is not the link.",
+   "seed_pmids": [],
+   "need": 2,
+   "lean": {
+    "name": "drug_bevacizumab_angiogenicRemodeling",
+    "text": "bevacizumab lowers tumour angiogenesis (VEGF-A inhibitor (monoclonal antibody that binds VEGF-A))",
+    "claim": ".effect bevacizumab .neg (.process s_angiogenicRemodeling)"
+   }
+  },
+  {
+   "id": "T-aflibercept",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1742982",
+   "item_label": "AFLIBERCEPT",
+   "dismech_step": "8",
+   "drug_class": "VEGF trap (decoy receptor binding VEGF-A, VEGF-B and PlGF)",
+   "chembl_mechanism": "VEGF trap (decoy receptor binding VEGF-A, VEGF-B and PlGF)",
+   "agent": "aflibercept",
+   "effect": "lowers",
+   "target": "Angiogenic remodeling / tumour angiogenesis (the step Angiogenic Remodeling, step 8)",
+   "meaning": "aflibercept is an anti-angiogenic VEGF trap (decoy receptor binding VEGF-A, VEGF-B and PlGF). The quote itself must name aflibercept (or the drug it is, e.g. anti-VEGF) and say it lowers angiogenesis, tumour vascularisation, microvessel density, endothelial proliferation or new blood-vessel formation, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only overall survival, progression-free survival, response rate, dosing, safety or pharmacokinetics, without an anti-angiogenic effect, is not the link.",
+   "seed_pmids": [],
+   "need": 2,
+   "lean": {
+    "name": "drug_aflibercept_angiogenicRemodeling",
+    "text": "aflibercept lowers tumour angiogenesis (VEGF trap (decoy receptor binding VEGF-A, VEGF-B and PlGF))",
+    "claim": ".effect aflibercept .neg (.process s_angiogenicRemodeling)"
+   }
+  },
+  {
+   "id": "T-fruquintinib",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4303214",
+   "item_label": "FRUQUINTINIB",
+   "dismech_step": "8",
+   "drug_class": "VEGFR-1/2/3 tyrosine-kinase inhibitor",
+   "chembl_mechanism": "VEGFR-1/2/3 tyrosine-kinase inhibitor",
+   "agent": "fruquintinib",
+   "effect": "lowers",
+   "target": "Angiogenic remodeling / tumour angiogenesis (the step Angiogenic Remodeling, step 8)",
+   "meaning": "fruquintinib is an anti-angiogenic VEGFR-1/2/3 tyrosine-kinase inhibitor. The quote itself must name fruquintinib (or the drug it is, e.g. anti-VEGF) and say it lowers angiogenesis, tumour vascularisation, microvessel density, endothelial proliferation or new blood-vessel formation, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only overall survival, progression-free survival, response rate, dosing, safety or pharmacokinetics, without an anti-angiogenic effect, is not the link.",
+   "seed_pmids": [],
+   "need": 2,
+   "lean": {
+    "name": "drug_fruquintinib_angiogenicRemodeling",
+    "text": "fruquintinib lowers tumour angiogenesis (VEGFR-1/2/3 tyrosine-kinase inhibitor)",
+    "claim": ".effect fruquintinib .neg (.process s_angiogenicRemodeling)"
+   }
+  },
+  {
+   "id": "T-regorafenib",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1946170",
+   "item_label": "REGORAFENIB",
+   "dismech_step": "8",
+   "drug_class": "multikinase inhibitor with anti-angiogenic VEGFR-1/2/3 activity",
+   "chembl_mechanism": "multikinase inhibitor with anti-angiogenic VEGFR-1/2/3 activity",
+   "agent": "regorafenib",
+   "effect": "lowers",
+   "target": "Angiogenic remodeling / tumour angiogenesis (the step Angiogenic Remodeling, step 8)",
+   "meaning": "regorafenib is an anti-angiogenic multikinase inhibitor with anti-angiogenic VEGFR-1/2/3 activity. The quote itself must name regorafenib (or the drug it is, e.g. anti-VEGF) and say it lowers angiogenesis, tumour vascularisation, microvessel density, endothelial proliferation or new blood-vessel formation, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only overall survival, progression-free survival, response rate, dosing, safety or pharmacokinetics, without an anti-angiogenic effect, is not the link.",
+   "seed_pmids": [],
+   "need": 2,
+   "lean": {
+    "name": "drug_regorafenib_angiogenicRemodeling",
+    "text": "regorafenib lowers tumour angiogenesis (multikinase inhibitor with anti-angiogenic VEGFR-1/2/3 activity)",
+    "claim": ".effect regorafenib .neg (.process s_angiogenicRemodeling)"
+   }
+  },
+  {
+   "id": "T-cetuximab",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201577",
+   "item_label": "CETUXIMAB",
+   "dismech_step": "4",
+   "drug_class": "anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK)",
+   "chembl_mechanism": "anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK)",
+   "agent": "cetuximab",
+   "effect": "lowers",
+   "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation, step 4)",
+   "meaning": "cetuximab is a anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK). The quote itself must name cetuximab and say it lowers RAS/MAPK (ERK) or EGFR-driven downstream signalling, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only clinical outcome, KRAS/BRAF mutation status as a biomarker, dosing, safety or pharmacokinetics, without an effect on RAS/MAPK or EGFR signalling, is not the link.",
+   "seed_pmids": [],
+   "need": 2,
+   "lean": {
+    "name": "drug_cetuximab_wntAndRASPathwayCooperation",
+    "text": "cetuximab lowers WNT and RAS/MAPK pathway cooperation (anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK))",
+    "claim": ".effect cetuximab .neg (.phenotype s_wntAndRASPathwayCooperation)"
+   }
+  },
+  {
+   "id": "T-panitumumab",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201827",
+   "item_label": "PANITUMUMAB",
+   "dismech_step": "4",
+   "drug_class": "anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK)",
+   "chembl_mechanism": "anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK)",
+   "agent": "panitumumab",
+   "effect": "lowers",
+   "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation, step 4)",
+   "meaning": "panitumumab is a anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK). The quote itself must name panitumumab and say it lowers RAS/MAPK (ERK) or EGFR-driven downstream signalling, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only clinical outcome, KRAS/BRAF mutation status as a biomarker, dosing, safety or pharmacokinetics, without an effect on RAS/MAPK or EGFR signalling, is not the link.",
+   "seed_pmids": [],
+   "need": 2,
+   "lean": {
+    "name": "drug_panitumumab_wntAndRASPathwayCooperation",
+    "text": "panitumumab lowers WNT and RAS/MAPK pathway cooperation (anti-EGFR monoclonal antibody (blocks EGFR activation of RAS/MAPK))",
+    "claim": ".effect panitumumab .neg (.phenotype s_wntAndRASPathwayCooperation)"
+   }
+  },
+  {
+   "id": "T-encorafenib",
+   "checklist": "treatments",
+   "item_id": "CHEMBL3301612",
+   "item_label": "ENCORAFENIB",
+   "dismech_step": "4",
+   "drug_class": "BRAF (V600E) kinase inhibitor (blocks mutant BRAF in the RAS/MAPK cascade)",
+   "chembl_mechanism": "BRAF (V600E) kinase inhibitor (blocks mutant BRAF in the RAS/MAPK cascade)",
+   "agent": "encorafenib",
+   "effect": "lowers",
+   "target": "Cooperative WNT and RAS/MAPK pathway activation (the step WNT and RAS Pathway Cooperation, step 4)",
+   "meaning": "encorafenib is a BRAF (V600E) kinase inhibitor (blocks mutant BRAF in the RAS/MAPK cascade). The quote itself must name encorafenib and say it lowers RAS/MAPK (ERK) or EGFR-driven downstream signalling, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only clinical outcome, KRAS/BRAF mutation status as a biomarker, dosing, safety or pharmacokinetics, without an effect on RAS/MAPK or EGFR signalling, is not the link.",
+   "seed_pmids": [],
+   "need": 2,
+   "lean": {
+    "name": "drug_encorafenib_wntAndRASPathwayCooperation",
+    "text": "encorafenib lowers WNT and RAS/MAPK pathway cooperation (BRAF (V600E) kinase inhibitor (blocks mutant BRAF in the RAS/MAPK cascade))",
+    "claim": ".effect encorafenib .neg (.phenotype s_wntAndRASPathwayCooperation)"
+   }
+  }
+ ]
 }
