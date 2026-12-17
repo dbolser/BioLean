@@ -48,18 +48,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-d-d Alzheimer's motor signs** — Opus child, branch t3/alzheimers-motor-signs, started 2026-12-17.
 - **C16 Split Attack2.Neurogenesis** — Opus child, started 2026-12-17 ~16:55 UTC.
 
 ## Ready
 
-- **G3.21a-d-d Alzheimer's: place and search the motor signs** (small to medium; from G3.21a-d-c, PR 250). Still
-  unplaced: parkinsonism, dystonia, abnormality of extrapyramidal motor function, hypertonia, spastic tetraparesis,
-  lower limb hyperreflexia, long-tract sign, dysarthria, dysphagia, gait disturbance, optic ataxia, impairment of
-  activities of daily living. No skeleton step is in the basal ganglia or corticospinal tract, and HPO has no one
-  branch for them, so use `HAND` (or two `HAND_BRANCH` rows: HP:0011442 abnormal central motor function, HP:0100022
-  abnormality of movement). Candidate steps: Neurofibrillary Tangle Formation (nigral tangles, for the extrapyramidal
-  signs), Cortical Structural Connectivity Degeneration (white matter, for the pyramidal signs). Expect a low yield:
-  PR 250 found 2 of 32 links at the bar, because papers report such signs as correlates, not effects.
 - **G3.21a-d-e Alzheimer's: five symptom links one paper short** (tiny; from G3.21a-d-c, PR 250). Cortical neuron
   loss -> apathy; tangles -> confusion, apraxia, language impairment, sleep-wake cycle disturbance. All were read to
   24 papers except confusion (12). Hand seeds (`HAND_SEEDS`) of the clinicopathological papers are the likely route:
