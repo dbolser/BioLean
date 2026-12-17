@@ -23,7 +23,7 @@ between agents. Keep each item to one or two lines with a pointer to where the d
    validation sample shows the cheap model is good enough. Record the sample result here.
 6. **One Lean build at a time on this machine; run every lake command as `scripts/dev/lake.sh`**
    (e.g. `scripts/dev/lake.sh build`, `scripts/dev/lake.sh env lean F.lean`). A single `lean` process
-   can take 7 to 21 GB (20.8 GB measured on `Attack2.Neurogenesis`, C8), and parallel builds have
+   can take 7 to 21 GB (20.8 GB measured on `Attack2.Neurogenesis`, C8; 6.2 GB since C16), and parallel builds have
    killed agents three times (out of memory), so the script waits for `/tmp/biolean-lake.lock`. It
    also links main's `.lake/packages` into a new worktree and turns on Lake's shared artifact cache,
    so a new worktree compiles only the modules its change touches (and what imports them); modules
@@ -48,11 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **C16 Split or shrink `Attack2.Neurogenesis`** (code, small; from C15, PR 243). With `lake.sh attack2` the module now
-  builds alone (30 min, 17.3 GiB peak), but even alone it left only ~2 GiB free on this 30 GB machine (the rest of the
-  box held ~11 GB). Split the module or cut its memory before the machine gets busier.
-  Claimed by Opus 5.5 (branch `t3/c16-split-attack2-neurogenesis`), 2026-12-17.
-
 
 ## Ready
 
@@ -72,6 +67,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   **Step out (coordinator, 2026-12-17):** before 28 hand links, try one shared step. The 9 neuropsychiatric signs
   and the 4 motor signs may each hang off one defended regional step (limbic/frontal neuron loss; basal ganglia or
   corticospinal involvement) placed by HPO anatomy in `symptom_placement.py`, so 2 to 3 new steps replace most hand links.
+- **C16-a `decide_each` for the other heavy proofs** (code, small; from C16). C16 cut `Attack2.Neurogenesis` from 17.3
+  to 6.0 GiB by splitting one `decide +kernel` per list into one per entry (`decide_each`, in that module). If another
+  module still peaks high (`Attack.Neurogenesis` 10.0 GB, C15), measure each theorem alone as C16 did (every other proof
+  `sorry`), then move `decide_each` to a shared file and use it there. The split cost 5 minutes on Neurogenesis
+  (30 -> 35 min, repeated shared work); coarser entries on its light theorems might win some back.
+
 - **G3.17n-b Type 2 diabetes: widen HNF1B's search** (tiny, optional; from G3.17n-a). HNF1B has 1 sound full-text
   paper at 12 papers a link (not a floor). Rerun `--ids G-HNF1B --max-papers 24 --keep-earlier`, or seed the Hnf1b
   beta-cell knockout papers by hand, then the Opus check and review. Joining it moves T2D genes 16 -> 17 of 243.
@@ -1188,6 +1189,11 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+- 2026-12-17 pull request PRNUM (C16, Opus 5.5): **`Attack2.Neurogenesis` peak memory 17.3 GiB -> 6.0 GiB, every
+  theorem kept.** Each of its 67 theorems checked alone: the peak was one `decide +kernel` over a whole list (`one_out_S2`
+  18.4 GiB alone, five more above 9), not the module's size, so splitting the module would not have helped. New tactic
+  `decide_each` proves such a list one entry per kernel check; used on the 20 heaviest. `lake.sh build`, `/usr/bin/time
+  -v`: 30:03 and 18,192,472 kB before, 35:10 and 6,248,744 kB after (CHANGELOG).
 - 2026-12-17 pull request 248 (G3.17d-b, Opus 5.5): **TSPOAP1 still 0 sound quotes; Alzheimer's genes 7 -> 7 of 51.**
   Reran its search on the G3.24 fallback (`run --refetch-pubmed`): 13 papers (was 1), 10 in full text, 3 not open
   access. Haiku proposed 2 quotes and turned both down (seed: RIMBP1 loss cuts synapse numbers, not synaptic
