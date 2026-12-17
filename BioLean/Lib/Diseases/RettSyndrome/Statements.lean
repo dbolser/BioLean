@@ -74,7 +74,14 @@ def st_dysregulatedNeuronalGeneExpression_reducedSynapseAndDendriticSpineDensity
     { pmid := 43027791, year := 2026, kind := .review, polarity := .supports, note := "Appropriate miR-34a activity contributes to neurite extension and neuronal maturation, whereas excessive expression can impair differentiation, reduce synaptic proteins, and decrease dendritic complexity [42,43,47,50]." }
   ]
 
--- st_dysregulatedNeuronalGeneExpression_reducedNeuronalSomaSize: no sound quote, no statement.
+def st_dysregulatedNeuronalGeneExpression_reducedNeuronalSomaSize : Statement where
+  id := "st_dysregulatedNeuronalGeneExpression_reducedNeuronalSomaSize"
+  text := "dysregulated neuronal gene expression raises reduced neuronal soma size"
+  claim := .effect s_dysregulatedNeuronalGeneExpression .pos (.phenotype s_reducedNeuronalSomaSize)
+  evidence := [
+    { pmid := 16446138, year := 2006, kind := .mechanistic, polarity := .supports, note := "We examined Bdnf conditional mutant mice for RTT-relevant pathologies and observed that loss of BDNF caused smaller brain size, smaller CA2 neurons, smaller glomerulus size, and a characteristic hindlimb-clasping phenotype." },
+    { pmid := 27781091, year := 2016, kind := .mechanistic, polarity := .supports, note := "Here we report that downregulation of rictor and alteration of the mTOR signaling pathway in the Mecp2 A140V brain represents a key element linking MeCP2 mutation to reduced neuronal size." }
+  ]
 
 def st_dysregulatedNeuronalGeneExpression_corticalExcitationInhibitionImbalance : Statement where
   id := "st_dysregulatedNeuronalGeneExpression_corticalExcitationInhibitionImbalance"
@@ -126,7 +133,14 @@ def st_reducedSynapseAndDendriticSpineDensity_intellectualDisability : Statement
     { pmid := 41432124, year := 2026, kind := .review, polarity := .supports, note := "Cellular Phenotypes: Morphological and functional abnormalities in neurons (e.g., dendritic arborization issues, synaptic loss) and glia. Impaired Circuit Connectivity: Disruption in synaptic wiring and communication within cortical, limbic, and thalamic circuits. These combined disruptions ultimately result in clinical features such as intellectual disability, social deficits, repetitive behaviors, and psychosis." }
   ]
 
--- st_reducedSynapseAndDendriticSpineDensity_autisticBehavior: no sound quote, no statement.
+def st_reducedSynapseAndDendriticSpineDensity_autisticBehavior : Statement where
+  id := "st_reducedSynapseAndDendriticSpineDensity_autisticBehavior"
+  text := "reduced synapse and dendritic spine density raises autistic behavior"
+  claim := .effect s_reducedSynapseAndDendriticSpineDensity .pos (.phenotype p_autisticBehavior)
+  evidence := [
+    { pmid := 33550075, year := 2021, kind := .mechanistic, polarity := .supports, note := "We found perinatal exposure to BDE-47 reduced dendritic length and complexity of branching pattern, and spine density in the offspring prefrontal cortex, which may contribute to autistic-like behaviors observed in the present study." },
+    { pmid := 34781058, year := 2021, kind := .mechanistic, polarity := .supports, note := "Collectively, these results suggest that prenatal DEHP exposure induces Nischarin expression, causes dendritic spine loss, and finally leads to autism-like behavior in mouse offspring." }
+  ]
 
 -- st_reducedNeuronalSomaSize_secondaryMicrocephaly: no sound quote, no statement.
 
@@ -157,7 +171,13 @@ def st_alteredNeuronalCalciumSignalingAndElectrophysiology_developmentalRegressi
     { pmid := 15362175, year := 2004, kind := .review, polarity := .supports, note := "Studies have observed that MECP influences the expression of brain-derived neurotrophic factor and thus may influence synaptic plasticity. Abnormalities in synapse maintenance and modulation may contribute to regression in RTT and autism." }
   ]
 
--- st_alteredNeuronalCalciumSignalingAndElectrophysiology_lossOfSpokenLanguage: no sound quote, no statement.
+def st_alteredNeuronalCalciumSignalingAndElectrophysiology_lossOfSpokenLanguage : Statement where
+  id := "st_alteredNeuronalCalciumSignalingAndElectrophysiology_lossOfSpokenLanguage"
+  text := "altered neuronal calcium signaling and electrophysiology raises absent speech"
+  claim := .effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_lossOfSpokenLanguage)
+  evidence := [
+    { pmid := 24605086, year := 2014, kind := .mechanistic, polarity := .supports, note := "In RS, an initially normal development for the first 6–18 months of life is followed by motor dysfunction, cognitive impairment, loss of speech, epilepsy, and severe breathing disturbances with intermittent systemic hypoxia (Hagberg et al., 1983; Julu et al., 2001; Steffenburg et al., 2001; Percy, 2002; Chahrour and Zoghbi, 2007; Stettner et al., 2008; Katz et al., 2009). These symptoms result from an impaired synaptic maturation and plasticity as well as a general dysfunction of MeCP2-deficient neuronal networks." }
+  ]
 
 -- st_alteredNeuronalCalciumSignalingAndElectrophysiology_bruxism: no sound quote, no statement.
 

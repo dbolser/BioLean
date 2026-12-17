@@ -5636,6 +5636,56 @@ Rerun (cached, so free), `S=rett_syndrome`, `M=RettSyndrome`, then the G3.15i co
     uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
         --checker-model haiku --max-papers 36 --ids T-trofinetide --rejected $D/rejected.tsv
 
+## G3.15ac: Rett syndrome, the 5 short symptoms and the soma-size step
+
+**Rett syndrome's lowest share 17.4 to 21.7 percent (symptoms 8 to 10 of 46).** Autistic behaviour and absent speech
+join; global developmental delay, bruxism and secondary microcephaly stay short, and so does step 7 (reduced neuronal
+soma size). That step's incoming link now has 2 sound papers, but the step counts only on a chain to a symptom, and its
+one symptom is microcephaly. Gene, treatment and steps (9 of 10) do not move. 20 chains (16 before).
+
+**Route.** Europe PMC still 503 (2026-12-17), so the lead searched PubMed abstracts sentence by sentence (esearch,
+relevance order, up to 200 abstracts a query; a sentence kept when it names both ends) and added the papers found as
+hand seeds (`HAND_SEEDS["rett_syndrome"]` in `skeleton_links.py`, and the 4 links' `seed_pmids`). Seeds read first
+(`--max-papers 0 --keep-earlier`), then bruxism, microcephaly and developmental delay searched to 24 more papers
+(`--search-anyway`, PubMed fallback). Opus extraction, Haiku checker, Opus recheck of every new sound quote, then the
+lead's D5 read. Model calls about $1.30.
+
+| link | seeds | papers read | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| spine density -> autistic behaviour | 5 | 5 | 2 | 2 | 2 (34781058, 33550075) |
+| gene expression -> soma size | 2 | 2 | 2 | 2 | 2 (16446138, 27781091) |
+| soma size -> secondary microcephaly | 2 | 26 | 0 | | 0 |
+| electrophysiology -> bruxism | 5 | 25 | 0 | | 0 |
+| spine density -> global developmental delay | 0 | 24 | 0 | | 0 |
+| electrophysiology -> absent speech | | | | 1 (G3.15b) | 1 (24605086, turn-down undone) |
+
+- **Autistic behaviour:** "prenatal DEHP exposure induces Nischarin expression, causes dendritic spine loss, and
+  finally leads to autism-like behavior in mouse offspring" (34781058), with the hedged "reduced dendritic length and
+  complexity of branching pattern, and spine density ..., which may contribute to autistic-like behaviors" (33550075).
+  Both are general (toxicant mouse and rat models), which the meaning allows. Turned down by the checkers: 41742408
+  (microglial synaptic pruning leading to autistic-like behaviours; pruning is the process, not reduced density) and
+  32332993 (social behavioural abnormalities, not named as autistic).
+- **Absent speech: the G3.15b turn-down is undone.** 24605086's quote is two sentences: the disease's features,
+  loss of speech among them, then "These symptoms result from an impaired synaptic maturation and plasticity as well
+  as a general dysfunction of MeCP2-deficient neuronal networks". The turn-down read only the first ("names no change
+  in neuronal signalling or electrophysiology as the cause"); the second names synaptic plasticity and network
+  dysfunction, the electrophysiology step's own allowances, as the cause. Opus called it sound in G3.15b. It is one
+  cause for a list of symptoms, not a list of causes for a list (cystinosis's 38393360, G3.15z-a). Removed from
+  `rejected.tsv`; since `review` leaves a rejected row as it is, the link was rerun from cache with `--recheck`.
+- **Soma size, step 7's incoming link:** "loss of BDNF caused smaller brain size, smaller CA2 neurons" (16446138, Bdnf
+  conditional mutant mice, studied for Rett-relevant pathology; the meaning counts one named gene such as BDNF) and
+  "downregulation of rictor and alteration of the mTOR signaling pathway in the Mecp2 A140V brain represents a key
+  element linking MeCP2 mutation to reduced neuronal size" (27781091; Opus notes the downregulation may be of protein,
+  not mRNA).
+- **Not reached.** Microcephaly: the only quote (25792865, Git1 null mice) says neuronal cell bodies were smaller and
+  that "Git1 might be associated with secondary microcephaly", not that the small soma causes it. Rett-specific
+  abstracts list small neurons and small brains side by side (9452924, 12112730) without a cause. Bruxism: every
+  abstract sentence ties it to "central neurotransmission" or arousal, mostly hedged; none to excitability or synaptic
+  transmission as the meaning names them. Global developmental delay: no abstract names fewer synapses or spines as
+  its cause; Rett's early development is near normal, so the symptom may fit the disease poorly.
+- **Cautions.** No person has checked the marks. Both autism quotes and both soma quotes come from models that are
+  not Rett (toxicants, Bdnf mutants), allowed by "in this disease or in general". PubMed abstracts only.
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
