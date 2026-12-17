@@ -6188,6 +6188,59 @@ Rerun (cached, so free except new NCBI fetches), `S=colorectal_cancer`, `D=data/
         BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
     # drug joins: --ids the 7 drugs, then check/review over $D/joins with the recheck, then render_joins (as G3.17e)
 
+## G3.21a-e: colorectal cancer, step-to-symptom links so steps and symptoms leave 0
+
+**Colorectal cancer lowest share 0 -> 1.9 percent: steps 0 -> 2 of 13, symptoms 0 -> 1 of 54.** The DisMech
+skeleton has no step-to-symptom link, so its signed step links counted nothing (`g3.py` counts a step only on a
+stated chain **to a counted symptom**, G3.21a). This slice hand-writes one step-to-symptom link per DisMech skeleton
+symptom (6; added to `data/evidence/colorectal_cancer_links.json`, not a separate symptom-links file, as asthma and
+type 2 diabetes carry their symptom links in the skeleton links file), searched by the same G3.5 route (Opus queries
+and extraction, Haiku check, Opus recheck) and chained by `skeleton_chains.py`.
+
+**Placement.** The DisMech model is a metastasis/chemoresistance skeleton with no "primary tumour" node, so the
+local/systemic symptoms hang off step 1, **Adenoma-Carcinoma Sequence** (the development of the invasive carcinoma),
+and jaundice off step 5, **Liver Tropism and Hepatic Colonization** (liver metastasis). The meanings make the agent
+the colorectal carcinoma itself and accept a quote naming a colorectal tumour (CRC, carcinoma, adenocarcinoma, colon
+or rectal cancer) and the symptom with a causal or presenting tie (not a bare association or a side-by-side list).
+
+| link | agent (step) | sound papers | counted? |
+|---|---|---|---|
+| Adenoma-Carcinoma Sequence -> hematochezia | #1 | 4 | yes (checklist symptom; lights steps #1 and #3) |
+| Adenoma-Carcinoma Sequence -> anaemia | #1 | 2 | no (HP:0001903 not frequent-or-more in the checklist; read-out) |
+| Liver Tropism -> jaundice | #5 | 2 quotes, 1 paper | no (one paper; jaundice also not a checklist symptom) |
+| Adenoma-Carcinoma Sequence -> weight loss | #1 | 1 | no (one paper; the others were cachexia-definition, murine-only or association) |
+| Adenoma-Carcinoma Sequence -> abdominal pain | #1 | 0 | no |
+| Adenoma-Carcinoma Sequence -> fatigue | #1 | 0 | no |
+
+**What counts.** Hematochezia (HP:0002573) reaches the bar with 4 distinct papers, so its chain
+(`GUCY2C silencing -> adenoma-carcinoma sequence -> hematochezia`, both links at the bar) counts, lighting steps #1
+(Adenoma-Carcinoma Sequence) and #3 (GUCY2C). Symptoms 0 -> 1 of 54, steps 0 -> 2 of 13. The signed
+`APC -> WNT/RAS -> EMT` chain (steps 2, 4, 6) still counts nothing: no checklist symptom hangs off EMT with a sound
+quote (abdominal pain, placed there first, found 0 sound quotes, so it was re-anchored to the carcinoma).
+
+**First pass vs. softened meaning.** An earlier meaning demanded the quote name "the adenoma-carcinoma sequence"; the
+Haiku checker rightly rejected every carcinoma quote because the papers name "colorectal cancer", not that phrase.
+Re-wording the agent as the colorectal carcinoma itself (step 1 is its development) let the same quotes pass.
+
+**Cautions.** No person has checked the marks. PubMed relevance order (Europe PMC down, so a floor, G3.24): a rerun on
+Europe PMC's most-cited order (G3.21a-f) may lift weight loss, abdominal pain and fatigue, and jaundice and anaemia
+would count if a counted checklist symptom were added for them. Cost: search ~$1.3, recheck (Opus) run with
+`BIOLEAN_EPMC_DOWN=1` to skip the Europe PMC backoff.
+
+Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`, symptom link ids only:
+
+    IDS=liverTropismAndHepaticColonization__jaundice,adenomaCarcinomaSequence__abdominalPain,adenomaCarcinomaSequence__hematochezia,adenomaCarcinomaSequence__anemia,adenomaCarcinomaSequence__weightLoss,adenomaCarcinomaSequence__fatigue
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids "$IDS" --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --link-workers 3 --max-papers 12
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    BIOLEAN_EPMC_DOWN=1 uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+
 ## G3.20: does the ChEMBL target route pick the step a person picked?
 
 **Step out before more hand joins (rule 4).** Each disease's treatments are joined to a step by a person reading the
