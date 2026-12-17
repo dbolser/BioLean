@@ -51,15 +51,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d** Raise Alzheimer's symptoms (now the floor at 1 of 43): place unjoined symptoms on the step chains, search, chain (Opus child, coordinator, started 2026-12-17 14:50 UTC).
 - **G3.21a-e** Colorectal: join symptoms so steps and symptoms leave 0 (Opus child, coordinator, started 2026-12-17 15:05 UTC).
 - **G3.17b-a** CAD gene search rerun on full text, reread 3 contested signs (Opus child, coordinator, started 2026-12-17 14:40 UTC).
-- **C15** Build Attack2's heavy modules one at a time (Opus child, coordinator, started 2026-12-17 14:15 UTC).
 
 ## Ready
 
-- **C15 Build Attack2's heavy modules one at a time** (renamed from C12: id already used) (code, tiny; from 01b-E17, PR 238). `lake.sh` caps threads per
-  lean, not how many lean processes Lake runs: in 01b-E17's Attack2 build, Neurogenesis (peak 18.9 GB) ran beside
-  Rediscovery and Weights10a (5 to 7 GB), filled the 8 GB swap and left about 5 GB free on a 30 GB machine. Add a
-  mode to `scripts/dev/lake.sh` (or a `scripts/dev/attack2.sh`) that builds `Attack2`'s imports first, then each
-  `Attack2.*` module alone, so one big module never shares memory with another.
+- **C16 Split or shrink `Attack2.Neurogenesis`** (code, small; from C15, PR 243). With `lake.sh attack2` the module now
+  builds alone (30 min, 17.3 GiB peak), but even alone it left only ~2 GiB free on this 30 GB machine (the rest of the
+  box held ~11 GB). Split the module or cut its memory before the machine gets busier.
 
 - **G3.17n-a Type 2 diabetes: HNF1B is one paper short (PubMed floor)** (tiny; from G3.17n, PR 236). Europe PMC was
   down from this machine, so the 12-paper search used the PubMed fallback only and the yield is a floor: HNF1B found
@@ -1207,6 +1204,7 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+- 2026-12-17 pull request 243 (C15, Opus): **`scripts/dev/lake.sh attack2`, one Attack2 module per lake call.** Builds the 4 imported modules first, then each of the 19 Attack2.* modules alone; never more than one lean process at once. Proven: Attack2.Neurogenesis alone 30 min, 17.3 GiB peak (see C16).
 
 - 2026-12-17 pull request 239 (G3.21a colorectal, Opus 4.8): **colorectal treatments 0 -> 2 of 16 (12.5 percent);
   steps and symptoms stay 0, so the lowest share stays 0.** Signed the 10 DisMech step links and searched them (G3.5
