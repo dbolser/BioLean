@@ -1,5 +1,5 @@
 {
-  "_about": "G3.17m: Alzheimer's disease's join links, registered by `gene_steps.py links` from the DisMech skeleton (BioLean.Lib.Diseases.Alzheimers). One link per checklist gene, treatment or symptom joined to a step.",
+  "_about": "G3.17m: Alzheimer's disease's join links, registered by `gene_steps.py links` from the DisMech skeleton (BioLean.Lib.Diseases.Alzheimers). One link per checklist gene, treatment or symptom joined to a step. G3.21a-b adds one link per checklist treatment on the step its ChEMBL mechanism acts on: the 3 anti-amyloid antibodies on step 1, the 3 cholinesterase inhibitors on step 16, memantine on step 3.",
   "context": "Alzheimer's disease",
   "lean": {
     "imports": [
@@ -612,6 +612,152 @@
         "33539324"
       ],
       "need": 2
+    },
+    {
+      "id": "T-aducanumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL3039540",
+      "item_label": "ADUCANUMAB",
+      "agent": "Aducanumab",
+      "drug_class": "an anti-amyloid-beta monoclonal antibody",
+      "effect": "lowers",
+      "dismech_step": "1",
+      "target": "Amyloid plaque formation (step 1)",
+      "lean": {
+        "claim": ".effect aducanumab .neg (.phenotype s_amyloidPlaqueFormation)",
+        "name": "drug_aducanumab_amyloidPlaqueFormation",
+        "text": "aducanumab lowers amyloid plaque formation (clears amyloid-beta plaques)"
+      },
+      "meaning": "Aducanumab is an anti-amyloid-beta monoclonal antibody; it acts in Alzheimer's disease by binding aggregated amyloid-beta and clearing it. The step is amyloid plaque formation (amyloid-beta aggregating into extracellular plaques in the brain). A quote names the link if it names Aducanumab and says it reduces, removes or clears amyloid plaques or brain amyloid-beta deposits (amyloid PET reduction counts: it measures plaque), or prevents their formation. A quote that only gives dosing, pharmacokinetics, trial design, cognitive or clinical endpoints, adverse events (such as ARIA) or cost, without the drug acting on amyloid plaque, is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "27582220"
+      ],
+      "basis": "ChEMBL: ADUCANUMAB targets amyloid-beta A4 protein (CHEMBL2487); an anti-amyloid antibody lowers plaque, step 1 (G3.21a-b)"
+    },
+    {
+      "id": "T-donanemab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL4297245",
+      "item_label": "DONANEMAB",
+      "agent": "Donanemab",
+      "drug_class": "an anti-amyloid-beta monoclonal antibody (against pyroglutamate amyloid-beta in plaques)",
+      "effect": "lowers",
+      "dismech_step": "1",
+      "target": "Amyloid plaque formation (step 1)",
+      "lean": {
+        "claim": ".effect donanemab .neg (.phenotype s_amyloidPlaqueFormation)",
+        "name": "drug_donanemab_amyloidPlaqueFormation",
+        "text": "donanemab lowers amyloid plaque formation (clears amyloid-beta plaques)"
+      },
+      "meaning": "Donanemab is an anti-amyloid-beta monoclonal antibody (against pyroglutamate amyloid-beta in plaques); it acts in Alzheimer's disease by binding aggregated amyloid-beta and clearing it. The step is amyloid plaque formation (amyloid-beta aggregating into extracellular plaques in the brain). A quote names the link if it names Donanemab and says it reduces, removes or clears amyloid plaques or brain amyloid-beta deposits (amyloid PET reduction counts: it measures plaque), or prevents their formation. A quote that only gives dosing, pharmacokinetics, trial design, cognitive or clinical endpoints, adverse events (such as ARIA) or cost, without the drug acting on amyloid plaque, is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "33614890"
+      ],
+      "basis": "ChEMBL: DONANEMAB targets amyloid-beta A4 protein (CHEMBL2487); an anti-amyloid antibody lowers plaque, step 1 (G3.21a-b)"
+    },
+    {
+      "id": "T-lecanemab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL3833321",
+      "item_label": "LECANEMAB",
+      "agent": "Lecanemab",
+      "drug_class": "an anti-amyloid-beta monoclonal antibody (against soluble protofibrils)",
+      "effect": "lowers",
+      "dismech_step": "1",
+      "target": "Amyloid plaque formation (step 1)",
+      "lean": {
+        "claim": ".effect lecanemab .neg (.phenotype s_amyloidPlaqueFormation)",
+        "name": "drug_lecanemab_amyloidPlaqueFormation",
+        "text": "lecanemab lowers amyloid plaque formation (clears amyloid-beta plaques)"
+      },
+      "meaning": "Lecanemab is an anti-amyloid-beta monoclonal antibody (against soluble protofibrils); it acts in Alzheimer's disease by binding aggregated amyloid-beta and clearing it. The step is amyloid plaque formation (amyloid-beta aggregating into extracellular plaques in the brain). A quote names the link if it names Lecanemab and says it reduces, removes or clears amyloid plaques or brain amyloid-beta deposits (amyloid PET reduction counts: it measures plaque), or prevents their formation. A quote that only gives dosing, pharmacokinetics, trial design, cognitive or clinical endpoints, adverse events (such as ARIA) or cost, without the drug acting on amyloid plaque, is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "25031633"
+      ],
+      "basis": "ChEMBL: LECANEMAB targets amyloid-beta A4 protein (CHEMBL2487); an anti-amyloid antibody lowers plaque, step 1 (G3.21a-b)"
+    },
+    {
+      "id": "T-donepezil",
+      "checklist": "treatments",
+      "item_id": "CHEMBL502",
+      "item_label": "DONEPEZIL",
+      "agent": "Donepezil",
+      "drug_class": "a cholinesterase inhibitor",
+      "effect": "raises",
+      "dismech_step": "16",
+      "target": "Cholinergic synaptic transmission (step 16, basal forebrain cholinergic neuron degeneration)",
+      "lean": {
+        "claim": ".effect donepezil .pos (.process s_basalForebrainCholinergicNeuronDegeneration)",
+        "name": "drug_donepezil_basalForebrainCholinergicNeuronDegeneration",
+        "text": "donepezil raises synaptic transmission, cholinergic (inhibits acetylcholinesterase, so more acetylcholine at the synapse)"
+      },
+      "meaning": "Donepezil is a cholinesterase inhibitor; it acts in Alzheimer's disease by inhibiting acetylcholinesterase, the enzyme(s) that break down acetylcholine, so acetylcholine lasts longer at the synapse. The step is basal forebrain cholinergic neuron degeneration, stated in the model as cholinergic synaptic transmission (GO:0007271) from those neurons, which the degeneration lowers. A quote names the link if it names Donepezil and says it inhibits acetylcholinesterase (or butyrylcholinesterase) in the brain, raises brain or synaptic acetylcholine, or enhances or restores cholinergic neurotransmission. A quote that only gives dosing, pharmacokinetics, trial design, cognitive or clinical endpoints, adverse events (such as ARIA) or cost, without the drug acting on cholinesterase or cholinergic transmission, is not the link.",
+      "need": 2,
+      "seed_pmids": [],
+      "basis": "ChEMBL: DONEPEZIL inhibits acetylcholinesterase; a cholinesterase inhibitor raises cholinergic transmission, step 16 (G3.21a-b)"
+    },
+    {
+      "id": "T-galantamine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL659",
+      "item_label": "GALANTAMINE",
+      "agent": "Galantamine",
+      "drug_class": "a cholinesterase inhibitor",
+      "effect": "raises",
+      "dismech_step": "16",
+      "target": "Cholinergic synaptic transmission (step 16, basal forebrain cholinergic neuron degeneration)",
+      "lean": {
+        "claim": ".effect galantamine .pos (.process s_basalForebrainCholinergicNeuronDegeneration)",
+        "name": "drug_galantamine_basalForebrainCholinergicNeuronDegeneration",
+        "text": "galantamine raises synaptic transmission, cholinergic (inhibits acetylcholinesterase, so more acetylcholine at the synapse)"
+      },
+      "meaning": "Galantamine is a cholinesterase inhibitor; it acts in Alzheimer's disease by inhibiting acetylcholinesterase, the enzyme(s) that break down acetylcholine, so acetylcholine lasts longer at the synapse. The step is basal forebrain cholinergic neuron degeneration, stated in the model as cholinergic synaptic transmission (GO:0007271) from those neurons, which the degeneration lowers. A quote names the link if it names Galantamine and says it inhibits acetylcholinesterase (or butyrylcholinesterase) in the brain, raises brain or synaptic acetylcholine, or enhances or restores cholinergic neurotransmission. A quote that only gives dosing, pharmacokinetics, trial design, cognitive or clinical endpoints, adverse events (such as ARIA) or cost, without the drug acting on cholinesterase or cholinergic transmission, is not the link.",
+      "need": 2,
+      "seed_pmids": [],
+      "basis": "ChEMBL: GALANTAMINE inhibits acetylcholinesterase; a cholinesterase inhibitor raises cholinergic transmission, step 16 (G3.21a-b)"
+    },
+    {
+      "id": "T-rivastigmine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL636",
+      "item_label": "RIVASTIGMINE",
+      "agent": "Rivastigmine",
+      "drug_class": "a cholinesterase inhibitor",
+      "effect": "raises",
+      "dismech_step": "16",
+      "target": "Cholinergic synaptic transmission (step 16, basal forebrain cholinergic neuron degeneration)",
+      "lean": {
+        "claim": ".effect rivastigmine .pos (.process s_basalForebrainCholinergicNeuronDegeneration)",
+        "name": "drug_rivastigmine_basalForebrainCholinergicNeuronDegeneration",
+        "text": "rivastigmine raises synaptic transmission, cholinergic (inhibits acetylcholinesterase and butyrylcholinesterase, so more acetylcholine at the synapse)"
+      },
+      "meaning": "Rivastigmine is a cholinesterase inhibitor; it acts in Alzheimer's disease by inhibiting acetylcholinesterase and butyrylcholinesterase, the enzyme(s) that break down acetylcholine, so acetylcholine lasts longer at the synapse. The step is basal forebrain cholinergic neuron degeneration, stated in the model as cholinergic synaptic transmission (GO:0007271) from those neurons, which the degeneration lowers. A quote names the link if it names Rivastigmine and says it inhibits acetylcholinesterase (or butyrylcholinesterase) in the brain, raises brain or synaptic acetylcholine, or enhances or restores cholinergic neurotransmission. A quote that only gives dosing, pharmacokinetics, trial design, cognitive or clinical endpoints, adverse events (such as ARIA) or cost, without the drug acting on cholinesterase or cholinergic transmission, is not the link.",
+      "need": 2,
+      "seed_pmids": [],
+      "basis": "ChEMBL: RIVASTIGMINE inhibits acetylcholinesterase and butyrylcholinesterase; a cholinesterase inhibitor raises cholinergic transmission, step 16 (G3.21a-b)"
+    },
+    {
+      "id": "T-memantine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL807",
+      "item_label": "MEMANTINE",
+      "agent": "Memantine",
+      "drug_class": "an NMDA receptor antagonist (uncompetitive, negative allosteric modulator in ChEMBL)",
+      "effect": "lowers",
+      "dismech_step": "3",
+      "target": "Synaptic dysfunction (step 3)",
+      "lean": {
+        "claim": ".effect memantine .neg (.phenotype s_synapticDysfunction)",
+        "name": "drug_memantine_synapticDysfunction",
+        "text": "memantine lowers synaptic dysfunction (blocks excess NMDA receptor activity)"
+      },
+      "meaning": "Memantine is an uncompetitive NMDA receptor antagonist; it acts in Alzheimer's disease by blocking excess (tonic, extrasynaptic) NMDA receptor activation by glutamate while sparing normal synaptic signalling. The step is synaptic dysfunction (impaired synaptic transmission and plasticity, and synapse loss). A quote names the link if it names memantine and says it protects or restores synaptic function, plasticity (for example long-term potentiation) or synapses, or prevents amyloid-beta- or glutamate-induced synaptic impairment or excitotoxic damage to synapses. A quote that only gives dosing, pharmacokinetics, trial design, cognitive or clinical endpoints, adverse events (such as ARIA) or cost, without the drug acting on NMDA receptors or synapses, is not the link.",
+      "need": 2,
+      "seed_pmids": [],
+      "basis": "ChEMBL: MEMANTINE is a glutamate [NMDA] receptor negative allosteric modulator (CHEMBL2094124); blocking excitotoxic NMDA activity lowers synaptic dysfunction, step 3 (G3.21a-b)"
     }
   ]
 }
