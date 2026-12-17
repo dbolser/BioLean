@@ -6863,10 +6863,97 @@ HNF1B's one paper is a real full-text count at 12 papers a link, not a floor. Li
     uv run python scripts/evidence/link_evidence.py review --links data/evidence/type_2_diabetes_join_links.json \
         --out $D --recheck ${D}-opus --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
 
+## G3.21a-d-c: Alzheimer's disease, the behavioural and psychiatric signs under three shared steps
+
+**Alzheimer's symptoms 5 to 6 of 43 (11.6 to 14.0 percent): apathy joins. The lowest share moves 11.6 to 13.7 percent
+and is now set by genes (7 of 51).** Steps 15 to 16 of 31. 32 links were placed and searched for 11 symptoms; 2
+reach the 2-paper bar, both to apathy. The other 10 symptoms stay unjoined: the papers report these signs as
+correlates of regional pathology ("associated with") and rarely say the step causes them.
+
+**Step out (TODO rule 4): can HPO anatomy place them under a regional step? No.** HPO defines every one of these
+signs on the whole nervous system (UBERON:0001016), and no DisMech step of this skeleton has a limbic, frontal,
+basal ganglia or corticospinal location, so the anatomy route has nothing to match. HPO's is_a branches do not
+group them cleanly either (agitation is not under atypical behaviour; dystonia is not under extrapyramidal
+function). One branch does carry most of the group: **abnormality of mental function (HP:0011446)**.
+
+**What was built instead (`symptom_placement.HAND_BRANCH`).** One row places every checklist term under an HPO
+root on one step, where no import and no per-term `HAND` entry already places it. Three rows stand in for 10 hand
+entries: HP:0011446 under Neurofibrillary Tangle Formation, Cortical and Entorhinal Neuronal Loss, and Basal
+Forebrain Cholinergic Neuron Degeneration. A term's own `HAND` entry wins (dysarthria, which HPO files under mental
+function but is a motor sign, is kept out with an empty entry). Apraxia has its own entry (tangles, cortical neuron
+loss), beside DisMech's tangle links to aphasia and agnosia.
+
+**A gap found and closed.** Four checklist symptoms are named in the DisMech skeleton with no link into them
+(apathy, hallucinations, aggressive behaviour, apraxia), so no search could reach them and the placement script
+skipped them as "in the model". `placements` now treats a skeleton symptom no link reaches as unplaced and puts the
+new link on its existing entity. Other diseases have the same gap (achondroplasia 9 checklist symptoms,
+adrenoleukodystrophy 5, Gaucher 3, cystic fibrosis 3, malaria 3, Fabry 1, cystinosis 1); their files were not rerun.
+
+**Meanings.** Each new link's meaning says what names the step, since the papers name regions: tangles are "tangle
+(tau) pathology, burden or density, in any brain region"; cortical neuron loss is "loss or degeneration of neurons,
+or atrophy, of the entorhinal cortex or any other named cortical region"; cholinergic degeneration is "loss of basal
+forebrain (nucleus basalis) cholinergic neurons, or the loss of cholinergic innervation". The symptom must still be
+named itself (D5).
+
+**Search (2026-12-17), Europe PMC up.** Opus 5.5 queries and extraction, Haiku 5.5 checker, 12 papers a link
+beyond seeds, `"need": 2`; then 12 more papers (`--max-papers 24 --keep-earlier --search-anyway`) for the six links
+one paper short; then an Opus recheck of every new quote (`symptoms-opus-neuropsych`, joined to PR 246's
+`symptoms-opus` in `symptoms-opus-combined`); then `review`. Search $11.83 + $3.86, Opus recheck of the new quotes $0.94, plus $3.53 for a discarded recheck: a
+first recheck of all 124 quotes was not cached for PR 246's quotes and changed 5 of their verdicts (one would have
+unjoined senile plaques), so PR 246's recheck folder is kept as committed and only the new quotes were rechecked.
+
+| | quotes | sound | links with a sound supporting quote | links at the 2-paper bar |
+|---|---|---|---|---|
+| 32 new links | 33 | 11 | 7 | 2 |
+
+- **Joined: apathy (HP:0000741), 2 links at the bar.**
+  - Neurofibrillary Tangle Formation → apathy: 42404296 (review: "accumulation of amyloid-beta and Tau proteins in
+    the motivational circuit collectively constitute the neurobiological basis of apathy") and 43140365 ("amyloid
+    and tau deposition in these regions may ... contribute to the onset of apathy").
+  - Basal Forebrain Cholinergic Neuron Degeneration → apathy: 42404296 ("structural impairment of the basal
+    forebrain cholinergic projection system ... neuroanatomical basis for cognitive apathy") and 40117894 ("BF
+    cholinergic degeneration driven by Ch4 atrophy may be involved in the pathogenesis of apathy", in Parkinson's
+    disease patients).
+- **Stated, one paper short (5 links):** cortical neuron loss → apathy (42952837); tangles → confusion (30605407),
+  → apraxia (17028557), → language impairment (43079857), → sleep-wake cycle disturbance (42694129, two quotes).
+- **Refuted, 1 paper:** tangles → hallucinations (41696647: hallucinations "were not associated with tau PET burden"
+  after adjusting for severity).
+- **No sound quote (24 links):** every link to agitation, aggressive behaviour, disinhibition, personality changes
+  and abnormal social behaviour, and the rest.
+- **Cautions.** No person has checked the marks. Both apathy links are weak: three of the four quotes are hedged
+  ("may contribute", "may be involved") or from one review, one is from Parkinson's disease, and the tangle quotes
+  name tau deposition together with amyloid. Apathy holds only while such quotes count.
+- **Not done.** The motor signs (parkinsonism, dystonia, extrapyramidal function, hypertonia, spastic tetraparesis,
+  lower limb hyperreflexia, long-tract sign, dysarthria, dysphagia, gait disturbance) and optic ataxia, impairment
+  of activities of daily living are still unplaced. Three checklist terms are not symptoms a step can cause
+  (Alzheimer disease itself, neurodevelopmental abnormality, decreased circulating GABA).
+
+Rerun (cached):
+
+    uv run python scripts/diseases/symptom_placement.py links alzheimers   # rewrites every link's seeds; the 29
+        # links of G3.21a-d were kept as committed, and the new meanings carry a hand-written note on each step
+    D=data/evidence/alzheimers; NEW=<the 32 link ids placed by "hand, HPO branch" or to apraxia>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_symptom_links.json \
+        --ids $NEW --out $D/symptoms --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 12 --link-workers 4 --workers 2
+    # $D/symptoms-opus-neuropsych/all-quotes.tsv: the new links' rows of $D/symptoms/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_symptom_links.json \
+        --ids $NEW --quotes $D/symptoms-opus-neuropsych/all-quotes.tsv --out $D/symptoms-opus-neuropsych \
+        --checker-model opus --workers 4
+    (cat $D/symptoms-opus/marks.tsv; tail -n +2 $D/symptoms-opus-neuropsych/marks.tsv) \
+        > $D/symptoms-opus-combined/marks.tsv
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_symptom_links.json \
+        --out $D/symptoms --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/alzheimers_links.json \
+        BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean \
+        data/evidence/alzheimers_symptom_links.json BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
+
 ## G3.21a-d-b: Alzheimer's symptom search rerun on Europe PMC
 
-**No change in coverage: symptoms stay 5 of 43 (11.6 percent), steps 15 of 31, and the lowest share is still
-symptoms.** Europe PMC answered again (search about 10 s; its full text still timed out mid-run, so the G3.24 fallback
+**No change in coverage: symptoms stay 6 of 43 (14.0 percent, after G3.21a-d-c joined apathy), steps 16 of 31, and
+the lowest share stays genes (7 of 51, 13.7 percent).** Europe PMC answered again (search about 10 s; its full text still timed out mid-run, so the G3.24 fallback
 read PMC's copies), so the 29 symptom links of G3.21a-d were searched again with `run --refetch-pubmed`: Europe PMC's
 relevance and most-cited orders in place of PubMed's relevance order. Europe PMC deepened the links that had already
 joined but brought no new symptom to the bar.
@@ -6903,7 +6990,8 @@ links to 2 papers; the Gemini Carbon review read them against their papers, and 
 Lesson: Opus marks a hedged background sentence or a citation of another paper as sound; a lead reading the
 abstract around the quote catches it. **Cautions.** No person has checked the marks. Cost: search $11.0 (Opus);
 Opus recheck $4.60 in all, about $1.7 for the new quotes and $0.9 for 30 kept quotes whose Europe PMC text differed
-from PubMed's, so their cached check missed.
+from PubMed's, so their cached check missed (C17). This recheck of all 160 quotes replaces PR 246's `symptoms-opus`
+folder, so `symptoms-opus-combined` is rebuilt from it and G3.21a-d-c's `symptoms-opus-neuropsych`.
 
     D=data/evidence/alzheimers/symptoms
     uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --keep-earlier --search-anyway \
@@ -6912,4 +7000,7 @@ from PubMed's, so their cached check missed.
         --checker-model haiku --rejected data/evidence/alzheimers/symptoms-rejected.tsv --max-papers 12 \
         --link-workers 2 --workers 2
     cp $D/marks.tsv data/evidence/alzheimers/symptoms-all-quotes.tsv
-    # then check --checker-model opus (no BIOLEAN_EPMC_DOWN), review --recheck and skeleton_chains.py as in G3.21a-d
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_symptom_links.json \
+        --ids <the 29 links of G3.21a-d> --quotes data/evidence/alzheimers/symptoms-all-quotes.tsv \
+        --out data/evidence/alzheimers/symptoms-opus --checker-model opus --workers 3
+    # then the combined folder, review and skeleton_chains.py exactly as in G3.21a-d-c

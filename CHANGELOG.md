@@ -4,7 +4,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-17 (G3.21a-d-b: Alzheimer's symptoms rerun on Europe PMC)
 
-- **Alzheimer's symptoms stay 5 of 43; the rerun on Europe PMC deepened the joined links but joined nothing new.**
+- **Alzheimer's symptoms stay where they were (5 of 43, 6 after G3.21a-d-c); the rerun on Europe PMC deepened the joined links but joined nothing new.**
   Europe PMC's search returns mostly different papers from PubMed's, so a rerun that replaces the PubMed reads loses
   sound evidence it never re-read (here symptoms would fall to 3 of 43). Use `--keep-earlier --search-anyway` so the
   new reads add to the old. Two Opus-sound quotes that would have joined dementia and covered step 29 were rejected
