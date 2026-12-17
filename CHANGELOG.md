@@ -2,6 +2,13 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-17 (G3.21a-d-b: Alzheimer's symptoms rerun on Europe PMC)
+
+- **Alzheimer's symptoms 5 to 6 of 43, steps 15 to 16 of 31; its lowest share is now genes (7 of 51, 13.7 percent).**
+  Synaptic dysfunction -> dementia reached 2 papers. Europe PMC's search returns mostly different papers from PubMed's,
+  so a rerun that replaces the PubMed reads loses sound evidence it never re-read (here symptoms would fall to 3 of 43).
+  Rerun with `--keep-earlier --search-anyway` so the new reads add to the old. `docs/g3-joins.md`, "G3.21a-d-b".
+
 ## 2026-12-17 (C15: Attack2 one module at a time)
 
 - **`scripts/dev/lake.sh attack2` builds the opt-in `Attack2` target one module per lake call.** It builds the four
