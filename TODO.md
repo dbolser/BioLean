@@ -46,6 +46,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G2.19f Checked quotes for processes nothing annotates, batch 1** (about 20 processes whose GO logical
+  definition names a G2 cell): Opus 5.5, branch `t3/annotate-process-quotes`, 2026-12-17.
 - **G3.17d Alzheimer's disease: the 28 GO-placed genes, open search** (half of G3.17d/e; colorectal is a
   separate agent's): Opus 5.5, branch `t3/alzheimers-open-gene-search`, 2026-12-17.
 - **G3.17e Colorectal cancer: the 22 GO-placed genes, open search** (half of G3.17d/e; Alzheimer's is a
