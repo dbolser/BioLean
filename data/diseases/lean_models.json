@@ -132,9 +132,10 @@
     "malaria": {
       "lean_modules": [
         "BioLean.Lib.Diseases.Malaria",
-        "BioLean.Lib.Diseases.Malaria.Chains"
+        "BioLean.Lib.Diseases.Malaria.Chains",
+        "BioLean.Lib.Diseases.Malaria.Joins"
       ],
-      "notes": "G3.12j baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A, and G3.15 did for rett syndrome and cystinosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.19-a adds statements from the G3.5 search on the signed links (data/evidence/malaria_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck of every quote; 1 sound paper a link; papers from PubMed while Europe PMC was down) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py)."
+      "notes": "G3.12j baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A, and G3.15 did for rett syndrome and cystinosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.19-a adds statements from the G3.5 search on the signed links (data/evidence/malaria_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck of every quote; 1 sound paper a link; papers from PubMed while Europe PMC was down) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py). G3.12r-a adds BioLean.Lib.Diseases.Malaria.Joins: the checklist gene ABO (on step 8, ABO-dependent rosetting) and the 18 checklist antimalarials (16 blood schizonticides on step 3, erythrocytic schizont rupture; primaquine and tafenoquine on step 10, hypnozoite persistence) each on the step its mechanism acts on (data/evidence/malaria_join_links.json; the 18 drugs in JoinEntities.lean, as G3.15z did for cysteamine; PubMed fallback, Europe PMC down)."
     },
     "cystic_fibrosis": {
       "lean_modules": [

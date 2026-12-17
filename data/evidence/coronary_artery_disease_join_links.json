@@ -1,0 +1,766 @@
+{
+  "_about": "G3.17m: coronary artery disease's join links, registered by `gene_steps.py links` from the DisMech skeleton (BioLean.Lib.Diseases.CoronaryArteryDisease). One link per checklist gene, treatment or symptom joined to a step.",
+  "context": "coronary artery disease",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.CoronaryArteryDisease.JoinEntities"
+    ],
+    "namespace": "BioLean.Diseases.CoronaryArteryDisease"
+  },
+  "links": [
+    {
+      "id": "G-ABCA1",
+      "checklist": "genes",
+      "item_id": "HGNC:29",
+      "item_label": "ABCA1",
+      "dismech_step": "2",
+      "agent": "ABCA1 (Phospholipid-transporting ATPase ABCA1)",
+      "effect": "lowers",
+      "target": "Subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention)",
+      "meaning": "ABCA1 (Phospholipid-transporting ATPase ABCA1): its normal product lowers subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 2 by cholesterol homeostasis (GO:0042632) (IDA; TAS); sign from GO, flipped (the step reads as a dysfunction)",
+      "lean": {
+        "name": "gene_ABCA1_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+        "text": "ABCA1 lowers subendothelial LDL cholesterol retention and coronary endothelial injury",
+        "claim": ".effect g_abca1 .neg (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+      },
+      "seed_pmids": [
+        "10431236"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-ABCG5",
+      "checklist": "genes",
+      "item_id": "HGNC:13886",
+      "item_label": "ABCG5",
+      "dismech_step": "2",
+      "agent": "ABCG5 (ATP-binding cassette sub-family G member 5)",
+      "effect": "lowers",
+      "target": "Subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention)",
+      "meaning": "ABCG5 (ATP-binding cassette sub-family G member 5): its normal product lowers subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 2 by cholesterol homeostasis (GO:0042632) (IBA; IEA; IMP); sign from GO, flipped (the step reads as a dysfunction)",
+      "lean": {
+        "name": "gene_ABCG5_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+        "text": "ABCG5 lowers subendothelial LDL cholesterol retention and coronary endothelial injury",
+        "claim": ".effect g_abcg5 .neg (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+      },
+      "seed_pmids": [
+        "11099417",
+        "27144356"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-ABCG8",
+      "checklist": "genes",
+      "item_id": "HGNC:13887",
+      "item_label": "ABCG8",
+      "dismech_step": "2",
+      "agent": "ABCG8 (ATP-binding cassette sub-family G member 8)",
+      "effect": "lowers",
+      "target": "Subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention)",
+      "meaning": "ABCG8 (ATP-binding cassette sub-family G member 8): its normal product lowers subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 2 by cholesterol homeostasis (GO:0042632) (IBA; IEA; IMP); sign from GO, flipped (the step reads as a dysfunction)",
+      "lean": {
+        "name": "gene_ABCG8_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+        "text": "ABCG8 lowers subendothelial LDL cholesterol retention and coronary endothelial injury",
+        "claim": ".effect g_abcg8 .neg (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+      },
+      "seed_pmids": [
+        "11099417",
+        "27144356"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-ADAMTS7",
+      "checklist": "genes",
+      "item_id": "HGNC:223",
+      "item_label": "ADAMTS7",
+      "dismech_step": "5",
+      "agent": "ADAMTS7 (A disintegrin and metalloproteinase with thrombospondin motifs 7)",
+      "effect": "raises",
+      "target": "Extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap)",
+      "meaning": "ADAMTS7 (A disintegrin and metalloproteinase with thrombospondin motifs 7): its normal product raises extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 5 by extracellular matrix organization (GO:0030198); collagen fibril organization (GO:0030199) (IBA; IEA); sign from GO",
+      "lean": {
+        "name": "gene_ADAMTS7_advancedAtheromaWithNecroticCoreAndFibrousCap",
+        "text": "ADAMTS7 raises extracellular matrix organization",
+        "claim": ".effect g_adamts7 .pos (.process s_advancedAtheromaWithNecroticCoreAndFibrousCap)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-APOA5",
+      "checklist": "genes",
+      "item_id": "HGNC:17288",
+      "item_label": "APOA5",
+      "dismech_step": "2",
+      "agent": "APOA5 (Apolipoprotein A-V)",
+      "effect": "lowers",
+      "target": "Subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention)",
+      "meaning": "APOA5 (Apolipoprotein A-V): its normal product lowers subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 2 by cholesterol homeostasis (GO:0042632) (IDA); sign from GO, flipped (the step reads as a dysfunction)",
+      "lean": {
+        "name": "gene_APOA5_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+        "text": "APOA5 lowers subendothelial LDL cholesterol retention and coronary endothelial injury",
+        "claim": ".effect g_apoa5 .neg (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+      },
+      "seed_pmids": [
+        "19121291"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-APOB",
+      "checklist": "genes",
+      "item_id": "HGNC:603",
+      "item_label": "APOB",
+      "dismech_step": "3",
+      "agent": "APOB (Apolipoprotein B-100)",
+      "effect": "raises",
+      "target": "Macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation)",
+      "meaning": "APOB (Apolipoprotein B-100): its normal product raises macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 3 by positive regulation of lipid storage (GO:0010884); positive regulation of cholesterol storage (GO:0010886); foam cell differentiation (GO:0090077) (IDA); sign from GO",
+      "lean": {
+        "name": "gene_APOB_monocyteRecruitmentAndMacrophageFoamCellFormation",
+        "text": "APOB raises macrophage foam cell formation",
+        "claim": ".effect g_apob .pos (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)"
+      },
+      "seed_pmids": [
+        "18322245",
+        "19114110",
+        "10852956"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-APOC3",
+      "checklist": "genes",
+      "item_id": "HGNC:610",
+      "item_label": "APOC3",
+      "dismech_step": "2",
+      "agent": "APOC3 (Apolipoprotein C-III)",
+      "effect": "raises",
+      "target": "Subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention)",
+      "meaning": "APOC3 (Apolipoprotein C-III): its normal product raises subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 2 by cholesterol homeostasis (GO:0042632) (IBA; IMP); sign from decision: G3.17b: apoC-III inhibits lipoprotein lipase, raising triglyceride-rich remnant lipoproteins; loss-of-function is cardioprotective (cholesterol homeostasis gives no direction)",
+      "lean": {
+        "name": "gene_APOC3_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+        "text": "APOC3 raises subendothelial LDL cholesterol retention and coronary endothelial injury",
+        "claim": ".effect g_apoc3 .pos (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+      },
+      "seed_pmids": [
+        "18767813"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-APOE",
+      "checklist": "genes",
+      "item_id": "HGNC:613",
+      "item_label": "APOE",
+      "dismech_step": "1",
+      "agent": "APOE (Apolipoprotein E)",
+      "effect": "raises",
+      "target": "Nitric oxide biosynthetic process (the step Endothelial Dysfunction)",
+      "meaning": "APOE (Apolipoprotein E): its normal product raises nitric oxide biosynthetic process (the step Endothelial Dysfunction). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 1 by positive regulation of nitric oxide biosynthetic process (GO:0045429) (IDA); sign from GO",
+      "lean": {
+        "name": "gene_APOE_endothelialDysfunction",
+        "text": "APOE raises nitric oxide biosynthetic process",
+        "claim": ".effect g_apoe .pos (.process s_endothelialDysfunction)"
+      },
+      "seed_pmids": [
+        "8995232"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-CDH13",
+      "checklist": "genes",
+      "item_id": "HGNC:1753",
+      "item_label": "CDH13",
+      "dismech_step": "4",
+      "agent": "CDH13 (Cadherin-13)",
+      "effect": "raises",
+      "target": "Atherosclerotic Plaque Formation (the step Atherosclerotic Plaque Formation)",
+      "meaning": "CDH13 (Cadherin-13): its normal product raises atherosclerotic Plaque Formation (the step Atherosclerotic Plaque Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 4 by positive regulation of smooth muscle cell proliferation (GO:0048661) (IMP); sign from GO",
+      "lean": {
+        "name": "gene_CDH13_atheroscleroticPlaqueFormation",
+        "text": "CDH13 raises atherosclerotic Plaque Formation",
+        "claim": ".effect g_cdh13 .pos (.phenotype s_atheroscleroticPlaqueFormation)"
+      },
+      "seed_pmids": [
+        "15364621"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-CELA2A",
+      "checklist": "genes",
+      "item_id": "HGNC:24609",
+      "item_label": "CELA2A",
+      "dismech_step": "6",
+      "agent": "CELA2A (Chymotrypsin-like elastase family member 2A)",
+      "effect": "raises",
+      "target": "Blood coagulation (the step Plaque Rupture and Thrombosis)",
+      "meaning": "CELA2A (Chymotrypsin-like elastase family member 2A): its normal product raises blood coagulation (the step Plaque Rupture and Thrombosis). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 6 by regulation of platelet aggregation (GO:0090330) (IBA; IDA); sign from decision: G3.17b: CELA2A (chymotrypsin-like elastase 2A) is a serine protease implicated in platelet activation and thrombosis; GO gives only bare regulation of platelet aggregation, no direction; contested",
+      "lean": {
+        "name": "gene_CELA2A_plaqueRuptureAndThrombosis",
+        "text": "CELA2A raises blood coagulation",
+        "claim": ".effect g_cela2a .pos (.process s_plaqueRuptureAndThrombosis)"
+      },
+      "seed_pmids": [
+        "31358993"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-CETP",
+      "checklist": "genes",
+      "item_id": "HGNC:1869",
+      "item_label": "CETP",
+      "dismech_step": "2",
+      "agent": "CETP (Cholesteryl ester transfer protein)",
+      "effect": "raises",
+      "target": "Subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention)",
+      "meaning": "CETP (Cholesteryl ester transfer protein): its normal product raises subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 2 by cholesterol homeostasis (GO:0042632) (IBA; IMP); sign from decision: G3.17b: CETP transfers cholesteryl esters from HDL to apoB lipoproteins, raising atherogenic LDL and remnant cholesterol available for retention (cholesterol homeostasis gives no direction)",
+      "lean": {
+        "name": "gene_CETP_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+        "text": "CETP raises subendothelial LDL cholesterol retention and coronary endothelial injury",
+        "claim": ".effect g_cetp .pos (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+      },
+      "seed_pmids": [
+        "2586614"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-COL4A1",
+      "checklist": "genes",
+      "item_id": "HGNC:2202",
+      "item_label": "COL4A1",
+      "dismech_step": "5",
+      "agent": "COL4A1 (Collagen alpha-1(IV) chain)",
+      "effect": "raises",
+      "target": "Extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap)",
+      "meaning": "COL4A1 (Collagen alpha-1(IV) chain): its normal product raises extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 5 by extracellular matrix organization (GO:0030198); collagen fibril organization (GO:0030199); basement membrane organization (GO:0071711) (IBA; IMP; NAS); sign from GO",
+      "lean": {
+        "name": "gene_COL4A1_advancedAtheromaWithNecroticCoreAndFibrousCap",
+        "text": "COL4A1 raises extracellular matrix organization",
+        "claim": ".effect g_col4a1 .pos (.process s_advancedAtheromaWithNecroticCoreAndFibrousCap)"
+      },
+      "seed_pmids": [
+        "18160688",
+        "19949034",
+        "23065703",
+        "16272566",
+        "16563355",
+        "18599485",
+        "19729652",
+        "22842973"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-COL4A2",
+      "checklist": "genes",
+      "item_id": "HGNC:2203",
+      "item_label": "COL4A2",
+      "dismech_step": "5",
+      "agent": "COL4A2 (Collagen alpha-2(IV) chain)",
+      "effect": "raises",
+      "target": "Extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap)",
+      "meaning": "COL4A2 (Collagen alpha-2(IV) chain): its normal product raises extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 5 by extracellular matrix organization (GO:0030198); collagen fibril organization (GO:0030199) (IBA; NAS); sign from GO",
+      "lean": {
+        "name": "gene_COL4A2_advancedAtheromaWithNecroticCoreAndFibrousCap",
+        "text": "COL4A2 raises extracellular matrix organization",
+        "claim": ".effect g_col4a2 .pos (.process s_advancedAtheromaWithNecroticCoreAndFibrousCap)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "16272566",
+        "16563355",
+        "18599485",
+        "19729652",
+        "22842973"
+      ]
+    },
+    {
+      "id": "G-DAB2IP",
+      "checklist": "genes",
+      "item_id": "HGNC:17294",
+      "item_label": "DAB2IP",
+      "dismech_step": "3",
+      "agent": "DAB2IP (Disabled homolog 2-interacting protein)",
+      "effect": "lowers",
+      "target": "Macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation)",
+      "meaning": "DAB2IP (Disabled homolog 2-interacting protein): its normal product lowers macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 3 by lipid droplet formation (GO:0140042) (IMP); sign from decision: G3.17b: DAB2IP (ASK1-interacting protein) restrains vascular inflammation and foam cell formation; its loss promotes atherosclerosis, so its normal product lowers foam cell formation (GO lipid storage would read raises)",
+      "lean": {
+        "name": "gene_DAB2IP_monocyteRecruitmentAndMacrophageFoamCellFormation",
+        "text": "DAB2IP lowers macrophage foam cell formation",
+        "claim": ".effect g_dab2ip .neg (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)"
+      },
+      "seed_pmids": [
+        "29156729"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-FN1",
+      "checklist": "genes",
+      "item_id": "HGNC:3778",
+      "item_label": "FN1",
+      "dismech_step": "6",
+      "agent": "FN1 (Fibronectin)",
+      "effect": "raises",
+      "target": "Blood coagulation (the step Plaque Rupture and Thrombosis)",
+      "meaning": "FN1 (Fibronectin): its normal product raises blood coagulation (the step Plaque Rupture and Thrombosis). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 6 by blood coagulation, fibrin clot formation (GO:0072378) (IDA); sign from GO",
+      "lean": {
+        "name": "gene_FN1_plaqueRuptureAndThrombosis",
+        "text": "FN1 raises blood coagulation",
+        "claim": ".effect g_fn1 .pos (.process s_plaqueRuptureAndThrombosis)"
+      },
+      "seed_pmids": [
+        "3997886"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-FTO",
+      "checklist": "genes",
+      "item_id": "HGNC:24678",
+      "item_label": "FTO",
+      "dismech_step": "3",
+      "agent": "FTO (Alpha-ketoglutarate-dependent dioxygenase FTO)",
+      "effect": "raises",
+      "target": "Macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation)",
+      "meaning": "FTO (Alpha-ketoglutarate-dependent dioxygenase FTO): its normal product raises macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 3 by regulation of lipid storage (GO:0010883) (IBA; IEA; IMP); sign from decision: G3.17b: FTO (m6A demethylase) promotes macrophage inflammation and lipid accumulation; FTO knockdown lowers foam cell formation, so its normal product raises it (GO gives only bare regulation of lipid storage)",
+      "lean": {
+        "name": "gene_FTO_monocyteRecruitmentAndMacrophageFoamCellFormation",
+        "text": "FTO raises macrophage foam cell formation",
+        "claim": ".effect g_fto .pos (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)"
+      },
+      "seed_pmids": [
+        "26287746"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-FURIN",
+      "checklist": "genes",
+      "item_id": "HGNC:8568",
+      "item_label": "FURIN",
+      "dismech_step": "5",
+      "agent": "FURIN (Furin)",
+      "effect": "raises",
+      "target": "Extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap)",
+      "meaning": "FURIN (Furin): its normal product raises extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 5 by extracellular matrix disassembly (GO:0022617); extracellular matrix organization (GO:0030198) (TAS); sign from GO",
+      "lean": {
+        "name": "gene_FURIN_advancedAtheromaWithNecroticCoreAndFibrousCap",
+        "text": "FURIN raises extracellular matrix organization",
+        "claim": ".effect g_furin .pos (.process s_advancedAtheromaWithNecroticCoreAndFibrousCap)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-HGFAC",
+      "checklist": "genes",
+      "item_id": "HGNC:4894",
+      "item_label": "HGFAC",
+      "dismech_step": "6",
+      "agent": "HGFAC (Hepatocyte growth factor activator serine protease)",
+      "effect": "raises",
+      "target": "Blood coagulation (the step Plaque Rupture and Thrombosis)",
+      "meaning": "HGFAC (Hepatocyte growth factor activator serine protease): its normal product raises blood coagulation (the step Plaque Rupture and Thrombosis). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 6 by blood coagulation (GO:0007596) (IBA); sign from GO",
+      "lean": {
+        "name": "gene_HGFAC_plaqueRuptureAndThrombosis",
+        "text": "HGFAC raises blood coagulation",
+        "claim": ".effect g_hgfac .pos (.process s_plaqueRuptureAndThrombosis)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-IL6R",
+      "checklist": "genes",
+      "item_id": "HGNC:6019",
+      "item_label": "IL6R",
+      "dismech_step": "6",
+      "agent": "IL6R (Interleukin-6 receptor subunit alpha)",
+      "effect": "raises",
+      "target": "Blood coagulation (the step Plaque Rupture and Thrombosis)",
+      "meaning": "IL6R (Interleukin-6 receptor subunit alpha): its normal product raises blood coagulation (the step Plaque Rupture and Thrombosis). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 6 by positive regulation of platelet aggregation (GO:1901731) (IDA); sign from GO",
+      "lean": {
+        "name": "gene_IL6R_plaqueRuptureAndThrombosis",
+        "text": "IL6R raises blood coagulation",
+        "claim": ".effect g_il6r .pos (.process s_plaqueRuptureAndThrombosis)"
+      },
+      "seed_pmids": [
+        "31145836"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-LDLR",
+      "checklist": "genes",
+      "item_id": "HGNC:6547",
+      "item_label": "LDLR",
+      "dismech_step": "2",
+      "agent": "LDLR (Low-density lipoprotein receptor)",
+      "effect": "lowers",
+      "target": "Subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention)",
+      "meaning": "LDLR (Low-density lipoprotein receptor): its normal product lowers subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 2 by cholesterol homeostasis (GO:0042632) (IBA; IEA; IGI; IMP; TAS); sign from GO, flipped (the step reads as a dysfunction)",
+      "lean": {
+        "name": "gene_LDLR_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+        "text": "LDLR lowers subendothelial LDL cholesterol retention and coronary endothelial injury",
+        "claim": ".effect g_ldlr .neg (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+      },
+      "seed_pmids": [
+        "6299582",
+        "17142622",
+        "24412220"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-LIPC",
+      "checklist": "genes",
+      "item_id": "HGNC:6619",
+      "item_label": "LIPC",
+      "dismech_step": "2",
+      "agent": "LIPC (Hepatic triacylglycerol lipase)",
+      "effect": "raises",
+      "target": "Subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention)",
+      "meaning": "LIPC (Hepatic triacylglycerol lipase): its normal product raises subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 2 by cholesterol homeostasis (GO:0042632) (IBA; IMP); sign from decision: G3.17b: hepatic lipase lowers HDL and generates small dense LDL, a pro-atherogenic profile; contested, as it also aids remnant clearance (cholesterol homeostasis gives no direction)",
+      "lean": {
+        "name": "gene_LIPC_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+        "text": "LIPC raises subendothelial LDL cholesterol retention and coronary endothelial injury",
+        "claim": ".effect g_lipc .pos (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+      },
+      "seed_pmids": [
+        "1883393"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-LIPG",
+      "checklist": "genes",
+      "item_id": "HGNC:6623",
+      "item_label": "LIPG",
+      "dismech_step": "2",
+      "agent": "LIPG (Endothelial lipase)",
+      "effect": "raises",
+      "target": "Subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention)",
+      "meaning": "LIPG (Endothelial lipase): its normal product raises subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 2 by cholesterol homeostasis (GO:0042632) (IBA; IMP); sign from decision: G3.17b: endothelial lipase hydrolyses HDL phospholipids and lowers HDL; higher activity is pro-atherogenic; contested (cholesterol homeostasis gives no direction)",
+      "lean": {
+        "name": "gene_LIPG_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+        "text": "LIPG raises subendothelial LDL cholesterol retention and coronary endothelial injury",
+        "claim": ".effect g_lipg .pos (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+      },
+      "seed_pmids": [
+        "19136670"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-LOXL4",
+      "checklist": "genes",
+      "item_id": "HGNC:17171",
+      "item_label": "LOXL4",
+      "dismech_step": "5",
+      "agent": "LOXL4 (Lysyl oxidase homolog 4)",
+      "effect": "raises",
+      "target": "Extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap)",
+      "meaning": "LOXL4 (Lysyl oxidase homolog 4): its normal product raises extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 5 by collagen fibril organization (GO:0030199) (IBA); sign from GO",
+      "lean": {
+        "name": "gene_LOXL4_advancedAtheromaWithNecroticCoreAndFibrousCap",
+        "text": "LOXL4 raises extracellular matrix organization",
+        "claim": ".effect g_loxl4 .pos (.process s_advancedAtheromaWithNecroticCoreAndFibrousCap)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "41816",
+        "5246001",
+        "8636146",
+        "11313359"
+      ]
+    },
+    {
+      "id": "G-LPL",
+      "checklist": "genes",
+      "item_id": "HGNC:6677",
+      "item_label": "LPL",
+      "dismech_step": "3",
+      "agent": "LPL (Lipoprotein lipase)",
+      "effect": "raises",
+      "target": "Macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation)",
+      "meaning": "LPL (Lipoprotein lipase): its normal product raises macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 3 by positive regulation of macrophage derived foam cell differentiation (GO:0010744); positive regulation of lipid storage (GO:0010884); positive regulation of cholesterol storage (GO:0010886) (IEA; IMP; TAS); sign from GO",
+      "lean": {
+        "name": "gene_LPL_monocyteRecruitmentAndMacrophageFoamCellFormation",
+        "text": "LPL raises macrophage foam cell formation",
+        "claim": ".effect g_lpl .pos (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)"
+      },
+      "seed_pmids": [
+        "12573449"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-PCSK9",
+      "checklist": "genes",
+      "item_id": "HGNC:20001",
+      "item_label": "PCSK9",
+      "dismech_step": "2",
+      "agent": "PCSK9 (Proprotein convertase subtilisin/kexin type 9)",
+      "effect": "raises",
+      "target": "Subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention)",
+      "meaning": "PCSK9 (Proprotein convertase subtilisin/kexin type 9): its normal product raises subendothelial LDL cholesterol retention and coronary endothelial injury (the step Coronary Endothelial Injury and Subendothelial LDL Retention). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 2 by cholesterol homeostasis (GO:0042632) (IDA; IEA; IMP); sign from decision: G3.17b: PCSK9 degrades the LDL receptor, raising circulating LDL and its subendothelial retention; loss-of-function variants lower LDL and CAD risk (GO places it by cholesterol homeostasis, which gives no direction)",
+      "lean": {
+        "name": "gene_PCSK9_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+        "text": "PCSK9 raises subendothelial LDL cholesterol retention and coronary endothelial injury",
+        "claim": ".effect g_pcsk9 .pos (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+      },
+      "seed_pmids": [
+        "16912035",
+        "17170371"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-PHB1",
+      "checklist": "genes",
+      "item_id": "HGNC:8912",
+      "item_label": "PHB1",
+      "dismech_step": "4",
+      "agent": "PHB1 (Prohibitin 1)",
+      "effect": "raises",
+      "target": "Atherosclerotic Plaque Formation (the step Atherosclerotic Plaque Formation)",
+      "meaning": "PHB1 (Prohibitin 1): its normal product raises atherosclerotic Plaque Formation (the step Atherosclerotic Plaque Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 4 by positive regulation of smooth muscle cell proliferation (GO:0048661) (ISS); sign from GO",
+      "lean": {
+        "name": "gene_PHB1_atheroscleroticPlaqueFormation",
+        "text": "PHB1 raises atherosclerotic Plaque Formation",
+        "claim": ".effect g_phb1 .pos (.phenotype s_atheroscleroticPlaqueFormation)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-PLG",
+      "checklist": "genes",
+      "item_id": "HGNC:9071",
+      "item_label": "PLG",
+      "dismech_step": "6",
+      "agent": "PLG (Plasminogen)",
+      "effect": "raises",
+      "target": "Blood coagulation (the step Plaque Rupture and Thrombosis)",
+      "meaning": "PLG (Plasminogen): its normal product raises blood coagulation (the step Plaque Rupture and Thrombosis). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 6 by blood coagulation (GO:0007596) (IMP); sign from GO",
+      "lean": {
+        "name": "gene_PLG_plaqueRuptureAndThrombosis",
+        "text": "PLG raises blood coagulation",
+        "claim": ".effect g_plg .pos (.process s_plaqueRuptureAndThrombosis)"
+      },
+      "seed_pmids": [
+        "1986355"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-PPARG",
+      "checklist": "genes",
+      "item_id": "HGNC:9236",
+      "item_label": "PPARG",
+      "dismech_step": "5",
+      "agent": "PPARG (Peroxisome proliferator-activated receptor gamma)",
+      "effect": "lowers",
+      "target": "Extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap)",
+      "meaning": "PPARG (Peroxisome proliferator-activated receptor gamma): its normal product lowers extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 5 by negative regulation of extracellular matrix assembly (GO:1901202) (IDA); sign from GO",
+      "lean": {
+        "name": "gene_PPARG_advancedAtheromaWithNecroticCoreAndFibrousCap",
+        "text": "PPARG lowers extracellular matrix organization",
+        "claim": ".effect g_pparg .neg (.process s_advancedAtheromaWithNecroticCoreAndFibrousCap)"
+      },
+      "seed_pmids": [
+        "25704091"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-SCARB1",
+      "checklist": "genes",
+      "item_id": "HGNC:1664",
+      "item_label": "SCARB1",
+      "dismech_step": "3",
+      "agent": "SCARB1 (Scavenger receptor class B member 1)",
+      "effect": "lowers",
+      "target": "Macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation)",
+      "meaning": "SCARB1 (Scavenger receptor class B member 1): its normal product lowers macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 3 by positive regulation of cholesterol storage (GO:0010886) (IDA); sign from decision: G3.17b: SR-BI mediates HDL cholesterol uptake and reverse cholesterol transport; SR-BI deficiency worsens atherosclerosis, so its normal product lowers foam cell formation (GO lipid storage would read raises)",
+      "lean": {
+        "name": "gene_SCARB1_monocyteRecruitmentAndMacrophageFoamCellFormation",
+        "text": "SCARB1 lowers macrophage foam cell formation",
+        "claim": ".effect g_scarb1 .neg (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)"
+      },
+      "seed_pmids": [
+        "9211901"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-SERPINH1",
+      "checklist": "genes",
+      "item_id": "HGNC:1546",
+      "item_label": "SERPINH1",
+      "dismech_step": "5",
+      "agent": "SERPINH1 (Serpin H1)",
+      "effect": "raises",
+      "target": "Extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap)",
+      "meaning": "SERPINH1 (Serpin H1): its normal product raises extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 5 by collagen fibril organization (GO:0030199) (IBA); sign from GO",
+      "lean": {
+        "name": "gene_SERPINH1_advancedAtheromaWithNecroticCoreAndFibrousCap",
+        "text": "SERPINH1 raises extracellular matrix organization",
+        "claim": ".effect g_serpinh1 .pos (.process s_advancedAtheromaWithNecroticCoreAndFibrousCap)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-SH2B3",
+      "checklist": "genes",
+      "item_id": "HGNC:29605",
+      "item_label": "SH2B3",
+      "dismech_step": "6",
+      "agent": "SH2B3 (SH2B adapter protein 3)",
+      "effect": "lowers",
+      "target": "Blood coagulation (the step Plaque Rupture and Thrombosis)",
+      "meaning": "SH2B3 (SH2B adapter protein 3): its normal product lowers blood coagulation (the step Plaque Rupture and Thrombosis). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 6 by negative regulation of platelet aggregation (GO:0090331) (IEA; ISS); sign from GO",
+      "lean": {
+        "name": "gene_SH2B3_plaqueRuptureAndThrombosis",
+        "text": "SH2B3 lowers blood coagulation",
+        "claim": ".effect g_sh2b3 .neg (.process s_plaqueRuptureAndThrombosis)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-SMAD3",
+      "checklist": "genes",
+      "item_id": "HGNC:6769",
+      "item_label": "SMAD3",
+      "dismech_step": "1",
+      "agent": "SMAD3 (SMAD family member 3)",
+      "effect": "raises",
+      "target": "Nitric oxide biosynthetic process (the step Endothelial Dysfunction)",
+      "meaning": "SMAD3 (SMAD family member 3): its normal product raises nitric oxide biosynthetic process (the step Endothelial Dysfunction). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 1 by positive regulation of nitric oxide biosynthetic process (GO:0045429) (IDA; IEA); sign from GO",
+      "lean": {
+        "name": "gene_SMAD3_endothelialDysfunction",
+        "text": "SMAD3 raises nitric oxide biosynthetic process",
+        "claim": ".effect g_smad3 .pos (.process s_endothelialDysfunction)"
+      },
+      "seed_pmids": [
+        "27038547"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-ST3GAL4",
+      "checklist": "genes",
+      "item_id": "HGNC:10864",
+      "item_label": "ST3GAL4",
+      "dismech_step": "6",
+      "agent": "ST3GAL4 (CMP-N-acetylneuraminate-beta-galactosamide-alpha-2,3-sialyltransferase 4)",
+      "effect": "raises",
+      "target": "Blood coagulation (the step Plaque Rupture and Thrombosis)",
+      "meaning": "ST3GAL4 (CMP-N-acetylneuraminate-beta-galactosamide-alpha-2,3-sialyltransferase 4): its normal product raises blood coagulation (the step Plaque Rupture and Thrombosis). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 6 by positive regulation of blood coagulation (GO:0030194) (IEA; ISS); sign from GO",
+      "lean": {
+        "name": "gene_ST3GAL4_plaqueRuptureAndThrombosis",
+        "text": "ST3GAL4 raises blood coagulation",
+        "claim": ".effect g_st3gal4 .pos (.process s_plaqueRuptureAndThrombosis)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-SVEP1",
+      "checklist": "genes",
+      "item_id": "HGNC:15985",
+      "item_label": "SVEP1",
+      "dismech_step": "6",
+      "agent": "SVEP1 (Sushi, von Willebrand factor type A, EGF and pentraxin domain-containing protein 1)",
+      "effect": "raises",
+      "target": "Blood coagulation (the step Plaque Rupture and Thrombosis)",
+      "meaning": "SVEP1 (Sushi, von Willebrand factor type A, EGF and pentraxin domain-containing protein 1): its normal product raises blood coagulation (the step Plaque Rupture and Thrombosis). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 6 by positive regulation of platelet activation (GO:0010572) (IEA; IMP); sign from GO",
+      "lean": {
+        "name": "gene_SVEP1_plaqueRuptureAndThrombosis",
+        "text": "SVEP1 raises blood coagulation",
+        "claim": ".effect g_svep1 .pos (.process s_plaqueRuptureAndThrombosis)"
+      },
+      "seed_pmids": [
+        "36792666"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-TGFB1",
+      "checklist": "genes",
+      "item_id": "HGNC:11766",
+      "item_label": "TGFB1",
+      "dismech_step": "5",
+      "agent": "TGFB1 (Transforming growth factor beta-1 proprotein)",
+      "effect": "raises",
+      "target": "Extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap)",
+      "meaning": "TGFB1 (Transforming growth factor beta-1 proprotein): its normal product raises extracellular matrix organization (the step Advanced Atheroma with Necrotic Core and Fibrous Cap). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 5 by extracellular matrix assembly (GO:0085029) (IDA; IEA); sign from GO",
+      "lean": {
+        "name": "gene_TGFB1_advancedAtheromaWithNecroticCoreAndFibrousCap",
+        "text": "TGFB1 raises extracellular matrix organization",
+        "claim": ".effect g_tgfb1 .pos (.process s_advancedAtheromaWithNecroticCoreAndFibrousCap)"
+      },
+      "seed_pmids": [
+        "19734317"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-UBASH3B",
+      "checklist": "genes",
+      "item_id": "HGNC:29884",
+      "item_label": "UBASH3B",
+      "dismech_step": "6",
+      "agent": "UBASH3B (Ubiquitin-associated and SH3 domain-containing protein B)",
+      "effect": "raises",
+      "target": "Blood coagulation (the step Plaque Rupture and Thrombosis)",
+      "meaning": "UBASH3B (Ubiquitin-associated and SH3 domain-containing protein B): its normal product raises blood coagulation (the step Plaque Rupture and Thrombosis). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "GO places it on step 6 by platelet aggregation (GO:0070527) (IBA); sign from GO",
+      "lean": {
+        "name": "gene_UBASH3B_plaqueRuptureAndThrombosis",
+        "text": "UBASH3B raises blood coagulation",
+        "claim": ".effect g_ubash3b .pos (.process s_plaqueRuptureAndThrombosis)"
+      },
+      "need": 2
+    }
+  ]
+}
