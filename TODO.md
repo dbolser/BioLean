@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.24-a** A connection reset mid-read skips the retries and the fallback (Opus child, coordinator, started 2026-12-17 15:29 UTC).
 - **G3.21a-e** Colorectal: join symptoms so steps and symptoms leave 0 (Opus child, coordinator, started 2026-12-17 15:05 UTC).
 - **G3.17b-a** CAD gene search rerun on full text, reread 3 contested signs (Opus child, coordinator, started 2026-12-17 14:40 UTC).
 
@@ -1213,6 +1212,9 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+- 2026-12-17 pull request 247 (G3.24-a, Opus 5.5): `ConnectionError` and `ssl.SSLError` join `NET_ERRORS`, so a TCP
+  reset or TLS drop during `read()` now retries and then falls back to NCBI (new test; it failed before the fix). No other
+  fetch helper in `scripts/evidence` shares the tuple.
 - 2026-12-17 pull request 246 (G3.21a-d, Opus 5.5): **Alzheimer's symptoms 1 -> 5 of 43, lowest share 2.3 -> 11.6
   percent (still set by symptoms).** Placed 15 of the 37 unmodelled checklist symptoms on the step chains
   (`symptom_placement.py`: HPO is_a 4, anatomy 4, a hand batch of 7 pathology/synaptic signs) and searched the 29
