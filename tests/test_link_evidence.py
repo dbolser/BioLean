@@ -253,7 +253,8 @@ def test_check_mode_drops_duplicate_quotes(tmp_path: pathlib.Path, links_file: p
 
 
 def test_full_text_server_error_falls_back_to_the_abstract(tmp_path: pathlib.Path) -> None:
-    """Europe PMC answers some full texts with HTTP 500 every time; that must not stop the link (G3.8)."""
+    """Europe PMC answers some full texts with HTTP 500 every time; that must not stop the link (G3.8). PMC is
+    asked for its copy (G3.24); when it fails too, the abstract is all we read."""
     import urllib.error
 
     def fetch(url: str) -> str | None:
@@ -263,10 +264,10 @@ def test_full_text_server_error_falls_back_to_the_abstract(tmp_path: pathlib.Pat
     calls = []
     epmc = le.EuropePMC(cache, lambda url: (calls.append(url), fetch(url))[1])
     assert epmc.full_text("PMC1") is None and epmc.full_text("PMC1") is None
-    assert len(calls) == 1  # within one run a failed full text is not asked for again
+    assert len(calls) == 2 and not epmc.text_down  # Europe PMC, then PMC; a failed paper is not asked again
     # but a copy another worker cached meanwhile is used
     cache.put("http", le._key(f"{le.EPMC}/PMC1/fullTextXML"), {"url": "", "body": "<article/>"})
-    assert epmc.full_text("PMC1") == "<article/>" and len(calls) == 1
+    assert epmc.full_text("PMC1") == "<article/>" and len(calls) == 2
     # The failure is not cached: a later run asks again and gets the text.
     assert le.EuropePMC(cache, lambda url: "<article/>").full_text("PMC1") == "<article/>"
 

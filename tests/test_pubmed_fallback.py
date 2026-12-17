@@ -1,5 +1,5 @@
 """G3.19: when Europe PMC answers 5xx after its retries, the evidence search falls back to NCBI E-utilities.
-HTTP is faked; no network."""
+G3.24: so does a timeout, and full texts fall back on their own. HTTP is faked; no network."""
 from __future__ import annotations
 
 import json
@@ -120,3 +120,64 @@ def test_api_key_is_sent_and_rate_limit_spaces_calls() -> None:
     for _ in range(3):
         lim.wait()
     assert slept == [0.34, 0.34]
+
+
+PMC_FIXTURE = (ROOT / "tests/fixtures/pmc3531190_efetch.xml").read_text(encoding="utf-8")  # recorded 2026-12-17
+
+
+class Silent(Web):
+    """Europe PMC's full texts never answer (a timeout, as on 2026-12-17); its search answers; PMC serves a
+    recorded efetch reply."""
+
+    def __call__(self, url: str) -> str | None:
+        self.calls.append(url)
+        if url.startswith(le.EPMC) and url.endswith("/fullTextXML"):
+            raise TimeoutError("The read operation timed out")
+        if url.startswith(le.EPMC):
+            return json.dumps({"resultList": {"result": []}})
+        assert urllib.parse.parse_qs(urllib.parse.urlparse(url).query)["db"] == ["pmc"]
+        return PMC_FIXTURE
+
+
+def test_silent_full_texts_come_from_pmc_while_search_stays_on_europe_pmc(tmp_path: pathlib.Path) -> None:
+    web, cache = Silent(), le.Cache(tmp_path)
+    epmc = le.EuropePMC(cache, web, le.PubMed(web, api_key="", limit=no_wait()))
+    assert epmc.full_text("PMC3531190") == PMC_FIXTURE and epmc.text_down and not epmc.down
+    paras = le.full_text_paragraphs(PMC_FIXTURE)  # PMC's <pmc-articleset> wrapper reads like Europe PMC's XML
+    assert len(paras) > 20 and paras[0].startswith("GenBank (1) is a comprehensive public database")
+    rec = cache.get("http", le._key(f"{le.EPMC}/PMC3531190/fullTextXML"))
+    assert rec["source"] == "pmc" and rec["body"] == PMC_FIXTURE
+    # The next full text skips Europe PMC; the search still asks it.
+    epmc.full_text("PMC2")
+    assert epmc.search("x", 5) == [] and not epmc.down
+    assert [u.startswith(le.EPMC) for u in web.calls] == [True, False, False, True]
+
+
+def test_a_search_timeout_falls_back_to_pubmed() -> None:
+    import socket
+
+    web = Web()
+    epmc = le.EuropePMC(le.Cache(None), lambda u: (_ for _ in ()).throw(urllib.error.URLError(socket.timeout()))
+                        if u.startswith(le.EPMC) else web(u), le.PubMed(web, api_key="", limit=no_wait()))  # fmt: skip
+    assert [h["pmid"] for h in epmc.search("x", 5)] == ["111", "222"] and epmc.down
+
+
+def test_is_down() -> None:
+    http = lambda code: urllib.error.HTTPError("u", code, "", None, None)  # type: ignore[arg-type]  # noqa: E731
+    assert le.is_down(http(500)) and le.is_down(http(503)) and le.is_down(TimeoutError())
+    assert le.is_down(urllib.error.URLError("refused")) and not le.is_down(http(403)) and not le.is_down(ValueError())
+
+
+def test_refetch_pubmed_asks_europe_pmc_again_and_replaces_the_record(tmp_path: pathlib.Path) -> None:
+    down, cache = Web(), le.Cache(tmp_path)
+    le.EuropePMC(cache, down, le.PubMed(down, api_key="", limit=no_wait())).search("x", 5)  # cached from PubMed
+    up = Silent()  # Europe PMC's search answers again (with no hits)
+    assert le.EuropePMC(cache, up).search("x", 5) != []  # by default the PubMed answer stays
+    assert le.EuropePMC(cache, up, refetch_pubmed=True).search("x", 5) == []
+    assert len(up.calls) == 1 and le.EuropePMC(cache, up).search("x", 5) == []  # replaced: no source, no call
+    # While Europe PMC is still down, the search falls back once more; after that the PubMed record is read.
+    le.EuropePMC(cache, down, le.PubMed(down, api_key="", limit=no_wait())).search("y", 5)
+    n = len(down.calls)
+    again = le.EuropePMC(cache, down, le.PubMed(down, api_key="", limit=no_wait()), refetch_pubmed=True)
+    assert [h["pmid"] for h in again.search("y", 5)] == ["111", "222"] and again.down
+    assert [h["pmid"] for h in again.search("y", 5)] == ["111", "222"] and len(down.calls) == n + 3  # 1 EPMC + 2 NCBI
