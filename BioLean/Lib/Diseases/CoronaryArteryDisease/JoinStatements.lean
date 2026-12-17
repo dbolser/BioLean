@@ -127,15 +127,6 @@ def drug_rivaroxaban_plaqueRuptureAndThrombosis : Statement where
     { pmid := 43170065, year := 2026, kind := .observational, polarity := .supports, note := "Beyond secondary prevention, a recent randomized pilot trial in patients with STEMI and a large coronary thrombus burden managed with deferred stenting showed that adding low-dose rivaroxaban to dual antiplatelet therapy for five to seven days significantly reduced the thrombus burden assessed by optical coherence tomography [13]." }
   ]
 
-def drug_bempedoicAcid_coronaryEndothelialInjuryAndSubendothelialLDLRetention : Statement where
-  id := "drug_bempedoicAcid_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
-  text := "bempedoic acid lowers subendothelial LDL retention (ATP-citrate lyase inhibitor, lowers LDL-C)"
-  claim := .effect bempedoicAcid .neg (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
-  evidence := [
-    { pmid := 42236342, year := 2026, kind := .review, polarity := .supports, note := "Bempedoic acid (BA) lowers low-density lipoprotein cholesterol (LDL-C) and high-sensitivity C-reactive protein (hs-CRP), but prior meta-analyses pooled heterogeneous timepoints and effect metrics, limiting precision and clinical interpretability." },
-    { pmid := 42476347, year := 2026, kind := .review, polarity := .supports, note := "Interest in ACLY inhibition initially arose from its lipid-lowering properties and led to the clinical development of bempedoic acid, whose ability to reduce low-density lipoprotein cholesterol and improve cardiovascular outcomes now provides the strongest clinical proof of concept for targeting this pathway." },
-    { pmid := 42641030, year := 2026, kind := .review, polarity := .supports, note := "In those who were receiving the highest tolerated dose of statins, evidence from 2 clinical trials showed that 12 weeks of treatment with Nilemdo reduced low-density lipoprotein cholesterol (LDL-C) levels compared with placebo in the presence of CVD and high levels of lipids in the blood." },
-    { pmid := 42986564, year := 2026, kind := .review, polarity := .supports, note := "At 6 months, the placebo-corrected difference in LDL-C reduction was 21.1%, with an absolute between-group difference of 29.2 mg/dL (0.76 mmol/L), in favor of BA." }
-  ]
+-- drug_bempedoicAcid_coronaryEndothelialInjuryAndSubendothelialLDLRetention: no sound quote, no statement.
 
 end BioLean.Diseases.CoronaryArteryDisease

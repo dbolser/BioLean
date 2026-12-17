@@ -1,1 +1,5 @@
 link	pmid	reason	by	quote
+T-bempedoicAcid	42641030	circulating LDL-C lowering only; the quote does not name subendothelial LDL retention, coronary endothelial injury or arterial-wall/lesion lipid (levels are not wall accumulation)	Opus child (CodeRabbit PR 249)	
+T-bempedoicAcid	42986564	circulating LDL-C lowering only; does not name the retention/endothelial-injury endpoint the step asserts	Opus child (CodeRabbit PR 249)	
+T-bempedoicAcid	42476347	circulating LDL-C lowering / cardiovascular outcomes only; does not name subendothelial retention or wall lipid	Opus child (CodeRabbit PR 249)	
+T-bempedoicAcid	42236342	circulating LDL-C (and hs-CRP) lowering only; does not name the retention/endothelial-injury endpoint	Opus child (CodeRabbit PR 249)	

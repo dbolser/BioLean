@@ -6158,7 +6158,7 @@ the full-text rerun G3.17e-a, not a soundness failure under the rule.
 (colorectal and Alzheimer's were its siblings). Unlike colorectal, CAD's DisMech skeleton carries its own
 step-to-symptom links (3 of them: angina, dyspnoea, myocardial infarction), as cystic fibrosis's did, so one symptom
 joins and the 0 floor on symptoms, steps and treatments lifts at once. Now symptoms 1 of 13 (7.7), steps 1 of 7
-(14.3), treatments 2 of 2 (100), genes 4 of 154 (2.6, from G3.17b/b-a); lowest 2.6, set by genes.
+(14.3), treatments 1 of 2 (50), genes 4 of 154 (2.6, from G3.17b/b-a); lowest 2.6, set by genes.
 
 **Route (as G3.19-a / the colorectal sibling): the 8 DisMech links signed by `skeleton_links.py`, searched by the G3.5
 route — Opus queries and extraction, Haiku check, 12 papers a link, then an Opus recheck of every quote
@@ -6183,14 +6183,20 @@ links to a sound quote, 3 of them to the 2-paper bar.
   coronary-injury → monocyte → plaque formation is a dead-end (the link out of plaque formation scored 0), so those
   steps reach no symptom and do not count. The angina and dyspnoea links found no sound quote (dyspnoea found no quote
   at all), so neither joins.
-- **Two drugs joined (both at the 2-paper bar).** Rivaroxaban (factor Xa inhibitor, `chembl_target_steps.tsv`) on the
-  plaque-rupture / thrombosis step (GO blood coagulation): 2 papers (43170065, 42177743). Bempedoic acid (ATP-citrate
-  lyase inhibitor, lowers LDL-C) hand-placed on the subendothelial-LDL-retention step, as cystic fibrosis's mannitol
-  was: 4 papers. Treatments 0 to 2 of 2.
+- **One drug joined, one turned down. Treatments 0 to 1 of 2.** Rivaroxaban (factor Xa inhibitor,
+  `chembl_target_steps.tsv`) joins on the plaque-rupture / thrombosis step (GO blood coagulation): 2 papers
+  (43170065 a STEMI pilot-trial sentence, 42177743 a factor-Xa-mechanism review). **Bempedoic acid (ATP-citrate lyase
+  inhibitor) was hand-placed on the subendothelial-LDL-retention step, as cystic fibrosis's mannitol was, but its 4
+  retained quotes all report a fall in *circulating* LDL-C, not reduced LDL retention or lesion lipid in the artery
+  wall** (CodeRabbit, PR 249). Because the step is subendothelial LDL retention and circulating level is an upstream
+  node (levels are not wall accumulation), the 4 quotes are turned down (`joins/rejected.tsv`) and bempedoic acid is
+  unjoined, as colorectal's panitumumab was for naming the wrong node. Lowering circulating LDL does lower retention by
+  the response-to-retention mechanism, so whether an LDL-C-lowering drug should count on this step (directly, or via a
+  separate LDL-C → retention link) is a policy question, left as a next step (G3.21a-i). The lowest share is unchanged
+  either way: genes (2.6) sit below treatments.
 - **Cautions.** No person has checked the marks. Rivaroxaban's two quotes are a STEMI pilot-trial sentence and a
-  factor-Xa-mechanism review; bempedoic acid's are LDL-lowering trial and review sentences. Europe PMC full text was
-  largely unavailable, so some papers were read from the abstract only. Costs: step search ~$2.6, step recheck ~$1.4,
-  drug search ~$0.55, drug recheck ~$0.5.
+  factor-Xa-mechanism review. Europe PMC full text was largely unavailable, so some papers were read from the abstract
+  only. Costs: step search ~$2.6, step recheck ~$1.4, drug search ~$0.55, drug recheck ~$0.5.
 
 Rerun (cached, so free except new NCBI fetches), `S=coronary_artery_disease`, `D=data/evidence/$S`:
 
