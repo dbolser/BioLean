@@ -2,6 +2,35 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-17 (G2.16f round 2: phrase search for the 11 cells short of a lineage, marker or function quote)
+
+- **Cells share 261 to 264 of 576 (45.3 to 45.8 percent; 210 without mouse evidence, unchanged); G2 moves with it.**
+  CD69-positive double-positive thymocyte gained all three pieces (lineage and CD69 from "DP thymocytes expressing
+  CD69, a marker upregulated in positively-selected thymocytes", PMID 21455314; function from "CD69+DP cells
+  undergoing positive selection", 38302461; mouse). Bone marrow macrophage gained F4/80 ("BM macrophages (Ly-6C-,
+  Ly-6G-, CD45+, and F4/80+)", 41364872; 42676436; mouse). Adipose macrophage gained its lineage ("tissue-resident
+  macrophages, including ... adipose tissue macrophages", 36230963, 29941796) and CD45 ("ATMs (CD45+F4/80+)",
+  38482013, 37838014; mouse).
+- **Method: the defining phenotype as an exact phrase, for markers and functions as well as lineage.** 45 seed papers
+  for 11 cells from Europe PMC full texts (`cell_lineage_seeds.tsv`, now with a `statement` column; `cell_quotes.py
+  lineage` seeds marker and function statements too). Seeds only, no open search (two earlier rounds ran it). Haiku
+  proposed 35 quotes on 20 statements and marked 16 sound; Opus kept 10. Cost 1.14 USD (Haiku 0.17, Opus 0.97).
+- **A phenotype in brackets after the name counts; a phenotype prefixed to it does not.** Opus turned down "CD11c+
+  ATMs", "CD45+CD11b+F4/80+CD11c+ ATMs" (a subset's label), "CD69+ DP cells" for CD69 and "Gr-1hi ... MDSCs" for the
+  lineage (the name alone), and kept "ATMs (CD45+F4/80+)" and "BM macrophages (...F4/80+)". Same line as PR 201.
+- **What did not move, and why.** Mature NK T cell: "NKT cells are αβ T cells" (39613733, 34579186) lacks only
+  "mature", which is in the cell's name: Dan's name-entailed question. B cell, CD19-positive gained its function
+  ("CD19+ B-cells produce antibodies", 40371959) and now lacks only a name-entailed lineage. DN4 thymocyte: the one
+  quote names pre-Tα (Ptcra), a subunit, not the pre-TCR complex. The two CD4/CD8-intermediate thymocytes: papers call
+  them "transitional" or "intermediate" stages that DP thymocytes pass into, never a kind of DP thymocyte (0 of 8
+  quotes sound). CD4-positive type I NK T cell secreting IL-4: papers call it NKT2 ("NKT2 cells are mainly CD4+",
+  38040679), a name CL does not list. Mature CD14-positive dermal dendritic cell: papers describe CD14+ dermal DCs as
+  the less mature subset; 1 seed, no quote.
+- **Gr1-high myeloid suppressor cell's CL marker looks wrong.** CL gives it high Ly6C2; papers say Gr-1-high MDSCs are
+  the granulocytic ones, Ly6G-positive and Ly6C-low ("G-MDSCs, which can be identified as CD11b+Gr-1hi or
+  CD11b+Ly6G+Ly6Clow", 37058540; also 33430105, 33643317). No sentence supports the axiom, so no marker seed was
+  pinned.
+
 ## 2026-12-17 (C16: Attack2.Neurogenesis at a third of the memory)
 
 - **Peak memory 17.3 GiB -> 6.0 GiB; build time 30 min -> 35 min; every theorem and statement unchanged.** Measured on
