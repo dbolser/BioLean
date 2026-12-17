@@ -12,11 +12,15 @@ import pytest
 
 from scripts.coverage.g3 import (
     REPO_ROOT,
+    LeanClaim,
+    LeanDerivationBranch,
+    LeanStatement,
     compute_g3_report,
     format_report,
     is_frequent_hpo_value,
     load_lean_disease_model,
     main,
+    step_symptom_reached,
     strip_lean_comments,
 )
 
@@ -443,3 +447,57 @@ def test_cli_uv_run_entrypoint() -> None:
     assert "parkinsons" in proc.stdout
     assert "56.9% (33/58)" in proc.stdout
     assert "92.1% (35/38)" in proc.stdout
+
+
+def _stmt(name: str, kind: str, agent: str, target: str, target_kind: str = "phenotype") -> LeanStatement:
+    return LeanStatement(name, name, "", LeanClaim(kind, agent, target, target_kind, "pos"), [], "M")
+
+
+def _branch(*links: tuple[str, str, str]) -> LeanDerivationBranch:
+    """A branch along `links` = (statement name, agent, target)."""
+    return LeanDerivationBranch(
+        start_entity=links[0][1],
+        end_entity=links[-1][2],
+        end_target_kind="phenotype",
+        axioms=[n for n, _, _ in links],
+        nodes={e for _, a, t in links for e in (a, t)},
+    )
+
+
+def test_step_symptom_reached_rule() -> None:
+    # G3.15ad-b: a checklist symptom that is a skeleton step joins when a sound effect link reaches the step.
+    stmts = {
+        "up_step": _stmt("up_step", "effect", "s_up", "s_step"),
+        "step_sym": _stmt("step_sym", "effect", "s_step", "p_sym"),
+        "gene_step": _stmt("gene_step", "effect", "g_gene", "s_first"),
+        "drug_step": _stmt("drug_step", "effect", "drug", "s_drugged"),
+        "isa_step": _stmt("isa_step", "rel", "p_kind", "s_kindof", "isA"),
+        "kindof_sym": _stmt("kindof_sym", "effect", "s_kindof", "p_sym"),
+    }
+    mid = _branch(("up_step", "s_up", "s_step"), ("step_sym", "s_step", "p_sym"))
+    first = _branch(("gene_step", "g_gene", "s_first"))
+    drugged = _branch(("drug_step", "drug", "s_drugged"))
+    isa = _branch(("isa_step", "p_kind", "s_kindof"), ("kindof_sym", "s_kindof", "p_sym"))
+    branches = [mid, first, drugged, isa]
+    drugs = {"drug"}
+    assert step_symptom_reached("s_step", branches, stmts, drugs)  # mid-chain, a sound link into it
+    assert step_symptom_reached("s_first", branches, stmts, drugs)  # first step, by its joined gene
+    assert not step_symptom_reached("s_up", branches, stmts, drugs)  # only ever a branch start
+    assert not step_symptom_reached("s_drugged", branches, stmts, drugs)  # a drug lowering it is no sign it occurs
+    assert not step_symptom_reached("s_kindof", branches, stmts, drugs)  # reached only by isA, not an effect
+    assert not step_symptom_reached("s_step", [], stmts, drugs)  # no qualifying branch at all
+
+
+def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
+    # G3.15ad-b (cystic fibrosis) and G3.15ad-a-fabry: hand mapping rows send these checklist symptoms to the
+    # skeleton step that is the symptom; each joins because a sound link reaches the step.
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    small = {d.slug: d for d in report.small_diseases}
+    cf = small["cystic_fibrosis"].checklists["symptoms"]
+    for item in ("HP:0002110 (Bronchiectasis)", "HP:0001738 (Exocrine pancreatic insufficiency)", "HP:0002024 (Malabsorption)"):
+        assert item in cf.covered_items
+    assert (cf.covered, cf.total) == (8, 21)  # 5 before G3.15ad-b
+    assert small["cystic_fibrosis"].checklists["steps"].covered == 15  # unchanged: the steps stay steps
+    fabry = small["fabry_disease"].checklists["symptoms"]
+    assert "HP:0034864 (Decreased alpha-galactosidase A activity)" in fabry.covered_items
+    assert (fabry.covered, fabry.total) == (20, 67)  # 19 before G3.15ad-a-fabry

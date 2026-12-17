@@ -493,7 +493,12 @@
     "43099619",
     "34566627",
     "39747869",
-    "39766362"
+    "39766362",
+    "23890751",
+    "20872914",
+    "23793818",
+    "21709610",
+    "41505203"
    ],
    "lean": {
     "name": "st_corticalAndEntorhinalNeuronalLoss_apathy",
@@ -1204,7 +1209,10 @@
     "9007102",
     "17028557",
     "31209121",
-    "37434208"
+    "37434208",
+    "39626130",
+    "37039061",
+    "30305323"
    ],
    "lean": {
     "name": "st_neurofibrillaryTangleFormation_apraxia",
@@ -1349,7 +1357,12 @@
    "seed_pmids": [
     "31209121",
     "39273625",
-    "33669097"
+    "33669097",
+    "18412267",
+    "28241163",
+    "29451323",
+    "24574501",
+    "26833938"
    ],
    "lean": {
     "name": "st_neurofibrillaryTangleFormation_languageImpairment",
@@ -1526,7 +1539,12 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "31416793",
+    "34500400",
+    "42712109",
+    "42565246"
+   ],
    "lean": {
     "name": "st_neurofibrillaryTangleFormation_sleepWakeCycleDisturbance",
     "text": "neurofibrillary tangle formation raises sleep-wake cycle disturbance",

@@ -2,6 +2,33 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-17 (G3.21a-d-e: Alzheimer's links one paper short, read on hand seeds)
+
+- **Alzheimer's symptoms 7 -> 9 of 43 (apraxia, sleep-wake cycle disturbance); steps 17 -> 18 of 31; lowest share
+  unchanged (genes, 13.7 percent).** Seeding four short links with clinicopathological and tau PET papers found by
+  title search, then reading only those seeds, joined 3 of 4 for about $1. Most hand-picked papers still report
+  association ("associated with", "correlation"), which the Opus check turns down; the joins rest on the few that
+  say tau or atrophy explains or contributes to the sign, two of them hedged. Language impairment and confusion stay
+  short. `docs/g3-joins.md`, "G3.21a-d-e".
+## 2026-12-17 (G3.15ad-b, G3.15ad-a-fabry: a checklist symptom that is a skeleton step)
+
+- **Cystic fibrosis symptoms 5 -> 8 of 21 (lowest share 23.8 -> 38.1 percent, still set by symptoms); Fabry 19 -> 20
+  of 67 (28.4 -> 29.9 percent). No other disease moved; G3 stays 0 of 10 large, 2 of 100 small.**
+- **The rule (`scripts/coverage/g3.py`, `step_symptom_reached`):** a checklist symptom that resolves to a skeleton
+  step entity (by the same ontology term, or a row in `data/diseases/mappings/<slug>.tsv`; never by name alone)
+  joins when a qualifying branch (every link at the quote bar) holds an effect link whose target is that step. A
+  first step counts through its joined gene's link. A branch that starts at a drug, being a branch's start, and an
+  `isA` link into the step do not count. The step stays a step: branches ending at it do not count as symptom
+  branches for the steps share, so steps are unchanged (CF 15 of 29).
+- **Joined:** bronchiectasis (reached by chronic bacterial infection and airway remodeling, 1 sound paper each),
+  exocrine pancreatic insufficiency (pancreatic duct obstruction, 4 papers; tissue destruction, 1), malabsorption
+  (the step "Fat Malabsorption", a kind of malabsorption in HPO: HP:0002630 is_a HP:0002024; 5 papers from exocrine
+  pancreatic insufficiency), and Fabry's reduced alpha-galactosidase A activity (step 1, by the GLA link, 4 papers).
+- **No step carries the symptom's own ontology term today**: DisMech grounds these steps with `BIOLEAN:` ids or GO
+  terms, so every join here rests on a hand mapping row. Name matches across the registered models: also
+  phenylketonuria's hyperphenylalaninemia (no statements yet) and type 2 diabetes's insulin resistance (already
+  joined as a skeleton symptom).
+
 ## 2026-12-17 (C16: Attack2.Neurogenesis at a third of the memory)
 
 - **Peak memory 17.3 GiB -> 6.0 GiB; build time 30 min -> 35 min; every theorem and statement unchanged.** Measured on

@@ -61,6 +61,7 @@ def st_corticalAndEntorhinalNeuronalLoss_apathy : Statement where
   text := "cortical and entorhinal neuronal loss raises apathy"
   claim := .effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_apathy)
   evidence := [
+    { pmid := 23890751, year := 2014, kind := .observational, polarity := .supports, note := "These results suggest that greater baseline temporal and parietal atrophy is associated with worsening apathy and hallucinations in a large AD spectrum cohort, while adjusting for multiple disease-related variables. Localized cortical neurodegeneration may contribute to the pathophysiology of apathy and hallucinations and their adverse consequences in AD." },
     { pmid := 42952837, year := 2026, kind := .observational, polarity := .supports, note := "In AD, orbitofrontal cortex tau deposition induces local neurotoxicity and cortical atrophy, significantly contributing to apathy (Kitamura et al., 2018)." }
   ]
 
@@ -158,7 +159,8 @@ def st_neurofibrillaryTangleFormation_apraxia : Statement where
   text := "neurofibrillary tangle formation raises apraxia"
   claim := .effect s_neurofibrillaryTangleFormation .pos (.phenotype p_apraxia)
   evidence := [
-    { pmid := 17028557, year := 2006, kind := .review, polarity := .supports, note := "On the other hand, AD is also characterized by another inescapable degenerating process: tauopathy, an intraneuronal aggregation of tau proteins into neurofibrillary tangles. Remarkably enough, progression of tauopathy in neocortical areas fully explains the progressive clinical deficits of AD, from memory loss to aphasia, apraxia, agnosia." }
+    { pmid := 17028557, year := 2006, kind := .review, polarity := .supports, note := "On the other hand, AD is also characterized by another inescapable degenerating process: tauopathy, an intraneuronal aggregation of tau proteins into neurofibrillary tangles. Remarkably enough, progression of tauopathy in neocortical areas fully explains the progressive clinical deficits of AD, from memory loss to aphasia, apraxia, agnosia." },
+    { pmid := 39626130, year := 2024, kind := .observational, polarity := .supports, note := "Based on these findings, we hypothesized that tau pathology in praxis-related brain motor networks may contribute to apraxic deficits in AD." }
   ]
 
 -- st_corticalAndEntorhinalNeuronalLoss_apraxia: no sound quote, no statement.
@@ -211,6 +213,9 @@ def st_neurofibrillaryTangleFormation_sleepWakeCycleDisturbance : Statement wher
   text := "neurofibrillary tangle formation raises sleep-wake cycle disturbance"
   claim := .effect s_neurofibrillaryTangleFormation .pos (.phenotype p_sleepWakeCycleDisturbance)
   evidence := [
+    { pmid := 31416793, year := 2019, kind := .observational, polarity := .supports, note := "Our findings do not rebuke the bidirectional role of β-amyloid and sleep disturbances in AD but argue that AD-tau driven degeneration of the arousal system should be included in the models explaining sleep-wake disturbances in AD and considered when designing a clinical intervention." },
+    { pmid := 34500400, year := 2021, kind := .review, polarity := .supports, note := "It opens the possibility that sleep disruption caused by early tau-driven degeneration have downstream effects that exacerbate the accumulation of Aβ plaques suggesting that even symptomatic treatment of AD-tau-related sleep cycle disturbances could delay AD progression." },
+    { pmid := 42565246, year := 2026, kind := .mechanistic, polarity := .supports, note := "5-HT Tau and non5HT Tau further disrupt sleep-wake orchestration and exhibit sex-dependent alterations that coincide with changes in delta wave power." },
     { pmid := 42694129, year := 2026, kind := .review, polarity := .supports, note := "Early in AD, tauopathy in the hypothalamus leads to loss of wake-promoting orexinergic and histaminergic neuron populations, with orexinergic neuron loss preceding even LC tauopathy. However, sleep-promoting MCH neurons display resilience to tau pathology thereby upsetting the intricate sleep-wake balance1,76,127." }
   ]
 
