@@ -5425,6 +5425,56 @@ cache (`~/.cache/biolean/evidence/http`), so a rerun only fetches the 12 links l
     uv run python scripts/diseases/skeleton_chains.py data/evidence/rett_syndrome_links.json \
         BioLean/Lib/Diseases/RettSyndrome/Statements.lean BioLean/Lib/Diseases/RettSyndrome/Chains.lean
 
+## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
+
+**Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
+treatments stay 0, so the lowest share stays 0. Malaria symptoms 0 to 2 of 15 (13.3 percent), steps 0 to 2 of 14 (14.3
+percent); gene (ABO) and 18 treatments stay 0, so the lowest share stays 0.** The G3.12r searches, paused by Europe
+PMC's outage (`## When Europe PMC is down (G3.19)`). Europe PMC answered 503 to every query for the whole run, so every
+paper came from the NCBI E-utilities fallback (PR 214). Route: Opus 5.5 queries and extraction, Haiku 5.5 checker,
+`--link-workers 2–3`, then an Opus recheck of every quote (`check --checker-model opus` on `all-quotes.tsv`, the full
+`marks.tsv`), then `review --recheck` and the lead's D5 audit.
+
+- **Cystic fibrosis** (59 links). Haiku marked 109 of 484 quotes sound on 46 links; the Opus recheck kept 155 of 484
+  on 46 links; the lead's D5 audit turned down 2 (a strain-recurrence statistic on the recurrent-infection link; a
+  study-methods sentence on the vas-deferens link), neither link losing its join, leaving 153. **Symptoms joined (5):**
+  failure to thrive (EPI → poor weight gain), recurrent respiratory infections (chronic bacterial infection),
+  focal biliary cirrhosis (hepatobiliary obstruction), male infertility (CBAVD/vas deferens agenesis), chronic
+  sinusitis (sinonasal disease). 15 of 29 steps have a sound step-to-step quote; `skeleton_chains.py` derives 18
+  chains. 8 checklist symptoms are in the model; the 3 not reached are exocrine pancreatic insufficiency, malabsorption
+  and bronchiectasis (their step-to-symptom links found no quote naming the symptom as caused by that step). Cost:
+  search $25.51, recheck $12.92.
+- **Malaria** (15 links). Haiku marked 53 of 200 sound; the Opus recheck kept 81 on 12 links; no D5 turn-down.
+  **Symptoms joined (2):** anaemia (bystander destruction of uninfected erythrocytes in severe malarial anaemia; many
+  human and review quotes) and fever (erythrocytic schizont rupture, the malaria paroxysm). 2 of 14 steps have a sound
+  step-to-step quote. **One contested link:** ABO-dependent rosetting → infected-erythrocyte sequestration has a sound
+  refuting quote (PMID 38259428, on placental rosetting reducing microvascular contact) alongside its support; kept and
+  labelled contested, as G3.17q and G3.8s. Malaria is an infection, so most steps act on the parasite (the G3.12c
+  pathogen-target gap); the hypnozoite-relapse link is heavily supported but its target (relapsing vivax fever) is not
+  a checklist HPO term. Cost: search $9.35, recheck $6.60.
+- **Gene and treatments need join links** (G3.12r-a): CFTR and ABO, and the CF modulators / antimalarials, are not in
+  the DisMech skeleton, so they join by `JoinEntities.lean` / `JoinStatements.lean` as G3.15z did for cysteamine. Until
+  then both lowest shares stay 0.
+- **Cautions.** No person has checked the marks. Many kept quotes are from reviews. Europe PMC full text was often
+  unavailable (500s) during the outage, so some papers were read from the abstract only.
+
+Rerun (cached, so free except new NCBI fetches; `--pending FILE` if the `claude` CLI cannot run):
+
+    for D in cystic_fibrosis malaria; do
+      uv run python scripts/evidence/link_evidence.py run --links data/evidence/${D}_links.json \
+        --out data/evidence/$D/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/$D/rejected.tsv --link-workers 3 --workers 4
+      cp data/evidence/$D/links/marks.tsv data/evidence/$D/all-quotes.tsv
+      uv run python scripts/evidence/link_evidence.py check --links data/evidence/${D}_links.json \
+        --quotes data/evidence/$D/all-quotes.tsv --out data/evidence/$D/opus --checker-model opus --workers 4
+    done
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/cystic_fibrosis_links.json \
+        --out data/evidence/cystic_fibrosis/links --recheck data/evidence/cystic_fibrosis/opus \
+        --rejected data/evidence/cystic_fibrosis/rejected.tsv --lean BioLean/Lib/Diseases/CysticFibrosis/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/cystic_fibrosis_links.json \
+        BioLean/Lib/Diseases/CysticFibrosis/Statements.lean BioLean/Lib/Diseases/CysticFibrosis/Chains.lean
+    # same review + chains for malaria with its paths
+
 ## G3.12n: sickle cell disease, the 4 symptoms left
 
 **Sickle cell symptoms 24 to 27 of 28 (85.7 to 96.4 percent). Genes, treatments and steps were already full, so sickle
