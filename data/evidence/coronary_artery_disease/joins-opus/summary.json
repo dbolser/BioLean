@@ -113,22 +113,8 @@
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.02919,
-   "cost_per_sound_quote_usd": 0.02919
-  },
-  {
-   "link": "G-CDH13",
-   "statement": "CDH13 (Cadherin-13) raises Atherosclerotic Plaque Formation (the step Atherosclerotic Plaque Formation)",
-   "papers_read": null,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
-   "sound_supports": 0,
-   "sound_refutes": 2,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.065167,
-   "cost_per_sound_quote_usd": 0.032584
+   "cost_checker_usd": 0.044524,
+   "cost_per_sound_quote_usd": 0.044524
   },
   {
    "link": "G-CELA2A",
@@ -204,29 +190,15 @@
    "link": "G-FN1",
    "statement": "FN1 (Fibronectin) raises Blood coagulation (the step Plaque Rupture and Thrombosis)",
    "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
-   "sound_supports": 1,
-   "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.036003,
-   "cost_per_sound_quote_usd": 0.036003
-  },
-  {
-   "link": "G-FTO",
-   "statement": "FTO (Alpha-ketoglutarate-dependent dioxygenase FTO) raises Macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation)",
-   "papers_read": null,
-   "quotes_proposed": 4,
-   "quotes_found_in_paper": 4,
+   "quotes_proposed": 0,
+   "quotes_found_in_paper": 0,
    "sound_supports": 0,
-   "sound_refutes": 4,
+   "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.122761,
-   "cost_per_sound_quote_usd": 0.03069
+   "cost_checker_usd": 0,
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "G-FURIN",
@@ -246,15 +218,15 @@
    "link": "G-HGFAC",
    "statement": "HGFAC (Hepatocyte growth factor activator serine protease) raises Blood coagulation (the step Plaque Rupture and Thrombosis)",
    "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
-   "sound_supports": 1,
+   "quotes_proposed": 0,
+   "quotes_found_in_paper": 0,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.044079,
-   "cost_per_sound_quote_usd": 0.044079
+   "cost_checker_usd": 0,
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "G-IL6R",
@@ -330,15 +302,15 @@
    "link": "G-LPL",
    "statement": "LPL (Lipoprotein lipase) raises Macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation)",
    "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
-   "sound_supports": 1,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.025306,
-   "cost_per_sound_quote_usd": 0.025306
+   "cost_checker_usd": 0.078247,
+   "cost_per_sound_quote_usd": 0.039123
   },
   {
    "link": "G-PCSK9",
@@ -400,15 +372,15 @@
    "link": "G-SCARB1",
    "statement": "SCARB1 (Scavenger receptor class B member 1) lowers Macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation)",
    "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
+   "quotes_proposed": 0,
+   "quotes_found_in_paper": 0,
    "sound_supports": 0,
-   "sound_refutes": 1,
+   "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.03425,
-   "cost_per_sound_quote_usd": 0.03425
+   "cost_checker_usd": 0,
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "G-SERPINH1",
@@ -428,15 +400,15 @@
    "link": "G-SH2B3",
    "statement": "SH2B3 (SH2B adapter protein 3) lowers Blood coagulation (the step Plaque Rupture and Thrombosis)",
    "papers_read": null,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
-   "sound_supports": 2,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 4,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
+   "papers_with_sound_support": 4,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.068636,
-   "cost_per_sound_quote_usd": 0.034318
+   "cost_checker_usd": 0.133008,
+   "cost_per_sound_quote_usd": 0.033252
   },
   {
    "link": "G-SMAD3",
@@ -507,13 +479,41 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "G-CDH13",
+   "statement": "CDH13 (Cadherin-13) lowers Atherosclerotic Plaque Formation (the step Atherosclerotic Plaque Formation)",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 3,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.106155,
+   "cost_per_sound_quote_usd": 0.026539
+  },
+  {
+   "link": "G-FTO",
+   "statement": "FTO (Alpha-ketoglutarate-dependent dioxygenase FTO) lowers Macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation)",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.055193,
+   "cost_per_sound_quote_usd": 0.027596
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.425392,
+ "cost_checker_usd": 0.417127,
  "links_waiting": 0,
  "sound_quotes": 13,
- "cost_total_usd": 0.425392,
- "cost_per_sound_quote_usd": 0.032722,
- "checker_cost_per_sound_quote_usd": 0.032722
+ "cost_total_usd": 0.417127,
+ "cost_per_sound_quote_usd": 0.032087,
+ "checker_cost_per_sound_quote_usd": 0.032087
 }

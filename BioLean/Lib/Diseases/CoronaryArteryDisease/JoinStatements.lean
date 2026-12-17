@@ -21,15 +21,12 @@ namespace BioLean.Diseases.CoronaryArteryDisease
 
 -- gene_APOC3_coronaryEndothelialInjuryAndSubendothelialLDLRetention: no sound quote, no statement.
 
--- gene_APOE_endothelialDysfunction: no sound quote, no statement.
-
-def gene_CDH13_atheroscleroticPlaqueFormation : Statement where
-  id := "gene_CDH13_atheroscleroticPlaqueFormation"
-  text := "CDH13 raises atherosclerotic Plaque Formation"
-  claim := .effect g_cdh13 .pos (.phenotype s_atheroscleroticPlaqueFormation)
+def gene_APOE_endothelialDysfunction : Statement where
+  id := "gene_APOE_endothelialDysfunction"
+  text := "APOE raises nitric oxide biosynthetic process"
+  claim := .effect g_apoe .pos (.process s_endothelialDysfunction)
   evidence := [
-    { pmid := 28062540, year := 2017, kind := .mechanistic, polarity := .refutes, note := "Finally, on a high-cholesterol diet, Tcad/ApoE-DKO mice increased atherosclerotic plaque formation, despite a 5-fold increase in plasma adiponectin level compared with that in ApoE-KO mice." },
-    { pmid := 40894025, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Both our mouse and human data indicated that genetic loss of CDH13 is atherogenic, which aligned with the observation that lower CDH13 expression was found in arterial tissue from patients and mice with atherosclerosis." }
+    { pmid := 42016206, year := 2026, kind := .mechanistic, polarity := .supports, note := "In ApoE knockout mice, endothelium-dependent vascular relaxation is impaired, NO synthesis is reduced, and vascular superoxide production is increased [31, 32]." }
   ]
 
 -- gene_CELA2A_plaqueRuptureAndThrombosis: no sound quote, no statement.
@@ -42,34 +39,11 @@ def gene_CDH13_atheroscleroticPlaqueFormation : Statement where
 
 -- gene_DAB2IP_monocyteRecruitmentAndMacrophageFoamCellFormation: no sound quote, no statement.
 
-def gene_FN1_plaqueRuptureAndThrombosis : Statement where
-  id := "gene_FN1_plaqueRuptureAndThrombosis"
-  text := "FN1 raises blood coagulation"
-  claim := .effect g_fn1 .pos (.process s_plaqueRuptureAndThrombosis)
-  evidence := [
-    { pmid := 33680285, year := 2021, kind := .review, polarity := .supports, note := "Similar to HMGB1, FN-EDA−/− mice showed prolonged time for thrombosis and complete occlusion, and the thrombus growth rate was significantly reduced compared with FN-EDA+/+ mice." }
-  ]
-
-def gene_FTO_monocyteRecruitmentAndMacrophageFoamCellFormation : Statement where
-  id := "gene_FTO_monocyteRecruitmentAndMacrophageFoamCellFormation"
-  text := "FTO raises macrophage foam cell formation"
-  claim := .effect g_fto .pos (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)
-  evidence := [
-    { pmid := 28253220, year := 2017, kind := .inVitro, polarity := .refutes, note := "The upregulation of FTO markedly attenuated cholesterol ester accumulation in macrophages loaded with oxidized LDL, whereas the downregulation of FTO reversed this effect." },
-    { pmid := 35005107, year := 2022, kind := .review, polarity := .refutes, note := "FTO-catalyzed m6A demethylation inhibits macrophage lipid influx by downregulating PPARγ, and accelerates cholesterol efflux through the phosphorylation of AMPK, thereby impeding foam cell formation and atherogenesis (Table 1)." },
-    { pmid := 41917949, year := 2026, kind := .inVitro, polarity := .refutes, note := "These rescue experiments indicate that FTO mainly alleviates macrophage foaming through the downregulation of PACS2." },
-    { pmid := 42277600, year := 2026, kind := .inVitro, polarity := .refutes, note := "In our study, FTO downregulated LUR1 expression and inhibited lipid metabolism in THP‐1 macrophages, substantially reduced the presence of intracellular LDL and suppressed the formation of foam cells." }
-  ]
+-- gene_FN1_plaqueRuptureAndThrombosis: no sound quote, no statement.
 
 -- gene_FURIN_advancedAtheromaWithNecroticCoreAndFibrousCap: no sound quote, no statement.
 
-def gene_HGFAC_plaqueRuptureAndThrombosis : Statement where
-  id := "gene_HGFAC_plaqueRuptureAndThrombosis"
-  text := "HGFAC raises blood coagulation"
-  claim := .effect g_hgfac .pos (.process s_plaqueRuptureAndThrombosis)
-  evidence := [
-    { pmid := 34547768, year := 2021, kind := .mechanistic, polarity := .supports, note := "We then performed a knockdown of hgfac in zebrafish larvae and induced both arterial and venous thrombosis by laser injury. The results showed prolongation of TTO in both venous (Figure 6D) and arterial (Figure 6E) thrombosis assays." }
-  ]
+-- gene_HGFAC_plaqueRuptureAndThrombosis: no sound quote, no statement.
 
 -- gene_IL6R_plaqueRuptureAndThrombosis: no sound quote, no statement.
 
@@ -86,6 +60,7 @@ def gene_LPL_monocyteRecruitmentAndMacrophageFoamCellFormation : Statement where
   text := "LPL raises macrophage foam cell formation"
   claim := .effect g_lpl .pos (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)
   evidence := [
+    { pmid := 10377176, year := 1999, kind := .mechanistic, polarity := .supports, note := "These data demonstrate in vivo that LPL expression by macrophages in the artery wall promotes foam cell formation and atherosclerosis." },
     { pmid := 12573449, year := 2003, kind := .inVitro, polarity := .supports, note := "Lipoprotein lipase (LPL) is a key factor in mediating macrophage lipid accumulation and foam-cell formation from native VLDL particles." }
   ]
 
@@ -97,13 +72,7 @@ def gene_LPL_monocyteRecruitmentAndMacrophageFoamCellFormation : Statement where
 
 -- gene_PPARG_advancedAtheromaWithNecroticCoreAndFibrousCap: no sound quote, no statement.
 
-def gene_SCARB1_monocyteRecruitmentAndMacrophageFoamCellFormation : Statement where
-  id := "gene_SCARB1_monocyteRecruitmentAndMacrophageFoamCellFormation"
-  text := "SCARB1 lowers macrophage foam cell formation"
-  claim := .effect g_scarb1 .neg (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)
-  evidence := [
-    { pmid := 31019307, year := 2019, kind := .mechanistic, polarity := .refutes, note := "These collective observations indicate that endothelial SR-B1 mediates the transcellular transport of LDL from the circulation into the artery wall and the formation of foam cells, thereby promoting atherosclerosis." }
-  ]
+-- gene_SCARB1_monocyteRecruitmentAndMacrophageFoamCellFormation: no sound quote, no statement.
 
 -- gene_SERPINH1_advancedAtheromaWithNecroticCoreAndFibrousCap: no sound quote, no statement.
 
@@ -113,7 +82,9 @@ def gene_SH2B3_plaqueRuptureAndThrombosis : Statement where
   claim := .effect g_sh2b3 .neg (.process s_plaqueRuptureAndThrombosis)
   evidence := [
     { pmid := 27430239, year := 2016, kind := .mechanistic, polarity := .supports, note := "In mice, hematopoietic Lnk deficiency leads to accelerated arterial thrombosis and atherosclerosis, but only in the setting of hypercholesterolemia." },
-    { pmid := 34846914, year := 2021, kind := .mechanistic, polarity := .supports, note := "Hematopoietic Lnk deficiency promotes NETosis and arterial thrombosis in an OxPL-dependent fashion." }
+    { pmid := 34846914, year := 2021, kind := .mechanistic, polarity := .supports, note := "Hematopoietic Lnk deficiency promotes NETosis and arterial thrombosis in an OxPL-dependent fashion." },
+    { pmid := 38096361, year := 2024, kind := .mechanistic, polarity := .supports, note := "These studies show a direct link between eosinophilia, EETosis, and atherothrombosis in hematopoietic Lnk deficiency and an essential role of eosinophil LNK in suppression of arterial thrombosis." },
+    { pmid := 43195633, year := 2026, kind := .review, polarity := .supports, note := "Mechanistically, experimental data demonstrate that in the setting of hypercholesterolemia, SH2B3 LoF promotes atherosclerosis and arterial thrombosis in murine models through effects on white cells and platelets and that SH2B3 acts as a genetic determinant of cardiac inflammation and fibrosis [5, 16]." }
   ]
 
 -- gene_SMAD3_endothelialDysfunction: no sound quote, no statement.
@@ -125,5 +96,26 @@ def gene_SH2B3_plaqueRuptureAndThrombosis : Statement where
 -- gene_TGFB1_advancedAtheromaWithNecroticCoreAndFibrousCap: no sound quote, no statement.
 
 -- gene_UBASH3B_plaqueRuptureAndThrombosis: no sound quote, no statement.
+
+def gene_CDH13_atheroscleroticPlaqueFormation : Statement where
+  id := "gene_CDH13_atheroscleroticPlaqueFormation"
+  text := "CDH13 lowers atherosclerotic Plaque Formation"
+  claim := .effect g_cdh13 .neg (.phenotype s_atheroscleroticPlaqueFormation)
+  evidence := [
+    { pmid := 28062540, year := 2017, kind := .mechanistic, polarity := .supports, note := "Finally, on a high-cholesterol diet, Tcad/ApoE-DKO mice increased atherosclerotic plaque formation, despite a 5-fold increase in plasma adiponectin level compared with that in ApoE-KO mice." },
+    { pmid := 41645736, year := 2026, kind := .review, polarity := .supports, note := "Furthermore, a study on T-cadherin/apolipoprotein E dual-knockout model mice demonstrated markedly elevated plasma lipocalin levels in T-cadherin-deficient mice reared on a high-cholesterol diet compared with T-cadherin-expressing mice, alongside a notable increase in atherosclerotic plaque area and neointimal thickness, indicating that T-cadherin is an important receptor for the protective function of adiponectin (47)." },
+    { pmid := 41645736, year := 2026, kind := .review, polarity := .refutes, note := "Upon binding to LDL, T‑cadherin activates calcium signaling, thereby promoting cell proliferation and migration and contributing to the development of atherosclerotic plaques." },
+    { pmid := 42871922, year := 2026, kind := .review, polarity := .supports, note := "In addition, either adiponectin KO or T-cad KO exacerbated the atherosclerotic pathology in apolipoprotein E-KO mice (Fujishima et al., 2017)." }
+  ]
+
+def gene_FTO_monocyteRecruitmentAndMacrophageFoamCellFormation : Statement where
+  id := "gene_FTO_monocyteRecruitmentAndMacrophageFoamCellFormation"
+  text := "FTO lowers macrophage foam cell formation"
+  claim := .effect g_fto .neg (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)
+  evidence := [
+    { pmid := 28253220, year := 2017, kind := .inVitro, polarity := .supports, note := "The upregulation of FTO markedly attenuated cholesterol ester accumulation in macrophages loaded with oxidized LDL, whereas the downregulation of FTO reversed this effect." },
+    { pmid := 35005107, year := 2022, kind := .review, polarity := .supports, note := "m 6 A demethylation by FTO inhibits macrophage lipid influx by downregulating PPARγ protein expression and accelerates cholesterol efflux by phosphorylating AMPK, thereby impeding foam cell formation and atherosclerosis development." },
+    { pmid := 42889010, year := 2026, kind := .review, polarity := .supports, note := "FTO-mediated demethylation inhibits lipid uptake by macrophages by reducing PPARγ protein expression and promotes cholesterol efflux through AMPK phosphorylation, thereby suppressing foam cell formation and the development of atherosclerosis (Yang Z. et al., 2022)." }
+  ]
 
 end BioLean.Diseases.CoronaryArteryDisease
