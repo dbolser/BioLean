@@ -339,3 +339,28 @@ CL:4030030	peripheral blood lymphocyte	GO:0046651	lymphocyte proliferation	G2.18
 CL:4033064	uterine resident macrophage	GO:0048771	tissue remodeling	G2.18d: endometrial macrophages take part in cyclical breakdown and repair of the endometrium (PMIDs 36113384, 42651830); tissue homeostasis is its parent's (D9)	36113384|42651830
 CL:4042004	choroid epiplexus macrophage	GO:0006909	phagocytosis	G2.18d: PMID 38347231: tracer injections into the CSF show the phagocytic capacity of epiplexus macrophages; its parent's scavenger receptor activity is a molecular function	38347231|37232741
 CL:4042005	stromal choroid plexus macrophage	GO:0019882	antigen processing and presentation	G2.18d: stromal choroid plexus macrophages are MHCII-high and sample the blood-CSF barrier stroma (PMIDs 37232741, 38347231)	37232741|38347231
+# G2.19f batch 1 (processes no GO annotation line states, whose GO logical definition names a G2 cell): the cell and process of that definition, seeded with the GO definition's own papers; a sound quote counts the process and gives the cell a function
+CL:0000767	basophil	GO:0002557	histamine secretion by basophil	G2.19f: GO logical definition (process has causal agent basophil); route doc group 9	
+CL:0000767	basophil	GO:0002561	basophil degranulation	G2.19f: GO logical definition (occurs in basophil); route doc group 6	
+CL:0000545	T-helper 1 cell	GO:0035744	T-helper 1 cell cytokine production	G2.19f: GO logical definition (process has causal agent T-helper 1 cell); route doc group 8	
+CL:0000545	T-helper 1 cell	GO:0035706	T-helper 1 cell chemotaxis	G2.19f: GO logical definition (results in movement of T-helper 1 cell); route doc group 9	
+CL:0000546	T-helper 2 cell	GO:0035745	T-helper 2 cell cytokine production	G2.19f: GO logical definition (process has causal agent T-helper 2 cell); route doc group 8	
+CL:0000546	T-helper 2 cell	GO:0035707	T-helper 2 cell chemotaxis	G2.19f: GO logical definition (results in movement of T-helper 2 cell); route doc group 9	
+CL:0000129	microglial cell	GO:0090634	microglial cell mediated cytotoxicity	G2.19f: GO logical definition (process has causal agent microglial cell); route doc group 6	19100238
+CL:0000236	B cell	GO:0002368	B cell cytokine production	G2.19f: GO logical definition (process has causal agent B cell); route doc group 8	
+CL:0000236	B cell	GO:0001769	establishment of B cell polarity	G2.19f: GO logical definition (occurs in B cell); route doc group 9	12615889|9692889
+CL:0000623	natural killer cell	GO:0002370	natural killer cell cytokine production	G2.19f: GO logical definition (process has causal agent natural killer cell); route doc group 8	
+CL:0000623	natural killer cell	GO:0002423	natural killer cell mediated immune response to tumor cell	G2.19f: GO logical definition (process has causal agent natural killer cell); route doc group 8	16730260
+CL:0000451	dendritic cell	GO:0002371	dendritic cell cytokine production	G2.19f: GO logical definition (process has causal agent dendritic cell); route doc group 8	
+CL:0000784	plasmacytoid dendritic cell	GO:0002373	plasmacytoid dendritic cell cytokine production	G2.19f: GO logical definition (process has causal agent plasmacytoid dendritic cell); route doc group 8	
+CL:0000235	macrophage	GO:0002472	macrophage antigen processing and presentation	G2.19f: GO logical definition (occurs in macrophage); route doc group 9	15771591
+CL:0000235	macrophage	GO:0010934	macrophage cytokine production	G2.19f: GO logical definition (occurs in macrophage); route doc group 8	
+CL:0000097	mast cell	GO:0032762	mast cell cytokine production	G2.19f: GO logical definition (occurs in mast cell); route doc group 8	
+CL:0000624	CD4-positive, alpha-beta T cell	GO:0035743	CD4-positive, alpha-beta T cell cytokine production	G2.19f: GO logical definition (process has causal agent CD4-positive, alpha-beta T cell); route doc group 8	
+CL:0000771	eosinophil	GO:0072682	eosinophil extravasation	G2.19f: GO logical definition (results in movement of eosinophil); route doc group 8	
+CL:0000782	myeloid dendritic cell	GO:0002372	myeloid dendritic cell cytokine production	G2.19f: GO logical definition (process has causal agent myeloid dendritic cell); route doc group 9	
+CL:0000453	Langerhans cell	GO:0002409	Langerhans cell chemotaxis	G2.19f: GO logical definition (results in movement of Langerhans cell); route doc group 9	16056255|16387601
+CL:0000576	monocyte	GO:0002471	monocyte antigen processing and presentation	G2.19f: GO logical definition (occurs in monocyte); route doc group 9	11200054
+CL:0000794	CD8-positive, alpha-beta cytotoxic T cell	GO:0035698	CD8-positive, alpha-beta cytotoxic T cell extravasation	G2.19f: GO logical definition (results in movement of CD8-positive, alpha-beta cytotoxic T cell); route doc group 9	
+CL:0000899	T-helper 17 cell	GO:0035699	T-helper 17 cell extravasation	G2.19f: GO logical definition (results in movement of T-helper 17 cell); route doc group 9	
+CL:0000912	helper T cell	GO:0035704	helper T cell chemotaxis	G2.19f: GO logical definition (results in movement of helper T cell); route doc group 9	
