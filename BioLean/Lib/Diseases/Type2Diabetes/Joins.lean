@@ -76,5 +76,8 @@ def join_gene_TCF7L2_insulinSecretion : Derivation (.effect g_tcf7l2 .pos (.proc
 def join_gene_VPS13C_mitochondrialDysfunction : Derivation (.effect g_vps13c .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)) := lit gene_VPS13C_mitochondrialDysfunction
 -- gene_WFS1_glucoseHomeostasis: no statement, no join.
 def join_gene_WIPI1_mitochondrialDysfunction : Derivation (.effect g_wipi1 .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)) := lit gene_WIPI1_mitochondrialDysfunction
+def join_gene_SLC2A2_insulinSecretion : Derivation (.effect g_slc2a2 .pos (.process s_betaCellDysfunction)) := lit gene_SLC2A2_insulinSecretion
+def join_gene_HNF1B_insulinSecretion : Derivation (.effect g_hnf1b .pos (.process s_betaCellDysfunction)) := lit gene_HNF1B_insulinSecretion
+def join_gene_GLP1R_incretinAxis : Derivation (.effect g_glp1r .neg (.phenotype s_incretinAxisDysfunction)) := lit gene_GLP1R_incretinAxis
 
 end BioLean.Diseases.Type2Diabetes
