@@ -132,6 +132,10 @@ that finds nothing falls back to the round's cached search), into data/evidence/
   uv run python scripts/evidence/link_evidence.py check --links data/immunology/cell_lineage_links.json \\
       --quotes data/evidence/immune_cells-lineage/sound.tsv --out data/evidence/immune_cells-lineage-opus \\
       --checker-model opus --pending P
+Round 2 of G2.16f (the 11 cells left after G2.16e that the first phrase search did not reach) adds a `statement` column
+to the seeds file: a marker or function statement of `links` is seeded as its is_a is, from sentences that give the
+cell's defining phenotype as an exact phrase ("BM macrophages (CD45+CD11b+LY6G-MHC-II-F4/80+)"). Run it with `--ids`
+the new statements' links, so the first round's marks stay as they are.
 """
 import argparse, collections, csv, json, pathlib, re, sys
 
@@ -527,12 +531,14 @@ def cmd_lineage(check):
     """G2.16f: the is_a statements no round has confirmed, seeded only with the papers of LINEAGE_SEEDS, whose
     sentences were found by phrase search of Europe PMC full texts (definition-style sentences that name the cell
     and its parent). Same ids as the first round, so `pin` reads them as it reads the reviews round. Since G2.18c it
-    also seeds the is_a statements of `candidate-lineage` (cells with a candidate marker and no definition paper)."""
+    also seeds the is_a statements of `candidate-lineage` (cells with a candidate marker and no definition paper).
+    Since G2.16f round 2 the seeds file names the statement each paper is for (is_a, marker or function), so a cell
+    short of a marker or a function is seeded the same way with sentences that give its defining phenotype."""
     links = json.loads(LINKS.read_text(encoding='utf-8'))['links']
     every = links + [k for f in ALL_LINKS[1:] if f.exists()
                      for k in json.loads(f.read_text(encoding='utf-8'))['links']]
     seeds = collections.defaultdict(list)
-    for r in read_tsv(LINEAGE_SEEDS): seeds[r['cell']].append(r['pmid'])
+    for r in read_tsv(LINEAGE_SEEDS): seeds[r['cell'], r['statement']].append(r['pmid'])
     have = set()  # confirmed by an earlier round (not this one, so the file does not change once it has run)
     for rnd, d in ROUNDS.items():
         if rnd != 'g2.16f' and (opus_dir(d) / 'marks.tsv').exists():
@@ -540,15 +546,17 @@ def cmd_lineage(check):
                      read_tsv(opus_dir(d) / 'marks.tsv'), rejected_pairs()) if r['species'] in ic.QUOTE_SPECIES}
     lineage = links + (json.loads(CANDIDATE_LINEAGE_LINKS.read_text(encoding='utf-8'))['links']  # G2.18c's cells too
                        if CANDIDATE_LINEAGE_LINKS.exists() else [])
-    out = [k | {'seed_pmids': list(dict.fromkeys(seeds[k['cell']]))} for k in lineage
-           if k['effect'] == 'is_a' and k['cell'] in seeds and (k['cell'], 'is_a') not in have]
+    out = [k | {'seed_pmids': list(dict.fromkeys(seeds[key]))} for k in lineage
+           if (key := (k['cell'], k['effect'])) in seeds and key not in have]
     text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'links': out}, indent=1, ensure_ascii=False) + '\n'
     if check:
         if not LINEAGE_LINKS.exists() or LINEAGE_LINKS.read_text(encoding='utf-8') != text:
             sys.exit(f'stale: {LINEAGE_LINKS}; rerun `lineage`')
     else:
         LINEAGE_LINKS.write_text(text, encoding='utf-8')
-    print(f'{len(out)} is_a statements, {sum(len(k["seed_pmids"]) for k in out)} seed papers')
+    by = collections.Counter(k['effect'] for k in out)
+    print(f'{len(out)} statements ({", ".join(f"{k} {v}" for k, v in sorted(by.items()))}), '
+          f'{sum(len(k["seed_pmids"]) for k in out)} seed papers')
 
 
 def cmd_sound(rnd):
