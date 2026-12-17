@@ -148,6 +148,26 @@ def ksOf (w : World) : Kinds :=
 
 /-! ## 2. Helpers -/
 
+/-- `decide_each [defs]` proves an equation between lists of computed values, or a conjunction of
+such equations, one entry at a time: `simp only` unfolds `defs` and splits the goal into one
+equation per entry, and each is then its own `decide +kernel`, so its own kernel check with its own
+heartbeat budget. One `decide +kernel` on the whole list holds the whole computation in memory at
+once: 18 GiB for `one_out_S2` alone, which no other process on a 30 GB machine can stand beside
+(C16). Split, the same theorems take a few GiB each. -/
+syntax (name := decideEach) "decide_each" (" [" Lean.Parser.Tactic.simpLemma,* "]")? : tactic
+
+open Lean Elab Tactic in
+@[tactic decideEach] def evalDecideEach : Tactic := fun stx => do
+  let defs : Array (TSyntax ``Lean.Parser.Tactic.simpLemma) :=
+    if stx[1].isNone then #[] else stx[1][1].getSepArgs.map (⟨·⟩)
+  evalTactic (← `(tactic| try simp only [List.map_cons, List.map_nil, List.cons.injEq, Prod.mk.injEq,
+    List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true, and_true, $defs,*]))
+  evalTactic (← `(tactic| try constructorm* _ ∧ _))
+  for g in ← getGoals do
+    setGoals [g]
+    withCurrHeartbeats <| evalTactic (← `(tactic| decide +kernel))
+  setGoals []
+
 /-- The settings that are computed here. The baseline is program 11 (section 3) and S3 is the
 baseline in this record (`S3_inert`). -/
 def news : List (String × Rules) :=
@@ -474,7 +494,7 @@ theorem human_verdicts :
         ("S2", [.contested, .contested, .contested, .contested, .contested, .contested, .contested]),
         ("S1+S2+S3", [.contested, .contested, .contested, .contested, .contested, .contested, .contested]),
         ("all", [.contested, .contested, .contested, .contested, .contested, .contested, .contested])] := by
-  decide +kernel
+  decide_each [byMoved, moved, verdictsOf]
 
 /-- Belief and disbelief in 2025 and 2026. Program 11: (0.638, 0.265), (0.727, 0.200). S1: (0.655,
 0.241), (0.740, 0.182). S2: (0.484, 0.443), (0.587, 0.355). S1+S2+S3: (0.468, 0.458), (0.568, 0.372).
@@ -544,7 +564,7 @@ theorem hard_calls :
         (.contested, .contested)]), ("u6a", [(.contested, .contested), (.contested, .contested)]), ("u6b",
         [(.contested, .contested), (.contested, .contested)]), ("u2b", [(.contested, .contested),
         (.contested, .contested)]), ("u5", [(.contested, .unsupported), (.unsupported, .unsupported)])] := by
-  decide +kernel
+  decide_each
 
 /-- THE HARD CALLS, EVERY YEAR, THE HUMAN CLAIM. Encoding A, 2018 to 2026, under S2 and under all: with
 the kinds as registered, with each of the five hard calls read the other way, and with all five read
@@ -553,7 +573,7 @@ the other way at once, the human claim is contested in every year. Added at the 
 theorem hard_calls_human :
     ((("as registered", []) :: otherReadings).all fun p => [Rules.s2, .all].all fun r => debate.all fun y =>
       r.verdictAt wA (reread p.2 (ksOf wA)) y hum1 == .contested) = true := by
-  decide +kernel
+  decide_each [otherReadings, debate]
 
 /-! ## 6. The probes of cases N06 to N12 -/
 
@@ -665,7 +685,7 @@ theorem rivalry_verdicts :
         [[.contested, .contested], [.contested, .contested], [.unsupported, .unsupported]]), ("S1+S2+S3",
         [[.contested, .contested], [.contested, .contested], [.contested, .contested]]), ("all",
         [[.contested, .contested], [.contested, .contested], [.contested, .contested]])] := by
-  decide +kernel
+  decide_each [byNew, news]
 
 /-- THE RIVAL, EVERY YEAR, with the kinds as registered: the verdict on 'none in human' in C from 2018
 to 2026. Program 11 says contested in every year to 2025. S2: no verdict in 2024 (0.570, 0.222).
@@ -682,7 +702,7 @@ theorem rival_every_year :
           [.unsupported], [.contested], [.contested]]),
         ("all", [[.contested], [.contested], [.contested], [.contested], [.contested], [.contested], [.contested],
           [.contested], [.contested]])] := by
-  decide +kernel
+  decide_each [debate]
 
 /-- THE HARD CALLS AND THE RIVAL. Encoding C, the verdict on 'none in human' in 2022, 2023, 2025 and
 2026, under S2 and then under all, with each hard call read the other way. With the kinds as
@@ -714,7 +734,7 @@ theorem hard_calls_rival :
           [(55430849693324 / 93825650767031, 18253778048493 / 93825650767031)]]
       ∧ noneNums .s2 [("u2b", .reidentify)] 2025 =
           [(3387807323432 / 6022917564845, 1404136772961 / 6022917564845)] := by
-  decide +kernel
+  decide_each [otherReadings]
 
 /-- C in 2026, belief and disbelief of 'human' and of 'none in human', under program 11, S2 and all.
 Program 11: mirror images, (0.727, 0.200) and (0.200, 0.727). S2: (0.587, 0.355) and (0.453, 0.383).
@@ -801,7 +821,7 @@ theorem cycle_S1_S4 :
         [.established, .established]
       ∧ (verdictsOf .s4 wB hum [2021, 2025, 2026]) =
           [.established, .established, .established] := by
-  decide +kernel
+  decide_each [verdictsOf]
 
 /-- N13, B under S2 in 2021, 2025 and 2026: the verdict at the default depth and one round deeper, for
 'human' and for 'none in human'. 'Human' is contested in all three years, as in A and C, and no
@@ -810,7 +830,7 @@ theorem cycle_S2 :
     ([2021, 2025, 2026].map fun y => (pairOf .s2 wB y hum, pairOf .s2 wB y noHum)) =
         [((.contested, .contested), (.unsupported, .unsupported)), ((.contested, .contested), (.unsupported,
         .unsupported)), ((.contested, .contested), (.contested, .contested))] := by
-  decide +kernel
+  decide_each
 
 /-- N13 under S2 RESTS ON ONE KIND. With `u5` (Sorrells 2021 on Moreno-Jimenez 2019) read as `method`,
 B says 'human' is ESTABLISHED in 2026 under S2, at the default depth and one round deeper, and no
@@ -825,7 +845,7 @@ theorem cycle_rests_on_u5 :
 theorem cycle_S1S2S3 :
     ((verdictsOf .allBelief wB hum [2021, 2025, 2026], verdictsOf .allBelief wB noHum [2021, 2025, 2026])) =
         ([.contested, .contested, .contested], [.unsupported, .unsupported, .contested]) := by
-  decide +kernel
+  decide_each [verdictsOf]
 
 /-- N13, B with all on, as `cycle_S2`. 'Human' is contested in 2021 and 2025 and has no verdict in 2026
 (0.741, 0.193), where A and C say contested. -/
@@ -833,7 +853,7 @@ theorem cycle_all :
     ([2021, 2025, 2026].map fun y => (pairOf .all wB y hum, pairOf .all wB y noHum)) =
         [((.contested, .contested), (.unsupported, .unsupported)), ((.contested, .contested), (.unsupported,
         .unsupported)), ((.unsupported, .unsupported), (.contested, .contested))] := by
-  decide +kernel
+  decide_each
 
 /-- B with all on, 2018: rounds 21 (the default), 22, 23 and 24, then the depth checker. Both camps
 are contested on odd rounds and have no verdict on even rounds. At the default depth the verdict
@@ -854,7 +874,7 @@ theorem cycle_all_2018_slow :
     [61, 62, 99, 100, 101, 150, 151].map (roundB .all 2018) =
       [(.contested, .unsupported), (.unsupported, .unsupported), (.contested, .unsupported), (.unsupported,
       .unsupported), (.contested, .unsupported), (.contested, .unsupported), (.contested, .unsupported)] := by
-  decide +kernel
+  decide_each [roundB]
 
 /-! From round 157 on the rounds repeat with period two, and rounds 160 and 161 carry the verdicts of
 rounds 150 and 151. Evaluated on every run, NOT kernel-checked: the kernel cannot compute round 156
@@ -875,7 +895,7 @@ theorem cycle_rounds :
         [(.contested, .refuted), (.unsupported, .unsupported), (.contested, .contested), (.unsupported,
         .unsupported), (.unsupported, .contested), (.unsupported, .unsupported), (.unsupported,
         .contested)]]] := by
-  decide +kernel
+  decide_each [roundB]
 
 /-- B with the two contradictions alone, 11 rounds, 2020, 2021 and 2026. No item attack is left, so S1
 and S2 have nothing to act on: 'human' is established from 2021, as in program 11. With S4 it is
@@ -888,7 +908,7 @@ theorem cycle_contradictions_only :
         [(.established, .contested), (.established, .contested), (.established, .unsupported)]),
         ("S1+S2+S3", [(.unsupported, .contested), (.established, .contested), (.established, .contested)]),
         ("all", [(.established, .contested), (.established, .contested), (.established, .unsupported)])] := by
-  decide +kernel
+  decide_each [byNew, news]
 
 /-- B, macaque (`wBm`), 1988, 1999, 2001, 2026 under every computed setting: program 11's verdicts,
 and no verdict changes with one more round. -/
@@ -913,7 +933,7 @@ theorem cycle_flips_S1_S4 :
     ([("S1", Rules.s1), ("S4", .s4), ("S1+S2+S3", .allBelief)].map fun p =>
         (p.1, [2018, 2021, 2022, 2025, 2026].map fun y => p.2.flipsAt wB (ksOf wB) y)) =
         [("S1", [[], [], [], [], []]), ("S4", [[], [], [], [], []]), ("S1+S2+S3", [[], [], [], [], []])] := by
-  decide +kernel
+  decide_each
 
 /-- THE DEPTH CHECK, B, the same years under S2 and under all. S2: none. All: both camps in 2018
 (`cycle_all_2018_parity`), none in the four later years. -/
@@ -923,13 +943,13 @@ theorem cycle_flips_S2_all :
         [("S2", [[], [], [], [], []]),
         ("all", [[("human", (.contested, .unsupported)), ("none in human", (.contested, .unsupported))], [], [], [],
         []])] := by
-  decide +kernel
+  decide_each
 
 /-- B under S4 alone: in each of the five years round 23 repeats round 21. -/
 theorem cycle_S4_repeats :
     [2018, 2021, 2022, 2025, 2026].map (fun y => Rules.s4.alternatesAt wB (ksOf wB) y) =
       [true, true, true, true, true] := by
-  decide +kernel
+  decide_each
 
 /-- B UNDER S4 ALONE HAS ONE ANSWER AT EVERY DEPTH from the default on: every even number of further
 rounds gives the default opinion and every odd number gives the next round's, and those two carry
@@ -987,7 +1007,7 @@ theorem one_out_S1 :
           [[(20126454, .contested), (29625071, .contested), (31130513, .contested), (35794479, .contested),
           (35750757, .contested), (40608919, .contested), (40957417, .contested)], [(27424496,
           .established), (29722804, .established)]] := by
-  decide +kernel
+  decide_each
 
 /-- N16 under S2: attacks (2022, 2025, 2026), papers (2025, 2026), each paper's kind one step up and
 down (2025, 2026). One entry of all of these changes a verdict: without `u5` the claim has no
@@ -1000,7 +1020,7 @@ theorem one_out_S2 :
       ∧ ([2025, 2026].map fun y => (movedByPaper .s2 (rekind stepUp) y .contested, movedByPaper .s2 (rekind
           stepDown) y .contested)) =
           [([], []), ([], [])] := by
-  decide +kernel
+  decide_each
 
 /-- N16 under S1+S2+S3: attacks, then papers. As under S2. -/
 theorem one_out_S1S2S3 :
@@ -1008,7 +1028,7 @@ theorem one_out_S1S2S3 :
         [[], [], [("u5", .unsupported)]]
       ∧ ([2025, 2026].map fun y => movedByPaper .allBelief (fun p => mute [p]) y .contested) =
           [[], []] := by
-  decide +kernel
+  decide_each
 
 /-- N16 with all on: attacks, papers, kinds. Without `u5` the claim has no verdict in 2025 or 2026;
 without Sorrells 2021 (which carries `u5`) none in 2026. -/
@@ -1020,7 +1040,7 @@ theorem one_out_all :
       ∧ ([2025, 2026].map fun y => (movedByPaper .all (rekind stepUp) y .contested, movedByPaper .all
           (rekind stepDown) y .contested)) =
           [([], []), ([], [])] := by
-  decide +kernel
+  decide_each
 
 /-! ## 10. N17 and the double-count check -/
 
