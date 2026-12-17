@@ -42,5 +42,7 @@ def join_gene_SH2B3_plaqueRuptureAndThrombosis : Derivation (.effect g_sh2b3 .ne
 -- gene_UBASH3B_plaqueRuptureAndThrombosis: no statement, no join.
 def join_gene_CDH13_atheroscleroticPlaqueFormation : Derivation (.effect g_cdh13 .neg (.phenotype s_atheroscleroticPlaqueFormation)) := lit gene_CDH13_atheroscleroticPlaqueFormation
 def join_gene_FTO_monocyteRecruitmentAndMacrophageFoamCellFormation : Derivation (.effect g_fto .neg (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)) := lit gene_FTO_monocyteRecruitmentAndMacrophageFoamCellFormation
+-- drug_rivaroxaban_plaqueRuptureAndThrombosis: a treatment stated directly on its target; the statement is the join.
+-- drug_bempedoicAcid_coronaryEndothelialInjuryAndSubendothelialLDLRetention: no statement, no join.
 
 end BioLean.Diseases.CoronaryArteryDisease

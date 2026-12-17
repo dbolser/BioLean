@@ -45,4 +45,10 @@ def g_svep1 : Entity .gene := ⟨"HGNC:15985", "SVEP1"⟩
 def g_tgfb1 : Entity .gene := ⟨"HGNC:11766", "TGFB1"⟩
 def g_ubash3b : Entity .gene := ⟨"HGNC:29884", "UBASH3B"⟩
 
+-- Checklist treatments placed on a step by ChEMBL mechanism (data/diseases/joins/chembl_target_steps.tsv, G3.21a).
+-- Rivaroxaban (factor Xa inhibitor) on the thrombosis step; bempedoic acid (ACLY inhibitor, lowers LDL-C) on the
+-- subendothelial LDL-retention step.
+def rivaroxaban : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL198362", "rivaroxaban"⟩
+def bempedoicAcid : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL3545313", "bempedoic acid"⟩
+
 end BioLean.Diseases.CoronaryArteryDisease

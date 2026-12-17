@@ -53,7 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-c Alzheimer's shared symptom steps** — Fable child, started 2026-12-17 ~16:55 UTC (trying the step-out first).
 - **C16 Split Attack2.Neurogenesis** — Opus child, started 2026-12-17 ~16:55 UTC.
 
-
 ## Ready
 
 - **G3.21a-d-b Alzheimer's: rerun the symptom search on Europe PMC** (small; from G3.21a-d, PR 246). PR 246 ran on the
@@ -92,7 +91,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   16). Sign the DisMech links (`skeleton_links.py`), run the G3.5 search and chain (`skeleton_chains.py`), and join the
   drugs, as G3.19-a and G3.12r-a did for malaria and cystic fibrosis. Steps first: they gate symptom chains.
   Alzheimer's done (PR 240, steps/symptoms signed; drugs joined in G3.21a-b, PR 241); colorectal done (PR 239, step
-  links signed + 2 drugs joined; CAD remains, still Ready).
+  links signed + 2 drugs joined); CAD in progress (PR 249: steps/symptoms signed, MI joins, rivaroxaban joins). All
+  three skeletons now signed and searched.
+- **G3.21a-i CAD: should an LDL-C-lowering drug count on the subendothelial-LDL-retention step?** (decision, small;
+  from G3.21a, PR 249). Bempedoic acid (ACLY inhibitor) was placed on CAD step 2 but turned down: its quotes report a
+  fall in *circulating* LDL-C, not reduced LDL retention/lesion lipid in the artery wall (the step's endpoint). Lowering
+  circulating LDL does lower retention by the response-to-retention mechanism, so either (a) credit LDL-C lowering on
+  this step directly, or (b) add a separate LDL-C -> retention link and state bempedoic acid against LDL-C. Decide,
+  then regenerate. Would also let statins/PCSK9 inhibitors join if CAD's drug list grows.
 - **G3.21a-h Colorectal: the APC->WNT/RAS->EMT chain is still dark; lift weight loss, abdominal pain, fatigue** (small; from G3.21a-e, PR 245). The 3 signed step links (steps 2, 4, 6) still count nothing: no *checklist* symptom hangs off EMT-Linked Invasive Dissemination with a sound quote (abdominal pain, placed on EMT first, found 0 sound quotes, so it was re-anchored to the carcinoma). Find a counted symptom caused by invasion/metastasis (or add such a checklist symptom). Weight loss has 1 sound paper (needs 2), abdominal pain and fatigue 0, on the PubMed fallback; the Europe PMC rerun (G3.21a-f) may lift them. Jaundice (2 quotes, 1 paper) and anaemia (2 papers) joined in the model but count for nothing until a frequent-or-more checklist symptom is added for them.
 - **G3.21a-f Colorectal: rerun the drug/step/gene searches on Europe PMC** (small; from G3.21a, PR 239). PR 239 ran on
   the PubMed fallback (Europe PMC was down), so the yield is a floor and the order was relevance, not most-cited.

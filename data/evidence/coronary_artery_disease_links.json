@@ -1,0 +1,137 @@
+{
+ "_about": "The 8 DisMech links of coronary atherosclerosis (BioLean/Lib/Diseases/CoronaryArteryDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar).",
+ "context": "coronary atherosclerosis",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.CoronaryArteryDisease"
+  ],
+  "namespace": "BioLean.Diseases.CoronaryArteryDisease"
+ },
+ "links": [
+  {
+   "id": "endothelialDysfunction__coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+   "agent": "Endothelial Dysfunction",
+   "effect": "raises",
+   "target": "Coronary Endothelial Injury and Subendothelial LDL Retention",
+   "meaning": "In coronary atherosclerosis, endothelial dysfunction leads to coronary endothelial injury and subendothelial ldl retention. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26844337"
+   ],
+   "lean": {
+    "name": "st_endothelialDysfunction_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+    "text": "nitric oxide biosynthetic process lowers coronary endothelial injury and subendothelial ldl retention",
+    "claim": ".effect s_endothelialDysfunction .neg (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+   },
+   "need": 2
+  },
+  {
+   "id": "coronaryEndothelialInjuryAndSubendothelialLDLRetention__monocyteRecruitmentAndMacrophageFoamCellFormation",
+   "agent": "Coronary Endothelial Injury and Subendothelial LDL Retention",
+   "effect": "raises",
+   "target": "Monocyte Recruitment and Macrophage Foam Cell Formation",
+   "meaning": "In coronary atherosclerosis, coronary endothelial injury and subendothelial ldl retention leads to monocyte recruitment and macrophage foam cell formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26844337"
+   ],
+   "lean": {
+    "name": "st_coronaryEndothelialInjuryAndSubendothelialLDLRetention_monocyteRecruitmentAndMacrophageFoamCellFormation",
+    "text": "coronary endothelial injury and subendothelial ldl retention raises monocyte recruitment and macrophage foam cell formation",
+    "claim": ".effect s_coronaryEndothelialInjuryAndSubendothelialLDLRetention .pos (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "monocyteRecruitmentAndMacrophageFoamCellFormation__atheroscleroticPlaqueFormation",
+   "agent": "Monocyte Recruitment and Macrophage Foam Cell Formation",
+   "effect": "raises",
+   "target": "Atherosclerotic Plaque Formation",
+   "meaning": "In coronary atherosclerosis, monocyte recruitment and macrophage foam cell formation leads to atherosclerotic plaque formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26844337"
+   ],
+   "lean": {
+    "name": "st_monocyteRecruitmentAndMacrophageFoamCellFormation_atheroscleroticPlaqueFormation",
+    "text": "monocyte recruitment and macrophage foam cell formation raises atherosclerotic plaque formation",
+    "claim": ".effect s_monocyteRecruitmentAndMacrophageFoamCellFormation .pos (.phenotype s_atheroscleroticPlaqueFormation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "atheroscleroticPlaqueFormation__advancedAtheromaWithNecroticCoreAndFibrousCap",
+   "agent": "Atherosclerotic Plaque Formation",
+   "effect": "raises",
+   "target": "Advanced Atheroma with Necrotic Core and Fibrous Cap",
+   "meaning": "In coronary atherosclerosis, atherosclerotic plaque formation leads to advanced atheroma with necrotic core and fibrous cap. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26844337"
+   ],
+   "lean": {
+    "name": "st_atheroscleroticPlaqueFormation_advancedAtheromaWithNecroticCoreAndFibrousCap",
+    "text": "atherosclerotic plaque formation raises advanced atheroma with necrotic core and fibrous cap",
+    "claim": ".effect s_atheroscleroticPlaqueFormation .pos (.process s_advancedAtheromaWithNecroticCoreAndFibrousCap)"
+   },
+   "need": 2
+  },
+  {
+   "id": "advancedAtheromaWithNecroticCoreAndFibrousCap__plaqueRuptureAndThrombosis",
+   "agent": "Advanced Atheroma with Necrotic Core and Fibrous Cap",
+   "effect": "raises",
+   "target": "Plaque Rupture and Thrombosis",
+   "meaning": "In coronary atherosclerosis, advanced atheroma with necrotic core and fibrous cap leads to plaque rupture and thrombosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37595697"
+   ],
+   "lean": {
+    "name": "st_advancedAtheromaWithNecroticCoreAndFibrousCap_plaqueRuptureAndThrombosis",
+    "text": "advanced atheroma with necrotic core and fibrous cap raises plaque rupture and thrombosis",
+    "claim": ".effect s_advancedAtheromaWithNecroticCoreAndFibrousCap .pos (.process s_plaqueRuptureAndThrombosis)"
+   },
+   "need": 2
+  },
+  {
+   "id": "advancedAtheromaWithNecroticCoreAndFibrousCap__anginaPectoris",
+   "agent": "Advanced Atheroma with Necrotic Core and Fibrous Cap",
+   "effect": "raises",
+   "target": "Angina Pectoris",
+   "meaning": "In coronary atherosclerosis, advanced atheroma with necrotic core and fibrous cap leads to angina pectoris. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_advancedAtheromaWithNecroticCoreAndFibrousCap_anginaPectoris",
+    "text": "advanced atheroma with necrotic core and fibrous cap raises angina pectoris",
+    "claim": ".effect s_advancedAtheromaWithNecroticCoreAndFibrousCap .pos (.phenotype p_anginaPectoris)"
+   },
+   "need": 2
+  },
+  {
+   "id": "advancedAtheromaWithNecroticCoreAndFibrousCap__dyspneaOnExertion",
+   "agent": "Advanced Atheroma with Necrotic Core and Fibrous Cap",
+   "effect": "raises",
+   "target": "Dyspnea on Exertion",
+   "meaning": "In coronary atherosclerosis, advanced atheroma with necrotic core and fibrous cap leads to dyspnea on exertion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_advancedAtheromaWithNecroticCoreAndFibrousCap_dyspneaOnExertion",
+    "text": "advanced atheroma with necrotic core and fibrous cap raises dyspnea",
+    "claim": ".effect s_advancedAtheromaWithNecroticCoreAndFibrousCap .pos (.phenotype p_dyspneaOnExertion)"
+   },
+   "need": 2
+  },
+  {
+   "id": "plaqueRuptureAndThrombosis__myocardialInfarction",
+   "agent": "Plaque Rupture and Thrombosis",
+   "effect": "raises",
+   "target": "Myocardial Infarction",
+   "meaning": "In coronary atherosclerosis, plaque rupture and thrombosis leads to myocardial infarction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "24902970"
+   ],
+   "lean": {
+    "name": "st_plaqueRuptureAndThrombosis_myocardialInfarction",
+    "text": "plaque rupture and thrombosis raises myocardial infarction",
+    "claim": ".effect s_plaqueRuptureAndThrombosis .pos (.phenotype p_myocardialInfarction)"
+   },
+   "need": 2
+  }
+ ]
+}
