@@ -48,6 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.24-a** A connection reset mid-read skips the retries and the fallback (Opus child, coordinator, started 2026-12-17 15:29 UTC).
 - **G3.21a-e** Colorectal: join symptoms so steps and symptoms leave 0 (Opus child, coordinator, started 2026-12-17 15:05 UTC).
 - **G3.17b-a** CAD gene search rerun on full text, reread 3 contested signs (Opus child, coordinator, started 2026-12-17 14:40 UTC).
 
@@ -87,10 +88,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   lower bounds.
 
   **Runs now on the G3.24 fallback** (searches on Europe PMC, full text from PMC when Europe PMC's full text times out): `D=data/evidence/alzheimers/joins; uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model haiku --checker-model haiku --max-papers 12 --links data/evidence/alzheimers_join_links.json --out $D --rejected $D/rejected.tsv --ids G-TSPOAP1`, then the Opus check, review and render steps of its `docs/g3-joins.md` section. No cache records need deleting.
-- **G3.24-a A connection reset mid-read skips the retries and the fallback** (tiny; from G3.24's Carbon review, F1).
-  `urllib_fetch` catches `NET_ERRORS` (URLError, TimeoutError, HTTPException), but a TCP reset or TLS drop during
-  `r.read()` raises a bare `ConnectionError` or `ssl.SSLError`, which neither retries nor falls back to NCBI. Add both
-  to `NET_ERRORS` (`scripts/evidence/link_evidence.py`) with a test.
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
   their articles from PubMed for every PMID in our evidence. Done for PRs 228, 229 and 236 (no new pair; 3,991 PMIDs
   after G3.17n, G3.22-a). Next run: after G3.17d-b, b-a or e-a merges (`uv run python scripts/evidence/paper_versions.py`,
