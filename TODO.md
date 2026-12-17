@@ -1238,7 +1238,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-17 pull request PENDING (G3.21a-l, Opus 5.5): **colorectal nausea/vomiting and ascites joined off
+- 2026-12-17 pull request 268 (G3.21a-l, Opus 5.5): **colorectal nausea/vomiting and ascites joined off
   mechanistic intermediates: symptoms 6 -> 8 of 54, lowest share 11.1 -> 12.7% (now set by genes, not symptoms).**
   Followed G3.21a-j's route: nausea and vomiting off the intestinal obstruction node (obstruction -> nausea/vomiting,
   5 sound papers); ascites off a new peritoneal metastasis intermediate off the EMT step (EMT -> peritoneal
