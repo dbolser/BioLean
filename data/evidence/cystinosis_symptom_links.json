@@ -1,0 +1,1075 @@
+{
+ "_about": "36 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "cystinosis",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Cystinosis.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.Cystinosis"
+ },
+ "links": [
+  {
+   "id": "extrarenalTissueCystineAccumulation__maleHypogonadism",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Male hypogonadism",
+   "checklist": "symptoms",
+   "item_id": "HP:0000026",
+   "placed_by": "is_a: HP:0000135 Hypogonadism (parent)",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to male hypogonadism. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name male hypogonadism itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40369127",
+     "40546328",
+     "29152458",
+     "41442196"
+    ]
+   },
+   "seed_pmids": [
+    "12110740",
+    "40369127",
+    "40546328",
+    "29152458",
+    "41442196"
+   ],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_maleHypogonadism",
+    "text": "extrarenal tissue cystine accumulation raises male hypogonadism",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_maleHypogonadism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__polyuria",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Polyuria",
+   "checklist": "symptoms",
+   "item_id": "HP:0000103",
+   "placed_by": "anatomy: UBERON:0002113 kidney",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to polyuria. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name polyuria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43016260",
+     "41596280",
+     "42779591",
+     "41876818",
+     "27102039",
+     "20301574"
+    ]
+   },
+   "seed_pmids": [
+    "35997069",
+    "31672123",
+    "43016260",
+    "41596280",
+    "42779591",
+    "41876818",
+    "27102039",
+    "20301574"
+   ],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_polyuria",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises polyuria",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_polyuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveKidneyFailure__polyuria",
+   "agent": "Progressive kidney failure",
+   "effect": "raises",
+   "target": "Polyuria",
+   "checklist": "symptoms",
+   "item_id": "HP:0000103",
+   "placed_by": "anatomy: UBERON:0002113 kidney",
+   "meaning": "In cystinosis, progressive kidney failure leads to polyuria. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name polyuria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "27102039",
+     "42417999",
+     "43016260",
+     "41596280",
+     "42779591",
+     "41876818"
+    ]
+   },
+   "seed_pmids": [
+    "35997069",
+    "31672123",
+    "27102039",
+    "42417999",
+    "43016260",
+    "41596280",
+    "42779591",
+    "41876818"
+   ],
+   "lean": {
+    "name": "st_progressiveKidneyFailure_polyuria",
+    "text": "progressive kidney failure raises polyuria",
+    "claim": ".effect s_progressiveKidneyFailure .pos (.phenotype p_polyuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__proximalTubulopathy",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Proximal tubulopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000114",
+   "placed_by": "is_a: HP:0000124 Renal tubular dysfunction (parent); anatomy: UBERON:0001231 nephron tubule",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to proximal tubulopathy (or: Proximal renal tubule defect, Proximal renal tubulopathy, Proximal tubular defect, Proximal tubule dysfunction, Selective proximal tubular damage). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name proximal tubulopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43016260",
+     "43000822",
+     "42138629",
+     "41918597",
+     "43176226",
+     "42952746"
+    ]
+   },
+   "seed_pmids": [
+    "43016260",
+    "43000822",
+    "42138629",
+    "41918597",
+    "43176226",
+    "42952746"
+   ],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_proximalTubulopathy",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises proximal tubulopathy",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_proximalTubulopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveKidneyFailure__proximalTubulopathy",
+   "agent": "Progressive kidney failure",
+   "effect": "raises",
+   "target": "Proximal tubulopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000114",
+   "placed_by": "anatomy: UBERON:0001231 nephron tubule",
+   "meaning": "In cystinosis, progressive kidney failure leads to proximal tubulopathy (or: Proximal renal tubule defect, Proximal renal tubulopathy, Proximal tubular defect, Proximal tubule dysfunction, Selective proximal tubular damage). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name proximal tubulopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42417999",
+     "43016260",
+     "41208577",
+     "43000822",
+     "42138629",
+     "41918597"
+    ]
+   },
+   "seed_pmids": [
+    "42417999",
+    "43016260",
+    "41208577",
+    "43000822",
+    "42138629",
+    "41918597"
+   ],
+   "lean": {
+    "name": "st_progressiveKidneyFailure_proximalTubulopathy",
+    "text": "progressive kidney failure raises proximal tubulopathy",
+    "claim": ".effect s_progressiveKidneyFailure .pos (.phenotype p_proximalTubulopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cornealCystineCrystalDeposition__abnormalCorneaMorphology",
+   "agent": "Corneal cystine crystal deposition",
+   "effect": "raises",
+   "target": "Abnormal cornea morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0000481",
+   "placed_by": "is_a: HP:0000585 Band keratopathy (child); HP:0007957 Corneal opacity (child); anatomy: UBERON:0000964 cornea",
+   "meaning": "In cystinosis, corneal cystine crystal deposition leads to abnormal cornea morphology (or: Abnormality of the cornea, Corneal abnormalities, Corneal abnormality). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal cornea morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42779591"
+    ]
+   },
+   "seed_pmids": [
+    "42779591"
+   ],
+   "lean": {
+    "name": "st_cornealCystineCrystalDeposition_abnormalCorneaMorphology",
+    "text": "corneal cystine crystal deposition raises abnormal cornea morphology",
+    "claim": ".effect s_cornealCystineCrystalDeposition .pos (.phenotype p_abnormalCorneaMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cornealCystineCrystalDeposition__cornealCrystals",
+   "agent": "Corneal cystine crystal deposition",
+   "effect": "raises",
+   "target": "Corneal crystals",
+   "checklist": "symptoms",
+   "item_id": "HP:0000531",
+   "placed_by": "is_a: HP:0007957 Corneal opacity (parent); anatomy: UBERON:0001777 substantia propria of cornea",
+   "meaning": "In cystinosis, corneal cystine crystal deposition leads to corneal crystals (or: Corneal deposits). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name corneal crystals itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40943162",
+     "40421228",
+     "41321547",
+     "20301574",
+     "22903658",
+     "41102237"
+    ]
+   },
+   "seed_pmids": [
+    "10625078",
+    "11001803",
+    "35513889",
+    "24464559",
+    "10444339",
+    "40943162",
+    "40421228",
+    "41321547",
+    "20301574",
+    "22903658",
+    "41102237"
+   ],
+   "lean": {
+    "name": "st_cornealCystineCrystalDeposition_cornealCrystals",
+    "text": "corneal cystine crystal deposition raises corneal crystals",
+    "claim": ".effect s_cornealCystineCrystalDeposition .pos (.phenotype p_cornealCrystals)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cornealCystineCrystalDeposition__blindness",
+   "agent": "Corneal cystine crystal deposition",
+   "effect": "raises",
+   "target": "Blindness",
+   "checklist": "symptoms",
+   "item_id": "HP:0000618",
+   "placed_by": "is_a: HP:0000505 Visual impairment (parent)",
+   "meaning": "In cystinosis, corneal cystine crystal deposition leads to blindness (or: Total vision loss). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name blindness itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "27102039",
+     "40943162",
+     "22903658",
+     "39357989",
+     "31324063",
+     "40369127"
+    ]
+   },
+   "seed_pmids": [
+    "11116719",
+    "20803298",
+    "27102039",
+    "40943162",
+    "22903658",
+    "39357989",
+    "31324063",
+    "40369127"
+   ],
+   "lean": {
+    "name": "st_cornealCystineCrystalDeposition_blindness",
+    "text": "corneal cystine crystal deposition raises blindness",
+    "claim": ".effect s_cornealCystineCrystalDeposition .pos (.phenotype p_blindness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__hematuria",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Hematuria",
+   "checklist": "symptoms",
+   "item_id": "HP:0000790",
+   "placed_by": "anatomy: UBERON:0001008 renal system; UBERON:0002113 kidney",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to hematuria. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hematuria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42779591",
+     "42964745",
+     "43000822",
+     "20946626",
+     "41710423",
+     "28742762"
+    ]
+   },
+   "seed_pmids": [
+    "35513889",
+    "42779591",
+    "42964745",
+    "43000822",
+    "20946626",
+    "41710423",
+    "28742762"
+   ],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_hematuria",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises hematuria",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_hematuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveKidneyFailure__hematuria",
+   "agent": "Progressive kidney failure",
+   "effect": "raises",
+   "target": "Hematuria",
+   "checklist": "symptoms",
+   "item_id": "HP:0000790",
+   "placed_by": "anatomy: UBERON:0001008 renal system; UBERON:0002113 kidney",
+   "meaning": "In cystinosis, progressive kidney failure leads to hematuria. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hematuria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42417999",
+     "42282999",
+     "43053038",
+     "42779591",
+     "42964745",
+     "43000822"
+    ]
+   },
+   "seed_pmids": [
+    "35513889",
+    "42417999",
+    "42282999",
+    "43053038",
+    "42779591",
+    "42964745",
+    "43000822"
+   ],
+   "lean": {
+    "name": "st_progressiveKidneyFailure_hematuria",
+    "text": "progressive kidney failure raises hematuria",
+    "claim": ".effect s_progressiveKidneyFailure .pos (.phenotype p_hematuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__diabetesMellitus",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Diabetes mellitus",
+   "checklist": "symptoms",
+   "item_id": "HP:0000819",
+   "placed_by": "is_a: HP:0001952 Glucose intolerance (parent); HP:0100651 Type I diabetes mellitus (child)",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to diabetes mellitus. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name diabetes mellitus itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40369127",
+     "27102039",
+     "42417999",
+     "17032466",
+     "41480351",
+     "42779591"
+    ]
+   },
+   "seed_pmids": [
+    "35997069",
+    "40369127",
+    "27102039",
+    "42417999",
+    "17032466",
+    "41480351",
+    "42779591"
+   ],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_diabetesMellitus",
+    "text": "extrarenal tissue cystine accumulation raises diabetes mellitus",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_diabetesMellitus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__growthAbnormality",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Growth abnormality",
+   "checklist": "symptoms",
+   "item_id": "HP:0001507",
+   "placed_by": "is_a: HP:0000823 Delayed puberty (child); HP:0001508 Failure to thrive (child); HP:0001510 Growth delay (child); HP:0004322 Short stature (child)",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to growth abnormality. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name growth abnormality itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_growthAbnormality",
+    "text": "extrarenal tissue cystine accumulation raises growth abnormality",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_growthAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__growthAbnormality",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Growth abnormality",
+   "checklist": "symptoms",
+   "item_id": "HP:0001507",
+   "placed_by": "is_a: HP:0000823 Delayed puberty (child); HP:0001508 Failure to thrive (child); HP:0001510 Growth delay (child); HP:0004322 Short stature (child)",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to growth abnormality. \"Electrolyte wasting, rickets, and growth failure\" is one DisMech step with three parts; a quote names it if it names any part: urinary wasting or loss of electrolytes or minerals (phosphate, potassium, bicarbonate, calcium, sodium, water), rickets, or growth failure (poor growth, growth retardation). Here the first end must be named by electrolyte or mineral wasting (phosphate, calcium, bicarbonate), not by rickets. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name growth abnormality itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_growthAbnormality",
+    "text": "electrolyte wasting, rickets, and growth failure raises growth abnormality",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_growthAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__failureToThriveInInfancy",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Failure to thrive in infancy",
+   "checklist": "symptoms",
+   "item_id": "HP:0001531",
+   "placed_by": "is_a: HP:0001508 Failure to thrive (parent)",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to failure to thrive in infancy (or: Failure to thrive in first year of life). \"Electrolyte wasting, rickets, and growth failure\" is one DisMech step with three parts; a quote names it if it names any part: urinary wasting or loss of electrolytes or minerals (phosphate, potassium, bicarbonate, calcium, sodium, water), rickets, or growth failure (poor growth, growth retardation). Here the first end must be named by electrolyte or mineral wasting (phosphate, calcium, bicarbonate), not by rickets. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name failure to thrive in infancy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "35513889"
+   ],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_failureToThriveInInfancy",
+    "text": "electrolyte wasting, rickets, and growth failure raises failure to thrive in infancy",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_failureToThriveInInfancy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__acidosis",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Acidosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0001941",
+   "placed_by": "is_a: HP:0001942 Metabolic acidosis (child); HP:0001994 Renal Fanconi syndrome (child)",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to acidosis. \"Electrolyte wasting, rickets, and growth failure\" is one DisMech step with three parts; a quote names it if it names any part: urinary wasting or loss of electrolytes or minerals (phosphate, potassium, bicarbonate, calcium, sodium, water), rickets, or growth failure (poor growth, growth retardation). Here the first end must be named by electrolyte or mineral wasting (phosphate, calcium, bicarbonate), not by rickets. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name acidosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43016260",
+     "27102039",
+     "42964745",
+     "43000822",
+     "42714584",
+     "42138629"
+    ]
+   },
+   "seed_pmids": [
+    "43016260",
+    "27102039",
+    "42964745",
+    "43000822",
+    "42714584",
+    "42138629"
+   ],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_acidosis",
+    "text": "electrolyte wasting, rickets, and growth failure raises acidosis",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_acidosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__acidosis",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Acidosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0001941",
+   "placed_by": "is_a: HP:0001942 Metabolic acidosis (child); HP:0001994 Renal Fanconi syndrome (child)",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to acidosis. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name acidosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43016260",
+     "42779591",
+     "41876818",
+     "27102039",
+     "20301574",
+     "42964745"
+    ]
+   },
+   "seed_pmids": [
+    "43016260",
+    "42779591",
+    "41876818",
+    "27102039",
+    "20301574",
+    "42964745"
+   ],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_acidosis",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises acidosis",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_acidosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__abnormalTubulointerstitialMorphology",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Abnormal tubulointerstitial morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0001969",
+   "placed_by": "anatomy: UBERON:0001231 nephron tubule; UBERON:0002113 kidney",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to abnormal tubulointerstitial morphology (or: Tubulointerstitial abnormality). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal tubulointerstitial morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalTubulointerstitialMorphology",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises abnormal tubulointerstitial morphology",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_abnormalTubulointerstitialMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveKidneyFailure__abnormalTubulointerstitialMorphology",
+   "agent": "Progressive kidney failure",
+   "effect": "raises",
+   "target": "Abnormal tubulointerstitial morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0001969",
+   "placed_by": "anatomy: UBERON:0001231 nephron tubule; UBERON:0002113 kidney",
+   "meaning": "In cystinosis, progressive kidney failure leads to abnormal tubulointerstitial morphology (or: Tubulointerstitial abnormality). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal tubulointerstitial morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveKidneyFailure_abnormalTubulointerstitialMorphology",
+    "text": "progressive kidney failure raises abnormal tubulointerstitial morphology",
+    "claim": ".effect s_progressiveKidneyFailure .pos (.phenotype p_abnormalTubulointerstitialMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__generalizedAminoaciduria",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Generalized aminoaciduria",
+   "checklist": "symptoms",
+   "item_id": "HP:0002909",
+   "placed_by": "is_a: HP:0003355 Aminoaciduria (parent)",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to generalized aminoaciduria (or: Generalised aminoaciduria, Generalised nonspecific aminoaciduria, Generalized nonspecific aminoaciduria). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name generalized aminoaciduria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41918597",
+     "41510005",
+     "42282999",
+     "40059893",
+     "42069983",
+     "41749111"
+    ]
+   },
+   "seed_pmids": [
+    "41918597",
+    "41510005",
+    "42282999",
+    "40059893",
+    "42069983",
+    "41749111"
+   ],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_generalizedAminoaciduria",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises generalized aminoaciduria",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_generalizedAminoaciduria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__abnormalityOfThyroidPhysiology",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Abnormality of thyroid physiology",
+   "checklist": "symptoms",
+   "item_id": "HP:0002926",
+   "placed_by": "is_a: HP:0000821 Hypothyroidism (child)",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to abnormality of thyroid physiology. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of thyroid physiology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_abnormalityOfThyroidPhysiology",
+    "text": "extrarenal tissue cystine accumulation raises abnormality of thyroid physiology",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_abnormalityOfThyroidPhysiology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__abnormalCirculatingElectrolyteConcentration",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Abnormal circulating electrolyte concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:0003111",
+   "placed_by": "is_a: HP:0002148 Hypophosphatemia (child); HP:0002900 Hypokalemia (child); HP:0002901 Hypocalcemia (child); HP:0002902 Hyponatremia (child)",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to abnormal circulating electrolyte concentration (or: Abnormal blood ion concentration, Abnormality of ion homeostasis, Electrolyte disturbance). \"Electrolyte wasting, rickets, and growth failure\" is one DisMech step with three parts; a quote names it if it names any part: urinary wasting or loss of electrolytes or minerals (phosphate, potassium, bicarbonate, calcium, sodium, water), rickets, or growth failure (poor growth, growth retardation). Here the first end must be named by electrolyte or mineral wasting (phosphate, calcium, bicarbonate), not by rickets. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal circulating electrolyte concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42130929",
+     "40924182"
+    ]
+   },
+   "seed_pmids": [
+    "42130929",
+    "40924182"
+   ],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_abnormalCirculatingElectrolyteConcentration",
+    "text": "electrolyte wasting, rickets, and growth failure raises abnormal circulating electrolyte concentration",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_abnormalCirculatingElectrolyteConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__lowMolecularWeightProteinuria",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Low-molecular-weight proteinuria",
+   "checklist": "symptoms",
+   "item_id": "HP:0003126",
+   "placed_by": "is_a: HP:0000093 Proteinuria (parent)",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to low-molecular-weight proteinuria (or: Tubular proteinuria). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name low-molecular-weight proteinuria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41596280",
+     "42964745",
+     "43000822",
+     "41918597",
+     "43176226",
+     "20946626"
+    ]
+   },
+   "seed_pmids": [
+    "31672123",
+    "41596280",
+    "42964745",
+    "43000822",
+    "41918597",
+    "43176226",
+    "20946626"
+   ],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_lowMolecularWeightProteinuria",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises low-molecular-weight proteinuria",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_lowMolecularWeightProteinuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__elevatedCirculatingAlkalinePhosphataseConcentration",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Elevated circulating alkaline phosphatase concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:0003155",
+   "placed_by": "hand (G3.12m): phosphate wasting gives hypophosphataemic rickets, which raises bone alkaline phosphatase",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to elevated circulating alkaline phosphatase concentration (or: Elevated ALP, Hyperphosphatasemia, Hyperphosphatasia). \"Electrolyte wasting, rickets, and growth failure\" is one DisMech step with three parts; a quote names it if it names any part: urinary wasting or loss of electrolytes or minerals (phosphate, potassium, bicarbonate, calcium, sodium, water), rickets, or growth failure (poor growth, growth retardation). Here the first end must be named by electrolyte or mineral wasting (phosphate, calcium, bicarbonate), not by rickets. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name elevated circulating alkaline phosphatase concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43000822",
+     "31068690",
+     "43174934",
+     "42495511",
+     "31177550"
+    ]
+   },
+   "seed_pmids": [
+    "43000822",
+    "31068690",
+    "43174934",
+    "42495511",
+    "31177550"
+   ],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_elevatedCirculatingAlkalinePhosphataseConcentration",
+    "text": "electrolyte wasting, rickets, and growth failure raises elevated circulating alkaline phosphatase concentration",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_elevatedCirculatingAlkalinePhosphataseConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveKidneyFailure__stage5ChronicKidneyDisease",
+   "agent": "Progressive kidney failure",
+   "effect": "raises",
+   "target": "Stage 5 chronic kidney disease",
+   "checklist": "symptoms",
+   "item_id": "HP:0003774",
+   "placed_by": "is_a: HP:0000083 Renal insufficiency (parent); anatomy: UBERON:0002113 kidney",
+   "meaning": "In cystinosis, progressive kidney failure leads to stage 5 chronic kidney disease (or: Chronic renal failure, End stage renal disease, End stage renal failure, End-stage renal disease, End-stage renal failure). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name stage 5 chronic kidney disease itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "27102039",
+     "43053038",
+     "21713524",
+     "42488334",
+     "41876818",
+     "40111391"
+    ]
+   },
+   "seed_pmids": [
+    "35513889",
+    "27102039",
+    "43053038",
+    "21713524",
+    "42488334",
+    "41876818",
+    "40111391"
+   ],
+   "lean": {
+    "name": "st_progressiveKidneyFailure_stage5ChronicKidneyDisease",
+    "text": "progressive kidney failure raises stage 5 chronic kidney disease",
+    "claim": ".effect s_progressiveKidneyFailure .pos (.phenotype p_stage5ChronicKidneyDisease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__stage5ChronicKidneyDisease",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Stage 5 chronic kidney disease",
+   "checklist": "symptoms",
+   "item_id": "HP:0003774",
+   "placed_by": "anatomy: UBERON:0002113 kidney",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to stage 5 chronic kidney disease (or: Chronic renal failure, End stage renal disease, End stage renal failure, End-stage renal disease, End-stage renal failure). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name stage 5 chronic kidney disease itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41876818",
+     "27102039",
+     "42964745",
+     "42138629",
+     "43176226",
+     "20946626"
+    ]
+   },
+   "seed_pmids": [
+    "35513889",
+    "41876818",
+    "27102039",
+    "42964745",
+    "42138629",
+    "43176226",
+    "20946626"
+   ],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_stage5ChronicKidneyDisease",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises stage 5 chronic kidney disease",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_stage5ChronicKidneyDisease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__episodicMetabolicAcidosis",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Episodic metabolic acidosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0004911",
+   "placed_by": "is_a: HP:0001942 Metabolic acidosis (parent)",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to episodic metabolic acidosis (or: Recurrent episodes of acidosis). \"Electrolyte wasting, rickets, and growth failure\" is one DisMech step with three parts; a quote names it if it names any part: urinary wasting or loss of electrolytes or minerals (phosphate, potassium, bicarbonate, calcium, sodium, water), rickets, or growth failure (poor growth, growth retardation). Here the first end must be named by electrolyte or mineral wasting (phosphate, calcium, bicarbonate), not by rickets. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name episodic metabolic acidosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_episodicMetabolicAcidosis",
+    "text": "electrolyte wasting, rickets, and growth failure raises episodic metabolic acidosis",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_episodicMetabolicAcidosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__hypophosphatemicRickets",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Hypophosphatemic rickets",
+   "checklist": "symptoms",
+   "item_id": "HP:0004912",
+   "placed_by": "is_a: HP:0002748 Rickets (parent)",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to hypophosphatemic rickets. \"Electrolyte wasting, rickets, and growth failure\" is one DisMech step with three parts; a quote names it if it names any part: urinary wasting or loss of electrolytes or minerals (phosphate, potassium, bicarbonate, calcium, sodium, water), rickets, or growth failure (poor growth, growth retardation). Here the first end must be named by electrolyte or mineral wasting (phosphate, calcium, bicarbonate), not by rickets. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypophosphatemic rickets itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43016260",
+     "27102039",
+     "42964745",
+     "43000822",
+     "42138629",
+     "43069799"
+    ]
+   },
+   "seed_pmids": [
+    "35513889",
+    "31672123",
+    "43016260",
+    "27102039",
+    "42964745",
+    "43000822",
+    "42138629",
+    "43069799"
+   ],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_hypophosphatemicRickets",
+    "text": "electrolyte wasting, rickets, and growth failure raises hypophosphatemic rickets",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_hypophosphatemicRickets)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__hyperchloremicMetabolicAcidosis",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Hyperchloremic metabolic acidosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0004918",
+   "placed_by": "is_a: HP:0001942 Metabolic acidosis (parent)",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to hyperchloremic metabolic acidosis (or: Non-gap acidosis). \"Electrolyte wasting, rickets, and growth failure\" is one DisMech step with three parts; a quote names it if it names any part: urinary wasting or loss of electrolytes or minerals (phosphate, potassium, bicarbonate, calcium, sodium, water), rickets, or growth failure (poor growth, growth retardation). Here the first end must be named by electrolyte or mineral wasting (phosphate, calcium, bicarbonate), not by rickets. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hyperchloremic metabolic acidosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41918597",
+     "41835731",
+     "42647288",
+     "41510005",
+     "42974523",
+     "37434360"
+    ]
+   },
+   "seed_pmids": [
+    "41918597",
+    "41835731",
+    "42647288",
+    "41510005",
+    "42974523",
+    "37434360"
+   ],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_hyperchloremicMetabolicAcidosis",
+    "text": "electrolyte wasting, rickets, and growth failure raises hyperchloremic metabolic acidosis",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_hyperchloremicMetabolicAcidosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cornealCystineCrystalDeposition__reducedVisualAcuity",
+   "agent": "Corneal cystine crystal deposition",
+   "effect": "raises",
+   "target": "Reduced visual acuity",
+   "checklist": "symptoms",
+   "item_id": "HP:0007663",
+   "placed_by": "is_a: HP:0000505 Visual impairment (parent)",
+   "meaning": "In cystinosis, corneal cystine crystal deposition leads to reduced visual acuity (or: Decreased central vision, Decreased visual acuity, Poor visual acuity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name reduced visual acuity itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31324063",
+     "40369127",
+     "17032466"
+    ]
+   },
+   "seed_pmids": [
+    "12110740",
+    "31324063",
+    "40369127",
+    "17032466"
+   ],
+   "lean": {
+    "name": "st_cornealCystineCrystalDeposition_reducedVisualAcuity",
+    "text": "corneal cystine crystal deposition raises reduced visual acuity",
+    "claim": ".effect s_cornealCystineCrystalDeposition .pos (.phenotype p_reducedVisualAcuity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__medullaryNephrocalcinosis",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Medullary nephrocalcinosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0012408",
+   "placed_by": "is_a: HP:0000121 Nephrocalcinosis (parent)",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to medullary nephrocalcinosis. \"Electrolyte wasting, rickets, and growth failure\" is one DisMech step with three parts; a quote names it if it names any part: urinary wasting or loss of electrolytes or minerals (phosphate, potassium, bicarbonate, calcium, sodium, water), rickets, or growth failure (poor growth, growth retardation). Here the first end must be named by electrolyte or mineral wasting (phosphate, calcium, bicarbonate), not by rickets. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name medullary nephrocalcinosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "27102039",
+     "22903658",
+     "42074253",
+     "41488815"
+    ]
+   },
+   "seed_pmids": [
+    "31672123",
+    "27102039",
+    "22903658",
+    "42074253",
+    "41488815"
+   ],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_medullaryNephrocalcinosis",
+    "text": "electrolyte wasting, rickets, and growth failure raises medullary nephrocalcinosis",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_medullaryNephrocalcinosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__medullaryNephrocalcinosis",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Medullary nephrocalcinosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0012408",
+   "placed_by": "anatomy: UBERON:0008987 renal parenchyma",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to medullary nephrocalcinosis. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name medullary nephrocalcinosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "27102039",
+     "41488815",
+     "22903658",
+     "42074253"
+    ]
+   },
+   "seed_pmids": [
+    "31672123",
+    "27102039",
+    "41488815",
+    "22903658",
+    "42074253"
+   ],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_medullaryNephrocalcinosis",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises medullary nephrocalcinosis",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_medullaryNephrocalcinosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveKidneyFailure__medullaryNephrocalcinosis",
+   "agent": "Progressive kidney failure",
+   "effect": "raises",
+   "target": "Medullary nephrocalcinosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0012408",
+   "placed_by": "anatomy: UBERON:0008987 renal parenchyma",
+   "meaning": "In cystinosis, progressive kidney failure leads to medullary nephrocalcinosis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name medullary nephrocalcinosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "27102039",
+     "41488815",
+     "22903658",
+     "42074253"
+    ]
+   },
+   "seed_pmids": [
+    "31672123",
+    "27102039",
+    "41488815",
+    "22903658",
+    "42074253"
+   ],
+   "lean": {
+    "name": "st_progressiveKidneyFailure_medullaryNephrocalcinosis",
+    "text": "progressive kidney failure raises medullary nephrocalcinosis",
+    "claim": ".effect s_progressiveKidneyFailure .pos (.phenotype p_medullaryNephrocalcinosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__oralMotorHypotonia",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Oral motor hypotonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0030190",
+   "placed_by": "is_a: HP:0001252 Hypotonia (parent)",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to oral motor hypotonia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name oral motor hypotonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "2381441"
+   ],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_oralMotorHypotonia",
+    "text": "extrarenal tissue cystine accumulation raises oral motor hypotonia",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_oralMotorHypotonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__cystineNephrolithiasis",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Cystine nephrolithiasis",
+   "checklist": "symptoms",
+   "item_id": "HP:6001031",
+   "placed_by": "is_a: HP:0000787 Kidney stone (parent)",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to cystine nephrolithiasis. \"Electrolyte wasting, rickets, and growth failure\" is one DisMech step with three parts; a quote names it if it names any part: urinary wasting or loss of electrolytes or minerals (phosphate, potassium, bicarbonate, calcium, sodium, water), rickets, or growth failure (poor growth, growth retardation). Here the first end must be named by electrolyte or mineral wasting (phosphate, calcium, bicarbonate), not by rickets. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cystine nephrolithiasis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "32727395"
+   ],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_cystineNephrolithiasis",
+    "text": "electrolyte wasting, rickets, and growth failure raises cystine nephrolithiasis",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_cystineNephrolithiasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__cystineNephrolithiasis",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Cystine nephrolithiasis",
+   "checklist": "symptoms",
+   "item_id": "HP:6001031",
+   "placed_by": "anatomy: UBERON:0002113 kidney",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to cystine nephrolithiasis. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cystine nephrolithiasis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "32727395"
+   ],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_cystineNephrolithiasis",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises cystine nephrolithiasis",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_cystineNephrolithiasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveKidneyFailure__cystineNephrolithiasis",
+   "agent": "Progressive kidney failure",
+   "effect": "raises",
+   "target": "Cystine nephrolithiasis",
+   "checklist": "symptoms",
+   "item_id": "HP:6001031",
+   "placed_by": "anatomy: UBERON:0002113 kidney",
+   "meaning": "In cystinosis, progressive kidney failure leads to cystine nephrolithiasis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cystine nephrolithiasis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "32727395"
+   ],
+   "lean": {
+    "name": "st_progressiveKidneyFailure_cystineNephrolithiasis",
+    "text": "progressive kidney failure raises cystine nephrolithiasis",
+    "claim": ".effect s_progressiveKidneyFailure .pos (.phenotype p_cystineNephrolithiasis)"
+   },
+   "need": 1
+  }
+ ]
+}

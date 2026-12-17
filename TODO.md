@@ -65,12 +65,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   e.g. tangle burden and sleep-wake neurons, parietal tangles and apraxia. Each joins 1 symptom (6 -> up to 10 of 43). Also 1 paper short after G3.21a-d-b (PR 251): synaptic dysfunction ->
   dementia, interneuron dysfunction -> generalized-onset seizure, autophagy-lysosomal dysfunction -> senile plaques (1
   each way), brain N-glycan hyperglycosylation -> cognitive impairment (would cover step 29).
-- **G3.15ad-a Place the skeleton symptoms with no link left: malaria, Fabry, cystinosis** (small; from G3.15ad,
-  PR 255). Malaria: thrombocytopenia, headache, myalgia. Fabry: decreased alpha-galactosidase A activity (a lab value,
-  perhaps a gene-level link, not a step's). Cystinosis: raised circulating alkaline phosphatase. No import places
-  them, so add `symptom_placement.HAND` rows, run `symptom_placement.py links <slug>`, and search only the ids whose
-  `placed_by` starts "hand" (commands: `docs/g3-joins.md`, "G3.15ad"). Achondroplasia's 2 (knee and hip
-  hypermobility) stay unplaced: no step explains joint laxity (G3.15n).
+- **G3.15ad-a-fabry Fabry: a gene-level link for reduced alpha-galactosidase A activity** (small; from G3.15ad-a).
+  Fabry's one skeleton symptom with no link in (HP:0034864, reduced alpha-galactosidase A enzymatic activity) is the
+  first skeleton step ("Alpha-galactosidase A deficiency") itself, driven by GLA (joined 1 of 1). No downstream step
+  produces it, so G3.15ad-a skipped it. The only sensible shape is a gene-level link GLA -> enzyme deficiency, but the
+  `symptom_placement.HAND` mechanism places under steps, not genes. Needs a gene-level placement route (or a `g3.py`
+  rule like G3.15ad-b's, counting a symptom that equals its own cause). +1 of 67 for Fabry if done.
 - **G3.15ad-b Cystic fibrosis: three checklist symptoms that are skeleton steps** (decide, tiny; from G3.15ad).
   Bronchiectasis, exocrine pancreatic insufficiency and malabsorption are DisMech steps and named skeleton symptoms,
   with no link into the symptom. A placed link from the step leading into them would repeat a step link. Option:
