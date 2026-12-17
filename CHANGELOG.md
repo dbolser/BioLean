@@ -8,7 +8,8 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   Europe PMC's search returns mostly different papers from PubMed's, so a rerun that replaces the PubMed reads loses
   sound evidence it never re-read (here symptoms would fall to 3 of 43). Use `--keep-earlier --search-anyway` so the
   new reads add to the old. Two Opus-sound quotes that would have joined dementia and covered step 29 were rejected
-  on review: one is the hypothesis its paper refutes (7566338), one only cites another paper (42680959).
+  on review: one is a background hypothesis its paper tests and finds stronger correlates than (7566338), one only
+  cites another paper (42680959). A refuting quote from temporal lobe epilepsy (42329679) was rejected too.
   `docs/g3-joins.md`, "G3.21a-d-b".
 
 ## 2026-12-17 (C15: Attack2 one module at a time)

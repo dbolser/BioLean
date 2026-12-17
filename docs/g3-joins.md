@@ -6978,11 +6978,13 @@ quotes stay and the Europe PMC papers add to them (160 quotes), then the Opus re
 
 None of the three links the board watched crossed the bar. Opus marked two quotes sound that would have lifted two
 links to 2 papers; the Gemini Carbon review read them against their papers, and both are rejected in
-`symptoms-rejected.tsv`:
+`symptoms-rejected.tsv`, with a third the Sol review caught:
 
 - **7566338** (dementia): "It has been suggested that the physical basis for dementia is structural or functional
-  loss of synapses" is the hypothesis the paper sets out to test, and its own result is that "synaptic markers may not
-  be the best structural correlate of dementia".
+  loss of synapses" is the background hypothesis the paper sets out to test; the study found stronger correlates
+  ("synaptic markers may not be the best structural correlate of dementia"), so the sentence is not its finding.
+- **42329679** (refuting cortical neuron loss -> cerebral cortical atrophy; Sol review): it is about temporal lobe
+  epilepsy, where atrophy may arise without neuron loss; that does not refute that neuron loss causes atrophy.
 - **42680959** (cognitive impairment): the Alzheimer's hyperglycosylation clause only cites Hawkinson 2026
   (42265388, already the link's one paper), and "result in cognitive dysfunction" cites papers on congenital
   *hypo*glycosylation; the quote names neither brain nor N-glycan.
@@ -6994,13 +6996,14 @@ from PubMed's, so their cached check missed (C17). This recheck of all 160 quote
 folder, so `symptoms-opus-combined` is rebuilt from it and G3.21a-d-c's `symptoms-opus-neuropsych`.
 
     D=data/evidence/alzheimers/symptoms
-    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --keep-earlier --search-anyway \
+    IDS=$(jq -r '[.links[].link]|join(",")' data/evidence/alzheimers/symptoms-opus/summary.json)  # the 29 links
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --keep-earlier --search-anyway --ids $IDS \
         --links data/evidence/alzheimers_symptom_links.json --out $D \
         --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean --searcher-model opus --extractor-model opus \
         --checker-model haiku --rejected data/evidence/alzheimers/symptoms-rejected.tsv --max-papers 12 \
         --link-workers 2 --workers 2
-    cp $D/marks.tsv data/evidence/alzheimers/symptoms-all-quotes.tsv
+    # symptoms-all-quotes.tsv: the 29 links' rows of $D/marks.tsv (the run was made before G3.21a-d-c's 32 links)
     uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_symptom_links.json \
-        --ids <the 29 links of G3.21a-d> --quotes data/evidence/alzheimers/symptoms-all-quotes.tsv \
+        --ids $IDS --quotes data/evidence/alzheimers/symptoms-all-quotes.tsv \
         --out data/evidence/alzheimers/symptoms-opus --checker-model opus --workers 3
     # then the combined folder, review and skeleton_chains.py exactly as in G3.21a-d-c

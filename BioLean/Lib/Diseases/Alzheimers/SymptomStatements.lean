@@ -95,13 +95,7 @@ def st_neurofibrillaryTangleFormation_confusion : Statement where
 
 -- st_corticalStructuralConnectivityDegeneration_cerebralCorticalAtrophy: no sound quote, no statement.
 
-def st_corticalAndEntorhinalNeuronalLoss_cerebralCorticalAtrophy : Statement where
-  id := "st_corticalAndEntorhinalNeuronalLoss_cerebralCorticalAtrophy"
-  text := "cortical and entorhinal neuronal loss raises cerebral cortical atrophy"
-  claim := .effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_cerebralCorticalAtrophy)
-  evidence := [
-    { pmid := 42329679, year := 2026, kind := .review, polarity := .refutes, note := "Cytologically, previous studies suggest that cortical atrophy may arise from microstructural reorganization, rather than neuronal loss." }
-  ]
+-- st_corticalAndEntorhinalNeuronalLoss_cerebralCorticalAtrophy: no sound quote, no statement.
 
 -- st_brainNGlycanHyperglycosylation_cerebralCorticalAtrophy: no sound quote, no statement.
 
