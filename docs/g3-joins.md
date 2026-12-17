@@ -6583,3 +6583,79 @@ Rerun (cached, so free except new NCBI fetches), then the Opus recheck and revie
         --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.21a-d: Alzheimer's disease, placed symptoms searched (PubMed fallback)
+
+**Alzheimer's symptoms 1 to 5 of 43 (2.3 to 11.6 percent), which is still its lowest share.** Four of the 43
+checklist symptoms DisMech does not name now join: cerebral amyloid angiopathy, cognitive impairment, deposits
+immunoreactive to beta-amyloid protein, and senile plaques. Genes stay 7 of 51, treatments 7 of 7, steps 15 of 31,
+so symptoms remain the floor (11.6 percent). The highest-yield batch, as the hour allowed; 28 checklist symptoms
+have no link at all and the rest were not reached.
+
+**Placing the unjoined symptoms (`symptom_placement.py`, as G3.15c did for Fabry).** Of the 43 checklist symptoms, 6
+are in the skeleton; the import places 8 of the other 37 (is_a 4, anatomy 4), and a person (`symptom_placement.HAND`)
+placed 7 more where neither import does — the pathology the skeleton's clearance and spread steps produce (senile
+plaques, beta-amyloid deposits, cerebral amyloid angiopathy, neurofibrillary tangles) and signs of synaptic and
+network failure (dementia, myoclonus, FDG parietal hypometabolism). 29 links for 15 symptoms, one link per placing
+step; the import only says where to look, so each link is its own claim and needs its own quote naming the symptom
+(D5).
+
+**Search (2026-12-17), Europe PMC forced down (`BIOLEAN_EPMC_DOWN=1`), so every search and fetch went through the
+NCBI PubMed fallback (G3.19); the yield is a floor.** Opus 5.5 queries and extraction, Haiku 5.5 checker, 12 papers a
+link beyond seeds, `"need": 2` (large disease), then an Opus recheck of every quote (`check --checker-model opus` on
+all 104 quotes), then `review --recheck`. Search $11.24, Opus recheck $2.96.
+
+| | quotes | links with a sound supporting quote | links at the 2-paper bar |
+|---|---|---|---|
+| Haiku | 15 of 104 sound | — | — |
+| Opus recheck of all 104 | 29 sound | 11 of 29 | 7 of 29 |
+
+- **Joined (4 symptoms, 7 links at the bar):**
+  - **Cerebral amyloid angiopathy** (HP:0011970) ← Glymphatic Clearance Failure, 5 distinct supporting papers
+    (e.g. "Failure of perivascular drainage of Aβ and increased Aβ deposition in arterial walls ... namely cerebral
+    amyloid angiopathy", 34456336). No refuting quote.
+  - **Cognitive impairment** (HP:0100543, placed by is_a: it is the parent of memory impairment, the skeleton's
+    symptom) ← Synaptic Dysfunction (4 papers), Interneuron Dysfunction and Network Hypersynchrony (5), and autophagy
+    of mitochondrion / Mitochondrial Quality-Control Failure (2, a `lowers` link: impaired mitophagy → cognitive
+    deficits). Basal Forebrain Cholinergic Neuron Degeneration (1 support, 1 refute) and Brain N-Glycan
+    Hyperglycosylation (1) are stated but short of the bar.
+  - **Deposits immunoreactive to beta-amyloid protein** (HP:0003791) ← Glymphatic Clearance Failure, 2 papers
+    (34229722, 38501315).
+  - **Senile plaques** (HP:0100256) ← Glymphatic Clearance Failure, 2 supporting papers (23434588, 33432186) and
+    **1 refuting** (33008458, AQP4 deletion did not raise plaque load), so the link is contested. Both supporting
+    quotes name "amyloid plaque" / "plaque", which is senile plaques by HPO's definition (extracellular amyloid-β
+    deposits), as Fabry's "progressive renal dysfunction" counted for renal insufficiency (G3.15q). The
+    Autophagy-Lysosomal Dysfunction link to the same symptom names "senile plaques" word for word (39259382) but
+    holds only 1 paper, so does not reach the bar alone.
+- **Stated, short of the bar (3 links, 1 paper each):** Synaptic Dysfunction → dementia; Interneuron Dysfunction →
+  generalized-onset seizure; Autophagy-Lysosomal Dysfunction → senile plaques.
+- **No sound quote (18 links):** cerebral/temporal cortical atrophy (anatomy-placed under the cortical steps), the
+  cerebral-cortex-spongiform-changes links (a prion hallmark, from a familial-AD OMIM subtype), Babinski sign,
+  abnormal speech pattern / anomic aphasia (placed under tangle formation), neurofibrillary tangles (tau transmission),
+  myoclonus, and FDG parietal hypometabolism. Papers report these as findings and rarely say the step causes them.
+- **Cautions.** No person has checked the marks. Many kept quotes are reviews, some hedged ("likely contributes",
+  "potential mechanisms"). PubMed's relevance order is not Europe PMC's most-cited order, so a rerun once Europe PMC
+  is back may read other papers (delete the `source: pubmed` cache records). Cognitive impairment is the parent of the
+  already-joined memory loss; both are separate checklist terms.
+
+Rerun (cached, so free except new NCBI fetches):
+
+    uv run python scripts/diseases/symptom_placement.py links alzheimers   # then read every meaning
+    mkdir -p data/evidence/alzheimers/symptoms
+    printf 'link\tpmid\treason\tby\n' > data/evidence/alzheimers/symptoms-rejected.tsv
+    BIOLEAN_EPMC_DOWN=1 uv run python scripts/evidence/link_evidence.py run \
+        --links data/evidence/alzheimers_symptom_links.json --out data/evidence/alzheimers/symptoms \
+        --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected data/evidence/alzheimers/symptoms-rejected.tsv --max-papers 12 \
+        --link-workers 2 --workers 2
+    cp data/evidence/alzheimers/symptoms/marks.tsv data/evidence/alzheimers/symptoms-all-quotes.tsv
+    BIOLEAN_EPMC_DOWN=1 uv run python scripts/evidence/link_evidence.py check \
+        --links data/evidence/alzheimers_symptom_links.json --quotes data/evidence/alzheimers/symptoms-all-quotes.tsv \
+        --out data/evidence/alzheimers/symptoms-opus --checker-model opus --workers 3
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_symptom_links.json \
+        --out data/evidence/alzheimers/symptoms --recheck data/evidence/alzheimers/symptoms-opus \
+        --rejected data/evidence/alzheimers/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/alzheimers_links.json \
+        BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean \
+        data/evidence/alzheimers_symptom_links.json BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean

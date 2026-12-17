@@ -73,6 +73,26 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0008346": [("Hemoglobin Polymerization", "HbS polymer is what makes the red cell sickle")],
         "HP:0034280": [("Abnormality of the Spleen", "hyposplenism leaves target cells in the blood")],
     },
+    # G3.21a-d: Alzheimer's checklist terms neither import places; the highest-yield batch (pathology the skeleton's
+    # clearance and spread steps produce, and the clinical signs of neuron and synapse loss).
+    "alzheimers": {
+        "HP:0000726": [("Cortical and Entorhinal Neuronal Loss", "neuron loss in cortex and hippocampus underlies "
+                                                                 "dementia"),
+                       ("Synaptic Dysfunction", "synapse loss is the best correlate of cognitive decline to dementia")],
+        "HP:0100256": [("Glymphatic Clearance Failure", "failed perivascular clearance lets amyloid-beta deposit as "
+                                                        "plaques"),
+                       ("Autophagy-Lysosomal Dysfunction", "failed lysosomal degradation of APP/amyloid-beta seeds "
+                                                           "plaques")],
+        "HP:0003791": [("Glymphatic Clearance Failure", "failed perivascular clearance lets amyloid-beta deposit")],
+        "HP:0011970": [("Glymphatic Clearance Failure", "failed perivascular drainage deposits amyloid-beta in vessel "
+                                                        "walls")],
+        "HP:0002185": [("Intercellular Tau Transmission via Extracellular Vesicles", "spread of tau seeds templates "
+                                                                                     "tangles in connected neurons")],
+        "HP:0001336": [("Interneuron Dysfunction and Network Hypersynchrony", "cortical hyperexcitability gives "
+                                                                              "myoclonus")],
+        "HP:0012662": [("Synaptic Dysfunction", "FDG uptake reports synaptic activity, so synaptic failure lowers "
+                                                "parietal glucose metabolism")],
+    },
 }
 # Seeds a person chose: for a placed link that no earlier quoted paper names by the symptom's label, the papers quoted
 # for the skeleton link whose mechanism it shares (G3.12m), which also stand in for `imported_pmids`; or papers found
