@@ -101,7 +101,13 @@ def st_neurofibrillaryTangleFormation_confusion : Statement where
 
 -- st_neurofibrillaryTangleFormation_abnormalSpeechPattern: no sound quote, no statement.
 
--- st_intercellularTauTransmissionViaExtracellularVesicles_neurofibrillaryTangles: no sound quote, no statement.
+def st_intercellularTauTransmissionViaExtracellularVesicles_neurofibrillaryTangles : Statement where
+  id := "st_intercellularTauTransmissionViaExtracellularVesicles_neurofibrillaryTangles"
+  text := "intercellular tau transmission via extracellular vesicles raises neurofibrillary tangles"
+  claim := .effect s_intercellularTauTransmissionViaExtracellularVesicles .pos (.phenotype p_neurofibrillaryTangles)
+  evidence := [
+    { pmid := 43101637, year := 2026, kind := .review, polarity := .supports, note := "Crucially, this cellular network highlights the “seeding” propagation of pathological tau species, including monomers, oligomers, and fibrils, between neurons and glia through exosomes, extracellular vesicles, and tunneling nanotubes. Recipient neurons internalize these tau seeds through LRP1 and heparan sulfate proteoglycans (HSPGs), subsequently stimulating intracellular GSK3β and p38 MAPK pathways. This cascade accelerates tau hyperphosphorylation and Caspase-3 activation, culminating in the assembly of paired helical filaments (PHFs) and neurofibrillary tangles (NFTs)." }
+  ]
 
 def st_neurofibrillaryTangleFormation_apraxia : Statement where
   id := "st_neurofibrillaryTangleFormation_apraxia"
@@ -174,10 +180,12 @@ def st_glymphaticClearanceFailure_cerebralAmyloidAngiopathy : Statement where
   claim := .effect s_glymphaticClearanceFailure .pos (.phenotype p_cerebralAmyloidAngiopathy)
   evidence := [
     { pmid := 22482447, year := 2012, kind := .review, polarity := .supports, note := "CAA would be promoted by overproduction of Aβ40 (a major molecular species of cerebrovascular Aβ), a decrease of Aβ degradation, or reduction of Aβ clearance due to impairment of perivascular drainage pathway." },
+    { pmid := 31375134, year := 2019, kind := .review, polarity := .supports, note := "The evidence from animal models suggest capillary CAA is derived from neuronal Aβ, which leads to impaired perivascular clearance, peri-capillary Aβ deposits and ultimately CAA [53]." },
     { pmid := 31810839, year := 2020, kind := .mechanistic, polarity := .supports, note := "It has been proposed that the accumulation of Aβ in the walls of cerebral vessels as observed in patients with CAA is due to impaired paravascular drainage of solutes, including Aβ (Arbel-Ornath et al., 2013; Wojtas et al., 2017)." },
     { pmid := 31827267, year := 2020, kind := .review, polarity := .supports, note := "A plausible explanation for ARIA, first proposed on the basis of postmortem studies of people who received the original active immunotherapy AN1792 (refs205), is that solubilization of Aβ overwhelms the capacity for Aβ clearance via the perivascular CSF bulk flow pathways, leading to amyloid deposition in the arterial wall and accelerated development of CAA (Fig. 3)." },
     { pmid := 34456336, year := 2021, kind := .review, polarity := .supports, note := "Failure of perivascular drainage of Aβ and increased Aβ deposition in arterial walls has two detrimental downstream effects: (a) microbleeds due to rupture of Aβ-laden arteries, namely cerebral amyloid angiopathy that has high comorbidity with AD, and (b) AD itself where the failure of elimination of ISF, Aβ, and other soluble metabolites from the brain alters homeostasis and the neuronal micro-environment, and is associated with synaptic decline and cognitive-functional impairment." },
-    { pmid := 41087750, year := 2025, kind := .observational, polarity := .supports, note := "CAA, especially, is a common small-vessel disease and leading cause of hemorrhagic stroke and dementia in older individuals, which is characterized by the accumulation of amyloid-β in the vessel wall, possibly because of impaired CSF-mediated amyloid-β clearance15,18." }
+    { pmid := 41087750, year := 2025, kind := .observational, polarity := .supports, note := "CAA, especially, is a common small-vessel disease and leading cause of hemorrhagic stroke and dementia in older individuals, which is characterized by the accumulation of amyloid-β in the vessel wall, possibly because of impaired CSF-mediated amyloid-β clearance15,18." },
+    { pmid := 43084985, year := 2026, kind := .review, polarity := .supports, note := "Both animal models of CAA and patients with CAA show decreases in vascular reactivity to visual and CO2 stimuli.88, 89, 90, 91, 92, 93 Such impairments, whether dependent on stimulus-evoked NVC or CO2 responsiveness, indicate cerebrovascular dysfunction and may further promote amyloid-β (Aβ) deposition (discussed below). This occurs through impaired glymphatic and perivascular clearance pathways, leading to a feed-forward cycle of worsening vascular amyloid accumulation." }
   ]
 
 -- st_neurofibrillaryTangleFormation_abnormalSocialBehavior: no sound quote, no statement.
@@ -197,7 +205,7 @@ def st_glymphaticClearanceFailure_senilePlaques : Statement where
   evidence := [
     { pmid := 23434588, year := 2013, kind := .mechanistic, polarity := .supports, note := "Because soluble amyloid β clearance depends on glymphatic pathway function, we proposed that failure of this clearance system contributes to amyloid plaque deposition and Alzheimer's disease progression." },
     { pmid := 33008458, year := 2020, kind := .mechanistic, polarity := .refutes, note := "AQP4 deletion in APP/PS1 mice significantly exaggerated glymphatic clearance dysfunction, and intraneuronal accumulation of Aβ and apoE, although it did not lead to Aβ plaque deposition." },
-    { pmid := 33432186, year := 2021, kind := .mechanistic, polarity := .supports, note := "Defective glymphatic system, therefore, has been implicated in plaque formation and tau deposition [8, 10, 27]." }
+    { pmid := 42683218, year := 2026, kind := .review, polarity := .supports, note := "As a result, failure of glymphatic clearance promotes retention of soluble Aβ within the interstitial compartment as plaques, and in the perivascular glia limitans as double barreling and dysphoric angiopathy-type of accumulations, whereas impaired IPAD favors deposition of Aβ within vascular basement membranes as CAA (Figure 1) (Tarasoff-Conway et al., 2015)." }
   ]
 
 def st_autophagyLysosomalDysfunction_senilePlaques : Statement where
@@ -205,7 +213,8 @@ def st_autophagyLysosomalDysfunction_senilePlaques : Statement where
   text := "autophagy-lysosomal dysfunction raises senile plaques"
   claim := .effect s_autophagyLysosomalDysfunction .pos (.phenotype p_senilePlaques)
   evidence := [
-    { pmid := 39259382, year := 2024, kind := .review, polarity := .supports, note := "In AD, an imbalance between heightened autophagy induction and diminished lysosomal function in highly vulnerable pyramidal neuron populations yields an intracellular lysosomal build-up of undegraded substrates, including APP-βCTF, an inhibitor of lysosomal acidification, and membrane-damaging Aβ peptide. In the most compromised of these neurons, β-amyloid accumulates intraneuronally in plaque-like aggregates that become extracellular senile plaques when these neurons die, reflecting an 'inside-out' origin of amyloid plaques seen in human AD brain and in mouse models of AD pathology." }
+    { pmid := 39259382, year := 2024, kind := .review, polarity := .supports, note := "In AD, an imbalance between heightened autophagy induction and diminished lysosomal function in highly vulnerable pyramidal neuron populations yields an intracellular lysosomal build-up of undegraded substrates, including APP-βCTF, an inhibitor of lysosomal acidification, and membrane-damaging Aβ peptide. In the most compromised of these neurons, β-amyloid accumulates intraneuronally in plaque-like aggregates that become extracellular senile plaques when these neurons die, reflecting an 'inside-out' origin of amyloid plaques seen in human AD brain and in mouse models of AD pathology." },
+    { pmid := 42745943, year := 2026, kind := .review, polarity := .refutes, note := "Interestingly, autophagy deficits caused by excitatory neuron-specific deletion of Atg7 in the APP mouse forebrain led to reductions in extracellular amyloid secretion and plaque burden [86]." }
   ]
 
 def st_synapticDysfunction_cognitiveImpairment : Statement where
@@ -216,7 +225,10 @@ def st_synapticDysfunction_cognitiveImpairment : Statement where
     { pmid := 27018940, year := 2016, kind := .observational, polarity := .supports, note := "Cognitive deficits attributed to synaptic dysfunction occur in the absence of, or even before, neuronal loss in AD55" },
     { pmid := 28059794, year := 2017, kind := .review, polarity := .supports, note := "Increased production of reactive oxygen species (ROS) associated with age- and disease-dependent loss of mitochondrial function, altered metal homeostasis, and reduced antioxidant defense directly affect synaptic activity and neurotransmission in neurons leading to cognitive dysfunction." },
     { pmid := 30664773, year := 2019, kind := .review, polarity := .supports, note := "Indeed, abnormal astrocytic signaling can cause or contribute to synaptic and network imbalances, leading to cognitive impairment." },
-    { pmid := 40634107, year := 2025, kind := .mechanistic, polarity := .supports, note := "This delayed maturation of functional synapses likely contributes to the cognitive deficits observed in Pla2g4e−/− mice." }
+    { pmid := 40634107, year := 2025, kind := .mechanistic, polarity := .supports, note := "This delayed maturation of functional synapses likely contributes to the cognitive deficits observed in Pla2g4e−/− mice." },
+    { pmid := 41893050, year := 2026, kind := .review, polarity := .supports, note := "Although Aβ and tau pathology define AD, cognitive impairment is increasingly recognized to arise from synaptic and network dysfunction rather than neuronal loss alone." },
+    { pmid := 42061654, year := 2026, kind := .review, polarity := .supports, note := "These ApoE4-driven mechanisms impair presynaptic vesicle trafficking, destabilize postsynaptic receptor and scaffolding networks (including PSD-95, SynGAP, and Shank3), and accelerate complement- and microglia-mediated synaptic pruning. Collectively, these processes converge to destabilize neuronal circuits and drive early cognitive decline." },
+    { pmid := 43161682, year := 2026, kind := .review, polarity := .supports, note := "Alzheimer's disease (AD) is increasingly viewed as a synaptopathy, with early and progressive synaptic dysfunction driving cognitive decline." }
   ]
 
 -- st_corticalStructuralConnectivityDegeneration_cognitiveImpairment: no sound quote, no statement.
@@ -227,7 +239,8 @@ def st_mitochondrialQualityControlFailure_cognitiveImpairment : Statement where
   claim := .effect s_mitochondrialQualityControlFailure .neg (.phenotype p_cognitiveImpairment)
   evidence := [
     { pmid := 28190529, year := 2017, kind := .review, polarity := .supports, note := "Results in animal and cellular models of AD and in patients with sporadic late-onset AD suggest that impaired mitophagy contributes to synaptic dysfunction and cognitive deficits by triggering Aβ and Tau accumulation through increases in oxidative damage and cellular energy deficits; these, in turn, impair mitophagy." },
-    { pmid := 36614219, year := 2023, kind := .review, polarity := .supports, note := "Together with the downregulation of mitophagy, these alterations lead to the accumulation of dysfunctional mitochondria, that are unable to supply the energy neuronal demands, produce excessive ROS and Ca2+ levels, induce synaptic dysfunction and promotes Aβ and tau accumulation. These alterations will in turn contribute to AD progression and cognitive decline [2]." }
+    { pmid := 36614219, year := 2023, kind := .review, polarity := .supports, note := "Together with the downregulation of mitophagy, these alterations lead to the accumulation of dysfunctional mitochondria, that are unable to supply the energy neuronal demands, produce excessive ROS and Ca2+ levels, induce synaptic dysfunction and promotes Aβ and tau accumulation. These alterations will in turn contribute to AD progression and cognitive decline [2]." },
+    { pmid := 42418295, year := 2026, kind := .review, polarity := .supports, note := "Pathological Tau inhibits the PINK1/Parkin pathway, reducing the clearance of damaged mitochondria and leading to elevated mitochondrial ROS levels, which further promotes neuronal apoptosis and cognitive decline (Song et al. 2021; Mary et al. 2023)." }
   ]
 
 def st_basalForebrainCholinergicNeuronDegeneration_cognitiveImpairment : Statement where
@@ -250,7 +263,9 @@ def st_interneuronDysfunctionAndNetworkHypersynchrony_cognitiveImpairment : Stat
     { pmid := 22541439, year := 2012, kind := .mechanistic, polarity := .supports, note := "These results are consistent with other data indicating that aberrant network activity contributes to cognitive deficits in hAPP mice (Palop et al., 2007; Roberson et al., 2011; Roberson et al., 2007)." },
     { pmid := 27829687, year := 2016, kind := .review, polarity := .supports, note := "Although the precise causes and pathophysiological consequences of these network alterations remain to be defined, interneuron dysfunction and network abnormalities have emerged as potential mechanisms of cognitive dysfunction in AD and related disorders." },
     { pmid := 38791587, year := 2024, kind := .review, polarity := .supports, note := "This review focuses on the role of dysfunctional PV+ inhibitory interneurons in the generation of epileptic seizures and cognitive impairment and their potential as targets in the design of future therapeutic strategies to treat these disorders." },
-    { pmid := 38926897, year := 2024, kind := .review, polarity := .supports, note := "Verret et al. (2012) identified that both AD patients and hAPPJ20 transgenic mice show PV-IN and inhibitory synaptic dysfunctions, which result in aberrant gamma oscillatory activity and cognitive alterations [67]." }
+    { pmid := 38926897, year := 2024, kind := .review, polarity := .supports, note := "Verret et al. (2012) identified that both AD patients and hAPPJ20 transgenic mice show PV-IN and inhibitory synaptic dysfunctions, which result in aberrant gamma oscillatory activity and cognitive alterations [67]." },
+    { pmid := 42619312, year := 2026, kind := .review, polarity := .supports, note := "Disrupted PV interneuron activity has been causally linked to cognitive impairment in AD models, where Aβ accumulation further diminishes both cell numbers and functional activity of PV neurons, leading to aberrant synaptic signaling and dysfunctional network oscillations." },
+    { pmid := 42801635, year := 2026, kind := .mechanistic, polarity := .supports, note := "Beta-amyloid peptide (Aβ)-induced suppression of hippocampal GABAergic interneuron activity drives hyperexcitability, amyloid pathology, and cognitive impairment in Alzheimer's disease (AD), suggesting that enhancing hippocampal inhibition may be protective." }
   ]
 
 def st_brainNGlycanHyperglycosylation_cognitiveImpairment : Statement where

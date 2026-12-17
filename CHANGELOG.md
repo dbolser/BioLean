@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-17 (G3.21a-d-b: Alzheimer's symptoms rerun on Europe PMC)
+
+- **Alzheimer's symptoms stay where they were (5 of 43, 6 after G3.21a-d-c); the rerun on Europe PMC deepened the joined links but joined nothing new.**
+  Europe PMC's search returns mostly different papers from PubMed's, so a rerun that replaces the PubMed reads loses
+  sound evidence it never re-read (here symptoms would fall to 3 of 43). Use `--keep-earlier --search-anyway` so the
+  new reads add to the old. Two Opus-sound quotes that would have joined dementia and covered step 29 were rejected
+  on review: one is a background hypothesis its paper tests and finds stronger correlates than (7566338), one only
+  cites another paper (42680959). A refuting quote from temporal lobe epilepsy (42329679) was rejected too.
+  `docs/g3-joins.md`, "G3.21a-d-b".
+
 ## 2026-12-17 (C15: Attack2 one module at a time)
 
 - **`scripts/dev/lake.sh attack2` builds the opt-in `Attack2` target one module per lake call.** It builds the four

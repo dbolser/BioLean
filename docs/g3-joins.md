@@ -6343,6 +6343,58 @@ Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`, symptom link ids on
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
 
+## G3.21a-h: colorectal cancer, light the APC->WNT/RAS->EMT chain and rerun three symptoms on Europe PMC
+
+**Colorectal cancer lowest share 1.9 -> 5.6 percent: symptoms 1 -> 3 of 54, steps 2 -> 5 of 13.** G3.21a-e joined
+only hematochezia, off step 1 (Adenoma-Carcinoma Sequence), so the signed `APC -> WNT/RAS -> EMT` chain (steps 2, 4,
+6) counted nothing: no *checklist* symptom hung off EMT-Linked Invasive Dissemination, and weight loss, abdominal pain
+and fatigue fell short on the PubMed fallback (Europe PMC was down, G3.24). This slice reruns on Europe PMC (back up
+from this machine) and adds one symptom to light the EMT chain.
+
+**A checklist symptom off the EMT step.** EMT-linked invasive dissemination spreads the tumour to the regional lymph
+nodes, so **lymphadenopathy** (HP:0002716, *very frequent* in the checklist) is the clinical read-out of step 6. The
+DisMech skeleton lacks it, so it is defined by hand in `BioLean/Lib/Diseases/ColorectalCancer/SymptomEntities.lean`
+(a module the skeleton links file now imports, so the rendered `Statements.lean` can reference it) and the link
+`EMT-Linked Invasive Dissemination -> Lymphadenopathy` is added to `colorectal_cancer_links.json`. Its meaning accepts
+a quote that names a colorectal tumour and lymph node metastasis/involvement with a causal or spreading tie (the
+tumour, or its EMT/invasion/motility/lymphovascular invasion, metastasises/spreads/disseminates to, or drives
+metastasis of, the regional nodes), not a bare staging or prognostic correlation.
+
+| link | agent (step) | sound papers | counted? |
+|---|---|---|---|
+| EMT-Linked Invasive Dissemination -> lymphadenopathy | #6 | 4 | yes (checklist symptom; lights steps #2, #4, #6 via the APC->WNT/RAS->EMT chain) |
+| Adenoma-Carcinoma Sequence -> weight loss | #1 | 3 | yes (cachexia/wasting; lights nothing new, step #1 and #3 already lit) |
+| Adenoma-Carcinoma Sequence -> abdominal pain | #1 | 0 | no (every quote is a presenting-symptom list, not a stated cause) |
+| Adenoma-Carcinoma Sequence -> fatigue | #1 | 0 | no (same: listed among presenting symptoms, not attributed to the tumour) |
+
+**What counts.** Lymphadenopathy reaches the bar with 4 distinct papers (42421082, 42898045, 42997740, 43031697), so
+its chain `APC loss -> WNT/RAS cooperation -> EMT-linked invasive dissemination -> lymphadenopathy` (every link at the
+2-paper bar) runs and `g3.py` counts the symptom and steps #2 (APC Loss), #4 (WNT and RAS Pathway Cooperation) and #6
+(EMT-Linked Invasive Dissemination). Weight loss reaches the bar off step 1 (two CRC-cachexia papers, 42588607 a
+review and 42193331 a Colon-26 mouse model; a third, 42958135, is a paediatric-CRC presenting-symptom count). Abdominal
+pain and fatigue still find no sound quote: the literature lists them among presenting symptoms (side-by-side counts),
+never stating that the colorectal cancer causes them.
+
+**Cautions.** No person has checked the marks. The Europe PMC rerun used Opus queries, Opus extraction and the Haiku
+checker, then an Opus recheck of every quote (G3.5 route); the Haiku first pass was harsh (lymphadenopathy 1 sound, it
+lifted to 4; weight loss 2, lifted to 3). One weight-loss mark (42958135) is a presenting-symptom frequency list that
+the same checker rejected for abdominal pain, so weight loss rests on the two cachexia papers. Full texts fell back to
+PMC for the papers Europe PMC's full-text service 500'd on (G3.24). Cost: search ~$3.9, recheck (Opus) ~$6.5.
+
+Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`:
+
+    IDS=emtLinkedInvasiveDissemination__lymphadenopathy,adenomaCarcinomaSequence__weightLoss,adenomaCarcinomaSequence__abdominalPain,adenomaCarcinomaSequence__fatigue
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --links ${D}_links.json --ids "$IDS" --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --link-workers 2 --max-papers 24
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+
 ## G3.20: does the ChEMBL target route pick the step a person picked?
 
 **Step out before more hand joins (rule 4).** Each disease's treatments are joined to a step by a person reading the
@@ -7067,3 +7119,60 @@ Rerun (cached):
     uv run python scripts/diseases/skeleton_chains.py data/evidence/<slug>_links.json \
         BioLean/Lib/Diseases/<Module>/Statements.lean BioLean/Lib/Diseases/<Module>/Chains.lean \
         data/evidence/<slug>_symptom_links.json BioLean/Lib/Diseases/<Module>/SymptomStatements.lean
+## G3.21a-d-b: Alzheimer's symptom search rerun on Europe PMC
+
+**No change in coverage: symptoms stay 6 of 43 (14.0 percent, after G3.21a-d-c joined apathy), steps 16 of 31, and
+the lowest share stays genes (7 of 51, 13.7 percent).** Europe PMC answered again (search about 10 s; its full text still timed out mid-run, so the G3.24 fallback
+read PMC's copies), so the 29 symptom links of G3.21a-d were searched again with `run --refetch-pubmed`: Europe PMC's
+relevance and most-cited orders in place of PubMed's relevance order. Europe PMC deepened the links that had already
+joined but brought no new symptom to the bar.
+
+**Kept, not replaced.** Europe PMC's search returned a mostly different paper set from PubMed's. Taken alone it would
+have lowered symptoms to 3 of 43 (beta-amyloid deposits 2 to 0 papers, senile plaques 2 to 1), because PR 246's papers
+were not read again, not because anything refuted them. So the run used `--keep-earlier --search-anyway`: PR 246's
+quotes stay and the Europe PMC papers add to them (160 quotes), then the Opus recheck of every quote (`check` without
+`BIOLEAN_EPMC_DOWN`) and `review` as in G3.21a-d. 45 quotes count after the review (29 before).
+
+| link | papers with a sound supporting quote, PR 246 | now |
+|---|---|---|
+| Synaptic Dysfunction -> dementia | 1 | 1 (a second, 7566338, rejected: below) |
+| Interneuron Dysfunction -> generalized-onset seizure | 1 | 1 (its quote is about childhood absence epilepsy) |
+| Autophagy-Lysosomal Dysfunction -> senile plaques | 1 | 1, and 1 refuting (42745943: Atg7 deletion lowered plaque burden) |
+| Brain N-Glycan Hyperglycosylation -> cognitive impairment | 1 | 1 (a second, 42680959, rejected: below) |
+| Glymphatic Clearance Failure -> cerebral amyloid angiopathy | 5 | 7 |
+| Glymphatic Clearance Failure -> senile plaques | 2 | 2 (33432186 now unsound on Europe PMC's text; 42683218 new), 1 refuting |
+| Synaptic Dysfunction -> cognitive impairment | 4 | 7 |
+| Interneuron Dysfunction -> cognitive impairment | 5 | 7 |
+| Mitochondrial Quality-Control Failure -> cognitive impairment | 2 | 3 |
+
+None of the three links the board watched crossed the bar. Opus marked two quotes sound that would have lifted two
+links to 2 papers; the Gemini Carbon review read them against their papers, and both are rejected in
+`symptoms-rejected.tsv`, with a third the Sol review caught:
+
+- **7566338** (dementia): "It has been suggested that the physical basis for dementia is structural or functional
+  loss of synapses" is the background hypothesis the paper sets out to test; the study found stronger correlates
+  ("synaptic markers may not be the best structural correlate of dementia"), so the sentence is not its finding.
+- **42329679** (refuting cortical neuron loss -> cerebral cortical atrophy; Sol review): it is about temporal lobe
+  epilepsy, where atrophy may arise without neuron loss; that does not refute that neuron loss causes atrophy.
+- **42680959** (cognitive impairment): the Alzheimer's hyperglycosylation clause only cites Hawkinson 2026
+  (42265388, already the link's one paper), and "result in cognitive dysfunction" cites papers on congenital
+  *hypo*glycosylation; the quote names neither brain nor N-glycan.
+
+Lesson: Opus marks a hedged background sentence or a citation of another paper as sound; a lead reading the
+abstract around the quote catches it. **Cautions.** No person has checked the marks. Cost: search $11.0 (Opus);
+Opus recheck $4.60 in all, about $1.7 for the new quotes and $0.9 for 30 kept quotes whose Europe PMC text differed
+from PubMed's, so their cached check missed (C17). This recheck of all 160 quotes replaces PR 246's `symptoms-opus`
+folder, so `symptoms-opus-combined` is rebuilt from it and G3.21a-d-c's `symptoms-opus-neuropsych`.
+
+    D=data/evidence/alzheimers/symptoms
+    IDS=$(jq -r '[.links[].link]|join(",")' data/evidence/alzheimers/symptoms-opus/summary.json)  # the 29 links
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --keep-earlier --search-anyway --ids $IDS \
+        --links data/evidence/alzheimers_symptom_links.json --out $D \
+        --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected data/evidence/alzheimers/symptoms-rejected.tsv --max-papers 12 \
+        --link-workers 2 --workers 2
+    # symptoms-all-quotes.tsv: the 29 links' rows of $D/marks.tsv (the run was made before G3.21a-d-c's 32 links)
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_symptom_links.json \
+        --ids $IDS --quotes data/evidence/alzheimers/symptoms-all-quotes.tsv \
+        --out data/evidence/alzheimers/symptoms-opus --checker-model opus --workers 3
+    # then the combined folder, review and skeleton_chains.py exactly as in G3.21a-d-c
