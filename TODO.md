@@ -48,6 +48,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **C17 Cache link_evidence check for reviewed marks** — Opus child, started 2026-12-17 ~19:55 UTC.
+- **G3.15ad-a Place+search malaria/Fabry/cystinosis skeleton symptoms** — Opus child, started 2026-12-17 ~19:55 UTC.
+- **G3.21a-f Colorectal drug/step/gene rerun on Europe PMC** — Opus child, started 2026-12-17 ~19:05 UTC.
 
 ## Ready
 
