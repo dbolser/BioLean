@@ -46,10 +46,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.17b CAD open gene search** (coronary artery disease, 36 curated GO-placed genes; G3.17d/e stay in Ready): Opus 5.5,
+  branch `t3/cad-gene-search`, 2026-12-17.
 - **G3.12r-a CF** (cystic fibrosis only: CFTR and 11 treatments joined and searched): Opus 5.5, branch
   `t3/cystic-fibrosis-genes-treatments`, 2026-12-17. Malaria is another agent's.
 - **G3.15aa Rett syndrome: gene and treatment joins** (MECP2 by hand on step 2, trofinetide): Opus 5.5, branch
   `t3/rett-gene-treatment-joins`, 2026-12-17.
+- **G3.12r-a malaria** (ABO and 18 treatments as join links, search, quotes): Opus 5.5, branch
+  `t3/add-malaria-gene-treatments`, 2026-12-17. Cystic fibrosis is a separate agent's half.
 
 ## Ready
 
