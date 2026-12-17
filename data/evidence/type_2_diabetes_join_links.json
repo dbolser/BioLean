@@ -1275,6 +1275,66 @@
         "text": "WIPI1 lowers mitochondrial dysfunction",
         "claim": ".effect g_wipi1 .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)"
       }
+    },
+    {
+      "id": "G-SLC2A2",
+      "checklist": "genes",
+      "item_id": "HGNC:11006",
+      "item_label": "SLC2A2",
+      "dismech_step": "5",
+      "agent": "SLC2A2 (GLUT2, the beta-cell glucose transporter)",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "GLUT2 (SLC2A2) is the glucose transporter by which the pancreatic beta cell takes up and senses glucose, the first step of glucose-stimulated insulin secretion; loss of GLUT2 (Glut2-null mice, Fanconi-Bickel syndrome) blunts glucose sensing and lowers glucose-stimulated insulin secretion. Placed on step 5 by IEA GO (GO:0035774, positive regulation of insulin secretion in response to glucose) and by Reactome; curated GO misses it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein (SLC2A2 or GLUT2) and say that it (or its loss) changes glucose uptake/sensing by beta cells or glucose-stimulated insulin secretion. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_SLC2A2_insulinSecretion",
+        "text": "SLC2A2 raises insulin secretion by beta cells",
+        "claim": ".effect g_slc2a2 .pos (.process s_betaCellDysfunction)"
+      },
+      "seed_pmids": [
+        "9326933",
+        "11147814"
+      ]
+    },
+    {
+      "id": "G-HNF1B",
+      "checklist": "genes",
+      "item_id": "HGNC:11630",
+      "item_label": "HNF1B",
+      "dismech_step": "5",
+      "agent": "HNF1B (hepatocyte nuclear factor 1-beta, the MODY5 transcription factor)",
+      "effect": "raises",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "HNF1B is a transcription factor needed for pancreatic development and beta-cell function; heterozygous loss-of-function variants cause MODY5 (maturity-onset diabetes of the young, type 5) with impaired insulin secretion, and loss of Hnf1b in beta cells lowers glucose-stimulated insulin secretion. Placed on step 5 by IEA GO (part of GO:0030073, insulin secretion); curated GO misses it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein (HNF1B, HNF-1beta or TCF2) and say that it (or its loss) changes insulin secretion or beta-cell function. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_HNF1B_insulinSecretion",
+        "text": "HNF1B raises insulin secretion by beta cells",
+        "claim": ".effect g_hnf1b .pos (.process s_betaCellDysfunction)"
+      },
+      "seed_pmids": [
+        "9398836",
+        "19602556"
+      ]
+    },
+    {
+      "id": "G-GLP1R",
+      "checklist": "genes",
+      "item_id": "HGNC:4324",
+      "item_label": "GLP1R",
+      "dismech_step": "11",
+      "agent": "GLP1R (the glucagon-like peptide-1 receptor on beta cells)",
+      "effect": "lowers",
+      "target": "Incretin axis dysfunction: loss of the incretin (GLP-1) signal that potentiates glucose-stimulated insulin secretion (the step Incretin Axis Dysfunction)",
+      "meaning": "GLP1R is the receptor through which the incretin GLP-1 raises beta-cell cAMP and potentiates glucose-stimulated insulin secretion; it is the core of the incretin axis. GLP1R signalling raises incretin-potentiated insulin secretion, and loss or blockade of GLP1R (Glp1r-null mice, the antagonist exendin-9) lowers it. Because the step is the axis's dysfunction, the gene's normal product lowers that dysfunction, so the sign flips (as for the DPP-4 inhibitors on this step). Placed on step 11 by Reactome and GO-CAM; GO misses it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein (GLP1R or GLP-1 receptor) and say that GLP1R signalling raises (or its loss/blockade lowers) GLP-1- or incretin-potentiated insulin secretion. A quote that only reports a GLP-1 receptor agonist drug's clinical effect (HbA1c, body weight) is not the link.",
+      "lean": {
+        "name": "gene_GLP1R_incretinAxis",
+        "text": "GLP1R lowers incretin axis dysfunction",
+        "claim": ".effect g_glp1r .neg (.phenotype s_incretinAxisDysfunction)"
+      },
+      "seed_pmids": [
+        "8782827",
+        "17928588"
+      ]
     }
   ]
 }

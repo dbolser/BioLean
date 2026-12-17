@@ -80,5 +80,9 @@ def g_rfx6 : Entity .gene := ⟨"HGNC:21478", "RFX6"⟩
 def g_vps13c : Entity .gene := ⟨"HGNC:23594", "VPS13C"⟩
 def g_wfs1 : Entity .gene := ⟨"HGNC:12762", "WFS1"⟩
 def g_wipi1 : Entity .gene := ⟨"HGNC:25471", "WIPI1"⟩
+-- G3.17n: three genes curated GO misses but the other routes place (IEA GO, Reactome, GO-CAM).
+def g_slc2a2 : Entity .gene := ⟨"HGNC:11006", "SLC2A2"⟩
+def g_hnf1b : Entity .gene := ⟨"HGNC:11630", "HNF1B"⟩
+def g_glp1r : Entity .gene := ⟨"HGNC:4324", "GLP1R"⟩
 
 end BioLean.Diseases.Type2Diabetes

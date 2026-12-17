@@ -57,6 +57,10 @@ def chain_gene_SLC30A8_insulinSecretion_insulinSecretion_type2Diabetes :=
   viaProcess (lit gene_SLC30A8_insulinSecretion) (lit insulinSecretion_type2Diabetes)
 def chain_gene_TCF7L2_insulinSecretion_insulinSecretion_type2Diabetes :=
   viaProcess (lit gene_TCF7L2_insulinSecretion) (lit insulinSecretion_type2Diabetes)
+def chain_gene_SLC2A2_insulinSecretion_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_SLC2A2_insulinSecretion) (lit insulinSecretion_type2Diabetes)
+def chain_gene_HNF1B_insulinSecretion_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_HNF1B_insulinSecretion) (lit insulinSecretion_type2Diabetes)
 def chain_drug_glipizide_insulinSecretion_insulinSecretion_type2Diabetes :=
   viaProcess (lit drug_glipizide_insulinSecretion) (lit insulinSecretion_type2Diabetes)
 def chain_drug_glyburide_insulinSecretion_insulinSecretion_type2Diabetes :=
@@ -101,6 +105,8 @@ def chain_st_isletAmyloidPolypeptideOligomerProteotoxicity_betaCellDysfunction_i
   viaProcess (lit st_isletAmyloidPolypeptideOligomerProteotoxicity_betaCellDysfunction) (lit insulinSecretion_type2Diabetes)
 def chain_st_incretinAxisDysfunction_betaCellDysfunction_insulinSecretion_type2Diabetes :=
   viaProcess (lit st_incretinAxisDysfunction_betaCellDysfunction) (lit insulinSecretion_type2Diabetes)
+def chain_gene_GLP1R_incretinAxis_st_incretinAxisDysfunction_betaCellDysfunction_insulinSecretion_type2Diabetes :=
+  viaPhenotype (lit gene_GLP1R_incretinAxis) (viaProcess (lit st_incretinAxisDysfunction_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
 def chain_drug_sitagliptin_incretinAxis_st_incretinAxisDysfunction_betaCellDysfunction_insulinSecretion_type2Diabetes :=
   viaPhenotype (lit drug_sitagliptin_incretinAxis) (viaProcess (lit st_incretinAxisDysfunction_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
 def chain_drug_vildagliptin_incretinAxis_st_incretinAxisDysfunction_betaCellDysfunction_insulinSecretion_type2Diabetes :=
