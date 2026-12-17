@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+
 ## Ready
 
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
@@ -513,9 +514,11 @@ Days 1 to 3:
     that way, as a fourth group printed on its own line.
   - **G2.18f `import_cl.py --gaps`** (code, tiny; gain 0). Print the doc's group table (what each missing cell lacks,
     and whether CL defines it by marker, place, state or part) so each batch can report by group.
-  - **G2.18g Mouse sorting gates, sample first** (bulk; expected gain 8 of 75, likely less). Group F: Ly49 and CD94 NK
-    subsets, MHC-II monocyte splits, langerin and CD103 dendritic cells; CL cites only ImmGen's site. Rule 5: try 10
-    cells; stop if fewer than 2 gain all three quotes.
+  - **G2.18g Mouse sorting gates: sample done, stop (PR PRNUM).** 0 of 10 gained all three quotes, so by rule 5 the
+    other 59 group-F cells are not worth searching under today's rules. Opus turned down the lineage and marker quotes
+    because gate names hold both ("Ly49H(+)NK1.1(+) NK cells", "Ly6C+MHCII+ monocytes"): papers use the gate as a
+    label and never state it. Revisit only if Dan's name-entailed lineage call (G2.16f, Blocked on Dan) lands and is
+    widened to markers in the name.
   - **Not worth doing:** more search on group A's 66 pinned cells (G2.17e batch 8+: both rounds spent, expected 5 of
     100); group G's 81 name-only cells (expected 5 for 6 hours); Cell Taxonomy as a marker import (4 of 24 sampled
     cells had the marker in the cited abstract; licence is academic use only; a fifth of it is CellMarker's rows).
@@ -1176,6 +1179,14 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-17 pull request PRNUM (G2.18g mouse sorting gates sample, Opus 5.5): **cells share unchanged at 261 of 576;
+  0 of 10 group-F cells gained all three quotes, so the rest of group F (59 cells) is not worth doing.** New
+  `cell_quotes.py gates` writes the sample's is_a and CL marker statements (`cell_gate_links.json`); candidate
+  functions in the `# G2.18g sample` block. Haiku then Opus: 4 cells got two of three (Ly49H NK: marker and function;
+  epidermal Langerhans cell: marker and function; CD103-positive DC: lineage and function; langerin-positive dermal
+  DC: lineage and marker), 6 got one or none. Every miss is a lineage or marker that only the gate's name states.
+  Processes unchanged at 314. Cost about $2.40.
 
 - 2026-12-17 pull request 230 (G3.22, Opus 5.5): **the join bar counts each supporting paper once; no merged count
   moves.** A preprint and its article are one paper (`data/evidence/paper_versions.tsv`, from PubMed's `UpdateIn`

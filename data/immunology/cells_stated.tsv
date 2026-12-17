@@ -396,10 +396,10 @@ CL:0002437	mature CD8 single-positive thymocyte	2	2	0	0	0	0	0	0	0	16	0	0	0
 CL:0002438	NK1.1-positive natural killer cell, mouse	1	1	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002439	NKGA2-positive natural killer cell, mouse	1	1	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002440	Ly49D-positive natural killer cell, mouse	1	1	0	0	0	0	0	0	0	0	0	0	0	
-CL:0002441	CD94-positive natural killer cell, mouse	1	1	0	0	0	0	0	0	0	0	0	0	0	
+CL:0002441	CD94-positive natural killer cell, mouse	1	1	0	0	0	0	0	0	0	0	0	0	2	
 CL:0002442	CD94-negative, Ly49CI-negative natural killer cell, mouse	1	2	0	0	0	0	0	0	0	0	0	0	0	
-CL:0002443	Ly49CI-positive natural killer cell, mouse	1	1	0	0	0	0	0	0	0	0	0	0	0	
-CL:0002444	Ly49H-positive natural killer cell, mouse	1	1	0	0	0	0	0	0	0	0	0	0	0	
+CL:0002443	Ly49CI-positive natural killer cell, mouse	1	1	0	0	0	0	0	0	0	0	0	0	1	
+CL:0002444	Ly49H-positive natural killer cell, mouse	1	1	0	0	0	0	0	0	0	0	0	1	1	
 CL:0002445	Ly49D-negative natural killer cell, mouse	1	1	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002446	Ly49CI-negative natural killer cell, mouse	1	1	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002447	CD94-negative natural killer cell, mouse	1	1	0	0	0	0	0	0	0	0	0	0	0	
@@ -408,11 +408,11 @@ CL:0002449	CD94-positive Ly49CI-positive natural killer cell, mouse	2	2	0	0	0	0	
 CL:0002454	CD4-negative, CD8-alpha-negative, CD11b-positive dendritic cell	1	2	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002455	CD8-alpha-negative plasmacytoid dendritic cell	1	2	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002456	CD8-alpha-positive plasmacytoid dendritic cell	1	2	0	0	0	0	0	0	0	0	0	0	0	
-CL:0002457	epidermal Langerhans cell	2	3	0	0	0	0	0	0	0	0	0	0	0	
-CL:0002458	langerin-positive dermal dendritic cell	2	1	0	0	0	0	0	0	0	0	0	0	0	
+CL:0002457	epidermal Langerhans cell	2	3	0	0	0	0	0	0	0	0	0	1	3	
+CL:0002458	langerin-positive dermal dendritic cell	2	1	0	0	0	0	0	0	0	0	1	1	0	
 CL:0002459	langerin-negative dermal dendritic cell	1	2	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	1	1	0	0	0	0	0	0	0	18	0	0	0	19273629
-CL:0002461	CD103-positive dendritic cell	3	1	0	0	0	0	0	0	0	0	0	0	0	
+CL:0002461	CD103-positive dendritic cell	3	1	0	0	0	0	0	0	0	0	2	0	1	
 CL:0002462	adipose dendritic cell	4	1	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002463	SIRPa-positive adipose dendritic cell	1	1	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002464	SIRPa-negative adipose dendritic cell	1	1	0	0	0	0	0	0	0	0	0	0	0	
