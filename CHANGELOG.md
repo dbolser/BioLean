@@ -13,7 +13,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   2.1 GiB available, because the rest of the machine held about 11 GB; a cached run of all 20 steps takes 54 s.
 - A trailing comment in `Attack.Neurogenesis` rebuilt it but not `Attack2.Neurogenesis`: Lake keys a dependant on
   the import's compiled output, not its source, so a comment-only change does not cascade.
-||||||| 5b78c740
+
 ## 2026-12-17 (G3.21a-c: chains choose runs at the bar)
 
 - **Alzheimer's steps 1 to 15 of 31; no other disease moves.** `skeleton_chains.py` chose each chain's run by
@@ -33,7 +33,6 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   PMC while PMC serves the full text. NCBI's BioC API was not added: it serves the same open-access set as PMC efetch
   (0 of 8 sampled papers whose PMC copy has no body had a BioC copy). `--refetch-pubmed` reruns searches cached from
   the PubMed fallback on Europe PMC, in place of deleting cache records by hand. `docs/g3-joins.md`, "G3.24".
-||||||| de5e5d07
 
 ## 2026-12-17 (G2.8h: classes for Reactome's last bare entities)
 
