@@ -578,14 +578,12 @@ class Paper:
     year: str
     title: str
     abstract: str
-    open_access: bool
     full_text: list[str] = field(default_factory=list)  # selected paragraphs only
 
     @classmethod
     def from_epmc(cls, r: dict[str, Any]) -> Paper:
         return cls(pmid=str(r.get("pmid", "")), pmcid=r.get("pmcid", "") or "", year=str(r.get("pubYear", "")),
-                   title=plain(r.get("title", "")), abstract=plain(r.get("abstractText", "")),
-                   open_access=r.get("isOpenAccess") == "Y")  # fmt: skip
+                   title=plain(r.get("title", "")), abstract=plain(r.get("abstractText", "")))  # fmt: skip
 
     def sections(self) -> dict[str, list[str]]:
         s = {"abstract": [self.abstract]}
@@ -605,7 +603,9 @@ class Paper:
 
 
 def load_full_text(epmc: EuropePMC, paper: Paper, link: Link, k: int) -> None:
-    if paper.pmcid and paper.open_access and not paper.full_text:
+    """Any paper in PMC, as `check` does: Europe PMC marks PMC author manuscripts `isOpenAccess` "N" but serves their
+    full text (C18)."""
+    if paper.pmcid and not paper.full_text:
         xml = epmc.full_text(paper.pmcid)
         if xml:
             paper.full_text = pick_paragraphs(full_text_paragraphs(xml), link, k)
