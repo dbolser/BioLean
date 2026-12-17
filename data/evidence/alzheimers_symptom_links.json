@@ -1,0 +1,859 @@
+{
+ "_about": "29 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
+ "context": "Alzheimer disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Alzheimers.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.Alzheimers"
+ },
+ "links": [
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__dementia",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Dementia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000726",
+   "placed_by": "hand (G3.12m): neuron loss in cortex and hippocampus underlies dementia",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to dementia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dementia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "8699259",
+     "22078174",
+     "29192126",
+     "31177226",
+     "42989710",
+     "42448639"
+    ]
+   },
+   "seed_pmids": [
+    "12925374",
+    "30104866",
+    "9007102",
+    "8699259",
+    "22078174",
+    "29192126",
+    "31177226",
+    "42989710",
+    "42448639"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_dementia",
+    "text": "cortical and entorhinal neuronal loss raises dementia",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_dementia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "synapticDysfunction__dementia",
+   "agent": "Synaptic Dysfunction",
+   "effect": "raises",
+   "target": "Dementia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000726",
+   "placed_by": "hand (G3.12m): synapse loss is the best correlate of cognitive decline to dementia",
+   "meaning": "In Alzheimer disease, synaptic dysfunction leads to dementia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dementia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "23380151",
+     "40537787",
+     "40634107",
+     "42989710",
+     "42448639",
+     "27025652"
+    ]
+   },
+   "seed_pmids": [
+    "12925374",
+    "30104866",
+    "9007102",
+    "23380151",
+    "40537787",
+    "40634107",
+    "42989710",
+    "42448639",
+    "27025652"
+   ],
+   "lean": {
+    "name": "st_synapticDysfunction_dementia",
+    "text": "synaptic dysfunction raises dementia",
+    "claim": ".effect s_synapticDysfunction .pos (.phenotype p_dementia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "interneuronDysfunctionAndNetworkHypersynchrony__myoclonus",
+   "agent": "Interneuron Dysfunction and Network Hypersynchrony",
+   "effect": "raises",
+   "target": "Myoclonus",
+   "checklist": "symptoms",
+   "item_id": "HP:0001336",
+   "placed_by": "hand (G3.12m): cortical hyperexcitability gives myoclonus",
+   "meaning": "In Alzheimer disease, interneuron dysfunction and network hypersynchrony leads to myoclonus (or: Myoclonic jerks). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name myoclonus itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31209121",
+     "38398707"
+    ]
+   },
+   "seed_pmids": [
+    "12925374",
+    "31209121",
+    "38398707"
+   ],
+   "lean": {
+    "name": "st_interneuronDysfunctionAndNetworkHypersynchrony_myoclonus",
+    "text": "interneuron dysfunction and network hypersynchrony raises myoclonus",
+    "claim": ".effect s_interneuronDysfunctionAndNetworkHypersynchrony .pos (.phenotype p_myoclonus)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalStructuralConnectivityDegeneration__cerebralCorticalAtrophy",
+   "agent": "Cortical Structural Connectivity Degeneration",
+   "effect": "raises",
+   "target": "Cerebral cortical atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002120",
+   "placed_by": "anatomy: UBERON:0000956 cerebral cortex",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to cerebral cortical atrophy (or: Cerebral cortex atrophy, Cortical atrophy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral cortical atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31209121",
+     "26962052",
+     "17270732",
+     "39096489",
+     "38398707",
+     "32885025"
+    ]
+   },
+   "seed_pmids": [
+    "31209121",
+    "26962052",
+    "17270732",
+    "39096489",
+    "38398707",
+    "32885025"
+   ],
+   "lean": {
+    "name": "st_corticalStructuralConnectivityDegeneration_cerebralCorticalAtrophy",
+    "text": "cortical structural connectivity degeneration raises cerebral cortical atrophy",
+    "claim": ".effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_cerebralCorticalAtrophy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__cerebralCorticalAtrophy",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Cerebral cortical atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002120",
+   "placed_by": "anatomy: UBERON:0000956 cerebral cortex",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to cerebral cortical atrophy (or: Cerebral cortex atrophy, Cortical atrophy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral cortical atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31177226",
+     "26962052",
+     "17270732",
+     "39096489",
+     "31209121",
+     "38398707"
+    ]
+   },
+   "seed_pmids": [
+    "31177226",
+    "26962052",
+    "17270732",
+    "39096489",
+    "31209121",
+    "38398707"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_cerebralCorticalAtrophy",
+    "text": "cortical and entorhinal neuronal loss raises cerebral cortical atrophy",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_cerebralCorticalAtrophy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "brainNGlycanHyperglycosylation__cerebralCorticalAtrophy",
+   "agent": "Brain N-Glycan Hyperglycosylation",
+   "effect": "raises",
+   "target": "Cerebral cortical atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002120",
+   "placed_by": "anatomy: UBERON:0000956 cerebral cortex",
+   "meaning": "In Alzheimer disease, brain n-glycan hyperglycosylation leads to cerebral cortical atrophy (or: Cerebral cortex atrophy, Cortical atrophy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral cortical atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "26962052",
+     "17270732",
+     "39096489",
+     "31209121",
+     "38398707",
+     "32885025"
+    ]
+   },
+   "seed_pmids": [
+    "26962052",
+    "17270732",
+    "39096489",
+    "31209121",
+    "38398707",
+    "32885025"
+   ],
+   "lean": {
+    "name": "st_brainNGlycanHyperglycosylation_cerebralCorticalAtrophy",
+    "text": "brain n-glycan hyperglycosylation raises cerebral cortical atrophy",
+    "claim": ".effect s_brainNGlycanHyperglycosylation .pos (.phenotype p_cerebralCorticalAtrophy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__abnormalSpeechPattern",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Abnormal speech pattern",
+   "checklist": "symptoms",
+   "item_id": "HP:0002167",
+   "placed_by": "is_a: HP:0002381 Aphasia (child)",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to abnormal speech pattern (or: Abnormal speech, Abnormal vocalisation, Abnormal vocalization, Abnormality of speech or vocalization). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal speech pattern itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_abnormalSpeechPattern",
+    "text": "neurofibrillary tangle formation raises abnormal speech pattern",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_abnormalSpeechPattern)"
+   },
+   "need": 2
+  },
+  {
+   "id": "intercellularTauTransmissionViaExtracellularVesicles__neurofibrillaryTangles",
+   "agent": "Intercellular Tau Transmission via Extracellular Vesicles",
+   "effect": "raises",
+   "target": "Neurofibrillary tangles",
+   "checklist": "symptoms",
+   "item_id": "HP:0002185",
+   "placed_by": "hand (G3.12m): spread of tau seeds templates tangles in connected neurons",
+   "meaning": "In Alzheimer disease, intercellular tau transmission via extracellular vesicles leads to neurofibrillary tangles (or: Neurofibrillary tangles composed of disordered microtubules in neurons, NFTs, Paired helical filaments, Tau-positive neurofibrillary tangles, Tau-positive tangle). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name neurofibrillary tangles itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42372723",
+     "26436904",
+     "39572740",
+     "25941885",
+     "42989710",
+     "42448639"
+    ]
+   },
+   "seed_pmids": [
+    "9450781",
+    "42372723",
+    "26436904",
+    "39572740",
+    "25941885",
+    "42989710",
+    "42448639"
+   ],
+   "lean": {
+    "name": "st_intercellularTauTransmissionViaExtracellularVesicles_neurofibrillaryTangles",
+    "text": "intercellular tau transmission via extracellular vesicles raises neurofibrillary tangles",
+    "claim": ".effect s_intercellularTauTransmissionViaExtracellularVesicles .pos (.phenotype p_neurofibrillaryTangles)"
+   },
+   "need": 2
+  },
+  {
+   "id": "interneuronDysfunctionAndNetworkHypersynchrony__generalizedOnsetSeizure",
+   "agent": "Interneuron Dysfunction and Network Hypersynchrony",
+   "effect": "raises",
+   "target": "Generalized-onset seizure",
+   "checklist": "symptoms",
+   "item_id": "HP:0002197",
+   "placed_by": "is_a: HP:0001250 Seizure (parent)",
+   "meaning": "In Alzheimer disease, interneuron dysfunction and network hypersynchrony leads to generalized-onset seizure (or: Generalised onset seizure, Generalised seizures, Generalised-onset seizure, Generalized onset seizure, Generalized seizures, Generalized-onset seizures, Primary generalised seizure, Primary generalized seizure). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name generalized-onset seizure itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "23835471",
+     "38791587"
+    ]
+   },
+   "seed_pmids": [
+    "30104866",
+    "12925374",
+    "23835471",
+    "38791587"
+   ],
+   "lean": {
+    "name": "st_interneuronDysfunctionAndNetworkHypersynchrony_generalizedOnsetSeizure",
+    "text": "interneuron dysfunction and network hypersynchrony raises generalized-onset seizure",
+    "claim": ".effect s_interneuronDysfunctionAndNetworkHypersynchrony .pos (.phenotype p_generalizedOnsetSeizure)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalStructuralConnectivityDegeneration__babinskiSign",
+   "agent": "Cortical Structural Connectivity Degeneration",
+   "effect": "raises",
+   "target": "Babinski sign",
+   "checklist": "symptoms",
+   "item_id": "HP:0003487",
+   "placed_by": "anatomy: UBERON:0001016 nervous system; UBERON:0002707 corticospinal tract",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to babinski sign (or: Extensor plantar reflexes, Extensor plantar response, Extensor plantar responses, Positive Babinski sign). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name babinski sign itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_corticalStructuralConnectivityDegeneration_babinskiSign",
+    "text": "cortical structural connectivity degeneration raises babinski sign",
+    "claim": ".effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_babinskiSign)"
+   },
+   "need": 2
+  },
+  {
+   "id": "glymphaticClearanceFailure__depositsImmunoreactiveToBetaAmyloidProtein",
+   "agent": "Glymphatic Clearance Failure",
+   "effect": "raises",
+   "target": "Deposits immunoreactive to beta-amyloid protein",
+   "checklist": "symptoms",
+   "item_id": "HP:0003791",
+   "placed_by": "hand (G3.12m): failed perivascular clearance lets amyloid-beta deposit",
+   "meaning": "In Alzheimer disease, glymphatic clearance failure leads to deposits immunoreactive to beta-amyloid protein. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name deposits immunoreactive to beta-amyloid protein itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_glymphaticClearanceFailure_depositsImmunoreactiveToBetaAmyloidProtein",
+    "text": "glymphatic clearance failure raises deposits immunoreactive to beta-amyloid protein",
+    "claim": ".effect s_glymphaticClearanceFailure .pos (.phenotype p_depositsImmunoreactiveToBetaAmyloidProtein)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalStructuralConnectivityDegeneration__cerebralCortexWithSpongiformChanges",
+   "agent": "Cortical Structural Connectivity Degeneration",
+   "effect": "raises",
+   "target": "Cerebral cortex with spongiform changes",
+   "checklist": "symptoms",
+   "item_id": "HP:0006790",
+   "placed_by": "anatomy: UBERON:0000956 cerebral cortex",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to cerebral cortex with spongiform changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral cortex with spongiform changes itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_corticalStructuralConnectivityDegeneration_cerebralCortexWithSpongiformChanges",
+    "text": "cortical structural connectivity degeneration raises cerebral cortex with spongiform changes",
+    "claim": ".effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_cerebralCortexWithSpongiformChanges)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__cerebralCortexWithSpongiformChanges",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Cerebral cortex with spongiform changes",
+   "checklist": "symptoms",
+   "item_id": "HP:0006790",
+   "placed_by": "anatomy: UBERON:0000956 cerebral cortex",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to cerebral cortex with spongiform changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral cortex with spongiform changes itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_cerebralCortexWithSpongiformChanges",
+    "text": "cortical and entorhinal neuronal loss raises cerebral cortex with spongiform changes",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_cerebralCortexWithSpongiformChanges)"
+   },
+   "need": 2
+  },
+  {
+   "id": "brainNGlycanHyperglycosylation__cerebralCortexWithSpongiformChanges",
+   "agent": "Brain N-Glycan Hyperglycosylation",
+   "effect": "raises",
+   "target": "Cerebral cortex with spongiform changes",
+   "checklist": "symptoms",
+   "item_id": "HP:0006790",
+   "placed_by": "anatomy: UBERON:0000956 cerebral cortex",
+   "meaning": "In Alzheimer disease, brain n-glycan hyperglycosylation leads to cerebral cortex with spongiform changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral cortex with spongiform changes itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_brainNGlycanHyperglycosylation_cerebralCortexWithSpongiformChanges",
+    "text": "brain n-glycan hyperglycosylation raises cerebral cortex with spongiform changes",
+    "claim": ".effect s_brainNGlycanHyperglycosylation .pos (.phenotype p_cerebralCortexWithSpongiformChanges)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalStructuralConnectivityDegeneration__temporalCorticalAtrophy",
+   "agent": "Cortical Structural Connectivity Degeneration",
+   "effect": "raises",
+   "target": "Temporal cortical atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0007112",
+   "placed_by": "anatomy: UBERON:0000956 cerebral cortex",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to temporal cortical atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name temporal cortical atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30104866"
+   ],
+   "lean": {
+    "name": "st_corticalStructuralConnectivityDegeneration_temporalCorticalAtrophy",
+    "text": "cortical structural connectivity degeneration raises temporal cortical atrophy",
+    "claim": ".effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_temporalCorticalAtrophy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__temporalCorticalAtrophy",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Temporal cortical atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0007112",
+   "placed_by": "anatomy: UBERON:0000956 cerebral cortex",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to temporal cortical atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name temporal cortical atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30104866"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_temporalCorticalAtrophy",
+    "text": "cortical and entorhinal neuronal loss raises temporal cortical atrophy",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_temporalCorticalAtrophy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "brainNGlycanHyperglycosylation__temporalCorticalAtrophy",
+   "agent": "Brain N-Glycan Hyperglycosylation",
+   "effect": "raises",
+   "target": "Temporal cortical atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0007112",
+   "placed_by": "anatomy: UBERON:0000956 cerebral cortex",
+   "meaning": "In Alzheimer disease, brain n-glycan hyperglycosylation leads to temporal cortical atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name temporal cortical atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30104866"
+   ],
+   "lean": {
+    "name": "st_brainNGlycanHyperglycosylation_temporalCorticalAtrophy",
+    "text": "brain n-glycan hyperglycosylation raises temporal cortical atrophy",
+    "claim": ".effect s_brainNGlycanHyperglycosylation .pos (.phenotype p_temporalCorticalAtrophy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "glymphaticClearanceFailure__cerebralAmyloidAngiopathy",
+   "agent": "Glymphatic Clearance Failure",
+   "effect": "raises",
+   "target": "Cerebral amyloid angiopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0011970",
+   "placed_by": "hand (G3.12m): failed perivascular drainage deposits amyloid-beta in vessel walls",
+   "meaning": "In Alzheimer disease, glymphatic clearance failure leads to cerebral amyloid angiopathy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral amyloid angiopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "37434208",
+     "26195256",
+     "42542447",
+     "34456336",
+     "25792098",
+     "42554889"
+    ]
+   },
+   "seed_pmids": [
+    "9450781",
+    "37434208",
+    "26195256",
+    "42542447",
+    "34456336",
+    "25792098",
+    "42554889"
+   ],
+   "lean": {
+    "name": "st_glymphaticClearanceFailure_cerebralAmyloidAngiopathy",
+    "text": "glymphatic clearance failure raises cerebral amyloid angiopathy",
+    "claim": ".effect s_glymphaticClearanceFailure .pos (.phenotype p_cerebralAmyloidAngiopathy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "synapticDysfunction__parietalHypometabolismInFDGPET",
+   "agent": "Synaptic Dysfunction",
+   "effect": "raises",
+   "target": "Parietal hypometabolism in FDG PET",
+   "checklist": "symptoms",
+   "item_id": "HP:0012662",
+   "placed_by": "hand (G3.12m): FDG uptake reports synaptic activity, so synaptic failure lowers parietal glucose metabolism",
+   "meaning": "In Alzheimer disease, synaptic dysfunction leads to parietal hypometabolism in fdg pet. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name parietal hypometabolism in fdg pet itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "19073399"
+   ],
+   "lean": {
+    "name": "st_synapticDysfunction_parietalHypometabolismInFDGPET",
+    "text": "synaptic dysfunction raises parietal hypometabolism in fdg pet",
+    "claim": ".effect s_synapticDysfunction .pos (.phenotype p_parietalHypometabolismInFDGPET)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__anomicAphasia",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Anomic aphasia",
+   "checklist": "symptoms",
+   "item_id": "HP:0030784",
+   "placed_by": "is_a: HP:0002381 Aphasia (parent)",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to anomic aphasia (or: Amnesic aphasia, Amnestic aphasia, Anomia, Nominal aphasia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name anomic aphasia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "12925374"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_anomicAphasia",
+    "text": "neurofibrillary tangle formation raises anomic aphasia",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_anomicAphasia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "glymphaticClearanceFailure__senilePlaques",
+   "agent": "Glymphatic Clearance Failure",
+   "effect": "raises",
+   "target": "Senile plaques",
+   "checklist": "symptoms",
+   "item_id": "HP:0100256",
+   "placed_by": "hand (G3.12m): failed perivascular clearance lets amyloid-beta deposit as plaques",
+   "meaning": "In Alzheimer disease, glymphatic clearance failure leads to senile plaques (or: Braindruse, Neuritic plaques, Senile druse). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name senile plaques itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "35473943",
+     "26195256",
+     "42989710",
+     "42448639",
+     "27025652",
+     "34456336"
+    ]
+   },
+   "seed_pmids": [
+    "9450781",
+    "35473943",
+    "26195256",
+    "42989710",
+    "42448639",
+    "27025652",
+    "34456336"
+   ],
+   "lean": {
+    "name": "st_glymphaticClearanceFailure_senilePlaques",
+    "text": "glymphatic clearance failure raises senile plaques",
+    "claim": ".effect s_glymphaticClearanceFailure .pos (.phenotype p_senilePlaques)"
+   },
+   "need": 2
+  },
+  {
+   "id": "autophagyLysosomalDysfunction__senilePlaques",
+   "agent": "Autophagy-Lysosomal Dysfunction",
+   "effect": "raises",
+   "target": "Senile plaques",
+   "checklist": "symptoms",
+   "item_id": "HP:0100256",
+   "placed_by": "hand (G3.12m): failed lysosomal degradation of APP/amyloid-beta seeds plaques",
+   "meaning": "In Alzheimer disease, autophagy-lysosomal dysfunction leads to senile plaques (or: Braindruse, Neuritic plaques, Senile druse). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name senile plaques itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "39259382",
+     "35654956",
+     "34299093",
+     "42989710",
+     "42448639",
+     "27025652"
+    ]
+   },
+   "seed_pmids": [
+    "9450781",
+    "39259382",
+    "35654956",
+    "34299093",
+    "42989710",
+    "42448639",
+    "27025652"
+   ],
+   "lean": {
+    "name": "st_autophagyLysosomalDysfunction_senilePlaques",
+    "text": "autophagy-lysosomal dysfunction raises senile plaques",
+    "claim": ".effect s_autophagyLysosomalDysfunction .pos (.phenotype p_senilePlaques)"
+   },
+   "need": 2
+  },
+  {
+   "id": "synapticDysfunction__cognitiveImpairment",
+   "agent": "Synaptic Dysfunction",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "placed_by": "is_a: HP:0002354 Memory impairment (child)",
+   "meaning": "In Alzheimer disease, synaptic dysfunction leads to cognitive impairment. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cognitive impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "23380151",
+     "30630081",
+     "40537787",
+     "40634107",
+     "25941885",
+     "42989710"
+    ]
+   },
+   "seed_pmids": [
+    "19073399",
+    "23380151",
+    "30630081",
+    "40537787",
+    "40634107",
+    "25941885",
+    "42989710"
+   ],
+   "lean": {
+    "name": "st_synapticDysfunction_cognitiveImpairment",
+    "text": "synaptic dysfunction raises cognitive impairment",
+    "claim": ".effect s_synapticDysfunction .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalStructuralConnectivityDegeneration__cognitiveImpairment",
+   "agent": "Cortical Structural Connectivity Degeneration",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "placed_by": "is_a: HP:0002354 Memory impairment (child)",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to cognitive impairment. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cognitive impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40513084",
+     "31209121",
+     "25941885",
+     "42989710",
+     "42448639",
+     "27025652"
+    ]
+   },
+   "seed_pmids": [
+    "19073399",
+    "40513084",
+    "31209121",
+    "25941885",
+    "42989710",
+    "42448639",
+    "27025652"
+   ],
+   "lean": {
+    "name": "st_corticalStructuralConnectivityDegeneration_cognitiveImpairment",
+    "text": "cortical structural connectivity degeneration raises cognitive impairment",
+    "claim": ".effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "mitochondrialQualityControlFailure__cognitiveImpairment",
+   "agent": "Mitochondrial Quality-Control Failure",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "placed_by": "is_a: HP:0002354 Memory impairment (child)",
+   "meaning": "In Alzheimer disease, mitochondrial quality-control failure leads to cognitive impairment. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cognitive impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "30742114",
+     "28190529",
+     "32471464",
+     "37600508",
+     "42135576",
+     "38398707"
+    ]
+   },
+   "seed_pmids": [
+    "19073399",
+    "30742114",
+    "28190529",
+    "32471464",
+    "37600508",
+    "42135576",
+    "38398707"
+   ],
+   "lean": {
+    "name": "st_mitochondrialQualityControlFailure_cognitiveImpairment",
+    "text": "autophagy of mitochondrion lowers cognitive impairment",
+    "claim": ".effect s_mitochondrialQualityControlFailure .neg (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "basalForebrainCholinergicNeuronDegeneration__cognitiveImpairment",
+   "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "placed_by": "is_a: HP:0002354 Memory impairment (child)",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to cognitive impairment. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cognitive impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "27811848",
+     "32203580",
+     "30853882",
+     "41096819",
+     "25941885",
+     "42989710"
+    ]
+   },
+   "seed_pmids": [
+    "19073399",
+    "27811848",
+    "32203580",
+    "30853882",
+    "41096819",
+    "25941885",
+    "42989710"
+   ],
+   "lean": {
+    "name": "st_basalForebrainCholinergicNeuronDegeneration_cognitiveImpairment",
+    "text": "synaptic transmission, cholinergic lowers cognitive impairment",
+    "claim": ".effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "corticalAndEntorhinalNeuronalLoss__cognitiveImpairment",
+   "agent": "Cortical and Entorhinal Neuronal Loss",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "placed_by": "is_a: HP:0002354 Memory impairment (child)",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to cognitive impairment. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cognitive impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "8699259",
+     "22078174",
+     "31177226",
+     "25941885",
+     "42989710",
+     "42448639"
+    ]
+   },
+   "seed_pmids": [
+    "19073399",
+    "8699259",
+    "22078174",
+    "31177226",
+    "25941885",
+    "42989710",
+    "42448639"
+   ],
+   "lean": {
+    "name": "st_corticalAndEntorhinalNeuronalLoss_cognitiveImpairment",
+    "text": "cortical and entorhinal neuronal loss raises cognitive impairment",
+    "claim": ".effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "interneuronDysfunctionAndNetworkHypersynchrony__cognitiveImpairment",
+   "agent": "Interneuron Dysfunction and Network Hypersynchrony",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "placed_by": "is_a: HP:0002354 Memory impairment (child)",
+   "meaning": "In Alzheimer disease, interneuron dysfunction and network hypersynchrony leads to cognitive impairment. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cognitive impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "22541439",
+     "23835471",
+     "38791587",
+     "28104309",
+     "37068329",
+     "25941885"
+    ]
+   },
+   "seed_pmids": [
+    "19073399",
+    "22541439",
+    "23835471",
+    "38791587",
+    "28104309",
+    "37068329",
+    "25941885"
+   ],
+   "lean": {
+    "name": "st_interneuronDysfunctionAndNetworkHypersynchrony_cognitiveImpairment",
+    "text": "interneuron dysfunction and network hypersynchrony raises cognitive impairment",
+    "claim": ".effect s_interneuronDysfunctionAndNetworkHypersynchrony .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "brainNGlycanHyperglycosylation__cognitiveImpairment",
+   "agent": "Brain N-Glycan Hyperglycosylation",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "placed_by": "is_a: HP:0002354 Memory impairment (child)",
+   "meaning": "In Alzheimer disease, brain n-glycan hyperglycosylation leads to cognitive impairment. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cognitive impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42265388",
+     "25941885",
+     "42989710",
+     "42448639",
+     "27025652",
+     "41328904"
+    ]
+   },
+   "seed_pmids": [
+    "19073399",
+    "42265388",
+    "25941885",
+    "42989710",
+    "42448639",
+    "27025652",
+    "41328904"
+   ],
+   "lean": {
+    "name": "st_brainNGlycanHyperglycosylation_cognitiveImpairment",
+    "text": "brain n-glycan hyperglycosylation raises cognitive impairment",
+    "claim": ".effect s_brainNGlycanHyperglycosylation .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 2
+  }
+ ]
+}

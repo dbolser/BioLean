@@ -1,0 +1,150 @@
+import BioLean
+import BioLean.Lib.Diseases.Alzheimers.SymptomEntities
+
+/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/alzheimers/symptoms/marks.tsv`. Do not edit by hand.
+Only quotes the checker marked sound are used; each note is the quote, found word for word in
+the cited paper. No person has checked these marks. -/
+
+namespace BioLean.Diseases.Alzheimers
+
+-- st_corticalAndEntorhinalNeuronalLoss_dementia: no sound quote, no statement.
+
+def st_synapticDysfunction_dementia : Statement where
+  id := "st_synapticDysfunction_dementia"
+  text := "synaptic dysfunction raises dementia"
+  claim := .effect s_synapticDysfunction .pos (.phenotype p_dementia)
+  evidence := [
+    { pmid := 40164724, year := 2025, kind := .observational, polarity := .supports, note := "Overall, our findings underscore CSF YWHAG:NPTX2 as a robust prognostic biomarker for cognitive resilience versus AD onset and progression, highlight the potential of plasma proteomics in replacing CSF measurement and further implicate synapse dysfunction as a core driver of AD dementia." }
+  ]
+
+-- st_interneuronDysfunctionAndNetworkHypersynchrony_myoclonus: no sound quote, no statement.
+
+-- st_corticalStructuralConnectivityDegeneration_cerebralCorticalAtrophy: no sound quote, no statement.
+
+-- st_corticalAndEntorhinalNeuronalLoss_cerebralCorticalAtrophy: no sound quote, no statement.
+
+-- st_brainNGlycanHyperglycosylation_cerebralCorticalAtrophy: no sound quote, no statement.
+
+-- st_neurofibrillaryTangleFormation_abnormalSpeechPattern: no sound quote, no statement.
+
+-- st_intercellularTauTransmissionViaExtracellularVesicles_neurofibrillaryTangles: no sound quote, no statement.
+
+def st_interneuronDysfunctionAndNetworkHypersynchrony_generalizedOnsetSeizure : Statement where
+  id := "st_interneuronDysfunctionAndNetworkHypersynchrony_generalizedOnsetSeizure"
+  text := "interneuron dysfunction and network hypersynchrony raises generalized-onset seizure"
+  claim := .effect s_interneuronDysfunctionAndNetworkHypersynchrony .pos (.phenotype p_generalizedOnsetSeizure)
+  evidence := [
+    { pmid := 38791587, year := 2024, kind := .review, polarity := .supports, note := "Nevertheless, from the preceding discussion of recent research into the cellular and molecular mechanisms underlying CAE (an example of a genetic, generalized onset epilepsy) and TLE (the most common type of focal epilepsy) there is compelling evidence for dysfunctional GABAergic signaling, and specifically impaired PV+ interneuron function, in the initiation and generation of seizures in CAE and TLE." }
+  ]
+
+-- st_corticalStructuralConnectivityDegeneration_babinskiSign: no sound quote, no statement.
+
+def st_glymphaticClearanceFailure_depositsImmunoreactiveToBetaAmyloidProtein : Statement where
+  id := "st_glymphaticClearanceFailure_depositsImmunoreactiveToBetaAmyloidProtein"
+  text := "glymphatic clearance failure raises deposits immunoreactive to beta-amyloid protein"
+  claim := .effect s_glymphaticClearanceFailure .pos (.phenotype p_depositsImmunoreactiveToBetaAmyloidProtein)
+  evidence := [
+    { pmid := 34229722, year := 2021, kind := .mechanistic, polarity := .supports, note := "Dysfunction of glymphatic clearance has been shown to enhance Aβ deposition [46], and indeed, DSS-fed WT mice showed greater Aβ accumulation concomitant with reduced glymphatic clearance of a dextran tracer as well as multiple additional signs of glymphatic impairment such as loss of AQP4 polarity." },
+    { pmid := 38501315, year := 2024, kind := .observational, polarity := .supports, note := "Together, one of the most critical findings of this study is that glymphatic failure may precede and contribute to the development of brain parenchymal Aβ deposits." }
+  ]
+
+-- st_corticalStructuralConnectivityDegeneration_cerebralCortexWithSpongiformChanges: no sound quote, no statement.
+
+-- st_corticalAndEntorhinalNeuronalLoss_cerebralCortexWithSpongiformChanges: no sound quote, no statement.
+
+-- st_brainNGlycanHyperglycosylation_cerebralCortexWithSpongiformChanges: no sound quote, no statement.
+
+-- st_corticalStructuralConnectivityDegeneration_temporalCorticalAtrophy: no sound quote, no statement.
+
+-- st_corticalAndEntorhinalNeuronalLoss_temporalCorticalAtrophy: no sound quote, no statement.
+
+-- st_brainNGlycanHyperglycosylation_temporalCorticalAtrophy: no sound quote, no statement.
+
+def st_glymphaticClearanceFailure_cerebralAmyloidAngiopathy : Statement where
+  id := "st_glymphaticClearanceFailure_cerebralAmyloidAngiopathy"
+  text := "glymphatic clearance failure raises cerebral amyloid angiopathy"
+  claim := .effect s_glymphaticClearanceFailure .pos (.phenotype p_cerebralAmyloidAngiopathy)
+  evidence := [
+    { pmid := 22482447, year := 2012, kind := .review, polarity := .supports, note := "CAA would be promoted by overproduction of Aβ40 (a major molecular species of cerebrovascular Aβ), a decrease of Aβ degradation, or reduction of Aβ clearance due to impairment of perivascular drainage pathway." },
+    { pmid := 31810839, year := 2020, kind := .mechanistic, polarity := .supports, note := "It has been proposed that the accumulation of Aβ in the walls of cerebral vessels as observed in patients with CAA is due to impaired paravascular drainage of solutes, including Aβ (Arbel-Ornath et al., 2013; Wojtas et al., 2017)." },
+    { pmid := 31827267, year := 2020, kind := .review, polarity := .supports, note := "A plausible explanation for ARIA, first proposed on the basis of postmortem studies of people who received the original active immunotherapy AN1792 (refs205), is that solubilization of Aβ overwhelms the capacity for Aβ clearance via the perivascular CSF bulk flow pathways, leading to amyloid deposition in the arterial wall and accelerated development of CAA (Fig. 3)." },
+    { pmid := 34456336, year := 2021, kind := .review, polarity := .supports, note := "Failure of perivascular drainage of Aβ and increased Aβ deposition in arterial walls has two detrimental downstream effects: (a) microbleeds due to rupture of Aβ-laden arteries, namely cerebral amyloid angiopathy that has high comorbidity with AD, and (b) AD itself where the failure of elimination of ISF, Aβ, and other soluble metabolites from the brain alters homeostasis and the neuronal micro-environment, and is associated with synaptic decline and cognitive-functional impairment." },
+    { pmid := 41087750, year := 2025, kind := .observational, polarity := .supports, note := "CAA, especially, is a common small-vessel disease and leading cause of hemorrhagic stroke and dementia in older individuals, which is characterized by the accumulation of amyloid-β in the vessel wall, possibly because of impaired CSF-mediated amyloid-β clearance15,18." }
+  ]
+
+-- st_synapticDysfunction_parietalHypometabolismInFDGPET: no sound quote, no statement.
+
+-- st_neurofibrillaryTangleFormation_anomicAphasia: no sound quote, no statement.
+
+def st_glymphaticClearanceFailure_senilePlaques : Statement where
+  id := "st_glymphaticClearanceFailure_senilePlaques"
+  text := "glymphatic clearance failure raises senile plaques"
+  claim := .effect s_glymphaticClearanceFailure .pos (.phenotype p_senilePlaques)
+  evidence := [
+    { pmid := 23434588, year := 2013, kind := .mechanistic, polarity := .supports, note := "Because soluble amyloid β clearance depends on glymphatic pathway function, we proposed that failure of this clearance system contributes to amyloid plaque deposition and Alzheimer's disease progression." },
+    { pmid := 33008458, year := 2020, kind := .mechanistic, polarity := .refutes, note := "AQP4 deletion in APP/PS1 mice significantly exaggerated glymphatic clearance dysfunction, and intraneuronal accumulation of Aβ and apoE, although it did not lead to Aβ plaque deposition." },
+    { pmid := 33432186, year := 2021, kind := .mechanistic, polarity := .supports, note := "Defective glymphatic system, therefore, has been implicated in plaque formation and tau deposition [8, 10, 27]." }
+  ]
+
+def st_autophagyLysosomalDysfunction_senilePlaques : Statement where
+  id := "st_autophagyLysosomalDysfunction_senilePlaques"
+  text := "autophagy-lysosomal dysfunction raises senile plaques"
+  claim := .effect s_autophagyLysosomalDysfunction .pos (.phenotype p_senilePlaques)
+  evidence := [
+    { pmid := 39259382, year := 2024, kind := .review, polarity := .supports, note := "In AD, an imbalance between heightened autophagy induction and diminished lysosomal function in highly vulnerable pyramidal neuron populations yields an intracellular lysosomal build-up of undegraded substrates, including APP-βCTF, an inhibitor of lysosomal acidification, and membrane-damaging Aβ peptide. In the most compromised of these neurons, β-amyloid accumulates intraneuronally in plaque-like aggregates that become extracellular senile plaques when these neurons die, reflecting an 'inside-out' origin of amyloid plaques seen in human AD brain and in mouse models of AD pathology." }
+  ]
+
+def st_synapticDysfunction_cognitiveImpairment : Statement where
+  id := "st_synapticDysfunction_cognitiveImpairment"
+  text := "synaptic dysfunction raises cognitive impairment"
+  claim := .effect s_synapticDysfunction .pos (.phenotype p_cognitiveImpairment)
+  evidence := [
+    { pmid := 27018940, year := 2016, kind := .observational, polarity := .supports, note := "Cognitive deficits attributed to synaptic dysfunction occur in the absence of, or even before, neuronal loss in AD55" },
+    { pmid := 28059794, year := 2017, kind := .review, polarity := .supports, note := "Increased production of reactive oxygen species (ROS) associated with age- and disease-dependent loss of mitochondrial function, altered metal homeostasis, and reduced antioxidant defense directly affect synaptic activity and neurotransmission in neurons leading to cognitive dysfunction." },
+    { pmid := 30664773, year := 2019, kind := .review, polarity := .supports, note := "Indeed, abnormal astrocytic signaling can cause or contribute to synaptic and network imbalances, leading to cognitive impairment." },
+    { pmid := 40634107, year := 2025, kind := .mechanistic, polarity := .supports, note := "This delayed maturation of functional synapses likely contributes to the cognitive deficits observed in Pla2g4e−/− mice." }
+  ]
+
+-- st_corticalStructuralConnectivityDegeneration_cognitiveImpairment: no sound quote, no statement.
+
+def st_mitochondrialQualityControlFailure_cognitiveImpairment : Statement where
+  id := "st_mitochondrialQualityControlFailure_cognitiveImpairment"
+  text := "autophagy of mitochondrion lowers cognitive impairment"
+  claim := .effect s_mitochondrialQualityControlFailure .neg (.phenotype p_cognitiveImpairment)
+  evidence := [
+    { pmid := 28190529, year := 2017, kind := .review, polarity := .supports, note := "Results in animal and cellular models of AD and in patients with sporadic late-onset AD suggest that impaired mitophagy contributes to synaptic dysfunction and cognitive deficits by triggering Aβ and Tau accumulation through increases in oxidative damage and cellular energy deficits; these, in turn, impair mitophagy." },
+    { pmid := 36614219, year := 2023, kind := .review, polarity := .supports, note := "Together with the downregulation of mitophagy, these alterations lead to the accumulation of dysfunctional mitochondria, that are unable to supply the energy neuronal demands, produce excessive ROS and Ca2+ levels, induce synaptic dysfunction and promotes Aβ and tau accumulation. These alterations will in turn contribute to AD progression and cognitive decline [2]." }
+  ]
+
+def st_basalForebrainCholinergicNeuronDegeneration_cognitiveImpairment : Statement where
+  id := "st_basalForebrainCholinergicNeuronDegeneration_cognitiveImpairment"
+  text := "synaptic transmission, cholinergic lowers cognitive impairment"
+  claim := .effect s_basalForebrainCholinergicNeuronDegeneration .neg (.phenotype p_cognitiveImpairment)
+  evidence := [
+    { pmid := 35335180, year := 2022, kind := .review, polarity := .supports, note := "Neuronal dysfunction in the denervated cortical region mediates degeneration of the basal forebrain cholinergic nucleus, leading to cognitive decline [75]." },
+    { pmid := 41096819, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Conversely, no such cerebellar damage and, more importantly, no obvious cognitive impairment is detectable when the 192 IgG-saporin is infused directly into the basal forebrain nuclei [28,29,30,31,32] or given intraventricularly to developing animals [33,34,35], in spite of comparable cholinergic neuronal and terminal fiber loss." }
+  ]
+
+-- st_corticalAndEntorhinalNeuronalLoss_cognitiveImpairment: no sound quote, no statement.
+
+def st_interneuronDysfunctionAndNetworkHypersynchrony_cognitiveImpairment : Statement where
+  id := "st_interneuronDysfunctionAndNetworkHypersynchrony_cognitiveImpairment"
+  text := "interneuron dysfunction and network hypersynchrony raises cognitive impairment"
+  claim := .effect s_interneuronDysfunctionAndNetworkHypersynchrony .pos (.phenotype p_cognitiveImpairment)
+  evidence := [
+    { pmid := 19204149, year := 2009, kind := .review, polarity := .supports, note := "Therefore, nonconvulsive epileptiform activity could underlie at least some of the cognitive impairments observed in AD." },
+    { pmid := 22541439, year := 2012, kind := .mechanistic, polarity := .supports, note := "These results are consistent with other data indicating that aberrant network activity contributes to cognitive deficits in hAPP mice (Palop et al., 2007; Roberson et al., 2011; Roberson et al., 2007)." },
+    { pmid := 27829687, year := 2016, kind := .review, polarity := .supports, note := "Although the precise causes and pathophysiological consequences of these network alterations remain to be defined, interneuron dysfunction and network abnormalities have emerged as potential mechanisms of cognitive dysfunction in AD and related disorders." },
+    { pmid := 38791587, year := 2024, kind := .review, polarity := .supports, note := "This review focuses on the role of dysfunctional PV+ inhibitory interneurons in the generation of epileptic seizures and cognitive impairment and their potential as targets in the design of future therapeutic strategies to treat these disorders." },
+    { pmid := 38926897, year := 2024, kind := .review, polarity := .supports, note := "Verret et al. (2012) identified that both AD patients and hAPPJ20 transgenic mice show PV-IN and inhibitory synaptic dysfunctions, which result in aberrant gamma oscillatory activity and cognitive alterations [67]." }
+  ]
+
+def st_brainNGlycanHyperglycosylation_cognitiveImpairment : Statement where
+  id := "st_brainNGlycanHyperglycosylation_cognitiveImpairment"
+  text := "brain n-glycan hyperglycosylation raises cognitive impairment"
+  claim := .effect s_brainNGlycanHyperglycosylation .pos (.phenotype p_cognitiveImpairment)
+  evidence := [
+    { pmid := 42265388, year := 2026, kind := .mechanistic, polarity := .supports, note := "Our findings suggest that hyperglycosylation and the deleterious effects of glucosamine are not generalizable across all individuals but are uniquely positioned to exacerbate metabolic vulnerability and cognitive decline in the context of neurodegeneration." }
+  ]
+
+end BioLean.Diseases.Alzheimers

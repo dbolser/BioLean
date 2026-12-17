@@ -56,13 +56,19 @@ def test_symptom_link_alone():
     assert sc.chains(LINKS, {"c_x"}) == [("c_x", "lit c_x")]
 
 
-@pytest.mark.parametrize("slug, module", [("atypical_hemolytic_uremic_syndrome", "AtypicalHemolyticUremicSyndrome"),
-                                          ("alzheimers", "Alzheimers")])  # Alzheimer's: runs at the bar, G3.21a-c
-def test_committed_chains_are_rendered(monkeypatch, slug, module):
+# Each disease and the links files its committed Chains.lean is rendered from, in order (step links, then the
+# placed-symptom links where present, G3.15c).
+@pytest.mark.parametrize("slug, module, extra", [
+    ("atypical_hemolytic_uremic_syndrome", "AtypicalHemolyticUremicSyndrome", []),
+    ("alzheimers", "Alzheimers", ["symptom"]),  # Alzheimer's: runs at the bar (G3.21a-c), placed symptoms (G3.21a-d)
+])
+def test_committed_chains_are_rendered(monkeypatch, slug, module, extra):
     monkeypatch.chdir(Path(__file__).resolve().parents[1])  # the header names repo-relative paths
-    links = Path(f"data/evidence/{slug}_links.json")
     lean = Path(f"BioLean/Lib/Diseases/{module}")
-    assert sc.render([(links, lean / "Statements.lean")]) == (lean / "Chains.lean").read_text(encoding="utf-8")
+    pairs = [(Path(f"data/evidence/{slug}_links.json"), lean / "Statements.lean")]
+    for kind in extra:  # "symptom" -> <slug>_symptom_links.json + SymptomStatements.lean
+        pairs.append((Path(f"data/evidence/{slug}_{kind}_links.json"), lean / f"{kind.capitalize()}Statements.lean"))
+    assert sc.render(pairs) == (lean / "Chains.lean").read_text(encoding="utf-8")
 
 
 def test_a_second_links_file_chains_onto_the_first(tmp_path, monkeypatch):
