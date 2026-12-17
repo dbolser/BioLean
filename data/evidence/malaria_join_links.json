@@ -1,0 +1,377 @@
+{
+  "_about": "G3.12r-a (malaria half): one join link per checklist treatment and the checklist gene ABO, joining it to the DisMech skeleton step its own mechanism acts on (G3.15z's route for cysteamine). The 16 blood schizonticides (4-aminoquinolines, aryl-amino-alcohols, artemisinins, antifolates, atovaquone, doxycycline) lower step 3 (erythrocytic schizont rupture and malaria paroxysm) by killing the asexual blood-stage parasite; the two 8-aminoquinolines (primaquine, tafenoquine) lower step 10 (hypnozoite persistence and vivax relapse) by killing liver-stage hypnozoites. ABO's functional product (the A/B antigen) raises step 8 (ABO-dependent rosetting and severe malaria risk); blood group O is protective. Small disease: 1 sound paper a link. Europe PMC was 503 through the run, so papers come from the NCBI PubMed fallback (G3.19).",
+  "context": "malaria",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.Malaria.JoinEntities"
+    ],
+    "namespace": "BioLean.Diseases.Malaria"
+  },
+  "links": [
+    {
+      "id": "T-amodiaquine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL682",
+      "item_label": "AMODIAQUINE",
+      "drug_class": "a 4-aminoquinoline",
+      "agent": "Amodiaquine",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Amodiaquine is a 4-aminoquinoline; it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Amodiaquine and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits haem (ferriprotoporphyrin IX) detoxification / hemozoin (beta-haematin) formation, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [
+        "8885219",
+        "14967191"
+      ],
+      "need": 1,
+      "lean": {
+        "name": "drug_amodiaquine_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "amodiaquine lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect amodiaquine .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-chloroquine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL76",
+      "item_label": "CHLOROQUINE",
+      "drug_class": "a 4-aminoquinoline",
+      "agent": "Chloroquine",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Chloroquine is a 4-aminoquinoline; it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Chloroquine and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits haem (ferriprotoporphyrin IX) detoxification / hemozoin (beta-haematin) formation, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [
+        "14967191"
+      ],
+      "need": 1,
+      "lean": {
+        "name": "drug_chloroquine_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "chloroquine lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect chloroquine .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-hydroxychloroquine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1535",
+      "item_label": "HYDROXYCHLOROQUINE",
+      "drug_class": "a 4-aminoquinoline",
+      "agent": "Hydroxychloroquine",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Hydroxychloroquine is a 4-aminoquinoline; it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Hydroxychloroquine and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits haem (ferriprotoporphyrin IX) detoxification / hemozoin formation, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [
+        "14967191"
+      ],
+      "need": 1,
+      "lean": {
+        "name": "drug_hydroxychloroquine_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "hydroxychloroquine lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect hydroxychloroquine .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-halofantrine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1107",
+      "item_label": "HALOFANTRINE",
+      "drug_class": "a phenanthrene-methanol blood schizonticide",
+      "agent": "Halofantrine",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Halofantrine is a phenanthrene-methanol blood schizonticide; it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Halofantrine and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits haem (ferriprotoporphyrin IX) detoxification / hemozoin formation, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [
+        "14967191"
+      ],
+      "need": 1,
+      "lean": {
+        "name": "drug_halofantrine_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "halofantrine lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect halofantrine .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-lumefantrine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL38827",
+      "item_label": "LUMEFANTRINE",
+      "drug_class": "an aryl-amino-alcohol blood schizonticide",
+      "agent": "Lumefantrine",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Lumefantrine is an aryl-amino-alcohol blood schizonticide; it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Lumefantrine and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits haem (ferriprotoporphyrin IX) detoxification / hemozoin formation, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_lumefantrine_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "lumefantrine lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect lumefantrine .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-mefloquine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL416956",
+      "item_label": "MEFLOQUINE",
+      "drug_class": "a quinoline-methanol blood schizonticide",
+      "agent": "Mefloquine",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Mefloquine is a quinoline-methanol blood schizonticide; it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Mefloquine and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits haem (ferriprotoporphyrin IX) detoxification / hemozoin formation, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [
+        "14967191"
+      ],
+      "need": 1,
+      "lean": {
+        "name": "drug_mefloquine_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "mefloquine lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect mefloquine .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-quinine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL170",
+      "item_label": "QUININE",
+      "drug_class": "a quinoline-methanol blood schizonticide",
+      "agent": "Quinine",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Quinine is a quinoline-methanol blood schizonticide; it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Quinine and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits haem (ferriprotoporphyrin IX) detoxification / hemozoin formation, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [
+        "14967191"
+      ],
+      "need": 1,
+      "lean": {
+        "name": "drug_quinine_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "quinine lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect quinine .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-artemisinin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL269671",
+      "item_label": "ARTEMISININ",
+      "drug_class": "an endoperoxide (sesquiterpene lactone)",
+      "agent": "Artemisinin",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Artemisinin is an endoperoxide (sesquiterpene lactone); it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Artemisinin and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, its endoperoxide bridge activated by haem iron to generate radicals that alkylate parasite proteins, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [
+        "12435450"
+      ],
+      "need": 1,
+      "lean": {
+        "name": "drug_artemisinin_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "artemisinin lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect artemisinin .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-artemether",
+      "checklist": "treatments",
+      "item_id": "CHEMBL566534",
+      "item_label": "ARTEMETHER",
+      "drug_class": "an artemisinin derivative (endoperoxide)",
+      "agent": "Artemether",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Artemether is an artemisinin derivative (endoperoxide); it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Artemether and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, its endoperoxide bridge generating radicals that damage parasite proteins, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_artemether_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "artemether lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect artemether .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-artemotil",
+      "checklist": "treatments",
+      "item_id": "CHEMBL301267",
+      "item_label": "ARTEMOTIL",
+      "drug_class": "an artemisinin derivative (beta-arteether, endoperoxide)",
+      "agent": "Artemotil",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Artemotil is an artemisinin derivative (beta-arteether, endoperoxide); it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Artemotil and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, its endoperoxide bridge generating radicals that damage parasite proteins, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "artemotil lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect artemotil .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-artenimol",
+      "checklist": "treatments",
+      "item_id": "CHEMBL307261",
+      "item_label": "ARTENIMOL",
+      "drug_class": "dihydroartemisinin, the active artemisinin metabolite (endoperoxide)",
+      "agent": "Artenimol",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Artenimol is dihydroartemisinin, the active artemisinin metabolite (endoperoxide); it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Artenimol and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, its endoperoxide bridge generating radicals that damage parasite proteins, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_artenimol_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "artenimol lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect artenimol .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-artesunate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL361497",
+      "item_label": "ARTESUNATE",
+      "drug_class": "a water-soluble artemisinin derivative (endoperoxide)",
+      "agent": "Artesunate",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Artesunate is a water-soluble artemisinin derivative (endoperoxide); it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Artesunate and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, its endoperoxide bridge generating radicals that damage parasite proteins, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_artesunate_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "artesunate lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect artesunate .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-pyrimethamine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL36",
+      "item_label": "PYRIMETHAMINE",
+      "drug_class": "a dihydrofolate reductase (DHFR) inhibitor",
+      "agent": "Pyrimethamine",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Pyrimethamine is a dihydrofolate reductase (DHFR) inhibitor; it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Pyrimethamine and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits parasite dihydrofolate reductase so folate-dependent DNA synthesis fails, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_pyrimethamine_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "pyrimethamine lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect pyrimethamine .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-proguanil",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1377",
+      "item_label": "PROGUANIL",
+      "drug_class": "a biguanide prodrug (its metabolite cycloguanil inhibits DHFR)",
+      "agent": "Proguanil",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Proguanil is a biguanide prodrug (its metabolite cycloguanil inhibits DHFR); it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Proguanil and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or (as cycloguanil) inhibits parasite dihydrofolate reductase, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_proguanil_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "proguanil lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect proguanil .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-atovaquone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1450",
+      "item_label": "ATOVAQUONE",
+      "drug_class": "a hydroxynaphthoquinone",
+      "agent": "Atovaquone",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Atovaquone is a hydroxynaphthoquinone; it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Atovaquone and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits the parasite mitochondrial cytochrome bc1 complex (electron transport), collapsing the mitochondrial membrane potential, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [
+        "20855748"
+      ],
+      "need": 1,
+      "lean": {
+        "name": "drug_atovaquone_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "atovaquone lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect atovaquone .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-doxycycline",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1433",
+      "item_label": "DOXYCYCLINE ANHYDROUS",
+      "drug_class": "a tetracycline (apicoplast 70S-ribosome inhibitor, a slow blood schizonticide)",
+      "agent": "Doxycycline Anhydrous",
+      "effect": "lowers",
+      "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
+      "meaning": "Doxycycline Anhydrous is a tetracycline (apicoplast 70S-ribosome inhibitor, a slow blood schizonticide); it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Doxycycline Anhydrous and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits the parasite apicoplast (70S ribosome), causing delayed death of the blood-stage parasite, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
+      "seed_pmids": [
+        "27246781"
+      ],
+      "need": 1,
+      "lean": {
+        "name": "drug_doxycycline_erythrocyticSchizontRuptureAndMalariaParoxysm",
+        "text": "doxycycline anhydrous lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)",
+        "claim": ".effect doxycycline .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)"
+      }
+    },
+    {
+      "id": "T-primaquine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL506",
+      "item_label": "PRIMAQUINE",
+      "drug_class": "an 8-aminoquinoline",
+      "agent": "Primaquine",
+      "effect": "lowers",
+      "target": "Hypnozoite persistence and vivax relapse (step 10)",
+      "meaning": "Primaquine is an 8-aminoquinoline used for radical cure of Plasmodium vivax and P. ovale malaria: it kills the dormant liver-stage hypnozoite, preventing relapse. The step is hypnozoite persistence and vivax relapse. A quote names the link if it names Primaquine and says it kills, clears or eliminates hypnozoites (the dormant liver forms), achieves radical cure, or prevents relapse of P. vivax or P. ovale malaria. A quote that only addresses blood-stage activity, gametocytocidal action, G6PD-related haemolysis, dosing or trial endpoints without the hypnozoite / relapse-prevention action is not the link.",
+      "seed_pmids": [
+        "20713019"
+      ],
+      "need": 1,
+      "lean": {
+        "name": "drug_primaquine_hypnozoitePersistenceAndVivaxRelapse",
+        "text": "primaquine lowers hypnozoite persistence and vivax relapse (kills liver-stage hypnozoites)",
+        "claim": ".effect primaquine .neg (.phenotype s_hypnozoitePersistenceAndVivaxRelapse)"
+      }
+    },
+    {
+      "id": "T-tafenoquine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL298470",
+      "item_label": "TAFENOQUINE",
+      "drug_class": "a long-acting 8-aminoquinoline",
+      "agent": "Tafenoquine",
+      "effect": "lowers",
+      "target": "Hypnozoite persistence and vivax relapse (step 10)",
+      "meaning": "Tafenoquine is a long-acting 8-aminoquinoline used for radical cure of Plasmodium vivax and P. ovale malaria: it kills the dormant liver-stage hypnozoite, preventing relapse. The step is hypnozoite persistence and vivax relapse. A quote names the link if it names Tafenoquine and says it kills, clears or eliminates hypnozoites (the dormant liver forms), achieves radical cure, or prevents relapse of P. vivax or P. ovale malaria. A quote that only addresses blood-stage activity, gametocytocidal action, G6PD-related haemolysis, dosing or trial endpoints without the hypnozoite / relapse-prevention action is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_tafenoquine_hypnozoitePersistenceAndVivaxRelapse",
+        "text": "tafenoquine lowers hypnozoite persistence and vivax relapse (kills liver-stage hypnozoites)",
+        "claim": ".effect tafenoquine .neg (.phenotype s_hypnozoitePersistenceAndVivaxRelapse)"
+      }
+    },
+    {
+      "id": "G-ABO",
+      "checklist": "genes",
+      "item_id": "HGNC:79",
+      "item_label": "ABO",
+      "agent": "ABO",
+      "effect": "raises",
+      "target": "ABO-dependent rosetting and severe malaria risk (step 8)",
+      "meaning": "ABO encodes the glycosyltransferase that builds the A and B blood-group antigens on the red-cell surface; these antigens serve as receptors that strengthen P. falciparum rosetting (infected red cells binding uninfected ones), and non-O (A/B) blood groups form larger, more stable rosettes and carry a higher risk of severe malaria, while blood group O (the null ABO allele, no A/B antigen) is protective. The step is ABO-dependent rosetting and severe malaria risk. Sign convention: the Lean statement is about the gene's functional product (the A/B antigen), which raises the step. A quote names the link if it names the ABO blood group (A, B or AB versus O) or the A/B antigen and says that non-O / A / B groups increase rosetting, rosette formation/size/stability, or the risk/severity of severe malaria, or equivalently that blood group O (or loss of the A/B antigen) reduces rosetting or protects against severe malaria. A quote that only reports a genetic association of an ABO variant with malaria without the rosetting or severity mechanism, or that addresses a different blood group system (Duffy/ACKR1, sickle HBB, G6PD), is not the link.",
+      "seed_pmids": [
+        "37708213"
+      ],
+      "need": 1,
+      "lean": {
+        "name": "gene_ABO_aboDependentRosettingAndSevereMalariaRisk",
+        "text": "ABO raises ABO-dependent rosetting and severe malaria risk (the A/B antigen strengthens P. falciparum rosetting)",
+        "claim": ".effect g_abo .pos (.phenotype s_aboDependentRosettingAndSevereMalariaRisk)"
+      }
+    }
+  ]
+}
