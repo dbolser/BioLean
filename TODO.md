@@ -46,8 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.17d Alzheimer's disease: the 28 GO-placed genes, open search** (half of G3.17d/e; colorectal is a
-  separate agent's): Opus 5.5, branch `t3/alzheimers-open-gene-search`, 2026-12-17.
 - **G3.17e Colorectal cancer: the 22 GO-placed genes, open search** (half of G3.17d/e; Alzheimer's is a
   separate agent's): Opus 4.8, branch `t3/colorectal-gene-searches`, 2026-12-17.
 
@@ -68,7 +66,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   type 2 diabetes, asthma) for the same two bugs and record the audit.
 - **G3.21 Register the coronary artery disease and Alzheimer's models in `lean_models.json`** (tiny; from PRs 224,
   228). `g3.py` shows both at 0 percent because neither model is registered, so their joined genes (CAD SH2B3 and
-  others; Alzheimer's 12 of 51) are counted only by hand. Register both, rerun `g3.py`, put the real lowest shares on
+  others; Alzheimer's 10 of 51) are counted only by hand. Register both, rerun `g3.py`, put the real lowest shares on
   the G3 goal line. Do after PR 228 (and colorectal's PR) merge.
 - **G3.20a Replacement products take the deficient gene's step** (small, low priority; from G3.20). The one class where
   a rule matched every hand pick: a drug that supplies the disease gene's own product (enzyme replacement, clotting
@@ -93,12 +91,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   storage, as Fabry's turned-down cataract quote did) and achondroplasia recurrent otitis media (HP:0000403; the
   quote says "chronic middle ear effusion"). Read each against D5; map only if the quote names the term
   (`docs/g3-joins.md`, "G3.15x: a skeleton symptom whose sound quote names the checklist's term").
-- **G3.17d/e: run the two remaining gene searches as open searches, not Reactome-seeded** (bulk; from G3.17v, PR 218;
-  G3.17b done, PR 224). Search G3.17d (Alzheimer's 28) and G3.17e (colorectal 22) with the normal Europe PMC/PubMed
-  route per G3.17l; for the 3-4 gene-defines-step cases drop the Reactome PMIDs (`reactome_gene_seeds.tsv`) into the
-  query, no more. Do not build a Reactome gene seed route. Europe PMC was 503 through 2026-12-17, so the PubMed-abstract
-  fallback runs (no full-text paragraphs, lower yield); prefer a cached rerun once Europe PMC is back (delete the
-  `source: pubmed` cache records). As G3.17b, write the step/decision rows and read every `basis` before the search.
+- **G3.17e Colorectal cancer: the 22 GO-placed genes, open search** (bulk; from G3.17v, PR 218; **Alzheimer's half
+  G3.17d done, PR for G3.17d**). Search colorectal's 22 with the normal Europe PMC/PubMed route per G3.17l; for the
+  3-4 gene-defines-step cases drop the Reactome PMIDs (`reactome_gene_seeds.tsv`) into the query, no more. Do not
+  build a Reactome gene seed route. Europe PMC was 503 through 2026-12-17, so the PubMed-abstract fallback runs (no
+  full-text paragraphs, lower yield); prefer a cached rerun once Europe PMC is back. As G3.17b, write the step/decision
+  rows and read every `basis` before the search. (In progress on `t3/colorectal-gene-searches`.)
+- **G3.17d-a Rerun Alzheimer's gene search on Europe PMC full text** (tiny; from PR for G3.17d). The G3.17d run read
+  PubMed abstracts only (Europe PMC down the whole run), so yield is a floor: 10 of 28 searched genes reached the
+  2-paper bar, 44 sound quotes from 300 papers. Once Europe PMC is back, delete the `source: pubmed` cache records and
+  rerun from cache (free); full-text paragraphs may lift PSEN2 and GRN (1 paper each), CD33 (contested) and the 15 genes with no quote. Also worth a
+  reread: ACE and TSPOAP1 signs on step 3 rest on a bare GO term plus a decision (`docs/g3-joins.md`, "G3.17d").
 - **G3.17b-a Rerun CAD's gene search on Europe PMC full text, and reread 3 contested signs** (tiny; from PR 224).
   PR 224 ran on PubMed abstracts only (Europe PMC down), so yield is a floor: only SH2B3 reached the 2-paper bar (36
   searched). Once Europe PMC is back, delete the `source: pubmed` cache records and rerun from cache (free). Three signs
@@ -1176,6 +1179,14 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-17 PR for G3.17d (Opus 5.5): **Alzheimer's 28 curated-GO-placed genes searched as an open search; 10 join
+  at the 2-paper bar (genes 0 to 10 of 51).** ADAM10, ABCA7, BIN1, SORL1, PICALM, ABI3, APH1B, PLCG2, MME, PSEN1.
+  PSEN2 and GRN one paper (GRN's second was its own preprint, turned down); CD33 contested (1 paper each way); 15 genes
+  no sound quote. 300 papers, 44 sound quotes (40 supporting, 4 refuting), Opus recheck; no
+  person has checked the marks. 9 step rows + 4 decision rows signed the links (read every basis, G3.17l): ABCA7
+  flipped to lowers, PLCG2 moved to step 5, ACE/TSPOAP1 signed on the bare step-3 GO term. Europe PMC was down, so
+  PubMed abstracts only (no full text): yield is a floor, rerun is G3.17d-a. g3.py still shows 0 (the Alzheimer's
+  model is not registered in `lean_models.json`, as CAD's is not). `docs/g3-joins.md` "G3.17d".
 - 2026-12-17 pull request 227 (G3.15ac, Opus 5.5): **Rett syndrome lowest share 17.4 to 21.7 percent (symptoms 8
   to 10 of 46).** PubMed abstract sentence search (Europe PMC 503) gave hand seeds; autistic behaviour joined (spine
   loss leads to autism-like behaviour, 34781058, 33550075), and the soma-size step's incoming link is sound (16446138,

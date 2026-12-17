@@ -2,6 +2,15 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-17 (G3.17d: Alzheimer's 28 GO-placed genes, open search)
+
+- **Alzheimer's genes 0 to 10 of 51 at the 2-paper bar.** ADAM10, ABCA7, BIN1, SORL1, PICALM, ABI3, APH1B, PLCG2, MME
+  and PSEN1 join (300 papers, PubMed abstracts only since Europe PMC was down, Opus recheck; 44 sound quotes, 40
+  supporting and 4 refuting). PSEN2 and GRN have one paper each, CD33 one paper each way, 15 genes none. The first
+  write-up said 12: it counted CD33 (one supporting, one refuting) and GRN, whose two papers are one article and its
+  own bioRxiv preprint (36865171 turned down as a duplicate of 37974165). No person has checked the marks.
+  `docs/g3-joins.md`, "G3.17d".
+
 ## 2026-12-17 (G3.15ac: Rett syndrome, autistic behaviour and absent speech)
 
 - **Rett syndrome's lowest share 17.4 to 21.7 percent (symptoms 8 to 10 of 46).** Hand seeds from a PubMed sentence
