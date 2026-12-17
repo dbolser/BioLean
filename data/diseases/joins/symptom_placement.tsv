@@ -55,6 +55,7 @@ gaucher_disease	HP:0001622	Premature birth			UBERON:0000323 late embryo
 gaucher_disease	HP:0001640	Cardiomegaly			UBERON:0000948 heart		
 gaucher_disease	HP:0001653	Mitral regurgitation			UBERON:0002135 mitral valve		34072542
 gaucher_disease	HP:0001789	Hydrops fetalis			UBERON:0000922 embryo		
+gaucher_disease	HP:0001790	Nonimmune hydrops fetalis			UBERON:0000922 embryo		8929950
 gaucher_disease	HP:0001876	Pancytopenia			UBERON:0002390 hematopoietic system		
 gaucher_disease	HP:0001882	Decreased total leukocyte count			UBERON:0002390 hematopoietic system; UBERON:0002405 immune system		
 gaucher_disease	HP:0001928	Abnormality of coagulation			UBERON:0002390 hematopoietic system		
@@ -108,7 +109,9 @@ gaucher_disease	HP:0007479	Congenital nonbullous ichthyosiform erythroderma			UB
 gaucher_disease	HP:0007549	Desquamation of skin soon after birth			UBERON:0000323 late embryo; UBERON:0002097 skin of body		
 gaucher_disease	HP:0007759	Opacification of the corneal stroma			UBERON:0001777 substantia propria of cornea		
 gaucher_disease	HP:0007885	Slowed horizontal saccades			UBERON:0000019 camera-type eye		
+gaucher_disease	HP:0007957	Corneal opacity			UBERON:0000964 cornea		
 gaucher_disease	HP:0007975	Hypometric horizontal saccades			UBERON:0000019 camera-type eye		
+gaucher_disease	HP:0008064	Ichthyosis			UBERON:0002097 skin of body		
 gaucher_disease	HP:0008551	Microtia			UBERON:0001691 external ear		
 gaucher_disease	HP:0008872	Feeding difficulties in infancy			UBERON:0001007 digestive system		
 gaucher_disease	HP:0010307	Stridor			UBERON:0001004 respiratory system		22713811
@@ -171,6 +174,7 @@ fabry_disease	HP:0012532	Chronic pain	HP:0012531 Pain (parent)	Peripheral small-
 fabry_disease	HP:0012702	Tenesmus			UBERON:0000059 large intestine		
 fabry_disease	HP:0032567	Lipiduria			UBERON:0001008 renal system		26124059
 fabry_disease	HP:0032568	Urinary mulberry cells			UBERON:0001008 renal system		28593486
+fabry_disease	HP:0034864	Decreased alpha-galactosidase A activity					
 fabry_disease	HP:0100543	Cognitive impairment			UBERON:0001016 nervous system		
 fabry_disease	HP:0100579	Mucosal telangiectasiae	HP:0000524 Conjunctival telangiectasia (child)	Ocular glycosphingolipid deposition	UBERON:0002049 vasculature; UBERON:0002097 skin of body	Cutaneous vascular glycosphingolipid storage	
 fabry_disease	HP:0100585	Telangiectasia of the skin			UBERON:0002049 vasculature; UBERON:0002097 skin of body	Cutaneous vascular glycosphingolipid storage	
@@ -245,6 +249,8 @@ achondroplasia	HP:0008414	Lumbar kyphosis in infancy			UBERON:0006074 lumbar reg
 achondroplasia	HP:0008450	Narrow vertebral interpedicular distance	HP:0008457 Caudal interpedicular narrowing (child)	Cranial-base and vertebral synchondrosis dysplasia	UBERON:0010358 arch of centrum of vertebra		16411219
 achondroplasia	HP:0008921	Neonatal short-limb short stature	HP:0008873 Disproportionate short-limb short stature (parent)	Reduced longitudinal growth of endochondral bones	UBERON:0002101 limb		
 achondroplasia	HP:0011968	Feeding difficulties			UBERON:0001007 digestive system		16411219
+achondroplasia	HP:0045086	Knee joint hypermobility			UBERON:0001485 knee joint		
+achondroplasia	HP:0045087	Hip joint hypermobility			UBERON:0001486 hip joint		
 achondroplasia	HP:0100864	Short femoral neck			UBERON:0007119 neck of femur		
 achondroplasia	HP:6000920	Craniocervical junction constriction			UBERON:0002413 cervical vertebra		33103849
 rett_syndrome	HP:0000164	Abnormality of the dentition			UBERON:0003672 dentition		
@@ -283,6 +289,8 @@ rett_syndrome	HP:6001483	Loss of acquired spoken language	HP:0002376 Development
 adrenoleukodystrophy	HP:0000011	Neurogenic bladder			UBERON:0001255 urinary bladder		
 adrenoleukodystrophy	HP:0000504	Abnormality of vision			UBERON:0000019 camera-type eye		
 adrenoleukodystrophy	HP:0000505	Visual impairment			UBERON:0000019 camera-type eye		
+adrenoleukodystrophy	HP:0000572	Visual loss			UBERON:0000019 camera-type eye		
+adrenoleukodystrophy	HP:0000708	Atypical behavior			UBERON:0001016 nervous system		
 adrenoleukodystrophy	HP:0000709	Psychosis			UBERON:0001016 nervous system		
 adrenoleukodystrophy	HP:0000718	Aggressive behavior			UBERON:0001016 nervous system		
 adrenoleukodystrophy	HP:0000726	Dementia			UBERON:0001016 nervous system		
@@ -311,6 +319,7 @@ adrenoleukodystrophy	HP:0002070	Limb ataxia			UBERON:0010707 appendage girdle co
 adrenoleukodystrophy	HP:0002078	Truncal ataxia			UBERON:0002100 trunk		
 adrenoleukodystrophy	HP:0002143	Abnormal spinal cord morphology			UBERON:0002240 spinal cord		
 adrenoleukodystrophy	HP:0002180	Neurodegeneration			UBERON:0001017 central nervous system		
+adrenoleukodystrophy	HP:0002196	Myelopathy			UBERON:0001049 neural tube; UBERON:0002240 spinal cord		
 adrenoleukodystrophy	HP:0002213	Fine hair			UBERON:0001037 strand of hair		
 adrenoleukodystrophy	HP:0002283	Global brain atrophy			UBERON:0000955 brain; UBERON:0001017 central nervous system		
 adrenoleukodystrophy	HP:0002311	Incoordination			UBERON:0000468 multicellular organism		
@@ -347,6 +356,7 @@ adrenoleukodystrophy	HP:0008207	Primary adrenal insufficiency	HP:0000846 Adrenal
 adrenoleukodystrophy	HP:0008768	Abnormal sexual behavior			UBERON:0001016 nervous system		
 adrenoleukodystrophy	HP:0008969	Leg muscle stiffness			UBERON:0006067 musculature of hindlimb zeugopod		
 adrenoleukodystrophy	HP:0009053	Distal lower limb muscle weakness			UBERON:0001630 muscle organ; UBERON:0010890 pelvic complex muscle		
+adrenoleukodystrophy	HP:0009830	Peripheral neuropathy			UBERON:0000010 peripheral nervous system		
 adrenoleukodystrophy	HP:0010284	Intra-oral hyperpigmentation			UBERON:0003729 mouth mucosa		
 adrenoleukodystrophy	HP:0011733	Abnormality of adrenal physiology	HP:0000846 Adrenal insufficiency (child)	Adrenocortical dysfunction	UBERON:0002369 adrenal gland		
 adrenoleukodystrophy	HP:0011749	Adrenocorticotropic hormone excess			UBERON:0002196 adenohypophysis		
@@ -359,6 +369,7 @@ adrenoleukodystrophy	HP:0031845	Abnormal libido			UBERON:0000990 reproductive sy
 adrenoleukodystrophy	HP:0040078	Axonal degeneration			UBERON:0000010 peripheral nervous system		
 adrenoleukodystrophy	HP:0040307	Male sexual dysfunction			UBERON:0000079 male reproductive system		
 adrenoleukodystrophy	HP:0100291	Delayed somatosensory central conduction time			UBERON:0000010 peripheral nervous system; UBERON:0001016 nervous system		
+adrenoleukodystrophy	HP:0100543	Cognitive impairment			UBERON:0001016 nervous system		
 adrenoleukodystrophy	HP:0100639	Erectile dysfunction			UBERON:0000079 male reproductive system		
 adrenoleukodystrophy	HP:0100816	Lip hyperpigmentation	HP:0000953 Hyperpigmentation of the skin (parent)	Adrenocortical dysfunction	UBERON:0001833 lip; UBERON:0002097 skin of body		
 adrenoleukodystrophy	HP:0410263	Brain imaging abnormality			UBERON:0001016 nervous system		
@@ -391,6 +402,7 @@ cystinosis	HP:0002926	Abnormality of thyroid physiology	HP:0000821 Hypothyroidis
 cystinosis	HP:0003016	Metaphyseal widening			UBERON:0001438 metaphysis		
 cystinosis	HP:0003111	Abnormal circulating electrolyte concentration	HP:0002148 Hypophosphatemia (child); HP:0002900 Hypokalemia (child); HP:0002901 Hypocalcemia (child); HP:0002902 Hyponatremia (child)	Electrolyte wasting, rickets, and growth failure			
 cystinosis	HP:0003126	Low-molecular-weight proteinuria	HP:0000093 Proteinuria (parent)	Proximal tubule cell dysfunction and renal Fanconi syndrome	UBERON:0001008 renal system		31672123
+cystinosis	HP:0003155	Elevated circulating alkaline phosphatase concentration					
 cystinosis	HP:0003202	Skeletal muscle atrophy			UBERON:0018254 skeletal musculature		
 cystinosis	HP:0003251	Male infertility			UBERON:0000468 multicellular organism		
 cystinosis	HP:0003358	Elevated intracellular cystine					10444339

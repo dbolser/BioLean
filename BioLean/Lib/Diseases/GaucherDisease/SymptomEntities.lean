@@ -1,0 +1,26 @@
+import BioLean.Lib.Diseases.GaucherDisease
+
+/-! Checklist symptoms the DisMech skeleton does not name, placed under a step by HPO's is_a hierarchy or by
+anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/diseases/symptom_placement.py links`. Do not edit by hand. -/
+
+namespace BioLean.Diseases.GaucherDisease
+
+def p_microcephaly : Entity .phenotype := ⟨"HP:0000252", "Microcephaly"⟩
+def p_abnormalityOfTheEye : Entity .phenotype := ⟨"HP:0000478", "Abnormality of the eye"⟩
+def p_esotropia : Entity .phenotype := ⟨"HP:0000565", "Esotropia"⟩
+def p_supranuclearGazePalsy : Entity .phenotype := ⟨"HP:0000605", "Supranuclear gaze palsy"⟩
+def p_abnormalityOfTheSkeletalSystem : Entity .phenotype := ⟨"HP:0000924", "Abnormality of the skeletal system"⟩
+def p_spasticity_2 : Entity .phenotype := ⟨"HP:0001257", "Spasticity"⟩
+def p_hypertonia : Entity .phenotype := ⟨"HP:0001276", "Hypertonia"⟩
+def p_hepatosplenomegaly : Entity .phenotype := ⟨"HP:0001433", "Hepatosplenomegaly"⟩
+def p_hypersplenism : Entity .phenotype := ⟨"HP:0001971", "Hypersplenism"⟩
+def p_cerebralAtrophy : Entity .phenotype := ⟨"HP:0002059", "Cerebral atrophy"⟩
+def p_bilateralTonicClonicSeizure : Entity .phenotype := ⟨"HP:0002069", "Bilateral tonic-clonic seizure"⟩
+def p_generalizedMyoclonicSeizure : Entity .phenotype := ⟨"HP:0002123", "Generalized myoclonic seizure"⟩
+def p_increasedSusceptibilityToFractures : Entity .phenotype := ⟨"HP:0002659", "Increased susceptibility to fractures"⟩
+def p_abnormalBoneStructure : Entity .phenotype := ⟨"HP:0003330", "Abnormal bone structure"⟩
+def p_decreasedBodyWeight : Entity .phenotype := ⟨"HP:0004325", "Decreased body weight"⟩
+def p_increasedCirculatingImmunoglobulinConcentration : Entity .phenotype := ⟨"HP:0010702", "Increased circulating immunoglobulin concentration"⟩
+def p_abnormalityOfMovement : Entity .phenotype := ⟨"HP:0100022", "Abnormality of movement"⟩
+
+end BioLean.Diseases.GaucherDisease

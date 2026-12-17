@@ -1,6 +1,7 @@
 import BioLean.Lib.Diseases.GaucherDisease.Statements
+import BioLean.Lib.Diseases.GaucherDisease.SymptomStatements
 
-/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/gaucher_disease_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/gaucher_disease_links.json` and `data/evidence/gaucher_disease_symptom_links.json`. Do not edit by hand.
 One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
 
 namespace BioLean.Diseases.GaucherDisease
@@ -35,5 +36,6 @@ def chain_st_gba1AssociatedAlphaSynucleinProteostasis_parkinsonism := viaPhenoty
 def chain_st_splenicSequestration_anemia := lit st_splenicSequestration_anemia
 def chain_st_splenicSequestration_thrombocytopenia := lit st_splenicSequestration_thrombocytopenia
 def chain_st_lysolipidReactiveBCellStimulation_monoclonalGammopathy := viaPhenotype (viaPhenotype (viaProcess (viaActivity (lit st_gba1Mutation_glucocerebrosidaseDeficiency) (lit st_glucocerebrosidaseDeficiency_impairedSphingolipidCatabolism)) (lit st_impairedSphingolipidCatabolism_glucosylsphingosineAccumulation)) (lit st_glucosylsphingosineAccumulation_lysolipidReactiveBCellStimulation)) (lit st_lysolipidReactiveBCellStimulation_monoclonalGammopathy)
+def chain_st_glucocerebrosidaseDeficiency_ichthyosis := viaActivity (lit st_gba1Mutation_glucocerebrosidaseDeficiency) (lit st_glucocerebrosidaseDeficiency_ichthyosis)
 
 end BioLean.Diseases.GaucherDisease

@@ -7032,6 +7032,93 @@ Rerun (cached):
         BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean \
         data/evidence/alzheimers_symptom_links.json BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
 
+## G3.15ad: skeleton symptoms with no link in, placed by hand (adrenoleukodystrophy, Gaucher disease)
+
+**Adrenoleukodystrophy symptoms 3 to 5 of 92 (3.3 to 5.4 percent) and steps 5 to 9 of 10; Gaucher disease symptoms
+11 to 12 of 147 (7.5 to 8.2 percent).** Both lowest shares are still set by symptoms. Atypical behavior and peripheral
+neuropathy join adrenoleukodystrophy; ichthyosis joins Gaucher disease. The four cerebral steps of adrenoleukodystrophy
+(astrocyte dysfunction, blood-brain barrier, microglia, inflammatory cerebral demyelination) now lie on a derivation to
+a symptom, so its steps rise with it.
+
+**The list was smaller than the board said.** G3.21a-d-c counted skeleton symptoms no DisMech link reaches. It did not
+see hand links in `<slug>_links.json`, so achondroplasia's 7 hand links of G3.15n (macrocephaly, frontal and parietal
+bossing, kyphosis, hyperlordosis, anteverted nares, floppy infant) were counted again. `placements` now counts a hand
+link as reaching its symptom (`hand_reached`; `hand_symptom_links` moved here from `symptom_seed_papers.py`). The
+corrected counts: achondroplasia 2 (knee and hip joint hypermobility, which G3.15n left because no step explains joint
+laxity), adrenoleukodystrophy 5, Gaucher 3, cystic fibrosis 3, malaria 3, Fabry 1, cystinosis 1.
+
+**Step out (TODO rule 4): can an import place them? No.** Neither HPO's is_a hierarchy nor anatomy places any of the 8
+(adrenoleukodystrophy and Gaucher), since the skeleton links no relative of theirs and their steps carry few UBERON
+locations. HPO's annotations cite no paper that says a mechanism. So a person placed them (`symptom_placement.HAND`):
+
+| symptom | placed under |
+|---|---|
+| visual loss, atypical behavior, cognitive impairment (ALD) | inflammatory cerebral demyelination |
+| myelopathy (ALD) | adrenomyeloneuropathy spinal cord axonopathy |
+| peripheral neuropathy (ALD) | the same, and very long-chain fatty acid accumulation |
+| nonimmune hydrops fetalis (Gaucher) | visceral reticuloendothelial infiltration, and glucocerebrosidase deficiency |
+| corneal opacity (Gaucher) | glucocerebrosidase deficiency |
+| ichthyosis (Gaucher) | glucocerebrosidase deficiency, and impaired sphingolipid catabolism |
+
+`symptom_placement.py links` also wrote the HPO-import placements of both diseases into the same files (ALD 11
+symptoms, Gaucher 17). They were not searched here; they are G3.15p's.
+
+**Search (2026-12-17), Europe PMC up.** Only the 11 hand links: Opus queries and extraction, Haiku checker, 12
+papers a link beyond seeds, then an Opus recheck of every quote (`symptoms-opus`), then `review --recheck`. The
+Opus recheck turned down the catabolism link's one quote because it names glucocerebrosidase deficiency, the other
+link's agent. So both ichthyosis links got hand seeds (`HAND_SEEDS`: that review, 41399042, and the epidermal-barrier
+papers 8163674, 8473508, 18245815, 8825398, 21982627) and were read again on seeds only (`--keep-earlier --max-papers
+0`, Opus checker). Cost $2.24 + $1.77 search, $0.62 recheck, $0.64 seed reread.
+
+| | links | quotes | Haiku sound | Opus sound | joined |
+|---|---|---|---|---|---|
+| adrenoleukodystrophy | 6 | 17 | 2 | 2 | 2 |
+| Gaucher disease | 5 | 9 (first round 5) | 1 | 1 | 1 |
+
+- **Joined.**
+  - Atypical behavior ← inflammatory cerebral demyelination: "lesions in the frontal white matter can produce severe
+    symptoms (especially behavioral), while the Loes score is still low" (22889154, X-ALD guidelines).
+  - Peripheral neuropathy ← very long-chain fatty acid accumulation: "increased VLCFA in gangliosides of lipid rafts
+    causing altered axonal Kv1 channels in Schwann cells leading to peripheral neuropathy" (31909500, a review of the
+    Abcd1 mouse work).
+  - Ichthyosis ← glucocerebrosidase deficiency: "deficiency or severely diminished activity of glucocerebrosidase
+    abolishes ceramide generation in the stratum corneum, leading to ichthyosiform skin changes" (41399042, an atopic
+    dermatitis review citing Gaucher type 2).
+- **No sound quote.** Visual loss, cognitive impairment, myelopathy, AMN → peripheral neuropathy, hydrops, corneal
+  opacity, catabolism → ichthyosis. The papers list these as features of the disease form ("CALD presents with ...
+  vision loss"), never as caused by the step. Holleran's 1994 abstract (8163674) puts the enzyme's job and the
+  ichthyosis side by side without saying one causes the other.
+- **D5 read (lead, Opus 5.5).** All 3 sound quotes name the symptom or an exact HPO synonym ("behavioral" symptoms;
+  "ichthyosiform skin changes", HPO's "Ichthyosiform abnormality of the skin"). All kept.
+- **Cautions.** No person has checked the marks. Each join rests on one review; the neuropathy one is mouse work.
+- **Not done.** Cystic fibrosis's 3 (bronchiectasis, exocrine pancreatic insufficiency, malabsorption) are skeleton
+  steps as well as checklist symptoms: a placed link from the step leading into them would repeat a step link. The
+  better shape may be to count a step whose term is the checklist symptom as that symptom (a `g3.py` mapping), not a
+  new link. Malaria (thrombocytopenia, headache, myalgia), Fabry (decreased alpha-galactosidase A activity, a lab
+  value) and cystinosis (raised alkaline phosphatase) were not reached.
+
+Rerun (cached):
+
+    uv run python scripts/diseases/symptom_placement.py links adrenoleukodystrophy   # and gaucher_disease
+    D=data/evidence/<slug>; NEW=<the link ids whose placed_by starts "hand">
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/<slug>_symptom_links.json --ids $NEW \
+        --out $D/symptoms --lean BioLean/Lib/Diseases/<Module>/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 12 \
+        --link-workers 3 --workers 2
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/<slug>_symptom_links.json --ids $NEW \
+        --quotes $D/symptoms-opus/all-quotes.tsv --out $D/symptoms-opus --checker-model opus --workers 4
+    # Gaucher only: the two ichthyosis links again on their hand seeds
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/gaucher_disease_symptom_links.json \
+        --ids glucocerebrosidaseDeficiency__ichthyosis,impairedSphingolipidCatabolism__ichthyosis --keep-earlier \
+        --max-papers 0 --out $D/symptoms --searcher-model opus --extractor-model opus --checker-model opus \
+        --rejected $D/symptoms-rejected.tsv --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/<slug>_symptom_links.json \
+        --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/<Module>/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/<slug>_links.json \
+        BioLean/Lib/Diseases/<Module>/Statements.lean BioLean/Lib/Diseases/<Module>/Chains.lean \
+        data/evidence/<slug>_symptom_links.json BioLean/Lib/Diseases/<Module>/SymptomStatements.lean
 ## G3.21a-d-b: Alzheimer's symptom search rerun on Europe PMC
 
 **No change in coverage: symptoms stay 6 of 43 (14.0 percent, after G3.21a-d-c joined apathy), steps 16 of 31, and

@@ -185,3 +185,25 @@ def test_a_branch_placement_stands_in_for_one_hand_entry_a_term(tmp_path, monkey
     monkeypatch.setattr(sp, "HAND", {"x": {"HP:3": []}})
     data, _ = sp.placed_links(sk, "x", rows, hp, {}, {}, {})
     assert "HP:3" not in {x["item_id"] for x in data["links"]}
+
+
+def test_hand_symptom_links_finds_the_symptom_by_its_lean_target():
+    written = [
+        {"id": "a__p_x", "hand": True, "lean": {"claim": ".effect s_a .pos (.phenotype p_x)"}},
+        {"id": "a__p_y", "lean": {"claim": ".effect s_a .pos (.phenotype p_y)"}},  # not a hand link
+        {"id": "a__s_b", "hand": True, "lean": {"claim": ".effect s_a .pos (.phenotype s_b)"}},  # a step
+    ]
+    assert sp.hand_symptom_links(written, {"p_x": "HP:1", "p_y": "HP:2"}) == [("HP:1", "a__p_x")]
+
+
+def test_a_skeleton_symptom_a_hand_link_reaches_is_not_placed_again(tmp_path, monkeypatch):
+    """G3.15ad: achondroplasia's hand links (G3.15n) sit in the skeleton links file, which DisMech's links do not show."""
+    hp, uberon = obos(tmp_path)
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: {"HP:3": ("Limb pain", [])})
+    monkeypatch.setattr(sp.sl, "EVIDENCE_DIR", tmp_path)
+    sk = skeleton()
+    sk.symptoms.append(Node("p_limbAche", "Limb ache", "phenotype", "HP:3", "", "symptom"))  # named, but no link
+    assert [r["hpo_id"] for r in sp.placements(sk, "x", hp, uberon)] == ["HP:3"]
+    (tmp_path / "x_links.json").write_text(json.dumps({"links": [{"id": "h", "hand": True, "lean": {
+        "claim": ".effect s_boneInfarction .pos (.phenotype p_limbAche)"}}]}))
+    assert sp.placements(sk, "x", hp, uberon) == []
