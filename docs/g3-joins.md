@@ -7401,3 +7401,71 @@ Rerun (cached):
     (cat $D/symptoms-opus/marks.tsv; tail -n +2 $D/symptoms-opus-neuropsych/marks.tsv; \
         tail -n +2 $D/symptoms-opus-motor/marks.tsv) > $D/symptoms-opus-combined/marks.tsv
     # then review and skeleton_chains.py exactly as in G3.21a-d-c
+
+## G3.21a-d-e: Alzheimer's disease, four links one paper short read again on hand seeds
+
+**Alzheimer's symptoms 7 to 9 of 43 (16.3 to 20.9 percent): apraxia and sleep-wake cycle disturbance join. Steps 17
+to 18 of 31 (Cortical and Entorhinal Neuronal Loss now lights, through apathy). The lowest share stays genes, 7 of 51
+(13.7 percent).** G3.21a-d-c left five links one paper short after 12 to 29 papers each. A person found candidate
+papers by Europe PMC title search (clinicopathological, stereology and tau PET papers), added them as hand seeds
+(`symptom_placement.HAND_SEEDS["alzheimers"]`, and in the links file's `seed_pmids`), and the links were read again
+on the seeds only. 3 of 4 reach the 2-paper bar. Confusion was not reseeded: no paper found by title search says
+tangles cause confusion (the hits are about delirium, which the meaning does not count).
+
+**Step out (TODO rule 4).** No import carries these: HPO's annotations cite no mechanism paper, and the papers that
+say it are clinicopathological, so hand seeds were the route, as the board proposed.
+
+**Search (2026-12-17).** Europe PMC search up, its full text down (503 and time-outs), so the G3.24 fallback read
+PMC's copies. `run --keep-earlier --max-papers 0` (seeds only, no new search), Opus 5.5 extraction, Haiku 5.5
+checker; then an Opus recheck of the 12 new quotes (`symptoms-opus-hand`, appended to `symptoms-opus-combined`);
+then `review`. Search $0.70, recheck $0.32.
+
+| link | new seeds | new quotes | Opus sound (new) | papers with a sound quote |
+|---|---|---|---|---|
+| Cortical and Entorhinal Neuronal Loss → apathy | 5 | 4 | 1 | 1 → 2 |
+| Neurofibrillary Tangle Formation → apraxia | 3 | 2 | 1 | 1 → 2 |
+| Neurofibrillary Tangle Formation → language impairment | 5 | 1 | 0 | 1 |
+| Neurofibrillary Tangle Formation → sleep-wake cycle disturbance | 4 | 4 | 3 | 1 → 4 |
+
+- **Joined: apraxia (HP:0002186).** 17028557 (review: "progression of tauopathy in neocortical areas fully explains
+  the progressive clinical deficits of AD, from memory loss to aphasia, apraxia, agnosia") and 39626130 (tau PET in
+  33 patients: "tau pathology in praxis-related brain motor networks may contribute to apraxic deficits in AD").
+- **Joined: sleep-wake cycle disturbance (HP:0006979).** 42694129 (earlier), 31416793 (stereology of the
+  wake-promoting nuclei: "AD-tau driven degeneration of the arousal system should be included in the models
+  explaining sleep-wake disturbances in AD"), 34500400 (review: "sleep disruption caused by early tau-driven
+  degeneration ... AD-tau-related sleep cycle disturbances") and 42565246 (mouse, tau in the dorsal raphe: "5-HT Tau
+  and non5HT Tau further disrupt sleep-wake orchestration").
+- **Now at the bar, no new symptom: Cortical and Entorhinal Neuronal Loss → apathy** (apathy joined in G3.21a-d-c).
+  42952837 (earlier) and 23890751 ("Localized cortical neurodegeneration may contribute to the pathophysiology of
+  apathy", after baseline temporal and parietal atrophy predicted worsening apathy). It lights the cortical neuron
+  loss step.
+- **Turned down (association only), Opus:** 20872914 and 23793818 (apathy "associated with" regional atrophy), the
+  correlation sentence of 39626130, 24574501 (tangles "more intense in the language-dominant hemisphere" names no
+  language impairment), the timing sentence of 34500400.
+- **D5 read (lead, Opus 5.5).** Every sound quote names the symptom itself or an exact synonym: "apraxia", "apraxic
+  deficits", "sleep-wake disturbances", "sleep cycle disturbances", "sleep-wake orchestration" (disrupted). The last
+  is the loosest wording; the joined link holds without it (3 other papers).
+- **Cautions.** No person has checked the marks. Two of the joins rest on hedged quotes ("may contribute"), counted as
+  G3.21a-d-c counted them for apathy; apraxia's other paper is a 2006 review. One sleep paper is mouse work. The
+  Haiku pass marked 42694129's and 43079857's earlier quotes unsound this time (both Opus-sound in
+  `symptoms-opus-combined`, which wins), so a Haiku re-read is not stable on these links. `summary.json`'s
+  `papers_read` for the four links now counts only this seed run (it replaces the earlier count).
+- **Not done.** Language impairment and confusion stay one paper short. The four other one-paper-short links of
+  G3.21a-d-b (synaptic dysfunction → dementia, interneuron dysfunction → generalized-onset seizure,
+  autophagy-lysosomal dysfunction → senile plaques, N-glycan hyperglycosylation → cognitive impairment) were not
+  reached.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers
+    IDS=corticalAndEntorhinalNeuronalLoss__apathy,neurofibrillaryTangleFormation__apraxia,neurofibrillaryTangleFormation__languageImpairment,neurofibrillaryTangleFormation__sleepWakeCycleDisturbance
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --link-workers 4 --workers 2
+    # $D/symptoms-opus-hand/all-quotes.tsv: the rows of $D/symptoms/marks.tsv that the run added
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_symptom_links.json \
+        --ids $IDS --quotes $D/symptoms-opus-hand/all-quotes.tsv --out $D/symptoms-opus-hand \
+        --checker-model opus --workers 4
+    # append $D/symptoms-opus-hand/marks.tsv (no header) to $D/symptoms-opus-combined/marks.tsv
+    # then review and skeleton_chains.py exactly as in G3.21a-d-c

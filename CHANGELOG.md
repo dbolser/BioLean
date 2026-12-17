@@ -2,6 +2,15 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-17 (G3.21a-d-e: Alzheimer's links one paper short, read on hand seeds)
+
+- **Alzheimer's symptoms 7 -> 9 of 43 (apraxia, sleep-wake cycle disturbance); steps 17 -> 18 of 31; lowest share
+  unchanged (genes, 13.7 percent).** Seeding four short links with clinicopathological and tau PET papers found by
+  title search, then reading only those seeds, joined 3 of 4 for about $1. Most hand-picked papers still report
+  association ("associated with", "correlation"), which the Opus check turns down; the joins rest on the few that
+  say tau or atrophy explains or contributes to the sign, two of them hedged. Language impairment and confusion stay
+  short. `docs/g3-joins.md`, "G3.21a-d-e".
+
 ## 2026-12-17 (C16: Attack2.Neurogenesis at a third of the memory)
 
 - **Peak memory 17.3 GiB -> 6.0 GiB; build time 30 min -> 35 min; every theorem and statement unchanged.** Measured on
