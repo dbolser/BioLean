@@ -48,19 +48,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
+  their articles from PubMed for every PMID in our evidence. Done for PR 228 (no new pair; GRN pinned by hand). Run
+  `uv run python scripts/evidence/paper_versions.py` on main after colorectal's PR 229, commit any new rows, rerun `g3.py`.
+- **G3.22-b Do later versions of one review count once?** (decision, tiny; from G3.22). PubMed links Cochrane updates
+  by `UpdateIn` as it does preprints. G3.22 pinned one pair by hand (CD008482, cystic fibrosis) and collapses only
+  preprints automatically. Should every `UpdateIn` pair count as one paper? Check how many links it would touch first.
 - **G3.23 Step out: import sentence-level gene-disease co-mentions instead of searching gene by gene** (small, try
   first; coordinator step-out, 2026-12-17). The G3.17 gene searches (Alzheimer's 28, colorectal 22, type 2 diabetes 14,
   MS 9, T1D 5) each query papers one gene at a time. Europe PMC's Annotations API (text-mined gene and disease
   mentions with the sentence) and JensenLab DISEASES (text-mining scores with PMIDs) could hand each search its seed
   sentences in one bulk pull. Sample 10 genes already judged by hand (Parkinson's, RA): how many sound quotes would the
   import have found? Adopt only if it finds at least half. Europe PMC may still be 503; DISEASES is a flat download.
-- **G3.22 Guard the join bar against two counting bugs** (small; from PR 228 Codex review, 2026-12-17). Codex caught
-  two ways a gene passed the 2-sound-paper bar wrongly: (a) a bioRxiv preprint PMID and its published-article PMID
-  counted as two distinct papers (GRN); (b) one supporting + one refuting sound quote counted as two supports (CD33).
-  Both are being fixed in PRs 228/229. Add a check to the counting code (`g3.py` / the summary step) so a gene counts
-  only distinct SUPPORTING papers and collapses preprint/published duplicates (same title+authors, or a known
-  preprint->published PMID map), with a test. Then re-audit the already-merged gene searches (Parkinson's, RA, CAD,
-  type 2 diabetes, asthma) for the same two bugs and record the audit.
 - **G3.21 Register the coronary artery disease, Alzheimer's and colorectal cancer models in `lean_models.json`** (tiny;
   from PRs 224, 228 and colorectal's PR). `g3.py` shows all three at 0 percent because none is registered, so their
   joined genes (CAD SH2B3; Alzheimer's 10 of 51; colorectal BMP2, ERBB2, FBXO11, PIK3CA, SH2B3 = 5 of 55) are counted
@@ -1178,7 +1177,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-17 PR TBD (G3.17e, Opus 4.8): **colorectal cancer's 22 curated-GO-placed genes searched as an open search;
+- 2026-12-17 pull request 230 (G3.22, Opus 5.5): **the join bar counts each supporting paper once; no merged count
+  moves.** A preprint and its article are one paper (`data/evidence/paper_versions.tsv`, from PubMed's `UpdateIn`
+  links); tests pin PR 228's GRN and CD33 cases. Audit: Parkinson's 27, RA 41, T2D 14, asthma 10, CAD 1 genes hold;
+  6 of 3,783 PMIDs are preprints, none beside its article; 7 gene links pass only if a refute counts, none claimed.
+  `docs/g3-joins.md`, "G3.22".
+- 2026-12-17 pull request 229 (G3.17e, Opus 4.8): **colorectal cancer's 22 curated-GO-placed genes searched as an open search;
   5 join (genes 0 -> 5 of 55).** BMP2 (raises EMT-linked invasion), ERBB2 and PIK3CA (raise PI3K/AKT), FBXO11 (lowers
   EMT invasion), SH2B3 (lowers PI3K/AKT) reach the 2-paper bar. Colorectal's model had no joins before, so the lowest
   share stays 0 (symptoms, steps, treatments all 0). Europe PMC was down, so PubMed abstracts only: yield is a floor,
