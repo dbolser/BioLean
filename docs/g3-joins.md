@@ -3028,6 +3028,60 @@ place 216 locus genes, and a mechanism model should not be scored on mechanisms 
     uv run python scripts/diseases/gene_routes.py type_2_diabetes --terms 40  # processes of the unplaced genes
     uv run python scripts/diseases/gene_sources.py                            # Open Targets, needs the network
 
+## G3.17v: Reactome participants as a gene seed for G3.17b, d, e
+
+**Step out before the bulk searches (rule 4). Reactome seeds 19 of the 86 genes, and the seeds are weak: a sound
+quote comes only for the handful of genes whose product *is* the step, which any search finds anyway.** Do not seed
+G3.17b/d/e from Reactome. No search was run for this check.
+
+The 86 curated GO-placed genes of G3.17b (coronary artery disease, 36), G3.17d (Alzheimer's, 28) and G3.17e
+(colorectal cancer, 22) wait on paper searches. The idea: if a gene's protein takes part in a Reactome reaction that
+already joins the skeleton step the gene is placed on, the reaction's cited papers could seed the search instead of an
+open query. `scripts/diseases/reactome_gene_seed.py` counts them. GO's `reactome2go` maps every human Reactome
+*reaction* to a molecular function only (6,591 of 6,591 lines, GO release 2026-07-26), never a process, so a reaction
+reaches a step only through a lowest-level pathway that contains it and maps to a process reaching the step (the same
+`is_a`/`part_of`, one `regulates` step and 1 percent breadth cut as `gene_steps.py`). The reaction's PubMed references
+come from the pinned release's `ReactionPMIDS.txt`; a pathway's reactions from Reactome's content service.
+
+**Counts, before any search (`data/diseases/joins/reactome_gene_seeds.tsv`):**
+
+| disease | placed genes | seeded (reaction on the same step) | with a cited PMID | distinct seed PMIDs |
+|---|---:|---:|---:|---:|
+| Coronary artery disease | 36 | **4** (COL4A1, COL4A2, LOXL4, PLG) | 4 | 36 |
+| Alzheimer's disease | 28 | **7** (ADAM10, APH1B, APOE, APP, CLU, CR1, SORL1) | 7 | 52 |
+| Colorectal cancer | 22 | **8** (AMER1, APC, AXIN2, CTNNB1, DUSP10, ERBB2, NRAS, PIK3CA) | 8 | 189 |
+| **All three** | **86** | **19** | **19** | |
+
+Every one of the 19 is a gene curated GO already places (by construction: the reaction reaches the step through the
+same GO process route), so Reactome places **no gene the search queue does not already hold**. It only offers
+alternative seed papers for 19 of the 86.
+
+**Sample quote check (12 cited abstracts across the three diseases, read by hand).** Gene-to-step, in the disease, is
+the bar (the links need a quote that the gene's product changes the step's process). The seeds split in two:
+
+- **Sound, where the gene's product is the step.** ADAM10 (PMID 10097139, 20676056: alpha-secretase cleavage of APP
+  "precludes the formation of the amyloidogenic peptides") and APP (25523424: APP processed by BACE1/γ-secretase to
+  generate Aβ) on Amyloid Plaque Formation; PIK3CA (19805105: the His1047Arg mutant, "one of the two most frequently
+  mutated oncogenes in human cancers", is activating) on PI3K/Akt/mTOR activation. These read soundly — but the gene
+  defines the step, so an open search finds the same papers.
+- **Not sound, where the gene is a pathway component.** CR1 (293688, 1386357) and CLU (8345200) sit on
+  Complement-Mediated Microglial Synapse Elimination through "Regulation of Complement cascade", but the papers are
+  complement-regulation biochemistry in erythrocytes and liposomes with no synapse or Alzheimer's context. APC
+  (10421629, 17318175) and DUSP10 (22569528) reach the Wnt/RAS step through generic Wnt-complex and ERK-cascade
+  reactions; the DUSP10 seed is a general ERK1/2 review that is not even about DUSP10. COL4A1 (19729652: "A sulfilimine
+  bond identified in collagen IV") and LOXL4 (5246001) reach Atherosclerotic Plaque Formation through collagen-fibril
+  biochemistry with no atherosclerosis. PLG's top seed on Plaque Rupture and Thrombosis (2318848) characterises the
+  plasminogen *gene's* exon structure, not any mechanism.
+
+This is the G3.12s pattern read for genes: Reactome states normal molecular function, so its PMIDs seed a disease
+mechanism link only when the molecule's normal function is the step itself. For the pathway-component genes — the
+majority, and the ones a seed would most help — the cited papers would not pass the quote bar. **Recommendation:
+G3.17b/d/e run an open search as planned; do not route their seeds through Reactome.** For the three or four
+gene-defines-step cases, the Reactome PMIDs are worth dropping into the query, no more.
+
+    uv run python scripts/diseases/reactome_gene_seed.py            # offline after the first run (content service cached)
+    uv run python scripts/diseases/reactome_gene_seed.py alzheimers
+
 ## G3.17f: Parkinson's, the 10 new curated GO-placed genes
 
 **Genes 11 to 14 of 39 (28.2 to 35.9 percent).** Genes were Parkinson's lowest share; symptoms (17 of 58, 29.3
@@ -5761,3 +5815,47 @@ Rerun (cached, so free except new NCBI fetches), then the review and render:
         --rejected data/evidence/malaria/joins/rejected.tsv --lean BioLean/Lib/Diseases/Malaria/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/malaria_join_links.json \
         BioLean/Lib/Diseases/Malaria/JoinStatements.lean BioLean/Lib/Diseases/Malaria/Joins.lean
+
+## G3.17b: coronary artery disease, the 36 curated GO-placed genes searched
+
+**Genes 1 of 36 at the 2-paper bar (SH2B3).** Open Europe PMC/PubMed search (not Reactome-seeded, per G3.17v/PR 218),
+Haiku searcher and checker at 12 papers a link, then an Opus recheck of every Haiku-sound quote. PR 224.
+
+**Sign curation (read every basis, G3.17l).** 18 of the 36 genes needed a step or decision row; the other 18 took the
+GO sign as is. Step 2 (subendothelial LDL retention) reads as a *dysfunction*, so a gene that takes part in cholesterol
+homeostasis lowers it by default (LDLR, ABCA1, ABCG5, ABCG8, APOA5); decision rows flip the pro-atherogenic genes to
+raises (PCSK9 degrades LDLR; CETP, APOC3, LIPC, LIPG). Step 3 (macrophage foam cell formation) reads *normal*, so its
+genes raise it (APOB, LPL, FTO); SCARB1 and DAB2IP flipped to lowers (reverse cholesterol transport; protective). Step
+4 (plaque formation) takes GO's "positive regulation of smooth muscle cell proliferation" as raises (CDH13, PHB1).
+CELA2A on step 6 signed raises by decision (bare "regulation of platelet aggregation").
+
+**Caveat: PubMed abstracts only.** Europe PMC answered 503 for the whole run, so the search fell back to NCBI
+E-utilities and read abstracts with no full-text paragraphs. Yield is a floor; the cached rerun on Europe PMC full text
+is G3.17b-a.
+
+**Result.** 425 papers read, 13 sound quotes after the Opus recheck.
+
+| | genes |
+|---|---|
+| **Joined, 2 supporting papers (1):** | SH2B3 (LNK deficiency accelerates arterial thrombosis and NETosis in hypercholesterolaemia, PMIDs 27430239, 34846914; its normal product lowers coagulation, matching GO's negative regulation of platelet aggregation) |
+| **One supporting paper:** | APOE (apoE stimulates NO synthase), FN1, HGFAC (coagulation), LPL (foam cells; a second quote turned down by Opus) |
+| **Sound refutation, GO sign opposite to the disease-level evidence:** | CDH13 (2 papers: CDH13 loss is atherogenic, so it lowers plaque, not raises), FTO (4), SCARB1 (1) |
+| **No sound quote (the rest):** | ABCA1, ABCG5, ABCG8, ADAMTS7, APOA5, APOB, APOC3, CELA2A, CETP, COL4A1, COL4A2, DAB2IP, FURIN, IL6R, LDLR, LIPC, LIPG, LOXL4, PCSK9, PHB1, PLG, PPARG, SERPINH1, SMAD3, ST3GAL4, SVEP1, TGFB1, UBASH3B |
+
+The three refutations are worth a reread (G3.17b-a): the GO/mechanistic sign (CDH13 raises SMC proliferation; FTO
+raises lipid storage; SCARB1 via cholesterol storage) runs opposite to the whole-disease direction the papers report.
+No person has checked the marks.
+
+    uv run python scripts/diseases/gene_steps.py links coronary_artery_disease   # writes links file + JoinEntities.lean
+    D=data/evidence/coronary_artery_disease/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/coronary_artery_disease_join_links.json \
+        --out $D --searcher-model haiku --checker-model haiku --max-papers 12 --link-workers 5 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+    awk -F'\t' 'NR==1{for(i=1;i<=NF;i++) if($i=="sound") c=i; print; next} $c=="yes"' $D/marks.tsv > ${D}-opus/haiku-sound.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/coronary_artery_disease_join_links.json \
+        --quotes ${D}-opus/haiku-sound.tsv --out ${D}-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/coronary_artery_disease_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/coronary_artery_disease_join_links.json \
+        BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean BioLean/Lib/Diseases/CoronaryArteryDisease/Joins.lean

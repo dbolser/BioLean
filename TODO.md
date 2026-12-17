@@ -50,6 +50,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `t3/cystic-fibrosis-genes-treatments`, 2026-12-17. Malaria is another agent's.
 - **G3.15aa Rett syndrome: gene and treatment joins** (MECP2 by hand on step 2, trofinetide): Opus 5.5, branch
   `t3/rett-gene-treatment-joins`, 2026-12-17.
+
 ## Ready
 
 - **G3.20 Treatment-to-step links from ChEMBL mechanisms instead of hand search** (small, step-out; from the
@@ -70,12 +71,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   storage, as Fabry's turned-down cataract quote did) and achondroplasia recurrent otitis media (HP:0000403; the
   quote says "chronic middle ear effusion"). Read each against D5; map only if the quote names the term
   (`docs/g3-joins.md`, "G3.15x: a skeleton symptom whose sound quote names the checklist's term").
-- **G3.17b/d/e: run the three gene searches as open searches, not Reactome-seeded** (bulk; from G3.17v, PR 218). G3.17v
-  settled the seed question: Reactome reactions seed only 19 of the 86 genes, all already curated-GO-placed, and a sample
-  shows the cited PMIDs give a sound gene-to-step quote only where the gene's product is the step (ADAM10, APP, PIK3CA),
-  which an open search finds anyway. So search G3.17b (CAD 36), G3.17d (Alzheimer's 28) and G3.17e (colorectal 22) with
-  the normal Europe PMC/PubMed route per G3.17l; for those 3-4 gene-defines-step cases drop the Reactome PMIDs
-  (`data/diseases/joins/reactome_gene_seeds.tsv`) into the query, no more. Do not build a Reactome gene seed route.
+- **G3.17d/e: run the two remaining gene searches as open searches, not Reactome-seeded** (bulk; from G3.17v, PR 218;
+  G3.17b done, PR 224). Search G3.17d (Alzheimer's 28) and G3.17e (colorectal 22) with the normal Europe PMC/PubMed
+  route per G3.17l; for the 3-4 gene-defines-step cases drop the Reactome PMIDs (`reactome_gene_seeds.tsv`) into the
+  query, no more. Do not build a Reactome gene seed route. Europe PMC was 503 through 2026-12-17, so the PubMed-abstract
+  fallback runs (no full-text paragraphs, lower yield); prefer a cached rerun once Europe PMC is back (delete the
+  `source: pubmed` cache records). As G3.17b, write the step/decision rows and read every `basis` before the search.
+- **G3.17b-a Rerun CAD's gene search on Europe PMC full text, and reread 3 contested signs** (tiny; from PR 224).
+  PR 224 ran on PubMed abstracts only (Europe PMC down), so yield is a floor: only SH2B3 reached the 2-paper bar (36
+  searched). Once Europe PMC is back, delete the `source: pubmed` cache records and rerun from cache (free). Three signs
+  the literature refuted (sound refutes): CDH13 (loss is atherogenic, so it lowers plaque, not raises), FTO (4 papers)
+  and SCARB1 (1); reread each `basis` and flip the decision row if the disease-level direction is settled.
 - **G1.13v-a Build Attack2 on the re-grounded closure** (tiny; from PR 206; 01b-E17 also rebuilds Attack2, so check its PR first: it may settle this). PR 206 changed `Ontology/IsA.lean`,
   which Attack2 imports, and merged without an Attack2 build: three tries were killed out of memory (its largest module
   needs about 21 GB; about 19 GB was free with other agents running). No Attack file names a changed term. Run
@@ -226,11 +232,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   only through Reactome's top-level "Extracellular matrix organization" and "Hemostasis" (CTRB1, ATP1B1, PDE5A, ...);
   ANGPTL4 by IEA GO only; FBN2 and HTRA1 also by lower Reactome pathways. Expect few to be real. Keep the ones a paper could support, as hand links beside G3.17b's 36. Do not build a
   Reactome gene route: across 9 large diseases it adds 27 genes of 784 (`docs/g3-joins.md`, "G3.17k").
-- **G3.17b Coronary artery disease: search the 36 curated GO-placed genes** (bulk; from G3.17, PR 114). 36 of 154
-  checklist genes reach a step by curated GO (27 with experimental PMID seeds, 6 of 6 specific-GO steps reached). Write
-  the gene links: `uv run python scripts/diseases/gene_steps.py links coronary_artery_disease --dry-run`, add the decision and step rows it asks for
-  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
-  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
 - **G3.17c Asthma: the 2 curated GO-placed genes not yet linked** (tiny; from G3.17, PR 114). G3.8c (PR 121) already
   linked 29 of the 31; left: TNFRSF11A (ready, but GO puts it on step 5 by bone resorption: check the fit) and RUNX1
   (needs a sign: bare "regulation of connective tissue replacement"). `uv run python scripts/diseases/gene_steps.py links asthma --dry-run`, add the decision and step rows it asks for
@@ -1154,6 +1155,13 @@ file (commit before this one) and the docs named there.
   `docs/g3-joins.md`, "G3.12r-a: malaria, the gene and treatments joined". **Next step:** rerun once Europe PMC is back
   (delete the `pubmed`-source cache records) to try for quinine, proguanil and pyrimethamine; malaria's floor is now
   the symptom search (2 of 15), the natural next task.
+
+- 2026-12-17 PR 224 (G3.17b, Opus 4.8): **CAD's 36 curated-GO-placed genes searched as an open search; SH2B3 joins
+  (1 of 36 at the 2-paper bar: LNK deficiency accelerates arterial thrombosis, so SH2B3 lowers coagulation).** Single
+  supporting quotes for APOE, FN1, HGFAC, LPL; sound refutations for CDH13 (loss is atherogenic), FTO and SCARB1 where
+  the GO sign is opposite to the disease-level evidence. Europe PMC was down, so PubMed abstracts only (no full text):
+  yield is a floor, rerun on full text is G3.17b-a. 425 papers, 13 sound quotes after the Opus recheck; no person has
+  checked the marks. `docs/g3-joins.md` "G3.17b".
 
 - 2026-12-16 pull request 221 (G3.19-a, the G3.12r part, Opus 5.5): **cystic fibrosis and malaria searched (PubMed fallback,
   Europe PMC was down the whole run).** Cystic fibrosis: symptoms 0 to 5 of 21 (failure to thrive, recurrent
