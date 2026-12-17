@@ -48,6 +48,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15ad-b + G3.15ad-a-fabry `g3.py` counts a checklist symptom that is a skeleton step** — Opus child, started 2026-12-17 ~21:00 UTC.
+- **G3.21a-d-e Alzheimer's five symptom links one paper short (hand seeds)** — Opus child, started 2026-12-17 ~21:00 UTC.
+- **G3.21a-j Colorectal abdominal pain and fatigue via mechanistic anchors** — Opus child, started 2026-12-17 ~21:00 UTC.
+- **G2.16f phrase search for mature NK T cell and the 10 cells lacking a marker or function** — Fable child, started 2026-12-17 ~21:00 UTC.
 ## Ready
 
 - **G3.21a-d-f Alzheimer's: dysarthria one paper short, the extrapyramidal and pyramidal signs at 0** (small; from
@@ -73,22 +77,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Bronchiectasis, exocrine pancreatic insufficiency and malabsorption are DisMech steps and named skeleton symptoms,
   with no link into the symptom. A placed link from the step leading into them would repeat a step link. Option:
   have `g3.py` count a step whose term is the checklist symptom as that symptom once a derivation reaches it.
-- **C18 `load_full_text` skips PMC author manuscripts on Europe PMC** (code, tiny; from G3.21a-d-b, PR 251). It reads
-  full text only when `isOpenAccess == "Y"`; the PubMed fallback sets "Y" whenever there is a PMCID, but Europe PMC
-  marks author manuscripts in PMC "N" (e.g. 31827267/PMC7268202). So `run --refetch-pubmed --keep-earlier` turned 15
-  kept full-text quotes to "not found"; `check` (which fetches any PMCID) recovered them. Gate on `pmcid` (or
-  `inPMC`) as `check` does, with a test.
-- **C16 Split or shrink `Attack2.Neurogenesis`** (code, small; from C15, PR 243). With `lake.sh attack2` the module now
-  builds alone (30 min, 17.3 GiB peak), but even alone it left only ~2 GiB free on this 30 GB machine (the rest of the
-  box held ~11 GB). Split the module or cut its memory before the machine gets busier.
 - **C18-a Next evidence run: watch the extra full-text fetches** (tiny; from C18, PR 258). `run` now asks for the full
   text of every paper with a PMCID, not only open access ones, so expect more fetches (some refused, then the
   abstract) and one cache miss per link whose papers gained full text. On the next `--keep-earlier` rerun, check that
   kept full-text quotes stay found.
-- **C17 `link_evidence.py check` is not cached for a reviewed marks file** (code, tiny; from G3.21a-d-c, PR 250).
-  Rechecking `symptoms/marks.tsv` (124 quotes) with Opus cost $3.53 and changed 5 of PR 246's verdicts although those
-  quotes were rechecked before. Find what differs in the prompt (likely the stance column after review) and key the
-  cache so an unchanged quote is free and keeps its verdict.
 - **C16-a `decide_each` for the other heavy proofs** (code, small; from C16). C16 cut `Attack2.Neurogenesis` from 17.3
   to 6.0 GiB by splitting one `decide +kernel` per list into one per entry (`decide_each`, in that module). If another
   module still peaks high (`Attack.Neurogenesis` 10.0 GB, C15), measure each theorem alone as C16 did (every other proof
@@ -974,6 +966,10 @@ Any time:
   other disease here keeps; **(c)** admit acquired-HA quotes for the *mechanistic* links only (grounds the tenase link,
   lifts steps 3/6 -> 5/6, leaves symptoms 2/24); **(d)** as (c), plus acquired-HA quotes on clot -> bleed links
   (PMID 42948504 grounds unstable clot -> prolonged bleeding, a checklist symptom, so symptoms rise above 2/24). `docs/g3-joins.md`, "G3.12i".
+  **Coordinator, 2026-12-17:** the same wall now holds colorectal at its lowest share (symptoms 5.6 percent; abdominal
+  pain and fatigue are only ever stated as presenting symptoms, G3.21a-j) and slows Alzheimer's symptoms. Option (b),
+  as one general rule (a disease-level "presents with" link counts a checklist symptom when no mechanistic link joins
+  it), would lift several diseases at once and end most of the per-symptom hand-seed searching.
 
 - **Should a narrower loss record beat a generalisation from a wider clade? (01b-r, program 01b rule 4)** In program
   01b, today's core fuses the icefish family's haemoglobin loss record with "Euteleostomi has haemoglobin" (from
