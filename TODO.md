@@ -29,7 +29,9 @@ between agents. Keep each item to one or two lines with a pointer to where the d
    so a new worktree compiles only the modules its change touches (and what imports them); modules
    any checkout has built are hard-linked in. A change to a core file is still slow: editing
    `Evidence.lean` took 9 min 37 s to rebuild (C11b), so prove such changes once. For the program 11 and 11b
-   studies, run `scripts/dev/lake.sh build Attack2` when you touch them, `Proto.AttackRules`, or what they import.
+   studies, run `scripts/dev/lake.sh attack2` (not `build Attack2`) when you touch them, `Proto.AttackRules`, or
+   what they import: it builds their imports, then each Attack2 module in its own lake call, because Lake runs
+   independent modules side by side and Neurogenesis (19 GB) beside two others nearly filled memory (01b-E17, C15).
 7. Findings go in `CHANGELOG.md`; direction in `ROADMAP.md`; code debt in `QUALITY.md`.
 
 ## Goals (Dan, 2026-12-11)
@@ -46,17 +48,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-d** Raise Alzheimer's symptoms (now the floor at 1 of 43): place unjoined symptoms on the step chains, search, chain (Opus child, coordinator, started 2026-12-17 14:50 UTC).
+- **G3.21a-e** Colorectal: join symptoms so steps and symptoms leave 0 (Opus child, coordinator, started 2026-12-17 15:05 UTC).
 - **G3.17b-a** CAD gene search rerun on full text, reread 3 contested signs (Opus child, coordinator, started 2026-12-17 14:40 UTC).
-- **C15** Build Attack2's heavy modules one at a time (Opus child, coordinator, started 2026-12-17 14:15 UTC).
-- **G3.21a (colorectal)** Sign and search colorectal cancer's skeleton links (Opus child, coordinator, started 2026-12-17 11:55 UTC).
 
 ## Ready
 
-- **C15 Build Attack2's heavy modules one at a time** (renamed from C12: id already used) (code, tiny; from 01b-E17, PR 238). `lake.sh` caps threads per
-  lean, not how many lean processes Lake runs: in 01b-E17's Attack2 build, Neurogenesis (peak 18.9 GB) ran beside
-  Rediscovery and Weights10a (5 to 7 GB), filled the 8 GB swap and left about 5 GB free on a 30 GB machine. Add a
-  mode to `scripts/dev/lake.sh` (or a `scripts/dev/attack2.sh`) that builds `Attack2`'s imports first, then each
-  `Attack2.*` module alone, so one big module never shares memory with another.
+- **C16 Split or shrink `Attack2.Neurogenesis`** (code, small; from C15, PR 243). With `lake.sh attack2` the module now
+  builds alone (30 min, 17.3 GiB peak), but even alone it left only ~2 GiB free on this 30 GB machine (the rest of the
+  box held ~11 GB). Split the module or cut its memory before the machine gets busier.
 
 - **G3.17n-a Type 2 diabetes: HNF1B is one paper short (PubMed floor)** (tiny; from G3.17n, PR 236). Europe PMC was
   down from this machine, so the 12-paper search used the PubMed fallback only and the yield is a floor: HNF1B found
@@ -91,13 +91,24 @@ Each goal needs a measure that a script can compute. The measures below are prop
   statement and no treatment is joined (CAD 13 symptoms, 7 steps, 2 drugs; Alzheimer's 43, 31, 7; colorectal 54, 13,
   16). Sign the DisMech links (`skeleton_links.py`), run the G3.5 search and chain (`skeleton_chains.py`), and join the
   drugs, as G3.19-a and G3.12r-a did for malaria and cystic fibrosis. Steps first: they gate symptom chains.
-  Alzheimer's done (PR 240, steps/symptoms signed; drugs joined in G3.21a-b, PR 241); CAD and colorectal remain.
-- **G3.21a-d Raise Alzheimer's symptoms (now the floor at 1 of 43)** (from G3.21a-b, PR 241). With the 7 treatments
-  joined, Alzheimer's lowest share is 2.3 percent, set by symptoms (1 of 43; only memory loss joined, G3.21a). Steps
-  read 15 of 31 since G3.21a-c (PR 242), so the step chains are there to hang symptoms on. DisMech gives only 10
-  symptom links (memory loss, agnosia, aphasia, seizures); 2 are at the bar (both memory loss), agnosia and seizures
-  hold 1 paper each, aphasia and N-glycan -> memory loss have no statement. So most of the 43 need placed symptom
-  links (`symptom_placement.py`, as G3.15c did for Fabry) and a search, then `skeleton_chains.py` with both files.
+  Alzheimer's done (PR 240, steps/symptoms signed; drugs joined in G3.21a-b, PR 241); colorectal done (PR 239, step
+  links signed + 2 drugs joined; CAD remains, still Ready).
+- **G3.21a-e Colorectal: join symptoms so steps and symptoms leave 0 (the floor)** (from G3.21a, PR 239). Colorectal's
+  lowest share is still 0: treatments 2 of 16 and genes 5 of 55, but steps 0 of 13 and symptoms 0 of 54. The
+  `Colon_Adenocarcinoma.yaml` skeleton is a metastasis/chemoresistance model with **no step-to-symptom link**, so the 3
+  signed step links (APC loss -> WNT/RAS, GUCY2C -> adenoma-carcinoma, WNT/RAS -> EMT) count nothing until a symptom
+  hangs off a step (`g3.py` gates steps on symptom chains). Hand-write step -> symptom links for the 6 skeleton symptoms
+  as rheumatoid arthritis did (`rheumatoid_arthritis_symptom_links.json` + `render_step_chains.py`), e.g. jaundice <-
+  Liver Tropism, anaemia/hematochezia <- Angiogenic Remodeling, and search them; only then do steps and symptoms rise.
+- **G3.21a-f Colorectal: rerun the drug/step/gene searches on Europe PMC** (small; from G3.21a, PR 239). PR 239 ran on
+  the PubMed fallback (Europe PMC was down), so the yield is a floor and the order was relevance, not most-cited.
+  Bevacizumab (the first-line anti-VEGF drug), cetuximab, encorafenib and regorafenib each found one sound paper and
+  likely cross the 2-paper bar on Europe PMC. The PDLIM4-after-chemotherapy -> PI3K/Akt/mTOR step link is unsearched
+  (its queries hung). Delete the `source: pubmed` cache records (or `run --refetch-pubmed`, G3.24) and rerun.
+- **G3.21a-g Colorectal: join anti-EGFR drugs on the PI3K/Akt step (11)** (tiny; from G3.21a, PR 239). Panitumumab's
+  second quote was turned down because it named only PI3K/Akt, which the skeleton models as step 11, not the WNT/RAS
+  step (4) it was placed on. Anti-EGFR antibodies act on both; add a PI3K/Akt join link for panitumumab (and cetuximab)
+  on step 11, where that quote counts.
 - **G3.20a Replacement products take the deficient gene's step** (small, low priority; from G3.20). The one class where
   a rule matched every hand pick: a drug that supplies the disease gene's own product (enzyme replacement, clotting
   factor, gene therapy; ChEMBL action EXOGENOUS PROTEIN, HYDROLYTIC ENZYME or EXOGENOUS GENE) sits on the gene's
@@ -1193,7 +1204,16 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+- 2026-12-17 pull request 243 (C15, Opus): **`scripts/dev/lake.sh attack2`, one Attack2 module per lake call.** Builds the 4 imported modules first, then each of the 19 Attack2.* modules alone; never more than one lean process at once. Proven: Attack2.Neurogenesis alone 30 min, 17.3 GiB peak (see C16).
 
+- 2026-12-17 pull request 239 (G3.21a colorectal, Opus 4.8): **colorectal treatments 0 -> 2 of 16 (12.5 percent);
+  steps and symptoms stay 0, so the lowest share stays 0.** Signed the 10 DisMech step links and searched them (G3.5
+  route, PubMed fallback): 3 reach the 2-paper bar (APC loss -> WNT/RAS, GUCY2C -> adenoma-carcinoma, WNT/RAS -> EMT),
+  rendered to `Statements.lean`. But the skeleton has no step-to-symptom link, so `g3.py` counts 0 steps until a symptom
+  is joined (G3.21a-e). Joined 2 drugs on the angiogenesis step (aflibercept, fruquintinib); panitumumab fell to the
+  Codex/CodeRabbit review (its 2nd quote was PI3K-only -> step 11, not the WNT/RAS step; G3.21a-g), bevacizumab/
+  cetuximab/encorafenib/regorafenib found one sound paper each (PubMed search misses, G3.21a-f). Genes unchanged at
+  5/55. `docs/g3-joins.md` "G3.21a". Next: G3.21a-e (symptoms), -f (Europe PMC rerun), -g (PI3K step).
 - 2026-12-17 pull request 237 (G3.24 Europe PMC timeout fallback, Opus 5.5): **the block was a timeout, not a
   missing source.** Europe PMC's search answered (about 17 s) while its full text timed out; the NCBI fallback fired
   only on 5xx, so each paper waited about 3 minutes and was read from its abstract. A timeout now counts as down, full

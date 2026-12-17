@@ -37,7 +37,7 @@ roots = ["BioLean.Lib.GLP1", "BioLean.Examples.Ozempic", "BioLean.Lib.Textbook",
   "BioLean.Lib.Diseases.Type2Diabetes", "BioLean.Lib.Diseases.Type2Diabetes.Joins", "BioLean.Lib.Diseases.Type2Diabetes.Chains",
   "BioLean.Lib.Diseases.Asthma", "BioLean.Lib.Diseases.Asthma.Joins", "BioLean.Lib.Diseases.Asthma.Chains",
   "BioLean.Lib.Diseases.CoronaryArteryDisease", "BioLean.Lib.Diseases.CoronaryArteryDisease.Joins", "BioLean.Lib.Diseases.Alzheimers", "BioLean.Lib.Diseases.Alzheimers.Statements", "BioLean.Lib.Diseases.Alzheimers.Chains", "BioLean.Lib.Diseases.Alzheimers.Joins",
-  "BioLean.Lib.Diseases.ColorectalCancer", "BioLean.Lib.Diseases.ColorectalCancer.Joins",
+  "BioLean.Lib.Diseases.ColorectalCancer", "BioLean.Lib.Diseases.ColorectalCancer.Joins", "BioLean.Lib.Diseases.ColorectalCancer.Statements", "BioLean.Lib.Diseases.ColorectalCancer.Chains",
   "BioLean.Lib.Immune.GOAnnotations", "BioLean.Lib.Immune.Cells", "BioLean.Lib.Immune.IEI", "BioLean.Lib.Immune.GOCAM",
   "BioLean.Examples.ReactomeProbe", "BioLean.Examples.ReactomeForms", "BioLean.Lib.Immune.Reactome",
   "BioLean.Tests.RO", "BioLean.Tests.Context", "BioLean.Tests.IsA", "BioLean.Tests.ProteinForm"]
@@ -77,7 +77,8 @@ name = "Diseases"
 globs = ["BioLean.Lib.Diseases.+"]
 
 # Opt-in studies for programs 11 and 11b (C11 and C11b). One Lean process peaked at 20.8 GB.
-# Build them with `scripts/dev/lake.sh build Attack2` when a change touches them or their imports.
+# Build them with `scripts/dev/lake.sh attack2` (one module per lake call, so two heavy modules never
+# share memory) when a change touches them or their imports.
 [[lean_lib]]
 name = "Attack2"
 globs = ["BioLean.Stress.Attack.+", "BioLean.Stress.Attack2.+", "BioLean.Proto.AttackRules"]

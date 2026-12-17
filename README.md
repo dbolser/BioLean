@@ -33,7 +33,8 @@ See `BioLean/Examples/Ozempic.lean`.
 # Lean (needs elan; Mathlib cache is large)
 lake exe cache get
 lake build                    # default targets; agents use scripts/dev/lake.sh build (TODO.md rule 6)
-lake build Attack2 Diseases   # on request: programs 11 and 11b (slow, up to 21 GB), disease skeletons
+lake build Diseases           # on request: disease skeletons
+scripts/dev/lake.sh attack2   # on request: programs 11 and 11b, one module at a time (up to 21 GB each)
 lake env lean BioLean/Examples/Ozempic.lean   # prints the reports
 
 # Python

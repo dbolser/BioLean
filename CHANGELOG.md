@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-17 (C15: Attack2 one module at a time)
+
+- **`scripts/dev/lake.sh attack2` builds the opt-in `Attack2` target one module per lake call.** It builds the four
+  outside imports in one call, then the 19 modules alone, in import order (`tsort` over their `import` lines). Lake
+  runs independent modules side by side, which is how 01b-E17 saw Neurogenesis beside Rediscovery and Weights10a.
+- Measured with a 5-second sampler of every `lean` process: never more than one at a time. Forced real rebuilds by a
+  temporary comment (reverted): `Attack.Neurogenesis` 402 s, peak 10.0 GB resident; `Attack2.Neurogenesis` 1,786 s
+  (30 min), peak 17.3 GiB resident (`/usr/bin/time`), the other 18 restored from the cache. Even alone it left
+  2.1 GiB available, because the rest of the machine held about 11 GB; a cached run of all 20 steps takes 54 s.
+- A trailing comment in `Attack.Neurogenesis` rebuilt it but not `Attack2.Neurogenesis`: Lake keys a dependant on
+  the import's compiled output, not its source, so a comment-only change does not cascade.
+
 ## 2026-12-17 (G3.21a-c: chains choose runs at the bar)
 
 - **Alzheimer's steps 1 to 15 of 31; no other disease moves.** `skeleton_chains.py` chose each chain's run by
@@ -21,7 +33,6 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   PMC while PMC serves the full text. NCBI's BioC API was not added: it serves the same open-access set as PMC efetch
   (0 of 8 sampled papers whose PMC copy has no body had a BioC copy). `--refetch-pubmed` reruns searches cached from
   the PubMed fallback on Europe PMC, in place of deleting cache records by hand. `docs/g3-joins.md`, "G3.24".
-||||||| de5e5d07
 
 ## 2026-12-17 (G2.8h: classes for Reactome's last bare entities)
 
