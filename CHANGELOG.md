@@ -14,6 +14,11 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   gefitinib+cetuximab, KRAS-G12C-inhibitor+cetuximab) were rejected on the agent test. No core/script change (same
   render path as G3.21a-f). `lake.sh build` ok; `pytest -q` 535 passed, 4 skipped. `docs/g3-joins.md` G3.21a-g. No
   person has checked the marks; both supports are class-level review statements.
+## 2026-12-17 (G3.21a-d-h: Alzheimer's sleep-wake tangle quote rejected)
+
+- **One quote rejected, no coverage change.** PMID 42565246's quote names only the mouse groups "5-HT Tau and non5HT
+  Tau", not tau pathology, so it fails the rule that a quote names the agent itself. Tangles -> sleep-wake cycle
+  disturbance keeps 3 papers and its join; Alzheimer's symptoms stay 9 of 43, steps 18 of 31.
 
 ## 2026-12-17 (G2.16f round 2: phrase search for the 11 cells short of a lineage, marker or function quote)
 

@@ -7555,7 +7555,8 @@ then `review`. Search $0.70, recheck $0.32.
   wake-promoting nuclei: "AD-tau driven degeneration of the arousal system should be included in the models
   explaining sleep-wake disturbances in AD"), 34500400 (review: "sleep disruption caused by early tau-driven
   degeneration ... AD-tau-related sleep cycle disturbances") and 42565246 (mouse, tau in the dorsal raphe: "5-HT Tau
-  and non5HT Tau further disrupt sleep-wake orchestration").
+  and non5HT Tau further disrupt sleep-wake orchestration"). Later rejected (G3.21a-d-h): the quote names only the experimental groups, not tau
+  pathology; the link keeps its other 3 papers.
 - **Now at the bar, no new symptom: Cortical and Entorhinal Neuronal Loss → apathy** (apathy joined in G3.21a-d-c).
   42952837 (earlier) and 23890751 ("Localized cortical neurodegeneration may contribute to the pathophysiology of
   apathy", after baseline temporal and parietal atrophy predicted worsening apathy). It lights the cortical neuron
@@ -7590,3 +7591,25 @@ Rerun (cached):
         --checker-model opus --workers 4
     # append $D/symptoms-opus-hand/marks.tsv (no header) to $D/symptoms-opus-combined/marks.tsv
     # then review and skeleton_chains.py exactly as in G3.21a-d-c
+
+## G3.21a-d-h: the sleep-wake tangle quote rejected (Alzheimer's)
+
+**No coverage change.** Neurofibrillary tangle formation -> sleep-wake cycle disturbance falls from 4 papers to 3
+(31416793, 34500400, 42694129) and still meets the 2-paper bar; Alzheimer's symptoms stay 9 of 43 and steps 18 of 31.
+`g3.py` changes only the human-evidence count (29 of 210 -> 29 of 209).
+
+- **Why.** 42565246's quote, "5-HT Tau and non5HT Tau further disrupt sleep-wake orchestration ...", names only the
+  experimental groups; that they mean tau in the dorsal raphe is said elsewhere in the abstract (CodeRabbit, PR 262).
+  A quote must name the agent itself. Rejected, not lengthened: the sentence before it ("DRN Tau, 5-HT Tau, and
+  non5HT Tau disrupt sleep architecture") uses the same labels. The Discussion's "Tau-mediated sleep dysfunction may be
+  driven by various cellular subtypes of the DRN" names tau, but takes the sleep effect as given and is hedged; it was
+  not proposed by the extractor and is not added by hand. The link does not need it.
+- **How.** One row in `symptoms-rejected.tsv`, then `review` and `skeleton_chains.py` (Chains.lean unchanged):
+
+      D=data/evidence/alzheimers
+      uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_symptom_links.json \
+          --out $D/symptoms --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv \
+          --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
+      uv run python scripts/diseases/skeleton_chains.py data/evidence/alzheimers_links.json \
+          BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean \
+          data/evidence/alzheimers_symptom_links.json BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
