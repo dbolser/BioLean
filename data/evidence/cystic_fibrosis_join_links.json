@@ -1,0 +1,255 @@
+{
+  "_about": "G3.12r-a (CF): one link per cystic fibrosis checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (G3.15e's route, as G3.15z did for cystinosis). CFTR from curated GO (`gene_steps.py links`: bicarbonate transport, step 16). The 11 drugs are not in the skeleton (JoinEntities.lean); each sits on the step its ChEMBL mechanism names: the three CFTR modulators on step 1 (CFTR dysfunction), the two mucolytics on step 6 (mucus plugging), inhaled mannitol on step 3 (airway surface liquid depletion), the five antibiotics on step 8 (chronic bacterial infection). Small disease: 1 sound paper a link.",
+  "context": "cystic fibrosis",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.CysticFibrosis.JoinEntities"
+    ],
+    "namespace": "BioLean.Diseases.CysticFibrosis"
+  },
+  "links": [
+    {
+      "id": "G-CFTR",
+      "checklist": "genes",
+      "item_id": "HGNC:1884",
+      "item_label": "CFTR",
+      "dismech_step": "16",
+      "agent": "CFTR (Cystic fibrosis transmembrane conductance regulator)",
+      "effect": "raises",
+      "target": "Bicarbonate transport by pancreatic duct cells (the step Pancreatic Duct Obstruction)",
+      "meaning": "CFTR (cystic fibrosis transmembrane conductance regulator): an anion channel in the apical membrane of pancreatic duct cells that carries bicarbonate (directly, or by driving the apical chloride/bicarbonate exchangers), so its normal product raises ductal bicarbonate secretion; when it fails, the pancreatic juice stays acidic and protein-rich and the ducts plug (step 16). The quote itself must name CFTR and say that it conducts, transports or drives bicarbonate (HCO3-) secretion or transport in pancreatic duct cells, pancreatic ducts or pancreatic juice; or that its loss, knockout, inhibition or a loss-of-function variant lowers pancreatic ductal bicarbonate secretion. Bicarbonate transport by CFTR in another epithelium (airway, intestine, sweat duct) or in a cell line counts only when the quote says the pancreatic duct, or pancreatic secretion, the same sentence. Sign convention: the Lean statement is about the gene's normal product. A quote that only names a variant, the gene's structure, chloride transport alone, or genetic association with cystic fibrosis is not the link.",
+      "basis": "GO places it on step 16 by bicarbonate transport (GO:0015701) (IBA; IDA; IEA); sign from GO",
+      "lean": {
+        "name": "gene_CFTR_pancreaticDuctObstruction",
+        "text": "CFTR raises bicarbonate transport",
+        "claim": ".effect g_cftr .pos (.process s_pancreaticDuctObstruction)"
+      },
+      "seed_pmids": [
+        "15010471",
+        "19019741"
+      ],
+      "need": 1
+    },
+    {
+      "id": "T-ivacaftor",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2010601",
+      "item_label": "IVACAFTOR",
+      "dismech_step": "1",
+      "drug_class": "CFTR potentiator (raises the open probability of CFTR at the cell surface)",
+      "chembl_mechanism": "Cystic fibrosis transmembrane conductance regulator potentiator (activator)",
+      "agent": "Ivacaftor",
+      "effect": "lowers",
+      "target": "CFTR Dysfunction (step 1)",
+      "meaning": "Ivacaftor (VX-770, Kalydeco) is a CFTR potentiator: it binds CFTR at the cell surface and raises the channel's open probability, so gating mutants (G551D) and residual-function CFTR carry more chloride. The quote itself must name ivacaftor and say that it raises CFTR channel activity, open probability, gating or chloride (anion) transport, in cells, tissue or patients; or lowers sweat chloride (the clinical read-out of CFTR function); or raises nasal potential difference or intestinal current. A quote that only gives lung function (FEV1), exacerbations, weight, quality of life, dosing, safety, adherence or pharmacokinetics, without CFTR function or sweat chloride, is not the link. A combination counts when the quote credits ivacaftor itself (for example the combination with and without it), not only the combination as a whole.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_ivacaftor_cftrDysfunction",
+        "text": "ivacaftor lowers CFTR dysfunction (potentiates the CFTR channel)",
+        "claim": ".effect ivacaftor .neg (.phenotype s_cftrDysfunction)"
+      }
+    },
+    {
+      "id": "T-lumacaftor",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2103870",
+      "item_label": "LUMACAFTOR",
+      "dismech_step": "1",
+      "drug_class": "CFTR corrector (helps F508del-CFTR fold and reach the cell surface)",
+      "chembl_mechanism": "Cystic fibrosis transmembrane conductance regulator stabiliser",
+      "agent": "Lumacaftor",
+      "effect": "lowers",
+      "target": "CFTR Dysfunction (step 1)",
+      "meaning": "Lumacaftor (VX-809) is a CFTR corrector: it stabilises the first membrane-spanning domain of F508del-CFTR so more of the protein folds, leaves the endoplasmic reticulum and reaches the cell surface. The quote itself must name lumacaftor and say that it corrects F508del-CFTR folding, processing (mature band C), trafficking or cell-surface amount, or raises CFTR chloride transport; or that it lowers sweat chloride. A quote that only gives lung function (FEV1), exacerbations, weight, quality of life, dosing, safety, adherence or pharmacokinetics, without CFTR processing, function or sweat chloride, is not the link. A combination counts when the quote credits lumacaftor itself (for example the combination with and without it), not only the combination as a whole.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_lumacaftor_cftrDysfunction",
+        "text": "lumacaftor lowers CFTR dysfunction (corrects F508del-CFTR folding)",
+        "claim": ".effect lumacaftor .neg (.phenotype s_cftrDysfunction)"
+      }
+    },
+    {
+      "id": "T-tezacaftor",
+      "checklist": "treatments",
+      "item_id": "CHEMBL3544914",
+      "item_label": "TEZACAFTOR",
+      "dismech_step": "1",
+      "drug_class": "CFTR corrector (helps F508del-CFTR fold and reach the cell surface)",
+      "chembl_mechanism": "Cystic fibrosis transmembrane conductance regulator positive modulator",
+      "agent": "Tezacaftor",
+      "effect": "lowers",
+      "target": "CFTR Dysfunction (step 1)",
+      "meaning": "Tezacaftor (VX-661) is a CFTR corrector of the same class as lumacaftor: it helps F508del-CFTR fold, leave the endoplasmic reticulum and reach the cell surface. The quote itself must name tezacaftor and say that it corrects F508del-CFTR folding, processing (mature band C), trafficking or cell-surface amount, or raises CFTR chloride transport; or that it lowers sweat chloride. A quote that only gives lung function (FEV1), exacerbations, weight, quality of life, dosing, safety, adherence or pharmacokinetics, without CFTR processing, function or sweat chloride, is not the link. A combination counts when the quote credits tezacaftor itself (for example the combination with and without it), not only the combination as a whole.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_tezacaftor_cftrDysfunction",
+        "text": "tezacaftor lowers CFTR dysfunction (corrects F508del-CFTR folding)",
+        "claim": ".effect tezacaftor .neg (.phenotype s_cftrDysfunction)"
+      }
+    },
+    {
+      "id": "T-dornase",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201431",
+      "item_label": "DORNASE ALFA",
+      "dismech_step": "6",
+      "drug_class": "recombinant human deoxyribonuclease I, inhaled",
+      "chembl_mechanism": "DNA hydrolytic enzyme",
+      "agent": "DornaseAlfa",
+      "effect": "lowers",
+      "target": "Mucus Plugging (step 6)",
+      "meaning": "Dornase alfa (rhDNase, Pulmozyme) is recombinant human deoxyribonuclease I: inhaled, it cuts the long extracellular DNA that dying neutrophils leave in cystic fibrosis sputum, so the sputum becomes less viscous and easier to clear. The quote itself must name dornase alfa (rhDNase, recombinant human DNase, Pulmozyme) and say that it cleaves or lowers DNA in cystic fibrosis sputum or mucus, or lowers the viscosity, viscoelasticity or adhesiveness of that sputum, or reduces mucus plugging. A quote that only gives lung function, exacerbations, dosing or safety, without the sputum, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_dornaseAlfa_mucusPlugging",
+        "text": "dornase alfa lowers mucus plugging (cleaves DNA in CF sputum)",
+        "claim": ".effect dornaseAlfa .neg (.phenotype s_mucusPlugging)"
+      }
+    },
+    {
+      "id": "T-acetylcysteine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL600",
+      "item_label": "ACETYLCYSTEINE",
+      "dismech_step": "6",
+      "drug_class": "mucolytic thiol (also a glutathione precursor)",
+      "chembl_mechanism": "Glutathione precursor",
+      "agent": "Acetylcysteine",
+      "effect": "lowers",
+      "target": "Mucus Plugging (step 6)",
+      "meaning": "Acetylcysteine (N-acetylcysteine, NAC) is a thiol that breaks the disulphide bonds holding mucin polymers together, so mucus becomes thinner; it is also a glutathione precursor. The quote itself must name acetylcysteine (N-acetylcysteine, NAC) and say that it lowers the viscosity or elasticity of mucus or sputum, breaks mucin disulphide bonds, liquefies or thins mucus, or reduces mucus plugging or obstruction (meconium ileus or distal intestinal obstruction counts only if the quote says it dissolves the mucus or faecal plug). Its antioxidant or anti-inflammatory action alone is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_acetylcysteine_mucusPlugging",
+        "text": "acetylcysteine lowers mucus plugging (thins mucus by breaking mucin disulphide bonds)",
+        "claim": ".effect acetylcysteine .neg (.phenotype s_mucusPlugging)"
+      }
+    },
+    {
+      "id": "T-mannitol",
+      "checklist": "treatments",
+      "item_id": "CHEMBL689",
+      "item_label": "MANNITOL",
+      "dismech_step": "3",
+      "drug_class": "inhaled dry-powder osmotic agent",
+      "chembl_mechanism": "Unknown (ChEMBL); osmotic agent",
+      "agent": "Mannitol",
+      "effect": "lowers",
+      "target": "Airway Surface Liquid Depletion (step 3)",
+      "meaning": "Inhaled dry-powder mannitol (Bronchitol) is an osmotic agent: deposited on the airway surface it draws water into the airway lumen, rehydrating the depleted airway surface liquid and the mucus. The quote itself must name mannitol and say that it draws water (fluid) into the airway lumen or onto the airway surface, raises airway surface liquid height or volume, hydrates the airway surface or mucus, or raises mucus or sputum water content; mucociliary or cough clearance counts only if the quote ties it to that hydration the same sentence. Lung function or exacerbations alone are not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_mannitol_airwaySurfaceLiquidDepletion",
+        "text": "mannitol lowers airway surface liquid depletion (draws water onto the airway surface)",
+        "claim": ".effect mannitol .neg (.phenotype s_airwaySurfaceLiquidDepletion)"
+      }
+    },
+    {
+      "id": "T-tobramycin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1747",
+      "item_label": "TOBRAMYCIN",
+      "dismech_step": "8",
+      "drug_class": "inhaled or intravenous aminoglycoside",
+      "chembl_mechanism": "70S ribosome inhibitor",
+      "agent": "Tobramycin",
+      "effect": "lowers",
+      "target": "Chronic Bacterial Infection (step 8)",
+      "meaning": "tobramycin (an aminoglycoside that blocks the bacterial 70S ribosome; inhaled (TOBI, Bramitob) or intravenous). The quote itself must name tobramycin and say that it lowers, kills, eradicates or suppresses Pseudomonas aeruginosa or another cystic fibrosis airway pathogen (Burkholderia, Staphylococcus aureus, Stenotrophomonas, Achromobacter) in people with cystic fibrosis, their sputum, or isolates or biofilms from them: lower sputum bacterial density (colony-forming units), eradication of a new infection, or killing or growth inhibition of CF isolates. A quote that only gives lung function, exacerbations, resistance rates, dosing, pharmacokinetics or safety, without the bacteria, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_tobramycin_chronicBacterialInfection",
+        "text": "tobramycin lowers chronic bacterial airway infection",
+        "claim": ".effect tobramycin .neg (.phenotype s_chronicBacterialInfection)"
+      }
+    },
+    {
+      "id": "T-aztreonam",
+      "checklist": "treatments",
+      "item_id": "CHEMBL158",
+      "item_label": "AZTREONAM",
+      "dismech_step": "8",
+      "drug_class": "inhaled monobactam (aztreonam lysine)",
+      "chembl_mechanism": "Bacterial penicillin-binding protein inhibitor",
+      "agent": "Aztreonam",
+      "effect": "lowers",
+      "target": "Chronic Bacterial Infection (step 8)",
+      "meaning": "aztreonam (a monobactam that blocks bacterial penicillin-binding protein 3; inhaled as aztreonam lysine (Cayston, AZLI) or intravenous). The quote itself must name aztreonam and say that it lowers, kills, eradicates or suppresses Pseudomonas aeruginosa or another cystic fibrosis airway pathogen (Burkholderia, Staphylococcus aureus, Stenotrophomonas, Achromobacter) in people with cystic fibrosis, their sputum, or isolates or biofilms from them: lower sputum bacterial density (colony-forming units), eradication of a new infection, or killing or growth inhibition of CF isolates. A quote that only gives lung function, exacerbations, resistance rates, dosing, pharmacokinetics or safety, without the bacteria, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_aztreonam_chronicBacterialInfection",
+        "text": "aztreonam lowers chronic bacterial airway infection",
+        "claim": ".effect aztreonam .neg (.phenotype s_chronicBacterialInfection)"
+      }
+    },
+    {
+      "id": "T-colistimethate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL6067483",
+      "item_label": "COLISTIMETHATE",
+      "dismech_step": "8",
+      "drug_class": "inhaled polymyxin (colistimethate sodium, prodrug of colistin)",
+      "chembl_mechanism": "Cell membrane disrupting agent",
+      "agent": "Colistimethate",
+      "effect": "lowers",
+      "target": "Chronic Bacterial Infection (step 8)",
+      "meaning": "colistimethate (colistimethate sodium, colistin, Colobreathe, Promixin) (a polymyxin prodrug that releases colistin, which disrupts the Gram-negative outer membrane; inhaled or intravenous). The quote itself must name colistimethate (colistimethate sodium, colistin, Colobreathe, Promixin) and say that it lowers, kills, eradicates or suppresses Pseudomonas aeruginosa or another cystic fibrosis airway pathogen (Burkholderia, Staphylococcus aureus, Stenotrophomonas, Achromobacter) in people with cystic fibrosis, their sputum, or isolates or biofilms from them: lower sputum bacterial density (colony-forming units), eradication of a new infection, or killing or growth inhibition of CF isolates. A quote that only gives lung function, exacerbations, resistance rates, dosing, pharmacokinetics or safety, without the bacteria, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_colistimethate_chronicBacterialInfection",
+        "text": "colistimethate lowers chronic bacterial airway infection",
+        "claim": ".effect colistimethate .neg (.phenotype s_chronicBacterialInfection)"
+      }
+    },
+    {
+      "id": "T-levofloxacin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL33",
+      "item_label": "LEVOFLOXACIN ANHYDROUS",
+      "dismech_step": "8",
+      "drug_class": "inhaled fluoroquinolone",
+      "chembl_mechanism": "DNA gyrase and topoisomerase IV inhibitor",
+      "agent": "Levofloxacin",
+      "effect": "lowers",
+      "target": "Chronic Bacterial Infection (step 8)",
+      "meaning": "levofloxacin (inhaled as Quinsair, MP-376, or oral) (a fluoroquinolone that blocks bacterial DNA gyrase and topoisomerase IV). The quote itself must name levofloxacin (inhaled as Quinsair, MP-376, or oral) and say that it lowers, kills, eradicates or suppresses Pseudomonas aeruginosa or another cystic fibrosis airway pathogen (Burkholderia, Staphylococcus aureus, Stenotrophomonas, Achromobacter) in people with cystic fibrosis, their sputum, or isolates or biofilms from them: lower sputum bacterial density (colony-forming units), eradication of a new infection, or killing or growth inhibition of CF isolates. A quote that only gives lung function, exacerbations, resistance rates, dosing, pharmacokinetics or safety, without the bacteria, is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_levofloxacin_chronicBacterialInfection",
+        "text": "levofloxacin lowers chronic bacterial airway infection",
+        "claim": ".effect levofloxacin .neg (.phenotype s_chronicBacterialInfection)"
+      }
+    },
+    {
+      "id": "T-azithromycin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL529",
+      "item_label": "AZITHROMYCIN",
+      "dismech_step": "8",
+      "drug_class": "oral macrolide, long-term",
+      "chembl_mechanism": "Bacterial 70S ribosome inhibitor",
+      "agent": "Azithromycin",
+      "effect": "lowers",
+      "target": "Chronic Bacterial Infection (step 8)",
+      "meaning": "Azithromycin (a macrolide that blocks the bacterial 50S ribosomal subunit) is taken long-term in cystic fibrosis; at the doses used it does not kill Pseudomonas aeruginosa outright but suppresses its quorum sensing, alginate and biofilm formation and virulence factors, and it kills or slows Staphylococcus aureus and Haemophilus. The quote itself must name azithromycin and say that it lowers a cystic fibrosis airway pathogen's density, growth, biofilm, alginate, quorum sensing or virulence factors in people with cystic fibrosis, their sputum or isolates from them, or lowers new infection with such a pathogen. Its anti-inflammatory action alone (neutrophils, cytokines), lung function or exacerbations alone are not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_azithromycin_chronicBacterialInfection",
+        "text": "azithromycin lowers chronic bacterial airway infection",
+        "claim": ".effect azithromycin .neg (.phenotype s_chronicBacterialInfection)"
+      }
+    }
+  ]
+}
