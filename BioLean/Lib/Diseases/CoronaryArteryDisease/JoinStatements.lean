@@ -21,13 +21,7 @@ namespace BioLean.Diseases.CoronaryArteryDisease
 
 -- gene_APOC3_coronaryEndothelialInjuryAndSubendothelialLDLRetention: no sound quote, no statement.
 
-def gene_APOE_endothelialDysfunction : Statement where
-  id := "gene_APOE_endothelialDysfunction"
-  text := "APOE raises nitric oxide biosynthetic process"
-  claim := .effect g_apoe .pos (.process s_endothelialDysfunction)
-  evidence := [
-    { pmid := 8995232, year := 1997, kind := .inVitro, polarity := .supports, note := "Direct confirmation that apoE stimulates NO synthase was obtained by use of L-[3H]arginine; platelets pretreated with apoE x DMPC produced markedly more L-[3H]citrulline (0.71 +/- 0.1 pmol/h/10(9) platelets) than controls (0.18 +/- 0.03; p < 0.05)." }
-  ]
+-- gene_APOE_endothelialDysfunction: no sound quote, no statement.
 
 def gene_CDH13_atheroscleroticPlaqueFormation : Statement where
   id := "gene_CDH13_atheroscleroticPlaqueFormation"

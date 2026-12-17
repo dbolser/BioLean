@@ -13,7 +13,7 @@ open Derivation
 -- gene_APOA5_coronaryEndothelialInjuryAndSubendothelialLDLRetention: no statement, no join.
 -- gene_APOB_monocyteRecruitmentAndMacrophageFoamCellFormation: no statement, no join.
 -- gene_APOC3_coronaryEndothelialInjuryAndSubendothelialLDLRetention: no statement, no join.
-def join_gene_APOE_endothelialDysfunction : Derivation (.effect g_apoe .pos (.process s_endothelialDysfunction)) := lit gene_APOE_endothelialDysfunction
+-- gene_APOE_endothelialDysfunction: no statement, no join.
 def join_gene_CDH13_atheroscleroticPlaqueFormation : Derivation (.effect g_cdh13 .pos (.phenotype s_atheroscleroticPlaqueFormation)) := lit gene_CDH13_atheroscleroticPlaqueFormation
 -- gene_CELA2A_plaqueRuptureAndThrombosis: no statement, no join.
 -- gene_CETP_coronaryEndothelialInjuryAndSubendothelialLDLRetention: no statement, no join.
