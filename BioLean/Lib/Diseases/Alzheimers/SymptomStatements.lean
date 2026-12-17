@@ -26,7 +26,11 @@ def st_synapticDysfunction_dementia : Statement where
   text := "synaptic dysfunction raises dementia"
   claim := .effect s_synapticDysfunction .pos (.phenotype p_dementia)
   evidence := [
-    { pmid := 40164724, year := 2025, kind := .observational, polarity := .supports, note := "Overall, our findings underscore CSF YWHAG:NPTX2 as a robust prognostic biomarker for cognitive resilience versus AD onset and progression, highlight the potential of plasma proteomics in replacing CSF measurement and further implicate synapse dysfunction as a core driver of AD dementia." }
+    { pmid := 20533377, year := 2010, kind := .review, polarity := .supports, note := "Synaptic transmission is essential for nervous system function, and its dysfunction is a known major contributing factor to Alzheimer's-type dementia." },
+    { pmid := 26365177, year := 2015, kind := .review, polarity := .supports, note := "The pathogenesis of AD remains elusive, but the abnormal accumulation in the brain of amyloid-beta (Aβ), a peptide derived from the amyloid precursor protein (APP), and of the microtubule associated protein tau is believed to lead to the synaptic dysfunction and neurodegeneration underlying the dementia (Musiek and Holtzman, 2015)." },
+    { pmid := 39688618, year := 2024, kind := .observational, polarity := .supports, note := "Notably, oligomeric forms of Aβ (AβO) and tau (tauO) have been consistently associated with synaptic dysfunction underlying dementia in AD, where disease-specific tauO conformers have been further shown to drive clinical presentation [48, 57, 79, 114]." },
+    { pmid := 40164724, year := 2025, kind := .observational, polarity := .supports, note := "Overall, our findings underscore CSF YWHAG:NPTX2 as a robust prognostic biomarker for cognitive resilience versus AD onset and progression, highlight the potential of plasma proteomics in replacing CSF measurement and further implicate synapse dysfunction as a core driver of AD dementia." },
+    { pmid := 42351821, year := 2026, kind := .review, polarity := .supports, note := "Consequently, the synergistic interaction between Aβ, tau, and α-Syn in the PFC likely amplifies synaptic toxicity, promoting the dendritic spine loss and excitatory/inhibitory (E/I) imbalance that drives the clinical transition towards dementia." }
   ]
 
 -- st_neurofibrillaryTangleFormation_disinhibition: no sound quote, no statement.
@@ -121,7 +125,8 @@ def st_neurofibrillaryTangleFormation_confusion : Statement where
   text := "neurofibrillary tangle formation raises confusion"
   claim := .effect s_neurofibrillaryTangleFormation .pos (.phenotype p_confusion)
   evidence := [
-    { pmid := 30605407, year := 2019, kind := .review, polarity := .supports, note := "In a somewhat narrow diagnostic lens, Alzheimer disease (AD) has been considered a brain-specific disease characterized by the presence of Aβ (β-amyloid) plaques and tau neural fibrillary tangles and neural inflammation; these pathologies lead to neuronal death and consequently clinical symptoms, such as memory loss, confusion, and impaired cognitive function." }
+    { pmid := 30605407, year := 2019, kind := .review, polarity := .supports, note := "In a somewhat narrow diagnostic lens, Alzheimer disease (AD) has been considered a brain-specific disease characterized by the presence of Aβ (β-amyloid) plaques and tau neural fibrillary tangles and neural inflammation; these pathologies lead to neuronal death and consequently clinical symptoms, such as memory loss, confusion, and impaired cognitive function." },
+    { pmid := 39474414, year := 2024, kind := .review, polarity := .supports, note := "The misfolding of the extracellular Aβ protein forming senile plaques, concomitant with the intracellular deposition of misfolded tau protein in neurofibrillary tangles cause memory loss and confusion and result in personality and cognitive decline over time (92)." }
   ]
 
 -- st_corticalAndEntorhinalNeuronalLoss_confusion: no sound quote, no statement.
@@ -170,7 +175,8 @@ def st_interneuronDysfunctionAndNetworkHypersynchrony_generalizedOnsetSeizure : 
   text := "interneuron dysfunction and network hypersynchrony raises generalized-onset seizure"
   claim := .effect s_interneuronDysfunctionAndNetworkHypersynchrony .pos (.phenotype p_generalizedOnsetSeizure)
   evidence := [
-    { pmid := 38791587, year := 2024, kind := .review, polarity := .supports, note := "Nevertheless, from the preceding discussion of recent research into the cellular and molecular mechanisms underlying CAE (an example of a genetic, generalized onset epilepsy) and TLE (the most common type of focal epilepsy) there is compelling evidence for dysfunctional GABAergic signaling, and specifically impaired PV+ interneuron function, in the initiation and generation of seizures in CAE and TLE." }
+    { pmid := 38791587, year := 2024, kind := .review, polarity := .supports, note := "Nevertheless, from the preceding discussion of recent research into the cellular and molecular mechanisms underlying CAE (an example of a genetic, generalized onset epilepsy) and TLE (the most common type of focal epilepsy) there is compelling evidence for dysfunctional GABAergic signaling, and specifically impaired PV+ interneuron function, in the initiation and generation of seizures in CAE and TLE." },
+    { pmid := 42690681, year := 2026, kind := .mechanistic, polarity := .supports, note := "Rossignol et al. [7] showed that selective ablation of Cav2.1 channel function in cortical PV+ interneurons impaired GABA release and disinhibited pyramidal neurons, leading to absence and other generalized seizures, while other interneuron subtypes such as SST+ cells were unaffected." }
   ]
 
 -- st_amyloidPlaqueFormation_lowerLimbHyperreflexia: no sound quote, no statement.
@@ -267,6 +273,9 @@ def st_autophagyLysosomalDysfunction_senilePlaques : Statement where
   text := "autophagy-lysosomal dysfunction raises senile plaques"
   claim := .effect s_autophagyLysosomalDysfunction .pos (.phenotype p_senilePlaques)
   evidence := [
+    { pmid := 36618946, year := 2022, kind := .review, polarity := .supports, note := "Other target mechanisms such as autophagosome maturation, and autophagy-lysosomal pathway, may initiate a faulty autophagy process resulting in senile plaques due to defective lysosomal acidification and alteration in lysosomal pH." },
+    { pmid := 36681681, year := 2023, kind := .mechanistic, polarity := .supports, note := "Therefore, dysfunction of autophagy may be an essential pathological mechanism leading to the accumulation of intracellular Aβ peptides, further causing neuronal damage and the formation of senile plaques (SPs) deposited in the AD brain." },
+    { pmid := 39030577, year := 2024, kind := .mechanistic, polarity := .supports, note := "Using a mouse model of AD, Lee and colleagues suggested that faulty autolysosome acidification induces the autophagic accumulation of Aβ in neurons and the formation of senile plaques in brain tissues [98]." },
     { pmid := 39259382, year := 2024, kind := .review, polarity := .supports, note := "In AD, an imbalance between heightened autophagy induction and diminished lysosomal function in highly vulnerable pyramidal neuron populations yields an intracellular lysosomal build-up of undegraded substrates, including APP-βCTF, an inhibitor of lysosomal acidification, and membrane-damaging Aβ peptide. In the most compromised of these neurons, β-amyloid accumulates intraneuronally in plaque-like aggregates that become extracellular senile plaques when these neurons die, reflecting an 'inside-out' origin of amyloid plaques seen in human AD brain and in mouse models of AD pathology." },
     { pmid := 42745943, year := 2026, kind := .review, polarity := .refutes, note := "Interestingly, autophagy deficits caused by excitatory neuron-specific deletion of Atg7 in the APP mouse forebrain led to reductions in extracellular amyloid secretion and plaque burden [86]." }
   ]

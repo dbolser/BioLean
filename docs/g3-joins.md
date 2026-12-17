@@ -7660,6 +7660,87 @@ Rerun (cached):
     # append $D/symptoms-opus-hand/marks.tsv (no header) to $D/symptoms-opus-combined/marks.tsv
     # then review and skeleton_chains.py exactly as in G3.21a-d-c
 
+## G3.21a-d-g: Alzheimer's disease, links one paper short read on Europe PMC sentence-search seeds
+
+**Alzheimer's symptoms 9 to 12 of 43 (20.9 to 27.9 percent): dementia, confusion and generalized-onset seizure join.
+Steps stay 18 of 31. The lowest share stays genes, 7 of 51 (13.7 percent).** Six links were one paper short (G3.21a-d-b,
+G3.21a-d-e). Europe PMC's search answered on 2026-12-17 (its full text still gave 500s and time-outs, so the G3.24
+fallback read PMC's copies), and its full-text index takes proximity queries (`"tangles confusion"~10`), which match
+words within a few places of each other anywhere in an open-access body. That is close to a sentence search.
+
+**Method (a person, with a throwaway script).** For each link, 4 to 6 proximity queries; for each hit, the abstract and
+PMC's full text split into sentences; kept a sentence that names both ends (a regex for each) and a causal word
+(causes, leads to, underlies, contributes, drives ...). A person read the kept sentences and picked papers whose
+sentence states the link, not an association. 19 papers became hand seeds (`HAND_SEEDS["alzheimers"]` and the links
+file's `seed_pmids`); the links were read on the seeds only.
+
+**Step out (TODO rule 4).** No import carries these: the sentences are review background and mouse findings that no
+curated source records as phenotype causes.
+
+**Search.** `run --keep-earlier --max-papers 0`, Opus 5.5 extraction, Haiku 5.5 checker; Opus recheck of the 18 new
+quotes (`symptoms-opus-sentence`, appended to `symptoms-opus-combined`); a lead read; `review`; `skeleton_chains.py`.
+Search $1.51, recheck $0.48.
+
+| link | new seeds | new quotes | Opus sound (new) | papers with a sound quote |
+|---|---|---|---|---|
+| Synaptic Dysfunction → dementia | 6 | 5 | 5 (1 rejected at lead read) | 1 → 5 |
+| Neurofibrillary Tangle Formation → confusion | 2 | 2 | 1 | 1 → 2 |
+| Interneuron Dysfunction and Network Hypersynchrony → generalized-onset seizure | 2 | 2 | 1 | 1 → 2 |
+| Autophagy-Lysosomal Dysfunction → senile plaques | 5 | 5 | 3 | 1 → 4 (1 refuting) |
+| Neurofibrillary Tangle Formation → language impairment | 4 | 4 | 0 | 1 |
+| Brain N-Glycan Hyperglycosylation → cognitive impairment | 0 | – | – | 1 |
+
+- **Joined: dementia (HP:0000726).** 40164724 (earlier) and 20533377 (mini-review abstract: synaptic transmission's
+  "dysfunction is a known major contributing factor to Alzheimer's-type dementia"), 39688618 ("synaptic dysfunction
+  underlying dementia in AD"), 26365177 (Aβ and tau "believed to lead to the synaptic dysfunction and
+  neurodegeneration underlying the dementia") and 42351821 (synaptic toxicity "promoting the dendritic spine loss and
+  excitatory/inhibitory (E/I) imbalance that drives the clinical transition towards dementia"; Parkinson's and Lewy
+  body dementia, hedged "likely").
+- **Joined: confusion (HP:0001289).** 30605407 (earlier) and 39474414 (a review of amniotic epithelial cells: plaques
+  "concomitant with the intracellular deposition of misfolded tau protein in neurofibrillary tangles cause memory loss
+  and confusion").
+- **Joined: generalized-onset seizure (HP:0002197).** 38791587 (earlier) and 42690681 (citing Rossignol: ablating Cav2.1
+  in cortical PV+ interneurons "impaired GABA release and disinhibited pyramidal neurons, leading to absence and other
+  generalized seizures").
+- **Now at the bar, no new symptom: Autophagy-Lysosomal Dysfunction → senile plaques** (senile plaques already joined
+  through glymphatic failure). 36618946 (review abstract: "a faulty autophagy process resulting in senile plaques due
+  to defective lysosomal acidification"), 36681681 ("dysfunction of autophagy may be an essential pathological
+  mechanism ... further causing neuronal damage and the formation of senile plaques"), 39030577 (citing Lee 2022:
+  "faulty autolysosome acidification induces the autophagic accumulation of Aβ in neurons and the formation of senile
+  plaques"). 42745943 (Atg7 deletion lowered plaque burden) still refutes; 4 for, 1 against.
+- **Turned down, Opus:** 20721342 (tangle number "proportionally related" to confusion's severity), 37132525
+  ("precursors to senile plaques", not plaques), 40164781 (autophagy degrades plaques, not that its failure raises
+  them), the second 42690681 sentence (a genetic ablation never called interneuron dysfunction), and every language
+  quote: 38710339, 42719511, 41816928 say left temporal tau is "associated with" or "correlates with" worse language,
+  or give a Braak-stage time order. 40423231 gave no quote.
+- **Rejected at the lead read: 38542104** ("the loss of synapses is a known major contributor to dementia"). Opus marked
+  it sound, but on this same link it turned down 27025652 and 22206847 because synapse loss is a structural neighbour
+  of synaptic dysfunction; the rejection keeps the line consistent (`symptoms-rejected.tsv`). Dementia joins without it.
+- **D5 read (lead).** Each sound quote names the symptom itself: "dementia", "confusion", "generalized seizures".
+- **Cautions.** No person has checked the marks. Most new sound quotes are background sentences of reviews or of
+  papers on another subject, several citing another paper (39688618, 42690681, 39030577), and several are hedged
+  ("may", "likely", "believed to"). Confusion's second paper is an off-topic review whose sentence names plaques and
+  tangles together as the cause. The seizure quote is mouse genetics in general, not Alzheimer's; the meaning allows
+  that ("in this disease or in general"). 42351821 is about Lewy body disease. Proximity search ranks by Europe PMC
+  relevance and reads only open-access bodies, so papers whose causal sentence is behind a paywall are missed.
+- **Not done.** Language impairment stays one paper short: every proximity hit reports tau and language as an
+  association. N-glycan hyperglycosylation → cognitive impairment stays short: the only paper is Hawkinson 2026
+  (42265388); proximity search found blood N-glycan association studies only.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers
+    IDS=neurofibrillaryTangleFormation__languageImpairment,neurofibrillaryTangleFormation__confusion,synapticDysfunction__dementia,interneuronDysfunctionAndNetworkHypersynchrony__generalizedOnsetSeizure,autophagyLysosomalDysfunction__senilePlaques
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --link-workers 5 --workers 2
+    # $D/symptoms-opus-sentence/all-quotes.tsv: the rows of $D/symptoms/marks.tsv that the run added
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_symptom_links.json \
+        --ids $IDS --quotes $D/symptoms-opus-sentence/all-quotes.tsv --out $D/symptoms-opus-sentence \
+        --checker-model opus --workers 4
+    # append $D/symptoms-opus-sentence/marks.tsv (no header) to $D/symptoms-opus-combined/marks.tsv
+    # then review and skeleton_chains.py exactly as in G3.21a-d-c
 ## G3.21a-d-h: the sleep-wake tangle quote rejected (Alzheimer's)
 
 **No coverage change.** Neurofibrillary tangle formation -> sleep-wake cycle disturbance falls from 4 papers to 3
