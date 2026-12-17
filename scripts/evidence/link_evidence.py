@@ -83,6 +83,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
+from biolean import paper_versions
 from biolean.model_calls import ModelCalls, Pending, Reply, claude_cli
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1039,7 +1040,11 @@ def apply_rejections(rows: list[dict[str, str]], rejected: dict[tuple[str, ...],
 
 
 def sound_pmids(rows: list[dict[str, str]], link: str, mark: str) -> set[str]:
-    return {r["pmid"] for r in rows if r["link"] == link and r["sound"] == "yes" and r["mark"] == mark}
+    """Distinct papers with a sound quote of this mark on this link. Only `mark` rows count (a refuting
+    quote is never a support), and a preprint counts as its published article (G3.22)."""
+    versions = paper_versions.load()
+    return {paper_versions.canonical(r["pmid"], versions)
+            for r in rows if r["link"] == link and r["sound"] == "yes" and r["mark"] == mark}  # fmt: skip
 
 
 def link_summary(link: Link, rows: list[dict[str, str]], costs: Costs, n_papers: int | None) -> dict[str, Any]:
@@ -1074,7 +1079,8 @@ def lean_str(text: str) -> str:
 
 def lean_statements(links: list[Link], rows: list[dict[str, str]], lean_cfg: dict[str, Any], source: str) -> str:
     """Lean `Statement`s holding the sound quotes, one per link with a `lean` entry. One quote per
-    paper (the first, supports before refutes), sorted by year, as `parkinsons_render.py` does."""
+    paper (the first, supports before refutes; a preprint and its article are one paper, G3.22), sorted
+    by year, as `parkinsons_render.py` does."""
     out = [f"import {m}" for m in lean_cfg.get("imports", ["BioLean"])]
     out += ["", f"/-! Rendered by `scripts/evidence/link_evidence.py` from `{source}`. Do not edit by hand.",
             "Only quotes the checker marked sound are used; each note is the quote, found word for word in",
@@ -1082,13 +1088,18 @@ def lean_statements(links: list[Link], rows: list[dict[str, str]], lean_cfg: dic
     ns = lean_cfg.get("namespace", "")
     if ns:
         out += [f"namespace {ns}", ""]
+    versions = paper_versions.load()
+
+    def paper(r: dict[str, str]) -> str:  # a preprint and its article are one paper: keep the first (G3.22)
+        return paper_versions.canonical(r["pmid"], versions)
+
     n = 0
     for link in links:
         if not link.lean:
             continue
         good = [r for r in rows if r["link"] == link.id and r["sound"] == "yes" and r["mark"] in ("supports", "refutes")]
         seen: set[tuple[str, str]] = set()
-        ev = [r for r in good if not ((r["pmid"], r["mark"]) in seen or seen.add((r["pmid"], r["mark"])))]
+        ev = [r for r in good if not ((paper(r), r["mark"]) in seen or seen.add((paper(r), r["mark"])))]
         ev.sort(key=lambda r: (int(r["year"] or 0), int(r["pmid"]), r["mark"] != "supports"))
         name = link.lean["name"]
         if not ev:

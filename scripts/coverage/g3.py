@@ -16,7 +16,8 @@ Per disease, coverage is the lowest of four shares:
                covered when the step lies on a compiled derivation from a cause to a symptom
 
 Every link on the qualifying derivation/link must hold sound supporting quotes from distinct papers
-(PMID > 0): at least 2 for large diseases, 1 for small diseases.
+(PMID > 0): at least 2 for large diseases, 1 for small diseases. Refuting quotes never count toward the
+bar, and a preprint and its published article are one paper (`data/evidence/paper_versions.tsv`, G3.22).
 
 A checklist with status `no_good_import` is reported as "no checklist", never as 0% or 100%.
 A disease counts toward the G3 headline (>= 90%) only when all four checklists are imported and its
@@ -42,11 +43,15 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
+from biolean import paper_versions
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DISEASES_DIR = REPO_ROOT / "data" / "diseases"
 MANIFEST_PATH = DISEASES_DIR / "manifest.json"
 MODELS_PATH = DISEASES_DIR / "lean_models.json"
 LAKEFILE_PATH = REPO_ROOT / "lakefile.toml"
+# Preprint PMID -> its published article's PMID: versions of one paper count once (G3.22).
+PAPER_VERSIONS: dict[str, str] = paper_versions.load()
 
 CHECKLIST_KINDS = ("symptoms", "genes", "treatments", "steps")
 HEADLINE_THRESHOLD = 0.90
@@ -194,6 +199,11 @@ class LeanClaim:
     sign: str = ""  # "pos" / "neg" for effect
 
 
+def paper_id(pmid: int) -> int:
+    """The PMID a paper counts as: a preprint counts as its published article (G3.22)."""
+    return int(paper_versions.canonical(pmid, PAPER_VERSIONS)) if pmid > 0 else pmid
+
+
 @dataclass
 class LeanStatement:
     name: str
@@ -207,7 +217,7 @@ class LeanStatement:
         seen: set[tuple[int, str]] = set()
         out: list[LeanEvidence] = []
         for ev in self.evidence:
-            key = (ev.pmid, ev.polarity)
+            key = (paper_id(ev.pmid), ev.polarity)
             if ev.pmid != 0 and key in seen:
                 continue
             if ev.pmid != 0:
@@ -218,7 +228,7 @@ class LeanStatement:
     @property
     def sound_support_pmids(self) -> set[int]:
         return {
-            ev.pmid
+            paper_id(ev.pmid)
             for ev in self.evidence
             if ev.polarity == "supports" and ev.is_sound_quote
         }
@@ -226,7 +236,7 @@ class LeanStatement:
     @property
     def sound_refute_pmids(self) -> set[int]:
         return {
-            ev.pmid
+            paper_id(ev.pmid)
             for ev in self.evidence
             if ev.polarity == "refutes" and ev.is_sound_quote
         }
