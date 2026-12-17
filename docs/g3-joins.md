@@ -6444,3 +6444,53 @@ Rerun (cached, so free except new NCBI fetches; `BIOLEAN_EPMC_DOWN=1` while Euro
         --rejected data/evidence/alzheimers/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/alzheimers_links.json \
         BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean
+
+## G3.21a-b: Alzheimer's disease, the 7 checklist treatments joined
+
+**Alzheimer's lowest share 0 to 2.3 percent; symptoms (1 of 43) now set it.** All 7 checklist drugs join (treatments
+0 to 7 of 7, 100 percent), each on the step its ChEMBL mechanism acts on, as G3.12r-a joined the antimalarials. Genes
+stay 7 of 51, steps 1 of 31 (3.2; undercounts until `skeleton_chains.py` is quote-aware, G3.21a-c) and symptoms 1 of
+43 (2.3), so symptoms are the floor. The drug links live in `data/evidence/alzheimers_join_links.json` beside the
+gene links; `JoinEntities.lean` declares the 7 drugs by ChEMBL compound id. Each treatment is stated directly on its
+target step, so the statement is the join (no derivation, as for malaria's drugs).
+
+| drug(s) | step | effect | basis (ChEMBL) |
+|---|---|---|---|
+| aducanumab, donanemab, lecanemab | 1, amyloid plaque formation | lowers | anti-amyloid-beta monoclonal antibodies (target amyloid-beta A4, CHEMBL2487); clear brain Aβ plaque |
+| donepezil, galantamine, rivastigmine | 16, basal forebrain cholinergic neuron degeneration (stated as cholinergic synaptic transmission) | raises | cholinesterase inhibitors (ACHE, CHEMBL220; + BCHE for rivastigmine); raise synaptic acetylcholine |
+| memantine | 3, synaptic dysfunction | lowers | NMDA receptor negative allosteric modulator (CHEMBL2094124); blocks excitotoxic NMDA activity |
+
+**Search (2026-12-17), Europe PMC forced down (`BIOLEAN_EPMC_DOWN=1`), so every search and fetch went through the
+NCBI PubMed fallback (G3.19); the yield is a floor.** Opus 5.5 queries and extraction, Haiku 5.5 checker, 12 papers a
+link beyond seeds, `"need": 2` (large disease), then an Opus recheck of every Haiku-sound quote
+(`check --checker-model opus`), then `review --recheck`. Search $2.43, Opus recheck $1.87. After the recheck, distinct
+supporting papers per drug: donanemab 9, galantamine 8, aducanumab and rivastigmine 7, donepezil and lecanemab 6,
+memantine 3. No sound refuting quote for any drug. All 7 clear the 2-paper bar comfortably.
+
+- **Anti-amyloid antibodies (step 1):** e.g. "the antibodies that yielded the greatest removal of Aβ deposition
+  (>60% after 18 months of treatment) - lecanemab, donanemab and aducanumab" (37729908); "donanemab induced a robust
+  amyloid plaque reduction in essentially all participants at 24 weeks" (36094645).
+- **Cholinesterase inhibitors (step 16):** quotes name the drug inhibiting acetylcholinesterase (rivastigmine also
+  butyrylcholinesterase) and raising synaptic acetylcholine / cholinergic transmission.
+- **Memantine (step 3):** quotes name it protecting synapses / plasticity by blocking excess (extrasynaptic) NMDA
+  receptor activation, sparing normal synaptic signalling.
+- **Cautions.** No person has checked the marks. Many kept quotes are from reviews. PubMed's relevance order is not
+  Europe PMC's most-cited order, so a rerun once Europe PMC is back may read other papers (to prefer Europe PMC again,
+  delete the cache records whose `source` is `pubmed`). The 5 ChEMBL diagnostic agents (florbetaben, florbetapir,
+  flortaucipir, flutemetamol, ioflupane) are not on the treatment checklist, so they are not joined.
+
+Rerun (cached, so free except new NCBI fetches), then the Opus recheck and review (drug ids only):
+
+    D=data/evidence/alzheimers/joins
+    BIOLEAN_EPMC_DOWN=1 uv run python scripts/evidence/link_evidence.py run \
+        --links data/evidence/alzheimers_join_links.json \
+        --ids T-aducanumab,T-donanemab,T-lecanemab,T-donepezil,T-galantamine,T-rivastigmine,T-memantine \
+        --out $D --searcher-model opus --checker-model haiku --max-papers 12 --link-workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    # recheck the drug Haiku-sound quotes with Opus (joins-opus-drugs), combine with the genes'
+    # earlier Opus recheck (joins-opus) into joins-opus-combined, then review from the combined dir:
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --recheck data/evidence/alzheimers/joins-opus-combined --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean

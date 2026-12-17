@@ -27,4 +27,14 @@ def g_nectin2 : Entity .gene := ⟨"HGNC:9707", "NECTIN2"⟩
 def g_ptk2b : Entity .gene := ⟨"HGNC:9612", "PTK2B"⟩
 def g_tspoap1 : Entity .gene := ⟨"HGNC:16831", "TSPOAP1"⟩
 
+-- Checklist treatments placed on the step their ChEMBL mechanism acts on (task G3.21a-b).
+-- Carries the ChEMBL compound id as `CHEMBL.COMPOUND:<id>` (as G3.8, G3.12h, G3.12r-a, G3.15z).
+def aducanumab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL3039540", "aducanumab"⟩
+def donanemab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL4297245", "donanemab"⟩
+def lecanemab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL3833321", "lecanemab"⟩
+def donepezil : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL502", "donepezil"⟩
+def galantamine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL659", "galantamine"⟩
+def rivastigmine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL636", "rivastigmine"⟩
+def memantine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL807", "memantine"⟩
+
 end BioLean.Diseases.Alzheimers
