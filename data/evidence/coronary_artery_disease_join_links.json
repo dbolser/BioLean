@@ -761,6 +761,46 @@
         "26287746"
       ],
       "need": 2
+    },
+    {
+      "id": "T-rivaroxaban",
+      "checklist": "treatments",
+      "item_id": "CHEMBL198362",
+      "item_label": "RIVAROXABAN",
+      "dismech_step": "6",
+      "drug_class": "direct factor Xa inhibitor (binds the active site of coagulation factor X/Xa)",
+      "chembl_mechanism": "Coagulation factor X inhibitor",
+      "agent": "rivaroxaban",
+      "effect": "lowers",
+      "target": "Plaque rupture and thrombosis (the step Plaque Rupture and Thrombosis, step 6; GO blood coagulation)",
+      "meaning": "rivaroxaban is a direct oral inhibitor of coagulation factor Xa. The quote itself must name rivaroxaban (or an unambiguous synonym such as Xarelto/BAY 59-7939), not merely its drug class, and say it lowers factor Xa activity, thrombin generation, fibrin or clot/thrombus formation, or coagulation, in coronary artery disease or in general (plasma, cells, animal models or patients). A quote naming only the drug class (e.g. 'factor Xa inhibitors', 'direct oral anticoagulants') does not count. A quote giving only overall survival, bleeding rates, dosing, safety or pharmacokinetics, with no mechanistic effect on coagulation or thrombus, is not the link.",
+      "seed_pmids": [],
+      "need": 2,
+      "lean": {
+        "name": "drug_rivaroxaban_plaqueRuptureAndThrombosis",
+        "text": "rivaroxaban lowers blood coagulation (direct factor Xa inhibitor)",
+        "claim": ".effect rivaroxaban .neg (.process s_plaqueRuptureAndThrombosis)"
+      }
+    },
+    {
+      "id": "T-bempedoicAcid",
+      "checklist": "treatments",
+      "item_id": "CHEMBL3545313",
+      "item_label": "BEMPEDOIC ACID",
+      "dismech_step": "2",
+      "drug_class": "ATP-citrate lyase (ACLY) inhibitor (prodrug activated to bempedoyl-CoA; lowers cholesterol synthesis and LDL-C)",
+      "chembl_mechanism": "ATP-citrate synthase inhibitor",
+      "agent": "bempedoicAcid",
+      "effect": "lowers",
+      "target": "Coronary endothelial injury and subendothelial LDL retention (the step Coronary Endothelial Injury and Subendothelial LDL Retention, step 2)",
+      "meaning": "bempedoic acid is a prodrug activated in liver to bempedoyl-CoA, which inhibits ATP-citrate lyase (ACLY) upstream of HMG-CoA reductase, lowering cholesterol synthesis and so raising LDL-receptor uptake of LDL. The quote itself must name bempedoic acid (or an unambiguous synonym such as ETC-1002/Nexletol/Nilemdo), not merely its drug class, and say it lowers LDL cholesterol, circulating/plasma LDL, cholesterol biosynthesis, ATP-citrate lyase activity, or atherosclerotic lesion/plaque lipid, in coronary artery disease or in general (hepatocytes, animal models or patients). A quote naming only the drug class (e.g. 'ACLY inhibitors', 'lipid-lowering agents') does not count. A quote giving only overall survival, cardiovascular-event rates, dosing, safety or pharmacokinetics, with no effect on LDL or cholesterol, is not the link.",
+      "seed_pmids": [],
+      "need": 2,
+      "lean": {
+        "name": "drug_bempedoicAcid_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+        "text": "bempedoic acid lowers subendothelial LDL retention (ATP-citrate lyase inhibitor, lowers LDL-C)",
+        "claim": ".effect bempedoicAcid .neg (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+      }
     }
   ]
 }
