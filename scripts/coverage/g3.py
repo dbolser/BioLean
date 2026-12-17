@@ -7,7 +7,9 @@ matching and data-driven mapping files (`data/diseases/mappings/<slug>.tsv`).
 
 Per disease, coverage is the lowest of four shares:
   - symptoms   (HPO, frequent or more, or all if no frequency is given):
-               covered when a compiled Lean derivation runs from a cause to the symptom
+               covered when a compiled Lean derivation runs from a cause to the symptom, or when the
+               symptom is itself a skeleton step (same ontology term, or a hand mapping row) that a
+               sound effect link reaches, not from a drug (`step_symptom_reached`, G3.15ad-b)
   - genes      (GenCC/ClinGen Definitive or Strong; else Open Targets genetic score cut):
                covered when the gene is joined to a step of the model by a derivation
   - treatments (ChEMBL approved drugs):
@@ -1029,6 +1031,33 @@ def _compute_readouts(model: LeanDiseaseModel, min_quotes: int) -> ModelReadouts
     )
 
 
+def step_symptom_reached(
+    step: str,
+    qualifying_branches: list[LeanDerivationBranch],
+    statements: dict[str, LeanStatement],
+    drug_entities: set[str],
+) -> bool:
+    """A checklist symptom that is a skeleton step joins when a sound effect link reaches that step.
+
+    Some DisMech steps are checklist symptoms themselves (cystic fibrosis: bronchiectasis; Fabry: reduced
+    alpha-galactosidase A activity is step 1, "Alpha-galactosidase A deficiency"). A placed link from the
+    step into the symptom would repeat the step, so the step stands for the symptom. The rule is strict:
+      - the symptom resolves to the step entity by the same ontology term or a hand mapping row (no name match);
+      - some qualifying branch (every link at the quote bar) holds an effect link whose target is the step,
+        so the step is reached by sound links, or, for a first step, by its joined gene's link;
+      - the branch does not start at a drug: a treatment lowering a step does not show the symptom occurs;
+      - being the start of a branch, or the target of a `.rel` link (isA), does not count.
+    """
+    for br in qualifying_branches:
+        if br.start_entity in drug_entities:
+            continue
+        for ax in br.axioms:
+            claim = statements[ax].claim
+            if claim is not None and claim.kind == "effect" and claim.target == step:
+                return True
+    return False
+
+
 def evaluate_disease(
     slug: str,
     name: str,
@@ -1079,6 +1108,12 @@ def evaluate_disease(
     # First pass: load symptoms so we know which Lean entities are symptoms of this disease.
     results: dict[str, ChecklistCoverage] = {}
     disease_symptom_entities: set[str] = set()
+    skeleton_step_entities: set[str] = set(model.skeleton_steps.values()) if model is not None else set()
+    drug_entities: set[str] = (
+        {n for n, e in model.entities.items() if e.base_curie.startswith("CHEMBL")}
+        if model is not None
+        else set()
+    )
 
     if checklist_meta is None:
         for kind in CHECKLIST_KINDS:
@@ -1107,12 +1142,19 @@ def evaluate_disease(
                 ent_names = _resolve_item_entities(
                     "symptoms", hid, [hid], mappings, model
                 )
-                disease_symptom_entities.update(ent_names)
+                # A symptom that is a skeleton step joins only by `step_symptom_reached`. Its step stays a
+                # step: branches ending there are not symptom branches for the steps share below.
+                step_ents = ent_names & skeleton_step_entities
+                sym_ents = ent_names - step_ents
+                disease_symptom_entities.update(sym_ents)
                 if not ent_names:
                     continue
                 if any(
-                    br.end_entity in ent_names and br.end_target_kind in EFFECT_TARGET_KINDS
+                    br.end_entity in sym_ents and br.end_target_kind in EFFECT_TARGET_KINDS
                     for br in qualifying_branches
+                ) or any(
+                    step_symptom_reached(st, qualifying_branches, model.statements, drug_entities)
+                    for st in step_ents
                 ):
                     covered_sym.append(f"{hid} ({label})" if label else hid)
                 else:
