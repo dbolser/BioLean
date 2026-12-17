@@ -69,6 +69,7 @@ import http.client
 import json
 import os
 import re
+import ssl
 import threading
 import sys
 import time
@@ -212,7 +213,9 @@ class Cache:
 Fetch = Callable[[str], "str | None"]  # url -> body, or None when the resource does not exist
 
 
-NET_ERRORS = (urllib.error.URLError, TimeoutError, http.client.HTTPException)  # HTTPException: a body cut off mid-read
+# HTTPException: a body cut off mid-read. ConnectionError, ssl.SSLError: a TCP reset or TLS drop during read(),
+# which urlopen does not wrap in a URLError (G3.24-a).
+NET_ERRORS = (urllib.error.URLError, TimeoutError, http.client.HTTPException, ConnectionError, ssl.SSLError)
 BUSY = frozenset({429, 502, 503, 504})  # Europe PMC's busy answers: wait and ask again, for minutes if need be
 
 
