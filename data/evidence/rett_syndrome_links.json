@@ -85,7 +85,10 @@
    "effect": "raises",
    "target": "Reduced Neuronal Soma Size",
    "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to reduced neuronal soma size. First end: a quote names it if it names altered, dysregulated or misregulated expression of genes (up or down; one named gene such as BDNF counts) in neurons or in the brain, or altered transcription in neurons. Second end: a quote names it if it names smaller neuronal cell bodies (reduced soma, cell body or nuclear size of neurons; small, densely packed neurons). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "16446138",
+    "27781091"
+   ],
    "lean": {
     "name": "st_dysregulatedNeuronalGeneExpression_reducedNeuronalSomaSize",
     "text": "dysregulated neuronal gene expression raises reduced neuronal soma size",
@@ -211,7 +214,13 @@
    "effect": "raises",
    "target": "Autistic Behavior",
    "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to autistic behaviour (autistic features, autism-like or autistic-like behaviour). First end: \"Reduced Synapse and Dendritic Spine Density\" is one DisMech step with two parts; a quote names it if it names any part: fewer synapses or reduced synapse density, or fewer dendritic spines or reduced spine density. DisMech also marks dendrite growth lowered here, so reduced dendritic branching, length or complexity counts too. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "41742408",
+    "34781058",
+    "32332993",
+    "33550075",
+    "23483716"
+   ],
    "lean": {
     "name": "st_reducedSynapseAndDendriticSpineDensity_autisticBehavior",
     "text": "reduced synapse and dendritic spine density raises autistic behavior",
@@ -225,7 +234,10 @@
    "effect": "raises",
    "target": "Secondary Microcephaly",
    "meaning": "In Rett syndrome, reduced neuronal soma size leads to secondary microcephaly (acquired or postnatal microcephaly, deceleration of head growth). First end: a quote names it if it names smaller neuronal cell bodies (reduced soma, cell body or nuclear size of neurons; small, densely packed neurons). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "25792865",
+    "42360756"
+   ],
    "lean": {
     "name": "st_reducedNeuronalSomaSize_secondaryMicrocephaly",
     "text": "reduced neuronal soma size raises secondary microcephaly",
@@ -309,7 +321,13 @@
    "effect": "raises",
    "target": "Bruxism",
    "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to bruxism (teeth grinding). First end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "38829611",
+    "11874505",
+    "25889171",
+    "26022906",
+    "23794697"
+   ],
    "lean": {
     "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_bruxism",
     "text": "altered neuronal calcium signaling and electrophysiology raises bruxism",
