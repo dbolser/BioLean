@@ -2,6 +2,15 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-17 (G2.18g: mouse sorting gates, sample of 10)
+
+- **0 of 10 group-F cells gained all three quotes; the cells share stays 261 of 576.** These are ImmGen's mouse
+  sorting gates (Ly49 and CD94 NK subsets, MHC-II monocyte splits, langerin and CD103 dendritic cells). Papers write
+  about them, but only under the gate's name: "Ly49H(+)NK1.1(+) NK cells" or "Ly6C+MHCII+ monocytes" says nothing
+  the name does not already say, so Opus turns down the lineage and marker quotes. Functions were easier (5 of 10 cells
+  got one). Four cells got two of three. By rule 5 the other 59 group-F cells are left alone. They could only count
+  if a name-entailed lineage and marker were allowed (G2.16f, Blocked on Dan).
+
 ## 2026-12-17 (G3.22: the join bar counts each supporting paper once)
 
 - **No merged gene count moves.** The counters already took supports only; a preprint and its article now count as
