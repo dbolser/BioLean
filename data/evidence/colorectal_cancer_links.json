@@ -1,5 +1,5 @@
 {
- "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar).",
+ "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). Of the 6, 4 are counted checklist symptoms (hematochezia, abdominal pain, weight loss, fatigue); anaemia and jaundice are the skeleton's but not in the frequent-or-more checklist, so they are read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky).",
  "context": "colon adenocarcinoma",
  "lean": {
   "imports": [
@@ -146,6 +146,90 @@
     "name": "st_sphingomyelinAccumulation_chemoresistantCancerStemCellPhenotype",
     "text": "sphingomyelin accumulation raises chemoresistant cancer stem cell phenotype",
     "claim": ".effect s_sphingomyelinAccumulation .pos (.phenotype s_chemoresistantCancerStemCellPhenotype)"
+   },
+   "need": 2
+  },
+  {
+   "id": "liverTropismAndHepaticColonization__jaundice",
+   "agent": "Liver Tropism and Hepatic Colonization",
+   "effect": "raises",
+   "target": "Jaundice",
+   "meaning": "In colon adenocarcinoma, liver metastasis (hepatic colonization, liver tropism) obstructs biliary drainage and impairs hepatic function, causing jaundice. D5: the quote must name liver metastasis / hepatic metastatic involvement and jaundice (icterus, or hyperbilirubinaemia presenting as jaundice), and say the first causes, produces or underlies the second (in colorectal cancer or in general). A list of metastatic features that does not tie liver metastasis to jaundice, or jaundice from another cause, is not the link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_liverTropismAndHepaticColonization_jaundice",
+    "text": "liver tropism and hepatic colonization raises jaundice",
+    "claim": ".effect s_liverTropismAndHepaticColonization .pos (.phenotype p_jaundice)"
+   },
+   "need": 2
+  },
+  {
+   "id": "adenomaCarcinomaSequence__abdominalPain",
+   "agent": "Adenoma-Carcinoma Sequence",
+   "effect": "raises",
+   "target": "Abdominal pain",
+   "meaning": "In colon adenocarcinoma, the colorectal carcinoma causes abdominal pain (abdominal or crampy pain, by local growth, obstruction or invasion of the bowel wall). The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the colorectal cancer: it causes, produces, leads to, results in, presents with/as, manifests as, or is due to the symptom. A mere association (a 'recognised feature', 'associated with', an epidemiological risk, a red-flag used for triage) or a side-by-side list of findings is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_adenomaCarcinomaSequence_abdominalPain",
+    "text": "adenoma-carcinoma sequence raises abdominal pain",
+    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_abdominalPain)"
+   },
+   "need": 2
+  },
+  {
+   "id": "adenomaCarcinomaSequence__hematochezia",
+   "agent": "Adenoma-Carcinoma Sequence",
+   "effect": "raises",
+   "target": "Hematochezia",
+   "meaning": "In colon adenocarcinoma, the colorectal carcinoma ulcerates and bleeds into the bowel lumen, causing hematochezia (rectal bleeding, blood in the stool, bleeding per rectum). The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the colorectal cancer: it causes, produces, leads to, results in, presents with/as, manifests as, or is due to the symptom. A mere association (a 'recognised feature', 'associated with', an epidemiological risk, a red-flag used for triage) or a side-by-side list of findings is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_adenomaCarcinomaSequence_hematochezia",
+    "text": "adenoma-carcinoma sequence raises hematochezia",
+    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_hematochezia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "adenomaCarcinomaSequence__anemia",
+   "agent": "Adenoma-Carcinoma Sequence",
+   "effect": "raises",
+   "target": "Anemia",
+   "meaning": "In colon adenocarcinoma, chronic occult blood loss from the colorectal carcinoma causes iron-deficiency anaemia. The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the colorectal cancer: it causes, produces, leads to, results in, presents with/as, manifests as, or is due to the symptom. A mere association (a 'recognised feature', 'associated with', an epidemiological risk, a red-flag used for triage) or a side-by-side list of findings is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_adenomaCarcinomaSequence_anemia",
+    "text": "adenoma-carcinoma sequence raises anemia",
+    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_anemia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "adenomaCarcinomaSequence__weightLoss",
+   "agent": "Adenoma-Carcinoma Sequence",
+   "effect": "raises",
+   "target": "Weight loss",
+   "meaning": "In colon adenocarcinoma, the colorectal carcinoma causes weight loss (unintentional weight loss, cancer cachexia). The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the colorectal cancer: it causes, produces, leads to, results in, presents with/as, manifests as, or is due to the symptom. A mere association (a 'recognised feature', 'associated with', an epidemiological risk, a red-flag used for triage) or a side-by-side list of findings is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_adenomaCarcinomaSequence_weightLoss",
+    "text": "adenoma-carcinoma sequence raises weight loss",
+    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_weightLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "adenomaCarcinomaSequence__fatigue",
+   "agent": "Adenoma-Carcinoma Sequence",
+   "effect": "raises",
+   "target": "Fatigue",
+   "meaning": "In colon adenocarcinoma, the colorectal carcinoma causes fatigue (cancer-related fatigue, tiredness), whether directly or through tumour-driven anaemia. The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the colorectal cancer: it causes, produces, leads to, results in, presents with/as, manifests as, or is due to the symptom. A mere association (a 'recognised feature', 'associated with', an epidemiological risk, a red-flag used for triage) or a side-by-side list of findings is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_adenomaCarcinomaSequence_fatigue",
+    "text": "adenoma-carcinoma sequence raises fatigue",
+    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_fatigue)"
    },
    "need": 2
   }

@@ -67,4 +67,44 @@ def st_pi3kAktMTORActivationUnderChemotherapeuticStress_sphingomyelinAccumulatio
 
 -- st_sphingomyelinAccumulation_chemoresistantCancerStemCellPhenotype: no sound quote, no statement.
 
+def st_liverTropismAndHepaticColonization_jaundice : Statement where
+  id := "st_liverTropismAndHepaticColonization_jaundice"
+  text := "liver tropism and hepatic colonization raises jaundice"
+  claim := .effect s_liverTropismAndHepaticColonization .pos (.phenotype p_jaundice)
+  evidence := [
+    { pmid := 42981239, year := 2026, kind := .observational, polarity := .supports, note := "Patients who develop jaundice due to colorectal liver metastases (CLM) are typically managed with best supportive care, which is associated with a poor median overall survival of approximately 1 to 2 months [1,2]." }
+  ]
+
+-- st_adenomaCarcinomaSequence_abdominalPain: no sound quote, no statement.
+
+def st_adenomaCarcinomaSequence_hematochezia : Statement where
+  id := "st_adenomaCarcinomaSequence_hematochezia"
+  text := "adenoma-carcinoma sequence raises hematochezia"
+  claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_hematochezia)
+  evidence := [
+    { pmid := 33085290, year := 2026, kind := .review, polarity := .supports, note := "Although benign anorectal causes such as hemorrhoids and anal fissures qualify as hematochezia, clinicians often reserve the term for bleeding from more concerning etiologies such as colorectal cancers, diverticular or inflammatory disorders, or vascular ectasias." },
+    { pmid := 41809535, year := 2026, kind := .review, polarity := .supports, note := "Rectal cancer is the cause of lower gastrointestinal bleeding (LGIB), defined as hematochezia or bright red blood per rectum originating from a colorectal source, in 2%–11% of the cases, whereas the most common cause is diverticular disease (27, 28)." },
+    { pmid := 42278901, year := 2026, kind := .observational, polarity := .supports, note := "Right-sided colon cancers are more likely to present with occult blood loss and iron deficiency anemia due to surface ulcerations of advanced tumors, which often bleed slowly and are less likely to cause visible hematochezia compared to left-sided tumors [27]." },
+    { pmid := 43133199, year := 2026, kind := .observational, polarity := .supports, note := "In contrast, left-sided colon cancer patients frequently reported abdominal distension (P < 0.001), whereas rectal cancer patients predominantly presented with bleeding per rectum (P < 0.001)." }
+  ]
+
+def st_adenomaCarcinomaSequence_anemia : Statement where
+  id := "st_adenomaCarcinomaSequence_anemia"
+  text := "adenoma-carcinoma sequence raises anemia"
+  claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_anemia)
+  evidence := [
+    { pmid := 26694926, year := 2016, kind := .observational, polarity := .supports, note := "Although differing by tumor location, the overall prevalence of anemia in colon cancer was around 48 % with moderate to severe anemia found in more than 20 % of cases [2]. The etiology of anemia in cancer patients is typically multifactorial, mainly caused by systemic inflammation with increased hepcidin levels promoted by the tumor itself as well as by iron deficiency due to gastrointestinal blood loss that occurs in association with tumor ulceration and with malnutrition derived from the disease itself [3, 4]." },
+    { pmid := 42882106, year := 2026, kind := .observational, polarity := .supports, note := "In patients with colorectal cancer, iron deficiency represents an important cause of anemia because of chronic gastrointestinal blood loss, malignancy-associated inflammation, and inadequate nutritional intake." }
+  ]
+
+def st_adenomaCarcinomaSequence_weightLoss : Statement where
+  id := "st_adenomaCarcinomaSequence_weightLoss"
+  text := "adenoma-carcinoma sequence raises weight loss"
+  claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_weightLoss)
+  evidence := [
+    { pmid := 1569207, year := 1992, kind := .mechanistic, polarity := .supports, note := "C-26.IVX is a cell line derived from murine colon-26 adenocarcinoma which retains the transplantability of the original tumor and induces true cachexia in syngeneic hosts." }
+  ]
+
+-- st_adenomaCarcinomaSequence_fatigue: no sound quote, no statement.
+
 end BioLean.Diseases.ColorectalCancer
