@@ -5855,3 +5855,59 @@ No person has checked the marks.
         --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/coronary_artery_disease_join_links.json \
         BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean BioLean/Lib/Diseases/CoronaryArteryDisease/Joins.lean
+
+## G3.17e: colorectal cancer, the 22 curated GO-placed genes searched
+
+**Genes 5 of 22 at the 2-paper bar (BMP2, ERBB2, FBXO11, PIK3CA, SH2B3), so genes 0 -> 5 of 55.** Open Europe
+PMC/PubMed search (not Reactome-seeded, per G3.17v/PR 218), Haiku searcher and checker at 12 papers a link, then an
+Opus recheck of every Haiku-sound quote. PR for G3.17e. Colorectal's model had no joins before this (symptoms, steps
+and treatments all 0), so the lowest share stays 0; the gene checklist goes 0 -> 5 of 55.
+
+**Sign curation (read every basis, G3.17l).** Step rows for the two phenotype steps whose Lean entity is not a GO term:
+step 4 (WNT and RAS Pathway Cooperation, via GO:0016055 Wnt and GO:0000165 MAPK) and step 6 (EMT-Linked Invasive
+Dissemination, via GO:0001837 EMT) both read as *normal* (active pathway raises the step), so APC and DUSP10 (negative
+regulation) lower step 4, the rest raise. Steps 8 (angiogenesis), 9 and 11 (PI3K/AKT) are GO-term entities, so the GO
+sign carries. Three decision rows: AMER1 lowers (WTX destruction-complex tumour suppressor; GO annotates both
+directions of canonical Wnt), CTNNB1 moved to step 4 (beta-catenin is the central WNT effector; GO's step-8
+angiogenesis placement is secondary and mixed in sign), SMAD4 lowers (a colorectal tumour suppressor whose loss drives
+invasion, though GO reads it as taking part in TGF-beta-induced EMT).
+
+**Caveat: PubMed abstracts only.** Europe PMC answered 503 for the whole run, so the search fell back to NCBI
+E-utilities and read abstracts with no full-text paragraphs. Yield is a floor; the cached rerun on Europe PMC full
+text is the next step (delete the `source: pubmed` cache records and rerun). Two concurrent gene searches (this one and
+Alzheimer's G3.17d) exhausted the unauthenticated NCBI 3-req/s limit twice (429s); the run finished at
+`--link-workers 1`, resuming the cached links.
+
+**Result.** 298 papers read, 19 sound supporting + 5 sound refuting quotes after the Opus recheck.
+
+| | genes |
+|---|---|
+| **Joined, 2+ supporting papers (5):** | FBXO11 (lowers EMT invasion: FBXO11 degrades Snail/ZEB1, 3 papers), SH2B3 (lowers PI3K/AKT: LNK binds SHP2 and represses PI3K-AKT, 3 papers, 1 off-tissue refute), BMP2 (raises EMT-linked invasion, 2 papers, 1 refute), ERBB2 (raises PI3K/AKT, 2), PIK3CA (raises PI3K/AKT: activating His1047Arg, 2) |
+| **One supporting paper (short of the bar):** | APC (lowers WNT/RAS cooperation), FGFR3 (raises PI3K/AKT), TGFBR2 (raises angiogenesis) |
+| **Sound refutation, GO/decision sign opposite to the disease-level evidence:** | SMAD4 (1 CRC-supporting lowers vs 2 off-tissue TGF-beta-EMT papers where SMAD4 knockdown reduces invasion), BMP4 (BMP4 inhibits tumour angiogenesis via TSP1 in CRC, so it lowers, not raises) |
+| **No sound quote (the rest):** | AMER1, AXIN2, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, NRAS, PTGER4, SMAD7 |
+
+**Reactome seeds add nothing an open search does not find (G3.17v confirmed).** For the gene-defines-step cases the
+Reactome PMIDs (`reactome_gene_seeds.tsv`) were dropped into the query: PIK3CA (PI3K is step 11) and CTNNB1
+(beta-catenin is step 4). NRAS also defines the RAS branch of step 4, but its 150 Reactome reaction PMIDs are the
+generic RAS-cycle biochemistry G3.17v flagged, so they were not dropped in. PIK3CA joined on search papers, not its
+seeds (`seed_papers_with_sound_support` 0); CTNNB1 read 37 papers (seeds + search) and found no sound quote.
+
+SMAD4 and BMP4 are worth a reread (as CAD's CDH13/FTO/SCARB1): the GO or decision sign runs opposite to the
+whole-disease direction the papers report. Like CAD (G3.17b), these large-disease gene joins are not yet wired into
+g3.py's `lean_models.json` registry, so the G3 headline measure does not count them yet. No person has checked the
+marks.
+
+    uv run python scripts/diseases/gene_steps.py links colorectal_cancer   # writes links file + JoinEntities.lean
+    D=data/evidence/colorectal_cancer/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/colorectal_cancer_join_links.json \
+        --out $D --searcher-model haiku --checker-model haiku --max-papers 12 --link-workers 1 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    awk -F'\t' 'NR==1{for(i=1;i<=NF;i++) if($i=="sound") c=i; print; next} $c=="yes"' $D/marks.tsv > ${D}-opus/haiku-sound.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/colorectal_cancer_join_links.json \
+        --quotes ${D}-opus/haiku-sound.tsv --out ${D}-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/colorectal_cancer_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
