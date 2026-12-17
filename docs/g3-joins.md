@@ -340,7 +340,18 @@ to `review[pt]`, `OPEN_ACCESS:y` to PMC's open-access filter). The answer is cac
 Europe PMC's record shape, so check, review and render read it unchanged and a rerun gives the same papers; the
 cache record and each hit carry `"source": "pubmed"` (full texts `"pmc"`). Requests are spaced 0.34 s apart
 (0.11 s with `NCBI_API_KEY` set) under the generic tool name `biolean-evidence`, with no email. To prefer
-Europe PMC again for a search once it is back, delete the cache records whose `source` is `pubmed`.
+Europe PMC again for a search once it is back, run with `--refetch-pubmed` (G3.24).
+
+**When Europe PMC is silent (G3.24).** A timeout or a dropped connection after the retries counts as down, as a 5xx
+does. Full texts fall back on their own: when Europe PMC's full text is busy or silent, the rest of the run reads PMC's
+copy (efetch, `"source": "pmc"`) while searches stay on Europe PMC; a 500 for one paper asks PMC for that paper only.
+On 2026-12-17 Europe PMC's search answered in about 17 s while its full text timed out, so before this each paper
+waited about 3 minutes and was read from its abstract. NCBI's BioC API (`pmcoa.cgi/BioC_json`) was tried as a second
+full-text source and not added: it serves the PMC open-access set that efetch already gives, and none of 8 sampled
+papers whose PMC copy has no body had a BioC copy. `--refetch-pubmed` (on `run`) asks Europe PMC again for each search
+whose cached answer came from the PubMed fallback; Europe PMC's answer replaces the record, and if it is still down
+the PubMed record stands. A PMC copy with no body (PMC may not redistribute it) is not cached. This replaces
+deleting `source: pubmed` records by hand (G3.17d-a). The new papers need new model calls, so such a rerun is not free.
 
 ## G3.14 Parkinson's pathway in SIGNOR
 

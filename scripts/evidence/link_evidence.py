@@ -250,11 +250,10 @@ def urllib_fetch(url: str, tries: int = 8, other_tries: int = 3, sleep: Callable
 
 
 def is_down(e: Exception) -> bool:
-    """Europe PMC failed in a way that outlasted `urllib_fetch`'s retries, so switch to NCBI for the rest of the
-    run: a server error (5xx), or a persistent connection failure (timeout, dropped connection) that is not an
-    HTTP status at all. A non-5xx HTTPError (e.g. 404) is the record missing, not the server down, so it re-raises."""
+    """A failure that outlasted `urllib_fetch`'s retries and says the server cannot answer, not that the record is
+    missing: a server error (5xx) or busy (429), or no answer at all (a timeout, a refused or dropped connection; G3.24)."""
     if isinstance(e, urllib.error.HTTPError):
-        return e.code >= 500
+        return e.code >= 500 or e.code in BUSY
     return isinstance(e, NET_ERRORS)
 
 
@@ -357,18 +356,22 @@ def pubmed_records(xml: str) -> list[dict[str, Any]]:
 
 
 class EuropePMC:
-    """The Europe PMC REST calls the search needs, cached. When Europe PMC answers 5xx after its retries,
-    searches and full texts come from NCBI (`PubMed`) for the rest of the run. The answer is cached under the
+    """The Europe PMC REST calls the search needs, cached. When Europe PMC's search answers 5xx or nothing after its
+    retries, searches and full texts come from NCBI (`PubMed`) for the rest of the run. The answer is cached under the
     Europe PMC URL in Europe PMC's shape, with `"source": "pubmed"` on the cache record and on each hit, so a
-    rerun gives the same papers and later steps read it unchanged."""
+    rerun gives the same papers and later steps read it unchanged. Full texts fall back on their own (`full_text`):
+    Europe PMC's full-text service can be silent while its search still answers (2026-12-17). With `refetch_pubmed`,
+    a search whose cached answer came from PubMed asks Europe PMC again (while it answers), and its answer replaces the
+    record: the rerun once Europe PMC is back."""
 
-    def __init__(self, cache: Cache, fetch: Fetch = urllib_fetch, pubmed: PubMed | None = None):
-        self.cache, self.fetch = cache, fetch
+    def __init__(self, cache: Cache, fetch: Fetch = urllib_fetch, pubmed: PubMed | None = None,
+                 refetch_pubmed: bool = False):  # fmt: skip
+        self.cache, self.fetch, self.refetch_pubmed = cache, fetch, refetch_pubmed
         self.pubmed = pubmed or PubMed(fetch)
-        # Europe PMC failed with 5xx in this run: ask NCBI straight away. `BIOLEAN_EPMC_DOWN=1` starts down, for
-        # a machine where Europe PMC times out rather than answering 5xx (a timeout is not `is_down`, so the
-        # automatic fallback never fires): the whole run then goes to NCBI from the first query.
+        # Europe PMC's search failed with 5xx or no answer in this run: ask NCBI straight away. `BIOLEAN_EPMC_DOWN=1`
+        # starts down, so the whole run goes to NCBI from the first query without waiting out the retries.
         self.down = os.environ.get("BIOLEAN_EPMC_DOWN", "") == "1"
+        self.text_down = False  # Europe PMC's full texts were busy or silent in this run: read PMC's copies instead
         self.failed: set[str] = set()  # full texts the server failed to serve in this run: not asked again
 
     def _went_down(self, e: Exception) -> None:
@@ -376,13 +379,18 @@ class EuropePMC:
             print(f"Europe PMC is down ({e}); using NCBI E-utilities for the rest of this run", file=sys.stderr)
         self.down = True
 
+    def _cached(self, url: str) -> dict[str, Any] | None:
+        hit = self.cache.get("http", _key(url))
+        if hit is not None and hit.get("source") == "pubmed" and self.refetch_pubmed and not self.down:
+            return None
+        return hit
+
     def _get(self, url: str) -> str | None:
-        key = _key(url)
-        hit = self.cache.get("http", key)
+        hit = self._cached(url)
         if hit is not None:
             return hit["body"]
         body = self.fetch(url)
-        self.cache.put("http", key, {"url": url, "body": body})
+        self.cache.put("http", _key(url), {"url": url, "body": body})
         return body
 
     def search(self, query: str, n: int, sort: str = "") -> list[dict[str, Any]]:
@@ -392,8 +400,7 @@ class EuropePMC:
         if sort:
             params["sort"] = sort
         url = f"{EPMC}/search?" + urllib.parse.urlencode(params)
-        hit = self.cache.get("http", _key(url))
-        if hit is None and self.down:
+        if self.down and self._cached(url) is None:
             return self._from_pubmed(url, query, n)
         try:
             body = self._get(url)
@@ -401,7 +408,7 @@ class EuropePMC:
             if not is_down(e):
                 raise
             self._went_down(e)
-            return self._from_pubmed(url, query, n)
+            return self.search(query, n, sort)  # now down: a PubMed answer cached earlier stands, else PubMed is asked
         return json.loads(body)["resultList"]["result"] if body else []
 
     def _from_pubmed(self, url: str, query: str, n: int) -> list[dict[str, Any]]:
@@ -415,21 +422,26 @@ class EuropePMC:
         return hits[0] if hits and str(hits[0].get("pmid")) == str(pmid) else None
 
     def full_text(self, pmcid: str) -> str | None:
-        """The full-text XML, or None when Europe PMC cannot serve it (the abstract is then all we read).
-        A server error is not cached, so a later run asks again; within one run it is not asked twice."""
+        """The full-text XML, or None when neither Europe PMC nor PMC can serve it (the abstract is then all we read).
+        When Europe PMC fails for a paper (a 500, which it gives for some full texts every time), PMC's copy from NCBI
+        is read instead and cached under the Europe PMC URL with `"source": "pmc"`. When it is busy or silent, every
+        later full text in the run comes from PMC. A failure is not cached, so a later run asks again; within one run
+        a paper is not asked twice."""
         url = f"{EPMC}/{pmcid}/fullTextXML"
         if pmcid in self.failed:  # another worker may have cached it since: read the cache, never the server
             hit = self.cache.get("http", _key(url))
             return hit["body"] if hit is not None else None
-        if not self.down:
+        if not (self.down or self.text_down):
             try:
                 return self._get(url)
             except NET_ERRORS as e:  # HTTPError is a URLError
-                if not (isinstance(e, urllib.error.HTTPError) and e.code in BUSY):  # a 500 is this one paper
-                    self.failed.add(pmcid)
-                    print(f"Europe PMC: no full text for {pmcid} ({e}); using the abstract", file=sys.stderr)
-                    return None
-                self._went_down(e)
+                if isinstance(e, urllib.error.HTTPError) and e.code not in BUSY:  # this one paper
+                    print(f"Europe PMC: no full text for {pmcid} ({e}); asking PMC", file=sys.stderr)
+                else:
+                    if not self.text_down:
+                        print(f"Europe PMC full text is down ({e}); reading PMC's copies for the rest of this run",
+                              file=sys.stderr)  # fmt: skip
+                    self.text_down = True
         elif (hit := self.cache.get("http", _key(url))) is not None:
             return hit["body"]
         try:
@@ -437,6 +449,9 @@ class EuropePMC:
         except NET_ERRORS as e:
             self.failed.add(pmcid)
             print(f"PMC: no full text for {pmcid} ({e}); using the abstract", file=sys.stderr)
+            return None
+        if not body or "<body" not in body:  # PMC may not redistribute it: not cached, so a later run asks again
+            self.failed.add(pmcid)
             return None
         self.cache.put("http", _key(url), {"url": url, "body": body, "source": "pmc"})
         return body
@@ -1262,7 +1277,7 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     if searcher is None or checker is None:
         searcher, checker, extractor = make_models(a, cache)
     extractor = extractor or searcher
-    epmc = epmc or EuropePMC(cache)
+    epmc = epmc or EuropePMC(cache, refetch_pubmed=getattr(a, "refetch_pubmed", False))
     rejected = load_rejections(Path(a.rejected) if getattr(a, "rejected", None) else None)
     recheck = load_recheck(Path(a.recheck) if getattr(a, "recheck", None) else None, Path(a.out))
     calls = start_pending(a, searcher, checker, extractor)
@@ -1412,6 +1427,8 @@ def parser() -> argparse.ArgumentParser:
                            help="Europe PMC order: relevance, most cited, or both interleaved (default)")
             s.add_argument("--batch", type=int, default=6, help="papers per extraction call")
             s.add_argument("--paragraphs", type=int, default=6, help="full-text paragraphs kept per open-access paper")
+            s.add_argument("--refetch-pubmed", action="store_true",
+                           help="ask Europe PMC again for searches cached from the PubMed fallback (G3.24)")
         else:
             s.add_argument("--quotes", required=True, help="marks TSV with link, pmid, quote, stance")
     r = sub.add_parser("review", help="apply a recheck and rejections to the marks in --out; no search, no model call")

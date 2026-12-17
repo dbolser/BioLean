@@ -46,12 +46,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **C15** Build Attack2's heavy modules one at a time (Opus child, coordinator, started 2026-12-17 14:15 UTC).
 - **G3.24** Full-text fallback through NCBI's PMC BioC API (Opus child, coordinator, started 2026-12-17 12:40 UTC).
 - **G3.21a (colorectal)** Sign and search colorectal cancer's skeleton links (Opus child, coordinator, started 2026-12-17 11:55 UTC).
 
 ## Ready
 
-- **C12 Build Attack2's heavy modules one at a time** (code, tiny; from 01b-E17, PR 238). `lake.sh` caps threads per
+- **C15 Build Attack2's heavy modules one at a time** (renamed from C12: id already used) (code, tiny; from 01b-E17, PR 238). `lake.sh` caps threads per
   lean, not how many lean processes Lake runs: in 01b-E17's Attack2 build, Neurogenesis (peak 18.9 GB) ran beside
   Rediscovery and Weights10a (5 to 7 GB), filled the 8 GB swap and left about 5 GB free on a 30 GB machine. Add a
   mode to `scripts/dev/lake.sh` (or a `scripts/dev/attack2.sh`) that builds `Attack2`'s imports first, then each
@@ -78,6 +79,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (`https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/<PMCID>/unicode`) and PubTator3 serves
   annotated full text; add one as a second full-text source in the search cache (`source: pmc_bioc`), so a rerun no
   longer waits on one service. Check first whether the search script already has a source abstraction.
+- **G3.24-a A connection reset mid-read skips the retries and the fallback** (tiny; from G3.24's Carbon review, F1).
+  `urllib_fetch` catches `NET_ERRORS` (URLError, TimeoutError, HTTPException), but a TCP reset or TLS drop during
+  `r.read()` raises a bare `ConnectionError` or `ssl.SSLError`, which neither retries nor falls back to NCBI. Add both
+  to `NET_ERRORS` (`scripts/evidence/link_evidence.py`) with a test.
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
   their articles from PubMed for every PMID in our evidence. Done for PRs 228, 229 and 236 (no new pair; 3,991 PMIDs
   after G3.17n, G3.22-a). Next run: after G3.17d-b, b-a or e-a merges (`uv run python scripts/evidence/paper_versions.py`,
