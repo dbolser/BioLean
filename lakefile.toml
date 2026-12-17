@@ -77,7 +77,8 @@ name = "Diseases"
 globs = ["BioLean.Lib.Diseases.+"]
 
 # Opt-in studies for programs 11 and 11b (C11 and C11b). One Lean process peaked at 20.8 GB.
-# Build them with `scripts/dev/lake.sh build Attack2` when a change touches them or their imports.
+# Build them with `scripts/dev/lake.sh attack2` (one module per lake call, so two heavy modules never
+# share memory) when a change touches them or their imports.
 [[lean_lib]]
 name = "Attack2"
 globs = ["BioLean.Stress.Attack.+", "BioLean.Stress.Attack2.+", "BioLean.Proto.AttackRules"]
