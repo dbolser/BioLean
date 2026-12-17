@@ -212,7 +212,7 @@ def test_asthma_join_links_name_checklist_items_and_model_steps() -> None:
 
 
 
-@pytest.mark.parametrize(("slug", "module"), [("friedreich_ataxia", "FriedreichAtaxia"), ("adrenoleukodystrophy", "Adrenoleukodystrophy"), ("gaucher_disease", "GaucherDisease"), ("fabry_disease", "FabryDisease"), ("alpha_mannosidosis", "AlphaMannosidosis"), ("cystinosis", "Cystinosis"), ("achondroplasia", "Achondroplasia")])
+@pytest.mark.parametrize(("slug", "module"), [("friedreich_ataxia", "FriedreichAtaxia"), ("adrenoleukodystrophy", "Adrenoleukodystrophy"), ("gaucher_disease", "GaucherDisease"), ("fabry_disease", "FabryDisease"), ("alpha_mannosidosis", "AlphaMannosidosis"), ("cystinosis", "Cystinosis"), ("rett_syndrome", "RettSyndrome"), ("achondroplasia", "Achondroplasia")])
 def test_small_disease_join_links_cover_checklist_on_model_steps(slug: str, module: str) -> None:
     """G3.15d: one link per checklist gene and drug, each on a skeleton step, 1 sound paper a link (small disease)."""
     links = json.loads((REPO_ROOT / f"data/evidence/{slug}_join_links.json").read_text(encoding="utf-8"))["links"]

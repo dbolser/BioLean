@@ -1,0 +1,44 @@
+{
+ "mode": "run",
+ "prompt_version": "g3.5-v2",
+ "searcher_model": "opus",
+ "checker_model": "haiku",
+ "links": [
+  {
+   "link": "T-trofinetide",
+   "statement": "Trofinetide lowers Reduced synapse and dendritic spine density (step 6)",
+   "papers_read": 24,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.536864,
+   "cost_checker_usd": 0.005667,
+   "cost_per_sound_quote_usd": 0.542531
+  },
+  {
+   "link": "G-MECP2",
+   "statement": "MECP2 (methyl-CpG binding protein 2) lowers Loss of MeCP2 epigenetic regulation (the step Loss of MeCP2 Epigenetic Regulation)",
+   "papers_read": 12,
+   "quotes_proposed": 17,
+   "quotes_found_in_paper": 17,
+   "sound_supports": 16,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 11,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.510889,
+   "cost_checker_usd": 0.025601,
+   "cost_per_sound_quote_usd": 0.033531
+  }
+ ],
+ "cost_searcher_usd": 0.536864,
+ "cost_checker_usd": 0.005667,
+ "links_not_run": 1,
+ "links_waiting": 0,
+ "sound_quotes": 17,
+ "cost_total_usd": 0.542531,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}

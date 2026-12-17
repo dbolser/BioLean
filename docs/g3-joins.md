@@ -5479,6 +5479,59 @@ cache (`~/.cache/biolean/evidence/http`), so a rerun only fetches the 12 links l
     uv run python scripts/diseases/skeleton_chains.py data/evidence/rett_syndrome_links.json \
         BioLean/Lib/Diseases/RettSyndrome/Statements.lean BioLean/Lib/Diseases/RettSyndrome/Chains.lean
 
+## G3.15aa: Rett syndrome, gene and treatment
+
+**Rett syndrome's lowest share 0 to 17.4 percent; symptoms (8 of 46) now set it.** MECP2 joins (gene 0 to 1 of 1) and
+trofinetide joins (treatment 0 to 1 of 1). Steps stay 9 of 10. Registered by G3.17m's `new_links_file` (links file
+and `JoinEntities.lean`, with the drug added by hand), `RettSyndrome.Joins` in `lakefile.toml` and
+`lean_models.json`; the joins test covers Rett syndrome.
+
+| link | step | claim | basis |
+|---|---|---|---|
+| MECP2 | 2, loss of MeCP2 epigenetic regulation | lowers | by hand: no curated-GO row places MECP2 (every step its GO terms reach is local); `gene_link_steps.tsv` reads step 2 as the dysfunction, so the sign flips |
+| trofinetide (CHEMBL197084) | 6, reduced synapse and dendritic spine density | lowers | ChEMBL gives no mechanism; a glypromate (IGF-1 N-terminal tripeptide) analogue said to restore synapses and dendrites |
+
+- *MECP2's step.* Step 2's annotations (epigenetic regulation of gene expression, chromatin organization, RNA
+  splicing, all DYSREGULATED) are what MeCP2 does; step 1 (the variants) is the gene's own change, so not there.
+  `gene_steps.py links rett_syndrome` adds nothing (no `gene_steps.tsv` row), so the link is written by hand, as FXN's
+  meaning was made specific in G3.15e: a quote must name the protein binding methylated DNA, recruiting a
+  co-repressor, or regulating chromatin, transcription or splicing (or its loss abolishing that); a variant alone is
+  not the link, and MECP2 duplication is another disease.
+- *Trofinetide's meaning* requires the drug's name (not glypromate or IGF-1) and a synapse, spine or dendrite
+  outcome; a clinical score (RSBQ, CGI-I), dosing or side effects alone is not the link.
+
+**Search (2026-12-17), Europe PMC down (503) all run, so the PubMed fallback (G3.19).** Opus queries and extraction,
+Haiku checker (`claude` CLI), no seeds; MECP2 12 papers, trofinetide 12 then read to 36 (24 found). Opus rechecked
+every quote, then the lead's read. Cost $1.40 search, $1.18 recheck.
+
+| link | papers read | quotes | Haiku sound | Opus sound | kept after the lead's read |
+|---|---|---|---|---|---|
+| MECP2 | 12 | 17 | 11 | 16 | 16 quotes, 11 papers |
+| trofinetide | 24 | 4 | 3 | 2 | 1 quote, 1 paper |
+
+- **MECP2, kept:** "MeCP2 selectively binds CpG dinucleotides ... and mediates transcriptional repression through
+  interaction with histone deacetylase and the corepressor SIN3A" (10508514), "MeCP2 acts as a molecular 'bridge'
+  between methylated DNA and the co-repressor complex NCoR" (38719804), "When a mutation occurs in the MBD, such as
+  R106W, R133C, and T158M, MECP2 loses its DNA-binding ability and thus cannot regulate gene expression" (40943197),
+  and 8 more. Opus turned down "the biogenesis of heterochromatin compartments does not involve or require MeCP2"
+  (38719804): one chromatin role ruled out, not the regulation the step names.
+- **Trofinetide rests on one review citing the sponsor:** "According to the sponsor (Acadia Pharmaceuticals and Neuren
+  Pharmaceuticals), Trofinetide improves ... morphology (increased branching of dendrites)" (37568516). The lead
+  turned down Opus's second pass, "restores dendritic morphology" (39020317, `joins/rejected.tsv`): the same vague
+  phrase Opus itself turned down in 30918097, under "potential mechanisms have been suggested". The 24 papers read
+  are clinical (trials, approval, diarrhoea); none is a primary mouse study naming trofinetide or NNZ-2566.
+- **Cautions.** The trofinetide join is weak: one secondary source, and the sponsor's word. The primary papers it
+  cites (its refs 35 to 38) or NNZ-2566's preclinical work would make it sound. PubMed's relevance order is not
+  Europe PMC's most-cited order. No person has checked the marks. Chains do not change.
+
+Rerun (cached, so free), `S=rett_syndrome`, `M=RettSyndrome`, then the G3.15i commands from `check` on:
+
+    L=data/evidence/${S}_join_links.json; D=data/evidence/$S/joins
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
+        --checker-model haiku --max-papers 12 --link-workers 2 --rejected $D/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
+        --checker-model haiku --max-papers 36 --ids T-trofinetide --rejected $D/rejected.tsv
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
