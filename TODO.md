@@ -75,11 +75,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Bronchiectasis, exocrine pancreatic insufficiency and malabsorption are DisMech steps and named skeleton symptoms,
   with no link into the symptom. A placed link from the step leading into them would repeat a step link. Option:
   have `g3.py` count a step whose term is the checklist symptom as that symptom once a derivation reaches it.
-- **C18 `load_full_text` skips PMC author manuscripts on Europe PMC** (code, tiny; from G3.21a-d-b, PR 251). It reads
-  full text only when `isOpenAccess == "Y"`; the PubMed fallback sets "Y" whenever there is a PMCID, but Europe PMC
-  marks author manuscripts in PMC "N" (e.g. 31827267/PMC7268202). So `run --refetch-pubmed --keep-earlier` turned 15
-  kept full-text quotes to "not found"; `check` (which fetches any PMCID) recovered them. Gate on `pmcid` (or
-  `inPMC`) as `check` does, with a test.
+- **C18-a Next evidence run: watch the extra full-text fetches** (tiny; from C18, PR 258). `run` now asks for the full
+  text of every paper with a PMCID, not only open access ones, so expect more fetches (some refused, then the
+  abstract) and one cache miss per link whose papers gained full text. On the next `--keep-earlier` rerun, check that
+  kept full-text quotes stay found.
 - **C17 `link_evidence.py check` is not cached for a reviewed marks file** (code, tiny; from G3.21a-d-c, PR 250).
   Rechecking `symptoms/marks.tsv` (124 quotes) with Opus cost $3.53 and changed 5 of PR 246's verdicts although those
   quotes were rechecked before. Find what differs in the prompt (likely the stance column after review) and key the
@@ -1206,6 +1205,9 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-17 pull request 258 (C18, Opus 5.5): **`run` reads full text for any paper in PMC, as `check` does.**
+  `load_full_text` and `symptom_placement.paper_texts` gated on Europe PMC's `isOpenAccess`, which is "N" for PMC
+  author manuscripts, so `run` lost 15 full-text quotes; now gated on `pmcid`, `Paper.open_access` removed, one test.
 - 2026-12-17 pull request 256 (G3.21a-d-d, Opus 5.5): **Alzheimer's symptoms 6 -> 7 of 43, steps 16 -> 17 of 31;
   lowest unchanged (genes 13.7%).** Hand-placed the 10 motor signs (14 links; `HAND`, one entry a term, since HPO's
   motor branches miss hypertonia and catch optic ataxia) and searched on Europe PMC with an Opus recheck. Gait
