@@ -49,7 +49,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - **G3.21a-e** Colorectal: join symptoms so steps and symptoms leave 0 (Opus child, coordinator, started 2026-12-17 15:05 UTC).
-- **G3.17b-a** CAD gene search rerun on full text, reread 3 contested signs (Opus child, coordinator, started 2026-12-17 14:40 UTC).
 
 ## Ready
 
@@ -143,12 +142,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   angiogenesis, but BMP4 inhibits tumour angiogenesis via TSP1 in CRC); reread each `basis` and flip the decision/step
   row if the disease-level direction is settled. APC, FGFR3, TGFBR2 are one paper short. SH2B3 has 1 off-tissue refute.
   **Runs now on the G3.24 fallback** (searches on Europe PMC, full text from PMC when Europe PMC's full text times out): `D=data/evidence/colorectal_cancer/joins; uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model haiku --checker-model haiku --max-papers 12 --links data/evidence/colorectal_cancer_join_links.json --out $D --rejected $D/rejected.tsv`, then the Opus check, review and render steps of its `docs/g3-joins.md` section. No cache records need deleting.
-- **G3.17b-a Rerun CAD's gene search on Europe PMC full text, and reread 3 contested signs** (tiny; from PR 224).
-  PR 224 ran on PubMed abstracts only (Europe PMC down), so yield is a floor: only SH2B3 reached the 2-paper bar (36
-  searched). Once Europe PMC is back, delete the `source: pubmed` cache records and rerun from cache (free). Three signs
-  the literature refuted (sound refutes): CDH13 (loss is atherogenic, so it lowers plaque, not raises), FTO (4 papers)
-  and SCARB1 (1); reread each `basis` and flip the decision row if the disease-level direction is settled.
-  **Runs now on the G3.24 fallback** (searches on Europe PMC, full text from PMC when Europe PMC's full text times out): `D=data/evidence/coronary_artery_disease/joins; uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model haiku --checker-model haiku --max-papers 12 --links data/evidence/coronary_artery_disease_join_links.json --out $D --rejected $D/rejected.tsv`, then the Opus check, review and render steps of its `docs/g3-joins.md` section. No cache records need deleting.
 - **G1.13w 3.2.1.1-1's hedges for Haiku** (tiny; from G1.13v). 3 of 3 Haiku draws (and 3 of 3 on the old wording)
   miss F4, F6, F7, F8 because the claims hedge them: "in most cases: chloroplast has part granum", "in some cases" for
   the lysosome's three inputs and free ribosomes, "in most cases" for algal and fungal walls. Opus calls the row whole.
@@ -1212,6 +1205,16 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+- 2026-12-17 pull request 244 (G3.17b-a, Opus 4.8): **CAD genes 1 -> 4 of 154 (0.6% -> 2.6%).** Reran G3.17b's open
+  gene search on Europe PMC full text (`run --refetch-pubmed`, G3.24 fallback). Full text alone lifted LPL to the bar
+  (1 -> 2 supporting papers) and dropped SCARB1's one abstract-era refute to 0 sound quotes (its reasoned `lowers`
+  decision stands, unrefuted; no flip). The reread flipped two signs where the disease-level direction is settled:
+  CDH13 raises -> lowers plaque (three knockout papers: T-cadherin deficiency enhances atherogenesis) and FTO raises
+  -> lowers foam cells (three papers: FTO m6A demethylation lowers lipid uptake; G3.17b's abstract reasoning was
+  backwards). Flipping the sign makes each link's own fresh search return the papers the old framing counted as
+  refutes, so both join (CDH13 3-for/1-against, FTO 3-for). Joined genes now SH2B3, LPL, CDH13, FTO. Lean builds, 526
+  pytest pass, g3.py reads 4 of 154. Codex review failed (out of credits), Gemini did not review within 30 min, no
+  findings to triage. `docs/g3-joins.md` "G3.17b-a".
 - 2026-12-17 pull request 247 (G3.24-a, Opus 5.5): `ConnectionError` and `ssl.SSLError` join `NET_ERRORS`, so a TCP
   reset or TLS drop during `read()` now retries and then falls back to NCBI (new test; it failed before the fix). No other
   fetch helper in `scripts/evidence` shares the tuple.
