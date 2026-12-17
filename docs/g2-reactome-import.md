@@ -3,6 +3,57 @@
 2026-12-12. Task G2.8. Reactome release 98. Follows the route G2.6 chose (`docs/g2-reactome-probe.md`)
 and the module size C1 measured (`docs/c1-scale-test.md`).
 
+## G2.8h (2026-12-17): classes chosen by hand for the last bare entities
+
+G2.8c left 15 bare entities unclassed: 14 that Reactome links only to "molecular entity" (CHEBI:23367) and "MV dsRNA
+intermediate form", which it links to DNA. Each now has a class chosen by hand, with the reason, in
+`data/immunology/reactome_bare_classes.tsv` (18 Reactome ids; some names sit in more than one compartment). The
+hand-chosen class replaces Reactome's link for that entity.
+
+| entity | class | why |
+|---|---|---|
+| MV dsRNA intermediate form | double-stranded RNA (CHEBI:67208) | measles virus has no DNA stage; Reactome's DNA link is a slip |
+| Cell surface; Microbial, Activated T Cell, Resting T Cell, Immune Cell surface | cell surface (GO:0009986) | a part of a cell, not a molecule; which cell is in the name only |
+| Ligand recognized by TLR10 | molecular entity (CHEBI:23367) | TLR10 has no known ligand, so "a molecule" is all that is known |
+| Bacterial mannose surface pattern | glycan (CHEBI:167559) | mannan would claim a homopolysaccharide; LPS O-antigens are not |
+| antigenic substrate, K48polyUb-antigenic substrate | protein (CHEBI:36080) | Reactome's other name is "misfolded or infective protein" |
+| Exogenous Particulate antigen (Ag) | antigen (CHEBI:59132) | a particle (microbe, bead), not one molecule; ChEBI's antigen is any substance that stimulates an immune response |
+| partially digested Ag, K48polyUb-partially digested Ag | polypeptide (CHEBI:15841) | the product of partial proteolysis, then the proteasome's substrate |
+| unfolded antigen | unfolded protein (CHEBI:194424) | a protein antigen unfolded in the lysosome |
+| phosphoantigens (pAgs) | phosphoantigen (CHEBI:59544) | ChEBI has the class |
+
+- **Stated in full with a paper: 1,677 to 1,779 of 1,917 (87.5 to 92.8 percent).** 110 reactions lose "entity with
+  no id" (29 from the measles dsRNA, 81 from the other 14); 102 of them are now in full with a paper (28 and 74). The
+  other 8 keep another loss (a viral RNA, a range end) or have no paper. 246 of the 1,779 rest on a class (144 before).
+  The share (1,894) is unchanged; no reaction outside these changed.
+- **Kind.** A cell surface is now a component, not a chemical (`inX`, `partX`), and `is_a` GO's cell surface through
+  a new helper `isClassX`. Nothing was accepted as lost: every one of the 15 had a true class.
+- **Broad classes, as in G2.8c.** "K48polyUb", "activated T cell" and "particulate" stay in the Reactome name only;
+  the class is true but says less. Statements 66,408 to 66,527.
+
+Lost now: entity with no id outside Reactome 37 (only loss in 34), range end unknown 77 (75), "required" regulation
+4 (4).
+
+**Report to Reactome (draft, for Dan to send):** In release 98, the OtherEntity "MV dsRNA intermediate form"
+(R-MVI-9013943, cytosol) has a ChEBI cross-reference to deoxyribonucleic acid (CHEBI:16991). Measles virus is a
+negative-strand RNA virus with no DNA stage, and the entity is the double-stranded RNA replication intermediate that
+MDA5 and RIG-I sense, so the reference should be double-stranded RNA (CHEBI:67208). The entity takes part in 29
+reactions of the RIG-I/MDA5 pathway. Separately, 14 OtherEntities in the immune pathways (such as "Cell surface",
+R-ALL-983438, and "Microbial cell surface", R-ALL-8879165) are linked only to molecular entity (CHEBI:23367); for the
+cell surfaces GO's cell surface (GO:0009986) would be more accurate, since they are parts of cells, not molecules.
+
+**Proposal for the rest (group b, not done).** The 37 reactions left hold three kinds of entity:
+- Viral and other RNAs with a sequence record (NCBI Nucleotide or EMBL), such as SARS-CoV-2's cap-0 and cap-1
+  subgenomic mRNAs, which all share NC_004718.3, and the hRSV genome and antigenome, which share KT992094. A record
+  names a sequence, not a molecule. A nucleic-acid form, as D11 did for proteins, would be the record plus strand
+  (genomic or antigenomic), 5' end (triphosphate, cap-0, cap-1) and, for subgenomic mRNAs, the segment; the curie
+  would be canonical (`NCBINucleotide:NC_004718.3+cap1[mRNA2]`). nc886 (NR_030583) and 18S rRNA (X03205) have
+  RNAcentral ids and need no form.
+- The three Ig loci have NCBI Gene ids (IGH 3492, IGK 50802, IGL 3535) and could be grounded at once, but each of
+  their 2 reactions has another loss, so nothing would move.
+- Seven with no usable id: circRNA, ss-dsRNA, unprocessed misfolded tRNA, 2'-deoxycytidine and 2'-deoxyuridine in
+  single-stranded DNA (Rhea only), the C:G to T:A transition, and peginterferon alfa-2a (PubChem Substance only).
+
 ## G2.8b (2026-12-13): polymer units
 
 BioPAX writes Reactome's polymers (K63 polyubiquitin, "BCL10 oligomer", F-actin, 2'-5' oligoadenylate) as bare

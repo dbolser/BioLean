@@ -24,6 +24,9 @@ def isProcess (pathway go : E .process) : Claim := .rel Rel.isA pathway go
 /-- A bare entity Reactome knows only by name ("Antigen", "viral double-stranded RNA") is a member of the
 ChEBI class Reactome links it to (G2.8c). -/
 def isClass (x c : E .chemical) : Claim := .rel Rel.isA x c
+/-- A bare entity that is a part of a cell ("Cell surface") is a member of the GO component class chosen
+for it by hand (G2.8h), and is itself a component. -/
+def isClassX (x c : E .component) : Claim := .rel Rel.isA x c
 /-- A polymer of chemicals (2'-5' oligoadenylate, peptidoglycan) has_part its repeated unit (G2.8b); a
 polymer of proteins or complexes is a component and uses `partP`, `partX`. -/
 def partCC (x u : E .chemical) : Claim := .rel Rel.hasPart x u
