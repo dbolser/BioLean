@@ -50,11 +50,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   separate agent's): Opus 5.5, branch `t3/alzheimers-open-gene-search`, 2026-12-17.
 - **G3.17e Colorectal cancer: the 22 GO-placed genes, open search** (half of G3.17d/e; Alzheimer's is a
   separate agent's): Opus 4.8, branch `t3/colorectal-gene-searches`, 2026-12-17.
-- **G3.20 Treatment-to-step links from ChEMBL mechanisms instead of hand search** (sample of 10 hand-joined
-  treatments against target + action + GO placement): Fable 5.2, branch `t3/chembl-treatment-step-links`, 2026-12-17.
 
 ## Ready
 
+- **G3.20a Replacement products take the deficient gene's step** (small, low priority; from G3.20). The one class where
+  a rule matched every hand pick: a drug that supplies the disease gene's own product (enzyme replacement, clotting
+  factor, gene therapy; ChEMBL action EXOGENOUS PROTEIN, HYDROLYTIC ENZYME or EXOGENOUS GENE) sits on the gene's
+  deficiency step (Fabry 3, Gaucher 3, alpha-mannosidosis 1, adrenoleukodystrophy 1, hemophilia A factor VIII 12). ChEMBL
+  lists the substrate as the target, so the drug-to-gene link must come from ChEMBL's biotherapeutic component
+  (UniProt). Worth doing only when the next batch of small diseases has such drugs; check
+  `data/diseases/small_treatments.tsv` first. Bypassing agents (eptacog, emicizumab) are not this class.
 - **G3.12r-a Search the cystic fibrosis gene and treatments** (bulk; from G3.19-a, this run). The symptom
   and step searches joined the skeleton links; the gene (CFTR) and treatments (CF 11) are not in the
   skeleton, so they need join links by `JoinEntities.lean` / `JoinStatements.lean`, as G3.12w plans for PKU/CTX and
@@ -1160,6 +1165,13 @@ file (commit before this one) and the docs named there.
   27781091) but step 7 waits on microcephaly. G3.15b's turn-down of absent speech's quote was wrong (its second
   sentence names impaired synaptic plasticity as the cause), so undone. Bruxism, developmental delay, microcephaly
   short (G3.15ae). Cost ~$1.30. `uv run pytest` 501 passed; `RettSyndrome.Chains` builds. `docs/g3-joins.md`, "G3.15ac".
+- 2026-12-17 pull request 226 (G3.20, Fable 5.2): **the ChEMBL target route does not pick the hand step: 2 of 10 sampled treatments
+  agree (bar 8), 36 of 175 over every hand-joined treatment that names a step. Not built.** Sample: ivacaftor and
+  migalastat agree; cysteamine, dornase alfa (target not a protein), trofinetide (no mechanism), tobramycin, chloroquine,
+  atovaquone (pathogen target), eculizumab (another step), levodopa (hand step reached, not first pick) do not. Main
+  cause: GO annotates the target's own process, not the disease event (96 drugs); a target reaches a median of 4 steps
+  (21); 28 targets are not human proteins; 13 have no mechanism. New `scripts/diseases/treatment_step_check.py` writes
+  `data/diseases/joins/treatment_step_check.tsv` (a hint column, not a picker). `docs/g3-joins.md`, "G3.20".
 - 2026-12-17 pull request 222 (G3.15aa, Opus 5.5): **Rett syndrome lowest share 0 to 17.4 percent, now set by
   symptoms (8 of 46).** MECP2 joins step 2 by hand (epigenetic regulation); trofinetide joins step 6 (dendritic
   branching; one review citing the sponsor, weak). Gene 1 of 1, treatment 1 of 1. `docs/g3-joins.md`, "G3.15aa".

@@ -1,0 +1,195 @@
+slug	chembl_id	drug	action	targets	organisms	hand_steps	hand_effect	first_pick	route_steps	gene_steps	result
+achondroplasia	CHEMBL3707276	VOSORITIDE	BINDING AGENT	NPR2	Homo sapiens	11	raises	11	2; 4; 5; 11		agree
+adrenoleukodystrophy	CHEMBL4594333	ELIVALDOGENE AUTOTEMCEL	EXOGENOUS GENE	ABCD1	Homo sapiens	1	lowers				non_protein_target
+alpha_mannosidosis	CHEMBL4298010	VELMANASE ALFA	HYDROLYTIC ENZYME	High mannose oligosaccharides	Homo sapiens	1	lowers				non_protein_target
+asthma	CHEMBL714	ALBUTEROL	AGONIST	ADRB2	Homo sapiens	3	lowers	3	3		agree
+asthma	CHEMBL1094966	PIRBUTEROL	AGONIST	ADRB2	Homo sapiens	3	lowers	3	3		agree
+asthma	CHEMBL1256786	FORMOTEROL	AGONIST	ADRB2	Homo sapiens	3	lowers	3	3		agree
+asthma	CHEMBL1263	SALMETEROL	AGONIST	ADRB2	Homo sapiens	3	lowers	3	3		agree
+asthma	CHEMBL1198857	VILANTEROL	AGONIST	ADRB2	Homo sapiens	3	lowers	3	3		agree
+asthma	CHEMBL679	EPINEPHRINE	AGONIST	ADRA1A; ADRA1B; ADRA1D; ADRA2A; ADRA2B; ADRA2C; ADRB1; ADRB2; ADRB3	Homo sapiens	3	lowers	3	3; 9		agree
+asthma	CHEMBL1900528	TIOTROPIUM	ANTAGONIST	CHRM3	Homo sapiens	3	lowers	3	3		agree
+asthma	CHEMBL190	THEOPHYLLINE ANHYDROUS	ANTAGONIST; INHIBITOR	ADORA1; ADORA2A; ADORA2B; ADORA3; PDE3A; PDE3B; PDE4A; PDE4B; PDE4C; PDE4D	Homo sapiens	3	lowers	9	1; 7; 9	9	other_step
+asthma	CHEMBL787	MONTELUKAST	ANTAGONIST	CYSLTR1	Homo sapiens	3	lowers	7	1; 7		other_step
+asthma	CHEMBL93	ZILEUTON	INHIBITOR	ALOX5	Homo sapiens	3	lowers	7	7; 9		other_step
+asthma	CHEMBL428880	CROMOLYN				3	lowers				no_mechanism
+asthma	CHEMBL978	METHACHOLINE	AGONIST	CHRM3	Homo sapiens	3	raises	3	3		agree
+asthma	CHEMBL1201589	OMALIZUMAB	INHIBITOR	IGHE	Homo sapiens	2	lowers	2	1; 2; 8		agree
+asthma	CHEMBL2108429	MEPOLIZUMAB	INHIBITOR	IL5	Homo sapiens	2	lowers	2	2	2	agree
+asthma	CHEMBL2107884	RESLIZUMAB	INHIBITOR	IL5	Homo sapiens	2	lowers	2	2	2	agree
+asthma	CHEMBL1742991	BENRALIZUMAB	INHIBITOR	IL5RA	Homo sapiens	2	lowers	2	2		agree
+asthma	CHEMBL2108675	DUPILUMAB	ANTAGONIST	IL4R	Homo sapiens	2	lowers	2	2	2	agree
+asthma	CHEMBL3707229	TEZEPELUMAB	INHIBITOR	TSLP	Homo sapiens	2	lowers				no_go_route
+asthma	CHEMBL1200500	BECLOMETHASONE DIPROPIONATE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL1370	BUDESONIDE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL2040682	CICLESONIDE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL384467	DEXAMETHASONE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL1201302	DEXAMETHASONE PHOSPHORIC ACID	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL1512	FLUNISOLIDE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL1676	FLUTICASONE FUROATE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL1473	FLUTICASONE PROPIONATE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL389621	HYDROCORTISONE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL977	HYDROCORTISONE HEMISUCCINATE ANHYDROUS	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL650	METHYLPREDNISOLONE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL1201265	METHYLPREDNISOLONE HEMISUCCINATE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL1161	MOMETASONE FUROATE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL131	PREDNISOLONE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL1201231	PREDNISOLONE PHOSPHORIC ACID	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL635	PREDNISONE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+asthma	CHEMBL1504	TRIAMCINOLONE ACETONIDE	AGONIST	NR3C1	Homo sapiens	1	lowers				no_go_route
+atypical_hemolytic_uremic_syndrome	CHEMBL1201828	ECULIZUMAB	INHIBITOR	C5	Homo sapiens	5	lowers	2	2; 4		other_step
+cystic_fibrosis	CHEMBL2010601	IVACAFTOR	ACTIVATOR; POSITIVE MODULATOR	CFTR	Homo sapiens	1	lowers	1	1; 4; 16; 25	1; 4; 16; 25	agree
+cystic_fibrosis	CHEMBL2103870	LUMACAFTOR	STABILISER	CFTR	Homo sapiens	1	lowers	1	1; 4; 16; 25	1; 4; 16; 25	agree
+cystic_fibrosis	CHEMBL3544914	TEZACAFTOR	POSITIVE MODULATOR	CFTR	Homo sapiens	1	lowers	1	1; 4; 16; 25	1; 4; 16; 25	agree
+cystic_fibrosis	CHEMBL1201431	DORNASE ALFA	HYDROLYTIC ENZYME	DNA	Homo sapiens	6	lowers				non_protein_target
+cystic_fibrosis	CHEMBL600	ACETYLCYSTEINE				6	lowers				no_mechanism
+cystic_fibrosis	CHEMBL689	MANNITOL				3	lowers				no_mechanism
+cystic_fibrosis	CHEMBL1747	TOBRAMYCIN	INHIBITOR	rplA; rplB; rplC; rplD; rplE; rplF; rplI; rplJ; rplK; rplL; rplM; rplN; rplO; rplP; rplQ; rplR; rplS; rplT; rplU; rplV; rplW; rplX; rplY; rpmA; rpmB; rpmC; rpmD; rpmE; rpmE2; rpmF; rpmG; rpmH; rpmI; rpmJ; rpmJ2; rpsA; rpsB; rpsC; rpsD; rpsE; rpsF; rpsG; rpsH; rpsI; rpsJ; rpsK; rpsL; rpsM; rpsN; rpsO; rpsP; rpsQ; rpsR; rpsS; rpsT; rpsU	Pseudomonas aeruginosa	8	lowers				pathogen_target
+cystic_fibrosis	CHEMBL158	AZTREONAM	INHIBITOR	dacA; dacB; dacC; ftsI; mrcA; mrcB; mrdA	Bacteria	8	lowers				pathogen_target
+cystic_fibrosis	CHEMBL6067483	COLISTIMETHATE	DISRUPTING AGENT; INHIBITOR	Cell membrane	Bacteria	8	lowers				pathogen_target
+cystic_fibrosis	CHEMBL33	LEVOFLOXACIN ANHYDROUS	INHIBITOR	gyrA; gyrB; parC; parE	Streptococcus pneumoniae	8	lowers				pathogen_target
+cystic_fibrosis	CHEMBL529	AZITHROMYCIN	INHIBITOR	rplA; rplB; rplC; rplD; rplE; rplF; rplJ; rplK; rplL; rplM; rplN; rplO; rplP; rplQ; rplR; rplS; rplT; rplU; rplV; rplW; rplX; rplY; rpmA; rpmB; rpmC; rpmD; rpmE; rpmF; rpmG; rpmH; rpmI; rpmJ; rpsA; rpsB; rpsC; rpsD; rpsE; rpsF; rpsG; rpsH; rpsI; rpsJ; rpsK; rpsL; rpsM; rpsN; rpsO; rpsP; rpsQ; rpsR; rpsS; rpsT; rpsU; ykgM; ykgO	Bacteria	8	lowers				pathogen_target
+cystinosis	CHEMBL602	CYSTEAMINE	REDUCING AGENT	Cystine	Homo sapiens	2	lowers				non_protein_target
+fabry_disease	CHEMBL2108214	AGALSIDASE ALFA	HYDROLYTIC ENZYME	Globotriosylceramide	Homo sapiens	1	lowers				non_protein_target
+fabry_disease	CHEMBL2108888	AGALSIDASE BETA	HYDROLYTIC ENZYME	Globotriosylceramide	Homo sapiens	1	lowers				non_protein_target
+fabry_disease	CHEMBL4297801	PEGUNIGALSIDASE ALFA	HYDROLYTIC ENZYME	Globotriosylceramide	Homo sapiens	1	lowers				non_protein_target
+fabry_disease	CHEMBL110458	MIGALASTAT	STABILISER	GLA	Homo sapiens	1	lowers	1	1; 2	1; 2	agree
+friedreich_ataxia	CHEMBL4303525	OMAVELOXOLONE	ACTIVATOR	NFE2L2	Homo sapiens	3	lowers	4	4		other_step
+gaucher_disease	CHEMBL1201632	IMIGLUCERASE	HYDROLYTIC ENZYME	Glucocerebroside	Homo sapiens	2	raises				non_protein_target
+gaucher_disease	CHEMBL1201865	VELAGLUCERASE ALFA	HYDROLYTIC ENZYME	Glucocerebroside	Homo sapiens	2	raises				non_protein_target
+gaucher_disease	CHEMBL1964120	TALIGLUCERASE ALFA	HYDROLYTIC ENZYME	Glucocerebroside	Homo sapiens	2	raises				non_protein_target
+gaucher_disease	CHEMBL2110588	ELIGLUSTAT	INHIBITOR	UGCG	Homo sapiens	17	lowers				no_go_route
+gaucher_disease	CHEMBL1029	MIGLUSTAT	INHIBITOR	UGCG	Homo sapiens	17	lowers				no_go_route
+hemophilia_a	CHEMBL4594584	ANTIHEMOPHILIC FACTOR, PEGYLATED	EXOGENOUS PROTEIN	F8	Homo sapiens	1	lowers	1	1; 3; 5; 6	1; 3; 5; 6	agree
+hemophilia_a	CHEMBL5315069	DAMOCTOCOG ALFA PEGOL	EXOGENOUS PROTEIN	F8	Homo sapiens	1	lowers	1	1; 3; 5; 6	1; 3; 5; 6	agree
+hemophilia_a	CHEMBL5095275	EFANESOCTOCOG ALFA	EXOGENOUS PROTEIN	F8	Homo sapiens	1	lowers	1	1; 3; 5; 6	1; 3; 5; 6	agree
+hemophilia_a	CHEMBL4297945	EFMOROCTOCOG ALFA	EXOGENOUS PROTEIN	F8	Homo sapiens	1	lowers	1	1; 3; 5; 6	1; 3; 5; 6	agree
+hemophilia_a	CHEMBL2108175	HUMAN COAGULATION FACTOR VIII	EXOGENOUS PROTEIN	F8	Homo sapiens	1	lowers	1	1; 3; 5; 6	1; 3; 5; 6	agree
+hemophilia_a	CHEMBL4594603	LONOCTOCOG ALFA	EXOGENOUS PROTEIN	F8	Homo sapiens	1	lowers	1	1; 3; 5; 6	1; 3; 5; 6	agree
+hemophilia_a	CHEMBL2109137	MOROCTOCOG ALFA	EXOGENOUS PROTEIN	F8	Homo sapiens	1	lowers	1	1; 3; 5; 6	1; 3; 5; 6	agree
+hemophilia_a	CHEMBL4297873	OCTOCOG ALFA	EXOGENOUS PROTEIN	F8	Homo sapiens	1	lowers	1	1; 3; 5; 6	1; 3; 5; 6	agree
+hemophilia_a	CHEMBL2108319	SIMOCTOCOG ALFA	EXOGENOUS PROTEIN	F8	Homo sapiens	1	lowers	1	1; 3; 5; 6	1; 3; 5; 6	agree
+hemophilia_a	CHEMBL5315075	SUSOCTOCOG ALFA	EXOGENOUS PROTEIN	F8	Homo sapiens	1	lowers	1	1; 3; 5; 6	1; 3; 5; 6	agree
+hemophilia_a	CHEMBL2108286	TUROCTOCOG ALFA	EXOGENOUS PROTEIN	F8	Homo sapiens	1	lowers	1	1; 3; 5; 6	1; 3; 5; 6	agree
+hemophilia_a	CHEMBL5315071	TUROCTOCOG ALFA PEGOL	EXOGENOUS PROTEIN	F8	Homo sapiens	1	lowers	1	1; 3; 5; 6	1; 3; 5; 6	agree
+hemophilia_a	CHEMBL4297579	VALOCTOCOGENE ROXAPARVOVEC	EXOGENOUS PROTEIN	F9	Homo sapiens	1	lowers	1	1; 3; 5; 6		agree
+hemophilia_a	CHEMBL4298126	VON WILLEBRAND FACTOR HUMAN	EXOGENOUS PROTEIN	VWF	Homo sapiens	1	lowers	1	1; 3		agree
+hemophilia_a	CHEMBL3833393	EMICIZUMAB	OTHER	F10; F9	Homo sapiens	5	lowers	1	1; 3; 5; 6		in_set
+hemophilia_a	CHEMBL2108334	EPTACOG ALFA (ACTIVATED)	EXOGENOUS PROTEIN	F7	Homo sapiens	3	raises	1	1; 3; 5; 6		in_set
+hemophilia_a	CHEMBL5315078	EPTACOG BETA (ACTIVATED)	EXOGENOUS PROTEIN	F7	Homo sapiens	3	raises	1	1; 3; 5; 6		in_set
+hemophilia_a	CHEMBL3990039	MARSTACIMAB	INHIBITOR	TFPI	Homo sapiens	3	raises	1	1; 3		in_set
+hemophilia_a	CHEMBL877	TRANEXAMIC ACID	INHIBITOR	PLG	Homo sapiens	4	lowers	4	1; 3; 4		agree
+parkinsons	CHEMBL1009	LEVODOPA	AGONIST	DRD3	Homo sapiens	2	raises	26	2; 21; 26		in_set
+parkinsons	CHEMBL53	APOMORPHINE	AGONIST	DRD2; DRD3; DRD4	Homo sapiens	2	raises	26	2; 3; 7; 13; 14; 21; 26		in_set
+parkinsons	CHEMBL493	BROMOCRIPTINE	AGONIST	DRD2; DRD3; DRD4	Homo sapiens	2	raises	26	2; 3; 7; 13; 14; 21; 26		in_set
+parkinsons	CHEMBL1201087	CABERGOLINE	AGONIST	DRD2	Homo sapiens	2	raises	26	2; 3; 7; 13; 14; 21; 26		in_set
+parkinsons	CHEMBL531	PERGOLIDE	AGONIST	DRD1; DRD2; DRD3; DRD4; DRD5	Homo sapiens	2	raises	2	2; 3; 5; 7; 13; 14; 21; 25; 26		agree
+parkinsons	CHEMBL1371770	PIRIBEDIL				2	raises				no_mechanism
+parkinsons	CHEMBL301265	PRAMIPEXOLE	AGONIST	DRD2; DRD3; DRD4	Homo sapiens	2	raises	26	2; 3; 7; 13; 14; 21; 26		in_set
+parkinsons	CHEMBL589	ROPINIROLE	AGONIST	DRD2; DRD3; DRD4	Homo sapiens	2	raises	26	2; 3; 7; 13; 14; 21; 26		in_set
+parkinsons	CHEMBL1303	ROTIGOTINE	AGONIST	DRD2; DRD3; DRD4	Homo sapiens	2	raises	26	2; 3; 7; 13; 14; 21; 26		in_set
+parkinsons	CHEMBL887	RASAGILINE	INHIBITOR	MAOB	Homo sapiens	2	raises	5	5; 25		other_step
+parkinsons	CHEMBL972	SELEGILINE	INHIBITOR	MAOB	Homo sapiens	2	raises	5	5; 25		other_step
+parkinsons	CHEMBL396778	SAFINAMIDE	INHIBITOR	MAOB	Homo sapiens	2	raises	5	5; 25		other_step
+parkinsons	CHEMBL660	AMANTADINE	ANTAGONIST; INHIBITOR	GRIN1; GRIN2A; GRIN2B; GRIN2C; GRIN2D; GRIN3A; GRIN3B; M	Homo sapiens; Influenza A virus	2	raises	21	5; 7; 21; 25; 26		other_step
+parkinsons	CHEMBL953	ENTACAPONE	INHIBITOR	COMT	Homo sapiens	2	raises				no_go_route
+parkinsons	CHEMBL1089318	OPICAPONE	INHIBITOR	COMT	Homo sapiens	2	raises				no_go_route
+parkinsons	CHEMBL1324	TOLCAPONE	INHIBITOR	COMT	Homo sapiens	2	raises				no_go_route
+parkinsons	CHEMBL1201236	CARBIDOPA ANHYDROUS	INHIBITOR	DDC	Homo sapiens	2	raises	1	1		other_step
+parkinsons	CHEMBL431770	ISTRADEFYLLINE	ANTAGONIST	ADORA2A	Homo sapiens	3	lowers	2	2; 7; 9; 21; 30; 37		other_step
+parkinsons	CHEMBL1490	TRIHEXYPHENIDYL	ANTAGONIST	CHRM1	Homo sapiens	0002322	lowers				no_go_route
+parkinsons	CHEMBL1201203	BENZTROPINE	ANTAGONIST	CHRM1	Homo sapiens	0002322	lowers				no_go_route
+parkinsons	CHEMBL1101	BIPERIDEN	ANTAGONIST	CHRM1	Homo sapiens	0002322	lowers				no_go_route
+parkinsons	CHEMBL2111101	PIMAVANSERIN	INVERSE AGONIST	HTR2A	Homo sapiens	0000738	lowers	26	2; 7; 21; 26		other_step
+parkinsons	CHEMBL636	RIVASTIGMINE	INHIBITOR	ACHE; BCHE	Homo sapiens	0000726	lowers				non_protein_target
+rheumatoid_arthritis	CHEMBL1020	TOLMETIN	INHIBITOR	PTGS1; PTGS2	Homo sapiens		lowers				hand_not_a_step
+rheumatoid_arthritis	CHEMBL1070	NABUMETONE	INHIBITOR	PTGS2	Homo sapiens		lowers				hand_not_a_step
+rheumatoid_arthritis	CHEMBL1071	OXAPROZIN	INHIBITOR	PTGS1; PTGS2	Homo sapiens		lowers				hand_not_a_step
+rheumatoid_arthritis	CHEMBL118	CELECOXIB	INHIBITOR	PTGS2	Homo sapiens		lowers	3	2; 3; 5; 9		hand_not_a_step
+rheumatoid_arthritis	CHEMBL139	DICLOFENAC	INHIBITOR	PTGS1; PTGS2	Homo sapiens		lowers	3	2; 3; 5; 9		hand_not_a_step
+rheumatoid_arthritis	CHEMBL1297	FENOPROFEN	INHIBITOR	PTGS1; PTGS2	Homo sapiens		lowers				hand_not_a_step
+rheumatoid_arthritis	CHEMBL154	NAPROXEN	INHIBITOR	PTGS1; PTGS2	Homo sapiens		lowers	3	2; 3; 5; 9		hand_not_a_step
+rheumatoid_arthritis	CHEMBL15770	SULINDAC	INHIBITOR	PTGS1; PTGS2	Homo sapiens		lowers				hand_not_a_step
+rheumatoid_arthritis	CHEMBL509	MECLOFENAMIC ACID	INHIBITOR	ALOX5; PTGS1; PTGS2	Homo sapiens		lowers				hand_not_a_step
+rheumatoid_arthritis	CHEMBL521	IBUPROFEN	INHIBITOR	PTGS1; PTGS2	Homo sapiens		lowers	3	2; 3; 5; 9		hand_not_a_step
+rheumatoid_arthritis	CHEMBL527	PIROXICAM	INHIBITOR	PTGS1; PTGS2	Homo sapiens		lowers	3	2; 3; 5; 9		hand_not_a_step
+rheumatoid_arthritis	CHEMBL571	KETOPROFEN	INHIBITOR	PTGS1; PTGS2	Homo sapiens		lowers				hand_not_a_step
+rheumatoid_arthritis	CHEMBL599	MELOXICAM	INHIBITOR	PTGS2	Homo sapiens		lowers	3	2; 3; 5; 9		hand_not_a_step
+rheumatoid_arthritis	CHEMBL6	INDOMETHACIN	INHIBITOR	PTGS1; PTGS2	Homo sapiens		lowers				hand_not_a_step
+rheumatoid_arthritis	CHEMBL622	ETODOLAC	INHIBITOR	PTGS2	Homo sapiens		lowers				hand_not_a_step
+rheumatoid_arthritis	CHEMBL865	VALDECOXIB	INHIBITOR	PTGS2	Homo sapiens		lowers	3	2; 3; 5; 9		hand_not_a_step
+rheumatoid_arthritis	CHEMBL898	DIFLUNISAL	INHIBITOR	PTGS1; PTGS2	Homo sapiens		lowers				hand_not_a_step
+rheumatoid_arthritis	CHEMBL93645	ACECLOFENAC	INHIBITOR	PTGS2	Homo sapiens		lowers	3	2; 3; 5; 9		hand_not_a_step
+rheumatoid_arthritis	CHEMBL1201265	METHYLPREDNISOLONE HEMISUCCINATE	AGONIST	NR3C1	Homo sapiens	2	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL1201302	DEXAMETHASONE PHOSPHORIC ACID	AGONIST	NR3C1	Homo sapiens	2	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL131	PREDNISOLONE	AGONIST	NR3C1	Homo sapiens	2	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL1364144	METHYLPREDNISOLONE ACETATE	AGONIST	NR3C1	Homo sapiens	2	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL1504	TRIAMCINOLONE ACETONIDE	AGONIST	NR3C1	Homo sapiens	2	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL1650	CORTISONE ACETATE	AGONIST	NR3C1	Homo sapiens	2	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL384467	DEXAMETHASONE	AGONIST	NR3C1	Homo sapiens	2	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL389621	HYDROCORTISONE	AGONIST	NR3C1	Homo sapiens	2	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL635	PREDNISONE	AGONIST	NR3C1	Homo sapiens	2	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL650	METHYLPREDNISOLONE	AGONIST	NR3C1	Homo sapiens	2	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL1201572	ETANERCEPT	INHIBITOR	TNF	Homo sapiens	8	lowers	2	2; 3; 5; 9; 14; 15		other_step
+rheumatoid_arthritis	CHEMBL1201580	ADALIMUMAB	INHIBITOR	TNF	Homo sapiens	8	lowers	2	2; 3; 5; 9; 14; 15		other_step
+rheumatoid_arthritis	CHEMBL1201581	INFLIXIMAB	INHIBITOR	TNF	Homo sapiens	8	lowers	2	2; 3; 5; 9; 14; 15		other_step
+rheumatoid_arthritis	CHEMBL1201831	CERTOLIZUMAB PEGOL	INHIBITOR	TNF	Homo sapiens	8	lowers	2	2; 3; 5; 9; 14; 15		other_step
+rheumatoid_arthritis	CHEMBL1201833	GOLIMUMAB	INHIBITOR	TNF	Homo sapiens	8	lowers	2	2; 3; 5; 9; 14; 15		other_step
+rheumatoid_arthritis	CHEMBL1237022	TOCILIZUMAB	INHIBITOR	IL6R	Homo sapiens	8	lowers	2	1; 2; 5; 9; 14; 15	1; 2; 5; 9; 14; 15	other_step
+rheumatoid_arthritis	CHEMBL2108730	SARILUMAB	ANTAGONIST	IL6R	Homo sapiens	8	lowers	2	1; 2; 5; 9; 14; 15	1; 2; 5; 9; 14; 15	other_step
+rheumatoid_arthritis	CHEMBL1201570	ANAKINRA	ANTAGONIST	IL1R1	Homo sapiens	8	lowers	15	2; 5; 9; 15		other_step
+rheumatoid_arthritis	CHEMBL2105759	BARICITINIB	INHIBITOR	JAK1; JAK2	Homo sapiens	8	lowers	1	1; 2; 5; 9; 14; 15		other_step
+rheumatoid_arthritis	CHEMBL221959	TOFACITINIB	INHIBITOR	JAK1; JAK2; JAK3; TYK2	Homo sapiens	8	lowers	1	1; 2; 5; 9; 14; 15		other_step
+rheumatoid_arthritis	CHEMBL3301607	FILGOTINIB	INHIBITOR	JAK1; JAK2; JAK3; TYK2	Homo sapiens	8	lowers	1	1; 2; 5; 9; 14; 15		other_step
+rheumatoid_arthritis	CHEMBL3622821	UPADACITINIB	INHIBITOR	JAK1; JAK2; JAK3; TYK2	Homo sapiens	8	lowers	1	1; 2; 5; 9; 14; 15		other_step
+rheumatoid_arthritis	CHEMBL1535	HYDROXYCHLOROQUINE	ANTAGONIST; INHIBITOR	Ferriprotoporphyrin IX; TLR7; TLR9	Homo sapiens; Plasmodium falciparum	2	lowers	2	2; 5; 9		agree
+rheumatoid_arthritis	CHEMBL34259	METHOTREXATE	INHIBITOR	DHFR	Homo sapiens	2	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL421	SULFASALAZINE	INHIBITOR	ALOX5; PTGS1; PTGS2	Homo sapiens	2	lowers	15	2; 3; 5; 9; 15		in_set
+rheumatoid_arthritis	CHEMBL1366	AURANOFIN				2	lowers				no_mechanism
+rheumatoid_arthritis	CHEMBL1201823	ABATACEPT	INHIBITOR	CD80; CD86	Homo sapiens	1	lowers	2	2; 5; 9; 14; 15		other_step
+rheumatoid_arthritis	CHEMBL960	LEFLUNOMIDE	INHIBITOR	DHODH	Homo sapiens	1	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL1542	AZATHIOPRINE	INHIBITOR	DNA; PPAT	Homo sapiens	1	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL160	CYCLOSPORINE	MODULATOR	PPIA	Homo sapiens	1	lowers	15	15		other_step
+rheumatoid_arthritis	CHEMBL1201576	RITUXIMAB	BINDING AGENT	MS4A1	Homo sapiens	11	lowers				no_go_route
+rheumatoid_arthritis	CHEMBL1430	PENICILLAMINE	CHELATING AGENT	Copper			lowers				hand_not_a_step
+sickle_cell_disease	CHEMBL4101807	VOXELOTOR	POSITIVE MODULATOR	HBA1; HBA2; HBB	Homo sapiens	1	lowers	2	2; 6; 7	2; 6	other_step
+sickle_cell_disease	CHEMBL467	HYDROXYUREA	INHIBITOR	RRM1; RRM2; RRM2B	Homo sapiens	1	lowers				no_go_route
+sickle_cell_disease	CHEMBL4650269	LOVOTIBEGLOGENE AUTOTEMCEL	EXOGENOUS GENE	HBB	Homo sapiens	1	lowers	2	2; 6; 7	2; 6	other_step
+sickle_cell_disease	CHEMBL5095474	EXAGAMGLOGENE AUTOTEMCEL	GENE EDITING NEGATIVE MODULATOR	BCL11A	Homo sapiens	1	lowers				no_go_route
+sickle_cell_disease	CHEMBL4297734	CRIZANLIZUMAB	BLOCKER	SELP	Homo sapiens	4	lowers	4	4; 5		agree
+sickle_cell_disease	CHEMBL930	GLUTAMINE				6	lowers				no_mechanism
+sickle_cell_disease	CHEMBL70927	DEFERIPRONE				7	lowers				no_mechanism
+type_2_diabetes	CHEMBL1073	GLIPIZIDE	BLOCKER	ABCC8; KCNJ11	Homo sapiens	5	raises	11	1; 5; 11; 12	5; 11	in_set
+type_2_diabetes	CHEMBL1481	GLIMEPIRIDE	BLOCKER	ABCC8; KCNJ11	Homo sapiens	5	raises	11	1; 5; 11; 12	5; 11	in_set
+type_2_diabetes	CHEMBL472	GLYBURIDE	BLOCKER	ABCC8; KCNJ11	Homo sapiens	5	raises	11	1; 5; 11; 12	5; 11	in_set
+type_2_diabetes	CHEMBL1272	REPAGLINIDE	BLOCKER	ABCC8; KCNJ11	Homo sapiens	5	raises	11	1; 5; 11; 12	5; 11	in_set
+type_2_diabetes	CHEMBL783	NATEGLINIDE	BLOCKER	ABCC8; KCNJ11	Homo sapiens	5	raises	11	1; 5; 11; 12	5; 11	in_set
+type_2_diabetes	CHEMBL2107841	ALBIGLUTIDE	AGONIST	GLP1R	Homo sapiens	13	raises	11	5; 11		other_step
+type_2_diabetes	CHEMBL2108027	DULAGLUTIDE	AGONIST	GLP1R	Homo sapiens	13	raises	11	5; 11		other_step
+type_2_diabetes	CHEMBL2108336	LIXISENATIDE	AGONIST	GLP1R	Homo sapiens	13	raises	11	5; 11		other_step
+type_2_diabetes	CHEMBL2108724	SEMAGLUTIDE	AGONIST	GLP1R	Homo sapiens	13	raises	11	5; 11		other_step
+type_2_diabetes	CHEMBL4084119	LIRAGLUTIDE	AGONIST	GLP1R	Homo sapiens	13	raises	11	5; 11		other_step
+type_2_diabetes	CHEMBL414357	EXENATIDE	AGONIST	GLP1R	Homo sapiens	13	raises	11	5; 11		other_step
+type_2_diabetes	CHEMBL4297839	TIRZEPATIDE	AGONIST	GIPR; GLP1R	Homo sapiens	13	raises	11	5; 11		other_step
+type_2_diabetes	CHEMBL1422	SITAGLIPTIN	INHIBITOR	DPP4	Homo sapiens	11	lowers				no_go_route
+type_2_diabetes	CHEMBL142703	VILDAGLIPTIN	INHIBITOR	DPP4	Homo sapiens	11	lowers				no_go_route
+type_2_diabetes	CHEMBL237500	LINAGLIPTIN	INHIBITOR	DPP4	Homo sapiens	11	lowers				no_go_route
+type_2_diabetes	CHEMBL376359	ALOGLIPTIN	INHIBITOR	DPP4	Homo sapiens	11	lowers				no_go_route
+type_2_diabetes	CHEMBL385517	SAXAGLIPTIN ANHYDROUS	INHIBITOR	DPP4	Homo sapiens	11	lowers				no_go_route
+type_2_diabetes	CHEMBL1770248	ERTUGLIFLOZIN	INHIBITOR	SLC5A2	Homo sapiens	12	raises				no_go_route
+type_2_diabetes	CHEMBL1808388	BEXAGLIFLOZIN	INHIBITOR	SLC5A2	Homo sapiens	12	raises				no_go_route
+type_2_diabetes	CHEMBL2048484	CANAGLIFLOZIN ANHYDROUS	INHIBITOR	SLC5A2	Homo sapiens	12	raises				no_go_route
+type_2_diabetes	CHEMBL2107830	EMPAGLIFLOZIN	INHIBITOR	SLC5A2	Homo sapiens	12	raises				no_go_route
+type_2_diabetes	CHEMBL429910	DAPAGLIFLOZIN	INHIBITOR	SLC5A2	Homo sapiens	12	raises				no_go_route
+type_2_diabetes	CHEMBL3039507	SOTAGLIFLOZIN	INHIBITOR	SLC5A1; SLC5A2	Homo sapiens	12	raises				no_go_route
+type_2_diabetes	CHEMBL404271	ACARBOSE	INHIBITOR	AMY2A; MGAM	Homo sapiens	12	raises				no_go_route
+type_2_diabetes	CHEMBL1561	MIGLITOL	INHIBITOR	GAA; MGAM	Homo sapiens	12	raises				no_go_route
+type_2_diabetes	CHEMBL1201497	INSULIN GLARGINE	AGONIST	INSR	Homo sapiens	4	raises	2	2; 3; 4; 12		in_set
+type_2_diabetes	CHEMBL1201631	INSULIN HUMAN	AGONIST	INSR	Homo sapiens	4	raises	2	2; 3; 4; 12		in_set
+type_2_diabetes	CHEMBL2104391	INSULIN DETEMIR	AGONIST	INSR	Homo sapiens	4	raises	2	2; 3; 4; 12		in_set
+type_2_diabetes	CHEMBL4594581	INSULIN ICODEC	AGONIST	INSR	Homo sapiens	4	raises	2	2; 3; 4; 12		in_set
+type_2_diabetes	CHEMBL121	ROSIGLITAZONE	AGONIST	PPARG	Homo sapiens	4	raises	12	12	12	other_step
+type_2_diabetes	CHEMBL595	PIOGLITAZONE	AGONIST	PPARG	Homo sapiens	4	raises	12	12	12	other_step
+type_2_diabetes	CHEMBL1431	METFORMIN	INHIBITOR	COXFA4; COXFA4L2; MT-ND1; MT-ND2; MT-ND3; MT-ND4; MT-ND4L; MT-ND5; MT-ND6; NDUFA1; NDUFA10; NDUFA11; NDUFA12; NDUFA13; NDUFA2; NDUFA3; NDUFA5; NDUFA6; NDUFA7; NDUFA8; NDUFA9; NDUFAB1; NDUFAF1; NDUFAF2; NDUFAF3; NDUFAF4; NDUFB1; NDUFB10; NDUFB11; NDUFB2; NDUFB3; NDUFB4; NDUFB5; NDUFB6; NDUFB7; NDUFB8; NDUFB9; NDUFC1; NDUFC2; NDUFS1; NDUFS2; NDUFS3; NDUFS4; NDUFS5; NDUFS6; NDUFS7; NDUFS8; NDUFV1; NDUFV2; NDUFV3; GPD2	Homo sapiens	6	lowers	1	1		other_step
+type_2_diabetes	CHEMBL493	BROMOCRIPTINE	AGONIST	DRD2; DRD3; DRD4	Homo sapiens	12	raises	11	5; 11		other_step
+type_2_diabetes	CHEMBL6068331	COLESEVELAM	SEQUESTERING AGENT	Bile acids	Homo sapiens	12	raises				non_protein_target
