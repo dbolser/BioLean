@@ -50,16 +50,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   separate agent's): Opus 5.5, branch `t3/alzheimers-open-gene-search`, 2026-12-17.
 - **G3.17e Colorectal cancer: the 22 GO-placed genes, open search** (half of G3.17d/e; Alzheimer's is a
   separate agent's): Opus 4.8, branch `t3/colorectal-gene-searches`, 2026-12-17.
+- **G3.22 Guard the join bar against two counting bugs** (from PR 228 Codex review): Opus 5.5, branch
+  `t3/guard-gene-join-counts`, 2026-12-17.
 
 ## Ready
 
-- **G3.22 Guard the join bar against two counting bugs** (small; from PR 228 Codex review, 2026-12-17). Codex caught
-  two ways a gene passed the 2-sound-paper bar wrongly: (a) a bioRxiv preprint PMID and its published-article PMID
-  counted as two distinct papers (GRN); (b) one supporting + one refuting sound quote counted as two supports (CD33).
-  Both are being fixed in PRs 228/229. Add a check to the counting code (`g3.py` / the summary step) so a gene counts
-  only distinct SUPPORTING papers and collapses preprint/published duplicates (same title+authors, or a known
-  preprint->published PMID map), with a test. Then re-audit the already-merged gene searches (Parkinson's, RA, CAD,
-  type 2 diabetes, asthma) for the same two bugs and record the audit.
 - **G3.21 Register the coronary artery disease and Alzheimer's models in `lean_models.json`** (tiny; from PRs 224,
   228). `g3.py` shows both at 0 percent because neither model is registered, so their joined genes (CAD SH2B3 and
   others; Alzheimer's 12 of 51) are counted only by hand. Register both, rerun `g3.py`, put the real lowest shares on
