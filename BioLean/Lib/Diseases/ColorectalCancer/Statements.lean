@@ -1,5 +1,6 @@
 import BioLean
 import BioLean.Lib.Diseases.ColorectalCancer
+import BioLean.Lib.Diseases.ColorectalCancer.SymptomEntities
 
 /-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/colorectal_cancer/links/marks.tsv`. Do not edit by hand.
 Only quotes the checker marked sound are used; each note is the quote, found word for word in
@@ -102,9 +103,22 @@ def st_adenomaCarcinomaSequence_weightLoss : Statement where
   text := "adenoma-carcinoma sequence raises weight loss"
   claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_weightLoss)
   evidence := [
-    { pmid := 1569207, year := 1992, kind := .mechanistic, polarity := .supports, note := "C-26.IVX is a cell line derived from murine colon-26 adenocarcinoma which retains the transplantability of the original tumor and induces true cachexia in syngeneic hosts." }
+    { pmid := 42193331, year := 2026, kind := .mechanistic, polarity := .supports, note := "Two different mouse models predisposed to cachexia were used: Colon 26 carcinoma (C26), which induces cachexia in BALB/c mice, and Lewis lung carcinoma (LLC), which induces cachexia in C57BL/6 mice." },
+    { pmid := 42588607, year := 2026, kind := .review, polarity := .supports, note := "Colorectal cancer (CRC) is complicated by cachexia, a wasting syndrome with muscle and fat loss that worsens survival and treatment outcomes." },
+    { pmid := 42958135, year := 2026, kind := .observational, polarity := .supports, note := "The study cohort comprised nine pediatric colorectal cancer patients (5 females and 4 males) with a median age of 13 years (range: 11–15 years). The median symptom duration prior to diagnosis was 4 weeks, ranging from 1 to 20 weeks. The most common presenting symptom was abdominal pain (n = 9), followed by weight loss (n = 3), intestinal obstruction (n = 2), and vomiting (n = 2)." }
   ]
 
 -- st_adenomaCarcinomaSequence_fatigue: no sound quote, no statement.
+
+def st_emtLinkedInvasiveDissemination_lymphadenopathy : Statement where
+  id := "st_emtLinkedInvasiveDissemination_lymphadenopathy"
+  text := "emt-linked invasive dissemination raises lymphadenopathy"
+  claim := .effect s_emtLinkedInvasiveDissemination .pos (.phenotype p_lymphadenopathy)
+  evidence := [
+    { pmid := 42421082, year := 2026, kind := .mechanistic, polarity := .supports, note := "This circHELQ/miR-4793-3p/VEGFC axis drives LNM in CRC by upregulating VEGFC expression." },
+    { pmid := 42898045, year := 2026, kind := .observational, polarity := .supports, note := "This case demonstrates that regional lymph node metastasis can occur in colorectal IMC even without conventional adverse histologic features such as poor differentiation or tumor budding, challenging current risk-stratification frameworks and supporting a more cautious approach when lymphatic invasion is identified." },
+    { pmid := 42997740, year := 2026, kind := .review, polarity := .supports, note := "CRC cancer cells readily spread to lymph nodes and may even escape lymph nodes to metastasize to distant organs (3)." },
+    { pmid := 43031697, year := 2026, kind := .observational, polarity := .supports, note := "Lymph node metastasis (LNM) is central to colorectal cancer staging and treatment decisions and marks a critical transition from local growth to regional dissemination." }
+  ]
 
 end BioLean.Diseases.ColorectalCancer

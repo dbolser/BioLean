@@ -4,7 +4,8 @@
  "lean": {
   "imports": [
    "BioLean",
-   "BioLean.Lib.Diseases.ColorectalCancer"
+   "BioLean.Lib.Diseases.ColorectalCancer",
+   "BioLean.Lib.Diseases.ColorectalCancer.SymptomEntities"
   ],
   "namespace": "BioLean.Diseases.ColorectalCancer"
  },
@@ -230,6 +231,20 @@
     "name": "st_adenomaCarcinomaSequence_fatigue",
     "text": "adenoma-carcinoma sequence raises fatigue",
     "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_fatigue)"
+   },
+   "need": 2
+  },
+  {
+   "id": "emtLinkedInvasiveDissemination__lymphadenopathy",
+   "agent": "EMT-Linked Invasive Dissemination",
+   "effect": "raises",
+   "target": "Lymphadenopathy",
+   "meaning": "In colon adenocarcinoma, EMT-linked invasive dissemination of the tumour (epithelial-to-mesenchymal transition giving the carcinoma an invasive, migratory phenotype, with lymphovascular/lymphatic invasion) spreads tumour cells to the regional lymph nodes, producing lymphadenopathy (lymph node metastasis, nodal involvement, enlarged/metastatic regional lymph nodes). The agent is the invasive/disseminating colorectal carcinoma (step 6 of this model, 'EMT-Linked Invasive Dissemination' is the tumour's acquisition of an invasive, disseminating phenotype). The quote must name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer) and lymph node metastasis/involvement (nodal metastasis, metastasis to the regional lymph nodes, lymphadenopathy, or a plain synonym). It is the link when the quote attributes the nodal spread to the tumour or to its invasion/EMT/migration/lymphovascular invasion: the colorectal cancer (or its EMT, invasion, invasiveness, cell motility/migration, or lymphovascular invasion) metastasises to, spreads to, disseminates to, promotes/drives/causes/leads to/results in metastasis of the regional lymph nodes. A plain statement that the colorectal cancer metastasises or spreads to the regional lymph nodes (i.e. that lymph node metastasis is the tumour disseminating to the nodes) counts, since that spread is the invasive dissemination itself. A mere epidemiological risk, or a staging/prognostic correlation alone (e.g. node-positive stage predicts worse survival, with no statement that the tumour spreads to the nodes), or a bare side-by-side list of unrelated findings, is not the link. A molecular driver named as the agent (e.g. 'protein X promotes lymph node metastasis of colorectal cancer') still states that colorectal cancer undergoes lymph node metastasis and so supports the link. D5: the quote must name lymph node metastasis/involvement (or lymphadenopathy, or a plain synonym), not a broader or narrower sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_emtLinkedInvasiveDissemination_lymphadenopathy",
+    "text": "emt-linked invasive dissemination raises lymphadenopathy",
+    "claim": ".effect s_emtLinkedInvasiveDissemination .pos (.phenotype p_lymphadenopathy)"
    },
    "need": 2
   }
