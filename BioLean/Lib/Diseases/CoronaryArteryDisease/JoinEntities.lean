@@ -1,0 +1,48 @@
+import BioLean
+import BioLean.Lib.Diseases.CoronaryArteryDisease
+
+/-!
+# Entities for joining coronary artery disease's checklist items to its model (task G3.17m)
+
+One entity per linked checklist gene or drug the DisMech skeleton lacks, for
+`data/evidence/coronary_artery_disease_join_links.json`. Steps, symptoms and the skeleton's genes come from
+`BioLean/Lib/Diseases/CoronaryArteryDisease.lean`.
+-/
+
+namespace BioLean.Diseases.CoronaryArteryDisease
+
+-- Checklist genes placed on a step by curated GO (scripts/diseases/gene_steps.py links).
+def g_abca1 : Entity .gene := ⟨"HGNC:29", "ABCA1"⟩
+def g_abcg5 : Entity .gene := ⟨"HGNC:13886", "ABCG5"⟩
+def g_abcg8 : Entity .gene := ⟨"HGNC:13887", "ABCG8"⟩
+def g_adamts7 : Entity .gene := ⟨"HGNC:223", "ADAMTS7"⟩
+def g_apoa5 : Entity .gene := ⟨"HGNC:17288", "APOA5"⟩
+def g_apob : Entity .gene := ⟨"HGNC:603", "APOB"⟩
+def g_apoc3 : Entity .gene := ⟨"HGNC:610", "APOC3"⟩
+def g_cdh13 : Entity .gene := ⟨"HGNC:1753", "CDH13"⟩
+def g_cela2a : Entity .gene := ⟨"HGNC:24609", "CELA2A"⟩
+def g_cetp : Entity .gene := ⟨"HGNC:1869", "CETP"⟩
+def g_col4a1 : Entity .gene := ⟨"HGNC:2202", "COL4A1"⟩
+def g_col4a2 : Entity .gene := ⟨"HGNC:2203", "COL4A2"⟩
+def g_fn1 : Entity .gene := ⟨"HGNC:3778", "FN1"⟩
+def g_fto : Entity .gene := ⟨"HGNC:24678", "FTO"⟩
+def g_furin : Entity .gene := ⟨"HGNC:8568", "FURIN"⟩
+def g_hgfac : Entity .gene := ⟨"HGNC:4894", "HGFAC"⟩
+def g_il6r : Entity .gene := ⟨"HGNC:6019", "IL6R"⟩
+def g_lipc : Entity .gene := ⟨"HGNC:6619", "LIPC"⟩
+def g_lipg : Entity .gene := ⟨"HGNC:6623", "LIPG"⟩
+def g_loxl4 : Entity .gene := ⟨"HGNC:17171", "LOXL4"⟩
+def g_lpl : Entity .gene := ⟨"HGNC:6677", "LPL"⟩
+def g_phb1 : Entity .gene := ⟨"HGNC:8912", "PHB1"⟩
+def g_plg : Entity .gene := ⟨"HGNC:9071", "PLG"⟩
+def g_pparg : Entity .gene := ⟨"HGNC:9236", "PPARG"⟩
+def g_scarb1 : Entity .gene := ⟨"HGNC:1664", "SCARB1"⟩
+def g_serpinh1 : Entity .gene := ⟨"HGNC:1546", "SERPINH1"⟩
+def g_sh2b3 : Entity .gene := ⟨"HGNC:29605", "SH2B3"⟩
+def g_smad3 : Entity .gene := ⟨"HGNC:6769", "SMAD3"⟩
+def g_st3gal4 : Entity .gene := ⟨"HGNC:10864", "ST3GAL4"⟩
+def g_svep1 : Entity .gene := ⟨"HGNC:15985", "SVEP1"⟩
+def g_tgfb1 : Entity .gene := ⟨"HGNC:11766", "TGFB1"⟩
+def g_ubash3b : Entity .gene := ⟨"HGNC:29884", "UBASH3B"⟩
+
+end BioLean.Diseases.CoronaryArteryDisease

@@ -16,3 +16,7 @@ adrenoleukodystrophy	1		dysfunction	ABCD1-mediated peroxisomal fatty acid transp
 achondroplasia	2		normal	FGFR3 signaling (MAPK, ERK, STAT) in growth-plate chondrocytes	
 fabry_disease	1		dysfunction	alpha-galactosidase A deficiency	
 cystinosis	1		dysfunction	lysosomal cystine transporter deficiency	
+coronary_artery_disease	2	GO:0042632	dysfunction	subendothelial LDL cholesterol retention and coronary endothelial injury	
+coronary_artery_disease	3	GO:0019915	normal	macrophage foam cell formation	
+coronary_artery_disease	3	GO:0090077	normal	macrophage foam cell formation	
+coronary_artery_disease	4	GO:0048661	normal		
