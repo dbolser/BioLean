@@ -6373,3 +6373,74 @@ quotes are about what the gene does in T cells, B cells or cytokine signalling, 
 **Decision.** Not adopted, no importer written. Gene-disease co-mention is the checklist's relation (already
 imported from Open Targets), not the join's. The join is gene to step, and the per-gene search already asks for
 that. The measuring scripts were throwaway (not committed); the method above is enough to repeat them.
+
+## G3.21a: Alzheimer's disease, signed and searched (PubMed fallback)
+
+**Alzheimer's steps 0 to 1 of 31 (3.2 percent), symptoms 0 to 1 of 43 (2.3 percent); genes stay 7 of 51 and
+treatments 0 of 7, so the lowest share stays 0.** First of the three G3.21 skeletons searched (CAD and colorectal are
+siblings; genes were already joined for Alzheimer's by G3.17d, PR 228). The DisMech links of
+`BioLean/Lib/Diseases/Alzheimers.lean` were signed (`skeleton_links.py`, 57 links, 10 flipped to `lowers`), the G3.5
+search run on them, and `skeleton_chains.py` chained the stated links to each symptom.
+
+**Europe PMC was down from this machine the whole run** — but it timed out (connection refused), it did not answer
+5xx, so the automatic 5xx fallback never fired and the run crashed on the first query. Added
+`BIOLEAN_EPMC_DOWN=1` (an env var that starts `EuropePMC.down` true) so a timeout-only outage can be forced onto the
+NCBI E-utilities fallback. Every paper this run came from PubMed, so the yield is a floor, not a lower bound
+(`## When Europe PMC is down (G3.19)`; PubMed's relevance order is not Europe PMC's most-cited order, and full text was
+read only where PMC served it).
+
+Route (as G3.19-a): Opus 5.5 queries and extraction, Haiku 5.5 checker, 12 papers a link beyond seeds, then an Opus
+recheck of every quote (`check --checker-model opus` on `all-quotes.tsv`), then `review --recheck`. The run was killed
+twice mid-search by a network storm (the colorectal sibling was hammering the same per-IP NCBI limit in parallel);
+each rerun resumed free from the HTTP + model cache, and `--link-workers 1 --workers 2` (single-link) finished it.
+
+| | links meeting the 2-paper bar | links with a sound supporting quote |
+|---|---|---|
+| Haiku | 14 of 57 | 25 of 57 |
+| Opus recheck of all 370 quotes | 19 of 57 | 40 of 57 |
+
+93 sound quotes kept, 41 links stated. Cost: search $21.85, recheck $10.26. No person has checked the marks; many
+kept quotes are reviews.
+
+- **One symptom joined: memory loss (HP:0002354).** Two links to it hold the bar: synaptic dysfunction to memory loss
+  (PMID 27662312 review, 26982728 mouse) and interneuron dysfunction / network hypersynchrony to memory loss (22541439
+  mouse, 38791587 review). The other four modelled last-links to memory loss (from cortical connectivity degeneration,
+  basal-forebrain cholinergic degeneration, cortical/entorhinal neuronal loss, mitochondrial QC failure) hold one sound
+  paper each. No other checklist symptom's last-link reached two sound papers (agnosia, aphasia and seizures each got
+  one).
+- **One step counted: interneuron dysfunction and network hypersynchrony.** `scripts/coverage/g3.py` counts a step only
+  when it lies on a *qualifying* derivation (every link at the bar) that reaches a joined symptom. The only such chain
+  emitted is the single-link `interneuron dysfunction → memory loss`.
+- **The step count undercounts the evidence (skeleton_chains.py limitation, next step).** Every link of the cascade
+  amyloid plaque formation → neuroinflammation → vascular dysfunction → synaptic dysfunction → memory loss holds two
+  sound papers, so that 4-step chain *should* count four steps. But `skeleton_chains.py` emits only the **longest**
+  structural path per root, and it is not quote-aware: on Alzheimer's dense, cyclic skeleton the longest paths wind
+  through 1-paper links (e.g. `neuroinflammation → senescent cell accumulation`) and so fail the bar whole, while the
+  shorter all-at-the-bar sub-path is never emitted. Linear small-disease skeletons (cystic fibrosis, cystinosis) did
+  not hit this. A quote-aware path choice (prefer the longest run whose every link is at the bar) would raise
+  Alzheimer's steps from 1 to about 4 and matters for every dense large skeleton (asthma, type 2 diabetes, CAD,
+  colorectal). Left as a Ready item; it does not change the lowest share this hour (treatments set it at 0).
+- **Six contested step links** carry a sound refuting quote beside their support (kept and labelled, as G3.17q/G3.8s):
+  among them vascular dysfunction → amyloid plaque formation, autophagy-lysosomal dysfunction → amyloid plaque
+  formation, and endosomal-lysosomal acidification failure → autophagy-lysosomal dysfunction. None lies on the memory
+  loss branch.
+- **Treatments and the lowest share.** The 7 checklist drugs (3 anti-amyloid antibodies, 3 cholinesterase inhibitors,
+  memantine) are not yet joined, so the lowest share stays 0, exactly as cystic fibrosis and malaria stood after
+  G3.19-a until G3.12r-a joined their drugs. That drug join (a `JoinEntities`/`JoinStatements` search on the step each
+  drug acts on) is the next step.
+
+Rerun (cached, so free except new NCBI fetches; `BIOLEAN_EPMC_DOWN=1` while Europe PMC times out from this machine):
+
+    BIOLEAN_EPMC_DOWN=1 uv run python scripts/evidence/link_evidence.py run \
+        --links data/evidence/alzheimers_links.json --out data/evidence/alzheimers/links \
+        --lean BioLean/Lib/Diseases/Alzheimers/Statements.lean --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/alzheimers/rejected.tsv --max-papers 12 --link-workers 1 --workers 2
+    cp data/evidence/alzheimers/links/marks.tsv data/evidence/alzheimers/all-quotes.tsv
+    BIOLEAN_EPMC_DOWN=1 uv run python scripts/evidence/link_evidence.py check \
+        --links data/evidence/alzheimers_links.json --quotes data/evidence/alzheimers/all-quotes.tsv \
+        --out data/evidence/alzheimers/opus --checker-model opus --workers 3
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_links.json \
+        --out data/evidence/alzheimers/links --recheck data/evidence/alzheimers/opus \
+        --rejected data/evidence/alzheimers/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/alzheimers_links.json \
+        BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean
