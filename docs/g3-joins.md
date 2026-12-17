@@ -6055,6 +6055,18 @@ whole-disease direction the papers report. Like CAD (G3.17b), these large-diseas
 g3.py's `lean_models.json` registry, so the G3 headline measure does not count them yet. No person has checked the
 marks.
 
+**Audit against PR 228's two counting bugs (G3.22), 2026-12-17.** PR 228 (Alzheimer's, same pipeline) over-counted two
+genes: GRN joined on a bioRxiv preprint PMID plus its published-article PMID (one paper counted twice), and CD33 joined
+on one supporting + one refuting sound quote counted as two supports. All 5 of colorectal's joined genes were checked
+against both classes. **None fails; the count stands at 5.** The qualifying supporting PMIDs are all distinct papers
+with distinct PMCIDs, none a preprint/published pair (BMP2 15110716 + 19639199; ERBB2 23200669 + 34663410; PIK3CA
+23275335 + 33318517; FBXO11 25827072 + 39309441 + 39409891; SH2B3 22028877 + 27430239 + 35589677). Every counted quote
+is genuinely `mark=supports` on reread; the refuting quotes (BMP2 40288441, SH2B3 24704825) sit in `sound_refutes` and
+are excluded from `papers_with_sound_support`, which the counting code (`link_evidence.py` `sound_pmids(..., "supports")`)
+dedupes by PMID. The off-tissue reliance of the marginal 2-paper joins (BMP2 myocardial, ERBB2 mammary, PIK3CA
+lymphocyte/glioma) is a separate quality concern already queued as the full-text rerun G3.17e-a, not one of these two
+bugs.
+
     uv run python scripts/diseases/gene_steps.py links colorectal_cancer   # writes links file + JoinEntities.lean
     D=data/evidence/colorectal_cancer/joins
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/colorectal_cancer_join_links.json \
