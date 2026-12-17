@@ -6144,7 +6144,7 @@ angiogenesis step (lower it), anti-EGFR and BRAF inhibitors on the WNT/RAS step 
 | bevacizumab | Angiogenic Remodeling | 1 | no (search miss) |
 | regorafenib | Angiogenic Remodeling | 1 | no |
 | cetuximab | WNT and RAS Pathway Cooperation | 1 | no |
-| encorafenib | WNT and RAS Pathway Cooperation | 1 | no |
+| encorafenib | WNT and RAS Pathway Cooperation | 0 supporting (1 refuting) | no |
 
 - **Panitumumab: one sound paper after a review finding, so unjoined.** Its second quote (PMID 34916492) named only
   PI3K/Akt inhibition. The skeleton models PI3K/Akt/mTOR as a *separate* step (11), so a PI3K-only quote is not
@@ -6154,7 +6154,9 @@ angiogenesis step (lower it), anti-EGFR and BRAF inhibitors on the WNT/RAS step 
 - **Bevacizumab unjoined, a search miss, not a modelling gap.** PubMed's relevance order returned mostly
   clinical-outcome papers (survival, response rate), which the meaning excludes; the one mechanistic anti-angiogenic
   quote is below the bar. The standard first-line anti-VEGF drug in colorectal cancer; a rerun on Europe PMC's
-  most-cited order should reach it. Same for cetuximab, encorafenib and regorafenib (one sound each).
+  most-cited order should reach it. Same for cetuximab and regorafenib (one sound each). Encorafenib's one quote is a
+  *refutation* (single-agent BRAF inhibition reactivates EGFR-driven RAS/MAPK in mCRC), not a supporting paper, so it
+  has zero supporting papers and needs two to qualify.
 - **Weak passes, kept, for a person to check.** Aflibercept's 2 of 3 papers are intravitreal/retinal (AMD, DME), not
   colorectal; the meaning allowed the general anti-VEGF mechanism ("in colorectal cancer or in general"), and one
   paper (42511923) is colorectal-specific. Panitumumab and fruquintinib are solid (CRC and endothelial-assay quotes).

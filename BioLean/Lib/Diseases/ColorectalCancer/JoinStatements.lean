@@ -122,13 +122,7 @@ def gene_TGFBR2_angiogenicRemodeling : Statement where
     { pmid := 25333263, year := 2014, kind := .mechanistic, polarity := .supports, note := "By conditional knockout of TGF-β Receptor II (TβRII) and overexpression of a dominant negative Smad3 in prostate stromal cells in LNCaP DRS xenograft model, we have demonstrated that Smad3-mediated TGF-β signaling in prostate stroma promotes prostate tumor growth and angiogenesis [16, 18] and this stromal TGF-β action is partially mediated by Connective Tissue Growth Factor (CTGF) and Fibroblast Growth Factor 2 (FGF-2) signaling [17, 18]." }
   ]
 
-def drug_bevacizumab_angiogenicRemodeling : Statement where
-  id := "drug_bevacizumab_angiogenicRemodeling"
-  text := "bevacizumab lowers tumour angiogenesis (VEGF-A inhibitor (monoclonal antibody that binds VEGF-A))"
-  claim := .effect bevacizumab .neg (.process s_angiogenicRemodeling)
-  evidence := [
-    { pmid := 42927729, year := 2026, kind := .inVitro, polarity := .supports, note := "OGD also enhanced endothelial proliferation after reoxygenation, as evidenced by an elevation in the proportion of BrdU-positive cells. Treatment with a VEGF-A neutralizing antibody or the VEGF receptor (VEGFR) inhibitor axitinib during OGD significantly suppressed this proliferative response, suggesting that VEGF-A/VEGFR signaling initiated during OGD contributes to proliferation after reoxygenation." }
-  ]
+-- drug_bevacizumab_angiogenicRemodeling: no sound quote, no statement.
 
 def drug_aflibercept_angiogenicRemodeling : Statement where
   id := "drug_aflibercept_angiogenicRemodeling"
@@ -136,7 +130,6 @@ def drug_aflibercept_angiogenicRemodeling : Statement where
   claim := .effect aflibercept .neg (.process s_angiogenicRemodeling)
   evidence := [
     { pmid := 42060355, year := 2026, kind := .review, polarity := .supports, note := "Intravitreal Aflibercept has been safe and effective, showing favorable functional and anatomical outcomes in AMD, DME, RVO, and myopic CNVM. Its mechanism of action: It binds to VEGF-A, VEGF-B, and PlGF and inhibits pathological angiogenesis, endothelial proliferation, and neovascularization." },
-    { pmid := 42060357, year := 2026, kind := .review, polarity := .supports, note := "Inhibition of retinal angiogenesis by anti-VEGF agents has resulted in a major shift in the treatment of vitreo-retinal diseases." },
     { pmid := 42511923, year := 2026, kind := .review, polarity := .supports, note := "The anti-EMT, anti-MMP, and anti-Wnt phytochemicals act on molecular nodes that are exploited by current and emerging mCRC-targeted agents: bevacizumab and aflibercept (which restrict not only angiogenesis but also VEGF-driven invasion of liver sinusoids), regorafenib (which blocks PDGFRβ on stromal pericytes and TIE-2 on endothelial cells, both critical for the EMT–stromal interface), and the developmental Wnt/β-catenin and TGF-β inhibitors entering clinical trials in mCRC." }
   ]
 

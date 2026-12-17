@@ -507,7 +507,7 @@
    "agent": "bevacizumab",
    "effect": "lowers",
    "target": "Angiogenic remodeling / tumour angiogenesis (the step Angiogenic Remodeling, step 8)",
-   "meaning": "bevacizumab is an anti-angiogenic VEGF-A inhibitor (monoclonal antibody that binds VEGF-A). The quote itself must name bevacizumab (or the drug it is, e.g. anti-VEGF) and say it lowers angiogenesis, tumour vascularisation, microvessel density, endothelial proliferation or new blood-vessel formation, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only overall survival, progression-free survival, response rate, dosing, safety or pharmacokinetics, without an anti-angiogenic effect, is not the link.",
+   "meaning": "bevacizumab is an anti-angiogenic VEGF-A inhibitor (monoclonal antibody that binds VEGF-A). The quote itself must name bevacizumab (or an unambiguous synonym of it), not merely its drug class, and say it lowers angiogenesis, tumour vascularisation, microvessel density, endothelial proliferation or new blood-vessel formation, in colorectal cancer or in general (cells, tissue, models or patients). A quote naming only the drug class (e.g. 'anti-VEGF agents', 'a VEGF-A neutralizing antibody') does not count. A quote giving only overall survival, progression-free survival, response rate, dosing, safety or pharmacokinetics is not the link.",
    "seed_pmids": [],
    "need": 2,
    "lean": {
@@ -527,7 +527,7 @@
    "agent": "aflibercept",
    "effect": "lowers",
    "target": "Angiogenic remodeling / tumour angiogenesis (the step Angiogenic Remodeling, step 8)",
-   "meaning": "aflibercept is an anti-angiogenic VEGF trap (decoy receptor binding VEGF-A, VEGF-B and PlGF). The quote itself must name aflibercept (or the drug it is, e.g. anti-VEGF) and say it lowers angiogenesis, tumour vascularisation, microvessel density, endothelial proliferation or new blood-vessel formation, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only overall survival, progression-free survival, response rate, dosing, safety or pharmacokinetics, without an anti-angiogenic effect, is not the link.",
+   "meaning": "aflibercept is an anti-angiogenic VEGF trap (decoy receptor binding VEGF-A, VEGF-B and PlGF). The quote itself must name aflibercept (or an unambiguous synonym of it), not merely its drug class, and say it lowers angiogenesis, tumour vascularisation, microvessel density, endothelial proliferation or new blood-vessel formation, in colorectal cancer or in general (cells, tissue, models or patients). A quote naming only the drug class (e.g. 'anti-VEGF agents', 'a VEGF-A neutralizing antibody') does not count. A quote giving only overall survival, progression-free survival, response rate, dosing, safety or pharmacokinetics is not the link.",
    "seed_pmids": [],
    "need": 2,
    "lean": {
@@ -547,7 +547,7 @@
    "agent": "fruquintinib",
    "effect": "lowers",
    "target": "Angiogenic remodeling / tumour angiogenesis (the step Angiogenic Remodeling, step 8)",
-   "meaning": "fruquintinib is an anti-angiogenic VEGFR-1/2/3 tyrosine-kinase inhibitor. The quote itself must name fruquintinib (or the drug it is, e.g. anti-VEGF) and say it lowers angiogenesis, tumour vascularisation, microvessel density, endothelial proliferation or new blood-vessel formation, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only overall survival, progression-free survival, response rate, dosing, safety or pharmacokinetics, without an anti-angiogenic effect, is not the link.",
+   "meaning": "fruquintinib is an anti-angiogenic VEGFR-1/2/3 tyrosine-kinase inhibitor. The quote itself must name fruquintinib (or an unambiguous synonym of it), not merely its drug class, and say it lowers angiogenesis, tumour vascularisation, microvessel density, endothelial proliferation or new blood-vessel formation, in colorectal cancer or in general (cells, tissue, models or patients). A quote naming only the drug class (e.g. 'anti-VEGF agents', 'a VEGF-A neutralizing antibody') does not count. A quote giving only overall survival, progression-free survival, response rate, dosing, safety or pharmacokinetics is not the link.",
    "seed_pmids": [],
    "need": 2,
    "lean": {
@@ -567,7 +567,7 @@
    "agent": "regorafenib",
    "effect": "lowers",
    "target": "Angiogenic remodeling / tumour angiogenesis (the step Angiogenic Remodeling, step 8)",
-   "meaning": "regorafenib is an anti-angiogenic multikinase inhibitor with anti-angiogenic VEGFR-1/2/3 activity. The quote itself must name regorafenib (or the drug it is, e.g. anti-VEGF) and say it lowers angiogenesis, tumour vascularisation, microvessel density, endothelial proliferation or new blood-vessel formation, in colorectal cancer or in general (cells, tissue, models or patients). A quote that gives only overall survival, progression-free survival, response rate, dosing, safety or pharmacokinetics, without an anti-angiogenic effect, is not the link.",
+   "meaning": "regorafenib is an anti-angiogenic multikinase inhibitor with anti-angiogenic VEGFR-1/2/3 activity. The quote itself must name regorafenib (or an unambiguous synonym of it), not merely its drug class, and say it lowers angiogenesis, tumour vascularisation, microvessel density, endothelial proliferation or new blood-vessel formation, in colorectal cancer or in general (cells, tissue, models or patients). A quote naming only the drug class (e.g. 'anti-VEGF agents', 'a VEGF-A neutralizing antibody') does not count. A quote giving only overall survival, progression-free survival, response rate, dosing, safety or pharmacokinetics is not the link.",
    "seed_pmids": [],
    "need": 2,
    "lean": {
