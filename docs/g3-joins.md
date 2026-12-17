@@ -6804,33 +6804,45 @@ HNF1B's one paper is a real full-text count at 12 papers a link, not a floor. Li
 
 ## G3.21a-d-b: Alzheimer's symptom search rerun on Europe PMC
 
-**Symptoms 5 to 6 of 43 (11.6 to 14.0 percent); dementia joins. Steps 15 to 16 of 31. Alzheimer's lowest share is
-now genes (7 of 51, 13.7 percent), no longer symptoms.** Europe PMC answered again (search about 10 s; its full text
-still timed out mid-run, so the G3.24 fallback read PMC's copies), so the 29 symptom links of G3.21a-d were searched
-again with `run --refetch-pubmed`: Europe PMC's relevance and most-cited orders in place of PubMed's relevance order.
+**No change in coverage: symptoms stay 5 of 43 (11.6 percent), steps 15 of 31, and the lowest share is still
+symptoms.** Europe PMC answered again (search about 10 s; its full text still timed out mid-run, so the G3.24 fallback
+read PMC's copies), so the 29 symptom links of G3.21a-d were searched again with `run --refetch-pubmed`: Europe PMC's
+relevance and most-cited orders in place of PubMed's relevance order. Europe PMC deepened the links that had already
+joined but brought no new symptom to the bar.
 
 **Kept, not replaced.** Europe PMC's search returned a mostly different paper set from PubMed's. Taken alone it would
 have lowered symptoms to 3 of 43 (beta-amyloid deposits 2 to 0 papers, senile plaques 2 to 1), because PR 246's papers
 were not read again, not because anything refuted them. So the run used `--keep-earlier --search-anyway`: PR 246's
-quotes stay and the Europe PMC papers add to them (160 quotes), then the Opus recheck of every quote and `review` as in
-G3.21a-d. 47 quotes Opus-sound (29 before).
+quotes stay and the Europe PMC papers add to them (160 quotes), then the Opus recheck of every quote (`check` without
+`BIOLEAN_EPMC_DOWN`) and `review` as in G3.21a-d. 45 quotes count after the review (29 before).
 
 | link | papers with a sound supporting quote, PR 246 | now |
 |---|---|---|
-| Synaptic Dysfunction -> dementia | 1 | **2** (40164724, 7566338), joins |
-| Interneuron Dysfunction -> generalized-onset seizure | 1 | 1 |
+| Synaptic Dysfunction -> dementia | 1 | 1 (a second, 7566338, rejected: below) |
+| Interneuron Dysfunction -> generalized-onset seizure | 1 | 1 (its quote is about childhood absence epilepsy) |
 | Autophagy-Lysosomal Dysfunction -> senile plaques | 1 | 1, and 1 refuting (42745943: Atg7 deletion lowered plaque burden) |
-| Brain N-Glycan Hyperglycosylation -> cognitive impairment | 1 | **2** (42265388, 42680959); covers step 29 |
+| Brain N-Glycan Hyperglycosylation -> cognitive impairment | 1 | 1 (a second, 42680959, rejected: below) |
 | Glymphatic Clearance Failure -> cerebral amyloid angiopathy | 5 | 7 |
+| Glymphatic Clearance Failure -> senile plaques | 2 | 2 (33432186 now unsound on Europe PMC's text; 42683218 new), 1 refuting |
 | Synaptic Dysfunction -> cognitive impairment | 4 | 7 |
 | Interneuron Dysfunction -> cognitive impairment | 5 | 7 |
 | Mitochondrial Quality-Control Failure -> cognitive impairment | 2 | 3 |
 
-Of the three links the board watched, only dementia crossed. The seizure link's one quote is about childhood absence
-epilepsy, not Alzheimer's. **Cautions.** No person has checked the marks. One dementia quote is hedged ("It has been
-suggested that the physical basis for dementia is ... loss of synapses", 7566338); one N-glycan quote names
-hyperglycosylation in Alzheimer's beside hypoglycosylation in congenital disorders. Cost: search $11.0 (Opus), Opus
-recheck $2.3 for the new quotes; the kept quotes came from cache.
+None of the three links the board watched crossed the bar. Opus marked two quotes sound that would have lifted two
+links to 2 papers; the Gemini Carbon review read them against their papers, and both are rejected in
+`symptoms-rejected.tsv`:
+
+- **7566338** (dementia): "It has been suggested that the physical basis for dementia is structural or functional
+  loss of synapses" is the hypothesis the paper sets out to test, and its own result is that "synaptic markers may not
+  be the best structural correlate of dementia".
+- **42680959** (cognitive impairment): the Alzheimer's hyperglycosylation clause only cites Hawkinson 2026
+  (42265388, already the link's one paper), and "result in cognitive dysfunction" cites papers on congenital
+  *hypo*glycosylation; the quote names neither brain nor N-glycan.
+
+Lesson: Opus marks a hedged background sentence or a citation of another paper as sound; a lead reading the
+abstract around the quote catches it. **Cautions.** No person has checked the marks. Cost: search $11.0 (Opus);
+Opus recheck $4.60 in all, about $1.7 for the new quotes and $0.9 for 30 kept quotes whose Europe PMC text differed
+from PubMed's, so their cached check missed.
 
     D=data/evidence/alzheimers/symptoms
     uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --keep-earlier --search-anyway \
@@ -6839,5 +6851,4 @@ recheck $2.3 for the new quotes; the kept quotes came from cache.
         --checker-model haiku --rejected data/evidence/alzheimers/symptoms-rejected.tsv --max-papers 12 \
         --link-workers 2 --workers 2
     cp $D/marks.tsv data/evidence/alzheimers/symptoms-all-quotes.tsv
-    # then check --checker-model opus, review --recheck and skeleton_chains.py exactly as in G3.21a-d
-||||||| 1f4b1dfe
+    # then check --checker-model opus (no BIOLEAN_EPMC_DOWN), review --recheck and skeleton_chains.py as in G3.21a-d

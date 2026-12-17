@@ -14,7 +14,6 @@ def st_synapticDysfunction_dementia : Statement where
   text := "synaptic dysfunction raises dementia"
   claim := .effect s_synapticDysfunction .pos (.phenotype p_dementia)
   evidence := [
-    { pmid := 7566338, year := 1995, kind := .observational, polarity := .supports, note := "It has been suggested that the physical basis for dementia is structural or functional loss of synapses." },
     { pmid := 40164724, year := 2025, kind := .observational, polarity := .supports, note := "Overall, our findings underscore CSF YWHAG:NPTX2 as a robust prognostic biomarker for cognitive resilience versus AD onset and progression, highlight the potential of plasma proteomics in replacing CSF measurement and further implicate synapse dysfunction as a core driver of AD dementia." }
   ]
 
@@ -166,8 +165,7 @@ def st_brainNGlycanHyperglycosylation_cognitiveImpairment : Statement where
   text := "brain n-glycan hyperglycosylation raises cognitive impairment"
   claim := .effect s_brainNGlycanHyperglycosylation .pos (.phenotype p_cognitiveImpairment)
   evidence := [
-    { pmid := 42265388, year := 2026, kind := .mechanistic, polarity := .supports, note := "Our findings suggest that hyperglycosylation and the deleterious effects of glucosamine are not generalizable across all individuals but are uniquely positioned to exacerbate metabolic vulnerability and cognitive decline in the context of neurodegeneration." },
-    { pmid := 42680959, year := 2026, kind := .review, polarity := .supports, note := "Hyperglycosylation observed in Alzheimer’s disease (Hawkinson et al. 2026) and hypoglycosylation associated with congenital disorders of glycosylation (Dupré et al. 2000), such as mutations in PMM2 or SRD5A3, also result in cognitive dysfunction (Matthijs et al. 1997; Jain et al. 2026)." }
+    { pmid := 42265388, year := 2026, kind := .mechanistic, polarity := .supports, note := "Our findings suggest that hyperglycosylation and the deleterious effects of glucosamine are not generalizable across all individuals but are uniquely positioned to exacerbate metabolic vulnerability and cognitive decline in the context of neurodegeneration." }
   ]
 
 end BioLean.Diseases.Alzheimers
