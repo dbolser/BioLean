@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-b** Join Alzheimer's 7 checklist drugs (Opus child, coordinator, started 2026-12-17 13:10 UTC).
 - **G3.24** Full-text fallback through NCBI's PMC BioC API (Opus child, coordinator, started 2026-12-17 12:40 UTC).
 - **G3.21a (colorectal)** Sign and search colorectal cancer's skeleton links (Opus child, coordinator, started 2026-12-17 11:55 UTC).
+- **G3.21a-c** Make skeleton_chains.py path choice quote-aware (Opus child, coordinator, started 2026-12-17 13:55 UTC).
 
 ## Ready
 
