@@ -203,6 +203,16 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         link: ["41399042", "8163674", "8473508", "18245815", "8825398", "21982627"]
         for link in ("glucocerebrosidaseDeficiency__ichthyosis", "impairedSphingolipidCatabolism__ichthyosis")
     },
+    # G3.21a-d-e: clinicopathological and imaging papers a person found by Europe PMC title search for the links one
+    # paper short after G3.21a-d-c (regional atrophy and apathy, tau PET and apraxia or aphasia, tau in the
+    # wake-promoting nuclei).
+    "alzheimers": {
+        "corticalAndEntorhinalNeuronalLoss__apathy": ["23890751", "20872914", "23793818", "21709610", "41505203"],
+        "neurofibrillaryTangleFormation__apraxia": ["39626130", "37039061", "30305323"],
+        "neurofibrillaryTangleFormation__languageImpairment": ["18412267", "28241163", "29451323", "24574501",
+                                                               "26833938"],
+        "neurofibrillaryTangleFormation__sleepWakeCycleDisturbance": ["31416793", "34500400", "42712109", "42565246"],
+    },
 }
 
 
