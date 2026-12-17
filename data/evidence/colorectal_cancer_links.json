@@ -1,5 +1,5 @@
 {
- "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky).",
+ "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky). G3.21a-l added nausea and vomiting and anorexia off the same intestinal obstruction node, and ascites off a new peritoneal metastasis intermediate (emtLinkedInvasiveDissemination -> peritonealMetastasis -> ascites); peritoneal metastasis is a local-id chaining intermediate, counted as neither symptom nor step.",
  "context": "colon adenocarcinoma",
  "lean": {
   "imports": [
@@ -273,6 +273,62 @@
     "name": "st_emtLinkedInvasiveDissemination_lymphadenopathy",
     "text": "emt-linked invasive dissemination raises lymphadenopathy",
     "claim": ".effect s_emtLinkedInvasiveDissemination .pos (.phenotype p_lymphadenopathy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "intestinalObstruction__nauseaVomiting",
+   "agent": "Intestinal obstruction",
+   "effect": "raises",
+   "target": "Nausea and vomiting",
+   "meaning": "In colon adenocarcinoma, malignant bowel (intestinal/colonic/large-bowel) obstruction causes nausea and vomiting (the obstructed, distended bowel refluxing its contents). The agent is the intestinal obstruction the tumour produces. The quote must name bowel/intestinal/colonic/large-bowel obstruction and nausea and/or vomiting (nausea, vomiting, emesis) and attribute the nausea/vomiting to the obstruction: the obstruction causes, produces, leads to or results in, or presents with/manifests as, the nausea/vomiting, or the nausea/vomiting is due to the obstruction. A bare side-by-side list of presenting symptoms, or a mere association, is not the link. The obstruction need not be colorectal-cancer-specific, since the obstruction-to-vomiting biology is the same; a malignant/neoplastic bowel obstruction is preferred. D5: the quote must name nausea and/or vomiting itself, not a broader or narrower sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_intestinalObstruction_nauseaVomiting",
+    "text": "intestinal obstruction raises nausea and vomiting",
+    "claim": ".effect p_intestinalObstruction .pos (.phenotype p_nauseaVomiting)"
+   },
+   "need": 2
+  },
+  {
+   "id": "intestinalObstruction__anorexia",
+   "agent": "Intestinal obstruction",
+   "effect": "raises",
+   "target": "Anorexia",
+   "meaning": "In colon adenocarcinoma, malignant bowel (intestinal/colonic/large-bowel) obstruction causes anorexia (loss of appetite, reduced oral intake from the obstructed gut). The agent is the intestinal obstruction the tumour produces. The quote must name bowel/intestinal/colonic/large-bowel obstruction and anorexia (anorexia, loss of appetite, reduced/decreased appetite or oral intake) and attribute the anorexia to the obstruction: the obstruction causes, produces, leads to or results in, or presents with/manifests as, the anorexia, or the anorexia is due to the obstruction. A bare side-by-side list of presenting symptoms, or a mere association, is not the link. The obstruction need not be colorectal-cancer-specific, since the obstruction-to-anorexia biology is the same; a malignant/neoplastic bowel obstruction is preferred. D5: the quote must name anorexia itself (or loss of appetite / reduced oral intake), not a broader or narrower sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_intestinalObstruction_anorexia",
+    "text": "intestinal obstruction raises anorexia",
+    "claim": ".effect p_intestinalObstruction .pos (.phenotype p_anorexia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "emtLinkedInvasiveDissemination__peritonealMetastasis",
+   "agent": "EMT-Linked Invasive Dissemination",
+   "effect": "raises",
+   "target": "Peritoneal metastasis",
+   "meaning": "In colon adenocarcinoma, EMT-linked invasive dissemination of the tumour (epithelial-to-mesenchymal transition giving the carcinoma an invasive, migratory phenotype) spreads tumour cells to the peritoneum, producing peritoneal metastasis (peritoneal carcinomatosis, peritoneal dissemination/spread, peritoneal metastases/seeding). The agent is the invasive/disseminating colorectal carcinoma (step 6 of this model, 'EMT-Linked Invasive Dissemination' is the tumour's acquisition of an invasive, disseminating phenotype). The quote must name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer) and peritoneal metastasis/carcinomatosis/dissemination (metastasis/spread/seeding to the peritoneum). It is the link when the quote attributes the peritoneal spread to the tumour or to its invasion/EMT/migration/dissemination: the colorectal cancer (or its EMT, invasion, invasiveness, cell motility/migration) metastasises to, spreads to, disseminates to, seeds, or promotes/drives/causes/leads to/results in metastasis of the peritoneum. A plain statement that the colorectal cancer metastasises or spreads to the peritoneum (i.e. that peritoneal carcinomatosis is the tumour disseminating to the peritoneum) counts, since that spread is the invasive dissemination itself. A mere epidemiological risk, or a staging/prognostic correlation alone, or a bare side-by-side list, is not the link. D5: the quote must name peritoneal metastasis/carcinomatosis/dissemination (or a plain synonym), not a broader or narrower sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_emtLinkedInvasiveDissemination_peritonealMetastasis",
+    "text": "emt-linked invasive dissemination raises peritoneal metastasis",
+    "claim": ".effect s_emtLinkedInvasiveDissemination .pos (.phenotype p_peritonealMetastasis)"
+   },
+   "need": 2
+  },
+  {
+   "id": "peritonealMetastasis__ascites",
+   "agent": "Peritoneal metastasis",
+   "effect": "raises",
+   "target": "Ascites",
+   "meaning": "In colon adenocarcinoma, peritoneal metastasis (peritoneal carcinomatosis / peritoneal dissemination of the tumour) causes ascites (malignant ascites, peritoneal fluid accumulation). The agent is the peritoneal carcinomatosis the disseminating tumour produces. The quote must name peritoneal metastasis/carcinomatosis/dissemination (or peritoneal involvement/seeding by the tumour) and ascites (ascites, malignant ascites, peritoneal fluid/effusion accumulation) and attribute the ascites to the peritoneal disease: the peritoneal carcinomatosis/metastasis causes, produces, leads to or results in, or presents with/manifests as, the ascites, or the ascites is due to the peritoneal spread. A bare side-by-side list, or a mere association, is not the link. The peritoneal carcinomatosis need not be colorectal-cancer-specific, since the carcinomatosis-to-ascites biology is the same; a colorectal/gastrointestinal origin is preferred. D5: the quote must name ascites itself (or malignant ascites / peritoneal fluid accumulation), not a broader or narrower sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_peritonealMetastasis_ascites",
+    "text": "peritoneal metastasis raises ascites",
+    "claim": ".effect p_peritonealMetastasis .pos (.phenotype p_ascites)"
    },
    "need": 2
   }

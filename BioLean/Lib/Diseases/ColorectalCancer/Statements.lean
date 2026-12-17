@@ -187,4 +187,41 @@ def st_emtLinkedInvasiveDissemination_lymphadenopathy : Statement where
     { pmid := 43031697, year := 2026, kind := .observational, polarity := .supports, note := "Lymph node metastasis (LNM) is central to colorectal cancer staging and treatment decisions and marks a critical transition from local growth to regional dissemination." }
   ]
 
+def st_intestinalObstruction_nauseaVomiting : Statement where
+  id := "st_intestinalObstruction_nauseaVomiting"
+  text := "intestinal obstruction raises nausea and vomiting"
+  claim := .effect p_intestinalObstruction .pos (.phenotype p_nauseaVomiting)
+  evidence := [
+    { pmid := 21966219, year := 2011, kind := .review, polarity := .supports, note := "An elderly patient with worsening nausea and vomiting due to a mechanical obstruction of the small bowel was well palliated with antiemetics (plus octreotide) until death occurred a short time later, averting the need for a laparotomy or placement of a drainage gastrostomy tube." },
+    { pmid := 22904637, year := 2012, kind := .review, polarity := .supports, note := "The onset of MBO may be subacute with the presence of colic pain, abdominal distension, nausea, and vomiting, which spontaneously cease (subocclusive crisis)." },
+    { pmid := 41777023, year := 2026, kind := .review, polarity := .supports, note := "The main symptoms of bowel obstruction are abdominal pain, colic, nausea and vomiting." },
+    { pmid := 43011924, year := 2026, kind := .observational, polarity := .supports, note := "Abdominal pain, distension, vomiting, and other features of intestinal obstruction may occur." },
+    { pmid := 43130826, year := 2026, kind := .review, polarity := .supports, note := "The etiology and pathophysiology of nausea and vomiting in patients with cancer are multifactorial. Treatment-related causes include chemotherapy-induced nausea and vomiting (CINV) and radiation-induced nausea and vomiting (RINV). Nontreatment-related causes include concomitant medications (e.g., opioids and iron preparations) and underlying medical conditions, including constipation, gastroparesis or other gastrointestinal dysmotility, malignant bowel obstruction, ascites, infectious gastroenteritis, brain metastases associated with increased intracranial pressure, metabolic abnormalities (e.g., hypercalcemia and uremia), and anticipatory nausea and vomiting [27, 56, 59–68]." }
+  ]
+
+-- st_intestinalObstruction_anorexia: no sound quote, no statement.
+
+def st_emtLinkedInvasiveDissemination_peritonealMetastasis : Statement where
+  id := "st_emtLinkedInvasiveDissemination_peritonealMetastasis"
+  text := "emt-linked invasive dissemination raises peritoneal metastasis"
+  claim := .effect s_emtLinkedInvasiveDissemination .pos (.phenotype p_peritonealMetastasis)
+  evidence := [
+    { pmid := 16432354, year := 2006, kind := .review, polarity := .supports, note := "Although hematogenous dissemination forms the greatest threat to patients with CRC, peritoneal carcinomatosis (PC), presumably arising from intraperitoneal seeding of cancer cells, is a relatively frequent event in patients with recurrent CRC." },
+    { pmid := 42634209, year := 2026, kind := .mechanistic, polarity := .supports, note := "Through a combination of in vitro and in vivo functional assays, pathway analysis, and epigenetic investigations, we further uncovered the pivotal role of the KDM6B–DKK1–Wnt/EMT axis in driving CRC peritoneal metastasis, thereby providing new theoretical insights for molecular subtyping and potential therapeutic strategies against PM." },
+    { pmid := 42974413, year := 2026, kind := .observational, polarity := .supports, note := "Colorectal cancer (CRC) is the third most common malignancy worldwide, with the liver and peritoneum being the predominant sites of metastasis." },
+    { pmid := 43130914, year := 2026, kind := .review, polarity := .supports, note := "As the incidence of colorectal cancer continues to increase, so too does the risk of colorectal peritoneal metastasis (CRPM) which is present at initial diagnosis in 10–20% of patients and up a fifth of those who develop subsequent recurrence. Transcoelomic spread of malignant cells can lead to invasion of the submesothelial layer of the peritoneum resulting in metastatic nodular deposits, which biologically and clinically distinct from hepatic or pulmonary metastases." }
+  ]
+
+def st_peritonealMetastasis_ascites : Statement where
+  id := "st_peritonealMetastasis_ascites"
+  text := "peritoneal metastasis raises ascites"
+  claim := .effect p_peritonealMetastasis .pos (.phenotype p_ascites)
+  evidence := [
+    { pmid := 29785074, year := 2018, kind := .review, polarity := .supports, note := "Findings of peritoneal carcinomatosis on CT include ascites, peritoneal thickening, contrast enhancement, nodular bowel wall thickening, and soft-tissue infiltration of the omentum[16]." },
+    { pmid := 34503128, year := 2021, kind := .review, polarity := .supports, note := "Even after the disaggregation of spheroids, tumor cells present in the ascites can evade immunological surveillance, and it has been suggested that malignant ascites may be the body’s response to intraperitoneal metastases due to the presence of immunomodulatory factors within ascitic fluid [36,38]." },
+    { pmid := 42193466, year := 2026, kind := .review, polarity := .supports, note := "Malignant ascites develops due to peritoneal cancer spread, with only 11% of patients surviving beyond six months [1,2]." },
+    { pmid := 42865930, year := 2026, kind := .review, polarity := .supports, note := "Ascites develops when fluid production exceeds absorption. The most common causes of ascites include cirrhosis with portal hypertension, hypoalbuminemia, inflammatory or malignant infiltration of the peritoneum, and obstruction of lymphatic drainage in the abdominal cavity." },
+    { pmid := 42921477, year := 2026, kind := .observational, polarity := .supports, note := "Mucinous ascites are indicative of disease progression and illustrate the spread of malignant, fluid-producing cells in the abdominal cavity." }
+  ]
+
 end BioLean.Diseases.ColorectalCancer

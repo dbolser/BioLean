@@ -6599,6 +6599,74 @@ Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`:
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
 
+## G3.21a-l: colorectal cancer, the next symptoms off the obstruction and peritoneal-spread intermediates
+
+**Colorectal cancer lowest share 11.1 -> 12.7 percent: symptoms 6 -> 8 of 54, and the lowest share moves off symptoms
+to genes.** G3.21a-j showed the honest route for CRC symptoms the direct step-1 link cannot reach: hang the symptom
+off the mechanistic intermediate that actually produces it (the bowel obstruction the tumour causes, or the tumour's
+anaemia), not off the tumour directly, because the direct quotes are only presenting-symptom lists (D5 rejects them).
+G3.21a-l applies the same route to the next frequent-or-more checklist symptoms off the same intermediates.
+
+**The three symptoms tried.** All three are frequent-or-more in the checklist (so each counts if lit):
+
+- **nausea and vomiting (HP:0002017):** off the existing intestinal obstruction node — the obstructed, distended
+  bowel causes nausea and vomiting. Chain: `GUCY2C -> adenoma-carcinoma sequence -> intestinal obstruction ->
+  nausea and vomiting`.
+- **anorexia (HP:0002039):** off the same intestinal obstruction node.
+- **ascites (HP:0001541):** off a new intermediate node **peritoneal metastasis** (a local id,
+  `BIOLEAN:colorectal_cancer.peritoneal_metastasis`), itself off the EMT-linked invasive dissemination step (step 6):
+  the invasive tumour spreads to the peritoneum, and peritoneal carcinomatosis causes malignant ascites. Chain:
+  `APC -> WNT/RAS -> EMT -> peritoneal metastasis -> ascites`.
+
+Peritoneal metastasis is not a frequent-or-more checklist symptom, so (like intestinal obstruction in G3.21a-j) it is
+a chaining intermediate, counted as neither a symptom nor a step.
+
+| link | agent | sound papers (Opus-rechecked) | counted? |
+|---|---|---|---|
+| Intestinal obstruction -> nausea and vomiting | obstruction (G3.21a-j) | 5 | yes (lights nausea and vomiting) |
+| Intestinal obstruction -> anorexia | obstruction | 0 | no |
+| EMT-Linked Invasive Dissemination -> peritoneal metastasis | tumour EMT (step #6) | 4 | intermediate (not a checklist symptom) |
+| Peritoneal metastasis -> ascites | peritoneal metastasis | 5 | yes (lights ascites) |
+
+**What counts.** Nausea and vomiting and ascites each reach the 2-paper bar (0 refuting) and their whole chains run
+through links already at the bar, so both light. Anorexia found **0 sound quotes** through the Opus recheck: the
+obstruction-to-anorexia quotes were all presenting-symptom lists of the kind D5 rejects (the symptom named among a
+bowel-obstruction symptom list, never a stated causal link), so anorexia is modelled but counts for nothing. Symptoms
+6 -> 8 of 54 (adds **nausea and vomiting, ascites**; anorexia modelled, uncounted). Steps stay 5 of 13 (the new chains
+run through steps already lit — adenoma-carcinoma #1, APC #2, GUCY2C #3, WNT/RAS #4, EMT #6 — and the intermediate
+nodes are not steps). Genes (7 of 55) and treatments (6 of 16) unchanged. With symptoms now 14.8 percent, the lowest
+of the four is **genes, 12.7 percent**, so the colorectal measure rises 11.1 -> 12.7 percent and is no longer set by
+symptoms.
+
+**The quotes are causal, not presenting-symptom lists.** The nausea/vomiting quotes attribute the symptom to the
+obstruction ("the main symptoms of bowel obstruction are abdominal pain, colic, nausea and vomiting", "worsening
+nausea and vomiting due to a mechanical obstruction of the small bowel"); the ascites quotes attribute the ascites to
+the peritoneal carcinomatosis ("findings of peritoneal carcinomatosis ... include ascites", "malignant ascites may be
+the body's response to intraperitoneal metastases"), and the EMT-to-peritoneum quotes attribute the peritoneal spread
+to the disseminating tumour. As in G3.21a-j / G3.10e, the obstruction-to-vomiting and carcinomatosis-to-ascites
+meanings allow the mechanism of any cause (the biology is the same); the chain's earlier CRC-specific links anchor it
+to colorectal cancer.
+
+**Cautions.** No person has checked the marks. Europe PMC's full-text service 500'd for most papers through the whole
+run, so many quotes were read from PMC's copy or the abstract (G3.24). Haiku and the Opus recheck agreed that anorexia
+has no sound quote. Cost: search ~$3.4, Opus recheck ~$0.9. A disease-level "presents with" rule would let the
+straight presenting-symptom lists (anorexia among them) count, but that is a pending Dan decision (Blocked on Dan,
+hemophilia item; G3.21a-m); not implemented.
+
+Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`:
+
+    IDS=intestinalObstruction__nauseaVomiting,intestinalObstruction__anorexia,emtLinkedInvasiveDissemination__peritonealMetastasis,peritonealMetastasis__ascites
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --links ${D}_links.json --ids "$IDS" --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --link-workers 2 --max-papers 24
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids "$IDS" \
+        --quotes $D/links/marks.tsv --out $D/opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+
 ## G3.20: does the ChEMBL target route pick the step a person picked?
 
 **Step out before more hand joins (rule 4).** Each disease's treatments are joined to a step by a person reading the
