@@ -50,11 +50,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   separate agent's): Opus 5.5, branch `t3/alzheimers-open-gene-search`, 2026-12-17.
 - **G3.17e Colorectal cancer: the 22 GO-placed genes, open search** (half of G3.17d/e; Alzheimer's is a
   separate agent's): Opus 4.8, branch `t3/colorectal-gene-searches`, 2026-12-17.
-- **G3.22 Guard the join bar against two counting bugs** (from PR 228 Codex review): Opus 5.5, branch
-  `t3/guard-gene-join-counts`, 2026-12-17.
 
 ## Ready
 
+- **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
+  their articles from PubMed for every PMID in our evidence; GRN (PR 228) is pinned by hand already. Run
+  `uv run python scripts/evidence/paper_versions.py` on main after PRs 228 and 229, commit any new rows, rerun `g3.py`.
+- **G3.22-b Do later versions of one review count once?** (decision, tiny; from G3.22). PubMed links Cochrane updates
+  by `UpdateIn` as it does preprints. G3.22 pinned one pair by hand (CD008482, cystic fibrosis) and collapses only
+  preprints automatically. Should every `UpdateIn` pair count as one paper? Check how many links it would touch first.
 - **G3.21 Register the coronary artery disease and Alzheimer's models in `lean_models.json`** (tiny; from PRs 224,
   228). `g3.py` shows both at 0 percent because neither model is registered, so their joined genes (CAD SH2B3 and
   others; Alzheimer's 12 of 51) are counted only by hand. Register both, rerun `g3.py`, put the real lowest shares on
@@ -1165,6 +1169,11 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-17 pull request 230 (G3.22, Opus 5.5): **the join bar counts each supporting paper once; no merged count
+  moves.** A preprint and its article are one paper (`data/evidence/paper_versions.tsv`, from PubMed's `UpdateIn`
+  links); tests pin PR 228's GRN and CD33 cases. Audit: Parkinson's 27, RA 41, T2D 14, asthma 10, CAD 1 genes hold;
+  6 of 3,783 PMIDs are preprints, none beside its article; 7 gene links pass only if a refute counts, none claimed.
+  `docs/g3-joins.md`, "G3.22".
 - 2026-12-17 pull request 227 (G3.15ac, Opus 5.5): **Rett syndrome lowest share 17.4 to 21.7 percent (symptoms 8
   to 10 of 46).** PubMed abstract sentence search (Europe PMC 503) gave hand seeds; autistic behaviour joined (spine
   loss leads to autism-like behaviour, 34781058, 33550075), and the soma-size step's incoming link is sound (16446138,
