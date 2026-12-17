@@ -1,9 +1,9 @@
 {
  "mode": "run",
  "prompt_version": "g3.5-v2",
- "searcher_model": "haiku",
- "extractor_model": "haiku",
- "checker_model": "haiku",
+ "searcher_model": "opus",
+ "extractor_model": "opus",
+ "checker_model": "opus",
  "links": [
   {
    "link": "T-glipizide",
@@ -1086,20 +1086,20 @@
   {
    "link": "G-HNF1B",
    "statement": "HNF1B (hepatocyte nuclear factor 1-beta, the MODY5 transcription factor) raises Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
-   "papers_read": 13,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
-   "sound_supports": 1,
-   "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.012724,
-   "cost_checker_usd": 0.002955,
-   "cost_per_sound_quote_usd": 0.015679,
-   "seed_pmids": 2,
-   "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "papers_read": 30,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
+   "sound_supports": 2,
+   "sound_refutes": 3,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.702052,
+   "cost_checker_usd": 0.342037,
+   "cost_per_sound_quote_usd": 0.208818,
+   "seed_pmids": 7,
+   "seed_papers_read": 6,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
   },
   {
    "link": "G-GLP1R",
@@ -1120,12 +1120,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.039823,
- "cost_checker_usd": 0.028746,
- "links_not_run": 70,
+ "cost_searcher_usd": 0.702052,
+ "cost_checker_usd": 0.342037,
+ "links_not_run": 72,
  "links_waiting": 0,
- "sound_quotes": 143,
- "cost_total_usd": 0.068569,
+ "sound_quotes": 147,
+ "cost_total_usd": 1.044089,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

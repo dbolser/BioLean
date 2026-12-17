@@ -533,6 +533,9 @@ def gene_HNF1B_insulinSecretion : Statement where
   text := "HNF1B raises insulin secretion by beta cells"
   claim := .effect g_hnf1b .pos (.process s_betaCellDysfunction)
   evidence := [
+    { pmid := 15142986, year := 2004, kind := .mechanistic, polarity := .supports, note := "Moreover, beta/H1beta-KO islets had increased HNF1alpha and Pdx-1, decreased HNF4 mRNA levels, and reduced glucose-stimulated insulin release. These results indicate that HNF1beta is involved in regulating the beta-cell transcription factor network and is necessary for glucose sensing or glycolytic signaling." },
+    { pmid := 16837621, year := 2006, kind := .inVitro, polarity := .refutes, note := "Induction of WT HNF1beta also inhibited the insulin secretory response to nutrient stimuli, membrane depolarisation or activation of protein kinases A and C and this correlated with a significant decrease in pancrease-duodenum homeobox-1 protein levels." },
+    { pmid := 33527355, year := 2021, kind := .mechanistic, polarity := .refutes, note := "Whereas Hnf1b sp2/+ isolated islets showed no altered insulin secretion, we found a 65% decrease in pancreatic insulin content associated with a 30% decrease in total large islet volume and a 20% decrease in total β-cell volume." },
     { pmid := 42934248, year := 2026, kind := .review, polarity := .supports, note := "HNF1B LoF disrupts pancreatic transcriptional programme, impairing β-cell differentiation and insulin secretion; insulin therapy typically required138" }
   ]
 
