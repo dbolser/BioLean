@@ -52,7 +52,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.21a-d-g Alzheimer's one-paper-short links (Opus, coordinator 2026-12-17 22:30 UTC)
 - G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
 - G3.21a-l colorectal symptoms off obstruction/anaemia (Opus, coordinator 2026-12-17 22:00 UTC)
-- G3.21a-g anti-EGFR on colorectal PI3K/Akt step 11 (Opus, coordinator 2026-12-17 22:00 UTC)
+- G3.21a-d-g Alzheimer's one-paper-short links (Opus, coordinator 2026-12-17 22:30 UTC)
+- G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
+- G3.21a-l colorectal symptoms off obstruction/anaemia (Opus, coordinator 2026-12-17 22:00 UTC)
 
 ## Ready
 
@@ -122,10 +124,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   read as irrelevant to the encorafenib->WNT/RAS link and supports cetuximab instead, so encorafenib joins with 2
   supports and 0 refutes. That understates the well-documented monotherapy failure in mCRC (the BEACON rationale for
   encorafenib + cetuximab). A person checking the marks should weigh restoring a refuting entry.
-- **G3.21a-g Colorectal: join anti-EGFR drugs on the PI3K/Akt step (11)** (tiny; from G3.21a, PR 239). Panitumumab's
-  second quote was turned down because it named only PI3K/Akt, which the skeleton models as step 11, not the WNT/RAS
-  step (4) it was placed on. Anti-EGFR antibodies act on both; add a PI3K/Akt join link for panitumumab (and cetuximab)
-  on step 11, where that quote counts.
+- **G3.21a-g-a Colorectal: cetuximab's PI3K/Akt join is below the bar** (tiny; from G3.21a-g, PR 267). On step 11
+  cetuximab has 1 sound support (PMID 43091971, a class-level review it shares with panitumumab) and 1 sound refute
+  (PMID 16106023: gefitinib lowered Akt but cetuximab "had relatively little effect" in EGFR-mutant NSCLC lines), so it
+  stays unsupported there; it is still covered via its step-4 join. Both kept supports are class-level review sentences
+  ("EGFR antibodies such as ..."), not cetuximab-specific experiments. **Next step:** a person weighs the marks, or a
+  rerun looks for a cetuximab-specific mechanistic PI3K/Akt paper in colorectal models; only then would cetuximab reach
+  the bar on step 11 (worth little — cetuximab is already a covered treatment).
 - **G3.20a Replacement products take the deficient gene's step** (small, low priority; from G3.20). The one class where
   a rule matched every hand pick: a drug that supplies the disease gene's own product (enzyme replacement, clotting
   factor, gene therapy; ChEMBL action EXOGENOUS PROTEIN, HYDROLYTIC ENZYME or EXOGENOUS GENE) sits on the gene's
@@ -1240,6 +1245,15 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-17 pull request 267 (G3.21a-g, Opus 4.8): **anti-EGFR drugs joined on colorectal PI3K/Akt step 11;
+  treatments 6 -> 7 of 16, panitumumab newly covered; lowest share unchanged at 11.1% (symptoms).** Anti-EGFR
+  antibodies block EGFR activation of both the RAS/MAPK step (4) and PI3K/Akt/mTOR step (11), so panitumumab's second
+  quote (PMID 34916492), rejected on step 4 in G3.21a for naming only PI3K/Akt, belongs on step 11. Added step-11 join
+  links for panitumumab and cetuximab and reran the drug search for those two ids (Europe PMC, Opus recheck).
+  Panitumumab reaches the 2-paper bar (2 supports incl. 34916492, 0 refutes) -> newly covered; cetuximab gets a
+  statement but stays below the bar (1 support, 1 refute) and was already covered via step 4. No core/script change.
+  `lake.sh build` ok; `pytest -q` 535 passed, 4 skipped. `docs/g3-joins.md` G3.21a-g. Next in Ready: G3.21a-g-a
+  (cetuximab's step-11 link is below the bar).
 - 2026-12-17 pull request 265 (G3.21a-d-h, Opus 5.5): **Alzheimer's sleep-wake tangle quote rejected; no coverage
   change.** PMID 42565246's quote names only the groups "5-HT Tau and non5HT Tau", not tau pathology, so it went to
   `symptoms-rejected.tsv` (not lengthened: the neighbouring sentences use the same labels). Tangles ->

@@ -6478,6 +6478,54 @@ Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`:
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
 
+## G3.21a-g: colorectal cancer, anti-EGFR drugs joined on the PI3K/Akt step (11)
+
+**Colorectal cancer treatments 6 -> 7 of 16 (37.5 -> 43.8 percent); panitumumab newly covered. Lowest share stays
+11.1 percent (symptoms, unchanged).** Anti-EGFR antibodies block EGFR activation of *both* downstream cascades, so a
+quote that names only PI3K/Akt is evidence for the drug on the PI3K/Akt step (11), not the RAS/MAPK step (4). G3.21a
+turned down panitumumab's second quote (PMID 34916492) on the step-4 link for exactly this reason and left "join it on
+step 11" as the Next step. This slice adds a step-11 join link for panitumumab and cetuximab (`drug_<name>_pi3kAkt...`
+in `JoinStatements.lean`, direct joins in `Joins.lean`) and reruns the drug search for just those two ids on the same
+G3.5 route (`run --refetch-pubmed`: Opus queries and extraction, Haiku check, 24 papers a link, then an Opus recheck
+of every quote). The new link's meaning requires a PI3K/Akt (PI3K-AKT-mTOR) quote and excludes RAS/MAPK-only, the
+mirror of the step-4 exclusion.
+
+| drug | step | sound supporting | sound refuting | joins? |
+|---|---|---|---|---|
+| panitumumab | PI3K/Akt/mTOR (11) | 2 | 0 | yes (newly covered) |
+| cetuximab | PI3K/Akt/mTOR (11) | 1 | 1 | statement, below bar |
+
+- **Panitumumab reaches the 2-paper bar (2 supports, 0 refutes), so it is now a covered treatment.** Both are
+  class-level review statements that name panitumumab and PI3K/Akt in their own words: PMID 34916492 ("EGFR antibodies,
+  such as cetuximab and panitumumab, inhibit PI3K/Akt signal transduction by competitively binding to EGFRs") — the
+  very quote rejected on step 4 in G3.21a — and PMID 43091971 ("these agents ... prevent ... downstream signaling
+  through the RAS-RAF-MEK-ERK and PI3K-AKT-mTOR pathways"). A combination-only imatinib+panitumumab quote was rejected
+  (agent test: the AKT/mTOR effect was credited to the combination, and went the wrong way).
+- **Cetuximab gets a statement but stays below the bar: 1 support, 1 refute.** The one support is the shared PMID
+  43091971 review sentence; the refute is PMID 16106023 (gefitinib lowered Akt phosphorylation "whereas cetuximab had
+  relatively little effect" in EGFR-mutant NSCLC lines). Two combination-only quotes (gefitinib+cetuximab, KRAS-G12C
+  inhibitor+cetuximab) were rejected because the Akt effect was not attributed to cetuximab alone. Cetuximab was
+  already a covered treatment via its step-4 WNT/RAS join (G3.21a-f), so the treatment count moves only for
+  panitumumab.
+- **Cautions.** No person has checked the marks. Both supporting quotes are class-level review statements ("EGFR
+  antibodies such as ...") rather than panitumumab-specific experiments; a person may want a drug-specific mechanistic
+  paper. Europe PMC full text 500'd for several papers, so some quotes were read from PMC's copy or the abstract.
+  Cost: drug search ~$1.5, drug recheck ~$0.2.
+
+Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`:
+
+    IDS=T-panitumumab-pi3k,T-cetuximab-pi3k
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --links ${D}_join_links.json --ids "$IDS" \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/joins/rejected.tsv --link-workers 2 --max-papers 24
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_join_links.json --ids "$IDS" \
+        --quotes $D/joins/marks.tsv --out $D/joins-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_join_links.json --out $D/joins \
+        --recheck $D/joins-opus --rejected $D/joins/rejected.tsv \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
 ## G3.21a-j: colorectal cancer, abdominal pain and fatigue re-anchored mechanistically
 
 **Colorectal cancer lowest share 5.6 -> 11.1 percent: symptoms 3 -> 6 of 54.** G3.21a-e and -h hung abdominal pain
