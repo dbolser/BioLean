@@ -1,6 +1,7 @@
 import BioLean.Lib.Diseases.Adrenoleukodystrophy.Statements
+import BioLean.Lib.Diseases.Adrenoleukodystrophy.SymptomStatements
 
-/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/adrenoleukodystrophy_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/adrenoleukodystrophy_links.json` and `data/evidence/adrenoleukodystrophy_symptom_links.json`. Do not edit by hand.
 One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
 
 namespace BioLean.Diseases.Adrenoleukodystrophy
@@ -11,5 +12,7 @@ def chain_st_adrenocorticalDysfunction_adrenalInsufficiency := viaPhenotype (via
 def chain_st_adrenocorticalDysfunction_hyperpigmentationOfTheSkin := viaPhenotype (viaAmount (lit st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation) (lit st_veryLongChainFattyAcidAccumulation_adrenocorticalDysfunction)) (lit st_adrenocorticalDysfunction_hyperpigmentationOfTheSkin)
 def chain_st_adrenocorticalDysfunction_weightLoss := viaPhenotype (viaAmount (lit st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation) (lit st_veryLongChainFattyAcidAccumulation_adrenocorticalDysfunction)) (lit st_adrenocorticalDysfunction_weightLoss)
 def chain_st_adrenocorticalDysfunction_anorexia := viaPhenotype (viaAmount (lit st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation) (lit st_veryLongChainFattyAcidAccumulation_adrenocorticalDysfunction)) (lit st_adrenocorticalDysfunction_anorexia)
+def chain_st_inflammatoryCerebralDemyelination_behavioralAbnormality := viaPhenotype (viaPhenotype (viaPhenotype (viaProcess (viaProcess (viaAmount (lit st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation) (lit st_veryLongChainFattyAcidAccumulation_oxidativeStress)) (lit st_oxidativeStress_astrocyteMetabolicAndInflammatoryDysfunction)) (lit st_astrocyteMetabolicAndInflammatoryDysfunction_bloodBrainBarrierDysfunction)) (lit st_bloodBrainBarrierDysfunction_microglialAndMacrophageActivation)) (lit st_microglialAndMacrophageActivation_inflammatoryCerebralDemyelination)) (lit st_inflammatoryCerebralDemyelination_behavioralAbnormality)
+def chain_st_veryLongChainFattyAcidAccumulation_peripheralNeuropathy := viaAmount (lit st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation) (lit st_veryLongChainFattyAcidAccumulation_peripheralNeuropathy)
 
 end BioLean.Diseases.Adrenoleukodystrophy
