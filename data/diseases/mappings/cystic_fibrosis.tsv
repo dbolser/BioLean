@@ -1,0 +1,4 @@
+checklist	item_id	item_label	lean_entity	lean_curie	note
+symptoms	HP:0002110	Bronchiectasis	s_bronchiectasis		G3.15ad-b; the checklist symptom is the DisMech step "Bronchiectasis" itself (step and symptom share the name; the step has no ontology term), so it joins when a sound link reaches the step (g3.step_symptom_reached)
+symptoms	HP:0001738	Exocrine pancreatic insufficiency	s_exocrinePancreaticInsufficiency		G3.15ad-b; the checklist symptom is the DisMech step "Exocrine Pancreatic Insufficiency" itself (same name, no ontology term on the step)
+symptoms	HP:0002024	Malabsorption	s_fatMalabsorption		G3.15ad-b; the DisMech step "Fat Malabsorption" is a kind of malabsorption (HPO: fat malabsorption HP:0002630 is_a malabsorption HP:0002024), so the step reached means the symptom occurs

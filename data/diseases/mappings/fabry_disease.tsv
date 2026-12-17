@@ -1,0 +1,2 @@
+checklist	item_id	item_label	lean_entity	lean_curie	note
+symptoms	HP:0034864	Decreased alpha-galactosidase A activity	s_alphaGalactosidaseADeficiency		G3.15ad-a-fabry; the checklist symptom is the first DisMech step "Alpha-galactosidase A deficiency" itself, reached by the joined gene GLA (g3.step_symptom_reached)
