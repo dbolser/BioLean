@@ -514,7 +514,7 @@ Days 1 to 3:
     that way, as a fourth group printed on its own line.
   - **G2.18f `import_cl.py --gaps`** (code, tiny; gain 0). Print the doc's group table (what each missing cell lacks,
     and whether CL defines it by marker, place, state or part) so each batch can report by group.
-  - **G2.18g Mouse sorting gates: sample done, stop (PR PRNUM).** 0 of 10 gained all three quotes, so by rule 5 the
+  - **G2.18g Mouse sorting gates: sample done, stop (PR 232).** 0 of 10 gained all three quotes, so by rule 5 the
     other 59 group-F cells are not worth searching under today's rules. Opus turned down the lineage and marker quotes
     because gate names hold both ("Ly49H(+)NK1.1(+) NK cells", "Ly6C+MHCII+ monocytes"): papers use the gate as a
     label and never state it. Revisit only if Dan's name-entailed lineage call (G2.16f, Blocked on Dan) lands and is
@@ -1180,7 +1180,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-17 pull request PRNUM (G2.18g mouse sorting gates sample, Opus 5.5): **cells share unchanged at 261 of 576;
+- 2026-12-17 pull request 232 (G2.18g mouse sorting gates sample, Opus 5.5): **cells share unchanged at 261 of 576;
   0 of 10 group-F cells gained all three quotes, so the rest of group F (59 cells) is not worth doing.** New
   `cell_quotes.py gates` writes the sample's is_a and CL marker statements (`cell_gate_links.json`); candidate
   functions in the `# G2.18g sample` block. Haiku then Opus: 4 cells got two of three (Ly49H NK: marker and function;
