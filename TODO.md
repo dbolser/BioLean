@@ -48,6 +48,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **C16 Split or shrink `Attack2.Neurogenesis`** (code, small; from C15, PR 243). With `lake.sh attack2` the module now
+  builds alone (30 min, 17.3 GiB peak), but even alone it left only ~2 GiB free on this 30 GB machine (the rest of the
+  box held ~11 GB). Split the module or cut its memory before the machine gets busier.
+  Claimed by Opus 5.5 (branch `t3/c16-split-attack2-neurogenesis`), 2026-12-17.
+
 
 ## Ready
 
@@ -67,10 +72,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   **Step out (coordinator, 2026-12-17):** before 28 hand links, try one shared step. The 9 neuropsychiatric signs
   and the 4 motor signs may each hang off one defended regional step (limbic/frontal neuron loss; basal ganglia or
   corticospinal involvement) placed by HPO anatomy in `symptom_placement.py`, so 2 to 3 new steps replace most hand links.
-- **C16 Split or shrink `Attack2.Neurogenesis`** (code, small; from C15, PR 243). With `lake.sh attack2` the module now
-  builds alone (30 min, 17.3 GiB peak), but even alone it left only ~2 GiB free on this 30 GB machine (the rest of the
-  box held ~11 GB). Split the module or cut its memory before the machine gets busier.
-
 - **G3.17n-b Type 2 diabetes: widen HNF1B's search** (tiny, optional; from G3.17n-a). HNF1B has 1 sound full-text
   paper at 12 papers a link (not a floor). Rerun `--ids G-HNF1B --max-papers 24 --keep-earlier`, or seed the Hnf1b
   beta-cell knockout papers by hand, then the Opus check and review. Joining it moves T2D genes 16 -> 17 of 243.
