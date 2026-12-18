@@ -188,7 +188,6 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0006530": [("Visceral Reticuloendothelial Infiltration", "Gaucher cells infiltrate the lung interstitium")],
         "HP:0010702": [("Macrophage Inflammatory Mediator Release", "Gaucher-cell cytokines (IL-6, IL-10) drive "
                                                                     "polyclonal B cells to make immunoglobulin")],
-        "HP:0001945": [("Bone Infarction", "an acute bone infarct (a bone crisis) gives fever with the pain")],
         # G3.15p-gaucher-next-d: sequelae of bone infarcts (HPO: bone infarction is an exact synonym of avascular
         # necrosis), so a sound link out of step 19 lets the avascular necrosis mapping row count.
         "HP:0002829": [("Bone Infarction", "osteonecrosis near a joint, and the collapse of the bone under it, give "
@@ -199,6 +198,24 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                          "skin's barrier; its loss gives collodion skin, ichthyosis"),
                        ("Impaired Sphingolipid Catabolism", "glucosylceramide left in the stratum corneum breaks "
                                                             "the permeability barrier")],
+        # G3.15p-gaucher-next-h: Gaucher papers make fever a feature of the bone crisis, not of the infarct (42119458:
+        # crises are "one of the main causes of fever in type 1 Gaucher disease"), so fever also hangs off a Bone
+        # Crisis node (`HAND_NODE`) under Bone Infarction ("painful bone crises result from episodes of
+        # bone infarction", 25995815).
+        "BIOLEAN:gaucher_disease.bone_crisis": [("Bone Infarction", "an acute bone infarct is felt as a bone crisis")],
+        "HP:0001945": [("Bone Infarction", "an acute bone infarct (a bone crisis) gives fever with the pain"),
+                       ("Bone crisis", "the bone crisis, an acute inflammatory event, gives fever")],
+        # G3.23-c: the symptom proposer's neuronal shortlist (G3.23-a). Trismus is a brainstem (pyramidal, bulbar) sign
+        # of type 2; spastic paraparesis follows upper motor neuron loss; depression follows the loss of brainstem
+        # monoaminergic neurons and, in GBA1 parkinsonism, alpha-synuclein pathology in the raphe.
+        "HP:0000211": [("Neuronal Dysfunction and Loss", "brainstem neuron loss in type 2 Gaucher disease gives "
+                                                         "trismus")],
+        "HP:0002313": [("Neuronal Dysfunction and Loss", "loss of upper motor neurons (corticospinal tract) gives "
+                                                         "spastic paraparesis")],
+        "HP:0000716": [("Neuronal Dysfunction and Loss", "degeneration of serotonergic and noradrenergic brainstem "
+                                                         "nuclei gives depression"),
+                       ("GBA1-Associated Alpha-Synuclein Proteostasis", "alpha-synuclein pathology in the raphe "
+                                                                        "nuclei gives a depressive phenotype")],
     },
     # G3.15ad-a: malaria's three blood-stage symptoms with no link in. Headache and myalgia are systemic symptoms of
     # the paroxysm (the TNF/cytokine burst at schizont rupture); thrombocytopenia is a blood-stage consequence
@@ -296,6 +313,10 @@ HAND_NODE: dict[str, dict[str, tuple[str, ...]]] = {
     # G3.15ah-d: Rett papers name a dopaminergic deficit as the cause of dystonia and bradykinesia (40448273, 34673817,
     # 38250256). HPO has only CSF dopamine (HP:0012656) and nigral neuron loss (HP:0034694, which Rett lacks); GO's
     # dopamine biosynthesis or secretion would make the node a process whose loss is the cause, flipping every sign.
+    # G3.15p-gaucher-next-h: HPO has no bone-crisis term; the Gaucher registry's clinical event (acute bone pain
+    # needing immobilisation and narcotics, with fever, raised white count or periosteal elevation).
+    "gaucher_disease": {"BIOLEAN:gaucher_disease.bone_crisis": (
+        "Bone crisis", "bone crises", "acute bone crisis", "painful bone crisis", "Gaucher crisis")},
     "rett_syndrome": {"BIOLEAN:rett_syndrome.dopaminergic_deficit": (
         "Dopaminergic deficit", "dopamine deficiency", "dopamine deficit", "dopaminergic dysfunction",
         "dopamine dysfunction")},
@@ -375,6 +396,19 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
                                   # G3.15p-gaucher-next-f: PMC full-text sentence search, any disease (read by the
                                   # agent): an infarct or osteonecrosis term and fever in one sentence.
                                   "39113817", "26623213", "42119458", "21490766", "41002771"],
+        # G3.15p-gaucher-next-h: sentences a PMC full-text search kept ("bone crisis" with an infarct or fever term;
+        # read by the agent), and the task's three Gaucher fever sentences (42119458, 31233632, 39841233).
+        "boneInfarction__boneCrisis": ["25995815", "34527914", "39525705", "41146229", "20696071", "34649574",
+                                       "42159762", "36219694"],
+        "boneCrisis__fever": ["42119458", "38090017", "39841233", "31233632", "22046515", "33927007", "42721115",
+                              "21897802"],
+        # G3.23-c: general sentences that upper motor neuron loss gives spastic paraparesis (24999486, 40847535,
+        # 41517394); Gaucher type 2 sentences naming trismus as a brainstem or pyramidal sign; sentences that
+        # degeneration of monoaminergic nuclei, or alpha-synuclein in the raphe, gives depression.
+        "neuronalDysfunctionAndLoss__spasticParaparesis": ["24999486", "40847535", "41517394"],
+        "neuronalDysfunctionAndLoss__trismus": ["41060453", "38779248", "32785133", "27896091", "37833892"],
+        "neuronalDysfunctionAndLoss__depression": ["42227981", "41511326", "42193936", "41958677", "40283547"],
+        "gba1AssociatedAlphaSynucleinProteostasis__depression": ["41823255", "42175618", "40801564"],
         # G3.15p-gaucher-next-d: sentences a PMC full-text search kept (Gaucher or osteonecrosis, read by the agent).
         "boneInfarction__arthralgia": ["22919470", "31233632", "39911682", "36199716"],
         "boneInfarction__increasedBoneMineralDensity": ["31233632", "39841233", "41146229", "40137425"],
