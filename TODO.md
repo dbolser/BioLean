@@ -288,17 +288,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
   PPARG are skeleton genes; KCNJ11 lost its only seed quote to the recheck (no direction stated).
   **Next step:** `link_evidence.py run ... --max-papers 24 --ids G-AKT2,G-INHBB,G-IRS1,G-IRS2,G-KCNJ11,G-PIM3,G-PPARG,G-WIPI1`
   (commands in `docs/g3-joins.md`, "G3.17a").
-- **G3.17-gaf Seed GO-placed genes' searches with the GO annotation's own PMIDs** (code, small; coordinator step-out
-  2026-12-18). G3.17j, G3.17g, G3.17h and G3.17c each search PubMed for genes that GO already places on a step. The human
-  GAF line that placed each gene usually carries a PMID (column 6) that is the experimental paper behind it. Feed those
-  PMIDs to `link_evidence.py` as first candidates before the free search; it may remove most of the bulk search.
-  **Next step:** for G3.17j's 14 genes, list the GAF PMIDs behind each placing term, run them through the existing
-  Haiku route + Opus recheck, report how many genes reach the 2-paper bar from GAF papers alone.
+- **G3.17-go-refresh Refresh the pinned GO/GAF release so GO-placed genes get experimental seeds** (decide + bulk;
+  from G3.17-gaf, PR 277). The pinned human GAF (UniProt 2026-07-28) places 6 of G3.17j's 14 genes by homology/IEA
+  only, so no experimental paper is cited; live GO (2026-12) has `IMP`/`IDA` PMIDs on the same terms (FGFR4 17664243,
+  HNF4A 15761495, IGF1R 19406747, NKX6-1 21108535, ACSL1 23024797), and FGFR4's is Haiku-sound. A GO/GAF bump would
+  seed those searches, but it also shifts G2's gene counts, breadth and the is_a closure, so it is cross-cutting.
+  **Next step (Dan's call):** decide whether to bump the pinned GO/GAF release; if yes, re-import, re-measure G1/G2/G3,
+  then rerun G3.17j/g/h/c. Not worth a `--seed-pmids-from-gaf` option: it would read the same stale snapshot.
 - **G3.17j Type 2 diabetes: the 14 GO-placed genes with no sound quote** (bulk; from G3.17a, PR 125). ACSL1, FBXW7,
   FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1. Several sit on a weak step (LPL,
   PNPLA3, PTPN22, IL12B need adipose inflammation; FBXW7, WIPI1 on mitochondrial dysfunction); HNF4A, MTNR1B, WFS1
   and NKX6-1 are strong biology that 12 papers missed. Try 24 to 48 papers or a second step (HNF4A, NKX6-1, WFS1 on
   beta-cell insulin secretion, step 5) before dropping. The gene ceiling is 36 of 243 (14.8 percent) by curated GO.
+  G3.17-gaf (PR 277): the GAF PMIDs behind the placements reach the bar for 0 of 14 on their own (same 0 as search,
+  $0.002), so paper discovery is not the bottleneck; 6 have no experimental seed in the pinned GAF at all. Lever is a
+  GO refresh (G3.17-go-refresh), not more papers or a new seeding route.
 - **G3.17o Coronary artery disease: read the 17 genes the other routes newly place** (tiny; from G3.17k). 14 come
   only through Reactome's top-level "Extracellular matrix organization" and "Hemostasis" (CTRB1, ATP1B1, PDE5A, ...);
   ANGPTL4 by IEA GO only; FBN2 and HTRA1 also by lower Reactome pathways. Expect few to be real. Keep the ones a paper could support, as hand links beside G3.17b's 36. Do not build a
