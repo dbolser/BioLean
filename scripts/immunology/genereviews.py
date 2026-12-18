@@ -192,10 +192,11 @@ def pmid_of(nbk):
     return int(ids[0])
 
 
-def todo(sources=('', 'genereviews')):
+def todo(sources=('', 'genereviews', 'papers')):
     """G2.9f's rows (iei_stated.tsv: an OMIM disease, no symptom from HPO or Orphanet) and the candidates to check:
     ([row], {OMIM disease: {'name', 'rows', 'genes', 'terms': {HPO id: set of 'hpo'/'iuis'}}}, hp labels, hp defs).
-    `sources`: the symptom sources kept, including the ones this step's own import writes, so a rerun is unchanged."""
+    `sources`: the symptom sources kept, including the ones this step's own import writes, so a rerun is unchanged, and
+    'papers', which G2.9f and G2.9l (symptom_papers.py) write for rows that GeneReviews checked and found nothing for."""
     stated = {r['id']: r for r in ii.tsv(DATA / 'iei_stated.tsv')}
     iuis = {r['id']: r for r in ii.tsv(DATA / 'iei.tsv')}
     rows = [r for r in stated.values() if r['symptom_source'] in sources

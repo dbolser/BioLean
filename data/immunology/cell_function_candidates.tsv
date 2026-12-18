@@ -443,3 +443,7 @@ CL:0000789	alpha-beta T cell	GO:0046633	alpha-beta T cell proliferation	RO:00000
 CL:0000235	macrophage	GO:0061519	macrophage homeostasis	RO:0000056	G2.19g: GO logical definition (acts on population of macrophage); route doc group 5	21727904
 CL:0000771	eosinophil	GO:1990959	eosinophil homeostasis	RO:0000056	G2.19g: GO logical definition (acts on population of eosinophil); route doc group 5	10606160
 CL:0000767	basophil	GO:1990960	basophil homeostasis	RO:0000056	G2.19g: GO logical definition (acts on population of basophil); route doc group 6	10606160
+# G2.17k (G2.17h's 2 cells left after its reviews round, 27 and 48 reviews read, no quote): the same candidate processes, seeded only with papers whose full text names the cell and the process, found by Europe PMC phrase search; run seeds-only (--max-papers 0)
+CL:0000882	thymic medullary macrophage	GO:0043277	apoptotic cell clearance	RO:0002215	G2.17k: Cx3cr1+ macrophages hold the thymic medulla and become its main phagocytes (PMID 36449334); thymic macrophages in cortex and medulla clear apoptotic thymocytes (PMID 42841477)	36449334|42841477
+CL:0000882	thymic medullary macrophage	GO:0043652	engulfment of apoptotic cell	RO:0002215	G2.17k: as apoptotic cell clearance	36449334|42841477
+CL:0000914	immature NK T cell	GO:0032633	interleukin-4 production	RO:0002215	G2.17k: "These immature NKT cells ... are potent IL-4 producers" (PMID 21196373); immature iNKT cells release IL-4 (PMID 39561929); immature CD44-/lo iNKT cells produce IL-4 (PMID 32719520)	21196373|39561929|32719520

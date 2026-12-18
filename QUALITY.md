@@ -81,6 +81,3 @@ One line each: what is wrong, the fix, and where it was found.
 
 - `cached = cached or HAND_SEEDS...` files hand-found papers under `imported_pmids` "earlier quoted papers that name
   the symptom" when a link has none, mixing two sources. Give hand seeds their own key. Found in G3.15q-next (Carbon F3).
-- `links` has no `--ids`: adding one link's seeds regenerates every link, and drift in the cached "earlier quoted
-  papers" lists forces hand splices (G3.21a-d-i-g, G3.15p-gaucher-next-f). Add `--ids` that rewrites only the named
-  links and keeps the rest from `old`. Found in G3.15p-gaucher-next-f (Carbon F1).

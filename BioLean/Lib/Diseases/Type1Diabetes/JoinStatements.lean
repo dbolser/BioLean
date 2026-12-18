@@ -1,7 +1,7 @@
 import BioLean
 import BioLean.Lib.Diseases.Type1Diabetes.JoinEntities
 
-/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/type_1_diabetes/joins/marks.tsv`. Do not edit by hand.
+/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/type_1_diabetes/joins-opus/marks.tsv`. Do not edit by hand.
 Only quotes the checker marked sound are used; each note is the quote, found word for word in
 the cited paper. No person has checked these marks. -/
 
@@ -32,6 +32,7 @@ def gene_IL10_autoimmuneDestructionOfBetaCells : Statement where
   claim := .effect g_il10 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)
   evidence := [
     { pmid := 7696210, year := 1994, kind := .mechanistic, polarity := .refutes, note := "Thus, transgenic paracrine expression of IL-10 in situ in the NOD genetic background enhances autoimmune insulitis and diabetes in their onset and severity, ignoring gender difference." },
+    { pmid := 8181185, year := 1994, kind := .mechanistic, polarity := .supports, note := "Histopathology performed on pancreatic tissue demonstrated that treatment with IL-10 reduced the severity of insulitis, prevented cellular infiltration of islet cells, and promoted normal insulin production by beta cells." },
     { pmid := 25998958, year := 2015, kind := .mechanistic, polarity := .supports, note := "In conclusion, the present study demonstrated that IL‑10 gene transfer reduced the expression of the inflammatory cytokines, attenuated pancreatic insulitis and inhibited β cell apoptosis." }
   ]
 
