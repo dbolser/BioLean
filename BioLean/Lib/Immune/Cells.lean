@@ -31,17 +31,17 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 208 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 209 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 459 with a
-marker, 318 with a function, 290 with all three. The plan's G2 cells layer counts a cell when all
+marker, 319 with a function, 291 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 399 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-264 of 576 (`with_all_paper`); without mouse evidence, 212. -/
+265 of 576 (`with_all_paper`); without mouse evidence, 212. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -1389,7 +1389,7 @@ def cell_CL_0000913 : Cell := Cell.quote quoted_CL_0000913 <| Cell.cite [(201467
   []⟩
 
 /-- immature NK T cell -/
-def cell_CL_0000914 : Cell := Cell.mark hubmap_CL_0000914 <| Cell.cite [(17589542, 2007), (19169262, 2009)] ⟨CL_0000914,
+def cell_CL_0000914 : Cell := Cell.quote quoted_CL_0000914 <| Cell.mark hubmap_CL_0000914 <| Cell.cite [(17589542, 2007), (19169262, 2009)] ⟨CL_0000914,
   [isA .inferred CL_0000914 CL_0000790,
    developsFrom .subclass CL_0000914 CL_0000809],
   [],
@@ -5166,11 +5166,11 @@ def cells : List Cell := [
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
 theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 459 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 318 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 319 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    290 := by decide +kernel
+    291 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 399 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 264 := by decide +kernel
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 265 := by decide +kernel
 theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 212 :=
   by decide +kernel
 
