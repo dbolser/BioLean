@@ -11008,3 +11008,58 @@ Rerun (cached), `D=data/evidence/alzheimers/joins`:
         --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.17g-a-next-3: MS and T1D one-short genes, seed the mechanism (T1D IL10 joins, MS three do not)
+
+**Type 1 diabetes genes 2 -> 3 of 31 (6.5 -> 9.7 percent); genes are T1D's floor, so its lowest share rises 6.5 ->
+9.7 percent. Multiple sclerosis unchanged: genes 1 of 15 (6.7 percent), still its floor.** Each of the five one-short
+genes (MS CBLB, GATA3, TNFSF14; T1D CTSH, IL10) had exactly one sound supporting paper after the PMC full-text rerun
+(G3.17g-a-next-2 genes, PR 307). Applied the G3.21a-d-i-h / G3.15ah-e route: a Europe PMC title search for the gene's
+mechanism on its step, the on-target PMIDs spliced into the link's `seed_pmids`, read seeds-only (`--max-papers 0
+--keep-earlier`) with Opus searcher/extractor/checker, full text from NCBI PMC.
+
+| gene | step / sign | seeds added | new sound support | result |
+|---|---|---|---|---|
+| **T1D IL10** | #6 Autoimmune Destruction of Beta Cells, *lowers* | 8181185, 8145050, 9463404 | 1 (`8181185`) | **joins (contested, counts)** |
+| T1D CTSH | #6, *lowers* | 32814070 | 0 | stays one short (1: `39470488`) |
+| MS CBLB | #1 Demyelination, *lowers* | 10646608, 20668237, 15308098, 18227156 | 0 | stays one short (1: `36185364`) |
+| MS GATA3 | #1, *raises* | 21638273, 39080124 | 0 | stays one short (1: `37449212`) |
+| MS TNFSF14 | #1, *raises* | 10754304, 12070288, 11748260, 19426226 | 0 | stays one short (1: `23720813`) |
+
+- **IL10 joins.** `8181185` (1994, "Recombinant human IL-10 prevents the onset of diabetes in the nonobese diabetic
+  mouse"): giving IL-10 to NOD mice "reduced the severity of insulitis, prevented cellular infiltration of islet cells,
+  and promoted normal insulin production by beta cells" -- a NOD (T1D) model naming the step, so Opus kept it. With the
+  earlier `25998958` that is 2 distinct supports; the one sound refute (`7696210`, transgenic islet IL-10 enhances
+  insulitis) leaves IL10 contested, which counts as IL7R does. The seeded against-paper `8145050` (islet-produced IL-10
+  accelerates destruction) was marked sound=no (its target is diabetes onset, not the autoimmune-destruction step).
+- **Why the MS genes do not join.** Their link `meaning` is strict -- the quote must name "autoreactive T cell
+  activation that drives demyelination" (or MS/EAE), with no "in general" admission (unlike Alzheimer's MPO or Rett
+  bradykinesia, whose meanings admitted general brain/PD sentences). The seeded papers are all first-rate *general*
+  T-cell / autoimmunity mechanism papers (Cbl-b restrains lymphocyte activation and autoimmunity; LIGHT costimulates
+  T-cell proliferation; GATA3 drives Th2), and Opus rejected every one for not naming the MS/demyelination end. The
+  field's MS/EAE-specific causal papers for these three genes are already the single sound support each had. CTSH is the
+  same: `32814070` (cathepsin H protects insulin-secreting INS-1 cells from cytokine-induced apoptosis) was rejected
+  full-text because its target is cultured cells, not the autoimmune-destruction step.
+- **Lesson.** The seed-the-mechanism route lifts a gene only when the mechanism literature names the disease-specific
+  step. For these four it does not: the strict step meaning blocks the general papers, and no second MS/EAE (or T1D
+  beta-cell) causal paper exists in the open set. The next lever for the MS genes is a `meaning` that admits general
+  T-cell-activation evidence (a rule decision, not a search), not more seeding.
+- **Cautions.** No person has checked the marks. IL10's support is a 1994 NOD study; the link is genuinely dual
+  (systemic IL-10 protective, local pancreatic IL-10 harmful), hence contested. Cost ~$0.77 (two seeds-only runs; the
+  `review` step makes no model call).
+
+Rerun (cached), `L=data/evidence/<disease>`, `M=BioLean/Lib/Diseases/<Disease>`:
+
+    # seeds added to ${L}_join_links.json by hand from the Europe PMC title searches above
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
+        --ids G-IL10,G-CTSH --out $L/joins-seed3 --full-text pmc --keep-earlier --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 \
+        --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    # the new rows of $L/joins-seed3/marks.tsv are merged (dedup by link,pmid,quote) into $L/joins-opus/marks.tsv, then:
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
+        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains
+    uv run python scripts/coverage/g3.py --disease type_1_diabetes

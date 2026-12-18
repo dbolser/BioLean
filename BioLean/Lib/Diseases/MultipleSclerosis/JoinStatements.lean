@@ -1,7 +1,7 @@
 import BioLean
 import BioLean.Lib.Diseases.MultipleSclerosis.JoinEntities
 
-/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/multiple_sclerosis/joins/marks.tsv`. Do not edit by hand.
+/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/multiple_sclerosis/joins-opus/marks.tsv`. Do not edit by hand.
 Only quotes the checker marked sound are used; each note is the quote, found word for word in
 the cited paper. No person has checked these marks. -/
 
