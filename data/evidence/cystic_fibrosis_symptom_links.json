@@ -1,0 +1,800 @@
+{
+ "_about": "26 links from a step of cystic fibrosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "cystic fibrosis",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.CysticFibrosis.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.CysticFibrosis"
+ },
+ "links": [
+  {
+   "id": "impairedPancreaticOrganogenesis__exocrinePancreaticInsufficiency",
+   "agent": "Impaired Pancreatic Organogenesis",
+   "effect": "raises",
+   "target": "Exocrine pancreatic insufficiency",
+   "checklist": "symptoms",
+   "item_id": "HP:0001738",
+   "placed_by": "anatomy: UBERON:0000017 exocrine pancreas",
+   "meaning": "In cystic fibrosis, impaired pancreatic organogenesis leads to exocrine pancreatic insufficiency. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name exocrine pancreatic insufficiency itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34831067",
+     "30759072",
+     "10478873",
+     "36209752",
+     "32025909",
+     "31745411"
+    ]
+   },
+   "seed_pmids": [
+    "10777364",
+    "32539862",
+    "34831067",
+    "30759072",
+    "10478873",
+    "36209752",
+    "32025909",
+    "31745411"
+   ],
+   "lean": {
+    "name": "st_impairedPancreaticOrganogenesis_exocrinePancreaticInsufficiency",
+    "text": "pancreas development lowers exocrine pancreatic insufficiency",
+    "claim": ".effect s_impairedPancreaticOrganogenesis .neg (.phenotype p_exocrinePancreaticInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "pancreaticDuctObstruction__exocrinePancreaticInsufficiency",
+   "agent": "Pancreatic Duct Obstruction",
+   "effect": "raises",
+   "target": "Exocrine pancreatic insufficiency",
+   "checklist": "symptoms",
+   "item_id": "HP:0001738",
+   "placed_by": "anatomy: UBERON:0000017 exocrine pancreas",
+   "meaning": "In cystic fibrosis, pancreatic duct obstruction leads to exocrine pancreatic insufficiency. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name exocrine pancreatic insufficiency itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "30759072",
+     "8835977",
+     "28727474",
+     "34831067",
+     "10478873",
+     "36209752"
+    ]
+   },
+   "seed_pmids": [
+    "10777364",
+    "32539862",
+    "30759072",
+    "8835977",
+    "28727474",
+    "34831067",
+    "10478873",
+    "36209752"
+   ],
+   "lean": {
+    "name": "st_pancreaticDuctObstruction_exocrinePancreaticInsufficiency",
+    "text": "bicarbonate transport lowers exocrine pancreatic insufficiency",
+    "claim": ".effect s_pancreaticDuctObstruction .neg (.phenotype p_exocrinePancreaticInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "exocrinePancreaticTissueDestruction__exocrinePancreaticInsufficiency",
+   "agent": "Exocrine Pancreatic Tissue Destruction",
+   "effect": "raises",
+   "target": "Exocrine pancreatic insufficiency",
+   "checklist": "symptoms",
+   "item_id": "HP:0001738",
+   "placed_by": "anatomy: UBERON:0000017 exocrine pancreas",
+   "meaning": "In cystic fibrosis, exocrine pancreatic tissue destruction leads to exocrine pancreatic insufficiency. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name exocrine pancreatic insufficiency itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "30759072",
+     "35011616",
+     "34972650",
+     "35507311",
+     "31191067",
+     "28231890"
+    ]
+   },
+   "seed_pmids": [
+    "10777364",
+    "32539862",
+    "30759072",
+    "35011616",
+    "34972650",
+    "35507311",
+    "31191067",
+    "28231890"
+   ],
+   "lean": {
+    "name": "st_exocrinePancreaticTissueDestruction_exocrinePancreaticInsufficiency",
+    "text": "exocrine pancreatic tissue destruction raises exocrine pancreatic insufficiency",
+    "claim": ".effect s_exocrinePancreaticTissueDestruction .pos (.phenotype p_exocrinePancreaticInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cfRelatedDiabetes__exocrinePancreaticInsufficiency",
+   "agent": "CF-Related Diabetes",
+   "effect": "raises",
+   "target": "Exocrine pancreatic insufficiency",
+   "checklist": "symptoms",
+   "item_id": "HP:0001738",
+   "placed_by": "anatomy: UBERON:0000017 exocrine pancreas",
+   "meaning": "In cystic fibrosis, cf-related diabetes leads to exocrine pancreatic insufficiency. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name exocrine pancreatic insufficiency itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34831067",
+     "30759072",
+     "10478873",
+     "36209752",
+     "32025909",
+     "31745411"
+    ]
+   },
+   "seed_pmids": [
+    "10777364",
+    "32539862",
+    "34831067",
+    "30759072",
+    "10478873",
+    "36209752",
+    "32025909",
+    "31745411"
+   ],
+   "lean": {
+    "name": "st_cfRelatedDiabetes_exocrinePancreaticInsufficiency",
+    "text": "cf-related diabetes raises exocrine pancreatic insufficiency",
+    "claim": ".effect s_cfRelatedDiabetes .pos (.phenotype p_exocrinePancreaticInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fatMalabsorption__diarrhea",
+   "agent": "Fat Malabsorption",
+   "effect": "raises",
+   "target": "Diarrhea",
+   "checklist": "symptoms",
+   "item_id": "HP:0002014",
+   "placed_by": "hand (G3.12m): unabsorbed fat gives bulky, frequent, loose stools",
+   "meaning": "In cystic fibrosis, fat malabsorption leads to diarrhea (or: Diarrhoea). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name diarrhea itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "37215591",
+     "42150996",
+     "32025909",
+     "43022214",
+     "35507311",
+     "37737818"
+    ]
+   },
+   "seed_pmids": [
+    "30558651",
+    "37215591",
+    "42150996",
+    "32025909",
+    "43022214",
+    "35507311",
+    "37737818"
+   ],
+   "lean": {
+    "name": "st_fatMalabsorption_diarrhea",
+    "text": "lipid digestion lowers diarrhea",
+    "claim": ".effect s_fatMalabsorption .neg (.phenotype p_diarrhea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fatMalabsorption__fatSolubleVitaminDeficiency",
+   "agent": "Fat Malabsorption",
+   "effect": "raises",
+   "target": "Malabsorption",
+   "checklist": "symptoms",
+   "item_id": "HP:0002024",
+   "placed_by": "is_a: HP:0002570 Steatorrhea (child)",
+   "meaning": "In cystic fibrosis, fat malabsorption leads to malabsorption. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name malabsorption itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "33526571",
+     "31473521",
+     "38429963",
+     "31659726",
+     "28829533",
+     "25879106"
+    ]
+   },
+   "seed_pmids": [
+    "33526571",
+    "31473521",
+    "38429963",
+    "31659726",
+    "28829533",
+    "25879106"
+   ],
+   "lean": {
+    "name": "st_fatMalabsorption_fatSolubleVitaminDeficiency",
+    "text": "lipid digestion lowers malabsorption",
+    "claim": ".effect s_fatMalabsorption .neg (.phenotype p_fatSolubleVitaminDeficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neutrophilicAirwayInflammation__chronicLungDisease",
+   "agent": "Neutrophilic Airway Inflammation",
+   "effect": "raises",
+   "target": "Chronic lung disease",
+   "checklist": "symptoms",
+   "item_id": "HP:0006528",
+   "placed_by": "hand (G3.12m): chronic neutrophilic inflammation drives progressive lung disease",
+   "meaning": "In cystic fibrosis, neutrophilic airway inflammation leads to chronic lung disease. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name chronic lung disease itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34439732",
+     "32616918",
+     "32732328",
+     "22937152",
+     "22923574",
+     "21881144"
+    ]
+   },
+   "seed_pmids": [
+    "34439732",
+    "32616918",
+    "32732328",
+    "22937152",
+    "22923574",
+    "21881144"
+   ],
+   "lean": {
+    "name": "st_neutrophilicAirwayInflammation_chronicLungDisease",
+    "text": "neutrophilic airway inflammation raises chronic lung disease",
+    "claim": ".effect s_neutrophilicAirwayInflammation .pos (.phenotype p_chronicLungDisease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicBacterialInfection__recurrentPneumonia",
+   "agent": "Chronic Bacterial Infection",
+   "effect": "raises",
+   "target": "Recurrent pneumonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0006532",
+   "placed_by": "is_a: HP:0002205 Recurrent respiratory infections (parent)",
+   "meaning": "In cystic fibrosis, chronic bacterial infection leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, Pulmonary infection, Pulmonary infections, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43022214",
+     "26169010",
+     "22763554",
+     "34054509",
+     "30759072",
+     "34394004"
+    ]
+   },
+   "seed_pmids": [
+    "26826884",
+    "43022214",
+    "26169010",
+    "22763554",
+    "34054509",
+    "30759072",
+    "34394004"
+   ],
+   "lean": {
+    "name": "st_chronicBacterialInfection_recurrentPneumonia",
+    "text": "chronic bacterial infection raises recurrent pneumonia",
+    "claim": ".effect s_chronicBacterialInfection .pos (.phenotype p_recurrentPneumonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "airwaySurfaceLiquidDepletion__recurrentPneumonia",
+   "agent": "Airway Surface Liquid Depletion",
+   "effect": "raises",
+   "target": "Recurrent pneumonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0006532",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In cystic fibrosis, airway surface liquid depletion leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, Pulmonary infection, Pulmonary infections, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31396541",
+     "26169010",
+     "22763554",
+     "34054509",
+     "30759072",
+     "34394004"
+    ]
+   },
+   "seed_pmids": [
+    "26826884",
+    "31396541",
+    "26169010",
+    "22763554",
+    "34054509",
+    "30759072",
+    "34394004"
+   ],
+   "lean": {
+    "name": "st_airwaySurfaceLiquidDepletion_recurrentPneumonia",
+    "text": "airway surface liquid depletion raises recurrent pneumonia",
+    "claim": ".effect s_airwaySurfaceLiquidDepletion .pos (.phenotype p_recurrentPneumonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "airwaySurfaceLiquidAcidification__recurrentPneumonia",
+   "agent": "Airway Surface Liquid Acidification",
+   "effect": "raises",
+   "target": "Recurrent pneumonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0006532",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In cystic fibrosis, airway surface liquid acidification leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, Pulmonary infection, Pulmonary infections, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "22763554",
+     "26169010",
+     "34054509",
+     "30759072",
+     "34394004",
+     "33850775"
+    ]
+   },
+   "seed_pmids": [
+    "26826884",
+    "22763554",
+    "26169010",
+    "34054509",
+    "30759072",
+    "34394004",
+    "33850775"
+   ],
+   "lean": {
+    "name": "st_airwaySurfaceLiquidAcidification_recurrentPneumonia",
+    "text": "airway surface liquid acidification raises recurrent pneumonia",
+    "claim": ".effect s_airwaySurfaceLiquidAcidification .pos (.phenotype p_recurrentPneumonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "smallAirwayObstruction__recurrentPneumonia",
+   "agent": "Small-Airway Obstruction",
+   "effect": "raises",
+   "target": "Recurrent pneumonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0006532",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In cystic fibrosis, small-airway obstruction leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, Pulmonary infection, Pulmonary infections, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34268029",
+     "26169010",
+     "22763554",
+     "34054509",
+     "30759072",
+     "34394004"
+    ]
+   },
+   "seed_pmids": [
+    "26826884",
+    "34268029",
+    "26169010",
+    "22763554",
+    "34054509",
+    "30759072",
+    "34394004"
+   ],
+   "lean": {
+    "name": "st_smallAirwayObstruction_recurrentPneumonia",
+    "text": "small-airway obstruction raises recurrent pneumonia",
+    "claim": ".effect s_smallAirwayObstruction .pos (.phenotype p_recurrentPneumonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "airwayRemodeling__recurrentPneumonia",
+   "agent": "Airway Remodeling",
+   "effect": "raises",
+   "target": "Recurrent pneumonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0006532",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In cystic fibrosis, airway remodeling leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, Pulmonary infection, Pulmonary infections, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "26169010",
+     "22763554",
+     "34054509",
+     "30759072",
+     "34394004",
+     "33850775"
+    ]
+   },
+   "seed_pmids": [
+    "26826884",
+    "26169010",
+    "22763554",
+    "34054509",
+    "30759072",
+    "34394004",
+    "33850775"
+   ],
+   "lean": {
+    "name": "st_airwayRemodeling_recurrentPneumonia",
+    "text": "airway remodeling raises recurrent pneumonia",
+    "claim": ".effect s_airwayRemodeling .pos (.phenotype p_recurrentPneumonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "bronchiectasis__recurrentPneumonia",
+   "agent": "Bronchiectasis",
+   "effect": "raises",
+   "target": "Recurrent pneumonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0006532",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In cystic fibrosis, bronchiectasis leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, Pulmonary infection, Pulmonary infections, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "39322262",
+     "42377159",
+     "26169010",
+     "22763554",
+     "34054509",
+     "30759072"
+    ]
+   },
+   "seed_pmids": [
+    "26826884",
+    "39322262",
+    "42377159",
+    "26169010",
+    "22763554",
+    "34054509",
+    "30759072"
+   ],
+   "lean": {
+    "name": "st_bronchiectasis_recurrentPneumonia",
+    "text": "bronchiectasis raises recurrent pneumonia",
+    "claim": ".effect s_bronchiectasis .pos (.phenotype p_recurrentPneumonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicBacterialInfection__recurrentBronchopulmonaryInfections",
+   "agent": "Chronic Bacterial Infection",
+   "effect": "raises",
+   "target": "Recurrent bronchopulmonary infections",
+   "checklist": "symptoms",
+   "item_id": "HP:0006538",
+   "placed_by": "is_a: HP:0002205 Recurrent respiratory infections (parent)",
+   "meaning": "In cystic fibrosis, chronic bacterial infection leads to recurrent bronchopulmonary infections (or: Recurrent bronchopneumonia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent bronchopulmonary infections itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41010724"
+    ]
+   },
+   "seed_pmids": [
+    "41010724"
+   ],
+   "lean": {
+    "name": "st_chronicBacterialInfection_recurrentBronchopulmonaryInfections",
+    "text": "chronic bacterial infection raises recurrent bronchopulmonary infections",
+    "claim": ".effect s_chronicBacterialInfection .pos (.phenotype p_recurrentBronchopulmonaryInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "airwaySurfaceLiquidDepletion__recurrentBronchopulmonaryInfections",
+   "agent": "Airway Surface Liquid Depletion",
+   "effect": "raises",
+   "target": "Recurrent bronchopulmonary infections",
+   "checklist": "symptoms",
+   "item_id": "HP:0006538",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In cystic fibrosis, airway surface liquid depletion leads to recurrent bronchopulmonary infections (or: Recurrent bronchopneumonia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent bronchopulmonary infections itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41010724"
+    ]
+   },
+   "seed_pmids": [
+    "41010724"
+   ],
+   "lean": {
+    "name": "st_airwaySurfaceLiquidDepletion_recurrentBronchopulmonaryInfections",
+    "text": "airway surface liquid depletion raises recurrent bronchopulmonary infections",
+    "claim": ".effect s_airwaySurfaceLiquidDepletion .pos (.phenotype p_recurrentBronchopulmonaryInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "airwaySurfaceLiquidAcidification__recurrentBronchopulmonaryInfections",
+   "agent": "Airway Surface Liquid Acidification",
+   "effect": "raises",
+   "target": "Recurrent bronchopulmonary infections",
+   "checklist": "symptoms",
+   "item_id": "HP:0006538",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In cystic fibrosis, airway surface liquid acidification leads to recurrent bronchopulmonary infections (or: Recurrent bronchopneumonia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent bronchopulmonary infections itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41010724"
+    ]
+   },
+   "seed_pmids": [
+    "41010724"
+   ],
+   "lean": {
+    "name": "st_airwaySurfaceLiquidAcidification_recurrentBronchopulmonaryInfections",
+    "text": "airway surface liquid acidification raises recurrent bronchopulmonary infections",
+    "claim": ".effect s_airwaySurfaceLiquidAcidification .pos (.phenotype p_recurrentBronchopulmonaryInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "smallAirwayObstruction__recurrentBronchopulmonaryInfections",
+   "agent": "Small-Airway Obstruction",
+   "effect": "raises",
+   "target": "Recurrent bronchopulmonary infections",
+   "checklist": "symptoms",
+   "item_id": "HP:0006538",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In cystic fibrosis, small-airway obstruction leads to recurrent bronchopulmonary infections (or: Recurrent bronchopneumonia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent bronchopulmonary infections itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41010724"
+    ]
+   },
+   "seed_pmids": [
+    "41010724"
+   ],
+   "lean": {
+    "name": "st_smallAirwayObstruction_recurrentBronchopulmonaryInfections",
+    "text": "small-airway obstruction raises recurrent bronchopulmonary infections",
+    "claim": ".effect s_smallAirwayObstruction .pos (.phenotype p_recurrentBronchopulmonaryInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "airwayRemodeling__recurrentBronchopulmonaryInfections",
+   "agent": "Airway Remodeling",
+   "effect": "raises",
+   "target": "Recurrent bronchopulmonary infections",
+   "checklist": "symptoms",
+   "item_id": "HP:0006538",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In cystic fibrosis, airway remodeling leads to recurrent bronchopulmonary infections (or: Recurrent bronchopneumonia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent bronchopulmonary infections itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41010724"
+    ]
+   },
+   "seed_pmids": [
+    "41010724"
+   ],
+   "lean": {
+    "name": "st_airwayRemodeling_recurrentBronchopulmonaryInfections",
+    "text": "airway remodeling raises recurrent bronchopulmonary infections",
+    "claim": ".effect s_airwayRemodeling .pos (.phenotype p_recurrentBronchopulmonaryInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "bronchiectasis__recurrentBronchopulmonaryInfections",
+   "agent": "Bronchiectasis",
+   "effect": "raises",
+   "target": "Recurrent bronchopulmonary infections",
+   "checklist": "symptoms",
+   "item_id": "HP:0006538",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In cystic fibrosis, bronchiectasis leads to recurrent bronchopulmonary infections (or: Recurrent bronchopneumonia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent bronchopulmonary infections itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41010724"
+    ]
+   },
+   "seed_pmids": [
+    "41010724"
+   ],
+   "lean": {
+    "name": "st_bronchiectasis_recurrentBronchopulmonaryInfections",
+    "text": "bronchiectasis raises recurrent bronchopulmonary infections",
+    "claim": ".effect s_bronchiectasis .pos (.phenotype p_recurrentBronchopulmonaryInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sweatGlandDysfunction__elevatedSweatChloride",
+   "agent": "Sweat Gland Dysfunction",
+   "effect": "raises",
+   "target": "Elevated sweat chloride",
+   "checklist": "symptoms",
+   "item_id": "HP:0012236",
+   "placed_by": "hand (G3.12m): the sweat duct cannot reabsorb chloride without CFTR, so sweat chloride is high",
+   "meaning": "In cystic fibrosis, sweat gland dysfunction leads to elevated sweat chloride (or: Elevated sweat Cl, Elevated sweat Cl-). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name elevated sweat chloride itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "9499426",
+     "12167682",
+     "22035343",
+     "10872417",
+     "33850775",
+     "30986316"
+    ]
+   },
+   "seed_pmids": [
+    "10777364",
+    "32539862",
+    "30558651",
+    "9499426",
+    "12167682",
+    "22035343",
+    "10872417",
+    "33850775",
+    "30986316",
+    "6823316"
+   ],
+   "lean": {
+    "name": "st_sweatGlandDysfunction_elevatedSweatChloride",
+    "text": "chloride transport lowers elevated sweat chloride",
+    "claim": ".effect s_sweatGlandDysfunction .neg (.phenotype p_elevatedSweatChloride)"
+   },
+   "need": 1
+  },
+  {
+   "id": "smallAirwayObstruction__reducedForcedExpiratoryVolumeInOneSecond",
+   "agent": "Small-Airway Obstruction",
+   "effect": "raises",
+   "target": "Reduced forced expiratory volume in one second",
+   "checklist": "symptoms",
+   "item_id": "HP:0032342",
+   "placed_by": "hand (G3.12m): obstructed airways lower FEV1",
+   "meaning": "In cystic fibrosis, small-airway obstruction leads to reduced forced expiratory volume in one second (or: Reduced FEV1). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name reduced forced expiratory volume in one second itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42158130"
+    ]
+   },
+   "seed_pmids": [
+    "26826884",
+    "32539862",
+    "42158130"
+   ],
+   "lean": {
+    "name": "st_smallAirwayObstruction_reducedForcedExpiratoryVolumeInOneSecond",
+    "text": "small-airway obstruction raises reduced forced expiratory volume in one second",
+    "claim": ".effect s_smallAirwayObstruction .pos (.phenotype p_reducedForcedExpiratoryVolumeInOneSecond)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neutrophilicAirwayInflammation__reducedForcedExpiratoryVolumeInOneSecond",
+   "agent": "Neutrophilic Airway Inflammation",
+   "effect": "raises",
+   "target": "Reduced forced expiratory volume in one second",
+   "checklist": "symptoms",
+   "item_id": "HP:0032342",
+   "placed_by": "hand (G3.12m): airway neutrophils and their elastase track FEV1 decline",
+   "meaning": "In cystic fibrosis, neutrophilic airway inflammation leads to reduced forced expiratory volume in one second (or: Reduced FEV1). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name reduced forced expiratory volume in one second itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42158130"
+    ]
+   },
+   "seed_pmids": [
+    "26826884",
+    "32539862",
+    "42158130",
+    "22904182"
+   ],
+   "lean": {
+    "name": "st_neutrophilicAirwayInflammation_reducedForcedExpiratoryVolumeInOneSecond",
+    "text": "neutrophilic airway inflammation raises reduced forced expiratory volume in one second",
+    "claim": ".effect s_neutrophilicAirwayInflammation .pos (.phenotype p_reducedForcedExpiratoryVolumeInOneSecond)"
+   },
+   "need": 1
+  },
+  {
+   "id": "smallAirwayObstruction__decreasedForcedExpiratoryFlow2575",
+   "agent": "Small-Airway Obstruction",
+   "effect": "raises",
+   "target": "Decreased forced expiratory flow 25-75%",
+   "checklist": "symptoms",
+   "item_id": "HP:0032359",
+   "placed_by": "hand (G3.12m): mucus in the small airways lowers mid-expiratory flow",
+   "meaning": "In cystic fibrosis, small-airway obstruction leads to decreased forced expiratory flow 25-75% (or: Decreased FEF25-75%). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased forced expiratory flow 25-75% itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "26826884"
+   ],
+   "lean": {
+    "name": "st_smallAirwayObstruction_decreasedForcedExpiratoryFlow2575",
+    "text": "small-airway obstruction raises decreased forced expiratory flow 25-75%",
+    "claim": ".effect s_smallAirwayObstruction .pos (.phenotype p_decreasedForcedExpiratoryFlow2575)"
+   },
+   "need": 1
+  },
+  {
+   "id": "respiratoryFailure__clubbingOfFingers",
+   "agent": "Respiratory Failure",
+   "effect": "raises",
+   "target": "Clubbing of fingers",
+   "checklist": "symptoms",
+   "item_id": "HP:0100759",
+   "placed_by": "is_a: HP:0001217 Clubbing (parent)",
+   "meaning": "In cystic fibrosis, respiratory failure leads to clubbing of fingers. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name clubbing of fingers itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "26826884"
+   ],
+   "lean": {
+    "name": "st_respiratoryFailure_clubbingOfFingers",
+    "text": "respiratory failure raises clubbing of fingers",
+    "claim": ".effect s_respiratoryFailure .pos (.phenotype p_clubbingOfFingers)"
+   },
+   "need": 1
+  },
+  {
+   "id": "enacHyperactivityAndSodiumHyperabsorption__hyperpolarizedTransepithelialNasalPotentialDifference",
+   "agent": "ENaC Hyperactivity and Sodium Hyperabsorption",
+   "effect": "raises",
+   "target": "Hyperpolarized transepithelial nasal potential difference",
+   "checklist": "symptoms",
+   "item_id": "HP:6000100",
+   "placed_by": "hand (G3.12m): raised sodium absorption by the nasal epithelium makes the potential difference more negative",
+   "meaning": "In cystic fibrosis, enac hyperactivity and sodium hyperabsorption leads to hyperpolarized transepithelial nasal potential difference. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hyperpolarized transepithelial nasal potential difference itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "7515571",
+     "6853720",
+     "7300874"
+    ]
+   },
+   "seed_pmids": [
+    "21594779",
+    "7515571",
+    "6853720",
+    "7300874"
+   ],
+   "lean": {
+    "name": "st_enacHyperactivityAndSodiumHyperabsorption_hyperpolarizedTransepithelialNasalPotentialDifference",
+    "text": "enac hyperactivity and sodium hyperabsorption raises hyperpolarized transepithelial nasal potential difference",
+    "claim": ".effect s_enacHyperactivityAndSodiumHyperabsorption .pos (.phenotype p_hyperpolarizedTransepithelialNasalPotentialDifference)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sweatGlandDysfunction__saltyTastingSkin",
+   "agent": "Sweat Gland Dysfunction",
+   "effect": "raises",
+   "target": "Salty tasting skin",
+   "checklist": "symptoms",
+   "item_id": "HP:6000725",
+   "placed_by": "hand (G3.12m): the salt the sweat duct fails to reabsorb is left on the skin",
+   "meaning": "In cystic fibrosis, sweat gland dysfunction leads to salty tasting skin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name salty tasting skin itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "25640976"
+   ],
+   "lean": {
+    "name": "st_sweatGlandDysfunction_saltyTastingSkin",
+    "text": "chloride transport lowers salty tasting skin",
+    "claim": ".effect s_sweatGlandDysfunction .neg (.phenotype p_saltyTastingSkin)"
+   },
+   "need": 1
+  }
+ ]
+}

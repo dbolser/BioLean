@@ -6291,6 +6291,81 @@ Rerun (cached), `L=data/evidence/cystic_fibrosis_join_links.json; D=data/evidenc
         BioLean/Lib/Diseases/CysticFibrosis/Joins.lean
     uv run python scripts/coverage/g3.py --disease cystic_fibrosis
 
+## G3.12r-d: cystic fibrosis, the 13 uncovered symptoms (two mapping rows, seven hand placements)
+
+**Cystic fibrosis's lowest share 38.1 to 57.1 percent (symptoms 8 to 12 of 21), still symptoms; steps 15 to 17 of 29
+(58.6 percent) are now close behind.** Absent vas deferens, elevated sweat chloride, hyperpolarized nasal potential
+difference and chronic lung disease join. Gene 1 of 1 and treatments 11 of 11 as before. 25 chains. The model now
+holds 20 of the 21 (8 before); only hypercalciuria is unplaced.
+
+**Step out (TODO rule 4).** Two terms needed no search, only a mapping row (`data/diseases/mappings/cystic_fibrosis.tsv`,
+as G3.15ad-b did for bronchiectasis and malabsorption): absent vas deferens *is* the DisMech step Vas Deferens
+Agenesis, already reached by a sound link from CFTR dysfunction, so it joins at once; airway obstruction is a kind of
+the step Small-Airway Obstruction, which joins once a sound branch runs through that step (none yet: no symptom link
+out of it found a quote). HPO is_a placed recurrent pneumonia and recurrent bronchopulmonary infections under chronic
+bacterial infection and clubbing under respiratory failure; anatomy placed the same infections under five more lung
+steps (not searched: an anatomical neighbour is not a mechanism).
+
+**The G3.23 proposer as a shortlist.** Of the 11 terms no import places, its top step matched the step chosen here for
+1 (diarrhea, fat malabsorption) and its top 3 for 2 (also absent vas deferens). It cannot see the steps that carry the
+CF signs, because those steps (sweat gland dysfunction, ENaC hyperabsorption, small-airway obstruction, neutrophilic
+inflammation) lead to no checklist symptom in the skeleton; for the sweat and nasal terms every score was the root
+term's 0.04. Same shape as Alzheimer's (G3.23): useless where the right step has no symptom yet. Hand placements
+(`symptom_placement.HAND`): sweat chloride and salty skin under Sweat Gland Dysfunction; nasal potential difference
+under ENaC Hyperactivity; FEF25-75 under Small-Airway Obstruction; FEV1 under Small-Airway Obstruction and Neutrophilic
+Airway Inflammation; diarrhea under Fat Malabsorption; chronic lung disease under Neutrophilic Airway Inflammation.
+
+**Seeds from known papers.** A Europe PMC abstract-sentence search (most-cited first, `"cystic fibrosis"` plus the
+sign and step terms) found Quinton 1983 (6823316, perfused sweat ducts), Knowles 1981 and 1983 and a CF-mouse study
+(7300874, 6853720, 7515571, nasal PD) and Sagel 2012 (22904182, sputum elastase and FEV1 decline), put in `HAND_SEEDS`.
+Searched as G3.15ah-a (Opus queries and extraction, Haiku checker, 12 papers a link, PMC full text), 11 links (the 7
+hand and 3 is_a ones), then an Opus recheck of all 19 quotes and the lead's D5 read.
+
+| link | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Sweat Gland Dysfunction -> elevated sweat chloride | 3 | 0 | 2 | 1: 6823316 (seed) |
+| ENaC Hyperactivity -> hyperpolarized nasal PD | 4 | 1 | 1 | 1: 21594779 (HPO's cited paper) |
+| Neutrophilic Airway Inflammation -> chronic lung disease | 6 | 1 | 2 | 2: 32616918 (earlier quoted), 35197267 |
+| the other 8 | 6 | 0 | 0 | 0 |
+
+- **Sweat chloride.** Quinton 1983: "abnormally low Cl- permeability in cystic fibrosis leads to poor reabsorption of
+  NaCl in the sweat duct, and hence to a high concentration of NaCl in the sweat". Turned down by the lead (D5,
+  `symptoms-rejected.tsv`): 33296276, a conditional ("would result") about reduced ENaC absorption, not CFTR loss.
+- **Nasal PD.** 21594779: "the basal PD in CF is much more negative due to increased ENaC activity". Opus turned the
+  three seeds down: Knowles 1981 reports only the larger amiloride response; Knowles 1983 says excess Na+ transport
+  "can account for" a raised PD in respiratory epithelia and offers low Cl- permeability as the alternative; the mouse
+  study calls its raised nasal PD only "consistent with" raised Na+ transport.
+- **Chronic lung disease.** 32616918: "These changes in airway pH, bacterial clearance, and inflammatory milieu
+  facilitate chronic lung disease ... over the lifetime of the CF patient"; 35197267 (a NET review): "Neutrophilic
+  inflammation has a key role in the pathophysiology of multiple chronic lung diseases", sound under "in general".
+- **Short.** Clubbing: three quotes, all association with hypoxaemia, and none names respiratory failure. FEF25-75:
+  "a decrease in FEF25-75 ... [is a] characteristic of small airway obstruction" (26996570), a definition, not a
+  cause. FEV1 under either step, diarrhea, salty skin and recurrent bronchopulmonary infections: no quote at all.
+  Recurrent pneumonia: two non-CF association sentences.
+- **Seeding versus search.** 3 of the 4 sound papers were seeds (one hand seed, one HPO citation, one paper an earlier
+  CF search quoted); the search added one, a general review. Seeding wins again, as in G3.12r-c.
+- **Cautions.** No person has checked the marks. Three of the four joins rest on one paper (the small-disease bar).
+  Cost: search $3.03, Opus recheck $0.51.
+
+**Ceiling.** 12 of 21 now. Airway obstruction joins with any sound link out of Small-Airway Obstruction (FEF25-75 or
+FEV1 are the natural ones, and would also cover step 7); the spirometry and clubbing links need a causal sentence,
+which the CF literature mostly states as correlation. Salty skin is named in textbooks more than abstracts.
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis`, IDS = the 11 link ids above:
+
+    uv run python scripts/diseases/symptom_placement.py links $S
+    D=data/evidence/$S; L=data/evidence/${S}_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 12 --link-workers 4 --workers 2 --full-text pmc --ids $IDS
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $M/Statements.lean $M/Chains.lean \
+        $L $M/SymptomStatements.lean
+
 ## G3.15z: cystinosis, gene and treatment
 
 **Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and

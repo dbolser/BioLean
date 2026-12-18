@@ -50,17 +50,23 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.12r-d Cystic fibrosis: symptom coverage (the floor)** (small/bulk; from G3.12r-c). With azithromycin joined, CF treatments are 11/11 and genes 1/1; the lowest share is now **symptoms, 8/21 (38.1%)** — CF's coverage floor and the only lever left to raise the disease above 90%. Thirteen HPO symptoms are mapped but uncovered. Pick the ones with a clear model step (e.g. the respiratory and pancreatic-tail terms) and search for 2 sound quotes each (D3/D4 rules). `docs/g3-joins.md`, coverage via `uv run python scripts/coverage/g3.py --disease cystic_fibrosis`.
-  Claimed by Opus 5.5 (branch t3/g3-12r-d-cf-symptom-coverage), 2026-12-18.
-
 ## Ready
 
+- **G3.12r-e Cystic fibrosis: a sound link out of Small-Airway Obstruction (spirometry)** (small; from G3.12r-d).
+  CF's lowest share is symptoms 12/21 (57.1%), steps 17/29 close behind. One sound quote that small-airway obstruction
+  (or mucus plugging) lowers FEF25-75 or FEV1 in CF joins that symptom, joins airway obstruction by its mapping row,
+  and covers step 7. The G3.12r-d search found only definitions and correlations; seed by hand from CF imaging and
+  spirometry papers (mucus plugging on CT and FEV1; hyperpolarized-gas MRI ventilation defects) before searching.
+  Clubbing (respiratory failure), salty skin, diarrhea and the recurrent infections found nothing at 12 papers.
+  `docs/g3-joins.md` "G3.12r-d".
 - **G3.23-a Symptom proposer: learn from accepted placements, then try it on one more disease** (small, code; from
   G3.23). `symptom_proposer.py` puts a hand step first for 18 of 33 hand-placed Rett and Alzheimer's terms (55
   percent), but on Alzheimer's no better than always picking the busiest step, because its skeleton links only 3
   distinct symptoms. Count each disease's accepted placements (import and other hand terms, leaving the term itself
   out) as symptoms of their steps, rerun the agreement, and use it on another disease only as a top-3 shortlist an
   agent reads, never to place a term unread. `changelog.d/2026-12-18-G3.23.md`.
+  G3.12r-d tried it on cystic fibrosis: top step right for 1 of 11, top 3 for 2; the steps that carry CF's signs (sweat
+  gland, ENaC, small airways) lead to no skeleton symptom, so counting accepted placements is exactly the missing input.
 - **G3.15ah-c Rett syndrome: autonomic signs (note, not a task yet)** (from G3.15ah-a). Abnormal T-wave, prolonged QTc,
   coldness and now gastroesophageal reflux ("secondary to reduced GI motility ... as well as autonomic dysfunction",
   37971297) all need an autonomic dysfunction step the skeleton lacks. Not added, by instruction: decide whether one

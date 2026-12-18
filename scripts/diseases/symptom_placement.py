@@ -259,6 +259,23 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                     "gives epileptiform EEG activity")],
         "HP:0001510": [("Loss of MeCP2 Epigenetic Regulation", "loss of Mecp2 results in growth retardation")],
     },
+    # G3.12r-d: cystic fibrosis checklist terms no import places, or places only by anatomy, under the step the
+    # diagnostic and physiology literature names (the sweat test, nasal potential difference, spirometry).
+    "cystic_fibrosis": {
+        "HP:0012236": [("Sweat Gland Dysfunction", "the sweat duct cannot reabsorb chloride without CFTR, so sweat "
+                                                   "chloride is high")],
+        "HP:6000725": [("Sweat Gland Dysfunction", "the salt the sweat duct fails to reabsorb is left on the skin")],
+        "HP:6000100": [("ENaC Hyperactivity and Sodium Hyperabsorption", "raised sodium absorption by the nasal "
+                                                                         "epithelium makes the potential difference "
+                                                                         "more negative")],
+        "HP:0032359": [("Small-Airway Obstruction", "mucus in the small airways lowers mid-expiratory flow")],
+        "HP:0032342": [("Small-Airway Obstruction", "obstructed airways lower FEV1"),
+                       ("Neutrophilic Airway Inflammation", "airway neutrophils and their elastase track FEV1 "
+                                                            "decline")],
+        "HP:0002014": [("Fat Malabsorption", "unabsorbed fat gives bulky, frequent, loose stools")],
+        "HP:0006528": [("Neutrophilic Airway Inflammation", "chronic neutrophilic inflammation drives progressive "
+                                                            "lung disease")],
+    },
 }
 # G3.21a-d-f-a: intermediates a person adds where no DisMech step stands for what the papers name: slug -> HPO ids
 # off the checklist. Each gets an entity and is placed by its own `HAND` entry; other `HAND` entries may name it (by
@@ -415,6 +432,15 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "lossOfMeCP2EpigeneticRegulation__eegAbnormality": ["27328325", "42802491", "42594875", "36556193"],
         "corticalExcitationInhibitionImbalance__eegAbnormality": ["34069993", "42802491", "31362710"],
         "lossOfMeCP2EpigeneticRegulation__growthDelay": ["34755500", "27313794", "39408797", "28993314"],
+    },
+    # G3.12r-d: papers a Europe PMC abstract-sentence search found (most-cited first): Quinton 1983's perfused sweat
+    # ducts; Knowles 1981 and 1983 and a CF-mouse study on the raised, amiloride-sensitive nasal PD; Sagel 2012's
+    # sputum elastase predicting lung-function decline.
+    "cystic_fibrosis": {
+        "sweatGlandDysfunction__elevatedSweatChloride": ["6823316"],
+        "enacHyperactivityAndSodiumHyperabsorption__hyperpolarizedTransepithelialNasalPotentialDifference": [
+            "7515571", "6853720", "7300874"],
+        "neutrophilicAirwayInflammation__reducedForcedExpiratoryVolumeInOneSecond": ["22904182"],
     },
 }
 
