@@ -283,7 +283,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   **Next step:** `link_evidence.py run ... --max-papers 24 --ids G-AKT2,G-INHBB,G-IRS1,G-IRS2,G-KCNJ11,G-PIM3,G-PPARG,G-WIPI1`
   (commands in `docs/g3-joins.md`, "G3.17a").
 - **G3.17-go-refresh Refresh the pinned GO/GAF release so GO-placed genes get experimental seeds** (decide + bulk;
-  from G3.17-gaf, PR TBD). The pinned human GAF (UniProt 2026-07-28) places 6 of G3.17j's 14 genes by homology/IEA
+  from G3.17-gaf, PR 277). The pinned human GAF (UniProt 2026-07-28) places 6 of G3.17j's 14 genes by homology/IEA
   only, so no experimental paper is cited; live GO (2026-12) has `IMP`/`IDA` PMIDs on the same terms (FGFR4 17664243,
   HNF4A 15761495, IGF1R 19406747, NKX6-1 21108535, ACSL1 23024797), and FGFR4's is Haiku-sound. A GO/GAF bump would
   seed those searches, but it also shifts G2's gene counts, breadth and the is_a closure, so it is cross-cutting.
@@ -294,7 +294,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   PNPLA3, PTPN22, IL12B need adipose inflammation; FBXW7, WIPI1 on mitochondrial dysfunction); HNF4A, MTNR1B, WFS1
   and NKX6-1 are strong biology that 12 papers missed. Try 24 to 48 papers or a second step (HNF4A, NKX6-1, WFS1 on
   beta-cell insulin secretion, step 5) before dropping. The gene ceiling is 36 of 243 (14.8 percent) by curated GO.
-  G3.17-gaf (PR TBD): the GAF PMIDs behind the placements reach the bar for 0 of 14 on their own (same 0 as search,
+  G3.17-gaf (PR 277): the GAF PMIDs behind the placements reach the bar for 0 of 14 on their own (same 0 as search,
   $0.002), so paper discovery is not the bottleneck; 6 have no experimental seed in the pinned GAF at all. Lever is a
   GO refresh (G3.17-go-refresh), not more papers or a new seeding route.
 - **G3.17o Coronary artery disease: read the 17 genes the other routes newly place** (tiny; from G3.17k). 14 come
@@ -1244,7 +1244,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-18 pull request TBD (G3.17-gaf, Opus 5.5): **GAF PMIDs as the first source: 0 of 14 reach the bar, same as
+- 2026-12-18 pull request 277 (G3.17-gaf, Opus 5.5): **GAF PMIDs as the first source: 0 of 14 reach the bar, same as
   the search, for $0.002 — and the feature already exists.** The pipeline already seeds each gene link with the GAF
   PMIDs behind its placement (`gene_links.py` → `seed_pmids`) and already reads seeds before searching
   (`link_evidence.py run`; `--max-papers 0` = seeds only), so no `--seed-pmids-from-gaf` was built. Running type 2
