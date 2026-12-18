@@ -103,6 +103,10 @@ searches for the others.
 Batch 3 runs the same way. Its reviews round rereads batch 2's processes (`block-reviews --block "G2.19f batch 2"`,
 round g2.19f2-reviews): for a G2.19f block the round keys on the process, not the cell, so a cell with other functions
 confirmed still has its missed processes reread, each statement cut to them.
+G2.19f-a: a processes round counts only human or unstated quotes as confirmed (a process whose only quotes are mouse
+is reread), and each statement's meaning carries its processes' GO definitions (`go_meanings`). Batch 3's round is
+g2.19f3-reviews (`block-reviews --block "G2.19f batch 3"`); batch 2's round was rerun with the definitions
+(`--keep-earlier`).
 
 Mouse sorting gates (task G2.18g). Group-F cells have a CL marker axiom but no function and no paper (their CL
 definitions cite only ImmGen's site), so `links` never lists them. The `# G2.18g sample` block of
@@ -178,6 +182,7 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.18b3': EVIDENCE / 'immune_cells-markers-g2.18b3',
           'g2.19f': EVIDENCE / 'immune_cells-functions-g2.19f',
           'g2.19f2-reviews': EVIDENCE / 'immune_cells-g2.19f2-reviews',
+          'g2.19f3-reviews': EVIDENCE / 'immune_cells-g2.19f3-reviews',
           'g2.18g': EVIDENCE / 'immune_cells-gates',
           'g2.18g-functions': EVIDENCE / 'immune_cells-functions-g2.18g'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
@@ -189,8 +194,9 @@ GATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_gate_links.json'  # G2.18g: is
 GATE_BLOCK = 'G2.18g sample'  # the block of CANDIDATES whose cells `gates` writes
 ALL_LINKS = (LINKS, CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS, CANDIDATE_LINEAGE_LINKS, GATE_LINKS)  # every links file `pin` reads
 REVIEW_BLOCKS = ('G2.18d batch 1', 'G2.18d batch 2', 'G2.18b batch 2', 'G2.18d batch 3',
-                 'G2.19f batch 2')  # blocks of both candidate files whose short cells `block-reviews` rereads
+                 'G2.19f batch 2', 'G2.19f batch 3')  # blocks of both candidate files whose short cells `block-reviews` rereads
 PROCESS_BLOCK = 'G2.19f'  # a block for the processes share: `block-reviews` rereads its processes, not its cells
+PROCESS_SPECIES = tuple(s for s, mouse in ic.QUOTE_SPECIES.items() if not mouse)  # what counts a process: human, not stated
 # cells a block's reviews round leaves out: the cycling cells' searches ran dry at 9 to 32 papers on Ki-67 and TOP2A;
 # they need new queries, not more papers (G2.18b)
 REVIEW_SKIP = {'G2.18b batch 2': {'CL:4033078', 'CL:4033077', 'CL:4033070', 'CL:4033072'}}
@@ -492,16 +498,25 @@ def block_round(block):
     return f'{slug}-reviews', ROOT / 'data' / 'immunology' / f'cell_{slug}_review_links.json'
 
 
-def confirmed_elsewhere(this):
-    """(cell, statement, object) of the quotes every round but `this` confirmed (human or unstated species), so a
-    round's links file does not change once it has run."""
+def confirmed_elsewhere(this, species=tuple(ic.QUOTE_SPECIES)):
+    """(cell, statement, object) of the quotes every round but `this` confirmed in one of `species` (by default those
+    import_cl.py states, mouse included), so a round's links file does not change once it has run."""
     every = [k for f in ALL_LINKS if f.exists() for k in json.loads(f.read_text(encoding='utf-8'))['links']]
     have = set()
     for rnd, d in ROUNDS.items():
         if rnd != this and (opus_dir(d) / 'marks.tsv').exists():
             have |= {(r['cell'], r['statement'], r['object']) for r in confirmed(every, read_tsv(d / 'marks.tsv'),
-                     read_tsv(opus_dir(d) / 'marks.tsv'), rejected_pairs()) if r['species'] in ic.QUOTE_SPECIES}
+                     read_tsv(opus_dir(d) / 'marks.tsv'), rejected_pairs()) if r['species'] in species}
     return have
+
+
+def go_meanings(curies):
+    """' What <process> is: <GO definition>' for each GO process, so the searcher and checker read the process as GO
+    defines it (G2.19f-a: helper T cell diapedesis is passage between tight junctions; both models took the
+    transcellular route for it when they saw only its name, PR 283)."""
+    if not hasattr(go_meanings, 'terms'):
+        go_meanings.terms = {t['id']: t for t in ic.bl.obo.terms(ic.bl.fetch('go'))}
+    return ''.join(f' What {go_meanings.terms[c]["name"]} is: {go_meanings.terms[c]["definition"]}' for c in curies)
 
 
 def block_review_links(block, have):
@@ -516,7 +531,8 @@ def block_review_links(block, have):
         for k in json.loads(CANDIDATE_LINKS.read_text(encoding='utf-8'))['links']:
             objs = {t: o for t, o in k['objects'].items() if (k['cell'], o['curie']) in pairs
                     and (k['cell'], k['effect'], o['curie']) not in have}
-            if objs: out.append(k | {'targets': list(objs), 'objects': objs, 'seed_pmids': []})
+            if objs: out.append(k | {'targets': list(objs), 'objects': objs, 'seed_pmids': [],
+                                     'meaning': k['meaning'] + go_meanings(o['curie'] for o in objs.values())})
         return out
     links = [k for f, cells in ((MARKER_CANDIDATE_LINKS, set(block_cells(ic.MARKER_CANDIDATES, block)) - skip),
                                 (CANDIDATE_LINKS, set(block_cells(CANDIDATES, block)) - skip))
@@ -531,7 +547,10 @@ def cmd_block_reviews(block, check):
     block's processes no round confirmed (block_review_links)."""
     this, out_file = block_round(block)
     if this not in ROUNDS: sys.exit(f'add round {this} to ROUNDS first')
-    out = block_review_links(block, confirmed_elsewhere(this))
+    # a processes block counts a process on a human or unstated quote only (import_go.HUMAN_SPECIES), so a process
+    # whose only confirmed quotes are mouse is reread (G2.19f-a; CodeRabbit on PR 283)
+    out = block_review_links(block, confirmed_elsewhere(this, PROCESS_SPECIES if block.startswith(PROCESS_BLOCK) else
+                                                        tuple(ic.QUOTE_SPECIES)))
     text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'query_filter': REVIEW_FILTER, 'links': out},
                       indent=1, ensure_ascii=False) + '\n'
     if check:

@@ -12,7 +12,7 @@
     "T cell antigen processing and presentation"
    ],
    "need": 1,
-   "meaning": "A type of lymphocyte whose defining characteristic is the expression of a T cell receptor complex. Also called: T lymphocyte; T-cell; T-lymphocyte.",
+   "meaning": "A type of lymphocyte whose defining characteristic is the expression of a T cell receptor complex. Also called: T lymphocyte; T-cell; T-lymphocyte. What T cell tolerance induction is: A process involving any mechanism for tolerance induction in T cells. What T cell antigen processing and presentation is: The process in which a T cell expresses antigen (peptide or lipid) on its cell surface in association with an MHC protein complex.",
    "seed_pmids": [],
    "cell": "CL:0000084",
    "objects": {
@@ -35,7 +35,7 @@
     "helper T cell diapedesis"
    ],
    "need": 1,
-   "meaning": "A effector T cell that provides help in the form of secreted cytokines to other immune cells. Also called: helper T lymphocyte; helper T-cell; helper T-lymphocyte; T-helper cell.",
+   "meaning": "A effector T cell that provides help in the form of secreted cytokines to other immune cells. Also called: helper T lymphocyte; helper T-cell; helper T-lymphocyte; T-helper cell. What helper T cell diapedesis is: The passage of a helper T cell between the tight junctions of endothelial cells lining blood vessels, typically the fourth and final step of cellular extravasation.",
    "seed_pmids": [],
    "cell": "CL:0000912",
    "objects": {
@@ -54,7 +54,7 @@
     "serotonin secretion by basophil"
    ],
    "need": 1,
-   "meaning": "Any of the immature or mature forms of a granular leukocyte that in its mature form has an irregularly shaped, pale-staining nucleus that is partially constricted into two lobes, and with cytoplasm that contains coarse, bluish-black granules of variable size. Basophils contain vasoactive amines such as histamine and serotonin, which are released on appropriate stimulation. A basophil is CD123-positive, CD193-positive, CD203c-positive, and FceRIa-positive. Also called: basophilic leucocyte; basophilic leukocyte.",
+   "meaning": "Any of the immature or mature forms of a granular leukocyte that in its mature form has an irregularly shaped, pale-staining nucleus that is partially constricted into two lobes, and with cytoplasm that contains coarse, bluish-black granules of variable size. Basophils contain vasoactive amines such as histamine and serotonin, which are released on appropriate stimulation. A basophil is CD123-positive, CD193-positive, CD203c-positive, and FceRIa-positive. Also called: basophilic leucocyte; basophilic leukocyte. What serotonin secretion by basophil is: The regulated release of serotonin by a basophil or group of basophils.",
    "seed_pmids": [],
    "cell": "CL:0000767",
    "objects": {

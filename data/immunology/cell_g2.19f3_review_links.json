@@ -1,0 +1,92 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "query_filter": "PUB_TYPE:review",
+ "links": [
+  {
+   "id": "CL_0000236-function3",
+   "kind": "cell",
+   "agent": "B cell",
+   "effect": "function",
+   "targets": [
+    "B cell tolerance induction",
+    "B cell tolerance induction in mucosal-associated lymphoid tissue"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte of B lineage that is capable of B cell mediated immunity. Also called: B lymphocyte; B-cell; B-lymphocyte. What B cell tolerance induction is: A process involving any mechanism for tolerance induction in B cells. What B cell tolerance induction in mucosal-associated lymphoid tissue is: Tolerance induction taking place in the mucosal-associated lymphoid tissue (MALT) mediated by B cells.",
+   "seed_pmids": [],
+   "cell": "CL:0000236",
+   "objects": {
+    "B cell tolerance induction": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002514"
+    },
+    "B cell tolerance induction in mucosal-associated lymphoid tissue": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002402"
+    }
+   }
+  },
+  {
+   "id": "CL_0000084-function2",
+   "kind": "cell",
+   "agent": "T cell",
+   "effect": "function",
+   "targets": [
+    "T cell tolerance induction in mucosal-associated lymphoid tissue",
+    "T cell tolerance induction to tumor cell"
+   ],
+   "need": 1,
+   "meaning": "A type of lymphocyte whose defining characteristic is the expression of a T cell receptor complex. Also called: T lymphocyte; T-cell; T-lymphocyte. What T cell tolerance induction in mucosal-associated lymphoid tissue is: Tolerance induction taking place in the mucosal-associated lymphoid tissue (MALT) mediated by T cells. What T cell tolerance induction to tumor cell is: A process of tolerance induction dependent on T cells which leads to immunological tolerance of a tumor.",
+   "seed_pmids": [],
+   "cell": "CL:0000084",
+   "objects": {
+    "T cell tolerance induction in mucosal-associated lymphoid tissue": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002403"
+    },
+    "T cell tolerance induction to tumor cell": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002411"
+    }
+   }
+  },
+  {
+   "id": "CL_0000235-function3",
+   "kind": "cell",
+   "agent": "macrophage",
+   "effect": "function",
+   "targets": [
+    "macrophage tolerance induction"
+   ],
+   "need": 1,
+   "meaning": "A mononuclear phagocyte present in variety of tissues, typically differentiated from monocytes, capable of phagocytosing a variety of extracellular particulate material, including immune complexes, microorganisms, and dead cells. Also called: histiocyte. What macrophage tolerance induction is: A process involving any mechanism for tolerance induction in macrophages.",
+   "seed_pmids": [],
+   "cell": "CL:0000235",
+   "objects": {
+    "macrophage tolerance induction": {
+     "rel": "RO:0002215",
+     "curie": "GO:0010931"
+    }
+   }
+  },
+  {
+   "id": "CL_0000542-function2",
+   "kind": "cell",
+   "agent": "lymphocyte",
+   "effect": "function",
+   "targets": [
+    "lymphocyte mediated immunity"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte is a leukocyte commonly found in the blood and lymph that has the characteristics of a large nucleus, a neutral staining cytoplasm, and prominent heterochromatin. What lymphocyte mediated immunity is: Any process involved in the carrying out of an immune response by a lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000542",
+   "objects": {
+    "lymphocyte mediated immunity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002449"
+    }
+   }
+  }
+ ]
+}
