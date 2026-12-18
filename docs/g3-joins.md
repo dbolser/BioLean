@@ -6152,6 +6152,66 @@ the full-text rerun G3.17e-a, not a soundness failure under the rule.
     uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.17e-a: colorectal genes rerun on Europe PMC full text; SMAD4 and BMP4 reread
+
+**Genes 7 -> 3 of 55 (12.7 -> 5.5 percent): full text lowered the floor.** G3.17e was PubMed abstracts only (Europe PMC
+down), so its yield was a floor. This rerun used the G3.24 fallback (`run --refetch-pubmed`): Europe PMC's search
+answered in about 1 s, its full-text service 500'd for most papers, so the rest of the run read PMC's copy or the
+abstract. Haiku searcher and checker at 12 papers a link, then an Opus recheck of every Haiku-sound quote. As the
+Alzheimer's lesson warned (G3.17d-a), full text did **not** lift the floor — it lowered it, because full text gave
+Opus the variant- and tissue-direction context the abstracts hid, and because Europe PMC's search ranking returned a
+different paper set from PubMed's. No person has checked the marks.
+
+| | genes |
+|---|---|
+| **Joined, 2+ supporting papers (3):** | FBXO11 (lowers EMT invasion, 2), FGFR3 (raises PI3K/AKT, 2 — **newly joined**), SH2B3 (lowers PI3K/AKT, 2) |
+| **Dropped from the G3.17e bar (5):** | AXIN2, BMP2, ERBB2, PIK3CA, TGFBR2 (each 1 sound support or fewer on full text after the Opus recheck) |
+| **One supporting paper:** | APC (lowers WNT/RAS), SMAD4 (lowers EMT invasion, 1 in-CRC support), SMAD7 (lowers seed-and-soil) |
+
+**SMAD4 reread: sign "lowers" confirmed, still below the bar.** The one in-CRC full-text paper (42014683) calls SMAD4
+"a key tumor suppressor that can mediate anti-metastatic effects of TGF-β signaling" and shows ectopic SMAD4 suppresses
+invasion — so in colorectal cancer SMAD4 lowers invasive dissemination, which supports the decision-row sign. The one
+sound refute (30741461) is off-tissue (esophageal ESCC, where SMAD4 knockdown reduced invasion). So the GO reading
+("raises", from SMAD4 taking part in TGF-β-induced EMT) is the off-tissue direction; the disease-level direction
+(SMAD4 is a CRC tumour suppressor whose loss drives invasion) is settled and the "lowers" decision stands. SMAD4 has 1
+in-CRC support + 1 off-tissue refute, so it does not reach the 2-paper bar.
+
+**BMP4 reread: GO sign "raises" kept, not flipped; 0 sound quotes.** The full-text rerun found no sound quote for
+BMP4. Its only directional new quote (43122973, abstract, not sound) says "BMP4 overexpression restored PI3K/AKT
+phosphorylation and VEGFA production", which points the GO way (BMP4 raises angiogenesis), not toward the older
+TSP1-inhibition story that G3.17e noted. One off-context paper does not settle a flip against GO's angiogenesis
+annotation, and the full text surfaced no in-CRC evidence that BMP4 lowers angiogenesis, so the sign is left as GO's
+"raises" with no statement (0 sound quotes). The sign reread is therefore not settled to "lowers"; this stays the GO
+reading, like G1.13q's judge calls.
+
+**Scope and drugs untouched.** This run reruns only the 22 gene links (`--ids` the G- links). The committed drug marks
+(`$D/marks.tsv` T- rows), the drug statements in `JoinStatements.lean` / `Joins.lean`, and therefore treatments
+(7 of 16) are byte-for-byte as before. Only the gene statements changed in the Lean. The colorectal lowest share stays
+**genes**, now 5.5 percent (was 12.7). Audit against the G3.22 counting bugs: the 3 joined genes rest on distinct
+supporting PMIDs (FBXO11 25827072 + 42469172; FGFR3 42337603 + 42882896; SH2B3 22028877 + 27430239), none a
+preprint/published pair, and refuting quotes are excluded from the count. `scripts/dev/lake.sh build Diseases` (3302
+jobs) and `uv run pytest -q` (535 passed, 4 skipped) green.
+
+Rerun (cached from here), `D=data/evidence/colorectal_cancer/joins`:
+
+    GENE_IDS=$(python3 -c "import json;print(','.join(l['id'] for l in json.load(open('data/evidence/colorectal_cancer_join_links.json'))['links'] if l['id'].startswith('G-')))")
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model haiku --checker-model haiku \
+        --max-papers 12 --link-workers 8 --ids "$GENE_IDS" --links data/evidence/colorectal_cancer_join_links.json \
+        --out $D --rejected $D/rejected.tsv
+    awk -F'\t' 'NR==1{for(i=1;i<=NF;i++) if($i=="sound") c=i; print; next} $c=="yes"' $D/marks.tsv > ${D}-opus/haiku-sound.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/colorectal_cancer_join_links.json \
+        --quotes ${D}-opus/haiku-sound.tsv --out ${D}-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/colorectal_cancer_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
+Note: the `run` is restricted to the gene `--ids` on purpose — the links file now also holds the drug links (added in
+G3.21a), and an unrestricted run re-extracts those with Haiku and overwrites their Opus marks. If a rendered
+`JoinStatements.lean` ever shows a *duplicate* `drug_*_pi3k...` statement, it is the two duplicate pi3k drug entries in
+the links JSON being emitted twice; keep one.
+
 ## G3.21a: coronary artery disease, signed and searched, two drugs joined
 
 **CAD lowest share 0 to 2.6 percent; genes (4 of 154) now set it.** The last of the three G3.21 skeletons searched
