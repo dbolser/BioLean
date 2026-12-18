@@ -253,7 +253,7 @@
    "cost_per_sound_quote_usd": 0.342984,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
+   "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
   },
   {
@@ -289,7 +289,7 @@
    "cost_per_sound_quote_usd": 0.101825,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
+   "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
   },
   {
@@ -307,7 +307,7 @@
    "cost_per_sound_quote_usd": 0.115665,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
+   "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
   },
   {
@@ -631,8 +631,8 @@
    "cost_per_sound_quote_usd": 0.023838,
    "seed_pmids": 2,
    "seed_papers_read": 2,
-   "seed_papers_with_sound_support": 2,
-   "settled_by_seeds": true
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": false
   },
   {
    "link": "muscarinicM1ReceptorSignalingLoss__neurofibrillaryTangleFormation",
@@ -775,7 +775,7 @@
    "cost_per_sound_quote_usd": 0.06872,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
+   "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
   },
   {
@@ -937,7 +937,7 @@
    "cost_per_sound_quote_usd": 0.183664,
    "seed_pmids": 2,
    "seed_papers_read": 2,
-   "seed_papers_with_sound_support": 0,
+   "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
   },
   {

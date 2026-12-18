@@ -20,8 +20,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 7,
    "seed_papers_read": 7,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "autophagyImpairment__renalInsufficiency",
@@ -288,8 +288,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 6,
    "seed_papers_read": 6,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__nausea",
@@ -306,8 +306,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 6,
    "seed_papers_read": 6,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__arthralgia",
@@ -356,8 +356,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 6,
    "seed_papers_read": 6,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "lysosomalGb3AndLysoGb3Accumulation__abnormalGlycosphingolipidMetabolism",

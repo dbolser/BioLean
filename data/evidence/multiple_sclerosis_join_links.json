@@ -184,6 +184,481 @@
         "claim": ".effect g_tnfsf14 .pos (.phenotype s_demyelination)"
       },
       "need": 2
+    },
+    {
+      "id": "T-alemtuzumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL1201587",
+      "item_label": "ALEMTUZUMAB",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Alemtuzumab",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as an anti-CD52 monoclonal antibody it depletes circulating T and B lymphocytes, lowering the autoreactive lymphocyte activity and CNS infiltration that drive demyelination. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_alemtuzumab_demyelination",
+        "text": "alemtuzumab lowers demyelination",
+        "claim": ".effect alemtuzumab .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-cladribine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL1619",
+      "item_label": "CLADRIBINE",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Cladribine",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: it selectively depletes lymphocytes (its active metabolite accumulates in T and B cells), lowering the autoreactive lymphocyte activity that drives CNS demyelination. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_cladribine_demyelination",
+        "text": "cladribine lowers demyelination",
+        "claim": ".effect cladribine .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-corticotropin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL1201610",
+      "item_label": "CORTICOTROPIN",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Corticotropin (ACTH)",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: it drives adrenal corticosteroid release and has direct melanocortin-receptor anti-inflammatory actions, dampening the CNS inflammation that drives demyelination. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_corticotropin_demyelination",
+        "text": "corticotropin lowers demyelination",
+        "claim": ".effect corticotropin .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-daclizumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL1201605",
+      "item_label": "DACLIZUMAB",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Daclizumab",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as an anti-CD25 (IL-2 receptor alpha) antibody it curbs activated-T-cell expansion and expands immunoregulatory CD56bright NK cells, lowering the autoreactive lymphocyte activity that drives demyelination. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_daclizumab_demyelination",
+        "text": "daclizumab lowers demyelination",
+        "claim": ".effect daclizumab .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-dexamethasone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL384467",
+      "item_label": "DEXAMETHASONE",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Dexamethasone",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a glucocorticoid it suppresses the CNS inflammatory response, lowering inflammatory demyelination. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_dexamethasone_demyelination",
+        "text": "dexamethasone lowers demyelination",
+        "claim": ".effect dexamethasone .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-dimethylFumarate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL2107333",
+      "item_label": "DIMETHYL FUMARATE",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Dimethyl fumarate",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: it activates the Nrf2 antioxidant pathway and has anti-inflammatory and immunomodulatory actions that lower neuroinflammation and demyelination (including in experimental autoimmune encephalomyelitis). The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_dimethylFumarate_demyelination",
+        "text": "dimethyl fumarate lowers demyelination",
+        "claim": ".effect dimethylFumarate .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-diroximelFumarate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL3989944",
+      "item_label": "DIROXIMEL FUMARATE",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Diroximel fumarate",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: its active metabolite monomethyl fumarate activates the Nrf2 antioxidant pathway, lowering the neuroinflammation and demyelination driven by autoreactive immune cells. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_diroximelFumarate_demyelination",
+        "text": "diroximel fumarate lowers demyelination",
+        "claim": ".effect diroximelFumarate .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-fingolimod",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL314854",
+      "item_label": "FINGOLIMOD",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Fingolimod",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a sphingosine-1-phosphate receptor modulator it sequesters autoreactive lymphocytes in lymph nodes, lowering their infiltration into the CNS and so the demyelination they drive (including in experimental autoimmune encephalomyelitis). The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_fingolimod_demyelination",
+        "text": "fingolimod lowers demyelination",
+        "claim": ".effect fingolimod .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-glatiramerAcetate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL1201507",
+      "item_label": "GLATIRAMER ACETATE",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Glatiramer acetate",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: it shifts the autoreactive T-cell response toward regulatory and Th2 phenotypes, lowering the autoimmune demyelination of the CNS (including in experimental autoimmune encephalomyelitis). The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_glatiramerAcetate_demyelination",
+        "text": "glatiramer acetate lowers demyelination",
+        "claim": ".effect glatiramerAcetate .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-interferonBeta1a",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL1201562",
+      "item_label": "INTERFERON BETA-1A",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Interferon beta-1a",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a type I interferon it dampens pro-inflammatory T-cell responses and limits leukocyte entry into the CNS, lowering the inflammatory demyelination of multiple sclerosis (including in experimental autoimmune encephalomyelitis). The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_interferonBeta1a_demyelination",
+        "text": "interferon beta-1a lowers demyelination",
+        "claim": ".effect interferonBeta1a .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-interferonBeta1b",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL1201563",
+      "item_label": "INTERFERON BETA-1B",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Interferon beta-1b",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a type I interferon it dampens pro-inflammatory T-cell responses and limits leukocyte entry into the CNS, lowering the inflammatory demyelination of multiple sclerosis (including in experimental autoimmune encephalomyelitis). The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_interferonBeta1b_demyelination",
+        "text": "interferon beta-1b lowers demyelination",
+        "claim": ".effect interferonBeta1b .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-methylprednisolone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL650",
+      "item_label": "METHYLPREDNISOLONE",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Methylprednisolone",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a glucocorticoid it suppresses the CNS inflammatory response, lowering inflammatory demyelination. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_methylprednisolone_demyelination",
+        "text": "methylprednisolone lowers demyelination",
+        "claim": ".effect methylprednisolone .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-methylprednisoloneHemisuccinate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL1201265",
+      "item_label": "METHYLPREDNISOLONE HEMISUCCINATE",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Methylprednisolone hemisuccinate",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a glucocorticoid ester it suppresses the CNS inflammatory response, lowering inflammatory demyelination. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_methylprednisoloneHemisuccinate_demyelination",
+        "text": "methylprednisolone hemisuccinate lowers demyelination",
+        "claim": ".effect methylprednisoloneHemisuccinate .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-mitoxantrone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL58",
+      "item_label": "MITOXANTRONE",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Mitoxantrone",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a cytotoxic immunosuppressant it depletes proliferating lymphocytes, lowering the autoreactive immune activity and CNS demyelination of multiple sclerosis (including in experimental autoimmune encephalomyelitis). The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_mitoxantrone_demyelination",
+        "text": "mitoxantrone lowers demyelination",
+        "claim": ".effect mitoxantrone .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-monomethylFumarate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL589586",
+      "item_label": "MONOMETHYL FUMARATE",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Monomethyl fumarate",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: it activates the Nrf2 antioxidant pathway and has anti-inflammatory actions that lower the neuroinflammation and demyelination driven by autoreactive immune cells. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_monomethylFumarate_demyelination",
+        "text": "monomethyl fumarate lowers demyelination",
+        "claim": ".effect monomethylFumarate .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-natalizumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL1201607",
+      "item_label": "NATALIZUMAB",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Natalizumab",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as an anti-alpha4-integrin (VLA-4) antibody it blocks autoreactive leukocyte migration across the blood-brain barrier into the CNS, lowering the inflammatory demyelinating lesions of multiple sclerosis. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_natalizumab_demyelination",
+        "text": "natalizumab lowers demyelination",
+        "claim": ".effect natalizumab .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-ocrelizumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL2108041",
+      "item_label": "OCRELIZUMAB",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Ocrelizumab",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as an anti-CD20 antibody it depletes B cells, lowering the B-cell-driven CNS inflammation and demyelination of multiple sclerosis. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_ocrelizumab_demyelination",
+        "text": "ocrelizumab lowers demyelination",
+        "claim": ".effect ocrelizumab .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-ofatumumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL1201836",
+      "item_label": "OFATUMUMAB",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Ofatumumab",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as an anti-CD20 antibody it depletes B cells, lowering the B-cell-driven CNS inflammation and demyelination of multiple sclerosis. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_ofatumumab_demyelination",
+        "text": "ofatumumab lowers demyelination",
+        "claim": ".effect ofatumumab .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-ozanimod",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL3707247",
+      "item_label": "OZANIMOD",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Ozanimod",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a sphingosine-1-phosphate receptor modulator it sequesters autoreactive lymphocytes in lymph nodes, lowering their infiltration into the CNS and the demyelination they drive (including in experimental autoimmune encephalomyelitis). The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_ozanimod_demyelination",
+        "text": "ozanimod lowers demyelination",
+        "claim": ".effect ozanimod .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-peginterferonBeta1a",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL2108677",
+      "item_label": "PEGINTERFERON BETA-1A",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Peginterferon beta-1a",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a pegylated type I interferon it dampens pro-inflammatory T-cell responses and limits leukocyte entry into the CNS, lowering the inflammatory demyelination of multiple sclerosis. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_peginterferonBeta1a_demyelination",
+        "text": "peginterferon beta-1a lowers demyelination",
+        "claim": ".effect peginterferonBeta1a .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-ponesimod",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL1096146",
+      "item_label": "PONESIMOD",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Ponesimod",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a sphingosine-1-phosphate receptor 1 modulator it sequesters autoreactive lymphocytes in lymph nodes, lowering their infiltration into the CNS and the demyelination they drive (including in experimental autoimmune encephalomyelitis). The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_ponesimod_demyelination",
+        "text": "ponesimod lowers demyelination",
+        "claim": ".effect ponesimod .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-prednisolone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL131",
+      "item_label": "PREDNISOLONE",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Prednisolone",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a glucocorticoid it suppresses the CNS inflammatory response, lowering inflammatory demyelination. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_prednisolone_demyelination",
+        "text": "prednisolone lowers demyelination",
+        "claim": ".effect prednisolone .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-prednisone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL635",
+      "item_label": "PREDNISONE",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Prednisone",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a glucocorticoid it suppresses the CNS inflammatory response, lowering inflammatory demyelination. The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_prednisone_demyelination",
+        "text": "prednisone lowers demyelination",
+        "claim": ".effect prednisone .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-siponimod",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL2336071",
+      "item_label": "SIPONIMOD",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Siponimod",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a sphingosine-1-phosphate receptor 1/5 modulator it sequesters autoreactive lymphocytes in lymph nodes, lowering their infiltration into the CNS and the demyelination they drive (including in experimental autoimmune encephalomyelitis). The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_siponimod_demyelination",
+        "text": "siponimod lowers demyelination",
+        "claim": ".effect siponimod .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "T-teriflunomide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL:CHEMBL973",
+      "item_label": "TERIFLUNOMIDE",
+      "dismech_step": "1",
+      "chembl_mechanism": "Multiple Sclerosis",
+      "agent": "Teriflunomide",
+      "effect": "lowers",
+      "target": "Demyelination (the step Demyelination)",
+      "meaning": "The drug lowers demyelination: as a dihydroorotate dehydrogenase inhibitor it limits the proliferation of activated autoreactive lymphocytes, lowering the CNS inflammation and demyelination of multiple sclerosis (including in experimental autoimmune encephalomyelitis). The quote itself must name the drug (or its molecule) and say that it reduces demyelination, myelin loss or damage, inflammatory or demyelinating CNS lesions, or the autoreactive lymphocyte activity or CNS infiltration that drives demyelination (evidence from the experimental autoimmune encephalomyelitis model of multiple sclerosis counts). A quote that only reports relapse rate, disability (EDSS) scores, or pharmacokinetics, or that only names the drug's class, is not the link.",
+      "basis": "ChEMBL-approved MS disease-modifying or relapse treatment; placed on step 1 (Demyelination), the autoreactive-immune step, as the MS gene links are (G3.17g-a).",
+      "lean": {
+        "name": "drug_teriflunomide_demyelination",
+        "text": "teriflunomide lowers demyelination",
+        "claim": ".effect teriflunomide .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
     }
   ]
 }

@@ -73,8 +73,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "growthPlateChondrocyteDysregulation__impairedEndochondralOssificationAndChondrodysplasia",
@@ -413,8 +413,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "cranialBaseAndVertebralSynchondrosisDysplasia__craniofacialAndUpperAirwayRestriction",
@@ -575,8 +575,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "craniofacialAndUpperAirwayRestriction__otitisMediaWithEffusion",
