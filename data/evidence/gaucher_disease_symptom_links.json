@@ -1,5 +1,5 @@
 {
- "_about": "42 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "51 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -470,6 +470,66 @@
    "need": 1
   },
   {
+   "id": "splenomegaly__protuberantAbdomen",
+   "agent": "Splenomegaly",
+   "effect": "raises",
+   "target": "Protuberant abdomen",
+   "checklist": "symptoms",
+   "item_id": "HP:0001538",
+   "placed_by": "hand (G3.12m): a massive spleen distends the abdomen",
+   "meaning": "In Gaucher disease, splenomegaly leads to protuberant abdomen (or: Abdominal protuberance). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name protuberant abdomen itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38864107",
+     "42333345",
+     "41282474",
+     "39183396"
+    ]
+   },
+   "seed_pmids": [
+    "38864107",
+    "42333345",
+    "41282474",
+    "39183396"
+   ],
+   "lean": {
+    "name": "st_splenomegaly_protuberantAbdomen",
+    "text": "splenomegaly raises protuberant abdomen",
+    "claim": ".effect p_splenomegaly .pos (.phenotype p_protuberantAbdomen)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hepatomegaly__protuberantAbdomen",
+   "agent": "Hepatomegaly",
+   "effect": "raises",
+   "target": "Protuberant abdomen",
+   "checklist": "symptoms",
+   "item_id": "HP:0001538",
+   "placed_by": "hand (G3.12m): a large liver distends the abdomen",
+   "meaning": "In Gaucher disease, hepatomegaly leads to protuberant abdomen (or: Abdominal protuberance). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name protuberant abdomen itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38864107",
+     "42333345",
+     "41282474",
+     "39183396"
+    ]
+   },
+   "seed_pmids": [
+    "38864107",
+    "42333345",
+    "41282474",
+    "39183396"
+   ],
+   "lean": {
+    "name": "st_hepatomegaly_protuberantAbdomen",
+    "text": "hepatomegaly raises protuberant abdomen",
+    "claim": ".effect p_hepatomegaly .pos (.phenotype p_protuberantAbdomen)"
+   },
+   "need": 1
+  },
+  {
    "id": "visceralReticuloendothelialInfiltration__nonimmuneHydropsFetalis",
    "agent": "Visceral Reticuloendothelial Infiltration",
    "effect": "raises",
@@ -701,6 +761,77 @@
    "need": 1
   },
   {
+   "id": "visceralReticuloendothelialInfiltration__abnormalityOfCoagulation",
+   "agent": "Visceral Reticuloendothelial Infiltration",
+   "effect": "raises",
+   "target": "Abnormality of coagulation",
+   "checklist": "symptoms",
+   "item_id": "HP:0001928",
+   "placed_by": "hand (G3.12m): liver infiltration lowers clotting-factor synthesis and Gaucher cells consume factors",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to abnormality of coagulation (or: Abnormal blood coagulation studies, Coagulation abnormalities, Coagulation abnormality, Haemorrhagic disorders). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of coagulation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "42866281",
+     "42159762",
+     "43175145"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "42866281",
+    "42159762",
+    "43175145",
+    "42824561",
+    "41987110",
+    "41152894"
+   ],
+   "lean": {
+    "name": "st_visceralReticuloendothelialInfiltration_abnormalityOfCoagulation",
+    "text": "visceral reticuloendothelial infiltration raises abnormality of coagulation",
+    "claim": ".effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_abnormalityOfCoagulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneInfarction__fever",
+   "agent": "Bone Infarction",
+   "effect": "raises",
+   "target": "Fever",
+   "checklist": "symptoms",
+   "item_id": "HP:0001945",
+   "placed_by": "hand (G3.12m): an acute bone infarct (a bone crisis) gives fever with the pain",
+   "meaning": "In Gaucher disease, bone infarction leads to fever (or: Hyperthermia, Pyrexia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name fever itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42159762",
+     "41146229",
+     "28218669",
+     "42857171",
+     "31233632",
+     "41976838"
+    ]
+   },
+   "seed_pmids": [
+    "42159762",
+    "41146229",
+    "28218669",
+    "42857171",
+    "31233632",
+    "41976838",
+    "43195554",
+    "38090017",
+    "36219694",
+    "39006867"
+   ],
+   "lean": {
+    "name": "st_boneInfarction_fever",
+    "text": "bone infarction raises fever",
+    "claim": ".effect s_boneInfarction .pos (.phenotype p_fever)"
+   },
+   "need": 1
+  },
+  {
    "id": "visceralReticuloendothelialInfiltration__hypersplenism",
    "agent": "Visceral Reticuloendothelial Infiltration",
    "effect": "raises",
@@ -731,6 +862,80 @@
     "name": "st_visceralReticuloendothelialInfiltration_hypersplenism",
     "text": "visceral reticuloendothelial infiltration raises hypersplenism",
     "claim": ".effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_hypersplenism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "splenomegaly__hypersplenism",
+   "agent": "Splenomegaly",
+   "effect": "raises",
+   "target": "Hypersplenism",
+   "checklist": "symptoms",
+   "item_id": "HP:0001971",
+   "placed_by": "hand (G3.12m): the enlarged spleen traps and destroys blood cells (hypersplenism)",
+   "meaning": "In Gaucher disease, splenomegaly leads to hypersplenism. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypersplenism itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42159762",
+     "42794692",
+     "31233632",
+     "40919116",
+     "42290801",
+     "19787828"
+    ]
+   },
+   "seed_pmids": [
+    "42159762",
+    "42794692",
+    "31233632",
+    "40919116",
+    "42290801",
+    "19787828",
+    "41988545",
+    "42926315"
+   ],
+   "lean": {
+    "name": "st_splenomegaly_hypersplenism",
+    "text": "splenomegaly raises hypersplenism",
+    "claim": ".effect p_splenomegaly .pos (.phenotype p_hypersplenism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "splenomegaly__abdominalPain",
+   "agent": "Splenomegaly",
+   "effect": "raises",
+   "target": "Abdominal pain",
+   "checklist": "symptoms",
+   "item_id": "HP:0002027",
+   "placed_by": "hand (G3.12m): a massive spleen stretches its capsule and infarcts, giving abdominal pain",
+   "meaning": "In Gaucher disease, splenomegaly leads to abdominal pain. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abdominal pain itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "42794762",
+     "42159762",
+     "42881933",
+     "41976838",
+     "42290801"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "42794762",
+    "42159762",
+    "42881933",
+    "41976838",
+    "42290801",
+    "41721348",
+    "41282474",
+    "41702545",
+    "33977013"
+   ],
+   "lean": {
+    "name": "st_splenomegaly_abdominalPain",
+    "text": "splenomegaly raises abdominal pain",
+    "claim": ".effect p_splenomegaly .pos (.phenotype p_abdominalPain)"
    },
    "need": 1
   },
@@ -1023,6 +1228,39 @@
    "need": 1
   },
   {
+   "id": "visceralReticuloendothelialInfiltration__abnormalPulmonaryInterstitialMorphology",
+   "agent": "Visceral Reticuloendothelial Infiltration",
+   "effect": "raises",
+   "target": "Abnormal pulmonary interstitial morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0006530",
+   "placed_by": "hand (G3.12m): Gaucher cells infiltrate the lung interstitium",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to abnormal pulmonary interstitial morphology (or: Abnormal lung parenchyma morphology, Interstitial lung disease, Interstitial pulmonary disease). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal pulmonary interstitial morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43058190",
+     "39544689",
+     "32293205",
+     "41146229"
+    ]
+   },
+   "seed_pmids": [
+    "43058190",
+    "39544689",
+    "32293205",
+    "41146229",
+    "42159762",
+    "40567527",
+    "41152894"
+   ],
+   "lean": {
+    "name": "st_visceralReticuloendothelialInfiltration_abnormalPulmonaryInterstitialMorphology",
+    "text": "visceral reticuloendothelial infiltration raises abnormal pulmonary interstitial morphology",
+    "claim": ".effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_abnormalPulmonaryInterstitialMorphology)"
+   },
+   "need": 1
+  },
+  {
    "id": "glucocerebrosidaseDeficiency__cornealOpacity",
    "agent": "Glucocerebrosidase Deficiency",
    "effect": "raises",
@@ -1163,6 +1401,70 @@
     "name": "st_lysolipidReactiveBCellStimulation_increasedCirculatingImmunoglobulinConcentration",
     "text": "lysolipid-reactive b-cell stimulation raises increased circulating immunoglobulin concentration",
     "claim": ".effect s_lysolipidReactiveBCellStimulation .pos (.phenotype p_increasedCirculatingImmunoglobulinConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "macrophageInflammatoryMediatorRelease__increasedCirculatingImmunoglobulinConcentration",
+   "agent": "Macrophage Inflammatory Mediator Release",
+   "effect": "raises",
+   "target": "Increased circulating immunoglobulin concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:0010702",
+   "placed_by": "hand (G3.12m): Gaucher-cell cytokines (IL-6, IL-10) drive polyclonal B cells to make immunoglobulin",
+   "meaning": "In Gaucher disease, macrophage inflammatory mediator release leads to increased circulating immunoglobulin concentration (or: Elevated immunoglobulin levels, Hypergammaglobulinaemia, Hypergammaglobulinemia, Increased gamma globulin, Increased immunoglobulin level, Increased serum gamma globulin, Raised immunoglobulin levels). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name increased circulating immunoglobulin concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "42159762",
+     "27441734",
+     "25499455",
+     "39463025"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "42159762",
+    "27441734",
+    "25499455",
+    "39463025",
+    "39902270",
+    "34908889"
+   ],
+   "lean": {
+    "name": "st_macrophageInflammatoryMediatorRelease_increasedCirculatingImmunoglobulinConcentration",
+    "text": "macrophage inflammatory mediator release raises increased circulating immunoglobulin concentration",
+    "claim": ".effect s_macrophageInflammatoryMediatorRelease .pos (.phenotype p_increasedCirculatingImmunoglobulinConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "visceralReticuloendothelialInfiltration__elevatedCirculatingAspartateAminotransferaseConcentration",
+   "agent": "Visceral Reticuloendothelial Infiltration",
+   "effect": "raises",
+   "target": "Elevated circulating aspartate aminotransferase concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:0031956",
+   "placed_by": "hand (G3.12m): Gaucher cells infiltrating the liver injure it and raise serum aminotransferases",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to elevated circulating aspartate aminotransferase concentration (or: Aspartate aminotransferase increased, Elevated serum aspartate aminotransferase, Elevated serum AST, Elevated serum glutamic oxaloacetic transaminase). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name elevated circulating aspartate aminotransferase concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43105825",
+     "40980139",
+     "41226098",
+     "41500845"
+    ]
+   },
+   "seed_pmids": [
+    "43105825",
+    "40980139",
+    "41226098",
+    "41500845"
+   ],
+   "lean": {
+    "name": "st_visceralReticuloendothelialInfiltration_elevatedCirculatingAspartateAminotransferaseConcentration",
+    "text": "visceral reticuloendothelial infiltration raises elevated circulating aspartate aminotransferase concentration",
+    "claim": ".effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_elevatedCirculatingAspartateAminotransferaseConcentration)"
    },
    "need": 1
   },

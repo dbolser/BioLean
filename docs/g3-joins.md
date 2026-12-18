@@ -6475,6 +6475,65 @@ lead's D5 read. Model calls about $1.30.
 - **Cautions.** No person has checked the marks. Both autism quotes and both soma quotes come from models that are
   not Rett (toxicants, Bdnf mutants), allowed by "in this disease or in general". PubMed abstracts only.
 
+## G3.15ae: Rett syndrome, the 3 short symptoms rerun with full text
+
+**Rett syndrome's lowest share 21.7 to 23.9 percent (symptoms 10 to 11 of 46).** Bruxism joins; secondary
+microcephaly and global developmental delay stay short, and so does step 7 (reduced neuronal soma size), which waits on
+microcephaly. Gene, treatment and steps (9 of 10) do not move. 22 chains (20 before).
+
+**Route (2026-12-18).** Europe PMC's search answered again, so the 3 links were rerun with `--refetch-pubmed` (its
+interleaved relevance and most-cited order in place of G3.15ac's PubMed relevance order), full texts from NCBI PMC
+`efetch` (the default since G3.24-c; Europe PMC's `fullTextXML` still failed), 48 papers each beyond the seeds,
+`--keep-earlier --search-anyway`. Opus queries and extraction, Haiku checker, then `check --checker-model opus` over
+every quote of the links file into `opus/` (all 163; the earlier ones re-checked, about $5.0), then the lead's D5 read.
+Search $3.64.
+
+| link | papers read | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| electrophysiology -> bruxism | 53 | 7 | 2 | 2 | 2 (41884172, 42855873) |
+| soma size -> secondary microcephaly | 50 | 2 | 0 | 0 | 0 |
+| spine density -> global developmental delay | 48 | 0 | | | 0 |
+
+- **Bruxism, kept:** "Pathological conditions such as chronic stress and sodium channel dysfunction induce MTN
+  hyperexcitability or irregular firing, contributing to bruxism ..." (41884172, a 2026 review of the mesencephalic
+  trigeminal neuron; general, which the meaning allows) and "frontal lobe lesions, such as those occurring in
+  frontotemporal dementia or Rett syndrome, can lead to reduced cortical inhibition, affecting the trigeminal motor
+  nucleus ... and potentially resulting in bruxism" (42855873, the discussion of a case report; hedged, kept under
+  today's practice, option b of the hedge question). Turned down by Opus: 20711185 ("related to" striatal dysfunction),
+  39410996 twice (excitability found in sleep bruxism patients, an association), and the one refuting quote 43137640
+  (no corticomotor excitability difference in sleep bruxism; a cross-sectional group comparison, not Rett).
+- **Microcephaly, not reached.** The nearest quote is 22119903: "The decreased brain size and weight in Mecp2-null mice
+  are purported to occur, at least in part, through a reduction in neuronal soma size". Opus turned it down under D5:
+  a small brain is a related sign, not microcephaly (head size) or slowed head growth. A Europe PMC abstract search
+  for microcephaly with dendrite, neuropil or soma in Rett or MECP2 papers finds only lists of features (38057990), so a
+  second route off the spine-density step (reduced dendritic arborization -> microcephaly) was not added. 25792865
+  (Git1) stays out, as in G3.15ac.
+- **Global developmental delay, not reached:** 48 papers in Europe PMC order with full text gave no quote at all. With
+  Rett's near-normal early development, the symptom may fit the disease poorly (Blocked on Dan).
+- **Autistic behaviour, a re-check held:** the whole-file Opus recheck now passes 32332993 ("reduced formation and
+  maturation of synapses are one of core synaptic mechanisms underlying autism-like synaptic dysfunction and social
+  behavioral abnormalities"), which G3.15ac's checkers turned down. The lead kept the turn-down (`rejected.tsv`, D5:
+  the behaviour named is social behavioural abnormality; "autism-like" qualifies the synaptic dysfunction). Autistic
+  behaviour keeps its 2 papers.
+- **G3.15ad (trofinetide) not folded in.** The one primary NNZ-2566 paper with a spine result, 25613838 (Fmr1 knockout
+  mice), "normalizes aberrant dendritic spine density"; in fragile X spines are in excess, so that is the opposite
+  direction to the step. Europe PMC finds no primary Mecp2 paper naming NNZ-2566 or trofinetide with a spine,
+  dendrite or synapse result; the Mecp2 data seem to be the sponsor's, cited by reviews (29740174, 30820643,
+  27746717, 39525048). A second review would add a paper but not a primary source.
+- **Cautions.** No person has checked the marks. Both bruxism quotes are general or hedged; `paper_versions.py`: no
+  preprint or twin among the new PMIDs.
+
+Rerun (cached), `S=rett_syndrome`:
+
+    IDS=reducedNeuronalSomaSize__secondaryMicrocephaly,alteredNeuronalCalciumSignalingAndElectrophysiology__bruxism,reducedSynapseAndDendriticSpineDensity__globalDevelopmentalDelay
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/${S}_links.json --ids $IDS \
+        --out data/evidence/$S/links --searcher-model opus --checker-model haiku --rejected data/evidence/$S/rejected.tsv \
+        --recheck data/evidence/$S/opus --keep-earlier --search-anyway --refetch-pubmed --max-papers 48 --link-workers 3
+    cp data/evidence/$S/links/marks.tsv data/evidence/$S/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/${S}_links.json \
+        --quotes data/evidence/$S/all-quotes.tsv --out data/evidence/$S/opus --checker-model opus --workers 4
+    # then G3.15b's review and skeleton_chains.py commands
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
@@ -9560,6 +9619,103 @@ of reach.
 Rerun (cached): as -a's recipe, with
 `NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
 
+## G3.15p-gaucher-next-c: Gaucher disease, the last reachable visceral and blood signs
+
+**Gaucher disease symptoms 26 to 31 of 147 (17.7 to 21.1 percent), still its lowest share.** Ten more symptoms were
+placed by hand and searched; five joined: hypersplenism and abdominal pain off splenomegaly, protuberant abdomen off
+hepatomegaly, interstitial lung disease (HPO's abnormal pulmonary interstitial morphology) off visceral infiltration,
+and fatigue off anemia. Gene 1 of 1, treatments 4 of 5 and steps 16 of 21 as before.
+
+**Step out (TODO rule 4).** No import places any of these under a step that a sound quote could name (HPO's anatomy
+puts hypersplenism under visceral infiltration, searched in G3.15p with no sound quote; its is_a puts raised
+immunoglobulin under the B-cell step, the same). So each is a hand placement, mostly under an already-joined symptom
+(splenomegaly, hepatomegaly, anemia), the `viaPhenotype` shape that took the bleeding signs in -b.
+
+**Code.** `symptom_placement.py` used a term's `HAND` entry only when no import placed it. A term's own `HAND` entry
+now adds to the import's steps (a `HAND_BRANCH` still places only what no import places), so hypersplenism and raised
+immunoglobulin could take a second placement. Rerunning `links` for the six other diseases with `HAND` entries
+adds or drops no link (only their seed lists drift with the cache, not committed). Fatigue and bone pain
+are skeleton symptoms (DisMech names them), so they took hand links in `gaucher_disease_links.json` (G3.15m's shape):
+a new `anemia__fatigue`, and `boneInfarction__bonePain` searched again wider (24 papers, `--search-anyway`).
+
+**Search.** -b's recipe: Opus queries and extraction, Haiku checker, 12 papers a link (24 for the two skeleton links),
+`--keep-earlier`, PMC full text (`--full-text pmc`; Europe PMC full text returned 503). Seeds are the top Europe PMC
+hits of one proximity query a link (`HAND_SEEDS`; not read by a person). Then an Opus recheck of every quote in both
+files (`check` without `--ids`), `review`, `skeleton_chains.py` (64 derivations). Cost $3.90 search, $2.40 recheck,
+~$6.30 total. Gaucher is a small disease: a link needs 1 sound paper.
+
+| link | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Splenomegaly -> hypersplenism | 2 | 1 | 1 | 1: 40919116 |
+| Splenomegaly -> abdominal pain | 1 | 1 | 1 | 1: 28218669 |
+| Hepatomegaly -> protuberant abdomen | 2 | 1 | 2 | 1: 18038146 |
+| Visceral Reticuloendothelial Infiltration -> interstitial lung disease | 1 | 1 | 1 | 1: 40567527 |
+| Anemia -> fatigue | 4 | 0 | 1 | 1: 43005340 |
+| Splenomegaly -> protuberant abdomen | 0 | 0 | 0 | none |
+| Visceral Reticuloendothelial Infiltration -> raised AST | 0 | 0 | 0 | none |
+| Visceral Reticuloendothelial Infiltration -> abnormality of coagulation | 0 | 0 | 0 | none |
+| Macrophage Inflammatory Mediator Release -> raised immunoglobulin | 2 | 0 | 0 | none |
+| Lysolipid-Reactive B-Cell Stimulation -> raised immunoglobulin (again) | 2 | 0 | 0 | none |
+| Bone Infarction -> fever | 2 | 0 | 0 | none |
+| Bone Infarction -> bone pain (again, 24 papers) | 6 | 0 | 0 | none |
+
+- **Joined.** 40919116: "GD patients develop secondary hypersplenism due to hepatosplenomegaly". 28218669: splenomegaly
+  "sometimes massive, with a spleen weighing up to several kilograms and causing abdominal pain or distension".
+  18038146: "Protuberance of the abdomen and hernias caused by progressive hepatosplenomegaly are common" and
+  "hepatomegaly and lax abdominal muscles leads to abdominal prominence". 40567527: "interstitial lung diseases ... is
+  caused by Gaucher cells infiltrating the perivascular, peribronchial, septal regions, and alveolar air spaces".
+  Fatigue rests on one **general** sentence (43005340, anaemia in pregnancy): "Anemia is also often characterized by
+  clinical manifestations such as breathlessness and fatigue"; Haiku turned it down, Opus kept it under the "in this
+  disease or in general" clause. It is the weakest join here.
+- **Did not join (5 symptoms).** Raised AST and coagulation abnormality: no quote extracted (papers list them, never
+  with a cause). Raised immunoglobulin: both quotes on each route are hedged ("It has been proposed ... may account
+  for") or name an upstream agent (injected lipids acting through NKT cells). Fever and bone pain off bone infarction:
+  papers put infarcts, pain and fever side by side ("may be associated with", "may present with"), never as cause.
+- **Avascular necrosis is one step away.** HPO gives "Bone infarction" as an exact synonym of avascular necrosis
+  (HP:0010885), and step 19 is Bone Infarction, reached by one sound link from Gaucher cell formation (41035386). A
+  mapping row (as -a's for steps 2 and 9) does not count it yet: `step_symptom_reached` reads only chains that end at a
+  symptom, and no sound link leaves step 19. The row was tried and removed; it joins as soon as any link out of Bone
+  Infarction does.
+- **Cautions.** No person has checked the marks. Each join rests on one paper. Opus rescued fatigue (Haiku 0) and
+  strengthened protuberant abdomen; it agreed with Haiku elsewhere.
+
+**Ceiling.** -a's random sample put the reachable share near 30 of 110 unplaced; -b and -c together placed and searched
+21 and joined 14. What is left is mostly CNS, ocular, dysmorphic and fetal signs, plus a few with no stated mechanism
+(raised AST, coagulation, gallstones, growth delay). The blood and visceral branch looks spent.
+
+Rerun (cached):
+
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease
+    uv run python scripts/diseases/skeleton_links.py gaucher_disease
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json
+    NEW=splenomegaly__hypersplenism,splenomegaly__protuberantAbdomen,hepatomegaly__protuberantAbdomen,\
+    splenomegaly__abdominalPain,visceralReticuloendothelialInfiltration__elevatedCirculatingAspartateAminotransferaseConcentration,\
+    visceralReticuloendothelialInfiltration__abnormalityOfCoagulation,\
+    visceralReticuloendothelialInfiltration__abnormalPulmonaryInterstitialMorphology,\
+    macrophageInflammatoryMediatorRelease__increasedCirculatingImmunoglobulinConcentration,\
+    lysolipidReactiveBCellStimulation__increasedCirculatingImmunoglobulinConcentration,boneInfarction__fever
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $NEW --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 12 --link-workers 3 --workers 2 \
+        --full-text pmc --keep-earlier
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/gaucher_disease_links.json \
+        --ids anemia__fatigue,boneInfarction__bonePain --out $D/links --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/Statements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --max-papers 24 --link-workers 2 --workers 2 --full-text pmc --keep-earlier --search-anyway
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # no --ids
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/gaucher_disease_links.json \
+        --quotes $D/links/marks.tsv --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/gaucher_disease_links.json \
+        --out $D/links --recheck $D/opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
+        BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
+        $L BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+
 ## G3.21a-n: colorectal, the 4 one-support genes chased; SMAD7 joins, gene floor 12.7 -> 14.5 percent
 
 **Genes 7 -> 8 of 55 (12.7 -> 14.5 percent): SMAD7 joined; the colorectal measure rises 12.7 -> 14.5, genes still the
@@ -9820,5 +9976,69 @@ Rerun (cached):
     uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
         --out $D --recheck data/evidence/alzheimers/joins-opus-combined/marks.tsv --rejected $D/rejected.tsv \
         --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.21a-d-i-c: Alzheimer's canonical genes re-anchored (APP, APOE, CLU, TREM2 join; genes 13 -> 17 of 51, floor back to symptoms)
+
+**Alzheimer's genes 13 -> 17 of 51 (25.5 -> 33.3 percent); genes now sit above symptoms (13/43, 30.2 percent), so the
+disease's lowest share flips back to symptoms at 30.2 percent** (`g3.py --disease alzheimers`: symptoms 30.2, genes 33.3,
+steps 58.1, treatments 100.0). Four of the five re-anchored genes join; `CR1` does not.
+
+**The five mis-placements, and why (rule 3 audit).** G3.17d's automatic step pick (`gene_links.py` rule 3) put five
+canonical AD genes on secondary steps where they found 0 sound quotes or refuted. Only steps #16 (Basal Forebrain
+Cholinergic Neuron Degeneration) and #22 are `.process` steps; every other step is `.phenotype`. So the cause splits:
+- `APP`, `APOE` -> step #16 (cholinergic transmission): rule 3's **first key prefers a `.process` step over a
+  `.phenotype` step**, and #16 was the only `.process` step they touched. (The doc's original diagnosis is exact here.)
+- `CLU` -> step #2 (tangles), `TREM2` -> step #8 (vascular Aβ, a dysfunction-flip step where it refuted), `CR1` -> step
+  #14 (T-cell response, on a GO term with 0 annotated proteins): these three were picked by rule 3's
+  **fewest-annotated-proteins specificity tiebreak**, not the process/phenotype rule. The G3.21a-d-i-b write-up framed
+  all five as the process-over-phenotype rule; that is only literally true for `APP`/`APOE`.
+
+**Not a special case.** The re-placement uses `gene_link_decisions.tsv` (one row per gene, each with a reason) — the
+same sanctioned override G3.17d used to move `PLCG2` from step 1 to step 5. Rule 3 is explicitly a proposal; decisions
+are its documented escape hatch, so re-anchoring does not break the rule's intent.
+
+**Search (`--full-text pmc`, Opus searcher/extractor/checker throughout, max 24 papers/link, ~$10.3 total over two
+passes).** Europe PMC `fullTextXML` 503'd again while NCBI PMC `efetch` answered, so PMC full text was used from the
+start (`G3.24-c`). Every quote got an Opus check; contested and refuting quotes stay in `marks.tsv`.
+
+| gene | step / sign | support papers | against | result |
+|---|---|---:|---:|---|
+| **APP** | #1 Amyloid Plaque Formation, *raises* | 10 | 0 | **joins (established)** |
+| **APOE** | #1 Amyloid Plaque Formation, *raises* | 6 | 1 | **joins (established)** |
+| **CLU** | #1 Amyloid Plaque Formation, ***lowers*** | 9 | 4 | **joins (contested)** |
+| **TREM2** | #5 Neuroinflammation, ***lowers*** | 10 | 4 | **joins (contested)** |
+| CR1 | #18 Complement-Mediated Microglial Synapse Elimination, *raises* | 0 | 0 | does not join |
+
+**Two sign corrections after the quote audit.** My first-pass decision signed `CLU` and `TREM2` *raises*; the weight of
+sound quotes showed both backwards, so both were re-signed *lowers* and re-searched against the corrected meaning (this
+is the sign error rule 3's docstring warns of, as G3.17a found for GCKR/GRB10/GRB14/VPS13C):
+- **CLU lowers amyloid plaque formation:** clusterin inhibits Aβ fibrillization at substoichiometric levels and aids
+  clearance (`22179788` and 8 others). The 4 against are `Clu`-knockout-reduces-Aβ papers in APP/PS1 models
+  (`42836734`) — genuinely dual-role, kept visible.
+- **TREM2 lowers neuroinflammation:** TREM2 loss-of-function variants raise AD risk and `Trem2` deletion exacerbates
+  neuroinflammation (`41460571`), while TREM2 activation skews microglia to an anti-inflammatory state (`43088355`). The
+  4 against are papers where TREM2 acutely drives microglial activation — kept visible.
+  Under the stated *raises* sign these two barely passed (CLU 4, TREM2 2 support papers); corrected to *lowers* they pass
+  robustly (CLU 9, TREM2 10).
+
+**CR1 does not join.** Re-anchored from step #14 to step #18 (Complement-Mediated Microglial Synapse Elimination), its
+canonical complement role — biologically the more correct placement — but the two full-text quotes found were turned
+down (one compared CR1 risk variants without an on-gene causal statement; one stated a C3b-processing requirement
+without naming synapse elimination). CR1 stays mapped-but-uncovered on step #18.
+
+No person has checked the marks. The gene ceiling under D12 is now realised at 17 of 51; the remaining mapped-but-uncovered
+genes are locus-only, off-tissue or one paper short (`G3.21a-d-i-b`: `PILRA`, `MPO`, `EPHA1`).
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-APP,G-APOE,G-CLU,G-TREM2,G-CR1 --out $D --full-text pmc --keep-earlier --max-papers 24 \
+        --searcher-model opus --extractor-model opus --checker-model opus --link-workers 3 --workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
