@@ -60,6 +60,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   wild type). If 2 supporting papers stand, PLCG2 joins step 5 and Alzheimer's genes go from 17 to 18 of 51 (35.3
   percent); the lowest share then becomes symptoms (34.9). Decide with a third Opus draw on these 3 quotes or by a
   person reading them; scratch marks are rebuilt by the G3.15k-c rerun commands. `docs/g3-joins.md`, "G3.15k-c".
+- **G3.23 Propose step placements for unmodelled HPO symptoms by ontology, not by hand** (step out, code, small;
+  from coordinator 2026-12-18). Rett (G3.15ah) and Alzheimer's (G3.21a-d) each placed checklist symptoms on steps by
+  hand. Write a proposer: for each checklist HPO term not in a disease model, walk its HPO ancestors and its HPO/UBERON
+  anatomy (Monarch `has_phenotype_affecting`, or the HPO logical definitions) and rank the disease's steps whose
+  existing symptom terms share the nearest ancestor or anatomy. Output a TSV for an agent to accept or reject. Test on
+  Rett and Alzheimer's against the hand placements; report the agreement share before use elsewhere.
 - **G3.15p-gaucher-next-e Gaucher disease: bone pain off Bone Infarction, by general osteonecrosis sentences**
   (small; from G3.15p-gaucher-next-d). Symptoms 34 of 147 (23.1 percent), still Gaucher's lowest. Arthralgia joined on
   two general osteonecrosis sentences (22919470, 39911682), so bone pain (HP:0002653, skeleton link, 0 sound at 24
