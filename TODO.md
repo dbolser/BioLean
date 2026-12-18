@@ -50,6 +50,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-d-g Alzheimer's: last short symptom links, then cheapest gene gains** (Opus,
+  t3/g3-21-alzheimers-symptom-links, 2026-12-18). Symptom shorts (language impairment, N-glycan -> cognitive
+  impairment) read deeply in G3.21a-d-g already; if exhausted, pivot to the three one-paper-short genes
+  (GRN, ABI3, APH1B) with `--full-text pmc`, since genes (7 of 51) set Alzheimer's lowest share.
+
 ## Ready
 
 - **G3.13n-b Parkinson's: diplopia through convergence insufficiency** (small; from G3.13n-a). Symptoms 35 of 58
