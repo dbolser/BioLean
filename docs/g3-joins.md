@@ -8785,15 +8785,18 @@ before.
 links (G3.15p's 21 less spasticity, already at the bar, and the four grouping terms: abnormality of the eye, of the
 skeletal system, of movement, abnormal bone structure). Opus queries and extraction, 12 papers a link beyond seeds,
 `--keep-earlier`, Haiku checker, then an Opus recheck of every quote, then `review --recheck`. Cost $4.74 search,
-about $0.9 recheck.
+$0.31 recheck of the new quotes.
 
-| | links | papers read | quotes | Haiku sound | Opus sound | kept after D5 |
+| | links | papers read | quotes (new) | Haiku sound | Opus sound (new) | kept after D5 |
 |---|---|---|---|---|---|---|
-| Gaucher disease, placed links | 16 | 12 to 18 each | 17 | 1 | 1 | 0 |
+| Gaucher disease, placed links | 16 | 12 to 18 each | 17 (10) | 1 | 2 (1) | 0 |
+
+The 7 older quotes are G3.15p's, kept by `--keep-earlier`; the older Opus-sound one is G3.15p's hepatosplenomegaly
+quote, already turned down under D5.
 
 - **Opus-sound, turned down by hand (1), D5** (`symptoms-rejected.tsv`): bone remodeling imbalance -> increased
   susceptibility to fractures, on "mineralization defects caused by abnormal bone remodeling ... osteopenia, leading to
-  bone pain and weakening. This can result in ... pathological fractures" (PMID 42990837, a type 1 cohort). It names
+  bone pain and weakening. This can result in ... pathological fractures" (PMID 42990837, a type 1 case report, background citing Hughes et al. 2019). It names
   pathologic fracture, the HPO child of the checklist term, and bone "weakening", which is not an HPO synonym of
   increased susceptibility to fractures. Pathologic fracture is not on Gaucher's 147-symptom checklist, so nothing is
   lost there. If Dan reads "weakening" as bone fragility (an exact synonym), this link joins (13 of 147, 8.8 percent).
@@ -8803,10 +8806,11 @@ about $0.9 recheck.
   esotropia, bilateral tonic-clonic seizure, generalized myoclonic seizure, decreased body weight.
 - **Quotes, none sound (6 links):** supranuclear gaze palsy (3: the sign listed as GD3's "major neurological
   manifestation" or as "evidence of brainstem dysfunction"; a gaze-palsy series says "due to lesions", not neuronal
-  loss), hypertonia (Niemann-Pick A, "reflecting" neuronal dysfunction), hepatosplenomegaly (3 new: substrate in
-  macrophages "leading to" it, or listed after infiltration without a cause), hypersplenism ("associated" with
+  loss), hypertonia (Niemann-Pick A, "reflecting" neuronal dysfunction), hepatosplenomegaly (2 new: listed after
+  infiltration or after macrophage storage, without a cause), hypersplenism ("associated" with
   splenomegaly, "due to hepatosplenomegaly"), alpha-synuclein -> cerebral atrophy (PM2.5 in mice, no GBA1),
-  immunoglobulin (lipid injection through NKT cells, as G3.15p).
+  immunoglobulin (1 new: "in the setting of lipid antigenic stimulation, polyclonal activation of B cells and polyclonal
+  gammopathy occur", side by side, 36054609).
 - **The pattern holds.** Gaucher's papers list its CNS and visceral signs as features of a type, not as caused by a
   step. More papers will not change that; G3.15p predicted few joins and got none.
 - **Tool caution.** `link_evidence.py check --ids` rewrites the whole `--out` folder with only the named links, so

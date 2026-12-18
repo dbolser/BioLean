@@ -1042,7 +1042,7 @@ Any time:
 ## Blocked on Dan
 
 - **D5: does bone "weakening" leading to "pathological fractures" name increased susceptibility to fractures?**
-  (tiny; from G3.15p-gaucher-next). PMID 42990837 (a type 1 Gaucher cohort): "mineralization defects caused by
+  (tiny; from G3.15p-gaucher-next). PMID 42990837 (a type 1 Gaucher case report): "mineralization defects caused by
   abnormal bone remodeling ... osteopenia, leading to bone pain and weakening. This can result in ... pathological
   fractures". Opus calls it sound; the lead turned it down under D5 (pathologic fracture is the HPO child; "weakening"
   is not an HPO synonym). If yes, Gaucher gains increased susceptibility to fractures (12 to 13 of 147): delete its row
