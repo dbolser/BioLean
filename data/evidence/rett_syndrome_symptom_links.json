@@ -1,5 +1,5 @@
 {
- "_about": "24 links from a step of Rett syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "27 links from a step of Rett syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Rett syndrome",
  "lean": {
   "imports": [
@@ -60,6 +60,36 @@
     "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_motorStereotypy",
     "text": "altered neuronal calcium signaling and electrophysiology raises motor stereotypy",
     "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_motorStereotypy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lossOfMeCP2EpigeneticRegulation__growthDelay",
+   "agent": "Loss of MeCP2 Epigenetic Regulation",
+   "effect": "raises",
+   "target": "Growth delay",
+   "checklist": "symptoms",
+   "item_id": "HP:0001510",
+   "placed_by": "hand (G3.12m): loss of Mecp2 results in growth retardation",
+   "meaning": "In Rett syndrome, loss of MeCP2 epigenetic regulation leads to growth delay. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name growth delay itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34755500",
+     "27313794",
+     "39408797",
+     "28993314"
+    ]
+   },
+   "seed_pmids": [
+    "34755500",
+    "27313794",
+    "39408797",
+    "28993314"
+   ],
+   "lean": {
+    "name": "st_lossOfMeCP2EpigeneticRegulation_growthDelay",
+    "text": "loss of mecp2 epigenetic regulation raises growth delay",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_growthDelay)"
    },
    "need": 1
   },
@@ -304,6 +334,69 @@
     "name": "st_reducedSynapseAndDendriticSpineDensity_motorDeterioration",
     "text": "reduced synapse and dendritic spine density raises motor deterioration",
     "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .pos (.phenotype p_motorDeterioration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lossOfMeCP2EpigeneticRegulation__eegAbnormality",
+   "agent": "Loss of MeCP2 Epigenetic Regulation",
+   "effect": "raises",
+   "target": "EEG abnormality",
+   "checklist": "symptoms",
+   "item_id": "HP:0002353",
+   "placed_by": "hand (G3.12m): deleting MeCP2 from glutamatergic or GABAergic neurons gives an abnormal, hyperexcitable EEG",
+   "meaning": "In Rett syndrome, loss of MeCP2 epigenetic regulation leads to eeg abnormality (or: Abnormal EEG, Abnormal electroencephalogram, EEG abnormalities, Electroencephalogram abnormal, Electroencephalogram abnormalities). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name eeg abnormality itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21068835",
+     "42938424",
+     "37200906"
+    ]
+   },
+   "seed_pmids": [
+    "21068835",
+    "42938424",
+    "37200906",
+    "27328325",
+    "42802491",
+    "42594875",
+    "36556193"
+   ],
+   "lean": {
+    "name": "st_lossOfMeCP2EpigeneticRegulation_eegAbnormality",
+    "text": "loss of mecp2 epigenetic regulation raises eeg abnormality",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_eegAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "corticalExcitationInhibitionImbalance__eegAbnormality",
+   "agent": "Cortical Excitation/Inhibition Imbalance",
+   "effect": "raises",
+   "target": "EEG abnormality",
+   "checklist": "symptoms",
+   "item_id": "HP:0002353",
+   "placed_by": "hand (G3.12m): too little or too much inhibitory transmission gives epileptiform EEG activity",
+   "meaning": "In Rett syndrome, cortical excitation/inhibition imbalance leads to eeg abnormality (or: Abnormal EEG, Abnormal electroencephalogram, EEG abnormalities, Electroencephalogram abnormal, Electroencephalogram abnormalities). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name eeg abnormality itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21068835",
+     "42938424",
+     "37200906"
+    ]
+   },
+   "seed_pmids": [
+    "21068835",
+    "42938424",
+    "37200906",
+    "34069993",
+    "42802491",
+    "31362710"
+   ],
+   "lean": {
+    "name": "st_corticalExcitationInhibitionImbalance_eegAbnormality",
+    "text": "cortical excitation/inhibition imbalance raises eeg abnormality",
+    "claim": ".effect s_corticalExcitationInhibitionImbalance .pos (.phenotype p_eegAbnormality)"
    },
    "need": 1
   },
