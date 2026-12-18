@@ -197,6 +197,7 @@ aqa-3.5.3-5.f	3.5.3-5	.effect @gpp .pos (.phenotype @npp)	NPP rises with GPP
 aqa-3.5.3-5.g	3.5.3-5	.effect @plant_resp_loss .neg (.phenotype @npp)	NPP falls as respiratory losses R rise (NPP = GPP - R)
 aqa-3.5.3-5.h	3.5.3-5	.effect (@respiration.inCtx { taxon := @plants }) .pos (.phenotype @plant_resp_loss)	Plant respiration loses energy to the environment
 aqa-3.5.3-5.i	3.5.3-5	.rel #isa @npp @primary_production	NPP is primary production
+aqa-3.5.3-5.j	3.5.3-5	.equation @npp (.sub (.of @gpp) (.of @plant_resp_loss))	NPP = GPP - R
 aqa-3.5.3-6.a	3.5.3-6	.effect @npp .pos (.process (@growth.inCtx { taxon := @plants }))	NPP is available for plant growth
 aqa-3.5.3-6.b	3.5.3-6	.effect @npp .pos (.process (@reproduction.inCtx { taxon := @plants }))	NPP is available for plant reproduction
 aqa-3.5.3-6.c	3.5.3-6	.quant .most (.rel #eats @herbivores @plants)	Herbivores eat plants
@@ -215,6 +216,7 @@ aqa-3.5.3-7.i	3.5.3-7	.rel #char (@urine.inCtx { taxon := @consumers }) @chem_en
 aqa-3.5.3-7.j	3.5.3-7	.effect (@respiration.inCtx { taxon := @consumers }) .pos (.phenotype @consumer_resp_loss)	A consumer's respiration loses energy
 aqa-3.5.3-7.k	3.5.3-7	.rel #isa @metazoa @consumers	Animals are consumers
 aqa-3.5.3-7.l	3.5.3-7	.rel #isa @consumer_net_production @secondary_production	A consumer's net production is secondary production
+aqa-3.5.3-7.m	3.5.3-7	.equation @consumer_net_production (.sub (.of @food_energy_intake) (.add (.of @faeces_urine_loss) (.of @consumer_resp_loss)))	N = I - (F + R)
 aqa-3.5.3-8.a	3.5.3-8	.rel #isa @primary_productivity @rate_quality	Primary productivity is a rate
 aqa-3.5.3-8.b	3.5.3-8	.rel #isa @secondary_productivity @rate_quality	Secondary productivity is a rate
 aqa-3.5.3-8.c	3.5.3-8	.rel #char @primary_production @primary_productivity	Primary productivity is the rate of primary production

@@ -74,7 +74,7 @@ def shape : Claim → String
   | .countBetween .. => "countBetween" | .cardinality .. => "cardinality" | .measure .. => "measure"
   | .atLeastMeasure .. => "atLeastMeasure" | .less .. => "less" | .produces .. => "produces"
   | .consumes .. => "consumes" | .yield .. => "yield" | .homeostasis .. => "homeostasis"
-  | .quant _ c => s!"quant {shape c}"
+  | .equation .. => "equation" | .quant _ c => s!"quant {shape c}"
 
 /-- The rules. No wildcard: a rule that fires a learned rule (the prototype's `apply2`) or inverts a
 relation breaks this. -/

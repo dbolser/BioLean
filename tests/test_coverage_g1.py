@@ -13,7 +13,7 @@ from scripts.coverage import facts, g1, judge, readback, select_claims
 def test_every_textbook_statement_reads_back() -> None:
     st = readback.statements()
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
-    assert len(written) == 4927  # G1.13t, u: 12 claims for the facts 4 rows lost in G1.13s. 4915 after G1.13p: a somatic motor neurone's impulses start in the CNS. 4914 after G1.13o: somatic motor neurone is a motor neurone. 26 for 3.1's pinned rows (G1.4c); 1348 after the PR 113 review dropped 2 bipolar-neurone counts (connections are not parts); 1350 for the pinned facts of 3.6 and 3.8's heading rows (G1.13f, h: 974 in 3.6, 376 in 3.8); 3539 before. 840 for the pinned facts of 3.4, 3.5 and 3.7's heading rows and the last 4 rows of 3.2 (G1.13k); 2699 before. 924 for the pinned facts of 3.2 and 3.3's heading rows (G1.13j: 414 in 3.2, 510 in 3.3); 1775 before. Claims written per specification row: 399 for 3.1 (G1.4, G1.4b), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
+    assert len(written) == 4929  # G1.9i: 2 equations (NPP = GPP - R, N = I - (F + R)). 4927 after G1.13t, u: 12 claims for the facts 4 rows lost in G1.13s. 4915 after G1.13p: a somatic motor neurone's impulses start in the CNS. 4914 after G1.13o: somatic motor neurone is a motor neurone. 26 for 3.1's pinned rows (G1.4c); 1348 after the PR 113 review dropped 2 bipolar-neurone counts (connections are not parts); 1350 for the pinned facts of 3.6 and 3.8's heading rows (G1.13f, h: 974 in 3.6, 376 in 3.8); 3539 before. 840 for the pinned facts of 3.4, 3.5 and 3.7's heading rows and the last 4 rows of 3.2 (G1.13k); 2699 before. 924 for the pinned facts of 3.2 and 3.3's heading rows (G1.13j: 414 in 3.2, 510 in 3.3); 1775 before. Claims written per specification row: 399 for 3.1 (G1.4, G1.4b), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
     # 252 for 3.5 (G1.9d), 120 for 3.6 (G1.9e), 116 for 3.7 (G1.9f), 240 for 3.8 (G1.9g; 37 for PCR, G1.9m);
     # 60 for the 9 margin rows (G1.12j: 11 in 3.1, 20 in 3.2, 6 in 3.3, 4 in 3.4, 19 in 3.6);
     # 88 for 7 more heading rows (G1.12k: 20 in 3.2, 25 in 3.4, 43 in 3.6); 52 for the T and B cell rows (G1.12l)
@@ -44,6 +44,12 @@ def test_readback_uses_the_lean_term_not_the_textbook_sentence() -> None:
          "every cell (in Homo sapiens) has exactly 46 water"),
         (".measure e_CL_0000000 e_CL_0000000 (1/10) 5 \"µm\"", "the cell of every cell is between 0.1 and 5 µm"),
         (".quant .some (.rel Rel.isA e_CL_0000000 e_CL_0000000)", "in some cases: cell is a cell"),
+        # G1.9i: a quantity as a difference; the right-hand side of a difference is bracketed when compound.
+        (".equation e_CL_0000000 (.sub (.of e_CL_0000000) (.of e_CHEBI_15377))", "cell equals cell minus water"),
+        (".equation e_CL_0000000 (.sub (.of e_CL_0000000) (.add (.of e_CHEBI_15377) (.of e_CL_0000000)))",
+         "cell equals cell minus (water plus cell)"),
+        (".equation e_CL_0000000 (.add (.sub (.of e_CL_0000000) (.of e_CHEBI_15377)) (.of e_CL_0000000))",
+         "cell equals cell minus water plus cell"),
     ],
 )  # fmt: skip
 def test_render_forms(src: str, expected: str) -> None:
@@ -53,6 +59,8 @@ def test_render_forms(src: str, expected: str) -> None:
 def test_unknown_claim_form_raises() -> None:
     with pytest.raises(ValueError):
         readback.render_claim(readback.parse(".gradient e_CL_0000000"))
+    with pytest.raises(ValueError):  # a formula has no product yet (G1.9i-a)
+        readback.render_claim(readback.parse(".equation e_CL_0000000 (.mul (.of e_CL_0000000) (.of e_CL_0000000))"))
 
 
 def test_only_default_build_roots_count_as_compiled() -> None:
