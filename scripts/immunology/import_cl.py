@@ -390,11 +390,20 @@ QUOTE_REL = {'is_a': 'Rel.isA', 'RO:0002104': '⟨.ro, 2104, false⟩', 'RO:0015
 QUOTE_SPECIES = {'human': False, 'not stated': False, 'mouse': True}  # species -> stated in a mouse context
 
 
+CANDIDATE_RELS = ('RO:0002215', 'RO:0000056')  # G2.19g: a candidate is capable_of, or participates_in, its process
+
+
 def candidate_functions():
-    """{(cell, GO process)} pinned by hand as candidate functions of cells with none (task G2.17h)."""
-    if not CANDIDATES.exists(): return set()
+    """{(cell, GO process): relation} pinned by hand as candidate functions of cells with none (task G2.17h): the
+    cell `capable_of` the process, or since G2.19g `participates_in` it (the process acts on the cell)."""
+    if not CANDIDATES.exists(): return {}
+    out = {}
     with open(CANDIDATES, newline='', encoding='utf-8') as f:
-        return {(r['cell'], r['go_id']) for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')}
+        for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'):
+            if r['rel'] not in CANDIDATE_RELS: sys.exit(f'{CANDIDATES.name}: {r["cell"]} {r["go_id"]}: rel {r["rel"]!r}')
+            if out.setdefault((r['cell'], r['go_id']), r['rel']) != r['rel']:
+                sys.exit(f'{CANDIDATES.name}: {r["cell"]} {r["go_id"]} pinned with two relations')
+    return out
 
 
 MARKER_REL = 'RO:0002292'  # G2.18a: a candidate marker is stated as `cell expresses marker`, surface or not
@@ -493,8 +502,8 @@ def quote_rows():
 def cell_quotes(cells, facts, cand_markers=()):
     """({cell: {(group, rel, object, mouse): [(pmid, quote, species)]}}, rows left out by species) from QUOTES
     (task G2.16b). Each row must restate one of the cell's own CL axioms, or be a candidate function (G2.17h:
-    `capable_of` a GO process pinned in CANDIDATES) or a candidate marker (G2.18a: `expresses` a marker of
-    `cand_markers`, from `candidate_markers`)."""
+    a GO process pinned in CANDIDATES, by the relation pinned there: capable_of, or participates_in since G2.19g) or a
+    candidate marker (G2.18a: `expresses` a marker of `cand_markers`, from `candidate_markers`)."""
     if not QUOTES.exists(): return {}, collections.Counter()
     cand = candidate_functions()
     out, left = collections.defaultdict(lambda: collections.defaultdict(list)), collections.Counter()
@@ -502,7 +511,7 @@ def cell_quotes(cells, facts, cand_markers=()):
         c = r['cell']
         if c not in cells: sys.exit(f'{QUOTES.name}: {c} is not a G2 cell')
         group = {'is_a': 'lineage', 'marker': 'markers', 'function': 'functions'}[r['statement']]
-        candidate = (group == 'functions' and r['rel'] == 'RO:0002215' and (c, r['object']) in cand
+        candidate = (group == 'functions' and cand.get((c, r['object'])) == r['rel']
                      or group == 'markers' and r['rel'] == MARKER_REL and (c, r['object']) in cand_markers)
         if not candidate and not any(x[0] == r['rel'] and x[1] == r['object'] and not x[4] for x in facts[c][group]):
             sys.exit(f'{QUOTES.name}: {c} {r["rel"]} {r["object"]} is neither a CL axiom of the cell nor a candidate')

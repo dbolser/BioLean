@@ -1,419 +1,445 @@
-# G2.17h: candidate functions for cells whose CL definition, GO, GO-CAM and MGI give none (G2.17, G2.17g); each row is one allowed object of the cell's `function` statement in cell_quotes.py (`candidates`), searched in Europe PMC and checked like G2.16b's. source: where the candidate comes from (no row is a parent's or child's function, D9). Monocytoid B cell has none: reviews call it a likely memory B cell (PMID 37080839) and state no function. The 5 thymocyte stages wait on G2.17f.
-cell	label	go_id	go_label	source	seed_pmids
-CL:0009112	centroblast	GO:0016446	somatic hypermutation of immunoglobulin genes	review text: dark-zone centroblasts carry out somatic hypermutation (TODO.md G2.17h)
-CL:0009112	centroblast	GO:0042100	B cell proliferation	review text: centroblasts are the proliferating germinal centre B cells of the dark zone
-CL:0009111	centrocyte	GO:0002339	B cell selection	review text: light-zone centrocytes are selected for antigen affinity (TODO.md G2.17h)
-CL:0009111	centrocyte	GO:0019886	antigen processing and presentation of exogenous peptide antigen via MHC class II	review text: centrocytes present antigen taken from follicular dendritic cells to T follicular helper cells
-CL:0009113	T follicular regulatory cell	GO:0002635	negative regulation of germinal center formation	review text: T follicular regulatory cells suppress the germinal centre response (TODO.md G2.17h)
-CL:0009113	T follicular regulatory cell	GO:0002921	negative regulation of humoral immune response	review text: T follicular regulatory cells restrain the germinal centre and antibody response
-CL:0009113	T follicular regulatory cell	GO:0002638	negative regulation of immunoglobulin production	review text: T follicular regulatory cells limit antibody production by germinal centre B cells
-CL:0000882	thymic medullary macrophage	GO:0043277	apoptotic cell clearance	review text: thymic macrophages clear apoptotic thymocytes (TODO.md G2.17h)
-CL:0000882	thymic medullary macrophage	GO:0043652	engulfment of apoptotic cell	review text: thymic macrophages phagocytose apoptotic thymocytes
-CL:0000883	thymic cortical macrophage	GO:0043277	apoptotic cell clearance	review text: thymic macrophages clear apoptotic thymocytes (TODO.md G2.17h)
-CL:0000883	thymic cortical macrophage	GO:0043652	engulfment of apoptotic cell	review text: thymic macrophages phagocytose apoptotic thymocytes
-CL:0000914	immature NK T cell	GO:0032633	interleukin-4 production	review text: immature NKT cells are functional and differ from mature ones in their cytokines (PMID 17454262); stage 1 and 2 NKT cells secrete IL-4 (PMID 22941735)	22941735|17454262
-CL:0000787	memory B cell	GO:0002377	immunoglobulin production	G2.17e sample: memory B cells rapidly produce high-affinity antibodies upon antigen re-encounter	
-CL:0000787	memory B cell	GO:0006959	humoral immune response	G2.17e sample: memory B cells mediate secondary humoral immune responses	
-CL:0000821	B-1b B cell	GO:0002377	immunoglobulin production	G2.17e sample: B-1b B cells produce T-independent IgM antibodies against pathogens	
-CL:0000821	B-1b B cell	GO:0006959	humoral immune response	G2.17e sample: B-1b B cells mediate T-independent humoral immunity	
-CL:0000873	splenic metallophillic macrophage	GO:0006909	phagocytosis	G2.17e sample: splenic metallophilic macrophages capture and phagocytose blood-borne antigens at the marginal sinus	
-CL:0000873	splenic metallophillic macrophage	GO:0032606	type I interferon production	G2.17e sample: splenic metallophilic macrophages produce type I interferons during viral infection	
-CL:0000881	perivascular macrophage	GO:0006909	phagocytosis	G2.17e sample: brain perivascular macrophages phagocytose macromolecules and debris at the blood-brain barrier	
-CL:0000881	perivascular macrophage	GO:0019882	antigen processing and presentation	G2.17e sample: brain perivascular macrophages present antigen to T cells in the perivascular space	
-CL:0000904	central memory CD4-positive, alpha-beta T cell	GO:0032623	interleukin-2 production	G2.17e sample: central memory CD4+ T cells produce IL-2 upon restimulation	
-CL:0000904	central memory CD4-positive, alpha-beta T cell	GO:0042098	T cell proliferation	G2.17e sample: central memory CD4+ T cells undergo rapid proliferation upon antigen re-encounter	
-CL:0000905	effector memory CD4-positive, alpha-beta T cell	GO:0032609	type II interferon production	G2.17e sample: effector memory CD4+ T cells rapidly secrete IFN-gamma upon restimulation	
-CL:0000905	effector memory CD4-positive, alpha-beta T cell	GO:0001816	cytokine production	G2.17e sample: effector memory CD4+ T cells rapidly produce effector cytokines in peripheral tissues	
-CL:0000907	central memory CD8-positive, alpha-beta T cell	GO:0032623	interleukin-2 production	G2.17e sample: central memory CD8+ T cells produce IL-2 upon antigen restimulation	
-CL:0000907	central memory CD8-positive, alpha-beta T cell	GO:0042098	T cell proliferation	G2.17e sample: central memory CD8+ T cells exhibit strong proliferative capacity upon restimulation	
-CL:0000913	effector memory CD8-positive, alpha-beta T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e sample: effector memory CD8+ T cells exert rapid cytotoxic activity against target cells	
-CL:0000913	effector memory CD8-positive, alpha-beta T cell	GO:0032609	type II interferon production	G2.17e sample: effector memory CD8+ T cells rapidly secrete IFN-gamma	
-CL:0000920	CD8-positive, CD28-negative, alpha-beta regulatory T cell	GO:0042130	negative regulation of T cell proliferation	G2.17e sample: CD8+ CD28- regulatory T cells suppress T cell proliferation	
-CL:0000920	CD8-positive, CD28-negative, alpha-beta regulatory T cell	GO:0050777	negative regulation of immune response	G2.17e sample: CD8+ CD28- regulatory T cells suppress immune responses	
-CL:0000971	IgM memory B cell	GO:0002377	immunoglobulin production	G2.17e sample: IgM memory B cells produce IgM antibodies against encapsulated bacteria	
-CL:0000971	IgM memory B cell	GO:0006959	humoral immune response	G2.17e sample: IgM memory B cells mediate humoral immunity against polysaccharides	
-CL:0000990	conventional dendritic cell	GO:0019882	antigen processing and presentation	G2.17e sample: conventional dendritic cells process and present antigen to T cells	
-CL:0000990	conventional dendritic cell	GO:0042110	T cell activation	G2.17e sample: conventional dendritic cells prime and activate naive T cells	
-CL:0001006	dermal dendritic cell	GO:0019882	antigen processing and presentation	G2.17e sample: dermal dendritic cells capture and present skin antigens	
-CL:0001006	dermal dendritic cell	GO:0042110	T cell activation	G2.17e sample: dermal dendritic cells migrate to lymph nodes to activate T cells	
-CL:0001044	effector CD4-positive, alpha-beta T cell	GO:0001816	cytokine production	G2.17e sample: effector CD4+ T cells secrete cytokines to direct immune responses	
-CL:0001044	effector CD4-positive, alpha-beta T cell	GO:0032609	type II interferon production	G2.17e sample: effector CD4+ T cells produce IFN-gamma	
-CL:0001050	effector CD8-positive, alpha-beta T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e sample: effector CD8+ T cells kill virus-infected and tumor target cells	
-CL:0001050	effector CD8-positive, alpha-beta T cell	GO:0032609	type II interferon production	G2.17e sample: effector CD8+ T cells secrete IFN-gamma	
-CL:0001058	plasmacytoid dendritic cell, human	GO:0032606	type I interferon production	G2.17e sample: human plasmacytoid dendritic cells produce large amounts of type I interferon	
-CL:0001058	plasmacytoid dendritic cell, human	GO:0032607	interferon-alpha production	G2.17e sample: human plasmacytoid dendritic cells secrete IFN-alpha upon TLR7/9 stimulation	
-CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	GO:0001913	T cell mediated cytotoxicity	G2.17e sample: CD8+ TEMRA cells exhibit potent cytotoxic effector function	
-CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	GO:0032609	type II interferon production	G2.17e sample: CD8+ TEMRA cells secrete IFN-gamma upon activation	
-CL:0001077	ILC1, human	GO:0032609	type II interferon production	G2.17e sample: human ILC1s produce IFN-gamma in response to IL-12	
-CL:0001077	ILC1, human	GO:0032640	tumor necrosis factor production	G2.17e sample: human ILC1s produce TNF-alpha	
-CL:0001078	group 3 innate lymphoid cell, human	GO:0032626	interleukin-22 production	G2.17e sample: human ILC3s produce IL-22 to maintain mucosal barrier integrity	
-CL:0001078	group 3 innate lymphoid cell, human	GO:0032620	interleukin-17 production	G2.17e sample: human ILC3s produce IL-17	
-CL:0001081	group 2 innate lymphoid cell, human	GO:0032634	interleukin-5 production	G2.17e sample: human ILC2s produce IL-5 in type 2 immune responses	
-CL:0001081	group 2 innate lymphoid cell, human	GO:0032616	interleukin-13 production	G2.17e sample: human ILC2s produce IL-13 in response to alarmins	
-CL:0002393	intermediate monocyte	GO:0019882	antigen processing and presentation	G2.17e sample: intermediate monocytes specialize in antigen presentation via MHC class II	
-CL:0002393	intermediate monocyte	GO:0001816	cytokine production	G2.17e sample: intermediate monocytes produce pro-inflammatory cytokines such as TNF-alpha and IL-1beta	
-CL:0000788	naive B cell	GO:0019882	antigen processing and presentation	G2.17e batch 2: naive B cells capture, process and present antigen to helper T cells	
-CL:0000788	naive B cell	GO:0072676	lymphocyte migration	G2.17e batch 2: naive B cells recirculate through secondary lymphoid organs to encounter antigen	
-CL:0000898	naive T cell	GO:0072678	T cell migration	G2.17e batch 2: naive T cells recirculate between blood and secondary lymphoid organs to scan for antigen	
-CL:0000898	naive T cell	GO:0042098	T cell proliferation	G2.17e batch 2: naive T cells undergo clonal proliferation upon antigen recognition	
-CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	GO:0072678	T cell migration	G2.17e batch 2: naive CD8+ T cells recirculate through secondary lymphoid organs to survey for antigen	
-CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	GO:0042098	T cell proliferation	G2.17e batch 2: naive CD8+ T cells undergo clonal proliferation upon antigen recognition	
-CL:0000970	unswitched memory B cell	GO:0002377	immunoglobulin production	G2.17e batch 2: unswitched memory B cells rapidly produce IgM antibodies upon antigen re-encounter	
-CL:0000970	unswitched memory B cell	GO:0006959	humoral immune response	G2.17e batch 2: unswitched memory B cells mediate rapid humoral immune responses	
-CL:0000972	class switched memory B cell	GO:0002377	immunoglobulin production	G2.17e batch 2: class switched memory B cells rapidly produce high-affinity IgG, IgA or IgE antibodies	
-CL:0000972	class switched memory B cell	GO:0006959	humoral immune response	G2.17e batch 2: class switched memory B cells mediate secondary humoral immune responses	
-CL:0001054	CD14-positive monocyte	GO:0006909	phagocytosis	G2.17e batch 2: CD14+ monocytes phagocytose pathogens and cellular debris	20832340
-CL:0001054	CD14-positive monocyte	GO:0001816	cytokine production	G2.17e batch 2: CD14+ monocytes produce pro-inflammatory cytokines in response to microbial stimuli	20832340
-CL:0002057	CD14-positive, CD16-negative classical monocyte	GO:0006909	phagocytosis	G2.17e batch 2: CD14+ CD16- classical monocytes are highly phagocytic	20832340
-CL:0002057	CD14-positive, CD16-negative classical monocyte	GO:0001816	cytokine production	G2.17e batch 2: CD14+ CD16- classical monocytes produce inflammatory cytokines	20832340
-CL:0000868	lymph node macrophage	GO:0006909	phagocytosis	G2.17e batch 2: lymph node macrophages capture and phagocytose lymph-borne pathogens and particles	
-CL:0000868	lymph node macrophage	GO:0019882	antigen processing and presentation	G2.17e batch 2: lymph node macrophages capture and present lymph-borne antigens to lymphocytes	
-CL:0000876	splenic white pulp macrophage	GO:0006909	phagocytosis	G2.17e batch 2: splenic white pulp macrophages phagocytose apoptotic cells and debris in the white pulp	
-CL:0000876	splenic white pulp macrophage	GO:0043277	apoptotic cell clearance	G2.17e batch 2: splenic white pulp macrophages clear apoptotic B cells in germinal centers	
-CL:0020030	CD4-positive exhausted alpha-beta T cell	GO:0032613	interleukin-10 production	G2.17e batch 2: exhausted CD4+ T cells produce IL-10 during chronic infection	
-CL:0020030	CD4-positive exhausted alpha-beta T cell	GO:0032625	interleukin-21 production	G2.17e batch 2: exhausted CD4+ T cells produce IL-21 during chronic viral infection	
-CL:0020031	CD8-positive exhausted alpha-beta T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 2: exhausted CD8+ T cells retain partial cytotoxic function against chronic infection or tumors	
-CL:0020031	CD8-positive exhausted alpha-beta T cell	GO:0032602	chemokine production	G2.17e batch 2: exhausted CD8+ T cells produce chemokines such as CCL3, CCL4 and CCL5	
-CL:4033040	lung resident memory CD8-positive, CD103-positive, alpha-beta T cell	GO:0032609	type II interferon production	G2.17e batch 2: lung CD8+ CD103+ TRM cells rapidly produce IFN-gamma upon respiratory reinfection	
-CL:4033040	lung resident memory CD8-positive, CD103-positive, alpha-beta T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 2: lung CD8+ CD103+ TRM cells exert rapid local cytotoxic activity against infected cells	
-CL:0001079	NKp44-positive group 3 innate lymphoid cell, human	GO:0032626	interleukin-22 production	G2.17e batch 2: human NKp44+ ILC3s are major producers of IL-22 in mucosal tissues	
-CL:0001079	NKp44-positive group 3 innate lymphoid cell, human	GO:0001816	cytokine production	G2.17e batch 2: human NKp44+ ILC3s produce mucosal homeostatic cytokines including IL-22 and GM-CSF	
-CL:0001080	NKp44-negative group 3 innate lymphoid cell, human	GO:0032620	interleukin-17 production	G2.17e batch 2: human NKp44- ILC3s produce IL-17A	
-CL:0001080	NKp44-negative group 3 innate lymphoid cell, human	GO:0032640	tumor necrosis factor production	G2.17e batch 2: human NKp44- ILC3s produce TNF-alpha	
-CL:0001007	interstitial dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 2: interstitial dendritic cells capture, process and present tissue antigens	
-CL:0001007	interstitial dendritic cell	GO:0042110	T cell activation	G2.17e batch 2: interstitial dendritic cells prime and activate T cells	
-CL:0001009	immature dermal dendritic cell	GO:0006897	endocytosis	G2.17e batch 2: immature dermal dendritic cells capture and internalize skin antigens by endocytosis	
-CL:0001009	immature dermal dendritic cell	GO:0006909	phagocytosis	G2.17e batch 2: immature dermal dendritic cells phagocytose pathogens and antigen in the dermis	
-CL:0001010	mature dermal dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 2: mature dermal dendritic cells present captured skin antigens via MHC	
-CL:0001010	mature dermal dendritic cell	GO:0042110	T cell activation	G2.17e batch 2: mature dermal dendritic cells activate naive T cells in skin-draining lymph nodes	
-CL:0001011	immature interstitial dendritic cell	GO:0006897	endocytosis	G2.17e batch 2: immature interstitial dendritic cells capture antigens via endocytosis	
-CL:0001011	immature interstitial dendritic cell	GO:0006909	phagocytosis	G2.17e batch 2: immature interstitial dendritic cells phagocytose antigens in interstitial tissues	
-CL:0001013	mature interstitial dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 2: mature interstitial dendritic cells present processed antigens to T cells	
-CL:0001013	mature interstitial dendritic cell	GO:0042110	T cell activation	G2.17e batch 2: mature interstitial dendritic cells prime and activate T cells	
-CL:4052051	uterine natural killer cell 1, human	GO:0001974	blood vessel remodeling	G2.17e batch 2: human uNK1 cells regulate spiral artery remodeling during early pregnancy	
-CL:4052051	uterine natural killer cell 1, human	GO:0001816	cytokine production	G2.17e batch 2: human uNK1 cells secrete cytokines and growth factors supporting placentation	
-CL:4052055	mature NK T cell, human	GO:0032609	type II interferon production	G2.17e batch 2: human mature NKT cells rapidly secrete IFN-gamma upon activation	
-CL:4052055	mature NK T cell, human	GO:0001816	cytokine production	G2.17e batch 2: human mature NKT cells produce immunoregulatory cytokines such as IFN-gamma and IL-4	
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 2: CD4+ TEMRA cells exhibit cytotoxic effector activity via perforin and granzyme	
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	GO:0032609	type II interferon production	G2.17e batch 2: CD4+ TEMRA cells rapidly secrete IFN-gamma	
-CL:0002396	CD14-low, CD16-positive monocyte	GO:0001816	cytokine production	G2.17e batch 2: CD14low CD16+ non-classical monocytes produce TNF-alpha and IL-1beta in response to viral or TLR stimuli	
-CL:0002396	CD14-low, CD16-positive monocyte	GO:0050900	leukocyte migration	G2.17e batch 2: CD14low CD16+ monocytes patrol the vascular endothelium	
-CL:0002397	CD14-positive, CD16-positive monocyte	GO:0001816	cytokine production	G2.17e batch 2: CD14+ CD16+ monocytes produce pro-inflammatory cytokines such as TNF-alpha	
-CL:0002397	CD14-positive, CD16-positive monocyte	GO:0019882	antigen processing and presentation	G2.17e batch 2: CD14+ CD16+ monocytes express high MHC class II and present antigen	
-CL:0000915	CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell	GO:0050777	negative regulation of immune response	G2.17e batch 2: CD8aa+ alpha-beta IELs have regulatory functions maintaining gut mucosal tolerance	
-CL:0000915	CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 2: CD8aa+ alpha-beta IELs exert cytotoxic activity against infected or stressed epithelial cells
-CL:0001043	activated CD4-positive, alpha-beta T cell, human	GO:0001816	cytokine production	G2.17e batch 3: activated human CD4+ alpha-beta T cells secrete effector cytokines	
-CL:0001043	activated CD4-positive, alpha-beta T cell, human	GO:0042098	T cell proliferation	G2.17e batch 3: activated human CD4+ alpha-beta T cells undergo clonal proliferation	
-CL:0017009	Axl+ dendritic cell, human	GO:0042110	T cell activation	G2.17e batch 3: human Axl+ SIGLEC6+ dendritic cells (AS DCs) potently activate T cells	
-CL:0017009	Axl+ dendritic cell, human	GO:0001816	cytokine production	G2.17e batch 3: human Axl+ dendritic cells produce inflammatory cytokines including IL-12p40 and TNF	
-CL:0000941	thymic conventional dendritic cell	GO:0043383	negative T cell selection	G2.17e batch 3: thymic conventional dendritic cells mediate negative selection of autoreactive thymocytes	
-CL:0000941	thymic conventional dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 3: thymic conventional dendritic cells present self-antigens to developing thymocytes	
-CL:0000942	thymic plasmacytoid dendritic cell	GO:0043383	negative T cell selection	G2.17e batch 3: thymic plasmacytoid dendritic cells transport peripheral antigens to the thymus for negative selection	
-CL:0000942	thymic plasmacytoid dendritic cell	GO:0032606	type I interferon production	G2.17e batch 3: thymic plasmacytoid dendritic cells produce type I interferons	
-CL:0001014	CD1a-positive Langerhans cell	GO:0019882	antigen processing and presentation	G2.17e batch 3: CD1a+ Langerhans cells present lipid and peptide antigens to T cells	
-CL:0001014	CD1a-positive Langerhans cell	GO:0042110	T cell activation	G2.17e batch 3: CD1a+ Langerhans cells prime and activate T cells	
-CL:0001016	immature CD1a-positive Langerhans cell	GO:0006897	endocytosis	G2.17e batch 3: immature CD1a+ Langerhans cells capture skin antigens by endocytosis	
-CL:0001016	immature CD1a-positive Langerhans cell	GO:0006909	phagocytosis	G2.17e batch 3: immature CD1a+ Langerhans cells phagocytose pathogens and debris in the epidermis	
-CL:0001017	mature CD1a-positive Langerhans cell	GO:0019882	antigen processing and presentation	G2.17e batch 3: mature CD1a+ Langerhans cells present processed antigens via MHC class II and CD1a	
-CL:0001017	mature CD1a-positive Langerhans cell	GO:0042110	T cell activation	G2.17e batch 3: mature CD1a+ Langerhans cells activate naive T cells in skin-draining lymph nodes	
-CL:0001202	CD86-positive plasmablast	GO:0002377	immunoglobulin production	G2.17e batch 3: CD86+ plasmablasts secrete antibodies	
-CL:0001202	CD86-positive plasmablast	GO:0042110	T cell activation	G2.17e batch 3: CD86+ plasmablasts costimulate and activate T cells	
-CL:0001203	CD8-positive, alpha-beta memory T cell, CD45RO-positive	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 3: CD8+ CD45RO+ memory T cells exert cytotoxic activity against target cells	
-CL:0001203	CD8-positive, alpha-beta memory T cell, CD45RO-positive	GO:0032609	type II interferon production	G2.17e batch 3: CD8+ CD45RO+ memory T cells secrete IFN-gamma upon restimulation	
-CL:0001204	CD4-positive, alpha-beta memory T cell, CD45RO-positive	GO:0001816	cytokine production	G2.17e batch 3: CD4+ CD45RO+ memory T cells rapidly produce cytokines upon restimulation	
-CL:0001204	CD4-positive, alpha-beta memory T cell, CD45RO-positive	GO:0042098	T cell proliferation	G2.17e batch 3: CD4+ CD45RO+ memory T cells proliferate upon antigen recall	
-CL:0002395	Gr1-high classical monocyte	GO:0006909	phagocytosis	G2.17e batch 3: Gr1-high classical monocytes phagocytose pathogens and debris at inflammatory sites	
-CL:0002395	Gr1-high classical monocyte	GO:0001816	cytokine production	G2.17e batch 3: Gr1-high classical monocytes produce pro-inflammatory cytokines	
-CL:0002058	Gr1-low non-classical monocyte	GO:0050900	leukocyte migration	G2.17e batch 3: Gr1-low non-classical monocytes patrol blood vessel endothelium	
-CL:0002058	Gr1-low non-classical monocyte	GO:0001816	cytokine production	G2.17e batch 3: Gr1-low non-classical monocytes produce cytokines in response to vascular injury or viral signals	
-CL:0001045	naive CCR4-positive regulatory T cell	GO:0042130	negative regulation of T cell proliferation	G2.17e batch 3: naive CCR4+ regulatory T cells suppress T cell proliferation	
-CL:0001045	naive CCR4-positive regulatory T cell	GO:0050777	negative regulation of immune response	G2.17e batch 3: naive CCR4+ regulatory T cells suppress immune responses	
-CL:0001046	memory CCR4-positive regulatory T cell	GO:0042130	negative regulation of T cell proliferation	G2.17e batch 3: memory CCR4+ regulatory T cells suppress effector T cell proliferation	
-CL:0001046	memory CCR4-positive regulatory T cell	GO:0050777	negative regulation of immune response	G2.17e batch 3: memory CCR4+ regulatory T cells mediate immune suppression in tissues	
-CL:0001047	CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell	GO:0042130	negative regulation of T cell proliferation	G2.17e batch 3: CD4+ CD25+ CCR4+ regulatory T cells suppress T cell proliferation	
-CL:0001047	CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell	GO:0050777	negative regulation of immune response	G2.17e batch 3: CD4+ CD25+ CCR4+ regulatory T cells suppress immune responses	
-CL:0001048	activated CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell, human	GO:0042130	negative regulation of T cell proliferation	G2.17e batch 3: activated human CD4+ CD25+ CCR4+ regulatory T cells suppress T cell proliferation	
-CL:0001048	activated CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell, human	GO:0050777	negative regulation of immune response	G2.17e batch 3: activated human CD4+ CD25+ CCR4+ regulatory T cells mediate immune suppression	
-CL:4030058	TCR-positive macrophage	GO:0006909	phagocytosis	G2.17e batch 3: TCR+ macrophages perform phagocytosis	
-CL:4030058	TCR-positive macrophage	GO:0032602	chemokine production	G2.17e batch 3: TCR+ macrophages secrete chemokines such as CCL2 upon TCR engagement	
-CL:4052032	granzyme H-associated CD8 T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 3: granzyme H+ CD8 T cells exhibit cytotoxic effector function	
-CL:4052032	granzyme H-associated CD8 T cell	GO:0001816	cytokine production	G2.17e batch 3: granzyme H+ CD8 T cells produce effector cytokines	
-CL:4033041	CCL3-positive alveolar macrophage	GO:0032602	chemokine production	G2.17e batch 3: CCL3+ alveolar macrophages produce CCL3 and pro-inflammatory chemokines	
-CL:4033041	CCL3-positive alveolar macrophage	GO:0001816	cytokine production	G2.17e batch 3: CCL3+ alveolar macrophages produce pro-inflammatory cytokines in the lung	
-CL:0001053	IgD-negative memory B cell	GO:0002377	immunoglobulin production	G2.17e batch 3: IgD- memory B cells produce class-switched antibodies upon reactivation	
-CL:0001053	IgD-negative memory B cell	GO:0006959	humoral immune response	G2.17e batch 3: IgD- memory B cells mediate secondary humoral immune responses	
-CL:0001055	CD14-positive, CD16-low monocyte	GO:0001816	cytokine production	G2.17e batch 3: human CD14+ CD16low intermediate monocytes produce pro-inflammatory cytokines	
-CL:0001055	CD14-positive, CD16-low monocyte	GO:0019882	antigen processing and presentation	G2.17e batch 3: human CD14+ CD16low intermediate monocytes present antigen via MHC class II	
-CL:0002529	CD1a-positive dermal dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 3: CD1a+ dermal dendritic cells present skin antigens to T cells	
-CL:0002529	CD1a-positive dermal dendritic cell	GO:0042110	T cell activation	G2.17e batch 3: CD1a+ dermal dendritic cells prime and activate T cells	
-CL:0000924	CD4-negative, CD8-negative type I NK T cell	GO:0032609	type II interferon production	G2.17e batch 3: DN type I NKT cells produce IFN-gamma upon activation	
-CL:0000924	CD4-negative, CD8-negative type I NK T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 3: DN type I NKT cells exert cytotoxic activity against target cells	
-CL:0001076	NKp46-positive innate lymphoid cell, human	GO:0032626	interleukin-22 production	G2.17e batch 3: human NKp46+ innate lymphoid cells produce IL-22	
-CL:0001076	NKp46-positive innate lymphoid cell, human	GO:0001816	cytokine production	G2.17e batch 3: human NKp46+ innate lymphoid cells produce mucosal cytokines	
-CL:0002059	CD8-alpha-positive thymic conventional dendritic cell	GO:0043383	negative T cell selection	G2.17e batch 3: CD8alpha+ thymic cDCs mediate negative selection of thymocytes	
-CL:0002059	CD8-alpha-positive thymic conventional dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 3: CD8alpha+ thymic cDCs cross-present antigens in the thymus	
-CL:0002348	CD27-low, CD11b-high natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	G2.17e batch 3: mouse CD27low CD11bhigh NK cells exhibit potent cytotoxic activity	
-CL:0002348	CD27-low, CD11b-high natural killer cell, mouse	GO:0032609	type II interferon production	G2.17e batch 3: mouse CD27low CD11bhigh NK cells produce IFN-gamma upon activation		
-CL:0000560	band form neutrophil	GO:0006909	phagocytosis	G2.17e batch 4: band form neutrophils perform phagocytosis of bacteria and debris	
-CL:0000560	band form neutrophil	GO:0006935	chemotaxis	G2.17e batch 4: band form neutrophils migrate by chemotaxis toward sites of infection	
-CL:0000935	CD4-negative, CD8-negative, alpha-beta intraepithelial T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 4: DN alpha-beta IELs exhibit cytotoxic activity in the intestinal epithelium	
-CL:0000935	CD4-negative, CD8-negative, alpha-beta intraepithelial T cell	GO:0001816	cytokine production	G2.17e batch 4: DN alpha-beta IELs produce cytokines in the gut mucosa	
-CL:0000937	pre-natural killer cell	GO:0001816	cytokine production	G2.17e batch 4: pre-NK cells produce cytokines during NK lineage development	
-CL:0000937	pre-natural killer cell	GO:0008283	cell population proliferation	G2.17e batch 4: pre-NK cells proliferate in response to IL-15	
-CL:0000989	CD11c-low plasmacytoid dendritic cell	GO:0032606	type I interferon production	G2.17e batch 4: CD11c-low plasmacytoid dendritic cells produce type I interferons upon viral sensing	
-CL:0000989	CD11c-low plasmacytoid dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 4: CD11c-low plasmacytoid dendritic cells process and present antigen to T cells	
-CL:0000992	immature CD11c-low plasmacytoid dendritic cell	GO:0032606	type I interferon production	G2.17e batch 4: immature CD11c-low plasmacytoid dendritic cells secrete type I interferon	
-CL:0000992	immature CD11c-low plasmacytoid dendritic cell	GO:0006897	endocytosis	G2.17e batch 4: immature CD11c-low plasmacytoid dendritic cells internalize antigen via endocytosis	
-CL:0000993	mature CD11c-low plasmacytoid dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 4: mature CD11c-low plasmacytoid dendritic cells present antigen on MHC class II	
-CL:0000993	mature CD11c-low plasmacytoid dendritic cell	GO:0042110	T cell activation	G2.17e batch 4: mature CD11c-low plasmacytoid dendritic cells activate T cells	
-CL:0000996	mature CD11c-negative plasmacytoid dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 4: mature CD11c-negative plasmacytoid dendritic cells present antigen to T cells	
-CL:0000996	mature CD11c-negative plasmacytoid dendritic cell	GO:0042110	T cell activation	G2.17e batch 4: mature CD11c-negative plasmacytoid dendritic cells prime and activate T cells	
-CL:0001003	mature CD8-alpha-negative CD11b-positive dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 4: mature CD8alpha- CD11b+ dendritic cells present antigen via MHC class II	
-CL:0001003	mature CD8-alpha-negative CD11b-positive dendritic cell	GO:0042110	T cell activation	G2.17e batch 4: mature CD8alpha- CD11b+ dendritic cells activate CD4+ T cells	
-CL:0001005	mature CD8-alpha-positive CD11b-negative dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 4: mature CD8alpha+ CD11b- dendritic cells cross-present antigen on MHC class I	
-CL:0001005	mature CD8-alpha-positive CD11b-negative dendritic cell	GO:0042110	T cell activation	G2.17e batch 4: mature CD8alpha+ CD11b- dendritic cells activate CD8+ T cells	
-CL:0001022	CD115-positive monocyte	GO:0006909	phagocytosis	G2.17e batch 4: CD115+ monocytes perform phagocytosis of pathogens and cellular debris	
-CL:0001022	CD115-positive monocyte	GO:0001816	cytokine production	G2.17e batch 4: CD115+ monocytes produce pro-inflammatory cytokines	
-CL:0001072	CD34-negative, CD117-positive innate lymphoid cell, human	GO:0001816	cytokine production	G2.17e batch 4: human CD34- CD117+ innate lymphoid cells produce cytokines	
-CL:0001072	CD34-negative, CD117-positive innate lymphoid cell, human	GO:0032626	interleukin-22 production	G2.17e batch 4: human CD34- CD117+ innate lymphoid cells produce IL-22	
-CL:0001073	CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human	GO:0032626	interleukin-22 production	G2.17e batch 4: human CD34- CD56+ CD117+ innate lymphoid cells produce IL-22	
-CL:0001073	CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human	GO:0001816	cytokine production	G2.17e batch 4: human CD34- CD56+ CD117+ innate lymphoid cells produce effector cytokines	
-CL:0001075	KLRG1-positive innate lymphoid cell, human	GO:0032634	interleukin-5 production	G2.17e batch 4: human KLRG1+ ILCs produce IL-5	
-CL:0001075	KLRG1-positive innate lymphoid cell, human	GO:0032616	interleukin-13 production	G2.17e batch 4: human KLRG1+ ILCs produce IL-13	
-CL:0002037	CD2-positive, CD5-positive, CD44-positive alpha-beta intraepithelial T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 4: memory CD2+ CD5+ CD44+ alpha-beta IELs exhibit cytotoxic activity	
-CL:0002037	CD2-positive, CD5-positive, CD44-positive alpha-beta intraepithelial T cell	GO:0001816	cytokine production	G2.17e batch 4: memory CD2+ CD5+ CD44+ alpha-beta IELs produce cytokines	
-CL:0002039	immature NK T cell stage I, mouse	GO:0032633	interleukin-4 production	G2.17e batch 4: mouse stage 1 immature iNKT cells produce IL-4	
-CL:0002039	immature NK T cell stage I, mouse	GO:0042098	T cell proliferation	G2.17e batch 4: mouse stage 1 immature iNKT cells undergo rapid intrathymic proliferation	
-CL:0002040	immature NK T cell stage II, mouse	GO:0032633	interleukin-4 production	G2.17e batch 4: mouse stage 2 immature iNKT cells produce IL-4	
-CL:0002040	immature NK T cell stage II, mouse	GO:0042098	T cell proliferation	G2.17e batch 4: mouse stage 2 immature iNKT cells proliferate during thymic maturation	
-CL:0002041	immature NK T cell stage III, mouse	GO:0032633	interleukin-4 production	G2.17e batch 4: mouse stage 3 immature iNKT cells produce IL-4	
-CL:0002041	immature NK T cell stage III, mouse	GO:0032609	type II interferon production	G2.17e batch 4: mouse stage 3 immature iNKT cells produce IFN-gamma	
-CL:0002103	IgG-positive double negative memory B cell	GO:0002377	immunoglobulin production	G2.17e batch 4: IgG+ double negative memory B cells secrete IgG antibodies	
-CL:0002103	IgG-positive double negative memory B cell	GO:0001816	cytokine production	G2.17e batch 4: IgG+ double negative memory B cells produce pro-inflammatory cytokines	
-CL:0002338	CD56-positive, CD161-positive immature natural killer cell, human	GO:0032609	type II interferon production	G2.17e batch 4: human CD56+ CD161+ immature NK cells produce IFN-gamma	
-CL:0002338	CD56-positive, CD161-positive immature natural killer cell, human	GO:0042267	natural killer cell mediated cytotoxicity	G2.17e batch 4: human CD56+ CD161+ immature NK cells acquire cytotoxic activity	
-CL:0002349	CD27-high, CD11b-low natural killer cell, mouse	GO:0001816	cytokine production	G2.17e batch 4: mouse CD27high CD11blow NK cells produce high levels of cytokines	
-CL:0002349	CD27-high, CD11b-low natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	G2.17e batch 4: mouse CD27high CD11blow NK cells exhibit NK cell mediated cytotoxicity	
-CL:0002398	Gr1-positive, CD43-positive monocyte	GO:0001816	cytokine production	G2.17e batch 4: Gr1+ CD43+ intermediate monocytes produce inflammatory cytokines	
-CL:0002398	Gr1-positive, CD43-positive monocyte	GO:0006909	phagocytosis	G2.17e batch 4: Gr1+ CD43+ intermediate monocytes perform phagocytosis	
-CL:0002405	gamma-delta thymocyte	GO:0032620	interleukin-17 production	G2.17e batch 4: gamma-delta thymocytes produce IL-17 in the thymus	
-CL:0002405	gamma-delta thymocyte	GO:0032609	type II interferon production	G2.17e batch 4: gamma-delta thymocytes produce IFN-gamma in the thymus	
-CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	GO:0043383	negative T cell selection	G2.17e batch 4: CD8alpha- thymic conventional dendritic cells mediate negative selection of thymocytes	
-CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 4: CD8alpha- thymic conventional dendritic cells present peripheral antigens in the thymus	
-CL:4047060	BAG3-positive monocyte	GO:0001816	cytokine production	G2.17e batch 4: BAG3+ monocytes produce cytokines	
-CL:4047060	BAG3-positive monocyte	GO:0043066	negative regulation of apoptotic process	G2.17e batch 4: BAG3+ monocytes negatively regulate apoptosis via BAG3 co-chaperone activity	
-CL:4052108	IgD-negative class switched memory B cell	GO:0002377	immunoglobulin production	G2.17e batch 4: IgD- class-switched memory B cells produce class-switched antibodies	
-CL:4052108	IgD-negative class switched memory B cell	GO:0006959	humoral immune response	G2.17e batch 4: IgD- class-switched memory B cells mediate secondary humoral immune responses	
-CL:0000580	neutrophilic myelocyte	GO:0008283	cell population proliferation	G2.17e batch 5: neutrophilic myelocytes are the last dividing stage of the granulocytic series	
-CL:0000580	neutrophilic myelocyte	GO:0033363	secretory granule organization	G2.17e batch 5: neutrophilic myelocytes form the specific (secondary) granules	
-CL:0000612	eosinophilic myelocyte	GO:0008283	cell population proliferation	G2.17e batch 5: eosinophilic myelocytes still divide	
-CL:0000612	eosinophilic myelocyte	GO:0033363	secretory granule organization	G2.17e batch 5: eosinophilic myelocytes form the eosinophil-specific granules	
-CL:0000614	basophilic myelocyte	GO:0008283	cell population proliferation	G2.17e batch 5: basophilic myelocytes still divide	
-CL:0000614	basophilic myelocyte	GO:0033363	secretory granule organization	G2.17e batch 5: basophilic myelocytes form the basophil-specific granules	
-CL:0000816	immature B cell	GO:0002452	B cell receptor editing	G2.17e batch 5: autoreactive immature B cells in the bone marrow edit their light chains	
-CL:0000816	immature B cell	GO:0002516	B cell deletion	G2.17e batch 5: autoreactive immature B cells are deleted (central tolerance)	
-CL:0000958	T1 B cell	GO:0002516	B cell deletion	G2.17e batch 5: T1 B cells die on BCR engagement (negative selection of transitional cells)	
-CL:0000958	T1 B cell	GO:0002339	B cell selection	G2.17e batch 5: T1 B cells pass a selection checkpoint in the spleen	
-CL:0000959	T2 B cell	GO:0042100	B cell proliferation	G2.17e batch 5: T2 B cells proliferate and survive on BCR engagement, unlike T1	
-CL:0000959	T2 B cell	GO:0032613	interleukin-10 production	G2.17e batch 5: T2 (T2-MZP) B cells produce IL-10 as regulatory B cells	
-CL:0000962	Bm2 B cell	GO:0042113	B cell activation	G2.17e batch 5: Bm2 cells are naive B cells activated in extrafollicular areas (CL definition text)	
-CL:0000962	Bm2 B cell	GO:0042100	B cell proliferation	G2.17e batch 5: activated Bm2 cells proliferate before entering the germinal centre	
-CL:0000963	Bm3-delta B cell	GO:0016446	somatic hypermutation of immunoglobulin genes	G2.17e batch 5: IgD-positive tonsil centroblasts (Bm3-delta) carry heavily mutated V genes	
-CL:0000963	Bm3-delta B cell	GO:0042100	B cell proliferation	G2.17e batch 5: Bm3-delta cells are proliferating germinal centre B cells	
-CL:0001051	CD4-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell	GO:0032633	interleukin-4 production	G2.17e batch 5: CXCR3-CCR6- CD4 T cells are enriched for Th2 cells that produce IL-4	
-CL:0001051	CD4-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell	GO:0032634	interleukin-5 production	G2.17e batch 5: CXCR3-CCR6- CD4 T cells are enriched for Th2 cells that produce IL-5	
-CL:0001052	CD8-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell	GO:0032633	interleukin-4 production	G2.17e batch 5: CXCR3-CCR6- CD8 T cells are enriched for Tc2 cells that produce IL-4	
-CL:0001052	CD8-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell	GO:0032616	interleukin-13 production	G2.17e batch 5: CXCR3-CCR6- CD8 T cells are enriched for Tc2 cells that produce IL-13	
-CL:0002047	fraction B precursor B cell	GO:0033152	immunoglobulin V(D)J recombination	G2.17e batch 5: Hardy fraction B pro-B cells rearrange immunoglobulin heavy chain D to J	
-CL:0002048	late pro-B cell	GO:0033152	immunoglobulin V(D)J recombination	G2.17e batch 5: late pro-B cells rearrange immunoglobulin heavy chain V to DJ	
-CL:0002049	fraction C precursor B cell	GO:0033152	immunoglobulin V(D)J recombination	G2.17e batch 5: Hardy fraction C pro-B cells rearrange immunoglobulin heavy chain V to DJ	
-CL:0002050	fraction C' precursor B cell	GO:0042100	B cell proliferation	G2.17e batch 5: Hardy fraction C' large pre-B cells proliferate on pre-BCR signals	
-CL:0002050	fraction C' precursor B cell	GO:0002331	pre-B cell allelic exclusion	G2.17e batch 5: the pre-BCR of fraction C' cells stops further heavy chain rearrangement	
-CL:0002052	fraction D precursor B cell	GO:0033152	immunoglobulin V(D)J recombination	G2.17e batch 5: Hardy fraction D small pre-B cells rearrange immunoglobulin light chains	
-CL:0002054	fraction E immature B cell	GO:0002452	B cell receptor editing	G2.17e batch 5: Hardy fraction E immature B cells undergo receptor editing	
-CL:0002054	fraction E immature B cell	GO:0002516	B cell deletion	G2.17e batch 5: autoreactive fraction E cells are deleted	
-CL:0002400	fraction B/C precursor B cell	GO:0033152	immunoglobulin V(D)J recombination	G2.17e batch 5: Hardy fraction B/C pro-B cells rearrange immunoglobulin heavy chain genes	
-CL:0000952	preBCR-positive large pre-B-II cell	GO:0042100	B cell proliferation	G2.17e batch 5: pre-BCR-positive large pre-B-II cells expand clonally on pre-BCR signals	
-CL:0000952	preBCR-positive large pre-B-II cell	GO:0002331	pre-B cell allelic exclusion	G2.17e batch 5: pre-BCR signals in large pre-B-II cells enforce heavy chain allelic exclusion	
-CL:0000955	pre-B-II cell	GO:0033152	immunoglobulin V(D)J recombination	G2.17e batch 5: small pre-B-II cells rearrange immunoglobulin light chain genes	
-CL:0000955	pre-B-II cell	GO:0042100	B cell proliferation	G2.17e batch 5: large pre-B-II cells proliferate	
-CL:0002423	DN2a thymocyte	GO:0042098	T cell proliferation	G2.17e batch 5: Kit-high DN2a thymocytes expand before T-lineage commitment	
-CL:0002423	DN2a thymocyte	GO:0033153	T cell receptor V(D)J recombination	G2.17e batch 5: DN2 thymocytes begin TCR gamma, delta and beta rearrangement	
-CL:0002424	DN2b thymocyte	GO:0033153	T cell receptor V(D)J recombination	G2.17e batch 5: committed DN2b thymocytes rearrange TCR gamma, delta and beta genes	
-CL:0002424	DN2b thymocyte	GO:0042098	T cell proliferation	G2.17e batch 5: DN2b thymocytes proliferate	
-CL:0002345	CD27-low, CD11b-low immature natural killer cell, mouse	GO:0001787	natural killer cell proliferation	G2.17e batch 5: CD27-CD11b- NK cells are the most immature, proliferating mouse NK subset	
-CL:0002345	CD27-low, CD11b-low immature natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	G2.17e batch 5: CD27-CD11b- NK cells' cytotoxic capacity (searched; may be low)	
-CL:0002346	Dx5-negative, NK1.1-positive immature natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	G2.17e batch 5: DX5- NK1.1+ liver NK cells kill through TRAIL	
-CL:0002346	Dx5-negative, NK1.1-positive immature natural killer cell, mouse	GO:0032609	type II interferon production	G2.17e batch 5: DX5- NK1.1+ NK cells produce IFN-gamma	
-CL:0002126	CD25-positive, CD27-positive immature gamma-delta T cell	GO:0032609	type II interferon production	G2.17e batch 5: CD27-positive gamma-delta thymocytes are programmed to produce IFN-gamma	
-CL:0002126	CD25-positive, CD27-positive immature gamma-delta T cell	GO:0046629	gamma-delta T cell activation	G2.17e batch 5: CD25-positive gamma-delta thymocytes respond to TCR signals	
-CL:0002117	IgG-negative class switched memory B cell	GO:0002377	immunoglobulin production	G2.17e batch 5: IgG-negative (IgA or IgE) switched memory B cells produce class-switched antibody	
-CL:0002117	IgG-negative class switched memory B cell	GO:0006959	humoral immune response	G2.17e batch 5: IgG-negative switched memory B cells take part in secondary humoral responses	
-CL:0000582	neutrophilic metamyelocyte	GO:0006909	phagocytosis	G2.17e batch 7: metamyelocytes and other immature neutrophils phagocytose bacteria	
-CL:0000582	neutrophilic metamyelocyte	GO:0045730	respiratory burst	G2.17e batch 7: immature neutrophils released in sepsis produce reactive oxygen species	
-CL:0000582	neutrophilic metamyelocyte	GO:0030593	neutrophil chemotaxis	G2.17e batch 7: metamyelocytes migrate towards chemoattractants as they mature	
-CL:0000769	basophilic metamyelocyte	GO:0001821	histamine secretion	G2.17e batch 7: basophil precursors store and release histamine	
-CL:0000769	basophilic metamyelocyte	GO:0002561	basophil degranulation	G2.17e batch 7: late basophil precursors degranulate	
-CL:0000773	eosinophilic metamyelocyte	GO:0006909	phagocytosis	G2.17e batch 7: immature eosinophils phagocytose particles	
-CL:0000773	eosinophilic metamyelocyte	GO:0043308	eosinophil degranulation	G2.17e batch 7: late eosinophil precursors carry and release specific granules	
-CL:0000953	preBCR-negative large pre-B-II cell	GO:0042100	B cell proliferation	G2.17e batch 7: large pre-B-II cells cycle; those without a pre-BCR proliferate less	
-CL:0000953	preBCR-negative large pre-B-II cell	GO:0001783	B cell apoptotic process	G2.17e batch 7: pre-B cells that fail to make a pre-BCR die	
-CL:0000961	Bm1 B cell	GO:0042113	B cell activation	G2.17e batch 7: Bm1 naive B cells are activated in extrafollicular areas by antigen and T cell help (CL definition)	
-CL:0000961	Bm1 B cell	GO:0019882	antigen processing and presentation	G2.17e batch 7: naive tonsil B cells present antigen to CD4 T cells	
-CL:0000966	Bm4 B cell	GO:0002339	B cell selection	G2.17e batch 7: Bm4 centrocytes are selected for antigen affinity in the light zone	
-CL:0000966	Bm4 B cell	GO:0045190	isotype switching	G2.17e batch 7: Bm4 cells undergo class switching	
-CL:0000967	Bm5 B cell	GO:0002377	immunoglobulin production	G2.17e batch 7: Bm5 memory B cells secrete antibody after restimulation	
-CL:0000967	Bm5 B cell	GO:0019882	antigen processing and presentation	G2.17e batch 7: memory B cells present antigen to T cells	
-CL:0000997	immature CD8-alpha-negative CD11b-positive dendritic cell	GO:0006897	endocytosis	G2.17e batch 7: immature CD11b-positive DCs take up antigen	
-CL:0000997	immature CD8-alpha-negative CD11b-positive dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 7: CD8-alpha-negative CD11b-positive DCs present antigen on MHC II	
-CL:0001001	immature CD8-alpha-negative CD11b-negative dendritic cell	GO:0006897	endocytosis	G2.17e batch 7: immature double-negative DCs take up antigen	
-CL:0001001	immature CD8-alpha-negative CD11b-negative dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 7: double-negative DCs present antigen	
-CL:0001004	immature CD8-alpha-positive CD11b-negative dendritic cell	GO:0006909	phagocytosis	G2.17e batch 7: immature CD8-alpha-positive DCs take up dying cells	
-CL:0001004	immature CD8-alpha-positive CD11b-negative dendritic cell	GO:0042590	antigen processing and presentation of exogenous peptide antigen via MHC class I	G2.17e batch 7: CD8-alpha-positive DCs cross-present	
-CL:0001015	CD8-alpha-low Langerhans cell	GO:0019882	antigen processing and presentation	G2.17e batch 7: CD8-alpha-low Langerhans cells in lymph nodes present skin antigens	
-CL:0001015	CD8-alpha-low Langerhans cell	GO:0036336	dendritic cell migration	G2.17e batch 7: Langerhans cells migrate from skin to draining lymph nodes	
-CL:0001018	immature CD8-alpha-low Langerhans cell	GO:0006897	endocytosis	G2.17e batch 7: immature Langerhans cells take up antigen	
-CL:0001018	immature CD8-alpha-low Langerhans cell	GO:0019882	antigen processing and presentation	G2.17e batch 7: immature Langerhans cells process antigen	
-CL:0001020	mature CD8-alpha-low Langerhans cell	GO:0050870	positive regulation of T cell activation	G2.17e batch 7: mature Langerhans cells prime T cells	
-CL:0001020	mature CD8-alpha-low Langerhans cell	GO:0036336	dendritic cell migration	G2.17e batch 7: mature Langerhans cells migrate to lymph nodes	
-CL:0001074	CD34-positive, CD56-positive, CD117-positive common innate lymphoid precursor, human	GO:0008283	cell population proliferation	G2.17e batch 7: CD34+ CD117+ ILC precursors proliferate in culture	
-CL:0001074	CD34-positive, CD56-positive, CD117-positive common innate lymphoid precursor, human	GO:0032626	interleukin-22 production	G2.17e batch 7: human CD34+ CD117+ tonsil precursors produce IL-22	
-CL:0002056	fraction F mature B cell	GO:0042113	B cell activation	G2.17e batch 7: mature recirculating (Hardy fraction F) B cells respond to antigen	
-CL:0002056	fraction F mature B cell	GO:0002377	immunoglobulin production	G2.17e batch 7: fraction F B cells secrete antibody after activation	
-CL:0002344	CD56-negative, CD161-positive immature natural killer cell, human	GO:0032626	interleukin-22 production	G2.17e batch 7: stage 3 immature NK cells produce IL-22 rather than IFN-gamma	
-CL:0002344	CD56-negative, CD161-positive immature natural killer cell, human	GO:0008283	cell population proliferation	G2.17e batch 7: stage 3 NK precursors proliferate	
+# G2.17h: candidate functions for cells whose CL definition, GO, GO-CAM and MGI give none (G2.17, G2.17g); each row is one allowed object of the cell's `function` statement in cell_quotes.py (`candidates`), searched in Europe PMC and checked like G2.16b's. rel: how the statement reads the process, RO:0002215 capable_of (the cell does it) or RO:0000056 participates_in (the process acts on the cell: its proliferation, homeostasis, activation; G2.19g). source: where the candidate comes from (no row is a parent's or child's function, D9). Monocytoid B cell has none: reviews call it a likely memory B cell (PMID 37080839) and state no function. The 5 thymocyte stages wait on G2.17f.
+cell	label	go_id	go_label	rel	source	seed_pmids
+CL:0009112	centroblast	GO:0016446	somatic hypermutation of immunoglobulin genes	RO:0002215	review text: dark-zone centroblasts carry out somatic hypermutation (TODO.md G2.17h)
+CL:0009112	centroblast	GO:0042100	B cell proliferation	RO:0002215	review text: centroblasts are the proliferating germinal centre B cells of the dark zone
+CL:0009111	centrocyte	GO:0002339	B cell selection	RO:0002215	review text: light-zone centrocytes are selected for antigen affinity (TODO.md G2.17h)
+CL:0009111	centrocyte	GO:0019886	antigen processing and presentation of exogenous peptide antigen via MHC class II	RO:0002215	review text: centrocytes present antigen taken from follicular dendritic cells to T follicular helper cells
+CL:0009113	T follicular regulatory cell	GO:0002635	negative regulation of germinal center formation	RO:0002215	review text: T follicular regulatory cells suppress the germinal centre response (TODO.md G2.17h)
+CL:0009113	T follicular regulatory cell	GO:0002921	negative regulation of humoral immune response	RO:0002215	review text: T follicular regulatory cells restrain the germinal centre and antibody response
+CL:0009113	T follicular regulatory cell	GO:0002638	negative regulation of immunoglobulin production	RO:0002215	review text: T follicular regulatory cells limit antibody production by germinal centre B cells
+CL:0000882	thymic medullary macrophage	GO:0043277	apoptotic cell clearance	RO:0002215	review text: thymic macrophages clear apoptotic thymocytes (TODO.md G2.17h)
+CL:0000882	thymic medullary macrophage	GO:0043652	engulfment of apoptotic cell	RO:0002215	review text: thymic macrophages phagocytose apoptotic thymocytes
+CL:0000883	thymic cortical macrophage	GO:0043277	apoptotic cell clearance	RO:0002215	review text: thymic macrophages clear apoptotic thymocytes (TODO.md G2.17h)
+CL:0000883	thymic cortical macrophage	GO:0043652	engulfment of apoptotic cell	RO:0002215	review text: thymic macrophages phagocytose apoptotic thymocytes
+CL:0000914	immature NK T cell	GO:0032633	interleukin-4 production	RO:0002215	review text: immature NKT cells are functional and differ from mature ones in their cytokines (PMID 17454262); stage 1 and 2 NKT cells secrete IL-4 (PMID 22941735)	22941735|17454262
+CL:0000787	memory B cell	GO:0002377	immunoglobulin production	RO:0002215	G2.17e sample: memory B cells rapidly produce high-affinity antibodies upon antigen re-encounter	
+CL:0000787	memory B cell	GO:0006959	humoral immune response	RO:0002215	G2.17e sample: memory B cells mediate secondary humoral immune responses	
+CL:0000821	B-1b B cell	GO:0002377	immunoglobulin production	RO:0002215	G2.17e sample: B-1b B cells produce T-independent IgM antibodies against pathogens	
+CL:0000821	B-1b B cell	GO:0006959	humoral immune response	RO:0002215	G2.17e sample: B-1b B cells mediate T-independent humoral immunity	
+CL:0000873	splenic metallophillic macrophage	GO:0006909	phagocytosis	RO:0002215	G2.17e sample: splenic metallophilic macrophages capture and phagocytose blood-borne antigens at the marginal sinus	
+CL:0000873	splenic metallophillic macrophage	GO:0032606	type I interferon production	RO:0002215	G2.17e sample: splenic metallophilic macrophages produce type I interferons during viral infection	
+CL:0000881	perivascular macrophage	GO:0006909	phagocytosis	RO:0002215	G2.17e sample: brain perivascular macrophages phagocytose macromolecules and debris at the blood-brain barrier	
+CL:0000881	perivascular macrophage	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e sample: brain perivascular macrophages present antigen to T cells in the perivascular space	
+CL:0000904	central memory CD4-positive, alpha-beta T cell	GO:0032623	interleukin-2 production	RO:0002215	G2.17e sample: central memory CD4+ T cells produce IL-2 upon restimulation	
+CL:0000904	central memory CD4-positive, alpha-beta T cell	GO:0042098	T cell proliferation	RO:0002215	G2.17e sample: central memory CD4+ T cells undergo rapid proliferation upon antigen re-encounter	
+CL:0000905	effector memory CD4-positive, alpha-beta T cell	GO:0032609	type II interferon production	RO:0002215	G2.17e sample: effector memory CD4+ T cells rapidly secrete IFN-gamma upon restimulation	
+CL:0000905	effector memory CD4-positive, alpha-beta T cell	GO:0001816	cytokine production	RO:0002215	G2.17e sample: effector memory CD4+ T cells rapidly produce effector cytokines in peripheral tissues	
+CL:0000907	central memory CD8-positive, alpha-beta T cell	GO:0032623	interleukin-2 production	RO:0002215	G2.17e sample: central memory CD8+ T cells produce IL-2 upon antigen restimulation	
+CL:0000907	central memory CD8-positive, alpha-beta T cell	GO:0042098	T cell proliferation	RO:0002215	G2.17e sample: central memory CD8+ T cells exhibit strong proliferative capacity upon restimulation	
+CL:0000913	effector memory CD8-positive, alpha-beta T cell	GO:0001913	T cell mediated cytotoxicity	RO:0002215	G2.17e sample: effector memory CD8+ T cells exert rapid cytotoxic activity against target cells	
+CL:0000913	effector memory CD8-positive, alpha-beta T cell	GO:0032609	type II interferon production	RO:0002215	G2.17e sample: effector memory CD8+ T cells rapidly secrete IFN-gamma	
+CL:0000920	CD8-positive, CD28-negative, alpha-beta regulatory T cell	GO:0042130	negative regulation of T cell proliferation	RO:0002215	G2.17e sample: CD8+ CD28- regulatory T cells suppress T cell proliferation	
+CL:0000920	CD8-positive, CD28-negative, alpha-beta regulatory T cell	GO:0050777	negative regulation of immune response	RO:0002215	G2.17e sample: CD8+ CD28- regulatory T cells suppress immune responses	
+CL:0000971	IgM memory B cell	GO:0002377	immunoglobulin production	RO:0002215	G2.17e sample: IgM memory B cells produce IgM antibodies against encapsulated bacteria	
+CL:0000971	IgM memory B cell	GO:0006959	humoral immune response	RO:0002215	G2.17e sample: IgM memory B cells mediate humoral immunity against polysaccharides	
+CL:0000990	conventional dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e sample: conventional dendritic cells process and present antigen to T cells	
+CL:0000990	conventional dendritic cell	GO:0042110	T cell activation	RO:0002215	G2.17e sample: conventional dendritic cells prime and activate naive T cells	
+CL:0001006	dermal dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e sample: dermal dendritic cells capture and present skin antigens	
+CL:0001006	dermal dendritic cell	GO:0042110	T cell activation	RO:0002215	G2.17e sample: dermal dendritic cells migrate to lymph nodes to activate T cells	
+CL:0001044	effector CD4-positive, alpha-beta T cell	GO:0001816	cytokine production	RO:0002215	G2.17e sample: effector CD4+ T cells secrete cytokines to direct immune responses	
+CL:0001044	effector CD4-positive, alpha-beta T cell	GO:0032609	type II interferon production	RO:0002215	G2.17e sample: effector CD4+ T cells produce IFN-gamma	
+CL:0001050	effector CD8-positive, alpha-beta T cell	GO:0001913	T cell mediated cytotoxicity	RO:0002215	G2.17e sample: effector CD8+ T cells kill virus-infected and tumor target cells	
+CL:0001050	effector CD8-positive, alpha-beta T cell	GO:0032609	type II interferon production	RO:0002215	G2.17e sample: effector CD8+ T cells secrete IFN-gamma	
+CL:0001058	plasmacytoid dendritic cell, human	GO:0032606	type I interferon production	RO:0002215	G2.17e sample: human plasmacytoid dendritic cells produce large amounts of type I interferon	
+CL:0001058	plasmacytoid dendritic cell, human	GO:0032607	interferon-alpha production	RO:0002215	G2.17e sample: human plasmacytoid dendritic cells secrete IFN-alpha upon TLR7/9 stimulation	
+CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	GO:0001913	T cell mediated cytotoxicity	RO:0002215	G2.17e sample: CD8+ TEMRA cells exhibit potent cytotoxic effector function	
+CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	GO:0032609	type II interferon production	RO:0002215	G2.17e sample: CD8+ TEMRA cells secrete IFN-gamma upon activation	
+CL:0001077	ILC1, human	GO:0032609	type II interferon production	RO:0002215	G2.17e sample: human ILC1s produce IFN-gamma in response to IL-12	
+CL:0001077	ILC1, human	GO:0032640	tumor necrosis factor production	RO:0002215	G2.17e sample: human ILC1s produce TNF-alpha	
+CL:0001078	group 3 innate lymphoid cell, human	GO:0032626	interleukin-22 production	RO:0002215	G2.17e sample: human ILC3s produce IL-22 to maintain mucosal barrier integrity	
+CL:0001078	group 3 innate lymphoid cell, human	GO:0032620	interleukin-17 production	RO:0002215	G2.17e sample: human ILC3s produce IL-17	
+CL:0001081	group 2 innate lymphoid cell, human	GO:0032634	interleukin-5 production	RO:0002215	G2.17e sample: human ILC2s produce IL-5 in type 2 immune responses	
+CL:0001081	group 2 innate lymphoid cell, human	GO:0032616	interleukin-13 production	RO:0002215	G2.17e sample: human ILC2s produce IL-13 in response to alarmins	
+CL:0002393	intermediate monocyte	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e sample: intermediate monocytes specialize in antigen presentation via MHC class II	
+CL:0002393	intermediate monocyte	GO:0001816	cytokine production	RO:0002215	G2.17e sample: intermediate monocytes produce pro-inflammatory cytokines such as TNF-alpha and IL-1beta	
+CL:0000788	naive B cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 2: naive B cells capture, process and present antigen to helper T cells	
+CL:0000788	naive B cell	GO:0072676	lymphocyte migration	RO:0002215	G2.17e batch 2: naive B cells recirculate through secondary lymphoid organs to encounter antigen	
+CL:0000898	naive T cell	GO:0072678	T cell migration	RO:0002215	G2.17e batch 2: naive T cells recirculate between blood and secondary lymphoid organs to scan for antigen	
+CL:0000898	naive T cell	GO:0042098	T cell proliferation	RO:0002215	G2.17e batch 2: naive T cells undergo clonal proliferation upon antigen recognition	
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	GO:0072678	T cell migration	RO:0002215	G2.17e batch 2: naive CD8+ T cells recirculate through secondary lymphoid organs to survey for antigen	
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	GO:0042098	T cell proliferation	RO:0002215	G2.17e batch 2: naive CD8+ T cells undergo clonal proliferation upon antigen recognition	
+CL:0000970	unswitched memory B cell	GO:0002377	immunoglobulin production	RO:0002215	G2.17e batch 2: unswitched memory B cells rapidly produce IgM antibodies upon antigen re-encounter	
+CL:0000970	unswitched memory B cell	GO:0006959	humoral immune response	RO:0002215	G2.17e batch 2: unswitched memory B cells mediate rapid humoral immune responses	
+CL:0000972	class switched memory B cell	GO:0002377	immunoglobulin production	RO:0002215	G2.17e batch 2: class switched memory B cells rapidly produce high-affinity IgG, IgA or IgE antibodies	
+CL:0000972	class switched memory B cell	GO:0006959	humoral immune response	RO:0002215	G2.17e batch 2: class switched memory B cells mediate secondary humoral immune responses	
+CL:0001054	CD14-positive monocyte	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 2: CD14+ monocytes phagocytose pathogens and cellular debris	20832340
+CL:0001054	CD14-positive monocyte	GO:0001816	cytokine production	RO:0002215	G2.17e batch 2: CD14+ monocytes produce pro-inflammatory cytokines in response to microbial stimuli	20832340
+CL:0002057	CD14-positive, CD16-negative classical monocyte	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 2: CD14+ CD16- classical monocytes are highly phagocytic	20832340
+CL:0002057	CD14-positive, CD16-negative classical monocyte	GO:0001816	cytokine production	RO:0002215	G2.17e batch 2: CD14+ CD16- classical monocytes produce inflammatory cytokines	20832340
+CL:0000868	lymph node macrophage	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 2: lymph node macrophages capture and phagocytose lymph-borne pathogens and particles	
+CL:0000868	lymph node macrophage	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 2: lymph node macrophages capture and present lymph-borne antigens to lymphocytes	
+CL:0000876	splenic white pulp macrophage	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 2: splenic white pulp macrophages phagocytose apoptotic cells and debris in the white pulp	
+CL:0000876	splenic white pulp macrophage	GO:0043277	apoptotic cell clearance	RO:0002215	G2.17e batch 2: splenic white pulp macrophages clear apoptotic B cells in germinal centers	
+CL:0020030	CD4-positive exhausted alpha-beta T cell	GO:0032613	interleukin-10 production	RO:0002215	G2.17e batch 2: exhausted CD4+ T cells produce IL-10 during chronic infection	
+CL:0020030	CD4-positive exhausted alpha-beta T cell	GO:0032625	interleukin-21 production	RO:0002215	G2.17e batch 2: exhausted CD4+ T cells produce IL-21 during chronic viral infection	
+CL:0020031	CD8-positive exhausted alpha-beta T cell	GO:0001913	T cell mediated cytotoxicity	RO:0002215	G2.17e batch 2: exhausted CD8+ T cells retain partial cytotoxic function against chronic infection or tumors	
+CL:0020031	CD8-positive exhausted alpha-beta T cell	GO:0032602	chemokine production	RO:0002215	G2.17e batch 2: exhausted CD8+ T cells produce chemokines such as CCL3, CCL4 and CCL5	
+CL:4033040	lung resident memory CD8-positive, CD103-positive, alpha-beta T cell	GO:0032609	type II interferon production	RO:0002215	G2.17e batch 2: lung CD8+ CD103+ TRM cells rapidly produce IFN-gamma upon respiratory reinfection	
+CL:4033040	lung resident memory CD8-positive, CD103-positive, alpha-beta T cell	GO:0001913	T cell mediated cytotoxicity	RO:0002215	G2.17e batch 2: lung CD8+ CD103+ TRM cells exert rapid local cytotoxic activity against infected cells	
+CL:0001079	NKp44-positive group 3 innate lymphoid cell, human	GO:0032626	interleukin-22 production	RO:0002215	G2.17e batch 2: human NKp44+ ILC3s are major producers of IL-22 in mucosal tissues	
+CL:0001079	NKp44-positive group 3 innate lymphoid cell, human	GO:0001816	cytokine production	RO:0002215	G2.17e batch 2: human NKp44+ ILC3s produce mucosal homeostatic cytokines including IL-22 and GM-CSF	
+CL:0001080	NKp44-negative group 3 innate lymphoid cell, human	GO:0032620	interleukin-17 production	RO:0002215	G2.17e batch 2: human NKp44- ILC3s produce IL-17A	
+CL:0001080	NKp44-negative group 3 innate lymphoid cell, human	GO:0032640	tumor necrosis factor production	RO:0002215	G2.17e batch 2: human NKp44- ILC3s produce TNF-alpha	
+CL:0001007	interstitial dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 2: interstitial dendritic cells capture, process and present tissue antigens	
+CL:0001007	interstitial dendritic cell	GO:0042110	T cell activation	RO:0002215	G2.17e batch 2: interstitial dendritic cells prime and activate T cells	
+CL:0001009	immature dermal dendritic cell	GO:0006897	endocytosis	RO:0002215	G2.17e batch 2: immature dermal dendritic cells capture and internalize skin antigens by endocytosis	
+CL:0001009	immature dermal dendritic cell	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 2: immature dermal dendritic cells phagocytose pathogens and antigen in the dermis	
+CL:0001010	mature dermal dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 2: mature dermal dendritic cells present captured skin antigens via MHC	
+CL:0001010	mature dermal dendritic cell	GO:0042110	T cell activation	RO:0002215	G2.17e batch 2: mature dermal dendritic cells activate naive T cells in skin-draining lymph nodes	
+CL:0001011	immature interstitial dendritic cell	GO:0006897	endocytosis	RO:0002215	G2.17e batch 2: immature interstitial dendritic cells capture antigens via endocytosis	
+CL:0001011	immature interstitial dendritic cell	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 2: immature interstitial dendritic cells phagocytose antigens in interstitial tissues	
+CL:0001013	mature interstitial dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 2: mature interstitial dendritic cells present processed antigens to T cells	
+CL:0001013	mature interstitial dendritic cell	GO:0042110	T cell activation	RO:0002215	G2.17e batch 2: mature interstitial dendritic cells prime and activate T cells	
+CL:4052051	uterine natural killer cell 1, human	GO:0001974	blood vessel remodeling	RO:0002215	G2.17e batch 2: human uNK1 cells regulate spiral artery remodeling during early pregnancy	
+CL:4052051	uterine natural killer cell 1, human	GO:0001816	cytokine production	RO:0002215	G2.17e batch 2: human uNK1 cells secrete cytokines and growth factors supporting placentation	
+CL:4052055	mature NK T cell, human	GO:0032609	type II interferon production	RO:0002215	G2.17e batch 2: human mature NKT cells rapidly secrete IFN-gamma upon activation	
+CL:4052055	mature NK T cell, human	GO:0001816	cytokine production	RO:0002215	G2.17e batch 2: human mature NKT cells produce immunoregulatory cytokines such as IFN-gamma and IL-4	
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	GO:0001913	T cell mediated cytotoxicity	RO:0002215	G2.17e batch 2: CD4+ TEMRA cells exhibit cytotoxic effector activity via perforin and granzyme	
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	GO:0032609	type II interferon production	RO:0002215	G2.17e batch 2: CD4+ TEMRA cells rapidly secrete IFN-gamma	
+CL:0002396	CD14-low, CD16-positive monocyte	GO:0001816	cytokine production	RO:0002215	G2.17e batch 2: CD14low CD16+ non-classical monocytes produce TNF-alpha and IL-1beta in response to viral or TLR stimuli	
+CL:0002396	CD14-low, CD16-positive monocyte	GO:0050900	leukocyte migration	RO:0002215	G2.17e batch 2: CD14low CD16+ monocytes patrol the vascular endothelium	
+CL:0002397	CD14-positive, CD16-positive monocyte	GO:0001816	cytokine production	RO:0002215	G2.17e batch 2: CD14+ CD16+ monocytes produce pro-inflammatory cytokines such as TNF-alpha	
+CL:0002397	CD14-positive, CD16-positive monocyte	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 2: CD14+ CD16+ monocytes express high MHC class II and present antigen	
+CL:0000915	CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell	GO:0050777	negative regulation of immune response	RO:0002215	G2.17e batch 2: CD8aa+ alpha-beta IELs have regulatory functions maintaining gut mucosal tolerance	
+CL:0000915	CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell	GO:0001913	T cell mediated cytotoxicity	RO:0002215	G2.17e batch 2: CD8aa+ alpha-beta IELs exert cytotoxic activity against infected or stressed epithelial cells
+CL:0001043	activated CD4-positive, alpha-beta T cell, human	GO:0001816	cytokine production	RO:0002215	G2.17e batch 3: activated human CD4+ alpha-beta T cells secrete effector cytokines	
+CL:0001043	activated CD4-positive, alpha-beta T cell, human	GO:0042098	T cell proliferation	RO:0002215	G2.17e batch 3: activated human CD4+ alpha-beta T cells undergo clonal proliferation	
+CL:0017009	Axl+ dendritic cell, human	GO:0042110	T cell activation	RO:0002215	G2.17e batch 3: human Axl+ SIGLEC6+ dendritic cells (AS DCs) potently activate T cells	
+CL:0017009	Axl+ dendritic cell, human	GO:0001816	cytokine production	RO:0002215	G2.17e batch 3: human Axl+ dendritic cells produce inflammatory cytokines including IL-12p40 and TNF	
+CL:0000941	thymic conventional dendritic cell	GO:0043383	negative T cell selection	RO:0002215	G2.17e batch 3: thymic conventional dendritic cells mediate negative selection of autoreactive thymocytes	
+CL:0000941	thymic conventional dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 3: thymic conventional dendritic cells present self-antigens to developing thymocytes	
+CL:0000942	thymic plasmacytoid dendritic cell	GO:0043383	negative T cell selection	RO:0002215	G2.17e batch 3: thymic plasmacytoid dendritic cells transport peripheral antigens to the thymus for negative selection	
+CL:0000942	thymic plasmacytoid dendritic cell	GO:0032606	type I interferon production	RO:0002215	G2.17e batch 3: thymic plasmacytoid dendritic cells produce type I interferons	
+CL:0001014	CD1a-positive Langerhans cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 3: CD1a+ Langerhans cells present lipid and peptide antigens to T cells	
+CL:0001014	CD1a-positive Langerhans cell	GO:0042110	T cell activation	RO:0002215	G2.17e batch 3: CD1a+ Langerhans cells prime and activate T cells	
+CL:0001016	immature CD1a-positive Langerhans cell	GO:0006897	endocytosis	RO:0002215	G2.17e batch 3: immature CD1a+ Langerhans cells capture skin antigens by endocytosis	
+CL:0001016	immature CD1a-positive Langerhans cell	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 3: immature CD1a+ Langerhans cells phagocytose pathogens and debris in the epidermis	
+CL:0001017	mature CD1a-positive Langerhans cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 3: mature CD1a+ Langerhans cells present processed antigens via MHC class II and CD1a	
+CL:0001017	mature CD1a-positive Langerhans cell	GO:0042110	T cell activation	RO:0002215	G2.17e batch 3: mature CD1a+ Langerhans cells activate naive T cells in skin-draining lymph nodes	
+CL:0001202	CD86-positive plasmablast	GO:0002377	immunoglobulin production	RO:0002215	G2.17e batch 3: CD86+ plasmablasts secrete antibodies	
+CL:0001202	CD86-positive plasmablast	GO:0042110	T cell activation	RO:0002215	G2.17e batch 3: CD86+ plasmablasts costimulate and activate T cells	
+CL:0001203	CD8-positive, alpha-beta memory T cell, CD45RO-positive	GO:0001913	T cell mediated cytotoxicity	RO:0002215	G2.17e batch 3: CD8+ CD45RO+ memory T cells exert cytotoxic activity against target cells	
+CL:0001203	CD8-positive, alpha-beta memory T cell, CD45RO-positive	GO:0032609	type II interferon production	RO:0002215	G2.17e batch 3: CD8+ CD45RO+ memory T cells secrete IFN-gamma upon restimulation	
+CL:0001204	CD4-positive, alpha-beta memory T cell, CD45RO-positive	GO:0001816	cytokine production	RO:0002215	G2.17e batch 3: CD4+ CD45RO+ memory T cells rapidly produce cytokines upon restimulation	
+CL:0001204	CD4-positive, alpha-beta memory T cell, CD45RO-positive	GO:0042098	T cell proliferation	RO:0002215	G2.17e batch 3: CD4+ CD45RO+ memory T cells proliferate upon antigen recall	
+CL:0002395	Gr1-high classical monocyte	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 3: Gr1-high classical monocytes phagocytose pathogens and debris at inflammatory sites	
+CL:0002395	Gr1-high classical monocyte	GO:0001816	cytokine production	RO:0002215	G2.17e batch 3: Gr1-high classical monocytes produce pro-inflammatory cytokines	
+CL:0002058	Gr1-low non-classical monocyte	GO:0050900	leukocyte migration	RO:0002215	G2.17e batch 3: Gr1-low non-classical monocytes patrol blood vessel endothelium	
+CL:0002058	Gr1-low non-classical monocyte	GO:0001816	cytokine production	RO:0002215	G2.17e batch 3: Gr1-low non-classical monocytes produce cytokines in response to vascular injury or viral signals	
+CL:0001045	naive CCR4-positive regulatory T cell	GO:0042130	negative regulation of T cell proliferation	RO:0002215	G2.17e batch 3: naive CCR4+ regulatory T cells suppress T cell proliferation	
+CL:0001045	naive CCR4-positive regulatory T cell	GO:0050777	negative regulation of immune response	RO:0002215	G2.17e batch 3: naive CCR4+ regulatory T cells suppress immune responses	
+CL:0001046	memory CCR4-positive regulatory T cell	GO:0042130	negative regulation of T cell proliferation	RO:0002215	G2.17e batch 3: memory CCR4+ regulatory T cells suppress effector T cell proliferation	
+CL:0001046	memory CCR4-positive regulatory T cell	GO:0050777	negative regulation of immune response	RO:0002215	G2.17e batch 3: memory CCR4+ regulatory T cells mediate immune suppression in tissues	
+CL:0001047	CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell	GO:0042130	negative regulation of T cell proliferation	RO:0002215	G2.17e batch 3: CD4+ CD25+ CCR4+ regulatory T cells suppress T cell proliferation	
+CL:0001047	CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell	GO:0050777	negative regulation of immune response	RO:0002215	G2.17e batch 3: CD4+ CD25+ CCR4+ regulatory T cells suppress immune responses	
+CL:0001048	activated CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell, human	GO:0042130	negative regulation of T cell proliferation	RO:0002215	G2.17e batch 3: activated human CD4+ CD25+ CCR4+ regulatory T cells suppress T cell proliferation	
+CL:0001048	activated CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell, human	GO:0050777	negative regulation of immune response	RO:0002215	G2.17e batch 3: activated human CD4+ CD25+ CCR4+ regulatory T cells mediate immune suppression	
+CL:4030058	TCR-positive macrophage	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 3: TCR+ macrophages perform phagocytosis	
+CL:4030058	TCR-positive macrophage	GO:0032602	chemokine production	RO:0002215	G2.17e batch 3: TCR+ macrophages secrete chemokines such as CCL2 upon TCR engagement	
+CL:4052032	granzyme H-associated CD8 T cell	GO:0001913	T cell mediated cytotoxicity	RO:0002215	G2.17e batch 3: granzyme H+ CD8 T cells exhibit cytotoxic effector function	
+CL:4052032	granzyme H-associated CD8 T cell	GO:0001816	cytokine production	RO:0002215	G2.17e batch 3: granzyme H+ CD8 T cells produce effector cytokines	
+CL:4033041	CCL3-positive alveolar macrophage	GO:0032602	chemokine production	RO:0002215	G2.17e batch 3: CCL3+ alveolar macrophages produce CCL3 and pro-inflammatory chemokines	
+CL:4033041	CCL3-positive alveolar macrophage	GO:0001816	cytokine production	RO:0002215	G2.17e batch 3: CCL3+ alveolar macrophages produce pro-inflammatory cytokines in the lung	
+CL:0001053	IgD-negative memory B cell	GO:0002377	immunoglobulin production	RO:0002215	G2.17e batch 3: IgD- memory B cells produce class-switched antibodies upon reactivation	
+CL:0001053	IgD-negative memory B cell	GO:0006959	humoral immune response	RO:0002215	G2.17e batch 3: IgD- memory B cells mediate secondary humoral immune responses	
+CL:0001055	CD14-positive, CD16-low monocyte	GO:0001816	cytokine production	RO:0002215	G2.17e batch 3: human CD14+ CD16low intermediate monocytes produce pro-inflammatory cytokines	
+CL:0001055	CD14-positive, CD16-low monocyte	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 3: human CD14+ CD16low intermediate monocytes present antigen via MHC class II	
+CL:0002529	CD1a-positive dermal dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 3: CD1a+ dermal dendritic cells present skin antigens to T cells	
+CL:0002529	CD1a-positive dermal dendritic cell	GO:0042110	T cell activation	RO:0002215	G2.17e batch 3: CD1a+ dermal dendritic cells prime and activate T cells	
+CL:0000924	CD4-negative, CD8-negative type I NK T cell	GO:0032609	type II interferon production	RO:0002215	G2.17e batch 3: DN type I NKT cells produce IFN-gamma upon activation	
+CL:0000924	CD4-negative, CD8-negative type I NK T cell	GO:0001913	T cell mediated cytotoxicity	RO:0002215	G2.17e batch 3: DN type I NKT cells exert cytotoxic activity against target cells	
+CL:0001076	NKp46-positive innate lymphoid cell, human	GO:0032626	interleukin-22 production	RO:0002215	G2.17e batch 3: human NKp46+ innate lymphoid cells produce IL-22	
+CL:0001076	NKp46-positive innate lymphoid cell, human	GO:0001816	cytokine production	RO:0002215	G2.17e batch 3: human NKp46+ innate lymphoid cells produce mucosal cytokines	
+CL:0002059	CD8-alpha-positive thymic conventional dendritic cell	GO:0043383	negative T cell selection	RO:0002215	G2.17e batch 3: CD8alpha+ thymic cDCs mediate negative selection of thymocytes	
+CL:0002059	CD8-alpha-positive thymic conventional dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 3: CD8alpha+ thymic cDCs cross-present antigens in the thymus	
+CL:0002348	CD27-low, CD11b-high natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	RO:0002215	G2.17e batch 3: mouse CD27low CD11bhigh NK cells exhibit potent cytotoxic activity	
+CL:0002348	CD27-low, CD11b-high natural killer cell, mouse	GO:0032609	type II interferon production	RO:0002215	G2.17e batch 3: mouse CD27low CD11bhigh NK cells produce IFN-gamma upon activation		
+CL:0000560	band form neutrophil	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 4: band form neutrophils perform phagocytosis of bacteria and debris	
+CL:0000560	band form neutrophil	GO:0006935	chemotaxis	RO:0002215	G2.17e batch 4: band form neutrophils migrate by chemotaxis toward sites of infection	
+CL:0000935	CD4-negative, CD8-negative, alpha-beta intraepithelial T cell	GO:0001913	T cell mediated cytotoxicity	RO:0002215	G2.17e batch 4: DN alpha-beta IELs exhibit cytotoxic activity in the intestinal epithelium	
+CL:0000935	CD4-negative, CD8-negative, alpha-beta intraepithelial T cell	GO:0001816	cytokine production	RO:0002215	G2.17e batch 4: DN alpha-beta IELs produce cytokines in the gut mucosa	
+CL:0000937	pre-natural killer cell	GO:0001816	cytokine production	RO:0002215	G2.17e batch 4: pre-NK cells produce cytokines during NK lineage development	
+CL:0000937	pre-natural killer cell	GO:0008283	cell population proliferation	RO:0002215	G2.17e batch 4: pre-NK cells proliferate in response to IL-15	
+CL:0000989	CD11c-low plasmacytoid dendritic cell	GO:0032606	type I interferon production	RO:0002215	G2.17e batch 4: CD11c-low plasmacytoid dendritic cells produce type I interferons upon viral sensing	
+CL:0000989	CD11c-low plasmacytoid dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 4: CD11c-low plasmacytoid dendritic cells process and present antigen to T cells	
+CL:0000992	immature CD11c-low plasmacytoid dendritic cell	GO:0032606	type I interferon production	RO:0002215	G2.17e batch 4: immature CD11c-low plasmacytoid dendritic cells secrete type I interferon	
+CL:0000992	immature CD11c-low plasmacytoid dendritic cell	GO:0006897	endocytosis	RO:0002215	G2.17e batch 4: immature CD11c-low plasmacytoid dendritic cells internalize antigen via endocytosis	
+CL:0000993	mature CD11c-low plasmacytoid dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 4: mature CD11c-low plasmacytoid dendritic cells present antigen on MHC class II	
+CL:0000993	mature CD11c-low plasmacytoid dendritic cell	GO:0042110	T cell activation	RO:0002215	G2.17e batch 4: mature CD11c-low plasmacytoid dendritic cells activate T cells	
+CL:0000996	mature CD11c-negative plasmacytoid dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 4: mature CD11c-negative plasmacytoid dendritic cells present antigen to T cells	
+CL:0000996	mature CD11c-negative plasmacytoid dendritic cell	GO:0042110	T cell activation	RO:0002215	G2.17e batch 4: mature CD11c-negative plasmacytoid dendritic cells prime and activate T cells	
+CL:0001003	mature CD8-alpha-negative CD11b-positive dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 4: mature CD8alpha- CD11b+ dendritic cells present antigen via MHC class II	
+CL:0001003	mature CD8-alpha-negative CD11b-positive dendritic cell	GO:0042110	T cell activation	RO:0002215	G2.17e batch 4: mature CD8alpha- CD11b+ dendritic cells activate CD4+ T cells	
+CL:0001005	mature CD8-alpha-positive CD11b-negative dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 4: mature CD8alpha+ CD11b- dendritic cells cross-present antigen on MHC class I	
+CL:0001005	mature CD8-alpha-positive CD11b-negative dendritic cell	GO:0042110	T cell activation	RO:0002215	G2.17e batch 4: mature CD8alpha+ CD11b- dendritic cells activate CD8+ T cells	
+CL:0001022	CD115-positive monocyte	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 4: CD115+ monocytes perform phagocytosis of pathogens and cellular debris	
+CL:0001022	CD115-positive monocyte	GO:0001816	cytokine production	RO:0002215	G2.17e batch 4: CD115+ monocytes produce pro-inflammatory cytokines	
+CL:0001072	CD34-negative, CD117-positive innate lymphoid cell, human	GO:0001816	cytokine production	RO:0002215	G2.17e batch 4: human CD34- CD117+ innate lymphoid cells produce cytokines	
+CL:0001072	CD34-negative, CD117-positive innate lymphoid cell, human	GO:0032626	interleukin-22 production	RO:0002215	G2.17e batch 4: human CD34- CD117+ innate lymphoid cells produce IL-22	
+CL:0001073	CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human	GO:0032626	interleukin-22 production	RO:0002215	G2.17e batch 4: human CD34- CD56+ CD117+ innate lymphoid cells produce IL-22	
+CL:0001073	CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human	GO:0001816	cytokine production	RO:0002215	G2.17e batch 4: human CD34- CD56+ CD117+ innate lymphoid cells produce effector cytokines	
+CL:0001075	KLRG1-positive innate lymphoid cell, human	GO:0032634	interleukin-5 production	RO:0002215	G2.17e batch 4: human KLRG1+ ILCs produce IL-5	
+CL:0001075	KLRG1-positive innate lymphoid cell, human	GO:0032616	interleukin-13 production	RO:0002215	G2.17e batch 4: human KLRG1+ ILCs produce IL-13	
+CL:0002037	CD2-positive, CD5-positive, CD44-positive alpha-beta intraepithelial T cell	GO:0001913	T cell mediated cytotoxicity	RO:0002215	G2.17e batch 4: memory CD2+ CD5+ CD44+ alpha-beta IELs exhibit cytotoxic activity	
+CL:0002037	CD2-positive, CD5-positive, CD44-positive alpha-beta intraepithelial T cell	GO:0001816	cytokine production	RO:0002215	G2.17e batch 4: memory CD2+ CD5+ CD44+ alpha-beta IELs produce cytokines	
+CL:0002039	immature NK T cell stage I, mouse	GO:0032633	interleukin-4 production	RO:0002215	G2.17e batch 4: mouse stage 1 immature iNKT cells produce IL-4	
+CL:0002039	immature NK T cell stage I, mouse	GO:0042098	T cell proliferation	RO:0002215	G2.17e batch 4: mouse stage 1 immature iNKT cells undergo rapid intrathymic proliferation	
+CL:0002040	immature NK T cell stage II, mouse	GO:0032633	interleukin-4 production	RO:0002215	G2.17e batch 4: mouse stage 2 immature iNKT cells produce IL-4	
+CL:0002040	immature NK T cell stage II, mouse	GO:0042098	T cell proliferation	RO:0002215	G2.17e batch 4: mouse stage 2 immature iNKT cells proliferate during thymic maturation	
+CL:0002041	immature NK T cell stage III, mouse	GO:0032633	interleukin-4 production	RO:0002215	G2.17e batch 4: mouse stage 3 immature iNKT cells produce IL-4	
+CL:0002041	immature NK T cell stage III, mouse	GO:0032609	type II interferon production	RO:0002215	G2.17e batch 4: mouse stage 3 immature iNKT cells produce IFN-gamma	
+CL:0002103	IgG-positive double negative memory B cell	GO:0002377	immunoglobulin production	RO:0002215	G2.17e batch 4: IgG+ double negative memory B cells secrete IgG antibodies	
+CL:0002103	IgG-positive double negative memory B cell	GO:0001816	cytokine production	RO:0002215	G2.17e batch 4: IgG+ double negative memory B cells produce pro-inflammatory cytokines	
+CL:0002338	CD56-positive, CD161-positive immature natural killer cell, human	GO:0032609	type II interferon production	RO:0002215	G2.17e batch 4: human CD56+ CD161+ immature NK cells produce IFN-gamma	
+CL:0002338	CD56-positive, CD161-positive immature natural killer cell, human	GO:0042267	natural killer cell mediated cytotoxicity	RO:0002215	G2.17e batch 4: human CD56+ CD161+ immature NK cells acquire cytotoxic activity	
+CL:0002349	CD27-high, CD11b-low natural killer cell, mouse	GO:0001816	cytokine production	RO:0002215	G2.17e batch 4: mouse CD27high CD11blow NK cells produce high levels of cytokines	
+CL:0002349	CD27-high, CD11b-low natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	RO:0002215	G2.17e batch 4: mouse CD27high CD11blow NK cells exhibit NK cell mediated cytotoxicity	
+CL:0002398	Gr1-positive, CD43-positive monocyte	GO:0001816	cytokine production	RO:0002215	G2.17e batch 4: Gr1+ CD43+ intermediate monocytes produce inflammatory cytokines	
+CL:0002398	Gr1-positive, CD43-positive monocyte	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 4: Gr1+ CD43+ intermediate monocytes perform phagocytosis	
+CL:0002405	gamma-delta thymocyte	GO:0032620	interleukin-17 production	RO:0002215	G2.17e batch 4: gamma-delta thymocytes produce IL-17 in the thymus	
+CL:0002405	gamma-delta thymocyte	GO:0032609	type II interferon production	RO:0002215	G2.17e batch 4: gamma-delta thymocytes produce IFN-gamma in the thymus	
+CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	GO:0043383	negative T cell selection	RO:0002215	G2.17e batch 4: CD8alpha- thymic conventional dendritic cells mediate negative selection of thymocytes	
+CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 4: CD8alpha- thymic conventional dendritic cells present peripheral antigens in the thymus	
+CL:4047060	BAG3-positive monocyte	GO:0001816	cytokine production	RO:0002215	G2.17e batch 4: BAG3+ monocytes produce cytokines	
+CL:4047060	BAG3-positive monocyte	GO:0043066	negative regulation of apoptotic process	RO:0002215	G2.17e batch 4: BAG3+ monocytes negatively regulate apoptosis via BAG3 co-chaperone activity	
+CL:4052108	IgD-negative class switched memory B cell	GO:0002377	immunoglobulin production	RO:0002215	G2.17e batch 4: IgD- class-switched memory B cells produce class-switched antibodies	
+CL:4052108	IgD-negative class switched memory B cell	GO:0006959	humoral immune response	RO:0002215	G2.17e batch 4: IgD- class-switched memory B cells mediate secondary humoral immune responses	
+CL:0000580	neutrophilic myelocyte	GO:0008283	cell population proliferation	RO:0002215	G2.17e batch 5: neutrophilic myelocytes are the last dividing stage of the granulocytic series	
+CL:0000580	neutrophilic myelocyte	GO:0033363	secretory granule organization	RO:0002215	G2.17e batch 5: neutrophilic myelocytes form the specific (secondary) granules	
+CL:0000612	eosinophilic myelocyte	GO:0008283	cell population proliferation	RO:0002215	G2.17e batch 5: eosinophilic myelocytes still divide	
+CL:0000612	eosinophilic myelocyte	GO:0033363	secretory granule organization	RO:0002215	G2.17e batch 5: eosinophilic myelocytes form the eosinophil-specific granules	
+CL:0000614	basophilic myelocyte	GO:0008283	cell population proliferation	RO:0002215	G2.17e batch 5: basophilic myelocytes still divide	
+CL:0000614	basophilic myelocyte	GO:0033363	secretory granule organization	RO:0002215	G2.17e batch 5: basophilic myelocytes form the basophil-specific granules	
+CL:0000816	immature B cell	GO:0002452	B cell receptor editing	RO:0002215	G2.17e batch 5: autoreactive immature B cells in the bone marrow edit their light chains	
+CL:0000816	immature B cell	GO:0002516	B cell deletion	RO:0002215	G2.17e batch 5: autoreactive immature B cells are deleted (central tolerance)	
+CL:0000958	T1 B cell	GO:0002516	B cell deletion	RO:0002215	G2.17e batch 5: T1 B cells die on BCR engagement (negative selection of transitional cells)	
+CL:0000958	T1 B cell	GO:0002339	B cell selection	RO:0002215	G2.17e batch 5: T1 B cells pass a selection checkpoint in the spleen	
+CL:0000959	T2 B cell	GO:0042100	B cell proliferation	RO:0002215	G2.17e batch 5: T2 B cells proliferate and survive on BCR engagement, unlike T1	
+CL:0000959	T2 B cell	GO:0032613	interleukin-10 production	RO:0002215	G2.17e batch 5: T2 (T2-MZP) B cells produce IL-10 as regulatory B cells	
+CL:0000962	Bm2 B cell	GO:0042113	B cell activation	RO:0002215	G2.17e batch 5: Bm2 cells are naive B cells activated in extrafollicular areas (CL definition text)	
+CL:0000962	Bm2 B cell	GO:0042100	B cell proliferation	RO:0002215	G2.17e batch 5: activated Bm2 cells proliferate before entering the germinal centre	
+CL:0000963	Bm3-delta B cell	GO:0016446	somatic hypermutation of immunoglobulin genes	RO:0002215	G2.17e batch 5: IgD-positive tonsil centroblasts (Bm3-delta) carry heavily mutated V genes	
+CL:0000963	Bm3-delta B cell	GO:0042100	B cell proliferation	RO:0002215	G2.17e batch 5: Bm3-delta cells are proliferating germinal centre B cells	
+CL:0001051	CD4-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell	GO:0032633	interleukin-4 production	RO:0002215	G2.17e batch 5: CXCR3-CCR6- CD4 T cells are enriched for Th2 cells that produce IL-4	
+CL:0001051	CD4-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell	GO:0032634	interleukin-5 production	RO:0002215	G2.17e batch 5: CXCR3-CCR6- CD4 T cells are enriched for Th2 cells that produce IL-5	
+CL:0001052	CD8-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell	GO:0032633	interleukin-4 production	RO:0002215	G2.17e batch 5: CXCR3-CCR6- CD8 T cells are enriched for Tc2 cells that produce IL-4	
+CL:0001052	CD8-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell	GO:0032616	interleukin-13 production	RO:0002215	G2.17e batch 5: CXCR3-CCR6- CD8 T cells are enriched for Tc2 cells that produce IL-13	
+CL:0002047	fraction B precursor B cell	GO:0033152	immunoglobulin V(D)J recombination	RO:0002215	G2.17e batch 5: Hardy fraction B pro-B cells rearrange immunoglobulin heavy chain D to J	
+CL:0002048	late pro-B cell	GO:0033152	immunoglobulin V(D)J recombination	RO:0002215	G2.17e batch 5: late pro-B cells rearrange immunoglobulin heavy chain V to DJ	
+CL:0002049	fraction C precursor B cell	GO:0033152	immunoglobulin V(D)J recombination	RO:0002215	G2.17e batch 5: Hardy fraction C pro-B cells rearrange immunoglobulin heavy chain V to DJ	
+CL:0002050	fraction C' precursor B cell	GO:0042100	B cell proliferation	RO:0002215	G2.17e batch 5: Hardy fraction C' large pre-B cells proliferate on pre-BCR signals	
+CL:0002050	fraction C' precursor B cell	GO:0002331	pre-B cell allelic exclusion	RO:0002215	G2.17e batch 5: the pre-BCR of fraction C' cells stops further heavy chain rearrangement	
+CL:0002052	fraction D precursor B cell	GO:0033152	immunoglobulin V(D)J recombination	RO:0002215	G2.17e batch 5: Hardy fraction D small pre-B cells rearrange immunoglobulin light chains	
+CL:0002054	fraction E immature B cell	GO:0002452	B cell receptor editing	RO:0002215	G2.17e batch 5: Hardy fraction E immature B cells undergo receptor editing	
+CL:0002054	fraction E immature B cell	GO:0002516	B cell deletion	RO:0002215	G2.17e batch 5: autoreactive fraction E cells are deleted	
+CL:0002400	fraction B/C precursor B cell	GO:0033152	immunoglobulin V(D)J recombination	RO:0002215	G2.17e batch 5: Hardy fraction B/C pro-B cells rearrange immunoglobulin heavy chain genes	
+CL:0000952	preBCR-positive large pre-B-II cell	GO:0042100	B cell proliferation	RO:0002215	G2.17e batch 5: pre-BCR-positive large pre-B-II cells expand clonally on pre-BCR signals	
+CL:0000952	preBCR-positive large pre-B-II cell	GO:0002331	pre-B cell allelic exclusion	RO:0002215	G2.17e batch 5: pre-BCR signals in large pre-B-II cells enforce heavy chain allelic exclusion	
+CL:0000955	pre-B-II cell	GO:0033152	immunoglobulin V(D)J recombination	RO:0002215	G2.17e batch 5: small pre-B-II cells rearrange immunoglobulin light chain genes	
+CL:0000955	pre-B-II cell	GO:0042100	B cell proliferation	RO:0002215	G2.17e batch 5: large pre-B-II cells proliferate	
+CL:0002423	DN2a thymocyte	GO:0042098	T cell proliferation	RO:0002215	G2.17e batch 5: Kit-high DN2a thymocytes expand before T-lineage commitment	
+CL:0002423	DN2a thymocyte	GO:0033153	T cell receptor V(D)J recombination	RO:0002215	G2.17e batch 5: DN2 thymocytes begin TCR gamma, delta and beta rearrangement	
+CL:0002424	DN2b thymocyte	GO:0033153	T cell receptor V(D)J recombination	RO:0002215	G2.17e batch 5: committed DN2b thymocytes rearrange TCR gamma, delta and beta genes	
+CL:0002424	DN2b thymocyte	GO:0042098	T cell proliferation	RO:0002215	G2.17e batch 5: DN2b thymocytes proliferate	
+CL:0002345	CD27-low, CD11b-low immature natural killer cell, mouse	GO:0001787	natural killer cell proliferation	RO:0002215	G2.17e batch 5: CD27-CD11b- NK cells are the most immature, proliferating mouse NK subset	
+CL:0002345	CD27-low, CD11b-low immature natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	RO:0002215	G2.17e batch 5: CD27-CD11b- NK cells' cytotoxic capacity (searched; may be low)	
+CL:0002346	Dx5-negative, NK1.1-positive immature natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	RO:0002215	G2.17e batch 5: DX5- NK1.1+ liver NK cells kill through TRAIL	
+CL:0002346	Dx5-negative, NK1.1-positive immature natural killer cell, mouse	GO:0032609	type II interferon production	RO:0002215	G2.17e batch 5: DX5- NK1.1+ NK cells produce IFN-gamma	
+CL:0002126	CD25-positive, CD27-positive immature gamma-delta T cell	GO:0032609	type II interferon production	RO:0002215	G2.17e batch 5: CD27-positive gamma-delta thymocytes are programmed to produce IFN-gamma	
+CL:0002126	CD25-positive, CD27-positive immature gamma-delta T cell	GO:0046629	gamma-delta T cell activation	RO:0002215	G2.17e batch 5: CD25-positive gamma-delta thymocytes respond to TCR signals	
+CL:0002117	IgG-negative class switched memory B cell	GO:0002377	immunoglobulin production	RO:0002215	G2.17e batch 5: IgG-negative (IgA or IgE) switched memory B cells produce class-switched antibody	
+CL:0002117	IgG-negative class switched memory B cell	GO:0006959	humoral immune response	RO:0002215	G2.17e batch 5: IgG-negative switched memory B cells take part in secondary humoral responses	
+CL:0000582	neutrophilic metamyelocyte	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 7: metamyelocytes and other immature neutrophils phagocytose bacteria	
+CL:0000582	neutrophilic metamyelocyte	GO:0045730	respiratory burst	RO:0002215	G2.17e batch 7: immature neutrophils released in sepsis produce reactive oxygen species	
+CL:0000582	neutrophilic metamyelocyte	GO:0030593	neutrophil chemotaxis	RO:0002215	G2.17e batch 7: metamyelocytes migrate towards chemoattractants as they mature	
+CL:0000769	basophilic metamyelocyte	GO:0001821	histamine secretion	RO:0002215	G2.17e batch 7: basophil precursors store and release histamine	
+CL:0000769	basophilic metamyelocyte	GO:0002561	basophil degranulation	RO:0002215	G2.17e batch 7: late basophil precursors degranulate	
+CL:0000773	eosinophilic metamyelocyte	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 7: immature eosinophils phagocytose particles	
+CL:0000773	eosinophilic metamyelocyte	GO:0043308	eosinophil degranulation	RO:0002215	G2.17e batch 7: late eosinophil precursors carry and release specific granules	
+CL:0000953	preBCR-negative large pre-B-II cell	GO:0042100	B cell proliferation	RO:0002215	G2.17e batch 7: large pre-B-II cells cycle; those without a pre-BCR proliferate less	
+CL:0000953	preBCR-negative large pre-B-II cell	GO:0001783	B cell apoptotic process	RO:0002215	G2.17e batch 7: pre-B cells that fail to make a pre-BCR die	
+CL:0000961	Bm1 B cell	GO:0042113	B cell activation	RO:0002215	G2.17e batch 7: Bm1 naive B cells are activated in extrafollicular areas by antigen and T cell help (CL definition)	
+CL:0000961	Bm1 B cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 7: naive tonsil B cells present antigen to CD4 T cells	
+CL:0000966	Bm4 B cell	GO:0002339	B cell selection	RO:0002215	G2.17e batch 7: Bm4 centrocytes are selected for antigen affinity in the light zone	
+CL:0000966	Bm4 B cell	GO:0045190	isotype switching	RO:0002215	G2.17e batch 7: Bm4 cells undergo class switching	
+CL:0000967	Bm5 B cell	GO:0002377	immunoglobulin production	RO:0002215	G2.17e batch 7: Bm5 memory B cells secrete antibody after restimulation	
+CL:0000967	Bm5 B cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 7: memory B cells present antigen to T cells	
+CL:0000997	immature CD8-alpha-negative CD11b-positive dendritic cell	GO:0006897	endocytosis	RO:0002215	G2.17e batch 7: immature CD11b-positive DCs take up antigen	
+CL:0000997	immature CD8-alpha-negative CD11b-positive dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 7: CD8-alpha-negative CD11b-positive DCs present antigen on MHC II	
+CL:0001001	immature CD8-alpha-negative CD11b-negative dendritic cell	GO:0006897	endocytosis	RO:0002215	G2.17e batch 7: immature double-negative DCs take up antigen	
+CL:0001001	immature CD8-alpha-negative CD11b-negative dendritic cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 7: double-negative DCs present antigen	
+CL:0001004	immature CD8-alpha-positive CD11b-negative dendritic cell	GO:0006909	phagocytosis	RO:0002215	G2.17e batch 7: immature CD8-alpha-positive DCs take up dying cells	
+CL:0001004	immature CD8-alpha-positive CD11b-negative dendritic cell	GO:0042590	antigen processing and presentation of exogenous peptide antigen via MHC class I	RO:0002215	G2.17e batch 7: CD8-alpha-positive DCs cross-present	
+CL:0001015	CD8-alpha-low Langerhans cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 7: CD8-alpha-low Langerhans cells in lymph nodes present skin antigens	
+CL:0001015	CD8-alpha-low Langerhans cell	GO:0036336	dendritic cell migration	RO:0002215	G2.17e batch 7: Langerhans cells migrate from skin to draining lymph nodes	
+CL:0001018	immature CD8-alpha-low Langerhans cell	GO:0006897	endocytosis	RO:0002215	G2.17e batch 7: immature Langerhans cells take up antigen	
+CL:0001018	immature CD8-alpha-low Langerhans cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.17e batch 7: immature Langerhans cells process antigen	
+CL:0001020	mature CD8-alpha-low Langerhans cell	GO:0050870	positive regulation of T cell activation	RO:0002215	G2.17e batch 7: mature Langerhans cells prime T cells	
+CL:0001020	mature CD8-alpha-low Langerhans cell	GO:0036336	dendritic cell migration	RO:0002215	G2.17e batch 7: mature Langerhans cells migrate to lymph nodes	
+CL:0001074	CD34-positive, CD56-positive, CD117-positive common innate lymphoid precursor, human	GO:0008283	cell population proliferation	RO:0002215	G2.17e batch 7: CD34+ CD117+ ILC precursors proliferate in culture	
+CL:0001074	CD34-positive, CD56-positive, CD117-positive common innate lymphoid precursor, human	GO:0032626	interleukin-22 production	RO:0002215	G2.17e batch 7: human CD34+ CD117+ tonsil precursors produce IL-22	
+CL:0002056	fraction F mature B cell	GO:0042113	B cell activation	RO:0002215	G2.17e batch 7: mature recirculating (Hardy fraction F) B cells respond to antigen	
+CL:0002056	fraction F mature B cell	GO:0002377	immunoglobulin production	RO:0002215	G2.17e batch 7: fraction F B cells secrete antibody after activation	
+CL:0002344	CD56-negative, CD161-positive immature natural killer cell, human	GO:0032626	interleukin-22 production	RO:0002215	G2.17e batch 7: stage 3 immature NK cells produce IL-22 rather than IFN-gamma	
+CL:0002344	CD56-negative, CD161-positive immature natural killer cell, human	GO:0008283	cell population proliferation	RO:0002215	G2.17e batch 7: stage 3 NK precursors proliferate	
 # G2.18d batch 1 (tissue cells with a definition paper but no marker or function): pinned from the CL definition and its open-access papers, read in full text
-CL:0000779	multinuclear osteoclast	GO:0030574	collagen catabolic process	G2.18d: multinucleated osteoclasts degrade bone collagen with cathepsin K (PMID 29379067); bone resorption is its parent's function (D9)	29379067
-CL:0020001	V1delta gamma-delta T cell	GO:0001913	T cell mediated cytotoxicity	CL definition: "potent cytotoxic capabilities through perforin/granzyme and death receptor pathways" (PMID 37989744)	37989744|29680462
-CL:0020001	V1delta gamma-delta T cell	GO:0032609	type II interferon production	G2.18d: Vdelta1 T cells produce IFN-gamma (PMIDs 29680462, 37989744)	37989744
-CL:0020033	stem cell memory CD4-positive, alpha-beta T cell	GO:0042098	T cell proliferation	CL definition: self-renewal; Gattinoni et al. 2011 (PMID 21926977): enhanced proliferative capacity	21926977
-CL:0020033	stem cell memory CD4-positive, alpha-beta T cell	GO:0019827	stem cell population maintenance	CL definition: "exhibits self-renewal and multipotent differentiation capacity"	21926977
-CL:0020034	stem cell memory CD8-positive, alpha-beta T cell	GO:0042098	T cell proliferation	CL definition, as the CD4 cell; Gattinoni et al. 2009 (PMID 19525962): proliferative capacity exceeding central and effector memory	21926977|19525962
-CL:0020034	stem cell memory CD8-positive, alpha-beta T cell	GO:0019827	stem cell population maintenance	CL definition: "exhibits self-renewal and multipotent differentiation capacity"	21926977|19525962
-CL:3000001	Hofbauer cell	GO:0001525	angiogenesis	CL definition: growth factors "that support vasculogenesis, angiogenesis"; PMID 30498493: Hofbauer cells are pro-angiogenic (VEGF)	30498493|35438172
-CL:4033038	lung resident memory CD4-positive, alpha-beta T cell	GO:0051607	defense response to virus	G2.18d: Turner et al. 2014 (PMID 24064670): lung resident memory CD4 T cells mediated optimal protection to influenza	24064670
-CL:4033039	lung resident memory CD8-positive, alpha-beta T cell	GO:0051607	defense response to virus	G2.18d: PMID 28418771: lung CD8 TRM provide local protection against respiratory virus reinfection	28418771
-CL:4033039	lung resident memory CD8-positive, alpha-beta T cell	GO:0001913	T cell mediated cytotoxicity	G2.18d: lung CD8 TRM kill virus-infected cells (PMID 28418771)	28418771
-CL:4033043	lung interstitial macrophage	GO:0019882	antigen processing and presentation	CL definition: "contributes to barrier immunity through antigen presentation"	35017701|36211428
-CL:4033043	lung interstitial macrophage	GO:0048771	tissue remodeling	CL definition: "This cell performs tissue remodeling"	35017701|36211428
-CL:4033065	preplasmablast	GO:0042100	B cell proliferation	G2.18d: PMID 30755708: EZH2 keeps preplasmablasts in a transitory proliferative state that supports their amplification	30755708
-CL:4033086	lipid-associated macrophage	GO:0019915	lipid storage	CL definition: "lipid accumulation"; PMID 35712121	35712121
-CL:4033086	lipid-associated macrophage	GO:0006909	phagocytosis	CL definition: "enhancing phagocytosis"; PMID 35712121	35712121
-CL:4033087	placental resident macrophage	GO:0060135	maternal process involved in female pregnancy	CL definition: "helps preventing immunological rejection of the fetus"; PMID 39007150	39007150
-CL:4033088	decidual resident macrophage	GO:0007566	embryo implantation	CL definition: "The main functions of a decidual macrophage are implantation, placental development, immune regulation and vascular remodeling"	39007150
-CL:4033088	decidual resident macrophage	GO:0001893	maternal placenta development	CL definition, as embryo implantation	39007150
-CL:4033094	age-associated B cell	GO:0034154	toll-like receptor 7 signaling pathway	CL definition: "responds to TLR stimuli"; age-associated B cells depend on TLR7 (PMID 30873171); immunoglobulin production is a candidate of its parent memory B cell (D9)	30873171|35298565
-CL:4033094	age-associated B cell	GO:0019882	antigen processing and presentation	G2.18d: age-associated B cells are potent antigen presenting cells (PMID 30873171)	30873171
-CL:4042003	border associated macrophage	GO:1905603	regulation of blood-brain barrier permeability	CL definition: "participates in immune surveillance and in the regulation of the blood brain barrier"; phagocytosis and antigen presentation are candidates of its child perivascular macrophage (D9)	37232741|37626977
-CL:4047101	liver-resident natural killer cell	GO:0042267	natural killer cell mediated cytotoxicity	G2.18d: liver-resident NK cells kill (PMIDs 26639736, 31114585); the parent's natural killer cell mediated immunity is a broader term	26639736|31114585
-CL:4047101	liver-resident natural killer cell	GO:0032609	type II interferon production	G2.18d: liver-resident NK cells produce IFN-gamma (PMID 32351704)	32351704|34230995
-CL:4052028	uterine natural killer cell	GO:0001525	angiogenesis	G2.18d: uterine NK cells secrete angiogenic factors (VEGF, PlGF) in the endometrium and decidua (PMID 35720413)	35720413|39198675
-CL:4052028	uterine natural killer cell	GO:0060135	maternal process involved in female pregnancy	G2.18d: uterine NK cells support spiral artery remodelling and trophoblast invasion (PMID 39198675)	39198675
-CL:4072015	monocyte-derived Kupffer cell	GO:0006909	phagocytosis	G2.18d: monocyte-derived Kupffer cells take on resident Kupffer cell functions (PMIDs 26813785, 31561945); erythrocyte clearance is its parent's function (D9)	26813785|31561945
-CL:4072015	monocyte-derived Kupffer cell	GO:0042060	wound healing	CL definition: "key roles in tissue repair and fibrosis attenuation" (PMID 37740916)	37740916
-CL:4033042	metallothionein-positive alveolar macrophage	GO:0071294	cellular response to zinc ion	G2.18d: metallothioneins bind zinc; a long shot, as the HLCA defines the cell only by expression (PMID 37291214)	37291214
+CL:0000779	multinuclear osteoclast	GO:0030574	collagen catabolic process	RO:0002215	G2.18d: multinucleated osteoclasts degrade bone collagen with cathepsin K (PMID 29379067); bone resorption is its parent's function (D9)	29379067
+CL:0020001	V1delta gamma-delta T cell	GO:0001913	T cell mediated cytotoxicity	RO:0002215	CL definition: "potent cytotoxic capabilities through perforin/granzyme and death receptor pathways" (PMID 37989744)	37989744|29680462
+CL:0020001	V1delta gamma-delta T cell	GO:0032609	type II interferon production	RO:0002215	G2.18d: Vdelta1 T cells produce IFN-gamma (PMIDs 29680462, 37989744)	37989744
+CL:0020033	stem cell memory CD4-positive, alpha-beta T cell	GO:0042098	T cell proliferation	RO:0002215	CL definition: self-renewal; Gattinoni et al. 2011 (PMID 21926977): enhanced proliferative capacity	21926977
+CL:0020033	stem cell memory CD4-positive, alpha-beta T cell	GO:0019827	stem cell population maintenance	RO:0002215	CL definition: "exhibits self-renewal and multipotent differentiation capacity"	21926977
+CL:0020034	stem cell memory CD8-positive, alpha-beta T cell	GO:0042098	T cell proliferation	RO:0002215	CL definition, as the CD4 cell; Gattinoni et al. 2009 (PMID 19525962): proliferative capacity exceeding central and effector memory	21926977|19525962
+CL:0020034	stem cell memory CD8-positive, alpha-beta T cell	GO:0019827	stem cell population maintenance	RO:0002215	CL definition: "exhibits self-renewal and multipotent differentiation capacity"	21926977|19525962
+CL:3000001	Hofbauer cell	GO:0001525	angiogenesis	RO:0002215	CL definition: growth factors "that support vasculogenesis, angiogenesis"; PMID 30498493: Hofbauer cells are pro-angiogenic (VEGF)	30498493|35438172
+CL:4033038	lung resident memory CD4-positive, alpha-beta T cell	GO:0051607	defense response to virus	RO:0002215	G2.18d: Turner et al. 2014 (PMID 24064670): lung resident memory CD4 T cells mediated optimal protection to influenza	24064670
+CL:4033039	lung resident memory CD8-positive, alpha-beta T cell	GO:0051607	defense response to virus	RO:0002215	G2.18d: PMID 28418771: lung CD8 TRM provide local protection against respiratory virus reinfection	28418771
+CL:4033039	lung resident memory CD8-positive, alpha-beta T cell	GO:0001913	T cell mediated cytotoxicity	RO:0002215	G2.18d: lung CD8 TRM kill virus-infected cells (PMID 28418771)	28418771
+CL:4033043	lung interstitial macrophage	GO:0019882	antigen processing and presentation	RO:0002215	CL definition: "contributes to barrier immunity through antigen presentation"	35017701|36211428
+CL:4033043	lung interstitial macrophage	GO:0048771	tissue remodeling	RO:0002215	CL definition: "This cell performs tissue remodeling"	35017701|36211428
+CL:4033065	preplasmablast	GO:0042100	B cell proliferation	RO:0002215	G2.18d: PMID 30755708: EZH2 keeps preplasmablasts in a transitory proliferative state that supports their amplification	30755708
+CL:4033086	lipid-associated macrophage	GO:0019915	lipid storage	RO:0002215	CL definition: "lipid accumulation"; PMID 35712121	35712121
+CL:4033086	lipid-associated macrophage	GO:0006909	phagocytosis	RO:0002215	CL definition: "enhancing phagocytosis"; PMID 35712121	35712121
+CL:4033087	placental resident macrophage	GO:0060135	maternal process involved in female pregnancy	RO:0002215	CL definition: "helps preventing immunological rejection of the fetus"; PMID 39007150	39007150
+CL:4033088	decidual resident macrophage	GO:0007566	embryo implantation	RO:0002215	CL definition: "The main functions of a decidual macrophage are implantation, placental development, immune regulation and vascular remodeling"	39007150
+CL:4033088	decidual resident macrophage	GO:0001893	maternal placenta development	RO:0002215	CL definition, as embryo implantation	39007150
+CL:4033094	age-associated B cell	GO:0034154	toll-like receptor 7 signaling pathway	RO:0002215	CL definition: "responds to TLR stimuli"; age-associated B cells depend on TLR7 (PMID 30873171); immunoglobulin production is a candidate of its parent memory B cell (D9)	30873171|35298565
+CL:4033094	age-associated B cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.18d: age-associated B cells are potent antigen presenting cells (PMID 30873171)	30873171
+CL:4042003	border associated macrophage	GO:1905603	regulation of blood-brain barrier permeability	RO:0002215	CL definition: "participates in immune surveillance and in the regulation of the blood brain barrier"; phagocytosis and antigen presentation are candidates of its child perivascular macrophage (D9)	37232741|37626977
+CL:4047101	liver-resident natural killer cell	GO:0042267	natural killer cell mediated cytotoxicity	RO:0002215	G2.18d: liver-resident NK cells kill (PMIDs 26639736, 31114585); the parent's natural killer cell mediated immunity is a broader term	26639736|31114585
+CL:4047101	liver-resident natural killer cell	GO:0032609	type II interferon production	RO:0002215	G2.18d: liver-resident NK cells produce IFN-gamma (PMID 32351704)	32351704|34230995
+CL:4052028	uterine natural killer cell	GO:0001525	angiogenesis	RO:0002215	G2.18d: uterine NK cells secrete angiogenic factors (VEGF, PlGF) in the endometrium and decidua (PMID 35720413)	35720413|39198675
+CL:4052028	uterine natural killer cell	GO:0060135	maternal process involved in female pregnancy	RO:0002215	G2.18d: uterine NK cells support spiral artery remodelling and trophoblast invasion (PMID 39198675)	39198675
+CL:4072015	monocyte-derived Kupffer cell	GO:0006909	phagocytosis	RO:0002215	G2.18d: monocyte-derived Kupffer cells take on resident Kupffer cell functions (PMIDs 26813785, 31561945); erythrocyte clearance is its parent's function (D9)	26813785|31561945
+CL:4072015	monocyte-derived Kupffer cell	GO:0042060	wound healing	RO:0002215	CL definition: "key roles in tissue repair and fibrosis attenuation" (PMID 37740916)	37740916
+CL:4033042	metallothionein-positive alveolar macrophage	GO:0071294	cellular response to zinc ion	RO:0002215	G2.18d: metallothioneins bind zinc; a long shot, as the HLCA defines the cell only by expression (PMID 37291214)	37291214
 # G2.18d batch 2 (tissue cells with a definition paper but no marker or function): pinned from the CL definition and reviews; no row is a marker or function of the cell's CL parent or child (D9)
-CL:0000484	connective tissue type mast cell	GO:0043303	mast cell degranulation	G2.18d: connective tissue mast cells degranulate through MRGPRB2 in pseudo-allergic reactions (PMID 25517090); heparin synthesis and histamine secretion are its parent's functions (D9)	25517090|26779180
-CL:0000778	mononuclear osteoclast	GO:0072675	osteoclast fusion	CL definition: "precursor of multinuclear osteoclasts"; mononuclear osteoclasts fuse through DC-STAMP (PMIDs 16061724, 32784443); bone resorption is its parent's function (D9)	32784443|16061724
-CL:0001068	ILC1	GO:0042832	defense response to protozoan	G2.18d: ILC1 protect against Toxoplasma gondii (PMIDs 31393266, 27785129); type II interferon and TNF production are its parent's and child's functions (D9)	31393266|27785129
-CL:0002678	memory regulatory T cell	GO:0050728	negative regulation of inflammatory response	G2.18d: Rosenblum et al. 2011 (PMID 22121024): memory Treg cells suppress autoimmune tissue inflammation; its parent's negative regulation of immune response is a broader term	22121024
-CL:0009062	germinal center T cell	GO:0002467	germinal center formation	G2.18d: Bcl-6-expressing Tfh cells are needed for germinal centers (PMID 32877699); help for immunoglobulin production and isotype switching are its parent's functions (D9)	32877699|21739669
-CL:0011114	segmented neutrophil of bone marrow	GO:1990266	neutrophil migration	G2.18d: the bone marrow reserve pool of segmented neutrophils is released into the blood (PMID 32719519)	32719519
-CL:0011114	segmented neutrophil of bone marrow	GO:0006909	phagocytosis	G2.18d: bone marrow segmented neutrophils are functionally mature phagocytes (PMID 32719519); its parent has regulation of phagocytosis, not phagocytosis	32719519
-CL:0019015	lung parenchyma resident eosinophil	GO:0002829	negative regulation of type 2 immune response	G2.18d: Mesnil et al. 2016 (PMID 27548519): lung-resident eosinophils inhibit Th2 sensitization to allergens	27548519
-CL:4033045	lung migratory dendritic cell	GO:0036336	dendritic cell migration	CL definition: "captures antigens in a lung and migrates to a lymph node or to the spleen" (PMID 34516781)	34516781
-CL:1000699	kidney resident dendritic cell	GO:0002465	peripheral tolerance induction	G2.18d: kidney dendritic cells take up filtered antigen and induce tolerance (PMID 25266210); antigen presentation and T cell activation are its parent's functions (D9)	25266210
-CL:2000054	hepatic pit cell	GO:0002420	natural killer cell mediated cytotoxicity directed against tumor cell target	G2.18d: pit cells kill tumour cells in the liver sinusoid (PMID 9408963); its parent's natural killer cell mediated cytotoxicity is a broader term	9408963
-CL:4042006	dural macrophage	GO:0006909	phagocytosis	CL definition: "This macrophage phagocytoses intruding pathogens and foreign molecules" (PMID 31061494)	31061494|29731353
-CL:4082001	pancreatic islet macrophage	GO:1904692	positive regulation of type B pancreatic cell proliferation	G2.18d: islet macrophages drive beta cell proliferation (PMID 31836875)	31836875
-CL:0002150	epithelioid macrophage	GO:0002432	granuloma formation	CL definition: aggregates of these cells "characterize ... granulomatous inflammation" (PMIDs 35320930, 39717773)	35320930|39717773
-CL:0002060	melanophage	GO:0006909	phagocytosis	CL definition: "obtains the pigment by phagocytosis of melanosomes"; its parent has no function	28229253
-CL:0000864	tissue-resident macrophage	GO:0001894	tissue homeostasis	G2.18d: resident macrophages maintain tissue homeostasis (PMID 29286292); phagocytosis is its parent macrophage's function (D9)	29286292
-CL:0000975	short lived plasma cell	GO:0002377	immunoglobulin production	G2.18d: short-lived plasma cells give the early wave of antibody (PMIDs 31024553, 29556239)	31024553|29556239
-CL:0009044	lymphocyte of small intestine lamina propria	GO:0002385	mucosal immune response	CL definition: "the effector compartments of the gut mucosal immune system" (PMID 26551552)	26551552|10544196
+CL:0000484	connective tissue type mast cell	GO:0043303	mast cell degranulation	RO:0002215	G2.18d: connective tissue mast cells degranulate through MRGPRB2 in pseudo-allergic reactions (PMID 25517090); heparin synthesis and histamine secretion are its parent's functions (D9)	25517090|26779180
+CL:0000778	mononuclear osteoclast	GO:0072675	osteoclast fusion	RO:0002215	CL definition: "precursor of multinuclear osteoclasts"; mononuclear osteoclasts fuse through DC-STAMP (PMIDs 16061724, 32784443); bone resorption is its parent's function (D9)	32784443|16061724
+CL:0001068	ILC1	GO:0042832	defense response to protozoan	RO:0002215	G2.18d: ILC1 protect against Toxoplasma gondii (PMIDs 31393266, 27785129); type II interferon and TNF production are its parent's and child's functions (D9)	31393266|27785129
+CL:0002678	memory regulatory T cell	GO:0050728	negative regulation of inflammatory response	RO:0002215	G2.18d: Rosenblum et al. 2011 (PMID 22121024): memory Treg cells suppress autoimmune tissue inflammation; its parent's negative regulation of immune response is a broader term	22121024
+CL:0009062	germinal center T cell	GO:0002467	germinal center formation	RO:0002215	G2.18d: Bcl-6-expressing Tfh cells are needed for germinal centers (PMID 32877699); help for immunoglobulin production and isotype switching are its parent's functions (D9)	32877699|21739669
+CL:0011114	segmented neutrophil of bone marrow	GO:1990266	neutrophil migration	RO:0002215	G2.18d: the bone marrow reserve pool of segmented neutrophils is released into the blood (PMID 32719519)	32719519
+CL:0011114	segmented neutrophil of bone marrow	GO:0006909	phagocytosis	RO:0002215	G2.18d: bone marrow segmented neutrophils are functionally mature phagocytes (PMID 32719519); its parent has regulation of phagocytosis, not phagocytosis	32719519
+CL:0019015	lung parenchyma resident eosinophil	GO:0002829	negative regulation of type 2 immune response	RO:0002215	G2.18d: Mesnil et al. 2016 (PMID 27548519): lung-resident eosinophils inhibit Th2 sensitization to allergens	27548519
+CL:4033045	lung migratory dendritic cell	GO:0036336	dendritic cell migration	RO:0002215	CL definition: "captures antigens in a lung and migrates to a lymph node or to the spleen" (PMID 34516781)	34516781
+CL:1000699	kidney resident dendritic cell	GO:0002465	peripheral tolerance induction	RO:0002215	G2.18d: kidney dendritic cells take up filtered antigen and induce tolerance (PMID 25266210); antigen presentation and T cell activation are its parent's functions (D9)	25266210
+CL:2000054	hepatic pit cell	GO:0002420	natural killer cell mediated cytotoxicity directed against tumor cell target	RO:0002215	G2.18d: pit cells kill tumour cells in the liver sinusoid (PMID 9408963); its parent's natural killer cell mediated cytotoxicity is a broader term	9408963
+CL:4042006	dural macrophage	GO:0006909	phagocytosis	RO:0002215	CL definition: "This macrophage phagocytoses intruding pathogens and foreign molecules" (PMID 31061494)	31061494|29731353
+CL:4082001	pancreatic islet macrophage	GO:1904692	positive regulation of type B pancreatic cell proliferation	RO:0002215	G2.18d: islet macrophages drive beta cell proliferation (PMID 31836875)	31836875
+CL:0002150	epithelioid macrophage	GO:0002432	granuloma formation	RO:0002215	CL definition: aggregates of these cells "characterize ... granulomatous inflammation" (PMIDs 35320930, 39717773)	35320930|39717773
+CL:0002060	melanophage	GO:0006909	phagocytosis	RO:0002215	CL definition: "obtains the pigment by phagocytosis of melanosomes"; its parent has no function	28229253
+CL:0000864	tissue-resident macrophage	GO:0001894	tissue homeostasis	RO:0002215	G2.18d: resident macrophages maintain tissue homeostasis (PMID 29286292); phagocytosis is its parent macrophage's function (D9)	29286292
+CL:0000975	short lived plasma cell	GO:0002377	immunoglobulin production	RO:0002215	G2.18d: short-lived plasma cells give the early wave of antibody (PMIDs 31024553, 29556239)	31024553|29556239
+CL:0009044	lymphocyte of small intestine lamina propria	GO:0002385	mucosal immune response	RO:0002215	CL definition: "the effector compartments of the gut mucosal immune system" (PMID 26551552)	26551552|10544196
 # G2.18d batch 3 (the group-C cells left unpinned after batch 2): pinned from the CL definition, its papers and reviews; no row is a marker or function of the cell's CL parent or child (D9). Left out: band form basophil and eosinophil (no paper on either stage), the 2 odontoclasts (TRAP and cathepsin K are their parents'; GO has no tooth resorption), immature NK cell (its parent and children hold the NK receptors), immature microglial cell (CD34 only; every function is microglia's), Peyer's patch follicular dendritic cell (its parent holds every FDC marker), mantle zone B cell (IgD and IgM are B cell's), exhausted T cell (PD-1 is its children's; exhaustion is loss of function), M0 macrophage, Vgamma1.1+ Vdelta6.3- thymocyte, MALT macrophage (its children hold CD68 and CD163)
-CL:0000878	central nervous system macrophage	GO:0002383	immune response in brain or nervous system	G2.18d: CNS macrophages are the innate immune cells of the brain and its borders (PMIDs 27135602, 38347231); phagocytosis is its child microglia's (D9)	27135602|38347231
-CL:0002412	Vgamma1.1-positive, Vdelta6.3-positive thymocyte	GO:0032633	interleukin-4 production	G2.18d: Vgamma1.1 Vdelta6.3 gamma-delta NKT-like cells make IL-4 (PMIDs 19617548, 20174563); type II interferon production is its parent's (D9)	19617548|20174563|36926655
-CL:0009014	Peyer's patch lymphocyte	GO:0002387	immune response in gut-associated lymphoid tissue	G2.18d: the CL definition: Peyer's patch lymphocytes drive the immune response to antigens sampled from the gut lumen (PMIDs 23525039, 9252325)	23525039|9252325
-CL:4030030	peripheral blood lymphocyte	GO:0046651	lymphocyte proliferation	G2.18d: peripheral blood lymphocytes proliferate in response to mitogens and antigens (PMID 31092833); its parent blood lymphocyte has no function	31092833
-CL:4033064	uterine resident macrophage	GO:0048771	tissue remodeling	G2.18d: endometrial macrophages take part in cyclical breakdown and repair of the endometrium (PMIDs 36113384, 42651830); tissue homeostasis is its parent's (D9)	36113384|42651830
-CL:4042004	choroid epiplexus macrophage	GO:0006909	phagocytosis	G2.18d: PMID 38347231: tracer injections into the CSF show the phagocytic capacity of epiplexus macrophages; its parent's scavenger receptor activity is a molecular function	38347231|37232741
-CL:4042005	stromal choroid plexus macrophage	GO:0019882	antigen processing and presentation	G2.18d: stromal choroid plexus macrophages are MHCII-high and sample the blood-CSF barrier stroma (PMIDs 37232741, 38347231)	37232741|38347231
+CL:0000878	central nervous system macrophage	GO:0002383	immune response in brain or nervous system	RO:0002215	G2.18d: CNS macrophages are the innate immune cells of the brain and its borders (PMIDs 27135602, 38347231); phagocytosis is its child microglia's (D9)	27135602|38347231
+CL:0002412	Vgamma1.1-positive, Vdelta6.3-positive thymocyte	GO:0032633	interleukin-4 production	RO:0002215	G2.18d: Vgamma1.1 Vdelta6.3 gamma-delta NKT-like cells make IL-4 (PMIDs 19617548, 20174563); type II interferon production is its parent's (D9)	19617548|20174563|36926655
+CL:0009014	Peyer's patch lymphocyte	GO:0002387	immune response in gut-associated lymphoid tissue	RO:0002215	G2.18d: the CL definition: Peyer's patch lymphocytes drive the immune response to antigens sampled from the gut lumen (PMIDs 23525039, 9252325)	23525039|9252325
+CL:4030030	peripheral blood lymphocyte	GO:0046651	lymphocyte proliferation	RO:0002215	G2.18d: peripheral blood lymphocytes proliferate in response to mitogens and antigens (PMID 31092833); its parent blood lymphocyte has no function	31092833
+CL:4033064	uterine resident macrophage	GO:0048771	tissue remodeling	RO:0002215	G2.18d: endometrial macrophages take part in cyclical breakdown and repair of the endometrium (PMIDs 36113384, 42651830); tissue homeostasis is its parent's (D9)	36113384|42651830
+CL:4042004	choroid epiplexus macrophage	GO:0006909	phagocytosis	RO:0002215	G2.18d: PMID 38347231: tracer injections into the CSF show the phagocytic capacity of epiplexus macrophages; its parent's scavenger receptor activity is a molecular function	38347231|37232741
+CL:4042005	stromal choroid plexus macrophage	GO:0019882	antigen processing and presentation	RO:0002215	G2.18d: stromal choroid plexus macrophages are MHCII-high and sample the blood-CSF barrier stroma (PMIDs 37232741, 38347231)	37232741|38347231
 # G2.19f batch 1 (processes no GO annotation line states, whose GO logical definition names a G2 cell): the cell and process of that definition, seeded with the GO definition's own papers; a sound quote counts the process and gives the cell a function
-CL:0000767	basophil	GO:0002557	histamine secretion by basophil	G2.19f: GO logical definition (process has causal agent basophil); route doc group 9	
-CL:0000767	basophil	GO:0002561	basophil degranulation	G2.19f: GO logical definition (occurs in basophil); route doc group 6	
-CL:0000545	T-helper 1 cell	GO:0035744	T-helper 1 cell cytokine production	G2.19f: GO logical definition (process has causal agent T-helper 1 cell); route doc group 8	
-CL:0000545	T-helper 1 cell	GO:0035706	T-helper 1 cell chemotaxis	G2.19f: GO logical definition (results in movement of T-helper 1 cell); route doc group 9	
-CL:0000546	T-helper 2 cell	GO:0035745	T-helper 2 cell cytokine production	G2.19f: GO logical definition (process has causal agent T-helper 2 cell); route doc group 8	
-CL:0000546	T-helper 2 cell	GO:0035707	T-helper 2 cell chemotaxis	G2.19f: GO logical definition (results in movement of T-helper 2 cell); route doc group 9	
-CL:0000129	microglial cell	GO:0090634	microglial cell mediated cytotoxicity	G2.19f: GO logical definition (process has causal agent microglial cell); route doc group 6	19100238
-CL:0000236	B cell	GO:0002368	B cell cytokine production	G2.19f: GO logical definition (process has causal agent B cell); route doc group 8	
-CL:0000236	B cell	GO:0001769	establishment of B cell polarity	G2.19f: GO logical definition (occurs in B cell); route doc group 9	12615889|9692889
-CL:0000623	natural killer cell	GO:0002370	natural killer cell cytokine production	G2.19f: GO logical definition (process has causal agent natural killer cell); route doc group 8	
-CL:0000623	natural killer cell	GO:0002423	natural killer cell mediated immune response to tumor cell	G2.19f: GO logical definition (process has causal agent natural killer cell); route doc group 8	16730260
-CL:0000451	dendritic cell	GO:0002371	dendritic cell cytokine production	G2.19f: GO logical definition (process has causal agent dendritic cell); route doc group 8	
-CL:0000784	plasmacytoid dendritic cell	GO:0002373	plasmacytoid dendritic cell cytokine production	G2.19f: GO logical definition (process has causal agent plasmacytoid dendritic cell); route doc group 8	
-CL:0000235	macrophage	GO:0002472	macrophage antigen processing and presentation	G2.19f: GO logical definition (occurs in macrophage); route doc group 9	15771591
-CL:0000235	macrophage	GO:0010934	macrophage cytokine production	G2.19f: GO logical definition (occurs in macrophage); route doc group 8	
-CL:0000097	mast cell	GO:0032762	mast cell cytokine production	G2.19f: GO logical definition (occurs in mast cell); route doc group 8	
-CL:0000624	CD4-positive, alpha-beta T cell	GO:0035743	CD4-positive, alpha-beta T cell cytokine production	G2.19f: GO logical definition (process has causal agent CD4-positive, alpha-beta T cell); route doc group 8	
-CL:0000771	eosinophil	GO:0072682	eosinophil extravasation	G2.19f: GO logical definition (results in movement of eosinophil); route doc group 8	
-CL:0000782	myeloid dendritic cell	GO:0002372	myeloid dendritic cell cytokine production	G2.19f: GO logical definition (process has causal agent myeloid dendritic cell); route doc group 9	
-CL:0000453	Langerhans cell	GO:0002409	Langerhans cell chemotaxis	G2.19f: GO logical definition (results in movement of Langerhans cell); route doc group 9	16056255|16387601
-CL:0000576	monocyte	GO:0002471	monocyte antigen processing and presentation	G2.19f: GO logical definition (occurs in monocyte); route doc group 9	11200054
-CL:0000794	CD8-positive, alpha-beta cytotoxic T cell	GO:0035698	CD8-positive, alpha-beta cytotoxic T cell extravasation	G2.19f: GO logical definition (results in movement of CD8-positive, alpha-beta cytotoxic T cell); route doc group 9	
-CL:0000899	T-helper 17 cell	GO:0035699	T-helper 17 cell extravasation	G2.19f: GO logical definition (results in movement of T-helper 17 cell); route doc group 9	
-CL:0000912	helper T cell	GO:0035704	helper T cell chemotaxis	G2.19f: GO logical definition (results in movement of helper T cell); route doc group 9	
+CL:0000767	basophil	GO:0002557	histamine secretion by basophil	RO:0002215	G2.19f: GO logical definition (process has causal agent basophil); route doc group 9	
+CL:0000767	basophil	GO:0002561	basophil degranulation	RO:0002215	G2.19f: GO logical definition (occurs in basophil); route doc group 6	
+CL:0000545	T-helper 1 cell	GO:0035744	T-helper 1 cell cytokine production	RO:0002215	G2.19f: GO logical definition (process has causal agent T-helper 1 cell); route doc group 8	
+CL:0000545	T-helper 1 cell	GO:0035706	T-helper 1 cell chemotaxis	RO:0002215	G2.19f: GO logical definition (results in movement of T-helper 1 cell); route doc group 9	
+CL:0000546	T-helper 2 cell	GO:0035745	T-helper 2 cell cytokine production	RO:0002215	G2.19f: GO logical definition (process has causal agent T-helper 2 cell); route doc group 8	
+CL:0000546	T-helper 2 cell	GO:0035707	T-helper 2 cell chemotaxis	RO:0002215	G2.19f: GO logical definition (results in movement of T-helper 2 cell); route doc group 9	
+CL:0000129	microglial cell	GO:0090634	microglial cell mediated cytotoxicity	RO:0002215	G2.19f: GO logical definition (process has causal agent microglial cell); route doc group 6	19100238
+CL:0000236	B cell	GO:0002368	B cell cytokine production	RO:0002215	G2.19f: GO logical definition (process has causal agent B cell); route doc group 8	
+CL:0000236	B cell	GO:0001769	establishment of B cell polarity	RO:0002215	G2.19f: GO logical definition (occurs in B cell); route doc group 9	12615889|9692889
+CL:0000623	natural killer cell	GO:0002370	natural killer cell cytokine production	RO:0002215	G2.19f: GO logical definition (process has causal agent natural killer cell); route doc group 8	
+CL:0000623	natural killer cell	GO:0002423	natural killer cell mediated immune response to tumor cell	RO:0002215	G2.19f: GO logical definition (process has causal agent natural killer cell); route doc group 8	16730260
+CL:0000451	dendritic cell	GO:0002371	dendritic cell cytokine production	RO:0002215	G2.19f: GO logical definition (process has causal agent dendritic cell); route doc group 8	
+CL:0000784	plasmacytoid dendritic cell	GO:0002373	plasmacytoid dendritic cell cytokine production	RO:0002215	G2.19f: GO logical definition (process has causal agent plasmacytoid dendritic cell); route doc group 8	
+CL:0000235	macrophage	GO:0002472	macrophage antigen processing and presentation	RO:0002215	G2.19f: GO logical definition (occurs in macrophage); route doc group 9	15771591
+CL:0000235	macrophage	GO:0010934	macrophage cytokine production	RO:0002215	G2.19f: GO logical definition (occurs in macrophage); route doc group 8	
+CL:0000097	mast cell	GO:0032762	mast cell cytokine production	RO:0002215	G2.19f: GO logical definition (occurs in mast cell); route doc group 8	
+CL:0000624	CD4-positive, alpha-beta T cell	GO:0035743	CD4-positive, alpha-beta T cell cytokine production	RO:0002215	G2.19f: GO logical definition (process has causal agent CD4-positive, alpha-beta T cell); route doc group 8	
+CL:0000771	eosinophil	GO:0072682	eosinophil extravasation	RO:0002215	G2.19f: GO logical definition (results in movement of eosinophil); route doc group 8	
+CL:0000782	myeloid dendritic cell	GO:0002372	myeloid dendritic cell cytokine production	RO:0002215	G2.19f: GO logical definition (process has causal agent myeloid dendritic cell); route doc group 9	
+CL:0000453	Langerhans cell	GO:0002409	Langerhans cell chemotaxis	RO:0002215	G2.19f: GO logical definition (results in movement of Langerhans cell); route doc group 9	16056255|16387601
+CL:0000576	monocyte	GO:0002471	monocyte antigen processing and presentation	RO:0002215	G2.19f: GO logical definition (occurs in monocyte); route doc group 9	11200054
+CL:0000794	CD8-positive, alpha-beta cytotoxic T cell	GO:0035698	CD8-positive, alpha-beta cytotoxic T cell extravasation	RO:0002215	G2.19f: GO logical definition (results in movement of CD8-positive, alpha-beta cytotoxic T cell); route doc group 9	
+CL:0000899	T-helper 17 cell	GO:0035699	T-helper 17 cell extravasation	RO:0002215	G2.19f: GO logical definition (results in movement of T-helper 17 cell); route doc group 9	
+CL:0000912	helper T cell	GO:0035704	helper T cell chemotaxis	RO:0002215	G2.19f: GO logical definition (results in movement of helper T cell); route doc group 9	
 # G2.19f batch 2 (as batch 1; the capable_of readings: occurs in, process has causal agent, results in movement of): the cell and process of the GO logical definition, seeded with the GO definition's own papers; a cell an earlier block holds gets a statement of its own for these rows (cell_quotes.py, -function2)
-CL:0000084	T cell	GO:0002517	T cell tolerance induction	G2.19f: GO logical definition (occurs in T cell); route doc group 6	16551263
-CL:0000899	T-helper 17 cell	GO:0035705	T-helper 17 cell chemotaxis	G2.19f: GO logical definition (results in movement of T-helper 17 cell); route doc group 5	
-CL:0000784	plasmacytoid dendritic cell	GO:0002410	plasmacytoid dendritic cell chemotaxis	G2.19f: GO logical definition (results in movement of plasmacytoid dendritic cell); route doc group 5	15159375|15814331
-CL:0000097	mast cell	GO:0097531	mast cell migration	G2.19f: GO logical definition (results in movement of mast cell); route doc group 4	24152847
-CL:0000235	macrophage	GO:1905517	macrophage migration	G2.19f: GO logical definition (results in movement of macrophage); route doc group 4	25749876
-CL:0000771	eosinophil	GO:0072677	eosinophil migration	G2.19f: GO logical definition (results in movement of eosinophil); route doc group 4	
-CL:0000084	T cell	GO:0072683	T cell extravasation	G2.19f: GO logical definition (results in movement of T cell); route doc group 4	
-CL:0000912	helper T cell	GO:0035684	helper T cell extravasation	G2.19f: GO logical definition (results in movement of helper T cell); route doc group 5	
-CL:0000767	basophil	GO:0002556	serotonin secretion by basophil	G2.19f: GO logical definition (process has causal agent basophil); route doc group 9	
-CL:0000767	basophil	GO:0002560	basophil mediated immunity	G2.19f: GO logical definition (process has causal agent basophil); route doc group 9	
-CL:0000236	B cell	GO:0002421	B cell antigen processing and presentation following pinocytosis	G2.19f: GO logical definition (occurs in B cell); route doc group 9	7543530
-CL:0000766	myeloid leukocyte	GO:0097529	myeloid leukocyte migration	G2.19f: GO logical definition (results in movement of myeloid leukocyte); route doc group 4	22342843|24157461
-CL:0000129	microglial cell	GO:1904124	microglial cell migration	G2.19f: GO logical definition (results in movement of microglial cell); route doc group 5	19100238
-CL:0000084	T cell	GO:0002457	T cell antigen processing and presentation	G2.19f: GO logical definition (occurs in T cell); route doc group 5	11417857|15120183
-CL:0000775	neutrophil	GO:0070942	neutrophil mediated cytotoxicity	G2.19f: GO logical definition (process has causal agent neutrophil); route doc group 4	
-CL:0000542	lymphocyte	GO:0001767	establishment of lymphocyte polarity	G2.19f: GO logical definition (occurs in lymphocyte); route doc group 4	11244041|12615889
-CL:0000545	T-helper 1 cell	GO:0035687	T-helper 1 cell extravasation	G2.19f: GO logical definition (results in movement of T-helper 1 cell); route doc group 9	
-CL:0000545	T-helper 1 cell	GO:0035688	T-helper 1 cell diapedesis	G2.19f: GO logical definition (results in movement of T-helper 1 cell); route doc group 6	10477596
-CL:0000912	helper T cell	GO:0035685	helper T cell diapedesis	G2.19f: GO logical definition (results in movement of helper T cell); route doc group 5	
-CL:0000771	eosinophil	GO:0002447	eosinophil mediated immunity	G2.19f: GO logical definition (process has causal agent eosinophil); route doc group 4	
-CL:0000893	thymocyte	GO:0072679	thymocyte migration	G2.19f: GO logical definition (results in movement of thymocyte); route doc group 5	
-CL:0000084	T cell	GO:0002424	T cell mediated immune response to tumor cell	G2.19f: GO logical definition (process has causal agent T cell); route doc group 4	16730260
+CL:0000084	T cell	GO:0002517	T cell tolerance induction	RO:0002215	G2.19f: GO logical definition (occurs in T cell); route doc group 6	16551263
+CL:0000899	T-helper 17 cell	GO:0035705	T-helper 17 cell chemotaxis	RO:0002215	G2.19f: GO logical definition (results in movement of T-helper 17 cell); route doc group 5	
+CL:0000784	plasmacytoid dendritic cell	GO:0002410	plasmacytoid dendritic cell chemotaxis	RO:0002215	G2.19f: GO logical definition (results in movement of plasmacytoid dendritic cell); route doc group 5	15159375|15814331
+CL:0000097	mast cell	GO:0097531	mast cell migration	RO:0002215	G2.19f: GO logical definition (results in movement of mast cell); route doc group 4	24152847
+CL:0000235	macrophage	GO:1905517	macrophage migration	RO:0002215	G2.19f: GO logical definition (results in movement of macrophage); route doc group 4	25749876
+CL:0000771	eosinophil	GO:0072677	eosinophil migration	RO:0002215	G2.19f: GO logical definition (results in movement of eosinophil); route doc group 4	
+CL:0000084	T cell	GO:0072683	T cell extravasation	RO:0002215	G2.19f: GO logical definition (results in movement of T cell); route doc group 4	
+CL:0000912	helper T cell	GO:0035684	helper T cell extravasation	RO:0002215	G2.19f: GO logical definition (results in movement of helper T cell); route doc group 5	
+CL:0000767	basophil	GO:0002556	serotonin secretion by basophil	RO:0002215	G2.19f: GO logical definition (process has causal agent basophil); route doc group 9	
+CL:0000767	basophil	GO:0002560	basophil mediated immunity	RO:0002215	G2.19f: GO logical definition (process has causal agent basophil); route doc group 9	
+CL:0000236	B cell	GO:0002421	B cell antigen processing and presentation following pinocytosis	RO:0002215	G2.19f: GO logical definition (occurs in B cell); route doc group 9	7543530
+CL:0000766	myeloid leukocyte	GO:0097529	myeloid leukocyte migration	RO:0002215	G2.19f: GO logical definition (results in movement of myeloid leukocyte); route doc group 4	22342843|24157461
+CL:0000129	microglial cell	GO:1904124	microglial cell migration	RO:0002215	G2.19f: GO logical definition (results in movement of microglial cell); route doc group 5	19100238
+CL:0000084	T cell	GO:0002457	T cell antigen processing and presentation	RO:0002215	G2.19f: GO logical definition (occurs in T cell); route doc group 5	11417857|15120183
+CL:0000775	neutrophil	GO:0070942	neutrophil mediated cytotoxicity	RO:0002215	G2.19f: GO logical definition (process has causal agent neutrophil); route doc group 4	
+CL:0000542	lymphocyte	GO:0001767	establishment of lymphocyte polarity	RO:0002215	G2.19f: GO logical definition (occurs in lymphocyte); route doc group 4	11244041|12615889
+CL:0000545	T-helper 1 cell	GO:0035687	T-helper 1 cell extravasation	RO:0002215	G2.19f: GO logical definition (results in movement of T-helper 1 cell); route doc group 9	
+CL:0000545	T-helper 1 cell	GO:0035688	T-helper 1 cell diapedesis	RO:0002215	G2.19f: GO logical definition (results in movement of T-helper 1 cell); route doc group 6	10477596
+CL:0000912	helper T cell	GO:0035685	helper T cell diapedesis	RO:0002215	G2.19f: GO logical definition (results in movement of helper T cell); route doc group 5	
+CL:0000771	eosinophil	GO:0002447	eosinophil mediated immunity	RO:0002215	G2.19f: GO logical definition (process has causal agent eosinophil); route doc group 4	
+CL:0000893	thymocyte	GO:0072679	thymocyte migration	RO:0002215	G2.19f: GO logical definition (results in movement of thymocyte); route doc group 5	
+CL:0000084	T cell	GO:0002424	T cell mediated immune response to tumor cell	RO:0002215	G2.19f: GO logical definition (process has causal agent T cell); route doc group 4	16730260
 # G2.19f batch 3 (as batch 2: the last capable_of readings among the processes whose GO logical definition names a G2 cell; occurs in, process has causal agent): the cell and process of the GO logical definition, seeded with the GO definition's own papers; left out: CD8-positive, alpha-beta T cell extravasation (go-plus defines it on alpha-beta T cell, so a CD8 T cell quote is a narrower population)
-CL:0000236	B cell	GO:0002514	B cell tolerance induction	G2.19f: GO logical definition (occurs in B cell); route doc group 4	16460922
-CL:0000084	T cell	GO:0002403	T cell tolerance induction in mucosal-associated lymphoid tissue	G2.19f: GO logical definition (process has causal agent T cell); route doc group 9	16551263
-CL:0000236	B cell	GO:0002402	B cell tolerance induction in mucosal-associated lymphoid tissue	G2.19f: GO logical definition (process has causal agent B cell); route doc group 9	
-CL:0000084	T cell	GO:0002411	T cell tolerance induction to tumor cell	G2.19f: GO logical definition (process has causal agent T cell); route doc group 8	16730260
-CL:0000235	macrophage	GO:0010931	macrophage tolerance induction	G2.19f: GO logical definition (occurs in macrophage); route doc group 8	
-CL:0000738	leukocyte	GO:0002443	leukocyte mediated immunity	G2.19f: GO logical definition (process has causal agent leukocyte); route doc group 4	
-CL:0000766	myeloid leukocyte	GO:0002444	myeloid leukocyte mediated immunity	G2.19f: GO logical definition (process has causal agent myeloid leukocyte); route doc group 4	
-CL:0000542	lymphocyte	GO:0002449	lymphocyte mediated immunity	G2.19f: GO logical definition (process has causal agent lymphocyte); route doc group 4	
-CL:0000097	mast cell	GO:0002552	serotonin secretion by mast cell	G2.19f: GO logical definition (process has causal agent mast cell); route doc group 5	
-CL:0000097	mast cell	GO:0033024	mast cell apoptotic process	G2.19f: GO logical definition (occurs in mast cell); route doc group 8	11292031|12360215|16605130
-CL:0000785	mature B cell	GO:0002901	mature B cell apoptotic process	G2.19f: GO logical definition (occurs in mature B cell); route doc group 8	
+CL:0000236	B cell	GO:0002514	B cell tolerance induction	RO:0002215	G2.19f: GO logical definition (occurs in B cell); route doc group 4	16460922
+CL:0000084	T cell	GO:0002403	T cell tolerance induction in mucosal-associated lymphoid tissue	RO:0002215	G2.19f: GO logical definition (process has causal agent T cell); route doc group 9	16551263
+CL:0000236	B cell	GO:0002402	B cell tolerance induction in mucosal-associated lymphoid tissue	RO:0002215	G2.19f: GO logical definition (process has causal agent B cell); route doc group 9	
+CL:0000084	T cell	GO:0002411	T cell tolerance induction to tumor cell	RO:0002215	G2.19f: GO logical definition (process has causal agent T cell); route doc group 8	16730260
+CL:0000235	macrophage	GO:0010931	macrophage tolerance induction	RO:0002215	G2.19f: GO logical definition (occurs in macrophage); route doc group 8	
+CL:0000738	leukocyte	GO:0002443	leukocyte mediated immunity	RO:0002215	G2.19f: GO logical definition (process has causal agent leukocyte); route doc group 4	
+CL:0000766	myeloid leukocyte	GO:0002444	myeloid leukocyte mediated immunity	RO:0002215	G2.19f: GO logical definition (process has causal agent myeloid leukocyte); route doc group 4	
+CL:0000542	lymphocyte	GO:0002449	lymphocyte mediated immunity	RO:0002215	G2.19f: GO logical definition (process has causal agent lymphocyte); route doc group 4	
+CL:0000097	mast cell	GO:0002552	serotonin secretion by mast cell	RO:0002215	G2.19f: GO logical definition (process has causal agent mast cell); route doc group 5	
+CL:0000097	mast cell	GO:0033024	mast cell apoptotic process	RO:0002215	G2.19f: GO logical definition (occurs in mast cell); route doc group 8	11292031|12360215|16605130
+CL:0000785	mature B cell	GO:0002901	mature B cell apoptotic process	RO:0002215	G2.19f: GO logical definition (occurs in mature B cell); route doc group 8	
 # G2.18g sample (group F: mouse sorting gates whose CL definitions cite only ImmGen's site; 10 cells of 69, rule 5): pinned from review knowledge of each subset; no row is a function of the cell's CL parent or child (D9), and no two kin cells share a row
-CL:0002444	Ly49H-positive natural killer cell, mouse	GO:0051607	defense response to virus	G2.18g: Ly49H binds the MCMV protein m157, and Ly49H-positive NK cells control MCMV infection	
-CL:0002444	Ly49H-positive natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	G2.18g: Ly49H-positive NK cells kill m157-expressing targets	
-CL:0002440	Ly49D-positive natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	G2.18g: Ly49D is an activating receptor; Ly49D-positive NK cells lyse H2-Dd and CHO targets	
-CL:0002440	Ly49D-positive natural killer cell, mouse	GO:0032609	type II interferon production	G2.18g: Ly49D cross-linking makes Ly49D-positive NK cells secrete IFN-gamma	
-CL:0002441	CD94-positive natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	G2.18g: CD94/NKG2-positive NK subsets compared for cytotoxicity	
-CL:0002441	CD94-positive natural killer cell, mouse	GO:0032609	type II interferon production	G2.18g: CD94-positive NK cells compared for IFN-gamma production	
-CL:0002443	Ly49CI-positive natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	G2.18g: Ly49C/I-positive NK cells are licensed by self MHC-I and kill missing-self targets	
-CL:0002443	Ly49CI-positive natural killer cell, mouse	GO:0032609	type II interferon production	G2.18g: licensed Ly49C/I-positive NK cells make more IFN-gamma	
-CL:0002457	epidermal Langerhans cell	GO:0036336	dendritic cell migration	G2.18g: epidermal Langerhans cells migrate from the epidermis to skin-draining lymph nodes	
-CL:0002457	epidermal Langerhans cell	GO:0019882	antigen processing and presentation	G2.18g: epidermal Langerhans cells take up and present antigen; its parents hold type 2 regulation and negative regulation of proliferation (D9)	
-CL:0002461	CD103-positive dendritic cell	GO:0042590	antigen processing and presentation of exogenous peptide antigen via MHC class I	G2.18g: CD103-positive dendritic cells cross-present antigen to CD8 T cells	
-CL:0002461	CD103-positive dendritic cell	GO:0045066	regulatory T cell differentiation	G2.18g: intestinal CD103-positive dendritic cells induce Foxp3 regulatory T cells through retinoic acid and TGF-beta	
-CL:0002458	langerin-positive dermal dendritic cell	GO:0036336	dendritic cell migration	G2.18g: langerin-positive dermal dendritic cells migrate to skin-draining lymph nodes; cross-presentation is its parent CD103-positive dendritic cell's row (D9)	
-CL:0002458	langerin-positive dermal dendritic cell	GO:2001187	positive regulation of CD8-positive, alpha-beta T cell activation	G2.18g: langerin-positive dermal dendritic cells prime CD8 T cell responses in skin infection and immunisation	
-CL:0002470	MHC-II-positive classical monocyte	GO:0019882	antigen processing and presentation	G2.18g: MHC-II-positive Ly6C-high monocytes can present antigen to CD4 T cells; phagocytosis and cytokine production are its parent's (D9)	
-CL:0002468	Gr1-low myeloid suppressor cell	GO:0042130	negative regulation of T cell proliferation	G2.18g: monocytic (Gr1-low) myeloid-derived suppressor cells suppress T cell proliferation; negative regulation of immune response is its parent's (D9)	
-CL:0002507	langerin-positive lymph node dendritic cell	GO:0042590	antigen processing and presentation of exogenous peptide antigen via MHC class I	G2.18g: langerin-positive (CD103-positive) migratory dendritic cells in skin-draining lymph nodes cross-present to CD8 T cells; its parent holds antigen processing and presentation, not this child term	
+CL:0002444	Ly49H-positive natural killer cell, mouse	GO:0051607	defense response to virus	RO:0002215	G2.18g: Ly49H binds the MCMV protein m157, and Ly49H-positive NK cells control MCMV infection	
+CL:0002444	Ly49H-positive natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	RO:0002215	G2.18g: Ly49H-positive NK cells kill m157-expressing targets	
+CL:0002440	Ly49D-positive natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	RO:0002215	G2.18g: Ly49D is an activating receptor; Ly49D-positive NK cells lyse H2-Dd and CHO targets	
+CL:0002440	Ly49D-positive natural killer cell, mouse	GO:0032609	type II interferon production	RO:0002215	G2.18g: Ly49D cross-linking makes Ly49D-positive NK cells secrete IFN-gamma	
+CL:0002441	CD94-positive natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	RO:0002215	G2.18g: CD94/NKG2-positive NK subsets compared for cytotoxicity	
+CL:0002441	CD94-positive natural killer cell, mouse	GO:0032609	type II interferon production	RO:0002215	G2.18g: CD94-positive NK cells compared for IFN-gamma production	
+CL:0002443	Ly49CI-positive natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	RO:0002215	G2.18g: Ly49C/I-positive NK cells are licensed by self MHC-I and kill missing-self targets	
+CL:0002443	Ly49CI-positive natural killer cell, mouse	GO:0032609	type II interferon production	RO:0002215	G2.18g: licensed Ly49C/I-positive NK cells make more IFN-gamma	
+CL:0002457	epidermal Langerhans cell	GO:0036336	dendritic cell migration	RO:0002215	G2.18g: epidermal Langerhans cells migrate from the epidermis to skin-draining lymph nodes	
+CL:0002457	epidermal Langerhans cell	GO:0019882	antigen processing and presentation	RO:0002215	G2.18g: epidermal Langerhans cells take up and present antigen; its parents hold type 2 regulation and negative regulation of proliferation (D9)	
+CL:0002461	CD103-positive dendritic cell	GO:0042590	antigen processing and presentation of exogenous peptide antigen via MHC class I	RO:0002215	G2.18g: CD103-positive dendritic cells cross-present antigen to CD8 T cells	
+CL:0002461	CD103-positive dendritic cell	GO:0045066	regulatory T cell differentiation	RO:0002215	G2.18g: intestinal CD103-positive dendritic cells induce Foxp3 regulatory T cells through retinoic acid and TGF-beta	
+CL:0002458	langerin-positive dermal dendritic cell	GO:0036336	dendritic cell migration	RO:0002215	G2.18g: langerin-positive dermal dendritic cells migrate to skin-draining lymph nodes; cross-presentation is its parent CD103-positive dendritic cell's row (D9)	
+CL:0002458	langerin-positive dermal dendritic cell	GO:2001187	positive regulation of CD8-positive, alpha-beta T cell activation	RO:0002215	G2.18g: langerin-positive dermal dendritic cells prime CD8 T cell responses in skin infection and immunisation	
+CL:0002470	MHC-II-positive classical monocyte	GO:0019882	antigen processing and presentation	RO:0002215	G2.18g: MHC-II-positive Ly6C-high monocytes can present antigen to CD4 T cells; phagocytosis and cytokine production are its parent's (D9)	
+CL:0002468	Gr1-low myeloid suppressor cell	GO:0042130	negative regulation of T cell proliferation	RO:0002215	G2.18g: monocytic (Gr1-low) myeloid-derived suppressor cells suppress T cell proliferation; negative regulation of immune response is its parent's (D9)	
+CL:0002507	langerin-positive lymph node dendritic cell	GO:0042590	antigen processing and presentation of exogenous peptide antigen via MHC class I	RO:0002215	G2.18g: langerin-positive (CD103-positive) migratory dendritic cells in skin-draining lymph nodes cross-present to CD8 T cells; its parent holds antigen processing and presentation, not this child term	
+# G2.19f batch 4 (G2.19g: the participates_in readings among the processes whose GO logical definition names a G2 cell; has primary input, acts on population of: the cell's proliferation, homeostasis, activation, anergy): the cell and process of the GO logical definition, stated cell participates_in process (RO:0000056), seeded with the GO definition's own papers
+CL:0000084	T cell	GO:0001777	T cell homeostatic proliferation	RO:0000056	G2.19g: GO logical definition (acts on population of T cell); route doc group 5	
+CL:0000236	B cell	GO:0001782	B cell homeostasis	RO:0000056	G2.19g: GO logical definition (acts on population of B cell); route doc group 5	12956429
+CL:0000623	natural killer cell	GO:0001787	natural killer cell proliferation	RO:0000056	G2.19g: GO logical definition (acts on population of natural killer cell); route doc group 5	
+CL:0000814	mature NK T cell	GO:0001866	NK T cell proliferation	RO:0000056	G2.19g: GO logical definition (acts on population of mature NK T cell); route doc group 5	10704459
+CL:0000819	B-1 B cell	GO:0001922	B-1 B cell homeostasis	RO:0000056	G2.19g: GO logical definition (acts on population of B-1 B cell); route doc group 5	
+CL:0000542	lymphocyte	GO:0002260	lymphocyte homeostasis	RO:0000056	G2.19g: GO logical definition (acts on population of lymphocyte); route doc group 4	15826826|16319493|16551252|16551262
+CL:0000784	plasmacytoid dendritic cell	GO:0002270	plasmacytoid dendritic cell activation	RO:0000056	G2.19g: GO logical definition (has primary input plasmacytoid dendritic cell); route doc group 5	15990333|16174109
+CL:0000236	B cell	GO:0002358	B cell homeostatic proliferation	RO:0000056	G2.19g: GO logical definition (acts on population of B cell); route doc group 5	
+CL:0000819	B-1 B cell	GO:0002359	B-1 B cell proliferation	RO:0000056	G2.19g: GO logical definition (acts on population of B-1 B cell); route doc group 9	
+CL:0000084	T cell	GO:0002870	T cell anergy	RO:0000056	G2.19g: GO logical definition (has primary input T cell); route doc group 5	
+CL:0000097	mast cell	GO:0033023	mast cell homeostasis	RO:0000056	G2.19g: GO logical definition (acts on population of mast cell); route doc group 5	11292031
+CL:0000893	thymocyte	GO:0033080	immature T cell proliferation in thymus	RO:0000056	G2.19g: GO logical definition (acts on population of thymocyte); route doc group 5	
+CL:0000813	memory T cell	GO:0035709	memory T cell activation	RO:0000056	G2.19g: GO logical definition (has primary input memory T cell); route doc group 5	
+CL:0000546	T-helper 2 cell	GO:0035712	T-helper 2 cell activation	RO:0000056	G2.19g: GO logical definition (has primary input T-helper 2 cell); route doc group 5	
+CL:0000624	CD4-positive, alpha-beta T cell	GO:0035739	CD4-positive, alpha-beta T cell proliferation	RO:0000056	G2.19g: GO logical definition (acts on population of CD4-positive, alpha-beta T cell); route doc group 5	
+CL:0000625	CD8-positive, alpha-beta T cell	GO:0035740	CD8-positive, alpha-beta T cell proliferation	RO:0000056	G2.19g: GO logical definition (acts on population of CD8-positive, alpha-beta T cell); route doc group 5	
+CL:0000896	activated CD4-positive, alpha-beta T cell	GO:0035741	activated CD4-positive, alpha-beta T cell proliferation	RO:0000056	G2.19g: GO logical definition (acts on population of activated CD4-positive, alpha-beta T cell); route doc group 9	
+CL:0000906	activated CD8-positive, alpha-beta T cell	GO:0035742	activated CD8-positive, alpha-beta T cell proliferation	RO:0000056	G2.19g: GO logical definition (acts on population of activated CD8-positive, alpha-beta T cell); route doc group 9	
+CL:0000094	granulocyte	GO:0036230	granulocyte activation	RO:0000056	G2.19g: GO logical definition (has primary input granulocyte); route doc group 4	
+CL:0000771	eosinophil	GO:0043307	eosinophil activation	RO:0000056	G2.19g: GO logical definition (has primary input eosinophil); route doc group 4	
+CL:0000798	gamma-delta T cell	GO:0046630	gamma-delta T cell proliferation	RO:0000056	G2.19g: GO logical definition (acts on population of gamma-delta T cell); route doc group 5	
+CL:0000789	alpha-beta T cell	GO:0046633	alpha-beta T cell proliferation	RO:0000056	G2.19g: GO logical definition (acts on population of alpha-beta T cell); route doc group 5	
+CL:0000235	macrophage	GO:0061519	macrophage homeostasis	RO:0000056	G2.19g: GO logical definition (acts on population of macrophage); route doc group 5	21727904
+CL:0000771	eosinophil	GO:1990959	eosinophil homeostasis	RO:0000056	G2.19g: GO logical definition (acts on population of eosinophil); route doc group 5	10606160
+CL:0000767	basophil	GO:1990960	basophil homeostasis	RO:0000056	G2.19g: GO logical definition (acts on population of basophil); route doc group 6	10606160
