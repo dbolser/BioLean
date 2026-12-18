@@ -7,15 +7,23 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.Type1Diabetes
 
--- gene_CTSH_autoimmuneDestructionOfBetaCells: no sound quote, no statement.
+def gene_CTSH_autoimmuneDestructionOfBetaCells : Statement where
+  id := "gene_CTSH_autoimmuneDestructionOfBetaCells"
+  text := "CTSH lowers autoimmune destruction of beta cells"
+  claim := .effect g_ctsh .neg (.phenotype s_autoimmuneDestructionOfBetaCells)
+  evidence := [
+    { pmid := 39470488, year := 2024, kind := .review, polarity := .supports, note := "it has been shown that the transcriptional downregulation of cathepsin H induced by proinflammatory cytokines can promote beta-cell apoptosis." }
+  ]
 
 def gene_IFIH1_interferonDrivenBetaCellResponse : Statement where
   id := "gene_IFIH1_interferonDrivenBetaCellResponse"
   text := "IFIH1 raises the type I interferon response that drives beta cell injury"
   claim := .effect g_ifih1 .pos (.phenotype s_interferonDrivenBetaCellResponse)
   evidence := [
+    { pmid := 19825843, year := 2010, kind := .inVitro, polarity := .supports, note := "Expression of mRNAs encoding for IFN-β, IL15, CCL2, CCL5 and CXCL10 was also induced in β-cells, and this was partially prevented by KD of MDA5, except for IL15 (Fig. 4E)." },
     { pmid := 30567413, year := 2018, kind := .mechanistic, polarity := .supports, note := "Previous studies have shown that Mda5 has a dual role in cellular immune responses, because high Mda5 expression levels resulted in decreased susceptibility to viral infection, but also induced a chronic type 1 interferon signature which accelerated autoimmunity [40,58]." },
-    { pmid := 32635205, year := 2020, kind := .review, polarity := .supports, note := "Binding of viral dsRNA via MDA5 induces synthesis of antiviral proteins such as interferon-alpha and -beta (IFN-α/β). Viral infection and subsequent IFN-α/β synthesis can lead to ER stress within insulin-producing β-cells causing neo-epitope generation, activation of β-cell-specific autoreactive T cells, and β-cell destruction." }
+    { pmid := 32635205, year := 2020, kind := .review, polarity := .supports, note := "Binding of viral dsRNA via MDA5 induces synthesis of antiviral proteins such as interferon-alpha and -beta (IFN-α/β). Viral infection and subsequent IFN-α/β synthesis can lead to ER stress within insulin-producing β-cells causing neo-epitope generation, activation of β-cell-specific autoreactive T cells, and β-cell destruction." },
+    { pmid := 38487540, year := 2024, kind := .mechanistic, polarity := .supports, note := "Ifih1R mice exhibited a significantly enhanced interferon stimulated gene (ISG) signature compared to Ifih1NR, indicative of increased IFN I signaling." }
   ]
 
 def gene_IL10_autoimmuneDestructionOfBetaCells : Statement where
@@ -23,7 +31,8 @@ def gene_IL10_autoimmuneDestructionOfBetaCells : Statement where
   text := "IL10 lowers autoimmune destruction of beta cells"
   claim := .effect g_il10 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)
   evidence := [
-    { pmid := 7696210, year := 1994, kind := .mechanistic, polarity := .refutes, note := "Thus, transgenic paracrine expression of IL-10 in situ in the NOD genetic background enhances autoimmune insulitis and diabetes in their onset and severity, ignoring gender difference." }
+    { pmid := 7696210, year := 1994, kind := .mechanistic, polarity := .refutes, note := "Thus, transgenic paracrine expression of IL-10 in situ in the NOD genetic background enhances autoimmune insulitis and diabetes in their onset and severity, ignoring gender difference." },
+    { pmid := 25998958, year := 2015, kind := .mechanistic, polarity := .supports, note := "In conclusion, the present study demonstrated that IL‑10 gene transfer reduced the expression of the inflammatory cytokines, attenuated pancreatic insulitis and inhibited β cell apoptosis." }
   ]
 
 -- gene_PTPN2_interferonDrivenBetaCellResponse: no sound quote, no statement.
@@ -49,7 +58,12 @@ def drug_insulinGlargine_insulinDeficiency : Statement where
   evidence := [
     { pmid := 12860485, year := 2003, kind := .review, polarity := .supports, note := "As a basal insulin replacement, insulin glargine administered once daily demonstrates a steady time-action profile over 24 hours without a pronounced peak." },
     { pmid := 18454569, year := 2008, kind := .review, polarity := .supports, note := "Structurally modified insulin molecules or insulin 'analogs' have been developed with the aim of delivering insulin replacement therapy in a more physiological manner. In the last 10 years, five insulin analog preparations have become commercially available for clinical use in patients with type 1 diabetes mellitus: three 'rapid' or fast-acting analogs (insulin lispro, aspart, and glulisine) and two long-acting analogs (insulin glargine and detemir)." },
-    { pmid := 31555212, year := 2019, kind := .mechanistic, polarity := .supports, note := "Endogenous human insulin and glargine can bind to IR, and high doses of insulin can also cross-react with IGF-1R." }
+    { pmid := 20209060, year := 2010, kind := .inVitro, polarity := .supports, note := "The binding of insulin glargine and its metabolites M1 and M2 to the IR were similar and correlated well with their corresponding autophosphorylation and metabolic activities in vitro." },
+    { pmid := 20835859, year := 2010, kind := .inVitro, polarity := .supports, note := "Dose-dependency experiments showed that insulin glargine was able to phosphorylate the IGF-IR at fivefold lower doses than those required to activate the insulin receptor." },
+    { pmid := 29874257, year := 2018, kind := .inVitro, polarity := .supports, note := "Insulin glargine is an analog of the native insulin peptide hormone that has a well-established role in regulating carbohydrate metabolism via its ability to increase glucose transport across cell membranes, enhance cellular glycolysis, and trigger glycogen synthesis in various cell types [1]." },
+    { pmid := 30702611, year := 2019, kind := .observational, polarity := .supports, note := "For both patients, the long-term insulin replacement therapy of 'insulin aspart plus insulin glargine' was selected." },
+    { pmid := 31555212, year := 2019, kind := .mechanistic, polarity := .supports, note := "Endogenous human insulin and glargine can bind to IR, and high doses of insulin can also cross-react with IGF-1R." },
+    { pmid := 34133466, year := 2021, kind := .review, polarity := .supports, note := "Insulin glargine is a long-acting analogue of human insulin that has been used to manage hyperglycemia in patients with diabetes mellitus (DM) for nearly 20 years." }
   ]
 
 def drug_insulinDetemir_insulinDeficiency : Statement where
@@ -57,7 +71,12 @@ def drug_insulinDetemir_insulinDeficiency : Statement where
   text := "insulin detemir lowers insulin deficiency"
   claim := .effect insulinDetemir .neg (.phenotype s_insulinDeficiency)
   evidence := [
-    { pmid := 40038239, year := 2025, kind := .review, polarity := .supports, note := "Detemir (Levemir®), which is a long-acting insulin, adds a fatty acid chain to the carboxyl terminus of the insulin β-chain." }
+    { pmid := 12610006, year := 2003, kind := .observational, polarity := .supports, note := "Insulin detemir is a soluble basal insulin analog with a unique mechanism of protracted action designed to reduce the variability associated with conventional basal insulins." },
+    { pmid := 15298338, year := 2004, kind := .observational, polarity := .supports, note := "The aim of the trial was to compare the efficacy and tolerability of two types of basal-bolus therapy, using either the soluble long-acting basal insulin analogue, insulin detemir, in combination with the rapid-acting analogue, insulin aspart, or NPH insulin in combination with mealtime regular human insulin." },
+    { pmid := 40038239, year := 2025, kind := .review, polarity := .supports, note := "Detemir (Levemir®), which is a long-acting insulin, adds a fatty acid chain to the carboxyl terminus of the insulin β-chain." },
+    { pmid := 41531706, year := 2025, kind := .review, polarity := .supports, note := "Insulin detemir is another type of long-acting insulin (59)." },
+    { pmid := 41924517, year := 2026, kind := .observational, polarity := .supports, note := "Long-acting insulin analogs (insulin degludec, insulin detemir, and insulin glargine) are core basal medications for glycemic control in clinical practice. They are designed to mimic physiological basal insulin secretion, thereby maintaining stable fasting blood glucose levels." },
+    { pmid := 42046184, year := 2026, kind := .review, polarity := .supports, note := "Insulin detemir (detemir) became the second 'long‐acting' BI analogue available for clinical use (approved from 2004)." }
   ]
 
 def drug_insulinIcodec_insulinDeficiency : Statement where
@@ -65,8 +84,14 @@ def drug_insulinIcodec_insulinDeficiency : Statement where
   text := "insulin icodec lowers insulin deficiency"
   claim := .effect insulinIcodec .neg (.phenotype s_insulinDeficiency)
   evidence := [
+    { pmid := 34728221, year := 2022, kind := .review, polarity := .supports, note := "Currently, the two most advanced clinical development programs are: (1) basal insulin icodec, an insulin analog acylated with a C20 fatty diacid (icosanedioic acid) side chain (Novo Nordisk) and (2) basal insulin Fc, a fusion protein that combines a single-chain insulin variant with a human immunoglobulin G fragment crystallizable domain (Eli Lilly)." },
+    { pmid := 35890301, year := 2022, kind := .review, polarity := .supports, note := "Lastly, icodec is a revolutionary basal insulin analog, which was recently developed in 2020/2021 [58]." },
     { pmid := 36106652, year := 2023, kind := .review, polarity := .supports, note := "Insulin icodec (icodec) is a basal insulin analogue that has been developed for once‐weekly subcutaneous administration in individuals with diabetes." },
-    { pmid := 38679644, year := 2024, kind := .review, polarity := .supports, note := "The icodec molecule is characterised by three amino acid substitutions and, similarly to degludec, attachment to a C20 icosane fatty diacid. The amino acid substitutions are aimed at reducing enzymatic degradation, decreasing the affinity for the insulin receptor (therefore reducing insulin receptor-mediated clearance) and improving solubility. The fatty acid molecule, on the other hand, allows strong, non-covalent reversible binding to albumin, thereby forming an inactive circulating depot from which insulin molecules are continuously and slowly released [17, 18]." }
+    { pmid := 38679644, year := 2024, kind := .review, polarity := .supports, note := "The icodec molecule is characterised by three amino acid substitutions and, similarly to degludec, attachment to a C20 icosane fatty diacid. The amino acid substitutions are aimed at reducing enzymatic degradation, decreasing the affinity for the insulin receptor (therefore reducing insulin receptor-mediated clearance) and improving solubility. The fatty acid molecule, on the other hand, allows strong, non-covalent reversible binding to albumin, thereby forming an inactive circulating depot from which insulin molecules are continuously and slowly released [17, 18]." },
+    { pmid := 42254168, year := 2026, kind := .review, polarity := .supports, note := "AwiqliTM binds reversibly to albumin, forming a circulating depot from which insulin icodec-abae is gradually released[4]. This sustained release activates insulin receptors and provides a stable glucose-lowering effect[4]." },
+    { pmid := 42662952, year := 2026, kind := .review, polarity := .supports, note := "Insulin icodec is a novel insulin analog, specifically designed to provide a steady, prolonged glucose-lowering effect with minimal peak-to-trough variations over a full 168-hour weekly dosing interval [4]." },
+    { pmid := 42766382, year := 2026, kind := .observational, polarity := .supports, note := "Insulin icodec is a novel once-weekly basal insulin analog designed to provide a stable glucose-lowering effect over seven days through strong, reversible albumin binding and a prolonged half-life of approximately 196 h (6)." },
+    { pmid := 42932162, year := 2026, kind := .review, polarity := .supports, note := "Insulin icodec is a novel long-acting basal insulin engineered for once-weekly administration. Structural modifications enhance reversible albumin binding and slow insulin receptor binding, resulting in protracted exposure and glucose-lowering effect." }
   ]
 
 def drug_teplizumab_autoimmuneDestruction : Statement where
@@ -75,9 +100,14 @@ def drug_teplizumab_autoimmuneDestruction : Statement where
   claim := .effect teplizumab .neg (.phenotype s_autoimmuneDestructionOfBetaCells)
   evidence := [
     { pmid := 15919798, year := 2005, kind := .observational, polarity := .supports, note := "We conclude that treatment with the anti-CD3 monoclonal antibody hOKT3gamma1(Ala-Ala) results in improved C-peptide responses and clinical parameters in type 1 diabetes for at least 2 years in the absence of continued immunosuppressive medications." },
+    { pmid := 23835333, year := 2013, kind := .observational, polarity := .supports, note := "We conclude that teplizumab treatment preserves insulin production and reduces the use of exogenous insulin in some patients with new-onset T1D." },
     { pmid := 31180194, year := 2019, kind := .observational, polarity := .supports, note := "Fc receptor–nonbinding anti-CD3 monoclonal antibodies, such as teplizumab; multiple studies involving patients with type 1 diabetes have shown that teplizumab treatment reduces the loss of beta-cell function, even as long as 7 years after diagnosis." },
+    { pmid := 41026533, year := 2025, kind := .observational, polarity := .supports, note := "Teplizumab, a humanized anti-CD3 mAb, represents a breakthrough in autoimmune type 1 diabetes (T1D) treatment, by delaying clinical onset in stage 2 and slowing progression in early stage 3 of the disease." },
     { pmid := 41574610, year := 2026, kind := .mechanistic, polarity := .supports, note := "In humans at risk for, or with, T1D, the humanized FcR non-binding anti-CD3 monoclonal antibody (mAb) teplizumab attenuates immune-mediated destruction of β cells. Clinical studies showed that a single or two 14-day courses of teplizumab preserved function of β cells and significantly increased C-peptide levels (1, 2)." },
+    { pmid := 42332392, year := 2026, kind := .review, polarity := .supports, note := "Particular focus is given to teplizumab (Tzield), an anti-CD3 monoclonal antibody that is the first FDA-approved therapy shown to delay progression from stage 2 to stage 3 T1D in individuals ages 8 years and older." },
     { pmid := 42720752, year := 2026, kind := .observational, polarity := .supports, note := "It is likely that the initial course of teplizumab induces a functional recovery in residual beta cells by suppressing active autoimmunity." },
+    { pmid := 42975313, year := 2026, kind := .review, polarity := .supports, note := "Teplizumab establishes that a finite immunotherapy course can delay progression from stage 2 to stage 3 T1D, but it does not prevent disease." },
+    { pmid := 43193229, year := 2026, kind := .review, polarity := .supports, note := "Moreover, the anti-CD3 antibody teplizumab, which delays the onset of clinical T1D, induces functional reprogramming of pathogenic T cell states toward exhaustion-like phenotypes, suggesting that targeting T cell differentiation states may provide a promising direction for novel therapies." },
     { pmid := 43195357, year := 2027, kind := .observational, polarity := .supports, note := "Teplizumab, an anti-CD3 monoclonal antibody, was the first therapy shown in a randomized trial to delay progression to clinical type 1 diabetes in high-risk individuals, with sustained benefit demonstrated during extended follow-up (2, 3)." }
   ]
 
@@ -90,10 +120,13 @@ def drug_sotagliflozin_hyperglycemia : Statement where
     { pmid := 30819210, year := 2019, kind := .review, polarity := .supports, note := "Sotagliflozin inhibits renal sodium-glucose co-transporter 2 (determining significant excretion of glucose in the urine, in the same way as other, already available SGLT-2 selective inhibitors) and intestinal SGLT-1, delaying glucose absorption and therefore reducing post prandial glucose." },
     { pmid := 31183975, year := 2019, kind := .review, polarity := .supports, note := "These trials studied SGLT2 inhibitors (dapagliflozin and empagliflozin) and a dual SGLT1 and SGLT2 inhibitor (sotagliflozin), and demonstrated that these oral non-insulin antihyperglycaemic medications are able not only to improve glycaemic control, but also to reduce body weight and extend time in range without increasing rates of hypoglycaemia in type 1 diabetes." },
     { pmid := 31371432, year := 2019, kind := .observational, polarity := .supports, note := "In addition to renal SGLT2 inhibition and its effect on urinary glucose excretion (UGE), SOTA reduces postprandial hyperglycemia by blunting glucose absorption via local SGLT1 inhibition in the gut (20)." },
+    { pmid := 34894038, year := 2022, kind := .review, polarity := .supports, note := "Differently from dapagliflozin and empagliflozin, sotagliflozin is a non‐selective SGLT inhibitor. Inhibition of both SGLT2 and 1 receptor may increase glycosuria, especially in diabetic patients." },
     { pmid := 40486606, year := 2025, kind := .review, polarity := .supports, note := "Sotagliflozin, a dual inhibitor of sodium-glucose co-transporters 1 and 2 (SGLT1 and SGLT2) is effective in managing blood glucose levels in diabetic individuals by reducing glucose absorption in the intestines and enhancing glucose excretion through the kidneys." },
     { pmid := 40529829, year := 2025, kind := .review, polarity := .supports, note := "As an SGLT1/2 inhibitor, Sotagliflozin can more effectively lower blood glucose levels in patients with T1D compared to a placebo when used as an adjunctive therapy (8)." },
     { pmid := 40545438, year := 2025, kind := .review, polarity := .supports, note := "By inhibiting SGLT1 in the small intestine and SGLT2 in the kidneys, sotagliflozin uniquely improves glycemic control through reduced postprandial glucose absorption and enhanced urinary glucose excretion." },
-    { pmid := 41498016, year := 2025, kind := .mechanistic, polarity := .supports, note := "Sotagliflozin induces its hypoglycemic effect through dual inhibition of SGLT 1 and 2; however, sotagliflozin is 20‐fold more selective to SGLT2 than SGLT1 [18]." }
+    { pmid := 41498016, year := 2025, kind := .mechanistic, polarity := .supports, note := "Sotagliflozin induces its hypoglycemic effect through dual inhibition of SGLT 1 and 2; however, sotagliflozin is 20‐fold more selective to SGLT2 than SGLT1 [18]." },
+    { pmid := 41551500, year := 2025, kind := .review, polarity := .supports, note := "By inhibiting SGLT1 in the proximal intestine, sotagliflozin reduces postprandial hyperglycemia (15, 16)." },
+    { pmid := 42557352, year := 2026, kind := .mechanistic, polarity := .supports, note := "Among these agents, sotagliflozin (SOTA) is unique as a dual inhibitor of SGLT2 in the kidney and SGLT1 in the intestine, thereby reducing renal glucose reabsorption and delaying intestinal glucose absorption." }
   ]
 
 def drug_dasiglucagon_hyperglycemia : Statement where
@@ -101,6 +134,7 @@ def drug_dasiglucagon_hyperglycemia : Statement where
   text := "dasiglucagon raises blood glucose"
   claim := .effect dasiglucagon .pos (.phenotype s_hyperglycemia)
   evidence := [
+    { pmid := 35963508, year := 2022, kind := .review, polarity := .supports, note := "Dasiglucagon is a novel stable peptide analog of human glucagon consisting of 29 amino acids with 7 amino acid substitutions relative to native glucagon. In clinical trials, the time taken to increase glucose concentration to above 70 mg/dL was 6 minutes with doses of 0.3 mg and 0.6 mg of dasiglucagon, which is comparable to standard glucagon at doses of 0.5 mg and 1 mg." },
     { pmid := 40300042, year := 2025, kind := .observational, polarity := .supports, note := "Dasiglucagon activates hepatic glucagon receptors, thereby stimulating glycogen breakdown, glucose release from the liver and gluconeogenesis, thus increasing blood glucose levels." }
   ]
 
