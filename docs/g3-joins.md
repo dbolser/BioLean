@@ -8921,3 +8921,39 @@ Rerun (cached):
     uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+
+## G3.25: Open Targets' europepmc papers as gene-link seeds (closed, not adopted)
+
+**Question (rule 4).** The gene-link searches query PubMed one gene at a time and often run dry at 18 to 26 papers.
+Open Targets' `europepmc` datasource already lists, per gene and disease, the text-mined papers that co-mention them
+(with the sentences). Do those papers give sound quotes the PubMed searches missed? If so, make it the default seed
+source for gene links. Sample: type 2 diabetes INHBB, PIM3 and WIPI1, the three genes G3.17i-a had just left one
+sound paper short after exhausting PubMed (33 to 40 papers) at `--full-text pmc`.
+
+**Answer (2026-12-18): no. Open Targets returns 9 papers across the three genes, all new to our searches, and all
+genetic-association / eQTL / "downregulated in T2D" co-mentions. The extractor finds 0 candidate quotes in any of
+them — 0 with Haiku, and 0 with Opus reading the PMC full text. Worse, Open Targets returns none of the three
+mechanistic papers that already carry each gene's one sound support.**
+
+**Pull** (Open Targets GraphQL v4, `disease(efoId:"MONDO_0005148").evidences(datasourceIds:["europepmc"])`, Ensembl
+id per gene from `search`): INHBB 2 papers (37652020, 40992379), PIM3 2 (38364871, 38662188), WIPI1 5 (28252104,
+35992146, 36693378, 37223013, 37876013). None is in `data/evidence/type_2_diabetes/joins/marks.tsv`, so all 9 are
+papers the PubMed searches never surfaced — the fair test.
+
+**Run.** The 9 PMIDs were fed as `seed_pmids` for G-INHBB, G-PIM3, G-WIPI1 and read with the existing pipeline
+(`link_evidence.py run --max-papers 0 --full-text pmc`, seeds only, no query), once with Haiku as extractor and once
+with Opus. Both returned 0 candidate quotes for all three links, so nothing reached the Opus recheck. The sentences
+Open Targets attaches are the reason: they are the checklist's gene-disease association relation —
+"a T2D signal ... colocalized with the primary eQTL signal for INHBB", "PIM3 was reported to be associated with T2D
+by aggregating ... GWASs", "WIPI1 ... skeletal muscle from severely insulin-resistant individuals with T2D displayed
+decreased expression of autophagy-related genes, including WIPI1" — not the gene-to-step causal claim the join
+requires. Each gene's `meaning` already rules out genetic association alone.
+
+**The miss is total.** The sound support for each gene in Lean today (INHBB 19273500, WIPI1 39961409, PIM3 21099329;
+G3.17i, G3.17i-a) is a mechanistic beta-cell or autophagy paper. Open Targets' europepmc list contains none of them.
+It does not merely add weak papers; it misses the mechanistic ones.
+
+**Decision.** Not adopted, no importer written. Same conclusion as G3.23 (text-mined gene-disease sentences) from the
+Open Targets side: gene-disease co-mention is the checklist's relation, which BioLean already imports from Open
+Targets, not the join's gene-to-step relation. The per-gene PubMed search remains the seed source. Scripts were
+throwaway (the GraphQL pull and the seeded-links run above are enough to repeat it); nothing committed.
