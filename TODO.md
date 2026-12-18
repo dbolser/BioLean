@@ -50,13 +50,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-## Ready
-
 - **G3.21a-d-i-e Alzheimer's: stale TREM2 rows in `joins-opus-combined`** (tiny; from G3.21a-d-i-d). Its 2 Opus
   refutes for G-TREM2 (39308178, vascular amyloid) date from when TREM2 sat on step 8. A recheck is keyed by link,
   paper and quote, so `review --recheck joins-opus-combined` writes them onto the step 5 (neuroinflammation) link.
   Drop the 2 rows, or key rechecks by the link's target too, and check other re-anchored links (APP, APOE, CLU, CR1)
   for the same. `docs/g3-joins.md`, "G3.21a-d-i-d".
+  Claimed: Opus 5.5, branch t3/g3-21a-d-i-e-stale-recheck-verdicts, 2026-12-18.
+
+## Ready
+
 - **G3.21a-d-i-f Alzheimer's: PLCG2 is joined but contested** (small; from G3.21a-d-i-d). 3 supporting papers
   (32514138, 32917267, 41066163) and 2 refuting (41066163: the knockout's cytokine response was like wild type;
   review 41507916: loss-of-function M28L raises TNF-α). 32917267's quote cites 32514138, so independent support is
