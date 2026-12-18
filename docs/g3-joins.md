@@ -8129,3 +8129,55 @@ guanylate cyclase, lowers), PDE5A (raises).
   collagen/ECM genes (COL6A3, FBN2, ITGB5, ADAM19, HTRA1, SERPINA1, PRKCE, DOCK5, PECAM1, ANGPTL4) reach a step only
   through a top-level Reactome pathway more than 1 percent of proteins share — the placements the breadth cut exists
   to stop. No Reactome gene route was built, per G3.17k.
+
+## G3.17g-a: multiple sclerosis, the 9 gene join links searched
+
+**MS genes 0 -> 1 of 15 (6.7 percent); IL7R joins. Lowest share stays 0 percent** (symptoms, treatments and
+steps are all 0: only the gene route has been searched for MS). PR for G3.17g-a.
+
+Route as G3.17d: Haiku wrote the queries and read the papers (Europe PMC search, full text from Europe PMC or
+PMC, 12-14 papers a link). **Opus 5.5 then checked every matched quote, not only the Haiku-sound ones** (the lead
+D5 read). The deviation from G3.17d's "recheck only Haiku-sound" is deliberate: every MS gene link targets the
+compound step "autoreactive T cell activation that drives demyelination (the step Demyelination)", and Haiku's
+checker rejected all 31 matched quotes (0 sound), almost all with `says_link=partly` because the quote named the
+T-cell-activation end and EAE but not the literal word *demyelination*. Rechecking only Haiku-sound would have
+checked nothing. Opus read all 31 and applied the same strict test (the quote must name the gene and the step end,
+right direction): it accepts a quote that names "pathogenic Th17 cells" (= autoreactive T cell activation) and
+rejects one that names only "susceptible to EAE" (the disease as a whole).
+
+| link (step 1 Demyelination unless noted) | sign | supporting (sound, distinct papers) | verdict |
+|---|---|---|---|
+| IL7R | raises | 23530149 (IL7R-/- mice: reduced paralysis and myelin damage), 26319414 (IL-7Ra blockade inhibits activation/expansion of autoantigen-specific CD4+ T cells) | **joined** (2; 26223651 is a sound refute, does not count against the bar) |
+| CBLB | lowers | 36185364 (Cbl-b restrains generation of pathogenic Th17 cells and EAE) | one short (the other 5 EAE-susceptibility quotes name the disease, not the step) |
+| GATA3 | raises | 37449212 (Gata3 deletion limits Th17 pathogenicity in EAE) | one short |
+| TNFSF14 | raises | 23720813 (LIGHT-deficient MOG-specific CD4+ T cells: reduced IFN-g/IL-17) | one short |
+| IL12A | raises | — | refuted: 12471147 and 29051763 (IL-12p35-/- mice stay susceptible / p35 is protective), 2 sound refutes |
+| CD5 | raises | — | no sound quote (CD5-KO EAE quotes name the disease only) |
+| CD86 | raises | — | no sound quote |
+| IL2RA | lowers | — | no sound quote (only anti-CD25 antibody / daclizumab pharmacology found) |
+
+**Contested signs the search was to arbitrate (G3.17g).** CD5 and GATA3's GO-based "raises" signs: no sound quote
+confirms CD5; GATA3's one sound quote (37449212) supports raises (Gata3 promotes Th17 pathogenicity). IL2RA's
+overridden "lowers" sign: no sound quote either way.
+
+**Step 3 (EBNA1-GlialCAM molecular mimicry): CD40 unsearched for a sound quote** — its abstract search returned
+only B-cell-proliferation papers naming the disease, 0 quotes.
+
+## G3.17h-a: type 1 diabetes, the 5 gene join links searched
+
+**T1D genes stay 0 of 31. Nothing reaches the 2-supporting-paper bar.** Lowest share stays 0 percent. PR for
+G3.17h-a. Same route (Haiku search/read, Opus 5.5 checks every matched quote).
+
+| link | step | sign | sound supporting | verdict |
+|---|---|---|---|---|
+| IFIH1 | 5 (interferon-driven beta cell response) | raises | 30567413 (high MDA5 drives a chronic type 1 interferon signature) | one short |
+| PTPN2 | 5 | lowers | 41654987 (PTPN2 deficiency exacerbates interferon-induced signalling) read in stem/metabolic cells, not beta cells; Opus turned it down | one short / 0 |
+| CTSH | 6 (autoimmune destruction) | lowers | — | 0 sound: every quote names beta-cell *apoptosis* (cytokine-induced, cultured cells), not the autoimmune-destruction step |
+| IL10 | 6 | lowers | — | 0 sound: quotes name reduced insulitis / diabetes, the disease as a whole |
+| TYK2 | 5 | raises | — | search miss: the queries returned only 1 paper, 0 quotes |
+
+**Why nothing joins.** IFIH1 is the closest (1 clean gain-of-function quote on the interferon step). The step
+phrasing bites T1D harder than MS: step 6 is "autoimmune destruction of beta cells", but the strongest CTSH and
+IL10 evidence is about beta-cell apoptosis or whole-disease incidence, which the strict test reads as a
+neighbouring target or the disease as a whole. TYK2's search found almost no papers (its one seed abstract aside),
+so it has not really been searched.
