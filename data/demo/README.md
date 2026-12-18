@@ -1,18 +1,11 @@
-# Demo evidence: semaglutide / GLP-1 / DPP-4 / appetite
+# GLP-1 / Semaglutide Demo Data
 
-Built from the local corpus by the scripts in `scripts/demo/`, in order.
+Evidence files behind BioLean's introductory derivation (`BioLean/Examples/Ozempic.lean`: *Does semaglutide reduce feeding?*), built sequentially by `scripts/demo/01_build_corpus.py` through `05_render_lean.py`.
 
-| file | made by | what |
+| File | Built By | Contents |
 |---|---|---|
-| `glp1_corpus.parquet` | `01_build_corpus.py` | PubMed records matching GLP-1, DPP-4, semaglutide, appetite terms (one full scan) |
-| `grounding.json`, `ontology_uniprot.parquet` | `02_grounding.py` | CHEBI, GO, HP, MONDO, UniProt rows for the entities used |
-| `pubtator3_relations.tsv` | `03_pubtator3.sh` | PubTator3 relation rows touching GLP1R (2740), DPP4 (1803), GCG (2641) and the drugs' MeSH ids |
-| `goa.json` | `02_grounding.py` | human GOA annotations for P43220, P27487, P01275 with ECO codes and PMIDs |
-| `evidence_candidates.tsv`, `evidence.json` | `04_evidence.py` | automatic candidates, about 15 per statement, many off-topic |
-| `curated.json` | LLM curation pass, every quote verified as a substring of the abstract | 66 items over 12 statements S1..S9d |
-| `../../BioLean/Lib/GLP1Statements.lean` | `05_render_lean.py` | the curated items as Lean `Statement`s |
-
-Notes: PubTator3 has almost no normalised semaglutide concept (one row in the whole
-file), so drug-level relations come from the abstracts, not PubTator3. S8 (DPP-4
-inhibitors are weight-neutral) is encoded with flipped polarity as refuting evidence
-for "sitagliptin reduces feeding". `glp1_corpus.parquet` is gitignored.
+| `glp1_corpus.parquet` | `01_build_corpus.py` | Local PubMed records matching GLP-1, DPP-4, semaglutide, and appetite terms (gitignored). |
+| `grounding.json`, `ontology_uniprot.parquet`, `goa.json` | `02_grounding.py` | ChEBI, GO, HPO, MONDO, UniProt, and human GOA records for demo entities. |
+| `pubtator3_relations.tsv` | `03_pubtator3.sh` | PubTator3 relations touching `GLP1R`, `DPP4`, `GCG`, and drug MeSH IDs. |
+| `evidence_candidates.tsv`, `evidence.json` | `04_evidence.py` | Candidate abstracts prior to quote verification. |
+| `curated.json` | Curation pass | 66 verbatim-verified PubMed quotes across 12 statements (`S1`..`S9d`), rendered into `BioLean/Lib/GLP1Statements.lean` by `05_render_lean.py`. |

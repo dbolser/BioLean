@@ -1,12 +1,5 @@
-# Textbook claims
+# OpenStax Textbook Claims
 
-`claims/*.json`: atomic claims extracted from seven chapters of OpenStax *Concepts of Biology*,
-each with the source sentence, kind, bin against the BioLean schema, grounded entities and a Lean
-sketch. Produced by the workflow described in `docs/textbook-milestone.md`; aggregated by
-`scripts/textbook/aggregate.py`; source text extracted by `scripts/textbook/extract_openstax.py`
-(the extracted prose itself is not committed).
+Atomic claims (`claims/*.json`) extracted from seven chapters of OpenStax *Concepts of Biology*, each recording its source sentence, claim category, BioLean schema bin, grounded ontology entities, and Lean sketch. Compiled rounds live in `BioLean/Lib/TextbookClaimsR2/` (1,591 statements) and `BioLean/Lib/TextbookClaimsR3/` (480 context/quantity statements); methodology is documented in [`docs/textbook-milestone.md`](../../docs/textbook-milestone.md) and [`docs/textbook-lean-check.md`](../../docs/textbook-lean-check.md).
 
-Source sentences are quoted from OpenStax, *Concepts of Biology*, Rice University, licensed
-CC BY-NC-SA 4.0 (https://github.com/openstax/osbooks-biology-bundle). Access for free at
-https://openstax.org/details/books/concepts-biology. This derived data is shared under the same
-licence for non-commercial research use.
+> **Licence & Attribution:** Source sentences are quoted from OpenStax *Concepts of Biology* (Rice University, [openstax.org/details/books/concepts-biology](https://openstax.org/details/books/concepts-biology), CC BY-NC-SA 4.0; pre-2026-03-19 archive CC BY 4.0, see [`docs/g1-cc-by-textbooks.md`](../../docs/g1-cc-by-textbooks.md)). Subsequent textbook expansion uses CC BY 3.0 [*Kimball's Biology*](kimball/README.md).
