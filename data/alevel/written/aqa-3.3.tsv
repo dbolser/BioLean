@@ -1,4 +1,4 @@
-id	rows	claim	text
+id	rows	claim	text	proof
 aqa-3.3.1-2.a	3.3.1-2;3.3.1-1;3.3.1-3	.effect @body_size .neg (.phenotype @sa_v_ratio)	The bigger an organism, the lower its surface area to volume ratio
 aqa-3.3.1-2.b	3.3.1-2;3.3.1-1;3.3.1-3	.quant .most (.less @large_organism @small_organism @sa_v_ratio)	A large organism almost always has a lower ratio than a small one
 aqa-3.3.1-2.c	3.3.1-2;3.3.2-1	.effect @sa_v_ratio .pos (.phenotype @exchange_per_volume)	A lower ratio means less exchange across the body surface for each unit of volume
@@ -96,8 +96,8 @@ aqa-3.3.4.1-3.g	3.3.4.1-3	.rel #isa @low_o2_animal @metazoa	Some animals live wh
 aqa-3.3.4.1-3.h	3.3.4.1-3	.quant .most (.less (@hemoglobin.inCtx { taxon := @high_o2_animal }) (@hemoglobin.inCtx { taxon := @low_o2_animal }) @o2_affinity)	Their haemoglobin usually has a higher affinity for oxygen than that of animals where oxygen is plentiful
 aqa-3.3.4.1-3.i	3.3.4.1-3	.rel #isa @active_animal @metazoa	Some animals have a high metabolic rate
 aqa-3.3.4.1-3.j	3.3.4.1-3	.quant .most (.less (@hemoglobin.inCtx { taxon := @active_animal }) (@hemoglobin.inCtx { taxon := @inactive_animal }) @o2_affinity)	Their haemoglobin usually has a lower affinity than that of less active animals, so it gives up oxygen more readily to respiring tissues
-aqa-3.3.1-1.a	3.3.1-1	.effect @surface_area .pos (.phenotype @sa_v_ratio)	More surface area raises the ratio
-aqa-3.3.1-1.b	3.3.1-1	.effect @volume .neg (.phenotype @sa_v_ratio)	More volume lowers the ratio
+aqa-3.3.1-1.a	3.3.1-1	.effect @surface_area .pos (.phenotype @sa_v_ratio)	More surface area raises the ratio	.equationEffect (.lit $aqa-3.3.1-1.r)
+aqa-3.3.1-1.b	3.3.1-1	.effect @volume .neg (.phenotype @sa_v_ratio)	More volume lowers the ratio	.equationEffect (.lit $aqa-3.3.1-1.r)
 aqa-3.3.1-1.c	3.3.1-1	.effect @size .pos (.phenotype @surface_area)	A larger object has more surface area
 aqa-3.3.1-1.d	3.3.1-1	.effect @size .pos (.phenotype @volume)	A larger object has more volume
 aqa-3.3.1-1.e	3.3.1-1	.less @surface_area @volume @growth_with_size	Volume grows faster than surface area as an object gets larger

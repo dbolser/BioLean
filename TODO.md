@@ -57,6 +57,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   it past 28.3 percent. Place the unmodelled HPO terms by hand on the 10 steps (as G3.21a-d did for Alzheimer's), then
   search them with PMC full-text sentence seeds (G3.15ag's route: Europe PMC query, NCBI `efetch`, keep sentences naming
   both ends). `docs/g3-joins.md`, "G3.15ag".
+- **G1.9i-d Size lowers the ratio, by proof** (code, small; from G1.9i-b). `equationEffect` now proves the 7 effects
+  that sit on an equation; `aqa-3.3.1-1.f` (size lowers the ratio) and `aqa-3.3.1-2.a` (body size lowers it) are
+  still axioms. The cube gives it: `aqa-3.3.1-1.u` (ratio = 6 / L) yields L lowers the cube's ratio, but nothing yet
+  ties the cube's ratio and side length to `sa_v_ratio` and size. **Next step:** decide whether a cube-model link
+  (is_a, or a "modelled by" relation) is worth a claim; low value, G1 counts the row whole already. Also:
+  `scripts/search/closure.py` does not know `equationEffect`.
 - **G3.15p-gaucher-next-d Gaucher disease: a sound link out of Bone Infarction, then avascular necrosis by mapping**
   (small; from G3.15p-gaucher-next-c). Symptoms 31 of 147 (21.1 percent), still Gaucher's lowest. HPO gives "Bone
   infarction" as an exact synonym of avascular necrosis (HP:0010885), and step 19 Bone Infarction is reached (41035386),
@@ -383,15 +389,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   since G1.4c its F4 ("many scientists once thought DNA too simple") is its only missing fact for Haiku (Opus also wants F3's
   "either could have been the genetic material").
   The `Rivalry` layer holds this but is not a claim; weigh a read-back for a superseded hypothesis beside C12.
-- **G1.9i-b An equation derives its signed effects** (code, small; from G1.9i). `Claim.equationEffects` reads the
-  effects out (`+GPP`, `-R` on NPP) but is no `Derivation` rule, so the library still states them by hand
-  (`aqa-3.5.3-5.d` to `.g`, `aqa-3.5.3-7.b` to `.g`). **Next step:** add a rule `equationEffect` to
-  `BioLean/Derivation.lean` (from `equation q f` and a term `(s, x)` of `f.terms`, with each quantity entering once,
-  conclude `effect x s (.phenotype q)`; opinion carried unchanged), prove the 5 sign claims of 3.5.3 from the 2
-  equations in `Tests/Equation.lean`, and add its name to the `ruleName` lists the build then flags. A core file:
-  build once, and run `scripts/dev/lake.sh attack2` after. Since G1.9i-a a term's sign is sound only when
-  `f.signed` (every factor of a product or quotient positive); the rule needs that premise too, and can then also
-  derive 3.3.1-1's `+SA`, `-V` on the ratio (`aqa-3.3.1-1.a`, `.b`) from `aqa-3.3.1-1.r`.
 - **G1.9i-c 3.3.1-1 is whole only on the Opus tie-break** (small; from G1.9i-a). Haiku draws: in part, whole, in part;
   the two in-part draws say F4 ("small organisms and small cells have a large ratio") is not stated, though claims
   say cells and small organisms beat large ones and (new) a cell is smaller than a large organism. Also, surface area

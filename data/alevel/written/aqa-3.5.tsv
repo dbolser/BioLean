@@ -1,4 +1,4 @@
-id	rows	claim	text
+id	rows	claim	text	proof
 aqa-3.5.1-1.a	3.5.1-1	.rel #partof @light_reaction @photosynthesis	The light-dependent reaction is part of photosynthesis
 aqa-3.5.1-1.b	3.5.1-1	.rel #occurs (@light_reaction.inCtx { component := @chloroplast }) @thylakoid_membrane	In a chloroplast it takes place in the thylakoid membranes
 aqa-3.5.1-1.c	3.5.1-1	.rel #cap @chlorophyll @light_absorption	Chlorophyll absorbs light
@@ -193,8 +193,8 @@ aqa-3.5.3-5.b	3.5.3-5	.rel #isa @npp @energy_per_area	NPP is given for a stated 
 aqa-3.5.3-5.c	3.5.3-5	.rel #char (@biomass.inCtx { taxon := @plants }) @npp	NPP is chemical energy in plant biomass
 aqa-3.5.3-5.d	3.5.3-5	.rel #detby @npp @gpp	NPP depends on GPP
 aqa-3.5.3-5.e	3.5.3-5	.rel #detby @npp @plant_resp_loss	NPP depends on respiratory losses R
-aqa-3.5.3-5.f	3.5.3-5	.effect @gpp .pos (.phenotype @npp)	NPP rises with GPP
-aqa-3.5.3-5.g	3.5.3-5	.effect @plant_resp_loss .neg (.phenotype @npp)	NPP falls as respiratory losses R rise (NPP = GPP - R)
+aqa-3.5.3-5.f	3.5.3-5	.effect @gpp .pos (.phenotype @npp)	NPP rises with GPP	.equationEffect (.lit $aqa-3.5.3-5.j)
+aqa-3.5.3-5.g	3.5.3-5	.effect @plant_resp_loss .neg (.phenotype @npp)	NPP falls as respiratory losses R rise (NPP = GPP - R)	.equationEffect (.lit $aqa-3.5.3-5.j)
 aqa-3.5.3-5.h	3.5.3-5	.effect (@respiration.inCtx { taxon := @plants }) .pos (.phenotype @plant_resp_loss)	Plant respiration loses energy to the environment
 aqa-3.5.3-5.i	3.5.3-5	.rel #isa @npp @primary_production	NPP is primary production
 aqa-3.5.3-5.j	3.5.3-5	.equation @npp (.sub (.of @gpp) (.of @plant_resp_loss))	NPP = GPP - R
@@ -208,9 +208,9 @@ aqa-3.5.3-7.a	3.5.3-7	.rel #char @consumers @consumer_net_production	A consumer 
 aqa-3.5.3-7.b	3.5.3-7	.rel #detby @consumer_net_production @food_energy_intake	N depends on I, the energy taken in as food
 aqa-3.5.3-7.c	3.5.3-7	.rel #detby @consumer_net_production @faeces_urine_loss	N depends on F, the energy lost in faeces and urine
 aqa-3.5.3-7.d	3.5.3-7	.rel #detby @consumer_net_production @consumer_resp_loss	N depends on R, the energy lost in respiration
-aqa-3.5.3-7.e	3.5.3-7	.effect @food_energy_intake .pos (.phenotype @consumer_net_production)	N rises with I
-aqa-3.5.3-7.f	3.5.3-7	.effect @faeces_urine_loss .neg (.phenotype @consumer_net_production)	N falls as F rises
-aqa-3.5.3-7.g	3.5.3-7	.effect @consumer_resp_loss .neg (.phenotype @consumer_net_production)	N falls as R rises (N = I - (F + R))
+aqa-3.5.3-7.e	3.5.3-7	.effect @food_energy_intake .pos (.phenotype @consumer_net_production)	N rises with I	.equationEffect (.lit $aqa-3.5.3-7.m)
+aqa-3.5.3-7.f	3.5.3-7	.effect @faeces_urine_loss .neg (.phenotype @consumer_net_production)	N falls as F rises	.equationEffect (.lit $aqa-3.5.3-7.m)
+aqa-3.5.3-7.g	3.5.3-7	.effect @consumer_resp_loss .neg (.phenotype @consumer_net_production)	N falls as R rises (N = I - (F + R))	.equationEffect (.lit $aqa-3.5.3-7.m)
 aqa-3.5.3-7.h	3.5.3-7	.rel #char (@feces.inCtx { taxon := @consumers }) @chem_energy	Faeces carry chemical energy
 aqa-3.5.3-7.i	3.5.3-7	.rel #char (@urine.inCtx { taxon := @consumers }) @chem_energy	Urine carries chemical energy
 aqa-3.5.3-7.j	3.5.3-7	.effect (@respiration.inCtx { taxon := @consumers }) .pos (.phenotype @consumer_resp_loss)	A consumer's respiration loses energy

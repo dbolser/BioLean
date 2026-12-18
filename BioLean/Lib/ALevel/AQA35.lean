@@ -1,4 +1,5 @@
 import BioLean.Evidence
+import BioLean.Derivation
 import BioLean.Lib.ALevel.Entities
 
 /-! Claims written to state the rows of `aqa-3.5` of the A-level specification whole (task G1.4).
@@ -1171,18 +1172,6 @@ def aqa_3_5_3_5_e : Statement where
   text := "NPP depends on respiratory losses R"
   claim := .rel ⟨.ro, 2507, false⟩ e_BLN_npp e_BLN_plant_resp_loss
   evidence := []
-/-- NPP rises with GPP -/
-def aqa_3_5_3_5_f : Statement where
-  id := "aqa-3.5.3-5.f"
-  text := "NPP rises with GPP"
-  claim := .effect e_BLN_gpp .pos (.phenotype e_BLN_npp)
-  evidence := []
-/-- NPP falls as respiratory losses R rise (NPP = GPP - R) -/
-def aqa_3_5_3_5_g : Statement where
-  id := "aqa-3.5.3-5.g"
-  text := "NPP falls as respiratory losses R rise (NPP = GPP - R)"
-  claim := .effect e_BLN_plant_resp_loss .neg (.phenotype e_BLN_npp)
-  evidence := []
 /-- Plant respiration loses energy to the environment -/
 def aqa_3_5_3_5_h : Statement where
   id := "aqa-3.5.3-5.h"
@@ -1260,24 +1249,6 @@ def aqa_3_5_3_7_d : Statement where
   id := "aqa-3.5.3-7.d"
   text := "N depends on R, the energy lost in respiration"
   claim := .rel ⟨.ro, 2507, false⟩ e_BLN_consumer_net_production e_BLN_consumer_resp_loss
-  evidence := []
-/-- N rises with I -/
-def aqa_3_5_3_7_e : Statement where
-  id := "aqa-3.5.3-7.e"
-  text := "N rises with I"
-  claim := .effect e_BLN_food_energy_intake .pos (.phenotype e_BLN_consumer_net_production)
-  evidence := []
-/-- N falls as F rises -/
-def aqa_3_5_3_7_f : Statement where
-  id := "aqa-3.5.3-7.f"
-  text := "N falls as F rises"
-  claim := .effect e_BLN_faeces_urine_loss .neg (.phenotype e_BLN_consumer_net_production)
-  evidence := []
-/-- N falls as R rises (N = I - (F + R)) -/
-def aqa_3_5_3_7_g : Statement where
-  id := "aqa-3.5.3-7.g"
-  text := "N falls as R rises (N = I - (F + R))"
-  claim := .effect e_BLN_consumer_resp_loss .neg (.phenotype e_BLN_consumer_net_production)
   evidence := []
 /-- Faeces carry chemical energy -/
 def aqa_3_5_3_7_h : Statement where
@@ -2845,5 +2816,35 @@ def aqa_3_5_4_7_k42 : Statement where
   text := "More soil nitrate usually lets fast growers crowd out others"
   claim := .quant .most (.effect (e_CHEBI_17632.refine Rel.locatedIn e_ENVO_00001998) .pos (.process e_BLN_fast_grower_outcompeting))
   evidence := []
+/-- NPP rises with GPP -/
+def aqa_3_5_3_5_f : Derived where
+  id := "aqa-3.5.3-5.f"
+  text := "NPP rises with GPP"
+  claim := .effect e_BLN_gpp .pos (.phenotype e_BLN_npp)
+  proof := .equationEffect (.lit aqa_3_5_3_5_j)
+/-- NPP falls as respiratory losses R rise (NPP = GPP - R) -/
+def aqa_3_5_3_5_g : Derived where
+  id := "aqa-3.5.3-5.g"
+  text := "NPP falls as respiratory losses R rise (NPP = GPP - R)"
+  claim := .effect e_BLN_plant_resp_loss .neg (.phenotype e_BLN_npp)
+  proof := .equationEffect (.lit aqa_3_5_3_5_j)
+/-- N rises with I -/
+def aqa_3_5_3_7_e : Derived where
+  id := "aqa-3.5.3-7.e"
+  text := "N rises with I"
+  claim := .effect e_BLN_food_energy_intake .pos (.phenotype e_BLN_consumer_net_production)
+  proof := .equationEffect (.lit aqa_3_5_3_7_m)
+/-- N falls as F rises -/
+def aqa_3_5_3_7_f : Derived where
+  id := "aqa-3.5.3-7.f"
+  text := "N falls as F rises"
+  claim := .effect e_BLN_faeces_urine_loss .neg (.phenotype e_BLN_consumer_net_production)
+  proof := .equationEffect (.lit aqa_3_5_3_7_m)
+/-- N falls as R rises (N = I - (F + R)) -/
+def aqa_3_5_3_7_g : Derived where
+  id := "aqa-3.5.3-7.g"
+  text := "N falls as R rises (N = I - (F + R))"
+  claim := .effect e_BLN_consumer_resp_loss .neg (.phenotype e_BLN_consumer_net_production)
+  proof := .equationEffect (.lit aqa_3_5_3_7_m)
 
 end BioLean.ALevel.AQA35
