@@ -196,6 +196,15 @@ def st_boneRemodelingImbalance_osteolysis : Statement where
     { pmid := 42805952, year := 2026, kind := .review, polarity := .supports, note := "Chronic inflammation disrupts the balance between osteoclasts and osteoblasts, leading to increased bone resorption and pathological bone loss in diseases such as rheumatoid arthritis, periodontitis, osteoporosis, and osteomyelitis.1–3" }
   ]
 
+def st_boneInfarction_arthralgia : Statement where
+  id := "st_boneInfarction_arthralgia"
+  text := "bone infarction raises arthralgia"
+  claim := .effect s_boneInfarction .pos (.phenotype p_arthralgia)
+  evidence := [
+    { pmid := 22919470, year := 2012, kind := .review, polarity := .supports, note := "Osteonecrosis may be silent or may clinically present with a gradual onset characterized by mild or vague pain that may worsen after ambulation and subsequently progress to severe pain when bone collapse occurs; in other cases osteonecrosis may cause a sudden onset deep joint pain that initially is elicited by movement and later is present also at rest." },
+    { pmid := 39911682, year := 2025, kind := .observational, polarity := .supports, note := "A less common symptom is avascular necrosis (AVN) of bone tissue [1, 2], which can present with pain or point tenderness of the hip or other joints as well as present subclinically [3]." }
+  ]
+
 def st_gaucherCellFormation_increasedCirculatingFerritinConcentration : Statement where
   id := "st_gaucherCellFormation_increasedCirculatingFerritinConcentration"
   text := "gaucher cell formation raises increased circulating ferritin concentration"
@@ -231,6 +240,14 @@ def st_glucocerebrosidaseDeficiency_ichthyosis : Statement where
 -- st_lysolipidReactiveBCellStimulation_increasedCirculatingImmunoglobulinConcentration: no sound quote, no statement.
 
 -- st_macrophageInflammatoryMediatorRelease_increasedCirculatingImmunoglobulinConcentration: no sound quote, no statement.
+
+def st_boneInfarction_increasedBoneMineralDensity : Statement where
+  id := "st_boneInfarction_increasedBoneMineralDensity"
+  text := "bone infarction raises increased bone mineral density"
+  claim := .effect s_boneInfarction .pos (.phenotype p_increasedBoneMineralDensity)
+  evidence := [
+    { pmid := 31233632, year := 2019, kind := .review, polarity := .supports, note := "The increased density at L4 and L5 is therefore a result of osteosclerosis, consequent upon osteonecrosis, although a contribution from endplate depression cannot be excluded" }
+  ]
 
 -- st_visceralReticuloendothelialInfiltration_elevatedCirculatingAspartateAminotransferaseConcentration: no sound quote, no statement.
 

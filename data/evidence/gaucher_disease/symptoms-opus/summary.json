@@ -537,6 +537,20 @@
    "cost_per_sound_quote_usd": 0.051999
   },
   {
+   "link": "boneInfarction__arthralgia",
+   "statement": "Bone Infarction raises Arthralgia",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.05182,
+   "cost_per_sound_quote_usd": 0.02591
+  },
+  {
    "link": "gaucherCellFormation__increasedCirculatingFerritinConcentration",
    "statement": "Gaucher Cell Formation raises Increased circulating ferritin concentration",
    "papers_read": null,
@@ -663,6 +677,20 @@
    "cost_per_sound_quote_usd": null
   },
   {
+   "link": "boneInfarction__increasedBoneMineralDensity",
+   "statement": "Bone Infarction raises Increased bone mineral density",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.033477,
+   "cost_per_sound_quote_usd": 0.033477
+  },
+  {
    "link": "visceralReticuloendothelialInfiltration__elevatedCirculatingAspartateAminotransferaseConcentration",
    "statement": "Visceral Reticuloendothelial Infiltration raises Elevated circulating aspartate aminotransferase concentration",
    "papers_read": null,
@@ -720,10 +748,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 2.268855,
+ "cost_checker_usd": 2.354152,
  "links_waiting": 0,
- "sound_quotes": 47,
- "cost_total_usd": 2.268855,
- "cost_per_sound_quote_usd": 0.048274,
- "checker_cost_per_sound_quote_usd": 0.048274
+ "sound_quotes": 50,
+ "cost_total_usd": 2.354152,
+ "cost_per_sound_quote_usd": 0.047083,
+ "checker_cost_per_sound_quote_usd": 0.047083
 }
