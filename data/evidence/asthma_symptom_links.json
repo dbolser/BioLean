@@ -1,0 +1,182 @@
+{
+ "_about": "G3.8p: hand-written step-to-symptom links for asthma, beside the 11 DisMech symptom links of asthma_links.json (which skeleton_links.py rewrites). DisMech's symptom links reached 0 symptoms at the 2-paper bar (G3.8n): papers state asthma's symptoms as a list beside the mechanism. These name the mechanism papers do state for each symptom (narrowed airways make the wheeze sound, mucus triggers cough, nocturnal bronchoconstriction wakes patients), with the bronchoconstriction or mucus step as agent so chains reuse the stated step links, and carry seed papers found by Europe PMC proximity search (docs/g3-joins.md, 'G3.8p').",
+ "context": "asthma",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Asthma"
+  ],
+  "namespace": "BioLean.Diseases.Asthma"
+ },
+ "links": [
+  {
+   "id": "S-wheezeNarrowing",
+   "checklist": "symptoms",
+   "item_id": "HP:0030828",
+   "item_label": "Wheezing",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Wheezing",
+   "meaning": "Narrowed airways (bronchoconstriction, airway narrowing or airflow obstruction) produce wheeze: air forced through a narrowed airway makes its wall flutter or oscillate, which is the wheeze sound. The quote must name airway narrowing, obstruction or bronchoconstriction (or narrowed airways) and wheeze or wheezing. The quote itself must name both ends (or a plain synonym) and say that the first causes, produces, triggers or underlies the second, in asthma, another airway disease, or in general physiology. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that does not tie this symptom to the mechanism, an association alone, or a drug's effect alone, is not the link.",
+   "lean": {
+    "name": "sy_wheezeNarrowing",
+    "text": "airway narrowing raises wheezing",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_wheezing)",
+    "entity": "p_wheezing"
+   },
+   "seed_pmids": [
+    "34650942",
+    "40455409",
+    "39077302",
+    "39998705"
+   ],
+   "need": 2
+  },
+  {
+   "id": "S-coughMucus",
+   "checklist": "symptoms",
+   "item_id": "HP:0012735",
+   "item_label": "Cough",
+   "agent": "Mucus Overproduction",
+   "effect": "raises",
+   "target": "Cough",
+   "meaning": "Mucus hypersecretion (excess airway mucus, mucus overproduction, mucus plugging or sputum production) causes or triggers cough, as the airway's way of clearing it. The quote must name excess mucus, mucus hypersecretion or sputum and cough. The quote itself must name both ends (or a plain synonym) and say that the first causes, produces, triggers or underlies the second, in asthma, another airway disease, or in general physiology. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that does not tie this symptom to the mechanism, an association alone, or a drug's effect alone, is not the link.",
+   "lean": {
+    "name": "sy_coughMucus",
+    "text": "mucus hypersecretion raises cough",
+    "claim": ".effect s_mucusOverproduction .pos (.phenotype p_coughing)",
+    "entity": "p_coughing"
+   },
+   "seed_pmids": [
+    "35143153"
+   ],
+   "need": 2
+  },
+  {
+   "id": "S-coughBronchoconstriction",
+   "checklist": "symptoms",
+   "item_id": "HP:0012735",
+   "item_label": "Cough",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Cough",
+   "meaning": "Bronchoconstriction (airway smooth muscle contraction, bronchospasm) triggers cough, as in cough-variant asthma. The quote must name bronchoconstriction, bronchospasm or airway smooth muscle contraction and cough. The quote itself must name both ends (or a plain synonym) and say that the first causes, produces, triggers or underlies the second, in asthma, another airway disease, or in general physiology. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that does not tie this symptom to the mechanism, an association alone, or a drug's effect alone, is not the link.",
+   "lean": {
+    "name": "sy_coughBronchoconstriction",
+    "text": "bronchoconstriction raises cough",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_coughing)",
+    "entity": "p_coughing"
+   },
+   "seed_pmids": [
+    "19930579",
+    "7961323",
+    "28718683",
+    "22672909"
+   ],
+   "need": 2
+  },
+  {
+   "id": "S-sleepNocturnal",
+   "checklist": "symptoms",
+   "item_id": "HP:0002360",
+   "item_label": "Sleep disturbance",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Sleep disturbance",
+   "meaning": "Nocturnal bronchoconstriction (the overnight fall in airway calibre or lung function, nocturnal asthma) wakes patients or disturbs their sleep. The quote must name night-time airway narrowing, bronchoconstriction, airflow obstruction or nocturnal asthma attacks and sleep disturbance, awakening or poor sleep. The quote itself must name both ends (or a plain synonym) and say that the first causes, produces, triggers or underlies the second, in asthma, another airway disease, or in general physiology. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that does not tie this symptom to the mechanism, an association alone, or a drug's effect alone, is not the link.",
+   "lean": {
+    "name": "sy_sleepNocturnal",
+    "text": "nocturnal bronchoconstriction raises sleep disturbance",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_sleepDisturbance)",
+    "entity": "p_sleepDisturbance"
+   },
+   "seed_pmids": [
+    "11990234"
+   ],
+   "need": 2
+  },
+  {
+   "id": "S-chestTightness",
+   "checklist": "symptoms",
+   "item_id": "HP:0031352",
+   "item_label": "Chest tightness",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Chest tightness",
+   "meaning": "Bronchoconstriction (airway smooth muscle contraction, airway narrowing) is felt as chest tightness. The quote must name bronchoconstriction or airway narrowing and chest tightness. The quote itself must name both ends (or a plain synonym) and say that the first causes, produces, triggers or underlies the second, in asthma, another airway disease, or in general physiology. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that does not tie this symptom to the mechanism, an association alone, or a drug's effect alone, is not the link.",
+   "lean": {
+    "name": "sy_chestTightness",
+    "text": "airway narrowing raises chest tightness",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_chestTightness)",
+    "entity": "p_chestTightness"
+   },
+   "seed_pmids": [
+    "33895739",
+    "16083785"
+   ],
+   "need": 2
+  },
+  {
+   "id": "S-exerciseLimitation",
+   "checklist": "symptoms",
+   "item_id": "HP:0003546",
+   "item_label": "Exercise intolerance",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Exercise intolerance",
+   "meaning": "Exercise-induced bronchoconstriction or airflow limitation limits exercise: it reduces exercise capacity, tolerance or performance, or makes patients stop or avoid exercise. Exercise-induced bronchoconstriction alone is not exercise intolerance: the quote must say exercise is limited, reduced or avoided because of it. The quote itself must name both ends (or a plain synonym) and say that the first causes, produces, triggers or underlies the second, in asthma, another airway disease, or in general physiology. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that does not tie this symptom to the mechanism, an association alone, or a drug's effect alone, is not the link.",
+   "lean": {
+    "name": "sy_exerciseLimitation",
+    "text": "bronchoconstriction raises exercise intolerance",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_exerciseIntolerance)",
+    "entity": "p_exerciseIntolerance"
+   },
+   "seed_pmids": [
+    "27814586",
+    "8325299",
+    "17092848"
+   ],
+   "need": 2
+  },
+  {
+   "id": "S-hyperventilation",
+   "checklist": "symptoms",
+   "item_id": "HP:0002883",
+   "item_label": "Hyperventilation",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Hyperventilation",
+   "meaning": "Acute bronchoconstriction or airway obstruction (an asthma attack) drives hyperventilation: the patient overbreathes and arterial CO2 falls (hypocapnia, respiratory alkalosis). The quote must name the airway narrowing, obstruction or acute asthma and hyperventilation or hypocapnia from overbreathing; tachypnoea alone does not count. The quote itself must name both ends (or a plain synonym) and say that the first causes, produces, triggers or underlies the second, in asthma, another airway disease, or in general physiology. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that does not tie this symptom to the mechanism, an association alone, or a drug's effect alone, is not the link.",
+   "lean": {
+    "name": "sy_hyperventilation",
+    "text": "airway obstruction raises hyperventilation",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_rapidBreathing)",
+    "entity": "p_rapidBreathing"
+   },
+   "seed_pmids": [
+    "41953411"
+   ],
+   "need": 2
+  },
+  {
+   "id": "S-respiratoryDistress",
+   "checklist": "symptoms",
+   "item_id": "HP:0002098",
+   "item_label": "Respiratory distress",
+   "agent": "Bronchoconstriction",
+   "effect": "raises",
+   "target": "Respiratory distress",
+   "meaning": "Severe bronchoconstriction or bronchospasm (airway obstruction in acute severe asthma) causes respiratory distress or respiratory failure. The quote must name the bronchoconstriction, bronchospasm or airway obstruction and respiratory distress itself; respiratory failure is another sign. The quote itself must name both ends (or a plain synonym) and say that the first causes, produces, triggers or underlies the second, in asthma, another airway disease, or in general physiology. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that does not tie this symptom to the mechanism, an association alone, or a drug's effect alone, is not the link.",
+   "lean": {
+    "name": "sy_respiratoryDistress",
+    "text": "severe bronchoconstriction raises respiratory distress",
+    "claim": ".effect s_bronchoconstriction .pos (.phenotype p_respiratoryDistress)",
+    "entity": "p_respiratoryDistress"
+   },
+   "seed_pmids": [
+    "41220452"
+   ],
+   "need": 2
+  }
+ ]
+}
