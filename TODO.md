@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G3.15y-b achondroplasia upper airway obstruction and short long bone (Opus 5.5, branch t3/g3-15y-b-achondroplasia-links, 2026-12-18)
+
 ## Ready
 
 - **C19-a Retire "In progress" edits as a conflict source too** (tiny; from C19, PR 276). Claims and releases still edit
