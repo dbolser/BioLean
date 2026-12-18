@@ -50,6 +50,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.17e-a-next Colorectal: the 5 genes full text dropped from the bar** (Opus 5.5, branch
+  t3/g3-17e-colorectal-full-text, 2026-12-18). Wider Opus search (24 papers a link, hand seeds) on
+  AXIN2, BMP2, ERBB2, PIK3CA, TGFBR2 to try to recover some of the 5 dropped by G3.17e-a (PR 272).
+
 ## Ready
 
 - **C16-e Measure the 15 unmeasured Attack/Attack2 modules, then split the next peak** (code, small; from C16-d).
@@ -158,11 +162,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   storage, as Fabry's turned-down cataract quote did) and achondroplasia recurrent otitis media (HP:0000403; the
   quote says "chronic middle ear effusion"). Read each against D5; map only if the quote names the term
   (`docs/g3-joins.md`, "G3.15x: a skeleton symptom whose sound quote names the checklist's term").
-- **G3.17e-a-next Colorectal: the 5 genes full text dropped from the bar** (bulk, small; from G3.17e-a, PR 272).
-  Full text + the Opus recheck dropped AXIN2, BMP2, ERBB2, PIK3CA and TGFBR2 below the 2-paper bar (each 1 sound
-  support or fewer; genes 7 -> 3 of 55). If we want some back, a wider Opus search (as G3.17n-b did for HNF1B, 24
-  papers a link) is the lever; expect few to recover, since full text generally sharpened the marks against them.
-  Low priority — the floor is genuinely low, not merely unsearched. `docs/g3-joins.md` "G3.17e-a".
 - **G1.13w 3.2.1.1-1's hedges for Haiku** (tiny; from G1.13v). 3 of 3 Haiku draws (and 3 of 3 on the old wording)
   miss F4, F6, F7, F8 because the claims hedge them: "in most cases: chloroplast has part granum", "in some cases" for
   the lysosome's three inputs and free ribosomes, "in most cases" for algal and fungal walls. Opus calls the row whole.
