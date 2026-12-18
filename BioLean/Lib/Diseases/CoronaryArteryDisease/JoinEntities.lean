@@ -51,4 +51,7 @@ def g_ubash3b : Entity .gene := ⟨"HGNC:29884", "UBASH3B"⟩
 def rivaroxaban : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL198362", "rivaroxaban"⟩
 def bempedoicAcid : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL3545313", "bempedoic acid"⟩
 
+-- Checklist gene placed on step 6 (Plaque Rupture and Thrombosis) by hand, Reactome Hemostasis route only (task G3.17o).
+def g_procr : Entity .gene := ⟨"HGNC:9452", "PROCR"⟩
+
 end BioLean.Diseases.CoronaryArteryDisease
