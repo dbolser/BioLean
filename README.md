@@ -29,7 +29,7 @@ Progress is measured automatically against pinned external specifications and da
 | `scripts/` | Deterministic importers, Europe PMC quote search (`evidence/link_evidence.py`), read-back judges (`coverage/`), and Pages builder (`pages/build_site.py`) |
 | `site/` | Static interactive dashboard deployed to [GitHub Pages](https://dbolser.github.io/BioLean/) |
 | `docs/` | Formal specification (`formal-system.md`), goal plan (`plan-2026-12-goals.md`), route studies, and 16 decision programs (`docs/programs/`) |
-| `STATUS.md`, `ROADMAP.md`, `CHANGELOG.md`, `TODO.md` | Milestone state, architectural roadmap, dated empirical findings, and active agent hand-off board |
+| `STATUS.md`, `ROADMAP.md`, `CHANGELOG.md` (entries in `changelog.d/`), `TODO.md` (done-log in `done.d/`) | Milestone state, architectural roadmap, dated empirical findings, and active agent hand-off board |
 
 ## Build & Test
 
