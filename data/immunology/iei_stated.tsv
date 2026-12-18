@@ -16,7 +16,7 @@ ALPK1 / Retinal dystrophy, optic nerve oedema, splenomegaly, anhidrosis, and hea
 AP1S3 / AP1S3 deficiency / T7.3	AP1S3	AP1S3	orphanet	ORPHA:247353	ORPHA:247353	other	1	1	orphanet	7	3	yes	0
 AP3B1 / Hermansky-Pudlak syndrome, type 2 / T4.2	AP3B1	AP3B1	gene	OMIM:608233		other	1	2	hpo	12	3	yes	1
 AP3D1 / Hermansky-Pudlak syndrome, type 10 / T4.2	AP3D1	AP3D1	omim	OMIM:617050		other	3	2	hpo	4	1	yes	1
-APOL1 / Trypanosomiasis susceptibility / T6.8	APOL1	APOL1	none			immune	2	2		0	0	no	0
+APOL1 / Trypanosomiasis susceptibility / T6.8	APOL1	APOL1	case_report	BIOLEAN:iei.Trypanosomiasis_susceptibility.AD		immune	2	2	papers	1	2	yes	0
 ARHGEF1 / ARHGEF1 deficiency / T3.2	ARHGEF1	ARHGEF1	omim	OMIM:618459	ORPHA:696942	other	1	1	hpo	12	1	yes	1
 ARPC1B / ARPC1B deficiency / T2.1	ARPC1B	ARPC1B	gene	OMIM:617718	ORPHA:714496	other	1	2	hpo	10	1	yes	1
 ARPC5 / ARPC5 deficiency / T4.4	ARPC5	ARPC5	omim	OMIM:620565		other	2	3	hpo	18	1	yes	1
@@ -223,7 +223,7 @@ IL1R1 / CRMO3 IL1R1 disorder / T7.3	IL1R1	IL1R1	uniprot	OMIM:259680		immune	3	3	
 IL1RN / DIRA (Deficiency of the Interleukin 1 Receptor Antagonist) / T7.3	IL1RN	IL1RN	omim	OMIM:612852	ORPHA:210115	other	4	4	hpo	5	4	yes	1
 IL21 / IL-21 deficiency / T1.3	IL21	IL21	omim	OMIM:615767	ORPHA:477661	immune	6	4	hpo	7	1	yes	1
 IL21R / IL-21R deficiency / T1.3	IL21R	IL21R	omim	OMIM:615207	ORPHA:357329	reactome	5	7	hpo	11	2	yes	1
-IL23R / IL-23R deficiency / T6.1	IL23R	IL23R	none			immune	10	5		0	0	no	0
+IL23R / IL-23R deficiency / T6.1	IL23R	IL23R	case_report	BIOLEAN:iei.IL_23R_deficiency.AR		immune	10	5	papers	1	5	yes	0
 IL27RA / IL-27RA deficiency / T4.7	IL27RA	IL27RA	gene	OMIM:621405		other	1	1	hpo	15	1	yes	1
 IL2RA / CD25 deficiency / T4.3	IL2RA	IL2RA	gene	OMIM:606367	ORPHA:169100	immune	3	3	hpo	23	4	yes	2
 IL2RB / CD122 deficiency / T4.3	IL2RB	IL2RB	omim	OMIM:618495		other	5	4	hpo	5	1	yes	2
@@ -334,7 +334,7 @@ OTULIN / Otulipenia/ORAS / T7.3	OTULIN	OTULIN	immune	OMIM:617099	ORPHA:500062	im
 PALB2 / Fanconi Anemia Type N / T9	PALB2	PALB2	omim	OMIM:610832		other	2	5	hpo	2	2	yes	2
 PARN / DKCB6 / T9	PARN	PARN	omim	OMIM:616353		other	7	4	hpo	1	1	yes	1
 PAX1 / PAX1 deficiency / T1.1	PAX1	PAX1	gene	OMIM:615560	ORPHA:720357	paper	1	1	hpo	1	1	yes	1
-PAX5 / PAX5 deficiency / T3.1	PAX5	PAX5	none			uniprot	2	5		0	0	no	0
+PAX5 / PAX5 deficiency / T3.1	PAX5	PAX5	case_report	BIOLEAN:iei.PAX5_deficiency.AR		uniprot	2	5	papers	1	2	yes	0
 PDCD1 / PD1 deficiency / T4.4	PDCD1	PDCD1	gene	OMIM:621004		immune	4	6	hpo	15	1	yes	1
 PEPD / Prolidase deficiency / T4.4	PEPD	PEPD	gene	OMIM:170100	ORPHA:742	other	2	2	hpo	8	3	yes	4
 PGM3 / PGM3 deficiency / T2.5	PGM3	PGM3	gene	OMIM:615816	ORPHA:443811	other	3	1	hpo	20	2	yes	3
@@ -347,7 +347,7 @@ PLCG1 / PLCG1 GOF disease / T4.4	PLCG1	PLCG1	omim	OMIM:620514		other	10	4	hpo	7	
 PLCG2 / PLAID (PLCg2 associated antibody deficiency and immune dysregulation) or familial cold autoinflammatory syndrome 3 or APLAID (c2120A>C) / T7.3	PLCG2	PLCG2	omim	OMIM:614468	ORPHA:300359	immune	3	5	hpo	8	2	yes	1
 PLEKHM1 / PLEKHM1 deficiency associated osteopetrosis / T6.8	PLEKHM1	PLEKHM1	name	OMIM:611497	ORPHA:210110	other	3	1	orphanet	3	4	yes	1
 PMS2 / PMS2 Deficiency / T2.2	PMS2	PMS2	orphanet	OMIM:619101	ORPHA:252202	other	2	4	papers	1	3	yes	5
-PMVK / PVMK deficiency / T7.2	PMVK	PMVK	conflict			other	3	3		0	0	no	0
+PMVK / PVMK deficiency / T7.2	PMVK	PMVK	case_report	BIOLEAN:iei.PVMK_deficiency.AR		other	3	3	papers	1	4	yes	0
 PNP / Purine nucleoside phosphorylase (PNP) deficiency / T2.9	PNP	PNP	gene	OMIM:613179	ORPHA:760	immune	3	2	hpo	3	1	yes	3
 POLA1 / X-linked reticulate pigmentary disorder-POLA1 / T2.2	POLA1	POLA1	omim	OMIM:301220	ORPHA:85453	other	10	10	hpo	4	2	yes	1
 POLD1 / Polymerase d 1 deficiency / T1.3	POLD1	POLD1	immune	OMIM:620836		other	8	10	hpo	13	2	yes	2
@@ -355,8 +355,8 @@ POLD2 / Polymerase d 2 deficiency / T1.3	POLD2	POLD2	orphanet	ORPHA:718047	ORPHA
 POLD3 / Polymerase d 3 deficiency / T1.3	POLD3	POLD3	gene	OMIM:620869		other	4	5	hpo	21	2	yes	2
 POLE1 / POLE1 (Polymerase ε subunit 1) deficiency (FILS syndrome) / T2.2	POLE1	POLE	orphanet	OMIM:615139	ORPHA:352712	other	6	5	hpo	4	1	yes	1
 POLE2 / POLE2 (Polymerase ε subunit 2) deficiency / T2.2	POLE2	POLE2	none			other	1	1		0	0	no	0
-POLR3A / RNA polymerase III deficiency due to POLR3A defects / T6.3	POLR3A	POLR3A	ambiguous			immune	1	1		0	0	no	0
-POLR3C / RNA polymerase III deficiency due to POLR3C defects / T6.3	POLR3C	POLR3C	none			immune	1	1		0	0	no	0
+POLR3A / RNA polymerase III deficiency due to POLR3A defects / T6.3	POLR3A	POLR3A	case_report	BIOLEAN:iei.RNA_polymerase_III_deficiency_due_to_POLR3A_defects.AD		immune	1	1	papers	1	5	yes	0
+POLR3C / RNA polymerase III deficiency due to POLR3C defects / T6.3	POLR3C	POLR3C	case_report	BIOLEAN:iei.RNA_polymerase_III_deficiency_due_to_POLR3C_defects.AD		immune	1	1	papers	1	6	yes	0
 POLR3F / RNA polymerase III deficiency due to POLR3F defects / T6.3	POLR3F	POLR3F	gene	OMIM:619872		immune	1	1	hpo	1	1	yes	1
 POMP / PRAID / T7.3	POMP	POMP	immune	OMIM:618048		other	1	1	hpo	14	2	yes	2
 POU2AF1 / POU2AF1 deficiency / T3.2	POU2AF1	POU2AF1	none			other	1	1		0	0	no	0
@@ -371,7 +371,7 @@ PSMB10 / PSMB10 associated Omenn Syndrome / T1.3	PSMB10	PSMB10	mondo	OMIM:620807
 PSMB4 / PRAAS- CANDLE / T7.3	PSMB4	PSMB4	gene	OMIM:617591		other	4	3		0	0	no	1
 PSMB8 / CANDLE (chronic atypical neutrophilic dermatitis with lipodystrophy) / T7.3	PSMB8	PSMB8	omim	OMIM:256040		other	2	2	hpo	15	4	yes	6
 PSMB9 / PRAAS -like condition / T7.3	PSMB9	PSMB9	gene	OMIM:620796		other	1	1	hpo	17	2	yes	2
-PSMD12 / PSMD12 disorder / T7.3	PSMD12	PSMD12	conflict			uniprot	1	1		0	0	no	0
+PSMD12 / PSMD12 disorder / T7.3	PSMD12	PSMD12	case_report	BIOLEAN:iei.PSMD12_disorder.AR		uniprot	1	1	papers	1	1	yes	0
 PSMG2 / CANDLE (chronic atypical neutrophilic dermatitis with lipodystrophy) / T7.3	PSMG2	PSMG2	gene	OMIM:619183		other	2	2	hpo	5	1	yes	1
 PSTPIP1 / Pyogenic sterile arthritis, pyoderma gangrenosum, acne (PAPA) syndrome, hyperzincemia and hypercalprotectinemia / T7.3	PSTPIP1	PSTPIP1	omim	OMIM:604416	ORPHA:69126	uniprot	1	5	hpo	6	2	yes	5
 PTCRA / PTCRA deficiency / T2.9	PTCRA	PTCRA	gene	OMIM:620931		immune	1	1	hpo	44	1	yes	1
@@ -398,7 +398,7 @@ RFWD3 / Fanconia Anemia Type W / T9	RFWD3	RFWD3	omim	OMIM:617784		other	8	7	hpo	
 RFX5 / MHC class II deficiency group C / T1.3	RFX5	RFX5	subtable	OMIM:620816		other	2	4	hpo	15	3	yes	4
 RFXANK / MHC class II deficiency group B / T1.3	RFXANK	RFXANK	gene	OMIM:620815		other	1	2	hpo	12	2	yes	6
 RFXAP / MHC class II deficiency group D / T1.3	RFXAP	RFXAP	gene	OMIM:620817		other	1	3	hpo	11	2	yes	3
-RHBDF2 / iRHOM deficiency / T4.5	RHBDF2	RHBDF2	conflict			reactome	2	3		0	0	no	0
+RHBDF2 / iRHOM deficiency / T4.5	RHBDF2	RHBDF2	case_report	BIOLEAN:iei.iRHOM_deficiency.AR		reactome	2	3	papers	1	1	yes	0
 RHOG / RHOG deficiency / T4.1	RHOG	RHOG	none			other	8	4		0	0	no	0
 RHOH / Rhoh Deficiency / T1.3	RHOH	RHOH	gene	OMIM:618307	ORPHA:324294	immune	2	2	hpo	2	1	yes	1
 RIPK1 / RIPK1 deficiency / T4.5	RIPK1	RIPK1	omim	OMIM:618108	ORPHA:529977	immune	1	1	hpo	9	1	yes	1
@@ -426,7 +426,7 @@ SEC61A1 / SEC61A1 deficiency / T3.2	SEC61A1	SEC61A1	subtable	OMIM:620670	ORPHA:6
 SEMA3E / CHARGE syndrome due to SEMA3E deficiency / T2.3	SEMA3E	SEMA3E	none			other	4	1		0	0	no	0
 SERPING1 / C1 inhibitor deficiency / T8	SERPING1	SERPING1	subtable	OMIM:106100	ORPHA:100050|ORPHA:100051	immune	1	1	hpo	2	2	yes	16
 SGPL1 / SGPL1 deficiency / T2.9	SGPL1	SGPL1	omim	OMIM:617575	ORPHA:506334	other	4	3	hpo	1	1	yes	4
-SH2B3 / SH2B3 deficiency / T4.4	SH2B3	SH2B3	ambiguous			immune	3	2		0	0	no	0
+SH2B3 / SH2B3 deficiency / T4.4	SH2B3	SH2B3	case_report	BIOLEAN:iei.SH2B3_deficiency.AR		immune	3	2	papers	1	4	yes	0
 SH2D1A / SH2D1A (SAP) deficiency (XLP1) / T4.7	SH2D1A	SH2D1A	gene	OMIM:308240	ORPHA:538931	immune	3	2	hpo	16	5	yes	12
 SH3BP2 / Cherubism / T7.3	SH3BP2	SH3BP2	omim	OMIM:118400	ORPHA:184	uniprot	1	1	hpo	1	1	yes	5
 SH3KBP1 / SH3KBP1 (CIN85) deficiency / T3.2	SH3KBP1	SH3KBP1	omim	OMIM:300310	ORPHA:696945	immune	1	1	hpo	7	1	yes	1
@@ -529,7 +529,7 @@ TYK2 / P1104A TYK2 homozygosity / T6.1	TYK2	TYK2	gene	OMIM:611521	ORPHA:331226	i
 TYK2 / Tyk2 deficiency / T6.1	TYK2	TYK2	gene	OMIM:611521	ORPHA:331226	immune	2	1	hpo	4	1	yes	1
 UBE2T / Fanconi Anemia Type T / T9	UBE2T	UBE2T	omim	OMIM:616435		other	10	4	hpo	2	1	yes	1
 UNC13D / UNC13D / Munc13-4 deficiency (FHL3) / T4.1	UNC13D	UNC13D	gene	OMIM:608898		immune	1	1	hpo	4	1	yes	1
-UNC93B1 / UNC93B1 deficiency / T4.4	UNC93B1	UNC93B1	none			immune	3	2		0	0	no	0
+UNC93B1 / UNC93B1 deficiency / T4.4	UNC93B1	UNC93B1	case_report	BIOLEAN:iei.UNC93B1_deficiency.AD		immune	3	2	papers	1	3	yes	0
 UNC93B1 / UNC93B1 deficiency / T6.4	UNC93B1	UNC93B1	susceptibility	OMIM:610551		immune	3	2	hpo	2	1	yes	1
 UNG / UNG deficiency / T3.3	UNG	UNG	gene	OMIM:608106	ORPHA:101092	other	2	2	hpo	9	1	yes	3
 USB1 / Clericuzio syndrome (Poikiloderma with neutropenia) / T5.1	USB1	USB1	gene	OMIM:604173	ORPHA:221046	other	3	4	hpo	8	3	yes	2

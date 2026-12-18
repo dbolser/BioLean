@@ -1,4 +1,5 @@
-"""G2.9f: a checked paper for one immune symptom of each inborn error whose OMIM disease had none.
+"""G2.9f: a checked paper for one immune symptom of each inborn error whose OMIM disease had none; G2.9h: the same for
+inborn errors with no database disease, from case reports, the disease the IUIS row's own.
 The picks, links, pinned rechecks and the Lean agree, and import_iei.py states the accepted quotes, and only those."""
 import csv, json, pathlib, re
 
@@ -17,9 +18,9 @@ def links():
 
 
 def test_one_link_per_picked_row_with_its_term_and_seeds():
-    picks = rows(DATA / 'iei_symptom_picks.tsv')
+    picks, cases = rows(DATA / 'iei_symptom_picks.tsv'), rows(DATA / 'iei_case_picks.tsv')
     ls = links()
-    assert len(picks) == len(ls) == len({k['id'] for k in ls})
+    assert len(picks) + len(cases) == len(ls) == len({k['id'] for k in ls})
     by_row = {k['row']: k for k in ls}
     stated = {r['id']: r for r in rows(DATA / 'iei_stated.tsv')}
     for p in picks:
@@ -30,6 +31,20 @@ def test_one_link_per_picked_row_with_its_term_and_seeds():
         assert not p['seed_pmid'] or p['seed_pmid'] in k['seed_pmids'], p['row']
         # a row that had a symptom with a paper from HPO, Orphanet or GeneReviews never needed one
         assert stated[p['row']]['symptom_source'] in ('', 'papers'), p['row']
+    iuis = {r['id']: r for r in rows(DATA / 'iei.tsv')}
+    for p in cases:  # G2.9h: no database disease, a step; the case reports are the seeds
+        k, s = by_row[p['row']], stated[p['row']]
+        assert k['omim'] == ii().iuis_disease(iuis[p['row']])[0] and (k['hpo_id'], k['target']) == (p['hpo_id'], p['label'])
+        assert k['seed_pmids'] == p['seed_pmids'].split('|') and all(x.isdigit() for x in k['seed_pmids'])
+        assert int(s['step_papers']) and s['diseases'] in ('', k['omim']) and s['match'] in ('none', 'conflict', 'ambiguous', 'case_report')
+        assert (s['match'] == 'case_report') == (s['symptom_source'] == 'papers'), p['row']
+
+
+def ii():
+    import sys
+    sys.path.insert(0, str(ROOT / 'scripts' / 'immunology'))
+    import import_iei
+    return import_iei
 
 
 def test_pinned_rechecks_follow_the_first_check():
@@ -46,9 +61,10 @@ def test_pinned_rechecks_follow_the_first_check():
         k = ls[r['link']]
         assert (r['omim'], r['hpo_id'], r['rows']) == (k['omim'], k['hpo_id'], k['row'])
         assert r['found_in'] in ('abstract', 'full text') and r['quote'] and 1900 < int(r['year']) <= 2026
-        assert r['first_check'].startswith('haiku') and ': supports, sound.' in r['first_check']
-        assert r['recheck'].startswith('opus')
-        assert (r['verdict'] == 'accepted') == r['recheck'].startswith(('opus: supports, sound.', 'opus (agent): supports, sound.'))
+        # the model as the subagent route (G2.9f, 'haiku (agent)') or the claude CLI (G2.9h, 'claude-haiku-5-5') wrote it
+        first, recheck = (re.match(r'([^:]*): (.*)', r[k]).groups() for k in ('first_check', 'recheck'))
+        assert 'haiku' in first[0] and first[1].startswith('supports, sound.') and 'opus' in recheck[0]
+        assert (r['verdict'] == 'accepted') == recheck[1].startswith('supports, sound.')
 
 
 def test_accepted_quotes_are_the_paper_symptoms_in_lean():
@@ -57,9 +73,10 @@ def test_accepted_quotes_are_the_paper_symptoms_in_lean():
         if r['verdict'] == 'accepted': accepted.setdefault((r['omim'], r['hpo_id']), {}).setdefault(r['pmid'], r)
     lean = {}
     for p in LEAN.glob('IEISymptoms*.lean'):
-        for d, t, items in re.findall(r'^  hasPhenotype (OMIM_\d+) (HP_\d+) \[(.*)\]\]?,?$', p.read_text(), re.M):
+        for d, t, items in re.findall(r'^  hasPhenotype (OMIM_\d+|BIOLEAN_iei_\w+) (HP_\d+) \[(.*)\]\]?,?$', p.read_text(), re.M):
             ep = re.findall(r'\b(EPR?) (\d+) (\d{4}) "((?:[^"\\]|\\.)*)"', items)
-            if ep: lean[(d.replace('_', ':'), t.replace('_', ':'))] = (ep, items)
+            if ep: lean[(d, t.replace('_', ':'))] = (ep, items)
+    accepted = {(re.sub(r'\W', '_', d), t): v for (d, t), v in accepted.items()}
     assert accepted and lean.keys() == accepted.keys()
     for k, (ep, items) in lean.items():
         want = accepted[k]
