@@ -661,11 +661,12 @@
    "checklist": "symptoms",
    "item_id": "HP:0010702",
    "placed_by": "is_a: HP:0031047 Paraproteinemia (child)",
-   "meaning": "In Gaucher disease, lysolipid-reactive b-cell stimulation leads to increased circulating immunoglobulin concentration (or: Elevated immunoglobulin levels, Hypergammaglobulinaemia, Hypergammaglobulinemia, Increased gamma globulin, Increased immunoglobulin level, Increased serum gamma globulin, Raised immunoglobulin levels). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name increased circulating immunoglobulin concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, lysolipid-reactive B-cell stimulation leads to increased circulating immunoglobulin concentration (or: Elevated immunoglobulin levels, Hypergammaglobulinaemia, Hypergammaglobulinemia, Increased gamma globulin, Increased immunoglobulin level, Increased serum gamma globulin, Raised immunoglobulin levels). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name increased circulating immunoglobulin concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "28218669",
      "42159762",
+     "27441734",
      "25499455",
      "39463025"
     ]
@@ -673,6 +674,7 @@
    "seed_pmids": [
     "28218669",
     "42159762",
+    "27441734",
     "25499455",
     "39463025"
    ],

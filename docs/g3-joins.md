@@ -4536,6 +4536,69 @@ their links (as G3.15q for Fabry).
         data/evidence/alpha_mannosidosis_symptom_links.json \
         BioLean/Lib/Diseases/AlphaMannosidosis/SymptomStatements.lean
 
+## G3.15p: Gaucher disease, placed symptoms read from earlier papers
+
+**Gaucher disease symptoms stay at 12 of 147 (8.2 percent), still its lowest share.** The G3.15c route on the third
+disease: no query, no new paper. One placed link reaches the bar, but its symptom (spasticity) already counted.
+
+`symptom_placement.py links gaucher_disease` kept G3.15ad's file: 26 links, 21 of them HPO-import placements (the 5
+hand placements were G3.15ad's and were left alone with `--ids`). 15 of the 21 had a seed paper from the 135 the
+earlier searches quoted (one new seed, 27441734, on the immunoglobulin link); 6 had none (abnormality of the eye,
+of the skeletal system, of movement, abnormal bone structure, bilateral tonic-clonic seizure, increased
+susceptibility to fractures), so they were not read. One meaning edited by hand ("b-cell" to "B-cell"); none named one
+thing twice. Pending route, subagents only: 16 Opus extraction calls, 9 Haiku checks, then an Opus recheck of all 9
+quotes (34 calls).
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 1 of 9 | 1 of 15 |
+| Opus sound | 3 of 9 | 2 of 15 |
+| kept after the lead's D5 audit | 2 | 1 (spasticity, already counted) |
+
+- **Reached the bar (1):** neuronal dysfunction and loss -> spasticity (`..._spasticity_2`), on "the resulting
+  neurodegeneration produces ... weakness and spasticity due to involvement of white matter tracts" (PMID 22647656,
+  the sphingolipidoses) and "spasticity ... resulting from the progressive degeneration of motor neurons" (39525762,
+  lysosomal storage diseases in general). Spasticity counted before only through G3.15x's mapping row (the skeleton's
+  progressive spasticity for the checklist's spasticity); it now also stands on quotes that name it. Three chains
+  run back to GBA1 mutation or neuroinflammation.
+- **Turned down by hand (1), D5** (`symptoms-rejected.tsv`): "The main cause of the cytopenia, splenomegaly,
+  hepatomegaly ... is considered to be the infiltration of the bone marrow, spleen, and liver by Gaucher cells"
+  (28218669) names hepatosplenomegaly's two HPO parents, not hepatosplenomegaly. Both parents already count for
+  Gaucher, so nothing is lost beside the share. If Dan reads "splenomegaly and hepatomegaly" as hepatosplenomegaly
+  itself, this link joins (13 of 147, 8.8 percent).
+- **Haiku alone** found 1 of the 3 Opus-sound quotes (the 22647656 one); it called the hepatosplenomegaly sentence
+  and the second spasticity review unsound. Same as Fabry and alpha-mannosidosis.
+- **No sound quote (14 of the 15 links read):** 5 had quotes. Supranuclear gaze palsy and hypertonia (signs listed
+  as "evidence of brainstem dysfunction" or "reflecting ... neuronal dysfunction" in Niemann-Pick A); hypersplenism (2:
+  "associated" with splenomegaly, and "due to hepatosplenomegaly from glucocerebroside accumulation", lipid not
+  infiltration); hepatosplenomegaly's second quote (substrate in macrophages, not organ infiltration); increased
+  immunoglobulin (lipid injection through NKT cells, not B-cell stimulation). 9 had seed papers and no quote:
+  microcephaly (3 links), cerebral atrophy (3 links), esotropia, generalized myoclonic seizure, decreased body weight.
+- **Cautions.** Both kept quotes are general lysosomal-storage reviews, not about Gaucher disease. No person has
+  checked the marks.
+
+**What the route is worth here.** No new symptom for 34 model calls (Fabry: 4 for 68; alpha-mannosidosis: 2 for 26).
+Gaucher's placed symptoms are central nervous and visceral signs that its papers list without a cause; the next gain
+needs the ordinary search on the 20 short placed links (as G3.15q for Fabry), or the 110 unplaced symptoms a step.
+
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease   # then read every meaning
+    IDS=<the 21 link ids whose placed_by does not start "hand">
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/gaucher_disease_symptom_links.json \
+        --ids $IDS --out data/evidence/gaucher_disease/symptoms --searcher-model opus --checker-model haiku \
+        --max-papers 0 --rejected data/evidence/gaucher_disease/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean --pending FILE
+    cp data/evidence/gaucher_disease/symptoms/marks.tsv data/evidence/gaucher_disease/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/gaucher_disease_symptom_links.json \
+        --quotes data/evidence/gaucher_disease/symptoms-opus/all-quotes.tsv \
+        --out data/evidence/gaucher_disease/symptoms-opus --checker-model opus --pending FILE   # all links: hand ones cached
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/gaucher_disease_symptom_links.json \
+        --out data/evidence/gaucher_disease/symptoms --recheck data/evidence/gaucher_disease/symptoms-opus \
+        --rejected data/evidence/gaucher_disease/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
+        BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
+        data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+
 ## G3.15o: Gaucher disease, the Haiku turn-downs read by Opus
 
 **Gaucher disease's lowest share 4.8 to 6.8 percent (symptoms 7 to 10 of 147); steps 13 to 16 of 21.** Gene 1 of 1
