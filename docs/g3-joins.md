@@ -6668,7 +6668,7 @@ and step 7 (reduced neuronal soma size) joins with it, since its incoming link w
 treatment do not move. 23 chains (22 before). The one symptom left in the model is global developmental delay
 (G3.15ae-a, Blocked on Dan); the model's ceiling is 13 of 46.
 
-**Route (2026-12-18).** The lead searched PMC full text sentence by sentence: Europe PMC queries (Rett or MECP2, a head
+**Route (2026-12-18).** (G3.28: now one command, `scripts/evidence/sentence_search.py`; see "G3.28" at the end.) The lead searched PMC full text sentence by sentence: Europe PMC queries (Rett or MECP2, a head
 term: microcephaly, head circumference, head growth or head size, and a neuron term: soma, cell body, neuronal size,
 small neurons, dendritic), the top 200 and 400 hits with a PMC id, each full text fetched by NCBI PMC `efetch` (466
 papers), keeping sentences that hold both a head term and a soma or dendrite term. A PubMed abstract search (405 Rett or
@@ -6936,8 +6936,9 @@ Rerun (cached): as G3.15ah.
 through the dopaminergic deficit G3.15ah-d added. Gene 1 of 1, treatment 1 of 1 and steps 10 of 10 as before. 40
 chains (39 before). The model holds 29 of the 46, as before.
 
-**Route.** Seed known papers, then a seeds-only run (G3.12r-c, G3.21a-d-i-h). A Europe PMC title search,
-`TITLE:(dopamine OR dopaminergic) AND TITLE:(bradykinesia OR akinesia OR hypokinesia)`, cited-count order, then the
+**Route.** Seed known papers, then a seeds-only run (G3.12r-c, G3.21a-d-i-h). (G3.28: now one command, `scripts/evidence/sentence_search.py`; see "G3.28" at the end.) A Europe PMC title search,
+`TITLE:(dopamine OR dopaminergic) AND TITLE:(bradykinesia OR akinesia OR hypokinesia)`, cited-count order (G3.28's
+rerun: this query gives 40 papers and finds 37847966 and 27196975, not 40966690, whose title lacks bradykinesia), then the
 PMC full text of the open hits grepped for sentences naming dopamine, bradykinesia and a causal verb. Three papers were
 added to `HAND_SEEDS` and read with `--max-papers 0 --keep-earlier`, Opus searcher, extractor and checker:
 
@@ -6956,7 +6957,7 @@ added to `HAND_SEEDS` and read with `--max-papers 0 --keep-earlier`, Opus search
   paper says the deficit causes bradykinesia. The chain to MECP2 runs through the weak gene-expression link (one review,
   34366796). No person has checked the marks. `paper_versions.py --check`: clean. Cost $0.45.
 
-**G3.15ah-b (the 6 other placed, unjoined symptoms): nothing joins.** A PMC full-text sentence search (Europe PMC
+**G3.15ah-b (the 6 other placed, unjoined symptoms): nothing joins.** A PMC full-text sentence search (G3.28: now `scripts/evidence/sentence_search.py`; Europe PMC
 query restricted to `(Rett OR MECP2)` and open access, sentences naming the symptom, the step and a causal verb) for
 progressive microcephaly (neuronal size), motor deterioration and profound intellectual disability (synapses, gene
 expression), gait ataxia and gait apraxia (excitation/inhibition, calcium, variant), and motor stereotypy (calcium,
@@ -9063,7 +9064,7 @@ G3.21a-d-e). Europe PMC's search answered on 2026-12-17 (its full text still gav
 fallback read PMC's copies), and its full-text index takes proximity queries (`"tangles confusion"~10`), which match
 words within a few places of each other anywhere in an open-access body. That is close to a sentence search.
 
-**Method (a person, with a throwaway script).** For each link, 4 to 6 proximity queries; for each hit, the abstract and
+**Method (a person, with a throwaway script; G3.28: now `scripts/evidence/sentence_search.py`, see "G3.28").** For each link, 4 to 6 proximity queries; for each hit, the abstract and
 PMC's full text split into sentences; kept a sentence that names both ends (a regex for each) and a causal word
 (causes, leads to, underlies, contributes, drives ...). A person read the kept sentences and picked papers whose
 sentence states the link, not an association. 19 papers became hand seeds (`HAND_SEEDS["alzheimers"]` and the links
@@ -10077,7 +10078,7 @@ lists "Bone infarction" and "Osteonecrosis" as exact synonyms, so the link's `me
 avascular necrosis, osteonecrosis; HPO exact synonyms)", written by hand in `gaucher_disease_symptom_links.json` (kept
 by `links` on rerun). Only this link's meaning changed; the other Bone Infarction links were not rerun.
 
-**Route.** G3.15ag's sentence search: Europe PMC (bone infarct, osteonecrosis, avascular necrosis or bone crisis, and
+**Route.** (G3.28: now one command, `scripts/evidence/sentence_search.py`; see "G3.28" at the end.) G3.15ag's sentence search: Europe PMC (bone infarct, osteonecrosis, avascular necrosis or bone crisis, and
 fever, pyrexia or febrile, open access with full text, top 500; bone crisis or pseudo-osteomyelitis and fever, top 300),
 539 papers with a PMC id, each full text fetched by NCBI PMC `efetch`, keeping sentences that name both an infarct,
 necrosis or bone-crisis term and a fever term (79 sentences in 64 papers; most are adverse-event lists, case histories
@@ -10133,7 +10134,7 @@ sentence search over any disease. Gene 1 of 1, treatments 4 of 5 and steps 17 of
 **Step out (TODO rule 4).** Nothing to import: the link is DisMech's own (a skeleton link), and DisMech gives no quote
 that a checker kept. The gap was the quote, so the route was a wider search, not a new placement.
 
-**Route.** G3.15ag's sentence search: Europe PMC (osteonecrosis, avascular necrosis or bone infarct and "bone pain",
+**Route.** (G3.28: now one command, `scripts/evidence/sentence_search.py`; see "G3.28" at the end.) G3.15ag's sentence search: Europe PMC (osteonecrosis, avascular necrosis or bone infarct and "bone pain",
 top 400; bone or medullary infarct and pain, top 300; open access with full text), 639 papers with a PMC id, each full
 text fetched by NCBI PMC `efetch`, keeping sentences that name both an infarct or necrosis term and a bone-pain term
 (134 sentences in 95 papers; many were adverse-event lists or side-by-side lists). The agent read them and added 6 to
@@ -10193,7 +10194,7 @@ mineral density has anatomy "bone element" but no step there), so both are `HAND
 fits infarcts better ("osteoarthritis secondary to osteonecrosis", 41146229), but HPO marks it occasional in Gaucher, so
 it is off the 147 and cannot be placed.
 
-**Route.** G3.15ag's sentence search: Europe PMC (Gaucher and infarct, osteonecrosis or avascular necrosis, and a
+**Route.** (G3.28: now one command, `scripts/evidence/sentence_search.py`; see "G3.28" at the end.) G3.15ag's sentence search: Europe PMC (Gaucher and infarct, osteonecrosis or avascular necrosis, and a
 joint term, top 300 with a PMC id; or a sclerosis or density term, top 250), each full text fetched by NCBI PMC
 `efetch`, keeping sentences that name both ends; the agent read them and put 4 per link in `HAND_SEEDS`. HPO's exact
 synonyms let a quote say "joint pain" (layperson synonym, added to the link's `meaning` by hand) and "osteosclerosis".
@@ -10853,7 +10854,7 @@ share **33.3 -> 35.3 percent** (`g3.py --disease alzheimers` on merged main: sym
 treatments 100.0). Had PLCG2 not joined, this symptom gain would have left the headline at 33.3 (genes); had this round
 not run, PLCG2 alone would have left the floor at symptoms, 34.9.
 
-**Route (G3.15ag's PMC full-text sentence search).** Europe PMC was up. A proximity sentence search (Europe PMC query,
+**Route (G3.15ag's PMC full-text sentence search).** (G3.28: now one command, `scripts/evidence/sentence_search.py`; see "G3.28" at the end.) Europe PMC was up. A proximity sentence search (Europe PMC query,
 NCBI `efetch` PMC full text, keep sentences naming an extracellular-vesicle term and a tangle term) over the tau-EV
 literature surfaced 41974642 (a 2026 review: "neuronal exosomes mediate trans‐synaptic transmission of tau protein,
 exacerbating neurofibrillary tangle formation", citing Wang 2017 = 28086931). It was added to `HAND_SEEDS["alzheimers"]`
@@ -11104,7 +11105,7 @@ relevance search.
 **Step out (rule 4) — seed source.** The task advised testing ClinGen/GWAS/PubTator3 seeds or seeding known papers
 (`G3.26`, `G3.27`; `G3.12r-c` found seeding beats relevance search) before grinding. PubTator3's relation bulk file is
 not on this machine and its live relations API returned `[]` for MPO + Alzheimer's (MESH D000544), so neither import
-was usable here. Instead a direct Europe PMC title search (`TITLE:(myeloperoxidase) AND (brain OR neuron* OR astrocyte*
+was usable here. Instead a direct Europe PMC title search (G3.28: now `scripts/evidence/sentence_search.py search`; `TITLE:(myeloperoxidase) AND (brain OR neuron* OR astrocyte*
 OR microglia* OR Alzheimer*)`, cited-count order, no model) surfaced the brain-MPO mechanism literature; the six most
 on-target PMIDs were spliced into the link's `seed_pmids` and read seeds-only (`--max-papers 0 --keep-earlier`), Opus
 searcher/extractor/checker, full text from NCBI PMC. Cost ~$0.43.
@@ -11145,3 +11146,37 @@ Rerun (cached), `D=data/evidence/alzheimers/joins`:
         --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.28: the PMC full-text sentence search as one script
+
+G3.15ag, G3.15p-gaucher-next-d, -e, -f, G3.15ah-b, e and G3.21a-d-g, i-h each wrote a throwaway search: a Europe PMC
+query (full-text co-mention, proximity, or `TITLE:`), each hit's full text from NCBI PMC `efetch`, keep sentences that
+name both ends of a link. It is now `scripts/evidence/sentence_search.py`. Searches and full texts go through
+`link_evidence.py`'s cache, so a rerun reads no network; full texts come one at a time (NCBI answers 429 above about 3
+requests a second without `NCBI_API_KEY`).
+
+    # 1. find: every --term (a regex, case ignored) must match a kept sentence; title, abstract and body are read
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '("bone infarct" OR "bone infarction" OR "bone infarcts" OR osteonecrosis OR "avascular necrosis" OR "bone crisis") AND (fever OR pyrexia OR febrile) AND OPEN_ACCESS:y AND HAS_FT:y' --n 500 \
+        --query '("bone crisis" OR "bone crises" OR "pseudo-osteomyelitis") AND fever AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'infarct\w*|osteonecros\w*|avascular necrosis|bone cris[ie]s|pseudo-?osteomyelitis' \
+        --term 'fever|pyrexia|febrile' --out /tmp/fever.tsv
+    # 2. read the TSV (pmid, pmcid, year, where, title, sentence); pick the papers closest to a causal statement
+    # 3a. a symptom link: add them to HAND_SEEDS in symptom_placement.py, then rewrite that link alone
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids boneInfarction__fever
+    # 3b. any other links file (skeleton, joins): splice them into the link's seed_pmids
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/X_links.json --id LINK 123 456
+    # 4. the seeds-only run: link_evidence.py run ... --ids LINK --max-papers 0 --keep-earlier
+
+`links --ids` (the QUALITY.md item from -f's Carbon review) rewrites only the named links; a rewritten link keeps its
+seeds and gains only its new `HAND_SEEDS`, so the drift in other links' cached "earlier quoted papers" no longer forces
+a hand splice. Rerun on Gaucher with `--ids boneInfarction__fever`, the committed file comes back byte for byte.
+
+**Proof: -f's search, rerun.** The command above (step 1) gives 81 sentences in 66 papers of 531 (529 with full text),
+against -f's 79 in 64 of 539; 7.4 minutes uncached, most of it the two 500- and 300-hit Europe PMC searches. It finds 4
+of -f's 5 new seeds (39113817, 26623213, 42119458, 21490766). The fifth, 41002771 (sickle cell fat embolism, no quote
+in -f), has no sentence naming an infarct term and fever together; -f's reader chose it on a crisis-and-fever sentence.
+The Rett -e title query (above, G3.15ah-e) reruns as 40 papers, 6 with full text, 13 sentences in 6 papers with a causal
+verb term; it finds 37847966's quoted sentence and 27196975 by title, but not 40966690, which -e must have found
+another way.
+
