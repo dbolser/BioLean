@@ -11,7 +11,7 @@ processes	GO:0001777	T cell homeostatic proliferation	0	0	cells:quote
 processes	GO:0001779	natural killer cell differentiation	2	2	
 processes	GO:0001780	neutrophil homeostasis	2	2	cells:logdef
 processes	GO:0001781	neutrophil apoptotic process	2	2	cells:logdef
-processes	GO:0001782	B cell homeostasis	0	0	
+processes	GO:0001782	B cell homeostasis	0	0	cells:quote
 processes	GO:0001787	natural killer cell proliferation	0	0	cells:quote
 processes	GO:0001788	antibody-dependent cellular cytotoxicity	4	4	reactome:pathway
 processes	GO:0001794	type IIa hypersensitivity	0	0	
@@ -19,7 +19,7 @@ processes	GO:0001795	type IIb hypersensitivity	0	0
 processes	GO:0001802	type III hypersensitivity	0	0	
 processes	GO:0001806	type IV hypersensitivity	0	0	
 processes	GO:0001865	NK T cell differentiation	0	0	
-processes	GO:0001866	NK T cell proliferation	0	0	cells:quote
+processes	GO:0001866	NK T cell proliferation	0	0	
 processes	GO:0001867	complement activation, lectin pathway	14	22	gocam:gocam reactome:pathway
 processes	GO:0001905	activation of membrane attack complex	2	2	
 processes	GO:0001909	leukocyte mediated cytotoxicity	1	1	cells:logdef
@@ -48,7 +48,7 @@ processes	GO:0002250	adaptive immune response	42	19
 processes	GO:0002251	organ or tissue specific immune response	1	1	
 processes	GO:0002252	immune effector process	1	1	
 processes	GO:0002253	activation of immune response	2	1	
-processes	GO:0002260	lymphocyte homeostasis	0	0	
+processes	GO:0002260	lymphocyte homeostasis	0	0	cells:quote
 processes	GO:0002261	mucosal lymphocyte homeostasis	0	0	
 processes	GO:0002262	myeloid cell homeostasis	0	0	
 processes	GO:0002263	cell activation involved in immune response	1	1	
@@ -360,7 +360,7 @@ processes	GO:0031294	lymphocyte costimulation	0	0	cells:cl
 processes	GO:0031295	T cell costimulation	14	11	cells:logdef gocam:gocam reactome:pathway
 processes	GO:0031296	B cell costimulation	1	1	cells:logdef
 processes	GO:0032762	mast cell cytokine production	0	0	cells:quote
-processes	GO:0033023	mast cell homeostasis	0	0	
+processes	GO:0033023	mast cell homeostasis	0	0	cells:quote
 processes	GO:0033024	mast cell apoptotic process	0	0	cells:quote
 processes	GO:0033077	T cell differentiation in thymus	1	1	
 processes	GO:0033078	extrathymic T cell differentiation	0	0	
@@ -425,13 +425,13 @@ processes	GO:0035705	T-helper 17 cell chemotaxis	0	0	cells:quote
 processes	GO:0035706	T-helper 1 cell chemotaxis	0	0	cells:quote
 processes	GO:0035707	T-helper 2 cell chemotaxis	0	0	
 processes	GO:0035708	interleukin-4-dependent isotype switching to IgE isotypes	0	0	
-processes	GO:0035709	memory T cell activation	0	0	
+processes	GO:0035709	memory T cell activation	0	0	cells:quote
 processes	GO:0035710	CD4-positive, alpha-beta T cell activation	1	1	cells:logdef
 processes	GO:0035711	T-helper 1 cell activation	1	1	cells:gocam cells:logdef
 processes	GO:0035712	T-helper 2 cell activation	0	0	cells:quote
 processes	GO:0035739	CD4-positive, alpha-beta T cell proliferation	0	0	cells:quote
 processes	GO:0035740	CD8-positive, alpha-beta T cell proliferation	0	0	cells:quote
-processes	GO:0035741	activated CD4-positive, alpha-beta T cell proliferation	0	0	
+processes	GO:0035741	activated CD4-positive, alpha-beta T cell proliferation	0	0	cells:quote
 processes	GO:0035742	activated CD8-positive, alpha-beta T cell proliferation	0	0	cells:quote
 processes	GO:0035743	CD4-positive, alpha-beta T cell cytokine production	0	0	cells:quote
 processes	GO:0035744	T-helper 1 cell cytokine production	0	0	cells:quote
@@ -659,8 +659,8 @@ processes	GO:1904784	NLRP1 inflammasome complex assembly	1	8	gocam:gocam
 processes	GO:1905517	macrophage migration	0	0	cells:quote
 processes	GO:1990117	B cell receptor apoptotic signaling pathway	1	1	
 processes	GO:1990266	neutrophil migration	4	3	cells:logdef
-processes	GO:1990959	eosinophil homeostasis	0	0	
-processes	GO:1990960	basophil homeostasis	0	0	
+processes	GO:1990959	eosinophil homeostasis	0	0	cells:quote
+processes	GO:1990960	basophil homeostasis	0	0	cells:quote
 genes	RNAcentral:URS000006FDD4_9606	hsa-miR-19a-3p	5	4	
 genes	RNAcentral:URS0000070CD2_9606	hsa-miR-302a-3p	1	1	
 genes	RNAcentral:URS00000ED701_9606	hsa-miR-520b-3p	1	1	

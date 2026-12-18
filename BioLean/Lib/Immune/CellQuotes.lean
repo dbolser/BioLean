@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-430 statements on 208 cells. No person has checked these marks. -/
+438 statements on 208 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -66,16 +66,14 @@ def quoted_CL_0000084 : List Statement × List Statement × List Statement :=
      quote 42358992 2026 "CD5 is glycoprotein found on the surface of T cells and a subset of mature B cells, B1a cells." "not stated",
      quote 43113785 2026 "The pan-T cell marker CD5 is a glycoprotein of the scavenger receptor cysteine-rich protein domain family." "not stated"]],
    [qParticipatesInProcess CL_0000084 GO_0001777
-    [quote 33809452 2021 "The principal physiological mechanism for restoring the T cell pool after lymphopenia is homeostatic proliferation (HP) [2], which is the main source of T cells after the thymus’ involution in adulthood [3]." "human",
-     quote 34328790 2022 "Our studies propose a model in which accelerated homeostatic proliferation of T cells promotes an epigenetic and metabolic program, leading to this cluster of abnormalities." "not stated",
-     quote 35289071 2022 "IL‐7 is a pleiotropic cytokine that provides an indispensable homeostatic survival signal to Tn cells and that drives Tn and other T‐cell subsets into homeostatic proliferation under the conditions of lymphopenia." "not stated",
-     quote 40386771 2025 "If T cells were significantly reduced for some reason, the remaining T cells in the periphery will proliferate spontaneously to restore the normal size of T cells population and maintain homeostasis (2)." "not stated"],
-   qMouseParticipatesInProcess CL_0000084 GO_0001777
-    [quote 14647496 2004 "Here, using clinically relevant mouse models of peripheral T-cell depletion, we show that residual nondepleted T cells undergo substantial homeostatic expansion." "mouse" (some Taxa.mouse)],
+    [quote 42329854 2026 "The alkylating chemotherapeutic agent cyclophosphamide (CTX) has direct tumoricidal and immunomodulatory properties, including the induction of homeostatic proliferation of T cells." "not stated",
+     quote 43075044 2026 "This durability has traditionally been attributed to the ability of T cells to undergo periodic activation and homeostatic proliferation, processes thought to replenish the compartment and sustain immune competence." "not stated"],
    qParticipatesInProcess CL_0000084 GO_0002870
-    [quote 16972901 2006 "T-cell anergy due to insufficient B7 costimulation, extrinsic suppression by regulatory cell populations, inhibition by ligands such as programmed death ligand-1, metabolic dysregulation by enzymes such as indoleamine-2,3-dioxygenase, and the action of soluble inhibitory factors such as transforming growth factor-beta have all been clearly implicated in generating this suppressive microenvironment." "not stated",
-     quote 28018338 2016 "If a T cell receives only antigen-specific TCR stimulation in the absence of costimulation, it will become unresponsive (anergic) to subsequent antigenic challenge (3, 4)." "not stated",
-     quote 39452154 2024 "Further, the expression of immune checkpoint inhibitors on the glioma cell surface leads to T cell anergy and dysfunction." "not stated"],
+    [quote 12471050 2003 "T cell anergy is a tolerance mechanism in which the lymphocyte is intrinsically functionally inactivated following an antigen encounter, but remains alive for an extended period of time in a hyporesponsive state." "not stated",
+     quote 39435413 2024 "T cell anergy refers to a state where T cells become unresponsive, playing an important role in several types of immune tolerance, such as oral tolerance." "not stated",
+     quote 39543088 2024 "Irrespective of antigen experience, sAg activation does not render mature T cells permanently dysfunctional, and full restoration of effector function is observed following a transient and reversible anergy." "not stated"],
+   qMouseParticipatesInProcess CL_0000084 GO_0002870
+    [quote 9448305 1998 "The development of antigen-specific T cell anergy is an early event in the tumor-bearing host, and it suggests that tolerance to tumor antigens may impose a significant barrier to therapeutic vaccination." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000084 GO_0002424
     [quote 20303878 2010 "Similar to TAMs, the tumor-promoting functions of T lymphocytes are mediated by cytokines, whereas both cytokines and cytotoxic mechanisms mediate the anti-tumorigenic functions of T lymphocytes (Lin and Karin, 2007; Swann and Smyth, 2007)." "not stated",
      quote 42975116 2026 "Apart from indirect APC-to-T immunostimulatory pathways, these nanomedicines directly act on T cells and reinforce their antitumor functions, including activation, trafficking, infiltration, and tumor-killing capabilities." "not stated"],
@@ -94,16 +92,27 @@ def quoted_CL_0000094 : List Statement × List Statement × List Statement :=
     [quote 40788542 2025 "CD66b is a granulocyte-specific surface marker predominantly expressed on neutrophils." "human"]],
    [qParticipatesInProcess CL_0000094 GO_0036230
     [quote 11406548 2001 "These findings indicate that granulocytes are activated in advanced cancer patients and that granulocyte-derived H(2)O(2) is the major cause of severe systemic T-cell suppression." "human",
-     quote 12023610 2002 "Subsequently, T cells and cells from innate immune system function synergistically to reject the allograft through nonexclusive pathways, including contact-dependent T cell cytotoxicity, granulocyte activation by either Th1 or Th2 derived cytokines, NK cell activation, alloantibody production, and complement activation." "not stated",
+     quote 16373657 2006 "These observations suggest that JAK2 (V617F) may constitutively activate granulocytes and by this means mobilize CD34(+) cells." "human",
+     quote 37759432 2023 "It has been shown that the production of mitochondrial ROS controls signaling pathways that mediate the activation of granulocytes by various stimuli." "not stated",
+     quote 37997558 2024 "CVID is associated with the chronic activation of granulocytes, including an increased percentage of low-density neutrophils (LDNs)." "human",
+     quote 41199211 2025 "Furthermore, given how readily granulocytes can be activated, the isolation procedures may themselves stimulate cells, potentially affecting their downstream functions [15, 16]." "human",
      quote 41394894 2025 "Omalizumab attenuates blood-circulating granulocyte activation while upregulating CD88 and CRTH2 as well as CD203c on basophils." "human",
-     quote 42454669 2026 "GA fixation enhanced the inflammatory response for both tissue types, but the lower granulocyte activation persisted for the α-Gal-KO tissue." "human"]])
+     quote 41435929 2026 "The activation of the humoral cascades mainly depended on the applied mass concentration, whereas granulocyte activation tended to show linear dependence mainly on the particle count, suggesting a direct interaction effect." "human"]])
 
 /-- mast cell: lineage, markers, functions -/
 def quoted_CL_0000097 : List Statement × List Statement × List Statement :=
   ([],
    [],
-   [qMouseParticipatesInProcess CL_0000097 GO_0033023
-    [quote 23149659 2013 "In competitive bone marrow chimeras, Il4rαF709 mast cells display a substantial competitive advantage over wild-type mast cells, which, in turn, prevail over IL-4Rα⁻/⁻ mast cells in populating the intestine, establishing a cell-intrinsic effect of IL-4 in intestinal mast cell homeostasis." "mouse" (some Taxa.mouse)],
+   [qParticipatesInProcess CL_0000097 GO_0033023
+    [quote 18354181 2008 "Little is known about the signals downstream of PI3K which regulate mast cell homeostasis and function following FcepsilonRI aggregation and Kit ligation." "human",
+     quote 28514613 2017 "Stem cell factor and its receptor, KIT, are central to mast-cell homeostasis." "human",
+     quote 40636124 2025 "The diagnostic model and regulon network ( SREBF1/YY1 ) offer translational tools for early detection, while impaired mast cell homeostasis highlights novel immunotherapeutic targets." "human"],
+   qMouseParticipatesInProcess CL_0000097 GO_0033023
+    [quote 21682742 2011 "This mast cell increase was dramatically attenuated in IgE−/− mice, implicating IgE antibodies in mast cell homeostasis, a finding which would be borne out by our own group and by others both in subsequent studies on cultured mast cells and in investigations of mast cell responses in allergen challenged mice (see below)." "mouse" (some Taxa.mouse),
+     quote 23149659 2013 "Taken together, these observations implicate IL-4 as a critical cytokine in the regulation of mast cell homeostasis and anaphylactic sensitivity in food allergy." "mouse" (some Taxa.mouse),
+     quote 36591304 2022 "We showed that SMG negatively controls mast cell homeostasis by decreasing proliferation and increasing apoptosis." "mouse" (some Taxa.mouse),
+     quote 38830770 2024 "Overall, our study identifies protein interactors of endogenously expressed Regnase factors, characterizes the regulatory interplay between Regnase family members in mast cells, and establishes their role in the control of mast cell homeostasis and inflammatory responses." "mouse" (some Taxa.mouse),
+     quote 41985710 2026 "Instead, we identify dermal fibroblasts and perivascular cells as critical KITLG sources for maintaining MCs in the dermis." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000097 GO_0002552
     [quote 38408804 2024 "In the adrenal cortex, 5-HT, primarily sourced from resident mast cells, acts as a paracrine signal to stimulate aldosterone and cortisol secretion through 5-HT 4 /5-HT 7 receptors." "not stated"],
    qMouseCapableOfProcess CL_0000097 GO_0002552
@@ -163,7 +172,8 @@ def quoted_CL_0000235 : List Statement × List Statement × List Statement :=
   ([],
    [],
    [qMouseParticipatesInProcess CL_0000235 GO_0061519
-    [quote 42787191 2026 "Collectively, these findings demonstrate that macrophage specific P2X4 purinergic receptor signaling regulates macrophage homeostasis, cytokine secretion, phagocytosis, and alters the expression of angiogenesis-associated genes." "mouse" (some Taxa.mouse)],
+    [quote 20682855 2010 "We examined the effect of an antibody against CSF1R on macrophage homeostasis and function using the MacGreen transgenic mouse (csf1r-enhanced green fluorescent protein) as a reporter." "mouse" (some Taxa.mouse),
+     quote 42557944 2026 "CCR1 regulates adipose tissue remodelling and systemic energy expenditure, at least in part, through cAMP/PKA/CREB signalling and macrophage homeostasis." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000235 GO_0002472
     [quote 12078484 2002 "The specialized cell types that support antigen presentation by class II molecules are commonly referred to as professional antigen presenting cells (APCs), which include bone marrow-derived B lymphocytes, dendritic cells (DCs), and macrophages." "not stated",
      quote 39824178 2025 "Here, we report that an interferon-high immunophenotype locally enriched in cytotoxic lymphocytes and antigen-presenting macrophages is required for response." "human",
@@ -202,12 +212,17 @@ def quoted_CL_0000235 : List Statement × List Statement × List Statement :=
 def quoted_CL_0000236 : List Statement × List Statement × List Statement :=
   ([],
    [],
-   [qMouseParticipatesInProcess CL_0000236 GO_0001782
-    [quote 12615906 2003 "Thus, Pten plays a role in developmental fate determination of B cells and is an indispensable regulator of B cell homeostasis." "mouse" (some Taxa.mouse),
-     quote 39671468 2024 "Using integrated multiomic analysis we identify asparagine (Asn), a non-essential amino acid, as a critical regulator of B cell homeostasis and GC maintenance." "mouse" (some Taxa.mouse),
-     quote 41702884 2026 "Overall, our work reveals a novel ubiquitin-dependent circuit that links interferon signaling to the transcriptional and metabolic control of B-cell homeostasis." "mouse" (some Taxa.mouse)],
+   [qParticipatesInProcess CL_0000236 GO_0001782
+    [quote 11509692 2001 "B cell homeostasis has been shown to critically depend on BAFF, the B cell activation factor from the tumor necrosis factor (TNF) family." "not stated",
+     quote 19726767 2009 "B lymphocyte homeostasis depends on tonic and induced BCR signaling and receptors sensitive to trophic factors, such as B cell-activating factor receptor (BAFF-R or BR3) during development and maintenance." "not stated",
+     quote 25329329 2014 "Taken together, mutations in CTLA4 resulting in CTLA-4 haploinsufficiency or impaired ligand binding result in disrupted T and B cell homeostasis and a complex immune dysregulation syndrome." "human",
+     quote 34714153 2021 "The B cell activating factor (BAFF) system signaling plays an essential role in B lymphocytes' homeostasis, and is implicated in activation and survival of B lymphocytes." "human"],
+   qMouseParticipatesInProcess CL_0000236 GO_0001782
+    [quote 25151489 2014 "Thus, our study indicates that adaptive immunity requires an intact FRC network and identifies a subset of FRCs that control B cell homeostasis and follicle identity." "mouse" (some Taxa.mouse),
+     quote 39842671 2025 "RNA sequencing was performed to understand the effects of CUMS on B-cell homeostasis at the transcriptomic level." "mouse" (some Taxa.mouse)],
    qMouseParticipatesInProcess CL_0000236 GO_0002358
-    [quote 25172502 2014 "Loss of CD4(+) T cells or CD40-CD40L interaction leads to reduced B cell homeostatic proliferation and hindered B cell reconstitution posttransplantation." "mouse" (some Taxa.mouse)],
+    [quote 25172502 2014 "Loss of CD4(+) T cells or CD40-CD40L interaction leads to reduced B cell homeostatic proliferation and hindered B cell reconstitution posttransplantation." "mouse" (some Taxa.mouse),
+     quote 39911392 2025 "During homeostatic proliferation, B cells undergo antigen-independent clonal expansion and differentiation into antibody-producing plasma cells (PCs)." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000236 GO_0001769
     [quote 9692889 1998 "CXCR4 ligand, stromal cell-derived factor (SDF)-1alpha, elicited a potent chemotactic response and induced a polarized motile phenotype in B cells, resulting in redistribution of the adhesion molecule ICAM-3 to a posterior appendage of the cell, termed uropod, and of CXCR4 receptor to the leading edge of migrating B cells." "human"],
    qCapableOfProcess CL_0000236 GO_0002368
@@ -279,7 +294,18 @@ def quoted_CL_0000542 : List Statement × List Statement × List Statement :=
      quote 39276679 2024 "CD52 is a glycoprotein prominently expressed in lymphocytes." "human",
      quote 40214729 2025 "Alemtuzumab (Campath-1 H) is a monoclonal IgG1 antibody that binds specifically to the CD52 antigen, which is predominantly expressed on lymphocytes and to a lesser extent on monocytes, macrophages, eosinophils, and natural killer (NK) cells [7–9]." "human",
      quote 41956272 2026 "Alemtuzumab is a humanized monoclonal antibody targeting CD52, a glycosylphosphatidylinositol-anchored surface antigen broadly expressed on lymphocytes and other immune cells." "not stated"]],
-   [qCapableOfProcess CL_0000542 GO_0001767
+   [qParticipatesInProcess CL_0000542 GO_0002260
+    [quote 7540117 1995 "The occurrence of Fas mutations together with abnormal T cell apoptosis in ALPS patients suggests an involvement of Fas in this recently recognized disorder of lymphocyte homeostasis and peripheral self-tolerance." "human",
+     quote 9521326 1998 "One member of the tumour necrosis factor receptor (TNFR) family, Fas (also known as CD95 or Apo-1), can trigger cell death and is essential for lymphocyte homeostasis." "not stated",
+     quote 15826826 2005 "Homeostatic proliferation is a generalized lymphocyte property with B cells sharing many of the inductive and regulatory characteristics established for naïve and memory CD4+ and CD8+ T cells and NK cells." "not stated",
+     quote 17080092 2006 "Furthermore, by identifying an XLP immunodeficiency that is caused by mutations in XIAP, we show that XIAP is a potent regulator of lymphocyte homeostasis in vivo." "human",
+     quote 18042802 2008 "Lymphocyte homeostasis requires coordination of metabolic processes with cellular energetic and biosynthetic demands but mechanisms that regulate T-cell metabolism are uncertain." "not stated",
+     quote 19481975 2009 "Cytokines play a major role in maintaining lymphocyte homeostasis under both steady-state and inflammatory conditions." "not stated",
+     quote 43101159 2026 "Studying lymphocyte depletion in PLA represents a ‘natural experiment’ that informs our understanding of the contribution of lymphatics to normal lymphocyte homeostasis, the process that maintains balanced populations of functionally-diverse lymphocytes throughout life (9)." "human"],
+   qMouseParticipatesInProcess CL_0000542 GO_0002260
+    [quote 7481803 1995 "Thus, CTLA-4 acts as a negative regulator of T cell activation and is vital for the control of lymphocyte homeostasis." "mouse" (some Taxa.mouse),
+     quote 42583514 2026 "We also demonstrate that Tgfbr3 is dispensable for the maintenance of immune homeostasis, in contrast to Tgfbr1 and Tgfbr2 , either of which is essential for lymphocyte homeostasis." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000542 GO_0001767
     [quote 15749731 2005 "A selective pharmacological inhibitor of classical PKC isoforms, Go6976, suppressed lymphocyte polarization and migration following CD44 ligation." "human"],
    qCapableOfProcess CL_0000542 GO_0002449
     [quote 41488770 2025 "Lymphocytes then generate a specific attack with antibodies and specialized T cells, generating a targeted response to the antigen." "not stated"],
@@ -315,13 +341,15 @@ def quoted_CL_0000546 : List Statement × List Statement × List Statement :=
   ([],
    [],
    [qParticipatesInProcess CL_0000546 GO_0035712
-    [quote 41624792 2026 "It can bind to the ST2 receptor, which is expressed on the surface of Th2 cells, thereby stimulating Th2 cell activation and promoting the secretion of anti-inflammatory cytokines such as IL-4, IL-5, and IL-13 (Lukens et al., 2012)." "not stated"],
+    [quote 15173208 2004 "Accordingly, blocking the suppressor activity of Tr1 cells or increasing Th2 cell frequency enhances allergen-specific Th2 cell activation ex vivo." "human",
+     quote 33550532 2021 "In conclusion, our work has confirmed that NEAT1 promotes STAT6 expression by inhibiting STAT6 ubiquitination, thereby promoting Th2 cell activation." "not stated",
+     quote 40439540 2025 "Allergens stimulate Th2 cell activation and release excessive Th2 cytokines [5]." "not stated",
+     quote 40640369 2026 "Asthma is the most prevalent pediatric lung disease, characterized by T-helper 2 (Th2) cell activation and associated eosinophilic inflammation." "human"],
    qMouseParticipatesInProcess CL_0000546 GO_0035712
     [quote 9590212 1998 "These data suggest that microglia may play a role in the activation of Th1 and Th2 cells, whereas astrocytes would restimulate mainly Th2 responses in the presence of appropriate peptides." "mouse" (some Taxa.mouse),
-     quote 16314434 2005 "These data clearly indicate that 1018 ISS prevents antigen-mediated activation of Th2 cells as measured directly in the lung." "mouse" (some Taxa.mouse),
-     quote 16314434 2005 "We assessed the activation of Th2 cells by antigen in situ by measuring increases in the Th2 cell cytokines IL-4, IL-5, and IL-13 at the protein and mRNA levels in the airways, and by measuring increases in the mRNA levels of genes directly dependent on IL-4 and IL-13 in the lung tissue." "mouse" (some Taxa.mouse),
-     quote 29970474 2018 "CRTH2 deficiency suppressed Th2 activation, including IL-4 and IL-13 secretion." "mouse" (some Taxa.mouse),
-     quote 41651421 2026 "We found that TTP significantly suppressed Th2 activation and differentiation, as evidenced by the decreased levels of cytokines and the percentage of Th2." "mouse" (some Taxa.mouse)],
+     quote 12663678 2003 "suggesting that IL-1 is required for T(h)2 cell activation during AHR." "mouse" (some Taxa.mouse),
+     quote 39577477 2024 "Similarly, Th2 cell activation and serum IgE and IgG1 levels were more pronounced in HDM-allergic offspring of CS-exposed mothers." "mouse" (some Taxa.mouse),
+     quote 41651421 2026 "The impact of TTP on the activation and differentiation of Th2 cells was assessed by utilizing naïve CD4 T cells isolated from mice." "mouse" (some Taxa.mouse)],
    qMouseCapableOfProcess CL_0000546 GO_0035707
     [quote 19818758 2009 "moreover inhibited CCL17-induced migration of DO11.10 mice-derived T helper 2 cells with an IC(50) value of 1.5 nM in vitro." "mouse" (some Taxa.mouse),
      quote 29361236 2018 "Our results show, for the first time, that CCL22-induced, CCR4-mediated Th2 cell chemotaxis is dependent, in part, on a β-arr2-dependent signaling pathway." "mouse" (some Taxa.mouse)],
@@ -374,16 +402,15 @@ def quoted_CL_0000623 : List Statement × List Statement × List Statement :=
   ([],
    [],
    [qParticipatesInProcess CL_0000623 GO_0001787
-    [quote 16239427 2006 "Here we show that MSCs sharply inhibit IL-2-induced proliferation of resting NK cells, whereas they only partially affect the proliferation of activated NK cells." "human",
+    [quote 10358757 1999 "However, high levels of IFN-alpha/beta appear to be unique and/or uniquely dominant in the context of viral infections and act to regulate other innate responses, including induction of NK cell proliferation in vivo and overall negative regulation of IL-12 production." "not stated",
+     quote 10760785 2000 "We show here that specific activation of NKT cells in liver and spleen leads to a rapid induction of extensive NK cell proliferation and cytotoxicity." "not stated",
+     quote 11828009 2002 "Mature and immature DC/NK cocultures on the other hand induced active DNA synthesis and NK cell expansion." "human",
+     quote 16239427 2006 "Here we show that MSCs sharply inhibit IL-2-induced proliferation of resting NK cells, whereas they only partially affect the proliferation of activated NK cells." "human",
      quote 17951526 2008 "We found that activated NK cells could kill MSCs, whereas MSCs strongly inhibited interleukin-2 (IL-2)-induced NK-cell proliferation." "human",
-     quote 37553427 2023 "Following infection/inflammation, NK cells are the first to proliferate to serve as the principal cytotoxic cells [8, 9]." "not stated",
-     quote 39930883 2025 "The upregulated 4-1BBL binds to 4-1BB on the surface of NK cells, promoting their proliferation." "not stated",
-     quote 42358009 2026 "Rapid SLC1A5 overexpression in NK cells enabled transduction of resting cells without prior expansion and significantly increased NK cell susceptibility to mCAR delivery, achieving robust expression of the complex CAR cassette and preserving NK cell phenotype, cytokine production, degranulation, proliferation, and cytotoxicity against aggressive solid tumor cell targets." "human",
-     quote 43021398 2026 "PBMC and NK cell proliferation were significantly increased by TNF-EV, while Con-EV suppressed." "human"],
-   qMouseParticipatesInProcess CL_0000623 GO_0001787
-    [quote 31300511 2019 "Furthermore, the in vitro proliferative capacity of Klf12F/+ and Klf12F/F NK cells upon stimulation with IL-15, the RMA lymphoma cell line, and MCMV m157 (ligand of the activating Ly49H receptor)-transduced RMA cells was comparable to Klf12+/+ NK cells (Fig. 3C)." "mouse" (some Taxa.mouse),
-     quote 38162021 2023 "Therefore, we conclude that IRE1/XBP1 activation is required during vigorous NK cell proliferation early upon viral infection, as part of a canonical UPR response." "mouse" (some Taxa.mouse),
-     quote 42020400 2026 "Using paired single-cell multiomic profiling, we identify GFI1 as an epigenetic regulator of NK cell differentiation, coordinating EOMES and T-BET transcriptional balance to promote NK cell proliferation and the transition from immature to terminally differentiated NK cell states." "mouse" (some Taxa.mouse)],
+     quote 39865344 2025 "The use of IL-21 in solution in the priming of NK cell culture resulted in an improved NK cell proliferation, without compromising cytotoxicity potential or interferon gamma secretion against hepatocellular carcinoma cell lines." "not stated",
+     quote 42864422 2026 "Overall, our results demonstrate that FTO maintains human NK cell proliferation but restricts their per-cell effector functions, possibly through regulating the m⁶A methylation of ADAMTS1 and ZAP70 mRNAs." "human",
+     quote 43021398 2026 "PBMC and NK cell proliferation were significantly increased by TNF-EV, while Con-EV suppressed." "human",
+     quote 43119948 2026 "Natural killer (NK) cells are key lymphocytes that have an essential role in innate immunity and are the first to proliferate to become the primary cytotoxic cells [1–3]." "not stated"],
    qCapableOfProcess CL_0000623 GO_0002370
     [quote 15582528 2004 "Natural killer (NK) cells are lymphoid cells that mediate significant cytotoxic activity and produce high levels of pro-inflammatory cytokines in response to infection." "not stated",
      quote 30355354 2018 "IFN-α production was selective for pDCs, whereas both pDCs and NK cells produced TNF-α." "human",
@@ -410,13 +437,10 @@ def quoted_CL_0000624 : List Statement × List Statement × List Statement :=
    [qPmPartProtein CL_0000624 PR_000001004
     [quote 2908353 1988 "T cells expressing the cell surface differentiation antigen CD4 are involved in most immune responses." "not stated"]],
    [qParticipatesInProcess CL_0000624 GO_0035739
-    [quote 40899134 2025 "Moreover, P. timonensis enhanced DC-mediated CD4 T cell proliferation." "human"],
+    [quote 42061855 2026 "Although the proportion of CD4+ T cells within the proliferating CD3+ T-cell population was reduced, a substantial expansion of CD4+ T cells was nonetheless observed during SP." "human",
+     quote 43002445 2026 "ChAdOx1 MERS also activated higher CD4+ and CD8+ T cell proliferative responses, cytokine expression (IFNγ, TNFα) by CD4+ T cells and cytotoxic perforin and granzyme B expression by CD8+ T cells than by inactivated MERS-CoV." "human"],
    qMouseParticipatesInProcess CL_0000624 GO_0035739
-    [quote 11224527 2001 "Engagement of PD-1 by PD-L2 dramatically inhibits T cell receptor (TCR)-mediated proliferation and cytokine production by CD4+ T cells." "mouse" (some Taxa.mouse),
-     quote 15746082 2005 "Interestingly, rapamycin does not block activation-induced cell death and proliferation of CD4(+) T cells in vitro." "mouse" (some Taxa.mouse),
-     quote 20493732 2010 "STAT3 was critical in modulating the balance of T helper 17 (Th17) and regulatory T (Treg) cells, as well as in promoting CD4(+) T cell proliferation." "mouse" (some Taxa.mouse),
-     quote 24930970 2014 "CD4 T cell activation leads to proliferation and differentiation into effector (Teff) or regulatory (Treg) cells that mediate or control immunity." "mouse" (some Taxa.mouse),
-     quote 42701194 2026 "Exposure of splenic CD4⁺CD25⁻ T cells to serum from αPK-treated stroke mice resulted in reduced frequencies of CD4+ T cells expressing the activation-associated markers CD25, CD69, and CD44 (Fig. 2B), alongside decreased CD4+ T cell proliferation (Fig. 2C)." "mouse" (some Taxa.mouse)],
+    [quote 43153507 2026 "Mechanistically, our results suggest that sulfide could act directly on CD4 T cells via enhanced AP-1 activation, leading to heightened proliferation and cytokine production." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000624 GO_0035743
     [quote 22474485 2012 "CD4+T cells after being activated and differentiated into distinct effector subtypes play a major role in mediating immune response through the secretion of specific cytokines." "not stated",
      quote 39242276 2024 "In addition to providing T cell help through co-stimulation and cytokine production, CD4+ T cells can also possess cytotoxicity either directly on MHC class II-expressing tumor cells or to other cells within the tumor microenvironment (TME)." "not stated"],
@@ -429,8 +453,8 @@ def quoted_CL_0000625 : List Statement × List Statement × List Statement :=
   ([],
    [],
    [qParticipatesInProcess CL_0000625 GO_0035740
-    [quote 25396352 2014 "After a lag of 24–36 hours following their initial activation, CD8+ T cells can divide at least every 4–8 hours for the next 5–7 days, which leads to an increase in cell number of 100- to 10,000-fold." "not stated",
-     quote 41484912 2026 "We found that CD4⁺ T cells enhanced the proliferation of CD8⁺ T cells in both primary and iPSC settings." "human"]])
+    [quote 15882351 2005 "CD8(+) T cells that undergo extensive rounds of antigen-driven proliferation in cell culture invariably reach the end stage of replicative senescence, characterized by irreversible cell-cycle arrest and a critically short telomere length." "human",
+     quote 19171897 2009 "We report that gammadelta T-APCs take up and process soluble proteins and induce proliferation, target cell killing and cytokine production responses in antigen-experienced and naïve CD8(+) alphabeta T cells." "human"]])
 
 /-- multinucleated giant cell: lineage, markers, functions -/
 def quoted_CL_0000647 : List Statement × List Statement × List Statement :=
@@ -473,7 +497,16 @@ def quoted_CL_0000766 : List Statement × List Statement × List Statement :=
 def quoted_CL_0000767 : List Statement × List Statement × List Statement :=
   ([],
    [],
-   [qCapableOfProcess CL_0000767 GO_0002556
+   [qParticipatesInProcess CL_0000767 GO_1990960
+    [quote 26284078 2015 "In support of this, asthmatic patients are successfully treated by administration of Omalizumab, a monoclonal antibody to IgE that prevents IgE binding to FcεR1 and regulates basophil homeostasis (24)." "human",
+     quote 32977704 2020 "In Table 2, we summarized the available studies providing data on basophil homeostasis in SLE patients." "human",
+     quote 33182758 2020 "Neutrophil aging and basophil homeostasis can be modulated by gut commensals [31,32]." "not stated",
+     quote 35885605 2022 "recently, studies in both experimental models and humans suggested that basophil homeostasis may be altered in systemic lupus erythematosus (SLE)." "human",
+     quote 41141324 2025 "Omalizumab demonstrates particular efficacy in chronic spontaneous urticaria (CSU) by normalizing FcεRI expression and restoring basophil homeostasis, while simultaneously reducing symptom severity [62, 64]." "human",
+     quote 42262574 2026 "In asthma and chronic spontaneous urticaria, omalizumab has been shown to modulate basophil homeostasis, FcεRI expression, intracellular signaling, activation, and cytokine release, suggesting that basophils may contribute to treatment response and serve as potential pharmacodynamic biomarkers" "human"],
+   qMouseParticipatesInProcess CL_0000767 GO_1990960
+    [quote 25404305 2014 "Using mixed bone marrow chimeras, we found that activating Fc receptors on basophils were required for protective immunity but not for regulation of basophil homeostasis." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000767 GO_0002556
     [quote 41248845 2026 "Upon activation, basophil quickly release inflammatory mediators including histamine, serotonin, and heparin, which mediate vasodilation, increased vascular permeability, and pruritus; lipid mediators such as leukotriene C4, and platelet-activating factor83–85 which intensify inflammation and recruit leukocytes; and cytokines and chemokines including IL-4, IL-13, IL-5, IL-31, macrophage colony-stimulating factor (M-CSF), CCL3, and CCL486–93." "not stated"],
    qCapableOfProcess CL_0000767 GO_0002557
     [quote 2281507 1990 "Histamine release from basophilic leukocytes under the effect of autoantigens isolated from involved gingival tissue was examined in periodontitis patients and normal subjects." "human",
@@ -493,12 +526,22 @@ def quoted_CL_0000771 : List Statement × List Statement × List Statement :=
   ([],
    [],
    [qParticipatesInProcess CL_0000771 GO_0043307
-    [quote 2826636 1988 "Human rIL-5 was found to selectively stimulate morphological changes and the function of human eosinophils." "human",
-     quote 7560632 1995 "In chronic AD, macrophage and eosinophil activation dominate." "human",
+    [quote 10358759 1999 "Through the release of cytokines such as IL-4, IL-13, and IL-5, these cells orchestrate the recruitment and activation of the primary effector cells of the allergic response, the mast cell and the eosinophil." "not stated",
+     quote 10914487 2000 "In conclusion, the activation capacity of CD148 on eosinophils suggests a potential role of this molecule on inflammatory diseases, such as allergic and parasitic diseases, associated with eosinophilia." "human",
      quote 28713812 2017 "Binding of the integrin VLA-4 to vascular cell adhesion molecule-1 promotes eosinophil activation and extravasation (37)." "not stated",
-     quote 42575315 2026 "Phenotypic and functional analyses in this study revealed widespread accumulation and activation of multiple immune cell types, with eosinophils showing the most notable expansion and activation." "human"],
+     quote 28713812 2017 "In contrast, cross-linking of FcαRI and FcγRII, with IgA and IgG, respectively, has been shown to trigger eosinophil activation (18)." "not stated",
+     quote 41290598 2025 "Similarly, IL33-activated eosinophils derived from human peripheral blood (Supplementary Fig. 5A, B) exhibited enhanced lysosomal acidity and CTSL activity, without changes in LAMP1 and LAMP2 levels (Fig. 1I, J, and Supplementary Fig. 2H, I)." "human",
+     quote 42575315 2026 "MAIT cells were the only activated T cell population associated with eosinophil activation, and this activation correlated with eosinophil infiltration in oesophageal tissue." "human",
+     quote 42901294 2026 "Multi-omics profiling identified activation patterns consistent with IFN-γ and IL-5 signaling in ABPA/M blood eosinophils." "human"],
    qMouseParticipatesInProcess CL_0000771 GO_0043307
-    [quote 41290598 2025 "Our findings implicate that lysosomal acidity and cathepsin L facilitate eosinophil activation through arginine metabolism, thereby promoting allergic airway inflammation." "mouse" (some Taxa.mouse)],
+    [quote 43101057 2026 "Third, eosinophils activated by IL-5—the canonical type 2 growth factor—mediate tumor protection in murine esophageal carcinogenesis (34)." "mouse" (some Taxa.mouse)],
+   qParticipatesInProcess CL_0000771 GO_1990959
+    [quote 24500296 2014 "Type 2 innate lymphoid cells (ILCs), which are induced by the epithelial cytokine interleukin (IL)-33, and also release the Th2 cytokines IL-5 and IL-13, have been shown to be important in mediating asthma, and specifically, ILCs have a role in mediating eosinophil homeostasis." "not stated",
+     quote 41207640 2026 "These findings highlight the role of ATRA in maintaining eosinophil homeostasis and counterregulating IL-5-driven activation, thus offering insights into potential therapeutic strategies for severe asthma." "human"],
+   qMouseParticipatesInProcess CL_0000771 GO_1990959
+    [quote 21775684 2011 "Collectively, our results indicated that SIRPα/CD172a regulates eosinophil homeostasis, probably by interacting with CD47, with substantial effects on eosinophil survival." "mouse" (some Taxa.mouse),
+     quote 27683753 2016 "Our findings demonstrate that IL-33 is required for basal eosinophil homeostasis, because both IL-33- and ST2-deficient mice exhibited diminished peripheral blood eosinophil numbers at baseline." "mouse" (some Taxa.mouse),
+     quote 42335654 2026 "Together, these findings suggest that the circadian clock, potentially through sympathetic regulation of GM-CSF, helps coordinate eosinophil homeostasis and IgA production in the mouse small intestine." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000771 GO_0002447
     [quote 6397977 1984 "Such eosinophils are activated, and show a marked capacity to kill a variety of target helminths in vitro." "not stated",
      quote 16551246 2006 "However, numerous lines of evidence have now changed this perspective by showing that eosinophils are pleiotropic multifunctional leukocytes involved in initiation and propagation of diverse inflammatory responses, as well as modulators of innate and adaptive immunity." "not stated",
@@ -591,16 +634,13 @@ def quoted_CL_0000784 : List Statement × List Statement × List Statement :=
      quote 42254019 2026 "Additional surface markers on pDCs that regulate IFN-I production include BDCA4, immunoglobulin-like transcript 7 (ILT7; also known as leukocyte Ig-like receptor A4), sialic acid-binding immunoglobulin-like lectin H (Siglec-H), Fc gamma receptor IIa (FcγRIIa), CD123, and CD4 (29, 47–49)." "not stated",
      quote 42964843 2026 "Purity of pDCs was 85–97%, based on lineage-negative, HLA-DR+, CD123+, and CD303+ staining." "human"]],
    [qParticipatesInProcess CL_0000784 GO_0002270
-    [quote 11449369 2001 "Purified PDC responded to CpG ODN, demonstrating direct activation of PDC by CpG ODN." "human",
-     quote 15998792 2005 "We show that plasmacytoid predendritic cells (PDCs), the natural interferon (IFN)-alpha-producing cells, infiltrate the skin of psoriatic patients and become activated to produce IFN-alpha early during disease formation." "human",
+    [quote 11592079 2001 "In PDC, CpG ODN supported survival, activation (CD80, CD86, CD40, MHC class II), chemokine production (IL-8, IP-10) and maturation (CD83)." "human",
      quote 16174109 2005 "This review concentrates on the pathways to activation of pDC, examining the activating ligands, receptors and signalling molecules that are known to be involved, and the relevance of these activation pathways to human disease." "not stated",
-     quote 17873860 2007 "Here we identify the antimicrobial peptide LL37 (also known as CAMP) as the key factor that mediates pDC activation in psoriasis, a common autoimmune disease of the skin." "human",
      quote 20304825 2010 "Furthermore, pDCs were also able to sense TLR ligands (TLR-Ls) incorporated in these particles, resulting in rapid pDC activation and high IFN-alpha secretion." "human",
      quote 21389263 2011 "These complexes were produced by activated neutrophils in the form of web-like structures known as neutrophil extracellular traps (NETs) and efficiently triggered innate pDC activation via Toll-like receptor 9 (TLR9)." "human",
-     quote 40521350 2025 "Additionally, during AHI, plasmacytoid dendritic cell activation was increased in lymph nodes but not in blood." "human",
+     quote 40227192 2025 "The pDCs present in ISGhigh PC were therefore activated and could potentially have been the source of I-IFN (Fig. 2 C)." "human",
      quote 40973223 2025 "By contrast, IFN-α is predominantly secreted by the P1 subset of plasmacytoid dendritic cells (pDCs), which mediate viral defense and successful cancer immunotherapy following their activation by toll-like receptor (TLR)7 or TLR9 agonists." "not stated",
-     quote 41960556 2026 "Autoreactive IgE may exacerbate disease activity via plasmacytoid dendritic cell activation and type I interferon pathways." "human",
-     quote 42760567 2026 "Spatial profiling further showed that higher intratumoral CD303⁺IRF7⁺ pDC activation was associated with advanced stage and poorer overall survival, whereas higher activation in adjacent non-tumor tissues correlated with more favorable outcomes." "human",
+     quote 41249948 2025 "Results showed that all three VLPs activated pDCs and monocytes." "not stated",
      quote 42809556 2026 "Here we demonstrated that both L. bulgaricus OLL1073R-1 and S. thermophilus OLS3059 activate cDCs and pDCs in human peripheral blood mononuclear cells." "human"],
    qCapableOfProcess CL_0000784 GO_0002373
     [quote 15549123 2004 "Human and mouse plasmacytoid dendritic cells have been shown to correspond to a specialized cell population that produces large amounts of type I interferons in response to viruses, the so-called natural interferon-producing cells." "human",
@@ -660,7 +700,7 @@ def quoted_CL_0000789 : List Statement × List Statement × List Statement :=
    [qMousePmPartComponent CL_0000789 GO_0042105
     [quote 8381716 1993 "Disruption of the mouse TCR C delta gene segment by a gene targeting method caused the complete loss of T cells bearing TCR gamma delta chains, but had little or no effect on the development of T cells bearing TCR alpha beta chains." "mouse" (some Taxa.mouse)]],
    [qParticipatesInProcess CL_0000789 GO_0046633
-    [quote 2141570 1990 "In limiting dilution studies, frequencies of proliferating gamma/delta T cells remained virtually unaltered by protease treatment of stimulating lysates, while those of alpha/beta T cells became almost undetectable." "human"]])
+    [quote 9531300 1998 "Resting alpha beta T cells from these individuals proliferated in response to PBMC infected with T. gondii or pulsed with T. gondii lysate Ags." "human"]])
 
 /-- immature alpha-beta T cell: lineage, markers, functions -/
 def quoted_CL_0000790 : List Statement × List Statement × List Statement :=
@@ -686,9 +726,10 @@ def quoted_CL_0000798 : List Statement × List Statement × List Statement :=
      quote 31559018 2019 "Although γδ T cells comprise up to 10% of human peripheral blood T cells, questions remain regarding their role in disease states and T-cell receptor (TCR) clonal expansions." "human"]],
    [],
    [qParticipatesInProcess CL_0000798 GO_0046630
-    [quote 2471938 1989 "TCR gamma delta+ lymphocyte lines from these leprosy skin lesions proliferate in vitro specifically to mycobacterial antigens." "human",
-     quote 10887096 2000 "The proliferative response of gamma delta T cells to aminobisphosphonates was IL-2 dependent, whereas activation of gamma delta T cells (up-regulation of CD25 and CD69) occurred in the absence of exogenous cytokines." "human",
-     quote 19543225 2009 "Under lymphopaenic conditions, γδ T cells undergo MHC-independent homeostatic proliferation that requires IL-7 or IL-1579,80." "not stated"]])
+    [quote 31559018 2019 "These phenotypes may reflect γδ T‐cell clonal expansion driven via TCR‐mediated interactions with antigen." "human",
+     quote 39412302 2024 "The exact cause of PCGDTCL is not known, however, it is thought that chronic antigen exposure in the skin may lead to immune dysregulation at the site, resulting in abnormal proliferation of mature, post-thymic cytotoxic gamma delta T cells." "human",
+     quote 42341104 2026 "The addition of IL-18 alone or the combination of IL-18 and IL-1α significantly enhanced the proliferation of γδ T cells when added to standard condition cultures in vitro (anti-CD3, IL-2, and IL-15) (Fig. 3, C and D)." "human",
+     quote 42729209 2026 "While Vitamin C enhances in vitro proliferation, cytokine production and cytotoxicity of γδ T cells, the associated signaling pathways have so far not been elucidated." "human"]])
 
 /-- DN3 thymocyte: lineage, markers, functions -/
 def quoted_CL_0000807 : List Statement × List Statement × List Statement :=
@@ -731,16 +772,17 @@ def quoted_CL_0000813 : List Statement × List Statement × List Statement :=
    [qExpressesGene CL_0000813 HGNC_11920
     [quote 21926977 2011 "Expression of CD95 by long-lived memory T cells might seem perplexing because of its well established pro-apoptotic function." "human",
      quote 43050313 2026 "To define the molecular characteristics associated with CD49f expression, memory (CD95+) CD8+ and CD4+ T cells from six healthy donors were sorted into CD49fHi and CD49fLo populations and analyzed using a custom NanoString nCounter® panel encompassing 326 T cell–associated genes (SI Appendix, Fig. S5)." "human"]],
-   [qMouseParticipatesInProcess CL_0000813 GO_0035709
-    [quote 43060779 2026 "E 2 loss induced anxiety-like behavior, impaired short-term memory, neurovascular changes, and T M activation." "mouse" (some Taxa.mouse)]])
+   [qParticipatesInProcess CL_0000813 GO_0035709
+    [quote 23470321 2013 "Uniquely, engagement of co-stimulatory receptors on memory T cells has been shown in some cases to stimulate memory T cells in the absence of TCR stimulation." "not stated"]])
 
 /-- mature NK T cell: lineage, markers, functions -/
 def quoted_CL_0000814 : List Statement × List Statement × List Statement :=
   ([],
    [qPmPartProtein CL_0000814 PR_000001874
     [quote 30875134 2019 "The NK cell markers CD56 and CD161 were found at much higher frequencies on NKT cells compared with conventional T cells." "human"]],
-   [qParticipatesInProcess CL_0000814 GO_0001866
-    [quote 43074129 2026 "Injection of free αGalCer alone results in rapid NKT cell proliferation and cytokine production but also leads to NKT cell anergy and, in some cases, disease exacerbation [25, 123, 124]." "not stated"]])
+   [qMouseParticipatesInProcess CL_0000814 GO_0001866
+    [quote 16921381 2006 "The B. burgdorferi-derived, glycolipid-induced NKT cell proliferation and cytokine production and the antigenic potency of this glycolipid was dependent on acyl chain length and saturation." "mouse" (some Taxa.mouse),
+     quote 17056533 2006 "Treatment of mice with this complex, but not with IL-15 alone, resulted in robust proliferation of memory CD8 T cells, NK cells, and NK T cells." "mouse" (some Taxa.mouse)]])
 
 /-- regulatory T cell: lineage, markers, functions -/
 def quoted_CL_0000815 : List Statement × List Statement × List Statement :=
@@ -774,11 +816,13 @@ def quoted_CL_0000819 : List Statement × List Statement × List Statement :=
   ([],
    [],
    [qMouseParticipatesInProcess CL_0000819 GO_0001922
-    [quote 35572585 2022 "Particularly, B1 B cells originate mainly during embryonic development from precursors present in the yolk sac and fetal liver, and their numbers are maintained by cell division in adulthood (6, 8, 9)." "mouse" (some Taxa.mouse)],
+    [quote 37744333 2023 "Recently, Clark et al. showed that B-1 cell maintenance and self-renewal in the lipid-rich peritoneal cavity is dependent on autophagy and a specific metabolic programme characterized by fatty acid synthesis, oxidative phosphorylation, but also high levels of glycolysis (33)." "mouse" (some Taxa.mouse),
+     quote 40170867 2025 "To maintain the pools of B-1 cells, these cells themselves multiply homeostatically to replace dying cells and thus sustain a stable population size over time." "mouse" (some Taxa.mouse)],
    qMouseParticipatesInProcess CL_0000819 GO_0002359
-    [quote 35572585 2022 "Interestingly, when we analyzed expression levels of the proliferation marker Ki-67 in main B cell populations in the spleen, only B1 B cells, but not FO or MZ B cells, showed an increased expression of Ki-67 in P mice compared to NP animals, suggesting that only B1 B cells are boosted to proliferate during gestation." "mouse" (some Taxa.mouse),
-     quote 40836098 2025 "In the absence of TCF1 and LEF1, B-1 cells proliferate excessively and acquire an exhausted phenotype with reduced IL-10 and PDL1 expression." "mouse" (some Taxa.mouse),
-     quote 40938701 2025 "Altogether, this evidence suggests that HuR promotes B-1 cell proliferation and function, like in other cell types (47, 48)." "mouse" (some Taxa.mouse)]])
+    [quote 11526100 2001 "Here we demonstrate that B-1 cells spontaneously proliferate in stationary cultures of normal adherent mouse peritoneal cells." "mouse" (some Taxa.mouse),
+     quote 12642605 2003 "Correspondingly, in vivo proliferation of splenic B-1 cells and in vitro proliferation of peritoneal cells stimulated with either LPS or anti-CD40 plus IL-4, were reduced." "mouse" (some Taxa.mouse),
+     quote 40170867 2025 "The mutant B-1 cells proliferated normally in vivo but were more apoptotic." "mouse" (some Taxa.mouse),
+     quote 41917947 2026 "Functional studies demonstrated that ADAM10, through activation of the Notch signaling pathway, was essential for the proliferation of B1 cells and their capacity to activate CD4+ T cells." "mouse" (some Taxa.mouse)]])
 
 /-- B-1b B cell: lineage, markers, functions -/
 def quoted_CL_0000821 : List Statement × List Statement × List Statement :=
@@ -940,13 +984,12 @@ def quoted_CL_0000893 : List Statement × List Statement × List Statement :=
     [quote 28344082 2017 "ZNF609 was also shown to be required for Rag1 and Rag2 expression in developing thymocytes (Reed et al., 2013)." "not stated"]],
    [qParticipatesInProcess CL_0000893 GO_0033080
     [quote 8409424 1993 "TNF-alpha can enhance the proliferation of human thymocytes stimulated by the comitogen Con A." "human",
-     quote 42609165 2026 "Thymocyte proliferation, assessed by Ki‐67 expression monitoring, was detected in DN(P), DP(P), and DP(Q) CD69+ clusters." "human",
-     quote 43032510 2026 "Signalling from the pre-TCR promotes thymocyte survival, extensive proliferation and differentiation from DN to double positive (DP, CD4+CD8+) thymocytes." "not stated"],
+     quote 17599070 2007 "PDK1 is also essential for Notch-mediated trophic and proliferative responses in thymocytes." "not stated",
+     quote 17922946 2007 "Additionally, thymocyte proliferation is compromised in acutely-infected subjects." "not stated",
+     quote 42609165 2026 "Thymocyte proliferation, assessed by Ki‐67 expression monitoring, was detected in DN(P), DP(P), and DP(Q) CD69+ clusters." "human"],
    qMouseParticipatesInProcess CL_0000893 GO_0033080
-    [quote 7964471 1994 "Interleukin 7 (IL-7) stimulates the proliferation of B cell progenitors, thymocytes, and mature T cells through an interaction with a high affinity receptor (IL-7R) belonging to the hematopoietin receptor superfamily." "mouse" (some Taxa.mouse),
-     quote 41207696 2025 "These findings demonstrate reduced thymocyte proliferation and increased apoptosis following SFTSV infection, which may contribute to SFTSV-induced thymic atrophy." "mouse" (some Taxa.mouse),
-     quote 41596668 2026 "On the other hand, we found that estrogens also suppressed thymocyte proliferation, primarily by downregulating Cdk1, a central cell cycle regulator." "mouse" (some Taxa.mouse),
-     quote 41927540 2026 "Mechanistically, USP10 interacts with SOX4, de-ubiquitinating and protecting SOX4 from degradation to promote thymocyte proliferation, with SOX4 overexpression restoring thymocyte differentiation in USP10-deficient mice." "mouse" (some Taxa.mouse)],
+    [quote 8628240 1996 "By immunohistochemical analyses, in mouse RAD51 protein was detected in proliferating cells: spermatogonia in testis, immature T cells in thymus, germinal center cells of the secondary lymphatic nodules of spleen and intestine, follicle cells in ovary and epithelial cells in uterus and intestine." "mouse" (some Taxa.mouse),
+     quote 41207696 2025 "These findings demonstrate reduced thymocyte proliferation and increased apoptosis following SFTSV infection, which may contribute to SFTSV-induced thymic atrophy." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000893 GO_0072679
     [quote 10544196 1999 "Primary thymocytes were also chemotaxic for TECK in a dose-dependent manner (Fig. 8 C), and this migration was blocked by anti–GPR-9-6 mAb 3C3, but not by an IgG2b control (Fig. 8 D)." "human",
      quote 15020651 2004 "Thus, the physiological migration of thymocytes should be conceived as a resulting vector of multiple, simultaneous, or sequential stimuli, involving chemokines, adhesive, and de-adhesive ECM proteins." "not stated",
@@ -963,9 +1006,12 @@ def quoted_CL_0000896 : List Statement × List Statement × List Statement :=
   ([],
    [qPmPartProtein CL_0000896 PR_000001343
     [quote 41299866 2026 "Upon activation, CD4 + T cells express CD69 receptors, which can influence their migration patterns, phenotype, and function during inflammation." "not stated"]],
-   [qMouseParticipatesInProcess CL_0000896 GO_0035741
-    [quote 10880533 2000 "CD4(+)CD44(hi) T cells in the spleen and central nervous system of IFN-gamma KO mice during EAE showed markedly increased in vivo proliferation and significantly decreased ex vivo apoptosis compared with those of wild-type mice." "mouse" (some Taxa.mouse),
-     quote 16633347 2006 "Neurons induce the proliferation of activated CD4+ T cells through B7-CD28 and transforming growth factor (TGF)-beta1-TGF-beta receptor signaling pathways, resulting in amplification of T-cell receptor signaling through phosphorylated ZAP-70, interleukin (IL)-2 and IL-9." "mouse" (some Taxa.mouse)]])
+   [qParticipatesInProcess CL_0000896 GO_0035741
+    [quote 15678692 2005 "These findings demonstrate the presence, in chronic HD patients, and to lesser extent, in predialysis patients, of abnormally high proportion of spontaneously preactivated CD4+ T cells whose proliferation and further activation are blunted due to dysregulation of the IL-2/IL-2R system." "human",
+     quote 20511548 2010 "These epigenetic changes were associated with the induction of fork head box p3 and the acquisition by Th17 cells of the capacity to inhibit in vitro proliferative responses of activated CD4(+) T cells, which was enhanced when MSCs were preincubated with IFN-gamma and TNF-alpha." "human",
+     quote 42633720 2026 "The RhCypA-induced M1 and M2 macrophages inhibited proliferation of activated CD4+ T cells via direct cell-cell contact." "human"],
+   qMouseParticipatesInProcess CL_0000896 GO_0035741
+    [quote 10880533 2000 "We report here that activated CD4 T cells in the spleen and central nervous system (CNS) of IFN-γ KO mice proliferate more and undergo decreased apoptosis compared with those in wild-type mice." "mouse" (some Taxa.mouse)]])
 
 /-- naive T cell: lineage, markers, functions -/
 def quoted_CL_0000898 : List Statement × List Statement × List Statement :=
@@ -1013,7 +1059,7 @@ def quoted_CL_0000906 : List Statement × List Statement × List Statement :=
   ([],
    [],
    [qParticipatesInProcess CL_0000906 GO_0035742
-    [quote 42903888 2026 "In conclusion, IL-15 induces the expansion of activated CD8+ T cells through antigen-independent pathways and releases cytotoxic molecules, leading to tissue immunotoxicity." "human"]])
+    [quote 38441967 2024 "Activated CD8+ T cells treated ex vivo with simultaneous inhibition of A2AR and lipid peroxidation acquire a superior capacity to proliferate and persist in vivo, demonstrating a translatable means to prevent ferroptosis in adoptive cell therapy." "not stated"]])
 
 /-- central memory CD8-positive, alpha-beta T cell: lineage, markers, functions -/
 def quoted_CL_0000907 : List Statement × List Statement × List Statement :=

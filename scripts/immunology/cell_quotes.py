@@ -309,6 +309,17 @@ def candidate_rows():
         return [r | {'block': block[0]} for r in csv.DictReader(lines(f), delimiter='\t')]
 
 
+UNDERGONE = ' (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)'
+
+
+def candidate_target(r):
+    """The text the searcher and checker see for a candidate row: its GO label, and for a participates_in row (G2.19g)
+    that the cell undergoes the process, since the checker's rule for a function is that the cell does it (T-helper 2
+    cell activation: Th2 cells are activated, not Th2 cells activate B cells). The relation is so part of the prompt,
+    and of its cache key: a row whose relation changes is searched and checked again (CodeRabbit on PR 288)."""
+    return r['go_label'] + (UNDERGONE if r['rel'] == 'RO:0000056' else '')
+
+
 def candidate_statements(terms, hub):
     """One `function` statement per cell of CANDIDATES: its objects the cell's candidate GO processes (capable_of, or
     participates_in since G2.19g, as each row pins),
@@ -328,9 +339,9 @@ def candidate_statements(terms, hub):
         hubp = [str(p) for _, (_, ev) in sorted(hub.get(c, {}).items()) for p, *_ in ev]
         kin = [str(p) for p in ic.def_refs(terms[c]) if isinstance(p, int)] + [str(p) for p in comment_pmids(terms[c])]
         links.append({'id': f'{c.replace(":", "_")}-function' + (str(n + 1) if n else ''), 'kind': 'cell', 'agent': terms[c]['name'],
-                      'effect': 'function', 'targets': [r['go_label'] for r in rows], 'need': 1, 'meaning': meaning,
+                      'effect': 'function', 'targets': [candidate_target(r) for r in rows], 'need': 1, 'meaning': meaning,
                       'seed_pmids': list(dict.fromkeys(own + kin + hubp))[:SEEDS], 'cell': c,
-                      'objects': {r['go_label']: {'rel': r['rel'], 'curie': r['go_id']} for r in rows}})
+                      'objects': {candidate_target(r): {'rel': r['rel'], 'curie': r['go_id']} for r in rows}})
     return links
 
 
@@ -651,7 +662,7 @@ def confirmed_by_link(links, haiku, opus, rejected=()):
         k = by_id[r['link']]
         o = k['objects'][r['object']]
         out.append((r['link'], {'cell': k['cell'], 'label': k['agent'], 'statement': k['effect'], 'rel': o['rel'],
-                    'object': o['curie'], 'object_label': r['object'], 'pmid': r['pmid'], 'year': r['year'],
+                    'object': o['curie'], 'object_label': r['object'].removesuffix(UNDERGONE), 'pmid': r['pmid'], 'year': r['year'],
                     'species': r['species'], 'quote': r['quote'], 'haiku_reason': h['reason'], 'opus_reason': r['reason']}))
     order = {k['id']: i for i, k in enumerate(links)}
     out.sort(key=lambda x: (order[x[0]], x[1]['object'], int(x[1]['pmid'])))

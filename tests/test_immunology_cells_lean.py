@@ -458,6 +458,18 @@ def test_candidate_function_quotes_keep_the_pinned_relation(tmp_path, monkeypatc
     with pytest.raises(SystemExit, match='two relations'): ic.candidate_functions()
 
 
+def test_participates_in_candidates_tell_the_checker_the_cell_undergoes_it():
+    """G2.19g (CodeRabbit on PR 288): a participates_in object's target says the cell undergoes the process, so the
+    relation is in the prompt; capable_of objects keep the bare GO label, so earlier batches' prompts are unchanged."""
+    sys.path.insert(0, str(QUOTES.parent))
+    import cell_quotes as cq
+    links = json.loads(cq.CANDIDATE_LINKS.read_text(encoding='utf-8'))['links']
+    objs = [(t, o) for k in links for t, o in k['objects'].items()]
+    assert any(o['rel'] == 'RO:0000056' for _, o in objs)
+    assert all(t.endswith(cq.UNDERGONE) == (o['rel'] == 'RO:0000056') for t, o in objs)
+    assert all(k['targets'] == list(k['objects']) for k in links)
+
+
 def test_candidate_marker_rows_pass_d9():
     """The committed candidate markers pass import_cl's rules (D9 among them); skipped without the cached cl.obo."""
     sys.path.insert(0, str(SCRIPT.parent))

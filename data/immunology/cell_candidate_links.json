@@ -6225,19 +6225,19 @@
    "agent": "T cell",
    "effect": "function",
    "targets": [
-    "T cell homeostatic proliferation",
-    "T cell anergy"
+    "T cell homeostatic proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "T cell anergy (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A type of lymphocyte whose defining characteristic is the expression of a T cell receptor complex. Also called: T lymphocyte; T-cell; T-lymphocyte.",
    "seed_pmids": [],
    "cell": "CL:0000084",
    "objects": {
-    "T cell homeostatic proliferation": {
+    "T cell homeostatic proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0001777"
     },
-    "T cell anergy": {
+    "T cell anergy (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0002870"
     }
@@ -6249,8 +6249,8 @@
    "agent": "B cell",
    "effect": "function",
    "targets": [
-    "B cell homeostasis",
-    "B cell homeostatic proliferation"
+    "B cell homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "B cell homeostatic proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A lymphocyte of B lineage that is capable of B cell mediated immunity. Also called: B lymphocyte; B-cell; B-lymphocyte.",
@@ -6264,11 +6264,11 @@
    ],
    "cell": "CL:0000236",
    "objects": {
-    "B cell homeostasis": {
+    "B cell homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0001782"
     },
-    "B cell homeostatic proliferation": {
+    "B cell homeostatic proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0002358"
     }
@@ -6280,7 +6280,7 @@
    "agent": "natural killer cell",
    "effect": "function",
    "targets": [
-    "natural killer cell proliferation"
+    "natural killer cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A lymphocyte that can spontaneously kill a variety of target cells without prior antigenic activation via germline encoded activation receptors and also regulate immune responses via cytokine release and direct contact with other cells. Also called: NK cell.",
@@ -6294,7 +6294,7 @@
    ],
    "cell": "CL:0000623",
    "objects": {
-    "natural killer cell proliferation": {
+    "natural killer cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0001787"
     }
@@ -6306,7 +6306,7 @@
    "agent": "mature NK T cell",
    "effect": "function",
    "targets": [
-    "NK T cell proliferation"
+    "NK T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A mature alpha-beta T cell of a distinct lineage that bears natural killer markers and a T cell receptor specific for a limited set of ligands. NK T cells have activation and regulatory roles particularly early in an immune response. Also called: mature natural killer T cell; mature natural killer T lymphocyte; mature natural killer T-cell; mature natural killer T-lymphocyte; mature NK T lymphocyte; mature NK T-cell; mature NK T-lymphocyte; mature NKT cell.",
@@ -6315,7 +6315,7 @@
    ],
    "cell": "CL:0000814",
    "objects": {
-    "NK T cell proliferation": {
+    "NK T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0001866"
     }
@@ -6327,8 +6327,8 @@
    "agent": "B-1 B cell",
    "effect": "function",
    "targets": [
-    "B-1 B cell homeostasis",
-    "B-1 B cell proliferation"
+    "B-1 B cell homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "B-1 B cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A B cell of distinct lineage and surface marker expression. B-1 B cells are thought to be the primary source of natural IgM immunoglobulin, that is, IgM produced in large quantities without prior antigenic stimulation and generally reactive against various microorganisms, as well as the source of T-independent IgA immunoglobulin in the mucosal areas. These cells are CD43-positive. Also called: B-1 B lymphocyte; B-1 B-cell; B-1 B-lymphocyte; B-1 cell; B1 B cell; B1 B lymphocyte; B1 B-cell; B1 B-lymphocyte; B1 cell.",
@@ -6339,11 +6339,11 @@
    ],
    "cell": "CL:0000819",
    "objects": {
-    "B-1 B cell homeostasis": {
+    "B-1 B cell homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0001922"
     },
-    "B-1 B cell proliferation": {
+    "B-1 B cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0002359"
     }
@@ -6355,7 +6355,7 @@
    "agent": "lymphocyte",
    "effect": "function",
    "targets": [
-    "lymphocyte homeostasis"
+    "lymphocyte homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A lymphocyte is a leukocyte commonly found in the blood and lymph that has the characteristics of a large nucleus, a neutral staining cytoplasm, and prominent heterochromatin.",
@@ -6368,7 +6368,7 @@
    ],
    "cell": "CL:0000542",
    "objects": {
-    "lymphocyte homeostasis": {
+    "lymphocyte homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0002260"
     }
@@ -6380,7 +6380,7 @@
    "agent": "plasmacytoid dendritic cell",
    "effect": "function",
    "targets": [
-    "plasmacytoid dendritic cell activation"
+    "plasmacytoid dendritic cell activation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A dendritic cell type of distinct morphology, localization, and surface marker expression (CD123-positive) from other dendritic cell types and associated with early stage immune responses, particularly the release of physiologically abundant amounts of type I interferons in response to infection. Also called: interferon-producing cell; IPC; lymphoid dendritic cell; pDC; plasmacytoid cell; plasmacytoid monocyte; plasmacytoid T cell; T-associated plasma cell.",
@@ -6395,7 +6395,7 @@
    ],
    "cell": "CL:0000784",
    "objects": {
-    "plasmacytoid dendritic cell activation": {
+    "plasmacytoid dendritic cell activation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0002270"
     }
@@ -6407,7 +6407,7 @@
    "agent": "mast cell",
    "effect": "function",
    "targets": [
-    "mast cell homeostasis"
+    "mast cell homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A cell that is found in almost all tissues containing numerous basophilic granules and capable of releasing large amounts of histamine and heparin upon activation. Progenitors leave bone marrow and mature in connective and mucosal tissue. Mature mast cells are found in all tissues, except the bloodstream. Their phenotype is CD117-high, CD123-negative, CD193-positive, CD200R3-positive, and FceRI-high. Stem-cell factor (KIT-ligand; SCF) is the main controlling signal of their survival and development. Also called: histaminocyte; labrocyte; mastocyte.",
@@ -6426,7 +6426,7 @@
    ],
    "cell": "CL:0000097",
    "objects": {
-    "mast cell homeostasis": {
+    "mast cell homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0033023"
     }
@@ -6438,7 +6438,7 @@
    "agent": "thymocyte",
    "effect": "function",
    "targets": [
-    "immature T cell proliferation in thymus"
+    "immature T cell proliferation in thymus (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "An immature T cell located in the thymus. Also called: thymic lymphocyte.",
@@ -6447,7 +6447,7 @@
    ],
    "cell": "CL:0000893",
    "objects": {
-    "immature T cell proliferation in thymus": {
+    "immature T cell proliferation in thymus (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0033080"
     }
@@ -6459,14 +6459,14 @@
    "agent": "memory T cell",
    "effect": "function",
    "targets": [
-    "memory T cell activation"
+    "memory T cell activation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A long-lived, antigen-experienced T cell that has acquired a memory phenotype including distinct surface markers and the ability to differentiate into an effector T cell upon antigen reexposure. Also called: memory T lymphocyte; memory T-cell; memory T-lymphocyte.",
    "seed_pmids": [],
    "cell": "CL:0000813",
    "objects": {
-    "memory T cell activation": {
+    "memory T cell activation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0035709"
     }
@@ -6478,7 +6478,7 @@
    "agent": "T-helper 2 cell",
    "effect": "function",
    "targets": [
-    "T-helper 2 cell activation"
+    "T-helper 2 cell activation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A CD4-positive, alpha-beta T cell that has the phenotype GATA-3-positive, CXCR3-negative, CCR6-negative, and is capable of producing interleukin-4. Also called: helper T cell type 2; T helper cells type 2; T(H)-2 cell; Th2 cell; Th2 T cell; Th2 T lymphocyte; Th2 T-cell; Th2 T-lymphocyte.",
@@ -6490,7 +6490,7 @@
    ],
    "cell": "CL:0000546",
    "objects": {
-    "T-helper 2 cell activation": {
+    "T-helper 2 cell activation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0035712"
     }
@@ -6502,14 +6502,14 @@
    "agent": "CD4-positive, alpha-beta T cell",
    "effect": "function",
    "targets": [
-    "CD4-positive, alpha-beta T cell proliferation"
+    "CD4-positive, alpha-beta T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A mature alpha-beta T cell that expresses an alpha-beta T cell receptor and the CD4 coreceptor. Also called: CD4-positive, alpha-beta T lymphocyte; CD4-positive, alpha-beta T-cell; CD4-positive, alpha-beta T-lymphocyte.",
    "seed_pmids": [],
    "cell": "CL:0000624",
    "objects": {
-    "CD4-positive, alpha-beta T cell proliferation": {
+    "CD4-positive, alpha-beta T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0035739"
     }
@@ -6521,7 +6521,7 @@
    "agent": "CD8-positive, alpha-beta T cell",
    "effect": "function",
    "targets": [
-    "CD8-positive, alpha-beta T cell proliferation"
+    "CD8-positive, alpha-beta T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A T cell expressing an alpha-beta T cell receptor and the CD8 coreceptor. Also called: CD8-positive, alpha-beta T lymphocyte; CD8-positive, alpha-beta T-cell; CD8-positive, alpha-beta T-lymphocyte.",
@@ -6530,7 +6530,7 @@
    ],
    "cell": "CL:0000625",
    "objects": {
-    "CD8-positive, alpha-beta T cell proliferation": {
+    "CD8-positive, alpha-beta T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0035740"
     }
@@ -6542,14 +6542,14 @@
    "agent": "activated CD4-positive, alpha-beta T cell",
    "effect": "function",
    "targets": [
-    "activated CD4-positive, alpha-beta T cell proliferation"
+    "activated CD4-positive, alpha-beta T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A recently activated CD4-positive, alpha-beta T cell with the phenotype CD69-positive, CD62L-negative, CD127-negative, and CD25-positive. Also called: activated CD4-positive, alpha-beta T lymphocyte; activated CD4-positive, alpha-beta T-cell; activated CD4-positive, alpha-beta T-lymphocyte.",
    "seed_pmids": [],
    "cell": "CL:0000896",
    "objects": {
-    "activated CD4-positive, alpha-beta T cell proliferation": {
+    "activated CD4-positive, alpha-beta T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0035741"
     }
@@ -6561,14 +6561,14 @@
    "agent": "activated CD8-positive, alpha-beta T cell",
    "effect": "function",
    "targets": [
-    "activated CD8-positive, alpha-beta T cell proliferation"
+    "activated CD8-positive, alpha-beta T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A CD8-positive, alpha-beta T cell with the phenotype CD69-positive, CD62L-negative, CD127-negative, CD25-positive, and CCR7-negative. Also called: activated CD8-positive, alpha-beta T lymphocyte; activated CD8-positive, alpha-beta T-cell; activated CD8-positive, alpha-beta T-lymphocyte.",
    "seed_pmids": [],
    "cell": "CL:0000906",
    "objects": {
-    "activated CD8-positive, alpha-beta T cell proliferation": {
+    "activated CD8-positive, alpha-beta T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0035742"
     }
@@ -6580,14 +6580,14 @@
    "agent": "granulocyte",
    "effect": "function",
    "targets": [
-    "granulocyte activation"
+    "granulocyte activation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A leukocyte with abundant granules in the cytoplasm. Also called: granular leucocyte; granular leukocyte; polymorphonuclear leukocyte.",
    "seed_pmids": [],
    "cell": "CL:0000094",
    "objects": {
-    "granulocyte activation": {
+    "granulocyte activation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0036230"
     }
@@ -6599,8 +6599,8 @@
    "agent": "eosinophil",
    "effect": "function",
    "targets": [
-    "eosinophil activation",
-    "eosinophil homeostasis"
+    "eosinophil activation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "eosinophil homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "Any of the immature or mature forms of a granular leukocyte with a nucleus that usually has two lobes connected by one or more slender threads of chromatin, and cytoplasm containing coarse, round granules that are uniform in size and which can be stained by the dye eosin. Eosinophils are CD9-positive, CD191-positive, and CD193-positive. Also called: eosinocyte; eosinophilic granulocyte; eosinophilic leucocyte; eosinophilic leukocyte.",
@@ -6614,11 +6614,11 @@
    ],
    "cell": "CL:0000771",
    "objects": {
-    "eosinophil activation": {
+    "eosinophil activation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0043307"
     },
-    "eosinophil homeostasis": {
+    "eosinophil homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:1990959"
     }
@@ -6630,7 +6630,7 @@
    "agent": "gamma-delta T cell",
    "effect": "function",
    "targets": [
-    "gamma-delta T cell proliferation"
+    "gamma-delta T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A T cell that expresses a gamma-delta T cell receptor complex. Also called: gamma-delta T lymphocyte; gamma-delta T-cell; gamma-delta T-lymphocyte; gammadelta T cell.",
@@ -6643,7 +6643,7 @@
    ],
    "cell": "CL:0000798",
    "objects": {
-    "gamma-delta T cell proliferation": {
+    "gamma-delta T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0046630"
     }
@@ -6655,14 +6655,14 @@
    "agent": "alpha-beta T cell",
    "effect": "function",
    "targets": [
-    "alpha-beta T cell proliferation"
+    "alpha-beta T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A T cell that expresses an alpha-beta T cell receptor complex. Also called: alpha-beta T lymphocyte; alpha-beta T-cell; alpha-beta T-lymphocyte.",
    "seed_pmids": [],
    "cell": "CL:0000789",
    "objects": {
-    "alpha-beta T cell proliferation": {
+    "alpha-beta T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0046633"
     }
@@ -6674,7 +6674,7 @@
    "agent": "macrophage",
    "effect": "function",
    "targets": [
-    "macrophage homeostasis"
+    "macrophage homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "A mononuclear phagocyte present in variety of tissues, typically differentiated from monocytes, capable of phagocytosing a variety of extracellular particulate material, including immune complexes, microorganisms, and dead cells. Also called: histiocyte.",
@@ -6690,7 +6690,7 @@
    ],
    "cell": "CL:0000235",
    "objects": {
-    "macrophage homeostasis": {
+    "macrophage homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:0061519"
     }
@@ -6702,7 +6702,7 @@
    "agent": "basophil",
    "effect": "function",
    "targets": [
-    "basophil homeostasis"
+    "basophil homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
    ],
    "need": 1,
    "meaning": "Any of the immature or mature forms of a granular leukocyte that in its mature form has an irregularly shaped, pale-staining nucleus that is partially constricted into two lobes, and with cytoplasm that contains coarse, bluish-black granules of variable size. Basophils contain vasoactive amines such as histamine and serotonin, which are released on appropriate stimulation. A basophil is CD123-positive, CD193-positive, CD203c-positive, and FceRIa-positive. Also called: basophilic leucocyte; basophilic leukocyte.",
@@ -6715,7 +6715,7 @@
    ],
    "cell": "CL:0000767",
    "objects": {
-    "basophil homeostasis": {
+    "basophil homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
      "rel": "RO:0000056",
      "curie": "GO:1990960"
     }
