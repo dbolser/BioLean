@@ -14,6 +14,7 @@ def gene_APC_wntAndRASPathwayCooperation : Statement where
   text := "APC lowers cooperative WNT and RAS/MAPK pathway activation"
   claim := .effect g_apc .neg (.phenotype s_wntAndRASPathwayCooperation)
   evidence := [
+    { pmid := 29872723, year := 2018, kind := .review, polarity := .supports, note := "A key event in the synergistic cooperation between Wnt/β-catenin and RAS-ERK pathways is a stabilization of both β-catenin and RAS especially mutant KRAS by APC loss, and pathological significance of this was indicated by correlation of increased β-catenin and RAS levels in human CRC where APC mutations occur as high as 90% of CRC patients." },
     { pmid := 30459318, year := 2018, kind := .inVitro, polarity := .supports, note := "Both APC and KRAS mutations synergistically promote cellular transformation and tumor growth3–5, which is attributed to the activation of the RAS-ERK pathway via the aberrant activation of the Wnt/β-catenin signaling caused the loss of APC6–8." }
   ]
 

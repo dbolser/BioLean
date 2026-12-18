@@ -9090,6 +9090,63 @@ Rerun (cached), `D=data/evidence/colorectal_cancer/joins`:
     uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.21a-n-a: colorectal, APC joins; the gene floor flips to symptoms (14.5 -> 14.8 percent)
+
+**Genes 8 -> 9 of 55 (14.5 -> 16.4 percent): APC joins. The colorectal lowest share now reads symptoms 14.8 (8 of
+54), not genes.** G3.21a-n left APC the last gene that could lift genes above symptoms (9 of 55 needed), one sound
+support short. This task resolved it.
+
+**The framing re-examination first (the "lowers cooperation" sign).** The TODO asked whether the step link should read
+"APC loss raises ..." instead of "APC lowers cooperation", the sign said to make quotes hard. The answer is **no, keep
+the sign.** The Lean statement is, by the project-wide convention, about the gene's *normal product*: APC's product
+lowers cooperative WNT and RAS/MAPK pathway activation (step 4). Loss-of-function quotes already count under that
+convention (the meaning text spells it out), and the committed Opus marks show the checker crediting APC-loss quotes
+with `right_direction=yes` — so the sign is **not** the blocker. The real blocker is the step itself: step 4 is the
+*cooperation of two pathways* (GO:0016055 Wnt signaling + GO:0000165 MAPK cascade), so a sound quote must name both
+pathway ends plus the cooperation, not just "APC loss raises WNT". Flipping the stated effect to "raises" would assert
+a falsehood (APC's normal product does not raise cooperation) and would not relax the both-ends test, which comes from
+the node's shape, not the sign. So no edit to the sign or the step; the lever is finding a 2nd quote that names the
+whole cooperation.
+
+**The 2nd quote was already in hand, missed by the search, not by the science.** APC's one committed sound paper
+(30459318, in vitro) names the full cooperation. A second paper, **29872723** (Lee et al. 2018 review, "Interaction
+between Wnt/β-catenin and RAS-ERK pathways ..."), says *"A key event in the synergistic cooperation between
+Wnt/β-catenin and RAS-ERK pathways is a stabilization of both β-catenin and RAS especially mutant KRAS by APC loss"* —
+both pathways, the cooperation, and APC loss, all named. It had surfaced in an earlier Haiku pass's `all-quotes.tsv`
+but never reached `marks.tsv`, and the Opus searcher's queries did not re-find it. An Opus `check` on it marked it
+**sound** ("names APC and the step ... losing APC drives the cooperative activation, so the normal protein lowers it").
+It was added to `G-APC` `seed_pmids` (seeds are always read) so the pipeline reads and checks it on every run; the Opus
+`run --keep-earlier` then marks it sound (G-APC now 3 sound rows across 2 distinct papers: 30459318, 29872723).
+
+| gene | step (sign) | sound support (distinct papers) | sound refute | result |
+|---|---|---|---|---|
+| **APC** | WNT/RAS cooperation (lowers) | 2 (30459318 in vitro, 29872723 review) | 0 | **joins** |
+
+**Rule 4 (step out before grinding): could an import remove this? No** — same as G3.21a-n/G3.17e-a-next. APC is already
+GO-placed on step 4; what was missing was one directional quote naming the cooperation, which Open Targets / Monarch /
+GO-CAM do not supply as read text.
+
+**Coverage (`g3.py`, colorectal_cancer):** genes 9 of 55 (16.4 percent), symptoms 8 of 54 (14.8), treatments 7 of 16
+(43.8), steps 5 of 13 (38.5); **lowest = symptoms 14.8**. The measure is the minimum of the four shares, so with genes
+lifted above symptoms the floor is symptoms, and placing more symptoms is the next lever — but that lever is the
+pending disease-level "presents with" decision (G3.21a-m, Blocked on Dan): CRC's remaining frequent symptoms are
+straight presenting-symptom lists D5 rejects. Verdict layer keeps APC `established` (2 supports, 0 refutes).
+
+**Verdicts (g3.py readout):** colorectal 40 links, 31 meeting the 2-quote bar (was 30), established 18, contested 3,
+refuted 0; links with a sound quote against 6/40; human evidence 33/150. Cost: Opus check ~$0.13, Opus run ~$1.63.
+No person other than this Opus pass has checked the marks. **Next lever: symptoms, gated on the "presents with"
+decision (G3.21a-m, Blocked on Dan); the gene ceiling under D12 stays ~9 of 55.**
+
+Rerun (cached), `D=data/evidence/colorectal_cancer/joins`:
+
+    uv run python scripts/evidence/link_evidence.py run --ids "G-APC" \
+        --links data/evidence/colorectal_cancer_join_links.json --out $D \
+        --searcher-model opus --checker-model opus --max-papers 24 --keep-earlier --search-anyway \
+        --link-workers 1 --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
 ## G3.25: Open Targets' europepmc papers as gene-link seeds (closed, not adopted)
 
 **Question (rule 4).** The gene-link searches query PubMed one gene at a time and often run dry at 18 to 26 papers.
