@@ -50,17 +50,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.15p-gaucher-next-e Gaucher disease: bone pain off Bone Infarction, by general osteonecrosis sentences**
-  (small; from G3.15p-gaucher-next-d). Symptoms 34 of 147 (23.1 percent), still Gaucher's lowest. Arthralgia joined on
-  two general osteonecrosis sentences (22919470, 39911682), so bone pain (HP:0002653, skeleton link, 0 sound at 24
-  Gaucher papers in -c) may join the same way: run G3.15ag's PMC full-text sentence search on osteonecrosis or bone
-  infarct with bone pain (any disease), seed the hits, rerun. Then the CNS, ocular, dysmorphic and fetal signs are what
-  is left. Osteoarthritis (HP:0002758) has good Gaucher quotes (41146229) but HPO marks it occasional, so it is off the
-  147. `docs/g3-joins.md`, "G3.15p-gaucher-next-d".
-  Claimed: Opus 5.5, branch t3/gaucher-bone-pain-osteonecrosis-join, 2026-12-18.
-
 ## Ready
 
+- **G3.15p-gaucher-next-f Gaucher disease: fever off Bone Infarction, by the same sentence search** (small; from
+  G3.15p-gaucher-next-e). Symptoms 35 of 147 (23.8 percent), still Gaucher's lowest. Bone pain joined on general infarct
+  sentences found by PMC full-text sentence search (any disease; 3 of 5 kept papers are sickle cell or general), so
+  fever (HP:0001945, placed under Bone Infarction, 0 sound in -c) may join the same way: search infarct or osteonecrosis
+  with fever (bone crisis, sickle cell crisis), seed the hits, rerun. While there, consider writing HPO's exact synonym
+  into Bone Infarction's `meaning` ("or: avascular necrosis, osteonecrosis"): the Opus checker kept avascular necrosis
+  as bone infarction on two quotes but turned down 42159762 for naming osteonecrosis. Then the CNS, ocular, dysmorphic
+  and fetal signs are what is left. `docs/g3-joins.md`, "G3.15p-gaucher-next-e".
 - **G3.23 Propose step placements for unmodelled HPO symptoms by ontology, not by hand** (step out, code, small;
   from coordinator 2026-12-18). Rett (G3.15ah) and Alzheimer's (G3.21a-d) each placed checklist symptoms on steps by
   hand. Write a proposer: for each checklist HPO term not in a disease model, walk its HPO ancestors and its HPO/UBERON
