@@ -50,16 +50,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.23-a Symptom proposer: learn from accepted placements, then try it on one more disease** (small, code; from
-  G3.23). `symptom_proposer.py` puts a hand step first for 18 of 33 hand-placed Rett and Alzheimer's terms (55
-  percent), but on Alzheimer's no better than always picking the busiest step, because its skeleton links only 3
-  distinct symptoms. Count each disease's accepted placements (import and other hand terms, leaving the term itself
-  out) as symptoms of their steps, rerun the agreement, and use it on another disease only as a top-3 shortlist an
-  agent reads, never to place a term unread. `changelog.d/2026-12-18-G3.23.md`.
-  Claimed: Opus 5.5, branch t3/g3-23a-step-proposer-loo, 2026-12-18.
-
 ## Ready
 
+- **G3.23-b Gaucher disease: steps for the perinatal-lethal and type 3c symptoms** (small, design; from G3.23-a). Of
+  a random 12 of Gaucher's 89 symptoms with no placement, 7 have no fitting skeleton step: premature birth, fetal growth
+  restriction, pulmonary hypoplasia (perinatal-lethal form, hydrops) and mitral regurgitation, vascular calcification
+  (type 3c, D409H). Step out first: does DisMech or Monarch carry a hydrops or a valve-calcification mechanism? If not,
+  decide whether two hand steps are worth the terms they would reach. `changelog.d/2026-12-18-G3.23-a.md`.
+- **G3.23-c Gaucher disease: search the proposer's neuronal shortlist** (small; from G3.23-a). Trismus, spastic
+  paraparesis and depression have a fitting step in the proposer's top 3 (Neuronal Dysfunction and Loss, or the
+  alpha-synuclein step); place them by hand and search, as G3.15p-gaucher-next-b did. Read the rest of
+  `data/diseases/joins/symptom_proposals.tsv` (gaucher_disease, no hand step) for more neurological terms first.
 - **G3.15ah-c Rett syndrome: autonomic signs (note, not a task yet)** (from G3.15ah-a). Abnormal T-wave, prolonged QTc,
   coldness and now gastroesophageal reflux ("secondary to reduced GI motility ... as well as autonomic dysfunction",
   37971297) all need an autonomic dysfunction step the skeleton lacks. Not added, by instruction: decide whether one
