@@ -6475,6 +6475,65 @@ lead's D5 read. Model calls about $1.30.
 - **Cautions.** No person has checked the marks. Both autism quotes and both soma quotes come from models that are
   not Rett (toxicants, Bdnf mutants), allowed by "in this disease or in general". PubMed abstracts only.
 
+## G3.15ae: Rett syndrome, the 3 short symptoms rerun with full text
+
+**Rett syndrome's lowest share 21.7 to 23.9 percent (symptoms 10 to 11 of 46).** Bruxism joins; secondary
+microcephaly and global developmental delay stay short, and so does step 7 (reduced neuronal soma size), which waits on
+microcephaly. Gene, treatment and steps (9 of 10) do not move. 22 chains (20 before).
+
+**Route (2026-12-18).** Europe PMC's search answered again, so the 3 links were rerun with `--refetch-pubmed` (its
+interleaved relevance and most-cited order in place of G3.15ac's PubMed relevance order), full texts from NCBI PMC
+`efetch` (the default since G3.24-c; Europe PMC's `fullTextXML` still failed), 48 papers each beyond the seeds,
+`--keep-earlier --search-anyway`. Opus queries and extraction, Haiku checker, then `check --checker-model opus` over
+every quote of the links file into `opus/` (all 163; the earlier ones re-checked, about $5.0), then the lead's D5 read.
+Search $3.64.
+
+| link | papers read | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| electrophysiology -> bruxism | 53 | 7 | 2 | 2 | 2 (41884172, 42855873) |
+| soma size -> secondary microcephaly | 50 | 2 | 0 | 0 | 0 |
+| spine density -> global developmental delay | 48 | 0 | | | 0 |
+
+- **Bruxism, kept:** "Pathological conditions such as chronic stress and sodium channel dysfunction induce MTN
+  hyperexcitability or irregular firing, contributing to bruxism ..." (41884172, a 2026 review of the mesencephalic
+  trigeminal neuron; general, which the meaning allows) and "frontal lobe lesions, such as those occurring in
+  frontotemporal dementia or Rett syndrome, can lead to reduced cortical inhibition, affecting the trigeminal motor
+  nucleus ... and potentially resulting in bruxism" (42855873, the discussion of a case report; hedged, kept under
+  today's practice, option b of the hedge question). Turned down by Opus: 20711185 ("related to" striatal dysfunction),
+  39410996 twice (excitability found in sleep bruxism patients, an association), and the one refuting quote 43137640
+  (no corticomotor excitability difference in sleep bruxism; a cross-sectional group comparison, not Rett).
+- **Microcephaly, not reached.** The nearest quote is 22119903: "The decreased brain size and weight in Mecp2-null mice
+  are purported to occur, at least in part, through a reduction in neuronal soma size". Opus turned it down under D5:
+  a small brain is a related sign, not microcephaly (head size) or slowed head growth. A Europe PMC abstract search
+  for microcephaly with dendrite, neuropil or soma in Rett or MECP2 papers finds only lists of features (38057990), so a
+  second route off the spine-density step (reduced dendritic arborization -> microcephaly) was not added. 25792865
+  (Git1) stays out, as in G3.15ac.
+- **Global developmental delay, not reached:** 48 papers in Europe PMC order with full text gave no quote at all. With
+  Rett's near-normal early development, the symptom may fit the disease poorly (Blocked on Dan).
+- **Autistic behaviour, a re-check held:** the whole-file Opus recheck now passes 32332993 ("reduced formation and
+  maturation of synapses are one of core synaptic mechanisms underlying autism-like synaptic dysfunction and social
+  behavioral abnormalities"), which G3.15ac's checkers turned down. The lead kept the turn-down (`rejected.tsv`, D5:
+  the behaviour named is social behavioural abnormality; "autism-like" qualifies the synaptic dysfunction). Autistic
+  behaviour keeps its 2 papers.
+- **G3.15ad (trofinetide) not folded in.** The one primary NNZ-2566 paper with a spine result, 25613838 (Fmr1 knockout
+  mice), "normalizes aberrant dendritic spine density"; in fragile X spines are in excess, so that is the opposite
+  direction to the step. Europe PMC finds no primary Mecp2 paper naming NNZ-2566 or trofinetide with a spine,
+  dendrite or synapse result; the Mecp2 data seem to be the sponsor's, cited by reviews (29740174, 30820643,
+  27746717, 39525048). A second review would add a paper but not a primary source.
+- **Cautions.** No person has checked the marks. Both bruxism quotes are general or hedged; `paper_versions.py`: no
+  preprint or twin among the new PMIDs.
+
+Rerun (cached), `S=rett_syndrome`:
+
+    IDS=reducedNeuronalSomaSize__secondaryMicrocephaly,alteredNeuronalCalciumSignalingAndElectrophysiology__bruxism,reducedSynapseAndDendriticSpineDensity__globalDevelopmentalDelay
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/${S}_links.json --ids $IDS \
+        --out data/evidence/$S/links --searcher-model opus --checker-model haiku --rejected data/evidence/$S/rejected.tsv \
+        --recheck data/evidence/$S/opus --keep-earlier --search-anyway --refetch-pubmed --max-papers 48 --link-workers 3
+    cp data/evidence/$S/links/marks.tsv data/evidence/$S/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/${S}_links.json \
+        --quotes data/evidence/$S/all-quotes.tsv --out data/evidence/$S/opus --checker-model opus --workers 4
+    # then G3.15b's review and skeleton_chains.py commands
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
