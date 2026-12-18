@@ -117,7 +117,10 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
                                                          "23659895", "36253345", "31284522", "36430969", "25595448", "33840455"],
     },
     # G3.15p-gaucher-next-c: the top Europe PMC hits of a proximity query (not read by a person)
-    "gaucher_disease": {"boneInfarction__bonePain": ["42304509", "36327675", "37240780", "41546876"]},
+    "gaucher_disease": {"boneInfarction__bonePain": ["42304509", "36327675", "37240780", "41546876",
+                                                     # PMC full-text sentence search, any disease (read), G3.15p-gaucher-next-e
+                                                     "34527914", "38929247", "40590912", "40951170", "34805213",
+                                                     "37223189"]},
 }
 
 
