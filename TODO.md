@@ -51,6 +51,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G1.9i-a products and quotients in Formula (Opus, coordinator 2026-12-18 02:5x UTC)
+- C16-c Measure the other Attack and Attack2 modules theorem by theorem (Opus 5.5, branch t3/88d21aa6, 2026-12-18)
 
 ## Ready
 
