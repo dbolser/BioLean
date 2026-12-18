@@ -67,7 +67,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is healthy a full-text rerun may still move MS's three one-short genes (CBLB, GATA3, TNFSF14) and T1D's three
   no-quote genes (CTSH, IL10, PTPN2); the PubMed abstract floor is the ceiling for them now. Commands in
   `docs/g3-joins.md`, "G3.17g-a-next".
-  **MS done (treatments PR 298, steps + symptoms G3.17g-a-next-2-ms-steps, PR N): lowest 0.0 -> 6.7 percent, now set
+  **MS done (treatments PR 298, steps + symptoms G3.17g-a-next-2-ms-steps, PR 304): lowest 0.0 -> 6.7 percent, now set
   by genes (1 of 15).** Treatments 13 of 27, symptoms 3 of 22, steps 1 of 13. The 37 DisMech step links are signed and
   searched (`multiple_sclerosis_links.json`); only demyelination (#1) is lit. **MS next levers (do not move the share,
   genes do):** (a) an axonal-damage -> symptom link so the sound mtDNA chain lights steps #2, #12, #13; (b) the four
