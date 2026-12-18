@@ -10145,7 +10145,7 @@ were read on the seeds only with Opus as checker. Cost $2.95 + $0.62 + $0.84 = $
 
 | link | papers read | for (Opus-sound papers) | against (Opus-sound papers) | at the bar? |
 |---|---|---|---|---|
-| Neurofibrillary Tangle Formation -> substantia nigra neuron loss | 30 + 6 seeds | 3: 17031655, 31689387, 38006313 | 2: 40042515, 8766873 | yes, contested |
+| Neurofibrillary Tangle Formation -> substantia nigra neuron loss | 30 + 6 seeds | 2: 17031655, 31689387 (38006313 turned down, a hypothesis sentence) | 2: 40042515, 8766873 | yes, contested |
 | substantia nigra neuron loss -> extrapyramidal signs | 29 | 2: 17031655, 15851730 | 1: 9066358 | yes, contested |
 | substantia nigra neuron loss -> parkinsonism | 34 | 3: 39367741, 43080189, 42980247 | 0 | yes |
 | Neurofibrillary Tangle Formation -> extrapyramidal signs (kept) | 26 | 1: 15851730 | 1: 17031655 | no, contested |
@@ -10156,8 +10156,8 @@ were read on the seeds only with Opus as checker. Cost $2.95 + $0.62 + $0.84 = $
 - **Tangles -> nigral neuron loss is the weak link, and it is contested.** The quotes for: 17031655 (160 Alzheimer's
   autopsies: "neuronal loss in SN, partly related to tau lesions, is a major pathological substrate of EPS in AD");
   31689387 (a tau-model paper's introduction: in tauopathies "a gradual deterioration of these cells causally related to
-  tau abnormalities"); 38006313 ("phosphorylated tau accumulation ... may initiate nigral dopaminergic
-  neurodegeneration", stated as the study's hypothesis, which its results then support). The quotes against are both
+  tau abnormalities"). 38006313 ("phosphorylated tau accumulation ... may initiate nigral dopaminergic neurodegeneration")
+  was turned down as a hypothesis sentence (CodeRabbit, PR 334), leaving the two above. The quotes against are both
   Alzheimer's autopsy series: 40042515 (635 cases without Lewy bodies: "Tau burden did not explain the nigral neuronal
   loss"; it ties the loss to TDP-43 instead) and 8766873 (nigral neuron loss without nigral Lewy bodies, "regardless of
   whether or not they also had nigral neurofibrillary tangles", was no greater than in controls). So the Alzheimer's
@@ -10175,9 +10175,15 @@ were read on the seeds only with Opus as checker. Cost $2.95 + $0.62 + $0.84 = $
   to" global parkinsonism in 744 elders), were both turned down as association only.
 - **Cautions.** No person has checked the marks. Opus was looser than Haiku on 4 of the counted quotes (15851730 twice,
   39367741, 42980247). Two of the three supports for tangles -> nigral loss are not about Alzheimer's.
-- **Not done.** The chain builder can root a run at a hand node when the link into it is below the bar (it did, before
-  the 6 extra seeds: `..._bar_from_p_substantiaNigraDopaminergicNeuronLoss` counted both signs with nothing at the bar
-  tying the node to the disease). Nothing is rooted that way now; TODO G3.21a-d-f-b.
+- **Chain builder fix (G3.21a-d-f-b, folded in after CodeRabbit flagged it).** `skeleton_chains.chains` could root an
+  at-the-bar run at a hand node when the link into it was below the bar (`..._bar_from_p_substantiaNigraDopaminergicNeuronLoss`),
+  counting both signs with nothing at the bar tying the node to the disease. The bar pass now skips a root that is an
+  intermediate phenotype (a `p_` entity with an incoming stated link), so the signs count only when the whole chain,
+  the step -> node link included, holds. Test: `test_a_hand_intermediate_below_the_bar_is_never_a_bar_root`.
+- **38006313 turned down (CodeRabbit, PR 334).** Its quote is the study's own hypothesis ("We hypothesized that ...
+  may initiate nigral dopaminergic neurodegeneration"), not a supporting result, so it no longer carries observational
+  weight. Tangles -> nigral loss keeps the bar on 17031655 (Alzheimer's) and 31689387 (a tauopathy review); the
+  Alzheimer's autopsy evidence still leans against (40042515, 8766873).
 
 Rerun (cached):
 

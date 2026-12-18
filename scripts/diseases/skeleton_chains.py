@@ -117,6 +117,13 @@ def chains(links: list[dict], stated: set[str], papers: dict[str, int] | None = 
             # G3.21a-c: the longest runs at the bar, where they reach a step no written run at the bar reaches.
             names = {n for n, _ in out}
             for root, steps, before, _ in sorted(paths(a, frozenset({a}), into_bar), key=lambda p: -len(p[1])):
+                # G3.21a-d-f-a: a run at the bar must still root at a cause on the skeleton backbone. An intermediate
+                # phenotype (a hand node, G3.21a-d-f-a, or a skeleton symptom used as an agent, G3.10e) is a `p_` entity
+                # with an incoming stated link; when that link is below the bar it is absent from `into_bar`, so the
+                # node would otherwise become a root here and count its symptoms with nothing at the bar tying it to the
+                # disease. Skip it: the fully stated runs (over `into`) still cover the symptom when every link holds.
+                if root.startswith("p_") and into.get(root):
+                    continue
                 new = [s for s in (root, *steps) if s not in (reached or set())]
                 if reached is not None and not new:
                     continue

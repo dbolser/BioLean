@@ -128,11 +128,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.15ad-d Should a chain ending at a step-symptom count for the steps share?** (decide, tiny; from G3.15ad-b). PR 261
   keeps such a step a step: branches that end there do not light the steps on them. Today no chain ends at one of the 4
   (CF's 3 sit mid-chain; Fabry's is step 1), so it moves nothing now.
-- **G3.21a-d-f-b Chains: never root a run at a hand node** (tiny; from G3.21a-d-f-a). `skeleton_chains.py`'s
-  at-the-bar pass roots a run wherever no at-bar link leads in, so a `symptom_placement.HAND_NODE` whose own link in is
-  below the bar would count the symptoms placed on it with nothing at the bar tying it to the disease (it did, before
-  6 more seeds lifted tangles -> nigral loss). Nothing is rooted that way now; restrict `bar_from` roots to skeleton
-  nodes and add a test. `docs/g3-joins.md`, "G3.21a-d-f-a".
 - **G3.21a-d-f-c Alzheimer's: tangles -> nigral neuron loss rests on 2 general tauopathy papers** (small, maybe a
   decision; from G3.21a-d-f-a). 3 for (17031655 Alzheimer's; 31689387, 38006313 general) / 2 against (40042515,
   8766873, both Alzheimer's autopsy series; 40042515 ties the loss to TDP-43). If only Alzheimer's evidence should
