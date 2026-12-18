@@ -48,6 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G1.13q 3.8.2.3-1 F7 for Haiku (Sonnet, coordinator 2026-12-18 00:00 UTC)
 - C16-a decide_each for other heavy proofs (Opus, coordinator 2026-12-17 23:15 UTC)
 - G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
 - G3.17e-a colorectal gene full-text rerun (Opus, coordinator 2026-12-17 23:00 UTC)
