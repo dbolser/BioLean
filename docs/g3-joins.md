@@ -9271,6 +9271,99 @@ Rerun (cached):
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
 
+## G3.15p-gaucher-next-a: Gaucher disease, a random 10 of the 110 unplaced symptoms
+
+**Gaucher disease symptoms 12 to 17 of 147 (8.2 to 11.6 percent), still its lowest share.** Gingival bleeding,
+decreased total leukocyte count and raised circulating angiotensin-converting enzyme join by hand placements and a
+search; decreased beta-glucocerebrosidase level and raised circulating glucosylsphingosine join by mapping rows to
+skeleton steps. Gene 1 of 1, treatments 4 of 5 and steps 16 of 21 as before.
+
+**Step out (TODO rule 4).** HPO's is_a and anatomy placements were already imported (`symptom_placement.py`, G3.15c);
+they place none of the 110. MONDO carries no symptom mechanism. DisMech gives the skeleton, and two of the 110 are
+skeleton steps themselves: decreased beta-glucocerebrosidase level (HP:0003656) is step 2, Glucocerebrosidase
+Deficiency, and raised circulating glucosylsphingosine (HP:6001185) is step 9, Glucosylsphingosine Accumulation,
+measured in plasma. Both steps are reached by sound links, so a mapping row joins each, as Fabry's HP:0034864
+(`data/diseases/mappings/gaucher_disease.tsv`, `g3.step_symptom_reached`). The second is a judgement: the step does not
+say where the lipid accumulates.
+
+**Sample.** 10 of the 110 drawn at random (Python `random.seed(20261218)`). For each, a person wrote 1 to 5 Europe PMC
+proximity queries restricted to Gaucher (`"leukopenia hypersplenism"~8` and the like, the G3.21a-d-g method), read the
+abstract and PMC full text (NCBI efetch) of up to 40 hits, and kept sentences that name the symptom, a Gaucher
+mechanism (a step or a joined symptom) and a causal word.
+
+| symptom (HPO) | hits | papers with a kept sentence | reachable? |
+|---|---|---|---|
+| decreased total leukocyte count (HP:0001882) | 44 | 12 | yes: marrow infiltration, hypersplenism, cytokines |
+| open mouth (HP:0000194) | 25 | 0 | no (a perinatal-lethal dysmorphic sign) |
+| raised circulating ACE (HP:6000213) | 16 | 5 | yes: Gaucher cells make the enzyme |
+| abnormal pattern of respiration (HP:0002793) | 28 | 3 | no (sentences are on other storage diseases) |
+| gait disturbance (HP:0001288) | 71 | 2 | no (other diseases) |
+| encephalopathy (HP:0001298) | 45 | 5 | no (other diseases) |
+| gingival bleeding (HP:0000225) | 55 | 2 | yes: off thrombocytopenia, a joined symptom |
+| double aortic arch (HP:0011590) | 13 | 0 | no |
+| dystonia (HP:0001332) | 59 | 4 | no (disease-level only: "lysosomal storage disorders ... cause ... dystonia") |
+| pulmonary hypoplasia (HP:0002089) | 43 | 2 | no (other causes of hydrops) |
+
+3 of 10 looked reachable, above the task's bar of 2, so they were placed and searched.
+
+**Placements** (`symptom_placement.HAND`, seeds in `HAND_SEEDS`): leukopenia under Bone Marrow Infiltration, Splenic
+Sequestration and Macrophage Inflammatory Mediator Release; raised ACE under Gaucher Cell Formation; gingival bleeding
+under Thrombocytopenia (a symptom-to-symptom link, chained by `viaPhenotype`, as G3.10e).
+
+**Search.** Opus queries and extraction, Haiku checker, 12 papers a link, `--keep-earlier`, PMC full text from NCBI
+(`--full-text pmc`; Europe PMC full text returned 503); then an Opus recheck of every quote (`check` without `--ids`,
+so no earlier verdict dropped; none changed); a lead read; `review`; `skeleton_chains.py` (39 derivations). Cost $1.10
+search, $0.98 recheck.
+
+| link | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Thrombocytopenia -> gingival bleeding | 3 | 2 | 2 | 2: 41226098, 27182231 |
+| Bone Marrow Infiltration -> leukopenia | 3 | 1 | 3 | 2: 42291732, 28218669 (32293205 turned down) |
+| Splenic Sequestration -> leukopenia | 3 | 1 | 3 | 3: 28218669, 32293205, 42558364 |
+| Macrophage Inflammatory Mediator Release -> leukopenia | 2 | 1 | 1 | 1: 26345314 |
+| Gaucher Cell Formation -> raised circulating ACE | 4 | 0 | 3 | 2: 6251722, 29478818 |
+
+- **Gingival bleeding.** 41226098 (a review's Gaucher paragraph: "Nosebleeds, gingival bleeding ... are a consequence
+  of thrombocytopenia") and 27182231 (Gaucher in Iraqi children: "gum bleeding due to decreased platelets").
+- **Leukopenia.** 42291732: "The infiltration of Gaucher cells in the bone marrow ... leading to impaired
+  hematopoiesis and clinically manifesting as anemia, thrombocytopenia, and leukopenia". 26345314: Gaucher cells
+  "enhance production of inflammatory cytokines, which cause ... leukopenia". The splenic links rest on general
+  sentences (sarcoidosis 32293205, Wiskott-Aldrich 42558364) and 28218669's "these cytopenias are attributed to
+  splenic sequestration and bone marrow infiltration", which Haiku turned down and Opus kept.
+- **Raised ACE.** 29478818: "the dramatically increased levels of ACE originate from activated splenic and/or hepatic
+  macrophages (Gaucher cells)"; 6251722 (1980) is hedged ("may be responsible"). Haiku turned all down; Opus kept 3.
+  188566 names the genetic defect, not Gaucher cells, as the cause (Opus unsound).
+- **Turned down by hand (1):** 32293205 on Bone Marrow Infiltration -> leukopenia: granulomatous marrow infiltration in
+  sarcoidosis, not infiltration by Gaucher cells (`symptoms-rejected.tsv`).
+- **Cautions.** No person has checked the marks. Haiku alone would have joined gingival bleeding and leukopenia but
+  not ACE (rule 5: Haiku is not enough here). Earlier tasks searched placed CNS and visceral signs and found papers
+  that list them; the blood counts, bleeding signs and biomarkers sampled here have stated mechanisms.
+
+**Ceiling.** 3 of a random 10 joined, so roughly 30 of the 110 may be reachable. The likeliest, by the same shapes:
+bleeding signs off thrombocytopenia (epistaxis, petechiae, purpura, bruising susceptibility), pancytopenia off marrow
+infiltration and sequestration, biomarkers made by Gaucher cells (CCL18, ferritin), and bone signs off the bone steps
+(osteoporosis, osteolysis, recurrent fractures). The dysmorphic, fetal and many CNS signs look out of reach.
+
+Rerun (cached):
+
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json
+    NEW=thrombocytopenia__gingivalBleeding,boneMarrowInfiltration__decreasedTotalLeukocyteCount,\
+    splenicSequestration__decreasedTotalLeukocyteCount,macrophageInflammatoryMediatorRelease__decreasedTotalLeukocyteCount,\
+    gaucherCellFormation__elevatedCirculatingAngiotensinConvertingEnzymeConcentration
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $NEW --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 12 --link-workers 3 --workers 2 \
+        --full-text pmc --keep-earlier
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # no --ids
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
+        BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
+        $L BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+
 ## G3.21a-n: colorectal, the 4 one-support genes chased; SMAD7 joins, gene floor 12.7 -> 14.5 percent
 
 **Genes 7 -> 8 of 55 (12.7 -> 14.5 percent): SMAD7 joined; the colorectal measure rises 12.7 -> 14.5, genes still the
