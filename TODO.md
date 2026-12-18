@@ -52,6 +52,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **G3.23 Propose step placements for unmodelled HPO symptoms by ontology, not by hand** (step out, code, small;
+  from coordinator 2026-12-18). Rett (G3.15ah) and Alzheimer's (G3.21a-d) each placed checklist symptoms on steps by
+  hand. Write a proposer: for each checklist HPO term not in a disease model, walk its HPO ancestors and its HPO/UBERON
+  anatomy (Monarch `has_phenotype_affecting`, or the HPO logical definitions) and rank the disease's steps whose
+  existing symptom terms share the nearest ancestor or anatomy. Output a TSV for an agent to accept or reject. Test on
+  Rett and Alzheimer's against the hand placements; report the agreement share before use elsewhere.
 - **G3.15k-c Evidence search: rerun links whose names cached full texts spell with Unicode dashes or Greek** (medium,
   model cost; from G3.15k-b). The paragraph picker now reads "alpha‐mannosidase" (U+2010) and "α" as "alpha-mannosidase"
   and "alpha", so cached runs may have skipped paragraphs naming a link's ends. 486 links in 52 link files are candidates
