@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G3.15q-next-b (Opus 5.5, branch t3/g3-15q-fabry-valvular-storage, 2026-12-18): Fabry DisMech-link seeds first, then decide on a valvular storage step.
+
 ## Ready
 
 - **G3.13n-c Parkinson's: treatments are next, symptoms close behind** (small; from G3.13n-b). Symptoms 36 of 58
