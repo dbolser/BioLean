@@ -546,7 +546,7 @@ class CachedModel:
 # The markup Europe PMC puts in titles and abstracts; anything else with < and > is text ("P < 0.001").
 _TAG = re.compile(r"</?(?:h[1-6]|i|b|u|em|strong|sup|sub|p|br|span|sc|inline-formula|mml:[a-z]+)(?:\s[^<>]*)?/?>", re.I)
 _TRANS = str.maketrans({
-    "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "−": "-",
+    "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "―": "-", "−": "-",
     "‘": "'", "’": "'", "‚": "'", "′": "'", "“": '"', "”": '"', "„": '"',
     " ": " ", " ": " ", " ": " ", "​": "",
 })  # fmt: skip
@@ -582,8 +582,15 @@ _STOP = frozenset(
     "which while dysfunction disease patients".split())  # fmt: skip
 
 
+# Greek letters spelled out, so "α-mannosidase" and "alpha-mannosidase" are one word when ranking paragraphs.
+_GREEK = str.maketrans({c: unicodedata.name(c).split()[-1].lower() for c in map(chr, range(0x3B1, 0x3CA))})
+
+
 def words(text: str) -> set[str]:
-    return {w for w in re.findall(r"[a-z0-9][a-z0-9-]+", text.lower()) if w not in _STOP}
+    """The content words of a text, in `norm`'s form (one kind of dash, so "alpha‐mannosidase" with U+2010 stays one
+    word) with Greek letters spelled out. Link names and paragraphs both go through here (G3.15k-b)."""
+    t = norm(text).lower().translate(_GREEK)
+    return {w for w in re.findall(r"[a-z0-9][a-z0-9-]+", t) if w not in _STOP}
 
 
 def full_text_paragraphs(xml: str) -> list[str]:
