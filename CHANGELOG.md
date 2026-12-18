@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-18 (G2.9h batch 1: case-report symptoms for inborn errors with no database disease)
+
+- **Inborn-errors share 466 to 476 of 559 (83.4 to 85.2 percent).** For an IUIS row that has a step but no disease in
+  any database, the disease is now the IUIS row's own (a local `BIOLEAN:iei.` id from its name and inheritance). It is
+  stated only once a case report of the disease says that patients have an immune symptom, and Haiku and then Opus
+  both pass the quote. 10 of 13 rows gained: APOL1 (unusual protozoan infection, T. evansi; 17192540), IL23R
+  (mycobacterial disease), PAX5 (low immunoglobulins), PMVK (systemic autoinflammation), POLR3A and POLR3C (severe VZV
+  infection), PSMD12 (uveitis), RHBDF2 (recurrent respiratory infections), SH2B3 (autoimmunity) and UNC93B1 AD (SLE).
+  OAS1, OAS2 and RNASEL deficiency gained nothing: their feature, MIS-C, has no HPO term, and the checkers rejected
+  systemic autoinflammation as a stand-in. UniProt's disease notes for these genes cite other diseases, so the case
+  reports came from Europe PMC title searches.
+
 ## 2026-12-17 (G1.9i: an equation between quantities, `Claim.equation`)
 
 - **The core can now state Q = A - B whole.** New claim form `Claim.equation q f`: quantity `q` equals a `Formula`
