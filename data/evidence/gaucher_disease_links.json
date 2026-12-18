@@ -1,5 +1,5 @@
 {
- "_about": "The 51 DisMech links of Gaucher disease (BioLean/Lib/Diseases/GaucherDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "_about": "The 51 DisMech links of Gaucher disease (BioLean/Lib/Diseases/GaucherDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 1 hand links (`hand`), which DisMech lacks.",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -782,7 +782,11 @@
    "meaning": "In Gaucher disease, bone infarction leads to bone pain. The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "2013590",
-    "20301446"
+    "20301446",
+    "42304509",
+    "36327675",
+    "37240780",
+    "41546876"
    ],
    "lean": {
     "name": "st_boneInfarction_bonePain",
@@ -820,6 +824,26 @@
     "name": "st_stromalInflammatorySecretome_boneRemodelingImbalance",
     "text": "stromal inflammatory secretome raises bone remodeling imbalance",
     "claim": ".effect s_stromalInflammatorySecretome .pos (.phenotype s_boneRemodelingImbalance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "anemia__fatigue",
+   "hand": true,
+   "agent": "Anemia",
+   "effect": "raises",
+   "target": "Fatigue",
+   "meaning": "In Gaucher disease, anemia (a low haemoglobin or red cell count, from marrow infiltration and hypersplenism) leads to fatigue (or: tiredness). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [
+    "42881933",
+    "41049218",
+    "39882275",
+    "40995189"
+   ],
+   "lean": {
+    "name": "st_anemia_fatigue",
+    "text": "anemia raises fatigue",
+    "claim": ".effect p_anemia .pos (.phenotype p_fatigue)"
    },
    "need": 1
   }
