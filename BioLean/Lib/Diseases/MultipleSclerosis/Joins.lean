@@ -15,5 +15,30 @@ def join_gene_IL12A_demyelination : Derivation (.effect g_il12a .pos (.phenotype
 -- gene_IL2RA_demyelination: no statement, no join.
 def join_gene_IL7R_demyelination : Derivation (.effect g_il7r .pos (.phenotype s_demyelination)) := lit gene_IL7R_demyelination
 def join_gene_TNFSF14_demyelination : Derivation (.effect g_tnfsf14 .pos (.phenotype s_demyelination)) := lit gene_TNFSF14_demyelination
+-- drug_alemtuzumab_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_cladribine_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_corticotropin_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_daclizumab_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_dexamethasone_demyelination: no statement, no join.
+-- drug_dimethylFumarate_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_diroximelFumarate_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_fingolimod_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_glatiramerAcetate_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_interferonBeta1a_demyelination: no statement, no join.
+-- drug_interferonBeta1b_demyelination: no statement, no join.
+-- drug_methylprednisolone_demyelination: no statement, no join.
+-- drug_methylprednisoloneHemisuccinate_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_mitoxantrone_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_monomethylFumarate_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_natalizumab_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_ocrelizumab_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_ofatumumab_demyelination: no statement, no join.
+-- drug_ozanimod_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_peginterferonBeta1a_demyelination: no statement, no join.
+-- drug_ponesimod_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_prednisolone_demyelination: no statement, no join.
+-- drug_prednisone_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_siponimod_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_teriflunomide_demyelination: a treatment stated directly on its target; the statement is the join.
 
 end BioLean.Diseases.MultipleSclerosis

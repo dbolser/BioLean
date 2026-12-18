@@ -1005,15 +1005,16 @@ def tooSmall : List String := ["mcid>clarity", "mcid>trailblazer", "mcid>emerge"
 
 /-- The verdicts that differ between two kind tables, over the three claims, 2020 to 2026 (no
 doubtful attack has a paper before 2021), under the three settings with S2 on: setting, claim, year,
-verdict with the first table, verdict with the second. 63 verdicts are compared. -/
+verdict with the first table, verdict with the second. 63 verdicts are compared, as one `filterMap`
+over the grid so that `decide_each` checks each pair on its own (C16-d). -/
 def kindDiffs (w : World) (k0 k1 : Kinds) :
     List (String × String × Nat × Derivation.Verdict × Derivation.Verdict) :=
-  [("S2", Rules.s2), ("S1+S2+S3", Rules.allBelief), ("all", Rules.all)].flatMap fun c =>
+  ([("S2", Rules.s2), ("S1+S2+S3", Rules.allBelief), ("all", Rules.all)].flatMap fun c =>
     [cascade, lowering, star56].flatMap fun s =>
-      [2020, 2021, 2022, 2023, 2024, 2025, 2026].filterMap fun y =>
-        let a := c.2.verdictAt w k0 y s
-        let b := c.2.verdictAt w k1 y s
-        if a = b then none else some (c.1, s.id, y, a, b)
+      [2020, 2021, 2022, 2023, 2024, 2025, 2026].map fun y => (c, s, y)).filterMap fun (c, s, y) =>
+    let a := c.2.verdictAt w k0 y s
+    let b := c.2.verdictAt w k1 y s
+    if a = b then none else some (c.1, s.id, y, a, b)
 
 /-- Doubtful kinds flipped: one paper at a time, then the three papers of `W` together, then the one
 of the pang world. The verdicts that change, of 63 each.
@@ -1044,7 +1045,7 @@ theorem review_kind_flips :
           ("all", "lowering", 2026, .contested, .unsupported)],
         [("all", "cascade", 2023, .unsupported, .contested), ("all", "cascade", 2024, .unsupported, .contested),
           ("all", "cascade", 2025, .unsupported, .contested), ("all", "cascade", 2026, .unsupported, .contested)]] := by
-  decide_each
+  decide_each [kindDiffs, List.flatMap_cons, List.flatMap_nil, List.cons_append, List.nil_append, List.append_nil]
 
 /-- The flipped kind tables pass the same checks as the main one. -/
 theorem review_kinds_clean :

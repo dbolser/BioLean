@@ -59,4 +59,181 @@ def gene_TNFSF14_demyelination : Statement where
     { pmid := 23720813, year := 2013, kind := .mechanistic, polarity := .supports, note := "However, myelin oligodendrocyte glycoprotein peptide-specific CD4(+) T cells from LIGHT-deficient mice showed reduced IFN-γ and IL-17 production and migration." }
   ]
 
+def drug_alemtuzumab_demyelination : Statement where
+  id := "drug_alemtuzumab_demyelination"
+  text := "alemtuzumab lowers demyelination"
+  claim := .effect alemtuzumab .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 41670732, year := 2026, kind := .review, polarity := .supports, note := "Alemtuzumab stabilized MWF in lesions and NAWM over 24 months [77]." }
+  ]
+
+def drug_cladribine_demyelination : Statement where
+  id := "drug_cladribine_demyelination"
+  text := "cladribine lowers demyelination"
+  claim := .effect cladribine .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 21323395, year := 2011, kind := .review, polarity := .supports, note := "The mean numbers of brain lesions on magnetic resonance imaging were also significantly reduced with cladribine compared with placebo in the CLARITY trial." },
+    { pmid := 42611333, year := 2026, kind := .review, polarity := .supports, note := "These insights have catalyzed the development of two therapeutic frameworks: continuous immunomodulation targeting pathogenic pathways (for example, S1P modulators that trap lymphocytes and anti-CD20 therapies that deplete B cells) versus immune reconstitution therapies (such as alemtuzumab, cladribine, and autologous haematopoietic stem cell transplantation (aHSCT)) that temporarily eliminate autoreactive clones." }
+  ]
+
+def drug_corticotropin_demyelination : Statement where
+  id := "drug_corticotropin_demyelination"
+  text := "corticotropin lowers demyelination"
+  claim := .effect corticotropin .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 35868840, year := 2022, kind := .mechanistic, polarity := .supports, note := "Ingested (oral) ACTH attenuated ongoing clinical EAE disease, decreased IL-6 production, and increased T regulatory cells in the lamina propria and decreased CD4 + and γδ IL-17 production in the CNS." },
+    { pmid := 38070316, year := 2024, kind := .mechanistic, polarity := .supports, note := "Ingested (oral) ACTH attenuated ongoing clinical EAE disease and decreased the frequencies of Th17 cells in the spleen and in the CNS, but not Th1." }
+  ]
+
+def drug_daclizumab_demyelination : Statement where
+  id := "drug_daclizumab_demyelination"
+  text := "daclizumab lowers demyelination"
+  claim := .effect daclizumab .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 40649768, year := 2025, kind := .review, polarity := .supports, note := "According to the authors, Daclizumab therapy, primarily in combination with interferon, achieved a reduction in ARR and contrast-enhancing lesions, as well as a reduction in, or stabilization of, Expanded Disability Status Scale (EDSS) scores in all patients." },
+    { pmid := 43000694, year := 2026, kind := .review, polarity := .supports, note := "Daclizumab is a humanized monoclonal antibody that blocks the interleukin-2 receptor α-chain (CD25) and reduces activation of auto reactive T cells." }
+  ]
+
+-- drug_dexamethasone_demyelination: no sound quote, no statement.
+
+def drug_dimethylFumarate_demyelination : Statement where
+  id := "drug_dimethylFumarate_demyelination"
+  text := "dimethyl fumarate lowers demyelination"
+  claim := .effect dimethylFumarate .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 20482831, year := 2010, kind := .inVitro, polarity := .supports, note := "In patients with relapsing-remitting MS, DMF reduced new inflammatory lesions in serial MRI-scans in a Phase II trial [7]." },
+    { pmid := 32132672, year := 2020, kind := .review, polarity := .supports, note := "DMF lowered the number of spinal inflammatory cells including neutrophils and reduced demyelination with none of the protective effects of DMF evident in hca2−/− mice, suggesting that HCA2 is required for the therapeutic benefits of DMF." },
+    { pmid := 32820063, year := 2020, kind := .mechanistic, polarity := .supports, note := "DMF blocked the onset of EAE and reduced neuropathology and demyelination (Fig. 4, A to C)." },
+    { pmid := 42327485, year := 2026, kind := .mechanistic, polarity := .supports, note := "In this study, DMF served as the standard agent and positive control group for the treatment of MS symptoms, reducing inflammation and demyelination." }
+  ]
+
+def drug_diroximelFumarate_demyelination : Statement where
+  id := "drug_diroximelFumarate_demyelination"
+  text := "diroximel fumarate lowers demyelination"
+  claim := .effect diroximelFumarate .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 41146249, year := 2025, kind := .inVitro, polarity := .supports, note := "Indeed, myelin damage induced by ferroptosis is diminished in presence of DRF or its active metabolite monomethyl fumarate." },
+    { pmid := 42607049, year := 2026, kind := .mechanistic, polarity := .supports, note := "In summary, oral administration of DRF in the MOG-induced EAE model resulted in immunomodulation characterized by reduced Th1 and likely Th17 responses, decreased CNS immune cell infiltration and demyelination, and preservation of axonal integrity, ultimately leading to improved clinical outcomes." }
+  ]
+
+def drug_fingolimod_demyelination : Statement where
+  id := "drug_fingolimod_demyelination"
+  text := "fingolimod lowers demyelination"
+  claim := .effect fingolimod .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 42268470, year := 2026, kind := .review, polarity := .supports, note := "Fingolimod was the most extensively studied compound (16/24 studies) and consistently prevented and reduced demyelination across EAE, LPC, and CPZ models based on histological evidence." },
+    { pmid := 42268470, year := 2026, kind := .review, polarity := .refutes, note := "FTY720 did not ameliorate myelin loss vs vehicle during demyelination (p = 0.38)." },
+    { pmid := 42824017, year := 2026, kind := .mechanistic, polarity := .supports, note := "Fingolimod treatment successfully rescued these structural deficits, alongside clinical motor deficits and T-cell infiltration." }
+  ]
+
+def drug_glatiramerAcetate_demyelination : Statement where
+  id := "drug_glatiramerAcetate_demyelination"
+  text := "glatiramer acetate lowers demyelination"
+  claim := .effect glatiramerAcetate .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 21476611, year := 2011, kind := .review, polarity := .supports, note := "The beneficial effect of glatiramer acetate is not limited to its effect on neurons but also involves a reduction of demyelination and an increase of myelin repair. In this regard, glatiramer acetate-treated mice reveal a substantial decrease of demyelination, which correlates with an improved clinical score." },
+    { pmid := 42383100, year := 2026, kind := .review, polarity := .supports, note := "Glatiramer acetate promotes Th2 and Treg responses that counteract pathogenic Th1/Th17 activity." }
+  ]
+
+-- drug_interferonBeta1a_demyelination: no sound quote, no statement.
+
+-- drug_interferonBeta1b_demyelination: no sound quote, no statement.
+
+-- drug_methylprednisolone_demyelination: no sound quote, no statement.
+
+def drug_methylprednisoloneHemisuccinate_demyelination : Statement where
+  id := "drug_methylprednisoloneHemisuccinate_demyelination"
+  text := "methylprednisolone hemisuccinate lowers demyelination"
+  claim := .effect methylprednisoloneHemisuccinate .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 11321194, year := 2001, kind := .observational, polarity := .supports, note := "IFNbeta-1b and IVMP reduce tissue damage and promote lesion recovery in RRMS patients. The additional benefit of IVMP compared to IFNbeta-1b may be related to its inhibitory effect on demyelination." },
+    { pmid := 18354017, year := 2008, kind := .mechanistic, polarity := .supports, note := "Consistent with these findings, the volume of demyelination, assessed by Luxol fast blue staining, was attenuated by MP and reversed by RU486." }
+  ]
+
+def drug_mitoxantrone_demyelination : Statement where
+  id := "drug_mitoxantrone_demyelination"
+  text := "mitoxantrone lowers demyelination"
+  claim := .effect mitoxantrone .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 9048709, year := 1997, kind := .observational, polarity := .supports, note := "In the mitoxantrone group there was a month by month decrease almost to zero in the number of new enhancing lesions, and in the total number of enhancing lesions, whereas both remained high in the steroid alone group." },
+    { pmid := 24834466, year := 2014, kind := .review, polarity := .supports, note := "Mitoxantrone is effective in reducing inflammatory activity by decreasing the number of relapses and MRI lesions and simultaneously decreasing the worsening of disability." },
+    { pmid := 31922582, year := 2020, kind := .observational, polarity := .supports, note := "We found an 86% decrease in the proportion of patients with gadolinium-enhancing lesions on MRI after MTX infusions." }
+  ]
+
+def drug_monomethylFumarate_demyelination : Statement where
+  id := "drug_monomethylFumarate_demyelination"
+  text := "monomethyl fumarate lowers demyelination"
+  claim := .effect monomethylFumarate .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 41146249, year := 2025, kind := .inVitro, polarity := .supports, note := "Indeed, myelin damage induced by ferroptosis is diminished in presence of DRF or its active metabolite monomethyl fumarate." }
+  ]
+
+def drug_natalizumab_demyelination : Statement where
+  id := "drug_natalizumab_demyelination"
+  text := "natalizumab lowers demyelination"
+  claim := .effect natalizumab .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 42383100, year := 2026, kind := .review, polarity := .supports, note := "Both natalizumab and fingolimod inhibit α4-integrin dependent lymphocyte trafficking into the CNS: natalizumab by blocking α4-integrin and fingolimod by modulating the sphingosine-1-phosphate receptor." },
+    { pmid := 42920560, year := 2026, kind := .observational, polarity := .supports, note := "Natalizumab is supposed to inhibit lymphocyte entry into the CNS mostly by binding to its α4 chain of α4β1 integrin, preventing it from adhering to endothelial vascular cell adhesion molecule 1 (VCAM-1) (22), but there is no data demonstrating the direct impact of natalizumab on further leukocyte adhesion mediated by endothelial ICAM-1." }
+  ]
+
+def drug_ocrelizumab_demyelination : Statement where
+  id := "drug_ocrelizumab_demyelination"
+  text := "ocrelizumab lowers demyelination"
+  claim := .effect ocrelizumab .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 42964802, year := 2026, kind := .observational, polarity := .refutes, note := "Over the subsequent two years, she experienced recurrent flares of TMS with new demyelinating lesions despite disease-modifying therapy (DMT) with ocrelizumab, resulting in progressive disability accrual." }
+  ]
+
+-- drug_ofatumumab_demyelination: no sound quote, no statement.
+
+def drug_ozanimod_demyelination : Statement where
+  id := "drug_ozanimod_demyelination"
+  text := "ozanimod lowers demyelination"
+  claim := .effect ozanimod .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 34535564, year := 2021, kind := .mechanistic, polarity := .supports, note := "Hence, in the experimental autoimmune encephalomyelitis model, ozanimod exposures sufficient to engage S1P 1 , but not S1P 5 , resulted in reduced circulating lymphocytes, disease scores, and body weight loss; reduced inflammation, demyelination, and apoptotic cell counts in the spinal cord; and reduced circulating levels of the neuronal degeneration marker, neurofilament light." },
+    { pmid := 37149155, year := 2023, kind := .review, polarity := .supports, note := "Ozanimod blocked cuprizone-induced demyelination (Selkirk et al., 2021)." },
+    { pmid := 38533505, year := 2024, kind := .mechanistic, polarity := .supports, note := "Ozanimod was effective in reducing the clinical severity of EAE and reducing the percentage of autoreactive CD4 + and CD8 + T cells along with significant inhibition of lymphocyte infiltration into the spinal cord, accompanied by reversed demyelination." },
+    { pmid := 42780639, year := 2026, kind := .review, polarity := .supports, note := "In EAE, exposure to ozanimod reduced inflammation, demyelination and neurodegeneration." }
+  ]
+
+-- drug_peginterferonBeta1a_demyelination: no sound quote, no statement.
+
+def drug_ponesimod_demyelination : Statement where
+  id := "drug_ponesimod_demyelination"
+  text := "ponesimod lowers demyelination"
+  claim := .effect ponesimod .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 42780639, year := 2026, kind := .review, polarity := .supports, note := "In cuprizone mice model, preventively, ponesimod was administered simultaneously with cuprizone, while therapeutically, it was given after cuprizone exposition. Results showed reduced demyelination and signs of remyelination with prolonged exposure (13)." }
+  ]
+
+-- drug_prednisolone_demyelination: no sound quote, no statement.
+
+def drug_prednisone_demyelination : Statement where
+  id := "drug_prednisone_demyelination"
+  text := "prednisone lowers demyelination"
+  claim := .effect prednisone .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 29038005, year := 2018, kind := .mechanistic, polarity := .supports, note := "CPZ-induced demyelination was observed to be alleviated in PDN-treated mice based on luxol fast blue (LFB) staining and myelin basic protein (MBP) expression analyses." }
+  ]
+
+def drug_siponimod_demyelination : Statement where
+  id := "drug_siponimod_demyelination"
+  text := "siponimod lowers demyelination"
+  claim := .effect siponimod .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 42268470, year := 2026, kind := .review, polarity := .supports, note := "Siponimod partially reduced demyelination (LFB/PAS, anti-MAG, p < 0.05)." },
+    { pmid := 42780639, year := 2026, kind := .review, polarity := .supports, note := "In demyelinating groups, siponimod-treated mice exhibited a significant 25% to 40% decrease in the loss of myelin proteins, mature oligodendrocytes, and axon damage." }
+  ]
+
+def drug_teriflunomide_demyelination : Statement where
+  id := "drug_teriflunomide_demyelination"
+  text := "teriflunomide lowers demyelination"
+  claim := .effect teriflunomide .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 19169851, year := 2009, kind := .mechanistic, polarity := .supports, note := "Teriflunomide at 10 mg/kg significantly reduced inflammation, demyelination, and axonal loss when dosed prophylactically or therapeutically." },
+    { pmid := 41972458, year := 2026, kind := .mechanistic, polarity := .supports, note := "Teriflunomide treatment did not affect developmental myelination but attenuated myelin degradation induced by LPC, as assessed by myelin basic protein and myelin oligodendrocyte glycoprotein immunoreactivity." }
+  ]
+
 end BioLean.Diseases.MultipleSclerosis
