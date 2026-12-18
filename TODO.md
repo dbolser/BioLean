@@ -49,10 +49,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G2.9h-b symptoms from case reports, the remaining genes (Opus, coordinator 2026-12-18 00:3x UTC)
-- C16-a decide_each for other heavy proofs (Opus, coordinator 2026-12-17 23:15 UTC)
 - G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
 
 ## Ready
+
+- **C16-b Split `A_kinds` and `B_leave_one_out` below one kernel check per conjunct** (code, small; from C16-a, PR
+  PRNUM). `Attack.Neurogenesis` now peaks 6.6 GiB on `A_kinds` (6.5 alone) and `B_leave_one_out` (6.2): each conjunct
+  is a `List.filter` over 33 papers or 20 attacks, which `decide_each` cannot split, so one conjunct is still one
+  kernel check. A `decide_each` step that turns `l.filter p = r` into one check per entry would cut it further.
+  The other Attack and Attack2 modules were not measured (`Attack2.Amyloid` ran at 6.5 GB on 2026-12-17).
+  **Next step:** measure each theorem alone with the C16-a script (CHANGELOG C16-a), then split the filters.
 
 - **G3.15ad-c Phenylketonuria: a mapping row for hyperphenylalaninemia** (tiny; from G3.15ad-b, PR 261). The checklist
   symptom HP:0004923 is the DisMech step "Hyperphenylalaninemia" by name; add the row to a new
@@ -79,12 +85,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   text of every paper with a PMCID, not only open access ones, so expect more fetches (some refused, then the
   abstract) and one cache miss per link whose papers gained full text. On the next `--keep-earlier` rerun, check that
   kept full-text quotes stay found.
-- **C16-a `decide_each` for the other heavy proofs** (code, small; from C16). C16 cut `Attack2.Neurogenesis` from 17.3
-  to 6.0 GiB by splitting one `decide +kernel` per list into one per entry (`decide_each`, in that module). If another
-  module still peaks high (`Attack.Neurogenesis` 10.0 GB, C15), measure each theorem alone as C16 did (every other proof
-  `sorry`), then move `decide_each` to a shared file and use it there. The split cost 5 minutes on Neurogenesis
-  (30 -> 35 min, repeated shared work); coarser entries on its light theorems might win some back.
-
 - **G3.22-a Rerun `paper_versions.py` after each gene search merges** (tiny; from G3.22, PR 230). It pins preprints to
   their articles from PubMed for every PMID in our evidence. Done for PRs 228, 229 and 236 (no new pair; 3,991 PMIDs
   after G3.17n, G3.22-a). Next run: after G3.17b-a or e-a merges (G3.17d-b added no sound PMID) (`uv run python scripts/evidence/paper_versions.py`,
@@ -1233,6 +1233,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-18 pull request PRNUM (C16-a, Opus 5.5): **`Attack.Neurogenesis` peak memory 9.5 GiB -> 6.6 GiB, every
+  theorem kept.** Each of its 51 theorems checked alone (no proofs: 3.3 GiB, 10 s): `A_kinds` 9.5, `A_leave_one_out`
+  8.4, `B_leave_one_out` 7.1, `B_human` 6.0, `B_bracket` 5.6, the rest under 4.4. `decide_each` moved to
+  `BioLean/Tactic/DecideEach.lean` and used on the first four (`B_bracket` split cost 15 s for no gain in the peak).
+  `lake.sh build`, `/usr/bin/time -v`: 9,971,856 kB and 417 s CPU before, 6,879,028 kB and 397 s after;
+  `Attack2.Neurogenesis` with the shared tactic 6,249,068 kB (6,248,744 at C16). Next: C16-b.
 - 2026-12-18 pull request 272 (G3.17e-a, Opus): **colorectal genes 7 -> 3 of 55 (12.7 -> 5.5 percent): full text
   lowered the floor.** Reran the 22 gene searches on Europe PMC full text (G3.24 `run --refetch-pubmed`: search up,
   full text from PMC when Europe PMC 500s), Haiku search + Opus recheck. Joined (3): FBXO11, FGFR3 (newly joined),
