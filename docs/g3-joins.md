@@ -9978,3 +9978,67 @@ Rerun (cached):
         --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.21a-d-i-c: Alzheimer's canonical genes re-anchored (APP, APOE, CLU, TREM2 join; genes 13 -> 17 of 51, floor back to symptoms)
+
+**Alzheimer's genes 13 -> 17 of 51 (25.5 -> 33.3 percent); genes now sit above symptoms (13/43, 30.2 percent), so the
+disease's lowest share flips back to symptoms at 30.2 percent** (`g3.py --disease alzheimers`: symptoms 30.2, genes 33.3,
+steps 58.1, treatments 100.0). Four of the five re-anchored genes join; `CR1` does not.
+
+**The five mis-placements, and why (rule 3 audit).** G3.17d's automatic step pick (`gene_links.py` rule 3) put five
+canonical AD genes on secondary steps where they found 0 sound quotes or refuted. Only steps #16 (Basal Forebrain
+Cholinergic Neuron Degeneration) and #22 are `.process` steps; every other step is `.phenotype`. So the cause splits:
+- `APP`, `APOE` -> step #16 (cholinergic transmission): rule 3's **first key prefers a `.process` step over a
+  `.phenotype` step**, and #16 was the only `.process` step they touched. (The doc's original diagnosis is exact here.)
+- `CLU` -> step #2 (tangles), `TREM2` -> step #8 (vascular Aβ, a dysfunction-flip step where it refuted), `CR1` -> step
+  #14 (T-cell response, on a GO term with 0 annotated proteins): these three were picked by rule 3's
+  **fewest-annotated-proteins specificity tiebreak**, not the process/phenotype rule. The G3.21a-d-i-b write-up framed
+  all five as the process-over-phenotype rule; that is only literally true for `APP`/`APOE`.
+
+**Not a special case.** The re-placement uses `gene_link_decisions.tsv` (one row per gene, each with a reason) — the
+same sanctioned override G3.17d used to move `PLCG2` from step 1 to step 5. Rule 3 is explicitly a proposal; decisions
+are its documented escape hatch, so re-anchoring does not break the rule's intent.
+
+**Search (`--full-text pmc`, Opus searcher/extractor/checker throughout, max 24 papers/link, ~$10.3 total over two
+passes).** Europe PMC `fullTextXML` 503'd again while NCBI PMC `efetch` answered, so PMC full text was used from the
+start (`G3.24-c`). Every quote got an Opus check; contested and refuting quotes stay in `marks.tsv`.
+
+| gene | step / sign | support papers | against | result |
+|---|---|---:|---:|---|
+| **APP** | #1 Amyloid Plaque Formation, *raises* | 10 | 0 | **joins (established)** |
+| **APOE** | #1 Amyloid Plaque Formation, *raises* | 6 | 1 | **joins (established)** |
+| **CLU** | #1 Amyloid Plaque Formation, ***lowers*** | 9 | 4 | **joins (contested)** |
+| **TREM2** | #5 Neuroinflammation, ***lowers*** | 10 | 4 | **joins (contested)** |
+| CR1 | #18 Complement-Mediated Microglial Synapse Elimination, *raises* | 0 | 0 | does not join |
+
+**Two sign corrections after the quote audit.** My first-pass decision signed `CLU` and `TREM2` *raises*; the weight of
+sound quotes showed both backwards, so both were re-signed *lowers* and re-searched against the corrected meaning (this
+is the sign error rule 3's docstring warns of, as G3.17a found for GCKR/GRB10/GRB14/VPS13C):
+- **CLU lowers amyloid plaque formation:** clusterin inhibits Aβ fibrillization at substoichiometric levels and aids
+  clearance (`22179788` and 8 others). The 4 against are `Clu`-knockout-reduces-Aβ papers in APP/PS1 models
+  (`42836734`) — genuinely dual-role, kept visible.
+- **TREM2 lowers neuroinflammation:** TREM2 loss-of-function variants raise AD risk and `Trem2` deletion exacerbates
+  neuroinflammation (`41460571`), while TREM2 activation skews microglia to an anti-inflammatory state (`43088355`). The
+  4 against are papers where TREM2 acutely drives microglial activation — kept visible.
+  Under the stated *raises* sign these two barely passed (CLU 4, TREM2 2 support papers); corrected to *lowers* they pass
+  robustly (CLU 9, TREM2 10).
+
+**CR1 does not join.** Re-anchored from step #14 to step #18 (Complement-Mediated Microglial Synapse Elimination), its
+canonical complement role — biologically the more correct placement — but the two full-text quotes found were turned
+down (one compared CR1 risk variants without an on-gene causal statement; one stated a C3b-processing requirement
+without naming synapse elimination). CR1 stays mapped-but-uncovered on step #18.
+
+No person has checked the marks. The gene ceiling under D12 is now realised at 17 of 51; the remaining mapped-but-uncovered
+genes are locus-only, off-tissue or one paper short (`G3.21a-d-i-b`: `PILRA`, `MPO`, `EPHA1`).
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-APP,G-APOE,G-CLU,G-TREM2,G-CR1 --out $D --full-text pmc --keep-earlier --max-papers 24 \
+        --searcher-model opus --extractor-model opus --checker-model opus --link-workers 3 --workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean

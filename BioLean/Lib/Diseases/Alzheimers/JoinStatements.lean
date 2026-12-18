@@ -42,10 +42,6 @@ def gene_APH1B_amyloidPlaqueFormation : Statement where
     { pmid := 34732252, year := 2021, kind := .observational, polarity := .supports, note := "Compared to Aph-1a γ-secretase complexes, Aph-1b γ-secretase complexes produced more Aβ peptides with higher Aβ1–42/1–40 ratio in a mouse AD model [44]." }
   ]
 
--- gene_APOE_basalForebrainCholinergicNeuronDegeneration: no sound quote, no statement.
-
--- gene_APP_basalForebrainCholinergicNeuronDegeneration: no sound quote, no statement.
-
 def gene_BIN1_amyloidPlaqueFormation : Statement where
   id := "gene_BIN1_amyloidPlaqueFormation"
   text := "BIN1 lowers amyloid-beta formation"
@@ -68,10 +64,6 @@ def gene_CD33_neuroinflammation : Statement where
   evidence := [
     { pmid := 43088355, year := 2026, kind := .review, polarity := .refutes, note := "Zou et al. showed that surgery increased hippocampal CD33 expression and CD33 knockdown restored TREM2 levels and attenuated neuroinflammation after surgery [62]." }
   ]
-
--- gene_CLU_neurofibrillaryTangleFormation: no sound quote, no statement.
-
--- gene_CR1_adaptiveImmuneTCellResponseToTauPathology: no sound quote, no statement.
 
 -- gene_CTSH_adaptiveImmuneTCellResponseToTauPathology: no sound quote, no statement.
 
@@ -136,14 +128,6 @@ def gene_SORL1_amyloidPlaqueFormation : Statement where
     { pmid := 16407538, year := 2006, kind := .inVitro, polarity := .supports, note := "In line with this finding, sorLA and the sorLA tail significantly reduced secreted Abeta levels when BACE was overexpressed, suggesting that sorLA influences beta-cleavage." },
     { pmid := 22621900, year := 2012, kind := .inVitro, polarity := .supports, note := "We report that the LR11 ectodomain is required for LR11-mediated reduction of Aβ and that mutagenesis of the LR11 Golgi-localizing, γ-adaptin ear homology domain, ADP-ribosylation factor (GGA)-binding motif affects the endosomal distribution of LR11, as well as LR11's effects on APP traffic and Aβ production." },
     { pmid := 24001769, year := 2013, kind := .mechanistic, polarity := .supports, note := "Sorting-related receptor with A-type repeats (SORLA) is a sorting receptor for the amyloid precursor protein (APP) that prevents breakdown of APP into Aβ peptides, a hallmark of Alzheimer's disease (AD)." }
-  ]
-
-def gene_TREM2_vascularDysfunction : Statement where
-  id := "gene_TREM2_vascularDysfunction"
-  text := "TREM2 lowers vascular amyloid-beta accumulation"
-  claim := .effect g_trem2 .neg (.phenotype s_vascularDysfunction)
-  evidence := [
-    { pmid := 39308178, year := 2024, kind := .mechanistic, polarity := .refutes, note := "Loss of Trem2 led to a dramatic decrease in CAA and microglial association, despite a marked increase in overall brain Aβ load." }
   ]
 
 -- gene_TSPOAP1_synapticDysfunction: no sound quote, no statement.
@@ -331,6 +315,80 @@ def drug_memantine_synapticDysfunction : Statement where
     { pmid := 28412305, year := 2018, kind := .mechanistic, polarity := .supports, note := "Compared to vehicle-treated mice, memantine-treated mice had reduced tau phosphorylation at acute time points after injury, and less glial activation and LTP deficit 1 month after injury." },
     { pmid := 34715352, year := 2021, kind := .mechanistic, polarity := .supports, note := "Consistent with the rescued cognitive deficits in OBX mice, long-term potentiation (LTP) in the hippocampal cornu ammonis (CA) 1 region was markedly restored with memantine administration." },
     { pmid := 35587310, year := 2022, kind := .mechanistic, polarity := .supports, note := "Consistent with the rescued cognitive deficits in APP-KI mice, repeated administration of propolis markedly ameliorated memantine-dependent rescue of injured long-term potentiation (LTP) in APP-KI mice, concomitant with increased CaMKII autophosphorylation and calcium/calmodulin-dependent protein kinase IV (CaMKIV) phosphorylation in the hippocampal CA1 region." }
+  ]
+
+def gene_APOE_amyloidPlaqueFormation : Statement where
+  id := "gene_APOE_amyloidPlaqueFormation"
+  text := "APOE raises amyloid-beta formation"
+  claim := .effect g_apoe .pos (.phenotype s_amyloidPlaqueFormation)
+  evidence := [
+    { pmid := 23296339, year := 2013, kind := .review, polarity := .supports, note := "ApoE is required for deposition of Aβ fibrils in amyloid mouse models.106 Recent studies have demonstrated that haploinsufficiency of human APOE results in significantly decreased amyloid plaque deposition in amyloid mouse models regardless of APOE isoform status.168, 169" },
+    { pmid := 24259049, year := 2013, kind := .mechanistic, polarity := .supports, note := "APOE binds to Aβ and has been implicated in Aβ clearance (10, 21), but studies in Apoe knockout mice surprisingly show that Aβ deposits are substantially lower in the absence of Apoe." },
+    { pmid := 25207746, year := 2014, kind := .review, polarity := .refutes, note := "The kinetics of aggregation, measured by the loss of fluorescence of tetramethylrhodamine-labeled Aβ, is shown to be dramatically slowed by the presence of substoichiometric concentrations of apoE." },
+    { pmid := 41384508, year := 2025, kind := .mechanistic, polarity := .supports, note := "Both genetic deletion and pharmacological reduction of APOE reduced Aβ deposition in mouse models of AD." },
+    { pmid := 42415114, year := 2026, kind := .review, polarity := .supports, note := "Knockout of human ApoE3 and ApoE4 in astrocytes of transgenic mice results in markedly decreased Aβ plaque pathology despite microglia continuing to produce ApoE [96]." },
+    { pmid := 42425064, year := 2026, kind := .review, polarity := .supports, note := "Knockout of astrocytic APOE3 or APOE4 significantly reduces overall levels of APOE in the brain and strongly reduces amyloid accumulation in mouse models of amyloidosis." },
+    { pmid := 42968523, year := 2026, kind := .review, polarity := .supports, note := "APOE4 contributes to impaired amyloid‐β (Aβ) clearance and increased Aβ aggregation and is associated with tau hyperphosphorylation and enhanced neuroinflammatory responses (Chai et al. 2021)." }
+  ]
+
+def gene_APP_amyloidPlaqueFormation : Statement where
+  id := "gene_APP_amyloidPlaqueFormation"
+  text := "APP raises amyloid-beta formation"
+  claim := .effect g_app .pos (.phenotype s_amyloidPlaqueFormation)
+  evidence := [
+    { pmid := 9371838, year := 1997, kind := .mechanistic, polarity := .supports, note := "A 2-fold overexpression of human APP with the Swedish double mutation at positions 670/671 combined with the V717I mutation causes A beta deposition in neocortex and hippocampus of 18-month-old transgenic mice." },
+    { pmid := 17021169, year := 2006, kind := .mechanistic, polarity := .supports, note := "Mutations in the genes for amyloid precursor protein (APP) and presenilins (PS1, PS2) increase production of beta-amyloid 42 (Abeta42) and cause familial Alzheimer's disease (FAD)." },
+    { pmid := 29237809, year := 2017, kind := .review, polarity := .supports, note := "Additionally, stressors can upregulate APP expression and, therefore, Aβ secretion." },
+    { pmid := 33370284, year := 2020, kind := .inVitro, polarity := .supports, note := "In fact, the A673T mutation was shown to reduce the formation of β-amyloid peptides in wildtype APP by about 40% in vitro [19–21]." },
+    { pmid := 34456336, year := 2021, kind := .review, polarity := .supports, note := "Two subsequent proteolytic cleavages of APP by β-secretase (β-APP-cleaving enzyme-1 (BACE1)) at the ectodomain and γ-secretase at intra-membranous sites generate Aβ [9]." },
+    { pmid := 40321438, year := 2025, kind := .review, polarity := .supports, note := "By reducing Aβ production and aggregation, the APP A673T variant, discovered in Icelandic populations, has been shown to protect against AD, significantly lowering the risk of developing AD." },
+    { pmid := 40771197, year := 2025, kind := .review, polarity := .supports, note := "Thirty mutations in the APP gene on chromosome 21 have been discovered, with twenty-five of these mutations associated with AD and Aβ accumulation (Sirisi et al., 2024). Interestingly, a protective mutation, A673T, has been found to reduce Aβ secretion and lower the risk of developing AD." },
+    { pmid := 42677302, year := 2026, kind := .inVitro, polarity := .supports, note := "Amyloid precursor protein triplication, in DS induced pluripotent stem cells, led to reduced stem cell proliferation, enhanced differentiation into neurons, increased amyloid pathology, and altered protein levels of selected genes on HSA21. Correction of APP gene dosage rescued the altered neurogenesis phenotype and reduced pathological amyloidogenic processing." },
+    { pmid := 42754556, year := 2026, kind := .review, polarity := .supports, note := "The early onset of DSAD is the result of the overproduction of amyloid precursor protein (APP) gene products, including amyloid-β. This is caused by persons with DS carrying an extra copy of APP that is located on Hsa21." },
+    { pmid := 42985938, year := 2026, kind := .review, polarity := .supports, note := "Production of Aβ or p3 required endoproteolytic processing of APP." }
+  ]
+
+-- gene_CR1_complementMediatedMicroglialSynapseElimination: no sound quote, no statement.
+
+def gene_CLU_amyloidPlaqueFormation : Statement where
+  id := "gene_CLU_amyloidPlaqueFormation"
+  text := "CLU lowers amyloid-beta formation"
+  claim := .effect g_clu .neg (.phenotype s_amyloidPlaqueFormation)
+  evidence := [
+    { pmid := 14741101, year := 2004, kind := .mechanistic, polarity := .refutes, note := "apoE(-/-) and clusterin(-/-) mice accumulated similar Abeta levels but much less fibrillar Abeta." },
+    { pmid := 19734902, year := 2009, kind := .observational, polarity := .supports, note := "Furthermore, APOE and CLU have been shown to cooperate in suppressing Aβ deposition33 and APOE and CLU may critically modify Aβ clearance at the blood brain barrier, suggesting a role for clusterin in the amyloidogenic pathway34." },
+    { pmid := 22179788, year := 2011, kind := .review, polarity := .supports, note := "Addition of equimolar quantities of clusterin to monomeric Aβ1–40 prior to the start of the aggregation reaction dramatically inhibits the appearance of small oligomeric species, a finding that is consistent with bulk measurements showing that clusterin strongly inhibits fibril formation (Fig. 2a)29,30." },
+    { pmid := 30872998, year := 2019, kind := .review, polarity := .supports, note := "However, subsequent work by the same group showed that knocking out both CLU and APOE in PDAPP mice resulted in increased Aβ production and amyloid deposition and earlier onset of AD-pathology than the APOE-KO alone (DeMattos et al., 2004)." },
+    { pmid := 30872998, year := 2019, kind := .review, polarity := .refutes, note := "In seminal work by DeMattos et al. (2002), plaque formation was reduced in CLU-KO PDAPP mice compared to CLU-expressing PDAPP mice." },
+    { pmid := 40806404, year := 2025, kind := .review, polarity := .supports, note := "Furthermore, research suggests that the overexpression of Clu can decrease Aβ deposition and improve synaptic transmission in neurons, including reducing the decrease in the mEPSC current in neurons [80]." },
+    { pmid := 40806404, year := 2025, kind := .review, polarity := .refutes, note := "However, studies using APP transgenic mice with Clu knockout reveal that while the knockout of Clu does not alter the total Aβ content in the mouse brain, it can reduce the formation of Aβ plaques and alleviate the neurofibrillary atrophy caused by Aβ deposition [64,88]." },
+    { pmid := 40919646, year := 2025, kind := .review, polarity := .supports, note := "Whereas differences in Aβ species, aggregation protocols and incubation strategies have produced variable results, a common finding across multiple studies is that clusterin is able to bind to Aβ oligomers of varying sizes and interfere with Aβ aggregation to prevent fibril formation [21]." },
+    { pmid := 41707523, year := 2026, kind := .review, polarity := .supports, note := "Mouse studies have shown that CLU loss worsens amyloid deposition [53], promotes tau pathology [54], and impairs synaptic function [55]." },
+    { pmid := 42438074, year := 2026, kind := .review, polarity := .supports, note := "Clusterin inhibits the elongation stage of the aggregation process at low substoichiometric levels (1:100), by binding to the ends of Aβ fibrils and oligomer/prefibrils to stop addition of monomers [123]." },
+    { pmid := 42836734, year := 2026, kind := .mechanistic, polarity := .supports, note := "In the APP/PS1 AD mouse model (expressing a chimeric mouse/human mutant amyloid precursor protein [APP695Swe] and a mutant human presenilin‐1), Clu overexpression reduced Aβ load while heterozygous Clu knockout (APP/PS1 Clu+/− ) caused elevated Aβ load." },
+    { pmid := 42836734, year := 2026, kind := .mechanistic, polarity := .refutes, note := "Conversely, Clu double knockout (APP/PS1 Clu −/−) mice displayed reduced parenchymal Aβ load, with plaques accumulating near blood vessels." },
+    { pmid := 43141878, year := 2026, kind := .review, polarity := .supports, note := "The binding of CLU to Aβ42 inhibits further growth of aggregates and reduces the neurotoxicity of amyloid (Kim et al., 2022)." }
+  ]
+
+def gene_TREM2_neuroinflammation : Statement where
+  id := "gene_TREM2_neuroinflammation"
+  text := "TREM2 lowers neuroinflammatory cytokine production"
+  claim := .effect g_trem2 .neg (.phenotype s_neuroinflammation)
+  evidence := [
+    { pmid := 27025652, year := 2016, kind := .review, polarity := .supports, note := "Conversely, TREM2 overexpression in hAPP tg mice decreased amyloid plaque burden, neuroinflammation, synapse loss, and spatial memory deficits (Jiang et al, 2014)." },
+    { pmid := 28226226, year := 2017, kind := .review, polarity := .supports, note := "TREM2 promotes proliferation (119), survival (119), and phagocytosis of apoptotic cells (120–122). However, it curtails cytokine production in response to TLR ligands (122–124)." },
+    { pmid := 28930663, year := 2017, kind := .mechanistic, polarity := .refutes, note := "Nanostring profiling of brain microglia from APP-PS1:Trem2−/− mice showed suppression of 7 inflammatory molecules (Trem2, Axl, Clec7a, Csf1, Itgax, Cd34 and Apoe), which were among the most upregulated genes in the common disease-associated signature (Figure 5D)." },
+    { pmid := 41460571, year := 2025, kind := .review, polarity := .supports, note := "Supporting our data, Trem2 deletion exacerbates neuroinflammation and neuronal apoptosis in AD models, whereas its overexpression confers protection [29, 34]." },
+    { pmid := 42458498, year := 2026, kind := .review, polarity := .supports, note := "For instance, inhibiting TREM2 expression exacerbates α-syn-induced microglial inflammation, upregulates TNF-α, IL-1β, iNOS, and COX2 expression, and drives microglia toward a pro-inflammatory state [136, 137]." },
+    { pmid := 42761463, year := 2026, kind := .review, polarity := .supports, note := "Mechanistically, in primary microglia stimulated with Aβ42, IL-34 pretreatment suppressed NLRP3 inflammasome activation and proinflammatory cytokine release such as IL-1β and TNF-α; lentivirus-mediated TREM2 knockdown and co-immunoprecipitation assays confirmed that IL-34 directly binds to TREM2, and that TREM2 knockdown abolished its anti-inflammatory effects." },
+    { pmid := 42796561, year := 2026, kind := .review, polarity := .supports, note := "Defective TREM2 signaling leads to inefficient amyloid removal, abnormal inflammatory modulation, poor cell survival, and inadequate protective mechanisms near amyloid plaques [124]. Consequently, the brain’s immune response becomes increasingly inefficient, leading to chronic neuroinflammation and neurodegeneration." },
+    { pmid := 42802246, year := 2026, kind := .mechanistic, polarity := .supports, note := "In vivo, TREM2 deficiency was associated with enhanced hippocampal microglial pyroptosis and inflammatory cytokine release, and TREM2 knockdown promoted pyroptosis and inflammatory responses in BV2 microglial cells in vitro." },
+    { pmid := 42943300, year := 2026, kind := .review, polarity := .supports, note := "Through these interactions, TREM2 promotes microglial phagocytosis, survival, and proliferation while helping to limit excessive TLR-mediated inflammatory responses [53]." },
+    { pmid := 42953588, year := 2026, kind := .review, polarity := .refutes, note := "In the PS19 tauopathy mouse model (human tau transgene with the P301S mutation), which lacks amyloid pathology, TREM2 deficiency attenuated microglial activation and reduced tau-related neuroinflammation and neurodegeneration, suggesting that, in isolated tauopathy, TREM2-dependent microglial activation may contribute to inflammatory damage rather than provide protection." },
+    { pmid := 43005561, year := 2026, kind := .review, polarity := .refutes, note := "DAM maturation proceeds in two phases: TREM2-independent down-regulation of homeostatic genes, followed by TREM2-driven activation of phagocytic, lipid-metabolic, and inflammatory programs (18)." },
+    { pmid := 43060869, year := 2026, kind := .review, polarity := .supports, note := "Additionally, knockout of Trem2 or DAP12 in BV2 microglia revealed that LPS stimulation significantly up-regulated IL-1β and IL-6." },
+    { pmid := 43088355, year := 2026, kind := .review, polarity := .supports, note := "Preoperative microglia-targeted AAV-mediated TREM2 overexpression restored PINK1/Parkin-mediated mitophagy, reduced hippocampal malondialdehyde (MDA) levels, enhanced superoxide dismutase (SOD) activity, and suppressed NLRP3 activation and IL-1β production, thereby interrupting this loop." },
+    { pmid := 43190404, year := 2026, kind := .inVitro, polarity := .refutes, note := "Notably, silencing of TREM2 markedly reduced the protein expression of both PrPC and TNF‐α compared with the control group (Figure 6f,g), indicating that TREM2 may positively regulate PrPC expression and inflammatory responses in HMC3 cells." }
   ]
 
 end BioLean.Diseases.Alzheimers
