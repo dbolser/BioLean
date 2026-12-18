@@ -52,25 +52,31 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
-- **G3.21a-d-i-e Alzheimer's: join a gene to move the headline (PILRA, MPO or EPHA1, each one paper short)** (small;
-  from G3.21a-d-i-d). Genes (17 of 51, 33.3 percent) are Alzheimer's floor; symptoms are now above it (16 of 43, 37.2,
-  after neurofibrillary tangles joined, G3.21a-d-i-d), so joining one symptom no longer moves the disease's lowest
-  share. The lever is a gene: PILRA (#1), MPO (#6) and EPHA1 (#8) each have 1 sound supporting paper (`G3.21a-d-i-b`).
-  Join any one (2nd primary by PMC full-text / hand seeds) to lift genes to 18 of 51 (35.3) and the headline from 33.3
-  to 35.3 percent. `docs/g3-joins.md`, "G3.21a-d-i-b".
-
+- **G3.21a-d-i-e Alzheimer's: join a gene to move the headline (genes 17 of 51, 33.3, are the floor)** (small; from
+  G3.21a-d-i-d and G3.15k-c). Symptoms are now above the floor (16 of 43, 37.2, after neurofibrillary tangles joined,
+  G3.21a-d-i-d), so only a gene join lifts the disease's lowest share, to 18 of 51 (35.3) and the headline from 33.3.
+  Closest candidate **PLCG2** on step 5: G3.15k-c's recheck now calls 3 quotes sound that G3.17d-a turned down (32514138,
+  32917267, "inflammatory responses" broader than the step; 41066163, variant direction, which also has an Opus-sound
+  refute). Decide with a third Opus draw on these 3 quotes or by a person reading them. Else PILRA (#1), MPO (#6) or
+  EPHA1 (#8), each 1 sound paper short (G3.21a-d-i-b): 2nd primary by PMC full-text / hand seeds. `docs/g3-joins.md`,
+  "G3.15k-c" and "G3.21a-d-i-b". (This folds in G3.15k-c's PLCG2 next-step, which re-used the id G3.21a-d-i-d that this
+  round's tangles join already took.)
+- **G3.15ah-a Rett syndrome: the 14 unsampled unplaced symptoms** (small; from G3.15ah). Symptoms 18 of 46 (39.1
+  percent) set Rett's lowest. G3.15ah sampled 10 of the 24 unplaced (3 reachable, 2 joined); by the same shapes the
+  likeliest of the other 14 are dystonia and bradykinesia (late motor stage), EEG abnormality (step 8), feeding
+  difficulties and gastroesophageal reflux (brainstem). Proximity search each, place the reachable ones by hand, search
+  as G3.15ah. Abnormal T-wave, prolonged QTc and coldness need an autonomic step the skeleton lacks: ask whether one
+  hand step (autonomic dysfunction) is worth adding. `docs/g3-joins.md`, "G3.15ah".
+- **G3.15ah-b Rett syndrome: 7 placed symptoms still unjoined** (small; from G3.15ah). Progressive microcephaly, motor
+  stereotypy, gait ataxia, gait apraxia, profound intellectual disability and motor deterioration have links but no
+  sound quote after 12 papers each (global developmental delay waits on G3.15ae-a). Rett papers list these signs without
+  a cause; try full-text sentence seeds (G3.15ag's route) before more keyword search. `docs/g3-joins.md`, "G3.15ah".
 - **G3.23 Propose step placements for unmodelled HPO symptoms by ontology, not by hand** (step out, code, small;
   from coordinator 2026-12-18). Rett (G3.15ah) and Alzheimer's (G3.21a-d) each placed checklist symptoms on steps by
   hand. Write a proposer: for each checklist HPO term not in a disease model, walk its HPO ancestors and its HPO/UBERON
   anatomy (Monarch `has_phenotype_affecting`, or the HPO logical definitions) and rank the disease's steps whose
   existing symptom terms share the nearest ancestor or anatomy. Output a TSV for an agent to accept or reject. Test on
   Rett and Alzheimer's against the hand placements; report the agreement share before use elsewhere.
-- **G3.15k-c Evidence search: rerun links whose names cached full texts spell with Unicode dashes or Greek** (medium,
-  model cost; from G3.15k-b). The paragraph picker now reads "alpha‐mannosidase" (U+2010) and "α" as "alpha-mannosidase"
-  and "alpha", so cached runs may have skipped paragraphs naming a link's ends. 486 links in 52 link files are candidates
-  (`data/evidence/g3-15k-b-dash-links.tsv`; an upper bound, since which papers each link read is not recorded). Rerun
-  with `--keep-earlier` only the links below the bar in each disease's lowest checklist first (start with
-  alpha-mannosidosis, Parkinson's, Alzheimer's, rheumatoid arthritis), then measure the gain before doing the rest.
 - **G3.15p-gaucher-next-e Gaucher disease: bone pain off Bone Infarction, by general osteonecrosis sentences**
   (small; from G3.15p-gaucher-next-d). Symptoms 34 of 147 (23.1 percent), still Gaucher's lowest. Arthralgia joined on
   two general osteonecrosis sentences (22919470, 39911682), so bone pain (HP:0002653, skeleton link, 0 sound at 24
@@ -78,11 +84,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   infarct with bone pain (any disease), seed the hits, rerun. Then the CNS, ocular, dysmorphic and fetal signs are what
   is left. Osteoarthritis (HP:0002758) has good Gaucher quotes (41146229) but HPO marks it occasional, so it is off the
   147. `docs/g3-joins.md`, "G3.15p-gaucher-next-d".
-- **G3.15ah Rett syndrome: place the 33 checklist symptoms not in the model** (medium; from G3.15ag). Symptoms 12 of
-  46 (26.1 percent) set Rett's lowest, and the model holds only 13 of the 46, so no search on existing links can lift
-  it past 28.3 percent. Place the unmodelled HPO terms by hand on the 10 steps (as G3.21a-d did for Alzheimer's), then
-  search them with PMC full-text sentence seeds (G3.15ag's route: Europe PMC query, NCBI `efetch`, keep sentences naming
-  both ends). `docs/g3-joins.md`, "G3.15ag".
 - **G3.12r-c Cystic fibrosis: azithromycin's anti-inflammatory evidence, deeper search** (tiny; from G3.12r-b). Azithromycin sits on step 10 (neutrophilic airway inflammation) but found 0 quotes at 12 papers (G3.12r-b). Its anti-inflammatory role in CF is real; search deeper (more papers, or sputum/BAL neutrophil, neutrophil elastase and IL-8 terms) for 2 quotes that it lowers airway neutrophilic inflammation in CF. Treatments 10 of 11; joining it would make 11 of 11, but symptoms (8 of 21) remain the floor. `docs/g3-joins.md`, "G3.12r-b".
 
 - **G1.9i-d Size lowers the ratio, by proof** (code, small; from G1.9i-b). `equationEffect` now proves the 7 effects
@@ -286,7 +287,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Friedreich ataxia (14),
   adrenoleukodystrophy (11), achondroplasia (9; G3.15y-b wrote its links file, so step 1 is done and its 2 hand
   links are read: pass `--ids` for the 9 import links, or a Haiku rerun overwrites their Opus marks); then
-  cystinosis (24) and Rett syndrome (9) once their G3.15b search
+  cystinosis (24) and ~~Rett syndrome (9)~~ (done, G3.15ah) once their G3.15b search
   has merged (the seeds are the papers that search quoted; without it only HPO's cited papers seed). Steps, all in
   `docs/g3-joins.md`, "G3.15c" (commands at its end, with the slug and module changed):
   (1) `uv run python scripts/diseases/symptom_placement.py links <slug>` (fetches the earlier quoted papers once; Fabry's
