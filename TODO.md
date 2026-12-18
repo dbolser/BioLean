@@ -52,6 +52,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - C16-b split heavy filter proofs (Opus, coordinator 2026-12-18 02:3x UTC)
 - G1.9i-a products and quotients in Formula (Opus, coordinator 2026-12-18 02:5x UTC)
+- G2.19f batch 3 processes nothing annotates (Opus, coordinator 2026-12-18 03:5x UTC)
 
 ## Ready
 
@@ -529,6 +530,11 @@ Days 1 to 3:
     `-function2` statement, and the run uses `--search-anyway`. After batch 3 the rest are participates_in readings
     (proliferation, homeostasis, activation, anergy), which the candidates file cannot state yet, and differentiation
     or lineage commitment (the cell is the product).
+  - **G2.19g Let the candidates file state participates_in** (code, small; step-out 2026-12-18). After G2.19f batch 3
+    the remaining processes whose GO definition names a G2 cell are participates_in readings (proliferation,
+    homeostasis, activation, anergy). One relation column in `cell_function_candidates.tsv` (capable_of vs
+    participates_in, `RO:0000056`) and its Lean rendering would let the same quote route count them, instead of
+    hand work per term. Count how many of the 78 it opens first; stop if under 15.
 - **G2.18 tasks: the cells share after the route study** (`docs/g2-cells-route.md`; ranked, each about an hour).
   Cells are at 264 of 576 (45.8 percent) since G2.16f round 2 (PR 264; 261 since PR 201); with PR 183 landed (processes 47.0) cells
   set G2, so each cell gained raises G2. Groups A to G are the doc's.
