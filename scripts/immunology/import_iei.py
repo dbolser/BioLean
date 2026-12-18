@@ -90,6 +90,9 @@ Sources (rule 4: imported, not hand-written):
             (scripts/immunology/symptom_papers.py, pinned in iei_symptom_papers.tsv). The paper is the evidence:
             clinical study evidence (ECO:0000180) for a study of patients; ECO:0000304 (an author statement) for a
             review, or a cell or animal paper stating the patients' feature as background; the quote is in the note.
+            A row no database gives a disease takes the IUIS row's own disease (task G2.9h; match `case_report`), a
+            local id named by IUIS's disease and inheritance (`iuis_disease`), once a case report of it states an
+            immune symptom: the same search and two checkers, seeded with the case reports, pinned in the same file.
   step      the gene's human experimental GO immune annotations, already in Lean from task G2.3: each row reuses the
             statements of `BioLean.Immune.GO.gene_UniProtKB_...` for the gene's protein(s) (HGNC UniProt ids); since
             task G2.19b those statements also carry the gene's immune lines of other codes that cite a paper (TAS, NAS).
@@ -204,7 +207,7 @@ SYMPTOM_PAPER_ECO = {'EP': 'ECO:0000180', 'EPR': 'ECO:0000304'}
 HPO_INHERITANCE = {'HP:0000006': 'AD', 'HP:0000007': 'AR', 'HP:0001419': 'XL', 'HP:0001423': 'XL',
                    'HP:0001417': 'XL'}
 MATCHES = ('omim', 'gene', 'name', 'immune', 'inheritance', 'modes', 'subtable', 'orphanet', 'model', 'susceptibility',
-           'mondo', 'uniprot', 'ambiguous', 'conflict', 'none')
+           'mondo', 'uniprot', 'case_report', 'ambiguous', 'conflict', 'none')
 ORPHA_INHERITANCE = {'Autosomal dominant': 'AD', 'Autosomal recessive': 'AR', 'X-linked recessive': 'XL',
                      'X-linked dominant': 'XL'}
 # words that do not tell one disease of a gene from another
@@ -212,6 +215,17 @@ STOP = {'deficiency', 'syndrome', 'type', 'with', 'due', 'and', 'the', 'defect',
         'mutation', 'autosomal', 'dominant', 'recessive', 'without', 'susceptibility'}
 
 lean_name, lean_str = import_go.lean_name, import_go.lean_str
+
+
+CASE_DISEASE = 'BIOLEAN:iei.'  # G2.9h: an IUIS row's own disease, for a row no database gives one
+
+
+def iuis_disease(row):
+    """G2.9h: the local id and label of an IUIS row's own disease, from its name and inheritance (two rows of UNC93B1
+    share a name)."""
+    slug = lambda s: re.sub(r'[^A-Za-z0-9]+', '_', s).strip('_')
+    inh = row['inheritance'] or 'unknown'
+    return f'{CASE_DISEASE}{slug(row["disease"])}.{slug(inh)}', f'{row["disease"]} ({inh}; IUIS 2024)'
 
 
 def is_rna(product): return product.startswith('RNAcentral:')
@@ -856,7 +870,8 @@ Function note (`GO.uniprot_...`, task G2.13); a protein with none of these, the 
 Symptoms are the HPO statements of the matched OMIM
 disease; a row with none takes Orphanet's own annotations of its Orphanet disorders (task G2.9d), and a row with
 neither the HPO terms its OMIM disease's GeneReviews chapter states (task G2.9j); a row with none of these, one
-term a paper states, its quote checked by two models (task G2.9f).
+term a paper states, its quote checked by two models (task G2.9f); a row no database gives a disease, the IUIS
+row's own disease (a `BIOLEAN:iei.` id) and one term its case reports state, checked the same way (task G2.9h).
 Cell counts link entries from the IUIS workbook to the existing CL types (task G2.9e).
 
 G2 inborn-errors share: {counts["stated"]} of {counts["rows"]} rows have a broken step and an immune symptom, each with a paper.
@@ -1111,8 +1126,15 @@ def main():
         if not r['symptoms_from'] and not r.get('inheritance_conflict'):  # a checked paper (G2.9f), after all the rest
             r['symptoms_from'] = [d for d in diseases if d in sp and not symptoms.get(d) and d not in gr]
             r['symptom_source'] = 'papers' if r['symptoms_from'] else ''
+        if not r['symptoms_from'] and not diseases and r['ncbi']:  # the IUIS row's own disease, from case reports (G2.9h)
+            d, name = iuis_disease(r)
+            if d in sp:
+                names[d] = name
+                r['match'], r['diseases'] = 'case_report', [d]
+                r['symptoms_from'], r['symptom_source'] = [d], 'papers'
+                diseases = r['diseases']
         for d in diseases + r['symptoms_from']:
-            ents[d] = ('disease', names[d] if d.startswith('OMIM:') else orpha['names'][d])
+            ents[d] = ('disease', names[d] if d.startswith(('OMIM:', CASE_DISEASE)) else orpha['names'][d])
         used |= set(r['symptoms_from'])
     gr_used = {d: v for d, v in gr.items() if d in used}
     sp_used = {d: v for d, v in sp.items() if d in used and d not in gr}
@@ -1309,7 +1331,8 @@ def main():
           f'GeneReviews {counts["symptoms genereviews"]}, checked papers {counts["symptoms papers"]})')
     print(f'G2.9j: {counts["symptoms genereviews"]} rows take their symptoms from GeneReviews ({len(gr_used)} OMIM diseases, '
           f'{sum(map(len, gr_used.values()))} symptoms, {len({c[1] for x in gr_used.values() for ps in x.values() for c in ps.values()})} chapters)')
-    print(f'G2.9f: {counts["symptoms papers"]} rows take a symptom from a checked paper ({len(sp_used)} OMIM diseases, '
+    print(f'G2.9f, h: {counts["symptoms papers"]} rows take a symptom from a checked paper ({len(sp_used)} diseases, '
+          f'{sum(d.startswith(CASE_DISEASE) for d in sp_used)} of them the IUIS row\'s own from case reports, '
           f'{len({p for v in sp_used.values() for ps in v.values() for p in ps})} papers)')
     print(f'G2 inborn-errors share (step and symptom, each with a paper): {pct(counts["stated"], len(rows))}')
     print(f'IUIS count entries: {counts["cell count entries"]} in {counts["rows with cell counts"]} rows')

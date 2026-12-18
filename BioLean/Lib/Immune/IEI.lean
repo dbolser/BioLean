@@ -19,13 +19,14 @@ Function note (`GO.uniprot_...`, task G2.13); a protein with none of these, the 
 Symptoms are the HPO statements of the matched OMIM
 disease; a row with none takes Orphanet's own annotations of its Orphanet disorders (task G2.9d), and a row with
 neither the HPO terms its OMIM disease's GeneReviews chapter states (task G2.9j); a row with none of these, one
-term a paper states, its quote checked by two models (task G2.9f).
+term a paper states, its quote checked by two models (task G2.9f); a row no database gives a disease, the IUIS
+row's own disease (a `BIOLEAN:iei.` id) and one term its case reports state, checked the same way (task G2.9h).
 Cell counts link entries from the IUIS workbook to the existing CL types (task G2.9e).
 
-G2 inborn-errors share: 466 of 559 rows have a broken step and an immune symptom, each with a paper.
+G2 inborn-errors share: 476 of 559 rows have a broken step and an immune symptom, each with a paper.
 Beside it: 540 rows with a step (262 from immune GO processes, 223 from the gene's other
-GO processes, 34 from UniProt, 12 from Reactome, 9 from papers), 467 with a symptom (411 from HPO, 18 from Orphanet,
-9 from GeneReviews, 29 from checked papers). -/
+GO processes, 34 from UniProt, 12 from Reactome, 9 from papers), 477 with a symptom (411 from HPO, 18 from Orphanet,
+9 from GeneReviews, 39 from checked papers). -/
 
 namespace BioLean.Immune.IEI
 open BioLean
@@ -205,10 +206,10 @@ def row017 : Row :=
 
 /-- APOL1 / Trypanosomiasis susceptibility / T6.8 -/
 def row018 : Row :=
-  { id := "APOL1 / Trypanosomiasis susceptibility / T6.8", gene := some NCBIGene_8542, diseases := [],
-    cause := [],
+  { id := "APOL1 / Trypanosomiasis susceptibility / T6.8", gene := some NCBIGene_8542, diseases := [BIOLEAN_iei_Trypanosomiasis_susceptibility_AD],
+    cause := [causes NCBIGene_8542 BIOLEAN_iei_Trypanosomiasis_susceptibility_AD [iuis "case_report"]],
     steps := GO.gene_UniProtKB_O14791.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_Trypanosomiasis_susceptibility_AD,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -2312,10 +2313,10 @@ def row224 : Row :=
 
 /-- IL23R / IL-23R deficiency / T6.1 -/
 def row225 : Row :=
-  { id := "IL23R / IL-23R deficiency / T6.1", gene := some NCBIGene_149233, diseases := [],
-    cause := [],
+  { id := "IL23R / IL-23R deficiency / T6.1", gene := some NCBIGene_149233, diseases := [BIOLEAN_iei_IL_23R_deficiency_AR],
+    cause := [causes NCBIGene_149233 BIOLEAN_iei_IL_23R_deficiency_AR [iuis "case_report"]],
     steps := GO.gene_UniProtKB_Q5VWK5.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_IL_23R_deficiency_AR,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -3418,10 +3419,10 @@ def row335 : Row :=
 
 /-- PAX5 / PAX5 deficiency / T3.1 -/
 def row336 : Row :=
-  { id := "PAX5 / PAX5 deficiency / T3.1", gene := some NCBIGene_5079, diseases := [],
-    cause := [],
+  { id := "PAX5 / PAX5 deficiency / T3.1", gene := some NCBIGene_5079, diseases := [BIOLEAN_iei_PAX5_deficiency_AR],
+    cause := [causes NCBIGene_5079 BIOLEAN_iei_PAX5_deficiency_AR [iuis "case_report"]],
     steps := GO.uniprot_UniProtKB_Q02548.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_PAX5_deficiency_AR,
     cellCounts := [
       cellCount CL.CL_0000236 "B cell count" "Low"] }
 
@@ -3542,10 +3543,10 @@ def row348 : Row :=
 
 /-- PMVK / PVMK deficiency / T7.2 -/
 def row349 : Row :=
-  { id := "PMVK / PVMK deficiency / T7.2", gene := some NCBIGene_10654, diseases := [],
-    cause := [],
+  { id := "PMVK / PVMK deficiency / T7.2", gene := some NCBIGene_10654, diseases := [BIOLEAN_iei_PVMK_deficiency_AR],
+    cause := [causes NCBIGene_10654 BIOLEAN_iei_PVMK_deficiency_AR [iuis "case_report"]],
     steps := GO.other_UniProtKB_Q15126.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_PVMK_deficiency_AR,
     cellCounts := [] }
 
 /-- PNP / Purine nucleoside phosphorylase (PNP) deficiency / T2.9 -/
@@ -3619,10 +3620,10 @@ def row356 : Row :=
 
 /-- POLR3A / RNA polymerase III deficiency due to POLR3A defects / T6.3 -/
 def row357 : Row :=
-  { id := "POLR3A / RNA polymerase III deficiency due to POLR3A defects / T6.3", gene := some NCBIGene_11128, diseases := [],
-    cause := [],
+  { id := "POLR3A / RNA polymerase III deficiency due to POLR3A defects / T6.3", gene := some NCBIGene_11128, diseases := [BIOLEAN_iei_RNA_polymerase_III_deficiency_due_to_POLR3A_defects_AD],
+    cause := [causes NCBIGene_11128 BIOLEAN_iei_RNA_polymerase_III_deficiency_due_to_POLR3A_defects_AD [iuis "case_report"]],
     steps := GO.gene_UniProtKB_O14802.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_RNA_polymerase_III_deficiency_due_to_POLR3A_defects_AD,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -3630,10 +3631,10 @@ def row357 : Row :=
 
 /-- POLR3C / RNA polymerase III deficiency due to POLR3C defects / T6.3 -/
 def row358 : Row :=
-  { id := "POLR3C / RNA polymerase III deficiency due to POLR3C defects / T6.3", gene := some NCBIGene_10623, diseases := [],
-    cause := [],
+  { id := "POLR3C / RNA polymerase III deficiency due to POLR3C defects / T6.3", gene := some NCBIGene_10623, diseases := [BIOLEAN_iei_RNA_polymerase_III_deficiency_due_to_POLR3C_defects_AD],
+    cause := [causes NCBIGene_10623 BIOLEAN_iei_RNA_polymerase_III_deficiency_due_to_POLR3C_defects_AD [iuis "case_report"]],
     steps := GO.gene_UniProtKB_Q9BUI4.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_RNA_polymerase_III_deficiency_due_to_POLR3C_defects_AD,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -3781,10 +3782,10 @@ def row372 : Row :=
 
 /-- PSMD12 / PSMD12 disorder / T7.3 -/
 def row373 : Row :=
-  { id := "PSMD12 / PSMD12 disorder / T7.3", gene := some NCBIGene_5718, diseases := [],
-    cause := [],
+  { id := "PSMD12 / PSMD12 disorder / T7.3", gene := some NCBIGene_5718, diseases := [BIOLEAN_iei_PSMD12_disorder_AR],
+    cause := [causes NCBIGene_5718 BIOLEAN_iei_PSMD12_disorder_AR [iuis "case_report"]],
     steps := GO.uniprot_UniProtKB_O00232.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_PSMD12_disorder_AR,
     cellCounts := [] }
 
 /-- PSMG2 / CANDLE (chronic atypical neutrophilic dermatitis with lipodystrophy) / T7.3 -/
@@ -4052,10 +4053,10 @@ def row399 : Row :=
 
 /-- RHBDF2 / iRHOM deficiency / T4.5 -/
 def row400 : Row :=
-  { id := "RHBDF2 / iRHOM deficiency / T4.5", gene := some NCBIGene_79651, diseases := [],
-    cause := [],
+  { id := "RHBDF2 / iRHOM deficiency / T4.5", gene := some NCBIGene_79651, diseases := [BIOLEAN_iei_iRHOM_deficiency_AR],
+    cause := [causes NCBIGene_79651 BIOLEAN_iei_iRHOM_deficiency_AR [iuis "case_report"]],
     steps := GO.reactome_UniProtKB_Q6PJF5.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_iRHOM_deficiency_AR,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal"] }
@@ -4326,10 +4327,10 @@ def row427 : Row :=
 
 /-- SH2B3 / SH2B3 deficiency / T4.4 -/
 def row428 : Row :=
-  { id := "SH2B3 / SH2B3 deficiency / T4.4", gene := some NCBIGene_10019, diseases := [],
-    cause := [],
+  { id := "SH2B3 / SH2B3 deficiency / T4.4", gene := some NCBIGene_10019, diseases := [BIOLEAN_iei_SH2B3_deficiency_AR],
+    cause := [causes NCBIGene_10019 BIOLEAN_iei_SH2B3_deficiency_AR [iuis "case_report"]],
     steps := GO.gene_UniProtKB_Q9UQQ2.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_SH2B3_deficiency_AR,
     cellCounts := [] }
 
 /-- SH2D1A / SH2D1A (SAP) deficiency (XLP1) / T4.7 -/
@@ -5328,10 +5329,10 @@ def row530 : Row :=
 
 /-- UNC93B1 / UNC93B1 deficiency / T4.4 -/
 def row531 : Row :=
-  { id := "UNC93B1 / UNC93B1 deficiency / T4.4", gene := some NCBIGene_81622, diseases := [],
-    cause := [],
+  { id := "UNC93B1 / UNC93B1 deficiency / T4.4", gene := some NCBIGene_81622, diseases := [BIOLEAN_iei_UNC93B1_deficiency_AD],
+    cause := [causes NCBIGene_81622 BIOLEAN_iei_UNC93B1_deficiency_AD [iuis "case_report"]],
     steps := GO.gene_UniProtKB_Q9H1C4.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_UNC93B1_deficiency_AD,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Low CD4",
       cellCount CL.CL_0000236 "B cell count" "High plasmablasts"] }
@@ -6177,8 +6178,8 @@ def rows : List Row := [
 /-! The counts the script printed, checked by the kernel. -/
 theorem rows_length : rows.length = 559 := by decide +kernel
 theorem with_steps : (rows.filter (hasPaper ·.steps)).length = 540 := by decide +kernel
-theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 467 := by decide +kernel
-theorem with_paper : (rows.filter Row.withPaper).length = 466 := by decide +kernel
+theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 477 := by decide +kernel
+theorem with_paper : (rows.filter Row.withPaper).length = 476 := by decide +kernel
 theorem with_cell_counts : (rows.filter (! ·.cellCounts.isEmpty)).length = 461 := by decide +kernel
 theorem cell_count_entries : (rows.flatMap Row.cellCounts).length = 1110 := by decide +kernel
 
