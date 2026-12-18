@@ -32,3 +32,4 @@ CL_0000542-marker	32395150	"LCA immunoreactive lymphocytes" is a staining label 
 CL_0017005-marker	12003171	hedged ("most likely to be expressed") and about the cycling cells within the lymphoblast fraction in early HIV infection, a subset	Opus 5.5 (G2.18c round 2, lead read)
 CL_0000043-marker	35054974	about basophils as a whole (FcepsilonRI-beta "in mast cells and basophils"), not the mature basophil: a broader population, the parent basophil	Opus 5.5 (G2.18b reviews round, lead read)
 CL_0000043-marker	18466030	about basophils as a whole ("basophils in control cases ... CD25 (dim)"), not the mature basophil: a broader population, the parent basophil	Opus 5.5 (G2.18b round 3, lead read)
+CL_0000912-function2	41342690	about the transcellular route (through the endothelial cell); GO:0035685 is defined as passage between endothelial tight junctions	CodeRabbit review on PR 283, coordinator (Opus 5.5) agreed
