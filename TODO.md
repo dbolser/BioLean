@@ -52,6 +52,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **C20 `seed_papers_with_sound_support` goes stale after a recheck** (code, tiny; CodeRabbit on PR 297).
+  `retained_summary` keeps the seed pass's `seed_*` keys (`scripts/evidence/link_evidence.py` ~1120), so Gaucher's
+  spasticity link says 1 seed paper sound while marks hold 2. Recompute it and `settled_by_seeds` from kept rows and
+  `link.seed_pmids` in `review` (its docstring says counts are rewritten), or rename the field to say "seed pass".
 - **G3.17g-a-next-2 MS and T1D: the checklists holding the 0.0 percent floor, and a full-text rerun** (small; from
   G3.17g-a-next). Both diseases' lowest share is still 0.0 percent because only genes were ever searched. The
   untouched checklists are MS symptoms 0 of 22, treatments 0 of 27, steps 0 of 13, and T1D symptoms 0 of 8,
@@ -1006,8 +1010,9 @@ Any time:
   Gaucher). A Gaucher review (PMID 28218669) gives infiltration by Gaucher cells as "the main cause of the cytopenia,
   splenomegaly, hepatomegaly". The lead turned it down under D5 (it names the term's two HPO parents, not the term).
   If both named together count as the term, Gaucher gains hepatosplenomegaly (symptoms 12 to 13 of 147, 8.2 to 8.8
-  percent): delete its row in `data/evidence/gaucher_disease/symptoms-rejected.tsv` and rerun `review` and
-  `skeleton_chains.py`.
+  percent): delete its row in `data/evidence/gaucher_disease/symptoms-rejected.tsv`, reset its mark in
+  `symptoms/marks.tsv` (now `sound=no`, "rejected in review"; `apply_recheck` skips such rows), reapply the Opus
+  recheck, then rerun `review` and `skeleton_chains.py`.
 
 - **Hemophilia A: keep the mechanistic clot -> bleed shape, or add direct factor-VIII-deficiency -> bleed links?**
   (G3.12i, PR below). The DisMech skeleton routes all 12 bleeds through "unstable fibrin clot formation" (step 6). A
