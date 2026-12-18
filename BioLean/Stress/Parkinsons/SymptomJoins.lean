@@ -79,5 +79,10 @@ def join_circuit_posturalTremor :=
 def join_aggregation_neuronLossCNS : Derivation (.effect inclusionAssembly .pos (.phenotype neuronLossCNS)) := lit aggregation_neuronLossCNS
 def join_aggregation_corticalAtrophy : Derivation (.effect inclusionAssembly .pos (.phenotype corticalAtrophy)) := lit aggregation_corticalAtrophy
 -- aggregation_globalBrainAtrophy: no statement, no join.
+def join_instability_frequentFalls :=
+  viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_instability)) (lit instability_frequentFalls)
+-- instability_lossOfAmbulation: no statement, no join.
+def join_levodopa_myoclonus : Derivation (.effect levodopa .pos (.phenotype myoclonus)) := lit levodopa_myoclonus
+-- circuit_diplopia: no statement, no join.
 
 end BioLean.Stress.Parkinsons

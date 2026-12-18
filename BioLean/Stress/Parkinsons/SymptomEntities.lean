@@ -70,4 +70,10 @@ def chronicConstipation : Entity .phenotype := ⟨"HP:0012450", "Chronic constip
 measure serotonergic function (transporter binding), not the raphe neuron loss of DisMech's step 11. -/
 def serotonergicTransmission : Entity .process := ⟨"GO:0099153", "synaptic transmission, serotonergic"⟩
 
+/-- G3.13n: four checklist symptoms that had no link. -/
+def frequentFalls : Entity .phenotype := ⟨"HP:0002359", "Frequent falls"⟩
+def lossOfAmbulation : Entity .phenotype := ⟨"HP:0002505", "Loss of ambulation"⟩
+def myoclonus : Entity .phenotype := ⟨"HP:0001336", "Myoclonus"⟩
+def diplopia : Entity .phenotype := ⟨"HP:0000651", "Diplopia"⟩
+
 end BioLean.Stress.Parkinsons

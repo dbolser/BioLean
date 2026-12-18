@@ -385,4 +385,27 @@ def aggregation_corticalAtrophy : Statement where
 
 -- aggregation_globalBrainAtrophy: no sound quote, no statement.
 
+def instability_frequentFalls : Statement where
+  id := "instability_frequentFalls"
+  text := "postural instability raises frequent falls"
+  claim := .effect posturalInstability .pos (.phenotype frequentFalls)
+  evidence := [
+    { pmid := 42723749, year := 2026, kind := .observational, polarity := .supports, note := "PD patients are particularly prone to recurrent falls due to postural instability and impaired motor control (13–15)." }
+  ]
+
+-- instability_lossOfAmbulation: no sound quote, no statement.
+
+def levodopa_myoclonus : Statement where
+  id := "levodopa_myoclonus"
+  text := "levodopa raises myoclonus"
+  claim := .effect levodopa .pos (.phenotype myoclonus)
+  evidence := [
+    { pmid := 1079721, year := 1975, kind := .observational, polarity := .supports, note := "Although directly related to daily dosage of levodopa, the myoclonus was specifically blocked by the serotonin antagonist, methysergide." },
+    { pmid := 77316, year := 1978, kind := .observational, polarity := .supports, note := "It is proposed that these myoclonic phenomena are the expression of the hypersensitivity of denervated catecholamine receptors in the brainstem to the stimulation of L-Dopa and Bromocryptin." },
+    { pmid := 8301877, year := 1993, kind := .observational, polarity := .supports, note := "Myoclonus was induced and enhanced by L-dopa, developing into generalized seizures." },
+    { pmid := 17216651, year := 2007, kind := .observational, polarity := .refutes, note := "As she had some features of parkinsonism, she was treated with carbidopa/levodopa and her myoclonus dramatically improved." }
+  ]
+
+-- circuit_diplopia: no sound quote, no statement.
+
 end BioLean.Stress.Parkinsons
