@@ -41,6 +41,8 @@ apply after it. Rows kept from an earlier marks.tsv (links that wait, or that `-
 written. `review` applies a recheck and the rejections to the marks already in `--out` and writes them, the summary's
 evidence counts and the Lean statements again, with no search and no model call. Before this option the recheck only removed quotes through `rejected.tsv`, so a quote the recheck turned to
 refutes kept the first checker's supports in Lean (G-INHBB-03, PR 125).
+Each row records the statement its checker judged (`statement` column, since G3.21a-d-i-e); a recheck row whose
+statement is no longer its link's (the link moved to another step or sign) is not applied, and is named on stderr.
 
 Cell statements (task G2.16b): a link with `"kind": "cell"` states one fact about an immune cell type instead of a
 causal link: `"effect"` is "is_a" (its parent type), "marker" (a marker it carries) or "function" (what it can do), and
@@ -107,6 +109,10 @@ MARK_COLUMNS = [
     "searcher_model", "checker_model", "checker_cost_usd",
 ]  # fmt: skip
 CELL_COLUMNS = ["object", "species"]  # cell statements only (G2.16b)
+# The statement a row's verdict was judged against, written by the checker since G3.21a-d-i-e, so a recheck made before
+# its link moved to another step or sign is not applied to the moved link (`load_recheck`). Older rows have none: the
+# column is written only when some row has it, so rewriting an older marks file does not touch every line.
+STATEMENT_COLUMN = "statement"
 CELL_EFFECTS = {"is_a": "is a kind of cell", "marker": "carries a marker", "function": "can do something"}
 SPECIES = ("human", "mouse", "rat", "other", "not stated")
 
@@ -905,11 +911,15 @@ def extract_quotes(link: Link, papers: list[Paper], searcher: Model, costs: Cost
     return out
 
 
+def statement(link: Link) -> str:
+    return f"{link.agent} {link.effect} {link.target}"
+
+
 def check_quote(link: Link, paper: Paper | None, cand: Candidate, checker: Model) -> dict[str, str]:
     """One marks-file row. The checker is called only for a quote found in its paper."""
     row = {c: "" for c in MARK_COLUMNS}
     row.update(id=cand.id, link=link.id, pmid=cand.pmid, proposed_stance=cand.stance, quote=cand.quote,
-               checker_cost_usd="0")  # fmt: skip
+               checker_cost_usd="0", **{STATEMENT_COLUMN: statement(link)})  # fmt: skip
     if paper is None:
         row.update(mark="irrelevant", sound="no", reason="paper not found in Europe PMC")
         return row
@@ -1039,7 +1049,7 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
 def write_marks(path: Path, rows: list[dict[str, str]], cells: bool = False) -> None:
     """The marks file; with `cells`, also the cell statements' object and species columns."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    cols = MARK_COLUMNS + CELL_COLUMNS * cells
+    cols = MARK_COLUMNS + CELL_COLUMNS * cells + [STATEMENT_COLUMN] * any(r.get(STATEMENT_COLUMN) for r in rows)
     with path.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, delimiter="\t", lineterminator="\n", extrasaction="ignore")
         w.writeheader()
@@ -1071,16 +1081,26 @@ VERDICT = ("mark", "sound", "study_type")  # a recheck that differs in any of th
 TWO_VOTE = ("immune_cells", "iei-steps")
 
 
-def load_recheck(path: Path | None, out: Path | None = None) -> dict[tuple[str, str, str], dict[str, str]]:
+def load_recheck(path: Path | None, out: Path | None = None,
+                 links: list[Link] = ()) -> dict[tuple[str, str, str], dict[str, str]]:  # fmt: skip
     """A recheck's marks (a `check` run's folder or marks.tsv), keyed by (link, pmid, quote): only quotes it found in
-    their paper and so checked. Refused for an `out` folder in `TWO_VOTE`."""
+    their paper and so checked. Refused for an `out` folder in `TWO_VOTE`. A row that records the statement it was
+    judged against is left out, and named, when that is no longer its link's statement in `links`: the link has moved
+    to another step or sign since, and the verdict answers another question (G3.21a-d-i-e: TREM2's vascular-amyloid
+    refutes would otherwise land on its neuroinflammation link). Rows from before the column are taken as they are."""
     if path is None:
         return {}
     if out is not None and out.name.startswith(TWO_VOTE):
         sys.exit(f"{out.name} is a first vote, joined to its recheck by cell_quotes.py or paper_steps.py: "
                  "do not merge the recheck into it (G2.20a)")
-    rows = read_tsv(path / "marks.tsv" if path.is_dir() else path)
-    return {(r["link"], r["pmid"], norm(r["quote"])): r for r in rows if r.get("found_in") not in (None, "", "not found")}
+    rows = [r for r in read_tsv(path / "marks.tsv" if path.is_dir() else path)
+            if r.get("found_in") not in (None, "", "not found")]  # fmt: skip
+    now = {k.id: statement(k) for k in links}
+    moved = [r for r in rows if r.get(STATEMENT_COLUMN) and r["link"] in now and r[STATEMENT_COLUMN] != now[r["link"]]]
+    for r in moved:
+        print(f"recheck {r['id'] or r['link']} ({r['pmid']}) not applied: judged against \"{r[STATEMENT_COLUMN]}\", "
+              f"the link now says \"{now[r['link']]}\"", file=sys.stderr)
+    return {(r["link"], r["pmid"], norm(r["quote"])): r for r in rows if r not in moved}
 
 
 def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str], dict[str, str]]) -> list[dict[str, str]]:
@@ -1102,6 +1122,8 @@ def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str]
             study = f", study {r['study_type']}" if r.get("study_type", "") != s.get("study_type", "") else ""
             r.update({k: s[k] for k in RECHECKED if k in s and k in r},
                      reason=f"{head}{before} said {r['mark']}, sound {r['sound']}{study}: {r['reason']}")  # fmt: skip
+            if s.get(STATEMENT_COLUMN):  # the verdict now on the row was judged against this statement
+                r[STATEMENT_COLUMN] = s[STATEMENT_COLUMN]
     return rows
 
 
@@ -1126,7 +1148,7 @@ def link_summary(link: Link, rows: list[dict[str, str]], costs: Costs, n_papers:
     sound = [r for r in mine if r["sound"] == "yes"]
     sup = sound_pmids(rows, link.id, "supports")
     return {
-        "link": link.id, "statement": f"{link.agent} {link.effect} {link.target}",
+        "link": link.id, "statement": statement(link),
         "papers_read": n_papers, "quotes_proposed": len(mine),
         "quotes_found_in_paper": sum(r["found_in"] not in ("", "not found") for r in mine),
         "sound_supports": len([r for r in sound if r["mark"] == "supports"]),
@@ -1296,7 +1318,7 @@ def earlier_summaries(out: Path, ids: set[str]) -> dict[str, dict[str, Any]]:
 
 
 def waiting_summary(link: Link, kept: list[dict[str, str]]) -> dict[str, Any]:
-    return {"link": link.id, "statement": f"{link.agent} {link.effect} {link.target}", "waiting": True,
+    return {"link": link.id, "statement": statement(link), "waiting": True,
             "earlier_rows_kept": sum(r["link"] == link.id for r in kept)}  # fmt: skip
 
 
@@ -1337,7 +1359,7 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     epmc = epmc or EuropePMC(cache, refetch_pubmed=getattr(a, "refetch_pubmed", False),
                              text_from=getattr(a, "full_text", None))  # fmt: skip
     rejected = load_rejections(Path(a.rejected) if getattr(a, "rejected", None) else None)
-    recheck = load_recheck(Path(a.recheck) if getattr(a, "recheck", None) else None, Path(a.out))
+    recheck = load_recheck(Path(a.recheck) if getattr(a, "recheck", None) else None, Path(a.out), every)
     calls = start_pending(a, searcher, checker, extractor)
     prior = earlier_rows(Path(a.out), {k.id for k in links}) if getattr(a, "keep_earlier", False) else []
     rows, per_link, c_s, c_c = [], [], 0.0, 0.0
@@ -1434,7 +1456,7 @@ def cmd_review(a: argparse.Namespace) -> dict[str, Any]:
     out = Path(a.out)
     links, lean_cfg = load_links(Path(a.links))
     rows = read_tsv(out / "marks.tsv")
-    rows = apply_rejections(apply_recheck(rows, load_recheck(Path(a.recheck) if a.recheck else None, out)),
+    rows = apply_rejections(apply_recheck(rows, load_recheck(Path(a.recheck) if a.recheck else None, out, links)),
                             load_rejections(Path(a.rejected) if a.rejected else None))  # fmt: skip
     summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
     by_id = {k.id: k for k in links}
