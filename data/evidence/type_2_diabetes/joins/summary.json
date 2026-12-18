@@ -721,16 +721,16 @@
   {
    "link": "G-INHBB",
    "statement": "INHBB (inhibin beta B, activin B) lowers Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
-   "papers_read": 24,
-   "quotes_proposed": 6,
-   "quotes_found_in_paper": 6,
+   "papers_read": 36,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
    "sound_supports": 1,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.024941,
-   "cost_checker_usd": 0.00477,
-   "cost_per_sound_quote_usd": 0.029711
+   "cost_searcher_usd": 0.035643,
+   "cost_checker_usd": 0.006238,
+   "cost_per_sound_quote_usd": 0.041881
   },
   {
    "link": "G-INS",
@@ -895,16 +895,16 @@
   {
    "link": "G-PIM3",
    "statement": "PIM3 (serine/threonine kinase PIM3) lowers Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
-   "papers_read": 24,
+   "papers_read": 40,
    "quotes_proposed": 2,
    "quotes_found_in_paper": 2,
    "sound_supports": 2,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.02466,
+   "cost_searcher_usd": 0.041625,
    "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": 0.01233
+   "cost_per_sound_quote_usd": 0.020813
   },
   {
    "link": "G-PNPLA3",
@@ -1053,16 +1053,16 @@
   {
    "link": "G-WIPI1",
    "statement": "WIPI1 (WD repeat domain phosphoinositide-interacting protein 1) lowers Mitochondrial dysfunction and oxidative stress (the step Mitochondrial Dysfunction and Oxidative Stress)",
-   "papers_read": 24,
+   "papers_read": 33,
    "quotes_proposed": 3,
    "quotes_found_in_paper": 3,
    "sound_supports": 1,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.019702,
+   "cost_searcher_usd": 0.030083,
    "cost_checker_usd": 0.001211,
-   "cost_per_sound_quote_usd": 0.020913
+   "cost_per_sound_quote_usd": 0.031294
   },
   {
    "link": "G-SLC2A2",
@@ -1119,12 +1119,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.198718,
- "cost_checker_usd": 0.058211,
- "links_not_run": 65,
+ "cost_searcher_usd": 0.107351,
+ "cost_checker_usd": 0.007449,
+ "links_not_run": 70,
  "links_waiting": 0,
  "sound_quotes": 161,
- "cost_total_usd": 0.256929,
+ "cost_total_usd": 0.1148,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
