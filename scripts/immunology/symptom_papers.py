@@ -16,6 +16,12 @@ DisMech). For each row, one (disease, immune HPO term) pair, checked against pap
               --checker-model opus`), into iei_symptom_papers.tsv. A quote counts (`accepted`) only when both mark it
               sound and supporting. import_iei.py reads only that file, so its `--check` stays offline.
 
+G2.9h adds the inborn errors no database gives a disease, with a step: the disease is the IUIS row's own
+(`import_iei.iuis_disease`, a local id), and the papers are its case reports. Their picks are in iei_case_picks.tsv
+(the term from the IUIS row's own HPO terms or the case report, the case reports as seed_pmids, found by hand in
+Europe PMC; UniProt's disease notes for these genes name other diseases, so they are not seeds unless they fit). Their
+links join the same links file and run, with `--ids` for the new ones, and `pin` pins them in the same file.
+
 Usage (the pending route of C13b; see TODO.md, top of Ready):
   uv run python scripts/immunology/symptom_papers.py candidates OUT.json
   uv run python scripts/immunology/symptom_papers.py links
@@ -40,6 +46,7 @@ import link_evidence as le  # noqa: E402
 
 DATA = ROOT / 'data' / 'immunology'
 PICKS = DATA / 'iei_symptom_picks.tsv'
+CASE_PICKS = DATA / 'iei_case_picks.tsv'  # G2.9h
 LINKS = DATA / 'iei_symptom_links.json'
 RUN = DATA / 'symptom_papers'
 HAIKU, OPUS = RUN / 'haiku' / 'marks.tsv', RUN / 'opus' / 'marks.tsv'
@@ -88,6 +95,20 @@ def seeds(diseases):
     return {d: list(out[d]) for d in diseases}
 
 
+def case_todo(labels):
+    """G2.9h's picked rows: no disease from a database (or the IUIS row's own, after the import), a step with a paper.
+    {row id: (local disease id, its label, the IUIS row)}; stops if a pick names another row or a term with another label."""
+    iuis = {r['id']: r for r in ii.tsv(DATA / 'iei.tsv')}
+    ok = {r['id'] for r in ii.tsv(DATA / 'iei_stated.tsv') if int(r['step_papers']) and r['hgnc_symbol']
+          and all(d.startswith(ii.CASE_DISEASE) for d in filter(None, r['diseases'].split('|')))}
+    out = {}
+    for p in tsv(CASE_PICKS):
+        if p['row'] not in ok: sys.exit(f'{CASE_PICKS.name}: {p["row"]} has a database disease or no step')
+        if labels.get(p['hpo_id']) != p['label']: sys.exit(f'{p["row"]}: {p["hpo_id"]} is not {p["label"]!r}')
+        out[p['row']] = (*ii.iuis_disease(iuis[p['row']]), iuis[p['row']])
+    return out
+
+
 def omim_of(r, diseases):
     ds = [d for d in r['diseases'].split('|') if d in diseases]
     if len(ds) != 1: sys.exit(f'{r["id"]}: {len(ds)} OMIM diseases; G2.9f takes one per row')
@@ -120,8 +141,20 @@ def lower(label):
     return label[:1].lower() + label[1:] if label[1:2].islower() else label
 
 
-def link_id(gene, omim):
-    return f'{gene}-{omim.removeprefix("OMIM:")}'
+def link_id(gene, disease):
+    return f'{gene}-{disease.removeprefix("OMIM:").removeprefix(ii.CASE_DISEASE)}'
+
+
+def meaning(gene, label, defn):
+    return (f'People with this disease have {lower(label)}{defn}. The link is a clinical feature of a '
+            f'genetic disease: the quote must name the disease or its gene defect (for example "{gene} '
+            f'deficiency", "{gene} mutations", "patients lacking the {gene} protein", or the disease\'s name) '
+            f'and the feature or a more specific form of it, and say that patients with the defect have, had or '
+            f'present with it, or that the disease is characterised by or associated with it (a disease\'s '
+            f'feature is such an association, so here it counts as the link); one patient in a case report '
+            f'counts. Not the link: a broader or a neighbouring '
+            f'feature, the feature only in a relative without the defect, only after treatment, only as a risk '
+            f'or in a differential diagnosis, or for another gene\'s disease.')
 
 
 def links(a):
@@ -145,20 +178,25 @@ def links(a):
             'id': link_id(gene, d), 'row': i, 'omim': d, 'hpo_id': t,
             'agent': f'{name} ({gene} defect)', 'effect': 'raises', 'target': labels[t],
             'context': f'{name} ({d}), an inborn error of immunity caused by {gene} variants; IUIS calls it "{iuis}"',
-            'meaning': (f'People with this disease have {lower(labels[t])}{defn}. The link is a clinical feature of a '
-                        f'genetic disease: the quote must name the disease or its gene defect (for example "{gene} '
-                        f'deficiency", "{gene} mutations", "patients lacking the {gene} protein", or the disease\'s name) '
-                        f'and the feature or a more specific form of it, and say that patients with the defect have, had or '
-                        f'present with it, or that the disease is characterised by or associated with it (a disease\'s '
-                        f'feature is such an association, so here it counts as the link); one patient in a case report '
-                        f'counts. Not the link: a broader or a neighbouring '
-                        f'feature, the feature only in a relative without the defect, only after treatment, only as a risk '
-                        f'or in a differential diagnosis, or for another gene\'s disease.'),
-            'seed_pmids': sd[d]})
+            'meaning': meaning(gene, labels[t], defn), 'seed_pmids': sd[d]})
+    stated = {r['id']: r for r in ii.tsv(DATA / 'iei_stated.tsv')}
+    picks = {p['row']: p for p in tsv(CASE_PICKS)}
+    for i, (d, name, iuis) in case_todo(labels).items():  # G2.9h
+        t, gene = picks[i]['hpo_id'], stated[i]['hgnc_symbol']
+        if t not in symptom_terms or t == ii.IMMUNE_ROOT: sys.exit(f'{i}: {t} is not an immune symptom term')
+        defn = f' ({defs[t].rstrip(".")})' if defs.get(t) else ''
+        out.append({
+            'id': link_id(gene, d), 'row': i, 'omim': d, 'hpo_id': t,
+            'agent': f'{iuis["disease"]} ({gene} defect)', 'effect': 'raises', 'target': labels[t],
+            'context': f'{iuis["disease"]}, an inborn error of immunity IUIS lists ({iuis["inheritance"]}) and no disease '
+                       f'database has yet, caused by {gene} variants; known from case reports',
+            'meaning': meaning(gene, labels[t], defn), 'seed_pmids': picks[i]['seed_pmids'].split('|')})
     LINKS.write_text(json.dumps({
         '_about': 'G2.9f: one link per inborn error with an OMIM disease and no immune symptom with a paper '
                   '(scripts/immunology/symptom_papers.py). The term is pinned in iei_symptom_picks.tsv; seed_pmids are '
-                  'the papers HPO cites for the disease and those its UniProt disease note cites (ECO:0000269).',
+                  'the papers HPO cites for the disease and those its UniProt disease note cites (ECO:0000269). '
+                  'G2.9h: then one per picked inborn error with a step and no database disease, its disease the IUIS '
+                  'row\'s own (`omim` holds its local id), seeded with its case reports (iei_case_picks.tsv).',
         'links': out}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     print(f'{len(out)} links, {sum(bool(o["seed_pmids"]) for o in out)} with seed papers '
           f'({sum(len(o["seed_pmids"]) for o in out)} in all), written to {LINKS.relative_to(ROOT)}')
@@ -174,6 +212,7 @@ def sound(a):
 def pin(a):
     ls = {k['id']: k for k in json.loads(LINKS.read_text(encoding='utf-8'))['links']}
     _, diseases, labels, _, _ = todo()
+    names = {d: x['name'] for d, x in diseases.items()} | {d: n for d, n, _ in case_todo(labels).values()}
     first = {(r['link'], r['pmid'], le.norm(r['quote'])): r for r in tsv(SOUND)}
     out = []
     for r in tsv(OPUS):
@@ -182,7 +221,7 @@ def pin(a):
         if not r['mark']: sys.exit(f'{r["link"]} {r["pmid"]}: no recheck yet (rerun the Opus check until 0 wait)')
         link = ls[r['link']]
         ok = r['sound'] == 'yes' and r['mark'] == 'supports'
-        out.append({'omim': link['omim'], 'disease': diseases[link['omim']]['name'], 'hpo_id': link['hpo_id'],
+        out.append({'omim': link['omim'], 'disease': names[link['omim']], 'hpo_id': link['hpo_id'],
                     'label': labels[link['hpo_id']], 'rows': link['row'], 'link': r['link'], 'pmid': r['pmid'],
                     'year': r['year'], 'title': r['title'], 'study_type': r['study_type'], 'quote': r['quote'],
                     'found_in': r['found_in'], 'verdict': 'accepted' if ok else 'rejected_on_recheck',
