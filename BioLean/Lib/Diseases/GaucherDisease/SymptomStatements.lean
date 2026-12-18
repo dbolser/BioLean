@@ -85,6 +85,16 @@ def st_neuronalDysfunctionAndLoss_spasticity_2 : Statement where
 
 -- st_visceralReticuloendothelialInfiltration_hepatosplenomegaly: no sound quote, no statement.
 
+-- st_splenomegaly_protuberantAbdomen: no sound quote, no statement.
+
+def st_hepatomegaly_protuberantAbdomen : Statement where
+  id := "st_hepatomegaly_protuberantAbdomen"
+  text := "hepatomegaly raises protuberant abdomen"
+  claim := .effect p_hepatomegaly .pos (.phenotype p_protuberantAbdomen)
+  evidence := [
+    { pmid := 18038146, year := 2008, kind := .review, polarity := .supports, note := "A combination of hepatomegaly and lax abdominal muscles leads to abdominal prominence." }
+  ]
+
 -- st_visceralReticuloendothelialInfiltration_nonimmuneHydropsFetalis: no sound quote, no statement.
 
 -- st_glucocerebrosidaseDeficiency_nonimmuneHydropsFetalis: no sound quote, no statement.
@@ -136,7 +146,27 @@ def st_macrophageInflammatoryMediatorRelease_decreasedTotalLeukocyteCount : Stat
     { pmid := 26345314, year := 2015, kind := .review, polarity := .supports, note := "Accumulation of Gaucher cells can also enhance production of inflammatory cytokines, which cause enlargement of the spleen and liver, destruction of bone, abnormalities of the lungs, and anemia, thrombocytopenia, and leukopenia.3–8" }
   ]
 
+-- st_visceralReticuloendothelialInfiltration_abnormalityOfCoagulation: no sound quote, no statement.
+
+-- st_boneInfarction_fever: no sound quote, no statement.
+
 -- st_visceralReticuloendothelialInfiltration_hypersplenism: no sound quote, no statement.
+
+def st_splenomegaly_hypersplenism : Statement where
+  id := "st_splenomegaly_hypersplenism"
+  text := "splenomegaly raises hypersplenism"
+  claim := .effect p_splenomegaly .pos (.phenotype p_hypersplenism)
+  evidence := [
+    { pmid := 40919116, year := 2025, kind := .observational, polarity := .supports, note := "Conventionally, GD patients develop secondary hypersplenism due to hepatosplenomegaly from glucocerebroside accumulation in the liver and spleen, which typically results in pancytopenia rather than thrombocytosis (6)." }
+  ]
+
+def st_splenomegaly_abdominalPain : Statement where
+  id := "st_splenomegaly_abdominalPain"
+  text := "splenomegaly raises abdominal pain"
+  claim := .effect p_splenomegaly .pos (.phenotype p_abdominalPain)
+  evidence := [
+    { pmid := 28218669, year := 2017, kind := .review, polarity := .supports, note := "Splenomegaly is observed in more than 90% of patients and is sometimes massive, with a spleen weighing up to several kilograms and causing abdominal pain or distension." }
+  ]
 
 -- st_neuronalGlycosphingolipidAccumulation_cerebralAtrophy: no sound quote, no statement.
 
@@ -178,6 +208,14 @@ def st_gaucherCellFormation_increasedCirculatingFerritinConcentration : Statemen
 
 -- st_visceralReticuloendothelialInfiltration_decreasedBodyWeight: no sound quote, no statement.
 
+def st_visceralReticuloendothelialInfiltration_abnormalPulmonaryInterstitialMorphology : Statement where
+  id := "st_visceralReticuloendothelialInfiltration_abnormalPulmonaryInterstitialMorphology"
+  text := "visceral reticuloendothelial infiltration raises abnormal pulmonary interstitial morphology"
+  claim := .effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_abnormalPulmonaryInterstitialMorphology)
+  evidence := [
+    { pmid := 40567527, year := 2025, kind := .observational, polarity := .supports, note := "Infiltrative lung involvement, including interstitial lung diseases and rapidly progressive lung consolidation, is caused by Gaucher cells infiltrating the perivascular, peribronchial, septal regions, and alveolar air spaces." }
+  ]
+
 -- st_glucocerebrosidaseDeficiency_cornealOpacity: no sound quote, no statement.
 
 def st_glucocerebrosidaseDeficiency_ichthyosis : Statement where
@@ -191,6 +229,10 @@ def st_glucocerebrosidaseDeficiency_ichthyosis : Statement where
 -- st_impairedSphingolipidCatabolism_ichthyosis: no sound quote, no statement.
 
 -- st_lysolipidReactiveBCellStimulation_increasedCirculatingImmunoglobulinConcentration: no sound quote, no statement.
+
+-- st_macrophageInflammatoryMediatorRelease_increasedCirculatingImmunoglobulinConcentration: no sound quote, no statement.
+
+-- st_visceralReticuloendothelialInfiltration_elevatedCirculatingAspartateAminotransferaseConcentration: no sound quote, no statement.
 
 def st_gaucherCellFormation_elevatedCirculatingCCL18Concentration : Statement where
   id := "st_gaucherCellFormation_elevatedCirculatingCCL18Concentration"

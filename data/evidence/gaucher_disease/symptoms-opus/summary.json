@@ -229,6 +229,34 @@
    "cost_per_sound_quote_usd": 0.068975
   },
   {
+   "link": "splenomegaly__protuberantAbdomen",
+   "statement": "Splenomegaly raises Protuberant abdomen",
+   "papers_read": null,
+   "quotes_proposed": 0,
+   "quotes_found_in_paper": 0,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0,
+   "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "hepatomegaly__protuberantAbdomen",
+   "statement": "Hepatomegaly raises Protuberant abdomen",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.049857,
+   "cost_per_sound_quote_usd": 0.024928
+  },
+  {
    "link": "visceralReticuloendothelialInfiltration__nonimmuneHydropsFetalis",
    "statement": "Visceral Reticuloendothelial Infiltration raises Nonimmune hydrops fetalis",
    "papers_read": null,
@@ -327,6 +355,34 @@
    "cost_per_sound_quote_usd": 0.05759
   },
   {
+   "link": "visceralReticuloendothelialInfiltration__abnormalityOfCoagulation",
+   "statement": "Visceral Reticuloendothelial Infiltration raises Abnormality of coagulation",
+   "papers_read": null,
+   "quotes_proposed": 0,
+   "quotes_found_in_paper": 0,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0,
+   "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "boneInfarction__fever",
+   "statement": "Bone Infarction raises Fever",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.05476,
+   "cost_per_sound_quote_usd": null
+  },
+  {
    "link": "visceralReticuloendothelialInfiltration__hypersplenism",
    "statement": "Visceral Reticuloendothelial Infiltration raises Hypersplenism",
    "papers_read": null,
@@ -339,6 +395,34 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.033443,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "splenomegaly__hypersplenism",
+   "statement": "Splenomegaly raises Hypersplenism",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.064429,
+   "cost_per_sound_quote_usd": 0.064429
+  },
+  {
+   "link": "splenomegaly__abdominalPain",
+   "statement": "Splenomegaly raises Abdominal pain",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.020274,
+   "cost_per_sound_quote_usd": 0.020274
   },
   {
    "link": "neuronalGlycosphingolipidAccumulation__cerebralAtrophy",
@@ -495,6 +579,20 @@
    "cost_per_sound_quote_usd": null
   },
   {
+   "link": "visceralReticuloendothelialInfiltration__abnormalPulmonaryInterstitialMorphology",
+   "statement": "Visceral Reticuloendothelial Infiltration raises Abnormal pulmonary interstitial morphology",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.028594,
+   "cost_per_sound_quote_usd": 0.028594
+  },
+  {
    "link": "glucocerebrosidaseDeficiency__cornealOpacity",
    "statement": "Glucocerebrosidase Deficiency raises Corneal opacity",
    "papers_read": null,
@@ -551,6 +649,34 @@
    "cost_per_sound_quote_usd": null
   },
   {
+   "link": "macrophageInflammatoryMediatorRelease__increasedCirculatingImmunoglobulinConcentration",
+   "statement": "Macrophage Inflammatory Mediator Release raises Increased circulating immunoglobulin concentration",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.062352,
+   "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "visceralReticuloendothelialInfiltration__elevatedCirculatingAspartateAminotransferaseConcentration",
+   "statement": "Visceral Reticuloendothelial Infiltration raises Elevated circulating aspartate aminotransferase concentration",
+   "papers_read": null,
+   "quotes_proposed": 0,
+   "quotes_found_in_paper": 0,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0,
+   "cost_per_sound_quote_usd": null
+  },
+  {
    "link": "gaucherCellFormation__elevatedCirculatingCCL18Concentration",
    "statement": "Gaucher Cell Formation raises Elevated circulating CCL18 concentration",
    "papers_read": null,
@@ -594,10 +720,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.988589,
+ "cost_checker_usd": 2.268855,
  "links_waiting": 0,
- "sound_quotes": 42,
- "cost_total_usd": 1.988589,
- "cost_per_sound_quote_usd": 0.047347,
- "checker_cost_per_sound_quote_usd": 0.047347
+ "sound_quotes": 47,
+ "cost_total_usd": 2.268855,
+ "cost_per_sound_quote_usd": 0.048274,
+ "checker_cost_per_sound_quote_usd": 0.048274
 }

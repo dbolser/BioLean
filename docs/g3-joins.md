@@ -9496,6 +9496,103 @@ of reach.
 Rerun (cached): as -a's recipe, with
 `NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
 
+## G3.15p-gaucher-next-c: Gaucher disease, the last reachable visceral and blood signs
+
+**Gaucher disease symptoms 26 to 31 of 147 (17.7 to 21.1 percent), still its lowest share.** Ten more symptoms were
+placed by hand and searched; five joined: hypersplenism and abdominal pain off splenomegaly, protuberant abdomen off
+hepatomegaly, interstitial lung disease (HPO's abnormal pulmonary interstitial morphology) off visceral infiltration,
+and fatigue off anemia. Gene 1 of 1, treatments 4 of 5 and steps 16 of 21 as before.
+
+**Step out (TODO rule 4).** No import places any of these under a step that a sound quote could name (HPO's anatomy
+puts hypersplenism under visceral infiltration, searched in G3.15p with no sound quote; its is_a puts raised
+immunoglobulin under the B-cell step, the same). So each is a hand placement, mostly under an already-joined symptom
+(splenomegaly, hepatomegaly, anemia), the `viaPhenotype` shape that took the bleeding signs in -b.
+
+**Code.** `symptom_placement.py` used a term's `HAND` entry only when no import placed it. A term's own `HAND` entry
+now adds to the import's steps (a `HAND_BRANCH` still places only what no import places), so hypersplenism and raised
+immunoglobulin could take a second placement. Rerunning `links` for the six other diseases with `HAND` entries
+adds or drops no link (only their seed lists drift with the cache, not committed). Fatigue and bone pain
+are skeleton symptoms (DisMech names them), so they took hand links in `gaucher_disease_links.json` (G3.15m's shape):
+a new `anemia__fatigue`, and `boneInfarction__bonePain` searched again wider (24 papers, `--search-anyway`).
+
+**Search.** -b's recipe: Opus queries and extraction, Haiku checker, 12 papers a link (24 for the two skeleton links),
+`--keep-earlier`, PMC full text (`--full-text pmc`; Europe PMC full text returned 503). Seeds are the top Europe PMC
+hits of one proximity query a link (`HAND_SEEDS`; not read by a person). Then an Opus recheck of every quote in both
+files (`check` without `--ids`), `review`, `skeleton_chains.py` (64 derivations). Cost $3.90 search, $2.40 recheck,
+~$6.30 total. Gaucher is a small disease: a link needs 1 sound paper.
+
+| link | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Splenomegaly -> hypersplenism | 2 | 1 | 1 | 1: 40919116 |
+| Splenomegaly -> abdominal pain | 1 | 1 | 1 | 1: 28218669 |
+| Hepatomegaly -> protuberant abdomen | 2 | 1 | 2 | 1: 18038146 |
+| Visceral Reticuloendothelial Infiltration -> interstitial lung disease | 1 | 1 | 1 | 1: 40567527 |
+| Anemia -> fatigue | 4 | 0 | 1 | 1: 43005340 |
+| Splenomegaly -> protuberant abdomen | 0 | 0 | 0 | none |
+| Visceral Reticuloendothelial Infiltration -> raised AST | 0 | 0 | 0 | none |
+| Visceral Reticuloendothelial Infiltration -> abnormality of coagulation | 0 | 0 | 0 | none |
+| Macrophage Inflammatory Mediator Release -> raised immunoglobulin | 2 | 0 | 0 | none |
+| Lysolipid-Reactive B-Cell Stimulation -> raised immunoglobulin (again) | 2 | 0 | 0 | none |
+| Bone Infarction -> fever | 2 | 0 | 0 | none |
+| Bone Infarction -> bone pain (again, 24 papers) | 6 | 0 | 0 | none |
+
+- **Joined.** 40919116: "GD patients develop secondary hypersplenism due to hepatosplenomegaly". 28218669: splenomegaly
+  "sometimes massive, with a spleen weighing up to several kilograms and causing abdominal pain or distension".
+  18038146: "Protuberance of the abdomen and hernias caused by progressive hepatosplenomegaly are common" and
+  "hepatomegaly and lax abdominal muscles leads to abdominal prominence". 40567527: "interstitial lung diseases ... is
+  caused by Gaucher cells infiltrating the perivascular, peribronchial, septal regions, and alveolar air spaces".
+  Fatigue rests on one **general** sentence (43005340, anaemia in pregnancy): "Anemia is also often characterized by
+  clinical manifestations such as breathlessness and fatigue"; Haiku turned it down, Opus kept it under the "in this
+  disease or in general" clause. It is the weakest join here.
+- **Did not join (5 symptoms).** Raised AST and coagulation abnormality: no quote extracted (papers list them, never
+  with a cause). Raised immunoglobulin: both quotes on each route are hedged ("It has been proposed ... may account
+  for") or name an upstream agent (injected lipids acting through NKT cells). Fever and bone pain off bone infarction:
+  papers put infarcts, pain and fever side by side ("may be associated with", "may present with"), never as cause.
+- **Avascular necrosis is one step away.** HPO gives "Bone infarction" as an exact synonym of avascular necrosis
+  (HP:0010885), and step 19 is Bone Infarction, reached by one sound link from Gaucher cell formation (41035386). A
+  mapping row (as -a's for steps 2 and 9) does not count it yet: `step_symptom_reached` reads only chains that end at a
+  symptom, and no sound link leaves step 19. The row was tried and removed; it joins as soon as any link out of Bone
+  Infarction does.
+- **Cautions.** No person has checked the marks. Each join rests on one paper. Opus rescued fatigue (Haiku 0) and
+  strengthened protuberant abdomen; it agreed with Haiku elsewhere.
+
+**Ceiling.** -a's random sample put the reachable share near 30 of 110 unplaced; -b and -c together placed and searched
+21 and joined 14. What is left is mostly CNS, ocular, dysmorphic and fetal signs, plus a few with no stated mechanism
+(raised AST, coagulation, gallstones, growth delay). The blood and visceral branch looks spent.
+
+Rerun (cached):
+
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease
+    uv run python scripts/diseases/skeleton_links.py gaucher_disease
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json
+    NEW=splenomegaly__hypersplenism,splenomegaly__protuberantAbdomen,hepatomegaly__protuberantAbdomen,\
+    splenomegaly__abdominalPain,visceralReticuloendothelialInfiltration__elevatedCirculatingAspartateAminotransferaseConcentration,\
+    visceralReticuloendothelialInfiltration__abnormalityOfCoagulation,\
+    visceralReticuloendothelialInfiltration__abnormalPulmonaryInterstitialMorphology,\
+    macrophageInflammatoryMediatorRelease__increasedCirculatingImmunoglobulinConcentration,\
+    lysolipidReactiveBCellStimulation__increasedCirculatingImmunoglobulinConcentration,boneInfarction__fever
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $NEW --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 12 --link-workers 3 --workers 2 \
+        --full-text pmc --keep-earlier
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/gaucher_disease_links.json \
+        --ids anemia__fatigue,boneInfarction__bonePain --out $D/links --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/Statements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --max-papers 24 --link-workers 2 --workers 2 --full-text pmc --keep-earlier --search-anyway
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # no --ids
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/gaucher_disease_links.json \
+        --quotes $D/links/marks.tsv --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/gaucher_disease_links.json \
+        --out $D/links --recheck $D/opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
+        BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
+        $L BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+
 ## G3.21a-n: colorectal, the 4 one-support genes chased; SMAD7 joins, gene floor 12.7 -> 14.5 percent
 
 **Genes 7 -> 8 of 55 (12.7 -> 14.5 percent): SMAD7 joined; the colorectal measure rises 12.7 -> 14.5, genes still the
