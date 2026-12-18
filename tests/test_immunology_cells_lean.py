@@ -432,6 +432,32 @@ def test_candidate_marker_quotes_need_a_pinned_candidate():
         ic.quote_rows, ic.QUOTES = old
 
 
+def test_candidate_function_quotes_keep_the_pinned_relation(tmp_path, monkeypatch):
+    """G2.19g: a candidate function is pinned capable_of or participates_in; a quote counts only under its pinned
+    relation, and a row with any other relation, or a pair pinned twice with two relations, stops the import."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import import_cl as ic
+    head = 'cell\tlabel\tgo_id\tgo_label\trel\tsource\tseed_pmids\n'
+    cand = tmp_path / 'c.tsv'
+    cand.write_text(head + 'CL:2\tc\tGO:1\tc proliferation\tRO:0000056\ts\t\n'
+                    'CL:2\tc\tGO:2\tc chemotaxis\tRO:0002215\ts\t\n')
+    monkeypatch.setattr(ic, 'CANDIDATES', cand)
+    assert ic.candidate_functions() == {('CL:2', 'GO:1'): 'RO:0000056', ('CL:2', 'GO:2'): 'RO:0002215'}
+    row = lambda rel, go: {'cell': 'CL:2', 'statement': 'function', 'rel': rel, 'object': go, 'species': 'human',
+                           'pmid': '5', 'quote': 'q'}
+    facts = {'CL:2': {g: [] for g in ic.GROUPS}}
+    monkeypatch.setattr(ic, 'QUOTES', SCRIPT)  # any existing path
+    monkeypatch.setattr(ic, 'quote_rows', lambda: [row('RO:0000056', 'GO:1'), row('RO:0002215', 'GO:2')])
+    got, _ = ic.cell_quotes({'CL:2'}, facts)
+    assert set(got['CL:2']) == {('functions', 'RO:0000056', 'GO:1', False), ('functions', 'RO:0002215', 'GO:2', False)}
+    monkeypatch.setattr(ic, 'quote_rows', lambda: [row('RO:0002215', 'GO:1')])
+    with pytest.raises(SystemExit, match='nor a candidate'): ic.cell_quotes({'CL:2'}, facts)
+    cand.write_text(head + 'CL:2\tc\tGO:1\tc proliferation\tRO:0002216\ts\t\n')
+    with pytest.raises(SystemExit, match='rel'): ic.candidate_functions()
+    cand.write_text(head + 'CL:2\tc\tGO:1\tx\tRO:0000056\ts\t\nCL:2\tc\tGO:1\tx\tRO:0002215\ts\t\n')
+    with pytest.raises(SystemExit, match='two relations'): ic.candidate_functions()
+
+
 def test_candidate_marker_rows_pass_d9():
     """The committed candidate markers pass import_cl's rules (D9 among them); skipped without the cached cl.obo."""
     sys.path.insert(0, str(SCRIPT.parent))

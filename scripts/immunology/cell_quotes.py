@@ -310,7 +310,8 @@ def candidate_rows():
 
 
 def candidate_statements(terms, hub):
-    """One `function` statement per cell of CANDIDATES: its objects the cell's candidate GO processes (capable_of),
+    """One `function` statement per cell of CANDIDATES: its objects the cell's candidate GO processes (capable_of, or
+    participates_in since G2.19g, as each row pins),
     its seeds the candidates' papers, then the cell's definition, comment and HuBMAP papers, at most SEEDS. A cell's
     rows in a later block than its first make a statement of their own (id `-function2`, `-function3`, ...), so a new
     batch never changes, or reruns, a statement an earlier batch searched (G2.19f batch 2)."""
@@ -329,7 +330,7 @@ def candidate_statements(terms, hub):
         links.append({'id': f'{c.replace(":", "_")}-function' + (str(n + 1) if n else ''), 'kind': 'cell', 'agent': terms[c]['name'],
                       'effect': 'function', 'targets': [r['go_label'] for r in rows], 'need': 1, 'meaning': meaning,
                       'seed_pmids': list(dict.fromkeys(own + kin + hubp))[:SEEDS], 'cell': c,
-                      'objects': {r['go_label']: {'rel': 'RO:0002215', 'curie': r['go_id']} for r in rows}})
+                      'objects': {r['go_label']: {'rel': r['rel'], 'curie': r['go_id']} for r in rows}})
     return links
 
 
