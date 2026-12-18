@@ -1232,6 +1232,22 @@
    "seed_pmids": [
     "35657354"
    ]
+  },
+  {
+   "id": "RHOG-RHOG_deficiency.AR",
+   "row": "RHOG / RHOG deficiency / T4.1",
+   "omim": "BIOLEAN:iei.RHOG_deficiency.AR",
+   "hpo_id": "HP:0025807",
+   "agent": "RHOG deficiency (RHOG defect)",
+   "effect": "raises",
+   "target": "Decreased natural killer cell degranulation",
+   "context": "RHOG deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by RHOG variants; known from case reports",
+   "meaning": "People with this disease have decreased natural killer cell degranulation (Abnormal decrease of NK cell degranulation in response to stimulation, commonly measured through surface CD107a expression in response to cocultivation with a murine cell line. Other methods may be used by different laboratories). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"RHOG deficiency\", \"RHOG mutations\", \"patients lacking the RHOG protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "33513601",
+    "41608114",
+    "42622508"
+   ]
   }
  ]
 }

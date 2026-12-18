@@ -50,14 +50,14 @@
    "link": "lysosomalGb3AndLysoGb3Accumulation__elevatedCirculatingGlobotriaosylceramideConcentration",
    "statement": "Lysosomal Gb3 and lyso-Gb3 accumulation raises Elevated circulating globotriaosylceramide concentration",
    "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
+   "cost_checker_usd": 0.025491,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -540,14 +540,14 @@
    "link": "ocularGlycosphingolipidDeposition__corneaVerticillata",
    "statement": "Ocular glycosphingolipid deposition raises Cornea verticillata",
    "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
+   "cost_checker_usd": 0.024826,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -734,12 +734,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.0,
+ "cost_checker_usd": 0.050317,
  "links_waiting": 0,
- "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-02812a70-0350ac19439ba15e/161c7121-0cb6-4b2c-be3c-676ae6f8048c/scratchpad/pending2.json",
  "sound_quotes": 177,
- "cost_total_usd": 0.0,
- "cost_per_sound_quote_usd": 0.0,
- "checker_cost_per_sound_quote_usd": 0.0
+ "cost_total_usd": 0.050317,
+ "cost_per_sound_quote_usd": 0.000284,
+ "checker_cost_per_sound_quote_usd": 0.000284
 }
