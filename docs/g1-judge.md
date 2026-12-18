@@ -1756,6 +1756,11 @@ draws said so before). The row is in part, but its claims are now true. The text
 radiotherapy as well as surgery) was stated in all 3 draws before; with F2 and F4 reworded, all 3 new draws say the claims
 give the treatments only "in some cases" and the return only against benign tumours. Opus calls the row whole.
 
+**G1.13q (2026-12-18): the return half was a label.** Claim f31 existed, but `BLN:high_recurrence` read back as "greater
+chance of return than a benign tumour"; relabelled "high likelihood of return after treatment". The 3 new Haiku draws
+no longer cite the return, and miss F5 and F7 on "in some cases" against "often" (`Quantifier` has only some and most;
+G1.13q-a). Opus: whole. Facts stated 764 to 763. Subagent route, $0: 3 Haiku draws, 1 Opus call; selector unchanged.
+
 **Controls.** With its own facts as claims, Haiku finds all of them on all 121 rows. Drop-one is now exact on
 3.6.1.2-1 (it was an exception), so 5 exceptions remain. Opus drop-one on 3.1 is exact. Two control answers came from batches
 that held several calls, and both were wrong: the positive control of 3.6.1.2-1 missed F3, giving the reason of the
