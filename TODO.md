@@ -50,7 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- C16-b split `A_kinds` and `B_leave_one_out` per filter entry (Opus, branch t3/213f4f83, 2026-12-18)
 - G2.9h-b symptoms from case reports, the remaining genes (Opus, coordinator 2026-12-18 00:3x UTC)
 - G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
 
@@ -61,6 +60,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **C19-b Point old "see CHANGELOG <date>" references at fragments** (tiny, optional; from C19). Docs and Lean comments
   say "CHANGELOG 2026-10-27 (M1)"; `ls changelog.d/2026-10-27-*` finds them, so only fix if someone gets lost. Lean
   comments left alone on purpose (editing `Derivation.lean` rebuilds most of the library).
+- **C16-c Measure the other Attack and Attack2 modules theorem by theorem** (code, small; from C16-b, PR 281).
+  Only both Neurogenesis modules have been split; `Attack2.Amyloid` ran at 6.5 GB on 2026-12-17. Run
+  `uv run scripts/dev/theorem_peaks.py <file> - <theorems>` and put `decide_each` (it now splits `List.filter`
+  equations too) on any theorem well above the file's no-proof floor. `Attack2.Neurogenesis` (6.2 GiB) is the
+  next peak after it.
+
 - **G3.15ad-c Phenylketonuria: a mapping row for hyperphenylalaninemia** (tiny; from G3.15ad-b, PR 261). The checklist
   symptom HP:0004923 is the DisMech step "Hyperphenylalaninemia" by name; add the row to a new
   `data/diseases/mappings/phenylketonuria.tsv` when its links get statements (none yet), so `step_symptom_reached` joins it.
