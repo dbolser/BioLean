@@ -60,6 +60,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   wild type). If 2 supporting papers stand, PLCG2 joins step 5 and Alzheimer's genes go from 17 to 18 of 51 (35.3
   percent); the lowest share then becomes symptoms (34.9). Decide with a third Opus draw on these 3 quotes or by a
   person reading them; scratch marks are rebuilt by the G3.15k-c rerun commands. `docs/g3-joins.md`, "G3.15k-c".
+- **G3.15ah-a Rett syndrome: the 14 unsampled unplaced symptoms** (small; from G3.15ah). Symptoms 18 of 46 (39.1
+  percent) set Rett's lowest. G3.15ah sampled 10 of the 24 unplaced (3 reachable, 2 joined); by the same shapes the
+  likeliest of the other 14 are dystonia and bradykinesia (late motor stage), EEG abnormality (step 8), feeding
+  difficulties and gastroesophageal reflux (brainstem). Proximity search each, place the reachable ones by hand, search
+  as G3.15ah. Abnormal T-wave, prolonged QTc and coldness need an autonomic step the skeleton lacks: ask whether one
+  hand step (autonomic dysfunction) is worth adding. `docs/g3-joins.md`, "G3.15ah".
+- **G3.15ah-b Rett syndrome: 7 placed symptoms still unjoined** (small; from G3.15ah). Progressive microcephaly, motor
+  stereotypy, gait ataxia, gait apraxia, profound intellectual disability and motor deterioration have links but no
+  sound quote after 12 papers each (global developmental delay waits on G3.15ae-a). Rett papers list these signs without
+  a cause; try full-text sentence seeds (G3.15ag's route) before more keyword search. `docs/g3-joins.md`, "G3.15ah".
 - **G3.23 Propose step placements for unmodelled HPO symptoms by ontology, not by hand** (step out, code, small;
   from coordinator 2026-12-18). Rett (G3.15ah) and Alzheimer's (G3.21a-d) each placed checklist symptoms on steps by
   hand. Write a proposer: for each checklist HPO term not in a disease model, walk its HPO ancestors and its HPO/UBERON
@@ -73,11 +83,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   infarct with bone pain (any disease), seed the hits, rerun. Then the CNS, ocular, dysmorphic and fetal signs are what
   is left. Osteoarthritis (HP:0002758) has good Gaucher quotes (41146229) but HPO marks it occasional, so it is off the
   147. `docs/g3-joins.md`, "G3.15p-gaucher-next-d".
-- **G3.15ah Rett syndrome: place the 33 checklist symptoms not in the model** (medium; from G3.15ag). Symptoms 12 of
-  46 (26.1 percent) set Rett's lowest, and the model holds only 13 of the 46, so no search on existing links can lift
-  it past 28.3 percent. Place the unmodelled HPO terms by hand on the 10 steps (as G3.21a-d did for Alzheimer's), then
-  search them with PMC full-text sentence seeds (G3.15ag's route: Europe PMC query, NCBI `efetch`, keep sentences naming
-  both ends). `docs/g3-joins.md`, "G3.15ag".
 - **G3.12r-c Cystic fibrosis: azithromycin's anti-inflammatory evidence, deeper search** (tiny; from G3.12r-b). Azithromycin sits on step 10 (neutrophilic airway inflammation) but found 0 quotes at 12 papers (G3.12r-b). Its anti-inflammatory role in CF is real; search deeper (more papers, or sputum/BAL neutrophil, neutrophil elastase and IL-8 terms) for 2 quotes that it lowers airway neutrophilic inflammation in CF. Treatments 10 of 11; joining it would make 11 of 11, but symptoms (8 of 21) remain the floor. `docs/g3-joins.md`, "G3.12r-b".
 
 - **G1.9i-d Size lowers the ratio, by proof** (code, small; from G1.9i-b). `equationEffect` now proves the 7 effects
@@ -283,7 +288,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Friedreich ataxia (14),
   adrenoleukodystrophy (11), achondroplasia (9; G3.15y-b wrote its links file, so step 1 is done and its 2 hand
   links are read: pass `--ids` for the 9 import links, or a Haiku rerun overwrites their Opus marks); then
-  cystinosis (24) and Rett syndrome (9) once their G3.15b search
+  cystinosis (24) and ~~Rett syndrome (9)~~ (done, G3.15ah) once their G3.15b search
   has merged (the seeds are the papers that search quoted; without it only HPO's cited papers seed). Steps, all in
   `docs/g3-joins.md`, "G3.15c" (commands at its end, with the slug and module changed):
   (1) `uv run python scripts/diseases/symptom_placement.py links <slug>` (fetches the earlier quoted papers once; Fabry's
