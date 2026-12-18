@@ -50,7 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- C16-b split heavy filter proofs (Opus, coordinator 2026-12-18 02:3x UTC)
 - G1.9i-a products and quotients in Formula (Opus, coordinator 2026-12-18 02:5x UTC)
 - G2.9h-b batch 3 inborn-error symptoms (Opus, coordinator 2026-12-18 05:3x UTC)
 - G3.8p-fix PR 285 review fixes: wheeze evidence names the wrong agent; chain endpoint dedupe (Opus, coordinator 2026-12-18 05:5x UTC)
