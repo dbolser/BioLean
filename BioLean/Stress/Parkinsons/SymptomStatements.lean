@@ -408,4 +408,22 @@ def levodopa_myoclonus : Statement where
 
 -- circuit_diplopia: no sound quote, no statement.
 
+def freezing_frequentFalls : Statement where
+  id := "freezing_frequentFalls"
+  text := "freezing of gait raises frequent falls"
+  claim := .effect freezingOfGait .pos (.phenotype frequentFalls)
+  evidence := [
+    { pmid := 23533953, year := 2013, kind := .review, polarity := .supports, note := "In particular, freezing of gait as measured by the UPDRS item 14 was associated with increased risk of recurrent falls [23]." },
+    { pmid := 41772259, year := 2026, kind := .observational, polarity := .supports, note := "FOG leads to frequent falls [3] and heavily impacts quality of life [4]." }
+  ]
+
+def aggregation_myoclonus : Statement where
+  id := "aggregation_myoclonus"
+  text := "alpha-synuclein aggregation raises myoclonus"
+  claim := .effect inclusionAssembly .pos (.phenotype myoclonus)
+  evidence := [
+    { pmid := 41792827, year := 2026, kind := .observational, polarity := .supports, note := "In such cases, Lewy body (LB) pathology was associated with a higher frequency of classical clinical features, such as parkinsonism and visual hallucinations, as well as with atypical signs like myoclonus [21, 23–24]." },
+    { pmid := 41987879, year := 2026, kind := .review, polarity := .supports, note := "The high frequency of myoclonus in DLB may relate to the prominent involvement of brainstem and cortical motor circuits by alpha-synuclein pathology (Caviness et al., 2010)." }
+  ]
+
 end BioLean.Stress.Parkinsons

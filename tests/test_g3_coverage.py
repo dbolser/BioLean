@@ -112,14 +112,16 @@ def test_real_repo_g3_baseline() -> None:
     # G3.13g raised symptoms to 30 of 58 (dystonia, monotonic speech, visual hallucination); still the lowest share.
     # G3.13i raised symptoms to 33 of 58 (hyperactive bladder, postural tremor, neuronal loss); still the lowest share.
     # G3.13n raised symptoms to 34 of 58 (myoclonus, levodopa-induced); still the lowest share.
-    assert pd.lowest_share == 34 / 58  # 33 / 58 before G3.13n; 30 / 58 before G3.13i; 27 / 58 before G3.13g; genes 18 / 39 before G3.17s
+    # G3.13n-a raised symptoms to 35 of 58 (frequent falls off freezing of gait); still the lowest share.
+    assert pd.lowest_share == 35 / 58  # 34 / 58 before G3.13n-a; 33 / 58 before G3.13n; 30 / 58 before G3.13i; 27 / 58 before G3.13g; genes 18 / 39 before G3.17s
 
     # G3.13c: sleep disturbance, anxiety, fatigue, dyskinesia; G3.16e: constipation, autonomic dysfunction;
     # G3.13e: depression (serotonergic route), hyposmia; G3.13f: dementia, micrographia, weak voice, urinary urgency
     # G3.13g: +dystonia, +monotonic speech (41682687, read for weak voice), +visual hallucination (contested)
     # G3.13i: new links +spastic/hyperactive bladder, +postural tremor, +neuronal loss in the CNS
     # G3.13n: new links +myoclonus (levodopa); frequent falls 1 paper; diplopia, loss of ambulation none
-    assert pd.checklists["symptoms"].covered == 34  # 33 before G3.13n; 30 before G3.13i; 27 before G3.13g; G3.16d: +hallucinations, +dysphagia
+    # G3.13n-a: new links +frequent falls (freezing of gait); myoclonus also by alpha-synuclein aggregation
+    assert pd.checklists["symptoms"].covered == 35  # 34 before G3.13n-a; 33 before G3.13n; 30 before G3.13i; 27 before G3.13g; G3.16d: +hallucinations, +dysphagia
     assert pd.checklists["symptoms"].total == 58
     assert pd.checklists["symptoms"].unfiltered_total == 82
     assert pd.checklists["genes"].covered == 27  # G3.8 (11); G3.17f: FYN, SH3GL2, STK39; G3.17p: RIT2, APOE; G3.17q: GPNMB, RAB29;
@@ -449,7 +451,7 @@ def test_cli_uv_run_entrypoint() -> None:
     )
     assert proc.returncode == 0
     assert "parkinsons" in proc.stdout
-    assert "58.6% (34/58)" in proc.stdout
+    assert "60.3% (35/58)" in proc.stdout
     assert "92.1% (35/38)" in proc.stdout
 
 

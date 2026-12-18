@@ -1906,6 +1906,55 @@ shuffling gait has no better odds than its parent.
     uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
     uv run python scripts/coverage/g3.py --disease parkinsons
 
+## G3.13n-a: Parkinson's, frequent falls off freezing of gait; myoclonus's own route
+
+**Symptoms 34 to 35 of 58 (58.6 to 60.3 percent): frequent falls joins.** Symptoms still set Parkinson's lowest share;
+treatments (18 of 27, 66.7) are next. Genes 27 of 39 and steps 35 of 38 are unchanged.
+
+Two second links, each beside a first link that G3.13n placed:
+- **Freezing of gait raises frequent falls** (`S-frequentFallsFreezing`, `freezing_frequentFalls`): symptom to symptom,
+  chained `viaPhenotype` onto the circuit -> freezing of gait derivation, as postural instability's link. The meaning
+  keeps G3.13n's line: plain falls is the broader symptom.
+- **Alpha-synuclein aggregation raises myoclonus** (`S-myoclonusAggregation`, `aggregation_myoclonus`, step 4): the
+  disease's own route, for PARK1 and the Lewy body diseases, beside *levodopa raises myoclonus*. MSA, Alzheimer's,
+  corticobasal and drug-induced myoclonus are excluded in the meaning.
+
+**Route.** As G3.13n: Opus searcher, extractor and checker, batch 4, `--full-text pmc`, 24 and 25 papers; about $1.50.
+Every quote read by hand against D5, then a separate Opus read of all 8 quotes with the meanings and no prior marks
+(agreed with the checker on all 8).
+
+| link | papers read | quotes | sound papers |
+|---|---|---|---|
+| freezing of gait raises frequent falls | 24 | 4 | **2** (41772259, 23533953) |
+| alpha-synuclein aggregation raises myoclonus | 25 | 4 | **2** (41987879, 41792827), both weak |
+
+**The D5 read.**
+- **Frequent falls: joined.** 41772259 (introduction of an rs-fMRI study of freezing): "FOG leads to frequent falls".
+  23533953 (systematic review of recurrent falls in Parkinson's): freezing of gait "was associated with increased risk of
+  recurrent falls". Not sound: the same review's list of risk factors (a list, no relation for freezing alone) and
+  34887830 (a freezing questionnaire predicts multiple falls: an instrument, as G3.13n's balance tests).
+- **Myoclonus by aggregation: 2 papers, both weak.** 41987879 (review): myoclonus in dementia with Lewy bodies "may
+  relate to the prominent involvement of brainstem and cortical motor circuits by alpha-synuclein pathology", hedged and
+  citing Caviness 2010. 41792827 (cohort of non-prion rapidly progressive dementias): Lewy pathology "was associated
+  with ... atypical signs like myoclonus", where mixed pathology is likely. Not sound: 40797227 (A53T mice; the
+  myoclonus went with tau ablation) and 40702589 (Caribbean atypical parkinsonism, a tauopathy, reasoning from the sign
+  back to the pathology). Myoclonus was already covered by levodopa; it now no longer depends on that link, so the
+  Blocked-on-Dan provenance question no longer moves the count.
+
+**Not done.** Diplopia through a convergence-insufficiency intermediate (G3.13n-b). Loss of ambulation is dropped (0
+quotes in 29 papers).
+
+**Read-outs (Parkinson's).** 127 links (125), 117 at the bar (115); 509 quotes (505), 91 human (89).
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python scripts/diseases/symptom_seeds.py ${P}_symptom_links.json data/diseases/checklists/parkinsons/symptoms.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --link-workers 2 --full-text pmc \
+        --ids S-frequentFallsFreezing,S-myoclonusAggregation
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --disease parkinsons
+
 ## G3.13j: Parkinson's, the 5 symptom links G3.13i placed that found nothing
 
 **No change: symptoms stay 33 of 58 (56.9 percent), Parkinson's lowest share.** Each of the five links G3.13i
