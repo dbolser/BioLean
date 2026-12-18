@@ -1,0 +1,81 @@
+import BioLean
+import BioLean.Lib.Diseases.CysticFibrosis.SymptomEntities
+
+/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/cystic_fibrosis/symptoms/marks.tsv`. Do not edit by hand.
+Only quotes the checker marked sound are used; each note is the quote, found word for word in
+the cited paper. No person has checked these marks. -/
+
+namespace BioLean.Diseases.CysticFibrosis
+
+-- st_impairedPancreaticOrganogenesis_exocrinePancreaticInsufficiency: no sound quote, no statement.
+
+-- st_pancreaticDuctObstruction_exocrinePancreaticInsufficiency_2: no sound quote, no statement.
+
+-- st_exocrinePancreaticTissueDestruction_exocrinePancreaticInsufficiency_2: no sound quote, no statement.
+
+-- st_cfRelatedDiabetes_exocrinePancreaticInsufficiency: no sound quote, no statement.
+
+-- st_fatMalabsorption_diarrhea: no sound quote, no statement.
+
+-- st_fatMalabsorption_fatSolubleVitaminDeficiency_2: no sound quote, no statement.
+
+def st_neutrophilicAirwayInflammation_chronicLungDisease : Statement where
+  id := "st_neutrophilicAirwayInflammation_chronicLungDisease"
+  text := "neutrophilic airway inflammation raises chronic lung disease"
+  claim := .effect s_neutrophilicAirwayInflammation .pos (.phenotype p_chronicLungDisease)
+  evidence := [
+    { pmid := 32616918, year := 2020, kind := .inVitro, polarity := .supports, note := "Additionally, increased mucin content is associated with neutrophil recruitment and inflammatory markers in the bronchoalveolar lavage of young children with CF4 and CFTR knockout ferrets5. These changes in airway pH, bacterial clearance, and inflammatory milieu facilitate chronic lung disease and bacterial infection over the lifetime of the CF patient6." },
+    { pmid := 35197267, year := 2022, kind := .review, polarity := .supports, note := "Neutrophilic inflammation has a key role in the pathophysiology of multiple chronic lung diseases." }
+  ]
+
+-- st_chronicBacterialInfection_recurrentPneumonia: no sound quote, no statement.
+
+-- st_airwaySurfaceLiquidDepletion_recurrentPneumonia: no sound quote, no statement.
+
+-- st_airwaySurfaceLiquidAcidification_recurrentPneumonia: no sound quote, no statement.
+
+-- st_smallAirwayObstruction_recurrentPneumonia: no sound quote, no statement.
+
+-- st_airwayRemodeling_recurrentPneumonia: no sound quote, no statement.
+
+-- st_bronchiectasis_recurrentPneumonia: no sound quote, no statement.
+
+-- st_chronicBacterialInfection_recurrentBronchopulmonaryInfections: no sound quote, no statement.
+
+-- st_airwaySurfaceLiquidDepletion_recurrentBronchopulmonaryInfections: no sound quote, no statement.
+
+-- st_airwaySurfaceLiquidAcidification_recurrentBronchopulmonaryInfections: no sound quote, no statement.
+
+-- st_smallAirwayObstruction_recurrentBronchopulmonaryInfections: no sound quote, no statement.
+
+-- st_airwayRemodeling_recurrentBronchopulmonaryInfections: no sound quote, no statement.
+
+-- st_bronchiectasis_recurrentBronchopulmonaryInfections: no sound quote, no statement.
+
+def st_sweatGlandDysfunction_elevatedSweatChloride : Statement where
+  id := "st_sweatGlandDysfunction_elevatedSweatChloride"
+  text := "chloride transport lowers elevated sweat chloride"
+  claim := .effect s_sweatGlandDysfunction .neg (.phenotype p_elevatedSweatChloride)
+  evidence := [
+    { pmid := 6823316, year := 1983, kind := .observational, polarity := .supports, note := "We have microperfused isolated sweat ducts from control subjects and cystic fibrosis patients, and report here results which suggest that abnormally low Cl- permeability in cystic fibrosis leads to poor reabsorption of NaCl in the sweat duct, and hence to a high concentration of NaCl in the sweat." }
+  ]
+
+-- st_smallAirwayObstruction_reducedForcedExpiratoryVolumeInOneSecond: no sound quote, no statement.
+
+-- st_neutrophilicAirwayInflammation_reducedForcedExpiratoryVolumeInOneSecond: no sound quote, no statement.
+
+-- st_smallAirwayObstruction_decreasedForcedExpiratoryFlow2575: no sound quote, no statement.
+
+-- st_respiratoryFailure_clubbingOfFingers: no sound quote, no statement.
+
+def st_enacHyperactivityAndSodiumHyperabsorption_hyperpolarizedTransepithelialNasalPotentialDifference : Statement where
+  id := "st_enacHyperactivityAndSodiumHyperabsorption_hyperpolarizedTransepithelialNasalPotentialDifference"
+  text := "enac hyperactivity and sodium hyperabsorption raises hyperpolarized transepithelial nasal potential difference"
+  claim := .effect s_enacHyperactivityAndSodiumHyperabsorption .pos (.phenotype p_hyperpolarizedTransepithelialNasalPotentialDifference)
+  evidence := [
+    { pmid := 21594779, year := 2011, kind := .review, polarity := .supports, note := "At the beginning of the measurement with buffered Ringer’s, the basal PD in CF is much more negative due to increased ENaC activity, thought to be due to the absence of regulation of ENaC function by CFTR." }
+  ]
+
+-- st_sweatGlandDysfunction_saltyTastingSkin: no sound quote, no statement.
+
+end BioLean.Diseases.CysticFibrosis

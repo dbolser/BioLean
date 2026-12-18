@@ -57,7 +57,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   paper) and EPHA1 (1 sound 41998081, 1 sound against 42233030 -- contested; needs a second BBB/endothelial paper) are
   the two genes still one short. Neither moves the headline now that symptoms are the floor (37.2), so low priority, but
   the seed-the-mechanism route is cheap. `docs/g3-joins.md`, "G3.21a-d-i-h".
-
+- **G3.12r-e Cystic fibrosis: a sound link out of Small-Airway Obstruction (spirometry)** (small; from G3.12r-d).
+  CF's lowest share is symptoms 12/21 (57.1%), steps 17/29 close behind. A sound quote that small-airway obstruction
+  lowers FEF25-75 or FEV1 in CF joins that symptom; airway obstruction (mapping row to the step) joins only once the
+  link into the step, mucus plugging -> small-airway obstruction, also has a sound quote (it has none).
+  Search both. The G3.12r-d search found only definitions and correlations; seed by hand from CF imaging and
+  spirometry papers (mucus plugging on CT and FEV1; hyperpolarized-gas MRI ventilation defects) before searching.
+  Clubbing (respiratory failure), salty skin, diarrhea and the recurrent infections found nothing at 12 papers.
+  `docs/g3-joins.md` "G3.12r-d".
 - **G3.15p-gaucher-next-g Gaucher disease: the CNS, ocular, dysmorphic and fetal signs, a random 10** (small; from
   G3.15p-gaucher-next-f). Symptoms 35 of 147 (23.8 percent), still Gaucher's lowest. The bone, blood and visceral
   branches look spent; what is left hangs off Neuronal Dysfunction and Loss, Neuroinflammation and the perinatal form.
@@ -76,7 +83,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   rewrote the same throwaway search (Europe PMC query, NCBI PMC `efetch`, keep sentences naming two term sets; NCBI
   returns 429 above about 3 requests a second, so one worker). Put it in `scripts/evidence/sentence_search.py` (query,
   two regexes, out file; cache the XML), with a test on a saved XML, and point the docs' "Route" lines at it.
-- **G3.12r-d Cystic fibrosis: symptom coverage (the floor)** (small/bulk; from G3.12r-c). With azithromycin joined, CF treatments are 11/11 and genes 1/1; the lowest share is now **symptoms, 8/21 (38.1%)** — CF's coverage floor and the only lever left to raise the disease above 90%. Thirteen HPO symptoms are mapped but uncovered. Pick the ones with a clear model step (e.g. the respiratory and pancreatic-tail terms) and search for 2 sound quotes each (D3/D4 rules). `docs/g3-joins.md`, coverage via `uv run python scripts/coverage/g3.py --disease cystic_fibrosis`.
 - **G3.23-b Gaucher disease: steps for the perinatal-lethal and type 3c symptoms** (small, design; from G3.23-a). Of
   a random 12 of Gaucher's 89 symptoms with no placement, 7 have no fitting skeleton step: premature birth, fetal growth
   restriction, pulmonary hypoplasia (perinatal-lethal form, hydrops) and mitral regurgitation, vascular calcification
