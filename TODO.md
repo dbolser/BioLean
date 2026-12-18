@@ -831,6 +831,11 @@ Days 6 to 10:
   is a rule change, so ask Dan. (2) The narrow signs sit under a joined parent in HPO (pill-rolling under tremor,
   cogwheel under rigidity, shuffling under gait disturbance): the is_a question already under Blocked on Dan. The
   bigger gain is the 20 of the 58 with no link yet (G3.13c's ceiling count says which can be reached).
+- **G3.13n Parkinson's: place and search the 25 checklist symptoms with no link** (small; coordinator 2026-12-18,
+  from G3.13h). Symptoms set Parkinson's lowest share (33 of 58, 56.9 percent), and Parkinson's is the large disease
+  nearest 90. The 8 linked-but-short symptoms are spent (G3.13h); the gain is the ones with no link. **Next step:** use
+  G3.13c's ceiling count to list the reachable ones, place each off the step a sentence names, seed from HPO's papers
+  (`symptom_seeds.py`), then the ordinary search with Opus recheck (as G3.13g). `docs/g3-joins.md`, "G3.13g".
 - **G3.13m Parkinson's cerebral cortical atrophy needs its 2nd paper** (tiny; from G3.13j). Done in G3.13j: all five
   symptom links read to 48+ papers, 0 reached the 2-paper bar; cortical atrophy gained 1 sound paper (41484352, CSF
   alpha-synuclein aggregation and cortical thinning, the cross-link `S-corticalAtrophy-x01` in `symptoms/marks.tsv`).
