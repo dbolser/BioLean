@@ -6854,6 +6854,54 @@ on Rett's checklist, so the node carries no other symptom.
 
 Rerun (cached): as G3.15ah.
 
+## G3.15ah-e: Rett syndrome, bradykinesia off the dopaminergic deficit (and G3.15ah-b)
+
+**Rett syndrome's lowest share 45.7 to 47.8 percent (symptoms 21 to 22 of 46), still its lowest.** Bradykinesia joins
+through the dopaminergic deficit G3.15ah-d added. Gene 1 of 1, treatment 1 of 1 and steps 10 of 10 as before. 40
+chains (39 before). The model holds 29 of the 46, as before.
+
+**Route.** Seed known papers, then a seeds-only run (G3.12r-c, G3.21a-d-i-h). A Europe PMC title search,
+`TITLE:(dopamine OR dopaminergic) AND TITLE:(bradykinesia OR akinesia OR hypokinesia)`, cited-count order, then the
+PMC full text of the open hits grepped for sentences naming dopamine, bradykinesia and a causal verb. Three papers were
+added to `HAND_SEEDS` and read with `--max-papers 0 --keep-earlier`, Opus searcher, extractor and checker:
+
+| link | quotes | Opus sound | papers kept |
+|---|---|---|---|
+| dopaminergic deficit -> bradykinesia | 6 | 3 | 2: 40966690, 37847966 |
+
+- **40966690** (2026 review, psychomotor retardation): "Reduced dopaminergic transmission in the dorsal striatum leads
+  to some of the cardinal motor signs of Parkinson's disease, specifically bradykinesia ..." and "a dopaminergic deficit
+  in the sensorimotor striatum is specific to bradykinesia". Both sound.
+- **37847966** (essential tremor, DaT imaging): "nigrostriatal degeneration is the key factor contributing to
+  bradykinesia in PD". Sound; its conclusion ("correlates with subtle dopaminergic dysfunction") was not.
+- **27196975** (loss of D2 receptor signalling drives bradykinesia) gave no quote; 38250256 and 25914621 stay turned
+  down as in G3.15ah-d.
+- **Cautions.** Both supports are Parkinson's or general sentences, admitted by the meaning's "in general"; no Rett
+  paper says the deficit causes bradykinesia. The chain to MECP2 runs through the weak gene-expression link (one review,
+  34366796). No person has checked the marks. `paper_versions.py --check`: clean. Cost $0.45.
+
+**G3.15ah-b (the 6 other placed, unjoined symptoms): nothing joins.** A PMC full-text sentence search (Europe PMC
+query restricted to `(Rett OR MECP2)` and open access, sentences naming the symptom, the step and a causal verb) for
+progressive microcephaly (neuronal size), motor deterioration and profound intellectual disability (synapses, gene
+expression), gait ataxia and gait apraxia (excitation/inhibition, calcium, variant), and motor stereotypy (calcium,
+electrophysiology). The only Rett sentence it found, 41179085 for motor deterioration, is already a seed and was turned
+down. For stereotypy, 42457413 (reducing astrocyte calcium signalling causes repetitive behaviour, mouse) was seeded
+and read: no quote; 21068835 (Chao 2010) and 41210134 stay turned down (GABAergic dysfunction, not calcium or
+electrophysiology, and not named as the cause). Cost $0.31. These signs are listed in Rett papers, not explained; the
+causal literature for each is about other diseases (progressive microcephaly: ST3GAL5, PLAA, AARS) or names a broader
+sign (microcephaly, not progressive microcephaly; repetitive behaviour by GABAergic loss).
+
+Rerun (cached), `S=rett_syndrome`, then G3.15ah's `review` and `skeleton_chains.py`:
+
+    uv run python scripts/diseases/symptom_placement.py links $S
+    D=data/evidence/$S; L=data/evidence/${S}_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links $L \
+        --ids dopaminergicDeficit__bradykinesia,alteredNeuronalCalciumSignalingAndElectrophysiology__motorStereotypy \
+        --out $D/symptoms --lean BioLean/Lib/Diseases/RettSyndrome/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv --max-papers 0 --workers 3 \
+        --full-text pmc --keep-earlier
+    # the new rows of $D/symptoms/marks.tsv (Opus-checked) are appended to $D/symptoms-opus/marks.tsv
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
@@ -9938,6 +9986,67 @@ of reach.
 
 Rerun (cached): as -a's recipe, with
 `NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
+
+## G3.15p-gaucher-next-f: Gaucher disease, fever off Bone Infarction (no join)
+
+**Gaucher disease symptoms stay 35 of 147 (23.8 percent), still its lowest share.** The hand link Bone Infarction ->
+fever (HP:0001945), 0 sound in -c, was searched again on six seeds from a full-text sentence search over any disease.
+Opus kept two quotes; both name a narrower HPO child of fever ("persistent fever", "low-grade fever"), so D5 turns them
+down, as G3.15p-gaucher-next turned down "pathological fractures" for increased susceptibility to fractures. Gene 1 of
+1, treatments 4 of 5 and steps 17 of 21 as before. 67 chains, as before.
+
+**Step out (TODO rule 4).** Nothing to import: HPO, MONDO and Monarch give the placement (fever is on Gaucher's HPO
+list) but no causal sentence, and the gap was the quote. HPO does give the synonyms: avascular necrosis (HP:0010885)
+lists "Bone infarction" and "Osteonecrosis" as exact synonyms, so the link's `meaning` now says "bone infarction (or:
+avascular necrosis, osteonecrosis; HPO exact synonyms)", written by hand in `gaucher_disease_symptom_links.json` (kept
+by `links` on rerun). Only this link's meaning changed; the other Bone Infarction links were not rerun.
+
+**Route.** G3.15ag's sentence search: Europe PMC (bone infarct, osteonecrosis, avascular necrosis or bone crisis, and
+fever, pyrexia or febrile, open access with full text, top 500; bone crisis or pseudo-osteomyelitis and fever, top 300),
+539 papers with a PMC id, each full text fetched by NCBI PMC `efetch`, keeping sentences that name both an infarct,
+necrosis or bone-crisis term and a fever term (79 sentences in 64 papers; most are adverse-event lists, case histories
+or "fever argues for osteomyelitis" differentials). The agent read them and added the 5 closest to a causal statement
+to `HAND_SEEDS["gaucher_disease"]["boneInfarction__fever"]` in `symptom_placement.py`, spliced into the link's
+`seed_pmids` by hand (a full `links` rerun also changes five other links' cached seeds and this link's own cached list,
+drift from -e's new quotes, as in G3.21a-d-i-g). Then -d's recipe with `--max-papers 0` (seeds only): Opus extraction,
+Haiku checker, PMC full text, `--keep-earlier`; an Opus recheck of every quote of the symptom links file (`check`
+without `--ids`; no other verdict moved), the lead's D5 read (two rows in `symptoms-rejected.tsv`), `review`,
+`skeleton_chains.py`. Cost $0.42 extraction and Haiku, $0.16 Opus recheck of the six fever quotes (the file's summary
+reads $2.46, cumulative over every symptom quote since -a).
+
+| pmid | kind | disease | quote | Haiku | Opus | D5 |
+|---|---|---|---|---|---|---|
+| 26623213 | review (sickle cell musculoskeletal) | general | "The acute attack of bone infarction could present as persistent fever, swelling, bone tenderness, leucocytosis, and septicaemia." | no | sound | no: persistent fever (HP:0033399) |
+| 39113817 | case (multiple bone infarctions) | general | "Typical clinical features of bone infarction are severe pain, mild localized erythema and warmth, and sometimes low-grade fever and leukocytosis" | no | sound | no: low-grade fever (HP:0011134) |
+| 42159762 | review (Gaucher, hematologist's view) | Gaucher | "osteonecrotic lesions can precipitate acute bone crises, occasionally accompanied by fever and leukocytosis" | no | no: fever goes with the crisis | |
+| 21490766 | review (sickle cell imaging) | general | "pain, fever, and raised inflammatory markers can also be seen in infarction" | no | no: co-occurrence; "infarction" only | |
+| 41146229, 43175178 | earlier (-c) | | side-by-side lists | no | no | |
+| 42119458, 41002771 | review (fever of unknown origin; sickle cell fat embolism) | | no quote extracted | | | |
+
+- **Why the two Opus keeps fall.** Opus read "low-grade fever is still fever", which is HPO's is_a true path; D5
+  asks for the symptom itself or an exact synonym, not a narrower sign. Both are also presentation sentences ("could
+  present as", "typical clinical features"), and 26623213's list ends in septicaemia, so it reads as the osteomyelitis
+  mimic list rather than what an infarct produces. The Carbon review raised both points; the lead agreed.
+- **The Gaucher sentences name bone crises, not infarcts.** The best Gaucher sentences (42119458: crises "represent
+  one of the main causes of fever in type 1 Gaucher disease"; 31233632, 39841233: crises "often associated with fever")
+  make fever a feature of the bone crisis, a clinical event the skeleton has no step for. A Bone Crisis node between
+  Bone Infarction and fever and bone pain would fit those sentences better; not added (TODO, G3.15p-gaucher-next-h).
+- **Ceiling.** Bone Infarction -> fever looks unreachable under D5 by sentence search: across 539 full texts, no
+  sentence says an infarct or osteonecrosis causes plain fever.
+
+Rerun (cached):
+
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids boneInfarction__fever --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 0 --link-workers 1 --workers 2 \
+        --full-text pmc --keep-earlier
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # no --ids
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    # then -e's `skeleton_chains.py` and `g3.py --disease gaucher_disease`
 
 ## G3.15p-gaucher-next-e: Gaucher disease, bone pain off Bone Infarction
 
