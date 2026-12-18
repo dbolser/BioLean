@@ -437,6 +437,35 @@ def bradykinesia_hypomimicFace : Statement where
     { pmid := 42393353, year := 2026, kind := .observational, polarity := .supports, note := "Hypomimia, also known as “facial bradykinesia”, is one of the most characteristic motor symptoms of Parkinson’s disease (PD) (Bologna et al. 2013). It is characterized by reduced and slowed mobility of facial muscles and, consequently, diminished spontaneous and emotional expressiveness, resulting in the typical “masked” appearance that affects patients’ communication (Bologna et al. 2013, Gunnery et al. 2016)." }
   ]
 
+def bradykinesia_maskLikeFacies : Statement where
+  id := "bradykinesia_maskLikeFacies"
+  text := "bradykinesia raises mask-like facies"
+  claim := .effect bradykinesia .pos (.phenotype maskLikeFacies)
+  evidence := [
+    { pmid := 42170062, year := 2026, kind := .review, polarity := .supports, note := "A common motor feature of PD is hypomimia, or facial masking, due to facial muscle bradykinesia." },
+    { pmid := 42393353, year := 2026, kind := .observational, polarity := .supports, note := "Hypomimia, also known as “facial bradykinesia”, is one of the most characteristic motor symptoms of Parkinson’s disease (PD) (Bologna et al. 2013). It is characterized by reduced and slowed mobility of facial muscles and, consequently, diminished spontaneous and emotional expressiveness, resulting in the typical “masked” appearance that affects patients’ communication (Bologna et al. 2013, Gunnery et al. 2016)." }
+  ]
+
+-- bradykinesia_shufflingGait: no sound quote, no statement.
+
+def hypokinesia_shufflingGait : Statement where
+  id := "hypokinesia_shufflingGait"
+  text := "hypokinesia raises shuffling gait"
+  claim := .effect hypokinesia .pos (.phenotype shufflingGait)
+  evidence := [
+    { pmid := 36590154, year := 2022, kind := .review, polarity := .supports, note := "Shuffling with a reduced step height and stride length characterizes hypokinetic gait disorder (27)." }
+  ]
+
+def rigidity_cogwheelRigidity : Statement where
+  id := "rigidity_cogwheelRigidity"
+  text := "rigidity raises cogwheel rigidity"
+  claim := .effect rigidity .pos (.phenotype cogwheelRigidity)
+  evidence := [
+    { pmid := 33923397, year := 2021, kind := .review, polarity := .supports, note := "Hypertonicity in PD was also noted to be regularly interrupted as a ‘cogwheel phenomenon’ at a 6–9 Hz frequency, that is higher than the frequency of rest tremor (4–5 Hz) and postural tremor (5–6 Hz) [45,46]." }
+  ]
+
+-- instability_gaitImbalance: no sound quote, no statement.
+
 def freezing_frequentFalls : Statement where
   id := "freezing_frequentFalls"
   text := "freezing of gait raises frequent falls"

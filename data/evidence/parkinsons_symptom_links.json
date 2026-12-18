@@ -1584,6 +1584,116 @@
    ]
   },
   {
+   "id": "S-maskLikeFaciesBradykinesia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000298",
+   "item_label": "Mask-like facies",
+   "dismech_step": "",
+   "agent": "Bradykinesia",
+   "effect": "raises",
+   "target": "Mask-like facies",
+   "meaning": "Bradykinesia (slowness and reduced amplitude of movement) of the facial muscles causes a mask-like face (masked facies, facial masking) in Parkinson's disease: a symptom-to-symptom link, chained onto the derivation that reaches bradykinesia (basal ganglia circuit dysfunction raises bradykinesia), as bradykinesia raises hypomimic face. Mask-like facies has its own HPO term, separate from hypomimic face, and by D5 the quote must name the symptom itself: it must say masked face, masked facies, mask-like face, mask-like facies, facial masking or a masked (or mask-like) appearance or expression. A quote that says only hypomimia or reduced facial expression is not enough. The quote must also name bradykinesia (or facial bradykinesia, or slowness and reduced amplitude of facial movement) and say that the first causes, underlies, is the mechanism of or explains the mask-like face, or that the mask-like face is a manifestation or expression of facial bradykinesia. A correlation between the two scores alone, a list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link. Emotional or limbic causes are a different link.",
+   "lean": {
+    "name": "bradykinesia_maskLikeFacies",
+    "text": "bradykinesia raises mask-like facies",
+    "claim": ".effect bradykinesia .pos (.phenotype maskLikeFacies)",
+    "entity": "maskLikeFacies",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_bradykinesia)"
+    }
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-shufflingGaitBradykinesia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002362",
+   "item_label": "Shuffling gait",
+   "dismech_step": "",
+   "agent": "Bradykinesia",
+   "effect": "raises",
+   "target": "Shuffling gait",
+   "meaning": "Bradykinesia (slowness and reduced amplitude of movement) of the legs causes shuffling gait (short, shuffling steps with reduced foot lift) in Parkinson's disease: a symptom-to-symptom link, chained onto the derivation that reaches bradykinesia (basal ganglia circuit dysfunction raises bradykinesia). By D5 the quote must name the symptom itself: shuffling gait, shuffling steps, a shuffling walk or shuffling. Short steps or reduced stride length alone are not enough. The quote must also name bradykinesia (or slowness of movement) and say that it causes, underlies, is the mechanism of or explains the shuffling, or that shuffling gait is a manifestation or expression of bradykinesia in the legs or gait. A quote naming only hypokinesia or akinesia as the cause belongs to the hypokinesia link. A correlation between the two scores alone, a list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "bradykinesia_shufflingGait",
+    "text": "bradykinesia raises shuffling gait",
+    "claim": ".effect bradykinesia .pos (.phenotype shufflingGait)",
+    "entity": "shufflingGait",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_bradykinesia)"
+    }
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-shufflingGaitHypokinesia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002362",
+   "item_label": "Shuffling gait",
+   "dismech_step": "",
+   "agent": "Hypokinesia",
+   "effect": "raises",
+   "target": "Shuffling gait",
+   "meaning": "Hypokinesia (reduced amplitude of movement, here of stepping) causes shuffling gait (short, shuffling steps with reduced foot lift) in Parkinson's disease: a symptom-to-symptom link, chained onto the derivation that reaches hypokinesia (basal ganglia circuit dysfunction raises hypokinesia). By D5 the quote must name the symptom itself: shuffling gait, shuffling steps, a shuffling walk or shuffling. Short steps or reduced stride length alone are not enough. The quote must also name hypokinesia (or hypokinetic gait, or reduced movement amplitude) and say that it causes, underlies, is the mechanism of or explains the shuffling, or that shuffling is a manifestation or expression of hypokinesia (for example, a hypokinetic, shuffling gait described as the hypokinesia shown in walking). A quote naming only bradykinesia as the cause belongs to the bradykinesia link. A correlation between the two scores alone, a list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "hypokinesia_shufflingGait",
+    "text": "hypokinesia raises shuffling gait",
+    "claim": ".effect hypokinesia .pos (.phenotype shufflingGait)",
+    "entity": "shufflingGait",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_hypokinesia)"
+    }
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-cogwheelRigidityRigidity",
+   "checklist": "symptoms",
+   "item_id": "HP:0002396",
+   "item_label": "Cogwheel rigidity",
+   "dismech_step": "",
+   "agent": "Rigidity",
+   "effect": "raises",
+   "target": "Cogwheel rigidity",
+   "meaning": "Parkinsonian rigidity (increased resistance to passive movement) produces cogwheel rigidity (a ratchety, jerky resistance, the cogwheel phenomenon) in Parkinson's disease: a symptom-to-symptom link, chained onto the derivation that reaches rigidity (basal ganglia circuit dysfunction raises rigidity). By D5 the quote must name the symptom itself: cogwheel rigidity, cogwheeling or the cogwheel phenomenon. The quote must say that rigidity (often with a superimposed tremor) produces, causes, underlies or gives rise to the cogwheel quality, or that cogwheeling is how parkinsonian rigidity shows on examination. A quote that says only that cogwheel rigidity is a kind of rigidity, or lists both as signs, is an is_a statement or a list and is not the link (D5). A correlation between the two scores alone, a list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "rigidity_cogwheelRigidity",
+    "text": "rigidity raises cogwheel rigidity",
+    "claim": ".effect rigidity .pos (.phenotype cogwheelRigidity)",
+    "entity": "cogwheelRigidity",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_rigidity)"
+    }
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-gaitImbalancePosturalInstability",
+   "checklist": "symptoms",
+   "item_id": "HP:0002141",
+   "item_label": "Gait imbalance",
+   "dismech_step": "",
+   "agent": "Postural instability",
+   "effect": "raises",
+   "target": "Gait imbalance",
+   "meaning": "Postural instability (impaired postural reflexes and balance control) causes gait imbalance (unsteady, imbalanced walking) in Parkinson's disease: a symptom-to-symptom link, chained onto the derivation that reaches postural instability (basal ganglia circuit dysfunction raises postural instability), as postural instability raises frequent falls. By D5 the quote must name the symptom itself: imbalance, unsteadiness or loss of balance while walking or during gait (gait imbalance, unsteady gait, gait instability, impaired dynamic balance in gait). Postural instability or imbalance when standing alone is the agent, not the target. The quote must also name postural instability (or impaired postural reflexes or postural control) and say that it causes, underlies, contributes to or explains the gait imbalance. Falls alone are a different link. A correlation between the two scores alone, a list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "instability_gaitImbalance",
+    "text": "postural instability raises gait imbalance",
+    "claim": ".effect posturalInstability .pos (.phenotype gaitImbalance)",
+    "entity": "gaitImbalance",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_instability)"
+    }
+   },
+   "seed_pmids": []
+  },
+  {
    "id": "S-frequentFallsFreezing",
    "checklist": "symptoms",
    "item_id": "HP:0002359",
