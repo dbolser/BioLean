@@ -48,6 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G2.19f batch 2 checked quotes for 20 more GO immune processes (Opus, coordinator 2026-12-18 01:0x UTC)
 - G2.9h-b symptoms from case reports, the remaining genes (Opus, coordinator 2026-12-18 00:3x UTC)
 - G1.13q 3.8.2.3-1 F7 for Haiku (Sonnet, coordinator 2026-12-18 00:00 UTC)
 - C16-a decide_each for other heavy proofs (Opus, coordinator 2026-12-17 23:15 UTC)
