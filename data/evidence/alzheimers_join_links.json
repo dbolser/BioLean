@@ -1,5 +1,5 @@
 {
-  "_about": "G3.17m: Alzheimer's disease's join links, registered by `gene_steps.py links` from the DisMech skeleton (BioLean.Lib.Diseases.Alzheimers). One link per checklist gene, treatment or symptom joined to a step. G3.21a-b adds one link per checklist treatment on the step its ChEMBL mechanism acts on: the 3 anti-amyloid antibodies on step 1, the 3 cholinesterase inhibitors on step 16, memantine on step 3.",
+  "_about": "G3.17m: Alzheimer's disease's join links, registered by `gene_steps.py links` from the DisMech skeleton (BioLean.Lib.Diseases.Alzheimers). One link per checklist gene, treatment or symptom joined to a step. G3.21a-b adds one link per checklist treatment on the step its ChEMBL mechanism acts on: the 3 anti-amyloid antibodies on step 1, the 3 cholinesterase inhibitors on step 16, memantine on step 3. G3.21a-d-i-b places 10 previously unplaced checklist genes with a reported CNS/AD mechanism on a step by hand.",
   "context": "Alzheimer's disease",
   "lean": {
     "imports": [
@@ -612,6 +612,196 @@
       "seed_pmids": [
         "33539324"
       ],
+      "need": 2
+    },
+    {
+      "id": "G-APOC1",
+      "checklist": "genes",
+      "item_id": "HGNC:607",
+      "item_label": "APOC1",
+      "dismech_step": "5",
+      "agent": "APOC1 (Apolipoprotein C-I, apoC-I)",
+      "effect": "lowers",
+      "target": "Neuroinflammatory cytokine production and glial activation (the step Neuroinflammation)",
+      "meaning": "APOC1 (Apolipoprotein C-I, apoC-I): its normal product lowers neuroinflammatory cytokine production and glial activation (the step Neuroinflammation): astrocyte- and microglia-derived apoC-I suppresses innate immune / TLR-dependent glial cytokine and nitric oxide release in the brain or glial cultures. Neuroinflammation counts as microglial or astrocyte activation, CNS inflammatory cytokine production (such as TNF-alpha, IL-1beta, IL-6), or neuroinflammatory signalling in brain, glia or Alzheimer's models; peripheral non-neural tumour or metabolic inflammation alone does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-b decision): no curated GO row reaches a step within the breadth cut; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_APOC1_neuroinflammation",
+        "text": "APOC1 lowers neuroinflammatory cytokine production",
+        "claim": ".effect g_apoc1 .neg (.phenotype s_neuroinflammation)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-MS4A6A",
+      "checklist": "genes",
+      "item_id": "HGNC:13375",
+      "item_label": "MS4A6A",
+      "dismech_step": "5",
+      "agent": "MS4A6A (Membrane-spanning 4-domains subfamily A member 6A; mouse ortholog Ms4a6d)",
+      "effect": "lowers",
+      "target": "Neuroinflammation and microglial inflammatory activation (the step Neuroinflammation)",
+      "meaning": "MS4A6A (Membrane-spanning 4-domains subfamily A member 6A; mouse ortholog Ms4a6d): its normal product lowers neuroinflammation and microglial inflammatory activation (the step Neuroinflammation): MS4A6A / Ms4a6d restrains NF-kappaB signalling and pro-inflammatory activation in microglia and astrocytes (conversely, restraint of protective microglial TREM2 responses that worsens neuroinflammation refutes this direction). Neuroinflammation counts as microglial or astrocyte pro-inflammatory cytokine production, NF-kappaB-driven glial inflammation, or CNS neuroinflammation in brain, microglia or Alzheimer's models. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-b decision): no curated GO row reaches a step; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_MS4A6A_neuroinflammation",
+        "text": "MS4A6A lowers neuroinflammation",
+        "claim": ".effect g_ms4a6a .neg (.phenotype s_neuroinflammation)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-SHARPIN",
+      "checklist": "genes",
+      "item_id": "HGNC:25321",
+      "item_label": "SHARPIN",
+      "dismech_step": "5",
+      "agent": "SHARPIN (Sharpin, LUBAC subunit)",
+      "effect": "raises",
+      "target": "Neuroinflammatory cytokine production and NF-kappaB/inflammasome activation (the step Neuroinflammation)",
+      "meaning": "SHARPIN (Sharpin, LUBAC subunit): its normal product raises neuroinflammatory cytokine production and NF-kappaB/NLRP3 inflammasome activation (the step Neuroinflammation). For the Alzheimer's model, the quote must show SHARPIN regulating neuroinflammation, glial/macrophage inflammatory cytokine release (such as TNF-alpha, IL-1beta, IL-6) or inflammasome/NF-kappaB inflammatory signalling in brain, neurons, glia or CNS-relevant myeloid models; peripheral dermatitis from Sharpin cpdm mutation or non-neural tumour lines alone does not count for CNS neuroinflammation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-b decision): no curated GO row reaches a step within the breadth cut; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_SHARPIN_neuroinflammation",
+        "text": "SHARPIN raises neuroinflammatory cytokine production",
+        "claim": ".effect g_sharpin .pos (.phenotype s_neuroinflammation)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-EPHA1",
+      "checklist": "genes",
+      "item_id": "HGNC:3385",
+      "item_label": "EPHA1",
+      "dismech_step": "8",
+      "agent": "EPHA1 (Ephrin type-A receptor 1, EphA1)",
+      "effect": "raises",
+      "target": "Blood-brain barrier permeability and cerebrovascular dysfunction (the step Vascular Dysfunction)",
+      "meaning": "EPHA1 (Ephrin type-A receptor 1, EphA1): its normal product raises blood-brain barrier permeability and cerebrovascular dysfunction (the step Vascular Dysfunction): EphA1 signalling on brain endothelial cells decreases blood-brain barrier integrity, increases cerebrovascular permeability, or promotes transendothelial leukocyte recruitment across the brain endothelium. Peripheral tumour angiogenesis or non-cerebral cell migration alone does not count. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-b decision): no curated GO row reaches a step; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_EPHA1_vascularDysfunction",
+        "text": "EPHA1 raises vascular dysfunction",
+        "claim": ".effect g_epha1 .pos (.phenotype s_vascularDysfunction)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-CTSB",
+      "checklist": "genes",
+      "item_id": "HGNC:2527",
+      "item_label": "CTSB",
+      "dismech_step": "1",
+      "agent": "CTSB (Cathepsin B)",
+      "effect": "raises",
+      "target": "Amyloid-beta formation and amyloid plaque deposition (the step Amyloid Plaque Formation)",
+      "meaning": "CTSB (Cathepsin B): its normal product raises amyloid-beta formation and amyloid plaque deposition (the step Amyloid Plaque Formation): cathepsin B acts in amyloidogenic APP processing / Abeta production such that Ctsb knockout, knockdown or inhibition lowers brain Abeta levels or amyloid plaque burden (conversely, evidence that cathepsin B degrades Abeta and that its loss raises brain Abeta or plaque load refutes this direction). General protease activity without Abeta or amyloid plaque is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-b decision): GO gives broad proteolysis/protein catabolism only; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_CTSB_amyloidPlaqueFormation",
+        "text": "CTSB raises amyloid-beta formation",
+        "claim": ".effect g_ctsb .pos (.phenotype s_amyloidPlaqueFormation)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "19501042"
+      ]
+    },
+    {
+      "id": "G-PILRA",
+      "checklist": "genes",
+      "item_id": "HGNC:20396",
+      "item_label": "PILRA",
+      "dismech_step": "1",
+      "agent": "PILRA (Paired immunoglobulin-like type 2 receptor alpha, PILRalpha)",
+      "effect": "raises",
+      "target": "Amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation)",
+      "meaning": "PILRA (Paired immunoglobulin-like type 2 receptor alpha, PILRalpha): its normal product raises amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation): PILRA is an inhibitory microglial receptor that restrains microglial clearance of Abeta, so PILRA loss-of-function or knockout reduces amyloid burden or Abeta pathology in brain or microglial AD models. Sialic acid or HSV-1 binding without an effect on Abeta or amyloid pathology is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-b decision): GO gives general signal transduction only; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_PILRA_amyloidPlaqueFormation",
+        "text": "PILRA raises amyloid-beta formation",
+        "claim": ".effect g_pilra .pos (.phenotype s_amyloidPlaqueFormation)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-MPO",
+      "checklist": "genes",
+      "item_id": "HGNC:7218",
+      "item_label": "MPO",
+      "dismech_step": "6",
+      "agent": "MPO (Myeloperoxidase)",
+      "effect": "raises",
+      "target": "Oxidative stress and reactive oxidant damage in the brain (the step Oxidative Stress)",
+      "meaning": "MPO (Myeloperoxidase): its normal product raises oxidative stress and reactive oxidant damage in the brain (the step Oxidative Stress): myeloperoxidase generates hypochlorous acid and reactive oxidants that drive lipid peroxidation, oxidative DNA/protein damage or oxidative stress in brain tissue, neurons, glia or neurological/Alzheimer's disease models (and MPO deletion or inhibition reduces brain oxidative damage). Peripheral neutrophil bacterial killing or non-neural atherosclerosis alone does not count. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-b decision): GO reaches step 6 only via broad response to oxidative stress; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_MPO_oxidativeStress",
+        "text": "MPO raises oxidative stress",
+        "claim": ".effect g_mpo .pos (.phenotype s_oxidativeStress)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-RIN3",
+      "checklist": "genes",
+      "item_id": "HGNC:18751",
+      "item_label": "RIN3",
+      "dismech_step": "19",
+      "agent": "RIN3 (Ras and Rab interactor 3)",
+      "effect": "raises",
+      "target": "Neuronal early endosomal enlargement and endosomal-lysosomal dysfunction (the step Neuronal Endosomal-Lysosomal Acidification Failure)",
+      "meaning": "RIN3 (Ras and Rab interactor 3): its normal product raises neuronal early endosomal enlargement and endosomal-lysosomal dysfunction (the step Neuronal Endosomal-Lysosomal Acidification Failure): RIN3 is a neuronal Rab5 guanine nucleotide exchange factor whose activity or unrestrained upregulation hyperactivates Rab5 and causes enlarged early endosomes, impaired endosomal trafficking or endosomal-lysosomal dysfunction in neurons or brain models. Mast-cell or non-neural receptor internalisation alone does not count. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-b decision): GO reaches step 19 only via broad endocytosis; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_RIN3_neuronalEndosomalLysosomalAcidificationFailure",
+        "text": "RIN3 raises neuronal endosomal-lysosomal acidification failure",
+        "claim": ".effect g_rin3 .pos (.phenotype s_neuronalEndosomalLysosomalAcidificationFailure)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "32552912"
+      ]
+    },
+    {
+      "id": "G-DOCK4",
+      "checklist": "genes",
+      "item_id": "HGNC:19192",
+      "item_label": "DOCK4",
+      "dismech_step": "3",
+      "agent": "DOCK4 (Dedicator of cytokinesis protein 4, Dock4)",
+      "effect": "lowers",
+      "target": "Synaptic dysfunction (the step Synaptic Dysfunction)",
+      "meaning": "DOCK4 (Dedicator of cytokinesis protein 4, Dock4): its normal product lowers synaptic dysfunction (the step Synaptic Dysfunction): Dock4 promotes dendritic spine morphogenesis, excitatory glutamatergic (AMPA/NMDA receptor) synaptic transmission or hippocampal synaptic plasticity (LTP), so Dock4 knockout, knockdown or loss-of-function variants impair synaptic transmission, spine density/maturation or synaptic plasticity in neurons or brain. Vascular smooth muscle or tumour cell migration does not count. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-b decision): no curated GO row reaches a step; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_DOCK4_synapticDysfunction",
+        "text": "DOCK4 lowers synaptic dysfunction",
+        "claim": ".effect g_dock4 .neg (.phenotype s_synapticDysfunction)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "31388105",
+        "32009906"
+      ]
+    },
+    {
+      "id": "G-TSPAN14",
+      "checklist": "genes",
+      "item_id": "HGNC:23303",
+      "item_label": "TSPAN14",
+      "dismech_step": "5",
+      "agent": "TSPAN14 (Tetraspanin-14, Tspan14)",
+      "effect": "raises",
+      "target": "Microglial pro-inflammatory cytokine production and neuroinflammation (the step Neuroinflammation)",
+      "meaning": "TSPAN14 (Tetraspanin-14, Tspan14): its normal product raises microglial pro-inflammatory cytokine production and neuroinflammation (the step Neuroinflammation): reducing TSPAN14 expression in microglia lowers secretion of pro-inflammatory cytokines (such as IL-6 or IL-8) or dampens neuroinflammatory activation. Notch signalling in platelets, endothelial cells or cancer cell lines without microglial or CNS inflammatory readout does not count. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-b decision): no curated GO row reaches a step; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_TSPAN14_neuroinflammation",
+        "text": "TSPAN14 raises neuroinflammatory cytokine production",
+        "claim": ".effect g_tspan14 .pos (.phenotype s_neuroinflammation)"
+      },
       "need": 2
     },
     {
