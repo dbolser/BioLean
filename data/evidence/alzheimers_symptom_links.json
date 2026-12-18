@@ -1152,7 +1152,9 @@
     "17270732",
     "39096489",
     "38398707",
-    "32885025"
+    "32885025",
+    "20083042",
+    "42453713"
    ],
    "lean": {
     "name": "st_corticalStructuralConnectivityDegeneration_cerebralCorticalAtrophy",
@@ -1186,7 +1188,10 @@
     "17270732",
     "39096489",
     "31209121",
-    "38398707"
+    "38398707",
+    "20083042",
+    "42453713",
+    "42363714"
    ],
    "lean": {
     "name": "st_corticalAndEntorhinalNeuronalLoss_cerebralCorticalAtrophy",
@@ -1275,7 +1280,11 @@
     "39572740",
     "25941885",
     "42989710",
-    "42448639"
+    "42448639",
+    "41974642",
+    "42943300",
+    "28086931",
+    "32029601"
    ],
    "lean": {
     "name": "st_intercellularTauTransmissionViaExtracellularVesicles_neurofibrillaryTangles",
