@@ -107,6 +107,10 @@ G2.19f-a: a processes round counts only human or unstated quotes as confirmed (a
 is reread), and each statement's meaning carries its processes' GO definitions (`go_meanings`). Batch 3's round is
 g2.19f3-reviews (`block-reviews --block "G2.19f batch 3"`); batch 2's round was rerun with the definitions
 (`--keep-earlier`).
+G2.17k: the 2 cells G2.17h's reviews round left without a quote (thymic medullary macrophage, immature NK T cell)
+are seeded, in a `# G2.17k` block, with papers whose full text names the cell and the process (Europe PMC phrase
+search), and run seeds-only into immune_cells-functions-g2.17k (`--ids` their `-function2` links, `--max-papers 0`,
+`sound --round g2.17k`).
 G2.19g-a: batch 4's processes with mouse quotes only are reread in round g2.19f4-reviews (`block-reviews --block
 "G2.19f batch 4"`).
 
@@ -187,7 +191,8 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.19f3-reviews': EVIDENCE / 'immune_cells-g2.19f3-reviews',
           'g2.19f4-reviews': EVIDENCE / 'immune_cells-g2.19f4-reviews',
           'g2.18g': EVIDENCE / 'immune_cells-gates',
-          'g2.18g-functions': EVIDENCE / 'immune_cells-functions-g2.18g'}  # Opus: the dir + '-opus'
+          'g2.18g-functions': EVIDENCE / 'immune_cells-functions-g2.18g',
+          'g2.17k': EVIDENCE / 'immune_cells-functions-g2.17k'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
 CANDIDATE_REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_review_links.json'

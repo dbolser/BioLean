@@ -6720,6 +6720,65 @@
      "curie": "GO:1990960"
     }
    }
+  },
+  {
+   "id": "CL_0000882-function2",
+   "kind": "cell",
+   "agent": "thymic medullary macrophage",
+   "effect": "function",
+   "targets": [
+    "apoptotic cell clearance",
+    "engulfment of apoptotic cell"
+   ],
+   "need": 1,
+   "meaning": "A thymic macrophage found in the thymic medulla.",
+   "seed_pmids": [
+    "36449334",
+    "42841477",
+    "9048205",
+    "6209968",
+    "18926298",
+    "32079746"
+   ],
+   "cell": "CL:0000882",
+   "objects": {
+    "apoptotic cell clearance": {
+     "rel": "RO:0002215",
+     "curie": "GO:0043277"
+    },
+    "engulfment of apoptotic cell": {
+     "rel": "RO:0002215",
+     "curie": "GO:0043652"
+    }
+   }
+  },
+  {
+   "id": "CL_0000914-function2",
+   "kind": "cell",
+   "agent": "immature NK T cell",
+   "effect": "function",
+   "targets": [
+    "interleukin-4 production"
+   ],
+   "need": 1,
+   "meaning": "An immature alpha-beta T-cell that express Egr2. These cells give rise to T cells expressing NK markers. Also called: immature NK T lymphocyte; immature NK T-cell; immature NK T-lymphocyte; immature NKT cell.",
+   "seed_pmids": [
+    "21196373",
+    "39561929",
+    "32719520",
+    "17589542",
+    "19169262",
+    "15816002",
+    "23480193",
+    "32079746"
+   ],
+   "cell": "CL:0000914",
+   "objects": {
+    "interleukin-4 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032633"
+    }
+   }
   }
  ]
 }
