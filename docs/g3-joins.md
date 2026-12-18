@@ -1906,6 +1906,59 @@ shuffling gait has no better odds than its parent.
     uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
     uv run python scripts/coverage/g3.py --disease parkinsons
 
+## G3.13n-a: Parkinson's, frequent falls off freezing of gait; myoclonus's own route
+
+**Symptoms 34 to 35 of 58 (58.6 to 60.3 percent): frequent falls joins.** Symptoms still set Parkinson's lowest share;
+treatments (18 of 27, 66.7) are next. Genes 27 of 39 and steps 35 of 38 are unchanged.
+
+Two second links, each beside a first link that G3.13n placed:
+- **Freezing of gait raises frequent falls** (`S-frequentFallsFreezing`, `freezing_frequentFalls`): symptom to symptom,
+  chained `viaPhenotype` onto the circuit -> freezing of gait derivation, as postural instability's link. The meaning
+  keeps G3.13n's line: plain falls is the broader symptom.
+- **Alpha-synuclein aggregation raises myoclonus** (`S-myoclonusAggregation`, `aggregation_myoclonus`, step 4): the
+  intrinsic route, for PARK1 and the Lewy body diseases, beside *levodopa raises myoclonus*. Unlike the other 15
+  step-4 links, its meaning admits dementia with Lewy bodies, which MONDO holds as another disease. MSA, Alzheimer's,
+  corticobasal and drug-induced myoclonus are excluded in the meaning.
+
+**Route.** As G3.13n: Opus searcher, extractor and checker, batch 4, `--full-text pmc`, 24 and 25 papers; about $1.50.
+Every quote read by hand against D5, then a separate Opus read of all 8 quotes with the meanings and no prior marks
+(agreed with the checker on all 8).
+
+| link | papers read | quotes | sound papers |
+|---|---|---|---|
+| freezing of gait raises frequent falls | 24 | 4 | **2** (41772259, 23533953) |
+| alpha-synuclein aggregation raises myoclonus | 25 | 4 | **2** (41987879, 41792827), both weak |
+
+**The D5 read.**
+- **Frequent falls: joined.** 41772259 (introduction of an rs-fMRI study of freezing): "FOG leads to frequent falls".
+  23533953 (systematic review of recurrent falls in Parkinson's): freezing of gait "was associated with increased risk of
+  recurrent falls". Not sound: the same review's list of risk factors (a list, no relation for freezing alone) and
+  34887830 (a freezing questionnaire predicts multiple falls: an instrument, as G3.13n's balance tests).
+- **Myoclonus by aggregation: 2 papers, both weak.** 41987879 (review): myoclonus in dementia with Lewy bodies "may
+  relate to the prominent involvement of brainstem and cortical motor circuits by alpha-synuclein pathology", hedged and
+  citing Caviness 2010. 41792827 (non-prion rapidly progressive dementias; the quote is from the introduction, citing autopsy
+  series of dementia with Lewy bodies first suspected as CJD): Lewy pathology "was associated with ... atypical signs
+  like myoclonus". Its own results also find an association adjusted for Alzheimer status (not the quote). Not sound: 40797227 (A53T mice; the
+  myoclonus went with tau ablation) and 40702589 (Caribbean atypical parkinsonism, a tauopathy, reasoning from the sign
+  back to the pathology). Both quotes are about dementia with Lewy bodies, not Parkinson's (Carbon review): the route holds
+  only if G3.15s (Blocked on Dan: does a sentence about another named disease join?) admits another Lewy body disease.
+  Myoclonus was already covered by levodopa, so the count does not move; if both Blocked-on-Dan questions go strict,
+  myoclonus is off (34 of 58).
+
+**Not done.** Diplopia through a convergence-insufficiency intermediate (G3.13n-b). Loss of ambulation is dropped (0
+quotes in 29 papers).
+
+**Read-outs (Parkinson's).** 127 links (125), 117 at the bar (115); 509 quotes (505), 91 human (89).
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python scripts/diseases/symptom_seeds.py ${P}_symptom_links.json data/diseases/checklists/parkinsons/symptoms.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --link-workers 2 --full-text pmc \
+        --ids S-frequentFallsFreezing,S-myoclonusAggregation
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --disease parkinsons
+
 ## G3.13j: Parkinson's, the 5 symptom links G3.13i placed that found nothing
 
 **No change: symptoms stay 33 of 58 (56.9 percent), Parkinson's lowest share.** Each of the five links G3.13i
@@ -8378,6 +8431,63 @@ Rerun (cached):
     # append $D/symptoms-opus-motor2/marks.tsv (no header) to $D/symptoms-opus-combined/marks.tsv
     # then review and skeleton_chains.py exactly as in G3.21a-d-c
 
+## G3.21a-d-i: Alzheimer's cheapest gene gains on PMC full text (ABI3, GRN join)
+
+**Alzheimer's genes 7 -> 9 of 51 (13.7 -> 17.6 percent); genes still the lowest share, so this lifts Alzheimer's
+lowest from 13.7 to 17.6 percent.** The three one-paper-short genes (ABI3, GRN, APH1B) were reread with PMC full text
+(`--full-text pmc`, NCBI efetch), 24 papers a link beyond the seeds. ABI3 and GRN reach the 2-paper bar; APH1B stays
+one short.
+
+**Symptom shorts first (TODO item, then step-out).** The task began on the two symptom links left short by G3.21a-d-g:
+tangles -> language impairment (every proximity hit reports tau and language as an *association*, never causation) and
+brain N-glycan hyperglycosylation -> cognitive impairment (the only paper is Hawkinson 2026, 42265388; proximity search
+found blood-N-glycan association studies only). Both were read hard on Europe PMC sentence-search seeds in G3.21a-d-g
+and are **recorded exhausted here** — and, since genes (not symptoms) set Alzheimer's lowest share, a symptom join would
+not move the share. So the hour went to the cheapest gene gains, as the coordinator directed.
+
+**Model choice.** Haiku refused the biomedical checker prompt (`API Error: Haiku 5.5 can't help with this ... [bio]`,
+a false-positive content block) on the first run; Codex models (Sol/Astra/Terra) are out of credits. So Opus was the
+searcher, extractor and checker for all three links — Opus-checked throughout, which is the Opus recheck the board asks
+for. Search $2.21 + check $0.56 = $2.77.
+
+| gene | step / sign | papers read | sound support (distinct papers) | verdict |
+|---|---|---|---|---|
+| ABI3 | #22 Senescent Cell Accumulation, *raises* senescence | 25 | 21223585 (2011) + 38062164 (2024) | **joins (2)** |
+| GRN | #19 Neuronal Endosomal-Lysosomal Acidification Failure, *lowers* | 25 | 28073925 (2017) + 37974165 (2023) + 42992881 (2026) | **joins (3)** |
+| APH1B | #1 Amyloid Plaque Formation, *raises* Aβ | 26 | 34732252 (2021) | one short |
+
+- **Joined: ABI3 (HGNC:29859), 2 papers.** 21223585 (seed, "ABI3 expression induces senescence", SA-β-gal; a
+  gain-of-function in the stated direction) and 38062164 (new, "ABI3 knockdown abolished macrophage senescence";
+  loss-of-function the other way, so the normal product raises senescence). **Caveat (honest): both are off-tissue** —
+  thyroid/colon carcinoma lines and homocysteine-induced THP-1 macrophages, not brain or an AD model. The link's
+  `meaning` forbids genetic association with AD alone, not off-tissue mechanism, and the step is generic cellular
+  senescence; but a strict reviewer may prefer an in-brain quote. No person has checked the marks.
+- **Joined: GRN (HGNC:4601), 3 papers.** 42992881 (new, 2026) is neuron-specific and causal: "progranulin deficiency
+  causes accumulation of lysosomal hydrolases within neuronal lysosomes together with ... elevated lysosome pH" — a loss
+  of the product raises acidification failure, so the normal product lowers it. 37974165 (counted before; its preprint
+  36865171 stays rejected in `joins/rejected.tsv`). 28073925 (seed) is now Opus-sound too ("acidification of lysosomes
+  was facilitated in cells transfected with PGRN"), though it says "cells", not neurons; GRN clears the bar on 37974165
+  + 42992881 alone.
+- **One short: APH1B (HGNC:24080).** Its one sound quote (34732252) is cited background from a mouse AD model comparing
+  Aph-1b with Aph-1a; the full-text read found no second causal statement.
+- **Cautions.** Most new sound quotes are background or review sentences, several hedged; ABI3's both rest off-tissue.
+  This is Opus-searches-and-checks-its-own-quotes (no Haiku first pass, which Haiku refused), softer than a
+  Haiku-sound + Opus-recheck pair. No person has checked the marks.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-GRN,G-ABI3,G-APH1B --out $D --full-text pmc --keep-earlier --max-papers 24 \
+        --searcher-model opus --extractor-model opus --checker-model opus --link-workers 3 --workers 3 \
+        --rejected $D/rejected.tsv
+    # append the new PMID rows for these 3 links from $D/marks.tsv to joins-opus-combined/marks.tsv, then:
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --recheck data/evidence/alzheimers/joins-opus-combined/marks.tsv --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
 ## G3.15y: achondroplasia, symptom-to-symptom links (and G3.15ad-c, phenylketonuria's step-symptom row)
 
 **Achondroplasia's lowest share 30.2 to 31.7 percent (symptoms 19 to 20 of 63).** Floppy infant joins. Gene 1 of 1,
@@ -8979,3 +9089,39 @@ Rerun (cached), `D=data/evidence/colorectal_cancer/joins`:
         --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
+## G3.25: Open Targets' europepmc papers as gene-link seeds (closed, not adopted)
+
+**Question (rule 4).** The gene-link searches query PubMed one gene at a time and often run dry at 18 to 26 papers.
+Open Targets' `europepmc` datasource already lists, per gene and disease, the text-mined papers that co-mention them
+(with the sentences). Do those papers give sound quotes the PubMed searches missed? If so, make it the default seed
+source for gene links. Sample: type 2 diabetes INHBB, PIM3 and WIPI1, the three genes G3.17i-a had just left one
+sound paper short after exhausting PubMed (33 to 40 papers) at `--full-text pmc`.
+
+**Answer (2026-12-18): no. Open Targets returns 9 papers across the three genes, all new to our searches, and all
+genetic-association / eQTL / "downregulated in T2D" co-mentions. The extractor finds 0 candidate quotes in any of
+them — 0 with Haiku, and 0 with Opus reading the PMC full text. Worse, Open Targets returns none of the three
+mechanistic papers that already carry each gene's one sound support.**
+
+**Pull** (Open Targets GraphQL v4, `disease(efoId:"MONDO_0005148").evidences(datasourceIds:["europepmc"])`, Ensembl
+id per gene from `search`): INHBB 2 papers (37652020, 40992379), PIM3 2 (38364871, 38662188), WIPI1 5 (28252104,
+35992146, 36693378, 37223013, 37876013). None is in `data/evidence/type_2_diabetes/joins/marks.tsv`, so all 9 are
+papers the PubMed searches never surfaced — the fair test.
+
+**Run.** The 9 PMIDs were fed as `seed_pmids` for G-INHBB, G-PIM3, G-WIPI1 and read with the existing pipeline
+(`link_evidence.py run --max-papers 0 --full-text pmc`, seeds only, no query), once with Haiku as extractor and once
+with Opus. Both returned 0 candidate quotes for all three links, so nothing reached the Opus recheck. The sentences
+Open Targets attaches are the reason: they are the checklist's gene-disease association relation —
+"a T2D signal ... colocalized with the primary eQTL signal for INHBB", "PIM3 was reported to be associated with T2D
+by aggregating ... GWASs", "WIPI1 ... skeletal muscle from severely insulin-resistant individuals with T2D displayed
+decreased expression of autophagy-related genes, including WIPI1" — not the gene-to-step causal claim the join
+requires. Each gene's `meaning` already rules out genetic association alone.
+
+**The miss is total.** The sound support for each gene in Lean today (INHBB 19273500, WIPI1 39961409, PIM3 21099329;
+G3.17i, G3.17i-a) is a mechanistic beta-cell or autophagy paper. Open Targets' europepmc list contains none of them.
+It does not merely add weak papers; it misses the mechanistic ones.
+
+**Decision.** Not adopted, no importer written. Same conclusion as G3.23 (text-mined gene-disease sentences) from the
+Open Targets side: gene-disease co-mention is the checklist's relation, which BioLean already imports from Open
+Targets, not the join's gene-to-step relation. The per-gene PubMed search remains the seed source. Scripts were
+throwaway (the GraphQL pull and the seeded-links run above are enough to repeat it); nothing committed.
