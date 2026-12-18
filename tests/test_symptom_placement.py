@@ -117,19 +117,22 @@ def test_placed_links_are_chainable_and_seeded(tmp_path, monkeypatch):
     assert again["links"][0]["meaning"] == "by hand"
 
 
-def test_hand_placements_fill_only_what_no_import_places(tmp_path, monkeypatch):
-    """G3.12m: a person places a term no import does, under a step or a skeleton symptom (chained by viaPhenotype)."""
+def test_hand_placements_fill_what_no_import_places_and_add_to_the_rest(tmp_path, monkeypatch):
+    """G3.12m: a person places a term no import does, under a step or a skeleton symptom (chained by viaPhenotype).
+    G3.15p-gaucher-next-c: a term's own hand entry also adds a step beside an import's placement."""
     hp, uberon = obos(tmp_path)
     kept = {"HP:1": ("Pain", []), "HP:3": ("Limb pain", [])}
     monkeypatch.setattr(sp, "kept_terms", lambda slug: kept)
-    monkeypatch.setattr(sp, "HAND", {"x": {"HP:1": [("Renal Storage", "ignored: is_a places it")],
+    monkeypatch.setattr(sp, "HAND", {"x": {"HP:1": [("Renal Storage", "beside is_a")],
                                            "HP:3": [("Bone pain", "limb bone pain")]}})
     monkeypatch.setattr(sp, "HAND_SEEDS", {"x": {"bonePain__limbPain": ["99"], "boneInfarction__pain": ["98"]}})
     sk = skeleton()
     data, lean = sp.placed_links(sk, "x", sp.placements(sk, "x", hp, uberon), hp, {}, {}, {})
-    by = {x["item_id"]: x for x in data["links"]}
+    by = {x["item_id"]: x for x in data["links"][::-1]}  # a term's first link: the import's
     assert by["HP:1"]["agent"] == "Bone Infarction" and by["HP:1"]["placed_by"].startswith("is_a:")
     assert by["HP:1"]["seed_pmids"] == ["98"]  # hand seeds reach an imported placement too (G3.12n)
+    assert [(x["agent"], x["placed_by"]) for x in data["links"] if x["item_id"] == "HP:1"][1:] == [
+        ("Renal Storage", "hand (G3.12m): beside is_a")]
     limb = by["HP:3"]
     assert limb["agent"] == "Bone pain" and limb["placed_by"] == "hand (G3.12m): limb bone pain"
     assert limb["lean"]["claim"] == ".effect p_bonePain .pos (.phenotype p_limbPain)" and limb["seed_pmids"] == ["99"]
