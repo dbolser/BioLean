@@ -1916,7 +1916,8 @@ Two second links, each beside a first link that G3.13n placed:
   chained `viaPhenotype` onto the circuit -> freezing of gait derivation, as postural instability's link. The meaning
   keeps G3.13n's line: plain falls is the broader symptom.
 - **Alpha-synuclein aggregation raises myoclonus** (`S-myoclonusAggregation`, `aggregation_myoclonus`, step 4): the
-  disease's own route, for PARK1 and the Lewy body diseases, beside *levodopa raises myoclonus*. MSA, Alzheimer's,
+  intrinsic route, for PARK1 and the Lewy body diseases, beside *levodopa raises myoclonus*. Unlike the other 15
+  step-4 links, its meaning admits dementia with Lewy bodies, which MONDO holds as another disease. MSA, Alzheimer's,
   corticobasal and drug-induced myoclonus are excluded in the meaning.
 
 **Route.** As G3.13n: Opus searcher, extractor and checker, batch 4, `--full-text pmc`, 24 and 25 papers; about $1.50.
@@ -1935,11 +1936,14 @@ Every quote read by hand against D5, then a separate Opus read of all 8 quotes w
   34887830 (a freezing questionnaire predicts multiple falls: an instrument, as G3.13n's balance tests).
 - **Myoclonus by aggregation: 2 papers, both weak.** 41987879 (review): myoclonus in dementia with Lewy bodies "may
   relate to the prominent involvement of brainstem and cortical motor circuits by alpha-synuclein pathology", hedged and
-  citing Caviness 2010. 41792827 (cohort of non-prion rapidly progressive dementias): Lewy pathology "was associated
-  with ... atypical signs like myoclonus", where mixed pathology is likely. Not sound: 40797227 (A53T mice; the
+  citing Caviness 2010. 41792827 (non-prion rapidly progressive dementias; the quote is from the introduction, citing autopsy
+  series of dementia with Lewy bodies first suspected as CJD): Lewy pathology "was associated with ... atypical signs
+  like myoclonus". Its own results also find an association adjusted for Alzheimer status (not the quote). Not sound: 40797227 (A53T mice; the
   myoclonus went with tau ablation) and 40702589 (Caribbean atypical parkinsonism, a tauopathy, reasoning from the sign
-  back to the pathology). Myoclonus was already covered by levodopa; it now no longer depends on that link, so the
-  Blocked-on-Dan provenance question no longer moves the count.
+  back to the pathology). Both quotes are about dementia with Lewy bodies, not Parkinson's (Carbon review): the route holds
+  only if G3.15s (Blocked on Dan: does a sentence about another named disease join?) admits another Lewy body disease.
+  Myoclonus was already covered by levodopa, so the count does not move; if both Blocked-on-Dan questions go strict,
+  myoclonus is off (34 of 58).
 
 **Not done.** Diplopia through a convergence-insufficiency intermediate (G3.13n-b). Loss of ambulation is dropped (0
 quotes in 29 papers).
