@@ -26,4 +26,13 @@ def gene_MAN2B1_mannoseRichOligosaccharideLysosomalStorage : Statement where
     { pmid := 16115860, year := 2005, kind := .review, polarity := .supports, note := "In contrast, LysMan cleaved all of the alpha-linked mannose residues from high mannose oligosaccharides except the core alpha1-6mannose residue." }
   ]
 
+def gene_MAN2B1_man2b1LysosomalAlphaMannosidaseDeficiency : Statement where
+  id := "gene_MAN2B1_man2b1LysosomalAlphaMannosidaseDeficiency"
+  text := "MAN2B1 lowers MAN2B1 lysosomal alpha-mannosidase deficiency"
+  claim := .effect g_man2b1 .neg (.phenotype s_man2b1LysosomalAlphaMannosidaseDeficiency)
+  evidence := [
+    { pmid := 40774949, year := 2025, kind := .mechanistic, polarity := .supports, note := "Among them, Alpha-mannosidosis (AMD) is an inherited lysosomal storage disorder caused by pathogenic sequence variants in MAN2B1, resulting in loss of lysosomal alpha-mannosidase activity, this blocks degradation of glycoproteins and leads to progressive lysosomal accumulation of soluble mannose-rich oligosaccharides in all tissues, ultimately impairing cellular function21–23." },
+    { pmid := 42482083, year := 2026, kind := .review, polarity := .supports, note := "It is caused by an autosomal recessive genetic mutation in the MAN2B1 gene on chromosome 19 (19p13.2-q12). This mutation results in a deficiency of lysosomal alpha-mannosidase, an enzyme essential for breaking down glycoproteins within lysosomes." }
+  ]
+
 end BioLean.Diseases.AlphaMannosidosis
