@@ -1,0 +1,616 @@
+{
+ "_about": "The 37 DisMech links of multiple sclerosis (BioLean/Lib/Diseases/MultipleSclerosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar).",
+ "context": "multiple sclerosis",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.MultipleSclerosis"
+  ],
+  "namespace": "BioLean.Diseases.MultipleSclerosis"
+ },
+ "links": [
+  {
+   "id": "demyelination__opticNeuritis",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Optic Neuritis",
+   "meaning": "In multiple sclerosis, demyelination leads to optic neuritis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "15664543",
+    "34348598"
+   ],
+   "lean": {
+    "name": "st_demyelination_opticNeuritis",
+    "text": "demyelination raises optic neuritis",
+    "claim": ".effect s_demyelination .pos (.phenotype p_opticNeuritis)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__visionProblems",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Vision Problems",
+   "meaning": "In multiple sclerosis, demyelination leads to vision problems. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34348598",
+    "34939452"
+   ],
+   "lean": {
+    "name": "st_demyelination_visionProblems",
+    "text": "demyelination raises vision problems",
+    "claim": ".effect s_demyelination .pos (.phenotype p_visionProblems)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__internuclearOphthalmoplegia",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Internuclear ophthalmoplegia",
+   "meaning": "In multiple sclerosis, demyelination leads to internuclear ophthalmoplegia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "15664543",
+    "34348598"
+   ],
+   "lean": {
+    "name": "st_demyelination_internuclearOphthalmoplegia",
+    "text": "demyelination raises internuclear ophthalmoplegia",
+    "claim": ".effect s_demyelination .pos (.phenotype p_internuclearOphthalmoplegia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__nystagmus",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Nystagmus",
+   "meaning": "In multiple sclerosis, demyelination leads to nystagmus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34348598",
+    "15664543"
+   ],
+   "lean": {
+    "name": "st_demyelination_nystagmus",
+    "text": "demyelination raises nystagmus",
+    "claim": ".effect s_demyelination .pos (.phenotype p_nystagmus)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__vertigo",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Vertigo",
+   "meaning": "In multiple sclerosis, demyelination leads to vertigo. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34348598",
+    "25877451"
+   ],
+   "lean": {
+    "name": "st_demyelination_vertigo",
+    "text": "demyelination raises vertigo",
+    "claim": ".effect s_demyelination .pos (.phenotype p_vertigo)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__dysphagia",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Dysphagia",
+   "meaning": "In multiple sclerosis, demyelination leads to dysphagia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34348598",
+    "36630841"
+   ],
+   "lean": {
+    "name": "st_demyelination_dysphagia",
+    "text": "demyelination raises dysphagia",
+    "claim": ".effect s_demyelination .pos (.phenotype p_dysphagia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__ataxia",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Ataxia",
+   "meaning": "In multiple sclerosis, demyelination leads to ataxia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35977131",
+    "34348598"
+   ],
+   "lean": {
+    "name": "st_demyelination_ataxia",
+    "text": "demyelination raises ataxia",
+    "claim": ".effect s_demyelination .pos (.phenotype p_ataxia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__intentionTremor",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Intention Tremor",
+   "meaning": "In multiple sclerosis, demyelination leads to intention tremor. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "23439953",
+    "17115075"
+   ],
+   "lean": {
+    "name": "st_demyelination_intentionTremor",
+    "text": "demyelination raises intention tremor",
+    "claim": ".effect s_demyelination .pos (.phenotype p_intentionTremor)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__spasticity",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Spasticity",
+   "meaning": "In multiple sclerosis, demyelination leads to spasticity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20586738",
+    "34348598"
+   ],
+   "lean": {
+    "name": "st_demyelination_spasticity",
+    "text": "demyelination raises spasticity",
+    "claim": ".effect s_demyelination .pos (.phenotype p_spasticity)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__sensoryDisturbances",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Sensory Disturbances",
+   "meaning": "In multiple sclerosis, demyelination leads to sensory disturbances. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35977131",
+    "34348598"
+   ],
+   "lean": {
+    "name": "st_demyelination_sensoryDisturbances",
+    "text": "demyelination raises hypoesthesia",
+    "claim": ".effect s_demyelination .pos (.phenotype p_sensoryDisturbances)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__paresthesia",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Paresthesia",
+   "meaning": "In multiple sclerosis, demyelination leads to paresthesia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35977131",
+    "2602337"
+   ],
+   "lean": {
+    "name": "st_demyelination_paresthesia",
+    "text": "demyelination raises paresthesia",
+    "claim": ".effect s_demyelination .pos (.phenotype p_paresthesia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__dysesthesia",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Dysesthesia",
+   "meaning": "In multiple sclerosis, demyelination leads to dysesthesia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35977131",
+    "34348598"
+   ],
+   "lean": {
+    "name": "st_demyelination_dysesthesia",
+    "text": "demyelination raises dysesthesia",
+    "claim": ".effect s_demyelination .pos (.phenotype p_dysesthesia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__lhermitteSign",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Lhermitte Sign",
+   "meaning": "In multiple sclerosis, demyelination leads to lhermitte sign. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35977131",
+    "16042221"
+   ],
+   "lean": {
+    "name": "st_demyelination_lhermitteSign",
+    "text": "demyelination raises lhermitte's sign",
+    "claim": ".effect s_demyelination .pos (.phenotype p_lhermitteSign)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__bladderAndBowelDysfunction",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Bladder and Bowel Dysfunction",
+   "meaning": "In multiple sclerosis, demyelination leads to bladder and bowel dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37084150",
+    "35977131"
+   ],
+   "lean": {
+    "name": "st_demyelination_bladderAndBowelDysfunction",
+    "text": "demyelination raises neurogenic bladder",
+    "claim": ".effect s_demyelination .pos (.phenotype p_bladderAndBowelDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__maleSexualDysfunction",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Male Sexual Dysfunction",
+   "meaning": "In multiple sclerosis, demyelination leads to male sexual dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37084150",
+    "33407874"
+   ],
+   "lean": {
+    "name": "st_demyelination_maleSexualDysfunction",
+    "text": "demyelination raises male sexual dysfunction",
+    "claim": ".effect s_demyelination .pos (.phenotype p_maleSexualDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__fatigue",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Fatigue",
+   "meaning": "In multiple sclerosis, demyelination leads to fatigue. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37084150",
+    "35977131"
+   ],
+   "lean": {
+    "name": "st_demyelination_fatigue",
+    "text": "demyelination raises fatigue",
+    "claim": ".effect s_demyelination .pos (.phenotype p_fatigue)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__depression",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Depression",
+   "meaning": "In multiple sclerosis, demyelination leads to depression. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "30264730",
+    "28017241",
+    "35977131"
+   ],
+   "lean": {
+    "name": "st_demyelination_depression",
+    "text": "demyelination raises depression",
+    "claim": ".effect s_demyelination .pos (.phenotype p_depression)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__memoryImpairment",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Memory impairment",
+   "meaning": "In multiple sclerosis, demyelination leads to memory impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "30264730"
+   ],
+   "lean": {
+    "name": "st_demyelination_memoryImpairment",
+    "text": "demyelination raises memory impairment",
+    "claim": ".effect s_demyelination .pos (.phenotype p_memoryImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__pain",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Pain",
+   "meaning": "In multiple sclerosis, demyelination leads to pain. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "23318126"
+   ],
+   "lean": {
+    "name": "st_demyelination_pain",
+    "text": "demyelination raises pain",
+    "claim": ".effect s_demyelination .pos (.phenotype p_pain)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__muscleWeakness",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Muscle Weakness",
+   "meaning": "In multiple sclerosis, demyelination leads to muscle weakness. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "40636815"
+   ],
+   "lean": {
+    "name": "st_demyelination_muscleWeakness",
+    "text": "demyelination raises muscle weakness",
+    "claim": ".effect s_demyelination .pos (.phenotype p_muscleWeakness)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__gaitAndBalanceIssues",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Gait and Balance Issues",
+   "meaning": "In multiple sclerosis, demyelination leads to gait and balance issues. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "40636815"
+   ],
+   "lean": {
+    "name": "st_demyelination_gaitAndBalanceIssues",
+    "text": "demyelination raises gait disturbance",
+    "claim": ".effect s_demyelination .pos (.phenotype p_gaitAndBalanceIssues)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__cognitiveImpairment",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "Cognitive Impairment",
+   "meaning": "In multiple sclerosis, demyelination leads to cognitive impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "40636815"
+   ],
+   "lean": {
+    "name": "st_demyelination_cognitiveImpairment",
+    "text": "demyelination raises cognitive impairment",
+    "claim": ".effect s_demyelination .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "demyelination__cnsMitochondrialRespiratoryDeficiency",
+   "agent": "Demyelination",
+   "effect": "raises",
+   "target": "CNS Mitochondrial Respiratory Deficiency",
+   "meaning": "In multiple sclerosis, demyelination leads to cns mitochondrial respiratory deficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "19591199"
+   ],
+   "lean": {
+    "name": "st_demyelination_cnsMitochondrialRespiratoryDeficiency",
+    "text": "demyelination raises cns mitochondrial respiratory deficiency",
+    "claim": ".effect s_demyelination .pos (.phenotype s_cnsMitochondrialRespiratoryDeficiency)"
+   },
+   "need": 2
+  },
+  {
+   "id": "ebna1GlialCAMMolecularMimicry__inflammatoryLesions",
+   "agent": "EBNA1-GlialCAM Molecular Mimicry",
+   "effect": "raises",
+   "target": "Inflammatory Lesions",
+   "meaning": "In multiple sclerosis, ebna1-glialcam molecular mimicry leads to inflammatory lesions. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35073561"
+   ],
+   "lean": {
+    "name": "st_ebna1GlialCAMMolecularMimicry_inflammatoryLesions",
+    "text": "ebna1-glialcam molecular mimicry raises inflammatory lesions",
+    "claim": ".effect s_ebna1GlialCAMMolecularMimicry .pos (.process s_inflammatoryLesions)"
+   },
+   "need": 2
+  },
+  {
+   "id": "th1Th17MediatedNeuroinflammation__inflammatoryLesions",
+   "agent": "Th1/Th17-Mediated Neuroinflammation",
+   "effect": "raises",
+   "target": "Inflammatory Lesions",
+   "meaning": "In multiple sclerosis, th1/th17-mediated neuroinflammation leads to inflammatory lesions. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_th1Th17MediatedNeuroinflammation_inflammatoryLesions",
+    "text": "th1/th17-mediated neuroinflammation raises inflammatory lesions",
+    "claim": ".effect s_th1Th17MediatedNeuroinflammation .pos (.process s_inflammatoryLesions)"
+   },
+   "need": 2
+  },
+  {
+   "id": "th1Th17MediatedNeuroinflammation__oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation",
+   "agent": "Th1/Th17-Mediated Neuroinflammation",
+   "effect": "raises",
+   "target": "Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation",
+   "meaning": "In multiple sclerosis, th1/th17-mediated neuroinflammation leads to oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34099564"
+   ],
+   "lean": {
+    "name": "st_th1Th17MediatedNeuroinflammation_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation",
+    "text": "th1/th17-mediated neuroinflammation raises oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation",
+    "claim": ".effect s_th1Th17MediatedNeuroinflammation .pos (.phenotype s_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "sema4aDrivenTh1Th17Skewing__th1Th17MediatedNeuroinflammation",
+   "agent": "SEMA4A-Driven Th1/Th17 Skewing",
+   "effect": "raises",
+   "target": "Th1/Th17-Mediated Neuroinflammation",
+   "meaning": "In multiple sclerosis, sema4a-driven th1/th17 skewing leads to th1/th17-mediated neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "22491253"
+   ],
+   "lean": {
+    "name": "st_sema4aDrivenTh1Th17Skewing_th1Th17MediatedNeuroinflammation",
+    "text": "sema4a-driven th1/th17 skewing raises th1/th17-mediated neuroinflammation",
+    "claim": ".effect s_sema4aDrivenTh1Th17Skewing .pos (.phenotype s_th1Th17MediatedNeuroinflammation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "semaphorinImpairedOligodendrocytePrecursorRecruitment__demyelination",
+   "agent": "Semaphorin-Impaired Oligodendrocyte Precursor Recruitment",
+   "effect": "raises",
+   "target": "Demyelination",
+   "meaning": "In multiple sclerosis, semaphorin-impaired oligodendrocyte precursor recruitment leads to demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21421691"
+   ],
+   "lean": {
+    "name": "st_semaphorinImpairedOligodendrocytePrecursorRecruitment_demyelination",
+    "text": "semaphorin-impaired oligodendrocyte precursor recruitment raises demyelination",
+    "claim": ".effect s_semaphorinImpairedOligodendrocytePrecursorRecruitment .pos (.phenotype s_demyelination)"
+   },
+   "need": 2
+  },
+  {
+   "id": "compartmentalizedCNSInflammation__axonalDamage",
+   "agent": "Compartmentalized CNS Inflammation",
+   "effect": "raises",
+   "target": "Axonal Damage",
+   "meaning": "In multiple sclerosis, compartmentalized cns inflammation leads to axonal damage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_compartmentalizedCNSInflammation_axonalDamage",
+    "text": "compartmentalized cns inflammation raises axonal damage",
+    "claim": ".effect s_compartmentalizedCNSInflammation .pos (.phenotype s_axonalDamage)"
+   },
+   "need": 2
+  },
+  {
+   "id": "compartmentalizedCNSInflammation__microglialNLRP3InflammasomeActivation",
+   "agent": "Compartmentalized CNS Inflammation",
+   "effect": "raises",
+   "target": "Microglial NLRP3 Inflammasome Activation",
+   "meaning": "In multiple sclerosis, compartmentalized cns inflammation leads to microglial nlrp3 inflammasome activation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_compartmentalizedCNSInflammation_microglialNLRP3InflammasomeActivation",
+    "text": "compartmentalized cns inflammation raises microglial nlrp3 inflammasome activation",
+    "claim": ".effect s_compartmentalizedCNSInflammation .pos (.process s_microglialNLRP3InflammasomeActivation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "compartmentalizedCNSInflammation__chronicInflammationInducedOligodendroglialAndGlialSenescence",
+   "agent": "Compartmentalized CNS Inflammation",
+   "effect": "raises",
+   "target": "Chronic Inflammation-Induced Oligodendroglial and Glial Senescence",
+   "meaning": "In multiple sclerosis, compartmentalized cns inflammation leads to chronic inflammation-induced oligodendroglial and glial senescence. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "38722375"
+   ],
+   "lean": {
+    "name": "st_compartmentalizedCNSInflammation_chronicInflammationInducedOligodendroglialAndGlialSenescence",
+    "text": "compartmentalized cns inflammation raises chronic inflammation-induced oligodendroglial and glial senescence",
+    "claim": ".effect s_compartmentalizedCNSInflammation .pos (.process s_chronicInflammationInducedOligodendroglialAndGlialSenescence)"
+   },
+   "need": 2
+  },
+  {
+   "id": "compartmentalizedCNSInflammation__cognitiveImpairment",
+   "agent": "Compartmentalized CNS Inflammation",
+   "effect": "raises",
+   "target": "Cognitive Impairment",
+   "meaning": "In multiple sclerosis, compartmentalized cns inflammation leads to cognitive impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "41961242"
+   ],
+   "lean": {
+    "name": "st_compartmentalizedCNSInflammation_cognitiveImpairment",
+    "text": "compartmentalized cns inflammation raises cognitive impairment",
+    "claim": ".effect s_compartmentalizedCNSInflammation .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation__demyelination",
+   "agent": "Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation",
+   "effect": "raises",
+   "target": "Demyelination",
+   "meaning": "In multiple sclerosis, oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation leads to demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34099564"
+   ],
+   "lean": {
+    "name": "st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination",
+    "text": "oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation raises demyelination",
+    "claim": ".effect s_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation .pos (.phenotype s_demyelination)"
+   },
+   "need": 2
+  },
+  {
+   "id": "chronicInflammationInducedOligodendroglialAndGlialSenescence__demyelination",
+   "agent": "Chronic Inflammation-Induced Oligodendroglial and Glial Senescence",
+   "effect": "raises",
+   "target": "Demyelination",
+   "meaning": "In multiple sclerosis, chronic inflammation-induced oligodendroglial and glial senescence leads to demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39891488"
+   ],
+   "lean": {
+    "name": "st_chronicInflammationInducedOligodendroglialAndGlialSenescence_demyelination",
+    "text": "chronic inflammation-induced oligodendroglial and glial senescence raises demyelination",
+    "claim": ".effect s_chronicInflammationInducedOligodendroglialAndGlialSenescence .pos (.phenotype s_demyelination)"
+   },
+   "need": 2
+  },
+  {
+   "id": "microglialNLRP3InflammasomeActivation__axonalDamage",
+   "agent": "Microglial NLRP3 Inflammasome Activation",
+   "effect": "raises",
+   "target": "Axonal Damage",
+   "meaning": "In multiple sclerosis, microglial nlrp3 inflammasome activation leads to axonal damage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_microglialNLRP3InflammasomeActivation_axonalDamage",
+    "text": "microglial nlrp3 inflammasome activation raises axonal damage",
+    "claim": ".effect s_microglialNLRP3InflammasomeActivation .pos (.phenotype s_axonalDamage)"
+   },
+   "need": 2
+  },
+  {
+   "id": "clonallyExpandedNeuronalMtDNADeletions__cnsMitochondrialRespiratoryDeficiency",
+   "agent": "Clonally Expanded Neuronal mtDNA Deletions",
+   "effect": "raises",
+   "target": "CNS Mitochondrial Respiratory Deficiency",
+   "meaning": "In multiple sclerosis, clonally expanded neuronal mtdna deletions leads to cns mitochondrial respiratory deficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21446022"
+   ],
+   "lean": {
+    "name": "st_clonallyExpandedNeuronalMtDNADeletions_cnsMitochondrialRespiratoryDeficiency",
+    "text": "aerobic respiration lowers cns mitochondrial respiratory deficiency",
+    "claim": ".effect s_clonallyExpandedNeuronalMtDNADeletions .neg (.phenotype s_cnsMitochondrialRespiratoryDeficiency)"
+   },
+   "need": 2
+  },
+  {
+   "id": "cnsMitochondrialRespiratoryDeficiency__axonalDamage",
+   "agent": "CNS Mitochondrial Respiratory Deficiency",
+   "effect": "raises",
+   "target": "Axonal Damage",
+   "meaning": "In multiple sclerosis, cns mitochondrial respiratory deficiency leads to axonal damage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "16392116",
+    "23073717"
+   ],
+   "lean": {
+    "name": "st_cnsMitochondrialRespiratoryDeficiency_axonalDamage",
+    "text": "cns mitochondrial respiratory deficiency raises axonal damage",
+    "claim": ".effect s_cnsMitochondrialRespiratoryDeficiency .pos (.phenotype s_axonalDamage)"
+   },
+   "need": 2
+  }
+ ]
+}
