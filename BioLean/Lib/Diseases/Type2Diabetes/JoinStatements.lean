@@ -323,6 +323,8 @@ def gene_AKT2_insulinSignalling : Statement where
   text := "AKT2 raises insulin receptor signalling"
   claim := .effect g_akt2 .pos (.process s_insulinResistance)
   evidence := [
+    { pmid := 28431241, year := 2017, kind := .review, polarity := .supports, note := "With some partial redundancy from AKT1, AKT2 appears to be the dominant functional isoform in these tissues for the response to insulin. As such, Akt2 knockout mice exhibit insulin resistance and glucose intolerance and have type-2 diabetes (Cho et al., 2001a; Garofalo et al., 2003)." },
+    { pmid := 42273841, year := 2026, kind := .review, polarity := .supports, note := "Loss of Akt2 impairs insulin‐stimulated glucose uptake in skeletal muscle and adipose tissue, leading to systemic insulin intolerance." },
     { pmid := 42417559, year := 2026, kind := .mechanistic, polarity := .supports, note := "Loss of AKT2 in adipose tissue impaired insulin signalling, including reduced pAS160 Thr649 , and markedly decreased insulin-stimulated glucose uptake (~2-3 fold reduction in F-AKT2KO vs F-Control, p < 0.001, n = 7-11), resulting in systemic insulin resistance." }
   ]
 
@@ -389,8 +391,7 @@ def gene_INHBB_insulinSecretion : Statement where
   text := "INHBB lowers insulin secretion by beta cells"
   claim := .effect g_inhbb .neg (.process s_betaCellDysfunction)
   evidence := [
-    { pmid := 40208114, year := 2025, kind := .review, polarity := .supports, note := "Thus, activin B signaling via ALK7 in the pancreas may be important for inhibiting basal and glucose-dependent insulin secretion (40)." },
-    { pmid := 40246973, year := 2025, kind := .inVitro, polarity := .refutes, note := "In contrast, stimulation of freshly isolated islets with recombinant Activin B did not change insulin secretion under low- and high-glucose conditions (Fig. 6e)." }
+    { pmid := 19273500, year := 2009, kind := .review, polarity := .supports, note := "Moreover, activin B KO mice have hyperinsulinemia consistent with activin B negatively regulating insulin production and secretion in β-cells (Bertolino et al. 2008)." }
   ]
 
 def gene_INS_insulinSignalling : Statement where
@@ -407,7 +408,11 @@ def gene_IRS1_insulinSignalling : Statement where
   text := "IRS1 raises insulin receptor signalling"
   claim := .effect g_irs1 .pos (.process s_insulinResistance)
   evidence := [
-    { pmid := 42838449, year := 2026, kind := .inVitro, polarity := .supports, note := "In Irs1YnF MEFs, activating phosphorylation of AKT by insulin (both S473 and T308) was significantly reduced (Supplemental Fig. 4D–F)." }
+    { pmid := 28431241, year := 2017, kind := .review, polarity := .supports, note := "Much of this regulation has been attributed to mTORC1-dependent degradation of the insulin receptor substrates (IRS) IRS1 and IRS2, which serve as scaffolding adaptors linking the insulin and IGF1 receptors to PI3K-AKT activation." },
+    { pmid := 30065258, year := 2018, kind := .review, polarity := .supports, note := "In particular, TNF receptor superfamily member 1A and Toll-like receptor 4 block insulin signalling through Janus kinase activation, which causes serine phosphorylation of insulin receptor substrate 1 and 2, contributing to insulin resistance281–283." },
+    { pmid := 42838449, year := 2026, kind := .inVitro, polarity := .supports, note := "In Irs1YnF MEFs, activating phosphorylation of AKT by insulin (both S473 and T308) was significantly reduced (Supplemental Fig. 4D–F)." },
+    { pmid := 42941233, year := 2026, kind := .review, polarity := .supports, note := "The downstream kinase cascade serine-phosphorylates IRS-1, producing the insulin resistance that drives theca-cell androgen excess" },
+    { pmid := 43054313, year := 2026, kind := .review, polarity := .supports, note := "Critically, these four modules do not act as independent, parallel insults: they converge on a shared final pathway, inhibitory serine phosphorylation of IRS-1 and IRS-2 (e.g., at Ser307, Ser312), which uncouples IRS from the insulin receptor and from PI3K regardless of which upstream module initiated the phosphorylation event (22)." }
   ]
 
 def gene_IRS2_insulinSignalling : Statement where
@@ -415,7 +420,9 @@ def gene_IRS2_insulinSignalling : Statement where
   text := "IRS2 raises insulin receptor signalling"
   claim := .effect g_irs2 .pos (.process s_insulinResistance)
   evidence := [
-    { pmid := 9495343, year := 1998, kind := .mechanistic, polarity := .supports, note := "Here we show that disruption of IRS-2 impairs both peripheral insulin signalling and pancreatic beta-cell function." }
+    { pmid := 9495343, year := 1998, kind := .mechanistic, polarity := .supports, note := "Here we show that disruption of IRS-2 impairs both peripheral insulin signalling and pancreatic beta-cell function." },
+    { pmid := 35021057, year := 2022, kind := .review, polarity := .supports, note := "Neutrophil elastase can be released and taken up into hepatocytes (Talukdar et al., 2012), promoting intracellular degradation of insulin receptor substrate 2 (IRS-2) and thus potentiating hepatocyte IR." },
+    { pmid := 42838449, year := 2026, kind := .mechanistic, polarity := .supports, note := "Mice lacking IRS2:PI3K binding were insulin resistant and severely glucose intolerant due to β-cell failure." }
   ]
 
 def gene_KCNJ11_insulinSecretion : Statement where
@@ -423,6 +430,10 @@ def gene_KCNJ11_insulinSecretion : Statement where
   text := "KCNJ11 lowers insulin secretion by beta cells"
   claim := .effect g_kcnj11 .neg (.process s_betaCellDysfunction)
   evidence := [
+    { pmid := 41189737, year := 2025, kind := .inVitro, polarity := .supports, note := "For example, the E23K variant in human KCNJ11, which causes an even smaller shift in ATP sensitivity than that observed here, is associated with an increased risk of T2D (Gloyn et al., 2003). Mice carrying the K variant at residue 23 also show impaired glucose-stimulated insulin secretion, particularly at threshold levels of glucose (5–7 mmol/L) (Sachse et al., 2021)." },
+    { pmid := 42159583, year := 2026, kind := .mechanistic, polarity := .supports, note := "Conversely, GOF mutations in Kir6.2 and SUR1 channels cause neonatal diabetes mellitus (NDM) (Koster et al., 2000; Gloyn et al., 2004; Gloyn et al., 2006; Babenko et al., 2006; Vaxillaire et al., 2007; Remedi et al., 2009) as a result of pancreatic KATP channel overactivity and suppression of insulin secretion, but in severe cases (termed DEND), Neonatal Diabetes is associated with Developmental delay and Epilepsy, which can include profound muscle weakness (Gloyn et al., 2004)." },
+    { pmid := 42220860, year := 2026, kind := .observational, polarity := .supports, note := "The KCNJ11 gene encodes the Kir6.2 pore-forming subunit of the KATP​ channel [4]. These variants lead to persistent opening of the KATP​ channel in pancreatic β-cells, preventing membrane depolarization and inhibiting insulin secretion [13]." },
+    { pmid := 42487939, year := 2026, kind := .observational, polarity := .supports, note := "Mechanistically, the E23K variant is associated with decreased ATP sensitivity of the Kir6.2 subunit, leading to altered KATP gating and, consequently, impaired glucose-stimulated insulin secretion (17, 18)." },
     { pmid := 43027385, year := 2026, kind := .review, polarity := .supports, note := "In contrast to gain-of-function variants that cause neonatal diabetes, loss-of-function variants in ABCC8 or KCNJ11 result in inactivation of the β-cell KATP channel, preventing normal channel opening during hypoglycaemia [11,12,13]. The consequent reduction in potassium efflux leads to persistent β-cell membrane depolarization, constitutive activation of voltage-dependent calcium channels, sustained intracellular calcium influx, and inappropriate insulin secretion despite low plasma glucose concentrations [11,12]." }
   ]
 
@@ -460,7 +471,10 @@ def gene_PPARG_glucoseHomeostasis : Statement where
   text := "PPARG lowers chronic hyperglycemia"
   claim := .effect g_pparg .neg (.phenotype s_chronicHyperglycemia)
   evidence := [
-    { pmid := 10622252, year := 1999, kind := .observational, polarity := .supports, note := "Our findings represent the first germline loss-of-function mutations in PPARgamma and provide compelling genetic evidence that this receptor is important in the control of insulin sensitivity, glucose homeostasis and blood pressure in man." }
+    { pmid := 10622252, year := 1999, kind := .observational, polarity := .supports, note := "Our findings represent the first germline loss-of-function mutations in PPARgamma and provide compelling genetic evidence that this receptor is important in the control of insulin sensitivity, glucose homeostasis and blood pressure in man." },
+    { pmid := 23652116, year := 2013, kind := .review, polarity := .supports, note := "However, results from in vivo studies have been conflicting, with one study showing alterations in beta-cell mass but no change in glucose homeostasis in mice lacking PPARγ in their beta cells and a more recent study showing that loss of PPARγ in the whole pancreas results in hyperglycemia with impaired GSIS60,61." },
+    { pmid := 39676812, year := 2024, kind := .observational, polarity := .supports, note := "Pioglitazone, a PPARG agonist, effectively improved the patient’s glycemic and blood pressure control." },
+    { pmid := 43080420, year := 2026, kind := .review, polarity := .supports, note := "Peroxisome proliferator-activated receptor γ (PPARγ) agonists are capable of lowering blood glucose through diverse signaling pathways, while also ameliorating insulin resistance in T2DM and maintaining glucolipid metabolic homeostasis." }
   ]
 
 -- gene_PTPN22_adiposeInflammation: no sound quote, no statement.
