@@ -6735,6 +6735,72 @@ Rerun (cached), `S=rett_syndrome`:
         BioLean/Lib/Diseases/RettSyndrome/Statements.lean BioLean/Lib/Diseases/RettSyndrome/Chains.lean \
         $L BioLean/Lib/Diseases/RettSyndrome/SymptomStatements.lean
 
+## G3.15ah-a: Rett syndrome, the 14 unplaced symptoms G3.15ah did not sample
+
+**Rett syndrome's lowest share 39.1 to 43.5 percent (symptoms 18 to 20 of 46), still its lowest.** EEG abnormality and
+growth delay join. Gene 1 of 1, treatment 1 of 1 and steps 10 of 10 as before. 36 chains (33 before). The model now
+holds 27 of the 46 (25 before).
+
+**Search.** The 12 of the 14 that are not the autonomic signs (prolonged QTc and coldness were left out by instruction;
+abnormal T-wave was in G3.15ah's sample), by G3.15ah's method: 1 to 4 Europe PMC queries each, restricted to
+`(Rett OR MECP2)`, the abstract and PMC full text (NCBI efetch) of up to 40 hits a query, sentences kept that name the
+symptom and a causal word, then read by the agent for one that also names a Rett step. A second, narrower round for
+dystonia, bradykinesia, EEG abnormality and growth delay (`Mecp2 AND "tyrosine hydroxylase" AND dystonia` and the like,
+30 hits a query) found the seeds below.
+
+| symptom (HPO) | papers | causal sentences (naming Rett or MECP2) | reachable? |
+|---|---|---|---|
+| dystonia (HP:0001332) | 98 | 534 (7) | no step: "the progressive nature of dystonia in RTT was attributed to dysfunction of the dopaminergic system" (40448273; also 34673817) |
+| bradykinesia (HP:0002067) | 50 | 25 (1) | no step: "the altered dopamine dysfunction in Rett syndrome ... bradykinesia" (38250256) |
+| EEG abnormality (HP:0002353) | 81 | 259 (16) | yes: "deleting MeCP2 only from glutamatergic neurons induced seizure-like abnormal EEGs" (27328325) |
+| feeding difficulties (HP:0011968) | 80 | 53 (2) | no (lists; "choking ... due to swallowing dysfunction", no step) |
+| gastroesophageal reflux (HP:0002020) | 59 | 42 (1) | no step: "secondary to reduced GI motility ... as well as autonomic dysfunction" (37971297) |
+| failure to thrive (HP:0001508) | 40 | 16 (0) | no |
+| growth delay (HP:0001510) | 105 | 39 (5) | yes: "In rat models, loss of Mecp2 results in growth retardation" (34755500) |
+| truncal ataxia (HP:0002078) | 40 | 4 (0) | no |
+| abnormal muscle tone (HP:0003808) | 64 | 41 (4) | no (lists; tone named as a cause, of hip displacement) |
+| cachexia (HP:0004326) | 40 | 139 (2) | no (cancer cachexia papers) |
+| limb apraxia (HP:0030217) | 3 | 0 | no |
+| hand flapping (HP:0100023) | 40 | 3 (0) | no |
+
+2 of 12 were reachable from a skeleton step, so they were placed by hand (`symptom_placement.HAND`, seeds in
+`HAND_SEEDS`): EEG abnormality under Loss of MeCP2 Epigenetic Regulation and Cortical Excitation/Inhibition Imbalance;
+growth delay under Loss of MeCP2 Epigenetic Regulation. Searched as G3.15ah (Opus queries and extraction, Haiku checker,
+12 papers a link, PMC full text), then an Opus recheck of every quote in the file and the lead's D5 read.
+
+| link | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|
+| Loss of MeCP2 Epigenetic Regulation -> EEG abnormality | 1 of 6 | 4 of 6 | 4: 27328325, 21068835, 42802491, 42594875 |
+| Cortical Excitation/Inhibition Imbalance -> EEG abnormality | 1 of 5 | 1 of 5 | 1: 42338965 |
+| Loss of MeCP2 Epigenetic Regulation -> growth delay | 1 of 6 | 4 of 6 | 3: 34755500, 27313794, 28993314 |
+
+- **EEG abnormality, MeCP2 loss.** 27328325 (Meng 2016, conditional knockout): deleting MeCP2 from glutamatergic
+  neurons "induced seizure-like abnormal EEGs"; 21068835 (Chao 2010): MeCP2 deficiency in GABAergic neurons gives
+  "abnormal EEG hyperexcitability"; 42802491 quotes Chao 2010 word for word, so it is the same finding, not a third
+  lab; 42594875: reactivating Mecp2 in adult deficient mice "rescued ... EEG abnormalities".
+- **EEG abnormality, excitation/inhibition.** 42338965 is an autism review ("disturb the E/I balance, leading to network
+  instability, EEG irregularities"), sound under the meaning's "in general". Opus turned down the Rett review 34069993
+  ("may contribute to seizures and/or EEG epileptiform activity") and Chao 2010's "could cause hyperexcitable network
+  activity", both hedged.
+- **Growth delay.** 34755500 (review: "loss of Mecp2 results in growth retardation"), 27313794 (Mecp2-/Y rats) and
+  28993314 (mecp2-null zebrafish): knockout phenotypes, so model organisms only. 39408797 turned down (a list of rat
+  signs, Opus).
+- **Cautions.** No person has checked the marks. Haiku alone would have joined both (1 sound quote a link); Opus kept
+  6 more quotes. `paper_versions.py`: no new preprint or twin. Cost: searches about $0.85, Opus recheck of the whole
+  file $1.61.
+
+**Not reachable, and why.** Dystonia and bradykinesia: every Rett sentence names a dopaminergic deficit, which the
+skeleton lacks; HPO has no brain dopamine-deficit term to make a `HAND_NODE` from (only CSF dopamine, HP:0012656, and
+substantia nigra neuron loss, HP:0034694, which Rett does not have). Gastroesophageal reflux joins abnormal T-wave,
+prolonged QTc and coldness as needing an autonomic step. Feeding difficulties has a cause in the papers (swallowing
+dysfunction) but no step for it; 39544232 says it causes growth retardation, a second route if it is ever placed. The
+other 6 are named only in lists.
+
+**Ceiling.** 20 of 46 now. The 7 placed-unjoined (G3.15ah-b), dystonia and bradykinesia (a dopaminergic intermediate)
+and the 4 autonomic signs would take it to about 33 of 46 (72 percent); the other 13 have no mechanism sentence.
+
+Rerun (cached): as G3.15ah.
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
@@ -9819,6 +9885,62 @@ of reach.
 
 Rerun (cached): as -a's recipe, with
 `NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
+
+## G3.15p-gaucher-next-e: Gaucher disease, bone pain off Bone Infarction
+
+**Gaucher disease symptoms 34 to 35 of 147 (23.1 to 23.8 percent), still its lowest share.** The skeleton link Bone
+Infarction -> bone pain (HP:0002653), 0 sound at 24 Gaucher papers in -c, joins on five papers found by a full-text
+sentence search over any disease. Gene 1 of 1, treatments 4 of 5 and steps 17 of 21 as before. 67 chains (66).
+
+**Step out (TODO rule 4).** Nothing to import: the link is DisMech's own (a skeleton link), and DisMech gives no quote
+that a checker kept. The gap was the quote, so the route was a wider search, not a new placement.
+
+**Route.** G3.15ag's sentence search: Europe PMC (osteonecrosis, avascular necrosis or bone infarct and "bone pain",
+top 400; bone or medullary infarct and pain, top 300; open access with full text), 639 papers with a PMC id, each full
+text fetched by NCBI PMC `efetch`, keeping sentences that name both an infarct or necrosis term and a bone-pain term
+(134 sentences in 95 papers; many were adverse-event lists or side-by-side lists). The agent read them and added 6 to
+`HAND_SEEDS["gaucher_disease"]` in `skeleton_links.py`, read with `--max-papers 0 --keep-earlier`: Opus extraction,
+Haiku checker, then `check --checker-model opus` over every quote of the links file (no other verdict moved), the
+agent's D5 read, `review`, `skeleton_chains.py`. Cost $0.29 extraction and Haiku, $0.13 Opus recheck.
+
+| pmid | kind | disease | Haiku | Opus | kept |
+|---|---|---|---|---|---|
+| 38929247 | review (lung disease in lysosomal disorders) | Gaucher | sound | sound | yes |
+| 40590912 | case (sickle cell beta-thalassemia) | general | sound | sound | yes |
+| 40951170 | review (imaging bone infarct and osteomyelitis) | sickle cell | sound | sound | yes |
+| 34805213 | review (sickle cell disease in India) | sickle cell | no | sound | yes |
+| 37223189 | case (neurofibromatosis with hemoglobin SC disease) | sickle cell | no | sound | yes |
+| 34527914 | review (Gaucher bone involvement) | Gaucher | no quote extracted | | no |
+
+- **Kept:** "bone pain caused by infarction" among Gaucher's typical manifestations (38929247); "bone pain, which can be
+  attributed to marrow expansion or bone infarcts" (40590912); "acute severe bone pain that could be a result of acute
+  bone infarction" (40951170); "Avascular necrosis of the bone marrow results in ... bone pain crisis" (34805213); "Bone
+  pain is usually attributed to vaso-occlusive crises and avascular necrosis" (37223189).
+- **Not extracted:** 34527914, "Bone crisis, characterized as severe bone pains, is the consequence of limited bone
+  infarctions", the best Gaucher sentence the search found; the paragraph picker did not send it to the extractor ("bone" is in both ends, so many paragraphs tie; TODO Bugs).
+- **Cautions.** No person has checked the marks. Only one kept quote is about Gaucher disease (38929247, a list item);
+  four are about sickle cell disease or a general differential, allowed by "in this disease or in general". Two read
+  avascular necrosis as bone infarction (HPO's exact synonym), while the same Opus checker turned down 42159762 for
+  naming osteonecrosis, not infarction: the synonym is not read the same way every time. If the three infarct-naming
+  quotes stand, the link holds without the two.
+
+Rerun (cached):
+
+    uv run python scripts/diseases/skeleton_links.py gaucher_disease
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/gaucher_disease_links.json \
+        --ids boneInfarction__bonePain --out $D/links --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/Statements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --max-papers 0 --link-workers 1 --workers 2 --full-text pmc --keep-earlier
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/gaucher_disease_links.json \
+        --quotes $D/links/marks.tsv --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/gaucher_disease_links.json \
+        --out $D/links --recheck $D/opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
+        BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
+        $L BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    uv run python scripts/coverage/g3.py --disease gaucher_disease
 
 ## G3.15p-gaucher-next-d: Gaucher disease, a sound link out of Bone Infarction
 

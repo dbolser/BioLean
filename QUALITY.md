@@ -59,6 +59,9 @@ One line each: what is wrong, the fix, and where it was found.
 
 - `plain` strips tags before `html.unescape`, so entity-escaped tags in Europe PMC titles (`&lt;sup&gt;+&lt;/sup&gt;`,
   PMID 39369473) survive as literal `<sup>+</sup>`. Fix: unescape first, then strip. Found in the G2.17b pull request.
+- `run` writes `summary.json` totals (`cost_*_usd`) for the links run this time only, while per-link records keep
+  earlier links' costs, so the totals understate a file's spend after a partial `--ids` run. Fix: sum the retained
+  per-link records, or name the totals as run-only. Found in PR 341 (CodeRabbit).
 
 ## scripts/immunology/import_iei.py (Orphadata)
 

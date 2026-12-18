@@ -349,7 +349,17 @@ def st_lysolipidReactiveBCellStimulation_monoclonalGammopathy : Statement where
 
 -- st_boneInfarction_osteonecrosis: no sound quote, no statement.
 
--- st_boneInfarction_bonePain: no sound quote, no statement.
+def st_boneInfarction_bonePain : Statement where
+  id := "st_boneInfarction_bonePain"
+  text := "bone infarction raises bone pain"
+  claim := .effect s_boneInfarction .pos (.phenotype p_bonePain)
+  evidence := [
+    { pmid := 34805213, year := 2021, kind := .review, polarity := .supports, note := "Avascular necrosis of the bone marrow results in a spectrum of clinical conditions, including dactylitis (hand-foot syndrome), bone pain crisis of adolescence and early adult life, and avascular necrosis of the femoral head (ANFH), each of which has a characteristic epidemiology." },
+    { pmid := 37223189, year := 2023, kind := .observational, polarity := .supports, note := "Bone pain is usually attributed to vaso-occlusive crises and avascular necrosis, which can impair osseous healing and predispose to low BMD." },
+    { pmid := 38929247, year := 2024, kind := .review, polarity := .supports, note := "The typical non-neurological manifestations are (epato)-splenomegaly, anaemia, thrombocytopenia with easy bruising and bleeding, bone pain caused by infarction, aseptic osteonecrosis, osteopenia and fractures and bone marrow infiltration [8]." },
+    { pmid := 40590912, year := 2025, kind := .observational, polarity := .supports, note := "Hemoglobinopathies, such as thalassemias, were also included in the differential diagnosis because of the patient’s origin from a high- prevalence Greek island, microcytic and hypochromic erythrocytes, possible sickle cells seen in the peripheral blood smear, as well as bone pain, which can be attributed to marrow expansion or bone infarcts." },
+    { pmid := 40951170, year := 2025, kind := .review, polarity := .supports, note := "The most typical presenting complaint of SCD patients that results in hospitalization is acute severe bone pain that could be a result of acute bone infarction resulting from either a VOC or an osteomyelitis superimposed bacterial infection [1,2]." }
+  ]
 
 -- st_mincleDependentLipidSensing_macrophageInflammatoryMediatorRelease: no sound quote, no statement.
 

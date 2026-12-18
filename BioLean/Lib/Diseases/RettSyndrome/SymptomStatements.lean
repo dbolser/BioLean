@@ -11,6 +11,16 @@ namespace BioLean.Diseases.RettSyndrome
 
 -- st_alteredNeuronalCalciumSignalingAndElectrophysiology_motorStereotypy: no sound quote, no statement.
 
+def st_lossOfMeCP2EpigeneticRegulation_growthDelay : Statement where
+  id := "st_lossOfMeCP2EpigeneticRegulation_growthDelay"
+  text := "loss of mecp2 epigenetic regulation raises growth delay"
+  claim := .effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_growthDelay)
+  evidence := [
+    { pmid := 27313794, year := 2016, kind := .mechanistic, polarity := .supports, note := "Mecp2 (-/Y) rats displayed growth retardation, malocclusion, and lack of movements, while hindlimb clasping was not seen." },
+    { pmid := 28993314, year := 2017, kind := .mechanistic, polarity := .supports, note := "Upon further characterization, we found that developing mecp2-null embryos displayed growth retardation at 2 days postfertilization (dpf) (Fig. 1A,B)." },
+    { pmid := 34755500, year := 2021, kind := .review, polarity := .supports, note := "In rat models, loss of Mecp2 results in growth retardation, malocclusion, lack of exercise, weak forelimb grip, and significant social communication defects (Wu et al., 2016)." }
+  ]
+
 -- st_corticalExcitationInhibitionImbalance_gaitAtaxia: no sound quote, no statement.
 
 -- st_alteredNeuronalCalciumSignalingAndElectrophysiology_gaitAtaxia: no sound quote, no statement.
@@ -42,6 +52,25 @@ def st_lossOfMeCP2EpigeneticRegulation_cerebralCorticalAtrophy : Statement where
 -- st_dysregulatedNeuronalGeneExpression_motorDeterioration: no sound quote, no statement.
 
 -- st_reducedSynapseAndDendriticSpineDensity_motorDeterioration: no sound quote, no statement.
+
+def st_lossOfMeCP2EpigeneticRegulation_eegAbnormality : Statement where
+  id := "st_lossOfMeCP2EpigeneticRegulation_eegAbnormality"
+  text := "loss of mecp2 epigenetic regulation raises eeg abnormality"
+  claim := .effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_eegAbnormality)
+  evidence := [
+    { pmid := 21068835, year := 2010, kind := .mechanistic, polarity := .supports, note := "Mice with MeCP2 deficiency in GABAergic neurons initially exhibit normal behavior, then develop forepaw stereotyped movements, compulsive grooming, increased sociability (similar to RTT Stage III or IV)12, impaired motor coordination, learning/memory deficits, abnormal EEG hyperexcitability, severe respiratory dysrhythmias, and premature lethality." },
+    { pmid := 27328325, year := 2016, kind := .mechanistic, polarity := .supports, note := "Thus, deleting MeCP2 only from glutamatergic neurons induced seizure-like abnormal EEGs, while restoring MeCP2 only in this group of neurons is not sufficient to rescue seizures." },
+    { pmid := 42594875, year := 2026, kind := .mechanistic, polarity := .supports, note := "Indeed, in adult Mecp2-deficient mice, reactivation of Mecp2 expression rescued established deficits in motor function, anxiety-like behavior, epileptiform activity, EEG abnormalities, and thermoregulation." },
+    { pmid := 42802491, year := 2026, kind := .mechanistic, polarity := .supports, note := "Mice with MECP2 “deficiency in GABAergic neurons initially exhibit normal behavior, then develop forepaw stereotyped movements, compulsive grooming, increased sociability, impaired motor coordination, learning/memory deficits, abnormal EEG hyperexcitability, severe respiratory dysrhythmias, and premature lethality” (page 6) (Chao et al. 2010)." }
+  ]
+
+def st_corticalExcitationInhibitionImbalance_eegAbnormality : Statement where
+  id := "st_corticalExcitationInhibitionImbalance_eegAbnormality"
+  text := "cortical excitation/inhibition imbalance raises eeg abnormality"
+  claim := .effect s_corticalExcitationInhibitionImbalance .pos (.phenotype p_eegAbnormality)
+  evidence := [
+    { pmid := 42338965, year := 2026, kind := .review, polarity := .supports, note := "Variations in receptor distribution between the prefrontal cortex and limbic circuits disturb the E/I balance, leading to network instability, EEG irregularities, hyperactivity or hypoactivity, and core ASD features such as social impairments and cognitive difficulties." }
+  ]
 
 def st_lossOfMeCP2EpigeneticRegulation_skeletalMuscleAtrophy : Statement where
   id := "st_lossOfMeCP2EpigeneticRegulation_skeletalMuscleAtrophy"
