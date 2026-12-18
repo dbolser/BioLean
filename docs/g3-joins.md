@@ -1959,6 +1959,66 @@ quotes in 29 papers).
     uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
     uv run python scripts/coverage/g3.py --disease parkinsons
 
+## G3.13n-b: Parkinson's, diplopia through impaired convergence; myoclonus's seeds
+
+**Symptoms 35 to 36 of 58 (60.3 to 62.1 percent): diplopia joins.** Symptoms still set Parkinson's lowest share;
+treatments (18 of 27, 66.7) are next. Genes 27 of 39 and steps 35 of 38 are unchanged.
+
+**Diplopia, two links through an intermediate.** G3.13n's one diplopia quote put the cause in the midbrain's vergence
+control, and the papers name convergence insufficiency, not the circuit, as diplopia's cause. So diplopia's route goes
+through *impaired convergence* (HP:0000619; convergence insufficiency is its synonym), a phenotype entity that is not on
+the checklist (`SymptomEntities.lean`):
+- **Basal ganglia circuit dysfunction raises impaired convergence** (`S-impairedConvergence`,
+  `circuit_impairedConvergence`, step 3), chained `viaPhenotype` onto the dopamine -> circuit derivation, as the other
+  step-3 links. Dopamine loss placed in the midbrain vergence nuclei is excluded in the meaning, as before.
+- **Impaired convergence raises diplopia** (`S-diplopiaConvergence`, `convergence_diplopia`): symptom to symptom,
+  chained onto the first, as postural instability raises frequent falls.
+
+The coverage script joins diplopia because a qualifying derivation (every link at the bar) ends at its entity.
+
+**Route.** As G3.13n-a: Opus searcher, extractor and checker, batch 4, `--full-text pmc`, 24 papers a link, then papers
+25 to 48 for impaired convergence (`--keep-earlier`); about $3.70 with the myoclonus rerun. Every quote read against
+D5, then a blind Opus read of the 7 sound quotes with the meanings and no prior marks (agreed on 6).
+
+| link | papers read | quotes | sound papers |
+|---|---|---|---|
+| basal ganglia circuit raises impaired convergence | 48 | 3 | **2** (41750213, 41924697) |
+| impaired convergence raises diplopia | 24 | 7 | **3** (27412389, 38541012, 42383162) |
+| alpha-synuclein aggregation raises myoclonus (rerun, 8 seeds) | 45 | 5 | 2 (unchanged, both DLB) |
+
+**The D5 read.**
+- **Impaired convergence: 2 papers.** 41750213 (binocular vision in Parkinson's): vergence deficits, "central to this
+  process is dopamine depletion, causing disinhibition and subsequent hyperactivity of the subthalamic nucleus, causing
+  indirect inhibition of the supra oculomotor area". The cause is a basal ganglia nucleus; the midbrain is the step
+  after, so this is not G3.13n's rejected midbrain quote. 41924697 (review abstract): in Parkinson's "convergence
+  abnormalities reflect basal ganglia dysfunction"; weaker ("abnormalities", "reflect"), kept by both reads. Not sound:
+  the same 41750213's "align with the strong mechanistic link" (no cause for convergence itself).
+- **Diplopia: 3 papers.** 38541012 (systematic review): "In 29 out of 44 PD patients with diplopia, diplopia could be
+  attributed exclusively to convergence insufficiency", and a case of "horizontal diplopia due to convergence
+  insufficiency" in off periods. 27412389: convergence insufficiency in Parkinson's "may lead to double vision on
+  reading". 42383162: convergence insufficiency "often contributing to symptoms such as diplopia" (this paper was
+  rejected for the direct circuit link, not this one). **Rejected** (`symptoms/rejected.tsv`): 42383162's other quote
+  (patients "may report" diplopia: no cause; the blind recheck), and 24955249 (vergence and diplopia in progressive
+  supranuclear palsy, another disease; G3.15s is open). 21188269 (also PSP) the checker had already turned down.
+- **Myoclonus by aggregation: no Parkinson's quote.** Seeds: Caviness's papers on myoclonus in Parkinson's and Lewy body
+  disorders (11968449, 12210853, 12578948, 14534920, 9613750, 18267267, 12618052) and 16964263. They describe small
+  amplitude cortical myoclonus and its physiology but never name alpha-synuclein or Lewy pathology as its cause, so they
+  give nothing. Papers 25 to 45 added none; the link keeps its 2 weak DLB papers (G3.13n-a) and the G3.15s caveat.
+
+**Read-outs (Parkinson's).** 129 links (127), 119 at the bar (117), 69 established (68), 56 unsupported (55); 514
+quotes (509), 92 human (91).
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --link-workers 3 --full-text pmc \
+        --ids S-impairedConvergence,S-diplopiaConvergence
+    # then --keep-earlier --max-papers 48 --search-anyway --ids S-impairedConvergence,S-myoclonusAggregation
+    uv run python scripts/evidence/link_evidence.py review --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --disease parkinsons
+
 ## G3.13j: Parkinson's, the 5 symptom links G3.13i placed that found nothing
 
 **No change: symptoms stay 33 of 58 (56.9 percent), Parkinson's lowest share.** Each of the five links G3.13i
