@@ -50,17 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.15k-a Alpha-mannosidosis: decreased circulating immunoglobulin** (tiny; from G3.15k). Symptoms 20 of 92
-  (21.7 percent) set the lowest share. A random 10 of the 72 unjoined found no alpha-mannosidosis causal sentence
-  (ceiling recorded, `docs/g3-joins.md`, "G3.15k"), but a targeted query found two for HP:0004313, unplaced: 36873087
-  (decreased alpha-mannosidase activity "results in ... decreased serum IgG levels") and 29725868 (oligosaccharide
-  accumulation "is considered the causative mechanism of ... hypogammaglobulinaemia"). **Next step:** add `HAND`
-  entries under MAN2B1 lysosomal alpha-mannosidase deficiency and Mannose-rich oligosaccharide lysosomal storage with
-  those two as `HAND_SEEDS`, then the Gaucher -a recipe (Opus extraction, Opus recheck). Rerunning the 51 linked
-  symptoms at 48 papers looks low-yield (G3.15u: 221 papers, 0 sound; G3.15k: 0 of 10); the 2 of 10 with only
-  other-disease sentences wait on D5 (G3.15v).
-  Claimed by Opus 5.5 (branch t3/g3-15k-a-alpha-mannosidosis-immunoglobulin), 2026-12-18.
-
 ## Ready
 
 - **G3.15k-b Evidence search: Unicode hyphens hide full-text paragraphs** (tiny, code; from G3.15k-a).
