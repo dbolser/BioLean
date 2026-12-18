@@ -58,12 +58,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Mecp2 mice or in general, as Parkinson's papers say), seed it in `HAND_SEEDS` and rerun. Worth 1 of 46.
   `docs/g3-joins.md`, "G3.15ah-d".
 - **G3.12r-d Cystic fibrosis: symptom coverage (the floor)** (small/bulk; from G3.12r-c). With azithromycin joined, CF treatments are 11/11 and genes 1/1; the lowest share is now **symptoms, 8/21 (38.1%)** — CF's coverage floor and the only lever left to raise the disease above 90%. Thirteen HPO symptoms are mapped but uncovered. Pick the ones with a clear model step (e.g. the respiratory and pancreatic-tail terms) and search for 2 sound quotes each (D3/D4 rules). `docs/g3-joins.md`, coverage via `uv run python scripts/coverage/g3.py --disease cystic_fibrosis`.
-- **G3.23-a Symptom proposer: learn from accepted placements, then try it on one more disease** (small, code; from
-  G3.23). `symptom_proposer.py` puts a hand step first for 18 of 33 hand-placed Rett and Alzheimer's terms (55
-  percent), but on Alzheimer's no better than always picking the busiest step, because its skeleton links only 3
-  distinct symptoms. Count each disease's accepted placements (import and other hand terms, leaving the term itself
-  out) as symptoms of their steps, rerun the agreement, and use it on another disease only as a top-3 shortlist an
-  agent reads, never to place a term unread. `changelog.d/2026-12-18-G3.23.md`.
+- **G3.23-b Gaucher disease: steps for the perinatal-lethal and type 3c symptoms** (small, design; from G3.23-a). Of
+  a random 12 of Gaucher's 89 symptoms with no placement, 7 have no fitting skeleton step: premature birth, fetal growth
+  restriction, pulmonary hypoplasia (perinatal-lethal form, hydrops) and mitral regurgitation, vascular calcification
+  (type 3c, D409H). Step out first: does DisMech or Monarch carry a hydrops or a valve-calcification mechanism? If not,
+  decide whether two hand steps are worth the terms they would reach. `changelog.d/2026-12-18-G3.23-a.md`.
+- **G3.23-c Gaucher disease: search the proposer's neuronal shortlist** (small; from G3.23-a). Trismus, spastic
+  paraparesis and depression have a fitting step in the proposer's top 3 (Neuronal Dysfunction and Loss, or the
+  alpha-synuclein step); place them by hand and search, as G3.15p-gaucher-next-b did. Read the rest of
+  `data/diseases/joins/symptom_proposals.tsv` (gaucher_disease, no hand step) for more neurological terms first.
 - **G3.15ah-c Rett syndrome: autonomic signs (note, not a task yet)** (from G3.15ah-a). Abnormal T-wave, prolonged QTc,
   coldness and now gastroesophageal reflux ("secondary to reduced GI motility ... as well as autonomic dysfunction",
   37971297) all need an autonomic dysfunction step the skeleton lacks. Not added, by instruction: decide whether one
