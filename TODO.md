@@ -50,7 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - C16-a decide_each for other heavy proofs (Opus, coordinator 2026-12-17 23:15 UTC)
 - G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
-- G3.17e-a colorectal gene full-text rerun (Opus, coordinator 2026-12-17 23:00 UTC)
 - G2.9h symptoms from case reports for inborn errors with no disease (Opus, coordinator 2026-12-17 23:00 UTC)
 
 ## Ready
@@ -99,13 +98,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   circulating LDL does lower retention by the response-to-retention mechanism, so either (a) credit LDL-C lowering on
   this step directly, or (b) add a separate LDL-C -> retention link and state bempedoic acid against LDL-C. Decide,
   then regenerate. Would also let statins/PCSK9 inhibitors join if CAD's drug list grows.
-- **G3.21a-n Colorectal: genes now set the lowest share (12.7 percent); chase genes next** (small; from G3.21a-l).
-  G3.21a-l lit nausea and vomiting and ascites, so symptoms rose to 14.8 percent (8 of 54) and the colorectal lowest
-  share is now **genes, 12.7 percent (7 of 55)**. The next lift on colorectal is a gene lift, not a symptom lift:
-  G3.17e-a (rerun the 55 gene searches on Europe PMC full text) is the open gene task. The remaining frequent-or-more
-  symptoms that are still unplaced (anorexia among them) mostly state only presenting-symptom lists, which D5 rejects;
-  whether to count those is the G3.21a-m "presents with" decision (Blocked on Dan). Next step: do G3.17e-a (gene
-  full-text rerun) before any more CRC symptom work.
+- **G3.21a-n Colorectal: genes set the lowest share (5.5 percent); the gene floor is genuinely low** (small; from
+  G3.21a-l, updated G3.17e-a). G3.21a-l lit nausea and vomiting and ascites (symptoms 14.8 percent, 8 of 54). The
+  gene full-text rerun (G3.17e-a, PR 272) then dropped genes **7 -> 3 of 55 (12.7 -> 5.5 percent)**, so genes still
+  set the lowest share, now lower. The 5 dropped genes could be chased with a wider Opus search (G3.17e-a-next, low
+  priority) but full text sharpened the marks against them. The remaining frequent-or-more symptoms still unplaced
+  (anorexia among them) mostly state only presenting-symptom lists, which D5 rejects; whether to count those is the
+  G3.21a-m "presents with" decision (Blocked on Dan).
 - **G3.21a-m Colorectal: does a disease-level "presents with" rule belong here?** (decision; from G3.21a-j, Blocked on
   Dan). The straight presenting-symptom lists that D5 rejects for CRC (and the ones Alzheimer's hits) would count if a
   disease could "present with" a symptom without a stated mechanism. Same question as the hemophilia item under Blocked
@@ -141,14 +140,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   storage, as Fabry's turned-down cataract quote did) and achondroplasia recurrent otitis media (HP:0000403; the
   quote says "chronic middle ear effusion"). Read each against D5; map only if the quote names the term
   (`docs/g3-joins.md`, "G3.15x: a skeleton symptom whose sound quote names the checklist's term").
-- **G3.17e-a Rerun colorectal's gene search on Europe PMC full text, and reread SMAD4 and BMP4** (tiny; from this
-  run's PR). The run was PubMed abstracts only (Europe PMC down), so yield is a floor: 5 of 22 reached the 2-paper bar
-  (BMP2, ERBB2, FBXO11, PIK3CA, SH2B3; 298 papers). Once Europe PMC is back, delete the `source: pubmed` cache records
-  and rerun from cache (free). Two signs the literature refuted: SMAD4 (signed lowers as a CRC tumour suppressor, but 2
-  off-tissue TGF-beta-EMT papers say SMAD4 knockdown reduces invasion; 1 CRC-supporting) and BMP4 (GO says raises
-  angiogenesis, but BMP4 inhibits tumour angiogenesis via TSP1 in CRC); reread each `basis` and flip the decision/step
-  row if the disease-level direction is settled. (Merged duplicate: genes read 7 of 55 since G3.21a-f; SMAD4 and BMP2 lean on off-tissue papers.) APC, FGFR3, TGFBR2 are one paper short. SH2B3 has 1 off-tissue refute.
-  **Runs now on the G3.24 fallback** (searches on Europe PMC, full text from PMC when Europe PMC's full text times out): `D=data/evidence/colorectal_cancer/joins; uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model haiku --checker-model haiku --max-papers 12 --links data/evidence/colorectal_cancer_join_links.json --out $D --rejected $D/rejected.tsv`, then the Opus check, review and render steps of its `docs/g3-joins.md` section. No cache records need deleting.
+- **G3.17e-a-next Colorectal: the 5 genes full text dropped from the bar** (bulk, small; from G3.17e-a, PR 272).
+  Full text + the Opus recheck dropped AXIN2, BMP2, ERBB2, PIK3CA and TGFBR2 below the 2-paper bar (each 1 sound
+  support or fewer; genes 7 -> 3 of 55). If we want some back, a wider Opus search (as G3.17n-b did for HNF1B, 24
+  papers a link) is the lever; expect few to recover, since full text generally sharpened the marks against them.
+  Low priority — the floor is genuinely low, not merely unsearched. `docs/g3-joins.md` "G3.17e-a".
 - **G1.13w 3.2.1.1-1's hedges for Haiku** (tiny; from G1.13v). 3 of 3 Haiku draws (and 3 of 3 on the old wording)
   miss F4, F6, F7, F8 because the claims hedge them: "in most cases: chloroplast has part granum", "in some cases" for
   the lysosome's three inputs and free ribosomes, "in most cases" for algal and fungal walls. Opus calls the row whole.
@@ -1236,6 +1232,17 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-18 pull request 272 (G3.17e-a, Opus): **colorectal genes 7 -> 3 of 55 (12.7 -> 5.5 percent): full text
+  lowered the floor.** Reran the 22 gene searches on Europe PMC full text (G3.24 `run --refetch-pubmed`: search up,
+  full text from PMC when Europe PMC 500s), Haiku search + Opus recheck. Joined (3): FBXO11, FGFR3 (newly joined),
+  SH2B3. Dropped from the G3.17e bar (5): AXIN2, BMP2, ERBB2, PIK3CA, TGFBR2 — same lesson as Alzheimer's (G3.17d-a),
+  full text sharpened Opus against the abstract-era marks. **SMAD4 reread: "lowers" confirmed** (in-CRC paper 42014683
+  calls it a tumour suppressor with anti-metastatic effect; the one sound refute is off-tissue ESCC; 1 in-CRC support,
+  below bar). **BMP4 reread: GO "raises" kept, not flipped** (0 sound quotes; its one directional non-sound quote
+  points the GO way). Only the gene links were rerun, so drug marks / drug Lean / treatments (7 of 16) are unchanged;
+  colorectal lowest share stays genes, now 5.5 percent. No person has checked the marks. `lake.sh build Diseases`
+  (3302 jobs) and `pytest -q` (535 passed, 4 skipped) green. `docs/g3-joins.md` "G3.17e-a". Next: the 5 dropped genes
+  (G3.17e-a-next, low priority).
 - 2026-12-17 pull request 269 (G3.21a-d-g, Opus 5.5): **Alzheimer's symptoms 9 -> 12 of 43 (20.9 -> 27.9 percent);
   steps unchanged at 18 of 31; lowest unchanged (genes 13.7%).** Europe PMC search was back (full text still 500s,
   PMC fallback). Its proximity queries (`"tangles confusion"~10`) work as a sentence search: 19 hand seeds for 5 of
@@ -2947,6 +2954,11 @@ file (commit before this one) and the docs named there.
 
 ## Bugs to fix
 
+- **`colorectal_cancer_join_links.json` lists the two pi3k drug links twice** (found in G3.17e-a, PR 272).
+  `T-cetuximab-pi3k` and `T-panitumumab-pi3k` each appear twice in `links`, so a full `render_joins` emits
+  `drug_*_pi3k...` statements twice (invalid Lean, duplicate `def`). Workarounds in place: `gene_steps.py links`
+  regenerates the file, and G3.17e-a ran with gene-only `--ids`. Dedup the links writer (or the JSON) so a plain
+  render is safe. See `docs/g3-joins.md` "G3.17e-a" note.
 - **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
   Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
   inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).
