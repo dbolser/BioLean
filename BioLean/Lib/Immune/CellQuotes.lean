@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-398 statements on 205 cells. No person has checked these marks. -/
+402 statements on 205 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -68,7 +68,7 @@ def quoted_CL_0000084 : List Statement × List Statement × List Statement :=
     [quote 20303878 2010 "Similar to TAMs, the tumor-promoting functions of T lymphocytes are mediated by cytokines, whereas both cytokines and cytotoxic mechanisms mediate the anti-tumorigenic functions of T lymphocytes (Lin and Karin, 2007; Swann and Smyth, 2007)." "not stated",
      quote 42975116 2026 "Apart from indirect APC-to-T immunostimulatory pathways, these nanomedicines directly act on T cells and reinforce their antitumor functions, including activation, trafficking, infiltration, and tumor-killing capabilities." "not stated"],
    qCapableOfProcess CL_0000084 GO_0002517
-    [quote 42402311 2026 "High-dose antigen administration induces immune tolerance through T-cell unresponsiveness, or anergy, a state in which T cells become functionally inactive after prolonged antigen exposure in the absence of adequate co-stimulatory signals." "not stated"],
+    [quote 42719113 2026 "When T cells receive T cell receptor signaling in the absence of CD28-mediated costimulation, this blockade triggers T-cell apoptosis, anergy, or differentiation into regulatory T cells (Tregs), ultimately mediating immune tolerance (20, 21)." "not stated"],
    qCapableOfProcess CL_0000084 GO_0072683
     [quote 43032451 2026 "Downregulation of endothelial adhesion molecules impairs T cell traversal across the vessel wall, resulting in an immunologically “cold” tumor with immune exclusion." "not stated"],
    qMouseCapableOfProcess CL_0000084 GO_0072683
@@ -149,6 +149,11 @@ def quoted_CL_0000235 : List Statement × List Statement × List Statement :=
      quote 39824178 2025 "Here, we report that an interferon-high immunophenotype locally enriched in cytotoxic lymphocytes and antigen-presenting macrophages is required for response." "human",
      quote 41055954 2025 "Here, we demonstrate that antigen presentation by FLS induces a distinct T cell activation state characterized by high CD69 yet reduced CD25 and HLA-DR expression, suppressed proliferation, and decreased effector cytokine production compared with professional antigen-presenting cells (APCs), such as macrophages." "human",
      quote 41080604 2025 "Using mass spectrometry-based immunopeptidomics, we demonstrated that macrophages pulsed with FVIII-AnxA5 fusion proteins efficiently processed and presented FVIII-derived peptides on HLA-DR molecules." "human"],
+   qCapableOfProcess CL_0000235 GO_0010931
+    [quote 27519803 2016 "In contrast to a heightened response associated with training, it has long been established that macrophages can become tolerant following LPS challenge, leading to a decreased responsiveness to LPS and other stimuli on rechallenge." "not stated",
+     quote 29921905 2018 "Strong activation of NF-κB signalling induces a state of macrophage tolerance characterized by diminished proximal signalling (FIG. 4b) that is unable to induce the chromatin remodelling required for re-induction of inflammatory NF-κB target genes30,37." "not stated",
+     quote 42993205 2026 "Rather, we propose that persistent Lcn2 may actively contribute to immune paralysis through coordinated regulation of macrophage tolerance and iron-dependent immune cell death." "not stated",
+     quote 43016998 2026 "However, chronic or poorly timed TLR activation may induce IL-10 and PD-L1 expression, suppressive myeloid expansion, or macrophage tolerance (272, 273)." "not stated"],
    qMouseCapableOfProcess CL_0000235 GO_0010931
     [quote 28394331 2017 "We found that dectin 1 can ligate the lectin galectin 9 in mouse and human PDA, which results in tolerogenic macrophage programming and adaptive immune suppression." "mouse" (some Taxa.mouse),
      quote 33178206 2020 "Analysis of the proteomic and transcriptional changes imposed by anti-VISTA show that macrophage re-programming was mediated by a composite profile of mediators involved in both macrophage tolerance induction (IRG1, miR221, A20, IL-10) as well as transcription factors central to driving an anti-inflammatory profile (e.g., IRF5, IRF8, NFKB1)." "mouse" (some Taxa.mouse)],
@@ -184,6 +189,8 @@ def quoted_CL_0000236 : List Statement × List Statement × List Statement :=
      quote 33324003 2021 "For example, B cells can be an important source of IL-2 (refs50,51), TNF and CCL3 (ref.52) in parasite infections." "not stated"],
    qCapableOfProcess CL_0000236 GO_0002421
     [quote 29940407 2018 "While B cells can process and present non-cognate (e.g., self-) antigens internalized via fluid-phase (F-P) endocytosis (likely involved in T cell tolerance, see below and [1, 2]), it is BCR-mediated processing and presentation of cognate foreign antigen that is central to the recruitment of T cell help, which supports the induction and control of an antigen-specific humoral immune response." "not stated"],
+   qCapableOfProcess CL_0000236 GO_0002514
+    [quote 42522109 2026 "In a healthy situation, multiple B cell tolerance checkpoints ensure that tolerance toward autoantigens is maintained and autoreactive B cells are eliminated." "not stated"],
    qMouseCapableOfProcess CL_0000236 GO_0002514
     [quote 14517273 2003 "This indicates that the majority of the effects seen in the bcl-2 transgenic mice are directly due to its inhibition of Bim's pro-apoptotic activity and that consequently Bim is a major mediator of tolerance induction in B cells." "mouse" (some Taxa.mouse)]])
 
@@ -248,6 +255,8 @@ def quoted_CL_0000542 : List Statement × List Statement × List Statement :=
      quote 41956272 2026 "Alemtuzumab is a humanized monoclonal antibody targeting CD52, a glycosylphosphatidylinositol-anchored surface antigen broadly expressed on lymphocytes and other immune cells." "not stated"]],
    [qCapableOfProcess CL_0000542 GO_0001767
     [quote 15749731 2005 "A selective pharmacological inhibitor of classical PKC isoforms, Go6976, suppressed lymphocyte polarization and migration following CD44 ligation." "human"],
+   qCapableOfProcess CL_0000542 GO_0002449
+    [quote 41488770 2025 "Lymphocytes then generate a specific attack with antibodies and specialized T cells, generating a targeted response to the antigen." "not stated"],
    qMouseCapableOfProcess CL_0000542 GO_0002449
     [quote 15247420 2004 "These results indicate that lymphocyte-mediated immunity is contingent on adaptation to physiologic osmotic stress, thus providing insight into the lymphoid microenvironment and the importance of the NFAT5/TonEBP osmotic stress response pathway in vivo." "mouse" (some Taxa.mouse)]])
 
@@ -403,7 +412,9 @@ def quoted_CL_0000766 : List Statement × List Statement × List Statement :=
 def quoted_CL_0000767 : List Statement × List Statement × List Statement :=
   ([],
    [],
-   [qCapableOfProcess CL_0000767 GO_0002557
+   [qCapableOfProcess CL_0000767 GO_0002556
+    [quote 41248845 2026 "Upon activation, basophil quickly release inflammatory mediators including histamine, serotonin, and heparin, which mediate vasodilation, increased vascular permeability, and pruritus; lipid mediators such as leukotriene C4, and platelet-activating factor83–85 which intensify inflammation and recruit leukocytes; and cytokines and chemokines including IL-4, IL-13, IL-5, IL-31, macrophage colony-stimulating factor (M-CSF), CCL3, and CCL486–93." "not stated"],
+   qCapableOfProcess CL_0000767 GO_0002557
     [quote 2281507 1990 "Histamine release from basophilic leukocytes under the effect of autoantigens isolated from involved gingival tissue was examined in periodontitis patients and normal subjects." "human",
      quote 2466814 1988 "in vitro histamine release from peripheral basophilic granulocytes following stimulation with bee or wasp venom was evaluated." "human",
      quote 37270773 2023 "It is caused by various mediators (histamine, prostaglandins, leukotrienes etc.) released from mast cells, basophilic granulocytes." "not stated"],

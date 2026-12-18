@@ -103,6 +103,10 @@ searches for the others.
 Batch 3 runs the same way. Its reviews round rereads batch 2's processes (`block-reviews --block "G2.19f batch 2"`,
 round g2.19f2-reviews): for a G2.19f block the round keys on the process, not the cell, so a cell with other functions
 confirmed still has its missed processes reread, each statement cut to them.
+G2.19f-a: a processes round counts only human or unstated quotes as confirmed (a process whose only quotes are mouse
+is reread), and each statement's meaning carries its processes' GO definitions (`go_meanings`). Batch 3's round is
+g2.19f3-reviews (`block-reviews --block "G2.19f batch 3"`); batch 2's round was rerun with the definitions
+(`--keep-earlier`).
 
 Mouse sorting gates (task G2.18g). Group-F cells have a CL marker axiom but no function and no paper (their CL
 definitions cite only ImmGen's site), so `links` never lists them. The `# G2.18g sample` block of

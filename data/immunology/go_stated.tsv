@@ -191,7 +191,7 @@ processes	GO:0002445	type II hypersensitivity	0	0
 processes	GO:0002446	neutrophil mediated immunity	7	5	cells:logdef
 processes	GO:0002447	eosinophil mediated immunity	0	0	cells:quote
 processes	GO:0002448	mast cell mediated immunity	1	1	cells:logdef
-processes	GO:0002449	lymphocyte mediated immunity	0	0	
+processes	GO:0002449	lymphocyte mediated immunity	0	0	cells:quote
 processes	GO:0002450	B cell antigen processing and presentation	2	1	cells:logdef
 processes	GO:0002451	peripheral B cell tolerance induction	1	1	
 processes	GO:0002452	B cell receptor editing	0	0	cells:quote
@@ -255,7 +255,7 @@ processes	GO:0002510	central B cell tolerance induction	0	0
 processes	GO:0002511	central B cell receptor editing	0	0	
 processes	GO:0002512	central T cell tolerance induction	0	0	
 processes	GO:0002513	tolerance induction to self antigen	1	1	
-processes	GO:0002514	B cell tolerance induction	0	0	
+processes	GO:0002514	B cell tolerance induction	0	0	cells:quote
 processes	GO:0002515	B cell anergy	0	0	cells:cl
 processes	GO:0002516	B cell deletion	0	0	cells:quote
 processes	GO:0002517	T cell tolerance induction	0	0	cells:quote
@@ -270,7 +270,7 @@ processes	GO:0002548	monocyte chemotaxis	25	20	cells:cl cells:logdef gocam:gocam
 processes	GO:0002551	mast cell chemotaxis	3	3	cells:logdef
 processes	GO:0002552	serotonin secretion by mast cell	0	0	cells:quote
 processes	GO:0002553	histamine secretion by mast cell	1	1	cells:logdef
-processes	GO:0002556	serotonin secretion by basophil	0	0	
+processes	GO:0002556	serotonin secretion by basophil	0	0	cells:quote
 processes	GO:0002557	histamine secretion by basophil	0	0	cells:quote
 processes	GO:0002558	type I hypersensitivity mediated by mast cells	0	0	
 processes	GO:0002559	type I hypersensitivity mediated by basophils	0	0	
@@ -332,7 +332,7 @@ processes	GO:0009682	induced systemic resistance	0	0
 processes	GO:0009864	induced systemic resistance, jasmonic acid mediated signaling pathway	0	0	
 processes	GO:0009866	induced systemic resistance, ethylene mediated signaling pathway	0	0	
 processes	GO:0010818	T cell chemotaxis	10	7	cells:go cells:logdef
-processes	GO:0010931	macrophage tolerance induction	0	0	
+processes	GO:0010931	macrophage tolerance induction	0	0	cells:quote
 processes	GO:0010934	macrophage cytokine production	0	0	cells:quote
 processes	GO:0016064	immunoglobulin mediated immune response	8	6	
 processes	GO:0016068	type I hypersensitivity	2	1	
