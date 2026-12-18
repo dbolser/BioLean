@@ -9979,7 +9979,8 @@ recheck.
 - **A miss in the paragraph picker.** The first run never extracted 36873087's sentence: `pick_paragraphs` keeps the 6
   paragraphs sharing the most words with the link's two names, and this one ranked 15th, because the paper spells
   "alpha‐mannosidase" with a Unicode hyphen (U+2010), which `words` splits, so the agent name did not match. The
-  deficiency link was rerun with `--paragraphs 16` (the storage link was not). Fix queued (Ready, G3.15k-b).
+  deficiency link was rerun with `--paragraphs 16` (the storage link was not). Fixed in G3.15k-b:
+  `words` now reads text in `norm`'s form and spells Greek letters out.
 
 Rerun (cached):
 

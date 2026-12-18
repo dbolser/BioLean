@@ -52,6 +52,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **G3.15k-c Evidence search: rerun links whose names cached full texts spell with Unicode dashes or Greek** (medium,
+  model cost; from G3.15k-b). The paragraph picker now reads "alpha‐mannosidase" (U+2010) and "α" as "alpha-mannosidase"
+  and "alpha", so cached runs may have skipped paragraphs naming a link's ends. 486 links in 52 link files are candidates
+  (`data/evidence/g3-15k-b-dash-links.tsv`; an upper bound, since which papers each link read is not recorded). Rerun
+  with `--keep-earlier` only the links below the bar in each disease's lowest checklist first (start with
+  alpha-mannosidosis, Parkinson's, Alzheimer's, rheumatoid arthritis), then measure the gain before doing the rest.
 - **G3.15p-gaucher-next-e Gaucher disease: bone pain off Bone Infarction, by general osteonecrosis sentences**
   (small; from G3.15p-gaucher-next-d). Symptoms 34 of 147 (23.1 percent), still Gaucher's lowest. Arthralgia joined on
   two general osteonecrosis sentences (22919470, 39911682), so bone pain (HP:0002653, skeleton link, 0 sound at 24
@@ -59,11 +65,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   infarct with bone pain (any disease), seed the hits, rerun. Then the CNS, ocular, dysmorphic and fetal signs are what
   is left. Osteoarthritis (HP:0002758) has good Gaucher quotes (41146229) but HPO marks it occasional, so it is off the
   147. `docs/g3-joins.md`, "G3.15p-gaucher-next-d".
-- **G3.15k-b Evidence search: Unicode hyphens hide full-text paragraphs** (tiny, code; from G3.15k-a).
-  `link_evidence.words` matches `[a-z0-9][a-z0-9-]+`, so "alpha‐mannosidase" written with U+2010 splits and stops
-  matching the link's name; `pick_paragraphs` then dropped 36873087's causal paragraph to 15th, past the 6 kept. Map U+2010 to
-  U+2015 and U+2212 to "-" in `words` (or `norm`), add a test. Changes paragraph picks, so cached reruns of old links
-  may miss; say so in the changelog. `docs/g3-joins.md`, "G3.15k-a".
 - **G3.15ah Rett syndrome: place the 33 checklist symptoms not in the model** (medium; from G3.15ag). Symptoms 12 of
   46 (26.1 percent) set Rett's lowest, and the model holds only 13 of the 46, so no search on existing links can lift
   it past 28.3 percent. Place the unmodelled HPO terms by hand on the 10 steps (as G3.21a-d did for Alzheimer's), then
