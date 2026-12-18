@@ -60,12 +60,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   citing Caviness 2010; an introduction citing CJD-suspected autopsy series): search for a Parkinson's, PDD or PARK1
   quote, with Caviness's own PD/DLB myoclonus papers as seeds. `docs/g3-joins.md`, "G3.13n-a".
 
-- **G3.25 Step out: seed gene links from Open Targets' literature evidence** (decide + code, small; coordinator,
-  2026-12-18). Genes set the lowest share in T2D, asthma, CAD, colorectal, Alzheimer's, MS and T1D, and each gene is
-  chased by hand-written PubMed searches that often run dry at 18 to 26 papers. Open Targets' "europepmc" datasource
-  already lists, per gene and disease, the papers whose sentences co-mention them (with the sentences). Try it on one
-  disease's short genes: do its papers give sound quotes the PubMed searches missed? If yes, make it the default seed
-  source for gene links. Record the sample result here.
 - **G3.15p-gaucher-next-a Gaucher disease: place the unplaced symptoms, or stop** (small, decide first; from
   G3.15p-gaucher-next). Symptoms 12 of 147 (8.2 percent); 37 are in the model, 110 are placed nowhere. The search on
   the 16 short placed links joined none: Gaucher papers list CNS and visceral signs as features of a type, not as
