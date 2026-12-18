@@ -243,7 +243,7 @@
       "effect": "lowers",
       "target": "Neutrophilic Airway Inflammation (step 10)",
       "meaning": "Azithromycin (a macrolide) is taken long-term in cystic fibrosis mainly for its immunomodulatory, anti-inflammatory action rather than to kill Pseudomonas aeruginosa. The quote itself must name azithromycin and say that it lowers airway neutrophilic inflammation in people with cystic fibrosis, their sputum, airway cells or bronchoalveolar lavage, or in a cystic fibrosis model: fewer airway or sputum neutrophils, lower neutrophil elastase, or lower IL-8, IL-1beta, TNF-alpha or other neutrophil-recruiting or inflammatory mediators in the airway. Lung function, exacerbations, weight or bacterial counts alone are not the link; blood markers count only if the quote ties them to airway inflammation.",
-      "seed_pmids": [],
+      "seed_pmids": ["17064416", "17210769", "19244203", "19271151", "22056837", "19345617"],
       "need": 1,
       "lean": {
         "name": "drug_azithromycin_neutrophilicAirwayInflammation",
