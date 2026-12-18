@@ -2074,10 +2074,10 @@ quotes (514), 96 human (92).
     uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
     uv run python scripts/coverage/g3.py --disease parkinsons
 
-## G3.13n-e: Parkinson's, cogwheel rigidity off tremor; istradefylline joins
+## G3.13n-e: Parkinson's, cogwheel rigidity off tremor
 
-**Symptoms 38 to 39 of 58 (65.5 to 67.2 percent), treatments 22 to 23 of 27 (81.5 to 85.2 percent).** Symptoms still
-set Parkinson's lowest share. Genes 27 of 39 and steps 35 of 38 are unchanged.
+**Symptoms 38 to 39 of 58 (65.5 to 67.2 percent); treatments stay 22 of 27 (81.5 percent).** Symptoms still set
+Parkinson's lowest share. Genes 27 of 39 and steps 35 of 38 are unchanged.
 
 - **Cogwheel rigidity off tremor, not resting tremor.** The task asked for resting tremor (G3.13n-d's lead,
   33923397). A first run on *resting tremor raises cogwheel rigidity* found that paper only. But its quote says
@@ -2094,7 +2094,7 @@ set Parkinson's lowest share. Genes 27 of 39 and steps 35 of 38 are unchanged.
 |---|---|---|---|
 | tremor raises cogwheel rigidity | 49 | 6 | **4** (7276968, 27366343, 33923397, 41038844) |
 | hypokinesia raises shuffling gait | 48 | 6 | 1 (36590154) |
-| istradefylline lowers basal ganglia circuit dysfunction | 39 | 7 | **3** (42368109, 42445254, 42974025) |
+| istradefylline lowers basal ganglia circuit dysfunction | 39 | 7 | 1 (42445254; 2 more rejected in review) |
 
 **The D5 read** (every quote read by hand against its meaning).
 - **Cogwheel rigidity: joined.** 33923397: superimposed tremor "gives rise to 'cog wheel' rigidity in PD". 27366343:
@@ -2104,13 +2104,14 @@ set Parkinson's lowest share. Genes 27 of 39 and steps 35 of 38 are unchanged.
   shared mechanism, which the meaning accepts). Two the checker passed are **rejected** (`symptoms/rejected.tsv`):
   23439931 and 35274833 are about essential tremor, not Parkinson's; 23439931 even contrasts its cogwheeling with
   "the rigidity seen in PD patients".
-- **Istradefylline: joined.** 42445254: "Adenosine A2A receptor antagonism theoretically suppresses indirect pathway
-  activity in the basal ganglia", istradefylline "the sole A2A antagonist approved". 42368109: A2AR activation raises
-  indirect-pathway GABA neuron activity; A2AR antagonists counter it, "exemplified by ... istradefylline". 42974025:
-  "A2A receptor antagonists like istradefylline, modulate GABAergic striatopallidal pathways" (no direction, but the
-  drug acts on the indirect pathway, which the meaning asks). All three are class claims naming the drug, as G3.8
-  accepted. The checker turned down 42921407 (A2A receptors "modulate the indirect pathway", istradefylline named as
-  the antagonist), which reads about as well as 42974025; left as marked.
+- **Istradefylline: 1 paper, short.** The checker passed 3; review (CodeRabbit, PR 326) turned down 2, which I agree
+  with, so they are in `joins/rejected.tsv`. 42974025 says A2A antagonists "modulate" the striatopallidal pathway: no
+  direction, so it cannot support "lowers". 42368109 says A2AR activation raises indirect-pathway activity, but what it
+  says the antagonist does is enhance D2R signalling; the drug's effect on the circuit is inferred across sentences.
+  The one that stands is 42445254: "Adenosine A2A receptor antagonism theoretically suppresses indirect pathway
+  activity in the basal ganglia", istradefylline "the sole A2A antagonist approved" (hedged, a
+  class claim naming the drug). The checker also turned down 42921407 (A2A receptors "modulate the indirect pathway"),
+  for the same reason as 42974025. A second paper must say the drug lowers indirect-pathway or basal ganglia output.
 - **Shuffling gait: still 1.** Five new quotes, none sound. 30828632 ("Hypokinetic gait is characterized by ...
   shuffling") has the same shape as the one accepted (36590154) but names no disease; the checker turned it down.
   Accepting both or neither is a consistency call (Ready, G3.13n-f); the other four are lists or name joint range,
@@ -2118,7 +2119,7 @@ set Parkinson's lowest share. Genes 27 of 39 and steps 35 of 38 are unchanged.
 
 Cost about $4.10 (cogwheel $1.15 plus part of the first symptom run's $1.93, istradefylline $1.02).
 
-**Read-outs (Parkinson's).** 137 links (135), 127 at the bar (125), 75 established (73), 58 unsupported (58); 548
+**Read-outs (Parkinson's).** 137 links (135), 126 at the bar (125), 74 established (73), 59 unsupported (58); 546
 quotes (541), 101 human (99).
 
     P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons; D=$P/joins
