@@ -113,3 +113,26 @@ def test_sound_papers_counts_as_g3_does():
     { pmid := 3, year := 2000, kind := .review, polarity := .refutes, note := "q" }]
 """
     assert sc.sound_papers(src) == {"st_a": 1}
+
+
+def test_a_hand_intermediate_below_the_bar_is_never_a_bar_root():
+    """G3.21a-d-f-a: a step feeds a phenotype intermediate (p_n), which feeds a symptom (p_x). When the step -> p_n
+    link is below the bar, no run counts p_x: the fully stated run (from the step) fails g3.py, and the bar pass must
+    not root a run at the disconnected p_n."""
+    links = [link("s_n", ".effect s_step .pos (.phenotype p_n)"),
+             link("n_x", ".effect p_n .pos (.phenotype p_x)")]
+    for x in links:
+        x["need"] = 2
+    stated = {"s_n", "n_x"}
+    # step -> p_n below the bar: only the fully stated run (from s_step) is written, and g3.py will reject it.
+    got = dict(sc.chains(links, stated, {"s_n": 1, "n_x": 2}))
+    assert got["n_x"] == "viaPhenotype (lit s_n) (lit n_x)"  # the one run, from the step
+    assert not any("bar_from_p_n" in name for name in got)  # p_n is never a bar root
+    # both links at the bar: the fully stated run counts, still no p_n-rooted bar run.
+    got = dict(sc.chains(links, stated, {"s_n": 2, "n_x": 2}))
+    assert got["n_x"] == "viaPhenotype (lit s_n) (lit n_x)"
+    assert not any("bar_from_p_n" in name for name in got)
+    # a genuine source phenotype (no incoming link) may still root a run.
+    leaf = [link("n_x", ".effect p_n .pos (.phenotype p_x)")]
+    leaf[0]["need"] = 2
+    assert dict(sc.chains(leaf, {"n_x"}, {"n_x": 2})) == {"n_x": "lit n_x"}

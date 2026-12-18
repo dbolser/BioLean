@@ -142,6 +142,27 @@ def test_hand_placements_fill_what_no_import_places_and_add_to_the_rest(tmp_path
         limb["lean"]["name"], f"viaPhenotype (lit st_b) (lit {limb['lean']['name']})")
 
 
+def test_a_hand_node_stands_between_a_step_and_the_symptoms_placed_on_it(tmp_path, monkeypatch):
+    """G3.21a-d-f-a: an HPO term off the checklist (`HAND_NODE`) gets an entity and its own link from a step, and the
+    terms placed on it chain through it by viaPhenotype; it is not a checklist row."""
+    hp, uberon = obos(tmp_path)
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: {"HP:3": ("Limb pain", [])})
+    monkeypatch.setattr(sp, "HAND_NODE", {"x": ("HP:4",)})
+    monkeypatch.setattr(sp, "HAND", {"x": {"HP:4": [("Renal Storage", "storage injures the kidney")],
+                                           "HP:3": [("Abnormal kidney morphology", "renal limb pain")]}})
+    sk = skeleton()
+    rows = sp.placements(sk, "x", hp, uberon)
+    assert {r["hpo_id"] for r in rows} == {"HP:3"}
+    data, lean = sp.placed_links(sk, "x", rows, hp, {}, {}, {})
+    node, limb = data["links"]
+    assert node["id"] == "renalStorage__abnormalKidneyMorphology" and node["item_id"] == "HP:4"
+    assert limb["lean"]["claim"] == ".effect p_abnormalKidneyMorphology .pos (.phenotype p_limbPain)"
+    assert lean.count("def p_abnormalKidneyMorphology ") == 1
+    stated = {node["lean"]["name"], limb["lean"]["name"]}
+    assert (limb["lean"]["name"], f"viaPhenotype (lit {node['lean']['name']}) (lit {limb['lean']['name']})") in \
+        sc.chains(data["links"], stated)
+
+
 def test_committed_symptom_links_name_checklist_terms_on_skeleton_steps():
     for path in sorted((ROOT / "data" / "evidence").glob("*_symptom_links.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -150,7 +171,8 @@ def test_committed_symptom_links_name_checklist_terms_on_skeleton_steps():
         slug = path.name.removesuffix("_symptom_links.json")
         kept = sp.kept_terms(slug)
         for x in data["links"]:
-            assert x["item_id"] in kept and kept[x["item_id"]][0] == x["target"], x["id"]
+            if x["item_id"] not in sp.HAND_NODE.get(slug, ()):  # a hand intermediate is off the checklist
+                assert x["item_id"] in kept and kept[x["item_id"]][0] == x["target"], x["id"]
             assert sc.CLAIM.match(x["lean"]["claim"]) and x["placed_by"], x["id"]
             assert x["target"].lower() in x["meaning"], x["id"]  # D5: the meaning names the symptom itself
 

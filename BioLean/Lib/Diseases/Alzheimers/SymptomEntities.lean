@@ -5,6 +5,7 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 
 namespace BioLean.Diseases.Alzheimers
 
+def p_substantiaNigraDopaminergicNeuronLoss : Entity .phenotype := ⟨"HP:0034694", "Substantia nigra dopaminergic neuron loss"⟩
 def p_agitation : Entity .phenotype := ⟨"HP:0000713", "Agitation"⟩
 def p_dementia : Entity .phenotype := ⟨"HP:0000726", "Dementia"⟩
 def p_disinhibition : Entity .phenotype := ⟨"HP:0000734", "Disinhibition"⟩
