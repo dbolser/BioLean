@@ -148,6 +148,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   circulating LDL does lower retention by the response-to-retention mechanism, so either (a) credit LDL-C lowering on
   this step directly, or (b) add a separate LDL-C -> retention link and state bempedoic acid against LDL-C. Decide,
   then regenerate. Would also let statins/PCSK9 inhibitors join if CAD's drug list grows.
+- **G3.26 Import test: ClinGen gene-disease validity curations as gene-link paper seeds** (small, research; from the
+  coordinator's import check, 2026-12-18). Gene links (Alzheimer's 9 of 51, colorectal 8 of 55) stall one paper at a
+  time. ClinGen's gene-disease validity curations (download at search.clinicalgenome.org) list, per gene, the PMIDs of
+  the case and experimental evidence it scored. Test on Alzheimer's and colorectal: how many unlinked checklist genes
+  have a ClinGen curation, and do its cited papers yield a sound quote for our link (recheck as usual)? Adopt as a seed
+  source if it beats G3.25's Open Targets result; record "not adopted" otherwise. Next step: fetch the curation CSV.
 - **G3.21a-n-a Colorectal: APC is the last gene that could flip the floor to symptoms** (small; from G3.21a-n).
   G3.21a-n joined SMAD7 (genes 7 -> 8 of 55, 14.5), one gene short of lifting the floor past symptoms (14.8, 8 of 54).
   The wider Opus search left 3 genes short: **APC** at 1 sound support, **SMAD4** at 1 support / 2 off-tissue refutes
