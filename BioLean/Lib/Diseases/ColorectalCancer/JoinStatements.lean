@@ -14,7 +14,7 @@ def gene_APC_wntAndRASPathwayCooperation : Statement where
   text := "APC lowers cooperative WNT and RAS/MAPK pathway activation"
   claim := .effect g_apc .neg (.phenotype s_wntAndRASPathwayCooperation)
   evidence := [
-    { pmid := 29872723, year := 2018, kind := .review, polarity := .supports, note := "A key event in the synergistic cooperation between Wnt/β-catenin and RAS-ERK pathways is a stabilization of both β-catenin and RAS especially mutant KRAS by APC loss, and pathological significance of this was indicated by correlation of increased β-catenin and RAS levels in human CRC where APC mutations occur as high as 90% of CRC patients." }
+    { pmid := 30459318, year := 2018, kind := .inVitro, polarity := .supports, note := "Both APC and KRAS mutations synergistically promote cellular transformation and tumor growth3–5, which is attributed to the activation of the RAS-ERK pathway via the aberrant activation of the Wnt/β-catenin signaling caused the loss of APC6–8." }
   ]
 
 def gene_AXIN2_emtLinkedInvasiveDissemination : Statement where
@@ -22,8 +22,7 @@ def gene_AXIN2_emtLinkedInvasiveDissemination : Statement where
   text := "AXIN2 raises EMT-linked invasive dissemination"
   claim := .effect g_axin2 .pos (.phenotype s_emtLinkedInvasiveDissemination)
   evidence := [
-    { pmid := 17072303, year := 2006, kind := .inVitro, polarity := .supports, note := "Here, we demonstrate that canonical Wnt signalling engages tumour cell dedifferentiation and tissue-invasive activity through an Axin2-dependent pathway that stabilizes the Snail1 zinc-transcription factor, a key regulator of normal and neoplastic EMT programmes." },
-    { pmid := 29534875, year := 2018, kind := .mechanistic, polarity := .supports, note := "Moreover, the ability of ES to inhibit tumor growth and metastasis via Axin2 suppression was further supported in an HCT116-implanted orthotopic mouse model." }
+    { pmid := 22745173, year := 2012, kind := .inVitro, polarity := .supports, note := "Silencing Axin2 expression decreases Snail1 activity, reverses EMT, and inhibits CRC invasive and metastatic activities in concert with global effects on the Wnt-regulated cancer cell transcriptome." }
   ]
 
 def gene_BMP2_emtLinkedInvasiveDissemination : Statement where
@@ -31,33 +30,14 @@ def gene_BMP2_emtLinkedInvasiveDissemination : Statement where
   text := "BMP2 raises EMT-linked invasive dissemination"
   claim := .effect g_bmp2 .pos (.phenotype s_emtLinkedInvasiveDissemination)
   evidence := [
-    { pmid := 15110716, year := 2004, kind := .inVitro, polarity := .supports, note := "When BMP-2 protein was added to the 16-18 somite stage (ED 9.25) AV endocardial endothelium in culture, cushion mesenchymal cells were formed in the absence of AV myocardium, which invaded into collagen gels and expressed the mesenchymal marker, smooth muscle (SM) alpha-actin; whereas the endothelial marker, PECAM-1, was lost from the invaded cells." },
-    { pmid := 18184661, year := 2008, kind := .inVitro, polarity := .supports, note := "Using a biologically relevant model for TbetaRIII function, we demonstrate that BMP-2 specifically stimulates TbetaRIII-mediated epithelial to mesenchymal cell transformation." },
-    { pmid := 19639199, year := 2009, kind := .inVitro, polarity := .supports, note := "Interestingly, in highly metastatic mesenchymal colon carcinoma cells (CT26), blockade of BMP2 signaling by BMP2 siRNA prevented EMT, motility and invasiveness; rather, blockade of BMP2 signaling caused a mesenchymal-to-epithelial transition (MET)." },
-    { pmid := 24993644, year := 2014, kind := .inVitro, polarity := .refutes, note := "BMP2 was shown to suppress colon cancer cell migration and invasiveness as assessed by cell wound healing assay and Boyden chamber Transwell assay." },
-    { pmid := 27708551, year := 2016, kind := .inVitro, polarity := .refutes, note := "Concordantly, lentiviral-mediated re-expression of BMP2 inhibited HCT116 CRC growth, sphere formation, clonogenic potential, cell migration, and sensitized CRC cells to 5-fluorouracil (5-FU) in vitro." },
-    { pmid := 40288441, year := 2025, kind := .inVitro, polarity := .supports, note := "Knockdown of BMP2 and VEGFR2 reversed CAFs' CM induced EMT and angiogenesis effects, respectively (P < .01)." },
-    { pmid := 40288441, year := 2025, kind := .inVitro, polarity := .refutes, note := "Furthermore, BMP2 overexpression or rBMP2 treatment in HCT116, HT29, and CT26 cells effectively reversed CAF CM-induced cell invasion and migration (Figure 10C–H), indicating that CAF-derived PLN/β-catenin/GREM1 axis promoted CRC cell EMT by inhibiting BMP2 signaling." },
-    { pmid := 42366126, year := 2026, kind := .inVitro, polarity := .refutes, note := "These alterations in protein expression show that rhBMP-2 promotes a shift toward an epithelial phenotype, consistent with EMT suppression. Collectively, these findings show that rhBMP-2 inhibits CRC cell migration, at least in part, by modulating EMT-associated molecular pathways." }
+    { pmid := 15110716, year := 2004, kind := .inVitro, polarity := .supports, note := "When BMP-2 protein was added to the 16-18 somite stage (ED 9.25) AV endocardial endothelium in culture, cushion mesenchymal cells were formed in the absence of AV myocardium, which invaded into collagen gels and expressed the mesenchymal marker, smooth muscle (SM) alpha-actin; whereas the endothelial marker, PECAM-1, was lost from the invaded cells." }
   ]
 
-def gene_BMP4_angiogenicRemodeling : Statement where
-  id := "gene_BMP4_angiogenicRemodeling"
-  text := "BMP4 raises angiogenesis"
-  claim := .effect g_bmp4 .pos (.process s_angiogenicRemodeling)
-  evidence := [
-    { pmid := 24013228, year := 2014, kind := .mechanistic, polarity := .refutes, note := "Here, we showed that BMP4 paracrinically inhibited tumor angiogenesis via the induction of Thrombospondin-1 (TSP1), and consequently suppressed tumor growth in vivo." }
-  ]
+-- gene_BMP4_angiogenicRemodeling: no sound quote, no statement.
 
 -- gene_BRAF_wntAndRASPathwayCooperation: no sound quote, no statement.
 
-def gene_BRCA1_angiogenicRemodeling : Statement where
-  id := "gene_BRCA1_angiogenicRemodeling"
-  text := "BRCA1 raises angiogenesis"
-  claim := .effect g_brca1 .pos (.process s_angiogenicRemodeling)
-  evidence := [
-    { pmid := 23415688, year := 2013, kind := .mechanistic, polarity := .supports, note := "BRCA1 overexpression also improved capillary density and promoted blood flow restoration in mice subjected to hind-limb ischemia." }
-  ]
+-- gene_BRCA1_angiogenicRemodeling: no sound quote, no statement.
 
 -- gene_CTNNB1_wntAndRASPathwayCooperation: no sound quote, no statement.
 
@@ -70,9 +50,7 @@ def gene_ERBB2_pi3kAktMTORActivationUnderChemotherapeuticStress : Statement wher
   text := "ERBB2 raises phosphatidylinositol 3-kinase/protein kinase B signal transduction"
   claim := .effect g_erbb2 .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)
   evidence := [
-    { pmid := 23200669, year := 2013, kind := .inVitro, polarity := .supports, note := "HER2-mediated transformation of mammary epithelial cells activates the PI3K/AKT survival pathway [2]." },
-    { pmid := 23811285, year := 2013, kind := .inVitro, polarity := .refutes, note := "The PI3K/AKT signaling pathway was demonstrated to be resistant to HER2 inhibition in SK-BR-3-LR cells." },
-    { pmid := 34663410, year := 2021, kind := .review, polarity := .supports, note := "Upregulated receptor tyrosine kinases (RTKs), including ERBB2, MET and IGF-1R, activate the PI3K/AKT axis or reactivate the ERK pathway independently of EGFR [73–76]." }
+    { pmid := 42515723, year := 2026, kind := .review, polarity := .supports, note := "HER2 amplification activates the MEK-ERK (MAPK) and PI3K-AKT pathways, rendering EGFR signal blockade irrelevant [10]." }
   ]
 
 def gene_FBXO11_emtLinkedInvasiveDissemination : Statement where
@@ -81,25 +59,18 @@ def gene_FBXO11_emtLinkedInvasiveDissemination : Statement where
   claim := .effect g_fbxo11 .neg (.phenotype s_emtLinkedInvasiveDissemination)
   evidence := [
     { pmid := 25827072, year := 2015, kind := .inVitro, polarity := .supports, note := "Overexpression of FBXO11 in mesenchymal cells reduces Snail protein abundance and cellular invasiveness." },
-    { pmid := 29278851, year := 2018, kind := .inVitro, polarity := .refutes, note := "Mechanistically, FBXO11 obviously facilitated epithelial-mesenchymal transition (EMT) process as suggested by immunoblotting and immunofluorescence data." },
-    { pmid := 39309441, year := 2024, kind := .inVitro, polarity := .supports, note := "Consistent with the EMT-promoting effect of NDR1, FBXO11 overexpression significantly suppressed the healing, migration and invasion of PC3 cells (Fig. 2J-L)." },
-    { pmid := 39409891, year := 2024, kind := .inVitro, polarity := .supports, note := "Depletion of endogenous FBXO11 causes ZEB1 protein accumulation and EMT in A549 and H1299 cells, while overexpression of FBXO11 reduces ZEB1 protein abundance and cellular invasiveness." }
+    { pmid := 42469172, year := 2026, kind := .review, polarity := .supports, note := "Mechanistically, FBXO11 deficiency facilitates tumor development and metastasis by deregulating the cell cycle progression, enhancing cell migration and invasion, and driving epithelial-mesenchymal transition (EMT)." }
   ]
 
-def gene_FGFR2_angiogenicRemodeling : Statement where
-  id := "gene_FGFR2_angiogenicRemodeling"
-  text := "FGFR2 raises angiogenesis"
-  claim := .effect g_fgfr2 .pos (.process s_angiogenicRemodeling)
-  evidence := [
-    { pmid := 22701813, year := 2012, kind := .review, polarity := .supports, note := "its specific ligand, FGF7, enhanced angiogenesis and adhesion to type-IV collagen via FGFR2 IIIb in CRC." }
-  ]
+-- gene_FGFR2_angiogenicRemodeling: no sound quote, no statement.
 
 def gene_FGFR3_pi3kAktMTORActivationUnderChemotherapeuticStress : Statement where
   id := "gene_FGFR3_pi3kAktMTORActivationUnderChemotherapeuticStress"
   text := "FGFR3 raises phosphatidylinositol 3-kinase/protein kinase B signal transduction"
   claim := .effect g_fgfr3 .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)
   evidence := [
-    { pmid := 42337603, year := 2026, kind := .inVitro, polarity := .supports, note := "The results show that knockdown of FGFR3 attenuated PI3K/AKt pathway, while overexpression of FGFR3 activated PI3K/AKt pathway in CRC cells." }
+    { pmid := 42337603, year := 2026, kind := .inVitro, polarity := .supports, note := "The results show that knockdown of FGFR3 attenuated PI3K/AKt pathway, while overexpression of FGFR3 activated PI3K/AKt pathway in CRC cells." },
+    { pmid := 42882896, year := 2026, kind := .review, polarity := .supports, note := "Fibroblast growth factor receptor 3 (FGFR3) is a cell-surface receptor tyrosine kinase that activates downstream pathways, including mitogen-activated protein kinase (MAPK) and PI3K/protein kinase B (AKT), after ligand binding." }
   ]
 
 -- gene_FLCN_pi3kAktMTORActivationUnderChemotherapeuticStress: no sound quote, no statement.
@@ -111,8 +82,9 @@ def gene_PIK3CA_pi3kAktMTORActivationUnderChemotherapeuticStress : Statement whe
   text := "PIK3CA raises phosphatidylinositol 3-kinase/protein kinase B signal transduction"
   claim := .effect g_pik3ca .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)
   evidence := [
-    { pmid := 23275335, year := 2013, kind := .inVitro, polarity := .supports, note := "p110α inhibition partially reduced B cell receptor (BCR)-dependent AKT activation and proliferation, and diminished survival supported by the cytokines BAFF and IL-4." },
-    { pmid := 33318517, year := 2020, kind := .inVitro, polarity := .supports, note := "The PI3Kα selective inhibitor alpelisib blocked PI3K/AKT activation and inhibited spheroid growth, suggesting an essential role for the PI3Kα catalytic isoform." }
+    { pmid := 18676830, year := 2008, kind := .observational, polarity := .refutes, note := "Thus, despite the clear association between PTEN protein levels and PI3K pathway activation, no clear association was present between PIK3CA mutation (or mutation subtype) and PI3K pathway activation in either human tumors (Fig. 2) or breast cancer cell lines (Fig. 3)." },
+    { pmid := 18755892, year := 2008, kind := .inVitro, polarity := .supports, note := "Down-regulation of PIK3CA in colorectal cancer cells harboring mutations in PIK3CA inhibited downstream PI3K signaling and cell growth." },
+    { pmid := 18755892, year := 2008, kind := .inVitro, polarity := .refutes, note := "Surprisingly, PIK3CA depletion affected neither PI3K signaling nor cell growth in 3 PTEN-deficient cancer cell lines." }
   ]
 
 -- gene_PTGER4_wntAndRASPathwayCooperation: no sound quote, no statement.
@@ -122,13 +94,8 @@ def gene_SH2B3_pi3kAktMTORActivationUnderChemotherapeuticStress : Statement wher
   text := "SH2B3 lowers phosphatidylinositol 3-kinase/protein kinase B signal transduction"
   claim := .effect g_sh2b3 .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)
   evidence := [
-    { pmid := 17284614, year := 2007, kind := .mechanistic, polarity := .supports, note := "Newly developed single-cell immunostaining demonstrated significant enhancement of both p38 MAPK inactivation and STAT5 and Akt activation in Lnk-deficient HSCs after stimulation with TPO." },
     { pmid := 22028877, year := 2011, kind := .inVitro, polarity := .supports, note := "SH2B3 does so by repressing NGF-induced activation of PLCγ, MEK-ERK1/2 and PI3K-AKT pathways and the expression of Egr-1." },
-    { pmid := 24704825, year := 2015, kind := .inVitro, polarity := .refutes, note := "LNK augmented the p-AKT and p-MAPK pathways, enhanced cell adhesion and slowed cell migration, and promoted the in vivo tumor growth in murine xenograft model." },
-    { pmid := 27430239, year := 2016, kind := .mechanistic, polarity := .supports, note := "Platelet LNK deficiency increases myeloproliferative leukemia virus oncogene signaling and AKT activation, whereas cholesterol loading decreases SHIP-1 phosphorylation, acting convergently to increase AKT and platelet activation." },
-    { pmid := 28526415, year := 2017, kind := .inVitro, polarity := .refutes, note := "LNK specific siRNA further decreased the Akt Ser-473 phosphorylation reduced by palmitate and located on upstream of Bax and cytochrome C." },
-    { pmid := 33495419, year := 2021, kind := .inVitro, polarity := .supports, note := "LNK overexpression in KGN cells inhibited insulin-induced AKT/FOXO3 signaling pathway, causing nucleus translocation of FOXO3 and promoting granulosa cell apoptosis." },
-    { pmid := 35589677, year := 2022, kind := .inVitro, polarity := .supports, note := "Together, these data show that SH2B3 binds to SHP2 to inhibit the SHP2/Grb2/PI3K/AKT signaling pathway." }
+    { pmid := 27430239, year := 2016, kind := .mechanistic, polarity := .supports, note := "Platelet LNK deficiency increases myeloproliferative leukemia virus oncogene signaling and AKT activation, whereas cholesterol loading decreases SHIP-1 phosphorylation, acting convergently to increase AKT and platelet activation." }
   ]
 
 def gene_SMAD4_emtLinkedInvasiveDissemination : Statement where
@@ -136,23 +103,19 @@ def gene_SMAD4_emtLinkedInvasiveDissemination : Statement where
   text := "SMAD4 lowers EMT-linked invasive dissemination"
   claim := .effect g_smad4 .neg (.phenotype s_emtLinkedInvasiveDissemination)
   evidence := [
-    { pmid := 25264609, year := 2014, kind := .inVitro, polarity := .refutes, note := "Both invasion and migration were greatly diminished after knockdown of SMAD4 in the HPNE/shSMAD4 cells (p<0.001)." },
-    { pmid := 29483830, year := 2018, kind := .review, polarity := .refutes, note := "When knocking down SMAD4 in mammary gland epithelial cell NMuMG, the TGF-β induced EMT was potently blocked with the failure of E-cadherin reduction and N-cadherin induction, as well as morphologic transformation 97." },
     { pmid := 30741461, year := 2019, kind := .inVitro, polarity := .refutes, note := "Here we found that knocked down SMAD4 could partially reverse TGF-β-induced migration, invasion, and EMT progression in the ESCC cell line EC-1." },
-    { pmid := 36991117, year := 2023, kind := .mechanistic, polarity := .refutes, note := "Furthermore, we emphasized that PRMT5 interacting and methylating SMAD4 was required for TGF-β1-induced epithelial-mesenchymal transition (EMT) and colorectal cancer (CRC) metastasis, and SMAD4 R361 mutation diminished PRMT5 and TGF-β1-induced metastasis." },
     { pmid := 42014683, year := 2026, kind := .inVitro, polarity := .supports, note := "Ectopic SMAD4 or 14-3-3σ promoted mesenchymal-to-epithelial transition (MET) and suppressed invasion, migration, and autophagy of CRC cells." }
   ]
 
--- gene_SMAD7_seedAndSoilMicroenvironmentSupport: no sound quote, no statement.
-
-def gene_TGFBR2_angiogenicRemodeling : Statement where
-  id := "gene_TGFBR2_angiogenicRemodeling"
-  text := "TGFBR2 raises angiogenesis"
-  claim := .effect g_tgfbr2 .pos (.process s_angiogenicRemodeling)
+def gene_SMAD7_seedAndSoilMicroenvironmentSupport : Statement where
+  id := "gene_SMAD7_seedAndSoilMicroenvironmentSupport"
+  text := "SMAD7 lowers negative regulation of immune response"
+  claim := .effect g_smad7 .neg (.process s_seedAndSoilMicroenvironmentSupport)
   evidence := [
-    { pmid := 25333263, year := 2014, kind := .mechanistic, polarity := .supports, note := "By conditional knockout of TGF-β Receptor II (TβRII) and overexpression of a dominant negative Smad3 in prostate stromal cells in LNCaP DRS xenograft model, we have demonstrated that Smad3-mediated TGF-β signaling in prostate stroma promotes prostate tumor growth and angiogenesis [16, 18] and this stromal TGF-β action is partially mediated by Connective Tissue Growth Factor (CTGF) and Fibroblast Growth Factor 2 (FGF-2) signaling [17, 18]." },
-    { pmid := 27080303, year := 2016, kind := .mechanistic, polarity := .supports, note := "Further study showed that miR-17~92 inhibited the progression of CRC via suppressing tumor angiogenesis through targeting multiple tumor angiogenesis-inducing genes, TGFBR2, HIF1α, and VEGFA in vivo and in vitro." }
+    { pmid := 42204565, year := 2026, kind := .review, polarity := .supports, note := "Exploiting this pathway, the co-expression of SMAD7 in CAR-T cells has been shown to effectively suppress TGF-β signal transduction, abrogating its suppressive effects. This results in enhanced antitumor efficacy and persistence, along with mitigated toxicity [67, 109, 110]." }
   ]
+
+-- gene_TGFBR2_angiogenicRemodeling: no sound quote, no statement.
 
 def drug_bevacizumab_angiogenicRemodeling : Statement where
   id := "drug_bevacizumab_angiogenicRemodeling"
