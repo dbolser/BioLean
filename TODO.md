@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.17g-a-next-2-ms-steps** MS step links signed and searched (Opus 5.5, branch t3/ms-g3-lowest-share-lift, 2026-12-18).
+
 ## Ready
 
 - **C16-e Measure the 15 unmeasured Attack/Attack2 modules, then split the next peak** (code, small; from C16-d).
