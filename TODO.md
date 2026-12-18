@@ -305,14 +305,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.15ad), best first on microcephaly, cerebral atrophy, supranuclear gaze palsy, hypertonia and hypersplenism; the
   four HPO grouping terms (abnormality of the eye, skeletal system, movement; abnormal bone structure) are near
   unreachable under D5 and can be skipped. `docs/g3-joins.md`, "G3.15p: Gaucher disease".
-- **G3.15q-next Fabry disease: the 14 placed symptoms a search did not join** (small; from G3.15q). Lowest share 28.4
-  percent (symptoms 19 of 67). The 24-paper search on all 25 short links found no quote at all on 12 links (renal
-  tubule, hematuria, subcutaneous nodule, aortic valve, most mitral and septal links, arthralgia, mucosal
-  telangiectasiae): papers list these signs without a cause, so more papers will not help. **Next step:** choose
-  between (a) leaving them, (b) a step a sentence does name (valve thickening from valvular Gb3 storage, a
-  "valvular storage" step, since the aortic and mitral links now start at the myocardium) and a rerun on those links
-  only, or (c) the 28 unplaced symptoms (G3.15c, Blocked on Dan: a hand step or the
-  root step). Ceiling with every placed symptom joined: 32 of 67 (47.8 percent). `docs/g3-joins.md`, "G3.15q".
+- **G3.15q-next-b Fabry disease: a valvular storage step** (small; from G3.15q-next). Lowest share 29.9 percent
+  (symptoms 20 of 67; G3.15q-next joined none: hematuria's one sound quote names lipid in general and was turned
+  down). Imported seeds (HPO, Orphanet) and a full-text hand search found no sentence that names cardiomyocyte
+  storage as the cause of mitral regurgitation, an aortic valve abnormality or septal hypertrophy; the sentences that
+  exist name storage in the valve itself (11758683, 34713487, 14989466, 824066). **Next step:** decide whether a
+  "valvular glycosphingolipid storage" step (from tissue storage, to mitral regurgitation and aortic valve) is worth
+  adding; most such quotes say "valve disease" or "valvular regurgitation", broader than the checklist terms, so
+  expect 0 to 1 joins. The skin, joint and tubule links found nothing and can be left. Cheaper first: the 5 skeleton
+  symptoms still unjoined (cataract, corneal opacity, cornea verticillata, acroparesthesia, elevated circulating Gb3)
+  sit on DisMech links; 5 DisMech links now carry unread import seeds. `docs/g3-joins.md`, "G3.15q-next".
 - **Parkinson's `Chains.lean` is stale on main** (found in G3.16f, PR 220). Re-rendering from main's own
   inputs adds 8 cortical-atrophy chains the committed file lacks (RIT2/STK39/GPNMB/MAPK/ER-stress/autophagy ->
   cerebral cortical atrophy); a statement/link update landed without re-running `render_step_chains.py`. It still
