@@ -83,7 +83,6 @@ def join_instability_frequentFalls :=
   viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_instability)) (lit instability_frequentFalls)
 -- instability_lossOfAmbulation: no statement, no join.
 def join_levodopa_myoclonus : Derivation (.effect levodopa .pos (.phenotype myoclonus)) := lit levodopa_myoclonus
-def join_circuit_diplopia :=
-  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_diplopia)
+-- circuit_diplopia: no statement, no join.
 
 end BioLean.Stress.Parkinsons

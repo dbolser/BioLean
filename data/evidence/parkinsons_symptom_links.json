@@ -1497,7 +1497,7 @@
    "agent": "Basal Ganglia Circuit Dysfunction",
    "effect": "raises",
    "target": "Diplopia",
-   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (including its control of eye movements, vergence and convergence) causes diplopia (double vision) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, dopamine deficiency or loss of dopaminergic neurons, or a basal ganglia pathway, nucleus or output) and diplopia or double vision, and say that the first causes, drives, underlies or correlates with the second (it may go through convergence insufficiency if the quote names both ends). Diplopia from another cause, or diplopia as a side effect of a drug, is not the link. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (including its control of eye movements, vergence and convergence) causes diplopia (double vision) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and diplopia or double vision; dopamine loss placed in the midbrain oculomotor or vergence nuclei is not the basal ganglia, and say that the first causes, drives, underlies or correlates with the second (it may go through convergence insufficiency if the quote names both ends). Diplopia from another cause, or diplopia as a side effect of a drug, is not the link. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
    "lean": {
     "name": "circuit_diplopia",
     "text": "basal ganglia circuit dysfunction raises diplopia",
