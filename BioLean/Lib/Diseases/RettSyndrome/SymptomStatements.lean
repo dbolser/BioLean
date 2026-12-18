@@ -53,7 +53,14 @@ def st_lossOfMeCP2EpigeneticRegulation_growthDelay : Statement where
 
 -- st_variantDependentClinicalSeverity_gaitAtaxia: no sound quote, no statement.
 
--- st_dopaminergicDeficit_bradykinesia: no sound quote, no statement.
+def st_dopaminergicDeficit_bradykinesia : Statement where
+  id := "st_dopaminergicDeficit_bradykinesia"
+  text := "dopaminergic deficit raises bradykinesia"
+  claim := .effect p_dopaminergicDeficit .pos (.phenotype p_bradykinesia)
+  evidence := [
+    { pmid := 37847966, year := 2023, kind := .observational, polarity := .supports, note := "It has been well-established that nigrostriatal degeneration is the key factor contributing to bradykinesia in PD, and dopaminergic medications have shown significant efficacy in improving this symptom (Bologna et al., 2020)." },
+    { pmid := 40966690, year := 2026, kind := .review, polarity := .supports, note := "Reduced dopaminergic transmission in the dorsal striatum leads to some of the cardinal motor signs of Parkinson’s disease, specifically bradykinesia (slowness, with progressive decrement in amplitude and speed of self-initiated movement) and rigidity,25 although its role in tremor is probably more complex.26" }
+  ]
 
 def st_brainstemRespiratoryCircuitDysregulation_apnea : Statement where
   id := "st_brainstemRespiratoryCircuitDysregulation_apnea"

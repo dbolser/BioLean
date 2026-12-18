@@ -6854,6 +6854,54 @@ on Rett's checklist, so the node carries no other symptom.
 
 Rerun (cached): as G3.15ah.
 
+## G3.15ah-e: Rett syndrome, bradykinesia off the dopaminergic deficit (and G3.15ah-b)
+
+**Rett syndrome's lowest share 45.7 to 47.8 percent (symptoms 21 to 22 of 46), still its lowest.** Bradykinesia joins
+through the dopaminergic deficit G3.15ah-d added. Gene 1 of 1, treatment 1 of 1 and steps 10 of 10 as before. 40
+chains (39 before). The model holds 29 of the 46, as before.
+
+**Route.** Seed known papers, then a seeds-only run (G3.12r-c, G3.21a-d-i-h). A Europe PMC title search,
+`TITLE:(dopamine OR dopaminergic) AND TITLE:(bradykinesia OR akinesia OR hypokinesia)`, cited-count order, then the
+PMC full text of the open hits grepped for sentences naming dopamine, bradykinesia and a causal verb. Three papers were
+added to `HAND_SEEDS` and read with `--max-papers 0 --keep-earlier`, Opus searcher, extractor and checker:
+
+| link | quotes | Opus sound | papers kept |
+|---|---|---|---|
+| dopaminergic deficit -> bradykinesia | 6 | 3 | 2: 40966690, 37847966 |
+
+- **40966690** (2026 review, psychomotor retardation): "Reduced dopaminergic transmission in the dorsal striatum leads
+  to some of the cardinal motor signs of Parkinson's disease, specifically bradykinesia ..." and "a dopaminergic deficit
+  in the sensorimotor striatum is specific to bradykinesia". Both sound.
+- **37847966** (essential tremor, DaT imaging): "nigrostriatal degeneration is the key factor contributing to
+  bradykinesia in PD". Sound; its conclusion ("correlates with subtle dopaminergic dysfunction") was not.
+- **27196975** (loss of D2 receptor signalling drives bradykinesia) gave no quote; 38250256 and 25914621 stay turned
+  down as in G3.15ah-d.
+- **Cautions.** Both supports are Parkinson's or general sentences, admitted by the meaning's "in general"; no Rett
+  paper says the deficit causes bradykinesia. The chain to MECP2 runs through the weak gene-expression link (one review,
+  34366796). No person has checked the marks. `paper_versions.py --check`: clean. Cost $0.45.
+
+**G3.15ah-b (the 6 other placed, unjoined symptoms): nothing joins.** A PMC full-text sentence search (Europe PMC
+query restricted to `(Rett OR MECP2)` and open access, sentences naming the symptom, the step and a causal verb) for
+progressive microcephaly (neuronal size), motor deterioration and profound intellectual disability (synapses, gene
+expression), gait ataxia and gait apraxia (excitation/inhibition, calcium, variant), and motor stereotypy (calcium,
+electrophysiology). The only Rett sentence it found, 41179085 for motor deterioration, is already a seed and was turned
+down. For stereotypy, 42457413 (reducing astrocyte calcium signalling causes repetitive behaviour, mouse) was seeded
+and read: no quote; 21068835 (Chao 2010) and 41210134 stay turned down (GABAergic dysfunction, not calcium or
+electrophysiology, and not named as the cause). Cost $0.31. These signs are listed in Rett papers, not explained; the
+causal literature for each is about other diseases (progressive microcephaly: ST3GAL5, PLAA, AARS) or names a broader
+sign (microcephaly, not progressive microcephaly; repetitive behaviour by GABAergic loss).
+
+Rerun (cached), `S=rett_syndrome`, then G3.15ah's `review` and `skeleton_chains.py`:
+
+    uv run python scripts/diseases/symptom_placement.py links $S
+    D=data/evidence/$S; L=data/evidence/${S}_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links $L \
+        --ids dopaminergicDeficit__bradykinesia,alteredNeuronalCalciumSignalingAndElectrophysiology__motorStereotypy \
+        --out $D/symptoms --lean BioLean/Lib/Diseases/RettSyndrome/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv --max-papers 0 --workers 3 \
+        --full-text pmc --keep-earlier
+    # the new rows of $D/symptoms/marks.tsv (Opus-checked) are appended to $D/symptoms-opus/marks.tsv
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
