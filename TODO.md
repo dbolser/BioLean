@@ -106,11 +106,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   genes (abstracts and PMC full text exhausted; a new gene list or hand seeds would be needed) and the untouched step
   and symptom links.
 
-- **G3.24-c Make PMC efetch the default full-text source?** (tiny; from G3.24-b, PR 302). Europe PMC's full text failed
-  three times on 2026-12-18 (hang, 503, and again HTTP 503 in 0.06 s during G3.21a-d-i-b while PMC efetch answered in
-  0.42 s). Ready to flip the default
-  `text_from` to `pmc` (one line in `EuropePMC.__init__`; cache shape is the same). If PR 301 merged after 302, also
-  drop its T1D next step (c), which PR 302 did.
 - **C19-a Retire "In progress" edits as a conflict source too** (tiny; from C19, PR 276). Claims and releases still edit
   the same few lines of `TODO.md`; if they keep colliding, move them to `claims.d/<task>.md` the same way. Watch first.
 - **C19-b Point old "see CHANGELOG <date>" references at fragments** (tiny, optional; from C19). Docs and Lean comments
