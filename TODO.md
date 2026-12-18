@@ -56,7 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   rows now record the statement their checker judged (`statement` column), and `--recheck` skips a moved link's
   verdicts. A link moved by hand with no search (CLNK, G3.4e) keeps first-vote rows judged on its old step. `review`
   could name such rows too. `docs/g3-joins.md`, "G3.21a-d-i-e".
-
 - **G3.21a-d-i-f Alzheimer's: PLCG2 is joined but contested** (small; from G3.21a-d-i-d). 3 supporting papers
   (32514138, 32917267, 41066163) and 2 refuting (41066163: the knockout's cytokine response was like wild type;
   review 41507916: loss-of-function M28L raises TNF-α). 32917267's quote cites 32514138, so independent support is
