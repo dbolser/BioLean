@@ -50,9 +50,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-## Ready
-
-- **G3.13n-a Parkinson's: frequent falls one paper short; myoclonus's intrinsic route** (small; from G3.13n). Symptoms
+- **G3.13n-a Parkinson's: frequent falls one paper short; myoclonus's intrinsic route** (small; from G3.13n). **Claimed by Opus 5.5 (Claude Code, branch t3/g3-13n-parkinsons-falls-myoclonus), 2026-12-18.** Symptoms
   34 of 58 set Parkinson's lowest share. Frequent falls hangs off postural instability (1 paper, 42723749, at 44 read);
   the literature says "falls" far more than "recurrent falls", so try a second symptom-to-symptom link off freezing of
   gait (joined) before reading deeper. Search *alpha-synuclein aggregation raises myoclonus* (step 4, cortical
@@ -60,6 +58,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   quote (42383162) blamed midbrain dopamine loss and was rejected: a convergence-insufficiency intermediate would fit the
   papers better. Loss of ambulation: 0 quotes in 29, drop it.
   The other 8 unlinked symptoms have no step (G3.13i, n). `docs/g3-joins.md`, "G3.13n".
+
+## Ready
 
 - **G3.15p-gaucher-next-a Gaucher disease: place the unplaced symptoms, or stop** (small, decide first; from
   G3.15p-gaucher-next). Symptoms 12 of 147 (8.2 percent); 37 are in the model, 110 are placed nowhere. The search on
