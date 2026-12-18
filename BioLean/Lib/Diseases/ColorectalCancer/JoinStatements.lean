@@ -127,6 +127,7 @@ def gene_SMAD4_emtLinkedInvasiveDissemination : Statement where
   text := "SMAD4 lowers EMT-linked invasive dissemination"
   claim := .effect g_smad4 .neg (.phenotype s_emtLinkedInvasiveDissemination)
   evidence := [
+    { pmid := 29483830, year := 2018, kind := .review, polarity := .refutes, note := "When knocking down SMAD4 in mammary gland epithelial cell NMuMG, the TGF-β induced EMT was potently blocked with the failure of E-cadherin reduction and N-cadherin induction, as well as morphologic transformation 97." },
     { pmid := 30741461, year := 2019, kind := .inVitro, polarity := .refutes, note := "Here we found that knocked down SMAD4 could partially reverse TGF-β-induced migration, invasion, and EMT progression in the ESCC cell line EC-1." },
     { pmid := 42014683, year := 2026, kind := .inVitro, polarity := .supports, note := "Ectopic SMAD4 or 14-3-3σ promoted mesenchymal-to-epithelial transition (MET) and suppressed invasion, migration, and autophagy of CRC cells." }
   ]
@@ -136,7 +137,14 @@ def gene_SMAD7_seedAndSoilMicroenvironmentSupport : Statement where
   text := "SMAD7 lowers negative regulation of immune response"
   claim := .effect g_smad7 .neg (.process s_seedAndSoilMicroenvironmentSupport)
   evidence := [
-    { pmid := 42204565, year := 2026, kind := .review, polarity := .supports, note := "Exploiting this pathway, the co-expression of SMAD7 in CAR-T cells has been shown to effectively suppress TGF-β signal transduction, abrogating its suppressive effects. This results in enhanced antitumor efficacy and persistence, along with mitigated toxicity [67, 109, 110]." }
+    { pmid := 41956539, year := 2026, kind := .mechanistic, polarity := .supports, note := "Conditional deletion of SMAD7 in NK cells markedly impaired their antitumor cytotoxicity, leading to accelerated tumor progression in mouse models of both pancreatic and liver cancers. In contrast, SMAD7 overexpression enhanced NK cell cytotoxicity and alleviated functional exhaustion, partly by counteracting TGF-β-mediated suppression." },
+    { pmid := 42204565, year := 2026, kind := .review, polarity := .supports, note := "Exploiting this pathway, the co-expression of SMAD7 in CAR-T cells has been shown to effectively suppress TGF-β signal transduction, abrogating its suppressive effects. This results in enhanced antitumor efficacy and persistence, along with mitigated toxicity [67, 109, 110]." },
+    { pmid := 42478557, year := 2026, kind := .mechanistic, polarity := .supports, note := "Since Smad7 is an inhibitor of the TGF‐β signaling pathway, this blocks its anti‐inflammatory effects. This signaling pathway was re‐established after the inhibition of Smad7." },
+    { pmid := 42650029, year := 2026, kind := .inVitro, polarity := .refutes, note := "Consistent with these observations, we found that SMAD7 inhibition reduced lactate production by CRC cells and impaired the ability of tumor cell-conditioned medium to induce the expression of macrophage-associated immunoregulatory markers, including CD163, CD206, ARG1, and IL-10, while increasing IL-1β expression. Importantly, supplementation with lactate restored these effects, supporting a contribution of lactate to the SMAD7-induced modulation of macrophage markers." },
+    { pmid := 42920913, year := 2026, kind := .inVitro, polarity := .refutes, note := "Knockdown of Smad7 or Ski alone mimicked the effect of miR-21 overexpression, leading to increased Th17 and decreased Treg frequencies." },
+    { pmid := 43084099, year := 2026, kind := .review, polarity := .supports, note := "More importantly, Cbl-b amplifies the immunosuppressive effects of TGF-β by ubiquitinating and degrading Smad7 [97], thereby promoting the generation of induced Tregs [96]." },
+    { pmid := 43155490, year := 2026, kind := .review, polarity := .supports, note := "This hypothesis was subsequently validated by studies demonstrating that transgenic overexpression of Smad7 in both T cells and intestinal epithelial cells. It renders T cells resistant to Treg-mediated suppression and exacerbates colitis in mouse models (Fantini et al. 2009)." },
+    { pmid := 43155490, year := 2026, kind := .review, polarity := .refutes, note := "Moreover, Smad7 knockdown induces ER stress and triggers an anti-cancer immune response in CRC, thus being a negative regulator of immunogenic cell death (Maresca et al. 2025)." }
   ]
 
 def gene_TGFBR2_angiogenicRemodeling : Statement where
