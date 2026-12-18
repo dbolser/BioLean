@@ -206,6 +206,9 @@ def gene_MPO_oxidativeStress : Statement where
   text := "MPO raises oxidative stress"
   claim := .effect g_mpo .pos (.phenotype s_oxidativeStress)
   evidence := [
+    { pmid := 16014720, year := 2005, kind := .mechanistic, polarity := .supports, note := "Supporting the oxidative damaging role of MPO in this PD model are the demonstrations that MPO-specific biomarkers 3-chlorotyrosine and hypochlorous acid-modified proteins increase in the brains of MPTP-injected mice." },
+    { pmid := 19059911, year := 2009, kind := .mechanistic, polarity := .supports, note := "We suggest that aberrant huMPO expression in astrocytes leads to a specific pattern of phospholipid peroxidation and neuronal dysfunction contributing to AD." },
+    { pmid := 32508671, year := 2020, kind := .review, polarity := .supports, note := "N-acetyl lysyltyro sylcysteine amide (KYC, an MPO inhibitor) attenuated oxidative and nitrative damage in the cortex of ischemic core (Yu et al., 2016)." },
     { pmid := 42677254, year := 2026, kind := .mechanistic, polarity := .supports, note := "Excessive MPO activity has been shown to enhance ROS generation and promote neuronal injury [47,48]." }
   ]
 
