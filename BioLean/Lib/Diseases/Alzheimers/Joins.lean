@@ -23,7 +23,7 @@ def join_gene_GRN_neuronalEndosomalLysosomalAcidificationFailure : Derivation (.
 -- gene_MME_vascularDysfunction: no statement, no join.
 -- gene_NECTIN2_adaptiveImmuneTCellResponseToTauPathology: no statement, no join.
 def join_gene_PICALM_amyloidPlaqueFormation : Derivation (.effect g_picalm .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_PICALM_amyloidPlaqueFormation
--- gene_PLCG2_neuroinflammation: no statement, no join.
+def join_gene_PLCG2_neuroinflammation : Derivation (.effect g_plcg2 .pos (.phenotype s_neuroinflammation)) := lit gene_PLCG2_neuroinflammation
 def join_gene_PSEN1_amyloidPlaqueFormation : Derivation (.effect g_psen1 .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_PSEN1_amyloidPlaqueFormation
 def join_gene_PSEN2_amyloidPlaqueFormation : Derivation (.effect g_psen2 .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_PSEN2_amyloidPlaqueFormation
 -- gene_PTK2B_neurofibrillaryTangleFormation: no statement, no join.
