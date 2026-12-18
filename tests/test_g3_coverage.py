@@ -523,4 +523,13 @@ def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
     small = {d.slug: d for d in report.small_diseases}
     sym = small["achondroplasia"].checklists["symptoms"]
     assert "HP:0008947 (Floppy infant)" in sym.covered_items
-    assert (sym.covered, sym.total) == (20, 63)
+    assert (sym.covered, sym.total) == (21, 63)  # 21 since G3.15y-a's genu varum row
+
+
+def test_achondroplasia_genu_varum_maps_to_bowing_of_the_legs() -> None:
+    # G3.15y-a: the sound quote on ossification -> bowing of the legs (PMID 41140768) says "genu varum", so the
+    # checklist term HP:0002970 counts for the skeleton symptom, by G3.15x's rule (the quote names the term).
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    small = {d.slug: d for d in report.small_diseases}
+    sym = small["achondroplasia"].checklists["symptoms"]
+    assert "HP:0002970 (Genu varum)" in sym.covered_items
