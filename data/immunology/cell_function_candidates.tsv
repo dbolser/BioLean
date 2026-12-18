@@ -387,6 +387,18 @@ CL:0000912	helper T cell	GO:0035685	helper T cell diapedesis	G2.19f: GO logical 
 CL:0000771	eosinophil	GO:0002447	eosinophil mediated immunity	G2.19f: GO logical definition (process has causal agent eosinophil); route doc group 4	
 CL:0000893	thymocyte	GO:0072679	thymocyte migration	G2.19f: GO logical definition (results in movement of thymocyte); route doc group 5	
 CL:0000084	T cell	GO:0002424	T cell mediated immune response to tumor cell	G2.19f: GO logical definition (process has causal agent T cell); route doc group 4	16730260
+# G2.19f batch 3 (as batch 2: the last capable_of readings among the processes whose GO logical definition names a G2 cell; occurs in, process has causal agent): the cell and process of the GO logical definition, seeded with the GO definition's own papers; left out: CD8-positive, alpha-beta T cell extravasation (go-plus defines it on alpha-beta T cell, so a CD8 T cell quote is a narrower population)
+CL:0000236	B cell	GO:0002514	B cell tolerance induction	G2.19f: GO logical definition (occurs in B cell); route doc group 4	16460922
+CL:0000084	T cell	GO:0002403	T cell tolerance induction in mucosal-associated lymphoid tissue	G2.19f: GO logical definition (process has causal agent T cell); route doc group 9	16551263
+CL:0000236	B cell	GO:0002402	B cell tolerance induction in mucosal-associated lymphoid tissue	G2.19f: GO logical definition (process has causal agent B cell); route doc group 9	
+CL:0000084	T cell	GO:0002411	T cell tolerance induction to tumor cell	G2.19f: GO logical definition (process has causal agent T cell); route doc group 8	16730260
+CL:0000235	macrophage	GO:0010931	macrophage tolerance induction	G2.19f: GO logical definition (occurs in macrophage); route doc group 8	
+CL:0000738	leukocyte	GO:0002443	leukocyte mediated immunity	G2.19f: GO logical definition (process has causal agent leukocyte); route doc group 4	
+CL:0000766	myeloid leukocyte	GO:0002444	myeloid leukocyte mediated immunity	G2.19f: GO logical definition (process has causal agent myeloid leukocyte); route doc group 4	
+CL:0000542	lymphocyte	GO:0002449	lymphocyte mediated immunity	G2.19f: GO logical definition (process has causal agent lymphocyte); route doc group 4	
+CL:0000097	mast cell	GO:0002552	serotonin secretion by mast cell	G2.19f: GO logical definition (process has causal agent mast cell); route doc group 5	
+CL:0000097	mast cell	GO:0033024	mast cell apoptotic process	G2.19f: GO logical definition (occurs in mast cell); route doc group 8	11292031|12360215|16605130
+CL:0000785	mature B cell	GO:0002901	mature B cell apoptotic process	G2.19f: GO logical definition (occurs in mature B cell); route doc group 8	
 # G2.18g sample (group F: mouse sorting gates whose CL definitions cite only ImmGen's site; 10 cells of 69, rule 5): pinned from review knowledge of each subset; no row is a function of the cell's CL parent or child (D9), and no two kin cells share a row
 CL:0002444	Ly49H-positive natural killer cell, mouse	GO:0051607	defense response to virus	G2.18g: Ly49H binds the MCMV protein m157, and Ly49H-positive NK cells control MCMV infection	
 CL:0002444	Ly49H-positive natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	G2.18g: Ly49H-positive NK cells kill m157-expressing targets	
