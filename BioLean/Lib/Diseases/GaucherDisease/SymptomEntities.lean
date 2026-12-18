@@ -5,6 +5,7 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 
 namespace BioLean.Diseases.GaucherDisease
 
+def p_gingivalBleeding : Entity .phenotype := ⟨"HP:0000225", "Gingival bleeding"⟩
 def p_microcephaly : Entity .phenotype := ⟨"HP:0000252", "Microcephaly"⟩
 def p_abnormalityOfTheEye : Entity .phenotype := ⟨"HP:0000478", "Abnormality of the eye"⟩
 def p_esotropia : Entity .phenotype := ⟨"HP:0000565", "Esotropia"⟩
@@ -13,6 +14,7 @@ def p_abnormalityOfTheSkeletalSystem : Entity .phenotype := ⟨"HP:0000924", "Ab
 def p_spasticity_2 : Entity .phenotype := ⟨"HP:0001257", "Spasticity"⟩
 def p_hypertonia : Entity .phenotype := ⟨"HP:0001276", "Hypertonia"⟩
 def p_hepatosplenomegaly : Entity .phenotype := ⟨"HP:0001433", "Hepatosplenomegaly"⟩
+def p_decreasedTotalLeukocyteCount : Entity .phenotype := ⟨"HP:0001882", "Decreased total leukocyte count"⟩
 def p_hypersplenism : Entity .phenotype := ⟨"HP:0001971", "Hypersplenism"⟩
 def p_cerebralAtrophy : Entity .phenotype := ⟨"HP:0002059", "Cerebral atrophy"⟩
 def p_bilateralTonicClonicSeizure : Entity .phenotype := ⟨"HP:0002069", "Bilateral tonic-clonic seizure"⟩
@@ -22,5 +24,6 @@ def p_abnormalBoneStructure : Entity .phenotype := ⟨"HP:0003330", "Abnormal bo
 def p_decreasedBodyWeight : Entity .phenotype := ⟨"HP:0004325", "Decreased body weight"⟩
 def p_increasedCirculatingImmunoglobulinConcentration : Entity .phenotype := ⟨"HP:0010702", "Increased circulating immunoglobulin concentration"⟩
 def p_abnormalityOfMovement : Entity .phenotype := ⟨"HP:0100022", "Abnormality of movement"⟩
+def p_elevatedCirculatingAngiotensinConvertingEnzymeConcentration : Entity .phenotype := ⟨"HP:6000213", "Elevated circulating angiotensin-converting enzyme concentration"⟩
 
 end BioLean.Diseases.GaucherDisease
