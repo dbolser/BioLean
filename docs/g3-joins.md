@@ -8071,11 +8071,12 @@ treatment 1 of 1 and steps 10 of 11 as before. No Lean file changed; no model ca
   impaired endochondral ossification to bowing of the legs (HP:0002979) names it: "Abnormal endochondral ossification
   leads to shortened proximal long bones and characteristic genu varum" (PMID 41140768, an achondroplasia case report,
   sorted as this disease in `other_disease_quotes.tsv`). G3.15x's rule (the sound quote names the checklist term in
-  its own words; sideways allowed) gives the row in `data/diseases/mappings/achondroplasia.tsv`. The G3.15x scan
-  looked only at HPO ancestors, descendants and siblings, so it did not see this pair.
+  its own words) gives the row in `data/diseases/mappings/achondroplasia.tsv`. Genu varum is an HPO child of bowing
+  of the legs (`data/ontology/isa.json`), and the quote names the child itself. The G3.15x scan missed the pair
+  because it looked only at skeleton symptoms whose own term is not on the checklist, and bowing of the legs is.
 - **Limited elbow extension: no new link.** The board's route (into elbow flexion contracture, then on to limited
   elbow extension) needs a sound link into elbow contracture first; ossification to elbow contracture read 25 papers
-  with 0 quotes (G3.15n). With ossification to limited elbow extension (28 papers, 0) and dislocated radial head to
+  with 0 quotes (G3.15b). With ossification to limited elbow extension (28 papers, 0, G3.15n) and dislocated radial head to
   limited elbow extension (30 papers, 0 sound, G3.15y), three searches have read 83 papers. A direct Europe PMC probe
   (`achondroplasia "elbow contracture"`, 4 hits) found only contractures after humeral lengthening (PMID 23506166),
   a surgical complication, not the disease's sign. Not searched again.
@@ -8083,14 +8084,15 @@ treatment 1 of 1 and steps 10 of 11 as before. No Lean file changed; no model ca
   meet hypermobility criteria, knees 67 percent) gives prevalence and no cause. No sound quote ties ligamentous
   laxity to FGFR3 or to any step, so a step would have nothing to stand on. Generalized joint hypermobility
   (HP:0002761) is on the checklist too and would join with them if a cause sentence turns up.
-- **Not tried, for later (the 34 checklist terms the model does not hold).** Acanthosis nigricans, obesity and wide
+- **Not tried, for later (the 33 checklist terms the model does not hold).** Acanthosis nigricans, obesity and wide
   anterior fontanel are skeleton symptoms with no link, but HPO marks them occasional, so they are not among the 63.
   Upper airway obstruction (HP:0002781): a quote already read says craniofacial anatomy, midface hypoplasia first,
   "predispose[s] to middle ear dysfunction and upper airway obstruction" (42651392), but it sits on the middle-ear
   link; the term needs a new entity and a hand link from step 9 (28224446, which says the airways are smaller, is a
   second seed). Short long bone
-  (HP:0003026): 42306228 and 41140768 say impaired ossification gives "shortened long bones", on other links; adding
-  them as seeds to ossification to reduced longitudinal growth (step 6) and mapping the term to the step would test it.
+  (HP:0003026): 42306228 says impaired ossification gives "shortened long bones", on other links (41140768 says
+  "shortened proximal long bones", which is rhizomelia); step 6 covers all endochondral bones, so mapping the term to
+  it would overreach. It needs a new entity and a hand link from step 5, seeded with 42306228.
   Hearing impairment and kyphosis wait on the G3.15x question (option b); recurrent otitis media is G3.15ab.
 
 ## G3.17c: asthma, the last two GO-placed genes (TNFRSF11A, RUNX1)

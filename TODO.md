@@ -208,9 +208,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.15y-b Achondroplasia: two checklist terms named in quotes already read** (small; from G3.15y-a). Lowest share
   33.3 percent (symptoms 21 of 63). Upper airway obstruction (HP:0002781): 42651392 says craniofacial anatomy
   "predispose[s] to ... upper airway obstruction"; needs a new entity and a hand link from step 9 (craniofacial and
-  upper-airway restriction), seeds 42651392 and 28224446. Short long bone (HP:0003026): 42306228 and 41140768 say
-  impaired ossification gives "shortened long bones"; add them as seeds to ossification to reduced longitudinal
-  growth, rerun `--max-papers 0`, and map the term to step 6 if a sound quote names it (PKU's step row, G3.15ad-c).
+  upper-airway restriction), seeds 42651392 and 28224446. Short long bone (HP:0003026): 42306228 says impaired
+  ossification gives "shortened long bones"; the same, a new entity and a hand link from step 5 (impaired endochondral
+  ossification), seed 42306228 (not a step-6 mapping: step 6 covers every endochondral bone).
   **Left short, searched out:** limited elbow extension (83 papers over 3 links, none sound; nothing into elbow
   contracture), knee and hip hypermobility (no cause sentence; no laxity step), and the 6 G3.15n found nothing for.
   `docs/g3-joins.md`, "G3.15y-a".
