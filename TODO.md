@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15p Gaucher disease** (Opus 5.5, branch `t3/g3-15p-gaucher-symptoms`, 2026-12-18): the 21 import placements, G3.15c route.
+
 ## Ready
 
 - **G3.17g-a-next-2 MS and T1D: the checklists holding the 0.0 percent floor, and a full-text rerun** (small; from
