@@ -90,6 +90,14 @@ def join_convergence_diplopia :=
   viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_impairedConvergence)) (lit convergence_diplopia)
 def join_bradykinesia_hypomimicFace :=
   viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_bradykinesia)) (lit bradykinesia_hypomimicFace)
+def join_bradykinesia_maskLikeFacies :=
+  viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_bradykinesia)) (lit bradykinesia_maskLikeFacies)
+-- bradykinesia_shufflingGait: no statement, no join.
+def join_hypokinesia_shufflingGait :=
+  viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_hypokinesia)) (lit hypokinesia_shufflingGait)
+def join_rigidity_cogwheelRigidity :=
+  viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_rigidity)) (lit rigidity_cogwheelRigidity)
+-- instability_gaitImbalance: no statement, no join.
 def join_freezing_frequentFalls :=
   viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_freezingOfGait)) (lit freezing_frequentFalls)
 def join_aggregation_myoclonus : Derivation (.effect inclusionAssembly .pos (.phenotype myoclonus)) := lit aggregation_myoclonus
