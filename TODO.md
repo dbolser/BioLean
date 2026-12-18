@@ -50,14 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-<<<<<<< HEAD
-- G1.9i-a products and quotients in Formula (Opus, coordinator 2026-12-18 02:5x UTC)
-
-||||||| eb5f5e4f
-- G1.9i-a products and quotients in Formula (Opus, coordinator 2026-12-18 02:5x UTC)
-
-=======
->>>>>>> origin/main
 ## Ready
 
 - **C19-a Retire "In progress" edits as a conflict source too** (tiny; from C19, PR 276). Claims and releases still edit
