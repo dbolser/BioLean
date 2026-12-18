@@ -21,10 +21,13 @@ entities (`BioLean/Lib/Diseases/<Module>/SymptomEntities.lean`). Seed papers nee
 up to 6 of the papers the disease's earlier searches quoted whose title, abstract or open full text names the symptom
 (its HPO label or an exact synonym), those quoted for the placing step's own links first. `link_evidence.py` reads
 seeds before it searches and stops when they give the bar's sound papers; with `--max-papers 0` it reads the seeds
-and never searches. A rerun keeps each link's `meaning`, as `skeleton_links.py` does.
+and never searches. A rerun keeps each link's `meaning`, as `skeleton_links.py` does. `links --ids a,b` rewrites only
+those links and keeps every other link as the file has it; a rewritten link keeps its seeds and gains only its new
+`HAND_SEEDS`, so adding a hand seed moves nothing else (G3.28).
 
     uv run python scripts/diseases/symptom_placement.py measure
     uv run python scripts/diseases/symptom_placement.py links gaucher_disease
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids boneInfarction__fever
 
 hp-base.obo (the checklist's pinned HPO release) and the DisMech files are read from the disease cache and fetched
 on first use; uberon-basic.obo from the immunology cache (`import_go.UBERON_URL`).
@@ -769,6 +772,26 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
     return data, lean
 
 
+def only(old: list[dict], new: list[dict], ids: list[str], hand: dict[str, list[str]]) -> list[dict]:
+    """`old` with the links named in `ids` taken from `new` (a named link `old` lacks goes at the end, in `new`'s
+    order): what `links --ids` writes. A named link `old` has keeps its seeds and cached papers and gains only its new
+    `hand` seeds (`HAND_SEEDS[slug]`), so a drift in the cached "earlier quoted papers" neither drops a seed already
+    read nor adds one nobody chose."""
+    fresh = {x["id"]: x for x in new}
+    if missing := [i for i in ids if i not in fresh]:
+        raise SystemExit(f"no placement gives link(s) {', '.join(missing)}")
+    known = {x["id"]: x for x in old}
+
+    def kept(link: dict) -> dict:
+        if (was := known.get(link["id"])) is None:
+            return link
+        seeds = list(dict.fromkeys(was["seed_pmids"] + hand.get(link["id"], [])))
+        return dict(link, imported_pmids=was["imported_pmids"], seed_pmids=seeds)
+
+    return [kept(fresh[x["id"]]) if x["id"] in ids else x for x in old] + [
+        x for x in new if x["id"] in ids and x["id"] not in known]
+
+
 def cmd_links(a: argparse.Namespace) -> None:
     hp, uberon = ontologies(a.cache_dir)
     sk = sl.load(a.slug, a.cache_dir)
@@ -777,6 +800,8 @@ def cmd_links(a: argparse.Namespace) -> None:
     pmids, for_step = quoted_papers(a.slug)
     texts = paper_texts(pmids, le.EuropePMC(le.Cache(Path(a.cache))))
     data, lean = placed_links(sk, a.slug, placements(sk, a.slug, hp, uberon), hp, texts, for_step, old)
+    if a.ids:
+        data["links"] = only(list(old.values()), data["links"], a.ids.split(","), HAND_SEEDS.get(a.slug, {}))
     out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     lean_path = LEAN_DIR / module_name(a.slug) / "SymptomEntities.lean"
     lean_path.parent.mkdir(parents=True, exist_ok=True)
@@ -797,6 +822,7 @@ def main() -> None:
     k = sub.add_parser("links", help="write one disease's placements as a links file and entities")
     k.add_argument("slug")
     k.add_argument("--cache", default=str(le.DEFAULT_CACHE), help="the evidence search's cache (Europe PMC answers)")
+    k.add_argument("--ids", default="", help="comma-separated link ids: rewrite only these, keep the rest as they are")
     k.set_defaults(fn=cmd_links)
     a = parser.parse_args()
     a.fn(a)
