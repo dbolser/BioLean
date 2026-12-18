@@ -2074,6 +2074,70 @@ quotes (514), 96 human (92).
     uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
     uv run python scripts/coverage/g3.py --disease parkinsons
 
+## G3.13n-e: Parkinson's, cogwheel rigidity off tremor
+
+**Symptoms 38 to 39 of 58 (65.5 to 67.2 percent); treatments stay 22 of 27 (81.5 percent).** Symptoms still set
+Parkinson's lowest share. Genes 27 of 39 and steps 35 of 38 are unchanged.
+
+- **Cogwheel rigidity off tremor, not resting tremor.** The task asked for resting tremor (G3.13n-d's lead,
+  33923397). A first run on *resting tremor raises cogwheel rigidity* found that paper only. But its quote says
+  "superimposed tremor", and the paragraph before it puts cogwheeling at 6 to 9 Hz, above the 4 to 5 Hz rest tremor;
+  Findley 1981 (7276968) places it with postural and action tremor. By D5 the quote must name the agent, so the link
+  became *tremor raises cogwheel rigidity* (HP:0001337, any kind), chained `viaPhenotype` onto circuit -> tremor
+  (`circuit_anyTremor`), seeds 33923397 and 7276968. The resting-tremor rows were dropped. Opus searcher, extractor
+  and checker, batch 4, `--full-text pmc`, 48 papers.
+- **Shuffling gait off hypokinesia** rerun at 48 papers with `--keep-earlier`, seed 36590154.
+- **Istradefylline** (no sound quote since G3.8, Haiku) rerun with Opus at 48 papers, `--keep-earlier`, as
+  trihexyphenidyl and benztropine in G3.13n-d.
+
+| link | papers read | quotes | sound papers |
+|---|---|---|---|
+| tremor raises cogwheel rigidity | 49 | 6 | **4** (7276968, 27366343, 33923397, 41038844) |
+| hypokinesia raises shuffling gait | 48 | 6 | 1 (36590154) |
+| istradefylline lowers basal ganglia circuit dysfunction | 39 | 7 | 1 (42445254; 2 more rejected in review) |
+
+**The D5 read** (every quote read by hand against its meaning).
+- **Cogwheel rigidity: joined.** 33923397: superimposed tremor "gives rise to 'cog wheel' rigidity in PD". 27366343:
+  "Cogwheel phenomenon is the result of coexisting rigidity and tremor". 41038844 (STN-DBS cohort): "the cogwheel
+  phenomenon in rigidity may reflect subclinical tremor" (a cited hypothesis, hedged). 7276968: postural tremor and
+  "the low frequency type of active or passive cogwheeling ... possibly involve a common spinal mechanism" (hedged, a
+  shared mechanism, which the meaning accepts). Two the checker passed are **rejected** (`symptoms/rejected.tsv`):
+  23439931 and 35274833 are about essential tremor, not Parkinson's; 23439931 even contrasts its cogwheeling with
+  "the rigidity seen in PD patients".
+- **Istradefylline: 1 paper, short.** The checker passed 3; review (CodeRabbit, PR 326) turned down 2, which I agree
+  with, so they are in `joins/rejected.tsv`. 42974025 says A2A antagonists "modulate" the striatopallidal pathway: no
+  direction, so it cannot support "lowers". 42368109 says A2AR activation raises indirect-pathway activity, but what it
+  says the antagonist does is enhance D2R signalling; the drug's effect on the circuit is inferred across sentences.
+  The one that stands is 42445254: "Adenosine A2A receptor antagonism theoretically suppresses indirect pathway
+  activity in the basal ganglia", istradefylline "the sole A2A antagonist approved" (hedged, a
+  class claim naming the drug). The checker also turned down 42921407 (A2A receptors "modulate the indirect pathway"),
+  for the same reason as 42974025. A second paper must say the drug lowers indirect-pathway or basal ganglia output.
+- **Shuffling gait: still 1.** Five new quotes, none sound. 30828632 ("Hypokinetic gait is characterized by ...
+  shuffling") has the same shape as the one accepted (36590154) but names no disease; the checker turned it down.
+  Accepting both or neither is a consistency call (Ready, G3.13n-f); the other four are lists or name joint range,
+  not hypokinesia.
+
+Cost about $4.10 (cogwheel $1.15 plus part of the first symptom run's $1.93, istradefylline $1.02).
+
+**Read-outs (Parkinson's).** 137 links (135), 126 at the bar (125), 74 established (73), 59 unsupported (58); 546
+quotes (541), 101 human (99).
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons; D=$P/joins
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --full-text pmc --max-papers 48 --keep-earlier \
+        --link-workers 2 --ids S-shufflingGaitHypokinesia
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --full-text pmc --max-papers 48 --search-anyway \
+        --ids S-cogwheelRigidityTremor
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_join_links.json --out $D --rejected $D/rejected.tsv \
+        --recheck $D-opus --lean $M/JoinStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model opus --batch 4 --full-text pmc --max-papers 48 --keep-earlier --ids T-istradefylline
+    uv run python scripts/diseases/render_joins.py ${P}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --disease parkinsons
+
 ## G3.13n-d: Parkinson's, mask-like facies off bradykinesia; trihexyphenidyl and benztropine join
 
 **Symptoms 37 to 38 of 58 (63.8 to 65.5 percent), treatments 20 to 22 of 27 (74.1 to 81.5 percent).** Symptoms
