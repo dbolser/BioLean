@@ -50,6 +50,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.17g-a Multiple sclerosis: search the 9 gene join links** and **G3.17h-a Type 1 diabetes: search the 5 gene
+  join links** (Opus 5.5, branch t3/g3-17g-17h-ms-t1d-gene-links, 2026-12-18). Searching both link files
+  (`multiple_sclerosis_join_links.json`, `type_1_diabetes_join_links.json`) with the G3.17d route (Haiku
+  searcher/checker, Opus recheck of every sound quote), building JoinStatements/Joins, wiring both into
+  lean_models.json + lakefile, rerunning g3.py.
+
 ## Ready
 
 - **C19-a Retire "In progress" edits as a conflict source too** (tiny; from C19, PR 276). Claims and releases still edit
@@ -318,15 +324,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   TMEM163 (zinc export); SIPA1L2, IGSF9B and ENSG00000288636 (no known function). Searching them is unlikely to
   pay: genes stop near 28 of 39 (71.8 percent), so Parkinson's cannot reach 90 percent on genes under D12. See
   Blocked on Dan.
-- **G3.17g-a Multiple sclerosis: search the 9 gene join links** (bulk; from G3.17g, PR 289). The links are written
-  and signed (`data/evidence/multiple_sclerosis_join_links.json`): 8 on step 1 (Demyelination), 1 on step 3.
-  Search each for 2 sound papers (large-disease bar), as G3.17d did for Alzheimer's (Europe PMC/PubMed, Haiku
-  searcher and checker, Opus recheck of every sound quote). CD5 and GATA3 signs are contested; let the search
-  decide. Then build `MultipleSclerosis.JoinStatements` and rerun g3.py for the gene share.
-- **G3.17h-a Type 1 diabetes: search the 5 gene join links** (bulk, tiny; from G3.17h, PR 289). Links written and
-  signed (`data/evidence/type_1_diabetes_join_links.json`): 3 on step 5 (interferon-driven beta cell response),
-  2 on step 6 (autoimmune destruction). Search each for 2 sound papers (as G3.17d), build
-  `Type1Diabetes.JoinStatements`, rerun g3.py.
 - **G2.8g Reactome range ends it does not know** (decision, tiny; from G2.8f, PR 116). Reactome writes -1 for an
   unknown range end on 66 proteins (77 reactions; the only loss in 19). They keep their Reactome id and `is_a` their
   accession. Options: accept as lost, or give `ProteinForm` an open end (`Option Nat` per end; a core change, Dan's call).
