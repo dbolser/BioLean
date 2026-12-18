@@ -2116,6 +2116,14 @@ Parkinson's lowest share. Genes 27 of 39 and steps 35 of 38 are unchanged.
   shuffling") has the same shape as the one accepted (36590154) but names no disease; the checker turned it down.
   Accepting both or neither is a consistency call (Ready, G3.13n-f); the other four are lists or name joint range,
   not hypokinesia.
+- **G3.13n-f, the consistency call: both turned down (2026-12-18).** A fresh Opus recheck of the two reproduced the
+  split (36590154 sound, 30828632 not), but its reason for dropping 30828632 ("does not mention Parkinson's") is
+  equally true of 36590154, which names Parkinson's only in the next sentence, not the quoted one. The two are the
+  same proposition: a definitional review statement that shuffling is a feature of hypokinetic gait, neither about
+  Parkinson's, neither causal. For a large disease at the 2-paper bar, crossing on two such sentences is the weakest
+  possible pass, and the pipeline gives the lead only a reject override, not a promote; so both go. 36590154 added to
+  `symptoms/rejected.tsv`, `hypokinesia_shufflingGait` dropped (0 sound). Shuffling gait stays mapped-but-uncovered;
+  symptoms 39 of 58, unchanged. The link needs a substantive quote that hypokinesia produces or explains shuffling.
 
 Cost about $4.10 (cogwheel $1.15 plus part of the first symptom run's $1.93, istradefylline $1.02).
 

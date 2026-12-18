@@ -93,8 +93,7 @@ def join_bradykinesia_hypomimicFace :=
 def join_bradykinesia_maskLikeFacies :=
   viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_bradykinesia)) (lit bradykinesia_maskLikeFacies)
 -- bradykinesia_shufflingGait: no statement, no join.
-def join_hypokinesia_shufflingGait :=
-  viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_hypokinesia)) (lit hypokinesia_shufflingGait)
+-- hypokinesia_shufflingGait: no statement, no join.
 def join_rigidity_cogwheelRigidity :=
   viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_rigidity)) (lit rigidity_cogwheelRigidity)
 def join_tremor_cogwheelRigidity :=
