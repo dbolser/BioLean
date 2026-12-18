@@ -382,6 +382,32 @@ def test_kept_full_text_seed_quote_still_settles_a_link(tmp_path: pathlib.Path) 
     assert [r["found_in"] for r in le.read_tsv(tmp_path / "out" / "marks.tsv")] == ["full text"]
 
 
+def test_review_counts_the_seed_papers_again(tmp_path: pathlib.Path) -> None:
+    """C20: a recheck that turns a second seed paper sound reaches `seed_papers_with_sound_support` and
+    `settled_by_seeds` (they were the seed pass's, so Gaucher's spasticity link said 1 while marks held 2)."""
+    web = FakeWeb()
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    links = _seeded_links(tmp_path, ["111", "222"])
+    le.cmd_run(args(tmp_path, links, max_papers=0), s, c, le.EuropePMC(le.Cache(tmp_path / "cache"), web))
+    out = tmp_path / "out"
+    before = json.loads((out / "summary.json").read_text())["links"][0]
+    assert (before["seed_papers_with_sound_support"], before["settled_by_seeds"]) == (1, False)
+    first = le.read_tsv(out / "marks.tsv")
+    row = next(r for r in first if r["pmid"] == "222" and r["sound"] == "yes")  # sound, but it refutes
+    re = tmp_path / "out-opus"
+    le.write_marks(re / "marks.tsv", [row | {"mark": "supports", "right_direction": "yes", "checker_model": "opus"}])
+    ns = type("A", (), dict(links=str(links), out=str(out), lean=None, recheck=str(re), rejected=None))()
+    link = le.cmd_review(ns)["links"][0]
+    assert (link["papers_with_sound_support"], link["seed_papers_with_sound_support"]) == (2, 2)
+    assert link["settled_by_seeds"] is True and link["seed_papers_read"] == 2
+    # A rejection takes it back down.
+    rej = tmp_path / "rejected.tsv"
+    rej.write_text("link\tpmid\treason\tby\nX1\t111\tnot the link\treviewer\n")
+    ns.rejected = str(rej)
+    link = le.cmd_review(ns)["links"][0]
+    assert (link["seed_papers_with_sound_support"], link["settled_by_seeds"]) == (1, False)
+
+
 def test_seed_papers_short_of_the_bar_fall_back_to_the_search(tmp_path: pathlib.Path) -> None:
     """One sound seed paper: the search runs, skips the seed paper, and ids continue across both."""
     web = FakeWeb()

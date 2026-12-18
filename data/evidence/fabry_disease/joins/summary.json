@@ -75,8 +75,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 2,
    "seed_papers_read": 2,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   }
  ],
  "cost_searcher_usd": 0.0,

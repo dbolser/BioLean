@@ -353,6 +353,15 @@ whose cached answer came from the PubMed fallback; Europe PMC's answer replaces 
 the PubMed record stands. A PMC copy with no body (PMC may not redistribute it) is not cached. This replaces
 deleting `source: pubmed` records by hand (G3.17d-a). The new papers need new model calls, so such a rerun is not free.
 
+**Full text from PMC by choice (G3.24-b).** On 2026-12-18 Europe PMC's `fullTextXML` connected but never answered
+(search 0.4 s, PMC efetch 0.4 s). Europe PMC's full text is now asked once with a 15 s timeout (it was 3 tries of 60 s,
+about 3 minutes a run, and more with parallel workers), then PMC answers as above. To skip Europe PMC's full text from
+the start, add `--full-text pmc` to `run` or `check`, or set `BIOLEAN_FULL_TEXT=pmc` (which also reaches
+`dismech_quotes.py` and `symptom_placement.py`). Searches still go to Europe PMC. Texts are cached under the Europe
+PMC URL with `"source": "pmc"`, the shape the fallback writes, so quotes and caches carry over both ways and a text
+already cached from Europe PMC is read from the cache. Example:
+`uv run python scripts/evidence/link_evidence.py run --full-text pmc --links ... --out ...`.
+
 ## G3.14 Parkinson's pathway in SIGNOR
 
 The [SIGNOR-PD pathway API](https://signor.uniroma2.it/getPathwayData.php?pathway=SIGNOR-PD&relations=only)
@@ -8503,6 +8512,54 @@ steps and T1D symptoms, treatments and steps are the untouched checklists holdin
         --ids G-IFIH1,G-TYK2 --link-workers 2 --refetch-pubmed \
         --lean BioLean/Lib/Diseases/Type1Diabetes/JoinStatements.lean
 
+## G3.17h-a-next-2: type 1 diabetes, treatments and step chains searched (lowest share off 0)
+
+**Type 1 diabetes lowest share 0.0 -> 6.5 percent, now set by genes (2 of 31, unchanged: IFIH1, TYK2).** Only the
+5 gene links had ever been searched; the three untouched checklists held the floor at 0. Treatments 0 -> 4 of 6
+(66.7), steps 0 -> 4 of 13 (30.8), symptoms 0 -> 1 of 8 (12.5). (The MS half of the Ready item is a separate agent.)
+
+**Treatments** (`_join_links.json`, checklist "treatments"; drugs in `JoinEntities.lean` by CHEMBL.COMPOUND id).
+Step and sign from ChEMBL mechanism of action (`data/diseases/joins/type_1_diabetes_treatment_mechanisms.tsv`):
+
+| drug | ChEMBL mechanism | step | sign | papers |
+|---|---|---|---|---|
+| insulin glargine | insulin receptor agonist | #7 insulin deficiency | lowers (supplies insulin) | 3 |
+| insulin icodec | insulin receptor agonist | #7 insulin deficiency | lowers | 2 |
+| insulin detemir | insulin receptor agonist | #7 insulin deficiency | lowers | 1 (short) |
+| teplizumab | anti-CD3 (CD3 epsilon) | #6 autoimmune destruction of beta cells | lowers | 6 |
+| sotagliflozin | SGLT2/SGLT1 inhibitor | #8 hyperglycemia | lowers | 8 |
+| dasiglucagon | glucagon receptor agonist | #8 hyperglycemia | raises (rescues hypoglycaemia) | 1 (short) |
+
+**Steps.** The 25 DisMech step-to-step links signed by `skeleton_links.py` (all "raises") and searched; 7 reach the
+2-paper bar. The lit chain autoimmune destruction -> insulin deficiency -> hyperglycemia -> polyuria (13 / 3 / 3)
+covers steps #6, #7, #8 and the Polyuria symptom; ER stress -> autoimmune destruction (2) adds step #10. Also at the
+bar but not covering a checklist item: hyperglycemia -> glycosuria (3), insulin deficiency -> increased lipolysis
+(6), increased lipolysis -> diabetic ketoacidosis (3; its HP id HP:0001953 is not the checklist's HP:0001993).
+Not reached in abstracts + full text: the four environmental-trigger links, the five chronic-complication links,
+hyperglycemia -> polydipsia (2 quotes, 1 distinct paper) and -> DKA.
+
+**Rule 4.** ChEMBL (drug step and sign) and DisMech (step links, names, directions) import the *structure*; the
+2-sound-paper *quotes* still need the search, since DisMech's own PMIDs are mostly unsound (G3.11: 3 of 61). No new
+importable join source.
+
+**Network note.** Europe PMC's `fullTextXML` endpoint hangs this machine (60 s connect timeout a paper), which
+stalled the step run; NCBI's PMC efetch answers the same ids in ~0.4 s. Full text was read from NCBI through a
+scratchpad monkeypatch of `EuropePMC.full_text` (no committed-code change; cached under the Europe PMC URL as the
+unpatched fallback would). If this recurs, a committed option to prefer NCBI efetch for full text is worth adding
+(see the Ready item's next steps).
+
+    L=data/evidence/type_1_diabetes; M=BioLean/Lib/Diseases/Type1Diabetes
+    uv run python scripts/diseases/skeleton_links.py type_1_diabetes            # writes ${L}_links.json (25 links)
+    # treatment links added to ${L}_join_links.json by hand (ChEMBL step+sign); entities in JoinEntities.lean
+    # search (Haiku) + Opus recheck, both via the NCBI-fulltext wrapper (see Network note); then render:
+    uv run python scripts/evidence/link_evidence.py run  --links ${L}_join_links.json --out $L/joins  --searcher-model haiku --checker-model haiku --max-papers 24 --link-workers 4 --rejected $L/joins/rejected.tsv  --lean $M/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py run  --links ${L}_links.json      --out $L/steps  --searcher-model haiku --checker-model haiku --max-papers 24 --link-workers 4 --rejected $L/steps/rejected.tsv  --lean $M/StepStatements.lean
+    # Opus recheck (haiku-sound.tsv = the Haiku-sound rows of each marks.tsv), review into the same dir, then:
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains
+    uv run python scripts/coverage/g3.py --disease type_1_diabetes
 ## G3.17g-a-next-2 (MS half): multiple sclerosis treatments, 0 to 13 of 27
 
 **MS treatments 0 of 27 to 13 of 27 (48.1 percent); MS's overall lowest share stays 0.0 percent** (symptoms 0 of 22
