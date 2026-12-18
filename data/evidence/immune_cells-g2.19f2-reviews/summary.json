@@ -1,0 +1,60 @@
+{
+ "mode": "run",
+ "prompt_version": "g3.5-v2",
+ "searcher_model": "haiku",
+ "checker_model": "haiku",
+ "links": [
+  {
+   "link": "CL_0000084-function",
+   "statement": "T cell function T cell tolerance induction; T cell antigen processing and presentation",
+   "papers_read": 48,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "meets_bar": true,
+   "cost_searcher_usd": 0.051628,
+   "cost_checker_usd": 0.011446,
+   "cost_per_sound_quote_usd": 0.063074
+  },
+  {
+   "link": "CL_0000912-function2",
+   "statement": "helper T cell function helper T cell diapedesis",
+   "papers_read": 48,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "meets_bar": true,
+   "cost_searcher_usd": 0.054903,
+   "cost_checker_usd": 0.007608,
+   "cost_per_sound_quote_usd": 0.062511
+  },
+  {
+   "link": "CL_0000767-function2",
+   "statement": "basophil function serotonin secretion by basophil",
+   "papers_read": 48,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "meets_bar": false,
+   "cost_searcher_usd": 0.035802,
+   "cost_checker_usd": 0.001482,
+   "cost_per_sound_quote_usd": null
+  }
+ ],
+ "cost_searcher_usd": 0.142333,
+ "cost_checker_usd": 0.020536,
+ "links_waiting": 0,
+ "sound_quotes": 2,
+ "cost_total_usd": 0.162869,
+ "cost_per_sound_quote_usd": 0.081434,
+ "checker_cost_per_sound_quote_usd": 0.010268
+}

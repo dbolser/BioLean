@@ -185,8 +185,8 @@ processes	GO:0002437	inflammatory response to antigenic stimulus	3	3
 processes	GO:0002438	acute inflammatory response to antigenic stimulus	1	1	
 processes	GO:0002439	chronic inflammatory response to antigenic stimulus	1	1	
 processes	GO:0002440	production of molecular mediator of immune response	0	0	
-processes	GO:0002443	leukocyte mediated immunity	0	0	
-processes	GO:0002444	myeloid leukocyte mediated immunity	0	0	
+processes	GO:0002443	leukocyte mediated immunity	0	0	cells:quote
+processes	GO:0002444	myeloid leukocyte mediated immunity	0	0	cells:quote
 processes	GO:0002445	type II hypersensitivity	0	0	
 processes	GO:0002446	neutrophil mediated immunity	7	5	cells:logdef
 processes	GO:0002447	eosinophil mediated immunity	0	0	cells:quote
@@ -258,7 +258,7 @@ processes	GO:0002513	tolerance induction to self antigen	1	1
 processes	GO:0002514	B cell tolerance induction	0	0	
 processes	GO:0002515	B cell anergy	0	0	cells:cl
 processes	GO:0002516	B cell deletion	0	0	cells:quote
-processes	GO:0002517	T cell tolerance induction	0	0	
+processes	GO:0002517	T cell tolerance induction	0	0	cells:quote
 processes	GO:0002518	lymphocyte chemotaxis across high endothelial venule	0	0	
 processes	GO:0002519	natural killer cell tolerance induction	3	2	cells:logdef gocam:gocam
 processes	GO:0002520	immune system development	1	1	
@@ -268,7 +268,7 @@ processes	GO:0002524	hypersensitivity	0	0
 processes	GO:0002536	respiratory burst involved in inflammatory response	0	0	cells:cl
 processes	GO:0002548	monocyte chemotaxis	25	20	cells:cl cells:logdef gocam:gocam
 processes	GO:0002551	mast cell chemotaxis	3	3	cells:logdef
-processes	GO:0002552	serotonin secretion by mast cell	0	0	
+processes	GO:0002552	serotonin secretion by mast cell	0	0	cells:quote
 processes	GO:0002553	histamine secretion by mast cell	1	1	cells:logdef
 processes	GO:0002556	serotonin secretion by basophil	0	0	
 processes	GO:0002557	histamine secretion by basophil	0	0	cells:quote
@@ -316,7 +316,7 @@ processes	GO:0002783	antifungal peptide biosynthetic process	0	0
 processes	GO:0002812	biosynthetic process of antibacterial peptides active against Gram-negative bacteria	1	1	
 processes	GO:0002815	biosynthetic process of antibacterial peptides active against Gram-positive bacteria	0	0	
 processes	GO:0002870	T cell anergy	0	0	
-processes	GO:0002901	mature B cell apoptotic process	0	0	
+processes	GO:0002901	mature B cell apoptotic process	0	0	cells:quote
 processes	GO:0006924	activation-induced cell death of T cells	2	2	
 processes	GO:0006955	immune response	282	325	cells:cl
 processes	GO:0006956	complement activation	23	30	gocam:gocam reactome:pathway
@@ -361,7 +361,7 @@ processes	GO:0031295	T cell costimulation	14	11	cells:logdef gocam:gocam reactom
 processes	GO:0031296	B cell costimulation	1	1	cells:logdef
 processes	GO:0032762	mast cell cytokine production	0	0	cells:quote
 processes	GO:0033023	mast cell homeostasis	0	0	
-processes	GO:0033024	mast cell apoptotic process	0	0	
+processes	GO:0033024	mast cell apoptotic process	0	0	cells:quote
 processes	GO:0033077	T cell differentiation in thymus	1	1	
 processes	GO:0033078	extrathymic T cell differentiation	0	0	
 processes	GO:0033079	immature T cell proliferation	2	1	cells:logdef
@@ -411,7 +411,7 @@ processes	GO:0035681	toll-like receptor 15 signaling pathway	0	0
 processes	GO:0035682	toll-like receptor 21 signaling pathway	0	0	
 processes	GO:0035683	memory T cell extravasation	2	1	cells:logdef
 processes	GO:0035684	helper T cell extravasation	0	0	cells:quote
-processes	GO:0035685	helper T cell diapedesis	0	0	
+processes	GO:0035685	helper T cell diapedesis	0	0	cells:quote
 processes	GO:0035687	T-helper 1 cell extravasation	0	0	cells:quote
 processes	GO:0035688	T-helper 1 cell diapedesis	0	0	cells:quote
 processes	GO:0035696	monocyte extravasation	3	3	cells:logdef

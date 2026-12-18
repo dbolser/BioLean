@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-385 statements on 205 cells. No person has checked these marks. -/
+399 statements on 205 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -67,6 +67,8 @@ def quoted_CL_0000084 : List Statement × List Statement × List Statement :=
    [qCapableOfProcess CL_0000084 GO_0002424
     [quote 20303878 2010 "Similar to TAMs, the tumor-promoting functions of T lymphocytes are mediated by cytokines, whereas both cytokines and cytotoxic mechanisms mediate the anti-tumorigenic functions of T lymphocytes (Lin and Karin, 2007; Swann and Smyth, 2007)." "not stated",
      quote 42975116 2026 "Apart from indirect APC-to-T immunostimulatory pathways, these nanomedicines directly act on T cells and reinforce their antitumor functions, including activation, trafficking, infiltration, and tumor-killing capabilities." "not stated"],
+   qCapableOfProcess CL_0000084 GO_0002517
+    [quote 42402311 2026 "High-dose antigen administration induces immune tolerance through T-cell unresponsiveness, or anergy, a state in which T cells become functionally inactive after prolonged antigen exposure in the absence of adequate co-stimulatory signals." "not stated"],
    qCapableOfProcess CL_0000084 GO_0072683
     [quote 43032451 2026 "Downregulation of endothelial adhesion molecules impairs T cell traversal across the vessel wall, resulting in an immunologically “cold” tumor with immune exclusion." "not stated"],
    qMouseCapableOfProcess CL_0000084 GO_0072683
@@ -84,11 +86,22 @@ def quoted_CL_0000094 : List Statement × List Statement × List Statement :=
 def quoted_CL_0000097 : List Statement × List Statement × List Statement :=
   ([],
    [],
-   [qCapableOfProcess CL_0000097 GO_0032762
+   [qCapableOfProcess CL_0000097 GO_0002552
+    [quote 38408804 2024 "In the adrenal cortex, 5-HT, primarily sourced from resident mast cells, acts as a paracrine signal to stimulate aldosterone and cortisol secretion through 5-HT 4 /5-HT 7 receptors." "not stated"],
+   qMouseCapableOfProcess CL_0000097 GO_0002552
+    [quote 8505984 1993 "To test this hypothesis we have combined patch-clamp measurements of the activity of single exocytotic fusion pores in beige mouse mast cells with the electrochemical detection of serotonin released during the exocytotic events." "mouse" (some Taxa.mouse),
+     quote 41378780 2026 "It was found that SADBE triggered time-dependent MC recruitment (peaking at Day 14-21) and Mc-derived 5-HT release, which were associated with persistent pruritus." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000097 GO_0032762
     [quote 9354811 1997 "Mast cell activation may also be followed by the synthesis of chemokines and cytokines." "not stated",
      quote 15153310 2004 "In addition, the synthesis and expression of a plethora of cytokines and chemokines (such as granulocyte-macrophage colony-stimulating factor [GM-CSF], interleukin-1 [IL-1], IL-3, IL-5, tumor necrosis factor-alpha [TNF-alpha], and the chemokines IL-8, regulated upon activation normal T cell expressed and secreted [RANTES], monocyte chemotactic protein-1 [MCP-1], and eotaxin) by mast cells can influence eosinophil biology." "human",
      quote 32625213 2020 "(A) MCs secrete different cytokines/inflammatory mediators into the tumor microenvironment." "not stated",
      quote 32625213 2020 "In the process of B cell differentiation to IgE-secreting plasma cells, the MCs secrete interleukins-4,−5, and−10, all of which are crucial for this process." "not stated"],
+   qCapableOfProcess CL_0000097 GO_0033024
+    [quote 9354811 1997 "Withdrawal of required growth factors results in mast cell apoptosis." "not stated",
+     quote 12360215 2002 "Moreover, recent work indicates that monomeric IgE (in the absence of crosslinking) can render mast cells resistant to apoptosis induced by growth-factor deprivation in vitro and, under certain circumstances, can induce the release of cytokines." "not stated",
+     quote 42020392 2026 "Trifluoperazine induced mainly apoptotic cell death in mast cells." "not stated"],
+   qMouseCapableOfProcess CL_0000097 GO_0033024
+    [quote 11292031 2001 "Our laboratory has characterized an in vitro model of mast cell homeostasis, by which long-term exposure of murine bone-marrow-derived mast cells to the Th2-derived cytokines IL-3, IL-4, and IL-10, will induce downregulation of critical mast cell effector proteins such as Kit and Fcepsilon-RI, followed by mast cell apoptosis." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000097 GO_0097531
     [quote 15879427 2005 "Human lung mast cell migration was induced by airway smooth muscle cultures predominantly through activation of CXCR3." "human",
      quote 15999095 2005 "In an autocrine manner, through interactions with different G-protein-coupled receptors, S1P also enhances optimal mast-cell migration and release of pro-inflammatory mediators in allergic reactions." "not stated",
@@ -136,6 +149,9 @@ def quoted_CL_0000235 : List Statement × List Statement × List Statement :=
      quote 39824178 2025 "Here, we report that an interferon-high immunophenotype locally enriched in cytotoxic lymphocytes and antigen-presenting macrophages is required for response." "human",
      quote 41055954 2025 "Here, we demonstrate that antigen presentation by FLS induces a distinct T cell activation state characterized by high CD69 yet reduced CD25 and HLA-DR expression, suppressed proliferation, and decreased effector cytokine production compared with professional antigen-presenting cells (APCs), such as macrophages." "human",
      quote 41080604 2025 "Using mass spectrometry-based immunopeptidomics, we demonstrated that macrophages pulsed with FVIII-AnxA5 fusion proteins efficiently processed and presented FVIII-derived peptides on HLA-DR molecules." "human"],
+   qMouseCapableOfProcess CL_0000235 GO_0010931
+    [quote 28394331 2017 "We found that dectin 1 can ligate the lectin galectin 9 in mouse and human PDA, which results in tolerogenic macrophage programming and adaptive immune suppression." "mouse" (some Taxa.mouse),
+     quote 33178206 2020 "Analysis of the proteomic and transcriptional changes imposed by anti-VISTA show that macrophage re-programming was mediated by a composite profile of mediators involved in both macrophage tolerance induction (IRG1, miR221, A20, IL-10) as well as transcription factors central to driving an anti-inflammatory profile (e.g., IRF5, IRF8, NFKB1)." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000235 GO_0010934
     [quote 1930911 1991 "The presence of different cytokines in the synovial fluid of patients with rheumatoid arthritis has been studied and the macrophage derived cytokines such as IL-1, IL-6, TNF-alpha, TGF-beta and PDGF have usually been detected in large quantities, whereas T cell produced cytokines (IL-2, IL-4, IFN-gamma) are absent or present in small quantities." "human",
      quote 12102294 2002 "It appears that thalidomide suppresses TNF-alpha production by macrophages and thereby reduces inflammatory response." "not stated",
@@ -167,7 +183,9 @@ def quoted_CL_0000236 : List Statement × List Statement × List Statement :=
     [quote 33324003 2021 "Beyond their function in TLT formation, B cells produce numerous soluble cytokines." "not stated",
      quote 33324003 2021 "For example, B cells can be an important source of IL-2 (refs50,51), TNF and CCL3 (ref.52) in parasite infections." "not stated"],
    qCapableOfProcess CL_0000236 GO_0002421
-    [quote 29940407 2018 "While B cells can process and present non-cognate (e.g., self-) antigens internalized via fluid-phase (F-P) endocytosis (likely involved in T cell tolerance, see below and [1, 2]), it is BCR-mediated processing and presentation of cognate foreign antigen that is central to the recruitment of T cell help, which supports the induction and control of an antigen-specific humoral immune response." "not stated"]])
+    [quote 29940407 2018 "While B cells can process and present non-cognate (e.g., self-) antigens internalized via fluid-phase (F-P) endocytosis (likely involved in T cell tolerance, see below and [1, 2]), it is BCR-mediated processing and presentation of cognate foreign antigen that is central to the recruitment of T cell help, which supports the induction and control of an antigen-specific humoral immune response." "not stated"],
+   qMouseCapableOfProcess CL_0000236 GO_0002514
+    [quote 14517273 2003 "This indicates that the majority of the effects seen in the bcl-2 transgenic mice are directly due to its inhibition of Bim's pro-apoptotic activity and that consequently Bim is a major mediator of tolerance induction in B cells." "mouse" (some Taxa.mouse)]])
 
 /-- follicular dendritic cell: lineage, markers, functions -/
 def quoted_CL_0000442 : List Statement × List Statement × List Statement :=
@@ -229,7 +247,9 @@ def quoted_CL_0000542 : List Statement × List Statement × List Statement :=
      quote 40214729 2025 "Alemtuzumab (Campath-1 H) is a monoclonal IgG1 antibody that binds specifically to the CD52 antigen, which is predominantly expressed on lymphocytes and to a lesser extent on monocytes, macrophages, eosinophils, and natural killer (NK) cells [7–9]." "human",
      quote 41956272 2026 "Alemtuzumab is a humanized monoclonal antibody targeting CD52, a glycosylphosphatidylinositol-anchored surface antigen broadly expressed on lymphocytes and other immune cells." "not stated"]],
    [qCapableOfProcess CL_0000542 GO_0001767
-    [quote 15749731 2005 "A selective pharmacological inhibitor of classical PKC isoforms, Go6976, suppressed lymphocyte polarization and migration following CD44 ligation." "human"]])
+    [quote 15749731 2005 "A selective pharmacological inhibitor of classical PKC isoforms, Go6976, suppressed lymphocyte polarization and migration following CD44 ligation." "human"],
+   qMouseCapableOfProcess CL_0000542 GO_0002449
+    [quote 15247420 2004 "These results indicate that lymphocyte-mediated immunity is contingent on adaptation to physiologic osmotic stress, thus providing insight into the lymphoid microenvironment and the importance of the NFAT5/TonEBP osmotic stress response pathway in vivo." "mouse" (some Taxa.mouse)]])
 
 /-- T-helper 1 cell: lineage, markers, functions -/
 def quoted_CL_0000545 : List Statement × List Statement × List Statement :=
@@ -358,14 +378,20 @@ def quoted_CL_0000738 : List Statement × List Statement × List Statement :=
    qIsACellType CL_0000738 CL_0002242
     [quote 29040228 2017 "The most important difference is that leukocytes are nucleated cells, whereas (mature) erythrocytes have no nucleus and a smaller cell volume." "not stated"]],
    [],
-   [])
+   [qCapableOfProcess CL_0000738 GO_0002443
+    [quote 43090398 2026 "This review integrates mechanistic evidence on how these lifestyle factors shape leukocyte-mediated immunity in cardiovascular health and disease." "not stated",
+     quote 43114637 2026 "Influenza virus infection elicits a complex and highly coordinated immune response in the respiratory tract, driven by the dynamic interplay of diverse leukocyte populations." "not stated"]])
 
 /-- myeloid leukocyte: lineage, markers, functions -/
 def quoted_CL_0000766 : List Statement × List Statement × List Statement :=
   ([],
    [qExpressesProtein CL_0000766 PR_000001892
     [quote 43071223 2026 "CD33 is present on normal myeloid progenitors and mature myeloid cells, whereas CD123 is expressed on subsets of normal progenitors and additional tissue compartments." "not stated"]],
-   [qCapableOfProcess CL_0000766 GO_0097529
+   [qCapableOfProcess CL_0000766 GO_0002444
+    [quote 42967233 2026 "Innate immune responses are primarily mediated by myeloid cells, including monocytes." "human"],
+   qMouseCapableOfProcess CL_0000766 GO_0002444
+    [quote 29719536 2018 "Regulation of immune response in the brain is in part accomplished by myeloid cells (MC), which represent a diverse group of mononuclear phagocytic cells (1–3)." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000766 GO_0097529
     [quote 30568188 2018 "Myeloid cells as well as lymphocytes rely on cell adhesion receptors for trafficking into inflamed tissues and tumors2,13–15." "not stated",
      quote 42998988 2026 "Myeloid cells use intracellular actin networks for key cellular processes, including cell migration and chemotaxis, phagocytosis or macropinocytosis, as well as immune synapse formation." "not stated"],
    qMouseCapableOfProcess CL_0000766 GO_0097529
@@ -504,7 +530,12 @@ def quoted_CL_0000785 : List Statement × List Statement × List Statement :=
      quote 42661578 2026 "BAFF‐R is mainly expressed on B cells, first appearing on immature B cells, then expressed on all B cells following their transition to the periphery (including transitional, mature, marginal zone, naïve, and memory cells), before expression decreases and disappears upon B‐cell differentiation into plasma cells [58, 69, 70, 71]." "not stated",
      quote 42709494 2026 "BAFF-R is highly expressed on immature and mature B cells, where it is needed for survival and maintenance (48)." "not stated",
      quote 42755123 2026 "BAFFR is expressed on all B cells from the transitional Type 1 (T1) stage of B cell development onwards, with low expression on T1 B cells and higher expression on T2 B cells and all subsets of mature B cells—follicular (FO) B cells, marginal zone (MZ) B cells and B1 cells [30, 31]." "not stated"]],
-   [])
+   [qCapableOfProcess CL_0000785 GO_0002901
+    [quote 10626248 1999 "Mature B cells also undergo apoptosis by signaling through CD95." "not stated"],
+   qMouseCapableOfProcess CL_0000785 GO_0002901
+    [quote 14517273 2003 "As previously shown (30), BCR ligation caused apoptosis of many immature and mature B cells from control mice within 16 h." "mouse" (some Taxa.mouse),
+     quote 15186779 2004 "We previously showed that type I interferon-induced, Cre-mediated ablation of surface BCR expression in mature B cells through Ig-heavy chain deletion results in apoptosis of these cells." "mouse" (some Taxa.mouse),
+     quote 38380335 2024 "We found that CD11c KO recirculating and mature B cells was significantly fewer compared with wild type, associated with exaggerated proliferation and apoptosis." "mouse" (some Taxa.mouse)]])
 
 /-- memory B cell: lineage, markers, functions -/
 def quoted_CL_0000787 : List Statement × List Statement × List Statement :=
@@ -881,6 +912,8 @@ def quoted_CL_0000912 : List Statement × List Statement × List Statement :=
     [quote 42305541 2026 "CD4+ T helper cells play a fundamental role in coordinating adaptive immune responses against HCV (68). They mediate this through secretion of cytokines such as IL-2 and IFN-γ, which support the functional maturation and cytotoxic activity of CD8+ T cells (69)." "human"]],
    [qCapableOfProcess CL_0000912 GO_0035684
     [quote 10690519 2000 "This trial shows that 105AD7 stimulates antitumor inflammatory responses allowing extravasation within tumor deposits of both helper T cells and NK cells." "human"],
+   qCapableOfProcess CL_0000912 GO_0035685
+    [quote 41342690 2025 "Later, it was demonstrated that the density of ICAM-1, an adhesion molecule supporting leukocyte adhesion on the endothelium, presented by the EC could influence the route decision, that a high ICAM-1 density favors the transcellular route for helper T cells across brain EC (Abadier et al., 2015)." "not stated"],
    qCapableOfProcess CL_0000912 GO_0035704
     [quote 34906163 2021 "Our findings support a dysregulation of the CXCL12/CXCR4 chemotaxis of T-helper lymphocytes in HHT patients, potentially linked to their T-helper lymphopenia and susceptibility to infection." "human",
      quote 38663252 2024 "CXCL9 and CXCL11 can promote the migration of peripheral Th cells, thus representing a therapeutic target for the treatment of TPE." "human"]])
