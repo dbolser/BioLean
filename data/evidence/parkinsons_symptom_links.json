@@ -1,5 +1,5 @@
 {
- "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first. G3.13c adds sleep disturbance (aggregation, step 4), anxiety and fatigue (DisMech's raphe step 11 for anxiety, stated in Lean as lowered serotonergic synaptic transmission, which is what the quotes measure, as striatal dopamine is for step 2; step 11 itself is not joined) and dyskinesia (levodopa: a treatment-to-symptom link, as dyskinesia in Parkinson's is mostly levodopa-induced). G3.13d adds falls, axial, limb and leg dystonia and hypometric saccades (basal ganglia circuit, step 3) and urinary incontinence, nocturia and neurogenic bladder (striatal dopamine, step 2, as urinary urgency), and gives hyposmia, anosmia and constipation 'imported_pmids': DisMech's papers and the papers earlier searches quoted for them, read before any new search (scripts/diseases/symptom_seeds.py merges them after HPO's). G3.13e adds depression by the serotonergic route (S-depressionSerotonin, DisMech step 11). G3.13i adds links for checklist symptoms with none: spastic/hyperactive bladder (striatal dopamine, step 2), gait imbalance, postural tremor and focal dystonia (basal ganglia circuit, step 3), neuronal loss in the CNS, cerebral cortical atrophy and global brain atrophy (alpha-synuclein aggregation, step 4); chronic constipation is a hand link in parkinsons_step_links.json (enteric alpha-synuclein seeding, as constipation).",
+ "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first. G3.13c adds sleep disturbance (aggregation, step 4), anxiety and fatigue (DisMech's raphe step 11 for anxiety, stated in Lean as lowered serotonergic synaptic transmission, which is what the quotes measure, as striatal dopamine is for step 2; step 11 itself is not joined) and dyskinesia (levodopa: a treatment-to-symptom link, as dyskinesia in Parkinson's is mostly levodopa-induced). G3.13d adds falls, axial, limb and leg dystonia and hypometric saccades (basal ganglia circuit, step 3) and urinary incontinence, nocturia and neurogenic bladder (striatal dopamine, step 2, as urinary urgency), and gives hyposmia, anosmia and constipation 'imported_pmids': DisMech's papers and the papers earlier searches quoted for them, read before any new search (scripts/diseases/symptom_seeds.py merges them after HPO's). G3.13e adds depression by the serotonergic route (S-depressionSerotonin, DisMech step 11). G3.13i adds links for checklist symptoms with none: spastic/hyperactive bladder (striatal dopamine, step 2), gait imbalance, postural tremor and focal dystonia (basal ganglia circuit, step 3), neuronal loss in the CNS, cerebral cortical atrophy and global brain atrophy (alpha-synuclein aggregation, step 4); chronic constipation is a hand link in parkinsons_step_links.json (enteric alpha-synuclein seeding, as constipation). G3.13n adds links for 4 of the 12 checklist symptoms still with none: frequent falls and loss of ambulation as symptom-to-symptom links off postural instability (chained onto circuit_instability), myoclonus off levodopa (a treatment-to-symptom link, as dyskinesia) and diplopia off basal ganglia circuit dysfunction (step 3).",
  "context": "Parkinson's disease",
  "lean": {
   "imports": [
@@ -1417,6 +1417,98 @@
     "23526723",
     "18570303"
    ]
+  },
+  {
+   "id": "S-frequentFalls",
+   "checklist": "symptoms",
+   "item_id": "HP:0002359",
+   "item_label": "Frequent falls",
+   "dismech_step": "",
+   "agent": "Postural instability",
+   "effect": "raises",
+   "target": "Frequent falls",
+   "meaning": "Postural instability (impaired postural reflexes and balance control) causes frequent, recurrent falls in Parkinson's disease: a symptom-to-symptom link, chained onto the derivation that reaches postural instability (basal ganglia circuit dysfunction raises postural instability). The quote itself must name postural instability (or impaired or lost postural reflexes, impaired balance or postural control) and frequent, recurrent or repeated falls (or recurrent fallers), and say that the first causes, leads to, predicts or raises the risk of the second. Falls, fall risk or falling with no word that they recur or are frequent is the broader symptom, not this one. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "instability_frequentFalls",
+    "text": "postural instability raises frequent falls",
+    "claim": ".effect posturalInstability .pos (.phenotype frequentFalls)",
+    "entity": "frequentFalls",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_instability)"
+    }
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-lossOfAmbulation",
+   "checklist": "symptoms",
+   "item_id": "HP:0002505",
+   "item_label": "Loss of ambulation",
+   "dismech_step": "",
+   "agent": "Postural instability",
+   "effect": "raises",
+   "target": "Loss of ambulation",
+   "meaning": "Postural instability (impaired postural reflexes and balance control, often with gait difficulty as the postural instability and gait difficulty, PIGD, picture) causes loss of the ability to walk (loss of independent ambulation, becoming wheelchair-bound or non-ambulatory) in Parkinson's disease: a symptom-to-symptom link, chained onto the derivation that reaches postural instability. The quote itself must name postural instability (or impaired postural reflexes, balance or postural control, or PIGD) and the loss of walking (loss of ambulation or of independent walking, wheelchair dependence, inability to walk, being non-ambulatory), and say that the first causes, leads to or predicts the second. Disability, loss of independence or reduced mobility with no loss of walking named is not this symptom. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "instability_lossOfAmbulation",
+    "text": "postural instability raises loss of ambulation",
+    "claim": ".effect posturalInstability .pos (.phenotype lossOfAmbulation)",
+    "entity": "lossOfAmbulation",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_instability)"
+    }
+   },
+   "seed_pmids": [
+    "23526723",
+    "11222808",
+    "18570303",
+    "22563501",
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-myoclonus",
+   "checklist": "symptoms",
+   "item_id": "HP:0001336",
+   "item_label": "Myoclonus",
+   "dismech_step": "",
+   "agent": "Levodopa",
+   "effect": "raises",
+   "target": "Myoclonus",
+   "meaning": "Levodopa treatment causes myoclonus (sudden brief shock-like jerks) in Parkinson's disease: a treatment-to-symptom link, as levodopa raises dyskinesia. The quote itself must name levodopa (L-DOPA) and myoclonus (or myoclonic jerks), and say that levodopa causes, induces or raises myoclonus, or that myoclonus appears or increases with levodopa and falls when it is reduced. Dyskinesia, chorea or other involuntary movements with no myoclonus named are not this symptom; myoclonus treated by another drug, alone, is not the link.",
+   "lean": {
+    "name": "levodopa_myoclonus",
+    "text": "levodopa raises myoclonus",
+    "claim": ".effect levodopa .pos (.phenotype myoclonus)",
+    "entity": "myoclonus"
+   },
+   "seed_pmids": [
+    "16964263"
+   ]
+  },
+  {
+   "id": "S-diplopia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000651",
+   "item_label": "Diplopia",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Diplopia",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (including its control of eye movements, vergence and convergence) causes diplopia (double vision) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, dopamine deficiency or loss of dopaminergic neurons, or a basal ganglia pathway, nucleus or output) and diplopia or double vision, and say that the first causes, drives, underlies or correlates with the second (it may go through convergence insufficiency if the quote names both ends). Diplopia from another cause, or diplopia as a side effect of a drug, is not the link. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_diplopia",
+    "text": "basal ganglia circuit dysfunction raises diplopia",
+    "claim": ".effect circuitDysfunction .pos (.phenotype diplopia)",
+    "entity": "diplopia",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": []
   }
  ]
 }

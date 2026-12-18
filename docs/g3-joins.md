@@ -1835,6 +1835,70 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.13n: Parkinson's, the 12 checklist symptoms with no link
+
+**Symptoms 33 to 34 of 58 (56.9 to 58.6 percent): myoclonus joins.** Symptoms still set Parkinson's lowest share;
+genes 27 of 39, treatments 18 of 27 and steps 35 of 38 are unchanged.
+
+**The count.** The board said 25 symptoms with no link; 25 is the uncovered count (58 - 33). 13 of those already have
+links, spent in G3.13g, h, i and j. The ones with no link are 12, exactly the 12 G3.13i left: 6 not features of
+Parkinson's disease (spasticity, hyperreflexia, brisk reflexes, Babinski sign, gait ataxia, myoclonus), 5 weak (short
+attention span, personality changes, diplopia, loss of ambulation, frequent falls) and short stepped shuffling gait
+(its parent, shuffling gait, has 1 paper after 50).
+
+**Placed (4), best odds first.** Two new shapes, both with precedent, no rule change:
+- **Symptom to symptom off postural instability** (joined, `circuit_instability`, 4 papers), as rheumatoid arthritis's
+  Felty infections (G3.10e) and achondroplasia's floppy infant (G3.15y): *postural instability raises frequent falls*
+  and *... raises loss of ambulation*, chained `viaPhenotype` onto the instability derivation. G3.13d's basal ganglia ->
+  falls link failed because the papers blame balance, not the circuit; this takes the papers' own cause.
+- **Treatment to symptom:** *levodopa raises myoclonus*, as *levodopa raises dyskinesia* (G3.13c). G3.13i called myoclonus
+  not a feature of Parkinson's disease, and that holds for the disease itself; the myoclonus Parkinson's patients do get
+  is mostly levodopa-induced (Klawans 1975), so the model explains it by its real cause.
+- **Diplopia off basal ganglia circuit dysfunction (step 3)**, through convergence insufficiency.
+
+The other 8 were not placed: the 5 pyramidal and ataxia signs have no step; short attention span and personality
+changes have no step with a causal literature (attention is cholinergic, which the model lacks); short stepped
+shuffling gait has no better odds than its parent.
+
+**Route.** `claude` CLI direct (it logs in again), Opus searcher, extractor and checker, batch 4, HPO seeds first
+(`symptom_seeds.py`); 24 to 29 papers a link, then papers 25 to 48 for the three with any quote (`--keep-earlier`,
+`--full-text pmc`: Europe PMC's full text timed out). About $5.80. Then every Opus-sound quote read by hand against D5.
+
+| link | papers read | quotes | sound papers after the D5 read |
+|---|---|---|---|
+| levodopa raises myoclonus | 46 | 12 | **5 for** (1079721, 77316, 8301877, 39859113, 42656305), 1 against (17216651) |
+| postural instability raises frequent falls | 44 | 6 | 1 (42723749) |
+| basal ganglia circuit raises diplopia | 48 | 1 | 1 (42383162) |
+| postural instability raises loss of ambulation | 29 | 0 | 0 |
+
+**The D5 read.**
+- **Myoclonus: kept.** Three are case series or cases in Parkinson's or parkinsonism ("directly related to daily dosage
+  of levodopa"; "induced and enhanced by L-dopa", gone when L-dopa stopped; myoclonic attacks "induced by L-dopa and
+  bromocryptin in Parkinson patients"). 39859113 is a review restating Klawans 1975 (1079721), so it is not independent
+  evidence; 42656305 lists myoclonus as one form levodopa-induced dyskinesia takes. The bar holds without either.
+  **Against, kept:** 17216651, one patient with "some features of parkinsonism" whose myoclonus improved on
+  carbidopa/levodopa. **Rejected** (`symptoms/rejected.tsv`): 41197, guinea-pig 5-HTP-induced myoclonic jumping
+  lowered by dopamine agonists, another myoclonus, so not against this link.
+- **Frequent falls: one paper.** Kept 42723749, "PD patients are particularly prone to recurrent falls due to postural
+  instability". Rejected 41873710: its cause ("profound balance dysfunction") is given for "this high incidence of
+  falls", and plain falls is the broader symptom, the chronic constipation rule of G3.13i/j. The other quotes say a
+  balance test predicts or discriminates recurrent fallers, which Opus turned down (a test, not a cause).
+- **Diplopia: one paper, a loose fit.** 42383162 puts the dopamine depletion in the midbrain (supraoculomotor area), not
+  the basal ganglia, and hedges it ("likely multifactorial"). It does not count either way.
+
+**Read-outs (Parkinson's).** 126 links (123), 115 at the bar (114), 68 established, 54 unsupported (51), 4 contested;
+19 with a sound quote against (18); 508 quotes (500), 90 human (84).
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python scripts/diseases/symptom_seeds.py ${P}_symptom_links.json data/diseases/checklists/parkinsons/symptoms.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --link-workers 4 \
+        --ids S-frequentFalls,S-lossOfAmbulation,S-myoclonus,S-diplopia
+    # then --keep-earlier --max-papers 48 --full-text pmc --ids S-myoclonus,S-frequentFalls,S-diplopia
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --disease parkinsons
+
 ## G3.13j: Parkinson's, the 5 symptom links G3.13i placed that found nothing
 
 **No change: symptoms stay 33 of 58 (56.9 percent), Parkinson's lowest share.** Each of the five links G3.13i

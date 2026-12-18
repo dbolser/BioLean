@@ -36,3 +36,5 @@ S-pillRollingTremor	42097154	says Parkinson's "rest tremor" driven by pallido-th
 S-dopaResponsiveParkinsonism	28360997	DAT and 18F-dopa binding correlate with bradykinesia and motor severity; names neither parkinsonism nor its response to dopaminergic drugs (D5)	Opus 5.5 read, G3.13g	
 S-dopaResponsiveParkinsonism	41855450	rigidity and bradykinesia correlate with striatal DAT loss; names neither parkinsonism nor its response to dopaminergic drugs (D5)	Opus 5.5 read, G3.13g	
 S-dopaResponsiveParkinsonism	42455915	"cardinal motor features" and "motor performance", not parkinsonism that responds to dopaminergic drugs (D5)	Opus 5.5 read, G3.13g	
+S-frequentFalls	41873710	the cause (balance dysfunction) is given for "this high incidence of falls", not for recurrent falls; plain falls is the broader symptom (D5)	Opus 5.5 read, G3.13n	
+S-myoclonus	41197	guinea-pig serotonin (5-HTP)-induced myoclonic jumping lowered by dopamine agonists: another myoclonus, not levodopa-induced myoclonus in Parkinson's, so not against the link	Opus 5.5 read, G3.13n	
