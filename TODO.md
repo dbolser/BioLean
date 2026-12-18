@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G3.17i-a (Opus 5.5, branch t3/g3-17i-a-t2d-inhbb-pim3-wipi1, 2026-12-18): INHBB, PIM3, WIPI1 at 48 papers, PMC full text.
+
 ## Ready
 
 - **G3.25 Step out: seed gene links from Open Targets' literature evidence** (decide + code, small; coordinator,
