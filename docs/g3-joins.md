@@ -5114,6 +5114,69 @@ The 22 links of the 14 symptoms were read on their seeds only (`--max-papers 0 -
         --checker-model opus --workers 4
     # then review --recheck and skeleton_chains.py, as in G3.15q
 
+## G3.15q-next-b: Fabry disease, the DisMech links' seeds and a valvular storage step (not added)
+
+**Fabry disease's symptoms stay at 20 of 67 (lowest share 29.9 percent).** No join, and no new step. Gene 1 of 1,
+treatments 4 of 4 and steps 15 of 18 as before.
+
+**Cheaper first: the 5 DisMech links' unread seeds.** Five skeleton symptoms sit on DisMech links that G3.15q-next
+seeded but did not read: elevated circulating Gb3 (from lysosomal Gb3 accumulation), acroparesthesia (from peripheral
+small-fiber storage), and cornea verticillata, corneal opacity and cataract (from ocular deposition). Their seeds are
+the GeneReviews chapter (20301469, an abstract), a review of Gb3 as a biomarker (17073606) and a review already read
+on 2 of the links (31939530). They were read with `--max-papers 0 --keep-earlier`, Opus extraction and a Haiku check,
+then an Opus check of every quote; about 0.25 US dollars. Two new quotes, both unsound to Haiku and to Opus:
+
+- Elevated circulating Gb3, 17073606: the enzyme deficiency "leads to the progressive intra-lysosomal accumulation of
+  ... (Gb3), in different cell types and body fluids". The agent is the deficiency, not lysosomal storage, and storage
+  in cells and in "body fluids" are parallel results; it never says storage raises plasma Gb3.
+- Cornea verticillata, 31939530: Gb3 in the eyes, among other organs, "may lead to different clinical scenarios", and
+  cornea verticillata is in a later list of symptoms. A list, not a stated link.
+
+The GeneReviews abstract lists the signs (acroparesthesia, "characteristic corneal and lenticular opacities") after
+the storage and gives no quote.
+
+**The valvular storage step: not worth adding.** Fabry's checklist names two valve signs, mitral regurgitation
+(HP:0001653) and abnormal aortic valve morphology (HP:0001646), both from Orphanet; no broader valve term is on it. A
+hand step (valvular glycosphingolipid storage, from tissue storage, to the two signs) joins one only if a sentence
+names storage in the valve as the cause and the sign by name (D5). The test, before any building: Europe PMC's
+open-access Fabry papers that mention mitral regurgitation, the aortic valve or valvular infiltration (644; 641 name
+Fabry), fetched whole (Europe PMC, then NCBI efetch when Europe PMC throttled), plus every Fabry paper in the
+pipeline's own cache that mentions a valve (305 files). A grep kept sentences with a storage word, a valve-sign word and
+a causal verb; the lead read all 70 and the 14 cache hits.
+
+- **About 15 Fabry papers say storage causes valve trouble**, and every one names it broadly: "valvular disease"
+  or "valve disease" (PMC10272370, PMC10297357, PMC8123068, PMC8233708), "valvular abnormalities" (PMC11975216, PMC12078773,
+  PMC12193899), "valvular dysfunction" (PMC13323576, PMC9198369), "valvular involvement" (PMC11647495), "valve dysfunction" (PMC7495998), "valvular
+  pathologies" from infiltrated valvular fibroblasts (PMC11031672), "valvular
+  pathology" (PMC13051149), "valve disease ... secondary to endocardial cerebroside infiltration" (PMC8411827). The
+  nearest is PMC8123068, "GB3 accumulation in valve fibroblasts may ultimately lead to valve thickening and fibrosis
+  and regurgitation", which names no valve; and PMC13155782, endocardial Gb3 deposits "can also affect valve tissue,
+  causing mild valvular regurgitation".
+- **One names the mitral valve, with a sign not on the checklist:** Gb3 in valvular tissue "leads to increased wall
+  thickness, mitral valve thickening, and conduction abnormalities" (PMC12452492). Mitral valve thickening is a valve
+  shape, not regurgitation, and HPO puts it under abnormal mitral valve morphology, which Fabry's checklist lacks.
+- **None names mitral regurgitation or an aortic valve abnormality with a storage cause.** The sentences naming those
+  signs list Fabry among causes of mitral stenosis or of left ventricular thickening, or are exclusion criteria; the one
+  sentence that gives infiltration as a cause of mitral regurgitation is about sarcoidosis (PMC7915769). The rest of
+  the 70 are about amyloid, the mucopolysaccharidoses or Gaucher disease.
+- So the step would rest on sound quotes but join 0 checklist symptoms under D5: its links would read "valvular
+  disease", a broader term than both. Not added. No reading of D5 should change this: valve disease does not imply
+  mitral regurgitation, so a broader quote cannot stand for the narrower sign (the reverse of G3.15x's open question,
+  where a narrower join might count for its parent).
+- **Left.** Every placed or skeleton symptom Fabry has is now searched (25 placed links at 24 to 30 papers, G3.15q;
+  their imported and hand seeds, G3.15q-next; the DisMech links at 24 to 25 papers, G3.15c, and their seeds, here).
+  19 symptoms in the model stay unjoined; 28 checklist symptoms have no link at all. The realised ceiling for the
+  placed symptoms looks near 20 of 67; only placing the 28 could move it.
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/fabry_disease_links.json \
+        --ids <the 5 DisMech links above> --out data/evidence/fabry_disease/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --keep-earlier --max-papers 0 \
+        --rejected data/evidence/fabry_disease/rejected.tsv --link-workers 4
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/fabry_disease_links.json \
+        --quotes data/evidence/fabry_disease/links/marks.tsv --out data/evidence/fabry_disease/opus \
+        --checker-model opus --workers 4
+    # then review --recheck and skeleton_chains.py, as in G3.15h (Lean unchanged)
+
 ## G3.15t: cited papers for the unjoined symptoms of four small diseases
 
 A step-out (TODO rule 4) before G3.15k and G3.15n search symptom by symptom: do the imports already cite papers for
