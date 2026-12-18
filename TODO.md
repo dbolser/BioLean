@@ -50,6 +50,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-d-f-a Alzheimer's: a substantia nigra neuron loss step for the extrapyramidal signs?** (small; from
+  G3.21a-d-f). **Claimed: Opus 5.5, branch t3/alzheimers-substantia-nigra-step, 2026-12-18.** Tangles -> extrapyramidal signs is contested 1 for (15851730) / 1 against (17031655, 160 autopsies:
+  nigral tau "did not correlate with EPS"); both papers name nigral neuron loss as the substrate. A hand step
+  "substantia nigra neuron loss" (tangles -> it -> extrapyramidal signs, parkinsonism) would match how the literature
+  is written; the parkinsonism link (1 paper, 39367741) would move there too. Rule 4: no import has it. Cortical neuron
+  loss -> dysphagia has 0 (23204841 rejected: names no cortical region). No seedable paper for dystonia,
+  hypertonia or the pyramidal signs (PSEN1 reports say paraparesis); optic ataxia and impaired daily living unplaced.
+
 ## Ready
 
 - **G3.15ag Rett syndrome: microcephaly and the soma-size step, the last reachable pair** (small; from G3.15ae).
@@ -122,13 +130,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.15ad-d Should a chain ending at a step-symptom count for the steps share?** (decide, tiny; from G3.15ad-b). PR 261
   keeps such a step a step: branches that end there do not light the steps on them. Today no chain ends at one of the 4
   (CF's 3 sit mid-chain; Fabry's is step 1), so it moves nothing now.
-- **G3.21a-d-f-a Alzheimer's: a substantia nigra neuron loss step for the extrapyramidal signs?** (small; from
-  G3.21a-d-f). Tangles -> extrapyramidal signs is contested 1 for (15851730) / 1 against (17031655, 160 autopsies:
-  nigral tau "did not correlate with EPS"); both papers name nigral neuron loss as the substrate. A hand step
-  "substantia nigra neuron loss" (tangles -> it -> extrapyramidal signs, parkinsonism) would match how the literature
-  is written; the parkinsonism link (1 paper, 39367741) would move there too. Rule 4: no import has it. Cortical neuron
-  loss -> dysphagia has 0 (23204841 rejected: names no cortical region). No seedable paper for dystonia,
-  hypertonia or the pyramidal signs (PSEN1 reports say paraparesis); optic ataxia and impaired daily living unplaced.
 - **C18-a Next evidence run: watch the extra full-text fetches** (tiny; from C18, PR 258). `run` now asks for the full
   text of every paper with a PMCID, not only open access ones, so expect more fetches (some refused, then the
   abstract) and one cache miss per link whose papers gained full text. On the next `--keep-earlier` rerun, check that
