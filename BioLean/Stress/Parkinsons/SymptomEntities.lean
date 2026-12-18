@@ -76,4 +76,8 @@ def lossOfAmbulation : Entity .phenotype := ⟨"HP:0002505", "Loss of ambulation
 def myoclonus : Entity .phenotype := ⟨"HP:0001336", "Myoclonus"⟩
 def diplopia : Entity .phenotype := ⟨"HP:0000651", "Diplopia"⟩
 
+/-- G3.13n-b: the intermediate on diplopia's route (basal ganglia circuit -> impaired convergence -> diplopia).
+HPO's label; convergence insufficiency is its synonym. Not on the checklist. -/
+def impairedConvergence : Entity .phenotype := ⟨"HP:0000619", "Impaired convergence"⟩
+
 end BioLean.Stress.Parkinsons

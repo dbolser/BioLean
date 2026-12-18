@@ -1511,6 +1511,50 @@
    "seed_pmids": []
   },
   {
+   "id": "S-impairedConvergence",
+   "checklist": "symptoms",
+   "item_id": "HP:0000651",
+   "item_label": "Diplopia",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Impaired convergence",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output causes convergence insufficiency (impaired convergence: reduced ability to turn the eyes inward to fix a near target) in Parkinson's disease: the first half of diplopia's route (G3.13n-b), whose second half is impaired convergence raises diplopia. The quote itself must name the basal ganglia (or the striatum, striatal or nigrostriatal dopamine loss or deficiency, dopaminergic denervation, or a basal ganglia pathway, nucleus or output) and convergence insufficiency, impaired or reduced convergence or vergence, and say that the first causes, underlies or correlates with the second. Dopamine loss placed in the midbrain oculomotor or vergence nuclei (supraoculomotor area) is not the basal ganglia. Convergence insufficiency's improvement on levodopa or dopaminergic drugs counts only if the quote says the dopamine deficit causes it. A list of Parkinson's eye signs, or convergence insufficiency's frequency alone, is not the link.",
+   "lean": {
+    "name": "circuit_impairedConvergence",
+    "text": "basal ganglia circuit dysfunction raises impaired convergence",
+    "claim": ".effect circuitDysfunction .pos (.phenotype impairedConvergence)",
+    "entity": "impairedConvergence",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-diplopiaConvergence",
+   "checklist": "symptoms",
+   "item_id": "HP:0000651",
+   "item_label": "Diplopia",
+   "dismech_step": "",
+   "agent": "Impaired convergence",
+   "effect": "raises",
+   "target": "Diplopia",
+   "meaning": "Convergence insufficiency (impaired convergence or vergence, reduced near point of convergence) causes diplopia (double vision) in Parkinson's disease: a symptom-to-symptom link, chained onto the derivation that reaches impaired convergence (basal ganglia circuit dysfunction raises impaired convergence), as postural instability raises frequent falls. The quote itself must name convergence insufficiency (or impaired, reduced or poor convergence or vergence, or exophoria or exotropia at near from it) and diplopia or double vision, and say that the first causes, explains, contributes to or is associated with the second, in Parkinson's disease or parkinsonism. Diplopia from another cause (a cranial nerve palsy, a drug side effect, hallucination) or convergence insufficiency without Parkinson's is not the link. A list of Parkinson's eye signs, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "convergence_diplopia",
+    "text": "impaired convergence raises diplopia",
+    "claim": ".effect impairedConvergence .pos (.phenotype diplopia)",
+    "entity": "diplopia",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_impairedConvergence)"
+    }
+   },
+   "seed_pmids": []
+  },
+  {
    "id": "S-frequentFallsFreezing",
    "checklist": "symptoms",
    "item_id": "HP:0002359",
@@ -1549,7 +1593,14 @@
     "entity": "myoclonus"
    },
    "seed_pmids": [
-    "16964263"
+    "16964263",
+    "11968449",
+    "12210853",
+    "12578948",
+    "14534920",
+    "9613750",
+    "18267267",
+    "12618052"
    ]
   }
  ]

@@ -84,6 +84,10 @@ def join_instability_frequentFalls :=
 -- instability_lossOfAmbulation: no statement, no join.
 def join_levodopa_myoclonus : Derivation (.effect levodopa .pos (.phenotype myoclonus)) := lit levodopa_myoclonus
 -- circuit_diplopia: no statement, no join.
+def join_circuit_impairedConvergence :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_impairedConvergence)
+def join_convergence_diplopia :=
+  viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_impairedConvergence)) (lit convergence_diplopia)
 def join_freezing_frequentFalls :=
   viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_freezingOfGait)) (lit freezing_frequentFalls)
 def join_aggregation_myoclonus : Derivation (.effect inclusionAssembly .pos (.phenotype myoclonus)) := lit aggregation_myoclonus
