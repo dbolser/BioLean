@@ -1,0 +1,1 @@
+- 2026-12-09 pull requests 6 and 7: Parkinson's quote check and chain derived on the core.
