@@ -1,0 +1,21 @@
+disease	lowest_checklist	links_file	link	need	sound_papers_before	full_text_papers_read	papers_whose_picks_changed	quotes_from_newly_picked_paragraphs	sound_papers_gained_opus	joins
+alpha_mannosidosis	symptoms	alpha_mannosidosis_links.json	mannoseRichOligosaccharideLysosomalStorage__hearingImpairment	1	0	19	2	0	0	no
+alpha_mannosidosis	symptoms	alpha_mannosidosis_links.json	mannoseRichOligosaccharideLysosomalStorage__cataract	1	0	21	0	0	0	no
+alpha_mannosidosis	symptoms	alpha_mannosidosis_links.json	mannoseRichOligosaccharideLysosomalStorage__cornealOpacity	1	0	19	0	0	0	no
+alpha_mannosidosis	symptoms	alpha_mannosidosis_links.json	mannoseRichOligosaccharideLysosomalStorage__splenomegaly	1	0	20	0	0	0	no
+alpha_mannosidosis	symptoms	alpha_mannosidosis_links.json	mannoseRichOligosaccharideLysosomalStorage__hepatomegaly	1	0	19	1	0	0	no
+alpha_mannosidosis	symptoms	alpha_mannosidosis_links.json	mannoseRichOligosaccharideLysosomalStorage__generalizedAbnormalityOfSkin	1	0	20	0	0	0	no
+alpha_mannosidosis	symptoms	alpha_mannosidosis_links.json	mannoseRichOligosaccharideLysosomalStorage__inguinalHernia	1	0	24	0	0	0	no
+parkinsons	symptoms	parkinsons_symptom_links.json	S-pillRollingTremor	2	0	36	0	0	42506700	no
+parkinsons	symptoms	parkinsons_symptom_links.json	S-corticalAtrophy	2	1	35	16	1 (irrelevant)	0	no
+parkinsons	symptoms	parkinsons_symptom_links.json	S-globalBrainAtrophy	2	0	45	20	0	0	no
+parkinsons	symptoms	parkinsons_step_links.json	entericAlphaSynucleinSeeding__chronicConstipation	2	0	49	29	0	0	no
+rheumatoid_arthritis	genes	rheumatoid_arthritis_join_links.json	G-CCR6	2	0	40	3	0	0	no
+rheumatoid_arthritis	genes	rheumatoid_arthritis_join_links.json	G-IL13	2	0	40	3	0	0	no
+rheumatoid_arthritis	genes	rheumatoid_arthritis_join_links.json	G-CD226	2	1	36	2	0	0	no
+rheumatoid_arthritis	genes	rheumatoid_arthritis_join_links.json	G-BLK	2	1	43	3	0	0	no
+rheumatoid_arthritis	genes	rheumatoid_arthritis_join_links.json	G-CLNK	2	0	39	0	0	10562326	no
+alzheimers	genes	alzheimers_join_links.json	G-PLCG2	2	0	22	0	0	32514138 32917267 41066163 (earlier Opus recheck turned all 3 down; not landed)	no
+alzheimers	genes	alzheimers_join_links.json	G-EPHA1	2	1	22	4	0	0	no
+alzheimers	genes	alzheimers_join_links.json	G-PILRA	2	1	22	4	0	0	no
+alzheimers	genes	alzheimers_join_links.json	G-CR1	2	0	21	2	0	0	no
