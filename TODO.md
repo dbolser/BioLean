@@ -50,6 +50,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.8q-a Asthma step 10 (beta2 agonist) has no symptom link** (bulk, tiny; from G3.8q). Beta2 agonist occupancy of airway smooth muscle receptors (DisMech step #10) reaches no symptom, so steps stay 9 of 10. Hand-write "beta2 agonist occupancy lowers bronchoconstriction" in `data/evidence/asthma_hand_step_links.json` beside the airway-remodelling link, search it (Haiku, 48 papers, Opus recheck, the G3.8q method), re-render `render_step_chains.py` and `g3.py`. Would lift steps to 10 of 10; genes (8.1 percent) still set the lowest share.
+  Claimed: Opus 5.5, branch t3/asthma-beta2-agonist-link, 2026-12-18.
+
 ## Ready
 
 - **G3.17g-a-next MS and T1D gene links: full-text rerun + the one-short genes** (bulk, small; from G3.17g-a/h-a,
@@ -841,7 +844,6 @@ Days 6 to 10:
   34 drugs, and the target said more (`docs/g3-joins.md`, "G3.8c"). Haiku for every role, extraction in batches of 2
   calls; most of the wall clock is Europe PMC (fetching 62 links took about 20 minutes).
 - **G3.8p-a Asthma's last 3 symptom links one paper short** (bulk, tiny; from G3.8p). Sleep disturbance (41280587), hyperventilation (41953411) and respiratory distress (an anaphylaxis case, 41220452) hold 1 sound paper each at 48 papers (`data/evidence/asthma_symptom_links.json`). Run the G3.21a-d-g proximity search again for 2 more seeds each (`"nocturnal asthma" awakening bronchoconstriction`, hypocapnia in acute asthma), then `run --keep-earlier --max-papers 0`. Fatigue needs a symptom-to-symptom link (sleep disturbance or work of breathing raises fatigue), as G3.10e did for RA. Would lift symptoms to 7 or 8 of 8; genes (8.1 percent, G3.8o) set the lowest share either way.
-- **G3.8q-a Asthma step 10 (beta2 agonist) has no symptom link** (bulk, tiny; from G3.8q). Beta2 agonist occupancy of airway smooth muscle receptors (DisMech step #10) reaches no symptom, so steps stay 9 of 10. Hand-write "beta2 agonist occupancy lowers bronchoconstriction" in `data/evidence/asthma_hand_step_links.json` beside the airway-remodelling link, search it (Haiku, 48 papers, Opus recheck, the G3.8q method), re-render `render_step_chains.py` and `g3.py`. Would lift steps to 10 of 10; genes (8.1 percent) still set the lowest share.
 - **G3.8o Asthma treatments and genes still short** (bulk, small; from G3.8c, PR 121). One supporting paper short at
   12 papers: dexamethasone (1 for, 1 against), vilanterol, methylprednisolone; APOE (1 for, 1 against), SHARPIN (2
   quotes in 1 paper), IL13, IL4R, PRKCQ, NOD2, IL6, SMAD3, PPARG. Rerun those 12 at `--max-papers 24` (or trial
