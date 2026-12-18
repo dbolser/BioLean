@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15ah** Rett syndrome symptoms: Opus 5.5, branch t3/g3-15ah-rett-symptoms, 2026-12-18.
+
 ## Ready
 
 - **G3.15ah Rett syndrome: place the 33 checklist symptoms not in the model** (medium; from G3.15ag). Symptoms 12 of
