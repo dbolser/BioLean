@@ -1237,7 +1237,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-18 pull request PRNUM (G1.13q, Sonnet 5.5): **3.8.2.3-1: the "return after treatment" gap was real, now
+- 2026-12-18 pull request 270 (G1.13q, Sonnet 5.5): **3.8.2.3-1: the "return after treatment" gap was real, now
   closed; Haiku still says partly (3 of 3 draws before and after); Opus whole before and after; G1 stays 97.7 percent.**
   Claim f31 ("a malignant tumour is quite likely to come back after treatment") existed, but its term
   `BLN:high_recurrence` read back as "greater chance of return than a benign tumour", so the judge saw only a
