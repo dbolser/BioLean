@@ -1,7 +1,7 @@
 # STATUS
 
 Where BioLean stands, what we have learned, and what is open. Updated at milestones, not per
-commit. History of findings and decisions: [CHANGELOG.md](CHANGELOG.md). Direction: [ROADMAP.md](ROADMAP.md).
+commit. History of findings and decisions: [changelog.d/](changelog.d/), one file per finding (`uv run scripts/dev/changelog.py` prints them as one; [CHANGELOG.md](CHANGELOG.md) says how). Direction: [ROADMAP.md](ROADMAP.md).
 
 Last updated 2026-12-09 (programs 11, 11b and 12 recorded; disease targets and two chaining rules
 added to the core). The findings list below was last revised 2026-11-01.
