@@ -57,11 +57,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **C19-b Point old "see CHANGELOG <date>" references at fragments** (tiny, optional; from C19). Docs and Lean comments
   say "CHANGELOG 2026-10-27 (M1)"; `ls changelog.d/2026-10-27-*` finds them, so only fix if someone gets lost. Lean
   comments left alone on purpose (editing `Derivation.lean` rebuilds most of the library).
-- **C16-c Measure the other Attack and Attack2 modules theorem by theorem** (code, small; from C16-b, PR 281).
-  Only both Neurogenesis modules have been split; `Attack2.Amyloid` ran at 6.5 GB on 2026-12-17. Run
-  `uv run scripts/dev/theorem_peaks.py <file> - <theorems>` and put `decide_each` (it now splits `List.filter`
-  equations too) on any theorem well above the file's no-proof floor. `Attack2.Neurogenesis` (6.2 GiB) is the
-  next peak after it.
+- **C16-d Split `review_kind_flips` per verdict, then measure `Attack2.Neurogenesis` and the rest** (code, small; from
+  C16-c, PR 291). `Attack2.Amyloid` now peaks at 7.7 GiB (15.3 before; the board's 6.5 GB was wrong), set by
+  `review_kind_flips` (7.6 GiB alone): each of its 5 `kindDiffs` entries is 63 verdicts in one kernel check; a lemma
+  that `kindDiffs` is `[]` iff each verdict pair agrees, or a `decide_each` that splits `flatMap`/`filterMap`, would cut
+  it. Then `Attack2.Neurogenesis` (6.2 GiB) and the other 15 modules, unmeasured. Each theorem alone costs about
+  60 s of floor here; measure in groups of 6 first (`changelog.d/2026-12-18-C16-c.md`).
 
 - **G3.15ad-d Should a chain ending at a step-symptom count for the steps share?** (decide, tiny; from G3.15ad-b). PR 261
   keeps such a step a step: branches that end there do not light the steps on them. Today no chain ends at one of the 4
