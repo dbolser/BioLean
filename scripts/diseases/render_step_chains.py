@@ -170,6 +170,7 @@ def main(argv: list[str] | None = None) -> int:
     ends = [s for s in step_links if s.target.startswith("p_")]
     step_links = [s for s in step_links if not s.target.startswith("p_")]
     ends += [s for lp, sp in symptoms for s in stated(lp, sp, "symptoms" if multi else None)]
+    ends = list(dict.fromkeys(ends))  # a file given as both --steps and --symptoms ends each chain once
     text, counts = render(step_links, ends, stated(jl, js, "genes"), imports, ns, source, treatments,
                           through)  # fmt: skip
     Path(a.out).write_text(text, encoding="utf-8")

@@ -312,3 +312,7 @@ def test_render_step_chains_one_skeleton_file(tmp_path: Path) -> None:
                  "--out", str(out)]) == 0
     text = out.read_text(encoding="utf-8")
     assert "def chain_a_b_b_w :=" in text and "def chain_a_b_b_c :=\n  viaProcess (lit a_b) (lit b_c)" in text
+    # The skeleton file given as --symptoms too: its `p_` links end each chain once, not as two chains of one name.
+    assert main(["--steps", str(sk), str(sks), "--symptoms", str(sk), str(sks), "--joins", str(jl), str(js),
+                 "--out", str(out)]) == 0
+    assert out.read_text(encoding="utf-8").count("def chain_a_b_b_w :=") == 1
