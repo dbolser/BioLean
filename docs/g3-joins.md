@@ -9032,6 +9032,64 @@ Rerun (cached):
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
 
+## G3.21a-n: colorectal, the 4 one-support genes chased; SMAD7 joins, gene floor 12.7 -> 14.5 percent
+
+**Genes 7 -> 8 of 55 (12.7 -> 14.5 percent): SMAD7 joined; the colorectal measure rises 12.7 -> 14.5, genes still the
+floor-setter, now one gene short of symptoms (14.8, 8 of 54).** Before this, genes set the lowest share and symptoms
+sat just above (G3.21a-l). Because the measure is the minimum of the four shares, only raising genes above 14.8 (9 of
+55) moves it off genes — placing more symptoms cannot. The four genes at exactly 1 sound support (APC, SMAD4, SMAD7,
+TGFBR2) were the only gene lever, so all four were chased with the wider Opus search G3.17e-a-next used (G3.17n-b
+lever: Opus searcher *and* checker, 24 papers a link, `--keep-earlier --search-anyway`). Europe PMC full text timed
+out, so PMC copies were read for the rest.
+
+**Rule 4 (step out before grinding): could an import remove this? No** — same answer as G3.17e-a-next. These genes are
+already GO-placed on their steps; what is missing is two sound directional quotes (D5), and Open Targets / Monarch /
+GO-CAM supply scores, edges and PMIDs, not a directional quote read from text, so at best candidate seeds.
+
+| gene | step (sign) | sound support | sound refute | result |
+|---|---|---|---|---|
+| **SMAD7** | seed-and-soil (lowers negative regulation of immune response) | 5 (42478557, 42204565, 43084099, 41956539, 43155490*) | 3 (43155490*, 42650029, 42920913) | **joins**, contested |
+| **APC** | WNT/RAS cooperation (lowers) | 1 (30459318) | 0 | stays out |
+| **SMAD4** | EMT invasion (lowers) | 1 (42014683, in-CRC) | 2 (29483830 mammary, 30741461 ESCC) | stays out, dual role |
+| **TGFBR2** | angiogenesis (raises) | 1 (27080303) | 0 | stays out, sign confirmed |
+
+\* 43155490 carries both a supporting and a refuting sentence — a same-paper contested source. Excluding it SMAD7 has
+4 clean distinct supporting papers, still at the bar.
+
+**SMAD7 joins but is genuinely contested.** Its supports say SMAD7 inhibits TGF-β's immunosuppressive effect on T and
+NK cells (so SMAD7 lowers the immunosuppressive seed-and-soil step); its refutes say SMAD7 knockdown triggers
+anti-cancer immunity (so SMAD7 is immunosuppressive). SMAD7's immune-microenvironment role is bidirectional in the
+literature. It crosses the 2-paper bar (5 distinct supports), so g3.py counts it, but the verdict layer keeps it
+unsupported/contested, not established.
+
+**TGFBR2's sign decided (G3.17e-a-next-tgfbr2 resolved): "raises angiogenesis" stands.** The one CRC in-vivo sound
+quote (27080303) groups TGFBR2 with VEGFA and HIF1α as "tumor angiogenesis-inducing genes", corroborating the GO ISS
+sign. The MSI-inactivation worry is TGFBR2's separate tumour-suppressor role (frameshift), a different axis; no sound
+quote ties TGFBR2 loss to reduced angiogenesis. TGFBR2 waits only on a second paper, not on a sign flip.
+
+**Audit of G3.17e-a-next's 4 recovered marks (G3.17e-a-next-audit resolved).** Opus reread: AXIN2 and PIK3CA clean
+(in-CRC); ERBB2 direction-sound but all 5 supports class-level / off-tissue pathway statements (weakest join, counts
+under the off-tissue rule); BMP2 split even within CRC (7 support / 4 refute), crosses the bar but flagged contested by
+the verdict layer. All four kept.
+
+**Verdicts (g3.py readout):** colorectal 40 links, 30 meeting the 2-quote bar (was 29), established 18, contested 3,
+refuted 0; links with a sound quote against 6/40 (was 5); human evidence 33/149. Only `JoinStatements.lean` evidence
+lists changed; `Joins.lean` unchanged (one derivation per gene with any statement; the bar is applied by g3.py).
+`scripts/dev/lake.sh build Diseases` (3316 jobs) and `uv run pytest -q` (561 passed, 4 skipped) green. Cost: Opus
+search ~$3.75, Opus check ~$1.88, ~$5.64 total. No person other than this Opus pass has checked the marks. Next lever:
+APC is the last gene that could flip the floor to symptoms (G3.21a-n-a); otherwise the gene ceiling is 8 of 55 and the
+next move is symptoms (the "presents with" decision, G3.21a-m, Blocked on Dan).
+
+Rerun (cached), `D=data/evidence/colorectal_cancer/joins`:
+
+    uv run python scripts/evidence/link_evidence.py run --ids "G-APC,G-SMAD4,G-SMAD7,G-TGFBR2" \
+        --links data/evidence/colorectal_cancer_join_links.json --out $D \
+        --searcher-model opus --checker-model opus --max-papers 24 --keep-earlier --search-anyway \
+        --link-workers 2 --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
 ## G3.25: Open Targets' europepmc papers as gene-link seeds (closed, not adopted)
 
 **Question (rule 4).** The gene-link searches query PubMed one gene at a time and often run dry at 18 to 26 papers.
