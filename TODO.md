@@ -52,7 +52,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
-- **G3.21a-d-i-g `review` flags first-vote rows judged against an older statement** (small; from G3.21a-d-i-e). Marks
+- **G3.21a-d-i-i `review` flags first-vote rows judged against an older statement** (small; from G3.21a-d-i-e). Marks
   rows now record the statement their checker judged (`statement` column), and `--recheck` skips a moved link's
   verdicts. A link moved by hand with no search (CLNK, G3.4e) keeps first-vote rows judged on its old step. `review`
   could name such rows too. `docs/g3-joins.md`, "G3.21a-d-i-e".
