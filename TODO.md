@@ -52,6 +52,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **G3.25 Step out: seed gene links from Open Targets' literature evidence** (decide + code, small; coordinator,
+  2026-12-18). Genes set the lowest share in T2D, asthma, CAD, colorectal, Alzheimer's, MS and T1D, and each gene is
+  chased by hand-written PubMed searches that often run dry at 18 to 26 papers. Open Targets' "europepmc" datasource
+  already lists, per gene and disease, the papers whose sentences co-mention them (with the sentences). Try it on one
+  disease's short genes: do its papers give sound quotes the PubMed searches missed? If yes, make it the default seed
+  source for gene links. Record the sample result here.
 - **G3.13n-a Parkinson's: frequent falls one paper short; myoclonus's intrinsic route** (small; from G3.13n). Symptoms
   34 of 58 set Parkinson's lowest share. Frequent falls hangs off postural instability (1 paper, 42723749, at 44 read);
   the literature says "falls" far more than "recurrent falls", so try a second symptom-to-symptom link off freezing of
