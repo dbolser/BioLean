@@ -1,0 +1,3 @@
+checklist	item_id	item_label	lean_entity	lean_curie	note
+symptoms	HP:0034712	Decreased circulating alpha-mannosidase activity	s_man2b1LysosomalAlphaMannosidaseDeficiency		G3.15k; the checklist symptom is the first DisMech step "MAN2B1 lysosomal alpha-mannosidase deficiency" itself (alpha-mannosidase activity, DECREASED) measured in blood, reached by the joined gene's link MAN2B1 lowers it (g3.step_symptom_reached), as Fabry's HP:0034864. A judgement: the step names the lysosomal enzyme, the term its activity in the circulation
+symptoms	HP:4000190	Reduced leukocyte alpha-mannosidase activity	s_man2b1LysosomalAlphaMannosidaseDeficiency		G3.15k; as HP:0034712: step 1 measured in leukocytes (the diagnostic assay of the lysosomal enzyme)
