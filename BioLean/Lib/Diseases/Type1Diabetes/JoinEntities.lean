@@ -16,4 +16,13 @@ def g_ctsh : Entity .gene := ⟨"HGNC:2535", "CTSH"⟩
 def g_il10 : Entity .gene := ⟨"HGNC:5962", "IL10"⟩
 def g_ptpn2 : Entity .gene := ⟨"HGNC:9650", "PTPN2"⟩
 
+-- Checklist treatments, step and sign from ChEMBL mechanism of action
+-- (data/diseases/joins/type_1_diabetes_treatment_mechanisms.tsv), task G3.17h-a-next-2.
+def insulinGlargine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201497", "insulin glargine"⟩
+def insulinDetemir : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL2104391", "insulin detemir"⟩
+def insulinIcodec : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL4594581", "insulin icodec"⟩
+def teplizumab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1743078", "teplizumab"⟩
+def sotagliflozin : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL3039507", "sotagliflozin"⟩
+def dasiglucagon : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL4650274", "dasiglucagon"⟩
+
 end BioLean.Diseases.Type1Diabetes

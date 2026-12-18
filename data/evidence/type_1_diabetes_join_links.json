@@ -1,118 +1,226 @@
 {
-  "_about": "G3.17m: type 1 diabetes's join links, registered by `gene_steps.py links` from the DisMech skeleton (BioLean.Lib.Diseases.Type1Diabetes). One link per checklist gene, treatment or symptom joined to a step.",
-  "context": "type 1 diabetes",
-  "lean": {
-    "imports": [
-      "BioLean",
-      "BioLean.Lib.Diseases.Type1Diabetes.JoinEntities"
-    ],
-    "namespace": "BioLean.Diseases.Type1Diabetes"
+ "_about": "G3.17m: type 1 diabetes's join links, registered by `gene_steps.py links` from the DisMech skeleton (BioLean.Lib.Diseases.Type1Diabetes). One link per checklist gene, treatment or symptom joined to a step.",
+ "context": "type 1 diabetes",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Type1Diabetes.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.Type1Diabetes"
+ },
+ "links": [
+  {
+   "id": "G-CTSH",
+   "checklist": "genes",
+   "item_id": "HGNC:2535",
+   "item_label": "CTSH",
+   "dismech_step": "6",
+   "agent": "CTSH (Pro-cathepsin H)",
+   "effect": "lowers",
+   "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
+   "meaning": "CTSH (Pro-cathepsin H): its normal product lowers autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "GO places it on step 6 by T cell mediated cytotoxicity (GO:0001913) (IEA; ISS); sign from decision: G3.17h: cathepsin H is anti-apoptotic in beta cells (PMID 24982147: CTSH overexpression protects islets from cytokine-induced apoptosis via lower JNK/p38 and BIM; the rs3825932 risk allele lowers CTSH and speeds progression), so its normal product lowers autoimmune beta-cell destruction; GO's \"T cell mediated cytotoxicity\" (ISS) reads the wrong direction",
+   "lean": {
+    "name": "gene_CTSH_autoimmuneDestructionOfBetaCells",
+    "text": "CTSH lowers autoimmune destruction of beta cells",
+    "claim": ".effect g_ctsh .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "need": 2
   },
-  "links": [
-    {
-      "id": "G-CTSH",
-      "checklist": "genes",
-      "item_id": "HGNC:2535",
-      "item_label": "CTSH",
-      "dismech_step": "6",
-      "agent": "CTSH (Pro-cathepsin H)",
-      "effect": "lowers",
-      "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
-      "meaning": "CTSH (Pro-cathepsin H): its normal product lowers autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
-      "basis": "GO places it on step 6 by T cell mediated cytotoxicity (GO:0001913) (IEA; ISS); sign from decision: G3.17h: cathepsin H is anti-apoptotic in beta cells (PMID 24982147: CTSH overexpression protects islets from cytokine-induced apoptosis via lower JNK/p38 and BIM; the rs3825932 risk allele lowers CTSH and speeds progression), so its normal product lowers autoimmune beta-cell destruction; GO's \"T cell mediated cytotoxicity\" (ISS) reads the wrong direction",
-      "lean": {
-        "name": "gene_CTSH_autoimmuneDestructionOfBetaCells",
-        "text": "CTSH lowers autoimmune destruction of beta cells",
-        "claim": ".effect g_ctsh .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
-      },
-      "need": 2
-    },
-    {
-      "id": "G-IFIH1",
-      "checklist": "genes",
-      "item_id": "HGNC:18873",
-      "item_label": "IFIH1",
-      "dismech_step": "5",
-      "agent": "IFIH1 (Interferon-induced helicase C domain-containing protein 1)",
-      "effect": "raises",
-      "target": "The type I interferon response that drives beta cell injury (the step Interferon-Driven Beta Cell Response)",
-      "meaning": "IFIH1 (Interferon-induced helicase C domain-containing protein 1): its normal product raises the type I interferon response that drives beta cell injury (the step Interferon-Driven Beta Cell Response). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
-      "basis": "GO places it on step 5 by defense response to virus (GO:0051607); antiviral innate immune response (GO:0140374) (IBA; IDA; IEA); sign from decision: G3.17h: moved from step 3 (persistent islet enteroviral infection, where GO gives conflicting signs: defense response to virus vs negative regulation of viral genome replication, and the antiviral reading points the wrong way for disease) to step 5: MDA5 senses enteroviral RNA and drives the islet type I interferon response (the step), and T1D risk alleles are gain-of-function, raising interferon signalling",
-      "lean": {
-        "name": "gene_IFIH1_interferonDrivenBetaCellResponse",
-        "text": "IFIH1 raises the type I interferon response that drives beta cell injury",
-        "claim": ".effect g_ifih1 .pos (.phenotype s_interferonDrivenBetaCellResponse)"
-      },
-      "seed_pmids": [
-        "15563593",
-        "21478870",
-        "33727702",
-        "40184173"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-IL10",
-      "checklist": "genes",
-      "item_id": "HGNC:5962",
-      "item_label": "IL10",
-      "dismech_step": "6",
-      "agent": "IL10 (Interleukin-10)",
-      "effect": "lowers",
-      "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
-      "meaning": "IL10 (Interleukin-10): its normal product lowers autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
-      "basis": "GO places it on step 6 by positive regulation of immunoglobulin production (GO:0002639); regulation of isotype switching (GO:0045191) (IGI; NAS); sign from decision: G3.17h: IL-10 is the canonical anti-inflammatory and immunoregulatory cytokine and is protective in type 1 diabetes, so its normal product lowers autoimmune beta-cell destruction; GO's positive regulation of immunoglobulin production reads only its B-cell help side",
-      "lean": {
-        "name": "gene_IL10_autoimmuneDestructionOfBetaCells",
-        "text": "IL10 lowers autoimmune destruction of beta cells",
-        "claim": ".effect g_il10 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
-      },
-      "seed_pmids": [
-        "22962438"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-PTPN2",
-      "checklist": "genes",
-      "item_id": "HGNC:9650",
-      "item_label": "PTPN2",
-      "dismech_step": "5",
-      "agent": "PTPN2 (Tyrosine-protein phosphatase non-receptor type 2)",
-      "effect": "lowers",
-      "target": "The type I interferon response that drives beta cell injury (the step Interferon-Driven Beta Cell Response)",
-      "meaning": "PTPN2 (Tyrosine-protein phosphatase non-receptor type 2): its normal product lowers the type I interferon response that drives beta cell injury (the step Interferon-Driven Beta Cell Response). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
-      "basis": "GO places it on step 5 by regulation of type I interferon-mediated signaling pathway (GO:0060338); negative regulation of type I interferon-mediated signaling pathway (GO:0060339) (IEA; IMP); sign from GO",
-      "lean": {
-        "name": "gene_PTPN2_interferonDrivenBetaCellResponse",
-        "text": "PTPN2 lowers the type I interferon response that drives beta cell injury",
-        "claim": ".effect g_ptpn2 .neg (.phenotype s_interferonDrivenBetaCellResponse)"
-      },
-      "seed_pmids": [
-        "11909529"
-      ],
-      "need": 2
-    },
-    {
-      "id": "G-TYK2",
-      "checklist": "genes",
-      "item_id": "HGNC:12440",
-      "item_label": "TYK2",
-      "dismech_step": "5",
-      "agent": "TYK2 (Non-receptor tyrosine-protein kinase TYK2)",
-      "effect": "raises",
-      "target": "The type I interferon response that drives beta cell injury (the step Interferon-Driven Beta Cell Response)",
-      "meaning": "TYK2 (Non-receptor tyrosine-protein kinase TYK2): its normal product raises the type I interferon response that drives beta cell injury (the step Interferon-Driven Beta Cell Response). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
-      "basis": "GO places it on step 5 by type I interferon-mediated signaling pathway (GO:0060337) (IDA; TAS); sign from GO",
-      "lean": {
-        "name": "gene_TYK2_interferonDrivenBetaCellResponse",
-        "text": "TYK2 raises the type I interferon response that drives beta cell injury",
-        "claim": ".effect g_tyk2 .pos (.phenotype s_interferonDrivenBetaCellResponse)"
-      },
-      "seed_pmids": [
-        "8232552"
-      ],
-      "need": 2
-    }
-  ]
+  {
+   "id": "G-IFIH1",
+   "checklist": "genes",
+   "item_id": "HGNC:18873",
+   "item_label": "IFIH1",
+   "dismech_step": "5",
+   "agent": "IFIH1 (Interferon-induced helicase C domain-containing protein 1)",
+   "effect": "raises",
+   "target": "The type I interferon response that drives beta cell injury (the step Interferon-Driven Beta Cell Response)",
+   "meaning": "IFIH1 (Interferon-induced helicase C domain-containing protein 1): its normal product raises the type I interferon response that drives beta cell injury (the step Interferon-Driven Beta Cell Response). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "GO places it on step 5 by defense response to virus (GO:0051607); antiviral innate immune response (GO:0140374) (IBA; IDA; IEA); sign from decision: G3.17h: moved from step 3 (persistent islet enteroviral infection, where GO gives conflicting signs: defense response to virus vs negative regulation of viral genome replication, and the antiviral reading points the wrong way for disease) to step 5: MDA5 senses enteroviral RNA and drives the islet type I interferon response (the step), and T1D risk alleles are gain-of-function, raising interferon signalling",
+   "lean": {
+    "name": "gene_IFIH1_interferonDrivenBetaCellResponse",
+    "text": "IFIH1 raises the type I interferon response that drives beta cell injury",
+    "claim": ".effect g_ifih1 .pos (.phenotype s_interferonDrivenBetaCellResponse)"
+   },
+   "seed_pmids": [
+    "15563593",
+    "21478870",
+    "33727702",
+    "40184173"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-IL10",
+   "checklist": "genes",
+   "item_id": "HGNC:5962",
+   "item_label": "IL10",
+   "dismech_step": "6",
+   "agent": "IL10 (Interleukin-10)",
+   "effect": "lowers",
+   "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
+   "meaning": "IL10 (Interleukin-10): its normal product lowers autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "GO places it on step 6 by positive regulation of immunoglobulin production (GO:0002639); regulation of isotype switching (GO:0045191) (IGI; NAS); sign from decision: G3.17h: IL-10 is the canonical anti-inflammatory and immunoregulatory cytokine and is protective in type 1 diabetes, so its normal product lowers autoimmune beta-cell destruction; GO's positive regulation of immunoglobulin production reads only its B-cell help side",
+   "lean": {
+    "name": "gene_IL10_autoimmuneDestructionOfBetaCells",
+    "text": "IL10 lowers autoimmune destruction of beta cells",
+    "claim": ".effect g_il10 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "seed_pmids": [
+    "22962438"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-PTPN2",
+   "checklist": "genes",
+   "item_id": "HGNC:9650",
+   "item_label": "PTPN2",
+   "dismech_step": "5",
+   "agent": "PTPN2 (Tyrosine-protein phosphatase non-receptor type 2)",
+   "effect": "lowers",
+   "target": "The type I interferon response that drives beta cell injury (the step Interferon-Driven Beta Cell Response)",
+   "meaning": "PTPN2 (Tyrosine-protein phosphatase non-receptor type 2): its normal product lowers the type I interferon response that drives beta cell injury (the step Interferon-Driven Beta Cell Response). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "GO places it on step 5 by regulation of type I interferon-mediated signaling pathway (GO:0060338); negative regulation of type I interferon-mediated signaling pathway (GO:0060339) (IEA; IMP); sign from GO",
+   "lean": {
+    "name": "gene_PTPN2_interferonDrivenBetaCellResponse",
+    "text": "PTPN2 lowers the type I interferon response that drives beta cell injury",
+    "claim": ".effect g_ptpn2 .neg (.phenotype s_interferonDrivenBetaCellResponse)"
+   },
+   "seed_pmids": [
+    "11909529"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-TYK2",
+   "checklist": "genes",
+   "item_id": "HGNC:12440",
+   "item_label": "TYK2",
+   "dismech_step": "5",
+   "agent": "TYK2 (Non-receptor tyrosine-protein kinase TYK2)",
+   "effect": "raises",
+   "target": "The type I interferon response that drives beta cell injury (the step Interferon-Driven Beta Cell Response)",
+   "meaning": "TYK2 (Non-receptor tyrosine-protein kinase TYK2): its normal product raises the type I interferon response that drives beta cell injury (the step Interferon-Driven Beta Cell Response). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "GO places it on step 5 by type I interferon-mediated signaling pathway (GO:0060337) (IDA; TAS); sign from GO",
+   "lean": {
+    "name": "gene_TYK2_interferonDrivenBetaCellResponse",
+    "text": "TYK2 raises the type I interferon response that drives beta cell injury",
+    "claim": ".effect g_tyk2 .pos (.phenotype s_interferonDrivenBetaCellResponse)"
+   },
+   "seed_pmids": [
+    "8232552"
+   ],
+   "need": 2
+  },
+  {
+   "id": "T-insulinGlargine",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201497",
+   "item_label": "INSULIN GLARGINE",
+   "dismech_step": "7",
+   "drug_class": "insulin or insulin analogue (insulin receptor agonist)",
+   "chembl_mechanism": "Insulin receptor agonist",
+   "agent": "Insulin glargine",
+   "effect": "lowers",
+   "target": "Insulin deficiency (the step Insulin Deficiency), by supplying insulin",
+   "meaning": "The drug is an insulin analogue (insulin receptor agonist): it supplies insulin / binds and activates the insulin receptor, so it replaces the insulin the pancreas no longer makes and corrects the insulin deficiency of type 1 diabetes. The quote itself must name the drug and say that it provides insulin, is an insulin (analogue), or binds or activates the insulin receptor (receptor autophosphorylation, IRS-1 or Akt phosphorylation, insulin replacement). A quote that only reports HbA1c, blood glucose, hypoglycaemia or dosing, without the insulin-provision mechanism, is not the link.",
+   "lean": {
+    "name": "drug_insulinGlargine_insulinDeficiency",
+    "text": "insulin glargine lowers insulin deficiency",
+    "claim": ".effect insulinGlargine .neg (.phenotype s_insulinDeficiency)"
+   }
+  },
+  {
+   "id": "T-insulinDetemir",
+   "checklist": "treatments",
+   "item_id": "CHEMBL2104391",
+   "item_label": "INSULIN DETEMIR",
+   "dismech_step": "7",
+   "drug_class": "insulin or insulin analogue (insulin receptor agonist)",
+   "chembl_mechanism": "Insulin receptor agonist",
+   "agent": "Insulin detemir",
+   "effect": "lowers",
+   "target": "Insulin deficiency (the step Insulin Deficiency), by supplying insulin",
+   "meaning": "The drug is an insulin analogue (insulin receptor agonist): it supplies insulin / binds and activates the insulin receptor, so it replaces the insulin the pancreas no longer makes and corrects the insulin deficiency of type 1 diabetes. The quote itself must name the drug and say that it provides insulin, is an insulin (analogue), or binds or activates the insulin receptor (receptor autophosphorylation, IRS-1 or Akt phosphorylation, insulin replacement). A quote that only reports HbA1c, blood glucose, hypoglycaemia or dosing, without the insulin-provision mechanism, is not the link.",
+   "lean": {
+    "name": "drug_insulinDetemir_insulinDeficiency",
+    "text": "insulin detemir lowers insulin deficiency",
+    "claim": ".effect insulinDetemir .neg (.phenotype s_insulinDeficiency)"
+   }
+  },
+  {
+   "id": "T-insulinIcodec",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4594581",
+   "item_label": "INSULIN ICODEC",
+   "dismech_step": "7",
+   "drug_class": "insulin or insulin analogue (insulin receptor agonist)",
+   "chembl_mechanism": "Insulin receptor agonist",
+   "agent": "Insulin icodec",
+   "effect": "lowers",
+   "target": "Insulin deficiency (the step Insulin Deficiency), by supplying insulin",
+   "meaning": "The drug is an insulin analogue (insulin receptor agonist): it supplies insulin / binds and activates the insulin receptor, so it replaces the insulin the pancreas no longer makes and corrects the insulin deficiency of type 1 diabetes. The quote itself must name the drug and say that it provides insulin, is an insulin (analogue), or binds or activates the insulin receptor (receptor autophosphorylation, IRS-1 or Akt phosphorylation, insulin replacement). A quote that only reports HbA1c, blood glucose, hypoglycaemia or dosing, without the insulin-provision mechanism, is not the link.",
+   "lean": {
+    "name": "drug_insulinIcodec_insulinDeficiency",
+    "text": "insulin icodec lowers insulin deficiency",
+    "claim": ".effect insulinIcodec .neg (.phenotype s_insulinDeficiency)"
+   }
+  },
+  {
+   "id": "T-teplizumab",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1743078",
+   "item_label": "TEPLIZUMAB",
+   "dismech_step": "6",
+   "drug_class": "anti-CD3 monoclonal antibody (T-cell modulator)",
+   "chembl_mechanism": "T-cell surface glycoprotein CD3 epsilon chain modulator",
+   "agent": "Teplizumab",
+   "effect": "lowers",
+   "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
+   "meaning": "The drug is an anti-CD3 (CD3 epsilon) monoclonal antibody that modulates autoreactive T cells (blunts CD8+ effector T-cell responses, promotes exhaustion or regulatory T cells), so it lowers the T-cell-mediated autoimmune destruction of pancreatic beta cells and preserves beta-cell function / C-peptide or delays clinical type 1 diabetes. The quote itself must name the drug (teplizumab, anti-CD3, OKT3-gamma1 ala-ala, hOKT3gamma1) and say that it reduces the autoimmune/T-cell attack on beta cells, preserves beta-cell function or C-peptide, or delays type 1 diabetes onset through immune modulation. A quote that only reports adverse events, dosing or HbA1c is not the link.",
+   "lean": {
+    "name": "drug_teplizumab_autoimmuneDestruction",
+    "text": "teplizumab lowers autoimmune destruction of beta cells",
+    "claim": ".effect teplizumab .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   }
+  },
+  {
+   "id": "T-sotagliflozin",
+   "checklist": "treatments",
+   "item_id": "CHEMBL3039507",
+   "item_label": "SOTAGLIFLOZIN",
+   "dismech_step": "8",
+   "drug_class": "SGLT2 (and SGLT1) inhibitor",
+   "chembl_mechanism": "Sodium/glucose cotransporter 2 (and 1) inhibitor",
+   "agent": "Sotagliflozin",
+   "effect": "lowers",
+   "target": "Hyperglycemia (the step Hyperglycemia)",
+   "meaning": "The drug lowers raised blood glucose by inhibiting the sodium-glucose cotransporter 2 (SGLT2; sotagliflozin also inhibits intestinal SGLT1), so that more glucose is lost in the urine and less is reabsorbed. The quote itself must name the drug and say that it inhibits SGLT2 (or SGLT1/SGLT2) and lowers blood glucose or increases urinary glucose excretion. A quote that only reports HbA1c, body weight, blood pressure or cardiovascular/renal outcomes, without the SGLT-inhibition glucose-lowering mechanism, is not the link.",
+   "lean": {
+    "name": "drug_sotagliflozin_hyperglycemia",
+    "text": "sotagliflozin lowers hyperglycemia",
+    "claim": ".effect sotagliflozin .neg (.phenotype s_hyperglycemia)"
+   }
+  },
+  {
+   "id": "T-dasiglucagon",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4650274",
+   "item_label": "DASIGLUCAGON HYDROCHLORIDE",
+   "dismech_step": "8",
+   "drug_class": "glucagon receptor agonist (rescue for severe hypoglycaemia)",
+   "chembl_mechanism": "Glucagon receptor agonist",
+   "agent": "Dasiglucagon",
+   "effect": "raises",
+   "target": "Blood glucose (the step Hyperglycemia), raised to rescue hypoglycaemia",
+   "meaning": "The drug is a glucagon receptor agonist that raises blood glucose by stimulating hepatic glycogenolysis and gluconeogenesis; it is given to rescue severe hypoglycaemia (an effect opposite to the disease, so its sign here is 'raises'). The quote itself must name the drug (dasiglucagon) and say that it activates the glucagon receptor and raises blood glucose or hepatic glucose output. A quote that only reports formulation, stability, dosing or adverse events is not the link.",
+   "lean": {
+    "name": "drug_dasiglucagon_hyperglycemia",
+    "text": "dasiglucagon raises blood glucose",
+    "claim": ".effect dasiglucagon .pos (.phenotype s_hyperglycemia)"
+   }
+  }
+ ]
 }

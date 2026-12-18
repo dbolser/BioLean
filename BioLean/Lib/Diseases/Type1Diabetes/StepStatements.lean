@@ -1,0 +1,144 @@
+import BioLean
+import BioLean.Lib.Diseases.Type1Diabetes
+
+/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/type_1_diabetes/steps/marks.tsv`. Do not edit by hand.
+Only quotes the checker marked sound are used; each note is the quote, found word for word in
+the cited paper. No person has checked these marks. -/
+
+namespace BioLean.Diseases.Type1Diabetes
+
+def st_geneticSusceptibility_autoimmuneDestructionOfBetaCells : Statement where
+  id := "st_geneticSusceptibility_autoimmuneDestructionOfBetaCells"
+  text := "genetic susceptibility raises autoimmune destruction of beta cells"
+  claim := .effect s_geneticSusceptibility .pos (.phenotype s_autoimmuneDestructionOfBetaCells)
+  evidence := [
+    { pmid := 42496430, year := 2026, kind := .review, polarity := .supports, note := "Certain HLA variants significantly increase the risk of T1DM by making the immune system more likely to mistakenly attack the body’s own pancreatic β-cells." }
+  ]
+
+-- st_environmentalTriggers_interferonDrivenBetaCellResponse: no sound quote, no statement.
+
+-- st_environmentalTriggers_persistentLowGradeIsletEnteroviralInfection: no sound quote, no statement.
+
+-- st_environmentalTriggers_gutPancreasLymphNodeCrosstalk: no sound quote, no statement.
+
+-- st_environmentalTriggers_autoimmuneDestructionOfBetaCells: no sound quote, no statement.
+
+-- st_persistentLowGradeIsletEnteroviralInfection_interferonDrivenBetaCellResponse: no sound quote, no statement.
+
+-- st_gutPancreasLymphNodeCrosstalk_autoimmuneDestructionOfBetaCells: no sound quote, no statement.
+
+-- st_interferonDrivenBetaCellResponse_autoimmuneDestructionOfBetaCells: no sound quote, no statement.
+
+def st_autoimmuneDestructionOfBetaCells_insulinDeficiency : Statement where
+  id := "st_autoimmuneDestructionOfBetaCells_insulinDeficiency"
+  text := "autoimmune destruction of beta cells raises insulin deficiency"
+  claim := .effect s_autoimmuneDestructionOfBetaCells .pos (.phenotype s_insulinDeficiency)
+  evidence := [
+    { pmid := 11473026, year := 2001, kind := .inVitro, polarity := .supports, note := "Type 1 diabetes generally results from autoimmune destruction of pancreatic islet beta-cells, with consequent absolute insulin deficiency and complete dependence on exogenous insulin treatment." },
+    { pmid := 11596660, year := 2001, kind := .review, polarity := .supports, note := "Type I (insulin-dependent) diabetes mellitus is caused by an autoimmune destruction of the insulin producing beta cells, resulting in insulin deficiency." },
+    { pmid := 22454627, year := 2012, kind := .review, polarity := .supports, note := "Unlike type 2 diabetes which is caused by the loss of insulin sensitivity, type 1 diabetes (T1D) is manifested by the absolute deficiency of insulin secretion due to the loss of β mass by autoimmune response against β-cell self-antigens." },
+    { pmid := 29514095, year := 2018, kind := .observational, polarity := .supports, note := "The long-standing view of T1D pathogenesis was that autoimmune β cell destruction resulted in complete loss of pancreatic insulin secretion." },
+    { pmid := 31792456, year := 2019, kind := .observational, polarity := .supports, note := "Viruses are implicated in autoimmune destruction of pancreatic islet β cells, which results in insulin deficiency and type 1 diabetes (T1D) 1-4 ." },
+    { pmid := 37111467, year := 2023, kind := .review, polarity := .supports, note := "Type 1 diabetes mellitus (T1D) is an autoimmune disease characterized by progressive and irreversible autoimmune destruction of pancreatic beta cell islets, resulting in absolute insulin deficiency." },
+    { pmid := 39594662, year := 2024, kind := .review, polarity := .supports, note := "In T1D, autoimmune destruction of beta cells results in insulin deficiency, which in turn may dysregulate alpha cell function, leading to elevated glucagon levels and impaired glucose homeostasis." },
+    { pmid := 40734585, year := 2025, kind := .review, polarity := .supports, note := "Type 1 diabetes is characterized by autoimmune destruction of pancreatic β‐cells, leading to absolute insulin deficiency, and represents about 5%–10% of diagnosed cases of diabetes." },
+    { pmid := 41147756, year := 2025, kind := .inVitro, polarity := .supports, note := "Type 1 Diabetes (T1D) is characterized by autoimmune destruction of pancreatic beta cells, resulting in insulin deficiency." },
+    { pmid := 41258222, year := 2025, kind := .observational, polarity := .supports, note := "Type 1 diabetes (T1D) results from a T cell-driven autoimmune process that leads to destruction of the majority of pancreatic beta cells, leading to insulin deficiency1." },
+    { pmid := 42789098, year := 2027, kind := .review, polarity := .supports, note := "Childhood- and adult-onset type 1 diabetes share a common autoimmune pathogenesis, defined by diabetes autoantibody positivity and progressive beta cell destruction, ultimately leading to insulin deficiency." }
+  ]
+
+def st_insulinDeficiency_hyperglycemia : Statement where
+  id := "st_insulinDeficiency_hyperglycemia"
+  text := "insulin deficiency raises hyperglycemia"
+  claim := .effect s_insulinDeficiency .pos (.phenotype s_hyperglycemia)
+  evidence := [
+    { pmid := 21423183, year := 2011, kind := .observational, polarity := .supports, note := "For instance, by the time relative insulin deficiency manifests itself as hyperglycemia and the diagnosis of type 2 diabetes is made, significant pancreatic α-cell insufficiency has already occurred1." },
+    { pmid := 28138367, year := 2017, kind := .review, polarity := .supports, note := "Insulin deficiency results in elevated blood glucose levels (hyperglycemia) and impaired metabolism of carbohydrates, fat and proteins." },
+    { pmid := 43027859, year := 2026, kind := .review, polarity := .supports, note := "Insulin deficiency is observed as post-prandial hyperglycemia due to delayed early insulin secretion [631]." }
+  ]
+
+def st_insulinDeficiency_impairedGlucoseUtilization : Statement where
+  id := "st_insulinDeficiency_impairedGlucoseUtilization"
+  text := "insulin deficiency raises impaired glucose utilization"
+  claim := .effect s_insulinDeficiency .pos (.phenotype s_impairedGlucoseUtilization)
+  evidence := [
+    { pmid := 42368513, year := 2026, kind := .mechanistic, polarity := .supports, note := "Administration of STZ at 50 mg/kg is known to induce experimental diabetes primarily through selective damage to pancreatic β-cells, resulting in insulin deficiency and hyperglycemia. This in turn impairs glucose metabolism in peripheral tissues and enhances protein catabolism, ultimately contributing to weight loss." }
+  ]
+
+def st_insulinDeficiency_increasedLipolysis : Statement where
+  id := "st_insulinDeficiency_increasedLipolysis"
+  text := "insulin deficiency raises increased lipolysis"
+  claim := .effect s_insulinDeficiency .pos (.phenotype s_increasedLipolysis)
+  evidence := [
+    { pmid := 41281883, year := 2025, kind := .review, polarity := .supports, note := "Among them, insulin deficiency is believed to contribute to severe HTG by over-activating lipolysis, increasing FFA levels, and suppressing lipoprotein lipase, leading to decreased clearance of very low density lipoprotein (VLDL) and chylomicrons." },
+    { pmid := 41961206, year := 2026, kind := .review, polarity := .supports, note := "Hyperlipolytic states driven by insulin deficiency, inflammation, or hormonal excess often associate with insulin resistance despite reduced adiposity." },
+    { pmid := 41963916, year := 2026, kind := .review, polarity := .supports, note := "Conversely, low insulin levels—as seen in untreated type 1 diabetes—permit ongoing lipolysis and do not support lipogenesis, resulting in weight loss." },
+    { pmid := 42807966, year := 2026, kind := .observational, polarity := .supports, note := "When insulin is lacking, unchecked lipolysis increases the delivery of free fatty acids to the liver, where they are converted to acetoacetate and β‐hydroxybutyrate." },
+    { pmid := 42984684, year := 2026, kind := .observational, polarity := .supports, note := "Patients with T1DM are insulin-dependent, and absolute insulin deficiency results in increased lipolysis, free fatty acid transport to the liver, and increased fatty acid metabolism." },
+    { pmid := 43044660, year := 2026, kind := .observational, polarity := .supports, note := "Thus, SGLT2i can exacerbate insulin-insufficiency and hyperglucagonemia in type 2 diabetes, which, in the right setting, can promote lipolysis and ketogenesis and lead to ketoacidosis." }
+  ]
+
+def st_hyperglycemia_glucosuria : Statement where
+  id := "st_hyperglycemia_glucosuria"
+  text := "hyperglycemia raises glycosuria"
+  claim := .effect s_hyperglycemia .pos (.phenotype p_glucosuria)
+  evidence := [
+    { pmid := 39082939, year := 2024, kind := .mechanistic, polarity := .supports, note := "In conditions such as overt hyperglycemia (beyond the renal glucose threshold), genetic loss of glucose transporters like GLUT2 (de Souza Cordeiro et al., 2021; de Souza Cordeiro et al., 2022; Sakamoto et al., 2000) or SGLT2 (Kleta et al., 2004), and/or renal dysfunction, glucose is excreted in the urine." },
+    { pmid := 41479824, year := 2025, kind := .review, polarity := .supports, note := "B: Glucosuria occurs when glucose reabsorption in the proximal tubule is inhibited or when the plasma glucose concentration exceeds the kidney threshold for glucose reabsorption." },
+    { pmid := 42676592, year := 2026, kind := .review, polarity := .supports, note := "In diabetes mellitus, chronic hyperglycemia can exceed the tubular reabsorptive capacity. Once plasma glucose concentrations surpass the tubular transport maximum historically termed the “renal threshold” glucose begins to spill into the urine, producing measurable glucosuria." }
+  ]
+
+def st_hyperglycemia_polyuria : Statement where
+  id := "st_hyperglycemia_polyuria"
+  text := "hyperglycemia raises polyuria"
+  claim := .effect s_hyperglycemia .pos (.phenotype p_polyuria)
+  evidence := [
+    { pmid := 27297342, year := 2016, kind := .review, polarity := .supports, note := "While lowering glucose concentrations will ameliorate immediate symptoms of hyperglycemia (polyuria, polydipsia, and weight loss) and longer term microvascular disease, there is less evidence for targeting HbA1c to lower cardiovascular risk." },
+    { pmid := 41631218, year := 2025, kind := .observational, polarity := .supports, note := "HHS results from relative insulin deficiency with relative absence of ketosis, leading to osmotic diuresis from hyperglycemia." },
+    { pmid := 43027859, year := 2026, kind := .review, polarity := .supports, note := "Plasma glucose criteria include fasting plasma glucose (FPG) level and two-hour plasma glucose (2 h PG) level during a 75 g oral glucose tolerance test (OGTT); it can also be indicated by characteristic symptoms of hyperglycemia, such as polyuria, polydipsia, unexplained weight loss, or a hyperglycemic crisis, such as diabetic ketoacidosis (DKA) or a hyperglycemic hyperosmolar state (HHS) [6]." }
+  ]
+
+def st_hyperglycemia_polydipsia : Statement where
+  id := "st_hyperglycemia_polydipsia"
+  text := "hyperglycemia raises polydipsia"
+  claim := .effect s_hyperglycemia .pos (.phenotype p_polydipsia)
+  evidence := [
+    { pmid := 42643696, year := 2026, kind := .observational, polarity := .supports, note := "Polydipsia is a hallmark symptom of metabolic abnormalities in diabetes and is not merely a response to dehydration. It is primarily driven by osmotic diuresis caused by hyperglycemia." }
+  ]
+
+-- st_hyperglycemia_diabeticKetoacidosisDKA: no sound quote, no statement.
+
+-- st_impairedGlucoseUtilization_weightLoss: no sound quote, no statement.
+
+-- st_impairedGlucoseUtilization_fatigue: no sound quote, no statement.
+
+def st_erStressAndUnfoldedProteinResponse_autoimmuneDestructionOfBetaCells : Statement where
+  id := "st_erStressAndUnfoldedProteinResponse_autoimmuneDestructionOfBetaCells"
+  text := "er stress and unfolded protein response raises autoimmune destruction of beta cells"
+  claim := .effect s_erStressAndUnfoldedProteinResponse .pos (.phenotype s_autoimmuneDestructionOfBetaCells)
+  evidence := [
+    { pmid := 41915459, year := 2026, kind := .review, polarity := .supports, note := "IR and β-cell compensation: increased insulin demand drives β-cell hypersecretion, leading to oxidative and ER stress that enhances autoimmune β-cell injury." },
+    { pmid := 42907150, year := 2026, kind := .review, polarity := .supports, note := "Under conditions of inflammatory, metabolic, viral, or endoplasmic reticulum (ER) stress, β-cells undergo adaptive and maladaptive responses that can enhance their immunogenicity and susceptibility to immune-mediated killing [10,11]." }
+  ]
+
+def st_increasedLipolysis_diabeticKetoacidosisDKA : Statement where
+  id := "st_increasedLipolysis_diabeticKetoacidosisDKA"
+  text := "increased lipolysis raises diabetic ketoacidosis (dka)"
+  claim := .effect s_increasedLipolysis .pos (.phenotype s_diabeticKetoacidosisDKA)
+  evidence := [
+    { pmid := 7476323, year := 1995, kind := .mechanistic, polarity := .supports, note := "Insulin deficiency as seen in insulin-dependent diabetes mellitus causes an activation of lipolysis in adipose tissue that results in hydrolysis of stored triglycerides and release of large amounts of fatty acids into the plasma, leading to diabetic ketoacidosis (DKA)." },
+    { pmid := 12668546, year := 2003, kind := .review, polarity := .supports, note := "Associated with elevated levels of counterregulatory hormones, insulin deficiency can trigger hepatic glucose production and reduced glucose uptake, resulting in hyperglycemia, and can also stimulate lipolysis and ketogenesis, resulting in ketoacidosis." },
+    { pmid := 42704622, year := 2026, kind := .observational, polarity := .supports, note := "Moreover, SGLT2 inhibitors mimic fasting state shifting metabolism toward enhanced lipolysis and ketogenesis. They reduce insulin levels and increase glucagon concentrations, creating a hormonal environment that favours accelerated hepatic ketone production. This metabolic shift can deepen the degree of ketoacidosis once it begins, thereby lowering pH more profoundly than in patients not taking these agents." }
+  ]
+
+-- st_chronicComplications_diabeticRetinopathy: no sound quote, no statement.
+
+-- st_chronicComplications_diabeticNeuropathy: no sound quote, no statement.
+
+-- st_chronicComplications_diabeticNephropathy: no sound quote, no statement.
+
+-- st_chronicComplications_coronaryArteryDisease: no sound quote, no statement.
+
+-- st_chronicComplications_stroke: no sound quote, no statement.
+
+end BioLean.Diseases.Type1Diabetes
