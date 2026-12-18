@@ -50,9 +50,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.12r-d Cystic fibrosis: symptom coverage (the floor)** (small/bulk; from G3.12r-c). With azithromycin joined, CF treatments are 11/11 and genes 1/1; the lowest share is now **symptoms, 8/21 (38.1%)** — CF's coverage floor and the only lever left to raise the disease above 90%. Thirteen HPO symptoms are mapped but uncovered. Pick the ones with a clear model step (e.g. the respiratory and pancreatic-tail terms) and search for 2 sound quotes each (D3/D4 rules). `docs/g3-joins.md`, coverage via `uv run python scripts/coverage/g3.py --disease cystic_fibrosis`.
+  Claimed by Opus 5.5 (branch t3/g3-12r-d-cf-symptom-coverage), 2026-12-18.
+
 ## Ready
 
-- **G3.12r-d Cystic fibrosis: symptom coverage (the floor)** (small/bulk; from G3.12r-c). With azithromycin joined, CF treatments are 11/11 and genes 1/1; the lowest share is now **symptoms, 8/21 (38.1%)** — CF's coverage floor and the only lever left to raise the disease above 90%. Thirteen HPO symptoms are mapped but uncovered. Pick the ones with a clear model step (e.g. the respiratory and pancreatic-tail terms) and search for 2 sound quotes each (D3/D4 rules). `docs/g3-joins.md`, coverage via `uv run python scripts/coverage/g3.py --disease cystic_fibrosis`.
 - **G3.23-a Symptom proposer: learn from accepted placements, then try it on one more disease** (small, code; from
   G3.23). `symptom_proposer.py` puts a hand step first for 18 of 33 hand-placed Rett and Alzheimer's terms (55
   percent), but on Alzheimer's no better than always picking the busiest step, because its skeleton links only 3
