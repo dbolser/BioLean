@@ -6534,6 +6534,63 @@ Rerun (cached), `S=rett_syndrome`:
         --quotes data/evidence/$S/all-quotes.tsv --out data/evidence/$S/opus --checker-model opus --workers 4
     # then G3.15b's review and skeleton_chains.py commands
 
+## G3.15ag: Rett syndrome, secondary microcephaly and the soma-size step
+
+**Rett syndrome's lowest share 23.9 to 26.1 percent (symptoms 11 to 12 of 46); steps 9 to 10 of 10.** Secondary
+microcephaly joins on one primary Mecp2 mouse paper that names the patients' microcephaly, not only a small brain (D5),
+and step 7 (reduced neuronal soma size) joins with it, since its incoming link was already sound (G3.15ac). Gene and
+treatment do not move. 23 chains (22 before). The one symptom left in the model is global developmental delay
+(G3.15ae-a, Blocked on Dan); the model's ceiling is 13 of 46.
+
+**Route (2026-12-18).** The lead searched PMC full text sentence by sentence: Europe PMC queries (Rett or MECP2, a head
+term: microcephaly, head circumference, head growth or head size, and a neuron term: soma, cell body, neuronal size,
+small neurons, dendritic), the top 200 and 400 hits with a PMC id, each full text fetched by NCBI PMC `efetch` (466
+papers), keeping sentences that hold both a head term and a soma or dendrite term. A PubMed abstract search (405 Rett or
+MECP2 abstracts naming a head term) gave only lists of features (12768363, 11738840: "decreased brain growth and reduced
+size of individual neurons"). The primary neuropathology papers the task named (Bauman 1995, Armstrong 1995) are not in
+PMC; their abstracts name brain, not head. 6 sentences that tie soma size to the head were added as hand seeds
+(`HAND_SEEDS["rett_syndrome"]` in `skeleton_links.py` and the link's `seed_pmids`), read with `--max-papers 0
+--keep-earlier`: Opus extraction, Haiku checker, then `check --checker-model opus` over every quote of the links file
+(169), then the lead's D5 read. No keyword search was needed past the seeds. Model calls about $5.5 (the whole-file Opus
+recheck $5.15).
+
+| pmid | kind | Haiku | Opus | kept |
+|---|---|---|---|---|
+| 23659895 | primary (Mecp2 mouse models), background sentence | sound | sound | yes |
+| 36253345 | primary (MECP2-null human stem-cell neurons) | no | no | no |
+| 36430969 | primary (patient stem-cell neurons), background sentence | no | no | no |
+| 31284522 | review | no | no | no |
+| 25792865 | primary (Git1 null mice), G3.15ac | no | no | no |
+| 22119903 | primary (Mecp2 T158A mice), G3.15ae | no | no | no |
+
+- **Kept:** "As both reduced dendritic outgrowth and soma size are believed to contribute to RTT patient microcephaly
+  and reduced soma size has been reported in RTT post-mortem tissue (Bauman et al., 1995), we also measured soma size in
+  our Mecp2 mutation mice at both early- and late-symptomatic time points" (23659895, Wang et al. 2013). It names the
+  head sign in patients ("RTT patient microcephaly"; Rett's microcephaly is the acquired kind, so it counts as secondary)
+  and says smaller somas contribute to it. Hedged ("believed to"), kept under today's practice (option b of the hedge
+  question), and it is the paper's motivation, citing Bauman 1995.
+- **Turned down:** 36253345, "decreased average soma area ... recapitulating the known classic RTT-associated phenotypes
+  that are implicated in microcephaly", with unchanged soma area "consistent with the normal head circumference" of the
+  preserved-speech variant: Opus read "implicated in" as loose and the target as microcephaly in general. The lead would
+  have kept it (the second sentence pairs normal soma with normal head size in the same disease), but one paper meets
+  Rett's bar, so the checkers' mark stands. 36430969 and 31284522 say "associated"; 25792865 and 22119903 as before.
+- **Not added:** a second route, spine density -> microcephaly. 23659895's sentence also names reduced dendritic outgrowth,
+  which the spine-density step counts, so a hand link could join on the same quote; it would not move a share
+  (microcephaly is joined) and so was left.
+- **Cautions.** No person has checked the mark. The one quote is a hedged background sentence; if a person turns it
+  down, 36253345 is the next candidate. `paper_versions.py`: no preprint or twin (one new PMID).
+
+Rerun (cached), `S=rett_syndrome`:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/${S}_links.json \
+        --ids reducedNeuronalSomaSize__secondaryMicrocephaly --out data/evidence/$S/links --searcher-model opus \
+        --checker-model haiku --rejected data/evidence/$S/rejected.tsv --recheck data/evidence/$S/opus \
+        --keep-earlier --max-papers 0 --link-workers 1
+    cp data/evidence/$S/links/marks.tsv data/evidence/$S/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/${S}_links.json \
+        --quotes data/evidence/$S/all-quotes.tsv --out data/evidence/$S/opus --checker-model opus --workers 4
+    # then G3.15b's review and skeleton_chains.py commands
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11

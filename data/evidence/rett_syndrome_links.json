@@ -236,7 +236,13 @@
    "meaning": "In Rett syndrome, reduced neuronal soma size leads to secondary microcephaly (acquired or postnatal microcephaly, deceleration of head growth). First end: a quote names it if it names smaller neuronal cell bodies (reduced soma, cell body or nuclear size of neurons; small, densely packed neurons). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
    "seed_pmids": [
     "25792865",
-    "42360756"
+    "42360756",
+    "23659895",
+    "36253345",
+    "31284522",
+    "36430969",
+    "25595448",
+    "33840455"
    ],
    "lean": {
     "name": "st_reducedNeuronalSomaSize_secondaryMicrocephaly",

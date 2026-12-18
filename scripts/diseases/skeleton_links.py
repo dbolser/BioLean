@@ -112,7 +112,9 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "reducedSynapseAndDendriticSpineDensity__autisticBehavior": ["41742408", "34781058", "32332993", "33550075", "23483716"],
         "alteredNeuronalCalciumSignalingAndElectrophysiology__bruxism": ["38829611", "11874505", "25889171", "26022906", "23794697"],
         "dysregulatedNeuronalGeneExpression__reducedNeuronalSomaSize": ["16446138", "27781091"],
-        "reducedNeuronalSomaSize__secondaryMicrocephaly": ["25792865", "42360756"],
+        "reducedNeuronalSomaSize__secondaryMicrocephaly": ["25792865", "42360756",
+                                                         # PMC full-text sentence search, G3.15ag
+                                                         "23659895", "36253345", "31284522", "36430969", "25595448", "33840455"],
     },
     # G3.15p-gaucher-next-c: the top Europe PMC hits of a proximity query (not read by a person)
     "gaucher_disease": {"boneInfarction__bonePain": ["42304509", "36327675", "37240780", "41546876"]},
