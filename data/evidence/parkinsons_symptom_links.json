@@ -1,5 +1,5 @@
 {
- "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first. G3.13c adds sleep disturbance (aggregation, step 4), anxiety and fatigue (DisMech's raphe step 11 for anxiety, stated in Lean as lowered serotonergic synaptic transmission, which is what the quotes measure, as striatal dopamine is for step 2; step 11 itself is not joined) and dyskinesia (levodopa: a treatment-to-symptom link, as dyskinesia in Parkinson's is mostly levodopa-induced). G3.13d adds falls, axial, limb and leg dystonia and hypometric saccades (basal ganglia circuit, step 3) and urinary incontinence, nocturia and neurogenic bladder (striatal dopamine, step 2, as urinary urgency), and gives hyposmia, anosmia and constipation 'imported_pmids': DisMech's papers and the papers earlier searches quoted for them, read before any new search (scripts/diseases/symptom_seeds.py merges them after HPO's). G3.13e adds depression by the serotonergic route (S-depressionSerotonin, DisMech step 11). G3.13i adds links for checklist symptoms with none: spastic/hyperactive bladder (striatal dopamine, step 2), gait imbalance, postural tremor and focal dystonia (basal ganglia circuit, step 3), neuronal loss in the CNS, cerebral cortical atrophy and global brain atrophy (alpha-synuclein aggregation, step 4); chronic constipation is a hand link in parkinsons_step_links.json (enteric alpha-synuclein seeding, as constipation). G3.13n adds links for 4 of the 12 checklist symptoms still with none: frequent falls and loss of ambulation as symptom-to-symptom links off postural instability (chained onto circuit_instability), myoclonus off levodopa (a treatment-to-symptom link, as dyskinesia) and diplopia off basal ganglia circuit dysfunction (step 3).",
+ "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first. G3.13c adds sleep disturbance (aggregation, step 4), anxiety and fatigue (DisMech's raphe step 11 for anxiety, stated in Lean as lowered serotonergic synaptic transmission, which is what the quotes measure, as striatal dopamine is for step 2; step 11 itself is not joined) and dyskinesia (levodopa: a treatment-to-symptom link, as dyskinesia in Parkinson's is mostly levodopa-induced). G3.13d adds falls, axial, limb and leg dystonia and hypometric saccades (basal ganglia circuit, step 3) and urinary incontinence, nocturia and neurogenic bladder (striatal dopamine, step 2, as urinary urgency), and gives hyposmia, anosmia and constipation 'imported_pmids': DisMech's papers and the papers earlier searches quoted for them, read before any new search (scripts/diseases/symptom_seeds.py merges them after HPO's). G3.13e adds depression by the serotonergic route (S-depressionSerotonin, DisMech step 11). G3.13i adds links for checklist symptoms with none: spastic/hyperactive bladder (striatal dopamine, step 2), gait imbalance, postural tremor and focal dystonia (basal ganglia circuit, step 3), neuronal loss in the CNS, cerebral cortical atrophy and global brain atrophy (alpha-synuclein aggregation, step 4); chronic constipation is a hand link in parkinsons_step_links.json (enteric alpha-synuclein seeding, as constipation). G3.13n adds links for 4 of the 12 checklist symptoms still with none: frequent falls and loss of ambulation as symptom-to-symptom links off postural instability (chained onto circuit_instability), myoclonus off levodopa (a treatment-to-symptom link, as dyskinesia) and diplopia off basal ganglia circuit dysfunction (step 3). G3.13n-a adds two second links: freezing of gait raises frequent falls (symptom to symptom, chained onto circuit -> freezing of gait, as postural instability's link) and alpha-synuclein aggregation raises myoclonus (step 4, the disease's own route beside levodopa's).",
  "context": "Parkinson's disease",
  "lean": {
   "imports": [
@@ -1509,6 +1509,48 @@
     }
    },
    "seed_pmids": []
+  },
+  {
+   "id": "S-frequentFallsFreezing",
+   "checklist": "symptoms",
+   "item_id": "HP:0002359",
+   "item_label": "Frequent falls",
+   "dismech_step": "",
+   "agent": "Freezing of gait",
+   "effect": "raises",
+   "target": "Frequent falls",
+   "meaning": "Freezing of gait (sudden brief episodes in which the feet feel glued to the floor, at gait initiation, turning or in narrow spaces) causes frequent, recurrent falls in Parkinson's disease: a symptom-to-symptom link, chained onto the derivation that reaches freezing of gait (basal ganglia circuit dysfunction raises freezing of gait), as postural instability raises frequent falls. The quote itself must name freezing of gait (or freezing, freezers, FOG) and frequent, recurrent or repeated falls (or recurrent fallers), and say that freezing causes, leads to, predicts or raises the risk of them. Falls, fall risk or falling with no word that they recur or are frequent is the broader symptom, not this one. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "freezing_frequentFalls",
+    "text": "freezing of gait raises frequent falls",
+    "claim": ".effect freezingOfGait .pos (.phenotype frequentFalls)",
+    "entity": "frequentFalls",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_freezingOfGait)"
+    }
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-myoclonusAggregation",
+   "checklist": "symptoms",
+   "item_id": "HP:0001336",
+   "item_label": "Myoclonus",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Myoclonus",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites, alpha-synuclein aggregates or inclusions), in the cortex above all, causes myoclonus (sudden brief shock-like jerks, often cortical myoclonus) in Parkinson's disease, including SNCA (PARK1) Parkinson's and Parkinson's disease dementia or dementia with Lewy bodies, the Lewy body diseases. This is the disease's own route, beside levodopa raises myoclonus. The quote itself must name alpha-synuclein or Lewy pathology (or SNCA mutation or multiplication as the cause of the aggregation) and myoclonus (or myoclonic jerks), and say that the pathology causes, underlies or correlates with the myoclonus. Myoclonus in a disease with no Lewy pathology (multiple system atrophy's glial inclusions, Alzheimer's, corticobasal degeneration), myoclonus caused by a drug, or Lewy pathology found without myoclonus, is not the link. A list of the features of an SNCA family or of a Lewy body disease, with no word of cause, is not the link.",
+   "lean": {
+    "name": "aggregation_myoclonus",
+    "text": "alpha-synuclein aggregation raises myoclonus",
+    "claim": ".effect inclusionAssembly .pos (.phenotype myoclonus)",
+    "entity": "myoclonus"
+   },
+   "seed_pmids": [
+    "16964263"
+   ]
   }
  ]
 }
