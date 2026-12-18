@@ -10,6 +10,6 @@ open Derivation
 def join_gene_IFIH1_interferonDrivenBetaCellResponse : Derivation (.effect g_ifih1 .pos (.phenotype s_interferonDrivenBetaCellResponse)) := lit gene_IFIH1_interferonDrivenBetaCellResponse
 -- gene_IL10_autoimmuneDestructionOfBetaCells: no statement, no join.
 -- gene_PTPN2_interferonDrivenBetaCellResponse: no statement, no join.
--- gene_TYK2_interferonDrivenBetaCellResponse: no statement, no join.
+def join_gene_TYK2_interferonDrivenBetaCellResponse : Derivation (.effect g_tyk2 .pos (.phenotype s_interferonDrivenBetaCellResponse)) := lit gene_TYK2_interferonDrivenBetaCellResponse
 
 end BioLean.Diseases.Type1Diabetes

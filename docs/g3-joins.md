@@ -8257,3 +8257,55 @@ genetic association.
 **Next steps.** Full-text rerun when Europe PMC is up; a TYK2 re-search (`--ids G-TYK2 --max-papers 24`) once the
 network is healthy, since its search returned only 1 paper; IFIH1 is one supporting paper short of the bar. Commands
 as G3.17g-a with the type_1_diabetes paths.
+
+## G3.17g-a-next: MS and T1D gene links reread, TYK2 unstarved by a query-translation fix
+
+**Type 1 diabetes genes 0 to 2 of 31 (0.0 to 6.5 percent); MS genes unchanged at 1 of 15 (6.7 percent).** Europe
+PMC still 503 from this machine, so the G3.24 PubMed fallback again (abstracts; Opus rechecks every found quote,
+G3.15o). Both diseases' lowest share stays 0.0 percent: symptoms, treatments and steps are still unsearched.
+
+**T1D: IFIH1 and TYK2 both reach the bar.**
+
+| | genes |
+|---|---|
+| **Joined, 2+ supporting papers (2):** | IFIH1 (30567413 + 32635205, a review: loss-of-function MDA5 lowers basal and virus-induced IFN-α/β), TYK2 (6: 28062922, 32476252, 36289205, 37854597, 40335415, 41480350 — human and stem-cell beta cells, TYK2 knockdown or inhibition cuts IFNα-induced HLA class I, ER stress, STAT1/2 phosphorylation and CXCL10) |
+| **No sound quote:** | CTSH, IL10, PTPN2 (abstracts only, unchanged) |
+
+**TYK2's earlier "starved to 1 paper" was a query-translation bug, not the flapping network.** The Haiku searcher
+wrote `TITLE/ABSTRACT:(TYK2 AND (interferon OR IFN) AND (...))`. `pubmed_query` could not read it: its field regex
+`_EPMC_FIELD` matched only one level of parentheses, and `TITLE/ABSTRACT:` is not a field it knows, so the raw string
+passed through to PubMed unchanged and matched nothing. Fix (`scripts/evidence/link_evidence.py`): the value regex now
+allows one level of nesting, and `TITLE/ABSTRACT:`/`TITLE/ABS:` is normalised to Europe PMC's `TITLE_ABS:` before
+translation; a bracketed group then loses its prefix and searches all fields (the documented behaviour). After
+deleting the 8 stale empty search records (`source: pubmed`, `TITLE%2FABSTRACT`, TYK2) from the HTTP cache, TYK2's
+re-search read 16 papers and Opus kept 6 supports. Test in `tests/test_pubmed_fallback.py`.
+
+**MS: all three one-short genes stay one short even at 48 papers.** CBLB, GATA3 and TNFSF14 were reread at
+`--max-papers 24` then `48`; the PubMed searches were exhausted at ~18-26 papers and proposed no second supporting
+quote. GATA3 gained one sound *refuting* quote (24463292: GATA3-transgenic mice had less meningitis and spinal-cord
+demyelination), so its link now reads **contested** (1 support, 1 refute). CBLB (36185364) and TNFSF14 (23720813)
+remain at one support each. So MS genes are still 1 of 15 (IL7R only).
+
+**Next steps.** A full-text rerun once Europe PMC is healthy may still move MS's three (the abstract-only PubMed
+floor is the ceiling here); T1D's three no-quote genes (CTSH, IL10, PTPN2) likewise. MS symptoms, treatments and
+steps and T1D symptoms, treatments and steps are the untouched checklists holding both lowest shares at 0.
+
+    # MS: the three one-short genes at 24, then 48 (as G3.17i); then Opus rechecks every quote, review, render.
+    D=data/evidence/multiple_sclerosis/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/multiple_sclerosis_join_links.json \
+        --out $D --rejected $D/rejected.tsv --searcher-model haiku --checker-model haiku --max-papers 24 --keep-earlier \
+        --ids G-CBLB,G-GATA3,G-TNFSF14 --link-workers 2 --refetch-pubmed \
+        --lean BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean   # repeat with --max-papers 48
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/multiple_sclerosis_join_links.json \
+        --quotes $D/marks.tsv --out ${D}-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/multiple_sclerosis_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/multiple_sclerosis_join_links.json \
+        BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean BioLean/Lib/Diseases/MultipleSclerosis/Joins.lean
+    # T1D: IFIH1 reread + TYK2 re-search (the fix lets TYK2's queries return papers); same check/review/render.
+    D=data/evidence/type_1_diabetes/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/type_1_diabetes_join_links.json \
+        --out $D --rejected $D/rejected.tsv --searcher-model haiku --checker-model haiku --max-papers 24 --keep-earlier \
+        --ids G-IFIH1,G-TYK2 --link-workers 2 --refetch-pubmed \
+        --lean BioLean/Lib/Diseases/Type1Diabetes/JoinStatements.lean

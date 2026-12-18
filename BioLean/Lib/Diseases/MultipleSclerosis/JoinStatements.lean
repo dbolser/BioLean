@@ -26,6 +26,7 @@ def gene_GATA3_demyelination : Statement where
   text := "GATA3 raises autoreactive T cell activation that drives demyelination"
   claim := .effect g_gata3 .pos (.phenotype s_demyelination)
   evidence := [
+    { pmid := 24463292, year := 2014, kind := .mechanistic, polarity := .refutes, note := "Histologically, GATA3-tg mice had decreased levels of meningitis and demyelination in the spinal cord, and anti-inflammatory cytokine profiles immunologically, however both groups developed similar levels of MOG-specific lymphoproliferative responses." },
     { pmid := 37449212, year := 2023, kind := .mechanistic, polarity := .supports, note := "Early deletion of Gata3 in three complimentary conditional knockout models by Cre-ERT2, hCd2 Cre and Tbx21 Cre, respectively, limited the pathogenicity of Th17 cells during EAE, which was correlated with a defect in generating pathogenic T-bet-expressing Th17 cells." }
   ]
 
