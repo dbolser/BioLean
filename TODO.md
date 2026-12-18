@@ -52,6 +52,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **C16-e Measure the 15 unmeasured Attack/Attack2 modules, then split the next peak** (code, small; from C16-d).
+  Measured so far (peak resident, `/usr/bin/time -v`): `Attack2.Neurogenesis` 5.9 GiB (set by `one_out_S2`, 5.5
+  alone), `Attack2.Amyloid` 5.4 GiB (theorem unknown; `am18_cascade` was 9.8 alone before C16-c split it),
+  `Attack.Neurogenesis` 4.4 GiB. Unmeasured: `Attack.{Amyloid, Chemiosmosis09, Hpylori, Junkdna, Rediscovery,
+  Rivals03, Sirtuins, Weights10a}`, `Attack2.{Chemiosmosis09, Hpylori, Junkdna, Rediscovery, Rivals03, Sirtuins,
+  Weights10a}`, `Proto.AttackRules`. They are cached, so use `scripts/dev/lake.sh env lean <file>`, not `build`; each
+  takes 7 to 37 min, so plan two or three sessions. Any module over 6 GiB: `theorem_peaks.py` its theorems in groups of
+  6, then `decide_each` (now splits `filter` and `filterMap`) on the heavy ones (`changelog.d/2026-12-18-C16-d.md`).
+
 - **C20 `seed_papers_with_sound_support` goes stale after a recheck** (code, tiny; CodeRabbit on PR 297).
   `retained_summary` keeps the seed pass's `seed_*` keys (`scripts/evidence/link_evidence.py` ~1120), so Gaucher's
   spasticity link says 1 seed paper sound while marks hold 2. Recompute it and `settled_by_seeds` from kept rows and
@@ -75,12 +84,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **C19-b Point old "see CHANGELOG <date>" references at fragments** (tiny, optional; from C19). Docs and Lean comments
   say "CHANGELOG 2026-10-27 (M1)"; `ls changelog.d/2026-10-27-*` finds them, so only fix if someone gets lost. Lean
   comments left alone on purpose (editing `Derivation.lean` rebuilds most of the library).
-- **C16-d Split `review_kind_flips` per verdict, then measure `Attack2.Neurogenesis` and the rest** (code, small; from
-  C16-c, PR 291). `Attack2.Amyloid` now peaks at 7.7 GiB (15.3 before; the board's 6.5 GB was wrong), set by
-  `review_kind_flips` (7.6 GiB alone): each of its 5 `kindDiffs` entries is 63 verdicts in one kernel check; a lemma
-  that `kindDiffs` is `[]` iff each verdict pair agrees, or a `decide_each` that splits `flatMap`/`filterMap`, would cut
-  it. Then `Attack2.Neurogenesis` (6.2 GiB) and the other 15 modules, unmeasured. Each theorem alone costs about
-  60 s of floor here; measure in groups of 6 first (`changelog.d/2026-12-18-C16-c.md`).
 
 - **G3.15ad-d Should a chain ending at a step-symptom count for the steps share?** (decide, tiny; from G3.15ad-b). PR 261
   keeps such a step a step: branches that end there do not light the steps on them. Today no chain ends at one of the 4
