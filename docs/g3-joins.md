@@ -9716,6 +9716,77 @@ Rerun (cached):
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         $L BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
 
+## G3.15k: alpha-mannosidosis, the unjoined symptoms (rule 4, then a random 10)
+
+**Alpha-mannosidosis symptoms 18 to 20 of 92 (19.6 to 21.7 percent), still its lowest share.** Two enzyme-activity
+symptoms join by mapping rows to step 1. A random 10 of the 72 still unjoined found no sentence that names an
+alpha-mannosidosis mechanism, below the bar of 2, so nothing was placed and the ceiling is recorded. Gene 1 of 1,
+treatment 1 of 1 and steps 5 of 5 as before.
+
+**Step out (TODO rule 4).** HPO's is_a and anatomy placements were imported in G3.15p (`symptom_placement.py`); they
+leave 22 of the 92 unplaced. MONDO carries no symptom mechanism. DisMech gives the skeleton, and two checklist
+symptoms are its step 1, MAN2B1 lysosomal alpha-mannosidase deficiency (alpha-mannosidase activity, DECREASED),
+measured in blood: decreased circulating alpha-mannosidase activity (HP:0034712) and reduced leukocyte
+alpha-mannosidase activity (HP:4000190, the diagnostic assay). As Fabry's HP:0034864, a mapping row makes each one the
+step (`data/diseases/mappings/alpha_mannosidosis.tsv`, new, registered in `lean_models.json`), and
+`g3.step_symptom_reached` counts it once an effect link from the gene reaches the step. G3.15i put MAN2B1 on step 2
+(glycoprotein catabolism, from GO), so nothing reached step 1. A second gene join, `G-MAN2B1-deficiency` (MAN2B1 lowers
+the deficiency; `alpha_mannosidosis_join_links.json`), read its 2 seed papers and settled without a search: 3 quotes,
+Haiku and Opus both sound on all 3, 2 papers (40774949: "caused by pathogenic sequence variants in MAN2B1, resulting in
+loss of lysosomal alpha-mannosidase activity"; 42482083: "a genetic mutation in the MAN2B1 gene ... results in a
+deficiency of lysosomal alpha-mannosidase"). A judgement: the step names the lysosomal enzyme, the two terms its
+activity in blood or leukocytes, where it is measured. The parent grouping, abnormal circulating enzyme concentration
+or activity (HP:0012379), was left unmapped; no quote names it.
+
+**Sample.** 10 of the 72 unjoined drawn at random (Python `random.seed(20261218)`; 51 of them are on a skeleton or
+placed link with no sound quote, 21 have no link). For each, 1 to 3 Europe PMC queries restricted to mannosidosis,
+with a proximity query on storage or accumulation where it fit (`"storage hepatosplenomegaly"~8 AND (oligosaccharide
+OR glycoprotein OR mannosidosis)` and the like); the abstract and PMC full text (NCBI efetch) of up to 40 hits read by
+a script that kept sentences naming the symptom and a causal word, then read by the agent.
+
+| symptom (HPO) | papers read | causal sentences | reachable? |
+|---|---|---|---|
+| myopathy (HP:0003198) | 40 | 52 | no (Pompe and other myopathies) |
+| narrow palate (HP:0000189) | 40 | 7 | no (cleft palate in MAN2B2-CDG) |
+| hyperreflexia (HP:0001347) | 40 | 1 | no |
+| hepatosplenomegaly (HP:0001433) | 40 | 14 | only on other diseases: storage "leads to hepatosplenomegaly" in Gaucher (38928715), Niemann-Pick, fucosidosis (39796208) |
+| coarse facial features (HP:0000280) | 40 | 7 | only on another disease: fucosidosis "leads to coarse facial features ... caused by the accumulation of substrates" (39796208) |
+| growth delay (HP:0001510) | 40 | 16 | no (mucolipidosis II, LAL deficiency) |
+| bowing of the long bones (HP:0006487) | 40 | 3 | no (rickets) |
+| abnormal pyramidal sign (HP:0007256) | 40 | 11 | no (general white-matter sentence, 38248465, names spasticity, not a pyramidal sign) |
+| myopia (HP:0000545) | 40 | 7 | no |
+| strabismus (HP:0000486) | 40 | 10 | no (listed for cats with alpha-mannosidosis, 37761886, no cause) |
+
+0 of 10 reached an alpha-mannosidosis sentence with a cause; 2 of 10 reached only sentences about another named storage
+disease, the kind G3.15s and G3.15v question. Below the task's bar of 2, so nothing was placed or searched. Cost:
+Europe PMC and NCBI only, plus $0.17 for the join link (Haiku check and Opus recheck of its 3 quotes).
+
+**Ceiling.** Alpha-mannosidosis's papers list its signs without a cause (G3.15u found the same at 221 papers), so a
+random unjoined symptom almost never has its own sentence (0 of 10 sampled; few of the 72, likely under 7). If Dan's D5 ruling (G3.15v)
+accepts a general storage sentence that names another disease, about 2 in 10 more look reachable (hepatosplenomegaly,
+coarse facial features, both already on skeleton links). Outside the sample, a targeted query found two
+alpha-mannosidosis sentences for decreased circulating immunoglobulin (HP:0004313), unplaced: 36873087, "In patients
+with AM, decreased alpha-mannosidase activity results in ... an impaired immune response with decreased serum IgG
+levels", and 29725868, "the accumulation of mannose-rich oligosaccharides is considered the causative mechanism of
+cellular dysfunction and hypogammaglobulinaemia in AM". It is the one clear next placement (Ready, G3.15k-a).
+Vacuolated lymphocytes (HP:0001922) found only diagnostic sentences ("Because of the blood smear findings (vacuolated
+lymphocytes) ... a lysosomal storage disease was suspected").
+
+Rerun (cached):
+
+    S=alpha_mannosidosis; M=AlphaMannosidosis; L=data/evidence/${S}_join_links.json; D=data/evidence/$S/joins
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids G-MAN2B1-deficiency --out $D \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 12 \
+        --rejected $D/rejected.tsv --keep-earlier --full-text pmc
+    cp $D/marks.tsv $D-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/all-quotes.tsv --out $D-opus \
+        --checker-model opus --workers 4 --full-text pmc   # no --ids
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/$M/JoinStatements.lean \
+        BioLean/Lib/Diseases/$M/Joins.lean
+    uv run python scripts/coverage/g3.py --disease $S
+
 ## G3.21a-n: colorectal, the 4 one-support genes chased; SMAD7 joins, gene floor 12.7 -> 14.5 percent
 
 **Genes 7 -> 8 of 55 (12.7 -> 14.5 percent): SMAD7 joined; the colorectal measure rises 12.7 -> 14.5, genes still the
