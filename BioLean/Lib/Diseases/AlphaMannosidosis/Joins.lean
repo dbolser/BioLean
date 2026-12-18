@@ -8,5 +8,6 @@ open Derivation
 
 -- drug_velmanase_man2b1LysosomalAlphaMannosidaseDeficiency: a treatment stated directly on its target; the statement is the join.
 def join_gene_MAN2B1_mannoseRichOligosaccharideLysosomalStorage : Derivation (.effect g_man2b1 .pos (.process s_mannoseRichOligosaccharideLysosomalStorage)) := lit gene_MAN2B1_mannoseRichOligosaccharideLysosomalStorage
+def join_gene_MAN2B1_man2b1LysosomalAlphaMannosidaseDeficiency : Derivation (.effect g_man2b1 .neg (.phenotype s_man2b1LysosomalAlphaMannosidaseDeficiency)) := lit gene_MAN2B1_man2b1LysosomalAlphaMannosidaseDeficiency
 
 end BioLean.Diseases.AlphaMannosidosis
