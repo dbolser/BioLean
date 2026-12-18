@@ -2948,9 +2948,9 @@ join; steps 1, 2, 3, 4, 7 and 8 lie on a derivation to one of them.
 
 **Links** (`data/evidence/asthma_symptom_links.json`, 8 links, statements in `Asthma/SymptomStatements.lean`). Each
 names the mechanism papers state for one checklist symptom, with the bronchoconstriction or mucus step as agent, so
-chains reuse the 7 stated step links: airway narrowing makes the wheeze sound; mucus hypersecretion triggers cough;
-bronchoconstriction triggers cough (cough-variant asthma); nocturnal bronchoconstriction disturbs sleep; airway
-narrowing is felt as chest tightness; bronchoconstriction limits exercise; airway obstruction drives hyperventilation;
+chains reuse the 7 stated step links: bronchoconstriction makes the wheeze sound; mucus hypersecretion triggers cough;
+bronchoconstriction triggers cough (cough-variant asthma); nocturnal bronchoconstriction disturbs sleep;
+bronchoconstriction is felt as chest tightness; bronchoconstriction limits exercise; airway obstruction drives hyperventilation;
 severe bronchoconstriction causes respiratory distress. A separate file because `skeleton_links.py` rewrites
 `asthma_links.json`. **Seeds:** Europe PMC proximity queries (`"wheeze narrowed airways"~6` and the like, the
 G3.21a-d-g method) and a sentence filter (both ends and a causal word) gave 17 seed papers; a person (this agent)
@@ -2958,7 +2958,7 @@ picked them from the kept sentences.
 
 **Code.** `render_step_chains.py` now takes the steps files' links to a `p_` symptom as chain ends always, and adds
 any `--symptoms` files' links beside them (before, `--symptoms` replaced them). No other disease is affected: no steps
-file used with `--symptoms` has a `p_` link. 412 chain derivations (86 before).
+file used with `--symptoms` has a `p_` link. 412 chain derivations (86 before). Identical symptom links that arrive from both `--steps` and `--symptoms` (one file given as both) end each chain once (review fix); two different links that would name the same chain still stop the run.
 
 **Search.** CLI route (`claude -p` works again): Haiku 5.5 queries, extraction (batches of 2) and checker at 24 papers,
 48 for the 2 still short (hyperventilation, respiratory distress); the 2 one-paper DisMech links (chest tightness,
@@ -2969,23 +2969,35 @@ $1.20 ($0.39 Haiku, $0.81 Opus).
 
 | link | papers with a sound quote |
 |---|---|
-| airway narrowing raises wheezing (hand) | 4: 34650942, 40455409, 39077302, 39998705 (all seeds) |
+| bronchoconstriction raises wheezing (hand; review fix) | 2: 21659974 (seed), 18650915 (4 before, as "airway narrowing", see Cautions) |
 | bronchoconstriction raises cough (hand) | 4: 19930579, 7961323, 22672909, 28718683 (all seeds) |
 | bronchoconstriction raises chest tightness (DisMech, 48 papers) | 4 (1 before) |
 | bronchoconstriction raises reduced exercise tolerance (DisMech, 48 papers) | 4 (1 before) |
 | bronchoconstriction raises exercise intolerance (hand) | 3 |
 | mucus hypersecretion raises cough (hand) | 2: 35143153, 43121197 |
-| airway narrowing raises chest tightness (hand) | 2 |
+| bronchoconstriction raises chest tightness (hand; review fix) | 2: 42795768, 38395082 (2 before, as "airway narrowing") |
 | nocturnal bronchoconstriction, hyperventilation, respiratory distress (hand) | 1 each |
 
-**Cautions.** No person has checked the marks. Four wheeze quotes name airway narrowing from other causes
-(broncholiths, lymphoid tissue, post-tuberculosis fibrosis, inflammation), not smooth muscle contraction: the meaning
-allows narrowing "in general physiology", so the link reads "airway narrowing raises wheezing" on the bronchoconstriction
-step. Several chest tightness quotes are the very sentence shape G3.8n said the checker turns down, a mechanism with a
+**Review fix (PR 285, CodeRabbit).** The wheeze link first read "airway narrowing raises wheezing" and its meaning
+took any narrowing; its 4 quotes named narrowing from broncholiths, lymphoid tissue, post-tuberculosis fibrosis and
+inflammation, not smooth muscle contraction, yet the agent is `s_bronchoconstriction` (smooth muscle contraction).
+The wheeze link (now `S-wheezeBronchoconstriction`, `sy_wheezeBronchoconstriction`) and the hand chest tightness link
+now require bronchoconstriction, bronchospasm or airway smooth muscle contraction (or narrowing the quote ties to it,
+such as exercise-induced bronchoconstriction), and say narrowing from another cause is not the link. Both were
+searched again (Haiku, 24 papers, chest tightness keeping its earlier quotes) and the Haiku-sound quotes rechecked by
+Opus, which kept all 4. Wheeze: 2 papers, 21659974 ("wheeze occurring due to bronchoconstriction, airway
+hyperresponsiveness and mucous hypersecretion", a mechanism list) and 18650915 ("contraction of bronchial smooth
+muscle (producing airflow obstruction and wheezing)"). Chest tightness: 2 papers, 42795768 and 38395082, both a
+mechanism before a symptom list. The counts stay symptoms 4 of 8, steps 6 of 10. Modelling airway narrowing as its own
+entity was the other route; it needs a stated bronchoconstriction-to-narrowing link and adds nothing the tightened
+meaning does not already give.
+
+**Cautions.** No person has checked the marks. Several chest tightness quotes are the very sentence shape G3.8n said the checker turns down, a mechanism with a
 causal word before a symptom list ("airway narrowing leading to ... wheeze, shortness of breath, chest tightness and
 cough", 32317829, 25032820, 39124824, 42795768). Opus kept them, as it kept G3.8n's 15260457; this agent left Opus's
 marks, so chest tightness counts under the current practice. It bears on the open "symptom list" question under
-Blocked on Dan: if lists are ruled out, chest tightness drops (27880056 alone states it plainly) and symptoms fall to 3 of 8.
+Blocked on Dan: if lists are ruled out, chest tightness drops (27880056 alone states it plainly), wheeze drops to 1
+paper (18650915), and symptoms fall to 2 of 8.
 Two cough quotes are method sentences ("bronchoconstriction-triggered cough", 22672909; "cough response to
 bronchoconstriction", 28718683); cough holds on 19930579 and 7961323 without them.
 
@@ -3003,6 +3015,9 @@ Rerun (cached, so free):
     uv run python scripts/evidence/link_evidence.py run --links ${L}_symptom_links.json --out $L/symptoms \
         --ids S-hyperventilation,S-respiratoryDistress --searcher-model haiku --checker-model haiku --batch 2 \
         --keep-earlier --max-papers 48 --rejected $L/symptoms/rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_symptom_links.json --out $L/symptoms \
+        --ids S-wheezeBronchoconstriction,S-chestTightness --keep-earlier --searcher-model haiku --checker-model haiku \
+        --batch 2 --max-papers 24 --link-workers 2 --rejected $L/symptoms/rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/evidence/link_evidence.py run --links ${L}_links.json --out $L/skeleton \
         --ids bronchoconstriction__chestTightness,bronchoconstriction__reducedExerciseTolerance --searcher-model haiku \
         --checker-model haiku --batch 2 --keep-earlier --max-papers 48 --rejected $L/skeleton/rejected.tsv \

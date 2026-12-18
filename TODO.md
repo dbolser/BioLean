@@ -1160,9 +1160,10 @@ Any time:
   unjoined (31 symptom quotes, 2 sound). Options: keep the rule (hand links, G3.8p); or accept a quote that names the
   mechanism, a causal word ("leading to", "causes") and the symptom, even inside a list. The second would also reopen
   Parkinson's and RA symptom quotes. **Update (G3.8p):** in practice the Opus recheck already keeps the second shape
-  (it kept this very sentence, 32317829, and 3 more like it); asthma's chest tightness counts only through them, so
-  choosing the first option takes asthma symptoms from 4 to 3 of 8. Wheezing, cough and exercise intolerance hold on
-  plain causal quotes.
+  (it kept this very sentence, 32317829, and 3 more like it); asthma's chest tightness counts only through them, and
+  wheezing (after the PR 285 review tied it to bronchoconstriction) has one such quote of its two (21659974), so
+  choosing the first option takes asthma symptoms from 4 to 2 of 8. Cough and exercise intolerance hold on plain
+  causal quotes.
 - **May a mapping row count a symptom that is a model step or the disease itself? (G3.10e)** Three of RA's counted
   checklist symptoms are not downstream of any step: autoimmunity (HP:0002960) is step 1 (Autoimmune Response), the term
   "Rheumatoid arthritis" (HP:0001370) is the disease, and abnormality of tumour necrosis factor secretion is step 2 (not

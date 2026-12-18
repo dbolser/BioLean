@@ -5,18 +5,18 @@
  "quotes_from": "data/evidence/asthma/symptoms-opus/haiku-sound.tsv",
  "links": [
   {
-   "link": "S-wheezeNarrowing",
+   "link": "S-wheezeBronchoconstriction",
    "statement": "Bronchoconstriction raises Wheezing",
    "papers_read": null,
-   "quotes_proposed": 4,
-   "quotes_found_in_paper": 4,
-   "sound_supports": 4,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 4,
+   "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.129676,
-   "cost_per_sound_quote_usd": 0.032419
+   "cost_checker_usd": 0.046235,
+   "cost_per_sound_quote_usd": 0.023117
   },
   {
    "link": "S-coughMucus",
@@ -71,8 +71,8 @@
    "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.045409,
-   "cost_per_sound_quote_usd": 0.022705
+   "cost_checker_usd": 0.049373,
+   "cost_per_sound_quote_usd": 0.024687
   },
   {
    "link": "S-exerciseLimitation",
@@ -118,10 +118,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.587725,
+ "cost_checker_usd": 0.508248,
  "links_waiting": 0,
- "sound_quotes": 20,
- "cost_total_usd": 0.587725,
- "cost_per_sound_quote_usd": 0.029386,
- "checker_cost_per_sound_quote_usd": 0.029386
+ "sound_quotes": 18,
+ "cost_total_usd": 0.508248,
+ "cost_per_sound_quote_usd": 0.028236,
+ "checker_cost_per_sound_quote_usd": 0.028236
 }

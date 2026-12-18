@@ -1,5 +1,5 @@
 {
- "_about": "G3.8p: hand-written step-to-symptom links for asthma, beside the 11 DisMech symptom links of asthma_links.json (which skeleton_links.py rewrites). DisMech's symptom links reached 0 symptoms at the 2-paper bar (G3.8n): papers state asthma's symptoms as a list beside the mechanism. These name the mechanism papers do state for each symptom (narrowed airways make the wheeze sound, mucus triggers cough, nocturnal bronchoconstriction wakes patients), with the bronchoconstriction or mucus step as agent so chains reuse the stated step links, and carry seed papers found by Europe PMC proximity search (docs/g3-joins.md, 'G3.8p').",
+ "_about": "G3.8p: hand-written step-to-symptom links for asthma, beside the 11 DisMech symptom links of asthma_links.json (which skeleton_links.py rewrites). DisMech's symptom links reached 0 symptoms at the 2-paper bar (G3.8n): papers state asthma's symptoms as a list beside the mechanism. These name the mechanism papers do state for each symptom (bronchoconstriction makes the wheeze sound, mucus triggers cough, nocturnal bronchoconstriction wakes patients), with the bronchoconstriction or mucus step as agent so chains reuse the stated step links, and carry seed papers found by Europe PMC proximity search (docs/g3-joins.md, 'G3.8p').",
  "context": "asthma",
  "lean": {
   "imports": [
@@ -10,25 +10,22 @@
  },
  "links": [
   {
-   "id": "S-wheezeNarrowing",
+   "id": "S-wheezeBronchoconstriction",
    "checklist": "symptoms",
    "item_id": "HP:0030828",
    "item_label": "Wheezing",
    "agent": "Bronchoconstriction",
    "effect": "raises",
    "target": "Wheezing",
-   "meaning": "Narrowed airways (bronchoconstriction, airway narrowing or airflow obstruction) produce wheeze: air forced through a narrowed airway makes its wall flutter or oscillate, which is the wheeze sound. The quote must name airway narrowing, obstruction or bronchoconstriction (or narrowed airways) and wheeze or wheezing. The quote itself must name both ends (or a plain synonym) and say that the first causes, produces, triggers or underlies the second, in asthma, another airway disease, or in general physiology. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that does not tie this symptom to the mechanism, an association alone, or a drug's effect alone, is not the link.",
+   "meaning": "Bronchoconstriction (airway smooth muscle contraction, bronchospasm) produces wheeze: air forced through the constricted airway makes its wall flutter or oscillate, which is the wheeze sound. The quote must name bronchoconstriction, bronchospasm or airway smooth muscle contraction (or airway narrowing it ties to one of them, such as exercise-induced or methacholine-induced bronchoconstriction) and wheeze or wheezing. Airway narrowing the quote does not tie to bronchoconstriction (narrowing from inflammation, oedema, mucus, fibrosis, scarring, a tumour, a foreign body, broncholiths or lymphoid tissue, or narrowing with no cause given) is not this link: the agent is airway smooth muscle contraction. The quote itself must name both ends (or a plain synonym) and say that the first causes, produces, triggers or underlies the second, in asthma, another airway disease, or in general physiology. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that does not tie this symptom to the mechanism, an association alone, or a drug's effect alone, is not the link.",
    "lean": {
-    "name": "sy_wheezeNarrowing",
-    "text": "airway narrowing raises wheezing",
+    "name": "sy_wheezeBronchoconstriction",
+    "text": "bronchoconstriction raises wheezing",
     "claim": ".effect s_bronchoconstriction .pos (.phenotype p_wheezing)",
     "entity": "p_wheezing"
    },
    "seed_pmids": [
-    "34650942",
-    "40455409",
-    "39077302",
-    "39998705"
+    "21659974"
    ],
    "need": 2
   },
@@ -103,10 +100,10 @@
    "agent": "Bronchoconstriction",
    "effect": "raises",
    "target": "Chest tightness",
-   "meaning": "Bronchoconstriction (airway smooth muscle contraction, airway narrowing) is felt as chest tightness. The quote must name bronchoconstriction or airway narrowing and chest tightness. The quote itself must name both ends (or a plain synonym) and say that the first causes, produces, triggers or underlies the second, in asthma, another airway disease, or in general physiology. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that does not tie this symptom to the mechanism, an association alone, or a drug's effect alone, is not the link.",
+   "meaning": "Bronchoconstriction (airway smooth muscle contraction, bronchospasm) is felt as chest tightness. The quote must name bronchoconstriction, bronchospasm or airway smooth muscle contraction (or airway narrowing it ties to one of them, such as exercise-induced or methacholine-induced bronchoconstriction) and chest tightness. Airway narrowing the quote does not tie to bronchoconstriction (narrowing from inflammation, oedema, mucus, fibrosis, scarring, a tumour, a foreign body, broncholiths or lymphoid tissue, or narrowing with no cause given) is not this link: the agent is airway smooth muscle contraction. The quote itself must name both ends (or a plain synonym) and say that the first causes, produces, triggers or underlies the second, in asthma, another airway disease, or in general physiology. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that does not tie this symptom to the mechanism, an association alone, or a drug's effect alone, is not the link.",
    "lean": {
     "name": "sy_chestTightness",
-    "text": "airway narrowing raises chest tightness",
+    "text": "bronchoconstriction raises chest tightness",
     "claim": ".effect s_bronchoconstriction .pos (.phenotype p_chestTightness)",
     "entity": "p_chestTightness"
    },

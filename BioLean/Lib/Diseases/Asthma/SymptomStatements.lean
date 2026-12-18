@@ -7,15 +7,13 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.Asthma
 
-def sy_wheezeNarrowing : Statement where
-  id := "sy_wheezeNarrowing"
-  text := "airway narrowing raises wheezing"
+def sy_wheezeBronchoconstriction : Statement where
+  id := "sy_wheezeBronchoconstriction"
+  text := "bronchoconstriction raises wheezing"
   claim := .effect s_bronchoconstriction .pos (.phenotype p_wheezing)
   evidence := [
-    { pmid := 34650942, year := 2021, kind := .observational, polarity := .supports, note := "The histopathological basis of wheezing is airway narrowing as a result of inflammation, which can cause swelling, congestion, excess secretion, and scarring." },
-    { pmid := 39077302, year := 2024, kind := .review, polarity := .supports, note := "On physical examination, signs of PTLD may include diminished breath sounds over areas of fibrosis, wheezing due to airway narrowing, and crackles suggestive of airspace disease." },
-    { pmid := 39998705, year := 2025, kind := .observational, polarity := .supports, note := "In the present case, treatment with sirolimus resulted in a reduction in the number of B-lymphocytes in the peripheral blood and alleviated wheezing caused by airway narrowing due to lymphoid tissue proliferation, although prednisolone, which exerts inhibitory effects on NF-κB signaling, failed to prevent disease progression." },
-    { pmid := 40455409, year := 2025, kind := .observational, polarity := .supports, note := "While broncholiths can be a direct cause of wheezing due to the associated airway narrowing, mucosal damage caused by broncholiths or fungi attached to them may be an exacerbating factor for asthma." }
+    { pmid := 18650915, year := 2008, kind := .review, polarity := .supports, note := "These signs and symptoms vary according to the site of the reaction but can include vasodilation (in part reflecting the action of mediators on local nerves, and producing erythema (reddening) of the skin or conjunctiva), markedly increased vascular permeability (leading to tissue swelling and, in the eyes, tear formation), contraction of bronchial smooth muscle (producing airflow obstruction and wheezing), and increased secretion of mucus (exacerbating airflow obstruction in the lower airways and producing a runny nose)." },
+    { pmid := 21659974, year := 2011, kind := .review, polarity := .supports, note := "Asthma attack is characterized by episodic attacks of cough, dyspnea and wheeze occurring due to bronchoconstriction, airway hyperresponsiveness and mucous hypersecretion." }
   ]
 
 def sy_coughMucus : Statement where
@@ -48,10 +46,10 @@ def sy_sleepNocturnal : Statement where
 
 def sy_chestTightness : Statement where
   id := "sy_chestTightness"
-  text := "airway narrowing raises chest tightness"
+  text := "bronchoconstriction raises chest tightness"
   claim := .effect s_bronchoconstriction .pos (.phenotype p_chestTightness)
   evidence := [
-    { pmid := 39124824, year := 2024, kind := .review, polarity := .supports, note := "EIB is characterized by postexercise airway obstruction that results in symptoms such as coughing, dyspnea, wheezing, chest tightness, and increased fatigue." },
+    { pmid := 38395082, year := 2024, kind := .review, polarity := .supports, note := "The presence of AHR in people with asthma provides the substrate for bronchoconstriction in response to numerous diverse stimuli, contributing to airflow limitation and symptoms including breathlessness, wheeze, and chest tightness." },
     { pmid := 42795768, year := 2026, kind := .observational, polarity := .supports, note := "Exercise-induced bronchoconstriction (EIB) is defined as a temporary narrowing of the airways following intense physical activity and is one of the major causes of symptoms such as cough, dyspnea, wheezing and a feeling of tightness in the chest in children [10,11]." }
   ]
 
