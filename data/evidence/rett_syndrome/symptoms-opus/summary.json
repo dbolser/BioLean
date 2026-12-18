@@ -33,6 +33,20 @@
    "cost_per_sound_quote_usd": null
   },
   {
+   "link": "lossOfMeCP2EpigeneticRegulation__growthDelay",
+   "statement": "Loss of MeCP2 Epigenetic Regulation raises Growth delay",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.190713,
+   "cost_per_sound_quote_usd": 0.047678
+  },
+  {
    "link": "corticalExcitationInhibitionImbalance__gaitAtaxia",
    "statement": "Cortical Excitation/Inhibition Imbalance raises Gait ataxia",
    "papers_read": null,
@@ -157,6 +171,34 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.033915,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "lossOfMeCP2EpigeneticRegulation__eegAbnormality",
+   "statement": "Loss of MeCP2 Epigenetic Regulation raises EEG abnormality",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.188329,
+   "cost_per_sound_quote_usd": 0.047082
+  },
+  {
+   "link": "corticalExcitationInhibitionImbalance__eegAbnormality",
+   "statement": "Cortical Excitation/Inhibition Imbalance raises EEG abnormality",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.14431,
+   "cost_per_sound_quote_usd": 0.14431
   },
   {
    "link": "lossOfMeCP2EpigeneticRegulation__skeletalMuscleAtrophy",
@@ -342,10 +384,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.084481,
+ "cost_checker_usd": 1.607833,
  "links_waiting": 0,
- "sound_quotes": 10,
- "cost_total_usd": 1.084481,
- "cost_per_sound_quote_usd": 0.108448,
- "checker_cost_per_sound_quote_usd": 0.108448
+ "sound_quotes": 19,
+ "cost_total_usd": 1.607833,
+ "cost_per_sound_quote_usd": 0.084623,
+ "checker_cost_per_sound_quote_usd": 0.084623
 }

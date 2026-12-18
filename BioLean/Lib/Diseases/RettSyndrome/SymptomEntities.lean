@@ -7,11 +7,13 @@ namespace BioLean.Diseases.RettSyndrome
 
 def p_progressiveMicrocephaly : Entity .phenotype := ⟨"HP:0000253", "Progressive microcephaly"⟩
 def p_motorStereotypy : Entity .phenotype := ⟨"HP:0000733", "Motor stereotypy"⟩
+def p_growthDelay : Entity .phenotype := ⟨"HP:0001510", "Growth delay"⟩
 def p_gaitAtaxia : Entity .phenotype := ⟨"HP:0002066", "Gait ataxia"⟩
 def p_apnea : Entity .phenotype := ⟨"HP:0002104", "Apnea"⟩
 def p_cerebralCorticalAtrophy : Entity .phenotype := ⟨"HP:0002120", "Cerebral cortical atrophy"⟩
 def p_profoundIntellectualDisability : Entity .phenotype := ⟨"HP:0002187", "Profound intellectual disability"⟩
 def p_motorDeterioration : Entity .phenotype := ⟨"HP:0002333", "Motor deterioration"⟩
+def p_eegAbnormality : Entity .phenotype := ⟨"HP:0002353", "EEG abnormality"⟩
 def p_skeletalMuscleAtrophy : Entity .phenotype := ⟨"HP:0003202", "Skeletal muscle atrophy"⟩
 def p_intermittentHyperventilation : Entity .phenotype := ⟨"HP:0004879", "Intermittent hyperventilation"⟩
 def p_gaitApraxia : Entity .phenotype := ⟨"HP:0010521", "Gait apraxia"⟩

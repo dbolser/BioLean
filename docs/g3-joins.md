@@ -6735,6 +6735,72 @@ Rerun (cached), `S=rett_syndrome`:
         BioLean/Lib/Diseases/RettSyndrome/Statements.lean BioLean/Lib/Diseases/RettSyndrome/Chains.lean \
         $L BioLean/Lib/Diseases/RettSyndrome/SymptomStatements.lean
 
+## G3.15ah-a: Rett syndrome, the 14 unplaced symptoms G3.15ah did not sample
+
+**Rett syndrome's lowest share 39.1 to 43.5 percent (symptoms 18 to 20 of 46), still its lowest.** EEG abnormality and
+growth delay join. Gene 1 of 1, treatment 1 of 1 and steps 10 of 10 as before. 36 chains (33 before). The model now
+holds 27 of the 46 (25 before).
+
+**Search.** The 12 of the 14 that are not the autonomic signs (prolonged QTc and coldness were left out by instruction;
+abnormal T-wave was in G3.15ah's sample), by G3.15ah's method: 1 to 4 Europe PMC queries each, restricted to
+`(Rett OR MECP2)`, the abstract and PMC full text (NCBI efetch) of up to 40 hits a query, sentences kept that name the
+symptom and a causal word, then read by the agent for one that also names a Rett step. A second, narrower round for
+dystonia, bradykinesia, EEG abnormality and growth delay (`Mecp2 AND "tyrosine hydroxylase" AND dystonia` and the like,
+30 hits a query) found the seeds below.
+
+| symptom (HPO) | papers | causal sentences (naming Rett or MECP2) | reachable? |
+|---|---|---|---|
+| dystonia (HP:0001332) | 98 | 534 (7) | no step: "the progressive nature of dystonia in RTT was attributed to dysfunction of the dopaminergic system" (40448273; also 34673817) |
+| bradykinesia (HP:0002067) | 50 | 25 (1) | no step: "the altered dopamine dysfunction in Rett syndrome ... bradykinesia" (38250256) |
+| EEG abnormality (HP:0002353) | 81 | 259 (16) | yes: "deleting MeCP2 only from glutamatergic neurons induced seizure-like abnormal EEGs" (27328325) |
+| feeding difficulties (HP:0011968) | 80 | 53 (2) | no (lists; "choking ... due to swallowing dysfunction", no step) |
+| gastroesophageal reflux (HP:0002020) | 59 | 42 (1) | no step: "secondary to reduced GI motility ... as well as autonomic dysfunction" (37971297) |
+| failure to thrive (HP:0001508) | 40 | 16 (0) | no |
+| growth delay (HP:0001510) | 105 | 39 (5) | yes: "In rat models, loss of Mecp2 results in growth retardation" (34755500) |
+| truncal ataxia (HP:0002078) | 40 | 4 (0) | no |
+| abnormal muscle tone (HP:0003808) | 64 | 41 (4) | no (lists; tone named as a cause, of hip displacement) |
+| cachexia (HP:0004326) | 40 | 139 (2) | no (cancer cachexia papers) |
+| limb apraxia (HP:0030217) | 3 | 0 | no |
+| hand flapping (HP:0100023) | 40 | 3 (0) | no |
+
+2 of 12 were reachable from a skeleton step, so they were placed by hand (`symptom_placement.HAND`, seeds in
+`HAND_SEEDS`): EEG abnormality under Loss of MeCP2 Epigenetic Regulation and Cortical Excitation/Inhibition Imbalance;
+growth delay under Loss of MeCP2 Epigenetic Regulation. Searched as G3.15ah (Opus queries and extraction, Haiku checker,
+12 papers a link, PMC full text), then an Opus recheck of every quote in the file and the lead's D5 read.
+
+| link | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|
+| Loss of MeCP2 Epigenetic Regulation -> EEG abnormality | 1 of 6 | 4 of 6 | 4: 27328325, 21068835, 42802491, 42594875 |
+| Cortical Excitation/Inhibition Imbalance -> EEG abnormality | 1 of 5 | 1 of 5 | 1: 42338965 |
+| Loss of MeCP2 Epigenetic Regulation -> growth delay | 1 of 6 | 4 of 6 | 3: 34755500, 27313794, 28993314 |
+
+- **EEG abnormality, MeCP2 loss.** 27328325 (Meng 2016, conditional knockout): deleting MeCP2 from glutamatergic
+  neurons "induced seizure-like abnormal EEGs"; 21068835 (Chao 2010): MeCP2 deficiency in GABAergic neurons gives
+  "abnormal EEG hyperexcitability"; 42802491 quotes Chao 2010 word for word, so it is the same finding, not a third
+  lab; 42594875: reactivating Mecp2 in adult deficient mice "rescued ... EEG abnormalities".
+- **EEG abnormality, excitation/inhibition.** 42338965 is an autism review ("disturb the E/I balance, leading to network
+  instability, EEG irregularities"), sound under the meaning's "in general". Opus turned down the Rett review 34069993
+  ("may contribute to seizures and/or EEG epileptiform activity") and Chao 2010's "could cause hyperexcitable network
+  activity", both hedged.
+- **Growth delay.** 34755500 (review: "loss of Mecp2 results in growth retardation"), 27313794 (Mecp2-/Y rats) and
+  28993314 (mecp2-null zebrafish): knockout phenotypes, so model organisms only. 39408797 turned down (a list of rat
+  signs, Opus).
+- **Cautions.** No person has checked the marks. Haiku alone would have joined both (1 sound quote a link); Opus kept
+  6 more quotes. `paper_versions.py`: no new preprint or twin. Cost: searches about $0.85, Opus recheck of the whole
+  file $1.61.
+
+**Not reachable, and why.** Dystonia and bradykinesia: every Rett sentence names a dopaminergic deficit, which the
+skeleton lacks; HPO has no brain dopamine-deficit term to make a `HAND_NODE` from (only CSF dopamine, HP:0012656, and
+substantia nigra neuron loss, HP:0034694, which Rett does not have). Gastroesophageal reflux joins abnormal T-wave,
+prolonged QTc and coldness as needing an autonomic step. Feeding difficulties has a cause in the papers (swallowing
+dysfunction) but no step for it; 39544232 says it causes growth retardation, a second route if it is ever placed. The
+other 6 are named only in lists.
+
+**Ceiling.** 20 of 46 now. The 7 placed-unjoined (G3.15ah-b), dystonia and bradykinesia (a dopaminergic intermediate)
+and the 4 autonomic signs would take it to about 33 of 46 (72 percent); the other 13 have no mechanism sentence.
+
+Rerun (cached): as G3.15ah.
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11

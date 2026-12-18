@@ -250,6 +250,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                        "progressive motor deterioration")],
         "HP:6001482": [("Developmental Regression", "the early regression is when purposeful hand use is lost")],
         "HP:6001483": [("Developmental Regression", "the early regression is when spoken language is lost")],
+        # G3.15ah-a: the 2 of the 12 other unplaced terms (all but the autonomic QTc and coldness) whose proximity search
+        # found a Rett mechanism: MeCP2 loss in excitatory or inhibitory neurons gives abnormal EEGs; Mecp2-null rats and
+        # zebrafish are growth retarded.
+        "HP:0002353": [("Loss of MeCP2 Epigenetic Regulation", "deleting MeCP2 from glutamatergic or GABAergic neurons "
+                                                                "gives an abnormal, hyperexcitable EEG"),
+                       ("Cortical Excitation/Inhibition Imbalance", "too little or too much inhibitory transmission "
+                                                                    "gives epileptiform EEG activity")],
+        "HP:0001510": [("Loss of MeCP2 Epigenetic Regulation", "loss of Mecp2 results in growth retardation")],
     },
 }
 # G3.21a-d-f-a: intermediates a person adds where no DisMech step stands for what the papers name: slug -> HPO ids
@@ -396,6 +404,10 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "developmentalRegression__lossOfAcquiredSpokenLanguage": ["36430969"],
         # read for the apnea link: "brainstem dysfunction, which results in ... episodes of hyperventilation"
         "brainstemRespiratoryCircuitDysregulation__intermittentHyperventilation": ["24910619"],
+        # G3.15ah-a: the papers whose sentences the proximity search kept
+        "lossOfMeCP2EpigeneticRegulation__eegAbnormality": ["27328325", "42802491", "42594875", "36556193"],
+        "corticalExcitationInhibitionImbalance__eegAbnormality": ["34069993", "42802491", "31362710"],
+        "lossOfMeCP2EpigeneticRegulation__growthDelay": ["34755500", "27313794", "39408797", "28993314"],
     },
 }
 
