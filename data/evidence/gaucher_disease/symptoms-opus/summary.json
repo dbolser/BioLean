@@ -5,6 +5,20 @@
  "quotes_from": "data/evidence/gaucher_disease/symptoms-opus/all-quotes.tsv",
  "links": [
   {
+   "link": "thrombocytopenia__gingivalBleeding",
+   "statement": "Thrombocytopenia raises Gingival bleeding",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.069952,
+   "cost_per_sound_quote_usd": 0.034976
+  },
+  {
    "link": "neuronalGlycosphingolipidAccumulation__microcephaly",
    "statement": "Neuronal Glycosphingolipid Accumulation raises Microcephaly",
    "papers_read": null,
@@ -171,6 +185,48 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.025814,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "splenicSequestration__decreasedTotalLeukocyteCount",
+   "statement": "Splenic Sequestration raises Decreased total leukocyte count",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.087991,
+   "cost_per_sound_quote_usd": 0.02933
+  },
+  {
+   "link": "boneMarrowInfiltration__decreasedTotalLeukocyteCount",
+   "statement": "Bone Marrow Infiltration raises Decreased total leukocyte count",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.07987,
+   "cost_per_sound_quote_usd": 0.026623
+  },
+  {
+   "link": "macrophageInflammatoryMediatorRelease__decreasedTotalLeukocyteCount",
+   "statement": "Macrophage Inflammatory Mediator Release raises Decreased total leukocyte count",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.05759,
+   "cost_per_sound_quote_usd": 0.05759
   },
   {
    "link": "visceralReticuloendothelialInfiltration__hypersplenism",
@@ -367,13 +423,27 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "gaucherCellFormation__elevatedCirculatingAngiotensinConvertingEnzymeConcentration",
+   "statement": "Gaucher Cell Formation raises Elevated circulating angiotensin-converting enzyme concentration",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.116094,
+   "cost_per_sound_quote_usd": 0.038698
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.57081,
+ "cost_checker_usd": 0.982307,
  "links_waiting": 0,
- "sound_quotes": 5,
- "cost_total_usd": 0.57081,
- "cost_per_sound_quote_usd": 0.114162,
- "checker_cost_per_sound_quote_usd": 0.114162
+ "sound_quotes": 17,
+ "cost_total_usd": 0.982307,
+ "cost_per_sound_quote_usd": 0.057783,
+ "checker_cost_per_sound_quote_usd": 0.057783
 }
