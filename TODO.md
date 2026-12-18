@@ -51,6 +51,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G1.9i-a products and quotients in Formula (Opus, coordinator 2026-12-18 02:5x UTC)
+- G3.15y-a achondroplasia symptoms still short (Opus 5.5, branch t3/0d8535b9, 2026-12-18)
 
 ## Ready
 
