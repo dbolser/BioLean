@@ -50,7 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-
 ## Ready
 
 - **C19-a Retire "In progress" edits as a conflict source too** (tiny; from C19, PR 276). Claims and releases still edit
@@ -241,7 +240,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.15p Place and seed-read the missing symptoms of the other 7 small diseases** (bulk; from G3.15c). One disease
   per PR, in this order: Gaucher disease (17 symptoms placed), Friedreich ataxia (14),
   adrenoleukodystrophy (11), achondroplasia (9; G3.15y-b wrote its links file, so step 1 is done and its 2 hand
-  links are read: pass `--ids` for the 9 import links, or a Haiku rerun overwrites their Opus marks); then cystinosis (24) and Rett syndrome (9) once their G3.15b search
+  links are read: pass `--ids` for the 9 import links, or a Haiku rerun overwrites their Opus marks); then
+  cystinosis (24) and Rett syndrome (9) once their G3.15b search
   has merged (the seeds are the papers that search quoted; without it only HPO's cited papers seed). Steps, all in
   `docs/g3-joins.md`, "G3.15c" (commands at its end, with the slug and module changed):
   (1) `uv run python scripts/diseases/symptom_placement.py links <slug>` (fetches the earlier quoted papers once; Fabry's
