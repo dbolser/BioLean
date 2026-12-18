@@ -7,22 +7,32 @@ namespace BioLean.Diseases.GaucherDisease
 
 def p_gingivalBleeding : Entity .phenotype := ⟨"HP:0000225", "Gingival bleeding"⟩
 def p_microcephaly : Entity .phenotype := ⟨"HP:0000252", "Microcephaly"⟩
+def p_epistaxis : Entity .phenotype := ⟨"HP:0000421", "Epistaxis"⟩
 def p_abnormalityOfTheEye : Entity .phenotype := ⟨"HP:0000478", "Abnormality of the eye"⟩
 def p_esotropia : Entity .phenotype := ⟨"HP:0000565", "Esotropia"⟩
 def p_supranuclearGazePalsy : Entity .phenotype := ⟨"HP:0000605", "Supranuclear gaze palsy"⟩
 def p_abnormalityOfTheSkeletalSystem : Entity .phenotype := ⟨"HP:0000924", "Abnormality of the skeletal system"⟩
+def p_osteoporosis : Entity .phenotype := ⟨"HP:0000939", "Osteoporosis"⟩
+def p_petechiae : Entity .phenotype := ⟨"HP:0000967", "Petechiae"⟩
+def p_bruisingSusceptibility : Entity .phenotype := ⟨"HP:0000978", "Bruising susceptibility"⟩
+def p_purpura : Entity .phenotype := ⟨"HP:0000979", "Purpura"⟩
 def p_spasticity_2 : Entity .phenotype := ⟨"HP:0001257", "Spasticity"⟩
 def p_hypertonia : Entity .phenotype := ⟨"HP:0001276", "Hypertonia"⟩
 def p_hepatosplenomegaly : Entity .phenotype := ⟨"HP:0001433", "Hepatosplenomegaly"⟩
+def p_pancytopenia : Entity .phenotype := ⟨"HP:0001876", "Pancytopenia"⟩
 def p_decreasedTotalLeukocyteCount : Entity .phenotype := ⟨"HP:0001882", "Decreased total leukocyte count"⟩
 def p_hypersplenism : Entity .phenotype := ⟨"HP:0001971", "Hypersplenism"⟩
 def p_cerebralAtrophy : Entity .phenotype := ⟨"HP:0002059", "Cerebral atrophy"⟩
 def p_bilateralTonicClonicSeizure : Entity .phenotype := ⟨"HP:0002069", "Bilateral tonic-clonic seizure"⟩
 def p_generalizedMyoclonicSeizure : Entity .phenotype := ⟨"HP:0002123", "Generalized myoclonic seizure"⟩
 def p_increasedSusceptibilityToFractures : Entity .phenotype := ⟨"HP:0002659", "Increased susceptibility to fractures"⟩
+def p_recurrentFractures : Entity .phenotype := ⟨"HP:0002757", "Recurrent fractures"⟩
+def p_osteolysis : Entity .phenotype := ⟨"HP:0002797", "Osteolysis"⟩
+def p_increasedCirculatingFerritinConcentration : Entity .phenotype := ⟨"HP:0003281", "Increased circulating ferritin concentration"⟩
 def p_abnormalBoneStructure : Entity .phenotype := ⟨"HP:0003330", "Abnormal bone structure"⟩
 def p_decreasedBodyWeight : Entity .phenotype := ⟨"HP:0004325", "Decreased body weight"⟩
 def p_increasedCirculatingImmunoglobulinConcentration : Entity .phenotype := ⟨"HP:0010702", "Increased circulating immunoglobulin concentration"⟩
+def p_elevatedCirculatingCCL18Concentration : Entity .phenotype := ⟨"HP:0032640", "Elevated circulating CCL18 concentration"⟩
 def p_abnormalityOfMovement : Entity .phenotype := ⟨"HP:0100022", "Abnormality of movement"⟩
 def p_elevatedCirculatingAngiotensinConvertingEnzymeConcentration : Entity .phenotype := ⟨"HP:6000213", "Elevated circulating angiotensin-converting enzyme concentration"⟩
 

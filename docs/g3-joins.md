@@ -9490,6 +9490,76 @@ Rerun (cached):
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         $L BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
 
+## G3.15p-gaucher-next-b: Gaucher disease, the likely-reachable unplaced symptoms
+
+**Gaucher disease symptoms 17 to 26 of 147 (11.6 to 17.7 percent), still its lowest share.** The nine symptoms
+G3.15p-gaucher-next-a predicted were reachable were placed by hand and searched; nine joined: epistaxis, petechiae and
+bruising susceptibility off thrombocytopenia; pancytopenia off marrow infiltration and splenic sequestration; raised
+CCL18 and raised ferritin off Gaucher cell formation; osteoporosis, osteolysis and increased susceptibility to
+fractures off the bone-remodelling step. Gene 1 of 1, treatments 4 of 5 and steps 16 of 21 as before.
+
+**Step out (TODO rule 4).** No import places any of these (HPO's is_a reaches only the two bone terms it already had;
+MONDO and DisMech add nothing), so each is a hand placement under a step or a joined symptom, the shapes that worked in
+-a. Thrombocytopenia is itself a joined symptom, so the bleeding signs chain through it by `viaPhenotype`, as -a's
+gingival bleeding and G3.10e's neutropenia do.
+
+**Placements** (`symptom_placement.HAND`, seeds in `HAND_SEEDS`): epistaxis, petechiae, purpura, bruising
+susceptibility under Thrombocytopenia; pancytopenia under both Bone Marrow Infiltration and Splenic Sequestration;
+raised CCL18 and raised ferritin under Gaucher Cell Formation; osteoporosis, osteolysis and recurrent fractures under
+Bone Remodeling Imbalance. Increased susceptibility to fractures (HP:0002659) and abnormal bone structure (HP:0003330)
+already had an is_a link to Bone Remodeling Imbalance from -a; the first was searched for free here and joins.
+
+**Search.** Same recipe as -a: Opus queries and extraction, Haiku checker, 12 papers a link, `--keep-earlier`, PMC full
+text from NCBI; then an Opus recheck of every quote (`check` without `--ids`); `review`; `skeleton_chains.py` (58
+derivations). Cost $2.98 search, $1.99 recheck, ~$4.97 total. Gaucher is a small disease, so a link needs 1 sound
+paper (G3's bar).
+
+| link | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|
+| Thrombocytopenia -> epistaxis | 5 | 4 | 4: 38274703, 29696051, 17655728, 42195297 |
+| Thrombocytopenia -> petechiae | 2 | 2 | 2: 30058864, 37628828 |
+| Thrombocytopenia -> bruising susceptibility | 2 | 3 | 3: 30201003, 37626429, 25345088 |
+| Bone Marrow Infiltration -> pancytopenia | 2 | 3 | 3: 39525705, 29396296, 39358794 |
+| Splenic Sequestration -> pancytopenia | 3 | 3 | 3: 42290801, 39525705, 29396296 |
+| Gaucher Cell Formation -> raised CCL18 | 2 | 3 | 3: 28218669, 30586924, 28427477 |
+| Gaucher Cell Formation -> raised ferritin | 2 | 1 | 1: 29305416 |
+| Bone Remodeling Imbalance -> osteoporosis | 2 | 3 | 3: 31233632, 40671914, 42458565 |
+| Bone Remodeling Imbalance -> osteolysis | 1 | 1 | 1: 42805952 |
+| Bone Remodeling Imbalance -> increased susceptibility to fractures | 0 | 1 | 1: 21935720 |
+| Thrombocytopenia -> purpura | 0 | 0 | none joins |
+| Bone Remodeling Imbalance -> recurrent fractures | 0 | 0 | none joins |
+
+- **Bleeding signs.** All GD-specific and causal: 38274703 "epistaxis at presentation which is attributed to
+  thrombocytopenia"; 30058864 petechiae "secondary to thrombocytopenia"; 30201003 "thrombocytopenia leading to easy
+  bruising and bleeding episodes". The bleeding chains through the already-joined Thrombocytopenia node.
+- **Pancytopenia.** 39525705: "pancytopenia could be due to splenic sequestration or bone marrow infiltration by
+  Gaucher cells, leading to bone marrow failure" — one sentence for both placements. 29396296, 39358794, 42290801
+  repeat the two mechanisms.
+- **Biomarkers.** CCL18: 28218669 "Gaucher cells produce CCL18 and it is found at high levels in plasma"; 30586924
+  "massively produced and secreted by Gaucher cells, resulting in twenty to forty-fold elevated plasma levels".
+  Ferritin: 29305416 "the involvement of Gaucher cells in abnormal iron sequestration, which may explain the mechanism
+  of hyperferritinemia in GD" (one sound paper; the bar is 1).
+- **Bone signs.** Osteoporosis is the strongest: 31233632 (GD-specific) "modeling and remodeling abnormalities of
+  bones, resulting in ... loss of bone mineral (osteopenia/osteoporosis)". Increased susceptibility to fractures:
+  21935720 (GD) "abnormal bone remodeling resulting in ... an increased frequency of fractures". Osteolysis rests on
+  one **general** sentence, 42805952: osteoclast/osteoblast imbalance "leading to increased bone resorption" ("increased
+  bone resorption" is an exact HPO synonym of osteolysis); it names other diseases, not Gaucher, so it is the weakest
+  join here, kept under the meaning's "in this disease or in general" clause.
+- **Did not join (2):** **purpura** — its one quote (24991422) is general thrombocytopenia management, not Gaucher, and
+  Opus turned it down. **recurrent fractures** (HP:0002757, synonym "frequent fractures") — no quote extracted; Gaucher
+  papers say "pathological" or "fragility" fractures, which map to increased susceptibility to fractures, not to this
+  term (D5). The task listed recurrent fractures; increased susceptibility to fractures joined in its place.
+- **Cautions.** No person has checked the marks. Opus rescued increased susceptibility to fractures (Haiku 0) and
+  strengthened bruising, pancytopenia, CCL18 and osteoporosis, confirming -a's finding that Haiku alone is not enough
+  here. The osteolysis join is weak (a general sentence).
+
+**Ceiling.** -a predicted ~30 of 147 reachable; this task took 9 of its 10 predictions (plus one free is_a term), so
+26 of 147 are now placed. The remaining unplaced are mostly dysmorphic, fetal, ocular and CNS signs that -a judged out
+of reach.
+
+Rerun (cached): as -a's recipe, with
+`NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
+
 ## G3.21a-n: colorectal, the 4 one-support genes chased; SMAD7 joins, gene floor 12.7 -> 14.5 percent
 
 **Genes 7 -> 8 of 55 (12.7 -> 14.5 percent): SMAD7 joined; the colorectal measure rises 12.7 -> 14.5, genes still the

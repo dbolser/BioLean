@@ -61,6 +61,20 @@
    "cost_per_sound_quote_usd": null
   },
   {
+   "link": "thrombocytopenia__epistaxis",
+   "statement": "Thrombocytopenia raises Epistaxis",
+   "papers_read": null,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.168808,
+   "cost_per_sound_quote_usd": 0.033762
+  },
+  {
    "link": "neuronalDysfunctionAndLoss__abnormalityOfTheEye",
    "statement": "Neuronal Dysfunction and Loss raises Abnormality of the eye",
    "papers_read": null,
@@ -114,6 +128,62 @@
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0,
+   "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "boneRemodelingImbalance__osteoporosis",
+   "statement": "Bone Remodeling Imbalance raises Osteoporosis",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.149211,
+   "cost_per_sound_quote_usd": 0.049737
+  },
+  {
+   "link": "thrombocytopenia__petechiae",
+   "statement": "Thrombocytopenia raises Petechiae",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.047448,
+   "cost_per_sound_quote_usd": 0.023724
+  },
+  {
+   "link": "thrombocytopenia__bruisingSusceptibility",
+   "statement": "Thrombocytopenia raises Bruising susceptibility",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.079237,
+   "cost_per_sound_quote_usd": 0.026412
+  },
+  {
+   "link": "thrombocytopenia__purpura",
+   "statement": "Thrombocytopenia raises Purpura",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.025556,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -185,6 +255,34 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.025814,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "boneMarrowInfiltration__pancytopenia",
+   "statement": "Bone Marrow Infiltration raises Pancytopenia",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.081877,
+   "cost_per_sound_quote_usd": 0.027292
+  },
+  {
+   "link": "splenicSequestration__pancytopenia",
+   "statement": "Splenic Sequestration raises Pancytopenia",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.104125,
+   "cost_per_sound_quote_usd": 0.034708
   },
   {
    "link": "splenicSequestration__decreasedTotalLeukocyteCount",
@@ -316,15 +414,57 @@
    "link": "boneRemodelingImbalance__increasedSusceptibilityToFractures",
    "statement": "Bone Remodeling Imbalance raises Increased susceptibility to fractures",
    "papers_read": null,
-   "quotes_proposed": 3,
-   "quotes_found_in_paper": 3,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.113448,
+   "cost_per_sound_quote_usd": 0.056724
+  },
+  {
+   "link": "boneRemodelingImbalance__recurrentFractures",
+   "statement": "Bone Remodeling Imbalance raises Recurrent fractures",
+   "papers_read": null,
+   "quotes_proposed": 0,
+   "quotes_found_in_paper": 0,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0,
+   "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "boneRemodelingImbalance__osteolysis",
+   "statement": "Bone Remodeling Imbalance raises Osteolysis",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
    "sound_supports": 1,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.085702,
-   "cost_per_sound_quote_usd": 0.085702
+   "cost_checker_usd": 0.051999,
+   "cost_per_sound_quote_usd": 0.051999
+  },
+  {
+   "link": "gaucherCellFormation__increasedCirculatingFerritinConcentration",
+   "statement": "Gaucher Cell Formation raises Increased circulating ferritin concentration",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.111841,
+   "cost_per_sound_quote_usd": 0.111841
   },
   {
    "link": "boneRemodelingImbalance__abnormalBoneStructure",
@@ -411,6 +551,20 @@
    "cost_per_sound_quote_usd": null
   },
   {
+   "link": "gaucherCellFormation__elevatedCirculatingCCL18Concentration",
+   "statement": "Gaucher Cell Formation raises Elevated circulating CCL18 concentration",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.158434,
+   "cost_per_sound_quote_usd": 0.052811
+  },
+  {
    "link": "neuronalDysfunctionAndLoss__abnormalityOfMovement",
    "statement": "Neuronal Dysfunction and Loss raises Abnormality of movement",
    "papers_read": null,
@@ -440,10 +594,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.982307,
+ "cost_checker_usd": 1.988589,
  "links_waiting": 0,
- "sound_quotes": 17,
- "cost_total_usd": 0.982307,
- "cost_per_sound_quote_usd": 0.057783,
- "checker_cost_per_sound_quote_usd": 0.057783
+ "sound_quotes": 42,
+ "cost_total_usd": 1.988589,
+ "cost_per_sound_quote_usd": 0.047347,
+ "checker_cost_per_sound_quote_usd": 0.047347
 }
