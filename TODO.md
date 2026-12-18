@@ -50,6 +50,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-d-f Alzheimer's: dysarthria one paper short, the extrapyramidal and pyramidal signs at 0** (small; from
+  G3.21a-d-d, PR 256). White matter (corticobulbar) degeneration -> dysarthria has 1 paper (42471326) after 24 read.
+  Tangles -> parkinsonism, extrapyramidal function, dystonia, hypertonia, and plaques/white matter -> spastic
+  tetraparesis, lower limb hyperreflexia, long-tract sign, and cortical neuron loss -> dysphagia proposed 0 quotes from
+  12 to 18 papers each. Route if worth it: `HAND_SEEDS` of clinicopathological papers (nigral tangles and
+  extrapyramidal signs; PSEN1 cotton-wool plaques, though those say spastic paraparesis, which D5 does not count for
+  tetraparesis). Optic ataxia and impairment of activities of daily living are still unplaced.
+  **Claimed:** Opus 5.5, branch `t3/alzheimers-dysarthria-motor-signs`, 2026-12-18.
+
 ## Ready
 
 - **C16-e Measure the 15 unmeasured Attack/Attack2 modules, then split the next peak** (code, small; from C16-d).
@@ -88,13 +97,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.15ad-d Should a chain ending at a step-symptom count for the steps share?** (decide, tiny; from G3.15ad-b). PR 261
   keeps such a step a step: branches that end there do not light the steps on them. Today no chain ends at one of the 4
   (CF's 3 sit mid-chain; Fabry's is step 1), so it moves nothing now.
-- **G3.21a-d-f Alzheimer's: dysarthria one paper short, the extrapyramidal and pyramidal signs at 0** (small; from
-  G3.21a-d-d, PR 256). White matter (corticobulbar) degeneration -> dysarthria has 1 paper (42471326) after 24 read.
-  Tangles -> parkinsonism, extrapyramidal function, dystonia, hypertonia, and plaques/white matter -> spastic
-  tetraparesis, lower limb hyperreflexia, long-tract sign, and cortical neuron loss -> dysphagia proposed 0 quotes from
-  12 to 18 papers each. Route if worth it: `HAND_SEEDS` of clinicopathological papers (nigral tangles and
-  extrapyramidal signs; PSEN1 cotton-wool plaques, though those say spastic paraparesis, which D5 does not count for
-  tetraparesis). Optic ataxia and impairment of activities of daily living are still unplaced.
 - **G3.21a-d-g Alzheimer's: language impairment and confusion still one paper short; four more short links** (tiny;
   from G3.21a-d-e, PR 262). Tangles -> language impairment has 1 paper (43079857) after 5 hand seeds (Mesulam 2008
   and 2014, tau PET in PPA): the papers say tangles are "more intense in the language-dominant hemisphere" or track
