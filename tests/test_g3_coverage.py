@@ -16,8 +16,10 @@ from scripts.coverage.g3 import (
     LeanDerivationBranch,
     LeanStatement,
     compute_g3_report,
+    _resolve_item_entities,
     format_report,
     is_frequent_hpo_value,
+    load_term_mappings,
     load_lean_disease_model,
     main,
     step_symptom_reached,
@@ -501,3 +503,24 @@ def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
     fabry = small["fabry_disease"].checklists["symptoms"]
     assert "HP:0034864 (Decreased alpha-galactosidase A activity)" in fabry.covered_items
     assert (fabry.covered, fabry.total) == (20, 67)  # 19 before G3.15ad-a-fabry
+
+
+def test_phenylketonuria_hyperphenylalaninemia_maps_to_its_step() -> None:
+    # G3.15ad-c: the checklist symptom HP:0004923 is DisMech step 5 "Hyperphenylalaninemia" (a local id), so a hand
+    # row sends it to the step; it joins by step_symptom_reached once a sound link reaches the step.
+    cfg = json.loads((REPO_ROOT / "data/diseases/lean_models.json").read_text())["models"]["phenylketonuria"]
+    model = load_lean_disease_model(cfg["lean_modules"], repo_root=REPO_ROOT)
+    mappings = load_term_mappings(REPO_ROOT / cfg["mapping_file"])
+    ents = _resolve_item_entities("symptoms", "HP:0004923", ["HP:0004923"], mappings, model)
+    assert "s_hyperphenylalaninemia" in ents
+    assert "s_hyperphenylalaninemia" in model.skeleton_steps.values()
+
+
+def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
+    # G3.15y: a symptom-to-symptom link (small foramen magnum raises floppy infant, as RA's G3.10e) chains through the
+    # held symptom by viaPhenotype, so floppy infant joins from the skeleton (19 of 63 before).
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    small = {d.slug: d for d in report.small_diseases}
+    sym = small["achondroplasia"].checklists["symptoms"]
+    assert "HP:0008947 (Floppy infant)" in sym.covered_items
+    assert (sym.covered, sym.total) == (20, 63)
