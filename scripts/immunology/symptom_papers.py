@@ -22,6 +22,9 @@ G2.9h adds the inborn errors no database gives a disease, with a step: the disea
 Europe PMC; UniProt's disease notes for these genes name other diseases, so they are not seeds unless they fit). Their
 links join the same links file and run, with `--ids` for the new ones, and `pin` pins them in the same file.
 
+G2.9l gives some G2.9f rows whose first term found no accepted quote a second term (iei_symptom_picks_second.tsv);
+its link's id ends in the term, and it runs with `--ids` like G2.9h's.
+
 Usage (the pending route of C13b; see TODO.md, top of Ready):
   uv run python scripts/immunology/symptom_papers.py candidates OUT.json
   uv run python scripts/immunology/symptom_papers.py links
@@ -47,6 +50,7 @@ import link_evidence as le  # noqa: E402
 DATA = ROOT / 'data' / 'immunology'
 PICKS = DATA / 'iei_symptom_picks.tsv'
 CASE_PICKS = DATA / 'iei_case_picks.tsv'  # G2.9h
+SECOND_PICKS = DATA / 'iei_symptom_picks_second.tsv'  # G2.9l
 LINKS = DATA / 'iei_symptom_links.json'
 RUN = DATA / 'symptom_papers'
 HAIKU, OPUS = RUN / 'haiku' / 'marks.tsv', RUN / 'opus' / 'marks.tsv'
@@ -165,24 +169,26 @@ def links(a):
         sys.exit(f'{PICKS.name} and the rows differ: extra {sorted(picks.keys() - by_id.keys())}, '
                  f'missing {sorted(by_id.keys() - picks.keys())}')
     sd = seeds(diseases)
-    out = []
-    for i, r in by_id.items():
-        p, d = picks[i], omim_of(r, diseases)
+
+    def link(i, p, suffix=''):
+        r, d = by_id[i], omim_of(by_id[i], diseases)
         t, gene = p['hpo_id'], r['hgnc_symbol'] or r['gene']
         if t not in symptom_terms or t == ii.IMMUNE_ROOT:
             sys.exit(f'{i}: {t} is not an immune symptom term (below {ii.IMMUNE_ROOT} or {ii.MARROW_ROOT})')
         if p['omim'] != d or p['label'] != labels[t]: sys.exit(f'{i}: pick names {p["omim"]} {p["label"]!r}, not {d} {labels[t]!r}')
         name, iuis = diseases[d]['name'], i.split(' / ')[1]
         defn = f' ({defs[t].rstrip(".")})' if defs.get(t) else ''
-        out.append({
-            'id': link_id(gene, d), 'row': i, 'omim': d, 'hpo_id': t,
+        return {
+            'id': link_id(gene, d) + suffix, 'row': i, 'omim': d, 'hpo_id': t,
             'agent': f'{name} ({gene} defect)', 'effect': 'raises', 'target': labels[t],
             'context': f'{name} ({d}), an inborn error of immunity caused by {gene} variants; IUIS calls it "{iuis}"',
-            'meaning': meaning(gene, labels[t], defn), 'seed_pmids': sd[d]})
+            'meaning': meaning(gene, labels[t], defn), 'seed_pmids': sd[d]}
+
+    out = [link(i, picks[i]) for i in by_id]
     stated = {r['id']: r for r in ii.tsv(DATA / 'iei_stated.tsv')}
-    picks = {p['row']: p for p in tsv(CASE_PICKS)}
+    cases = {p['row']: p for p in tsv(CASE_PICKS)}
     for i, (d, name, iuis) in case_todo(labels).items():  # G2.9h
-        t, gene = picks[i]['hpo_id'], stated[i]['hgnc_symbol']
+        t, gene = cases[i]['hpo_id'], stated[i]['hgnc_symbol']
         if t not in symptom_terms or t == ii.IMMUNE_ROOT: sys.exit(f'{i}: {t} is not an immune symptom term')
         defn = f' ({defs[t].rstrip(".")})' if defs.get(t) else ''
         out.append({
@@ -190,13 +196,19 @@ def links(a):
             'agent': f'{iuis["disease"]} ({gene} defect)', 'effect': 'raises', 'target': labels[t],
             'context': f'{iuis["disease"]}, an inborn error of immunity IUIS lists ({iuis["inheritance"]}) and no disease '
                        f'database has yet, caused by {gene} variants; known from case reports',
-            'meaning': meaning(gene, labels[t], defn), 'seed_pmids': picks[i]['seed_pmids'].split('|')})
+            'meaning': meaning(gene, labels[t], defn), 'seed_pmids': cases[i]['seed_pmids'].split('|')})
+    # G2.9l: a second term for a row whose first found no accepted quote; its id carries the term
+    for p in tsv(SECOND_PICKS):
+        if p['row'] not in by_id or p['hpo_id'] == picks[p['row']]['hpo_id']:
+            sys.exit(f'{SECOND_PICKS.name}: {p["row"]} is not a G2.9f row, or repeats its first term')
+        out.append(link(p['row'], p, '-' + p['hpo_id'].replace(':', '')))
     LINKS.write_text(json.dumps({
         '_about': 'G2.9f: one link per inborn error with an OMIM disease and no immune symptom with a paper '
                   '(scripts/immunology/symptom_papers.py). The term is pinned in iei_symptom_picks.tsv; seed_pmids are '
                   'the papers HPO cites for the disease and those its UniProt disease note cites (ECO:0000269). '
                   'G2.9h: then one per picked inborn error with a step and no database disease, its disease the IUIS '
-                  'row\'s own (`omim` holds its local id), seeded with its case reports (iei_case_picks.tsv).',
+                  'row\'s own (`omim` holds its local id), seeded with its case reports (iei_case_picks.tsv). G2.9l: '
+                  'last, a second term for some G2.9f rows (iei_symptom_picks_second.tsv; the id ends in the term).',
         'links': out}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     print(f'{len(out)} links, {sum(bool(o["seed_pmids"]) for o in out)} with seed papers '
           f'({sum(len(o["seed_pmids"]) for o in out)} in all), written to {LINKS.relative_to(ROOT)}')
