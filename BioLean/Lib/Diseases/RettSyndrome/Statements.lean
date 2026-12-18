@@ -179,7 +179,14 @@ def st_alteredNeuronalCalciumSignalingAndElectrophysiology_lossOfSpokenLanguage 
     { pmid := 24605086, year := 2014, kind := .mechanistic, polarity := .supports, note := "In RS, an initially normal development for the first 6–18 months of life is followed by motor dysfunction, cognitive impairment, loss of speech, epilepsy, and severe breathing disturbances with intermittent systemic hypoxia (Hagberg et al., 1983; Julu et al., 2001; Steffenburg et al., 2001; Percy, 2002; Chahrour and Zoghbi, 2007; Stettner et al., 2008; Katz et al., 2009). These symptoms result from an impaired synaptic maturation and plasticity as well as a general dysfunction of MeCP2-deficient neuronal networks." }
   ]
 
--- st_alteredNeuronalCalciumSignalingAndElectrophysiology_bruxism: no sound quote, no statement.
+def st_alteredNeuronalCalciumSignalingAndElectrophysiology_bruxism : Statement where
+  id := "st_alteredNeuronalCalciumSignalingAndElectrophysiology_bruxism"
+  text := "altered neuronal calcium signaling and electrophysiology raises bruxism"
+  claim := .effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_bruxism)
+  evidence := [
+    { pmid := 41884172, year := 2026, kind := .review, polarity := .supports, note := "Pathological conditions such as chronic stress and sodium channel dysfunction induce MTN hyperexcitability or irregular firing, contributing to bruxism, temporomandibular disorders, and feeding impairment in amyotrophic lateral sclerosis models." },
+    { pmid := 42855873, year := 2026, kind := .observational, polarity := .supports, note := "Studies have shown that frontal lobe lesions, such as those occurring in frontotemporal dementia or Rett syndrome, can lead to reduced cortical inhibition, affecting the trigeminal motor nucleus located within the brainstem and potentially resulting in bruxism [17,18]." }
+  ]
 
 def st_alteredNeuronalCalciumSignalingAndElectrophysiology_sleepDisturbance : Statement where
   id := "st_alteredNeuronalCalciumSignalingAndElectrophysiology_sleepDisturbance"
