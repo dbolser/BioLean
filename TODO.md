@@ -74,9 +74,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   prednisone — a full-text or `--max-papers 24` rerun may reach the bar.
   **T1D next steps (from G3.17h-a-next-2):** (a) lift T1D above genes by re-searching the three short genes (CTSH,
   IL10, PTPN2) now that NCBI full text is reachable; (b) insulin detemir and hyperglycemia -> polydipsia are each
-  one distinct paper short at 24 papers — a 48-paper rerun may close them; (c) consider a committed option on
-  `EuropePMC.full_text` to prefer NCBI's PMC efetch, since Europe PMC's fullTextXML hangs this machine (a scratchpad
-  monkeypatch stood in for this run).
+  one distinct paper short at 24 papers — a 48-paper rerun may close them; use `--full-text pmc` (PR 302) while
+  Europe PMC's full text hangs.
 
 - **C19-a Retire "In progress" edits as a conflict source too** (tiny; from C19, PR 276). Claims and releases still edit
   the same few lines of `TODO.md`; if they keep colliding, move them to `claims.d/<task>.md` the same way. Watch first.
