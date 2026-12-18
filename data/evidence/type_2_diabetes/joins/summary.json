@@ -1097,8 +1097,8 @@
    "cost_per_sound_quote_usd": 0.208818,
    "seed_pmids": 7,
    "seed_papers_read": 6,
-   "seed_papers_with_sound_support": 2,
-   "settled_by_seeds": true
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": false
   },
   {
    "link": "G-GLP1R",

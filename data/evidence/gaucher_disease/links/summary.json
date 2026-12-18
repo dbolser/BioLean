@@ -55,8 +55,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "glucocerebrosidaseDeficiency__gba1AssociatedAlphaSynucleinProteostasis",
@@ -91,8 +91,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "impairedSphingolipidCatabolism__glucocerebrosideAccumulationInMacrophages",
@@ -127,8 +127,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 2,
    "seed_papers_read": 2,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
   },
   {
    "link": "glucocerebrosideAccumulationInMacrophages__gaucherCellFormation",
@@ -163,8 +163,8 @@
    "cost_per_sound_quote_usd": null,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 1,
-   "settled_by_seeds": true
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
   },
   {
    "link": "glucocerebrosideAccumulationInMacrophages__mincleDependentLipidSensing",
@@ -199,8 +199,8 @@
    "cost_per_sound_quote_usd": null,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 1,
-   "settled_by_seeds": true
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
   },
   {
    "link": "gaucherCellFormation__boneMarrowInfiltration",
@@ -343,8 +343,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "boneMarrowInfiltration__anemia",
@@ -361,8 +361,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "boneMarrowInfiltration__fatigue",
@@ -749,8 +749,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "splenicSequestration__thrombocytopenia",
@@ -767,8 +767,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "complementC5aR1Activation__increasedGlucosylceramideSynthesis",
@@ -785,8 +785,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "complementC5aR1Activation__macrophageInflammatoryMediatorRelease",
@@ -839,8 +839,8 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "boneInfarction__osteonecrosis",
@@ -893,8 +893,8 @@
    "cost_per_sound_quote_usd": null,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 1,
-   "settled_by_seeds": true
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
   },
   {
    "link": "stromalInflammatorySecretome__boneRemodelingImbalance",
