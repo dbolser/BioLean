@@ -8360,3 +8360,56 @@ steps and T1D symptoms, treatments and steps are the untouched checklists holdin
         --out $D --rejected $D/rejected.tsv --searcher-model haiku --checker-model haiku --max-papers 24 --keep-earlier \
         --ids G-IFIH1,G-TYK2 --link-workers 2 --refetch-pubmed \
         --lean BioLean/Lib/Diseases/Type1Diabetes/JoinStatements.lean
+
+## G3.17g-a-next-2 (MS half): multiple sclerosis treatments, 0 to 13 of 27
+
+**MS treatments 0 of 27 to 13 of 27 (48.1 percent); MS's overall lowest share stays 0.0 percent** (symptoms 0 of 22
+and steps 0 of 13 are still unsearched; genes 1 of 15). The treatments checklist is the first of MS's three untouched
+checklists to leave 0. (The same Ready item's T1D half ran in parallel; untouched here.)
+
+**Step out (rule 4).** The G3.12 drug-to-step import (ChEMBL mechanism to a GO/Reactome step process) places only
+4 of 27 MS drugs on a step and never gives a quote that the drug acts on the disease step: MS drugs act on immune
+receptors/transporters (S1P receptors, α4 integrin, CD52, CD20) whose GO processes are not MS's specific step
+processes (G3.12 "Why some diseases join few drugs"). So the quote search is still needed. The 25 disease-modifying
+and relapse drugs were placed by hand on **step 1 (Demyelination)** — the autoreactive-immune step the MS gene links
+sit on (G3.17g-a) — each with a mechanism-specific meaning (S1P modulators sequester lymphocytes; natalizumab blocks
+α4-integrin CNS entry; anti-CD20 deplete B cells; alemtuzumab/cladribine/mitoxantrone deplete lymphocytes; fumarates
+activate Nrf2; interferon-β and glatiramer immunomodulate; teriflunomide blocks DHODH; glucocorticoids/ACTH suppress
+CNS inflammation). The 2 purely symptomatic drugs (baclofen for spasticity, dalfampridine for conduction) act on no
+disease step and were left unlinked (still in the 27 denominator).
+
+**Search route (as G3.17g-a).** Europe PMC search was up this run (full text flaky, G3.24 PMC fallback), 12 papers a
+link, Haiku searcher + checker, then **Opus rechecks every found quote (G3.15o route)**, then review and render. The
+meaning asks for the drug named + a reduction of demyelination, myelin loss/damage, inflammatory/demyelinating CNS
+lesions, or the autoreactive-lymphocyte activity/CNS infiltration that drives demyelination (EAE evidence counts); it
+rejects relapse-rate/EDSS endpoints, pharmacokinetics, and class-only mentions.
+
+- **Joined, 2+ supporting papers (13):** cladribine, corticotropin, daclizumab, dimethyl fumarate, diroximel
+  fumarate, fingolimod, glatiramer acetate, methylprednisolone hemisuccinate, mitoxantrone, natalizumab, ozanimod,
+  siponimod, teriflunomide.
+- **One supporting paper short (4):** alemtuzumab, monomethyl fumarate, ponesimod, prednisone.
+- **No sound supporting quote (10):** dexamethasone, interferon beta-1a, interferon beta-1b, methylprednisolone,
+  ocrelizumab, ofatumumab, peginterferon beta-1a, prednisolone. Both anti-CD20 antibodies failed: ofatumumab found no
+  candidate quote, and ocrelizumab's one sound quote refutes (recurrent demyelinating lesions despite the drug).
+- **Refuting sound quote on a joined link (bar is ≥2 supporting, so no effect on the count):** fingolimod (1),
+  natalizumab (1).
+
+**Caution.** No person has checked the marks; many kept quotes rest on the EAE model (admitted by the meaning).
+
+Rerun (cached, so free):
+
+    D=data/evidence/multiple_sclerosis/joins
+    IDS=$(python3 -c "import json;print(','.join(l['id'] for l in json.load(open('data/evidence/multiple_sclerosis_join_links.json'))['links'] if l['checklist']=='treatments'))")
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/multiple_sclerosis_join_links.json \
+        --out $D --rejected $D/rejected.tsv --searcher-model haiku --checker-model haiku --max-papers 12 \
+        --link-workers 3 --keep-earlier --ids "$IDS" \
+        --lean BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/multiple_sclerosis_join_links.json \
+        --quotes $D/marks.tsv --out ${D}-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/multiple_sclerosis_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/multiple_sclerosis_join_links.json \
+        BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean BioLean/Lib/Diseases/MultipleSclerosis/Joins.lean
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Joins
+    uv run python scripts/coverage/g3.py --disease multiple_sclerosis
