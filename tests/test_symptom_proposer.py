@@ -70,7 +70,7 @@ def test_proposals_skip_import_placed_terms_and_score_against_hand(tmp_path, mon
     monkeypatch.setattr(sp, "HAND", {"x": {"HP:4": [("Tangles", "tangles confuse")],
                                            "HP:7": [("Plaques", "a hand choice the ontology does not see")]}})
     monkeypatch.setattr(sp, "HAND_BRANCH", {})
-    rows = pr.proposals(skeleton(), "x", hpo, uberon, pr.Resnik(hpo))
+    rows = pr.proposals(skeleton(), "x", hpo, uberon, pr.Resnik(hpo), learn=False)
     assert {r["hpo_id"] for r in rows} == {"HP:4", "HP:7"} and len(rows) == 2 * pr.TOP
     first = {r["hpo_id"]: r for r in rows if r["rank"] == 1}
     assert first["HP:4"]["step"] == "Plaques" and first["HP:4"]["agrees"] == "no"
@@ -81,6 +81,45 @@ def test_proposals_skip_import_placed_terms_and_score_against_hand(tmp_path, mon
 
 def test_the_committed_proposals_are_for_skeleton_steps():
     rows = sp.g3.read_tsv(pr.OUT)
-    assert rows and {r["slug"] for r in rows} >= {"rett_syndrome", "alzheimers"}
+    assert rows and {r["slug"] for r in rows} >= {"rett_syndrome", "alzheimers", "gaucher_disease"}
     for r in rows:
         assert r["hpo_id"].startswith("HP:") and r["step"] and r["agrees"] in ("", "yes", "no")
+
+
+def test_reach_counts_extra_symptoms_as_direct():
+    reached = pr.reach(skeleton(), {"Nigra": ["HP:4"]})
+    assert reached["Nigra"] == {"HP:6": (0, ["Nigra"]), "HP:4": (0, ["Nigra"])}
+
+
+def test_hand_agents_resolve_to_steps(tmp_path, monkeypatch):
+    hpo = hp(tmp_path)[0]
+    monkeypatch.setattr(sp, "HAND_NODE", {"x": ("HP:5",)})  # "Movement", an intermediate placed under Nigra
+    monkeypatch.setattr(sp, "HAND", {"x": {"HP:5": [("Nigra", "")]}})
+    sk = skeleton()
+    assert pr.to_steps(sk, "x", "Tangles", hpo) == ["Tangles"]
+    assert pr.to_steps(sk, "x", "Memory loss", hpo) == ["Plaques", "Tangles"]  # a symptom: the steps linking to it
+    assert pr.to_steps(sk, "x", "Movement", hpo) == ["Nigra"]
+    assert pr.to_steps(sk, "x", "Nowhere", hpo) == []
+
+
+def test_learning_leaves_out_the_term_and_its_hand_decision(tmp_path, monkeypatch):
+    hpo, uberon = hp(tmp_path)
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: {"HP:4": ("Confusion", []), "HP:7": ("Rigidity", []),
+                                                        "HP:2": ("Behaviour", [])})
+    monkeypatch.setattr(sp, "hand_reached", lambda sk, slug: set())
+    monkeypatch.setattr(sp, "HAND_NODE", {})
+    # Rigidity's hand step is Plaques; Confusion's is Tangles. Behaviour is is_a-placed on Plaques and Tangles.
+    monkeypatch.setattr(sp, "HAND", {"x": {"HP:4": [("Tangles", "")], "HP:7": [("Plaques", "")]}})
+    monkeypatch.setattr(sp, "HAND_BRANCH", {})
+    sk, res = skeleton(), pr.Resnik(hpo)
+    known = pr.accepted(sk, "x", sp.placements(sk, "x", hpo, uberon), hpo)
+    assert ("HP:2", "Plaques", {"import HP:2"}) in known and ("HP:7", "Plaques", {"HP:7"}) in known
+    first = {r["hpo_id"]: r["step"] for r in pr.proposals(sk, "x", hpo, uberon, res) if r["rank"] == 1}
+    # Rigidity does not see its own placement on Plaques, so movement still points at Nigra (leave-one-out)
+    assert first["HP:7"] == "Nigra"
+    # A branch decision is left out whole: both terms under Behaviour share it
+    monkeypatch.setattr(sp, "HAND", {"x": {}})
+    monkeypatch.setattr(sp, "HAND_BRANCH", {"x": [("HP:1", "Nigra", "")]})
+    assert pr.decisions("x", "HP:4", hpo) == pr.decisions("x", "HP:7", hpo) == {"HP:1"}
+    known = pr.accepted(sk, "x", sp.placements(sk, "x", hpo, uberon), hpo)
+    assert {(h, s) for h, s, why in known if why == {"HP:1"}} == {("HP:4", "Nigra"), ("HP:7", "Nigra")}
