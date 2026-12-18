@@ -305,19 +305,37 @@ def _sign(tok: str) -> str:
     return {".pos": "increases", ".neg": "decreases"}[tok]
 
 
-def render_formula(f: list, bracket: bool = False) -> str:
-    """`Formula`: `(.of e_X)`, `(.add a b)` or `(.sub a b)`. The right-hand side of a difference is
-    bracketed when it is itself a sum or difference, so "I minus (F plus R)" cannot be misread."""
+_FORMULA_OPS = {".add": ("plus", 1), ".sub": ("minus", 1), ".mul": ("times", 2), ".div": ("divided by", 2)}
+
+
+def _formula_prec(f: list) -> int:
+    """Binding strength, as `Formula.prec`: sums and differences 1, products and quotients 2, atoms 3."""
+    return _FORMULA_OPS[f[0]][1] if f[0] in _FORMULA_OPS else 3
+
+
+def render_formula(f: list) -> str:
+    """`Formula`: `(.of e_X)`, `(.num n)`, or `(.add | .sub | .mul | .div a b)`, read with the usual
+    precedence. An operand is bracketed when it binds more loosely than its operator, and the
+    right-hand side of a difference or quotient also when it binds equally, so "I minus (F plus R)"
+    and "A divided by (B times C)" cannot be misread."""
     if len(f) == 1 and isinstance(f[0], list):
-        return render_formula(f[0], bracket)
+        return render_formula(f[0])
     head, args = f[0], f[1:]
-    if head == ".of":
+    if head == ".of" and len(args) == 1:
         return render_entity(args[0])
-    word = {".add": "plus", ".sub": "minus"}.get(head)
-    if word is None or len(args) != 2:
+    if head == ".num" and len(args) == 1:
+        return _num(args[0])
+    if head not in _FORMULA_OPS or len(args) != 2:
         raise ValueError(f"not a formula: {f}")
-    out = f"{render_formula(args[0])} {word} {render_formula(args[1], bracket=head == '.sub')}"
-    return f"({out})" if bracket else out
+    word, p = _FORMULA_OPS[head]
+    a, b = (x[0] if len(x) == 1 and isinstance(x[0], list) else x for x in args)
+    strict = head in (".sub", ".div")
+
+    def br(x: list, yes: bool) -> str:
+        return f"({render_formula(x)})" if yes else render_formula(x)
+
+    pa, pb = _formula_prec(a), _formula_prec(b)
+    return f"{br(a, pa < p)} {word} {br(b, pb < p or (strict and pb == p))}"
 
 
 def render_claim(tree: list) -> str:
