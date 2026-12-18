@@ -50,8 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.15q-next-b (Opus 5.5, branch t3/g3-15q-fabry-valvular-storage, 2026-12-18): Fabry DisMech-link seeds first, then decide on a valvular storage step.
-
 ## Ready
 
 - **G3.13n-c Parkinson's: treatments are next, symptoms close behind** (small; from G3.13n-b). Symptoms 36 of 58
@@ -315,16 +313,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   to `lean_models.json`, `scripts/dev/lake.sh build BioLean.Lib.Diseases.<Module>.Chains`, `g3.py --disease <slug>`.
   A cheap model (Sonnet) can orchestrate; the reading stays with Opus. Expect 2 to 4 symptoms a disease (Fabry: 4 of
   20 placed, 68 model calls; alpha-mannosidosis: 2 of 16, 26 calls, PR 162; no search).
-- **G3.15q-next-b Fabry disease: a valvular storage step** (small; from G3.15q-next). Lowest share 29.9 percent
-  (symptoms 20 of 67; G3.15q-next joined none: hematuria's one sound quote names lipid in general and was turned
-  down). Imported seeds (HPO, Orphanet) and a full-text hand search found no sentence that names cardiomyocyte
-  storage as the cause of mitral regurgitation, an aortic valve abnormality or septal hypertrophy; the sentences that
-  exist name storage in the valve itself (11758683, 34713487, 14989466, 824066). **Next step:** decide whether a
-  "valvular glycosphingolipid storage" step (from tissue storage, to mitral regurgitation and aortic valve) is worth
-  adding; most such quotes say "valve disease" or "valvular regurgitation", broader than the checklist terms, so
-  expect 0 to 1 joins. The skin, joint and tubule links found nothing and can be left. Cheaper first: the 5 skeleton
-  symptoms still unjoined (cataract, corneal opacity, cornea verticillata, acroparesthesia, elevated circulating Gb3)
-  sit on DisMech links; 5 DisMech links now carry unread import seeds. `docs/g3-joins.md`, "G3.15q-next".
+- **G3.15q-next-c Fabry disease: place the 28 unlinked symptoms, or stop** (small, decide first; from
+  G3.15q-next-b). Symptoms 20 of 67 (29.9 percent). Every placed and skeleton symptom is now searched and 19 in the
+  model stay unjoined; a valvular storage step would join none under D5 (13 papers say storage causes "valve disease",
+  none names mitral regurgitation or an aortic valve abnormality). 28 checklist symptoms have no link at all.
+  **Next step:** sample 10 of the 28 and ask whether any paper gives a mechanism for them in Fabry (proximity search,
+  as G3.8p, and as G3.15p-gaucher-next-a for Gaucher); if fewer than 2 of 10 look reachable, record Fabry's realised
+  ceiling near 20 to 22 of 67 and move on. `docs/g3-joins.md`, "G3.15q-next-b".
 - **Parkinson's `Chains.lean` is stale on main** (found in G3.16f, PR 220). Re-rendering from main's own
   inputs adds 8 cortical-atrophy chains the committed file lacks (RIT2/STK39/GPNMB/MAPK/ER-stress/autophagy ->
   cerebral cortical atrophy); a statement/link update landed without re-running `render_step_chains.py`. It still
