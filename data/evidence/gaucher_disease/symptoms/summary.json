@@ -678,6 +678,24 @@
    "settled_by_seeds": true
   },
   {
+   "link": "boneInfarction__arthralgia",
+   "statement": "Bone Infarction raises Arthralgia",
+   "papers_read": 8,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.22098,
+   "cost_checker_usd": 0.002886,
+   "cost_per_sound_quote_usd": 0.111933,
+   "seed_pmids": 8,
+   "seed_papers_read": 8,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
+  },
+  {
    "link": "gaucherCellFormation__increasedCirculatingFerritinConcentration",
    "statement": "Gaucher Cell Formation raises Increased circulating ferritin concentration",
    "papers_read": 8,
@@ -836,6 +854,24 @@
    "settled_by_seeds": false
   },
   {
+   "link": "boneInfarction__increasedBoneMineralDensity",
+   "statement": "Bone Infarction raises Increased bone mineral density",
+   "papers_read": 17,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.47343,
+   "cost_checker_usd": 0.001618,
+   "cost_per_sound_quote_usd": 0.475048,
+   "seed_pmids": 6,
+   "seed_papers_read": 6,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
+  },
+  {
    "link": "visceralReticuloendothelialInfiltration__elevatedCirculatingAspartateAminotransferaseConcentration",
    "statement": "Visceral Reticuloendothelial Infiltration raises Elevated circulating aspartate aminotransferase concentration",
    "papers_read": 14,
@@ -904,12 +940,12 @@
    "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 3.144992,
- "cost_checker_usd": 0.013652,
- "links_not_run": 41,
+ "cost_searcher_usd": 0.69441,
+ "cost_checker_usd": 0.004504,
+ "links_not_run": 51,
  "links_waiting": 0,
- "sound_quotes": 44,
- "cost_total_usd": 3.158644,
+ "sound_quotes": 47,
+ "cost_total_usd": 0.698914,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

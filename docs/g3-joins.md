@@ -9820,6 +9820,58 @@ of reach.
 Rerun (cached): as -a's recipe, with
 `NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
 
+## G3.15p-gaucher-next-d: Gaucher disease, a sound link out of Bone Infarction
+
+**Gaucher disease symptoms 31 to 34 of 147 (21.1 to 23.1 percent), still its lowest share; steps 16 to 17 of 21.**
+Two sequelae of bone infarcts were placed by hand under step 19, Bone Infarction, and both joined: arthralgia
+(HP:0002829) and increased bone mineral density (HP:0011001). With sound links now leaving the step, the avascular
+necrosis mapping row counts too (HPO gives "Bone infarction" as its exact synonym; the step is reached from Gaucher cell
+formation, 41035386), and Bone Infarction joins the steps. Gene 1 of 1 and treatments 4 of 5 as before. 66 chains (64).
+
+**Step out (TODO rule 4).** No import places either term (arthralgia has no is_a or anatomy step; increased bone
+mineral density has anatomy "bone element" but no step there), so both are `HAND` entries. Osteoarthritis (HP:0002758)
+fits infarcts better ("osteoarthritis secondary to osteonecrosis", 41146229), but HPO marks it occasional in Gaucher, so
+it is off the 147 and cannot be placed.
+
+**Route.** G3.15ag's sentence search: Europe PMC (Gaucher and infarct, osteonecrosis or avascular necrosis, and a
+joint term, top 300 with a PMC id; or a sclerosis or density term, top 250), each full text fetched by NCBI PMC
+`efetch`, keeping sentences that name both ends; the agent read them and put 4 per link in `HAND_SEEDS`. HPO's exact
+synonyms let a quote say "joint pain" (layperson synonym, added to the link's `meaning` by hand) and "osteosclerosis".
+Then -c's recipe: Opus queries and extraction, Haiku checker, 12 papers a link, `--keep-earlier`, PMC full text; an
+Opus recheck of every quote (`check` without `--ids`; no other verdict moved), `review`, `skeleton_chains.py`. Cost
+$0.70 search, $2.35 recheck.
+
+| link | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Bone Infarction -> arthralgia | 2 | 2 | 2 | 2: 22919470, 39911682 |
+| Bone Infarction -> increased bone mineral density | 1 | 0 | 1 | 1: 31233632 |
+
+- **Arthralgia** rests on two **general** osteonecrosis sentences, not Gaucher ones: 22919470 (lupus review)
+  "osteonecrosis may cause a sudden onset deep joint pain that initially is elicited by movement and later is present
+  also at rest"; 39911682 (Cushing syndrome) avascular necrosis "can present with pain or point tenderness of the hip or
+  other joints". Both read osteonecrosis as bone infarction, as HPO does.
+- **Increased bone mineral density** rests on one Gaucher paper (31233632, a bone review with a case): "The increased
+  density at L4 and L5 is therefore a result of osteosclerosis, consequent upon osteonecrosis". Haiku turned it down
+  (osteonecrosis, not bone infarction; a density on one scan); Opus kept it. The same paper says small necrotic areas
+  "undergo necrosis and sclerosis, giving rise to a step-change increase in BMD", not extracted.
+- **Cautions.** No person has checked the marks. Arthralgia's quotes are about other diseases (allowed by "in this
+  disease or in general"); bone mineral density rests on one paper that Haiku turned down. Both treat osteonecrosis as
+  bone infarction. If either link falls, the avascular necrosis row still counts while the other holds.
+
+Rerun (cached):
+
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links $L \
+        --ids boneInfarction__arthralgia,boneInfarction__increasedBoneMineralDensity --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 12 --link-workers 2 --workers 2 \
+        --full-text pmc --keep-earlier
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # no --ids
+    # then -c's symptom `review` and `skeleton_chains.py` commands, and `g3.py --disease gaucher_disease`
+
 ## G3.15p-gaucher-next-c: Gaucher disease, the last reachable visceral and blood signs
 
 **Gaucher disease symptoms 26 to 31 of 147 (17.7 to 21.1 percent), still its lowest share.** Ten more symptoms were
@@ -9986,6 +10038,63 @@ Rerun (cached):
         --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$M/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/$M/JoinStatements.lean \
         BioLean/Lib/Diseases/$M/Joins.lean
+    uv run python scripts/coverage/g3.py --disease $S
+
+## G3.15k-a: alpha-mannosidosis, decreased circulating immunoglobulin
+
+**Alpha-mannosidosis symptoms 20 to 21 of 92 (21.7 to 22.8 percent), still its lowest share.** Decreased circulating
+immunoglobulin concentration (HP:0004313) joins by a hand placement under step 2, mannose-rich oligosaccharide
+lysosomal storage, on one paper (the small-disease bar). Gene 1 of 1, treatment 1 of 1 and steps 5 of 5 as before.
+
+**Step out (TODO rule 4).** Neither import places the term (G3.15k); no HPO, MONDO or DisMech record gives its cause.
+The two sentences G3.15k's targeted query found are the seeds.
+
+**Placements** (`symptom_placement.HAND`, both papers in `HAND_SEEDS`): under MAN2B1 lysosomal alpha-mannosidase
+deficiency (step 1) and under mannose-rich oligosaccharide lysosomal storage (step 2). The storage step is grounded as
+the glycoprotein catabolic process, so its link reads "lowers" in Lean, as the skeleton's own storage links do.
+
+**Search.** Opus queries and extraction, Haiku checker, 12 papers a link, `--keep-earlier`, PMC full text from NCBI;
+then an Opus recheck of every quote (`check` without `--ids`; no earlier verdict changed). Cost $0.88 search, $0.14
+recheck.
+
+| link | papers read | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|---|
+| storage -> decreased immunoglobulin | 8 | 1 | 1 | 1 | 1: 29725868 |
+| MAN2B1 deficiency -> decreased immunoglobulin | 20 | 4 | 0 | 0 | 0 |
+
+- **Joined.** 29725868 (velmanase alfa long-term study, full text): "the accumulation of mannose-rich oligosaccharides
+  is considered the causative mechanism of cellular dysfunction and hypogammaglobulinaemia in AM". Hedged and
+  background (citing Malm et al 2000), but hypogammaglobulinaemia is an HPO exact synonym. Chain in `Chains.lean`:
+  MAN2B1 deficiency -> storage -> decreased immunoglobulin.
+- **Not joined.** 36873087 (full text): "decreased alpha-mannosidase activity results in increased serum oligosaccharide
+  levels, and an impaired immune response with decreased serum IgG levels". Both checkers: IgG alone is narrower than
+  the term (HPO has decreased circulating IgG, HP:0004315, as a child), D5. HP:0004315 is not on the checklist. 35242565
+  reports normal IgG, IgA and IgM in all but one patient, against but naming no cause (unsound either way).
+- **A miss in the paragraph picker.** The first run never extracted 36873087's sentence: `pick_paragraphs` keeps the 6
+  paragraphs sharing the most words with the link's two names, and this one ranked 15th, because the paper spells
+  "alpha‐mannosidase" with a Unicode hyphen (U+2010), which `words` splits, so the agent name did not match. The
+  deficiency link was rerun with `--paragraphs 16` (the storage link was not). Fix queued (Ready, G3.15k-b).
+
+Rerun (cached):
+
+    S=alpha_mannosidosis; M=AlphaMannosidosis; D=data/evidence/$S; L=data/evidence/${S}_symptom_links.json
+    uv run python scripts/diseases/symptom_placement.py links $S   # then restore the file's 2-space indent
+    uv run python scripts/evidence/link_evidence.py run --links $L \
+        --ids mannoseRichOligosaccharideLysosomalStorage__decreasedCirculatingImmunoglobulinConcentration --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/$M/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 12 --workers 2 --full-text pmc --keep-earlier
+    uv run python scripts/evidence/link_evidence.py run --links $L \
+        --ids man2b1LysosomalAlphaMannosidaseDeficiency__decreasedCirculatingImmunoglobulinConcentration --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/$M/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 12 --workers 2 --paragraphs 16 \
+        --full-text pmc --keep-earlier
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # no --ids
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean BioLean/Lib/Diseases/$M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json BioLean/Lib/Diseases/$M/Statements.lean \
+        BioLean/Lib/Diseases/$M/Chains.lean $L BioLean/Lib/Diseases/$M/SymptomStatements.lean
     uv run python scripts/coverage/g3.py --disease $S
 
 ## G3.21a-n: colorectal, the 4 one-support genes chased; SMAD7 joins, gene floor 12.7 -> 14.5 percent

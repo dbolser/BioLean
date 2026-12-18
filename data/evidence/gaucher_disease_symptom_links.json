@@ -1,5 +1,5 @@
 {
- "_about": "51 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "53 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -1152,6 +1152,40 @@
    "need": 1
   },
   {
+   "id": "boneInfarction__arthralgia",
+   "agent": "Bone Infarction",
+   "effect": "raises",
+   "target": "Arthralgia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002829",
+   "placed_by": "hand (G3.12m): osteonecrosis near a joint, and the collapse of the bone under it, give joint pain",
+   "meaning": "In Gaucher disease, bone infarction leads to arthralgia (or: Arthralgias, joint pain). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name arthralgia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42159762",
+     "41976838",
+     "41899245",
+     "29471850"
+    ]
+   },
+   "seed_pmids": [
+    "42159762",
+    "41976838",
+    "41899245",
+    "29471850",
+    "22919470",
+    "31233632",
+    "39911682",
+    "36199716"
+   ],
+   "lean": {
+    "name": "st_boneInfarction_arthralgia",
+    "text": "bone infarction raises arthralgia",
+    "claim": ".effect s_boneInfarction .pos (.phenotype p_arthralgia)"
+   },
+   "need": 1
+  },
+  {
    "id": "gaucherCellFormation__increasedCirculatingFerritinConcentration",
    "agent": "Gaucher Cell Formation",
    "effect": "raises",
@@ -1435,6 +1469,39 @@
     "name": "st_macrophageInflammatoryMediatorRelease_increasedCirculatingImmunoglobulinConcentration",
     "text": "macrophage inflammatory mediator release raises increased circulating immunoglobulin concentration",
     "claim": ".effect s_macrophageInflammatoryMediatorRelease .pos (.phenotype p_increasedCirculatingImmunoglobulinConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneInfarction__increasedBoneMineralDensity",
+   "agent": "Bone Infarction",
+   "effect": "raises",
+   "target": "Increased bone mineral density",
+   "checklist": "symptoms",
+   "item_id": "HP:0011001",
+   "placed_by": "hand (G3.12m): healed infarcts calcify into dense sclerotic bone (osteosclerosis), raising bone mineral density",
+   "meaning": "In Gaucher disease, bone infarction leads to increased bone mineral density (or: Osteosclerosis, Osteosclerosis of bones). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name increased bone mineral density itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41146229",
+     "31233632",
+     "41976838",
+     "39841233",
+     "39767201"
+    ]
+   },
+   "seed_pmids": [
+    "41146229",
+    "31233632",
+    "41976838",
+    "39841233",
+    "39767201",
+    "40137425"
+   ],
+   "lean": {
+    "name": "st_boneInfarction_increasedBoneMineralDensity",
+    "text": "bone infarction raises increased bone mineral density",
+    "claim": ".effect s_boneInfarction .pos (.phenotype p_increasedBoneMineralDensity)"
    },
    "need": 1
   },

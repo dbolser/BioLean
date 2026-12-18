@@ -181,6 +181,12 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0010702": [("Macrophage Inflammatory Mediator Release", "Gaucher-cell cytokines (IL-6, IL-10) drive "
                                                                     "polyclonal B cells to make immunoglobulin")],
         "HP:0001945": [("Bone Infarction", "an acute bone infarct (a bone crisis) gives fever with the pain")],
+        # G3.15p-gaucher-next-d: sequelae of bone infarcts (HPO: bone infarction is an exact synonym of avascular
+        # necrosis), so a sound link out of step 19 lets the avascular necrosis mapping row count.
+        "HP:0002829": [("Bone Infarction", "osteonecrosis near a joint, and the collapse of the bone under it, give "
+                                           "joint pain")],
+        "HP:0011001": [("Bone Infarction", "healed infarcts calcify into dense sclerotic bone (osteosclerosis), "
+                                           "raising bone mineral density")],
         "HP:0008064": [("Glucocerebrosidase Deficiency", "epidermal glucocerebrosidase makes the ceramides of the "
                                                          "skin's barrier; its loss gives collodion skin, ichthyosis"),
                        ("Impaired Sphingolipid Catabolism", "glucosylceramide left in the stratum corneum breaks "
@@ -196,6 +202,16 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                               "schizont rupture gives myalgia")],
         "HP:0001873": [("Erythrocytic schizont rupture and malaria paroxysm", "blood-stage infection activates and "
                                                                               "consumes platelets, lowering the count")],
+    },
+    # G3.15k-a: alpha-mannosidosis's decreased circulating immunoglobulin, which a targeted query found two
+    # alpha-mannosidosis sentences for (enzyme deficiency lowers serum IgG; oligosaccharide storage causes the
+    # hypogammaglobulinaemia).
+    "alpha_mannosidosis": {
+        "HP:0004313": [("MAN2B1 lysosomal alpha-mannosidase deficiency", "low alpha-mannosidase activity impairs the "
+                                                                         "immune response and lowers serum IgG"),
+                       ("Mannose-rich oligosaccharide lysosomal storage", "stored mannose-rich oligosaccharides "
+                                                                          "impair lymphocytes, giving "
+                                                                          "hypogammaglobulinaemia")],
     },
     # G3.15ad-a: cystinosis's raised circulating alkaline phosphatase. The renal Fanconi syndrome wastes phosphate,
     # which gives hypophosphataemic rickets; raised bone ALP is the marker of that bone turnover.
@@ -300,6 +316,15 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "macrophageInflammatoryMediatorRelease__increasedCirculatingImmunoglobulinConcentration":
             ["42159762", "39902270", "39463025", "34908889"],
         "boneInfarction__fever": ["43195554", "38090017", "36219694", "39006867"],
+        # G3.15p-gaucher-next-d: sentences a PMC full-text search kept (Gaucher or osteonecrosis, read by the agent).
+        "boneInfarction__arthralgia": ["22919470", "31233632", "39911682", "36199716"],
+        "boneInfarction__increasedBoneMineralDensity": ["31233632", "39841233", "41146229", "40137425"],
+    },
+    # G3.15k-a: the two alpha-mannosidosis sentences a targeted Europe PMC query found (36873087, 29725868).
+    "alpha_mannosidosis": {
+        link: ["36873087", "29725868"]
+        for link in ("man2b1LysosomalAlphaMannosidaseDeficiency__decreasedCirculatingImmunoglobulinConcentration",
+                     "mannoseRichOligosaccharideLysosomalStorage__decreasedCirculatingImmunoglobulinConcentration")
     },
     # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
     # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").
