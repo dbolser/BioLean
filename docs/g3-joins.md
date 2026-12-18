@@ -3063,7 +3063,13 @@ SIRT1's direct links stay short, but SIRT1 is covered through airway remodelling
 
 **Cautions.** No person has checked the marks. The second house-dust-mite paper (42478233) is a methods sentence
 describing an HDM challenge that triggers allergic airway inflammation; the first (42219575) is a plain mechanistic
-statement, so HDM rests on one solid quote and one methods-style quote. The SIRT1-to-type2 refuting quote (38938285,
+statement, so HDM rests on one solid quote and one methods-style quote. Both quotes establish HDM exposure causing
+airway inflammation; neither names the protease activity or oxidant/ROS signalling in the DisMech step's full name
+("House Dust Mite Allergen Protease-Induced Epithelial Oxidant Signaling"). The link's meaning, set in G3.8n with the
+skeleton, deliberately admits "HDM exposure" as the agent and asks only for HDM and airway inflammation, so the quotes
+meet the link as defined; this is the same lead-term reading applied to the other compound step names (e.g. the SIRT1
+step is named by "SIRT1 activity" without its "NAD+ signalling" clause). Read against the full entity name, the
+protease/oxidant intermediate is taken on trust, not shown by these two quotes. The SIRT1-to-type2 refuting quote (38938285,
 "activation of SIRT1 can directly upregulate ... STAT6 and GATA3") disagrees with the supporting paper (42181267,
 "SIRT1 functions as a critical suppressor of Th2 responses"); it is left as a contested link, not counted.
 
