@@ -8214,6 +8214,86 @@ Rerun (cached):
           BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean \
           data/evidence/alzheimers_symptom_links.json BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
 
+## G3.21a-d-f: Alzheimer's disease, the motor signs read again on hand seeds
+
+**Alzheimer's symptoms 12 to 13 of 43 (27.9 to 30.2 percent): dysarthria joins. Steps stay 18 of 31 (its step,
+Cortical Structural Connectivity Degeneration, was already lit through gait disturbance). The lowest share stays genes,
+7 of 51 (13.7 percent).** G3.21a-d-d left dysarthria one paper short and the extrapyramidal and pyramidal signs at 0
+quotes. A person found candidate papers by Europe PMC title, abstract and full-text proximity search (the G3.21a-d-g
+method), added 12 as hand seeds on 4 links (`HAND_SEEDS["alzheimers"]` and the links file's `seed_pmids`), and the
+links were read on the seeds only.
+
+**Step out (TODO rule 4).** No import removes this. HPO's annotations for Alzheimer disease cite no mechanism paper,
+and DisMech has no basal ganglia or corticospinal step. The papers that say it are clinicopathological (nigral
+pathology and extrapyramidal signs) or about tract lesions in other diseases (stroke, osmotic demyelination). One model
+change would fit the literature better than more seeds: the nigral papers name **substantia nigra neuron loss** as the
+substrate of extrapyramidal signs, "partly related to tau lesions" (17031655), so a nigral neuron loss step between
+tangles and the extrapyramidal signs would match how they are written.
+
+**Search (2026-12-18).** Europe PMC search up, its full text gave 500s then 503, so the G3.24 fallback read PMC's
+copies. `run --keep-earlier --max-papers 0` (seeds only), Opus 5.5 extraction, Haiku 5.5 checker; Opus recheck of the
+13 new quotes (`symptoms-opus-motor2`, appended to `symptoms-opus-combined`); a lead read; `review`;
+`skeleton_chains.py`. Search $0.57, recheck $0.37.
+
+| link | new seeds | new quotes | Opus sound (new) | papers with a sound quote |
+|---|---|---|---|---|
+| Cortical Structural Connectivity Degeneration → dysarthria | 5 | 6 | 5 (1 rejected at lead read) | 1 → 4 |
+| Neurofibrillary Tangle Formation → extrapyramidal motor function | 2 | 4 | 1 for, 1 against | 0 → 1 for, 1 against |
+| Neurofibrillary Tangle Formation → parkinsonism | 2 | 1 | 1 | 0 → 1 |
+| Cortical and Entorhinal Neuronal Loss → dysphagia | 3 | 2 | 1 (rejected at review) | 0 |
+
+- **Joined: dysarthria (HP:0001260).** 42471326 (earlier) and 8909418 (lacunar stroke: "interruption of the
+  corticolingual pathways to the tongue is crucial in the pathogenesis of dysarthria"), 24053325 (progressive spastic
+  dysarthria "due to involvement of the motor and premotor cortex and descending corticospinal and corticobulbar
+  pathways"; and, citing Darley, Aronson and Brown, dysarthria of pseudobulbar palsy "requires damage to bilateral
+  corticobulbar pathways"), 33107776 (central pontine myelinolysis: "symptoms secondary to corticobulbar fiber
+  involvement (dysarthria and dysphagia)").
+- **Contested, not at the bar: tangles → extrapyramidal signs.** For: 15851730 (extrapyramidal signs in Alzheimer's
+  "are associated with substantia nigra pathology including alpha-synuclein aggregation, hyperphosphorylated tau
+  accumulation, and neuron loss that may account for" their rising prevalence; Haiku called it association, Opus
+  sound). Against: 17031655 (160 autopsy cases: "nigral tau lesions ... did not correlate with EPS"; Haiku and Opus
+  both sound). The same paper's conclusion, that nigral neuron loss "partly related to tau lesions" is the substrate,
+  was turned down by both: tau sits a step upstream of the named cause.
+- **One paper short: tangles → parkinsonism.** 39367741 (case report, autopsy-proven Alzheimer's presenting as
+  Parkinson's: "neuronal loss with neurofibrillary tangles and amyloid plaques in the brainstem, substantia nigra, and
+  locus coeruleus likely contributed to Parkinsonism features"). 24217279 (a similar case) gave no quote.
+- **No sound quote: cortical neuron loss → dysphagia.** 23204841 (elderly cohort, "severe cortical brain atrophy ...
+  which might increase the risk of dysphagia") was Opus-sound, Haiku not: it names no cortical region, which the
+  meaning asks for. Rejected in `symptoms-rejected.tsv` (CodeRabbit, PR 303). Its frontal-lobe sentence routes the
+  effect through anterior opercular syndrome, turned down by Opus. 39012305 (atrophy correlates in primary progressive
+  aphasia) and 26924307 gave no quote.
+- **Rejected at the lead read: 40606583** ("the clinical presentation includes dysarthria, dysphagia due to the
+  involvement of the corticobulbar tracts, ..."). Opus marked it sound; Haiku read the "due to" clause as attached to
+  dysphagia only, and the sentence does not settle it. Dysarthria joins without it.
+- **Turned down, both checkers:** 23390172 (corticobulbar diffusivity "was the best predictor of" dysarthria).
+- **D5 read (lead).** Each sound quote names the symptom itself: "dysarthria", "EPS"/"extrapyramidal signs",
+  "Parkinsonism features", "dysphagia".
+- **Cautions.** No person has checked the marks. Every dysarthria paper is about another disease (stroke, a focal
+  neurodegenerative syndrome, osmotic demyelination); the meaning allows that ("in this disease or in general"), and the
+  step is any white matter tract damage, but none is about Alzheimer's. One dysarthria quote is a cited hypothesis
+  (Darley, Aronson and Brown). Haiku marked 42471326 unsound on this run (Opus-sound in `symptoms-opus-combined`, which
+  wins), as G3.21a-d-e saw for other links. Opus was looser than Haiku on 3 quotes here (15851730, 24053325's first
+  sentence, 23204841; the last rejected).
+- **Not done.** Dystonia, hypertonia, spastic tetraparesis, lower limb hyperreflexia and long-tract sign got no seeds:
+  title and proximity search found only PSEN1 family reports (spastic paraparesis, which D5 does not count for
+  tetraparesis) and correlations. Tangles → dysarthria not reseeded. Optic ataxia and impairment of activities of daily
+  living are still unplaced.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers
+    IDS=corticalStructuralConnectivityDegeneration__dysarthria,neurofibrillaryTangleFormation__abnormalityOfExtrapyramidalMotorFunction,neurofibrillaryTangleFormation__parkinsonism,corticalAndEntorhinalNeuronalLoss__dysphagia
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --link-workers 4 --workers 2
+    # $D/symptoms-opus-motor2/all-quotes.tsv: the rows of $D/symptoms/marks.tsv that the run added
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_symptom_links.json \
+        --ids $IDS --quotes $D/symptoms-opus-motor2/all-quotes.tsv --out $D/symptoms-opus-motor2 \
+        --checker-model opus --workers 4
+    # append $D/symptoms-opus-motor2/marks.tsv (no header) to $D/symptoms-opus-combined/marks.tsv
+    # then review and skeleton_chains.py exactly as in G3.21a-d-c
+
 ## G3.15y: achondroplasia, symptom-to-symptom links (and G3.15ad-c, phenylketonuria's step-symptom row)
 
 **Achondroplasia's lowest share 30.2 to 31.7 percent (symptoms 19 to 20 of 63).** Floppy infant joins. Gene 1 of 1,
