@@ -113,6 +113,11 @@ aqa-3.3.1-1.n	3.3.1-1	".measure @cube_3cm @surface_area 54 54 ""cm^2"""	A 3 cm c
 aqa-3.3.1-1.o	3.3.1-1	".measure @cube_3cm @volume 27 27 ""cm^3"""	A 3 cm cube has volume 27 cubic cm
 aqa-3.3.1-1.p	3.3.1-1	".measure @cube_3cm @sa_v_ratio 2 2 ""cm^-1"""	A 3 cm cube has ratio 2
 aqa-3.3.1-1.q	3.3.1-1	.quant .most (.less @large_organism @cell @sa_v_ratio)	A cell has a larger ratio than a large organism
+aqa-3.3.1-1.r	3.3.1-1	.equation @sa_v_ratio (.div (.of @surface_area) (.of @volume))	The ratio is surface area divided by volume
+aqa-3.3.1-1.s	3.3.1-1	.equation @cube_surface_area (.mul (.num 6) (.mul (.of @cube_side_length) (.of @cube_side_length)))	A cube of side L has surface area 6 L squared
+aqa-3.3.1-1.t	3.3.1-1	.equation @cube_volume (.mul (.of @cube_side_length) (.mul (.of @cube_side_length) (.of @cube_side_length)))	A cube of side L has volume L cubed
+aqa-3.3.1-1.u	3.3.1-1	.equation @cube_sa_v_ratio (.div (.num 6) (.of @cube_side_length))	So a cube of side L has ratio 6 / L
+aqa-3.3.1-1.v	3.3.1-1	.quant .most (.less @cell @large_organism @size)	A cell is almost always smaller than a large organism
 aqa-3.3.1-3.g	3.3.1-3	.rel #out @respiration @heat	Respiration produces heat
 aqa-3.3.1-3.h	3.3.1-3	.effect @volume .pos (.phenotype @heat_production)	Heat is made throughout the body's volume
 aqa-3.3.1-3.i	3.3.1-3	.effect @surface_area .pos (.phenotype @heat_loss)	Heat is lost across the body surface

@@ -1,2 +1,3 @@
 checklist	item_id	item_label	lean_entity	lean_curie	note
 symptoms	HP:0003498	Disproportionate short stature	p_disproportionateShortStature		G3.15x; DisMech names this symptom HP:0008873 (Disproportionate short-limb short stature), a child of the checklist term; its sound quote ends "leading to disproportionate short stature" (PMID 42028063)
+symptoms	HP:0002970	Genu varum	p_bowingOfTheLegs		G3.15y-a; the skeleton symptom HP:0002979 (bowing of the legs) counts for the checklist's genu varum, the words its sound quote uses: "Abnormal endochondral ossification leads to shortened proximal long bones and characteristic genu varum" (PMID 41140768, an achondroplasia case report)

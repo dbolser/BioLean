@@ -111,32 +111,72 @@ inductive Quantifier
   | most
   deriving DecidableEq, Repr
 
-/-- A quantity written out of other quantities: one named quantity, a sum or a difference.
-`N = I - (F + R)` is `.sub (.of I) (.add (.of F) (.of R))`. Products and quotients (a ratio of
-area to volume) are not here yet; they would be two more constructors of this type, not of `Claim`. -/
+/-- A quantity written out of other quantities and numbers: a named quantity, a number, a sum,
+a difference, a product or a quotient. `N = I - (F + R)` is `.sub (.of I) (.add (.of F) (.of R))`;
+the ratio of surface area to volume is `.div (.of SA) (.of V)`; a cube's ratio is
+`.div (.num 6) (.of L)`. -/
 inductive Formula
   | of (q : Entity .phenotype)
+  | num (n : Rat)
   | add (a b : Formula)
   | sub (a b : Formula)
+  | mul (a b : Formula)
+  | div (a b : Formula)
   deriving DecidableEq, Repr
 
 namespace Formula
 
-/-- The right-hand side of a difference goes in brackets when it is itself a sum or difference. -/
+/-- Binding strength, for brackets: sums and differences 1, products and quotients 2, a named
+quantity or a whole number 3. A fraction such as `1/2` prints as a quotient, so it binds as one. -/
+def prec : Formula → Nat
+  | .add .. | .sub .. => 1
+  | .mul .. | .div .. => 2
+  | .num n => if n.den == 1 then 3 else 2
+  | .of _ => 3
+
+/-- The usual precedence: an operand is bracketed when it binds more loosely than its operator, and
+the right-hand side of a difference or a quotient also when it binds equally (`A - (B + C)`,
+`A / (B × C)`). -/
 def toString : Formula → String
   | .of q => s!"{q}"
-  | .add a b => s!"{a.toString} + {b.toString}"
-  | .sub a (.of q) => s!"{a.toString} − {q}"
-  | .sub a b => s!"{a.toString} − ({b.toString})"
+  | .num n => s!"{n}"
+  | .add a b => bin " + " 1 false a.prec b.prec a.toString b.toString
+  | .sub a b => bin " − " 1 true a.prec b.prec a.toString b.toString
+  | .mul a b => bin " × " 2 false a.prec b.prec a.toString b.toString
+  | .div a b => bin " / " 2 true a.prec b.prec a.toString b.toString
+where
+  bin (op : String) (p : Nat) (strictRight : Bool) (pa pb : Nat) (a b : String) : String :=
+    let br (x : String) (yes : Bool) := if yes then s!"({x})" else x
+    br a (pa < p) ++ op ++ br b (pb < p || (strictRight && pb == p))
 
 instance : ToString Formula := ⟨toString⟩
 
+/-- True when the formula is positive whenever every named quantity in it is: positive numbers,
+and sums, products and quotients of such formulas. A difference may be negative. -/
+def positive : Formula → Bool
+  | .of _ => true
+  | .num n => decide (0 < n)
+  | .add a b | .mul a b | .div a b => a.positive && b.positive
+  | .sub .. => false
+
 /-- The named quantities of a formula, each with the sign it enters by: `A - (B + C)` gives
-`+A`, `-B`, `-C`. A quantity that enters twice is listed twice. -/
+`+A`, `-B`, `-C`; `A / B` gives `+A`, `-B`. A quantity that enters twice is listed twice; a number
+gives no term. The sign is the direction `q` moves as that quantity rises, the others held fixed.
+Through a sum or difference this always holds. Through a product or quotient it holds only when
+every factor is positive (raising `B` lowers `A / B` only when `A` and `B` are positive), so
+`signed` must check that before the signs are read as effects. -/
 def terms : Formula → List (Sign × Entity .phenotype)
   | .of q => [(.pos, q)]
-  | .add a b => a.terms ++ b.terms
-  | .sub a b => a.terms ++ b.terms.map fun (s, q) => (.neg * s, q)
+  | .num _ => []
+  | .add a b | .mul a b => a.terms ++ b.terms
+  | .sub a b | .div a b => a.terms ++ b.terms.map fun (s, q) => (.neg * s, q)
+
+/-- True when every sign `terms` gives is right, if every named quantity is positive (lengths,
+areas, volumes, energies): every factor of a product and both sides of a quotient are `positive`. -/
+def signed : Formula → Bool
+  | .of _ | .num _ => true
+  | .add a b | .sub a b => a.signed && b.signed
+  | .mul a b | .div a b => a.positive && b.positive && a.signed && b.signed
 
 end Formula
 
@@ -234,12 +274,14 @@ instance : Repr Claim := ⟨fun c _ => c.toString⟩
 
 /-- The signed effects that `equation q f` implies, one per term of `f`: with the other terms
 held fixed, `q` rises with a term that enters by `+` and falls as a term that enters by `-` rises.
-Sound only when each quantity enters once (`A - A` implies no effect of `A`) and `q` is not on
-the right (`q = A - q` is `2q = A`, not a negative effect of `q` on itself); any other formula
-gives none. This is a read-out, not yet a derivation rule. -/
+Sound only when each quantity enters once (`A - A` implies no effect of `A`), `q` is not on
+the right (`q = A - q` is `2q = A`, not a negative effect of `q` on itself) and the formula is
+`signed` (every factor of a product or quotient positive, taking named quantities as positive:
+`(A - B) / C` gives no effect of `C`, which depends on whether `A > B`); any other formula gives
+none. This is a read-out, not yet a derivation rule. -/
 def Claim.equationEffects (q : Entity .phenotype) (f : Formula) : List Claim :=
   let cs := f.terms.map (·.2.curie)
-  if cs.Nodup && cs.all (· != q.curie) then
+  if cs.Nodup && cs.all (· != q.curie) && f.signed then
     f.terms.map fun (s, x) => .effect x s (.phenotype q)
   else []
 

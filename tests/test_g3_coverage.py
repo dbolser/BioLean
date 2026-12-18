@@ -523,4 +523,12 @@ def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
     small = {d.slug: d for d in report.small_diseases}
     sym = small["achondroplasia"].checklists["symptoms"]
     assert "HP:0008947 (Floppy infant)" in sym.covered_items
-    assert (sym.covered, sym.total) == (20, 63)
+    # G3.15y-a: the sound quote on ossification -> bowing of the legs (PMID 41140768) says "genu varum", so a mapping
+    # row lets the checklist's HP:0002970 count for the skeleton symptom too (G3.15x's rule: the quote names the term).
+    assert "HP:0002979 (Bowing of the legs)" in sym.covered_items
+    assert "HP:0002970 (Genu varum)" in sym.covered_items
+    # G3.15y-b: two checklist terms the skeleton lacks, placed by hand (`symptom_placement.HAND`) under the step whose
+    # sound quote names them: upper airway obstruction (step 9) and short long bone (step 5).
+    assert "HP:0002781 (Upper airway obstruction)" in sym.covered_items
+    assert "HP:0003026 (Short long bone)" in sym.covered_items
+    assert (sym.covered, sym.total) == (23, 63)

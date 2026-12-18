@@ -167,6 +167,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                             "rickets, which raises bone alkaline "
                                                                             "phosphatase")],
     },
+    # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
+    "achondroplasia": {
+        "HP:0002781": [("Craniofacial and upper-airway restriction", "midface hypoplasia and a small airway "
+                                                                     "predispose to upper airway obstruction")],
+        "HP:0003026": [("Impaired endochondral ossification and chondrodysplasia", "impaired ossification at the "
+                                                                                   "growth plate shortens the long "
+                                                                                   "bones")],
+    },
 }
 # G3.21a-d-c: one placement for a whole HPO branch: slug -> [(HPO root, agent, why)]. Every checklist term at or under
 # the root that no import and no `HAND` entry places goes under the agent, so a few shared steps stand in for one hand
@@ -202,6 +210,12 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
     "gaucher_disease": {
         link: ["41399042", "8163674", "8473508", "18245815", "8825398", "21982627"]
         for link in ("glucocerebrosidaseDeficiency__ichthyosis", "impairedSphingolipidCatabolism__ichthyosis")
+    },
+    # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
+    # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").
+    "achondroplasia": {
+        "craniofacialAndUpperAirwayRestriction__upperAirwayObstruction": ["42651392", "28224446"],
+        "impairedEndochondralOssificationAndChondrodysplasia__shortLongBone": ["42306228"],
     },
     # G3.21a-d-e: clinicopathological and imaging papers a person found by Europe PMC title search for the links one
     # paper short after G3.21a-d-c (regional atrophy and apathy, tau PET and apraxia or aphasia, tau in the

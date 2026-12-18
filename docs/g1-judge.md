@@ -2018,3 +2018,30 @@ uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3
 # model_calls split; one subagent per batch; model_calls fill; rerun until 0 calls wait
 uv run python scripts/coverage/g1.py
 ```
+
+## G1.9i-a: products, quotients and numbers in `Formula`
+
+**The form.** `Formula` gains `.num` (a rational), `.mul` and `.div`; `Claim` is unchanged, as G1.9i planned. Printing
+and read-back use the usual precedence: an operand is bracketed when it binds more loosely than its operator, and the
+right-hand side of a difference or quotient also when it binds equally ("A divided by (B times C)").
+
+**Signs.** `Formula.terms` gives a divisor the sign `-` and a number no term. Through a sum or difference a term's sign
+always holds; through a product or quotient only when every factor is positive (`(A - B) / C` falls as `C` rises only
+when `A > B`). `Formula.signed` checks that, taking named quantities as positive (lengths, areas, volumes, energies),
+and `Claim.equationEffects` now reads out no effects unless it holds. On the ratio, `SA / V` gives `+SA`, `-V`: the
+claims `aqa-3.3.1-1.a` and `.b` state.
+
+**Claims.** Five for 3.3.1-1: the ratio is surface area divided by volume (F1); a cube of side L has surface area
+6 × L × L, volume L × L × L and ratio 6 / L (F3), on four local cube quantities; and a cell is almost always smaller
+than a large organism. The first rejudge (without the last claim) had all 3 Haiku draws stating F1 to F3 and finding
+F4 missing: claim 3 "compares every cell with large organisms without saying cells are small". The size claim was
+added for that.
+
+**Result.** Haiku draws: in part, whole, in part (the in-part draws still miss F4); split on whole, so the Opus
+tie-break settles the row: whole, all four facts. Opus second judge: whole. G1 294 to 295 of 301 (97.7 to 98.0
+percent); facts stated on pinned rows 763 to 765 of 780. The row is whole on the tie-break only (G1.9i-c).
+
+**Route.** Subagents only ($0 API): 2 + 1 Haiku selector calls, 6 Haiku judge draws, 2 Opus calls (each tie-break
+reuses the second judge's cached answer to the same prompt). `judge.py` needs `data/alevel/source/spec_verbatim.tsv`,
+which is git-ignored: a fresh worktree must download the two PDFs and run `scripts/alevel/extract_spec.py` first
+(`data/alevel/README.md`).
