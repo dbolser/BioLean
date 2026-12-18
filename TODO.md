@@ -72,7 +72,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   under Bone Infarction ("osteonecrotic lesions can precipitate acute bone crises", 42159762), hang fever off it, seed
   42119458, 31233632, 39841233, search, Opus recheck. Check "associated with" quotes against the causal bar first: they
   may fail as -c's did. `docs/g3-joins.md`, "G3.15p-gaucher-next-f".
-- **Sentence search as a repo script** (small, code; from G3.15p-gaucher-next-f). G3.15ag, Gaucher -d, -e and -f each
+- **G3.28 Sentence search as a repo script** (small, code; from G3.15p-gaucher-next-f). G3.15ag, Gaucher -d, -e and -f each
   rewrote the same throwaway search (Europe PMC query, NCBI PMC `efetch`, keep sentences naming two term sets; NCBI
   returns 429 above about 3 requests a second, so one worker). Put it in `scripts/evidence/sentence_search.py` (query,
   two regexes, out file; cache the XML), with a test on a saved XML, and point the docs' "Route" lines at it.
