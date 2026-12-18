@@ -8,8 +8,14 @@ open Derivation
 
 -- gene_CTSH_autoimmuneDestructionOfBetaCells: no statement, no join.
 def join_gene_IFIH1_interferonDrivenBetaCellResponse : Derivation (.effect g_ifih1 .pos (.phenotype s_interferonDrivenBetaCellResponse)) := lit gene_IFIH1_interferonDrivenBetaCellResponse
--- gene_IL10_autoimmuneDestructionOfBetaCells: no statement, no join.
+def join_gene_IL10_autoimmuneDestructionOfBetaCells : Derivation (.effect g_il10 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)) := lit gene_IL10_autoimmuneDestructionOfBetaCells
 -- gene_PTPN2_interferonDrivenBetaCellResponse: no statement, no join.
 def join_gene_TYK2_interferonDrivenBetaCellResponse : Derivation (.effect g_tyk2 .pos (.phenotype s_interferonDrivenBetaCellResponse)) := lit gene_TYK2_interferonDrivenBetaCellResponse
+-- drug_insulinGlargine_insulinDeficiency: a treatment stated directly on its target; the statement is the join.
+-- drug_insulinDetemir_insulinDeficiency: a treatment stated directly on its target; the statement is the join.
+-- drug_insulinIcodec_insulinDeficiency: a treatment stated directly on its target; the statement is the join.
+-- drug_teplizumab_autoimmuneDestruction: a treatment stated directly on its target; the statement is the join.
+-- drug_sotagliflozin_hyperglycemia: a treatment stated directly on its target; the statement is the join.
+-- drug_dasiglucagon_hyperglycemia: a treatment stated directly on its target; the statement is the join.
 
 end BioLean.Diseases.Type1Diabetes
