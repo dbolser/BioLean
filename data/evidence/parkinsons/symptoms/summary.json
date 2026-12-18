@@ -1058,16 +1058,20 @@
   {
    "link": "S-shufflingGaitHypokinesia",
    "statement": "Hypokinesia raises Shuffling gait",
-   "papers_read": 24,
-   "quotes_proposed": 3,
-   "quotes_found_in_paper": 3,
+   "papers_read": 48,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
    "sound_supports": 1,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.501385,
-   "cost_checker_usd": 0.12069,
-   "cost_per_sound_quote_usd": 0.622075
+   "cost_searcher_usd": 0.963006,
+   "cost_checker_usd": 0.215575,
+   "cost_per_sound_quote_usd": 1.178581,
+   "seed_pmids": 1,
+   "seed_papers_read": 1,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": false
   },
   {
    "link": "S-cogwheelRigidityRigidity",
@@ -1082,6 +1086,24 @@
    "cost_searcher_usd": 0.408089,
    "cost_checker_usd": 0.073213,
    "cost_per_sound_quote_usd": 0.481302
+  },
+  {
+   "link": "S-cogwheelRigidityTremor",
+   "statement": "Tremor raises Cogwheel rigidity",
+   "papers_read": 49,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.984396,
+   "cost_checker_usd": 0.163358,
+   "cost_per_sound_quote_usd": 0.286938,
+   "seed_pmids": 2,
+   "seed_papers_read": 2,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
   },
   {
    "link": "S-gaitImbalancePosturalInstability",
@@ -1130,12 +1152,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 2.147381,
- "cost_checker_usd": 0.24966,
- "links_not_run": 62,
+ "cost_searcher_usd": 0.984396,
+ "cost_checker_usd": 0.163358,
+ "links_not_run": 67,
  "links_waiting": 0,
- "sound_quotes": 138,
- "cost_total_usd": 2.397041,
+ "sound_quotes": 142,
+ "cost_total_usd": 1.147754,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

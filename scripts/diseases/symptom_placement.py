@@ -151,6 +151,22 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:6000213": [("Gaucher Cell Formation", "Gaucher cells synthesise angiotensin-converting enzyme, which "
                                                   "raises its plasma level")],
         "HP:0000225": [("Thrombocytopenia", "a low platelet count makes the gums bleed")],
+        # G3.15p-gaucher-next-b: the likely-reachable unplaced symptoms (bleeding signs off thrombocytopenia, the low
+        # blood counts, biomarkers Gaucher cells make, and the bone signs), placed by the shapes that joined in -a.
+        "HP:0000421": [("Thrombocytopenia", "a low platelet count makes the nose bleed")],
+        "HP:0000967": [("Thrombocytopenia", "a low platelet count gives petechiae")],
+        "HP:0000979": [("Thrombocytopenia", "a low platelet count gives purpura")],
+        "HP:0000978": [("Thrombocytopenia", "a low platelet count makes the patient bruise easily")],
+        "HP:0001876": [("Bone Marrow Infiltration", "Gaucher cells replacing the marrow lower every lineage"),
+                       ("Splenic Sequestration", "hypersplenism pools all three lineages in the enlarged spleen")],
+        "HP:0032640": [("Gaucher Cell Formation", "Gaucher cells synthesise and secrete the chemokine CCL18, which "
+                                                  "raises its plasma level")],
+        "HP:0003281": [("Gaucher Cell Formation", "iron is stored as ferritin in Gaucher cells and the inflammation "
+                                                  "they drive raises serum ferritin")],
+        "HP:0000939": [("Bone Remodeling Imbalance", "marrow infiltration and osteoclast activation shift remodelling "
+                                                     "to resorption, thinning the bone")],
+        "HP:0002797": [("Bone Remodeling Imbalance", "osteoclast-driven resorption dissolves focal areas of bone")],
+        "HP:0002757": [("Bone Remodeling Imbalance", "the weakened, remodelled bone fractures again and again")],
         "HP:0008064": [("Glucocerebrosidase Deficiency", "epidermal glucocerebrosidase makes the ceramides of the "
                                                          "skin's barrier; its loss gives collodion skin, ichthyosis"),
                        ("Impaired Sphingolipid Catabolism", "glucosylceramide left in the stratum corneum breaks "
@@ -225,6 +241,22 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "macrophageInflammatoryMediatorRelease__decreasedTotalLeukocyteCount": ["26345314"],
         "splenicSequestration__decreasedTotalLeukocyteCount": ["26588331", "18466035"],
         "thrombocytopenia__gingivalBleeding": ["27182231", "41226098"],
+        # G3.15p-gaucher-next-b: the papers whose sentences the proximity searches kept, Gaucher-specific first.
+        "thrombocytopenia__epistaxis": ["38274703", "29696051", "17655728", "42195297", "39391364"],
+        "thrombocytopenia__petechiae": ["30058864", "37628828", "42857171"],
+        "thrombocytopenia__purpura": ["24991422"],
+        "thrombocytopenia__bruisingSusceptibility": ["30201003", "37626429", "25345088", "38929247"],
+        "boneMarrowInfiltration__pancytopenia": ["39525705", "29396296", "27515686", "39358794"],
+        "splenicSequestration__pancytopenia": ["39525705", "29396296", "37206942", "41998580"],
+        "gaucherCellFormation__elevatedCirculatingCCL18Concentration": ["28218669", "28933418", "30586924",
+                                                                        "21445610", "28427477"],
+        "gaucherCellFormation__increasedCirculatingFerritinConcentration": ["28218669", "29305416", "35741435",
+                                                                            "22429443", "23554863"],
+        "boneRemodelingImbalance__osteoporosis": ["22046515", "40671914", "32604108", "23355939", "34065531"],
+        "boneRemodelingImbalance__osteolysis": ["39912015", "21935720", "38792468", "24816856"],
+        "boneRemodelingImbalance__recurrentFractures": ["40919116", "38090017", "36537898"],
+        "boneRemodelingImbalance__increasedSusceptibilityToFractures": ["39841233", "36537898", "21935720",
+                                                                        "40265560", "31289964"],
     },
     # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
     # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").

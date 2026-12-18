@@ -2074,6 +2074,70 @@ quotes (514), 96 human (92).
     uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
     uv run python scripts/coverage/g3.py --disease parkinsons
 
+## G3.13n-e: Parkinson's, cogwheel rigidity off tremor
+
+**Symptoms 38 to 39 of 58 (65.5 to 67.2 percent); treatments stay 22 of 27 (81.5 percent).** Symptoms still set
+Parkinson's lowest share. Genes 27 of 39 and steps 35 of 38 are unchanged.
+
+- **Cogwheel rigidity off tremor, not resting tremor.** The task asked for resting tremor (G3.13n-d's lead,
+  33923397). A first run on *resting tremor raises cogwheel rigidity* found that paper only. But its quote says
+  "superimposed tremor", and the paragraph before it puts cogwheeling at 6 to 9 Hz, above the 4 to 5 Hz rest tremor;
+  Findley 1981 (7276968) places it with postural and action tremor. By D5 the quote must name the agent, so the link
+  became *tremor raises cogwheel rigidity* (HP:0001337, any kind), chained `viaPhenotype` onto circuit -> tremor
+  (`circuit_anyTremor`), seeds 33923397 and 7276968. The resting-tremor rows were dropped. Opus searcher, extractor
+  and checker, batch 4, `--full-text pmc`, 48 papers.
+- **Shuffling gait off hypokinesia** rerun at 48 papers with `--keep-earlier`, seed 36590154.
+- **Istradefylline** (no sound quote since G3.8, Haiku) rerun with Opus at 48 papers, `--keep-earlier`, as
+  trihexyphenidyl and benztropine in G3.13n-d.
+
+| link | papers read | quotes | sound papers |
+|---|---|---|---|
+| tremor raises cogwheel rigidity | 49 | 6 | **4** (7276968, 27366343, 33923397, 41038844) |
+| hypokinesia raises shuffling gait | 48 | 6 | 1 (36590154) |
+| istradefylline lowers basal ganglia circuit dysfunction | 39 | 7 | 1 (42445254; 2 more rejected in review) |
+
+**The D5 read** (every quote read by hand against its meaning).
+- **Cogwheel rigidity: joined.** 33923397: superimposed tremor "gives rise to 'cog wheel' rigidity in PD". 27366343:
+  "Cogwheel phenomenon is the result of coexisting rigidity and tremor". 41038844 (STN-DBS cohort): "the cogwheel
+  phenomenon in rigidity may reflect subclinical tremor" (a cited hypothesis, hedged). 7276968: postural tremor and
+  "the low frequency type of active or passive cogwheeling ... possibly involve a common spinal mechanism" (hedged, a
+  shared mechanism, which the meaning accepts). Two the checker passed are **rejected** (`symptoms/rejected.tsv`):
+  23439931 and 35274833 are about essential tremor, not Parkinson's; 23439931 even contrasts its cogwheeling with
+  "the rigidity seen in PD patients".
+- **Istradefylline: 1 paper, short.** The checker passed 3; review (CodeRabbit, PR 326) turned down 2, which I agree
+  with, so they are in `joins/rejected.tsv`. 42974025 says A2A antagonists "modulate" the striatopallidal pathway: no
+  direction, so it cannot support "lowers". 42368109 says A2AR activation raises indirect-pathway activity, but what it
+  says the antagonist does is enhance D2R signalling; the drug's effect on the circuit is inferred across sentences.
+  The one that stands is 42445254: "Adenosine A2A receptor antagonism theoretically suppresses indirect pathway
+  activity in the basal ganglia", istradefylline "the sole A2A antagonist approved" (hedged, a
+  class claim naming the drug). The checker also turned down 42921407 (A2A receptors "modulate the indirect pathway"),
+  for the same reason as 42974025. A second paper must say the drug lowers indirect-pathway or basal ganglia output.
+- **Shuffling gait: still 1.** Five new quotes, none sound. 30828632 ("Hypokinetic gait is characterized by ...
+  shuffling") has the same shape as the one accepted (36590154) but names no disease; the checker turned it down.
+  Accepting both or neither is a consistency call (Ready, G3.13n-f); the other four are lists or name joint range,
+  not hypokinesia.
+
+Cost about $4.10 (cogwheel $1.15 plus part of the first symptom run's $1.93, istradefylline $1.02).
+
+**Read-outs (Parkinson's).** 137 links (135), 126 at the bar (125), 74 established (73), 59 unsupported (58); 546
+quotes (541), 101 human (99).
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons; D=$P/joins
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --full-text pmc --max-papers 48 --keep-earlier \
+        --link-workers 2 --ids S-shufflingGaitHypokinesia
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --full-text pmc --max-papers 48 --search-anyway \
+        --ids S-cogwheelRigidityTremor
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_join_links.json --out $D --rejected $D/rejected.tsv \
+        --recheck $D-opus --lean $M/JoinStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model opus --batch 4 --full-text pmc --max-papers 48 --keep-earlier --ids T-istradefylline
+    uv run python scripts/diseases/render_joins.py ${P}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --disease parkinsons
+
 ## G3.13n-d: Parkinson's, mask-like facies off bradykinesia; trihexyphenidyl and benztropine join
 
 **Symptoms 37 to 38 of 58 (63.8 to 65.5 percent), treatments 20 to 22 of 27 (74.1 to 81.5 percent).** Symptoms
@@ -9425,6 +9489,76 @@ Rerun (cached):
     uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         $L BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+
+## G3.15p-gaucher-next-b: Gaucher disease, the likely-reachable unplaced symptoms
+
+**Gaucher disease symptoms 17 to 26 of 147 (11.6 to 17.7 percent), still its lowest share.** The nine symptoms
+G3.15p-gaucher-next-a predicted were reachable were placed by hand and searched; nine joined: epistaxis, petechiae and
+bruising susceptibility off thrombocytopenia; pancytopenia off marrow infiltration and splenic sequestration; raised
+CCL18 and raised ferritin off Gaucher cell formation; osteoporosis, osteolysis and increased susceptibility to
+fractures off the bone-remodelling step. Gene 1 of 1, treatments 4 of 5 and steps 16 of 21 as before.
+
+**Step out (TODO rule 4).** No import places any of these (HPO's is_a reaches only the two bone terms it already had;
+MONDO and DisMech add nothing), so each is a hand placement under a step or a joined symptom, the shapes that worked in
+-a. Thrombocytopenia is itself a joined symptom, so the bleeding signs chain through it by `viaPhenotype`, as -a's
+gingival bleeding and G3.10e's neutropenia do.
+
+**Placements** (`symptom_placement.HAND`, seeds in `HAND_SEEDS`): epistaxis, petechiae, purpura, bruising
+susceptibility under Thrombocytopenia; pancytopenia under both Bone Marrow Infiltration and Splenic Sequestration;
+raised CCL18 and raised ferritin under Gaucher Cell Formation; osteoporosis, osteolysis and recurrent fractures under
+Bone Remodeling Imbalance. Increased susceptibility to fractures (HP:0002659) and abnormal bone structure (HP:0003330)
+already had an is_a link to Bone Remodeling Imbalance from -a; the first was searched for free here and joins.
+
+**Search.** Same recipe as -a: Opus queries and extraction, Haiku checker, 12 papers a link, `--keep-earlier`, PMC full
+text from NCBI; then an Opus recheck of every quote (`check` without `--ids`); `review`; `skeleton_chains.py` (58
+derivations). Cost $2.98 search, $1.99 recheck, ~$4.97 total. Gaucher is a small disease, so a link needs 1 sound
+paper (G3's bar).
+
+| link | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|
+| Thrombocytopenia -> epistaxis | 5 | 4 | 4: 38274703, 29696051, 17655728, 42195297 |
+| Thrombocytopenia -> petechiae | 2 | 2 | 2: 30058864, 37628828 |
+| Thrombocytopenia -> bruising susceptibility | 2 | 3 | 3: 30201003, 37626429, 25345088 |
+| Bone Marrow Infiltration -> pancytopenia | 2 | 3 | 3: 39525705, 29396296, 39358794 |
+| Splenic Sequestration -> pancytopenia | 3 | 3 | 3: 42290801, 39525705, 29396296 |
+| Gaucher Cell Formation -> raised CCL18 | 2 | 3 | 3: 28218669, 30586924, 28427477 |
+| Gaucher Cell Formation -> raised ferritin | 2 | 1 | 1: 29305416 |
+| Bone Remodeling Imbalance -> osteoporosis | 2 | 3 | 3: 31233632, 40671914, 42458565 |
+| Bone Remodeling Imbalance -> osteolysis | 1 | 1 | 1: 42805952 |
+| Bone Remodeling Imbalance -> increased susceptibility to fractures | 0 | 1 | 1: 21935720 |
+| Thrombocytopenia -> purpura | 0 | 0 | none joins |
+| Bone Remodeling Imbalance -> recurrent fractures | 0 | 0 | none joins |
+
+- **Bleeding signs.** All GD-specific and causal: 38274703 "epistaxis at presentation which is attributed to
+  thrombocytopenia"; 30058864 petechiae "secondary to thrombocytopenia"; 30201003 "thrombocytopenia leading to easy
+  bruising and bleeding episodes". The bleeding chains through the already-joined Thrombocytopenia node.
+- **Pancytopenia.** 39525705: "pancytopenia could be due to splenic sequestration or bone marrow infiltration by
+  Gaucher cells, leading to bone marrow failure" — one sentence for both placements. 29396296, 39358794, 42290801
+  repeat the two mechanisms.
+- **Biomarkers.** CCL18: 28218669 "Gaucher cells produce CCL18 and it is found at high levels in plasma"; 30586924
+  "massively produced and secreted by Gaucher cells, resulting in twenty to forty-fold elevated plasma levels".
+  Ferritin: 29305416 "the involvement of Gaucher cells in abnormal iron sequestration, which may explain the mechanism
+  of hyperferritinemia in GD" (one sound paper; the bar is 1).
+- **Bone signs.** Osteoporosis is the strongest: 31233632 (GD-specific) "modeling and remodeling abnormalities of
+  bones, resulting in ... loss of bone mineral (osteopenia/osteoporosis)". Increased susceptibility to fractures:
+  21935720 (GD) "abnormal bone remodeling resulting in ... an increased frequency of fractures". Osteolysis rests on
+  one **general** sentence, 42805952: osteoclast/osteoblast imbalance "leading to increased bone resorption" ("increased
+  bone resorption" is an exact HPO synonym of osteolysis); it names other diseases, not Gaucher, so it is the weakest
+  join here, kept under the meaning's "in this disease or in general" clause.
+- **Did not join (2):** **purpura** — its one quote (24991422) is general thrombocytopenia management, not Gaucher, and
+  Opus turned it down. **recurrent fractures** (HP:0002757, synonym "frequent fractures") — no quote extracted; Gaucher
+  papers say "pathological" or "fragility" fractures, which map to increased susceptibility to fractures, not to this
+  term (D5). The task listed recurrent fractures; increased susceptibility to fractures joined in its place.
+- **Cautions.** No person has checked the marks. Opus rescued increased susceptibility to fractures (Haiku 0) and
+  strengthened bruising, pancytopenia, CCL18 and osteoporosis, confirming -a's finding that Haiku alone is not enough
+  here. The osteolysis join is weak (a general sentence).
+
+**Ceiling.** -a predicted ~30 of 147 reachable; this task took 9 of its 10 predictions (plus one free is_a term), so
+26 of 147 are now placed. The remaining unplaced are mostly dysmorphic, fetal, ocular and CNS signs that -a judged out
+of reach.
+
+Rerun (cached): as -a's recipe, with
+`NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
 
 ## G3.21a-n: colorectal, the 4 one-support genes chased; SMAD7 joins, gene floor 12.7 -> 14.5 percent
 

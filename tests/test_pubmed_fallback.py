@@ -281,4 +281,4 @@ def test_full_text_flag_is_on_run_and_check() -> None:
     for cmd in (["run"], ["check", "--quotes", "q"]):
         a = le.parser().parse_args([*cmd, "--links", "l", "--out", "o", "--full-text", "pmc"])
         assert a.full_text == "pmc"
-    assert le.parser().parse_args(["run", "--links", "l", "--out", "o"]).full_text is None  # env, then europepmc
+    assert le.parser().parse_args(["run", "--links", "l", "--out", "o"]).full_text is None  # env, then pmc (G3.24-c)

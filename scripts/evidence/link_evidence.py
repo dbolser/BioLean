@@ -383,15 +383,16 @@ class EuropePMC:
     record: the rerun once Europe PMC is back.
 
     `text_from="pmc"` (or `BIOLEAN_FULL_TEXT=pmc`) reads uncached full texts from PMC from the start, never asking
-    Europe PMC's full-text service; cached texts from either source are read as before (G3.24-b). `text_fetch` asks
-    Europe PMC for a full text; by default once, with a 15 s timeout, since PMC can stand in."""
+    Europe PMC's full-text service; cached texts from either source are read as before (G3.24-b). It is the default since
+    G3.24-c (Europe PMC's full text failed three times on 2026-12-18); `text_from="europepmc"` asks it first.
+    `text_fetch` asks Europe PMC for a full text; by default once, with a 15 s timeout, since PMC can stand in."""
 
     def __init__(self, cache: Cache, fetch: Fetch = urllib_fetch, pubmed: PubMed | None = None,
                  refetch_pubmed: bool = False, text_from: str | None = None, text_fetch: Fetch | None = None):  # fmt: skip
         self.cache, self.fetch, self.refetch_pubmed = cache, fetch, refetch_pubmed
         self.text_fetch = text_fetch or (quick_fetch if fetch is urllib_fetch else fetch)
         self.pubmed = pubmed or PubMed(fetch)
-        text_from = text_from or os.environ.get("BIOLEAN_FULL_TEXT") or "europepmc"
+        text_from = text_from or os.environ.get("BIOLEAN_FULL_TEXT") or "pmc"
         if text_from not in TEXT_SOURCES:
             raise ValueError(f"full-text source {text_from!r}: expected one of {', '.join(TEXT_SOURCES)}")
         # Europe PMC's search failed with 5xx or no answer in this run: ask NCBI straight away. `BIOLEAN_EPMC_DOWN=1`
@@ -1456,8 +1457,8 @@ def parser() -> argparse.ArgumentParser:
         s.add_argument("--cache", default=str(DEFAULT_CACHE))
         s.add_argument("--no-cache", action="store_true")
         s.add_argument("--full-text", choices=TEXT_SOURCES,
-                       help="where uncached full texts come from: europepmc (default; PMC when it fails) or pmc, "
-                            "NCBI's efetch from the start (also BIOLEAN_FULL_TEXT=pmc; G3.24-b)")
+                       help="where uncached full texts come from: pmc, NCBI efetch (default since G3.24-c), or europepmc "
+                            "(PMC when it fails; also BIOLEAN_FULL_TEXT=europepmc; G3.24-b)")
         s.add_argument("--pending", help="write uncached model calls to this file instead of running them "
                                          "(biolean/model_calls.py); links that wait write no marks")  # fmt: skip
         if name == "run":
