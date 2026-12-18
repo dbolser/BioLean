@@ -801,6 +801,23 @@
         "text": "bempedoic acid lowers subendothelial LDL retention (ATP-citrate lyase inhibitor, lowers LDL-C)",
         "claim": ".effect bempedoicAcid .neg (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
       }
+    },
+    {
+      "id": "G-PROCR",
+      "checklist": "genes",
+      "item_id": "HGNC:9452",
+      "item_label": "PROCR",
+      "dismech_step": "6",
+      "agent": "PROCR (Endothelial protein C receptor)",
+      "effect": "lowers",
+      "target": "Blood coagulation (the step Plaque Rupture and Thrombosis)",
+      "meaning": "PROCR (Endothelial protein C receptor): its normal product lowers blood coagulation (the step Plaque Rupture and Thrombosis). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with coronary artery disease alone is not the link.",
+      "basis": "G3.17o: placed by hand on step 6 (Reactome Hemostasis route only; no curated GO reaches a CAD step). EPCR presents protein C for activation by the thrombin-thrombomodulin complex; activated protein C inactivates factors Va and VIIIa, so the normal product lowers coagulation (anticoagulant).",
+      "lean": {
+        "name": "gene_PROCR_plaqueRuptureAndThrombosis",
+        "text": "PROCR lowers blood coagulation",
+        "claim": ".effect g_procr .neg (.process s_plaqueRuptureAndThrombosis)"
+      }
     }
   ]
 }

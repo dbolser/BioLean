@@ -129,4 +129,13 @@ def drug_rivaroxaban_plaqueRuptureAndThrombosis : Statement where
 
 -- drug_bempedoicAcid_coronaryEndothelialInjuryAndSubendothelialLDLRetention: no sound quote, no statement.
 
+def gene_PROCR_plaqueRuptureAndThrombosis : Statement where
+  id := "gene_PROCR_plaqueRuptureAndThrombosis"
+  text := "PROCR lowers blood coagulation"
+  claim := .effect g_procr .neg (.process s_plaqueRuptureAndThrombosis)
+  evidence := [
+    { pmid := 21845431, year := 2012, kind := .review, polarity := .supports, note := "EPCR binds protein C with high affinity to the surface of endothelial cells adjacent to the thrombomodulin-thrombin complex, so that a relatively high local protein C concentration and effective aPC generation is achieved. aPC will split and inactivate the cofactors Va and VIIIa, in part in interaction with protein S, and thereby shut down continued coagulation." },
+    { pmid := 41892356, year := 2026, kind := .review, polarity := .supports, note := "During haemostasis, EPCR enhances the conversion of PC to its activated form (APC) to optimise local and systemic anticoagulation." }
+  ]
+
 end BioLean.Diseases.CoronaryArteryDisease

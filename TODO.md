@@ -300,15 +300,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.17-gaf (PR 277): the GAF PMIDs behind the placements reach the bar for 0 of 14 on their own (same 0 as search,
   $0.002), so paper discovery is not the bottleneck; 6 have no experimental seed in the pinned GAF at all. Lever is a
   GO refresh (G3.17-go-refresh), not more papers or a new seeding route.
-- **G3.17o Coronary artery disease: read the 17 genes the other routes newly place** (tiny; from G3.17k). 14 come
-  only through Reactome's top-level "Extracellular matrix organization" and "Hemostasis" (CTRB1, ATP1B1, PDE5A, ...);
-  ANGPTL4 by IEA GO only; FBN2 and HTRA1 also by lower Reactome pathways. Expect few to be real. Keep the ones a paper could support, as hand links beside G3.17b's 36. Do not build a
-  Reactome gene route: across 9 large diseases it adds 27 genes of 784 (`docs/g3-joins.md`, "G3.17k").
-- **G3.17c Asthma: the 2 curated GO-placed genes not yet linked** (tiny; from G3.17, PR 114). G3.8c (PR 121) already
-  linked 29 of the 31; left: TNFRSF11A (ready, but GO puts it on step 5 by bone resorption: check the fit) and RUNX1
-  (needs a sign: bare "regulation of connective tissue replacement"). `uv run python scripts/diseases/gene_steps.py links asthma --dry-run`, add the decision and step rows it asks for
-  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
-  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
+- **G3.17c-next TNFRSF11A asthma: one strong paper short** (tiny; from G3.17c, PR PENDING). TNFRSF11A is linked on
+  airway remodeling with 1 sound paper (PMID 39155739, Tnfrsf11a +/- mice attenuate HDM remodeling); a 2nd
+  independent asthma airway-remodeling paper (RANKL/RANK -> remodeling) would join it. RUNX1 stays unsupported (its
+  only quote names EMT, not remodeling). **Next step:** rerun `link_evidence.py` for G-TNFRSF11A at more papers / hand
+  seeds from the RANKL-asthma literature (`docs/g3-joins.md`, "G3.17c").
+- **G3.17o-next GUCY1A1/PDE5A coronary artery disease: searched, no quote** (tiny; from G3.17o, PR PENDING). Both are
+  real CAD genes placed only by Reactome Hemostasis; a 12-paper Haiku+Opus search found no sentence saying the gene
+  changes coagulation (their evidence is vascular tone, platelet function, GWAS), so no hand link was kept. **Next
+  step:** optional — retry GUCY1A1 on an endothelial/platelet step with queries about NO-sGC-cGMP and platelet
+  aggregation, or drop for good.
 - **G3.17t-next GAK: decide step 28 or drop** (decision, tiny; from G3.17t). VPS13C joined (G3.17t, PR 184: genes 27
   of 39). GAK stays short after 45 papers: no quote says changing GAK itself changes the synaptic vesicle cycle; its
   knockout papers show general clathrin-mediated-endocytosis loss (and lethality), and the synapse-specific defect is

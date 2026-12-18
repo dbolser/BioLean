@@ -73,4 +73,8 @@ def g_hdac7 : Entity .gene := ⟨"HGNC:14067", "HDAC7"⟩
 def g_irf1 : Entity .gene := ⟨"HGNC:6116", "IRF1"⟩
 def g_traf3 : Entity .gene := ⟨"HGNC:12033", "TRAF3"⟩
 
+-- Checklist genes placed on a step by curated GO (scripts/diseases/gene_steps.py links).
+def g_runx1 : Entity .gene := ⟨"HGNC:10471", "RUNX1"⟩
+def g_tnfrsf11a : Entity .gene := ⟨"HGNC:11908", "TNFRSF11A"⟩
+
 end BioLean.Diseases.Asthma
