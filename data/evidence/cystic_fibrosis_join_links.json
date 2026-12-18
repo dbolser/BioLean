@@ -236,19 +236,19 @@
       "checklist": "treatments",
       "item_id": "CHEMBL529",
       "item_label": "AZITHROMYCIN",
-      "dismech_step": "8",
+      "dismech_step": "10",
       "drug_class": "oral macrolide, long-term",
       "chembl_mechanism": "Bacterial 70S ribosome inhibitor",
       "agent": "Azithromycin",
       "effect": "lowers",
-      "target": "Chronic Bacterial Infection (step 8)",
-      "meaning": "Azithromycin (a macrolide that blocks the bacterial 50S ribosomal subunit) is taken long-term in cystic fibrosis; at the doses used it does not kill Pseudomonas aeruginosa outright but suppresses its quorum sensing, alginate and biofilm formation and virulence factors, and it kills or slows Staphylococcus aureus and Haemophilus. The quote itself must name azithromycin and say that it lowers a cystic fibrosis airway pathogen's density, growth, biofilm, alginate, quorum sensing or virulence factors in people with cystic fibrosis, their sputum or isolates from them, or lowers new infection with such a pathogen. Its anti-inflammatory action alone (neutrophils, cytokines), lung function or exacerbations alone are not the link.",
+      "target": "Neutrophilic Airway Inflammation (step 10)",
+      "meaning": "Azithromycin (a macrolide) is taken long-term in cystic fibrosis mainly for its immunomodulatory, anti-inflammatory action rather than to kill Pseudomonas aeruginosa. The quote itself must name azithromycin and say that it lowers airway neutrophilic inflammation in people with cystic fibrosis, their sputum, airway cells or bronchoalveolar lavage, or in a cystic fibrosis model: fewer airway or sputum neutrophils, lower neutrophil elastase, or lower IL-8, IL-1beta, TNF-alpha or other neutrophil-recruiting or inflammatory mediators in the airway. Lung function, exacerbations, weight or bacterial counts alone are not the link; blood markers count only if the quote ties them to airway inflammation.",
       "seed_pmids": [],
       "need": 1,
       "lean": {
-        "name": "drug_azithromycin_chronicBacterialInfection",
-        "text": "azithromycin lowers chronic bacterial airway infection",
-        "claim": ".effect azithromycin .neg (.phenotype s_chronicBacterialInfection)"
+        "name": "drug_azithromycin_neutrophilicAirwayInflammation",
+        "text": "azithromycin lowers neutrophilic airway inflammation",
+        "claim": ".effect azithromycin .neg (.phenotype s_neutrophilicAirwayInflammation)"
       }
     }
   ]

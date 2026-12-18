@@ -82,15 +82,15 @@
    "link": "T-acetylcysteine",
    "statement": "Acetylcysteine lowers Mucus Plugging (step 6)",
    "papers_read": 12,
-   "quotes_proposed": 7,
-   "quotes_found_in_paper": 7,
-   "sound_supports": 2,
-   "sound_refutes": 1,
-   "papers_with_sound_support": 2,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
    "meets_g3_large_bar": true,
-   "cost_searcher_usd": 0.209018,
-   "cost_checker_usd": 0.00875,
-   "cost_per_sound_quote_usd": 0.072589
+   "cost_searcher_usd": 0.255536,
+   "cost_checker_usd": 0.006457,
+   "cost_per_sound_quote_usd": 0.065498
   },
   {
    "link": "T-mannitol",
@@ -138,15 +138,15 @@
    "link": "T-colistimethate",
    "statement": "Colistimethate lowers Chronic Bacterial Infection (step 8)",
    "papers_read": 12,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
    "sound_supports": 1,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.523927,
-   "cost_checker_usd": 0.001269,
-   "cost_per_sound_quote_usd": 0.525196
+   "cost_searcher_usd": 0.287302,
+   "cost_checker_usd": 0.004109,
+   "cost_per_sound_quote_usd": 0.291411
   },
   {
    "link": "T-levofloxacin",
@@ -164,24 +164,25 @@
   },
   {
    "link": "T-azithromycin",
-   "statement": "Azithromycin lowers Chronic Bacterial Infection (step 8)",
+   "statement": "Azithromycin lowers Neutrophilic Airway Inflammation (step 10)",
    "papers_read": 12,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
+   "quotes_proposed": 0,
+   "quotes_found_in_paper": 0,
    "sound_supports": 0,
-   "sound_refutes": 1,
+   "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.236266,
-   "cost_checker_usd": 0.001553,
-   "cost_per_sound_quote_usd": 0.237819
+   "cost_searcher_usd": 0.284644,
+   "cost_checker_usd": 0.0,
+   "cost_per_sound_quote_usd": null
   }
  ],
- "cost_searcher_usd": 3.454193,
- "cost_checker_usd": 0.074982,
+ "cost_searcher_usd": 0.827482,
+ "cost_checker_usd": 0.010566,
+ "links_not_run": 9,
  "links_waiting": 0,
  "sound_quotes": 47,
- "cost_total_usd": 3.529175,
- "cost_per_sound_quote_usd": 0.075089,
- "checker_cost_per_sound_quote_usd": 0.001595
+ "cost_total_usd": 0.838048,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

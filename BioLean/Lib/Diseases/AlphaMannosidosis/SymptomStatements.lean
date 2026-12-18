@@ -38,6 +38,16 @@ def st_skeletalAndCraniofacialStorageManifestations_frontalBossing : Statement w
 
 -- st_skeletalAndCraniofacialStorageManifestations_spondylolisthesis: no sound quote, no statement.
 
+-- st_man2b1LysosomalAlphaMannosidaseDeficiency_decreasedCirculatingImmunoglobulinConcentration: no sound quote, no statement.
+
+def st_mannoseRichOligosaccharideLysosomalStorage_decreasedCirculatingImmunoglobulinConcentration : Statement where
+  id := "st_mannoseRichOligosaccharideLysosomalStorage_decreasedCirculatingImmunoglobulinConcentration"
+  text := "glycoprotein catabolic process lowers decreased circulating immunoglobulin concentration"
+  claim := .effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_decreasedCirculatingImmunoglobulinConcentration)
+  evidence := [
+    { pmid := 29725868, year := 2018, kind := .observational, polarity := .supports, note := "Since the accumulation of mannose-rich oligosaccharides is considered the causative mechanism of cellular dysfunction and hypogammaglobulinaemia in AM, alongside with oligosaccharide accumulation in lymphocytes, and is suspected to be the cause of the increase in rate and severity of infections in AM patients (Malm et al 2000), these changes are assumed to produce a therapeutic benefit (Malm et al 2014; Muenzer 2014)." }
+  ]
+
 -- st_skeletalAndCraniofacialStorageManifestations_increasedVertebralHeight: no sound quote, no statement.
 
 -- st_skeletalAndCraniofacialStorageManifestations_flatOcciput: no sound quote, no statement.

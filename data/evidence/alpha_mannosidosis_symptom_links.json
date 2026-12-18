@@ -1,5 +1,5 @@
 {
-  "_about": "16 links from a step of alpha-mannosidosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+  "_about": "18 links from a step of alpha-mannosidosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
   "context": "alpha-mannosidosis",
   "lean": {
     "imports": [
@@ -55,11 +55,7 @@
         "41567994",
         "28955181",
         "39926434",
-        "39628046",
-        "20301570",
-        "27814608",
-        "30792122",
-        "31241255"
+        "39628046"
       ],
       "lean": {
         "name": "st_neurodevelopmentalAndMotorImpairment_cerebellarAtrophy",
@@ -146,8 +142,7 @@
         "text": "skeletal and craniofacial storage manifestations raises frontal bossing",
         "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_frontalBossing)"
       },
-      "need": 1,
-      "query_filter": "(\"alpha-mannosidosis\" OR \"alpha mannosidosis\" OR \"α-mannosidosis\" OR MAN2B1)"
+      "need": 1
     },
     {
       "id": "neurodevelopmentalAndMotorImpairment__gaitAtaxia",
@@ -219,11 +214,7 @@
         "41614773",
         "42553539",
         "37791705",
-        "42004902",
-        "20301570",
-        "27814608",
-        "30792122",
-        "31241255"
+        "42004902"
       ],
       "lean": {
         "name": "st_neurodevelopmentalAndMotorImpairment_cerebralCorticalAtrophy",
@@ -323,6 +314,78 @@
         "name": "st_skeletalAndCraniofacialStorageManifestations_spondylolisthesis",
         "text": "skeletal and craniofacial storage manifestations raises spondylolisthesis",
         "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_spondylolisthesis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "man2b1LysosomalAlphaMannosidaseDeficiency__decreasedCirculatingImmunoglobulinConcentration",
+      "agent": "MAN2B1 lysosomal alpha-mannosidase deficiency",
+      "effect": "raises",
+      "target": "Decreased circulating immunoglobulin concentration",
+      "checklist": "symptoms",
+      "item_id": "HP:0004313",
+      "placed_by": "hand (G3.12m): low alpha-mannosidase activity impairs the immune response and lowers serum IgG",
+      "meaning": "In alpha-mannosidosis, MAN2B1 lysosomal alpha-mannosidase deficiency leads to decreased circulating immunoglobulin concentration (or: Decreased antibody level in blood, Decreased immunoglobulin level, Decreased serum immunoglobulin, Hypogammaglobulinemia, Immunoglobulin deficiency, Reduced immunoglobulin levels). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased circulating immunoglobulin concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41784637",
+          "42997686",
+          "42634803",
+          "43071285",
+          "41878150",
+          "22563238"
+        ]
+      },
+      "seed_pmids": [
+        "41784637",
+        "42997686",
+        "42634803",
+        "43071285",
+        "41878150",
+        "22563238",
+        "36873087",
+        "29725868"
+      ],
+      "lean": {
+        "name": "st_man2b1LysosomalAlphaMannosidaseDeficiency_decreasedCirculatingImmunoglobulinConcentration",
+        "text": "man2b1 lysosomal alpha-mannosidase deficiency raises decreased circulating immunoglobulin concentration",
+        "claim": ".effect s_man2b1LysosomalAlphaMannosidaseDeficiency .pos (.phenotype p_decreasedCirculatingImmunoglobulinConcentration)"
+      },
+      "need": 1
+    },
+    {
+      "id": "mannoseRichOligosaccharideLysosomalStorage__decreasedCirculatingImmunoglobulinConcentration",
+      "agent": "Mannose-rich oligosaccharide lysosomal storage",
+      "effect": "raises",
+      "target": "Decreased circulating immunoglobulin concentration",
+      "checklist": "symptoms",
+      "item_id": "HP:0004313",
+      "placed_by": "hand (G3.12m): stored mannose-rich oligosaccharides impair lymphocytes, giving hypogammaglobulinaemia",
+      "meaning": "In alpha-mannosidosis, lysosomal storage of mannose-rich oligosaccharides leads to decreased circulating immunoglobulin concentration (or: Decreased antibody level in blood, Decreased immunoglobulin level, Decreased serum immunoglobulin, Hypogammaglobulinemia, Immunoglobulin deficiency, Reduced immunoglobulin levels). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased circulating immunoglobulin concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41784637",
+          "42997686",
+          "42634803",
+          "43071285",
+          "41878150",
+          "22563238"
+        ]
+      },
+      "seed_pmids": [
+        "41784637",
+        "42997686",
+        "42634803",
+        "43071285",
+        "41878150",
+        "22563238",
+        "36873087",
+        "29725868"
+      ],
+      "lean": {
+        "name": "st_mannoseRichOligosaccharideLysosomalStorage_decreasedCirculatingImmunoglobulinConcentration",
+        "text": "glycoprotein catabolic process lowers decreased circulating immunoglobulin concentration",
+        "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_decreasedCirculatingImmunoglobulinConcentration)"
       },
       "need": 1
     },
