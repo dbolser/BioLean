@@ -408,6 +408,25 @@ def levodopa_myoclonus : Statement where
 
 -- circuit_diplopia: no sound quote, no statement.
 
+def circuit_impairedConvergence : Statement where
+  id := "circuit_impairedConvergence"
+  text := "basal ganglia circuit dysfunction raises impaired convergence"
+  claim := .effect circuitDysfunction .pos (.phenotype impairedConvergence)
+  evidence := [
+    { pmid := 41750213, year := 2026, kind := .observational, polarity := .supports, note := "Vergence deficits in PD are well described in the literature [7,12,13,20]; central to this process is dopamine depletion, causing disinhibition and subsequent hyperactivity of the subthalamic nucleus, causing indirect inhibition of the supra oculomotor area of the midbrain [10,43]." },
+    { pmid := 41924697, year := 2026, kind := .review, polarity := .supports, note := "In Parkinson's disease, impaired saccadic initiation, hypometric saccades, and convergence abnormalities reflect basal ganglia dysfunction, while pupil irregularities suggest underlying autonomic imbalance." }
+  ]
+
+def convergence_diplopia : Statement where
+  id := "convergence_diplopia"
+  text := "impaired convergence raises diplopia"
+  claim := .effect impairedConvergence .pos (.phenotype diplopia)
+  evidence := [
+    { pmid := 27412389, year := 2016, kind := .review, polarity := .supports, note := "In addition, patients with Parkinson’s disease commonly show convergence insufficiency, that impacts on near activities and may lead to double vision on reading (Almer et al., 2012; Nowacka et al., 2014)." },
+    { pmid := 38541012, year := 2024, kind := .review, polarity := .supports, note := "In 29 out of 44 PD patients with diplopia, diplopia could be attributed exclusively to convergence insufficiency in a study by Lepore F. [15]." },
+    { pmid := 42383162, year := 2026, kind := .review, polarity := .supports, note := "Vergence dysfunction, particularly convergence insufficiency, is also more prevalent and clinically significant, often contributing to symptoms such as diplopia and reading difficulty." }
+  ]
+
 def freezing_frequentFalls : Statement where
   id := "freezing_frequentFalls"
   text := "freezing of gait raises frequent falls"
