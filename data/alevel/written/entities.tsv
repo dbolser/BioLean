@@ -2843,3 +2843,7 @@ vntr_class	gene	BLN:VNTR	variable number tandem repeat (VNTR)
 near_every_cell	phenotype	BLN:near_every_cell	closeness to every cell of the tissue it supplies
 unreturned_tissue_fluid	anatomy	BLN:unreturned_tissue_fluid	tissue fluid that does not return to the capillaries
 codon_aa_lookup	phenotype	BLN:codon_aa_lookup	listing of the amino acid for each mRNA codon
+cube_side_length	phenotype	BLN:cube_side_length	side length of a cube (L)
+cube_surface_area	phenotype	BLN:cube_surface_area	surface area of a cube
+cube_volume	phenotype	BLN:cube_volume	volume of a cube
+cube_sa_v_ratio	phenotype	BLN:cube_sa_v_ratio	ratio of surface area to volume of a cube
