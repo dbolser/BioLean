@@ -146,7 +146,17 @@ def st_impairedMucociliaryClearance_mucusPlugging : Statement where
 
 -- st_impairedMucociliaryClearance_chronicProductiveCough: no sound quote, no statement.
 
--- st_mucusPlugging_smallAirwayObstruction: no sound quote, no statement.
+def st_mucusPlugging_smallAirwayObstruction : Statement where
+  id := "st_mucusPlugging_smallAirwayObstruction"
+  text := "mucus plugging raises small-airway obstruction"
+  claim := .effect s_mucusPlugging .pos (.phenotype s_smallAirwayObstruction)
+  evidence := [
+    { pmid := 33526571, year := 2021, kind := .review, polarity := .supports, note := "In the lungs, mucous plugging from dehydrated thick secretions results in inflammation, chronic infection, progressive small airways obstruction and the development of bronchiectasis, which is an abnormal, permanent enlargement of the bronchi (Figure 2)." },
+    { pmid := 37954759, year := 2023, kind := .review, polarity := .supports, note := "But mucus accumulated in the small airways cannot be removed, resulting in airway obstruction and making it vulnerable to infection and inflammation [5]." },
+    { pmid := 40174553, year := 2025, kind := .observational, polarity := .supports, note := "They characterised small airway disease by pathological obstructions, such as mucus plugging, which leads to partial or total occlusion of the airway lumen, as well as narrowing and obliteration of the small airways." },
+    { pmid := 41297961, year := 2025, kind := .review, polarity := .supports, note := "This review synthesises emerging clinical, histological and experimental data suggesting that small airway obstruction from hyperconcentrated mucus leads to localised hypoxia." },
+    { pmid := 43030499, year := 2026, kind := .observational, polarity := .supports, note := "Air trapping reflects small-airway obstruction caused by mucus plugging, inflammation, and airway wall remodeling." }
+  ]
 
 def st_mucusPlugging_chronicBacterialInfection : Statement where
   id := "st_mucusPlugging_chronicBacterialInfection"
@@ -320,7 +330,6 @@ def st_fatMalabsorption_fatSolubleVitaminDeficiency : Statement where
   text := "lipid digestion lowers fat-soluble vitamin deficiency"
   claim := .effect s_fatMalabsorption .neg (.phenotype s_fatSolubleVitaminDeficiency)
   evidence := [
-    { pmid := 25879106, year := 2015, kind := .review, polarity := .supports, note := "Malabsorption of fat and fat-soluble vitamins (A, D, E, K) may occur and can cause subclinical deficiencies of some of these vitamins." },
     { pmid := 28829533, year := 2017, kind := .review, polarity := .supports, note := "Malabsorption of fat and fat-soluble vitamins (A, D, E, K) may occur and can cause subclinical deficiencies of some of these vitamins." },
     { pmid := 30110122, year := 2018, kind := .review, polarity := .supports, note := "CF patients are exposed to fat-soluble vitamins deficiency, including vitamin D. It is due to the fat malabsorption (caused by exacerbation exocrine pancreatic insufficiency), decreased sun exposure (caused by receiving antibiotics photophobia), reduction of adipose tissue and insufficient supply with food." },
     { pmid := 38429963, year := 2024, kind := .review, polarity := .supports, note := "The clinical manifestations of fat malabsorption include steatorrhea, malnutrition, and deficiencies of fat-soluble vitamins." }

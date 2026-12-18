@@ -131,10 +131,17 @@ def cmd_search(a: argparse.Namespace) -> None:
           f"({n['full_texts']} with full text)")
 
 
+def file_indent(text: str) -> int:
+    """The indent a JSON file was written with (its writers use 1 or 2), so a seed splice changes only the seeds."""
+    second = text.split("\n", 2)[1] if text.count("\n") > 1 else ""
+    return len(second) - len(second.lstrip(" ")) or 1
+
+
 def cmd_seed(a: argparse.Namespace) -> None:
-    data = json.loads(a.links.read_text(encoding="utf-8"))
+    text = a.links.read_text(encoding="utf-8")
+    data = json.loads(text)
     new = add_seeds(data, a.id, a.pmids)
-    a.links.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    a.links.write_text(json.dumps(data, indent=file_indent(text), ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{a.links}: {a.id} gains {len(new)} seed(s): {', '.join(new) or 'none'}")
     if new:
         print(f'For HAND_SEEDS (so a rerun of the file\'s writer keeps them): "{a.id}": {json.dumps(new)},')

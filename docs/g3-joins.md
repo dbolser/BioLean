@@ -6367,6 +6367,74 @@ Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis`, IDS 
     uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $M/Statements.lean $M/Chains.lean \
         $L $M/SymptomStatements.lean
 
+## G3.12r-e: cystic fibrosis, the small-airway obstruction step and FEV1
+
+**Cystic fibrosis's lowest share 57.1 to 62.1 percent, now set by steps (18 of 29); symptoms 12 to 14 of 21 (66.7
+percent).** The skeleton link mucus plugging -> small-airway obstruction now has sound quotes, so the step Small-Airway
+Obstruction is reached and its mapping row joins airway obstruction (HP:0006536); a sound link out of the step joins
+reduced FEV1 (HP:0032342). FEF25-75 does not join. 23 chains (22 before). Gene 1 of 1 and treatments 11 of 11 as before.
+
+**Seeds by `sentence_search.py` (G3.28).** Three Europe PMC full-text queries, 400 hits each, all with PMC full text
+(about 15 minutes; the three ran side by side and NCBI answered many fetches with a retry):
+
+| query (cystic fibrosis AND ...) | terms a kept sentence must match | sentences in papers |
+|---|---|---|
+| mucus plug(ging) AND small airway or bronchiole | mucus; small airway; obstruct/occlude/block/narrow | 199 in 88 |
+| FEV1 AND mucus plugging or airway obstruction | FEV1; mucus/plug/small airway/obstruction; a causal or lowering verb | 229 in 101 |
+| FEF25-75 or mid-expiratory flow AND small airway or mucus | FEF; small airway/mucus/plug | 332 in 146 |
+
+Most kept sentences are correlations (mucus-plug score with FEV1) or definitions (FEF25-75 "reflects" small-airway
+obstruction), as G3.12r-d found. A grep for causal verbs gave the seeds: for the skeleton link 43030499 (CF children,
+plethysmography), 37954759 (muco-obstructive disease review), 32653467, 40174553 and 41297961, spliced with
+`sentence_search.py seed`; for FEV1 26180315 (bronchopulmonary dysplasia), 41977039 (bronchiolitis obliterans syndrome)
+and 40248591; for FEF25-75 26180315 and 41884050, both put in `HAND_SEEDS`. Seeds-only run (`--max-papers 0
+--keep-earlier`, Opus queries and extraction, Haiku checker, PMC full text), then an Opus recheck.
+
+| link | new quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Mucus Plugging -> Small-Airway Obstruction | 9 (1 before) | 6 | 6 | 5: 33526571 (the DisMech seed, now read in full text), 37954759, 40174553, 41297961, 43030499 |
+| Small-Airway Obstruction -> reduced FEV1 | 2 | 1 | 2 | 2: 26180315, 41977039 |
+| Small-Airway Obstruction -> decreased FEF25-75 | 3 (1 before) | 0 | 0 | 0 |
+
+- **Into the step.** 43030499 (CF): "Air trapping reflects small-airway obstruction caused by mucus plugging,
+  inflammation, and airway wall remodeling." 33526571: "mucous plugging from dehydrated thick secretions results in
+  inflammation, chronic infection, progressive small airways obstruction". Opus turned down 32653467 (plugs and
+  obstruction side by side, both results of poor clearance) and 23434445's "plugging ... resulting in severe airway
+  obstruction" (plugging not said to be mucus, obstruction not small-airway).
+- **FEV1.** 26180315: "airway obstruction in the large and small airways which is the cause of significantly lower
+  FEV1, FEV1/FVC, PEF, and FEF25–75%" (bronchopulmonary dysplasia); 41977039: a BOS definition, "≥20% decrease in FEV1
+  ... due to persistent small airway obstruction". Both are other diseases, read as general physiology under the
+  link's "in general"; the second is a definition that states the cause. The lead keeps both.
+- **FEF25-75 short.** The BPD sentence (26180315) names FEF25–75% too, but the Opus extractor quoted it only under
+  FEV1, also when rerun on the FEF link alone with `--batch 1` (one paper a call, $0.10). 41884050 sets obstruction
+  and the low FEF25-75 side by side as joint results of bronchiolitis obliterans (Opus: not sound). Every other FEF
+  sentence calls the low value a marker of obstruction. The pipeline has no way to hand a found sentence to the
+  checker directly; that is the next step (G3.12r-f).
+- **Side change.** The rerendered `Statements.lean` drops 25879106 from fat malabsorption -> vitamin deficiency: G3.22
+  counts it and 28829533 as one Cochrane review, and the committed file predated that rule. The link keeps 3 papers.
+- **Cautions.** No person has checked the marks. The FEV1 join rests on two non-CF papers. Cost: seeds-only runs $0.53,
+  Opus recheck $0.33; the sentence searches use no model.
+
+**`sentence_search.py` friction.** `seed` wrote every links file with indent 1, so a splice into one of the 15 files
+written with indent 2 (`cystic_fibrosis_links.json` among them) rewrote the whole file; it now keeps the file's own
+indent (test added). The skeleton links file has no `HAND_SEEDS`, so a rerun of `skeleton_links.py` drops the spliced
+seeds (the script's hint names `HAND_SEEDS`, which only `symptom_placement.py` reads). Three searches side by side make
+NCBI answer many fetches with a retry; one at a time is no slower overall.
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S; L=${D}_symptom_links.json`:
+
+    uv run python scripts/diseases/symptom_placement.py links $S --ids smallAirwayObstruction__reducedForcedExpiratoryVolumeInOneSecond,smallAirwayObstruction__decreasedForcedExpiratoryFlow2575
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id mucusPlugging__smallAirwayObstruction \
+        43030499 37954759 32653467 40174553 41297961
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --workers 2 --full-text pmc --ids <the two symptom links>
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --out $D/links --rejected $D/rejected.tsv \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier --workers 2 \
+        --full-text pmc --lean $M/Statements.lean --ids mucusPlugging__smallAirwayObstruction
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv; cp $D/links/marks.tsv $D/all-quotes.tsv
+    # check (Opus) into $D/symptoms-opus and $D/opus, review both, skeleton_chains.py: as G3.12r-d and G3.19-a
+
 ## G3.15z: cystinosis, gene and treatment
 
 **Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and

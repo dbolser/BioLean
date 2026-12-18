@@ -60,7 +60,14 @@ def st_sweatGlandDysfunction_elevatedSweatChloride : Statement where
     { pmid := 6823316, year := 1983, kind := .observational, polarity := .supports, note := "We have microperfused isolated sweat ducts from control subjects and cystic fibrosis patients, and report here results which suggest that abnormally low Cl- permeability in cystic fibrosis leads to poor reabsorption of NaCl in the sweat duct, and hence to a high concentration of NaCl in the sweat." }
   ]
 
--- st_smallAirwayObstruction_reducedForcedExpiratoryVolumeInOneSecond: no sound quote, no statement.
+def st_smallAirwayObstruction_reducedForcedExpiratoryVolumeInOneSecond : Statement where
+  id := "st_smallAirwayObstruction_reducedForcedExpiratoryVolumeInOneSecond"
+  text := "small-airway obstruction raises reduced forced expiratory volume in one second"
+  claim := .effect s_smallAirwayObstruction .pos (.phenotype p_reducedForcedExpiratoryVolumeInOneSecond)
+  evidence := [
+    { pmid := 26180315, year := 2015, kind := .observational, polarity := .supports, note := "Preterm children with BPD have substantially reduced pulmonary function, a reflection of airway obstruction in the large and small airways which is the cause of significantly lower FEV1,FEV1/FVC, PEF, and FEF25–75%." },
+    { pmid := 41977039, year := 2026, kind := .observational, polarity := .supports, note := "BOS, a phenotype of CLAD, was defined as ≥20% decrease in FEV1 from the post-transplant baseline persisting ≥3 weeks due to persistent small airway obstruction, with other causes ruled out [13,14]." }
+  ]
 
 -- st_neutrophilicAirwayInflammation_reducedForcedExpiratoryVolumeInOneSecond: no sound quote, no statement.
 
