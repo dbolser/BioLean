@@ -1,0 +1,189 @@
+{
+  "_about": "G3.17m: multiple sclerosis's join links, registered by `gene_steps.py links` from the DisMech skeleton (BioLean.Lib.Diseases.MultipleSclerosis). One link per checklist gene, treatment or symptom joined to a step.",
+  "context": "multiple sclerosis",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.MultipleSclerosis.JoinEntities"
+    ],
+    "namespace": "BioLean.Diseases.MultipleSclerosis"
+  },
+  "links": [
+    {
+      "id": "G-CBLB",
+      "checklist": "genes",
+      "item_id": "HGNC:1542",
+      "item_label": "CBLB",
+      "dismech_step": "1",
+      "agent": "CBLB (E3 ubiquitin-protein ligase CBL-B)",
+      "effect": "lowers",
+      "target": "Autoreactive T cell activation that drives demyelination (the step Demyelination)",
+      "meaning": "CBLB (E3 ubiquitin-protein ligase CBL-B): its normal product lowers autoreactive T cell activation that drives demyelination (the step Demyelination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "GO places it on step 1 by negative regulation of T cell activation (GO:0050868) (IDA; IEA); sign from GO",
+      "lean": {
+        "name": "gene_CBLB_demyelination",
+        "text": "CBLB lowers autoreactive T cell activation that drives demyelination",
+        "claim": ".effect g_cblb .neg (.phenotype s_demyelination)"
+      },
+      "seed_pmids": [
+        "40101708"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-CD40",
+      "checklist": "genes",
+      "item_id": "HGNC:11919",
+      "item_label": "CD40",
+      "dismech_step": "3",
+      "agent": "CD40 (Tumor necrosis factor receptor superfamily member 5)",
+      "effect": "raises",
+      "target": "Autoreactive B cell activation (EBNA1-GlialCAM molecular mimicry) (the step EBNA1-GlialCAM Molecular Mimicry)",
+      "meaning": "CD40 (Tumor necrosis factor receptor superfamily member 5): its normal product raises autoreactive B cell activation (EBNA1-GlialCAM molecular mimicry) (the step EBNA1-GlialCAM Molecular Mimicry). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "GO places it on step 3 by B cell proliferation (GO:0042100); B cell activation (GO:0042113) (IBA; IEA; NAS); sign from GO",
+      "lean": {
+        "name": "gene_CD40_ebna1GlialCAMMolecularMimicry",
+        "text": "CD40 raises autoreactive B cell activation (EBNA1-GlialCAM molecular mimicry)",
+        "claim": ".effect g_cd40 .pos (.phenotype s_ebna1GlialCAMMolecularMimicry)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-CD5",
+      "checklist": "genes",
+      "item_id": "HGNC:1685",
+      "item_label": "CD5",
+      "dismech_step": "1",
+      "agent": "CD5 (T-cell surface glycoprotein CD5)",
+      "effect": "raises",
+      "target": "Autoreactive T cell activation that drives demyelination (the step Demyelination)",
+      "meaning": "CD5 (T-cell surface glycoprotein CD5): its normal product raises autoreactive T cell activation that drives demyelination (the step Demyelination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "GO places it on step 1 by T cell costimulation (GO:0031295) (IBA); sign from GO",
+      "lean": {
+        "name": "gene_CD5_demyelination",
+        "text": "CD5 raises autoreactive T cell activation that drives demyelination",
+        "claim": ".effect g_cd5 .pos (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-CD86",
+      "checklist": "genes",
+      "item_id": "HGNC:1705",
+      "item_label": "CD86",
+      "dismech_step": "1",
+      "agent": "CD86 (T-lymphocyte activation antigen CD86)",
+      "effect": "raises",
+      "target": "Autoreactive T cell activation that drives demyelination (the step Demyelination)",
+      "meaning": "CD86 (T-lymphocyte activation antigen CD86): its normal product raises autoreactive T cell activation that drives demyelination (the step Demyelination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "GO places it on step 1 by T cell activation (GO:0042110) (IDA); sign from GO",
+      "lean": {
+        "name": "gene_CD86_demyelination",
+        "text": "CD86 raises autoreactive T cell activation that drives demyelination",
+        "claim": ".effect g_cd86 .pos (.phenotype s_demyelination)"
+      },
+      "seed_pmids": [
+        "7527824"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-GATA3",
+      "checklist": "genes",
+      "item_id": "HGNC:4172",
+      "item_label": "GATA3",
+      "dismech_step": "1",
+      "agent": "GATA3 (Trans-acting T-cell-specific transcription factor GATA-3)",
+      "effect": "raises",
+      "target": "Autoreactive T cell activation that drives demyelination (the step Demyelination)",
+      "meaning": "GATA3 (Trans-acting T-cell-specific transcription factor GATA-3): its normal product raises autoreactive T cell activation that drives demyelination (the step Demyelination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "GO places it on step 1 by T cell differentiation (GO:0030217); T-helper 2 cell differentiation (GO:0045064) (IDA); sign from GO",
+      "lean": {
+        "name": "gene_GATA3_demyelination",
+        "text": "GATA3 raises autoreactive T cell activation that drives demyelination",
+        "claim": ".effect g_gata3 .pos (.phenotype s_demyelination)"
+      },
+      "seed_pmids": [
+        "2017177",
+        "20484083"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-IL12A",
+      "checklist": "genes",
+      "item_id": "HGNC:5969",
+      "item_label": "IL12A",
+      "dismech_step": "1",
+      "agent": "IL12A (Interleukin-12 subunit alpha)",
+      "effect": "raises",
+      "target": "Autoreactive T cell activation that drives demyelination (the step Demyelination)",
+      "meaning": "IL12A (Interleukin-12 subunit alpha): its normal product raises autoreactive T cell activation that drives demyelination (the step Demyelination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "GO places it on step 1 by positive regulation of T cell proliferation (GO:0042102); positive regulation of NK T cell activation (GO:0051135); positive regulation of NK T cell proliferation (GO:0051142) (IDA); sign from GO",
+      "lean": {
+        "name": "gene_IL12A_demyelination",
+        "text": "IL12A raises autoreactive T cell activation that drives demyelination",
+        "claim": ".effect g_il12a .pos (.phenotype s_demyelination)"
+      },
+      "seed_pmids": [
+        "11114383",
+        "19088061"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-IL2RA",
+      "checklist": "genes",
+      "item_id": "HGNC:6008",
+      "item_label": "IL2RA",
+      "dismech_step": "1",
+      "agent": "IL2RA (Interleukin-2 receptor subunit alpha)",
+      "effect": "lowers",
+      "target": "Autoreactive T cell activation that drives demyelination (the step Demyelination)",
+      "meaning": "IL2RA (Interleukin-2 receptor subunit alpha): its normal product lowers autoreactive T cell activation that drives demyelination (the step Demyelination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "GO places it on step 1 by positive regulation of T cell proliferation (GO:0042102); positive regulation of activated T cell proliferation (GO:0042104); positive regulation of T cell differentiation (GO:0045582) (IBA; IEA); sign from decision: G3.17g: CD25 sustains regulatory T cell function; MS (and T1D) IL2RA risk variants reduce IL-2R signalling in CD4+CD25hi T cells (PMID 24376757), so its normal product lowers the autoreactive T cell response (GO's positive regulation of T cell proliferation reads only the effector side). Mirrors rheumatoid arthritis (G3.8r)",
+      "lean": {
+        "name": "gene_IL2RA_demyelination",
+        "text": "IL2RA lowers autoreactive T cell activation that drives demyelination",
+        "claim": ".effect g_il2ra .neg (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-IL7R",
+      "checklist": "genes",
+      "item_id": "HGNC:6024",
+      "item_label": "IL7R",
+      "dismech_step": "1",
+      "agent": "IL7R (Interleukin-7 receptor subunit alpha)",
+      "effect": "raises",
+      "target": "Autoreactive T cell activation that drives demyelination (the step Demyelination)",
+      "meaning": "IL7R (Interleukin-7 receptor subunit alpha): its normal product raises autoreactive T cell activation that drives demyelination (the step Demyelination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "GO places it on step 1 by positive regulation of T cell differentiation (GO:0045582) (NAS); sign from GO",
+      "lean": {
+        "name": "gene_IL7R_demyelination",
+        "text": "IL7R raises autoreactive T cell activation that drives demyelination",
+        "claim": ".effect g_il7r .pos (.phenotype s_demyelination)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-TNFSF14",
+      "checklist": "genes",
+      "item_id": "HGNC:11930",
+      "item_label": "TNFSF14",
+      "dismech_step": "1",
+      "agent": "TNFSF14 (Tumor necrosis factor ligand superfamily member 14)",
+      "effect": "raises",
+      "target": "Autoreactive T cell activation that drives demyelination (the step Demyelination)",
+      "meaning": "TNFSF14 (Tumor necrosis factor ligand superfamily member 14): its normal product raises autoreactive T cell activation that drives demyelination (the step Demyelination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "GO places it on step 1 by T cell proliferation (GO:0042098); T cell activation (GO:0042110) (NAS); sign from GO",
+      "lean": {
+        "name": "gene_TNFSF14_demyelination",
+        "text": "TNFSF14 raises autoreactive T cell activation that drives demyelination",
+        "claim": ".effect g_tnfsf14 .pos (.phenotype s_demyelination)"
+      },
+      "need": 2
+    }
+  ]
+}
