@@ -8,15 +8,15 @@
    "link": "G-CBLB",
    "statement": "CBLB (E3 ubiquitin-protein ligase CBL-B) lowers Autoreactive T cell activation that drives demyelination (the step Demyelination)",
    "papers_read": null,
-   "quotes_proposed": 7,
-   "quotes_found_in_paper": 7,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
    "sound_supports": 1,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.188811,
-   "cost_per_sound_quote_usd": 0.188811
+   "cost_checker_usd": 0.242413,
+   "cost_per_sound_quote_usd": 0.242413
   },
   {
    "link": "G-CD40",
@@ -64,15 +64,15 @@
    "link": "G-GATA3",
    "statement": "GATA3 (Trans-acting T-cell-specific transcription factor GATA-3) raises Autoreactive T cell activation that drives demyelination (the step Demyelination)",
    "papers_read": null,
-   "quotes_proposed": 4,
-   "quotes_found_in_paper": 4,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
    "sound_supports": 1,
-   "sound_refutes": 0,
+   "sound_refutes": 1,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.169205,
-   "cost_per_sound_quote_usd": 0.169205
+   "cost_checker_usd": 0.221312,
+   "cost_per_sound_quote_usd": 0.110656
   },
   {
    "link": "G-IL12A",
@@ -132,10 +132,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.255758,
+ "cost_checker_usd": 1.361467,
  "links_waiting": 0,
- "sound_quotes": 8,
- "cost_total_usd": 1.255758,
- "cost_per_sound_quote_usd": 0.15697,
- "checker_cost_per_sound_quote_usd": 0.15697
+ "sound_quotes": 9,
+ "cost_total_usd": 1.361467,
+ "cost_per_sound_quote_usd": 0.151274,
+ "checker_cost_per_sound_quote_usd": 0.151274
 }

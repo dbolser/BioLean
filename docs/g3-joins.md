@@ -4536,6 +4536,69 @@ their links (as G3.15q for Fabry).
         data/evidence/alpha_mannosidosis_symptom_links.json \
         BioLean/Lib/Diseases/AlphaMannosidosis/SymptomStatements.lean
 
+## G3.15p: Gaucher disease, placed symptoms read from earlier papers
+
+**Gaucher disease symptoms stay at 12 of 147 (8.2 percent), still its lowest share.** The G3.15c route on the third
+disease: no query, no new paper. One placed link reaches the bar, but its symptom (spasticity) already counted.
+
+`symptom_placement.py links gaucher_disease` kept G3.15ad's file: 26 links, 21 of them HPO-import placements (the 5
+hand placements were G3.15ad's and were left alone with `--ids`). 15 of the 21 had a seed paper from the 135 the
+earlier searches quoted (one new seed, 27441734, on the immunoglobulin link); 6 had none (abnormality of the eye,
+of the skeletal system, of movement, abnormal bone structure, bilateral tonic-clonic seizure, increased
+susceptibility to fractures), so they were not read. One meaning edited by hand ("b-cell" to "B-cell"); none named one
+thing twice. Pending route, subagents only: 16 Opus extraction calls, 9 Haiku checks, then an Opus recheck of all 9
+quotes (34 calls).
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 1 of 9 | 1 of 15 |
+| Opus sound | 3 of 9 | 2 of 15 |
+| kept after the lead's D5 audit | 2 | 1 (spasticity, already counted) |
+
+- **Reached the bar (1):** neuronal dysfunction and loss -> spasticity (`..._spasticity_2`), on "the resulting
+  neurodegeneration produces ... weakness and spasticity due to involvement of white matter tracts" (PMID 22647656,
+  the sphingolipidoses) and "spasticity ... resulting from the progressive degeneration of motor neurons" (39525762,
+  lysosomal storage diseases in general). Spasticity counted before only through G3.15x's mapping row (the skeleton's
+  progressive spasticity for the checklist's spasticity); it now also stands on quotes that name it. Three chains
+  run back to GBA1 mutation or neuroinflammation.
+- **Turned down by hand (1), D5** (`symptoms-rejected.tsv`): "The main cause of the cytopenia, splenomegaly,
+  hepatomegaly ... is considered to be the infiltration of the bone marrow, spleen, and liver by Gaucher cells"
+  (28218669) names hepatosplenomegaly's two HPO parents, not hepatosplenomegaly. Both parents already count for
+  Gaucher, so nothing is lost beside the share. If Dan reads "splenomegaly and hepatomegaly" as hepatosplenomegaly
+  itself, this link joins (13 of 147, 8.8 percent).
+- **Haiku alone** found 1 of the 3 Opus-sound quotes (the 22647656 one); it called the hepatosplenomegaly sentence
+  and the second spasticity review unsound. Same as Fabry and alpha-mannosidosis.
+- **No sound quote (14 of the 15 links read):** 5 had quotes. Supranuclear gaze palsy and hypertonia (signs listed
+  as "evidence of brainstem dysfunction" or "reflecting ... neuronal dysfunction" in Niemann-Pick A); hypersplenism (2:
+  "associated" with splenomegaly, and "due to hepatosplenomegaly from glucocerebroside accumulation", lipid not
+  infiltration); hepatosplenomegaly's second quote (substrate in macrophages, not organ infiltration); increased
+  immunoglobulin (lipid injection through NKT cells, not B-cell stimulation). 9 had seed papers and no quote:
+  microcephaly (3 links), cerebral atrophy (3 links), esotropia, generalized myoclonic seizure, decreased body weight.
+- **Cautions.** Both kept quotes are general lysosomal-storage reviews, not about Gaucher disease. No person has
+  checked the marks.
+
+**What the route is worth here.** No new symptom for 34 model calls (Fabry: 4 for 68; alpha-mannosidosis: 2 for 26).
+Gaucher's placed symptoms are central nervous and visceral signs that its papers list without a cause; the next gain
+needs the ordinary search on the 20 short placed links (as G3.15q for Fabry), or the 110 unplaced symptoms a step.
+
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease   # then read every meaning
+    IDS=<the 21 link ids whose placed_by does not start "hand">
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/gaucher_disease_symptom_links.json \
+        --ids $IDS --out data/evidence/gaucher_disease/symptoms --searcher-model opus --checker-model haiku \
+        --max-papers 0 --rejected data/evidence/gaucher_disease/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean --pending FILE
+    cp data/evidence/gaucher_disease/symptoms/marks.tsv data/evidence/gaucher_disease/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/gaucher_disease_symptom_links.json \
+        --quotes data/evidence/gaucher_disease/symptoms-opus/all-quotes.tsv \
+        --out data/evidence/gaucher_disease/symptoms-opus --checker-model opus --pending FILE   # all links: hand ones cached
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/gaucher_disease_symptom_links.json \
+        --out data/evidence/gaucher_disease/symptoms --recheck data/evidence/gaucher_disease/symptoms-opus \
+        --rejected data/evidence/gaucher_disease/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
+        BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
+        data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+
 ## G3.15o: Gaucher disease, the Haiku turn-downs read by Opus
 
 **Gaucher disease's lowest share 4.8 to 6.8 percent (symptoms 7 to 10 of 147); steps 13 to 16 of 21.** Gene 1 of 1
@@ -8257,3 +8320,106 @@ genetic association.
 **Next steps.** Full-text rerun when Europe PMC is up; a TYK2 re-search (`--ids G-TYK2 --max-papers 24`) once the
 network is healthy, since its search returned only 1 paper; IFIH1 is one supporting paper short of the bar. Commands
 as G3.17g-a with the type_1_diabetes paths.
+
+## G3.8q-a: asthma, the beta2-agonist step link (steps 10 of 10)
+
+**Steps 9 to 10 of 10 (100.0 percent). Symptoms 4 of 8, treatments 17 of 35 and genes 10 of 124
+(8.1 percent) are unchanged, so genes still set asthma's lowest share and the G3 headline is
+unchanged.** This finishes G3.8q's open step: DisMech step #10, beta2 agonist occupancy, was the
+last step with no symptom link.
+
+**Hand step link** (`data/evidence/asthma_hand_step_links.json`, beside the G3.8q airway-remodelling
+link; statement in `Asthma/HandStepStatements.lean`, rendered as a second `--steps` file by
+`render_step_chains.py`). **Beta2 agonist occupancy of airway smooth muscle receptors lowers
+bronchoconstriction.** Step #10 reaches no symptom through DisMech's own links, so the hand link
+carries it to bronchoconstriction (step #3) and so to the wheeze and chest-tightness symptoms. The
+link's meaning asks for a beta2 agonist (or beta2-adrenoceptor activation, or a named beta2 agonist
+drug) and airway smooth muscle relaxation, bronchodilation or reduced bronchoconstriction, with the
+first stated to cause the second; it rejects lung-function-only outcomes (FEV1, peak flow),
+tolerance/desensitisation, and drug-class lists without the effect.
+
+It holds on **13 distinct supporting papers** (Haiku search at 48 papers, 17 sound; Opus rechecked
+every Haiku-sound quote, kept 13: 11253864, 11534891, 11802253, 24441871, 25799096, 29987243,
+33273813, 33364854, 37432742, 37490535, 41340126, 7912202, 9817738). Opus dropped two: 11956046
+(regular beta-agonist treatment *raises* exercise-induced bronchoconstriction, a tolerance result,
+wrong direction) and one of two 41340126 quotes. Many surviving quotes are general airway-physiology
+or COPD reviews (the link admits airway physiology in general, as the G3.8q links do): beta2-receptor
+activation to cAMP to airway smooth muscle relaxation (9817738, 25799096, 33364854), named-drug
+bronchodilation or bronchoprotection (formoterol 7912202/33273813/24441871, levalbuterol
+11253864/11802253, formoterol vs methacholine/histamine 37432742/33273813), and human precision-cut
+lung slice relaxation to vilanterol (41340126).
+
+**Caution.** No person has checked the marks. Two of the 13 papers (11956046's refuting quote aside)
+are tolerance-adjacent, but the sound quotes used state acute bronchodilation, not the tolerance
+finding.
+
+Rerun (cached, so free):
+
+    L=data/evidence/asthma; M=BioLean/Lib/Diseases/Asthma
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_hand_step_links.json --out $L/hand-steps \
+        --ids beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors__bronchoconstriction \
+        --searcher-model haiku --checker-model haiku --batch 2 --max-papers 48 --link-workers 1 --keep-earlier \
+        --rejected $L/hand-steps/rejected.tsv --lean $M/HandStepStatements.lean
+    # $L/hand-steps-opus/haiku-sound.tsv = the sound rows of $L/hand-steps/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_hand_step_links.json \
+        --quotes $L/hand-steps-opus/haiku-sound.tsv --out $L/hand-steps-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_hand_step_links.json --out $L/hand-steps \
+        --lean $M/HandStepStatements.lean --recheck $L/hand-steps-opus --rejected $L/hand-steps/rejected.tsv
+    uv run python scripts/diseases/render_step_chains.py \
+        --steps ${L}_links.json $M/Statements.lean \
+        --steps ${L}_hand_step_links.json $M/HandStepStatements.lean \
+        --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    uv run python scripts/coverage/g3.py --disease asthma
+
+## G3.17g-a-next: MS and T1D gene links reread, TYK2 unstarved by a query-translation fix
+
+**Type 1 diabetes genes 0 to 2 of 31 (0.0 to 6.5 percent); MS genes unchanged at 1 of 15 (6.7 percent).** Europe
+PMC still 503 from this machine, so the G3.24 PubMed fallback again (abstracts; Opus rechecks every found quote,
+G3.15o). Both diseases' lowest share stays 0.0 percent: symptoms, treatments and steps are still unsearched.
+
+**T1D: IFIH1 and TYK2 both reach the bar.**
+
+| | genes |
+|---|---|
+| **Joined, 2+ supporting papers (2):** | IFIH1 (30567413 + 32635205, a review: loss-of-function MDA5 lowers basal and virus-induced IFN-α/β), TYK2 (6: 28062922, 32476252, 36289205, 37854597, 40335415, 41480350 — human and stem-cell beta cells, TYK2 knockdown or inhibition cuts IFNα-induced HLA class I, ER stress, STAT1/2 phosphorylation and CXCL10) |
+| **No sound quote:** | CTSH, IL10, PTPN2 (abstracts only, unchanged) |
+
+**TYK2's earlier "starved to 1 paper" was a query-translation bug, not the flapping network.** The Haiku searcher
+wrote `TITLE/ABSTRACT:(TYK2 AND (interferon OR IFN) AND (...))`. `pubmed_query` could not read it: its field regex
+`_EPMC_FIELD` matched only one level of parentheses, and `TITLE/ABSTRACT:` is not a field it knows, so the raw string
+passed through to PubMed unchanged and matched nothing. Fix (`scripts/evidence/link_evidence.py`): the value regex now
+allows one level of nesting, and `TITLE/ABSTRACT:`/`TITLE/ABS:` is normalised to Europe PMC's `TITLE_ABS:` before
+translation; a bracketed group then loses its prefix and searches all fields (the documented behaviour). After
+deleting the 8 stale empty search records (`source: pubmed`, `TITLE%2FABSTRACT`, TYK2) from the HTTP cache, TYK2's
+re-search read 16 papers and Opus kept 6 supports. Test in `tests/test_pubmed_fallback.py`.
+
+**MS: all three one-short genes stay one short even at 48 papers.** CBLB, GATA3 and TNFSF14 were reread at
+`--max-papers 24` then `48`; the PubMed searches were exhausted at ~18-26 papers and proposed no second supporting
+quote. GATA3 gained one sound *refuting* quote (24463292: GATA3-transgenic mice had less meningitis and spinal-cord
+demyelination), so its link now reads **contested** (1 support, 1 refute). CBLB (36185364) and TNFSF14 (23720813)
+remain at one support each. So MS genes are still 1 of 15 (IL7R only).
+
+**Next steps.** A full-text rerun once Europe PMC is healthy may still move MS's three (the abstract-only PubMed
+floor is the ceiling here); T1D's three no-quote genes (CTSH, IL10, PTPN2) likewise. MS symptoms, treatments and
+steps and T1D symptoms, treatments and steps are the untouched checklists holding both lowest shares at 0.
+
+    # MS: the three one-short genes at 24, then 48 (as G3.17i); then Opus rechecks every quote, review, render.
+    D=data/evidence/multiple_sclerosis/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/multiple_sclerosis_join_links.json \
+        --out $D --rejected $D/rejected.tsv --searcher-model haiku --checker-model haiku --max-papers 24 --keep-earlier \
+        --ids G-CBLB,G-GATA3,G-TNFSF14 --link-workers 2 --refetch-pubmed \
+        --lean BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean   # repeat with --max-papers 48
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/multiple_sclerosis_join_links.json \
+        --quotes $D/marks.tsv --out ${D}-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/multiple_sclerosis_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/multiple_sclerosis_join_links.json \
+        BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean BioLean/Lib/Diseases/MultipleSclerosis/Joins.lean
+    # T1D: IFIH1 reread + TYK2 re-search (the fix lets TYK2's queries return papers); same check/review/render.
+    D=data/evidence/type_1_diabetes/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/type_1_diabetes_join_links.json \
+        --out $D --rejected $D/rejected.tsv --searcher-model haiku --checker-model haiku --max-papers 24 --keep-earlier \
+        --ids G-IFIH1,G-TYK2 --link-workers 2 --refetch-pubmed \
+        --lean BioLean/Lib/Diseases/Type1Diabetes/JoinStatements.lean

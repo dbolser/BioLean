@@ -21,7 +21,14 @@ namespace BioLean.Diseases.GaucherDisease
 
 -- st_boneRemodelingImbalance_abnormalityOfTheSkeletalSystem: no sound quote, no statement.
 
--- st_neuronalDysfunctionAndLoss_spasticity_2: no sound quote, no statement.
+def st_neuronalDysfunctionAndLoss_spasticity_2 : Statement where
+  id := "st_neuronalDysfunctionAndLoss_spasticity_2"
+  text := "neuronal dysfunction and loss raises spasticity"
+  claim := .effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_spasticity_2)
+  evidence := [
+    { pmid := 22647656, year := 2012, kind := .review, polarity := .supports, note := "These diseases predominantly occur in the pediatric population, and the resulting neurodegeneration produces psychomotor retardation and myoclonus due to diffuse and progressive involvement of neurons, or weakness and spasticity due to involvement of white matter tracts." },
+    { pmid := 39525762, year := 2024, kind := .review, polarity := .supports, note := "Muscle weakness, hypotonia, and spasticity are common features observed in many LSDs, resulting from the progressive degeneration of motor neurons and muscle fibers21." }
+  ]
 
 -- st_neuronalDysfunctionAndLoss_hypertonia: no sound quote, no statement.
 
