@@ -2913,6 +2913,22 @@ rerun from cache makes G-INHBB-04 Haiku-sound: "activin B signaling via ALK7 in 
 inhibiting basal and glucose-dependent insulin secretion" (PMID 40208114, a review). Opus kept it (hedged, but names
 both ends and the direction). INHBB: 1 paper for, 1 against; still one short (G3.17i).
 
+**48 papers with PMC full text does not reach a second paper (G3.17i-a).** After G3.17i joined 5 of the 8 one-short
+genes at 24 papers, INHBB, PIM3 and WIPI1 were reread at `--max-papers 48 --full-text pmc` (Europe PMC search, PMC
+full text), then the Haiku-sound rows rechecked by Opus. The searches returned 33 (WIPI1), 36 (INHBB) and 40 (PIM3)
+papers — below the 48 cap, so the queries are exhausted. Only one new quote appeared, INHBB G-INHBB-07 (PMID
+37761001), not sound; PIM3 and WIPI1 surfaced none. Each keeps one sound support (INHBB 19273500, WIPI1 39961409, PIM3
+21099329 — both PIM3 quotes are this one paper), so none reaches the 2-paper bar and the three are dropped from the
+one-short list. WIPI1's only route to a second link would be a second step (autophagy/mitophagy in place of the weak
+mitochondrial-dysfunction step), not pursued (low priority; the gene ceiling moves the share little). Rerun:
+
+    D=data/evidence/type_2_diabetes/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/type_2_diabetes_join_links.json \
+        --out $D --rejected $D/rejected.tsv --searcher-model haiku --checker-model haiku --max-papers 48 \
+        --keep-earlier --full-text pmc --ids G-INHBB,G-PIM3,G-WIPI1 --link-workers 3 \
+        --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
+    # then the Opus recheck / review below, confined to the 3 ids so the shared joins-opus marks are not clobbered
+
 - **Ceiling:** 36 of 243 genes now have a link (GCK and the 35); the other 207 reach no step by curated GO.
   The gene share cannot pass 14.8 percent without new steps or a looser placement.
 - **Chains:** `Chains.lean` now has 31 gene chains, 7 of them through a DisMech step link.
