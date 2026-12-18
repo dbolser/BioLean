@@ -234,10 +234,13 @@ instance : Repr Claim := ⟨fun c _ => c.toString⟩
 
 /-- The signed effects that `equation q f` implies, one per term of `f`: with the other terms
 held fixed, `q` rises with a term that enters by `+` and falls as a term that enters by `-` rises.
-Sound only when each quantity enters once (`A - A` implies no effect of `A`); a formula that
-repeats a quantity gives none. This is a read-out, not yet a derivation rule. -/
+Sound only when each quantity enters once (`A - A` implies no effect of `A`) and `q` is not on
+the right (`q = A - q` is `2q = A`, not a negative effect of `q` on itself); any other formula
+gives none. This is a read-out, not yet a derivation rule. -/
 def Claim.equationEffects (q : Entity .phenotype) (f : Formula) : List Claim :=
-  let ts := f.terms
-  if (ts.map (·.2.curie)).Nodup then ts.map fun (s, x) => .effect x s (.phenotype q) else []
+  let cs := f.terms.map (·.2.curie)
+  if cs.Nodup && cs.all (· != q.curie) then
+    f.terms.map fun (s, x) => .effect x s (.phenotype q)
+  else []
 
 end BioLean

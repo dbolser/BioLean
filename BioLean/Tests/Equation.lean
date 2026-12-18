@@ -39,5 +39,7 @@ example : (Formula.sub (.of i) (.sub (.of f) (.of rc))).terms = [(.pos, i), (.ne
   [Claim.effect i .pos (.phenotype n), .effect f .neg (.phenotype n), .effect rc .neg (.phenotype n)].map toString
 -- A quantity that enters twice has no settled sign (A - A), so no effect is read out.
 #guard (Claim.equationEffects npp (.sub (.of gpp) (.of gpp))).isEmpty
+-- `q = A - q` is `2q = A`: no negative self-effect.
+#guard (Claim.equationEffects npp (.sub (.of gpp) (.of npp))).isEmpty
 
 end BioLean.Tests.Equation
