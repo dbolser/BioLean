@@ -8,7 +8,7 @@ open Derivation
 
 -- gene_ABCA1_oligodendrocyteAndMyelinDysfunction: no statement, no join.
 def join_gene_ABCA7_amyloidPlaqueFormation : Derivation (.effect g_abca7 .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_ABCA7_amyloidPlaqueFormation
-def join_gene_ABI3_senescentCellAccumulation : Derivation (.effect g_abi3 .pos (.process s_senescentCellAccumulation)) := lit gene_ABI3_senescentCellAccumulation
+-- gene_ABI3_senescentCellAccumulation: no statement, no join.
 -- gene_ACE_synapticDysfunction: no statement, no join.
 def join_gene_ADAM10_amyloidPlaqueFormation : Derivation (.effect g_adam10 .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_ADAM10_amyloidPlaqueFormation
 def join_gene_APH1B_amyloidPlaqueFormation : Derivation (.effect g_aph1b .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_APH1B_amyloidPlaqueFormation

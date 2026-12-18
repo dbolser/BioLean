@@ -19,14 +19,7 @@ def gene_ABCA7_amyloidPlaqueFormation : Statement where
     { pmid := 30903345, year := 2019, kind := .review, polarity := .supports, note := "Besides Aβ clearance, ABCA7 was also shown to directly affect Aβ production. Both in vitro and in vivo findings show an increase of Aβ upon suppression of ABCA7, presumably through β-secretase cleavage [32]." }
   ]
 
-def gene_ABI3_senescentCellAccumulation : Statement where
-  id := "gene_ABI3_senescentCellAccumulation"
-  text := "ABI3 raises cellular senescence"
-  claim := .effect g_abi3 .pos (.process s_senescentCellAccumulation)
-  evidence := [
-    { pmid := 21223585, year := 2011, kind := .inVitro, polarity := .supports, note := "Additionally, we found that ABI3 expression induces senescence, determined by positive results of SA-β-gal staining, which is a specific cellular senescence marker." },
-    { pmid := 38062164, year := 2024, kind := .inVitro, polarity := .supports, note := "ABI3 knockdown abolished macrophage senescence, and the NF-κB signaling pathway contributed to ABI3-mediated macrophage senescence." }
-  ]
+-- gene_ABI3_senescentCellAccumulation: no sound quote, no statement.
 
 -- gene_ACE_synapticDysfunction: no sound quote, no statement.
 
@@ -45,6 +38,7 @@ def gene_APH1B_amyloidPlaqueFormation : Statement where
   text := "APH1B raises amyloid-beta formation"
   claim := .effect g_aph1b .pos (.phenotype s_amyloidPlaqueFormation)
   evidence := [
+    { pmid := 19299585, year := 2009, kind := .mechanistic, polarity := .supports, note := "However, we observed a significant reduction in total Aβ peptide production in brain extracts from Aph1BC−/− mice, demonstrating the important contribution of the Aph1B complex to total γ-secretase activity in the mouse brain." },
     { pmid := 34732252, year := 2021, kind := .observational, polarity := .supports, note := "Compared to Aph-1a γ-secretase complexes, Aph-1b γ-secretase complexes produced more Aβ peptides with higher Aβ1–42/1–40 ratio in a mouse AD model [44]." }
   ]
 

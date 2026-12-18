@@ -2019,6 +2019,61 @@ quotes (509), 92 human (91).
     uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
     uv run python scripts/coverage/g3.py --disease parkinsons
 
+## G3.13n-c: Parkinson's, ropinirole and biperiden; hypomimic face off bradykinesia
+
+**Symptoms 36 to 37 of 58 (62.1 to 63.8 percent), treatments 18 to 20 of 27 (66.7 to 74.1 percent).** Symptoms
+still set Parkinson's lowest share. Genes 27 of 39 and steps 35 of 38 are unchanged.
+
+- **Ropinirole and biperiden, one paper short since G3.8, rerun with Opus** (searcher, extractor and checker, batch 4,
+  `--full-text pmc`, 48 papers, `--keep-earlier`). G3.8's Haiku checker had turned down quotes that name the drug as a
+  D2/D3 receptor agonist; Opus reads that as the link (the drug directly stimulates dopamine receptors).
+- **Hypomimic face, a symptom-to-symptom link** (`S-hypomimicFaceBradykinesia`, `bradykinesia_hypomimicFace`):
+  *bradykinesia raises hypomimic face*, chained `viaPhenotype` onto the circuit -> bradykinesia derivation, as freezing
+  raises frequent falls. Hypomimia is facial bradykinesia in the movement-disorder literature (Bologna 2013, "Facial
+  bradykinesia"); the meaning asks the quote to say bradykinesia causes, underlies or shows as hypomimia, and leaves
+  emotional or limbic causes to another link. Seeds: 23236012, 24508573, 33569034, 38275529, 42249915, 26365284. The
+  direct circuit -> hypomimic face link stays at 1 paper.
+
+| link | papers read | quotes | sound papers |
+|---|---|---|---|
+| ropinirole raises dopaminergic transmission | 48 | 27 | **13** (best: 36958527, 42313174, 34797288, 41267559) |
+| biperiden lowers resting tremor | 43 | 7 | **3** (38752280, 26154659, 42394942); 1 refute rejected |
+| bradykinesia raises hypomimic face | 28 | 4 | **3** (23236012, 42393353, 42170062) |
+
+**The D5 read, and a blind Opus recheck** of all 21 sound quotes with the meanings and no prior marks (agreed on 20).
+- **Ropinirole: joined.** 36958527: dopamine agonists such as ropinirole act "by activating dopamine D2-class receptors
+  and thereby compensating for the declining dopaminergic transmission in the dorsal striatum". 42313174, 34797288,
+  41267559: ropinirole directly stimulates, or is an agonist selective for, D2/D3 receptors. Several of the 13 are loose
+  (receptor action named in passing in a gum-inflammation rat study 36684647, ALS motor neurons 40826812, brain-haemorrhage
+  inflammation 26464797), but the four above carry the bar alone.
+- **Biperiden: joined, weakly.** 38752280 (review): biperiden "treats movement disorders such as rigidity and to a
+  lesser extent tremor in PD". 26154659 (review): anticholinergics including biperiden "effectively ameliorates tremor and
+  rigidity" (a list, as G3.8 accepted). 42394942 (one case, Parkinson's with bipolar disorder): "biperiden improved
+  tremor"; the tremor type is not stated. **Rejected** (`joins/rejected.tsv`): 42656305's refuting quote, no benefit
+  for levodopa-exacerbated tremor in four patients, a drug-induced subtype, not resting tremor (its quotes 02 and 06
+  were already turned down for this).
+- **Hypomimic face: joined.** 42170062: "hypomimia, or facial masking, due to facial muscle bradykinesia". 23236012:
+  reduced facial expressions "are features of facial bradykinesia in PD". 42393353: hypomimia, "also known as facial
+  bradykinesia", is "reduced and slowed mobility of facial muscles and, consequently, diminished ... expressiveness".
+  Not sound: 42249915 ("Facial bradykinesia, or hypomimia": synonyms, no cause).
+
+Cost about $3.60 (drugs $3.01, hypomimic face $0.61).
+
+**Read-outs (Parkinson's).** 130 links (129), 122 at the bar (119), 72 established (69), 54 unsupported (56); 531
+quotes (514), 96 human (92).
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons; D=$P/joins
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_join_links.json --out $D --rejected $D/rejected.tsv \
+        --recheck $D-opus --lean $M/JoinStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model opus --batch 4 --link-workers 2 --full-text pmc --max-papers 48 --keep-earlier \
+        --ids T-ropinirole,T-biperiden
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --full-text pmc --ids S-hypomimicFaceBradykinesia
+    uv run python scripts/diseases/render_joins.py ${P}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --disease parkinsons
+
 ## G3.13j: Parkinson's, the 5 symptom links G3.13i placed that found nothing
 
 **No change: symptoms stay 33 of 58 (56.9 percent), Parkinson's lowest share.** Each of the five links G3.13i
@@ -5113,6 +5168,69 @@ The 22 links of the 14 symptoms were read on their seeds only (`--max-papers 0 -
         --quotes data/evidence/fabry_disease/symptoms/marks.tsv --out data/evidence/fabry_disease/symptoms-opus \
         --checker-model opus --workers 4
     # then review --recheck and skeleton_chains.py, as in G3.15q
+
+## G3.15q-next-b: Fabry disease, the DisMech links' seeds and a valvular storage step (not added)
+
+**Fabry disease's symptoms stay at 20 of 67 (lowest share 29.9 percent).** No join, and no new step. Gene 1 of 1,
+treatments 4 of 4 and steps 15 of 18 as before.
+
+**Cheaper first: the 5 DisMech links' unread seeds.** Five skeleton symptoms sit on DisMech links that G3.15q-next
+seeded but did not read: elevated circulating Gb3 (from lysosomal Gb3 accumulation), acroparesthesia (from peripheral
+small-fiber storage), and cornea verticillata, corneal opacity and cataract (from ocular deposition). Their seeds are
+the GeneReviews chapter (20301469, an abstract), a review of Gb3 as a biomarker (17073606) and a review already read
+on 2 of the links (31939530). They were read with `--max-papers 0 --keep-earlier`, Opus extraction and a Haiku check,
+then an Opus check of every quote; about 0.25 US dollars. Two new quotes, both unsound to Haiku and to Opus:
+
+- Elevated circulating Gb3, 17073606: the enzyme deficiency "leads to the progressive intra-lysosomal accumulation of
+  ... (Gb3), in different cell types and body fluids". The agent is the deficiency, not lysosomal storage, and storage
+  in cells and in "body fluids" are parallel results; it never says storage raises plasma Gb3.
+- Cornea verticillata, 31939530: Gb3 in the eyes, among other organs, "may lead to different clinical scenarios", and
+  cornea verticillata is in a later list of symptoms. A list, not a stated link.
+
+The GeneReviews abstract lists the signs (acroparesthesia, "characteristic corneal and lenticular opacities") after
+the storage and gives no quote.
+
+**The valvular storage step: not worth adding.** Fabry's checklist names two valve signs, mitral regurgitation
+(HP:0001653) and abnormal aortic valve morphology (HP:0001646), both from Orphanet; no broader valve term is on it. A
+hand step (valvular glycosphingolipid storage, from tissue storage, to the two signs) joins one only if a sentence
+names storage in the valve as the cause and the sign by name (D5). The test, before any building: Europe PMC's
+open-access Fabry papers that mention mitral regurgitation, the aortic valve or valvular infiltration (644; 641 name
+Fabry), fetched whole (Europe PMC, then NCBI efetch when Europe PMC throttled), plus every Fabry paper in the
+pipeline's own cache that mentions a valve (305 files). A grep kept sentences with a storage word, a valve-sign word and
+a causal verb; the lead read all 70 and the 14 cache hits.
+
+- **About 15 Fabry papers say storage causes valve trouble**, and every one names it broadly: "valvular disease"
+  or "valve disease" (PMC10272370, PMC10297357, PMC8123068, PMC8233708), "valvular abnormalities" (PMC11975216, PMC12078773,
+  PMC12193899), "valvular dysfunction" (PMC13323576, PMC9198369), "valvular involvement" (PMC11647495), "valve dysfunction" (PMC7495998), "valvular
+  pathologies" from infiltrated valvular fibroblasts (PMC11031672), "valvular
+  pathology" (PMC13051149), "valve disease ... secondary to endocardial cerebroside infiltration" (PMC8411827). The
+  nearest is PMC8123068, "GB3 accumulation in valve fibroblasts may ultimately lead to valve thickening and fibrosis
+  and regurgitation", which names no valve; and PMC13155782, endocardial Gb3 deposits "can also affect valve tissue,
+  causing mild valvular regurgitation".
+- **One names the mitral valve, with a sign not on the checklist:** Gb3 in valvular tissue "leads to increased wall
+  thickness, mitral valve thickening, and conduction abnormalities" (PMC12452492). Mitral valve thickening is a valve
+  shape, not regurgitation, and HPO puts it under abnormal mitral valve morphology, which Fabry's checklist lacks.
+- **None names mitral regurgitation or an aortic valve abnormality with a storage cause.** The sentences naming those
+  signs list Fabry among causes of mitral stenosis or of left ventricular thickening, or are exclusion criteria; the one
+  sentence that gives infiltration as a cause of mitral regurgitation is about sarcoidosis (PMC7915769). The rest of
+  the 70 are about amyloid, the mucopolysaccharidoses or Gaucher disease.
+- So the step would rest on sound quotes but join 0 checklist symptoms under D5: its links would read "valvular
+  disease", a broader term than both. Not added. No reading of D5 should change this: valve disease does not imply
+  mitral regurgitation, so a broader quote cannot stand for the narrower sign (the reverse of G3.15x's open question,
+  where a narrower join might count for its parent).
+- **Left.** Every placed or skeleton symptom Fabry has is now searched (25 placed links at 24 to 30 papers, G3.15q;
+  their imported and hand seeds, G3.15q-next; the DisMech links at 24 to 25 papers, G3.15c, and their seeds, here).
+  19 symptoms in the model stay unjoined; 28 checklist symptoms have no link at all. The realised ceiling for the
+  placed symptoms looks near 20 of 67; only placing the 28 could move it.
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/fabry_disease_links.json \
+        --ids <the 5 DisMech links above> --out data/evidence/fabry_disease/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --keep-earlier --max-papers 0 \
+        --rejected data/evidence/fabry_disease/rejected.tsv --link-workers 4
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/fabry_disease_links.json \
+        --quotes data/evidence/fabry_disease/links/marks.tsv --out data/evidence/fabry_disease/opus \
+        --checker-model opus --workers 4
+    # then review --recheck and skeleton_chains.py, as in G3.15h (Lean unchanged)
 
 ## G3.15t: cited papers for the unjoined symptoms of four small diseases
 
@@ -8490,6 +8608,67 @@ Rerun (cached):
         --checker-model opus --workers 4
     # append $D/symptoms-opus-motor2/marks.tsv (no header) to $D/symptoms-opus-combined/marks.tsv
     # then review and skeleton_chains.py exactly as in G3.21a-d-c
+
+## G3.21a-d-i-a: Alzheimer's ABI3 turned down (off-brain), APH1B joins on the Serneels primary
+
+**Alzheimer's genes stay 9 of 51 (17.6 percent), genes still the lowest share, so the lowest share is
+unchanged — but the gene set is now in-brain-defensible.** ABI3 is turned down and APH1B joins in its place.
+Opus was searcher, extractor and checker throughout (Haiku refuses the biomedical prompt; Codex out of credits).
+Cost: ABI3 recheck ~$0 (PubMed title scan, no model calls) + APH1B search $1.42 + Serneels seed read $0.11 = ~$1.53.
+
+**ABI3 turned down: its senescence link does not hold in brain.** PR 311 (G3.21a-d-i) joined ABI3 ->
+step #22 Senescent Cell Accumulation on two quotes, both off-tissue: 21223585 (ABI3 induces senescence in
+thyroid/colon carcinoma cell lines) and 38062164 (ABI3 knockdown abolishes senescence in homocysteine-induced
+THP-1 macrophages, atherosclerosis). The in-brain recheck:
+- Both quotes are the correct gene ABI3 (HGNC:29859, "ABI family member 3"), **not** the distinct ABI3BP/TARSH
+  (the third ABI3-senescence paper, 18559958, is ABI3BP and never counted). So no wrong-gene error — the issue is
+  tissue.
+- PubMed has **0** papers linking ABI3 to senescence in brain/microglia/neuro/AD: `ABI3[tiab] AND senescen*[tiab]
+  AND (brain OR microglia* OR neuro* OR Alzheimer*)` = 0; `(ABI3 OR NESH) AND microglia* AND senescen*` = 0;
+  `ABI3 AND "cellular senescence"[tiab]` returns only 38062164, 21223585, 18560958. A scan of 19 in-brain/microglia
+  ABI3 papers (29259854 "Microglia express ABI3 in the brains of Alzheimer's disease", 34731000/36895556/35897046
+  Abi3-locus deletion in Aβ-amyloidosis mice, 42781759/42092345 the S212F microglial variant, 35275543 biomarker,
+  etc.) finds **none** that mention senescence: ABI3's brain role is microglial phagocytosis/motility and plaque
+  compaction (DisMech step #14-ish), a different step from senescent-cell accumulation. GO's "positive regulation
+  of cellular senescence" (GO:2000774, IMP) annotation that placed ABI3 on step #22 traces to the thyroid-carcinoma
+  work.
+- Verdict: for an Alzheimer's model, a generic-senescence step reached only by carcinoma and atherosclerotic-
+  macrophage mechanisms is not sound evidence that ABI3 drives senescent-cell accumulation in the AD brain. The link's
+  `meaning` permits off-tissue mechanism in the letter, but the brain recheck (the coordinator's decision for
+  G3.21a-d-i-a) is the disease-appropriate bar. **Both PMIDs recorded in `joins/rejected.tsv`**, so the statement
+  drops and g3.py no longer counts ABI3.
+
+**APH1B joins (2 brain papers): the Serneels 2009 primary.** APH1B -> step #1 Amyloid Plaque Formation had one
+sound quote after PR 311's 26-paper read (34732252, a mouse-AD-model background citation). A wider Opus search
+(48 papers, full text) surfaced a review (20232515) with two sound quotes, but both merely restate one primary
+study (Serneels et al. 2009) — weak for a "2 distinct papers" bar. So the primary itself, **19299585** (Serneels
+et al., *Science* 2009, "γ-secretase heterogeneity in the Aph1 subunit"), was read directly (seeds-only, full text):
+two in-brain sound quotes —
+- "a significant reduction in total Aβ peptide production in brain extracts from Aph1BC−/− mice, demonstrating the
+  important contribution of the Aph1B complex to total γ-secretase activity in the mouse brain";
+- "a massive amyloid burden, which was significantly lowered in APPPS1+/0;Aph1BC−/− mice ... a significant decrease
+  in Aβx–40 and Aβx–42 accumulation in Aph1BC−/− mice" (hippocampal extracts).
+
+  APH1B now joins on 19299585 + 34732252, both in mouse brain / a mouse AD model. **Caveat (honest):** both Serneels
+  quotes are the Aph1BC−/− double knockout (mouse Aph1c is a rodent-only paralog of human APH1B), so the loss is not
+  shown for Aph1b alone, though the paper's abstract attributes the effect specifically to the Aph1B complex and states
+  it "contributes to total γ-secretase activity in the human brain". 19299585 added to `G-APH1B` `seed_pmids` for
+  reproducibility; 20232515 (the review) is left unused.
+
+**Net effect.** ABI3 out (−1), APH1B in (+1): genes 9 of 51 (17.6 percent) unchanged, still Alzheimer's lowest share.
+The ~20 no-quote genes (APOE, APP, CLU, TREM2, CD33, PLCG2, ...) remain the real gene ceiling; several were refuted or
+contested on full text (G3.17d-a), so the next gene gains are scarce. No person has checked the marks.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers/joins
+    # ABI3's two PMIDs are in $D/rejected.tsv; 19299585 is a G-APH1B seed and its two sound rows
+    # (G-APH1B-07, -08) are appended to $D/marks.tsv.
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --recheck data/evidence/alzheimers/joins-opus-combined/marks.tsv --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
 
 ## G3.21a-d-i: Alzheimer's cheapest gene gains on PMC full text (ABI3, GRN join)
 

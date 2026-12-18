@@ -3,7 +3,7 @@
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
  "extractor_model": "opus",
- "checker_model": "haiku",
+ "checker_model": "opus",
  "links": [
   {
    "link": "G-SNCA",
@@ -316,16 +316,16 @@
   {
    "link": "T-ropinirole",
    "statement": "Ropinirole raises Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
-   "papers_read": 24,
-   "quotes_proposed": 5,
-   "quotes_found_in_paper": 5,
-   "sound_supports": 1,
+   "papers_read": 48,
+   "quotes_proposed": 27,
+   "quotes_found_in_paper": 27,
+   "sound_supports": 14,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.253023,
-   "cost_checker_usd": 0.007629,
-   "cost_per_sound_quote_usd": 0.260652
+   "papers_with_sound_support": 13,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 1.274836,
+   "cost_checker_usd": 0.820359,
+   "cost_per_sound_quote_usd": 0.149657
   },
   {
    "link": "T-rotigotine",
@@ -498,16 +498,16 @@
   {
    "link": "T-biperiden",
    "statement": "Biperiden lowers Resting Tremor",
-   "papers_read": 24,
-   "quotes_proposed": 5,
-   "quotes_found_in_paper": 5,
-   "sound_supports": 1,
+   "papers_read": 43,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.175998,
-   "cost_checker_usd": 0.005744,
-   "cost_per_sound_quote_usd": 0.181742
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.726249,
+   "cost_checker_usd": 0.191232,
+   "cost_per_sound_quote_usd": 0.305827
   },
   {
    "link": "T-pimavanserin",
@@ -736,14 +736,12 @@
    "cost_per_sound_quote_usd": 0.0
   }
  ],
- "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.007225,
+ "cost_searcher_usd": 2.001085,
+ "cost_checker_usd": 1.011591,
  "links_not_run": 49,
  "links_waiting": 0,
- "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-8f1e419a-0e4307564982f9e1/f16733df-57be-4861-a9fa-26ec36b47f05/scratchpad/p5.json",
- "sound_quotes": 233,
- "cost_total_usd": 0.007225,
+ "sound_quotes": 248,
+ "cost_total_usd": 3.012676,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

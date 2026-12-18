@@ -427,6 +427,16 @@ def convergence_diplopia : Statement where
     { pmid := 42383162, year := 2026, kind := .review, polarity := .supports, note := "Vergence dysfunction, particularly convergence insufficiency, is also more prevalent and clinically significant, often contributing to symptoms such as diplopia and reading difficulty." }
   ]
 
+def bradykinesia_hypomimicFace : Statement where
+  id := "bradykinesia_hypomimicFace"
+  text := "bradykinesia raises hypomimic face"
+  claim := .effect bradykinesia .pos (.phenotype hypomimicFace)
+  evidence := [
+    { pmid := 23236012, year := 2013, kind := .review, polarity := .supports, note := "Clinical observation suggests that reduced spontaneous and emotional facial expressions are features of facial bradykinesia in PD and atypical parkinsonism." },
+    { pmid := 42170062, year := 2026, kind := .review, polarity := .supports, note := "A common motor feature of PD is hypomimia, or facial masking, due to facial muscle bradykinesia." },
+    { pmid := 42393353, year := 2026, kind := .observational, polarity := .supports, note := "Hypomimia, also known as “facial bradykinesia”, is one of the most characteristic motor symptoms of Parkinson’s disease (PD) (Bologna et al. 2013). It is characterized by reduced and slowed mobility of facial muscles and, consequently, diminished spontaneous and emotional expressiveness, resulting in the typical “masked” appearance that affects patients’ communication (Bologna et al. 2013, Gunnery et al. 2016)." }
+  ]
+
 def freezing_frequentFalls : Statement where
   id := "freezing_frequentFalls"
   text := "freezing of gait raises frequent falls"

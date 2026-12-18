@@ -23,10 +23,10 @@ term a paper states, its quote checked by two models (task G2.9f); a row no data
 row's own disease (a `BIOLEAN:iei.` id) and one term its case reports state, checked the same way (task G2.9h).
 Cell counts link entries from the IUIS workbook to the existing CL types (task G2.9e).
 
-G2 inborn-errors share: 501 of 559 rows have a broken step and an immune symptom, each with a paper.
+G2 inborn-errors share: 502 of 559 rows have a broken step and an immune symptom, each with a paper.
 Beside it: 540 rows with a step (262 from immune GO processes, 223 from the gene's other
-GO processes, 34 from UniProt, 12 from Reactome, 9 from papers), 502 with a symptom (411 from HPO, 18 from Orphanet,
-9 from GeneReviews, 64 from checked papers). -/
+GO processes, 34 from UniProt, 12 from Reactome, 9 from papers), 503 with a symptom (411 from HPO, 18 from Orphanet,
+9 from GeneReviews, 65 from checked papers). -/
 
 namespace BioLean.Immune.IEI
 open BioLean
@@ -4063,10 +4063,10 @@ def row400 : Row :=
 
 /-- RHOG / RHOG deficiency / T4.1 -/
 def row401 : Row :=
-  { id := "RHOG / RHOG deficiency / T4.1", gene := some NCBIGene_391, diseases := [],
-    cause := [],
+  { id := "RHOG / RHOG deficiency / T4.1", gene := some NCBIGene_391, diseases := [BIOLEAN_iei_RHOG_deficiency_AR],
+    cause := [causes NCBIGene_391 BIOLEAN_iei_RHOG_deficiency_AR [iuis "case_report"]],
     steps := GO.other_UniProtKB_P84095.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_RHOG_deficiency_AR,
     cellCounts := [] }
 
 /-- RHOH / Rhoh Deficiency / T1.3 -/
@@ -6178,8 +6178,8 @@ def rows : List Row := [
 /-! The counts the script printed, checked by the kernel. -/
 theorem rows_length : rows.length = 559 := by decide +kernel
 theorem with_steps : (rows.filter (hasPaper ·.steps)).length = 540 := by decide +kernel
-theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 502 := by decide +kernel
-theorem with_paper : (rows.filter Row.withPaper).length = 501 := by decide +kernel
+theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 503 := by decide +kernel
+theorem with_paper : (rows.filter Row.withPaper).length = 502 := by decide +kernel
 theorem with_cell_counts : (rows.filter (! ·.cellCounts.isEmpty)).length = 461 := by decide +kernel
 theorem cell_count_entries : (rows.flatMap Row.cellCounts).length = 1110 := by decide +kernel
 
