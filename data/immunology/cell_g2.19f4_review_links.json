@@ -1,0 +1,87 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "query_filter": "PUB_TYPE:review",
+ "links": [
+  {
+   "id": "CL_0000236-function4",
+   "kind": "cell",
+   "agent": "B cell",
+   "effect": "function",
+   "targets": [
+    "B cell homeostatic proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte of B lineage that is capable of B cell mediated immunity. Also called: B lymphocyte; B-cell; B-lymphocyte. What B cell homeostatic proliferation is: The non-specific expansion of B cell populations within a whole or part of an organism to reach to a total number of B cells which will then remain stable over time in the absence of an external stimulus.",
+   "seed_pmids": [],
+   "cell": "CL:0000236",
+   "objects": {
+    "B cell homeostatic proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002358"
+    }
+   }
+  },
+  {
+   "id": "CL_0000814-function",
+   "kind": "cell",
+   "agent": "mature NK T cell",
+   "effect": "function",
+   "targets": [
+    "NK T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A mature alpha-beta T cell of a distinct lineage that bears natural killer markers and a T cell receptor specific for a limited set of ligands. NK T cells have activation and regulatory roles particularly early in an immune response. Also called: mature natural killer T cell; mature natural killer T lymphocyte; mature natural killer T-cell; mature natural killer T-lymphocyte; mature NK T lymphocyte; mature NK T-cell; mature NK T-lymphocyte; mature NKT cell. What NK T cell proliferation is: The expansion of a NK T cell population by cell division.",
+   "seed_pmids": [],
+   "cell": "CL:0000814",
+   "objects": {
+    "NK T cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0001866"
+    }
+   }
+  },
+  {
+   "id": "CL_0000819-function",
+   "kind": "cell",
+   "agent": "B-1 B cell",
+   "effect": "function",
+   "targets": [
+    "B-1 B cell homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "B-1 B cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A B cell of distinct lineage and surface marker expression. B-1 B cells are thought to be the primary source of natural IgM immunoglobulin, that is, IgM produced in large quantities without prior antigenic stimulation and generally reactive against various microorganisms, as well as the source of T-independent IgA immunoglobulin in the mucosal areas. These cells are CD43-positive. Also called: B-1 B lymphocyte; B-1 B-cell; B-1 B-lymphocyte; B-1 cell; B1 B cell; B1 B lymphocyte; B1 B-cell; B1 B-lymphocyte; B1 cell. What B-1 B cell homeostasis is: The process of regulating the proliferation and elimination of B cells of the B-1 subset such that the total number of B-1 B cells within a whole or part of an organism is stable over time in the absence of an outside stimulus. B-1 B cells are a distinct subset of B cells characterized as being CD5 positive, found predominantly in the peritoneum, pleural cavities, and spleen, and enriched for self-reactivity. What B-1 B cell proliferation is: The expansion of a B-1 B cell by cell division. Follows B cell activation.",
+   "seed_pmids": [],
+   "cell": "CL:0000819",
+   "objects": {
+    "B-1 B cell homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0001922"
+    },
+    "B-1 B cell proliferation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002359"
+    }
+   }
+  },
+  {
+   "id": "CL_0000235-function4",
+   "kind": "cell",
+   "agent": "macrophage",
+   "effect": "function",
+   "targets": [
+    "macrophage homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A mononuclear phagocyte present in variety of tissues, typically differentiated from monocytes, capable of phagocytosing a variety of extracellular particulate material, including immune complexes, microorganisms, and dead cells. Also called: histiocyte. What macrophage homeostasis is: The process of regulating the proliferation and elimination of macrophage cells such that the total number of myeloid cells within a whole or part of an organism is stable over time in the absence of an outside stimulus.",
+   "seed_pmids": [],
+   "cell": "CL:0000235",
+   "objects": {
+    "macrophage homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0061519"
+    }
+   }
+  }
+ ]
+}

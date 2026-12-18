@@ -107,6 +107,8 @@ G2.19f-a: a processes round counts only human or unstated quotes as confirmed (a
 is reread), and each statement's meaning carries its processes' GO definitions (`go_meanings`). Batch 3's round is
 g2.19f3-reviews (`block-reviews --block "G2.19f batch 3"`); batch 2's round was rerun with the definitions
 (`--keep-earlier`).
+G2.19g-a: batch 4's processes with mouse quotes only are reread in round g2.19f4-reviews (`block-reviews --block
+"G2.19f batch 4"`).
 
 Mouse sorting gates (task G2.18g). Group-F cells have a CL marker axiom but no function and no paper (their CL
 definitions cite only ImmGen's site), so `links` never lists them. The `# G2.18g sample` block of
@@ -183,6 +185,7 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.19f': EVIDENCE / 'immune_cells-functions-g2.19f',
           'g2.19f2-reviews': EVIDENCE / 'immune_cells-g2.19f2-reviews',
           'g2.19f3-reviews': EVIDENCE / 'immune_cells-g2.19f3-reviews',
+          'g2.19f4-reviews': EVIDENCE / 'immune_cells-g2.19f4-reviews',
           'g2.18g': EVIDENCE / 'immune_cells-gates',
           'g2.18g-functions': EVIDENCE / 'immune_cells-functions-g2.18g'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
@@ -194,7 +197,7 @@ GATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_gate_links.json'  # G2.18g: is
 GATE_BLOCK = 'G2.18g sample'  # the block of CANDIDATES whose cells `gates` writes
 ALL_LINKS = (LINKS, CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS, CANDIDATE_LINEAGE_LINKS, GATE_LINKS)  # every links file `pin` reads
 REVIEW_BLOCKS = ('G2.18d batch 1', 'G2.18d batch 2', 'G2.18b batch 2', 'G2.18d batch 3',
-                 'G2.19f batch 2', 'G2.19f batch 3')  # blocks of both candidate files whose short cells `block-reviews` rereads
+                 'G2.19f batch 2', 'G2.19f batch 3', 'G2.19f batch 4')  # blocks of both candidate files whose short cells `block-reviews` rereads
 PROCESS_BLOCK = 'G2.19f'  # a block for the processes share: `block-reviews` rereads its processes, not its cells
 PROCESS_SPECIES = tuple(s for s, mouse in ic.QUOTE_SPECIES.items() if not mouse)  # what counts a process: human, not stated
 # cells a block's reviews round leaves out: the cycling cells' searches ran dry at 9 to 32 papers on Ki-67 and TOP2A;

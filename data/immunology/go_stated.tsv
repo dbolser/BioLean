@@ -19,7 +19,7 @@ processes	GO:0001795	type IIb hypersensitivity	0	0
 processes	GO:0001802	type III hypersensitivity	0	0	
 processes	GO:0001806	type IV hypersensitivity	0	0	
 processes	GO:0001865	NK T cell differentiation	0	0	
-processes	GO:0001866	NK T cell proliferation	0	0	
+processes	GO:0001866	NK T cell proliferation	0	0	cells:quote
 processes	GO:0001867	complement activation, lectin pathway	14	22	gocam:gocam reactome:pathway
 processes	GO:0001905	activation of membrane attack complex	2	2	
 processes	GO:0001909	leukocyte mediated cytotoxicity	1	1	cells:logdef
@@ -121,7 +121,7 @@ processes	GO:0002350	peripheral B cell positive selection	0	0
 processes	GO:0002352	B cell negative selection	0	0	
 processes	GO:0002354	central B cell negative selection	0	0	
 processes	GO:0002356	peripheral B cell negative selection	0	0	
-processes	GO:0002358	B cell homeostatic proliferation	0	0	
+processes	GO:0002358	B cell homeostatic proliferation	0	0	cells:quote
 processes	GO:0002359	B-1 B cell proliferation	0	0	
 processes	GO:0002360	T cell lineage commitment	0	0	
 processes	GO:0002361	CD4-positive, CD25-positive, alpha-beta regulatory T cell differentiation	0	0	
@@ -574,7 +574,7 @@ processes	GO:0061082	myeloid leukocyte cytokine production	0	0
 processes	GO:0061146	Peyer's patch morphogenesis	0	0	
 processes	GO:0061470	T follicular helper cell differentiation	4	3	gocam:gocam
 processes	GO:0061485	memory T cell proliferation	1	1	cells:logdef
-processes	GO:0061519	macrophage homeostasis	0	0	
+processes	GO:0061519	macrophage homeostasis	0	0	cells:quote
 processes	GO:0061520	Langerhans cell differentiation	0	0	
 processes	GO:0061760	antifungal innate immune response	13	21	
 processes	GO:0061844	antimicrobial humoral immune response mediated by antimicrobial peptide	97	71	cells:go
