@@ -1,5 +1,6 @@
 import BioLean.Proto.AttackRules
 import BioLean.Stress.Attack.Amyloid
+import BioLean.Tactic.DecideEach
 
 /-!
 # Program 11b case study: the amyloid cascade hypothesis under four rule switches
@@ -12,7 +13,7 @@ their placement and their years are program 11's, imported and not changed. The 
 kind for each attack on an item (`items`), read from the attacking paper's abstract and written to
 `data/stress/11b/amyloid/attack_kinds.tsv` before anything here was run. The predictions in
 `predicted.tsv` were written at the same time. Nothing here is imported by `BioLean.lean`. Check with
-`lake env lean BioLean/Stress/Attack2/Amyloid.lean` (about fourteen minutes on a busy machine); the
+`lake env lean BioLean/Stress/Attack2/Amyloid.lean` (about seventeen minutes on a busy machine); the
 tables in `data/stress/11b/amyloid/` are written from its output by `scripts/stress/attack2_amyloid.py`.
 
 The switches: S1 a reply adds as evidence against the attack (it multiplied); S2 a re-identification
@@ -324,7 +325,7 @@ theorem cascade_timelines :
           (2016, .contested), (2017, .contested), (2018, .contested), (2019, .contested),
           (2020, .contested), (2021, .refuted), (2022, .contested), (2023, .contested),
           (2024, .contested), (2025, .contested), (2026, .contested)]] := by
-  decide +kernel
+  decide_each [each, pinned, Rules.timeline, yrs]
 
 /-- Lowering amyloid. Refuted from 2013 to 2021 under every setting. In 2022 the baseline reads
 `contested`, S1 `refuted`, all on `unsupported`. `contested` from 2023 under every setting. -/
@@ -360,7 +361,7 @@ theorem lowering_timelines :
           (2017, .refuted), (2018, .refuted), (2019, .refuted), (2020, .refuted), (2021, .refuted),
           (2022, .unsupported), (2023, .contested), (2024, .contested), (2025, .contested),
           (2026, .contested)]] := by
-  decide +kernel
+  decide_each [each, pinned, Rules.timeline, yrs]
 
 /-! ## The cases -/
 
@@ -631,19 +632,19 @@ theorem am17_depths :
         [.contested, .contested, .contested, .contested, .contested, .contested],
         [.contested, .contested, .contested, .contested, .contested, .contested],
         [.contested, .contested, .contested, .contested, .contested, .contested]] := by
-  decide +kernel
+  decide_each [each, pinned]
 
 /-- AM-17. No verdict of the cyclic world changes with one more round, under any setting (2026). -/
 theorem am17_no_flip :
     each (fun r => r.flipsAt Wm (ksOf Wm) 2026) = [[], [], [], [], []] := by
-  decide +kernel
+  decide_each [each, pinned]
 
 /-- AM-17. Under S4 and all on the rounds have stopped changing by the default depth: `lowering`
 has more against it than for it, so its contradiction of the failed trials has strength 0 and the
 cycle is dead. Under the other settings they have not stopped; the bounds below close them in. -/
 theorem am17_settled :
     each (fun r => r.settledAt Wm (ksOf Wm) 2026) = [false, false, false, true, true] := by
-  decide +kernel
+  decide_each [each, pinned]
 
 /-- Are the two bounds less than 1/1000 apart and both between 1/4 and 4/5? -/
 def bracketClosed (b : ℚ × ℚ) : Bool := decide (b.2 - b.1 < 1 / 1000 ∧ 1 / 4 < b.1 ∧ b.2 < 4 / 5)
@@ -686,7 +687,7 @@ theorem am18_cascade :
           ("trials>cascade", .established), ("removal>trialsC", .contested),
           ("early>lowering", .established)],
         [("trials>cascade", .established), ("removal>trialsC", .refuted)]] := by
-  decide +kernel
+  decide_each [each, pinned]
 
 /-- AM-18. The same for `lowering`. Without the 2022 review: `refuted`, under every setting. -/
 theorem am18_lowering :
@@ -696,7 +697,7 @@ theorem am18_lowering :
         [("removal>trialsL", .refuted), ("early>lowering", .established)],
         [("removal>trialsL", .refuted), ("early>lowering", .established)],
         [("removal>trialsL", .refuted)]] := by
-  decide +kernel
+  decide_each [each, pinned]
 
 /-- AM-18. The same for the oligomer claim: the same three attacks under every setting. -/
 theorem am18_star56 :
@@ -1043,7 +1044,7 @@ theorem review_kind_flips :
           ("all", "lowering", 2026, .contested, .unsupported)],
         [("all", "cascade", 2023, .unsupported, .contested), ("all", "cascade", 2024, .unsupported, .contested),
           ("all", "cascade", 2025, .unsupported, .contested), ("all", "cascade", 2026, .unsupported, .contested)]] := by
-  decide +kernel
+  decide_each
 
 /-- The flipped kind tables pass the same checks as the main one. -/
 theorem review_kinds_clean :
