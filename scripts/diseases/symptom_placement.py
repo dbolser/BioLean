@@ -268,6 +268,23 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                 "dopaminergic system")],
         "HP:0002067": [("Dopaminergic deficit", "the dopamine deficit gives bradykinesia, as in parkinsonism")],
     },
+    # G3.12r-d: cystic fibrosis checklist terms no import places, or places only by anatomy, under the step the
+    # diagnostic and physiology literature names (the sweat test, nasal potential difference, spirometry).
+    "cystic_fibrosis": {
+        "HP:0012236": [("Sweat Gland Dysfunction", "the sweat duct cannot reabsorb chloride without CFTR, so sweat "
+                                                   "chloride is high")],
+        "HP:6000725": [("Sweat Gland Dysfunction", "the salt the sweat duct fails to reabsorb is left on the skin")],
+        "HP:6000100": [("ENaC Hyperactivity and Sodium Hyperabsorption", "raised sodium absorption by the nasal "
+                                                                         "epithelium makes the potential difference "
+                                                                         "more negative")],
+        "HP:0032359": [("Small-Airway Obstruction", "mucus in the small airways lowers mid-expiratory flow")],
+        "HP:0032342": [("Small-Airway Obstruction", "obstructed airways lower FEV1"),
+                       ("Neutrophilic Airway Inflammation", "airway neutrophils and their elastase track FEV1 "
+                                                            "decline")],
+        "HP:0002014": [("Fat Malabsorption", "unabsorbed fat gives bulky, frequent, loose stools")],
+        "HP:0006528": [("Neutrophilic Airway Inflammation", "chronic neutrophilic inflammation drives progressive "
+                                                            "lung disease")],
+    },
 }
 # G3.21a-d-f-a: intermediates a person adds where no DisMech step stands for what the papers name: slug -> id off the
 # checklist -> its names. An HPO id takes HPO's label and synonyms (no names given); where HPO has no term, a local
@@ -354,7 +371,10 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
             ["42159762", "40567527", "41146229", "41152894"],
         "macrophageInflammatoryMediatorRelease__increasedCirculatingImmunoglobulinConcentration":
             ["42159762", "39902270", "39463025", "34908889"],
-        "boneInfarction__fever": ["43195554", "38090017", "36219694", "39006867"],
+        "boneInfarction__fever": ["43195554", "38090017", "36219694", "39006867",
+                                  # G3.15p-gaucher-next-f: PMC full-text sentence search, any disease (read by the
+                                  # agent): an infarct or osteonecrosis term and fever in one sentence.
+                                  "39113817", "26623213", "42119458", "21490766", "41002771"],
         # G3.15p-gaucher-next-d: sentences a PMC full-text search kept (Gaucher or osteonecrosis, read by the agent).
         "boneInfarction__arthralgia": ["22919470", "31233632", "39911682", "36199716"],
         "boneInfarction__increasedBoneMineralDensity": ["31233632", "39841233", "41146229", "40137425"],
@@ -445,6 +465,15 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "lossOfMeCP2EpigeneticRegulation__eegAbnormality": ["27328325", "42802491", "42594875", "36556193"],
         "corticalExcitationInhibitionImbalance__eegAbnormality": ["34069993", "42802491", "31362710"],
         "lossOfMeCP2EpigeneticRegulation__growthDelay": ["34755500", "27313794", "39408797", "28993314"],
+    },
+    # G3.12r-d: papers a Europe PMC abstract-sentence search found (most-cited first): Quinton 1983's perfused sweat
+    # ducts; Knowles 1981 and 1983 and a CF-mouse study on the raised, amiloride-sensitive nasal PD; Sagel 2012's
+    # sputum elastase predicting lung-function decline.
+    "cystic_fibrosis": {
+        "sweatGlandDysfunction__elevatedSweatChloride": ["6823316"],
+        "enacHyperactivityAndSodiumHyperabsorption__hyperpolarizedTransepithelialNasalPotentialDifference": [
+            "7515571", "6853720", "7300874"],
+        "neutrophilicAirwayInflammation__reducedForcedExpiratoryVolumeInOneSecond": ["22904182"],
     },
 }
 
@@ -679,6 +708,9 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
     names = Names()
     names.used.update(n.ident for n in sk.steps + sk.symptoms + sk.others)
     names.used.update(g[0] for g in sk.genes)
+    # A placed term can share an entity name with a skeleton step (cystic fibrosis: exocrine pancreatic
+    # insufficiency), so its link id would repeat a skeleton link's and its statement would pass for that one (G3.12r-d).
+    names.used.update(k.ident for k in sk.links)
     disease = sk.disease[1]
     wording = step_wording(slug, disease)
     links, entities = [], []
@@ -715,7 +747,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
         for step_name, route in steps.items():
             step = by_name[step_name]
             neg, named = sl.flipped(step), "lowers" if sl.named_for_function(step) else "raises"
-            link_id = f"{step.ident[2:]}__{ident[2:]}"
+            link_id = names.fresh(f"{step.ident[2:]}__{ident[2:]}")
             cached = sorted(named_in, key=lambda pmid: pmid not in for_step.get(step_name, ()))[:SEEDS]  # the step's own first
             cached = cached or HAND_SEEDS.get(slug, {}).get(link_id, [])
             links.append({

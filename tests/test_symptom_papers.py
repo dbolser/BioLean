@@ -19,9 +19,15 @@ def links():
 
 def test_one_link_per_picked_row_with_its_term_and_seeds():
     picks, cases = rows(DATA / 'iei_symptom_picks.tsv'), rows(DATA / 'iei_case_picks.tsv')
+    second = rows(DATA / 'iei_symptom_picks_second.tsv')  # G2.9l
     ls = links()
-    assert len(picks) + len(cases) == len(ls) == len({k['id'] for k in ls})
-    by_row = {k['row']: k for k in ls}
+    assert len(picks) + len(cases) + len(second) == len(ls) == len({k['id'] for k in ls})
+    by_row = {k['row']: k for k in ls if '-HP' not in k['id']}
+    first = {p['row']: p for p in picks}
+    for p in second:  # G2.9l: a second term for a G2.9f row, its link's id ends in the term
+        k = next(k for k in ls if k['id'] == by_row[p['row']]['id'] + '-' + p['hpo_id'].replace(':', ''))
+        assert (k['row'], k['omim'], k['target']) == (p['row'], p['omim'], p['label']) and p['hpo_id'] != first[p['row']]['hpo_id']
+        assert k['seed_pmids'] == by_row[p['row']]['seed_pmids'] and (not p['seed_pmid'] or p['seed_pmid'] in k['seed_pmids'])
     stated = {r['id']: r for r in rows(DATA / 'iei_stated.tsv')}
     for p in picks:
         k = by_row[p['row']]

@@ -1,6 +1,7 @@
 import BioLean.Lib.Diseases.CysticFibrosis.Statements
+import BioLean.Lib.Diseases.CysticFibrosis.SymptomStatements
 
-/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/cystic_fibrosis_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/cystic_fibrosis_links.json` and `data/evidence/cystic_fibrosis_symptom_links.json`. Do not edit by hand.
 One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
 
 namespace BioLean.Diseases.CysticFibrosis
@@ -24,5 +25,9 @@ def chain_st_hepatobiliaryObstruction_portalHypertension := viaPhenotype (lit st
 def chain_st_vasDeferensAgenesis_maleInfertility := viaPhenotype (lit st_cftrDysfunction_vasDeferensAgenesis) (lit st_vasDeferensAgenesis_maleInfertility)
 def chain_st_sinonasalDisease_chronicSinusitis := viaPhenotype (lit st_cftrDysfunction_sinonasalDisease) (lit st_sinonasalDisease_chronicSinusitis)
 def chain_st_cfBoneDisease_osteoporosis := viaPhenotype (viaPhenotype (viaProcess (viaPhenotype (viaPhenotype (viaProcess (lit st_cftrDysfunction_pancreaticDuctObstruction) (lit st_pancreaticDuctObstruction_exocrinePancreaticTissueDestruction)) (lit st_exocrinePancreaticTissueDestruction_exocrinePancreaticInsufficiency)) (lit st_exocrinePancreaticInsufficiency_fatMalabsorption)) (lit st_fatMalabsorption_proteinCalorieMalnutrition)) (lit st_proteinCalorieMalnutrition_cfBoneDisease)) (lit st_cfBoneDisease_osteoporosis)
+def chain_st_neutrophilicAirwayInflammation_chronicLungDisease_from_s_cftrDysfunction := viaPhenotype (viaPhenotype (viaPhenotype (viaProcess (viaPhenotype (viaProcess (lit st_cftrDysfunction_enacHyperactivityAndSodiumHyperabsorption) (lit st_enacHyperactivityAndSodiumHyperabsorption_airwaySurfaceLiquidDepletion)) (lit st_airwaySurfaceLiquidDepletion_impairedMucociliaryClearance)) (lit st_impairedMucociliaryClearance_mucusPlugging)) (lit st_mucusPlugging_chronicBacterialInfection)) (lit st_chronicBacterialInfection_neutrophilicAirwayInflammation)) (lit st_neutrophilicAirwayInflammation_chronicLungDisease)
+def chain_st_neutrophilicAirwayInflammation_chronicLungDisease_from_s_macrophageCFTRDysfunction := viaPhenotype (viaPhenotype (lit st_macrophageCFTRDysfunction_chronicBacterialInfection) (lit st_chronicBacterialInfection_neutrophilicAirwayInflammation)) (lit st_neutrophilicAirwayInflammation_chronicLungDisease)
+def chain_st_sweatGlandDysfunction_elevatedSweatChloride := viaProcess (lit st_cftrDysfunction_sweatGlandDysfunction) (lit st_sweatGlandDysfunction_elevatedSweatChloride)
+def chain_st_enacHyperactivityAndSodiumHyperabsorption_hyperpolarizedTransepithelialNasalPotentialDifference := viaProcess (lit st_cftrDysfunction_enacHyperactivityAndSodiumHyperabsorption) (lit st_enacHyperactivityAndSodiumHyperabsorption_hyperpolarizedTransepithelialNasalPotentialDifference)
 
 end BioLean.Diseases.CysticFibrosis

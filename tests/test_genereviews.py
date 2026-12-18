@@ -25,9 +25,9 @@ def test_pinned_checks_have_known_verdicts_and_one_row_per_term():
         assert r['omim'].startswith('OMIM:') and re.fullmatch(r'NBK\d+', r['nbk']) and int(r['pmid']) > 0
         assert 1993 <= int(r['year']) <= 2026  # the chapter's last update
         assert set(r['candidate_from'].split('|')) <= {'hpo', 'iuis'}
-        for i in r['rows'].split('|'):  # every row checked had no symptom from HPO or Orphanet
+        for i in r['rows'].split('|'):  # every row checked had no symptom from HPO or Orphanet (papers came later, G2.9l)
             assert r['omim'] in stated[i]['diseases'].split('|'), i
-            assert stated[i]['symptom_source'] in ('', 'genereviews'), i
+            assert stated[i]['symptom_source'] in ('', 'genereviews', 'papers'), i
         if r['verdict'] == 'accepted':
             assert r['quote'] and 'Recheck:' in r['reason'] and r['model'] == 'haiku,opus', r
             assert r['scope'] in ('disease', 'disorder'), r

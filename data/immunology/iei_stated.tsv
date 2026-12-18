@@ -63,7 +63,7 @@ CASP10 / ALPS-Caspase10 / T4.6	CASP10	CASP10	immune	OMIM:603909		other	3	2	hpo	7
 CASP8 / ALPS-Caspase 8 / T4.6	CASP8	CASP8	inheritance	OMIM:607271	ORPHA:275517	immune	4	2	hpo	15	1	yes	1
 CBLB / CBLB deficiency / T4.4	CBLB	CBLB	omim	OMIM:620430		immune	2	1	hpo	14	1	yes	1
 CCBE1 / Hennekam-lymphangiectasia-lymphedema syndrome due to CCBE1 deficiency / T2.9	CCBE1	CCBE1	gene	OMIM:235510		other	4	2	hpo	3	1	yes	2
-CCR2 / CCR2 deficiency / T5.2	CCR2	CCR2	gene	OMIM:219600		immune	3	3		0	0	no	1
+CCR2 / CCR2 deficiency / T5.2	CCR2	CCR2	gene	OMIM:219600		immune	3	3	papers	1	1	yes	1
 CD19 / CD19 deficiency / T3.2	CD19	CD19	gene	OMIM:613493		immune	5	3	hpo	13	1	yes	1
 CD20 / CD20 deficiency / T3.2	CD20	MS4A1	gene	OMIM:613495		immune	5	3	hpo	6	1	yes	1
 CD21 / CD21 deficiency / T3.2	CD21	CR2	gene	OMIM:614699	ORPHA:696894	immune	6	5	hpo	10	1	yes	1
@@ -78,7 +78,7 @@ CD40 (TNFRSF5) / CD40 deficiency / T1.3	CD40	CD40	gene	OMIM:606843	ORPHA:101090	
 CD40LG (TNFSF5) / CD40 ligand deficiency (CD154) / T1.3	CD40LG	CD40LG	gene	OMIM:308230	ORPHA:101088	immune	3	2	hpo	19	3	yes	12
 CD46 / Membrane Cofactor Protein (CD46) deficiency / T8	CD46	CD46	susceptibility	OMIM:612922		immune	5	2	hpo	1	1	yes	4
 CD55 / CD55 deficiency (CHAPEL disease) / T8	CD55	CD55	immune	OMIM:226300	ORPHA:566175	immune	5	4	hpo	3	1	yes	2
-CD59 / Membrane Attack Complex Inhibitor (CD59) deficiency / T8	CD59	CD59	gene	OMIM:612300	ORPHA:169464	immune	3	4		0	0	no	2
+CD59 / Membrane Attack Complex Inhibitor (CD59) deficiency / T8	CD59	CD59	gene	OMIM:612300	ORPHA:169464	immune	3	4	papers	1	3	yes	2
 CD70 / CD70 deficiency / T4.7	CD70	CD70	gene	OMIM:618261	ORPHA:538958	immune	6	4	hpo	7	2	yes	2
 CD79A / Iga deficiency / T3.1	CD79A	CD79A	gene	OMIM:613501		uniprot	1	2	hpo	9	2	yes	2
 CD79B / Igb deficiency / T3.1	CD79B	CD79B	gene	OMIM:612692		uniprot	1	3	hpo	12	2	yes	1
@@ -106,7 +106,7 @@ COPA / COPA defect / T7.3	COPA	COPA	susceptibility	OMIM:616414	ORPHA:444092	othe
 COPG1 / COPG1 deficiency / T1.3	COPG1	COPG1	gene	OMIM:620983	ORPHA:718017	uniprot	1	1	hpo	10	1	yes	1
 CORO1A / Coronin-1A deficiency / T1.1	CORO1A	CORO1A	gene	OMIM:615401	ORPHA:228003	immune	2	2	hpo	9	1	yes	2
 CRACR2A / CRACR2A deficiency / T2.8	CRACR2A	CRACR2A	case_report	BIOLEAN:iei.CRACR2A_deficiency.AR		immune	1	1	papers	1	1	yes	0
-CSF2RA / Congenital pulmonary alveolar proteinosis due to CSF2RA mutations / T5.4	CSF2RA	CSF2RA	omim	OMIM:300770		other	3	1		0	0	no	2
+CSF2RA / Congenital pulmonary alveolar proteinosis due to CSF2RA mutations / T5.4	CSF2RA	CSF2RA	omim	OMIM:300770		other	3	1	papers	1	9	yes	2
 CSF2RB / Congenital pulmonary alveolar proteinosis due to CSF2RB mutations / T5.4	CSF2RB	CSF2RB	omim	OMIM:614370		other	5	4	hpo	1	1	yes	1
 CSF3R / G-CSF receptor deficiency / T5.1	CSF3R	CSF3R	immune	OMIM:617014	ORPHA:420702	uniprot	1	1	hpo	2	1	yes	2
 CTC1 / Coats plus syndrome due to CTC1 deficiency / T9	CTC1	CTC1	gene	OMIM:612199	ORPHA:313838	other	2	2	genereviews	1	1	yes	2
@@ -156,7 +156,7 @@ FANCE / Fanconi Anemia Type E / T9	FANCE	FANCE	omim	OMIM:600901		uniprot	1	2	gen
 FANCF / Fanconi Anemia Type F / T9	FANCF	FANCF	omim	OMIM:603467		reactome	12	50	hpo	3	1	yes	1
 FANCI / Fanconi Anemia Type I / T9	FANCI	FANCI	omim	OMIM:609053		other	1	1	hpo	2	2	yes	3
 FANCL / Fanconi Anemia Type L / T9	FANCL	FANCL	omim	OMIM:614083		other	3	2		0	0	no	1
-FANCM / Fanconi Anemia Type M / T9	FANCM	FANCM	omim	OMIM:618096		other	4	3		0	0	no	1
+FANCM / Fanconi Anemia Type M / T9	FANCM	FANCM	omim	OMIM:618096		other	4	3	papers	1	1	yes	1
 FAT4 / Hennekam-lymphangiectasia-lymphedema syndrome due to FAT4 deficiency / T2.9	FAT4	FAT4	name	OMIM:616006		paper	1	1	hpo	3	1	yes	1
 FCGR3A / CD16 deficiency / T6.3	FCGR3A	FCGR3A	gene	OMIM:615707	ORPHA:437552	immune	8	11	hpo	9	2	yes	4
 FCHO1 / FCHO1 deficiency / T1.3	FCHO1	FCHO1	gene	OMIM:619164	ORPHA:647804	immune	2	1	hpo	8	1	yes	2
@@ -268,7 +268,7 @@ LIG1 / Ligase I deficiency / T2.2	LIG1	LIG1	gene	OMIM:619774		other	1	1	hpo	9	2	
 LIG4 / DNA ligase IV deficiency / T1.2	LIG4	LIG4	gene	OMIM:606593	ORPHA:99812	immune	1	1	hpo	6	2	yes	1
 LPIN2 / Chronic recurrent multifocal osteomyelitis and congenital dyserythropoietic anemia (Majeed syndrome) / T7.3	LPIN2	LPIN2	omim	OMIM:609628	ORPHA:77297	reactome	5	11	hpo	4	3	yes	1
 LRBA / LRBA deficiency / T4.3	LRBA	LRBA	gene	OMIM:614700	ORPHA:445018	other	2	1	hpo	28	4	yes	1
-LSM11 / LSM11 deficiency / T7.1	LSM11	LSM11	omim	OMIM:619486		other	3	2		0	0	no	0
+LSM11 / LSM11 deficiency / T7.1	LSM11	LSM11	omim	OMIM:619486		other	3	2	papers	1	3	yes	0
 LY96 / MD2 deficiency / T6.7	LY96	LY96	case_report	BIOLEAN:iei.MD2_deficiency.AR		immune	2	2	papers	1	1	yes	0
 LYN / LYN GOF disease / T7.3	LYN	LYN	omim	OMIM:620376		immune	7	5	hpo	19	2	yes	3
 LYST / Chediak-Higashi syndrome / T4.2	LYST	LYST	gene	OMIM:214500	ORPHA:167	immune	1	2	hpo	10	6	yes	4
@@ -406,7 +406,7 @@ RIPK1 / RIPK1 deficiency / T7.2	RIPK1	RIPK1	immune	OMIM:618852		immune	1	1	hpo	5
 RIPK3 / RIPK3 deficiency / T6.4	RIPK3	RIPK3	case_report	BIOLEAN:iei.RIPK3_deficiency.AR		other	7	7	papers	1	3	yes	0
 RMRP / Cartilage hair hypoplasia (CHH) / T2.4	RMRP	RMRP	name	OMIM:250250	ORPHA:175	other	3	1	hpo	1	1	yes	0
 RNASEH2A / RNASEH2A deficiency, AGS4 / T7.1	RNASEH2A	RNASEH2A	gene	OMIM:610333		other	2	2	hpo	1	1	yes	3
-RNASEH2B / RNASEH2B deficiency, AGS2 / T7.1	RNASEH2B	RNASEH2B	gene	OMIM:610181	ORPHA:689234	other	1	1		0	0	no	4
+RNASEH2B / RNASEH2B deficiency, AGS2 / T7.1	RNASEH2B	RNASEH2B	gene	OMIM:610181	ORPHA:689234	other	1	1	papers	1	2	yes	4
 RNASEH2C / RNASEH2C deficiency, AGS3 / T7.1	RNASEH2C	RNASEH2C	gene	OMIM:610329		other	1	1	hpo	1	1	yes	3
 RNASEL / RNASEL deficiency / T6.3	RNASEL	RNASEL	conflict			other	3	3		0	0	no	0
 RNF168 / RNF168 deficiency (Radiosensitivity, Immune Deficiency, Dysmorphic features, Learning difficulties [RIDDLE] Syndrome) / T2.2	RNF168	RNF168	gene	OMIM:611943	ORPHA:420741	other	12	10	hpo	2	1	yes	1

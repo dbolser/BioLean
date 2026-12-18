@@ -6291,6 +6291,82 @@ Rerun (cached), `L=data/evidence/cystic_fibrosis_join_links.json; D=data/evidenc
         BioLean/Lib/Diseases/CysticFibrosis/Joins.lean
     uv run python scripts/coverage/g3.py --disease cystic_fibrosis
 
+## G3.12r-d: cystic fibrosis, the 13 uncovered symptoms (two mapping rows, seven hand placements)
+
+**Cystic fibrosis's lowest share 38.1 to 57.1 percent (symptoms 8 to 12 of 21), still symptoms; steps 15 to 17 of 29
+(58.6 percent) are now close behind.** Absent vas deferens, elevated sweat chloride, hyperpolarized nasal potential
+difference and chronic lung disease join. Gene 1 of 1 and treatments 11 of 11 as before. 22 chains (18 before). The model now
+holds 20 of the 21 (8 before); only hypercalciuria is unplaced.
+
+**Step out (TODO rule 4).** Two terms needed no search, only a mapping row (`data/diseases/mappings/cystic_fibrosis.tsv`,
+as G3.15ad-b did for bronchiectasis and malabsorption): absent vas deferens *is* the DisMech step Vas Deferens
+Agenesis, already reached by a sound link from CFTR dysfunction, so it joins at once; the step Small-Airway
+Obstruction is a kind of airway obstruction, so the symptom joins once a sound branch reaches that step
+(`g3.step_symptom_reached`). None does yet: the link into it (mucus plugging -> small-airway obstruction) has no sound
+quote, and no symptom link out of it found one either. HPO is_a placed recurrent pneumonia and recurrent bronchopulmonary infections under chronic
+bacterial infection and clubbing under respiratory failure; anatomy placed the same infections under five more lung
+steps (not searched: an anatomical neighbour is not a mechanism).
+
+**The G3.23 proposer as a shortlist.** It ranks steps for the 11 terms no import places; of the 9 placed here (by hand
+or mapping row), its top step matched the chosen step for 1 (diarrhea, fat malabsorption) and its top 3 for 2 (also
+absent vas deferens). It cannot see the steps that carry the CF signs: sweat gland dysfunction leads to no checklist
+symptom at all (both sweat terms scored only the root term's 0.04), and ENaC hyperabsorption, small-airway obstruction
+and neutrophilic inflammation reach skeleton symptoms only several steps downstream, so busier steps outscore them. Same shape as Alzheimer's (G3.23): useless where the right step has no symptom yet. Hand placements
+(`symptom_placement.HAND`): sweat chloride and salty skin under Sweat Gland Dysfunction; nasal potential difference
+under ENaC Hyperactivity; FEF25-75 under Small-Airway Obstruction; FEV1 under Small-Airway Obstruction and Neutrophilic
+Airway Inflammation; diarrhea under Fat Malabsorption; chronic lung disease under Neutrophilic Airway Inflammation.
+
+**Seeds from known papers.** A Europe PMC abstract-sentence search (most-cited first, `"cystic fibrosis"` plus the
+sign and step terms) found Quinton 1983 (6823316, perfused sweat ducts), Knowles 1981 and 1983 and a CF-mouse study
+(7300874, 6853720, 7515571, nasal PD) and Sagel 2012 (22904182, sputum elastase and FEV1 decline), put in `HAND_SEEDS`.
+Searched as G3.15ah-a (Opus queries and extraction, Haiku checker, 12 papers a link, PMC full text), 11 links (8 hand
+links for the 7 hand terms, 3 is_a ones), then an Opus recheck of all 19 quotes and the lead's D5 read.
+
+| link | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Sweat Gland Dysfunction -> elevated sweat chloride | 3 | 0 | 2 | 1: 6823316 (seed) |
+| ENaC Hyperactivity -> hyperpolarized nasal PD | 4 | 1 | 1 | 1: 21594779 (HPO's cited paper) |
+| Neutrophilic Airway Inflammation -> chronic lung disease | 6 | 1 | 2 | 2: 32616918 (earlier quoted), 35197267 |
+| the other 8 | 6 | 0 | 0 | 0 |
+
+- **Sweat chloride.** Quinton 1983: "abnormally low Cl- permeability in cystic fibrosis leads to poor reabsorption of
+  NaCl in the sweat duct, and hence to a high concentration of NaCl in the sweat". Turned down by the lead (D5,
+  `symptoms-rejected.tsv`): 33296276, a conditional ("would result") about reduced ENaC absorption, not CFTR loss.
+- **Nasal PD.** 21594779: "the basal PD in CF is much more negative due to increased ENaC activity". Opus turned the
+  three seeds down: Knowles 1981 reports only the larger amiloride response; Knowles 1983 says excess Na+ transport
+  "can account for" a raised PD in respiratory epithelia and offers low Cl- permeability as the alternative; the mouse
+  study calls its raised nasal PD only "consistent with" raised Na+ transport.
+- **Chronic lung disease.** 32616918: "These changes in airway pH, bacterial clearance, and inflammatory milieu
+  facilitate chronic lung disease ... over the lifetime of the CF patient"; 35197267 (a NET review): "Neutrophilic
+  inflammation has a key role in the pathophysiology of multiple chronic lung diseases", sound under "in general".
+- **Short.** Clubbing: three quotes, all association with hypoxaemia, and none names respiratory failure. FEF25-75:
+  "a decrease in FEF25-75 ... [is a] characteristic of small airway obstruction" (26996570), a definition, not a
+  cause. FEV1 under either step, diarrhea, salty skin and recurrent bronchopulmonary infections: no quote at all.
+  Recurrent pneumonia: two non-CF association sentences.
+- **Seeding versus search.** 3 of the 4 sound papers were seeds (one hand seed, one HPO citation, one paper an earlier
+  CF search quoted); the search added one, a general review. Seeding wins again, as in G3.12r-c.
+- **Cautions.** No person has checked the marks. Three of the four joins rest on one paper (the small-disease bar).
+  Cost: search $3.03, Opus recheck $0.51.
+
+**Ceiling.** 12 of 21 now. A sound link out of Small-Airway Obstruction (to FEF25-75 or FEV1) joins that symptom;
+airway obstruction also needs the link into the step (mucus plugging -> small-airway obstruction) to be sound; the spirometry and clubbing links need a causal sentence,
+which the CF literature mostly states as correlation. Salty skin is named in textbooks more than abstracts.
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis`, IDS = the 11 link ids above:
+
+    uv run python scripts/diseases/symptom_placement.py links $S
+    D=data/evidence/$S; L=data/evidence/${S}_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 12 --link-workers 4 --workers 2 --full-text pmc --ids $IDS
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $M/Statements.lean $M/Chains.lean \
+        $L $M/SymptomStatements.lean
+
 ## G3.15z: cystinosis, gene and treatment
 
 **Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
@@ -9986,6 +10062,67 @@ of reach.
 
 Rerun (cached): as -a's recipe, with
 `NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
+
+## G3.15p-gaucher-next-f: Gaucher disease, fever off Bone Infarction (no join)
+
+**Gaucher disease symptoms stay 35 of 147 (23.8 percent), still its lowest share.** The hand link Bone Infarction ->
+fever (HP:0001945), 0 sound in -c, was searched again on six seeds from a full-text sentence search over any disease.
+Opus kept two quotes; both name a narrower HPO child of fever ("persistent fever", "low-grade fever"), so D5 turns them
+down, as G3.15p-gaucher-next turned down "pathological fractures" for increased susceptibility to fractures. Gene 1 of
+1, treatments 4 of 5 and steps 17 of 21 as before. 67 chains, as before.
+
+**Step out (TODO rule 4).** Nothing to import: HPO, MONDO and Monarch give the placement (fever is on Gaucher's HPO
+list) but no causal sentence, and the gap was the quote. HPO does give the synonyms: avascular necrosis (HP:0010885)
+lists "Bone infarction" and "Osteonecrosis" as exact synonyms, so the link's `meaning` now says "bone infarction (or:
+avascular necrosis, osteonecrosis; HPO exact synonyms)", written by hand in `gaucher_disease_symptom_links.json` (kept
+by `links` on rerun). Only this link's meaning changed; the other Bone Infarction links were not rerun.
+
+**Route.** G3.15ag's sentence search: Europe PMC (bone infarct, osteonecrosis, avascular necrosis or bone crisis, and
+fever, pyrexia or febrile, open access with full text, top 500; bone crisis or pseudo-osteomyelitis and fever, top 300),
+539 papers with a PMC id, each full text fetched by NCBI PMC `efetch`, keeping sentences that name both an infarct,
+necrosis or bone-crisis term and a fever term (79 sentences in 64 papers; most are adverse-event lists, case histories
+or "fever argues for osteomyelitis" differentials). The agent read them and added the 5 closest to a causal statement
+to `HAND_SEEDS["gaucher_disease"]["boneInfarction__fever"]` in `symptom_placement.py`, spliced into the link's
+`seed_pmids` by hand (a full `links` rerun also changes five other links' cached seeds and this link's own cached list,
+drift from -e's new quotes, as in G3.21a-d-i-g). Then -d's recipe with `--max-papers 0` (seeds only): Opus extraction,
+Haiku checker, PMC full text, `--keep-earlier`; an Opus recheck of every quote of the symptom links file (`check`
+without `--ids`; no other verdict moved), the lead's D5 read (two rows in `symptoms-rejected.tsv`), `review`,
+`skeleton_chains.py`. Cost $0.42 extraction and Haiku, $0.16 Opus recheck of the six fever quotes (the file's summary
+reads $2.46, cumulative over every symptom quote since -a).
+
+| pmid | kind | disease | quote | Haiku | Opus | D5 |
+|---|---|---|---|---|---|---|
+| 26623213 | review (sickle cell musculoskeletal) | general | "The acute attack of bone infarction could present as persistent fever, swelling, bone tenderness, leucocytosis, and septicaemia." | no | sound | no: persistent fever (HP:0033399) |
+| 39113817 | case (multiple bone infarctions) | general | "Typical clinical features of bone infarction are severe pain, mild localized erythema and warmth, and sometimes low-grade fever and leukocytosis" | no | sound | no: low-grade fever (HP:0011134) |
+| 42159762 | review (Gaucher, hematologist's view) | Gaucher | "osteonecrotic lesions can precipitate acute bone crises, occasionally accompanied by fever and leukocytosis" | no | no: fever goes with the crisis | |
+| 21490766 | review (sickle cell imaging) | general | "pain, fever, and raised inflammatory markers can also be seen in infarction" | no | no: co-occurrence; "infarction" only | |
+| 41146229, 43175178 | earlier (-c) | | side-by-side lists | no | no | |
+| 42119458, 41002771 | review (fever of unknown origin; sickle cell fat embolism) | | no quote extracted | | | |
+
+- **Why the two Opus keeps fall.** Opus read "low-grade fever is still fever", which is HPO's is_a true path; D5
+  asks for the symptom itself or an exact synonym, not a narrower sign. Both are also presentation sentences ("could
+  present as", "typical clinical features"), and 26623213's list ends in septicaemia, so it reads as the osteomyelitis
+  mimic list rather than what an infarct produces. The Carbon review raised both points; the lead agreed.
+- **The Gaucher sentences name bone crises, not infarcts.** The best Gaucher sentences (42119458: crises "represent
+  one of the main causes of fever in type 1 Gaucher disease"; 31233632, 39841233: crises "often associated with fever")
+  make fever a feature of the bone crisis, a clinical event the skeleton has no step for. A Bone Crisis node between
+  Bone Infarction and fever and bone pain would fit those sentences better; not added (TODO, G3.15p-gaucher-next-h).
+- **Ceiling.** Bone Infarction -> fever looks unreachable under D5 by sentence search: across 539 full texts, no
+  sentence says an infarct or osteonecrosis causes plain fever.
+
+Rerun (cached):
+
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids boneInfarction__fever --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 0 --link-workers 1 --workers 2 \
+        --full-text pmc --keep-earlier
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # no --ids
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    # then -e's `skeleton_chains.py` and `g3.py --disease gaucher_disease`
 
 ## G3.15p-gaucher-next-e: Gaucher disease, bone pain off Bone Infarction
 
