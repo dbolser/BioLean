@@ -10,7 +10,11 @@ Claims written to state specification rows whole live in `data/alevel/written/`:
 - `<board>-<section>.tsv` (`aqa-3.1.tsv`): `id`, `rows` (the specification rows the claim was
   written for, `;` between them), `claim` (a `BioLean.Claim` term with `@alias` for entities and
   `#name` for the relations in `RELATIONS`), `text` (what the claim is meant to say, in our own
-  words; the judge never reads it).
+  words; the judge never reads it), and optionally `proof` (task G1.9i-b): a `Derivation` term
+  proving the claim from other written claims, `$id` naming one (`.equationEffect (.lit $aqa-3.5.3-5.j)`).
+  A claim with a proof is emitted as a `Derived`, not a `Statement`: it rests on the claims its proof
+  uses instead of being taken as an axiom. Its id, text and claim lines are the same, so it reads back
+  the same.
 
 `scripts/coverage/judge.py` adds each claim to its rows. Statements carry no evidence yet: G1
 counts what is stated, and a source per claim is a later task.
@@ -127,6 +131,16 @@ def render() -> dict[pathlib.Path, str]:
 
         return re.sub(r"#(\w+)", lambda m: RELATIONS[m.group(1)], re.sub(r"@(\w+)", ent, src))
 
+    def proof(c: dict[str, str]) -> str:
+        """The proof term, each `$id` replaced by that claim's Lean name; it must be in the same file."""
+
+        def ref(m: re.Match) -> str:
+            if (m.group(1), c["file"]) not in {(d["id"], d["file"]) for d in claims}:
+                raise ValueError(f"{c['id']}: proof names no claim of {c['file']}: {m.group(1)}")
+            return re.sub(r"\W", "_", m.group(1))
+
+        return expand(re.sub(r"\$([\w.-]*\w)", ref, c["proof"]))
+
     files: dict[pathlib.Path, str] = {}
     for stem in sorted({c["file"] for c in claims}):
         mod = module_name(stem)
@@ -141,15 +155,19 @@ def render() -> dict[pathlib.Path, str]:
             "open BioLean BioLean.Textbook.R2 BioLean.Textbook.R3 BioLean.ALevel",
             "",
         ]
-        for c in (c for c in claims if c["file"] == stem):
+        mine = [c for c in claims if c["file"] == stem]
+        if any(c.get("proof") for c in mine):
+            lines.insert(1, "import BioLean.Derivation")
+        # Statements first, so a proof can name any statement of the file.
+        for c in sorted(mine, key=lambda c: bool(c.get("proof"))):
             name = re.sub(r"\W", "_", c["id"])
             lines += [
                 f"/-- {c['text']} -/",
-                f"def {name} : Statement where",
+                f"def {name} : {'Derived' if c.get('proof') else 'Statement'} where",
                 f'  id := "{c["id"]}"',
                 f'  text := "{lean_str(c["text"])}"',
                 f"  claim := {expand(c['claim'])}",
-                "  evidence := []",
+                f"  proof := {proof(c)}" if c.get("proof") else "  evidence := []",
             ]
         lines += ["", f"end BioLean.ALevel.{mod}", ""]
         files[LEAN_DIR / f"{mod}.lean"] = "\n".join(lines)
