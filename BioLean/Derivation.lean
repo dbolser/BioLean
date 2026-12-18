@@ -161,6 +161,24 @@ inductive Derivation : Claim → Type
       (d : (i : Fin taxa.length) → Derivation (p.claim (a.inCtx { c with taxon := some taxa[i] })))
       (h : Coverage.admissible T taxa = true := by decide) :
       Derivation (p.claim (a.inCtx { c with taxon := some T }))
+  /-- An equation implies a signed effect of each of its terms (G1.9i-b): `q = f` and a term
+  `(s, x)` of `f.terms` give `x →s q`. NPP = GPP - R: NPP rises with GPP and falls as R rises.
+  Sound only when `f.effectsSound q`: each quantity enters once (`A - A` implies nothing of `A`),
+  `q` is not on the right, and every factor of a product or quotient is positive (`f.signed`).
+  A logical step, so the conclusion carries the equation's opinion unchanged. -/
+  | equationEffect {q : Entity .phenotype} {f : Formula} {s : Sign} {x : Entity .phenotype}
+      (eq : Derivation (.equation q f)) (mem : (s, x) ∈ f.terms := by decide)
+      (ok : f.effectsSound q = true := by decide) :
+      Derivation (.effect x s (.phenotype q))
+
+/-- A library claim proved from others rather than taken as an axiom (G1.9i-b): a statement's id,
+text and claim, with a derivation in place of evidence. Its strength and the statements it rests on
+are the proof's (`proof.opinion`, `proof.axioms`). -/
+structure Derived where
+  id : String
+  text : String
+  claim : Claim
+  proof : Derivation claim
 
 namespace Derivation
 
@@ -195,6 +213,7 @@ def opinionWith (lit : Statement → Opinion) (ev : Evidence → Opinion) :
   | _, .generalize _ _ T m taxa d _ =>
       (((List.finRange taxa.length).map fun i => (d i).opinionWith lit ev).foldl Opinion.fuse .vacuous).discount
         (m.eval T taxa) (m.eval_nonneg T taxa) (m.eval_le_one T taxa)
+  | _, .equationEffect eq .. => eq.opinionWith lit ev
 
 /-- The strength of a derivation. -/
 def opinion {c : Claim} (d : Derivation c) : Opinion := d.opinionWith Statement.opinion Evidence.opinion
@@ -228,6 +247,7 @@ def axioms : {c : Claim} → Derivation c → List Statement
       d.axioms ++ [{ id := s!"transport:{T₂.curie}", text := e.note,
                      claim := .effect (a.inCtx { c with taxon := some T₂ }) s t, evidence := [e] }]
   | _, .generalize _ _ _ _ taxa d _ => (List.finRange taxa.length).flatMap fun i => (d i).axioms
+  | _, .equationEffect eq .. => eq.axioms
 
 /-- Every PMID cited anywhere in the derivation, without repeats. -/
 def pmids {c : Claim} (d : Derivation c) : List Nat :=
@@ -265,6 +285,7 @@ def links : {c : Claim} → Derivation c → Nat
   | _, .refineMono fg .. => fg.links
   | _, .isaInheritEffect ab bt => max ab.links bt.links
   | _, .generalize _ _ _ _ taxa d _ => ((List.finRange taxa.length).map fun i => (d i).links).foldl max 0
+  | _, .equationEffect eq .. => eq.links
 
 /-- The statement the derivation rests on with the least belief, and that belief. The first one wins
 a tie. -/
@@ -354,6 +375,7 @@ partial def render {c : Claim} (d : Derivation c) (indent : String := "") : Stri
   | .generalize _ _ T m taxa d' _ =>
       node s!"generalise to {T.label}, {m} coverage {(m.eval T taxa).toDecimal} from {taxa.length} taxa"
         ((List.finRange taxa.length).map fun i => render (d' i) (indent ++ "  "))
+  | .equationEffect eq .. => node "equation term" [render eq (indent ++ "  ")]
 
 /-- Statements used more than once in a derivation. `fuse` assumes independence, so a
 shared axiom means the strength is over-stated. -/
