@@ -22,6 +22,17 @@ def st_thrombocytopenia_gingivalBleeding : Statement where
 
 -- st_gba1AssociatedAlphaSynucleinProteostasis_microcephaly: no sound quote, no statement.
 
+def st_thrombocytopenia_epistaxis : Statement where
+  id := "st_thrombocytopenia_epistaxis"
+  text := "thrombocytopenia raises epistaxis"
+  claim := .effect p_thrombocytopenia .pos (.phenotype p_epistaxis)
+  evidence := [
+    { pmid := 17655728, year := 2007, kind := .review, polarity := .supports, note := "Early clinically significant symptoms often reflect the haematological manifestations of disease such as, unexplained fatigue due to anaemia, frequent gum or nosebleeds as a result of thrombocytopenia, coagulopathy and platelet dysfunction, and abdominal distension and pain from splenomegaly." },
+    { pmid := 29696051, year := 2018, kind := .observational, polarity := .supports, note := "Chief complaints expressed by GD1 patients at the time of presentation consisted as follows: Abdominal distention and discomfort due to hepatosplenomegaly were seen in 75% of patients, epistaxis due to thrombocytopenia in 25% of patients, anorexia and weight loss in 25%, also, limb pain with difficulty walking in one patient." },
+    { pmid := 38274703, year := 2024, kind := .observational, polarity := .supports, note := "She also had epistaxis at presentation which is attributed to thrombocytopenia." },
+    { pmid := 42195297, year := 2026, kind := .observational, polarity := .supports, note := "They were diagnosed with GD after having anemia, bleeding problems (epistaxis, long and abundant menstrual bleeding) due to thrombocytopenia, and having a distended abdomen due to hepatosplenomegaly confirmed with low levels of enzyme." }
+  ]
+
 -- st_neuronalDysfunctionAndLoss_abnormalityOfTheEye: no sound quote, no statement.
 
 -- st_neuronalDysfunctionAndLoss_esotropia: no sound quote, no statement.
@@ -29,6 +40,37 @@ def st_thrombocytopenia_gingivalBleeding : Statement where
 -- st_neuronalDysfunctionAndLoss_supranuclearGazePalsy: no sound quote, no statement.
 
 -- st_boneRemodelingImbalance_abnormalityOfTheSkeletalSystem: no sound quote, no statement.
+
+def st_boneRemodelingImbalance_osteoporosis : Statement where
+  id := "st_boneRemodelingImbalance_osteoporosis"
+  text := "bone remodeling imbalance raises osteoporosis"
+  claim := .effect s_boneRemodelingImbalance .pos (.phenotype p_osteoporosis)
+  evidence := [
+    { pmid := 31233632, year := 2019, kind := .review, polarity := .supports, note := "Changes include (1) BM infiltration and plasma cell dyscrasias; (2) modeling and remodeling abnormalities of bones, resulting in developmental changes and loss of bone mineral (osteopenia/osteoporosis), cortical thinning, lytic lesions, and fragility fractures; and (3) osteonecrosis and related phenomena (medullary infarctions, osteosclerosis, cortical infarcts, and joint destruction and deformities)." },
+    { pmid := 40671914, year := 2025, kind := .observational, polarity := .supports, note := "Under normal conditions, bone remodeling maintains healthy bone density, but inflammation disrupts the delicate balance between bone resorption and formation, leading to the most common bone pathology in aging females – osteoporosis (52, 53)." },
+    { pmid := 42458565, year := 2026, kind := .review, polarity := .supports, note := "Osteoporosis is a systemic skeletal disorder driven by disrupted bone metabolic homeostasis [36]. This condition features an imbalance between osteoblast and osteoclast activity resulting in progressive bone loss, deterioration of bone microarchitecture, reduced bone mineral density and elevated fracture risk." }
+  ]
+
+def st_thrombocytopenia_petechiae : Statement where
+  id := "st_thrombocytopenia_petechiae"
+  text := "thrombocytopenia raises petechiae"
+  claim := .effect p_thrombocytopenia .pos (.phenotype p_petechiae)
+  evidence := [
+    { pmid := 30058864, year := 2018, kind := .review, polarity := .supports, note := "Other infants with GD2 may present in the neonatal period with petechiae [13], blueberry muffin lesions, oozing, or retinal bleeding, secondary to thrombocytopenia." },
+    { pmid := 37628828, year := 2023, kind := .inVitro, polarity := .supports, note := "Hemograms of patients may show decreased platelets, hemoglobin, and leukocytes, many of them with thrombocytopenia, which causes bleeding episodes, petechiae, and ecchymosis [14]" }
+  ]
+
+def st_thrombocytopenia_bruisingSusceptibility : Statement where
+  id := "st_thrombocytopenia_bruisingSusceptibility"
+  text := "thrombocytopenia raises bruising susceptibility"
+  claim := .effect p_thrombocytopenia .pos (.phenotype p_bruisingSusceptibility)
+  evidence := [
+    { pmid := 25345088, year := 2014, kind := .review, polarity := .supports, note := "Thrombocytopenia may present as childhood epistaxis, easy bruising or overt bleeding, particularly with trauma, surgery, or pregnancy; however, in addition, a thrombocytopathy, yet to be fully delineated, may also exist.(20)" },
+    { pmid := 30201003, year := 2018, kind := .review, polarity := .supports, note := "It is associated with debilitating visceral, haematological and skeletal manifestations characterized by liver and/or spleen enlargement, anaemia, fatigue, thrombocytopenia leading to easy bruising and bleeding episodes, and debilitating bone pain and bone fractures [5]." },
+    { pmid := 37626429, year := 2023, kind := .review, polarity := .supports, note := "The most common symptoms of GD include fatigue, hepatosplenomegaly, anemia, reduced platelet count (leading to easy bruising and prolonged clotting time), bone pain, and bone infarctions that often damage the shoulder or hip joints [5]." }
+  ]
+
+-- st_thrombocytopenia_purpura: no sound quote, no statement.
 
 def st_neuronalDysfunctionAndLoss_spasticity_2 : Statement where
   id := "st_neuronalDysfunctionAndLoss_spasticity_2"
@@ -46,6 +88,26 @@ def st_neuronalDysfunctionAndLoss_spasticity_2 : Statement where
 -- st_visceralReticuloendothelialInfiltration_nonimmuneHydropsFetalis: no sound quote, no statement.
 
 -- st_glucocerebrosidaseDeficiency_nonimmuneHydropsFetalis: no sound quote, no statement.
+
+def st_boneMarrowInfiltration_pancytopenia : Statement where
+  id := "st_boneMarrowInfiltration_pancytopenia"
+  text := "hemopoiesis lowers pancytopenia"
+  claim := .effect s_boneMarrowInfiltration .neg (.phenotype p_pancytopenia)
+  evidence := [
+    { pmid := 29396296, year := 2018, kind := .review, polarity := .supports, note := "The peripheral manifestations of GD include hepatosplenomegaly and pancytopenia, due to bone marrow infiltration and splenic sequestration." },
+    { pmid := 39358794, year := 2024, kind := .inVitro, polarity := .supports, note := "This accumulation could transform macrophages into Gaucher cells that infiltrate various organs including bone marrow, liver, spleen, and bones, consequently causing pancytopenia, hepatomegaly, splenomegaly, and bone abnormalities [2, 3]." },
+    { pmid := 39525705, year := 2024, kind := .observational, polarity := .supports, note := "Splenomegaly and hepatomegaly, in our case, could be attributed to the infiltration of Gaucher cells in the spleen and liver, while pancytopenia could be due to splenic sequestration or bone marrow infiltration by Gaucher cells, leading to bone marrow failure10." }
+  ]
+
+def st_splenicSequestration_pancytopenia : Statement where
+  id := "st_splenicSequestration_pancytopenia"
+  text := "splenic sequestration raises pancytopenia"
+  claim := .effect s_splenicSequestration .pos (.phenotype p_pancytopenia)
+  evidence := [
+    { pmid := 29396296, year := 2018, kind := .mechanistic, polarity := .supports, note := "The peripheral manifestations of GD include hepatosplenomegaly and pancytopenia, due to bone marrow infiltration and splenic sequestration." },
+    { pmid := 39525705, year := 2024, kind := .observational, polarity := .supports, note := "Splenomegaly and hepatomegaly, in our case, could be attributed to the infiltration of Gaucher cells in the spleen and liver, while pancytopenia could be due to splenic sequestration or bone marrow infiltration by Gaucher cells, leading to bone marrow failure10." },
+    { pmid := 42290801, year := 2026, kind := .observational, polarity := .supports, note := "Hypersplenism in portal hypertension is a well‐recognized phenomenon whereby an enlarged spleen sequesters and destroys circulating blood elements, resulting in pancytopenia." }
+  ]
 
 def st_splenicSequestration_decreasedTotalLeukocyteCount : Statement where
   id := "st_splenicSequestration_decreasedTotalLeukocyteCount"
@@ -86,7 +148,31 @@ def st_macrophageInflammatoryMediatorRelease_decreasedTotalLeukocyteCount : Stat
 
 -- st_neuronalDysfunctionAndLoss_generalizedMyoclonicSeizure: no sound quote, no statement.
 
--- st_boneRemodelingImbalance_increasedSusceptibilityToFractures: no sound quote, no statement.
+def st_boneRemodelingImbalance_increasedSusceptibilityToFractures : Statement where
+  id := "st_boneRemodelingImbalance_increasedSusceptibilityToFractures"
+  text := "bone remodeling imbalance raises increased susceptibility to fractures"
+  claim := .effect s_boneRemodelingImbalance .pos (.phenotype p_increasedSusceptibilityToFractures)
+  evidence := [
+    { pmid := 21935720, year := 2011, kind := .observational, polarity := .supports, note := "Skeletal manifestations of GD can include abnormal bone remodeling resulting in the characteristic Erlenmeyer flask deformities, painful bone crises, osteopenia, and an increased frequency of fractures." }
+  ]
+
+-- st_boneRemodelingImbalance_recurrentFractures: no sound quote, no statement.
+
+def st_boneRemodelingImbalance_osteolysis : Statement where
+  id := "st_boneRemodelingImbalance_osteolysis"
+  text := "bone remodeling imbalance raises osteolysis"
+  claim := .effect s_boneRemodelingImbalance .pos (.phenotype p_osteolysis)
+  evidence := [
+    { pmid := 42805952, year := 2026, kind := .review, polarity := .supports, note := "Chronic inflammation disrupts the balance between osteoclasts and osteoblasts, leading to increased bone resorption and pathological bone loss in diseases such as rheumatoid arthritis, periodontitis, osteoporosis, and osteomyelitis.1–3" }
+  ]
+
+def st_gaucherCellFormation_increasedCirculatingFerritinConcentration : Statement where
+  id := "st_gaucherCellFormation_increasedCirculatingFerritinConcentration"
+  text := "gaucher cell formation raises increased circulating ferritin concentration"
+  claim := .effect s_gaucherCellFormation .pos (.phenotype p_increasedCirculatingFerritinConcentration)
+  evidence := [
+    { pmid := 29305416, year := 2018, kind := .observational, polarity := .supports, note := "These data reveal the involvement of Gaucher cells in abnormal iron sequestration, which may explain the mechanism of hyperferritinemia in GD patients." }
+  ]
 
 -- st_boneRemodelingImbalance_abnormalBoneStructure: no sound quote, no statement.
 
@@ -105,6 +191,16 @@ def st_glucocerebrosidaseDeficiency_ichthyosis : Statement where
 -- st_impairedSphingolipidCatabolism_ichthyosis: no sound quote, no statement.
 
 -- st_lysolipidReactiveBCellStimulation_increasedCirculatingImmunoglobulinConcentration: no sound quote, no statement.
+
+def st_gaucherCellFormation_elevatedCirculatingCCL18Concentration : Statement where
+  id := "st_gaucherCellFormation_elevatedCirculatingCCL18Concentration"
+  text := "gaucher cell formation raises elevated circulating ccl18 concentration"
+  claim := .effect s_gaucherCellFormation .pos (.phenotype p_elevatedCirculatingCCL18Concentration)
+  evidence := [
+    { pmid := 28218669, year := 2017, kind := .review, polarity := .supports, note := "Gaucher cells produce CCL18 and it is found at high levels in plasma." },
+    { pmid := 28427477, year := 2017, kind := .review, polarity := .supports, note := "Plasma CCL18 level is elevated 10- to 50-fold above normal values in patients with active GD. Plasma CCL18 originates from Gaucher cells disseminated in various body locations and reflects the overall body burden of Gaucher cells [17]." },
+    { pmid := 30586924, year := 2018, kind := .review, polarity := .supports, note := "It was subsequently discovered that chemokine (C-C motif) ligand 18 (CCL18), also called pulmonary and activation- regulated chemokine (PARC) is also massively produced and secreted by Gaucher cells, resulting in twenty to forty-fold elevated plasma levels [84,85,86]." }
+  ]
 
 -- st_neuronalDysfunctionAndLoss_abnormalityOfMovement: no sound quote, no statement.
 
