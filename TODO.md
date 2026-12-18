@@ -50,6 +50,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15p-gaucher-next Gaucher disease: search the 20 placed symptom links still short** (small; from G3.15p
+  Gaucher). Read on seeds only, 14 of 15 seeded links found no sound quote (6 links had no seed at all). Gaucher's
+  papers list its CNS and visceral signs without a cause, so expect few joins. **Next step:** the ordinary search on
+  the placed links (Opus queries and extraction, `--max-papers 12`, `--keep-earlier`, Opus recheck of every quote, as
+  G3.15ad), best first on microcephaly, cerebral atrophy, supranuclear gaze palsy, hypertonia and hypersplenism; the
+  four HPO grouping terms (abnormality of the eye, skeletal system, movement; abnormal bone structure) are near
+  unreachable under D5 and can be skipped. `docs/g3-joins.md`, "G3.15p: Gaucher disease".
+  **Claimed** by Opus 5.5 (branch t3/gaucher-symptom-links-search), 2026-12-18.
+
 ## Ready
 
 - **G3.17e-a-next-audit Colorectal: audit the 4 recovered gene marks (ERBB2 class-level, BMP2 contested)** (tiny;
@@ -298,13 +307,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   to `lean_models.json`, `scripts/dev/lake.sh build BioLean.Lib.Diseases.<Module>.Chains`, `g3.py --disease <slug>`.
   A cheap model (Sonnet) can orchestrate; the reading stays with Opus. Expect 2 to 4 symptoms a disease (Fabry: 4 of
   20 placed, 68 model calls; alpha-mannosidosis: 2 of 16, 26 calls, PR 162; no search).
-- **G3.15p-gaucher-next Gaucher disease: search the 20 placed symptom links still short** (small; from G3.15p
-  Gaucher). Read on seeds only, 14 of 15 seeded links found no sound quote (6 links had no seed at all). Gaucher's
-  papers list its CNS and visceral signs without a cause, so expect few joins. **Next step:** the ordinary search on
-  the placed links (Opus queries and extraction, `--max-papers 12`, `--keep-earlier`, Opus recheck of every quote, as
-  G3.15ad), best first on microcephaly, cerebral atrophy, supranuclear gaze palsy, hypertonia and hypersplenism; the
-  four HPO grouping terms (abnormality of the eye, skeletal system, movement; abnormal bone structure) are near
-  unreachable under D5 and can be skipped. `docs/g3-joins.md`, "G3.15p: Gaucher disease".
 - **G3.15q-next Fabry disease: the 14 placed symptoms a search did not join** (small; from G3.15q). Lowest share 28.4
   percent (symptoms 19 of 67). The 24-paper search on all 25 short links found no quote at all on 12 links (renal
   tubule, hematuria, subcutaneous nodule, aortic valve, most mitral and septal links, arthralgia, mucosal
