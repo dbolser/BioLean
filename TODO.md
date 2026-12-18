@@ -50,6 +50,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15p-gaucher-next-c Gaucher disease: the last reachable blood/bone signs, then the CNS branch** (small; from
+  G3.15p-gaucher-next-b). Symptoms 26 of 147 (17.7 percent), still Gaucher's lowest. -b took 9 of the 10 -a predicted;
+  purpura (its quotes are general or TTP, not Gaucher) and recurrent fractures (papers say "pathological"/"fragility",
+  which map to increased susceptibility to fractures, D5) did not. Still unsearched and plausibly reachable: abnormal
+  bleeding (off thrombocytopenia), hypersplenism and abnormal bone structure (both already placed by import, no sound
+  quote yet), bone pain's neighbours, and the raised-immunoglobulin branch (B-cell stimulation step). The CNS and
+  dysmorphic signs look out of reach (searched or judged so in -a). Opus recheck required. `docs/g3-joins.md`,
+  "G3.15p-gaucher-next-b".
+  **Claimed:** Opus 5.5, branch t3/gaucher-next-unplaced-symptoms, 2026-12-18.
+
 ## Ready
 
 - **G3.21a-d-i-c Alzheimer's: re-anchor the mis-placed G3.17d major genes (APP, APOE, TREM2, CR1, CLU) to lift genes past symptoms** (small; from G3.21a-d-i-b). Genes 13 of 51 (25.5 percent) still set Alzheimer's lowest share, 3 genes behind symptoms (13 of 43, 30.2). The 13 remaining never-placed genes lack a CNS step mechanism, and `PILRA`, `MPO` and `EPHA1` sit 1 paper short. However, in G3.17d `gene_links.py` rule 3 preferred `.process` steps over `.phenotype` steps, landing canonical AD genes on secondary steps where they found 0 quotes or refuted: `APP` and `APOE` on step 16 (cholinergic transmission) instead of step 1 (Amyloid Plaque Formation), `TREM2` on step 8 (vascular Aβ, refutes) instead of step 5 (Neuroinflammation), `CR1` on step 14 (T-cell response) instead of step 18 (Complement-Mediated Microglial Synapse Elimination), and `CLU` on step 2 (tangles) instead of step 1. Override those 5 in `gene_link_decisions.tsv`, search with `--full-text pmc` (Opus), and genes should reach their realised D12 ceiling (~16–18 of 51, 31–35 percent), flipping Alzheimer's floor back to symptoms. `docs/g3-joins.md`, "G3.21a-d-i-b".
@@ -62,15 +72,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   has 1 paper (36590154): rerun at 48 papers with seeds; (c) istradefylline (no sound quote, G3.8) by the same Opus
   rerun. Shuffling gait off bradykinesia and gait imbalance off postural instability found no quote in 24 papers: drop
   unless a seed turns up. `docs/g3-joins.md`, "G3.13n-d".
-- **G3.15p-gaucher-next-c Gaucher disease: the last reachable blood/bone signs, then the CNS branch** (small; from
-  G3.15p-gaucher-next-b). Symptoms 26 of 147 (17.7 percent), still Gaucher's lowest. -b took 9 of the 10 -a predicted;
-  purpura (its quotes are general or TTP, not Gaucher) and recurrent fractures (papers say "pathological"/"fragility",
-  which map to increased susceptibility to fractures, D5) did not. Still unsearched and plausibly reachable: abnormal
-  bleeding (off thrombocytopenia), hypersplenism and abnormal bone structure (both already placed by import, no sound
-  quote yet), bone pain's neighbours, and the raised-immunoglobulin branch (B-cell stimulation step). The CNS and
-  dysmorphic signs look out of reach (searched or judged so in -a). Opus recheck required. `docs/g3-joins.md`,
-  "G3.15p-gaucher-next-b".
-
 - **C16-e Measure the 15 unmeasured Attack/Attack2 modules, then split the next peak** (code, small; from C16-d).
   Measured so far (peak resident, `/usr/bin/time -v`): `Attack2.Neurogenesis` 5.9 GiB (set by `one_out_S2`, 5.5
   alone), `Attack2.Amyloid` 5.4 GiB (theorem unknown; `am18_cascade` was 9.8 alone before C16-c split it),
