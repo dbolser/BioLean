@@ -8,8 +8,8 @@
    "link": "G-CTSH",
    "statement": "CTSH (Pro-cathepsin H) lowers Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
    "papers_read": null,
-   "quotes_proposed": 8,
-   "quotes_found_in_paper": 8,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
    "sound_supports": 1,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
@@ -36,15 +36,15 @@
    "link": "G-IL10",
    "statement": "IL10 (Interleukin-10) lowers Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
    "papers_read": null,
-   "quotes_proposed": 14,
-   "quotes_found_in_paper": 14,
-   "sound_supports": 1,
+   "quotes_proposed": 17,
+   "quotes_found_in_paper": 17,
+   "sound_supports": 2,
    "sound_refutes": 1,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.572219,
-   "cost_per_sound_quote_usd": 0.28611
+   "cost_per_sound_quote_usd": 0.19074
   },
   {
    "link": "G-PTPN2",
@@ -162,8 +162,8 @@
  "cost_searcher_usd": 0.0,
  "cost_checker_usd": 3.830971,
  "links_waiting": 0,
- "sound_quotes": 62,
+ "sound_quotes": 63,
  "cost_total_usd": 3.830971,
- "cost_per_sound_quote_usd": 0.06179,
- "checker_cost_per_sound_quote_usd": 0.06179
+ "cost_per_sound_quote_usd": 0.060809,
+ "checker_cost_per_sound_quote_usd": 0.060809
 }
