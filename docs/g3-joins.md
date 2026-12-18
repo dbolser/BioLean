@@ -353,6 +353,15 @@ whose cached answer came from the PubMed fallback; Europe PMC's answer replaces 
 the PubMed record stands. A PMC copy with no body (PMC may not redistribute it) is not cached. This replaces
 deleting `source: pubmed` records by hand (G3.17d-a). The new papers need new model calls, so such a rerun is not free.
 
+**Full text from PMC by choice (G3.24-b).** On 2026-12-18 Europe PMC's `fullTextXML` connected but never answered
+(search 0.4 s, PMC efetch 0.4 s). Europe PMC's full text is now asked once with a 15 s timeout (it was 3 tries of 60 s,
+about 3 minutes a run, and more with parallel workers), then PMC answers as above. To skip Europe PMC's full text from
+the start, add `--full-text pmc` to `run` or `check`, or set `BIOLEAN_FULL_TEXT=pmc` (which also reaches
+`dismech_quotes.py` and `symptom_placement.py`). Searches still go to Europe PMC. Texts are cached under the Europe
+PMC URL with `"source": "pmc"`, the shape the fallback writes, so quotes and caches carry over both ways and a text
+already cached from Europe PMC is read from the cache. Example:
+`uv run python scripts/evidence/link_evidence.py run --full-text pmc --links ... --out ...`.
+
 ## G3.14 Parkinson's pathway in SIGNOR
 
 The [SIGNOR-PD pathway API](https://signor.uniroma2.it/getPathwayData.php?pathway=SIGNOR-PD&relations=only)

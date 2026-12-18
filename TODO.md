@@ -77,6 +77,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   one distinct paper short at 24 papers — a 48-paper rerun may close them; use `--full-text pmc` (PR 302) while
   Europe PMC's full text hangs.
 
+- **G3.24-c Make PMC efetch the default full-text source?** (tiny; from G3.24-b, PR 302). Europe PMC's full text failed
+  twice on 2026-12-18 (hang, then 503) while PMC efetch answered in 0.4 s. If it fails again, flip the default
+  `text_from` to `pmc` (one line in `EuropePMC.__init__`; cache shape is the same). If PR 301 merged after 302, also
+  drop its T1D next step (c), which PR 302 did.
 - **C19-a Retire "In progress" edits as a conflict source too** (tiny; from C19, PR 276). Claims and releases still edit
   the same few lines of `TODO.md`; if they keep colliding, move them to `claims.d/<task>.md` the same way. Watch first.
 - **C19-b Point old "see CHANGELOG <date>" references at fragments** (tiny, optional; from C19). Docs and Lean comments
