@@ -50,8 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-## Ready
-
 - **G3.13n-b Parkinson's: diplopia through convergence insufficiency** (small; from G3.13n-a). Symptoms 35 of 58
   (60.3 percent) still set Parkinson's lowest share; treatments (18 of 27, 66.7) are next. Diplopia's one quote blamed
   midbrain vergence control, so place *convergence insufficiency* as a phenotype intermediate (basal ganglia circuit ->
@@ -59,6 +57,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.13n). Myoclonus's aggregation route rests on two weak papers, both on dementia with Lewy bodies (a hedged review
   citing Caviness 2010; an introduction citing CJD-suspected autopsy series): search for a Parkinson's, PDD or PARK1
   quote, with Caviness's own PD/DLB myoclonus papers as seeds. `docs/g3-joins.md`, "G3.13n-a".
+  Claimed: Opus 5.5, branch t3/parkinsons-diplopia-myoclonus, 2026-12-18.
+
+## Ready
 
 - **G3.15p-gaucher-next-a Gaucher disease: place the unplaced symptoms, or stop** (small, decide first; from
   G3.15p-gaucher-next). Symptoms 12 of 147 (8.2 percent); 37 are in the model, 110 are placed nowhere. The search on
