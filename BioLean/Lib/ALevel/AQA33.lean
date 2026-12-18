@@ -1,4 +1,5 @@
 import BioLean.Evidence
+import BioLean.Derivation
 import BioLean.Lib.ALevel.Entities
 
 /-! Claims written to state the rows of `aqa-3.3` of the A-level specification whole (task G1.4).
@@ -588,18 +589,6 @@ def aqa_3_3_4_1_3_j : Statement where
   id := "aqa-3.3.4.1-3.j"
   text := "Their haemoglobin usually has a lower affinity than that of less active animals, so it gives up oxygen more readily to respiring tissues"
   claim := .quant .most (.less (e_CHEBI_35143.inCtx { taxon := e_BLN_active_animal }) (e_CHEBI_35143.inCtx { taxon := e_BLN_inactive_animal }) e_BLN_o2_affinity)
-  evidence := []
-/-- More surface area raises the ratio -/
-def aqa_3_3_1_1_a : Statement where
-  id := "aqa-3.3.1-1.a"
-  text := "More surface area raises the ratio"
-  claim := .effect e_PATO_0001323 .pos (.phenotype e_BLN_sa_v_ratio)
-  evidence := []
-/-- More volume lowers the ratio -/
-def aqa_3_3_1_1_b : Statement where
-  id := "aqa-3.3.1-1.b"
-  text := "More volume lowers the ratio"
-  claim := .effect e_PATO_0000918 .neg (.phenotype e_BLN_sa_v_ratio)
   evidence := []
 /-- A larger object has more surface area -/
 def aqa_3_3_1_1_c : Statement where
@@ -3697,5 +3686,17 @@ def aqa_3_3_1_3_p : Statement where
   text := "A higher metabolic rate needs a faster supply of oxygen and respiratory substrate per mass"
   claim := .effect e_BLN_specific_metabolic_rate .pos (.phenotype e_BLN_o2_supply_per_mass)
   evidence := []
+/-- More surface area raises the ratio -/
+def aqa_3_3_1_1_a : Derived where
+  id := "aqa-3.3.1-1.a"
+  text := "More surface area raises the ratio"
+  claim := .effect e_PATO_0001323 .pos (.phenotype e_BLN_sa_v_ratio)
+  proof := .equationEffect (.lit aqa_3_3_1_1_r)
+/-- More volume lowers the ratio -/
+def aqa_3_3_1_1_b : Derived where
+  id := "aqa-3.3.1-1.b"
+  text := "More volume lowers the ratio"
+  claim := .effect e_PATO_0000918 .neg (.phenotype e_BLN_sa_v_ratio)
+  proof := .equationEffect (.lit aqa_3_3_1_1_r)
 
 end BioLean.ALevel.AQA33
