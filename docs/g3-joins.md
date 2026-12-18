@@ -10907,3 +10907,56 @@ No other folder's summary disagrees with its links. Not covered: the immune-cell
 `--recheck`, G2.20a), old experiment folders (`parkinsons/dismech`, `parkinsons/g3.6`) whose links are gone, and the 3
 hand-built folders with no summary (`alzheimers/joins-tiebreak`, `joins-opus-combined`, `symptoms-opus-combined`),
 whose rows match other folders' rows by link, paper and quote and so were read through them.
+
+## G3.21a-d-i-h: Alzheimer's, MPO joins step 6 on seeded mechanism papers (genes 18 -> 19 of 51, floor to symptoms)
+
+**Alzheimer's genes 18 -> 19 of 51 (35.3 -> 37.3 percent); genes were the floor, so the disease's lowest share rises
+35.3 -> 37.2 percent, now set by symptoms (16 of 43, 37.2)** (`g3.py --disease alzheimers`: symptoms 37.2, genes 37.3,
+steps 61.3, treatments 100.0). MPO (myeloperoxidase) was one sound paper short on step 6 (Oxidative Stress) after
+`G3.21a-d-i-b` (1 sound, 42677254). It joins on three more sound mechanistic/review papers found by seeding, not by
+relevance search.
+
+**Step out (rule 4) — seed source.** The task advised testing ClinGen/GWAS/PubTator3 seeds or seeding known papers
+(`G3.26`, `G3.27`; `G3.12r-c` found seeding beats relevance search) before grinding. PubTator3's relation bulk file is
+not on this machine and its live relations API returned `[]` for MPO + Alzheimer's (MESH D000544), so neither import
+was usable here. Instead a direct Europe PMC title search (`TITLE:(myeloperoxidase) AND (brain OR neuron* OR astrocyte*
+OR microglia* OR Alzheimer*)`, cited-count order, no model) surfaced the brain-MPO mechanism literature; the six most
+on-target PMIDs were spliced into the link's `seed_pmids` and read seeds-only (`--max-papers 0 --keep-earlier`), Opus
+searcher/extractor/checker, full text from NCBI PMC. Cost ~$0.43.
+
+| gene | step / sign | papers read | sound for (distinct papers) | sound against | result |
+|---|---|---:|---:|---:|---|
+| **MPO** | #6 Oxidative Stress, *raises* | 6 seeds | 4 (`42677254`, `19059911`, `16014720`, `32508671`) | 0 | **joins (established)** |
+
+- **The four supports.** `42677254` (kept, 2026: "Excessive MPO activity has been shown to enhance ROS generation and
+  promote neuronal injury"); `19059911` (Maki 2009: "aberrant huMPO expression in astrocytes leads to a specific pattern
+  of phospholipid peroxidation and neuronal dysfunction contributing to AD"); `16014720` (MPO ablation in the MPTP
+  Parkinson's model: MPO-specific biomarkers 3-chlorotyrosine and HOCl-modified proteins increase in the brains of
+  MPTP-injected mice — a brain neurological model, which the link's `meaning` admits); `32508671` (2020 review quoting
+  Yu et al. 2016: the MPO inhibitor KYC "attenuated oxidative and nitrative damage in the cortex of ischemic core").
+- **Three seeds gave no sound quote.** `15255951` (neuronal MPO increased in AD) is expression-only; `21880720` (MPO
+  inactivators) and `35331340` (neutrophil-vascular MPO accumulation) name MPO and oxidative stress but hedge or state
+  accumulation rather than a causal step.
+- **Seeding worked where relevance search had stalled.** `G3.21a-d-i-b` read 24 relevance-ranked papers for MPO and
+  found only one sound quote; one targeted title search plus a seeds-only run found three more for ~$0.43. Same lesson
+  as `G3.12r-c`: when the mechanism is named in the title literature, seed the papers, do not re-rank by relevance.
+- **Cautions.** No person has checked the marks. One support (`16014720`) is a Parkinson's/MPTP brain model, not an
+  Alzheimer's model; one (`32508671`) is a review quoting a stroke-model primary. `paper_versions.py`: no preprint and
+  no title twin among the new PMIDs.
+- **What moves the headline next.** Symptoms are the floor again at 16 of 43 (37.2); the 22 mapped-but-uncovered HPO
+  terms read as correlates of regional pathology (`G3.21a-d-i-h`, Ready), so they are low yield. The remaining
+  one-short genes are PILRA (step 1) and EPHA1 (step 8, contested); the same seed-the-mechanism route could try them,
+  but neither moves the headline now that symptoms set the floor.
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-MPO --out $D --full-text pmc --keep-earlier --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    # append G-MPO rows of $D/marks.tsv to $D/../joins-opus-combined/marks.tsv, then:
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --recheck $D/../joins-opus-combined/marks.tsv --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean

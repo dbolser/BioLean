@@ -51,6 +51,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **G3.21a-d-i-i Alzheimer's: seed the last one-short genes (PILRA step 1, EPHA1 step 8)** (small; from G3.21a-d-i-h).
+  G3.21a-d-i-h joined MPO by a Europe PMC title search for the mechanism plus a seeds-only Opus run (~$0.43), after
+  relevance search had stalled it at 1 sound paper. PILRA (1 sound, 41337541; needs a second microglial-Abeta-clearance
+  paper) and EPHA1 (1 sound 41998081, 1 sound against 42233030 -- contested; needs a second BBB/endothelial paper) are
+  the two genes still one short. Neither moves the headline now that symptoms are the floor (37.2), so low priority, but
+  the seed-the-mechanism route is cheap. `docs/g3-joins.md`, "G3.21a-d-i-h".
 
 - **G3.15ah-e Rett syndrome: bradykinesia off the dopaminergic deficit** (tiny; from G3.15ah-d). The link
   `dopaminergicDeficit__bradykinesia` exists but has 0 sound quotes. 38250256 lists bradykinesia among "signs of" the dopamine

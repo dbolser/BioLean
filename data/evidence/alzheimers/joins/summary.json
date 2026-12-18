@@ -502,16 +502,20 @@
   {
    "link": "G-MPO",
    "statement": "MPO (Myeloperoxidase) raises Oxidative stress and reactive oxidant damage in the brain (the step Oxidative Stress)",
-   "papers_read": 24,
-   "quotes_proposed": 3,
-   "quotes_found_in_paper": 3,
-   "sound_supports": 1,
+   "papers_read": 6,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 5,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.622298,
-   "cost_checker_usd": 0.092502,
-   "cost_per_sound_quote_usd": 0.7148
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.131714,
+   "cost_checker_usd": 0.297566,
+   "cost_per_sound_quote_usd": 0.085856,
+   "seed_pmids": 6,
+   "seed_papers_read": 6,
+   "seed_papers_with_sound_support": 3,
+   "settled_by_seeds": true
   },
   {
    "link": "G-RIN3",
@@ -764,12 +768,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.904118,
- "cost_checker_usd": 0.455883,
+ "cost_searcher_usd": 0.131714,
+ "cost_checker_usd": 0.297566,
  "links_not_run": 44,
  "links_waiting": 0,
- "sound_quotes": 189,
- "cost_total_usd": 1.360001,
+ "sound_quotes": 193,
+ "cost_total_usd": 0.42928,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
