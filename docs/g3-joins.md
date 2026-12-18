@@ -9843,7 +9843,7 @@ agent's D5 read, `review`, `skeleton_chains.py`. Cost $0.29 extraction and Haiku
 | 40590912 | case (sickle cell beta-thalassemia) | general | sound | sound | yes |
 | 40951170 | review (imaging bone infarct and osteomyelitis) | sickle cell | sound | sound | yes |
 | 34805213 | review (sickle cell disease in India) | sickle cell | no | sound | yes |
-| 37223189 | case (neurofibromatosis with fractures) | general | no | sound | yes |
+| 37223189 | case (neurofibromatosis with hemoglobin SC disease) | sickle cell | no | sound | yes |
 | 34527914 | review (Gaucher bone involvement) | Gaucher | no quote extracted | | no |
 
 - **Kept:** "bone pain caused by infarction" among Gaucher's typical manifestations (38929247); "bone pain, which can be
@@ -9851,9 +9851,9 @@ agent's D5 read, `review`, `skeleton_chains.py`. Cost $0.29 extraction and Haiku
   bone infarction" (40951170); "Avascular necrosis of the bone marrow results in ... bone pain crisis" (34805213); "Bone
   pain is usually attributed to vaso-occlusive crises and avascular necrosis" (37223189).
 - **Not extracted:** 34527914, "Bone crisis, characterized as severe bone pains, is the consequence of limited bone
-  infarctions", the best Gaucher sentence the search found; the extractor returned no quote from that paper.
+  infarctions", the best Gaucher sentence the search found; the paragraph picker did not send it to the extractor ("bone" is in both ends, so many paragraphs tie; TODO Bugs).
 - **Cautions.** No person has checked the marks. Only one kept quote is about Gaucher disease (38929247, a list item);
-  three are about sickle cell disease or a general differential, allowed by "in this disease or in general". Two read
+  four are about sickle cell disease or a general differential, allowed by "in this disease or in general". Two read
   avascular necrosis as bone infarction (HPO's exact synonym), while the same Opus checker turned down 42159762 for
   naming osteonecrosis, not infarction: the synonym is not read the same way every time. If the three infarct-naming
   quotes stand, the link holds without the two.
