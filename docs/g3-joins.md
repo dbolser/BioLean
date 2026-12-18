@@ -8129,3 +8129,73 @@ guanylate cyclase, lowers), PDE5A (raises).
   collagen/ECM genes (COL6A3, FBN2, ITGB5, ADAM19, HTRA1, SERPINA1, PRKCE, DOCK5, PECAM1, ANGPTL4) reach a step only
   through a top-level Reactome pathway more than 1 percent of proteins share — the placements the breadth cut exists
   to stop. No Reactome gene route was built, per G3.17k.
+
+## G3.17g-a: multiple sclerosis, the 9 curated-GO-placed gene join links searched
+
+**MS registered as a large disease; genes 1 of 15 (6.7 percent), lowest share 0.0 percent** (symptoms, treatments
+and steps not searched yet, so each is 0). Same G3.17d route: open Europe PMC/PubMed search (not Reactome-seeded),
+Haiku searcher and checker at 12 papers a link, then an Opus recheck. The 9 links are on step 1 (Demyelination, 8)
+and step 3 (EBNA1-GlialCAM molecular mimicry, CD40). Links in `data/evidence/multiple_sclerosis_join_links.json`;
+model `BioLean.Lib.Diseases.MultipleSclerosis.Joins` (imports JoinEntities and JoinStatements), registered in
+`lean_models.json` and `lakefile.toml`.
+
+**Europe PMC was down the whole run.** It answered 503 from this machine (a concurrent immunology search shared the
+IP), so the search fell back to NCBI E-utilities and read abstracts, not full-text paragraphs. The yield is a floor;
+a cached full-text rerun when Europe PMC is healthy is the follow-up (as G3.17d-a was for Alzheimer's).
+
+**Opus rechecked every found quote, not only the Haiku-sound ones (G3.15o route).** The Haiku checker marked all 31
+found quotes `partly` or `irrelevant` and 0 sound: it demanded the literal step word "demyelination" and treated
+"EAE" (the autoimmune demyelinating model) and "pathogenic/autoreactive T cell activation" (the step's own meaning)
+as a neighbouring target. With 0 Haiku-sound quotes the usual Opus recheck would have had nothing to read, so Opus
+rechecked all 31 (as Gaucher/Friedreich did in G3.15o). Opus called 8 sound.
+
+| | genes |
+|---|---|
+| **Joined, 2+ supporting papers (1):** | IL7R (2 supporting: 23530149 IL7R-/- mice show reduced myelin damage; 26319414 IL-7Rα blockade inhibits autoantigen-specific CD4 T-cell activation and ameliorates EAE) |
+| **One supporting paper:** | CBLB (36185364, macrophage Cbl-b restrains pathogenic Th17/EAE), GATA3 (37449212, Gata3 deletion limits Th17 pathogenicity in EAE), TNFSF14 (23720813, LIGHT-deficient MOG-specific T cells make less IFN-γ/IL-17) |
+| **Refuted (sound quotes against, 0 for):** | IL12A (12471147 IL-12p35-/- develop normal EAE; 29051763 IL-12p35 protects by inhibiting Th17/Th1) |
+| **No sound quote:** | CD5, CD86, IL2RA (searched, abstracts only); CD40 (searcher found no candidate quote) |
+
+**Contested link counts.** IL7R has 2 supporting and 1 refuting sound quote (26223651, a null result in an IL-23R-/-
+background), so its verdict reads *contested*, but `g3.py`'s bar is ≥2 sound supporting papers regardless of refutes,
+so IL7R is covered. **Signs the task flagged as contested:** GATA3 (raises) is confirmed by its one quote (Gata3
+*promotes* Th17 pathogenicity; its deletion limits EAE). CD5 (raises) found no sound quote either way, so its sign
+stays the reasoned GO decision. No person has checked the marks.
+
+**Next steps.** Full-text rerun when Europe PMC is up (G3.17g-a-next, as G3.17d-a). CBLB, GATA3 and TNFSF14 are each
+one supporting paper short of the bar; a rerun at `--max-papers 24/48` (as G3.17i did) may find the second.
+
+    D=data/evidence/multiple_sclerosis/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/multiple_sclerosis_join_links.json \
+        --out $D --rejected $D/rejected.tsv --searcher-model haiku --checker-model haiku --max-papers 12 --link-workers 2 \
+        --lean BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/multiple_sclerosis_join_links.json \
+        --quotes $D/marks.tsv --out ${D}-opus --checker-model opus     # Opus reads every found quote (G3.15o)
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/multiple_sclerosis_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/multiple_sclerosis_join_links.json \
+        BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean BioLean/Lib/Diseases/MultipleSclerosis/Joins.lean
+
+## G3.17h-a: type 1 diabetes, the 5 curated-GO-placed gene join links searched
+
+**T1D registered as a large disease; genes 0 of 31 (0.0 percent), lowest share 0.0 percent.** Same route as G3.17g-a
+(Europe PMC down, PubMed fallback, abstracts, Opus rechecks every found quote). The 5 links are on step 5
+(interferon-driven beta cell response: IFIH1, PTPN2, TYK2) and step 6 (autoimmune destruction of beta cells: CTSH,
+IL10). Links in `data/evidence/type_1_diabetes_join_links.json`; model `BioLean.Lib.Diseases.Type1Diabetes.Joins`.
+
+**Opus is stricter on the step boundary than Haiku here.** Haiku called 4 sound (CTSH 2, IFIH1 1, PTPN2 1); Opus,
+reading the same quotes, called only 1 sound. It rejected the others because the quote named a neighbouring node,
+not the step: CTSH's quotes report *cytokine-induced beta-cell apoptosis* (often in a cell line), not autoimmune
+destruction; PTPN2's report *type II* IFN (IFN-γ) signalling or IFN signalling in non-beta cells, not the type I
+interferon response in beta cells; IFIH1's rejected quotes report IFN-β promoter activity in reporter assays or
+genetic association.
+
+| | genes |
+|---|---|
+| **One supporting paper:** | IFIH1 (30567413, high Mda5 expression induces a chronic type-1 interferon signature that accelerates autoimmunity) |
+| **No sound quote:** | CTSH, IL10, PTPN2 (searched, abstracts only); TYK2 (search found only 1 paper under the flapping network — starved, not searched) |
+
+**Next steps.** Full-text rerun when Europe PMC is up; a TYK2 re-search (`--ids G-TYK2 --max-papers 24`) once the
+network is healthy, since its search returned only 1 paper; IFIH1 is one supporting paper short of the bar. Commands
+as G3.17g-a with the type_1_diabetes paths.
