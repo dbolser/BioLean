@@ -282,6 +282,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   PPARG are skeleton genes; KCNJ11 lost its only seed quote to the recheck (no direction stated).
   **Next step:** `link_evidence.py run ... --max-papers 24 --ids G-AKT2,G-INHBB,G-IRS1,G-IRS2,G-KCNJ11,G-PIM3,G-PPARG,G-WIPI1`
   (commands in `docs/g3-joins.md`, "G3.17a").
+- **G3.17-gaf Seed GO-placed genes' searches with the GO annotation's own PMIDs** (code, small; coordinator step-out
+  2026-12-18). G3.17j, G3.17g, G3.17h and G3.17c each search PubMed for genes that GO already places on a step. The human
+  GAF line that placed each gene usually carries a PMID (column 6) that is the experimental paper behind it. Feed those
+  PMIDs to `link_evidence.py` as first candidates before the free search; it may remove most of the bulk search.
+  **Next step:** for G3.17j's 14 genes, list the GAF PMIDs behind each placing term, run them through the existing
+  Haiku route + Opus recheck, report how many genes reach the 2-paper bar from GAF papers alone.
 - **G3.17j Type 2 diabetes: the 14 GO-placed genes with no sound quote** (bulk; from G3.17a, PR 125). ACSL1, FBXW7,
   FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1. Several sit on a weak step (LPL,
   PNPLA3, PTPN22, IL12B need adipose inflammation; FBXW7, WIPI1 on mitochondrial dysfunction); HNF4A, MTNR1B, WFS1
