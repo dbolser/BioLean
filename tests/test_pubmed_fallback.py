@@ -58,6 +58,13 @@ def test_pubmed_query_translates_europe_pmc_fields() -> None:
     assert le.pubmed_query("x AND OPEN_ACCESS:y") == 'x AND "pubmed pmc open access"[filter]'
     assert le.pubmed_query("TITLE:(a OR b) AND KW:c") == "(a OR b) AND c"
     assert le.pubmed_query('"TNF: a review" AND α-synuclein') == '"TNF: a review" AND α-synuclein'
+    # A bracketed group with one level of nesting keeps its parentheses and loses the field prefix (searches
+    # all fields); without this the prefix leaked and the PubMed query matched nothing (G3.17g-a-next: TYK2).
+    assert le.pubmed_query("TITLE_ABS:(a AND (b OR c))") == "(a AND (b OR c))"
+    # A searcher's PubMed-style TITLE/ABSTRACT: is read as Europe PMC's TITLE_ABS: before translation.
+    assert le.pubmed_query('TITLE/ABSTRACT:(TYK2 AND (interferon OR IFN) AND ("type 1 diabetes" OR islet))') == \
+        '(TYK2 AND (interferon OR IFN) AND ("type 1 diabetes" OR islet))'
+    assert le.pubmed_query("TITLE/ABS:kinase") == "kinase[tiab]"
 
 
 def test_records_have_europe_pmc_shape() -> None:

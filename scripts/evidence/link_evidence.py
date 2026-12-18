@@ -261,14 +261,20 @@ def is_down(e: Exception) -> bool:
     return isinstance(e, NET_ERRORS)
 
 
-_EPMC_FIELD = re.compile(r'\b([A-Z_]+):("[^"]*"|\([^()]*\)|[^\s()]+)')
+# The value may hold one level of nested parentheses, e.g. TITLE_ABS:(a AND (b OR c)); without that the field
+# prefix leaks into the PubMed query and matches nothing (G3.17g-a-next: TYK2 was starved this way).
+_EPMC_FIELD = re.compile(r'\b([A-Z_]+):("[^"]*"|\([^()]*(?:\([^()]*\)[^()]*)*\)|[^\s()]+)')
 _PUBMED_TAG = {"TITLE": "ti", "ABSTRACT": "tiab", "TITLE_ABS": "tiab", "AUTH": "au", "MESH": "mh", "EXT_ID": "uid"}
+# A searcher sometimes writes PubMed's own TITLE/ABSTRACT: where Europe PMC's field is TITLE_ABS:; treat them alike.
+_TITLE_ABS = re.compile(r"\bTITLE\s*/\s*ABS(?:TRACT)?:", re.IGNORECASE)
 
 
 def pubmed_query(query: str) -> str:
     """A Europe PMC query in PubMed's syntax. TITLE:x becomes x[ti], ABSTRACT:x x[tiab] (PubMed has no
     abstract-only field), EXT_ID:n n[uid], PUB_TYPE:review review[pt], OPEN_ACCESS:y PMC's open-access filter.
     A field PubMed lacks, or one on a bracketed group, loses its prefix and searches all fields."""
+    query = _TITLE_ABS.sub("TITLE_ABS:", query)
+
     def one(m: re.Match[str]) -> str:
         name, value = m.group(1), m.group(2)
         if name == "PUB_TYPE":
