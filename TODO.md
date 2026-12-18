@@ -50,24 +50,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.25 (Opus 5.5, branch t3/g3-25-open-targets-literature-seeds, 2026-12-18): Open Targets europepmc papers as gene-link seeds, sampled on T2D INHBB/PIM3/WIPI1.
-
 ## Ready
-
-- **G3.25 Step out: seed gene links from Open Targets' literature evidence** (decide + code, small; coordinator,
-  2026-12-18). Genes set the lowest share in T2D, asthma, CAD, colorectal, Alzheimer's, MS and T1D, and each gene is
-  chased by hand-written PubMed searches that often run dry at 18 to 26 papers. Open Targets' "europepmc" datasource
-  already lists, per gene and disease, the papers whose sentences co-mention them (with the sentences). Try it on one
-  disease's short genes: do its papers give sound quotes the PubMed searches missed? If yes, make it the default seed
-  source for gene links. Record the sample result here.
-- **G3.13n-a Parkinson's: frequent falls one paper short; myoclonus's intrinsic route** (small; from G3.13n). Symptoms
-  34 of 58 set Parkinson's lowest share. Frequent falls hangs off postural instability (1 paper, 42723749, at 44 read);
-  the literature says "falls" far more than "recurrent falls", so try a second symptom-to-symptom link off freezing of
-  gait (joined) before reading deeper. Search *alpha-synuclein aggregation raises myoclonus* (step 4, cortical
-  myoclonus in PARK1 and Lewy body disease), which would join myoclonus without the levodopa question. Diplopia's one
-  quote (42383162) blamed midbrain dopamine loss and was rejected: a convergence-insufficiency intermediate would fit the
-  papers better. Loss of ambulation: 0 quotes in 29, drop it.
-  The other 8 unlinked symptoms have no step (G3.13i, n). `docs/g3-joins.md`, "G3.13n".
 
 - **G3.15p-gaucher-next-a Gaucher disease: place the unplaced symptoms, or stop** (small, decide first; from
   G3.15p-gaucher-next). Symptoms 12 of 147 (8.2 percent); 37 are in the model, 110 are placed nowhere. The search on
