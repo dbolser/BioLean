@@ -50,6 +50,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15p-gaucher-next-a Gaucher disease: place the unplaced symptoms, or stop** (small, decide first; from
+  G3.15p-gaucher-next). Symptoms 12 of 147 (8.2 percent); 37 are in the model, 110 are placed nowhere. The search on
+  the 16 short placed links joined none: Gaucher papers list CNS and visceral signs as features of a type, not as
+  caused by a step (9 links had no quote in 12 to 14 papers). **Next step:** sample 10 of the 110 unplaced symptoms
+  and ask whether any paper gives a mechanism for them (proximity search, as G3.8p); if fewer than 2 of 10 look
+  reachable, record Gaucher's realised ceiling near 13 to 15 of 147 and move on. `docs/g3-joins.md`,
+  "G3.15p-gaucher-next".
+  Claimed by Opus 5.5 (T3 thread 3b80c77d, branch t3/gaucher-unplaced-symptoms), 2026-12-18.
+
 ## Ready
 
 - **G3.13n-d Parkinson's: more symptom-to-symptom routes, then the last anticholinergics** (small; from G3.13n-c).
@@ -60,13 +69,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   instability. Then trihexyphenidyl and benztropine (0 papers in G3.8, Haiku) with the same Opus rerun that lifted
   biperiden. `docs/g3-joins.md`, "G3.13n-c".
 
-- **G3.15p-gaucher-next-a Gaucher disease: place the unplaced symptoms, or stop** (small, decide first; from
-  G3.15p-gaucher-next). Symptoms 12 of 147 (8.2 percent); 37 are in the model, 110 are placed nowhere. The search on
-  the 16 short placed links joined none: Gaucher papers list CNS and visceral signs as features of a type, not as
-  caused by a step (9 links had no quote in 12 to 14 papers). **Next step:** sample 10 of the 110 unplaced symptoms
-  and ask whether any paper gives a mechanism for them (proximity search, as G3.8p); if fewer than 2 of 10 look
-  reachable, record Gaucher's realised ceiling near 13 to 15 of 147 and move on. `docs/g3-joins.md`,
-  "G3.15p-gaucher-next".
 - **C16-e Measure the 15 unmeasured Attack/Attack2 modules, then split the next peak** (code, small; from C16-d).
   Measured so far (peak resident, `/usr/bin/time -v`): `Attack2.Neurogenesis` 5.9 GiB (set by `one_out_S2`, 5.5
   alone), `Attack2.Amyloid` 5.4 GiB (theorem unknown; `am18_cascade` was 9.8 alone before C16-c split it),
