@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15k Alpha-mannosidosis: the 74 unjoined symptoms** (Opus 5.5, branch t3/g3-15k-alpha-mannosidosis-symptoms, 2026-12-18).
+
 ## Ready
 
 - **G3.15ag Rett syndrome: microcephaly and the soma-size step, the last reachable pair** (small; from G3.15ae).
