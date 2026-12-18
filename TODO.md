@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G2.9h-b** last 4 inborn errors with a step but no disease (Opus 5.5, branch t3/g2-9h-b-inborn-error-symptoms, 2026-12-18).
+
 ## Ready
 
 - **G3.13n-c Parkinson's: treatments are next, symptoms close behind** (small; from G3.13n-b). Symptoms 36 of 58
