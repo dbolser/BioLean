@@ -7822,3 +7822,42 @@ Rerun (cached):
       uv run python scripts/diseases/skeleton_chains.py data/evidence/alzheimers_links.json \
           BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean \
           data/evidence/alzheimers_symptom_links.json BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
+
+## G3.15y: achondroplasia, symptom-to-symptom links (and G3.15ad-c, phenylketonuria's step-symptom row)
+
+**Achondroplasia's lowest share 30.2 to 31.7 percent (symptoms 19 to 20 of 63).** Floppy infant joins. Gene 1 of 1,
+treatment 1 of 1 and steps 10 of 11 as before.
+
+- **Step out (TODO rule 4): can an import supply these? No.** HPO's `phenotype.hpoa` and Orphanet give the
+  disease-symptom pairs and a few cited papers (already seeded, G3.15k), but no mechanism; Monarch serves the same HPO
+  annotations; DisMech is the skeleton itself and has no edge into these 9 symptoms beyond the ones already searched;
+  MONDO holds no phenotype links. So the links stay hand-written.
+- **May a link start at a symptom the model holds? Yes, by precedent.** Rheumatoid arthritis's Felty infections
+  (G3.10e) are symptom-to-symptom links, and `skeleton_chains.py` chains a link whose agent is a `p_` entity by
+  `viaPhenotype` onto the derivation that reaches that symptom. No new rule; no decision for Dan.
+- **Two hand links in `achondroplasia_links.json`**, Opus searcher and checker, `run --keep-earlier`, 24 papers beyond
+  the seeds:
+
+| link | papers | sound | kept quote (D5: names both ends) |
+|---|---|---|---|
+| small foramen magnum to floppy infant | 7 (seeds settled it) | 2 | "Possible signs of FMS include severe hypotonia, motor delays ..." (39590755, a paragraph about babies); "In infancy, the major concern is foramen magnum stenosis with cervicomedullary compression. This may present with central apnea, generalized hypotonia ..." (42651392) |
+| dislocated radial head to limited elbow extension | 30 | 0 | one quote (41716701, congenital radial head dislocation: children "experience ... limited flexion and extension"), turned down by the checker as a presentation, not a cause; the lead agrees |
+
+- **D5 read (lead, Opus 5.5):** both floppy-infant quotes name the stenosis and hypotonia in infancy and say the first
+  shows itself as the second; kept. Both name achondroplasia by text (`other_disease_quotes.tsv`, 2 rows added; the
+  other diseases' rows `--write` would add are left for their own tasks, as G3.15n did).
+- **Still short (9):** parietal bossing, lumbar hyperlordosis, cervical spinal canal stenosis, limited elbow extension,
+  thoracic hypoplasia, short middle and proximal phalanges (G3.15n: 24 to 30 papers each, no sound quote), knee and hip
+  hypermobility (no step explains joint laxity). Step 6 already lies on a chain to a symptom (G3.15x), so the board's
+  "step 6 needs a link" was stale.
+- **Phenylketonuria (G3.15ad-c).** `data/diseases/mappings/phenylketonuria.tsv` sends the checklist symptom
+  HP:0004923 (hyperphenylalaninemia) to DisMech step 5, which has a local id, so `step_symptom_reached` joins it once a
+  sound link reaches the step. PKU has no statements yet, so its lowest share stays 0 percent.
+
+      uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_links.json \
+          --ids foramenMagnumStenosis__floppyInfant,radialHeadDislocation__limitedElbowExtension \
+          --out data/evidence/achondroplasia/links --searcher-model opus --checker-model opus --keep-earlier \
+          --rejected data/evidence/achondroplasia/rejected.tsv --recheck data/evidence/achondroplasia/opus \
+          --link-workers 2 --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean
+      uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json \
+          BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean

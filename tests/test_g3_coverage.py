@@ -514,3 +514,13 @@ def test_phenylketonuria_hyperphenylalaninemia_maps_to_its_step() -> None:
     ents = _resolve_item_entities("symptoms", "HP:0004923", ["HP:0004923"], mappings, model)
     assert "s_hyperphenylalaninemia" in ents
     assert "s_hyperphenylalaninemia" in model.skeleton_steps.values()
+
+
+def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
+    # G3.15y: a symptom-to-symptom link (small foramen magnum raises floppy infant, as RA's G3.10e) chains through the
+    # held symptom by viaPhenotype, so floppy infant joins from the skeleton (19 of 63 before).
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    small = {d.slug: d for d in report.small_diseases}
+    sym = small["achondroplasia"].checklists["symptoms"]
+    assert "HP:0008947 (Floppy infant)" in sym.covered_items
+    assert (sym.covered, sym.total) == (20, 63)
