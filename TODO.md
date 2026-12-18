@@ -59,6 +59,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **G3.23-a Symptom proposer: learn from accepted placements, then try it on one more disease** (small, code; from
+  G3.23). `symptom_proposer.py` puts a hand step first for 18 of 33 hand-placed Rett and Alzheimer's terms (55
+  percent), but on Alzheimer's no better than always picking the busiest step, because its skeleton links only 3
+  distinct symptoms. Count each disease's accepted placements (import and other hand terms, leaving the term itself
+  out) as symptoms of their steps, rerun the agreement, and use it on another disease only as a top-3 shortlist an
+  agent reads, never to place a term unread. `changelog.d/2026-12-18-G3.23.md`.
 - **G3.15ah-c Rett syndrome: autonomic signs (note, not a task yet)** (from G3.15ah-a). Abnormal T-wave, prolonged QTc,
   coldness and now gastroesophageal reflux ("secondary to reduced GI motility ... as well as autonomic dysfunction",
   37971297) all need an autonomic dysfunction step the skeleton lacks. Not added, by instruction: decide whether one
@@ -72,11 +78,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   into Bone Infarction's `meaning` ("or: avascular necrosis, osteonecrosis"): the Opus checker kept avascular necrosis
   as bone infarction on two quotes but turned down 42159762 for naming osteonecrosis. Then the CNS, ocular, dysmorphic
   and fetal signs are what is left. `docs/g3-joins.md`, "G3.15p-gaucher-next-e".
-- **G3.21a-d-i-e Alzheimer's: stale TREM2 rows in `joins-opus-combined`** (tiny; from G3.21a-d-i-d). Its 2 Opus
-  refutes for G-TREM2 (39308178, vascular amyloid) date from when TREM2 sat on step 8. A recheck is keyed by link,
-  paper and quote, so `review --recheck joins-opus-combined` writes them onto the step 5 (neuroinflammation) link.
-  Drop the 2 rows, or key rechecks by the link's target too, and check other re-anchored links (APP, APOE, CLU, CR1)
-  for the same. `docs/g3-joins.md`, "G3.21a-d-i-d".
+- **G3.21a-d-i-i `review` flags first-vote rows judged against an older statement** (small; from G3.21a-d-i-e). Marks
+  rows now record the statement their checker judged (`statement` column), and `--recheck` skips a moved link's
+  verdicts. A link moved by hand with no search (CLNK, G3.4e) keeps first-vote rows judged on its old step. `review`
+  could name such rows too. `docs/g3-joins.md`, "G3.21a-d-i-e".
 - **G3.21a-d-i-f Alzheimer's: PLCG2 is joined but contested** (small; from G3.21a-d-i-d). 3 supporting papers
   (32514138, 32917267, 41066163) and 2 refuting (41066163: the knockout's cytokine response was like wild type;
   review 41507916: loss-of-function M28L raises TNF-α). 32917267's quote cites 32514138, so independent support is
@@ -86,12 +91,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   stereotypy, gait ataxia, gait apraxia, profound intellectual disability and motor deterioration have links but no
   sound quote after 12 papers each (global developmental delay waits on G3.15ae-a). Rett papers list these signs without
   a cause; try full-text sentence seeds (G3.15ag's route) before more keyword search. `docs/g3-joins.md`, "G3.15ah".
-- **G3.23 Propose step placements for unmodelled HPO symptoms by ontology, not by hand** (step out, code, small;
-  from coordinator 2026-12-18). Rett (G3.15ah) and Alzheimer's (G3.21a-d) each placed checklist symptoms on steps by
-  hand. Write a proposer: for each checklist HPO term not in a disease model, walk its HPO ancestors and its HPO/UBERON
-  anatomy (Monarch `has_phenotype_affecting`, or the HPO logical definitions) and rank the disease's steps whose
-  existing symptom terms share the nearest ancestor or anatomy. Output a TSV for an agent to accept or reject. Test on
-  Rett and Alzheimer's against the hand placements; report the agreement share before use elsewhere.
 - **G3.12r-c Cystic fibrosis: azithromycin's anti-inflammatory evidence, deeper search** (tiny; from G3.12r-b). Azithromycin sits on step 10 (neutrophilic airway inflammation) but found 0 quotes at 12 papers (G3.12r-b). Its anti-inflammatory role in CF is real; search deeper (more papers, or sputum/BAL neutrophil, neutrophil elastase and IL-8 terms) for 2 quotes that it lowers airway neutrophilic inflammation in CF. Treatments 10 of 11; joining it would make 11 of 11, but symptoms (8 of 21) remain the floor. `docs/g3-joins.md`, "G3.12r-b".
 
 - **G1.9i-d Size lowers the ratio, by proof** (code, small; from G1.9i-b). `equationEffect` now proves the 7 effects
