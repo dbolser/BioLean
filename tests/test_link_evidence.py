@@ -853,7 +853,7 @@ def test_cell_run_settles_on_one_seed_paper_and_writes_cell_columns(tmp_path: pa
     link = summary["links"][0]
     assert link["settled_by_seeds"] is True and link["meets_bar"] is True and link["meets_g3_large_bar"] is False
     header = (tmp_path / "out" / "marks.tsv").read_text().splitlines()[0].split("\t")
-    assert header == le.MARK_COLUMNS + le.CELL_COLUMNS
+    assert header == le.MARK_COLUMNS + le.CELL_COLUMNS + [le.STATEMENT_COLUMN]
     [row] = le.read_tsv(tmp_path / "out" / "marks.tsv")
     assert (row["object"], row["species"], row["sound"]) == ("granulocyte", "human", "yes")
 
@@ -905,7 +905,11 @@ def test_causal_marks_keep_their_columns(tmp_path: pathlib.Path, links_file: pat
     web = FakeWeb()
     s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
     le.cmd_run(args(tmp_path, links_file), s, c, le.EuropePMC(le.Cache(tmp_path / "cache"), web))
-    assert (tmp_path / "out" / "marks.tsv").read_text().splitlines()[0].split("\t") == le.MARK_COLUMNS
+    assert (tmp_path / "out" / "marks.tsv").read_text().splitlines()[0].split("\t") == le.MARK_COLUMNS + ["statement"]
+    # An older marks file, with no row that records its statement, is written back without the column.
+    rows = [{k: v for k, v in r.items() if k != "statement"} for r in le.read_tsv(tmp_path / "out" / "marks.tsv")]
+    le.write_marks(tmp_path / "old.tsv", rows)
+    assert (tmp_path / "old.tsv").read_text().splitlines()[0].split("\t") == le.MARK_COLUMNS
 
 
 def test_new_extractor_keeps_earlier_quotes(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
@@ -1017,6 +1021,34 @@ def test_review_applies_a_recheck_to_written_marks_without_a_model(tmp_path: pat
     le.cmd_review(ns)
     row = le.read_tsv(out / "marks.tsv")[0]
     assert (row["sound"], row["found_in"]) == ("yes", "full text (recheck)")
+
+
+def test_a_recheck_of_a_link_since_moved_is_not_applied(tmp_path: pathlib.Path, links_file: pathlib.Path,
+                                                         capsys: pytest.CaptureFixture[str]) -> None:  # fmt: skip
+    """G3.21a-d-i-e: TREM2's Opus refutes were judged when it sat on vascular amyloid; once it moved to
+    neuroinflammation, `review --recheck` wrote them onto the new link. A recheck row records the statement it was
+    judged against, and one that is not the link's statement now is left out and named; older rows still apply."""
+    web = FakeWeb()
+    le.cmd_run(args(tmp_path, links_file), FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer),
+               le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    out = tmp_path / "out"
+    first = le.read_tsv(out / "marks.tsv")
+    [link], _ = le.load_links(links_file, [first[0]["link"]])
+    assert first[0]["statement"] == le.statement(link)  # the checker records it
+    moved = first[0] | {"mark": "refutes", "reason": "vascular", "checker_model": "opus",
+                        "statement": f"{link.agent} {link.effect} Vascular amyloid-beta accumulation"}  # fmt: skip
+    re = tmp_path / "out-opus"
+    le.write_marks(re / "marks.tsv", [moved, first[1] | {"mark": "refutes", "reason": "same link", "checker_model": "opus"}])
+    ns = type("A", (), dict(links=str(links_file), out=str(out), lean=None, recheck=str(re), rejected=None))()
+    le.cmd_review(ns)
+    rows = le.read_tsv(out / "marks.tsv")
+    assert rows[0] == first[0], "the moved link's verdict is not applied"
+    assert rows[1]["reason"].startswith("recheck (opus): same link") and rows[1]["statement"] == le.statement(link)
+    assert "not applied: judged against" in capsys.readouterr().err
+    # Without a recorded statement (rows from before G3.21a-d-i-e) the verdict applies as before.
+    le.write_marks(re / "marks.tsv", [{k: v for k, v in moved.items() if k != "statement"}])
+    le.cmd_review(ns)
+    assert le.read_tsv(out / "marks.tsv")[0]["reason"].startswith("recheck (opus): vascular")
 
 
 def test_recheck_study_type_alone_reaches_the_lean_kind() -> None:

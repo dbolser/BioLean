@@ -10816,3 +10816,41 @@ Rerun (cached):
         --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.21a-d-i-e: stale recheck verdicts; a recheck now records the statement it judged
+
+**The 2 stale TREM2 rows are gone, and a recheck can no longer land on a link that has moved.** G3.21a-d-i-d found
+that `joins-opus-combined/marks.tsv` held 2 Opus refutes for G-TREM2 (39308178, "Loss of Trem2 led to a dramatic
+decrease in CAA") judged when TREM2 sat on step 8 (vascular amyloid). A recheck is keyed by link, paper and quote, so
+`review --recheck joins-opus-combined` turned both rows of the step 5 (neuroinflammation) link from not sound to sound
+refutes. Checked on a scratch copy: with the old file both rows flip; with the fix no verdict in `alzheimers/joins`
+changes, for either `joins-opus-combined` or `joins-tiebreak`. Alzheimer's shares do not move (no review was rerun).
+
+**Fix.** The 2 rows are taken out of `joins-opus/marks.tsv` (the check run they came from) and
+`joins-opus-combined/marks.tsv`, as G3.17q did for GPNMB, HIP1R and RAB29. `joins-opus/summary.json` still lists the
+run's TREM2 entry: it is that run's record of cost and counts.
+
+**Guard.** `link_evidence.py` now writes a `statement` column on each marks row (agent, effect and target, as the
+summary's `statement`), and `load_recheck` leaves out, and names on stderr, any recheck row whose statement is not its
+link's statement now. Rows written before this have no statement and apply as before; the column is written only when
+some row has one, so rewriting an older marks file does not change every line. Test:
+`test_a_recheck_of_a_link_since_moved_is_not_applied`.
+
+**Scan of every disease.** The rows carry no statement yet, so each folder's `summary.json` statement was compared with
+the links files now, and every hit read by hand. `summary.json` is not a reliable record of each row: a later check
+into the same folder adds rows without rewriting other links' entries.
+
+| folder | link | summary says | now | rows (sound) | finding |
+|---|---|---|---|---|---|
+| alzheimers/joins-opus (and -combined) | G-TREM2 | lowers vascular amyloid | lowers neuroinflammation | 2 (2) | **stale; removed here** |
+| parkinsons/joins-opus | G-GPNMB | raises MAPK | lowers MAPK | 15 (11) | rows already re-judged against the new sign (G3.17q); only the summary is old |
+| parkinsons/joins-opus | G-RAB29 | raises mitochondrial function | raises autophagy-lysosome function | 7 (2) | as GPNMB: re-judged on the new step |
+| rheumatoid_arthritis/joins-opus | G-EOMES | raises synovial heterogeneity | raises cytokine production | 5 (4) | judged on the old step; G3.4c reread the 3 sound supports by hand for the move and rejected the refute (`joins/rejected.tsv`); EOMES-17's recheck reason is the old step's |
+| rheumatoid_arthritis/joins-opus-g3.8s | G-CLNK | raises synovial heterogeneity | raises autoimmune response | 1 (0) | old step, not sound; harmless |
+| friedreich_ataxia/check | 3 step links | lowers | raises | 34 (11) | not applied to any marks; reasons read as the current sign |
+| type_2_diabetes/steps-opus | adipose inflammation -> FATP1 uptake | raises | lowers | 2 (2) | not applied to any marks (`steps` has no row carrying it) |
+
+No other folder's summary disagrees with its links. Not covered: the immune-cell folders (two votes, never passed to
+`--recheck`, G2.20a), old experiment folders (`parkinsons/dismech`, `parkinsons/g3.6`) whose links are gone, and the 3
+hand-built folders with no summary (`alzheimers/joins-tiebreak`, `joins-opus-combined`, `symptoms-opus-combined`),
+whose rows match other folders' rows by link, paper and quote and so were read through them.
