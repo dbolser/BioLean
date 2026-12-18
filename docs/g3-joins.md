@@ -8774,3 +8774,63 @@ Rerun (cached, so free):
         BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean BioLean/Lib/Diseases/MultipleSclerosis/Joins.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Joins
     uv run python scripts/coverage/g3.py --disease multiple_sclerosis
+
+## G3.15p-gaucher-next: Gaucher disease, the short placed symptom links searched
+
+**Gaucher disease symptoms stay at 12 of 147 (8.2 percent), still its lowest share.** The ordinary search on the
+placed links found one new Opus-sound quote, and it fails D5. Gene 1 of 1, treatments 4 of 5 and steps 16 of 21 as
+before.
+
+**Search (2026-12-18), Europe PMC up, full text from NCBI efetch (`--full-text pmc`).** The 16 short HPO-import
+links (G3.15p's 21 less spasticity, already at the bar, and the four grouping terms: abnormality of the eye, of the
+skeletal system, of movement, abnormal bone structure). Opus queries and extraction, 12 papers a link beyond seeds,
+`--keep-earlier`, Haiku checker, then an Opus recheck of every quote, then `review --recheck`. Cost $4.74 search,
+$0.31 recheck of the new quotes.
+
+| | links | papers read | quotes (new) | Haiku sound | Opus sound (new) | kept after D5 |
+|---|---|---|---|---|---|---|
+| Gaucher disease, placed links | 16 | 12 to 18 each | 17 (10) | 1 | 2 (1) | 0 |
+
+The 7 older quotes are G3.15p's, kept by `--keep-earlier`; the older Opus-sound one is G3.15p's hepatosplenomegaly
+quote, already turned down under D5.
+
+- **Opus-sound, turned down by hand (1), D5** (`symptoms-rejected.tsv`): bone remodeling imbalance -> increased
+  susceptibility to fractures, on "mineralization defects caused by abnormal bone remodeling ... osteopenia, leading to
+  bone pain and weakening. This can result in ... pathological fractures" (PMID 42990837, a type 1 case report, background citing Hughes et al. 2019). It names
+  pathologic fracture, the HPO child of the checklist term, and bone "weakening", which is not an HPO synonym of
+  increased susceptibility to fractures. Pathologic fracture is not on Gaucher's 147-symptom checklist, so nothing is
+  lost there. If Dan reads "weakening" as bone fragility (an exact synonym), this link joins (13 of 147, 8.8 percent).
+- **Haiku's one sound call** (hypersplenism, 43195554: "the enlarged spleen, infiltrated by Gaucher cells, retains
+  ... platelets") was turned down by Opus: it explains how hypersplenism lowers platelets, not what causes it.
+- **No quote at all on 9 links** (12 to 14 papers each): microcephaly (3 links), cerebral atrophy (2 of 3),
+  esotropia, bilateral tonic-clonic seizure, generalized myoclonic seizure, decreased body weight.
+- **Quotes, none sound (6 links):** supranuclear gaze palsy (3: the sign listed as GD3's "major neurological
+  manifestation" or as "evidence of brainstem dysfunction"; a gaze-palsy series says "due to lesions", not neuronal
+  loss), hypertonia (Niemann-Pick A, "reflecting" neuronal dysfunction), hepatosplenomegaly (2 new: listed after
+  infiltration or after macrophage storage, without a cause), hypersplenism ("associated" with
+  splenomegaly, "due to hepatosplenomegaly"), alpha-synuclein -> cerebral atrophy (PM2.5 in mice, no GBA1),
+  immunoglobulin (1 new: "in the setting of lipid antigenic stimulation, polyclonal activation of B cells and polyclonal
+  gammopathy occur", side by side, 36054609).
+- **The pattern holds.** Gaucher's papers list its CNS and visceral signs as features of a type, not as caused by a
+  step. More papers will not change that; G3.15p predicted few joins and got none.
+- **Tool caution.** `link_evidence.py check --ids` rewrites the whole `--out` folder with only the named links, so
+  the earlier Opus verdicts of the other links (spasticity, ichthyosis) dropped out of `symptoms-opus/marks.tsv`.
+  Running `check` again without `--ids` restores them from the cache. G3.15ad's rerun recipe has the same `--ids`.
+
+Rerun (cached):
+
+    D=data/evidence/gaucher_disease
+    IDS=<the 16 link ids above>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/gaucher_disease_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 12 --keep-earlier --full-text pmc --link-workers 3 --workers 2
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/gaucher_disease_symptom_links.json \
+        --quotes $D/symptoms-opus/all-quotes.tsv --out $D/symptoms-opus --checker-model opus --workers 4   # no --ids
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/gaucher_disease_symptom_links.json \
+        --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
+        BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
+        data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
