@@ -63,7 +63,7 @@ Files: `BioLean/Stress/SchemaGaps.lean` (today's core, 50 cases, about 10 s),
 
 Decision 8 lists three gaps. What the code does today:
 
-**Disjunction.** `Claim` has 17 constructors (`Stress: coreShapes`). None takes two claims.
+**Disjunction.** `Claim` has 18 constructors (`Stress: coreShapes`; 17 when this program ran, `equation` came with G1.9i). None takes two claims.
 `Entity` has one builder, `refine`, and no union. Round 3 refused the three "one ATP (or an
 equivalent)" records as weakenings (blocker `disjunction`). Round 2 still holds the stronger half,
 "TCA has output ATP". The core's `Rivalry` says "at most one of these is true", the opposite half of

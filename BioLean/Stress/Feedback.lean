@@ -60,7 +60,7 @@ def shape : Claim → String
   | .countBetween .. => "countBetween" | .cardinality .. => "cardinality" | .measure .. => "measure"
   | .atLeastMeasure .. => "atLeastMeasure" | .less .. => "less" | .produces .. => "produces"
   | .consumes .. => "consumes" | .yield .. => "yield" | .homeostasis .. => "homeostasis"
-  | .quant _ c => s!"quant {shape c}"
+  | .equation .. => "equation" | .quant _ c => s!"quant {shape c}"
 
 /-- What `Claim.homeostasis` holds: exactly a regulator and a held target, nothing else. The
 pattern has the constructor's exact arity, so adding a sign, a second regulator or a set point to
