@@ -195,6 +195,7 @@ def st_intercellularTauTransmissionViaExtracellularVesicles_neurofibrillaryTangl
   text := "intercellular tau transmission via extracellular vesicles raises neurofibrillary tangles"
   claim := .effect s_intercellularTauTransmissionViaExtracellularVesicles .pos (.phenotype p_neurofibrillaryTangles)
   evidence := [
+    { pmid := 41974642, year := 2026, kind := .review, polarity := .supports, note := "Wang et al. 42 demonstrated that neuronal exosomes mediate trans‐synaptic transmission of tau protein, exacerbating neurofibrillary tangle formation." },
     { pmid := 43101637, year := 2026, kind := .review, polarity := .supports, note := "Crucially, this cellular network highlights the “seeding” propagation of pathological tau species, including monomers, oligomers, and fibrils, between neurons and glia through exosomes, extracellular vesicles, and tunneling nanotubes. Recipient neurons internalize these tau seeds through LRP1 and heparan sulfate proteoglycans (HSPGs), subsequently stimulating intracellular GSK3β and p38 MAPK pathways. This cascade accelerates tau hyperphosphorylation and Caspase-3 activation, culminating in the assembly of paired helical filaments (PHFs) and neurofibrillary tangles (NFTs)." }
   ]
 
