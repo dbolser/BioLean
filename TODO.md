@@ -50,6 +50,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-n-a Colorectal: APC, the last gene that could flip the floor to symptoms** (Opus, thread
+  t3-ebb0b8d9 / branch t3/g3-21a-n-a-apc-recheck, 2026-12-18). Re-examine the "lowers cooperation"
+  framing, then re-search APC with Opus; join (2nd sound support) or record exhaustion.
+
 ## Ready
 
 - **G3.13n-b Parkinson's: diplopia through convergence insufficiency** (small; from G3.13n-a). Symptoms 35 of 58
