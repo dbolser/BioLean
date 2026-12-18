@@ -691,6 +691,36 @@ def aqa_3_3_1_1_q : Statement where
   text := "A cell has a larger ratio than a large organism"
   claim := .quant .most (.less e_BLN_large_organism e_CL_0000000 e_BLN_sa_v_ratio)
   evidence := []
+/-- The ratio is surface area divided by volume -/
+def aqa_3_3_1_1_r : Statement where
+  id := "aqa-3.3.1-1.r"
+  text := "The ratio is surface area divided by volume"
+  claim := .equation e_BLN_sa_v_ratio (.div (.of e_PATO_0001323) (.of e_PATO_0000918))
+  evidence := []
+/-- A cube of side L has surface area 6 L squared -/
+def aqa_3_3_1_1_s : Statement where
+  id := "aqa-3.3.1-1.s"
+  text := "A cube of side L has surface area 6 L squared"
+  claim := .equation e_BLN_cube_surface_area (.mul (.num 6) (.mul (.of e_BLN_cube_side_length) (.of e_BLN_cube_side_length)))
+  evidence := []
+/-- A cube of side L has volume L cubed -/
+def aqa_3_3_1_1_t : Statement where
+  id := "aqa-3.3.1-1.t"
+  text := "A cube of side L has volume L cubed"
+  claim := .equation e_BLN_cube_volume (.mul (.of e_BLN_cube_side_length) (.mul (.of e_BLN_cube_side_length) (.of e_BLN_cube_side_length)))
+  evidence := []
+/-- So a cube of side L has ratio 6 / L -/
+def aqa_3_3_1_1_u : Statement where
+  id := "aqa-3.3.1-1.u"
+  text := "So a cube of side L has ratio 6 / L"
+  claim := .equation e_BLN_cube_sa_v_ratio (.div (.num 6) (.of e_BLN_cube_side_length))
+  evidence := []
+/-- A cell is almost always smaller than a large organism -/
+def aqa_3_3_1_1_v : Statement where
+  id := "aqa-3.3.1-1.v"
+  text := "A cell is almost always smaller than a large organism"
+  claim := .quant .most (.less e_CL_0000000 e_BLN_large_organism e_PATO_0000117)
+  evidence := []
 /-- Respiration produces heat -/
 def aqa_3_3_1_3_g : Statement where
   id := "aqa-3.3.1-3.g"

@@ -3032,6 +3032,76 @@ Rerun (cached, so free):
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
     uv run python scripts/coverage/g3.py --disease asthma
 
+## G3.8q: asthma, a hand step link and the one-paper-short step reruns
+
+**Steps 6 to 9 of 10 (90.0 percent). Symptoms 4 of 8, treatments 17 of 35 and genes 10 of 124 (8.1 percent) are
+unchanged, so genes still set asthma's lowest share and the G3 headline is unchanged.** Airway remodelling (step #5),
+SIRT1 (step #6) and house dust mite (step #9) now reach a symptom; only beta2 agonist occupancy (step #10) is left.
+
+**Hand step link** (`data/evidence/asthma_hand_step_links.json`, statement in `Asthma/HandStepStatements.lean`).
+Airway remodelling and SIRT1 reach no symptom through DisMech's own links (ceiling 8 of 10, G3.8n), so a hand-written
+step-to-step link, **airway remodelling raises bronchoconstriction**, carries them. Airway remodelling (step #5) now
+reaches bronchoconstriction (step #3), and so the wheeze and chest-tightness symptoms. It is a separate `--steps` file
+because `skeleton_links.py` rewrites `asthma_links.json`. The link's meaning admits airway hyperresponsiveness (AHR) as
+the end, since AHR is the tendency to bronchoconstrict; a feature of remodelling (smooth muscle mass, wall thickening,
+subepithelial fibrosis, collagen or matrix deposition) must be the agent, not narrowing from another cause. It holds on
+6 distinct papers (Haiku at 48 papers, Opus kept all 7 quotes). Because **SIRT1 lowers airway remodelling** already
+holds at the bar (2 papers, G3.8n), SIRT1 (step #6) reaches a symptom through it, independent of SIRT1's own direct
+links.
+
+**Step reruns at 48 papers** (`asthma_links.json`, `Asthma/Statements.lean`; Haiku search, Opus recheck of every
+Haiku-sound quote, kept all 8):
+
+| link | result |
+|---|---|
+| house dust mite oxidant signalling raises airway inflammation | 2 papers (0 before): 42219575, 42478233 — lights step #9 |
+| SIRT1 lowers type 2 response | contested: 1 supporting (42181267), 1 refuting (38938285) — below the bar |
+| SIRT1 lowers bronchoconstriction | 1 paper (42181267) — below the bar |
+| SIRT1 lowers mucus overproduction | 0 — no statement rendered |
+
+SIRT1's direct links stay short, but SIRT1 is covered through airway remodelling, so step #6 counts anyway.
+
+**Cautions.** No person has checked the marks. The second house-dust-mite paper (42478233) is a methods sentence
+describing an HDM challenge that triggers allergic airway inflammation; the first (42219575) is a plain mechanistic
+statement, so HDM rests on one solid quote and one methods-style quote. Both quotes establish HDM exposure causing
+airway inflammation; neither names the protease activity or oxidant/ROS signalling in the DisMech step's full name
+("House Dust Mite Allergen Protease-Induced Epithelial Oxidant Signaling"). The link's meaning, set in G3.8n with the
+skeleton, deliberately admits "HDM exposure" as the agent and asks only for HDM and airway inflammation, so the quotes
+meet the link as defined; this is the same lead-term reading applied to the other compound step names (e.g. the SIRT1
+step is named by "SIRT1 activity" without its "NAD+ signalling" clause). Read against the full entity name, the
+protease/oxidant intermediate is taken on trust, not shown by these two quotes. The SIRT1-to-type2 refuting quote (38938285,
+"activation of SIRT1 can directly upregulate ... STAT6 and GATA3") disagrees with the supporting paper (42181267,
+"SIRT1 functions as a critical suppressor of Th2 responses"); it is left as a contested link, not counted.
+
+**Not done (step #10).** Beta2 agonist occupancy of airway smooth muscle receptors reaches no symptom; the hand link
+"beta2 agonist occupancy lowers bronchoconstriction" would lift asthma to 10 of 10 steps (new Ready item, G3.8q-a). It
+was out of this task's scope.
+
+Rerun (cached, so free):
+
+    L=data/evidence/asthma; M=BioLean/Lib/Diseases/Asthma
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_hand_step_links.json --out $L/hand-steps \
+        --searcher-model haiku --checker-model haiku --batch 2 --max-papers 48 --link-workers 1 \
+        --rejected $L/hand-steps/rejected.tsv --lean $M/HandStepStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_hand_step_links.json \
+        --quotes $L/hand-steps-opus/haiku-sound.tsv --out $L/hand-steps-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_hand_step_links.json --out $L/hand-steps \
+        --lean $M/HandStepStatements.lean --recheck $L/hand-steps-opus --rejected $L/hand-steps/rejected.tsv
+    IDS=sirt1MediatedNADSignalingAndProtectiveDeacetylation__type2ImmuneResponseTh2Signaling,sirt1MediatedNADSignalingAndProtectiveDeacetylation__mucusOverproduction,sirt1MediatedNADSignalingAndProtectiveDeacetylation__bronchoconstriction,houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling__airwayInflammation
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_links.json --out $L/skeleton \
+        --ids "$IDS" --keep-earlier --searcher-model haiku --checker-model haiku --batch 2 --max-papers 48 \
+        --link-workers 4 --rejected $L/skeleton/rejected.tsv --lean $M/Statements.lean
+    # $L/skeleton-opus/haiku-sound-g3.8q.tsv = the sound rows of those 4 links in $L/skeleton/marks.tsv;
+    # Opus-checked into $L/skeleton-opus-g38q, then merged into $L/skeleton-opus/marks.tsv (G3.8q)
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_links.json --out $L/skeleton \
+        --lean $M/Statements.lean --recheck $L/skeleton-opus --rejected $L/skeleton/rejected.tsv
+    uv run python scripts/diseases/render_step_chains.py \
+        --steps ${L}_links.json $M/Statements.lean \
+        --steps ${L}_hand_step_links.json $M/HandStepStatements.lean \
+        --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    uv run python scripts/coverage/g3.py --disease asthma
+
 ## G3.15b: adrenoleukodystrophy, signed and searched
 
 **Steps 0 to 3 of 10 (30.0 percent), symptoms 0 to 2 of 92 (2.2 percent). Gene (ABCD1, 0 of 1) and treatment (0 of 1)
@@ -7991,6 +8061,39 @@ treatment 1 of 1 and steps 10 of 11 as before.
           --link-workers 2 --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean
       uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json \
           BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean
+
+## G3.15y-a: achondroplasia, genu varum by its quote; the elbow and joint-laxity routes weighed
+
+**Achondroplasia's lowest share 31.7 to 33.3 percent (symptoms 20 to 21 of 63).** Genu varum joins. Gene 1 of 1,
+treatment 1 of 1 and steps 10 of 11 as before. No Lean file changed; no model call was made.
+
+- **Genu varum (HP:0002970), a mapping row.** The checklist term is not a skeleton symptom, but the one sound quote on
+  impaired endochondral ossification to bowing of the legs (HP:0002979) names it: "Abnormal endochondral ossification
+  leads to shortened proximal long bones and characteristic genu varum" (PMID 41140768, an achondroplasia case report,
+  sorted as this disease in `other_disease_quotes.tsv`). G3.15x's rule (the sound quote names the checklist term in
+  its own words) gives the row in `data/diseases/mappings/achondroplasia.tsv`. Genu varum is an HPO child of bowing
+  of the legs (`data/ontology/isa.json`), and the quote names the child itself. The G3.15x scan missed the pair
+  because it looked only at skeleton symptoms whose own term is not on the checklist, and bowing of the legs is.
+- **Limited elbow extension: no new link.** The board's route (into elbow flexion contracture, then on to limited
+  elbow extension) needs a sound link into elbow contracture first; ossification to elbow contracture read 25 papers
+  with 0 quotes (G3.15b). With ossification to limited elbow extension (28 papers, 0, G3.15n) and dislocated radial head to
+  limited elbow extension (30 papers, 0 sound, G3.15y), three searches have read 83 papers. A direct Europe PMC probe
+  (`achondroplasia "elbow contracture"`, 4 hits) found only contractures after humeral lengthening (PMID 23506166),
+  a surgical complication, not the disease's sign. Not searched again.
+- **Knee and hip hypermobility: no joint-laxity step.** The one study on it (PMID 38428804, 33 children: 55 percent
+  meet hypermobility criteria, knees 67 percent) gives prevalence and no cause. No sound quote ties ligamentous
+  laxity to FGFR3 or to any step, so a step would have nothing to stand on. Generalized joint hypermobility
+  (HP:0002761) is on the checklist too and would join with them if a cause sentence turns up.
+- **Not tried, for later (the 33 checklist terms the model does not hold).** Acanthosis nigricans, obesity and wide
+  anterior fontanel are skeleton symptoms with no link, but HPO marks them occasional, so they are not among the 63.
+  Upper airway obstruction (HP:0002781): a quote already read says craniofacial anatomy, midface hypoplasia first,
+  "predispose[s] to middle ear dysfunction and upper airway obstruction" (42651392), but it sits on the middle-ear
+  link; the term needs a new entity and a hand link from step 9 (28224446, which says the airways are smaller, is a
+  second seed). Short long bone
+  (HP:0003026): 42306228 says impaired ossification gives "shortened long bones", on other links (41140768 says
+  "shortened proximal long bones", which is rhizomelia); step 6 covers all endochondral bones, so mapping the term to
+  it would overreach. It needs a new entity and a hand link from step 5, seeded with 42306228.
+  Hearing impairment and kyphosis wait on the G3.15x question (option b); recurrent otitis media is G3.15ab.
 
 ## G3.17c: asthma, the last two GO-placed genes (TNFRSF11A, RUNX1)
 
