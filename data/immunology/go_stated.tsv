@@ -411,7 +411,7 @@ processes	GO:0035681	toll-like receptor 15 signaling pathway	0	0
 processes	GO:0035682	toll-like receptor 21 signaling pathway	0	0	
 processes	GO:0035683	memory T cell extravasation	2	1	cells:logdef
 processes	GO:0035684	helper T cell extravasation	0	0	cells:quote
-processes	GO:0035685	helper T cell diapedesis	0	0	cells:quote
+processes	GO:0035685	helper T cell diapedesis	0	0	
 processes	GO:0035687	T-helper 1 cell extravasation	0	0	cells:quote
 processes	GO:0035688	T-helper 1 cell diapedesis	0	0	cells:quote
 processes	GO:0035696	monocyte extravasation	3	3	cells:logdef

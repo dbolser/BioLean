@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-399 statements on 205 cells. No person has checked these marks. -/
+398 statements on 205 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -912,8 +912,6 @@ def quoted_CL_0000912 : List Statement × List Statement × List Statement :=
     [quote 42305541 2026 "CD4+ T helper cells play a fundamental role in coordinating adaptive immune responses against HCV (68). They mediate this through secretion of cytokines such as IL-2 and IFN-γ, which support the functional maturation and cytotoxic activity of CD8+ T cells (69)." "human"]],
    [qCapableOfProcess CL_0000912 GO_0035684
     [quote 10690519 2000 "This trial shows that 105AD7 stimulates antitumor inflammatory responses allowing extravasation within tumor deposits of both helper T cells and NK cells." "human"],
-   qCapableOfProcess CL_0000912 GO_0035685
-    [quote 41342690 2025 "Later, it was demonstrated that the density of ICAM-1, an adhesion molecule supporting leukocyte adhesion on the endothelium, presented by the EC could influence the route decision, that a high ICAM-1 density favors the transcellular route for helper T cells across brain EC (Abadier et al., 2015)." "not stated"],
    qCapableOfProcess CL_0000912 GO_0035704
     [quote 34906163 2021 "Our findings support a dysregulation of the CXCL12/CXCR4 chemotaxis of T-helper lymphocytes in HHT patients, potentially linked to their T-helper lymphopenia and susceptibility to infection." "human",
      quote 38663252 2024 "CXCL9 and CXCL11 can promote the migration of peripheral Th cells, thus representing a therapeutic target for the treatment of TPE." "human"]])

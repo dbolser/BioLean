@@ -1043,7 +1043,6 @@ GO:0035590	CL:0000129	go	capable_of	human	12151016
 GO:0035666	CL:0000235	mouse_go	capable_of	mouse	17658277|20037584
 GO:0035683	CL:0000813	logdef	capable_of	human	11812992
 GO:0035684	CL:0000912	quote	capable_of	human	10690519
-GO:0035685	CL:0000912	quote	capable_of	unstated	41342690
 GO:0035687	CL:0000545	quote	capable_of	mouse	23447686
 GO:0035687	CL:0000545	quote	capable_of	unstated	34380032|38941996
 GO:0035688	CL:0000545	quote	capable_of	mouse	23447686
