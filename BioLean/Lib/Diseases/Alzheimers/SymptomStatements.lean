@@ -136,14 +136,6 @@ def st_neurofibrillaryTangleFormation_confusion : Statement where
 
 -- st_basalForebrainCholinergicNeuronDegeneration_confusion: no sound quote, no statement.
 
-def st_neurofibrillaryTangleFormation_parkinsonism : Statement where
-  id := "st_neurofibrillaryTangleFormation_parkinsonism"
-  text := "neurofibrillary tangle formation raises parkinsonism"
-  claim := .effect s_neurofibrillaryTangleFormation .pos (.phenotype p_parkinsonism)
-  evidence := [
-    { pmid := 39367741, year := 2024, kind := .observational, polarity := .supports, note := "Neuronal loss with neurofibrillary tangles and amyloid plaques in the brainstem, substantia nigra, and locus coeruleus likely contributed to Parkinsonism features." }
-  ]
-
 -- st_neurofibrillaryTangleFormation_dystonia: no sound quote, no statement.
 
 -- st_interneuronDysfunctionAndNetworkHypersynchrony_myoclonus: no sound quote, no statement.
@@ -157,6 +149,38 @@ def st_neurofibrillaryTangleFormation_abnormalityOfExtrapyramidalMotorFunction :
   evidence := [
     { pmid := 15851730, year := 2005, kind := .observational, polarity := .supports, note := "Conclusions Clinically detected extrapyramidal signs (EPS) in Alzheimer disease (AD) are associated with substantia nigra pathology including alpha-synuclein aggregation, hyperphosphorylated tau accumulation, and neuron loss that may account for the increasing prevalence of EPS as AD progresses." },
     { pmid := 17031655, year := 2007, kind := .observational, polarity := .refutes, note := "Although both pathologies in substantia nigra correlated with neuron loss (P < 0.001), nigral tau lesions, present in 88.5% of EPS positive cases (without AS lesions in 55.6%), did not correlate with EPS." }
+  ]
+
+def st_neurofibrillaryTangleFormation_substantiaNigraDopaminergicNeuronLoss : Statement where
+  id := "st_neurofibrillaryTangleFormation_substantiaNigraDopaminergicNeuronLoss"
+  text := "neurofibrillary tangle formation raises substantia nigra dopaminergic neuron loss"
+  claim := .effect s_neurofibrillaryTangleFormation .pos (.phenotype p_substantiaNigraDopaminergicNeuronLoss)
+  evidence := [
+    { pmid := 8766873, year := 1996, kind := .observational, polarity := .refutes, note := "By contrast, the loss of neuronal cell bodies in our patients without nigral Lewy bodies regardless of whether or not they also had nigral neurofibrillary tangles was no greater than what we observed in our age-matched controls." },
+    { pmid := 17031655, year := 2007, kind := .observational, polarity := .supports, note := "With other recent data, these results suggest that neuronal loss in SN, partly related to tau lesions, is a major pathological substrate of EPS in AD, but some cases with and without EPS may show no or only minimal nigral changes." },
+    { pmid := 31689387, year := 2019, kind := .mechanistic, polarity := .supports, note := "Growing evidence demonstrates that in all of these diseases toxic tau aggregates are expressed in the substantia nigra (SN) and other sensorimotor coordinating regions where the majority of the dopaminergic neurons in the brain are located (Dickson et al., 2010; Kovacs, 2015). There is a gradual deterioration of these cells causally related to tau abnormalities, which can contribute to progressive clinical symptoms of diseases including movement difficulty, dementia, and supranuclear gaze palsy (Fahn et al., 2011; Ghetti, et al. 2015)." },
+    { pmid := 38006313, year := 2024, kind := .observational, polarity := .supports, note := "We hypothesized that phosphorylated tau accumulation appears prior to a-syn pathology and may initiate nigral dopaminergic neurodegeneration, as previous studies have demonstrated neurofibrillary tangles in the substantia nigra of the elderly." },
+    { pmid := 40042515, year := 2025, kind := .observational, polarity := .refutes, note := "Tau burden did not explain the nigral neuronal loss." }
+  ]
+
+def st_substantiaNigraDopaminergicNeuronLoss_abnormalityOfExtrapyramidalMotorFunction : Statement where
+  id := "st_substantiaNigraDopaminergicNeuronLoss_abnormalityOfExtrapyramidalMotorFunction"
+  text := "substantia nigra dopaminergic neuron loss raises abnormality of extrapyramidal motor function"
+  claim := .effect p_substantiaNigraDopaminergicNeuronLoss .pos (.phenotype p_abnormalityOfExtrapyramidalMotorFunction)
+  evidence := [
+    { pmid := 9066358, year := 1997, kind := .observational, polarity := .refutes, note := "Patients with AD (with or without extrapyramidal signs) did not show neuronal loss in the nigra compared to control subjects, while both Parkinson's disease and progressive supranuclear palsy brains showed marked depletion." },
+    { pmid := 15851730, year := 2005, kind := .observational, polarity := .supports, note := "Clinically detected extrapyramidal signs (EPS) in Alzheimer disease (AD) are associated with substantia nigra pathology including alpha-synuclein aggregation, hyperphosphorylated tau accumulation, and neuron loss that may account for the increasing prevalence of EPS as AD progresses." },
+    { pmid := 17031655, year := 2007, kind := .observational, polarity := .supports, note := "With other recent data, these results suggest that neuronal loss in SN, partly related to tau lesions, is a major pathological substrate of EPS in AD, but some cases with and without EPS may show no or only minimal nigral changes." }
+  ]
+
+def st_substantiaNigraDopaminergicNeuronLoss_parkinsonism : Statement where
+  id := "st_substantiaNigraDopaminergicNeuronLoss_parkinsonism"
+  text := "substantia nigra dopaminergic neuron loss raises parkinsonism"
+  claim := .effect p_substantiaNigraDopaminergicNeuronLoss .pos (.phenotype p_parkinsonism)
+  evidence := [
+    { pmid := 39367741, year := 2024, kind := .observational, polarity := .supports, note := "Neuronal loss with neurofibrillary tangles and amyloid plaques in the brainstem, substantia nigra, and locus coeruleus likely contributed to Parkinsonism features." },
+    { pmid := 42980247, year := 2026, kind := .observational, polarity := .supports, note := "Relative preservation of neuronal populations in the substantia nigra may account for the absence of parkinsonism during the early phases dominated by isolated delusions." },
+    { pmid := 43080189, year := 2026, kind := .observational, polarity := .supports, note := "Recent studies have suggested that patients with AGD exhibit parkinsonism, which is induced by the loss of dopaminergic neurons in the substantia nigra." }
   ]
 
 -- st_corticalStructuralConnectivityDegeneration_cerebralCorticalAtrophy: no sound quote, no statement.

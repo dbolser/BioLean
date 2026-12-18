@@ -10042,3 +10042,89 @@ Rerun (cached):
         --out $D --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.21a-d-f-a: Alzheimer's, a substantia nigra neuron loss node for the extrapyramidal signs and parkinsonism
+
+**Alzheimer's symptoms 13 to 15 of 43 (30.2 to 34.9 percent): parkinsonism and abnormality of extrapyramidal motor
+function join. Steps stay 18 of 31 (58.1). The lowest share moves from symptoms (30.2) to genes, 17 of 51 (33.3
+percent).** G3.21a-d-f found the nigral autopsy papers name substantia nigra neuron loss, not the tangles, as the
+substrate of the extrapyramidal signs. So both signs now hang off a node for it: tangles -> substantia nigra
+dopaminergic neuron loss -> extrapyramidal signs, parkinsonism. The old tangles -> parkinsonism link (1 paper, 39367741)
+is gone; 39367741 is read again on the new link. Tangles -> extrapyramidal signs stays, contested, so its quote for
+and its quote against stay visible.
+
+**Step out (TODO rule 4).** HPO has the term: HP:0034694 *Substantia nigra dopaminergic neuron loss* (its definition
+says "Degeneration and loss of neurons in the substantia nigra"). It is not on the Alzheimer's checklist, so the node
+counts as neither a symptom nor a step; it is a chaining intermediate, as peritoneal metastasis is for colorectal
+cancer (G3.21a-l). G3.21a-d-f's note that no import has it was wrong: no import *places* it, but HPO names it.
+
+**Code.** `symptom_placement.HAND_NODE` (new): HPO terms off the checklist that a person adds as intermediates. Each
+gets an entity in `SymptomEntities.lean` and its own `HAND` placement (here off Neurofibrillary Tangle Formation), and
+other `HAND` entries name it as their agent by its HPO label, so their claims chain through it by `viaPhenotype`. Test:
+`test_a_hand_node_stands_between_a_step_and_the_symptoms_placed_on_it`. The links file was spliced by hand (the 3 new
+links in, the old parkinsonism link out), not rewritten by `symptom_placement.py links`. That command now also changes
+about 40 other links' seed lists, because the cache of earlier quoted papers has grown since G3.21a-d-c. That drift is
+left for a run that rereads those links.
+
+**Search (2026-12-18).** Seeds from Europe PMC title and abstract search, for and against alike. `run --keep-earlier
+--search-anyway --max-papers 24` on the 4 links (Opus search and extraction, Haiku checker, full text from PMC efetch),
+then an Opus check of all 30 quotes (`symptoms-opus-nigra`, appended to `symptoms-opus-combined`). Tangles -> nigral
+loss was 1 for and 2 against after that, so 6 more seeds (tau models, nigral tau in parkinsonism, by title search)
+were read on the seeds only with Opus as checker. Cost $2.95 + $0.62 + $0.84 = $4.41.
+
+| link | papers read | for (Opus-sound papers) | against (Opus-sound papers) | at the bar? |
+|---|---|---|---|---|
+| Neurofibrillary Tangle Formation -> substantia nigra neuron loss | 30 + 6 seeds | 3: 17031655, 31689387, 38006313 | 2: 40042515, 8766873 | yes, contested |
+| substantia nigra neuron loss -> extrapyramidal signs | 29 | 2: 17031655, 15851730 | 1: 9066358 | yes, contested |
+| substantia nigra neuron loss -> parkinsonism | 34 | 3: 39367741, 43080189, 42980247 | 0 | yes |
+| Neurofibrillary Tangle Formation -> extrapyramidal signs (kept) | 26 | 1: 15851730 | 1: 17031655 | no, contested |
+
+- **Joined: parkinsonism (HP:0001300) and abnormality of extrapyramidal motor function (HP:0002071).** Their chains run
+  from Muscarinic M1 Receptor Signaling Loss and from Senescent Cell Accumulation through tangle formation and the
+  nigral node, every link at the bar.
+- **Tangles -> nigral neuron loss is the weak link, and it is contested.** The quotes for: 17031655 (160 Alzheimer's
+  autopsies: "neuronal loss in SN, partly related to tau lesions, is a major pathological substrate of EPS in AD");
+  31689387 (a tau-model paper's introduction: in tauopathies "a gradual deterioration of these cells causally related to
+  tau abnormalities"); 38006313 ("phosphorylated tau accumulation ... may initiate nigral dopaminergic
+  neurodegeneration", stated as the study's hypothesis, which its results then support). The quotes against are both
+  Alzheimer's autopsy series: 40042515 (635 cases without Lewy bodies: "Tau burden did not explain the nigral neuronal
+  loss"; it ties the loss to TDP-43 instead) and 8766873 (nigral neuron loss without nigral Lewy bodies, "regardless of
+  whether or not they also had nigral neurofibrillary tangles", was no greater than in controls). So the Alzheimer's
+  papers lean against (2 to 1), and the link reaches the bar on 2 general tauopathy papers. A reader who wants only
+  Alzheimer's evidence on this link would not count the two signs.
+- **Nigral loss -> extrapyramidal signs.** For: 17031655 ("major pathological substrate of EPS in AD", Haiku and Opus)
+  and 15851730 ("substantia nigra pathology including ... neuron loss that may account for" the rising prevalence of
+  EPS; Opus sound, Haiku association). Against: 9066358 (AD patients "with or without extrapyramidal signs did not show
+  neuronal loss in the nigra"; Opus sound, Haiku not).
+- **Nigral loss -> parkinsonism.** 39367741 (an Alzheimer's case presenting as Parkinson's disease: nigral "neuronal loss
+  ... likely contributed to Parkinsonism features"), 43080189 (argyrophilic grain disease: parkinsonism "induced by the
+  loss of dopaminergic neurons in the substantia nigra", two quotes), 42980247 (preserved nigral neurons "may account
+  for the absence of parkinsonism", the contrapositive; Opus sound, Haiku not). The strongest Alzheimer's papers,
+  40042515 (parkinsonism "correlated with reduced nigral neuron density") and 22367997 (nigral neuronal loss "related
+  to" global parkinsonism in 744 elders), were both turned down as association only.
+- **Cautions.** No person has checked the marks. Opus was looser than Haiku on 4 of the counted quotes (15851730 twice,
+  39367741, 42980247). Two of the three supports for tangles -> nigral loss are not about Alzheimer's.
+- **Not done.** The chain builder can root a run at a hand node when the link into it is below the bar (it did, before
+  the 6 extra seeds: `..._bar_from_p_substantiaNigraDopaminergicNeuronLoss` counted both signs with nothing at the bar
+  tying the node to the disease). Nothing is rooted that way now; TODO G3.21a-d-f-b.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers
+    IDS=neurofibrillaryTangleFormation__substantiaNigraDopaminergicNeuronLoss,substantiaNigraDopaminergicNeuronLoss__abnormalityOfExtrapyramidalMotorFunction,substantiaNigraDopaminergicNeuronLoss__parkinsonism,neurofibrillaryTangleFormation__abnormalityOfExtrapyramidalMotorFunction
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --search-anyway --max-papers 24 --link-workers 4 --workers 2
+    # $D/symptoms-opus-nigra/all-quotes.tsv: the 4 links' rows of $D/symptoms/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_symptom_links.json \
+        --ids $IDS --quotes $D/symptoms-opus-nigra/all-quotes.tsv --out $D/symptoms-opus-nigra \
+        --checker-model opus --workers 4
+    # append $D/symptoms-opus-nigra/marks.tsv (no header) to $D/symptoms-opus-combined/marks.tsv; then the 6 new seeds:
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_symptom_links.json \
+        --ids neurofibrillaryTangleFormation__substantiaNigraDopaminergicNeuronLoss --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model opus --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus-combined \
+        --keep-earlier --max-papers 0 --workers 2
+    # append its 5 new rows to symptoms-opus-nigra and symptoms-opus-combined; then review and skeleton_chains.py
+    # exactly as in G3.21a-d-c
