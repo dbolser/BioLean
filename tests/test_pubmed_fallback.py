@@ -11,6 +11,7 @@ import urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/evidence"))
 import link_evidence as le  # noqa: E402
+import pytest  # noqa: E402
 
 EFETCH = """<?xml version="1.0"?><PubmedArticleSet>
 <PubmedArticle><MedlineCitation><PMID>222</PMID><Article><Journal><JournalIssue><PubDate><MedlineDate>2019 Jan-Feb</MedlineDate>
@@ -232,3 +233,52 @@ def test_a_reset_mid_read_retries_then_falls_back_to_pubmed() -> None:
         assert [h["pmid"] for h in epmc.search("x", 5)] == ["111", "222"] and epmc.down
         assert len(opened) == 3 and waits == [1.0, 2.0]  # other_tries, then the fallback
         assert le.is_down(err)
+
+
+def test_full_text_from_pmc_never_asks_europe_pmc_and_keeps_its_cache(tmp_path: pathlib.Path,
+                                                                    monkeypatch: pytest.MonkeyPatch) -> None:  # fmt: skip
+    """G3.24-b: `text_from="pmc"` reads uncached full texts from PMC's efetch from the start, cached under the Europe
+    PMC URL as the fallback caches them; a text Europe PMC served earlier is read from the cache."""
+    web, cache = Silent(), le.Cache(tmp_path)
+    cache.put("http", le._key(f"{le.EPMC}/PMC7/fullTextXML"), {"url": "u", "body": "<article>old</article>"})
+    epmc = le.EuropePMC(cache, web, le.PubMed(web, api_key="", limit=no_wait()), text_from="pmc")
+    assert epmc.text_down and not epmc.down
+    assert epmc.full_text("PMC3531190") == PMC_FIXTURE and epmc.full_text("PMC7") == "<article>old</article>"
+    assert len(web.calls) == 1 and not web.calls[0].startswith(le.EPMC)
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(web.calls[0]).query)
+    assert q == {"db": ["pmc"], "id": ["3531190"], "retmode": ["xml"], "tool": ["biolean-evidence"]}  # no email, no key
+    rec = cache.get("http", le._key(f"{le.EPMC}/PMC3531190/fullTextXML"))
+    assert rec["source"] == "pmc" and rec["body"] == PMC_FIXTURE
+    # Same text shape as the Europe PMC path: a later run on the default source reads it and asks nobody.
+    again = le.EuropePMC(cache, web, le.PubMed(web, api_key="", limit=no_wait()))
+    assert again.full_text("PMC3531190") == PMC_FIXTURE and len(web.calls) == 1
+    # The environment chooses too; a misspelt source is an error, not a silent default.
+    monkeypatch.setenv("BIOLEAN_FULL_TEXT", "pmc")
+    assert le.EuropePMC(le.Cache(None), web).text_down
+    with pytest.raises(ValueError, match="full-text source"):
+        le.EuropePMC(le.Cache(None), web, text_from="ncbi")
+
+
+def test_europe_pmc_full_text_is_asked_once_with_a_short_timeout(tmp_path: pathlib.Path) -> None:
+    """G3.24-b: fullTextXML connected but never answered (2026-12-18). Its one try waits TEXT_TIMEOUT, not 3 tries of
+    60 s, then PMC answers; searches keep the full retries and timeout."""
+    timeouts: list[float] = []
+
+    def hang(req: object, timeout: float) -> object:
+        timeouts.append(timeout)
+        raise urllib.error.URLError(TimeoutError("timed out"))
+
+    web = Silent()
+    text_fetch = lambda u: le.quick_fetch(u, open_url=hang, sleep=lambda s: None)  # noqa: E731
+    epmc = le.EuropePMC(le.Cache(tmp_path), web, le.PubMed(web, api_key="", limit=no_wait()), text_fetch=text_fetch)
+    assert epmc.full_text("PMC3531190") == PMC_FIXTURE and epmc.text_down
+    assert timeouts == [le.TEXT_TIMEOUT] and le.TEXT_TIMEOUT <= 15
+    assert le.EuropePMC(le.Cache(None)).text_fetch is le.quick_fetch  # the default for the real fetch
+    assert le.EuropePMC(le.Cache(None), web).text_fetch is web  # a stand-in fetch serves both
+
+
+def test_full_text_flag_is_on_run_and_check() -> None:
+    for cmd in (["run"], ["check", "--quotes", "q"]):
+        a = le.parser().parse_args([*cmd, "--links", "l", "--out", "o", "--full-text", "pmc"])
+        assert a.full_text == "pmc"
+    assert le.parser().parse_args(["run", "--links", "l", "--out", "o"]).full_text is None  # env, then europepmc
