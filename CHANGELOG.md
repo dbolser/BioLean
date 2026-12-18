@@ -2,6 +2,23 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-18 (G3.17-gaf: the GO annotation's own PMIDs as the first source)
+
+- **GAF PMIDs reach the bar for 0 of 14 type 2 diabetes genes on their own, same as the free search, for $0.002 —
+  and the pipeline already seeds from the GAF.** `gene_links.py` already fills each gene link's `seed_pmids` from the
+  experimental PMIDs the pinned human GAF (UniProt 2026-07-28) cites behind the placement, and `link_evidence.py run`
+  already reads the seeds before it searches (`--max-papers 0` reads only them). Running G3.17j's 14 no-quote genes
+  seeds-only gave no Haiku-sound support, so there was nothing to recheck with Opus. 6 of the 14 (FGFR4, HNF4A, IGF1R,
+  NKX6-1, PDE3A, PGM1) carry no experimental seed in the pinned GAF — placed by homology/IEA or author statement; the
+  8 that do give irrelevant or no quotes because the annotation paper shows the gene in a process, not that it changes
+  the disease step. So paper discovery was never the bottleneck for this set, and a `--seed-pmids-from-gaf` option
+  would read the same stale snapshot `gene_links.py` already reads.
+- **The lever is a GO refresh, not a new route.** QuickGO's live GO (2026-12) carries experimental PMIDs on the exact
+  placing terms the 2026-07-28 GAF lacks (FGFR4 → 17664243, HNF4A → 15761495, IGF1R → 19406747, NKX6-1 → 21108535,
+  ACSL1 → 23024797); FGFR4's 17664243 ("FGFR4-deficient mice ... metabolic syndrome ... hyperglycemia") is
+  Haiku-sound. Bumping the pinned GO/GAF release would seed a few of these, but it shifts G2 gene counts, breadth and
+  the is_a closure, so it is a cross-cutting Dan decision (Ready G3.17-go-refresh). No person checked the one live mark.
+
 ## 2026-12-18 (G2.9h batch 1: case-report symptoms for inborn errors with no database disease)
 
 - **Inborn-errors share 466 to 476 of 559 (83.4 to 85.2 percent).** For an IUIS row that has a step but no disease in

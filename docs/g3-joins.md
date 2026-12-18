@@ -2801,6 +2801,44 @@ Rerun (cached, so free): as G3.8c's commands, with the 35 `G-` ids in OTHER_IDS 
     uv run python scripts/diseases/render_joins.py ...      # as G3.8c
     uv run python scripts/diseases/render_step_chains.py ... # as G3.8i, --treatments
 
+## G3.17-gaf: the GO annotation's own PMIDs as the first (and only) source
+
+**Test, not a change.** Would the PMID the human GAF cites behind each gene placement reach the 2-paper bar on its
+own, before (or instead of) the free PubMed search? For type 2 diabetes's 14 GO-placed genes with no sound quote
+(ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1).
+
+**The seeding already exists.** `gene_steps.py` reads the pinned human GAF (`bl.fetch("gaf")`, UniProt 2026-07-28) and
+`gene_links.py` writes each link's `seed_pmids` from the experimental PMIDs (`EXP`/`IDA`/`IMP`/... ) on the term that
+placed the gene. `link_evidence.py run` reads those seed papers first and searches only when they leave the link
+short (`run_link`); `--max-papers 0` reads the seeds and never searches. So "GAF papers alone" is one command, no new
+option:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/type_2_diabetes_join_links.json \
+        --ids G-ACSL1,G-FBXW7,G-FGFR4,G-HNF4A,G-IGF1R,G-IL12B,G-LPL,G-MTNR1B,G-NKX6-1,G-PDE3A,G-PGM1,G-PNPLA3,G-PTPN22,G-WFS1 \
+        --out OUT --searcher-model haiku --checker-model haiku --max-papers 0
+
+**Result: 0 of 14 reach the bar from GAF papers alone, the same 0 as the 12-paper search, for $0.002 (cached).** No
+Haiku-sound support on any seed paper, so there was nothing for the Opus recheck to see.
+
+- **6 of the 14 have no GAF seed at all** (FGFR4, HNF4A, IGF1R, NKX6-1, PDE3A, PGM1): the pinned snapshot places them
+  only by homology or electronic annotation (`ISS`/`IEA`/`IBA`) or by an author statement (`TAS`, which the
+  experimental-only filter drops), so the GAF cites no experimental paper. `--max-papers 0` reads nothing for them.
+- **The 8 with a GAF seed give 0 sound supports.** Four (IL12B, LPL, PNPLA3, WFS1) yield no proposed quote from the
+  seed abstract; four (ACSL1, FBXW7, MTNR1B, PTPN22) propose quotes the checker marks irrelevant. These sit on weak
+  steps (adipose-tissue inflammation, mitochondrial dysfunction): the annotation paper shows the gene in a process,
+  never that the gene changes the disease step.
+
+So for this set the free search was never the bottleneck — the papers (seed or searched) do not state these
+gene-to-step links. GAF PMIDs are not a cheaper better first source here, and they are already tried first anyway.
+
+**The real lever is a stale snapshot, not a new route.** A QuickGO spot-check of live GO (2026-12) finds experimental
+PMIDs on the exact placing terms that the 2026-07-28 GAF lacks for the 6 "no seed" genes, e.g. FGFR4 → PMID 17664243
+(`involved_in GO:0042593`, IMP), HNF4A → 15761495, IGF1R → 19406747, NKX6-1 → 21108535, ACSL1 → 23024797. Fed as a
+seed, FGFR4's 17664243 ("FGFR4-deficient mice ... features of metabolic syndrome that include ... hyperglycemia")
+is Haiku-sound. Refreshing the pinned GO/GAF release would add seeds for a few of these; a `--seed-pmids-from-gaf`
+option would not, because it would read the same stale snapshot that `gene_links.py` already reads. See Ready
+("G3.17-go-refresh").
+
 ## G3.17l: one writer for gene join links
 
 **`scripts/diseases/gene_steps.py links <slug>`** writes a disease's gene join links from `gene_steps.tsv` into
