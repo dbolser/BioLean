@@ -52,6 +52,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - C16-b split heavy filter proofs (Opus, coordinator 2026-12-18 02:3x UTC)
 - G1.9i-a products and quotients in Formula (Opus, coordinator 2026-12-18 02:5x UTC)
+- G2.19f-a processes reviews round (Opus, coordinator 2026-12-18 04:5x UTC)
 
 ## Ready
 
