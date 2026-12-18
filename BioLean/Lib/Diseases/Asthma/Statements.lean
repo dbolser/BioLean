@@ -85,6 +85,7 @@ def st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_type2ImmuneResponseTh
   text := "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers type 2 immune response / th2 signaling"
   claim := .effect s_sirt1MediatedNADSignalingAndProtectiveDeacetylation .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
   evidence := [
+    { pmid := 38938285, year := 2024, kind := .mechanistic, polarity := .refutes, note := "Consequently, activation of SIRT1 can directly upregulate the expression of phosphorylated STAT6 and GATA3, which are Th2 cell specific transcription factor." },
     { pmid := 42181267, year := 2026, kind := .review, polarity := .supports, note := "In CD4+ T cells, SIRT1 functions as a critical suppressor of Th2 responses, as T cell-specific SIRT1 knockout mice exhibit exacerbated allergic inflammation with increased Th2 cell differentiation and cytokine production through the AMPK-mTORC2-SOCS5 axis, which normally restrains IL-4-STAT6-GATA3 signaling." }
   ]
 
@@ -137,6 +138,13 @@ def st_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception_type2ImmuneResponseT
     { pmid := 42959674, year := 2026, kind := .review, polarity := .supports, note := "Rhinovirus infection may amplify epithelial cytokine signaling and type 2 inflammatory responses, particularly in children with established allergic sensitization, thereby contributing to recurrent wheezing and persistence of asthma-prone phenotypes [24]." }
   ]
 
--- st_houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling_airwayInflammation: no sound quote, no statement.
+def st_houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling_airwayInflammation : Statement where
+  id := "st_houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling_airwayInflammation"
+  text := "house dust mite allergen protease-induced epithelial oxidant signaling raises airway inflammation"
+  claim := .effect s_houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling .pos (.phenotype s_airwayInflammation)
+  evidence := [
+    { pmid := 42219575, year := 2026, kind := .mechanistic, polarity := .supports, note := "Chronic house dust mite (HDM) exposure induces airway inflammation, epithelial injury, leukocyte recruitment, and structural remodeling in both male and female lungs." },
+    { pmid := 42478233, year := 2026, kind := .mechanistic, polarity := .supports, note := "Acute allergic airway inflammation was triggered by five consecutive i.n. challenges with 10 µg HDM extract (Greer Laboratories) in 40 µL PBS under sevoflurane anesthesia on days 8, 9, 10, 11, and 12." }
+  ]
 
 end BioLean.Diseases.Asthma
