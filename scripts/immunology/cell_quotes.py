@@ -96,7 +96,13 @@ file (`--max-papers 48 --per-query 12`):
 G2.19f pins, in its own block of cell_function_candidates.tsv, processes no GO annotation line states whose GO logical
 definition names a G2 cell (docs/g2-processes-route.md, route f): the definition's cell and process, seeded with the GO
 definition's papers. The cell may already have functions; a sound quote counts the process for the processes share.
-Batch N's run goes into immune_cells-functions-g2.19f (`--ids` the block's links, `sound --round g2.19f`).
+Batch N's run goes into immune_cells-functions-g2.19f (`--ids` the block's links, `sound --round g2.19f`). A cell an
+earlier block already holds gets a statement of its own for the batch's rows (`-function2`), so batch 1's statements and
+marks stay as they are; batch 2 runs with `--search-anyway`, so a statement whose seeds settle one process still
+searches for the others.
+Batch 3 runs the same way. Its reviews round rereads batch 2's processes (`block-reviews --block "G2.19f batch 2"`,
+round g2.19f2-reviews): for a G2.19f block the round keys on the process, not the cell, so a cell with other functions
+confirmed still has its missed processes reread, each statement cut to them.
 
 Mouse sorting gates (task G2.18g). Group-F cells have a CL marker axiom but no function and no paper (their CL
 definitions cite only ImmGen's site), so `links` never lists them. The `# G2.18g sample` block of
@@ -171,6 +177,7 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.18b2-reviews': EVIDENCE / 'immune_cells-g2.18b2-reviews',
           'g2.18b3': EVIDENCE / 'immune_cells-markers-g2.18b3',
           'g2.19f': EVIDENCE / 'immune_cells-functions-g2.19f',
+          'g2.19f2-reviews': EVIDENCE / 'immune_cells-g2.19f2-reviews',
           'g2.18g': EVIDENCE / 'immune_cells-gates',
           'g2.18g-functions': EVIDENCE / 'immune_cells-functions-g2.18g'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
@@ -181,7 +188,9 @@ CANDIDATE_LINEAGE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_lineage
 GATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_gate_links.json'  # G2.18g: is_a and marker of group-F cells
 GATE_BLOCK = 'G2.18g sample'  # the block of CANDIDATES whose cells `gates` writes
 ALL_LINKS = (LINKS, CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS, CANDIDATE_LINEAGE_LINKS, GATE_LINKS)  # every links file `pin` reads
-REVIEW_BLOCKS = ('G2.18d batch 1', 'G2.18d batch 2', 'G2.18b batch 2', 'G2.18d batch 3')  # blocks of both candidate files whose short cells `block-reviews` rereads
+REVIEW_BLOCKS = ('G2.18d batch 1', 'G2.18d batch 2', 'G2.18b batch 2', 'G2.18d batch 3',
+                 'G2.19f batch 2')  # blocks of both candidate files whose short cells `block-reviews` rereads
+PROCESS_BLOCK = 'G2.19f'  # a block for the processes share: `block-reviews` rereads its processes, not its cells
 # cells a block's reviews round leaves out: the cycling cells' searches ran dry at 9 to 32 papers on Ki-67 and TOP2A;
 # they need new queries, not more papers (G2.18b)
 REVIEW_SKIP = {'G2.18b batch 2': {'CL:4033078', 'CL:4033077', 'CL:4033070', 'CL:4033072'}}
@@ -284,26 +293,34 @@ def statements(built, need_of=None):
 
 
 def candidate_rows():
-    """The pinned candidate functions (G2.17h), in file order."""
+    """The pinned candidate functions (G2.17h), in file order, each with `block`: the comment line above it."""
+    block = ['']
+    def lines(f):
+        for l in f:
+            if l.startswith('#'): block[0] = l[1:].strip()
+            else: yield l
     with open(CANDIDATES, newline='', encoding='utf-8') as f:
-        return list(csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'))
+        return [r | {'block': block[0]} for r in csv.DictReader(lines(f), delimiter='\t')]
 
 
 def candidate_statements(terms, hub):
     """One `function` statement per cell of CANDIDATES: its objects the cell's candidate GO processes (capable_of),
-    its seeds the candidates' papers, then the cell's definition, comment and HuBMAP papers, at most SEEDS."""
-    by = collections.defaultdict(list)
+    its seeds the candidates' papers, then the cell's definition, comment and HuBMAP papers, at most SEEDS. A cell's
+    rows in a later block than its first make a statement of their own (id `-function2`, `-function3`, ...), so a new
+    batch never changes, or reruns, a statement an earlier batch searched (G2.19f batch 2)."""
+    by, blocks = collections.defaultdict(list), collections.defaultdict(list)
     for r in candidate_rows():
         if terms[r['cell']]['name'] != r['label']: sys.exit(f'{r["cell"]}: CL names it {terms[r["cell"]]["name"]!r}')
-        by[r['cell']].append(r)
+        if r['block'] not in blocks[r['cell']]: blocks[r['cell']].append(r['block'])
+        by[r['cell'], blocks[r['cell']].index(r['block'])].append(r)
     links = []
-    for c, rows in by.items():
+    for (c, n), rows in by.items():
         syn = synonyms(terms[c])
         meaning = definition(terms[c]) + (f' Also called: {"; ".join(syn)}.' if syn else '')
         own = [p for r in rows for p in (r['seed_pmids'] or '').split('|') if p]
         hubp = [str(p) for _, (_, ev) in sorted(hub.get(c, {}).items()) for p, *_ in ev]
         kin = [str(p) for p in ic.def_refs(terms[c]) if isinstance(p, int)] + [str(p) for p in comment_pmids(terms[c])]
-        links.append({'id': f'{c.replace(":", "_")}-function', 'kind': 'cell', 'agent': terms[c]['name'],
+        links.append({'id': f'{c.replace(":", "_")}-function' + (str(n + 1) if n else ''), 'kind': 'cell', 'agent': terms[c]['name'],
                       'effect': 'function', 'targets': [r['go_label'] for r in rows], 'need': 1, 'meaning': meaning,
                       'seed_pmids': list(dict.fromkeys(own + kin + hubp))[:SEEDS], 'cell': c,
                       'objects': {r['go_label']: {'rel': 'RO:0002215', 'curie': r['go_id']} for r in rows}})
@@ -475,21 +492,46 @@ def block_round(block):
     return f'{slug}-reviews', ROOT / 'data' / 'immunology' / f'cell_{slug}_review_links.json'
 
 
-def cmd_block_reviews(block, check):
-    """G2.18d: the candidate marker and function statements of `block`'s cells that no other round confirmed,
-    unseeded, every query limited to reviews (G2.16d's round), into the round's directory (block_round)."""
-    this, out_file = block_round(block)
-    if this not in ROUNDS: sys.exit(f'add round {this} to ROUNDS first')
-    links = [k for f in (MARKER_CANDIDATE_LINKS, CANDIDATE_LINKS) for k in json.loads(f.read_text(encoding='utf-8'))['links']]
-    cells = (set(block_cells(ic.MARKER_CANDIDATES, block)) | set(block_cells(CANDIDATES, block))) - REVIEW_SKIP.get(block, set())
-    every = [k for f in ALL_LINKS if f.exists()
-             for k in json.loads(f.read_text(encoding='utf-8'))['links']]
-    have = set()  # not this round's own confirmations, so the file does not change once it has run
+def confirmed_elsewhere(this):
+    """(cell, statement, object) of the quotes every round but `this` confirmed (human or unstated species), so a
+    round's links file does not change once it has run."""
+    every = [k for f in ALL_LINKS if f.exists() for k in json.loads(f.read_text(encoding='utf-8'))['links']]
+    have = set()
     for rnd, d in ROUNDS.items():
         if rnd != this and (opus_dir(d) / 'marks.tsv').exists():
-            have |= {(r['cell'], r['statement']) for r in confirmed(every, read_tsv(d / 'marks.tsv'),
+            have |= {(r['cell'], r['statement'], r['object']) for r in confirmed(every, read_tsv(d / 'marks.tsv'),
                      read_tsv(opus_dir(d) / 'marks.tsv'), rejected_pairs()) if r['species'] in ic.QUOTE_SPECIES}
-    out = [k | {'seed_pmids': []} for k in links if k['cell'] in cells and (k['cell'], k['effect']) not in have]
+    return have
+
+
+def block_review_links(block, have):
+    """The statements `block-reviews` rereads, unseeded. A cells block (G2.18): each file's statements of the cells of
+    its own block (a cell's statement from another block stays out) with no confirmed quote. A processes block
+    (G2.19f): the block's own (cell, process) rows with no confirmed quote, each statement cut to those objects,
+    since its cells may have other functions and only the process counts."""
+    skip = REVIEW_SKIP.get(block, set())
+    if block.startswith(PROCESS_BLOCK):
+        pairs = {(r['cell'], r['go_id']) for r in candidate_rows() if r['block'].startswith(block)}
+        out = []
+        for k in json.loads(CANDIDATE_LINKS.read_text(encoding='utf-8'))['links']:
+            objs = {t: o for t, o in k['objects'].items() if (k['cell'], o['curie']) in pairs
+                    and (k['cell'], k['effect'], o['curie']) not in have}
+            if objs: out.append(k | {'targets': list(objs), 'objects': objs, 'seed_pmids': []})
+        return out
+    links = [k for f, cells in ((MARKER_CANDIDATE_LINKS, set(block_cells(ic.MARKER_CANDIDATES, block)) - skip),
+                                (CANDIDATE_LINKS, set(block_cells(CANDIDATES, block)) - skip))
+             for k in json.loads(f.read_text(encoding='utf-8'))['links'] if k['cell'] in cells]
+    stated = {(c, s) for c, s, _ in have}
+    return [k | {'seed_pmids': []} for k in links if (k['cell'], k['effect']) not in stated]
+
+
+def cmd_block_reviews(block, check):
+    """G2.18d: the candidate marker and function statements of `block`'s cells that no other round confirmed,
+    unseeded, every query limited to reviews (G2.16d's round), into the round's directory (block_round). G2.19f: the
+    block's processes no round confirmed (block_review_links)."""
+    this, out_file = block_round(block)
+    if this not in ROUNDS: sys.exit(f'add round {this} to ROUNDS first')
+    out = block_review_links(block, confirmed_elsewhere(this))
     text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'query_filter': REVIEW_FILTER, 'links': out},
                       indent=1, ensure_ascii=False) + '\n'
     if check:
@@ -499,7 +541,7 @@ def cmd_block_reviews(block, check):
         out_file.write_text(text, encoding='utf-8')
     by = collections.Counter(k['effect'] for k in out)
     print(f'{len(out)} statements of {block} without a confirmed quote ({", ".join(f"{k} {v}" for k, v in sorted(by.items()))}), '
-          f'{len({k["cell"] for k in out})} cells, reviews only')
+          f'{len({k["cell"] for k in out})} cells, {sum(len(k["targets"]) for k in out)} objects, reviews only')
 
 
 def gate_statements(built):
@@ -573,7 +615,12 @@ def cmd_sound(rnd):
 
 def confirmed(links, haiku, opus, rejected=()):
     """Rows of QUOTES: quotes both Haiku and Opus marked sound and supporting, for the object Opus names, less the
-    (link, pmid) pairs in `rejected`."""
+    (link, pmid) pairs in `rejected`, in the order of `links`."""
+    return [r for _, r in confirmed_by_link(links, haiku, opus, rejected)]
+
+
+def confirmed_by_link(links, haiku, opus, rejected=()):
+    """`confirmed`'s rows, each beside the id of its link, sorted by the link's place in `links`."""
     by_id, rejected = {k['id']: k for k in links}, set(rejected)
     hk = {(r['link'], r['pmid'], r['quote']): r for r in haiku if r['sound'] == 'yes' and r['mark'] == 'supports'}
     out = []
@@ -583,11 +630,11 @@ def confirmed(links, haiku, opus, rejected=()):
         if (r['link'], r['pmid']) in rejected: continue
         k = by_id[r['link']]
         o = k['objects'][r['object']]
-        out.append({'cell': k['cell'], 'label': k['agent'], 'statement': k['effect'], 'rel': o['rel'], 'object': o['curie'],
-                    'object_label': r['object'], 'pmid': r['pmid'], 'year': r['year'], 'species': r['species'],
-                    'quote': r['quote'], 'haiku_reason': h['reason'], 'opus_reason': r['reason']})
+        out.append((r['link'], {'cell': k['cell'], 'label': k['agent'], 'statement': k['effect'], 'rel': o['rel'],
+                    'object': o['curie'], 'object_label': r['object'], 'pmid': r['pmid'], 'year': r['year'],
+                    'species': r['species'], 'quote': r['quote'], 'haiku_reason': h['reason'], 'opus_reason': r['reason']}))
     order = {k['id']: i for i, k in enumerate(links)}
-    out.sort(key=lambda x: (order[f'{x["cell"].replace(":", "_")}-{x["statement"].replace("_", "")}'], x['object'], int(x['pmid'])))
+    out.sort(key=lambda x: (order[x[0]], x[1]['object'], int(x[1]['pmid'])))
     return out
 
 
@@ -600,12 +647,13 @@ def cmd_pin():
     rows, seen = [], set()
     for d in ROUNDS.values():  # a review round's statements are first-round statements under the same ids
         if not (opus_dir(d) / 'marks.tsv').exists(): continue
-        for r in confirmed(links, read_tsv(d / 'marks.tsv'), read_tsv(opus_dir(d) / 'marks.tsv'), rejected):
+        for link, r in confirmed_by_link(links, read_tsv(d / 'marks.tsv'), read_tsv(opus_dir(d) / 'marks.tsv'), rejected):
             if (key := (r['cell'], r['statement'], r['pmid'], r['quote'])) not in seen:
                 seen.add(key)
-                rows.append(r)
+                rows.append((link, r))
     order = {k['id']: i for i, k in enumerate(links)}
-    rows.sort(key=lambda x: (order[f'{x["cell"].replace(":", "_")}-{x["statement"].replace("_", "")}'], x['object'], int(x['pmid'])))
+    rows.sort(key=lambda x: (order[x[0]], x[1]['object'], int(x[1]['pmid'])))
+    rows = [r for _, r in rows]
     with open(QUOTES, 'w', newline='', encoding='utf-8') as f:
         f.write('# G2.16b, G2.16d, G2.17h, G2.18a, G2.18b, G2.18c, G2.18d and G2.18g quotes Haiku and Opus both marked sound (scripts/immunology/cell_quotes.py pin); '
                 'species is that of the cells the quote is about\n')

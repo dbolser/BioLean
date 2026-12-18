@@ -41,7 +41,7 @@ marker, 317 with a function, 289 with all three. The plan's G2 cells layer count
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 399 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-264 of 576 (`with_all_paper`); without mouse evidence, 210. -/
+264 of 576 (`with_all_paper`); without mouse evidence, 212. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -5171,7 +5171,7 @@ theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmp
     289 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 399 := by decide +kernel
 theorem with_all_paper : (cells.filter Cell.withPaper).length = 264 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 210 :=
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 212 :=
   by decide +kernel
 
 end BioLean.Immune.CL

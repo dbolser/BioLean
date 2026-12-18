@@ -7899,3 +7899,38 @@ treatment 1 of 1 and steps 10 of 11 as before.
           --link-workers 2 --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean
       uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json \
           BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean
+
+## G3.17c: asthma, the last two GO-placed genes (TNFRSF11A, RUNX1)
+
+**Both are now linked on airway remodeling; neither reaches the 2-paper bar, so asthma genes stay 10 of 124.** G3.8c
+had linked 29 of the 31 curated GO-placed genes. `gene_steps.py links asthma` wrote the last two after a decision row
+gave RUNX1 a sign (GO had only bare "regulation of connective tissue replacement", GO:1905203; signed raises as a
+pro-fibrotic transcription factor). TNFRSF11A kept the GO sign (raises) although GO places it by positive regulation
+of bone resorption (GO:0045780, off-tissue). Open Europe PMC/PubMed search, Haiku searcher and checker at 12 papers a
+link, Opus recheck of every found quote.
+
+- **TNFRSF11A: 1 sound supporting paper, one short.** PMID 39155739 (2024): Tnfrsf11a +/- mice attenuate HDM-induced
+  airway-remodeling protein expression — a direct asthma airway-remodeling result, so the fit is good despite the
+  bone-resorption GO basis. The axis-summary quote from the same paper and a COPD/emphysema paper (42375605) were
+  rejected (names the ligand+receptor axis, not the gene; wrong disease step). Linked, unsupported.
+- **RUNX1: 0 sound.** Its one quote (silencing RUNX1 inhibited EMT in bronchial epithelial cells, 41152768) names EMT,
+  a neighbouring process, not the remodeling step. Linked, unsupported.
+
+**Next step (G3.17c-next):** a 2nd independent RANKL/RANK -> asthma-remodeling paper would join TNFRSF11A.
+
+## G3.17o: coronary artery disease, the 17 genes the other routes newly place
+
+**One of the 17 is kept (PROCR); CAD genes 4 -> 5 of 154 (2.6 -> 3.2 percent), the lowest CAD share.** The 17 (G3.17k)
+are placed only through Reactome's top-level "Extracellular matrix organization" (plaque/atheroma, steps 4-5) or
+"Hemostasis" (thrombosis, step 6), or IEA GO (ANGPTL4). The three with a real mechanism and a clear step-6 sign were
+hand-linked and searched (same Haiku-then-Opus route, 12 papers): PROCR (EPCR, lowers coagulation), GUCY1A1 (soluble
+guanylate cyclase, lowers), PDE5A (raises).
+
+- **PROCR joins (2 papers).** PMIDs 41892356 and 21845431 state EPCR's normal product lowers coagulation by driving
+  protein C activation. Added as a hand link beside G3.17b's 36.
+- **GUCY1A1 and PDE5A dropped.** 12 papers each, 0 quotable "gene changes coagulation" sentences (their CAD evidence
+  is vascular tone, platelet function and GWAS); no hand link kept.
+- **The other 14 not searched:** digestive-enzyme (CTRB1, CTRB2), ion-pump (ATP1B1, ATP2B1) and structural
+  collagen/ECM genes (COL6A3, FBN2, ITGB5, ADAM19, HTRA1, SERPINA1, PRKCE, DOCK5, PECAM1, ANGPTL4) reach a step only
+  through a top-level Reactome pathway more than 1 percent of proteins share — the placements the breadth cut exists
+  to stop. No Reactome gene route was built, per G3.17k.

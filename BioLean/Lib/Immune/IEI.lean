@@ -23,10 +23,10 @@ term a paper states, its quote checked by two models (task G2.9f); a row no data
 row's own disease (a `BIOLEAN:iei.` id) and one term its case reports state, checked the same way (task G2.9h).
 Cell counts link entries from the IUIS workbook to the existing CL types (task G2.9e).
 
-G2 inborn-errors share: 476 of 559 rows have a broken step and an immune symptom, each with a paper.
+G2 inborn-errors share: 489 of 559 rows have a broken step and an immune symptom, each with a paper.
 Beside it: 540 rows with a step (262 from immune GO processes, 223 from the gene's other
-GO processes, 34 from UniProt, 12 from Reactome, 9 from papers), 477 with a symptom (411 from HPO, 18 from Orphanet,
-9 from GeneReviews, 39 from checked papers). -/
+GO processes, 34 from UniProt, 12 from Reactome, 9 from papers), 490 with a symptom (411 from HPO, 18 from Orphanet,
+9 from GeneReviews, 52 from checked papers). -/
 
 namespace BioLean.Immune.IEI
 open BioLean
@@ -154,10 +154,10 @@ def row012 : Row :=
 
 /-- ALPI / ALPI deficiency / T7.3 -/
 def row013 : Row :=
-  { id := "ALPI / ALPI deficiency / T7.3", gene := some NCBIGene_248, diseases := [],
-    cause := [],
+  { id := "ALPI / ALPI deficiency / T7.3", gene := some NCBIGene_248, diseases := [BIOLEAN_iei_ALPI_deficiency_AR],
+    cause := [causes NCBIGene_248 BIOLEAN_iei_ALPI_deficiency_AR [iuis "case_report"]],
     steps := GO.reactome_UniProtKB_P09923.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_ALPI_deficiency_AR,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -253,10 +253,10 @@ def row022 : Row :=
 
 /-- ATG4A / ATG4A / T6.4 -/
 def row023 : Row :=
-  { id := "ATG4A / ATG4A / T6.4", gene := some NCBIGene_115201, diseases := [],
-    cause := [],
+  { id := "ATG4A / ATG4A / T6.4", gene := some NCBIGene_115201, diseases := [BIOLEAN_iei_ATG4A_AD],
+    cause := [causes NCBIGene_115201 BIOLEAN_iei_ATG4A_AD [iuis "case_report"]],
     steps := GO.other_UniProtKB_Q8WYN0.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_ATG4A_AD,
     cellCounts := [
       cellCount CL.CL_0000236 "B cell count" "Normal",
       cellCount CL.CL_0000775 "Neutrophil count" "Normal"] }
@@ -1112,10 +1112,10 @@ def row106 : Row :=
 
 /-- CRACR2A / CRACR2A deficiency / T2.8 -/
 def row107 : Row :=
-  { id := "CRACR2A / CRACR2A deficiency / T2.8", gene := some NCBIGene_84766, diseases := [],
-    cause := [],
+  { id := "CRACR2A / CRACR2A deficiency / T2.8", gene := some NCBIGene_84766, diseases := [BIOLEAN_iei_CRACR2A_deficiency_AR],
+    cause := [causes NCBIGene_84766 BIOLEAN_iei_CRACR2A_deficiency_AR [iuis "case_report"]],
     steps := GO.gene_UniProtKB_Q9BSW2.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_CRACR2A_deficiency_AR,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Mild CD4 T cell lymphopenia (low naïve CD4 T). Normal NK cell numbers",
       cellCount CL.CL_0000236 "B cell count" "Normal B cell numbers, low switched memory B cells",
@@ -1855,10 +1855,10 @@ def row179 : Row :=
 
 /-- GINS4 / GINS4 deficiency / T2.2 -/
 def row180 : Row :=
-  { id := "GINS4 / GINS4 deficiency / T2.2", gene := some NCBIGene_84296, diseases := [],
-    cause := [],
+  { id := "GINS4 / GINS4 deficiency / T2.2", gene := some NCBIGene_84296, diseases := [BIOLEAN_iei_GINS4_deficiency_AR],
+    cause := [causes NCBIGene_84296 BIOLEAN_iei_GINS4_deficiency_AR [iuis "case_report"]],
     steps := GO.other_UniProtKB_Q9BRT9.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_GINS4_deficiency_AR,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -1867,10 +1867,10 @@ def row180 : Row :=
 
 /-- GTF3A / GTF3A deficiency / T6.4 -/
 def row181 : Row :=
-  { id := "GTF3A / GTF3A deficiency / T6.4", gene := some NCBIGene_2971, diseases := [],
-    cause := [],
+  { id := "GTF3A / GTF3A deficiency / T6.4", gene := some NCBIGene_2971, diseases := [BIOLEAN_iei_GTF3A_deficiency_AR],
+    cause := [causes NCBIGene_2971 BIOLEAN_iei_GTF3A_deficiency_AR [iuis "case_report"]],
     steps := GO.other_UniProtKB_Q92664.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_GTF3A_deficiency_AR,
     cellCounts := [] }
 
 /-- HAVCR2 / Tim-3 deficiency / T7.3 -/
@@ -2080,10 +2080,10 @@ def row201 : Row :=
 
 /-- IKBKE / IKBKE deficiency / T6.4 -/
 def row202 : Row :=
-  { id := "IKBKE / IKBKE deficiency / T6.4", gene := some NCBIGene_9641, diseases := [],
-    cause := [],
+  { id := "IKBKE / IKBKE deficiency / T6.4", gene := some NCBIGene_9641, diseases := [BIOLEAN_iei_IKBKE_deficiency_AD],
+    cause := [causes NCBIGene_9641 BIOLEAN_iei_IKBKE_deficiency_AD [iuis "case_report"]],
     steps := GO.gene_UniProtKB_Q14164.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_IKBKE_deficiency_AD,
     cellCounts := [] }
 
 /-- IKBKG / EDA-ID due to NEMO /IKBKG deficiency (ectodermal dysplasia, immune deficiency) / T2.7 -/
@@ -2570,10 +2570,10 @@ def row250 : Row :=
 
 /-- ITPKB / ITPKB deficiency / T1.1 -/
 def row251 : Row :=
-  { id := "ITPKB / ITPKB deficiency / T1.1", gene := some NCBIGene_3707, diseases := [],
-    cause := [],
+  { id := "ITPKB / ITPKB deficiency / T1.1", gene := some NCBIGene_3707, diseases := [BIOLEAN_iei_ITPKB_deficiency_AR],
+    cause := [causes NCBIGene_3707 BIOLEAN_iei_ITPKB_deficiency_AR [iuis "case_report"]],
     steps := GO.other_UniProtKB_P27987.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_ITPKB_deficiency_AR,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Very low",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -3104,10 +3104,10 @@ def row303 : Row :=
 
 /-- NFAT5 / NFAT5 haploinsufficiency / T4.5 -/
 def row304 : Row :=
-  { id := "NFAT5 / NFAT5 haploinsufficiency / T4.5", gene := some NCBIGene_10725, diseases := [],
-    cause := [],
+  { id := "NFAT5 / NFAT5 haploinsufficiency / T4.5", gene := some NCBIGene_10725, diseases := [BIOLEAN_iei_NFAT5_haploinsufficiency_AD],
+    cause := [causes NCBIGene_10725 BIOLEAN_iei_NFAT5_haploinsufficiency_AD [iuis "case_report"]],
     steps := GO.other_UniProtKB_O94916.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_NFAT5_haploinsufficiency_AD,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -3290,10 +3290,10 @@ def row321 : Row :=
 
 /-- NOS2 / NOS2 deficiency / T6.3 -/
 def row322 : Row :=
-  { id := "NOS2 / NOS2 deficiency / T6.3", gene := some NCBIGene_4843, diseases := [],
-    cause := [],
+  { id := "NOS2 / NOS2 deficiency / T6.3", gene := some NCBIGene_4843, diseases := [BIOLEAN_iei_NOS2_deficiency_AR],
+    cause := [causes NCBIGene_4843 BIOLEAN_iei_NOS2_deficiency_AR [iuis "case_report"]],
     steps := GO.gene_UniProtKB_P35228.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_NOS2_deficiency_AR,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Low CD4 T cells",
       cellCount CL.CL_0000236 "B cell count" "Low",
@@ -4100,10 +4100,10 @@ def row404 : Row :=
 
 /-- RIPK3 / RIPK3 deficiency / T6.4 -/
 def row405 : Row :=
-  { id := "RIPK3 / RIPK3 deficiency / T6.4", gene := some NCBIGene_11035, diseases := [],
-    cause := [],
+  { id := "RIPK3 / RIPK3 deficiency / T6.4", gene := some NCBIGene_11035, diseases := [BIOLEAN_iei_RIPK3_deficiency_AR],
+    cause := [causes NCBIGene_11035 BIOLEAN_iei_RIPK3_deficiency_AR [iuis "case_report"]],
     steps := GO.other_UniProtKB_Q9Y572.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_RIPK3_deficiency_AR,
     cellCounts := [] }
 
 /-- RMRP / Cartilage hair hypoplasia (CHH) / T2.4 -/
@@ -4538,10 +4538,10 @@ def row449 : Row :=
 
 /-- SRP19 / SRP19 deficiency / T5.1 -/
 def row450 : Row :=
-  { id := "SRP19 / SRP19 deficiency / T5.1", gene := some NCBIGene_6728, diseases := [],
-    cause := [],
+  { id := "SRP19 / SRP19 deficiency / T5.1", gene := some NCBIGene_6728, diseases := [BIOLEAN_iei_SRP19_deficiency_AR],
+    cause := [causes NCBIGene_6728 BIOLEAN_iei_SRP19_deficiency_AR [iuis "case_report"]],
     steps := GO.reactome_UniProtKB_P09132.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_SRP19_deficiency_AR,
     cellCounts := [
       cellCount CL.CL_0000775 "Neutrophil count" "Low"] }
 
@@ -4564,10 +4564,10 @@ def row452 : Row :=
 
 /-- SRPRA / SRPRA deficiency / T5.1 -/
 def row453 : Row :=
-  { id := "SRPRA / SRPRA deficiency / T5.1", gene := some NCBIGene_6734, diseases := [],
-    cause := [],
+  { id := "SRPRA / SRPRA deficiency / T5.1", gene := some NCBIGene_6734, diseases := [BIOLEAN_iei_SRPRA_deficiency_AR],
+    cause := [causes NCBIGene_6734 BIOLEAN_iei_SRPRA_deficiency_AR [iuis "case_report"]],
     steps := GO.uniprot_UniProtKB_P08240.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_SRPRA_deficiency_AR,
     cellCounts := [] }
 
 /-- STAT1 / STAT1 GOF / T6.6 -/
@@ -5250,10 +5250,10 @@ def row522 : Row :=
 
 /-- TRIM22 / TRIM22 / T7.3 -/
 def row523 : Row :=
-  { id := "TRIM22 / TRIM22 / T7.3", gene := some NCBIGene_10346, diseases := [],
-    cause := [],
+  { id := "TRIM22 / TRIM22 / T7.3", gene := some NCBIGene_10346, diseases := [BIOLEAN_iei_TRIM22_AR],
+    cause := [causes NCBIGene_10346 BIOLEAN_iei_TRIM22_AR [iuis "case_report"]],
     steps := GO.other_UniProtKB_Q8IYM9.statements,
-    symptoms := [],
+    symptoms := symptoms_BIOLEAN_iei_TRIM22_AR,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -6178,8 +6178,8 @@ def rows : List Row := [
 /-! The counts the script printed, checked by the kernel. -/
 theorem rows_length : rows.length = 559 := by decide +kernel
 theorem with_steps : (rows.filter (hasPaper ·.steps)).length = 540 := by decide +kernel
-theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 477 := by decide +kernel
-theorem with_paper : (rows.filter Row.withPaper).length = 476 := by decide +kernel
+theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 490 := by decide +kernel
+theorem with_paper : (rows.filter Row.withPaper).length = 489 := by decide +kernel
 theorem with_cell_counts : (rows.filter (! ·.cellCounts.isEmpty)).length = 461 := by decide +kernel
 theorem cell_count_entries : (rows.flatMap Row.cellCounts).length = 1110 := by decide +kernel
 

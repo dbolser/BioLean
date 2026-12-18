@@ -479,6 +479,20 @@ def test_g2_18b_reviews_round_skips_the_cycling_cells():
     assert cq.REVIEW_SKIP['G2.18b batch 2'] <= set(cq.block_cells(cq.ic.MARKER_CANDIDATES, 'G2.18b batch 2'))
 
 
+def test_g2_19f_reviews_round_rereads_processes_not_cells():
+    """G2.19f's reviews round rereads the block's processes left without a confirmed quote, each statement cut to
+    those objects and unseeded, though its cells (T cell, basophil) have other functions confirmed (G2.19f batch 3)."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import cell_quotes as cq
+    rnd, path = cq.block_round('G2.19f batch 2')
+    assert rnd in cq.ROUNDS and path == DATA / 'cell_g2.19f2_review_links.json'
+    links = json.loads(path.read_text(encoding='utf-8'))['links']
+    rows = {(r['cell'], r['go_id']) for r in cq.candidate_rows() if r['block'].startswith('G2.19f batch 2')}
+    got = {(k['cell'], o['curie']) for k in links for o in k['objects'].values()}
+    assert got and got <= rows and all(k['seed_pmids'] == [] and list(k['objects']) == k['targets'] for k in links)
+    assert ('CL:0000084', 'GO:0002517') in got  # T cell tolerance induction, though T cell has other functions
+
+
 def test_gate_links_pair_each_sample_cell_with_its_candidate_function():
     """G2.18g: every cell of the sample block has an is_a and a marker statement in the gate links and a function
     statement in the candidate links; no two kin cells of the block share a candidate GO process (D9)."""
