@@ -11182,10 +11182,16 @@ mechanism on its step, the on-target PMIDs spliced into the link's `seed_pmids`,
   beta-cell) causal paper exists in the open set. The next lever for the MS genes is a `meaning` that admits general
   T-cell-activation evidence (a rule decision, not a search), not more seeding.
 - **Cautions.** No person has checked the marks. IL10's support is a 1994 NOD study; the link is genuinely dual
-  (systemic IL-10 protective, local pancreatic IL-10 harmful), hence contested. Cost ~$0.77 (two seeds-only runs; the
-  `review` step makes no model call).
+  (systemic IL-10 protective, local pancreatic IL-10 harmful), hence contested. The second support `8181185` is
+  insulitis-framed ("reduced the severity of insulitis, prevented cellular infiltration of islet cells, and promoted
+  normal insulin production by beta cells") and the Opus checker called it a borderline call, since the quote does not
+  use the word "destruction"; it is kept because there is no separate insulitis step (insulitis is the immune
+  infiltration that is step #6 Autoimmune Destruction of Beta Cells) and the already-accepted support `25998958` uses
+  the same insulitis framing. Cost ~$0.77 (two seeds-only runs; the `review` step makes no model call).
 
-Rerun (cached), `L=data/evidence/<disease>`, `M=BioLean/Lib/Diseases/<Disease>`:
+Rerun (cached). For T1D (`L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1Diabetes`) use
+`--ids G-IL10,G-CTSH`; for MS (`L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`) use
+`--ids G-CBLB,G-GATA3,G-TNFSF14` and the MS `build`/`g3.py` targets:
 
     # seeds added to ${L}_join_links.json by hand from the Europe PMC title searches above
     uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
@@ -11198,5 +11204,5 @@ Rerun (cached), `L=data/evidence/<disease>`, `M=BioLean/Lib/Diseases/<Disease>`:
     uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
     uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
-    scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains
-    uv run python scripts/coverage/g3.py --disease type_1_diabetes
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains   # MultipleSclerosis.Chains for the MS run
+    uv run python scripts/coverage/g3.py --disease type_1_diabetes        # multiple_sclerosis for the MS run
