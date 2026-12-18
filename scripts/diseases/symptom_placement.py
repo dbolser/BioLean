@@ -48,7 +48,7 @@ import g3  # noqa: E402
 import link_evidence as le  # noqa: E402
 import skeleton_links as sl  # noqa: E402
 from build_disease_data import DEFAULT_CACHE_DIR, HPO_OBO_URL, REPO_ROOT, fetch_to_cache  # noqa: E402
-from dismech_skeleton import LEAN_DIR, Names, Skeleton, camel, entity, module_name  # noqa: E402
+from dismech_skeleton import LEAN_DIR, Names, Node, Skeleton, camel, entity, module_name  # noqa: E402
 from import_go import UBERON_URL  # noqa: E402
 
 CHECKLISTS = REPO_ROOT / "data" / "diseases" / "checklists"
@@ -97,8 +97,16 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # G3.21a-d-d: the motor signs. No skeleton step is in the basal ganglia or corticospinal tract, and HPO has no
         # one branch for them (dystonia is not under extrapyramidal function), so each term has its own entry.
         # Extrapyramidal signs: tau tangles and neuron loss in the substantia nigra and striatum.
-        "HP:0001300": [("Neurofibrillary Tangle Formation", "nigral and striatal tangles give parkinsonism")],
-        "HP:0002071": [("Neurofibrillary Tangle Formation", "nigral and striatal tangles give extrapyramidal signs")],
+        # G3.21a-d-f-a: the nigral papers name substantia nigra neuron loss, not the tangles, as the substrate of the
+        # extrapyramidal signs (17031655, 15851730), so both signs hang off a node for it (`HAND_NODE`). Tangles ->
+        # extrapyramidal signs stays, contested, so its quotes for and against stay visible.
+        "HP:0034694": [("Neurofibrillary Tangle Formation", "nigral tangles kill the pigmented (dopaminergic) neurons "
+                                                            "of the substantia nigra")],
+        "HP:0001300": [("Substantia nigra dopaminergic neuron loss", "nigral dopaminergic neuron loss gives "
+                                                                     "parkinsonism")],
+        "HP:0002071": [("Neurofibrillary Tangle Formation", "nigral and striatal tangles give extrapyramidal signs"),
+                       ("Substantia nigra dopaminergic neuron loss", "nigral neuron loss is the substrate of "
+                                                                     "extrapyramidal signs")],
         "HP:0001332": [("Neurofibrillary Tangle Formation", "basal ganglia tau pathology gives dystonia")],
         "HP:0001276": [("Neurofibrillary Tangle Formation", "nigral tangles give rigidity")],
         # Pyramidal signs: PSEN1 variants with cotton-wool plaques give spastic paraparesis, and corticospinal tract
@@ -181,6 +189,12 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0010702": [("Macrophage Inflammatory Mediator Release", "Gaucher-cell cytokines (IL-6, IL-10) drive "
                                                                     "polyclonal B cells to make immunoglobulin")],
         "HP:0001945": [("Bone Infarction", "an acute bone infarct (a bone crisis) gives fever with the pain")],
+        # G3.15p-gaucher-next-d: sequelae of bone infarcts (HPO: bone infarction is an exact synonym of avascular
+        # necrosis), so a sound link out of step 19 lets the avascular necrosis mapping row count.
+        "HP:0002829": [("Bone Infarction", "osteonecrosis near a joint, and the collapse of the bone under it, give "
+                                           "joint pain")],
+        "HP:0011001": [("Bone Infarction", "healed infarcts calcify into dense sclerotic bone (osteosclerosis), "
+                                           "raising bone mineral density")],
         "HP:0008064": [("Glucocerebrosidase Deficiency", "epidermal glucocerebrosidase makes the ceramides of the "
                                                          "skin's barrier; its loss gives collodion skin, ichthyosis"),
                        ("Impaired Sphingolipid Catabolism", "glucosylceramide left in the stratum corneum breaks "
@@ -222,6 +236,12 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                                    "growth plate shortens the long "
                                                                                    "bones")],
     },
+}
+# G3.21a-d-f-a: intermediates a person adds where no DisMech step stands for what the papers name: slug -> HPO ids
+# off the checklist. Each gets an entity and is placed by its own `HAND` entry; other `HAND` entries may name it (by
+# its HPO label) as their agent, chaining by `viaPhenotype`. Off the checklist, it counts as neither symptom nor step.
+HAND_NODE: dict[str, tuple[str, ...]] = {
+    "alzheimers": ("HP:0034694",),  # Substantia nigra dopaminergic neuron loss
 }
 # G3.21a-d-c: one placement for a whole HPO branch: slug -> [(HPO root, agent, why)]. Every checklist term at or under
 # the root that no import and no `HAND` entry places goes under the agent, so a few shared steps stand in for one hand
@@ -295,6 +315,9 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "macrophageInflammatoryMediatorRelease__increasedCirculatingImmunoglobulinConcentration":
             ["42159762", "39902270", "39463025", "34908889"],
         "boneInfarction__fever": ["43195554", "38090017", "36219694", "39006867"],
+        # G3.15p-gaucher-next-d: sentences a PMC full-text search kept (Gaucher or osteonecrosis, read by the agent).
+        "boneInfarction__arthralgia": ["22919470", "31233632", "39911682", "36199716"],
+        "boneInfarction__increasedBoneMineralDensity": ["31233632", "39841233", "41146229", "40137425"],
     },
     # G3.15k-a: the two alpha-mannosidosis sentences a targeted Europe PMC query found (36873087, 29725868).
     "alpha_mannosidosis": {
@@ -336,7 +359,16 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "corticalStructuralConnectivityDegeneration__dysarthria": ["8909418", "24053325", "40606583", "33107776",
                                                                    "23390172"],
         "neurofibrillaryTangleFormation__abnormalityOfExtrapyramidalMotorFunction": ["15851730", "17031655"],
-        "neurofibrillaryTangleFormation__parkinsonism": ["39367741", "24217279"],
+        # G3.21a-d-f-a: the nigral papers, found by Europe PMC title and abstract search (for and against alike).
+        "neurofibrillaryTangleFormation__substantiaNigraDopaminergicNeuronLoss": ["17031655", "1373022", "40042515",
+                                                                                 "8766873", "9066358", "7662324",
+                                                                                 # then tau models and nigral tau in
+                                                                                 # parkinsonism, by title search
+                                                                                 "16137567", "31689387", "16554120",
+                                                                                 "42043652", "38006313", "42929880"],
+        "substantiaNigraDopaminergicNeuronLoss__parkinsonism": ["40042515", "22367997", "39367741", "24217279"],
+        "substantiaNigraDopaminergicNeuronLoss__abnormalityOfExtrapyramidalMotorFunction":
+            ["17031655", "15851730", "2602422", "7662324", "9066358"],
         "corticalAndEntorhinalNeuronalLoss__dysphagia": ["23204841", "39012305", "26924307"],
     },
 }
@@ -579,7 +611,14 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
     agents = {a for placed in HAND.get(slug, {}).values() for a, _ in placed} | {a for _, a, _ in HAND_BRANCH.get(slug, [])}
     by_name |= {s.name: s for s in sk.symptoms if s.name in agents}
     own = {base(s.curie): s.ident for s in sk.symptoms}  # a skeleton symptom no link reaches keeps its entity
-    for r in rows:
+    nodes = [{"slug": slug, "hpo_id": h, "label": hp.label[h], "isa_relative": "", "isa_steps": "", "anatomy": "",
+              "anatomy_steps": "", "hpoa_pmids": ""} for h in HAND_NODE.get(slug, ())]
+    node_ident = {}
+    for r in nodes:  # named before any link names one as its agent
+        node_ident[r["hpo_id"]] = ident = names.fresh("p_" + camel(r["label"]))
+        by_name[r["label"]] = Node(ident, r["label"], "phenotype", r["hpo_id"],
+                                   entity("phenotype", r["hpo_id"], r["label"]), "symptom")
+    for r in nodes + rows:
         steps = {name: "is_a" for name in r["isa_steps"].split("; ") if name}
         for name in r["anatomy_steps"].split("; "):
             if name:
@@ -592,7 +631,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
                 steps[name], why[name] = "hand", reason
         if not steps:
             continue
-        ident = own.get(r["hpo_id"]) or names.fresh("p_" + camel(r["label"]))
+        ident = own.get(r["hpo_id"]) or node_ident.get(r["hpo_id"]) or names.fresh("p_" + camel(r["label"]))
         if r["hpo_id"] not in own:
             entities.append(f"def {ident} : Entity .phenotype := {entity('phenotype', r['hpo_id'], r['label'])}")
         named_in = naming(hp.names(r["hpo_id"]), texts)

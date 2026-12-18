@@ -1,0 +1,71 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/alzheimers/symptoms-opus-nigra/all-quotes.tsv",
+ "links": [
+  {
+   "link": "neurofibrillaryTangleFormation__abnormalityOfExtrapyramidalMotorFunction",
+   "statement": "Neurofibrillary Tangle Formation raises Abnormality of extrapyramidal motor function",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 1,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.120013,
+   "cost_per_sound_quote_usd": 0.060006
+  },
+  {
+   "link": "neurofibrillaryTangleFormation__substantiaNigraDopaminergicNeuronLoss",
+   "statement": "Neurofibrillary Tangle Formation raises Substantia nigra dopaminergic neuron loss",
+   "papers_read": null,
+   "quotes_proposed": 12,
+   "quotes_found_in_paper": 12,
+   "sound_supports": 3,
+   "sound_refutes": 2,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.372738,
+   "cost_per_sound_quote_usd": 0.074548
+  },
+  {
+   "link": "substantiaNigraDopaminergicNeuronLoss__abnormalityOfExtrapyramidalMotorFunction",
+   "statement": "Substantia nigra dopaminergic neuron loss raises Abnormality of extrapyramidal motor function",
+   "papers_read": null,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 2,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.221087,
+   "cost_per_sound_quote_usd": 0.073696
+  },
+  {
+   "link": "substantiaNigraDopaminergicNeuronLoss__parkinsonism",
+   "statement": "Substantia nigra dopaminergic neuron loss raises Parkinsonism",
+   "papers_read": null,
+   "quotes_proposed": 11,
+   "quotes_found_in_paper": 11,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.300858,
+   "cost_per_sound_quote_usd": 0.075215
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 1.014696,
+ "links_waiting": 0,
+ "sound_quotes": 14,
+ "cost_total_usd": 1.014696,
+ "cost_per_sound_quote_usd": 0.072478,
+ "checker_cost_per_sound_quote_usd": 0.072478
+}

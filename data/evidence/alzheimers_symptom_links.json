@@ -1,5 +1,5 @@
 {
- "_about": "75 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
+ "_about": "77 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
  "context": "Alzheimer disease",
  "lean": {
   "imports": [
@@ -911,42 +911,6 @@
    "need": 2
   },
   {
-   "id": "neurofibrillaryTangleFormation__parkinsonism",
-   "agent": "Neurofibrillary Tangle Formation",
-   "effect": "raises",
-   "target": "Parkinsonism",
-   "checklist": "symptoms",
-   "item_id": "HP:0001300",
-   "placed_by": "hand (G3.12m): nigral and striatal tangles give parkinsonism",
-   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to parkinsonism. \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or density, in any brain region (substantia nigra, striatum, brainstem, motor cortex included). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name parkinsonism itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": [
-     "23948895",
-     "24493463",
-     "37452321",
-     "36293539",
-     "33168089",
-     "39996748"
-    ]
-   },
-   "seed_pmids": [
-    "23948895",
-    "24493463",
-    "37452321",
-    "36293539",
-    "33168089",
-    "39996748",
-    "39367741",
-    "24217279"
-   ],
-   "lean": {
-    "name": "st_neurofibrillaryTangleFormation_parkinsonism",
-    "text": "neurofibrillary tangle formation raises parkinsonism",
-    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_parkinsonism)"
-   },
-   "need": 2
-  },
-  {
    "id": "neurofibrillaryTangleFormation__dystonia",
    "agent": "Neurofibrillary Tangle Formation",
    "effect": "raises",
@@ -1050,6 +1014,116 @@
     "name": "st_neurofibrillaryTangleFormation_abnormalityOfExtrapyramidalMotorFunction",
     "text": "neurofibrillary tangle formation raises abnormality of extrapyramidal motor function",
     "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_abnormalityOfExtrapyramidalMotorFunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__substantiaNigraDopaminergicNeuronLoss",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Substantia nigra dopaminergic neuron loss",
+   "checklist": "symptoms",
+   "item_id": "HP:0034694",
+   "placed_by": "hand (G3.12m): nigral tangles kill the pigmented (dopaminergic) neurons of the substantia nigra",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to substantia nigra dopaminergic neuron loss. \"Neurofibrillary Tangle Formation\" is one DisMech step: a quote names it if it names neurofibrillary tangles, or tangle (tau) pathology, burden or lesions, in the substantia nigra or in general. The substantia nigra end is the loss of the substantia nigra's neurons: nigral neuron loss, nigral cell loss, loss or depletion of pigmented, dopaminergic or pars compacta neurons of the substantia nigra, or nigral degeneration with neuron loss; neuron loss elsewhere (locus coeruleus, cortex) does not count. The quote must name both ends and say that the first causes or raises the second (in this disease or in general; neuron loss \"related to\" or \"due to\" the tau lesions counts). A quote that says the tau or tangle burden does not explain, or is not related to, the nigral neuron loss is against.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "17031655",
+     "1373022",
+     "40042515",
+     "8766873",
+     "9066358",
+     "7662324"
+    ]
+   },
+   "seed_pmids": [
+    "17031655",
+    "1373022",
+    "40042515",
+    "8766873",
+    "9066358",
+    "7662324",
+    "16137567",
+    "31689387",
+    "16554120",
+    "42043652",
+    "38006313",
+    "42929880"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_substantiaNigraDopaminergicNeuronLoss",
+    "text": "neurofibrillary tangle formation raises substantia nigra dopaminergic neuron loss",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_substantiaNigraDopaminergicNeuronLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "substantiaNigraDopaminergicNeuronLoss__abnormalityOfExtrapyramidalMotorFunction",
+   "agent": "Substantia nigra dopaminergic neuron loss",
+   "effect": "raises",
+   "target": "Abnormality of extrapyramidal motor function",
+   "checklist": "symptoms",
+   "item_id": "HP:0002071",
+   "placed_by": "hand (G3.12m): nigral neuron loss is the substrate of extrapyramidal signs",
+   "meaning": "In Alzheimer disease, substantia nigra dopaminergic neuron loss leads to abnormality of extrapyramidal motor function (or: Extrapyramidal dysfunction, Extrapyramidal signs, EPS, Extrapyramidal symptoms, Extrapyramidal syndrome, Extrapyramidal tract signs). The substantia nigra end is the loss of the substantia nigra's neurons: nigral neuron loss, nigral cell loss, loss or depletion of pigmented, dopaminergic or pars compacta neurons of the substantia nigra, or nigral degeneration with neuron loss; neuron loss elsewhere (locus coeruleus, cortex) does not count. The quote must name both ends and say that the first causes or raises the second, or is its pathological substrate (in this disease or in general). A quote that finds no nigral neuron loss behind the extrapyramidal signs, or says it does not account for them, is against. The quote must name extrapyramidal signs themselves (or an exact synonym), not one sign alone (rigidity, bradykinesia, gait) or parkinsonism.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "17031655",
+     "15851730",
+     "2602422",
+     "7662324",
+     "9066358"
+    ]
+   },
+   "seed_pmids": [
+    "17031655",
+    "15851730",
+    "2602422",
+    "7662324",
+    "9066358"
+   ],
+   "lean": {
+    "name": "st_substantiaNigraDopaminergicNeuronLoss_abnormalityOfExtrapyramidalMotorFunction",
+    "text": "substantia nigra dopaminergic neuron loss raises abnormality of extrapyramidal motor function",
+    "claim": ".effect p_substantiaNigraDopaminergicNeuronLoss .pos (.phenotype p_abnormalityOfExtrapyramidalMotorFunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "substantiaNigraDopaminergicNeuronLoss__parkinsonism",
+   "agent": "Substantia nigra dopaminergic neuron loss",
+   "effect": "raises",
+   "target": "Parkinsonism",
+   "checklist": "symptoms",
+   "item_id": "HP:0001300",
+   "placed_by": "hand (G3.12m): nigral dopaminergic neuron loss gives parkinsonism",
+   "meaning": "In Alzheimer disease, substantia nigra dopaminergic neuron loss leads to parkinsonism. The substantia nigra end is the loss of the substantia nigra's neurons: nigral neuron loss, nigral cell loss, loss or depletion of pigmented, dopaminergic or pars compacta neurons of the substantia nigra, or nigral degeneration with neuron loss; neuron loss elsewhere (locus coeruleus, cortex) does not count. The quote must name both ends and say that the first causes or raises the second, or underlies it (in this disease or in general, Parkinson disease included). A quote that finds parkinsonism without nigral neuron loss and says the loss does not account for it is against. The quote must name parkinsonism itself (or parkinsonian signs, features or syndrome), not one sign alone (rigidity, bradykinesia, tremor) or extrapyramidal signs.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "24493463",
+     "23948895",
+     "37452321",
+     "36293539",
+     "33168089",
+     "39996748"
+    ]
+   },
+   "seed_pmids": [
+    "24493463",
+    "23948895",
+    "37452321",
+    "36293539",
+    "33168089",
+    "39996748",
+    "40042515",
+    "22367997",
+    "39367741",
+    "24217279"
+   ],
+   "lean": {
+    "name": "st_substantiaNigraDopaminergicNeuronLoss_parkinsonism",
+    "text": "substantia nigra dopaminergic neuron loss raises parkinsonism",
+    "claim": ".effect p_substantiaNigraDopaminergicNeuronLoss .pos (.phenotype p_parkinsonism)"
    },
    "need": 2
   },
