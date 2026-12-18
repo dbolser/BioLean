@@ -50,13 +50,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-## Ready
-
 - **G3.15k-b Evidence search: Unicode hyphens hide full-text paragraphs** (tiny, code; from G3.15k-a).
   `link_evidence.words` matches `[a-z0-9][a-z0-9-]+`, so "alpha‐mannosidase" written with U+2010 splits and stops
   matching the link's name; `pick_paragraphs` then dropped 36873087's causal paragraph to 15th, past the 6 kept. Map U+2010 to
   U+2015 and U+2212 to "-" in `words` (or `norm`), add a test. Changes paragraph picks, so cached reruns of old links
   may miss; say so in the changelog. `docs/g3-joins.md`, "G3.15k-a".
+  Claimed by Opus 5.5 (branch t3/g3-15k-b-unicode-hyphen-matching), 2026-12-18.
+
+## Ready
+
 - **G3.15ah Rett syndrome: place the 33 checklist symptoms not in the model** (medium; from G3.15ag). Symptoms 12 of
   46 (26.1 percent) set Rett's lowest, and the model holds only 13 of the 46, so no search on existing links can lift
   it past 28.3 percent. Place the unmodelled HPO terms by hand on the 10 steps (as G3.21a-d did for Alzheimer's), then

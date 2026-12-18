@@ -127,6 +127,21 @@ def test_full_text_paragraphs_and_pick() -> None:
     assert le.full_text_paragraphs("not xml") == []
 
 
+def test_pick_reads_unicode_hyphens_and_greek() -> None:
+    """PMID 36873087 (PMC9981422) writes "alpha‐mannosidase" with U+2010; its causal paragraph once ranked 15th (G3.15k-b)."""
+    real = ("In patients with AM, decreased alpha\u2010mannosidase activity results in increased serum oligosaccharide "
+            "levels, and an impaired immune response with decreased serum IgG levels. Thus, a decrease in serum "
+            "oligosaccharides and an increase in IgG levels can be indicative of successful treatment in patients with "
+            "AM and were evaluated in this pooled analysis.")  # fmt: skip
+    rival = ("Circulating immunoglobulin concentration was decreased in two patients; circulating immunoglobulin "
+             "concentration was otherwise normal across the cohort and decreased only after infection.")  # fmt: skip
+    link = le.Link(id="X", agent="MAN2B1 lysosomal alpha-mannosidase deficiency", effect="raises",
+                   target="decreased circulating immunoglobulin concentration", context="alpha-mannosidosis", lean={})
+    assert "alpha-mannosidase" in le.words(real)
+    assert le.pick_paragraphs([rival, real], link, 1) == [real]  # names both ends, so it outranks the wordier rival
+    assert le.words("α‐mannosidase ― β\u00a0cells") == le.words("alpha-mannosidase - beta cells")
+
+
 def test_full_text_is_read_for_a_pmc_author_manuscript(tmp_path: pathlib.Path) -> None:
     """Europe PMC marks PMC author manuscripts isOpenAccess "N" (31827267/PMC7268202) but serves their full text:
     `run` must read it, as `check` does (C18). A paper with no PMCID is never asked for."""
