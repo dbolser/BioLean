@@ -50,15 +50,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **C16-d Split `review_kind_flips` per verdict, then measure `Attack2.Neurogenesis` and the rest** (code, small; from
-  C16-c, PR 291). `Attack2.Amyloid` now peaks at 7.7 GiB (15.3 before; the board's 6.5 GB was wrong), set by
-  `review_kind_flips` (7.6 GiB alone): each of its 5 `kindDiffs` entries is 63 verdicts in one kernel check; a lemma
-  that `kindDiffs` is `[]` iff each verdict pair agrees, or a `decide_each` that splits `flatMap`/`filterMap`, would cut
-  it. Then `Attack2.Neurogenesis` (6.2 GiB) and the other 15 modules, unmeasured. Each theorem alone costs about
-  60 s of floor here; measure in groups of 6 first (`changelog.d/2026-12-18-C16-c.md`).
-  Claimed by Opus 5.5, branch t3/c16-d-split-review-kind-flips, 2026-12-18.
-
 ## Ready
+
+- **C16-e Measure the 15 unmeasured Attack/Attack2 modules, then split the next peak** (code, small; from C16-d).
+  Measured so far (peak resident, `/usr/bin/time -v`): `Attack2.Neurogenesis` 5.9 GiB (set by `one_out_S2`, 5.5
+  alone), `Attack2.Amyloid` 5.4 GiB (theorem unknown; `am18_cascade` was 9.8 alone before C16-c split it),
+  `Attack.Neurogenesis` 4.4 GiB. Unmeasured: `Attack.{Amyloid, Chemiosmosis09, Hpylori, Junkdna, Rediscovery,
+  Rivals03, Sirtuins, Weights10a}`, `Attack2.{Chemiosmosis09, Hpylori, Junkdna, Rediscovery, Rivals03, Sirtuins,
+  Weights10a}`, `Proto.AttackRules`. They are cached, so use `scripts/dev/lake.sh env lean <file>`, not `build`; each
+  takes 7 to 37 min, so plan two or three sessions. Any module over 6 GiB: `theorem_peaks.py` its theorems in groups of
+  6, then `decide_each` (now splits `filter` and `filterMap`) on the heavy ones (`changelog.d/2026-12-18-C16-d.md`).
 
 - **G3.17g-a-next MS and T1D gene links: full-text rerun + the one-short genes** (bulk, small; from G3.17g-a/h-a,
   PR 293). Europe PMC was down the whole G3.17g-a/h-a run (PubMed abstracts, floor), so a cached full-text rerun when
