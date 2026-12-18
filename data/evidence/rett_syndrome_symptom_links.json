@@ -1,5 +1,5 @@
 {
- "_about": "27 links from a step of Rett syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "31 links from a step of Rett syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Rett syndrome",
  "lean": {
   "imports": [
@@ -9,6 +9,70 @@
   "namespace": "BioLean.Diseases.RettSyndrome"
  },
  "links": [
+  {
+   "id": "dysregulatedNeuronalGeneExpression__dopaminergicDeficit",
+   "agent": "Dysregulated Neuronal Gene Expression",
+   "effect": "raises",
+   "target": "Dopaminergic deficit",
+   "checklist": "symptoms",
+   "item_id": "BIOLEAN:rett_syndrome.dopaminergic_deficit",
+   "placed_by": "hand (G3.12m): Mecp2 loss lowers tyrosine hydroxylase expression in dopaminergic neurons, so less dopamine is made",
+   "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to dopaminergic deficit. First end: a quote names it if it names altered or reduced expression of a gene in neurons or the brain (lower tyrosine hydroxylase, TH, expression counts). Second end: a quote names it if it names reduced dopamine in the brain (its level, content, synthesis or release), fewer or smaller tyrosine hydroxylase-positive (dopaminergic) neurons, or a dopaminergic deficit or dysfunction. The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42349894",
+     "28163986",
+     "39410996"
+    ]
+   },
+   "seed_pmids": [
+    "42349894",
+    "28163986",
+    "39410996",
+    "20007372",
+    "20951208",
+    "39768168",
+    "34366796"
+   ],
+   "lean": {
+    "name": "st_dysregulatedNeuronalGeneExpression_dopaminergicDeficit",
+    "text": "dysregulated neuronal gene expression raises dopaminergic deficit",
+    "claim": ".effect s_dysregulatedNeuronalGeneExpression .pos (.phenotype p_dopaminergicDeficit)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lossOfMeCP2EpigeneticRegulation__dopaminergicDeficit",
+   "agent": "Loss of MeCP2 Epigenetic Regulation",
+   "effect": "raises",
+   "target": "Dopaminergic deficit",
+   "checklist": "symptoms",
+   "item_id": "BIOLEAN:rett_syndrome.dopaminergic_deficit",
+   "placed_by": "hand (G3.12m): Mecp2-null mice and Rett patients have less brain dopamine",
+   "meaning": "In Rett syndrome, loss of MeCP2 epigenetic regulation leads to dopaminergic deficit. First end: a quote names it if it names loss, deficiency or absence of MeCP2 protein or of its function (MeCP2-null or Mecp2-deficient cells or mice count). Second end: a quote names it if it names reduced dopamine in the brain (its level, content, synthesis or release), fewer or smaller tyrosine hydroxylase-positive (dopaminergic) neurons, or a dopaminergic deficit or dysfunction. The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42349894",
+     "28163986",
+     "39410996"
+    ]
+   },
+   "seed_pmids": [
+    "42349894",
+    "28163986",
+    "39410996",
+    "20007372",
+    "20951208",
+    "39768168",
+    "34366796"
+   ],
+   "lean": {
+    "name": "st_lossOfMeCP2EpigeneticRegulation_dopaminergicDeficit",
+    "text": "loss of mecp2 epigenetic regulation raises dopaminergic deficit",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_dopaminergicDeficit)"
+   },
+   "need": 1
+  },
   {
    "id": "reducedNeuronalSomaSize__progressiveMicrocephaly",
    "agent": "Reduced Neuronal Soma Size",
@@ -60,6 +124,43 @@
     "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_motorStereotypy",
     "text": "altered neuronal calcium signaling and electrophysiology raises motor stereotypy",
     "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_motorStereotypy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dopaminergicDeficit__dystonia",
+   "agent": "Dopaminergic deficit",
+   "effect": "raises",
+   "target": "Dystonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001332",
+   "placed_by": "hand (G3.12m): the progressive dystonia of Rett is attributed to dysfunction of the dopaminergic system",
+   "meaning": "In Rett syndrome, dopaminergic deficit leads to dystonia (or: dystonic movements). First end: a quote names it if it names reduced dopamine in the brain (its level, content, synthesis or release), fewer or smaller tyrosine hydroxylase-positive (dopaminergic) neurons, or a dopaminergic deficit or dysfunction. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dystonia itself (or an exact synonym), not a broader, narrower or neighbouring sign such as parkinsonism or rigidity.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42068099",
+     "42949966",
+     "31284522",
+     "28163986",
+     "42855873",
+     "32622786"
+    ]
+   },
+   "seed_pmids": [
+    "42068099",
+    "42949966",
+    "31284522",
+    "28163986",
+    "42855873",
+    "32622786",
+    "40448273",
+    "34673817",
+    "39768168"
+   ],
+   "lean": {
+    "name": "st_dopaminergicDeficit_dystonia",
+    "text": "dopaminergic deficit raises dystonia",
+    "claim": ".effect p_dopaminergicDeficit .pos (.phenotype p_dystonia)"
    },
    "need": 1
   },
@@ -162,6 +263,35 @@
     "name": "st_variantDependentClinicalSeverity_gaitAtaxia",
     "text": "variant-dependent clinical severity raises gait ataxia",
     "claim": ".effect s_variantDependentClinicalSeverity .pos (.phenotype p_gaitAtaxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dopaminergicDeficit__bradykinesia",
+   "agent": "Dopaminergic deficit",
+   "effect": "raises",
+   "target": "Bradykinesia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002067",
+   "placed_by": "hand (G3.12m): the dopamine deficit gives bradykinesia, as in parkinsonism",
+   "meaning": "In Rett syndrome, dopaminergic deficit leads to bradykinesia. First end: a quote names it if it names reduced dopamine in the brain (its level, content, synthesis or release), fewer or smaller tyrosine hydroxylase-positive (dopaminergic) neurons, or a dopaminergic deficit or dysfunction. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bradykinesia itself (or an exact synonym), not a broader, narrower or neighbouring sign such as parkinsonism or rigidity.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42068099",
+     "41135097"
+    ]
+   },
+   "seed_pmids": [
+    "42068099",
+    "41135097",
+    "38250256",
+    "40448273",
+    "39768168"
+   ],
+   "lean": {
+    "name": "st_dopaminergicDeficit_bradykinesia",
+    "text": "dopaminergic deficit raises bradykinesia",
+    "claim": ".effect p_dopaminergicDeficit .pos (.phenotype p_bradykinesia)"
    },
    "need": 1
   },
