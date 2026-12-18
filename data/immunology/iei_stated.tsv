@@ -156,7 +156,7 @@ FANCE / Fanconi Anemia Type E / T9	FANCE	FANCE	omim	OMIM:600901		uniprot	1	2	gen
 FANCF / Fanconi Anemia Type F / T9	FANCF	FANCF	omim	OMIM:603467		reactome	12	50	hpo	3	1	yes	1
 FANCI / Fanconi Anemia Type I / T9	FANCI	FANCI	omim	OMIM:609053		other	1	1	hpo	2	2	yes	3
 FANCL / Fanconi Anemia Type L / T9	FANCL	FANCL	omim	OMIM:614083		other	3	2		0	0	no	1
-FANCM / Fanconi Anemia Type M / T9	FANCM	FANCM	omim	OMIM:618096		other	4	3		0	0	no	1
+FANCM / Fanconi Anemia Type M / T9	FANCM	FANCM	omim	OMIM:618096		other	4	3	papers	1	1	yes	1
 FAT4 / Hennekam-lymphangiectasia-lymphedema syndrome due to FAT4 deficiency / T2.9	FAT4	FAT4	name	OMIM:616006		paper	1	1	hpo	3	1	yes	1
 FCGR3A / CD16 deficiency / T6.3	FCGR3A	FCGR3A	gene	OMIM:615707	ORPHA:437552	immune	8	11	hpo	9	2	yes	4
 FCHO1 / FCHO1 deficiency / T1.3	FCHO1	FCHO1	gene	OMIM:619164	ORPHA:647804	immune	2	1	hpo	8	1	yes	2
