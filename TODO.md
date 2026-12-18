@@ -50,11 +50,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.17e-a-next Colorectal: the 5 genes full text dropped from the bar** (Opus 5.5, branch
-  t3/g3-17e-colorectal-full-text, 2026-12-18). Wider Opus search (24 papers a link, hand seeds) on
-  AXIN2, BMP2, ERBB2, PIK3CA, TGFBR2 to try to recover some of the 5 dropped by G3.17e-a (PR 272).
-
 ## Ready
+
+- **G3.17e-a-next-audit Colorectal: audit the 4 recovered gene marks (ERBB2 class-level, BMP2 contested)** (tiny;
+  from G3.17e-a-next). The wider Opus search rejoined AXIN2, BMP2, ERBB2, PIK3CA (genes 3 -> 7 of 55, 12.7 percent),
+  but it is Opus-checks-its-own-quotes (softer than G3.17e-a's Haiku + Opus-recheck). A person should weigh: ERBB2's
+  two supports are review / class-level sentences ("HER2 activates the PI3K-AKT pathway"), not CRC experiments; BMP2
+  crosses the bar but is contested (7 support / 4 refute, top supports off-tissue developmental EMT). AXIN2 and PIK3CA
+  are clean (in-CRC). `docs/g3-joins.md` "G3.17e-a-next".
+- **G3.17e-a-next-tgfbr2 Colorectal: TGFBR2's sign before any further chase** (decision, tiny; from G3.17e-a-next).
+  TGFBR2 stayed out (1 support). Its join sign is "raises angiogenesis" (GO ISS, branching blood-vessel
+  morphogenesis), but TGFBR2 is commonly *inactivated* in MSI colorectal cancer, so the sign may be wrong. Decide the
+  sign (does TGFBR2 raise or lower angiogenesis in CRC?) before spending a wider search on it.
 
 - **C16-e Measure the 15 unmeasured Attack/Attack2 modules, then split the next peak** (code, small; from C16-d).
   Measured so far (peak resident, `/usr/bin/time -v`): `Attack2.Neurogenesis` 5.9 GiB (set by `one_out_S2`, 5.5
@@ -120,11 +127,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   circulating LDL does lower retention by the response-to-retention mechanism, so either (a) credit LDL-C lowering on
   this step directly, or (b) add a separate LDL-C -> retention link and state bempedoic acid against LDL-C. Decide,
   then regenerate. Would also let statins/PCSK9 inhibitors join if CAD's drug list grows.
-- **G3.21a-n Colorectal: genes set the lowest share (5.5 percent); the gene floor is genuinely low** (small; from
-  G3.21a-l, updated G3.17e-a). G3.21a-l lit nausea and vomiting and ascites (symptoms 14.8 percent, 8 of 54). The
-  gene full-text rerun (G3.17e-a, PR 272) then dropped genes **7 -> 3 of 55 (12.7 -> 5.5 percent)**, so genes still
-  set the lowest share, now lower. The 5 dropped genes could be chased with a wider Opus search (G3.17e-a-next, low
-  priority) but full text sharpened the marks against them. The remaining frequent-or-more symptoms still unplaced
+- **G3.21a-n Colorectal: genes set the lowest share (12.7 percent); symptoms sit just above (14.8)** (small; from
+  G3.21a-l, updated G3.17e-a-next). G3.21a-l lit nausea and vomiting and ascites (symptoms 14.8 percent, 8 of 54).
+  The gene full-text rerun (G3.17e-a, PR 272) dropped genes 7 -> 3; **G3.17e-a-next then chased 4 back with a wider
+  Opus search, genes 3 -> 7 of 55 (5.5 -> 12.7 percent)**, so genes still set the lowest share, now just under
+  symptoms. To raise the floor further, either lift the gene bar again (TGFBR2 is the only dropped gene left, sign
+  dubious — G3.17e-a-next-tgfbr2) or place more symptoms. The remaining frequent-or-more symptoms still unplaced
   (anorexia among them) mostly state only presenting-symptom lists, which D5 rejects; whether to count those is the
   G3.21a-m "presents with" decision (Blocked on Dan).
 - **G3.21a-m Colorectal: does a disease-level "presents with" rule belong here?** (decision; from G3.21a-j, Blocked on
@@ -1292,11 +1300,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 
 ## Bugs to fix
 
-- **`colorectal_cancer_join_links.json` lists the two pi3k drug links twice** (found in G3.17e-a, PR 272).
-  `T-cetuximab-pi3k` and `T-panitumumab-pi3k` each appear twice in `links`, so a full `render_joins` emits
-  `drug_*_pi3k...` statements twice (invalid Lean, duplicate `def`). Workarounds in place: `gene_steps.py links`
-  regenerates the file, and G3.17e-a ran with gene-only `--ids`. Dedup the links writer (or the JSON) so a plain
-  render is safe. See `docs/g3-joins.md` "G3.17e-a" note.
 - **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
   Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
   inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).

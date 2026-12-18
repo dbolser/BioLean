@@ -22,7 +22,10 @@ def gene_AXIN2_emtLinkedInvasiveDissemination : Statement where
   text := "AXIN2 raises EMT-linked invasive dissemination"
   claim := .effect g_axin2 .pos (.phenotype s_emtLinkedInvasiveDissemination)
   evidence := [
-    { pmid := 22745173, year := 2012, kind := .inVitro, polarity := .supports, note := "Silencing Axin2 expression decreases Snail1 activity, reverses EMT, and inhibits CRC invasive and metastatic activities in concert with global effects on the Wnt-regulated cancer cell transcriptome." }
+    { pmid := 17072303, year := 2006, kind := .inVitro, polarity := .supports, note := "Here, we demonstrate that canonical Wnt signalling engages tumour cell dedifferentiation and tissue-invasive activity through an Axin2-dependent pathway that stabilizes the Snail1 zinc-transcription factor, a key regulator of normal and neoplastic EMT programmes." },
+    { pmid := 22745173, year := 2012, kind := .inVitro, polarity := .supports, note := "Silencing Axin2 expression decreases Snail1 activity, reverses EMT, and inhibits CRC invasive and metastatic activities in concert with global effects on the Wnt-regulated cancer cell transcriptome." },
+    { pmid := 41873832, year := 2026, kind := .inVitro, polarity := .supports, note := "The levels of Axin2, another Wnt target gene shown to promote the Wnt/β-catenin initiated EMT program in CRCs, 60 were increased only at the mRNA level, further demonstrating the intricate relationship between the two pathways." },
+    { pmid := 42374479, year := 2026, kind := .inVitro, polarity := .supports, note := "AXIN2 further promoted EMT and malignant progression, and AXIN2 overexpression partially reversed the inhibitory effects of PTHR1 knockdown." }
   ]
 
 def gene_BMP2_emtLinkedInvasiveDissemination : Statement where
@@ -30,7 +33,17 @@ def gene_BMP2_emtLinkedInvasiveDissemination : Statement where
   text := "BMP2 raises EMT-linked invasive dissemination"
   claim := .effect g_bmp2 .pos (.phenotype s_emtLinkedInvasiveDissemination)
   evidence := [
-    { pmid := 15110716, year := 2004, kind := .inVitro, polarity := .supports, note := "When BMP-2 protein was added to the 16-18 somite stage (ED 9.25) AV endocardial endothelium in culture, cushion mesenchymal cells were formed in the absence of AV myocardium, which invaded into collagen gels and expressed the mesenchymal marker, smooth muscle (SM) alpha-actin; whereas the endothelial marker, PECAM-1, was lost from the invaded cells." }
+    { pmid := 15110716, year := 2004, kind := .inVitro, polarity := .supports, note := "When BMP-2 protein was added to the 16-18 somite stage (ED 9.25) AV endocardial endothelium in culture, cushion mesenchymal cells were formed in the absence of AV myocardium, which invaded into collagen gels and expressed the mesenchymal marker, smooth muscle (SM) alpha-actin; whereas the endothelial marker, PECAM-1, was lost from the invaded cells." },
+    { pmid := 16769811, year := 2006, kind := .inVitro, polarity := .refutes, note := "BMP2 slowed wound closure, and transfection of SMAD4 into SW480 cells did not change BMP-specific transcriptional activity over controls due to receptor stimulation by endogenously produced ligand." },
+    { pmid := 18184661, year := 2008, kind := .inVitro, polarity := .supports, note := "Using a biologically relevant model for TbetaRIII function, we demonstrate that BMP-2 specifically stimulates TbetaRIII-mediated epithelial to mesenchymal cell transformation." },
+    { pmid := 19639199, year := 2009, kind := .inVitro, polarity := .supports, note := "During the first 24 h of exposure to BMP2, these cells were growth-inhibited, whereas surviving cells became resistant to growth inhibition, showing epithelial-to-mesenchymal transformation (EMT) and enhanced motility and invasiveness. Interestingly, in highly metastatic mesenchymal colon carcinoma cells (CT26), blockade of BMP2 signaling by BMP2 siRNA prevented EMT, motility and invasiveness; rather, blockade of BMP2 signaling caused a mesenchymal-to-epithelial transition (MET)." },
+    { pmid := 20848249, year := 2011, kind := .inVitro, polarity := .supports, note := "In our studies, we have focused on bone morphogenetic protein 2(BMP-2) because it induces an epithelial to mesenchymal transition (EMT) and accelerates invasion in the human pancreatic cancer cell line Panc-1." },
+    { pmid := 24993644, year := 2014, kind := .inVitro, polarity := .refutes, note := "BMP2 was shown to suppress colon cancer cell migration and invasiveness." },
+    { pmid := 26124007, year := 2015, kind := .inVitro, polarity := .supports, note := "Furthermore, siRNA-mediated knockdown of signal transducer and activator of transcription 3 (STAT3) in HCT-116 cells reversed BMP-2-induced EMT and stem cell formation. Taken together, our results suggest that the BMP-2 induced STAT3-mediated induction of colon cancer cell metastasis requires an EMT and/or changes in CSC markers." },
+    { pmid := 31974473, year := 2020, kind := .mechanistic, polarity := .supports, note := "Our results suggest the existence of a reciprocal loop in which TRAIL from SMAD4-deficient CRC cells induces BMP2 in fibroblasts, which enhances CRC invasiveness and metastasis." },
+    { pmid := 33614644, year := 2021, kind := .review, polarity := .supports, note := "Furthermore, the proinvasive effects of BMP2 have been reported in the EMT-related carcinogenesis of various cancers including breast, colon, gastric, and pancreatic cancers (Clement et al., 2005; Kang et al., 2010; Chen et al., 2011; Kim et al., 2015; Yang et al., 2015)." },
+    { pmid := 40288441, year := 2025, kind := .inVitro, polarity := .refutes, note := "Furthermore, BMP2 overexpression or rBMP2 treatment in HCT116, HT29, and CT26 cells effectively reversed CAF CM-induced cell invasion and migration (Figure 10C–H), indicating that CAF-derived PLN/β-catenin/GREM1 axis promoted CRC cell EMT by inhibiting BMP2 signaling." },
+    { pmid := 42366126, year := 2026, kind := .inVitro, polarity := .refutes, note := "These alterations in protein expression show that rhBMP-2 promotes a shift toward an epithelial phenotype, consistent with EMT suppression." }
   ]
 
 -- gene_BMP4_angiogenicRemodeling: no sound quote, no statement.
@@ -50,6 +63,10 @@ def gene_ERBB2_pi3kAktMTORActivationUnderChemotherapeuticStress : Statement wher
   text := "ERBB2 raises phosphatidylinositol 3-kinase/protein kinase B signal transduction"
   claim := .effect g_erbb2 .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)
   evidence := [
+    { pmid := 26690310, year := 2016, kind := .observational, polarity := .supports, note := "HER2 has the ability to form heterodimers with EGFR and HER3, and to activate the MAPK and AKT pathways." },
+    { pmid := 32773196, year := 2020, kind := .review, polarity := .supports, note := "HER2 (ERBB2) is a member of the ERBB family of receptor tyrosine kinases and functions to drive signaling in the RAS/RAF/MEK/ERK and PI3K/AKT/mTOR pathways." },
+    { pmid := 34663410, year := 2021, kind := .review, polarity := .supports, note := "Upregulated receptor tyrosine kinases (RTKs), including ERBB2, MET and IGF-1R, activate the PI3K/AKT axis or reactivate the ERK pathway independently of EGFR [73–76]." },
+    { pmid := 38875362, year := 2024, kind := .review, polarity := .supports, note := "HER2-mediated modulation of PI3K/AKT signaling pathway activity not only plays a key role in promoting cell proliferation and inhibiting cell death, but has also been shown to mediate multidrug resistance in human breast cancer." },
     { pmid := 42515723, year := 2026, kind := .review, polarity := .supports, note := "HER2 amplification activates the MEK-ERK (MAPK) and PI3K-AKT pathways, rendering EGFR signal blockade irrelevant [10]." }
   ]
 
@@ -82,9 +99,16 @@ def gene_PIK3CA_pi3kAktMTORActivationUnderChemotherapeuticStress : Statement whe
   text := "PIK3CA raises phosphatidylinositol 3-kinase/protein kinase B signal transduction"
   claim := .effect g_pik3ca .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)
   evidence := [
+    { pmid := 15930273, year := 2005, kind := .inVitro, polarity := .supports, note := "All the mutants strongly activated Akt and p70S6K compared with wild-type p110alpha as determined by immunoblotting using phospho-specific antibodies." },
     { pmid := 18676830, year := 2008, kind := .observational, polarity := .refutes, note := "Thus, despite the clear association between PTEN protein levels and PI3K pathway activation, no clear association was present between PIK3CA mutation (or mutation subtype) and PI3K pathway activation in either human tumors (Fig. 2) or breast cancer cell lines (Fig. 3)." },
     { pmid := 18755892, year := 2008, kind := .inVitro, polarity := .supports, note := "Down-regulation of PIK3CA in colorectal cancer cells harboring mutations in PIK3CA inhibited downstream PI3K signaling and cell growth." },
-    { pmid := 18755892, year := 2008, kind := .inVitro, polarity := .refutes, note := "Surprisingly, PIK3CA depletion affected neither PI3K signaling nor cell growth in 3 PTEN-deficient cancer cell lines." }
+    { pmid := 18755892, year := 2008, kind := .inVitro, polarity := .refutes, note := "Surprisingly, PIK3CA depletion affected neither PI3K signaling nor cell growth in 3 PTEN-deficient cancer cell lines." },
+    { pmid := 21473780, year := 2011, kind := .observational, polarity := .supports, note := "Furthermore, increased signalling mediated by the PI3K/AKT pathway, achieved via mutations in PIK3CA or loss of PTEN expression are not mutually exclusive, suggesting that independent growth advantages are provided by these two cancer promoting changes in colorectal cancer." },
+    { pmid := 24231454, year := 2013, kind := .observational, polarity := .supports, note := "BACKGROUND: Somatic mutations in PIK3CA (phosphatidylinositol-4,5-bisphosphonate 3-kinase [PI3K], catalytic subunit alpha gene) activate the PI3K-AKT signaling pathway and contribute to pathogenesis of various malignancies, including colorectal cancer." },
+    { pmid := 29970892, year := 2018, kind := .observational, polarity := .supports, note := "PIK3CA mutation induced PI3K/Akt signaling activation to increase LGR5+ CRC stem cells survival and proliferation, from which lead to chemotherapy resistance." },
+    { pmid := 30001368, year := 2018, kind := .mechanistic, polarity := .supports, note := "Here, C-KRAS-esiRNA treatment did not change AKT phosphorylation in DLD1 (A) as well as HT29 (B) tumors as compared to control siRNA treatment, but C-PIK3CA-esiRNA treatment and C-KRAS/PIK3CA-esiRNA markedly reduced phosphorylation of AKT indicating deactivation of PI3K signaling pathway." },
+    { pmid := 31704733, year := 2020, kind := .inVitro, polarity := .supports, note := "While aberrant activation of the PI3K/AKT pathway has been implicated in CRC progression, single nucleotide PIK3CA mutations that activate the PI3K/AKT pathway are not significantly associated with alterations in patient survival(6). These findings indicate that PI3K-pathway activating mutations may require additional factors for full activation of the pathway." },
+    { pmid := 33537093, year := 2021, kind := .inVitro, polarity := .supports, note := "The class IA PI3K catalytic subunit encoded by the PIK3CA gene, p110α, is ubiquitously expressed in mammalian tissues. Upon activation by membrane receptors, p110α catalyzes the phosphorylation of phosphatidylinositol 4,5-bisphosphate (PIP2) to form phosphatidylinositol-3, 4, 5-triphosphate (PIP3), which acts as a docking site for the recruitment of kinases containing pleckstrin-homology (PH) domains, such as PDK1 and Akt 9." }
   ]
 
 -- gene_PTGER4_wntAndRASPathwayCooperation: no sound quote, no statement.
@@ -115,7 +139,13 @@ def gene_SMAD7_seedAndSoilMicroenvironmentSupport : Statement where
     { pmid := 42204565, year := 2026, kind := .review, polarity := .supports, note := "Exploiting this pathway, the co-expression of SMAD7 in CAR-T cells has been shown to effectively suppress TGF-β signal transduction, abrogating its suppressive effects. This results in enhanced antitumor efficacy and persistence, along with mitigated toxicity [67, 109, 110]." }
   ]
 
--- gene_TGFBR2_angiogenicRemodeling: no sound quote, no statement.
+def gene_TGFBR2_angiogenicRemodeling : Statement where
+  id := "gene_TGFBR2_angiogenicRemodeling"
+  text := "TGFBR2 raises angiogenesis"
+  claim := .effect g_tgfbr2 .pos (.process s_angiogenicRemodeling)
+  evidence := [
+    { pmid := 27080303, year := 2016, kind := .mechanistic, polarity := .supports, note := "Further study showed that miR-17~92 inhibited the progression of CRC via suppressing tumor angiogenesis through targeting multiple tumor angiogenesis-inducing genes, TGFBR2, HIF1α, and VEGFA in vivo and in vitro." }
+  ]
 
 def drug_bevacizumab_angiogenicRemodeling : Statement where
   id := "drug_bevacizumab_angiogenicRemodeling"
