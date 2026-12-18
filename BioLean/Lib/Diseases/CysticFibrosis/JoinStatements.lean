@@ -123,6 +123,18 @@ def drug_levofloxacin_chronicBacterialInfection : Statement where
     { pmid := 33810116, year := 2021, kind := .review, polarity := .supports, note := "In particular, the CF patients who received inhaled levofloxacin showed a decreased sputum density of P. aeruginosa, an improvement in lung function parameters, and a reduction in exacerbation and hospitalization rates [33,38,39]." }
   ]
 
--- drug_azithromycin_neutrophilicAirwayInflammation: no sound quote, no statement.
+def drug_azithromycin_neutrophilicAirwayInflammation : Statement where
+  id := "drug_azithromycin_neutrophilicAirwayInflammation"
+  text := "azithromycin lowers neutrophilic airway inflammation"
+  claim := .effect azithromycin .neg (.phenotype s_neutrophilicAirwayInflammation)
+  evidence := [
+    { pmid := 17064416, year := 2006, kind := .mechanistic, polarity := .supports, note := "In cystic fibrosis mice, azithromycin attenuated cellular infiltration in both baseline and induced inflammatory condition, and inhibited cytokine (tumor necrosis factor-alpha and macrophage inflammatory protein-2) release in lipopolysaccharide-induced inflammation." },
+    { pmid := 17210769, year := 2007, kind := .inVitro, polarity := .supports, note := "In CF cells, AZM treatment causes a 30% reduction of TNF-alpha mRNA levels (P < 0.05) and a 45% decrease in TNF-alpha secretion (P < 0.05), reaching approximately the levels of the untreated isogenic non-CF cells." },
+    { pmid := 19244203, year := 2009, kind := .inVitro, polarity := .supports, note := "Azithromycin, added to cell cultures at 1 mg/liter, significantly reduced proinflammatory cytokine expression (IL-1beta, CCL-2, TNF-alpha) in M1-induced CF and wild-type alveolar macrophages." },
+    { pmid := 19271151, year := 2009, kind := .mechanistic, polarity := .supports, note := "In this study, using a novel mouse model of endobronchial PA infection [25], we show that low (sub-bactericidal) dose of AZM (20mg/kg) significantly reduces inflammation and augments bacterial clearance in CF mice. This effect was associated with significant reduction in the lung cytokines IL-1β, IL-6, IL-17, TNF-α, MCP-1 and KC, and an increase in IFN-γ." },
+    { pmid := 19345617, year := 2009, kind := .inVitro, polarity := .refutes, note := "CF airway epithelial cells showed upregulation of MIP-2 and KC responses to LPS, and azithromycin failed to downregulate these responses. In contrast, in CF cells, azithromycin increased KC and TNF-alpha expression under non-stimulated and LPS-stimulated conditions, respectively." },
+    { pmid := 22056837, year := 2012, kind := .inVitro, polarity := .refutes, note := "In all conditions tested, azithromycin did not have an anti-inflammatory effect on the cystic fibrosis human bronchial epithelial cells and on CFTR-inhibited primary human bronchial glandular cells. More, our data showed no effect of azithromycin on IL-1β- or TNF-α-induced IL-8 secretion and NF-κB pathway activation." },
+    { pmid := 39687397, year := 2024, kind := .inVitro, polarity := .refutes, note := "Subsequent analysis by ELISA showed IL-8, IL-6, CXCL1 and granulocyte-macrophage colony-stimulating factor to be significantly reduced by treatment with ETI, but not by AZ." }
+  ]
 
 end BioLean.Diseases.CysticFibrosis

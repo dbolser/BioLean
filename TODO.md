@@ -52,6 +52,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **G3.12r-d Cystic fibrosis: symptom coverage (the floor)** (small/bulk; from G3.12r-c). With azithromycin joined, CF treatments are 11/11 and genes 1/1; the lowest share is now **symptoms, 8/21 (38.1%)** — CF's coverage floor and the only lever left to raise the disease above 90%. Thirteen HPO symptoms are mapped but uncovered. Pick the ones with a clear model step (e.g. the respiratory and pancreatic-tail terms) and search for 2 sound quotes each (D3/D4 rules). `docs/g3-joins.md`, coverage via `uv run python scripts/coverage/g3.py --disease cystic_fibrosis`.
 - **G3.23-b Gaucher disease: steps for the perinatal-lethal and type 3c symptoms** (small, design; from G3.23-a). Of
   a random 12 of Gaucher's 89 symptoms with no placement, 7 have no fitting skeleton step: premature birth, fetal growth
   restriction, pulmonary hypoplasia (perinatal-lethal form, hydrops) and mitral regurgitation, vascular calcification
@@ -93,8 +94,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   stereotypy, gait ataxia, gait apraxia, profound intellectual disability and motor deterioration have links but no
   sound quote after 12 papers each (global developmental delay waits on G3.15ae-a). Rett papers list these signs without
   a cause; try full-text sentence seeds (G3.15ag's route) before more keyword search. `docs/g3-joins.md`, "G3.15ah".
-- **G3.12r-c Cystic fibrosis: azithromycin's anti-inflammatory evidence, deeper search** (tiny; from G3.12r-b). Azithromycin sits on step 10 (neutrophilic airway inflammation) but found 0 quotes at 12 papers (G3.12r-b). Its anti-inflammatory role in CF is real; search deeper (more papers, or sputum/BAL neutrophil, neutrophil elastase and IL-8 terms) for 2 quotes that it lowers airway neutrophilic inflammation in CF. Treatments 10 of 11; joining it would make 11 of 11, but symptoms (8 of 21) remain the floor. `docs/g3-joins.md`, "G3.12r-b".
-
 - **G1.9i-d Size lowers the ratio, by proof** (code, small; from G1.9i-b). `equationEffect` now proves the 7 effects
   that sit on an equation; `aqa-3.3.1-1.f` (size lowers the ratio) and `aqa-3.3.1-2.a` (body size lowers it) are
   still axioms. The cube gives it: `aqa-3.3.1-1.u` (ratio = 6 / L) yields L lowers the cube's ratio, but nothing yet
