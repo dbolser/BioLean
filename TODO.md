@@ -50,6 +50,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15p-gaucher-next-e Gaucher disease: bone pain off Bone Infarction, by general osteonecrosis sentences**
+  (small; from G3.15p-gaucher-next-d). Symptoms 34 of 147 (23.1 percent), still Gaucher's lowest. Arthralgia joined on
+  two general osteonecrosis sentences (22919470, 39911682), so bone pain (HP:0002653, skeleton link, 0 sound at 24
+  Gaucher papers in -c) may join the same way: run G3.15ag's PMC full-text sentence search on osteonecrosis or bone
+  infarct with bone pain (any disease), seed the hits, rerun. Then the CNS, ocular, dysmorphic and fetal signs are what
+  is left. Osteoarthritis (HP:0002758) has good Gaucher quotes (41146229) but HPO marks it occasional, so it is off the
+  147. `docs/g3-joins.md`, "G3.15p-gaucher-next-d".
+  Claimed: Opus 5.5, branch t3/gaucher-bone-pain-osteonecrosis-join, 2026-12-18.
+
 ## Ready
 
 - **G3.23 Propose step placements for unmodelled HPO symptoms by ontology, not by hand** (step out, code, small;
@@ -64,13 +73,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (`data/evidence/g3-15k-b-dash-links.tsv`; an upper bound, since which papers each link read is not recorded). Rerun
   with `--keep-earlier` only the links below the bar in each disease's lowest checklist first (start with
   alpha-mannosidosis, Parkinson's, Alzheimer's, rheumatoid arthritis), then measure the gain before doing the rest.
-- **G3.15p-gaucher-next-e Gaucher disease: bone pain off Bone Infarction, by general osteonecrosis sentences**
-  (small; from G3.15p-gaucher-next-d). Symptoms 34 of 147 (23.1 percent), still Gaucher's lowest. Arthralgia joined on
-  two general osteonecrosis sentences (22919470, 39911682), so bone pain (HP:0002653, skeleton link, 0 sound at 24
-  Gaucher papers in -c) may join the same way: run G3.15ag's PMC full-text sentence search on osteonecrosis or bone
-  infarct with bone pain (any disease), seed the hits, rerun. Then the CNS, ocular, dysmorphic and fetal signs are what
-  is left. Osteoarthritis (HP:0002758) has good Gaucher quotes (41146229) but HPO marks it occasional, so it is off the
-  147. `docs/g3-joins.md`, "G3.15p-gaucher-next-d".
 - **G3.15ah Rett syndrome: place the 33 checklist symptoms not in the model** (medium; from G3.15ag). Symptoms 12 of
   46 (26.1 percent) set Rett's lowest, and the model holds only 13 of the 46, so no search on existing links can lift
   it past 28.3 percent. Place the unmodelled HPO terms by hand on the 10 steps (as G3.21a-d did for Alzheimer's), then
