@@ -167,6 +167,20 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                      "to resorption, thinning the bone")],
         "HP:0002797": [("Bone Remodeling Imbalance", "osteoclast-driven resorption dissolves focal areas of bone")],
         "HP:0002757": [("Bone Remodeling Imbalance", "the weakened, remodelled bone fractures again and again")],
+        # G3.15p-gaucher-next-c: the last reachable visceral, blood and lung signs, off the joined spleen and liver
+        # symptoms, the infiltration step and the cytokine step.
+        "HP:0001971": [("Splenomegaly", "the enlarged spleen traps and destroys blood cells (hypersplenism)")],
+        "HP:0001538": [("Splenomegaly", "a massive spleen distends the abdomen"),
+                       ("Hepatomegaly", "a large liver distends the abdomen")],
+        "HP:0002027": [("Splenomegaly", "a massive spleen stretches its capsule and infarcts, giving abdominal pain")],
+        "HP:0031956": [("Visceral Reticuloendothelial Infiltration", "Gaucher cells infiltrating the liver injure it "
+                                                                     "and raise serum aminotransferases")],
+        "HP:0001928": [("Visceral Reticuloendothelial Infiltration", "liver infiltration lowers clotting-factor "
+                                                                     "synthesis and Gaucher cells consume factors")],
+        "HP:0006530": [("Visceral Reticuloendothelial Infiltration", "Gaucher cells infiltrate the lung interstitium")],
+        "HP:0010702": [("Macrophage Inflammatory Mediator Release", "Gaucher-cell cytokines (IL-6, IL-10) drive "
+                                                                    "polyclonal B cells to make immunoglobulin")],
+        "HP:0001945": [("Bone Infarction", "an acute bone infarct (a bone crisis) gives fever with the pain")],
         "HP:0008064": [("Glucocerebrosidase Deficiency", "epidermal glucocerebrosidase makes the ceramides of the "
                                                          "skin's barrier; its loss gives collodion skin, ichthyosis"),
                        ("Impaired Sphingolipid Catabolism", "glucosylceramide left in the stratum corneum breaks "
@@ -257,6 +271,20 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "boneRemodelingImbalance__recurrentFractures": ["40919116", "38090017", "36537898"],
         "boneRemodelingImbalance__increasedSusceptibilityToFractures": ["39841233", "36537898", "21935720",
                                                                         "40265560", "31289964"],
+        # G3.15p-gaucher-next-c: the top Europe PMC hits of a proximity query each (not read by a person).
+        "splenomegaly__hypersplenism": ["41988545", "42926315", "42794692", "42290801"],
+        "splenomegaly__protuberantAbdomen": ["38864107", "42333345", "41282474", "39183396"],
+        "hepatomegaly__protuberantAbdomen": ["38864107", "42333345", "41282474", "39183396"],
+        "splenomegaly__abdominalPain": ["41721348", "41282474", "41702545", "33977013"],
+        "visceralReticuloendothelialInfiltration__elevatedCirculatingAspartateAminotransferaseConcentration":
+            ["43105825", "40980139", "41226098", "41500845"],
+        "visceralReticuloendothelialInfiltration__abnormalityOfCoagulation": ["42159762", "42824561", "41987110",
+                                                                              "41152894"],
+        "visceralReticuloendothelialInfiltration__abnormalPulmonaryInterstitialMorphology":
+            ["42159762", "40567527", "41146229", "41152894"],
+        "macrophageInflammatoryMediatorRelease__increasedCirculatingImmunoglobulinConcentration":
+            ["42159762", "39902270", "39463025", "34908889"],
+        "boneInfarction__fever": ["43195554", "38090017", "36219694", "39006867"],
     },
     # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
     # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").
@@ -541,8 +569,11 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
             if name:
                 steps[name] = "is_a and anatomy" if name in steps else "anatomy"
         why = {}
-        for name, reason in hand_placed(slug, r["hpo_id"], hp) if not steps else []:  # only what no import places
-            steps[name], why[name] = "hand", reason
+        # A hand branch places only what no import places; a term's own `HAND` entry adds to the import's steps
+        # (G3.15p-gaucher-next-c: hypersplenism under splenomegaly beside its anatomy placement).
+        for name, reason in hand_placed(slug, r["hpo_id"], hp) if not steps or r["hpo_id"] in HAND.get(slug, {}) else []:
+            if name not in steps:
+                steps[name], why[name] = "hand", reason
         if not steps:
             continue
         ident = own.get(r["hpo_id"]) or names.fresh("p_" + camel(r["label"]))

@@ -114,6 +114,8 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "dysregulatedNeuronalGeneExpression__reducedNeuronalSomaSize": ["16446138", "27781091"],
         "reducedNeuronalSomaSize__secondaryMicrocephaly": ["25792865", "42360756"],
     },
+    # G3.15p-gaucher-next-c: the top Europe PMC hits of a proximity query (not read by a person)
+    "gaucher_disease": {"boneInfarction__bonePain": ["42304509", "36327675", "37240780", "41546876"]},
 }
 
 
