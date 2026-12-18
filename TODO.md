@@ -50,6 +50,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G2.9h-b symptoms from case reports, the remaining genes (Opus, coordinator 2026-12-18 00:3x UTC)
 - G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
+- G3.17i Type 2 diabetes: the 8 genes one paper short, reread at 24 papers (Opus, t3/eaaa1209 2026-12-18)
 
 ## Ready
 
