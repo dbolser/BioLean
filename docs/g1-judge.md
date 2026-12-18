@@ -1756,6 +1756,11 @@ draws said so before). The row is in part, but its claims are now true. The text
 radiotherapy as well as surgery) was stated in all 3 draws before; with F2 and F4 reworded, all 3 new draws say the claims
 give the treatments only "in some cases" and the return only against benign tumours. Opus calls the row whole.
 
+**G1.13q (2026-12-18): the return half was a label.** Claim f31 existed, but `BLN:high_recurrence` read back as "greater
+chance of return than a benign tumour"; relabelled "high likelihood of return after treatment". The 3 new Haiku draws
+no longer cite the return, and miss F5 and F7 on "in some cases" against "often" (`Quantifier` has only some and most;
+G1.13q-a). Opus: whole. Facts stated 764 to 763. Subagent route, $0: 3 Haiku draws, 1 Opus call; selector unchanged.
+
 **Controls.** With its own facts as claims, Haiku finds all of them on all 121 rows. Drop-one is now exact on
 3.6.1.2-1 (it was an exception), so 5 exceptions remain. Opus drop-one on 3.1 is exact. Two control answers came from batches
 that held several calls, and both were wrong: the positive control of 3.6.1.2-1 missed F3, giving the reason of the
@@ -1960,5 +1965,56 @@ for s in 3.1 3.2 3.8; do
   uv run python scripts/coverage/judge.py run --model opus --board AQA --section $s --rows "$ROWS" --draws 1 --out data/alevel/judge/written-$s-opus.tsv --pending $S/o$s.json
 done
 # model_calls split --size 1: one subagent per call; model_calls fill; rerun until 0 calls wait
+uv run python scripts/coverage/g1.py
+```
+
+## G1.9i: an equation between quantities
+
+**The gap.** The core stated NPP = GPP - R as four claims: NPP "determined by" GPP, "determined by" R, GPP increases
+NPP, R decreases NPP. Those give the direction of each term and not that the terms add up, so a judge had to decide
+whether signs amount to the equation. 3.5.3-5 moved between whole and in part on reruns for that reason.
+
+**The form.** `Claim.equation q f`: quantity `q` equals formula `f`, where a `Formula` is a named quantity (`.of`), a
+sum (`.add`) or a difference (`.sub`). One claim form and a small formula type, not a `difference` constructor:
+
+| option | NPP = GPP - R | N = I - (F + R) | a quotient later |
+|---|---|---|---|
+| `difference q a b` | one claim | needs a local term for "F + R", or a second claim form | a third claim form |
+| `equation q f` (chosen) | one claim | one claim, no new term | two more `Formula` constructors; `Claim` unchanged |
+
+Every new `Claim` constructor rebuilds the whole library and breaks the five study files that list the claim forms
+on purpose; a new `Formula` constructor touches `Formula.toString`, `Formula.terms` and `render_formula` only.
+Quantities are `Entity .phenotype`, as the quality of `measure` is.
+
+**Read-back.** "net primary production (NPP) equals gross primary production (GPP) minus energy lost to the
+environment by plant respiration (R)"; "net production of a consumer (N) equals chemical energy a consumer takes in
+as food (I) minus (chemical energy lost in faeces and urine (F) plus energy lost by a consumer's respiration (R))". The
+right-hand side of a difference is bracketed when it is itself a sum or difference.
+
+**What the equation implies.** `Formula.terms` gives each quantity with the sign it enters by, and
+`Claim.equationEffects` reads out the signed effects: `+GPP`, `-R` on NPP, which are the claims `aqa-3.5.3-5.f` and
+`.g` state one by one (`BioLean/Tests/Equation.lean`). So the sign claims are consequences of the equation, and it is a
+read-out, not yet a `Derivation` rule (G1.9i-b). A quantity that enters twice gives no effect (A - A).
+
+**Beside C12 (a reason link between two claims).** They do not share a form. C12 relates two claims ("C1 because
+C2"); an equation relates quantities, and its arguments are entities. What they share is the pattern this row showed:
+several weak claims standing in for one stronger statement that the judge then has to infer. The equation removes
+that for arithmetic; C12 would remove it for "structure suits function". Neither needs the other first.
+
+**Result.** 2 claims (`aqa-3.5.3-5.j`, `aqa-3.5.3-7.m`), 4,929 written statements. The selector was asked about 5
+rows of 3.5.3 (the rows the new claims became candidates for) and added the equation to 3.5.3-5 and 3.5.3-7 only.
+Haiku: both rows whole on 3 of 3 draws, each reason naming the equation claim. Opus second judge: both whole. G1
+unchanged at 294 of 301 (97.7 percent): both rows were whole on the last run, so this buys steadiness, not a row.
+3.3.1-1 (ratio of surface area to volume) still needs a quotient (G1.9i-a).
+
+**Route.** Subagents only ($0 API): 5 Haiku selector calls, 6 Haiku judge calls (3 draws, one subagent per draw), 2
+Opus second-judge calls.
+
+```bash
+uv run python scripts/alevel/emit_written.py
+uv run python scripts/coverage/select_claims.py run --model haiku --pending $S/sel.json
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending $S/j.json
+uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.5 --draws 1 --out data/alevel/judge/written-3.5-opus.tsv --pending $S/jo.json
+# model_calls split; one subagent per batch; model_calls fill; rerun until 0 calls wait
 uv run python scripts/coverage/g1.py
 ```

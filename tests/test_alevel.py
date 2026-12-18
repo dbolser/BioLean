@@ -158,6 +158,8 @@ def test_no_committed_text_copies_the_specification() -> None:
         committed += [(f"written/{p.name} {col}", r[col]) for r in _read_tsv(p) for col in ("text", "label") if col in r]
     for doc in ("docs/alevel-baseline.md", "docs/g1-judge.md", "data/alevel/README.md", "CHANGELOG.md", "TODO.md"):
         committed.append((doc, (ROOT / doc).read_text(encoding="utf-8")))
+    for p in sorted((ROOT / "changelog.d").glob("*.md")) + sorted((ROOT / "done.d").glob("*.md")):  # C19 fragments
+        committed.append((f"{p.parent.name}/{p.name}", p.read_text(encoding="utf-8")))
 
     # Any committed text is checked against every statement, so a row quoted under the wrong id is caught too.
     # A statement shorter than the window (5 to 7 words) fails if it appears whole.

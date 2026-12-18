@@ -1,7 +1,7 @@
-# Literature
+# Reference Literature
 
-PDFs and notes on papers we lean on. Name files `author-year-short-title-venue.pdf`.
+Key methodological papers informing BioLean's ontology and relation design (named `author-year-short-title-venue.pdf`).
 
-| file | what | why here |
+| File | Citation | Relevance to BioLean |
 |---|---|---|
-| osumi-sutherland-2012-neuroanatomy-ontologies-bioinformatics-28-1262.pdf | Osumi-Sutherland et al., "A strategy for building neuroanatomy ontologies", Bioinformatics 28(9):1262 | the source of RO's neuron relations (fasciculates_with etc.) and their first-order definitions; the pattern for defining relations in FOL then approximating in OWL EL |
+| `osumi-sutherland-2012-neuroanatomy-ontologies-bioinformatics-28-1262.pdf` | Osumi-Sutherland et al. (2012), *Bioinformatics* 28(9):1262 | Defines Relation Ontology neuroanatomy relations in first-order logic before OWL-EL projection—the exact pattern behind `BioLean/RO.lean`. |

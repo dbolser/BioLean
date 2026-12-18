@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioLean — Interactive Tech Tree, Progress &amp; Open Decisions</title>
+  <meta name="description" content="Formal, evidence-weighted biology in Lean 4: interactive research tech tree, coverage over time across A-level biology, human immunology, and disease pathophysiology, plus open design decisions.">
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-elev: #151b23;
+      --bg-card: #161c24;
+      --bg-hover: #1d2530;
+      --bg-subtle: #11161d;
+      --border: #2a3441;
+      --border-strong: #3d4b5c;
+      --fg: #e6edf3;
+      --fg-muted: #8b98a9;
+      --fg-dim: #657385;
+      --accent: #4ea1ff;
+      --accent-soft: rgba(78, 161, 255, 0.14);
+      --green: #3fb950;
+      --green-soft: rgba(63, 185, 80, 0.14);
+      --cyan: #39c5cf;
+      --cyan-soft: rgba(57, 197, 207, 0.14);
+      --amber: #d29922;
+      --amber-soft: rgba(210, 153, 34, 0.15);
+      --purple: #a371f7;
+      --purple-soft: rgba(163, 113, 247, 0.15);
+      --red: #f85149;
+      --red-soft: rgba(248, 81, 73, 0.14);
+      --slate: #7d8590;
+      --slate-soft: rgba(125, 133, 144, 0.14);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --radius: 8px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f8fa;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #f0f3f6;
+      --bg-subtle: #eef1f5;
+      --border: #d8dee4;
+      --border-strong: #afb8c1;
+      --fg: #1f2328;
+      --fg-muted: #57606a;
+      --fg-dim: #6e7781;
+      --accent: #0969da;
+      --accent-soft: rgba(9, 105, 218, 0.10);
+      --green: #1a7f37;
+      --green-soft: rgba(26, 127, 55, 0.10);
+      --cyan: #097c87;
+      --cyan-soft: rgba(9, 124, 135, 0.10);
+      --amber: #9a6700;
+      --amber-soft: rgba(154, 103, 0, 0.11);
+      --purple: #8250df;
+      --purple-soft: rgba(130, 80, 223, 0.10);
+      --red: #cf222e;
+      --red-soft: rgba(207, 34, 46, 0.10);
+      --slate: #57606a;
+      --slate-soft: rgba(87, 96, 106, 0.10);
+      --shadow: 0 4px 16px rgba(31, 35, 40, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+    .brand-tag {
+      font-size: 12.5px;
+      color: var(--fg-muted);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a, .btn-ghost {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--fg-muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
+      text-decoration: none;
+    }
+    .nav-links a:hover, .btn-ghost:hover {
+      color: var(--fg);
+      background: var(--bg-hover);
+      border-color: var(--border);
+      text-decoration: none;
+    }
+    .commit-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--fg-muted);
+    }
+
+    /* Hero + KPIs */
+    .intro {
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .intro p {
+      max-width: 840px;
+      color: var(--fg-muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 980px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .kpis { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .kpi-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--fg-muted);
+      margin-bottom: 6px;
+    }
+    .kpi-num {
+      font-size: 26px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+    .badge-built, .badge-pass { background: var(--green-soft); color: var(--green); }
+    .badge-active { background: var(--cyan-soft); color: var(--cyan); }
+    .badge-blocked, .badge-high { background: var(--amber-soft); color: var(--amber); }
+    .badge-prototype { background: var(--purple-soft); color: var(--purple); }
+    .badge-planned, .badge-medium, .badge-low { background: var(--slate-soft); color: var(--slate); }
+    .kpi-foot {
+      font-size: 12px;
+      color: var(--fg-muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* Section Headers */
+    .section {
+      margin-top: 36px;
+      scroll-margin-top: 72px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--fg-muted);
+    }
+
+    /* Filter Pills */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--fg-muted);
+      cursor: pointer;
+      transition: all 0.12s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill:hover { color: var(--fg); border-color: var(--border-strong); }
+    .pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Tech Tree Layout */
+    .tree-shell {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      position: relative;
+      padding: 18px;
+    }
+    .tree-canvas {
+      position: relative;
+      min-width: 1120px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+    .tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+    .tier-col {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tier-head {
+      padding-bottom: 8px;
+      margin-bottom: 2px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tier-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--fg);
+    }
+    .tier-sub {
+      font-size: 11px;
+      color: var(--fg-dim);
+    }
+    .t-node {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      border-radius: 7px;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s, opacity 0.15s, box-shadow 0.12s, background 0.12s;
+      user-select: none;
+    }
+    .t-node:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+    .t-node[data-status="built"] { border-left-color: var(--green); }
+    .t-node[data-status="active"] { border-left-color: var(--cyan); }
+    .t-node[data-status="blocked"] { border-left-color: var(--amber); }
+    .t-node[data-status="prototype"] { border-left-color: var(--purple); }
+    .t-node[data-status="planned"] { border-left-color: var(--slate); }
+
+    .t-node.selected {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      box-shadow: var(--shadow);
+      background: var(--bg-hover);
+    }
+    .t-node.dimmed { opacity: 0.24; }
+    .t-node.rel-upstream { border-color: var(--green); }
+    .t-node.rel-downstream { border-color: var(--cyan); }
+
+    .t-node-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .t-track {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      color: var(--fg-dim);
+    }
+    .t-status-icon {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .t-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--fg);
+      line-height: 1.3;
+      margin-bottom: 5px;
+    }
+    .t-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--fg-muted);
+      margin-bottom: 5px;
+    }
+    .t-bar {
+      height: 4px;
+      background: var(--bg-subtle);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .t-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    /* Node Inspector */
+    .inspector {
+      margin-top: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 860px) { .inspector { grid-template-columns: 1fr; } }
+    .insp-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .insp-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .insp-summary {
+      color: var(--fg);
+      font-size: 13.5px;
+      margin-bottom: 10px;
+    }
+    .insp-learned {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      padding: 9px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.5px;
+      color: var(--fg-muted);
+    }
+    .insp-learned strong { color: var(--fg); }
+    .insp-meta-group {
+      margin-bottom: 10px;
+    }
+    .insp-meta-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--fg-dim);
+      margin-bottom: 5px;
+    }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--fg);
+      cursor: pointer;
+      font-family: var(--font-mono);
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .chip-warn {
+      border-color: color-mix(in srgb, var(--amber) 50%, var(--border));
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Progress Grid */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 14px;
+    }
+    @media (max-width: 980px) { .progress-grid { grid-template-columns: 1fr; } }
+
+    .chart-wrap {
+      position: relative;
+      margin-top: 8px;
+    }
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      box-shadow: var(--shadow);
+      z-index: 20;
+      min-width: 175px;
+      display: none;
+    }
+    .tt-date {
+      font-weight: 700;
+      margin-bottom: 4px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+    }
+    .series-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-top: 10px;
+    }
+    .leg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .leg-btn.off { opacity: 0.38; }
+    .leg-swatch {
+      width: 10px;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    /* G2 Bars */
+    .g2-list-item {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .g2-list-item:last-child { border-bottom: none; }
+    .g2-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      position: relative;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 4px;
+      overflow: visible;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+    .bar-goal-tick {
+      position: absolute;
+      left: 90%;
+      top: -3px;
+      bottom: -3px;
+      width: 1.5px;
+      background: var(--fg-muted);
+      opacity: 0.7;
+    }
+    .g2-note {
+      font-size: 11px;
+      color: var(--fg-muted);
+      margin-top: 4px;
+    }
+
+    /* Disease Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--fg-muted);
+      background: var(--bg-subtle);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg-hover); }
+    .mini-cell { min-width: 108px; }
+    .mini-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-muted);
+      margin-bottom: 3px;
+    }
+    .mini-bar {
+      height: 5px;
+      background: var(--bg-subtle);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .mini-fill { height: 100%; border-radius: 3px; }
+
+    /* Decisions */
+    .search-input {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--fg);
+      padding: 5px 10px;
+      font-size: 12.5px;
+      min-width: 220px;
+    }
+    .search-input:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+    .decisions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 900px) { .decisions-grid { grid-template-columns: 1fr; } }
+    .dec-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .dec-card.flash {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px var(--amber-soft);
+    }
+    .dec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dec-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .dec-impact {
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      color: var(--amber);
+    }
+    .dec-ctx {
+      font-size: 12.5px;
+      color: var(--fg-muted);
+    }
+    .dec-opts {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--fg);
+      padding-left: 2px;
+    }
+    .dec-opts li {
+      padding: 4px 8px;
+      background: var(--bg-subtle);
+      border-radius: 5px;
+      border-left: 2px solid var(--border-strong);
+    }
+    .dec-rec {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 5px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 500;
+    }
+    .dec-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 11.5px;
+      color: var(--fg-dim);
+    }
+
+    details.settled-box {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+    }
+    details.settled-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--fg);
+    }
+    .in-prog-strip {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .in-prog-list {
+      margin-top: 6px;
+      padding-left: 18px;
+      color: var(--fg-muted);
+      font-size: 12.5px;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--fg-dim);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>BioLean</h1>
+        <span class="brand-tag">Formal, Evidence-Weighted Biology in Lean 4</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#tech-tree">Tech Tree</a>
+        <a href="#progress">Progress</a>
+        <a href="#diseases">Diseases</a>
+        <a href="#decisions">Decisions</a>
+        <a id="repo-link" href="https://github.com/dbolser/BioLean" target="_blank" rel="noopener">GitHub ↗</a>
+        <span id="commit-pill" class="commit-pill">main</span>
+        <button id="theme-btn" class="btn-ghost" type="button" title="Toggle dark/light theme">◐ Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="intro">
+      <p>
+        Claims from curated databases and primary papers become ontology-grounded Lean 4 <code>Statement</code>s with verbatim PubMed quotes attached.
+        Lean's kernel verifies derivation shape; subjective-logic opinions over ℚ track belief, disbelief, and uncertainty across three 90% coverage goals.
+      </p>
+    </div>
+
+    <section class="kpis" id="kpi-strip"></section>
+
+    <!-- 1. TECH TREE -->
+    <section class="section" id="tech-tree">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Interactive Architecture &amp; Research Tech Tree</h2>
+          <p class="section-sub">Click any node to inspect its Lean modules, key empirical findings, upstream prerequisites, downstream unlocks, and blocking decisions.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="pill-group" id="tree-track-filters"></div>
+        <div class="pill-group" id="tree-status-legend"></div>
+      </div>
+
+      <div class="tree-shell" id="tree-shell">
+        <div class="tree-canvas" id="tree-canvas">
+          <svg class="tree-svg" id="tree-svg"></svg>
+        </div>
+      </div>
+
+      <div class="inspector" id="node-inspector"></div>
+    </section>
+
+    <!-- 2. PROGRESS OVER TIME -->
+    <section class="section" id="progress">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Progress Over Time &amp; Sub-List Coverage</h2>
+          <p class="section-sub">Measured automatically from pinned external benchmarks (<code>g1.py</code>, <code>g3.py</code>, and kernel-proved <code>BioLean/Lib/Immune/</code> theorems; dashed horizontal line = 90% target).</p>
+        </div>
+      </div>
+
+      <div class="progress-grid">
+        <div class="card">
+          <div class="toolbar" style="margin-bottom:6px;">
+            <div class="pill-group" id="chart-mode-tabs"></div>
+          </div>
+          <div class="chart-wrap" id="ts-chart-wrap">
+            <svg id="ts-svg" viewBox="0 0 700 280" width="100%" height="280" style="display:block;overflow:visible;"></svg>
+            <div class="chart-tooltip" id="ts-tooltip"></div>
+          </div>
+          <div class="series-legend" id="ts-legend"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+            <h3 style="font-size:14px;font-weight:700;">G2 Human Immunology — 5 Lists</h3>
+            <span style="font-size:11px;color:var(--fg-muted);">Tick = 90%</span>
+          </div>
+          <div id="g2-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DISEASE MODELS MATRIX -->
+    <section class="section" id="diseases">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">G3 Disease Formalization Matrix</h2>
+          <p class="section-sub">Each disease requires all four external checklists (Symptoms, Genes, Treatments, Steps) joined via causal derivations with sound PubMed quotes (≥2 large, ≥1 small).</p>
+        </div>
+        <div class="pill-group" id="disease-tabs"></div>
+      </div>
+      <div class="table-wrap">
+        <table id="disease-table"></table>
+      </div>
+    </section>
+
+    <!-- 4. OUTSTANDING DECISIONS -->
+    <section class="section" id="decisions">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Outstanding Design &amp; Scope Decisions</h2>
+          <p class="section-sub">Open choices from <code>TODO.md</code> ("Blocked on Dan") and <code>docs/programs/</code> that gate the next coverage ceilings and core rules.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="pill-group" id="dec-filters"></div>
+        <input type="search" id="dec-search" class="search-input" placeholder="Search decisions, genes, tasks…">
+      </div>
+
+      <div class="decisions-grid" id="decisions-grid"></div>
+
+      <details class="settled-box">
+        <summary id="settled-summary">Settled Decisions Log (D1–D17 &amp; S1)</summary>
+        <div class="table-wrap" style="margin-top:10px;border:none;">
+          <table id="settled-table"></table>
+        </div>
+      </details>
+
+      <div class="in-prog-strip" id="in-progress-box"></div>
+    </section>
+
+    <footer>
+      <span>Generated by <code>scripts/pages/build_site.py</code> from pinned checklists and Lean 4 sources.</span>
+      <span><a href="https://github.com/dbolser/BioLean/blob/main/TODO.md" target="_blank" rel="noopener">TODO Board</a> · <a href="https://github.com/dbolser/BioLean/blob/main/STATUS.md" target="_blank" rel="noopener">STATUS.md</a> · <a href="https://github.com/dbolser/BioLean/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a></span>
+    </footer>
+  </main>
+
+  <script>
+    window.__BIOLEAN_DATA__ = __BIOLEAN_INLINE_DATA__;
+  </script>
+  <script>
+  (function () {
+    const D = window.__BIOLEAN_DATA__;
+    const REPO = (D.meta && D.meta.repo_url) || "https://github.com/dbolser/BioLean";
+
+    // Theme toggle
+    const rootEl = document.documentElement;
+    const savedTheme = localStorage.getItem("biolean-theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      rootEl.setAttribute("data-theme", savedTheme);
+    }
+    document.getElementById("theme-btn").addEventListener("click", () => {
+      const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      rootEl.setAttribute("data-theme", next);
+      localStorage.setItem("biolean-theme", next);
+      drawTreeEdges();
+      renderTimeSeries();
+    });
+
+    // Header metadata
+    document.getElementById("repo-link").href = REPO;
+    document.getElementById("commit-pill").textContent = `${D.meta.sha} · ${D.meta.date}`;
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    // 1. KPI Strip
+    function renderKPIs() {
+      const highDec = D.decisions.filter(d => d.priority === "high").length;
+      const html = `
+        <div class="card">
+          <div class="kpi-head"><span>G1 · A-Level Biology</span><span class="badge badge-pass">Goal ≥90% ✓</span></div>
+          <div class="kpi-num">${D.g1.share.toFixed(1)}% <span style="font-size:13px;font-weight:500;color:var(--fg-muted);">${D.g1.whole}/${D.g1.rows} rows</span></div>
+          <div class="kpi-foot">${D.g1.written_claims.toLocaleString()} compiled claims · ${D.g1.facts_stated}/${D.g1.required_facts} heading facts stated</div>
+        </div>
+        <div class="card">
+          <div class="kpi-head"><span>G2 · Human Immunology</span><span class="badge badge-active">Min: ${esc(D.g2.bottleneck)}</span></div>
+          <div class="kpi-num">${D.g2.share.toFixed(1)}% <span style="font-size:13px;font-weight:500;color:var(--fg-muted);">of 5 lists</span></div>
+          <div class="kpi-foot">Genes 100% · Rxn ${D.g2.lists[1].share}% · IEI ${D.g2.lists[2].share}% · Proc ${D.g2.lists[3].share}% · Cells ${D.g2.lists[4].share}%</div>
+        </div>
+        <div class="card">
+          <div class="kpi-head"><span>G3 · Disease Models</span><span class="badge badge-pass">${D.g3.small_at_90} at ≥90% ✓</span></div>
+          <div class="kpi-num">${D.g3.large_at_90}/10 <span style="font-size:14px;color:var(--fg-muted);font-weight:500;">large ·</span> ${D.g3.small_at_90}/100 <span style="font-size:14px;color:var(--fg-muted);font-weight:500;">small</span></div>
+          <div class="kpi-foot">Sickle cell 96.4% · aHUS 90.5% · Parkinson's &amp; RA 56.9% (${D.g3.large_modeled + D.g3.small_modeled} modeled)</div>
+        </div>
+        <div class="card">
+          <div class="kpi-head"><span>Decisions &amp; Active Queue</span><span class="badge badge-blocked">${highDec} high-leverage</span></div>
+          <div class="kpi-num">${D.decisions.length} <span style="font-size:13px;font-weight:500;color:var(--fg-muted);">open calls</span></div>
+          <div class="kpi-foot">${D.board.in_progress.length} tasks in progress · ${D.meta.lean_file_count} Lean modules (${D.meta.commit_count.toLocaleString()} commits)</div>
+        </div>
+      `;
+      document.getElementById("kpi-strip").innerHTML = html;
+    }
+
+    // 2. Tech Tree
+    const STATUS_META = {
+      built:     { label: "Built",     icon: "✓", color: "var(--green)",  badge: "badge-built" },
+      active:    { label: "Active",    icon: "◐", color: "var(--cyan)",   badge: "badge-active" },
+      blocked:   { label: "Blocked",   icon: "⚠", color: "var(--amber)",  badge: "badge-blocked" },
+      prototype: { label: "Prototype", icon: "◇", color: "var(--purple)", badge: "badge-prototype" },
+      planned:   { label: "Planned",   icon: "○", color: "var(--slate)",  badge: "badge-planned" }
+    };
+    const TRACK_LABELS = {
+      all: "All Tracks",
+      core: "Kernel & Core",
+      pipeline: "Pipelines & Verifiers",
+      g1: "G1 A-Level",
+      g2: "G2 Immunology",
+      g3: "G3 Diseases",
+      frontier: "Frontier R&D"
+    };
+
+    const nodesById = Object.fromEntries(D.tech_tree.nodes.map(n => [n.id, n]));
+    const unlocksMap = {};
+    D.tech_tree.nodes.forEach(n => { unlocksMap[n.id] = []; });
+    D.tech_tree.edges.forEach(e => {
+      if (unlocksMap[e.from]) unlocksMap[e.from].push(e.to);
+    });
+
+    let activeTrack = "all";
+    let activeStatus = "all";
+    let selectedNodeId = "g3-large";
+    let hoveredNodeId = null;
+
+    function getAncestors(id, acc = new Set()) {
+      const n = nodesById[id];
+      if (!n) return acc;
+      for (const p of n.requires) {
+        if (!acc.has(p)) {
+          acc.add(p);
+          getAncestors(p, acc);
+        }
+      }
+      return acc;
+    }
+
+    function getDescendants(id, acc = new Set()) {
+      for (const c of (unlocksMap[id] || [])) {
+        if (!acc.has(c)) {
+          acc.add(c);
+          getDescendants(c, acc);
+        }
+      }
+      return acc;
+    }
+
+    function renderTreeFilters() {
+      const trackWrap = document.getElementById("tree-track-filters");
+      trackWrap.innerHTML = Object.entries(TRACK_LABELS).map(([k, label]) => {
+        const cnt = k === "all" ? D.tech_tree.nodes.length : D.tech_tree.nodes.filter(n => n.track === k).length;
+        return `<button type="button" class="pill ${activeTrack === k ? "active" : ""}" data-track="${k}">${esc(label)} <span class="mono" style="opacity:0.7">${cnt}</span></button>`;
+      }).join("");
+      trackWrap.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTrack = btn.dataset.track;
+          renderTreeFilters();
+          applyTreeHighlights();
+        });
+      });
+
+      const legWrap = document.getElementById("tree-status-legend");
+      legWrap.innerHTML = `<button type="button" class="pill ${activeStatus === "all" ? "active" : ""}" data-st="all">All Statuses</button>` +
+        Object.entries(STATUS_META).map(([k, m]) => {
+          const cnt = D.tech_tree.nodes.filter(n => n.status === k).length;
+          return `<button type="button" class="pill ${activeStatus === k ? "active" : ""}" data-st="${k}"><span class="dot" style="background:${m.color}"></span>${m.label} (${cnt})</button>`;
+        }).join("");
+      legWrap.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeStatus = btn.dataset.st;
+          renderTreeFilters();
+          applyTreeHighlights();
+        });
+      });
+    }
+
+    function renderTreeNodes() {
+      const canvas = document.getElementById("tree-canvas");
+      const svg = document.getElementById("tree-svg");
+      canvas.innerHTML = "";
+      canvas.appendChild(svg);
+
+      for (const tier of D.tech_tree.tiers) {
+        const col = document.createElement("div");
+        col.className = "tier-col";
+        col.innerHTML = `<div class="tier-head"><div class="tier-title">${esc(tier.title)}</div><div class="tier-sub">${esc(tier.subtitle)}</div></div>`;
+        const tierNodes = D.tech_tree.nodes.filter(n => n.tier === tier.id);
+        for (const n of tierNodes) {
+          const st = STATUS_META[n.status] || STATUS_META.planned;
+          const el = document.createElement("div");
+          el.className = "t-node";
+          el.id = `tnode-${n.id}`;
+          el.dataset.id = n.id;
+          el.dataset.status = n.status;
+          el.innerHTML = `
+            <div class="t-node-top">
+              <span class="t-track">${esc(n.track)}</span>
+              <span class="t-status-icon" style="color:${st.color}" title="${st.label}">${st.icon} ${st.label}</span>
+            </div>
+            <div class="t-title">${esc(n.title)}</div>
+            <div class="t-meta">
+              <span>${esc(n.metric)}</span>
+              ${n.decisions.length ? `<span style="color:var(--amber)" title="${n.decisions.length} open decision(s)">⚠ ${n.decisions.length}</span>` : ""}
+            </div>
+            <div class="t-bar"><div class="t-bar-fill" style="width:${Math.max(4, Math.min(100, n.progress))}%;background:${st.color}"></div></div>
+          `;
+          el.addEventListener("click", () => {
+            selectedNodeId = n.id;
+            applyTreeHighlights();
+            renderInspector();
+          });
+          el.addEventListener("mouseenter", () => {
+            hoveredNodeId = n.id;
+            applyTreeHighlights();
+          });
+          el.addEventListener("mouseleave", () => {
+            hoveredNodeId = null;
+            applyTreeHighlights();
+          });
+          col.appendChild(el);
+        }
+        canvas.appendChild(col);
+      }
+      requestAnimationFrame(drawTreeEdges);
+    }
+
+    function nodeMatchesFilter(n) {
+      if (activeTrack !== "all" && n.track !== activeTrack) return false;
+      if (activeStatus !== "all" && n.status !== activeStatus) return false;
+      return true;
+    }
+
+    function applyTreeHighlights() {
+      const focusId = hoveredNodeId || selectedNodeId;
+      const anc = focusId ? getAncestors(focusId) : new Set();
+      const desc = focusId ? getDescendants(focusId) : new Set();
+      const hasFilter = activeTrack !== "all" || activeStatus !== "all";
+
+      for (const n of D.tech_tree.nodes) {
+        const el = document.getElementById(`tnode-${n.id}`);
+        if (!el) continue;
+        el.classList.toggle("selected", n.id === selectedNodeId);
+        el.classList.toggle("rel-upstream", anc.has(n.id));
+        el.classList.toggle("rel-downstream", desc.has(n.id));
+
+        let dim = false;
+        if (hasFilter && !nodeMatchesFilter(n)) {
+          dim = true;
+        } else if (hoveredNodeId && n.id !== hoveredNodeId && !anc.has(n.id) && !desc.has(n.id)) {
+          dim = true;
+        }
+        el.classList.toggle("dimmed", dim);
+      }
+      drawTreeEdges();
+    }
+
+    function drawTreeEdges() {
+      const canvas = document.getElementById("tree-canvas");
+      const svg = document.getElementById("tree-svg");
+      if (!canvas || !svg) return;
+      const cRect = canvas.getBoundingClientRect();
+      svg.setAttribute("width", canvas.scrollWidth);
+      svg.setAttribute("height", canvas.scrollHeight);
+
+      const focusId = hoveredNodeId || selectedNodeId;
+      const anc = focusId ? getAncestors(focusId) : new Set();
+      const desc = focusId ? getDescendants(focusId) : new Set();
+
+      const paths = [];
+      for (const e of D.tech_tree.edges) {
+        const fromEl = document.getElementById(`tnode-${e.from}`);
+        const toEl = document.getElementById(`tnode-${e.to}`);
+        if (!fromEl || !toEl) continue;
+        const r1 = fromEl.getBoundingClientRect();
+        const r2 = toEl.getBoundingClientRect();
+        const x1 = r1.right - cRect.left;
+        const y1 = r1.top + r1.height / 2 - cRect.top;
+        const x2 = r2.left - cRect.left;
+        const y2 = r2.top + r2.height / 2 - cRect.top;
+        const dx = Math.max(24, (x2 - x1) * 0.5);
+
+        const isUp = focusId && (e.to === focusId || anc.has(e.to)) && (e.from === focusId || anc.has(e.from));
+        const isDown = focusId && (e.from === focusId || desc.has(e.from)) && (e.to === focusId || desc.has(e.to));
+
+        let stroke = "var(--border-strong)";
+        let width = 1.3;
+        let opacity = hoveredNodeId ? 0.16 : 0.42;
+        let dash = "";
+
+        if (isUp) {
+          stroke = "var(--green)";
+          width = 2.2;
+          opacity = 0.95;
+        } else if (isDown) {
+          stroke = "var(--cyan)";
+          width = 2.1;
+          opacity = 0.9;
+          dash = 'stroke-dasharray="5 3"';
+        }
+        paths.push(`<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="${width}" opacity="${opacity}" ${dash}/>`);
+      }
+      svg.innerHTML = paths.join("");
+    }
+
+    function selectAndFocusNode(nodeId) {
+      if (!nodesById[nodeId]) return;
+      selectedNodeId = nodeId;
+      activeTrack = "all";
+      activeStatus = "all";
+      renderTreeFilters();
+      applyTreeHighlights();
+      renderInspector();
+      const el = document.getElementById(`tnode-${nodeId}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    }
+
+    function jumpToDecision(decId) {
+      decArea = "All";
+      decQuery = "";
+      document.getElementById("dec-search").value = "";
+      renderDecisionFilters();
+      renderDecisions();
+      const card = document.getElementById(`dec-${decId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("flash");
+        setTimeout(() => card.classList.remove("flash"), 2200);
+      }
+    }
+
+    function renderInspector() {
+      const n = nodesById[selectedNodeId] || D.tech_tree.nodes[0];
+      const st = STATUS_META[n.status] || STATUS_META.planned;
+      const unlocks = unlocksMap[n.id] || [];
+      const decObjs = n.decisions.map(id => D.decisions.find(d => d.id === id)).filter(Boolean);
+
+      const reqHtml = n.requires.length
+        ? n.requires.map(id => `<button type="button" class="chip" data-jump-node="${id}">← ${esc(nodesById[id]?.title || id)}</button>`).join("")
+        : `<span style="font-size:12px;color:var(--fg-dim);">Foundational root node</span>`;
+
+      const unlHtml = unlocks.length
+        ? unlocks.map(id => `<button type="button" class="chip" data-jump-node="${id}">${esc(nodesById[id]?.title || id)} →</button>`).join("")
+        : `<span style="font-size:12px;color:var(--fg-dim);">Leaf milestone / frontier target</span>`;
+
+      const decHtml = decObjs.length
+        ? `<div class="insp-meta-group">
+            <div class="insp-meta-label">Open Decisions Gating This Node</div>
+            <div class="chip-list">${decObjs.map(d => `<button type="button" class="chip chip-warn" data-jump-dec="${d.id}">⚠ ${esc(d.code)}: ${esc(d.title.slice(0, 56))}…</button>`).join("")}</div>
+           </div>`
+        : "";
+
+      const filesHtml = n.files.map(f => {
+        const kind = f.endsWith("/") ? "tree" : "blob";
+        return `<a class="chip" href="${REPO}/${kind}/main/${encodeURI(f)}" target="_blank" rel="noopener">${esc(f)} ↗</a>`;
+      }).join("");
+
+      const box = document.getElementById("node-inspector");
+      box.innerHTML = `
+        <div>
+          <div class="insp-title-row">
+            <span class="badge ${st.badge}">${st.icon} ${st.label}</span>
+            <span class="insp-title">${esc(n.title)}</span>
+            <span class="mono" style="font-size:12px;color:var(--fg-muted);">${esc(n.metric)}</span>
+          </div>
+          <p class="insp-summary">${esc(n.summary)}</p>
+          <div class="insp-learned"><strong>Empirical finding:</strong> ${esc(n.learned)}</div>
+        </div>
+        <div>
+          <div class="insp-meta-group">
+            <div class="insp-meta-label">Requires (Upstream)</div>
+            <div class="chip-list">${reqHtml}</div>
+          </div>
+          <div class="insp-meta-group">
+            <div class="insp-meta-label">Unlocks (Downstream)</div>
+            <div class="chip-list">${unlHtml}</div>
+          </div>
+          ${decHtml}
+          <div class="insp-meta-group" style="margin-bottom:0;">
+            <div class="insp-meta-label">Repository Paths</div>
+            <div class="chip-list">${filesHtml}</div>
+          </div>
+        </div>
+      `;
+
+      box.querySelectorAll("[data-jump-node]").forEach(b => {
+        b.addEventListener("click", () => selectAndFocusNode(b.dataset.jumpNode));
+      });
+      box.querySelectorAll("[data-jump-dec]").forEach(b => {
+        b.addEventListener("click", () => jumpToDecision(b.dataset.jumpDec));
+      });
+    }
+
+    // 3. Time-Series Progress Chart
+    const CHART_MODES = {
+      headline: {
+        label: "Headline Goals & Lead Models",
+        series: [
+          { key: "g1", label: "G1 A-Level Biology", color: "#4ea1ff" },
+          { key: "sickle_cell_disease", label: "G3 Sickle Cell", color: "#3fb950" },
+          { key: "atypical_hemolytic_uremic_syndrome", label: "G3 Atypical HUS", color: "#39c5cf" },
+          { key: "parkinsons", label: "G3 Parkinson's (min)", color: "#d29922" },
+          { key: "rheumatoid_arthritis", label: "G3 Rheumatoid Arthritis (min)", color: "#f78166", dash: "6 3" },
+          { key: "g2_min", label: "G2 Immunology (min)", color: "#a371f7" }
+        ]
+      },
+      g2: {
+        label: "G2 Immunology (5 Lists)",
+        series: [
+          { key: "g2_genes", label: "Genes (1,364)", color: "#3fb950" },
+          { key: "g2_reactions", label: "Reactions Cited (1,917)", color: "#39c5cf" },
+          { key: "g2_reactions_full", label: "Reactions Full Detail", color: "#4ea1ff" },
+          { key: "g2_iei", label: "Inborn Errors (559)", color: "#d29922" },
+          { key: "g2_processes", label: "GO Processes (662)", color: "#f78166" },
+          { key: "g2_cells", label: "CL Cells (576)", color: "#a371f7" }
+        ]
+      },
+      g3: {
+        label: "G3 Modeled Diseases",
+        series: [
+          { key: "sickle_cell_disease", label: "Sickle Cell", color: "#3fb950" },
+          { key: "atypical_hemolytic_uremic_syndrome", label: "Atypical HUS", color: "#39c5cf" },
+          { key: "parkinsons", label: "Parkinson's", color: "#d29922" },
+          { key: "rheumatoid_arthritis", label: "Rheumatoid Arthritis", color: "#f78166", dash: "6 3" },
+          { key: "cystic_fibrosis", label: "Cystic Fibrosis", color: "#4ea1ff" },
+          { key: "cystinosis", label: "Cystinosis", color: "#a371f7" },
+          { key: "achondroplasia", label: "Achondroplasia", color: "#e3b341" },
+          { key: "fabry_disease", label: "Fabry Disease", color: "#56d364" },
+          { key: "alzheimers", label: "Alzheimer's", color: "#ff7b72" }
+        ]
+      }
+    };
+
+    let chartMode = "headline";
+    const hiddenSeries = new Set();
+
+    function renderChartTabs() {
+      const wrap = document.getElementById("chart-mode-tabs");
+      wrap.innerHTML = Object.entries(CHART_MODES).map(([k, m]) =>
+        `<button type="button" class="pill ${chartMode === k ? "active" : ""}" data-cm="${k}">${esc(m.label)}</button>`
+      ).join("");
+      wrap.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", () => {
+          chartMode = b.dataset.cm;
+          renderChartTabs();
+          renderTimeSeries();
+        });
+      });
+    }
+
+    function renderTimeSeries() {
+      const svg = document.getElementById("ts-svg");
+      const tooltip = document.getElementById("ts-tooltip");
+      const hist = D.history || [];
+      if (!hist.length) return;
+
+      const W = 700, H = 280;
+      const pad = { l: 42, r: 20, t: 18, b: 32 };
+      const pw = W - pad.l - pad.r;
+      const ph = H - pad.t - pad.b;
+
+      const times = hist.map(h => Date.parse(h.date + "T00:00:00Z"));
+      const tMin = Math.min(...times);
+      const tMax = Math.max(...times);
+      const xOf = (i) => tMax === tMin ? pad.l + pw / 2 : pad.l + ((times[i] - tMin) / (tMax - tMin)) * pw;
+      const yOf = (pct) => pad.t + ph - (Math.max(0, Math.min(100, pct)) / 100) * ph;
+
+      const cfg = CHART_MODES[chartMode];
+      const activeSeries = cfg.series.filter(s => !hiddenSeries.has(s.key));
+
+      let out = "";
+      for (const pct of [0, 25, 50, 75, 100]) {
+        const y = yOf(pct).toFixed(1);
+        out += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--border)" stroke-width="1"/>`;
+        out += `<text x="${pad.l - 7}" y="${(Number(y) + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--fg-muted)">${pct}%</text>`;
+      }
+
+      // 90% goal line
+      const y90 = yOf(90).toFixed(1);
+      out += `<line x1="${pad.l}" y1="${y90}" x2="${W - pad.r}" y2="${y90}" stroke="var(--fg-muted)" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.8"/>`;
+      out += `<text x="${pad.l + 6}" y="${(Number(y90) - 5).toFixed(1)}" font-size="10" fill="var(--fg-muted)">90% goal</text>`;
+
+      // X labels
+      hist.forEach((h, i) => {
+        const x = xOf(i).toFixed(1);
+        out += `<text x="${x}" y="${H - 9}" text-anchor="middle" font-size="10.5" fill="var(--fg-muted)">${esc(h.label)}</text>`;
+      });
+
+      // Lines + points
+      for (const s of activeSeries) {
+        const pts = hist.map((h, i) => `${xOf(i).toFixed(1)},${yOf(h[s.key] ?? 0).toFixed(1)}`).join(" ");
+        const dashAttr = s.dash ? `stroke-dasharray="${s.dash}"` : "";
+        out += `<polyline fill="none" stroke="${s.color}" stroke-width="2.4" ${dashAttr} stroke-linejoin="round" stroke-linecap="round" points="${pts}"/>`;
+        hist.forEach((h, i) => {
+          const v = h[s.key] ?? 0;
+          out += `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${i === hist.length - 1 ? 3.8 : 2.8}" fill="${s.color}"/>`;
+        });
+      }
+
+      // Hover guide line + transparent hit columns
+      out += `<line id="ts-hover-line" x1="0" y1="${pad.t}" x2="0" y2="${pad.t + ph}" stroke="var(--fg-muted)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>`;
+      hist.forEach((h, i) => {
+        const x = xOf(i);
+        const left = i === 0 ? pad.l : (xOf(i - 1) + x) / 2;
+        const right = i === hist.length - 1 ? W - pad.r : (x + xOf(i + 1)) / 2;
+        out += `<rect class="ts-hit" data-idx="${i}" x="${left.toFixed(1)}" y="${pad.t}" width="${Math.max(8, right - left).toFixed(1)}" height="${ph}" fill="transparent" style="cursor:crosshair"/>`;
+      });
+
+      svg.innerHTML = out;
+
+      const hoverLine = document.getElementById("ts-hover-line");
+      svg.querySelectorAll(".ts-hit").forEach(rect => {
+        rect.addEventListener("mouseenter", (ev) => {
+          const idx = Number(rect.dataset.idx);
+          const h = hist[idx];
+          const x = xOf(idx);
+          hoverLine.setAttribute("x1", x);
+          hoverLine.setAttribute("x2", x);
+          hoverLine.style.display = "block";
+
+          const rows = activeSeries
+            .map(s => ({ ...s, val: h[s.key] ?? 0 }))
+            .sort((a, b) => b.val - a.val)
+            .map(s => `<div class="tt-row"><span style="color:${s.color}">● ${esc(s.label)}</span><span class="mono">${s.val.toFixed(1)}%</span></div>`)
+            .join("");
+          tooltip.innerHTML = `<div class="tt-date">${esc(h.date)}</div>${rows}`;
+          tooltip.style.display = "block";
+          const pctX = x / W;
+          tooltip.style.top = "14px";
+          if (pctX > 0.62) {
+            tooltip.style.right = `${Math.round((1 - pctX) * 100 + 3)}%`;
+            tooltip.style.left = "auto";
+          } else {
+            tooltip.style.left = `${Math.round(pctX * 100 + 3)}%`;
+            tooltip.style.right = "auto";
+          }
+        });
+      });
+      svg.addEventListener("mouseleave", () => {
+        hoverLine.style.display = "none";
+        tooltip.style.display = "none";
+      });
+
+      // Legend toggles
+      const leg = document.getElementById("ts-legend");
+      leg.innerHTML = cfg.series.map(s => {
+        const latest = hist[hist.length - 1][s.key] ?? 0;
+        const off = hiddenSeries.has(s.key);
+        return `<button type="button" class="leg-btn ${off ? "off" : ""}" data-skey="${s.key}">
+          <span class="leg-swatch" style="background:${s.color}"></span>
+          <span>${esc(s.label)}</span>
+          <span class="mono" style="color:var(--fg-muted)">${latest.toFixed(1)}%</span>
+        </button>`;
+      }).join("");
+      leg.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", () => {
+          const k = b.dataset.skey;
+          if (hiddenSeries.has(k)) hiddenSeries.delete(k);
+          else hiddenSeries.add(k);
+          renderTimeSeries();
+        });
+      });
+    }
+
+    // 4. G2 Sub-list Bars
+    function renderG2Bars() {
+      const wrap = document.getElementById("g2-bars");
+      wrap.innerHTML = D.g2.lists.map(item => {
+        const color = item.share >= 90 ? "var(--green)" : item.share >= 75 ? "var(--cyan)" : item.share >= 50 ? "var(--amber)" : "var(--purple)";
+        return `
+          <div class="g2-list-item">
+            <div class="g2-row-top">
+              <span>${esc(item.name)}</span>
+              <span class="mono">${item.share.toFixed(1)}% <span style="color:var(--fg-muted);font-weight:400;">(${item.covered.toLocaleString()}/${item.total.toLocaleString()})</span></span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${Math.min(100, item.share)}%;background:${color}"></div>
+              <div class="bar-goal-tick" title="90% target"></div>
+            </div>
+            <div class="g2-note">${esc(item.note)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 5. Disease Table
+    let diseaseTab = "large";
+
+    function miniCell(c) {
+      if (!c || c.status !== "imported") {
+        return `<td class="mini-cell"><span class="mono" style="font-size:11px;color:var(--fg-dim);">no checklist</span></td>`;
+      }
+      const pct = c.share ?? 0;
+      const col = pct >= 90 ? "var(--green)" : pct >= 50 ? "var(--cyan)" : pct > 0 ? "var(--amber)" : "var(--slate)";
+      return `
+        <td class="mini-cell">
+          <div class="mini-top"><span>${pct.toFixed(1)}%</span><span>${c.covered}/${c.total}</span></div>
+          <div class="mini-bar"><div class="mini-fill" style="width:${Math.min(100, pct)}%;background:${col}"></div></div>
+        </td>
+      `;
+    }
+
+    function renderDiseases() {
+      const tabs = document.getElementById("disease-tabs");
+      const modeledSmall = D.g3.small_diseases.filter(d => d.has_model);
+      const tabDefs = [
+        { k: "large", label: `Large Diseases (${D.g3.large_diseases.length})` },
+        { k: "small_modeled", label: `Modeled Small (${modeledSmall.length})` },
+        { k: "small_all", label: `All Checklisted Small (${D.g3.small_diseases.length})` }
+      ];
+      tabs.innerHTML = tabDefs.map(t =>
+        `<button type="button" class="pill ${diseaseTab === t.k ? "active" : ""}" data-dt="${t.k}">${esc(t.label)}</button>`
+      ).join("");
+      tabs.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", () => {
+          diseaseTab = b.dataset.dt;
+          renderDiseases();
+        });
+      });
+
+      const rows = diseaseTab === "large"
+        ? D.g3.large_diseases
+        : diseaseTab === "small_modeled"
+          ? modeledSmall
+          : D.g3.small_diseases;
+
+      const tbody = rows.map(d => {
+        const badgeCls = d.meets_headline
+          ? "badge-pass"
+          : d.lowest_share >= 30
+            ? "badge-active"
+            : d.has_model
+              ? "badge-blocked"
+              : "badge-planned";
+        const ro = d.readouts;
+        const verdictText = ro
+          ? `<span class="mono" style="font-size:11px;color:var(--fg-muted);">${ro.qualifying_links}/${ro.statements} links · est=${ro.verdicts.established || 0} cont=${ro.verdicts.contested || 0} · ${ro.human_share}% human</span>`
+          : `<span style="font-size:11px;color:var(--fg-dim);">checklist only (unmodeled)</span>`;
+
+        return `
+          <tr>
+            <td>
+              <div style="font-weight:600;">${esc(d.name)}</div>
+              <div class="mono" style="font-size:11px;color:var(--fg-dim);">${esc(d.mondo_id)} · ≥${d.min_quotes} quote${d.min_quotes > 1 ? "s" : ""}</div>
+            </td>
+            <td><span class="badge ${badgeCls}">${d.lowest_share.toFixed(1)}%${d.meets_headline ? " ✓" : ""}</span></td>
+            ${miniCell(d.checklists.symptoms)}
+            ${miniCell(d.checklists.genes)}
+            ${miniCell(d.checklists.treatments)}
+            ${miniCell(d.checklists.steps)}
+            <td>${verdictText}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("disease-table").innerHTML = `
+        <thead>
+          <tr>
+            <th>Disease</th>
+            <th>Lowest Share</th>
+            <th>Symptoms (HPO)</th>
+            <th>Genes</th>
+            <th>Treatments</th>
+            <th>DisMech Steps</th>
+            <th>Lean Model Read-Outs</th>
+          </tr>
+        </thead>
+        <tbody>${tbody}</tbody>
+      `;
+    }
+
+    // 6. Decisions
+    let decArea = "All";
+    let decQuery = "";
+
+    function renderDecisionFilters() {
+      const areas = ["All", "High Impact", "G2 Immunology", "G3 Diseases", "Core & Logic", "Human Audit"];
+      const wrap = document.getElementById("dec-filters");
+      wrap.innerHTML = areas.map(a =>
+        `<button type="button" class="pill ${decArea === a ? "active" : ""}" data-da="${esc(a)}">${esc(a)}</button>`
+      ).join("");
+      wrap.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", () => {
+          decArea = b.dataset.da;
+          renderDecisionFilters();
+          renderDecisions();
+        });
+      });
+    }
+
+    function renderDecisions() {
+      const q = decQuery.trim().toLowerCase();
+      const list = D.decisions.filter(d => {
+        if (decArea === "High Impact" && d.priority !== "high") return false;
+        if (decArea !== "All" && decArea !== "High Impact" && d.area !== decArea) return false;
+        if (!q) return true;
+        const hay = `${d.code} ${d.area} ${d.title} ${d.context} ${d.impact} ${d.options.join(" ")}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const grid = document.getElementById("decisions-grid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1;color:var(--fg-muted);">No open decisions match the current filter.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(d => {
+        const nodeObj = nodesById[d.node];
+        return `
+          <article class="dec-card" id="dec-${esc(d.id)}">
+            <div class="dec-top">
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span class="badge badge-${esc(d.priority)}">${esc(d.code)}</span>
+                <span class="badge badge-planned">${esc(d.area)}</span>
+              </div>
+              ${nodeObj ? `<button type="button" class="chip" data-focus-tree="${esc(d.node)}" title="Inspect in Tech Tree">↖ ${esc(nodeObj.title)}</button>` : ""}
+            </div>
+            <h3 class="dec-title">${esc(d.title)}</h3>
+            <div class="dec-impact">↳ Impact: ${esc(d.impact)}</div>
+            <p class="dec-ctx">${esc(d.context)}</p>
+            <ul class="dec-opts">${d.options.map(o => `<li>${esc(o)}</li>`).join("")}</ul>
+            <div class="dec-rec">Recommended: ${esc(d.recommended)}</div>
+            <div class="dec-foot">
+              <span>Priority: ${esc(d.priority)}</span>
+              <a href="${REPO}/blob/main/${encodeURI(d.doc)}" target="_blank" rel="noopener">${esc(d.doc)} ↗</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-focus-tree]").forEach(b => {
+        b.addEventListener("click", () => {
+          document.getElementById("tech-tree").scrollIntoView({ behavior: "smooth", block: "start" });
+          setTimeout(() => selectAndFocusNode(b.dataset.focusTree), 220);
+        });
+      });
+    }
+
+    document.getElementById("dec-search").addEventListener("input", (e) => {
+      decQuery = e.target.value;
+      renderDecisions();
+    });
+
+    function renderSettledAndQueue() {
+      document.getElementById("settled-summary").textContent =
+        `Settled Decisions Log (${D.settled_decisions.length} key architectural & benchmark rulings)`;
+      document.getElementById("settled-table").innerHTML = `
+        <thead><tr><th>Decision</th><th>Date</th><th>Ruling</th></tr></thead>
+        <tbody>${D.settled_decisions.map(s => `
+          <tr>
+            <td class="mono" style="white-space:nowrap;font-weight:600;">${esc(s.code)}</td>
+            <td class="mono" style="white-space:nowrap;color:var(--fg-muted);">${esc(s.date)}</td>
+            <td>${esc(s.summary)}</td>
+          </tr>
+        `).join("")}</tbody>
+      `;
+
+      const ip = D.board.in_progress || [];
+      document.getElementById("in-progress-box").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:13px;">Active Tasks on <code>TODO.md</code> (${ip.length})</strong>
+          <a href="${REPO}/blob/main/TODO.md" target="_blank" rel="noopener" style="font-size:12px;">Open hand-off board ↗</a>
+        </div>
+        ${ip.length
+          ? `<ul class="in-prog-list">${ip.map(item => `<li>${esc(item)}</li>`).join("")}</ul>`
+          : `<p style="font-size:12.5px;color:var(--fg-muted);margin-top:4px;">No tasks currently claimed under In progress.</p>`}
+      `;
+    }
+
+    // Initialize everything
+    renderKPIs();
+    renderTreeFilters();
+    renderTreeNodes();
+    applyTreeHighlights();
+    renderInspector();
+    renderChartTabs();
+    renderTimeSeries();
+    renderG2Bars();
+    renderDiseases();
+    renderDecisionFilters();
+    renderDecisions();
+    renderSettledAndQueue();
+
+    const ro = new ResizeObserver(() => requestAnimationFrame(drawTreeEdges));
+    ro.observe(document.getElementById("tree-canvas"));
+    window.addEventListener("resize", () => requestAnimationFrame(drawTreeEdges));
+  })();
+  </script>
+</body>
+</html>

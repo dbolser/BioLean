@@ -1,5 +1,5 @@
 {
- "_about": "The 38 DisMech links of achondroplasia (BioLean/Lib/Diseases/Achondroplasia.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 12 hand links (`hand`), which DisMech lacks.",
+ "_about": "The 38 DisMech links of achondroplasia (BioLean/Lib/Diseases/Achondroplasia.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 14 hand links (`hand`), which DisMech lacks.",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -874,6 +874,52 @@
     "name": "st_impairedEndochondralOssificationAndChondrodysplasia_antevertedNares",
     "text": "impaired endochondral ossification and chondrodysplasia raises anteverted nares",
     "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_antevertedNares)"
+   },
+   "need": 1
+  },
+  {
+   "id": "foramenMagnumStenosis__floppyInfant",
+   "hand": true,
+   "agent": "Foramen magnum stenosis",
+   "effect": "raises",
+   "target": "Floppy infant",
+   "meaning": "In achondroplasia, foramen magnum stenosis (a small or narrow foramen magnum, with compression of the brainstem or upper cervical cord at the cervicomedullary junction) leads to a floppy infant (hypotonia in infancy). A symptom-to-symptom link (as G3.15y, after G3.10e): the agent is a symptom the model holds, reached from cranial-base synchondrosis dysplasia. The quote must name both ends (foramen magnum stenosis, a small foramen magnum or cervicomedullary compression; and hypotonia or a floppy baby, in infants) and say that the first causes, raises or shows itself as the second (in this disease or in general). A list of achondroplasia features that names both is not the link.",
+   "seed_pmids": [
+    "39590755",
+    "30606190",
+    "42651392",
+    "20301331",
+    "29185944",
+    "31497119",
+    "31727132"
+   ],
+   "lean": {
+    "name": "st_foramenMagnumStenosis_floppyInfant",
+    "text": "small foramen magnum raises floppy infant",
+    "claim": ".effect p_foramenMagnumStenosis .pos (.phenotype p_floppyInfant)"
+   },
+   "need": 1
+  },
+  {
+   "id": "radialHeadDislocation__limitedElbowExtension",
+   "hand": true,
+   "agent": "Radial head dislocation",
+   "effect": "raises",
+   "target": "Limited elbow extension",
+   "meaning": "In achondroplasia, dislocation (or subluxation) of the radial head limits extension of the elbow. A symptom-to-symptom link (as G3.15y, after G3.10e): the agent is a symptom the model holds, reached from impaired endochondral ossification. The quote must name both ends (a dislocated or subluxed radial head; and limited, restricted or lost elbow extension, or an elbow flexion contracture) and say that the first causes, blocks or limits the second (in this disease or in general). A list of features that names both is not the link.",
+   "seed_pmids": [
+    "42611687",
+    "32864841",
+    "20301331",
+    "29185944",
+    "30606190",
+    "31497119",
+    "31727132"
+   ],
+   "lean": {
+    "name": "st_radialHeadDislocation_limitedElbowExtension",
+    "text": "dislocated radial head raises limited elbow extension",
+    "claim": ".effect p_radialHeadDislocation .pos (.phenotype p_limitedElbowExtension)"
    },
    "need": 1
   }

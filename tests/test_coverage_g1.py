@@ -13,7 +13,7 @@ from scripts.coverage import facts, g1, judge, readback, select_claims
 def test_every_textbook_statement_reads_back() -> None:
     st = readback.statements()
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
-    assert len(written) == 4927  # G1.13t, u: 12 claims for the facts 4 rows lost in G1.13s. 4915 after G1.13p: a somatic motor neurone's impulses start in the CNS. 4914 after G1.13o: somatic motor neurone is a motor neurone. 26 for 3.1's pinned rows (G1.4c); 1348 after the PR 113 review dropped 2 bipolar-neurone counts (connections are not parts); 1350 for the pinned facts of 3.6 and 3.8's heading rows (G1.13f, h: 974 in 3.6, 376 in 3.8); 3539 before. 840 for the pinned facts of 3.4, 3.5 and 3.7's heading rows and the last 4 rows of 3.2 (G1.13k); 2699 before. 924 for the pinned facts of 3.2 and 3.3's heading rows (G1.13j: 414 in 3.2, 510 in 3.3); 1775 before. Claims written per specification row: 399 for 3.1 (G1.4, G1.4b), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
+    assert len(written) == 4929  # G1.9i: 2 equations (NPP = GPP - R, N = I - (F + R)). 4927 after G1.13t, u: 12 claims for the facts 4 rows lost in G1.13s. 4915 after G1.13p: a somatic motor neurone's impulses start in the CNS. 4914 after G1.13o: somatic motor neurone is a motor neurone. 26 for 3.1's pinned rows (G1.4c); 1348 after the PR 113 review dropped 2 bipolar-neurone counts (connections are not parts); 1350 for the pinned facts of 3.6 and 3.8's heading rows (G1.13f, h: 974 in 3.6, 376 in 3.8); 3539 before. 840 for the pinned facts of 3.4, 3.5 and 3.7's heading rows and the last 4 rows of 3.2 (G1.13k); 2699 before. 924 for the pinned facts of 3.2 and 3.3's heading rows (G1.13j: 414 in 3.2, 510 in 3.3); 1775 before. Claims written per specification row: 399 for 3.1 (G1.4, G1.4b), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
     # 252 for 3.5 (G1.9d), 120 for 3.6 (G1.9e), 116 for 3.7 (G1.9f), 240 for 3.8 (G1.9g; 37 for PCR, G1.9m);
     # 60 for the 9 margin rows (G1.12j: 11 in 3.1, 20 in 3.2, 6 in 3.3, 4 in 3.4, 19 in 3.6);
     # 88 for 7 more heading rows (G1.12k: 20 in 3.2, 25 in 3.4, 43 in 3.6); 52 for the T and B cell rows (G1.12l)
@@ -44,6 +44,12 @@ def test_readback_uses_the_lean_term_not_the_textbook_sentence() -> None:
          "every cell (in Homo sapiens) has exactly 46 water"),
         (".measure e_CL_0000000 e_CL_0000000 (1/10) 5 \"µm\"", "the cell of every cell is between 0.1 and 5 µm"),
         (".quant .some (.rel Rel.isA e_CL_0000000 e_CL_0000000)", "in some cases: cell is a cell"),
+        # G1.9i: a quantity as a difference; the right-hand side of a difference is bracketed when compound.
+        (".equation e_CL_0000000 (.sub (.of e_CL_0000000) (.of e_CHEBI_15377))", "cell equals cell minus water"),
+        (".equation e_CL_0000000 (.sub (.of e_CL_0000000) (.add (.of e_CHEBI_15377) (.of e_CL_0000000)))",
+         "cell equals cell minus (water plus cell)"),
+        (".equation e_CL_0000000 (.add (.sub (.of e_CL_0000000) (.of e_CHEBI_15377)) (.of e_CL_0000000))",
+         "cell equals cell minus water plus cell"),
     ],
 )  # fmt: skip
 def test_render_forms(src: str, expected: str) -> None:
@@ -53,6 +59,8 @@ def test_render_forms(src: str, expected: str) -> None:
 def test_unknown_claim_form_raises() -> None:
     with pytest.raises(ValueError):
         readback.render_claim(readback.parse(".gradient e_CL_0000000"))
+    with pytest.raises(ValueError):  # a formula has no product yet (G1.9i-a)
+        readback.render_claim(readback.parse(".equation e_CL_0000000 (.mul (.of e_CL_0000000) (.of e_CL_0000000))"))
 
 
 def test_only_default_build_roots_count_as_compiled() -> None:
@@ -296,7 +304,7 @@ def test_g1_reports_heading_rows() -> None:
     # whole: 3.1.4.1-7 loses F7, 3.1.4.1-9 F3 and F4, 3.1.4.2-5 gains F6; before G1.4, none was stated.
     # G1.13b, c pinned 3.2 and 3.3: of their 34 rows with claims, 15 of 217 facts are stated (14 in 3.2, 1 in 3.3).
     # G1.13d, e, g pinned 3.4, 3.5 and 3.7: of their 22 rows with claims, 25 of 136 facts are stated (19, 0, 6).
-    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (121, 780, 764)  # G1.13v: 3.2.1.1-1 F4, F6, F7, F8 (Haiku reads the hedged claims as short; it did so on the old wording too). 768 after G1.13t, u: claims for the 6 facts G1.13s lost; all stated again. 762 after G1.13s: closure rebuilt, 15 rows re-judged; Haiku misses 3.3.4.1-7 F2, F8, 3.4.2-2 F3, 3.4.2-7 F3, F4 and 3.8.4.3-2 F1 (the last two from ontology labels: primary transcript, minisatellite); 768 before. G1.13p: 3.6.2.1-1 F1 (somatic case) and F3 stated. G1.13n, o: facts reworded to the biology; 3.1.4.2-4 F4, 3.6.1.2-1 F1, 3.6.4.3-3 F1, 3.8.4.3-2 F7 now stated, 3.6.2.1-1 F1, F3 and 3.8.2.3-1 F7 not. G1.4c: 3.1's pinned rows, 66 to 71 of 73. G1.13f, h: claims written to 3.6 and 3.8's facts, 279 of 283 stated. 80, 497, 480 before. G1.13k: claims written to 3.4, 3.5 and 3.7's facts, all 166 stated; all 122 of 3.2. 75, 467, 332 before. G1.13j: claims written to 3.2 and 3.3's facts, 241 of their 258 stated (68, 426, 106 before; 46, 290, 81 before G1.13d, e, g); 12, 73, 66 before G1.13b  # 63 before G1.12j (3.1.4.1-7 F7; 3.1.4.1-9 F3, F4)
+    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (121, 780, 763)  # G1.13q: 3.8.2.3-1 F5 (Haiku reads "in some cases" as short of "often", on all 3 new draws; F5 was stated on the old ones). 764 before G1.13q. G1.13v: 3.2.1.1-1 F4, F6, F7, F8 (Haiku reads the hedged claims as short; it did so on the old wording too). 768 after G1.13t, u: claims for the 6 facts G1.13s lost; all stated again. 762 after G1.13s: closure rebuilt, 15 rows re-judged; Haiku misses 3.3.4.1-7 F2, F8, 3.4.2-2 F3, 3.4.2-7 F3, F4 and 3.8.4.3-2 F1 (the last two from ontology labels: primary transcript, minisatellite); 768 before. G1.13p: 3.6.2.1-1 F1 (somatic case) and F3 stated. G1.13n, o: facts reworded to the biology; 3.1.4.2-4 F4, 3.6.1.2-1 F1, 3.6.4.3-3 F1, 3.8.4.3-2 F7 now stated, 3.6.2.1-1 F1, F3 and 3.8.2.3-1 F7 not. G1.4c: 3.1's pinned rows, 66 to 71 of 73. G1.13f, h: claims written to 3.6 and 3.8's facts, 279 of 283 stated. 80, 497, 480 before. G1.13k: claims written to 3.4, 3.5 and 3.7's facts, all 166 stated; all 122 of 3.2. 75, 467, 332 before. G1.13j: claims written to 3.2 and 3.3's facts, 241 of their 258 stated (68, 426, 106 before; 46, 290, 81 before G1.13d, e, g); 12, 73, 66 before G1.13b  # 63 before G1.12j (3.1.4.1-7 F7; 3.1.4.1-9 F3, F4)
 
 
 # Choosing claims with the judge in the loop (task G1.12)

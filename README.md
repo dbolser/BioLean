@@ -2,46 +2,49 @@
 
 Formal, evidence-weighted biology in Lean 4.
 
-A paper's claim becomes a typed `Statement` grounded in ontology terms (ChEBI, UniProt,
-GO, HP, UBERON) with its PMIDs attached. A `Derivation` chains statements into a
-higher-level claim. Lean checks the shape of the argument; a subjective-logic opinion
-(belief, disbelief, uncertainty) gives its strength. Named derivations form **biolib**,
-reused by new proofs like Mathlib lemmas.
+**[Live Dashboard: Interactive Tech Tree, Coverage Over Time & Open Decisions →](https://dbolser.github.io/BioLean/)**
 
-First question answered: *Does semaglutide (Ozempic) reduce hunger?*
-See `BioLean/Examples/Ozempic.lean`.
+BioLean represents biological claims as ontology-grounded `Statement`s (GO, ChEBI, UniProt, Cell Ontology, HPO, MONDO, UBERON, NCBITaxon) backed by PubMed IDs, ECO evidence codes, and verified verbatim quotes. Lean's kernel checks the logical structure of multi-step `Derivation`s—enforcing domain/range types, Relation Ontology property chains, and species/tissue contexts so mouse and human evidence never silently merge—while exact subjective-logic opinions over `ℚ` compute belief, disbelief, and uncertainty.
 
-## Layout
+## Coverage Benchmarks
 
-| path | what |
+Progress is measured automatically against pinned external specifications and databases (target: **≥ 90%** on each goal; tracked live on [GitHub Pages](https://dbolser.github.io/BioLean/#progress) and [TODO.md](TODO.md)):
+
+| Goal | Scope & External Denominator | Measure Command |
+|---|---|---|
+| **G1 · A-Level Biology** | 301 AQA 7402 knowledge rows judged whole on English read-back of compiled Lean claims (780 pinned heading facts; OCR A held out as an untuned check) | `uv run python scripts/coverage/g1.py` |
+| **G2 · Human Immunology** | Minimum share across 5 cited lists: CL immune cells (576), GO immune processes (662), experimental GO immune genes (1,364), Reactome immune reactions (1,917), and IUIS inborn errors of immunity (559) | Kernel-checked theorems in `BioLean/Lib/Immune/` |
+| **G3 · Disease Models** | 10 complex diseases (≥ 2 supporting papers/link) and 100 focused/monogenic diseases (≥ 1 paper/link), scored by the lowest share across HPO symptoms, genes, ChEMBL treatments, and DisMech steps | `uv run python scripts/coverage/g3.py` |
+
+## Repository Layout
+
+| Path | Contents |
 |---|---|
-| `BioLean/` | the Lean core: `Belief`, `Ontology`, `Claim`, `Evidence`, `Derivation` |
-| `BioLean/Lib/` | biolib: grounded entities, statements rendered from curated data, named derivations |
-| `BioLean/Examples/` | questions as theorems |
-| `biolean/` | Python pipeline: corpus → Claude extraction → CURIE grounding → Lean source |
-| `data/demo/` | mined and curated evidence for the GLP-1 demo (66 verified quotes) |
-| `data/evidence/` | GO and ECO evidence codes to our 13 evidence kinds and weights; importers call `biolean.evidence.lookup` (`scripts/evidence/build_table.py` rebuilds it) |
-| `scripts/demo/` | how `data/demo/` was built, one step per file |
-| `docs/related-work.md` | what exists, what is new, what to reuse |
-| `docs/design.md` | framework choice, demo walk-through, known gaps, scope |
-| `docs/case-studies.md`, `docs/formalisms/`, `docs/textbook-milestone.md` | worked examples, six-formalism survey, textbook measurement |
-| `STATUS.md`, `ROADMAP.md`, `CHANGELOG.md` | where we are, where next, what we learned when |
+| `BioLean/` | Core Lean 4 calculus: `Belief`, `Ontology`, `RO`, `Claim`, `Context`, `ProteinForm`, `Evidence`, `Rivalry`, `Coverage`, `Derivation` |
+| `BioLean/Lib/` | Compiled biology library (`ALevel/`, `Immune/`, `Diseases/`, `TextbookClaimsR2/`, `TextbookClaimsR3/`, `TextbookClaimsKimball/`) |
+| `BioLean/Examples/` | Self-contained theorems: `Ozempic.lean`, `Chemiosmosis.lean`, `Context.lean`, `Quantity.lean`, `Homeostasis.lean`, `Transcription.lean` |
+| `BioLean/Stress/`, `BioLean/Proto/` | 1,075-case stress suite across 16 design programs and non-core prototypes (`Attack`, `AttackRules`, `Multinomial`) |
+| `biolean/` | Python package: ECO lookup, D11 protein-form CURIEs, preprint deduplication, cached/subagent model runner, and abstract-to-Lean CLI |
+| `data/` | Pinned external benchmarks, ontology closures, verified literature quotes, and importer manifests (`alevel/`, `immunology/`, `diseases/`, `evidence/`, `textbook/`) |
+| `scripts/` | Deterministic importers, Europe PMC quote search (`evidence/link_evidence.py`), read-back judges (`coverage/`), and Pages builder (`pages/build_site.py`) |
+| `site/` | Static interactive dashboard deployed to [GitHub Pages](https://dbolser.github.io/BioLean/) |
+| `docs/` | Formal specification (`formal-system.md`), goal plan (`plan-2026-12-goals.md`), route studies, and 16 decision programs (`docs/programs/`) |
+| `STATUS.md`, `ROADMAP.md`, `CHANGELOG.md` (entries in `changelog.d/`), `TODO.md` (done-log in `done.d/`) | Milestone state, architectural roadmap, dated empirical findings, and active agent hand-off board |
 
-## Running
+## Build & Test
 
 ```bash
-# Lean (needs elan; Mathlib cache is large)
+# Lean 4 (requires elan; fetches Mathlib cache first)
 lake exe cache get
-lake build                    # default targets; agents use scripts/dev/lake.sh build (TODO.md rule 6)
-lake build Diseases           # on request: disease skeletons
-scripts/dev/lake.sh attack2   # on request: programs 11 and 11b, one module at a time (up to 21 GB each)
-lake env lean BioLean/Examples/Ozempic.lean   # prints the reports
+scripts/dev/lake.sh build          # default targets (single-slot lock + shared artifact cache)
+scripts/dev/lake.sh build Diseases # optional: all DisMech unsigned disease skeletons
+scripts/dev/lake.sh attack2        # optional: heavy argumentation stress modules, one at a time
+lake env lean BioLean/Examples/Ozempic.lean
 
-# Python
+# Python pipelines, coverage reports & dashboard
 uv sync
 uv run pytest
-uv run biolean --help
+uv run python scripts/coverage/g1.py
+uv run python scripts/coverage/g3.py
+uv run python scripts/pages/build_site.py
 ```
-
-The corpus (28.5M PubMed abstracts, ontologies, UniProt) is not in this repo. Paths are
-in `biolean/corpus.py` and `scripts/demo/`.

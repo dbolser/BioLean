@@ -111,6 +111,35 @@ inductive Quantifier
   | most
   deriving DecidableEq, Repr
 
+/-- A quantity written out of other quantities: one named quantity, a sum or a difference.
+`N = I - (F + R)` is `.sub (.of I) (.add (.of F) (.of R))`. Products and quotients (a ratio of
+area to volume) are not here yet; they would be two more constructors of this type, not of `Claim`. -/
+inductive Formula
+  | of (q : Entity .phenotype)
+  | add (a b : Formula)
+  | sub (a b : Formula)
+  deriving DecidableEq, Repr
+
+namespace Formula
+
+/-- The right-hand side of a difference goes in brackets when it is itself a sum or difference. -/
+def toString : Formula → String
+  | .of q => s!"{q}"
+  | .add a b => s!"{a.toString} + {b.toString}"
+  | .sub a (.of q) => s!"{a.toString} − {q}"
+  | .sub a b => s!"{a.toString} − ({b.toString})"
+
+instance : ToString Formula := ⟨toString⟩
+
+/-- The named quantities of a formula, each with the sign it enters by: `A - (B + C)` gives
+`+A`, `-B`, `-C`. A quantity that enters twice is listed twice. -/
+def terms : Formula → List (Sign × Entity .phenotype)
+  | .of q => [(.pos, q)]
+  | .add a b => a.terms ++ b.terms
+  | .sub a b => a.terms ++ b.terms.map fun (s, q) => (.neg * s, q)
+
+end Formula
+
 /-- A formal claim. -/
 inductive Claim
   /-- `agent` has a `sign`ed effect on `target`. -/
@@ -161,6 +190,11 @@ inductive Claim
   must not chain an effect through one as if it were a one-way cascade. No dynamics: set point,
   gain and time scale are out of scope (that is for ODE models, e.g. BioModels). -/
   | homeostasis {k : Kind} (regulator : Entity k) (held : Target)
+  /-- Quantity `q` equals the formula `f` over other quantities: net primary production is gross
+  primary production minus respiratory losses (NPP = GPP - R). The signed effects such an equation
+  implies ("NPP rises with GPP", "NPP falls as R rises") are separate, weaker claims: they give the
+  direction of each term and not that the terms add up. `Claim.equationEffects` lists them. -/
+  | equation (q : Entity .phenotype) (f : Formula)
   /-- A weaker-than-universal claim. -/
   | quant (q : Quantifier) (c : Claim)
 
@@ -181,6 +215,7 @@ partial def Claim.toString : Claim → String
     | .consumes p m n => s!"{p} uses {n} × {m}"
     | .yield p m n => s!"{p} nets {n} × {m}"
     | .homeostasis r h => s!"{r} holds {h} near a set point"
+    | .equation q f => s!"{q} = {f}"
     | .quant Quantifier.some c => s!"some: {c.toString}"
     | .quant Quantifier.most c => s!"most: {c.toString}"
 
@@ -193,7 +228,19 @@ def Claim.subjectCurie : Claim → String
   | .cardinality c _ | .measure c .. | .atLeastMeasure c .. | .less c .. => c.curie
   | .produces p .. | .consumes p .. | .yield p .. => p.curie
   | .homeostasis r _ => r.curie
+  | .equation q _ => q.curie
   | .quant _ c => c.subjectCurie
 instance : Repr Claim := ⟨fun c _ => c.toString⟩
+
+/-- The signed effects that `equation q f` implies, one per term of `f`: with the other terms
+held fixed, `q` rises with a term that enters by `+` and falls as a term that enters by `-` rises.
+Sound only when each quantity enters once (`A - A` implies no effect of `A`) and `q` is not on
+the right (`q = A - q` is `2q = A`, not a negative effect of `q` on itself); any other formula
+gives none. This is a read-out, not yet a derivation rule. -/
+def Claim.equationEffects (q : Entity .phenotype) (f : Formula) : List Claim :=
+  let cs := f.terms.map (·.2.curie)
+  if cs.Nodup && cs.all (· != q.curie) then
+    f.terms.map fun (s, x) => .effect x s (.phenotype q)
+  else []
 
 end BioLean

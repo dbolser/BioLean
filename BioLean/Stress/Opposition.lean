@@ -42,7 +42,7 @@ def shape : Claim → String
   | .countBetween .. => "countBetween" | .cardinality .. => "cardinality" | .measure .. => "measure"
   | .atLeastMeasure .. => "atLeastMeasure" | .less .. => "less" | .produces .. => "produces"
   | .consumes .. => "consumes" | .yield .. => "yield" | .homeostasis .. => "homeostasis"
-  | .quant _ c => s!"quant {shape c}"
+  | .equation .. => "equation" | .quant _ c => s!"quant {shape c}"
 
 /-- The kinds of target. No wildcard: a target "the effect of b on t" (option g) breaks this. -/
 def targetShape : Target → String
@@ -110,8 +110,9 @@ opposing effects" has no Lean in R1 to R3 (bin `missing_construct`); its neighbo
 #guard shape s295.claim = "rel"
 def coreShapes : List String :=
   ["effect", "mediatedBy", "noEffect", "rel", "notRel", "count", "atLeast", "countBetween",
-   "cardinality", "measure", "atLeastMeasure", "less", "produces", "consumes", "yield", "homeostasis", "quant"]
-#guard coreShapes.length = 17 ∧ !coreShapes.contains "opposes"
+   "cardinality", "measure", "atLeastMeasure", "less", "produces", "consumes", "yield", "homeostasis", "equation",
+   "quant"]
+#guard coreShapes.length = 18 ∧ !coreShapes.contains "opposes"
 
 /-! ## T02. The hormone opposition sentences: m45537-331 ("opposing hormone actions") and -333
 ("insulin and glucagon") have no Lean. INEXPRESSIBLE. -/

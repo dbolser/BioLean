@@ -11,7 +11,7 @@ ADAR1 / ADAR1 deficiency, AGS6 / T7.1	ADAR1	ADAR	immune	OMIM:615010		other	10	8	
 AICDA / AID deficiency / T3.3	AICDA	AICDA	gene	OMIM:605258	ORPHA:101089	immune	3	3	hpo	11	1	yes	5
 AIRE / APECED (APS-1), autoimmune polyendocrinopathy with candidiasis and ectodermal dystrophy / T4.4	AIRE	AIRE	gene	OMIM:240300	ORPHA:3453	immune	2	2	hpo	23	8	yes	20
 AK2 / Reticular dysgenesis / T1.2	AK2	AK2	gene	OMIM:267500	ORPHA:33355	uniprot	1	1	hpo	40	5	yes	2
-ALPI / ALPI deficiency / T7.3	ALPI	ALPI	none			reactome	2	5		0	0	no	0
+ALPI / ALPI deficiency / T7.3	ALPI	ALPI	case_report	BIOLEAN:iei.ALPI_deficiency.AR		reactome	2	5	papers	1	2	yes	0
 ALPK1 / Retinal dystrophy, optic nerve oedema, splenomegaly, anhidrosis, and headache (ROSAH) / T7.3	ALPK1	ALPK1	omim	OMIM:614979	ORPHA:313800	immune	2	3	hpo	2	1	yes	5
 AP1S3 / AP1S3 deficiency / T7.3	AP1S3	AP1S3	orphanet	ORPHA:247353	ORPHA:247353	other	1	1	orphanet	7	3	yes	0
 AP3B1 / Hermansky-Pudlak syndrome, type 2 / T4.2	AP3B1	AP3B1	gene	OMIM:608233		other	1	2	hpo	12	3	yes	1
@@ -21,7 +21,7 @@ ARHGEF1 / ARHGEF1 deficiency / T3.2	ARHGEF1	ARHGEF1	omim	OMIM:618459	ORPHA:69694
 ARPC1B / ARPC1B deficiency / T2.1	ARPC1B	ARPC1B	gene	OMIM:617718	ORPHA:714496	other	1	2	hpo	10	1	yes	1
 ARPC5 / ARPC5 deficiency / T4.4	ARPC5	ARPC5	omim	OMIM:620565		other	2	3	hpo	18	1	yes	1
 ATAD3A / ATAD3A deficiency / T7.1	ATAD3A	ATAD3A	model	OMIM:617183	ORPHA:496790	immune	1	1	papers	1	1	yes	1
-ATG4A / ATG4A / T6.4	ATG4A	ATG4A	none			other	4	6		0	0	no	0
+ATG4A / ATG4A / T6.4	ATG4A	ATG4A	case_report	BIOLEAN:iei.ATG4A.AD		other	4	6	papers	1	6	yes	0
 ATM / Ataxia-telangiectasia / T2.2	ATM	ATM	gene	OMIM:208900	ORPHA:370109	immune	1	1	hpo	4	1	yes	27
 ATP6AP1 / ATP6AP1 deficiency / T3.2	ATP6AP1	ATP6AP1	gene	OMIM:300972	ORPHA:692790	other	4	2	hpo	10	3	yes	1
 B2M / MHC class I deficiency / T1.3	B2M	B2M	immune	OMIM:241600		immune	8	9	hpo	8	2	yes	1
@@ -105,7 +105,7 @@ CLPB / 3-Methylglutaconic aciduria / T5.1	CLPB	CLPB	modes	OMIM:616271|OMIM:61983
 COPA / COPA defect / T7.3	COPA	COPA	susceptibility	OMIM:616414	ORPHA:444092	other	1	1	hpo	2	1	yes	1
 COPG1 / COPG1 deficiency / T1.3	COPG1	COPG1	gene	OMIM:620983	ORPHA:718017	uniprot	1	1	hpo	10	1	yes	1
 CORO1A / Coronin-1A deficiency / T1.1	CORO1A	CORO1A	gene	OMIM:615401	ORPHA:228003	immune	2	2	hpo	9	1	yes	2
-CRACR2A / CRACR2A deficiency / T2.8	CRACR2A	CRACR2A	none			immune	1	1		0	0	no	0
+CRACR2A / CRACR2A deficiency / T2.8	CRACR2A	CRACR2A	case_report	BIOLEAN:iei.CRACR2A_deficiency.AR		immune	1	1	papers	1	1	yes	0
 CSF2RA / Congenital pulmonary alveolar proteinosis due to CSF2RA mutations / T5.4	CSF2RA	CSF2RA	omim	OMIM:300770		other	3	1		0	0	no	2
 CSF2RB / Congenital pulmonary alveolar proteinosis due to CSF2RB mutations / T5.4	CSF2RB	CSF2RB	omim	OMIM:614370		other	5	4	hpo	1	1	yes	1
 CSF3R / G-CSF receptor deficiency / T5.1	CSF3R	CSF3R	immune	OMIM:617014	ORPHA:420702	uniprot	1	1	hpo	2	1	yes	2
@@ -178,8 +178,8 @@ GFI1 / GFI 1 deficiency (SCN2) / T5.1	GFI1	GFI1	orphanet	OMIM:613107	ORPHA:486	i
 GIMAP5 / GIMAP5 deficiency / T4.4	GIMAP5	GIMAP5	gene	OMIM:619463		uniprot	1	1	hpo	2	1	yes	1
 GIMAP6 / GIMAP6 deficiency / T4.2	GIMAP6	GIMAP6	none				0	0		0	0	no	0
 GINS1 / GINS1 deficiency / T2.2	GINS1	GINS1	gene	OMIM:617827	ORPHA:505227	other	1	1	hpo	6	1	yes	1
-GINS4 / GINS4 deficiency / T2.2	GINS4	GINS4	none			other	1	1		0	0	no	0
-GTF3A / GTF3A deficiency / T6.4	GTF3A	GTF3A	none			other	1	1		0	0	no	0
+GINS4 / GINS4 deficiency / T2.2	GINS4	GINS4	case_report	BIOLEAN:iei.GINS4_deficiency.AR		other	1	1	papers	1	2	yes	0
+GTF3A / GTF3A deficiency / T6.4	GTF3A	GTF3A	case_report	BIOLEAN:iei.GTF3A_deficiency.AR		other	1	1	papers	1	7	yes	0
 HAVCR2 / Tim-3 deficiency / T7.3	HAVCR2	HAVCR2	gene	OMIM:618398	ORPHA:86884	immune	4	4	hpo	1	1	yes	2
 HAX1 / HAX1 deficiency (Kostmann Disease) (SCN3) / T5.1	HAX1	HAX1	gene	OMIM:610738	ORPHA:99749	immune	1	1	hpo	3	2	yes	4
 HCK / HCK disease / T7.3	HCK	HCK	gene	OMIM:620296		other	9	4	hpo	2	1	yes	1
@@ -200,7 +200,7 @@ IGKC / Kappa chain deficiency / T3.4	IGKC	IGKC	gene	OMIM:614102	ORPHA:183675	imm
 IGLL1 / l5 deficiency / T3.1	IGLL1	IGLL1	gene	OMIM:613500		uniprot	1	1	hpo	7	2	yes	1
 IKBKB / EDA-ID due to IKBKB GOF mutation / T2.7	IKBKB	IKBKB	omim	OMIM:618204	ORPHA:700205	other	16	14	hpo	9	1	yes	1
 IKBKB / IKBKB deficiency / T1.3	IKBKB	IKBKB	omim	OMIM:615592	ORPHA:397787	other	16	14	hpo	8	1	yes	1
-IKBKE / IKBKE deficiency / T6.4	IKBKE	IKBKE	none			immune	3	4		0	0	no	0
+IKBKE / IKBKE deficiency / T6.4	IKBKE	IKBKE	case_report	BIOLEAN:iei.IKBKE_deficiency.AD		immune	3	4	papers	1	1	yes	0
 IKBKG / EDA-ID due to NEMO /IKBKG deficiency (ectodermal dysplasia, immune deficiency) / T2.7	IKBKG	IKBKG	name	OMIM:300291	ORPHA:69088	immune	4	5	hpo	34	3	yes	9
 IKBKG / NEMO Exon 5 deletion / T7.3	IKBKG	IKBKG	model	OMIM:301081	ORPHA:699605	immune	4	5	hpo	13	2	yes	2
 IKZF1 / IKAROS haplosufficiency / T3.2	IKZF1	IKZF1	gene	OMIM:616873	ORPHA:317473	immune	2	1	hpo	8	2	yes	2
@@ -249,7 +249,7 @@ ISG15 / ISG15 deficiency / T6.1	ISG15	ISG15	gene	OMIM:616126	ORPHA:319563	immune
 ITCH / ITCH deficiency / T4.4	ITCH	ITCH	gene	OMIM:613385	ORPHA:228426	immune	1	1	hpo	8	3	yes	1
 ITGB2 / Leukocyte adhesion deficiency type 1 (LAD1) / T5.2	ITGB2	ITGB2	gene	OMIM:116920	ORPHA:99842	immune	4	4	hpo	6	4	yes	11
 ITK / ITK deficiency / T1.3	ITK	ITK	gene	OMIM:613011	ORPHA:538963	uniprot	1	3	hpo	14	3	yes	1
-ITPKB / ITPKB deficiency / T1.1	ITPKB	ITPKB	none			other	3	2		0	0	no	0
+ITPKB / ITPKB deficiency / T1.1	ITPKB	ITPKB	case_report	BIOLEAN:iei.ITPKB_deficiency.AR		other	3	2	papers	1	1	yes	0
 ITPR3 / ITPR3 / T2.8	ITPR3	ITPR3	immune	OMIM:621254	ORPHA:730318	other	5	5	hpo	63	3	yes	3
 JAGN1 / JAGN1 deficiency / T5.1	JAGN1	JAGN1	gene	OMIM:616022	ORPHA:423384	other	3	1	hpo	4	1	yes	1
 JAK1 / JAK1 (LOF) / T6.1	JAK1	JAK1	orphanet	ORPHA:574957	ORPHA:574957	immune	3	3		0	0	no	0
@@ -302,7 +302,7 @@ NCF2 / Autosomal recessive CGD p67phox / T5.3	NCF2	NCF2	gene	OMIM:233710		other	
 NCF4 / Autosomal recessive CGD p40phox / T5.3	NCF4	NCF4	gene	OMIM:613960		other	2	2	hpo	3	1	yes	1
 NCKAPIL / HEM1 (NCKAPIL) deficiency / T7.3	NCKAPIL		none				0	0		0	0	no	0
 NCSTN / NCSTN deficiency hidradenitis suppurativa / T6.8	NCSTN	NCSTN	gene	OMIM:142690		other	7	6	papers	1	7	yes	3
-NFAT5 / NFAT5 haploinsufficiency / T4.5	NFAT5	NFAT5	none			other	7	4		0	0	no	0
+NFAT5 / NFAT5 haploinsufficiency / T4.5	NFAT5	NFAT5	case_report	BIOLEAN:iei.NFAT5_haploinsufficiency.AD		other	7	4	papers	1	1	yes	0
 NFATC1 / NFATC1 deficiency / T1.3	NFATC1	NFATC1	orphanet	ORPHA:723161	ORPHA:723161	other	7	4		0	0	no	0
 NFATC2 / NFAT1 deficiency / T4.4	NFATC2	NFATC2	omim	OMIM:620232		immune	2	1	hpo	1	1	yes	1
 NFE2L2 / NFE2L2 GOF / T2.9	NFE2L2	NFE2L2	omim	OMIM:617744	ORPHA:619979	other	18	14	hpo	5	1	yes	1
@@ -320,7 +320,7 @@ NLRP3 / Neonatal onset multisystem inflammatory disease (NOMID) or chronic infan
 NOD2 / Blau syndrome / T7.3	NOD2	NOD2	omim	OMIM:186580	ORPHA:90340	immune	8	11	hpo	3	2	yes	15
 NOLA2 / DKCB2 / T9	NOLA2	NHP2	omim	OMIM:613987		other	2	2	hpo	3	1	yes	1
 NOLA3 / DKCB1 / T9	NOLA3	NOP10	omim	OMIM:224230		other	2	2	hpo	3	1	yes	1
-NOS2 / NOS2 deficiency / T6.3	NOS2	NOS2	none			immune	3	3		0	0	no	0
+NOS2 / NOS2 deficiency / T6.3	NOS2	NOS2	case_report	BIOLEAN:iei.NOS2_deficiency.AR		immune	3	3	papers	1	1	yes	0
 NSMCE3 / NSMCE3 deficiency / T2.2	NSMCE3	NSMCE3	gene	OMIM:617241		other	5	2	hpo	8	1	yes	1
 NUDCD3 / NUDCD3 deficiency / T1.2	NUDCD3	NUDCD3	orphanet	ORPHA:39041	ORPHA:39041	other	2	1		0	0	no	0
 OAS1 / OAS1 GOF / T7.1	OAS1	OAS1	gene	OMIM:618042	ORPHA:572428	immune	5	4	hpo	4	1	yes	3
@@ -403,7 +403,7 @@ RHOG / RHOG deficiency / T4.1	RHOG	RHOG	none			other	8	4		0	0	no	0
 RHOH / Rhoh Deficiency / T1.3	RHOH	RHOH	gene	OMIM:618307	ORPHA:324294	immune	2	2	hpo	2	1	yes	1
 RIPK1 / RIPK1 deficiency / T4.5	RIPK1	RIPK1	omim	OMIM:618108	ORPHA:529977	immune	1	1	hpo	9	1	yes	1
 RIPK1 / RIPK1 deficiency / T7.2	RIPK1	RIPK1	immune	OMIM:618852		immune	1	1	hpo	5	2	yes	2
-RIPK3 / RIPK3 deficiency / T6.4	RIPK3	RIPK3	none			other	7	7		0	0	no	0
+RIPK3 / RIPK3 deficiency / T6.4	RIPK3	RIPK3	case_report	BIOLEAN:iei.RIPK3_deficiency.AR		other	7	7	papers	1	3	yes	0
 RMRP / Cartilage hair hypoplasia (CHH) / T2.4	RMRP	RMRP	name	OMIM:250250	ORPHA:175	other	3	1	hpo	1	1	yes	0
 RNASEH2A / RNASEH2A deficiency, AGS4 / T7.1	RNASEH2A	RNASEH2A	gene	OMIM:610333		other	2	2	hpo	1	1	yes	3
 RNASEH2B / RNASEH2B deficiency, AGS2 / T7.1	RNASEH2B	RNASEH2B	gene	OMIM:610181	ORPHA:689234	other	1	1		0	0	no	4
@@ -448,10 +448,10 @@ SP110 / Hepatic veno-occlusive disease with immunodeficiency (VODI) / T2.9	SP110
 SPI1 / Pu.1 deficiency / T3.1	SPI1	SPI1	gene	OMIM:619707		immune	2	2	hpo	9	1	yes	1
 SPINK5 / Comel-Netherton syndrome / T2.5	SPINK5	SPINK5	gene	OMIM:256500	ORPHA:634	other	1	1	hpo	50	34	yes	1
 SPPL2A / SPPL2a deficiency / T6.1	SPPL2A	SPPL2A	gene	OMIM:619549		immune	1	1	hpo	4	1	yes	1
-SRP19 / SRP19 deficiency / T5.1	SRP19	SRP19	none			reactome	2	8		0	0	no	0
+SRP19 / SRP19 deficiency / T5.1	SRP19	SRP19	case_report	BIOLEAN:iei.SRP19_deficiency.AR		reactome	2	8	papers	1	2	yes	0
 SRP54 / SRP54 deficiency / T5.1	SRP54	SRP54	gene	OMIM:618752	ORPHA:675767	other	2	2	hpo	2	1	yes	3
 SRP72 / BMFS1 (SRP72-deficiency) / T9	SRP72	SRP72	gene	OMIM:614675	ORPHA:314399	uniprot	1	3	hpo	3	1	yes	1
-SRPRA / SRPRA deficiency / T5.1	SRPRA	SRPRA	none			uniprot	1	3		0	0	no	0
+SRPRA / SRPRA deficiency / T5.1	SRPRA	SRPRA	case_report	BIOLEAN:iei.SRPRA_deficiency.AR		uniprot	1	3	papers	1	2	yes	0
 STAT1 / STAT1 GOF / T6.6	STAT1	STAT1	model	OMIM:614162	ORPHA:391487	immune	5	5	hpo	15	2	yes	5
 STAT1 / STAT1 deficiency (AD LOF) / T6.1	STAT1	STAT1	subtable	OMIM:614892	ORPHA:319595	immune	5	5	hpo	3	1	yes	3
 STAT1 / STAT1 deficiency (AR LOF) / T6.3	STAT1	STAT1	immune	OMIM:613796	ORPHA:391311	immune	5	5	papers	1	5	yes	3
@@ -521,7 +521,7 @@ TRAF3 / TRAF3 deficiency / T6.4	TRAF3	TRAF3	ambiguous			immune	4	3		0	0	no	0
 TRAF3 / TRAF3 haplosufficiency / T4.4	TRAF3	TRAF3	omim	OMIM:614849		immune	4	3	hpo	1	1	yes	2
 TRAF3IP2 / ACT1 deficiency / T6.6	TRAF3IP2	TRAF3IP2	gene	OMIM:615527		other	6	5	hpo	4	1	yes	1
 TREX1 / TREX1 deficiency, Aicardi-Goutieres syndrome 1 (AGS1) / T7.1	TREX1	TREX1	name	OMIM:225750		immune	2	1	hpo	2	3	yes	9
-TRIM22 / TRIM22 / T7.3	TRIM22	TRIM22	none			other	5	4		0	0	no	0
+TRIM22 / TRIM22 / T7.3	TRIM22	TRIM22	case_report	BIOLEAN:iei.TRIM22.AR		other	5	4	papers	1	4	yes	0
 TRNT1 / TRNT1 deficiency / T3.2	TRNT1	TRNT1	subtable	OMIM:616084	ORPHA:369861	other	4	11	hpo	3	1	yes	12
 TTC37 / Tricho-hepato-enteric syndrome due to TTC37 mutations / T2.9	TTC37	SKIC3	omim	OMIM:222470	ORPHA:84064	other	3	2	hpo	2	1	yes	1
 TTC7A / Immunodeficiency with multiple intestinal atresias / T2.9	TTC7A	TTC7A	gene	OMIM:243150		other	1	1	hpo	8	2	yes	8

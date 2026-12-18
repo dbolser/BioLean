@@ -1,0 +1,2 @@
+checklist	item_id	item_label	lean_entity	lean_curie	note
+symptoms	HP:0004923	Hyperphenylalaninemia	s_hyperphenylalaninemia		G3.15ad-c; the checklist symptom is the DisMech step "Hyperphenylalaninemia" itself (step 5; same name, the step has a local id, not the HP term), so it joins when a sound effect link reaches the step (g3.step_symptom_reached). No statements yet (G3.12u), so it moves nothing until the step links are searched

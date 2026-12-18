@@ -2801,6 +2801,44 @@ Rerun (cached, so free): as G3.8c's commands, with the 35 `G-` ids in OTHER_IDS 
     uv run python scripts/diseases/render_joins.py ...      # as G3.8c
     uv run python scripts/diseases/render_step_chains.py ... # as G3.8i, --treatments
 
+## G3.17-gaf: the GO annotation's own PMIDs as the first (and only) source
+
+**Test, not a change.** Would the PMID the human GAF cites behind each gene placement reach the 2-paper bar on its
+own, before (or instead of) the free PubMed search? For type 2 diabetes's 14 GO-placed genes with no sound quote
+(ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1).
+
+**The seeding already exists.** `gene_steps.py` reads the pinned human GAF (`bl.fetch("gaf")`, UniProt 2026-07-28) and
+`gene_links.py` writes each link's `seed_pmids` from the experimental PMIDs (`EXP`/`IDA`/`IMP`/... ) on the term that
+placed the gene. `link_evidence.py run` reads those seed papers first and searches only when they leave the link
+short (`run_link`); `--max-papers 0` reads the seeds and never searches. So "GAF papers alone" is one command, no new
+option:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/type_2_diabetes_join_links.json \
+        --ids G-ACSL1,G-FBXW7,G-FGFR4,G-HNF4A,G-IGF1R,G-IL12B,G-LPL,G-MTNR1B,G-NKX6-1,G-PDE3A,G-PGM1,G-PNPLA3,G-PTPN22,G-WFS1 \
+        --out OUT --searcher-model haiku --checker-model haiku --max-papers 0
+
+**Result: 0 of 14 reach the bar from GAF papers alone, the same 0 as the 12-paper search, for $0.002 (cached).** No
+Haiku-sound support on any seed paper, so there was nothing for the Opus recheck to see.
+
+- **6 of the 14 have no GAF seed at all** (FGFR4, HNF4A, IGF1R, NKX6-1, PDE3A, PGM1): the pinned snapshot places them
+  only by homology or electronic annotation (`ISS`/`IEA`/`IBA`) or by an author statement (`TAS`, which the
+  experimental-only filter drops), so the GAF cites no experimental paper. `--max-papers 0` reads nothing for them.
+- **The 8 with a GAF seed give 0 sound supports.** Four (IL12B, LPL, PNPLA3, WFS1) yield no proposed quote from the
+  seed abstract; four (ACSL1, FBXW7, MTNR1B, PTPN22) propose quotes the checker marks irrelevant. These sit on weak
+  steps (adipose-tissue inflammation, mitochondrial dysfunction): the annotation paper shows the gene in a process,
+  never that the gene changes the disease step.
+
+So for this set the free search was never the bottleneck — the papers (seed or searched) do not state these
+gene-to-step links. GAF PMIDs are not a cheaper better first source here, and they are already tried first anyway.
+
+**The real lever is a stale snapshot, not a new route.** A QuickGO spot-check of live GO (2026-12) finds experimental
+PMIDs on the exact placing terms that the 2026-07-28 GAF lacks for the 6 "no seed" genes, e.g. FGFR4 → PMID 17664243
+(`involved_in GO:0042593`, IMP), HNF4A → 15761495, IGF1R → 19406747, NKX6-1 → 21108535, ACSL1 → 23024797. Fed as a
+seed, FGFR4's 17664243 ("FGFR4-deficient mice ... features of metabolic syndrome that include ... hyperglycemia")
+is Haiku-sound. Refreshing the pinned GO/GAF release would add seeds for a few of these; a `--seed-pmids-from-gaf`
+option would not, because it would read the same stale snapshot that `gene_links.py` already reads. See Ready
+("G3.17-go-refresh").
+
 ## G3.17l: one writer for gene join links
 
 **`scripts/diseases/gene_steps.py links <slug>`** writes a disease's gene join links from `gene_steps.tsv` into
@@ -7822,3 +7860,42 @@ Rerun (cached):
       uv run python scripts/diseases/skeleton_chains.py data/evidence/alzheimers_links.json \
           BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean \
           data/evidence/alzheimers_symptom_links.json BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
+
+## G3.15y: achondroplasia, symptom-to-symptom links (and G3.15ad-c, phenylketonuria's step-symptom row)
+
+**Achondroplasia's lowest share 30.2 to 31.7 percent (symptoms 19 to 20 of 63).** Floppy infant joins. Gene 1 of 1,
+treatment 1 of 1 and steps 10 of 11 as before.
+
+- **Step out (TODO rule 4): can an import supply these? No.** HPO's `phenotype.hpoa` and Orphanet give the
+  disease-symptom pairs and a few cited papers (already seeded, G3.15k), but no mechanism; Monarch serves the same HPO
+  annotations; DisMech is the skeleton itself and has no edge into these 9 symptoms beyond the ones already searched;
+  MONDO holds no phenotype links. So the links stay hand-written.
+- **May a link start at a symptom the model holds? Yes, by precedent.** Rheumatoid arthritis's Felty infections
+  (G3.10e) are symptom-to-symptom links, and `skeleton_chains.py` chains a link whose agent is a `p_` entity by
+  `viaPhenotype` onto the derivation that reaches that symptom. No new rule; no decision for Dan.
+- **Two hand links in `achondroplasia_links.json`**, Opus searcher and checker, `run --keep-earlier`, 24 papers beyond
+  the seeds:
+
+| link | papers | sound | kept quote (D5: names both ends) |
+|---|---|---|---|
+| small foramen magnum to floppy infant | 7 (seeds settled it) | 2 | "Possible signs of FMS include severe hypotonia, motor delays ..." (39590755, a paragraph about babies); "In infancy, the major concern is foramen magnum stenosis with cervicomedullary compression. This may present with central apnea, generalized hypotonia ..." (42651392) |
+| dislocated radial head to limited elbow extension | 30 | 0 | one quote (41716701, congenital radial head dislocation: children "experience ... limited flexion and extension"), turned down by the checker as a presentation, not a cause; the lead agrees |
+
+- **D5 read (lead, Opus 5.5):** both floppy-infant quotes name the stenosis and hypotonia in infancy and say the first
+  shows itself as the second; kept. Both name achondroplasia by text (`other_disease_quotes.tsv`, 2 rows added; the
+  other diseases' rows `--write` would add are left for their own tasks, as G3.15n did).
+- **Still short (9):** parietal bossing, lumbar hyperlordosis, cervical spinal canal stenosis, limited elbow extension,
+  thoracic hypoplasia, short middle and proximal phalanges (G3.15n: 24 to 30 papers each, no sound quote), knee and hip
+  hypermobility (no step explains joint laxity). Step 6 already lies on a chain to a symptom (G3.15x), so the board's
+  "step 6 needs a link" was stale.
+- **Phenylketonuria (G3.15ad-c).** `data/diseases/mappings/phenylketonuria.tsv` sends the checklist symptom
+  HP:0004923 (hyperphenylalaninemia) to DisMech step 5, which has a local id, so `step_symptom_reached` joins it once a
+  sound link reaches the step. PKU has no statements yet, so its lowest share stays 0 percent.
+
+      uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_links.json \
+          --ids foramenMagnumStenosis__floppyInfant,radialHeadDislocation__limitedElbowExtension \
+          --out data/evidence/achondroplasia/links --searcher-model opus --checker-model opus --keep-earlier \
+          --rejected data/evidence/achondroplasia/rejected.tsv --recheck data/evidence/achondroplasia/opus \
+          --link-workers 2 --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean
+      uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json \
+          BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean
