@@ -50,6 +50,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15p-gaucher-next-f Gaucher disease: fever off Bone Infarction, by the same sentence search** (small; from
+  G3.15p-gaucher-next-e). Symptoms 35 of 147 (23.8 percent), still Gaucher's lowest. Bone pain joined on general infarct
+  sentences found by PMC full-text sentence search (any disease; 4 of 5 kept papers are sickle cell or general), so
+  fever (HP:0001945, placed under Bone Infarction, 0 sound in -c) may join the same way: search infarct or osteonecrosis
+  with fever (bone crisis, sickle cell crisis), seed the hits, rerun. While there, consider writing HPO's exact synonym
+  into Bone Infarction's `meaning` ("or: avascular necrosis, osteonecrosis"): the Opus checker kept avascular necrosis
+  as bone infarction on two quotes but turned down 42159762 for naming osteonecrosis. Then the CNS, ocular, dysmorphic
+  and fetal signs are what is left. `docs/g3-joins.md`, "G3.15p-gaucher-next-e".
+  Claimed: Opus 5.5, branch t3/gaucher-fever-bone-infarction, 2026-12-18.
+
 ## Ready
 
 - **G3.15ah-c Rett syndrome: autonomic signs (note, not a task yet)** (from G3.15ah-a). Abnormal T-wave, prolonged QTc,
@@ -63,14 +73,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   substantia nigra neuron loss do not fit). Let `HAND_NODE` take a non-HPO intermediate (or use a GO process such as
   dopamine secretion), place it under Dysregulated Neuronal Gene Expression (Mecp2 loss lowers tyrosine hydroxylase),
   then place and search both signs. `docs/g3-joins.md`, "G3.15ah-a".
-- **G3.15p-gaucher-next-f Gaucher disease: fever off Bone Infarction, by the same sentence search** (small; from
-  G3.15p-gaucher-next-e). Symptoms 35 of 147 (23.8 percent), still Gaucher's lowest. Bone pain joined on general infarct
-  sentences found by PMC full-text sentence search (any disease; 4 of 5 kept papers are sickle cell or general), so
-  fever (HP:0001945, placed under Bone Infarction, 0 sound in -c) may join the same way: search infarct or osteonecrosis
-  with fever (bone crisis, sickle cell crisis), seed the hits, rerun. While there, consider writing HPO's exact synonym
-  into Bone Infarction's `meaning` ("or: avascular necrosis, osteonecrosis"): the Opus checker kept avascular necrosis
-  as bone infarction on two quotes but turned down 42159762 for naming osteonecrosis. Then the CNS, ocular, dysmorphic
-  and fetal signs are what is left. `docs/g3-joins.md`, "G3.15p-gaucher-next-e".
 - **G3.21a-d-i-e Alzheimer's: stale TREM2 rows in `joins-opus-combined`** (tiny; from G3.21a-d-i-d). Its 2 Opus
   refutes for G-TREM2 (39308178, vascular amyloid) date from when TREM2 sat on step 8. A recheck is keyed by link,
   paper and quote, so `review --recheck joins-opus-combined` writes them onto the step 5 (neuroinflammation) link.
