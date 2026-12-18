@@ -2074,6 +2074,68 @@ quotes (514), 96 human (92).
     uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
     uv run python scripts/coverage/g3.py --disease parkinsons
 
+## G3.13n-d: Parkinson's, mask-like facies off bradykinesia; trihexyphenidyl and benztropine join
+
+**Symptoms 37 to 38 of 58 (63.8 to 65.5 percent), treatments 20 to 22 of 27 (74.1 to 81.5 percent).** Symptoms
+still set Parkinson's lowest share. Genes 27 of 39 and steps 35 of 38 are unchanged.
+
+- **Five symptom-to-symptom links**, each chained `viaPhenotype` onto the derivation that reaches its agent, as
+  G3.13n-c's hypomimic face. Opus searcher, extractor and checker, batch 4, `--full-text pmc`, 24 papers each, no
+  seeds. Each meaning asks the quote to name the checklist symptom itself (D5): masked face or facial masking, not
+  hypomimia alone; shuffling, not short steps alone; cogwheel, not a statement that it is a kind of rigidity;
+  imbalance while walking, not postural instability alone.
+- **Trihexyphenidyl and benztropine**, 0 papers since G3.8 (Haiku), rerun with Opus at 48 papers and `--keep-earlier`,
+  the run that lifted biperiden.
+
+| link | papers read | quotes | sound papers |
+|---|---|---|---|
+| bradykinesia raises mask-like facies | 24 | 2 | **2** (42170062, 42393353) |
+| bradykinesia raises shuffling gait | 24 | 0 | 0 |
+| hypokinesia raises shuffling gait | 24 | 3 | 1 (36590154) |
+| rigidity raises cogwheel rigidity | 24 | 2 | 1 (33923397) |
+| postural instability raises gait imbalance | 24 | 0 | 0 |
+| trihexyphenidyl lowers resting tremor | 48 | 9 | **2** (23225012, 39803037) |
+| benztropine lowers resting tremor | 48 | 4 | **4** (23225012, 26154659, 39557871, 42764833) |
+
+**The D5 read** (every quote read by hand against its meaning).
+- **Mask-like facies: joined.** 42170062: "hypomimia, or facial masking, due to facial muscle bradykinesia". 42393353:
+  reduced and slowed facial movement, "consequently, diminished ... expressiveness, resulting in the typical 'masked'
+  appearance". Both name the masked face, so D5 holds; they are two of hypomimic face's three papers, as the two HPO
+  terms are near synonyms.
+- **Trihexyphenidyl: joined, weakly.** 23225012: anticholinergics "(e.g. trihexyphenidyl and benztropine) can be
+  effective at reducing tremor". 39803037: anticholinergics "can significantly reduce dyskinesia and tremors in patients
+  with PD ... Anticholinergics such as trihexyphenidyl and benztropine are highly effective". Both are class claims with
+  the drug named, as G3.8 and G3.13n-c accepted. The checker turned down 41750227, which reads about as well ("decrease
+  the symptoms of PD, particularly tremors"; trihexyphenidyl in the list); left as marked. One case report
+  (43006005, no change after trihexyphenidyl post partum) is not sound: tremor with dyskinesia, symptoms judged together.
+- **Benztropine: joined.** 23225012 (above); 26154659 (the list biperiden joined on); 39557871: anticholinergics
+  including benztropine "have found special favour in reducing the severity of tremor"; 42764833, one case, "continued
+  due to reported benefit for tremor" (weak, but the other three carry the bar).
+- **Short.** Shuffling gait off hypokinesia: 36590154 "Shuffling ... characterizes hypokinetic gait disorder" is sound
+  but a classification; the other two are lists of gait features. Cogwheel rigidity off rigidity: 33923397's sound quote
+  says PD hypertonicity is "regularly interrupted as a 'cogwheel phenomenon'"; the same paper's other quote puts the
+  cause in a superimposed tremor ("superimposed tremor ... gives rise to 'cog wheel' rigidity in PD"), so the better
+  route is resting tremor raises cogwheel rigidity. Shuffling gait off bradykinesia and gait imbalance off postural
+  instability proposed no quote in 24 papers.
+
+Cost about $4.60 (symptoms $2.40, drugs $2.20).
+
+**Read-outs (Parkinson's).** 135 links (130), 125 at the bar (122), 73 established (72), 58 unsupported (54); 541
+quotes (531), 99 human (96).
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons; D=$P/joins
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --full-text pmc \
+        --ids S-maskLikeFaciesBradykinesia,S-shufflingGaitBradykinesia,S-shufflingGaitHypokinesia,S-cogwheelRigidityRigidity,S-gaitImbalancePosturalInstability
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_join_links.json --out $D --rejected $D/rejected.tsv \
+        --recheck $D-opus --lean $M/JoinStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model opus --batch 4 --link-workers 2 --full-text pmc --max-papers 48 --keep-earlier \
+        --ids T-trihexyphenidyl,T-benztropine
+    uv run python scripts/diseases/render_joins.py ${P}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --disease parkinsons
+
 ## G3.13j: Parkinson's, the 5 symptom links G3.13i placed that found nothing
 
 **No change: symptoms stay 33 of 58 (56.9 percent), Parkinson's lowest share.** Each of the five links G3.13i
