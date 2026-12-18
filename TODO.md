@@ -50,6 +50,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.23 Propose step placements for unmodelled HPO symptoms by ontology** (Opus 5.5, branch
+  `t3/g3-23-symptom-proposer`, 2026-12-18).
+
 ## Ready
 
 - **G3.15ah-c Rett syndrome: autonomic signs (note, not a task yet)** (from G3.15ah-a). Abnormal T-wave, prolonged QTc,
@@ -85,12 +88,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   stereotypy, gait ataxia, gait apraxia, profound intellectual disability and motor deterioration have links but no
   sound quote after 12 papers each (global developmental delay waits on G3.15ae-a). Rett papers list these signs without
   a cause; try full-text sentence seeds (G3.15ag's route) before more keyword search. `docs/g3-joins.md`, "G3.15ah".
-- **G3.23 Propose step placements for unmodelled HPO symptoms by ontology, not by hand** (step out, code, small;
-  from coordinator 2026-12-18). Rett (G3.15ah) and Alzheimer's (G3.21a-d) each placed checklist symptoms on steps by
-  hand. Write a proposer: for each checklist HPO term not in a disease model, walk its HPO ancestors and its HPO/UBERON
-  anatomy (Monarch `has_phenotype_affecting`, or the HPO logical definitions) and rank the disease's steps whose
-  existing symptom terms share the nearest ancestor or anatomy. Output a TSV for an agent to accept or reject. Test on
-  Rett and Alzheimer's against the hand placements; report the agreement share before use elsewhere.
 - **G3.12r-c Cystic fibrosis: azithromycin's anti-inflammatory evidence, deeper search** (tiny; from G3.12r-b). Azithromycin sits on step 10 (neutrophilic airway inflammation) but found 0 quotes at 12 papers (G3.12r-b). Its anti-inflammatory role in CF is real; search deeper (more papers, or sputum/BAL neutrophil, neutrophil elastase and IL-8 terms) for 2 quotes that it lowers airway neutrophilic inflammation in CF. Treatments 10 of 11; joining it would make 11 of 11, but symptoms (8 of 21) remain the floor. `docs/g3-joins.md`, "G3.12r-b".
 
 - **G1.9i-d Size lowers the ratio, by proof** (code, small; from G1.9i-b). `equationEffect` now proves the 7 effects
