@@ -6478,6 +6478,54 @@ Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`:
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
 
+## G3.21a-g: colorectal cancer, anti-EGFR drugs joined on the PI3K/Akt step (11)
+
+**Colorectal cancer treatments 6 -> 7 of 16 (37.5 -> 43.8 percent); panitumumab newly covered. Lowest share stays
+11.1 percent (symptoms, unchanged).** Anti-EGFR antibodies block EGFR activation of *both* downstream cascades, so a
+quote that names only PI3K/Akt is evidence for the drug on the PI3K/Akt step (11), not the RAS/MAPK step (4). G3.21a
+turned down panitumumab's second quote (PMID 34916492) on the step-4 link for exactly this reason and left "join it on
+step 11" as the Next step. This slice adds a step-11 join link for panitumumab and cetuximab (`drug_<name>_pi3kAkt...`
+in `JoinStatements.lean`, direct joins in `Joins.lean`) and reruns the drug search for just those two ids on the same
+G3.5 route (`run --refetch-pubmed`: Opus queries and extraction, Haiku check, 24 papers a link, then an Opus recheck
+of every quote). The new link's meaning requires a PI3K/Akt (PI3K-AKT-mTOR) quote and excludes RAS/MAPK-only, the
+mirror of the step-4 exclusion.
+
+| drug | step | sound supporting | sound refuting | joins? |
+|---|---|---|---|---|
+| panitumumab | PI3K/Akt/mTOR (11) | 2 | 0 | yes (newly covered) |
+| cetuximab | PI3K/Akt/mTOR (11) | 1 | 1 | statement, below bar |
+
+- **Panitumumab reaches the 2-paper bar (2 supports, 0 refutes), so it is now a covered treatment.** Both are
+  class-level review statements that name panitumumab and PI3K/Akt in their own words: PMID 34916492 ("EGFR antibodies,
+  such as cetuximab and panitumumab, inhibit PI3K/Akt signal transduction by competitively binding to EGFRs") — the
+  very quote rejected on step 4 in G3.21a — and PMID 43091971 ("these agents ... prevent ... downstream signaling
+  through the RAS-RAF-MEK-ERK and PI3K-AKT-mTOR pathways"). A combination-only imatinib+panitumumab quote was rejected
+  (agent test: the AKT/mTOR effect was credited to the combination, and went the wrong way).
+- **Cetuximab gets a statement but stays below the bar: 1 support, 1 refute.** The one support is the shared PMID
+  43091971 review sentence; the refute is PMID 16106023 (gefitinib lowered Akt phosphorylation "whereas cetuximab had
+  relatively little effect" in EGFR-mutant NSCLC lines). Two combination-only quotes (gefitinib+cetuximab, KRAS-G12C
+  inhibitor+cetuximab) were rejected because the Akt effect was not attributed to cetuximab alone. Cetuximab was
+  already a covered treatment via its step-4 WNT/RAS join (G3.21a-f), so the treatment count moves only for
+  panitumumab.
+- **Cautions.** No person has checked the marks. Both supporting quotes are class-level review statements ("EGFR
+  antibodies such as ...") rather than panitumumab-specific experiments; a person may want a drug-specific mechanistic
+  paper. Europe PMC full text 500'd for several papers, so some quotes were read from PMC's copy or the abstract.
+  Cost: drug search ~$1.5, drug recheck ~$0.2.
+
+Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`:
+
+    IDS=T-panitumumab-pi3k,T-cetuximab-pi3k
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --links ${D}_join_links.json --ids "$IDS" \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/joins/rejected.tsv --link-workers 2 --max-papers 24
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_join_links.json --ids "$IDS" \
+        --quotes $D/joins/marks.tsv --out $D/joins-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_join_links.json --out $D/joins \
+        --recheck $D/joins-opus --rejected $D/joins/rejected.tsv \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
 ## G3.21a-j: colorectal cancer, abdominal pain and fatigue re-anchored mechanistically
 
 **Colorectal cancer lowest share 5.6 -> 11.1 percent: symptoms 3 -> 6 of 54.** G3.21a-e and -h hung abdominal pain
@@ -6540,6 +6588,74 @@ presenting-symptom lists count, but that is a pending Dan decision (Blocked on D
 Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`:
 
     IDS=adenomaCarcinomaSequence__intestinalObstruction,intestinalObstruction__abdominalPain,intestinalObstruction__constipation,anemia__fatigue
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --links ${D}_links.json --ids "$IDS" --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --link-workers 2 --max-papers 24
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids "$IDS" \
+        --quotes $D/links/marks.tsv --out $D/opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+
+## G3.21a-l: colorectal cancer, the next symptoms off the obstruction and peritoneal-spread intermediates
+
+**Colorectal cancer lowest share 11.1 -> 12.7 percent: symptoms 6 -> 8 of 54, and the lowest share moves off symptoms
+to genes.** G3.21a-j showed the honest route for CRC symptoms the direct step-1 link cannot reach: hang the symptom
+off the mechanistic intermediate that actually produces it (the bowel obstruction the tumour causes, or the tumour's
+anaemia), not off the tumour directly, because the direct quotes are only presenting-symptom lists (D5 rejects them).
+G3.21a-l applies the same route to the next frequent-or-more checklist symptoms off the same intermediates.
+
+**The three symptoms tried.** All three are frequent-or-more in the checklist (so each counts if lit):
+
+- **nausea and vomiting (HP:0002017):** off the existing intestinal obstruction node — the obstructed, distended
+  bowel causes nausea and vomiting. Chain: `GUCY2C -> adenoma-carcinoma sequence -> intestinal obstruction ->
+  nausea and vomiting`.
+- **anorexia (HP:0002039):** off the same intestinal obstruction node.
+- **ascites (HP:0001541):** off a new intermediate node **peritoneal metastasis** (a local id,
+  `BIOLEAN:colorectal_cancer.peritoneal_metastasis`), itself off the EMT-linked invasive dissemination step (step 6):
+  the invasive tumour spreads to the peritoneum, and peritoneal carcinomatosis causes malignant ascites. Chain:
+  `APC -> WNT/RAS -> EMT -> peritoneal metastasis -> ascites`.
+
+Peritoneal metastasis is not a frequent-or-more checklist symptom, so (like intestinal obstruction in G3.21a-j) it is
+a chaining intermediate, counted as neither a symptom nor a step.
+
+| link | agent | sound papers (Opus-rechecked) | counted? |
+|---|---|---|---|
+| Intestinal obstruction -> nausea and vomiting | obstruction (G3.21a-j) | 5 | yes (lights nausea and vomiting) |
+| Intestinal obstruction -> anorexia | obstruction | 0 | no |
+| EMT-Linked Invasive Dissemination -> peritoneal metastasis | tumour EMT (step #6) | 4 | intermediate (not a checklist symptom) |
+| Peritoneal metastasis -> ascites | peritoneal metastasis | 5 | yes (lights ascites) |
+
+**What counts.** Nausea and vomiting and ascites each reach the 2-paper bar (0 refuting) and their whole chains run
+through links already at the bar, so both light. Anorexia found **0 sound quotes** through the Opus recheck: the
+obstruction-to-anorexia quotes were all presenting-symptom lists of the kind D5 rejects (the symptom named among a
+bowel-obstruction symptom list, never a stated causal link), so anorexia is modelled but counts for nothing. Symptoms
+6 -> 8 of 54 (adds **nausea and vomiting, ascites**; anorexia modelled, uncounted). Steps stay 5 of 13 (the new chains
+run through steps already lit — adenoma-carcinoma #1, APC #2, GUCY2C #3, WNT/RAS #4, EMT #6 — and the intermediate
+nodes are not steps). Genes (7 of 55) and treatments (6 of 16) unchanged. With symptoms now 14.8 percent, the lowest
+of the four is **genes, 12.7 percent**, so the colorectal measure rises 11.1 -> 12.7 percent and is no longer set by
+symptoms.
+
+**The quotes are causal, not presenting-symptom lists.** The nausea/vomiting quotes attribute the symptom to the
+obstruction ("the main symptoms of bowel obstruction are abdominal pain, colic, nausea and vomiting", "worsening
+nausea and vomiting due to a mechanical obstruction of the small bowel"); the ascites quotes attribute the ascites to
+the peritoneal carcinomatosis ("findings of peritoneal carcinomatosis ... include ascites", "malignant ascites may be
+the body's response to intraperitoneal metastases"), and the EMT-to-peritoneum quotes attribute the peritoneal spread
+to the disseminating tumour. As in G3.21a-j / G3.10e, the obstruction-to-vomiting and carcinomatosis-to-ascites
+meanings allow the mechanism of any cause (the biology is the same); the chain's earlier CRC-specific links anchor it
+to colorectal cancer.
+
+**Cautions.** No person has checked the marks. Europe PMC's full-text service 500'd for most papers through the whole
+run, so many quotes were read from PMC's copy or the abstract (G3.24). Haiku and the Opus recheck agreed that anorexia
+has no sound quote. Cost: search ~$3.4, Opus recheck ~$0.9. A disease-level "presents with" rule would let the
+straight presenting-symptom lists (anorexia among them) count, but that is a pending Dan decision (Blocked on Dan,
+hemophilia item; G3.21a-m); not implemented.
+
+Rerun (cached), `S=colorectal_cancer`, `D=data/evidence/$S`:
+
+    IDS=intestinalObstruction__nauseaVomiting,intestinalObstruction__anorexia,emtLinkedInvasiveDissemination__peritonealMetastasis,peritonealMetastasis__ascites
     uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --links ${D}_links.json --ids "$IDS" --out $D/links \
         --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
         --link-workers 2 --max-papers 24
@@ -7507,7 +7623,8 @@ then `review`. Search $0.70, recheck $0.32.
   wake-promoting nuclei: "AD-tau driven degeneration of the arousal system should be included in the models
   explaining sleep-wake disturbances in AD"), 34500400 (review: "sleep disruption caused by early tau-driven
   degeneration ... AD-tau-related sleep cycle disturbances") and 42565246 (mouse, tau in the dorsal raphe: "5-HT Tau
-  and non5HT Tau further disrupt sleep-wake orchestration").
+  and non5HT Tau further disrupt sleep-wake orchestration"). Later rejected (G3.21a-d-h): the quote names only the experimental groups, not tau
+  pathology; the link keeps its other 3 papers.
 - **Now at the bar, no new symptom: Cortical and Entorhinal Neuronal Loss → apathy** (apathy joined in G3.21a-d-c).
   42952837 (earlier) and 23890751 ("Localized cortical neurodegeneration may contribute to the pathophysiology of
   apathy", after baseline temporal and parietal atrophy predicted worsening apathy). It lights the cortical neuron
@@ -7542,3 +7659,106 @@ Rerun (cached):
         --checker-model opus --workers 4
     # append $D/symptoms-opus-hand/marks.tsv (no header) to $D/symptoms-opus-combined/marks.tsv
     # then review and skeleton_chains.py exactly as in G3.21a-d-c
+
+## G3.21a-d-g: Alzheimer's disease, links one paper short read on Europe PMC sentence-search seeds
+
+**Alzheimer's symptoms 9 to 12 of 43 (20.9 to 27.9 percent): dementia, confusion and generalized-onset seizure join.
+Steps stay 18 of 31. The lowest share stays genes, 7 of 51 (13.7 percent).** Six links were one paper short (G3.21a-d-b,
+G3.21a-d-e). Europe PMC's search answered on 2026-12-17 (its full text still gave 500s and time-outs, so the G3.24
+fallback read PMC's copies), and its full-text index takes proximity queries (`"tangles confusion"~10`), which match
+words within a few places of each other anywhere in an open-access body. That is close to a sentence search.
+
+**Method (a person, with a throwaway script).** For each link, 4 to 6 proximity queries; for each hit, the abstract and
+PMC's full text split into sentences; kept a sentence that names both ends (a regex for each) and a causal word
+(causes, leads to, underlies, contributes, drives ...). A person read the kept sentences and picked papers whose
+sentence states the link, not an association. 19 papers became hand seeds (`HAND_SEEDS["alzheimers"]` and the links
+file's `seed_pmids`); the links were read on the seeds only.
+
+**Step out (TODO rule 4).** No import carries these: the sentences are review background and mouse findings that no
+curated source records as phenotype causes.
+
+**Search.** `run --keep-earlier --max-papers 0`, Opus 5.5 extraction, Haiku 5.5 checker; Opus recheck of the 18 new
+quotes (`symptoms-opus-sentence`, appended to `symptoms-opus-combined`); a lead read; `review`; `skeleton_chains.py`.
+Search $1.51, recheck $0.48.
+
+| link | new seeds | new quotes | Opus sound (new) | papers with a sound quote |
+|---|---|---|---|---|
+| Synaptic Dysfunction → dementia | 6 | 5 | 5 (1 rejected at lead read) | 1 → 5 |
+| Neurofibrillary Tangle Formation → confusion | 2 | 2 | 1 | 1 → 2 |
+| Interneuron Dysfunction and Network Hypersynchrony → generalized-onset seizure | 2 | 2 | 1 | 1 → 2 |
+| Autophagy-Lysosomal Dysfunction → senile plaques | 5 | 5 | 3 | 1 → 4 (1 refuting) |
+| Neurofibrillary Tangle Formation → language impairment | 4 | 4 | 0 | 1 |
+| Brain N-Glycan Hyperglycosylation → cognitive impairment | 0 | – | – | 1 |
+
+- **Joined: dementia (HP:0000726).** 40164724 (earlier) and 20533377 (mini-review abstract: synaptic transmission's
+  "dysfunction is a known major contributing factor to Alzheimer's-type dementia"), 39688618 ("synaptic dysfunction
+  underlying dementia in AD"), 26365177 (Aβ and tau "believed to lead to the synaptic dysfunction and
+  neurodegeneration underlying the dementia") and 42351821 (synaptic toxicity "promoting the dendritic spine loss and
+  excitatory/inhibitory (E/I) imbalance that drives the clinical transition towards dementia"; Parkinson's and Lewy
+  body dementia, hedged "likely").
+- **Joined: confusion (HP:0001289).** 30605407 (earlier) and 39474414 (a review of amniotic epithelial cells: plaques
+  "concomitant with the intracellular deposition of misfolded tau protein in neurofibrillary tangles cause memory loss
+  and confusion").
+- **Joined: generalized-onset seizure (HP:0002197).** 38791587 (earlier) and 42690681 (citing Rossignol: ablating Cav2.1
+  in cortical PV+ interneurons "impaired GABA release and disinhibited pyramidal neurons, leading to absence and other
+  generalized seizures").
+- **Now at the bar, no new symptom: Autophagy-Lysosomal Dysfunction → senile plaques** (senile plaques already joined
+  through glymphatic failure). 36618946 (review abstract: "a faulty autophagy process resulting in senile plaques due
+  to defective lysosomal acidification"), 36681681 ("dysfunction of autophagy may be an essential pathological
+  mechanism ... further causing neuronal damage and the formation of senile plaques"), 39030577 (citing Lee 2022:
+  "faulty autolysosome acidification induces the autophagic accumulation of Aβ in neurons and the formation of senile
+  plaques"). 42745943 (Atg7 deletion lowered plaque burden) still refutes; 4 for, 1 against.
+- **Turned down, Opus:** 20721342 (tangle number "proportionally related" to confusion's severity), 37132525
+  ("precursors to senile plaques", not plaques), 40164781 (autophagy degrades plaques, not that its failure raises
+  them), the second 42690681 sentence (a genetic ablation never called interneuron dysfunction), and every language
+  quote: 38710339, 42719511, 41816928 say left temporal tau is "associated with" or "correlates with" worse language,
+  or give a Braak-stage time order. 40423231 gave no quote.
+- **Rejected at the lead read: 38542104** ("the loss of synapses is a known major contributor to dementia"). Opus marked
+  it sound, but on this same link it turned down 27025652 and 22206847 because synapse loss is a structural neighbour
+  of synaptic dysfunction; the rejection keeps the line consistent (`symptoms-rejected.tsv`). Dementia joins without it.
+- **D5 read (lead).** Each sound quote names the symptom itself: "dementia", "confusion", "generalized seizures".
+- **Cautions.** No person has checked the marks. Most new sound quotes are background sentences of reviews or of
+  papers on another subject, several citing another paper (39688618, 42690681, 39030577), and several are hedged
+  ("may", "likely", "believed to"). Confusion's second paper is an off-topic review whose sentence names plaques and
+  tangles together as the cause. The seizure quote is mouse genetics in general, not Alzheimer's; the meaning allows
+  that ("in this disease or in general"). 42351821 is about Lewy body disease. Proximity search ranks by Europe PMC
+  relevance and reads only open-access bodies, so papers whose causal sentence is behind a paywall are missed.
+- **Not done.** Language impairment stays one paper short: every proximity hit reports tau and language as an
+  association. N-glycan hyperglycosylation → cognitive impairment stays short: the only paper is Hawkinson 2026
+  (42265388); proximity search found blood N-glycan association studies only.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers
+    IDS=neurofibrillaryTangleFormation__languageImpairment,neurofibrillaryTangleFormation__confusion,synapticDysfunction__dementia,interneuronDysfunctionAndNetworkHypersynchrony__generalizedOnsetSeizure,autophagyLysosomalDysfunction__senilePlaques
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --link-workers 5 --workers 2
+    # $D/symptoms-opus-sentence/all-quotes.tsv: the rows of $D/symptoms/marks.tsv that the run added
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alzheimers_symptom_links.json \
+        --ids $IDS --quotes $D/symptoms-opus-sentence/all-quotes.tsv --out $D/symptoms-opus-sentence \
+        --checker-model opus --workers 4
+    # append $D/symptoms-opus-sentence/marks.tsv (no header) to $D/symptoms-opus-combined/marks.tsv
+    # then review and skeleton_chains.py exactly as in G3.21a-d-c
+## G3.21a-d-h: the sleep-wake tangle quote rejected (Alzheimer's)
+
+**No coverage change.** Neurofibrillary tangle formation -> sleep-wake cycle disturbance falls from 4 papers to 3
+(31416793, 34500400, 42694129) and still meets the 2-paper bar; Alzheimer's symptoms stay 9 of 43 and steps 18 of 31.
+`g3.py` changes only the human-evidence count (29 of 210 -> 29 of 209).
+
+- **Why.** 42565246's quote, "5-HT Tau and non5HT Tau further disrupt sleep-wake orchestration ...", names only the
+  experimental groups; that they mean tau in the dorsal raphe is said elsewhere in the abstract (CodeRabbit, PR 262).
+  A quote must name the agent itself. Rejected, not lengthened: the sentence before it ("DRN Tau, 5-HT Tau, and
+  non5HT Tau disrupt sleep architecture") uses the same labels. The Discussion's "Tau-mediated sleep dysfunction may be
+  driven by various cellular subtypes of the DRN" names tau, but takes the sleep effect as given and is hedged; it was
+  not proposed by the extractor and is not added by hand. The link does not need it.
+- **How.** One row in `symptoms-rejected.tsv`, then `review` and `skeleton_chains.py` (Chains.lean unchanged):
+
+      D=data/evidence/alzheimers
+      uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_symptom_links.json \
+          --out $D/symptoms --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv \
+          --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
+      uv run python scripts/diseases/skeleton_chains.py data/evidence/alzheimers_links.json \
+          BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean \
+          data/evidence/alzheimers_symptom_links.json BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean

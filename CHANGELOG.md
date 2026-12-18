@@ -22,6 +22,23 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   `docs/g1-judge.md`, "G1.9i".
 - **Beside C12.** A reason link relates two claims; an equation relates quantities. No shared form, and neither
   needs the other first.
+## 2026-12-17 (G3.21a-g: anti-EGFR drugs joined on colorectal PI3K/Akt step 11)
+
+- **Colorectal treatments 6 -> 7 of 16 (37.5 -> 43.8 percent); panitumumab newly covered; lowest share unchanged at
+  11.1 percent (symptoms).** Anti-EGFR antibodies block EGFR activation of both downstream cascades, so a PI3K/Akt-only
+  quote is evidence for the drug on step 11, not the RAS/MAPK step 4. Added step-11 join links for panitumumab and
+  cetuximab and reran the drug search for those two ids (Europe PMC, Opus recheck). Panitumumab reaches the 2-paper bar
+  (2 supports, 0 refutes) — including PMID 34916492, the very quote G3.21a rejected on step 4 — so it is now covered.
+  Cetuximab gets a statement but stays below the bar (1 support PMID 43091971, 1 refute PMID 16106023); it was already
+  covered via its step-4 join, so the count moves only for panitumumab. Combination-only quotes (imatinib+panitumumab,
+  gefitinib+cetuximab, KRAS-G12C-inhibitor+cetuximab) were rejected on the agent test. No core/script change (same
+  render path as G3.21a-f). `lake.sh build` ok; `pytest -q` 535 passed, 4 skipped. `docs/g3-joins.md` G3.21a-g. No
+  person has checked the marks; both supports are class-level review statements.
+## 2026-12-17 (G3.21a-d-h: Alzheimer's sleep-wake tangle quote rejected)
+
+- **One quote rejected, no coverage change.** PMID 42565246's quote names only the mouse groups "5-HT Tau and non5HT
+  Tau", not tau pathology, so it fails the rule that a quote names the agent itself. Tangles -> sleep-wake cycle
+  disturbance keeps 3 papers and its join; Alzheimer's symptoms stay 9 of 43, steps 18 of 31.
 
 ## 2026-12-17 (G2.16f round 2: phrase search for the 11 cells short of a lineage, marker or function quote)
 
@@ -51,6 +68,16 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   the granulocytic ones, Ly6G-positive and Ly6C-low ("G-MDSCs, which can be identified as CD11b+Gr-1hi or
   CD11b+Ly6G+Ly6Clow", 37058540; also 33430105, 33643317). No sentence supports the axiom, so no marker seed was
   pinned.
+## 2026-12-17 (G3.21a-d-g: Alzheimer's links one paper short, read on Europe PMC sentence-search seeds)
+
+- **Alzheimer's symptoms 9 -> 12 of 43 (dementia, confusion, generalized-onset seizure); steps unchanged (18 of 31);
+  lowest share unchanged (genes, 13.7 percent).** Europe PMC's full-text index takes proximity queries
+  (`"tangles confusion"~10`), which act as a sentence search: kept sentences naming both ends and a causal word, a
+  person picked 19 seed papers for 5 links, and reading only those seeds brought 4 of 6 links to the 2-paper bar for
+  about $2. Title search (G3.21a-d-e) found papers that report association; proximity search finds the causal
+  sentence directly, though mostly in review background, often hedged or citing another paper. Language impairment
+  (every hit is an association) and N-glycan hyperglycosylation (one paper in the field) stay short.
+  `docs/g3-joins.md`, "G3.21a-d-g".
 ## 2026-12-17 (G3.21a-d-e: Alzheimer's links one paper short, read on hand seeds)
 
 - **Alzheimer's symptoms 7 -> 9 of 43 (apraxia, sleep-wake cycle disturbance); steps 17 -> 18 of 31; lowest share
