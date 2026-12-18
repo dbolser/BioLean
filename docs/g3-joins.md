@@ -8431,6 +8431,63 @@ Rerun (cached):
     # append $D/symptoms-opus-motor2/marks.tsv (no header) to $D/symptoms-opus-combined/marks.tsv
     # then review and skeleton_chains.py exactly as in G3.21a-d-c
 
+## G3.21a-d-i: Alzheimer's cheapest gene gains on PMC full text (ABI3, GRN join)
+
+**Alzheimer's genes 7 -> 9 of 51 (13.7 -> 17.6 percent); genes still the lowest share, so this lifts Alzheimer's
+lowest from 13.7 to 17.6 percent.** The three one-paper-short genes (ABI3, GRN, APH1B) were reread with PMC full text
+(`--full-text pmc`, NCBI efetch), 24 papers a link beyond the seeds. ABI3 and GRN reach the 2-paper bar; APH1B stays
+one short.
+
+**Symptom shorts first (TODO item, then step-out).** The task began on the two symptom links left short by G3.21a-d-g:
+tangles -> language impairment (every proximity hit reports tau and language as an *association*, never causation) and
+brain N-glycan hyperglycosylation -> cognitive impairment (the only paper is Hawkinson 2026, 42265388; proximity search
+found blood-N-glycan association studies only). Both were read hard on Europe PMC sentence-search seeds in G3.21a-d-g
+and are **recorded exhausted here** — and, since genes (not symptoms) set Alzheimer's lowest share, a symptom join would
+not move the share. So the hour went to the cheapest gene gains, as the coordinator directed.
+
+**Model choice.** Haiku refused the biomedical checker prompt (`API Error: Haiku 5.5 can't help with this ... [bio]`,
+a false-positive content block) on the first run; Codex models (Sol/Astra/Terra) are out of credits. So Opus was the
+searcher, extractor and checker for all three links — Opus-checked throughout, which is the Opus recheck the board asks
+for. Search $2.21 + check $0.56 = $2.77.
+
+| gene | step / sign | papers read | sound support (distinct papers) | verdict |
+|---|---|---|---|---|
+| ABI3 | #22 Senescent Cell Accumulation, *raises* senescence | 25 | 21223585 (2011) + 38062164 (2024) | **joins (2)** |
+| GRN | #19 Neuronal Endosomal-Lysosomal Acidification Failure, *lowers* | 25 | 28073925 (2017) + 37974165 (2023) + 42992881 (2026) | **joins (3)** |
+| APH1B | #1 Amyloid Plaque Formation, *raises* Aβ | 26 | 34732252 (2021) | one short |
+
+- **Joined: ABI3 (HGNC:29859), 2 papers.** 21223585 (seed, "ABI3 expression induces senescence", SA-β-gal; a
+  gain-of-function in the stated direction) and 38062164 (new, "ABI3 knockdown abolished macrophage senescence";
+  loss-of-function the other way, so the normal product raises senescence). **Caveat (honest): both are off-tissue** —
+  thyroid/colon carcinoma lines and homocysteine-induced THP-1 macrophages, not brain or an AD model. The link's
+  `meaning` forbids genetic association with AD alone, not off-tissue mechanism, and the step is generic cellular
+  senescence; but a strict reviewer may prefer an in-brain quote. No person has checked the marks.
+- **Joined: GRN (HGNC:4601), 3 papers.** 42992881 (new, 2026) is neuron-specific and causal: "progranulin deficiency
+  causes accumulation of lysosomal hydrolases within neuronal lysosomes together with ... elevated lysosome pH" — a loss
+  of the product raises acidification failure, so the normal product lowers it. 37974165 (counted before; its preprint
+  36865171 stays rejected in `joins/rejected.tsv`). 28073925 (seed) is now Opus-sound too ("acidification of lysosomes
+  was facilitated in cells transfected with PGRN"), though it says "cells", not neurons; GRN clears the bar on 37974165
+  + 42992881 alone.
+- **One short: APH1B (HGNC:24080).** Its one sound quote (34732252) is cited background from a mouse AD model comparing
+  Aph-1b with Aph-1a; the full-text read found no second causal statement.
+- **Cautions.** Most new sound quotes are background or review sentences, several hedged; ABI3's both rest off-tissue.
+  This is Opus-searches-and-checks-its-own-quotes (no Haiku first pass, which Haiku refused), softer than a
+  Haiku-sound + Opus-recheck pair. No person has checked the marks.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-GRN,G-ABI3,G-APH1B --out $D --full-text pmc --keep-earlier --max-papers 24 \
+        --searcher-model opus --extractor-model opus --checker-model opus --link-workers 3 --workers 3 \
+        --rejected $D/rejected.tsv
+    # append the new PMID rows for these 3 links from $D/marks.tsv to joins-opus-combined/marks.tsv, then:
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --recheck data/evidence/alzheimers/joins-opus-combined/marks.tsv --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
 ## G3.15y: achondroplasia, symptom-to-symptom links (and G3.15ad-c, phenylketonuria's step-symptom row)
 
 **Achondroplasia's lowest share 30.2 to 31.7 percent (symptoms 19 to 20 of 63).** Floppy infant joins. Gene 1 of 1,
