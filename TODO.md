@@ -50,6 +50,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15p-gaucher-next-d Gaucher disease: a sound link out of Bone Infarction, then avascular necrosis by mapping**
+  (small; from G3.15p-gaucher-next-c). Symptoms 31 of 147 (21.1 percent), still Gaucher's lowest. HPO gives "Bone
+  infarction" as an exact synonym of avascular necrosis (HP:0010885), and step 19 Bone Infarction is reached (41035386),
+  but a mapping row counts only once a chain ends past the step. Bone pain and fever off it found only side-by-side
+  sentences (-c, 24 papers). Try unplaced checklist terms that sequelae of infarcts explain, arthralgia (HP:0002829)
+  and increased bone mineral density (HP:0011001, sclerotic healed infarcts), as hand placements under it; if one joins, add the HP:0010885 -> `s_boneInfarction` row to
+  `data/diseases/mappings/gaucher_disease.tsv` (text in `docs/g3-joins.md`, "G3.15p-gaucher-next-c") and Bone Infarction
+  joins steps too (16 to 17 of 21). Otherwise the blood and visceral branch is spent; what is left is CNS, ocular,
+  dysmorphic and fetal signs.
+  **Claimed:** Opus 5.5, branch t3/gaucher-bone-infarction-link, 2026-12-18.
+
 ## Ready
 
 - **G3.15ah Rett syndrome: place the 33 checklist symptoms not in the model** (medium; from G3.15ag). Symptoms 12 of
@@ -65,16 +76,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   ties the cube's ratio and side length to `sa_v_ratio` and size. **Next step:** decide whether a cube-model link
   (is_a, or a "modelled by" relation) is worth a claim; low value, G1 counts the row whole already. Also:
   `scripts/search/closure.py` does not know `equationEffect`.
-- **G3.15p-gaucher-next-d Gaucher disease: a sound link out of Bone Infarction, then avascular necrosis by mapping**
-  (small; from G3.15p-gaucher-next-c). Symptoms 31 of 147 (21.1 percent), still Gaucher's lowest. HPO gives "Bone
-  infarction" as an exact synonym of avascular necrosis (HP:0010885), and step 19 Bone Infarction is reached (41035386),
-  but a mapping row counts only once a chain ends past the step. Bone pain and fever off it found only side-by-side
-  sentences (-c, 24 papers). Try unplaced checklist terms that sequelae of infarcts explain, arthralgia (HP:0002829)
-  and increased bone mineral density (HP:0011001, sclerotic healed infarcts), as hand placements under it; if one joins, add the HP:0010885 -> `s_boneInfarction` row to
-  `data/diseases/mappings/gaucher_disease.tsv` (text in `docs/g3-joins.md`, "G3.15p-gaucher-next-c") and Bone Infarction
-  joins steps too (16 to 17 of 21). Otherwise the blood and visceral branch is spent; what is left is CNS, ocular,
-  dysmorphic and fetal signs.
-
 - **G3.21a-d-i-d Alzheimer's: symptoms are now the floor (13 of 43, 30.2 percent); push behavioural/motor symptoms** (small; from G3.21a-d-i-c). Genes rose to 17 of 51 (33.3) by re-anchoring APP, APOE, CLU, TREM2 (`g3.py --disease alzheimers`), so symptoms set the lowest share. 25 mapped-but-uncovered HPO symptoms remain (agitation HP:0000713, aggression HP:0000718, hallucinations HP:0000738, dysphagia HP:0002015, parkinsonism HP:0001300, cortical atrophy HP:0002120, language impairment HP:0002463, ...). `CR1` is now re-anchored on step 18 (Complement-Mediated Microglial Synapse Elimination) but found 0 sound quotes; a targeted search for C3b-engulfment primaries could still join it. `docs/g3-joins.md`, "G3.21a-d-i-c".
 
 - **C16-e Measure the 15 unmeasured Attack/Attack2 modules, then split the next peak** (code, small; from C16-d).
