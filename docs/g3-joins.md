@@ -10481,14 +10481,17 @@ Rerun (cached):
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
 
-## G3.21a-d-i-d: Alzheimer's, neurofibrillary tangles join on tau transmission (symptoms 15 -> 16, step 12 reached)
+## G3.21a-d-i-g: Alzheimer's, neurofibrillary tangles join on tau transmission (symptoms 15 -> 16, step 12 reached)
 
 **Alzheimer's symptoms 15 -> 16 of 43 (34.9 -> 37.2 percent) and steps 18 -> 19 of 31 (58.1 -> 61.3 percent): the HPO
 symptom neurofibrillary tangles (HP:0002185) joins on step 12 (Intercellular Tau Transmission via Extracellular
 Vesicles), which was already reached from step 2 at the bar, so joining the step-to-symptom link completed the chain and
-step 12 counts too.** The disease's lowest share does not move: **genes stay the floor at 17 of 51 (33.3 percent)**
-(`g3.py --disease alzheimers`: symptoms 37.2, genes 33.3, steps 61.3, treatments 100.0). Joining symptoms alone cannot
-lift Alzheimer's headline while genes are the floor; moving the headline needs a gene join (below).
+step 12 counts too.** On its own this round did not move the disease's lowest share, because genes were the floor (17 of
+51, 33.3 percent) and symptoms only rose above them. But PLCG2 joined the same day (`G3.21a-d-i-d`, PR 343), lifting
+genes to 18 of 51 (35.3 percent); with symptoms now above that at 37.2, the two rounds together lift Alzheimer's lowest
+share **33.3 -> 35.3 percent** (`g3.py --disease alzheimers` on merged main: symptoms 37.2, genes 35.3, steps 61.3,
+treatments 100.0). Had PLCG2 not joined, this symptom gain would have left the headline at 33.3 (genes); had this round
+not run, PLCG2 alone would have left the floor at symptoms, 34.9.
 
 **Route (G3.15ag's PMC full-text sentence search).** Europe PMC was up. A proximity sentence search (Europe PMC query,
 NCBI `efetch` PMC full text, keep sentences naming an extracellular-vesicle term and a tangle term) over the tau-EV
@@ -10523,9 +10526,9 @@ neuron loss -> cortical atrophy; cortical connectivity -> cortical atrophy) were
   causally drives microglial synapse engulfment. CR1 stays mapped-but-uncovered on step 18 (`G3.21a-d-i-c`).
 - **Cautions.** No person has checked the marks. The two counted quotes are both reviews, both 2026. `paper_versions.py`:
   41974642 is one new PMID, no preprint or title twin.
-- **What moves the headline.** Genes (17 of 51, 33.3 percent) are Alzheimer's floor and symptoms (now 37.2) sit above it,
-  so the next lever is a gene join: PILRA, MPO or EPHA1, each one sound paper short (`G3.21a-d-i-b`). Any one would lift
-  genes to 18 of 51 (35.3 percent) and the disease's lowest share with it (symptoms would stay above at 37.2).
+- **What moves the headline next.** After PLCG2 (`G3.21a-d-i-d`) genes are the floor at 18 of 51 (35.3 percent) and
+  symptoms sit above at 37.2. A further gene join (PILRA, MPO or EPHA1, each one sound paper short, `G3.21a-d-i-b`) would
+  take genes to 19 of 51 (37.3) and the floor to symptoms (37.2); past that, symptoms set the ceiling again.
 
 Rerun (cached), `D=data/evidence/alzheimers`:
 
@@ -10633,3 +10636,61 @@ Rerun (cached):
         --keep-earlier --max-papers 0 --workers 2
     # append its 5 new rows to symptoms-opus-nigra and symptoms-opus-combined; then review and skeleton_chains.py
     # exactly as in G3.21a-d-c
+
+## G3.21a-d-i-d: PLCG2 tie-break; all 3 quotes stand, PLCG2 joins step 5 (genes 17 -> 18 of 51), with 2 refuting papers
+
+**Alzheimer's genes 17 -> 18 of 51 (33.3 -> 35.3 percent). The lowest share is now symptoms, 15 of 43 (34.9 percent;
+it was genes at 33.3).** PLCG2 joins step 5 (Neuroinflammation) on 3 supporting papers. The link is contested: 2 papers
+also carry a sound quote against it.
+
+**The tie-break (Fable 5.2).** Each quote was read against its paper's cached text (abstract only for 32514138, which
+has no open full text) and the link's meaning, before reading either earlier verdict. The rule applied is the link's
+own: the quote names the gene or protein and the step, and says that changing the gene changes the step. D5's test
+(the quote names the item itself, not a broader term) was applied to the step.
+
+| quote | paper | verdict | why |
+|---|---|---|---|
+| G-PLCG2-01 "Independent of TREM2, PLCγ2 also signals downstream of Toll-like receptors to mediate inflammatory responses." | 32514138 (human iPSC microglia, abstract) | sound | Names the protein and the direction. The paper's title calls PLCγ2 "required for ... the inflammatory response in human microglia". "Inflammatory responses" of microglia names the step Neuroinflammation; it does not say cytokine. Sound quotes on the same target text for TREM2 and CD33 name it the same way ("neuroinflammation", "TLR-mediated inflammatory responses"). |
+| G-PLCG2-05 "Apart from Trem2-dependent signaling, Plcγ2 mediates inflammatory responses and cytokine production through Toll-like receptors [6, 18]." | 32917267 (full text) | sound, as a review sentence | Names the protein, cytokine production and the direction. It is a background sentence, and its reference 6 is 32514138, so it is not independent of that paper. Its own data agree: P522R "potentiates the primary function of Plcγ2" and the knock-in macrophages release more TNFα, IL-6 and IL-1β. Study type set to review (the rerun had it as animal). |
+| G-PLCG2-09 "Taken together, these results show that the protective P522R variant sensitizes MGLs to LPS stimulation, resulting in an enhanced inflammatory response, while partial loss of function (PLCG2M28L) leads to a generally blunted immune response." | 41066163 (human iPSC microglia, full text) | sound | The quote itself names the direction of the change (partial loss of function lowers the response). The P522R half is the stronger one in context: the paper calls P522R mildly hypermorphic, and IL-6, IL-8, IL-12p40 and TNFα rise after LPS. The M28L fall is in IL-3, IL-9, IL-17A, IL-27 and TGF-α. |
+
+**The two earlier verdicts did not disagree on the same reading.** The board said one Opus recheck turned down the
+same 3 quotes that a later one accepted. The marks say otherwise. G-PLCG2-01 and -05 were turned down by Haiku in
+G3.17d-a and never reached Opus, because Opus rechecked only Haiku-sound quotes. The 41066163 quote Opus turned down
+then was a different sentence from the abstract (G-PLCG2-03, "PLCG2 P522R microglia showed elevated cytokine
+secretion"), rejected because it does not say which way P522R changes the protein. That rejection stands. G-PLCG2-09
+is a full-text sentence that names the direction, so accepting it is consistent with rejecting -03.
+
+**Against the link (landed with it, each one Opus draw, read here in context and kept).**
+- 41066163, G-PLCG2-10: "The response of PLCG2KO MGLs to LPS stimulation was more similar to PLCG2WT MGLs, with the
+  exception of increased CCL2 secretion." The full knockout did not lower cytokine secretion. The same paper still
+  concludes that loss of PLCG2 "leads to an attenuated inflammatory response", so it argues both ways.
+- 41507916 (review, figure legend), G-PLCG2-11: "the loss-of-function variant (PLCG2 M28L) confers risk by causing
+  impaired Aβ clearance and the release of pro-inflammatory cytokines (TNF − α), thereby inducing neuroinflammation."
+
+Papers that count as independent primary support are 32514138 and 41066163, which is the bar of 2. No person has
+checked the marks.
+
+**How it was recorded.** `docs/g3-joins.md` had no earlier tie-break to copy, so this follows the hand-recheck
+pattern (`symptoms-opus-hand`): the 3 verdicts are rows in `data/evidence/alzheimers/joins-tiebreak/marks.tsv`
+(checker `claude-fable-5-2`), applied by `review --recheck`. The PLCG2 rows themselves come from the G3.15k-c rerun,
+repeated here from the cache (0 new model calls, $0).
+
+**Found on the way.** `joins-opus-combined/marks.tsv` still holds 2 refuting verdicts for G-TREM2 (39308178, on
+vascular amyloid) from when TREM2 sat on step 8. A recheck is keyed by link, paper and quote, so
+`review --recheck joins-opus-combined` now writes them onto the step 5 link as refutes of neuroinflammation, which
+they are not. G3.21a-d-i-c's review left `--recheck` out; this one uses only the tie-break folder (Ready,
+G3.21a-d-i-e).
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-PLCG2 --out $D --full-text pmc --keep-earlier --max-papers 24 \
+        --searcher-model opus --extractor-model opus --checker-model opus --link-workers 3 --workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --recheck data/evidence/alzheimers/joins-tiebreak --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
