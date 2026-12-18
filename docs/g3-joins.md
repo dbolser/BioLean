@@ -4844,6 +4844,67 @@ defect causing the storage is the reverse direction, and that ceramide or sphing
         --checker-model opus --workers 4
     # then review --recheck and skeleton_chains.py as in G3.15c, and other_disease_quotes.py --write
 
+## G3.15q-next: Fabry disease, the 14 placed symptoms with imported and hand seeds
+
+**Fabry disease's lowest share 29.9 to 31.3 percent (symptoms 20 to 21 of 67).** Hematuria joins. Gene 1 of 1,
+treatments 4 of 4 and steps 15 of 18 as before.
+
+**Step-out first (rule 4).** No import states why these signs occur: HPO and Orphanet only list them, and DisMech
+already supplied the skeleton. What the imports do give is cited papers, so
+`symptom_seed_papers.py seed fabry_disease` (G3.15t, not run on Fabry before) added them: 19 seeds to 23 placed
+links and 6 to 5 skeleton links. Nearly all are one paper, the Fabry GeneReviews chapter (20301469), read as its
+abstract. It gave no quote.
+
+**Hand search.** Europe PMC abstract search, sentence by sentence, then a grep of the full text of up to 40
+open-access Fabry papers a symptom, for a sentence that names the symptom, a storage, deposit or neuropathy word,
+and a causal verb: ventricular septal hypertrophy, mitral regurgitation, aortic valve, telangiectasia, chronic pain,
+hematuria, angiokeratoma corporis diffusum, hyperkeratosis, arthralgia and myalgia, renal tubule. Two candidate
+sentences in all, added as hand seeds (`HAND_SEEDS["fabry_disease"]` in `symptom_placement.py`):
+27960019 for hematuria (a review of the glomerular lipidoses) and 42908601 for chronic pain (painful peripheral
+polyneuropathy as a cause of chronic pain).
+
+The 22 links of the 14 symptoms were read on their seeds only (`--max-papers 0 --keep-earlier`; 14 had new seeds, 8
+none), Opus extraction, Haiku check, then an Opus check of every quote. About 1.30 US dollars.
+
+| | new quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 0 of 1 | 0 |
+| Opus sound | 1 of 1 | 1 |
+| kept after the lead's D5 read | 1 | 1 (hematuria) |
+
+- **Joined (1):** hematuria, "Lipid deposition causes parenchymal structural changes especially of glomeruli
+  resulting in renal function impairment and proteinuria and haematuria appearance" (PMID 27960019, a review whose
+  abstract names Anderson-Fabry disease among the lipidoses). It names hematuria itself. **Caution:** the cause end is
+  lipid deposition in the kidney in general, a broader class than glycosphingolipid storage; it counts under the
+  meaning's "in general" clause (a general rule about renal lipid deposition covers Gb3 deposition), as G3.15p kept
+  general lysosomal-storage reviews for Gaucher. Abstract only (Italian journal); one reader. If general sentences
+  about a broader cause stop counting, Fabry returns to 20 of 67.
+- **Chronic pain:** 42908601 gave no quote; the four earlier quotes stay unsound (they name neuropathic pain, or say
+  "associated with").
+- **Nothing on the heart links.** Across about 40 open-access full texts, no sentence says cardiomyocyte storage,
+  remodelling or oxidative stress causes septal hypertrophy, mitral regurgitation or an aortic valve abnormality.
+  The sentences that exist name storage in the valve itself: "Valvular structural abnormalities are frequent due to
+  valvular infiltration" (11758683), "subvalvular apparatus storage of glycosphingolipids" (34713487), mitral valve
+  fibroblast storage (14989466), the highest Gb3 in the mitral valve (824066). Only a valvular storage step could use
+  them, and even then most name "valve disease" or "valvular regurgitation", broader than the checklist terms.
+- **Nothing on the skin, joint and tubule links.** Papers describe angiokeratomas, telangiectasias, hyperkeratotic
+  papules and tubular inclusions; none says what causes them in a sentence that names both ends.
+- **Left.** 13 placed symptoms unjoined (ceiling 32 of 67 with all joined). The other 5 skeleton symptoms not joined
+  (cataract, corneal opacity, cornea verticillata, acroparesthesia, elevated circulating Gb3) sit on DisMech links,
+  not placed ones; the 6 skeleton seeds were not read here.
+
+    uv run python scripts/diseases/symptom_seed_papers.py seed fabry_disease
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/fabry_disease_symptom_links.json \
+        --ids <the 22 links of the 14 symptoms> --out data/evidence/fabry_disease/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --keep-earlier --max-papers 0 \
+        --rejected data/evidence/fabry_disease/symptoms-rejected.tsv --link-workers 4 \
+        --lean BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/fabry_disease_symptom_links.json \
+        --quotes data/evidence/fabry_disease/symptoms/marks.tsv --out data/evidence/fabry_disease/symptoms-opus \
+        --checker-model opus --workers 4
+    # then review --recheck, skeleton_chains.py, and other_disease_quotes.py --write (Fabry row only kept: the
+    # full rewrite also adds 187 rows for other diseases that main has not written, left for their tasks)
+
 ## G3.15t: cited papers for the unjoined symptoms of four small diseases
 
 A step-out (TODO rule 4) before G3.15k and G3.15n search symptom by symptom: do the imports already cite papers for
@@ -4886,8 +4947,8 @@ symptom and source) and `symptom_seed_papers_summary.tsv`.
 link that targets the symptom, in `<slug>_links.json` and `<slug>_symptom_links.json`; `link_evidence.py run` reads
 seeds before it searches (beyond `--max-papers`), so the reruns need no new flag. Done for alpha-mannosidosis (150
 papers on 43 skeleton links, 8 on 3 placed links) and achondroplasia (26 on 5 links). A rerun of
-`skeleton_links.py` or `symptom_placement.py links` rewrites `seed_pmids`: run `seed` again after one. Gaucher and
-Fabry are not seeded (no rerun planned yet); the same command applies.
+`skeleton_links.py` or `symptom_placement.py links` rewrites `seed_pmids`: run `seed` again after one. Gaucher is not
+seeded (no rerun planned yet); the same command applies. Fabry was seeded in G3.15q-next.
 
     uv run python scripts/diseases/symptom_seed_papers.py measure
     uv run python scripts/diseases/symptom_seed_papers.py seed alpha_mannosidosis

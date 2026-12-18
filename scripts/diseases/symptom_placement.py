@@ -217,6 +217,12 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "craniofacialAndUpperAirwayRestriction__upperAirwayObstruction": ["42651392", "28224446"],
         "impairedEndochondralOssificationAndChondrodysplasia__shortLongBone": ["42306228"],
     },
+    # G3.15q-next: the only sentences a person found, reading ~40 open-access full texts a symptom by Europe PMC, that
+    # name the symptom with a cause near the step (lipid deposition in lipidoses; painful peripheral polyneuropathy).
+    "fabry_disease": {
+        "renalGlycosphingolipidStorageAndPodocyteInjury__hematuria": ["27960019"],
+        "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__chronicPain": ["42908601"],
+    },
     # G3.21a-d-e: clinicopathological and imaging papers a person found by Europe PMC title search for the links one
     # paper short after G3.21a-d-c (regional atrophy and apathy, tau PET and apraxia or aphasia, tau in the
     # wake-promoting nuclei).
