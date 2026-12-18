@@ -51,6 +51,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G2.9h-b symptoms from case reports, the remaining genes (Opus, coordinator 2026-12-18 00:3x UTC)
+- C16-b split heavy filter proofs (Opus, coordinator 2026-12-18 02:3x UTC)
+- G3.17i T2D 8 genes one paper short (Opus, coordinator 2026-12-18 01:5x UTC; PR 278)
+- G1.9i-a products and quotients in Formula (Opus, coordinator 2026-12-18 02:5x UTC)
 
 ## Ready
 
