@@ -54,7 +54,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## Ready
 
 - **C16-b Split `A_kinds` and `B_leave_one_out` below one kernel check per conjunct** (code, small; from C16-a, PR
-  PRNUM). `Attack.Neurogenesis` now peaks 6.6 GiB on `A_kinds` (6.5 alone) and `B_leave_one_out` (6.2): each conjunct
+  274). `Attack.Neurogenesis` now peaks 6.6 GiB on `A_kinds` (6.5 alone) and `B_leave_one_out` (6.2): each conjunct
   is a `List.filter` over 33 papers or 20 attacks, which `decide_each` cannot split, so one conjunct is still one
   kernel check. A `decide_each` step that turns `l.filter p = r` into one check per entry would cut it further.
   The other Attack and Attack2 modules were not measured (`Attack2.Amyloid` ran at 6.5 GB on 2026-12-17).
@@ -1233,7 +1233,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-18 pull request PRNUM (C16-a, Opus 5.5): **`Attack.Neurogenesis` peak memory 9.5 GiB -> 6.6 GiB, every
+- 2026-12-18 pull request 274 (C16-a, Opus 5.5): **`Attack.Neurogenesis` peak memory 9.5 GiB -> 6.6 GiB, every
   theorem kept.** Each of its 51 theorems checked alone (no proofs: 3.3 GiB, 10 s): `A_kinds` 9.5, `A_leave_one_out`
   8.4, `B_leave_one_out` 7.1, `B_human` 6.0, `B_bracket` 5.6, the rest under 4.4. `decide_each` moved to
   `BioLean/Tactic/DecideEach.lean` and used on the first four (`B_bracket` split cost 15 s for no gain in the peak).

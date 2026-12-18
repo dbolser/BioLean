@@ -35,7 +35,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   gefitinib+cetuximab, KRAS-G12C-inhibitor+cetuximab) were rejected on the agent test. No core/script change (same
   render path as G3.21a-f). `lake.sh build` ok; `pytest -q` 535 passed, 4 skipped. `docs/g3-joins.md` G3.21a-g. No
   person has checked the marks; both supports are class-level review statements.
-## 2026-12-18 (C16-a: Attack.Neurogenesis at two thirds of the memory)
+## 2026-12-18 (C16-a, PR 274: Attack.Neurogenesis at two thirds of the memory)
 
 - **Peak memory 9.5 GiB -> 6.6 GiB; CPU time 417 s -> 397 s; every theorem and statement unchanged.** Measured on
   `scripts/dev/lake.sh build BioLean.Stress.Attack.Neurogenesis` under `/usr/bin/time -v`, real rebuilds:
