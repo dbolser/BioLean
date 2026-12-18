@@ -50,6 +50,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15ah-d Rett syndrome: dystonia and bradykinesia through a dopaminergic intermediate** (small, code; from
+  G3.15ah-a). Claimed by Opus 5.5, branch t3/g3-15ah-d-rett-dopaminergic, 2026-12-18. Rett sentences name a dopaminergic deficit as their cause (40448273, 34673817, 38250256), a node the
+  skeleton lacks, and HPO has no brain dopamine-deficit term for `symptom_placement.HAND_NODE` (CSF dopamine and
+  substantia nigra neuron loss do not fit). Let `HAND_NODE` take a non-HPO intermediate (or use a GO process such as
+  dopamine secretion), place it under Dysregulated Neuronal Gene Expression (Mecp2 loss lowers tyrosine hydroxylase),
+  then place and search both signs. `docs/g3-joins.md`, "G3.15ah-a".
+
 ## Ready
 
 - **G3.15ah-c Rett syndrome: autonomic signs (note, not a task yet)** (from G3.15ah-a). Abnormal T-wave, prolonged QTc,
@@ -57,12 +64,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   37971297) all need an autonomic dysfunction step the skeleton lacks. Not added, by instruction: decide whether one
   hand step (autonomic dysfunction, off Brainstem Respiratory Circuit Dysregulation or Altered Neuronal Calcium
   Signaling) is worth 4 of 46 symptoms. `docs/g3-joins.md`, "G3.15ah-a".
-- **G3.15ah-d Rett syndrome: dystonia and bradykinesia through a dopaminergic intermediate** (small, code; from
-  G3.15ah-a). Rett sentences name a dopaminergic deficit as their cause (40448273, 34673817, 38250256), a node the
-  skeleton lacks, and HPO has no brain dopamine-deficit term for `symptom_placement.HAND_NODE` (CSF dopamine and
-  substantia nigra neuron loss do not fit). Let `HAND_NODE` take a non-HPO intermediate (or use a GO process such as
-  dopamine secretion), place it under Dysregulated Neuronal Gene Expression (Mecp2 loss lowers tyrosine hydroxylase),
-  then place and search both signs. `docs/g3-joins.md`, "G3.15ah-a".
 - **G3.15p-gaucher-next-f Gaucher disease: fever off Bone Infarction, by the same sentence search** (small; from
   G3.15p-gaucher-next-e). Symptoms 35 of 147 (23.8 percent), still Gaucher's lowest. Bone pain joined on general infarct
   sentences found by PMC full-text sentence search (any disease; 4 of 5 kept papers are sickle cell or general), so
