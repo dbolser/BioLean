@@ -1,1206 +1,1242 @@
 {
- "_about": "G3.8c: one link per asthma checklist treatment, joining the drug to the step it acts on, and one per checklist gene that GO (gene_steps.tsv) or the DisMech skeleton places on a step. The step comes from ChEMBL's mechanism of action (data/diseases/joins/asthma_treatment_mechanisms.tsv), with G3.12's target-to-step join (chembl_target_steps.tsv) as a start; docs/g3-joins.md, 'G3.8c: asthma', says where the pick differs. Every link is on a step (D1, D14). Steps 1, 2 and 8 are DisMech phenotypes (the pathology), so lowering them is the drug's benefit; steps 3 and 5 are the normal processes DisMech grounds them on (smooth muscle contraction, tissue remodelling). Not linked: RUNX1 and TNFRSF11A (their GO placement is through connective tissue or bone remodelling with no sign or no airway role), and the 92 checklist genes GO places on no step.",
- "context": "asthma",
- "lean": {
-  "imports": [
-   "BioLean",
-   "BioLean.Lib.Diseases.Asthma.JoinEntities"
-  ],
-  "namespace": "BioLean.Diseases.Asthma"
- },
- "links": [
-  {
-   "id": "T-albuterol",
-   "checklist": "treatments",
-   "item_id": "CHEMBL714",
-   "item_label": "ALBUTEROL",
-   "dismech_step": "3",
-   "drug_class": "short-acting beta-2 agonist",
-   "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
-   "agent": "Albuterol (salbutamol)",
-   "effect": "lowers",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "The drug lowers bronchoconstriction: as a beta-2 adrenergic receptor agonist it relaxes airway smooth muscle (bronchodilation) and protects against bronchoconstriction (for example induced by methacholine, histamine, exercise or allergen). The quote itself must name the drug and say that it relaxes airway smooth muscle, dilates the bronchi, or reduces or prevents bronchoconstriction or bronchospasm. A raised FEV1 stated as bronchodilation counts; a quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
-   "lean": {
-    "name": "drug_albuterol_bronchoconstriction",
-    "text": "albuterol lowers bronchoconstriction",
-    "claim": ".effect albuterol .neg (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "T-pirbuterol",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1094966",
-   "item_label": "PIRBUTEROL",
-   "dismech_step": "3",
-   "drug_class": "short-acting beta-2 agonist",
-   "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
-   "agent": "Pirbuterol",
-   "effect": "lowers",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "The drug lowers bronchoconstriction: as a beta-2 adrenergic receptor agonist it relaxes airway smooth muscle (bronchodilation) and protects against bronchoconstriction (for example induced by methacholine, histamine, exercise or allergen). The quote itself must name the drug and say that it relaxes airway smooth muscle, dilates the bronchi, or reduces or prevents bronchoconstriction or bronchospasm. A raised FEV1 stated as bronchodilation counts; a quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
-   "lean": {
-    "name": "drug_pirbuterol_bronchoconstriction",
-    "text": "pirbuterol lowers bronchoconstriction",
-    "claim": ".effect pirbuterol .neg (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "T-formoterol",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1256786",
-   "item_label": "FORMOTEROL",
-   "dismech_step": "3",
-   "drug_class": "long-acting beta-2 agonist",
-   "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
-   "agent": "Formoterol",
-   "effect": "lowers",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "The drug lowers bronchoconstriction: as a beta-2 adrenergic receptor agonist it relaxes airway smooth muscle (bronchodilation) and protects against bronchoconstriction (for example induced by methacholine, histamine, exercise or allergen). The quote itself must name the drug and say that it relaxes airway smooth muscle, dilates the bronchi, or reduces or prevents bronchoconstriction or bronchospasm. A raised FEV1 stated as bronchodilation counts; a quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
-   "lean": {
-    "name": "drug_formoterol_bronchoconstriction",
-    "text": "formoterol lowers bronchoconstriction",
-    "claim": ".effect formoterol .neg (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "T-salmeterol",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1263",
-   "item_label": "SALMETEROL",
-   "dismech_step": "3",
-   "drug_class": "long-acting beta-2 agonist",
-   "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
-   "agent": "Salmeterol",
-   "effect": "lowers",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "The drug lowers bronchoconstriction: as a beta-2 adrenergic receptor agonist it relaxes airway smooth muscle (bronchodilation) and protects against bronchoconstriction (for example induced by methacholine, histamine, exercise or allergen). The quote itself must name the drug and say that it relaxes airway smooth muscle, dilates the bronchi, or reduces or prevents bronchoconstriction or bronchospasm. A raised FEV1 stated as bronchodilation counts; a quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
-   "lean": {
-    "name": "drug_salmeterol_bronchoconstriction",
-    "text": "salmeterol lowers bronchoconstriction",
-    "claim": ".effect salmeterol .neg (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "T-vilanterol",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1198857",
-   "item_label": "VILANTEROL",
-   "dismech_step": "3",
-   "drug_class": "long-acting beta-2 agonist",
-   "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
-   "agent": "Vilanterol",
-   "effect": "lowers",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "The drug lowers bronchoconstriction: as a beta-2 adrenergic receptor agonist it relaxes airway smooth muscle (bronchodilation) and protects against bronchoconstriction (for example induced by methacholine, histamine, exercise or allergen). The quote itself must name the drug and say that it relaxes airway smooth muscle, dilates the bronchi, or reduces or prevents bronchoconstriction or bronchospasm. A raised FEV1 stated as bronchodilation counts; a quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
-   "lean": {
-    "name": "drug_vilanterol_bronchoconstriction",
-    "text": "vilanterol lowers bronchoconstriction",
-    "claim": ".effect vilanterol .neg (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "T-epinephrine",
-   "checklist": "treatments",
-   "item_id": "CHEMBL679",
-   "item_label": "EPINEPHRINE",
-   "dismech_step": "3",
-   "drug_class": "adrenergic agonist",
-   "chembl_mechanism": "Adrenergic receptor agonist",
-   "agent": "Epinephrine (adrenaline)",
-   "effect": "lowers",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "The drug lowers bronchoconstriction: as an agonist of beta-2 adrenergic receptors it relaxes airway smooth muscle (bronchodilation). The quote itself must name the drug and say that it reduces, prevents or reverses bronchoconstriction or bronchospasm (or relaxes airway smooth muscle, or dilates the bronchi). A quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
-   "lean": {
-    "name": "drug_epinephrine_bronchoconstriction",
-    "text": "epinephrine lowers bronchoconstriction",
-    "claim": ".effect epinephrine .neg (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "T-tiotropium",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1900528",
-   "item_label": "TIOTROPIUM",
-   "dismech_step": "3",
-   "drug_class": "long-acting muscarinic antagonist",
-   "chembl_mechanism": "Muscarinic acetylcholine receptor M3 antagonist",
-   "agent": "Tiotropium",
-   "effect": "lowers",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "The drug lowers bronchoconstriction: as an antagonist of muscarinic M3 receptors on airway smooth muscle it blocks cholinergic bronchoconstriction. The quote itself must name the drug and say that it reduces, prevents or reverses bronchoconstriction or bronchospasm (or relaxes airway smooth muscle, or dilates the bronchi). A quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
-   "lean": {
-    "name": "drug_tiotropium_bronchoconstriction",
-    "text": "tiotropium lowers bronchoconstriction",
-    "claim": ".effect tiotropium .neg (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "T-theophylline",
-   "checklist": "treatments",
-   "item_id": "CHEMBL190",
-   "item_label": "THEOPHYLLINE ANHYDROUS",
-   "dismech_step": "3",
-   "drug_class": "methylxanthine",
-   "chembl_mechanism": "Adenosine receptor antagonist; phosphodiesterase 3 and 4 inhibitor",
-   "agent": "Theophylline",
-   "effect": "lowers",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "The drug lowers bronchoconstriction: as a phosphodiesterase inhibitor and adenosine receptor antagonist it relaxes airway smooth muscle (bronchodilation); a quote naming theophylline or aminophylline counts. The quote itself must name the drug and say that it reduces, prevents or reverses bronchoconstriction or bronchospasm (or relaxes airway smooth muscle, or dilates the bronchi). A quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
-   "lean": {
-    "name": "drug_theophylline_bronchoconstriction",
-    "text": "theophylline anhydrous lowers bronchoconstriction",
-    "claim": ".effect theophylline .neg (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "T-montelukast",
-   "checklist": "treatments",
-   "item_id": "CHEMBL787",
-   "item_label": "MONTELUKAST",
-   "dismech_step": "3",
-   "drug_class": "leukotriene receptor antagonist",
-   "chembl_mechanism": "Cysteinyl leukotriene receptor 1 antagonist",
-   "agent": "Montelukast",
-   "effect": "lowers",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "The drug lowers bronchoconstriction: as a CysLT1 receptor antagonist it blocks leukotriene-induced airway smooth muscle contraction (for example exercise-, allergen- or leukotriene-induced bronchoconstriction). The quote itself must name the drug and say that it reduces, prevents or reverses bronchoconstriction or bronchospasm (or relaxes airway smooth muscle, or dilates the bronchi). A quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
-   "lean": {
-    "name": "drug_montelukast_bronchoconstriction",
-    "text": "montelukast lowers bronchoconstriction",
-    "claim": ".effect montelukast .neg (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "T-zileuton",
-   "checklist": "treatments",
-   "item_id": "CHEMBL93",
-   "item_label": "ZILEUTON",
-   "dismech_step": "3",
-   "drug_class": "5-lipoxygenase inhibitor",
-   "chembl_mechanism": "Arachidonate 5-lipoxygenase inhibitor",
-   "agent": "Zileuton",
-   "effect": "lowers",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "The drug lowers bronchoconstriction: as a 5-lipoxygenase inhibitor it blocks leukotriene synthesis and so leukotriene-driven bronchoconstriction (for example exercise-, cold air-, allergen- or aspirin-induced). The quote itself must name the drug and say that it reduces, prevents or reverses bronchoconstriction or bronchospasm (or relaxes airway smooth muscle, or dilates the bronchi). A quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
-   "lean": {
-    "name": "drug_zileuton_bronchoconstriction",
-    "text": "zileuton lowers bronchoconstriction",
-    "claim": ".effect zileuton .neg (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "T-cromolyn",
-   "checklist": "treatments",
-   "item_id": "CHEMBL428880",
-   "item_label": "CROMOLYN",
-   "dismech_step": "3",
-   "drug_class": "mast cell stabiliser",
-   "chembl_mechanism": "Unknown (mast cell stabiliser)",
-   "agent": "Cromolyn (sodium cromoglycate)",
-   "effect": "lowers",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "The drug lowers bronchoconstriction: as a mast cell stabiliser (cromolyn or sodium cromoglycate) it inhibits mediator release and so the bronchoconstriction induced by allergen, exercise or cold air. The quote itself must name the drug and say that it reduces, prevents or reverses bronchoconstriction or bronchospasm (or relaxes airway smooth muscle, or dilates the bronchi). A quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
-   "lean": {
-    "name": "drug_cromolyn_bronchoconstriction",
-    "text": "cromolyn lowers bronchoconstriction",
-    "claim": ".effect cromolyn .neg (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "T-methacholine",
-   "checklist": "treatments",
-   "item_id": "CHEMBL978",
-   "item_label": "METHACHOLINE",
-   "dismech_step": "3",
-   "drug_class": "muscarinic agonist (bronchoprovocation agent)",
-   "chembl_mechanism": "Muscarinic acetylcholine receptor M3 agonist",
-   "agent": "Methacholine",
-   "effect": "raises",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "The drug raises bronchoconstriction: as an agonist of muscarinic M3 receptors on airway smooth muscle it contracts the airways, which is why it is used for bronchial challenge tests. The quote itself must name methacholine and say that it causes or induces bronchoconstriction, airway narrowing or airway smooth muscle contraction (a fall in FEV1 on methacholine challenge stated as bronchoconstriction counts). A quote that only uses methacholine to measure responsiveness without saying it constricts the airways is not the link.",
-   "lean": {
-    "name": "drug_methacholine_bronchoconstriction",
-    "text": "methacholine raises bronchoconstriction",
-    "claim": ".effect methacholine .pos (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "T-omalizumab",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1201589",
-   "item_label": "OMALIZUMAB",
-   "dismech_step": "2",
-   "drug_class": "anti-IgE monoclonal antibody",
-   "chembl_mechanism": "Ig epsilon chain C region inhibitor",
-   "agent": "Omalizumab",
-   "effect": "lowers",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "The drug lowers the type 2 (Th2) immune response in asthma: as an anti-IgE antibody it binds free IgE, lowers free serum IgE and the high-affinity IgE receptor FcεRI on mast cells, basophils and dendritic cells, and reduces eosinophilic type 2 inflammation. The quote itself must name the drug and say that it lowers a type 2 immune measure (blood, sputum or airway eosinophils, IgE or its receptor FcεRI, Th2 cytokines such as IL-4, IL-5 or IL-13, exhaled nitric oxide as a type 2 marker, or type 2 airway inflammation). A quote that only reports exacerbation rates, lung function, symptom scores or side effects is not the link.",
-   "lean": {
-    "name": "drug_omalizumab_type2Response",
-    "text": "omalizumab lowers the type 2 immune response",
-    "claim": ".effect omalizumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   }
-  },
-  {
-   "id": "T-mepolizumab",
-   "checklist": "treatments",
-   "item_id": "CHEMBL2108429",
-   "item_label": "MEPOLIZUMAB",
-   "dismech_step": "2",
-   "drug_class": "anti-IL-5 monoclonal antibody",
-   "chembl_mechanism": "Interleukin-5 inhibitor",
-   "agent": "Mepolizumab",
-   "effect": "lowers",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "The drug lowers the type 2 (Th2) immune response in asthma: as an anti-IL-5 antibody it blocks interleukin-5 and so lowers blood and airway eosinophils. The quote itself must name the drug and say that it lowers a type 2 immune measure (blood, sputum or airway eosinophils, IgE or its receptor FcεRI, Th2 cytokines such as IL-4, IL-5 or IL-13, exhaled nitric oxide as a type 2 marker, or type 2 airway inflammation). A quote that only reports exacerbation rates, lung function, symptom scores or side effects is not the link.",
-   "lean": {
-    "name": "drug_mepolizumab_type2Response",
-    "text": "mepolizumab lowers the type 2 immune response",
-    "claim": ".effect mepolizumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   }
-  },
-  {
-   "id": "T-reslizumab",
-   "checklist": "treatments",
-   "item_id": "CHEMBL2107884",
-   "item_label": "RESLIZUMAB",
-   "dismech_step": "2",
-   "drug_class": "anti-IL-5 monoclonal antibody",
-   "chembl_mechanism": "Interleukin-5 inhibitor",
-   "agent": "Reslizumab",
-   "effect": "lowers",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "The drug lowers the type 2 (Th2) immune response in asthma: as an anti-IL-5 antibody it blocks interleukin-5 and so lowers blood and airway eosinophils. The quote itself must name the drug and say that it lowers a type 2 immune measure (blood, sputum or airway eosinophils, IgE or its receptor FcεRI, Th2 cytokines such as IL-4, IL-5 or IL-13, exhaled nitric oxide as a type 2 marker, or type 2 airway inflammation). A quote that only reports exacerbation rates, lung function, symptom scores or side effects is not the link.",
-   "lean": {
-    "name": "drug_reslizumab_type2Response",
-    "text": "reslizumab lowers the type 2 immune response",
-    "claim": ".effect reslizumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   }
-  },
-  {
-   "id": "T-benralizumab",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1742991",
-   "item_label": "BENRALIZUMAB",
-   "dismech_step": "2",
-   "drug_class": "anti-IL-5 receptor alpha monoclonal antibody",
-   "chembl_mechanism": "Interleukin-5 receptor subunit alpha inhibitor",
-   "agent": "Benralizumab",
-   "effect": "lowers",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "The drug lowers the type 2 (Th2) immune response in asthma: as an antibody against the IL-5 receptor alpha chain it blocks IL-5 signalling and depletes eosinophils and basophils (by antibody-dependent cell cytotoxicity). The quote itself must name the drug and say that it lowers a type 2 immune measure (blood, sputum or airway eosinophils, IgE or its receptor FcεRI, Th2 cytokines such as IL-4, IL-5 or IL-13, exhaled nitric oxide as a type 2 marker, or type 2 airway inflammation). A quote that only reports exacerbation rates, lung function, symptom scores or side effects is not the link.",
-   "lean": {
-    "name": "drug_benralizumab_type2Response",
-    "text": "benralizumab lowers the type 2 immune response",
-    "claim": ".effect benralizumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   }
-  },
-  {
-   "id": "T-dupilumab",
-   "checklist": "treatments",
-   "item_id": "CHEMBL2108675",
-   "item_label": "DUPILUMAB",
-   "dismech_step": "2",
-   "drug_class": "anti-IL-4 receptor alpha monoclonal antibody",
-   "chembl_mechanism": "Interleukin-4 receptor subunit alpha antagonist",
-   "agent": "Dupilumab",
-   "effect": "lowers",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "The drug lowers the type 2 (Th2) immune response in asthma: as an antibody against the IL-4 receptor alpha chain it blocks IL-4 and IL-13 signalling and so lowers exhaled nitric oxide, IgE, eotaxin and other type 2 markers. The quote itself must name the drug and say that it lowers a type 2 immune measure (blood, sputum or airway eosinophils, IgE or its receptor FcεRI, Th2 cytokines such as IL-4, IL-5 or IL-13, exhaled nitric oxide as a type 2 marker, or type 2 airway inflammation). A quote that only reports exacerbation rates, lung function, symptom scores or side effects is not the link.",
-   "lean": {
-    "name": "drug_dupilumab_type2Response",
-    "text": "dupilumab lowers the type 2 immune response",
-    "claim": ".effect dupilumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   }
-  },
-  {
-   "id": "T-tezepelumab",
-   "checklist": "treatments",
-   "item_id": "CHEMBL3707229",
-   "item_label": "TEZEPELUMAB",
-   "dismech_step": "2",
-   "drug_class": "anti-TSLP monoclonal antibody",
-   "chembl_mechanism": "Thymic stromal lymphopoietin inhibitor",
-   "agent": "Tezepelumab",
-   "effect": "lowers",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "The drug lowers the type 2 (Th2) immune response in asthma: as an antibody against thymic stromal lymphopoietin (TSLP), an epithelial cytokine upstream of type 2 inflammation, it lowers blood and airway eosinophils, exhaled nitric oxide, IgE and type 2 cytokines. The quote itself must name the drug and say that it lowers a type 2 immune measure (blood, sputum or airway eosinophils, IgE or its receptor FcεRI, Th2 cytokines such as IL-4, IL-5 or IL-13, exhaled nitric oxide as a type 2 marker, or type 2 airway inflammation). A quote that only reports exacerbation rates, lung function, symptom scores or side effects is not the link.",
-   "lean": {
-    "name": "drug_tezepelumab_type2Response",
-    "text": "tezepelumab lowers the type 2 immune response",
-    "claim": ".effect tezepelumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   }
-  },
-  {
-   "id": "T-beclomethasoneDipropionate",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1200500",
-   "item_label": "BECLOMETHASONE DIPROPIONATE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Beclomethasone dipropionate",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_beclomethasoneDipropionate_airwayInflammation",
-    "text": "beclomethasone dipropionate lowers airway inflammation",
-    "claim": ".effect beclomethasoneDipropionate .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-budesonide",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1370",
-   "item_label": "BUDESONIDE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Budesonide",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_budesonide_airwayInflammation",
-    "text": "budesonide lowers airway inflammation",
-    "claim": ".effect budesonide .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-ciclesonide",
-   "checklist": "treatments",
-   "item_id": "CHEMBL2040682",
-   "item_label": "CICLESONIDE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Ciclesonide",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_ciclesonide_airwayInflammation",
-    "text": "ciclesonide lowers airway inflammation",
-    "claim": ".effect ciclesonide .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-dexamethasone",
-   "checklist": "treatments",
-   "item_id": "CHEMBL384467",
-   "item_label": "DEXAMETHASONE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Dexamethasone",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_dexamethasone_airwayInflammation",
-    "text": "dexamethasone lowers airway inflammation",
-    "claim": ".effect dexamethasone .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-dexamethasonePhosphate",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1201302",
-   "item_label": "DEXAMETHASONE PHOSPHORIC ACID",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Dexamethasone sodium phosphate (dexamethasone)",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_dexamethasonePhosphate_airwayInflammation",
-    "text": "dexamethasone phosphoric acid lowers airway inflammation",
-    "claim": ".effect dexamethasonePhosphate .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-flunisolide",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1512",
-   "item_label": "FLUNISOLIDE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Flunisolide",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_flunisolide_airwayInflammation",
-    "text": "flunisolide lowers airway inflammation",
-    "claim": ".effect flunisolide .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-fluticasoneFuroate",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1676",
-   "item_label": "FLUTICASONE FUROATE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Fluticasone furoate",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_fluticasoneFuroate_airwayInflammation",
-    "text": "fluticasone furoate lowers airway inflammation",
-    "claim": ".effect fluticasoneFuroate .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-fluticasonePropionate",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1473",
-   "item_label": "FLUTICASONE PROPIONATE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Fluticasone propionate",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_fluticasonePropionate_airwayInflammation",
-    "text": "fluticasone propionate lowers airway inflammation",
-    "claim": ".effect fluticasonePropionate .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-hydrocortisone",
-   "checklist": "treatments",
-   "item_id": "CHEMBL389621",
-   "item_label": "HYDROCORTISONE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Hydrocortisone",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_hydrocortisone_airwayInflammation",
-    "text": "hydrocortisone lowers airway inflammation",
-    "claim": ".effect hydrocortisone .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-hydrocortisoneHemisuccinate",
-   "checklist": "treatments",
-   "item_id": "CHEMBL977",
-   "item_label": "HYDROCORTISONE HEMISUCCINATE ANHYDROUS",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Hydrocortisone sodium succinate (hydrocortisone)",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_hydrocortisoneHemisuccinate_airwayInflammation",
-    "text": "hydrocortisone hemisuccinate anhydrous lowers airway inflammation",
-    "claim": ".effect hydrocortisoneHemisuccinate .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-methylprednisolone",
-   "checklist": "treatments",
-   "item_id": "CHEMBL650",
-   "item_label": "METHYLPREDNISOLONE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Methylprednisolone",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_methylprednisolone_airwayInflammation",
-    "text": "methylprednisolone lowers airway inflammation",
-    "claim": ".effect methylprednisolone .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-methylprednisoloneHemisuccinate",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1201265",
-   "item_label": "METHYLPREDNISOLONE HEMISUCCINATE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Methylprednisolone sodium succinate (methylprednisolone)",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_methylprednisoloneHemisuccinate_airwayInflammation",
-    "text": "methylprednisolone hemisuccinate lowers airway inflammation",
-    "claim": ".effect methylprednisoloneHemisuccinate .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-mometasoneFuroate",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1161",
-   "item_label": "MOMETASONE FUROATE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Mometasone furoate",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_mometasoneFuroate_airwayInflammation",
-    "text": "mometasone furoate lowers airway inflammation",
-    "claim": ".effect mometasoneFuroate .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-prednisolone",
-   "checklist": "treatments",
-   "item_id": "CHEMBL131",
-   "item_label": "PREDNISOLONE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Prednisolone",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_prednisolone_airwayInflammation",
-    "text": "prednisolone lowers airway inflammation",
-    "claim": ".effect prednisolone .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-prednisolonePhosphate",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1201231",
-   "item_label": "PREDNISOLONE PHOSPHORIC ACID",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Prednisolone sodium phosphate (prednisolone)",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_prednisolonePhosphate_airwayInflammation",
-    "text": "prednisolone phosphoric acid lowers airway inflammation",
-    "claim": ".effect prednisolonePhosphate .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-prednisone",
-   "checklist": "treatments",
-   "item_id": "CHEMBL635",
-   "item_label": "PREDNISONE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Prednisone",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_prednisone_airwayInflammation",
-    "text": "prednisone lowers airway inflammation",
-    "claim": ".effect prednisone .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "T-triamcinoloneAcetonide",
-   "checklist": "treatments",
-   "item_id": "CHEMBL1504",
-   "item_label": "TRIAMCINOLONE ACETONIDE",
-   "dismech_step": "1",
-   "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
-   "chembl_mechanism": "Glucocorticoid receptor agonist",
-   "agent": "Triamcinolone acetonide",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
-   "lean": {
-    "name": "drug_triamcinoloneAcetonide_airwayInflammation",
-    "text": "triamcinolone acetonide lowers airway inflammation",
-    "claim": ".effect triamcinoloneAcetonide .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "G-IL4",
-   "checklist": "genes",
-   "item_id": "HGNC:6014",
-   "item_label": "IL4",
-   "dismech_step": "2",
-   "agent": "IL4 (interleukin-4)",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "Interleukin-4 drives T-helper 2 differentiation, IgE class switching and the type 2 immune response. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_IL4_type2Response",
-    "text": "IL4 raises the type 2 immune response",
-    "claim": ".effect g_il4 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "10219247",
-    "12574355",
-    "30634164"
-   ]
-  },
-  {
-   "id": "G-IL13",
-   "checklist": "genes",
-   "item_id": "HGNC:5973",
-   "item_label": "IL13",
-   "dismech_step": "2",
-   "agent": "IL13 (interleukin-13)",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "Interleukin-13 is a type 2 cytokine that drives IgE, eosinophil recruitment, mucus and airway hyperresponsiveness in the type 2 response. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_IL13_type2Response",
-    "text": "IL13 raises the type 2 immune response",
-    "claim": ".effect g_il13 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "30634164"
-   ]
-  },
-  {
-   "id": "G-IL4R",
-   "checklist": "genes",
-   "item_id": "HGNC:6015",
-   "item_label": "IL4R",
-   "dismech_step": "2",
-   "agent": "IL4R (IL-4 receptor alpha)",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "The IL-4 receptor alpha chain carries IL-4 and IL-13 signalling (through STAT6) that drives the type 2 immune response. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_IL4R_type2Response",
-    "text": "IL4R raises the type 2 immune response",
-    "claim": ".effect g_il4r .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "10219247"
-   ]
-  },
-  {
-   "id": "G-STAT6",
-   "checklist": "genes",
-   "item_id": "HGNC:11368",
-   "item_label": "STAT6",
-   "dismech_step": "2",
-   "agent": "STAT6",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "STAT6 is the transcription factor of IL-4 and IL-13 signalling; it is needed for Th2 differentiation and allergic type 2 airway responses. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_STAT6_type2Response",
-    "text": "STAT6 raises the type 2 immune response",
-    "claim": ".effect g_stat6 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "7760829",
-    "12574355",
-    "17210636",
-    "36758835"
-   ]
-  },
-  {
-   "id": "G-IL5",
-   "checklist": "genes",
-   "item_id": "HGNC:6016",
-   "item_label": "IL5",
-   "dismech_step": "2",
-   "agent": "IL5 (interleukin-5)",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "Interleukin-5 drives eosinophil production, activation and survival in the type 2 response. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_IL5_type2Response",
-    "text": "IL5 raises the type 2 immune response",
-    "claim": ".effect g_il5 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "7888666",
-    "33099778"
-   ]
-  },
-  {
-   "id": "G-GATA3",
-   "checklist": "genes",
-   "item_id": "HGNC:4172",
-   "item_label": "GATA3",
-   "dismech_step": "2",
-   "agent": "GATA3",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "GATA3 is the master transcription factor of T-helper 2 cells (and group 2 innate lymphoid cells) and drives type 2 cytokine production. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_GATA3_type2Response",
-    "text": "GATA3 raises the type 2 immune response",
-    "claim": ".effect g_gata3 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "20484083",
-    "19674970"
-   ]
-  },
-  {
-   "id": "G-IRF4",
-   "checklist": "genes",
-   "item_id": "HGNC:6119",
-   "item_label": "IRF4",
-   "dismech_step": "2",
-   "agent": "IRF4",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "IRF4 is a transcription factor needed for T-helper 2 differentiation and IL-4 production. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_IRF4_type2Response",
-    "text": "IRF4 raises the type 2 immune response",
-    "claim": ".effect g_irf4 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "12374808"
-   ]
-  },
-  {
-   "id": "G-TNFSF4",
-   "checklist": "genes",
-   "item_id": "HGNC:11934",
-   "item_label": "TNFSF4",
-   "dismech_step": "2",
-   "agent": "TNFSF4 (OX40 ligand)",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "OX40 ligand, induced on dendritic cells by TSLP, drives T-helper 2 differentiation and allergic type 2 inflammation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_TNFSF4_type2Response",
-    "text": "TNFSF4 raises the type 2 immune response",
-    "claim": ".effect g_tnfsf4 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "18501882"
-   ]
-  },
-  {
-   "id": "G-IL33",
-   "checklist": "genes",
-   "item_id": "HGNC:16028",
-   "item_label": "IL33",
-   "dismech_step": "2",
-   "agent": "IL33 (interleukin-33)",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "Interleukin-33, an epithelial alarmin, activates group 2 innate lymphoid cells, Th2 cells and mast cells through ST2 and drives type 2 cytokines. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_IL33_type2Response",
-    "text": "IL33 raises the type 2 immune response",
-    "claim": ".effect g_il33 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "27830702"
-   ]
-  },
-  {
-   "id": "G-CD28",
-   "checklist": "genes",
-   "item_id": "HGNC:1653",
-   "item_label": "CD28",
-   "dismech_step": "2",
-   "agent": "CD28",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "CD28 costimulation of T cells is needed for T-helper 2 differentiation and Th2 cytokine production. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_CD28_type2Response",
-    "text": "CD28 raises the type 2 immune response",
-    "claim": ".effect g_cd28 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "8617933"
-   ]
-  },
-  {
-   "id": "G-FCER1G",
-   "checklist": "genes",
-   "item_id": "HGNC:3611",
-   "item_label": "FCER1G",
-   "dismech_step": "2",
-   "agent": "FCER1G (Fc receptor gamma chain)",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "The Fc receptor gamma chain carries signalling of the high-affinity IgE receptor FcεRI on mast cells and basophils and of other Fc receptors in type 2 responses. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_FCER1G_type2Response",
-    "text": "FCER1G raises the type 2 immune response",
-    "claim": ".effect g_fcer1g .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   }
-  },
-  {
-   "id": "G-PRKCQ",
-   "checklist": "genes",
-   "item_id": "HGNC:9410",
-   "item_label": "PRKCQ",
-   "dismech_step": "2",
-   "agent": "PRKCQ (protein kinase C theta)",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "Protein kinase C theta in T cells is needed for T-helper 2 responses and allergic airway inflammation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_PRKCQ_type2Response",
-    "text": "PRKCQ raises the type 2 immune response",
-    "claim": ".effect g_prkcq .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   }
-  },
-  {
-   "id": "G-RORA",
-   "checklist": "genes",
-   "item_id": "HGNC:10258",
-   "item_label": "RORA",
-   "dismech_step": "2",
-   "agent": "RORA (RORalpha)",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "RORalpha is needed for the development of group 2 innate lymphoid cells, which make IL-5 and IL-13 in the type 2 response. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_RORA_type2Response",
-    "text": "RORA raises the type 2 immune response",
-    "claim": ".effect g_rora .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "11252722"
-   ]
-  },
-  {
-   "id": "G-NOD2",
-   "checklist": "genes",
-   "item_id": "HGNC:5331",
-   "item_label": "NOD2",
-   "dismech_step": "2",
-   "agent": "NOD2",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "NOD2 signalling promotes T-helper 2 immunity (Th2 cytokines, IgE) to antigens given with its ligand. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_NOD2_type2Response",
-    "text": "NOD2 raises the type 2 immune response",
-    "claim": ".effect g_nod2 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "21172192"
-   ]
-  },
-  {
-   "id": "G-IL6",
-   "checklist": "genes",
-   "item_id": "HGNC:6018",
-   "item_label": "IL6",
-   "dismech_step": "2",
-   "agent": "IL6 (interleukin-6)",
-   "effect": "raises",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "Interleukin-6 promotes T-helper 2 differentiation and IL-4 production by CD4 T cells. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_IL6_type2Response",
-    "text": "IL6 raises the type 2 immune response",
-    "claim": ".effect g_il6 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "3023045"
-   ]
-  },
-  {
-   "id": "G-TBX21",
-   "checklist": "genes",
-   "item_id": "HGNC:11599",
-   "item_label": "TBX21",
-   "dismech_step": "2",
-   "agent": "TBX21 (T-bet)",
-   "effect": "lowers",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "T-bet, the T-helper 1 master transcription factor, restrains T-helper 2 differentiation and type 2 cytokines; T-bet loss gives spontaneous allergic airway changes in mice. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_TBX21_type2Response",
-    "text": "TBX21 lowers the type 2 immune response",
-    "claim": ".effect g_tbx21 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   }
-  },
-  {
-   "id": "G-PTPRC",
-   "checklist": "genes",
-   "item_id": "HGNC:9666",
-   "item_label": "PTPRC",
-   "dismech_step": "2",
-   "agent": "PTPRC (CD45)",
-   "effect": "lowers",
-   "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "meaning": "The CD45 phosphatase dephosphorylates JAK kinases and so dampens IL-4 receptor signalling (GO: negative regulation of interleukin-4-mediated signaling). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_PTPRC_type2Response",
-    "text": "PTPRC lowers the type 2 immune response",
-    "claim": ".effect g_ptprc .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
-   },
-   "seed_pmids": [
-    "12574355"
-   ]
-  },
-  {
-   "id": "G-ADORA1",
-   "checklist": "genes",
-   "item_id": "HGNC:262",
-   "item_label": "ADORA1",
-   "dismech_step": "3",
-   "agent": "ADORA1 (adenosine A1 receptor)",
-   "effect": "raises",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "The adenosine A1 receptor mediates adenosine-induced bronchoconstriction (airway smooth muscle contraction) in asthmatic airways. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_ADORA1_bronchoconstriction",
-    "text": "ADORA1 raises bronchoconstriction",
-    "claim": ".effect g_adora1 .pos (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "G-TPCN2",
-   "checklist": "genes",
-   "item_id": "HGNC:20820",
-   "item_label": "TPCN2",
-   "dismech_step": "3",
-   "agent": "TPCN2 (two-pore channel 2)",
-   "effect": "raises",
-   "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "meaning": "Two-pore channel 2 releases calcium from acidic stores (NAADP signalling) and so contributes to smooth muscle contraction. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_TPCN2_bronchoconstriction",
-    "text": "TPCN2 raises bronchoconstriction",
-    "claim": ".effect g_tpcn2 .pos (.process s_bronchoconstriction)"
-   }
-  },
-  {
-   "id": "G-IL2RA",
-   "checklist": "genes",
-   "item_id": "HGNC:6008",
-   "item_label": "IL2RA",
-   "dismech_step": "1",
-   "agent": "IL2RA (CD25)",
-   "effect": "raises",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The IL-2 receptor alpha chain (CD25) on activated T cells carries IL-2 signals that sustain T-cell driven allergic airway inflammation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_IL2RA_airwayInflammation",
-    "text": "IL2RA raises airway inflammation",
-    "claim": ".effect g_il2ra .pos (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "G-IL18R1",
-   "checklist": "genes",
-   "item_id": "HGNC:5988",
-   "item_label": "IL18R1",
-   "dismech_step": "1",
-   "agent": "IL18R1 (IL-18 receptor 1)",
-   "effect": "raises",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The IL-18 receptor carries IL-18 signalling, which promotes airway inflammation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_IL18R1_airwayInflammation",
-    "text": "IL18R1 raises airway inflammation",
-    "claim": ".effect g_il18r1 .pos (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "G-APOE",
-   "checklist": "genes",
-   "item_id": "HGNC:613",
-   "item_label": "APOE",
-   "dismech_step": "1",
-   "agent": "APOE (apolipoprotein E)",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "Apolipoprotein E restrains allergen-induced airway inflammation, airway hyperreactivity and mucous cell changes (apoE-deficient mice respond more to house dust mite). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_APOE_airwayInflammation",
-    "text": "APOE lowers airway inflammation",
-    "claim": ".effect g_apoe .neg (.phenotype s_airwayInflammation)"
-   },
-   "seed_pmids": [
-    "8995232",
-    "15950758",
-    "25015123"
-   ]
-  },
-  {
-   "id": "G-SHARPIN",
-   "checklist": "genes",
-   "item_id": "HGNC:25321",
-   "item_label": "SHARPIN",
-   "dismech_step": "1",
-   "agent": "SHARPIN",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "SHARPIN, part of the linear ubiquitin chain assembly complex, restrains inflammation; SHARPIN-deficient (cpdm) mice develop type 2 inflammation including in the lung. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_SHARPIN_airwayInflammation",
-    "text": "SHARPIN lowers airway inflammation",
-    "claim": ".effect g_sharpin .neg (.phenotype s_airwayInflammation)"
-   }
-  },
-  {
-   "id": "G-SLC39A8",
-   "checklist": "genes",
-   "item_id": "HGNC:20862",
-   "item_label": "SLC39A8",
-   "dismech_step": "1",
-   "agent": "SLC39A8 (ZIP8 zinc transporter)",
-   "effect": "lowers",
-   "target": "Airway inflammation (the step Airway Inflammation)",
-   "meaning": "The zinc transporter ZIP8 brings zinc into lung epithelial and immune cells, where zinc inhibits NF-kappaB and so restrains lung inflammation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_SLC39A8_airwayInflammation",
-    "text": "SLC39A8 lowers airway inflammation",
-    "claim": ".effect g_slc39a8 .neg (.phenotype s_airwayInflammation)"
-   },
-   "seed_pmids": [
-    "23403290"
-   ]
-  },
-  {
-   "id": "G-SMAD3",
-   "checklist": "genes",
-   "item_id": "HGNC:6769",
-   "item_label": "SMAD3",
-   "dismech_step": "5",
-   "agent": "SMAD3",
-   "effect": "raises",
-   "target": "Airway remodelling (the step Airway Remodeling)",
-   "meaning": "SMAD3 carries TGF-beta signalling that drives airway remodelling (subepithelial fibrosis, smooth muscle thickening, mucous metaplasia). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_SMAD3_airwayRemodeling",
-    "text": "SMAD3 raises airway remodelling",
-    "claim": ".effect g_smad3 .pos (.process s_airwayRemodeling)"
-   }
-  },
-  {
-   "id": "G-PPARG",
-   "checklist": "genes",
-   "item_id": "HGNC:9236",
-   "item_label": "PPARG",
-   "dismech_step": "5",
-   "agent": "PPARG (PPAR-gamma)",
-   "effect": "lowers",
-   "target": "Airway remodelling (the step Airway Remodeling)",
-   "meaning": "PPAR-gamma restrains fibrosis and airway remodelling (subepithelial collagen, smooth muscle and goblet cell changes). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_PPARG_airwayRemodeling",
-    "text": "PPARG lowers airway remodelling",
-    "claim": ".effect g_pparg .neg (.process s_airwayRemodeling)"
-   }
-  },
-  {
-   "id": "G-IL2",
-   "checklist": "genes",
-   "item_id": "HGNC:6001",
-   "item_label": "IL2",
-   "dismech_step": "5",
-   "agent": "IL2 (interleukin-2)",
-   "effect": "raises",
-   "target": "Airway remodelling (the step Airway Remodeling)",
-   "meaning": "Interleukin-2 is annotated in GO as a positive regulator of tissue remodelling (IC); the link is IL-2 acting on airway remodelling. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_IL2_airwayRemodeling",
-    "text": "IL2 raises airway remodelling",
-    "claim": ".effect g_il2 .pos (.process s_airwayRemodeling)"
-   }
-  },
-  {
-   "id": "G-HDAC7",
-   "checklist": "genes",
-   "item_id": "HGNC:14067",
-   "item_label": "HDAC7",
-   "dismech_step": "6",
-   "agent": "HDAC7 (histone deacetylase 7)",
-   "effect": "raises",
-   "target": "Protective protein deacetylation (the step SIRT1-Mediated NAD+ Signaling and Protective Deacetylation)",
-   "meaning": "HDAC7 is a class IIa histone deacetylase that takes part in protein deacetylation (GO, IMP). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
-   "lean": {
-    "name": "gene_HDAC7_deacetylation",
-    "text": "HDAC7 raises protective protein deacetylation",
-    "claim": ".effect g_hdac7 .pos (.phenotype s_sirt1MediatedNADSignalingAndProtectiveDeacetylation)"
-   },
-   "seed_pmids": [
-    "30538141"
-   ]
-  },
-  {
-   "id": "G-CDHR3",
-   "checklist": "genes",
-   "item_id": "HGNC:26308",
-   "item_label": "CDHR3",
-   "dismech_step": "8",
-   "agent": "CDHR3 (cadherin-related family member 3)",
-   "effect": "raises",
-   "target": "Rhinovirus wheezing illness (the step Early-Life Rhinovirus Wheezing Illness and Asthma Inception)",
-   "meaning": "CDHR3 on airway epithelial cells is the receptor for rhinovirus C; the asthma risk variant raises its surface expression and rhinovirus C binding and replication, and so rhinovirus C wheezing illness. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link. For this step a quote that the gene raises (or is needed for) or lowers airway epithelial infection by, replication of or illness from rhinovirus or another respiratory virus counts as the gene changing the step.",
-   "lean": {
-    "name": "gene_CDHR3_rhinovirusWheeze",
-    "text": "CDHR3 raises rhinovirus wheezing illness",
-    "claim": ".effect g_cdhr3 .pos (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)"
-   }
-  },
-  {
-   "id": "G-IRF1",
-   "checklist": "genes",
-   "item_id": "HGNC:6116",
-   "item_label": "IRF1",
-   "dismech_step": "8",
-   "agent": "IRF1",
-   "effect": "lowers",
-   "target": "Rhinovirus wheezing illness (the step Early-Life Rhinovirus Wheezing Illness and Asthma Inception)",
-   "meaning": "IRF1 drives the interferon antiviral response of airway epithelial cells, which limits rhinovirus and other respiratory virus infection. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link. For this step a quote that the gene raises (or is needed for) or lowers airway epithelial infection by, replication of or illness from rhinovirus or another respiratory virus counts as the gene changing the step.",
-   "lean": {
-    "name": "gene_IRF1_rhinovirusWheeze",
-    "text": "IRF1 lowers rhinovirus wheezing illness",
-    "claim": ".effect g_irf1 .neg (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)"
-   },
-   "seed_pmids": [
-    "21389130",
-    "21478870"
-   ]
-  },
-  {
-   "id": "G-TRAF3",
-   "checklist": "genes",
-   "item_id": "HGNC:12033",
-   "item_label": "TRAF3",
-   "dismech_step": "8",
-   "agent": "TRAF3",
-   "effect": "lowers",
-   "target": "Rhinovirus wheezing illness (the step Early-Life Rhinovirus Wheezing Illness and Asthma Inception)",
-   "meaning": "TRAF3 is needed for the type I interferon antiviral response to RNA viruses, which limits rhinovirus and other respiratory virus infection. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link. For this step a quote that the gene raises (or is needed for) or lowers airway epithelial infection by, replication of or illness from rhinovirus or another respiratory virus counts as the gene changing the step.",
-   "lean": {
-    "name": "gene_TRAF3_rhinovirusWheeze",
-    "text": "TRAF3 lowers rhinovirus wheezing illness",
-    "claim": ".effect g_traf3 .neg (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)"
-   },
-   "seed_pmids": [
-    "19898473"
-   ]
-  }
- ]
+  "_about": "G3.8c: one link per asthma checklist treatment, joining the drug to the step it acts on, and one per checklist gene that GO (gene_steps.tsv) or the DisMech skeleton places on a step. The step comes from ChEMBL's mechanism of action (data/diseases/joins/asthma_treatment_mechanisms.tsv), with G3.12's target-to-step join (chembl_target_steps.tsv) as a start; docs/g3-joins.md, 'G3.8c: asthma', says where the pick differs. Every link is on a step (D1, D14). Steps 1, 2 and 8 are DisMech phenotypes (the pathology), so lowering them is the drug's benefit; steps 3 and 5 are the normal processes DisMech grounds them on (smooth muscle contraction, tissue remodelling). Not linked: RUNX1 and TNFRSF11A (their GO placement is through connective tissue or bone remodelling with no sign or no airway role), and the 92 checklist genes GO places on no step.",
+  "context": "asthma",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.Asthma.JoinEntities"
+    ],
+    "namespace": "BioLean.Diseases.Asthma"
+  },
+  "links": [
+    {
+      "id": "T-albuterol",
+      "checklist": "treatments",
+      "item_id": "CHEMBL714",
+      "item_label": "ALBUTEROL",
+      "dismech_step": "3",
+      "drug_class": "short-acting beta-2 agonist",
+      "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
+      "agent": "Albuterol (salbutamol)",
+      "effect": "lowers",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "The drug lowers bronchoconstriction: as a beta-2 adrenergic receptor agonist it relaxes airway smooth muscle (bronchodilation) and protects against bronchoconstriction (for example induced by methacholine, histamine, exercise or allergen). The quote itself must name the drug and say that it relaxes airway smooth muscle, dilates the bronchi, or reduces or prevents bronchoconstriction or bronchospasm. A raised FEV1 stated as bronchodilation counts; a quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
+      "lean": {
+        "name": "drug_albuterol_bronchoconstriction",
+        "text": "albuterol lowers bronchoconstriction",
+        "claim": ".effect albuterol .neg (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "T-pirbuterol",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1094966",
+      "item_label": "PIRBUTEROL",
+      "dismech_step": "3",
+      "drug_class": "short-acting beta-2 agonist",
+      "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
+      "agent": "Pirbuterol",
+      "effect": "lowers",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "The drug lowers bronchoconstriction: as a beta-2 adrenergic receptor agonist it relaxes airway smooth muscle (bronchodilation) and protects against bronchoconstriction (for example induced by methacholine, histamine, exercise or allergen). The quote itself must name the drug and say that it relaxes airway smooth muscle, dilates the bronchi, or reduces or prevents bronchoconstriction or bronchospasm. A raised FEV1 stated as bronchodilation counts; a quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
+      "lean": {
+        "name": "drug_pirbuterol_bronchoconstriction",
+        "text": "pirbuterol lowers bronchoconstriction",
+        "claim": ".effect pirbuterol .neg (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "T-formoterol",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1256786",
+      "item_label": "FORMOTEROL",
+      "dismech_step": "3",
+      "drug_class": "long-acting beta-2 agonist",
+      "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
+      "agent": "Formoterol",
+      "effect": "lowers",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "The drug lowers bronchoconstriction: as a beta-2 adrenergic receptor agonist it relaxes airway smooth muscle (bronchodilation) and protects against bronchoconstriction (for example induced by methacholine, histamine, exercise or allergen). The quote itself must name the drug and say that it relaxes airway smooth muscle, dilates the bronchi, or reduces or prevents bronchoconstriction or bronchospasm. A raised FEV1 stated as bronchodilation counts; a quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
+      "lean": {
+        "name": "drug_formoterol_bronchoconstriction",
+        "text": "formoterol lowers bronchoconstriction",
+        "claim": ".effect formoterol .neg (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "T-salmeterol",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1263",
+      "item_label": "SALMETEROL",
+      "dismech_step": "3",
+      "drug_class": "long-acting beta-2 agonist",
+      "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
+      "agent": "Salmeterol",
+      "effect": "lowers",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "The drug lowers bronchoconstriction: as a beta-2 adrenergic receptor agonist it relaxes airway smooth muscle (bronchodilation) and protects against bronchoconstriction (for example induced by methacholine, histamine, exercise or allergen). The quote itself must name the drug and say that it relaxes airway smooth muscle, dilates the bronchi, or reduces or prevents bronchoconstriction or bronchospasm. A raised FEV1 stated as bronchodilation counts; a quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
+      "lean": {
+        "name": "drug_salmeterol_bronchoconstriction",
+        "text": "salmeterol lowers bronchoconstriction",
+        "claim": ".effect salmeterol .neg (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "T-vilanterol",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1198857",
+      "item_label": "VILANTEROL",
+      "dismech_step": "3",
+      "drug_class": "long-acting beta-2 agonist",
+      "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
+      "agent": "Vilanterol",
+      "effect": "lowers",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "The drug lowers bronchoconstriction: as a beta-2 adrenergic receptor agonist it relaxes airway smooth muscle (bronchodilation) and protects against bronchoconstriction (for example induced by methacholine, histamine, exercise or allergen). The quote itself must name the drug and say that it relaxes airway smooth muscle, dilates the bronchi, or reduces or prevents bronchoconstriction or bronchospasm. A raised FEV1 stated as bronchodilation counts; a quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
+      "lean": {
+        "name": "drug_vilanterol_bronchoconstriction",
+        "text": "vilanterol lowers bronchoconstriction",
+        "claim": ".effect vilanterol .neg (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "T-epinephrine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL679",
+      "item_label": "EPINEPHRINE",
+      "dismech_step": "3",
+      "drug_class": "adrenergic agonist",
+      "chembl_mechanism": "Adrenergic receptor agonist",
+      "agent": "Epinephrine (adrenaline)",
+      "effect": "lowers",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "The drug lowers bronchoconstriction: as an agonist of beta-2 adrenergic receptors it relaxes airway smooth muscle (bronchodilation). The quote itself must name the drug and say that it reduces, prevents or reverses bronchoconstriction or bronchospasm (or relaxes airway smooth muscle, or dilates the bronchi). A quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
+      "lean": {
+        "name": "drug_epinephrine_bronchoconstriction",
+        "text": "epinephrine lowers bronchoconstriction",
+        "claim": ".effect epinephrine .neg (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "T-tiotropium",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1900528",
+      "item_label": "TIOTROPIUM",
+      "dismech_step": "3",
+      "drug_class": "long-acting muscarinic antagonist",
+      "chembl_mechanism": "Muscarinic acetylcholine receptor M3 antagonist",
+      "agent": "Tiotropium",
+      "effect": "lowers",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "The drug lowers bronchoconstriction: as an antagonist of muscarinic M3 receptors on airway smooth muscle it blocks cholinergic bronchoconstriction. The quote itself must name the drug and say that it reduces, prevents or reverses bronchoconstriction or bronchospasm (or relaxes airway smooth muscle, or dilates the bronchi). A quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
+      "lean": {
+        "name": "drug_tiotropium_bronchoconstriction",
+        "text": "tiotropium lowers bronchoconstriction",
+        "claim": ".effect tiotropium .neg (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "T-theophylline",
+      "checklist": "treatments",
+      "item_id": "CHEMBL190",
+      "item_label": "THEOPHYLLINE ANHYDROUS",
+      "dismech_step": "3",
+      "drug_class": "methylxanthine",
+      "chembl_mechanism": "Adenosine receptor antagonist; phosphodiesterase 3 and 4 inhibitor",
+      "agent": "Theophylline",
+      "effect": "lowers",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "The drug lowers bronchoconstriction: as a phosphodiesterase inhibitor and adenosine receptor antagonist it relaxes airway smooth muscle (bronchodilation); a quote naming theophylline or aminophylline counts. The quote itself must name the drug and say that it reduces, prevents or reverses bronchoconstriction or bronchospasm (or relaxes airway smooth muscle, or dilates the bronchi). A quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
+      "lean": {
+        "name": "drug_theophylline_bronchoconstriction",
+        "text": "theophylline anhydrous lowers bronchoconstriction",
+        "claim": ".effect theophylline .neg (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "T-montelukast",
+      "checklist": "treatments",
+      "item_id": "CHEMBL787",
+      "item_label": "MONTELUKAST",
+      "dismech_step": "3",
+      "drug_class": "leukotriene receptor antagonist",
+      "chembl_mechanism": "Cysteinyl leukotriene receptor 1 antagonist",
+      "agent": "Montelukast",
+      "effect": "lowers",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "The drug lowers bronchoconstriction: as a CysLT1 receptor antagonist it blocks leukotriene-induced airway smooth muscle contraction (for example exercise-, allergen- or leukotriene-induced bronchoconstriction). The quote itself must name the drug and say that it reduces, prevents or reverses bronchoconstriction or bronchospasm (or relaxes airway smooth muscle, or dilates the bronchi). A quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
+      "lean": {
+        "name": "drug_montelukast_bronchoconstriction",
+        "text": "montelukast lowers bronchoconstriction",
+        "claim": ".effect montelukast .neg (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "T-zileuton",
+      "checklist": "treatments",
+      "item_id": "CHEMBL93",
+      "item_label": "ZILEUTON",
+      "dismech_step": "3",
+      "drug_class": "5-lipoxygenase inhibitor",
+      "chembl_mechanism": "Arachidonate 5-lipoxygenase inhibitor",
+      "agent": "Zileuton",
+      "effect": "lowers",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "The drug lowers bronchoconstriction: as a 5-lipoxygenase inhibitor it blocks leukotriene synthesis and so leukotriene-driven bronchoconstriction (for example exercise-, cold air-, allergen- or aspirin-induced). The quote itself must name the drug and say that it reduces, prevents or reverses bronchoconstriction or bronchospasm (or relaxes airway smooth muscle, or dilates the bronchi). A quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
+      "lean": {
+        "name": "drug_zileuton_bronchoconstriction",
+        "text": "zileuton lowers bronchoconstriction",
+        "claim": ".effect zileuton .neg (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "T-cromolyn",
+      "checklist": "treatments",
+      "item_id": "CHEMBL428880",
+      "item_label": "CROMOLYN",
+      "dismech_step": "3",
+      "drug_class": "mast cell stabiliser",
+      "chembl_mechanism": "Unknown (mast cell stabiliser)",
+      "agent": "Cromolyn (sodium cromoglycate)",
+      "effect": "lowers",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "The drug lowers bronchoconstriction: as a mast cell stabiliser (cromolyn or sodium cromoglycate) it inhibits mediator release and so the bronchoconstriction induced by allergen, exercise or cold air. The quote itself must name the drug and say that it reduces, prevents or reverses bronchoconstriction or bronchospasm (or relaxes airway smooth muscle, or dilates the bronchi). A quote that only reports symptom scores, exacerbations, pharmacokinetics or side effects, or only names the drug's class, is not the link.",
+      "lean": {
+        "name": "drug_cromolyn_bronchoconstriction",
+        "text": "cromolyn lowers bronchoconstriction",
+        "claim": ".effect cromolyn .neg (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "T-methacholine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL978",
+      "item_label": "METHACHOLINE",
+      "dismech_step": "3",
+      "drug_class": "muscarinic agonist (bronchoprovocation agent)",
+      "chembl_mechanism": "Muscarinic acetylcholine receptor M3 agonist",
+      "agent": "Methacholine",
+      "effect": "raises",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "The drug raises bronchoconstriction: as an agonist of muscarinic M3 receptors on airway smooth muscle it contracts the airways, which is why it is used for bronchial challenge tests. The quote itself must name methacholine and say that it causes or induces bronchoconstriction, airway narrowing or airway smooth muscle contraction (a fall in FEV1 on methacholine challenge stated as bronchoconstriction counts). A quote that only uses methacholine to measure responsiveness without saying it constricts the airways is not the link.",
+      "lean": {
+        "name": "drug_methacholine_bronchoconstriction",
+        "text": "methacholine raises bronchoconstriction",
+        "claim": ".effect methacholine .pos (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "T-omalizumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201589",
+      "item_label": "OMALIZUMAB",
+      "dismech_step": "2",
+      "drug_class": "anti-IgE monoclonal antibody",
+      "chembl_mechanism": "Ig epsilon chain C region inhibitor",
+      "agent": "Omalizumab",
+      "effect": "lowers",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "The drug lowers the type 2 (Th2) immune response in asthma: as an anti-IgE antibody it binds free IgE, lowers free serum IgE and the high-affinity IgE receptor FcεRI on mast cells, basophils and dendritic cells, and reduces eosinophilic type 2 inflammation. The quote itself must name the drug and say that it lowers a type 2 immune measure (blood, sputum or airway eosinophils, IgE or its receptor FcεRI, Th2 cytokines such as IL-4, IL-5 or IL-13, exhaled nitric oxide as a type 2 marker, or type 2 airway inflammation). A quote that only reports exacerbation rates, lung function, symptom scores or side effects is not the link.",
+      "lean": {
+        "name": "drug_omalizumab_type2Response",
+        "text": "omalizumab lowers the type 2 immune response",
+        "claim": ".effect omalizumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      }
+    },
+    {
+      "id": "T-mepolizumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2108429",
+      "item_label": "MEPOLIZUMAB",
+      "dismech_step": "2",
+      "drug_class": "anti-IL-5 monoclonal antibody",
+      "chembl_mechanism": "Interleukin-5 inhibitor",
+      "agent": "Mepolizumab",
+      "effect": "lowers",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "The drug lowers the type 2 (Th2) immune response in asthma: as an anti-IL-5 antibody it blocks interleukin-5 and so lowers blood and airway eosinophils. The quote itself must name the drug and say that it lowers a type 2 immune measure (blood, sputum or airway eosinophils, IgE or its receptor FcεRI, Th2 cytokines such as IL-4, IL-5 or IL-13, exhaled nitric oxide as a type 2 marker, or type 2 airway inflammation). A quote that only reports exacerbation rates, lung function, symptom scores or side effects is not the link.",
+      "lean": {
+        "name": "drug_mepolizumab_type2Response",
+        "text": "mepolizumab lowers the type 2 immune response",
+        "claim": ".effect mepolizumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      }
+    },
+    {
+      "id": "T-reslizumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2107884",
+      "item_label": "RESLIZUMAB",
+      "dismech_step": "2",
+      "drug_class": "anti-IL-5 monoclonal antibody",
+      "chembl_mechanism": "Interleukin-5 inhibitor",
+      "agent": "Reslizumab",
+      "effect": "lowers",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "The drug lowers the type 2 (Th2) immune response in asthma: as an anti-IL-5 antibody it blocks interleukin-5 and so lowers blood and airway eosinophils. The quote itself must name the drug and say that it lowers a type 2 immune measure (blood, sputum or airway eosinophils, IgE or its receptor FcεRI, Th2 cytokines such as IL-4, IL-5 or IL-13, exhaled nitric oxide as a type 2 marker, or type 2 airway inflammation). A quote that only reports exacerbation rates, lung function, symptom scores or side effects is not the link.",
+      "lean": {
+        "name": "drug_reslizumab_type2Response",
+        "text": "reslizumab lowers the type 2 immune response",
+        "claim": ".effect reslizumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      }
+    },
+    {
+      "id": "T-benralizumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1742991",
+      "item_label": "BENRALIZUMAB",
+      "dismech_step": "2",
+      "drug_class": "anti-IL-5 receptor alpha monoclonal antibody",
+      "chembl_mechanism": "Interleukin-5 receptor subunit alpha inhibitor",
+      "agent": "Benralizumab",
+      "effect": "lowers",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "The drug lowers the type 2 (Th2) immune response in asthma: as an antibody against the IL-5 receptor alpha chain it blocks IL-5 signalling and depletes eosinophils and basophils (by antibody-dependent cell cytotoxicity). The quote itself must name the drug and say that it lowers a type 2 immune measure (blood, sputum or airway eosinophils, IgE or its receptor FcεRI, Th2 cytokines such as IL-4, IL-5 or IL-13, exhaled nitric oxide as a type 2 marker, or type 2 airway inflammation). A quote that only reports exacerbation rates, lung function, symptom scores or side effects is not the link.",
+      "lean": {
+        "name": "drug_benralizumab_type2Response",
+        "text": "benralizumab lowers the type 2 immune response",
+        "claim": ".effect benralizumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      }
+    },
+    {
+      "id": "T-dupilumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2108675",
+      "item_label": "DUPILUMAB",
+      "dismech_step": "2",
+      "drug_class": "anti-IL-4 receptor alpha monoclonal antibody",
+      "chembl_mechanism": "Interleukin-4 receptor subunit alpha antagonist",
+      "agent": "Dupilumab",
+      "effect": "lowers",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "The drug lowers the type 2 (Th2) immune response in asthma: as an antibody against the IL-4 receptor alpha chain it blocks IL-4 and IL-13 signalling and so lowers exhaled nitric oxide, IgE, eotaxin and other type 2 markers. The quote itself must name the drug and say that it lowers a type 2 immune measure (blood, sputum or airway eosinophils, IgE or its receptor FcεRI, Th2 cytokines such as IL-4, IL-5 or IL-13, exhaled nitric oxide as a type 2 marker, or type 2 airway inflammation). A quote that only reports exacerbation rates, lung function, symptom scores or side effects is not the link.",
+      "lean": {
+        "name": "drug_dupilumab_type2Response",
+        "text": "dupilumab lowers the type 2 immune response",
+        "claim": ".effect dupilumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      }
+    },
+    {
+      "id": "T-tezepelumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL3707229",
+      "item_label": "TEZEPELUMAB",
+      "dismech_step": "2",
+      "drug_class": "anti-TSLP monoclonal antibody",
+      "chembl_mechanism": "Thymic stromal lymphopoietin inhibitor",
+      "agent": "Tezepelumab",
+      "effect": "lowers",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "The drug lowers the type 2 (Th2) immune response in asthma: as an antibody against thymic stromal lymphopoietin (TSLP), an epithelial cytokine upstream of type 2 inflammation, it lowers blood and airway eosinophils, exhaled nitric oxide, IgE and type 2 cytokines. The quote itself must name the drug and say that it lowers a type 2 immune measure (blood, sputum or airway eosinophils, IgE or its receptor FcεRI, Th2 cytokines such as IL-4, IL-5 or IL-13, exhaled nitric oxide as a type 2 marker, or type 2 airway inflammation). A quote that only reports exacerbation rates, lung function, symptom scores or side effects is not the link.",
+      "lean": {
+        "name": "drug_tezepelumab_type2Response",
+        "text": "tezepelumab lowers the type 2 immune response",
+        "claim": ".effect tezepelumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      }
+    },
+    {
+      "id": "T-beclomethasoneDipropionate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1200500",
+      "item_label": "BECLOMETHASONE DIPROPIONATE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Beclomethasone dipropionate",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_beclomethasoneDipropionate_airwayInflammation",
+        "text": "beclomethasone dipropionate lowers airway inflammation",
+        "claim": ".effect beclomethasoneDipropionate .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-budesonide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1370",
+      "item_label": "BUDESONIDE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Budesonide",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_budesonide_airwayInflammation",
+        "text": "budesonide lowers airway inflammation",
+        "claim": ".effect budesonide .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-ciclesonide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2040682",
+      "item_label": "CICLESONIDE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Ciclesonide",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_ciclesonide_airwayInflammation",
+        "text": "ciclesonide lowers airway inflammation",
+        "claim": ".effect ciclesonide .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-dexamethasone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL384467",
+      "item_label": "DEXAMETHASONE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Dexamethasone",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_dexamethasone_airwayInflammation",
+        "text": "dexamethasone lowers airway inflammation",
+        "claim": ".effect dexamethasone .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-dexamethasonePhosphate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201302",
+      "item_label": "DEXAMETHASONE PHOSPHORIC ACID",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Dexamethasone sodium phosphate (dexamethasone)",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_dexamethasonePhosphate_airwayInflammation",
+        "text": "dexamethasone phosphoric acid lowers airway inflammation",
+        "claim": ".effect dexamethasonePhosphate .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-flunisolide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1512",
+      "item_label": "FLUNISOLIDE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Flunisolide",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_flunisolide_airwayInflammation",
+        "text": "flunisolide lowers airway inflammation",
+        "claim": ".effect flunisolide .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-fluticasoneFuroate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1676",
+      "item_label": "FLUTICASONE FUROATE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Fluticasone furoate",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_fluticasoneFuroate_airwayInflammation",
+        "text": "fluticasone furoate lowers airway inflammation",
+        "claim": ".effect fluticasoneFuroate .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-fluticasonePropionate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1473",
+      "item_label": "FLUTICASONE PROPIONATE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Fluticasone propionate",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_fluticasonePropionate_airwayInflammation",
+        "text": "fluticasone propionate lowers airway inflammation",
+        "claim": ".effect fluticasonePropionate .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-hydrocortisone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL389621",
+      "item_label": "HYDROCORTISONE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Hydrocortisone",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_hydrocortisone_airwayInflammation",
+        "text": "hydrocortisone lowers airway inflammation",
+        "claim": ".effect hydrocortisone .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-hydrocortisoneHemisuccinate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL977",
+      "item_label": "HYDROCORTISONE HEMISUCCINATE ANHYDROUS",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Hydrocortisone sodium succinate (hydrocortisone)",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_hydrocortisoneHemisuccinate_airwayInflammation",
+        "text": "hydrocortisone hemisuccinate anhydrous lowers airway inflammation",
+        "claim": ".effect hydrocortisoneHemisuccinate .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-methylprednisolone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL650",
+      "item_label": "METHYLPREDNISOLONE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Methylprednisolone",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_methylprednisolone_airwayInflammation",
+        "text": "methylprednisolone lowers airway inflammation",
+        "claim": ".effect methylprednisolone .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-methylprednisoloneHemisuccinate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201265",
+      "item_label": "METHYLPREDNISOLONE HEMISUCCINATE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Methylprednisolone sodium succinate (methylprednisolone)",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_methylprednisoloneHemisuccinate_airwayInflammation",
+        "text": "methylprednisolone hemisuccinate lowers airway inflammation",
+        "claim": ".effect methylprednisoloneHemisuccinate .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-mometasoneFuroate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1161",
+      "item_label": "MOMETASONE FUROATE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Mometasone furoate",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_mometasoneFuroate_airwayInflammation",
+        "text": "mometasone furoate lowers airway inflammation",
+        "claim": ".effect mometasoneFuroate .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-prednisolone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL131",
+      "item_label": "PREDNISOLONE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Prednisolone",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_prednisolone_airwayInflammation",
+        "text": "prednisolone lowers airway inflammation",
+        "claim": ".effect prednisolone .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-prednisolonePhosphate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201231",
+      "item_label": "PREDNISOLONE PHOSPHORIC ACID",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Prednisolone sodium phosphate (prednisolone)",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_prednisolonePhosphate_airwayInflammation",
+        "text": "prednisolone phosphoric acid lowers airway inflammation",
+        "claim": ".effect prednisolonePhosphate .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-prednisone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL635",
+      "item_label": "PREDNISONE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Prednisone",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_prednisone_airwayInflammation",
+        "text": "prednisone lowers airway inflammation",
+        "claim": ".effect prednisone .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "T-triamcinoloneAcetonide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1504",
+      "item_label": "TRIAMCINOLONE ACETONIDE",
+      "dismech_step": "1",
+      "drug_class": "glucocorticoid (glucocorticoid receptor agonist)",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Triamcinolone acetonide",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The drug lowers airway inflammation in asthma: as a glucocorticoid receptor agonist it reduces airway eosinophils, inflammatory cells and inflammatory mediators (sputum or bronchial biopsy eosinophils, exhaled nitric oxide, Th2 cytokines in the airway). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it reduces airway or lung inflammation or one of these airway inflammatory measures, in people with asthma or in an allergic airway model. A quote that only reports lung function, symptom scores, exacerbations or side effects, or only lists the drug among corticosteroids, is not the link.",
+      "lean": {
+        "name": "drug_triamcinoloneAcetonide_airwayInflammation",
+        "text": "triamcinolone acetonide lowers airway inflammation",
+        "claim": ".effect triamcinoloneAcetonide .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "G-IL4",
+      "checklist": "genes",
+      "item_id": "HGNC:6014",
+      "item_label": "IL4",
+      "dismech_step": "2",
+      "agent": "IL4 (interleukin-4)",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "Interleukin-4 drives T-helper 2 differentiation, IgE class switching and the type 2 immune response. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_IL4_type2Response",
+        "text": "IL4 raises the type 2 immune response",
+        "claim": ".effect g_il4 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "10219247",
+        "12574355",
+        "30634164"
+      ]
+    },
+    {
+      "id": "G-IL13",
+      "checklist": "genes",
+      "item_id": "HGNC:5973",
+      "item_label": "IL13",
+      "dismech_step": "2",
+      "agent": "IL13 (interleukin-13)",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "Interleukin-13 is a type 2 cytokine that drives IgE, eosinophil recruitment, mucus and airway hyperresponsiveness in the type 2 response. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_IL13_type2Response",
+        "text": "IL13 raises the type 2 immune response",
+        "claim": ".effect g_il13 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "30634164"
+      ]
+    },
+    {
+      "id": "G-IL4R",
+      "checklist": "genes",
+      "item_id": "HGNC:6015",
+      "item_label": "IL4R",
+      "dismech_step": "2",
+      "agent": "IL4R (IL-4 receptor alpha)",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "The IL-4 receptor alpha chain carries IL-4 and IL-13 signalling (through STAT6) that drives the type 2 immune response. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_IL4R_type2Response",
+        "text": "IL4R raises the type 2 immune response",
+        "claim": ".effect g_il4r .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "10219247"
+      ]
+    },
+    {
+      "id": "G-STAT6",
+      "checklist": "genes",
+      "item_id": "HGNC:11368",
+      "item_label": "STAT6",
+      "dismech_step": "2",
+      "agent": "STAT6",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "STAT6 is the transcription factor of IL-4 and IL-13 signalling; it is needed for Th2 differentiation and allergic type 2 airway responses. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_STAT6_type2Response",
+        "text": "STAT6 raises the type 2 immune response",
+        "claim": ".effect g_stat6 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "7760829",
+        "12574355",
+        "17210636",
+        "36758835"
+      ]
+    },
+    {
+      "id": "G-IL5",
+      "checklist": "genes",
+      "item_id": "HGNC:6016",
+      "item_label": "IL5",
+      "dismech_step": "2",
+      "agent": "IL5 (interleukin-5)",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "Interleukin-5 drives eosinophil production, activation and survival in the type 2 response. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_IL5_type2Response",
+        "text": "IL5 raises the type 2 immune response",
+        "claim": ".effect g_il5 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "7888666",
+        "33099778"
+      ]
+    },
+    {
+      "id": "G-GATA3",
+      "checklist": "genes",
+      "item_id": "HGNC:4172",
+      "item_label": "GATA3",
+      "dismech_step": "2",
+      "agent": "GATA3",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "GATA3 is the master transcription factor of T-helper 2 cells (and group 2 innate lymphoid cells) and drives type 2 cytokine production. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_GATA3_type2Response",
+        "text": "GATA3 raises the type 2 immune response",
+        "claim": ".effect g_gata3 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "20484083",
+        "19674970"
+      ]
+    },
+    {
+      "id": "G-IRF4",
+      "checklist": "genes",
+      "item_id": "HGNC:6119",
+      "item_label": "IRF4",
+      "dismech_step": "2",
+      "agent": "IRF4",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "IRF4 is a transcription factor needed for T-helper 2 differentiation and IL-4 production. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_IRF4_type2Response",
+        "text": "IRF4 raises the type 2 immune response",
+        "claim": ".effect g_irf4 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "12374808"
+      ]
+    },
+    {
+      "id": "G-TNFSF4",
+      "checklist": "genes",
+      "item_id": "HGNC:11934",
+      "item_label": "TNFSF4",
+      "dismech_step": "2",
+      "agent": "TNFSF4 (OX40 ligand)",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "OX40 ligand, induced on dendritic cells by TSLP, drives T-helper 2 differentiation and allergic type 2 inflammation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_TNFSF4_type2Response",
+        "text": "TNFSF4 raises the type 2 immune response",
+        "claim": ".effect g_tnfsf4 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "18501882"
+      ]
+    },
+    {
+      "id": "G-IL33",
+      "checklist": "genes",
+      "item_id": "HGNC:16028",
+      "item_label": "IL33",
+      "dismech_step": "2",
+      "agent": "IL33 (interleukin-33)",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "Interleukin-33, an epithelial alarmin, activates group 2 innate lymphoid cells, Th2 cells and mast cells through ST2 and drives type 2 cytokines. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_IL33_type2Response",
+        "text": "IL33 raises the type 2 immune response",
+        "claim": ".effect g_il33 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "27830702"
+      ]
+    },
+    {
+      "id": "G-CD28",
+      "checklist": "genes",
+      "item_id": "HGNC:1653",
+      "item_label": "CD28",
+      "dismech_step": "2",
+      "agent": "CD28",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "CD28 costimulation of T cells is needed for T-helper 2 differentiation and Th2 cytokine production. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_CD28_type2Response",
+        "text": "CD28 raises the type 2 immune response",
+        "claim": ".effect g_cd28 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "8617933"
+      ]
+    },
+    {
+      "id": "G-FCER1G",
+      "checklist": "genes",
+      "item_id": "HGNC:3611",
+      "item_label": "FCER1G",
+      "dismech_step": "2",
+      "agent": "FCER1G (Fc receptor gamma chain)",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "The Fc receptor gamma chain carries signalling of the high-affinity IgE receptor FcεRI on mast cells and basophils and of other Fc receptors in type 2 responses. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_FCER1G_type2Response",
+        "text": "FCER1G raises the type 2 immune response",
+        "claim": ".effect g_fcer1g .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      }
+    },
+    {
+      "id": "G-PRKCQ",
+      "checklist": "genes",
+      "item_id": "HGNC:9410",
+      "item_label": "PRKCQ",
+      "dismech_step": "2",
+      "agent": "PRKCQ (protein kinase C theta)",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "Protein kinase C theta in T cells is needed for T-helper 2 responses and allergic airway inflammation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_PRKCQ_type2Response",
+        "text": "PRKCQ raises the type 2 immune response",
+        "claim": ".effect g_prkcq .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      }
+    },
+    {
+      "id": "G-RORA",
+      "checklist": "genes",
+      "item_id": "HGNC:10258",
+      "item_label": "RORA",
+      "dismech_step": "2",
+      "agent": "RORA (RORalpha)",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "RORalpha is needed for the development of group 2 innate lymphoid cells, which make IL-5 and IL-13 in the type 2 response. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_RORA_type2Response",
+        "text": "RORA raises the type 2 immune response",
+        "claim": ".effect g_rora .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "11252722"
+      ]
+    },
+    {
+      "id": "G-NOD2",
+      "checklist": "genes",
+      "item_id": "HGNC:5331",
+      "item_label": "NOD2",
+      "dismech_step": "2",
+      "agent": "NOD2",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "NOD2 signalling promotes T-helper 2 immunity (Th2 cytokines, IgE) to antigens given with its ligand. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_NOD2_type2Response",
+        "text": "NOD2 raises the type 2 immune response",
+        "claim": ".effect g_nod2 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "21172192"
+      ]
+    },
+    {
+      "id": "G-IL6",
+      "checklist": "genes",
+      "item_id": "HGNC:6018",
+      "item_label": "IL6",
+      "dismech_step": "2",
+      "agent": "IL6 (interleukin-6)",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "Interleukin-6 promotes T-helper 2 differentiation and IL-4 production by CD4 T cells. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_IL6_type2Response",
+        "text": "IL6 raises the type 2 immune response",
+        "claim": ".effect g_il6 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "3023045"
+      ]
+    },
+    {
+      "id": "G-TBX21",
+      "checklist": "genes",
+      "item_id": "HGNC:11599",
+      "item_label": "TBX21",
+      "dismech_step": "2",
+      "agent": "TBX21 (T-bet)",
+      "effect": "lowers",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "T-bet, the T-helper 1 master transcription factor, restrains T-helper 2 differentiation and type 2 cytokines; T-bet loss gives spontaneous allergic airway changes in mice. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_TBX21_type2Response",
+        "text": "TBX21 lowers the type 2 immune response",
+        "claim": ".effect g_tbx21 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      }
+    },
+    {
+      "id": "G-PTPRC",
+      "checklist": "genes",
+      "item_id": "HGNC:9666",
+      "item_label": "PTPRC",
+      "dismech_step": "2",
+      "agent": "PTPRC (CD45)",
+      "effect": "lowers",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "The CD45 phosphatase dephosphorylates JAK kinases and so dampens IL-4 receptor signalling (GO: negative regulation of interleukin-4-mediated signaling). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_PTPRC_type2Response",
+        "text": "PTPRC lowers the type 2 immune response",
+        "claim": ".effect g_ptprc .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "12574355"
+      ]
+    },
+    {
+      "id": "G-ADORA1",
+      "checklist": "genes",
+      "item_id": "HGNC:262",
+      "item_label": "ADORA1",
+      "dismech_step": "3",
+      "agent": "ADORA1 (adenosine A1 receptor)",
+      "effect": "raises",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "The adenosine A1 receptor mediates adenosine-induced bronchoconstriction (airway smooth muscle contraction) in asthmatic airways. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_ADORA1_bronchoconstriction",
+        "text": "ADORA1 raises bronchoconstriction",
+        "claim": ".effect g_adora1 .pos (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "G-TPCN2",
+      "checklist": "genes",
+      "item_id": "HGNC:20820",
+      "item_label": "TPCN2",
+      "dismech_step": "3",
+      "agent": "TPCN2 (two-pore channel 2)",
+      "effect": "raises",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "Two-pore channel 2 releases calcium from acidic stores (NAADP signalling) and so contributes to smooth muscle contraction. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_TPCN2_bronchoconstriction",
+        "text": "TPCN2 raises bronchoconstriction",
+        "claim": ".effect g_tpcn2 .pos (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "G-IL2RA",
+      "checklist": "genes",
+      "item_id": "HGNC:6008",
+      "item_label": "IL2RA",
+      "dismech_step": "1",
+      "agent": "IL2RA (CD25)",
+      "effect": "raises",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The IL-2 receptor alpha chain (CD25) on activated T cells carries IL-2 signals that sustain T-cell driven allergic airway inflammation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_IL2RA_airwayInflammation",
+        "text": "IL2RA raises airway inflammation",
+        "claim": ".effect g_il2ra .pos (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "G-IL18R1",
+      "checklist": "genes",
+      "item_id": "HGNC:5988",
+      "item_label": "IL18R1",
+      "dismech_step": "1",
+      "agent": "IL18R1 (IL-18 receptor 1)",
+      "effect": "raises",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The IL-18 receptor carries IL-18 signalling, which promotes airway inflammation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_IL18R1_airwayInflammation",
+        "text": "IL18R1 raises airway inflammation",
+        "claim": ".effect g_il18r1 .pos (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "G-APOE",
+      "checklist": "genes",
+      "item_id": "HGNC:613",
+      "item_label": "APOE",
+      "dismech_step": "1",
+      "agent": "APOE (apolipoprotein E)",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "Apolipoprotein E restrains allergen-induced airway inflammation, airway hyperreactivity and mucous cell changes (apoE-deficient mice respond more to house dust mite). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_APOE_airwayInflammation",
+        "text": "APOE lowers airway inflammation",
+        "claim": ".effect g_apoe .neg (.phenotype s_airwayInflammation)"
+      },
+      "seed_pmids": [
+        "8995232",
+        "15950758",
+        "25015123"
+      ]
+    },
+    {
+      "id": "G-SHARPIN",
+      "checklist": "genes",
+      "item_id": "HGNC:25321",
+      "item_label": "SHARPIN",
+      "dismech_step": "1",
+      "agent": "SHARPIN",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "SHARPIN, part of the linear ubiquitin chain assembly complex, restrains inflammation; SHARPIN-deficient (cpdm) mice develop type 2 inflammation including in the lung. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_SHARPIN_airwayInflammation",
+        "text": "SHARPIN lowers airway inflammation",
+        "claim": ".effect g_sharpin .neg (.phenotype s_airwayInflammation)"
+      }
+    },
+    {
+      "id": "G-SLC39A8",
+      "checklist": "genes",
+      "item_id": "HGNC:20862",
+      "item_label": "SLC39A8",
+      "dismech_step": "1",
+      "agent": "SLC39A8 (ZIP8 zinc transporter)",
+      "effect": "lowers",
+      "target": "Airway inflammation (the step Airway Inflammation)",
+      "meaning": "The zinc transporter ZIP8 brings zinc into lung epithelial and immune cells, where zinc inhibits NF-kappaB and so restrains lung inflammation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_SLC39A8_airwayInflammation",
+        "text": "SLC39A8 lowers airway inflammation",
+        "claim": ".effect g_slc39a8 .neg (.phenotype s_airwayInflammation)"
+      },
+      "seed_pmids": [
+        "23403290"
+      ]
+    },
+    {
+      "id": "G-SMAD3",
+      "checklist": "genes",
+      "item_id": "HGNC:6769",
+      "item_label": "SMAD3",
+      "dismech_step": "5",
+      "agent": "SMAD3",
+      "effect": "raises",
+      "target": "Airway remodelling (the step Airway Remodeling)",
+      "meaning": "SMAD3 carries TGF-beta signalling that drives airway remodelling (subepithelial fibrosis, smooth muscle thickening, mucous metaplasia). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_SMAD3_airwayRemodeling",
+        "text": "SMAD3 raises airway remodelling",
+        "claim": ".effect g_smad3 .pos (.process s_airwayRemodeling)"
+      }
+    },
+    {
+      "id": "G-PPARG",
+      "checklist": "genes",
+      "item_id": "HGNC:9236",
+      "item_label": "PPARG",
+      "dismech_step": "5",
+      "agent": "PPARG (PPAR-gamma)",
+      "effect": "lowers",
+      "target": "Airway remodelling (the step Airway Remodeling)",
+      "meaning": "PPAR-gamma restrains fibrosis and airway remodelling (subepithelial collagen, smooth muscle and goblet cell changes). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_PPARG_airwayRemodeling",
+        "text": "PPARG lowers airway remodelling",
+        "claim": ".effect g_pparg .neg (.process s_airwayRemodeling)"
+      }
+    },
+    {
+      "id": "G-IL2",
+      "checklist": "genes",
+      "item_id": "HGNC:6001",
+      "item_label": "IL2",
+      "dismech_step": "5",
+      "agent": "IL2 (interleukin-2)",
+      "effect": "raises",
+      "target": "Airway remodelling (the step Airway Remodeling)",
+      "meaning": "Interleukin-2 is annotated in GO as a positive regulator of tissue remodelling (IC); the link is IL-2 acting on airway remodelling. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_IL2_airwayRemodeling",
+        "text": "IL2 raises airway remodelling",
+        "claim": ".effect g_il2 .pos (.process s_airwayRemodeling)"
+      }
+    },
+    {
+      "id": "G-HDAC7",
+      "checklist": "genes",
+      "item_id": "HGNC:14067",
+      "item_label": "HDAC7",
+      "dismech_step": "6",
+      "agent": "HDAC7 (histone deacetylase 7)",
+      "effect": "raises",
+      "target": "Protective protein deacetylation (the step SIRT1-Mediated NAD+ Signaling and Protective Deacetylation)",
+      "meaning": "HDAC7 is a class IIa histone deacetylase that takes part in protein deacetylation (GO, IMP). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "lean": {
+        "name": "gene_HDAC7_deacetylation",
+        "text": "HDAC7 raises protective protein deacetylation",
+        "claim": ".effect g_hdac7 .pos (.phenotype s_sirt1MediatedNADSignalingAndProtectiveDeacetylation)"
+      },
+      "seed_pmids": [
+        "30538141"
+      ]
+    },
+    {
+      "id": "G-CDHR3",
+      "checklist": "genes",
+      "item_id": "HGNC:26308",
+      "item_label": "CDHR3",
+      "dismech_step": "8",
+      "agent": "CDHR3 (cadherin-related family member 3)",
+      "effect": "raises",
+      "target": "Rhinovirus wheezing illness (the step Early-Life Rhinovirus Wheezing Illness and Asthma Inception)",
+      "meaning": "CDHR3 on airway epithelial cells is the receptor for rhinovirus C; the asthma risk variant raises its surface expression and rhinovirus C binding and replication, and so rhinovirus C wheezing illness. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link. For this step a quote that the gene raises (or is needed for) or lowers airway epithelial infection by, replication of or illness from rhinovirus or another respiratory virus counts as the gene changing the step.",
+      "lean": {
+        "name": "gene_CDHR3_rhinovirusWheeze",
+        "text": "CDHR3 raises rhinovirus wheezing illness",
+        "claim": ".effect g_cdhr3 .pos (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)"
+      }
+    },
+    {
+      "id": "G-IRF1",
+      "checklist": "genes",
+      "item_id": "HGNC:6116",
+      "item_label": "IRF1",
+      "dismech_step": "8",
+      "agent": "IRF1",
+      "effect": "lowers",
+      "target": "Rhinovirus wheezing illness (the step Early-Life Rhinovirus Wheezing Illness and Asthma Inception)",
+      "meaning": "IRF1 drives the interferon antiviral response of airway epithelial cells, which limits rhinovirus and other respiratory virus infection. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link. For this step a quote that the gene raises (or is needed for) or lowers airway epithelial infection by, replication of or illness from rhinovirus or another respiratory virus counts as the gene changing the step.",
+      "lean": {
+        "name": "gene_IRF1_rhinovirusWheeze",
+        "text": "IRF1 lowers rhinovirus wheezing illness",
+        "claim": ".effect g_irf1 .neg (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)"
+      },
+      "seed_pmids": [
+        "21389130",
+        "21478870"
+      ]
+    },
+    {
+      "id": "G-TRAF3",
+      "checklist": "genes",
+      "item_id": "HGNC:12033",
+      "item_label": "TRAF3",
+      "dismech_step": "8",
+      "agent": "TRAF3",
+      "effect": "lowers",
+      "target": "Rhinovirus wheezing illness (the step Early-Life Rhinovirus Wheezing Illness and Asthma Inception)",
+      "meaning": "TRAF3 is needed for the type I interferon antiviral response to RNA viruses, which limits rhinovirus and other respiratory virus infection. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link. For this step a quote that the gene raises (or is needed for) or lowers airway epithelial infection by, replication of or illness from rhinovirus or another respiratory virus counts as the gene changing the step.",
+      "lean": {
+        "name": "gene_TRAF3_rhinovirusWheeze",
+        "text": "TRAF3 lowers rhinovirus wheezing illness",
+        "claim": ".effect g_traf3 .neg (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)"
+      },
+      "seed_pmids": [
+        "19898473"
+      ]
+    },
+    {
+      "id": "G-RUNX1",
+      "checklist": "genes",
+      "item_id": "HGNC:10471",
+      "item_label": "RUNX1",
+      "dismech_step": "5",
+      "agent": "RUNX1 (Runt-related transcription factor 1)",
+      "effect": "raises",
+      "target": "Tissue remodeling (the step Airway Remodeling)",
+      "meaning": "RUNX1 (Runt-related transcription factor 1): its normal product raises tissue remodeling (the step Airway Remodeling). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "basis": "GO places it on step 5 by regulation of connective tissue replacement (GO:1905203) (ISS); sign from decision: G3.17c: GO gives only bare \"regulation of connective tissue replacement\" (GO:1905203, ISS); RUNX1 is a pro-fibrotic transcription factor that drives myofibroblast differentiation and airway smooth muscle proliferation, so its normal product raises airway remodeling",
+      "lean": {
+        "name": "gene_RUNX1_airwayRemodeling",
+        "text": "RUNX1 raises tissue remodeling",
+        "claim": ".effect g_runx1 .pos (.process s_airwayRemodeling)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-TNFRSF11A",
+      "checklist": "genes",
+      "item_id": "HGNC:11908",
+      "item_label": "TNFRSF11A",
+      "dismech_step": "5",
+      "agent": "TNFRSF11A (Tumor necrosis factor receptor superfamily member 11A)",
+      "effect": "raises",
+      "target": "Tissue remodeling (the step Airway Remodeling)",
+      "meaning": "TNFRSF11A (Tumor necrosis factor receptor superfamily member 11A): its normal product raises tissue remodeling (the step Airway Remodeling). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "basis": "GO places it on step 5 by positive regulation of bone resorption (GO:0045780) (IBA); sign from GO",
+      "lean": {
+        "name": "gene_TNFRSF11A_airwayRemodeling",
+        "text": "TNFRSF11A raises tissue remodeling",
+        "claim": ".effect g_tnfrsf11a .pos (.process s_airwayRemodeling)"
+      },
+      "need": 2
+    }
+  ]
 }

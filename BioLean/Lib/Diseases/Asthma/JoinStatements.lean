@@ -445,4 +445,14 @@ def gene_CDHR3_rhinovirusWheeze : Statement where
 
 -- gene_TRAF3_rhinovirusWheeze: no sound quote, no statement.
 
+-- gene_RUNX1_airwayRemodeling: no sound quote, no statement.
+
+def gene_TNFRSF11A_airwayRemodeling : Statement where
+  id := "gene_TNFRSF11A_airwayRemodeling"
+  text := "TNFRSF11A raises tissue remodeling"
+  claim := .effect g_tnfrsf11a .pos (.process s_airwayRemodeling)
+  evidence := [
+    { pmid := 39155739, year := 2024, kind := .mechanistic, polarity := .supports, note := "The TNFSF11/TNFRSF11A axis deficiency in Tnfsf11 +/- or Tnfrsf11a +/- mice remarkably attenuated the house dust mite (HDM)-induced signal transducer and activator of transcription 3 (STAT3) action and remodeling protein expression." }
+  ]
+
 end BioLean.Diseases.Asthma

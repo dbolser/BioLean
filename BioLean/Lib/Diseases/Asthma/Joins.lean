@@ -72,5 +72,7 @@ def join_gene_PPARG_airwayRemodeling : Derivation (.effect g_pparg .neg (.proces
 def join_gene_CDHR3_rhinovirusWheeze : Derivation (.effect g_cdhr3 .pos (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)) := lit gene_CDHR3_rhinovirusWheeze
 -- gene_IRF1_rhinovirusWheeze: no statement, no join.
 -- gene_TRAF3_rhinovirusWheeze: no statement, no join.
+-- gene_RUNX1_airwayRemodeling: no statement, no join.
+def join_gene_TNFRSF11A_airwayRemodeling : Derivation (.effect g_tnfrsf11a .pos (.process s_airwayRemodeling)) := lit gene_TNFRSF11A_airwayRemodeling
 
 end BioLean.Diseases.Asthma
