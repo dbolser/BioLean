@@ -17,13 +17,27 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.209933,
    "cost_per_sound_quote_usd": 0.02999
+  },
+  {
+   "link": "beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors__bronchoconstriction",
+   "statement": "Beta2 Agonist Occupancy of Airway Smooth Muscle Receptors lowers Bronchoconstriction",
+   "papers_read": null,
+   "quotes_proposed": 17,
+   "quotes_found_in_paper": 16,
+   "sound_supports": 15,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 13,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.459456,
+   "cost_per_sound_quote_usd": 0.03063
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.209933,
+ "cost_checker_usd": 0.669389,
  "links_waiting": 0,
- "sound_quotes": 7,
- "cost_total_usd": 0.209933,
- "cost_per_sound_quote_usd": 0.02999,
- "checker_cost_per_sound_quote_usd": 0.02999
+ "sound_quotes": 22,
+ "cost_total_usd": 0.669389,
+ "cost_per_sound_quote_usd": 0.030427,
+ "checker_cost_per_sound_quote_usd": 0.030427
 }
