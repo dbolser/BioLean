@@ -37,8 +37,8 @@
    "cost_per_sound_quote_usd": 0.076193,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "T-hydroxychloroquine",
@@ -243,8 +243,8 @@
    "cost_per_sound_quote_usd": 0.069306,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "T-doxycycline",

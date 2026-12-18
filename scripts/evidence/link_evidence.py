@@ -1115,9 +1115,14 @@ def link_summary(link: Link, rows: list[dict[str, str]], costs: Costs, n_papers:
 
 def retained_summary(link: Link, old: dict[str, Any], rows: list[dict[str, str]]) -> dict[str, Any]:
     """A link `--ids` left out: its evidence fields from its kept rows (after today's rejections), its
-    papers read and costs from the earlier run."""
+    papers read and costs from the earlier run. The seed counts are counted again from the kept rows too, so a recheck
+    or rejection reaches them (C20); how many seed papers were read stays the earlier run's."""
     costs = Costs(old.get("cost_searcher_usd") or 0.0, old.get("cost_checker_usd") or 0.0)
     fresh = link_summary(link, rows, costs, old.get("papers_read"))
+    if link.seed_pmids and "seed_papers_with_sound_support" in old:
+        seeds = set(link.seed_pmids)
+        n = len(sound_pmids([r for r in rows if r["pmid"] in seeds], link.id, "supports"))
+        fresh |= {"seed_papers_with_sound_support": n, "settled_by_seeds": n >= link.need}
     keep = {"papers_read", "cost_searcher_usd", "cost_checker_usd"}
     return old | {k: v for k, v in fresh.items() if k not in keep} | {k: old[k] for k in keep if k in old}
 
