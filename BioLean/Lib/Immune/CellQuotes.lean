@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-438 statements on 208 cells. No person has checked these marks. -/
+441 statements on 208 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -171,7 +171,9 @@ def quoted_CL_0000129 : List Statement × List Statement × List Statement :=
 def quoted_CL_0000235 : List Statement × List Statement × List Statement :=
   ([],
    [],
-   [qMouseParticipatesInProcess CL_0000235 GO_0061519
+   [qParticipatesInProcess CL_0000235 GO_0061519
+    [quote 30579704 2019 "Here, we discuss the concept of self-proscribed macrophage territories and homeostatic regulation of tissue macrophage abundance through growth factor availability." "not stated"],
+   qMouseParticipatesInProcess CL_0000235 GO_0061519
     [quote 20682855 2010 "We examined the effect of an antibody against CSF1R on macrophage homeostasis and function using the MacGreen transgenic mouse (csf1r-enhanced green fluorescent protein) as a reporter." "mouse" (some Taxa.mouse),
      quote 42557944 2026 "CCR1 regulates adipose tissue remodelling and systemic energy expenditure, at least in part, through cAMP/PKA/CREB signalling and macrophage homeostasis." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000235 GO_0002472
@@ -220,6 +222,10 @@ def quoted_CL_0000236 : List Statement × List Statement × List Statement :=
    qMouseParticipatesInProcess CL_0000236 GO_0001782
     [quote 25151489 2014 "Thus, our study indicates that adaptive immunity requires an intact FRC network and identifies a subset of FRCs that control B cell homeostasis and follicle identity." "mouse" (some Taxa.mouse),
      quote 39842671 2025 "RNA sequencing was performed to understand the effects of CUMS on B-cell homeostasis at the transcriptomic level." "mouse" (some Taxa.mouse)],
+   qParticipatesInProcess CL_0000236 GO_0002358
+    [quote 15826826 2005 "Homeostatic proliferation is a generalized lymphocyte property with B cells sharing many of the inductive and regulatory characteristics established for naïve and memory CD4+ and CD8+ T cells and NK cells." "not stated",
+     quote 34394106 2021 "At the same time, the homeostatic proliferation of B cells does not lead to negative effects because it is exerted via an Ag-independent pathway and does not influence the diversity and clonal organization of the BCR repertoire (162, 163)." "not stated",
+     quote 37655229 2023 "Human immunoglobulin G (IVIg) acts on steady-state B cells, inhibiting the homeostatic proliferation of B cells accompanied by an induction of cell aggregation." "not stated"],
    qMouseParticipatesInProcess CL_0000236 GO_0002358
     [quote 25172502 2014 "Loss of CD4(+) T cells or CD40-CD40L interaction leads to reduced B cell homeostatic proliferation and hindered B cell reconstitution posttransplantation." "mouse" (some Taxa.mouse),
      quote 39911392 2025 "During homeostatic proliferation, B cells undergo antigen-independent clonal expansion and differentiation into antibody-producing plasma cells (PCs)." "mouse" (some Taxa.mouse)],
@@ -780,7 +786,10 @@ def quoted_CL_0000814 : List Statement × List Statement × List Statement :=
   ([],
    [qPmPartProtein CL_0000814 PR_000001874
     [quote 30875134 2019 "The NK cell markers CD56 and CD161 were found at much higher frequencies on NKT cells compared with conventional T cells." "human"]],
-   [qMouseParticipatesInProcess CL_0000814 GO_0001866
+   [qParticipatesInProcess CL_0000814 GO_0001866
+    [quote 19273100 2009 "DC injections were well tolerated in all patients and led to > 100 fold expansion of several subsets of NKT cells in vivo." "human",
+     quote 19273100 2009 "Early phase clinical studies in humans have demonstrated the capacity of dendritic cells (DCs) to mediate expansion of NKT cells in vivo." "human"],
+   qMouseParticipatesInProcess CL_0000814 GO_0001866
     [quote 16921381 2006 "The B. burgdorferi-derived, glycolipid-induced NKT cell proliferation and cytokine production and the antigenic potency of this glycolipid was dependent on acyl chain length and saturation." "mouse" (some Taxa.mouse),
      quote 17056533 2006 "Treatment of mice with this complex, but not with IL-15 alone, resulted in robust proliferation of memory CD8 T cells, NK cells, and NK T cells." "mouse" (some Taxa.mouse)]])
 
@@ -821,6 +830,10 @@ def quoted_CL_0000819 : List Statement × List Statement × List Statement :=
    qMouseParticipatesInProcess CL_0000819 GO_0002359
     [quote 11526100 2001 "Here we demonstrate that B-1 cells spontaneously proliferate in stationary cultures of normal adherent mouse peritoneal cells." "mouse" (some Taxa.mouse),
      quote 12642605 2003 "Correspondingly, in vivo proliferation of splenic B-1 cells and in vitro proliferation of peritoneal cells stimulated with either LPS or anti-CD40 plus IL-4, were reduced." "mouse" (some Taxa.mouse),
+     quote 15500144 2004 "Functional analysis of the IL-5Ralpha-/- and IL-5-/- mice revealed that IL-5 plays critical roles in the homeostatic proliferation, cell survival and activation of mature B-1 cells and regulates IgA production in the mucosal tissues in response to LPS." "mouse" (some Taxa.mouse),
+     quote 19231596 2009 "IL-5 critically regulates homeostatic proliferation and survival of and natural antibody production by B-1 cells, and enhances the AID and Blimp-1 expression in activated B-2 cells leading to induce mu to gamma1 class switch recombination and terminal differentiation to IgM- and IgG1-secreting plasma cells, respectively." "mouse" (some Taxa.mouse),
+     quote 22201817 2012 "All TLR agonists except flagellin and polyIC induced B-1 B cell proliferation." "mouse" (some Taxa.mouse),
+     quote 22201817 2012 "In vitro, B-1 B cells proliferate and produce antibody in response to TLR engagement." "mouse" (some Taxa.mouse),
      quote 40170867 2025 "The mutant B-1 cells proliferated normally in vivo but were more apoptotic." "mouse" (some Taxa.mouse),
      quote 41917947 2026 "Functional studies demonstrated that ADAM10, through activation of the Notch signaling pathway, was essential for the proliferation of B1 cells and their capacity to activate CD4+ T cells." "mouse" (some Taxa.mouse)]])
 
