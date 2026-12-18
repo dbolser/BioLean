@@ -52,10 +52,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G2.9h-b symptoms from case reports, the remaining genes (Opus, coordinator 2026-12-18 00:3x UTC)
 - G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
-- C19 split CHANGELOG and the done-log into per-PR fragment files (Opus 5.5, coordinator 2026-12-18)
 
 ## Ready
 
+- **C19-a Retire "In progress" edits as a conflict source too** (tiny; from C19, PR 276). Claims and releases still edit
+  the same few lines of `TODO.md`; if they keep colliding, move them to `claims.d/<task>.md` the same way. Watch first.
+- **C19-b Point old "see CHANGELOG <date>" references at fragments** (tiny, optional; from C19). Docs and Lean comments
+  say "CHANGELOG 2026-10-27 (M1)"; `ls changelog.d/2026-10-27-*` finds them, so only fix if someone gets lost. Lean
+  comments left alone on purpose (editing `Derivation.lean` rebuilds most of the library).
 - **C16-b Split `A_kinds` and `B_leave_one_out` below one kernel check per conjunct** (code, small; from C16-a, PR
   274). `Attack.Neurogenesis` now peaks 6.6 GiB on `A_kinds` (6.5 alone) and `B_leave_one_out` (6.2): each conjunct
   is a `List.filter` over 33 papers or 20 attacks, which `decide_each` cannot split, so one conjunct is still one
