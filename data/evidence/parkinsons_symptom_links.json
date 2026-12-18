@@ -1555,6 +1555,35 @@
    "seed_pmids": []
   },
   {
+   "id": "S-hypomimicFaceBradykinesia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000338",
+   "item_label": "Hypomimic face",
+   "dismech_step": "",
+   "agent": "Bradykinesia",
+   "effect": "raises",
+   "target": "Hypomimic face",
+   "meaning": "Bradykinesia (slowness and reduced amplitude of movement) of the facial muscles causes hypomimia (reduced facial expression, hypomimic face) in Parkinson's disease: a symptom-to-symptom link, chained onto the derivation that reaches bradykinesia (basal ganglia circuit dysfunction raises bradykinesia), as freezing of gait raises frequent falls. The quote itself must name bradykinesia (or facial bradykinesia, or slowness and reduced amplitude of facial movement) and hypomimia (or hypomimic face, reduced facial expression or expressivity, masked face) and say that the first causes, underlies, is the mechanism of or explains the second, or that hypomimia is a manifestation or expression of facial bradykinesia. A correlation between the two scores alone, a list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link. Emotional or limbic causes of hypomimia are a different link.",
+   "lean": {
+    "name": "bradykinesia_hypomimicFace",
+    "text": "bradykinesia raises hypomimic face",
+    "claim": ".effect bradykinesia .pos (.phenotype hypomimicFace)",
+    "entity": "hypomimicFace",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_bradykinesia)"
+    }
+   },
+   "seed_pmids": [
+    "23236012",
+    "24508573",
+    "33569034",
+    "38275529",
+    "42249915",
+    "26365284"
+   ]
+  },
+  {
    "id": "S-frequentFallsFreezing",
    "checklist": "symptoms",
    "item_id": "HP:0002359",

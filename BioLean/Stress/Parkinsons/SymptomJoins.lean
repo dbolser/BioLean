@@ -88,6 +88,8 @@ def join_circuit_impairedConvergence :=
   viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_impairedConvergence)
 def join_convergence_diplopia :=
   viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_impairedConvergence)) (lit convergence_diplopia)
+def join_bradykinesia_hypomimicFace :=
+  viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_bradykinesia)) (lit bradykinesia_hypomimicFace)
 def join_freezing_frequentFalls :=
   viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_freezingOfGait)) (lit freezing_frequentFalls)
 def join_aggregation_myoclonus : Derivation (.effect inclusionAssembly .pos (.phenotype myoclonus)) := lit aggregation_myoclonus
