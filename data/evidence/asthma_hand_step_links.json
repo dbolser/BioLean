@@ -1,7 +1,13 @@
 {
-  "_about": "G3.8q: a hand-written step-to-step link for asthma, beside the DisMech step links of asthma_links.json (which skeleton_links.py rewrites, so a hand link cannot live there). Airway remodelling (DisMech step #5) reaches no symptom through DisMech's own links (ceiling 8 of 10, G3.8n/G3.8p). This link lets airway remodelling reach bronchoconstriction (step #3), and so the wheeze and chest-tightness symptoms, and carries SIRT1 (step #6) to a symptom through SIRT1 lowers airway remodelling (already at the bar). Rendered as a second --steps file by render_step_chains.py. See docs/g3-joins.md, 'G3.8q'.",
+  "_about": "G3.8q: a hand-written step-to-step link for asthma, beside the DisMech step links of asthma_links.json (which skeleton_links.py rewrites, so a hand link cannot live there). Airway remodelling (DisMech step #5) reaches no symptom through DisMech's own links (ceiling 8 of 10, G3.8n/G3.8p). This link lets airway remodelling reach bronchoconstriction (step #3), and so the wheeze and chest-tightness symptoms, and carries SIRT1 (step #6) to a symptom through SIRT1 lowers airway remodelling (already at the bar). Rendered as a second --steps file by render_step_chains.py. G3.8q-a adds beta2 agonist occupancy lowers bronchoconstriction, which carries step #10 (no DisMech link of its own) to the bronchoconstriction symptoms. See docs/g3-joins.md, 'G3.8q' and 'G3.8q-a'.",
   "context": "asthma",
-  "lean": { "imports": ["BioLean", "BioLean.Lib.Diseases.Asthma"], "namespace": "BioLean.Diseases.Asthma" },
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.Asthma"
+    ],
+    "namespace": "BioLean.Diseases.Asthma"
+  },
   "links": [
     {
       "id": "airwayRemodeling__bronchoconstriction",
@@ -15,6 +21,20 @@
         "name": "st_airwayRemodeling_bronchoconstriction",
         "text": "airway remodeling raises bronchoconstriction",
         "claim": ".effect s_airwayRemodeling .pos (.process s_bronchoconstriction)"
+      }
+    },
+    {
+      "id": "beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors__bronchoconstriction",
+      "agent": "Beta2 Agonist Occupancy of Airway Smooth Muscle Receptors",
+      "effect": "lowers",
+      "target": "Bronchoconstriction",
+      "meaning": "Beta2 agonist occupancy of airway smooth muscle receptors (a beta2-adrenergic agonist such as salbutamol/albuterol, terbutaline, formoterol, salmeterol, vilanterol or indacaterol binding or activating the beta2-adrenergic receptor, ADRB2, on airway or bronchial smooth muscle, or the cAMP/PKA signalling it triggers there) lowers bronchoconstriction: it relaxes airway smooth muscle, dilates the bronchi (bronchodilation), reverses or prevents airway narrowing or airway smooth muscle contraction, or protects against bronchoconstriction from a stimulus (methacholine, histamine, exercise, allergen). The quote must name a beta2 agonist or beta2-adrenergic receptor activation (or a named beta2 agonist drug) and airway smooth muscle relaxation, bronchodilation, or reduced bronchoconstriction or airway narrowing, and say that the first causes, produces or mediates the second, in asthma, an asthma model, isolated airway tissue or airway physiology in general. A trial result that names only lung function (FEV1, peak flow) or symptom control without bronchodilation or airway smooth muscle relaxation is not the link; nor is tolerance, a safety outcome, co-occurrence or a list of drug classes without the effect.",
+      "seed_pmids": [],
+      "need": 2,
+      "lean": {
+        "name": "st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction",
+        "text": "beta2 agonist occupancy of airway smooth muscle receptors lowers bronchoconstriction",
+        "claim": ".effect s_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors .neg (.process s_bronchoconstriction)"
       }
     }
   ]

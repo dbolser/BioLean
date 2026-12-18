@@ -8258,6 +8258,57 @@ genetic association.
 network is healthy, since its search returned only 1 paper; IFIH1 is one supporting paper short of the bar. Commands
 as G3.17g-a with the type_1_diabetes paths.
 
+## G3.8q-a: asthma, the beta2-agonist step link (steps 10 of 10)
+
+**Steps 9 to 10 of 10 (100.0 percent). Symptoms 4 of 8, treatments 17 of 35 and genes 10 of 124
+(8.1 percent) are unchanged, so genes still set asthma's lowest share and the G3 headline is
+unchanged.** This finishes G3.8q's open step: DisMech step #10, beta2 agonist occupancy, was the
+last step with no symptom link.
+
+**Hand step link** (`data/evidence/asthma_hand_step_links.json`, beside the G3.8q airway-remodelling
+link; statement in `Asthma/HandStepStatements.lean`, rendered as a second `--steps` file by
+`render_step_chains.py`). **Beta2 agonist occupancy of airway smooth muscle receptors lowers
+bronchoconstriction.** Step #10 reaches no symptom through DisMech's own links, so the hand link
+carries it to bronchoconstriction (step #3) and so to the wheeze and chest-tightness symptoms. The
+link's meaning asks for a beta2 agonist (or beta2-adrenoceptor activation, or a named beta2 agonist
+drug) and airway smooth muscle relaxation, bronchodilation or reduced bronchoconstriction, with the
+first stated to cause the second; it rejects lung-function-only outcomes (FEV1, peak flow),
+tolerance/desensitisation, and drug-class lists without the effect.
+
+It holds on **13 distinct supporting papers** (Haiku search at 48 papers, 17 sound; Opus rechecked
+every Haiku-sound quote, kept 13: 11253864, 11534891, 11802253, 24441871, 25799096, 29987243,
+33273813, 33364854, 37432742, 37490535, 41340126, 7912202, 9817738). Opus dropped two: 11956046
+(regular beta-agonist treatment *raises* exercise-induced bronchoconstriction, a tolerance result,
+wrong direction) and one of two 41340126 quotes. Many surviving quotes are general airway-physiology
+or COPD reviews (the link admits airway physiology in general, as the G3.8q links do): beta2-receptor
+activation to cAMP to airway smooth muscle relaxation (9817738, 25799096, 33364854), named-drug
+bronchodilation or bronchoprotection (formoterol 7912202/33273813/24441871, levalbuterol
+11253864/11802253, formoterol vs methacholine/histamine 37432742/33273813), and human precision-cut
+lung slice relaxation to vilanterol (41340126).
+
+**Caution.** No person has checked the marks. Two of the 13 papers (11956046's refuting quote aside)
+are tolerance-adjacent, but the sound quotes used state acute bronchodilation, not the tolerance
+finding.
+
+Rerun (cached, so free):
+
+    L=data/evidence/asthma; M=BioLean/Lib/Diseases/Asthma
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_hand_step_links.json --out $L/hand-steps \
+        --ids beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors__bronchoconstriction \
+        --searcher-model haiku --checker-model haiku --batch 2 --max-papers 48 --link-workers 1 --keep-earlier \
+        --rejected $L/hand-steps/rejected.tsv --lean $M/HandStepStatements.lean
+    # $L/hand-steps-opus/haiku-sound.tsv = the sound rows of $L/hand-steps/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_hand_step_links.json \
+        --quotes $L/hand-steps-opus/haiku-sound.tsv --out $L/hand-steps-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_hand_step_links.json --out $L/hand-steps \
+        --lean $M/HandStepStatements.lean --recheck $L/hand-steps-opus --rejected $L/hand-steps/rejected.tsv
+    uv run python scripts/diseases/render_step_chains.py \
+        --steps ${L}_links.json $M/Statements.lean \
+        --steps ${L}_hand_step_links.json $M/HandStepStatements.lean \
+        --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    uv run python scripts/coverage/g3.py --disease asthma
+
 ## G3.17g-a-next: MS and T1D gene links reread, TYK2 unstarved by a query-translation fix
 
 **Type 1 diabetes genes 0 to 2 of 31 (0.0 to 6.5 percent); MS genes unchanged at 1 of 15 (6.7 percent).** Europe
