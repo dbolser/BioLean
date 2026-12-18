@@ -8491,6 +8491,67 @@ Rerun (cached):
     # append $D/symptoms-opus-motor2/marks.tsv (no header) to $D/symptoms-opus-combined/marks.tsv
     # then review and skeleton_chains.py exactly as in G3.21a-d-c
 
+## G3.21a-d-i-a: Alzheimer's ABI3 turned down (off-brain), APH1B joins on the Serneels primary
+
+**Alzheimer's genes stay 9 of 51 (17.6 percent), genes still the lowest share, so the lowest share is
+unchanged — but the gene set is now in-brain-defensible.** ABI3 is turned down and APH1B joins in its place.
+Opus was searcher, extractor and checker throughout (Haiku refuses the biomedical prompt; Codex out of credits).
+Cost: ABI3 recheck ~$0 (PubMed title scan, no model calls) + APH1B search $1.42 + Serneels seed read $0.11 = ~$1.53.
+
+**ABI3 turned down: its senescence link does not hold in brain.** PR 311 (G3.21a-d-i) joined ABI3 ->
+step #22 Senescent Cell Accumulation on two quotes, both off-tissue: 21223585 (ABI3 induces senescence in
+thyroid/colon carcinoma cell lines) and 38062164 (ABI3 knockdown abolishes senescence in homocysteine-induced
+THP-1 macrophages, atherosclerosis). The in-brain recheck:
+- Both quotes are the correct gene ABI3 (HGNC:29859, "ABI family member 3"), **not** the distinct ABI3BP/TARSH
+  (the third ABI3-senescence paper, 18559958, is ABI3BP and never counted). So no wrong-gene error — the issue is
+  tissue.
+- PubMed has **0** papers linking ABI3 to senescence in brain/microglia/neuro/AD: `ABI3[tiab] AND senescen*[tiab]
+  AND (brain OR microglia* OR neuro* OR Alzheimer*)` = 0; `(ABI3 OR NESH) AND microglia* AND senescen*` = 0;
+  `ABI3 AND "cellular senescence"[tiab]` returns only 38062164, 21223585, 18560958. A scan of 19 in-brain/microglia
+  ABI3 papers (29259854 "Microglia express ABI3 in the brains of Alzheimer's disease", 34731000/36895556/35897046
+  Abi3-locus deletion in Aβ-amyloidosis mice, 42781759/42092345 the S212F microglial variant, 35275543 biomarker,
+  etc.) finds **none** that mention senescence: ABI3's brain role is microglial phagocytosis/motility and plaque
+  compaction (DisMech step #14-ish), a different step from senescent-cell accumulation. GO's "positive regulation
+  of cellular senescence" (GO:2000774, IMP) annotation that placed ABI3 on step #22 traces to the thyroid-carcinoma
+  work.
+- Verdict: for an Alzheimer's model, a generic-senescence step reached only by carcinoma and atherosclerotic-
+  macrophage mechanisms is not sound evidence that ABI3 drives senescent-cell accumulation in the AD brain. The link's
+  `meaning` permits off-tissue mechanism in the letter, but the brain recheck (the coordinator's decision for
+  G3.21a-d-i-a) is the disease-appropriate bar. **Both PMIDs recorded in `joins/rejected.tsv`**, so the statement
+  drops and g3.py no longer counts ABI3.
+
+**APH1B joins (2 brain papers): the Serneels 2009 primary.** APH1B -> step #1 Amyloid Plaque Formation had one
+sound quote after PR 311's 26-paper read (34732252, a mouse-AD-model background citation). A wider Opus search
+(48 papers, full text) surfaced a review (20232515) with two sound quotes, but both merely restate one primary
+study (Serneels et al. 2009) — weak for a "2 distinct papers" bar. So the primary itself, **19299585** (Serneels
+et al., *Science* 2009, "γ-secretase heterogeneity in the Aph1 subunit"), was read directly (seeds-only, full text):
+two in-brain sound quotes —
+- "a significant reduction in total Aβ peptide production in brain extracts from Aph1BC−/− mice, demonstrating the
+  important contribution of the Aph1B complex to total γ-secretase activity in the mouse brain";
+- "a massive amyloid burden, which was significantly lowered in APPPS1+/0;Aph1BC−/− mice ... a significant decrease
+  in Aβx–40 and Aβx–42 accumulation in Aph1BC−/− mice" (hippocampal extracts).
+
+  APH1B now joins on 19299585 + 34732252, both in mouse brain / a mouse AD model. **Caveat (honest):** both Serneels
+  quotes are the Aph1BC−/− double knockout (mouse Aph1c is a rodent-only paralog of human APH1B), so the loss is not
+  shown for Aph1b alone, though the paper's abstract attributes the effect specifically to the Aph1B complex and states
+  it "contributes to total γ-secretase activity in the human brain". 19299585 added to `G-APH1B` `seed_pmids` for
+  reproducibility; 20232515 (the review) is left unused.
+
+**Net effect.** ABI3 out (−1), APH1B in (+1): genes 9 of 51 (17.6 percent) unchanged, still Alzheimer's lowest share.
+The ~20 no-quote genes (APOE, APP, CLU, TREM2, CD33, PLCG2, ...) remain the real gene ceiling; several were refuted or
+contested on full text (G3.17d-a), so the next gene gains are scarce. No person has checked the marks.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers/joins
+    # ABI3's two PMIDs are in $D/rejected.tsv; 19299585 is a G-APH1B seed and its two sound rows
+    # (G-APH1B-07, -08) are appended to $D/marks.tsv.
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --recheck data/evidence/alzheimers/joins-opus-combined/marks.tsv --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
 ## G3.21a-d-i: Alzheimer's cheapest gene gains on PMC full text (ABI3, GRN join)
 
 **Alzheimer's genes 7 -> 9 of 51 (13.7 -> 17.6 percent); genes still the lowest share, so this lifts Alzheimer's
