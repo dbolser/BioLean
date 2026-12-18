@@ -493,6 +493,25 @@ def test_g2_19f_reviews_round_rereads_processes_not_cells():
     assert ('CL:0000084', 'GO:0002517') in got  # T cell tolerance induction, though T cell has other functions
 
 
+def test_g2_19f_reviews_round_rereads_mouse_only_processes():
+    """A process counts on a human or unstated quote only, so the reviews round rereads one whose only confirmed
+    quotes are mouse (G2.19f-a; CodeRabbit on PR 283), and each statement carries its processes' GO definitions."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import cell_quotes as cq
+    assert 'mouse' not in cq.PROCESS_SPECIES and set(cq.PROCESS_SPECIES) < set(cq.ic.QUOTE_SPECIES)
+    rnd, path = cq.block_round('G2.19f batch 3')
+    assert rnd in cq.ROUNDS and path == DATA / 'cell_g2.19f3_review_links.json'
+    links = json.loads(path.read_text(encoding='utf-8'))['links']
+    got = {(k['cell'], o['curie']) for k in links for o in k['objects'].values()}
+    # B cell and macrophage tolerance induction, lymphocyte mediated immunity: mouse quotes only after batch 3
+    assert {('CL:0000236', 'GO:0002514'), ('CL:0000235', 'GO:0010931'), ('CL:0000542', 'GO:0002449')} <= got
+    for f in (path, DATA / 'cell_g2.19f2_review_links.json'):
+        for k in json.loads(f.read_text(encoding='utf-8'))['links']:
+            assert all(f'What {t} is: ' in k['meaning'] for t in k['targets'])
+    have = cq.confirmed_elsewhere('g2.19f3-reviews')  # mouse included: the cells share counts them
+    assert ('CL:0000236', 'function', 'GO:0002514') in have
+
+
 def test_gate_links_pair_each_sample_cell_with_its_candidate_function():
     """G2.18g: every cell of the sample block has an is_a and a marker statement in the gate links and a function
     statement in the candidate links; no two kin cells of the block share a candidate GO process (D9)."""
