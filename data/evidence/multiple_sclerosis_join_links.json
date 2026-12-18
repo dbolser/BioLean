@@ -26,7 +26,11 @@
         "claim": ".effect g_cblb .neg (.phenotype s_demyelination)"
       },
       "seed_pmids": [
-        "40101708"
+        "40101708",
+        "10646608",
+        "20668237",
+        "15308098",
+        "18227156"
       ],
       "need": 2
     },
@@ -105,7 +109,9 @@
       },
       "seed_pmids": [
         "2017177",
-        "20484083"
+        "20484083",
+        "21638273",
+        "39080124"
       ],
       "need": 2
     },
@@ -183,6 +189,12 @@
         "text": "TNFSF14 raises autoreactive T cell activation that drives demyelination",
         "claim": ".effect g_tnfsf14 .pos (.phenotype s_demyelination)"
       },
+      "seed_pmids": [
+        "10754304",
+        "12070288",
+        "11748260",
+        "19426226"
+      ],
       "need": 2
     },
     {
