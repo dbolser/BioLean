@@ -50,16 +50,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-## Ready
-
-- **G3.13n-e Parkinson's: cogwheel rigidity off resting tremor, shuffling gait's second paper, istradefylline** (small;
-  from G3.13n-d). Symptoms 38 of 58 (65.5 percent) set Parkinson's lowest share; treatments 22 of 27 (81.5). G3.13n-d
+- **G3.13n-e Parkinson's: cogwheel rigidity off resting tremor, shuffling gait's second paper, istradefylline** (small; from G3.13n-d). **Claimed: Opus 5.5, branch t3/g3-13n-e-parkinsons-rigidity, 2026-12-18.** Symptoms 38 of 58 (65.5 percent) set Parkinson's lowest share; treatments 22 of 27 (81.5). G3.13n-d
   joined mask-like facies off bradykinesia (2 papers) and trihexyphenidyl (2) and benztropine (4) by the Opus rerun.
   Next: (a) cogwheel rigidity off resting tremor (33923397: "superimposed tremor ... gives rise to 'cog wheel' rigidity
   in PD"; rigidity -> cogwheel has 1 paper), chained onto circuit -> resting tremor; (b) shuffling gait off hypokinesia
   has 1 paper (36590154): rerun at 48 papers with seeds; (c) istradefylline (no sound quote, G3.8) by the same Opus
   rerun. Shuffling gait off bradykinesia and gait imbalance off postural instability found no quote in 24 papers: drop
   unless a seed turns up. `docs/g3-joins.md`, "G3.13n-d".
+
+## Ready
+
 - **G3.15p-gaucher-next-b Gaucher disease: place the likely-reachable unplaced symptoms** (small; from
   G3.15p-gaucher-next-a). Symptoms 17 of 147 (11.6 percent). A random 10 of the 110 unplaced gave 3 joins, so about 30
   may be reachable. Place by hand and search, as G3.15p-gaucher-next-a: epistaxis, petechiae, purpura, bruising
