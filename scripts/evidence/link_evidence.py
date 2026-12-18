@@ -64,6 +64,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import functools
 import hashlib
 import html
 import http.client
@@ -221,7 +222,7 @@ BUSY = frozenset({429, 502, 503, 504})  # Europe PMC's busy answers: wait and as
 
 
 def urllib_fetch(url: str, tries: int = 8, other_tries: int = 3, sleep: Callable[[float], None] = time.sleep,
-                 open_url: Callable[..., Any] | None = None) -> str | None:
+                 open_url: Callable[..., Any] | None = None, timeout: float = 60) -> str | None:
     """The body of `url`, or None for 400 and 404. A busy server (429, 502, 503, 504) is asked again after 1, 2, 4 ...
     seconds (at most 60; the server's Retry-After when longer), `tries` times in all: about four minutes, since Europe PMC answers
     503 for minutes at a time under load. Any other error (a 500, which Europe PMC gives for some full texts every
@@ -232,7 +233,7 @@ def urllib_fetch(url: str, tries: int = 8, other_tries: int = 3, sleep: Callable
         wait = min(60.0, 2.0**attempt)
         last = attempt == tries - 1
         try:
-            with (open_url or urllib.request.urlopen)(req, timeout=60) as r:
+            with (open_url or urllib.request.urlopen)(req, timeout=timeout) as r:
                 return r.read().decode("utf-8")
         except urllib.error.HTTPError as e:
             if e.code in (400, 404):
@@ -251,6 +252,13 @@ def urllib_fetch(url: str, tries: int = 8, other_tries: int = 3, sleep: Callable
         print(f"No answer ({url[:80]}); retry {attempt + 1} in {wait:.0f} s", file=sys.stderr)
         sleep(wait)
     raise AssertionError("unreachable: the last attempt returns or raises")
+
+
+# Europe PMC's full texts are asked once with a short timeout: PMC's copy (efetch, about 0.4 s) stands in for any
+# failure, and on 2026-12-18 fullTextXML connected but never answered, which cost 3 minutes a run (G3.24-b).
+TEXT_TIMEOUT = 15
+quick_fetch: Fetch = functools.partial(urllib_fetch, tries=1, timeout=TEXT_TIMEOUT)
+TEXT_SOURCES = ("europepmc", "pmc")
 
 
 def is_down(e: Exception) -> bool:
@@ -372,16 +380,25 @@ class EuropePMC:
     rerun gives the same papers and later steps read it unchanged. Full texts fall back on their own (`full_text`):
     Europe PMC's full-text service can be silent while its search still answers (2026-12-17). With `refetch_pubmed`,
     a search whose cached answer came from PubMed asks Europe PMC again (while it answers), and its answer replaces the
-    record: the rerun once Europe PMC is back."""
+    record: the rerun once Europe PMC is back.
+
+    `text_from="pmc"` (or `BIOLEAN_FULL_TEXT=pmc`) reads uncached full texts from PMC from the start, never asking
+    Europe PMC's full-text service; cached texts from either source are read as before (G3.24-b). `text_fetch` asks
+    Europe PMC for a full text; by default once, with a 15 s timeout, since PMC can stand in."""
 
     def __init__(self, cache: Cache, fetch: Fetch = urllib_fetch, pubmed: PubMed | None = None,
-                 refetch_pubmed: bool = False):  # fmt: skip
+                 refetch_pubmed: bool = False, text_from: str | None = None, text_fetch: Fetch | None = None):  # fmt: skip
         self.cache, self.fetch, self.refetch_pubmed = cache, fetch, refetch_pubmed
+        self.text_fetch = text_fetch or (quick_fetch if fetch is urllib_fetch else fetch)
         self.pubmed = pubmed or PubMed(fetch)
+        text_from = text_from or os.environ.get("BIOLEAN_FULL_TEXT") or "europepmc"
+        if text_from not in TEXT_SOURCES:
+            raise ValueError(f"full-text source {text_from!r}: expected one of {', '.join(TEXT_SOURCES)}")
         # Europe PMC's search failed with 5xx or no answer in this run: ask NCBI straight away. `BIOLEAN_EPMC_DOWN=1`
         # starts down, so the whole run goes to NCBI from the first query without waiting out the retries.
         self.down = os.environ.get("BIOLEAN_EPMC_DOWN", "") == "1"
-        self.text_down = False  # Europe PMC's full texts were busy or silent in this run: read PMC's copies instead
+        # Europe PMC's full texts were busy or silent in this run, or PMC was chosen: read PMC's copies instead
+        self.text_down = text_from == "pmc"
         self.failed: set[str] = set()  # full texts the server failed to serve in this run: not asked again
 
     def _went_down(self, e: Exception) -> None:
@@ -395,11 +412,11 @@ class EuropePMC:
             return None
         return hit
 
-    def _get(self, url: str) -> str | None:
+    def _get(self, url: str, fetch: Fetch | None = None) -> str | None:
         hit = self._cached(url)
         if hit is not None:
             return hit["body"]
-        body = self.fetch(url)
+        body = (fetch or self.fetch)(url)
         self.cache.put("http", _key(url), {"url": url, "body": body})
         return body
 
@@ -443,7 +460,7 @@ class EuropePMC:
             return hit["body"] if hit is not None else None
         if not (self.down or self.text_down):
             try:
-                return self._get(url)
+                return self._get(url, self.text_fetch)
             except NET_ERRORS as e:  # HTTPError is a URLError
                 if isinstance(e, urllib.error.HTTPError) and e.code not in BUSY:  # this one paper
                     print(f"Europe PMC: no full text for {pmcid} ({e}); asking PMC", file=sys.stderr)
@@ -1309,7 +1326,8 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     if searcher is None or checker is None:
         searcher, checker, extractor = make_models(a, cache)
     extractor = extractor or searcher
-    epmc = epmc or EuropePMC(cache, refetch_pubmed=getattr(a, "refetch_pubmed", False))
+    epmc = epmc or EuropePMC(cache, refetch_pubmed=getattr(a, "refetch_pubmed", False),
+                             text_from=getattr(a, "full_text", None))  # fmt: skip
     rejected = load_rejections(Path(a.rejected) if getattr(a, "rejected", None) else None)
     recheck = load_recheck(Path(a.recheck) if getattr(a, "recheck", None) else None, Path(a.out))
     calls = start_pending(a, searcher, checker, extractor)
@@ -1365,7 +1383,7 @@ def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropeP
     links, lean_cfg = load_links(Path(a.links), a.ids.split(",") if a.ids else None)
     if checker is None:
         checker = CachedModel(ClaudeCLI(a.checker_model), cache)
-    epmc = epmc or EuropePMC(cache)
+    epmc = epmc or EuropePMC(cache, text_from=getattr(a, "full_text", None))
     given = [r for r in read_tsv(Path(a.quotes)) if r["link"] in {k.id for k in links}]
     calls = start_pending(a, checker)
     rows, per_link, waiting = [], [], []
@@ -1437,6 +1455,9 @@ def parser() -> argparse.ArgumentParser:
         s.add_argument("--workers", type=int, default=4, help="checker calls in parallel")
         s.add_argument("--cache", default=str(DEFAULT_CACHE))
         s.add_argument("--no-cache", action="store_true")
+        s.add_argument("--full-text", choices=TEXT_SOURCES,
+                       help="where uncached full texts come from: europepmc (default; PMC when it fails) or pmc, "
+                            "NCBI's efetch from the start (also BIOLEAN_FULL_TEXT=pmc; G3.24-b)")
         s.add_argument("--pending", help="write uncached model calls to this file instead of running them "
                                          "(biolean/model_calls.py); links that wait write no marks")  # fmt: skip
         if name == "run":
