@@ -50,6 +50,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- C16-b split `A_kinds` and `B_leave_one_out` per filter entry (Opus, branch t3/213f4f83, 2026-12-18)
 - G2.9h-b symptoms from case reports, the remaining genes (Opus, coordinator 2026-12-18 00:3x UTC)
 - G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
 
@@ -60,13 +61,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **C19-b Point old "see CHANGELOG <date>" references at fragments** (tiny, optional; from C19). Docs and Lean comments
   say "CHANGELOG 2026-10-27 (M1)"; `ls changelog.d/2026-10-27-*` finds them, so only fix if someone gets lost. Lean
   comments left alone on purpose (editing `Derivation.lean` rebuilds most of the library).
-- **C16-b Split `A_kinds` and `B_leave_one_out` below one kernel check per conjunct** (code, small; from C16-a, PR
-  274). `Attack.Neurogenesis` now peaks 6.6 GiB on `A_kinds` (6.5 alone) and `B_leave_one_out` (6.2): each conjunct
-  is a `List.filter` over 33 papers or 20 attacks, which `decide_each` cannot split, so one conjunct is still one
-  kernel check. A `decide_each` step that turns `l.filter p = r` into one check per entry would cut it further.
-  The other Attack and Attack2 modules were not measured (`Attack2.Amyloid` ran at 6.5 GB on 2026-12-17).
-  **Next step:** measure each theorem alone with the C16-a script (CHANGELOG C16-a), then split the filters.
-
 - **G3.15ad-c Phenylketonuria: a mapping row for hyperphenylalaninemia** (tiny; from G3.15ad-b, PR 261). The checklist
   symptom HP:0004923 is the DisMech step "Hyperphenylalaninemia" by name; add the row to a new
   `data/diseases/mappings/phenylketonuria.tsv` when its links get statements (none yet), so `step_symptom_reached` joins it.
