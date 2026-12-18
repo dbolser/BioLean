@@ -50,6 +50,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-n Colorectal: raise the gene floor past symptoms** (Opus, t3/colorectal-gene-share-g3-21a, 2026-12-18).
+  Genes 7 of 55 (12.7) set the floor; symptoms sit at 14.8. Chasing the 4 one-support genes (APC, SMAD4, SMAD7,
+  TGFBR2) with the wider Opus search (G3.17e-a-next method) to get 2 more to the 2-paper bar; TGFBR2's output also
+  settles the G3.17e-a-next-tgfbr2 sign decision. Folds in G3.17e-a-next-audit and -tgfbr2.
+
 ## Ready
 
 - **G3.13n-a Parkinson's: frequent falls one paper short; myoclonus's intrinsic route** (small; from G3.13n). Symptoms
