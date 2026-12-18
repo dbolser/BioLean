@@ -361,4 +361,12 @@ def st_stromalInflammatorySecretome_boneRemodelingImbalance : Statement where
     { pmid := 43061417, year := 2026, kind := .review, polarity := .supports, note := "Cellular senescence has emerged as a key driver of age-related bone loss, with senescent osteoprogenitors, osteocytes, and marrow stromal cells adopting a pro-inflammatory senescence-associated secretory phenotype (SASP) that disrupts bone remodeling." }
   ]
 
+def st_anemia_fatigue : Statement where
+  id := "st_anemia_fatigue"
+  text := "anemia raises fatigue"
+  claim := .effect p_anemia .pos (.phenotype p_fatigue)
+  evidence := [
+    { pmid := 43005340, year := 2026, kind := .observational, polarity := .supports, note := "Anemia is also often characterized by clinical manifestations such as breathlessness and fatigue (37)." }
+  ]
+
 end BioLean.Diseases.GaucherDisease
