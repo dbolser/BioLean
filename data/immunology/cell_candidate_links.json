@@ -5381,6 +5381,416 @@
    }
   },
   {
+   "id": "CL_0000084-function",
+   "kind": "cell",
+   "agent": "T cell",
+   "effect": "function",
+   "targets": [
+    "T cell tolerance induction",
+    "T cell extravasation",
+    "T cell antigen processing and presentation",
+    "T cell mediated immune response to tumor cell"
+   ],
+   "need": 1,
+   "meaning": "A type of lymphocyte whose defining characteristic is the expression of a T cell receptor complex. Also called: T lymphocyte; T-cell; T-lymphocyte.",
+   "seed_pmids": [
+    "16551263",
+    "11417857",
+    "15120183",
+    "16730260"
+   ],
+   "cell": "CL:0000084",
+   "objects": {
+    "T cell tolerance induction": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002517"
+    },
+    "T cell extravasation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0072683"
+    },
+    "T cell antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002457"
+    },
+    "T cell mediated immune response to tumor cell": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002424"
+    }
+   }
+  },
+  {
+   "id": "CL_0000899-function2",
+   "kind": "cell",
+   "agent": "T-helper 17 cell",
+   "effect": "function",
+   "targets": [
+    "T-helper 17 cell chemotaxis"
+   ],
+   "need": 1,
+   "meaning": "CD4-positive, alpha-beta T cell with the phenotype RORgamma-t-positive, CXCR3-negative, CCR6-positive, and capable of producing IL-17. Also called: helper T cell type 17; IL-17-producing CD4+ T helper; T helper cells type 17; T(H)-17 cell; Th17 CD4+ T cell; Th17 cell; Th17 T cell; Th17 T lymphocyte; Th17 T-cell; Th17 T-lymphocyte.",
+   "seed_pmids": [
+    "20303875",
+    "20969597",
+    "22343568",
+    "29180490",
+    "18663128",
+    "32079746"
+   ],
+   "cell": "CL:0000899",
+   "objects": {
+    "T-helper 17 cell chemotaxis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0035705"
+    }
+   }
+  },
+  {
+   "id": "CL_0000784-function2",
+   "kind": "cell",
+   "agent": "plasmacytoid dendritic cell",
+   "effect": "function",
+   "targets": [
+    "plasmacytoid dendritic cell chemotaxis"
+   ],
+   "need": 1,
+   "meaning": "A dendritic cell type of distinct morphology, localization, and surface marker expression (CD123-positive) from other dendritic cell types and associated with early stage immune responses, particularly the release of physiologically abundant amounts of type I interferons in response to infection. Also called: interferon-producing cell; IPC; lymphoid dendritic cell; pDC; plasmacytoid cell; plasmacytoid monocyte; plasmacytoid T cell; T-associated plasma cell.",
+   "seed_pmids": [
+    "15159375",
+    "15814331",
+    "15549123",
+    "17332250",
+    "17850486",
+    "20304825",
+    "33481643"
+   ],
+   "cell": "CL:0000784",
+   "objects": {
+    "plasmacytoid dendritic cell chemotaxis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002410"
+    }
+   }
+  },
+  {
+   "id": "CL_0000097-function2",
+   "kind": "cell",
+   "agent": "mast cell",
+   "effect": "function",
+   "targets": [
+    "mast cell migration"
+   ],
+   "need": 1,
+   "meaning": "A cell that is found in almost all tissues containing numerous basophilic granules and capable of releasing large amounts of histamine and heparin upon activation. Progenitors leave bone marrow and mature in connective and mucosal tissue. Mature mast cells are found in all tissues, except the bloodstream. Their phenotype is CD117-high, CD123-negative, CD193-positive, CD200R3-positive, and FceRI-high. Stem-cell factor (KIT-ligand; SCF) is the main controlling signal of their survival and development. Also called: histaminocyte; labrocyte; mastocyte.",
+   "seed_pmids": [
+    "24152847",
+    "15153310",
+    "16455980",
+    "19671378",
+    "21236338",
+    "9354811",
+    "2407143",
+    "32079746",
+    "21112036",
+    "24745676",
+    "32625213"
+   ],
+   "cell": "CL:0000097",
+   "objects": {
+    "mast cell migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0097531"
+    }
+   }
+  },
+  {
+   "id": "CL_0000235-function2",
+   "kind": "cell",
+   "agent": "macrophage",
+   "effect": "function",
+   "targets": [
+    "macrophage migration"
+   ],
+   "need": 1,
+   "meaning": "A mononuclear phagocyte present in variety of tissues, typically differentiated from monocytes, capable of phagocytosing a variety of extracellular particulate material, including immune complexes, microorganisms, and dead cells. Also called: histiocyte.",
+   "seed_pmids": [
+    "25749876",
+    "16213494",
+    "1919437",
+    "11133773",
+    "15832085",
+    "18987360",
+    "28002629",
+    "29150219"
+   ],
+   "cell": "CL:0000235",
+   "objects": {
+    "macrophage migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:1905517"
+    }
+   }
+  },
+  {
+   "id": "CL_0000771-function2",
+   "kind": "cell",
+   "agent": "eosinophil",
+   "effect": "function",
+   "targets": [
+    "eosinophil migration",
+    "eosinophil mediated immunity"
+   ],
+   "need": 1,
+   "meaning": "Any of the immature or mature forms of a granular leukocyte with a nucleus that usually has two lobes connected by one or more slender threads of chromatin, and cytoplasm containing coarse, round granules that are uniform in size and which can be stained by the dye eosin. Eosinophils are CD9-positive, CD191-positive, and CD193-positive. Also called: eosinocyte; eosinophilic granulocyte; eosinophilic leucocyte; eosinophilic leukocyte.",
+   "seed_pmids": [
+    "10914487",
+    "1662676",
+    "2407143",
+    "8548038",
+    "19815714"
+   ],
+   "cell": "CL:0000771",
+   "objects": {
+    "eosinophil migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0072677"
+    },
+    "eosinophil mediated immunity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002447"
+    }
+   }
+  },
+  {
+   "id": "CL_0000912-function2",
+   "kind": "cell",
+   "agent": "helper T cell",
+   "effect": "function",
+   "targets": [
+    "helper T cell extravasation",
+    "helper T cell diapedesis"
+   ],
+   "need": 1,
+   "meaning": "A effector T cell that provides help in the form of secreted cytokines to other immune cells. Also called: helper T lymphocyte; helper T-cell; helper T-lymphocyte; T-helper cell.",
+   "seed_pmids": [
+    "18395547"
+   ],
+   "cell": "CL:0000912",
+   "objects": {
+    "helper T cell extravasation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0035684"
+    },
+    "helper T cell diapedesis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0035685"
+    }
+   }
+  },
+  {
+   "id": "CL_0000767-function2",
+   "kind": "cell",
+   "agent": "basophil",
+   "effect": "function",
+   "targets": [
+    "serotonin secretion by basophil",
+    "basophil mediated immunity"
+   ],
+   "need": 1,
+   "meaning": "Any of the immature or mature forms of a granular leukocyte that in its mature form has an irregularly shaped, pale-staining nucleus that is partially constricted into two lobes, and with cytoplasm that contains coarse, bluish-black granules of variable size. Basophils contain vasoactive amines such as histamine and serotonin, which are released on appropriate stimulation. A basophil is CD123-positive, CD193-positive, CD203c-positive, and FceRIa-positive. Also called: basophilic leucocyte; basophilic leukocyte.",
+   "seed_pmids": [
+    "11927641",
+    "19741522",
+    "21236338",
+    "9933081"
+   ],
+   "cell": "CL:0000767",
+   "objects": {
+    "serotonin secretion by basophil": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002556"
+    },
+    "basophil mediated immunity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002560"
+    }
+   }
+  },
+  {
+   "id": "CL_0000236-function2",
+   "kind": "cell",
+   "agent": "B cell",
+   "effect": "function",
+   "targets": [
+    "B cell antigen processing and presentation following pinocytosis"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte of B lineage that is capable of B cell mediated immunity. Also called: B lymphocyte; B-cell; B-lymphocyte.",
+   "seed_pmids": [
+    "7543530",
+    "24890772",
+    "25827019",
+    "31892341",
+    "6364822",
+    "33324003"
+   ],
+   "cell": "CL:0000236",
+   "objects": {
+    "B cell antigen processing and presentation following pinocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002421"
+    }
+   }
+  },
+  {
+   "id": "CL_0000766-function",
+   "kind": "cell",
+   "agent": "myeloid leukocyte",
+   "effect": "function",
+   "targets": [
+    "myeloid leukocyte migration"
+   ],
+   "need": 1,
+   "meaning": "A cell of the monocyte, granulocyte, or mast cell lineage.",
+   "seed_pmids": [
+    "22342843",
+    "24157461"
+   ],
+   "cell": "CL:0000766",
+   "objects": {
+    "myeloid leukocyte migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0097529"
+    }
+   }
+  },
+  {
+   "id": "CL_0000129-function2",
+   "kind": "cell",
+   "agent": "microglial cell",
+   "effect": "function",
+   "targets": [
+    "microglial cell migration"
+   ],
+   "need": 1,
+   "meaning": "A transcriptomically distinct central nervous system macrophage found in the parenchyma of the central nervous system. Marker include CD11b-positive, F4/80-positive, and CD68-positive. Also called: brain-resident macrophage; hortega cells; microgliocyte.",
+   "seed_pmids": [
+    "19100238",
+    "11517395",
+    "12430718",
+    "14561199",
+    "14612429",
+    "16177057",
+    "19461673",
+    "2089275",
+    "23616747"
+   ],
+   "cell": "CL:0000129",
+   "objects": {
+    "microglial cell migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:1904124"
+    }
+   }
+  },
+  {
+   "id": "CL_0000775-function",
+   "kind": "cell",
+   "agent": "neutrophil",
+   "effect": "function",
+   "targets": [
+    "neutrophil mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "Any of the immature or mature forms of a granular leukocyte that in its mature form has a nucleus with three to five lobes connected by slender threads of chromatin, and cytoplasm containing fine inconspicuous granules and stainable by neutral dyes. Also called: neutrocyte; neutrophil leucocyte; neutrophil leukocyte; neutrophilic leucocyte; neutrophilic leukocyte.",
+   "seed_pmids": [
+    "22197976",
+    "24562309",
+    "25827019"
+   ],
+   "cell": "CL:0000775",
+   "objects": {
+    "neutrophil mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0070942"
+    }
+   }
+  },
+  {
+   "id": "CL_0000542-function",
+   "kind": "cell",
+   "agent": "lymphocyte",
+   "effect": "function",
+   "targets": [
+    "establishment of lymphocyte polarity"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte is a leukocyte commonly found in the blood and lymph that has the characteristics of a large nucleus, a neutral staining cytoplasm, and prominent heterochromatin.",
+   "seed_pmids": [
+    "11244041",
+    "12615889",
+    "18025161"
+   ],
+   "cell": "CL:0000542",
+   "objects": {
+    "establishment of lymphocyte polarity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001767"
+    }
+   }
+  },
+  {
+   "id": "CL_0000545-function2",
+   "kind": "cell",
+   "agent": "T-helper 1 cell",
+   "effect": "function",
+   "targets": [
+    "T-helper 1 cell extravasation",
+    "T-helper 1 cell diapedesis"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, alpha-beta T cell that has the phenotype T-bet-positive, CXCR3-positive, CCR6-negative, and is capable of producing interferon-gamma. Also called: helper T cell type 1; T helper cells type 1; T(H)-1 cell; Th1 CD4+ T cell; Th1 cell; Th1 T cell; Th1 T lymphocyte; Th1 T-cell; Th1 T-lymphocyte.",
+   "seed_pmids": [
+    "10477596",
+    "19375293",
+    "20303875",
+    "22343568",
+    "29180490"
+   ],
+   "cell": "CL:0000545",
+   "objects": {
+    "T-helper 1 cell extravasation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0035687"
+    },
+    "T-helper 1 cell diapedesis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0035688"
+    }
+   }
+  },
+  {
+   "id": "CL_0000893-function",
+   "kind": "cell",
+   "agent": "thymocyte",
+   "effect": "function",
+   "targets": [
+    "thymocyte migration"
+   ],
+   "need": 1,
+   "meaning": "An immature T cell located in the thymus. Also called: thymic lymphocyte.",
+   "seed_pmids": [
+    "12415312"
+   ],
+   "cell": "CL:0000893",
+   "objects": {
+    "thymocyte migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0072679"
+    }
+   }
+  },
+  {
    "id": "CL_0002444-function",
    "kind": "cell",
    "agent": "Ly49H-positive natural killer cell, mouse",

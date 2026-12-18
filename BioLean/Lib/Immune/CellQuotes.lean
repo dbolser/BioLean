@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-354 statements on 205 cells. No person has checked these marks. -/
+385 statements on 205 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -64,7 +64,13 @@ def quoted_CL_0000084 : List Statement × List Statement × List Statement :=
      quote 42358992 2026 "CD5 is a glycoprotein receptor found on the surface of T cells that serves as a coinhibitory receptor that attenuates TCR signaling, and its immunoregulatory role has yet to be investigated in the context of periodontitis." "not stated",
      quote 42358992 2026 "CD5 is glycoprotein found on the surface of T cells and a subset of mature B cells, B1a cells." "not stated",
      quote 43113785 2026 "The pan-T cell marker CD5 is a glycoprotein of the scavenger receptor cysteine-rich protein domain family." "not stated"]],
-   [])
+   [qCapableOfProcess CL_0000084 GO_0002424
+    [quote 20303878 2010 "Similar to TAMs, the tumor-promoting functions of T lymphocytes are mediated by cytokines, whereas both cytokines and cytotoxic mechanisms mediate the anti-tumorigenic functions of T lymphocytes (Lin and Karin, 2007; Swann and Smyth, 2007)." "not stated",
+     quote 42975116 2026 "Apart from indirect APC-to-T immunostimulatory pathways, these nanomedicines directly act on T cells and reinforce their antitumor functions, including activation, trafficking, infiltration, and tumor-killing capabilities." "not stated"],
+   qCapableOfProcess CL_0000084 GO_0072683
+    [quote 43032451 2026 "Downregulation of endothelial adhesion molecules impairs T cell traversal across the vessel wall, resulting in an immunologically “cold” tumor with immune exclusion." "not stated"],
+   qMouseCapableOfProcess CL_0000084 GO_0072683
+    [quote 42419429 2026 "We also find, in a murine major-MHC-mismatched lung transplant model of IRI, that targeting TRPV4 activity prevents T cell extravasation, reduces donor-antigen-specific T cell activation, and promotes immunosuppression-mediated allograft acceptance." "mouse" (some Taxa.mouse)]])
 
 /-- granulocyte: lineage, markers, functions -/
 def quoted_CL_0000094 : List Statement × List Statement × List Statement :=
@@ -82,7 +88,21 @@ def quoted_CL_0000097 : List Statement × List Statement × List Statement :=
     [quote 9354811 1997 "Mast cell activation may also be followed by the synthesis of chemokines and cytokines." "not stated",
      quote 15153310 2004 "In addition, the synthesis and expression of a plethora of cytokines and chemokines (such as granulocyte-macrophage colony-stimulating factor [GM-CSF], interleukin-1 [IL-1], IL-3, IL-5, tumor necrosis factor-alpha [TNF-alpha], and the chemokines IL-8, regulated upon activation normal T cell expressed and secreted [RANTES], monocyte chemotactic protein-1 [MCP-1], and eotaxin) by mast cells can influence eosinophil biology." "human",
      quote 32625213 2020 "(A) MCs secrete different cytokines/inflammatory mediators into the tumor microenvironment." "not stated",
-     quote 32625213 2020 "In the process of B cell differentiation to IgE-secreting plasma cells, the MCs secrete interleukins-4,−5, and−10, all of which are crucial for this process." "not stated"]])
+     quote 32625213 2020 "In the process of B cell differentiation to IgE-secreting plasma cells, the MCs secrete interleukins-4,−5, and−10, all of which are crucial for this process." "not stated"],
+   qCapableOfProcess CL_0000097 GO_0097531
+    [quote 15879427 2005 "Human lung mast cell migration was induced by airway smooth muscle cultures predominantly through activation of CXCR3." "human",
+     quote 15999095 2005 "In an autocrine manner, through interactions with different G-protein-coupled receptors, S1P also enhances optimal mast-cell migration and release of pro-inflammatory mediators in allergic reactions." "not stated",
+     quote 16760571 2006 "Stem cell factor (SCF) is a major chemotactic factor for mast cells and their progenitors." "not stated",
+     quote 18524989 2008 "Low concentrations of SCF efficiently induced the chemotactic migration of mast cells." "not stated",
+     quote 23633481 2013 "Tumor cells promoted mast cell migration." "not stated",
+     quote 24152847 2013 "Ang1, but not Ang2, induced migration of mast cells through the engagement of Tie2." "human",
+     quote 32625213 2020 "Cytoskeletal rearrangement is required for cell migration and microtubule-dependent degranulation of MCs." "not stated",
+     quote 40177422 2025 "In rhinitis, mast cells in the lamina propria can migrate toward the mucosal surface due to repeated allergen exposure." "not stated",
+     quote 40743264 2025 "In addition, migration was mediated by the S1P1 receptor rather than S1P2 and by sphingosine kinase 1, indicating a role of S1P1 in mast cell migration induced by microvesicles derived from activated T cells." "human",
+     quote 41481277 2026 "Cystamine potently inhibited histamine-induced mast cell migration (IC 50 = 440 nM) without affecting stem cell factor-induced migration, indicating pathway specificity." "not stated",
+     quote 41872444 2026 "Transwell migration assays revealed that HP infection promoted mast cell migration in comparison with the Normal group, which was markedly suppressed upon FOS knockdown (Figure 5A)." "human"],
+   qMouseCapableOfProcess CL_0000097 GO_0097531
+    [quote 40983458 2025 "OXP-induced mast cell migration was inhibited by repeated oral administration of APT." "mouse" (some Taxa.mouse)]])
 
 /-- mononuclear phagocyte: lineage, markers, functions -/
 def quoted_CL_0000113 : List Statement × List Statement × List Statement :=
@@ -99,7 +119,13 @@ def quoted_CL_0000129 : List Statement × List Statement × List Statement :=
     [quote 7705219 1994 "Although microglial cytotoxicity may cause bystander damage, e.g. in ischemia, there is little evidence to support the view that microglial activation per se is pathogenic." "not stated",
      quote 12897065 2003 "Inhibition of inflammatory activation of microglia by wogonin led to the reduction in microglial cytotoxicity toward cocultured PC12 cells, supporting a neuroprotective role for wogonin in vitro." "not stated"],
    qMouseCapableOfProcess CL_0000129 GO_0090634
-    [quote 17886232 2008 "The extract also protected nerve growth factor-differentiated PC12 cells against microglial cytotoxicity, indicating that the ethanol extract of A. asiatica may be neuroprotective by inhibiting microglial neurotoxicity." "mouse" (some Taxa.mouse)]])
+    [quote 17886232 2008 "The extract also protected nerve growth factor-differentiated PC12 cells against microglial cytotoxicity, indicating that the ethanol extract of A. asiatica may be neuroprotective by inhibiting microglial neurotoxicity." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000129 GO_1904124
+    [quote 37735487 2023 "To recover from injury or damage, clones of microglia are reorganized by microglial cell migration and cell death." "not stated"],
+   qMouseCapableOfProcess CL_0000129 GO_1904124
+    [quote 21209080 2011 "We show here that high S100B stimulates murine microglia migration in Boyden chambers via RAGE-dependent activation of Src kinase, Ras, PI3K, MEK/ERK1/2, RhoA/ROCK, Rac1/JNK/AP-1, Rac1/NF-κB, and, to a lesser extent, p38 MAPK." "mouse" (some Taxa.mouse),
+     quote 38281554 2024 "The migration ability of microglia was inhibited by Pb." "mouse" (some Taxa.mouse),
+     quote 41664690 2026 "Collectively, our study has revealed that stiff matrix regulates drives microglial cell migration through the Piezo1/Ca 2+ /AKT/cofilin signaling axis-regulated F-actin reassembly." "mouse" (some Taxa.mouse)]])
 
 /-- macrophage: lineage, markers, functions -/
 def quoted_CL_0000235 : List Statement × List Statement × List Statement :=
@@ -119,7 +145,17 @@ def quoted_CL_0000235 : List Statement × List Statement × List Statement :=
     [quote 15723200 2005 "These results demonstrate that PAS-1 has a potent anti-inflammatory activity, probably due to the stimulation of regulatory cytokines in macrophages, thus leading to the inhibition of pro-inflammatory cytokine production." "mouse" (some Taxa.mouse),
      quote 18618312 2008 "We demonstrate that an endotoxin-free EP extract activates the innate immune response, stimulating production of IL-6, TNF, IL-12, and NO from macrophages in vitro." "mouse" (some Taxa.mouse),
      quote 31355149 2019 "Murine macrophages were exposed to LPGs from different strains to evaluate the impact on the innate immune response. In general, the various LPGs induced NO, IL-6, IL-12, and TNF-α production preferentially via TLR4 (Figures 1, 2)." "mouse" (some Taxa.mouse),
-     quote 40370322 2025 "Macrophage activation skewed cytokine production towards an immunosuppressive profile in the peritoneum, elevating the levels of interleukin (IL)-10 and tumor necrosis factor (TNF) and reducing the levels of IL-1 and IL-6." "mouse" (some Taxa.mouse)]])
+     quote 40370322 2025 "Macrophage activation skewed cytokine production towards an immunosuppressive profile in the peritoneum, elevating the levels of interleukin (IL)-10 and tumor necrosis factor (TNF) and reducing the levels of IL-1 and IL-6." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000235 GO_1905517
+    [quote 42895703 2026 "Macrophage migration is vital in cancer therapy, as it contributes to the elimination of cancer cells and enables targeted drug delivery." "not stated",
+     quote 42979023 2026 "OS-cell MIF knockout and recombinant-MIF rescue changed macrophage polarization and migration in coculture; combined MIF inhibition and PD-1 blockade improved tumor control in a subcutaneous K7M2 model (32)." "not stated",
+     quote 43032224 2026 "Macrophage migration is defined as the capacity of macrophages to traverse from one location to another, facilitated by mechanisms such as chemokines, the extracellular matrix, and cell-cell interactions." "not stated",
+     quote 43032224 2026 "Macrophages demonstrate migratory capacity during the initial stages of plaque formation and can persistently mitigate the progression of atherosclerosis through their migratory function, even after plaque formation has occurred." "not stated"],
+   qMouseCapableOfProcess CL_0000235 GO_1905517
+    [quote 42776288 2026 "Taken together, these findings demonstrate that TIPE facilitates macrophage proliferation and migration by modulating DcR3 expression." "mouse" (some Taxa.mouse),
+     quote 42792660 2026 "In Transwell assays, DHC reduced macrophage migration by 68.2%." "mouse" (some Taxa.mouse),
+     quote 42839251 2026 "Macrophages that migrated to the lower chamber were counted using a hemocytometer, and the increase in cell number in the lower chamber was considered as migrated cells [18, 29]." "mouse" (some Taxa.mouse),
+     quote 43160459 2026 "p-Coumaric acid also inhibited macrophage migration and activation." "mouse" (some Taxa.mouse)]])
 
 /-- B cell: lineage, markers, functions -/
 def quoted_CL_0000236 : List Statement × List Statement × List Statement :=
@@ -129,7 +165,9 @@ def quoted_CL_0000236 : List Statement × List Statement × List Statement :=
     [quote 9692889 1998 "CXCR4 ligand, stromal cell-derived factor (SDF)-1alpha, elicited a potent chemotactic response and induced a polarized motile phenotype in B cells, resulting in redistribution of the adhesion molecule ICAM-3 to a posterior appendage of the cell, termed uropod, and of CXCR4 receptor to the leading edge of migrating B cells." "human"],
    qCapableOfProcess CL_0000236 GO_0002368
     [quote 33324003 2021 "Beyond their function in TLT formation, B cells produce numerous soluble cytokines." "not stated",
-     quote 33324003 2021 "For example, B cells can be an important source of IL-2 (refs50,51), TNF and CCL3 (ref.52) in parasite infections." "not stated"]])
+     quote 33324003 2021 "For example, B cells can be an important source of IL-2 (refs50,51), TNF and CCL3 (ref.52) in parasite infections." "not stated"],
+   qCapableOfProcess CL_0000236 GO_0002421
+    [quote 29940407 2018 "While B cells can process and present non-cognate (e.g., self-) antigens internalized via fluid-phase (F-P) endocytosis (likely involved in T cell tolerance, see below and [1, 2]), it is BCR-mediated processing and presentation of cognate foreign antigen that is central to the recruitment of T cell help, which supports the induction and control of an antigen-specific humoral immune response." "not stated"]])
 
 /-- follicular dendritic cell: lineage, markers, functions -/
 def quoted_CL_0000442 : List Statement × List Statement × List Statement :=
@@ -190,13 +228,24 @@ def quoted_CL_0000542 : List Statement × List Statement × List Statement :=
      quote 39276679 2024 "CD52 is a glycoprotein prominently expressed in lymphocytes." "human",
      quote 40214729 2025 "Alemtuzumab (Campath-1 H) is a monoclonal IgG1 antibody that binds specifically to the CD52 antigen, which is predominantly expressed on lymphocytes and to a lesser extent on monocytes, macrophages, eosinophils, and natural killer (NK) cells [7–9]." "human",
      quote 41956272 2026 "Alemtuzumab is a humanized monoclonal antibody targeting CD52, a glycosylphosphatidylinositol-anchored surface antigen broadly expressed on lymphocytes and other immune cells." "not stated"]],
-   [])
+   [qCapableOfProcess CL_0000542 GO_0001767
+    [quote 15749731 2005 "A selective pharmacological inhibitor of classical PKC isoforms, Go6976, suppressed lymphocyte polarization and migration following CD44 ligation." "human"]])
 
 /-- T-helper 1 cell: lineage, markers, functions -/
 def quoted_CL_0000545 : List Statement × List Statement × List Statement :=
   ([],
    [],
-   [qCapableOfProcess CL_0000545 GO_0035706
+   [qCapableOfProcess CL_0000545 GO_0035687
+    [quote 34380032 2021 "These chemokine clusters are \"hotspots\" for both Th1 extravasation and activation in the inflamed skin." "not stated",
+     quote 38941996 2024 "The attached Th1 cells further transmigrate from the vessel walls to the extracellular space and migrate toward the bioengineered hair follicles and interfollicular epidermis." "human"],
+   qMouseCapableOfProcess CL_0000545 GO_0035687
+    [quote 23447686 2013 "Our data provide a more detailed understanding for the continuing extravasation and recruitment of Th1 lymphocytes into sites of persistent inflammation." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000545 GO_0035688
+    [quote 10477596 1999 "Thus, enhancement of Th1-type selective migration appeared to be responsible for the diapedesis induced by interaction between CCR5 on Th1-type cells and RANTES produced by endothelial cells." "not stated",
+     quote 28273717 2017 "Antibody-mediated inhibition of ALCAM reduced diapedesis of human CD4 + Th1 but not of Th17 cells across the human BBB in vitro." "human"],
+   qMouseCapableOfProcess CL_0000545 GO_0035688
+    [quote 23447686 2013 "Furthermore, under dynamic flow conditions CXCL12-induced crawling and endothelial transmigration of Th1 cells was desensitized by CXCL9." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000545 GO_0035706
     [quote 36907786 2023 "Th1 lymphocytes are recruited by Th1 chemokines, secreted by damaged cells." "not stated"],
    qMouseCapableOfProcess CL_0000545 GO_0035706
     [quote 34117110 2021 "We demonstrate that the assembly of this circuit takes place in distinct anatomical niches within the draining lymph node, guided by CXCR3 that enables positioning of TH1 cells at the T-B boundary." "mouse" (some Taxa.mouse)],
@@ -316,7 +365,13 @@ def quoted_CL_0000766 : List Statement × List Statement × List Statement :=
   ([],
    [qExpressesProtein CL_0000766 PR_000001892
     [quote 43071223 2026 "CD33 is present on normal myeloid progenitors and mature myeloid cells, whereas CD123 is expressed on subsets of normal progenitors and additional tissue compartments." "not stated"]],
-   [])
+   [qCapableOfProcess CL_0000766 GO_0097529
+    [quote 30568188 2018 "Myeloid cells as well as lymphocytes rely on cell adhesion receptors for trafficking into inflamed tissues and tumors2,13–15." "not stated",
+     quote 42998988 2026 "Myeloid cells use intracellular actin networks for key cellular processes, including cell migration and chemotaxis, phagocytosis or macropinocytosis, as well as immune synapse formation." "not stated"],
+   qMouseCapableOfProcess CL_0000766 GO_0097529
+    [quote 22761690 2012 "HO-1 affects myeloid cell migration toward adipose tissue during obesity." "mouse" (some Taxa.mouse),
+     quote 42722808 2026 "In addition, relative to the speeds of migrating T cells in PDA (Tabdanov et al, 2021), myeloid cell migration is extremely limited (myeloid cells are ~10–20× slower than migrating T cells)." "mouse" (some Taxa.mouse),
+     quote 42977812 2026 "KDM6A deficiency increases myeloid cell recruitment to the injured heart and reprograms monocytes, macrophages and neutrophils toward inflammatory, migratory and glycolytic states." "mouse" (some Taxa.mouse)]])
 
 /-- basophil: lineage, markers, functions -/
 def quoted_CL_0000767 : List Statement × List Statement × List Statement :=
@@ -326,6 +381,9 @@ def quoted_CL_0000767 : List Statement × List Statement × List Statement :=
     [quote 2281507 1990 "Histamine release from basophilic leukocytes under the effect of autoantigens isolated from involved gingival tissue was examined in periodontitis patients and normal subjects." "human",
      quote 2466814 1988 "in vitro histamine release from peripheral basophilic granulocytes following stimulation with bee or wasp venom was evaluated." "human",
      quote 37270773 2023 "It is caused by various mediators (histamine, prostaglandins, leukotrienes etc.) released from mast cells, basophilic granulocytes." "not stated"],
+   qCapableOfProcess CL_0000767 GO_0002560
+    [quote 30570986 2026 "Basophils, along with mast cells, appear to participate in immediate hypersensitivity reactions, such as in allergen-induced asthma exacerbations." "not stated",
+     quote 43178963 2026 "Basophils express the high-affinity immunoglobulin (IgE) receptor and act as important innate amplifiers of type 2 inflammation, contributing to the pathogenesis of asthma, allergic rhinitis and chronic rhinosinusitis with nasal polyps." "not stated"],
    qCapableOfProcess CL_0000767 GO_0002561
     [quote 10730171 2000 "The immediate biological diagnosis is obtained on assessing the degranulation of basophiles (histamine) and mastocytes (tryptase), as well as the concentration of anti-aprotinin antibodies (RAST IgE), with a test of inhibition." "human",
      quote 27496752 2016 "Basophils and mast cells, myeloid-derived leukocytes that contain granules of vasoactive and pro-inflammatory molecules, degranulate in response to Immunoglobulin E cross-linking with the high affinity IgE receptor (FcεRI) and are well-established as the primary mediators of allergic responses [19,20]." "not stated",
@@ -336,7 +394,24 @@ def quoted_CL_0000767 : List Statement × List Statement × List Statement :=
 def quoted_CL_0000771 : List Statement × List Statement × List Statement :=
   ([],
    [],
-   [qCapableOfProcess CL_0000771 GO_0072682
+   [qCapableOfProcess CL_0000771 GO_0002447
+    [quote 6397977 1984 "Such eosinophils are activated, and show a marked capacity to kill a variety of target helminths in vitro." "not stated",
+     quote 16551246 2006 "However, numerous lines of evidence have now changed this perspective by showing that eosinophils are pleiotropic multifunctional leukocytes involved in initiation and propagation of diverse inflammatory responses, as well as modulators of innate and adaptive immunity." "not stated",
+     quote 27780017 2016 "In multiple target tissues, eosinophils actively regulate a variety of immune functions through their vast arsenal of granule products and cytokines, as well as direct cellular interaction with cells in proximity." "not stated",
+     quote 42652123 2026 "Eosinophils are tissue-adapted granulocytes with important roles in host defense, immune regulation, barrier responses, and inflammatory disease." "not stated",
+     quote 43145900 2026 "Beyond classical roles in allergy and antiparasitic defense, eosinophils are recognized as pleiotropic effectors with functions in adipose tissue homeostasis, skeletal muscle regeneration, epithelial barrier integrity, and modulation of innate and adaptive immunity." "not stated"],
+   qMouseCapableOfProcess CL_0000771 GO_0002447
+    [quote 18690244 2008 "These data suggest a previously undescribed mechanism of eosinophil-mediated innate immune responses that might be crucial for maintaining the intestinal barrier function after inflammation-associated epithelial cell damage, preventing the host from uncontrolled invasion of bacteria." "mouse" (some Taxa.mouse),
+     quote 42913022 2026 "These findings define an innate pathway linking ILC2s to eosinophil-mediated tumor immunity and support GITR agonism as a therapeutic strategy." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000771 GO_0072677
+    [quote 1281207 1992 "RANTES strongly attracted normal human eosinophils by a chemotactic rather than a chemokinetic mechanism with a similar efficacy as the most potent chemotactic myeloid cell agonist, C5a." "human",
+     quote 9379061 1997 "BAL fluid from asthmatics contained chemotactic activity for eosinophils that was attributable in part to the presence of eotaxin." "human",
+     quote 27780017 2016 "During homeostasis, eosinophils develop in the bone marrow and migrate from the blood into target tissues following an eotaxin gradient, with interleukin-5 being a key cytokine for eosinophil proliferation, survival, and priming." "not stated",
+     quote 32319104 2020 "IL-4 and IL-13 activate B cells to class-switch to IgE and also play a role in T-cell and eosinophil migration to allergic inflammatory tissues." "not stated"],
+   qMouseCapableOfProcess CL_0000771 GO_0072677
+    [quote 35905725 2022 "Here we show eosinophils migrate into the lungs of macaques and mice as early as one week after Mtb exposure." "mouse" (some Taxa.mouse),
+     quote 38951159 2024 "In our animal models, eosinophils were found to migrate to pleural cavity actively upon exposure to tumor cells." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000771 GO_0072682
     [quote 17522108 2007 "Oral administration of ScLL significantly inhibited neutrophil and eosinophil extravasation in models of acute and chronic inflammation and reduced eosinophil and mononuclear blood counts during chronic inflammation." "not stated",
      quote 18039528 2007 "In this article we review how the complement anaphylatoxins, C3a and C5a bring about eosinophil extravasation." "not stated",
      quote 21681739 2011 "Eosinophil extravasation across the endothelium is a key feature of allergic inflammation." "human",
@@ -352,7 +427,19 @@ def quoted_CL_0000775 : List Statement × List Statement × List Statement :=
      quote 42306773 2026 "To date, neutrophils represent the granulocyte population most thoroughly investigated in single-cell transcriptomic studies overall." "not stated",
      quote 42770406 2027 "These showed that the BALF samples from children with RSV infections were packed with neutrophils (Figure 3). This cell is of myeloid lineage and a member of the polymorphonuclear granulocyte cells." "human"]],
    [],
-   [])
+   [qCapableOfProcess CL_0000775 GO_0070942
+    [quote 1714327 1991 "PMN from patients receiving rhG-CSF displayed higher cytotoxicity against Daudi lymphoma cells in vitro compared with control patients and with healthy donors." "human",
+     quote 3926894 1985 "In addition, a significant enhancement in PMN-mediated antibody-dependent cellular cytotoxicity was observed after treatment for 2 hr with IFN gamma and both TNF-alpha and TNF-beta." "human",
+     quote 6268662 1981 "Human neutrophils stimulated with phorbol myristate acetate were able to destroy suspensions or monolayers of cultured human endothelial cells." "human",
+     quote 9317021 1997 "Effects of fatty acids on human neutrophil-mediated killing of Plasmodium falciparum asexual blood forms were investigated by using a quantitative radiometric assay." "human",
+     quote 29949776 2018 "Collectively, these findings show that neutrophil ADCC toward cancer cells occurs by a mechanism of cytotoxicity called trogoptosis, which can be further improved by targeting CD47-SIRPα interactions." "not stated",
+     quote 39213127 2024 "Neutrophils can efficiently trigger cytotoxicity toward tumor cells and other target cells upon engagement of the IgA receptor CD89." "not stated",
+     quote 40155451 2025 "Experimentally, we show that human neutrophils, which are sequentially stimulated with bacteria and secreted factors from tumor cells, kill a certain proportion of tumor target cells." "human",
+     quote 42645423 2026 "CD89-targeting constructs induced potent neutrophil cytotoxicity and macrophage phagocytosis in vitro." "not stated",
+     quote 42782764 2026 "Contrary to expectations, acidity significantly enhanced both IgG- and IgA-mediated tumor cell killing by neutrophils, while IgG-mediated antibody-dependent cellular cytotoxicity (ADCC) by PBMCs had a varying impact." "not stated"],
+   qMouseCapableOfProcess CL_0000775 GO_0070942
+    [quote 30833751 2019 "Furthermore, interference with QPCTL expression leads to a major increase in neutrophil-mediated killing of tumor cells in vivo." "mouse" (some Taxa.mouse),
+     quote 42207963 2026 "In contrast, cancer cells with mesenchymal-like phenotypes were vulnerable to neutrophil-mediated cytotoxicity due to decreased cell adhesion and elastase resistance." "mouse" (some Taxa.mouse)]])
 
 /-- mononuclear osteoclast: lineage, markers, functions -/
 def quoted_CL_0000778 : List Statement × List Statement × List Statement :=
@@ -400,7 +487,13 @@ def quoted_CL_0000784 : List Statement × List Statement × List Statement :=
      quote 42964843 2026 "Purity of pDCs was 85–97%, based on lineage-negative, HLA-DR+, CD123+, and CD303+ staining." "human"]],
    [qCapableOfProcess CL_0000784 GO_0002373
     [quote 15549123 2004 "Human and mouse plasmacytoid dendritic cells have been shown to correspond to a specialized cell population that produces large amounts of type I interferons in response to viruses, the so-called natural interferon-producing cells." "human",
-     quote 20304825 2010 "Plasmacytoid dendritic cells (pDCs) play a major role in shaping both innate and adaptive immune responses, mainly via their production of large amounts of type I IFNs." "human"]])
+     quote 20304825 2010 "Plasmacytoid dendritic cells (pDCs) play a major role in shaping both innate and adaptive immune responses, mainly via their production of large amounts of type I IFNs." "human"],
+   qCapableOfProcess CL_0000784 GO_0002410
+    [quote 12953097 2003 "Here we show that the migration of human plasmacytoid DCs (pDCs), the blood natural interferon alpha-producing cells, is induced upon the collective action of inducible and constitutive chemokines." "human",
+     quote 42686427 2026 "PDCs traffic from the bloodstream to LNs through HEVs, which involves coordinated chemotaxis, adhesion and cell shape remodelling." "human"],
+   qMouseCapableOfProcess CL_0000784 GO_0002410
+    [quote 22634622 2012 "WT pDCs responded to a CCR7 ligand with modest chemotaxis and ICAM-1 binding in vitro" "mouse" (some Taxa.mouse),
+     quote 27827374 2017 "We further demonstrated that CCR2 was also essential for pDC migration during inflammation." "mouse" (some Taxa.mouse)]])
 
 /-- mature B cell: lineage, markers, functions -/
 def quoted_CL_0000785 : List Statement × List Statement × List Statement :=
@@ -706,7 +799,16 @@ def quoted_CL_0000893 : List Statement × List Statement × List Statement :=
   ([],
    [qExpressesGene CL_0000893 HGNC_9832
     [quote 28344082 2017 "ZNF609 was also shown to be required for Rag1 and Rag2 expression in developing thymocytes (Reed et al., 2013)." "not stated"]],
-   [])
+   [qCapableOfProcess CL_0000893 GO_0072679
+    [quote 10544196 1999 "Primary thymocytes were also chemotaxic for TECK in a dose-dependent manner (Fig. 8 C), and this migration was blocked by anti–GPR-9-6 mAb 3C3, but not by an IgG2b control (Fig. 8 D)." "human",
+     quote 15020651 2004 "Thus, the physiological migration of thymocytes should be conceived as a resulting vector of multiple, simultaneous, or sequential stimuli, involving chemokines, adhesive, and de-adhesive ECM proteins." "not stated",
+     quote 16491137 2006 "In this Review, I discuss the importance of stroma-derived chemokines in guiding the traffic of developing thymocytes, with an emphasis on the processes of cortex-to-medulla migration and T-cell-repertoire selection, including central tolerance." "not stated",
+     quote 38697225 2024 "Thymocyte migration to the appropriate thymic microenvironment at the right differentiation stage is pivotal for the development and the proper functioning of T cells, which is critical for adaptive immune responses." "not stated"],
+   qMouseCapableOfProcess CL_0000893 GO_0072679
+    [quote 39483979 2024 "Functionally, NOD thymocyte migratory response towards galectin-3 was impaired and a similar decrease was seen in transendothelial thymocyte migration." "mouse" (some Taxa.mouse),
+     quote 39904071 2025 "Additionally, the thymic medulla exhibited higher quantities of CXCL12, and thymocytes displayed elevated levels of CXCR4, making them more adept at migrating in response to this chemotactic stimulus." "mouse" (some Taxa.mouse),
+     quote 41420491 2025 "During T cell development in the thymus, thymocytes migrate from the cortex to the medulla to sequentially acquire non-self-reactivity and self-tolerance." "mouse" (some Taxa.mouse),
+     quote 42681457 2026 "In the thymus, thymocytes undergo various stages of differentiation, selection, and maturation as they migrate through the thymic cortex and medulla." "mouse" (some Taxa.mouse)]])
 
 /-- activated CD4-positive, alpha-beta T cell: lineage, markers, functions -/
 def quoted_CL_0000896 : List Statement × List Statement × List Statement :=
@@ -727,7 +829,12 @@ def quoted_CL_0000899 : List Statement × List Statement × List Statement :=
   ([],
    [],
    [qMouseCapableOfProcess CL_0000899 GO_0035699
-    [quote 29037246 2017 "Furthermore, increased expression of chemokines in Th1- and Th17-treated astrocytes enhanced recruitment of microglia and transendothelial migration of Th17 cells in vitro." "mouse" (some Taxa.mouse)]])
+    [quote 29037246 2017 "Furthermore, increased expression of chemokines in Th1- and Th17-treated astrocytes enhanced recruitment of microglia and transendothelial migration of Th17 cells in vitro." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000899 GO_0035705
+    [quote 19295614 2009 "Human Th17 cells are able to maintain their own presence in peripheral inflamed tissue by secreting cytokines that stimulate epithelial cells to produce the chemokine CCL20, which in turn induces chemotaxis of additional Th17 cells." "human",
+     quote 19890092 2010 "Accordingly, supernatants from activated neutrophils induced chemotaxis of Th17 cells, which was greatly suppressed by anti-CCL20 and anti-CCL2 antibodies." "human"],
+   qMouseCapableOfProcess CL_0000899 GO_0035705
+    [quote 19050256 2008 "Migration of Th17, but not Th1 or Th2 cells, was detected in response to recombinant CCL20 (Fig. 5A)." "mouse" (some Taxa.mouse)]])
 
 /-- naive thymus-derived CD8-positive, alpha-beta T cell: lineage, markers, functions -/
 def quoted_CL_0000900 : List Statement × List Statement × List Statement :=
@@ -772,7 +879,9 @@ def quoted_CL_0000912 : List Statement × List Statement × List Statement :=
   ([],
    [qExpressesGene CL_0000912 HGNC_6001
     [quote 42305541 2026 "CD4+ T helper cells play a fundamental role in coordinating adaptive immune responses against HCV (68). They mediate this through secretion of cytokines such as IL-2 and IFN-γ, which support the functional maturation and cytotoxic activity of CD8+ T cells (69)." "human"]],
-   [qCapableOfProcess CL_0000912 GO_0035704
+   [qCapableOfProcess CL_0000912 GO_0035684
+    [quote 10690519 2000 "This trial shows that 105AD7 stimulates antitumor inflammatory responses allowing extravasation within tumor deposits of both helper T cells and NK cells." "human"],
+   qCapableOfProcess CL_0000912 GO_0035704
     [quote 34906163 2021 "Our findings support a dysregulation of the CXCL12/CXCR4 chemotaxis of T-helper lymphocytes in HHT patients, potentially linked to their T-helper lymphopenia and susceptibility to infection." "human",
      quote 38663252 2024 "CXCL9 and CXCL11 can promote the migration of peripheral Th cells, thus representing a therapeutic target for the treatment of TPE." "human"]])
 
