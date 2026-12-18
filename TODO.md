@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G2.19g-a Batch 4's 5 mouse-only processes** (Opus 5.5, branch t3/g2-19g-a-batch4-mouse-only-reviews, 2026-12-18), with the G2.19f-b decision.
+
 ## Ready
 
 - **G3.13n-f Parkinson's: shuffling gait, one consistency call** (tiny; from G3.13n-e). Symptoms 39 of 58 (67.2
