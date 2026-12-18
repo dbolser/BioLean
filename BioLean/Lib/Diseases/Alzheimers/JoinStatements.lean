@@ -24,7 +24,8 @@ def gene_ABI3_senescentCellAccumulation : Statement where
   text := "ABI3 raises cellular senescence"
   claim := .effect g_abi3 .pos (.process s_senescentCellAccumulation)
   evidence := [
-    { pmid := 21223585, year := 2011, kind := .inVitro, polarity := .supports, note := "Additionally, we found that ABI3 expression induces senescence, determined by positive results of SA-β-gal staining, which is a specific cellular senescence marker." }
+    { pmid := 21223585, year := 2011, kind := .inVitro, polarity := .supports, note := "Additionally, we found that ABI3 expression induces senescence, determined by positive results of SA-β-gal staining, which is a specific cellular senescence marker." },
+    { pmid := 38062164, year := 2024, kind := .inVitro, polarity := .supports, note := "ABI3 knockdown abolished macrophage senescence, and the NF-κB signaling pathway contributed to ABI3-mediated macrophage senescence." }
   ]
 
 -- gene_ACE_synapticDysfunction: no sound quote, no statement.
@@ -85,7 +86,9 @@ def gene_GRN_neuronalEndosomalLysosomalAcidificationFailure : Statement where
   text := "GRN lowers neuronal endosomal-lysosomal acidification failure"
   claim := .effect g_grn .neg (.phenotype s_neuronalEndosomalLysosomalAcidificationFailure)
   evidence := [
-    { pmid := 37974165, year := 2023, kind := .inVitro, polarity := .supports, note := "Using fluorescence microscopy, we confirmed that PGRN-deficient lysosomes are less acidic and have decreased cathepsin B enzymatic activity compared to WT lysosomes." }
+    { pmid := 28073925, year := 2017, kind := .inVitro, polarity := .supports, note := "The acidification of lysosomes was facilitated in cells transfected with PGRN." },
+    { pmid := 37974165, year := 2023, kind := .inVitro, polarity := .supports, note := "Using fluorescence microscopy, we confirmed that PGRN-deficient lysosomes are less acidic and have decreased cathepsin B enzymatic activity compared to WT lysosomes." },
+    { pmid := 42992881, year := 2026, kind := .inVitro, polarity := .supports, note := "We and others have previously demonstrated that progranulin deficiency causes accumulation of lysosomal hydrolases within neuronal lysosomes together with impaired lysosomal degradative capacity and elevated lysosome pH." }
   ]
 
 -- gene_HFE_neuroinflammation: no sound quote, no statement.
