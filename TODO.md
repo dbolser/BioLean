@@ -50,6 +50,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G3.8q Asthma's last step links (Opus, branch t3/g3-8q-asthma-step-links, 2026-12-18)
 - G1.9i-a products and quotients in Formula (Opus, coordinator 2026-12-18 02:5x UTC)
 
 ## Ready
@@ -848,11 +849,6 @@ Days 6 to 10:
   34 drugs, and the target said more (`docs/g3-joins.md`, "G3.8c"). Haiku for every role, extraction in batches of 2
   calls; most of the wall clock is Europe PMC (fetching 62 links took about 20 minutes).
 - **G3.8p-a Asthma's last 3 symptom links one paper short** (bulk, tiny; from G3.8p). Sleep disturbance (41280587), hyperventilation (41953411) and respiratory distress (an anaphylaxis case, 41220452) hold 1 sound paper each at 48 papers (`data/evidence/asthma_symptom_links.json`). Run the G3.21a-d-g proximity search again for 2 more seeds each (`"nocturnal asthma" awakening bronchoconstriction`, hypocapnia in acute asthma), then `run --keep-earlier --max-papers 0`. Fatigue needs a symptom-to-symptom link (sleep disturbance or work of breathing raises fatigue), as G3.10e did for RA. Would lift symptoms to 7 or 8 of 8; genes (8.1 percent, G3.8o) set the lowest share either way.
-- **G3.8q Asthma's last step links** (bulk, tiny; from G3.8n). One paper short: SIRT1 lowers the type 2 response,
-  SIRT1 lowers bronchoconstriction. None: SIRT1 lowers mucus overproduction, house dust mite oxidant signalling raises
-  airway inflammation. Rerun at 48 papers. Airway remodelling and beta2 agonist occupancy reach no symptom through
-  DisMech (ceiling 8 of 10): hand links "beta2 agonist occupancy lowers bronchoconstriction" and "airway remodelling
-  raises airway hyperresponsiveness / bronchoconstriction" would lift it to 10.
 - **G3.8o Asthma treatments and genes still short** (bulk, small; from G3.8c, PR 121). One supporting paper short at
   12 papers: dexamethasone (1 for, 1 against), vilanterol, methylprednisolone; APOE (1 for, 1 against), SHARPIN (2
   quotes in 1 paper), IL13, IL4R, PRKCQ, NOD2, IL6, SMAD3, PPARG. Rerun those 12 at `--max-papers 24` (or trial
