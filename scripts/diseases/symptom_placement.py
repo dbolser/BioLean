@@ -675,6 +675,9 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
     names = Names()
     names.used.update(n.ident for n in sk.steps + sk.symptoms + sk.others)
     names.used.update(g[0] for g in sk.genes)
+    # A placed term can share an entity name with a skeleton step (cystic fibrosis: exocrine pancreatic
+    # insufficiency), so its link id would repeat a skeleton link's and its statement would pass for that one (G3.12r-d).
+    names.used.update(k.ident for k in sk.links)
     disease = sk.disease[1]
     wording = step_wording(slug, disease)
     links, entities = [], []
@@ -709,7 +712,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
         for step_name, route in steps.items():
             step = by_name[step_name]
             neg, named = sl.flipped(step), "lowers" if sl.named_for_function(step) else "raises"
-            link_id = f"{step.ident[2:]}__{ident[2:]}"
+            link_id = names.fresh(f"{step.ident[2:]}__{ident[2:]}")
             cached = sorted(named_in, key=lambda pmid: pmid not in for_step.get(step_name, ()))[:SEEDS]  # the step's own first
             cached = cached or HAND_SEEDS.get(slug, {}).get(link_id, [])
             links.append({

@@ -9,15 +9,15 @@ namespace BioLean.Diseases.CysticFibrosis
 
 -- st_impairedPancreaticOrganogenesis_exocrinePancreaticInsufficiency: no sound quote, no statement.
 
--- st_pancreaticDuctObstruction_exocrinePancreaticInsufficiency: no sound quote, no statement.
+-- st_pancreaticDuctObstruction_exocrinePancreaticInsufficiency_2: no sound quote, no statement.
 
--- st_exocrinePancreaticTissueDestruction_exocrinePancreaticInsufficiency: no sound quote, no statement.
+-- st_exocrinePancreaticTissueDestruction_exocrinePancreaticInsufficiency_2: no sound quote, no statement.
 
 -- st_cfRelatedDiabetes_exocrinePancreaticInsufficiency: no sound quote, no statement.
 
 -- st_fatMalabsorption_diarrhea: no sound quote, no statement.
 
--- st_fatMalabsorption_fatSolubleVitaminDeficiency: no sound quote, no statement.
+-- st_fatMalabsorption_fatSolubleVitaminDeficiency_2: no sound quote, no statement.
 
 def st_neutrophilicAirwayInflammation_chronicLungDisease : Statement where
   id := "st_neutrophilicAirwayInflammation_chronicLungDisease"

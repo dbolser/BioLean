@@ -46,7 +46,7 @@
    "need": 1
   },
   {
-   "id": "pancreaticDuctObstruction__exocrinePancreaticInsufficiency",
+   "id": "pancreaticDuctObstruction__exocrinePancreaticInsufficiency_2",
    "agent": "Pancreatic Duct Obstruction",
    "effect": "raises",
    "target": "Exocrine pancreatic insufficiency",
@@ -75,14 +75,14 @@
     "36209752"
    ],
    "lean": {
-    "name": "st_pancreaticDuctObstruction_exocrinePancreaticInsufficiency",
+    "name": "st_pancreaticDuctObstruction_exocrinePancreaticInsufficiency_2",
     "text": "bicarbonate transport lowers exocrine pancreatic insufficiency",
     "claim": ".effect s_pancreaticDuctObstruction .neg (.phenotype p_exocrinePancreaticInsufficiency)"
    },
    "need": 1
   },
   {
-   "id": "exocrinePancreaticTissueDestruction__exocrinePancreaticInsufficiency",
+   "id": "exocrinePancreaticTissueDestruction__exocrinePancreaticInsufficiency_2",
    "agent": "Exocrine Pancreatic Tissue Destruction",
    "effect": "raises",
    "target": "Exocrine pancreatic insufficiency",
@@ -111,7 +111,7 @@
     "28231890"
    ],
    "lean": {
-    "name": "st_exocrinePancreaticTissueDestruction_exocrinePancreaticInsufficiency",
+    "name": "st_exocrinePancreaticTissueDestruction_exocrinePancreaticInsufficiency_2",
     "text": "exocrine pancreatic tissue destruction raises exocrine pancreatic insufficiency",
     "claim": ".effect s_exocrinePancreaticTissueDestruction .pos (.phenotype p_exocrinePancreaticInsufficiency)"
    },
@@ -189,7 +189,7 @@
    "need": 1
   },
   {
-   "id": "fatMalabsorption__fatSolubleVitaminDeficiency",
+   "id": "fatMalabsorption__fatSolubleVitaminDeficiency_2",
    "agent": "Fat Malabsorption",
    "effect": "raises",
    "target": "Malabsorption",
@@ -216,7 +216,7 @@
     "25879106"
    ],
    "lean": {
-    "name": "st_fatMalabsorption_fatSolubleVitaminDeficiency",
+    "name": "st_fatMalabsorption_fatSolubleVitaminDeficiency_2",
     "text": "lipid digestion lowers malabsorption",
     "claim": ".effect s_fatMalabsorption .neg (.phenotype p_fatSolubleVitaminDeficiency)"
    },

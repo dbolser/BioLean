@@ -6295,22 +6295,23 @@ Rerun (cached), `L=data/evidence/cystic_fibrosis_join_links.json; D=data/evidenc
 
 **Cystic fibrosis's lowest share 38.1 to 57.1 percent (symptoms 8 to 12 of 21), still symptoms; steps 15 to 17 of 29
 (58.6 percent) are now close behind.** Absent vas deferens, elevated sweat chloride, hyperpolarized nasal potential
-difference and chronic lung disease join. Gene 1 of 1 and treatments 11 of 11 as before. 25 chains. The model now
+difference and chronic lung disease join. Gene 1 of 1 and treatments 11 of 11 as before. 22 chains (18 before). The model now
 holds 20 of the 21 (8 before); only hypercalciuria is unplaced.
 
 **Step out (TODO rule 4).** Two terms needed no search, only a mapping row (`data/diseases/mappings/cystic_fibrosis.tsv`,
 as G3.15ad-b did for bronchiectasis and malabsorption): absent vas deferens *is* the DisMech step Vas Deferens
-Agenesis, already reached by a sound link from CFTR dysfunction, so it joins at once; airway obstruction is a kind of
-the step Small-Airway Obstruction, which joins once a sound branch runs through that step (none yet: no symptom link
-out of it found a quote). HPO is_a placed recurrent pneumonia and recurrent bronchopulmonary infections under chronic
+Agenesis, already reached by a sound link from CFTR dysfunction, so it joins at once; the step Small-Airway
+Obstruction is a kind of airway obstruction, so the symptom joins once a sound branch reaches that step
+(`g3.step_symptom_reached`). None does yet: the link into it (mucus plugging -> small-airway obstruction) has no sound
+quote, and no symptom link out of it found one either. HPO is_a placed recurrent pneumonia and recurrent bronchopulmonary infections under chronic
 bacterial infection and clubbing under respiratory failure; anatomy placed the same infections under five more lung
 steps (not searched: an anatomical neighbour is not a mechanism).
 
-**The G3.23 proposer as a shortlist.** Of the 11 terms no import places, its top step matched the step chosen here for
-1 (diarrhea, fat malabsorption) and its top 3 for 2 (also absent vas deferens). It cannot see the steps that carry the
-CF signs, because those steps (sweat gland dysfunction, ENaC hyperabsorption, small-airway obstruction, neutrophilic
-inflammation) lead to no checklist symptom in the skeleton; for the sweat and nasal terms every score was the root
-term's 0.04. Same shape as Alzheimer's (G3.23): useless where the right step has no symptom yet. Hand placements
+**The G3.23 proposer as a shortlist.** It ranks steps for the 11 terms no import places; of the 9 placed here (by hand
+or mapping row), its top step matched the chosen step for 1 (diarrhea, fat malabsorption) and its top 3 for 2 (also
+absent vas deferens). It cannot see the steps that carry the CF signs: sweat gland dysfunction leads to no checklist
+symptom at all (both sweat terms scored only the root term's 0.04), and ENaC hyperabsorption, small-airway obstruction
+and neutrophilic inflammation reach skeleton symptoms only several steps downstream, so busier steps outscore them. Same shape as Alzheimer's (G3.23): useless where the right step has no symptom yet. Hand placements
 (`symptom_placement.HAND`): sweat chloride and salty skin under Sweat Gland Dysfunction; nasal potential difference
 under ENaC Hyperactivity; FEF25-75 under Small-Airway Obstruction; FEV1 under Small-Airway Obstruction and Neutrophilic
 Airway Inflammation; diarrhea under Fat Malabsorption; chronic lung disease under Neutrophilic Airway Inflammation.
@@ -6318,8 +6319,8 @@ Airway Inflammation; diarrhea under Fat Malabsorption; chronic lung disease unde
 **Seeds from known papers.** A Europe PMC abstract-sentence search (most-cited first, `"cystic fibrosis"` plus the
 sign and step terms) found Quinton 1983 (6823316, perfused sweat ducts), Knowles 1981 and 1983 and a CF-mouse study
 (7300874, 6853720, 7515571, nasal PD) and Sagel 2012 (22904182, sputum elastase and FEV1 decline), put in `HAND_SEEDS`.
-Searched as G3.15ah-a (Opus queries and extraction, Haiku checker, 12 papers a link, PMC full text), 11 links (the 7
-hand and 3 is_a ones), then an Opus recheck of all 19 quotes and the lead's D5 read.
+Searched as G3.15ah-a (Opus queries and extraction, Haiku checker, 12 papers a link, PMC full text), 11 links (8 hand
+links for the 7 hand terms, 3 is_a ones), then an Opus recheck of all 19 quotes and the lead's D5 read.
 
 | link | quotes | Haiku sound | Opus sound | papers kept |
 |---|---|---|---|---|
@@ -6347,8 +6348,8 @@ hand and 3 is_a ones), then an Opus recheck of all 19 quotes and the lead's D5 r
 - **Cautions.** No person has checked the marks. Three of the four joins rest on one paper (the small-disease bar).
   Cost: search $3.03, Opus recheck $0.51.
 
-**Ceiling.** 12 of 21 now. Airway obstruction joins with any sound link out of Small-Airway Obstruction (FEF25-75 or
-FEV1 are the natural ones, and would also cover step 7); the spirometry and clubbing links need a causal sentence,
+**Ceiling.** 12 of 21 now. A sound link out of Small-Airway Obstruction (to FEF25-75 or FEV1) joins that symptom;
+airway obstruction also needs the link into the step (mucus plugging -> small-airway obstruction) to be sound; the spirometry and clubbing links need a causal sentence,
 which the CF literature mostly states as correlation. Salty skin is named in textbooks more than abstracts.
 
 Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis`, IDS = the 11 link ids above:
