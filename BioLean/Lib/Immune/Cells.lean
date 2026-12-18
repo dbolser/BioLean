@@ -31,13 +31,13 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 205 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 208 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 459 with a
-marker, 317 with a function, 289 with all three. The plan's G2 cells layer counts a cell when all
+marker, 318 with a function, 290 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 399 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
@@ -458,7 +458,7 @@ def cell_CL_0000624 : Cell := Cell.quote quoted_CL_0000624 <| Cell.go (go_CL_000
   []⟩
 
 /-- CD8-positive, alpha-beta T cell -/
-def cell_CL_0000625 : Cell := Cell.mark hubmap_CL_0000625 <| Cell.go (mgi_CL_0000625 ++ logdef_CL_0000625) <| ⟨CL_0000625,
+def cell_CL_0000625 : Cell := Cell.quote quoted_CL_0000625 <| Cell.mark hubmap_CL_0000625 <| Cell.go (mgi_CL_0000625 ++ logdef_CL_0000625) <| ⟨CL_0000625,
   [isA .inferred CL_0000625 CL_0000791],
   [pmPartP .subclass CL_0000625 PR_000025402,
    noPmPartP .subclass CL_0000625 PR_000001004],
@@ -892,7 +892,7 @@ def cell_CL_0000818 : Cell := Cell.mark hubmap_CL_0000818 <| Cell.go fnpaper_CL_
   []⟩
 
 /-- B-1 B cell -/
-def cell_CL_0000819 : Cell := Cell.go mgi_CL_0000819 <| Cell.cite [(11861604, 2002), (20933013, 2011), (21220451, 2011)] ⟨CL_0000819,
+def cell_CL_0000819 : Cell := Cell.quote quoted_CL_0000819 <| Cell.go mgi_CL_0000819 <| Cell.cite [(11861604, 2002), (20933013, 2011), (21220451, 2011)] ⟨CL_0000819,
   [isA .inferred CL_0000819 CL_0000785],
   [pmPartP .subclass CL_0000819 PR_000001014,
    pmPartP .subclass CL_0000819 PR_000001289,
@@ -1327,7 +1327,7 @@ def cell_CL_0000905 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0000905,
   []⟩
 
 /-- activated CD8-positive, alpha-beta T cell -/
-def cell_CL_0000906 : Cell := ⟨CL_0000906,
+def cell_CL_0000906 : Cell := Cell.quote quoted_CL_0000906 <| ⟨CL_0000906,
   [isA .inferred CL_0000906 CL_0000625,
    developsFrom .subclass CL_0000906 CL_0000900],
   [pmPartP .subclass CL_0000906 PR_000001343,
@@ -5166,9 +5166,9 @@ def cells : List Cell := [
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
 theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 459 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 317 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 318 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    289 := by decide +kernel
+    290 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 399 := by decide +kernel
 theorem with_all_paper : (cells.filter Cell.withPaper).length = 264 := by decide +kernel
 theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 212 :=
