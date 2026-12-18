@@ -456,16 +456,16 @@
   {
    "link": "T-istradefylline",
    "statement": "Istradefylline lowers Basal Ganglia Circuit Dysfunction",
-   "papers_read": 24,
-   "quotes_proposed": 5,
-   "quotes_found_in_paper": 5,
-   "sound_supports": 0,
+   "papers_read": 39,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.250204,
-   "cost_checker_usd": 0.006658,
-   "cost_per_sound_quote_usd": null
+   "cost_searcher_usd": 0.826404,
+   "cost_checker_usd": 0.196424,
+   "cost_per_sound_quote_usd": 1.022828
   },
   {
    "link": "T-trihexyphenidyl",
@@ -736,12 +736,12 @@
    "cost_per_sound_quote_usd": 0.0
   }
  ],
- "cost_searcher_usd": 1.81671,
- "cost_checker_usd": 0.381866,
- "links_not_run": 49,
+ "cost_searcher_usd": 0.826404,
+ "cost_checker_usd": 0.196424,
+ "links_not_run": 50,
  "links_waiting": 0,
- "sound_quotes": 254,
- "cost_total_usd": 2.198576,
+ "sound_quotes": 255,
+ "cost_total_usd": 1.022828,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

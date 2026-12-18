@@ -1647,7 +1647,9 @@
      "from": "viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_hypokinesia)"
     }
    },
-   "seed_pmids": []
+   "seed_pmids": [
+    36590154
+   ]
   },
   {
    "id": "S-cogwheelRigidityRigidity",
@@ -1670,6 +1672,31 @@
     }
    },
    "seed_pmids": []
+  },
+  {
+   "id": "S-cogwheelRigidityTremor",
+   "checklist": "symptoms",
+   "item_id": "HP:0002396",
+   "item_label": "Cogwheel rigidity",
+   "dismech_step": "",
+   "agent": "Tremor",
+   "effect": "raises",
+   "target": "Cogwheel rigidity",
+   "meaning": "Parkinsonian tremor, superimposed on rigidity, produces cogwheel rigidity (a ratchety, jerky resistance to passive movement, the cogwheel phenomenon) in Parkinson's disease: a symptom-to-symptom link, chained onto the derivation that reaches tremor (basal ganglia circuit dysfunction raises tremor). The agent is tremor of any kind (rest, postural or action tremor, or an underlying or superimposed tremor), not rest tremor alone: cogwheeling runs at 6 to 9 Hz, above the 4 to 5 Hz rest tremor (7276968). By D5 the quote must name the symptom itself: cogwheel rigidity, cogwheeling or the cogwheel phenomenon. The quote must also name tremor and say that the tremor produces, causes, underlies, gives rise to or explains the cogwheel quality, or that cogwheeling is a tremor felt through rigid muscle or shares the tremor's mechanism. A quote that says cogwheeling arises from rigidity alone belongs to the rigidity link. A quote that only compares their frequencies, says only that cogwheeling is a kind of rigidity, lists both as signs, or reports a correlation between scores, a frequency or a treatment response alone, is not the link (D5).",
+   "lean": {
+    "name": "tremor_cogwheelRigidity",
+    "text": "tremor raises cogwheel rigidity",
+    "claim": ".effect tremor .pos (.phenotype cogwheelRigidity)",
+    "entity": "cogwheelRigidity",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_anyTremor)"
+    }
+   },
+   "seed_pmids": [
+    33923397,
+    7276968
+   ]
   },
   {
    "id": "S-gaitImbalancePosturalInstability",

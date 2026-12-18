@@ -464,6 +464,17 @@ def rigidity_cogwheelRigidity : Statement where
     { pmid := 33923397, year := 2021, kind := .review, polarity := .supports, note := "Hypertonicity in PD was also noted to be regularly interrupted as a ‘cogwheel phenomenon’ at a 6–9 Hz frequency, that is higher than the frequency of rest tremor (4–5 Hz) and postural tremor (5–6 Hz) [45,46]." }
   ]
 
+def tremor_cogwheelRigidity : Statement where
+  id := "tremor_cogwheelRigidity"
+  text := "tremor raises cogwheel rigidity"
+  claim := .effect tremor .pos (.phenotype cogwheelRigidity)
+  evidence := [
+    { pmid := 7276968, year := 1981, kind := .observational, polarity := .supports, note := "On the basis of wave form and frequency similarities postural tremor, the low frequency type of active or passive cogwheeling, intention tremor and clonus possibly involve a common spinal mechanism." },
+    { pmid := 27366343, year := 2016, kind := .review, polarity := .supports, note := "Cogwheel phenomenon is the result of coexisting rigidity and tremor [82]." },
+    { pmid := 33923397, year := 2021, kind := .review, polarity := .supports, note := "As per recent consensus, superimposed tremor, or “an underlying, not yet visible, tremor” [47] results in intermittent increase in tone during the passive movement of a joint and gives rise to ‘cog wheel’ rigidity in PD [48]." },
+    { pmid := 41038844, year := 2025, kind := .observational, polarity := .supports, note := "Additionally, it has been hypothesized that the cogwheel phenomenon in rigidity may reflect subclinical tremor56." }
+  ]
+
 -- instability_gaitImbalance: no sound quote, no statement.
 
 def freezing_frequentFalls : Statement where
