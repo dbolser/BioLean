@@ -17,6 +17,6 @@ def join_gene_CFTR_pancreaticDuctObstruction : Derivation (.effect g_cftr .pos (
 -- drug_aztreonam_chronicBacterialInfection: a treatment stated directly on its target; the statement is the join.
 -- drug_colistimethate_chronicBacterialInfection: a treatment stated directly on its target; the statement is the join.
 -- drug_levofloxacin_chronicBacterialInfection: a treatment stated directly on its target; the statement is the join.
--- drug_azithromycin_neutrophilicAirwayInflammation: no statement, no join.
+-- drug_azithromycin_neutrophilicAirwayInflammation: a treatment stated directly on its target; the statement is the join.
 
 end BioLean.Diseases.CysticFibrosis

@@ -5,53 +5,25 @@
  "quotes_from": "data/evidence/cystic_fibrosis/joins/marks.tsv",
  "links": [
   {
-   "link": "T-acetylcysteine",
-   "statement": "Acetylcysteine lowers Mucus Plugging (step 6)",
-   "papers_read": null,
-   "quotes_proposed": 5,
-   "quotes_found_in_paper": 5,
-   "sound_supports": 4,
-   "sound_refutes": 0,
-   "papers_with_sound_support": 4,
-   "meets_g3_large_bar": true,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.143913,
-   "cost_per_sound_quote_usd": 0.035978
-  },
-  {
-   "link": "T-colistimethate",
-   "statement": "Colistimethate lowers Chronic Bacterial Infection (step 8)",
-   "papers_read": null,
-   "quotes_proposed": 3,
-   "quotes_found_in_paper": 3,
-   "sound_supports": 1,
-   "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.091325,
-   "cost_per_sound_quote_usd": 0.091325
-  },
-  {
    "link": "T-azithromycin",
    "statement": "Azithromycin lowers Neutrophilic Airway Inflammation (step 10)",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
-   "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
+   "sound_supports": 4,
+   "sound_refutes": 3,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.267443,
+   "cost_per_sound_quote_usd": 0.038206
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.235238,
+ "cost_checker_usd": 0.267443,
  "links_waiting": 0,
- "sound_quotes": 5,
- "cost_total_usd": 0.235238,
- "cost_per_sound_quote_usd": 0.047048,
- "checker_cost_per_sound_quote_usd": 0.047048
+ "sound_quotes": 7,
+ "cost_total_usd": 0.267443,
+ "cost_per_sound_quote_usd": 0.038206,
+ "checker_cost_per_sound_quote_usd": 0.038206
 }
