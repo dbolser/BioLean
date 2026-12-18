@@ -9886,6 +9886,64 @@ of reach.
 Rerun (cached): as -a's recipe, with
 `NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
 
+## G3.15p-gaucher-next-f: Gaucher disease, fever off Bone Infarction
+
+**Gaucher disease symptoms 35 to 36 of 147 (23.8 to 24.5 percent), still its lowest share.** The hand link Bone
+Infarction -> fever (HP:0001945), 0 sound in -c, joins on two general bone-infarct sentences found by a full-text
+sentence search over any disease. Gene 1 of 1, treatments 4 of 5 and steps 17 of 21 as before. 68 chains (67).
+
+**Step out (TODO rule 4).** Nothing to import: HPO, MONDO and Monarch give the placement (fever is on Gaucher's HPO
+list) but no causal sentence, and the gap was the quote. HPO does give the synonyms: avascular necrosis (HP:0010885)
+lists "Bone infarction" and "Osteonecrosis" as exact synonyms, so the link's `meaning` now says "bone infarction (or:
+avascular necrosis, osteonecrosis; HPO exact synonyms)", written by hand in `gaucher_disease_symptom_links.json` (kept
+by `links` on rerun). Only this link's meaning changed; the other Bone Infarction links were not rerun.
+
+**Route.** G3.15ag's sentence search: Europe PMC (bone infarct, osteonecrosis, avascular necrosis or bone crisis, and
+fever, pyrexia or febrile, open access with full text, top 500; bone crisis or pseudo-osteomyelitis and fever, top 300),
+539 papers with a PMC id, each full text fetched by NCBI PMC `efetch`, keeping sentences that name both an infarct,
+necrosis or bone-crisis term and a fever term (79 sentences in 64 papers; most are adverse-event lists, case histories
+or "fever argues for osteomyelitis" differentials). The agent read them and added the 5 closest to a causal statement
+to `HAND_SEEDS["gaucher_disease"]["boneInfarction__fever"]` in `symptom_placement.py`, spliced into the link's
+`seed_pmids` by hand (a full `links` rerun drifts six other links' cached seeds, as in G3.21a-d-i-g). Then -d's recipe
+with `--max-papers 0` (seeds only): Opus extraction, Haiku checker, PMC full text, `--keep-earlier`; an Opus recheck of
+every quote of the symptom links file (`check` without `--ids`; no other verdict moved), `review`,
+`skeleton_chains.py`. Cost $0.42 extraction and Haiku, $2.46 Opus recheck.
+
+| pmid | kind | disease | quote | Haiku | Opus |
+|---|---|---|---|---|---|
+| 26623213 | review (sickle cell musculoskeletal) | general | "The acute attack of bone infarction could present as persistent fever, swelling, bone tenderness, leucocytosis, and septicaemia." | no | **sound** |
+| 39113817 | case (multiple bone infarctions) | general | "Typical clinical features of bone infarction are severe pain, mild localized erythema and warmth, and sometimes low-grade fever and leukocytosis" | no | **sound** |
+| 42159762 | review (Gaucher, hematologist's view) | Gaucher | "osteonecrotic lesions can precipitate acute bone crises, occasionally accompanied by fever and leukocytosis" | no | no: fever goes with the crisis |
+| 21490766 | review (sickle cell imaging) | general | "pain, fever, and raised inflammatory markers can also be seen in infarction" | no | no: co-occurrence; "infarction" only |
+| 41146229, 43175178 | earlier (-c) | | side-by-side lists | no | no |
+| 42119458, 41002771 | review (fever of unknown origin; sickle cell fat embolism) | | no quote extracted | | |
+
+- **Joined on presentation sentences, not cause sentences.** Both kept quotes say bone infarction presents with fever
+  ("could present as", "typical clinical features of"). Opus read a feature of a lesion as something the lesion
+  produces; Haiku read the same as co-occurrence. -c turned down "may present with" quotes that set infarcts and fever
+  side by side with other diagnoses; these two put fever under bone infarction alone. This is the weakest kind of
+  quote the bar takes, close to the "presents with" question under Blocked on Dan.
+- **The Gaucher sentences name bone crises, not infarcts.** The best Gaucher sentences (42119458: crises "represent
+  one of the main causes of fever in type 1 Gaucher disease"; 31233632, 39841233: crises "often associated with fever")
+  make fever a feature of the bone crisis, a clinical event the skeleton has no step for. A Bone Crisis node between
+  Bone Infarction and fever and bone pain would fit those sentences better; not added.
+- **Cautions.** No person has checked the marks. Both kept papers are about sickle cell disease or bone infarcts in
+  general, allowed by "in this disease or in general"; one is a case report. Haiku turned all six quotes down.
+
+Rerun (cached):
+
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids boneInfarction__fever --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 0 --link-workers 1 --workers 2 \
+        --full-text pmc --keep-earlier
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # no --ids
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    # then -e's `skeleton_chains.py` and `g3.py --disease gaucher_disease`
+
 ## G3.15p-gaucher-next-e: Gaucher disease, bone pain off Bone Infarction
 
 **Gaucher disease symptoms 34 to 35 of 147 (23.1 to 23.8 percent), still its lowest share.** The skeleton link Bone

@@ -801,7 +801,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0001945",
    "placed_by": "hand (G3.12m): an acute bone infarct (a bone crisis) gives fever with the pain",
-   "meaning": "In Gaucher disease, bone infarction leads to fever (or: Hyperthermia, Pyrexia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name fever itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, bone infarction (or: avascular necrosis, osteonecrosis; HPO exact synonyms) leads to fever (or: Hyperthermia, Pyrexia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name fever itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "42159762",
@@ -822,7 +822,12 @@
     "43195554",
     "38090017",
     "36219694",
-    "39006867"
+    "39006867",
+    "39113817",
+    "26623213",
+    "42119458",
+    "21490766",
+    "41002771"
    ],
    "lean": {
     "name": "st_boneInfarction_fever",

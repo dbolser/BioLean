@@ -148,7 +148,14 @@ def st_macrophageInflammatoryMediatorRelease_decreasedTotalLeukocyteCount : Stat
 
 -- st_visceralReticuloendothelialInfiltration_abnormalityOfCoagulation: no sound quote, no statement.
 
--- st_boneInfarction_fever: no sound quote, no statement.
+def st_boneInfarction_fever : Statement where
+  id := "st_boneInfarction_fever"
+  text := "bone infarction raises fever"
+  claim := .effect s_boneInfarction .pos (.phenotype p_fever)
+  evidence := [
+    { pmid := 26623213, year := 2015, kind := .review, polarity := .supports, note := "The acute attack of bone infarction could present as persistent fever, swelling, bone tenderness, leucocytosis, and septicaemia." },
+    { pmid := 39113817, year := 2024, kind := .observational, polarity := .supports, note := "Typical clinical features of bone infarction are severe pain, mild localized erythema and warmth, and sometimes low-grade fever and leukocytosis [4]." }
+  ]
 
 -- st_visceralReticuloendothelialInfiltration_hypersplenism: no sound quote, no statement.
 
