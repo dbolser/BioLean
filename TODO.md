@@ -51,7 +51,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G1.9i-a products and quotients in Formula (Opus, coordinator 2026-12-18 02:5x UTC)
-- G2.9h-b batch 3 inborn-error symptoms (Opus, coordinator 2026-12-18 05:3x UTC)
 
 ## Ready
 
