@@ -51,6 +51,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G1.9i-a products and quotients in Formula (Opus, coordinator 2026-12-18 02:5x UTC)
+- G3.17g, G3.17h gene join links for multiple sclerosis and type 1 diabetes (Opus, t3/740379e4, 2026-12-18)
 
 ## Ready
 
@@ -317,15 +318,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   TMEM163 (zinc export); SIPA1L2, IGSF9B and ENSG00000288636 (no known function). Searching them is unlikely to
   pay: genes stop near 28 of 39 (71.8 percent), so Parkinson's cannot reach 90 percent on genes under D12. See
   Blocked on Dan.
-- **G3.17g Multiple sclerosis: search the 9 curated GO-placed genes** (bulk, small; from G3.17, PR 114). 9 of 15
-  checklist genes reach a step by curated GO (4 with experimental PMID seeds, 2 of 10 specific-GO steps reached).
-  `uv run python scripts/diseases/gene_steps.py links multiple_sclerosis --dry-run`, add the decision and step rows it asks for
-  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
-  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
-- **G3.17h Type 1 diabetes: search the 5 curated GO-placed genes** (bulk, tiny; from G3.17, PR 114). 5 of 31 checklist
-  genes reach a step by curated GO (4 with experimental PMID seeds, 3 of 5 specific-GO steps reached). `uv run python scripts/diseases/gene_steps.py links type_1_diabetes --dry-run`, add the decision and step rows it asks for
-  (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
-  `--dry-run` (`docs/g3-joins.md`, "G3.17l").
 - **G2.8g Reactome range ends it does not know** (decision, tiny; from G2.8f, PR 116). Reactome writes -1 for an
   unknown range end on 66 proteins (77 reactions; the only loss in 19). They keep their Reactome id and `is_a` their
   accession. Options: accept as lost, or give `ProteinForm` an open end (`Option Nat` per end; a core change, Dan's call).
