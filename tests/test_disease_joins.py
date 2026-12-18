@@ -303,3 +303,12 @@ def test_render_step_chains_one_skeleton_file(tmp_path: Path) -> None:
     assert "def chain_d_a_a_b_b_w :=" in text
     assert "chain_a_b :=" not in text  # a step link alone ends at no symptom
     assert text.count(f"import {'.'.join(sks.with_suffix('').parts)}") == 1
+    # G3.8p: a hand-written symptoms file beside it; both its links and the skeleton's `p_` links end chains.
+    sy, sys_ = tmp_path / "sy.json", tmp_path / "Sy.lean"
+    sy.write_text(json.dumps({"lean": {"namespace": "N"}, "links": [
+        link("b_c", ".effect s_b .pos (.phenotype p_c)", "symptoms")]}), encoding="utf-8")
+    sys_.write_text("def b_c : Statement where\n", encoding="utf-8")
+    assert main(["--steps", str(sk), str(sks), "--symptoms", str(sy), str(sys_), "--joins", str(jl), str(js),
+                 "--out", str(out)]) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "def chain_a_b_b_w :=" in text and "def chain_a_b_b_c :=\n  viaProcess (lit a_b) (lit b_c)" in text

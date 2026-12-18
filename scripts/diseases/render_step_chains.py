@@ -24,8 +24,9 @@ DisMech step links; a symptoms file's links of checklist "symptoms" only). `--th
 use at least one link of that file, so a model whose earlier chains are already rendered gains only the new ones; a
 new symptom link is then a derivation on its own.
 
-A DisMech skeleton's links file holds both kinds (G3.8n, asthma): leave out `--symptoms` and the steps files' links
-to a symptom (a `p_` entity) end the chains, while their other links are the steps.
+A DisMech skeleton's links file holds both kinds (G3.8n, asthma): the steps files' links to a symptom (a `p_` entity)
+end the chains, while their other links are the steps. `--symptoms` adds hand-written symptom links beside them
+(G3.8p: asthma's DisMech symptom links and `asthma_symptom_links.json` both end chains).
 
 Usage:
     uv run python scripts/diseases/render_step_chains.py \\
@@ -146,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--steps", nargs=2, required=True, action="append", metavar=("LINKS", "STATEMENTS"))
     ap.add_argument("--symptoms", nargs=2, action="append", metavar=("LINKS", "STATEMENTS"),
-                    help="default: the steps files' links to a symptom (`p_` entity)")
+                    help="symptom links beside the steps files' own links to a symptom (`p_` entity)")
     ap.add_argument("--joins", nargs=2, required=True, metavar=("LINKS", "STATEMENTS"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--namespace", help="Lean namespace (default: the first steps file's)")
@@ -166,10 +167,9 @@ def main(argv: list[str] | None = None) -> int:
     imports = list(dict.fromkeys(module(p) for _, p in [*steps, *symptoms, (jl, js)]))
     source = ", ".join(f"`{p}`" for p in dict.fromkeys(str(x) for x, _ in [*steps, *symptoms, (jl, js)]))
     step_links = [s for lp, sp in steps for s in stated(lp, sp)]
-    ends = [s for lp, sp in symptoms for s in stated(lp, sp, "symptoms" if multi else None)]
-    if a.symptoms is None:
-        ends = [s for s in step_links if s.target.startswith("p_")]
-        step_links = [s for s in step_links if not s.target.startswith("p_")]
+    ends = [s for s in step_links if s.target.startswith("p_")]
+    step_links = [s for s in step_links if not s.target.startswith("p_")]
+    ends += [s for lp, sp in symptoms for s in stated(lp, sp, "symptoms" if multi else None)]
     text, counts = render(step_links, ends, stated(jl, js, "genes"), imports, ns, source, treatments,
                           through)  # fmt: skip
     Path(a.out).write_text(text, encoding="utf-8")
