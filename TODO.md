@@ -52,6 +52,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **G3.15ah-e Rett syndrome: bradykinesia off the dopaminergic deficit** (tiny; from G3.15ah-d). The link
+  `dopaminergicDeficit__bradykinesia` exists but has 0 sound quotes. 38250256 lists bradykinesia among "signs of" the dopamine
+  dysfunction, which Opus did not count as causal. Find one causal sentence (dopamine depletion causes bradykinesia, in Rett,
+  Mecp2 mice or in general, as Parkinson's papers say), seed it in `HAND_SEEDS` and rerun. Worth 1 of 46.
+  `docs/g3-joins.md`, "G3.15ah-d".
 - **G3.12r-d Cystic fibrosis: symptom coverage (the floor)** (small/bulk; from G3.12r-c). With azithromycin joined, CF treatments are 11/11 and genes 1/1; the lowest share is now **symptoms, 8/21 (38.1%)** — CF's coverage floor and the only lever left to raise the disease above 90%. Thirteen HPO symptoms are mapped but uncovered. Pick the ones with a clear model step (e.g. the respiratory and pancreatic-tail terms) and search for 2 sound quotes each (D3/D4 rules). `docs/g3-joins.md`, coverage via `uv run python scripts/coverage/g3.py --disease cystic_fibrosis`.
 - **G3.23-b Gaucher disease: steps for the perinatal-lethal and type 3c symptoms** (small, design; from G3.23-a). Of
   a random 12 of Gaucher's 89 symptoms with no placement, 7 have no fitting skeleton step: premature birth, fetal growth
@@ -67,12 +72,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   37971297) all need an autonomic dysfunction step the skeleton lacks. Not added, by instruction: decide whether one
   hand step (autonomic dysfunction, off Brainstem Respiratory Circuit Dysregulation or Altered Neuronal Calcium
   Signaling) is worth 4 of 46 symptoms. `docs/g3-joins.md`, "G3.15ah-a".
-- **G3.15ah-d Rett syndrome: dystonia and bradykinesia through a dopaminergic intermediate** (small, code; from
-  G3.15ah-a). Rett sentences name a dopaminergic deficit as their cause (40448273, 34673817, 38250256), a node the
-  skeleton lacks, and HPO has no brain dopamine-deficit term for `symptom_placement.HAND_NODE` (CSF dopamine and
-  substantia nigra neuron loss do not fit). Let `HAND_NODE` take a non-HPO intermediate (or use a GO process such as
-  dopamine secretion), place it under Dysregulated Neuronal Gene Expression (Mecp2 loss lowers tyrosine hydroxylase),
-  then place and search both signs. `docs/g3-joins.md`, "G3.15ah-a".
 - **G3.15p-gaucher-next-f Gaucher disease: fever off Bone Infarction, by the same sentence search** (small; from
   G3.15p-gaucher-next-e). Symptoms 35 of 147 (23.8 percent), still Gaucher's lowest. Bone pain joined on general infarct
   sentences found by PMC full-text sentence search (any disease; 4 of 5 kept papers are sickle cell or general), so

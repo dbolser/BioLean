@@ -147,7 +147,7 @@ def test_a_hand_node_stands_between_a_step_and_the_symptoms_placed_on_it(tmp_pat
     terms placed on it chain through it by viaPhenotype; it is not a checklist row."""
     hp, uberon = obos(tmp_path)
     monkeypatch.setattr(sp, "kept_terms", lambda slug: {"HP:3": ("Limb pain", [])})
-    monkeypatch.setattr(sp, "HAND_NODE", {"x": ("HP:4",)})
+    monkeypatch.setattr(sp, "HAND_NODE", {"x": {"HP:4": ()}})
     monkeypatch.setattr(sp, "HAND", {"x": {"HP:4": [("Renal Storage", "storage injures the kidney")],
                                            "HP:3": [("Abnormal kidney morphology", "renal limb pain")]}})
     sk = skeleton()
@@ -161,6 +161,27 @@ def test_a_hand_node_stands_between_a_step_and_the_symptoms_placed_on_it(tmp_pat
     stated = {node["lean"]["name"], limb["lean"]["name"]}
     assert (limb["lean"]["name"], f"viaPhenotype (lit {node['lean']['name']}) (lit {limb['lean']['name']})") in \
         sc.chains(data["links"], stated)
+
+
+def test_a_hand_node_off_hpo_takes_the_names_given(tmp_path, monkeypatch):
+    """G3.15ah-d: where HPO has no term for the intermediate, a local id takes the names given (label first), which
+    seed the search and word its meaning."""
+    hp, uberon = obos(tmp_path)
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: {"HP:3": ("Limb pain", [])})
+    node_id = "BIOLEAN:x.dopaminergic_deficit"
+    monkeypatch.setattr(sp, "HAND_NODE", {"x": {node_id: ("Dopaminergic deficit", "dopamine deficiency")}})
+    monkeypatch.setattr(sp, "HAND", {"x": {node_id: [("Renal Storage", "storage lowers dopamine")],
+                                           "HP:3": [("Dopaminergic deficit", "low dopamine gives limb pain")]}})
+    sk = skeleton()
+    data, lean = sp.placed_links(sk, "x", sp.placements(sk, "x", hp, uberon), hp,
+                                 {"10": "a dopamine deficiency", "11": "nothing"}, {}, {})
+    node, limb = data["links"]
+    assert node["item_id"] == node_id and node["target"] == "Dopaminergic deficit" and node["seed_pmids"] == ["10"]
+    assert "leads to dopaminergic deficit (or: dopamine deficiency)." in node["meaning"]
+    assert f'def p_dopaminergicDeficit : Entity .phenotype := ⟨"{node_id}", "Dopaminergic deficit"⟩' in lean
+    assert limb["lean"]["claim"] == ".effect p_dopaminergicDeficit .pos (.phenotype p_limbPain)"
+    assert (limb["lean"]["name"], f"viaPhenotype (lit {node['lean']['name']}) (lit {limb['lean']['name']})") in \
+        sc.chains(data["links"], {node["lean"]["name"], limb["lean"]["name"]})
 
 
 def test_committed_symptom_links_name_checklist_terms_on_skeleton_steps():

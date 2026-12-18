@@ -130,14 +130,14 @@ def decisions(slug: str, hid: str, hp: sp.Obo) -> set[str]:
 
 def to_steps(sk: Skeleton, slug: str, agent: str, hp: sp.Obo, seen: frozenset[str] = frozenset()) -> list[str]:
     """The skeleton steps a hand agent stands for: a step itself; a skeleton symptom, the steps that link to it; a
-    `HAND_NODE` (named by its HPO label), the steps its own `HAND` entry resolves to."""
+    `HAND_NODE` (named by its label: its first given name, else HPO's), the steps its own `HAND` entry resolves to."""
     if agent in {s.name for s in sk.steps}:
         return [agent]
     linked = [l.source.name for l in sk.links if l.source.node_kind == "step" and l.target.name == agent]
     if linked:
         return list(dict.fromkeys(linked))
-    for hid in sp.HAND_NODE.get(slug, ()):
-        if hp.label.get(hid, "").lower() == agent.lower() and hid not in seen:
+    for hid, given in sp.HAND_NODE.get(slug, {}).items():
+        if (given[0] if given else hp.label.get(hid, "")).lower() == agent.lower() and hid not in seen:
             return list(dict.fromkeys(step for a, _ in sp.HAND.get(slug, {}).get(hid, [])
                                       for step in to_steps(sk, slug, a, hp, seen | {hid})))
     return []

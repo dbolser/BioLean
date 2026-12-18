@@ -93,12 +93,14 @@ def test_reach_counts_extra_symptoms_as_direct():
 
 def test_hand_agents_resolve_to_steps(tmp_path, monkeypatch):
     hpo = hp(tmp_path)[0]
-    monkeypatch.setattr(sp, "HAND_NODE", {"x": ("HP:5",)})  # "Movement", an intermediate placed under Nigra
-    monkeypatch.setattr(sp, "HAND", {"x": {"HP:5": [("Nigra", "")]}})
+    # "Movement", an HPO intermediate placed under Nigra; a local one with its own names placed under Tangles
+    monkeypatch.setattr(sp, "HAND_NODE", {"x": {"HP:5": (), "BIOLEAN:x.deficit": ("Deficit", "a deficit")}})
+    monkeypatch.setattr(sp, "HAND", {"x": {"HP:5": [("Nigra", "")], "BIOLEAN:x.deficit": [("Tangles", "")]}})
     sk = skeleton()
     assert pr.to_steps(sk, "x", "Tangles", hpo) == ["Tangles"]
     assert pr.to_steps(sk, "x", "Memory loss", hpo) == ["Plaques", "Tangles"]  # a symptom: the steps linking to it
     assert pr.to_steps(sk, "x", "Movement", hpo) == ["Nigra"]
+    assert pr.to_steps(sk, "x", "Deficit", hpo) == ["Tangles"]
     assert pr.to_steps(sk, "x", "Nowhere", hpo) == []
 
 
