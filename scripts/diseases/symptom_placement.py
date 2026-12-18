@@ -189,6 +189,12 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0010702": [("Macrophage Inflammatory Mediator Release", "Gaucher-cell cytokines (IL-6, IL-10) drive "
                                                                     "polyclonal B cells to make immunoglobulin")],
         "HP:0001945": [("Bone Infarction", "an acute bone infarct (a bone crisis) gives fever with the pain")],
+        # G3.15p-gaucher-next-d: sequelae of bone infarcts (HPO: bone infarction is an exact synonym of avascular
+        # necrosis), so a sound link out of step 19 lets the avascular necrosis mapping row count.
+        "HP:0002829": [("Bone Infarction", "osteonecrosis near a joint, and the collapse of the bone under it, give "
+                                           "joint pain")],
+        "HP:0011001": [("Bone Infarction", "healed infarcts calcify into dense sclerotic bone (osteosclerosis), "
+                                           "raising bone mineral density")],
         "HP:0008064": [("Glucocerebrosidase Deficiency", "epidermal glucocerebrosidase makes the ceramides of the "
                                                          "skin's barrier; its loss gives collodion skin, ichthyosis"),
                        ("Impaired Sphingolipid Catabolism", "glucosylceramide left in the stratum corneum breaks "
@@ -309,6 +315,9 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "macrophageInflammatoryMediatorRelease__increasedCirculatingImmunoglobulinConcentration":
             ["42159762", "39902270", "39463025", "34908889"],
         "boneInfarction__fever": ["43195554", "38090017", "36219694", "39006867"],
+        # G3.15p-gaucher-next-d: sentences a PMC full-text search kept (Gaucher or osteonecrosis, read by the agent).
+        "boneInfarction__arthralgia": ["22919470", "31233632", "39911682", "36199716"],
+        "boneInfarction__increasedBoneMineralDensity": ["31233632", "39841233", "41146229", "40137425"],
     },
     # G3.15k-a: the two alpha-mannosidosis sentences a targeted Europe PMC query found (36873087, 29725868).
     "alpha_mannosidosis": {

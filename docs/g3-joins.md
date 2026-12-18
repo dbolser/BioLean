@@ -9726,6 +9726,58 @@ of reach.
 Rerun (cached): as -a's recipe, with
 `NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
 
+## G3.15p-gaucher-next-d: Gaucher disease, a sound link out of Bone Infarction
+
+**Gaucher disease symptoms 31 to 34 of 147 (21.1 to 23.1 percent), still its lowest share; steps 16 to 17 of 21.**
+Two sequelae of bone infarcts were placed by hand under step 19, Bone Infarction, and both joined: arthralgia
+(HP:0002829) and increased bone mineral density (HP:0011001). With sound links now leaving the step, the avascular
+necrosis mapping row counts too (HPO gives "Bone infarction" as its exact synonym; the step is reached from Gaucher cell
+formation, 41035386), and Bone Infarction joins the steps. Gene 1 of 1 and treatments 4 of 5 as before. 66 chains (64).
+
+**Step out (TODO rule 4).** No import places either term (arthralgia has no is_a or anatomy step; increased bone
+mineral density has anatomy "bone element" but no step there), so both are `HAND` entries. Osteoarthritis (HP:0002758)
+fits infarcts better ("osteoarthritis secondary to osteonecrosis", 41146229), but HPO marks it occasional in Gaucher, so
+it is off the 147 and cannot be placed.
+
+**Route.** G3.15ag's sentence search: Europe PMC (Gaucher and infarct, osteonecrosis or avascular necrosis, and a
+joint term, top 300 with a PMC id; or a sclerosis or density term, top 250), each full text fetched by NCBI PMC
+`efetch`, keeping sentences that name both ends; the agent read them and put 4 per link in `HAND_SEEDS`. HPO's exact
+synonyms let a quote say "joint pain" (layperson synonym, added to the link's `meaning` by hand) and "osteosclerosis".
+Then -c's recipe: Opus queries and extraction, Haiku checker, 12 papers a link, `--keep-earlier`, PMC full text; an
+Opus recheck of every quote (`check` without `--ids`; no other verdict moved), `review`, `skeleton_chains.py`. Cost
+$0.70 search, $2.35 recheck.
+
+| link | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Bone Infarction -> arthralgia | 2 | 2 | 2 | 2: 22919470, 39911682 |
+| Bone Infarction -> increased bone mineral density | 1 | 0 | 1 | 1: 31233632 |
+
+- **Arthralgia** rests on two **general** osteonecrosis sentences, not Gaucher ones: 22919470 (lupus review)
+  "osteonecrosis may cause a sudden onset deep joint pain that initially is elicited by movement and later is present
+  also at rest"; 39911682 (Cushing syndrome) avascular necrosis "can present with pain or point tenderness of the hip or
+  other joints". Both read osteonecrosis as bone infarction, as HPO does.
+- **Increased bone mineral density** rests on one Gaucher paper (31233632, a bone review with a case): "The increased
+  density at L4 and L5 is therefore a result of osteosclerosis, consequent upon osteonecrosis". Haiku turned it down
+  (osteonecrosis, not bone infarction; a density on one scan); Opus kept it. The same paper says small necrotic areas
+  "undergo necrosis and sclerosis, giving rise to a step-change increase in BMD", not extracted.
+- **Cautions.** No person has checked the marks. Arthralgia's quotes are about other diseases (allowed by "in this
+  disease or in general"); bone mineral density rests on one paper that Haiku turned down. Both treat osteonecrosis as
+  bone infarction. If either link falls, the avascular necrosis row still counts while the other holds.
+
+Rerun (cached):
+
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links $L \
+        --ids boneInfarction__arthralgia,boneInfarction__increasedBoneMineralDensity --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 12 --link-workers 2 --workers 2 \
+        --full-text pmc --keep-earlier
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # no --ids
+    # then -c's symptom `review` and `skeleton_chains.py` commands, and `g3.py --disease gaucher_disease`
+
 ## G3.15p-gaucher-next-c: Gaucher disease, the last reachable visceral and blood signs
 
 **Gaucher disease symptoms 26 to 31 of 147 (17.7 to 21.1 percent), still its lowest share.** Ten more symptoms were
