@@ -71,11 +71,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   into Bone Infarction's `meaning` ("or: avascular necrosis, osteonecrosis"): the Opus checker kept avascular necrosis
   as bone infarction on two quotes but turned down 42159762 for naming osteonecrosis. Then the CNS, ocular, dysmorphic
   and fetal signs are what is left. `docs/g3-joins.md`, "G3.15p-gaucher-next-e".
-- **G3.21a-d-i-e Alzheimer's: stale TREM2 rows in `joins-opus-combined`** (tiny; from G3.21a-d-i-d). Its 2 Opus
-  refutes for G-TREM2 (39308178, vascular amyloid) date from when TREM2 sat on step 8. A recheck is keyed by link,
-  paper and quote, so `review --recheck joins-opus-combined` writes them onto the step 5 (neuroinflammation) link.
-  Drop the 2 rows, or key rechecks by the link's target too, and check other re-anchored links (APP, APOE, CLU, CR1)
-  for the same. `docs/g3-joins.md`, "G3.21a-d-i-d".
+- **G3.21a-d-i-i `review` flags first-vote rows judged against an older statement** (small; from G3.21a-d-i-e). Marks
+  rows now record the statement their checker judged (`statement` column), and `--recheck` skips a moved link's
+  verdicts. A link moved by hand with no search (CLNK, G3.4e) keeps first-vote rows judged on its old step. `review`
+  could name such rows too. `docs/g3-joins.md`, "G3.21a-d-i-e".
 - **G3.21a-d-i-f Alzheimer's: PLCG2 is joined but contested** (small; from G3.21a-d-i-d). 3 supporting papers
   (32514138, 32917267, 41066163) and 2 refuting (41066163: the knockout's cytokine response was like wild type;
   review 41507916: loss-of-function M28L raises TNF-α). 32917267's quote cites 32514138, so independent support is
