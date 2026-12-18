@@ -178,6 +178,13 @@ def signed : Formula → Bool
   | .add a b | .sub a b => a.signed && b.signed
   | .mul a b | .div a b => a.positive && b.positive && a.signed && b.signed
 
+/-- True when the signs of `terms` are the effects `q = f` implies: each quantity enters once, `q`
+is not on the right, and `f` is `signed`. `Claim.equationEffects` and `Derivation.equationEffect`
+both rest on it. -/
+def effectsSound (f : Formula) (q : Entity .phenotype) : Bool :=
+  let cs := f.terms.map (·.2.curie)
+  cs.Nodup && cs.all (· != q.curie) && f.signed
+
 end Formula
 
 /-- A formal claim. -/
@@ -278,11 +285,8 @@ Sound only when each quantity enters once (`A - A` implies no effect of `A`), `q
 the right (`q = A - q` is `2q = A`, not a negative effect of `q` on itself) and the formula is
 `signed` (every factor of a product or quotient positive, taking named quantities as positive:
 `(A - B) / C` gives no effect of `C`, which depends on whether `A > B`); any other formula gives
-none. This is a read-out, not yet a derivation rule. -/
+none (`Formula.effectsSound`). `Derivation.equationEffect` is the rule that proves each of them. -/
 def Claim.equationEffects (q : Entity .phenotype) (f : Formula) : List Claim :=
-  let cs := f.terms.map (·.2.curie)
-  if cs.Nodup && cs.all (· != q.curie) && f.signed then
-    f.terms.map fun (s, x) => .effect x s (.phenotype q)
-  else []
+  if f.effectsSound q then f.terms.map fun (s, x) => .effect x s (.phenotype q) else []
 
 end BioLean

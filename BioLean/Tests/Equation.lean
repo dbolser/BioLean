@@ -1,4 +1,4 @@
-import BioLean.Claim
+import BioLean.Derivation
 
 /-!
 # Tests: `Claim.equation` and `Formula` (tasks G1.9i, G1.9i-a)
@@ -7,6 +7,7 @@ The two equations of AQA 3.5.3 (NPP = GPP - R and N = I - (F + R)), the signs ea
 and the signed effects an equation implies. The effects listed here are the ones the A-level
 library also states one by one (`aqa-3.5.3-5.f`, `.g`, `aqa-3.5.3-7.e` to `.g`). G1.9i-a adds
 products, quotients and numbers: the ratio of surface area to volume and a cube's 6 / L (AQA 3.3.1).
+G1.9i-b proves the effects with the rule `Derivation.equationEffect`.
 -/
 
 namespace BioLean.Tests.Equation
@@ -80,5 +81,34 @@ example : (Formula.div (.of sa) (.div (.of vol) (.of l))).terms =
 #guard (Claim.equationEffects sav (.mul (.num (-2)) (.of sa))).isEmpty
 -- A difference of quotients is fine: each quotient's factors are positive.
 #guard (Claim.equationEffects sav (.sub (.div (.of sa) (.of vol)) (.of l))).length == 3
+
+-- G1.9i-b: the rule `equationEffect` proves each effect from the equation, as a derivation.
+def nppEq : Statement := ⟨"npp-eq", "NPP = GPP - R", .equation npp nppF, []⟩
+def consumerEq : Statement := ⟨"consumer-eq", "N = I - (F + R)", .equation n consumerF, []⟩
+def ratioEq : Statement := ⟨"ratio-eq", "SA:V = SA / V", .equation sav ratioF, []⟩
+
+-- The 5 sign claims of 3.5.3 (`aqa-3.5.3-5.f`, `.g`, `aqa-3.5.3-7.e` to `.g`).
+def nppGpp : Derivation (.effect gpp .pos (.phenotype npp)) := .equationEffect (.lit nppEq)
+def nppR : Derivation (.effect r .neg (.phenotype npp)) := .equationEffect (.lit nppEq)
+def nI : Derivation (.effect i .pos (.phenotype n)) := .equationEffect (.lit consumerEq)
+def nF : Derivation (.effect f .neg (.phenotype n)) := .equationEffect (.lit consumerEq)
+def nR : Derivation (.effect rc .neg (.phenotype n)) := .equationEffect (.lit consumerEq)
+-- 3.3.1-1's `+SA` and `-V` on the ratio (`aqa-3.3.1-1.a`, `.b`).
+def savSa : Derivation (.effect sa .pos (.phenotype sav)) := .equationEffect (.lit ratioEq)
+def savV : Derivation (.effect vol .neg (.phenotype sav)) := .equationEffect (.lit ratioEq)
+
+-- The rule agrees with the read-out: what it proves is what `equationEffects` lists.
+#guard [nppGpp.claim, nppR.claim].map toString == (Claim.equationEffects npp nppF).map toString
+#guard [nI.claim, nF.claim, nR.claim].map toString == (Claim.equationEffects n consumerF).map toString
+-- The opinion and the axioms are the equation's: a logical step, not a chain link.
+#guard nR.axioms.map (·.id) == ["consumer-eq"]
+#guard nR.links == 1
+example : nR.opinion = (Derivation.lit consumerEq).opinion := rfl
+
+-- The wrong sign is not a term, so `mem` fails; and the side conditions refuse the unsound cases.
+example : (Sign.pos, r) ∉ nppF.terms := by decide
+example : (Formula.sub (.of gpp) (.of gpp)).effectsSound npp = false := by decide
+example : (Formula.sub (.of gpp) (.of npp)).effectsSound npp = false := by decide
+example : (Formula.div (.sub (.of sa) (.of vol)) (.of l)).effectsSound sav = false := by decide
 
 end BioLean.Tests.Equation
