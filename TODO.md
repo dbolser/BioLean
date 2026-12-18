@@ -146,6 +146,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   circulating LDL does lower retention by the response-to-retention mechanism, so either (a) credit LDL-C lowering on
   this step directly, or (b) add a separate LDL-C -> retention link and state bempedoic acid against LDL-C. Decide,
   then regenerate. Would also let statins/PCSK9 inhibitors join if CAD's drug list grows.
+- **G3.27 Import test: PubTator3 typed relations as paper seeds for one-short links** (small, research; from the
+  coordinator's import check, 2026-12-18). Gene and symptom links stall one paper short after 24 to 48 papers of
+  keyword search (Rett microcephaly, Gaucher bone signs, MS CBLB/GATA3/TNFSF14, T1D CTSH/IL10). PubTator3's relation
+  API gives PMIDs where a gene or chemical is typed as causing or treating a disease. **Next step:** for 5 one-short
+  links, fetch PubTator3 relation PMIDs, feed them as seeds, and count how many reach 2 sound papers (Opus recheck).
+  Record yes/no here; if yes, add a seeding flag to the search script.
 - **G3.26 Import test: ClinGen gene-disease validity curations as gene-link paper seeds** (small, research; from the
   coordinator's import check, 2026-12-18). Gene links (Alzheimer's 9 of 51, colorectal 9 of 55) stall one paper at a
   time. ClinGen's gene-disease validity curations (download at search.clinicalgenome.org) list, per gene, the PMIDs of
